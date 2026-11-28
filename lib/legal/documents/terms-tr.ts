@@ -1,5 +1,5 @@
 import {
-  GOVERNING_LAW_PROVISIONAL,
+  GOVERNING_LAW,
   LEGAL_ENTITY,
   LEGAL_OPERATIONAL_ADDRESS,
   LEGAL_URL,
@@ -10,13 +10,13 @@ import {
   PRIVACY_PATH,
   SUPPORT_EMAIL,
   TERMS_VERSION,
-  VENUE_PROVISIONAL,
+  VENUE,
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT_TR: LegalDocument = {
   title: "Kullanım Koşulları",
-  subtitle: `Son güncelleme: 21 Ağustos 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
+  subtitle: `Son güncelleme: 28 Kasım 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
   intro: `Bu Kullanım Koşulları ("Koşullar"), abonelik tabanlı bir fitness ve wellness teknoloji hizmeti olan Kaify Ai (${LEGAL_URL}) kullanımınız için sizinle ${LEGAL_ENTITY} arasında bağlayıcı bir sözleşme oluşturur. Hesap oluşturarak, kabul ederek veya Kaify Ai'ı kullanarak bu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız Kaify Ai'ı kullanmayın. Bu Türkçe metin kolaylık içindir; zorunlu yerel dil kurallarının geçerli olduğu durumlar dışında İngilizce metin esas alınır.`,
   sections: [
     {
@@ -25,7 +25,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Sözleşme tarafı, Kaify Ai'ı ${LEGAL_URL} adresinde işleten ${LEGAL_ENTITY}'dır. Halen yayımlanan operasyonel adres: ${LEGAL_OPERATIONAL_ADDRESS}. Tescilli tüzel kişi unvanı, şirket sicil numarası ve tescilli merkez, hukuk müşavirliği tarafından teyit edilmelidir (bkz. LEGAL_FACTS_REQUIRED).`,
+          text: `Sözleşme tarafı, Kaify Ai'ı ${LEGAL_URL} adresinde işleten ${LEGAL_ENTITY}'dır. İş adresi: ${LEGAL_OPERATIONAL_ADDRESS}. İletişim: ${SUPPORT_EMAIL}.`,
         },
         {
           type: "p",
@@ -166,16 +166,16 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "acceptable-use",
-      title: "9. Kabul edilebilir kullanım",
+      title: "9. Kabul edilebilir kullanım politikası",
       blocks: [
         {
           type: "p",
-          text: "Şunları yapamazsınız:",
+          text: "9.1 Genel. Şunları yapamazsınız:",
         },
         {
           type: "ul",
           items: [
-            "Kaify Ai'ı yasa dışı, dolandırıcılık, kötüye kullanım, taciz, tehlikeli veya aldatıcı amaçlarla kullanmak",
+            "Kaify Ai'ı yasa dışı, dolandırıcılık, kötüye kullanım, taciz, tehlikeli, müstehcen veya aldatıcı amaçlarla kullanmak",
             "İzin olmadan veri kazımak, taramak, hasat etmek veya erişimi otomatikleştirmek",
             "Zorunlu hukukun açıkça izin verdiği durumlar dışında tersine mühendislik yapmak",
             "Abonelik, güvenlik, hız sınırları, erişim kontrolleri veya teknik kısıtlamaları aşmak",
@@ -192,6 +192,31 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
         {
           type: "p",
           text: "Kaify Ai ihlaller için soruşturma yapabilir, hesapları kısıtlayabilir, askıya alabilir veya sonlandırabilir.",
+        },
+        {
+          type: "p",
+          text: "9.2 Yapay zekâ koçluğu, fotoğraf analizi ve içerik üretimi. Kaify Ai'ın yapay zekâ koçları, sohbeti, planları ile öğün ve vücut fotoğrafı analizi yalnızca fitness, beslenme ve genel sağlıklı yaşam amacıyla kullanılabilir. Bu özellikleri aşağıdakileri oluşturmak, yüklemek, analiz ettirmek, istemek veya paylaşmak için kullanamaz ve bu yönde komut veremezsiniz:",
+        },
+        {
+          type: "ul",
+          items: [
+            "metin veya görsel olarak cinsel, pornografik veya müstehcen içerik, erotik ya da romantik rol yapma, fetiş içerik veya diğer her türlü NSFW (uygunsuz) materyal;",
+            "çıplaklık: fotoğraflar cinsel organ, kalça veya açık göğüs göstermemelidir; vücut fotoğraflarında iç çamaşırı, mayo veya dar spor kıyafeti giymiş olmanız gerekir;",
+            "gerçek veya kurgusal, reşit olmayan birini içeren her türlü cinsel veya cinselleştirilmiş içerik (sıfır tolerans);",
+            "kendiniz dışındaki kişilerin rızası olmadan fotoğrafları veya kişisel verileri, gizlice çekilmiş görseller ya da gerçek kişilere ait deepfake ve manipüle edilmiş görseller;",
+            "kendine zarar vermeyi, intiharı, yeme bozukluklarını, kusmayı, açlık diyetlerini veya tehlikeli hızlı kilo vermeyi teşvik eden ya da anlatan içerik;",
+            "anabolik steroidler, reçetesiz reçeteli ilaçlar, yasa dışı uyuşturucular veya sporda yasaklı maddeler için temin, doz veya kür tavsiyesi;",
+            "nefret söylemi, taciz, tehdit, şiddet, aşırıcılık veya ayrımcılık içeren içerik; başkalarının bedeniyle alay etmek dahil;",
+            "hukuka aykırı, karalayıcı, fikri mülkiyet veya gizlilik haklarını ihlal eden ya da dolandırıcılığa, silah yapımına, zararlı yazılıma veya başka bir zarara yardım eden içerik;",
+            "spam, reklam veya yanıltıcı içerik ya da doktor, diyetisyen, psikolog veya başka bir lisanslı uzman tavsiyesi gibi sunulan çıktılar;",
+            "güvenlik filtrelerini veya kullanım sınırlarını aşma girişimleri (jailbreak, istem enjeksiyonu), sistem talimatlarını ele geçirme ya da yapay zekâyı kendi fitness ve sağlıklı yaşamınızla ilgisiz genel amaçlı veya toplu içerik üreticisi olarak kullanma.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Yaptırımlar. Kaify Ai ve yapay zekâ sağlayıcıları otomatik güvenlik filtreleri kullanır ve işaretlenen istemleri, yüklemeleri ve çıktıları inceleyebilir. Bir talebi reddedebilir veya durdurabilir, yasaklı yüklemeleri ve çıktıları silebilir, yapay zekâ özelliklerini kısıtlayabilir veya kapatabilir ve emredici mevzuat saklı kalmak kaydıyla hesabı iade yapmaksızın askıya alabilir veya sonlandırabiliriz. Çocukların cinsel istismarı içeren materyal kaldırılır ve yetkili makamlara bildirilir. Gönderdiğiniz istem ve içeriklerden ve çıktıları nasıl kullandığınızdan siz sorumlusunuz. Yasaklı çıktı veya kötüye kullanımı " +
+            SUPPORT_EMAIL +
+            " adresine bildirin.",
         },
       ],
     },
@@ -332,7 +357,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "liability",
-      title: "18. Sorumluluğun sınırlandırılması [HUKUKİ İNCELEME GEREKLİ]",
+      title: "18. Sorumluluğun sınırlandırılması",
       blocks: [
         {
           type: "p",
@@ -364,15 +389,15 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "governing-law",
-      title: "20. Uygulanacak hukuk ve uyuşmazlıklar [HUKUK MÜŞAVİRLİĞİ TEYİDİ]",
+      title: "20. Uygulanacak hukuk ve uyuşmazlıklar",
       blocks: [
         {
           type: "p",
-          text: `Bu Koşullar geçici olarak ${GOVERNING_LAW_PROVISIONAL} hukukuna tabidir. ${VENUE_PROVISIONAL} mahkemeleri münhasır olmayan yetkiye sahiptir; zorunlu tüketici hukukunun ikamet ettiğiniz ülkede veya başka zorunlu bir forumda dava açma hakkı verdiği durumlar saklıdır. Bu geçici tercih, işleten tüzel kişinin merkez yetki alanının hukuk müşavirliği tarafından teyidine tabidir.`,
+          text: `Bu Koşullar ${GOVERNING_LAW} hukukuna tabidir. ${VENUE} mahkemeleri ve icra daireleri münhasır olmayan yetkiye sahiptir. Tüketiciyseniz bu seçim, ikamet ettiğiniz ülkenin emredici hukukunun sağladığı korumayı ve orada dava açma hakkınızı ortadan kaldırmaz; Türkiye'deki tüketiciler her yıl belirlenen parasal sınırlar içinde yerleşim yerlerindeki Tüketici Hakem Heyetine veya Tüketici Mahkemesine de başvurabilir.`,
         },
         {
           type: "p",
-          text: `Önce 30 gün içinde gayriresmî çözüm denemek için ${SUPPORT_EMAIL} adresinden iletişime geçin. Kaify Ai bu Koşullarda küresel bir toplu dava feragati veya zorunlu ABD tarzı tahkim dayatmaz. Herhangi bir tahkim veya toplu dava hükmü yalnızca varsa hukuk müşavirliği onaylı bölgesel eklerde yer alır.`,
+          text: `Önce 30 gün içinde gayriresmî çözüm denemek için ${SUPPORT_EMAIL} adresinden iletişime geçin. Bu Koşullar zorunlu tahkim hükmü veya toplu davadan feragat hükmü içermez.`,
         },
       ],
     },

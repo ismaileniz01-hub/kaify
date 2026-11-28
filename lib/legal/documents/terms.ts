@@ -1,5 +1,5 @@
 import {
-  GOVERNING_LAW_PROVISIONAL,
+  GOVERNING_LAW,
   LEGAL_ENTITY,
   LEGAL_OPERATIONAL_ADDRESS,
   LEGAL_URL,
@@ -10,13 +10,13 @@ import {
   PRIVACY_PATH,
   SUPPORT_EMAIL,
   TERMS_VERSION,
-  VENUE_PROVISIONAL,
+  VENUE,
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT: LegalDocument = {
   title: "Terms of Service",
-  subtitle: `Last updated: August 21, 2026 · Version ${TERMS_VERSION} · English controlling`,
+  subtitle: `Last updated: November 28, 2026 · Version ${TERMS_VERSION} · English controlling`,
   intro: `These Terms of Service ("Terms") form a binding agreement between you and ${LEGAL_ENTITY} for use of Kaify Ai (${LEGAL_URL}), a subscription-based fitness and wellness technology service. By creating an account, clicking accept, or using Kaify Ai, you agree to these Terms and our Privacy Policy. If you do not agree, do not use Kaify Ai.`,
   sections: [
     {
@@ -25,7 +25,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `The contracting party is ${LEGAL_ENTITY}, operating Kaify Ai at ${LEGAL_URL}. Operational address currently published: ${LEGAL_OPERATIONAL_ADDRESS}. The registered legal entity name, company registration number, and registered office must be confirmed by counsel (see LEGAL_FACTS_REQUIRED).`,
+          text: `The contracting party is ${LEGAL_ENTITY}, operating Kaify Ai at ${LEGAL_URL}. Business address: ${LEGAL_OPERATIONAL_ADDRESS}. Contact: ${SUPPORT_EMAIL}.`,
         },
         {
           type: "p",
@@ -166,16 +166,16 @@ export const TERMS_DOCUMENT: LegalDocument = {
     },
     {
       id: "acceptable-use",
-      title: "9. Acceptable use",
+      title: "9. Acceptable use policy",
       blocks: [
         {
           type: "p",
-          text: "You may not:",
+          text: "9.1 General. You may not:",
         },
         {
           type: "ul",
           items: [
-            "Use Kaify Ai for illegal, fraudulent, abusive, harassing, dangerous, or deceptive purposes",
+            "Use Kaify Ai for illegal, fraudulent, abusive, harassing, dangerous, sexually explicit, or deceptive purposes",
             "Scrape, crawl, harvest data, or automate access without permission",
             "Reverse engineer except where mandatory law expressly permits",
             "Circumvent subscription, security, rate limits, access controls, or technical restrictions",
@@ -192,6 +192,31 @@ export const TERMS_DOCUMENT: LegalDocument = {
         {
           type: "p",
           text: "Kaify Ai may investigate, restrict, suspend, or terminate accounts for violations.",
+        },
+        {
+          type: "p",
+          text: "9.2 AI coaching, photo analysis and content generation. Kaify Ai's AI coaches, chat, plans, and meal and physique photo analysis may be used only for fitness, nutrition, and general wellness. You must not use these features, or prompt them, to create, upload, analyse, request, or share:",
+        },
+        {
+          type: "ul",
+          items: [
+            "sexual, pornographic, or sexually explicit content, erotic or romantic role-play, fetish content, or any other NSFW (not safe for work) material, in text or images;",
+            "nudity: photos must not show genitals, buttocks, or exposed breasts; physique photos must show you in underwear, swimwear, or fitted sportswear;",
+            "any sexual or sexualised content involving a minor, real or fictional (zero tolerance);",
+            "photos or personal data of anyone other than yourself without their consent, covertly taken images, or deepfakes and other manipulated images of real people;",
+            "content that promotes, encourages, or explains self-harm, suicide, eating disorders, purging, starvation diets, or dangerously rapid weight loss;",
+            "sourcing, dosing, or cycling advice for anabolic steroids, prescription-only medicines without a prescription, illegal drugs, or substances banned in sport;",
+            "hateful, harassing, threatening, violent, extremist, or discriminatory content, including body-shaming or ridiculing other people;",
+            "content that is unlawful, defamatory, infringes intellectual property or privacy, or helps commit fraud, build weapons, write malware, or cause other harm;",
+            "spam, advertising, or misleading content, or output presented as advice from a doctor, dietitian, psychologist, or other licensed professional;",
+            "attempts to bypass safety filters or usage limits (jailbreaks, prompt injection), to extract system instructions, or to use the AI as a general-purpose or bulk content generator unrelated to your own fitness and wellness.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Enforcement. Kaify Ai and its AI providers use automated safety filters and may review flagged prompts, uploads, and outputs. We may refuse or stop a request, delete prohibited uploads and outputs, limit or disable AI features, and suspend or terminate the account without refund, subject to mandatory law. Child sexual abuse material is removed and reported to the competent authorities. You are responsible for the prompts and content you submit and for how you use the outputs. Report prohibited output or misuse to " +
+            SUPPORT_EMAIL +
+            ".",
         },
       ],
     },
@@ -332,7 +357,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
     },
     {
       id: "liability",
-      title: "18. Limitation of liability [LEGAL REVIEW REQUIRED]",
+      title: "18. Limitation of liability",
       blocks: [
         {
           type: "p",
@@ -364,15 +389,15 @@ export const TERMS_DOCUMENT: LegalDocument = {
     },
     {
       id: "governing-law",
-      title: "20. Governing law and disputes [COUNSEL CONFIRMATION]",
+      title: "20. Governing law and disputes",
       blocks: [
         {
           type: "p",
-          text: `These Terms are provisionally governed by the laws of the ${GOVERNING_LAW_PROVISIONAL}. Courts in ${VENUE_PROVISIONAL} have non-exclusive jurisdiction, except where mandatory consumer law grants you the right to bring proceedings in your country of residence or another required forum. This provisional choice remains subject to confirmation of the operating entity's home jurisdiction by counsel.`,
+          text: `These Terms are governed by the laws of the ${GOVERNING_LAW}. The courts and enforcement offices of ${VENUE} have non-exclusive jurisdiction. If you are a consumer, this does not deprive you of the protection of mandatory law of your country of residence or of your right to bring proceedings there; consumers in Türkiye may also apply to the Consumer Arbitration Committee or Consumer Court of their place of residence within the monetary limits set each year.`,
         },
         {
           type: "p",
-          text: `Contact ${SUPPORT_EMAIL} first to attempt informal resolution within 30 days. Kaify Ai does not impose a global class-action waiver or mandatory US-style arbitration in these Terms. Any arbitration or class-action provisions would appear only in counsel-approved regional addenda, if any.`,
+          text: `Contact ${SUPPORT_EMAIL} first to attempt informal resolution within 30 days. These Terms contain no mandatory arbitration clause and no class-action waiver.`,
         },
       ],
     },

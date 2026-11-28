@@ -19,7 +19,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Data controller for Kaify Ai product data: ${LEGAL_ENTITY}. Operational address currently published: ${LEGAL_OPERATIONAL_ADDRESS}. Formal registered company name, registration number, DPO (if appointed), and EU/UK representative remain subject to counsel confirmation.`,
+          text: `Data controller for Kaify Ai product data: ${LEGAL_ENTITY}. Business address: ${LEGAL_OPERATIONAL_ADDRESS}. All privacy and data-protection requests can be sent to the contact below.`,
         },
         {
           type: "p",
@@ -159,7 +159,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Data may be processed in the EEA, UK, US, Türkiye, and other countries where providers operate. Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. DeepSeek-related transfers require ongoing counsel review.",
+          text: "Data may be processed in the EEA, UK, US, Türkiye, and other countries where providers operate. Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers, including DeepSeek, on a regular basis.",
         },
       ],
     },

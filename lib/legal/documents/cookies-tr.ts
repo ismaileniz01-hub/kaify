@@ -85,7 +85,7 @@ export const COOKIES_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Sentry hata izleme, güvenilirlik ve güvenlik için başlatılır. Hizmeti çalıştırmak için operasyonel gereklilik olarak değerlendirilir; yapılandırıldığı yerlerde yükler belirgin kişisel verilerden arındırılır. Hukuk müşavirliği belirli bir yetki alanında Sentry'yi zorunlu olmayan olarak sınıflandırırsa yükleme rıza arkasına alınmalıdır — LEGAL_IMPLEMENTATION_CHECKLIST'te izlenir.",
+          text: "Sentry hata izleme, güvenilirlik ve güvenlik için başlatılır. Hizmeti çalıştırmak için operasyonel gereklilik olarak değerlendirilir; yapılandırıldığı yerlerde yükler belirgin kişisel verilerden arındırılır.",
         },
       ],
     },

@@ -17,7 +17,7 @@ import { buildSitemap } from "@/lib/seo/sitemap";
 
 describe("legal document pack v2", () => {
   it("bumps versions for re-consent", () => {
-    expect(TERMS_VERSION).toBe("2.0.0");
+    expect(TERMS_VERSION).toBe("2.1.0");
     expect(PRIVACY_VERSION).toBe("2026-08-22");
     expect(COOKIES_VERSION).toBe("2026-08-21");
   });
@@ -28,7 +28,6 @@ describe("legal document pack v2", () => {
     expect(blob).toContain("Merchant of Record");
     expect(blob).toContain("16");
     expect(blob).toContain(PADDLE_BUYER_TERMS_URL);
-    expect(blob).toContain("LEGAL REVIEW REQUIRED");
     expect(blob).toMatch(/not a healthcare provider/i);
   });
 
