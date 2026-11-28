@@ -34,7 +34,7 @@ export const COOKIES_DOCUMENT_TR: LegalDocument = {
             "kaify-lang — dil tercihi (çerez ve/veya localStorage)",
             "kaify_cookie_consent — çerez tercihinizi, sürümü ve zaman damgasını saklar (localStorage)",
             "kaify_legal_pending — geçici kimlik doğrulama öncesi Koşul/Gizlilik kabul eşitlemesi (localStorage)",
-            "Paddle Checkout teknolojileri — talep ettiğiniz ödemeyi açmak ve güvenceye almak için gerekli (üçüncü taraf; satıcı kontrollü)",
+            "Creem Checkout teknolojileri — talep ettiğiniz ödemeyi açmak ve güvenceye almak için gerekli (üçüncü taraf; satıcı kontrollü)",
           ],
         },
       ],
@@ -85,7 +85,7 @@ export const COOKIES_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Sentry hata izleme, güvenilirlik ve güvenlik için başlatılır. Hizmeti çalıştırmak için operasyonel gereklilik olarak değerlendirilir; yapılandırıldığı yerlerde yükler belirgin kişisel verilerden arındırılır. Hukuk müşavirliği belirli bir yetki alanında Sentry'yi zorunlu olmayan olarak sınıflandırırsa yükleme rıza arkasına alınmalıdır — LEGAL_IMPLEMENTATION_CHECKLIST'te izlenir.",
+          text: "Sentry hata izleme, güvenilirlik ve güvenlik için başlatılır. Hizmeti çalıştırmak için operasyonel gereklilik olarak değerlendirilir; yapılandırıldığı yerlerde yükler belirgin kişisel verilerden arındırılır.",
         },
       ],
     },

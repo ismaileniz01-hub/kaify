@@ -80,6 +80,13 @@ describe("middleware security contracts", () => {
         join(process.cwd(), "app", "(app)", "login", "loading.tsx"),
       ),
     ).toBe(false);
+    // A text-less skeleton fallback made /login paint nothing until the
+    // streamed content was revealed (Lighthouse NO_FCP in CI).
+    expect(
+      existsSync(
+        join(process.cwd(), "app", "(app)", "login", "(form)", "loading.tsx"),
+      ),
+    ).toBe(false);
     expect(
       existsSync(
         join(process.cwd(), "app", "(app)", "welcome", "loading.tsx"),

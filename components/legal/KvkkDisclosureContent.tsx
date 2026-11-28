@@ -46,8 +46,8 @@ export function KvkkDisclosureContent() {
           </li>
           <li>İşlem güvenliği: IP, oturum, cihaz bilgisi</li>
           <li>
-            Ödeme: abonelik durumu ve fatura e-postası (tam kart verisi Paddle&apos;da;
-            Paddle işlemde bağımsız kontrolör olarak hareket edebilir)
+            Ödeme: abonelik durumu ve fatura e-postası (tam kart verisi Creem&apos;de;
+            Creem işlemde bağımsız kontrolör olarak hareket edebilir)
           </li>
         </ul>
       </section>
@@ -71,7 +71,7 @@ export function KvkkDisclosureContent() {
       <section id="aktarim" className="mb-10">
         <h2>5. Aktarım</h2>
         <p className="text-zinc-300">
-          Veriler Supabase, Vercel, Google Gemini, DeepSeek, Sentry, Paddle,
+          Veriler Supabase, Vercel, Google Gemini, DeepSeek, Sentry, Creem,
           Upstash, Firebase/Web Push ve benzeri alt işleyicilere aktarılabilir.
           Yurt dışı aktarımda KVKK m.9 ve uygulanabilir güvenceler değerlendirilir;
           DeepSeek aktarımları özel hukuki inceleme gerektirir.

@@ -34,7 +34,7 @@ export const COOKIES_DOCUMENT: LegalDocument = {
             "kaify-lang — locale preference (cookie and/or localStorage)",
             "kaify_cookie_consent — stores your cookie choice, version, and timestamp (localStorage)",
             "kaify_legal_pending — temporary pre-auth Terms/Privacy acceptance sync (localStorage)",
-            "Paddle Checkout technologies — necessary to open and secure a checkout you request (third-party; vendor-controlled)",
+            "Creem Checkout technologies — necessary to open and secure a checkout you request (third-party; vendor-controlled)",
           ],
         },
       ],
@@ -85,7 +85,7 @@ export const COOKIES_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Sentry error monitoring initializes for reliability and security. It is treated as an operational necessity for running the service; payloads are scrubbed of obvious PII where configured. If counsel classifies Sentry as non-essential in a specific jurisdiction, loading must be gated behind consent — tracked in LEGAL_IMPLEMENTATION_CHECKLIST.",
+          text: "Sentry error monitoring initializes for reliability and security. It is treated as an operational necessity for running the service; payloads are scrubbed of obvious PII where configured.",
         },
       ],
     },

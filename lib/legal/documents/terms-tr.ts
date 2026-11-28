@@ -1,22 +1,23 @@
 import {
-  GOVERNING_LAW_PROVISIONAL,
+  GOVERNING_LAW,
   LEGAL_ENTITY,
   LEGAL_OPERATIONAL_ADDRESS,
   LEGAL_URL,
-  PADDLE_BUYER_TERMS_URL,
-  PADDLE_PRIVACY_URL,
-  PADDLE_REFUND_POLICY_URL,
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_PRIVACY_URL,
+  PAYMENT_CUSTOMER_PORTAL_URL,
   PRIVACY_EMAIL,
   PRIVACY_PATH,
+  REFUND_PATH,
   SUPPORT_EMAIL,
   TERMS_VERSION,
-  VENUE_PROVISIONAL,
+  VENUE,
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT_TR: LegalDocument = {
   title: "Kullanım Koşulları",
-  subtitle: `Son güncelleme: 21 Ağustos 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
+  subtitle: `Son güncelleme: 28 Kasım 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
   intro: `Bu Kullanım Koşulları ("Koşullar"), abonelik tabanlı bir fitness ve wellness teknoloji hizmeti olan Kaify Ai (${LEGAL_URL}) kullanımınız için sizinle ${LEGAL_ENTITY} arasında bağlayıcı bir sözleşme oluşturur. Hesap oluşturarak, kabul ederek veya Kaify Ai'ı kullanarak bu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız Kaify Ai'ı kullanmayın. Bu Türkçe metin kolaylık içindir; zorunlu yerel dil kurallarının geçerli olduğu durumlar dışında İngilizce metin esas alınır.`,
   sections: [
     {
@@ -25,7 +26,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Sözleşme tarafı, Kaify Ai'ı ${LEGAL_URL} adresinde işleten ${LEGAL_ENTITY}'dır. Halen yayımlanan operasyonel adres: ${LEGAL_OPERATIONAL_ADDRESS}. Tescilli tüzel kişi unvanı, şirket sicil numarası ve tescilli merkez, hukuk müşavirliği tarafından teyit edilmelidir (bkz. LEGAL_FACTS_REQUIRED).`,
+          text: `Sözleşme tarafı, Kaify Ai'ı ${LEGAL_URL} adresinde işleten ${LEGAL_ENTITY}'dır. İş adresi: ${LEGAL_OPERATIONAL_ADDRESS}. İletişim: ${SUPPORT_EMAIL}.`,
         },
         {
           type: "p",
@@ -33,7 +34,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
         },
         {
           type: "p",
-          text: "Paddle (Kayıtlı Satıcı / Merchant of Record olarak hareket eden ilgili Paddle grup şirketi) ödeme işlemlerini yürütür. Paddle, Kaify Ai'ın fitness içeriğinin, AI koçlarının veya ürün işlevselliğinin sağlayıcısı değildir.",
+          text: "Creem (Armitage Labs OÜ tarafından işletilen, Kayıtlı Satıcı / Merchant of Record olarak hareket eden ödeme sağlayıcısı) ödeme işlemlerini yürütür. Creem, Kaify Ai'ın fitness içeriğinin, AI koçlarının veya ürün işlevselliğinin sağlayıcısı değildir.",
         },
       ],
     },
@@ -61,7 +62,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Hesap oluşturup bu Koşulları kabul ettiğinizde (onay kutusu veya eşdeğer kontrol dahil) Kaify Ai ile sözleşme kurarsınız. Abonelik satın alımı ayrıca Paddle'ın Alıcı Koşulları kapsamında Paddle ile bir ödeme işlemi oluşturur. Kabulün elektronik kayıtları (sürüm, zaman damgası ve ilgili deliller) Gizlilik Politikamızda açıklandığı şekilde saklanabilir.",
+          text: "Hesap oluşturup bu Koşulları kabul ettiğinizde (onay kutusu veya eşdeğer kontrol dahil) Kaify Ai ile sözleşme kurarsınız. Abonelik satın alımı ayrıca Creem'in Alıcı Koşulları kapsamında Creem ile bir ödeme işlemi oluşturur. Kabulün elektronik kayıtları (sürüm, zaman damgası ve ilgili deliller) Gizlilik Politikamızda açıklandığı şekilde saklanabilir.",
         },
       ],
     },
@@ -117,7 +118,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (görüntü analizi için Google Gemini ve sohbet koçluğu için DeepSeek gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez.",
+          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (görüntü analizi için Google Gemini ve sohbet koçluğu için DeepSeek gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Google, DeepSeek veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
         },
         {
           type: "ul",
@@ -166,16 +167,16 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "acceptable-use",
-      title: "9. Kabul edilebilir kullanım",
+      title: "9. Kabul edilebilir kullanım politikası",
       blocks: [
         {
           type: "p",
-          text: "Şunları yapamazsınız:",
+          text: "9.1 Genel. Şunları yapamazsınız:",
         },
         {
           type: "ul",
           items: [
-            "Kaify Ai'ı yasa dışı, dolandırıcılık, kötüye kullanım, taciz, tehlikeli veya aldatıcı amaçlarla kullanmak",
+            "Kaify Ai'ı yasa dışı, dolandırıcılık, kötüye kullanım, taciz, tehlikeli, müstehcen veya aldatıcı amaçlarla kullanmak",
             "İzin olmadan veri kazımak, taramak, hasat etmek veya erişimi otomatikleştirmek",
             "Zorunlu hukukun açıkça izin verdiği durumlar dışında tersine mühendislik yapmak",
             "Abonelik, güvenlik, hız sınırları, erişim kontrolleri veya teknik kısıtlamaları aşmak",
@@ -186,12 +187,38 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
             "Uygulanabilir olduğu yerlerde yazılı izin olmadan rakip ürün geliştirmek veya kıyaslamak için Kaify Ai'ı kullanmak",
             "Veri kümeleri, antrenman kütüphaneleri, istemler, çıktı koleksiyonları veya modeller çıkarmak",
             "Kaify Ai'ı klinik veya acil karar verme için kullanmak",
+            "Yapay zekâ koçlarını arkadaş, dost, romantik veya cinsel partner olarak ya da ilişki veya duygusal bağımlılık rol yapması için kullanmak; koçlar yalnızca fitness ve beslenme koçluğu araçlarıdır",
             "Chargeback dolandırıcılığı, iade kötüye kullanımı veya promosyon kötüye kullanımı yapmak",
           ],
         },
         {
           type: "p",
           text: "Kaify Ai ihlaller için soruşturma yapabilir, hesapları kısıtlayabilir, askıya alabilir veya sonlandırabilir.",
+        },
+        {
+          type: "p",
+          text: "9.2 Yapay zekâ koçluğu, fotoğraf analizi ve içerik üretimi. Kaify Ai'ın yapay zekâ koçları, sohbeti, planları ile öğün ve vücut fotoğrafı analizi yalnızca fitness, beslenme ve genel sağlıklı yaşam amacıyla kullanılabilir. Bu özellikleri aşağıdakileri oluşturmak, yüklemek, analiz ettirmek, istemek veya paylaşmak için kullanamaz ve bu yönde komut veremezsiniz:",
+        },
+        {
+          type: "ul",
+          items: [
+            "metin veya görsel olarak cinsel, pornografik veya müstehcen içerik, erotik ya da romantik rol yapma, fetiş içerik veya diğer her türlü NSFW (uygunsuz) materyal;",
+            "çıplaklık: fotoğraflar cinsel organ, kalça veya açık göğüs göstermemelidir; vücut fotoğraflarında iç çamaşırı, mayo veya dar spor kıyafeti giymiş olmanız gerekir;",
+            "gerçek veya kurgusal, reşit olmayan birini içeren her türlü cinsel veya cinselleştirilmiş içerik (sıfır tolerans);",
+            "kendiniz dışındaki kişilerin rızası olmadan fotoğrafları veya kişisel verileri, gizlice çekilmiş görseller ya da gerçek kişilere ait deepfake ve manipüle edilmiş görseller;",
+            "kendine zarar vermeyi, intiharı, yeme bozukluklarını, kusmayı, açlık diyetlerini veya tehlikeli hızlı kilo vermeyi teşvik eden ya da anlatan içerik;",
+            "anabolik steroidler, reçetesiz reçeteli ilaçlar, yasa dışı uyuşturucular veya sporda yasaklı maddeler için temin, doz veya kür tavsiyesi;",
+            "nefret söylemi, taciz, tehdit, şiddet, aşırıcılık veya ayrımcılık içeren içerik; başkalarının bedeniyle alay etmek dahil;",
+            "hukuka aykırı, karalayıcı, fikri mülkiyet veya gizlilik haklarını ihlal eden ya da dolandırıcılığa, silah yapımına, zararlı yazılıma veya başka bir zarara yardım eden içerik;",
+            "spam, reklam veya yanıltıcı içerik ya da doktor, diyetisyen, psikolog veya başka bir lisanslı uzman tavsiyesi gibi sunulan çıktılar;",
+            "güvenlik filtrelerini veya kullanım sınırlarını aşma girişimleri (jailbreak, istem enjeksiyonu), sistem talimatlarını ele geçirme ya da yapay zekâyı kendi fitness ve sağlıklı yaşamınızla ilgisiz genel amaçlı veya toplu içerik üreticisi olarak kullanma.",
+          ],
+        },
+        {
+          type: "p",
+          text: "Yaptırımlar. Kaify Ai ve yapay zekâ sağlayıcıları otomatik güvenlik filtreleri kullanır ve işaretlenen istemleri, yüklemeleri ve çıktıları inceleyebilir. Bir talebi reddedebilir veya durdurabilir, yasaklı yüklemeleri ve çıktıları silebilir, yapay zekâ özelliklerini kısıtlayabilir veya kapatabilir ve emredici mevzuat saklı kalmak kaydıyla hesabı iade yapmaksızın askıya alabilir veya sonlandırabiliriz. Çocukların cinsel istismarı içeren materyal kaldırılır ve yetkili makamlara bildirilir. Gönderdiğiniz istem ve içeriklerden ve çıktıları nasıl kullandığınızdan siz sorumlusunuz. Yasaklı çıktı veya kötüye kullanımı " +
+            SUPPORT_EMAIL +
+            " adresine bildirin.",
         },
       ],
     },
@@ -221,29 +248,29 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "paddle",
-      title: "12. Paddle ve ödeme yapısı",
+      title: "12. Creem ve ödeme yapısı",
       blocks: [
         {
           type: "p",
-          text: "İki ilişki geçerlidir: (1) Kaify Ai ürünü ve hizmeti sağlar ve lisanslar; (2) Paddle, ödeme işlemi için Kayıtlı Satıcı (Merchant of Record) ve yetkili yeniden satıcı olarak hareket eder. Satın alma ilgili Paddle tüzel kişisi tarafından işlenir. Ödeme işlemlerine Paddle'ın Alıcı Koşulları, İade Politikası ve Gizlilik Bildirimi uygulanır:",
+          text: "İki ilişki geçerlidir: (1) Kaify Ai ürünü ve hizmeti sağlar ve lisanslar; (2) Creem, ödeme işlemi için Kayıtlı Satıcı (Merchant of Record) ve yetkili yeniden satıcı olarak hareket eder. Satın alma Creem tarafından işlenir. Ödeme işlemlerine Creem'in Alıcı Koşulları ve Gizlilik Bildirimi uygulanır; iadeler Kaify Ai İade Politikasına tabidir:",
         },
         {
           type: "ul",
           items: [
-            `Alıcı Koşulları: ${PADDLE_BUYER_TERMS_URL}`,
-            `İade Politikası: ${PADDLE_REFUND_POLICY_URL}`,
-            `Gizlilik Bildirimi: ${PADDLE_PRIVACY_URL}`,
+            `Alıcı Koşulları: ${PAYMENT_BUYER_TERMS_URL}`,
+            `İade Politikası: ${LEGAL_URL}${REFUND_PATH}`,
+            `Gizlilik Bildirimi: ${PAYMENT_PRIVACY_URL}`,
           ],
         },
         {
           type: "ul",
           items: [
-            "Paddle uygulanabilir vergileri hesaplayıp tahsil edebilir ve makbuz düzenleyebilir.",
-            "Paddle desteklenen ödeme yöntemlerini yönetir; kimlik doğrulama, dolandırıcılık önleme, yeniden deneme ve chargeback prosedürleri kullanabilir.",
+            "Creem uygulanabilir vergileri hesaplayıp tahsil edebilir ve makbuz düzenleyebilir.",
+            "Creem desteklenen ödeme yöntemlerini yönetir; kimlik doğrulama, dolandırıcılık önleme, yeniden deneme ve chargeback prosedürleri kullanabilir.",
             "Kaify Ai genellikle tam ödeme kartı numaralarını veya tam kart ayrıntılarını almaz.",
-            "Paddle'daki faturalama ve iletişim bilgilerinizi güncel tutun.",
-            "İşlem uyuşmazlıkları, iadeler ve faturalama desteği Paddle'a yönlendirilebilir (paddle.net dahil).",
-            "Kaify Ai ürün erişimi konularında yardımcı olabilir ancak Paddle'ın yasal veya ödeme yükümlülüklerini geçersiz kılamaz.",
+            "Creem'deki faturalama ve iletişim bilgilerinizi güncel tutun.",
+            `İşlem uyuşmazlıkları, iadeler ve faturalama desteği Creem'e yönlendirilebilir (Creem müşteri portalı ${PAYMENT_CUSTOMER_PORTAL_URL} dahil).`,
+            "Kaify Ai ürün erişimi konularında yardımcı olabilir ancak Creem'in yasal veya ödeme yükümlülüklerini geçersiz kılamaz.",
           ],
         },
       ],
@@ -254,21 +281,21 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Ücretli planlar (ödeme ve fiyatlandırma sayfasında gösterilen adlar, aralıklar ve fiyatlar) yenilemeden önce iptal edilmedikçe otomatik yenilenir. Ücretler her fatura döneminin başında ve ücretli plana başladığınızda tahsil edilir. Vergiler, para birimi ve yerel fiyatlandırma bölgeye göre değişebilir ve Paddle Checkout'ta gösterilir.",
+          text: "Ücretli planlar (ödeme ve fiyatlandırma sayfasında gösterilen adlar, aralıklar ve fiyatlar) yenilemeden önce iptal edilmedikçe otomatik yenilenir. Ücretler her fatura döneminin başında ve ücretli plana başladığınızda tahsil edilir. Vergiler, para birimi ve yerel fiyatlandırma bölgeye göre değişebilir ve Creem Checkout'ta gösterilir.",
         },
         {
           type: "ul",
           items: [
-            "İptal için Paddle Müşteri Portalı / Ayarlar'daki Faturalamayı yönet (veya Kaify Ai'ın açıkladığı diğer yöntemler) kullanılır.",
+            "İptal için Creem Müşteri Portalı / Ayarlar'daki Faturalamayı yönet (veya Kaify Ai'ın açıkladığı diğer yöntemler) kullanılır.",
             "İptal genellikle gelecek yenilemeyi durdurur; erişim, anında iptalin geçerli olduğu durumlar (örneğin hesap silme) dışında genellikle ödenen dönemin sonuna kadar devam eder.",
             "Başarısız ödemeler gecikmiş durum, yeniden denemeler, yapılandırılmışsa süre tanıma ve ücretli özelliklerin kaybına yol açabilir.",
-            "Yükseltme, düşürme, duraklatma ve orantılı ücretlendirme Paddle Billing kurallarına ve onay öncesi gösterilen önizlemeye tabidir.",
+            "Yükseltme, düşürme, duraklatma ve orantılı ücretlendirme Creem'in faturalama kurallarına ve onay öncesi gösterilen önizlemeye tabidir.",
             "Sanal öğeler (mücevherler, kozmetikler) yalnızca uygulama içi kullanım için lisanslanır; nakit değeri yoktur, devredilemez ve sonlandırmada kaybedilebilir.",
           ],
         },
         {
           type: "p",
-          text: "Hesap silme, abonelik iptalinden ayrıdır. Hesabınızı silmek, teknik olarak başarılı olduğunda canlı Paddle aboneliklerini derhal iptal eder; ardından hesap verilerini Gizlilik Politikamız ve silme belgelerinde açıklandığı gibi siler. Silme otomatik olarak iade oluşturmaz.",
+          text: "Hesap silme, abonelik iptalinden ayrıdır. Hesabınızı silmek, teknik olarak başarılı olduğunda canlı Creem aboneliklerini derhal iptal eder; ardından hesap verilerini Gizlilik Politikamız ve silme belgelerinde açıklandığı gibi siler. Silme otomatik olarak iade oluşturmaz.",
         },
       ],
     },
@@ -278,11 +305,11 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Yürürlükteki hukuk veya Paddle'ın bağlayıcı politikalarının gerektirdiği durumlar dışında ödemeler iade edilemez ve değiştirilemez. İptal genellikle gelecek yenilemeyi engeller ancak tamamlanmış bir fatura dönemini geriye dönük iade etmez.",
+          text: "Yürürlükteki hukuk veya Creem'in bağlayıcı politikalarının gerektirdiği durumlar dışında ödemeler iade edilemez ve değiştirilemez. İptal genellikle gelecek yenilemeyi engeller ancak tamamlanmış bir fatura dönemini geriye dönük iade etmez.",
         },
         {
           type: "p",
-          text: "İadeler ve yasal cayma / düşünme süresi hakları (dijital içerik veya hizmetlere uygulanabildiği yerlerde) Paddle'ın Alıcı Koşulları ve İade Politikası kapsamında işlenir. Kaify Ai takdirî yardım sağlayabilir ancak yürürlükteki hukuk ve Paddle'ın onaylı süreci dışında iade vaat etmez. Dolandırıcılık, kötüye kullanım, manipülasyon veya tekrarlayan iade suistimali için iadeler, yasaya tabi olarak reddedilebilir. Başarılı bir iade veya chargeback, ilgili ücretli erişimin askıya alınması veya kaldırılmasıyla sonuçlanabilir.",
+          text: `İadeler ve yasal cayma / düşünme süresi hakları (dijital içerik veya hizmetlere uygulanabildiği yerlerde) Kaify Ai İade Politikası (${LEGAL_URL}${REFUND_PATH}) ve Creem'in Alıcı Koşulları kapsamında yürütülür. Kaify Ai takdirî yardım sağlayabilir ancak yürürlükteki hukuk ve Creem'in onaylı süreci dışında iade vaat etmez. Dolandırıcılık, kötüye kullanım, manipülasyon veya tekrarlayan iade suistimali için iadeler, yasaya tabi olarak reddedilebilir. Başarılı bir iade veya chargeback, ilgili ücretli erişimin askıya alınması veya kaldırılmasıyla sonuçlanabilir.`,
         },
         {
           type: "p",
@@ -296,11 +323,11 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai yeni planlar sunabilir ve gelecek fatura dönemleri için abonelik fiyatlarını değiştirebilir. Fiyat değişiklikleri zaten ödenmiş bir fatura dönemini geriye dönük etkilemez. Mevcut yinelenen bir abonelik için artan fiyat, Kaify Ai, Paddle veya her ikisi aracılığıyla bildirimin ardından gelecek bir yenilemede yürürlüğe girebilir. Yürürlükteki hukuk olumlu onay gerektiriyorsa, artan fiyat bu onay olmadan tahsil edilmez. Yeni fiyatı kabul etmezseniz abonelik Kaify Ai'ın izin verdiği yerde mevcut fiyatta kalabilir veya o sıradaki fatura döneminin sonunda sona erebilir. Yeni fiyat yürürlüğe girmeden önce iptal edebilirsiniz. Vergiler, döviz çevrimi ve ödeme yöntemi ücretleri izin verilen yerlerde bağımsız olarak değişebilir.",
+          text: "Kaify Ai yeni planlar sunabilir ve gelecek fatura dönemleri için abonelik fiyatlarını değiştirebilir. Fiyat değişiklikleri zaten ödenmiş bir fatura dönemini geriye dönük etkilemez. Mevcut yinelenen bir abonelik için artan fiyat, Kaify Ai, Creem veya her ikisi aracılığıyla bildirimin ardından gelecek bir yenilemede yürürlüğe girebilir. Yürürlükteki hukuk olumlu onay gerektiriyorsa, artan fiyat bu onay olmadan tahsil edilmez. Yeni fiyatı kabul etmezseniz abonelik Kaify Ai'ın izin verdiği yerde mevcut fiyatta kalabilir veya o sıradaki fatura döneminin sonunda sona erebilir. Yeni fiyat yürürlüğe girmeden önce iptal edebilirsiniz. Vergiler, döviz çevrimi ve ödeme yöntemi ücretleri izin verilen yerlerde bağımsız olarak değişebilir.",
         },
         {
           type: "p",
-          text: "Yeni bir katalog fiyatı oluşturmak mevcut abonelikleri otomatik değiştirmez. Güncellemeler uygun Paddle Billing sürecini kullanmalıdır. Kaify Ai, kullanıcı başlatımlı plan değişikliklerinden önce orantılı ücretlendirmeyi önizlemelidir. Koşul metni tek başına gerekli bildirimlerin veya onayın yerine geçmez.",
+          text: "Yeni bir katalog fiyatı oluşturmak mevcut abonelikleri otomatik değiştirmez. Güncellemeler uygun Creem faturalama sürecini kullanmalıdır. Kaify Ai, kullanıcı başlatımlı plan değişikliklerinden önce orantılı ücretlendirmeyi önizlemelidir. Koşul metni tek başına gerekli bildirimlerin veya onayın yerine geçmez.",
         },
       ],
     },
@@ -310,7 +337,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai; Koşul ihlalleri, ödeme yapılmaması, chargeback veya şüpheli ödeme kötüye kullanımı, dolandırıcılık veya güvenlik tehditleri, tehlikeli veya yasa dışı davranış, fikri mülkiyet kötüye kullanımı, Paddle talepleri, yasal veya düzenleyici yükümlülükler, Kaify Ai/kullanıcılar/üçüncü taraflara risk, açıklanan yerlerde uzun süreli hareketsizlik veya hizmetin sonlandırılması nedeniyle erişimi askıya alabilir veya sonlandırabilir. Ciddi güvenlik, dolandırıcılık, güvenlik veya yasal tehditlerde derhal işlem yapılabilir. Makul ve yasal olarak gerekli olduğunda Kaify Ai bildirim yapar ve " +
+          text: "Kaify Ai; Koşul ihlalleri, ödeme yapılmaması, chargeback veya şüpheli ödeme kötüye kullanımı, dolandırıcılık veya güvenlik tehditleri, tehlikeli veya yasa dışı davranış, fikri mülkiyet kötüye kullanımı, Creem talepleri, yasal veya düzenleyici yükümlülükler, Kaify Ai/kullanıcılar/üçüncü taraflara risk, açıklanan yerlerde uzun süreli hareketsizlik veya hizmetin sonlandırılması nedeniyle erişimi askıya alabilir veya sonlandırabilir. Ciddi güvenlik, dolandırıcılık, güvenlik veya yasal tehditlerde derhal işlem yapılabilir. Makul ve yasal olarak gerekli olduğunda Kaify Ai bildirim yapar ve " +
             SUPPORT_EMAIL +
             " üzerinden itiraz kanalı sağlar.",
         },
@@ -332,11 +359,11 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "liability",
-      title: "18. Sorumluluğun sınırlandırılması [HUKUKİ İNCELEME GEREKLİ]",
+      title: "18. Sorumluluğun sınırlandırılması",
       blocks: [
         {
           type: "p",
-          text: `YASANIN İZİN VERDİĞİ AZAMİ ÖLÇÜDE ${LEGAL_ENTITY} VE KORUNAN BİREYLERİ İLE BAĞLI KURULUŞLARI; DOLAYLI, ARIZİ, ÖZEL, ÖRNEK NİTELİĞİNDE, CEZAİ VEYA SONUÇ OLARAK DOĞAN ZARARLARDAN; YA DA KÂR, GELİR, FIRSAT, İYİ NİYET, BEKLENEN TASARRUF, VERİ VEYA İŞ KESİNTİSİ KAYIPLARINDAN; YA DA TALİMATLARINIZ, HATALI KULLANICI VERİSİ, GÜVENSİZ EGZERSİZ SEÇİMLERİ, ÜÇÜNCÜ TARAF SİSTEMLERİ, İNTERNET ARIZALARI, PADDLE KESİNTİLERİ VEYA MÜCBİR SEBEP OLAYLARINDAN KAYNAKLANAN ZARARLARDAN SORUMLU DEĞİLDİR.`,
+          text: `YASANIN İZİN VERDİĞİ AZAMİ ÖLÇÜDE ${LEGAL_ENTITY} VE KORUNAN BİREYLERİ İLE BAĞLI KURULUŞLARI; DOLAYLI, ARIZİ, ÖZEL, ÖRNEK NİTELİĞİNDE, CEZAİ VEYA SONUÇ OLARAK DOĞAN ZARARLARDAN; YA DA KÂR, GELİR, FIRSAT, İYİ NİYET, BEKLENEN TASARRUF, VERİ VEYA İŞ KESİNTİSİ KAYIPLARINDAN; YA DA TALİMATLARINIZ, HATALI KULLANICI VERİSİ, GÜVENSİZ EGZERSİZ SEÇİMLERİ, ÜÇÜNCÜ TARAF SİSTEMLERİ, İNTERNET ARIZALARI, ÖDEME SAĞLAYICISI KESİNTİLERİ VEYA MÜCBİR SEBEP OLAYLARINDAN KAYNAKLANAN ZARARLARDAN SORUMLU DEĞİLDİR.`,
         },
         {
           type: "p",
@@ -364,15 +391,15 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
     },
     {
       id: "governing-law",
-      title: "20. Uygulanacak hukuk ve uyuşmazlıklar [HUKUK MÜŞAVİRLİĞİ TEYİDİ]",
+      title: "20. Uygulanacak hukuk ve uyuşmazlıklar",
       blocks: [
         {
           type: "p",
-          text: `Bu Koşullar geçici olarak ${GOVERNING_LAW_PROVISIONAL} hukukuna tabidir. ${VENUE_PROVISIONAL} mahkemeleri münhasır olmayan yetkiye sahiptir; zorunlu tüketici hukukunun ikamet ettiğiniz ülkede veya başka zorunlu bir forumda dava açma hakkı verdiği durumlar saklıdır. Bu geçici tercih, işleten tüzel kişinin merkez yetki alanının hukuk müşavirliği tarafından teyidine tabidir.`,
+          text: `Bu Koşullar ${GOVERNING_LAW} hukukuna tabidir. ${VENUE} mahkemeleri ve icra daireleri münhasır olmayan yetkiye sahiptir. Tüketiciyseniz bu seçim, ikamet ettiğiniz ülkenin emredici hukukunun sağladığı korumayı ve orada dava açma hakkınızı ortadan kaldırmaz; Türkiye'deki tüketiciler her yıl belirlenen parasal sınırlar içinde yerleşim yerlerindeki Tüketici Hakem Heyetine veya Tüketici Mahkemesine de başvurabilir.`,
         },
         {
           type: "p",
-          text: `Önce 30 gün içinde gayriresmî çözüm denemek için ${SUPPORT_EMAIL} adresinden iletişime geçin. Kaify Ai bu Koşullarda küresel bir toplu dava feragati veya zorunlu ABD tarzı tahkim dayatmaz. Herhangi bir tahkim veya toplu dava hükmü yalnızca varsa hukuk müşavirliği onaylı bölgesel eklerde yer alır.`,
+          text: `Önce 30 gün içinde gayriresmî çözüm denemek için ${SUPPORT_EMAIL} adresinden iletişime geçin. Bu Koşullar zorunlu tahkim hükmü veya toplu davadan feragat hükmü içermez.`,
         },
       ],
     },
