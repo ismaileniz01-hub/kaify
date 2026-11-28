@@ -1,8 +1,8 @@
 import {
   LEGAL_ENTITY,
   LEGAL_URL,
-  PADDLE_BUYER_TERMS_URL,
-  PADDLE_REFUND_POLICY_URL,
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_CUSTOMER_PORTAL_URL,
   SUPPORT_EMAIL,
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
@@ -20,7 +20,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Paddle acts as Merchant of Record and reseller for every Kaify Ai purchase. Payments, refunds and chargebacks are processed by Paddle under the Paddle Buyer Terms (${PADDLE_BUYER_TERMS_URL}) and the Paddle Refund Policy (${PADDLE_REFUND_POLICY_URL}). If this policy and a mandatory provision of the Paddle Refund Policy or applicable law conflict, the mandatory provision applies. ${LEGAL_ENTITY} provides the service and decides which voluntary refunds it supports; it supports none beyond those listed here.`,
+          text: `Creem acts as Merchant of Record and reseller for every Kaify Ai purchase. Payments, refunds and chargebacks are processed by Creem under the Creem Buyer Terms (${PAYMENT_BUYER_TERMS_URL}); Kaify Ai decides refund eligibility under this policy. If this policy and a mandatory provision of applicable law conflict, the mandatory provision applies. ${LEGAL_ENTITY} provides the service and decides which voluntary refunds it supports; it supports none beyond those listed here.`,
         },
       ],
     },
@@ -72,7 +72,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `If the paid service does not work as described, report it to ${SUPPORT_EMAIL} within 30 days of noticing the fault, with your account email, the Paddle order number and a description or screenshot. We will first try to fix the problem or restore access within a reasonable time. A refund, reduced to the period the service did not work, is given only if we cannot bring the service into conformity, or where the law entitles you to it directly. Temporary outages, scheduled maintenance and changes to features under the Terms of Service are not faults.`,
+          text: `If the paid service does not work as described, report it to ${SUPPORT_EMAIL} within 30 days of noticing the fault, with your account email, the Creem order number and a description or screenshot. We will first try to fix the problem or restore access within a reasonable time. A refund, reduced to the period the service did not work, is given only if we cannot bring the service into conformity, or where the law entitles you to it directly. Temporary outages, scheduled maintenance and changes to features under the Terms of Service are not faults.`,
         },
       ],
     },
@@ -83,10 +83,10 @@ export const REFUND_DOCUMENT: LegalDocument = {
         {
           type: "ul",
           items: [
-            "Use paddle.net (look up your order with the email used at checkout) or email us at the address above.",
-            "Include the account email, the Paddle order number, the date of purchase and the legal basis of the request (withdrawal or faulty service).",
+            `Use the Creem customer portal (${PAYMENT_CUSTOMER_PORTAL_URL}, sign in with the email used at checkout) or email us at the address above.`,
+            "Include the account email, the Creem order number, the date of purchase and the legal basis of the request (withdrawal or faulty service).",
             "Requests without an order number or from a different email than the purchase may be refused until ownership is verified.",
-            "Approved refunds are paid by Paddle to the original payment method. Processing times depend on Paddle and your bank.",
+            "Approved refunds are paid by Creem to the original payment method. Processing times depend on Creem and your bank.",
           ],
         },
       ],
@@ -117,7 +117,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "You can cancel at any time in Settings → Manage billing or through the Paddle customer portal. Cancelling stops future renewals; access continues until the end of the period already paid and no refund is given for it. Deleting your account cancels the subscription immediately and does not create a refund.",
+          text: "You can cancel at any time in Settings → Manage billing or through the Creem customer portal. Cancelling stops future renewals; access continues until the end of the period already paid and no refund is given for it. Deleting your account cancels the subscription immediately and does not create a refund.",
         },
       ],
     },

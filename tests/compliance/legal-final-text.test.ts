@@ -34,6 +34,17 @@ describe("published legal documents", () => {
     expect(blob.match(DRAFT_MARKERS)?.[0] ?? null).toBeNull();
   });
 
+  it.each(Object.entries(DOCS))("%s names Creem, not Paddle, as payment provider", (_name, doc) => {
+    expect(JSON.stringify(doc)).not.toMatch(/Paddle|paddle.(net|com)/);
+  });
+
+  it("Terms disclaim affiliation with AI model providers and rule out companion use", () => {
+    const en = JSON.stringify(TERMS_DOCUMENT);
+    expect(en).toMatch(/not affiliated with, endorsed by, or sponsored by Google, DeepSeek/);
+    expect(en).toMatch(/companion/);
+    expect(JSON.stringify(TERMS_DOCUMENT_TR)).toMatch(/bağımsız bir üründür/);
+  });
+
   it.each([
     ["en", TERMS_DOCUMENT],
     ["tr", TERMS_DOCUMENT_TR],

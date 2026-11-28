@@ -3,11 +3,12 @@ import {
   LEGAL_ENTITY,
   LEGAL_OPERATIONAL_ADDRESS,
   LEGAL_URL,
-  PADDLE_BUYER_TERMS_URL,
-  PADDLE_PRIVACY_URL,
-  PADDLE_REFUND_POLICY_URL,
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_PRIVACY_URL,
+  PAYMENT_CUSTOMER_PORTAL_URL,
   PRIVACY_EMAIL,
   PRIVACY_PATH,
+  REFUND_PATH,
   SUPPORT_EMAIL,
   TERMS_VERSION,
   VENUE,
@@ -33,7 +34,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: "p",
-          text: "Paddle (the applicable Paddle group company acting as Merchant of Record) processes payment transactions. Paddle is not the provider of Kaify Ai's fitness content, AI coaches, or product functionality.",
+          text: "Creem (operated by Armitage Labs OÜ, acting as Merchant of Record) processes payment transactions. Creem is not the provider of Kaify Ai's fitness content, AI coaches, or product functionality.",
         },
       ],
     },
@@ -61,7 +62,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "You form a contract with Kaify Ai when you create an account and accept these Terms (including via checkbox or equivalent control). Purchase of a subscription also forms a payment transaction with Paddle under Paddle's Buyer Terms. Electronic records of acceptance (version, timestamp, and related evidence) may be retained as described in our Privacy Policy.",
+          text: "You form a contract with Kaify Ai when you create an account and accept these Terms (including via checkbox or equivalent control). Purchase of a subscription also forms a payment transaction with Creem under Creem's Buyer Terms. Electronic records of acceptance (version, timestamp, and related evidence) may be retained as described in our Privacy Policy.",
         },
       ],
     },
@@ -117,7 +118,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai uses AI systems (including third-party providers such as Google Gemini for vision-related analysis and DeepSeek for conversational coaching) to generate responses, plans, and analyses. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
+          text: "Kaify Ai uses AI systems (including third-party providers such as Google Gemini for vision-related analysis and DeepSeek for conversational coaching) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Google, DeepSeek, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
         },
         {
           type: "ul",
@@ -186,6 +187,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
             "Use Kaify Ai to develop or benchmark a competing product without written permission where enforceable",
             "Extract datasets, workout libraries, prompts, output collections, or models",
             "Use Kaify Ai for clinical or emergency decision-making",
+            "Use the AI coaches as a companion, friend, romantic or sexual partner, or for relationship or emotional-dependency role-play; they are fitness and nutrition coaching tools only",
             "Commit chargeback fraud, refund abuse, or promotion abuse",
           ],
         },
@@ -246,29 +248,29 @@ export const TERMS_DOCUMENT: LegalDocument = {
     },
     {
       id: "paddle",
-      title: "12. Paddle and payment structure",
+      title: "12. Creem and payment structure",
       blocks: [
         {
           type: "p",
-          text: "Two relationships apply: (1) Kaify Ai provides and licenses the product and service; (2) Paddle acts as Merchant of Record and authorized reseller for the payment transaction. The purchase is processed by the applicable Paddle entity. Paddle's Buyer Terms, Refund Policy, and Privacy Notice apply to payment transactions:",
+          text: "Two relationships apply: (1) Kaify Ai provides and licenses the product and service; (2) Creem acts as Merchant of Record and authorized reseller for the payment transaction. The purchase is processed by Creem. Creem's Buyer Terms and Privacy Notice apply to payment transactions; refunds follow the Kaify Ai Refund Policy:",
         },
         {
           type: "ul",
           items: [
-            `Buyer Terms: ${PADDLE_BUYER_TERMS_URL}`,
-            `Refund Policy: ${PADDLE_REFUND_POLICY_URL}`,
-            `Privacy Notice: ${PADDLE_PRIVACY_URL}`,
+            `Buyer Terms: ${PAYMENT_BUYER_TERMS_URL}`,
+            `Refund Policy: ${LEGAL_URL}${REFUND_PATH}`,
+            `Privacy Notice: ${PAYMENT_PRIVACY_URL}`,
           ],
         },
         {
           type: "ul",
           items: [
-            "Paddle may calculate and collect applicable taxes and issue receipts.",
-            "Paddle manages supported payment methods and may use authentication, fraud prevention, retry, and chargeback procedures.",
+            "Creem may calculate and collect applicable taxes and issue receipts.",
+            "Creem manages supported payment methods and may use authentication, fraud prevention, retry, and chargeback procedures.",
             "Kaify Ai generally does not receive complete payment-card numbers or full card details.",
-            "Keep billing and contact information accurate with Paddle.",
-            "Transaction disputes, refunds, and billing support may be directed to Paddle (including via paddle.net).",
-            "Kaify Ai may assist with product-access issues but cannot override Paddle's legal or payment obligations.",
+            "Keep billing and contact information accurate with Creem.",
+            `Transaction disputes, refunds, and billing support may be directed to Creem (including via the Creem customer portal, ${PAYMENT_CUSTOMER_PORTAL_URL}).`,
+            "Kaify Ai may assist with product-access issues but cannot override Creem's legal or payment obligations.",
           ],
         },
       ],
@@ -279,21 +281,21 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Paid plans (names, intervals, and prices as displayed at checkout and on the pricing page) renew automatically unless cancelled before renewal. Charges occur at the start of each billing period and when you start a paid plan. Taxes, currency, and local pricing may vary by region and are shown in Paddle Checkout.",
+          text: "Paid plans (names, intervals, and prices as displayed at checkout and on the pricing page) renew automatically unless cancelled before renewal. Charges occur at the start of each billing period and when you start a paid plan. Taxes, currency, and local pricing may vary by region and are shown in Creem Checkout.",
         },
         {
           type: "ul",
           items: [
-            "Cancel via Paddle Customer Portal / Manage billing in Settings (or other methods Kaify Ai discloses).",
+            "Cancel via Creem Customer Portal / Manage billing in Settings (or other methods Kaify Ai discloses).",
             "Cancellation typically stops future renewal; access usually continues until the end of the paid period unless immediate cancellation applies (for example on account deletion).",
             "Failed payments may result in past-due status, retries, grace periods if configured, and loss of paid features.",
-            "Upgrades, downgrades, pauses, and proration follow Paddle Billing rules and any preview shown before confirmation.",
+            "Upgrades, downgrades, pauses, and proration follow Creem's billing rules and any preview shown before confirmation.",
             "Virtual items (gems, cosmetics) are licensed for in-app use only, have no cash value, are non-transferable, and may be forfeited on termination.",
           ],
         },
         {
           type: "p",
-          text: "Account deletion is separate from subscription cancellation. Deleting your account cancels live Paddle subscriptions immediately where technically successful, then deletes account data as described in our Privacy Policy and deletion documentation. Deletion does not automatically create a refund.",
+          text: "Account deletion is separate from subscription cancellation. Deleting your account cancels live Creem subscriptions immediately where technically successful, then deletes account data as described in our Privacy Policy and deletion documentation. Deletion does not automatically create a refund.",
         },
       ],
     },
@@ -303,11 +305,11 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Except where required by applicable law or Paddle's binding policies, payments are non-refundable and non-exchangeable. Cancellation ordinarily prevents future renewal but does not retroactively refund a completed billing period.",
+          text: "Except where required by applicable law or Creem's binding policies, payments are non-refundable and non-exchangeable. Cancellation ordinarily prevents future renewal but does not retroactively refund a completed billing period.",
         },
         {
           type: "p",
-          text: "Refunds and statutory withdrawal / cooling-off rights (where they apply to digital content or services) are processed under Paddle's Buyer Terms and Refund Policy. Kaify Ai may provide discretionary assistance but does not promise a refund outside applicable law and Paddle's approved process. Refunds may be denied for fraud, abuse, manipulation, or repeated refund misuse, subject to law. A successful refund or chargeback may result in suspension or removal of corresponding paid access.",
+          text: `Refunds and statutory withdrawal / cooling-off rights (where they apply to digital content or services) are handled under the Kaify Ai Refund Policy (${LEGAL_URL}${REFUND_PATH}) and Creem's Buyer Terms. Kaify Ai may provide discretionary assistance but does not promise a refund outside applicable law and Creem's approved process. Refunds may be denied for fraud, abuse, manipulation, or repeated refund misuse, subject to law. A successful refund or chargeback may result in suspension or removal of corresponding paid access.`,
         },
         {
           type: "p",
@@ -321,11 +323,11 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai may introduce new plans and change subscription prices for future billing periods. Price changes do not retroactively affect a billing period already paid for. For an existing recurring subscription, an increased price may take effect on a future renewal after notice through Kaify Ai, Paddle, or both. Where applicable law requires affirmative consent, the increased price will not be charged without that consent. If you do not accept the new price, the subscription may remain at its existing price where Kaify Ai permits, or it may expire at the end of the then-current billing period. You may cancel before the new price takes effect. Taxes, currency conversion, and payment-method charges may vary independently where permitted.",
+          text: "Kaify Ai may introduce new plans and change subscription prices for future billing periods. Price changes do not retroactively affect a billing period already paid for. For an existing recurring subscription, an increased price may take effect on a future renewal after notice through Kaify Ai, Creem, or both. Where applicable law requires affirmative consent, the increased price will not be charged without that consent. If you do not accept the new price, the subscription may remain at its existing price where Kaify Ai permits, or it may expire at the end of the then-current billing period. You may cancel before the new price takes effect. Taxes, currency conversion, and payment-method charges may vary independently where permitted.",
         },
         {
           type: "p",
-          text: "Creating a new catalog price does not automatically change existing subscriptions. Updates must use the proper Paddle Billing process. Kaify Ai should preview proration before user-initiated plan changes. Terms wording alone is not a substitute for required notices or consent.",
+          text: "Creating a new catalog price does not automatically change existing subscriptions. Updates must use the proper Creem billing process. Kaify Ai should preview proration before user-initiated plan changes. Terms wording alone is not a substitute for required notices or consent.",
         },
       ],
     },
@@ -335,7 +337,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai may suspend or terminate access for Terms violations, non-payment, chargebacks or suspected payment abuse, fraud or security threats, dangerous or unlawful conduct, IP misuse, requests from Paddle, legal or regulatory obligations, risk to Kaify Ai/users/third parties, extended inactivity where disclosed, or discontinuation of the service. Immediate action may be taken for serious security, fraud, safety, or legal threats. Where reasonable and legally required, Kaify Ai will provide notice and an appeal channel via " +
+          text: "Kaify Ai may suspend or terminate access for Terms violations, non-payment, chargebacks or suspected payment abuse, fraud or security threats, dangerous or unlawful conduct, IP misuse, requests from Creem, legal or regulatory obligations, risk to Kaify Ai/users/third parties, extended inactivity where disclosed, or discontinuation of the service. Immediate action may be taken for serious security, fraud, safety, or legal threats. Where reasonable and legally required, Kaify Ai will provide notice and an appeal channel via " +
             SUPPORT_EMAIL +
             ".",
         },
@@ -361,7 +363,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `TO THE MAXIMUM EXTENT PERMITTED BY LAW, ${LEGAL_ENTITY} AND ITS PROTECTED INDIVIDUALS AND AFFILIATES ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES; OR FOR LOST PROFITS, REVENUE, OPPORTUNITY, GOODWILL, EXPECTED SAVINGS, DATA, OR BUSINESS INTERRUPTION; OR FOR LOSSES CAUSED BY YOUR INSTRUCTIONS, INACCURATE USER DATA, UNSAFE EXERCISE CHOICES, THIRD-PARTY SYSTEMS, INTERNET FAILURES, PADDLE OUTAGES, OR FORCE-MAJEURE EVENTS.`,
+          text: `TO THE MAXIMUM EXTENT PERMITTED BY LAW, ${LEGAL_ENTITY} AND ITS PROTECTED INDIVIDUALS AND AFFILIATES ARE NOT LIABLE FOR INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES; OR FOR LOST PROFITS, REVENUE, OPPORTUNITY, GOODWILL, EXPECTED SAVINGS, DATA, OR BUSINESS INTERRUPTION; OR FOR LOSSES CAUSED BY YOUR INSTRUCTIONS, INACCURATE USER DATA, UNSAFE EXERCISE CHOICES, THIRD-PARTY SYSTEMS, INTERNET FAILURES, PAYMENT PROVIDER OUTAGES, OR FORCE-MAJEURE EVENTS.`,
         },
         {
           type: "p",

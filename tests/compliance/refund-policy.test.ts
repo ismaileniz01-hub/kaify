@@ -26,7 +26,8 @@ describe("refund policy", () => {
     expect(enText).toMatch(/Article 15\(1\)\(ğ\)/);
     expect(enText).toMatch(/proportionate/);
     expect(enText).toMatch(/Nothing in this policy excludes or limits rights/);
-    expect(enText).toMatch(/Paddle Refund Policy/);
+    expect(enText).toMatch(/Creem Buyer Terms/);
+    expect(enText).not.toMatch(/Paddle/);
     expect(trText).toMatch(/15\/1-ğ/);
     expect(trText).toMatch(/orantılı/);
     expect(trText).toMatch(/emredici tüketici mevzuatından doğan haklarınızı/);

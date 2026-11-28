@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   COOKIES_VERSION,
   LEGAL_ENTITY,
-  PADDLE_BUYER_TERMS_URL,
+  PAYMENT_BUYER_TERMS_URL,
   PRIVACY_VERSION,
   TERMS_VERSION,
 } from "@/lib/legal/constants";
@@ -22,12 +22,12 @@ describe("legal document pack v2", () => {
     expect(COOKIES_VERSION).toBe("2026-08-21");
   });
 
-  it("keeps English Terms as controlling with Paddle MoR and 16+", () => {
+  it("keeps English Terms as controlling with Creem MoR and 16+", () => {
     const blob = JSON.stringify(TERMS_DOCUMENT);
     expect(blob).toContain(LEGAL_ENTITY);
     expect(blob).toContain("Merchant of Record");
     expect(blob).toContain("16");
-    expect(blob).toContain(PADDLE_BUYER_TERMS_URL);
+    expect(blob).toContain(PAYMENT_BUYER_TERMS_URL);
     expect(blob).toMatch(/not a healthcare provider/i);
   });
 
@@ -57,14 +57,14 @@ describe("legal document pack v2", () => {
     const blob = JSON.stringify(COOKIES_DOCUMENT);
     expect(blob).toContain("kaify_csrf");
     expect(blob).toContain("kaify_cookie_consent");
-    expect(blob).toContain("Paddle Checkout");
+    expect(blob).toContain("Creem Checkout");
   });
 
   it("publishes medical disclaimer and subscription short-form", () => {
     expect(MEDICAL_DISCLAIMER_DOCUMENT.title).toMatch(/Medical/i);
-    expect(SUBSCRIPTION_DISCLOSURES.pricingNearCta.en).toMatch(/Paddle/);
+    expect(SUBSCRIPTION_DISCLOSURES.pricingNearCta.en).toMatch(/Creem/);
     expect(SUBSCRIPTION_DISCLOSURES.paddleLinks.buyerTerms).toBe(
-      PADDLE_BUYER_TERMS_URL,
+      PAYMENT_BUYER_TERMS_URL,
     );
   });
 

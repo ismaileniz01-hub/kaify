@@ -1,8 +1,8 @@
 import {
   LEGAL_ENTITY,
   LEGAL_URL,
-  PADDLE_BUYER_TERMS_URL,
-  PADDLE_REFUND_POLICY_URL,
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_CUSTOMER_PORTAL_URL,
   SUPPORT_EMAIL,
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
@@ -18,7 +18,7 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Tüm Kaify Ai satın alımlarında Paddle, kayıtlı satıcı (Merchant of Record) ve yeniden satıcı olarak hareket eder. Ödemeler, iadeler ve ters ibrazlar (chargeback) Paddle tarafından Paddle Alıcı Koşulları (${PADDLE_BUYER_TERMS_URL}) ve Paddle İade Politikası (${PADDLE_REFUND_POLICY_URL}) uyarınca işlenir. Bu politika ile Paddle İade Politikasının ya da yürürlükteki mevzuatın emredici bir hükmü çelişirse emredici hüküm uygulanır. Hizmeti ${LEGAL_ENTITY} sağlar ve hangi gönüllü iadeleri destekleyeceğine karar verir; burada sayılanlar dışında gönüllü iade yapılmaz.`,
+          text: `Tüm Kaify Ai satın alımlarında Creem, kayıtlı satıcı (Merchant of Record) ve yeniden satıcı olarak hareket eder. Ödemeler, iadeler ve ters ibrazlar (chargeback) Creem tarafından Creem Alıcı Koşulları (${PAYMENT_BUYER_TERMS_URL}) uyarınca işlenir; iade uygunluğuna bu politika uyarınca Kaify Ai karar verir. Bu politika ile yürürlükteki mevzuatın emredici bir hükmü çelişirse emredici hüküm uygulanır. Hizmeti ${LEGAL_ENTITY} sağlar ve hangi gönüllü iadeleri destekleyeceğine karar verir; burada sayılanlar dışında gönüllü iade yapılmaz.`,
         },
       ],
     },
@@ -70,7 +70,7 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Ücretli hizmet tanıtıldığı gibi çalışmıyorsa, sorunu fark ettiğiniz tarihten itibaren 30 gün içinde hesap e-postanız, Paddle sipariş numaranız ve bir açıklama ya da ekran görüntüsüyle ${SUPPORT_EMAIL} adresine bildirin. Önce sorunu makul bir süre içinde gidermeye veya erişimi yeniden sağlamaya çalışırız. Hizmeti sözleşmeye uygun hale getiremezsek ya da mevzuat size doğrudan bu hakkı tanıyorsa, hizmetin çalışmadığı süreyle orantılı iade yapılır. Geçici kesintiler, planlı bakım ve Kullanım Koşulları kapsamındaki özellik değişiklikleri ayıp sayılmaz.`,
+          text: `Ücretli hizmet tanıtıldığı gibi çalışmıyorsa, sorunu fark ettiğiniz tarihten itibaren 30 gün içinde hesap e-postanız, Creem sipariş numaranız ve bir açıklama ya da ekran görüntüsüyle ${SUPPORT_EMAIL} adresine bildirin. Önce sorunu makul bir süre içinde gidermeye veya erişimi yeniden sağlamaya çalışırız. Hizmeti sözleşmeye uygun hale getiremezsek ya da mevzuat size doğrudan bu hakkı tanıyorsa, hizmetin çalışmadığı süreyle orantılı iade yapılır. Geçici kesintiler, planlı bakım ve Kullanım Koşulları kapsamındaki özellik değişiklikleri ayıp sayılmaz.`,
         },
       ],
     },
@@ -81,10 +81,10 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
         {
           type: "ul",
           items: [
-            "paddle.net üzerinden (siparişinizi ödemede kullandığınız e-postayla bulabilirsiniz) ya da yukarıdaki e-posta adresine yazarak başvurun.",
-            "Hesap e-postasını, Paddle sipariş numarasını, satın alma tarihini ve talebin hukuki dayanağını (cayma veya ayıplı hizmet) belirtin.",
+            `Creem müşteri portalı (${PAYMENT_CUSTOMER_PORTAL_URL}; ödemede kullandığınız e-postayla giriş yapın) üzerinden ya da yukarıdaki e-posta adresine yazarak başvurun.`,
+            "Hesap e-postasını, Creem sipariş numarasını, satın alma tarihini ve talebin hukuki dayanağını (cayma veya ayıplı hizmet) belirtin.",
             "Sipariş numarası içermeyen veya satın alımdakinden farklı bir e-postadan gelen talepler, sahiplik doğrulanana kadar reddedilebilir.",
-            "Onaylanan iadeler Paddle tarafından ödemenin yapıldığı yönteme gönderilir. Süre, Paddle'a ve bankanıza bağlıdır.",
+            "Onaylanan iadeler Creem tarafından ödemenin yapıldığı yönteme gönderilir. Süre, Creem'e ve bankanıza bağlıdır.",
           ],
         },
       ],
@@ -115,7 +115,7 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Aboneliğinizi istediğiniz zaman Ayarlar → Faturalamayı yönet bölümünden veya Paddle müşteri portalından iptal edebilirsiniz. İptal, sonraki yenilemeleri durdurur; erişim, ödenmiş dönemin sonuna kadar devam eder ve bu dönem için iade yapılmaz. Hesabınızı silmek aboneliği hemen iptal eder ve iade hakkı doğurmaz.",
+          text: "Aboneliğinizi istediğiniz zaman Ayarlar → Faturalamayı yönet bölümünden veya Creem müşteri portalından iptal edebilirsiniz. İptal, sonraki yenilemeleri durdurur; erişim, ödenmiş dönemin sonuna kadar devam eder ve bu dönem için iade yapılmaz. Hesabınızı silmek aboneliği hemen iptal eder ve iade hakkı doğurmaz.",
         },
       ],
     },

@@ -67,8 +67,10 @@ export function consentPolicyVersion(type: ConsentType): string {
   }
 }
 
-/** Official Paddle legal links (verify periodically). */
-export const PADDLE_BUYER_TERMS_URL = "https://www.paddle.com/legal/buyer-terms";
-export const PADDLE_REFUND_POLICY_URL =
-  "https://www.paddle.com/legal/refund-policy";
-export const PADDLE_PRIVACY_URL = "https://www.paddle.com/legal/privacy";
+/** Payment provider (Merchant of Record): Creem, operated by Armitage Labs OÜ. */
+export const PAYMENT_PROVIDER = "Creem";
+export const PAYMENT_BUYER_TERMS_URL = "https://www.creem.io/buyer-terms";
+export const PAYMENT_PRIVACY_URL = "https://www.creem.io/privacy";
+/** Creem customer portal: orders, receipts, cancellation. */
+export const PAYMENT_CUSTOMER_PORTAL_URL = "https://creem.io/my-orders/login";
+export const REFUND_PATH = "/refund";

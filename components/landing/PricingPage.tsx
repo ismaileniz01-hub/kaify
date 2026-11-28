@@ -25,9 +25,9 @@ import { openInstalledAppOrWebsite } from "@/lib/billing/native-web-checkout";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { useLang } from "@/lib/lang-context";
 import {
-  PADDLE_BUYER_TERMS_URL,
-  PADDLE_PRIVACY_URL,
-  PADDLE_REFUND_POLICY_URL,
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_PRIVACY_URL,
+  REFUND_PATH,
 } from "@/lib/legal/constants";
 import {
   PLAN_COMPARISON,
@@ -570,7 +570,7 @@ export function PricingPage() {
                 </p>
                 <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
                   <a
-                    href={PADDLE_BUYER_TERMS_URL}
+                    href={PAYMENT_BUYER_TERMS_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-400/90 underline-offset-2 hover:underline"
@@ -578,15 +578,15 @@ export function PricingPage() {
                     {t("pricing.paddle_buyer_terms")}
                   </a>
                   <a
-                    href={PADDLE_REFUND_POLICY_URL}
+                    href={REFUND_PATH}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-400/90 underline-offset-2 hover:underline"
                   >
-                    {t("pricing.paddle_refund_policy")}
+                    {t("legal.refund")}
                   </a>
                   <a
-                    href={PADDLE_PRIVACY_URL}
+                    href={PAYMENT_PRIVACY_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-emerald-400/90 underline-offset-2 hover:underline"

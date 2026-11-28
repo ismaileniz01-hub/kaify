@@ -34,7 +34,7 @@ export const COOKIES_DOCUMENT_TR: LegalDocument = {
             "kaify-lang — dil tercihi (çerez ve/veya localStorage)",
             "kaify_cookie_consent — çerez tercihinizi, sürümü ve zaman damgasını saklar (localStorage)",
             "kaify_legal_pending — geçici kimlik doğrulama öncesi Koşul/Gizlilik kabul eşitlemesi (localStorage)",
-            "Paddle Checkout teknolojileri — talep ettiğiniz ödemeyi açmak ve güvenceye almak için gerekli (üçüncü taraf; satıcı kontrollü)",
+            "Creem Checkout teknolojileri — talep ettiğiniz ödemeyi açmak ve güvenceye almak için gerekli (üçüncü taraf; satıcı kontrollü)",
           ],
         },
       ],
