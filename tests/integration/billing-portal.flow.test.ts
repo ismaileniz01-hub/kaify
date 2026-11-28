@@ -8,6 +8,13 @@ const createPortal = vi.fn();
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminSupabaseClient: () => ({
     from: (table: string) => {
+      if (table === "creem_customers") {
+        return {
+          select: () => ({
+            eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
+          }),
+        };
+      }
       if (table === "paddle_customers") {
         return {
           select: () => ({

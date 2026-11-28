@@ -1,6 +1,8 @@
 import { ApiError } from "@/lib/api/errors";
 import { getPaddleServerClient, isPaddleServerConfigured } from "@/lib/billing/paddle-server";
 import { logger } from "@/lib/logger";
+import { isCreemServerConfigured } from "@/lib/billing/creem-config";
+import { cancelCreemSubscription, createCreemPortalLink } from "@/lib/billing/creem-server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
@@ -8,6 +10,22 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
  * Customer ID is resolved server-side from mirrored webhook state — never from the client.
  */
 export async function createCustomerPortalUrl(userId: string): Promise<string> {
+  // Creem customers (new provider) get the Creem portal; Paddle stays for
+  // subscribers from before the switch.
+  const creemAdmin = createAdminSupabaseClient();
+  const { data: creemCustomer, error: creemError } = await creemAdmin
+    .from("creem_customers")
+    .select("customer_id")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (creemError) throw creemError;
+  if (creemCustomer?.customer_id) {
+    if (!isCreemServerConfigured()) {
+      throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is not configured yet.");
+    }
+    return createCreemPortalLink(creemCustomer.customer_id);
+  }
+
   if (!isPaddleServerConfigured()) {
     throw new ApiError(
       "SERVICE_UNAVAILABLE",
@@ -81,6 +99,7 @@ function isBenignCancelError(error: unknown): boolean {
 export async function cancelUserSubscriptionsImmediately(
   userId: string,
 ): Promise<void> {
+  await cancelCreemSubscriptionsImmediately(userId);
   const admin = createAdminSupabaseClient();
   const { data: rows, error } = await admin
     .from("paddle_subscriptions")
@@ -126,6 +145,50 @@ export async function cancelUserSubscriptionsImmediately(
     }
   }
 
+  if (failures.length > 0) {
+    throw new ApiError(
+      "CONFLICT",
+      "Could not stop billing. Cancel your plan in Manage billing, then delete the account.",
+    );
+  }
+}
+
+/** Stop live Creem billing before the auth user is erased. */
+async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void> {
+  const admin = createAdminSupabaseClient();
+  const { data: rows, error } = await admin
+    .from("creem_subscriptions")
+    .select("subscription_id, status")
+    .eq("user_id", userId);
+  if (error) throw error;
+
+  const ended = new Set(["canceled", "cancelled", "expired", "refunded", "disputed"]);
+  const liveIds = (rows ?? [])
+    .filter((row) => row.subscription_id && !ended.has((row.status ?? "").toLowerCase()))
+    .map((row) => row.subscription_id);
+  if (liveIds.length === 0) return;
+
+  if (!isCreemServerConfigured()) {
+    throw new ApiError(
+      "SERVICE_UNAVAILABLE",
+      "Cannot stop billing before deleting this account. Open Manage billing, or try again later.",
+    );
+  }
+
+  const failures: string[] = [];
+  for (const subscriptionId of liveIds) {
+    try {
+      await cancelCreemSubscription(subscriptionId, "immediate");
+    } catch (error) {
+      if (isBenignCancelError(error)) continue;
+      logger.error("[billing] creem cancel on delete failed", {
+        userId,
+        subscriptionId,
+        error: error instanceof Error ? error.message : "unknown",
+      });
+      failures.push(subscriptionId);
+    }
+  }
   if (failures.length > 0) {
     throw new ApiError(
       "CONFLICT",

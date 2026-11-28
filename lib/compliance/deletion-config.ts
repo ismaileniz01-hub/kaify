@@ -92,6 +92,18 @@ export const RETAINED_AFTER_DELETE: readonly DeletionTableSpec[] = [
     notes: "Paddle subscription mirror retained for billing reconciliation",
   },
   {
+    table: "creem_customers",
+    column: "user_id",
+    behavior: "set_null",
+    notes: "Creem customer mirror retained for billing reconciliation",
+  },
+  {
+    table: "creem_subscriptions",
+    column: "user_id",
+    behavior: "set_null",
+    notes: "Creem subscription mirror retained for billing reconciliation",
+  },
+  {
     table: "supporter_purchases",
     column: "user_id",
     behavior: "set_null",
@@ -131,6 +143,12 @@ export const EXPLICIT_CLEANUP: readonly DeletionTableSpec[] = [
     behavior: "explicit_cleanup",
     notes: "cancelUserSubscriptionsImmediately() before auth delete so MoR billing stops",
   },
+  {
+    table: "creem:subscriptions",
+    column: "user_id",
+    behavior: "explicit_cleanup",
+    notes: "cancelUserSubscriptionsImmediately() cancels live Creem subscriptions immediately",
+  },
 ] as const;
 
 /** Third-party systems — see docs/compliance/sentry-retention.md */
@@ -138,6 +156,7 @@ export const THIRD_PARTY_POST_DELETE = [
   "Sentry (scrubbed events, vendor retention ~90d)",
   "Vercel logs (HTTP, vendor retention)",
   "Paddle (MoR billing records; live subscriptions canceled immediately on account delete)",
+  "Creem (MoR billing records; live subscriptions canceled immediately on account delete)",
 ] as const;
 
 export function allUserOwnedExportTablesCovered(): string[] {

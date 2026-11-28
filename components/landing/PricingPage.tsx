@@ -18,6 +18,7 @@ import { usePaddle } from "@/components/billing/PaddleProvider";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
 import { SupporterPackCard } from "@/components/billing/SupporterPackCard";
 import { getPaddleSupporterPriceId, isSupporterPackEnabled } from "@/lib/billing/paddle-config";
+import { getBillingProvider } from "@/lib/billing/creem-config";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { useNativeApp } from "@/lib/native/platform";
 import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
@@ -94,12 +95,12 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
         "@/lib/billing/native-web-checkout"
       );
       if (cancelled || !(await shouldOpenPaddleCheckoutInApp())) return;
-      if (!ready || !paddle) return;
+      if (getBillingProvider() !== "creem" && (!ready || !paddle)) return;
       const txn =
         searchParams.get("_ptxn") ??
         searchParams.get("transaction_id") ??
         searchParams.get("transactionId");
-      if (txn) {
+      if (txn && paddle) {
         paddle.Checkout.open({ transactionId: txn });
         return;
       }
@@ -107,6 +108,18 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
       const planId = parseCheckoutPlanParam(searchParams.get("checkout"));
       // Opens only after the immediate-performance / withdrawal acknowledgement is ticked.
       if (!planId || openedPlan.current || !consentGiven) return;
+      if (getBillingProvider() === "creem") {
+        const { fetchWebCheckoutProfile } = await import("@/lib/billing/web-checkout-profile");
+        const fetched = session?.profile ?? (await fetchWebCheckoutProfile());
+        if (cancelled || !fetched || hasPaidPlan(fetched)) return;
+        openedPlan.current = true;
+        window.history.replaceState(null, "", "/pricing");
+        const { startCreemCheckout } = await import("@/lib/billing/creem-checkout-client");
+        await startCreemCheckout({ planId, interval: "monthly" }).catch(() => {
+          openedPlan.current = false;
+        });
+        return;
+      }
       const plan = PRICING_PLANS_WITH_PADDLE.find((item) => item.id === planId);
       const priceId = plan?.paddlePriceId;
       if (!priceId) return;
@@ -129,6 +142,7 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
       }
       if (subscribed) return;
 
+      if (!paddle) return;
       openedPlan.current = true;
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
@@ -146,8 +160,12 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
 }
 
 function WebCheckoutReturn() {
-  const { checkoutCompleted, completedPriceId } = usePaddle();
+  const { checkoutCompleted: paddleCompleted, completedPriceId } = usePaddle();
+  const searchParams = useSearchParams();
   const { t } = useLang();
+  // Creem redirects back to /pricing?checkout_return=creem after payment.
+  const checkoutCompleted =
+    paddleCompleted || searchParams.get("checkout_return") === "creem";
   if (!checkoutCompleted) return null;
   // Supporter pack shows its own thank-you; it activates no subscription.
   if (completedPriceId && completedPriceId === getPaddleSupporterPriceId()) return null;
@@ -246,6 +264,28 @@ function PlanCheckoutButton({
         document.getElementById("withdrawal-consent")?.scrollIntoView({ block: "center" });
         return;
       }
+      const trackStarted = () =>
+        void import("@/lib/events/client-beacon").then(({ postClientProductEvent }) => {
+          postClientProductEvent({
+            name: "acquisition.cta_clicked",
+            requireConsent: true,
+            properties: { page: "pricing", cta: plan.id },
+          });
+          postClientProductEvent({
+            name: "billing.checkout_started",
+            properties: { plan: plan.id, interval },
+          });
+        });
+      if (getBillingProvider() === "creem") {
+        try {
+          const { startCreemCheckout } = await import("@/lib/billing/creem-checkout-client");
+          trackStarted();
+          await startCreemCheckout({ planId: plan.id, interval, discountCode });
+        } catch {
+          setCheckoutError(t("pricing.checkout_unavailable"));
+        }
+        return;
+      }
       const priceId =
         interval === "yearly" ? plan.paddlePriceIdYearly : plan.paddlePriceId;
       if (configured && ready && paddle && priceId) {
@@ -258,17 +298,7 @@ function PlanCheckoutButton({
             showAddDiscounts: true,
           },
         });
-        void import("@/lib/events/client-beacon").then(({ postClientProductEvent }) => {
-          postClientProductEvent({
-            name: "acquisition.cta_clicked",
-            requireConsent: true,
-            properties: { page: "pricing", cta: plan.id },
-          });
-          postClientProductEvent({
-            name: "billing.checkout_started",
-            properties: { plan: plan.id, interval },
-          });
-        });
+        trackStarted();
         return;
       }
       setCheckoutError(t("pricing.checkout_unavailable"));
@@ -339,7 +369,9 @@ export function PricingPage() {
   return (
     <div className="landing-site">
       <ProductEventBeacon name="acquisition.pricing_viewed" page="pricing" />
-      <WebCheckoutReturn />
+      <Suspense fallback={null}>
+        <WebCheckoutReturn />
+      </Suspense>
       <Suspense fallback={null}>
         <PaddleCheckoutResume consentGiven={withdrawalConsent} />
       </Suspense>

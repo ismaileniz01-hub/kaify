@@ -920,6 +920,54 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["notifications"]["Row"]>;
         Relationships: [];
       };
+      creem_customers: {
+        Row: {
+          customer_id: string;
+          user_id: string | null;
+          email: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          customer_id: string;
+          email?: string;
+          user_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["creem_customers"]["Row"]>;
+        Relationships: [];
+      };
+      creem_subscriptions: {
+        Row: {
+          subscription_id: string;
+          customer_id: string;
+          user_id: string | null;
+          status: string;
+          product_id: string;
+          current_period_end: string | null;
+          canceled_at: string | null;
+          last_event_id: string | null;
+          last_event_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          subscription_id: string;
+          customer_id: string;
+          status: string;
+          product_id?: string;
+          user_id?: string | null;
+          current_period_end?: string | null;
+          canceled_at?: string | null;
+          last_event_id?: string | null;
+          last_event_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["creem_subscriptions"]["Row"]>;
+        Relationships: [];
+      };
       paddle_customers: {
         Row: {
           customer_id: string;

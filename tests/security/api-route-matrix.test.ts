@@ -11,6 +11,7 @@ const ROUTE_FILE = "route.ts";
 const ROUTE_ALLOWLIST = new Set([
   "app/api/auth/callback/route.ts",
   "app/api/webhooks/paddle/route.ts",
+  "app/api/webhooks/creem/route.ts",
   "app/api/auth/session/native-complete/route.ts",
   "app/api/auth/session/native-consume/route.ts",
 ]);

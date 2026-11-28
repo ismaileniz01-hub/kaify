@@ -282,7 +282,7 @@ async function resolveUserId(
   return null;
 }
 
-async function applyTier(
+export async function applyTier(
   userId: string,
   tier: SubscriptionTier,
   billingCycle: BillingCycle,
@@ -305,7 +305,7 @@ async function applyTier(
   }
 }
 
-async function revokeSubscription(userId: string): Promise<void> {
+export async function revokeSubscription(userId: string): Promise<void> {
   const admin = createAdminSupabaseClient();
 
   // Plan change: Paddle cancels the old sub after the new one is active.
@@ -329,6 +329,29 @@ async function revokeSubscription(userId: string): Promise<void> {
     logger.info("[billing] skip revoke; other active subscription exists", {
       userId,
       keep: activeRows[0]?.subscription_id,
+    });
+    return;
+  }
+
+  // Provider switch: a live Creem subscription keeps access when an old Paddle
+  // one ends, and vice versa. scheduled_cancel still runs until period end.
+  const { data: creemRows, error: creemError } = await admin
+    .from("creem_subscriptions")
+    .select("subscription_id")
+    .eq("user_id", userId)
+    .in("status", ["active", "scheduled_cancel"])
+    .limit(1);
+  if (creemError) {
+    logger.error("[billing] revoke creem active-sub check failed", {
+      userId,
+      error: creemError.message,
+    });
+    throw creemError;
+  }
+  if (creemRows && creemRows.length > 0) {
+    logger.info("[billing] skip revoke; active Creem subscription exists", {
+      userId,
+      keep: creemRows[0]?.subscription_id,
     });
     return;
   }
@@ -401,7 +424,7 @@ const STALE_BILLING_CLAIM_MS = 2 * 60 * 1000;
  * Acquires a webhook event claim with processed_at=null.
  * finalized only after successful handling — failed attempts can retry.
  */
-async function claimBillingEvent(
+export async function claimBillingEvent(
   admin: ReturnType<typeof createAdminSupabaseClient>,
   eventId: string,
   eventType: string,
@@ -450,7 +473,7 @@ async function claimBillingEvent(
   return "retry";
 }
 
-async function finalizeBillingEvent(
+export async function finalizeBillingEvent(
   admin: ReturnType<typeof createAdminSupabaseClient>,
   eventId: string,
 ): Promise<void> {
@@ -463,7 +486,7 @@ async function finalizeBillingEvent(
 }
 
 /** Drop an unfinished claim so Paddle can replay the event. */
-async function releaseBillingEvent(
+export async function releaseBillingEvent(
   admin: ReturnType<typeof createAdminSupabaseClient>,
   eventId: string,
 ): Promise<void> {

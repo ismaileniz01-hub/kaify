@@ -1,4 +1,6 @@
 export const PADDLE_WEBHOOK_MAX_BYTES = 256 * 1024;
+/** Creem and other billing provider webhooks. */
+export const BILLING_WEBHOOK_MAX_BYTES = 256 * 1024;
 
 export class RequestBodyTooLargeError extends Error {
   constructor(readonly maxBytes: number) {

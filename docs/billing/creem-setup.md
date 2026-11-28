@@ -1,0 +1,42 @@
+# Creem billing — setup and cut-over
+
+Kaify Ai sells through Creem (Merchant of Record). Paddle code stays for
+subscribers from before the switch; new purchases go to Creem once
+`NEXT_PUBLIC_BILLING_PROVIDER=creem` is set.
+
+## How it works
+
+- **Checkout:** `POST /api/billing/checkout` (signed-in user, Terms consent,
+  withdrawal acknowledgement) creates a Creem checkout server-side and returns
+  `checkout_url`. Metadata: `user_id`, `plan`, `interval`, `withdrawal_waiver_at`.
+  Creem returns the buyer to `/pricing?checkout_return=creem`.
+- **Webhook:** `POST /api/webhooks/creem`, verified with the `creem-signature`
+  header (hex HMAC-SHA256 of the raw body). Events are claimed once in
+  `billing_events`; failures return 503 so Creem retries with the same id.
+- **Access:** `active` and `scheduled_cancel` grant the plan until
+  `current_period_end_date`; `canceled`, `expired`, `unpaid`, a full refund
+  and a dispute revoke it. `past_due` and `paused` only update the mirror.
+- **Portal / account deletion:** Creem customers get the Creem customer
+  portal; deleting an account cancels live Creem subscriptions immediately.
+- **Tables:** `creem_customers`, `creem_subscriptions` (service-role writes,
+  users read their own rows).
+
+## Owner checklist
+
+1. Creem dashboard → Products: create six recurring products (Essential, Pro,
+   Premium Max × monthly / yearly) with the prices shown on /pricing.
+2. Creem → Developers → Webhooks: add `https://kaifyai.org/api/webhooks/creem`
+   and copy the signing secret.
+3. Supabase SQL editor: run `supabase/migrations/20261127120000_creem_billing.sql`.
+4. Railway → kaify → Variables (never paste these in chat or commit them):
+   `CREEM_API_KEY`, `CREEM_WEBHOOK_SECRET`,
+   `CREEM_PRODUCT_ESSENTIAL`, `CREEM_PRODUCT_ESSENTIAL_YEARLY`,
+   `CREEM_PRODUCT_PRO`, `CREEM_PRODUCT_PRO_YEARLY`,
+   `CREEM_PRODUCT_PREMIUM_MAX`, `CREEM_PRODUCT_PREMIUM_MAX_YEARLY`,
+   then `NEXT_PUBLIC_BILLING_PROVIDER=creem` (public; needs a rebuild).
+5. Test first with a `creem_test_...` key and test product IDs: card
+   `4111 1111 1111 1111`, check that the plan activates and that Manage
+   billing opens the Creem portal. Then switch to live keys and products.
+
+Production refuses to start when `NEXT_PUBLIC_BILLING_PROVIDER=creem` is set
+without `CREEM_API_KEY` and `CREEM_WEBHOOK_SECRET`.

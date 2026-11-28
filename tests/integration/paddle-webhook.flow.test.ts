@@ -53,6 +53,15 @@ vi.mock("@/lib/supabase/admin", () => ({
           update: () => ({ eq: vi.fn().mockResolvedValue({ error: null }) }),
         };
       }
+      if (table === "creem_subscriptions") {
+        return {
+          select: () => ({
+            eq: () => ({
+              in: () => ({ limit: vi.fn().mockResolvedValue({ data: [], error: null }) }),
+            }),
+          }),
+        };
+      }
       if (table === "supporter_purchases") {
         return {
           upsert: supporterUpsert,
