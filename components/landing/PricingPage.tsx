@@ -106,20 +106,13 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
       }
 
       const planId = parseCheckoutPlanParam(searchParams.get("checkout"));
-      // Opens only after the immediate-performance / withdrawal acknowledgement is ticked.
-      if (!planId || openedPlan.current || !consentGiven) return;
-      if (getBillingProvider() === "creem") {
-        const { fetchWebCheckoutProfile } = await import("@/lib/billing/web-checkout-profile");
-        const fetched = session?.profile ?? (await fetchWebCheckoutProfile());
-        if (cancelled || !fetched || hasPaidPlan(fetched)) return;
-        openedPlan.current = true;
-        window.history.replaceState(null, "", "/pricing");
-        const { startCreemCheckout } = await import("@/lib/billing/creem-checkout-client");
-        await startCreemCheckout({ planId, interval: "monthly" }).catch(() => {
-          openedPlan.current = false;
-        });
+      if (planId && getBillingProvider() === "creem") {
+        // Creem: plan choice, withdrawal acknowledgement and payment live on /checkout.
+        window.location.replace(`/checkout?plan=${planId}&interval=monthly`);
         return;
       }
+      // Opens only after the immediate-performance / withdrawal acknowledgement is ticked.
+      if (!planId || openedPlan.current || !consentGiven) return;
       const plan = PRICING_PLANS_WITH_PADDLE.find((item) => item.id === planId);
       const priceId = plan?.paddlePriceId;
       if (!priceId) return;
@@ -259,6 +252,11 @@ function PlanCheckoutButton({
         onManagePlan();
         return;
       }
+      if (getBillingProvider() === "creem") {
+        // The branded /checkout page collects the withdrawal acknowledgement.
+        router.push(`/checkout?plan=${plan.id}&interval=${interval}`);
+        return;
+      }
       if (!consentGiven) {
         setCheckoutError(t("pricing.withdrawal_consent_required"));
         document.getElementById("withdrawal-consent")?.scrollIntoView({ block: "center" });
@@ -276,16 +274,6 @@ function PlanCheckoutButton({
             properties: { plan: plan.id, interval },
           });
         });
-      if (getBillingProvider() === "creem") {
-        try {
-          const { startCreemCheckout } = await import("@/lib/billing/creem-checkout-client");
-          trackStarted();
-          await startCreemCheckout({ planId: plan.id, interval, discountCode });
-        } catch {
-          setCheckoutError(t("pricing.checkout_unavailable"));
-        }
-        return;
-      }
       const priceId =
         interval === "yearly" ? plan.paddlePriceIdYearly : plan.paddlePriceId;
       if (configured && ready && paddle && priceId) {
@@ -447,7 +435,7 @@ export function PricingPage() {
               </ScrollReveal>
             ) : null}
 
-            {!hasPlan ? (
+            {!hasPlan && getBillingProvider() !== "creem" ? (
               <div className="mx-auto mt-6 max-w-xl px-1">
                 <label
                   id="withdrawal-consent"
