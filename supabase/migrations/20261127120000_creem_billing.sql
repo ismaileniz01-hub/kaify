@@ -67,6 +67,10 @@ revoke all on public.creem_subscriptions from anon;
 revoke insert, update, delete on public.creem_subscriptions from authenticated;
 grant select on public.creem_subscriptions to authenticated;
 
+-- Webhooks and account deletion write through the service role.
+grant all on table public.creem_customers to service_role;
+grant all on table public.creem_subscriptions to service_role;
+
 comment on table public.creem_customers is
   'Creem customer mirror (customer portal, cancel on account delete). Written by verified webhooks only.';
 comment on table public.creem_subscriptions is
