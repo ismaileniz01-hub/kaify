@@ -82,13 +82,22 @@ export function validateEnvAtBoot(): void {
   ) {
     problems.push("ADMIN_HUB_SECRET missing in production/preview");
   }
-  if (
-    isProd &&
-    (!process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET ||
-      process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET.includes("your_"))
-  ) {
+  const usable = (v: string | undefined) => Boolean(v?.trim()) && !v!.includes("your_");
+  const paddleWebhook = usable(process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET);
+  const creemSelected =
+    process.env.NEXT_PUBLIC_BILLING_PROVIDER?.trim().toLowerCase() === "creem";
+  if (isProd && !creemSelected && !paddleWebhook) {
     problems.push(
       "PADDLE_NOTIFICATION_WEBHOOK_SECRET missing in production/preview",
+    );
+  }
+  if (
+    isProd &&
+    creemSelected &&
+    (!usable(process.env.CREEM_API_KEY) || !usable(process.env.CREEM_WEBHOOK_SECRET))
+  ) {
+    problems.push(
+      "CREEM_API_KEY / CREEM_WEBHOOK_SECRET missing in production/preview (NEXT_PUBLIC_BILLING_PROVIDER=creem)",
     );
   }
   if (

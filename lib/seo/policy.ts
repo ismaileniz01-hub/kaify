@@ -97,6 +97,7 @@ export function isMarketingPath(pathname: string): boolean {
     pathname.startsWith("/terms/") ||
     pathname === "/terms&conditions" ||
     pathname === "/refund" ||
+    pathname === "/checkout" ||
     pathname === "/cookies" ||
     pathname.startsWith("/cookies/") ||
     pathname === "/kvkk" ||

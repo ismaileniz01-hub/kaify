@@ -23,6 +23,8 @@ export const AI_RATE_LIMITS = {
   referral: { requests: 5, windowMs: 60 * 60 * 1000 },
   profile_export: { requests: 3, windowMs: 60 * 60 * 1000 },
   profile_delete: { requests: 2, windowMs: 24 * 60 * 60 * 1000 },
+  /** Creem checkout session creation (each call creates a provider checkout). */
+  billing_checkout: { requests: 10, windowMs: 10 * 60 * 1000 },
   waitlist: { requests: 5, windowMs: 60 * 60 * 1000 },
   subscribe: { requests: 5, windowMs: 60 * 60 * 1000 },
   /** Browser CSP reports — public, fail-open would invite log floods. */

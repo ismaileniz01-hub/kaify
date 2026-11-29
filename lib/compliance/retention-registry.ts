@@ -46,6 +46,8 @@ export const RETENTION_REGISTRY: readonly RetentionRegistryEntry[] = [
   { table: "consent_revocations", classification: "LEGAL_AUDIT", purged: false, rationale: "Proof of withdrawal." },
   { table: "data_export_logs", classification: "LEGAL_AUDIT", retainMonths: RETENTION.dataExportLogsMonths, purged: true, rationale: "DSAR export audit." },
   { table: "paddle_customers", classification: "LEGAL_AUDIT", purged: false, rationale: "Billing identity map." },
+  { table: "creem_customers", classification: "LEGAL_AUDIT", purged: false, rationale: "Billing identity map (Creem)." },
+  { table: "creem_subscriptions", classification: "LEGAL_AUDIT", purged: false, rationale: "Creem subscription state and event order." },
   { table: "paddle_subscriptions", classification: "LEGAL_AUDIT", purged: false, rationale: "Canonical subscription + event order metadata." },
   { table: "supporter_purchases", classification: "LEGAL_AUDIT", purged: false, rationale: "One-time supporter pack billing record." },
   { table: "pending_gifts", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Until claimed or account deleted." },

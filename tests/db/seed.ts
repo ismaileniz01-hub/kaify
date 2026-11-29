@@ -213,6 +213,25 @@ export async function seedUserOwnedRows(
       }),
       `paddle_subscriptions ${label}`,
     );
+    const creemCustId = `cust_seed_${label.toLowerCase()}_${uid.slice(0, 8)}`;
+    await must(
+      admin.from("creem_customers").upsert({
+        customer_id: creemCustId,
+        user_id: uid,
+        email: u.email,
+      }),
+      `creem_customers ${label}`,
+    );
+    await must(
+      admin.from("creem_subscriptions").upsert({
+        subscription_id: `sub_creem_seed_${label.toLowerCase()}_${uid.slice(0, 8)}`,
+        customer_id: creemCustId,
+        user_id: uid,
+        status: "active",
+        product_id: "prod_test",
+      }),
+      `creem_subscriptions ${label}`,
+    );
     await must(
       admin.from("supporter_purchases").upsert({
         transaction_id: `txn_seed_${label.toLowerCase()}_${uid.slice(0, 8)}`,

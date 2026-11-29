@@ -1,0 +1,89 @@
+import { randomUUID } from "crypto";
+import { z } from "zod";
+import { ApiError } from "@/lib/api/errors";
+import { defineRoute } from "@/lib/api/route-handler";
+import { parseJsonWithLimit } from "@/lib/security/body-limit";
+import { resolveAppUrl } from "@/lib/app-url";
+import { getBillingProvider, getCreemProductId, isCreemServerConfigured } from "@/lib/billing/creem-config";
+import { createCreemCheckout } from "@/lib/billing/creem-server";
+import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { logger } from "@/lib/logger";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+const requestSchema = z.object({
+  planId: z.enum(["essential", "pro", "premium"]),
+  interval: z.enum(["monthly", "yearly"]).default("monthly"),
+  /** Immediate performance requested; withdrawal right acknowledged (/refund §3). */
+  withdrawalConsent: z.literal(true),
+  discountCode: z
+    .string()
+    .trim()
+    .max(64)
+    .regex(/^[A-Za-z0-9_-]*$/)
+    .optional(),
+});
+
+/**
+ * POST /api/billing/checkout — create a Creem hosted checkout for the signed-in
+ * user and return its URL. The user id, plan and the withdrawal acknowledgement
+ * time are written server-side into the checkout metadata, which Creem echoes
+ * on the webhooks that grant access.
+ */
+export const POST = defineRoute(
+  {
+    route: "POST /api/billing/checkout",
+    auth: "user",
+    rateLimit: "billing_checkout",
+    requireTermsConsent: true,
+  },
+  async ({ user, request }) => {
+    if (getBillingProvider() !== "creem" || !isCreemServerConfigured()) {
+      throw new ApiError("SERVICE_UNAVAILABLE", "Checkout is not available right now.");
+    }
+
+    const parsed = requestSchema.safeParse(await parseJsonWithLimit(request, 4 * 1024));
+    if (!parsed.success) {
+      throw new ApiError("VALIDATION_ERROR", "Choose a plan and confirm the withdrawal notice.");
+    }
+    const { planId, interval, discountCode } = parsed.data;
+
+    const productId = getCreemProductId(planId, interval);
+    if (!productId) {
+      throw new ApiError("SERVICE_UNAVAILABLE", "This plan is not available right now.");
+    }
+
+    const admin = createAdminSupabaseClient();
+    const { data: live, error } = await admin
+      .from("creem_subscriptions")
+      .select("subscription_id")
+      .eq("user_id", user.id)
+      .in("status", ["active", "scheduled_cancel", "past_due"])
+      .limit(1);
+    if (error) throw error;
+    if (live && live.length > 0) {
+      throw new ApiError("CONFLICT", "You already have a plan. Use Manage billing to change it.");
+    }
+
+    const checkout = await createCreemCheckout({
+      product_id: productId,
+      request_id: randomUUID(),
+      success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+      ...(user.email ? { customer: { email: user.email } } : {}),
+      ...(discountCode ? { discount_code: discountCode } : {}),
+      metadata: {
+        user_id: user.id,
+        plan: planId,
+        interval,
+        withdrawal_waiver_at: new Date().toISOString(),
+      },
+    });
+
+    if (!checkout.checkout_url?.startsWith("https://")) {
+      logger.error("[billing] creem checkout without url", { checkoutId: checkout.id });
+      throw new ApiError("INTERNAL_ERROR", "Checkout could not be started.");
+    }
+    return { url: checkout.checkout_url };
+  },
+);
