@@ -818,6 +818,7 @@
   "errors.NOT_FOUND": "We couldn't find what you were looking for.",
   "errors.CONFLICT": "This conflicts with the current state. Please refresh and try again.",
   "errors.RATE_LIMITED": "You're going too fast. Please wait a moment and try again.",
+  "errors.OTP_RESEND_COOLDOWN": "We just sent you a code. Check your inbox and spam folder, or wait a minute before asking for a new one.",
   "errors.INTERNAL_ERROR": "Désolé — c'était une erreur technique de notre côté. Nous allons la corriger dès que possible. Réessaie dans un instant.",
   "errors.SERVICE_UNAVAILABLE": "Désolé — le coaching est brièvement indisponible à cause d'une erreur technique. Nous allons la corriger dès que possible.",
   "errors.NETWORK": "Vérifie ta connexion et réessaie.",

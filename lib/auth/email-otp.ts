@@ -9,7 +9,10 @@ export async function sendEmailLoginCode(
   email: string,
   recaptchaToken?: string,
   locale: "tr" | "en" = "en",
-): Promise<{ ok: true } | { ok: false; code: string; message: string }> {
+): Promise<
+  | { ok: true }
+  | { ok: false; code: string; message: string; retryAfterSeconds?: number }
+> {
   try {
     await apiPost<{ sent: true }>("/api/auth/otp/send", {
       email: email.trim().toLowerCase(),
@@ -19,10 +22,28 @@ export async function sendEmailLoginCode(
     return { ok: true };
   } catch (error) {
     if (error instanceof ApiClientError) {
-      return { ok: false, code: error.code, message: error.message };
+      return {
+        ok: false,
+        code: error.code,
+        message: error.message,
+        retryAfterSeconds: retryAfterSecondsOf(error.details),
+      };
     }
     return { ok: false, code: "INTERNAL_ERROR", message: "failed" };
   }
+}
+
+/** True when the server refused a send because a code went out moments ago. */
+export function isOtpResendCooldown(result: { ok: boolean; code?: string }): boolean {
+  return !result.ok && result.code === "OTP_RESEND_COOLDOWN";
+}
+
+function retryAfterSecondsOf(details: unknown): number | undefined {
+  if (typeof details !== "object" || details === null) return undefined;
+  const value = (details as { retryAfterSeconds?: unknown }).retryAfterSeconds;
+  return typeof value === "number" && Number.isFinite(value) && value > 0
+    ? Math.ceil(value)
+    : undefined;
 }
 
 /** Verify the email OTP and establish a session (cookies set server-side). */

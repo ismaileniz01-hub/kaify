@@ -11,6 +11,7 @@ import {
   verifyEmailLoginCode,
   signInWithEmailPassword,
   isCompleteOtp,
+  isOtpResendCooldown,
 } from "@/lib/auth/email-otp";
 import { maskEmail } from "@/lib/auth/mask-email";
 import { resolvePostAuthRedirect } from "@/lib/auth/post-auth-redirect";
@@ -168,7 +169,8 @@ export function EmailOtpLogin({
         recaptchaToken,
         lang === "tr" ? "tr" : "en",
       );
-      if (!result.ok) {
+      const cooldown = isOtpResendCooldown(result);
+      if (!result.ok && !cooldown) {
         setError(apiErrorMessage(result.code, t));
         return;
       }
@@ -176,7 +178,9 @@ export function EmailOtpLogin({
       setCode("");
       sessionStorage.setItem(PENDING_OTP_EMAIL_KEY, trimmed);
       goToStep("code");
-      setResendIn(RESEND_COOLDOWN_SEC);
+      setResendIn(
+        (!result.ok && result.retryAfterSeconds) || RESEND_COOLDOWN_SEC,
+      );
     } catch {
       setError(t("login.error.failed"));
     } finally {

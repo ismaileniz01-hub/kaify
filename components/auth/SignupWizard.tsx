@@ -15,7 +15,7 @@ import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { FloatingOrbs } from "@/components/landing/FloatingOrbs";
 import { FitnessWallpaper } from "@/components/FitnessWallpaper";
-import { sendEmailLoginCode } from "@/lib/auth/email-otp";
+import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
 import {
@@ -436,7 +436,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         recaptchaToken,
         lang === "tr" ? "tr" : "en",
       );
-      if (!result.ok) {
+      // A cooldown means a code was sent moments ago: continue to the code step.
+      if (!result.ok && !isOtpResendCooldown(result)) {
         setError(apiErrorMessage(result.code, t));
         return false;
       }

@@ -51,6 +51,7 @@ export function SignupVerifyStep({ email, onVerified, onBack }: Props) {
       );
       if (!result.ok) {
         setError(apiErrorMessage(result.code, t));
+        if (result.retryAfterSeconds) setResendIn(result.retryAfterSeconds);
         return;
       }
       setCode("");

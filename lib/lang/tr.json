@@ -809,6 +809,7 @@
   "errors.NOT_FOUND": "Aradığın şey bulunamadı.",
   "errors.CONFLICT": "Bu işlem mevcut durumla çakışıyor. Lütfen sayfayı yenileyip tekrar dene.",
   "errors.RATE_LIMITED": "Çok hızlısın. Lütfen biraz bekleyip tekrar dene.",
+  "errors.OTP_RESEND_COOLDOWN": "Az önce bir kod gönderdik. Gelen kutunu ve spam klasörünü kontrol et ya da yeni kod istemeden önce bir dakika bekle.",
   "errors.INTERNAL_ERROR": "Özür dilerim, bu bizim tarafta teknik bir hataydı. En kısa sürede düzelteceğiz. Birazdan tekrar dener misin?",
   "errors.SERVICE_UNAVAILABLE": "Özür dilerim, koçluk teknik bir hata yüzünden kısa süre kullanılamıyor. En kısa sürede düzelteceğiz.",
   "errors.NETWORK": "Bağlantını kontrol et ve tekrar dene.",
