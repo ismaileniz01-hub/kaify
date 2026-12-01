@@ -5,6 +5,9 @@ on:
     branches: [main, "cursor/**"]
   pull_request:
     branches: [main]
+  schedule:
+    # Nightly browser + performance run on main (the browser job skips pushes).
+    - cron: "15 6 * * *"
   workflow_dispatch:
 
 # Least privilege: jobs only read the repository (audit K-056).
@@ -79,6 +82,51 @@ jobs:
 
       - name: Bundle budget gate
         run: npm run budget:bundle
+
+  # Slow browser and performance checks. They do not run on pushes to main, so
+  # Railway ("Wait for CI") deploys as soon as the fast gate above and the
+  # database suite pass. They still run on every pull request, nightly on main
+  # and on demand, and report failures without holding a deploy back.
+  browser:
+    name: Lighthouse · Playwright · k6
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=4096"
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Node
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          # Production mode refuses placeholder secrets (lib/startup/validate-env.ts), so
+          # the built server gets harmless CI values. *.invalid hosts never resolve: the
+          # rate limiter falls back to memory and no request leaves the runner.
+          NEXT_PUBLIC_SUPABASE_URL: https://ci-stub.invalid
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ci-anon-key-not-a-secret
+          SUPABASE_SERVICE_ROLE_KEY: ci-service-role-key-not-a-secret
+          CSRF_SECRET: ci-csrf-secret-not-a-secret
+          ADMIN_HUB_PASSWORD: ci-hub-password-not-a-secret
+          ADMIN_HUB_SECRET: ci-hub-hmac-not-a-secret
+          CRON_SECRET: ci-cron-secret-not-a-secret
+          UPSTASH_REDIS_REST_URL: https://ci-upstash.invalid
+          UPSTASH_REDIS_REST_TOKEN: ci-upstash-token-not-a-secret
+          ADMIN_EMAIL: ci-admin@example.invalid
+          PADDLE_NOTIFICATION_WEBHOOK_SECRET: ci-paddle-webhook-not-a-secret
 
       - name: Start production server
         # Log to a file so a failing browser step can show what the server did.

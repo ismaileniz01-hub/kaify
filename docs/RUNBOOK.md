@@ -49,7 +49,11 @@ production or run duplicate crons.
    `Lint · Typecheck · Test · Build`, `Supabase DB · RLS · RPC` and
    `Supply-chain audit`, plus one approving review; force pushes are blocked.
 3. The Railway service has **Wait for CI** enabled, so a commit on `main`
-   deploys only after its GitHub checks pass.
+   deploys only after its GitHub checks pass. On pushes those are the fast
+   gate (lint, types, tests, build, bundle budget), the database RLS suite and
+   the supply-chain audit (about 4 minutes). Lighthouse, Playwright and k6 run
+   in the separate `browser` job on pull requests, nightly on `main` and on
+   demand; they report problems but never hold a deploy back.
 4. `railway.json` makes Railway wait for `GET /api/health` (cheap anonymous
    liveness) before switching traffic, and restarts a crashed process.
 
