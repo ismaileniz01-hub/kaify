@@ -92,4 +92,28 @@ describe("createCustomerPortalUrl", () => {
     );
     expect(createPortal).toHaveBeenCalledWith("ctm_123", ["sub_a", "sub_b"]);
   });
+
+  it("answers NOT_FOUND when every Paddle subscription has ended", async () => {
+    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
+    maybeSingle.mockResolvedValue({ data: { customer_id: "ctm_old" }, error: null });
+    order.mockResolvedValue({
+      data: [{ subscription_id: "sub_old", status: "canceled" }],
+      error: null,
+    });
+    await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({ code: "NOT_FOUND" });
+    expect(createPortal).not.toHaveBeenCalled();
+  });
+
+  it("turns a Paddle API failure into SERVICE_UNAVAILABLE, not a 500", async () => {
+    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
+    maybeSingle.mockResolvedValue({ data: { customer_id: "ctm_123" }, error: null });
+    order.mockResolvedValue({
+      data: [{ subscription_id: "sub_a", status: "active" }],
+      error: null,
+    });
+    createPortal.mockRejectedValue(new Error("URL called is invalid."));
+    await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({
+      code: "SERVICE_UNAVAILABLE",
+    });
+  });
 });

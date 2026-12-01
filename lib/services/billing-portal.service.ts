@@ -50,21 +50,36 @@ export async function createCustomerPortalUrl(userId: string): Promise<string> {
 
   const { data: subscriptions, error: subError } = await admin
     .from("paddle_subscriptions")
-    .select("subscription_id")
+    .select("subscription_id, status")
     .eq("user_id", userId)
     .order("updated_at", { ascending: false });
 
   if (subError) throw subError;
 
+  // Billing moved to Creem: a Paddle customer whose subscriptions all ended
+  // has nothing left to manage there (and old sandbox customers make Paddle
+  // reject the call). Plans granted without a purchase land here too.
   const subscriptionIds = (subscriptions ?? [])
+    .filter((row) => !isAlreadyCanceledStatus(row.status))
     .map((row) => row.subscription_id)
     .filter((id): id is string => typeof id === "string" && id.length > 0);
+  if (subscriptionIds.length === 0) {
+    throw new ApiError("NOT_FOUND", "No paid subscription is billed to this account.");
+  }
 
   const paddle = getPaddleServerClient();
-  const session = await paddle.customerPortalSessions.create(
-    customer.customer_id,
-    subscriptionIds,
-  );
+  let session: Awaited<ReturnType<typeof paddle.customerPortalSessions.create>>;
+  try {
+    session = await paddle.customerPortalSessions.create(
+      customer.customer_id,
+      subscriptionIds,
+    );
+  } catch (error) {
+    logger.warn("[billing] paddle portal session failed", {
+      error: error instanceof Error ? error.message : "unknown",
+    });
+    throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is unavailable right now.");
+  }
 
   const url = session.urls?.general?.overview;
   if (!url) {

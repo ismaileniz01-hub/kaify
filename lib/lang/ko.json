@@ -600,6 +600,7 @@
   "myaccount.sign_out": "Sign out",
   "myaccount.manage_billing": "Manage billing",
   "myaccount.portal_error": "Couldn't open the billing portal. Try again after a purchase.",
+  "myaccount.portal_none": "No paid subscription is billed to this account, so there is nothing to manage.",
   "messages.date": "6월 3일 월요일",
   "settings.dark_mode": "다크 모드",
   "settings.animations": "애니메이션",
