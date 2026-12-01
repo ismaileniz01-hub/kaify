@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { apiPost } from "@/lib/api/client";
+import { apiPost, ApiClientError } from "@/lib/api/client";
 import { isStepUpRequiredError } from "@/components/auth/StepUpChallenge";
 import { useLang } from "@/lib/lang-context";
 
@@ -27,6 +27,8 @@ export function useBillingPortal() {
     } catch (err) {
       if (isStepUpRequiredError(err)) {
         setNeedsStepUp(true);
+      } else if (err instanceof ApiClientError && err.code === "NOT_FOUND") {
+        setPortalError(t("myaccount.portal_none"));
       } else {
         setPortalError(t("myaccount.portal_error"));
       }
