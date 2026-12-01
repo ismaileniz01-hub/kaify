@@ -96,9 +96,15 @@ describe("delivery foundation", () => {
     // lib/startup/validate-env.ts and lib/supabase/env.ts refuse these in production.
     const placeholder = /your_|_here|changeme|replace_me|placeholder/i;
     const ci = parsed.find(({ name }) => name === "ci.yml")!.doc;
-    const verify = ci.jobs.verify.steps as (Step & { name?: string; env?: Record<string, string> })[];
-    for (const name of ["Build", "Start production server"]) {
-      const env = verify.find((step) => step.name === name)?.env ?? {};
+    type NamedStep = Step & { name?: string; env?: Record<string, string> };
+    const verify = ci.jobs.verify.steps as NamedStep[];
+    const browser = ci.jobs.browser.steps as NamedStep[];
+    for (const [job, name] of [
+      [verify, "Build"],
+      [browser, "Build"],
+      [browser, "Start production server"],
+    ] as const) {
+      const env = job.find((step) => step.name === name)?.env ?? {};
       for (const key of [
         "NEXT_PUBLIC_SUPABASE_URL",
         "NEXT_PUBLIC_SUPABASE_ANON_KEY",
@@ -119,6 +125,23 @@ describe("delivery foundation", () => {
       expect(new URL(env.NEXT_PUBLIC_SUPABASE_URL).hostname).toMatch(/\.invalid$/);
       expect(new URL(env.UPSTASH_REDIS_REST_URL).hostname).toMatch(/\.invalid$/);
     }
+  });
+
+  it("keeps the deploy gate fast: browser checks never run on pushes", () => {
+    // Railway waits for CI on pushes to main; slow browser suites must not hold
+    // a deploy (they run on pull requests, nightly and on demand instead).
+    const ci = parsed.find(({ name }) => name === "ci.yml")!.doc as {
+      on: Record<string, unknown>;
+      jobs: Record<string, { if?: string; steps?: { name?: string; run?: string }[] }>;
+    };
+    expect(ci.jobs.browser.if).toBe("github.event_name != 'push'");
+    expect(Object.keys(ci.on)).toEqual(expect.arrayContaining(["pull_request", "schedule", "workflow_dispatch"]));
+    const browserSteps = (ci.jobs.browser.steps ?? []).map((step) => step.name);
+    for (const name of ["Lighthouse CI budgets", "Playwright public smoke", "k6 load smoke (SLO gate)"]) {
+      expect(browserSteps).toContain(name);
+    }
+    const verifySteps = (ci.jobs.verify.steps ?? []).map((step) => step.name ?? "");
+    expect(verifySteps.some((name) => /Lighthouse|Playwright|k6/.test(name))).toBe(false);
   });
 
   it("scans secrets with gitleaks' default rules and reviewed fingerprints only", () => {
