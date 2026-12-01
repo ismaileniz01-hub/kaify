@@ -81,7 +81,8 @@ jobs:
         run: npm run budget:bundle
 
       - name: Start production server
-        run: npm run start &
+        # Log to a file so a failing browser step can show what the server did.
+        run: npm run start > server.log 2>&1 &
         env:
           PORT: "3000"
           NEXT_PUBLIC_SUPABASE_URL: https://ci-stub.invalid
@@ -140,6 +141,16 @@ jobs:
           BASE_URL: http://127.0.0.1:3000
           K6_VUS: "5"
           K6_DURATION: "10s"
+
+      - name: Diagnose a failed browser step (server log, /login timing)
+        if: failure()
+        run: |
+          echo "::group::/login response timing"
+          curl -sS -o /dev/null --max-time 40 -w "status=%{http_code} ttfb=%{time_starttransfer}s total=%{time_total}s size=%{size_download}\n" http://127.0.0.1:3000/login || echo "curl failed"
+          echo "::endgroup::"
+          echo "::group::server.log (last 300 lines)"
+          tail -n 300 server.log || true
+          echo "::endgroup::"
 
   database:
     name: Supabase DB · RLS · RPC
