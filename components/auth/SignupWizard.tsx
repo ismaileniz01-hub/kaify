@@ -11,6 +11,8 @@ import {
   User,
 } from "lucide-react";
 import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
+import { BmiFlash } from "@/components/auth/BmiFlash";
+import { computeBmi } from "@/lib/health/bmi";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { FloatingOrbs } from "@/components/landing/FloatingOrbs";
@@ -213,6 +215,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   }, [flow, flowKind, stepIndex]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** BMI shown for a moment after the body step, before the next step opens. */
+  const [bmiFlash, setBmiFlash] = useState<number | null>(null);
 
   const [email, setEmail] = useState("");
   const [legalAccepted, setLegalAccepted] = useState(false);
@@ -488,6 +492,14 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       return;
     }
 
+    if (currentStep === "body") {
+      const bmi = computeBmi(heightNum, weightNum);
+      if (Number.isFinite(bmi)) {
+        setBmiFlash(bmi);
+        return;
+      }
+    }
+
     if (currentStep === "nutrition") {
       if (!rememberReferral()) return;
       if (flowKind === "paid" || flowKind === "returning") {
@@ -515,11 +527,25 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     finishProfile,
     flow.length,
     flowKind,
+    heightNum,
     rememberReferral,
     sendAccountCode,
     stepIndex,
     t,
+    weightNum,
   ]);
+
+  const finishBmiFlash = useCallback(() => {
+    setBmiFlash(null);
+    setDirection("forward");
+    setStepIndex((i) => Math.min(i + 1, flow.length - 1));
+  }, [flow.length]);
+
+  const changeEmail = useCallback(() => {
+    setError(null);
+    setDirection("back");
+    setStepIndex(Math.max(0, flow.indexOf("email")));
+  }, [flow]);
 
   const handleVerified = useCallback(async () => {
     setBusy(true);
@@ -720,7 +746,11 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                   </div>
                 )}
 
-                {currentStep === "body" && (
+                {currentStep === "body" && bmiFlash !== null && (
+                  <BmiFlash bmi={bmiFlash} onDone={finishBmiFlash} />
+                )}
+
+                {currentStep === "body" && bmiFlash === null && (
                   <div className="flex flex-col gap-4">
                     <div className="signup-unit-toggle" role="group" aria-label={t("signup.wizard.units.label")}>
                       <button
@@ -1130,6 +1160,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                   <SignupVerifyStep
                     email={email.trim().toLowerCase()}
                     onVerified={handleVerified}
+                    onChangeEmail={changeEmail}
                   />
                 )}
               </div>
@@ -1145,7 +1176,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
               </p>
             )}
 
-            {currentStep !== "verify" && (
+            {currentStep !== "verify" && bmiFlash === null && (
               <div className="mt-6 flex flex-col gap-3">
                 <button
                   type="button"

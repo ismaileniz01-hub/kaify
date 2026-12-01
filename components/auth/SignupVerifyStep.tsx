@@ -23,14 +23,23 @@ type Props = {
   email: string;
   onVerified: () => void | Promise<void>;
   onBack?: () => void;
+  /** Return to the email step (keeps the profile answers). */
+  onChangeEmail?: () => void;
 };
 
-export function SignupVerifyStep({ email, onVerified, onBack }: Props) {
+/** Apple "Hide My Email" addresses forward mail through Apple's relay. */
+export function isApplePrivateRelay(email: string): boolean {
+  return email.trim().toLowerCase().endsWith("@privaterelay.appleid.com");
+}
+
+export function SignupVerifyStep({ email, onVerified, onBack, onChangeEmail }: Props) {
   const { lang, t } = useLang();
   const [code, setCode] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [resendIn, setResendIn] = useState(0);
+  // The wizard sent the code just before opening this step.
+  const [resendIn, setResendIn] = useState(60);
+  const relay = isApplePrivateRelay(email);
   const captchaRef = useInvisibleRecaptchaRef();
 
   useEffect(() => {
@@ -104,6 +113,20 @@ export function SignupVerifyStep({ email, onVerified, onBack }: Props) {
           <Mail className="h-3.5 w-3.5 text-purple-300" />
           {maskEmail(email)}
         </p>
+        {relay && (
+          <p className="mt-3 rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2 text-[11px] leading-relaxed text-amber-100">
+            {t("signup.verify.apple_relay_hint")}
+          </p>
+        )}
+        {onChangeEmail && (
+          <button
+            type="button"
+            onClick={onChangeEmail}
+            className="mt-2 text-[11px] font-medium text-purple-200/90 underline-offset-2 transition hover:text-white hover:underline"
+          >
+            {t("signup.verify.change_email")}
+          </button>
+        )}
       </div>
 
       <div className="login-otp-code-block flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/25 p-4">
