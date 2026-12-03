@@ -25,7 +25,9 @@ import {
   InvisibleRecaptcha,
   useInvisibleRecaptchaRef,
 } from "@/components/security/InvisibleRecaptcha";
-import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
+import { hasPaidPlan, resolvePostAuthRedirect } from "@/lib/auth/post-auth-redirect";
+import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
+import { isNativePlatform } from "@/lib/native/platform";
 import { hapticSelection } from "@/lib/native/haptics";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
@@ -81,17 +83,22 @@ type WizardStepId =
   | "nutrition"
   | "verify";
 
-/** Email first, then the profile, then the code. Payment is the screen after this list. */
+/**
+ * Sign in first, then the profile. A typed email is proven with a code right
+ * away; Apple or Google prove it themselves, so they skip the code step.
+ * Payment is the screen after this list.
+ */
 const FULL_FLOW: WizardStepId[] = [
   "email",
+  "verify",
   "about",
   "body",
   "goal",
   "activity",
   "background",
   "nutrition",
-  "verify",
 ];
+const FIRST_PROFILE_STEP = FULL_FLOW.indexOf("about");
 
 /** Already has an account. Paid members stop here; unpaid members continue to checkout. */
 const PROFILE_FLOW: WizardStepId[] = [
@@ -162,7 +169,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     if (!otpSendSchema.safeParse({ email: emailValue }).success) return;
     setEmail(emailValue);
     setLegalAccepted(true);
-    setStepIndex(1);
+    setStepIndex(FIRST_PROFILE_STEP);
   }, [flowKind]);
 
   useEffect(() => {
@@ -349,13 +356,13 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       }
       await apiPost<ProfileDTO>("/api/onboarding", data);
       await refreshSession();
-      if (flowKind === "paid") {
+      if (flowKind === "paid" || hasPaidPlan(profile)) {
         window.location.assign("/welcome");
         return;
       }
       await redirectToWebCheckoutAfterSignup();
     },
-    [flowKind, isAuthenticated, refreshSession],
+    [flowKind, isAuthenticated, profile, refreshSession],
   );
 
   const rememberReferral = useCallback((): boolean => {
@@ -451,6 +458,30 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     }
   }, [captchaRef, email, lang, t]);
 
+  /**
+   * The address is proven (code or Apple/Google) and the session is live.
+   * A new account continues with the profile; an existing one was a sign-in.
+   */
+  const afterSignIn = useCallback(async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      await refreshSession();
+      const me = await fetchWebCheckoutProfile();
+      if (me && me.onboardingStatus !== "PAID") {
+        const native = await isNativePlatform();
+        window.location.assign(resolvePostAuthRedirect(me, null, { native }));
+        return;
+      }
+      setDirection("forward");
+      setStepIndex(FIRST_PROFILE_STEP);
+    } catch {
+      setError(t("onboarding.error"));
+    } finally {
+      setBusy(false);
+    }
+  }, [refreshSession, t]);
+
   const continueWithProvider = useCallback(
     async (provider: SocialProvider) => {
       if (!legalAccepted) {
@@ -461,14 +492,15 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       setBusy(true);
       setError(null);
       try {
+        storePendingLegalConsent();
         const nextEmail = await requestProviderEmail(provider);
         if (!otpSendSchema.safeParse({ email: nextEmail }).success) {
           setError(t("signup.social.failed"));
           return;
         }
         setEmail(nextEmail);
-        setDirection("forward");
-        setStepIndex(1);
+        // Apple or Google already proved the address: no code step.
+        await afterSignIn();
       } catch (error) {
         if (error instanceof SocialEmailError && error.code === "cancelled") return;
         if (error instanceof SocialEmailError && error.code === "unavailable") {
@@ -480,7 +512,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         setBusy(false);
       }
     },
-    [legalAccepted, t],
+    [afterSignIn, legalAccepted, t],
   );
 
   const goNext = useCallback(async () => {
@@ -500,20 +532,21 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       }
     }
 
-    if (currentStep === "nutrition") {
-      if (!rememberReferral()) return;
-      if (flowKind === "paid" || flowKind === "returning") {
-        setBusy(true);
-        try {
-          await finishProfile(buildPayload());
-        } catch {
-          setError(t("onboarding.error"));
-          setBusy(false);
-        }
-        return;
-      }
+    if (currentStep === "email") {
       const sent = await sendAccountCode();
       if (!sent) return;
+    }
+
+    if (currentStep === "nutrition") {
+      if (!rememberReferral()) return;
+      setBusy(true);
+      try {
+        await finishProfile(buildPayload());
+      } catch {
+        setError(t("onboarding.error"));
+        setBusy(false);
+      }
+      return;
     }
 
     if (stepIndex < flow.length - 1) {
@@ -526,7 +559,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     currentStep,
     finishProfile,
     flow.length,
-    flowKind,
     heightNum,
     rememberReferral,
     sendAccountCode,
@@ -547,28 +579,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     setStepIndex(Math.max(0, flow.indexOf("email")));
   }, [flow]);
 
-  const handleVerified = useCallback(async () => {
-    setBusy(true);
-    setError(null);
-    try {
-      await refreshSession();
-      const code = getPendingReferral();
-      if (code) {
-        try {
-          await apiPost("/api/referral", { code });
-          window.dispatchEvent(new Event(REFERRAL_APPLIED_EVENT));
-        } catch {
-          // Invalid / unknown codes must not skip checkout.
-        }
-        clearPendingReferral();
-      }
-      await finishProfile(buildPayload());
-    } catch {
-      setError(t("onboarding.error"));
-      setBusy(false);
-    }
-  }, [buildPayload, finishProfile, refreshSession, t]);
-
   const genderLabel = (g: Gender) => t(`onboarding.gender.${g}` as "onboarding.gender.male");
   const experienceLabel = (level: ExperienceLevel) =>
     t(`onboarding.experience.${level}` as "onboarding.experience.beginner");
@@ -582,7 +592,12 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     t(`onboarding.equipment.${value}` as "onboarding.equipment.home");
 
   const stepTitle = t(`signup.wizard.${currentStep}.title` as "signup.wizard.email.title");
-  const stepSubtitle = t(`signup.wizard.${currentStep}.subtitle` as "signup.wizard.email.subtitle");
+  const stepSubtitle =
+    currentStep === "email"
+      ? t("signup.wizard.email.subtitle_first")
+      : currentStep === "verify"
+        ? t("login.otp.subtitle")
+        : t(`signup.wizard.${currentStep}.subtitle` as "signup.wizard.body.subtitle");
 
   return (
     <section className="signup-hero relative overflow-hidden pb-20 pt-28 sm:pt-32">
@@ -633,7 +648,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
 
         <ScrollReveal delay={160} className="mt-8">
           <div className="signup-wizard-card mx-auto max-w-md">
-            {stepIndex > 0 && (
+            {stepIndex > 0 && !(isAuthenticated && stepIndex <= flow.indexOf("about")) && (
               <button
                 type="button"
                 onClick={goBack}
@@ -1159,7 +1174,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                 {currentStep === "verify" && (
                   <SignupVerifyStep
                     email={email.trim().toLowerCase()}
-                    onVerified={handleVerified}
+                    onVerified={afterSignIn}
                     onChangeEmail={changeEmail}
                   />
                 )}
@@ -1187,8 +1202,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                 >
                   {busy
                     ? t("login.otp.loading")
-                    : currentStep === "nutrition" &&
-                        (flowKind === "paid" || flowKind === "returning")
+                    : currentStep === "nutrition"
                       ? t("signup.profile.submit")
                       : t("signup.wizard.continue")}
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -1203,26 +1217,17 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                       setHealthConditions("");
                       setBio("");
                       setError(null);
-                      if (flowKind === "paid" || flowKind === "returning") {
-                        setBusy(true);
-                        void finishProfile({
-                          ...buildPayload(),
-                          allergies: "",
-                          dislikedFoods: "",
-                          healthConditions: "",
-                          bio: "",
-                        }).catch(() => {
-                          setError(t("onboarding.error"));
-                          setBusy(false);
-                        });
-                        return;
-                      }
-                      void (async () => {
-                        const sent = await sendAccountCode();
-                        if (!sent) return;
-                        setDirection("forward");
-                        setStepIndex((i) => i + 1);
-                      })();
+                      setBusy(true);
+                      void finishProfile({
+                        ...buildPayload(),
+                        allergies: "",
+                        dislikedFoods: "",
+                        healthConditions: "",
+                        bio: "",
+                      }).catch(() => {
+                        setError(t("onboarding.error"));
+                        setBusy(false);
+                      });
                     }}
                     disabled={busy}
                     className="min-h-11 text-center text-sm text-zinc-500 transition hover:text-zinc-300"

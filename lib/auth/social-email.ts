@@ -12,7 +12,11 @@ export class SocialEmailError extends Error {
   }
 }
 
-/** Open Google or Apple and return the account email. Does not keep a session. */
+/**
+ * Sign in with Google or Apple in a popup and return the account email.
+ * The provider proves the address, so the session is kept (shared with this
+ * page through the auth cookies) and no email code is needed.
+ */
 export function requestProviderEmail(provider: SocialProvider): Promise<string> {
   const supabase = tryCreateBrowserSupabaseClient();
   if (!supabase || typeof window === "undefined") {
