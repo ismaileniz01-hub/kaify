@@ -1,9 +1,10 @@
 import { defineRouteRaw } from "@/lib/api/route-handler";
 import { ApiError } from "@/lib/api/errors";
 import { fail, ok } from "@/lib/api/response";
-import { hashEmail, validateRecaptcha } from "@/lib/api-security";
+import { getClientIP, hashEmail, validateRecaptcha } from "@/lib/api-security";
 import {
   OTP_RESEND_AFTER_SECONDS,
+  enforceNativeOtpSendBudget,
   enforceOtpResendCooldown,
   enforceOtpTargetHourlyRateLimit,
   enforceOtpTargetRateLimit,
@@ -42,6 +43,14 @@ export const POST = defineRouteRaw(
       const captchaOk = await validateRecaptcha(parsed.data.recaptchaToken ?? "");
       if (!captchaOk) {
         return fail(new ApiError("FORBIDDEN", "reCAPTCHA doğrulaması başarısız."));
+      }
+    } else {
+      // Anyone can send a native Origin: the captcha-free path has its own budget.
+      try {
+        await enforceNativeOtpSendBudget(getClientIP(request));
+      } catch (error) {
+        if (error instanceof ApiError) return fail(error);
+        throw error;
       }
     }
 

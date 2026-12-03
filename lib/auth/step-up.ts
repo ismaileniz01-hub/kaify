@@ -2,7 +2,7 @@ import { createHmac, timingSafeEqual } from "crypto";
 import { type NextRequest, type NextResponse } from "next/server";
 import { ApiError } from "@/lib/api/errors";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { requireMfaIfEnrolled } from "@/lib/auth/mfa-server";
+import { requestAccessToken, requireMfaIfEnrolled } from "@/lib/auth/mfa-server";
 
 export const STEP_UP_COOKIE = "kaify_stepup";
 /** Fresh login or OTP step-up is valid for this long. */
@@ -86,15 +86,27 @@ export function attachStepUpCookie(
   return response;
 }
 
+/**
+ * True when THIS session signed in within the step-up window. The time comes
+ * from the session token's `amr` entries, not the account's last_sign_in_at,
+ * which a sign-in on any other device would refresh (K-091).
+ */
 async function hasFreshSignIn(userId: string): Promise<boolean> {
   const supabase = await createServerSupabaseClient();
-  const { data, error } = await supabase.auth.getUser();
-  if (error || !data.user || data.user.id !== userId) return false;
-  const last = data.user.last_sign_in_at
-    ? Date.parse(data.user.last_sign_in_at)
-    : 0;
-  if (!Number.isFinite(last) || last <= 0) return false;
-  return Date.now() - last <= STEP_UP_TTL_MS;
+  const token = await requestAccessToken(supabase);
+  if (!token) return false;
+  const { data, error } = await supabase.auth.getClaims(token);
+  if (error || !data || data.claims.sub !== userId) return false;
+  const amr: unknown[] = Array.isArray(data.claims.amr) ? data.claims.amr : [];
+  const signedInAt = Math.max(
+    0,
+    ...amr.map((entry) => {
+      const ts = (entry as { timestamp?: unknown } | null)?.timestamp;
+      return typeof ts === "number" && Number.isFinite(ts) ? ts : 0;
+    }),
+  );
+  if (signedInAt <= 0) return false;
+  return Date.now() - signedInAt * 1000 <= STEP_UP_TTL_MS;
 }
 
 /**

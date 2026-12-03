@@ -53,6 +53,15 @@ function isIosWebViewUserAgent(ua: string): boolean {
   return !ua.includes("safari/");
 }
 
+/**
+ * True only for the Kaify app's own WebView, which appends "KaifyNative" to its
+ * User-Agent (capacitor.config.ts). Gates the session handoff, so a link to it
+ * cannot sign an ordinary browser into someone else's account (K-015).
+ */
+export function isKaifyAppUserAgent(userAgent: string | null): boolean {
+  return /kaifynative/i.test(userAgent ?? "");
+}
+
 export function isNativeWebViewRequest(request: Request): boolean {
   if (isNativeClientVersion(request.headers.get("x-client-version"))) {
     return true;

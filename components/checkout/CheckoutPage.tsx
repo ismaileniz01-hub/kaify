@@ -353,6 +353,15 @@ export function CheckoutPage() {
                     className="mt-0.5 h-4 w-4 flex-none accent-purple-500"
                   />
                   <span>
+                    {t("checkout.terms_consent")}{" "}
+                    <Link href={TERMS_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
+                      {t("legal.terms")}
+                    </Link>
+                    {" · "}
+                    <Link href={PRIVACY_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
+                      {t("legal.privacy")}
+                    </Link>
+                    <br />
                     {t("pricing.withdrawal_consent")}{" "}
                     <Link href={REFUND_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
                       {t("legal.refund")}

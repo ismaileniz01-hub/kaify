@@ -134,11 +134,63 @@ export const OTP_RESEND_COOLDOWN_MS = 60 * 1000;
 
 export const OTP_RESEND_AFTER_SECONDS = 60;
 
-/** Wrong-code / verify attempts per hashed email. */
+/**
+ * Wrong-code / verify attempts per hashed email FROM ONE CLIENT IP. Keyed on
+ * email + IP so someone who knows an address cannot lock its owner out by
+ * burning the bucket with wrong codes (K-017).
+ */
 export const OTP_VERIFY_TARGET_RATE_LIMIT = {
   requests: 5,
   windowMs: 15 * 60 * 1000,
 } as const;
+
+/**
+ * Ceiling per hashed email across all IPs: stops distributed code guessing
+ * (30 tries per 15 min over a 10^6 code space) while one attacker IP alone
+ * can no longer reach it.
+ */
+export const OTP_VERIFY_EMAIL_CEILING = {
+  requests: 30,
+  windowMs: 15 * 60 * 1000,
+} as const;
+
+/**
+ * Native (Capacitor) OTP sends skip reCAPTCHA, and an Origin header proves
+ * nothing, so that path gets its own budget per IP and in total (K-014).
+ */
+export const OTP_NATIVE_SEND_IP_LIMIT = {
+  requests: 10,
+  windowMs: 60 * 60 * 1000,
+} as const;
+
+export const OTP_NATIVE_SEND_GLOBAL_LIMIT = {
+  requests: 300,
+  windowMs: 60 * 60 * 1000,
+} as const;
+
+export async function enforceNativeOtpSendBudget(ip: string): Promise<void> {
+  const perIp = await checkRateLimit(
+    `pub:otp_send:native_ip:${ip}`,
+    OTP_NATIVE_SEND_IP_LIMIT,
+    { failClosedInProduction: true },
+  );
+  const global = perIp.allowed
+    ? await checkRateLimit("pub:otp_send:native_global", OTP_NATIVE_SEND_GLOBAL_LIMIT, {
+        failClosedInProduction: true,
+      })
+    : perIp;
+
+  if (!perIp.allowed || !global.allowed) {
+    logger.warn("native otp send budget exceeded", {
+      scope: perIp.allowed ? "global" : "ip",
+    });
+    throw new ApiError(
+      "RATE_LIMITED",
+      "Çok hızlı istek gönderiyorsun. Lütfen birkaç saniye bekle.",
+      { retryAfterMs: (perIp.allowed ? global : perIp).resetMs },
+    );
+  }
+}
 
 export async function enforceOtpTargetRateLimit(
   emailHash: string,
@@ -218,12 +270,18 @@ export async function enforceOtpResendCooldown(
 
 export async function enforceOtpVerifyTargetRateLimit(
   emailHash: string,
+  ip: string,
 ): Promise<void> {
-  const result = await checkRateLimit(
-    `pub:otp_verify:target:${emailHash}`,
+  const perClient = await checkRateLimit(
+    `pub:otp_verify:target:${emailHash}:${ip}`,
     OTP_VERIFY_TARGET_RATE_LIMIT,
     { failClosedInProduction: true },
   );
+  const result = perClient.allowed
+    ? await checkRateLimit(`pub:otp_verify:email:${emailHash}`, OTP_VERIFY_EMAIL_CEILING, {
+        failClosedInProduction: true,
+      })
+    : perClient;
 
   if (!result.allowed) {
     logger.warn("otp verify target rate limit exceeded", {

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createRouteHandlerSupabase } from "@/lib/supabase/route-handler";
 import { logger } from "@/lib/logger";
+import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
 
 export const dynamic = "force-dynamic";
 
@@ -10,16 +11,9 @@ const callbackQuerySchema = z.object({
   next: z.string().max(512).optional(),
 });
 
-/**
- * Sanitizes the post-login redirect target to prevent open-redirect attacks.
- * Only same-origin absolute paths ("/...") are allowed.
- */
+/** Post-login redirect target: same-origin path only (shared sanitizer, K-089). */
 function sanitizeNext(next: string | undefined): string {
-  const fallback = "/welcome";
-  if (!next) return fallback;
-  if (!next.startsWith("/")) return fallback;
-  if (next.startsWith("//") || next.startsWith("/\\")) return fallback;
-  return next;
+  return sanitizeAuthRedirect(next, "/welcome");
 }
 
 /**
