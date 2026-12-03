@@ -5,8 +5,9 @@ import { SOCIAL_EMAIL_MESSAGE } from "@/lib/auth/social-email";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
 /**
- * OAuth return page. Reads the provider email, drops the session, and either
- * tells the signup popup or returns the installed app to the code step.
+ * OAuth return page for signup. Apple or Google proved the address, so the
+ * session stays: the popup tells the signup page (which shares the session)
+ * and closes; without a popup it returns to /signup signed in.
  */
 export default function SocialCompletePage() {
   const [message, setMessage] = useState("Signing you in…");
@@ -19,8 +20,7 @@ export default function SocialCompletePage() {
     }
 
     let done = false;
-    // Sign-out inside onAuthStateChange waits on the same lock and the page
-    // stays on "Signing you in…". Hand the email off after the callback returns.
+    // Hand the email off after the auth callback returns.
     const deliver = (email: string) => {
       if (done) return;
       done = true;
@@ -41,14 +41,12 @@ export default function SocialCompletePage() {
             // The signup page can still ask for the email if storage is blocked.
           }
         }
-        void supabase.auth.signOut().finally(() => {
-          if (canMessage) {
-            window.close();
-            setMessage("You can close this window.");
-            return;
-          }
-          window.location.replace("/signup");
-        });
+        if (canMessage) {
+          window.close();
+          setMessage("You can close this window.");
+          return;
+        }
+        window.location.replace("/signup");
       }, 0);
     };
 
