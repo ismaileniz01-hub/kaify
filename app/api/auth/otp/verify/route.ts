@@ -1,7 +1,7 @@
 import { defineRouteRaw } from "@/lib/api/route-handler";
 import { ApiError } from "@/lib/api/errors";
 import { fail, ok } from "@/lib/api/response";
-import { hashEmail } from "@/lib/api-security";
+import { getClientIP, hashEmail } from "@/lib/api-security";
 import { enforceOtpVerifyTargetRateLimit } from "@/lib/api/rate-guard";
 import { createRouteHandlerSupabase } from "@/lib/supabase/route-handler";
 import { SupabaseEnvError } from "@/lib/supabase/env";
@@ -33,7 +33,7 @@ export const POST = defineRouteRaw(
 
     const emailHash = await hashEmail(parsed.data.email);
     try {
-      await enforceOtpVerifyTargetRateLimit(emailHash);
+      await enforceOtpVerifyTargetRateLimit(emailHash, getClientIP(request));
     } catch (error) {
       if (error instanceof ApiError) return fail(error);
       throw error;

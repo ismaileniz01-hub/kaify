@@ -24,13 +24,25 @@ afterEach(() => {
 });
 
 describe("getClientIP", () => {
-  it("prefers Cloudflare connecting IP when cf-ray present", () => {
+  it("uses Cloudflare connecting IP only when Cloudflare is declared", () => {
+    vi.stubEnv("TRUST_CLOUDFLARE_IP", "1");
     const req = fakeRequest({
       "cf-ray": "abc",
       "cf-connecting-ip": "1.2.3.4",
       "x-forwarded-for": "9.9.9.9",
     });
     expect(getClientIP(req)).toBe("1.2.3.4");
+  });
+
+  it("ignores client-sent Cloudflare headers on Railway (K-013)", () => {
+    vi.stubEnv("TRUST_CLOUDFLARE_IP", "");
+    vi.stubEnv("RAILWAY_ENVIRONMENT_NAME", "production");
+    const req = fakeRequest({
+      "cf-ray": "spoofed",
+      "cf-connecting-ip": "6.6.6.6",
+      "x-real-ip": "5.6.7.8",
+    });
+    expect(getClientIP(req)).toBe("5.6.7.8");
   });
 
   it("trusts only x-real-ip on Vercel", () => {

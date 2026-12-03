@@ -51,6 +51,13 @@ describe("native OTP captcha / origin contract", () => {
     expect(send).not.toContain("turnstile");
   });
 
+  it("budgets the captcha-free native path, and verify limits key on email + IP (K-014, K-017)", () => {
+    const send = source("app/api/auth/otp/send/route.ts");
+    const verify = source("app/api/auth/otp/verify/route.ts");
+    expect(send).toMatch(/\} else \{[\s\S]{0,200}enforceNativeOtpSendBudget\(getClientIP\(request\)\)/);
+    expect(verify).toContain("enforceOtpVerifyTargetRateLimit(emailHash, getClientIP(request))");
+  });
+
   it("keeps rate-limit floors (do not loosen)", () => {
     expect(OTP_RESEND_COOLDOWN_MS).toBe(60_000);
     expect(OTP_RESEND_AFTER_SECONDS).toBe(60);
