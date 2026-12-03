@@ -156,6 +156,20 @@ describe("SEO contract", () => {
     expect(isProtectedProductPath("/delete-account")).toBe(false);
   });
 
+  it("serves public/ static files to guests instead of redirecting to /login (K-088)", () => {
+    const publicFiles = [
+      "/.well-known/security.txt",
+      "/sw.js",
+      "/legal/kaify-terms-of-service.pdf",
+      "/legal/kaify-cookie-policy.pdf",
+      "/assets/chest-opening.mp4",
+    ];
+    for (const path of publicFiles) {
+      expect(existsSync(join(process.cwd(), "public", path))).toBe(true);
+      expect(isProtectedProductPath(path)).toBe(false);
+    }
+  });
+
   it("canonical terms path is /terms, not the legacy alias", () => {
     expect(TERMS_PATH).toBe("/terms");
   });

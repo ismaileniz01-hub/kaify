@@ -1,3 +1,4 @@
+import { headers } from "next/headers";
 import { ApiError } from "@/lib/api/errors";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
@@ -11,9 +12,26 @@ function hasVerifiedTotp(
   return (factors?.totp ?? []).some((f) => f.status === "verified");
 }
 
+/** The access token of this request: the Bearer header, else the cookie session's. */
+export async function requestAccessToken(
+  supabase: Awaited<ReturnType<typeof createServerSupabaseClient>>,
+): Promise<string | null> {
+  const authorization = (await headers()).get("authorization");
+  if (authorization?.toLowerCase().startsWith("bearer ")) {
+    const token = authorization.slice(7).trim();
+    return token || null;
+  }
+  const { data } = await supabase.auth.getSession();
+  return data.session?.access_token ?? null;
+}
+
 /**
  * When the user has enrolled TOTP, require AAL2 for API access.
  * Fail-closed if MFA state cannot be read.
+ *
+ * The level is read from this request's own token (Bearer or cookie) and
+ * GoTrue vouches for that token. A Bearer request has no client session, so
+ * the no-argument form would return null/null and let aal1 through (K-002).
  */
 export async function requireMfaIfEnrolled(): Promise<void> {
   const supabase = await createServerSupabaseClient();
@@ -28,13 +46,19 @@ export async function requireMfaIfEnrolled(): Promise<void> {
     return;
   }
 
+  const token = await requestAccessToken(supabase);
+  if (!token) {
+    throw new ApiError("FORBIDDEN", "MFA doğrulaması gerekli.");
+  }
+
   const { data: aal, error: aalError } =
-    await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+    await supabase.auth.mfa.getAuthenticatorAssuranceLevel(token);
   if (aalError || !aal) {
     throw new ApiError("FORBIDDEN", "MFA doğrulaması gerekli.");
   }
 
-  if (aal.currentLevel !== "aal2" && aal.nextLevel === "aal2") {
+  // A verified factor means AAL2 is required: anything else, null included, is refused.
+  if (aal.currentLevel !== "aal2") {
     throw new ApiError(
       "FORBIDDEN",
       "Bu işlem için MFA doğrulaması gerekir.",

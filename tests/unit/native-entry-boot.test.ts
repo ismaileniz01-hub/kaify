@@ -112,4 +112,11 @@ describe("native-entry boot", () => {
     clearNativeEntryTokens();
     vi.unstubAllGlobals();
   });
+
+  it("adopts handed-off tokens only inside the Kaify app WebView (K-015)", () => {
+    const gate = NATIVE_ENTRY_BOOT_SCRIPT.indexOf("/KaifyNative/i.test(navigator.userAgent");
+    const hashRead = NATIVE_ENTRY_BOOT_SCRIPT.indexOf("location.hash.replace");
+    expect(gate).toBeGreaterThan(0);
+    expect(gate).toBeLessThan(hashRead);
+  });
 });

@@ -100,8 +100,16 @@ export function checkDisposableEmail(email: string): {
 // 5. Client IP Extraction (Cloudflare-aware)
 // ──────────────────────────────────────────────
 
+/**
+ * The client IP for rate limits and audit records.
+ *
+ * Only a header that our own edge sets can be trusted. Cloudflare headers
+ * (`cf-ray`, `cf-connecting-ip`) are plain request headers unless the site is
+ * really proxied by Cloudflare, so they count only when TRUST_CLOUDFLARE_IP=1
+ * (K-013: kaifyai.org is served by Railway's edge directly).
+ */
 export function getClientIP(request: NextRequest): string {
-  if (request.headers.get("cf-ray")) {
+  if (process.env.TRUST_CLOUDFLARE_IP === "1" && request.headers.get("cf-ray")) {
     return request.headers.get("cf-connecting-ip") || "unknown";
   }
 
