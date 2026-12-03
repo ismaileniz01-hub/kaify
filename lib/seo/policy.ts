@@ -128,6 +128,15 @@ export function isProtectedProductPath(pathname: string): boolean {
   ) {
     return false;
   }
+  // Static files from public/ (K-088): guests must get them, not a /login redirect.
+  if (
+    pathname === "/sw.js" ||
+    pathname.startsWith("/.well-known/") ||
+    pathname.startsWith("/legal/") ||
+    pathname.startsWith("/assets/")
+  ) {
+    return false;
+  }
   return true;
 }
 

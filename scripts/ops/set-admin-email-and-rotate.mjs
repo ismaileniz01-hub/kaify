@@ -3,7 +3,7 @@
  * Set ADMIN_EMAIL + rotate weak CSRF / ADMIN_HUB_PASSWORD on Vercel + .env.local.
  * Never prints secret values.
  *
- * Usage: node scripts/ops/set-admin-email-and-rotate.mjs
+ * Usage: ADMIN_EMAIL=you@example.com node scripts/ops/set-admin-email-and-rotate.mjs
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -12,7 +12,12 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "../..");
-const ADMIN_EMAIL = "ismaileniz01@gmail.com";
+// Operator address comes from the environment, never from this public repo (K-096).
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL?.trim() || load("ADMIN_EMAIL");
+if (!ADMIN_EMAIL || !ADMIN_EMAIL.includes("@")) {
+  console.error("Set ADMIN_EMAIL (environment or .env.local) before running this script.");
+  process.exit(1);
+}
 
 function load(key) {
   const path = join(ROOT, ".env.local");

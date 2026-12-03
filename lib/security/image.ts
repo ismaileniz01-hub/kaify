@@ -1,4 +1,4 @@
-import sharp from "sharp";
+import sharp, { type Sharp } from "sharp";
 import { ApiError } from "@/lib/api/errors";
 
 export type ValidatedImage = {
@@ -8,6 +8,25 @@ export type ValidatedImage = {
 };
 
 const MAX_OUTPUT_BYTES = 5 * 1024 * 1024;
+
+/**
+ * Decoders we accept (K-092). sharp otherwise also parses SVG (librsvg), TIFF,
+ * PDF and more, which widens the parser surface for no product need.
+ */
+const ALLOWED_INPUT_FORMATS = new Set(["jpeg", "png", "webp", "heif", "gif"]);
+
+/** Decompression-bomb guard: well above a 48 MP phone photo. */
+const MAX_INPUT_PIXELS = 60_000_000;
+
+function openImage(input: Buffer): Sharp {
+  return sharp(input, { failOn: "error", limitInputPixels: MAX_INPUT_PIXELS }).rotate();
+}
+
+function assertAllowedFormat(format: string | undefined): void {
+  if (!format || !ALLOWED_INPUT_FORMATS.has(format)) {
+    throw new ApiError("VALIDATION_ERROR", "Desteklenmeyen görsel biçimi.");
+  }
+}
 const STORED_MAX_DIMENSION = 2048;
 
 /**
@@ -37,8 +56,9 @@ export async function prepareVisionImage(
     throw new ApiError("VALIDATION_ERROR", "Görsel 5MB'dan büyük olamaz.");
   }
 
-  const pipeline = sharp(input, { failOn: "error" }).rotate();
+  const pipeline = openImage(input);
   const meta = await pipeline.metadata();
+  assertAllowedFormat(meta.format);
   if (!meta.width || !meta.height || meta.width < 1 || meta.height < 1) {
     throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");
   }
@@ -71,8 +91,9 @@ export async function validateAndProcessImage(
     throw new ApiError("VALIDATION_ERROR", "Görsel 5MB'dan büyük olamaz.");
   }
 
-  const pipeline = sharp(input, { failOn: "error" }).rotate();
+  const pipeline = openImage(input);
   const meta = await pipeline.metadata();
+  assertAllowedFormat(meta.format);
 
   if (!meta.width || !meta.height || meta.width < 1 || meta.height < 1) {
     throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");

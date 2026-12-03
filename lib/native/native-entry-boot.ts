@@ -52,7 +52,7 @@ export const NATIVE_WELCOME_HANDOFF_PATH = `${NATIVE_ENTRY_SUCCESS_PATH}?${NATIV
 
 /** CSP hash of NATIVE_ENTRY_BOOT_SCRIPT so WKWebView can run it without a nonce race. */
 export const NATIVE_ENTRY_BOOT_CSP_HASH =
-  "sha256-0zEYChHCVAyd2nOOeJl8vP9lrZZQ7W0eMNmXcCkm+tQ=";
+  "sha256-z+lt111nKzyHEa4BnXLHKDnHyGZnWvDsyLUIeH/eFq4=";
 
 type NativeEntryTokens = { accessToken: string; refreshToken: string };
 
@@ -384,6 +384,12 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
   var back = document.getElementById("native-entry-back");
   if (back) back.addEventListener("click", goShell);
 
+  if (!/KaifyNative/i.test(navigator.userAgent || "")) {
+    // Login CSRF guard (K-015): only the app's WebView may adopt handed-off tokens.
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    location.replace("/login");
+    return;
+  }
   var params = new URLSearchParams(location.hash.replace(/^#/, ""));
   var accessToken = params.get("access_token") || "";
   var refreshToken = params.get("refresh_token") || "";
