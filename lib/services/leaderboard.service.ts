@@ -31,9 +31,12 @@ function maskLeaderboardEntries(
 ): LeaderboardEntryDTO[] {
   return entries.map((entry) => {
     const publicId = resolveLeaderboardUserId(entry.userId, viewerId);
-    const avatar = entry.avatar?.startsWith("/")
-      ? entry.avatar
-      : publicAvatarSrc(entry.userId);
+    // No avatar on the profile → none here either (K-093).
+    const avatar = !entry.avatar
+      ? ""
+      : entry.avatar.startsWith("/")
+        ? entry.avatar
+        : publicAvatarSrc(entry.userId);
     return {
       ...entry,
       userId: publicId,

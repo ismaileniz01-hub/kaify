@@ -34,6 +34,14 @@ export const POST = defineRoute(
     await requireAdminRole();
 
     if (!verifyAdminHubPassword(parsed.data.password)) {
+      // Failed unlocks are audited too (K-094): a run of them is a signal.
+      await recordAdminAction({
+        adminId: user.id,
+        action: "admin_hub.unlock_failed",
+        targetType: "session",
+        targetId: user.id,
+        ip: getClientIP(request),
+      });
       throw new ApiError("FORBIDDEN", "Yanlış şifre.");
     }
 
