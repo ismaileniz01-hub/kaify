@@ -1717,6 +1717,7 @@
   "checkout.consent_needed": "Please tick the box above to continue.",
   "checkout.already_subscribed": "You already have an active plan. Manage it in Settings.",
   "checkout.error": "Checkout could not be started. Please try again in a moment.",
+  "checkout.terms_consent": "I have read and agree to:",
   "checkout.trust.secure": "Encrypted payment",
   "checkout.trust.instant": "Instant access",
   "checkout.trust.cancel": "Cancel anytime",

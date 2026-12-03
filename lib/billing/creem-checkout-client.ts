@@ -1,17 +1,48 @@
 "use client";
 
 import { apiPost } from "@/lib/api/client";
+import {
+  CONSENT_TYPES,
+  PENDING_LEGAL_CONSENT_KEY,
+  PRIVACY_VERSION,
+  TERMS_VERSION,
+} from "@/lib/legal/constants";
 import type { BillingInterval, PlanId } from "@/lib/marketing/pricing-plans";
 
 /**
+ * Record the Terms + Privacy acceptance given by the checkout checkbox.
+ * The checkout route requires the current policy version; accounts that
+ * accepted an older version (or signed in without the clickwrap) would
+ * otherwise be refused with 403.
+ */
+async function recordCheckoutTermsConsent(): Promise<void> {
+  await apiPost("/api/consent", {
+    consentType: CONSENT_TYPES.TERMS_PRIVACY,
+    metadata: {
+      termsVersion: TERMS_VERSION,
+      privacyVersion: PRIVACY_VERSION,
+      acceptedAt: new Date().toISOString(),
+      source: "checkout_clickwrap",
+    },
+  });
+  try {
+    localStorage.removeItem(PENDING_LEGAL_CONSENT_KEY);
+  } catch {
+    // Storage unavailable: the pending sync will just record it again.
+  }
+}
+
+/**
  * Ask the server for a Creem hosted checkout and send the browser there.
- * The withdrawal acknowledgement is required by the route (z.literal(true)).
+ * The checkout checkbox covers Terms + Privacy and the withdrawal notice;
+ * both are recorded before the checkout is created.
  */
 export async function startCreemCheckout(input: {
   planId: PlanId;
   interval: BillingInterval;
   discountCode?: string;
 }): Promise<void> {
+  await recordCheckoutTermsConsent();
   const code = input.discountCode?.trim();
   const { url } = await apiPost<{ url: string }>("/api/billing/checkout", {
     planId: input.planId,
