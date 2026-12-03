@@ -87,6 +87,18 @@ function unseal(blob: string, now = Date.now()): NativeHandoffTokens | null {
   }
 }
 
+const usedSealedTickets = new Map<string, number>();
+
+function markSealedTicketUsed(ticket: string, now = Date.now()): boolean {
+  for (const [id, expiresAt] of usedSealedTickets) {
+    if (expiresAt < now) usedSealedTickets.delete(id);
+  }
+  const id = createHash("sha256").update(ticket).digest("base64url");
+  if (usedSealedTickets.has(id)) return false;
+  usedSealedTickets.set(id, now + NATIVE_HANDOFF_TTL_SECONDS * 1000);
+  return true;
+}
+
 export async function issueNativeHandoffTicket(
   tokens: NativeHandoffTokens,
 ): Promise<string> {
@@ -112,7 +124,11 @@ export async function consumeNativeHandoffTicket(
     return cacheTake<NativeHandoffTokens>(`${CACHE_KEY_PREFIX}${trimmed}`);
   }
   if (trimmed.startsWith(SEALED_PREFIX)) {
-    return unseal(trimmed.slice(SEALED_PREFIX.length));
+    const tokens = unseal(trimmed.slice(SEALED_PREFIX.length));
+    // Sealed tickets are stateless: remember used ones until they expire so
+    // one cannot be replayed within its TTL on this instance (K-095).
+    if (!tokens || !markSealedTicketUsed(trimmed)) return null;
+    return tokens;
   }
   return null;
 }

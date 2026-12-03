@@ -3,6 +3,7 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
 import { assertConsent } from "@/lib/services/consent.service";
+import { isPushServiceEndpoint } from "@/lib/push/endpoint-allowlist";
 import {
   deleteSubscription,
   saveSubscription,
@@ -11,7 +12,11 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 
 const subscriptionSchema = z.object({
-  endpoint: z.string().url().max(2048),
+  endpoint: z
+    .string()
+    .url()
+    .max(2048)
+    .refine(isPushServiceEndpoint, "Unsupported push service."),
   keys: z.object({
     p256dh: z.string().min(1).max(512),
     auth: z.string().min(1).max(512),
@@ -20,7 +25,7 @@ const subscriptionSchema = z.object({
 
 /** POST /api/push/subscribe — register this device for Web Push. */
 export const POST = defineRoute(
-  { route: "POST /api/push/subscribe" },
+  { route: "POST /api/push/subscribe", rateLimit: "push_subscribe" },
   async ({ user, request }) => {
     await assertConsent(user.id, CONSENT_TYPES.PUSH_NOTIFICATIONS);
 

@@ -6,6 +6,7 @@ import {
   getSupabasePublicEnv,
   SupabaseEnvError,
 } from "@/lib/supabase/env";
+import { supabaseCookieOptions } from "@/lib/supabase/cookie-options";
 
 export type MiddlewareSupabaseClient = SupabaseClient<Database>;
 
@@ -33,6 +34,7 @@ export async function updateSupabaseSession(
     const { url, anonKey } = getSupabasePublicEnv();
 
     const supabase = createServerClient<Database>(url, anonKey, {
+      cookieOptions: supabaseCookieOptions(),
       cookies: {
         getAll() {
           return request.cookies.getAll();

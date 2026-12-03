@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/types/database.types";
 import { getSupabasePublicEnv } from "@/lib/supabase/env";
+import { supabaseCookieOptions } from "@/lib/supabase/cookie-options";
 
 type AuthCookie = { name: string; value: string; options: CookieOptions };
 
@@ -33,6 +34,7 @@ export function createRouteHandlerSupabase(
   let pendingCookies: AuthCookie[] = [];
 
   const supabase = createServerClient<Database>(url, anonKey, {
+    cookieOptions: supabaseCookieOptions(),
     cookies: {
       getAll() {
         return request.cookies.getAll();

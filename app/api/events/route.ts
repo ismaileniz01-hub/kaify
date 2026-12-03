@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
+import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
 import {
   PRODUCT_EVENT_NAME_SET,
@@ -36,6 +37,8 @@ const ACQUISITION_EVENTS = new Set(
   [...CLIENT_EVENTS].filter((name) => name.startsWith("acquisition.")),
 );
 
+const MAX_EVENT_BODY_BYTES = 16 * 1024;
+
 const bodySchema = z.object({
   name: z.string(),
   installId: z.string().uuid().optional(),
@@ -53,7 +56,8 @@ export const POST = defineRoute(
     requireCsrf: false,
   },
   async ({ request, user }) => {
-    const raw = await request.json().catch(() => null);
+    // Bounded body: a beacon is small (K-090).
+    const raw = await parseJsonWithLimit(request, MAX_EVENT_BODY_BYTES).catch(() => null);
     const parsed = bodySchema.safeParse(raw);
     if (!parsed.success) {
       throw new ApiError("VALIDATION_ERROR", "Invalid event.", parsed.error.issues);
