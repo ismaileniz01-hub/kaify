@@ -25,7 +25,7 @@ export const GET = defineRoute(
 
 /** POST /api/consent — record explicit consent (clickwrap / modal). */
 export const POST = defineRoute(
-  { route: "POST /api/consent" },
+  { route: "POST /api/consent", rateLimit: "consent_write" },
   async ({ user, request }) => {
     let rawBody: unknown;
     try {
@@ -66,7 +66,7 @@ export const POST = defineRoute(
 
 /** DELETE /api/consent — withdraw AI / photo consent (GDPR Art. 7(3)). */
 export const DELETE = defineRoute(
-  { route: "DELETE /api/consent" },
+  { route: "DELETE /api/consent", rateLimit: "consent_write" },
   async ({ user, request }) => {
     let rawBody: unknown;
     try {

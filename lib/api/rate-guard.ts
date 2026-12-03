@@ -42,6 +42,10 @@ export const AI_RATE_LIMITS = {
    */
   auth_session: { requests: 120, windowMs: 15 * 60 * 1000 },
   health_probe: { requests: 30, windowMs: 60 * 1000 },
+  /** Per-user write caps on cheap-to-call endpoints (K-090). */
+  support_message: { requests: 10, windowMs: 60 * 60 * 1000 },
+  push_subscribe: { requests: 10, windowMs: 60 * 60 * 1000 },
+  consent_write: { requests: 30, windowMs: 60 * 60 * 1000 },
   /** Admin hub password unlock — brute-force guard. */
   admin_hub: { requests: 5, windowMs: 15 * 60 * 1000 },
 } as const;

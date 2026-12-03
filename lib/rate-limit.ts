@@ -22,6 +22,28 @@ type RateLimitResult = {
 
 const memoryStore = new Map<string, { count: number; resetTime: number }>();
 
+/** Memory fallback upkeep (K-095): drop expired windows, never grow without bound. */
+const MEMORY_SWEEP_EVERY = 500;
+const MEMORY_MAX_KEYS = 50_000;
+let memoryCallsSinceSweep = 0;
+
+function sweepMemoryStore(now: number): void {
+  for (const [key, record] of memoryStore) {
+    if (now > record.resetTime) memoryStore.delete(key);
+  }
+  // Still too big (a flood of distinct keys): drop the oldest insertions.
+  let excess = memoryStore.size - MEMORY_MAX_KEYS;
+  for (const key of memoryStore.keys()) {
+    if (excess-- <= 0) break;
+    memoryStore.delete(key);
+  }
+}
+
+/** Test hook: number of live keys in the memory fallback. */
+export function memoryRateLimitSize(): number {
+  return memoryStore.size;
+}
+
 function isUpstashConfigured(): boolean {
   const url = process.env.UPSTASH_REDIS_REST_URL ?? "";
   const token = process.env.UPSTASH_REDIS_REST_TOKEN ?? "";
@@ -66,6 +88,12 @@ function checkMemoryRateLimit(
   config: RateLimitConfig,
   now: number,
 ): RateLimitResult {
+  memoryCallsSinceSweep += 1;
+  if (memoryCallsSinceSweep >= MEMORY_SWEEP_EVERY || memoryStore.size > MEMORY_MAX_KEYS) {
+    memoryCallsSinceSweep = 0;
+    sweepMemoryStore(now);
+  }
+
   const record = memoryStore.get(key);
 
   if (!record || now > record.resetTime) {
