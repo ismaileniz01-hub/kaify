@@ -1722,6 +1722,7 @@
   "checkout.consent_needed": "Devam etmek için yukarıdaki kutuyu işaretle.",
   "checkout.already_subscribed": "Zaten aktif bir planın var. Ayarlar bölümünden yönetebilirsin.",
   "checkout.error": "Ödeme başlatılamadı. Lütfen biraz sonra tekrar dene.",
+  "checkout.terms_consent": "Okudum ve kabul ediyorum:",
   "checkout.trust.secure": "Şifreli ödeme",
   "checkout.trust.instant": "Anında erişim",
   "checkout.trust.cancel": "İstediğin zaman iptal",
