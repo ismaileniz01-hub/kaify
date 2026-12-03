@@ -33,6 +33,8 @@ const supabaseHost = supabaseHostname();
 const isCapacitorBuild = process.env.IS_CAPACITOR === "true";
 
 const nextConfig = {
+  // No X-Powered-By: Next.js banner (K-096).
+  poweredByHeader: false,
   output: isCapacitorBuild ? "export" : undefined,
   trailingSlash: isCapacitorBuild,
   env: {
