@@ -7,6 +7,7 @@ import {
   getSupabasePublicEnv,
 } from "@/lib/supabase/env";
 import { isSessionPastMaxAge } from "@/lib/auth/session-max-age";
+import { supabaseCookieOptions } from "@/lib/supabase/cookie-options";
 
 export type ServerSupabaseClient = SupabaseClient<Database>;
 
@@ -33,6 +34,7 @@ export async function createServerSupabaseClient(): Promise<ServerSupabaseClient
   const cookieStore = await cookies();
 
   return createServerClient<Database>(url, anonKey, {
+    cookieOptions: supabaseCookieOptions(),
     cookies: {
       getAll() {
         return cookieStore.getAll();

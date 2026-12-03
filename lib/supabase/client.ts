@@ -4,6 +4,7 @@ import { createBrowserClient } from "@supabase/ssr";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/types/database.types";
 import { getSupabasePublicEnv, SupabaseEnvError } from "@/lib/supabase/env";
+import { supabaseCookieOptions } from "@/lib/supabase/cookie-options";
 
 export type BrowserSupabaseClient = SupabaseClient<Database>;
 
@@ -17,7 +18,9 @@ export function createBrowserSupabaseClient(): BrowserSupabaseClient {
   const { url, anonKey } = getSupabasePublicEnv();
 
   if (!browserClient) {
-    browserClient = createBrowserClient<Database>(url, anonKey);
+    browserClient = createBrowserClient<Database>(url, anonKey, {
+      cookieOptions: supabaseCookieOptions(),
+    });
   }
 
   return browserClient;
