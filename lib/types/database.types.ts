@@ -1373,6 +1373,10 @@ export type Database = {
         };
         Returns: undefined;
       };
+      account_delete_preflight: {
+        Args: { p_user_id: string };
+        Returns: string | null;
+      };
       confirm_analytics_pending: {
         Args: { p_user_id: string; p_pending_id: string };
         Returns: undefined;

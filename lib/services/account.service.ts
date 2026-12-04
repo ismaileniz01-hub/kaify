@@ -261,9 +261,32 @@ async function exportUserDataHeaderAndStreamTables(
  * covered by the FK cascade and are removed explicitly.
  */
 export async function deleteUserAccount(userId: string): Promise<void> {
-  await cancelUserSubscriptionsImmediately(userId);
-
   const admin = createAdminSupabaseClient();
+
+  // K-009: prove the database delete can succeed before any irreversible side
+  // effect (subscription cancel, avatar removal). The RPC rolls its delete back.
+  const { data: blocker, error: preflightError } = await admin.rpc(
+    "account_delete_preflight",
+    { p_user_id: userId },
+  );
+  if (preflightError) {
+    // Not deployed yet or transient: keep the previous behaviour.
+    logger.warn("account.delete preflight unavailable", {
+      userId,
+      error: preflightError.message,
+    });
+  } else if (typeof blocker === "string" && blocker) {
+    logger.error("account.delete blocked by database constraint", {
+      userId,
+      blocker,
+    });
+    throw new ApiError(
+      "INTERNAL_ERROR",
+      "Hesap şu anda silinemedi. Aboneliğine ve verilerine dokunulmadı; lütfen destek ile iletişime geç.",
+    );
+  }
+
+  await cancelUserSubscriptionsImmediately(userId);
 
   try {
     const { data: files } = await admin.storage
