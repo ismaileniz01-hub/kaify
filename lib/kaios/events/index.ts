@@ -5,6 +5,7 @@
 
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
+import { keepAliveUntilDone } from "@/lib/runtime/background";
 import type { Database, Json } from "@/lib/types/database.types";
 
 export type KaiosEventCategory =
@@ -225,8 +226,8 @@ export async function emitKaiosEvent(event: KaiosEvent): Promise<KaiosEventResul
     type: event.type,
     memoryHints: result.memoryHints.length,
   });
-  void persistEventMemoryHints(event.userId, result.memoryHints);
-  void persistEventStatePatches(event.userId, result.statePatches);
+  keepAliveUntilDone("kaios.event memory hints", persistEventMemoryHints(event.userId, result.memoryHints));
+  keepAliveUntilDone("kaios.event state patches", persistEventStatePatches(event.userId, result.statePatches));
   return result;
 }
 

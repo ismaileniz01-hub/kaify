@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
+import { keepAliveUntilDone } from "@/lib/runtime/background";
 import { type DomainEvent } from "@/lib/events/types";
 
 async function persistDomainEvent(event: DomainEvent): Promise<void> {
@@ -32,10 +33,5 @@ export function emitDomainEvent(event: DomainEvent): void {
     occurredAt: event.occurredAt,
   });
 
-  void persistDomainEvent(event).catch((error) => {
-    logger.warn("domain.event persist failed", {
-      eventType: event.type,
-      error: error instanceof Error ? error.message : "unknown",
-    });
-  });
+  keepAliveUntilDone(`domain.event persist (${event.type})`, persistDomainEvent(event));
 }
