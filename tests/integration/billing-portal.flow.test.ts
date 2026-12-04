@@ -138,11 +138,11 @@ describe("createCustomerPortalUrl", () => {
 });
 
 describe("createCustomerPortalUrl (Creem, K-039)", () => {
-  it("finds the Creem customer through the user's subscription when the customer row is another account's", async () => {
+  it("never opens another account's Creem portal through a subscription's customer id", async () => {
     vi.stubEnv("CREEM_API_KEY", "creem_test_key");
     creemSubscription = () => ({ customer_id: "cust_shared" });
     createCreemPortal.mockResolvedValue("https://creem.example/portal");
-    await expect(createCustomerPortalUrl("user-2")).resolves.toBe("https://creem.example/portal");
-    expect(createCreemPortal).toHaveBeenCalledWith("cust_shared");
+    await expect(createCustomerPortalUrl("user-2")).rejects.toBeDefined();
+    expect(createCreemPortal).not.toHaveBeenCalled();
   });
 });

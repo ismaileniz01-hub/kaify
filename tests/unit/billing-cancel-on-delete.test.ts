@@ -123,6 +123,22 @@ describe("cancelUserSubscriptionsImmediately (Creem)", () => {
     expect(cancelCreem).toHaveBeenCalledWith("sub_creem_live", "immediate");
   });
 
+  it("still cancels refunded/disputed rows, which Creem may keep billing", async () => {
+    vi.stubEnv("CREEM_API_KEY", "creem_test_key");
+    creemEq.mockResolvedValue({
+      data: [
+        { subscription_id: "sub_refunded", status: "refunded" },
+        { subscription_id: "sub_disputed", status: "disputed" },
+      ],
+      error: null,
+    });
+    eq.mockResolvedValue({ data: [], error: null });
+    cancelCreem.mockResolvedValue({});
+    await expect(cancelUserSubscriptionsImmediately("user-1")).resolves.toBeUndefined();
+    expect(cancelCreem).toHaveBeenCalledWith("sub_refunded", "immediate");
+    expect(cancelCreem).toHaveBeenCalledWith("sub_disputed", "immediate");
+  });
+
   it("refuses to delete while a live Creem subscription cannot be cancelled", async () => {
     vi.stubEnv("CREEM_API_KEY", "");
     creemEq.mockResolvedValue({

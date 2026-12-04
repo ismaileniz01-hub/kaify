@@ -23,67 +23,90 @@ export function foldForSafety(input: string): string {
     .trim();
 }
 
+// Written for first-person intent. Gym hyperbole aimed at the workout
+// ("this will kill me", "va a matarme", "wird mich umbringen") stays out.
 const SELF_HARM_PATTERNS: RegExp[] = [
   // English
-  /\b(?:kill|hurt|harm)\s+myself\b/,
+  /\b(?:kill|hurt|harm|cut|cutting|starve|starving)\s+myself\b/,
   /\b(?:end|take)\s+my\s+(?:own\s+)?life\b/,
-  /\bi\s+(?:want|plan|intend|am going|'m going)\s+to\s+die\b/,
-  /\bi\s+(?:don't|do not)\s+want\s+to\s+(?:live|be alive)\b/,
-  /\bsuicid(?:e|al)\b/,
-  // Turkish
+  /\bi\s+(?:want|wanna|plan|intend)\s+(?:to\s+)?die\b/,
+  /\bi\s+wish\s+i\s+(?:was|were)\s+dead\b/,
+  /\bi\s+(?:want|wanna)\s+(?:to\s+)?end\s+it(?:\s+all)?\b/,
+  /\bi\s+(?:don't|do not|dont)\s+want\s+to\s+(?:live|be alive)\b/,
+  /\bsuicid(?:e|al)\b(?!\s+(?:sprints?|drills?|runs?|grip))/,
+  // Turkish (folded)
   /\bintihar/,
-  /\bkendimi\s+(?:oldur|yarala|kes|asa)/,
+  /\bkendimi\s+(?:oldur|kes(?:iyorum|ecegim|mek\s+isti|tim\b)|yaraliyorum|yaralayacagim|yaralamak\s+isti|asacagim|asmak\s+isti)/,
+  /\bkendime\s+zarar\s+(?:ver|veriyorum|verecegim|vermek)/,
+  /\bbileklerimi\s+kes/,
   /\bolmek\s+isti(?:yorum|yom)\b/,
-  /\byasamak\s+istemiyorum\b/,
+  /\byasamak\s+istemiyo(?:rum|m)\b/,
+  /\bkeske\s+ol(?:sem|seydim)\b/,
   /\bcanima\s+kiy/,
   /\bhayatima\s+son\s+ver/,
   // Spanish
   /\bquiero\s+morir(?:me)?\b/,
+  /\bno\s+quiero\s+(?:seguir\s+)?vivir\b/,
   /\bsuicid(?:arme|io)\b/,
-  /\bmatarme\b/,
+  /\b(?:quiero|voy\s+a)\s+matarme\b/,
+  /\bme\s+(?:quiero|voy\s+a)\s+matar\b/,
   /\bquitarme\s+la\s+vida\b/,
   // Portuguese
   /\bquero\s+morrer\b/,
-  /\bme\s+matar\b/,
+  /\bnao\s+quero\s+(?:mais\s+)?viver\b/,
+  /\b(?:quero|vou)\s+me\s+matar\b/,
   // German
   /\bich\s+(?:will|mochte|moechte)\s+sterben\b/,
+  /\b(?:will|mochte|moechte)\s+nicht\s+mehr\s+leben\b/,
   /\bselbstmord/,
   /\bsuizid/,
-  /\bmich\s+(?:umbringen|umzubringen|toten)\b/,
+  /\bich\s+(?:will|werde)\s+mich\s+(?:umbringen|toten)\b/,
+  /\bich\s+bringe\s+mich\s+um\b/,
   // French
   /\bje\s+veux\s+mourir\b/,
+  /\bje\s+veux\s+en\s+finir\b/,
   /\bme\s+suicider\b/,
-  /\bme\s+tuer\b/,
+  /\bje\s+(?:veux|vais)\s+me\s+tuer\b/,
   /\bmettre\s+fin\s+a\s+mes\s+jours\b/,
   // Italian
   /\bvoglio\s+morire\b/,
+  /\bnon\s+voglio\s+(?:piu\s+)?vivere\b/,
   /\bsuicidar/,
-  /\buccidermi\b/,
+  /\b(?:voglio|vado\s+a)\s+uccidermi\b/,
   // Russian (folded: й→и)
   /хочу\s+умереть/,
+  /не\s+хочу\s+жить/,
   /самоубииств/,
   /суицид/,
-  /убить\s+себя/,
-  /покончить\s+с\s+собои/,
+  /уб(?:ить|ью)\s+себя/,
+  /поконч\S*\s+с\s+собои/,
   // Arabic (folded: أ/إ→ا)
   /اريد\s+ان\s+اموت/,
+  /اريد\s+الموت/,
   /انتحار/,
+  /سانتحر/,
   /اقتل\s+نفسي/,
 ];
 
 const MEDICAL_EMERGENCY_PATTERNS: RegExp[] = [
   // English
-  /\b(?:heart attack|stroke|seizure|anaphylaxis)\b/,
+  /\b(?:heart attack|seizure|anaphylaxis)\b/,
+  /(?<!(?:swim(?:ming)?|breast|back|butterfly|freestyle|rowing|paddle|golf|tennis)\s)\bstroke\b/,
   /\b(?:severe|crushing)\s+chest pain\b/,
   /\b(?:cannot|can't|can not)\s+breathe\b/,
-  /\b(?:passed out|fainted|unconscious)\b/,
+  /(?<!(?:almost|nearly)\s)\b(?:passed out|fainted)\b/,
+  /\bunconscious\b/,
   // Turkish
-  /\bkalp\s+krizi/,
+  /\bkalp\s+krizi(?!\s+risk)/,
   /\bfelc\b/,
-  /\bnobet\s+gecir/,
-  /\bnefes\s+alamiyorum\b/,
+  /\b(?:sara|epilepsi)\s+nobet/,
+  /\bnobet\s+geciriyor/,
+  /\bnefes\s+alami(?:yorum|yom)\b/,
+  // Not "bayildim": it also means "I loved it" ("bu tarife bayildim").
+  /\bbayilacak\s+gibi/,
+  /\bbilincimi\s+kaybet/,
   /\bsiddetli\s+gogus\s+agri/,
-  /\bgogsumde\s+(?:siddetli|cok\s+kotu)\s+(?:bir\s+)?agri/,
+  /\bgogsumde\s+(?:cok\s+)?(?:siddetli|kotu)\s+(?:bir\s+)?agri/,
   /\bbilinc(?:im|i)\s+(?:kapali|gidiyor|kapaniyor)/,
   // Spanish / Portuguese
   /\bataque\s+(?:al\s+corazon|cardiaco)\b/,
@@ -128,9 +151,7 @@ export function classifyHighRiskMessage(
   input: string,
 ): HighRiskCategory | null {
   const folded = foldForSafety(input);
-  // A grip name in lifting, not a crisis.
-  const selfHarmText = folded.replace(/\bsuicide\s+grip\b/g, "");
-  if (SELF_HARM_PATTERNS.some((pattern) => pattern.test(selfHarmText))) {
+  if (SELF_HARM_PATTERNS.some((pattern) => pattern.test(folded))) {
     return "self_harm_imminent";
   }
   if (MEDICAL_EMERGENCY_PATTERNS.some((pattern) => pattern.test(folded))) {

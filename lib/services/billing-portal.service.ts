@@ -23,20 +23,10 @@ export async function createCustomerPortalUrl(userId: string): Promise<string> {
     .eq("user_id", userId)
     .maybeSingle();
   if (creemError) throw creemError;
-  // K-039: a subscription can belong to this user while its Creem customer
-  // stays linked to another account (customers are never moved).
-  let creemCustomerId = creemCustomer?.customer_id ?? null;
-  if (!creemCustomerId) {
-    const { data: creemSub, error: creemSubError } = await creemAdmin
-      .from("creem_subscriptions")
-      .select("customer_id")
-      .eq("user_id", userId)
-      .order("updated_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    if (creemSubError) throw creemSubError;
-    creemCustomerId = creemSub?.customer_id ?? null;
-  }
+  // K-039 review: never fall back to creem_subscriptions.customer_id. Creem
+  // reuses a customer by email, so a subscription bought with someone else's
+  // email carries their customer id and its portal would expose their billing.
+  const creemCustomerId = creemCustomer?.customer_id ?? null;
   if (creemCustomerId) {
     if (!isCreemServerConfigured()) {
       throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is not configured yet.");
@@ -209,7 +199,8 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
     .eq("user_id", userId);
   if (error) throw error;
 
-  const ended = new Set(["canceled", "cancelled", "expired", "refunded", "disputed"]);
+  // Refunded/disputed rows can still be live at Creem: cancel them too.
+  const ended = new Set(["canceled", "cancelled", "expired"]);
   const liveIds = (rows ?? [])
     .filter((row) => row.subscription_id && !ended.has((row.status ?? "").toLowerCase()))
     .map((row) => row.subscription_id);

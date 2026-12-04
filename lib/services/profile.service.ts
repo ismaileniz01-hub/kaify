@@ -68,7 +68,7 @@ export async function updateOwnProfile(
   if (patch.timezone !== undefined) {
     const { data: current, error: readError } = await supabase
       .from("profiles")
-      .select("timezone, timezone_updated_at")
+      .select("timezone, timezone_updated_at, created_at")
       .eq("id", userId)
       .maybeSingle();
 
@@ -87,7 +87,13 @@ export async function updateOwnProfile(
       // K-007: the first move off the 'UTC' column default is the device's
       // real zone, not a change; timezone_updated_at defaults to signup time,
       // so the cooldown would otherwise block it for the whole first day.
-      const firstRealZone = prevTz === "UTC";
+      // Only while the zone was never set: otherwise X -> UTC -> Y would make
+      // UTC a free stop and allow two changes per day.
+      const createdAt = current?.created_at
+        ? new Date(current.created_at).getTime()
+        : 0;
+      const neverSet = createdAt > 0 && updatedAt - createdAt < 5 * 60 * 1000;
+      const firstRealZone = prevTz === "UTC" && neverSet;
       if (
         !firstRealZone &&
         updatedAt > 0 &&
