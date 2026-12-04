@@ -129,9 +129,16 @@ async function checkCron(): Promise<HealthCheck> {
 
 /**
  * K-060: the anonymous probe answered "ok" without looking at anything, so an
- * uptime monitor could not see a database outage. It now reflects a real
+ * uptime monitor could not see a database outage. It now carries a real
  * database check, cached per instance so the public endpoint cannot be used
  * to amplify load. Details stay behind CRON_SECRET.
+ *
+ * Two modes:
+ *  - GET /api/health               liveness: 200 while the process serves; the
+ *    body says whether the database answers. The Railway deploy healthcheck
+ *    and CI use this, so a Supabase blip does not block a deploy.
+ *  - GET /api/health?probe=ready   readiness: 503 when the database is down.
+ *    Point an external uptime monitor here.
  */
 const PUBLIC_CACHE_MS = 30_000;
 let publicCache: { at: number; databaseUp: boolean } | null = null;
@@ -152,8 +159,8 @@ function isAuthorizedForDetail(request: Request): boolean {
 /**
  * GET /api/health
  *
- * Anonymous callers receive a cheap liveness probe only (no DB/storage/Upstash
- * amplification). Full dependency checks require CRON_SECRET (monitors, cron).
+ * Anonymous callers get liveness, or readiness with ?probe=ready (one cached
+ * database check, no details). Full dependency checks require CRON_SECRET.
  */
 export const GET = defineRouteRaw(
   { route: "GET /api/health", auth: "none" },
@@ -162,13 +169,15 @@ export const GET = defineRouteRaw(
 
     if (!detailed) {
       const up = await publicDatabaseUp();
+      const readiness = new URL(request.url).searchParams.get("probe") === "ready";
       return new Response(
         JSON.stringify({
-          status: up ? "ok" : "down",
+          status: readiness ? (up ? "ok" : "down") : "ok",
+          database: up ? "ok" : "down",
           timestamp: new Date().toISOString(),
         }),
         {
-          status: up ? 200 : 503,
+          status: readiness && !up ? 503 : 200,
           headers: {
             "Content-Type": "application/json",
             "Cache-Control": "no-store",

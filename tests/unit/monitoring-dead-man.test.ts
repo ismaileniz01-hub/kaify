@@ -72,14 +72,22 @@ describe("K-059: cron dead-man", () => {
 });
 
 describe("K-060: health and alert delivery", () => {
-  it("the public probe returns 503 when the database is down", async () => {
+  it("the readiness probe returns 503 when the database is down", async () => {
+    profilesError = { message: "connection refused" };
+    const { GET } = await import("@/app/api/health/route");
+    const res = await GET(new NextRequest("http://localhost/api/health?probe=ready"));
+    expect(res.status).toBe(503);
+    const body = (await res.json()) as Record<string, unknown>;
+    expect(body).toMatchObject({ status: "down", database: "down" });
+    expect(JSON.stringify(body)).not.toContain("connection refused");
+  });
+
+  it("liveness stays 200 (deploys, CI) but reports the database state", async () => {
     profilesError = { message: "connection refused" };
     const { GET } = await import("@/app/api/health/route");
     const res = await GET(new NextRequest("http://localhost/api/health"));
-    expect(res.status).toBe(503);
-    const body = (await res.json()) as Record<string, unknown>;
-    expect(body.status).toBe("down");
-    expect(JSON.stringify(body)).not.toContain("connection refused");
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ status: "ok", database: "down" });
   });
 
   it("the public probe returns 200 when the database answers", async () => {
