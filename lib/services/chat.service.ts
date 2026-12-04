@@ -82,6 +82,11 @@ const CONTEXT_TURNS = CONTEXT_BUDGET.historyTurns;
 /** Soft-block when multiple injection phrases match (avoids single-keyword false positives). */
 const INJECTION_SOFT_BLOCK_SCORE = 3;
 
+/**
+ * K-026: the "please try again" line is shown to the user but never stored as
+ * a coach reply. Stored, it polluted history and model context, and a retry
+ * of the same message would replay it as if it were the answer (K-027).
+ */
 async function persistAndDoneCoachRetry(params: {
   userId: string;
   coachId: string;
@@ -89,32 +94,10 @@ async function persistAndDoneCoachRetry(params: {
   replyToMessageId?: string | null;
 }): Promise<SseChunk> {
   const content = coachRetryLine(params.locale);
-  const admin = createAdminSupabaseClient();
-  const { data, error } = await admin
-    .from("chat_messages")
-    .insert({
-      user_id: params.userId,
-      coach_id: params.coachId,
-      reply_to_message_id: params.replyToMessageId ?? null,
-      thread_type: "direct",
-      sender: "coach",
-      message_type: "text",
-      content,
-      payload: null,
-      tokens_used: 0,
-      locale: params.locale,
-    })
-    .select("id")
-    .single();
-  if (error) {
-    logger.error("[chat.service] persist retry reply error", {
-      error: error.message,
-    });
-  }
   return {
     event: "done",
     data: {
-      messageId: data?.id ?? null,
+      messageId: null,
       userMessageId: params.replyToMessageId ?? null,
       messageType: "text",
       payload: null,
