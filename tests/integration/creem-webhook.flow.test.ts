@@ -253,11 +253,45 @@ describe("Creem webhook entitlement", () => {
     expect(table("billing_events")).toHaveLength(0);
   });
 
-  it("keeps an existing customer bound to its user even if metadata names someone else", async () => {
+  it("K-039: a new subscription goes to the signed-in buyer even if the Creem customer is another account's", async () => {
+    // OTHER typed USER's email at Creem checkout, so Creem reused USER's customer.
     table("creem_customers").push({ customer_id: "cust_1", user_id: USER, email: "buyer@example.com" });
     await handleCreemEvent(event("subscription.paid", subscription("active", { metadata: { user_id: OTHER } })));
-    expect(rpcCalls[0]?.args.p_user_id).toBe(USER);
+    expect(rpcCalls[0]?.args.p_user_id).toBe(OTHER);
+    expect(table("creem_subscriptions")[0]).toMatchObject({ subscription_id: "sub_1", user_id: OTHER });
+    // The customer row is never moved between accounts.
     expect(table("creem_customers")[0]?.user_id).toBe(USER);
+  });
+
+  it("an existing subscription stays with its user whatever later metadata says", async () => {
+    await handleCreemEvent(event("subscription.active", subscription("active")));
+    await handleCreemEvent(event("subscription.paid", subscription("active", { metadata: { user_id: OTHER } })));
+    expect(rpcCalls.map((c) => c.args.p_user_id)).toEqual([USER, USER]);
+  });
+
+  it("K-037: after a full refund a non-payment update does not restore access", async () => {
+    await handleCreemEvent(event("subscription.active", subscription("active")));
+    await handleCreemEvent(
+      event("refund.created", {
+        id: "ref_full",
+        object: "refund",
+        refund_amount: 1000,
+        transaction: { amount_paid: 1000 },
+        subscription: "sub_1",
+        customer: "cust_1",
+      }),
+    );
+    expect(table("profiles").find((p) => p.id === USER)?.tier).toBeNull();
+
+    await handleCreemEvent(event("subscription.update", subscription("active")));
+    await handleCreemEvent(event("subscription.active", subscription("active")));
+    expect(table("profiles").find((p) => p.id === USER)?.tier).toBeNull();
+    expect(table("creem_subscriptions")[0]?.status).toBe("refunded");
+
+    // A real new payment does restore it.
+    await handleCreemEvent(event("subscription.paid", subscription("active")));
+    expect(table("profiles").find((p) => p.id === USER)?.tier).toBe("pro");
+    expect(table("creem_subscriptions")[0]?.status).toBe("active");
   });
 
   it("asks Creem to retry when no user can be resolved", async () => {
