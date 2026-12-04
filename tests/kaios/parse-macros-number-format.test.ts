@@ -4,6 +4,7 @@ import {
   extractMealMacrosFromCoachText,
   extractMealMacrosFromRecord,
 } from "@/lib/kaios/nutrition/parse-macros";
+import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
 
 describe("macro parsing with thousands separators (K-025)", () => {
   it.each([
@@ -26,8 +27,7 @@ describe("macro parsing with thousands separators (K-025)", () => {
 });
 
 describe("K-025 variant: hydration amounts", () => {
-  it("reads 1.500 ml / 1,500 ml as 1.5 L, not 0", async () => {
-    const { parseHydrationLiters } = await import("@/lib/kaios/analytics/chat-log");
+  it("reads 1.500 ml / 1,500 ml as 1.5 L, not 0", () => {
     expect(parseHydrationLiters("1.500 ml su içtim")).toBe(1.5);
     expect(parseHydrationLiters("I drank 1,500 ml of water")).toBe(1.5);
     expect(parseHydrationLiters("1,5 litre su içtim")).toBe(1.5);

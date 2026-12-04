@@ -13,7 +13,6 @@ import { extractMealMacrosFromCoachText, extractMealMacrosFromRecord } from "@/l
 import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
 import { confirmationCardFromPending } from "@/lib/analytics/confirmation-payload";
 import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
-import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import {
   executeTool,
   type ToolName,
@@ -486,28 +485,16 @@ export async function maybeQueueMayaFoodLogConfirmation(input: {
   if (!macros) return out;
   if (!isToolAllowedForCoach(input.coach, "saveMealMacros")) return out;
 
-  let current = Math.max(0, input.currentWaterLiters ?? 0);
-  if (input.currentWaterLiters == null) {
-    try {
-      const snap = await getTodayNutritionSnapshot(input.userId);
-      current = Math.max(0, snap.waterLiters ?? 0);
-    } catch {
-      current = 0;
-    }
-  }
+  // K-024: no invented glass of water; only what the user said they drank,
+  // stored as an amount to add on confirm.
   const waterThisTurn = parseHydrationLiters(input.userMessage);
-  const glass = 0.25;
-  const waterTotal =
-    waterThisTurn != null
-      ? Math.min(30, Math.round((current + waterThisTurn) * 100) / 100)
-      : Math.min(30, Math.round((current + glass) * 100) / 100);
-  const waterDelta = waterThisTurn ?? glass;
+  const macroLine = `${Math.round(macros.calories)} kcal · P${Math.round(macros.protein)} C${Math.round(macros.carbs)} F${Math.round(macros.fat)}`;
 
   try {
     const pendingPayload = {
-      summary: `${Math.round(macros.calories)} kcal · P${Math.round(macros.protein)} C${Math.round(macros.carbs)} F${Math.round(macros.fat)} + ${waterDelta}L water`,
+      summary: waterThisTurn != null ? `${macroLine} + ${waterThisTurn}L water` : macroLine,
       meal: macros,
-      patch: { waterLiters: waterTotal },
+      ...(waterThisTurn != null ? { delta: { waterLiters: waterThisTurn } } : {}),
     };
     const pendingId = await createPendingAnalyticsConfirmation({
       userId: input.userId,
@@ -520,7 +507,12 @@ export async function maybeQueueMayaFoodLogConfirmation(input: {
       status: "PENDING_CONFIRMATION",
       tool: "saveMealMacros",
       message: "Awaiting user confirmation",
-      data: { pendingId, saved: false, ...macros, waterLiters: waterTotal },
+      data: {
+        pendingId,
+        saved: false,
+        ...macros,
+        ...(waterThisTurn != null ? { waterLiters: waterThisTurn } : {}),
+      },
     });
   } catch {
     out.truths.push({
