@@ -54,23 +54,37 @@ async function readSnapshotRow(key: string): Promise<SnapshotRow | null> {
   return data as SnapshotRow | null;
 }
 
+/**
+ * K-042: the cron stores one window (global 50 from 0, country 100). Reads
+ * used their own limit as the key (e.g. 10), so they never matched and every
+ * request fell through to the RPC. Any window inside the stored one is now
+ * served from it.
+ */
 export async function readGlobalSnapshotEntries(
   limit: number,
   offset: number,
 ): Promise<LeaderboardEntryDTO[] | null> {
-  const key = CacheKeys.leaderboardSnapshotKey("global", limit, offset);
+  const target = LEADERBOARD_SNAPSHOT_TARGETS.global;
+  if (offset < target.offset || offset + limit > target.offset + target.limit) return null;
+  const key = CacheKeys.leaderboardSnapshotKey("global", target.limit, target.offset);
   const row = await readSnapshotRow(key);
   if (!row || !isFresh(row.refreshed_at)) return null;
-  return parseGlobalPayload(row.payload);
+  const entries = parseGlobalPayload(row.payload);
+  if (!entries) return null;
+  const start = offset - target.offset;
+  return entries.slice(start, start + limit);
 }
 
 export async function readCountrySnapshotEntries(
   limit: number,
 ): Promise<CountryLeaderboardDTO[] | null> {
-  const key = CacheKeys.leaderboardSnapshotKey("country", limit);
+  const target = LEADERBOARD_SNAPSHOT_TARGETS.country;
+  if (limit > target.limit) return null;
+  const key = CacheKeys.leaderboardSnapshotKey("country", target.limit);
   const row = await readSnapshotRow(key);
   if (!row || !isFresh(row.refreshed_at)) return null;
-  return parseCountryPayload(row.payload);
+  const entries = parseCountryPayload(row.payload);
+  return entries ? entries.slice(0, limit) : null;
 }
 
 async function upsertSnapshot(key: string, payload: unknown): Promise<void> {
