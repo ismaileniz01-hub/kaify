@@ -18,6 +18,12 @@ export type OnboardingNutritionRecommendation = {
   maintenanceCalories: number;
   calorieTarget: number;
   workoutsTarget: number;
+  /** K-031: daily macro goals derived from the target and body weight. */
+  proteinGoalG: number;
+  carbsGoalG: number;
+  fatGoalG: number;
+  /** Why a requested deficit was not applied, if it was not. */
+  deficitBlocked: "minor" | "underweight" | null;
 };
 
 /**
@@ -60,6 +66,52 @@ const GOAL_MULTIPLIER: Record<PrimaryGoal, number> = {
 export const ONBOARDING_CALORIE_MIN = 800;
 export const ONBOARDING_CALORIE_MAX = 6000;
 
+/**
+ * K-031: a deficit never goes below these without clinical supervision, nor
+ * below the person's BMR. (800 kcal used to be the only floor.)
+ */
+const DEFICIT_FLOOR_KCAL: Record<Gender, number> = {
+  male: 1500,
+  female: 1200,
+  other: 1350,
+  prefer_not_to_say: 1350,
+};
+export const ADULT_AGE = 18;
+export const UNDERWEIGHT_BMI = 18.5;
+
+/** Protein g per kg body weight, by goal. */
+const PROTEIN_G_PER_KG: Record<PrimaryGoal, number> = {
+  lose_weight: 1.8,
+  build_muscle: 1.8,
+  recomposition: 1.8,
+  stay_fit: 1.4,
+  endurance: 1.4,
+};
+const FAT_SHARE = 0.27;
+const MIN_FAT_G_PER_KG = 0.6;
+const MIN_CARBS_G = 50;
+
+export function macroGoalsFor(
+  calorieTarget: number,
+  weightKg: number,
+  goal: PrimaryGoal,
+): { proteinGoalG: number; carbsGoalG: number; fatGoalG: number } {
+  const protein = Math.min(
+    220,
+    Math.round(weightKg * PROTEIN_G_PER_KG[goal]),
+    Math.round((calorieTarget * 0.35) / 4),
+  );
+  const fat = Math.max(
+    Math.round(weightKg * MIN_FAT_G_PER_KG),
+    Math.round((calorieTarget * FAT_SHARE) / 9),
+  );
+  const carbs = Math.max(
+    MIN_CARBS_G,
+    Math.round((calorieTarget - protein * 4 - fat * 9) / 4),
+  );
+  return { proteinGoalG: protein, carbsGoalG: carbs, fatGoalG: fat };
+}
+
 function ageOnDate(birthDate: string, asOfDate: Date): number {
   const [year, month, day] = birthDate.split("-").map(Number);
   let age = asOfDate.getUTCFullYear() - year;
@@ -91,16 +143,34 @@ export function recommendOnboardingNutrition(
       Math.round(bmr * LIFESTYLE_MULTIPLIER[input.activityLevel]),
     ),
   );
-  const adjusted = Math.round(
-    maintenanceCalories * GOAL_MULTIPLIER[input.primaryGoal],
+  const multiplier = GOAL_MULTIPLIER[input.primaryGoal];
+  const heightM = input.heightCm / 100;
+  const bmi = heightM > 0 ? input.weightKg / (heightM * heightM) : 0;
+  // K-031: no calorie deficit for minors or underweight adults; they get
+  // maintenance instead (e.g. a 16-year-old at BMI 16.4 was given ~1,200 kcal).
+  const deficitBlocked: OnboardingNutritionRecommendation["deficitBlocked"] =
+    multiplier < 1
+      ? age < ADULT_AGE
+        ? "minor"
+        : bmi > 0 && bmi < UNDERWEIGHT_BMI
+          ? "underweight"
+          : null
+      : null;
+  let target = Math.round(maintenanceCalories * (deficitBlocked ? 1 : multiplier));
+  if (target < maintenanceCalories) {
+    const floor = Math.max(DEFICIT_FLOOR_KCAL[input.gender], Math.round(bmr));
+    target = Math.max(target, Math.min(floor, maintenanceCalories));
+  }
+  const calorieTarget = Math.min(
+    ONBOARDING_CALORIE_MAX,
+    Math.max(ONBOARDING_CALORIE_MIN, target),
   );
 
   return {
     maintenanceCalories,
-    calorieTarget: Math.min(
-      ONBOARDING_CALORIE_MAX,
-      Math.max(ONBOARDING_CALORIE_MIN, adjusted),
-    ),
+    calorieTarget,
+    ...macroGoalsFor(calorieTarget, input.weightKg, input.primaryGoal),
+    deficitBlocked,
     // Existing goals API requires at least one; zero training days maps to a
     // sensible weekly movement/check-in target without changing that contract.
     workoutsTarget: Math.max(1, input.trainingDaysPerWeek),

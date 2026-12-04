@@ -6,6 +6,7 @@ import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
 import type { SignupBasicsInput } from "@/lib/validations/signup-basics.schema";
 import { recommendOnboardingNutrition } from "@/lib/nutrition/onboarding-recommendation";
+import { patchAnalyticsDaily } from "@/lib/services/analytics.service";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
 
 /**
@@ -110,6 +111,21 @@ export async function completeOnboarding(
   }
 
   const profile = mapProfileRow(data);
+
+  // K-031: personal macro goals instead of the 150/250/65 table defaults for
+  // everyone. Later days carry them forward (K-006). Best effort: onboarding
+  // already succeeded.
+  try {
+    await patchAnalyticsDaily(profile.id, {
+      proteinGoalG: recommendation.proteinGoalG,
+      carbsGoalG: recommendation.carbsGoalG,
+      fatGoalG: recommendation.fatGoalG,
+    });
+  } catch (macroError) {
+    logger.warn("[onboarding.service:complete] macro goals not saved", {
+      error: macroError instanceof Error ? macroError.message : "unknown",
+    });
+  }
 
   emitProductEvent({
     name: "onboarding.completed",
