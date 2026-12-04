@@ -6,6 +6,7 @@
 # - scripts/kaios-registry/*: requirement ids, not keys
 # - android/.idea/planningMode.xml: IDE setting id
 # - tests/unit/logger.test.ts: fake JWT fixture for redaction tests
+# - tests/unit/sentry-scrub.test.ts: fake JWT fixture for the Sentry redaction test (K-061)
 # Add new entries only after the same review; never ignore by path.
 2d171717f8d3620801d4b4413088b739e3df973a:android/.idea/planningMode.xml:generic-api-key:6
 36a53487c9d479c7b5591c8ee9c93d91b4e4320e:codemagic.yaml:jwt:17
@@ -28,3 +29,5 @@ scripts/kaios-registry/requirements-01-05.mjs:generic-api-key:25
 scripts/kaios-registry/requirements-01-05.mjs:generic-api-key:26
 scripts/kaios-registry/requirements-06-10.mjs:generic-api-key:26
 tests/unit/logger.test.ts:jwt:71
+674e22fca1d41d83fb5ce782a8d25db5eb526bff:tests/unit/sentry-scrub.test.ts:jwt:53
+tests/unit/sentry-scrub.test.ts:jwt:53

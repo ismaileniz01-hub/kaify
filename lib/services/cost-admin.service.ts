@@ -1,6 +1,7 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
+import { deliverAlert } from "@/lib/observability/alert-webhook";
 import { microToUsd } from "@/lib/ai/cost";
 
 export type CostSummaryDTO = {
@@ -191,6 +192,8 @@ export async function createCostAlert(params: {
   if (error) {
     logger.error("[cost-admin] create alert error", { error: error.message });
   }
+  // K-060: the table alone reached nobody; push warn/critical alerts out.
+  await deliverAlert(params);
 }
 
 export type CacheHitStatsDTO = {

@@ -16,7 +16,48 @@ import { recordAiUsage } from "@/lib/ai/usage-ledger";
  * ≥80% of input tokens. No client-side cache key is required.
  */
 
-const DEFAULT_TIMEOUT_MS = 60_000;
+/**
+ * K-030: hard ceilings. A 60 s timeout per attempt with two retries let one
+ * chat turn hold a request for ~4 minutes, and nothing bounded the turn as a
+ * whole. Every phase now has its own deadline.
+ */
+export type DeepSeekLimits = {
+  /** Non-streaming: one attempt. */
+  completeAttemptMs: number;
+  /** Non-streaming: all attempts together. */
+  completeTotalMs: number;
+  /** Streaming: one attempt, until response headers. */
+  streamConnectAttemptMs: number;
+  /** Streaming: all attempts together, until the response starts. */
+  streamConnectTotalMs: number;
+  /** Streaming: longest silence between two chunks. */
+  streamIdleMs: number;
+  /** Streaming: the whole turn. */
+  streamTotalMs: number;
+};
+
+export const DEFAULT_DEEPSEEK_LIMITS: DeepSeekLimits = {
+  completeAttemptMs: 30_000,
+  completeTotalMs: 60_000,
+  streamConnectAttemptMs: 15_000,
+  streamConnectTotalMs: 30_000,
+  streamIdleMs: 30_000,
+  streamTotalMs: 120_000,
+};
+
+let limits: DeepSeekLimits = DEFAULT_DEEPSEEK_LIMITS;
+
+/** Test hook. */
+export function __setDeepSeekLimits(next: Partial<DeepSeekLimits> | null): void {
+  limits = next ? { ...DEFAULT_DEEPSEEK_LIMITS, ...next } : DEFAULT_DEEPSEEK_LIMITS;
+}
+
+function anySignal(signals: (AbortSignal | undefined)[]): AbortSignal | undefined {
+  const live = signals.filter((s): s is AbortSignal => Boolean(s));
+  if (live.length === 0) return undefined;
+  if (live.length === 1) return live[0];
+  return AbortSignal.any(live);
+}
 
 type DeepSeekChoiceDelta = {
   delta?: { content?: string | null };
@@ -97,11 +138,17 @@ export async function createChatCompletion(
   options: CompletionOptions = {},
 ): Promise<{ content: string; usage: TokenUsage | null }> {
   const config = getDeepSeekConfig();
+  // K-030: one deadline for all attempts; the caller's own signal stays
+  // separate so a user abort is not counted as a provider failure.
+  const total = AbortSignal.timeout(limits.completeTotalMs);
 
   return resilient(
     "deepseek",
     async () => {
-      const { signal, cancel } = withTimeout(options.signal, DEFAULT_TIMEOUT_MS);
+      const { signal, cancel } = withTimeout(
+        anySignal([options.signal, total]),
+        limits.completeAttemptMs,
+      );
       try {
         const response = await fetch(`${config.baseUrl}/chat/completions`, {
           method: "POST",
@@ -160,7 +207,27 @@ export async function* streamChatCompletion(
   options: CompletionOptions = {},
 ): AsyncGenerator<StreamEvent> {
   const config = getDeepSeekConfig();
-  const { signal, cancel } = withTimeout(options.signal, DEFAULT_TIMEOUT_MS);
+
+  // K-030: the turn has its own controller. It aborts on the caller's signal,
+  // on the whole-turn cap, on the connect deadline (until the response
+  // starts) and when the stream goes silent for too long.
+  const turn = new AbortController();
+  const abortTurn = () => turn.abort();
+  if (options.signal?.aborted) turn.abort();
+  else options.signal?.addEventListener("abort", abortTurn, { once: true });
+  const totalTimer = setTimeout(abortTurn, limits.streamTotalMs);
+  const connectTimer = setTimeout(abortTurn, limits.streamConnectTotalMs);
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
+  const armIdle = () => {
+    if (idleTimer) clearTimeout(idleTimer);
+    idleTimer = setTimeout(abortTurn, limits.streamIdleMs);
+  };
+  const cancel = () => {
+    clearTimeout(totalTimer);
+    clearTimeout(connectTimer);
+    if (idleTimer) clearTimeout(idleTimer);
+    options.signal?.removeEventListener("abort", abortTurn);
+  };
 
   // Connect phase is retryable: a transient 5xx/timeout before the first byte
   // is retried with backoff and feeds the "deepseek" breaker. Once the body is
@@ -170,27 +237,41 @@ export async function* streamChatCompletion(
     response = await resilient(
       "deepseek",
       async () => {
-        const res = await fetch(`${config.baseUrl}/chat/completions`, {
-          method: "POST",
-          headers: buildHeaders(config.apiKey),
-          body: JSON.stringify({
-            model: config.model,
-            messages,
-            stream: true,
-            stream_options: { include_usage: true },
-            temperature: options.temperature ?? 0.7,
-            ...(options.maxTokens ? { max_tokens: options.maxTokens } : {}),
-          }),
-          signal,
-        });
-        if (!res.ok || !res.body) {
-          throw new UpstreamHttpError(
-            res.status,
-            `DeepSeek stream failed with status ${res.status}`,
-            "deepseek",
-          );
+        // Per-attempt connect timeout that does NOT cut the body once it flows.
+        const attempt = new AbortController();
+        const onTurnAbort = () => attempt.abort();
+        if (turn.signal.aborted) attempt.abort();
+        else turn.signal.addEventListener("abort", onTurnAbort, { once: true });
+        const attemptTimer = setTimeout(() => attempt.abort(), limits.streamConnectAttemptMs);
+        const signal = attempt.signal;
+        try {
+          const res = await fetch(`${config.baseUrl}/chat/completions`, {
+            method: "POST",
+            headers: buildHeaders(config.apiKey),
+            body: JSON.stringify({
+              model: config.model,
+              messages,
+              stream: true,
+              stream_options: { include_usage: true },
+              temperature: options.temperature ?? 0.7,
+              ...(options.maxTokens ? { max_tokens: options.maxTokens } : {}),
+            }),
+            signal,
+          });
+          if (!res.ok || !res.body) {
+            throw new UpstreamHttpError(
+              res.status,
+              `DeepSeek stream failed with status ${res.status}`,
+              "deepseek",
+            );
+          }
+          return res;
+        } catch (error) {
+          turn.signal.removeEventListener("abort", onTurnAbort);
+          throw error;
+        } finally {
+          clearTimeout(attemptTimer);
         }
-        return res;
       },
       { retries: 2, signal: options.signal },
     );
@@ -205,6 +286,8 @@ export async function* streamChatCompletion(
           : new AiError("AI_UPSTREAM", "DeepSeek request failed");
   }
 
+  clearTimeout(connectTimer);
+  armIdle();
   const body = response.body;
   if (!body) {
     cancel();
@@ -220,6 +303,7 @@ export async function* streamChatCompletion(
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
+      armIdle();
 
       buffer += decoder.decode(value, { stream: true });
       const lines = buffer.split("\n");

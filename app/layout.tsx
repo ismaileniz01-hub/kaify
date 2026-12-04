@@ -4,6 +4,7 @@ import { ThemeProvider } from "@/lib/theme-context";
 import { LangProvider } from "@/lib/lang-context";
 import { rootMetadata } from "@/lib/seo/metadata";
 import { SkipToContent } from "@/components/a11y/SkipToContent";
+import { WebVitalsBeacon } from "@/components/observability/WebVitalsBeacon";
 
 export const metadata = rootMetadata();
 
@@ -27,6 +28,7 @@ export default function RootLayout({
         <ThemeProvider>
           <LangProvider initialLang="en">
             <SkipToContent />
+            <WebVitalsBeacon />
             {children}
           </LangProvider>
         </ThemeProvider>

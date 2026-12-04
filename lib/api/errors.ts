@@ -22,6 +22,22 @@ export const API_ERROR_STATUS = {
 
 export type ApiErrorCode = keyof typeof API_ERROR_STATUS;
 
+const providerFaults = new WeakSet<object>();
+
+/**
+ * K-004: marks a 5xx that came from an AI provider (timeout, upstream error).
+ * Only these feed the spike detector that turns on degraded mode; a user's
+ * own bad requests, our own 503s and unrelated bugs do not.
+ */
+export function markProviderFault<E extends object>(error: E): E {
+  providerFaults.add(error);
+  return error;
+}
+
+export function isProviderFault(error: unknown): boolean {
+  return typeof error === "object" && error !== null && providerFaults.has(error);
+}
+
 export class ApiError extends Error {
   readonly code: ApiErrorCode;
   readonly status: number;

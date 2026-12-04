@@ -1,4 +1,4 @@
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, markProviderFault } from "@/lib/api/errors";
 import { aiCopy } from "@/lib/ai/ai-copy";
 
 /**
@@ -45,10 +45,10 @@ export function toApiError(error: unknown, locale?: string): ApiError {
       case "AI_BAD_OUTPUT":
         return new ApiError("INTERNAL_ERROR", aiCopy(locale, "ai_bad_output"));
       case "AI_TIMEOUT":
-        return new ApiError("INTERNAL_ERROR", aiCopy(locale, "ai_timeout"));
+        return markProviderFault(new ApiError("INTERNAL_ERROR", aiCopy(locale, "ai_timeout")));
       case "AI_UPSTREAM":
       default:
-        return new ApiError("INTERNAL_ERROR", aiCopy(locale, "ai_upstream"));
+        return markProviderFault(new ApiError("INTERNAL_ERROR", aiCopy(locale, "ai_upstream")));
     }
   }
   return new ApiError("INTERNAL_ERROR", aiCopy(locale, "chat_failed"));

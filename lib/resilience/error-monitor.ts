@@ -55,6 +55,8 @@ export type ErrorRecord = {
   route: string;
   status: number;
   code?: string;
+  /** K-004: set only for AI provider failures; only these can trip a spike. */
+  providerFault?: boolean;
 };
 
 export type SpikeCheck = {
@@ -80,13 +82,19 @@ export async function recordApiError(record: ErrorRecord): Promise<SpikeCheck> {
     await redisRaw<number>(["EVAL", INCR_EXPIRE_LUA, 1, routeCounter, WINDOW_SEC]);
     out.recorded = true;
 
-    if (cls === "5xx") {
+    // K-004: our own 503s (degraded mode, cost cap) are the brake, not a
+    // fault; counting them kept degraded mode extending itself.
+    if (cls === "5xx" && record.code !== "SERVICE_UNAVAILABLE") {
       const global5xx = "err:global:5xx";
+      await redisRaw<number>(["EVAL", INCR_EXPIRE_LUA, 1, global5xx, WINDOW_SEC]);
+    }
+    if (cls === "5xx" && record.providerFault) {
+      const provider5xx = "err:global:provider5xx";
       const count = await redisRaw<number>([
         "EVAL",
         INCR_EXPIRE_LUA,
         1,
-        global5xx,
+        provider5xx,
         WINDOW_SEC,
       ]);
       out.global5xxCount = count ?? 0;

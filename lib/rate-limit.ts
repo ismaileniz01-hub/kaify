@@ -62,6 +62,13 @@ function upstashHeaders(): HeadersInit {
 type UpstashPipelineEntry = { result?: unknown; error?: string };
 
 /**
+ * K-035: the middleware awaits this on every API request. Without a deadline a
+ * hung Upstash connection stalled all traffic (25 s+ locally). On timeout the
+ * call throws and checkRateLimit falls back to the in-process limiter.
+ */
+export const UPSTASH_TIMEOUT_MS = 400;
+
+/**
  * Runs multiple Redis commands in a single Upstash REST pipeline round-trip.
  * Returns one entry per command (each may carry a `result` or an `error`).
  */
@@ -78,6 +85,7 @@ async function upstashPipeline(
       "Content-Type": "application/json",
     },
     body: JSON.stringify(commands),
+    signal: AbortSignal.timeout(UPSTASH_TIMEOUT_MS),
   });
   if (!res.ok) return null;
   return (await res.json()) as UpstashPipelineEntry[];

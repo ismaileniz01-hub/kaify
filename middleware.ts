@@ -29,6 +29,7 @@ import {
   NATIVE_HANDOFF_QUERY,
   NATIVE_SESSION_HINT_COOKIE,
 } from "@/lib/native/native-entry-boot";
+import { isSuspiciousPath } from "@/lib/security/suspicious-paths";
 
 const RATE_LIMIT_CONFIG = {
   api: { requests: 400, windowMs: 60 * 1000 },
@@ -37,19 +38,6 @@ const RATE_LIMIT_CONFIG = {
   /** Anonymous marketing/legal — higher ceiling when rate limit still applied. */
   marketing: { requests: 600, windowMs: 60 * 1000 },
 };
-
-const SUSPICIOUS_PATHS = [
-  "/wp-admin", "/wp-login", "/.env", "/config.php",
-  "/phpinfo", "/.git", "/admin.php", "/shell.php",
-  "/xmlrpc.php", "/wp-content", "/wp-includes",
-  "/administrator", "/backup", "/db_backup",
-  "/sql", "/mysql", "/phpmyadmin", "/pma",
-  "/.aws", "/.ssh", "/.config", "/.npmrc",
-  "/actuator", "/swagger", "/api-docs",
-  "/vendor", "/node_modules", "/composer.json",
-  "/server-status", "/server-info",
-  "/cgi-bin", "/cpanel", "/webmail",
-];
 
 /** Headers native + web clients may send on credentialed API calls. */
 const CORS_ALLOW_HEADERS =
@@ -262,7 +250,7 @@ export async function middleware(request: NextRequest) {
       },
     );
   }
-  if (SUSPICIOUS_PATHS.some((p) => pathname.toLowerCase().includes(p))) {
+  if (isSuspiciousPath(pathname)) {
     logger.warn("middleware blocked suspicious path", { requestId, pathname, ip });
     return new NextResponse(null, { status: 404 });
   }

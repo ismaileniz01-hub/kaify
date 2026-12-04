@@ -138,6 +138,8 @@ export async function validateRecaptcha(token: string): Promise<boolean> {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: `secret=${encodeURIComponent(secretKey)}&response=${encodeURIComponent(token)}`,
+        // K-035: a hung provider must not hold the request open.
+        signal: AbortSignal.timeout(5000),
       },
     );
 

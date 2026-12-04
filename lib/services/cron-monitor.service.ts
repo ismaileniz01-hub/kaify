@@ -14,6 +14,23 @@ export type CronJobName =
 
 export type CronRunStatus = "ok" | "error";
 
+/**
+ * K-059: every job we expect to run, with the age after which it counts as
+ * missing (about two missed runs). A job that never ran used to be invisible
+ * because only jobs with a heartbeat row were checked, and every job shared
+ * one 26 h threshold although some run every 15 minutes.
+ */
+export const EXPECTED_CRON_JOBS: Record<CronJobName, number> = {
+  "leaderboard-snapshot": 1, // every 15 min
+  "self-recovery": 1, // every 15 min
+  outbox: 3, // hourly
+  notifications: 3, // hourly
+  "cost-check": 13, // every 6 h
+  cleanup: 26, // daily
+  "backup-verification": 26, // daily
+  "retention-purge": 24 * 8, // weekly
+};
+
 /** Records a cron heartbeat (service_role RPC). */
 export async function recordCronRun(
   jobName: CronJobName,
@@ -47,9 +64,15 @@ export type CronJobSnapshot = {
   lastStatus: CronRunStatus;
   stale: boolean;
   staleHours: number;
+  /** True for an expected job with no heartbeat at all. */
+  neverRan?: boolean;
 };
 
-/** Returns cron heartbeats; flags jobs older than maxAgeHours as stale. */
+/**
+ * Returns cron heartbeats. Expected jobs use their own threshold; unknown
+ * jobs use maxAgeHours. Expected jobs without a heartbeat are reported as
+ * stale with neverRan. A failed read throws so the caller can alert.
+ */
 export async function getCronSnapshots(
   maxAgeHours = 26,
 ): Promise<CronJobSnapshot[]> {
@@ -61,22 +84,37 @@ export async function getCronSnapshots(
 
   if (error) {
     logger.warn("[cron-monitor] snapshot read failed", { error: error.message });
-    return [];
+    throw new Error(`cron snapshot read failed: ${error.message}`);
   }
 
   const now = Date.now();
-  const maxMs = maxAgeHours * 60 * 60 * 1000;
+  const thresholds = EXPECTED_CRON_JOBS as Record<string, number>;
 
-  return (data ?? []).map((row) => {
+  const seen = new Set<string>();
+  const snapshots: CronJobSnapshot[] = (data ?? []).map((row) => {
+    seen.add(row.job_name);
     const lastRunAt = row.last_run_at ?? new Date(0).toISOString();
     const ageMs = now - new Date(lastRunAt).getTime();
     const staleHours = Math.round(ageMs / (60 * 60 * 1000));
+    const limitHours = thresholds[row.job_name] ?? maxAgeHours;
     return {
       jobName: row.job_name,
       lastRunAt,
       lastStatus: row.last_status as CronRunStatus,
-      stale: ageMs > maxMs,
+      stale: ageMs > limitHours * 60 * 60 * 1000,
       staleHours,
     };
   });
+  for (const jobName of Object.keys(EXPECTED_CRON_JOBS)) {
+    if (seen.has(jobName)) continue;
+    snapshots.push({
+      jobName,
+      lastRunAt: new Date(0).toISOString(),
+      lastStatus: "error",
+      stale: true,
+      staleHours: Math.round(now / (60 * 60 * 1000)),
+      neverRan: true,
+    });
+  }
+  return snapshots;
 }

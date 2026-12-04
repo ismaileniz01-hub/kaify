@@ -1,5 +1,5 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import { logger } from "@/lib/logger";
+import { keepAliveUntilDone } from "@/lib/runtime/background";
 import {
   estimateCostMicroUsd,
   geminiVisionTokenEstimate,
@@ -43,12 +43,10 @@ export type RecordUsageParams = {
  * Fire-and-forget AI usage ledger write. Never blocks or fails the caller.
  */
 export function recordAiUsage(params: RecordUsageParams): void {
-  void recordAiUsageAsync(params).catch((error) => {
-    logger.warn("ai usage ledger write failed", {
-      operation: params.context.operation,
-      error: error instanceof Error ? error.message : "unknown",
-    });
-  });
+  keepAliveUntilDone(
+    `ai usage ledger write (${params.context.operation})`,
+    recordAiUsageAsync(params),
+  );
 }
 
 async function recordAiUsageAsync(params: RecordUsageParams): Promise<void> {

@@ -22,6 +22,20 @@ function openImage(input: Buffer): Sharp {
   return sharp(input, { failOn: "error", limitInputPixels: MAX_INPUT_PIXELS }).rotate();
 }
 
+/**
+ * K-004: sharp throws on bytes it cannot decode. Those surfaced as 500s, and
+ * 25 bad uploads in five minutes switched AI off for everyone (degraded mode).
+ * A decode failure is invalid input.
+ */
+async function decodeOrReject<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (error instanceof ApiError) throw error;
+    throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");
+  }
+}
+
 function assertAllowedFormat(format: string | undefined): void {
   if (!format || !ALLOWED_INPUT_FORMATS.has(format)) {
     throw new ApiError("VALIDATION_ERROR", "Desteklenmeyen görsel biçimi.");
@@ -46,6 +60,12 @@ const VISION_MAX_DIMENSION = (() => {
  * this only affects the AI-bound copy — no user-visible quality is lost.
  */
 export async function prepareVisionImage(
+  base64: string,
+): Promise<{ base64: string; mimeType: "image/jpeg" }> {
+  return decodeOrReject(() => prepareVisionImageUnchecked(base64));
+}
+
+async function prepareVisionImageUnchecked(
   base64: string,
 ): Promise<{ base64: string; mimeType: "image/jpeg" }> {
   const input = Buffer.from(base64, "base64");
@@ -81,6 +101,13 @@ export async function prepareVisionImage(
  * Strips metadata and rejects polyglot / non-image payloads.
  */
 export async function validateAndProcessImage(
+  input: Buffer,
+  declaredMime: "image/jpeg" | "image/png" | "image/webp",
+): Promise<ValidatedImage> {
+  return decodeOrReject(() => validateAndProcessImageUnchecked(input, declaredMime));
+}
+
+async function validateAndProcessImageUnchecked(
   input: Buffer,
   declaredMime: "image/jpeg" | "image/png" | "image/webp",
 ): Promise<ValidatedImage> {

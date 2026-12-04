@@ -15,6 +15,7 @@ import {
   WEEKLY_HOURS,
 } from "./constants";
 import { isQuietHour } from "@/lib/notifications/quiet-hours";
+import { selectInChunks } from "@/lib/supabase/in-chunks";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -98,36 +99,39 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
 
       const ids = profiles.map((p) => p.id);
 
-      const [{ data: settings }, { data: streaks }, { data: waterRows }] =
-        await Promise.all([
-        admin
-          .from("user_settings")
-          .select(
-            "user_id, water_reminder, workout_reminders, notify_weekly, notify_praise, quiet_hours_start, quiet_hours_end, daily_push_cap",
-          )
-          .in("user_id", ids),
-        admin
-          .from("user_streaks")
-          .select("user_id, current_streak, last_check_in_date")
-          .in("user_id", ids),
-        admin
-          .from("analytics_daily")
-          .select("user_id, entry_date, water_liters, water_goal_liters")
-          .in("user_id", ids)
-          .gte(
-            "entry_date",
-            new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString().slice(0, 10),
-          )
-          .lte(
-            "entry_date",
-            new Date(now.getTime() + 36 * 60 * 60 * 1000).toISOString().slice(0, 10),
-          ),
+      // K-045: chunked `.in()` lists (a 1000-id list overflows the URL), and a
+      // failed read stops the run instead of falling back to default settings.
+      const fromDate = new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const toDate = new Date(now.getTime() + 36 * 60 * 60 * 1000).toISOString().slice(0, 10);
+      const [settings, streaks, waterRows] = await Promise.all([
+        selectInChunks("notifications.user_settings", ids, (chunk) =>
+          admin
+            .from("user_settings")
+            .select(
+              "user_id, water_reminder, workout_reminders, notify_weekly, notify_praise, quiet_hours_start, quiet_hours_end, daily_push_cap",
+            )
+            .in("user_id", chunk),
+        ),
+        selectInChunks("notifications.user_streaks", ids, (chunk) =>
+          admin
+            .from("user_streaks")
+            .select("user_id, current_streak, last_check_in_date")
+            .in("user_id", chunk),
+        ),
+        selectInChunks("notifications.analytics_daily", ids, (chunk) =>
+          admin
+            .from("analytics_daily")
+            .select("user_id, entry_date, water_liters, water_goal_liters")
+            .in("user_id", chunk)
+            .gte("entry_date", fromDate)
+            .lte("entry_date", toDate),
+        ),
       ]);
 
-      const settingsById = new Map((settings ?? []).map((s) => [s.user_id, s]));
-      const streakById = new Map((streaks ?? []).map((s) => [s.user_id, s]));
+      const settingsById = new Map(settings.map((s) => [s.user_id, s]));
+      const streakById = new Map(streaks.map((s) => [s.user_id, s]));
       const waterByUserDate = new Map(
-        (waterRows ?? []).map((row) => [
+        waterRows.map((row) => [
           `${row.user_id}:${row.entry_date}`,
           row,
         ]),

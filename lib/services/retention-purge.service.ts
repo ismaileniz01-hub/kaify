@@ -15,6 +15,7 @@ import {
   runBatchedWithBudget,
 } from "@/lib/cron/execution-budget";
 import { cacheGet, cacheSet, cacheDelete } from "@/lib/cache";
+import { chunkList } from "@/lib/supabase/in-chunks";
 
 export type RetentionPurgeResult = {
   ranAt: string;
@@ -105,20 +106,24 @@ async function deleteBatch(
   const ids = rows.map((r) =>
     String((r as unknown as Record<string, unknown>)[target.idColumn]),
   );
-  const { error: deleteError } = await db
-    .from(target.table)
-    .delete()
-    .in(target.idColumn, ids);
-
-  if (deleteError) {
-    logger.warn("retention.purge delete failed", {
-      table: target.table,
-      error: deleteError.message,
-    });
-    return { deleted: 0, done: true };
+  // K-045: 500 ids in one `.in()` overflow the URL; delete in chunks.
+  let deleted = 0;
+  for (const chunk of chunkList(ids)) {
+    const { error: deleteError } = await db
+      .from(target.table)
+      .delete()
+      .in(target.idColumn, chunk);
+    if (deleteError) {
+      logger.warn("retention.purge delete failed", {
+        table: target.table,
+        error: deleteError.message,
+      });
+      return { deleted, done: true };
+    }
+    deleted += chunk.length;
   }
 
-  return { deleted: ids.length, done: ids.length < BATCH_SIZE };
+  return { deleted, done: ids.length < BATCH_SIZE };
 }
 
 /** Notifies users whose chat history will be purged within 30 days. */

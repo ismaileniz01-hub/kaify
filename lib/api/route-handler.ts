@@ -16,6 +16,7 @@ import { getClientIP } from "@/lib/api-security";
 import { assertConsent } from "@/lib/services/consent.service";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
 import { withSpan } from "@/lib/observability/tracing";
+import { logger } from "@/lib/logger";
 import { assertActiveEntitlement } from "@/lib/billing/entitlement";
 
 export type RouteAuth = "user" | "admin" | "none";
@@ -154,7 +155,7 @@ export function defineRoute<T>(
           const result = await handler({ user, request });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -180,7 +181,7 @@ export function defineRouteRaw(
           await runRouteGuards(options, authMode, user, request);
           return await handler({ user, request });
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -215,7 +216,7 @@ export function defineDynamicRoute<TParams>(
           const result = await handler({ user, request, params });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -242,7 +243,7 @@ export function defineDynamicRouteRaw<TParams>(
           const params = await routeCtx.params;
           return await handler({ user, request, params });
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -266,13 +267,19 @@ export function defineCronRoute<T>(
       route,
       async () => {
         if (!verifyCronSecret(request)) {
+          // K-059: a rotated or missing secret used to fail silently.
+          logger.warn("cron unauthorized", {
+            route,
+            hasAuthorization: request.headers.has("authorization"),
+            requestId: request.headers.get("x-request-id"),
+          });
           return new Response("Unauthorized", { status: 401 });
         }
         try {
           const result = await handler({ request });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route });
+          return handleApiError(error, { route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: "cron", method: request.method },
@@ -289,12 +296,18 @@ export function defineCronRouteRaw(
       route,
       async () => {
         if (!verifyCronSecret(request)) {
+          // K-059: a rotated or missing secret used to fail silently.
+          logger.warn("cron unauthorized", {
+            route,
+            hasAuthorization: request.headers.has("authorization"),
+            requestId: request.headers.get("x-request-id"),
+          });
           return new Response("Unauthorized", { status: 401 });
         }
         try {
           return await handler({ request });
         } catch (error) {
-          return handleApiError(error, { route });
+          return handleApiError(error, { route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: "cron", method: request.method },

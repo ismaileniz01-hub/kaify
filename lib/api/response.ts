@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiError, type ApiErrorCode } from "@/lib/api/errors";
+import { ApiError, isProviderFault, type ApiErrorCode } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import { captureServerError } from "@/lib/observability/capture";
 import { recordApiError } from "@/lib/resilience/error-monitor";
@@ -96,9 +96,10 @@ function monitorServerFault(
   route: string | undefined,
   status: number,
   code: ApiErrorCode,
+  providerFault = false,
 ): void {
   if (!route) return;
-  void recordApiError({ route, status, code }).then((spike) => {
+  void recordApiError({ route, status, code, providerFault }).then((spike) => {
     if (spike.spikeDetected) {
       void enterDegradedMode(
         `5xx spike on ${route} (${spike.global5xxCount} in window)`,
@@ -109,17 +110,21 @@ function monitorServerFault(
 
 export function handleApiError(
   error: unknown,
-  context?: { route?: string },
+  context?: { route?: string; requestId?: string | null },
 ): NextResponse<ApiFailure> {
+  // K-114: the request id ties a 5xx response, its log line and its Sentry
+  // event together; without it a user report could not be traced.
+  const requestId = context?.requestId ?? undefined;
   if (error instanceof ApiError) {
     if (error.status >= 500) {
       logger.error("api server error", {
         code: error.code,
         error: error.message,
         route: context?.route,
+        requestId,
       });
-      captureServerError(error, { code: error.code });
-      monitorServerFault(context?.route, error.status, error.code);
+      captureServerError(error, { code: error.code, requestId, route: context?.route });
+      monitorServerFault(context?.route, error.status, error.code, isProviderFault(error));
     }
     return fail(error);
   }
@@ -128,8 +133,9 @@ export function handleApiError(
     error: error instanceof Error ? error.message : "unknown error",
     stack: error instanceof Error ? error.stack : undefined,
     route: context?.route,
+    requestId,
   });
-  captureServerError(error, { code: "INTERNAL_ERROR" });
+  captureServerError(error, { code: "INTERNAL_ERROR", requestId, route: context?.route });
   monitorServerFault(context?.route, 500, "INTERNAL_ERROR");
 
   return fail(

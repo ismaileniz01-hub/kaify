@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { featureFlags } from "@/lib/feature-flags";
 import { logger } from "@/lib/logger";
+import { keepAliveUntilDone } from "@/lib/runtime/background";
 import {
   sanitizeProductEvent,
   type ProductEventInput,
@@ -75,10 +76,5 @@ export function emitFirstActivation(
 
 /** Fail-open product analytics write. Never throws to callers. */
 export function emitProductEvent(input: ProductEventInput): void {
-  void persistProductEvent(input).catch((error) => {
-    logger.warn("product.event persist failed", {
-      name: input.name,
-      error: error instanceof Error ? error.message : "unknown",
-    });
-  });
+  keepAliveUntilDone(`product.event persist (${input.name})`, persistProductEvent(input));
 }
