@@ -112,6 +112,41 @@ export async function cacheSetNx(
   }
 }
 
+export type SetNxStatus = "acquired" | "taken" | "unavailable";
+
+/**
+ * K-022: SET NX with three outcomes. cacheSetNx folds "Redis is down" into
+ * "someone else holds the key"; a lock that must not wedge when Redis is
+ * unreachable (the circuit breaker's half-open probe) needs to tell them apart.
+ */
+export async function cacheSetNxStatus(
+  key: string,
+  value: unknown,
+  ttlSeconds: number,
+): Promise<SetNxStatus> {
+  if (!isConfigured()) return "unavailable";
+  const base = process.env.UPSTASH_REDIS_REST_URL as string;
+  const token = process.env.UPSTASH_REDIS_REST_TOKEN as string;
+  try {
+    const res = await fetch(base, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(["SET", key, JSON.stringify(value), "EX", String(ttlSeconds), "NX"]),
+      signal: AbortSignal.timeout(300),
+    });
+    if (!res.ok) return "unavailable";
+    const json = (await res.json()) as { result?: unknown; error?: unknown };
+    if (json.error) return "unavailable";
+    return json.result === "OK" ? "acquired" : "taken";
+  } catch (error) {
+    logger.warn("cache setnx status failed", {
+      key,
+      error: error instanceof Error ? error.message : "unknown",
+    });
+    return "unavailable";
+  }
+}
+
 /** INCR with TTL refresh. Returns null when Redis is unavailable. */
 export async function cacheIncr(key: string, ttlSeconds: number): Promise<number | null> {
   if (!isConfigured()) return null;

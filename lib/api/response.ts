@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { ApiError, type ApiErrorCode } from "@/lib/api/errors";
+import { ApiError, isProviderFault, type ApiErrorCode } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import { captureServerError } from "@/lib/observability/capture";
 import { recordApiError } from "@/lib/resilience/error-monitor";
@@ -96,9 +96,10 @@ function monitorServerFault(
   route: string | undefined,
   status: number,
   code: ApiErrorCode,
+  providerFault = false,
 ): void {
   if (!route) return;
-  void recordApiError({ route, status, code }).then((spike) => {
+  void recordApiError({ route, status, code, providerFault }).then((spike) => {
     if (spike.spikeDetected) {
       void enterDegradedMode(
         `5xx spike on ${route} (${spike.global5xxCount} in window)`,
@@ -119,7 +120,7 @@ export function handleApiError(
         route: context?.route,
       });
       captureServerError(error, { code: error.code });
-      monitorServerFault(context?.route, error.status, error.code);
+      monitorServerFault(context?.route, error.status, error.code, isProviderFault(error));
     }
     return fail(error);
   }

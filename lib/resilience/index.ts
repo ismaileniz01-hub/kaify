@@ -65,6 +65,10 @@ export async function resilient<T>(
       {
         threshold: options.threshold,
         cooldownMs: options.cooldownMs,
+        // K-005: a user leaving the chat aborts the call. That says nothing
+        // about the provider, so it must not open the shared breaker.
+        isFailure: (error: unknown) =>
+          !options.signal?.aborted && classifyError(error).countsTowardCircuit,
       },
     );
   } catch (error) {

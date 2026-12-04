@@ -3,7 +3,7 @@ import { defineCronRoute } from "@/lib/api/route-handler";
 import { createCostAlert } from "@/lib/services/cost-admin.service";
 import { getCronCostSnapshot } from "@/lib/services/cost-cron.service";
 import { getOutboxBacklog } from "@/lib/services/outbox-processor.service";
-import { dailyAnomalyMultiplier, userDailyTokenAlertThreshold } from "@/lib/ai/cost";
+import { dailyAnomalyMinUsd, dailyAnomalyMultiplier, userDailyTokenAlertThreshold } from "@/lib/ai/cost";
 import { platformDailyUsdHardCap } from "@/lib/ai/daily-cost-cap";
 import { getCronSnapshots, recordCronRun } from "@/lib/services/cron-monitor.service";
 import { enterDegradedMode } from "@/lib/resilience/degraded-mode";
@@ -34,7 +34,11 @@ export const GET = defineCronRoute("/api/cron/cost-check", async () => {
       alerts.push(msg);
       await enterDegradedMode(msg);
       logger.error("cost-check platform cap", { todayUsd, platformCap });
-    } else if (avgDailyUsd > 0 && todayUsd > avgDailyUsd * multiplier) {
+    } else if (
+      avgDailyUsd > 0 &&
+      todayUsd > avgDailyUsd * multiplier &&
+      todayUsd >= dailyAnomalyMinUsd()
+    ) {
       const msg = `Global AI spend anomaly: today $${todayUsd.toFixed(4)} vs 7d avg $${avgDailyUsd.toFixed(4)}/day (${multiplier}x threshold)`;
       await createCostAlert({
         alertType: "global_spend_spike",

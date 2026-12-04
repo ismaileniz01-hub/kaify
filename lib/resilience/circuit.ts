@@ -1,5 +1,5 @@
 import { classifyError } from "@/lib/resilience/error-taxonomy";
-import { cacheDelete, cacheGet, cacheSet, cacheSetNx, isCacheConfigured } from "@/lib/cache";
+import { cacheDelete, cacheGet, cacheSet, cacheSetNxStatus, isCacheConfigured } from "@/lib/cache";
 import { logger } from "@/lib/logger";
 
 /**
@@ -96,7 +96,11 @@ const redisStore: CircuitSharedStore = {
     await cacheDelete(key);
   },
   async setNx(key, ttlSeconds) {
-    return cacheSetNx(key, "1", ttlSeconds);
+    // K-022: an unreachable Redis throws, so tryAcquireProbe falls back to an
+    // in-process probe instead of treating the outage as "lock taken" forever.
+    const status = await cacheSetNxStatus(key, "1", ttlSeconds);
+    if (status === "unavailable") throw new Error("circuit probe store unavailable");
+    return status === "acquired";
   },
 };
 

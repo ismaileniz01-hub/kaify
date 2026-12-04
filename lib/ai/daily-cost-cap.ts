@@ -142,7 +142,8 @@ export async function assertPlatformDailyAiBudget(): Promise<void> {
       throw new ApiError(
         "SERVICE_UNAVAILABLE",
         "AI hizmeti bugün için maliyet limitine ulaştı. Lütfen yarın tekrar dene.",
-        { todayUsd: spend.todayUsd, cap: hard, resource: "platform_daily_usd" },
+        // K-118: spend and cap stay server-side.
+        { resource: "platform_daily_usd" },
       );
     }
   } catch (error) {

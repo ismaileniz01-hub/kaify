@@ -105,6 +105,16 @@ export function userDailyTokenAlertThreshold(): number {
 }
 
 /** Global daily spend multiplier vs 7-day average to trigger alert. */
+/**
+ * K-004: a spend "anomaly" relative to a tiny 7-day average (a few cents) was
+ * enough for one user to switch AI off for everyone. Below this absolute
+ * daily spend the anomaly check never trips degraded mode.
+ */
+export function dailyAnomalyMinUsd(): number {
+  const raw = Number.parseFloat(process.env.AI_COST_DAILY_ANOMALY_MIN_USD ?? "");
+  return Number.isFinite(raw) && raw >= 0 ? raw : 5;
+}
+
 export function dailyAnomalyMultiplier(): number {
   const raw = Number.parseFloat(process.env.AI_COST_DAILY_ANOMALY_MULTIPLIER ?? "");
   return Number.isFinite(raw) && raw > 1 ? raw : 3;
