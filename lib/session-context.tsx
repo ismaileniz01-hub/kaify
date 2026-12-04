@@ -42,6 +42,7 @@ import { syncFreezieBalanceFromServer } from "@/lib/freezie";
 import { clearAuthLocalState, signOutUser } from "@/lib/auth/logout";
 import { hasBrowserAuthCookie } from "@/lib/auth/browser-auth-hint";
 import { alreadyCheckedInOnLocalDay } from "@/lib/check-in-gate";
+import { deviceTimezone, timezoneToSync } from "@/lib/timezone-sync";
 import { returnToNativeLoginShell } from "@/lib/native/sign-out-native";
 import {
   clearCachedDisplayName,
@@ -250,12 +251,24 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         void tryEstablishNativeCookies();
       }
 
-      if (
-        !alreadyCheckedInOnLocalDay(
-          bundle.streak.lastCheckInDate,
-          bundle.profile.timezone ?? "UTC",
-        )
-      ) {
+      // K-007: save the device timezone first so the check-in below (and
+      // every later "today") is computed on the user's own day.
+      const savedTimezone = bundle.profile.timezone ?? "UTC";
+      const timezoneToSave = timezoneToSync(savedTimezone, deviceTimezone());
+      const timezoneReady: Promise<string> = timezoneToSave
+        ? apiPatch<ProfileDTO>("/api/profile", { timezone: timezoneToSave })
+            .then((updated) => {
+              setProfile(updated);
+              setUserProfile(profileDtoToUserProfile(updated));
+              return updated.timezone ?? timezoneToSave;
+            })
+            .catch(() => savedTimezone)
+        : Promise.resolve(savedTimezone);
+
+      void timezoneReady.then((timezone) => {
+        if (alreadyCheckedInOnLocalDay(bundle.streak.lastCheckInDate, timezone)) {
+          return;
+        }
         void apiPost<CheckInDTO>("/api/check-in")
           .then((result) => {
             setGemBalance((prev) => ({ ...prev, balance: result.gemBalance }));
@@ -273,7 +286,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
               .catch(() => undefined);
           })
           .catch(() => undefined);
-      }
+      });
     } catch (error) {
       if (error instanceof ApiClientError && error.code === "UNAUTHORIZED") {
         // Native WebView goes straight back to the login shell; never render guest "Joe" Home.

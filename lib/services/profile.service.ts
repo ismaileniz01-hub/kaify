@@ -84,7 +84,15 @@ export async function updateOwnProfile(
       const updatedAt = current?.timezone_updated_at
         ? new Date(current.timezone_updated_at).getTime()
         : 0;
-      if (updatedAt > 0 && Date.now() - updatedAt < TIMEZONE_CHANGE_COOLDOWN_MS) {
+      // K-007: the first move off the 'UTC' column default is the device's
+      // real zone, not a change; timezone_updated_at defaults to signup time,
+      // so the cooldown would otherwise block it for the whole first day.
+      const firstRealZone = prevTz === "UTC";
+      if (
+        !firstRealZone &&
+        updatedAt > 0 &&
+        Date.now() - updatedAt < TIMEZONE_CHANGE_COOLDOWN_MS
+      ) {
         throw new ApiError(
           "CONFLICT",
           "Saat dilimi 24 saatte bir kez değiştirilebilir.",
