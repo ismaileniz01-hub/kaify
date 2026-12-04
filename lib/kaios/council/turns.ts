@@ -17,6 +17,10 @@ import {
   settleQuota,
 } from "@/lib/ai/quota-guard";
 import { sanitizeUserText, wrapUntrustedInput } from "@/lib/ai/prompt-safety";
+import {
+  classifyHighRiskMessage,
+  highRiskSafetyResponse,
+} from "@/lib/ai/high-risk-safety";
 import { extractJsonObject } from "@/lib/ai/extract-json";
 import type { ChatTurn } from "@/lib/ai/types";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
@@ -297,6 +301,53 @@ export async function runCouncilTurn(params: {
     savedLocale,
     fallbackLocale: "en",
   });
+  // K-008: a crisis message in the team thread gets the same fixed safety
+  // reply as direct chat, before any model call or quota use.
+  const highRisk = params.userMessage?.trim()
+    ? classifyHighRiskMessage(params.userMessage)
+    : null;
+  if (highRisk) {
+    const { error: userInsertError } = await admin.from("chat_messages").insert({
+      user_id: params.userId,
+      coach_id: "kai",
+      thread_type: "team",
+      sender: "user",
+      message_type: "text",
+      content: sanitizeUserText(params.userMessage ?? "", 4000),
+      locale,
+    });
+    const { data: safetyRows, error: safetyError } = userInsertError
+      ? { data: null, error: userInsertError }
+      : await admin
+          .from("chat_messages")
+          .insert({
+            user_id: params.userId,
+            coach_id: "kai",
+            thread_type: "team",
+            sender: "coach",
+            message_type: "team_meeting",
+            content: highRiskSafetyResponse(highRisk, locale),
+            payload: {
+              schema_version: SCHEMA_VERSION,
+              coach: "council",
+              intent: "safety_redirect",
+              data: { await_user: true, speaker: "kai", safety_escalated: true },
+            } as unknown as Json,
+            tokens_used: 0,
+            locale,
+          })
+          .select(CHAT_MESSAGE_LIST_COLUMNS);
+    if (safetyError) {
+      if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
+      throw new ApiError("INTERNAL_ERROR", "Takım mesajları kaydedilemedi.");
+    }
+    return {
+      messages: (safetyRows ?? []).map(mapChatMessageRow),
+      awaitUser: true,
+      decisionComplete: false,
+    };
+  }
+
   const name = sanitizeUserText(profile?.display_name ?? "User", 60) || "User";
   const userGender =
     profile?.gender === "male" || profile?.gender === "female"
