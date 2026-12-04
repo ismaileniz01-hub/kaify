@@ -10,17 +10,23 @@ export type ParsedMealMacros = {
   fat: number;
 };
 
-function parseNum(raw: string): number | null {
-  const n = Number.parseFloat(raw.replace(",", "."));
+/**
+ * K-025: "1.250" / "1,250" with exactly three digits after one separator is a
+ * thousands group (TR/EU and EN style), not 1.25. Other separators are decimal.
+ */
+export function parseLocaleNumber(raw: string): number | null {
+  const t = raw.trim();
+  if (/^\d{1,3}[.,]\d{3}$/.test(t)) return Number(t.replace(/[.,]/, ""));
+  const n = Number.parseFloat(t.replace(",", "."));
   return Number.isFinite(n) ? n : null;
 }
 
 /** Midpoint of a single value or a–b range. */
 function parseValueOrRange(a: string, b?: string): number | null {
-  const lo = parseNum(a);
+  const lo = parseLocaleNumber(a);
   if (lo == null) return null;
   if (!b) return lo;
-  const hi = parseNum(b);
+  const hi = parseLocaleNumber(b);
   if (hi == null) return lo;
   return (lo + hi) / 2;
 }
@@ -162,10 +168,7 @@ function asRecord(value: unknown): Record<string, unknown> | null {
 
 function numField(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string" && value.trim()) {
-    const n = Number.parseFloat(value.replace(",", "."));
-    return Number.isFinite(n) ? n : null;
-  }
+  if (typeof value === "string" && value.trim()) return parseLocaleNumber(value);
   return null;
 }
 
@@ -197,10 +200,10 @@ function extractCompactMacros(src: string): ParsedMealMacros | null {
   );
   if (!m?.[1] || !m[2] || !m[3] || !m[4]) return null;
   return finalizeMacros(
-    parseNum(m[1]),
-    parseNum(m[2]),
-    parseNum(m[3]),
-    parseNum(m[4]),
+    parseLocaleNumber(m[1]),
+    parseLocaleNumber(m[2]),
+    parseLocaleNumber(m[3]),
+    parseLocaleNumber(m[4]),
   );
 }
 

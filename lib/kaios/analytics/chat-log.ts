@@ -7,6 +7,7 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { resolveWeightKg } from "@/lib/supabase/profile-compat";
 import { localTodayDate } from "@/lib/date-utils";
+import { parseLocaleNumber } from "@/lib/kaios/nutrition/parse-macros";
 import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
 import {
   previousOffersMealSave,
@@ -35,10 +36,8 @@ export {
   estimateCaloriesFromWorkoutPlan,
 } from "@/lib/kaios/analytics/workout-log";
 
-function parseNum(raw: string): number | null {
-  const n = Number.parseFloat(raw.replace(",", "."));
-  return Number.isFinite(n) ? n : null;
-}
+/** K-025: "1.500 ml" is fifteen hundred, not 1.5. */
+const parseNum = parseLocaleNumber;
 
 const DRINK_VERB_RE = /\b(içtim|ictim|i\s+drank|drank|i\s+had)\b/i;
 const WATER_NUDGE_RE =
