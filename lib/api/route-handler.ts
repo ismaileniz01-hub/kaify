@@ -154,7 +154,7 @@ export function defineRoute<T>(
           const result = await handler({ user, request });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -180,7 +180,7 @@ export function defineRouteRaw(
           await runRouteGuards(options, authMode, user, request);
           return await handler({ user, request });
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -215,7 +215,7 @@ export function defineDynamicRoute<TParams>(
           const result = await handler({ user, request, params });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -242,7 +242,7 @@ export function defineDynamicRouteRaw<TParams>(
           const params = await routeCtx.params;
           return await handler({ user, request, params });
         } catch (error) {
-          return handleApiError(error, { route: options.route });
+          return handleApiError(error, { route: options.route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: authMode, method: request.method },
@@ -272,7 +272,7 @@ export function defineCronRoute<T>(
           const result = await handler({ request });
           return ok(result);
         } catch (error) {
-          return handleApiError(error, { route });
+          return handleApiError(error, { route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: "cron", method: request.method },
@@ -294,7 +294,7 @@ export function defineCronRouteRaw(
         try {
           return await handler({ request });
         } catch (error) {
-          return handleApiError(error, { route });
+          return handleApiError(error, { route, requestId: request.headers.get("x-request-id") });
         }
       },
       { auth: "cron", method: request.method },

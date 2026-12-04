@@ -110,16 +110,20 @@ function monitorServerFault(
 
 export function handleApiError(
   error: unknown,
-  context?: { route?: string },
+  context?: { route?: string; requestId?: string | null },
 ): NextResponse<ApiFailure> {
+  // K-114: the request id ties a 5xx response, its log line and its Sentry
+  // event together; without it a user report could not be traced.
+  const requestId = context?.requestId ?? undefined;
   if (error instanceof ApiError) {
     if (error.status >= 500) {
       logger.error("api server error", {
         code: error.code,
         error: error.message,
         route: context?.route,
+        requestId,
       });
-      captureServerError(error, { code: error.code });
+      captureServerError(error, { code: error.code, requestId, route: context?.route });
       monitorServerFault(context?.route, error.status, error.code, isProviderFault(error));
     }
     return fail(error);
@@ -129,8 +133,9 @@ export function handleApiError(
     error: error instanceof Error ? error.message : "unknown error",
     stack: error instanceof Error ? error.stack : undefined,
     route: context?.route,
+    requestId,
   });
-  captureServerError(error, { code: "INTERNAL_ERROR" });
+  captureServerError(error, { code: "INTERNAL_ERROR", requestId, route: context?.route });
   monitorServerFault(context?.route, 500, "INTERNAL_ERROR");
 
   return fail(

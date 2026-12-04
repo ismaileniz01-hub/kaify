@@ -46,6 +46,9 @@ export async function POST(request: NextRequest) {
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json({ error: "payload_too_large" }, { status: 413 });
     }
-    return handleApiError(error, { route: "POST /api/webhooks/creem" });
+    return handleApiError(error, {
+      route: "POST /api/webhooks/creem",
+      requestId: request.headers.get("x-request-id"),
+    });
   }
 }

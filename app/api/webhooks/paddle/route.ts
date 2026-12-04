@@ -56,6 +56,9 @@ export async function POST(request: NextRequest) {
         { status: 413 },
       );
     }
-    return handleApiError(error, { route: "POST /api/webhooks/paddle" });
+    return handleApiError(error, {
+      route: "POST /api/webhooks/paddle",
+      requestId: request.headers.get("x-request-id"),
+    });
   }
 }

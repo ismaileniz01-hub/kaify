@@ -6,6 +6,8 @@ type CaptureContext = {
   requestId?: string | null;
   /** Stable error code (e.g. INTERNAL_ERROR) for grouping/filtering. */
   code?: string;
+  /** Route label (e.g. "POST /api/chat/kai"). */
+  route?: string;
   /** Extra structured context attached to the Sentry event. */
   extra?: Record<string, unknown>;
 };
@@ -25,6 +27,7 @@ export function captureServerError(
     Sentry.withScope((scope) => {
       if (context.requestId) scope.setTag("request_id", context.requestId);
       if (context.code) scope.setTag("error_code", context.code);
+      if (context.route) scope.setTag("route", context.route);
       if (context.extra) scope.setContext("details", context.extra);
       Sentry.captureException(error);
     });
