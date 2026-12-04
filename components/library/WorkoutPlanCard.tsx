@@ -143,7 +143,9 @@ export function WorkoutPlanCard() {
             })}
           </ul>
         ) : (
-          <p className="mt-3 text-sm text-zinc-400">{t("workout.choose_template")}</p>
+          <p className="mt-3 text-sm text-zinc-400">
+            {t(plan.restDay ? "workout.rest_day" : "workout.choose_template")}
+          </p>
         )}
 
         {plan.id ? (

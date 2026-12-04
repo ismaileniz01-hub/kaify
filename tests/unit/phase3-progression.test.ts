@@ -66,3 +66,33 @@ describe("F3 reusable templates", () => {
     expect(isValidSwap("library.ex.gym.bench_press", "library.ex.gym.barbell_squat")).toBe(false);
   });
 });
+
+describe("K-029: progression follows what was logged", () => {
+  const sets = (n: number, reps: number, loadKg: number) =>
+    Array.from({ length: n }, () => ({ exerciseKey: bench.exerciseKey, reps, loadKg }));
+  const starter = { ...bench, loadKg: 2.5 };
+
+  it("progresses from the logged 60 kg, not the 2.5 kg default", () => {
+    expect(nextPrescription(starter, { status: "completed", logged: sets(3, 8, 60) }).loadKg).toBe(62.5);
+  });
+
+  it("a missed target moves the plan to the load actually used", () => {
+    expect(nextPrescription(starter, { status: "completed", logged: sets(3, 6, 60) }).loadKg).toBe(60);
+  });
+
+  it("empty load fields do not drop a loaded exercise to 0", () => {
+    expect(nextPrescription(bench, { status: "completed", logged: sets(3, 8, 0) }).loadKg).toBe(52.5);
+  });
+
+  it("recovers from a deload as soon as full loads are logged", () => {
+    const deloaded = nextPrescription(bench, { status: "deload" });
+    expect(deloaded.loadKg).toBe(30);
+    expect(nextPrescription(deloaded, { status: "completed", logged: sets(3, 8, 50) }).loadKg).toBe(52.5);
+  });
+
+  it("a fully hit session restores volume cut by a missed one", () => {
+    const cut = nextPrescription(bench, { status: "missed" });
+    expect(cut.targetSets).toBe(2);
+    expect(nextPrescription(cut, { status: "completed", logged: sets(2, 8, 50), baseSets: 3 }).targetSets).toBe(3);
+  });
+});
