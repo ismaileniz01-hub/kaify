@@ -51,6 +51,9 @@ function isMissingRelation(error: { message?: string; code?: string } | null | u
   );
 }
 
+/** Matches workout_set_logs_set_index_check (K-029 migration). */
+const MAX_SET_INDEX = 24;
+
 function emptyPlan(): WorkoutPlanDTO {
   return {
     id: "",
@@ -69,9 +72,27 @@ function emptyPlan(): WorkoutPlanDTO {
   };
 }
 
-function dayIndexForToday(dayCount: number, now = new Date()): number {
-  if (dayCount <= 0) return 0;
-  return now.getUTCDay() % dayCount;
+/**
+ * K-029: training weekdays (0 = Sunday) per template size. A 3-day plan used
+ * to put a session on all seven days (weekday % 3).
+ */
+const TRAINING_WEEKDAYS: Record<number, number[]> = {
+  1: [3],
+  2: [1, 4],
+  3: [1, 3, 5],
+  4: [1, 2, 4, 5],
+  5: [1, 2, 3, 4, 5],
+  6: [1, 2, 3, 4, 5, 6],
+};
+
+/** Template day for today, or null on a rest day. */
+export function dayIndexForToday(dayCount: number, now = new Date()): number | null {
+  if (dayCount <= 0) return null;
+  const weekday = now.getUTCDay();
+  const days = TRAINING_WEEKDAYS[dayCount];
+  if (!days) return weekday % dayCount;
+  const index = days.indexOf(weekday);
+  return index >= 0 ? index : null;
 }
 
 export function listWorkoutTemplates(): WorkoutTemplate[] {
@@ -108,7 +129,7 @@ export async function getWorkoutPlan(userId: string): Promise<WorkoutPlanDTO | n
   const dayCount = template?.days.length ?? 3;
   const todayIndex = dayIndexForToday(dayCount);
   const today = ((items ?? []) as ItemRow[])
-    .filter((row) => row.day_index === todayIndex)
+    .filter((row) => todayIndex != null && row.day_index === todayIndex)
     .map((row) => ({
       dayIndex: row.day_index,
       sortOrder: row.sort_order,
@@ -128,6 +149,7 @@ export async function getWorkoutPlan(userId: string): Promise<WorkoutPlanDTO | n
     version: typed.version,
     status: typed.status,
     today,
+    restDay: todayIndex == null,
     templates: WORKOUT_TEMPLATES.map((row) => ({
       slug: row.slug,
       titleKey: row.titleKey,
@@ -275,31 +297,43 @@ export async function logWorkoutSession(input: {
   }
 
   if (input.status === "completed" && input.sets && input.sets.length > 0) {
-    const { data: lastSet } = await admin
+    // K-029: set numbers count per exercise. One session-wide counter capped
+    // at 8 wrote every set after the eighth as "set 8".
+    const { data: existingSets } = await admin
       .from("workout_set_logs")
-      .select("set_index")
-      .eq("session_id", session.id)
-      .order("set_index", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-    const startIndex = Number(lastSet?.set_index ?? 0);
+      .select("exercise_key, set_index")
+      .eq("session_id", session.id);
+    const nextIndex = new Map<string, number>();
+    for (const row of (existingSets ?? []) as Array<{ exercise_key: string; set_index: number }>) {
+      nextIndex.set(row.exercise_key, Math.max(nextIndex.get(row.exercise_key) ?? 0, Number(row.set_index)));
+    }
     const { error: logError } = await admin.from("workout_set_logs").insert(
-      input.sets.map((row, index) => ({
-        user_id: input.userId,
-        session_id: session.id,
-        exercise_key: row.exerciseKey,
-        set_index: Math.min(8, startIndex + index + 1),
-        reps: row.reps,
-        load_kg: row.loadKg,
-        rir: row.rir ?? null,
-      })),
+      input.sets.map((row) => {
+        const setIndex = (nextIndex.get(row.exerciseKey) ?? 0) + 1;
+        nextIndex.set(row.exerciseKey, setIndex);
+        return {
+          user_id: input.userId,
+          session_id: session.id,
+          exercise_key: row.exerciseKey,
+          set_index: Math.min(MAX_SET_INDEX, setIndex),
+          reps: row.reps,
+          load_kg: row.loadKg,
+          rir: row.rir ?? null,
+        };
+      }),
     );
     if (logError && !isMissingRelation(logError)) {
       throw new ApiError("INTERNAL_ERROR", "Set log could not be saved.");
     }
   }
 
-  if (plan?.id && plan.today.length > 0) {
+  // A second deload while already deloading must not cut the load again.
+  const stackedDeload = input.status === "deload" && plan?.status === "deload";
+  if (plan?.id && plan.today.length > 0 && !stackedDeload) {
+    const template = templateBySlug(plan.templateSlug);
+    const baseSetsFor = (item: (typeof plan.today)[number]) =>
+      template?.days[item.dayIndex]?.exercises.find((ex) => ex.exerciseKey === item.exerciseKey)
+        ?.targetSets;
     const progressed = plan.today.map((item) =>
       nextPrescription(
         {
@@ -312,6 +346,7 @@ export async function logWorkoutSession(input: {
         {
           status: input.status,
           logged: input.sets,
+          baseSets: baseSetsFor(item),
         },
       ),
     );

@@ -107,3 +107,43 @@ describe("onboarding nutrition recommendation", () => {
     ).toBe(1);
   });
 });
+
+describe("K-031: calorie plan safety and personal macros", () => {
+  const rec = (patch: Partial<OnboardingNutritionInput>) =>
+    recommendOnboardingNutrition({ ...BASE, ...patch }, TODAY);
+
+  it("an underweight 16-year-old asking to lose weight gets maintenance, not a deficit", () => {
+    const r = rec({ gender: "female", birthDate: "2010-03-01", heightCm: 165, weightKg: 44.6, activityLevel: "sedentary", primaryGoal: "lose_weight" });
+    expect(r.deficitBlocked).toBe("minor");
+    expect(r.calorieTarget).toBe(r.maintenanceCalories);
+  });
+
+  it("an underweight adult gets no deficit either", () => {
+    const r = rec({ gender: "female", heightCm: 170, weightKg: 50, primaryGoal: "lose_weight" });
+    expect(r.deficitBlocked).toBe("underweight");
+    expect(r.calorieTarget).toBe(r.maintenanceCalories);
+  });
+
+  it("a deficit never drops below the sex floor or BMR", () => {
+    const r = rec({ gender: "female", birthDate: "1960-01-01", heightCm: 150, weightKg: 58, activityLevel: "sedentary", primaryGoal: "lose_weight" });
+    expect(r.deficitBlocked).toBeNull();
+    expect(r.calorieTarget).toBeGreaterThanOrEqual(Math.min(1200, r.maintenanceCalories));
+  });
+
+  it("an ordinary adult still gets the conservative deficit", () => {
+    const r = rec({ primaryGoal: "lose_weight" });
+    expect(r.deficitBlocked).toBeNull();
+    expect(r.calorieTarget).toBeLessThan(r.maintenanceCalories);
+  });
+
+  it("macros differ by body and goal instead of 150/250/65 for everyone", () => {
+    const small = rec({ gender: "female", heightCm: 160, weightKg: 55 });
+    const large = rec({ weightKg: 100, primaryGoal: "build_muscle" });
+    expect(small.proteinGoalG).toBeLessThan(large.proteinGoalG);
+    expect([small.proteinGoalG, small.carbsGoalG, small.fatGoalG]).not.toEqual([150, 250, 65]);
+    for (const r of [small, large]) {
+      const kcal = r.proteinGoalG * 4 + r.carbsGoalG * 4 + r.fatGoalG * 9;
+      expect(Math.abs(kcal - r.calorieTarget)).toBeLessThan(r.calorieTarget * 0.08);
+    }
+  });
+});

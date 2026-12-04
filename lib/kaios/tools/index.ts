@@ -169,7 +169,7 @@ export async function executeTool(
           source: "chat",
           payload: {
             summary,
-            patch: { waterLiters: liters },
+            delta: { waterLiters: liters },
           },
         });
         return {

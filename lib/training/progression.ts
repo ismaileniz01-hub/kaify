@@ -50,11 +50,31 @@ export function allSetsHitTarget(
     .every((row) => row.reps >= prescription.targetReps);
 }
 
+/**
+ * K-029: the load the user actually worked with: the lightest of the counted
+ * sets. Null when nothing was logged, or when every load is 0 for a loaded
+ * exercise (the load field was left empty, not a bodyweight set).
+ */
+export function workingLoad(
+  logged: LoggedSet[],
+  current: SetPrescription,
+): number | null {
+  const rows = logged
+    .filter((row) => row.exerciseKey === current.exerciseKey)
+    .slice(0, Math.max(1, current.targetSets));
+  if (rows.length === 0) return null;
+  const loads = rows.map((row) => Math.max(0, row.loadKg));
+  if (current.loadKg > 0 && loads.every((load) => load === 0)) return null;
+  return Math.min(...loads);
+}
+
 export function nextPrescription(
   current: SetPrescription,
   input: {
     status: SessionStatus;
     logged?: LoggedSet[];
+    /** Template volume to restore after a missed-session cut (K-029). */
+    baseSets?: number;
   },
 ): SetPrescription {
   if (input.status === "rest") return { ...current };
@@ -71,12 +91,18 @@ export function nextPrescription(
     };
   }
 
-  const hit = allSetsHitTarget(input.logged ?? [], current);
-  if (!hit) return { ...current };
-  const proposed = current.loadKg + incrementForMovement(current.movement);
+  const logged = input.logged ?? [];
+  // K-029: progress from what was lifted, not from the stored prescription
+  // (a user logging 60 kg was offered 2.5 kg steps from the 0-2.5 kg default).
+  const base = workingLoad(logged, current) ?? current.loadKg;
+  const hit = allSetsHitTarget(logged, current);
+  if (!hit) return { ...current, loadKg: roundLoad(base) };
+  const proposed = base + incrementForMovement(current.movement);
   return {
     ...current,
-    loadKg: roundLoad(clampLoadJump(current.loadKg, proposed)),
+    // A fully hit session also restores volume cut by a missed session.
+    targetSets: Math.max(current.targetSets, input.baseSets ?? current.targetSets),
+    loadKg: roundLoad(clampLoadJump(base, proposed)),
   };
 }
 

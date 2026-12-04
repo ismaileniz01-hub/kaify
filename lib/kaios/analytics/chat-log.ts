@@ -7,12 +7,16 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { resolveWeightKg } from "@/lib/supabase/profile-compat";
 import { localTodayDate } from "@/lib/date-utils";
+import { parseLocaleNumber } from "@/lib/kaios/nutrition/parse-macros";
 import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
 import {
   previousOffersMealSave,
   type CoachId,
 } from "@/lib/kaios/routing/intent";
-import { confirmationCardFromPending } from "@/lib/analytics/confirmation-payload";
+import {
+  confirmationCardFromPending,
+  type AnalyticsDelta,
+} from "@/lib/analytics/confirmation-payload";
 import type { ActionTruthRecord } from "@/lib/kaios/tools/action-truth";
 import {
   estimateCaloriesFromWorkoutPlan,
@@ -24,7 +28,8 @@ import {
 
 export type ChatLogPatch = {
   summary: string;
-  patch: Record<string, number>;
+  /** K-024: amounts to add on confirm, never a computed daily total. */
+  delta: AnalyticsDelta;
   tool: string;
 };
 
@@ -35,10 +40,8 @@ export {
   estimateCaloriesFromWorkoutPlan,
 } from "@/lib/kaios/analytics/workout-log";
 
-function parseNum(raw: string): number | null {
-  const n = Number.parseFloat(raw.replace(",", "."));
-  return Number.isFinite(n) ? n : null;
-}
+/** K-025: "1.500 ml" is fifteen hundred, not 1.5. */
+const parseNum = parseLocaleNumber;
 
 const DRINK_VERB_RE = /\b(içtim|ictim|i\s+drank|drank|i\s+had)\b/i;
 const WATER_NUDGE_RE =
@@ -136,24 +139,19 @@ export function patchForCoachChatLog(
       opts?.previousAssistant,
     );
     if (liters == null) return null;
-    const total = Math.min(30, Math.max(0, (opts?.currentWater ?? 0) + liters));
-    const rounded = Math.round(total * 100) / 100;
     return {
       tool: "recordHydration",
       summary: `${liters}L water`,
-      patch: { waterLiters: rounded },
+      delta: { waterLiters: Math.round(liters * 100) / 100 },
     };
   }
   if (coach === "alex") {
     const workout = parseWorkoutCompletion(userMessage);
     if (!workout) return null;
     const sessionKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
-    const currentWorkouts = Math.max(0, opts?.currentWorkouts ?? 0);
-    const currentBurned = Math.max(0, opts?.currentBurned ?? 0);
-    const workoutsCompleted = currentWorkouts + workout.workoutsCompleted;
-    const patch: Record<string, number> = { workoutsCompleted };
+    const delta: AnalyticsDelta = { workoutsCompleted: workout.workoutsCompleted };
     if (sessionKcal != null && sessionKcal >= 50) {
-      patch.caloriesBurned = currentBurned + sessionKcal;
+      delta.caloriesBurned = sessionKcal;
     }
     const summary =
       sessionKcal != null && sessionKcal >= 50
@@ -164,7 +162,7 @@ export function patchForCoachChatLog(
     return {
       tool: "logWorkout",
       summary,
-      patch,
+      delta,
     };
   }
   return null;
@@ -270,7 +268,7 @@ export async function maybeQueueCoachLogConfirmation(input: {
   if (!spec) return { truths: [] };
 
   if (spec.tool === "recordHydration") {
-    const pendingPayload = { summary: spec.summary, patch: spec.patch };
+    const pendingPayload = { summary: spec.summary, delta: spec.delta };
     const pendingId = await createPendingAnalyticsConfirmation({
       userId: input.userId,
       coachId: input.coach,
@@ -284,7 +282,7 @@ export async function maybeQueueCoachLogConfirmation(input: {
           status: "PENDING_CONFIRMATION",
           tool: spec.tool,
           message: "Awaiting user confirmation",
-          data: { pendingId, saved: false, ...spec.patch },
+          data: { pendingId, saved: false, ...spec.delta },
         },
       ],
     };
@@ -294,7 +292,7 @@ export async function maybeQueueCoachLogConfirmation(input: {
     userId: input.userId,
     coachId: input.coach,
     source: "chat",
-    payload: { summary: spec.summary, patch: spec.patch },
+    payload: { summary: spec.summary, delta: spec.delta },
   });
 
   return {
@@ -304,7 +302,7 @@ export async function maybeQueueCoachLogConfirmation(input: {
         status: "PENDING_CONFIRMATION",
         tool: spec.tool,
         message: "Awaiting user confirmation",
-        data: { pendingId, saved: false, ...spec.patch },
+        data: { pendingId, saved: false, ...spec.delta },
       },
     ],
   };

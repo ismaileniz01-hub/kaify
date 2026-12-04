@@ -31,6 +31,7 @@ import { getAnalyticsBundle } from "@/lib/services/analytics.service";
 import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
+import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
@@ -107,13 +108,14 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
     .select(CHAT_MESSAGE_LIST_COLUMNS)
     .eq("user_id", userId)
     .eq("thread_type", "team")
-    .order("created_at", { ascending: true })
+    .order("created_at", { ascending: false })
     .limit(80);
 
   if (error) {
     throw new ApiError("INTERNAL_ERROR", "Takım sohbeti yüklenemedi.");
   }
-  return (data ?? []).map(mapChatMessageRow);
+  // K-028: the newest 80 (ascending returned the oldest 80 forever).
+  return (data ?? []).reverse().map(mapChatMessageRow);
 }
 
 async function releaseTeamMeetingWeek(userId: string, weekStart: string): Promise<void> {
@@ -226,6 +228,12 @@ function tryParseCouncilJson(content: string): {
  * - No userMessage → opening (await_user typically true)
  * - With userMessage → respond to the user (may decide or keep awaiting)
  */
+type WeekClaim = { userId: string; weekStart: string; held: boolean; settled: boolean };
+
+/**
+ * K-028: once this week's meeting is claimed, any failure before the meeting
+ * messages are stored releases the claim, so the user can try again.
+ */
 export async function runCouncilTurn(params: {
   userId: string;
   userMessage?: string;
@@ -234,13 +242,44 @@ export async function runCouncilTurn(params: {
   awaitUser: boolean;
   decisionComplete: boolean;
 }> {
+  const claim: WeekClaim = {
+    userId: params.userId,
+    weekStart: teamMeetingWeekKey(),
+    held: false,
+    settled: false,
+  };
+  try {
+    return await runCouncilTurnClaimed(params, claim);
+  } catch (error) {
+    if (claim.held && !claim.settled) {
+      await releaseTeamMeetingWeek(claim.userId, claim.weekStart).catch(() => undefined);
+    }
+    throw error;
+  }
+}
+
+async function runCouncilTurnClaimed(params: {
+  userId: string;
+  userMessage?: string;
+}, claim: WeekClaim): Promise<{
+  messages: ChatMessageDTO[];
+  awaitUser: boolean;
+  decisionComplete: boolean;
+}> {
   await assertTeamChatUnlocked(params.userId);
   const admin = createAdminSupabaseClient();
-  const weekStart = teamMeetingWeekKey();
+  const weekStart = claim.weekStart;
 
   const history = await getTeamChatHistory(params.userId);
   const isOpening = !params.userMessage?.trim();
-  const alreadyStarted = history.some((m) => m.messageType === "team_meeting");
+  // K-028: only this week's meeting counts; any old meeting used to block
+  // every later week's opening.
+  const weekStartMs = Date.parse(`${weekStart}T00:00:00Z`);
+  const alreadyStarted = history.some(
+    (m) =>
+      m.messageType === "team_meeting" &&
+      new Date(m.createdAt).getTime() >= weekStartMs,
+  );
 
   let weekClaimed = false;
   if (isOpening) {
@@ -255,6 +294,7 @@ export async function runCouncilTurn(params: {
       return { messages: history, awaitUser: Boolean(awaitUser), decisionComplete: false };
     }
     weekClaimed = await claimTeamMeetingWeek(params.userId, weekStart);
+    claim.held = weekClaimed;
     if (!weekClaimed) {
       throw new ApiError("CONFLICT", "Bu hafta takım toplantısı zaten yapıldı.");
     }
@@ -268,7 +308,7 @@ export async function runCouncilTurn(params: {
   const [
     analytics,
     streak,
-    { data: profile },
+    profile,
     { data: settings },
     { data: equipment },
     teammate,
@@ -276,13 +316,15 @@ export async function runCouncilTurn(params: {
     await Promise.all([
       getAnalyticsBundle(params.userId),
       getStreakStatus(params.userId),
-      admin
-        .from("profiles")
-        .select(
-          "display_name, locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
-        )
-        .eq("id", params.userId)
-        .single(),
+      readSafetyProfile("council.profile", () =>
+        admin
+          .from("profiles")
+          .select(
+            "display_name, locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
+          )
+          .eq("id", params.userId)
+          .maybeSingle(),
+      ),
       admin
         .from("user_settings")
         .select("primary_goal")
@@ -294,7 +336,10 @@ export async function runCouncilTurn(params: {
         .eq("id", params.userId)
         .maybeSingle(),
       loadCrossCoachSnapshot(params.userId).catch(() => ""),
-    ]);
+    ]).catch(async (error: unknown) => {
+      if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
+      throw error;
+    });
 
   const savedLocale = resolveLocale(profile?.locale);
   const locale = resolveActiveLocale({
@@ -452,6 +497,8 @@ export async function runCouncilTurn(params: {
       resource: "text_tokens",
       amount: tokenReserve,
     });
+    // K-028: a provider failure must not use up this week's meeting.
+    if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
     throw error;
   }
 
@@ -527,6 +574,7 @@ export async function runCouncilTurn(params: {
     if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
     throw new ApiError("INTERNAL_ERROR", "Takım mesajları kaydedilemedi.");
   }
+  claim.settled = true;
 
   if (decisionComplete && decision != null) {
     // Team Decision already persisted on chat_messages payload.

@@ -18,10 +18,18 @@ export function encodeSseChunk(chunk: SseChunk): string {
 
 export function createSseResponse(
   generator: AsyncGenerator<SseChunk>,
-  options?: { onDisconnect?: () => void },
+  options?: {
+    onDisconnect?: () => void;
+    /**
+     * K-026: keep running the generator to the end after the client leaves,
+     * so the reply is stored (and the quota settled) instead of being lost.
+     */
+    completeOnDisconnect?: boolean;
+  },
 ): Response {
   const encoder = new TextEncoder();
   const iterator = generator[Symbol.asyncIterator]();
+  let detached = false;
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
@@ -29,7 +37,13 @@ export function createSseResponse(
         for (;;) {
           const { value, done } = await iterator.next();
           if (done) break;
-          controller.enqueue(encoder.encode(encodeSseChunk(value)));
+          if (detached) continue;
+          try {
+            controller.enqueue(encoder.encode(encodeSseChunk(value)));
+          } catch (enqueueError) {
+            if (!options?.completeOnDisconnect) throw enqueueError;
+            detached = true;
+          }
         }
       } catch {
         try {
@@ -53,6 +67,11 @@ export function createSseResponse(
       }
     },
     async cancel() {
+      if (options?.completeOnDisconnect) {
+        detached = true;
+        options.onDisconnect?.();
+        return;
+      }
       options?.onDisconnect?.();
       try {
         await iterator.return?.(undefined);

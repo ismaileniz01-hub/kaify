@@ -45,11 +45,11 @@ describe("Alex workout completion → analytics patch", () => {
     expect(
       patchForCoachChatLog("alex", "I finished my workout"),
     ).toMatchObject({
-      patch: { workoutsCompleted: 1 },
+      delta: { workoutsCompleted: 1 },
       tool: "logWorkout",
     });
     expect(
-      patchForCoachChatLog("alex", "I finished my workout")?.patch
+      patchForCoachChatLog("alex", "I finished my workout")?.delta
         .caloriesBurned,
     ).toBeUndefined();
     expect(
@@ -59,7 +59,7 @@ describe("Alex workout completion → analytics patch", () => {
         sessionKcal: 380,
       }),
     ).toMatchObject({
-      patch: { workoutsCompleted: 1, caloriesBurned: 380 },
+      delta: { workoutsCompleted: 1, caloriesBurned: 380 },
     });
     expect(patchForCoachChatLog("kai", "antrenmanı bitirdim")).toBeNull();
     expect(patchForCoachChatLog("leo", "antrenmanı bitirdim")).toBeNull();
@@ -87,7 +87,7 @@ describe("Maya hydration log → analytics patch", () => {
       patchForCoachChatLog("maya", "evet", {
         previousAssistant: prev,
         currentWater: 0,
-      })?.patch,
+      })?.delta,
     ).toEqual({ waterLiters: 0.25 });
   });
 
@@ -113,12 +113,12 @@ describe("Maya hydration log → analytics patch", () => {
     expect(patchForCoachChatLog("maya", "2 litre su içtim")).toEqual({
       tool: "recordHydration",
       summary: "2L water",
-      patch: { waterLiters: 2 },
+      delta: { waterLiters: 2 },
     });
     expect(patchForCoachChatLog("alex", "2 litre su içtim")).toBeNull();
   });
 
-  it("adds today's water instead of overwriting it", () => {
+  it("stores the amount drunk, not a daily total (K-024)", () => {
     expect(
       patchForCoachChatLog("maya", "I drank 500ml of water", {
         currentWater: 1.5,
@@ -126,8 +126,15 @@ describe("Maya hydration log → analytics patch", () => {
     ).toEqual({
       tool: "recordHydration",
       summary: "0.5L water",
-      patch: { waterLiters: 2 },
+      delta: { waterLiters: 0.5 },
     });
+  });
+
+  it("a second workout adds one, whatever today's count was (K-024)", () => {
+    expect(
+      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 3, currentBurned: 900, sessionKcal: 300 })
+        ?.delta,
+    ).toEqual({ workoutsCompleted: 1, caloriesBurned: 300 });
   });
 });
 

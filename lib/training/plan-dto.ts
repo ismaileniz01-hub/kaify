@@ -15,6 +15,8 @@ export type WorkoutPlanDTO = {
   version: number;
   status: "active" | "paused" | "deload" | "completed";
   today: WorkoutPlanItemDTO[];
+  /** No session scheduled today (K-029 weekly schedule). */
+  restDay?: boolean;
   templates: Array<{ slug: string; titleKey: string; place: "gym" | "home" }>;
   available: boolean;
 };

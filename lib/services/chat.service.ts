@@ -11,6 +11,7 @@ import {
   formatTrustedProfileContext,
 } from "@/lib/ai/chat-context";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
+import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { prioritizeTeamFactLines } from "@/lib/kaios/context/physique-summary";
 import { peekQuota, refundQuota, settleQuota } from "@/lib/ai/quota-guard";
 import { AiError, toApiError } from "@/lib/ai/errors";
@@ -82,6 +83,11 @@ const CONTEXT_TURNS = CONTEXT_BUDGET.historyTurns;
 /** Soft-block when multiple injection phrases match (avoids single-keyword false positives). */
 const INJECTION_SOFT_BLOCK_SCORE = 3;
 
+/**
+ * K-026: the "please try again" line is shown to the user but never stored as
+ * a coach reply. Stored, it polluted history and model context, and a retry
+ * of the same message would replay it as if it were the answer (K-027).
+ */
 async function persistAndDoneCoachRetry(params: {
   userId: string;
   coachId: string;
@@ -89,32 +95,10 @@ async function persistAndDoneCoachRetry(params: {
   replyToMessageId?: string | null;
 }): Promise<SseChunk> {
   const content = coachRetryLine(params.locale);
-  const admin = createAdminSupabaseClient();
-  const { data, error } = await admin
-    .from("chat_messages")
-    .insert({
-      user_id: params.userId,
-      coach_id: params.coachId,
-      reply_to_message_id: params.replyToMessageId ?? null,
-      thread_type: "direct",
-      sender: "coach",
-      message_type: "text",
-      content,
-      payload: null,
-      tokens_used: 0,
-      locale: params.locale,
-    })
-    .select("id")
-    .single();
-  if (error) {
-    logger.error("[chat.service] persist retry reply error", {
-      error: error.message,
-    });
-  }
   return {
     event: "done",
     data: {
-      messageId: data?.id ?? null,
+      messageId: null,
       userMessageId: params.replyToMessageId ?? null,
       messageType: "text",
       payload: null,
@@ -158,14 +142,16 @@ async function getProfileLocaleAndSafety(
   equipmentAccess: string | null;
   primaryGoal: string | null;
 }> {
-  const [{ data }, { data: settings }, { data: equipment }] = await Promise.all([
-    admin
-      .from("profiles")
-      .select(
-        "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
-      )
-      .eq("id", userId)
-      .maybeSingle(),
+  const [data, { data: settings }, { data: equipment }] = await Promise.all([
+    readSafetyProfile("chat.profile", () =>
+      admin
+        .from("profiles")
+        .select(
+          "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+        )
+        .eq("id", userId)
+        .maybeSingle(),
+    ),
     admin
       .from("user_settings")
       .select("primary_goal")
@@ -397,6 +383,26 @@ export type StreamReplyParams = {
   /** Client disconnect / request abort — must cancel the provider fetch. */
   signal?: AbortSignal;
 };
+
+/** K-027: the coach reply linked to one user message (exported for tests). */
+export async function findCoachReplyTo(
+  admin: ReturnType<typeof createAdminSupabaseClient>,
+  params: { userId: string; coachId: string },
+  userMessageId: string | null,
+): Promise<{ id: string; content: string | null; message_type: string; payload: unknown } | null> {
+  if (!userMessageId) return null;
+  const { data } = await admin
+    .from("chat_messages")
+    .select("id, content, message_type, payload")
+    .eq("user_id", params.userId)
+    .eq("coach_id", params.coachId)
+    .eq("sender", "coach")
+    .eq("reply_to_message_id", userMessageId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data ?? null;
+}
 
 async function lookupExistingUserMessageId(
   admin: ReturnType<typeof createAdminSupabaseClient>,
@@ -718,15 +724,11 @@ async function* streamKaiosCoachReply(
     if (userInsertError) {
       if (userInsertError.code === "23505" && params.clientIdempotencyKey) {
         const existingUserId = await lookupExistingUserMessageId(admin, params);
-        const { data: existingCoach } = await admin
-          .from("chat_messages")
-          .select("id, content, message_type, payload")
-          .eq("user_id", params.userId)
-          .eq("coach_id", params.coachId)
-          .eq("sender", "coach")
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+        // K-027: replay only the reply to THIS message, never the newest
+        // coach message (which may answer something else).
+        const existingCoach = await findCoachReplyTo(admin, params, existingUserId);
+        // No reply yet: answer now and link it to the stored message.
+        if (existingUserId) insertedUser = { id: existingUserId };
         if (existingCoach?.content) {
           const replay = coachVisibleMessage(
             stripSpotlightScaffolding(existingCoach.content, true),
@@ -1258,15 +1260,11 @@ export async function* streamCoachReply(
     if (userInsertError) {
       if (userInsertError.code === "23505" && params.clientIdempotencyKey) {
         const existingUserId = await lookupExistingUserMessageId(admin, params);
-        const { data: existingCoach } = await admin
-          .from("chat_messages")
-          .select("id, content, message_type, payload")
-          .eq("user_id", params.userId)
-          .eq("coach_id", params.coachId)
-          .eq("sender", "coach")
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+        // K-027: replay only the reply to THIS message, never the newest
+        // coach message (which may answer something else).
+        const existingCoach = await findCoachReplyTo(admin, params, existingUserId);
+        // No reply yet: answer now and link it to the stored message.
+        if (existingUserId) insertedUser = { id: existingUserId };
         if (existingCoach?.content) {
           const replay = coachVisibleMessage(
             stripSpotlightScaffolding(existingCoach.content, true),

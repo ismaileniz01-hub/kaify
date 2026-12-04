@@ -12,11 +12,42 @@ export type ChatConfirmationPayload = {
   waterLiters?: number;
 };
 
+/**
+ * K-024: amounts to ADD on confirm. A stored absolute total lost water when two
+ * cards were open (0.3 + 0.5 -> 0.5) and wrote yesterday's total onto today.
+ */
+export type AnalyticsDelta = {
+  waterLiters?: number;
+  workoutsCompleted?: number;
+  caloriesBurned?: number;
+};
+
 export type PendingAnalyticsPayload = {
   summary: string;
   patch?: Record<string, number>;
+  delta?: AnalyticsDelta;
   meal?: { calories: number; protein: number; carbs: number; fat: number };
 };
+
+/** Clamp a delta to sane per-card amounts; drops anything non-positive. */
+export function sanitizeAnalyticsDelta(delta: unknown): AnalyticsDelta | undefined {
+  if (!delta || typeof delta !== "object") return undefined;
+  const d = delta as Record<string, unknown>;
+  const out: AnalyticsDelta = {};
+  const pick = (v: unknown, max: number, digits: number) => {
+    const n = typeof v === "number" ? v : Number(v);
+    if (!Number.isFinite(n) || n <= 0) return undefined;
+    const f = 10 ** digits;
+    return Math.min(max, Math.round(n * f) / f);
+  };
+  const water = pick(d.waterLiters, 10, 2);
+  const workouts = pick(d.workoutsCompleted, 5, 0);
+  const burned = pick(d.caloriesBurned, 5000, 0);
+  if (water != null) out.waterLiters = water;
+  if (workouts != null) out.workoutsCompleted = workouts;
+  if (burned != null) out.caloriesBurned = burned;
+  return Object.keys(out).length > 0 ? out : undefined;
+}
 
 /** Keep water/workout extras when the user edits macros on the confirm card. */
 export function mergeCorrectedAnalyticsPayload(
@@ -44,7 +75,9 @@ export function confirmationCardFromPending(
   payload: PendingAnalyticsPayload,
 ): ChatConfirmationPayload {
   const waterLiters = Number(
-    payload.patch?.waterLiters ?? payload.patch?.water_liters,
+    payload.delta?.waterLiters ??
+      payload.patch?.waterLiters ??
+      payload.patch?.water_liters,
   );
   return {
     pendingId,

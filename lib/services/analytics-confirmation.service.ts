@@ -9,6 +9,7 @@ import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
 import {
   mergeConfirmationStamp,
   mergeCorrectedAnalyticsPayload,
+  sanitizeAnalyticsDelta,
   type PendingAnalyticsPayload,
 } from "@/lib/analytics/confirmation-payload";
 import { emitProductEvent, emitFirstActivation, productEventIdempotencyKey } from "@/lib/events/product";
@@ -43,6 +44,7 @@ export async function createPendingAnalyticsConfirmation(params: {
     patch: params.payload.patch
       ? (sanitizeAnalyticsPatch(params.payload.patch) as Record<string, number>)
       : undefined,
+    delta: sanitizeAnalyticsDelta(params.payload.delta),
     meal: params.payload.meal
       ? sanitizeMealMacros(params.payload.meal)
       : undefined,
@@ -81,15 +83,20 @@ export async function createPendingAnalyticsConfirmation(params: {
   return data.id;
 }
 
-/** Confirm the newest still-open Maya/Alex analytics card (chat "evet"). */
+/**
+ * Confirm the newest still-open analytics card of the coach the user is
+ * talking to (chat "evet"). K-023: never another coach's card.
+ */
 export async function confirmLatestPendingAnalytics(
   userId: string,
+  coachId: string,
 ): Promise<PendingAnalyticsPayload | null> {
   const admin = createAdminSupabaseClient() as SupabaseClient;
   const { data } = await admin
     .from("analytics_pending_confirmations")
     .select("id, payload, created_at")
     .eq("user_id", userId)
+    .eq("coach_id", coachId)
     .eq("status", "pending")
     .order("created_at", { ascending: false })
     .limit(1)

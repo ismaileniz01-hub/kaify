@@ -22,6 +22,7 @@ import { resolveActiveLocale } from "@/lib/kaios/localization/resolve";
 import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
 import { summarizePhysiqueScores } from "@/lib/kaios/context/physique-summary";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
+import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
@@ -149,14 +150,16 @@ async function loadPhotoUserState(
   admin: AdminClient,
   userId: string,
 ): Promise<string> {
-  const [{ data: profile }, { data: settings }, snapshot] = await Promise.all([
-    admin
-      .from("profiles")
-      .select(
-        "allergies, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
-      )
-      .eq("id", userId)
-      .maybeSingle(),
+  const [profile, { data: settings }, snapshot] = await Promise.all([
+    readSafetyProfile("photo.profile", () =>
+      admin
+        .from("profiles")
+        .select(
+          "allergies, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+        )
+        .eq("id", userId)
+        .maybeSingle(),
+    ),
     admin
       .from("user_settings")
       .select("primary_goal")
@@ -311,7 +314,12 @@ export async function analyzePhoto(
       ? getPreviousScores(admin, params.userId, params.coachId)
       : Promise.resolve(null),
     loadRecentVisionRows(admin, params.userId, params.coachId, messageType),
-    loadPhotoUserState(admin, params.userId).catch(() => ""),
+    // K-043: an unreadable profile (allergies, health conditions) stops the
+    // request; anything else in the summary is optional.
+    loadPhotoUserState(admin, params.userId).catch((error: unknown) => {
+      if (error instanceof ApiError) throw error;
+      return "";
+    }),
   ]);
 
   const reusedRow = selectReusableVisionRow({

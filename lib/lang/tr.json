@@ -748,6 +748,7 @@
   "workout.notes": "Notlar",
   "workout.no_plan": "Aktif plan yok",
   "workout.choose_template": "Bugünün seansı için salon veya ev şablonu seç.",
+  "workout.rest_day": "Bugün dinlenme günü. Sıradaki seansın bir sonraki antrenman gününde.",
   "workout.template.gym_full": "Salon 3 günlük tam vücut",
   "workout.template.home_full": "Ev 3 günlük tam vücut",
   "workout.day.push": "İtme",

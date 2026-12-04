@@ -13,7 +13,7 @@ type Filter = [string, string, unknown];
 type PgErr = { code?: string; message: string };
 type Result = { data: unknown; error: PgErr | null };
 
-export type ClientIdentity = { role: "service_role" | "authenticated"; uid?: string };
+export type ClientIdentity = { role: "service_role" | "authenticated" | "anon"; uid?: string };
 export type CallLog = Array<{ op: string; table: string; error?: string }>;
 
 const ident = (s: string) => `"${s.replace(/"/g, "")}"`;
@@ -163,6 +163,14 @@ export function makeFakeSupabaseClient(db: PGlite, who: ClientIdentity, log: Cal
           return v !== null && typeof v === "object" ? JSON.stringify(v) : v;
         }));
         log.push({ op: "rpc", table: fn });
+        // PostgREST returns an array for set-returning functions (returns table/setof).
+        const setof = await exec(
+          "select bool_or(p.proretset) as s from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' and p.proname = $1",
+          [fn],
+        );
+        if ((setof.rows[0] as { s?: boolean } | undefined)?.s) {
+          return { data: (r.rows as Array<{ j?: unknown }>).map((row) => row.j ?? null), error: null };
+        }
         // `from fn() as x` + to_jsonb(x): scalar results come back as the value itself.
         return { data: (r.rows[0] as { j?: unknown } | undefined)?.j ?? null, error: null };
       } catch (e) {

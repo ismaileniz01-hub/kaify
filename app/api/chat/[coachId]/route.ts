@@ -181,10 +181,8 @@ export const POST = defineDynamicRouteRaw<{ coachId: string }>(
       throw error;
     }
 
-    const abort = new AbortController();
-    const onAbort = () => abort.abort();
-    request.signal.addEventListener("abort", onAbort, { once: true });
-
+    // K-026: a client that leaves mid-reply must not lose the answer or its
+    // quota. The reply finishes on the server and lands in history.
     return createSseResponse(
       withChatIdempotency(
         user.id,
@@ -198,10 +196,9 @@ export const POST = defineDynamicRouteRaw<{ coachId: string }>(
           clientIdempotencyKey: key,
           clientMessageId: parsed.data.clientMessageId ?? null,
           explicitLocale: parsed.data.locale ?? null,
-          signal: abort.signal,
         }),
       ),
-      { onDisconnect: () => abort.abort() },
+      { completeOnDisconnect: true },
     );
   },
 );
