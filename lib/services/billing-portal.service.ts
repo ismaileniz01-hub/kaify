@@ -2,7 +2,11 @@ import { ApiError } from "@/lib/api/errors";
 import { getPaddleServerClient, isPaddleServerConfigured } from "@/lib/billing/paddle-server";
 import { logger } from "@/lib/logger";
 import { isCreemServerConfigured } from "@/lib/billing/creem-config";
-import { cancelCreemSubscription, createCreemPortalLink } from "@/lib/billing/creem-server";
+import {
+  cancelCreemSubscription,
+  createCreemPortalLink,
+  getCreemSubscription,
+} from "@/lib/billing/creem-server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
@@ -19,11 +23,15 @@ export async function createCustomerPortalUrl(userId: string): Promise<string> {
     .eq("user_id", userId)
     .maybeSingle();
   if (creemError) throw creemError;
-  if (creemCustomer?.customer_id) {
+  // K-039 review: never fall back to creem_subscriptions.customer_id. Creem
+  // reuses a customer by email, so a subscription bought with someone else's
+  // email carries their customer id and its portal would expose their billing.
+  const creemCustomerId = creemCustomer?.customer_id ?? null;
+  if (creemCustomerId) {
     if (!isCreemServerConfigured()) {
       throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is not configured yet.");
     }
-    return createCreemPortalLink(creemCustomer.customer_id);
+    return createCreemPortalLink(creemCustomerId);
   }
 
   if (!isPaddleServerConfigured()) {
@@ -96,16 +104,26 @@ function isAlreadyCanceledStatus(status: string | null | undefined): boolean {
   return normalized === "canceled" || normalized === "cancelled";
 }
 
-function isBenignCancelError(error: unknown): boolean {
-  const message = error instanceof Error ? error.message : String(error);
-  const lower = message.toLowerCase();
-  return (
-    lower.includes("canceled") ||
-    lower.includes("cancelled") ||
-    lower.includes("not found") ||
-    lower.includes("404")
-  );
+/**
+ * K-044: a failed cancel counts as done only when the provider itself now
+ * reports the subscription as ended. Matching words like "not found" or "404"
+ * in the error message treated a wrong endpoint, an outage, or an unrelated
+ * error as success, and the account was deleted while billing continued.
+ */
+async function providerConfirmsEnded(
+  read: () => Promise<string | null | undefined>,
+  ended: ReadonlySet<string>,
+): Promise<boolean> {
+  try {
+    const status = (await read())?.trim().toLowerCase() ?? "";
+    return ended.has(status);
+  } catch {
+    return false;
+  }
 }
+
+const PADDLE_ENDED = new Set(["canceled", "cancelled"]);
+const CREEM_ENDED = new Set(["canceled", "cancelled", "expired"]);
 
 /**
  * Stop live Paddle billing before the auth user is erased.
@@ -150,7 +168,11 @@ export async function cancelUserSubscriptionsImmediately(
         effectiveFrom: "immediately",
       });
     } catch (error) {
-      if (isBenignCancelError(error)) continue;
+      const ended = await providerConfirmsEnded(
+        async () => (await paddle.subscriptions.get(subscriptionId)).status,
+        PADDLE_ENDED,
+      );
+      if (ended) continue;
       logger.error("[billing] cancel on delete failed", {
         userId,
         subscriptionId,
@@ -177,7 +199,8 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
     .eq("user_id", userId);
   if (error) throw error;
 
-  const ended = new Set(["canceled", "cancelled", "expired", "refunded", "disputed"]);
+  // Refunded/disputed rows can still be live at Creem: cancel them too.
+  const ended = new Set(["canceled", "cancelled", "expired"]);
   const liveIds = (rows ?? [])
     .filter((row) => row.subscription_id && !ended.has((row.status ?? "").toLowerCase()))
     .map((row) => row.subscription_id);
@@ -195,7 +218,14 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
     try {
       await cancelCreemSubscription(subscriptionId, "immediate");
     } catch (error) {
-      if (isBenignCancelError(error)) continue;
+      const ended = await providerConfirmsEnded(
+        async () => {
+          const sub = await getCreemSubscription(subscriptionId);
+          return typeof sub.status === "string" ? sub.status : null;
+        },
+        CREEM_ENDED,
+      );
+      if (ended) continue;
       logger.error("[billing] creem cancel on delete failed", {
         userId,
         subscriptionId,

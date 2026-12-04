@@ -121,20 +121,15 @@ function metadataUserId(event: CreemEvent): string | undefined {
 }
 
 /**
- * Resolve the Kaify user: durable customer/subscription maps first; the
- * checkout metadata (set server-side from the signed-in user) only for the
- * first link, and only when that profile exists.
+ * Resolve the Kaify user (K-039):
+ * 1. a subscription already mirrored stays with its user;
+ * 2. otherwise the checkout metadata, written server-side from the signed-in
+ *    buyer and covered by the webhook signature, when that profile exists;
+ * 3. only then the customer map. A Creem customer is keyed by the email typed
+ *    at checkout, so it can belong to a different Kaify account than the
+ *    person who paid; letting it win gave the plan to the wrong account.
  */
 async function resolveUserId(admin: Admin, event: CreemEvent): Promise<string | null> {
-  const customerId = customerOf(event).id;
-  if (customerId) {
-    const { data } = await admin
-      .from("creem_customers")
-      .select("user_id")
-      .eq("customer_id", customerId)
-      .maybeSingle();
-    if (data?.user_id) return data.user_id;
-  }
   const subscriptionId = subscriptionIdOf(event);
   if (subscriptionId) {
     const { data } = await admin
@@ -148,6 +143,15 @@ async function resolveUserId(admin: Admin, event: CreemEvent): Promise<string | 
   if (fromMeta) {
     const { data } = await admin.from("profiles").select("id").eq("id", fromMeta).maybeSingle();
     if (data?.id) return data.id;
+  }
+  const customerId = customerOf(event).id;
+  if (customerId) {
+    const { data } = await admin
+      .from("creem_customers")
+      .select("user_id")
+      .eq("customer_id", customerId)
+      .maybeSingle();
+    if (data?.user_id) return data.user_id;
   }
   return null;
 }
@@ -217,14 +221,23 @@ async function syncSubscription(
   if (!subscriptionId || !customer.id) return null;
   await upsertCustomer(admin, customer.id, customer.email, userId);
 
-  const status = (statusOverride ?? str(sub.status) ?? "unknown").toLowerCase();
   const productId = refId(sub.product) ?? "";
   const periodEnd = isoOrNull(sub.current_period_end_date);
   const { data: existing } = await admin
     .from("creem_subscriptions")
-    .select("user_id")
+    .select("user_id, status")
     .eq("subscription_id", subscriptionId)
     .maybeSingle();
+  const eventStatus = (statusOverride ?? str(sub.status) ?? "unknown").toLowerCase();
+  const previous = String(existing?.status ?? "").toLowerCase();
+  // K-037: after a full refund or a dispute, only a new payment (or the end of
+  // the subscription) changes the state. Creem can keep the subscription
+  // "active" after a refund, so a plain update would otherwise re-grant.
+  const sticky =
+    REVOKED_STATUSES.has(previous) &&
+    !PAYMENT_EVENTS.has(event.eventType) &&
+    !creemStatusEndsAccess(eventStatus);
+  const status = sticky ? previous : eventStatus;
   const { error } = await admin.from("creem_subscriptions").upsert(
     {
       subscription_id: subscriptionId,
@@ -243,6 +256,10 @@ async function syncSubscription(
   if (error) throw error;
   return { subscriptionId, status, productId, periodEnd };
 }
+
+/** Set by refund.created (full) / dispute.created; cleared only by a payment. */
+const REVOKED_STATUSES = new Set(["refunded", "disputed"]);
+const PAYMENT_EVENTS = new Set(["subscription.paid", "checkout.completed"]);
 
 /** Statuses that keep paid access (scheduled_cancel runs until period end). */
 export function creemStatusGrantsAccess(status: string): boolean {
