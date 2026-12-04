@@ -16,6 +16,7 @@ import { getClientIP } from "@/lib/api-security";
 import { assertConsent } from "@/lib/services/consent.service";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
 import { withSpan } from "@/lib/observability/tracing";
+import { logger } from "@/lib/logger";
 import { assertActiveEntitlement } from "@/lib/billing/entitlement";
 
 export type RouteAuth = "user" | "admin" | "none";
@@ -266,6 +267,12 @@ export function defineCronRoute<T>(
       route,
       async () => {
         if (!verifyCronSecret(request)) {
+          // K-059: a rotated or missing secret used to fail silently.
+          logger.warn("cron unauthorized", {
+            route,
+            hasAuthorization: request.headers.has("authorization"),
+            requestId: request.headers.get("x-request-id"),
+          });
           return new Response("Unauthorized", { status: 401 });
         }
         try {
@@ -289,6 +296,12 @@ export function defineCronRouteRaw(
       route,
       async () => {
         if (!verifyCronSecret(request)) {
+          // K-059: a rotated or missing secret used to fail silently.
+          logger.warn("cron unauthorized", {
+            route,
+            hasAuthorization: request.headers.has("authorization"),
+            requestId: request.headers.get("x-request-id"),
+          });
           return new Response("Unauthorized", { status: 401 });
         }
         try {

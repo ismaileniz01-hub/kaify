@@ -46,12 +46,12 @@ beforeEach(() => {
 describe("K-099: background writes survive a graceful shutdown", () => {
   it("the outbox insert is registered with after() and completes", async () => {
     emitDomainEvent({
-      type: "workout.completed",
+      type: "check_in.completed",
       aggregateId: "a-1",
       userId: "u-1",
       payload: {},
       occurredAt: new Date().toISOString(),
-    } as Parameters<typeof emitDomainEvent>[0]);
+    } as unknown as Parameters<typeof emitDomainEvent>[0]);
     expect(registered).toHaveLength(1);
     await Promise.all(registered);
     expect(inserts).toContain("domain_events");
@@ -74,11 +74,11 @@ describe("K-099: background writes survive a graceful shutdown", () => {
       upsert: async () => ({ error: { message: "db down" } }),
     }) as unknown as ReturnType<typeof original>;
     emitDomainEvent({
-      type: "workout.completed",
+      type: "check_in.completed",
       aggregateId: "a-2",
       payload: {},
       occurredAt: new Date().toISOString(),
-    } as Parameters<typeof emitDomainEvent>[0]);
+    } as unknown as Parameters<typeof emitDomainEvent>[0]);
     client.from = original;
     await expect(Promise.all(registered)).resolves.toBeDefined();
   });

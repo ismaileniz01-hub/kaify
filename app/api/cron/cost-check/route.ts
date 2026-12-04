@@ -90,8 +90,14 @@ export const GET = defineCronRoute("/api/cron/cost-check", async () => {
 
     const cronSnapshots = await getCronSnapshots();
     for (const job of cronSnapshots) {
-      if (job.stale) {
-        const msg = `Cron job stale: ${job.jobName} last ran ${job.staleHours}h ago (${job.lastStatus})`;
+      // K-059: a job that never ran, ran too long ago, or whose last run
+      // failed is reported.
+      if (job.stale || job.lastStatus === "error") {
+        const msg = job.neverRan
+          ? `Cron job never ran: ${job.jobName}`
+          : job.stale
+            ? `Cron job stale: ${job.jobName} last ran ${job.staleHours}h ago (${job.lastStatus})`
+            : `Cron job failing: ${job.jobName} last run failed`;
         await createCostAlert({
           alertType: "cron_stale",
           severity: "warn",

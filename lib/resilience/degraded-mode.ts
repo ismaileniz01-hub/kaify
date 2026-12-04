@@ -1,5 +1,6 @@
 import { cacheGet, cacheSet } from "@/lib/cache";
 import { logger } from "@/lib/logger";
+import { deliverAlert } from "@/lib/observability/alert-webhook";
 
 const DEGRADED_KEY = "sys:degraded";
 const DEGRADED_REASON_KEY = "sys:degraded:reason";
@@ -26,6 +27,7 @@ export async function enterDegradedMode(reason: string): Promise<void> {
   await cacheSet(DEGRADED_KEY, payload, DEFAULT_TTL_SEC);
   await cacheSet(DEGRADED_REASON_KEY, reason, DEFAULT_TTL_SEC);
   logger.warn("degraded-mode entered", { reason });
+  await deliverAlert({ alertType: "degraded_mode", severity: "critical", message: reason });
 }
 
 export async function exitDegradedMode(): Promise<void> {
