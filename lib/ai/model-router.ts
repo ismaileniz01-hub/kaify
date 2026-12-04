@@ -3,7 +3,11 @@ import {
   streamChatCompletion,
   type CompletionOptions,
 } from "@/lib/ai/deepseek.client";
-import { generateGeminiJson } from "@/lib/ai/gemini.client";
+import {
+  generateGeminiJson,
+  generateGeminiText,
+  isGeminiConfigured,
+} from "@/lib/ai/gemini.client";
 import { MIN_QUALITY_SCORE, formatLowQualityUserMessage } from "@/lib/ai/image-quality";
 import { computeScoreDrift, type ScoreDrift } from "@/lib/ai/consistency";
 import { AiError } from "@/lib/ai/errors";
@@ -71,19 +75,69 @@ function isVisionRetryable(error: unknown): error is AiError {
   );
 }
 
+/**
+ * K-030: DeepSeek was the only text provider, so an outage or a hung stream
+ * took every coach reply down with it. When DeepSeek fails before it produced
+ * any output (timeout, 5xx, open breaker) and the caller is still waiting, the
+ * same turn is answered by Gemini. Partial replies are never replayed.
+ */
+function shouldFallBack(error: unknown, signal?: AbortSignal): boolean {
+  if (signal?.aborted) return false;
+  if (!(error instanceof AiError)) return false;
+  if (error.code !== "AI_TIMEOUT" && error.code !== "AI_UPSTREAM") return false;
+  return isGeminiConfigured();
+}
+
+function geminiFallback(messages: ChatTurn[], options: CompletionOptions | undefined, error: AiError) {
+  aiLogger.warn("[model-router] DeepSeek failed; answering with Gemini", {
+    code: error.code,
+    operation: options?.usageContext?.operation ?? null,
+  });
+  return generateGeminiText({
+    messages,
+    maxTokens: options?.maxTokens,
+    temperature: options?.temperature,
+    signal: options?.signal,
+    usageContext: options?.usageContext,
+  });
+}
+
+async function* streamWithFallback(
+  messages: ChatTurn[],
+  options?: CompletionOptions,
+): AsyncGenerator<StreamEvent> {
+  let started = false;
+  try {
+    for await (const event of streamChatCompletion(messages, options)) {
+      if (event.type === "delta") started = true;
+      yield event;
+    }
+  } catch (error) {
+    if (started || !shouldFallBack(error, options?.signal)) throw error;
+    const reply = await geminiFallback(messages, options, error as AiError);
+    yield { type: "delta", content: reply.content };
+    yield { type: "done", usage: reply.usage, finishReason: "stop" };
+  }
+}
+
 export const ModelRouter = {
   streamText(
     messages: ChatTurn[],
     options?: CompletionOptions,
   ): AsyncGenerator<StreamEvent> {
-    return streamChatCompletion(messages, options);
+    return streamWithFallback(messages, options);
   },
 
-  completeText(
+  async completeText(
     messages: ChatTurn[],
     options?: CompletionOptions,
   ): Promise<{ content: string; usage: TokenUsage | null }> {
-    return createChatCompletion(messages, options);
+    try {
+      return await createChatCompletion(messages, options);
+    } catch (error) {
+      if (!shouldFallBack(error, options?.signal)) throw error;
+      return geminiFallback(messages, options, error as AiError);
+    }
   },
 
   /**

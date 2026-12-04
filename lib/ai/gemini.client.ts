@@ -10,7 +10,7 @@ import {
   type GeminiThinkingLevel,
 } from "@/lib/ai/models";
 import { resilient, classifyStatus, UpstreamHttpError } from "@/lib/resilience";
-import type { ImageInput } from "@/lib/ai/types";
+import type { ChatTurn, ImageInput } from "@/lib/ai/types";
 import type { TokenUsage } from "@/lib/ai/types";
 import type { UsageContext } from "@/lib/ai/usage-ledger";
 import { geminiEstimatedUsage, recordAiUsage } from "@/lib/ai/usage-ledger";
@@ -200,6 +200,109 @@ function withTimeout(
       if (external) external.removeEventListener("abort", onAbort);
     },
   };
+}
+
+/** True when a Gemini key and model are configured (fallback is possible). */
+export function isGeminiConfigured(): boolean {
+  try {
+    getGeminiConfig();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+const TEXT_ATTEMPT_TIMEOUT_MS = 30_000;
+
+/** Chat turns → Gemini contents: system turns become systemInstruction. */
+export function toGeminiContents(messages: ChatTurn[]): {
+  systemInstruction?: { parts: { text: string }[] };
+  contents: { role: "user" | "model"; parts: { text: string }[] }[];
+} {
+  const system = messages
+    .filter((m) => m.role === "system")
+    .map((m) => m.content)
+    .join("\n\n");
+  const contents: { role: "user" | "model"; parts: { text: string }[] }[] = [];
+  for (const m of messages) {
+    if (m.role === "system") continue;
+    const role = m.role === "assistant" ? "model" : "user";
+    const last = contents[contents.length - 1];
+    if (last && last.role === role) last.parts.push({ text: m.content });
+    else contents.push({ role, parts: [{ text: m.content }] });
+  }
+  if (contents.length === 0 || contents[0].role !== "user") {
+    contents.unshift({ role: "user", parts: [{ text: "." }] });
+  }
+  return {
+    ...(system ? { systemInstruction: { parts: [{ text: system }] } } : {}),
+    contents,
+  };
+}
+
+export type GenerateTextParams = {
+  messages: ChatTurn[];
+  maxTokens?: number;
+  temperature?: number;
+  signal?: AbortSignal;
+  usageContext?: UsageContext;
+};
+
+/**
+ * K-030: plain-text chat completion, used as the fallback when DeepSeek fails
+ * before it produced any output.
+ */
+export async function generateGeminiText(
+  params: GenerateTextParams,
+): Promise<{ content: string; usage: TokenUsage | null }> {
+  const config = getGeminiConfig();
+  const generationConfig = buildGeminiGenerationConfig(config.model, {
+    temperature: params.temperature ?? 0.7,
+    thinkingLevel: "LOW",
+    // Thinking tokens share this budget; leave headroom above the reply.
+    maxOutputTokens: (params.maxTokens ?? 1024) + 1024,
+  });
+  delete generationConfig.responseMimeType;
+  const url =
+    `${GEMINI_BASE_URL}/models/${encodeURIComponent(config.model)}:generateContent`;
+  const body = JSON.stringify({ ...toGeminiContents(params.messages), generationConfig });
+
+  let json: GeminiResponse;
+  try {
+    json = await resilient(
+      "gemini",
+      async () => {
+        const { signal, cancel } = withTimeout(params.signal, TEXT_ATTEMPT_TIMEOUT_MS);
+        try {
+          const res = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": config.apiKey },
+            body,
+            signal,
+          });
+          if (!res.ok) throw new UpstreamHttpError(res.status, undefined, "gemini");
+          return (await res.json()) as GeminiResponse;
+        } finally {
+          cancel();
+        }
+      },
+      { retries: 1, signal: params.signal },
+    );
+  } catch (error) {
+    throw error instanceof AiError
+      ? error
+      : error instanceof DOMException && error.name === "AbortError"
+        ? new AiError("AI_TIMEOUT", "Gemini request timed out")
+        : new AiError("AI_UPSTREAM", "Gemini request failed");
+  }
+
+  const text = extractGeminiAnswerText(json.candidates?.[0]?.content?.parts);
+  const usage = usageFromGemini(json.usageMetadata);
+  if (params.usageContext) {
+    recordAiUsage({ provider: "gemini", context: params.usageContext, usage });
+  }
+  if (!text) throw new AiError("AI_BAD_OUTPUT", "Gemini returned empty content");
+  return { content: text, usage };
 }
 
 /** Strips ```json fences the model may add despite JSON mime requests. */
