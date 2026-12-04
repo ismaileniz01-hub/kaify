@@ -1,6 +1,6 @@
 # Disaster Recovery & Backup — Kaify Ai
 
-Last updated: 2026-07-06 · Owner: Engineering / Ops
+Last updated: 2026-12-04 (Railway hosting, K-041) · Owner: Engineering / Ops
 
 ## Objectives
 
@@ -20,10 +20,10 @@ Last updated: 2026-07-06 · Owner: Engineering / Ops
 | **Postgres (Supabase)** | Supabase daily backups (Pro plan) + optional PITR | 7 days (daily); PITR per plan |
 | **Auth users** | Included in Postgres backup | Same |
 | **Storage (avatars)** | Included in Supabase project backup | Same |
-| **DR manifest** | Vercel cron `GET /api/cron/backup-verification` daily 01:00 UTC | Rows in `backup_verification_runs` |
-| **Application code** | Git `main` + Vercel deployment history | Indefinite (Git) |
+| **DR manifest** | pg_cron `kaify-backup-verification-daily` (01:00 UTC) and `kaify-cleanup-daily` (03:00 UTC), both scheduled by migrations | Rows in `backup_verification_runs` |
+| **Application code** | Git `main` + Railway deployment history (service `resilient-flow`, environment `production`) | Indefinite (Git) |
 | **Redis (Upstash)** | Cache only — **not source of truth** | Rebuild from DB on loss |
-| **Secrets** | Vercel env vars — export manually to password manager | Operator responsibility |
+| **Secrets** | Railway service variables + Supabase Vault (`kaify_cron_secret`) — export manually to a password manager | Operator responsibility |
 
 Enable **Point-in-Time Recovery (PITR)** in Supabase dashboard → Project Settings → Database → Backups for RPO &lt; 24 h.
 
@@ -31,13 +31,14 @@ Enable **Point-in-Time Recovery (PITR)** in Supabase dashboard → Project Setti
 
 ## Daily backup verification cron
 
-Schedule: **daily 03:00 UTC** via [`/api/cron/cleanup`](../app/api/cron/cleanup/route.ts) (bundled with idempotency maintenance).
+Schedule: **daily 01:00 UTC** via [`/api/cron/backup-verification`](../../app/api/cron/backup-verification/route.ts) and again at **03:00 UTC** inside [`/api/cron/cleanup`](../../app/api/cron/cleanup/route.ts).
 
 Each run records:
 - Row counts for 7 critical tables (`profiles`, `user_streaks`, `gem_ledger`, `chat_messages`, `analytics_daily`, `workout_plans`, `workout_sessions`)
 - Latest applied migration version
 - Avatar storage object sample count
-- Git commit SHA (`VERCEL_GIT_COMMIT_SHA`)
+- Git commit SHA (`RAILWAY_GIT_COMMIT_SHA`)
+- **Comparison with the previous run (K-041):** a table that loses more than 20% of its rows, or drops to zero, fails the run (`status = 'error'`, `detail` lists `row_drop:<table>:<before>-><after>`). The failed run shows up in the cost-check cron report and, when `ALERT_WEBHOOK_URL` is set, as a webhook alert.
 
 Query recent manifests:
 
@@ -48,7 +49,9 @@ order by ran_at desc
 limit 7;
 ```
 
-**Alert if:** `status = 'error'` or row counts drop &gt;20% vs prior day without planned migration.
+**Alert if:** `status = 'error'`. This is automatic now: the run fails itself on a >20% drop, and the cron dead-man (`cost-check`, every 6 h) reports a failing or missing `backup-verification` heartbeat.
+
+Note: this detects data loss; it does **not** prove a backup can be restored. Only the restore drill below does that.
 
 ---
 
@@ -56,8 +59,8 @@ limit 7;
 
 ### A — Bad deploy (code only, DB intact)
 
-1. Vercel dashboard → Deployments → last good → **Promote to Production**
-2. Verify: `curl https://kaifyai.org/api/health`
+1. Railway dashboard → project → service `resilient-flow` → **Deployments** → last good deployment → **⋮ → Redeploy** (or revert the commit on `main`; Railway deploys `main` after CI)
+2. Verify: `curl -A "Mozilla/5.0" https://kaifyai.org/api/health` returns `{"status":"ok"}` with HTTP 200 (503 means the database check failed)
 3. Record incident in [`docs/reliability/incident-response.md`](../reliability/incident-response.md)
 
 **RTO:** ~15 minutes
@@ -69,7 +72,7 @@ limit 7;
 3. Supabase dashboard → Database → Backups → **Restore** to timestamp before incident  
    OR contact Supabase support for PITR restore
 4. Re-apply any migrations that were valid after restore point (careful ordering)
-5. Redeploy known-good Vercel commit matching schema
+5. Redeploy the known-good Railway deployment whose code matches the restored schema
 6. Compare `backup_verification_runs` manifest before/after
 
 **RTO:** 1–4 hours depending on backup size
@@ -78,9 +81,9 @@ limit 7;
 
 1. Create new Supabase project in same region (eu-central-1)
 2. Restore from latest backup export or Supabase support recovery
-3. Update Vercel env: `NEXT_PUBLIC_SUPABASE_URL`, keys
+3. Update Railway service variables: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
 4. Redeploy application
-5. Reconfigure pg_cron notification job with new project URL + `CRON_SECRET`
+5. Seed the Vault secret `kaify_cron_secret` (same value as Railway `CRON_SECRET`), then apply the migration chain; the pg_cron migrations (20260804171000, 20261204190000) schedule all 8 jobs. Verify with `select jobname, schedule, active from cron.job order by jobname;` (expect 8 rows)
 6. Verify Upstash Redis (create new instance if needed; cache cold-start OK)
 
 **RTO:** 4–8 hours
@@ -117,7 +120,7 @@ Store encrypted `.sql` in secure object storage (not git).
 
 | Date | Operator | Scenario | RTO achieved | Notes |
 |------|----------|----------|--------------|-------|
-| _pending_ | | B — staging restore | | |
+| _pending — owner_ | | B — restore the latest backup into a Supabase branch or new project, run the checklist above | | First drill not yet run (needs a paid restore target) |
 
 ---
 
