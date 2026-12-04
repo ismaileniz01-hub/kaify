@@ -591,7 +591,7 @@ export async function* orchestrateCoachChat(
     (input.coachId === "maya" || input.coachId === "alex")
   ) {
     try {
-      const applied = await confirmLatestPendingAnalytics(input.userId);
+      const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
       if (applied) {
         appliedExistingConfirmation = true;
         actionTruth = [...actionTruth, ...truthsFromChatYes(applied)];
@@ -624,7 +624,7 @@ export async function* orchestrateCoachChat(
       previousOffersMealSave(previousAssistant)
     ) {
       try {
-        const applied = await confirmLatestPendingAnalytics(input.userId);
+        const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
         if (applied) {
           appliedExistingConfirmation = true;
           confirmation = undefined;
