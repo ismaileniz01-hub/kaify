@@ -11,6 +11,7 @@ import {
   formatTrustedProfileContext,
 } from "@/lib/ai/chat-context";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
+import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { prioritizeTeamFactLines } from "@/lib/kaios/context/physique-summary";
 import { peekQuota, refundQuota, settleQuota } from "@/lib/ai/quota-guard";
 import { AiError, toApiError } from "@/lib/ai/errors";
@@ -141,14 +142,16 @@ async function getProfileLocaleAndSafety(
   equipmentAccess: string | null;
   primaryGoal: string | null;
 }> {
-  const [{ data }, { data: settings }, { data: equipment }] = await Promise.all([
-    admin
-      .from("profiles")
-      .select(
-        "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
-      )
-      .eq("id", userId)
-      .maybeSingle(),
+  const [data, { data: settings }, { data: equipment }] = await Promise.all([
+    readSafetyProfile("chat.profile", () =>
+      admin
+        .from("profiles")
+        .select(
+          "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+        )
+        .eq("id", userId)
+        .maybeSingle(),
+    ),
     admin
       .from("user_settings")
       .select("primary_goal")

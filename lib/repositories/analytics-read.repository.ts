@@ -35,6 +35,24 @@ export type MealTotalsRow = {
   fat_g: number;
 };
 
+/**
+ * K-043: a failed read must not look like "no data". Callers used to get
+ * null / [] / "UTC" on a database error and built zeros or defaults from it
+ * (and could write them back). Reads now throw; the request fails instead.
+ */
+export class AnalyticsReadError extends Error {
+  readonly code?: string;
+  constructor(fn: string, error: { message: string; code?: string }) {
+    super(`[analytics-read] ${fn}: ${error.message}`);
+    this.name = "AnalyticsReadError";
+    this.code = error.code;
+  }
+}
+
+function readError(fn: string, error: { message: string; code?: string }): AnalyticsReadError {
+  return new AnalyticsReadError(fn, error);
+}
+
 /** User-scoped reads (RLS). */
 export async function createAnalyticsReadClient(): Promise<SupabaseClient> {
   return createServerSupabaseClient() as unknown as SupabaseClient;
@@ -50,12 +68,13 @@ export async function readAnalyticsDailyRow(
   userId: string,
   entryDate: string,
 ): Promise<AnalyticsDailyRow | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select("*")
     .eq("user_id", userId)
     .eq("entry_date", entryDate)
     .maybeSingle();
+  if (error) throw readError("readAnalyticsDailyRow", error);
   return (data as AnalyticsDailyRow | null) ?? null;
 }
 
@@ -65,13 +84,14 @@ export async function readHealthStepsRange(
   weekStart: string,
   today: string,
 ): Promise<HealthStepRow[]> {
-  const { data } = await client
+  const { data, error } = await client
     .from("health_steps")
     .select("entry_date, steps")
     .eq("user_id", userId)
     .gte("entry_date", weekStart)
     .lte("entry_date", today)
     .order("entry_date", { ascending: true });
+  if (error) throw readError("readHealthStepsRange", error);
   return (data as HealthStepRow[]) ?? [];
 }
 
@@ -80,7 +100,7 @@ export async function readPreviousWeightKg(
   userId: string,
   beforeDate: string,
 ): Promise<number | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select("weight_kg")
     .eq("user_id", userId)
@@ -89,6 +109,7 @@ export async function readPreviousWeightKg(
     .order("entry_date", { ascending: false })
     .limit(1)
     .maybeSingle();
+  if (error) throw readError("readPreviousWeightKg", error);
   return data?.weight_kg != null ? Number(data.weight_kg) : null;
 }
 
@@ -98,7 +119,7 @@ export async function readLatestWeightKg(
   userId: string,
   onOrBeforeDate: string,
 ): Promise<number | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select("weight_kg")
     .eq("user_id", userId)
@@ -107,6 +128,7 @@ export async function readLatestWeightKg(
     .order("entry_date", { ascending: false })
     .limit(1)
     .maybeSingle();
+  if (error) throw readError("readLatestWeightKg", error);
   return data?.weight_kg != null ? Number(data.weight_kg) : null;
 }
 
@@ -137,7 +159,7 @@ export async function readLatestGoalRow(
 
   // Preserve goal lookup while PostgREST still exposes the pre-migration
   // analytics_daily shape during a rolling deploy.
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select(
       "calorie_goal, workouts_target, water_goal_liters, protein_goal_g, carbs_goal_g, fat_goal_g",
@@ -147,6 +169,7 @@ export async function readLatestGoalRow(
     .order("entry_date", { ascending: false })
     .limit(1)
     .maybeSingle();
+  if (error) throw readError("readLatestGoalRow", error);
   return data;
 }
 
@@ -154,11 +177,12 @@ export async function readProfileWeightKg(
   client: SupabaseClient,
   userId: string,
 ): Promise<number | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from("profiles")
     .select("weight_kg")
     .eq("id", userId)
     .maybeSingle();
+  if (error) throw readError("readProfileWeightKg", error);
   const n = Number(data?.weight_kg);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
@@ -179,7 +203,7 @@ export async function readWeeklyAnalyticsSummary(
     .lte("entry_date", today);
   if (!withMaintenance.error) return withMaintenance.data ?? [];
 
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select(
       "entry_date, calories_consumed, calories_burned, calorie_goal, protein_g, carbs_g, fat_g, protein_goal_g, workouts_completed",
@@ -187,6 +211,7 @@ export async function readWeeklyAnalyticsSummary(
     .eq("user_id", userId)
     .gte("entry_date", weekStart)
     .lte("entry_date", today);
+  if (error) throw readError("readWeeklyAnalyticsSummary", error);
   return data ?? [];
 }
 
@@ -216,6 +241,8 @@ export async function readNutritionRecommendationProfile(
       .eq("user_id", userId)
       .maybeSingle(),
   ]);
+  if (profile.error) throw readError("readNutritionRecommendationProfile", profile.error);
+  if (settings.error) throw readError("readNutritionRecommendationProfile", settings.error);
   if (!profile.data) return null;
   return {
     gender: profile.data.gender,
@@ -234,7 +261,7 @@ export async function readMayaAnalysisMessages(
   startIso: string,
   endIso: string,
 ) {
-  const { data } = await client
+  const { data, error } = await client
     .from("chat_messages")
     .select("payload, created_at")
     .eq("user_id", userId)
@@ -243,6 +270,7 @@ export async function readMayaAnalysisMessages(
     .eq("message_type", "analysis")
     .gte("created_at", startIso)
     .lt("created_at", endIso);
+  if (error) throw readError("readMayaAnalysisMessages", error);
   return data ?? [];
 }
 
@@ -252,7 +280,7 @@ export async function readLeoAnalysisMessages(
   weekStart: string,
   today: string,
 ) {
-  const { data } = await client
+  const { data, error } = await client
     .from("chat_messages")
     .select("payload")
     .eq("user_id", userId)
@@ -260,6 +288,7 @@ export async function readLeoAnalysisMessages(
     .eq("message_type", "analysis")
     .gte("created_at", `${weekStart}T00:00:00.000Z`)
     .lt("created_at", `${today}T23:59:59.999Z`);
+  if (error) throw readError("readLeoAnalysisMessages", error);
   return data ?? [];
 }
 
@@ -268,12 +297,13 @@ export async function readMealTotalsRow(
   userId: string,
   entryDate: string,
 ): Promise<MealTotalsRow | null> {
-  const { data } = await client
+  const { data, error } = await client
     .from("analytics_daily")
     .select("calories_consumed, protein_g, carbs_g, fat_g")
     .eq("user_id", userId)
     .eq("entry_date", entryDate)
     .maybeSingle();
+  if (error) throw readError("readMealTotalsRow", error);
   return (data as MealTotalsRow | null) ?? null;
 }
 
@@ -281,11 +311,12 @@ export async function readUserTimezone(
   client: SupabaseClient,
   userId: string,
 ): Promise<string> {
-  const { data } = await client
+  const { data, error } = await client
     .from("profiles")
     .select("timezone")
     .eq("id", userId)
     .maybeSingle();
+  if (error) throw readError("readUserTimezone", error);
   return data?.timezone ?? "UTC";
 }
 

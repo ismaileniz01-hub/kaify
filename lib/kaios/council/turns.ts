@@ -31,6 +31,7 @@ import { getAnalyticsBundle } from "@/lib/services/analytics.service";
 import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
+import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
@@ -307,7 +308,7 @@ async function runCouncilTurnClaimed(params: {
   const [
     analytics,
     streak,
-    { data: profile },
+    profile,
     { data: settings },
     { data: equipment },
     teammate,
@@ -315,13 +316,15 @@ async function runCouncilTurnClaimed(params: {
     await Promise.all([
       getAnalyticsBundle(params.userId),
       getStreakStatus(params.userId),
-      admin
-        .from("profiles")
-        .select(
-          "display_name, locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
-        )
-        .eq("id", params.userId)
-        .single(),
+      readSafetyProfile("council.profile", () =>
+        admin
+          .from("profiles")
+          .select(
+            "display_name, locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
+          )
+          .eq("id", params.userId)
+          .maybeSingle(),
+      ),
       admin
         .from("user_settings")
         .select("primary_goal")

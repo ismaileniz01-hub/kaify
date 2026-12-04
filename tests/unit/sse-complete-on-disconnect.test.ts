@@ -56,7 +56,7 @@ describe("SSE completeOnDisconnect (K-026)", () => {
 
 describe("chat route and retry line (K-026)", () => {
   const route = readFileSync(join(process.cwd(), "app/api/chat/[coachId]/route.ts"), "utf8");
-  const service = readFileSync(join(process.cwd(), "lib/services/chat.service.ts"), "utf8");
+  const service = readFileSync(join(process.cwd(), "lib/services/chat.service.ts"), "utf8").replace(/\r\n/g, "\n");
 
   it("the chat stream completes on the server instead of aborting the provider", () => {
     expect(route).toContain("completeOnDisconnect: true");
