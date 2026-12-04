@@ -2,7 +2,11 @@ import { ApiError } from "@/lib/api/errors";
 import { getPaddleServerClient, isPaddleServerConfigured } from "@/lib/billing/paddle-server";
 import { logger } from "@/lib/logger";
 import { isCreemServerConfigured } from "@/lib/billing/creem-config";
-import { cancelCreemSubscription, createCreemPortalLink } from "@/lib/billing/creem-server";
+import {
+  cancelCreemSubscription,
+  createCreemPortalLink,
+  getCreemSubscription,
+} from "@/lib/billing/creem-server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
@@ -19,11 +23,25 @@ export async function createCustomerPortalUrl(userId: string): Promise<string> {
     .eq("user_id", userId)
     .maybeSingle();
   if (creemError) throw creemError;
-  if (creemCustomer?.customer_id) {
+  // K-039: a subscription can belong to this user while its Creem customer
+  // stays linked to another account (customers are never moved).
+  let creemCustomerId = creemCustomer?.customer_id ?? null;
+  if (!creemCustomerId) {
+    const { data: creemSub, error: creemSubError } = await creemAdmin
+      .from("creem_subscriptions")
+      .select("customer_id")
+      .eq("user_id", userId)
+      .order("updated_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (creemSubError) throw creemSubError;
+    creemCustomerId = creemSub?.customer_id ?? null;
+  }
+  if (creemCustomerId) {
     if (!isCreemServerConfigured()) {
       throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is not configured yet.");
     }
-    return createCreemPortalLink(creemCustomer.customer_id);
+    return createCreemPortalLink(creemCustomerId);
   }
 
   if (!isPaddleServerConfigured()) {
@@ -96,16 +114,26 @@ function isAlreadyCanceledStatus(status: string | null | undefined): boolean {
   return normalized === "canceled" || normalized === "cancelled";
 }
 
-function isBenignCancelError(error: unknown): boolean {
-  const message = error instanceof Error ? error.message : String(error);
-  const lower = message.toLowerCase();
-  return (
-    lower.includes("canceled") ||
-    lower.includes("cancelled") ||
-    lower.includes("not found") ||
-    lower.includes("404")
-  );
+/**
+ * K-044: a failed cancel counts as done only when the provider itself now
+ * reports the subscription as ended. Matching words like "not found" or "404"
+ * in the error message treated a wrong endpoint, an outage, or an unrelated
+ * error as success, and the account was deleted while billing continued.
+ */
+async function providerConfirmsEnded(
+  read: () => Promise<string | null | undefined>,
+  ended: ReadonlySet<string>,
+): Promise<boolean> {
+  try {
+    const status = (await read())?.trim().toLowerCase() ?? "";
+    return ended.has(status);
+  } catch {
+    return false;
+  }
 }
+
+const PADDLE_ENDED = new Set(["canceled", "cancelled"]);
+const CREEM_ENDED = new Set(["canceled", "cancelled", "expired"]);
 
 /**
  * Stop live Paddle billing before the auth user is erased.
@@ -150,7 +178,11 @@ export async function cancelUserSubscriptionsImmediately(
         effectiveFrom: "immediately",
       });
     } catch (error) {
-      if (isBenignCancelError(error)) continue;
+      const ended = await providerConfirmsEnded(
+        async () => (await paddle.subscriptions.get(subscriptionId)).status,
+        PADDLE_ENDED,
+      );
+      if (ended) continue;
       logger.error("[billing] cancel on delete failed", {
         userId,
         subscriptionId,
@@ -195,7 +227,14 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
     try {
       await cancelCreemSubscription(subscriptionId, "immediate");
     } catch (error) {
-      if (isBenignCancelError(error)) continue;
+      const ended = await providerConfirmsEnded(
+        async () => {
+          const sub = await getCreemSubscription(subscriptionId);
+          return typeof sub.status === "string" ? sub.status : null;
+        },
+        CREEM_ENDED,
+      );
+      if (ended) continue;
       logger.error("[billing] creem cancel on delete failed", {
         userId,
         subscriptionId,

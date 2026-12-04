@@ -4,6 +4,8 @@ import { ApiError } from "@/lib/api/errors";
 const maybeSingle = vi.fn();
 const order = vi.fn();
 const createPortal = vi.fn();
+const createCreemPortal = vi.fn();
+let creemSubscription: () => { customer_id: string } | null = () => null;
 
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminSupabaseClient: () => ({
@@ -14,6 +16,15 @@ vi.mock("@/lib/supabase/admin", () => ({
             eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
           }),
         };
+      }
+      if (table === "creem_subscriptions") {
+        const chain = {
+          eq: () => chain,
+          order: () => chain,
+          limit: () => chain,
+          maybeSingle: async () => ({ data: creemSubscription(), error: null }),
+        };
+        return { select: () => chain };
       }
       if (table === "paddle_customers") {
         return {
@@ -45,12 +56,20 @@ vi.mock("@/lib/billing/paddle-server", () => ({
   }),
 }));
 
+vi.mock("@/lib/billing/creem-server", () => ({
+  cancelCreemSubscription: vi.fn(),
+  getCreemSubscription: vi.fn(),
+  createCreemPortalLink: (...args: unknown[]) => createCreemPortal(...args),
+}));
+
 import { createCustomerPortalUrl } from "@/lib/services/billing-portal.service";
 
 beforeEach(() => {
   maybeSingle.mockReset();
   order.mockReset();
   createPortal.mockReset();
+  createCreemPortal.mockReset();
+  creemSubscription = () => null;
 });
 
 afterEach(() => {
@@ -115,5 +134,15 @@ describe("createCustomerPortalUrl", () => {
     await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({
       code: "SERVICE_UNAVAILABLE",
     });
+  });
+});
+
+describe("createCustomerPortalUrl (Creem, K-039)", () => {
+  it("finds the Creem customer through the user's subscription when the customer row is another account's", async () => {
+    vi.stubEnv("CREEM_API_KEY", "creem_test_key");
+    creemSubscription = () => ({ customer_id: "cust_shared" });
+    createCreemPortal.mockResolvedValue("https://creem.example/portal");
+    await expect(createCustomerPortalUrl("user-2")).resolves.toBe("https://creem.example/portal");
+    expect(createCreemPortal).toHaveBeenCalledWith("cust_shared");
   });
 });
