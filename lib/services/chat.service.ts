@@ -398,6 +398,26 @@ export type StreamReplyParams = {
   signal?: AbortSignal;
 };
 
+/** K-027: the coach reply linked to one user message (exported for tests). */
+export async function findCoachReplyTo(
+  admin: ReturnType<typeof createAdminSupabaseClient>,
+  params: { userId: string; coachId: string },
+  userMessageId: string | null,
+): Promise<{ id: string; content: string | null; message_type: string; payload: unknown } | null> {
+  if (!userMessageId) return null;
+  const { data } = await admin
+    .from("chat_messages")
+    .select("id, content, message_type, payload")
+    .eq("user_id", params.userId)
+    .eq("coach_id", params.coachId)
+    .eq("sender", "coach")
+    .eq("reply_to_message_id", userMessageId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return data ?? null;
+}
+
 async function lookupExistingUserMessageId(
   admin: ReturnType<typeof createAdminSupabaseClient>,
   params: {
@@ -718,15 +738,11 @@ async function* streamKaiosCoachReply(
     if (userInsertError) {
       if (userInsertError.code === "23505" && params.clientIdempotencyKey) {
         const existingUserId = await lookupExistingUserMessageId(admin, params);
-        const { data: existingCoach } = await admin
-          .from("chat_messages")
-          .select("id, content, message_type, payload")
-          .eq("user_id", params.userId)
-          .eq("coach_id", params.coachId)
-          .eq("sender", "coach")
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+        // K-027: replay only the reply to THIS message, never the newest
+        // coach message (which may answer something else).
+        const existingCoach = await findCoachReplyTo(admin, params, existingUserId);
+        // No reply yet: answer now and link it to the stored message.
+        if (existingUserId) insertedUser = { id: existingUserId };
         if (existingCoach?.content) {
           const replay = coachVisibleMessage(
             stripSpotlightScaffolding(existingCoach.content, true),
@@ -1258,15 +1274,11 @@ export async function* streamCoachReply(
     if (userInsertError) {
       if (userInsertError.code === "23505" && params.clientIdempotencyKey) {
         const existingUserId = await lookupExistingUserMessageId(admin, params);
-        const { data: existingCoach } = await admin
-          .from("chat_messages")
-          .select("id, content, message_type, payload")
-          .eq("user_id", params.userId)
-          .eq("coach_id", params.coachId)
-          .eq("sender", "coach")
-          .order("created_at", { ascending: false })
-          .limit(1)
-          .maybeSingle();
+        // K-027: replay only the reply to THIS message, never the newest
+        // coach message (which may answer something else).
+        const existingCoach = await findCoachReplyTo(admin, params, existingUserId);
+        // No reply yet: answer now and link it to the stored message.
+        if (existingUserId) insertedUser = { id: existingUserId };
         if (existingCoach?.content) {
           const replay = coachVisibleMessage(
             stripSpotlightScaffolding(existingCoach.content, true),
