@@ -6,6 +6,7 @@
  * Gem ledger → kai_state sync trigger adds trg_sync_kai_gems_from_ledger (42).
  * Library workout increment adds increment_analytics_workouts (43).
  * Admin support inbox RPC adds admin_list_support_inbox (44).
+ * K-006 adds analytics_daily_ensure_row and K-009 adds account_delete_preflight (46).
  * The 4 removed names are NOT prosecdef on live schema:
  *   build_usage_node, is_valid_timezone, set_updated_at, protect_profile_columns.
  */
@@ -22,7 +23,7 @@ export type RpcRegistryEntry = {
 };
 
 /** Live clean-schema SECURITY DEFINER count (pg_proc.prosecdef). */
-export const AUDIT_SECURITY_DEFINER_COUNT = 44;
+export const AUDIT_SECURITY_DEFINER_COUNT = 46;
 
 export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   // ---- client_callable (EXECUTE granted to authenticated and/or anon) ----
@@ -77,6 +78,8 @@ export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   { name: "set_active_aura", mode: "service_only" },
   { name: "spend_gems", mode: "service_only" },
   { name: "upsert_analytics_daily", mode: "service_only" },
+  { name: "analytics_daily_ensure_row", mode: "service_only" },
+  { name: "account_delete_preflight", mode: "service_only" },
   { name: "increment_condense_counter", mode: "service_only" },
   { name: "reconcile_ai_daily_usage", mode: "service_only" },
 
