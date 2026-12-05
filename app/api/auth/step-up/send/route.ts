@@ -20,7 +20,7 @@ export const POST = defineRoute(
   async ({ user }) => {
     const email = user.email?.trim().toLowerCase();
     if (!email) {
-      throw new ApiError("VALIDATION_ERROR", "Hesap e-postası bulunamadı.");
+      throw new ApiError("VALIDATION_ERROR", "No account email was found.");
     }
 
     try {

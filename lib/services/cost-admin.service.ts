@@ -77,7 +77,7 @@ export async function getCostSummary(days = 7): Promise<CostSummaryDTO> {
   });
   if (error) {
     logger.error("[cost-admin] summary rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Maliyet özeti alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the cost summary.");
   }
   return data as unknown as CostSummaryDTO;
 }
@@ -93,7 +93,7 @@ export async function getCostByUser(
   });
   if (error) {
     logger.error("[cost-admin] by-user rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Kullanıcı maliyetleri alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load user costs.");
   }
   return (data ?? []) as unknown as CostByUserRow[];
 }
@@ -109,7 +109,7 @@ export async function getQuotaEvents(
   });
   if (error) {
     logger.error("[cost-admin] quota events rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Kota olayları alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load quota events.");
   }
   return (data ?? []) as unknown as QuotaEventRow[];
 }
@@ -119,7 +119,7 @@ export async function getAdminOverview(): Promise<AdminOverviewDTO> {
   const { data, error } = await supabase.rpc("admin_get_overview_stats");
   if (error) {
     logger.error("[cost-admin] overview rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Operatör özeti alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the operator summary.");
   }
 
   const stats = data as Record<string, number>;
@@ -158,7 +158,7 @@ export async function listCostAlerts(limit = 20): Promise<CostAlertRow[]> {
 
   if (error) {
     logger.error("[cost-admin] alerts error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Maliyet alarmları alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load cost alerts.");
   }
 
   return (data ?? []) as CostAlertRow[];
@@ -171,7 +171,7 @@ export async function acknowledgeCostAlert(alertId: string): Promise<void> {
     .update({ acknowledged: true })
     .eq("id", alertId);
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Alarm kapatılamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not close the alert.");
   }
 }
 

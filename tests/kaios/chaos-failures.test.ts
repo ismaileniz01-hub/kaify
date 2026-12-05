@@ -115,7 +115,7 @@ vi.mock("@/lib/repositories/analytics-write.repository", () => ({
   writeConfirmAnalyticsPending: async (userId: string, pendingId: string) => {
     const row = pendingStore.get(pendingId);
     if (!row || row.user_id !== userId) {
-      throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+      throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
     }
     if (row.status !== "pending") {
       throw new ApiError("CONFLICT", "Already resolved");
@@ -188,7 +188,7 @@ describe("tool hydration write failure", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.code).toBe("TOOL_EXECUTION_FAILED");
-      expect(result.message).toMatch(/onay kaydı|db write failed/i);
+      expect(result.message).toMatch(/consent record|db write failed/i);
     }
   });
 });

@@ -1,4 +1,5 @@
 import { NATIVE_CLIENT_VERSION } from "./client-version";
+import { deviceLoginCopy } from "./login/native-login-copy";
 
 export const NATIVE_CONSUME_PATH = "/api/auth/session/native-consume";
 export const NATIVE_TICKET_PATH = "/api/auth/session/native-ticket";
@@ -54,8 +55,7 @@ export async function enterRealKaify(
   if (!ticket) {
     return {
       ok: false,
-      message:
-        "Giriş tamamlandı ama oturum aktarılamadı. İnternetini kontrol edip tekrar dene.",
+      message: deviceLoginCopy().handoffFailed,
     };
   }
   globalThis.location.assign(nativeConsumeUrl(ticket));

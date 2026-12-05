@@ -37,7 +37,7 @@ export function remainingResendSeconds(
   return Math.max(0, Math.ceil((resendAvailableAt - now) / 1000));
 }
 
-/** Format as MM:SS for `Kodu tekrar gönder (00:59)`. */
+/** Format as MM:SS for `Resend code (00:59)`. */
 export function formatResendCountdown(totalSeconds: number): string {
   const s = Math.max(0, Math.floor(totalSeconds));
   const mm = String(Math.floor(s / 60)).padStart(2, "0");
@@ -45,11 +45,12 @@ export function formatResendCountdown(totalSeconds: number): string {
   return `${mm}:${ss}`;
 }
 
-export function resendButtonLabel(remainingSeconds: number): string {
+/** `label` is the device-language "Resend code" copy (K-113). */
+export function resendButtonLabel(remainingSeconds: number, label: string): string {
   if (remainingSeconds > 0) {
-    return `Kodu tekrar gönder (${formatResendCountdown(remainingSeconds)})`;
+    return `${label} (${formatResendCountdown(remainingSeconds)})`;
   }
-  return "Kodu tekrar gönder";
+  return label;
 }
 
 function storageKey(emailHash: string): string {

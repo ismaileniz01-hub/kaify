@@ -26,7 +26,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = bodySchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz adım verisi.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid step data.", parsed.error.issues);
     }
     await syncHealthSteps(user.id, parsed.data.entries);
     return { synced: parsed.data.entries.length };

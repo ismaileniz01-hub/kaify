@@ -66,7 +66,7 @@ export async function claimIdempotency<T>(params: {
       endpoint: params.endpoint,
       error: insertError.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "İşlem kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the operation.");
   }
 
   const { data: existing } = await admin
@@ -78,16 +78,16 @@ export async function claimIdempotency<T>(params: {
     .maybeSingle();
 
   if (!existing) {
-    throw new ApiError("CONFLICT", "İşlem durumu belirlenemedi. Tekrar deneyin.");
+    throw new ApiError("CONFLICT", "Could not determine the operation status. Please try again.");
   }
   if (existing.request_hash !== requestHash) {
     throw new ApiError(
       "CONFLICT",
-      "Bu Idempotency-Key farklı bir istekle kullanılmış.",
+      "This Idempotency-Key was used with a different request.",
     );
   }
   if (existing.status === "in_progress") {
-    throw new ApiError("CONFLICT", "Aynı istek hâlâ işleniyor.");
+    throw new ApiError("CONFLICT", "The same request is still being processed.");
   }
   logger.info("idempotency.replay", { endpoint: params.endpoint });
   return { kind: "replay", body: existing.response_body as T };

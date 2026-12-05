@@ -26,7 +26,7 @@ export async function requireUser(
   const auth = await resolveServerAuth(options?.request);
 
   if (!auth) {
-    throw new ApiError("UNAUTHORIZED", "Bu işlem için giriş yapmalısınız.");
+    throw new ApiError("UNAUTHORIZED", "You must sign in for this action.");
   }
 
   if (!options?.skipMfa) {

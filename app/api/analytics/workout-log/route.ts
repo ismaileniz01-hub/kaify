@@ -32,7 +32,7 @@ export const POST = defineRoute(
     );
     const parsed = bodySchema.safeParse(raw ?? {});
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz antrenman kaydı.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid workout log.", parsed.error.issues);
     }
 
     const key = getOptionalIdempotencyKey(request);

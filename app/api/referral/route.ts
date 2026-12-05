@@ -24,7 +24,7 @@ export const POST = defineRoute(
     const body = await request.json().catch(() => null);
     const parsed = trackReferralSchema.safeParse(body);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz referans kodu.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid referral code.", parsed.error.issues);
     }
 
     const clientKey = getOptionalIdempotencyKey(request as NextRequest);

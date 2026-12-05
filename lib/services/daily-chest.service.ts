@@ -181,7 +181,7 @@ export async function claimDailyChest(userId: string): Promise<DailyChestClaimDT
   ) {
     throw new ApiError(
       "SERVICE_UNAVAILABLE",
-      "Günlük sandık limiti yapılandırması geçersiz.",
+      "The daily chest limit configuration is invalid.",
     );
   }
 
@@ -239,7 +239,7 @@ export async function claimDailyChest(userId: string): Promise<DailyChestClaimDT
   } | null;
 
   if (!payload) {
-    throw new ApiError("INTERNAL_ERROR", "Sandık ödülü uygulanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not apply the chest reward.");
   }
 
   if (payload.duplicate) {

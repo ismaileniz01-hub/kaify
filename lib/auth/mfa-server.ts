@@ -18,7 +18,7 @@ export function assertAal2IfEnrolled(auth: Pick<ServerAuth, "accessToken" | "ver
   if (decodeJwtPayload(auth.accessToken)?.aal !== "aal2") {
     throw new ApiError(
       "FORBIDDEN",
-      "Bu işlem için MFA doğrulaması gerekir.",
+      "This action requires MFA verification.",
     );
   }
 }
@@ -30,7 +30,7 @@ export function assertAal2IfEnrolled(auth: Pick<ServerAuth, "accessToken" | "ver
 export async function requireMfaIfEnrolled(): Promise<void> {
   const auth = await resolveServerAuth();
   if (!auth) {
-    throw new ApiError("FORBIDDEN", "MFA durumu doğrulanamadı.");
+    throw new ApiError("FORBIDDEN", "Could not verify the MFA status.");
   }
   assertAal2IfEnrolled(auth);
 }

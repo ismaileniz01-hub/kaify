@@ -139,6 +139,6 @@ export function handleApiError(
   monitorServerFault(context?.route, 500, "INTERNAL_ERROR");
 
   return fail(
-    new ApiError("INTERNAL_ERROR", "Beklenmeyen bir sunucu hatası oluştu."),
+    new ApiError("INTERNAL_ERROR", "An unexpected server error occurred."),
   );
 }

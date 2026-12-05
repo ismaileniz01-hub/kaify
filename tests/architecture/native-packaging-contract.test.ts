@@ -28,10 +28,14 @@ describe("native local packaging contract", () => {
     expect(capacitor).not.toContain("https://kaifyai.org/login");
   });
 
-  it("keeps member sign-in and coaching examples in the local UI", () => {
-    for (const screen of ["login", "welcome", "chat"]) {
-      expect(nativeApp).toContain(`"${screen}"`);
-    }
+  // K-104: the shell is sign-in only; member pages are kaifyai.org after the
+  // handoff. The old local welcome/chat demo screens are gone.
+  it("keeps the local UI to sign-in and hands members to kaifyai.org", () => {
+    expect(nativeApp).toContain('type Screen = "login" | "verify";');
+    expect(nativeApp).not.toContain("LOCAL APP READY");
+    expect(nativeApi).not.toContain("sendKaiMessage");
+    expect(nativeApp).toContain("enterRealKaify(");
+    expect(nativeApp).toContain("resumeRealKaify()");
     expect(nativeApp).not.toContain('"plan"');
     expect(nativeApp).not.toContain("PRICING_PLANS");
     expect(nativeApp).not.toContain("Continue to Paddle");
@@ -94,8 +98,8 @@ describe("native local packaging contract", () => {
   it("requires a paid membership before opening the real app", () => {
     expect(nativeApp).toContain("profileHasPaidAccess");
     expect(nativeApp).toContain("enterAsMember");
-    expect(nativeApp).toContain("This app is for members");
-    expect(nativeApi).toContain("active subscription is required");
+    expect(nativeApp).toContain("membershipRequired");
+    expect(source("native-app/src/login/native-login-copy.ts")).toContain("This app is for members");
   });
 
   it("keeps shell tokens in memory only and uses bearer API authentication", () => {
@@ -119,9 +123,9 @@ describe("native local packaging contract", () => {
     expect(middleware).toContain("isNativeShellOrigin");
   });
 
-  it("handles App/Universal Links and offline retry in the local client", () => {
+  it("handles App/Universal Links and offline state in the local client", () => {
     expect(nativeApp).toContain("appUrlOpen");
     expect(nativeApp).toContain("nativeScreenFromUrl");
-    expect(nativeApp).toContain("Try again");
+    expect(nativeApp).toContain("online={online}");
   });
 });

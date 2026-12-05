@@ -1151,7 +1151,7 @@ export async function* streamCoachReply(
       if (signal.score >= INJECTION_SOFT_BLOCK_SCORE) {
         throw new ApiError(
           "FORBIDDEN",
-          "Mesaj güvenlik kontrolünden geçemedi. Lütfen fitness ve sağlık konularında sor.",
+          "The message did not pass the safety check. Please ask about fitness and health.",
         );
       }
     }
@@ -1312,7 +1312,7 @@ export async function* streamCoachReply(
         logger.error("[chat.service] persist user message error", {
           error: userInsertError.message,
         });
-        throw new ApiError("INTERNAL_ERROR", "Mesaj kaydedilemedi.");
+        throw new ApiError("INTERNAL_ERROR", "Could not save the message.");
       }
     }
 
@@ -1340,7 +1340,7 @@ export async function* streamCoachReply(
           });
           throw new ApiError(
             "FORBIDDEN",
-            "Güvenlik nedeniyle bu yanıt durduruldu. Lütfen sorunu farklı bir şekilde sor.",
+            "This reply was stopped for safety reasons. Please ask in a different way.",
           );
         }
         assistantText = next;
@@ -1429,7 +1429,7 @@ export async function* streamCoachReply(
 
     if (insertError) {
       logger.error("[chat.service] persist reply error", { error: insertError.message });
-      throw new ApiError("INTERNAL_ERROR", "Yanıt kaydedilemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not save the reply.");
     }
 
     const reserved = params.tokensReserved ?? 0;

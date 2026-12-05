@@ -42,7 +42,7 @@ async function claimTeamMeetingWeek(userId: string, weekStart: string): Promise<
 
   if (!error) return true;
   if (error.code === "23505") return false;
-  throw new ApiError("INTERNAL_ERROR", "Takım toplantısı doğrulanamadı.");
+  throw new ApiError("INTERNAL_ERROR", "Could not verify the team meeting.");
 }
 
 async function releaseTeamMeetingWeek(userId: string, weekStart: string): Promise<void> {
@@ -66,7 +66,7 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
     .limit(50);
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Takım sohbeti yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the team chat.");
   }
 
   return (data ?? []).map(mapChatMessageRow);
@@ -220,7 +220,7 @@ export async function generateWeeklyTeamMeeting(
       amount: tokenReserve,
     });
     await releaseTeamMeetingWeek(userId, weekStart);
-    throw new ApiError("INTERNAL_ERROR", "Takım toplantısı kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the team meeting.");
   }
 
   const inserted: ChatMessageDTO[] = (rows ?? []).map(mapChatMessageRow);

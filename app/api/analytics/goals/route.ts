@@ -22,7 +22,7 @@ export const PATCH = defineRoute(
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz hedef.",
+        "Invalid goal.",
         parsed.error.issues,
       );
     }

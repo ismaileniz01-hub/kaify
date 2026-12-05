@@ -12,6 +12,6 @@ export async function assertAiAvailable(): Promise<void> {
   // K-118: the reason can carry spend figures; it stays in the server logs.
   throw new ApiError(
     "SERVICE_UNAVAILABLE",
-    "AI hizmeti geçici olarak kullanılamıyor. Lütfen birkaç dakika sonra tekrar deneyin.",
+    "The AI service is temporarily unavailable. Please try again in a few minutes.",
   );
 }

@@ -42,7 +42,7 @@ export async function listUsers(params: {
 
   if (error) {
     logger.error("[admin.service] listUsers error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Kullanıcılar alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load users.");
   }
 
   const items: AdminUserRow[] = (data ?? []).map((row) => ({
@@ -82,7 +82,7 @@ export async function listReferrals(params: {
 
   if (error) {
     logger.error("[admin.service] listReferrals error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Referanslar alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load referrals.");
   }
 
   const items: AdminReferralRow[] = (data ?? []).map((row) => ({

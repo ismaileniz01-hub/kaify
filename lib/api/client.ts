@@ -199,7 +199,7 @@ export async function apiFetch<T>(
     if (!retryToken) {
       const refreshed = await refreshNativeEntryTokens();
       if (refreshed.status === "unavailable") {
-        throw new ApiClientError("NETWORK", "Bağlantı kurulamadı.");
+        throw new ApiClientError("NETWORK", "Could not connect.");
       }
       if (refreshed.status === "rejected") return body;
       retryToken = refreshed.accessToken;
@@ -215,7 +215,7 @@ export async function apiFetch<T>(
     );
   } catch (error) {
     if (isLikelyNetworkFailure(error)) {
-      throw new ApiClientError("NETWORK", "Bağlantı kurulamadı.");
+      throw new ApiClientError("NETWORK", "Could not connect.");
     }
     throw error;
   }

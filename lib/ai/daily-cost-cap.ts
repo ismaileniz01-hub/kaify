@@ -141,7 +141,7 @@ export async function assertPlatformDailyAiBudget(): Promise<void> {
       );
       throw new ApiError(
         "SERVICE_UNAVAILABLE",
-        "AI hizmeti bugün için maliyet limitine ulaştı. Lütfen yarın tekrar dene.",
+        "The AI service reached today's cost limit. Please try again tomorrow.",
         // K-118: spend and cap stay server-side.
         { resource: "platform_daily_usd" },
       );
@@ -154,7 +154,7 @@ export async function assertPlatformDailyAiBudget(): Promise<void> {
     if (process.env.NODE_ENV === "production") {
       throw new ApiError(
         "SERVICE_UNAVAILABLE",
-        "AI maliyet limiti doğrulanamadı. Lütfen daha sonra tekrar dene.",
+        "Could not check the AI cost limit. Please try again later.",
       );
     }
   }
@@ -186,7 +186,7 @@ export async function assertUserDailyAiBudget(userId: string): Promise<void> {
       if (process.env.NODE_ENV === "production") {
         throw new ApiError(
           "SERVICE_UNAVAILABLE",
-          "AI kullanım limiti doğrulanamadı. Lütfen daha sonra tekrar dene.",
+          "Could not check the AI usage limit. Please try again later.",
         );
       }
       return;
@@ -196,7 +196,7 @@ export async function assertUserDailyAiBudget(userId: string): Promise<void> {
     if (used >= cap) {
       throw new ApiError(
         "FORBIDDEN",
-        "Günlük AI kullanım limitine ulaştın. Yarın tekrar deneyebilirsin.",
+        "You reached your daily AI usage limit. You can try again tomorrow.",
         { used, cap, resource: "daily_ai_tokens" },
       );
     }
@@ -209,7 +209,7 @@ export async function assertUserDailyAiBudget(userId: string): Promise<void> {
     if (process.env.NODE_ENV === "production") {
       throw new ApiError(
         "SERVICE_UNAVAILABLE",
-        "AI kullanım limiti doğrulanamadı. Lütfen daha sonra tekrar dene.",
+        "Could not check the AI usage limit. Please try again later.",
       );
     }
   }

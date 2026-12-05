@@ -20,7 +20,6 @@
 /.next/
 /out/
 /native-dist/
-/.capacitor-build-stash/
 
 # production
 /build

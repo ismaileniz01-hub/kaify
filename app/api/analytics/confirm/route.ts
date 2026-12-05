@@ -31,7 +31,7 @@ export const POST = defineRoute(
       raw?.action === "reject" || raw?.action === "correct" ? raw.action : "confirm";
 
     if (!pendingId) {
-      throw new ApiError("VALIDATION_ERROR", "pendingId zorunludur.");
+      throw new ApiError("VALIDATION_ERROR", "pendingId is required.");
     }
 
     const key = getOptionalIdempotencyKey(request);

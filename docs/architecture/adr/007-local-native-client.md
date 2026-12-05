@@ -1,6 +1,6 @@
 # ADR 007 — Locally packaged native client
 
-Status: Accepted after Phase 1 POC  
+Status: Accepted after Phase 1 POC; **superseded in part by the 2026-12 addendum below**  
 Date: 2026-08-26
 
 ## Decision
@@ -35,3 +35,24 @@ Login, signup, email verification, plan comparison, welcome, offline recovery an
 ## Consequences
 
 The native presentation layer is a small second entry point, not a second product backend. Some UI duplication remains, but store availability no longer depends on the website rendering. Shared catalogs, API contracts and architecture tests limit drift. New native screens require explicit parity review against their web counterpart.
+
+## Addendum (2026-12, audit K-104): what ships today
+
+The decision above describes the Phase 1 POC. The store app has since moved
+on, and these parts of it are no longer true:
+
+| ADR text | Today |
+|----------|-------|
+| Welcome, plans and a Kai chat example are local UI | The shell is **sign-in only** (`native-app/src/App.tsx`: email code, password, Apple, Google). The local welcome and chat demo screens were removed. |
+| The client calls the API with a bearer session for the whole app | After sign-in the shell gets a one-time **handoff ticket** and navigates the WebView to `kaifyai.org/api/auth/session/native-consume` (`native-app/src/enter-kaify.ts`). From then on the member UI is the live website in the WebView, with cookie sessions. |
+| Sessions are kept in Keychain / Keystore secure storage | The shell keeps tokens **in memory only** until the handoff (`native-app/src/session.ts`); kaifyai.org owns the live session. Older stored copies are deleted at start-up. |
+| Plan comparison is local; only Paddle checkout opens a browser | There is no in-app purchase or plan screen. Sign-up and subscriptions are **website-only** (Creem). The only external browser is Apple/Google sign-in. |
+| "Production `server.url` is forbidden" | Still true: `capacitor.config.ts` only accepts an `http://` dev server URL. The WebView reaches kaifyai.org through `allowNavigation`, not `server.url`. |
+
+The old static export of the Next.js app (`npm run build:cap`, `IS_CAPACITOR`)
+was removed with this addendum: store builds use `npm run native:build` (Vite,
+`vite.native.config.ts`) and Codemagic never called the old script.
+
+What the guard tests check now: `tests/architecture/native-packaging-contract.test.ts`
+(sign-in only shell, handoff path, no production `server.url`) and
+`tests/architecture/native-shell-copy.test.ts` (no hard-coded Turkish in the shell).

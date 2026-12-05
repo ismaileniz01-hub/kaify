@@ -62,7 +62,7 @@ describe("native Kaify OTP client (resend contract)", () => {
         success: false,
         error: {
           code: "OTP_RESEND_COOLDOWN",
-          message: "Yeni kod istemeden önce lütfen biraz bekle.",
+          message: "Please wait a moment before requesting a new code.",
         },
       }),
     });
@@ -73,7 +73,8 @@ describe("native Kaify OTP client (resend contract)", () => {
     if (result.ok) return;
     expect(result.code).toBe("OTP_RESEND_COOLDOWN");
     expect(result.retryAfterSeconds).toBe(42);
-    expect(result.message).toContain("bekle");
+    // K-113: copy follows the device language, not the server message.
+    expect(result.message).toBe("Please wait a moment before requesting a new code.");
   });
 
   it("sets supabase session from verify response tokens", async () => {

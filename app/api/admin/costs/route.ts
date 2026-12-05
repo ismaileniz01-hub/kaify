@@ -38,7 +38,7 @@ export const PATCH = defineRoute(
   async ({ user, request }) => {
     const body = (await request.json()) as { alertId?: string };
     if (!body.alertId) {
-      throw new ApiError("VALIDATION_ERROR", "alertId gerekli.");
+      throw new ApiError("VALIDATION_ERROR", "alertId is required.");
     }
     await acknowledgeCostAlert(body.alertId);
 

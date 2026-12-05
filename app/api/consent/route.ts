@@ -31,14 +31,14 @@ export const POST = defineRoute(
     try {
       rawBody = await request.json();
     } catch {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz JSON gövdesi.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid JSON body.");
     }
 
     const parsed = recordConsentSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz onay verisi.",
+        "Invalid consent data.",
         parsed.error.issues,
       );
     }
@@ -72,20 +72,20 @@ export const DELETE = defineRoute(
     try {
       rawBody = await request.json();
     } catch {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz JSON gövdesi.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid JSON body.");
     }
 
     const parsed = revokeConsentSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz geri çekme verisi.",
+        "Invalid withdrawal data.",
         parsed.error.issues,
       );
     }
 
     if (!isRevocableConsentType(parsed.data.consentType)) {
-      throw new ApiError("VALIDATION_ERROR", "Bu onay türü geri çekilemez.");
+      throw new ApiError("VALIDATION_ERROR", "This consent type cannot be withdrawn.");
     }
 
     await withIdempotency({

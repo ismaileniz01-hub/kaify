@@ -55,7 +55,7 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
     .maybeSingle();
 
   if (!profile) {
-    throw new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
   const { data: authUser } = await admin.auth.admin.getUserById(userId);
@@ -87,7 +87,7 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
   if (failures.length > 0) {
     throw new ApiError(
       "INTERNAL_ERROR",
-      "Veri dışa aktarımı tamamlanamadı.",
+      "Could not complete the data export.",
       { failedTables: failures },
     );
   }
@@ -194,7 +194,7 @@ async function exportUserDataHeaderAndStreamTables(
     .maybeSingle();
 
   if (!profile) {
-    throw new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
   const { data: authUser } = await admin.auth.admin.getUserById(userId);
@@ -243,7 +243,7 @@ async function exportUserDataHeaderAndStreamTables(
       if (rowCount > 100_000) {
         throw new ApiError(
           "INTERNAL_ERROR",
-          "Veri dışa aktarımı bu hesap için çok büyük. Lütfen destek ile iletişime geç.",
+          "The data export is too large for this account. Please contact support.",
         );
       }
     }
@@ -282,7 +282,7 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     });
     throw new ApiError(
       "INTERNAL_ERROR",
-      "Hesap şu anda silinemedi. Aboneliğine ve verilerine dokunulmadı; lütfen destek ile iletişime geç.",
+      "The account could not be deleted right now. Your subscription and data were not touched; please contact support.",
     );
   }
 
@@ -319,7 +319,7 @@ export async function deleteUserAccount(userId: string): Promise<void> {
       userId,
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Hesap silinemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not delete the account.");
   }
 
   // Erasure requires active cache purge — do not rely on TTL alone.

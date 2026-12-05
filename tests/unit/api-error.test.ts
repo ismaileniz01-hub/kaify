@@ -25,7 +25,7 @@ describe("api error taxonomy (UX-004)", () => {
     expect(
       errorToMessage({ message: "Akış sırasında bir hata oluştu." }, t),
     ).toBe("L:errors.INTERNAL_ERROR");
-    expect(errorToMessage({ code: "FORBIDDEN", message: "Geçersiz koç." }, t)).toBe(
+    expect(errorToMessage({ code: "FORBIDDEN", message: "Invalid coach." }, t)).toBe(
       "L:errors.FORBIDDEN",
     );
   });

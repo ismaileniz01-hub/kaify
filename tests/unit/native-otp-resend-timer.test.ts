@@ -19,7 +19,8 @@ describe("native OTP resend timer helpers", () => {
   it("counts down 60 → 0 from absolute timestamp (not interval-only)", () => {
     const at = computeResendAvailableAt(60);
     expect(remainingResendSeconds(at)).toBe(60);
-    expect(resendButtonLabel(60)).toBe("Kodu tekrar gönder (01:00)");
+    expect(resendButtonLabel(60, "Kodu tekrar gönder")).toBe("Kodu tekrar gönder (01:00)");
+    expect(resendButtonLabel(60, "Resend code")).toBe("Resend code (01:00)");
     expect(formatResendCountdown(59)).toBe("00:59");
 
     vi.advanceTimersByTime(30_000);
@@ -27,7 +28,7 @@ describe("native OTP resend timer helpers", () => {
 
     vi.advanceTimersByTime(30_000);
     expect(remainingResendSeconds(at)).toBe(0);
-    expect(resendButtonLabel(0)).toBe("Kodu tekrar gönder");
+    expect(resendButtonLabel(0, "Kodu tekrar gönder")).toBe("Kodu tekrar gönder");
   });
 
   it("survives background/foreground by recomputing from timestamp", () => {
@@ -41,7 +42,7 @@ describe("native OTP resend timer helpers", () => {
   it("applies server Retry-After remaining seconds", () => {
     const at = computeResendAvailableAt(45);
     expect(remainingResendSeconds(at)).toBe(45);
-    expect(resendButtonLabel(45)).toBe("Kodu tekrar gönder (00:45)");
+    expect(resendButtonLabel(45, "Kodu tekrar gönder")).toBe("Kodu tekrar gönder (00:45)");
   });
 
   it("restarts at 60 after a successful new send timestamp", () => {

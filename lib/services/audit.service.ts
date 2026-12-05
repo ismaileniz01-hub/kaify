@@ -64,7 +64,7 @@ export async function listAuditLog(limit = 50): Promise<AdminAuditRow[]> {
 
   if (error) {
     logger.error("[audit] list error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Audit kayıtları alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load audit records.");
   }
 
   const adminIds = [

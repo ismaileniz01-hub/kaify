@@ -22,7 +22,7 @@ export function getOptionalIdempotencyKey(request: Request): string | null {
   if (!KEY_PATTERN.test(key)) {
     throw new ApiError(
       "VALIDATION_ERROR",
-      "Geçersiz Idempotency-Key başlığı. 8-128 url-güvenli karakter olmalı.",
+      "Invalid Idempotency-Key header. It must be 8-128 URL-safe characters.",
     );
   }
 
@@ -39,7 +39,7 @@ export function requireIdempotencyKey(request: Request): string {
   if (!key) {
     throw new ApiError(
       "VALIDATION_ERROR",
-      "Idempotency-Key başlığı zorunludur.",
+      "The Idempotency-Key header is required.",
     );
   }
   return key;

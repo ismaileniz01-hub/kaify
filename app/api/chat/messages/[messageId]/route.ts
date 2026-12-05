@@ -17,7 +17,7 @@ export const DELETE = defineDynamicRoute<{ messageId: string }>(
   async ({ user, params, request }) => {
     const parsed = messageIdSchema.safeParse(params.messageId);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz mesaj kimliği.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid message id.", parsed.error.issues);
     }
 
     let extraIds: string[] = [];
@@ -26,7 +26,7 @@ export const DELETE = defineDynamicRoute<{ messageId: string }>(
       const body = await parseJsonWithLimit(request, 16 * 1024);
       const extra = extraIdsSchema.safeParse(body);
       if (!extra.success) {
-        throw new ApiError("VALIDATION_ERROR", "Geçersiz mesaj listesi.", extra.error.issues);
+        throw new ApiError("VALIDATION_ERROR", "Invalid message list.", extra.error.issues);
       }
       extraIds = extra.data.ids ?? [];
     }

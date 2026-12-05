@@ -36,10 +36,10 @@ export async function performCheckIn(
       throw new ApiError("CONFLICT", error.message);
     }
     logger.error("[streak.service:checkIn] rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Check-in işlemi tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete the check-in.");
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Check-in işlemi tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete the check-in.");
   }
 
   const dto = mapCheckInResult(data);

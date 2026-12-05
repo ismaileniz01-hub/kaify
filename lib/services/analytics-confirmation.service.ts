@@ -64,7 +64,7 @@ export async function createPendingAnalyticsConfirmation(params: {
     .single();
 
   if (error || !data) {
-    throw new ApiError("INTERNAL_ERROR", "Onay kaydı oluşturulamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not create the consent record.");
   }
   emitProductEvent({
     name: "scan.result_shown",
@@ -287,7 +287,7 @@ export async function rejectPendingAnalytics(
     .select("id, message_id, source_message_id");
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Onay reddedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not reject the confirmation.");
   }
   if (!data || data.length === 0) {
     const { data: existing } = await admin
@@ -307,7 +307,7 @@ export async function rejectPendingAnalytics(
       });
       return;
     }
-    throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+    throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
   }
   await stampConfirmationOnChatMessages({
     admin,
@@ -344,7 +344,7 @@ export async function correctPendingAnalytics(
     .eq("status", "pending")
     .maybeSingle();
   if (!pending) {
-    throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+    throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
   }
   const current =
     pending.payload && typeof pending.payload === "object"
@@ -407,7 +407,7 @@ export async function linkPendingConfirmationToMessage(params: {
     .select("id");
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Onay kaydı bağlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not link the consent record.");
   }
   void data;
 }

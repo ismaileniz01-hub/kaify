@@ -20,7 +20,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = broadcastSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz bildirim.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid notification.", parsed.error.issues);
     }
 
     const result = await broadcastSystemNotification({

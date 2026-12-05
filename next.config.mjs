@@ -30,13 +30,10 @@ function supabaseHostname() {
 }
 
 const supabaseHost = supabaseHostname();
-const isCapacitorBuild = process.env.IS_CAPACITOR === "true";
 
 const nextConfig = {
   // No X-Powered-By: Next.js banner (K-096).
   poweredByHeader: false,
-  output: isCapacitorBuild ? "export" : undefined,
-  trailingSlash: isCapacitorBuild,
   env: {
     // Vercel Web Analytics / Speed Insights only exist on Vercel's edge
     // (/_vercel/*). On any other host (Railway, Docker) skip loading them.
@@ -46,7 +43,6 @@ const nextConfig = {
     optimizePackageImports: ["lucide-react"],
   },
   images: {
-    unoptimized: isCapacitorBuild,
     formats: ["image/avif", "image/webp"],
     // K-119: optimized images were cached for 60 s; public/ images are not
     // content-hashed, so a week (not a year) keeps updates reachable.
@@ -77,49 +73,45 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: false,
   },
-  ...(!isCapacitorBuild
-    ? {
-        async headers() {
-          return [
-            {
-              source: "/.well-known/apple-app-site-association",
-              headers: [
-                { key: "Content-Type", value: "application/json" },
-                ...securityHeaders,
-              ],
-            },
-            {
-              source: "/.well-known/assetlinks.json",
-              headers: [
-                { key: "Content-Type", value: "application/json" },
-                ...securityHeaders,
-              ],
-            },
-            {
-              // K-119: public/ images and video were served with max-age=0.
-              source: "/:all*(png|jpg|jpeg|webp|avif|svg|gif|ico|mp4|webm)",
-              headers: [
-                {
-                  key: "Cache-Control",
-                  value: "public, max-age=604800, stale-while-revalidate=86400",
-                },
-              ],
-            },
-            { source: "/(.*)", headers: securityHeaders },
-          ];
-        },
-        async redirects() {
-          return [
-            { source: "/terms&conditions", destination: "/terms", permanent: true },
-            { source: "/index.html", destination: "/", permanent: true },
-          ];
-        },
-        // K-134: browsers ask for /favicon.ico on their own; it was a 404.
-        async rewrites() {
-          return [{ source: "/favicon.ico", destination: "/favicon-32.png" }];
-        },
-      }
-    : {}),
+  async headers() {
+    return [
+      {
+        source: "/.well-known/apple-app-site-association",
+        headers: [
+          { key: "Content-Type", value: "application/json" },
+          ...securityHeaders,
+        ],
+      },
+      {
+        source: "/.well-known/assetlinks.json",
+        headers: [
+          { key: "Content-Type", value: "application/json" },
+          ...securityHeaders,
+        ],
+      },
+      {
+        // K-119: public/ images and video were served with max-age=0.
+        source: "/:all*(png|jpg|jpeg|webp|avif|svg|gif|ico|mp4|webm)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=604800, stale-while-revalidate=86400",
+          },
+        ],
+      },
+      { source: "/(.*)", headers: securityHeaders },
+    ];
+  },
+  async redirects() {
+    return [
+      { source: "/terms&conditions", destination: "/terms", permanent: true },
+      { source: "/index.html", destination: "/", permanent: true },
+    ];
+  },
+  // K-134: browsers ask for /favicon.ico on their own; it was a 404.
+  async rewrites() {
+    return [{ source: "/favicon.ico", destination: "/favicon-32.png" }];
+  },
   serverExternalPackages: ["@upstash/redis", "firebase-admin"],
 };
 
@@ -145,4 +137,4 @@ const sentryConfig = withSentryConfig(nextConfig, {
   },
 });
 
-export default isCapacitorBuild ? nextConfig : sentryConfig;
+export default sentryConfig;

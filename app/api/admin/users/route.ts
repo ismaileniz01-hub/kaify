@@ -17,7 +17,7 @@ export const GET = defineRoute(
       offset: url.searchParams.get("offset") ?? undefined,
     });
     if (!query.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz sorgu.", query.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid query.", query.error.issues);
     }
 
     const page = await listUsers({

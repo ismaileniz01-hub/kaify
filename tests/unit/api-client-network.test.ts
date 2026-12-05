@@ -35,7 +35,7 @@ describe("apiFetch NETWORK taxonomy", () => {
     await expect(apiFetch("/api/session", { method: "GET" })).rejects.toMatchObject({
       name: "ApiClientError",
       code: "NETWORK",
-      message: "Bağlantı kurulamadı.",
+      message: "Could not connect.",
     });
     expect(fetchMock.mock.calls.length).toBeGreaterThan(1);
   });

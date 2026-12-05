@@ -21,7 +21,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = createSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz kupon.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid coupon.", parsed.error.issues);
     }
 
     const code = parsed.data.code.toUpperCase();
@@ -38,7 +38,7 @@ export const POST = defineRoute(
       .single();
 
     if (error) {
-      throw new ApiError("CONFLICT", "Kupon kodu oluşturulamadı.");
+      throw new ApiError("CONFLICT", "Could not create the coupon code.");
     }
 
     await recordAdminAction({
@@ -69,7 +69,7 @@ export const GET = defineRoute(
       .order("created_at", { ascending: false });
 
     if (error) {
-      throw new ApiError("INTERNAL_ERROR", "Kuponlar alınamadı.");
+      throw new ApiError("INTERNAL_ERROR", "Could not load coupons.");
     }
 
     await recordAdminAction({

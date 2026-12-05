@@ -90,7 +90,7 @@ export async function getGemBalance(userId: string): Promise<GemBalanceDTO> {
       error: ledgerResult.error.message,
     });
     if (!kaiResult.data) {
-      throw new ApiError("INTERNAL_ERROR", "Gem bakiyesi alınamadı.");
+      throw new ApiError("INTERNAL_ERROR", "Could not load the gem balance.");
     }
   }
 

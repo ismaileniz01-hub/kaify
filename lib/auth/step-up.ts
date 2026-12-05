@@ -119,7 +119,7 @@ export async function requireSensitiveActionAuth(
   // K-050: one GoTrue call gives the token, its claims and the factors.
   const auth = await resolveServerAuth();
   if (!auth || auth.id !== user.id) {
-    throw new ApiError("FORBIDDEN", "MFA durumu doğrulanamadı.");
+    throw new ApiError("FORBIDDEN", "Could not verify the MFA status.");
   }
   assertAal2IfEnrolled(auth);
   if (auth.verifiedTotp) {
@@ -132,7 +132,7 @@ export async function requireSensitiveActionAuth(
 
   throw new ApiError(
     "STEP_UP_REQUIRED",
-    "Bu işlem için e-posta doğrulaması gerekir.",
+    "This action requires email verification.",
     { reason: "STEP_UP_REQUIRED" },
   );
 }

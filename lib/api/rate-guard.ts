@@ -73,7 +73,7 @@ export async function enforceUserRateLimit(
     logger.warn("user rate limit exceeded", { userId, action });
     throw new ApiError(
       "RATE_LIMITED",
-      "Çok hızlı istek gönderiyorsun. Lütfen birkaç saniye bekle.",
+      "You are sending requests too fast. Please wait a few seconds.",
       { retryAfterMs: result.resetMs },
     );
   }
@@ -104,7 +104,7 @@ export async function enforcePublicRateLimit(
     logger.warn("public rate limit exceeded", { ip, action });
     throw new ApiError(
       "RATE_LIMITED",
-      "Çok hızlı istek gönderiyorsun. Lütfen birkaç saniye bekle.",
+      "You are sending requests too fast. Please wait a few seconds.",
       { retryAfterMs: result.resetMs },
     );
   }
@@ -186,7 +186,7 @@ export async function enforceNativeOtpSendBudget(ip: string): Promise<void> {
     });
     throw new ApiError(
       "RATE_LIMITED",
-      "Çok hızlı istek gönderiyorsun. Lütfen birkaç saniye bekle.",
+      "You are sending requests too fast. Please wait a few seconds.",
       { retryAfterMs: (perIp.allowed ? global : perIp).resetMs },
     );
   }
@@ -207,7 +207,7 @@ export async function enforceOtpTargetRateLimit(
     });
     throw new ApiError(
       "RATE_LIMITED",
-      "Çok hızlı istek gönderiyorsun. Lütfen birkaç saniye bekle.",
+      "You are sending requests too fast. Please wait a few seconds.",
       { retryAfterMs: result.resetMs },
     );
   }
@@ -228,7 +228,7 @@ export async function enforceOtpTargetHourlyRateLimit(
     });
     throw new ApiError(
       "RATE_LIMITED",
-      "Bu e-posta için saatlik kod gönderme sınırına ulaşıldı. Lütfen daha sonra dene.",
+      "The hourly code limit for this email was reached. Please try again later.",
       { retryAfterMs: result.resetMs },
     );
   }
@@ -258,7 +258,7 @@ export async function enforceOtpResendCooldown(
     });
     throw new ApiError(
       "OTP_RESEND_COOLDOWN",
-      "Yeni kod istemeden önce lütfen biraz bekle.",
+      "Please wait a moment before requesting a new code.",
       {
         retryAfterMs: result.resetMs,
         retryAfterSeconds,
@@ -289,7 +289,7 @@ export async function enforceOtpVerifyTargetRateLimit(
     });
     throw new ApiError(
       "RATE_LIMITED",
-      "Çok fazla hatalı kod denemesi. Lütfen daha sonra tekrar dene.",
+      "Too many wrong code attempts. Please try again later.",
       { retryAfterMs: result.resetMs },
     );
   }

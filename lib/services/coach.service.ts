@@ -22,10 +22,10 @@ export async function getCoachOrThrow(coachId: string): Promise<CoachRow> {
 
   if (error) {
     logger.error("[coach.service] load error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Koç bilgisi alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load coach details.");
   }
   if (!data || !data.is_active) {
-    throw new ApiError("NOT_FOUND", "Koç bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Coach not found.");
   }
 
   await cacheSet(CacheKeys.coachById(coachId), data, CacheTTL.coachById);
@@ -45,7 +45,7 @@ export async function listActiveCoaches(): Promise<CoachRow[]> {
 
     if (error) {
       logger.error("[coach.service] list error", { error: error.message });
-      throw new ApiError("INTERNAL_ERROR", "Koçlar alınamadı.");
+      throw new ApiError("INTERNAL_ERROR", "Could not load coaches.");
     }
     return data ?? [];
   });

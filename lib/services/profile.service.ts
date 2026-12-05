@@ -41,7 +41,7 @@ export async function getOwnProfile(
     .single();
 
   if (error || !data) {
-    throw new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
   const dto = mapProfileRow(data);
@@ -85,7 +85,7 @@ export async function updateOwnProfile(
       logger.error("[profile.service:update] timezone read error", {
         error: readError.message,
       });
-      throw new ApiError("INTERNAL_ERROR", "Profil güncellenemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not update the profile.");
     }
 
     const prevTz = current?.timezone ?? "UTC";
@@ -110,7 +110,7 @@ export async function updateOwnProfile(
       ) {
         throw new ApiError(
           "CONFLICT",
-          "Saat dilimi 24 saatte bir kez değiştirilebilir.",
+          "The time zone can be changed once every 24 hours.",
         );
       }
       timezonePatch = {
@@ -150,7 +150,7 @@ export async function updateOwnProfile(
       logger.error("[profile.service:update] timezone write error", {
         error: tzError.message,
       });
-      throw new ApiError("INTERNAL_ERROR", "Profil güncellenemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not update the profile.");
     }
   }
 
@@ -175,7 +175,7 @@ export async function updateOwnProfile(
     logger.error("[profile.service:update] error", {
       error: error?.message ?? "no row returned",
     });
-    throw new ApiError("INTERNAL_ERROR", "Profil güncellenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not update the profile.");
   }
 
   // K-093: a removed avatar is deleted from storage, not only unlinked.

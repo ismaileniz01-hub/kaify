@@ -94,7 +94,7 @@ export async function listNotifications(): Promise<NotificationListDTO> {
     logger.error("notifications list failed", {
       error: (error ?? countError)?.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Bildirimler alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load notifications.");
   }
 
   return {
@@ -113,7 +113,7 @@ export async function markNotificationsRead(ids?: string[]): Promise<number> {
 
   if (error) {
     logger.error("notifications mark-read failed", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Bildirimler güncellenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not update notifications.");
   }
 
   return data ?? 0;
@@ -273,7 +273,7 @@ export async function broadcastSystemNotification(
         error: error.message,
         offset,
       });
-      throw new ApiError("INTERNAL_ERROR", "Kullanıcı listesi alınamadı.");
+      throw new ApiError("INTERNAL_ERROR", "Could not load the user list.");
     }
 
     if (!rows?.length) break;

@@ -47,7 +47,7 @@ export async function syncStreakRewards(
       userId,
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Streak ödülü uygulanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not apply the streak reward.");
   }
 
   const row = data as {
