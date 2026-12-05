@@ -84,7 +84,7 @@ function PlanIcon({ id }: { id: PlanId }) {
 
 function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
   const searchParams = useSearchParams();
-  const { paddle, ready } = usePaddle();
+  const { ensurePaddle } = usePaddle();
   const session = useSessionOptional();
   const openedPlan = useRef(false);
 
@@ -95,13 +95,13 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
         "@/lib/billing/native-web-checkout"
       );
       if (cancelled || !(await shouldOpenPaddleCheckoutInApp())) return;
-      if (getBillingProvider() !== "creem" && (!ready || !paddle)) return;
       const txn =
         searchParams.get("_ptxn") ??
         searchParams.get("transaction_id") ??
         searchParams.get("transactionId");
-      if (txn && paddle) {
-        paddle.Checkout.open({ transactionId: txn });
+      if (txn) {
+        const paddle = await ensurePaddle();
+        if (!cancelled) paddle?.Checkout.open({ transactionId: txn });
         return;
       }
 
@@ -135,7 +135,8 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
       }
       if (subscribed) return;
 
-      if (!paddle) return;
+      const paddle = await ensurePaddle();
+      if (cancelled || !paddle) return;
       openedPlan.current = true;
       paddle.Checkout.open({
         items: [{ priceId, quantity: 1 }],
@@ -147,7 +148,7 @@ function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
     return () => {
       cancelled = true;
     };
-  }, [consentGiven, paddle, ready, searchParams, session?.profile]);
+  }, [consentGiven, ensurePaddle, searchParams, session?.profile]);
 
   return null;
 }
@@ -213,7 +214,7 @@ function PlanCheckoutButton({
   discountCode?: string;
 }) {
   const router = useRouter();
-  const { paddle, ready, configured } = usePaddle();
+  const { ensurePaddle, configured } = usePaddle();
   const session = useSessionOptional();
   const profile = session?.profile ?? null;
   const native = useNativeApp();
@@ -276,7 +277,8 @@ function PlanCheckoutButton({
         });
       const priceId =
         interval === "yearly" ? plan.paddlePriceIdYearly : plan.paddlePriceId;
-      if (configured && ready && paddle && priceId) {
+      const paddle = configured && priceId ? await ensurePaddle() : undefined;
+      if (paddle && priceId) {
         const code = discountCode?.trim();
         paddle.Checkout.open({
           items: [{ priceId, quantity: 1 }],
@@ -295,15 +297,14 @@ function PlanCheckoutButton({
     configured,
     consentGiven,
     discountCode,
+    ensurePaddle,
     hasPlan,
     interval,
     onManagePlan,
-    paddle,
     plan.paddlePriceId,
     plan.paddlePriceIdYearly,
     plan.id,
     profile,
-    ready,
     router,
     t,
   ]);
