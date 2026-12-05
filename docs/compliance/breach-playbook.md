@@ -44,7 +44,7 @@ Personal data breach = confidentiality, integrity, or availability loss affectin
 
 ## 4. Containment checklist
 
-- [ ] Identify affected systems (Supabase, Vercel, LS, Sentry, AI providers)
+- [ ] Identify affected systems (Supabase, Railway, Creem, Sentry, Upstash, AI providers)
 - [ ] Revoke compromised service role / API keys
 - [ ] Force session logout affected users (`auth.admin.signOut` / revoke refresh)
 - [ ] Enable maintenance mode if ongoing exfiltration
@@ -114,7 +114,7 @@ Contact: privacy@kaifyai.org
 - [ ] Root cause analysis document
 - [ ] Update [verification-2026-07.md](./verification-2026-07.md) breach section
 - [ ] Tabletop lessons → [breach-tabletop-2026-07.md](./breach-tabletop-2026-07.md)
-- [ ] Vendor notification if subprocessor involved (Supabase, Vercel, etc.)
+- [ ] Vendor notification if subprocessor involved (Supabase, Railway, etc.)
 
 ---
 

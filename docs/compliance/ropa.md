@@ -12,7 +12,7 @@ Last updated: 2026-07-05 · Version **2026-07-05** · Compliance Faz 4
 
 | ID | Activity | Data categories | Data subjects | Purpose | Lawful basis | Recipients | Retention | Security |
 |----|----------|-----------------|---------------|---------|--------------|------------|-----------|----------|
-| P1 | Account & authentication | Email, password hash, session | Users 16+ | Provide service | Contract Art. 6(1)(b) | Supabase Auth, Vercel | Until deletion | RLS, MFA optional |
+| P1 | Account & authentication | Email, password hash, session | Users 16+ | Provide service | Contract Art. 6(1)(b) | Supabase Auth, Railway (hosting) | Until deletion | RLS, MFA optional |
 | P2 | Profile & onboarding | Name, gender, height, weight, birth date, locale, bio | Users | Personalization | Contract | Supabase | Until deletion | RLS |
 | P3 | AI coaching chat | Messages, coaching memory, usage metadata | Consenting users | Fitness coaching | **Consent Art. 9** | Google Gemini, DeepSeek, Supabase | 24 months | Consent gate, prompt redaction |
 | P4 | Photo analysis | Body/food images (transient) | Consenting users | AI vision feedback | **Consent Art. 9** | Google Gemini | Not stored as images | Photo consent, no public bucket |
@@ -23,8 +23,8 @@ Last updated: 2026-07-05 · Version **2026-07-05** · Compliance Faz 4
 | P9 | Subscriptions & billing | Tier, order IDs, billing email, webhook payload | Paying users | Payment & tier | Contract | Creem, Supabase (Paddle for purchases before 2026-12) | 7 years (billing_events) | Signed webhook, no card storage |
 | P10 | Referral program | Referral codes, events | Users | Growth | Legitimate interest / contract | Supabase | Until deletion | Abuse guards |
 | P11 | Waitlist / marketing | Email, name, contact prefs | Prospects | Launch comms | Consent | Sender.net, reCAPTCHA | Until unsubscribe | reCAPTCHA disclosed |
-| P12 | Cookie / analytics (optional) | Cookie consent choice | Web visitors | Product improvement | Consent | Vercel Analytics (if accepted) | Per vendor | Banner Accept/Reject |
-| P13 | Security & abuse prevention | IP, user agent, rate limits, CSRF | All users | Security | Legitimate interest Art. 6(1)(f) | Supabase, Upstash, Vercel | 90 days – 24 months | Fail-closed rate limits |
+| P12 | Cookie / analytics (optional) | Cookie consent choice | Web visitors | Product improvement | Consent | None in production (Vercel Analytics loads only on a Vercel build, and only after Accept) | Per vendor | Banner Accept/Reject |
+| P13 | Security & abuse prevention | IP, user agent, rate limits, CSRF | All users | Security | Legitimate interest Art. 6(1)(f) | Supabase, Upstash, Railway | 90 days – 24 months | Fail-closed rate limits |
 | P14 | Error monitoring | Scrubbed stack traces | All users | Reliability | Legitimate interest | Sentry | ~90 days vendor | `sendDefaultPii: false`, scrub |
 | P15 | Consent & compliance audit | Consent type, version, IP, UA | Users | Legal proof | Legal obligation | Supabase | Until deletion + export logs 24mo | Service-role insert |
 | P16 | DSAR export | Full user JSON snapshot | Users | Art. 15 / KVKK m.11 | Legal obligation | None (self-service) | Export log 24 months | Rate limit, CSRF, MFA step-up |
@@ -51,7 +51,7 @@ DPIA: [dpia-ai-fitness.md](./dpia-ai-fitness.md)
 | Supabase | EU (Frankfurt) | EU hosting | No third-country DB transfer |
 | Google Gemini | US | SCC / Google DPA | [transfer-impact-assessment.md](./transfer-impact-assessment.md) |
 | DeepSeek | CN / US API | SCC + supplementary measures | Legal review pending |
-| Vercel, Sentry, Creem, Sender.net | US / global | SCC | Vendor DPAs |
+| Railway (hosting), Sentry, Creem, Sender.net | US / global | SCC | Vendor DPAs |
 
 Cross-border signing checklist: [transfer-signing-checklist.md](./transfer-signing-checklist.md)
 

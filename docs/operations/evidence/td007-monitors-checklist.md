@@ -38,4 +38,4 @@ SDK already captures API 5xx via `lib/observability/capture.ts`.
 ## 4. Close criteria
 
 When rows above have real IDs/URLs, tick TD-007 in
-`docs/operations/path-to-90-roadmap.md` and set register status to **Done**.
+`docs/archive/path-to-90-roadmap.md` (archived) and set register status to **Done**.

@@ -8,7 +8,7 @@ Kaify Ai needs auth, realtime-ready DB, RLS, and fast iteration for a solo/small
 
 ## Decision
 
-- **Next.js 15** App Router on Vercel (SSR + API routes in one deploy)
+- **Next.js 15** App Router (SSR + API routes in one deploy). Vercel hosted it when this was written; production has run on Railway since November 2026
 - **Supabase** Postgres + Auth + Storage in EU (Frankfurt)
 
 ## Consequences

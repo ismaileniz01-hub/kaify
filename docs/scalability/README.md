@@ -35,15 +35,15 @@ Gate checklist: [verification-2026-07.md](./verification-2026-07.md) · SLOs: [s
 ```mermaid
 flowchart LR
   Client[Web / Capacitor]
-  Vercel[Vercel Serverless]
-  Upcoming Redis[(Upstash Redis)]
+  App[Railway: Next.js server]
+  Redis[(Upstash Redis)]
   Supa[(Supabase Postgres)]
   AI[DeepSeek / Gemini]
 
-  Client --> Vercel
-  Vercel --> Redis
-  Vercel --> Supa
-  Vercel --> AI
+  Client --> App
+  App --> Redis
+  App --> Supa
+  App --> AI
 ```
 
 | Layer | Scale mechanism |
@@ -52,7 +52,7 @@ flowchart LR
 | **API** | User AI rate guard, idempotency, circuit breakers |
 | **Cache** | Read-through Redis — market, leaderboard (+ rank), analytics; singleflight |
 | **DB** | RLS initplan, FK indexes, RPC mutations, batch streak claims |
-| **Cron** | pg_cron 15m LB + hourly outbox; Vercel daily backup (Hobby-safe) |
+| **Cron** | Supabase pg_cron only (Railway has no cron; vercel.json crons never run) |
 | **AI** | Quota reserve/settle, cost ledger, pressure fallback; chat `after()` |
 
 ---
@@ -73,11 +73,10 @@ flowchart LR
 - [cache-strategy.md](../architecture/cache-strategy.md)
 - [read-write-repositories.md](../architecture/read-write-repositories.md)
 - [slo.md](./slo.md)
-- [autoscaling-runbook.md](./autoscaling-runbook.md)
+- [RUNBOOK.md](../RUNBOOK.md) (scaling and rollback on Railway)
 - [supavisor-pooling.md](./supavisor-pooling.md)
 - [RUNBOOK.md](../RUNBOOK.md)
 - [Reliability track](../reliability/README.md)
-- [Enterprise scorecard](../enterprise/README.md)
 - [Supabase Postgres best practices](https://supabase.com/docs/guides/database/postgres)
 
 Contact: support@kaifyai.org

@@ -17,4 +17,5 @@ regexes = [
 # Historical diagnostics written by an old CI step (removed); local demo values only.
 paths = [
   '''audit/remediation/_CI_DB_FAILURE_LOG\.md''',
+  '''docs/archive/self-audit-2026/remediation/_CI_DB_FAILURE_LOG\.md''',
 ]

@@ -1,6 +1,8 @@
 # Kaify Ai
 
-AI fitness coach (Kai) — Next.js 15, Supabase, Vercel.
+AI fitness coaching app: four coaches (Alex for training, Maya for nutrition,
+Leo for physique scans, Kai for motivation) on the web and in a Capacitor
+shell for iOS and Android.
 
 Production: **https://kaifyai.org**
 
@@ -8,48 +10,51 @@ Production: **https://kaifyai.org**
 
 | Layer | Technology |
 |-------|------------|
-| Web + API | Next.js 15 (App Router) on Vercel |
-| Database / Auth | Supabase (Postgres 17, RLS, OTP auth) |
+| Web + API | Next.js 15 (App Router), one Node server on **Railway**, deployed from `main` after CI |
+| Database / Auth | Supabase (Postgres, RLS). Sign-in: email code, email + password, Apple, Google; TOTP is optional |
+| Scheduled jobs | Supabase `pg_cron` (Railway has no cron) |
 | Cache / rate limit | Upstash Redis |
-| AI | DeepSeek + Gemini (quota-gated, circuit breakers) |
+| AI | DeepSeek (chat), Gemini (vision, fallback), with quotas and circuit breakers |
+| Billing | Creem (merchant of record) |
 | Mobile | Capacitor (iOS / Android) |
-| Observability | Sentry, structured logging |
+| Observability | Sentry, structured logs with request ids |
 
 ## Quick start
 
-Node.js 20+ required.
+Node.js 24 (see `.nvmrc`).
 
 ```bash
-npm install
-cp .env.example .env.local   # fill Supabase + Upstash keys
+npm ci
+cp .env.example .env.local   # every variable the code reads is listed there
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+Open [http://localhost:3000](http://localhost:3000). More detail:
+[docs/architecture/developer-onboarding.md](docs/architecture/developer-onboarding.md).
 
-Full setup: [docs/architecture/developer-onboarding.md](docs/architecture/developer-onboarding.md)
+## Checks
 
-## Scripts
+| Command | What it runs |
+|---------|--------------|
+| `npm run ci` | lint, typecheck, i18n check, unit tests with coverage, production build |
+| `npm run test` | Vitest (unit, architecture, PGlite database-shape tests) |
+| `npm run test:db` | RLS and RPC tests against a local Supabase |
+| `npm run test:e2e` | Playwright against a running build |
+| `npm run load-test:k6` | k6 smoke test |
 
-| Command | Purpose |
-|---------|---------|
-| `npm run dev` | Local dev server |
-| `npm run ci` | Full quality gate (lint, typecheck, tests, build) |
-| `npm run test` | Vitest unit + integration |
-| `npm run load-test:k6` | k6 smoke against local or prod |
+CI runs the same gate on every pull request; see `.github/workflows/ci.yml`.
 
 ## Documentation
 
-| Track | README |
-|-------|--------|
-| Enterprise scorecard | [docs/enterprise/README.md](docs/enterprise/README.md) |
+| Topic | Where |
+|-------|-------|
+| Operations, deploy, rollback, incidents | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
+| Backups and restore | [docs/operations/disaster-recovery.md](docs/operations/disaster-recovery.md) |
+| Security model | [docs/SECURITY.md](docs/SECURITY.md) |
 | Architecture | [docs/architecture/README.md](docs/architecture/README.md) |
-| Scalability | [docs/scalability/README.md](docs/scalability/README.md) |
-| Reliability | [docs/reliability/README.md](docs/reliability/README.md) |
-| Sustainability | [docs/sustainability/README.md](docs/sustainability/README.md) |
-| Compliance | [docs/compliance/README.md](docs/compliance/README.md) |
-| Security | [docs/SECURITY.md](docs/SECURITY.md) |
-| Operations | [docs/RUNBOOK.md](docs/RUNBOOK.md) |
+| Privacy and compliance | [docs/compliance/README.md](docs/compliance/README.md) |
+| Billing (Creem) | [docs/billing/README.md](docs/billing/README.md) |
+| Old self-assessments and checklists | [docs/archive/](docs/archive/README.md) (historical, not current) |
 
 ## Contributing
 

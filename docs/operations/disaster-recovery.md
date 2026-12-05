@@ -127,7 +127,7 @@ Store encrypted `.sql` in secure object storage (not git).
 ## Related docs
 
 - [`RUNBOOK.md`](../RUNBOOK.md) — operations
-- [`DEPLOY_CHECKLIST.md`](../DEPLOY_CHECKLIST.md)
+- [`RUNBOOK.md`](../RUNBOOK.md)
 - [`incident-response.md`](../reliability/incident-response.md)
 - Supabase: [Database Backups](https://supabase.com/docs/guides/platform/backups)
 
