@@ -22,9 +22,11 @@ import {
   isNativeOtpRequest,
 } from "@/lib/native/otp-cors";
 import {
+  isKaifyAppUserAgent,
   isNativeShellOrigin,
   NATIVE_CORS_ALLOW_HEADERS,
 } from "@/lib/native/webview-request";
+import { NATIVE_ENTRY_PATH } from "@/lib/native/app-entry";
 import {
   NATIVE_HANDOFF_QUERY,
   NATIVE_SESSION_HINT_COOKIE,
@@ -112,7 +114,12 @@ async function finalizeResponse(
   pathname: string,
   contentSecurityPolicy: string,
   rateLimit?: { limit: number; remaining: number },
-  options?: { skipSessionRefresh?: boolean; response?: NextResponse },
+  options?: {
+    skipSessionRefresh?: boolean;
+    response?: NextResponse;
+    /** K-119: no Set-Cookie on cacheable anonymous marketing HTML. */
+    skipCsrfCookie?: boolean;
+  },
 ) {
   const response =
     options?.response ??
@@ -159,7 +166,9 @@ async function finalizeResponse(
     }
   }
 
-  const finalized = await attachCsrfCookie(forwardedRequest, response);
+  const finalized = options?.skipCsrfCookie
+    ? response
+    : await attachCsrfCookie(forwardedRequest, response);
   if (
     hasNativeSessionHint(forwardedRequest) ||
     hasNativeHandoffQuery(forwardedRequest)
@@ -172,6 +181,17 @@ async function finalizeResponse(
   }
   return withCors;
 }
+
+/**
+ * K-131: a person whose page loads are rate limited sees a readable page
+ * (with Retry-After) instead of raw JSON. API callers keep the JSON body.
+ */
+function wantsHtml(request: NextRequest, pathname: string): boolean {
+  if (pathname.startsWith("/api/")) return false;
+  return (request.headers.get("accept") ?? "").includes("text/html");
+}
+
+const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify Ai</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09090b;color:#e4e4e7;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#6ee7b7}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
 
 function jsonDenied(
   request: NextRequest,
@@ -255,6 +275,16 @@ export async function middleware(request: NextRequest) {
     return new NextResponse(null, { status: 404 });
   }
 
+  // K-083: /pricing is server-rendered with its prices for browsers. The store
+  // app never shows prices or an outside purchase link, so its WebView is sent
+  // to sign-in before any HTML is painted.
+  if (
+    (pathname === "/pricing" || pathname.startsWith("/pricing/")) &&
+    isKaifyAppUserAgent(request.headers.get("user-agent"))
+  ) {
+    return NextResponse.redirect(new URL(NATIVE_ENTRY_PATH, request.url));
+  }
+
   if (
     pathname.startsWith("/api/") &&
     !pathname.startsWith("/api/webhooks/") &&
@@ -326,6 +356,8 @@ export async function middleware(request: NextRequest) {
   }
 
   // Anonymous marketing/legal: skip Redis rate limit + skip getUser() when no auth cookies.
+  // K-119: and no CSRF Set-Cookie, so the prerendered HTML stays cacheable.
+  // Anonymous routes need no CSRF token; sign-in pages set it.
   if (isMarketingPath(pathname) && !hasSupabaseAuthCookie(request)) {
     return finalizeResponse(
       forwardedRequest,
@@ -336,6 +368,7 @@ export async function middleware(request: NextRequest) {
       undefined,
       {
         skipSessionRefresh: true,
+        skipCsrfCookie: true,
       },
     );
   }
@@ -367,6 +400,16 @@ export async function middleware(request: NextRequest) {
 
   if (!rateLimit.allowed) {
     logger.warn("middleware rate limit exceeded", { requestId, bucket, ip });
+    if (wantsHtml(request, pathname)) {
+      return new NextResponse(RATE_LIMITED_HTML, {
+        status: 429,
+        headers: {
+          "Content-Type": "text/html; charset=utf-8",
+          "Cache-Control": "no-store",
+          "Retry-After": String(Math.ceil(rateLimit.resetMs / 1000)),
+        },
+      });
+    }
     return jsonDenied(
       request,
       pathname,

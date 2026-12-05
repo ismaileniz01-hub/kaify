@@ -72,7 +72,9 @@ async function* withChatIdempotency(
       if (chunk.event === "done") {
         const data = chunk.data as Record<string, unknown>;
         replay = {
-          assistantText,
+          // K-046: streamed deltas may differ from the final, checked reply;
+          // done.content is the text that was stored.
+          assistantText: typeof data.content === "string" ? data.content : assistantText,
           messageId: (data.messageId as string | null) ?? null,
           userMessageId: (data.userMessageId as string | null) ?? null,
           messageType: (data.messageType as string | null) ?? null,

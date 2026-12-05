@@ -23,6 +23,8 @@ const CLIENT_EVENTS = new Set<ProductEventName>([
   "native.deep_link_resolved",
   "native.deep_link_failed",
   "signup.started",
+  // K-135: SignupWizard sends this on /signup; it was refused with a 403.
+  "onboarding.started",
   "onboarding.step_viewed",
   "onboarding.step_skipped",
   "session.weekly_review_viewed",

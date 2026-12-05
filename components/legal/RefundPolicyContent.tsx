@@ -7,5 +7,10 @@ import { useLang } from "@/lib/lang-context";
 
 export function RefundPolicyContent() {
   const { lang } = useLang();
-  return <LegalDocumentContent document={lang === "tr" ? REFUND_DOCUMENT_TR : REFUND_DOCUMENT} />;
+  return (
+    <LegalDocumentContent
+      document={lang === "tr" ? REFUND_DOCUMENT_TR : REFUND_DOCUMENT}
+      lang={lang === "tr" ? "tr" : "en"}
+    />
+  );
 }

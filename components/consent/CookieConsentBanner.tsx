@@ -178,7 +178,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => choose(analytics && !gpc ? "accepted" : "rejected")}
-              className="min-h-11 flex-1 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 sm:flex-none"
+              className="min-h-11 flex-1 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 sm:flex-none"
             >
               {t("cookies.prefs.save")}
             </button>
@@ -202,7 +202,7 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className="min-h-11 flex-1 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 sm:flex-none"
+            className="min-h-11 flex-1 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 sm:flex-none"
           >
             {t("cookies.banner.accept")}
           </button>

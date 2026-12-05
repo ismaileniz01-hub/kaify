@@ -13,6 +13,7 @@ export function CookiePolicyContent() {
       <CookiePreferencesButton className="mb-6 rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-200 hover:bg-white/5" />
       <LegalDocumentContent
         document={lang === "tr" ? COOKIES_DOCUMENT_TR : COOKIES_DOCUMENT}
+      lang={lang === "tr" ? "tr" : "en"}
       />
     </>
   );

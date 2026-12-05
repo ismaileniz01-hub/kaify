@@ -16,6 +16,11 @@ export function encodeSseChunk(chunk: SseChunk): string {
   return `event: ${chunk.event}\ndata: ${JSON.stringify(chunk.data)}\n\n`;
 }
 
+/** SSE comment line: clients ignore it; proxies see bytes flowing. */
+export const SSE_PING = ": ping\n\n";
+/** K-046: keep-alive while the server is still preparing or repairing a reply. */
+export const SSE_PING_INTERVAL_MS = 15_000;
+
 export function createSseResponse(
   generator: AsyncGenerator<SseChunk>,
   options?: {
@@ -33,6 +38,19 @@ export function createSseResponse(
 
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
+      // K-046: the first byte goes out at once instead of after the whole
+      // preflight, and a ping every 15 s keeps idle proxies from cutting
+      // the stream while a reply is being checked or repaired.
+      const ping = () => {
+        if (detached) return;
+        try {
+          controller.enqueue(encoder.encode(SSE_PING));
+        } catch {
+          // closed or client gone; the read loop handles it
+        }
+      };
+      ping();
+      const keepAlive = setInterval(ping, SSE_PING_INTERVAL_MS);
       try {
         for (;;) {
           const { value, done } = await iterator.next();
@@ -59,6 +77,7 @@ export function createSseResponse(
           // Controller may already be closed.
         }
       } finally {
+        clearInterval(keepAlive);
         try {
           controller.close();
         } catch {

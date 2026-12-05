@@ -59,7 +59,8 @@ import {
 } from "@/lib/chat/message-lifecycle";
 import { consumeAlexDraft } from "@/lib/chat/alex-draft";
 import {
-  dequeueOfflineChats,
+  flushOfflineChats,
+  peekOfflineChats,
   enqueueOfflineChat,
   offlineQueueCount,
 } from "@/lib/chat/offline-queue";
@@ -234,9 +235,12 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const streamTextRef = useRef("");
   const streamRafRef = useRef<number | null>(null);
   const transferredPreviewRef = useRef<Set<string>>(new Set());
-  const sendTextMessageRef = useRef<(text: string) => Promise<void>>(
-    async () => undefined,
-  );
+  const sendTextMessageRef = useRef<
+    (text: string, options?: { fromQueue?: boolean }) => Promise<boolean>
+  >(async () => false);
+  /** Synchronous guard: `sending` state is stale inside the queue flush loop. */
+  const sendingRef = useRef(false);
+  const flushingRef = useRef(false);
   const [queueNotice, setQueueNotice] = useState(false);
   const pendingDeleteTimerRef = useRef<number | null>(null);
   /** Collapsed by default so the pinned card never crowds the thread. */
@@ -329,14 +333,20 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
 
   useEffect(() => {
     setQueueNotice(offlineQueueCount(coachId) > 0);
+    // K-074: send queued messages one by one and drop each only after the
+    // server accepted it; stop at the first failure and keep the rest.
     const flush = () => {
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
-      const queued = dequeueOfflineChats(coachId);
-      if (queued.length === 0) return;
-      setQueueNotice(false);
+      if (flushingRef.current || peekOfflineChats(coachId).length === 0) return;
+      flushingRef.current = true;
       void (async () => {
-        for (const item of queued) {
-          await sendTextMessageRef.current(item.text);
+        try {
+          await flushOfflineChats(coachId, (text) =>
+            sendTextMessageRef.current(text, { fromQueue: true }),
+          );
+        } finally {
+          flushingRef.current = false;
+          setQueueNotice(offlineQueueCount(coachId) > 0);
         }
       })();
     };
@@ -345,21 +355,26 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     return () => window.removeEventListener("online", flush);
   }, [coachId]);
 
+  /** Resolves true once the server accepted the message (K-074). */
   const sendTextMessage = async (
     text: string,
     options?: {
       existingUserMsgId?: string;
       idempotencyKey?: string;
+      fromQueue?: boolean;
     },
-  ) => {
-    if (!text || sending) return;
+  ): Promise<boolean> => {
+    if (!text || sendingRef.current) return false;
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (options?.fromQueue) return false;
       enqueueOfflineChat(coachId, text);
       setQueueNotice(true);
       setError(t("chat.queued"));
-      return;
+      return false;
     }
 
+    sendingRef.current = true;
+    let accepted = false;
     setSending(true);
     setError(null);
     setErrorUpgrade(false);
@@ -455,6 +470,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             });
           },
           onDone: (data) => {
+            accepted = true;
             if (streamRafRef.current !== null) {
               cancelAnimationFrame(streamRafRef.current);
               streamRafRef.current = null;
@@ -524,6 +540,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
               return;
             }
             if (isSoftCoachFailure(code, details)) {
+              accepted = true;
               if (streamRafRef.current !== null) {
                 cancelAnimationFrame(streamRafRef.current);
                 streamRafRef.current = null;
@@ -562,8 +579,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
       failUserMessage();
     } finally {
       onCoachTyping?.(false);
+      sendingRef.current = false;
       setSending(false);
     }
+    return accepted;
   };
 
   sendTextMessageRef.current = sendTextMessage;
@@ -1146,16 +1165,30 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
                   }
                 >
                   {selectingDelete && canSelect && (
-                    <span
-                      aria-hidden
-                      className={`mb-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border ${
-                        selected
-                          ? "border-emerald-400 bg-emerald-500 text-white"
-                          : "border-zinc-500 bg-transparent"
-                      }`}
+                    // K-080: a real checkbox, so keyboard and screen-reader
+                    // users can pick messages to delete (44px target).
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={selected}
+                      aria-label={t("chat.delete.select_message", { author: authorLabel })}
+                      onClick={(event) => {
+                        event.stopPropagation();
+                        toggleDeleteSelect(msg.id);
+                      }}
+                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
                     >
-                      {selected ? <Check className="h-3 w-3" /> : null}
-                    </span>
+                      <span
+                        aria-hidden
+                        className={`flex h-5 w-5 items-center justify-center rounded-full border ${
+                          selected
+                            ? "border-emerald-400 bg-emerald-500 text-white"
+                            : "border-zinc-500 bg-transparent"
+                        }`}
+                      >
+                        {selected ? <Check className="h-3 w-3" /> : null}
+                      </span>
+                    </button>
                   )}
                   {isCoach && (
                     <ChatAvatarSlot>
@@ -1273,7 +1306,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
                           {isCoach && !msg.streaming && msg.id && !String(msg.id).startsWith("local-") ? (
                             <button
                               type="button"
-                              className="mt-1 text-[10px] font-medium text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
+                              className="mt-1 inline-flex min-h-6 min-w-6 items-center rounded px-1.5 text-xs font-medium text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
                               onClick={() => void reportCoachMessage(msg.id, msg.text)}
                             >
                               {t("chat.message.report")}

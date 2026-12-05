@@ -1,8 +1,9 @@
 import { createHmac, timingSafeEqual } from "crypto";
 import { type NextRequest, type NextResponse } from "next/server";
 import { ApiError } from "@/lib/api/errors";
-import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { requestAccessToken, requireMfaIfEnrolled } from "@/lib/auth/mfa-server";
+import { resolveServerAuth } from "@/lib/supabase/server";
+import { assertAal2IfEnrolled } from "@/lib/auth/mfa-server";
+import { decodeJwtPayload } from "@/lib/auth/session-max-age";
 
 export const STEP_UP_COOKIE = "kaify_stepup";
 /** Fresh login or OTP step-up is valid for this long. */
@@ -91,13 +92,10 @@ export function attachStepUpCookie(
  * from the session token's `amr` entries, not the account's last_sign_in_at,
  * which a sign-in on any other device would refresh (K-091).
  */
-async function hasFreshSignIn(userId: string): Promise<boolean> {
-  const supabase = await createServerSupabaseClient();
-  const token = await requestAccessToken(supabase);
-  if (!token) return false;
-  const { data, error } = await supabase.auth.getClaims(token);
-  if (error || !data || data.claims.sub !== userId) return false;
-  const amr: unknown[] = Array.isArray(data.claims.amr) ? data.claims.amr : [];
+function hasFreshSignIn(accessToken: string): boolean {
+  // GoTrue validated this exact token in resolveServerAuth, so its claims hold.
+  const claims = decodeJwtPayload(accessToken);
+  const amr: unknown[] = Array.isArray(claims?.amr) ? claims.amr : [];
   const signedInAt = Math.max(
     0,
     ...amr.map((entry) => {
@@ -118,18 +116,19 @@ export async function requireSensitiveActionAuth(
   user: { id: string },
   request: NextRequest,
 ): Promise<void> {
-  await requireMfaIfEnrolled();
-
-  const supabase = await createServerSupabaseClient();
-  const { data: factors } = await supabase.auth.mfa.listFactors();
-  const hasTotp = (factors?.totp ?? []).some((f) => f.status === "verified");
-  if (hasTotp) {
-    // AAL2 already enforced by requireMfaIfEnrolled.
+  // K-050: one GoTrue call gives the token, its claims and the factors.
+  const auth = await resolveServerAuth();
+  if (!auth || auth.id !== user.id) {
+    throw new ApiError("FORBIDDEN", "MFA durumu doğrulanamadı.");
+  }
+  assertAal2IfEnrolled(auth);
+  if (auth.verifiedTotp) {
+    // AAL2 already enforced above.
     return;
   }
 
   if (hasValidStepUpCookie(request, user.id)) return;
-  if (await hasFreshSignIn(user.id)) return;
+  if (hasFreshSignIn(auth.accessToken)) return;
 
   throw new ApiError(
     "STEP_UP_REQUIRED",

@@ -52,7 +52,7 @@ export function WeeklyChart({ stepsData }: { stepsData?: StepsPoint[] }) {
                 onClick={() => setPeriod(item)}
                 className={`rounded-full px-2.5 py-1 text-[10px] font-medium transition ${
                   period === item
-                    ? "bg-purple-500 text-white shadow-sm shadow-purple-500/40"
+                    ? "bg-purple-600 text-white shadow-sm shadow-purple-500/40"
                     : "text-zinc-500 hover:text-zinc-300 disabled:text-zinc-700 disabled:hover:text-zinc-700"
                 }`}
               >

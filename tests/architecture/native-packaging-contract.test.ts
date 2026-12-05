@@ -112,7 +112,9 @@ describe("native local packaging contract", () => {
     expect(source("native-app/src/enter-kaify.ts")).not.toContain(
       "native-entry#",
     );
-    expect(serverAuth).toContain("supabase.auth.getUser(bearerToken");
+    // K-050: the Bearer token (else the cookie session's) is what GoTrue validates.
+    expect(serverAuth).toContain("bearerToken ||");
+    expect(serverAuth).toContain("supabase.auth.getUser(accessToken)");
     expect(middleware).toContain("Access-Control-Allow-Origin");
     expect(middleware).toContain("isNativeShellOrigin");
   });

@@ -864,8 +864,17 @@ html[data-keyboard-open] .chat-composer {
   accent-color: #a855f7;
 }
 
+/* K-129: native checkboxes were 13x13 px. Zero specificity, so any class
+   on a custom checkbox still wins. */
+:where(input[type="checkbox"]) {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  accent-color: #a855f7;
+}
+
 .auth-legal-consent__text {
-  font-size: 0.72rem;
+  font-size: 0.8125rem;
   line-height: 1.45;
   color: rgb(161 161 170);
 }
@@ -930,7 +939,9 @@ html[data-keyboard-open] .chat-composer {
 
   .phone-shell {
     max-width: 420px;
-    min-height: 844px;
+    /* K-072: min-height above max-height wins, so on 1366x768 laptops the
+       shell grew past the viewport and hid the header and back button. */
+    min-height: min(844px, 90dvh);
     max-height: 90dvh;
     border-radius: 2.5rem;
     border: 1px solid #1f1f1f;
@@ -3512,6 +3523,17 @@ html:not([data-theme="light"]) .text-zinc-600 {
 
 /* Reduced motion — animasyonları kapat */
 @media (prefers-reduced-motion: reduce) {
+  /* K-126: everything, not only the classes listed below — the landing page
+     alone had 11 endless animations outside the list. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   *:active,
   button:active,
   a:active,
@@ -4413,6 +4435,12 @@ html:not([data-theme="light"]) .text-zinc-600 {
   background: rgba(8, 4, 16, 0.8);
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-x: contain;
+}
+
+/* K-128: visible focus on the scrollable comparison table. */
+.pricing-table-wrap:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
 }
 
 .pricing-table {

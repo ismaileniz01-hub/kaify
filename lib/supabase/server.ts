@@ -53,14 +53,24 @@ export async function createServerSupabaseClient(): Promise<ServerSupabaseClient
   });
 }
 
-/**
- * Resolves the authenticated user from the server session.
- * Returns null when unauthenticated or when the session is invalid.
- */
-export async function getServerAuthUser(request?: Request): Promise<{
+/** The request's GoTrue-validated user, its access token and MFA state. */
+export type ServerAuth = {
   id: string;
   email: string | undefined;
-} | null> {
+  /** The exact token GoTrue vouched for in this call. */
+  accessToken: string;
+  /** The user has a verified TOTP factor (so AAL2 is required). */
+  verifiedTotp: boolean;
+};
+
+/**
+ * K-050: one GoTrue `/user` round trip per request. The token is read first
+ * (Bearer header, else the cookie session, refreshed if expired) and that
+ * exact token is validated, so its claims (aal, amr) can be trusted by the
+ * MFA checks, and the user's factors come back with the same response
+ * instead of from two more `/user` calls (listFactors + AAL lookup).
+ */
+export async function resolveServerAuth(request?: Request): Promise<ServerAuth | null> {
   const authorization =
     request?.headers.get("authorization")?.trim() ||
     (await headers()).get("authorization") ||
@@ -76,25 +86,45 @@ export async function getServerAuthUser(request?: Request): Promise<{
         },
       })
     : await createServerSupabaseClient();
+  const accessToken =
+    bearerToken ||
+    (await supabase.auth.getSession()).data.session?.access_token ||
+    "";
+  if (!accessToken) {
+    return null;
+  }
+
   const {
     data: { user },
     error,
-  } = await supabase.auth.getUser(bearerToken || undefined);
+  } = await supabase.auth.getUser(accessToken);
 
   if (error || !user) {
     return null;
   }
 
-  const accessToken =
-    bearerToken ||
-    (await supabase.auth.getSession()).data.session?.access_token ||
-    "";
-  if (accessToken && isSessionPastMaxAge(accessToken)) {
+  if (isSessionPastMaxAge(accessToken)) {
     return null;
   }
 
   return {
     id: user.id,
     email: user.email,
+    accessToken,
+    verifiedTotp: (user.factors ?? []).some(
+      (factor) => factor.factor_type === "totp" && factor.status === "verified",
+    ),
   };
+}
+
+/**
+ * Resolves the authenticated user from the server session.
+ * Returns null when unauthenticated or when the session is invalid.
+ */
+export async function getServerAuthUser(request?: Request): Promise<{
+  id: string;
+  email: string | undefined;
+} | null> {
+  const auth = await resolveServerAuth(request);
+  return auth ? { id: auth.id, email: auth.email } : null;
 }

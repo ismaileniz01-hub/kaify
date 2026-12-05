@@ -649,6 +649,7 @@ export default function SettingsPage() {
                                   value={langSearch}
                                   onChange={(e) => setLangSearch(e.target.value)}
                                   placeholder={`${t("settings.lang")}...`}
+                                  aria-label={t("settings.lang")}
                                   autoFocus
                                   className="w-full rounded-lg border border-white/5 bg-white/[0.03] py-1.5 pl-7 pr-2 text-xs text-zinc-200 outline-none placeholder:text-zinc-600 focus:border-purple-500/40"
                                 />
@@ -693,6 +694,7 @@ export default function SettingsPage() {
                     )}
                     {item.type === "select" && item.label === "settings.unit" && (
                       <select
+                        aria-label={t("settings.unit")}
                         value={unit === "metric" ? "settings.unit.metric" : "settings.unit.imperial"}
                         onChange={(e) => {
                           const next = e.target.value === "settings.unit.metric" ? "metric" : "imperial";

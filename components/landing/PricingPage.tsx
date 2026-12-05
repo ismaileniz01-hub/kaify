@@ -49,14 +49,14 @@ function FeatureValue({
 }) {
   if (value === true) {
     return (
-      <span className="pricing-check" aria-label={includedLabel}>
+      <span className="pricing-check" role="img" aria-label={includedLabel}>
         <Check className="h-4 w-4" strokeWidth={2.5} />
       </span>
     );
   }
   if (value === false) {
     return (
-      <span className="pricing-dash" aria-label={excludedLabel}>
+      <span className="pricing-dash" role="img" aria-label={excludedLabel}>
         <Minus className="h-4 w-4" />
       </span>
     );
@@ -239,9 +239,10 @@ export function PricingPage() {
     portalError,
   } = useBillingPortal();
 
-  // Defense in depth: NativeAppEntry redirects this route to /login. Until
-  // native detection completes, never paint prices or an external purchase CTA.
-  if (native !== false) {
+  // Defense in depth: middleware and NativeAppEntry send the store app to
+  // /login. Browsers get the full page in the server HTML (K-083): only a
+  // confirmed native shell hides prices and the external purchase CTA.
+  if (native === true) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-black">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-purple-400" />
@@ -486,7 +487,13 @@ export function PricingPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={120} className="mt-12">
-              <div className="pricing-table-wrap">
+              {/* K-128: a scrollable region keyboard users can focus and scroll. */}
+              <div
+                className="pricing-table-wrap"
+                role="region"
+                aria-label={t("pricing.comparison.title")}
+                tabIndex={0}
+              >
                 <table className="pricing-table">
                   <thead>
                     <tr>

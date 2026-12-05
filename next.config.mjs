@@ -48,6 +48,9 @@ const nextConfig = {
   images: {
     unoptimized: isCapacitorBuild,
     formats: ["image/avif", "image/webp"],
+    // K-119: optimized images were cached for 60 s; public/ images are not
+    // content-hashed, so a week (not a year) keeps updates reachable.
+    minimumCacheTTL: 604800,
     remotePatterns: [
       {
         protocol: "https",
@@ -92,6 +95,16 @@ const nextConfig = {
                 ...securityHeaders,
               ],
             },
+            {
+              // K-119: public/ images and video were served with max-age=0.
+              source: "/:all*(png|jpg|jpeg|webp|avif|svg|gif|ico|mp4|webm)",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=604800, stale-while-revalidate=86400",
+                },
+              ],
+            },
             { source: "/(.*)", headers: securityHeaders },
           ];
         },
@@ -100,6 +113,10 @@ const nextConfig = {
             { source: "/terms&conditions", destination: "/terms", permanent: true },
             { source: "/index.html", destination: "/", permanent: true },
           ];
+        },
+        // K-134: browsers ask for /favicon.ico on their own; it was a 404.
+        async rewrites() {
+          return [{ source: "/favicon.ico", destination: "/favicon-32.png" }];
         },
       }
     : {}),

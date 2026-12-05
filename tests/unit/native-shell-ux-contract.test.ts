@@ -84,12 +84,13 @@ describe("chrome haptics and 44px targets (wave B)", () => {
 
 describe("wave C+D native UX remaining gaps", () => {
   it("closes custom sheets on Android back", () => {
-    expect(source("components/analytics/CalorieHistorySheet.tsx")).toContain(
-      'data-app-overlay="open"',
-    );
-    expect(source("components/library/ExerciseDetailSheet.tsx")).toContain(
-      'data-app-overlay="open"',
-    );
+    // K-070: these sheets now render through MotionDialog, which carries the
+    // overlay marker and its own Android back listener.
+    const dialog = source("components/ui/MotionDialog.tsx");
+    expect(dialog).toContain('data-app-overlay="open"');
+    expect(dialog).toContain("ANDROID_BACK_EVENT");
+    expect(source("components/analytics/CalorieHistorySheet.tsx")).toContain("<MotionDialog");
+    expect(source("components/library/ExerciseDetailSheet.tsx")).toContain("<MotionDialog");
     expect(source("components/market/DailyChestOpening.tsx")).toContain(
       'data-app-overlay="open"',
     );

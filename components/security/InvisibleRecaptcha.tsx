@@ -17,7 +17,14 @@ export function InvisibleRecaptcha({
 }) {
   const key = siteKey();
   if (!key) return null;
-  return <ReCAPTCHA ref={captchaRef} sitekey={key} size="invisible" />;
+  // K-136: the fixed bottom-right badge covered the consent text on mobile
+  // /signup. "inline" keeps Google's required badge in the page flow, after
+  // the form, where it overlaps nothing.
+  return (
+    <div className="flex justify-center">
+      <ReCAPTCHA ref={captchaRef} sitekey={key} size="invisible" badge="inline" />
+    </div>
+  );
 }
 
 export function useInvisibleRecaptchaRef() {

@@ -61,6 +61,7 @@ import {
   coachRetryLine,
   isSoftCoachFailure,
   isUsableCoachReply,
+  looksLikeUnsafeCoachText,
   scrubAlexGenderedAddress,
   sanitizeCoachVisibleText,
 } from "@/lib/kaios/coach-retry";
@@ -598,7 +599,9 @@ async function* streamKaiosCoachReply(
     if (!coachId) {
       throw new ApiError("VALIDATION_ERROR", aiCopy(locale, "invalid_coach"));
     }
-    await getCoachOrThrow(params.coachId);
+    // K-047: the coach lookup joins the context reads below (one wave).
+    const coachLookup = getCoachOrThrow(params.coachId);
+    coachLookup.catch(() => {});
 
     const cleanMessage = sanitizeUserText(params.message);
     const injection = detectInjectionSignals(cleanMessage);
@@ -614,8 +617,9 @@ async function* streamKaiosCoachReply(
       }
     }
 
-    const [profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow] =
+    const [, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow] =
       await Promise.all([
+        coachLookup,
         getProfileLocaleAndSafety(admin, params.userId),
         getCoachingState(admin, params.userId),
         getRecentMemories(params.userId, 24),
@@ -769,6 +773,13 @@ async function* streamKaiosCoachReply(
     );
 
     const out: { meta?: OrchestrateResultMeta } = {};
+    // K-046: the orchestrator's visible deltas (canary- and envelope-checked)
+    // go to the client as they arrive. The reply is still sanitized and, if
+    // needed, repaired below; done.content carries that final text and the
+    // client shows it in place of the streamed one. Forwarding stops for good
+    // once the text so far looks unsafe.
+    let streamedToClient = false;
+    let streamHeld = false;
     for await (const chunk of orchestrateCoachChat(
       {
         userId: params.userId,
@@ -791,6 +802,14 @@ async function* streamKaiosCoachReply(
             ? String((chunk.data as { content: string }).content)
             : "";
         assistantText += content;
+        if (content && !streamHeld) {
+          if (looksLikeUnsafeCoachText(assistantText)) {
+            streamHeld = true;
+          } else {
+            streamedToClient = true;
+            yield { event: "delta", data: { content } };
+          }
+        }
       }
       if (chunk.event === "error") {
         const data =
@@ -954,10 +973,12 @@ async function* streamKaiosCoachReply(
       throw new ApiError("INTERNAL_ERROR", aiCopy(locale, "reply_not_saved"));
     }
 
-    yield {
-      event: "delta",
-      data: { content: assistantText },
-    };
+    if (!streamedToClient) {
+      yield {
+        event: "delta",
+        data: { content: assistantText },
+      };
+    }
 
     if (inserted?.id && meta.confirmation?.pendingId) {
       await linkPendingConfirmationToMessage({

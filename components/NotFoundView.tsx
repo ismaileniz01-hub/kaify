@@ -19,7 +19,7 @@ export function NotFoundView() {
       </p>
       <Link
         href="/welcome"
-        className="mt-6 rounded-full bg-purple-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-400"
+        className="mt-6 rounded-full bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-purple-700"
       >
         {t("error.not_found.home")}
       </Link>

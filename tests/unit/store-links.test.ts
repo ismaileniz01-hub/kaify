@@ -2,7 +2,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { NATIVE_APP_ID, NATIVE_URL_SCHEME } from "@/lib/app-url";
-import { PLAY_STORE_URL, APP_STORE_URL } from "@/lib/marketing/store-links";
+import {
+  APP_STORE_URL,
+  PLAY_STORE_LISTING_URL,
+  PLAY_STORE_URL,
+} from "@/lib/marketing/store-links";
 import {
   NATIVE_CHECKOUT_RETURN_URL,
   POST_SIGNUP_CHECKOUT_URL,
@@ -25,8 +29,8 @@ function read(relativePath: string): string {
 describe("store package id alignment", () => {
   it("Play Store URL uses org.kaifyai.app", () => {
     expect(NATIVE_APP_ID).toBe(CANONICAL_APP_ID);
-    expect(PLAY_STORE_URL).toContain(`id=${NATIVE_APP_ID}`);
-    expect(PLAY_STORE_URL).not.toContain(LEGACY_APP_ID);
+    expect(PLAY_STORE_LISTING_URL).toContain(`id=${NATIVE_APP_ID}`);
+    expect(PLAY_STORE_LISTING_URL).not.toContain(LEGACY_APP_ID);
   });
 
   it("Capacitor, Android, and iOS identities match org.kaifyai.app", () => {
@@ -83,8 +87,10 @@ describe("store package id alignment", () => {
     );
   });
 
-  it("App Store URL is overridable and non-empty", () => {
-    expect(APP_STORE_URL).toMatch(/^https:\/\//);
+  it("store URLs stay unset until a listing exists (K-085)", () => {
+    for (const url of [APP_STORE_URL, PLAY_STORE_URL]) {
+      if (url !== null) expect(url).toMatch(/^https:\/\//);
+    }
   });
 
   it("web pricing URL is on the canonical site", () => {

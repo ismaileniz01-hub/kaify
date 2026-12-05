@@ -110,7 +110,7 @@ export function HealthStepsSection() {
                     type="button"
                     disabled={busy}
                     onClick={() => void handleSync()}
-                    className="min-h-11 rounded-full bg-purple-500 px-4 text-xs font-semibold text-white disabled:opacity-50"
+                    className="min-h-11 rounded-full bg-purple-600 px-4 text-xs font-semibold text-white disabled:opacity-50"
                   >
                     {t("analytics.refresh")}
                   </button>
@@ -131,7 +131,7 @@ export function HealthStepsSection() {
                     requestStepAccessNow();
                     void handleConnect();
                   }}
-                  className="min-h-11 rounded-full bg-purple-500 px-4 text-xs font-semibold text-white disabled:opacity-50"
+                  className="min-h-11 rounded-full bg-purple-600 px-4 text-xs font-semibold text-white disabled:opacity-50"
                 >
                   {t("health.steps.connect")}
                 </button>

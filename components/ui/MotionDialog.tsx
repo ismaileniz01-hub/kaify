@@ -9,6 +9,7 @@ import {
   type ReactNode,
   type TouchEvent,
 } from "react";
+import { createPortal } from "react-dom";
 import { usePresence } from "@/lib/motion/use-presence";
 import { hapticSelection } from "@/lib/native/haptics";
 import { ANDROID_BACK_EVENT } from "@/lib/native/app-back-stack";
@@ -45,6 +46,10 @@ export function MotionDialog({
   footer,
 }: MotionDialogProps) {
   const { mounted, state } = usePresence(open);
+  // K-070/K-075: render into <body>. Inline, a transformed ancestor (entry
+  // animations) becomes the containing block of `position: fixed`, so the
+  // dialog opened off-screen or under the bottom navigation.
+  const [host, setHost] = useState<HTMLElement | null>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
   const onCloseRef = useRef(onClose);
@@ -60,6 +65,10 @@ export function MotionDialog({
   });
 
   useEffect(() => {
+    setHost(document.body);
+  }, []);
+
+  useEffect(() => {
     if (!open) {
       dragStartY.current = null;
       dragOffsetRef.current = 0;
@@ -70,8 +79,11 @@ export function MotionDialog({
     }
   }, [open, variant]);
 
+  // K-078: wait for the panel to exist. Keyed on `open` alone, the effect ran
+  // before the panel mounted, so focus and inert never applied.
+  const panelReady = open && mounted && host !== null;
   useEffect(() => {
-    if (!open) return;
+    if (!panelReady) return;
     previousFocusRef.current = document.activeElement as HTMLElement | null;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -154,9 +166,9 @@ export function MotionDialog({
       window.removeEventListener(ANDROID_BACK_EVENT, onAndroidBack);
       previousFocusRef.current?.focus();
     };
-  }, [open]);
+  }, [panelReady]);
 
-  if (!mounted) return null;
+  if (!mounted || !host) return null;
 
   const handleBackdrop = (event: MouseEvent<HTMLDivElement>) => {
     if (
@@ -207,7 +219,7 @@ export function MotionDialog({
         }
       : undefined;
 
-  return (
+  return createPortal(
     <div
       data-app-overlay="open"
       className={`motion-overlay fixed inset-0 flex justify-center bg-black/70 backdrop-blur-sm ${
@@ -248,6 +260,7 @@ export function MotionDialog({
         </div>
         {footer ? <div className="motion-dialog__footer">{footer}</div> : null}
       </div>
-    </div>
+    </div>,
+    host,
   );
 }

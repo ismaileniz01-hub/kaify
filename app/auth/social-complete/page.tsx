@@ -1,7 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SOCIAL_EMAIL_MESSAGE } from "@/lib/auth/social-email";
+import { useLang } from "@/lib/lang-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
 /**
@@ -9,13 +11,17 @@ import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
  * session stays: the popup tells the signup page (which shares the session)
  * and closes; without a popup it returns to /signup signed in.
  */
+type SocialStatus = "signing_in" | "unavailable" | "close_window" | "no_email";
+
+/** K-132: translated copy, and a way back when it does not work out. */
 export default function SocialCompletePage() {
-  const [message, setMessage] = useState("Signing you in…");
+  const { t } = useLang();
+  const [status, setStatus] = useState<SocialStatus>("signing_in");
 
   useEffect(() => {
     const supabase = tryCreateBrowserSupabaseClient();
     if (!supabase) {
-      setMessage("Sign-in is unavailable.");
+      setStatus("unavailable");
       return;
     }
 
@@ -43,7 +49,7 @@ export default function SocialCompletePage() {
         }
         if (canMessage) {
           window.close();
-          setMessage("You can close this window.");
+          setStatus("close_window");
           return;
         }
         window.location.replace("/signup");
@@ -58,7 +64,7 @@ export default function SocialCompletePage() {
     });
 
     const timer = window.setTimeout(() => {
-      if (!done) setMessage("We could not read an email from that account.");
+      if (!done) setStatus("no_email");
     }, 12000);
 
     return () => {
@@ -68,8 +74,13 @@ export default function SocialCompletePage() {
   }, []);
 
   return (
-    <main className="flex min-h-dvh items-center justify-center bg-black px-6 text-center text-sm text-zinc-300">
-      <p>{message}</p>
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-black px-6 text-center text-sm text-zinc-300">
+      <p role="status">{t(`auth.social.${status}`)}</p>
+      {status === "unavailable" || status === "no_email" ? (
+        <Link href="/signup" className="rounded-full border border-white/15 px-4 py-2 text-zinc-100 hover:bg-white/5">
+          {t("auth.social.back_to_signup")}
+        </Link>
+      ) : null}
     </main>
   );
 }

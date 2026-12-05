@@ -8,7 +8,7 @@ import { setAlexDraft } from "@/lib/chat/alex-draft";
 import { useLang } from "@/lib/lang-context";
 import type { ExerciseGroupId } from "@/lib/exercise-library";
 import { InlineAlert } from "@/components/InlineAlert";
-import { useAndroidBackClose } from "@/hooks/useAndroidBackClose";
+import { MotionDialog } from "@/components/ui/MotionDialog";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 
 type Place = "gym" | "home";
@@ -27,7 +27,6 @@ export function ExerciseDetailSheet({
   onClose,
 }: Props) {
   const { t } = useLang();
-  useAndroidBackClose(true, onClose);
   useScrollFocusedInputIntoView();
   const router = useRouter();
   const [confirming, setConfirming] = useState(false);
@@ -78,18 +77,45 @@ export function ExerciseDetailSheet({
     router.push("/chat/alex");
   };
 
-  return (
-    <div
-      data-app-overlay="open"
-      className="keyboard-overlay fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-4 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1rem)] sm:items-center"
-    >
-      <div
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="exercise-detail-title"
-        className="flex max-h-[min(90dvh,calc(100dvh-var(--safe-top)-var(--safe-bottom)-2rem))] w-full max-w-sm flex-col overflow-hidden rounded-3xl border border-white/10 bg-zinc-950 shadow-2xl"
+  // K-070: MotionDialog portals to <body> (the inline overlay opened off-screen
+  // under the list's transformed entry animation) and handles ESC, backdrop,
+  // focus trap and the Android back button.
+  const footer = (
+    <div className="flex flex-col gap-2">
+      <button
+        type="button"
+        data-keyboard-cta
+        disabled={saving || done}
+        onClick={() => void handleDidThis()}
+        className="min-h-11 rounded-full bg-emerald-500 px-4 text-sm font-bold text-zinc-950 disabled:opacity-50"
       >
-        <div className="min-h-0 flex-1 overflow-y-auto p-5" data-sheet-scroll="">
+        {done
+          ? t("library.did_this.done")
+          : confirming
+            ? t("library.did_this.confirm")
+            : t("library.did_this")}
+      </button>
+      <button
+        type="button"
+        onClick={handleAskAlex}
+        className="min-h-11 rounded-full border border-white/15 px-4 text-sm font-semibold text-white"
+      >
+        {t("library.ask_alex")}
+      </button>
+    </div>
+  );
+
+  return (
+    <MotionDialog
+      open
+      onClose={onClose}
+      labelledBy="exercise-detail-title"
+      variant="sheet"
+      className="z-50"
+      panelClassName="w-full max-w-sm rounded-t-3xl border border-white/10 bg-zinc-950 shadow-2xl sm:rounded-3xl"
+      footer={<div className="border-t border-white/10 p-4">{footer}</div>}
+    >
+        <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-300">
@@ -167,30 +193,6 @@ export function ExerciseDetailSheet({
           <InlineAlert className="mt-3" variant="error" message={error} />
         ) : null}
         </div>
-
-        <div className="flex flex-col gap-2 border-t border-white/10 p-4">
-          <button
-            type="button"
-            data-keyboard-cta
-            disabled={saving || done}
-            onClick={() => void handleDidThis()}
-            className="min-h-11 rounded-full bg-emerald-500 px-4 text-sm font-bold text-zinc-950 disabled:opacity-50"
-          >
-            {done
-              ? t("library.did_this.done")
-              : confirming
-                ? t("library.did_this.confirm")
-                : t("library.did_this")}
-          </button>
-          <button
-            type="button"
-            onClick={handleAskAlex}
-            className="min-h-11 rounded-full border border-white/15 px-4 text-sm font-semibold text-white"
-          >
-            {t("library.ask_alex")}
-          </button>
-        </div>
-      </div>
-    </div>
+    </MotionDialog>
   );
 }

@@ -115,6 +115,13 @@ export type KeyboardSourceLoader = () => Promise<KeyboardEventSource | null>;
 
 async function loadCapacitorKeyboard(): Promise<KeyboardEventSource | null> {
   try {
+    // K-135: on the web the Keyboard plugin has no implementation and its
+    // listener promise rejects outside our try (an uncaught error on /login
+    // and /signup). Only load it where Capacitor actually provides it.
+    const { Capacitor } = await import("@capacitor/core");
+    if (!Capacitor.isNativePlatform() || !Capacitor.isPluginAvailable("Keyboard")) {
+      return null;
+    }
     const { Keyboard } = await import("@capacitor/keyboard");
     return Keyboard as unknown as KeyboardEventSource;
   } catch {

@@ -16,10 +16,20 @@ const ThemeContext = createContext<ThemeContextType>({
   toggleTheme: () => {},
 });
 
+/**
+ * K-073: the light theme is not finished (coach replies white on pink, 1.16:1
+ * contrast on the security page). It stays off until every surface uses
+ * semantic colour tokens; a "light" choice saved by an older build is ignored.
+ */
+export const LIGHT_THEME_ENABLED = false;
+
+function normalizeTheme(value: string | null): Theme {
+  return LIGHT_THEME_ENABLED && value === "light" ? "light" : "dark";
+}
+
 function readStoredTheme(): Theme {
   if (typeof window === "undefined") return "dark";
-  const saved = localStorage.getItem("kaify-theme");
-  return saved === "light" || saved === "dark" ? saved : "dark";
+  return normalizeTheme(localStorage.getItem("kaify-theme"));
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -37,11 +47,11 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [theme]);
 
   const toggleTheme = useCallback(
-    () => setTheme((t) => (t === "dark" ? "light" : "dark")),
+    () => setTheme((t) => normalizeTheme(t === "dark" ? "light" : "dark")),
     [],
   );
 
-  const setThemeStable = useCallback((t: Theme) => setTheme(t), []);
+  const setThemeStable = useCallback((t: Theme) => setTheme(normalizeTheme(t)), []);
 
   const value = useMemo<ThemeContextType>(
     () => ({ theme, setTheme: setThemeStable, toggleTheme }),

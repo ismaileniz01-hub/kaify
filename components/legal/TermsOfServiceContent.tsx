@@ -10,6 +10,7 @@ export function TermsOfServiceContent() {
   return (
     <LegalDocumentContent
       document={lang === "tr" ? TERMS_DOCUMENT_TR : TERMS_DOCUMENT}
+      lang={lang === "tr" ? "tr" : "en"}
     />
   );
 }

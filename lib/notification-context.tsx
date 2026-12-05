@@ -6,6 +6,7 @@ import {
   useContext,
   useEffect,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -44,6 +45,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
   const knownIds = useRef<Set<string>>(new Set());
   const hasPrimed = useRef(false);
   const paintedUnread = useRef(false);
+  const lastSignature = useRef("");
 
   useLayoutEffect(() => {
     if (!isAuthenticated || paintedUnread.current) return;
@@ -58,7 +60,10 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       return;
     }
     inFlight.current = true;
-    setLoading(true);
+    // K-123: only the first load shows a spinner; a background poll that finds
+    // nothing new changes no state, so no consumer re-renders every minute.
+    const firstLoad = !hasPrimed.current;
+    if (firstLoad) setLoading(true);
     try {
       const res = await apiGet<NotificationListDTO>("/api/notifications");
       const incomingIds = new Set(res.items.map((n) => n.id));
@@ -66,9 +71,13 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
         hasPrimed.current &&
         res.items.some((n) => !knownIds.current.has(n.id) && !n.read);
 
-      setNotifications(res.items);
-      setUnreadCount(res.unreadCount);
-      writeCachedUnreadCount(res.unreadCount);
+      const signature = `${res.unreadCount}|${res.items.map((n) => `${n.id}:${n.read ? 1 : 0}`).join(",")}`;
+      if (signature !== lastSignature.current) {
+        lastSignature.current = signature;
+        setNotifications(res.items);
+        setUnreadCount(res.unreadCount);
+        writeCachedUnreadCount(res.unreadCount);
+      }
       knownIds.current = incomingIds;
       hasPrimed.current = true;
 
@@ -78,7 +87,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     } catch {
       // Silent: notifications are non-critical; keep last known state.
     } finally {
-      setLoading(false);
+      if (firstLoad) setLoading(false);
       inFlight.current = false;
     }
   }, [isAuthenticated]);
@@ -94,6 +103,7 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
       knownIds.current = new Set();
       hasPrimed.current = false;
       paintedUnread.current = false;
+      lastSignature.current = "";
       return;
     }
     // The unread badge is painted from cache. The list request waits until
@@ -145,10 +155,14 @@ export function NotificationProvider({ children }: { children: ReactNode }) {
     [refresh],
   );
 
+  // K-123: a stable value, so consumers re-render only when it changes.
+  const value = useMemo(
+    () => ({ notifications, unreadCount, loading, refresh, markAllRead, markRead }),
+    [notifications, unreadCount, loading, refresh, markAllRead, markRead],
+  );
+
   return (
-    <NotificationContext.Provider
-      value={{ notifications, unreadCount, loading, refresh, markAllRead, markRead }}
-    >
+    <NotificationContext.Provider value={value}>
       {children}
     </NotificationContext.Provider>
   );

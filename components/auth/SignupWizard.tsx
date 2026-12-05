@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -211,6 +211,17 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const progressTotal = flow.length + (includesPayment ? 1 : 0);
 
   const [stepIndex, setStepIndex] = useState(0);
+  // K-079: move focus to the new step's heading so screen readers announce it
+  // and keyboard users start at the top of the step (not on the first render).
+  const stepTitleRef = useRef<HTMLHeadingElement>(null);
+  const firstStepRenderRef = useRef(true);
+  useEffect(() => {
+    if (firstStepRenderRef.current) {
+      firstStepRenderRef.current = false;
+      return;
+    }
+    stepTitleRef.current?.focus({ preventScroll: false });
+  }, [stepIndex]);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
 
   useEffect(() => {
@@ -675,7 +686,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                     total: String(progressTotal),
                   })}
                 </p>
-                <h2 className="signup-wizard-title">{stepTitle}</h2>
+                <h2 ref={stepTitleRef} tabIndex={-1} className="signup-wizard-title outline-none">{stepTitle}</h2>
                 <p className="signup-wizard-subtitle">{stepSubtitle}</p>
               </div>
 
@@ -714,6 +725,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                           key={g}
                           type="button"
                           onClick={() => setGender(g)}
+                          aria-pressed={gender === g}
                           className={`signup-wizard-option ${
                             gender === g ? "signup-wizard-option--active" : ""
                           }`}
@@ -780,6 +792,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                       <button
                         type="button"
                         onClick={() => setUnitSystem("metric")}
+                        aria-pressed={unitSystem === "metric"}
                         className={`signup-unit-toggle__btn ${
                           unitSystem === "metric" ? "signup-unit-toggle__btn--active" : ""
                         }`}
@@ -789,6 +802,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                       <button
                         type="button"
                         onClick={() => setUnitSystem("imperial")}
+                        aria-pressed={unitSystem === "imperial"}
                         className={`signup-unit-toggle__btn ${
                           unitSystem === "imperial" ? "signup-unit-toggle__btn--active" : ""
                         }`}
@@ -902,6 +916,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                         key={goal}
                         type="button"
                         onClick={() => setPrimaryGoal(goal)}
+                        aria-pressed={primaryGoal === goal}
                         className={`signup-wizard-option signup-wizard-option--row ${
                           primaryGoal === goal ? "signup-wizard-option--active" : ""
                         }`}
@@ -920,6 +935,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                           key={level}
                           type="button"
                           onClick={() => setActivityLevel(level)}
+                          aria-pressed={activityLevel === level}
                           className={`signup-wizard-option signup-wizard-option--row ${
                             activityLevel === level ? "signup-wizard-option--active" : ""
                           }`}
@@ -994,6 +1010,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                           key={level}
                           type="button"
                           onClick={() => setExperienceLevel(level)}
+                          aria-pressed={experienceLevel === level}
                           className={`signup-wizard-option signup-wizard-option--row ${
                             experienceLevel === level ? "signup-wizard-option--active" : ""
                           }`}
@@ -1006,6 +1023,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                       <button
                         type="button"
                         onClick={() => setIsNatural(true)}
+                        aria-pressed={isNatural}
                         className={`signup-wizard-option signup-wizard-option--tile ${
                           isNatural
                             ? "signup-wizard-option--active signup-wizard-option--natural"
@@ -1018,6 +1036,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                       <button
                         type="button"
                         onClick={() => setIsNatural(false)}
+                        aria-pressed={!isNatural}
                         className={`signup-wizard-option signup-wizard-option--tile ${
                           !isNatural
                             ? "signup-wizard-option--active signup-wizard-option--enhanced"
@@ -1041,6 +1060,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                             key={pref}
                             type="button"
                             onClick={() => setDietaryPreference(pref)}
+                            aria-pressed={dietaryPreference === pref}
                             className={`signup-wizard-option ${
                               dietaryPreference === pref
                                 ? "signup-wizard-option--active"

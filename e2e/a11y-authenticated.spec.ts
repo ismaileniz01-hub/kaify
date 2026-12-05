@@ -20,7 +20,7 @@ const AUTH_ROUTES = [
   "/analytics",
   "/settings",
   "/leaderboard",
-  "/market",
+  "/trophy-road",
   "/myaccount",
   "/library",
   "/streak",

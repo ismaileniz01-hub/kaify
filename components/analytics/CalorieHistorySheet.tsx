@@ -3,7 +3,7 @@
 import type { CalorieDayDTO } from "@/lib/services/analytics.service";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
-import { useAndroidBackClose } from "@/hooks/useAndroidBackClose";
+import { MotionDialog } from "@/components/ui/MotionDialog";
 
 export function CalorieHistorySheet({
   days,
@@ -13,24 +13,21 @@ export function CalorieHistorySheet({
   onClose: () => void;
 }) {
   const { t, lang } = useLang();
-  useAndroidBackClose(true, onClose);
   const hasAny = days.some(
     (d) => d.caloriesConsumed > 0 || d.caloriesBurned > 0 || d.workoutsCompleted > 0,
   );
 
   return (
-    <div
-      data-app-overlay="open"
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 p-4 pt-[calc(var(--safe-top)+1rem)] pb-[calc(var(--safe-bottom)+1rem)] sm:items-center"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="calorie-history-title"
-      onClick={onClose}
+    // K-078: MotionDialog gives focus, inert background, ESC and a Tab trap.
+    <MotionDialog
+      open
+      onClose={onClose}
+      labelledBy="calorie-history-title"
+      variant="sheet"
+      className="z-50"
+      panelClassName="w-full max-w-md rounded-t-2xl border border-white/10 bg-zinc-950 shadow-2xl sm:rounded-2xl"
     >
-      <div
-        className="flex max-h-[min(90dvh,calc(100dvh-var(--safe-top)-var(--safe-bottom)-2rem))] w-full max-w-md flex-col overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 p-4 shadow-2xl"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="p-4">
         <div className="mb-3 flex items-center justify-between gap-2">
           <h2 id="calorie-history-title" className="text-sm font-semibold text-white">
             {t("analytics.history.title")}
@@ -91,6 +88,6 @@ export function CalorieHistorySheet({
           </ul>
         )}
       </div>
-    </div>
+    </MotionDialog>
   );
 }

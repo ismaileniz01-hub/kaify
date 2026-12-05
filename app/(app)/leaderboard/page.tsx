@@ -183,9 +183,15 @@ function PodiumStep({
   );
 }
 
+/** K-071: an error body (429, 5xx) used to be stored as data and crash the render. */
+function isCountryLeaderboardData(value: unknown): value is CountryLeaderboardData {
+  const v = value as Partial<CountryLeaderboardData> | null;
+  return Boolean(v) && Array.isArray(v?.leaderboard);
+}
+
 export default function LeaderboardPage() {
   const { t, lang } = useLang();
-  const { profile, isAuthenticated } = useSession();
+  const { profile, isAuthenticated, isLoading: sessionLoading } = useSession();
   const [data, setData] = useState<CountryLeaderboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -196,6 +202,9 @@ export default function LeaderboardPage() {
   useOfflineRetry(bumpRetry);
 
   useEffect(() => {
+    // K-071: on a cold load the session is still resolving; fetching the
+    // public board first raced the signed-in fetch.
+    if (sessionLoading) return;
     let cancelled = false;
     setLoading(true);
     setLoadError(null);
@@ -206,7 +215,13 @@ export default function LeaderboardPage() {
             ? AbortSignal.timeout(12_000)
             : undefined,
       })
-        .then((res) => res.json())
+        .then(async (res) => {
+          const json: unknown = await res.json().catch(() => null);
+          if (!res.ok || !isCountryLeaderboardData(json)) {
+            throw new Error("leaderboard_shape");
+          }
+          return json;
+        })
         .then((json) => {
           if (cancelled) return;
           setData(json);
@@ -228,6 +243,7 @@ export default function LeaderboardPage() {
     ])
       .then(([settings, result]) => {
         if (cancelled) return;
+        if (!Array.isArray(result?.leaderboard)) throw new Error("leaderboard_shape");
         setLeaderboardHidden(settings.leaderboardOptOut);
         const userCountry = profile?.countryCode?.toLowerCase() ?? null;
         const leaderboard: CountryEntry[] = result.leaderboard.map((row) => ({
@@ -258,7 +274,7 @@ export default function LeaderboardPage() {
     return () => {
       cancelled = true;
     };
-  }, [isAuthenticated, profile?.countryCode, retryTick, t]);
+  }, [sessionLoading, isAuthenticated, profile?.countryCode, retryTick, t]);
 
   return (
     <div className="phone-shell relative flex flex-col overflow-hidden">
