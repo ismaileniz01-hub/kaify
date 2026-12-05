@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "حذف کریں۔",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "اس پیغام اور اس کے منسلک اثرات کو حذف کریں؟ یہ چیٹ میموری اور متعلقہ تجزیاتی ریکارڈز کو بھی صاف کر سکتا ہے۔",
   "chat.delete.selectHint": "حذف کرنے کے لیے پیغامات کو منتخب کریں۔ آپ اپنے پیغامات اور کوچ کے جواب کو نشان زد کر سکتے ہیں۔",
   "chat.delete.confirmSelected": "{count} پیغام (پیغامات) کو حذف کریں؟ یہ چیٹ میموری اور متعلقہ ریکارڈز کو بھی صاف کر سکتا ہے۔",

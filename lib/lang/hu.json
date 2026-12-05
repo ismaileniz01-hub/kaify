@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Töröl",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Törli ezt az üzenetet és a kapcsolódó hatásait? Ez a csevegési memóriát és a kapcsolódó elemzési rekordokat is törölheti.",
   "chat.delete.selectHint": "Válassza ki a törölni kívánt üzeneteket. Megjelölheti üzeneteit és az edző válaszát.",
   "chat.delete.confirmSelected": "Töröl {count} üzenetet? Ez a csevegési memóriát és a kapcsolódó rekordokat is törölheti.",

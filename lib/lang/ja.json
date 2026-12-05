@@ -863,6 +863,7 @@
   "chat.error.photoSize": "写真が大きすぎます (最大約 9MB)。",
   "chat.message.menu": "Message options",
   "chat.delete.action": "消去",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "このメッセージとそのリンクされた効果を削除しますか?これにより、チャット メモリと関連する分析レコードもクリアされる可能性があります。",
   "chat.delete.selectHint": "削除するメッセージを選択します。メッセージにマークを付けると、コーチが返信します。",
   "chat.delete.confirmSelected": "{count} メッセージを削除しますか?これにより、チャット メモリと関連記録も消去される場合があります。",

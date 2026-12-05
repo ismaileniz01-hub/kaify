@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "ลบ",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "ลบข้อความนี้และเอฟเฟกต์ที่เชื่อมโยงหรือไม่ นอกจากนี้ยังอาจล้างหน่วยความจำแชทและบันทึกการวิเคราะห์ที่เกี่ยวข้องอีกด้วย",
   "chat.delete.selectHint": "เลือกข้อความที่จะลบ คุณสามารถทำเครื่องหมายข้อความของคุณและโค้ชตอบกลับได้",
   "chat.delete.confirmSelected": "ลบ {count} ข้อความใช่ไหม นอกจากนี้ยังอาจล้างหน่วยความจำแชทและบันทึกที่เกี่ยวข้องอีกด้วย",

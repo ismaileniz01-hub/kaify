@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Xóa bỏ",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Xóa tin nhắn này và các hiệu ứng liên kết của nó? Điều này cũng có thể xóa bộ nhớ trò chuyện và các bản ghi phân tích liên quan.",
   "chat.delete.selectHint": "Chọn tin nhắn cần xóa. Bạn có thể đánh dấu tin nhắn của bạn và huấn luyện viên trả lời.",
   "chat.delete.confirmSelected": "Xóa {count} tin nhắn? Điều này cũng có thể xóa bộ nhớ trò chuyện và các bản ghi liên quan.",

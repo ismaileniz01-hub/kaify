@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Paarẹ",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Pa ifiranṣẹ yii rẹ ati awọn ipa ti o sopọ mọ bi? Eyi tun le ko iranti iwiregbe kuro ati awọn igbasilẹ atupale ti o jọmọ.",
   "chat.delete.selectHint": "Yan awọn ifiranṣẹ lati parẹ. O le samisi awọn ifiranṣẹ rẹ ati esi olukọni.",
   "chat.delete.confirmSelected": "Pa ifiranṣẹ (awọn) {count} rẹ bi? Eyi tun le ko iranti iwiregbe kuro ati awọn igbasilẹ ti o jọmọ.",

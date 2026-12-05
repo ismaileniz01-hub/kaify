@@ -846,6 +846,7 @@
   "chat.error.photoSize": "Fotoğraf çok büyük (en fazla ~9MB).",
   "chat.message.menu": "Mesaj seçenekleri",
   "chat.delete.action": "Sil",
+  "chat.delete.select_message": "{author} mesajını seç",
   "chat.delete.confirm": "Bu mesaj ve bağlı etkileri silinsin mi? Sohbet hafızası ve ilişkili analytics kayıtları da temizlenebilir.",
   "chat.delete.selectHint": "Silmek istediğin mesajları seç. Kendi mesajların ve koçun yanıtı işaretlenebilir.",
   "chat.delete.confirmSelected": "{count} mesaj silinsin mi? Sohbet hafızası ve ilişkili kayıtlar da temizlenebilir.",

@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Kustuta",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Kas kustutada see sõnum ja selle lingitud efektid? See võib kustutada ka vestlusmälu ja sellega seotud analüütilised kirjed.",
   "chat.delete.selectHint": "Valige kustutatavad sõnumid. Saate märkida oma sõnumid ja treeneri vastused.",
   "chat.delete.confirmSelected": "Kas kustutada {count} sõnum? See võib kustutada ka vestlusmälu ja sellega seotud kirjed.",

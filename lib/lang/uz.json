@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Oʻchirish",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Bu xabar va unga bog‘langan effektlar o‘chirilsinmi? Bu, shuningdek, chat xotirasi va tegishli tahlil yozuvlarini tozalashi mumkin.",
   "chat.delete.selectHint": "O'chirish uchun xabarlarni tanlang. Siz xabarlaringizni va murabbiyning javobini belgilashingiz mumkin.",
   "chat.delete.confirmSelected": "{count} xabar(lar) oʻchirilsinmi? Bu, shuningdek, chat xotirasi va tegishli yozuvlarni tozalashi mumkin.",

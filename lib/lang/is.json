@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Eyða",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Eyða þessum skilaboðum og tengdum áhrifum þess? Þetta gæti einnig hreinsað spjallminni og tengdar greiningarfærslur.",
   "chat.delete.selectHint": "Veldu skilaboðin sem á að eyða. Þú getur merkt skilaboðin þín og þjálfarinn svarar.",
   "chat.delete.confirmSelected": "Eyða {count} skilaboðum? Þetta gæti einnig hreinsað spjallminni og tengdar færslur.",

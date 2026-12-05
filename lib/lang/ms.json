@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Padam",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Padamkan mesej ini dan kesan terpautnya? Ini juga mungkin mengosongkan memori sembang dan rekod analitik yang berkaitan.",
   "chat.delete.selectHint": "Pilih mesej untuk dipadamkan. Anda boleh menandakan mesej anda dan balasan jurulatih.",
   "chat.delete.confirmSelected": "Padamkan {count} mesej? Ini juga mungkin mengosongkan memori sembang dan rekod berkaitan.",

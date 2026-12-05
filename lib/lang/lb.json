@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Läschen",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Dëse Message a seng verlinkte Effekter läschen? Dëst kann och Chat Erënnerung a verbonne Analytik records läschen.",
   "chat.delete.selectHint": "Wielt d'Messagen fir ze läschen. Dir kënnt Är Messagen markéieren an den Trainer äntweren.",
   "chat.delete.confirmSelected": "{count} Message(n) läschen? Dëst kann och Chat Erënnerung a verbonne records läschen.",

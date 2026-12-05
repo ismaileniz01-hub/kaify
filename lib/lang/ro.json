@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Şterge",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Ștergeți acest mesaj și efectele asociate? Acest lucru poate, de asemenea, șterge memoria de chat și înregistrările analitice aferente.",
   "chat.delete.selectHint": "Selectați mesajele de șters. Vă puteți marca mesajele și răspunsul antrenorului.",
   "chat.delete.confirmSelected": "Ștergeți {count} mesaj(e)? Acest lucru poate, de asemenea, șterge memoria de chat și înregistrările aferente.",

@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Dzēst",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Vai dzēst šo ziņojumu un ar to saistītos efektus? Tas var arī notīrīt tērzēšanas atmiņu un saistītos analītikas ierakstus.",
   "chat.delete.selectHint": "Atlasiet ziņas, kuras vēlaties dzēst. Jūs varat atzīmēt savus ziņojumus un trenera atbildi.",
   "chat.delete.confirmSelected": "Vai dzēst {count} ziņojumu(s)? Tas var arī notīrīt tērzēšanas atmiņu un saistītos ierakstus.",

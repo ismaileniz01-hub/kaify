@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Izbriši",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Želite izbrisati to sporočilo in njegove povezane učinke? To lahko tudi počisti pomnilnik klepeta in povezane analitične zapise.",
   "chat.delete.selectHint": "Izberite sporočila, ki jih želite izbrisati. Lahko označite svoja sporočila in odgovor trenerja.",
   "chat.delete.confirmSelected": "Želite izbrisati {count} sporočila? To lahko tudi počisti pomnilnik klepeta in povezane zapise.",

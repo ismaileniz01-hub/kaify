@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Ištrinti",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Ištrinti šį pranešimą ir su juo susijusius efektus? Tai taip pat gali išvalyti pokalbių atmintį ir susijusius analizės įrašus.",
   "chat.delete.selectHint": "Pasirinkite norimus ištrinti pranešimus. Galite pažymėti savo žinutes ir trenerio atsakymą.",
   "chat.delete.confirmSelected": "Ištrinti {count} žinutę? Tai taip pat gali išvalyti pokalbių atmintį ir susijusius įrašus.",

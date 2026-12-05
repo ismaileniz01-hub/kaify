@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "মুছে দিন",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "এই বার্তা এবং এর লিঙ্কযুক্ত প্রভাবগুলি মুছবেন? এটি চ্যাট মেমরি এবং সম্পর্কিত বিশ্লেষণ রেকর্ডগুলিও সাফ করতে পারে।",
   "chat.delete.selectHint": "মুছে ফেলার জন্য বার্তা নির্বাচন করুন. আপনি আপনার বার্তা এবং কোচের উত্তর চিহ্নিত করতে পারেন।",
   "chat.delete.confirmSelected": "{count} বার্তা(গুলি) মুছবেন? এটি চ্যাট মেমরি এবং সম্পর্কিত রেকর্ডগুলিও পরিষ্কার করতে পারে।",

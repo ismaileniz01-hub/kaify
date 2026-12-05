@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Menghapus",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Hapus pesan ini dan efek terkaitnya? Ini juga dapat menghapus memori obrolan dan catatan analitik terkait.",
   "chat.delete.selectHint": "Pilih pesan yang akan dihapus. Anda dapat menandai pesan Anda dan balasan pelatih.",
   "chat.delete.confirmSelected": "Hapus {count} pesan? Ini juga dapat menghapus memori obrolan dan catatan terkait.",

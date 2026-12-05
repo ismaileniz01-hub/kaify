@@ -863,6 +863,7 @@
   "chat.error.photoSize": "الصورة كبيرة جدًا (الحد الأقصى ~9 ميغابايت).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "يمسح",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "هل تريد حذف هذه الرسالة والتأثيرات المرتبطة بها؟ قد يؤدي هذا أيضًا إلى مسح ذاكرة الدردشة وسجلات التحليلات ذات الصلة.",
   "chat.delete.selectHint": "حدد الرسائل المراد حذفها. يمكنك وضع علامة على رسائلك والرد على المدرب.",
   "chat.delete.confirmSelected": "هل تريد حذف {count} من الرسائل؟ قد يؤدي هذا أيضًا إلى مسح ذاكرة الدردشة والسجلات ذات الصلة.",

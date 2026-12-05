@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Vymazat",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Smazat tuto zprávu a její související efekty? To může také vymazat paměť chatu a související analytické záznamy.",
   "chat.delete.selectHint": "Vyberte zprávy, které chcete odstranit. Můžete označit své zprávy a odpověď trenéra.",
   "chat.delete.confirmSelected": "Smazat zprávy ({count})? To může také vymazat paměť chatu a související záznamy.",

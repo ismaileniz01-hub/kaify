@@ -1,0 +1,45 @@
+/**
+ * K-080: chat messages could only be picked for deletion with a mouse
+ * (an onClick on a list item, the circle was aria-hidden), the Report link
+ * was a 30x17 px target, and three form controls had no accessible name
+ * (axe "label" / "select-name", critical).
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import en from "@/lib/lang/en.json";
+import tr from "@/lib/lang/tr.json";
+
+const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+
+describe("chat delete selection and control names (K-080)", () => {
+  const chat = read("components/chat/LiveChatPanel.tsx");
+
+  it("selecting a message for deletion is a keyboard-operable checkbox", () => {
+    expect(chat).toMatch(
+      /<button\s+type="button"\s+role="checkbox"\s+aria-checked=\{selected\}\s+aria-label=\{t\("chat\.delete\.select_message"/,
+    );
+    expect(chat).toMatch(/event\.stopPropagation\(\);\s+toggleDeleteSelect\(msg\.id\);/);
+    expect(chat).toMatch(/role="checkbox"[\s\S]{0,400}className="flex h-11 w-11/);
+    for (const dict of [en, tr] as Record<string, string>[]) {
+      expect(dict["chat.delete.select_message"]).toContain("{author}");
+    }
+  });
+
+  it("the Report button is at least 24x24 px", () => {
+    const report = chat.slice(chat.indexOf("reportCoachMessage(msg.id") - 400, chat.indexOf("reportCoachMessage(msg.id"));
+    expect(report).toMatch(/min-h-6 min-w-6/);
+    expect(report).not.toMatch(/text-\[10px\]/);
+  });
+
+  it("settings language search and unit select have accessible names", () => {
+    const settings = read("app/(app)/settings/page.tsx");
+    expect(settings).toMatch(/placeholder=\{`\$\{t\("settings\.lang"\)\}\.\.\.`\}\s+aria-label=\{t\("settings\.lang"\)\}/);
+    expect(settings).toMatch(/<select\s+aria-label=\{t\("settings\.unit"\)\}/);
+  });
+
+  it("the profile photo file input is named and out of the tab order", () => {
+    const account = read("components/account/MyAccountPage.tsx");
+    expect(account).toMatch(/className="sr-only"\s+tabIndex=\{-1\}\s+aria-label=\{t\("profile\.change_photo"\)\}/);
+  });
+});

@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Διαγράφω",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Να διαγραφεί αυτό το μήνυμα και τα συνδεδεμένα εφέ του; Αυτό μπορεί επίσης να καθαρίσει τη μνήμη συνομιλίας και τα σχετικά αρχεία αναλυτικών στοιχείων.",
   "chat.delete.selectHint": "Επιλέξτε τα μηνύματα που θέλετε να διαγράψετε. Μπορείτε να επισημάνετε τα μηνύματά σας και να απαντήσει ο προπονητής.",
   "chat.delete.confirmSelected": "Διαγραφή {count} μηνυμάτων; Αυτό μπορεί επίσης να διαγράψει τη μνήμη συνομιλίας και τις σχετικές εγγραφές.",

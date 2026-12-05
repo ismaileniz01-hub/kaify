@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "حذف کنید",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "این پیام و اثرات مرتبط آن حذف شود؟ همچنین ممکن است حافظه چت و سوابق تحلیلی مربوطه پاک شود.",
   "chat.delete.selectHint": "پیام هایی را برای حذف انتخاب کنید. می توانید پیام های خود را علامت گذاری کنید و مربی پاسخ دهد.",
   "chat.delete.confirmSelected": "پیام(های) {count} حذف شود؟ همچنین ممکن است حافظه چت و سوابق مربوطه پاک شود.",

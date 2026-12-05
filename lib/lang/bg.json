@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Изтриване",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Да се ​​изтрие ли това съобщение и свързаните с него ефекти? Това може също да изчисти паметта за чат и свързаните аналитични записи.",
   "chat.delete.selectHint": "Изберете съобщенията за изтриване. Можете да маркирате вашите съобщения и треньорът да отговори.",
   "chat.delete.confirmSelected": "Изтриване на {count} съобщение(а)? Това може също да изчисти паметта за чат и свързаните записи.",

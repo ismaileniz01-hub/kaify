@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Жою",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Осы хабарды және оған байланысты әсерлерді жою керек пе? Бұл сонымен қатар чат жады мен қатысты аналитикалық жазбаларды өшіруі мүмкін.",
   "chat.delete.selectHint": "Жойылатын хабарларды таңдаңыз. Хабарламаларыңызды және жаттықтырушы жауабын белгілей аласыз.",
   "chat.delete.confirmSelected": "{count} хабар(лар) жойылсын ба? Бұл сонымен қатар сөйлесу жадын және қатысты жазбаларды өшіруі мүмкін.",

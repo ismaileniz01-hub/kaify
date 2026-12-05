@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Ħassar",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Tħassar dan il-messaġġ u l-effetti marbuta tiegħu? Dan jista 'wkoll ineħħi l-memorja taċ-chat u r-rekords analitiċi relatati.",
   "chat.delete.selectHint": "Agħżel il-messaġġi li tħassar. Tista' timmarka l-messaġġi tiegħek u t-tweġiba tal-kowċ.",
   "chat.delete.confirmSelected": "Ħassar {count} messaġġ(i)? Dan jista 'wkoll ineħħi l-memorja taċ-chat u r-rekords relatati.",

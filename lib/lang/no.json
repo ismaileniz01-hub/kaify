@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Slett",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Vil du slette denne meldingen og dens tilknyttede effekter? Dette kan også tømme chatminne og relaterte analyseposter.",
   "chat.delete.selectHint": "Velg meldingene du vil slette. Du kan merke meldingene dine og treneren svare.",
   "chat.delete.confirmSelected": "Vil du slette {count} melding(er)? Dette kan også tømme chatminne og relaterte poster.",

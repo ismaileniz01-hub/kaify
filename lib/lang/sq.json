@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Fshije",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Të fshihet ky mesazh dhe efektet e tij të lidhura? Kjo gjithashtu mund të pastrojë kujtesën e bisedës dhe të dhënat analitike përkatëse.",
   "chat.delete.selectHint": "Zgjidhni mesazhet për t'i fshirë. Ju mund të shënoni mesazhet tuaja dhe përgjigjen e trajnerit.",
   "chat.delete.confirmSelected": "Të fshihen {count} mesazhet? Kjo gjithashtu mund të pastrojë kujtesën e bisedës dhe të dhënat përkatëse.",

@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Radera",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Vill du ta bort det här meddelandet och dess länkade effekter? Detta kan också rensa chattminne och relaterade analysposter.",
   "chat.delete.selectHint": "Välj meddelanden som ska raderas. Du kan markera dina meddelanden och tränaren svara.",
   "chat.delete.confirmSelected": "Ta bort {count} meddelande(n)? Detta kan också rensa chattminne och relaterade poster.",

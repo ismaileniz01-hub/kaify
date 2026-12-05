@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Vee uit",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Vee hierdie boodskap en sy gekoppelde effekte uit? Dit kan ook kletsgeheue en verwante ontledingsrekords uitvee.",
   "chat.delete.selectHint": "Kies die boodskappe om uit te vee. Jy kan jou boodskappe merk en die afrigter antwoord.",
   "chat.delete.confirmSelected": "Vee {count} boodskap(pe) uit? Dit kan ook kletsgeheue en verwante rekords uitvee.",

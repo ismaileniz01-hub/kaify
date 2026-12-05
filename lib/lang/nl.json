@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Verwijderen",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Dit bericht en de daaraan gekoppelde effecten verwijderen? Hierdoor kunnen ook het chatgeheugen en gerelateerde analyserecords worden gewist.",
   "chat.delete.selectHint": "Selecteer de berichten die u wilt verwijderen. U kunt uw berichten en het antwoord van de coach markeren.",
   "chat.delete.confirmSelected": "{count} bericht(en) verwijderen? Hierdoor kunnen ook het chatgeheugen en gerelateerde records worden gewist.",

@@ -355,6 +355,8 @@ export function MyAccountPage() {
                     type="file"
                     accept="image/jpeg,image/png,image/webp"
                     className="sr-only"
+                    tabIndex={-1}
+                    aria-label={t("profile.change_photo")}
                     onChange={(e) => {
                       handleAvatarChange(e.target.files?.[0] ?? null);
                       e.target.value = "";

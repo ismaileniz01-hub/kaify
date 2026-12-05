@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Poistaa",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Poistetaanko tämä viesti ja siihen liittyvät vaikutukset? Tämä voi myös tyhjentää keskustelumuistin ja siihen liittyvät analytiikkatietueet.",
   "chat.delete.selectHint": "Valitse poistettavat viestit. Voit merkitä viestisi ja valmentajan vastauksen.",
   "chat.delete.confirmSelected": "Poistetaanko {count} viesti(t)? Tämä voi myös tyhjentää keskustelumuistin ja siihen liittyvät tietueet.",

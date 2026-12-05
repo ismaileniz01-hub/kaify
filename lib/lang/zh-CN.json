@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "删除",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "删除此消息及其关联效果？这也可能会清除聊天内存和相关分析记录。",
   "chat.delete.selectHint": "选择要删除的消息。您可以标记您的消息并让教练回复。",
   "chat.delete.confirmSelected": "删除 {count} 条消息吗？这也可能会清除聊天内存和相关记录。",

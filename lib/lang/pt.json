@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "Excluir",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "Excluir esta mensagem e os efeitos vinculados? Isso também pode limpar a memória do bate-papo e os registros analíticos relacionados.",
   "chat.delete.selectHint": "Selecione as mensagens a serem excluídas. Você pode marcar suas mensagens e a resposta do treinador.",
   "chat.delete.confirmSelected": "Excluir {count} mensagens? Isso também pode limpar a memória do bate-papo e os registros relacionados.",

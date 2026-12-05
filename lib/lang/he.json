@@ -863,6 +863,7 @@
   "chat.error.photoSize": "Photo is too large (max ~9MB).",
   "chat.message.menu": "Message options",
   "chat.delete.action": "לִמְחוֹק",
+  "chat.delete.select_message": "Select message from {author}",
   "chat.delete.confirm": "למחוק את ההודעה הזו ואת ההשפעות המקושרות שלה? זה עשוי גם לנקות את זיכרון הצ'אט ורשומות ניתוח קשורות.",
   "chat.delete.selectHint": "בחר את ההודעות למחיקה. אתה יכול לסמן את ההודעות שלך והמאמן יענה.",
   "chat.delete.confirmSelected": "למחוק {count} הודעות? זה עשוי גם לנקות את זיכרון הצ'אט ורשומות קשורות.",
