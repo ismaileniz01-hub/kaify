@@ -37,7 +37,7 @@ describe("legal document pack v2", () => {
     expect(trIds).toEqual(enIds);
   });
 
-  it("keeps Privacy global and lists only core subprocessors", () => {
+  it("keeps Privacy global and lists the providers that receive data", () => {
     const blob = JSON.stringify(PRIVACY_DOCUMENT);
     expect(blob).toContain("Global English");
     expect(blob).toContain("independent controller");
@@ -46,9 +46,11 @@ describe("legal document pack v2", () => {
     expect(blob).toContain("Türkiye");
     expect(blob).not.toContain("Turkey");
     expect(blob).not.toContain("veri sorumlusu");
-    expect(blob).not.toContain("Sender.net");
-    expect(blob).not.toContain("reCAPTCHA");
-    expect(blob).not.toContain("Firebase");
+    // K-064: these receive personal data, so the policy must name them
+    // (full inventory check: tests/compliance/privacy-recipients.test.ts).
+    expect(blob).toContain("Sender.net");
+    expect(blob).toContain("reCAPTCHA");
+    expect(blob).toContain("Firebase");
     expect(blob).toContain("support@kaifyai.org");
     expect(blob).not.toContain("privacy@kaifyai.org");
   });
