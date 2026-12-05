@@ -1,5 +1,5 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import { cacheGet, cacheSet } from "@/lib/cache";
+import { cacheDelete, cacheGet, cacheSet } from "@/lib/cache";
 import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
 import { logger } from "@/lib/logger";
 
@@ -196,4 +196,32 @@ export async function uploadAvatarObject(params: {
   }
 
   return path;
+}
+
+/**
+ * K-093: a replaced or removed avatar used to stay in storage (and in the
+ * signed-URL cache). Removes every object in the user's avatar folder except
+ * `keepPath` (null removes all). Best effort: the profile change already
+ * stopped it being served; a failure here is logged.
+ */
+export async function removeStaleAvatarObjects(
+  userId: string,
+  keepPath: string | null,
+): Promise<void> {
+  const admin = createAdminSupabaseClient();
+  try {
+    const { data: files, error } = await admin.storage.from(BUCKET).list(userId);
+    if (error) throw error;
+    const stale = (files ?? [])
+      .map((f) => `${userId}/${f.name}`)
+      .filter((p) => p !== keepPath);
+    if (stale.length === 0) return;
+    const { error: removeError } = await admin.storage.from(BUCKET).remove(stale);
+    if (removeError) throw removeError;
+    await Promise.all(stale.map((p) => cacheDelete(CacheKeys.avatarSigned(p))));
+  } catch (error) {
+    logger.warn("[avatar] stale object cleanup failed", {
+      error: error instanceof Error ? error.message : "unknown",
+    });
+  }
 }

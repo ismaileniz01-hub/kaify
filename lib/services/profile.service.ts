@@ -6,7 +6,10 @@ import type { Database } from "@/lib/types/database.types";
 import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { ProfileUpdateInput } from "@/lib/validations/profile.schema";
 import { writeProfileWithLegacyMirror } from "@/lib/services/profile-legacy-write";
-import { createSignedAvatarUrl } from "@/lib/services/avatar-storage.service";
+import {
+  createSignedAvatarUrl,
+  removeStaleAvatarObjects,
+} from "@/lib/services/avatar-storage.service";
 import { assertConsent } from "@/lib/services/consent.service";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
 
@@ -174,6 +177,9 @@ export async function updateOwnProfile(
     });
     throw new ApiError("INTERNAL_ERROR", "Profil güncellenemedi.");
   }
+
+  // K-093: a removed avatar is deleted from storage, not only unlinked.
+  if (patch.avatarUrl === null) await removeStaleAvatarObjects(userId, null);
 
   return withSignedProfileAvatar(mapProfileRow(data), userId);
 }
