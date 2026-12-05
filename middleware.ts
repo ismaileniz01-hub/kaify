@@ -161,7 +161,7 @@ async function finalizeResponse(
   if (pathname.startsWith("/api/v1/")) {
     response.headers.set("X-API-Version", "v1");
   } else if (isLegacyPublicApi(pathname)) {
-    for (const [key, value] of Object.entries(legacyApiDeprecationHeaders())) {
+    for (const [key, value] of Object.entries(legacyApiDeprecationHeaders(pathname) ?? {})) {
       response.headers.set(key, value);
     }
   }
