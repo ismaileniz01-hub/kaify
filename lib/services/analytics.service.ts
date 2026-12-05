@@ -191,10 +191,45 @@ function extractBodyScoreFromPayload(payload: Json | null): number | null {
   return Math.min(100, Math.max(0, Math.round(score)));
 }
 
+type WeeklyGoalRow = {
+  calorie_goal?: number | string | null;
+  calories_consumed?: number | string | null;
+  workouts_completed?: number | string | null;
+};
+
+/**
+ * Weekly goal progress: half calorie adherence on the days food was logged,
+ * half workout days against the user's own weekly training target. The old
+ * formula wanted 5 workouts per day, so a perfect week capped near 60% (K-097).
+ */
+export function computeWeeklyGoalPercent(
+  rows: readonly WeeklyGoalRow[],
+  trainingDaysPerWeek: number | null | undefined,
+): number {
+  let calorieDays = 0;
+  let caloriePctSum = 0;
+  let workoutDays = 0;
+  for (const row of rows) {
+    const calGoal = Number(row.calorie_goal) || 2100;
+    const cal = Number(row.calories_consumed) || 0;
+    if (cal > 0) {
+      calorieDays += 1;
+      caloriePctSum += Math.min(100, (cal / calGoal) * 100);
+    }
+    if ((Number(row.workouts_completed) || 0) > 0) workoutDays += 1;
+  }
+  if (calorieDays === 0 && workoutDays === 0) return 0;
+  const target = Math.min(7, Math.max(1, Math.round(Number(trainingDaysPerWeek) || 3)));
+  const workoutPct = Math.min(100, (workoutDays / target) * 100);
+  const caloriePct = calorieDays > 0 ? caloriePctSum / calorieDays : 0;
+  return Math.round((caloriePct + workoutPct) / 2);
+}
+
 async function computeWeeklyScore(
   userId: string,
   weekStart: string,
   today: string,
+  trainingDaysPerWeek: number | null,
 ): Promise<WeeklyFitnessScoreDTO> {
   const admin = createAnalyticsAdminReadClient();
 
@@ -205,8 +240,6 @@ async function computeWeeklyScore(
 
   let foodDaysLogged = 0;
   let foodDayScoreSum = 0;
-  let goalPctSum = 0;
-  let goalDays = 0;
 
   for (const row of weekAnalytics) {
     const calGoal = Number(row.calorie_goal) || 2100;
@@ -214,15 +247,6 @@ async function computeWeeklyScore(
     const proteinGoal = Number(row.protein_goal_g) || 150;
     const protein = Number(row.protein_g) || 0;
     const workouts = Number(row.workouts_completed) || 0;
-    const workoutTarget = 5;
-
-    if (cal > 0 || protein > 0 || workouts > 0) {
-      goalDays += 1;
-      const calPct = calGoal > 0 ? Math.min(100, (cal / calGoal) * 100) : 0;
-      const workoutPct =
-        workoutTarget > 0 ? Math.min(100, (workouts / workoutTarget) * 100) : 0;
-      goalPctSum += (calPct + workoutPct) / 2;
-    }
 
     if (cal <= 0 && protein <= 0 && workouts <= 0) continue;
     foodDaysLogged += 1;
@@ -263,7 +287,7 @@ async function computeWeeklyScore(
     combinedScore,
     foodDaysLogged,
     bodyScansCount: bodyScores.length,
-    weeklyGoalPercent: goalDays > 0 ? Math.round(goalPctSum / goalDays) : 0,
+    weeklyGoalPercent: computeWeeklyGoalPercent(weekAnalytics, trainingDaysPerWeek),
   };
 }
 
@@ -432,7 +456,12 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
     });
   }
 
-  const weeklyScore = await computeWeeklyScore(userId, weekStart, today);
+  const weeklyScore = await computeWeeklyScore(
+    userId,
+    weekStart,
+    today,
+    nutritionProfile?.trainingDaysPerWeek ?? null,
+  );
   const weekWorkoutsCompleted = sumWeekWorkouts(calorieHistory);
 
   return {
