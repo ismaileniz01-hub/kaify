@@ -59,7 +59,7 @@ vi.mock("@/lib/supabase/admin", () => ({
     storage: { from: () => ({ list: async () => ({ data: [] }), remove: async () => ({}) }) },
     auth: {
       admin: {
-        getUserById: async () => ({ data: { user: { email: "gone@example.com" } } }),
+        getUserById: async () => ({ data: { user: { email: "gone@example.com" } }, error: null }),
         deleteUser: async () => {
           h.ops.push("deleteUser");
           return { error: null };

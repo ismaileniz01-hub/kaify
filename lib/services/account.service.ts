@@ -291,7 +291,11 @@ export async function deleteUserAccount(userId: string): Promise<void> {
 
   // K-069: billing-mirror emails, cost alerts and Sender.net subscribers
   // outlived the account. Needs the email, so it runs before the auth delete.
-  const { data: authUser } = await admin.auth.admin.getUserById(userId);
+  const { data: authUser, error: authReadError } = await admin.auth.admin.getUserById(userId);
+  if (authReadError) {
+    // Without the email the Sender.net step is skipped; the rest still runs.
+    logger.warn("account.delete email lookup failed", { userId, error: authReadError.message });
+  }
   await eraseResidualPersonalData(userId, authUser?.user?.email ?? null);
 
   try {

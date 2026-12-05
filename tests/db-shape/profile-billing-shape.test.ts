@@ -106,8 +106,20 @@ describe.each(SHAPES)("profile + billing services on the $name shape", ({ legacy
     expect(mapProfileRow(after as unknown as ProfileRow).tier).toBeNull();
   });
 
+  it("a weight update without health consent is refused (K-065)", async () => {
+    h.user = makeFakeSupabaseClient(s.db, { role: "authenticated", uid: EDITOR });
+    await expect(
+      updateOwnProfile(EDITOR, { weightKg: 70 } as Parameters<typeof updateOwnProfile>[1]),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+  });
+
   it("profile name / height / weight / experience update works", async () => {
     h.user = makeFakeSupabaseClient(s.db, { role: "authenticated", uid: EDITOR });
+    // K-065: body measurements need AI_HEALTH consent (real consent service).
+    await s.db.query(
+      "insert into public.consent_records (user_id, consent_type, policy_version) values ($1, 'ai_health', 'ai_health_v2')",
+      [EDITOR],
+    );
     const dto = await updateOwnProfile(EDITOR, {
       displayName: "Shape Tester",
       heightCm: 181,

@@ -74,6 +74,8 @@ export function makeFakeSupabaseClient(db: PGlite, who: ClientIdentity, log: Cal
     eq(c: string, v: unknown) { this.filters.push([c, "=", v]); return this; }
     neq(c: string, v: unknown) { this.filters.push([c, "<>", v]); return this; }
     lt(c: string, v: unknown) { this.filters.push([c, "<", v]); return this; }
+    gt(c: string, v: unknown) { this.filters.push([c, ">", v]); return this; }
+    lte(c: string, v: unknown) { this.filters.push([c, "<=", v]); return this; }
     gte(c: string, v: unknown) { this.filters.push([c, ">=", v]); return this; }
     is(c: string, v: unknown) { this.filters.push([c, "is", v]); return this; }
     in(c: string, v: unknown[]) { this.filters.push([c, "in", v]); return this; }
