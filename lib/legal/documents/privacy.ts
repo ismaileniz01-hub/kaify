@@ -138,13 +138,17 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         {
           type: "ul",
           items: [
-            "Supabase — database, auth, storage (EU Frankfurt)",
-            "Vercel — hosting and edge",
-            "Google Gemini — AI vision/text",
-            "DeepSeek — AI conversational text",
-            "Sentry — error monitoring (PII scrubbing applied)",
-            "Creem — payments MoR",
-            "Upstash — Redis rate limiting/caching",
+            "Supabase — database, authentication, file storage (EU, Frankfurt)",
+            "Railway — application hosting and server logs",
+            "Google Gemini API — AI photo analysis and text; also answers coaching chat when our primary text provider is unavailable",
+            "DeepSeek — AI coaching chat text (processed in the People's Republic of China); we do not send your name or email",
+            "Sentry — error monitoring (personal data is removed before sending)",
+            "Upstash — Redis rate limiting and caching",
+            "Creem — payments as Merchant of Record",
+            "Paddle — checkout for the one-time supporter pack and older subscriptions; Paddle.js, including its ProfitWell analytics, loads only when you start a Paddle checkout",
+            "Sender.net — waitlist and newsletter email; its website script loads only after you accept optional cookies",
+            "Google reCAPTCHA — bot protection on sign-in, sign-up and public forms (receives IP address, browser data and interaction signals)",
+            "Google Firebase Cloud Messaging and Apple Push Notification service — delivering push notifications you turn on (device token and notification text)",
           ],
         },
         {
@@ -159,7 +163,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Data may be processed in the EEA, UK, US, Türkiye, and other countries where providers operate. Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers, including DeepSeek, on a regular basis.",
+          text: "Data may be processed in the EEA, UK, US, Türkiye, the People's Republic of China (DeepSeek), and other countries where providers operate. Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers, including DeepSeek, on a regular basis.",
         },
       ],
     },

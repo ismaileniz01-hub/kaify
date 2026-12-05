@@ -13,7 +13,7 @@ import {
   reserveQuota,
   settleQuota,
 } from "@/lib/ai/quota-guard";
-import { sanitizeUserText, wrapUntrustedInput } from "@/lib/ai/prompt-safety";
+import { wrapUntrustedInput } from "@/lib/ai/prompt-safety";
 import { sanitizeCoachVisibleText } from "@/lib/kaios/coach-retry";
 import type { ChatTurn } from "@/lib/ai/types";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
@@ -119,15 +119,14 @@ export async function generateWeeklyTeamMeeting(
   const [analytics, streak, { data: profile }, teammate] = await Promise.all([
     getAnalyticsBundle(userId),
     getStreakStatus(userId),
-    admin.from("profiles").select("display_name, locale").eq("id", userId).single(),
+    admin.from("profiles").select("locale").eq("id", userId).single(),
     loadCrossCoachSnapshot(userId).catch(() => ""),
   ]);
 
   const locale = resolveLocale(profile?.locale);
-  // display_name is user-controlled -> sanitize before it reaches the prompt.
-  const name = sanitizeUserText(profile?.display_name ?? "User", 60) || "User";
-
-  const context = `User: ${name}. Streak: ${streak.currentStreak}. Workouts: ${analytics.today.workoutsCompleted}/${analytics.today.workoutsTarget}. Water: ${analytics.today.waterLiters}L. Calories: ${analytics.today.caloriesConsumed}/${analytics.today.calorieGoal}. Protein: ${analytics.today.proteinG}g. Steps today: ${analytics.today.steps}.${teammate ? ` Teammate facts: ${teammate}.` : ""}`;
+  // K-066: no name or email in the prompt; the model provider (DeepSeek)
+  // processes text in China. The coaches address the user as "you".
+  const context = `Streak: ${streak.currentStreak}. Workouts: ${analytics.today.workoutsCompleted}/${analytics.today.workoutsTarget}. Water: ${analytics.today.waterLiters}L. Calories: ${analytics.today.caloriesConsumed}/${analytics.today.calorieGoal}. Protein: ${analytics.today.proteinG}g. Steps today: ${analytics.today.steps}.${teammate ? ` Teammate facts: ${teammate}.` : ""}`;
 
   const tokenReserve = TOKEN_BUDGET.teamChat;
   try {

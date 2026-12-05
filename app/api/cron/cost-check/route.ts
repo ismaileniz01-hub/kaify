@@ -53,7 +53,8 @@ export const GET = defineCronRoute("/api/cron/cost-check", async () => {
 
     for (const user of topUsersToday) {
       if (user.total_tokens >= userThreshold) {
-        const msg = `User ${user.display_name} (${user.user_id.slice(0, 8)}…) used ${user.total_tokens.toLocaleString()} tokens today ($${user.estimated_usd.toFixed(4)})`;
+        // K-069: no display name in a table that outlives the user.
+        const msg = `User ${user.user_id.slice(0, 8)}… used ${user.total_tokens.toLocaleString()} tokens today ($${user.estimated_usd.toFixed(4)})`;
         await createCostAlert({
           alertType: "user_token_spike",
           severity: "warn",

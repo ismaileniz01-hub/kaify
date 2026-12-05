@@ -52,9 +52,11 @@ async function handleOutboxEvent(row: OutboxRow): Promise<void> {
       break;
     }
     case "account.deleted": {
-      if (userId) {
+      // K-069: the tombstone carries the deleted id in aggregate_id only.
+      const deletedId = userId ?? row.aggregate_id;
+      if (deletedId) {
         const { purgeUserCaches } = await import("@/lib/cache/invalidate");
-        await purgeUserCaches(userId);
+        await purgeUserCaches(deletedId);
       }
       break;
     }

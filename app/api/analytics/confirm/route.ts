@@ -15,7 +15,8 @@ import {
 export const dynamic = "force-dynamic";
 
 export const POST = defineRoute(
-  { route: "POST /api/analytics/confirm", auth: "user" },
+  // K-065: confirmed meals are health data; store them only after health consent.
+  { route: "POST /api/analytics/confirm", auth: "user", requireAiConsent: true },
   async ({ user, request }) => {
     const raw = (await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT)) as {
       pendingId?: string;

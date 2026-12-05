@@ -24,7 +24,8 @@ const bodySchema = z
 
 /** POST /api/analytics/workout-log — atomic workouts_completed + 1. */
 export const POST = defineRoute(
-  { route: "POST /api/analytics/workout-log", rateLimit: "checkin" },
+  // K-065: workout logs are health data; store them only after health consent.
+  { route: "POST /api/analytics/workout-log", rateLimit: "checkin", requireAiConsent: true },
   async ({ user, request }) => {
     const raw = await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT).catch(
       () => null,

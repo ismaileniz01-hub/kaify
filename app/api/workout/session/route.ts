@@ -26,7 +26,8 @@ const bodySchema = z.object({
 
 /** POST /api/workout/session — complete, miss, rest, or deload today's session. */
 export const POST = defineRoute(
-  { route: "POST /api/workout/session", rateLimit: "checkin" },
+  // K-065: workout sessions are health data; store them only after health consent.
+  { route: "POST /api/workout/session", rateLimit: "checkin", requireAiConsent: true },
   async ({ user, request }) => {
     const raw = await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT);
     const parsed = bodySchema.safeParse(raw);

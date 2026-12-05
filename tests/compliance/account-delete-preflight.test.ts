@@ -16,6 +16,12 @@ vi.mock("@/lib/cache/invalidate", () => ({
   },
 }));
 vi.mock("@/lib/events/emit", () => ({ emitDomainEvent: () => undefined }));
+vi.mock("@/lib/services/account-erasure.service", () => ({
+  eraseResidualPersonalData: async () => {
+    h.calls.push("erase");
+    return [];
+  },
+}));
 vi.mock("@/lib/services/billing-portal.service", () => ({
   cancelUserSubscriptionsImmediately: async () => {
     h.calls.push("cancel");
@@ -38,6 +44,7 @@ vi.mock("@/lib/supabase/admin", () => ({
     },
     auth: {
       admin: {
+        getUserById: async () => ({ data: { user: { email: "a@example.com" } }, error: null }),
         deleteUser: async () => {
           h.calls.push("deleteUser");
           return { error: null };
@@ -71,6 +78,7 @@ describe("account deletion preflight (K-009)", () => {
     expect(h.calls).toEqual([
       "rpc:account_delete_preflight",
       "cancel",
+      "erase",
       "avatar.list",
       "deleteUser",
       "purge",

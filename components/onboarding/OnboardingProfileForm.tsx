@@ -7,6 +7,8 @@ import { COUNTRY_OPTIONS } from "@/lib/country-names";
 import { useLang } from "@/lib/lang-context";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { InlineAlert } from "@/components/InlineAlert";
+import { HealthConsentChecks } from "@/components/consent/HealthConsentChecks";
+import { recordHealthConsent } from "@/lib/legal/record-health-consent";
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
 import {
@@ -71,6 +73,8 @@ export function OnboardingProfileForm({
   const [healthConditions, setHealthConditions] = useState("");
   const [countryCode, setCountryCode] = useState(lang === "tr" ? "TR" : "");
   const [bio, setBio] = useState("");
+  const [healthConsent, setHealthConsent] = useState(false);
+  const [aiConsent, setAiConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [attempted, setAttempted] = useState(false);
@@ -104,9 +108,13 @@ export function OnboardingProfileForm({
       !fieldInvalid.birthDate &&
       !fieldInvalid.heightCm &&
       !fieldInvalid.weightKg &&
-      !fieldInvalid.countryCode
+      !fieldInvalid.countryCode &&
+      healthConsent &&
+      aiConsent
     );
   }, [
+    healthConsent,
+    aiConsent,
     fieldInvalid.displayName,
     fieldInvalid.birthDate,
     fieldInvalid.heightCm,
@@ -145,6 +153,8 @@ export function OnboardingProfileForm({
     };
 
     try {
+      // K-065: consent is stored before any health data is.
+      await recordHealthConsent("onboarding_form");
       if (onSubmitData) {
         try {
           await onSubmitData(payload);
@@ -518,6 +528,13 @@ export function OnboardingProfileForm({
           placeholder={t("onboarding.bio_placeholder")}
         />
       </div>
+
+      <HealthConsentChecks
+        health={healthConsent}
+        ai={aiConsent}
+        onHealthChange={setHealthConsent}
+        onAiChange={setAiConsent}
+      />
 
       {!valid && !submitting && (
         <p id={hintId} className="text-center text-[11px] text-zinc-500">

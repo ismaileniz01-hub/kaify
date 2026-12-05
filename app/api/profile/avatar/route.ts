@@ -14,6 +14,7 @@ import {
   uploadAvatarObject,
   createSignedAvatarUrl,
   avatarObjectPath,
+  removeStaleAvatarObjects,
 } from "@/lib/services/avatar-storage.service";
 import { cacheDelete } from "@/lib/cache";
 import { CacheKeys } from "@/lib/cache/keys";
@@ -69,6 +70,8 @@ export const POST = defineRoute(
           if (profileError) {
             throw profileError;
           }
+          // K-093: an avatar with another extension stays behind otherwise.
+          await removeStaleAvatarObjects(user.id, path);
 
           const signedUrl = await createSignedAvatarUrl(path, user.id);
 

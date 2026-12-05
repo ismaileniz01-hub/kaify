@@ -25,7 +25,7 @@ const PERK_KEYS = [
  * Sold as a product with a deliverable — Paddle does not allow plain donations.
  */
 export function SupporterPackCard() {
-  const { paddle, ready, configured, completedPriceId } = usePaddle();
+  const { ensurePaddle, configured, completedPriceId } = usePaddle();
   const session = useSessionOptional();
   const { t, lang } = useLang();
   const [error, setError] = useState<string | null>(null);
@@ -60,7 +60,8 @@ export function SupporterPackCard() {
           );
           userId = (await fetchWebCheckoutProfile())?.id ?? null;
         }
-        if (configured && ready && paddle) {
+        const paddle = configured ? await ensurePaddle() : undefined;
+        if (paddle) {
           paddle.Checkout.open({
             items: [{ priceId, quantity: 1 }],
             customData: {
@@ -75,7 +76,7 @@ export function SupporterPackCard() {
         setOpening(false);
       }
     })();
-  }, [configured, paddle, priceId, ready, session?.profile?.id, t]);
+  }, [configured, ensurePaddle, priceId, session?.profile?.id, t]);
 
   return (
     <div id="supporter" className="pricing-plan-column scroll-mt-28">

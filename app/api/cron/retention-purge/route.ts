@@ -9,9 +9,12 @@ export const runtime = "nodejs";
 export const GET = defineCronRoute("/api/cron/retention-purge", async () => {
   try {
     const result = await runRetentionPurge();
-    await recordCronRun("retention-purge", "ok", {
+    // K-068: a table that could not be purged makes the run an error, so the
+    // dead-man check (K-059) and the health endpoint show it.
+    await recordCronRun("retention-purge", result.errors.length ? "error" : "ok", {
       deleted: result.deleted,
       warningsSent: result.warningsSent,
+      errors: result.errors,
     });
     return result;
   } catch (error) {

@@ -20,7 +20,8 @@ const bodySchema = z.object({
 
 /** POST /api/health/steps — HealthKit / Google Fit step sync. */
 export const POST = defineRoute(
-  { route: "POST /api/health/steps", rateLimit: "steps" },
+  // K-065: step counts are health data; store them only after health consent.
+  { route: "POST /api/health/steps", rateLimit: "steps", requireAiConsent: true },
   async ({ user, request }) => {
     const raw = await request.json().catch(() => null);
     const parsed = bodySchema.safeParse(raw);
