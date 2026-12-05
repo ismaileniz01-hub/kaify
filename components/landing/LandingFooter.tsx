@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
+import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
 import { isSupporterPackEnabled } from "@/lib/billing/paddle-config";
 
 export function LandingFooter() {
@@ -60,6 +61,7 @@ export function LandingFooter() {
           <Link href="/cookies" className="transition hover:text-white">
             {t("legal.cookies")}
           </Link>
+          <CookiePreferencesButton className="transition hover:text-white" />
           <Link href="/disclaimer" className="transition hover:text-white">
             {t("legal.disclaimer")}
           </Link>

@@ -7,7 +7,10 @@ import { usePathname } from "next/navigation";
 import { useLang } from "@/lib/lang-context";
 import { useNativeApp } from "@/lib/native/platform";
 import {
+  OPEN_COOKIE_PREFERENCES_EVENT,
+  hasAnalyticsConsent,
   hasCookieConsentChoice,
+  hasGlobalPrivacyControl,
   writeCookieConsent,
 } from "@/lib/legal/cookie-consent";
 import { COOKIES_PATH, TERMS_PATH } from "@/lib/legal/constants";
@@ -27,6 +30,11 @@ const LEGAL_ONLY_PREFIXES = [
 /**
  * Site-wide cookie banner (accept / reject non-essential cookies).
  * Portaled to document.body so landing layout cannot hide it.
+ *
+ * K-081: "Manage preferences" opens real controls here (it used to link to the
+ * policy page), the panel can be reopened from the footer, the cookie page and
+ * Settings to change or withdraw a choice, and Global Privacy Control keeps
+ * optional cookies off.
  */
 export function CookieConsentBanner() {
   const { t } = useLang();
@@ -34,6 +42,9 @@ export function CookieConsentBanner() {
   const isNativeApp = useNativeApp();
   const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [mode, setMode] = useState<"banner" | "prefs">("banner");
+  const [analytics, setAnalytics] = useState(false);
+  const [gpc, setGpc] = useState(false);
   const presence = usePresence(visible);
   const attributeTimerRef = useRef<number | null>(null);
 
@@ -70,6 +81,25 @@ export function CookieConsentBanner() {
     }
   }, [pathname, isNativeApp]);
 
+  useEffect(() => {
+    if (isNativeApp !== false) return;
+    const open = () => {
+      setGpc(hasGlobalPrivacyControl());
+      setAnalytics(hasAnalyticsConsent());
+      setMode("prefs");
+      setVisible(true);
+      document.documentElement.setAttribute("data-cookie-banner", "open");
+    };
+    window.addEventListener(OPEN_COOKIE_PREFERENCES_EVENT, open);
+    return () => window.removeEventListener(OPEN_COOKIE_PREFERENCES_EVENT, open);
+  }, [isNativeApp]);
+
+  const openPrefs = () => {
+    setGpc(hasGlobalPrivacyControl());
+    setAnalytics(hasAnalyticsConsent());
+    setMode("prefs");
+  };
+
   const choose = (choice: "accepted" | "rejected") => {
     writeCookieConsent(choice);
     setVisible(false);
@@ -95,8 +125,35 @@ export function CookieConsentBanner() {
       <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <p id="cookie-banner-title" className="text-sm font-semibold text-white">
-            {t("cookies.banner.title")}
+            {mode === "prefs" ? t("cookies.prefs.title") : t("cookies.banner.title")}
           </p>
+          {mode === "prefs" ? (
+            <div className="mt-3 flex flex-col gap-2" data-testid="cookie-preferences">
+              <label className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <input type="checkbox" checked disabled className="mt-1" />
+                <span className="text-xs text-zinc-300">
+                  <span className="font-semibold text-white">{t("cookies.prefs.essential")}</span>
+                  {" — "}
+                  {t("cookies.prefs.essential_desc")}
+                </span>
+              </label>
+              <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+                <input
+                  type="checkbox"
+                  checked={analytics && !gpc}
+                  disabled={gpc}
+                  onChange={(e) => setAnalytics(e.target.checked)}
+                  className="mt-1"
+                />
+                <span className="text-xs text-zinc-300">
+                  <span className="font-semibold text-white">{t("cookies.prefs.analytics")}</span>
+                  {" — "}
+                  {t("cookies.prefs.analytics_desc")}
+                </span>
+              </label>
+              {gpc ? <p className="text-xs text-emerald-300">{t("cookies.prefs.gpc")}</p> : null}
+            </div>
+          ) : null}
           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
             {t("cookies.banner.short")}{" "}
             {t("cookies.banner.legal_prefix")}{" "}
@@ -116,6 +173,17 @@ export function CookieConsentBanner() {
             .
           </p>
         </div>
+        {mode === "prefs" ? (
+          <div className="flex shrink-0 flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => choose(analytics && !gpc ? "accepted" : "rejected")}
+              className="min-h-11 flex-1 rounded-full bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-500 sm:flex-none"
+            >
+              {t("cookies.prefs.save")}
+            </button>
+          </div>
+        ) : (
         <div className="flex shrink-0 flex-wrap gap-2">
           <button
             type="button"
@@ -124,12 +192,13 @@ export function CookieConsentBanner() {
           >
             {t("cookies.banner.reject")}
           </button>
-          <Link
-            href={COOKIES_PATH}
+          <button
+            type="button"
+            onClick={openPrefs}
             className="min-h-11 flex flex-1 items-center justify-center rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:bg-white/5 sm:flex-none"
           >
             {t("cookies.banner.manage")}
-          </Link>
+          </button>
           <button
             type="button"
             onClick={() => choose("accepted")}
@@ -138,6 +207,7 @@ export function CookieConsentBanner() {
             {t("cookies.banner.accept")}
           </button>
         </div>
+        )}
       </div>
     </div>,
     document.body,

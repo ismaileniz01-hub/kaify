@@ -28,7 +28,16 @@ export function OptionalAnalytics({ nonce }: OptionalAnalyticsProps) {
     if (isNativeApp) return;
     setAllowed(hasAnalyticsConsent());
 
-    const onConsent = () => setAllowed(hasAnalyticsConsent());
+    const onConsent = () => {
+      const next = hasAnalyticsConsent();
+      // K-081: withdrawing consent must stop scripts that already loaded;
+      // they cannot be unloaded, so reload without them.
+      if (!next && document.getElementById("sender-net")) {
+        window.location.reload();
+        return;
+      }
+      setAllowed(next);
+    };
     window.addEventListener("kaify:cookie-consent", onConsent);
     return () => window.removeEventListener("kaify:cookie-consent", onConsent);
   }, [isNativeApp]);
