@@ -50,6 +50,30 @@ const WATER_YES_RE =
   /^(?:ok|okay|tamam|evet|yes|yep|yeah|olur|içtim|ictim|içerim|icerim|sure)[\s!.?…]*$/iu;
 const GLASS_RE = /\b(?:bir\s+bardak|a\s+glass|bardak\s+su)\b/i;
 const GLASS_LITERS = 0.25;
+/** K-100: "2 bardak" / "three glasses" — a count before the glass word. */
+const GLASS_COUNT_RE =
+  /(?<!\p{L})(\d{1,2}|bir|iki|üç|uc|dört|dort|beş|bes|a|an|one|two|three|four|five)\s+(?:bardak|glass(?:es)?)(?!\p{L})/iu;
+const GLASS_COUNT_WORDS: Record<string, number> = {
+  bir: 1, a: 1, an: 1, one: 1,
+  iki: 2, two: 2,
+  üç: 3, uc: 3, three: 3,
+  dört: 4, dort: 4, four: 4,
+  beş: 5, bes: 5, five: 5,
+};
+const MAX_GLASSES = 12;
+/** K-100: beer, coffee, juice and the like are not water. */
+const NON_WATER_RE =
+  /(?<!\p{L})(?:bira|beer|şarap|sarap|wine|rakı|raki|vodka|viski|whisk(?:e)?y|gin|tekila|tequila|kokteyl|cocktail|alkol|alcohol|kola|cola|coke|soda|gazoz|meyve\s+suyu|portakal\s+suyu|juice|kahve|coffee|çay|cay|tea|enerji\s+içeceği|energy\s+drink|süt|sut|milk|ayran|smoothie)(?!\p{L})/iu;
+const EXPLICIT_WATER_RE = /(?<!\p{L})(?:su|water|agua|wasser|eau|ماء)(?!\p{L})/iu;
+
+function glassLiters(message: string): number | null {
+  const match = message.match(GLASS_COUNT_RE);
+  if (!match?.[1]) return GLASS_RE.test(message) ? GLASS_LITERS : null;
+  const word = match[1].toLowerCase();
+  const count = /^\d+$/.test(word) ? Number(word) : (GLASS_COUNT_WORDS[word] ?? 1);
+  if (count <= 0 || count > MAX_GLASSES) return null;
+  return Math.round(count * GLASS_LITERS * 100) / 100;
+}
 
 export function looksLikeChatYes(message: string): boolean {
   return WATER_YES_RE.test(message.trim());
@@ -70,6 +94,7 @@ export function parseHydrationLiters(
   previousAssistant?: string,
 ): number | null {
   const msg = message.trim();
+  if (NON_WATER_RE.test(msg) && !EXPLICIT_WATER_RE.test(msg)) return null;
   if (DRINK_VERB_RE.test(msg)) {
     const ml = msg.match(/(\d+(?:[.,]\d+)?)\s*ml\b/i);
     if (ml?.[1]) {
@@ -85,7 +110,8 @@ export function parseHydrationLiters(
       if (n == null || n <= 0 || n > 30) return null;
       return Math.round(n * 100) / 100;
     }
-    if (GLASS_RE.test(msg)) return GLASS_LITERS;
+    const glasses = glassLiters(msg);
+    if (glasses != null) return glasses;
   }
   if (GLASS_RE.test(msg) && looksLikeWaterYes(msg, previousAssistant)) {
     return GLASS_LITERS;
