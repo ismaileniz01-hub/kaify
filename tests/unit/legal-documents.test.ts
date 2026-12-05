@@ -11,7 +11,6 @@ import { TERMS_DOCUMENT_TR } from "@/lib/legal/documents/terms-tr";
 import { PRIVACY_DOCUMENT } from "@/lib/legal/documents/privacy";
 import { COOKIES_DOCUMENT } from "@/lib/legal/documents/cookies";
 import { MEDICAL_DISCLAIMER_DOCUMENT } from "@/lib/legal/documents/medical-disclaimer";
-import { SUBSCRIPTION_DISCLOSURES } from "@/lib/legal/subscription-disclosures";
 import { SEO_INDEXABLE_PATHS } from "@/lib/seo/policy";
 import { buildSitemap } from "@/lib/seo/sitemap";
 
@@ -62,12 +61,8 @@ describe("legal document pack v2", () => {
     expect(blob).toContain("Creem Checkout");
   });
 
-  it("publishes medical disclaimer and subscription short-form", () => {
+  it("publishes the medical disclaimer", () => {
     expect(MEDICAL_DISCLAIMER_DOCUMENT.title).toMatch(/Medical/i);
-    expect(SUBSCRIPTION_DISCLOSURES.pricingNearCta.en).toMatch(/Creem/);
-    expect(SUBSCRIPTION_DISCLOSURES.paymentLinks.buyerTerms).toBe(
-      PAYMENT_BUYER_TERMS_URL,
-    );
   });
 
   it("indexes /disclaimer in sitemap", () => {

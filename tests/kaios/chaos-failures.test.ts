@@ -146,7 +146,7 @@ import {
   SCHEMA_VERSION,
   parseBaseEnvelope,
   parseMealAnalysisResponse,
-} from "@/lib/kaios/schemas";
+} from "@/lib/kaios/schemas/envelope";
 
 beforeEach(() => {
   pendingStore.clear();

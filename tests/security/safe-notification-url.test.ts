@@ -1,67 +1,47 @@
+/**
+ * SEC-001: a push notification click must only open a same-origin page.
+ * K-105: these cases used to run against a TypeScript copy that nothing
+ * shipped; they now run the guard inside the service worker users get.
+ */
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  resolveSafeNotificationUrl,
-  SAFE_NOTIFICATION_FALLBACK,
-} from "@/lib/security/safe-notification-url";
 
 const ORIGIN = "https://kaifyai.org";
+const FALLBACK = "/welcome";
 
-describe("resolveSafeNotificationUrl (SEC-001)", () => {
-  it("allows same-origin relative URLs", () => {
-    expect(resolveSafeNotificationUrl("/welcome", ORIGIN)).toBe("/welcome");
-    expect(resolveSafeNotificationUrl("/chat/kai?x=1", ORIGIN)).toBe(
-      "/chat/kai?x=1",
-    );
+function loadServiceWorkerGuard(origin: string): (candidate: unknown) => string {
+  const source = readFileSync(join(process.cwd(), "public", "sw.js"), "utf8");
+  const self = { location: { origin }, addEventListener: () => undefined };
+  const factory = new Function("self", `${source}\nreturn resolveSafeNotificationUrl;`);
+  return factory(self) as (candidate: unknown) => string;
+}
+
+const resolve = loadServiceWorkerGuard(ORIGIN);
+
+describe("service worker notification URL guard (SEC-001)", () => {
+  it("allows same-origin relative and absolute URLs", () => {
+    expect(resolve("/welcome")).toBe("/welcome");
+    expect(resolve("/chat/kai?x=1")).toBe("/chat/kai?x=1");
+    expect(resolve("https://kaifyai.org/settings")).toBe("/settings");
   });
 
-  it("allows same-origin absolute URLs", () => {
-    expect(
-      resolveSafeNotificationUrl("https://kaifyai.org/settings", ORIGIN),
-    ).toBe("/settings");
+  it("rejects external and protocol-relative destinations", () => {
+    expect(resolve("https://evil.example/phish")).toBe(FALLBACK);
+    expect(resolve("//evil.example/x")).toBe(FALLBACK);
   });
 
-  it("rejects external https URLs", () => {
-    expect(
-      resolveSafeNotificationUrl("https://evil.example/phish", ORIGIN),
-    ).toBe(SAFE_NOTIFICATION_FALLBACK);
-  });
-
-  it("rejects protocol-relative external destinations", () => {
-    expect(resolveSafeNotificationUrl("//evil.example/x", ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-  });
-
-  it("rejects javascript: and data:", () => {
-    expect(resolveSafeNotificationUrl("javascript:alert(1)", ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-    expect(
-      resolveSafeNotificationUrl("data:text/html,hi", ORIGIN),
-    ).toBe(SAFE_NOTIFICATION_FALLBACK);
+  it("rejects script and data schemes", () => {
+    expect(resolve("javascript:alert(1)")).toBe(FALLBACK);
+    expect(resolve(" JavaScript:alert(1)")).toBe(FALLBACK);
+    expect(resolve("data:text/html,hi")).toBe(FALLBACK);
   });
 
   it("rejects malformed URLs and missing values", () => {
-    expect(resolveSafeNotificationUrl("https://", ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-    expect(resolveSafeNotificationUrl("", ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-    expect(resolveSafeNotificationUrl(null, ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-    expect(resolveSafeNotificationUrl(undefined, ORIGIN)).toBe(
-      SAFE_NOTIFICATION_FALLBACK,
-    );
-  });
-
-  it("mirrors validation into public/sw.js", async () => {
-    const { readFileSync } = await import("node:fs");
-    const { join } = await import("node:path");
-    const sw = readFileSync(join(process.cwd(), "public", "sw.js"), "utf8");
-    expect(sw).toContain("resolveSafeNotificationUrl");
-    expect(sw).toContain("javascript:");
-    expect(sw).toContain("SAFE_NOTIFICATION_FALLBACK");
+    expect(resolve("https://")).toBe(FALLBACK);
+    expect(resolve("")).toBe(FALLBACK);
+    expect(resolve(null)).toBe(FALLBACK);
+    expect(resolve(undefined)).toBe(FALLBACK);
+    expect(resolve(42)).toBe(FALLBACK);
   });
 });

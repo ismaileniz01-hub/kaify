@@ -5,7 +5,7 @@ import {
   EXPLICIT_CLEANUP,
   RETAINED_AFTER_DELETE,
   THIRD_PARTY_POST_DELETE,
-} from "@/lib/compliance/deletion-config";
+} from "./deletion-config";
 
 describe("deletion completeness", () => {
   it("cascades every exported user-owned table except retained audit tables", () => {

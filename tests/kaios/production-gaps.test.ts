@@ -30,7 +30,7 @@ import {
   buildTokenBreakdown,
   withProviderUsage,
 } from "@/lib/kaios/telemetry/tokens";
-import { SCHEMA_VERSION, parseCouncilTurnResponse } from "@/lib/kaios/schemas";
+import { SCHEMA_VERSION, parseCouncilTurnResponse } from "@/lib/kaios/schemas/envelope";
 
 describe("pending confirmation expiry", () => {
   it("treats confirmations older than TTL as expired", () => {

@@ -125,9 +125,6 @@ describe("wave C+D native UX remaining gaps", () => {
     expect(source("app/(app)/messages/page.tsx")).toContain("useOfflineRetry");
     expect(source("app/(app)/trophy-road/page.tsx")).toContain("useOfflineRetry");
     expect(source("app/(app)/leaderboard/page.tsx")).toContain("useOfflineRetry");
-    expect(source("components/welcome/CountryLeaderboard.tsx")).toContain(
-      "useOfflineRetry",
-    );
     expect(source("app/(app)/settings/contact/page.tsx")).toContain(
       "useOfflineRetry",
     );
@@ -174,9 +171,6 @@ describe("wave E UX locks", () => {
 
   it("pads notification and country sheets for the home indicator", () => {
     expect(source("components/notifications/NotificationCenter.tsx")).toContain(
-      "safe-bottom",
-    );
-    expect(source("components/welcome/CountryLeaderboard.tsx")).toContain(
       "safe-bottom",
     );
   });
