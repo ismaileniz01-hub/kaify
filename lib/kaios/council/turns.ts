@@ -59,7 +59,6 @@ type CouncilSpeaker = {
 };
 
 function weeklySnapshot(input: {
-  name: string;
   streak: number;
   workouts: string;
   water: number;
@@ -69,7 +68,6 @@ function weeklySnapshot(input: {
   teammate?: string;
 }): string {
   return [
-    `user:${input.name}`,
     `streak:${input.streak}`,
     `training:${input.workouts}`,
     `hydration_l:${input.water}`,
@@ -320,7 +318,7 @@ async function runCouncilTurnClaimed(params: {
         admin
           .from("profiles")
           .select(
-            "display_name, locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
+            "locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
           )
           .eq("id", params.userId)
           .maybeSingle(),
@@ -393,7 +391,8 @@ async function runCouncilTurnClaimed(params: {
     };
   }
 
-  const name = sanitizeUserText(profile?.display_name ?? "User", 60) || "User";
+  // K-066: the user's name is not sent to the model provider (DeepSeek
+  // processes text in China). Coaches address the user as "you".
   const userGender =
     profile?.gender === "male" || profile?.gender === "female"
       ? profile.gender
@@ -421,7 +420,6 @@ async function runCouncilTurnClaimed(params: {
     .filter(Boolean)
     .join("; ");
   const snapshot = weeklySnapshot({
-    name,
     streak: streak.currentStreak,
     workouts: `${analytics.today.workoutsCompleted}/${analytics.today.workoutsTarget}`,
     water: analytics.today.waterLiters,
