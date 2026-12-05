@@ -37,14 +37,15 @@ export default defineConfig({
         "lib/native/**",
         "lib/capacitor/**",
       ],
-      // Honest regression floor measured 2026-08-12 after expanding scope
-      // (statements ~25%, branches ~23%, functions ~29%, lines ~26%).
-      // Buffer below measured values prevents flaky CI; ratchet upward later.
+      // K-032 ratchet. Measured 2026-12-05: statements 52.6%, branches 49.5%,
+      // functions 57.9%, lines 53.8%. The floor sits ~2.5 points below; raise
+      // it when coverage grows. tests/architecture/coverage-scope.test.ts
+      // fails if anyone lowers it.
       thresholds: {
-        statements: 22,
-        branches: 18,
-        functions: 24,
-        lines: 22,
+        statements: 50,
+        branches: 47,
+        functions: 55,
+        lines: 51,
       },
     },
   },
