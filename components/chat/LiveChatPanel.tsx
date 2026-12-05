@@ -59,7 +59,8 @@ import {
 } from "@/lib/chat/message-lifecycle";
 import { consumeAlexDraft } from "@/lib/chat/alex-draft";
 import {
-  dequeueOfflineChats,
+  flushOfflineChats,
+  peekOfflineChats,
   enqueueOfflineChat,
   offlineQueueCount,
 } from "@/lib/chat/offline-queue";
@@ -234,9 +235,12 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const streamTextRef = useRef("");
   const streamRafRef = useRef<number | null>(null);
   const transferredPreviewRef = useRef<Set<string>>(new Set());
-  const sendTextMessageRef = useRef<(text: string) => Promise<void>>(
-    async () => undefined,
-  );
+  const sendTextMessageRef = useRef<
+    (text: string, options?: { fromQueue?: boolean }) => Promise<boolean>
+  >(async () => false);
+  /** Synchronous guard: `sending` state is stale inside the queue flush loop. */
+  const sendingRef = useRef(false);
+  const flushingRef = useRef(false);
   const [queueNotice, setQueueNotice] = useState(false);
   const pendingDeleteTimerRef = useRef<number | null>(null);
   /** Collapsed by default so the pinned card never crowds the thread. */
@@ -329,14 +333,20 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
 
   useEffect(() => {
     setQueueNotice(offlineQueueCount(coachId) > 0);
+    // K-074: send queued messages one by one and drop each only after the
+    // server accepted it; stop at the first failure and keep the rest.
     const flush = () => {
       if (typeof navigator !== "undefined" && navigator.onLine === false) return;
-      const queued = dequeueOfflineChats(coachId);
-      if (queued.length === 0) return;
-      setQueueNotice(false);
+      if (flushingRef.current || peekOfflineChats(coachId).length === 0) return;
+      flushingRef.current = true;
       void (async () => {
-        for (const item of queued) {
-          await sendTextMessageRef.current(item.text);
+        try {
+          await flushOfflineChats(coachId, (text) =>
+            sendTextMessageRef.current(text, { fromQueue: true }),
+          );
+        } finally {
+          flushingRef.current = false;
+          setQueueNotice(offlineQueueCount(coachId) > 0);
         }
       })();
     };
@@ -345,21 +355,26 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     return () => window.removeEventListener("online", flush);
   }, [coachId]);
 
+  /** Resolves true once the server accepted the message (K-074). */
   const sendTextMessage = async (
     text: string,
     options?: {
       existingUserMsgId?: string;
       idempotencyKey?: string;
+      fromQueue?: boolean;
     },
-  ) => {
-    if (!text || sending) return;
+  ): Promise<boolean> => {
+    if (!text || sendingRef.current) return false;
     if (typeof navigator !== "undefined" && navigator.onLine === false) {
+      if (options?.fromQueue) return false;
       enqueueOfflineChat(coachId, text);
       setQueueNotice(true);
       setError(t("chat.queued"));
-      return;
+      return false;
     }
 
+    sendingRef.current = true;
+    let accepted = false;
     setSending(true);
     setError(null);
     setErrorUpgrade(false);
@@ -455,6 +470,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             });
           },
           onDone: (data) => {
+            accepted = true;
             if (streamRafRef.current !== null) {
               cancelAnimationFrame(streamRafRef.current);
               streamRafRef.current = null;
@@ -524,6 +540,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
               return;
             }
             if (isSoftCoachFailure(code, details)) {
+              accepted = true;
               if (streamRafRef.current !== null) {
                 cancelAnimationFrame(streamRafRef.current);
                 streamRafRef.current = null;
@@ -562,8 +579,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
       failUserMessage();
     } finally {
       onCoachTyping?.(false);
+      sendingRef.current = false;
       setSending(false);
     }
+    return accepted;
   };
 
   sendTextMessageRef.current = sendTextMessage;
