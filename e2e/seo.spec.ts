@@ -58,7 +58,7 @@ const PRIVATE = [
   "/analytics",
   "/settings",
   "/leaderboard",
-  "/market",
+  "/trophy-road",
   "/myaccount",
 ] as const;
 

@@ -42,6 +42,17 @@ describe("unknown addresses are real 404s (K-134)", () => {
     expect([...PRODUCT_PATH_PREFIXES].sort()).toEqual(routes);
   });
 
+  it("every private route the browser suites visit still redirects guests", () => {
+    for (const spec of ["e2e/seo.spec.ts", "e2e/a11y-authenticated.spec.ts"]) {
+      const src = read(spec);
+      const start = src.search(/const (PRIVATE|AUTH_ROUTES) = \[/);
+      const list = src.slice(start, src.indexOf("] as const;", start));
+      const routes = [...list.matchAll(/"(\/[^"]+)"/g)].map((m) => m[1]);
+      expect(routes.length).toBeGreaterThan(0);
+      for (const route of routes) expect(isProtectedProductPath(route), `${spec}: ${route}`).toBe(true);
+    }
+  });
+
   it("/favicon.ico is served", () => {
     expect(read("next.config.mjs")).toMatch(/source: "\/favicon\.ico", destination: "\/favicon-32\.png"/);
   });
