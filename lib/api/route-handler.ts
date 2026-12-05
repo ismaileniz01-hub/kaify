@@ -93,32 +93,43 @@ async function runRouteGuards(
     await assertCsrf(request);
   }
 
+  // K-047: these read-only lookups do not depend on each other, so they run
+  // together (one wave instead of up to seven). Every check still has to
+  // pass, and the error reported is the first failing one in this fixed
+  // order, as before.
+  const checks: Array<() => Promise<unknown>> = [];
   if (authMode !== "none" && options.requireTermsConsent) {
-    await assertConsent(user.id, CONSENT_TYPES.TERMS_PRIVACY);
+    checks.push(() => assertConsent(user.id, CONSENT_TYPES.TERMS_PRIVACY));
   }
-
   if (authMode !== "none" && options.requireAiConsent) {
-    await assertConsent(user.id, CONSENT_TYPES.AI_HEALTH);
+    checks.push(() => assertConsent(user.id, CONSENT_TYPES.AI_HEALTH));
   }
-
   if (authMode !== "none" && options.requirePhotoConsent) {
-    await assertConsent(user.id, CONSENT_TYPES.PHOTO_ANALYSIS);
+    checks.push(() => assertConsent(user.id, CONSENT_TYPES.PHOTO_ANALYSIS));
   }
-
   if (
     authMode !== "none" &&
     (options.requireSubscription || options.requireAi)
   ) {
-    await assertActiveEntitlement(user.id);
+    checks.push(() => assertActiveEntitlement(user.id));
   }
-
   if (options.requireAi) {
-    await assertAiAvailable();
-    await assertPlatformDailyAiBudget();
+    checks.push(() => assertAiAvailable());
+    checks.push(() => assertPlatformDailyAiBudget());
   }
-
   if (authMode !== "none" && options.dailyAiBudget) {
-    await assertUserDailyAiBudget(user.id);
+    checks.push(() => assertUserDailyAiBudget(user.id));
+  }
+  await assertAllInOrder(checks);
+}
+
+/** Runs every check concurrently; rethrows the first failure in list order. */
+export async function assertAllInOrder(
+  checks: Array<() => Promise<unknown>>,
+): Promise<void> {
+  const results = await Promise.allSettled(checks.map((check) => check()));
+  for (const result of results) {
+    if (result.status === "rejected") throw result.reason;
   }
 }
 
