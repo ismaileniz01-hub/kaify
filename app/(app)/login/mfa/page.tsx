@@ -139,7 +139,8 @@ export default function MfaVerifyPage() {
             href="/login"
             className="text-center text-xs text-purple-200/70 underline"
             onClick={() => {
-              void tryCreateBrowserSupabaseClient()?.auth.signOut();
+              // K-132: leave only this device's session, not every device's.
+              void tryCreateBrowserSupabaseClient()?.auth.signOut({ scope: "local" });
             }}
           >
             {t("mfa.verify.logout")}

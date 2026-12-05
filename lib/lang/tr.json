@@ -1722,5 +1722,10 @@
   "checkout.trust.instant": "Anında erişim",
   "checkout.trust.cancel": "İstediğin zaman iptal",
   "checkout.mor_note": "Ödemeler, kayıtlı satıcımız Creem tarafından işlenir ve ekstrende Creem adı görünür.",
-  "checkout.popular": "Popüler"
+  "checkout.popular": "Popüler",
+  "auth.social.signing_in": "Giriş yapılıyor…",
+  "auth.social.unavailable": "Giriş şu anda kullanılamıyor.",
+  "auth.social.close_window": "Bu pencereyi kapatabilirsin.",
+  "auth.social.no_email": "Bu hesaptan bir e-posta adresi okunamadı.",
+  "auth.social.back_to_signup": "Kayıt sayfasına dön"
 }

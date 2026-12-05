@@ -110,6 +110,24 @@ export function isMarketingPath(pathname: string): boolean {
 }
 
 /** Authenticated product UI — middleware may redirect guests. */
+/**
+ * K-134: the signed-in product lives under these routes (app/(app)). Any other
+ * unknown address is not "protected": it gets a real 404, not a 307 to /login.
+ * Keep in step with app/(app) (tests/ui/routing-404.test.ts checks it).
+ */
+export const PRODUCT_PATH_PREFIXES = [
+  "/analytics",
+  "/chat",
+  "/leaderboard",
+  "/library",
+  "/messages",
+  "/myaccount",
+  "/settings",
+  "/streak",
+  "/trophy-road",
+  "/welcome",
+] as const;
+
 export function isProtectedProductPath(pathname: string): boolean {
   if (pathname.startsWith("/api/")) return false;
   if (isAssociationPath(pathname)) return false;
@@ -137,7 +155,9 @@ export function isProtectedProductPath(pathname: string): boolean {
   ) {
     return false;
   }
-  return true;
+  return PRODUCT_PATH_PREFIXES.some(
+    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  );
 }
 
 export const SEO_CONTENT_DATES = {

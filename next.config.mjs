@@ -101,6 +101,10 @@ const nextConfig = {
             { source: "/index.html", destination: "/", permanent: true },
           ];
         },
+        // K-134: browsers ask for /favicon.ico on their own; it was a 404.
+        async rewrites() {
+          return [{ source: "/favicon.ico", destination: "/favicon-32.png" }];
+        },
       }
     : {}),
   serverExternalPackages: ["@upstash/redis", "firebase-admin"],

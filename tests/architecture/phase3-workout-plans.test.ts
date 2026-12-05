@@ -31,9 +31,13 @@ describe("F3-06 exercise dialog a11y", () => {
       join(process.cwd(), "components/library/ExerciseDetailSheet.tsx"),
       "utf8",
     );
-    expect(src).toContain('role="dialog"');
-    expect(src).toContain('aria-modal="true"');
-    expect(src).toContain("aria-labelledby");
+    // K-070: the sheet renders through MotionDialog (portal, role=dialog, aria-modal).
+    expect(src).toContain("<MotionDialog");
+    expect(src).toContain('labelledBy="exercise-detail-title"');
+    const dialog = readFileSync(join(process.cwd(), "components/ui/MotionDialog.tsx"), "utf8");
+    expect(dialog).toContain('role="dialog"');
+    expect(dialog).toContain('aria-modal="true"');
+    expect(dialog).toContain("aria-labelledby");
   });
 });
 
@@ -43,8 +47,12 @@ describe("F3-06 exercise dialog a11y", () => {
       join(process.cwd(), "components/library/ExerciseDetailSheet.tsx"),
       "utf8",
     );
-    expect(src).toContain('role="dialog"');
-    expect(src).toContain('aria-modal="true"');
-    expect(src).toContain("aria-labelledby");
+    // K-070: the sheet renders through MotionDialog (portal, role=dialog, aria-modal).
+    expect(src).toContain("<MotionDialog");
+    expect(src).toContain('labelledBy="exercise-detail-title"');
+    const dialog = readFileSync(join(process.cwd(), "components/ui/MotionDialog.tsx"), "utf8");
+    expect(dialog).toContain('role="dialog"');
+    expect(dialog).toContain('aria-modal="true"');
+    expect(dialog).toContain("aria-labelledby");
   });
 });
