@@ -11,8 +11,6 @@ import {
   emitKaiosEvent,
   getRecentKaiosEvents,
 } from "@/lib/kaios/events";
-import { AI_FEATURES } from "@/lib/ai/budget";
-import { maybeGenerateStructuredCard } from "@/lib/ai/structured-chat";
 import { outputBudgetFor } from "@/lib/kaios/routing/intent";
 import {
   findPriorAnalysisForFingerprint,
@@ -78,20 +76,6 @@ describe("event engine", () => {
     expect(getRecentKaiosEvents("user-a").some((e) => e.type === "hydration_recorded")).toBe(
       true,
     );
-  });
-});
-
-describe("no second LLM structured-card call under KAIOS", () => {
-  it("maybeGenerateStructuredCard hard-stops when kaiosRuntime is on", async () => {
-    // Default production config enables KAIOS.
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-    const result = await maybeGenerateStructuredCard({
-      coachId: "alex",
-      userMessage: "create a workout program for me please",
-      coachReply: "Here is a plan",
-      locale: "en",
-    });
-    expect(result).toBeNull();
   });
 });
 

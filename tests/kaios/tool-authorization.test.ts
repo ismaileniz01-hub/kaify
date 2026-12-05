@@ -220,7 +220,6 @@ import {
   emitKaiosEventBestEffort,
   getRecentKaiosEvents,
 } from "@/lib/kaios/events";
-import { AI_FEATURES } from "@/lib/ai/budget";
 import { getTeamChatHistory } from "@/lib/kaios/council/turns";
 
 beforeEach(() => {
@@ -504,8 +503,3 @@ describe("Council / team history ownership", () => {
   });
 });
 
-describe("soak flag classification guards", () => {
-  it("defaults KAIOS runtime on (legacy only via explicit env)", () => {
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-  });
-});

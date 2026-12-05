@@ -266,6 +266,6 @@ Full procedures: [`docs/operations/disaster-recovery.md`](./operations/disaster-
 
 - **Daily manifest:** `/api/cron/cleanup` (03:00 UTC) writes row-count snapshot to `backup_verification_runs`.
 - **Supabase backups:** enable daily backups + PITR in Supabase dashboard (Database → Backups).
-- **Code rollback:** Vercel promote previous deployment (§3).
+- **Code rollback:** Railway → redeploy the last known-good deployment (§3). There is no runtime switch back to an older chat pipeline (K-052).
 - **DB restore:** Supabase dashboard → restore to point-in-time; then redeploy matching commit.
 - **Quarterly drill:** restore staging clone and document RTO in DR runbook.

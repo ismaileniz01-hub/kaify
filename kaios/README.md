@@ -15,7 +15,7 @@ KAIOS separates **design-time source** from **runtime capsules**.
 
 | Piece | Path |
 | --- | --- |
-| Feature flag | `AI_FEATURES.kaiosRuntime` / env `KAIOS_RUNTIME` (default `true`) |
+| Feature flag | none: KAIOS is the only chat path since K-052 (2026-12) |
 | Chat orchestrator | `lib/kaios/orchestrator` via `chat.service` |
 | Intent + budgets | `lib/kaios/routing/intent.ts` |
 | Context + compile | `lib/kaios/context/builder.ts`, `lib/kaios/compiler/prompt.ts` |

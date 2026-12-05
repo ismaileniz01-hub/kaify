@@ -1,9 +1,7 @@
 import { withIdempotency } from "@/lib/api/idempotency-store";
 import { defineRoute } from "@/lib/api/route-handler";
-import { AI_FEATURES } from "@/lib/ai/budget";
 import {
   assertTeamChatUnlocked,
-  generateWeeklyTeamMeeting,
   getTeamChatHistory,
   teamMeetingWeekKey,
   runCouncilTurn,
@@ -26,7 +24,7 @@ type TeamPostBody = {
   message?: string;
 };
 
-/** POST /api/chat/team — start/continue weekly council (or legacy oneshot). */
+/** POST /api/chat/team — start or continue the weekly council. */
 export const POST = defineRoute(
   {
     route: "POST /api/chat/team",
@@ -52,33 +50,17 @@ export const POST = defineRoute(
 
     const userMessage = body.message?.trim() ? body.message.trim() : undefined;
 
-    if (AI_FEATURES.kaiosRuntime) {
-      if (!userMessage) {
-        const week = teamMeetingWeekKey();
-        const idempotencyKey = `team_meeting:${user.id}:${week}`;
-        return withIdempotency({
-          userId: user.id,
-          endpoint: "POST /api/chat/team",
-          key: idempotencyKey,
-          requestBody: { week, kaios: true },
-          handler: () => runCouncilTurn({ userId: user.id }),
-        });
-      }
-      return runCouncilTurn({ userId: user.id, userMessage });
+    if (!userMessage) {
+      const week = teamMeetingWeekKey();
+      const idempotencyKey = `team_meeting:${user.id}:${week}`;
+      return withIdempotency({
+        userId: user.id,
+        endpoint: "POST /api/chat/team",
+        key: idempotencyKey,
+        requestBody: { week, kaios: true },
+        handler: () => runCouncilTurn({ userId: user.id }),
+      });
     }
-
-    const week = teamMeetingWeekKey();
-    const idempotencyKey = `team_meeting:${user.id}:${week}`;
-
-    return withIdempotency({
-      userId: user.id,
-      endpoint: "POST /api/chat/team",
-      key: idempotencyKey,
-      requestBody: { week },
-      handler: async () => {
-        const messages = await generateWeeklyTeamMeeting(user.id);
-        return { messages, awaitUser: false, decisionComplete: true };
-      },
-    });
+    return runCouncilTurn({ userId: user.id, userMessage });
   },
 );

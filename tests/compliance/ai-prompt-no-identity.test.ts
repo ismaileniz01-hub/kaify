@@ -32,7 +32,6 @@ describe("AI prompts carry no user identity (K-066)", () => {
   it("covers the known prompt builders", () => {
     const rel = [...promptFiles].map((p) => relative(ROOT, p).replace(/\\/g, "/"));
     expect(rel).toContain("lib/kaios/council/turns.ts");
-    expect(rel).toContain("lib/services/team-chat.service.ts");
   });
 
   it.each([...promptFiles].map((p) => [relative(ROOT, p).replace(/\\/g, "/")]))(

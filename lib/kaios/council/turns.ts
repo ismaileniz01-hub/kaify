@@ -608,11 +608,3 @@ async function runCouncilTurnClaimed(params: {
     decisionComplete,
   };
 }
-
-/** Legacy-compatible entry used by existing route when KAIOS council is on. */
-export async function generateWeeklyTeamMeeting(
-  userId: string,
-): Promise<ChatMessageDTO[]> {
-  const result = await runCouncilTurn({ userId });
-  return result.messages;
-}

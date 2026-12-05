@@ -3,10 +3,10 @@
   "generated": "2026-08-16",
   "summary": {
     "total": 475,
-    "covered": 360,
+    "covered": 359,
     "partial": 87,
     "missing": 15,
-    "not_applicable": 13
+    "not_applicable": 14
   },
   "requirements": [
     {
@@ -2287,9 +2287,10 @@
       "requirement": "When KAIOS_RUNTIME is disabled, council SHOULD fall back to legacy COACH_VOICES—not KAIOS capsules.",
       "owner": "APPLICATION_BEHAVIOR",
       "enforcement_type": "CODE",
-      "runtime_implementation": "lib/services/team-chat.service.ts",
-      "test": "tests/kaios/legacy-reachability.test.ts",
-      "status": "COVERED"
+      "runtime_implementation": "none",
+      "test": "none",
+      "status": "NOT_APPLICABLE_WITH_REASON",
+      "notes": "K-052 (2026-12): the legacy runtime and the KAIOS_RUNTIME switch were removed after the soak; the council is the only team-meeting path."
     },
     {
       "id": "09.council.quota_enforcement",

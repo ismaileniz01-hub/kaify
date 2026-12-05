@@ -4,26 +4,9 @@ import { compilePrompt } from "@/lib/kaios/compiler/prompt";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { orchestrateCoachChat } from "@/lib/kaios/orchestrator";
 import { resolveIntent } from "@/lib/kaios/routing/intent";
-import { AI_FEATURES } from "@/lib/ai/budget";
-import { maybeGenerateStructuredCard } from "@/lib/ai/structured-chat";
 import { ALEX_CORE, KAI_CORE, MAYA_CORE, LEO_CORE } from "@/lib/kaios/capsules";
 
 describe("Wave 7 contracts", () => {
-  it("defaults KAIOS runtime on", () => {
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-  });
-
-  it("does not issue a second card LLM on the KAIOS path", async () => {
-    await expect(
-      maybeGenerateStructuredCard({
-        coachId: "alex",
-        userMessage: "build me a program",
-        coachReply: "ok",
-        locale: "en",
-      }),
-    ).resolves.toBeNull();
-  });
-
   it("wraps assistant history as untrusted data", () => {
     const ctx = buildRuntimeContext({
       coach: "alex",

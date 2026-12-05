@@ -66,22 +66,11 @@ export const CONTEXT_BUDGET = {
   historyCoachChars: envInt("AI_HISTORY_COACH_CHARS", 600),
 } as const;
 
-/** Runtime feature toggles — tune in Vercel without redeploying logic. */
+/** Runtime feature toggles — set on the host (Railway) without code changes. */
 export const AI_FEATURES = {
-  /**
-   * Second model call that renders workout/meal/daily cards (~900 output tokens).
-   * Set AI_STRUCTURED_CARDS=false to disable entirely (biggest optional save).
-   */
-  structuredCards: envBool("AI_STRUCTURED_CARDS", true),
   /**
    * Cheap post-reply extraction that logs workouts/macros to analytics.
    * Set AI_CHAT_ANALYTICS=false to skip.
    */
   chatAnalytics: envBool("AI_CHAT_ANALYTICS", true),
-  /**
-   * Production KAIOS orchestrator (capsules + compiler + one conversational call).
-   * Set KAIOS_RUNTIME=false only as an explicit soak/canary rollback.
-   * Failures on the KAIOS path must NOT automatically fall back to legacy.
-   */
-  kaiosRuntime: envBool("KAIOS_RUNTIME", true),
 } as const;

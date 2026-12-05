@@ -1,6 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import {
   classifyHighRiskMessage,
   highRiskSafetyResponse,
@@ -71,13 +69,4 @@ describe("F3-10 high-risk routing survives a provider outage", () => {
     __resetAllCircuits();
   });
 
-  it("keeps the high-risk check before any KAIOS or legacy model path", () => {
-    const src = readFileSync(join(process.cwd(), "lib/services/chat.service.ts"), "utf8");
-    const highRisk = src.indexOf("classifyHighRiskMessage(params.message)");
-    const kaios = src.indexOf("if (AI_FEATURES.kaiosRuntime)");
-    const legacy = src.indexOf("kaios.runtime.rollback_active");
-    expect(highRisk).toBeGreaterThan(0);
-    expect(kaios).toBeGreaterThan(highRisk);
-    expect(legacy).toBeGreaterThan(kaios);
-  });
 });

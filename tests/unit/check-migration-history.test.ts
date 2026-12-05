@@ -20,7 +20,8 @@ const run = (name: string, text: string, mode: "strict" | "allow-pending") => {
 };
 const header = "   Local            | Remote           | Time (UTC)\n  ------------------|------------------|-----------------------\n";
 
-describe("check-migration-history.sh", () => {
+// Spawning bash is slow on loaded Windows runners; the default 5 s flaked.
+describe("check-migration-history.sh", { timeout: 30_000 }, () => {
   it("reads the backtick markdown table the Supabase CLI prints in CI", () => {
     const text =
       header +

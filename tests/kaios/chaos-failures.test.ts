@@ -140,8 +140,6 @@ import {
   applyKaiosEvent,
   emitKaiosEventBestEffort,
 } from "@/lib/kaios/events";
-import { maybeGenerateStructuredCard } from "@/lib/ai/structured-chat";
-import { AI_FEATURES } from "@/lib/ai/budget";
 import {
   SCHEMA_VERSION,
   parseBaseEnvelope,
@@ -223,19 +221,6 @@ describe("emitKaiosEventBestEffort chaos", () => {
         at: new Date().toISOString(),
       }),
     ).resolves.not.toThrow();
-  });
-});
-
-describe("structured-chat hard-stop under KAIOS", () => {
-  it("returns null when kaiosRuntime is true", async () => {
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-    const result = await maybeGenerateStructuredCard({
-      coachId: "alex",
-      userMessage: "create a workout program for me please",
-      coachReply: "Here is a plan",
-      locale: "en",
-    });
-    expect(result).toBeNull();
   });
 });
 
