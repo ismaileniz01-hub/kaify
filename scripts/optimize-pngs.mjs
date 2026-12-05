@@ -1,5 +1,5 @@
 /**
- * Optimize large PNG files in public/ for Vercel deployment.
+ * Optimize large PNG files in public/ (tests/performance keeps referenced images under 150 KB).
  * Run: node scripts/optimize-pngs.mjs
  *
  * Compresses PNGs > 300KB using sharp (already in dependencies).
