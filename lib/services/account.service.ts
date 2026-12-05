@@ -12,6 +12,7 @@ import { fetchOwnedRowPage, fetchOwnedRowsPaged } from "@/lib/compliance/export-
 import { createDomainEvent } from "@/lib/events/types";
 import { emitDomainEvent } from "@/lib/events/emit";
 import { cancelUserSubscriptionsImmediately } from "@/lib/services/billing-portal.service";
+import { eraseResidualPersonalData } from "@/lib/services/account-erasure.service";
 
 /**
  * KVKK/GDPR account services.
@@ -288,6 +289,11 @@ export async function deleteUserAccount(userId: string): Promise<void> {
 
   await cancelUserSubscriptionsImmediately(userId);
 
+  // K-069: billing-mirror emails, cost alerts and Sender.net subscribers
+  // outlived the account. Needs the email, so it runs before the auth delete.
+  const { data: authUser } = await admin.auth.admin.getUserById(userId);
+  await eraseResidualPersonalData(userId, authUser?.user?.email ?? null);
+
   try {
     const { data: files } = await admin.storage
       .from(AVATAR_BUCKET)
@@ -324,5 +330,8 @@ export async function deleteUserAccount(userId: string): Promise<void> {
   }
 
   logger.info("account.delete completed", { userId });
-  emitDomainEvent(createDomainEvent("account.deleted", userId, {}, userId));
+  // K-069: domain_events.user_id references auth.users, so an event carrying
+  // the deleted user's id failed the FK and the deletion record was lost.
+  // The tombstone keeps the id only as aggregate_id (no FK).
+  emitDomainEvent(createDomainEvent("account.deleted", userId, {}));
 }

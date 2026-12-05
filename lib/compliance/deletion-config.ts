@@ -83,7 +83,7 @@ export const RETAINED_AFTER_DELETE: readonly DeletionTableSpec[] = [
     table: "paddle_customers",
     column: "user_id",
     behavior: "set_null",
-    notes: "Paddle customer mirror retained for billing reconciliation",
+    notes: "Paddle customer mirror retained for billing reconciliation; email blanked by eraseResidualPersonalData (K-069)",
   },
   {
     table: "paddle_subscriptions",
@@ -95,7 +95,7 @@ export const RETAINED_AFTER_DELETE: readonly DeletionTableSpec[] = [
     table: "creem_customers",
     column: "user_id",
     behavior: "set_null",
-    notes: "Creem customer mirror retained for billing reconciliation",
+    notes: "Creem customer mirror retained for billing reconciliation; email blanked by eraseResidualPersonalData (K-069)",
   },
   {
     table: "creem_subscriptions",
@@ -130,6 +130,18 @@ export const EXPLICIT_CLEANUP: readonly DeletionTableSpec[] = [
     column: "user_id",
     behavior: "explicit_cleanup",
     notes: "Upstash/Redis user-derived keys via purgeUserCaches()",
+  },
+  {
+    table: "cost_alerts",
+    column: "metadata.userId",
+    behavior: "explicit_cleanup",
+    notes: "Per-user cost alerts deleted (no FK) by eraseResidualPersonalData (K-069)",
+  },
+  {
+    table: "sender.net:subscribers",
+    column: "email",
+    behavior: "explicit_cleanup",
+    notes: "Waitlist/newsletter subscriber deleted via Sender API (K-069)",
   },
   {
     table: "auth.users",
