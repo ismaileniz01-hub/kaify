@@ -930,7 +930,9 @@ html[data-keyboard-open] .chat-composer {
 
   .phone-shell {
     max-width: 420px;
-    min-height: 844px;
+    /* K-072: min-height above max-height wins, so on 1366x768 laptops the
+       shell grew past the viewport and hid the header and back button. */
+    min-height: min(844px, 90dvh);
     max-height: 90dvh;
     border-radius: 2.5rem;
     border: 1px solid #1f1f1f;
