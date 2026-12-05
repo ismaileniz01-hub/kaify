@@ -9,7 +9,8 @@ Last updated: 2026-08-21
 | **Google (Gemini)** | AI vision & text | US | Prompts, images (transient) |
 | **DeepSeek** | AI text synthesis | CN/US API | Prompts (no raw image storage) |
 | **Sentry** | Error monitoring | EU/US | Stack traces, scrubbed context |
-| **Paddle** | Payments (MoR) | US / UK | Billing email, subscription status |
+| **Creem** | Payments (MoR) | Vendor regions | Billing email, subscription status |
+| **Paddle** (until 2026-12) | Past payments (MoR); no longer used | US / UK | Billing email and subscription status of earlier purchases |
 | **Google reCAPTCHA** | Bot protection | US | IP, interaction signals |
 | **Sender.net** | Email marketing (waitlist) | US | Email, preferences |
 | **Upstash** | Redis rate limiting / caching | Vendor regions | IP / rate-limit keys, short-lived cache |

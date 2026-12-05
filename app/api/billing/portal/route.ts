@@ -3,7 +3,7 @@ import { createCustomerPortalUrl } from "@/lib/services/billing-portal.service";
 
 export const dynamic = "force-dynamic";
 
-/** POST /api/billing/portal — mint Paddle customer portal session for the signed-in user. */
+/** POST /api/billing/portal — mint a Creem customer portal session for the signed-in user. */
 export const POST = defineRoute(
   {
     route: "POST /api/billing/portal",

@@ -33,15 +33,16 @@ describe("refund policy", () => {
     expect(trText).toMatch(/emredici tüketici mevzuatından doğan haklarınızı/);
   });
 
-  it("checkout requires the immediate-performance acknowledgement and records it at Paddle", () => {
-    const src = readFileSync("components/landing/PricingPage.tsx", "utf8");
-    expect(src).toMatch(/if \(!consentGiven\) \{\s*setCheckoutError\(t\("pricing\.withdrawal_consent_required"\)\)/);
-    expect(src).toMatch(/!planId \|\| openedPlan\.current \|\| !consentGiven/);
-    expect(src.match(/withdrawal_waiver_at: new Date\(\)\.toISOString\(\)/g)?.length).toBe(2);
-    expect(src).toContain('href="/refund"');
+  it("checkout requires the immediate-performance acknowledgement and records it server-side", () => {
+    const page = readFileSync("components/checkout/CheckoutPage.tsx", "utf8");
+    expect(page).toMatch(/if \(!consent\) \{[\s\S]{0,200}setError\(t\("checkout\.consent_needed"\)\)/);
+    expect(page).toMatch(/t\("pricing\.withdrawal_consent"\)\}\{" "\}\s*<Link href=\{REFUND_PATH\}/);
+    const route = readFileSync("app/api/billing/checkout/route.ts", "utf8");
+    expect(route).toContain("withdrawalConsent: z.literal(true)");
+    expect(route).toContain("withdrawal_waiver_at: new Date().toISOString()");
     for (const dict of [en, tr] as Record<string, string>[]) {
       expect(dict["pricing.withdrawal_consent"]).toBeTruthy();
-      expect(dict["pricing.withdrawal_consent_required"]).toBeTruthy();
+      expect(dict["checkout.consent_needed"]).toBeTruthy();
       expect(dict["legal.refund"]).toBeTruthy();
     }
   });

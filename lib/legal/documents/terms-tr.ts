@@ -247,7 +247,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       ],
     },
     {
-      id: "paddle",
+      id: "payments",
       title: "12. Creem ve ödeme yapısı",
       blocks: [
         {

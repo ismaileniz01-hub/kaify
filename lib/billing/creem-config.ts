@@ -7,20 +7,6 @@ import type { SubscriptionTier } from "@/lib/types/database.types";
  * created server-side and the browser is redirected to checkout.creem.io.
  */
 
-export type BillingProvider = "creem" | "paddle";
-
-/**
- * Which provider new purchases use. Paddle stays the default until the owner
- * sets NEXT_PUBLIC_BILLING_PROVIDER=creem (and the Creem env below), so a
- * deploy without Creem configuration keeps the current checkout.
- */
-export function getBillingProvider(): BillingProvider {
-  // Static access so Next.js inlines the public env var into the client bundle.
-  return process.env.NEXT_PUBLIC_BILLING_PROVIDER?.trim().toLowerCase() === "creem"
-    ? "creem"
-    : "paddle";
-}
-
 export function getCreemApiKey(): string {
   return process.env.CREEM_API_KEY?.trim() ?? "";
 }

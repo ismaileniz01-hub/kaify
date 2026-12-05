@@ -116,7 +116,8 @@ describe("delivery foundation", () => {
         "ADMIN_EMAIL",
         "ADMIN_HUB_PASSWORD",
         "ADMIN_HUB_SECRET",
-        "PADDLE_NOTIFICATION_WEBHOOK_SECRET",
+        "CREEM_API_KEY",
+        "CREEM_WEBHOOK_SECRET",
       ]) {
         expect(env[key], `${name}: ${key}`).toBeTruthy();
         expect(env[key], `${name}: ${key}`).not.toMatch(placeholder);

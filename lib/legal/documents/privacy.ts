@@ -145,7 +145,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
             "Sentry — error monitoring (personal data is removed before sending)",
             "Upstash — Redis rate limiting and caching",
             "Creem — payments as Merchant of Record",
-            "Paddle — checkout for the one-time supporter pack and older subscriptions; Paddle.js, including its ProfitWell analytics, loads only when you start a Paddle checkout",
+            "Paddle — processed payments made before December 2026 (older subscriptions and the former supporter pack); no longer used for new payments",
             "Sender.net — waitlist and newsletter email; its website script loads only after you accept optional cookies",
             "Google reCAPTCHA — bot protection on sign-in, sign-up and public forms (receives IP address, browser data and interaction signals)",
             "Google Firebase Cloud Messaging and Apple Push Notification service — delivering push notifications you turn on (device token and notification text)",

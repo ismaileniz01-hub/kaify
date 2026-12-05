@@ -39,7 +39,7 @@ When a user deletes their account:
 
 ## Payment data split
 
-- **Card data:** never stored by Kaify Ai — Paddle (Merchant of Record)
-- **Kaify Ai stores:** subscription tier, webhook metadata (minimized operational fields), billing email from webhooks. Full Paddle JSON is not retained in `billing_events.payload`.
+- **Card data:** never stored by Kaify Ai — Creem (Merchant of Record)
+- **Kaify Ai stores:** subscription tier, webhook metadata (minimized operational fields), billing email from webhooks. Full webhook JSON is not retained in `billing_events.payload`.
 
 Contact: privacy@kaifyai.org

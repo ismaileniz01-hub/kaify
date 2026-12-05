@@ -1,10 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/lib/api/errors";
 
-const maybeSingle = vi.fn();
-const order = vi.fn();
-const createPortal = vi.fn();
 const createCreemPortal = vi.fn();
+let creemCustomer: () => { customer_id: string } | null = () => null;
 let creemSubscription: () => { customer_id: string } | null = () => null;
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -13,7 +11,7 @@ vi.mock("@/lib/supabase/admin", () => ({
       if (table === "creem_customers") {
         return {
           select: () => ({
-            eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }),
+            eq: () => ({ maybeSingle: async () => ({ data: creemCustomer(), error: null }) }),
           }),
         };
       }
@@ -26,32 +24,7 @@ vi.mock("@/lib/supabase/admin", () => ({
         };
         return { select: () => chain };
       }
-      if (table === "paddle_customers") {
-        return {
-          select: () => ({
-            eq: () => ({ maybeSingle }),
-          }),
-        };
-      }
-      if (table === "paddle_subscriptions") {
-        return {
-          select: () => ({
-            eq: () => ({
-              order: (...args: unknown[]) => order(...args),
-            }),
-          }),
-        };
-      }
       throw new Error(`unexpected table ${table}`);
-    },
-  }),
-}));
-
-vi.mock("@/lib/billing/paddle-server", () => ({
-  isPaddleServerConfigured: () => Boolean(process.env.PADDLE_API_KEY?.trim()),
-  getPaddleServerClient: () => ({
-    customerPortalSessions: {
-      create: (...args: unknown[]) => createPortal(...args),
     },
   }),
 }));
@@ -65,10 +38,8 @@ vi.mock("@/lib/billing/creem-server", () => ({
 import { createCustomerPortalUrl } from "@/lib/services/billing-portal.service";
 
 beforeEach(() => {
-  maybeSingle.mockReset();
-  order.mockReset();
-  createPortal.mockReset();
   createCreemPortal.mockReset();
+  creemCustomer = () => null;
   creemSubscription = () => null;
 });
 
@@ -76,69 +47,32 @@ afterEach(() => {
   vi.unstubAllEnvs();
 });
 
-describe("createCustomerPortalUrl", () => {
-  it("throws SERVICE_UNAVAILABLE when Paddle API key missing", async () => {
-    vi.stubEnv("PADDLE_API_KEY", "");
-    await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({
-      code: "SERVICE_UNAVAILABLE",
-    } satisfies Partial<ApiError>);
-  });
-
-  it("throws NOT_FOUND when no mirrored Paddle customer", async () => {
-    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
-    maybeSingle.mockResolvedValue({ data: null, error: null });
+describe("createCustomerPortalUrl (Creem)", () => {
+  it("answers NOT_FOUND when no Creem customer is mirrored for the user", async () => {
+    vi.stubEnv("CREEM_API_KEY", "creem_test_key");
     await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({
       code: "NOT_FOUND",
-    });
+    } satisfies Partial<ApiError>);
+    expect(createCreemPortal).not.toHaveBeenCalled();
   });
 
-  it("mints a portal URL from customer + subscription ids", async () => {
-    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
-    maybeSingle.mockResolvedValue({
-      data: { customer_id: "ctm_123" },
-      error: null,
-    });
-    order.mockResolvedValue({
-      data: [{ subscription_id: "sub_a" }, { subscription_id: "sub_b" }],
-      error: null,
-    });
-    createPortal.mockResolvedValue({
-      urls: { general: { overview: "https://paddle.example/portal" } },
-    });
-
-    await expect(createCustomerPortalUrl("user-1")).resolves.toBe(
-      "https://paddle.example/portal",
-    );
-    expect(createPortal).toHaveBeenCalledWith("ctm_123", ["sub_a", "sub_b"]);
-  });
-
-  it("answers NOT_FOUND when every Paddle subscription has ended", async () => {
-    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
-    maybeSingle.mockResolvedValue({ data: { customer_id: "ctm_old" }, error: null });
-    order.mockResolvedValue({
-      data: [{ subscription_id: "sub_old", status: "canceled" }],
-      error: null,
-    });
-    await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({ code: "NOT_FOUND" });
-    expect(createPortal).not.toHaveBeenCalled();
-  });
-
-  it("turns a Paddle API failure into SERVICE_UNAVAILABLE, not a 500", async () => {
-    vi.stubEnv("PADDLE_API_KEY", "pdl_test");
-    maybeSingle.mockResolvedValue({ data: { customer_id: "ctm_123" }, error: null });
-    order.mockResolvedValue({
-      data: [{ subscription_id: "sub_a", status: "active" }],
-      error: null,
-    });
-    createPortal.mockRejectedValue(new Error("URL called is invalid."));
+  it("answers SERVICE_UNAVAILABLE when Creem is not configured", async () => {
+    vi.stubEnv("CREEM_API_KEY", "");
+    creemCustomer = () => ({ customer_id: "cust_1" });
     await expect(createCustomerPortalUrl("user-1")).rejects.toMatchObject({
       code: "SERVICE_UNAVAILABLE",
     });
   });
-});
 
-describe("createCustomerPortalUrl (Creem, K-039)", () => {
-  it("never opens another account's Creem portal through a subscription's customer id", async () => {
+  it("mints the portal link for the user's own Creem customer", async () => {
+    vi.stubEnv("CREEM_API_KEY", "creem_test_key");
+    creemCustomer = () => ({ customer_id: "cust_1" });
+    createCreemPortal.mockResolvedValue("https://creem.example/portal");
+    await expect(createCustomerPortalUrl("user-1")).resolves.toBe("https://creem.example/portal");
+    expect(createCreemPortal).toHaveBeenCalledWith("cust_1");
+  });
+
+  it("never opens another account's Creem portal through a subscription's customer id (K-039)", async () => {
     vi.stubEnv("CREEM_API_KEY", "creem_test_key");
     creemSubscription = () => ({ customer_id: "cust_shared" });
     createCreemPortal.mockResolvedValue("https://creem.example/portal");

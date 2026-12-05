@@ -247,7 +247,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       ],
     },
     {
-      id: "paddle",
+      id: "payments",
       title: "12. Creem and payment structure",
       blocks: [
         {

@@ -1,8 +1,7 @@
-/** Subscriptions & Paddle webhooks. */
+/** Subscriptions & Creem webhooks (Paddle removed 2026-12-05). */
 export {
-  handlePaddleWebhook,
-  handleNormalizedPaddleEvent,
-  verifyAndParsePaddleWebhook,
-  verifyPaddleSignature,
-  type PaddleWebhookPayload,
-} from "@/lib/services/billing.service";
+  handleCreemEvent,
+  verifyAndParseCreemWebhook,
+  verifyCreemSignature,
+  type CreemEvent,
+} from "@/lib/services/creem-billing.service";

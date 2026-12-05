@@ -18,9 +18,6 @@ export const featureFlags = {
   teamMeeting: () => envFlag("FEATURE_TEAM_MEETING", true),
   /** Native push registration UI. */
   nativePush: () => envFlag("FEATURE_NATIVE_PUSH", true),
-  /** Paddle billing webhook processing. */
-  paddleBilling: () =>
-    envFlag("FEATURE_PADDLE", Boolean(process.env.PADDLE_NOTIFICATION_WEBHOOK_SECRET?.trim())),
   /**
    * Minimum-PII product event spine. Production stays off until legal/privacy
    * approves a TTL (ADR 008). Tests default on so allowlist coverage is real.

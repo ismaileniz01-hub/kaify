@@ -36,10 +36,10 @@ describe("buildContentSecurityPolicy", () => {
     expect(legal).toContain("https://app.termly.io");
   });
 
-  it("allows Paddle checkout CDN and API hosts", () => {
-    expect(csp).toContain("https://cdn.paddle.com");
-    expect(csp).toContain("https://buy.paddle.com");
-    expect(csp).toContain("https://api.paddle.com");
+  it("no longer allows Paddle or ProfitWell (Creem checkout is a redirect)", () => {
+    for (const policy of [csp, buildContentSecurityPolicy(null)]) {
+      expect(policy).not.toMatch(/paddle.com|profitwell.com/);
+    }
   });
 
   it("dynamic (product) CSP requires a nonce and omits script unsafe-inline", () => {
@@ -55,9 +55,7 @@ describe("buildContentSecurityPolicy", () => {
     expect(staticCsp).not.toContain("'nonce-");
     expect(staticCsp).not.toContain("'strict-dynamic'");
     expect(staticCsp).toMatch(/script-src 'self' 'unsafe-inline'/);
-    expect(staticCsp).toContain("https://cdn.paddle.com");
-    // Paddle.js injects Paddle Retain; without strict-dynamic it must be listed.
-    expect(staticCsp).toContain("https://public.profitwell.com");
+    expect(staticCsp).toContain("https://cdn.sender.net");
     expect(staticCsp).toContain("object-src 'none'");
     expect(staticCsp).toContain("frame-ancestors 'none'");
   });

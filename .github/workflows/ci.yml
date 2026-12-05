@@ -78,7 +78,8 @@ jobs:
           UPSTASH_REDIS_REST_URL: https://ci-upstash.invalid
           UPSTASH_REDIS_REST_TOKEN: ci-upstash-token-not-a-secret
           ADMIN_EMAIL: ci-admin@example.invalid
-          PADDLE_NOTIFICATION_WEBHOOK_SECRET: ci-paddle-webhook-not-a-secret
+          CREEM_API_KEY: creem_test_ci-not-a-secret
+          CREEM_WEBHOOK_SECRET: ci-creem-webhook-not-a-secret
 
       - name: Bundle budget gate
         run: npm run budget:bundle
@@ -126,7 +127,8 @@ jobs:
           UPSTASH_REDIS_REST_URL: https://ci-upstash.invalid
           UPSTASH_REDIS_REST_TOKEN: ci-upstash-token-not-a-secret
           ADMIN_EMAIL: ci-admin@example.invalid
-          PADDLE_NOTIFICATION_WEBHOOK_SECRET: ci-paddle-webhook-not-a-secret
+          CREEM_API_KEY: creem_test_ci-not-a-secret
+          CREEM_WEBHOOK_SECRET: ci-creem-webhook-not-a-secret
 
       - name: Start production server
         # Log to a file so a failing browser step can show what the server did.
@@ -143,7 +145,8 @@ jobs:
           UPSTASH_REDIS_REST_URL: https://ci-upstash.invalid
           UPSTASH_REDIS_REST_TOKEN: ci-upstash-token-not-a-secret
           ADMIN_EMAIL: ci-admin@example.invalid
-          PADDLE_NOTIFICATION_WEBHOOK_SECRET: ci-paddle-webhook-not-a-secret
+          CREEM_API_KEY: creem_test_ci-not-a-secret
+          CREEM_WEBHOOK_SECRET: ci-creem-webhook-not-a-secret
 
       - name: Wait for /api/health
         run: |

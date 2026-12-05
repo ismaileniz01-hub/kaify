@@ -26,7 +26,8 @@ const CRITICAL_KEYS = [
   "ADMIN_EMAIL",
   "ADMIN_HUB_PASSWORD",
   "ADMIN_HUB_SECRET",
-  "PADDLE_NOTIFICATION_WEBHOOK_SECRET",
+  "CREEM_API_KEY",
+  "CREEM_WEBHOOK_SECRET",
 ] as const;
 
 describe("validateEnvAtBoot (OPS-001 / OPS-002)", () => {

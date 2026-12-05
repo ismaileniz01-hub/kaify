@@ -14,12 +14,12 @@ export function hasActiveSubscription(
 
 type ProfileLike = {
   tier?: SubscriptionTier | null;
-  /** Set only by Paddle `apply_subscription`. Missing = never paid. */
+  /** Set only by the billing webhook (`apply_subscription`). Missing = never paid. */
   tierStartedAt?: string | null;
   tierExpiresAt?: string | null;
 };
 
-/** True when Paddle actually granted a plan — not a leftover default tier. */
+/** True when billing actually granted a plan — not a leftover default tier. */
 export function hasPaidPlan(
   profile: ProfileLike | null | undefined,
 ): boolean {

@@ -29,9 +29,9 @@ HTTP access logs may contain IP and URL paths for ~30 days. No chat body content
 
 ---
 
-## Paddle
+## Creem (and Paddle, until 2026-12)
 
-Billing records retained by MoR per tax law (~7 years). Kaify Ai `billing_events` uses `ON DELETE SET NULL` — see [deletion-behavior.md](./deletion-behavior.md).
+Billing records retained by the MoR per tax law (~7 years). Kaify Ai `billing_events` uses `ON DELETE SET NULL` — see [deletion-behavior.md](./deletion-behavior.md).
 
 ---
 

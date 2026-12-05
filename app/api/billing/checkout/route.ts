@@ -4,7 +4,7 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
-import { getBillingProvider, getCreemProductId, isCreemServerConfigured } from "@/lib/billing/creem-config";
+import { getCreemProductId, isCreemServerConfigured } from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
@@ -39,7 +39,7 @@ export const POST = defineRoute(
     requireTermsConsent: true,
   },
   async ({ user, request }) => {
-    if (getBillingProvider() !== "creem" || !isCreemServerConfigured()) {
+    if (!isCreemServerConfigured()) {
       throw new ApiError("SERVICE_UNAVAILABLE", "Checkout is not available right now.");
     }
 

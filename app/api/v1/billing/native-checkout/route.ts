@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 
 /**
  * Deprecated for store builds — digital subscriptions are website-only (ADR 019).
- * Kept so old clients receive a clear error instead of a Paddle checkout URL.
+ * Kept so old clients receive a clear error instead of a checkout URL.
  */
 export const POST = defineRoute(
   {

@@ -1,8 +1,8 @@
 /**
  * Minimal billing_events.payload — operational fields only.
  *
- * Full Paddle notifications can include customer email, address, and custom
- * data. Those are not required once paddle_customers / paddle_subscriptions
+ * Full billing webhooks can include customer email, address, and custom
+ * data. Those are not required once the creem_customers / creem_subscriptions
  * mirrors exist. Retention of the row itself follows docs/compliance/retention-policy.md
  * (7 years, tax/accounting) — this module only limits what is stored in jsonb.
  */

@@ -33,8 +33,7 @@ export function resolveApiPath(path: string): string {
   // Surfaces without a v1 twin yet
   if (
     pathname.startsWith("/api/gifts/") ||
-    pathname.startsWith("/api/billing/") ||
-    pathname.startsWith("/api/paddle/")
+    pathname.startsWith("/api/billing/")
   ) {
     return withApiBase(path);
   }

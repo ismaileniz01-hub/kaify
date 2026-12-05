@@ -134,7 +134,7 @@ describe("F2 event family producers", () => {
     const roots = [
       readFileSync(join(process.cwd(), "lib/events/product.ts"), "utf8"),
       readFileSync(join(process.cwd(), "lib/services/home.service.ts"), "utf8"),
-      readFileSync(join(process.cwd(), "lib/services/billing.service.ts"), "utf8"),
+      readFileSync(join(process.cwd(), "lib/services/creem-billing.service.ts"), "utf8"),
       readFileSync(join(process.cwd(), "lib/services/notifications.service.ts"), "utf8"),
       readFileSync(join(process.cwd(), "lib/services/analytics-confirmation.service.ts"), "utf8"),
       readFileSync(join(process.cwd(), "lib/services/referral.service.ts"), "utf8"),
