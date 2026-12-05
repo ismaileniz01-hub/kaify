@@ -50,8 +50,19 @@ export function ChromaKeyVideo({
     const video = videoRef.current;
     if (!video) return;
 
+    // K-125: a video that cannot load or play must not leave the overlay
+    // stuck with no controls: finish as if it had ended (once).
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      cancelAnimationFrame(rafRef.current);
+      onEndedRef.current?.();
+    };
+    video.addEventListener("error", finish);
+
     if (skipKeying) {
-      const handleEnded = () => onEndedRef.current?.();
+      const handleEnded = finish;
       const handlePlaying = () => {
         if (!startedRef.current) {
           startedRef.current = true;
@@ -63,24 +74,25 @@ export function ChromaKeyVideo({
       if (autoPlay) {
         void video.play().catch(() => {
           video.muted = true;
-          void video.play().catch(() => {});
+          void video.play().catch(finish);
         });
       }
       return () => {
+        video.removeEventListener("error", finish);
         video.removeEventListener("ended", handleEnded);
         video.removeEventListener("playing", handlePlaying);
       };
     }
 
     const canvas = canvasRef.current;
-    if (!canvas) return;
-
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
-
+    const ctx = canvas?.getContext("2d", { willReadFrequently: true });
     const offscreen = document.createElement("canvas");
     const offCtx = offscreen.getContext("2d", { willReadFrequently: true });
-    if (!offCtx) return;
+    if (!canvas || !ctx || !offCtx) {
+      // No canvas to key into: skip the animation instead of hanging.
+      finish();
+      return () => video.removeEventListener("error", finish);
+    }
 
     const paint = () => {
       if (document.visibilityState !== "visible") {
@@ -135,10 +147,7 @@ export function ChromaKeyVideo({
       }
     };
 
-    const handleEnded = () => {
-      cancelAnimationFrame(rafRef.current);
-      onEndedRef.current?.();
-    };
+    const handleEnded = finish;
 
     const handleVisibility = () => {
       if (document.visibilityState === "visible" && !video.paused && !video.ended) {
@@ -157,12 +166,13 @@ export function ChromaKeyVideo({
     if (autoPlay) {
       void video.play().catch(() => {
         video.muted = true;
-        void video.play().catch(() => {});
+        void video.play().catch(finish);
       });
     }
 
     return () => {
       cancelAnimationFrame(rafRef.current);
+      video.removeEventListener("error", finish);
       video.removeEventListener("play", handlePlay);
       video.removeEventListener("ended", handleEnded);
       document.removeEventListener("visibilitychange", handleVisibility);

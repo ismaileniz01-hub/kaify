@@ -114,7 +114,12 @@ async function finalizeResponse(
   pathname: string,
   contentSecurityPolicy: string,
   rateLimit?: { limit: number; remaining: number },
-  options?: { skipSessionRefresh?: boolean; response?: NextResponse },
+  options?: {
+    skipSessionRefresh?: boolean;
+    response?: NextResponse;
+    /** K-119: no Set-Cookie on cacheable anonymous marketing HTML. */
+    skipCsrfCookie?: boolean;
+  },
 ) {
   const response =
     options?.response ??
@@ -161,7 +166,9 @@ async function finalizeResponse(
     }
   }
 
-  const finalized = await attachCsrfCookie(forwardedRequest, response);
+  const finalized = options?.skipCsrfCookie
+    ? response
+    : await attachCsrfCookie(forwardedRequest, response);
   if (
     hasNativeSessionHint(forwardedRequest) ||
     hasNativeHandoffQuery(forwardedRequest)
@@ -349,6 +356,8 @@ export async function middleware(request: NextRequest) {
   }
 
   // Anonymous marketing/legal: skip Redis rate limit + skip getUser() when no auth cookies.
+  // K-119: and no CSRF Set-Cookie, so the prerendered HTML stays cacheable.
+  // Anonymous routes need no CSRF token; sign-in pages set it.
   if (isMarketingPath(pathname) && !hasSupabaseAuthCookie(request)) {
     return finalizeResponse(
       forwardedRequest,
@@ -359,6 +368,7 @@ export async function middleware(request: NextRequest) {
       undefined,
       {
         skipSessionRefresh: true,
+        skipCsrfCookie: true,
       },
     );
   }

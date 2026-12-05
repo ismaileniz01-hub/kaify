@@ -66,6 +66,21 @@ export const POST = defineRoute(
       throw new ApiError("CONFLICT", "You already have a plan. Use Manage billing to change it.");
     }
 
+    // K-133: an influencer code typed at checkout is attributed in the
+    // checkout metadata (Creem echoes it on the webhooks), so commissions can
+    // be paid. Creem applies the discount itself: the same code must exist as
+    // a Creem discount.
+    let influencerCode: string | null = null;
+    if (discountCode) {
+      const { data: influencer } = await admin
+        .from("influencer_codes")
+        .select("code")
+        .eq("code", discountCode.toUpperCase())
+        .eq("is_active", true)
+        .maybeSingle();
+      influencerCode = influencer?.code ?? null;
+    }
+
     const checkout = await createCreemCheckout({
       product_id: productId,
       request_id: randomUUID(),
@@ -77,6 +92,7 @@ export const POST = defineRoute(
         plan: planId,
         interval,
         withdrawal_waiver_at: new Date().toISOString(),
+        ...(influencerCode ? { influencer_code: influencerCode } : {}),
       },
     });
 
