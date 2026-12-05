@@ -3514,6 +3514,17 @@ html:not([data-theme="light"]) .text-zinc-600 {
 
 /* Reduced motion — animasyonları kapat */
 @media (prefers-reduced-motion: reduce) {
+  /* K-126: everything, not only the classes listed below — the landing page
+     alone had 11 endless animations outside the list. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
   *:active,
   button:active,
   a:active,

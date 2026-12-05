@@ -271,7 +271,7 @@ export default function TeamChatPage() {
             type="button"
             onClick={() => void startMeeting()}
             disabled={generating || meetingDone}
-            className="flex w-full items-center justify-center gap-2 rounded-full bg-purple-500 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-purple-600 py-3 text-sm font-semibold text-white disabled:opacity-50"
           >
             <Send className="h-4 w-4" />
             {generating

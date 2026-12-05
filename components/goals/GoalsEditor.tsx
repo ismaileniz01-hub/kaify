@@ -178,7 +178,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
         data-keyboard-cta
         disabled={!valid || saving}
         onClick={() => void handleSave()}
-        className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-purple-500 px-5 text-sm font-bold text-white transition hover:bg-purple-400 disabled:cursor-not-allowed disabled:opacity-50"
+        className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {saving ? t("goals.saving") : t("goals.save")}
       </button>

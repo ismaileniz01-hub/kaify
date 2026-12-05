@@ -73,7 +73,7 @@ export function LandingFeatures() {
                       key={label}
                       className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-all duration-500 ${
                         i === 0
-                          ? "bg-purple-500 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)]"
+                          ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)]"
                           : "bg-white/5 text-zinc-500"
                       }`}
                     >

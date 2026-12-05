@@ -64,7 +64,7 @@ export default function GlobalError({
         <button
           type="button"
           onClick={() => reset()}
-          className="mt-6 rounded-full bg-purple-500 px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 rounded-full bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white"
         >
           {copy.retry}
         </button>

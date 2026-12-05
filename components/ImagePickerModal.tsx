@@ -191,7 +191,7 @@ export function ImagePickerModal({ isOpen, onClose, onImageSelect }: ImagePicker
               <button
                 type="button"
                 onClick={handleOpenCamera}
-                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-purple-500 py-3 text-sm font-medium text-white transition hover:bg-purple-400 active:scale-95"
+                className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 py-3 text-sm font-medium text-white transition hover:bg-purple-700 active:scale-95"
               >
                 <Camera className="h-4 w-4" aria-hidden />
                 {t("chat.camera")}

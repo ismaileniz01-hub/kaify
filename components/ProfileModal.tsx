@@ -73,7 +73,7 @@ export function ProfileModal({ isOpen, onClose, profile, onSave }: ProfileModalP
           <div className="px-5 pb-5">
             <button
               onClick={() => { setForm({ ...profile }); setEditing(true); }}
-              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-purple-500 text-sm font-medium text-white transition hover:bg-purple-400 active:scale-95"
+              className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-purple-600 text-sm font-medium text-white transition hover:bg-purple-700 active:scale-95"
             >
               <Pencil className="h-4 w-4" />
               {t("profile.edit_button")}
@@ -218,7 +218,7 @@ export function ProfileModal({ isOpen, onClose, profile, onSave }: ProfileModalP
             data-keyboard-cta
             onClick={() => void handleSave()}
             disabled={saving}
-            className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-purple-500 text-sm font-medium text-white transition hover:bg-purple-400 active:scale-95 disabled:opacity-50"
+            className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-purple-600 text-sm font-medium text-white transition hover:bg-purple-700 active:scale-95 disabled:opacity-50"
           >
             <Check className="h-4 w-4" />
             {saving ? t("profile.saving") : t("profile.save_button")}
