@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { featureFlags } from "@/lib/feature-flags";
 import { logger } from "@/lib/logger";

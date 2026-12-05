@@ -517,6 +517,98 @@ export type UserRankResult = {
   total_ranked: number;
 };
 
+// K-103: tables the migrations create that had no type here.
+export type AnalyticsPendingConfirmationsRow = {
+  id: string;
+  user_id: string;
+  coach_id: string;
+  source: string;
+  payload: Json;
+  status: string;
+  message_id: string | null;
+  created_at: string;
+  resolved_at: string | null;
+  source_message_id: string | null;
+};
+
+export type BillingEventsRow = {
+  id: string;
+  user_id: string | null;
+  provider_event_id: string;
+  event_name: string;
+  order_id: string | null;
+  subscription_id: string | null;
+  customer_email: string | null;
+  payload: Json;
+  processed_at: string | null;
+  created_at: string;
+};
+
+export type ConsentRecordsRow = {
+  id: string;
+  user_id: string;
+  consent_type: string;
+  policy_version: string;
+  accepted_at: string;
+  ip_address: string | null;
+  user_agent: string | null;
+  metadata: Json;
+};
+
+export type ConsentRevocationsRow = {
+  id: string;
+  user_id: string;
+  consent_type: string;
+  policy_version: string;
+  revoked_at: string;
+  ip_address: string | null;
+  user_agent: string | null;
+  metadata: Json;
+};
+
+export type DataExportLogsRow = {
+  id: string;
+  user_id: string;
+  exported_at: string;
+  ip_address: string | null;
+  user_agent: string | null;
+  table_count: number;
+  row_count: number;
+};
+
+export type DomainEventsRow = {
+  id: string;
+  event_type: string;
+  aggregate_id: string;
+  user_id: string | null;
+  payload: Json;
+  occurred_at: string;
+  processed_at: string | null;
+  attempt_count: number;
+  last_error: string | null;
+};
+
+export type LeaderboardSnapshotsRow = {
+  snapshot_key: string;
+  payload: Json;
+  refreshed_at: string;
+};
+
+export type RetentionPurgeRunsRow = {
+  id: string;
+  ran_at: string;
+  rows_deleted: number;
+  warnings_sent: number;
+  detail: Json;
+};
+
+export type StreakGemClaimsRow = {
+  user_id: string;
+  claim_key: string;
+  amount: number;
+  created_at: string;
+};
+
 export type Database = {
   public: {
     Tables: {
@@ -1273,6 +1365,60 @@ export type Database = {
           created_at?: string;
         };
         Update: Partial<Database["public"]["Tables"]["support_messages"]["Row"]>;
+        Relationships: [];
+      };
+      analytics_pending_confirmations: {
+        Row: AnalyticsPendingConfirmationsRow;
+        Insert: Pick<AnalyticsPendingConfirmationsRow, "user_id" | "coach_id" | "source"> & Partial<Omit<AnalyticsPendingConfirmationsRow, "user_id" | "coach_id" | "source">>;
+        Update: Partial<AnalyticsPendingConfirmationsRow>;
+        Relationships: [];
+      };
+      billing_events: {
+        Row: BillingEventsRow;
+        Insert: Pick<BillingEventsRow, "provider_event_id" | "event_name" | "payload"> & Partial<Omit<BillingEventsRow, "provider_event_id" | "event_name" | "payload">>;
+        Update: Partial<BillingEventsRow>;
+        Relationships: [];
+      };
+      consent_records: {
+        Row: ConsentRecordsRow;
+        Insert: Pick<ConsentRecordsRow, "user_id" | "consent_type" | "policy_version"> & Partial<Omit<ConsentRecordsRow, "user_id" | "consent_type" | "policy_version">>;
+        Update: Partial<ConsentRecordsRow>;
+        Relationships: [];
+      };
+      consent_revocations: {
+        Row: ConsentRevocationsRow;
+        Insert: Pick<ConsentRevocationsRow, "user_id" | "consent_type" | "policy_version"> & Partial<Omit<ConsentRevocationsRow, "user_id" | "consent_type" | "policy_version">>;
+        Update: Partial<ConsentRevocationsRow>;
+        Relationships: [];
+      };
+      data_export_logs: {
+        Row: DataExportLogsRow;
+        Insert: Pick<DataExportLogsRow, "user_id"> & Partial<Omit<DataExportLogsRow, "user_id">>;
+        Update: Partial<DataExportLogsRow>;
+        Relationships: [];
+      };
+      domain_events: {
+        Row: DomainEventsRow;
+        Insert: Pick<DomainEventsRow, "event_type" | "aggregate_id"> & Partial<Omit<DomainEventsRow, "event_type" | "aggregate_id">>;
+        Update: Partial<DomainEventsRow>;
+        Relationships: [];
+      };
+      leaderboard_snapshots: {
+        Row: LeaderboardSnapshotsRow;
+        Insert: Pick<LeaderboardSnapshotsRow, "snapshot_key" | "payload"> & Partial<Omit<LeaderboardSnapshotsRow, "snapshot_key" | "payload">>;
+        Update: Partial<LeaderboardSnapshotsRow>;
+        Relationships: [];
+      };
+      retention_purge_runs: {
+        Row: RetentionPurgeRunsRow;
+        Insert: Partial<RetentionPurgeRunsRow>;
+        Update: Partial<RetentionPurgeRunsRow>;
+        Relationships: [];
+      };
+      streak_gem_claims: {
+        Row: StreakGemClaimsRow;
+        Insert: Pick<StreakGemClaimsRow, "user_id" | "claim_key" | "amount"> & Partial<Omit<StreakGemClaimsRow, "user_id" | "claim_key" | "amount">>;
+        Update: Partial<StreakGemClaimsRow>;
         Relationships: [];
       };
     };
