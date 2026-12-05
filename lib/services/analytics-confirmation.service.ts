@@ -380,7 +380,7 @@ async function recordScanCorrection(params: {
   action: "confirm" | "reject" | "correct";
   meal?: { calories: number; protein: number; carbs: number; fat: number };
 }): Promise<void> {
-  const admin = createAdminSupabaseClient() as unknown as SupabaseClient;
+  const admin = createAdminSupabaseClient();
   await admin.from("scan_corrections").insert({
     user_id: params.userId,
     pending_id: params.pendingId,

@@ -136,7 +136,7 @@ async function deleteBatch(
 /** Notifies users whose chat history will be purged within 30 days. */
 export async function sendRetentionWarnings(): Promise<number> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const purgeCutoff = monthsAgoIso(RETENTION.chatMonths);
   const warningUpper = addDaysIso(purgeCutoff, RETENTION_WARNING_DAYS);
@@ -170,7 +170,7 @@ export async function sendRetentionWarnings(): Promise<number> {
 /** Runs GDPR retention purge across user data tables with budget + resume. */
 export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const chatCutoff = monthsAgoIso(RETENTION.chatMonths);
   const targets: PurgeTarget[] = [

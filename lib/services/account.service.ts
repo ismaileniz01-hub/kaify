@@ -63,7 +63,7 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
   const authEmail = authUser.user?.email ?? null;
 
   const data: Record<string, unknown[]> = {};
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
   const failures: string[] = [];
 
   for (const { table, column, ownerRelation } of USER_EXPORT_TABLES) {
@@ -118,7 +118,7 @@ export async function logDataExportCounts(
   context: ExportAuditContext,
 ): Promise<void> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const { error } = await db.from("data_export_logs").insert({
     user_id: userId,
@@ -186,7 +186,7 @@ async function exportUserDataHeaderAndStreamTables(
   write: (chunk: string) => void,
 ): Promise<{ rowCount: number }> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const { data: profile } = await admin
     .from("profiles")

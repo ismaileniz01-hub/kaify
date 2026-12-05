@@ -99,7 +99,7 @@ export async function getOutboxBacklog(): Promise<OutboxBacklog> {
     // fall through
   }
 
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
   const { data: pendingRows } = await db
     .from("domain_events")
     .select("id, occurred_at, attempt_count")
@@ -167,7 +167,7 @@ async function processOutboxBatch(): Promise<{
   more: boolean;
 }> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const { data: pending, error: readError } = await db
     .from("domain_events")

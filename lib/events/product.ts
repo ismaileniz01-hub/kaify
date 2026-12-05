@@ -38,7 +38,7 @@ async function persistProductEvent(input: ProductEventInput): Promise<void> {
     return;
   }
 
-  const admin = createAdminSupabaseClient() as unknown as SupabaseClient;
+  const admin = createAdminSupabaseClient();
   const { error } = await admin.from("product_events").insert({
     event_id: randomUUID(),
     event_name: sanitized.event_name,
