@@ -13,20 +13,24 @@ See [api-inventory.md](../security/api-inventory.md).
 One service per aggregate/use case. Services:
 
 - Never import from `app/**`
-- Use `createServerSupabaseClient()` for user-scoped reads
-- Use `createAdminSupabaseClient()` only for RPC mutations
+- Use `createServerSupabaseClient()` (RLS) for user-scoped reads in new code
+- Use `createAdminSupabaseClient()` (service role, skips RLS) only where RLS
+  cannot express the rule: RPC mutations, cron jobs, cross-user reads.
+  Every query on it must filter by the authenticated `userId`.
 - Throw `ApiError` with stable codes
+
+**Today (audit K-055):** 41 of 49 services still use the service-role
+client for ordinary reads, so RLS is not a second line of defence for them.
+Moving them needs the production RLS policies checked first (they drifted
+from the migrations, K-139). Until then
+`tests/architecture/service-role-ratchet.test.ts` stops the count from
+growing; lower its ceilings as services move.
 
 ## 3. Domain facades (`lib/domains/**`)
 
-Re-export stable entry points per bounded context. **New code** should import:
-
-```typescript
-import { market } from "@/lib/domains";
-await market.getMarketState(userId);
-```
-
-Legacy `lib/services/*` imports remain valid during migration.
+Only two remain: `lib/domains/ai` (chat, photo analysis, team chat) and
+`lib/domains/market`. The rest were removed as unused (K-105). Routes import
+`lib/services/*` directly; that is fine.
 
 ## 4. Data layer (Supabase)
 
