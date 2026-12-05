@@ -5,6 +5,10 @@ export const RETENTION = {
   coachingMemoryMonths: 24,
   analyticsMonths: 36,
   healthStepsMonths: 36,
+  /** K-068: workout sessions/set logs and finished plans (health metrics). */
+  workoutHistoryMonths: 36,
+  /** K-068: meal-scan corrections carry calories/macros (health metrics). */
+  scanCorrectionsMonths: 36,
   aiUsageLedgerMonths: 24,
   notificationsMonths: 12,
   dataExportLogsMonths: 24,

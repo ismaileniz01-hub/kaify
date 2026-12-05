@@ -23,7 +23,14 @@ export type RetentionPurgeResult = {
   warningsSent: number;
   complete: boolean;
   resumedFromCursor: boolean;
+  /**
+   * K-068: tables whose select or delete failed. A failure used to end that
+   * table's purge silently and the run was still recorded as "ok".
+   */
+  errors: { table: string; stage: "select" | "delete" | "audit"; message: string }[];
 };
+
+type PurgeError = RetentionPurgeResult["errors"][number];
 
 const BATCH_SIZE = 500;
 /** Leave headroom under Vercel cron maxDuration (60s). */
@@ -44,12 +51,26 @@ type PurgeTarget = {
   compositeDateColumn?: string;
   /** When set, only rows with processed_at IS NOT NULL are deleted. */
   processedOnly?: boolean;
+  /** When set, only rows whose status is in this list are deleted. */
+  statusIn?: string[];
 };
+
+type BatchResult = { deleted: number; done: boolean; error?: PurgeError };
+
+function failed(
+  target: PurgeTarget,
+  stage: "select" | "delete",
+  message: string,
+  deleted: number,
+): BatchResult {
+  logger.warn(`retention.purge ${stage} failed`, { table: target.table, error: message });
+  return { deleted, done: true, error: { table: target.table, stage, message } };
+}
 
 async function deleteBatch(
   db: SupabaseClient,
   target: PurgeTarget,
-): Promise<{ deleted: number; done: boolean }> {
+): Promise<BatchResult> {
   if (target.compositeDateColumn) {
     const { data: rows, error: selectError } = await db
       .from(target.table)
@@ -58,13 +79,7 @@ async function deleteBatch(
       .order(target.compositeDateColumn, { ascending: true })
       .limit(BATCH_SIZE);
 
-    if (selectError) {
-      logger.warn("retention.purge select failed", {
-        table: target.table,
-        error: selectError.message,
-      });
-      return { deleted: 0, done: true };
-    }
+    if (selectError) return failed(target, "select", selectError.message, 0);
     if (!rows?.length) return { deleted: 0, done: true };
 
     let deleted = 0;
@@ -76,7 +91,8 @@ async function deleteBatch(
         .delete()
         .eq(target.idColumn, uid)
         .eq(target.compositeDateColumn, date);
-      if (!deleteError) deleted += 1;
+      if (deleteError) return failed(target, "delete", deleteError.message, deleted);
+      deleted += 1;
     }
     return { deleted, done: rows.length < BATCH_SIZE };
   }
@@ -90,16 +106,13 @@ async function deleteBatch(
   if (target.processedOnly) {
     query = query.not("processed_at", "is", null);
   }
+  if (target.statusIn) {
+    query = query.in("status", target.statusIn);
+  }
 
   const { data: rows, error: selectError } = await query;
 
-  if (selectError) {
-    logger.warn("retention.purge select failed", {
-      table: target.table,
-      error: selectError.message,
-    });
-    return { deleted: 0, done: true };
-  }
+  if (selectError) return failed(target, "select", selectError.message, 0);
 
   if (!rows?.length) return { deleted: 0, done: true };
 
@@ -113,13 +126,7 @@ async function deleteBatch(
       .from(target.table)
       .delete()
       .in(target.idColumn, chunk);
-    if (deleteError) {
-      logger.warn("retention.purge delete failed", {
-        table: target.table,
-        error: deleteError.message,
-      });
-      return { deleted, done: true };
-    }
+    if (deleteError) return failed(target, "delete", deleteError.message, deleted);
     deleted += chunk.length;
   }
 
@@ -182,6 +189,29 @@ export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
       cutoff: monthsAgoDate(RETENTION.healthStepsMonths),
       idColumn: "id",
     },
+    // K-068: workout history and meal-scan corrections are health metrics
+    // (36 months in the published policy) but were never purged. Deleting a
+    // session removes its set logs (on delete cascade).
+    {
+      table: "workout_sessions",
+      column: "session_date",
+      cutoff: monthsAgoDate(RETENTION.workoutHistoryMonths),
+      idColumn: "id",
+    },
+    {
+      table: "workout_plans",
+      column: "updated_at",
+      cutoff: monthsAgoIso(RETENTION.workoutHistoryMonths),
+      idColumn: "id",
+      // Only finished or paused plans; an active plan is still in use.
+      statusIn: ["completed", "paused"],
+    },
+    {
+      table: "scan_corrections",
+      column: "created_at",
+      cutoff: monthsAgoIso(RETENTION.scanCorrectionsMonths),
+      idColumn: "id",
+    },
     {
       table: "ai_usage_ledger",
       column: "created_at",
@@ -240,6 +270,7 @@ export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
   const deleted: Record<string, number> = Object.fromEntries(
     targets.map((t) => [t.table, 0]),
   );
+  const errors: PurgeError[] = [];
 
   const budget = createExecutionBudget(PURGE_BUDGET_MS);
 
@@ -255,6 +286,7 @@ export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
       const target = targets[idx]!;
       const batch = await deleteBatch(db, target);
       deleted[target.table] = (deleted[target.table] ?? 0) + batch.deleted;
+      if (batch.error) errors.push(batch.error);
 
       if (batch.done) {
         const nextIndex = idx + 1;
@@ -297,12 +329,13 @@ export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
     ran_at: ranAt,
     rows_deleted: totalDeleted,
     warnings_sent: warningsSent,
-    detail: { ...deleted, complete, resumedFromCursor },
+    detail: { ...deleted, complete, resumedFromCursor, errors },
   });
 
   if (auditError) {
     logger.warn("retention.audit insert failed", { error: auditError.message });
+    errors.push({ table: "retention_purge_runs", stage: "audit", message: auditError.message });
   }
 
-  return { ranAt, deleted, warningsSent, complete, resumedFromCursor };
+  return { ranAt, deleted, warningsSent, complete, resumedFromCursor, errors };
 }

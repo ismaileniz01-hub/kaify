@@ -13,7 +13,7 @@ This document defines how long Kaify Ai retains personal data. **Automated enfor
 | Account & profile | `profiles`, `user_settings` | Until account deletion | Contract |
 | Auth identity | Supabase Auth | Until account deletion | Contract |
 | AI chat | `chat_messages`, `coaching_memory` | **24 months** after last activity | Consent / contract |
-| Health metrics | `health_steps`, `analytics_daily` | **36 months** | Consent |
+| Health metrics | `health_steps`, `analytics_daily`, `workout_sessions` (+ `workout_set_logs`), finished/paused `workout_plans`, `scan_corrections` | **36 months** | Consent |
 | AI usage ledger | `ai_usage_ledger` | **24 months** (or deleted with account) | Legitimate interest |
 | Gems & economy | `gem_ledger`, `user_market_inventory` | Until account deletion | Contract |
 | Notifications | `notifications` | **12 months** | Contract |
