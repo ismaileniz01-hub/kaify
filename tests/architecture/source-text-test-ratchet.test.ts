@@ -35,8 +35,10 @@ export function isSourceTextOnly(source: string): boolean {
 
 describe("source-text-only tests do not grow (K-053)", () => {
   it(`at most ${CEILING} test files only grep product source`, () => {
-    const offenders = testFiles(join(ROOT, "tests")).filter((file) =>
-      isSourceTextOnly(readFileSync(join(ROOT, file), "utf8")),
+    // Ratchets (file size, service-role use, this one) measure the codebase
+    // on purpose; they make no claim about behaviour.
+    const offenders = testFiles(join(ROOT, "tests")).filter(
+      (file) => !file.endsWith("-ratchet.test.ts") && isSourceTextOnly(readFileSync(join(ROOT, file), "utf8")),
     );
     expect(offenders.length, offenders.join("\n")).toBeLessThanOrEqual(CEILING);
   });
