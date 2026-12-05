@@ -14,6 +14,11 @@ type AppHeaderProps = {
   trailing?: ReactNode;
   className?: string;
   divider?: boolean;
+  /**
+   * K-130: pages that render their own <h1> pass "p", so the page has one
+   * H1, not two.
+   */
+  titleAs?: "h1" | "p";
 };
 
 export function AppHeader({
@@ -24,6 +29,7 @@ export function AppHeader({
   trailing,
   className = "",
   divider = false,
+  titleAs: TitleTag = "h1",
 }: AppHeaderProps) {
   const { t } = useLang();
   const resolvedBackLabel = backLabel ?? t("nav.back");
@@ -49,7 +55,7 @@ export function AppHeader({
   return (
     <header className={`app-header animate-in animate-in--1 ${className}`.trim()}>
       <div className="app-header__side app-header__side--leading">{leadingContent}</div>
-      <div className={`app-header__title`}>{title ? <h1 className="m-0 text-inherit">{title}</h1> : null}</div>
+      <div className={`app-header__title`}>{title ? <TitleTag className="m-0 text-inherit">{title}</TitleTag> : null}</div>
       <div className="app-header__side app-header__side--trailing">
         {trailing ?? <span className="app-header__spacer" aria-hidden />}
       </div>

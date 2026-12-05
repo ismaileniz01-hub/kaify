@@ -49,14 +49,14 @@ function FeatureValue({
 }) {
   if (value === true) {
     return (
-      <span className="pricing-check" aria-label={includedLabel}>
+      <span className="pricing-check" role="img" aria-label={includedLabel}>
         <Check className="h-4 w-4" strokeWidth={2.5} />
       </span>
     );
   }
   if (value === false) {
     return (
-      <span className="pricing-dash" aria-label={excludedLabel}>
+      <span className="pricing-dash" role="img" aria-label={excludedLabel}>
         <Minus className="h-4 w-4" />
       </span>
     );
@@ -487,7 +487,13 @@ export function PricingPage() {
             </ScrollReveal>
 
             <ScrollReveal delay={120} className="mt-12">
-              <div className="pricing-table-wrap">
+              {/* K-128: a scrollable region keyboard users can focus and scroll. */}
+              <div
+                className="pricing-table-wrap"
+                role="region"
+                aria-label={t("pricing.comparison.title")}
+                tabIndex={0}
+              >
                 <table className="pricing-table">
                   <thead>
                     <tr>

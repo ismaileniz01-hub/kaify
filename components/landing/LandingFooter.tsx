@@ -24,7 +24,10 @@ export function LandingFooter() {
           </span>
         </div>
 
-        <nav className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500">
+        <nav
+          aria-label={t("landing.footer.nav_label")}
+          className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500"
+        >
           <Link href="/#about" className="transition hover:text-white">
             {t("landing.nav.about")}
           </Link>

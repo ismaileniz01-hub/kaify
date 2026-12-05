@@ -119,7 +119,7 @@ export default function AdminHubPage() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 px-4 pb-16 pt-14 text-white">
+    <main className="min-h-screen bg-zinc-950 px-4 pb-16 pt-14 text-white">
       <div className="mx-auto max-w-lg">
         <header className="flex items-center justify-between">
           <div>
@@ -371,6 +371,6 @@ export default function AdminHubPage() {
           </div>
         )}
       </div>
-    </div>
+    </main>
   );
 }

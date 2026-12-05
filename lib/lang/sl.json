@@ -1723,6 +1723,8 @@
   "auth.social.close_window": "You can close this window.",
   "auth.social.no_email": "We could not read an email address from that account.",
   "auth.social.back_to_signup": "Back to sign up",
+  "landing.nav.label": "Main navigation",
+  "landing.footer.nav_label": "Site links",
   "chat.loading": "Loading chat…",
   "analytics.weekly": "Weekly",
   "analytics.avg": "Povpr.",

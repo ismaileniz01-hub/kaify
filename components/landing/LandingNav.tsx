@@ -116,7 +116,7 @@ export function LandingNav({
           />
         </Link>
 
-        <nav className="hidden items-center gap-4 xl:gap-7 lg:flex">
+        <nav aria-label={t("landing.nav.label")} className="hidden items-center gap-4 xl:gap-7 lg:flex">
           {navLinks.map((link) => (
             <Link
               key={link.href}
@@ -167,7 +167,7 @@ export function LandingNav({
 
       {menuOpen ? (
         <div id="landing-mobile-menu" ref={menuRef} className="landing-mobile-menu lg:hidden">
-          <nav className="landing-container flex flex-col gap-1 py-3">
+          <nav aria-label={t("landing.nav.label")} className="landing-container flex flex-col gap-1 py-3">
             {navLinks.map((link) => (
               <Link
                 key={link.href}

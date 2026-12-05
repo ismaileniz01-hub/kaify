@@ -1727,5 +1727,7 @@
   "auth.social.unavailable": "Giriş şu anda kullanılamıyor.",
   "auth.social.close_window": "Bu pencereyi kapatabilirsin.",
   "auth.social.no_email": "Bu hesaptan bir e-posta adresi okunamadı.",
-  "auth.social.back_to_signup": "Kayıt sayfasına dön"
+  "auth.social.back_to_signup": "Kayıt sayfasına dön",
+  "landing.nav.label": "Ana gezinme",
+  "landing.footer.nav_label": "Site bağlantıları"
 }

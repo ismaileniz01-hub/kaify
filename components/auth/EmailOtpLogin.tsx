@@ -3,7 +3,7 @@
 import { ArrowLeft, ArrowRight, CheckCircle2, Lock, Mail, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useId, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { OtpDigitInput } from "@/components/auth/OtpDigitInput";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
 import {
@@ -89,6 +89,12 @@ export function EmailOtpLogin({
   const [busy, setBusy] = useState<"otp" | "password" | null>(null);
   const loading = busy !== null;
   const [error, setError] = useState<string | null>(null);
+  // K-129: the submit button is disabled while busy, so focus fell to <body>
+  // on an error. Move it to the message instead.
+  const errorRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (error) errorRef.current?.focus();
+  }, [error]);
   const [resendIn, setResendIn] = useState(0);
   const [legalAccepted, setLegalAccepted] = useState(false);
   const captchaRef = useInvisibleRecaptchaRef();
@@ -282,7 +288,14 @@ export function EmailOtpLogin({
 
   if (step === "code") {
     return (
-      <div className="login-otp-panel login-otp-panel--code flex w-full flex-col gap-5">
+      <form
+        noValidate
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (!loading && isCompleteOtp(code)) void verifyCode();
+        }}
+        className="login-otp-panel login-otp-panel--code flex w-full flex-col gap-5"
+      >
         <div className="text-center">
           <h2 className="text-2xl font-bold tracking-wide text-white">
             {t("login.otp.title")}
@@ -300,7 +313,7 @@ export function EmailOtpLogin({
             setCode("");
             setError(null);
           }}
-          className="login-otp-back flex w-fit items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-white"
+          className="login-otp-back flex min-h-11 w-fit items-center gap-1.5 px-1 text-sm font-medium text-zinc-300 transition hover:text-white"
         >
           <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
           {t("login.otp.change_email")}
@@ -322,7 +335,7 @@ export function EmailOtpLogin({
         <div className="login-otp-code-block flex flex-col gap-3 rounded-2xl border border-white/10 bg-black/25 p-4" data-otp-code>
           <p
             id={`${idPrefix}-code-label`}
-            className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-zinc-400"
+            className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-zinc-400"
           >
             {t("login.otp.code_label")}
           </p>
@@ -336,8 +349,7 @@ export function EmailOtpLogin({
         </div>
 
         <button
-          type="button"
-          onClick={() => void verifyCode()}
+          type="submit"
           disabled={loading || !isCompleteOtp(code)}
           className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-purple-500 to-violet-600 px-6 py-4 text-sm font-semibold text-white shadow-[0_12px_40px_rgba(124,58,237,0.45)] transition hover:from-purple-400 hover:to-violet-500 disabled:opacity-45"
           data-keyboard-cta
@@ -355,13 +367,13 @@ export function EmailOtpLogin({
             type="button"
             onClick={() => void sendCode()}
             disabled={loading || resendIn > 0}
-            className="text-xs font-medium text-purple-200/90 transition hover:text-white disabled:opacity-45"
+            className="min-h-11 px-3 text-sm font-medium text-purple-200/90 transition hover:text-white disabled:opacity-45"
           >
             {resendIn > 0
               ? t("login.otp.resend_wait", { seconds: String(resendIn) })
               : t("login.otp.resend")}
           </button>
-          <p className="flex items-center justify-center gap-1.5 text-[11px] text-zinc-500">
+          <p className="flex items-center justify-center gap-1.5 text-xs text-zinc-400">
             <ShieldCheck className="h-3.5 w-3.5" />
             {t("login.otp.expires_hint")}
           </p>
@@ -369,20 +381,36 @@ export function EmailOtpLogin({
 
         {error && (
           <p
+            ref={errorRef}
             id={errorId}
             role="alert"
-            className="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-center text-xs text-red-200"
+            tabIndex={-1}
+            className="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-center text-sm text-red-200 outline-none"
           >
             {error}
           </p>
         )}
         <InvisibleRecaptcha captchaRef={captchaRef} />
-      </div>
+      </form>
     );
   }
 
   return (
-    <div className="login-otp-panel flex w-full flex-col gap-4">
+    <form
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        // K-129: a real form, so Enter, password managers and assistive tech
+        // work; the clicked button decides which sign-in runs.
+        const submitter = (event.nativeEvent as SubmitEvent).submitter as HTMLElement | null;
+        if (submitter?.dataset.action === "password") {
+          if (canPasswordSignIn) void signInWithPassword();
+          return;
+        }
+        if (canSendCode) void sendCode();
+      }}
+      className="login-otp-panel flex w-full flex-col gap-4"
+    >
       <div className="flex flex-col gap-1.5">
         <label htmlFor={emailId} className="sr-only">
           {t("login.email_placeholder")}
@@ -394,14 +422,11 @@ export function EmailOtpLogin({
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && canSendCode) void sendCode();
-            }}
             placeholder={t("login.email_placeholder")}
             autoComplete="email"
             aria-invalid={error ? true : undefined}
             aria-describedby={error ? errorId : undefined}
-            className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+            className="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-zinc-400 focus:outline-none"
           />
         </div>
       </div>
@@ -411,7 +436,7 @@ export function EmailOtpLogin({
       )}
 
       {!isSignup && (
-        <p className="text-center text-[11px] leading-relaxed text-zinc-500">
+        <p className="text-center text-xs leading-relaxed text-zinc-400">
           {t("login.terms")}{" "}
           <Link href="/terms" className="text-purple-300/90 underline-offset-2 hover:underline">
             {t("login.terms_link")}
@@ -424,8 +449,7 @@ export function EmailOtpLogin({
       )}
 
       <button
-        type="button"
-        onClick={() => void sendCode()}
+        type="submit"
         disabled={loading || !canSendCode}
         className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-zinc-900 shadow-xl transition hover:bg-zinc-100 disabled:opacity-50"
         data-keyboard-cta
@@ -440,7 +464,7 @@ export function EmailOtpLogin({
 
       {!isSignup && (
         <>
-          <p className="text-center text-[11px] font-medium uppercase tracking-[0.18em] text-zinc-500">
+          <p className="text-center text-xs font-medium uppercase tracking-[0.18em] text-zinc-400">
             {t("login.password.or")}
           </p>
           <div className="flex flex-col gap-1.5">
@@ -455,19 +479,22 @@ export function EmailOtpLogin({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 onKeyDown={(e) => {
-                  if (e.key === "Enter" && canPasswordSignIn) void signInWithPassword();
+                  if (e.key !== "Enter") return;
+                  // Enter here signs in with the password, not the email code.
+                  e.preventDefault();
+                  if (canPasswordSignIn) void signInWithPassword();
                 }}
                 placeholder={t("login.password.placeholder")}
                 autoComplete="current-password"
                 aria-invalid={error ? true : undefined}
                 aria-describedby={error ? errorId : undefined}
-                className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-zinc-500 focus:outline-none"
+                className="min-w-0 flex-1 bg-transparent text-base text-white placeholder:text-zinc-400 focus:outline-none"
               />
             </div>
           </div>
           <button
-            type="button"
-            onClick={() => void signInWithPassword()}
+            type="submit"
+            data-action="password"
             disabled={loading || !canPasswordSignIn}
             className="flex w-full items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-6 py-4 text-sm font-semibold text-white transition hover:bg-white/[0.1] disabled:opacity-50"
             data-keyboard-cta
@@ -480,14 +507,16 @@ export function EmailOtpLogin({
 
       {error && (
         <p
+          ref={errorRef}
           id={errorId}
           role="alert"
-          className="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-center text-xs text-red-200"
+          tabIndex={-1}
+          className="rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-center text-sm text-red-200 outline-none"
         >
           {error}
         </p>
       )}
       <InvisibleRecaptcha captchaRef={captchaRef} />
-    </div>
+    </form>
   );
 }

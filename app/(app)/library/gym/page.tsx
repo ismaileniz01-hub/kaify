@@ -14,6 +14,7 @@ export default function GymLibraryPage() {
       <FitnessWallpaper softVignette />
 
       <AppHeader
+        titleAs="p"
         backHref="/library"
         backLabel={t("nav.back")}
         title={

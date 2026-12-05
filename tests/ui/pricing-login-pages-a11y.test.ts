@@ -1,0 +1,89 @@
+/**
+ * K-128: /pricing had aria-label on plain spans (aria-prohibited-attr), a
+ *        table that scrolled only with a mouse, and unnamed duplicate navs.
+ * K-129: the login had no <form>, lost focus on errors, used 14 px inputs
+ *        (iOS zoom), small targets and 13x13 checkboxes.
+ * K-130: every product page had the same title, two H1s on library pages,
+ *        and some pages had no <main>.
+ */
+import { readFileSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import en from "@/lib/lang/en.json";
+import tr from "@/lib/lang/tr.json";
+
+const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
+
+describe("/pricing accessibility (K-128)", () => {
+  const page = read("components/landing/PricingPage.tsx");
+
+  it("check / dash icons are images with names", () => {
+    expect(page).toMatch(/className="pricing-check" role="img" aria-label=\{includedLabel\}/);
+    expect(page).toMatch(/className="pricing-dash" role="img" aria-label=\{excludedLabel\}/);
+  });
+
+  it("the comparison table is a focusable, named region", () => {
+    expect(page).toMatch(/className="pricing-table-wrap"\s+role="region"\s+aria-label=\{t\("pricing\.comparison\.title"\)\}\s+tabIndex=\{0\}/);
+    expect(read("app/globals.css")).toMatch(/\.pricing-table-wrap:focus-visible \{/);
+  });
+
+  it("header and footer navs have distinct names", () => {
+    expect(read("components/landing/LandingNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
+    expect(read("components/landing/LandingFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
+    for (const dict of [en, tr] as Record<string, string>[]) {
+      expect(dict["landing.nav.label"]).toBeTruthy();
+      expect(dict["landing.footer.nav_label"]).not.toBe(dict["landing.nav.label"]);
+    }
+  });
+});
+
+describe("login form (K-129)", () => {
+  const login = read("components/auth/EmailOtpLogin.tsx");
+
+  it("both steps are real forms with submit buttons", () => {
+    expect(login.match(/<form\s+noValidate/g)?.length).toBe(2);
+    expect(login).toMatch(/type="submit"\s+data-action="password"/);
+    expect(login).toMatch(/submitter\?\.dataset\.action === "password"/);
+  });
+
+  it("moves focus to the error message", () => {
+    expect(login).toMatch(/if \(error\) errorRef\.current\?\.focus\(\);/);
+    expect(login.match(/ref=\{errorRef\}/g)?.length).toBe(2);
+    expect(login.match(/tabIndex=\{-1\}/g)?.length).toBeGreaterThanOrEqual(2);
+  });
+
+  it("inputs are 16 px and helper text is at least 12 px", () => {
+    expect(login).not.toMatch(/bg-transparent text-sm text-white/);
+    expect(login).not.toMatch(/text-\[11px\]/);
+    expect(login).toMatch(/login-otp-back flex min-h-11/);
+  });
+
+  it("native checkboxes are 20 px", () => {
+    expect(read("app/globals.css")).toMatch(/:where\(input\[type="checkbox"\]\) \{\s+width: 1\.25rem;\s+height: 1\.25rem;/);
+  });
+});
+
+describe("page titles, one H1, a main landmark (K-130)", () => {
+  it("each product route sets its own title", () => {
+    for (const route of ["analytics", "chat", "leaderboard", "library", "messages", "settings", "streak", "trophy-road", "welcome"]) {
+      const layout = `app/(app)/${route}/layout.tsx`;
+      expect(existsSync(join(process.cwd(), layout))).toBe(true);
+      expect(read(layout)).toMatch(/title: ".+ — Kaify Ai"/);
+    }
+  });
+
+  it("library pages keep their own H1 and the header title is not a second one", () => {
+    expect(read("components/navigation/AppHeader.tsx")).toMatch(/<TitleTag className="m-0 text-inherit">/);
+    for (const page of ["library/page.tsx", "library/gym/page.tsx", "library/home/page.tsx"]) {
+      expect(read(`app/(app)/${page}`)).toMatch(/<AppHeader\s+titleAs="p"/);
+    }
+  });
+
+  it("pages that had no <main> now have one", () => {
+    for (const page of ["settings/security/page.tsx", "admin/page.tsx"]) {
+      const src = read(`app/(app)/${page}`);
+      expect(src).toMatch(/<main className="min-h-screen/);
+      expect(src.trimEnd()).toMatch(/<\/main>\s+\);\s+\}$/);
+    }
+  });
+});

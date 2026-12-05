@@ -278,7 +278,7 @@ export default function SecuritySettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-zinc-950 px-4 py-6 text-white">
+    <main className="min-h-screen bg-zinc-950 px-4 py-6 text-white">
       <div className="mx-auto max-w-lg space-y-6">
         {needsStepUp && (
           <StepUpChallenge
@@ -501,6 +501,6 @@ export default function SecuritySettingsPage() {
           )}
         </section>
       </div>
-    </div>
+    </main>
   );
 }
