@@ -1,5 +1,5 @@
-import { requireMfaIfEnrolled } from "@/lib/auth/mfa-server";
-import { getServerAuthUser } from "@/lib/supabase/server";
+import { assertAal2IfEnrolled } from "@/lib/auth/mfa-server";
+import { resolveServerAuth } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 
 export type AuthedUser = {
@@ -22,15 +22,16 @@ export type RequireUserOptions = {
 export async function requireUser(
   options?: RequireUserOptions,
 ): Promise<AuthedUser> {
-  const user = await getServerAuthUser(options?.request);
+  // K-050: the user, token and factors come from one GoTrue call.
+  const auth = await resolveServerAuth(options?.request);
 
-  if (!user) {
+  if (!auth) {
     throw new ApiError("UNAUTHORIZED", "Bu işlem için giriş yapmalısınız.");
   }
 
   if (!options?.skipMfa) {
-    await requireMfaIfEnrolled();
+    assertAal2IfEnrolled(auth);
   }
 
-  return user;
+  return { id: auth.id, email: auth.email };
 }

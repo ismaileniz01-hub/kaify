@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import type { SupabaseClient, User } from "@supabase/supabase-js";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/types/database.types";
 import {
@@ -12,12 +12,17 @@ export type MiddlewareSupabaseClient = SupabaseClient<Database>;
 
 export type SupabaseSessionRefreshResult = {
   response: NextResponse;
-  user: User | null;
 };
 
 /**
  * Refreshes the Supabase auth session and syncs cookies on the edge response.
  * Call this from the root middleware.ts before returning NextResponse.next().
+ *
+ * K-050: this only keeps the cookies fresh; it makes no access decision.
+ * getSession() refreshes an expired token and is free otherwise, while the
+ * old getUser() added a GoTrue `/user` round trip to every request. Route
+ * handlers and server pages still validate the user with GoTrue themselves
+ * (resolveServerAuth).
  */
 export async function updateSupabaseSession(
   request: NextRequest,
@@ -27,8 +32,6 @@ export async function updateSupabaseSession(
       headers: request.headers,
     },
   });
-
-  let user: User | null = null;
 
   try {
     const { url, anonKey } = getSupabasePublicEnv();
@@ -57,11 +60,7 @@ export async function updateSupabaseSession(
       },
     });
 
-    const {
-      data: { user: authenticatedUser },
-    } = await supabase.auth.getUser();
-
-    user = authenticatedUser;
+    await supabase.auth.getSession();
   } catch (error) {
     if (!(error instanceof SupabaseEnvError)) {
       throw error;
@@ -69,5 +68,5 @@ export async function updateSupabaseSession(
     // Supabase is not configured yet — continue without session refresh.
   }
 
-  return { response, user };
+  return { response };
 }
