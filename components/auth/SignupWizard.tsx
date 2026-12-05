@@ -14,6 +14,8 @@ import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
 import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
+import { HealthConsentChecks } from "@/components/consent/HealthConsentChecks";
+import { recordHealthConsent } from "@/lib/legal/record-health-consent";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { FloatingOrbs } from "@/components/landing/FloatingOrbs";
 import { FitnessWallpaper } from "@/components/FitnessWallpaper";
@@ -251,6 +253,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const [countryCode, setCountryCode] = useState(lang === "tr" ? "TR" : "");
   const [bio, setBio] = useState("");
   const [referralCodeInput, setReferralCodeInput] = useState("");
+  const [healthConsent, setHealthConsent] = useState(false);
+  const [aiConsent, setAiConsent] = useState(false);
   const captchaRef = useInvisibleRecaptchaRef();
 
   useEffect(() => {
@@ -354,6 +358,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
           clearPendingReferral();
         }
       }
+      // K-065: consent is stored before any health data is.
+      await recordHealthConsent("signup_wizard");
       await apiPost<ProfileDTO>("/api/onboarding", data);
       await refreshSession();
       if (flowKind === "paid" || hasPaidPlan(profile)) {
@@ -393,6 +399,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       case "background":
         return true;
       case "nutrition": {
+        if (!healthConsent || !aiConsent) return false;
         const raw = referralCodeInput.trim();
         if (!raw) return true;
         return referralCodeSchema.safeParse(raw).success;
@@ -416,11 +423,13 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         return false;
     }
   }, [
+    aiConsent,
     birthDate,
     countryCode,
     currentStep,
     displayName,
     email,
+    healthConsent,
     heightNum,
     legalAccepted,
     referralCodeInput,
@@ -1124,6 +1133,12 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                         {t("signup.wizard.referral.hint")}
                       </p>
                     </div>
+                    <HealthConsentChecks
+                      health={healthConsent}
+                      ai={aiConsent}
+                      onHealthChange={setHealthConsent}
+                      onAiChange={setAiConsent}
+                    />
                   </div>
                 )}
 
@@ -1229,8 +1244,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                         setBusy(false);
                       });
                     }}
-                    disabled={busy}
-                    className="min-h-11 text-center text-sm text-zinc-500 transition hover:text-zinc-300"
+                    disabled={busy || !healthConsent || !aiConsent}
+                    className="min-h-11 text-center text-sm text-zinc-500 transition hover:text-zinc-300 disabled:opacity-40"
                   >
                     {t("signup.wizard.skip_lifestyle")}
                   </button>

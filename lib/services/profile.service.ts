@@ -7,6 +7,8 @@ import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { ProfileUpdateInput } from "@/lib/validations/profile.schema";
 import { writeProfileWithLegacyMirror } from "@/lib/services/profile-legacy-write";
 import { createSignedAvatarUrl } from "@/lib/services/avatar-storage.service";
+import { assertConsent } from "@/lib/services/consent.service";
+import { CONSENT_TYPES } from "@/lib/legal/constants";
 
 type ProfileUpdateColumns = Database["public"]["Tables"]["profiles"]["Update"];
 
@@ -61,6 +63,10 @@ export async function updateOwnProfile(
   userId: string,
   patch: ProfileUpdateInput,
 ): Promise<ProfileDTO> {
+  // K-065: body measurements are health data; store them only after consent.
+  if (patch.heightCm !== undefined || patch.weightKg !== undefined) {
+    await assertConsent(userId, CONSENT_TYPES.AI_HEALTH);
+  }
   const supabase = await createServerSupabaseClient();
   let timezonePatch: { timezone: string; timezone_updated_at: string } | null =
     null;

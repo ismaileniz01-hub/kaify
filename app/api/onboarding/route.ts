@@ -10,7 +10,8 @@ export const dynamic = "force-dynamic";
  * Validates the onboarding form and transitions the user to FORMS_COMPLETED.
  */
 export const POST = defineRoute(
-  { route: "POST /api/onboarding" },
+  // K-065: health data (weight, height, conditions) only after health consent.
+  { route: "POST /api/onboarding", requireAiConsent: true },
   async ({ request }) => {
     let rawBody: unknown;
     try {
