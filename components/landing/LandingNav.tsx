@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { hasBrowserAuthCookie } from "@/lib/auth/browser-auth-hint";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
@@ -34,6 +34,8 @@ export function LandingNav({
   const snapshot = useAccountSnapshot(isAuthenticated);
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -47,6 +49,20 @@ export function LandingNav({
     return () => {
       document.body.style.overflow = "";
     };
+  }, [menuOpen]);
+
+  // K-078: the mobile menu takes focus when it opens and Escape closes it,
+  // returning focus to the toggle.
+  useEffect(() => {
+    if (!menuOpen) return;
+    menuRef.current?.querySelector<HTMLElement>("a[href], button, select")?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
   }, [menuOpen]);
 
   const homePrefix = pricingPage ? "/" : "";
@@ -136,6 +152,7 @@ export function LandingNav({
             {primaryCtaLabel}
           </Link>
           <button
+            ref={toggleRef}
             type="button"
             className="landing-menu-toggle lg:hidden"
             aria-expanded={menuOpen}
@@ -149,7 +166,7 @@ export function LandingNav({
       </div>
 
       {menuOpen ? (
-        <div id="landing-mobile-menu" className="landing-mobile-menu lg:hidden">
+        <div id="landing-mobile-menu" ref={menuRef} className="landing-mobile-menu lg:hidden">
           <nav className="landing-container flex flex-col gap-1 py-3">
             {navLinks.map((link) => (
               <Link
