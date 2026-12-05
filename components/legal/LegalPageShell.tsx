@@ -8,6 +8,12 @@ type LegalPageShellProps = {
   title: string;
   titleKey?: string;
   subtitle?: string;
+  /**
+   * K-082: language of the page body when it does not follow the UI
+   * language (the KVKK notice is Turkish only). Hard-coded subtitles are
+   * English, so they are marked "en" unless this says otherwise.
+   */
+  contentLang?: string;
   children: ReactNode;
 };
 
@@ -15,6 +21,7 @@ export function LegalPageShell({
   title,
   titleKey,
   subtitle,
+  contentLang,
   children,
 }: LegalPageShellProps) {
   const { t } = useLang();
@@ -23,16 +30,23 @@ export function LegalPageShell({
   return (
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <header className="border-b border-white/10 bg-zinc-950/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-4 py-4">
+        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
           <Link href="/" className="text-sm text-zinc-400 hover:text-white">
             ← Kaify Ai
           </Link>
-          <div className="flex gap-4 text-xs text-zinc-500">
+          {/* K-084: wraps instead of overflowing 360px screens. */}
+          <nav
+            aria-label={t("legal.nav_label")}
+            className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400"
+          >
             <Link href="/terms" className="hover:text-zinc-300">
               {t("legal.terms")}
             </Link>
             <Link href="/privacy" className="hover:text-zinc-300">
               {t("legal.privacy")}
+            </Link>
+            <Link href="/refund" className="hover:text-zinc-300">
+              {t("legal.refund")}
             </Link>
             <Link href="/cookies" className="hover:text-zinc-300">
               {t("legal.cookies")}
@@ -46,12 +60,16 @@ export function LegalPageShell({
             <Link href="/delete-account" className="hover:text-zinc-300">
               {t("legal.delete_account")}
             </Link>
-          </div>
+          </nav>
         </div>
       </header>
-      <main className="mx-auto max-w-3xl px-4 py-8">
+      <main lang={contentLang} className="mx-auto max-w-3xl break-words px-4 py-8">
         <h1 className="text-3xl font-bold tracking-tight">{resolvedTitle}</h1>
-        {subtitle && <p className="mt-2 text-sm text-zinc-400">{subtitle}</p>}
+        {subtitle && (
+          <p lang={contentLang ?? "en"} className="mt-2 text-sm text-zinc-400">
+            {subtitle}
+          </p>
+        )}
         <div className="mt-8">{children}</div>
       </main>
     </div>

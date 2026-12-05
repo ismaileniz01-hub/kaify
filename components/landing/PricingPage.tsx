@@ -239,9 +239,10 @@ export function PricingPage() {
     portalError,
   } = useBillingPortal();
 
-  // Defense in depth: NativeAppEntry redirects this route to /login. Until
-  // native detection completes, never paint prices or an external purchase CTA.
-  if (native !== false) {
+  // Defense in depth: middleware and NativeAppEntry send the store app to
+  // /login. Browsers get the full page in the server HTML (K-083): only a
+  // confirmed native shell hides prices and the external purchase CTA.
+  if (native === true) {
     return (
       <div className="flex min-h-dvh items-center justify-center bg-black">
         <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-purple-400" />

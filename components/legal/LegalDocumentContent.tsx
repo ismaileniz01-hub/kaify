@@ -5,18 +5,20 @@ import { useLang } from "@/lib/lang-context";
 
 type LegalDocumentContentProps = {
   document: LegalDocument;
+  /** K-082: language the document is written in (not the UI language). */
+  lang?: "en" | "tr";
 };
 
-export function LegalDocumentContent({ document }: LegalDocumentContentProps) {
+export function LegalDocumentContent({ document, lang = "en" }: LegalDocumentContentProps) {
   const { t } = useLang();
 
   return (
-    <article className="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-emerald-400">
+    <article lang={lang} className="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-emerald-400">
       <p className="text-sm text-zinc-400">{document.subtitle}</p>
       {document.intro ? (
         <p className="lead text-zinc-300">{document.intro}</p>
       ) : null}
-      <nav className="not-prose mb-8 rounded-xl border border-white/10 bg-white/5 p-4">
+      <nav aria-label={t("legal.contents")} className="not-prose mb-8 rounded-xl border border-white/10 bg-white/5 p-4">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">
           {t("legal.contents")}
         </p>

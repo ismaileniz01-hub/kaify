@@ -22,9 +22,11 @@ import {
   isNativeOtpRequest,
 } from "@/lib/native/otp-cors";
 import {
+  isKaifyAppUserAgent,
   isNativeShellOrigin,
   NATIVE_CORS_ALLOW_HEADERS,
 } from "@/lib/native/webview-request";
+import { NATIVE_ENTRY_PATH } from "@/lib/native/app-entry";
 import {
   NATIVE_HANDOFF_QUERY,
   NATIVE_SESSION_HINT_COOKIE,
@@ -253,6 +255,16 @@ export async function middleware(request: NextRequest) {
   if (isSuspiciousPath(pathname)) {
     logger.warn("middleware blocked suspicious path", { requestId, pathname, ip });
     return new NextResponse(null, { status: 404 });
+  }
+
+  // K-083: /pricing is server-rendered with its prices for browsers. The store
+  // app never shows prices or an outside purchase link, so its WebView is sent
+  // to sign-in before any HTML is painted.
+  if (
+    (pathname === "/pricing" || pathname.startsWith("/pricing/")) &&
+    isKaifyAppUserAgent(request.headers.get("user-agent"))
+  ) {
+    return NextResponse.redirect(new URL(NATIVE_ENTRY_PATH, request.url));
   }
 
   if (
