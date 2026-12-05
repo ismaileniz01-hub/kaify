@@ -25,28 +25,14 @@ vi.mock("@/lib/events/product", () => ({
   productEventIdempotencyKey: (parts: string[]) => parts.join(":"),
 }));
 
-import { handleNormalizedPaddleEvent } from "@/lib/services/billing.service";
 import { updateOwnProfile } from "@/lib/services/profile.service";
 import { mapProfileRow } from "@/lib/types/domain.types";
 import type { ProfileRow } from "@/lib/types/domain.types";
 
-const PRO_MONTHLY = "pri_01kx5zwffccfx1prqtj0b7r3t9";
 const SUBSCRIBER = "20000000-0000-4000-8000-000000000001";
 const EDITOR = "20000000-0000-4000-8000-000000000002";
 const SPOOFER = "20000000-0000-4000-8000-000000000003";
 const STALE = "20000000-0000-4000-8000-000000000004";
-
-const paddleEvent = (id: string, type: string, at: string, status: string, userId: string | null) => {
-  const data = {
-    id: "sub_db_shape",
-    status,
-    customerId: "ctm_db_shape",
-    customData: userId ? { user_id: userId } : null,
-    items: [{ price: { id: PRO_MONTHLY, productId: "pro_db_shape" } }],
-    currentBillingPeriod: { startsAt: "2026-11-20T00:00:00Z", endsAt: "2026-12-20T00:00:00Z" },
-  };
-  return { eventId: id, eventType: type, occurredAt: at, data, rawPayload: { event_id: id, event_type: type, data } };
-};
 
 describe.each(SHAPES)("profile + billing services on the $name shape", ({ legacy }) => {
   let s: ShapeDb;
@@ -86,24 +72,6 @@ describe.each(SHAPES)("profile + billing services on the $name shape", ({ legacy
     for (const c of ["full_name", "subscription_tier", "height", "weight", "experience"]) {
       expect(await hasColumn(s.db, "profiles", c), c).toBe(legacy);
     }
-  });
-
-  it("subscription cancel revokes access", async () => {
-    const activated = await handleNormalizedPaddleEvent(
-      paddleEvent("evt_db_shape_1", "subscription.activated", "2026-11-20T00:00:00Z", "active", SUBSCRIBER),
-    );
-    expect(activated).toMatchObject({ ok: true });
-    expect((await row(SUBSCRIBER)).tier).toBe("pro");
-
-    const canceled = await handleNormalizedPaddleEvent(
-      paddleEvent("evt_db_shape_2", "subscription.canceled", "2026-11-25T00:00:00Z", "canceled", null),
-    );
-    expect(canceled).toMatchObject({ ok: true });
-    const after = await row(SUBSCRIBER);
-    expect(after.tier).toBeNull();
-    expect(after.tier_expires_at).toBeNull();
-    if (legacy) expect(after.subscription_tier).toBeNull();
-    expect(mapProfileRow(after as unknown as ProfileRow).tier).toBeNull();
   });
 
   it("a weight update without health consent is refused (K-065)", async () => {

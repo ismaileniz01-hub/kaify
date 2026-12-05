@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   creemProductInfo,
-  getBillingProvider,
   getCreemApiBase,
   getCreemProductId,
 } from "@/lib/billing/creem-config";
@@ -9,13 +8,6 @@ import {
 afterEach(() => vi.unstubAllEnvs());
 
 describe("Creem configuration", () => {
-  it("keeps Paddle until Creem is selected explicitly", () => {
-    vi.stubEnv("NEXT_PUBLIC_BILLING_PROVIDER", "");
-    expect(getBillingProvider()).toBe("paddle");
-    vi.stubEnv("NEXT_PUBLIC_BILLING_PROVIDER", " Creem ");
-    expect(getBillingProvider()).toBe("creem");
-  });
-
   it("uses the test API for test keys unless CREEM_ENV says otherwise", () => {
     vi.stubEnv("CREEM_API_KEY", "creem_test_abc");
     vi.stubEnv("CREEM_ENV", "");

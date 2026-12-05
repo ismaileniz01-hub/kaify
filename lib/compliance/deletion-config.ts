@@ -150,12 +150,6 @@ export const EXPLICIT_CLEANUP: readonly DeletionTableSpec[] = [
     notes: "auth.admin.deleteUser triggers profile CASCADE",
   },
   {
-    table: "paddle:subscriptions",
-    column: "user_id",
-    behavior: "explicit_cleanup",
-    notes: "cancelUserSubscriptionsImmediately() before auth delete so MoR billing stops",
-  },
-  {
     table: "creem:subscriptions",
     column: "user_id",
     behavior: "explicit_cleanup",
@@ -167,7 +161,7 @@ export const EXPLICIT_CLEANUP: readonly DeletionTableSpec[] = [
 export const THIRD_PARTY_POST_DELETE = [
   "Sentry (scrubbed events, vendor retention ~90d)",
   "Vercel logs (HTTP, vendor retention)",
-  "Paddle (MoR billing records; live subscriptions canceled immediately on account delete)",
+  "Paddle (legacy MoR billing records from before 2026-12; no longer used)",
   "Creem (MoR billing records; live subscriptions canceled immediately on account delete)",
 ] as const;
 

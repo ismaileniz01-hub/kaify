@@ -9,7 +9,7 @@ describe("account deletion cache purge (PRIV-001)", () => {
     expect(EXPLICIT_CLEANUP.some((t) => t.table === "cache:user")).toBe(true);
   });
 
-  it("deleteUserAccount cancels Paddle billing before auth deletion", () => {
+  it("deleteUserAccount cancels live billing before auth deletion", () => {
     const src = readFileSync(
       join(process.cwd(), "lib/services/account.service.ts"),
       "utf8",

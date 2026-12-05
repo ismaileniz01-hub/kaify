@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Minus, Sparkles, Shield, Zap, Crown } from "lucide-react";
 import { LandingNav } from "./LandingNav";
@@ -14,11 +14,7 @@ import { PricingBillingToggle } from "./PricingBillingToggle";
 import { FitnessWallpaper } from "@/components/FitnessWallpaper";
 import { InlineAlert } from "@/components/InlineAlert";
 import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
-import { usePaddle } from "@/components/billing/PaddleProvider";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
-import { SupporterPackCard } from "@/components/billing/SupporterPackCard";
-import { getPaddleSupporterPriceId, isSupporterPackEnabled } from "@/lib/billing/paddle-config";
-import { getBillingProvider } from "@/lib/billing/creem-config";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { useNativeApp } from "@/lib/native/platform";
 import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
@@ -32,7 +28,7 @@ import {
 } from "@/lib/legal/constants";
 import {
   PLAN_COMPARISON,
-  PRICING_PLANS_WITH_PADDLE,
+  PRICING_PLANS,
   formatPrice,
   getDisplayPrice,
   type BillingInterval,
@@ -82,87 +78,34 @@ function PlanIcon({ id }: { id: PlanId }) {
   return <Sparkles className="h-5 w-5 text-zinc-400" />;
 }
 
-function PaddleCheckoutResume({ consentGiven }: { consentGiven: boolean }) {
+/** `/pricing?checkout=<plan>` (app hand-off) continues on the Creem checkout page. */
+function CheckoutPlanRedirect() {
   const searchParams = useSearchParams();
-  const { ensurePaddle } = usePaddle();
-  const session = useSessionOptional();
-  const openedPlan = useRef(false);
 
   useEffect(() => {
     let cancelled = false;
     void (async () => {
-      const { shouldOpenPaddleCheckoutInApp, parseCheckoutPlanParam } = await import(
+      const { isWebCheckoutContext, parseCheckoutPlanParam } = await import(
         "@/lib/billing/native-web-checkout"
       );
-      if (cancelled || !(await shouldOpenPaddleCheckoutInApp())) return;
-      const txn =
-        searchParams.get("_ptxn") ??
-        searchParams.get("transaction_id") ??
-        searchParams.get("transactionId");
-      if (txn) {
-        const paddle = await ensurePaddle();
-        if (!cancelled) paddle?.Checkout.open({ transactionId: txn });
-        return;
-      }
-
+      if (cancelled || !(await isWebCheckoutContext())) return;
       const planId = parseCheckoutPlanParam(searchParams.get("checkout"));
-      if (planId && getBillingProvider() === "creem") {
-        // Creem: plan choice, withdrawal acknowledgement and payment live on /checkout.
-        window.location.replace(`/checkout?plan=${planId}&interval=monthly`);
-        return;
-      }
-      // Opens only after the immediate-performance / withdrawal acknowledgement is ticked.
-      if (!planId || openedPlan.current || !consentGiven) return;
-      const plan = PRICING_PLANS_WITH_PADDLE.find((item) => item.id === planId);
-      const priceId = plan?.paddlePriceId;
-      if (!priceId) return;
-
-      let userId = session?.profile?.id ?? null;
-      let subscribed = hasPaidPlan(session?.profile);
-      if (!userId) {
-        const { fetchWebCheckoutProfile } = await import(
-          "@/lib/billing/web-checkout-profile"
-        );
-        let fetched = await fetchWebCheckoutProfile();
-        if (!fetched) {
-          await new Promise((resolve) => setTimeout(resolve, 400));
-          if (cancelled) return;
-          fetched = await fetchWebCheckoutProfile();
-        }
-        if (cancelled || !fetched) return;
-        userId = fetched.id;
-        subscribed = hasPaidPlan(fetched);
-      }
-      if (subscribed) return;
-
-      const paddle = await ensurePaddle();
-      if (cancelled || !paddle) return;
-      openedPlan.current = true;
-      paddle.Checkout.open({
-        items: [{ priceId, quantity: 1 }],
-        customData: { user_id: userId, withdrawal_waiver_at: new Date().toISOString() },
-        settings: { showAddDiscounts: true },
-      });
-      window.history.replaceState(null, "", "/pricing");
+      // Plan choice, withdrawal acknowledgement and payment live on /checkout.
+      if (planId) window.location.replace(`/checkout?plan=${planId}&interval=monthly`);
     })();
     return () => {
       cancelled = true;
     };
-  }, [consentGiven, ensurePaddle, searchParams, session?.profile]);
+  }, [searchParams]);
 
   return null;
 }
 
 function WebCheckoutReturn() {
-  const { checkoutCompleted: paddleCompleted, completedPriceId } = usePaddle();
   const searchParams = useSearchParams();
   const { t } = useLang();
   // Creem redirects back to /pricing?checkout_return=creem after payment.
-  const checkoutCompleted =
-    paddleCompleted || searchParams.get("checkout_return") === "creem";
-  if (!checkoutCompleted) return null;
-  // Supporter pack shows its own thank-you; it activates no subscription.
-  if (completedPriceId && completedPriceId === getPaddleSupporterPriceId()) return null;
+  if (searchParams.get("checkout_return") !== "creem") return null;
 
   return (
     <div
@@ -201,33 +144,26 @@ function PlanCheckoutButton({
   children,
   hasPlan,
   onManagePlan,
-  discountCode,
-  consentGiven,
 }: {
-  consentGiven: boolean;
   plan: PricingPlan;
   interval: BillingInterval;
   className: string;
   children: ReactNode;
   hasPlan: boolean;
   onManagePlan: () => void;
-  discountCode?: string;
 }) {
   const router = useRouter();
-  const { ensurePaddle, configured } = usePaddle();
   const session = useSessionOptional();
   const profile = session?.profile ?? null;
   const native = useNativeApp();
   const { t } = useLang();
-  const [checkoutError, setCheckoutError] = useState<string | null>(null);
 
   const handleClick = useCallback(() => {
     void (async () => {
-      setCheckoutError(null);
-      const { shouldOpenPaddleCheckoutInApp } = await import(
+      const { isWebCheckoutContext } = await import(
         "@/lib/billing/native-web-checkout"
       );
-      if (!(await shouldOpenPaddleCheckoutInApp())) {
+      if (!(await isWebCheckoutContext())) {
         const { WEB_PRICING_URL } = await import(
           "@/lib/billing/native-web-checkout"
         );
@@ -253,60 +189,23 @@ function PlanCheckoutButton({
         onManagePlan();
         return;
       }
-      if (getBillingProvider() === "creem") {
-        // The branded /checkout page collects the withdrawal acknowledgement.
-        router.push(`/checkout?plan=${plan.id}&interval=${interval}`);
-        return;
-      }
-      if (!consentGiven) {
-        setCheckoutError(t("pricing.withdrawal_consent_required"));
-        document.getElementById("withdrawal-consent")?.scrollIntoView({ block: "center" });
-        return;
-      }
-      const trackStarted = () =>
-        void import("@/lib/events/client-beacon").then(({ postClientProductEvent }) => {
-          postClientProductEvent({
-            name: "acquisition.cta_clicked",
-            requireConsent: true,
-            properties: { page: "pricing", cta: plan.id },
-          });
-          postClientProductEvent({
-            name: "billing.checkout_started",
-            properties: { plan: plan.id, interval },
-          });
+      // The branded /checkout page collects the withdrawal acknowledgement.
+      void import("@/lib/events/client-beacon").then(({ postClientProductEvent }) => {
+        postClientProductEvent({
+          name: "acquisition.cta_clicked",
+          requireConsent: true,
+          properties: { page: "pricing", cta: plan.id },
         });
-      const priceId =
-        interval === "yearly" ? plan.paddlePriceIdYearly : plan.paddlePriceId;
-      const paddle = configured && priceId ? await ensurePaddle() : undefined;
-      if (paddle && priceId) {
-        const code = discountCode?.trim();
-        paddle.Checkout.open({
-          items: [{ priceId, quantity: 1 }],
-          customData: { user_id: userId, withdrawal_waiver_at: new Date().toISOString() },
-          ...(code ? { discountCode: code } : {}),
-          settings: {
-            showAddDiscounts: true,
-          },
-        });
-        trackStarted();
-        return;
-      }
-      setCheckoutError(t("pricing.checkout_unavailable"));
+      });
+      router.push(`/checkout?plan=${plan.id}&interval=${interval}`);
     })();
   }, [
-    configured,
-    consentGiven,
-    discountCode,
-    ensurePaddle,
     hasPlan,
     interval,
     onManagePlan,
-    plan.paddlePriceId,
-    plan.paddlePriceIdYearly,
     plan.id,
     profile,
     router,
-    t,
   ]);
 
   return (
@@ -322,17 +221,12 @@ function PlanCheckoutButton({
             ? t("pricing.cta.manage_plan")
             : children}
       </button>
-      {checkoutError ? (
-        <p className="mt-2 text-center text-xs text-amber-300/90">{checkoutError}</p>
-      ) : null}
     </>
   );
 }
 
 export function PricingPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>("monthly");
-  const [discountCode, setDiscountCode] = useState("");
-  const [withdrawalConsent, setWithdrawalConsent] = useState(false);
   const native = useNativeApp();
   const { lang, t } = useLang();
   const session = useSessionOptional();
@@ -362,7 +256,7 @@ export function PricingPage() {
         <WebCheckoutReturn />
       </Suspense>
       <Suspense fallback={null}>
-        <PaddleCheckoutResume consentGiven={withdrawalConsent} />
+        <CheckoutPlanRedirect />
       </Suspense>
       <LandingNav pricingPage />
       <main>
@@ -414,50 +308,6 @@ export function PricingPage() {
               <PricingBillingToggle value={billingInterval} onChange={setBillingInterval} />
             </ScrollReveal>
 
-            {!hasPlan ? (
-              <ScrollReveal delay={80} className="mx-auto mt-6 max-w-md">
-                <label className="block text-left">
-                  <span className="mb-1.5 block text-xs font-medium text-zinc-400">
-                    {t("pricing.discount_code.label")}
-                  </span>
-                  <input
-                    type="text"
-                    value={discountCode}
-                    onChange={(e) => setDiscountCode(e.target.value.toUpperCase())}
-                    placeholder={t("pricing.discount_code.placeholder")}
-                    autoComplete="off"
-                    spellCheck={false}
-                    className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 font-mono text-sm tracking-wider text-white outline-none placeholder:text-zinc-600 focus:border-purple-500/40"
-                  />
-                  <span className="mt-1.5 block text-[11px] leading-snug text-zinc-500">
-                    {t("pricing.discount_code.hint")}
-                  </span>
-                </label>
-              </ScrollReveal>
-            ) : null}
-
-            {!hasPlan && getBillingProvider() !== "creem" ? (
-              <div className="mx-auto mt-6 max-w-xl px-1">
-                <label
-                  id="withdrawal-consent"
-                  className="flex cursor-pointer items-start gap-3 rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left text-xs leading-relaxed text-zinc-300"
-                >
-                  <input
-                    type="checkbox"
-                    checked={withdrawalConsent}
-                    onChange={(e) => setWithdrawalConsent(e.target.checked)}
-                    className="mt-0.5 h-4 w-4 shrink-0 accent-purple-500"
-                  />
-                  <span>
-                    {t("pricing.withdrawal_consent")}{" "}
-                    <Link href="/refund" className="underline underline-offset-2 hover:text-white">
-                      {t("legal.refund")}
-                    </Link>
-                  </span>
-                </label>
-              </div>
-            ) : null}
-
             {(portalError || needsStepUp) && (
               <div className="mx-auto mt-6 max-w-lg">
                 {portalError ? (
@@ -478,7 +328,7 @@ export function PricingPage() {
             )}
 
             <div className="pricing-cards mt-10">
-              {PRICING_PLANS_WITH_PADDLE.map((plan, index) => {
+              {PRICING_PLANS.map((plan, index) => {
                 const display = getDisplayPrice(plan, billingInterval);
                 return (
                   <ScrollReveal key={plan.id} delay={index * 120} direction="up">
@@ -553,8 +403,6 @@ export function PricingPage() {
                           plan={plan}
                           interval={billingInterval}
                           hasPlan={hasPlan}
-                          discountCode={discountCode}
-                          consentGiven={withdrawalConsent}
                           onManagePlan={() => void openPortal()}
                           className={`landing-btn mt-8 w-full ${
                             plan.popular ? "landing-btn--primary" : "landing-btn--ghost"
@@ -573,14 +421,6 @@ export function PricingPage() {
                   </ScrollReveal>
                 );
               })}
-              {isSupporterPackEnabled() ? (
-                <ScrollReveal
-                  delay={PRICING_PLANS_WITH_PADDLE.length * 120}
-                  direction="up"
-                >
-                  <SupporterPackCard />
-                </ScrollReveal>
-              ) : null}
             </div>
 
             <ScrollReveal delay={200} className="mx-auto mt-10 max-w-3xl">
@@ -596,7 +436,7 @@ export function PricingPage() {
                     rel="noopener noreferrer"
                     className="text-emerald-400/90 underline-offset-2 hover:underline"
                   >
-                    {t("pricing.paddle_buyer_terms")}
+                    {t("pricing.payment_buyer_terms")}
                   </a>
                   <a
                     href={REFUND_PATH}
@@ -612,7 +452,7 @@ export function PricingPage() {
                     rel="noopener noreferrer"
                     className="text-emerald-400/90 underline-offset-2 hover:underline"
                   >
-                    {t("pricing.paddle_privacy")}
+                    {t("pricing.payment_privacy")}
                   </a>
                   <Link
                     href="/terms"

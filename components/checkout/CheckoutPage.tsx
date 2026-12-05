@@ -7,7 +7,6 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Lock, RefreshCcw, ShieldCheck, Zap } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
-import { getBillingProvider } from "@/lib/billing/creem-config";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { PRIVACY_PATH, REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
@@ -101,10 +100,6 @@ export function CheckoutPage() {
       setNudge(true);
       window.setTimeout(() => setNudge(false), 600);
       setError(t("checkout.consent_needed"));
-      return;
-    }
-    if (getBillingProvider() !== "creem") {
-      router.push(`/pricing?checkout=${planId}`);
       return;
     }
     setSubmitting(true);

@@ -170,7 +170,7 @@ async function translateChunk(entries, langName) {
     "- Translate values naturally for a friendly fitness coaching app UI; keep concise.",
     "- Keep ALL placeholders like {name}, {level}, {days}, {streak}, {percent} EXACTLY as-is.",
     "- Keep emojis, numbers, and newline characters intact.",
-    "- Do NOT translate brand/proper names: Kaify Ai, Kai, Alex, Maya, Leo, Freezie, Paddle.",
+    "- Do NOT translate brand/proper names: Kaify Ai, Kai, Alex, Maya, Leo, Freezie.",
     "- Keep the product shop label as Market when it is the nav/shop title.",
     "- Preserve leading/trailing spaces if present.",
     "",

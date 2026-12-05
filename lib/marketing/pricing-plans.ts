@@ -1,4 +1,3 @@
-import { getPaddlePriceIdForPlan } from "@/lib/billing/paddle-config";
 
 export type PlanId = "essential" | "pro" | "premium";
 export type BillingInterval = "monthly" | "yearly";
@@ -65,8 +64,6 @@ export type PricingPlan = {
   popular?: boolean;
   accent: "zinc" | "purple" | "amber";
   perks: string[];
-  paddlePriceId?: string;
-  paddlePriceIdYearly?: string;
 };
 
 export const PRICING_PLANS: PricingPlan[] = [
@@ -195,18 +192,6 @@ export function formatSavings(amount: number): string {
   const rounded = Math.floor(amount);
   return `$${rounded.toLocaleString("en-US")}+`;
 }
-
-export function resolvePlanPaddleIds(plan: PricingPlan): PricingPlan {
-  const monthly = getPaddlePriceIdForPlan(plan.id, "monthly");
-  const yearly = getPaddlePriceIdForPlan(plan.id, "yearly");
-  return {
-    ...plan,
-    paddlePriceId: monthly,
-    paddlePriceIdYearly: yearly,
-  };
-}
-
-export const PRICING_PLANS_WITH_PADDLE: PricingPlan[] = PRICING_PLANS.map(resolvePlanPaddleIds);
 
 export const PLAN_COMPARISON: PlanFeature[] = [
   {

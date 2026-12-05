@@ -7,7 +7,7 @@ import {
   finalizeBillingEvent,
   releaseBillingEvent,
   revokeSubscription,
-} from "@/lib/services/billing.service";
+} from "@/lib/services/billing-core.service";
 import { logger } from "@/lib/logger";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
 

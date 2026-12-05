@@ -34,7 +34,7 @@ export const SUBSCRIPTION_DISCLOSURES = {
     en: "Kaify is not medical advice. Stop if you feel unwell and seek professional help. 16+ only.",
     tr: "Kaify tıbbi tavsiye değildir. Kendinizi kötü hissederseniz durun ve profesyonel yardım alın. Yalnızca 16+.",
   },
-  paddleLinks: {
+  paymentLinks: {
     buyerTerms: PAYMENT_BUYER_TERMS_URL,
     refundPolicy: REFUND_PATH,
     privacy: PAYMENT_PRIVACY_URL,

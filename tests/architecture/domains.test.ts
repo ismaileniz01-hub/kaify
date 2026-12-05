@@ -27,8 +27,8 @@ describe("domain facades", () => {
     expect(typeof domains.ai.teamMeetingWeekKey).toBe("function");
   });
 
-  it("billing facade exposes paddle verify + handle", () => {
-    expect(typeof domains.billing.verifyAndParsePaddleWebhook).toBe("function");
-    expect(typeof domains.billing.handleNormalizedPaddleEvent).toBe("function");
+  it("billing facade exposes creem verify + handle", () => {
+    expect(typeof domains.billing.verifyAndParseCreemWebhook).toBe("function");
+    expect(typeof domains.billing.handleCreemEvent).toBe("function");
   });
 });

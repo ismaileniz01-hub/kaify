@@ -2,7 +2,7 @@ import { CANONICAL_APP_URL, NATIVE_URL_SCHEME } from "@/lib/app-url";
 import { isNativePlatform } from "@/lib/native/platform";
 import type { PlanId } from "@/lib/marketing/pricing-plans";
 
-/** ADR 019 — Paddle Checkout only on the public website. */
+/** ADR 019 — checkout only on the public website. */
 export const WEB_PRICING_URL = `${CANONICAL_APP_URL}/pricing`;
 /** After website signup, land on pricing so the user picks a plan. */
 export const POST_SIGNUP_CHECKOUT_PATH = "/pricing";
@@ -22,7 +22,8 @@ export function openInstalledAppOrWebsite(): void {
   }, 1200);
 }
 
-export async function shouldOpenPaddleCheckoutInApp(): Promise<boolean> {
+/** Web checkout runs in a browser, never inside the native app (store rules). */
+export async function isWebCheckoutContext(): Promise<boolean> {
   return !(await isNativePlatform());
 }
 

@@ -17,7 +17,7 @@ Terms: https://kaifyai.org/terms
 Support: https://kaifyai.org
 
 Reviewer notes (Play Console → App content / notes):
-This is a members-only consumption app. There are no Google Play in-app purchases. Account creation and billing are only on the website (Paddle). The installed app has no pricing, checkout, or external payment buttons.
+This is a members-only consumption app. There are no Google Play in-app purchases. Account creation and billing are only on the website (Creem). The installed app has no pricing, checkout, or external payment buttons.
 
 Restricted access: use the App access email and password.
 1. Open the app and stay on Sign in.

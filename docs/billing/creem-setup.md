@@ -1,8 +1,8 @@
 # Creem billing — setup and cut-over
 
-Kaify Ai sells through Creem (Merchant of Record). Paddle code stays for
-subscribers from before the switch; new purchases go to Creem once
-`NEXT_PUBLIC_BILLING_PROVIDER=creem` is set.
+Kaify Ai sells through Creem (Merchant of Record), the only billing provider
+(Paddle was removed on 2026-12-05). `CREEM_API_KEY` and `CREEM_WEBHOOK_SECRET`
+are required in production; boot fails without them.
 
 ## How it works
 

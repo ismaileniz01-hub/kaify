@@ -61,8 +61,6 @@
     "cap:ios": "npx cap open ios",
     "cap:copy": "npm run native:build && npx cap copy",
     "auth:otp-template": "node scripts/apply-supabase-otp-email-template.mjs",
-    "paddle:vercel-env": "node scripts/setup-paddle-vercel-env.mjs",
-    "paddle:setup": "node scripts/setup-paddle-complete.mjs",
     "play:review-account": "node scripts/ops/provision-play-review-account.mjs",
     "build:cap": "node scripts/build-capacitor.mjs"
   },
@@ -81,8 +79,6 @@
     "@capacitor/status-bar": "^8.0.2",
     "@capgo/capacitor-health": "^8.10.4",
     "@capgo/capacitor-speech-recognition": "^8.1.9",
-    "@paddle/paddle-js": "^1.6.4",
-    "@paddle/paddle-node-sdk": "^3.8.0",
     "@sentry/nextjs": "^10.62.0",
     "@supabase/ssr": "^0.12.0",
     "@supabase/supabase-js": "^2.109.0",

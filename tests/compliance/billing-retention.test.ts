@@ -45,7 +45,7 @@ describe("billing payload minimization (SEC-006)", () => {
 
   it("inserts minimized payloads from the billing service", () => {
     const src = readFileSync(
-      join(process.cwd(), "lib/services/billing.service.ts"),
+      join(process.cwd(), "lib/services/billing-core.service.ts"),
       "utf8",
     );
     expect(src).toContain("minimizeBillingPayload");

@@ -35,8 +35,8 @@ describe("published legal documents", () => {
   });
 
   it.each(Object.entries(DOCS))("%s names Creem, not Paddle, as payment provider", (_name, doc) => {
-    // K-064: the privacy recipients list must disclose Paddle (supporter-pack
-    // checkout, ProfitWell). That one entry is the only place it may appear.
+    // The privacy recipients list still names Paddle as a past payment
+    // processor (removed 2026-12). That one entry is the only place it may appear.
     const withoutRecipientEntry = JSON.stringify(doc).replace(/"Paddle — [^"]*"/g, "");
     expect(withoutRecipientEntry).not.toMatch(/Paddle|paddle.(net|com)/);
   });

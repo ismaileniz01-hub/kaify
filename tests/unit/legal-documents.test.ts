@@ -65,7 +65,7 @@ describe("legal document pack v2", () => {
   it("publishes medical disclaimer and subscription short-form", () => {
     expect(MEDICAL_DISCLAIMER_DOCUMENT.title).toMatch(/Medical/i);
     expect(SUBSCRIPTION_DISCLOSURES.pricingNearCta.en).toMatch(/Creem/);
-    expect(SUBSCRIPTION_DISCLOSURES.paddleLinks.buyerTerms).toBe(
+    expect(SUBSCRIPTION_DISCLOSURES.paymentLinks.buyerTerms).toBe(
       PAYMENT_BUYER_TERMS_URL,
     );
   });

@@ -17,20 +17,25 @@ export async function getSubscriptionLifecycle(
 ): Promise<SubscriptionLifecycleDTO> {
   const profile = await getOwnProfile(userId);
   const admin = createAdminSupabaseClient();
-  const { data } = await admin
-    .from("paddle_subscriptions")
-    .select("status, scheduled_change_action, scheduled_change_at, updated_at")
+  const { data, error } = await admin
+    .from("creem_subscriptions")
+    .select("status, current_period_end, updated_at")
     .eq("user_id", userId)
     .order("updated_at", { ascending: false })
     .limit(1)
     .maybeSingle();
+  if (error) throw error;
+  const cancelScheduled = data?.status === "scheduled_cancel";
 
   return {
-    status: data?.status ?? (hasPaidPlan(profile) ? "active" : "none"),
+    // Creem keeps a scheduled cancel active until the period ends.
+    status: cancelScheduled
+      ? "active"
+      : (data?.status ?? (hasPaidPlan(profile) ? "active" : "none")),
     planLabel: formatTierLabel(profile.tier),
     paid: hasPaidPlan(profile),
-    endsAt: data?.scheduled_change_at ?? null,
-    scheduledChange: data?.scheduled_change_action ?? null,
-    scheduledChangeAt: data?.scheduled_change_at ?? null,
+    endsAt: cancelScheduled ? (data?.current_period_end ?? null) : null,
+    scheduledChange: cancelScheduled ? "cancel" : null,
+    scheduledChangeAt: cancelScheduled ? (data?.current_period_end ?? null) : null,
   };
 }

@@ -1,5 +1,4 @@
 import { PricingPage } from "@/components/landing/PricingPage";
-import { PaddleProvider } from "@/components/billing/PaddleProvider";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
@@ -12,8 +11,6 @@ export const metadata = publicPageMetadata({
 /** Public indexable pricing — static HTML so SEO tags sit in the first head. */
 export default function PricingRoute() {
   return (
-    <PaddleProvider>
-      <PricingPage />
-    </PaddleProvider>
+    <PricingPage />
   );
 }

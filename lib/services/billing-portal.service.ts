@@ -1,5 +1,4 @@
 import { ApiError } from "@/lib/api/errors";
-import { getPaddleServerClient, isPaddleServerConfigured } from "@/lib/billing/paddle-server";
 import { logger } from "@/lib/logger";
 import { isCreemServerConfigured } from "@/lib/billing/creem-config";
 import {
@@ -10,12 +9,10 @@ import {
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 
 /**
- * Mint a Paddle-hosted customer portal session for the signed-in Kaify Ai user.
+ * Mint a Creem customer portal link for the signed-in Kaify Ai user.
  * Customer ID is resolved server-side from mirrored webhook state — never from the client.
  */
 export async function createCustomerPortalUrl(userId: string): Promise<string> {
-  // Creem customers (new provider) get the Creem portal; Paddle stays for
-  // subscribers from before the switch.
   const creemAdmin = createAdminSupabaseClient();
   const { data: creemCustomer, error: creemError } = await creemAdmin
     .from("creem_customers")
@@ -34,74 +31,8 @@ export async function createCustomerPortalUrl(userId: string): Promise<string> {
     return createCreemPortalLink(creemCustomerId);
   }
 
-  if (!isPaddleServerConfigured()) {
-    throw new ApiError(
-      "SERVICE_UNAVAILABLE",
-      "Billing portal is not configured yet.",
-    );
-  }
-
-  const admin = createAdminSupabaseClient();
-  const { data: customer, error: customerError } = await admin
-    .from("paddle_customers")
-    .select("customer_id")
-    .eq("user_id", userId)
-    .maybeSingle();
-
-  if (customerError) throw customerError;
-  if (!customer?.customer_id) {
-    throw new ApiError(
-      "NOT_FOUND",
-      "No Paddle customer is linked to this account yet. Complete a purchase first.",
-    );
-  }
-
-  const { data: subscriptions, error: subError } = await admin
-    .from("paddle_subscriptions")
-    .select("subscription_id, status")
-    .eq("user_id", userId)
-    .order("updated_at", { ascending: false });
-
-  if (subError) throw subError;
-
-  // Billing moved to Creem: a Paddle customer whose subscriptions all ended
-  // has nothing left to manage there (and old sandbox customers make Paddle
-  // reject the call). Plans granted without a purchase land here too.
-  const subscriptionIds = (subscriptions ?? [])
-    .filter((row) => !isAlreadyCanceledStatus(row.status))
-    .map((row) => row.subscription_id)
-    .filter((id): id is string => typeof id === "string" && id.length > 0);
-  if (subscriptionIds.length === 0) {
-    throw new ApiError("NOT_FOUND", "No paid subscription is billed to this account.");
-  }
-
-  const paddle = getPaddleServerClient();
-  let session: Awaited<ReturnType<typeof paddle.customerPortalSessions.create>>;
-  try {
-    session = await paddle.customerPortalSessions.create(
-      customer.customer_id,
-      subscriptionIds,
-    );
-  } catch (error) {
-    logger.warn("[billing] paddle portal session failed", {
-      error: error instanceof Error ? error.message : "unknown",
-    });
-    throw new ApiError("SERVICE_UNAVAILABLE", "Billing portal is unavailable right now.");
-  }
-
-  const url = session.urls?.general?.overview;
-  if (!url) {
-    throw new ApiError(
-      "INTERNAL_ERROR",
-      "Paddle did not return a portal URL.",
-    );
-  }
-  return url;
-}
-
-function isAlreadyCanceledStatus(status: string | null | undefined): boolean {
-  const normalized = (status ?? "").trim().toLowerCase();
-  return normalized === "canceled" || normalized === "cancelled";
+  // Paddle was removed (2026-12-05): Creem is the only billing provider.
+  throw new ApiError("NOT_FOUND", "No paid subscription is billed to this account.");
 }
 
 /**
@@ -122,72 +53,13 @@ async function providerConfirmsEnded(
   }
 }
 
-const PADDLE_ENDED = new Set(["canceled", "cancelled"]);
 const CREEM_ENDED = new Set(["canceled", "cancelled", "expired"]);
 
-/**
- * Stop live Paddle billing before the auth user is erased.
- * No-ops when the account has no mirrored subscriptions.
- */
+/** Stop live billing before the auth user is erased (Creem). */
 export async function cancelUserSubscriptionsImmediately(
   userId: string,
 ): Promise<void> {
   await cancelCreemSubscriptionsImmediately(userId);
-  const admin = createAdminSupabaseClient();
-  const { data: rows, error } = await admin
-    .from("paddle_subscriptions")
-    .select("subscription_id, status")
-    .eq("user_id", userId);
-
-  if (error) throw error;
-
-  const liveIds = (rows ?? [])
-    .filter(
-      (row) =>
-        typeof row.subscription_id === "string" &&
-        row.subscription_id.length > 0 &&
-        !isAlreadyCanceledStatus(row.status),
-    )
-    .map((row) => row.subscription_id as string);
-
-  if (liveIds.length === 0) return;
-
-  if (!isPaddleServerConfigured()) {
-    throw new ApiError(
-      "SERVICE_UNAVAILABLE",
-      "Cannot stop billing before deleting this account. Open Manage billing, or try again later.",
-    );
-  }
-
-  const paddle = getPaddleServerClient();
-  const failures: string[] = [];
-
-  for (const subscriptionId of liveIds) {
-    try {
-      await paddle.subscriptions.cancel(subscriptionId, {
-        effectiveFrom: "immediately",
-      });
-    } catch (error) {
-      const ended = await providerConfirmsEnded(
-        async () => (await paddle.subscriptions.get(subscriptionId)).status,
-        PADDLE_ENDED,
-      );
-      if (ended) continue;
-      logger.error("[billing] cancel on delete failed", {
-        userId,
-        subscriptionId,
-        error: error instanceof Error ? error.message : "unknown",
-      });
-      failures.push(subscriptionId);
-    }
-  }
-
-  if (failures.length > 0) {
-    throw new ApiError(
-      "CONFLICT",
-      "Could not stop billing. Cancel your plan in Manage billing, then delete the account.",
-    );
-  }
 }
 
 /** Stop live Creem billing before the auth user is erased. */

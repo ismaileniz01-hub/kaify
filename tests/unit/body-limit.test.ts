@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import {
-  PADDLE_WEBHOOK_MAX_BYTES,
+  BILLING_WEBHOOK_MAX_BYTES,
   readTextBodyWithLimit,
   RequestBodyTooLargeError,
 } from "@/lib/api/request-body-limit";
@@ -47,7 +47,7 @@ describe("parseJsonWithLimit", () => {
 describe("readTextBodyWithLimit", () => {
   it("returns the text when under the cap", async () => {
     const body = '{"ok":true}';
-    const request = new Request("http://localhost/api/webhooks/paddle", {
+    const request = new Request("http://localhost/api/webhooks/creem", {
       method: "POST",
       body,
     });
@@ -55,18 +55,18 @@ describe("readTextBodyWithLimit", () => {
   });
 
   it("rejects declared content-length before reading", async () => {
-    const request = new Request("http://localhost/api/webhooks/paddle", {
+    const request = new Request("http://localhost/api/webhooks/creem", {
       method: "POST",
-      headers: { "content-length": String(PADDLE_WEBHOOK_MAX_BYTES + 1) },
+      headers: { "content-length": String(BILLING_WEBHOOK_MAX_BYTES + 1) },
       body: "x",
     });
     await expect(
-      readTextBodyWithLimit(request, PADDLE_WEBHOOK_MAX_BYTES),
+      readTextBodyWithLimit(request, BILLING_WEBHOOK_MAX_BYTES),
     ).rejects.toBeInstanceOf(RequestBodyTooLargeError);
   });
 
   it("rejects a streamed body that exceeds the cap", async () => {
-    const request = new Request("http://localhost/api/webhooks/paddle", {
+    const request = new Request("http://localhost/api/webhooks/creem", {
       method: "POST",
       body: "x".repeat(64),
     });

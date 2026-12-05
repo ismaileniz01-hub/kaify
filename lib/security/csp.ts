@@ -13,35 +13,6 @@ export function isLegalContentPath(pathname: string): boolean {
   );
 }
 
-/** Paddle Billing (checkout overlay + Paddle.js CDN assets). */
-const PADDLE_CSP = {
-  // Wildcard matters on nonce-less (static) pages, where 'strict-dynamic' does
-  // not cover scripts Paddle injects from its other subdomains.
-  // Paddle.js also injects Paddle Retain (ProfitWell) from public.profitwell.com.
-  script: [
-    "https://cdn.paddle.com",
-    "https://sandbox-cdn.paddle.com",
-    "https://*.paddle.com",
-    "https://public.profitwell.com",
-  ],
-  style: ["https://cdn.paddle.com", "https://sandbox-cdn.paddle.com"],
-  connect: [
-    "https://*.profitwell.com",
-    "https://cdn.paddle.com",
-    "https://sandbox-cdn.paddle.com",
-    "https://api.paddle.com",
-    "https://sandbox-api.paddle.com",
-    "https://buy.paddle.com",
-    "https://sandbox-buy.paddle.com",
-    "https://*.paddle.com",
-  ],
-  frame: [
-    "https://buy.paddle.com",
-    "https://sandbox-buy.paddle.com",
-    "https://*.paddle.com",
-  ],
-} as const;
-
 /**
  * @param nonce Per-request nonce for dynamic (authenticated product) pages.
  *   Pass `null` for statically prerendered marketing/legal pages: their HTML is
@@ -54,10 +25,8 @@ export function buildContentSecurityPolicy(
   options?: { legalEmbed?: boolean },
 ): string {
   const styleSrc = options?.legalEmbed
-    ? ["style-src", "'self'", "'unsafe-inline'", "https://app.termly.io", ...PADDLE_CSP.style].join(
-        " ",
-      )
-    : ["style-src", "'self'", "'unsafe-inline'", ...PADDLE_CSP.style].join(" ");
+    ? ["style-src", "'self'", "'unsafe-inline'", "https://app.termly.io"].join(" ")
+    : ["style-src", "'self'", "'unsafe-inline'"].join(" ");
 
   const scriptBase = [
     "script-src",
@@ -71,7 +40,6 @@ export function buildContentSecurityPolicy(
     "https://www.gstatic.com",
     "https://cdn.sender.net",
     "https://*.sender.net",
-    ...PADDLE_CSP.script,
   ];
   const scriptSrc = options?.legalEmbed
     ? [...scriptBase, "https://app.termly.io"].join(" ")
@@ -100,14 +68,12 @@ export function buildContentSecurityPolicy(
       "https://*.ingest.sentry.io",
       "https://*.ingest.us.sentry.io",
       "https://*.ingest.de.sentry.io",
-      ...PADDLE_CSP.connect,
     ].join(" "),
     [
       "frame-src",
       "https://www.google.com",
       "https://recaptcha.google.com",
       "https://app.termly.io",
-      ...PADDLE_CSP.frame,
     ].join(" "),
     "object-src 'none'",
     "base-uri 'self'",

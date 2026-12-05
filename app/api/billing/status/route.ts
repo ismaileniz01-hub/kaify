@@ -3,7 +3,7 @@ import { getSubscriptionLifecycle } from "@/lib/services/billing-lifecycle.servi
 
 export const dynamic = "force-dynamic";
 
-/** GET /api/billing/status — Paddle mirror + entitlement for account UI. */
+/** GET /api/billing/status — Creem subscription mirror + entitlement for account UI. */
 export const GET = defineRoute(
   { route: "GET /api/billing/status" },
   async ({ user }) => getSubscriptionLifecycle(user.id),
