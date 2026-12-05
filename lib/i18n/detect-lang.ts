@@ -1,5 +1,4 @@
 import type { LangCode } from "@/lib/lang-context-types";
-import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import { REVIEWED_LANG_CODES } from "@/lib/i18n/reviewed-locales";
 
 const PLACEHOLDER_COPY = new Set(["", "UNSUPPORTED_LANG"]);
@@ -38,6 +37,12 @@ export function detectLangFromTags(
   return "en";
 }
 
+/**
+ * K-076: automatic selection only picks reviewed locales. Most other shipped
+ * dictionaries are 70-76% English, so a Polish or Hebrew browser landed in a
+ * mostly English UI with broken strings. Those languages stay available in the
+ * picker as an explicit choice.
+ */
 export function detectLangFromNavigator(
   languages?: readonly string[],
 ): LangCode {
@@ -50,7 +55,7 @@ export function detectLangFromNavigator(
         : navigator.language
           ? [navigator.language]
           : []);
-  return detectLangFromTags(list, SUPPORTED_LOCALES);
+  return detectLangFromTags(list, REVIEWED_LANG_CODES);
 }
 
 export function otpLocaleForLang(lang: LangCode): "tr" | "en" {
