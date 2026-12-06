@@ -10,64 +10,46 @@ export function LandingFooter() {
 
   return (
     <footer className="landing-footer">
-      <div className="landing-container flex flex-col items-center justify-between gap-6 py-12 md:flex-row">
-        <div className="flex items-center gap-3">
-          <Image
-            src="/kaify-logo.png"
-            alt="Kaify Ai"
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-lg object-cover"
-          />
-          <span className="text-sm font-semibold tracking-[0.1em] text-zinc-400">
-            Kaify Ai © 2026
-          </span>
+      <div className="landing-container">
+        <div className="landing-footer-top">
+          <div className="landing-footer-intro">
+            <Link href="/" className="landing-brand" aria-label="Kaify Ai">
+              <Image src="/kaify-logo.png" alt="" width={48} height={48} />
+              <span className="landing-brand-word" aria-hidden>
+                Kaify Ai
+              </span>
+            </Link>
+            <p>{t("landing.hero.eyebrow")}</p>
+          </div>
+
+          <nav aria-label={t("landing.footer.nav_label")} className="landing-footer-nav">
+            <Link href="/#about">{t("landing.nav.about")}</Link>
+            <Link href="/#coaches">{t("landing.nav.coaches")}</Link>
+            <Link href="/#features">{t("landing.nav.features")}</Link>
+            <Link href="/#faq">{t("landing.nav.faq")}</Link>
+            <Link href="/pricing">{t("landing.nav.pricing")}</Link>
+            <Link href="/privacy">{t("legal.privacy")}</Link>
+            <Link href="/refund">{t("legal.refund")}</Link>
+            <Link href="/terms">{t("legal.terms")}</Link>
+            <Link href="/cookies">{t("legal.cookies")}</Link>
+            <CookiePreferencesButton />
+            <Link href="/disclaimer">{t("legal.disclaimer")}</Link>
+            <Link href="/kvkk">{t("legal.kvkk")}</Link>
+            <Link href="/delete-account">{t("legal.delete_account")}</Link>
+          </nav>
         </div>
+      </div>
 
-        <nav
-          aria-label={t("landing.footer.nav_label")}
-          className="flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-500"
-        >
-          <Link href="/#about" className="transition hover:text-white">
-            {t("landing.nav.about")}
-          </Link>
-          <Link href="/#coaches" className="transition hover:text-white">
-            {t("landing.nav.coaches")}
-          </Link>
-          <Link href="/#features" className="transition hover:text-white">
-            {t("landing.nav.features")}
-          </Link>
-          <Link href="/#faq" className="transition hover:text-white">
-            {t("landing.nav.faq")}
-          </Link>
-          <Link href="/pricing" className="transition hover:text-white">
-            {t("landing.nav.pricing")}
-          </Link>
-          <Link href="/privacy" className="transition hover:text-white">
-            {t("legal.privacy")}
-          </Link>
-          <Link href="/refund" className="transition hover:text-white">
-            {t("legal.refund")}
-          </Link>
-          <Link href="/terms" className="transition hover:text-white">
-            {t("legal.terms")}
-          </Link>
-          <Link href="/cookies" className="transition hover:text-white">
-            {t("legal.cookies")}
-          </Link>
-          <CookiePreferencesButton className="transition hover:text-white" />
-          <Link href="/disclaimer" className="transition hover:text-white">
-            {t("legal.disclaimer")}
-          </Link>
-          <Link href="/kvkk" className="transition hover:text-white">
-            {t("legal.kvkk")}
-          </Link>
-          <Link href="/delete-account" className="transition hover:text-white">
-            {t("legal.delete_account")}
-          </Link>
-        </nav>
+      <span className="landing-footer-word" aria-hidden data-footer-word>
+        {"Kaify".split("").map((letter, i) => (
+          <span key={i} className="landing-footer-letter">
+            {letter}
+          </span>
+        ))}
+      </span>
 
-        <p className="text-xs text-zinc-600">{t("landing.hero.eyebrow")}</p>
+      <div className="landing-container landing-footer-bottom">
+        <span>Kaify Ai © 2026</span>
       </div>
     </footer>
   );

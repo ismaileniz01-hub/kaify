@@ -2,8 +2,10 @@ import dynamic from "next/dynamic";
 import { LandingNav } from "./LandingNav";
 import { LandingHero } from "./LandingHero";
 import { LandingAbout } from "./LandingAbout";
+import { LandingMarquee } from "./LandingMarquee";
 import { LandingFooter } from "./LandingFooter";
 import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
+import { LandingMotion } from "./motion/LandingMotion";
 
 const LandingCoaches = dynamic(
   () => import("./LandingCoaches").then((m) => m.LandingCoaches),
@@ -25,6 +27,10 @@ const LandingFAQ = dynamic(
   () => import("./LandingFAQ").then((m) => m.LandingFAQ),
   { ssr: true },
 );
+const LandingStickyBar = dynamic(
+  () => import("./LandingStickyBar").then((m) => m.LandingStickyBar),
+  { ssr: true },
+);
 const LandingPricingCTA = dynamic(
   () => import("./LandingPricingCTA").then((m) => m.LandingPricingCTA),
   { ssr: true },
@@ -38,6 +44,7 @@ export function LandingPage() {
       <LandingNav />
       <main>
         <LandingHero />
+        <LandingMarquee />
         <LandingAbout />
         <LandingCoaches />
         <LandingFeatures />
@@ -47,6 +54,8 @@ export function LandingPage() {
         <LandingPricingCTA />
       </main>
       <LandingFooter />
+      <LandingStickyBar />
+      <LandingMotion />
     </div>
   );
 }

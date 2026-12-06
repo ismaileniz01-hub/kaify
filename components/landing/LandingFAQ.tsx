@@ -1,54 +1,21 @@
 "use client";
 
 import { useId, useState } from "react";
-import {
-  Camera,
-  ChevronDown,
-  Flame,
-  Sparkles,
-  UserRound,
-  Users,
-} from "lucide-react";
-import { ScrollReveal } from "./ScrollReveal";
+import { Camera, Flame, Plus, Sparkles, UserRound, Users } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 
 const FAQ_ITEMS = [
-  {
-    qKey: "landing.faq.q1",
-    aKey: "landing.faq.a1",
-    accent: "purple",
-    Icon: Sparkles,
-  },
-  {
-    qKey: "landing.faq.q2",
-    aKey: "landing.faq.a2",
-    accent: "cyan",
-    Icon: UserRound,
-  },
-  {
-    qKey: "landing.faq.q3",
-    aKey: "landing.faq.a3",
-    accent: "green",
-    Icon: Camera,
-  },
-  {
-    qKey: "landing.faq.q4",
-    aKey: "landing.faq.a4",
-    accent: "blue",
-    Icon: Users,
-  },
-  {
-    qKey: "landing.faq.q5",
-    aKey: "landing.faq.a5",
-    accent: "orange",
-    Icon: Flame,
-  },
+  { qKey: "landing.faq.q1", aKey: "landing.faq.a1", accent: "#b48cff", Icon: Sparkles },
+  { qKey: "landing.faq.q2", aKey: "landing.faq.a2", accent: "#7cc4ff", Icon: UserRound },
+  { qKey: "landing.faq.q3", aKey: "landing.faq.a3", accent: "#3ddc97", Icon: Camera },
+  { qKey: "landing.faq.q4", aKey: "landing.faq.a4", accent: "#5aa9ff", Icon: Users },
+  { qKey: "landing.faq.q5", aKey: "landing.faq.a5", accent: "#ff8a3d", Icon: Flame },
 ] as const;
 
 export function LandingFAQ() {
   const { t } = useLang();
   const baseId = useId();
-  const [openIndex, setOpenIndex] = useState(0);
+  const [openIndex, setOpenIndex] = useState(-1);
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -64,72 +31,64 @@ export function LandingFAQ() {
   };
 
   return (
-    <section id="faq" className="landing-section landing-section--faq relative overflow-hidden">
+    <section id="faq" className="home-section home-faq" aria-labelledby="home-faq-title">
       {/* JSON-LD is data, not executed script — CSP does not apply, no nonce needed. */}
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
-      <div className="landing-section-glow landing-section-glow--faq" aria-hidden />
 
-      <div className="landing-container">
-        <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-violet-300/90">
-            {t("landing.faq.eyebrow")}
-          </p>
-          <h2 className="landing-section-title mt-4">
+      <div className="landing-container home-faq-grid">
+        <header className="home-head home-faq-head" data-reveal>
+          <p className="landing-label">{t("landing.faq.eyebrow")}</p>
+          <h2 id="home-faq-title" className="landing-display home-h2">
             {t("landing.faq.headline")}{" "}
-            <span className="landing-gradient-text">{t("landing.faq.headline_accent")}</span>
+            <span className="home-h2-soft">{t("landing.faq.headline_accent")}</span>
           </h2>
-          <p className="mt-6 text-lg leading-relaxed text-zinc-400">
-            {t("landing.faq.description")}
-          </p>
-        </ScrollReveal>
+          <p className="landing-lead">{t("landing.faq.description")}</p>
+        </header>
 
-        <div className="landing-faq-list mx-auto mt-10 max-w-3xl sm:mt-14">
+        <div className="home-faq-list">
           {FAQ_ITEMS.map((item, i) => {
             const open = openIndex === i;
             const panelId = `${baseId}-panel-${i}`;
             const buttonId = `${baseId}-button-${i}`;
-            const n = String(i + 1).padStart(2, "0");
 
             return (
-              <ScrollReveal key={item.qKey} delay={i * 80} direction="up">
-                <article
-                  className={`landing-faq-item landing-faq-item--${item.accent} ${
-                    open ? "landing-faq-item--open" : ""
-                  }`}
-                >
-                  <h3 className="landing-faq-heading">
-                    <button
-                      type="button"
-                      id={buttonId}
-                      className="landing-faq-trigger"
-                      aria-expanded={open}
-                      aria-controls={panelId}
-                      onClick={() => setOpenIndex(open ? -1 : i)}
-                    >
-                      <span className="landing-faq-index" aria-hidden>
-                        {n}
-                      </span>
-                      <span className="landing-faq-icon" aria-hidden>
-                        <item.Icon className="h-4 w-4" strokeWidth={2.2} />
-                      </span>
-                      <span className="landing-faq-question">{t(item.qKey)}</span>
-                      <ChevronDown className="landing-faq-chevron" aria-hidden />
-                    </button>
-                  </h3>
-                  <div
-                    id={panelId}
-                    role="region"
-                    aria-labelledby={buttonId}
-                    className="landing-faq-answer"
-                    inert={!open}
+              <article
+                key={item.qKey}
+                className="home-faq-item"
+                data-open={open}
+                style={{ "--accent": item.accent } as React.CSSProperties}
+              >
+                <h3 className="home-faq-heading">
+                  <button
+                    type="button"
+                    id={buttonId}
+                    className="home-faq-trigger"
+                    aria-expanded={open}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(open ? -1 : i)}
                   >
-                    <p className="landing-faq-answer-inner">{t(item.aKey)}</p>
+                    <span className="home-faq-icon" aria-hidden>
+                      <item.Icon className="h-4 w-4" strokeWidth={2.2} />
+                    </span>
+                    <span className="home-faq-question">{t(item.qKey)}</span>
+                    <Plus className="home-faq-toggle" aria-hidden />
+                  </button>
+                </h3>
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className="home-faq-answer"
+                  inert={!open}
+                >
+                  <div className="home-faq-answer-clip">
+                    <p className="home-faq-answer-text">{t(item.aKey)}</p>
                   </div>
-                </article>
-              </ScrollReveal>
+                </div>
+              </article>
             );
           })}
         </div>

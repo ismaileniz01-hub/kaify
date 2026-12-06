@@ -1,82 +1,93 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowRight, Flame } from "lucide-react";
-import { ScrollReveal } from "./ScrollReveal";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { Flame } from "lucide-react";
+import { KAI_LEVEL_AVATARS, KAI_LEVEL_THRESHOLDS } from "@/lib/kai-level";
 import { useLang } from "@/lib/lang-context";
 
+/** Day each level unlocks, from the product's own thresholds (1, 31, 61, 120). */
+const LEVELS = KAI_LEVEL_THRESHOLDS.map((step) => ({
+  ...step,
+  day: Math.max(1, step.minStreak),
+}));
+const GOAL_DAY = LEVELS[LEVELS.length - 1].day;
+
+/**
+ * Kai's evolution. Wide screens show the four forms as one line-up along a
+ * streak line; phones show a single Kai above a compact rail of the four
+ * levels. With motion on, the section holds while you scroll, the day counter
+ * climbs to 120 and each form lights up (or Kai grows) as its day is reached,
+ * driven by the motion layer through data-level / data-lit / data-pinned;
+ * nothing here depends on it.
+ */
 export function LandingStreak() {
-  const { ref, visible } = useScrollReveal<HTMLDivElement>({ threshold: 0.3 });
   const { t } = useLang();
 
   return (
-    <section id="streak" className="landing-section landing-section--streak relative overflow-hidden">
-      <div className="landing-section-glow landing-section-glow--orange" aria-hidden />
+    <section id="streak" className="home-section home-streak" aria-labelledby="home-streak-title" data-scene="streak">
+      <div className="home-streak-track">
+        <div className="home-streak-sticky">
+          <div className="landing-container home-streak-grid">
+            <header className="home-head" style={{ "--label-color": "#ffae73" } as React.CSSProperties}>
+              <p className="landing-label">{t("landing.streak.eyebrow")}</p>
+              <h2 id="home-streak-title" className="landing-display home-h2">
+                {t("landing.streak.headline")}{" "}
+                <span className="home-h2-ember">{t("landing.streak.headline_accent")}</span>
+              </h2>
+              <p className="landing-lead">{t("landing.streak.description")}</p>
 
-      <div className="landing-container">
-        <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-orange-400/90">
-            {t("landing.streak.eyebrow")}
-          </p>
-          <h2 className="landing-section-title mt-4">
-            {t("landing.streak.headline")}{" "}
-            <span className="landing-gradient-text">
-              {t("landing.streak.headline_accent")}
-            </span>
-          </h2>
-          <p className="mt-6 text-lg text-zinc-400">
-            {t("landing.streak.description")}
-          </p>
-        </ScrollReveal>
+              <p className="home-streak-counter" aria-hidden>
+                <Flame className="home-streak-flame" />
+                <span className="landing-display home-streak-count" data-streak-count>
+                  {GOAL_DAY}
+                </span>
+                <span className="home-streak-unit">{t("streak.days")}</span>
+              </p>
+            </header>
 
-        <div
-          ref={ref}
-          className={`landing-streak-evolution mt-12 sm:mt-16 ${visible ? "landing-streak-evolution--active" : ""}`}
-        >
-          <div className="landing-streak-stage focus-visible:outline-2 focus-visible:outline-purple-400 focus-visible:outline-offset-4" tabIndex={0}>
-            <div className="landing-streak-badge landing-streak-badge--lv1">
-              <Flame className="h-4 w-4" />
-              {t("landing.streak.level", { level: 1 })}
+            <div className="home-evo" data-evo data-level="4">
+              {/* Phones: one Kai that grows in place as the day counter climbs. */}
+              <div className="home-evo-stage" aria-hidden data-evo-stage data-level="4" data-gyro="1.2">
+                <span className="home-evo-stage-glow" />
+                {LEVELS.map((step) => (
+                  <Image
+                    key={step.level}
+                    src={KAI_LEVEL_AVATARS[step.level]}
+                    alt=""
+                    width={503}
+                    height={512}
+                    sizes="62vw"
+                    className="home-evo-stage-img"
+                    data-stage-level={step.level}
+                  />
+                ))}
+              </div>
+              <ol className="home-evo-list">
+                {LEVELS.map((step) => (
+                  <li key={step.level} className="home-evo-step" data-step={step.level} data-day={step.day}>
+                    <figure className="home-evo-figure">
+                      <span className="home-evo-glow" aria-hidden />
+                      <Image
+                        src={KAI_LEVEL_AVATARS[step.level]}
+                        alt={t("landing.streak.kai_alt", { level: step.level })}
+                        width={503}
+                        height={512}
+                        sizes="(min-width: 1024px) 14vw, 40vw"
+                        className="home-evo-img"
+                      />
+                    </figure>
+                    <span className="home-evo-rail" aria-hidden>
+                      <span className="home-evo-node" />
+                    </span>
+                    <p className="home-evo-level">{t("landing.streak.level", { level: step.level })}</p>
+                    <p className="home-evo-name">{t(step.labelKey)}</p>
+                    <p className="home-evo-day">
+                      {step.day === 1 ? `1 ${t("streak.day")}` : t("landing.streak.days", { count: step.day })}
+                    </p>
+                  </li>
+                ))}
+              </ol>
             </div>
-            <div className="landing-streak-glow landing-streak-glow--lv1" aria-hidden />
-            <Image
-              src="/avatars/kai-level-1.webp"
-              alt={t("landing.streak.kai_alt", { level: 1 })}
-              width={280}
-              height={280}
-              className="landing-streak-kai landing-streak-kai--lv1"
-            />
-            <p className="mt-4 text-center text-sm font-medium text-zinc-400">
-              {t("landing.streak.day_start")}
-            </p>
-          </div>
-
-          <div className="landing-streak-bridge" aria-hidden>
-            <div className="landing-streak-line" />
-            <div className="landing-streak-pulse" />
-            <ArrowRight className="landing-streak-arrow h-8 w-8 text-orange-400" />
-            <p className="landing-streak-days">
-              {t("landing.streak.days", { count: 120 })}
-            </p>
-          </div>
-
-          <div className="landing-streak-stage landing-streak-stage--lv4 focus-visible:outline-2 focus-visible:outline-purple-400 focus-visible:outline-offset-4" tabIndex={0}>
-            <div className="landing-streak-badge landing-streak-badge--lv4">
-              <Flame className="h-4 w-4" />
-              {t("landing.streak.level", { level: 4 })}
-            </div>
-            <div className="landing-streak-glow landing-streak-glow--lv4" aria-hidden />
-            <Image
-              src="/avatars/kai-level-4.webp"
-              alt={t("landing.streak.kai_alt", { level: 4 })}
-              width={280}
-              height={280}
-              className="landing-streak-kai landing-streak-kai--lv4"
-            />
-            <p className="mt-4 text-center text-sm font-medium text-orange-300/80">
-              {t("landing.streak.day_unlocked")}
-            </p>
           </div>
         </div>
       </div>
