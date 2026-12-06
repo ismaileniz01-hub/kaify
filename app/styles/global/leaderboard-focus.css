@@ -1,0 +1,390 @@
+/* ===== LEADERBOARD ===== */
+
+.landing-section-glow--amber {
+  top: 30%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(251, 191, 36, 0.15);
+}
+
+.landing-leaderboard-card {
+  padding: 0.5rem;
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(160deg, rgba(15, 8, 25, 0.9) 0%, rgba(8, 4, 14, 0.95) 100%);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 60px rgba(251, 191, 36, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.landing-leaderboard-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 1rem;
+  transition: background 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  cursor: default;
+}
+
+.landing-leaderboard-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: 0 0 32px var(--row-glow);
+  transform: translateX(4px);
+}
+
+.landing-leaderboard-row + .landing-leaderboard-row {
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.landing-leaderboard-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  flex-shrink: 0;
+}
+
+/* Floating flag orbs */
+.landing-flag-orb {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 20px rgba(251, 191, 36, 0.08);
+  animation: landing-flag-float 6s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 5;
+}
+
+@keyframes landing-flag-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(8px, -12px) scale(1.1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-6px, -8px) scale(0.95);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(10px, 6px) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@media (max-width: 767px) {
+  .landing-flag-orb {
+    animation: none !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    opacity: 0.4;
+  }
+}
+
+/* ===== FOCUS-VISIBLE & ACTIVE STATES ===== */
+
+/* Skip link — keyboard-first navigation (WCAG 2.4.1) */
+.skip-to-content {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 0;
+  z-index: 10000;
+  transform: translateY(-120%);
+  border-radius: 0.75rem;
+  background: #fafafa;
+  color: #0a0a0a;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  transform: translateY(0.75rem);
+  outline: 3px solid #bc77ff !important;
+  outline-offset: 3px !important;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+/* Global focus-visible — inescapable override for WCAG compliance */
+*:focus-visible {
+  outline: 3px solid #bc77ff !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 6px rgba(168, 85, 247, 0.4) !important;
+  border-radius: 0.25rem;
+}
+
+/* Butonlar ve tıklanabilir öğeler için active state */
+button:active,
+a:active,
+[role="button"]:active,
+.landing-btn:active,
+.landing-nav-link:active,
+.landing-footer-link:active,
+.landing-hero-cta:active,
+.landing-cta-button:active {
+  transform: scale(0.95);
+  transition: transform 0.08s ease;
+}
+
+/* Input/textarea active state */
+input:active,
+textarea:active,
+select:active {
+  transform: scale(0.99);
+}
+
+/* Landing kartları için focus-visible override (bileşenlerde inline class verildi) */
+.landing-pillar-card:focus-visible,
+.landing-mini-card:focus-visible,
+.landing-coach-row:focus-visible,
+.landing-streak-stage:focus-visible,
+.landing-kai-panel:focus-visible,
+.landing-leaderboard-row:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+}
+
+/* Landing kartları için active state */
+.landing-pillar-card:active,
+.landing-mini-card:active,
+.landing-coach-row:active,
+.landing-streak-stage:active,
+.landing-kai-panel:active,
+.landing-leaderboard-row:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Hero butonları için focus-visible */
+.landing-hero-cta:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3);
+}
+
+/* Hero butonları için active */
+.landing-hero-cta:active {
+  transform: scale(0.96);
+}
+
+/* Nav linkleri için focus-visible */
+.landing-nav-link:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+/* Nav linkleri için active */
+.landing-nav-link:active {
+  transform: scale(0.95);
+}
+
+/* CTA butonu için focus-visible */
+.landing-cta-button:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3);
+}
+
+/* CTA butonu için active */
+.landing-cta-button:active {
+  transform: scale(0.96);
+}
+
+/* Footer linkleri için focus-visible */
+.landing-footer-link:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
+}
+
+/* Footer linkleri için active */
+.landing-footer-link:active {
+  transform: scale(0.95);
+}
+
+/* Waitlist form input focus-visible */
+.landing-waitlist-input:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.15);
+}
+
+/* Waitlist form input active */
+.landing-waitlist-input:active {
+  transform: scale(0.99);
+}
+
+/* Chat preview bubble focus-visible */
+.landing-chat-preview:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  border-radius: 1rem;
+}
+
+/* Chat preview bubble active */
+.landing-chat-preview:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Feature panel focus-visible */
+.landing-feature-panel:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+}
+
+/* Feature panel active */
+.landing-feature-panel:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+
+[data-theme="light"] .landing-pillar-card:focus-visible,
+[data-theme="light"] .landing-mini-card:focus-visible,
+[data-theme="light"] .landing-coach-row:focus-visible,
+[data-theme="light"] .landing-streak-stage:focus-visible,
+[data-theme="light"] .landing-kai-panel:focus-visible,
+[data-theme="light"] .landing-leaderboard-row:focus-visible {
+  box-shadow: 0 0 0 4px rgba(147, 51, 234, 0.2);
+}
+
+html:not([data-theme="light"]) .text-zinc-500 {
+  color: var(--fg-muted);
+}
+html:not([data-theme="light"]) .text-zinc-600 {
+  color: #a1a1aa;
+}
+
+/* Reduced motion — animasyonları kapat */
+@media (prefers-reduced-motion: reduce) {
+  /* K-126: everything, not only the classes listed below — the landing page
+     alone had 11 endless animations outside the list. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  *:active,
+  button:active,
+  a:active,
+  [role="button"]:active {
+    transform: none !important;
+  }
+  
+  *:focus-visible {
+    outline: 2px solid #a855f7;
+    outline-offset: 2px;
+  }
+
+  .fire-aura,
+  .fire-aura::before,
+  .fire-aura::after,
+  .electric-aura,
+  .premium-aura,
+  .premium-aura::before,
+  .premium-aura::after,
+  .premium-aura-phoenix::before,
+  .premium-aura-nebula::before,
+  .premium-aura-thunder::before,
+  .premium-aura-eclipse::before,
+  .premium-aura-prism::before,
+  .streak-drama-pulse,
+  .streak-card-fx,
+  .phone-shell,
+  .animate-in,
+  .animate-message,
+  .animate-message--coach,
+  .animate-message--user,
+  .chat-send-launch,
+  .chat-send-burst,
+  .chat-stream-caret,
+  .chat-card-unfold,
+  .chat-confirm-settle,
+  .chat-photo-in,
+  .chat-bubble-shake,
+  .chat-jump-latest,
+  .chat-delivery__tick--second,
+  .chat-presence-ring,
+  .chat-presence-scan,
+  .slide-in,
+  .animate-ping,
+  .animate-pulse,
+  .animate-scan-line,
+  .scan-grid,
+  .scan-corner,
+  .premium-toast,
+  .premium-skeleton::after,
+  .route-progress span,
+  .signup-wizard-panel,
+  [class*="chest-"],
+  [class*="screenShake"] {
+    animation: none !important;
+  }
+
+  .motion-overlay,
+  .motion-panel,
+  .motion-sheet,
+  .analytics-card,
+  .premium-image {
+    transition-duration: 1ms !important;
+  }
+
+  .motion-panel,
+  .motion-sheet,
+  .analytics-card,
+  .premium-image {
+    transform: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  ::view-transition-old(coach-avatar-kai),
+  ::view-transition-old(coach-avatar-alex),
+  ::view-transition-old(coach-avatar-maya),
+  ::view-transition-old(coach-avatar-leo),
+  ::view-transition-new(coach-avatar-kai),
+  ::view-transition-new(coach-avatar-alex),
+  ::view-transition-new(coach-avatar-maya),
+  ::view-transition-new(coach-avatar-leo) {
+    animation: none !important;
+  }
+
+  .reduced-motion-static,
+  .reduced-motion-static * {
+    animation: none !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+
+/* WCAG 2.5.5 — primary header/icon controls */
+.touch-44 {
+  min-width: 44px;
+  min-height: 44px;
+}

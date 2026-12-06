@@ -1,4 +1,5 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
@@ -23,9 +24,13 @@ function supportDb() {
   return createAdminSupabaseClient();
 }
 
-async function listTicketMessages(ticketId: string): Promise<SupportMessageDTO[]> {
-  const admin = supportDb();
-  const { data, error } = await admin
+type SupportReadClient = ReturnType<typeof supportDb> | Awaited<ReturnType<typeof createServerSupabaseClient>>;
+
+async function listTicketMessages(
+  ticketId: string,
+  db: SupportReadClient = supportDb(),
+): Promise<SupportMessageDTO[]> {
+  const { data, error } = await db
     .from("support_messages")
     .select("id, sender, body, created_at")
     .eq("ticket_id", ticketId)
@@ -64,8 +69,9 @@ function toTicketDto(
 
 /** Read-only: opening Settings → Contact must not create an empty hub ticket. */
 export async function getUserSupportTicket(userId: string): Promise<SupportTicketDTO> {
-  const admin = supportDb();
-  const { data: rows, error: listError } = await admin
+  // K-055: the caller's own ticket and messages, read under RLS.
+  const supabase = await createServerSupabaseClient();
+  const { data: rows, error: listError } = await supabase
     .from("support_tickets")
     .select("id, subject, status, updated_at")
     .eq("user_id", userId)
@@ -89,7 +95,7 @@ export async function getUserSupportTicket(userId: string): Promise<SupportTicke
     };
   }
 
-  return toTicketDto(existing, await listTicketMessages(existing.id));
+  return toTicketDto(existing, await listTicketMessages(existing.id, supabase));
 }
 
 export async function getOrCreateUserTicket(userId: string): Promise<SupportTicketDTO> {

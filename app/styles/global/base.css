@@ -1,0 +1,648 @@
+:root {
+  --font-geist-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-geist-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --kaify-purple: #a855f7;
+  --kaify-purple-dim: #7c3aed;
+  --kaify-black: #0a0a0a;
+  --kaify-surface: #141414;
+  --kaify-muted: #262626;
+
+  /* Native shell (Capacitor) — overridden at runtime when keyboard opens */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --keyboard-offset: 0px;
+  --app-header-top: 4rem;
+
+  /* Product rhythm — 4px base, 8px primary grid */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.375rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  --space-page-x: 1rem;
+  --space-section: 1.5rem;
+  --space-card: 1rem;
+
+  /* Product typography — compact, readable, consistent across locales */
+  --text-caption: 0.6875rem;
+  --text-label: 0.75rem;
+  --text-body-sm: 0.875rem;
+  --text-body: 1rem;
+  --text-title: 1.25rem;
+  --text-display: clamp(2rem, 8vw, 3rem);
+  --leading-caption: 1.35;
+  --leading-body: 1.55;
+  --fg-muted: #a1a1aa; /* zinc-400 — AA-friendly on dark surfaces */
+  --fg-subtle: #d4d4d8; /* zinc-300 */
+  --bottom-nav-height: 4rem;
+  --tracking-label: 0.08em;
+}
+
+html,
+
+body {
+  height: 100%;
+  background: var(--kaify-black);
+}
+
+body {
+  color: #fafafa;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.6;
+}
+
+.type-display {
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+
+.type-title {
+  font-size: var(--text-title);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.type-body {
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body);
+}
+
+.type-label {
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.type-caption {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+}
+
+.type-muted {
+  color: var(--fg-muted);
+}
+
+.type-subtle {
+  color: var(--fg-subtle);
+}
+
+p, li, .text-zinc-400 {
+  line-height: 1.75;
+}
+
+p.type-body {
+  line-height: var(--leading-body);
+}
+
+p.type-caption {
+  line-height: var(--leading-caption);
+}
+
+
+
+
+
+
+
+
+
+
+[data-theme="light"] .text-zinc-700 {
+  color: #a1a1aa;
+}
+
+
+[data-theme="light"] .welcome-card--blue {
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  background: linear-gradient(
+    160deg,
+    rgba(59, 130, 246, 0.08) 0%,
+    rgba(255, 255, 255, 0.95) 60%,
+    #f5f5f5 100%
+  );
+}
+
+[data-theme="light"] .welcome-card--orange {
+  border: 1px solid rgba(249, 115, 22, 0.2);
+  background: linear-gradient(
+    160deg,
+    rgba(249, 115, 22, 0.08) 0%,
+    rgba(255, 255, 255, 0.95) 60%,
+    #f5f5f5 100%
+  );
+}
+
+[data-theme="light"] .welcome-card--green {
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  background: linear-gradient(
+    160deg,
+    rgba(34, 197, 94, 0.08) 0%,
+    rgba(255, 255, 255, 0.95) 60%,
+    #f5f5f5 100%
+  );
+}
+
+[data-theme="light"] .welcome-card--gold {
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background: linear-gradient(
+    160deg,
+    rgba(251, 191, 36, 0.08) 0%,
+    rgba(255, 255, 255, 0.95) 60%,
+    #f5f5f5 100%
+  );
+}
+
+
+[data-theme="light"] .analytics-card--blue {
+  border-color: rgba(59, 130, 246, 0.3);
+  background: linear-gradient(to top, #eff6ff 0%, #ffffff 55%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
+}
+
+[data-theme="light"] .analytics-card--orange {
+  border-color: rgba(249, 115, 22, 0.3);
+  background: linear-gradient(to top, #fff7ed 0%, #ffffff 55%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.08);
+}
+
+[data-theme="light"] .analytics-card--green {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: linear-gradient(to top, #f0fdf4 0%, #ffffff 55%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.08);
+}
+
+[data-theme="light"] .analytics-card--water {
+  border-color: rgba(6, 182, 212, 0.3);
+  background: linear-gradient(to top, #ecfeff 0%, #ffffff 55%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.08);
+}
+
+[data-theme="light"] .analytics-card--gold {
+  border-color: rgba(251, 191, 36, 0.3);
+  background: linear-gradient(to top, #fffbeb 0%, #ffffff 55%, #ffffff 100%);
+  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.08);
+}
+
+
+
+
+[data-theme="light"] .gem-card--earn {
+  border-color: rgba(34, 197, 94, 0.2);
+  background: linear-gradient(
+    to top,
+    rgba(34, 197, 94, 0.04) 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    #ffffff 100%
+  );
+}
+
+[data-theme="light"] .gem-card--spend {
+  border-color: rgba(239, 68, 68, 0.2);
+  background: linear-gradient(
+    to top,
+    rgba(239, 68, 68, 0.04) 0%,
+    rgba(255, 255, 255, 0.95) 50%,
+    #ffffff 100%
+  );
+}
+
+
+[data-theme="light"] .bg-white\/\[0\.03\] {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+[data-theme="light"] .bg-white\/5 {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+[data-theme="light"] .text-zinc-300 {
+  color: #52525b;
+}
+
+[data-theme="light"] .bg-zinc-900 {
+  background: #f5f5f5;
+}
+
+[data-theme="light"] .bg-zinc-700 {
+  background: #d4d4d8;
+}
+
+
+[data-theme="light"] .phone-shell {
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 0 0 1px rgba(147, 51, 234, 0.06),
+    0 24px 80px rgba(0, 0, 0, 0.12),
+    0 0 60px rgba(147, 51, 234, 0.04);
+}
+
+/* Kai ateş aurası - karakter çerçevesinden taşan */
+@keyframes fire-aura-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  75% {
+    transform: scale(1.05);
+    opacity: 0.7;
+  }
+}
+
+@keyframes fire-aura-rotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes fire-aura-spark {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.5);
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-60px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+.fire-aura {
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 50%;
+  animation: fire-aura-pulse 1.2s ease-in-out infinite;
+}
+
+/* Dış aura halkası - renk değişkenine göre */
+.fire-aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    color-mix(in srgb, var(--spark-color, #ffd700) 15%, transparent) 50%,
+    color-mix(in srgb, var(--spark-color, #ffd700) 25%, transparent) 60%,
+    color-mix(in srgb, var(--spark-color, #ffd700) 15%, transparent) 70%,
+    transparent 80%
+  );
+  box-shadow:
+    0 0 30px 10px color-mix(in srgb, var(--spark-color, #ff4500) 30%, transparent),
+    0 0 60px 20px color-mix(in srgb, var(--spark-color, #ff8c00) 15%, transparent),
+    0 0 100px 30px color-mix(in srgb, var(--spark-color, #ffc800) 8%, transparent);
+  animation: fire-aura-pulse 1.5s ease-in-out infinite;
+}
+
+/* İç aura - daha parlak */
+.fire-aura::after {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 45%,
+    color-mix(in srgb, var(--spark-color, #ff6400) 10%, transparent) 55%,
+    color-mix(in srgb, var(--spark-color, #ffc800) 20%, transparent) 65%,
+    transparent 75%
+  );
+  box-shadow:
+    inset 0 0 20px 5px color-mix(in srgb, var(--spark-color, #ff6400) 20%, transparent),
+    0 0 20px 8px color-mix(in srgb, var(--spark-color, #ff9600) 20%, transparent);
+  animation: fire-aura-pulse 1s ease-in-out infinite reverse;
+}
+
+/* Yükselen kıvılcımlar - karakterin etrafından */
+.fire-spark {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--spark-color, #ffd700);
+  border-radius: 50%;
+  filter: blur(0.5px);
+  box-shadow: 0 0 4px 1px color-mix(in srgb, var(--spark-color, #ffd700) 80%, transparent);
+  animation: fire-aura-spark 1.5s ease-out infinite;
+}
+
+.fire-spark:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
+.fire-spark:nth-child(2) { left: 25%; top: 10%; animation-delay: 0.2s; }
+.fire-spark:nth-child(3) { left: 40%; top: 5%; animation-delay: 0.4s; }
+.fire-spark:nth-child(4) { left: 55%; top: 8%; animation-delay: 0.6s; }
+.fire-spark:nth-child(5) { left: 70%; top: 15%; animation-delay: 0.8s; }
+.fire-spark:nth-child(6) { left: 85%; top: 25%; animation-delay: 1.0s; }
+.fire-spark:nth-child(7) { left: 15%; top: 40%; animation-delay: 0.3s; }
+.fire-spark:nth-child(8) { left: 80%; top: 45%; animation-delay: 0.7s; }
+
+/* Embossed fitness icons — logo arka planı stili */
+.fitness-emboss {
+  color: rgba(216, 160, 255, 0.58);
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.5))
+    drop-shadow(-1px -1px 0 rgba(255, 255, 255, 0.12))
+    drop-shadow(0 0 12px rgba(168, 85, 247, 0.25));
+}
+
+/* Mobile frame — responsive: mobile fullscreen, desktop centered phone mock */
+.phone-shell {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background: var(--kaify-black);
+}
+
+.phone-shell > main {
+  min-height: 0;
+}
+
+/* Capacitor iOS/Android — notch, home indicator, keyboard */
+html.native-app {
+  height: 100%;
+}
+
+html.native-app body {
+  min-height: 100%;
+  padding: 0;
+}
+
+html.native-app .phone-shell {
+  --app-header-top: max(4rem, calc(var(--safe-top) + 0.75rem));
+  min-height: 100dvh;
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+html.native-app .phone-shell.chat-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  overscroll-behavior: none;
+}
+
+/*
+ * Keyboard (lib/native/keyboard-inset.ts). --app-visible-height is the px
+ * distance from the top of the layout to the keyboard top, so sizing by it is
+ * correct whether or not the WebView also shrinks 100dvh. Apply it once per
+ * surface — never shrink a parent and also pad its child by the same amount.
+ */
+/* min-height too: `.phone-shell { min-height: 100dvh }` would override height. */
+html[data-keyboard-open] .phone-shell.chat-shell {
+  height: var(--app-visible-height, 100dvh);
+  min-height: var(--app-visible-height, 100dvh);
+  max-height: var(--app-visible-height, 100dvh);
+}
+
+/* Beats html.native-app .phone-shell.chat-shell { height: 100dvh }. */
+html.native-app[data-keyboard-open] .phone-shell.chat-shell {
+  height: var(--app-visible-height, 100dvh);
+  min-height: var(--app-visible-height, 100dvh);
+  max-height: var(--app-visible-height, 100dvh);
+}
+
+/* Document-scrolling pages: room to scroll the focused field and its CTA up. */
+html[data-keyboard-open] .phone-shell:not(.chat-shell) {
+  padding-bottom: calc(var(--keyboard-offset, 0px) + 1.5rem);
+}
+
+html[data-keyboard-open] .phone-shell > main,
+html[data-keyboard-open] .phone-shell .overflow-y-auto {
+  scroll-padding-bottom: calc(var(--keyboard-offset, 0px) + 1rem);
+}
+
+/* Fixed overlays end at the keyboard top; their panel scrolls inside. */
+html[data-keyboard-open] .motion-overlay,
+html[data-keyboard-open] .keyboard-overlay {
+  bottom: auto;
+  height: var(--app-visible-height, 100dvh);
+}
+
+html[data-keyboard-open] .motion-overlay > .motion-panel,
+html[data-keyboard-open] .motion-overlay > .motion-sheet,
+html[data-keyboard-open] .keyboard-overlay > [role="dialog"] {
+  max-height: calc(var(--app-visible-height, 100dvh) - var(--safe-top, 0px) - 1.5rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Web chat / app headers: clear status bar + notch safe area */
+.pt-app-header {
+  padding-top: max(3.5rem, calc(3.5rem - 1rem + var(--safe-top)));
+}
+
+html.native-app .pt-app-header {
+  padding-top: var(--app-header-top);
+}
+
+/* Native WebView: cheaper paints without locking pan/scroll. */
+html.native-app {
+  text-rendering: optimizeSpeed;
+  scroll-behavior: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.native-app .phone-shell {
+  animation: none;
+}
+
+html.native-app .phone-shell > main,
+html.native-app .overflow-y-auto {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+}
+
+html.native-app .animate-in {
+  animation-duration: 0.16s;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.native-app .app-header::before,
+html.native-app .motion-overlay,
+html.native-app .chat-composer,
+html.native-app .glass-input {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.native-app .fitness-emboss {
+  filter: none;
+  color: rgba(216, 160, 255, 0.42);
+}
+
+html.native-app .fitness-layer-icon:nth-child(n + 16) {
+  display: none;
+}
+
+html.native-app .fire-spark,
+html.native-app [class*="fire-aura"] {
+  animation: none !important;
+}
+
+.app-navigation-root {
+  min-height: 100dvh;
+}
+
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: calc(3.5rem + var(--safe-top));
+  padding:
+    max(0.75rem, var(--safe-top))
+    1rem
+    0.5rem;
+  isolation: isolate;
+}
+
+.app-header::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  content: "";
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.9), rgba(10, 10, 10, 0.68) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  backdrop-filter: blur(16px) saturate(130%);
+  mask-image: linear-gradient(to bottom, black 72%, transparent);
+  pointer-events: none;
+}
+
+.app-header__side {
+  display: flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-header__side--trailing {
+  justify-content: flex-end;
+}
+
+.app-header__title {
+  min-width: 0;
+  overflow: hidden;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+html:not([data-route-transition="true"]) .contact-avatar {
+  visibility: visible !important;
+}
+
+/* Room for the avatar aura/presence ring while the title still clips, so long
+   coach names truncate instead of painting over the back/actions buttons. */
+.app-header__title:has(.contact-avatar) {
+  min-width: 0;
+  margin-block: -0.625rem;
+  padding: 0.625rem 0.75rem;
+  white-space: normal;
+}
+
+.app-header__action,
+.app-header__spacer {
+  display: inline-flex;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.app-header__action {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.055);
+  color: #a1a1aa;
+  transition:
+    color var(--motion-fast) var(--ease-standard),
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    transform var(--motion-fast) var(--ease-premium-out);
+}
+
+.app-header__action:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.app-header__action:active {
+  transform: scale(0.94);
+}
+
+.avatar-art {
+  object-fit: contain;
+  border-radius: 1rem;
+}
+
+.avatar-photo {
+  object-fit: cover;
+  border-radius: 9999px;
+}
+
+.app-header__divider {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0;
+  left: 0.75rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(168, 85, 247, 0.3), transparent);
+}
+
+.session-error-banner {
+  padding-top: max(0.75rem, var(--safe-top));
+}
+
+.offline-banner {
+  padding-top: max(0.75rem, var(--safe-top));
+}
+
+html.native-app .session-error-banner,
+html.native-app .offline-banner {
+  padding-top: max(0.75rem, var(--safe-top));
+}

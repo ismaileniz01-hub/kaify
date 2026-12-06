@@ -38,8 +38,16 @@ export async function renderPushCopy(input: {
 
   const lookup = (key: string): string | undefined => dict[key] ?? enDict[key];
 
-  const titleTpl = input.titleKey ? lookup(`${input.titleKey}.title`) : undefined;
-  const bodyTpl = input.titleKey ? lookup(`${input.titleKey}.body`) : undefined;
+  // Callers pass full keys ("notif.x.title" + "notif.x.body"); a base key
+  // ("notif.x") is still accepted. Looking up only "<titleKey>.title" found
+  // nothing for full keys, so those pushes were silently dropped.
+  const base = input.titleKey?.replace(/\.title$/, "");
+  const titleTpl = input.titleKey
+    ? (lookup(input.titleKey) ?? lookup(`${base}.title`))
+    : undefined;
+  const bodyTpl =
+    (input.bodyKey ? lookup(input.bodyKey) : undefined) ??
+    (base ? lookup(`${base}.body`) : undefined);
 
   const title =
     titleTpl !== undefined

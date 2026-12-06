@@ -1,196 +1,48 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type Ref } from "react";
-import {
-  ANALYZE_FETCH_TIMEOUT_MS,
-  streamChatMessage,
-  apiGet,
-  apiPost,
-  createIdempotencyKey,
-} from "@/lib/api/client";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { apiGet, apiPost, createIdempotencyKey } from "@/lib/api/client";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
-import type { MessageType } from "@/lib/types/database.types";
-import type { ContactId } from "@/lib/contacts";
 import { CONTACTS } from "@/lib/contacts";
-import { publicAssetUrl } from "@/lib/public-asset-url";
 import { ChatRichCard } from "@/components/chat/ChatRichCard";
 import { ChatPinnedBanner } from "@/components/chat/ChatPinnedBanner";
-import { AnalyticsConfirmationCard } from "@/components/chat/AnalyticsConfirmationCard";
-import { ChatMessageText } from "@/components/chat/ChatMessageText";
-import { stripWrittenScoreDump } from "@/lib/chat/score-message-text";
 import { InlineAlert } from "@/components/InlineAlert";
 import { EmptyState } from "@/components/EmptyState";
 import { CoachStarterChips } from "@/components/chat/CoachStarterChips";
 import { PhotoAnalyzeConsentModal } from "@/components/consent/PhotoAnalyzeConsentModal";
 import { ImagePickerModal } from "@/components/ImagePickerModal";
 import { useLang } from "@/lib/lang-context";
-import { formatTime } from "@/lib/i18n/format";
 import { useKai } from "@/lib/kai-context";
 import { useSession } from "@/lib/session-context";
 import { ChatComposer } from "@/components/chat/ChatComposer";
-import { ChatDeliveryTicks } from "@/components/chat/ChatDeliveryTicks";
-import { chatBubbleEnterClass } from "@/lib/chat/message-motion";
-import {
-  ChatPhotoError,
-  CHAT_PHOTO_MAX_SOURCE_BYTES,
-  canAttachChatPhoto,
-  prepareChatPhoto,
-} from "@/lib/chat/prepare-chat-photo";
-import { errorToMessage, informativeFailureText, photoAnalysisFailureText, quotaErrorMessage, quotaResourceFromError, visionQuotaResourceFromError, isAnalyzeQuotaDenied } from "@/lib/i18n/api-error";
+import { CHAT_PHOTO_MAX_SOURCE_BYTES, canAttachChatPhoto } from "@/lib/chat/prepare-chat-photo";
+import { errorToMessage } from "@/lib/i18n/api-error";
 import { useToast } from "@/components/ui/ToastProvider";
-import { isSoftCoachFailure, isUsableCoachReply } from "@/lib/kaios/coach-retry";
-import { ArrowDown, MessageCircle, MoreVertical, Check } from "lucide-react";
-import {
-  ChatAvatarSlot,
-  CoachChatAvatar,
-  UserChatAvatar,
-} from "@/components/chat/ChatAvatar";
-import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
+import { ArrowDown, MessageCircle } from "lucide-react";
 import { isNearBottom } from "@/lib/chat/scroll-anchor";
 import {
   KEYBOARD_INSET_EVENT,
   type KeyboardMeasurement,
 } from "@/lib/native/keyboard-inset";
-import {
-  markMessageDelivered,
-  markMessageFailed,
-  shouldReuseIdempotencyKeyOnRetry,
-  type MessageDeliveryStatus,
-} from "@/lib/chat/message-lifecycle";
+import { shouldReuseIdempotencyKeyOnRetry } from "@/lib/chat/message-lifecycle";
 import { consumeAlexDraft } from "@/lib/chat/alex-draft";
+import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
+import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
 import {
-  flushOfflineChats,
-  peekOfflineChats,
-  enqueueOfflineChat,
-  offlineQueueCount,
-} from "@/lib/chat/offline-queue";
+  MESSAGE_RENDER_WINDOW,
+  formatMessageTime,
+  VISION_COACHES,
+  canSelectForDelete,
+  type LiveMessage,
+  type LiveChatPanelProps,
+} from "./live-chat-message";
+import { LiveChatMessageRow, type LiveChatRowContext } from "@/components/chat/LiveChatMessageRow";
 import {
-  findLatestPinnableMessage,
-  isLeoAnalysisMessage,
-  pinnedCardMetric,
-} from "@/lib/chat/pinned-card";
-
-/** Keep DOM light when long threads accumulate locally after send. */
-const MESSAGE_RENDER_WINDOW = 48;
-
-type LiveMessage = {
-  id: string;
-  from: "user" | "coach";
-  text: string;
-  time: string;
-  streaming?: boolean;
-  messageType?: MessageType;
-  payload?: unknown;
-  status?: MessageDeliveryStatus;
-  idempotencyKey?: string;
-  /** Local-only: photo upload that can be retried. */
-  photoRetry?: boolean;
-  /** Blob URL shown on the bubble until the photo leaves the composer. */
-  photoPreviewUrl?: string;
-  /** Play enter motion once (in-session messages only). */
-  enter?: boolean;
-  /** This-session message — coach copy types in instead of popping. */
-  fresh?: boolean;
-};
-
-function isLeoScoreMessage(msg: LiveMessage): boolean {
-  return isLeoAnalysisMessage(msg);
-}
-
-type LiveChatPanelProps = {
-  coachId: ContactId;
-  onCoachTyping?: (typing: boolean) => void;
-};
-
-function formatMessageTime(
-  iso: string | undefined,
-  lang: Parameters<typeof formatTime>[1],
-): string {
-  return formatTime(iso ?? new Date(), lang);
-}
-
-const VISION_COACHES = new Set<ContactId>(["maya", "leo"]);
-
-const PERSISTED_ID_RE =
-  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
-function newPersistedMessageId(): string {
-  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
-    return crypto.randomUUID();
-  }
-  return createIdempotencyKey();
-}
-
-/**
- * Lives in the bubble's meta row; the menu is positioned against the bubble
- * (which is `relative`) and opens toward the screen edge the bubble hugs.
- */
-function MessageOverflowMenu({
-  open,
-  menuRef,
-  label,
-  deleteLabel,
-  deleting,
-  align,
-  onToggle,
-  onDelete,
-}: {
-  open: boolean;
-  menuRef?: Ref<HTMLDivElement>;
-  label: string;
-  deleteLabel: string;
-  deleting: boolean;
-  align: "start" | "end";
-  onToggle: () => void;
-  onDelete: () => void;
-}) {
-  return (
-    <div ref={menuRef} className="contents">
-      <button
-        type="button"
-        aria-label={label}
-        aria-haspopup="menu"
-        aria-expanded={open}
-        onClick={(event) => {
-          event.stopPropagation();
-          onToggle();
-        }}
-        className="-my-2 -me-2 ms-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-      >
-        <MoreVertical className="h-3.5 w-3.5" aria-hidden />
-      </button>
-      {open ? (
-        <div
-          role="menu"
-          className={`absolute top-full z-20 mt-1 min-w-[9rem] overflow-hidden rounded-xl border border-white/10 bg-zinc-900/95 py-1 shadow-xl backdrop-blur-sm ${
-            align === "start" ? "start-0" : "end-0"
-          }`}
-        >
-          <button
-            role="menuitem"
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              onDelete();
-            }}
-            disabled={deleting}
-            className="w-full px-3 py-2 text-start text-sm text-red-300 transition-colors hover:bg-white/5 disabled:opacity-50"
-          >
-            {deleteLabel}
-          </button>
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function canSelectForDelete(msg: LiveMessage): boolean {
-  return (
-    !msg.streaming &&
-    msg.status !== "sending" &&
-    PERSISTED_ID_RE.test(msg.id)
-  );
-}
+  sendLiveChatText,
+  uploadLiveChatPhoto,
+  type LiveChatSendDeps,
+  type WithoutDeps,
+} from "@/components/chat/live-chat-send";
 
 export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const contact = CONTACTS[coachId];
@@ -356,234 +208,29 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   }, [coachId]);
 
   /** Resolves true once the server accepted the message (K-074). */
-  const sendTextMessage = async (
-    text: string,
-    options?: {
-      existingUserMsgId?: string;
-      idempotencyKey?: string;
-      fromQueue?: boolean;
-    },
-  ): Promise<boolean> => {
-    if (!text || sendingRef.current) return false;
-    if (typeof navigator !== "undefined" && navigator.onLine === false) {
-      if (options?.fromQueue) return false;
-      enqueueOfflineChat(coachId, text);
-      setQueueNotice(true);
-      setError(t("chat.queued"));
-      return false;
-    }
-
-    sendingRef.current = true;
-    let accepted = false;
-    setSending(true);
-    setError(null);
-    setErrorUpgrade(false);
-    setQuotaWarning(null);
-    stickToBottomRef.current = true;
-    setShowJumpToLatest(false);
-
-    const idempotencyKey =
-      options?.idempotencyKey &&
-      shouldReuseIdempotencyKeyOnRetry("failed", options.idempotencyKey)
-        ? options.idempotencyKey
-        : createIdempotencyKey();
-
-    const userMsgId = options?.existingUserMsgId ?? newPersistedMessageId();
-    const coachMsgId = `local-coach-${Date.now()}`;
-
-    if (options?.existingUserMsgId) {
-      setMessages((prev) => [
-        ...prev.map((msg) =>
-          msg.id === userMsgId
-            ? { ...msg, status: "sending" as const, idempotencyKey }
-            : msg,
-        ),
-        {
-          id: coachMsgId,
-          from: "coach",
-          text: "",
-          time: formatMessageTime(undefined, lang),
-          streaming: true,
-          enter: true,
-          fresh: true,
-        },
-      ]);
-    } else {
-      const userMsg: LiveMessage = {
-        id: userMsgId,
-        from: "user",
-        text,
-        time: formatMessageTime(undefined, lang),
-        status: "sending",
-        idempotencyKey,
-        enter: true,
-        fresh: true,
-      };
-      setMessages((prev) => [
-        ...prev,
-        userMsg,
-        {
-          id: coachMsgId,
-          from: "coach",
-          text: "",
-          time: formatMessageTime(undefined, lang),
-          streaming: true,
-          enter: true,
-          fresh: true,
-        },
-      ]);
-    }
-
-    abortRef.current?.abort();
-    abortRef.current = new AbortController();
-    onCoachTyping?.(true);
-    streamTextRef.current = "";
-
-    const failUserMessage = () => {
-      setMessages((prev) =>
-        markMessageFailed(
-          prev.filter((msg) => msg.id !== coachMsgId),
-          userMsgId,
-        ),
-      );
-    };
-
-    try {
-      await streamChatMessage(
-        coachId,
-        text,
-        {
-          onDelta: (content) => {
-            if (!streamTextRef.current) onCoachTyping?.(false);
-            streamTextRef.current += content;
-            if (streamRafRef.current !== null) return;
-            streamRafRef.current = window.requestAnimationFrame(() => {
-              streamRafRef.current = null;
-              const nextText = streamTextRef.current;
-              setMessages((prev) =>
-                prev.map((msg) =>
-                  msg.id === coachMsgId
-                    ? { ...msg, text: nextText, streaming: true }
-                    : msg,
-                ),
-              );
-            });
-          },
-          onDone: (data) => {
-            accepted = true;
-            if (streamRafRef.current !== null) {
-              cancelAnimationFrame(streamRafRef.current);
-              streamRafRef.current = null;
-            }
-            const finalText =
-              typeof data.content === "string" && data.content.trim().length > 0
-                ? data.content
-                : streamTextRef.current || "";
-            if (data.warning_trigger === "LIMIT_80" || data.warning_trigger === "LIMIT_100") {
-              setQuotaWarning(data.warning_trigger);
-            }
-            setMessages((prev) =>
-              markMessageDelivered(
-                prev.map((msg) => {
-                  if (msg.id === coachMsgId) {
-                    return {
-                      ...msg,
-                      id: data.messageId ?? msg.id,
-                      text: finalText || msg.text,
-                      streaming: false,
-                      messageType: data.messageType as MessageType | undefined,
-                      payload: data.payload,
-                    };
-                  }
-                  if (
-                    msg.id === userMsgId &&
-                    typeof data.userMessageId === "string" &&
-                    data.userMessageId.length > 0
-                  ) {
-                    return { ...msg, id: data.userMessageId };
-                  }
-                  return msg;
-                }),
-                typeof data.userMessageId === "string" && data.userMessageId.length > 0
-                  ? data.userMessageId
-                  : userMsgId,
-              ),
-            );
-            onCoachTyping?.(false);
-          },
-          onCard: (data) => {
-            setMessages((prev) =>
-              prev.map((msg) => {
-                const isTarget =
-                  msg.id === coachMsgId ||
-                  (data.messageId != null && msg.id === data.messageId);
-                if (!isTarget) return msg;
-                return {
-                  ...msg,
-                  id: data.messageId ?? msg.id,
-                  streaming: false,
-                  messageType:
-                    (data.messageType as MessageType | undefined) ?? msg.messageType,
-                  payload: data.payload ?? msg.payload,
-                };
-              }),
-            );
-          },
-          onError: (code, details) => {
-            const err = { code, details };
-            const quota = quotaResourceFromError(err);
-            if (quota) {
-              setErrorUpgrade(true);
-              setError(errorToMessage(err, t));
-              onCoachTyping?.(false);
-              failUserMessage();
-              return;
-            }
-            if (isSoftCoachFailure(code, details)) {
-              accepted = true;
-              if (streamRafRef.current !== null) {
-                cancelAnimationFrame(streamRafRef.current);
-                streamRafRef.current = null;
-              }
-              const streamed = streamTextRef.current.trim();
-              const kept = isUsableCoachReply(streamed)
-                ? streamed
-                : informativeFailureText({ code, details }, t);
-              setMessages((prev) =>
-                markMessageDelivered(
-                  prev.map((msg) =>
-                    msg.id === coachMsgId
-                      ? { ...msg, text: kept, streaming: false }
-                      : msg,
-                  ),
-                  userMsgId,
-                ),
-              );
-              onCoachTyping?.(false);
-              return;
-            }
-            setErrorUpgrade(false);
-            setError(errorToMessage(err, t));
-            onCoachTyping?.(false);
-            failUserMessage();
-          },
-        },
-        abortRef.current.signal,
-        idempotencyKey,
-        PERSISTED_ID_RE.test(userMsgId) ? userMsgId : undefined,
-        lang,
-      );
-    } catch {
-      setError(t("chat.error.send"));
-      onCoachTyping?.(false);
-      failUserMessage();
-    } finally {
-      onCoachTyping?.(false);
-      sendingRef.current = false;
-      setSending(false);
-    }
-    return accepted;
+  const sendDeps: LiveChatSendDeps = {
+    coachId,
+    onCoachTyping,
+    t,
+    lang,
+    sending,
+    setSending,
+    setError,
+    setErrorUpgrade,
+    setQuotaWarning,
+    setShowJumpToLatest,
+    setMessages,
+    setQueueNotice,
+    stickToBottomRef,
+    sendingRef,
+    abortRef,
+    streamTextRef,
+    streamRafRef,
+    photoFileByMsgIdRef,
   };
+
+  const sendTextMessage: WithoutDeps<typeof sendLiveChatText> = (...args) =>
+    sendLiveChatText(sendDeps, ...args);
 
   sendTextMessageRef.current = sendTextMessage;
 
@@ -764,225 +411,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     });
   };
 
-  const uploadPhoto = async (
-    file: File,
-    options?: { existingUserMsgId?: string; note?: string; previewUrl?: string },
-  ) => {
-    if (!VISION_COACHES.has(coachId) || sending) return;
-
-    if (!canAttachChatPhoto(file)) {
-      setError(
-        file.size > CHAT_PHOTO_MAX_SOURCE_BYTES
-          ? t("chat.error.photoSize")
-          : t("chat.error.photoFormat"),
-      );
-      return;
-    }
-
-    setSending(true);
-    setError(null);
-    setErrorUpgrade(false);
-    setQuotaWarning(null);
-    stickToBottomRef.current = true;
-    setShowJumpToLatest(false);
-    onCoachTyping?.(true);
-
-    const caption = options?.note?.trim() ?? "";
-    const photoUserId = options?.existingUserMsgId ?? newPersistedMessageId();
-    const coachPlaceholderId = `photo-coach-${Date.now()}`;
-    photoFileByMsgIdRef.current.set(photoUserId, { file, note: caption });
-
-    if (options?.existingUserMsgId) {
-      setMessages((prev) => [
-        ...prev.map((msg) =>
-          msg.id === photoUserId
-            ? { ...msg, status: "sending" as const, photoRetry: true }
-            : msg,
-        ),
-        {
-          id: coachPlaceholderId,
-          from: "coach",
-          text: "",
-          time: formatMessageTime(undefined, lang),
-          streaming: true,
-          enter: true,
-          fresh: true,
-        },
-      ]);
-    } else {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: photoUserId,
-          from: "user",
-          text: caption || t("chat.photo.sent"),
-          time: formatMessageTime(undefined, lang),
-          status: "sending",
-          photoRetry: true,
-          photoPreviewUrl: options?.previewUrl,
-          enter: true,
-          fresh: true,
-        },
-        {
-          id: coachPlaceholderId,
-          from: "coach",
-          text: "",
-          time: formatMessageTime(undefined, lang),
-          streaming: true,
-          enter: true,
-          fresh: true,
-        },
-      ]);
-    }
-
-    const clearTyping = () => {
-      onCoachTyping?.(false);
-      setSending(false);
-    };
-
-    const failPhotoMessage = () => {
-      setMessages((prev) =>
-        markMessageFailed(
-          prev.filter((msg) => msg.id !== coachPlaceholderId),
-          photoUserId,
-        ).map((msg) =>
-          msg.id === photoUserId ? { ...msg, photoRetry: true } : msg,
-        ),
-      );
-    };
-
-    try {
-      const prepared = await prepareChatPhoto(file);
-      const analysis = await apiPost<
-        | {
-            quotaExceeded: true;
-            resource: "maya_photo" | "leo_photo" | "text_tokens";
-          }
-            | {
-            summary: string;
-            messageId: string | null;
-            userMessageId?: string | null;
-            analysis: unknown;
-            confirmation?: {
-              pendingId: string;
-              summary: string;
-              content: string;
-              messageId: string;
-            } | null;
-          }
-      >(`/api/chat/${coachId}/analyze`, {
-        imageBase64: prepared.base64,
-        mimeType: prepared.mimeType,
-        locale: lang,
-        ...(caption ? { note: caption.slice(0, 500) } : {}),
-        ...(PERSISTED_ID_RE.test(photoUserId)
-          ? { clientMessageId: photoUserId }
-          : {}),
-      }, undefined, {
-        timeoutMs: ANALYZE_FETCH_TIMEOUT_MS,
-        retry: false,
-      });
-
-      if (isAnalyzeQuotaDenied(analysis)) {
-        const text = quotaErrorMessage(analysis.resource, t);
-        setErrorUpgrade(true);
-        setError(text);
-        photoFileByMsgIdRef.current.delete(photoUserId);
-        setMessages((prev) =>
-          markMessageDelivered(
-            prev.map((msg) =>
-              msg.id === coachPlaceholderId
-                ? { ...msg, text, streaming: false }
-                : msg.id === photoUserId
-                  ? { ...msg, photoRetry: undefined }
-                  : msg,
-            ),
-            photoUserId,
-          ),
-        );
-        return;
-      }
-
-      photoFileByMsgIdRef.current.delete(photoUserId);
-      const persistedPhotoUserId =
-        typeof analysis.userMessageId === "string" && analysis.userMessageId.length > 0
-          ? analysis.userMessageId
-          : photoUserId;
-      setMessages((prev) =>
-        markMessageDelivered(
-          prev.map((msg) =>
-            msg.id === coachPlaceholderId
-              ? {
-                  ...msg,
-                  id: analysis.messageId ?? coachPlaceholderId,
-                  text: analysis.summary,
-                  streaming: false,
-                  messageType: coachId === "leo" ? "score" : "analysis",
-                  payload: {
-                    analysis: analysis.analysis,
-                    ...(analysis.confirmation
-                      ? {
-                          confirmation: {
-                            pendingId: analysis.confirmation.pendingId,
-                            summary: analysis.confirmation.summary,
-                          },
-                        }
-                      : {}),
-                  },
-                }
-              : msg.id === photoUserId
-                ? { ...msg, id: persistedPhotoUserId, photoRetry: undefined }
-                : msg,
-          ),
-          persistedPhotoUserId,
-        ),
-      );
-    } catch (err) {
-      if (err instanceof ChatPhotoError) {
-        const text =
-          err.code === "too_large"
-            ? t("chat.error.photoSize")
-            : t("chat.error.photoFormat");
-        setError(text);
-        failPhotoMessage();
-      } else {
-        const quota = visionQuotaResourceFromError(coachId, err);
-        if (quota) {
-          const text = quotaErrorMessage(quota, t);
-          setErrorUpgrade(true);
-          setError(text);
-          photoFileByMsgIdRef.current.delete(photoUserId);
-          setMessages((prev) =>
-            markMessageDelivered(
-              prev.map((msg) =>
-                msg.id === coachPlaceholderId
-                  ? { ...msg, text, streaming: false }
-                  : msg.id === photoUserId
-                    ? { ...msg, photoRetry: undefined }
-                    : msg,
-              ),
-              photoUserId,
-            ),
-          );
-        } else {
-          const text = photoAnalysisFailureText(err, t);
-          setErrorUpgrade(false);
-          setMessages((prev) =>
-            markMessageFailed(
-              prev.map((msg) =>
-                msg.id === coachPlaceholderId
-                  ? { ...msg, text, streaming: false }
-                  : msg,
-              ),
-              photoUserId,
-            ),
-          );
-        }
-      }
-    } finally {
-      clearTyping();
-    }
-  };
+  const uploadPhoto: WithoutDeps<typeof uploadLiveChatPhoto> = (...args) =>
+    uploadLiveChatPhoto(sendDeps, ...args);
 
   const attachPhotoToComposer = (file: File) => {
     if (!canAttachChatPhoto(file)) {
@@ -1026,6 +456,34 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     if (!pinnedId) return;
     if (coachId === "leo" || pinnedFresh) setPinOpen(true);
   }, [coachId, pinnedId, pinnedFresh]);
+
+  const rowContext: LiveChatRowContext = {
+    contact,
+    coachId,
+    t,
+    youLabel,
+    coachAvatar,
+    userAvatar,
+    userName,
+    primary,
+    primaryLight,
+    secondary,
+    ring,
+    shadow,
+    selectingDelete,
+    selectedIds,
+    toggleDeleteSelect,
+    enterDeleteSelect,
+    openMenuId,
+    openMenuRef,
+    setOpenMenuId,
+    reportCoachMessage,
+    handleRetry,
+    sending,
+    deleting,
+    setMessages,
+    refreshHome,
+  };
 
   return (
     <div className="flex min-h-0 flex-1 flex-col">
@@ -1133,272 +591,15 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           aria-label={t("chat.a11y.log")}
         >
           <div role="list" ref={threadRef} className="flex flex-col">
-            {visibleMessages.map((msg, index) => {
-              const isCoach = msg.from === "coach";
-              const side = isCoach ? "coach" : "user";
-              const isTyping = isCoach && msg.streaming && msg.text === "";
-              const isStreamingText = isCoach && msg.streaming && msg.text !== "";
-              const isFailed = msg.status === "failed";
-              const group = chatGroupPosition(visibleMessages, index);
-              const authorLabel = isCoach ? contact.name : youLabel;
-              const bubbleAriaLabel = isFailed
-                ? `${authorLabel}: ${msg.text}. ${t("chat.message.failed")}`
-                : `${authorLabel}: ${msg.text}`;
-
-              const canSelect = canSelectForDelete(msg);
-              const selected = selectedIds.has(msg.id);
-              const showMenu = !selectingDelete && canSelect;
-              // The photo has its own entrance; stacking both reads as overlap.
-              const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
-
-              return (
-                <div
-                  key={msg.id}
-                  role="listitem"
-                  className={`flex items-end gap-2 ${isCoach ? "justify-start" : "justify-end"} ${
-                    index === 0 ? "" : group.first ? "mt-3" : "mt-1"
-                  }`}
-                  onClick={
-                    selectingDelete && canSelect
-                      ? () => toggleDeleteSelect(msg.id)
-                      : undefined
-                  }
-                >
-                  {selectingDelete && canSelect && (
-                    // K-080: a real checkbox, so keyboard and screen-reader
-                    // users can pick messages to delete (44px target).
-                    <button
-                      type="button"
-                      role="checkbox"
-                      aria-checked={selected}
-                      aria-label={t("chat.delete.select_message", { author: authorLabel })}
-                      onClick={(event) => {
-                        event.stopPropagation();
-                        toggleDeleteSelect(msg.id);
-                      }}
-                      className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
-                    >
-                      <span
-                        aria-hidden
-                        className={`flex h-5 w-5 items-center justify-center rounded-full border ${
-                          selected
-                            ? "border-emerald-400 bg-emerald-500 text-white"
-                            : "border-zinc-500 bg-transparent"
-                        }`}
-                      >
-                        {selected ? <Check className="h-3 w-3" /> : null}
-                      </span>
-                    </button>
-                  )}
-                  {isCoach && (
-                    <ChatAvatarSlot>
-                      {group.last ? (
-                        <CoachChatAvatar src={publicAssetUrl(coachAvatar)} />
-                      ) : null}
-                    </ChatAvatarSlot>
-                  )}
-                  <div
-                    className={`flex min-w-0 max-w-[min(78%,22rem)] flex-col ${
-                      isCoach ? "items-start" : "items-end"
-                    }`}
-                  >
-                      <>
-                        <div
-                          className={`${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2.5 text-sm leading-relaxed ${
-                            isTyping ? "min-h-[2.75rem]" : ""
-                          } ${
-                            isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
-                          }`}
-                          onAnimationEnd={(event) => {
-                            if (!msg.enter) return;
-                            if (!event.animationName.startsWith("message-in")) return;
-                            setMessages((prev) =>
-                              prev.map((row) =>
-                                row.id === msg.id ? { ...row, enter: false } : row,
-                              ),
-                            );
-                          }}
-                          aria-label={isTyping ? undefined : bubbleAriaLabel}
-                          aria-busy={isTyping || isStreamingText || undefined}
-                          aria-invalid={isFailed || undefined}
-                          style={
-                            isCoach
-                              ? {
-                                  borderRadius: chatBubbleRadius(side, group.last),
-                                  backgroundColor: `${primary}18`,
-                                  border: `1px solid ${ring}`,
-                                  color: "#fff",
-                                  boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`,
-                                }
-                              : {
-                                  borderRadius: chatBubbleRadius(side, group.last),
-                                  background: `linear-gradient(135deg, ${primary}, ${secondary})`,
-                                  color: "#fff",
-                                  boxShadow: `0 8px 22px ${shadow}`,
-                                  ...(isFailed
-                                    ? { border: "1px solid rgba(248,113,113,0.55)" }
-                                    : {}),
-                                }
-                          }
-                        >
-                          {isTyping ? (
-                            <span className="flex items-center gap-2 py-0.5">
-                              <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
-                              <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
-                              <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
-                              <span className="text-xs text-zinc-300">
-                                {t("chat.thinking")}
-                              </span>
-                            </span>
-                          ) : (
-                          <>
-                          {msg.photoPreviewUrl ? (
-                            <div className="chat-photo-in mb-2 aspect-[4/3] w-56 max-w-full overflow-hidden rounded-xl bg-black/25">
-                              {/* eslint-disable-next-line @next/next/no-img-element */}
-                              <img
-                                src={msg.photoPreviewUrl}
-                                alt=""
-                                className="h-full w-full object-cover"
-                              />
-                            </div>
-                          ) : null}
-                          {isCoach && !isStreamingText && isLeoScoreMessage(msg) ? (
-                            <ChatRichCard
-                              contactId={coachId}
-                              messageType={msg.messageType ?? "score"}
-                              payload={msg.payload ?? {}}
-                              fallbackText={msg.text}
-                            />
-                          ) : null}
-                          <ChatMessageText
-                            text={
-                              isCoach && isLeoScoreMessage(msg)
-                                ? stripWrittenScoreDump(msg.text)
-                                : msg.text
-                            }
-                            streaming={isStreamingText}
-                            typeIn={isCoach && Boolean(msg.fresh)}
-                          />
-                          <div className="mt-1 flex items-center gap-1.5">
-                            <p className="chat-message-time inline-flex items-center opacity-60">
-                              {msg.time}
-                              {!isCoach ? <ChatDeliveryTicks status={msg.status} /> : null}
-                            </p>
-                            {showMenu ? (
-                              <MessageOverflowMenu
-                                open={openMenuId === msg.id}
-                                menuRef={openMenuId === msg.id ? openMenuRef : undefined}
-                                label={t("chat.message.menu")}
-                                deleteLabel={t("chat.delete.action")}
-                                deleting={deleting}
-                                align={isCoach ? "start" : "end"}
-                                onToggle={() =>
-                                  setOpenMenuId((current) =>
-                                    current === msg.id ? null : msg.id,
-                                  )
-                                }
-                                onDelete={() => enterDeleteSelect(msg)}
-                              />
-                            ) : null}
-                          </div>
-                          </>
-                          )}
-                          {isCoach && !msg.streaming && msg.id && !String(msg.id).startsWith("local-") ? (
-                            <button
-                              type="button"
-                              className="mt-1 inline-flex min-h-6 min-w-6 items-center rounded px-1.5 text-xs font-medium text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-                              onClick={() => void reportCoachMessage(msg.id, msg.text)}
-                            >
-                              {t("chat.message.report")}
-                            </button>
-                          ) : null}
-                        </div>
-                        {isTyping ? (
-                          <p className="sr-only" aria-live="polite">
-                            {t("chat.a11y.typing", { name: contact.name })}
-                          </p>
-                        ) : null}
-                        {isFailed && (
-                          <div
-                            role="status"
-                            className="mt-1.5 flex items-center justify-end gap-2"
-                          >
-                            <span className="text-[11px] text-red-300/90">
-                              {t("chat.message.failed")}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => handleRetry(msg)}
-                              disabled={sending}
-                              className="rounded-md px-2 py-0.5 text-[11px] font-medium text-red-200 underline-offset-2 hover:underline disabled:opacity-50"
-                            >
-                              {t("chat.message.retry")}
-                            </button>
-                          </div>
-                        )}
-                        {isCoach &&
-                        msg.payload &&
-                        typeof msg.payload === "object" &&
-                        "confirmation" in (msg.payload as object) ? (
-                          <AnalyticsConfirmationCard
-                            payload={
-                              (msg.payload as {
-                                confirmation: {
-                                  pendingId: string;
-                                  summary: string;
-                                  status?: "pending" | "confirmed" | "rejected";
-                                };
-                              }).confirmation
-                            }
-                            onResolved={(status) => {
-                              setMessages((prev) =>
-                                prev.map((item) => {
-                                  if (item.id !== msg.id || !item.payload || typeof item.payload !== "object") {
-                                    return item;
-                                  }
-                                  const payload = item.payload as {
-                                    confirmation?: Record<string, unknown>;
-                                  };
-                                  return {
-                                    ...item,
-                                    payload: {
-                                      ...payload,
-                                      saved: status === "confirmed",
-                                      confirmation: {
-                                        ...(payload.confirmation ?? {}),
-                                        status,
-                                      },
-                                    },
-                                  };
-                                }),
-                              );
-                              void refreshHome();
-                            }}
-                          />
-                        ) : null}
-                        {isCoach && !msg.streaming && !isLeoScoreMessage(msg) ? (
-                          <ChatRichCard
-                            contactId={coachId}
-                            messageType={msg.messageType ?? "text"}
-                            payload={msg.payload ?? {}}
-                            fallbackText={msg.text}
-                          />
-                        ) : null}
-                      </>
-                  </div>
-                  {!isCoach && (
-                    <ChatAvatarSlot>
-                      {group.last ? (
-                        <UserChatAvatar
-                          src={userAvatar ? publicAssetUrl(userAvatar) : null}
-                          name={userName}
-                        />
-                      ) : null}
-                    </ChatAvatarSlot>
-                  )}
-                </div>
-              );
-            })}
+            {visibleMessages.map((msg, index) => (
+              <LiveChatMessageRow
+                key={msg.id}
+                msg={msg}
+                index={index}
+                visibleMessages={visibleMessages}
+                ctx={rowContext}
+              />
+            ))}
           </div>
         </div>
       </div>

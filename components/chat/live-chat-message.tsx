@@ -1,0 +1,135 @@
+"use client";
+
+/**
+ * Message model and small helpers for LiveChatPanel (split out for K-110).
+ */
+import { type Ref } from "react";
+import { createIdempotencyKey } from "@/lib/api/client";
+import type { MessageType } from "@/lib/types/database.types";
+import type { ContactId } from "@/lib/contacts";
+import { formatTime } from "@/lib/i18n/format";
+import { MoreVertical } from "lucide-react";
+import { type MessageDeliveryStatus } from "@/lib/chat/message-lifecycle";
+import { isLeoAnalysisMessage } from "@/lib/chat/pinned-card";
+
+/** Keep DOM light when long threads accumulate locally after send. */
+export const MESSAGE_RENDER_WINDOW = 48;
+
+export type LiveMessage = {
+  id: string;
+  from: "user" | "coach";
+  text: string;
+  time: string;
+  streaming?: boolean;
+  messageType?: MessageType;
+  payload?: unknown;
+  status?: MessageDeliveryStatus;
+  idempotencyKey?: string;
+  /** Local-only: photo upload that can be retried. */
+  photoRetry?: boolean;
+  /** Blob URL shown on the bubble until the photo leaves the composer. */
+  photoPreviewUrl?: string;
+  /** Play enter motion once (in-session messages only). */
+  enter?: boolean;
+  /** This-session message — coach copy types in instead of popping. */
+  fresh?: boolean;
+};
+
+export function isLeoScoreMessage(msg: LiveMessage): boolean {
+  return isLeoAnalysisMessage(msg);
+}
+
+export type LiveChatPanelProps = {
+  coachId: ContactId;
+  onCoachTyping?: (typing: boolean) => void;
+};
+
+export function formatMessageTime(
+  iso: string | undefined,
+  lang: Parameters<typeof formatTime>[1],
+): string {
+  return formatTime(iso ?? new Date(), lang);
+}
+
+export const VISION_COACHES = new Set<ContactId>(["maya", "leo"]);
+
+export const PERSISTED_ID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function newPersistedMessageId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return createIdempotencyKey();
+}
+
+/**
+ * Lives in the bubble's meta row; the menu is positioned against the bubble
+ * (which is `relative`) and opens toward the screen edge the bubble hugs.
+ */
+export function MessageOverflowMenu({
+  open,
+  menuRef,
+  label,
+  deleteLabel,
+  deleting,
+  align,
+  onToggle,
+  onDelete,
+}: {
+  open: boolean;
+  menuRef?: Ref<HTMLDivElement>;
+  label: string;
+  deleteLabel: string;
+  deleting: boolean;
+  align: "start" | "end";
+  onToggle: () => void;
+  onDelete: () => void;
+}) {
+  return (
+    <div ref={menuRef} className="contents">
+      <button
+        type="button"
+        aria-label={label}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        onClick={(event) => {
+          event.stopPropagation();
+          onToggle();
+        }}
+        className="-my-2 -me-2 ms-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+      >
+        <MoreVertical className="h-3.5 w-3.5" aria-hidden />
+      </button>
+      {open ? (
+        <div
+          role="menu"
+          className={`absolute top-full z-20 mt-1 min-w-[9rem] overflow-hidden rounded-xl border border-white/10 bg-zinc-900/95 py-1 shadow-xl backdrop-blur-sm ${
+            align === "start" ? "start-0" : "end-0"
+          }`}
+        >
+          <button
+            role="menuitem"
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onDelete();
+            }}
+            disabled={deleting}
+            className="w-full px-3 py-2 text-start text-sm text-red-300 transition-colors hover:bg-white/5 disabled:opacity-50"
+          >
+            {deleteLabel}
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function canSelectForDelete(msg: LiveMessage): boolean {
+  return (
+    !msg.streaming &&
+    msg.status !== "sending" &&
+    PERSISTED_ID_RE.test(msg.id)
+  );
+}

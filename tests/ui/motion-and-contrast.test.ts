@@ -3,6 +3,7 @@
  *        box-shadow loops repainted every frame.
  * K-127: white text on #a855f7 / emerald-600 / purple-500 fell below 4.5:1.
  */
+import { globalCss, marketingCss } from "../helpers/css";
 import { readFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
@@ -19,20 +20,20 @@ const contrastWithWhite = (hex: string) => 1.05 / (luminance(hex) + 0.05);
 
 describe("reduced motion (K-126)", () => {
   it("stops every animation and transition, not a hand-picked list", () => {
-    const css = read("app/globals.css");
+    const css = globalCss();
     const block = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
     expect(block).toMatch(/\*,\s+\*::before,\s+\*::after \{\s+animation-duration: 0\.01ms !important;\s+animation-iteration-count: 1 !important;\s+transition-duration: 0\.01ms !important;/);
   });
 
   it("no endless box-shadow animation on the landing page", () => {
-    const css = read("app/styles/marketing.css");
+    const css = marketingCss();
     expect(css).not.toMatch(/landing-panel-glow|landing-pillar-breathe/);
   });
 });
 
 describe("text contrast on dark buttons (K-127)", () => {
   it("every stop of the landing CTA gradient passes 4.5:1 with white", () => {
-    const css = read("app/styles/marketing.css");
+    const css = marketingCss();
     const rule = css.slice(css.indexOf(".landing-btn--primary {"), css.indexOf(".landing-btn--primary:hover"));
     const gradient = rule.slice(rule.indexOf("linear-gradient("));
     const stops = [...gradient.slice(0, gradient.indexOf(";")).matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0]);

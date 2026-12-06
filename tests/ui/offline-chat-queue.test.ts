@@ -3,9 +3,8 @@
  * connection returned — the whole queue was dequeued up front and the later
  * sends hit the stale "sending" guard and were dropped.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { liveChatSource } from "../helpers/source";
 
 function stubSessionStorage() {
   const store = new Map<string, string>();
@@ -45,7 +44,7 @@ describe("offline chat queue (K-074)", () => {
   });
 
   it("the chat panel flushes through the accept-then-remove helper", () => {
-    const src = readFileSync(join(process.cwd(), "components/chat/LiveChatPanel.tsx"), "utf8");
+    const src = liveChatSource();
     expect(src).not.toContain("dequeueOfflineChats");
     expect(src).toMatch(/await flushOfflineChats\(coachId,/);
     expect(src).toMatch(/if \(!text \|\| sendingRef\.current\) return false;/);

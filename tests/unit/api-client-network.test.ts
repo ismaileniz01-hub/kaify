@@ -15,6 +15,7 @@ vi.mock("@/lib/api/resolve-api-path", () => ({
 }));
 
 import { ApiClientError, apiFetch } from "@/lib/api/client";
+import { liveChatSource } from "../helpers/source";
 
 beforeEach(() => {
   fetchMock.mockReset();
@@ -76,7 +77,7 @@ describe("apiFetch NETWORK taxonomy", () => {
 
   it("waits long enough for Leo and Maya photo analysis", () => {
     const client = readFileSync(join(process.cwd(), "lib/api/client.ts"), "utf8");
-    const panel = readFileSync(join(process.cwd(), "components/chat/LiveChatPanel.tsx"), "utf8");
+    const panel = liveChatSource();
     expect(client).toContain("ANALYZE_FETCH_TIMEOUT_MS = 110_000");
     expect(panel).toContain("timeoutMs: ANALYZE_FETCH_TIMEOUT_MS");
     expect(panel).toContain("retry: false");

@@ -1,9 +1,10 @@
 /**
  * K-055: most server code uses the service-role client, which skips RLS, so
  * a missing user_id filter would leak across users with nothing behind it.
- * Moving reads to the RLS client needs the production policies verified
- * first (they drifted, K-139), so for now this ratchet stops the number from
- * growing. When code moves to createServerSupabaseClient, lower the ceilings.
+ * The production read policies were verified on 2026-12-06 (own-row SELECT on
+ * every user table, RLS on everywhere) and the first request-path reads moved
+ * (chat and team-chat history, consent checks, the user's support ticket).
+ * When more code moves to createServerSupabaseClient, lower the ceilings.
  *
  * Counts every call in app/ and lib/ (not only lib/services), and any alias
  * import, so moving a call into a helper does not hide it.
@@ -12,8 +13,8 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const MAX_FILES = 67;
-const MAX_CALLS = 139;
+const MAX_FILES = 66;
+const MAX_CALLS = 135;
 const ROOT = process.cwd();
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

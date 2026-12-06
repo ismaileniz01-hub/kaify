@@ -3,11 +3,10 @@
  * state, and the next step's heading was never focused, so a screen-reader
  * user could not tell what was chosen or that the step changed.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { componentSource } from "../helpers/source";
 
-const src = readFileSync(join(process.cwd(), "components/auth/SignupWizard.tsx"), "utf8");
+const src = componentSource("components/auth/SignupWizard.tsx");
 
 describe("signup wizard announces choices and steps (K-079)", () => {
   it("every choice button exposes aria-pressed", () => {

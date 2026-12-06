@@ -1,0 +1,475 @@
+/* ── Chat arka plan desenleri (her contact için ayrı) ── */
+
+/* Ortak pattern katmanı */
+.chat-pattern {
+  position: relative;
+}
+
+.chat-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-repeat: repeat;
+  background-size: 140px 140px, 140px 140px;
+  background-position: 0 0, 70px 70px;
+}
+
+/* Alex — Fitness temalı */
+.chat-pattern--alex::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%23ef4444' opacity='0.5'%3E🏋️%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%23f87171' opacity='0.4'%3E🔥%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%23ef4444' opacity='0.3'%3E💪%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%23f87171' opacity='0.4'%3E⚡%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%23ef4444' opacity='0.35'%3E🎯%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%23f87171' opacity='0.3'%3E💎%3C/text%3E%3C/svg%3E");
+}
+
+/* Maya — Diyet & Yemek temalı */
+.chat-pattern--maya::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%2310b981' opacity='0.5'%3E🥗%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%2334d399' opacity='0.4'%3E🥑%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%2310b981' opacity='0.3'%3E🥦%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%2334d399' opacity='0.4'%3E🍎%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%2310b981' opacity='0.35'%3E🥤%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%2334d399' opacity='0.3'%3E🍳%3C/text%3E%3C/svg%3E");
+}
+
+/* Leo — Analiz & Veri temalı */
+.chat-pattern--leo::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%233b82f6' opacity='0.5'%3E📊%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%2360a5fa' opacity='0.4'%3E📋%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%233b82f6' opacity='0.3'%3E📈%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%2360a5fa' opacity='0.4'%3E🔬%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%233b82f6' opacity='0.35'%3E📉%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%2360a5fa' opacity='0.3'%3E📐%3C/text%3E%3C/svg%3E");
+}
+
+/* Kai — Ejderha & Macera temalı */
+.chat-pattern--kai::before {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%23a855f7' opacity='0.5'%3E🐉%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%23c084fc' opacity='0.4'%3E⚔️%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%23a855f7' opacity='0.3'%3E🛡️%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%23c084fc' opacity='0.4'%3E🔥%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%23a855f7' opacity='0.35'%3E💎%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%23c084fc' opacity='0.3'%3E🌟%3C/text%3E%3C/svg%3E");
+}
+
+/* Mesaj listesi sayfası — genel desen (eski hali) */
+.messages-pattern {
+  position: relative;
+}
+
+.messages-pattern::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.08;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%23a855f7' opacity='0.5'%3E🏋️%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%23c084fc' opacity='0.4'%3E🔥%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%23a855f7' opacity='0.3'%3E💪%3C/text%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%23c084fc' opacity='0.4'%3E⚡%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%23a855f7' opacity='0.35'%3E🎯%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%23c084fc' opacity='0.3'%3E💎%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px, 140px 140px;
+  background-position: 0 0, 70px 70px;
+}
+
+.message-card {
+  border-radius: 1rem;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: linear-gradient(
+    to top,
+    rgba(55, 20, 90, 0.35) 0%,
+    rgba(18, 10, 30, 0.85) 50%,
+    rgba(10, 8, 16, 0.95) 100%
+  );
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Glass input bar */
+.glass-input {
+  background: rgba(20, 20, 20, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.premium-empty-state {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(168, 85, 247, 0.14);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(168, 85, 247, 0.12), transparent 48%),
+    rgba(255, 255, 255, 0.025);
+  isolation: isolate;
+}
+
+.premium-empty-state::before {
+  position: absolute;
+  z-index: -1;
+  top: -4rem;
+  left: 50%;
+  width: 9rem;
+  height: 9rem;
+  border-radius: 9999px;
+  background: rgba(168, 85, 247, 0.1);
+  content: "";
+  filter: blur(32px);
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.premium-empty-state[data-tone="info"] {
+  border-color: rgba(59, 130, 246, 0.16);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.12), transparent 48%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.premium-empty-state[data-tone="success"] {
+  border-color: rgba(16, 185, 129, 0.16);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.12), transparent 48%),
+    rgba(255, 255, 255, 0.025);
+}
+
+.premium-empty-state__icon {
+  position: relative;
+  display: flex;
+  width: 3.25rem;
+  height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(192, 132, 252, 0.22);
+  border-radius: 1rem;
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(88, 28, 135, 0.08));
+  color: #d8b4fe;
+  box-shadow:
+    0 12px 30px rgba(88, 28, 135, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.premium-inline-alert {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.premium-inline-alert::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: currentColor;
+  content: "";
+  opacity: 0.65;
+}
+
+.chat-composer {
+  position: relative;
+  z-index: 40;
+}
+
+.chat-composer__surface {
+  border-color: rgba(168, 85, 247, 0.18);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition:
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-premium-out);
+}
+
+.chat-composer__surface:focus-within {
+  border-color: rgba(192, 132, 252, 0.55);
+  background: rgba(24, 16, 34, 0.94);
+  box-shadow:
+    0 0 0 3px rgba(168, 85, 247, 0.12),
+    0 16px 40px rgba(88, 28, 135, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.chat-message-bubble {
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+.chat-message-time {
+  font-size: var(--text-caption);
+  line-height: var(--leading-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.message-row {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--message-accent) 34%, transparent);
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--message-accent) 8%, transparent), transparent 58%),
+    rgba(255, 255, 255, 0.028);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  transition:
+    transform var(--motion-fast) var(--ease-premium-out),
+    border-color var(--motion-fast) var(--ease-standard),
+    background-color var(--motion-fast) var(--ease-standard),
+    box-shadow var(--motion-base) var(--ease-premium-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .message-row:hover {
+    border-color: color-mix(in srgb, var(--message-accent) 52%, transparent);
+    box-shadow:
+      0 14px 34px rgba(0, 0, 0, 0.24),
+      0 0 18px color-mix(in srgb, var(--message-accent) 12%, transparent),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transform: translateY(-1px);
+  }
+}
+
+.message-row:active {
+  transform: scale(0.985);
+}
+
+.market-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.market-section__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.market-section__heading::after {
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(to right, rgba(168, 85, 247, 0.26), transparent);
+  content: "";
+}
+
+.market-section[data-premium="true"] .market-section__heading::after {
+  background: linear-gradient(to right, rgba(251, 191, 36, 0.36), transparent);
+}
+
+.streak-page {
+  background:
+    radial-gradient(ellipse 100% 55% at 50% -10%, rgba(251, 146, 60, 0.2), transparent),
+    radial-gradient(ellipse 60% 38% at 82% 100%, rgba(168, 85, 247, 0.12), transparent),
+    linear-gradient(180deg, #0c0614 0%, #0a0a0a 52%, #08060f 100%);
+}
+
+@media (max-width: 767px) {
+  .glass-input {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* ── Welcome sayfası — modern ana ekran ── */
+
+/* Arka planı koyulaştır — FitnessWallpaper üzerine ek katman */
+.welcome-page .phone-shell {
+  background: #050308;
+}
+
+/* Welcome, Alex — büyük ve gösterişli */
+.welcome-title {
+  background: linear-gradient(135deg, #fafafa 0%, #e9d5ff 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+}
+
+/* Full-screen notification panel (portaled to body) */
+.notif-panel {
+  background: linear-gradient(180deg, #0c0614 0%, #08040f 45%, #050308 100%);
+}
+
+/* Opak ve 3D gölgeli kartlar — welcome-card */
+.welcome-card {
+  position: relative;
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.6),
+    0 2px 4px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
+  transform: translateY(0);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.welcome-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.7),
+    0 4px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.welcome-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+/* Opak arka planlar — her kart için */
+.welcome-card--purple {
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(88, 28, 135, 0.85) 0%,
+    rgba(30, 12, 50, 0.95) 60%,
+    rgba(15, 8, 25, 0.98) 100%
+  );
+}
+
+.welcome-card--blue {
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(30, 58, 138, 0.85) 0%,
+    rgba(15, 20, 40, 0.95) 60%,
+    rgba(10, 12, 22, 0.98) 100%
+  );
+}
+
+.welcome-card--orange {
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(154, 52, 18, 0.85) 0%,
+    rgba(35, 18, 10, 0.95) 60%,
+    rgba(18, 10, 8, 0.98) 100%
+  );
+}
+
+.welcome-card--green {
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(22, 101, 52, 0.85) 0%,
+    rgba(14, 28, 18, 0.95) 60%,
+    rgba(8, 14, 10, 0.98) 100%
+  );
+}
+
+.welcome-card--gold {
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  background: linear-gradient(
+    160deg,
+    rgba(180, 120, 20, 0.85) 0%,
+    rgba(40, 28, 10, 0.95) 60%,
+    rgba(18, 14, 6, 0.98) 100%
+  );
+}
+
+/* ── Gem puan sistemi stilleri ── */
+
+/* Gem rozeti — hafif altın parıltı */
+.gem-balance {
+  box-shadow:
+    0 2px 8px rgba(251, 191, 36, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: box-shadow 0.3s ease;
+}
+
+.gem-balance:hover {
+  box-shadow:
+    0 4px 16px rgba(251, 191, 36, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Nabız animasyonu — yeni gem kazanıldığında */
+.gem-pulse {
+  animation: gem-pulse 2s ease-in-out infinite;
+}
+
+@keyframes gem-pulse {
+  0%, 100% {
+    box-shadow:
+      0 2px 8px rgba(251, 191, 36, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  50% {
+    box-shadow:
+      0 2px 20px rgba(251, 191, 36, 0.4),
+      0 0 40px rgba(251, 191, 36, 0.15),
+      inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  }
+}
+
+/* Gem ikonu dönüş/parıltı animasyonu */
+.gem-sparkle {
+  animation: gem-sparkle 3s ease-in-out infinite;
+}
+
+@keyframes gem-sparkle {
+  0%, 100% {
+    filter: brightness(1) drop-shadow(0 0 4px rgba(251, 191, 36, 0.3));
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.3) drop-shadow(0 0 8px rgba(251, 191, 36, 0.6));
+    transform: scale(1.1);
+  }
+}
+
+/* Gem bildirim animasyonu — sayfa içi +N bildirimi */
+.gem-notification {
+  animation: gem-notification 2.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes gem-notification {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-24px) scale(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.8);
+  }
+}
+
+/* Gem kartı — mağaza/geçmiş sayfası için */
+.gem-card {
+  border-radius: 0.875rem;
+  border: 1px solid rgba(251, 191, 36, 0.2);
+  background: linear-gradient(
+    to top,
+    rgba(120, 80, 20, 0.25) 0%,
+    rgba(24, 18, 8, 0.85) 50%,
+    rgba(12, 10, 6, 0.95) 100%
+  );
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.gem-card--earn {
+  border-color: rgba(34, 197, 94, 0.3);
+  background: linear-gradient(
+    to top,
+    rgba(22, 101, 52, 0.25) 0%,
+    rgba(14, 22, 14, 0.85) 50%,
+    rgba(8, 12, 10, 0.95) 100%
+  );
+}
+
+.gem-card--spend {
+  border-color: rgba(239, 68, 68, 0.3);
+  background: linear-gradient(
+    to top,
+    rgba(127, 29, 29, 0.25) 0%,
+    rgba(22, 12, 12, 0.85) 50%,
+    rgba(12, 8, 8, 0.95) 100%
+  );
+}

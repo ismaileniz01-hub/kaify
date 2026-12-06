@@ -65,7 +65,7 @@ describe("coverage scope honesty (TEST-001)", () => {
   // ratchet now: the floor may go up, never down.
   it("coverage thresholds never drop below the ratchet floor", () => {
     const cfg = readFileSync(join(process.cwd(), "vitest.config.ts"), "utf8");
-    const floor = { statements: 50, branches: 47, functions: 55, lines: 51 };
+    const floor = { statements: 63, branches: 58, functions: 67, lines: 65 };
     for (const [metric, min] of Object.entries(floor)) {
       const value = Number(cfg.match(new RegExp(`${metric}:\\s*(\\d+)`))?.[1]);
       expect(value, metric).toBeGreaterThanOrEqual(min);

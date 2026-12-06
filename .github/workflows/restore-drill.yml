@@ -1,0 +1,99 @@
+name: Restore drill
+
+# Proves a database dump can be restored (docs/operations/disaster-recovery.md),
+# with no paid Supabase branch: the dump is restored into a throwaway local
+# Supabase stack on the runner and checked, then everything is deleted.
+#
+# - production: quarterly and on demand. Dumps production read-only with the
+#   db-drift environment's secrets (main only, see db-migrations.yml). Without
+#   them it reports "not configured" and passes.
+# - rehearsal: on pull requests that change the drill, and on demand. Uses a
+#   database built from this repository's migrations; needs no secrets.
+#
+# Logs show only pass/fail and relative row counts, never data.
+
+on:
+  schedule:
+    - cron: "0 4 1 1,4,7,10 *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "production = dump production; rehearsal = repository migrations only"
+        type: choice
+        options: [production, rehearsal]
+        default: production
+  pull_request:
+    paths:
+      - ".github/workflows/restore-drill.yml"
+      - "scripts/ops/restore-drill.sh"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: restore-drill-${{ github.event_name }}
+  cancel-in-progress: false
+
+jobs:
+  rehearsal:
+    name: Restore drill (rehearsal)
+    if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'rehearsal')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 2.113.0
+
+      - name: Drill
+        run: bash scripts/ops/restore-drill.sh rehearsal
+
+  production:
+    name: Restore drill (production backup)
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'production')
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment: db-drift
+    steps:
+      - name: Check configuration
+        id: cfg
+        env:
+          HAS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+          HAS_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD != '' }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          if [ "$HAS_TOKEN" != "true" ] || [ "$HAS_PASSWORD" != "true" ] || [ -z "$PROJECT_REF" ]; then
+            echo "::warning::Restore drill not configured (environment db-drift). See docs/RUNBOOK.md section 5."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout
+        if: steps.cfg.outputs.ready == 'true'
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Supabase CLI
+        if: steps.cfg.outputs.ready == 'true'
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 2.113.0
+
+      - name: Link project
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Drill
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+        run: bash scripts/ops/restore-drill.sh production

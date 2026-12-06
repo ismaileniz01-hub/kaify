@@ -56,7 +56,6 @@ describe("SSE completeOnDisconnect (K-026)", () => {
 
 describe("chat route and retry line (K-026)", () => {
   const route = readFileSync(join(process.cwd(), "app/api/chat/[coachId]/route.ts"), "utf8");
-  const service = readFileSync(join(process.cwd(), "lib/services/chat.service.ts"), "utf8").replace(/\r\n/g, "\n");
 
   it("the chat stream completes on the server instead of aborting the provider", () => {
     expect(route).toContain("completeOnDisconnect: true");
@@ -64,9 +63,11 @@ describe("chat route and retry line (K-026)", () => {
   });
 
   it("the retry line is not stored as a coach message", () => {
-    const start = service.indexOf("async function persistAndDoneCoachRetry(");
-    const end = service.indexOf("\n}\n", start);
+    // K-110: the helper moved out of chat.service.ts.
+    const context = readFileSync(join(process.cwd(), "lib/services/chat-reply-context.ts"), "utf8").replace(/\r\n/g, "\n");
+    const start = context.indexOf("export async function persistAndDoneCoachRetry(");
+    const end = context.indexOf("\n}\n", start);
     expect(start).toBeGreaterThan(0);
-    expect(service.slice(start, end)).not.toContain(".insert(");
+    expect(context.slice(start, end)).not.toContain(".insert(");
   });
 });
