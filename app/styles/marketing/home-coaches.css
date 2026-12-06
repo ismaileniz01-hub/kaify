@@ -1,0 +1,483 @@
+/* ===== HOME · COACHES =====
+ * Desktop: a sticky stage on the left holds one character at a time while
+ * the four coach panels scroll past on the right. The panel in the middle of
+ * the viewport is the active coach; the stage wipes to that coach and the
+ * room's light takes their colour. Phones: each panel carries its own figure.
+ */
+
+@property --coach {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b48cff;
+}
+
+.home-coaches {
+  isolation: isolate;
+  transition: --coach 0.9s var(--ease-in-out);
+}
+
+.home-coaches-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 22% 55%, color-mix(in srgb, var(--coach) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--k-abyss), #0b0619 40%, #0b0619 60%, var(--k-abyss));
+}
+
+.home-coach-layout {
+  display: grid;
+  gap: 3rem;
+  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+}
+
+@media (min-width: 1024px) {
+  .home-coach-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(3rem, 2rem + 3vw, 6rem);
+  }
+}
+
+/* ---- Stage ---- */
+.home-coach-stage {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .home-coach-stage {
+    display: block;
+  }
+}
+
+.home-coach-stage-inner {
+  position: sticky;
+  top: calc(50svh - min(36vw, 34rem) / 2 + 1.5rem);
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 34rem;
+}
+
+.home-coach-figure {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  /* Negative insets leave room for the halo blur and drop shadow, which a
+     tight inset would cut into a visible rounded box. */
+  clip-path: inset(-20% -20% 120% -20% round 2rem);
+  transition:
+    clip-path 0.85s var(--ease-in-out),
+    opacity 0.5s var(--ease-out);
+}
+
+.home-coach-figure[data-active="true"] {
+  opacity: 1;
+  clip-path: inset(-20% -20% -20% -20% round 2rem);
+}
+
+.home-coach-word {
+  position: absolute;
+  top: 2%;
+  left: 50%;
+  font-family: var(--font-display-stack);
+  font-size: clamp(5rem, 2rem + 7vw, 9.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 55%, transparent);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.home-coach-halo {
+  position: absolute;
+  inset: 16% 12% 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 55%, transparent), transparent 62%);
+  filter: blur(36px);
+}
+
+.home-coach-img {
+  position: relative;
+  width: 82%;
+  height: auto;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.55));
+  transform: translate3d(0, 28px, 0) scale(0.96);
+  transition: transform 1s var(--ease-out);
+}
+
+.home-coach-figure[data-active="true"] .home-coach-img {
+  transform: none;
+}
+
+.home-coach-progress {
+  position: absolute;
+  bottom: -2.25rem;
+  left: 50%;
+  display: flex;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.home-coach-progress li {
+  width: 1.75rem;
+  height: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.14);
+  transition: background-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+  transform-origin: left;
+}
+
+.home-coach-progress li[data-active="true"] {
+  background: var(--c);
+  transform: scaleX(1.6);
+}
+
+/* ---- Panels ---- */
+.home-coach-stories {
+  min-width: 0;
+}
+
+.home-coach-panels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-coach-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.home-coach-body {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Phones and tablets: the panels are a story track, one coach per swipe. */
+.home-story-bars,
+.home-story-nav {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .home-coach-layout {
+    margin-top: 1.75rem;
+  }
+
+  .home-story-bars {
+    display: flex;
+    gap: 0.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .home-story-bar {
+    position: relative;
+    flex: 1;
+    height: 3px;
+    overflow: hidden;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.14);
+  }
+
+  .home-story-bar::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--c);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+
+  [dir="rtl"] .home-story-bar::after {
+    transform-origin: right;
+  }
+
+  .home-story-bar:is([data-state="done"], [data-state="on"])::after {
+    transform: scaleX(1);
+  }
+
+  .home-story-bars[data-autoplay="true"] .home-story-bar[data-state="on"]::after {
+    animation: home-story-fill var(--story-ms, 6500ms) linear both;
+  }
+
+  .home-coach-panels {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .home-coach-panels::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-coach-panel {
+    flex: 0 0 100%;
+    justify-content: flex-start;
+    padding-inline: var(--gutter);
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .home-story-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .home-story-hint {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--k-dim);
+    text-align: center;
+  }
+
+  .home-story-btn {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    flex-shrink: 0;
+    border: 1px solid color-mix(in srgb, var(--coach) 40%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--coach) 10%, rgba(12, 6, 26, 0.8));
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.15s var(--ease-out), border-color 0.6s ease;
+  }
+
+  .home-story-btn:active {
+    transform: scale(0.92);
+  }
+
+  .home-story-btn:focus-visible {
+    outline: 2px solid var(--k-kai);
+    outline-offset: 2px;
+  }
+}
+
+@keyframes home-story-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (min-width: 1024px) {
+  .home-coach-panel {
+    padding-block: 2.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-coach-panel {
+    min-height: 78svh;
+    padding-block: 4rem;
+    opacity: 0.32;
+    transition: opacity 0.6s var(--ease-out);
+  }
+
+  .home-coach-panel + .home-coach-panel {
+    border-top: 0;
+  }
+
+  .home-coach-panel[data-active="true"] {
+    opacity: 1;
+  }
+}
+
+.home-coach-mobile-figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(58vw, 16rem, 30svh);
+  margin: 0 auto 0.5rem;
+  aspect-ratio: 1;
+}
+
+.home-coach-word--mobile {
+  top: 0;
+  font-size: clamp(3.5rem, 2rem + 9vw, 6rem);
+}
+
+.home-coach-panel[data-active="true"] .home-coach-mobile-figure .home-coach-img {
+  transform: none;
+}
+
+@media (min-width: 1024px) {
+  .home-coach-mobile-figure {
+    display: none;
+  }
+}
+
+.home-coach-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  align-self: flex-start;
+  padding: 0.4rem 1.1rem 0.4rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
+  background: color-mix(in srgb, var(--c) 8%, rgba(12, 6, 26, 0.7));
+}
+
+.home-coach-chip .home-face {
+  --coach: var(--c);
+}
+
+.home-coach-name {
+  display: block;
+  font-family: var(--font-display-stack);
+  font-weight: 600;
+  color: #fff;
+}
+
+.home-coach-role {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--c);
+}
+
+.home-coach-heading {
+  margin-top: 1.25rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.04;
+  color: #fff;
+}
+
+.home-coach-desc {
+  margin-top: 1.1rem;
+  max-width: 48ch;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--k-mist);
+}
+
+/* ---- Chat preview: "typing…", then the two messages, when the coach becomes active ---- */
+.home-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 26rem;
+  margin-top: 1.5rem;
+}
+
+.home-typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 0;
+}
+
+[dir="rtl"] .home-typing {
+  left: auto;
+  right: 0;
+}
+
+.home-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k-mist);
+  animation: home-typing 0.9s ease-in-out infinite;
+}
+
+.home-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.home-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes home-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.home-bubble {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.home-bubble--coach {
+  align-self: flex-start;
+  border-bottom-left-radius: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ede9fe;
+}
+
+.home-bubble--you {
+  align-self: flex-end;
+  border-bottom-right-radius: 0.35rem;
+  background: color-mix(in srgb, var(--c) 45%, #1a0b2e);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-bubble {
+    opacity: 0;
+  }
+
+  .home-bubble--coach {
+    transform-origin: bottom left;
+  }
+
+  .home-bubble--you {
+    transform-origin: bottom right;
+  }
+
+  .home-coach-panel[data-active="true"] .home-typing {
+    animation: home-typing-show 1s linear both;
+  }
+
+  .home-coach-panel[data-active="true"] .home-bubble {
+    animation: home-bubble-in 0.5s var(--ease-out) 0.95s both;
+  }
+
+  .home-coach-panel[data-active="true"] .home-bubble--you {
+    animation-delay: 1.55s;
+  }
+}
+
+@keyframes home-typing-show {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes home-bubble-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

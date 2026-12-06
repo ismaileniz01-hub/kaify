@@ -1,137 +1,154 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
-import { useParallax } from "@/hooks/useParallax";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
-import { ScrollReveal } from "./ScrollReveal";
-import { FloatingOrbs } from "./FloatingOrbs";
+import { ArrowRight, Smartphone } from "lucide-react";
+import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
+import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
+import { COACH_ROSTER } from "./coach-roster";
+import { requestCoach } from "./coach-events";
+
+/** Alex, Maya and Leo orbit Kai in the hero; Kai holds the centre. */
+const SATELLITES = COACH_ROSTER.filter((coach) => coach.id !== "kai");
+
+type CoachKey = "landing.coaches.alex.role";
+const coachKey = (id: string, field: string) => `landing.coaches.${id}.${field}` as CoachKey;
 
 export function LandingHero() {
   const { t } = useLang();
-  const parallaxSlow = useParallax(0.12);
-  const parallaxFast = useParallax(0.28);
-  const [allowParallax, setAllowParallax] = useState(false);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const apply = () => setAllowParallax(mq.matches);
-    apply();
-    mq.addEventListener("change", apply);
-    return () => mq.removeEventListener("change", apply);
-  }, []);
-
-  const bgShift = allowParallax ? parallaxSlow : 0;
-  const kaiShift = allowParallax ? -parallaxFast : 0;
+  const startingPrice = formatPrice(PRICING_PLANS[0].priceMonthly);
 
   return (
-    <section className="landing-hero relative overflow-hidden lg:min-h-screen">
-      <div
-        className="absolute inset-0"
-        style={{ transform: bgShift ? `translateY(${bgShift}px)` : undefined }}
-      >
-        <FitnessWallpaper softVignette />
+    <section className="home-hero" aria-labelledby="home-hero-title" data-scene="hero">
+      <div className="home-hero-sky" aria-hidden>
+        <span className="home-aurora home-aurora--a" />
+        <span className="home-aurora home-aurora--b" />
+        <span className="home-aurora home-aurora--c" />
+        <span className="home-hero-horizon" />
+        <span className="home-stars" />
+        {/* The motion layer paints a live aurora here (WebGL); the CSS sky stays as the fallback. */}
+        <canvas className="home-hero-gl" data-hero-gl />
       </div>
 
-      <FloatingOrbs />
-      <div className="landing-hero-glow" aria-hidden />
+      <div className="landing-container home-hero-inner">
+        <div className="home-hero-copy" data-hero-copy>
+          <p className="landing-label home-hero-eyebrow home-enter" style={{ "--d": "260ms" } as React.CSSProperties}>
+            {t("landing.hero.eyebrow")}
+          </p>
 
-      <div className="landing-container relative z-10 flex flex-col items-center justify-center pb-10 pt-24 sm:pb-24 sm:pt-48 lg:min-h-[100dvh]">
-        <div className="grid w-full items-center gap-6 lg:grid-cols-2 lg:gap-16">
-          {/* Mobilde Kai önce gelsin — order ile sıralama */}
-          <div className="relative isolate flex max-h-[34vh] items-center justify-center overflow-hidden sm:max-h-[42vh] lg:order-2 lg:max-h-none">
-            <div
-              className="absolute h-56 w-56 rounded-full bg-purple-500/20 blur-[100px] sm:h-72 sm:w-72"
-              style={{
-                transform: allowParallax
-                  ? `translateY(${-parallaxFast * 0.5}px)`
-                  : undefined,
-              }}
-              aria-hidden
-            />
-            <div
-              className="absolute h-36 w-36 rounded-full bg-cyan-400/10 blur-[80px] sm:h-48 sm:w-48"
-              style={{
-                transform: allowParallax
-                  ? `translate(${parallaxFast * 0.3}px, ${-parallaxFast}px)`
-                  : undefined,
-              }}
-              aria-hidden
-            />
-
-            <ScrollReveal direction="scale" delay={200}>
-              <div
-                className="relative"
-                style={{
-                  transform: kaiShift ? `translateY(${kaiShift}px)` : undefined,
-                }}
-              >
-                <div className="landing-kai-aura" aria-hidden />
-                <div className="landing-kai-float">
-                  <Image
-                    src="/avatars/kai-level-2.webp"
-                    alt={t("landing.hero.kai_alt")}
-                    width={420}
-                    height={420}
-                    className="relative z-10 h-auto w-full max-w-[200px] drop-shadow-[0_24px_80px_rgba(168,85,247,0.45)] sm:max-w-[280px] lg:max-w-[420px]"
-                    priority
-                  />
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-
-          {/* Metin içeriği — mobilde Kai'den sonra gelir */}
-          <div className="flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
-            <ScrollReveal delay={80}>
-              <p className="mb-6 text-sm font-semibold uppercase tracking-[0.25em] text-purple-300/80 sm:mb-5">
-                {t("landing.hero.eyebrow")}
-              </p>
-            </ScrollReveal>
-
-            <ScrollReveal delay={160}>
-              <h1 className="landing-hero-title">
+          <h1 id="home-hero-title" className="landing-display home-hero-title" data-hero-title>
+            <span className="home-line">
+              <span className="home-line-inner" style={{ "--d": "80ms" } as React.CSSProperties}>
                 {t("landing.hero.title_line1")}
-                <br />
-                <span className="landing-gradient-text">
-                  {t("landing.hero.title_accent")}
-                </span>
-                <br />
+              </span>
+            </span>{" "}
+            <span className="home-line home-line--accent">
+              <span className="home-line-inner" style={{ "--d": "170ms" } as React.CSSProperties}>
+                {t("landing.hero.title_accent")}
+              </span>
+            </span>{" "}
+            <span className="home-line">
+              <span className="home-line-inner" style={{ "--d": "240ms" } as React.CSSProperties}>
                 {t("landing.hero.title_line3")}
-              </h1>
-            </ScrollReveal>
+              </span>
+            </span>
+          </h1>
 
-            <ScrollReveal delay={240}>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-zinc-400 sm:mt-6 sm:text-lg">
-                {t("landing.hero.description")}
-              </p>
-            </ScrollReveal>
+          <p className="landing-lead home-hero-desc home-enter" style={{ "--d": "420ms" } as React.CSSProperties}>
+            {t("landing.hero.description")}
+          </p>
 
-            <ScrollReveal delay={320} className="relative z-20 mt-6 flex w-full flex-col items-center gap-3 sm:mt-10 sm:gap-4 lg:items-start">
-              <Link
-                href="/pricing"
-                className="landing-btn landing-btn--primary landing-btn--lg w-full max-w-sm sm:w-auto"
-              >
+          <div className="home-hero-ctas home-enter" style={{ "--d": "520ms" } as React.CSSProperties}>
+            <span className="landing-magnet" data-magnetic>
+              <Link href="/pricing" className="landing-btn landing-btn--primary landing-btn--lg">
                 {t("landing.pricing.explore_plans")}
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
               </Link>
-              <p className="text-base font-semibold tracking-[0.2em] text-purple-300/90">
-                {t("landing.hero.scroll_explore")}
-              </p>
-            </ScrollReveal>
+            </span>
+            <Link href="/signup" className="landing-btn landing-btn--ghost landing-btn--lg">
+              {t("landing.nav.signup")}
+            </Link>
           </div>
+
+          <p className="home-hero-hint home-enter" style={{ "--d": "600ms" } as React.CSSProperties}>
+            {t("landing.hero.price_hint", { price: startingPrice })}
+          </p>
         </div>
 
-        <a
-          href="#about"
-          className="landing-scroll-hint mt-8 lg:absolute lg:bottom-10 lg:left-1/2 lg:mt-0 lg:-translate-x-1/2"
-          aria-label={t("landing.hero.scroll_down")}
-        >
-          <ChevronDown className="h-6 w-6 text-purple-300/60" />
-        </a>
+        <div className="home-hero-stage" data-hero-stage>
+          <div className="home-stage-depth" data-depth="0.4">
+            <span className="home-ring home-ring--outer" aria-hidden />
+            <span className="home-ring home-ring--inner" aria-hidden />
+            <span className="home-stage-halo" aria-hidden />
+          </div>
+
+          <div className="home-stage-kai" data-depth="1">
+            <div className="home-stage-kai-in">
+              <div className="home-kai-float" data-hero-kai>
+                <Image
+                  src="/avatars/kai-level-2.webp"
+                  alt={t("landing.hero.kai_alt")}
+                  width={503}
+                  height={512}
+                  priority
+                  sizes="(min-width: 1024px) 34vw, 62vw"
+                  className="home-kai-img"
+                />
+              </div>
+            </div>
+          </div>
+
+          <ul className="home-satellites" data-depth="1.6">
+            {SATELLITES.map((coach, i) => (
+              <li
+                key={coach.id}
+                className={`home-satellite-item home-satellite--${coach.id} home-enter`}
+                style={
+                  {
+                    "--coach": coach.color,
+                    "--d": `${640 + i * 90}ms`,
+                  } as React.CSSProperties
+                }
+              >
+                <a
+                  href="#coaches"
+                  className="home-satellite"
+                  aria-label={`${coach.name}, ${t(coachKey(coach.id, "role"))}`}
+                  onClick={() => requestCoach(COACH_ROSTER.indexOf(coach))}
+                >
+                  <span className="home-face">
+                    <Image
+                      src={publicAssetUrl(coach.face)}
+                      alt=""
+                      width={96}
+                      height={96}
+                      style={{ objectPosition: coach.facePosition }}
+                    />
+                  </span>
+                  <span className="home-satellite-text" aria-hidden>
+                    <span className="home-satellite-name">{coach.name}</span>
+                    <span className="home-satellite-role">{t(coachKey(coach.id, "role"))}</span>
+                  </span>
+                  <span className="home-satellite-bubble" aria-hidden>
+                    {t(coachKey(coach.id, "quote"))}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          {/* Shown by the motion layer only where tilt needs a permission tap (iOS). */}
+          <button type="button" className="home-motion-toggle" data-motion-toggle hidden>
+            <Smartphone className="h-4 w-4" aria-hidden />
+            {t("landing.hero.motion_toggle")}
+          </button>
+        </div>
       </div>
+
+      <a href="#about" className="home-scroll-cue" aria-label={t("landing.hero.scroll_down")}>
+        <span className="home-scroll-line" aria-hidden />
+      </a>
     </section>
   );
 }

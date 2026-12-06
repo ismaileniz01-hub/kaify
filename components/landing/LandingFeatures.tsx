@@ -1,18 +1,20 @@
 "use client";
 
-import { ScrollReveal } from "./ScrollReveal";
+import { useSyncExternalStore } from "react";
+import Image from "next/image";
 import { AnimatedStatGrid } from "./AnimatedStatGrid";
 import { WeeklyChart } from "@/components/analytics/WeeklyChart";
 import { MacroRing } from "@/components/analytics/MacroRing";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useLang } from "@/lib/lang-context";
+import { SAMPLE_STEPS } from "./sample-steps";
 
 function AnimatedMacros() {
   const { ref, visible } = useScrollReveal<HTMLDivElement>({ threshold: 0.3 });
   const { t } = useLang();
 
   return (
-    <div ref={ref} className="grid grid-cols-3 gap-2 sm:gap-6">
+    <div ref={ref} className="grid grid-cols-3 gap-2 sm:gap-4">
       <MacroRing label={t("macro.protein")} value="142g" percent={visible ? 72 : 0} color="#3b82f6" gradient="blue" />
       <MacroRing label={t("macro.carbs")} value="210g" percent={visible ? 55 : 0} color="#22c55e" gradient="green" />
       <MacroRing label={t("macro.fat")} value="58g" percent={visible ? 80 : 0} color="#f97316" gradient="orange" />
@@ -20,82 +22,70 @@ function AnimatedMacros() {
   );
 }
 
+const noSubscribe = () => () => {};
+
+/**
+ * True once hydrated. The chart formats weekdays and numbers with the
+ * visitor's language, which the static HTML cannot know, so the sample week
+ * is drawn only after hydration (the board starts below the fold, so the swap
+ * is never seen and causes no visible shift).
+ */
+function useHydrated() {
+  return useSyncExternalStore(noSubscribe, () => true, () => false);
+}
+
+/**
+ * The analytics story is told with the product's own components (StatCard,
+ * WeeklyChart, MacroRing) and a real screenshot of the app's home screen,
+ * laid out as one board that straightens as it scrolls into view.
+ */
 export function LandingFeatures() {
   const { t } = useLang();
+  const hydrated = useHydrated();
 
   return (
-    <section id="features" className="landing-section relative overflow-hidden">
-      <div className="landing-section-glow landing-section-glow--cyan" aria-hidden />
-
+    <section id="features" className="home-section home-features" aria-labelledby="home-features-title">
       <div className="landing-container">
-        <ScrollReveal className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-cyan-400/80">
-            {t("landing.features.eyebrow")}
-          </p>
-          <h2 className="landing-section-title mt-4">
+        <header className="home-head" data-reveal style={{ "--label-color": "#7cc4ff" } as React.CSSProperties}>
+          <p className="landing-label">{t("landing.features.eyebrow")}</p>
+          <h2 id="home-features-title" className="landing-display home-h2">
             {t("landing.features.headline")}{" "}
-            <span className="landing-gradient-text">
-              {t("landing.features.headline_accent")}
-            </span>
+            <span className="home-h2-soft">{t("landing.features.headline_accent")}</span>
           </h2>
-          <p className="mt-6 text-lg text-zinc-400">
-            {t("landing.features.description")}
-          </p>
-        </ScrollReveal>
+          <p className="landing-lead">{t("landing.features.description")}</p>
+        </header>
 
-        <div className="mt-12 grid items-start gap-8 sm:mt-20 lg:grid-cols-12">
-          <ScrollReveal className="lg:col-span-5" delay={0}>
-            <AnimatedStatGrid />
-          </ScrollReveal>
-
-          <ScrollReveal className="lg:col-span-7" delay={150} direction="right">
-            <div className="landing-feature-panel landing-feature-panel--animated">
-              <div className="mb-6 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-semibold text-white">
-                    {t("landing.features.weekly_activity")}
-                  </p>
-                  <p className="mt-1 text-xs text-zinc-500">
-                    {t("landing.features.average")}{" "}
-                    <span className="text-green-400">
-                      {t("landing.features.steps", { count: "5,957" })}
-                    </span>{" "}
-                    · {t("landing.features.up", { percent: 12 })}
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  {[
-                    t("landing.features.period.week"),
-                    t("landing.features.period.month"),
-                    t("landing.features.period.quarter"),
-                  ].map((label, i) => (
-                    <span
-                      key={label}
-                      className={`flex h-8 w-8 items-center justify-center rounded-full text-xs font-semibold transition-all duration-500 ${
-                        i === 0
-                          ? "bg-purple-600 text-white shadow-[0_0_20px_rgba(168,85,247,0.5)]"
-                          : "bg-white/5 text-zinc-500"
-                      }`}
-                    >
-                      {label}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <WeeklyChart />
+        <div className="home-board-scene" data-scene="board">
+          <div className="home-board" data-board>
+            <div className="home-board-col home-board-col--stats" data-layer="-1" data-explode>
+              <AnimatedStatGrid />
             </div>
-          </ScrollReveal>
-        </div>
 
-        <ScrollReveal className="mt-12" delay={200}>
-          <div className="landing-feature-panel landing-feature-panel--animated">
-            <p className="mb-6 text-sm font-semibold text-white">
-              {t("landing.features.daily_macros")}
-            </p>
-            <AnimatedMacros />
+            <div className="home-board-col home-board-col--phone" data-layer="0.6">
+              <div className="home-phone" data-phone>
+                <span className="home-phone-glare" aria-hidden />
+                <Image
+                  src="/marketing/app-home.webp"
+                  alt=""
+                  width={600}
+                  height={1067}
+                  sizes="(min-width: 1024px) 20vw, 60vw"
+                  className="home-phone-screen"
+                />
+              </div>
+            </div>
+
+            <div className="home-board-col home-board-col--charts" data-layer="-1.4">
+              <div className="home-weekly">
+                <WeeklyChart stepsData={hydrated ? SAMPLE_STEPS : undefined} />
+              </div>
+              <div className="home-macros">
+                <p className="home-macros-title">{t("landing.features.daily_macros")}</p>
+                <AnimatedMacros />
+              </div>
+            </div>
           </div>
-        </ScrollReveal>
-
+        </div>
       </div>
     </section>
   );

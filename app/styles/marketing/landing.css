@@ -1,9 +1,63 @@
-/* ===== LANDING PAGE ===== */
+/* ===== KAIFY MARKETING — DESIGN SYSTEM (shared by landing, pricing, signup, account) =====
+ *
+ * Palette ("night sky over a dragon's lair"):
+ *   abyss   #06030d  base — a violet black, never neutral grey
+ *   night   #0f0822  raised surfaces
+ *   ink     #f5f3ff  primary text
+ *   mist    #b9b2d4  secondary text (≥ 9:1 on abyss)
+ *   dim     #8f87ad  tertiary text (≥ 5.5:1 on abyss)
+ *   kai     #b48cff  brand violet (Kai)
+ *   ember   #ff8a3d  streak fire
+ * Coach accents: Alex #ff5c61 · Maya #3ddc97 · Leo #5aa9ff · Kai #b48cff
+ *
+ * Motion tokens follow one easing family: strong ease-out for entrances,
+ * ease-in-out for on-screen moves. Durations: press 140ms, hover 220ms,
+ * marketing reveals 0.9–1.1s.
+ */
+
+.landing-site {
+  --k-abyss: #06030d;
+  --k-night: #0f0822;
+  --k-deep: #160c30;
+  --k-ink: #f5f3ff;
+  --k-mist: #b9b2d4;
+  --k-dim: #8f87ad;
+  --k-kai: #b48cff;
+  --k-violet: #7c3aed;
+  --k-ember: #ff8a3d;
+  --k-gold: #ffc861;
+  --k-alex: #ff5c61;
+  --k-maya: #3ddc97;
+  --k-leo: #5aa9ff;
+  --k-line: rgba(196, 181, 253, 0.14);
+  --k-line-strong: rgba(196, 181, 253, 0.26);
+  --k-glass: rgba(22, 12, 48, 0.55);
+  --k-glass-hi: rgba(255, 255, 255, 0.06);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  /* A real spring (one overshoot, settles), sampled into linear(). */
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+
+  --font-flex: "Google Sans Flex Variable";
+  --font-display-stack: var(--font-flex), var(--font-text, var(--font-geist-sans)), system-ui, sans-serif;
+  --font-text-stack: var(--font-flex), var(--font-text, var(--font-geist-sans)), system-ui, sans-serif;
+
+  --fs-hero: clamp(2.35rem, 1.2rem + 4.6vw, 6rem);
+  --fs-h2: clamp(1.9rem, 1.15rem + 2.9vw, 4rem);
+  --fs-h3: clamp(1.3rem, 1.05rem + 0.9vw, 1.9rem);
+  --fs-lead: clamp(1.05rem, 0.98rem + 0.32vw, 1.28rem);
+
+  --gutter: clamp(1.1rem, 0.6rem + 2.4vw, 3rem);
+  --section-y: clamp(3.75rem, 2rem + 8vw, 11rem);
+  --nav-h: 4.75rem;
+}
 
 body:has(.landing-site) {
   display: block;
   min-height: 100dvh;
-  background: #050308;
+  background: #06030d;
 }
 
 html[data-cookie-banner="open"] .landing-site {
@@ -14,12 +68,24 @@ html[data-cookie-banner="open"] .phone-shell {
   padding-bottom: 7rem;
 }
 
+html:has(.landing-site) {
+  scroll-padding-top: var(--nav-h, 4.75rem);
+}
+
 .landing-site {
   width: 100%;
   min-height: 100dvh;
-  overflow-x: hidden;
-  background: #050308;
-  color: #fafafa;
+  overflow-x: clip;
+  background: var(--k-abyss);
+  color: var(--k-ink);
+  font-family: var(--font-text-stack);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+}
+
+.landing-site ::selection {
+  background: rgba(180, 140, 255, 0.35);
+  color: #fff;
 }
 
 .landing-site a,
@@ -29,46 +95,204 @@ html[data-cookie-banner="open"] .phone-shell {
 .landing-site textarea,
 .landing-site label {
   transition-property: color, background-color, border-color, box-shadow, opacity, transform;
-  transition-duration: 0.2s;
-  transition-timing-function: ease;
+  transition-duration: 0.22s;
+  transition-timing-function: var(--ease-out);
 }
 
 .landing-container {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 0 var(--gutter, 1rem);
 }
 
-@media (min-width: 768px) {
-  .landing-container {
-    padding: 0 1.5rem;
-  }
+/* Display type */
+.landing-display {
+  font-family: var(--font-display-stack);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-@media (min-width: 1024px) {
-  .landing-container {
-    padding: 0 2rem;
-  }
+/* Arabic-script languages are joined: tracking breaks the joins, and the display
+   face falls back to a system font with taller marks, so it needs more leading. */
+:root:is(:lang(ar), :lang(fa), :lang(ur)) .landing-site * {
+  letter-spacing: 0 !important;
 }
 
-/* Nav */
+:root:is(:lang(ar), :lang(fa), :lang(ur)) .landing-display {
+  line-height: 1.25;
+}
+
+/* A quiet label: sentence case, a short rule in the section colour. */
+.landing-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--label-color, var(--k-kai));
+}
+
+.landing-label::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.landing-lead {
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--k-mist);
+  max-width: 58ch;
+  text-wrap: pretty;
+}
+
+/* ===== Nav — a floating glass bar that condenses once you scroll ===== */
 .landing-nav {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: 100;
-  padding: max(0.85rem, var(--safe-top, env(safe-area-inset-top, 0px))) 0 0.85rem;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, border-color 0.4s ease;
+  padding: max(0.75rem, var(--safe-top, env(safe-area-inset-top, 0px))) 0 0;
+  pointer-events: none;
 }
 
-.landing-nav--scrolled {
-  background: rgba(8, 4, 18, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(168, 85, 247, 0.12);
-  padding: max(0.7rem, var(--safe-top, env(safe-area-inset-top, 0px))) 0 0.7rem;
+.landing-nav-bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.6rem;
+  padding: 0.45rem 0.5rem 0.45rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 1.4rem;
+  transition:
+    background-color 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out);
+}
+
+.landing-nav--scrolled .landing-nav-bar {
+  background: rgba(12, 6, 26, 0.72);
+  border-color: var(--k-line);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.landing-brand {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  border-radius: 0.9rem;
+  color: var(--k-ink);
+  text-decoration: none;
+}
+
+.landing-brand img {
+  flex-shrink: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.8rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 26px rgba(124, 58, 237, 0.45);
+}
+
+.landing-brand-word {
+  font-family: var(--font-display-stack);
+  font-size: 1.02rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.landing-brand:focus-visible {
+  outline: 2px solid var(--k-kai);
+  outline-offset: 4px;
+}
+
+/* Display lives here, not in Tailwind's hidden/lg: utilities: unlayered CSS
+   outranks the utilities layer, so both must be stated in one place. */
+.landing-nav-links {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 0.15rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+}
+
+.landing-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  color: var(--k-mist);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-nav-link:hover,
+.landing-nav-link[aria-current="true"],
+.landing-nav-link[aria-current="page"] {
+  color: var(--k-ink);
+}
+
+.landing-nav-link[aria-current="true"]::after,
+.landing-nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 50% 0.3rem;
+  width: 1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--k-kai);
+  transform: translateX(-50%);
+}
+
+.landing-nav-link:focus-visible {
+  outline: 2px solid var(--k-kai);
+  outline-offset: 1px;
+}
+
+.landing-nav-actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.landing-nav-signin {
+  display: none;
+  min-height: 2.75rem;
+  align-items: center;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  color: var(--k-mist);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.landing-nav-signin:hover {
+  color: var(--k-ink);
+}
+
+@media (min-width: 640px) {
+  .landing-nav-signin {
+    display: inline-flex;
+  }
 }
 
 .landing-menu-toggle {
@@ -77,11 +301,25 @@ html[data-cookie-banner="open"] .phone-shell {
   justify-content: center;
   width: 2.75rem;
   height: 2.75rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0.85rem;
+  border: 1px solid var(--k-line-strong, rgba(255, 255, 255, 0.12));
+  border-radius: 0.95rem;
   background: rgba(255, 255, 255, 0.05);
   color: white;
   cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .landing-nav-links {
+    display: flex;
+  }
+
+  .landing-menu-toggle {
+    display: none;
+  }
+}
+
+.landing-menu-toggle:active {
+  transform: scale(0.96);
 }
 
 .landing-menu-toggle:focus-visible {
@@ -90,22 +328,38 @@ html[data-cookie-banner="open"] .phone-shell {
 }
 
 .landing-mobile-menu {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(8, 4, 18, 0.97);
+  pointer-events: auto;
+  margin: 0.6rem var(--gutter, 1rem) 0;
+  border: 1px solid var(--k-line, rgba(255, 255, 255, 0.08));
+  border-radius: 1.4rem;
+  background: rgba(10, 5, 22, 0.97);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
   backdrop-filter: blur(20px);
-  max-height: min(78dvh, calc(100dvh - 4.5rem));
+  max-height: min(78dvh, calc(100dvh - 6rem));
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  transform-origin: top right;
+  animation: landing-menu-in 0.32s var(--ease-drawer, ease) both;
+}
+
+@keyframes landing-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
 }
 
 .landing-mobile-link {
   display: flex;
   align-items: center;
-  min-height: 2.75rem;
-  padding: 0.7rem 0.35rem;
-  color: rgb(228 228 231);
-  font-size: 1rem;
-  font-weight: 600;
+  min-height: 3rem;
+  padding: 0.7rem 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  color: rgb(236 233 250);
+  font-family: var(--font-display-stack);
+  font-size: 1.15rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -119,7 +373,7 @@ html[data-cookie-banner="open"] .phone-shell {
   max-width: 16rem;
   min-height: 2.5rem;
   padding: 0.4rem 0.7rem;
-  border-radius: 0.75rem;
+  border-radius: 0.85rem;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(12, 8, 22, 0.9);
   color: rgb(228 228 231);
@@ -129,9 +383,10 @@ html[data-cookie-banner="open"] .phone-shell {
 @media (min-width: 1024px) {
   .landing-lang-select {
     width: auto;
-    max-width: 11.5rem;
-    min-height: 2.4rem;
+    max-width: 10.5rem;
+    min-height: 2.5rem;
     font-size: 0.8rem;
+    border-radius: 999px;
   }
 }
 
@@ -153,11 +408,10 @@ html[data-cookie-banner="open"] .phone-shell {
   align-items: center;
   padding: 0.25rem 0.7rem;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #10b981, #16a34a);
-  font-size: 0.65rem;
+  background: linear-gradient(90deg, #047857, #15803d);
+  font-size: 0.7rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
   color: white;
 }
 
@@ -165,6 +419,7 @@ html[data-cookie-banner="open"] .phone-shell {
   scroll-margin-top: 5.25rem;
 }
 
+/* ===== Account menu (signed-in nav) ===== */
 .landing-account {
   position: relative;
 }
@@ -268,158 +523,136 @@ html[data-cookie-banner="open"] .phone-shell {
   color: rgb(254 202 202);
 }
 
-/* Buttons */
+/* ===== Buttons ===== */
 .landing-btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.65rem 1.5rem;
+  gap: 0.55rem;
+  padding: 0.65rem 1.45rem;
   border-radius: 9999px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: -0.005em;
   text-decoration: none;
   cursor: pointer;
   border: none;
   min-height: 48px;
+  isolation: isolate;
 }
 
 .landing-btn--lg {
-  padding: 0.9rem 2rem;
+  padding: 0.95rem 1.9rem;
   font-size: 1rem;
-  min-height: 52px;
-}
-
-@media (max-width: 767px) {
-  .landing-btn {
-    padding: 0.75rem 1.75rem;
-    min-height: 48px;
-  }
-  
-  .landing-btn--lg {
-    padding: 1rem 2.25rem;
-    min-height: 52px;
-    font-size: 1.05rem;
-  }
+  min-height: 56px;
 }
 
 .landing-btn--primary {
   background: #7c3aed; /* solid fallback — AAA 7.3:1 contrast vs white */
-  /* K-127: the gradient started at #a855f7 (3.96:1 with white); every stop
-     now keeps white text above 4.5:1. */
+  /* K-127: every gradient stop keeps white text above 4.5:1. */
   background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 55%, #5b21b6 100%);
   color: white;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   box-shadow:
-    0 0 32px rgba(168, 85, 247, 0.4),
-    0 4px 16px rgba(0, 0, 0, 0.3),
-    0 0 0 1px rgba(255, 255, 255, 0.15);
+    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
+    0 10px 30px rgba(109, 40, 217, 0.45),
+    0 0 60px rgba(180, 140, 255, 0.25);
+}
+
+/* A light sweep travels across the primary button on hover. */
+.landing-btn--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  background-size: 250% 100%;
+  background-position: 120% 0;
+  transition: background-position 0.7s var(--ease-out, ease);
 }
 
 .landing-btn--primary:hover {
   box-shadow:
-    0 0 48px rgba(168, 85, 247, 0.55),
-    0 8px 24px rgba(0, 0, 0, 0.4),
-    0 0 0 1px rgba(255, 255, 255, 0.25);
-  transform: translateY(-1px);
-  filter: brightness(1.06);
+    0 0 0 1px rgba(255, 255, 255, 0.26) inset,
+    0 14px 36px rgba(109, 40, 217, 0.55),
+    0 0 80px rgba(180, 140, 255, 0.35);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .landing-btn--primary:hover::after {
+    background-position: -20% 0;
+  }
+}
+
+.landing-btn:active,
 .landing-btn--primary:active {
   transform: scale(0.97);
 }
 
 .landing-btn:focus-visible {
-  outline: 2px solid #a855f7;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.3);
-}
-
-.landing-btn--ghost:focus-visible {
-  outline: 2px solid #a855f7;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(168, 85, 247, 0.2);
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
 }
 
 .landing-btn--ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   color: white;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(10px);
 }
 
 .landing-btn--ghost:hover {
   background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(168, 85, 247, 0.3);
+  border-color: rgba(196, 181, 253, 0.45);
 }
 
-/* Hero */
+/* Magnetic buttons move as one: a wrapper takes the pull, the button keeps its press. */
+.landing-magnet {
+  display: inline-flex;
+  will-change: transform;
+}
+
+/* ===== Shared hero bits (pricing, account, signup) ===== */
 .landing-hero-glow {
   position: absolute;
   inset: 0;
   background:
     radial-gradient(ellipse 60% 50% at 50% 0%, rgba(168, 85, 247, 0.2), transparent),
-    radial-gradient(ellipse 40% 30% at 80% 60%, rgba(6, 182, 212, 0.08), transparent);
+    radial-gradient(ellipse 40% 30% at 80% 60%, rgba(90, 169, 255, 0.08), transparent);
   pointer-events: none;
 }
 
 .landing-hero-title {
-  font-size: clamp(2rem, 7vw, 4.25rem);
-  font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display-stack, inherit);
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
   color: white;
+  text-wrap: balance;
 }
 
 .landing-gradient-text {
-  background: linear-gradient(135deg, #e9d5ff 0%, #c084fc 40%, #a855f7 70%, #06b6d4 100%);
+  background: linear-gradient(120deg, #f3e8ff 0%, #c4a6ff 45%, #9f7aea 75%, #7cc4ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-.landing-kai-float {
-  animation: landing-float 5s ease-in-out infinite;
-}
+/* Laptop widths: the link row needs the room, so the wordmark steps aside. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .landing-nav .landing-brand-word {
+    display: none;
+  }
 
-@keyframes landing-float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-16px); }
-}
-
-.landing-kai-aura {
-  position: absolute;
-  inset: -20%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 65%);
-  animation: landing-aura-pulse 3s ease-in-out infinite;
-  pointer-events: none;
-}
-
-.landing-kai-aura--large {
-  inset: -30%;
-  background: radial-gradient(circle, rgba(168, 85, 247, 0.25) 0%, rgba(6, 182, 212, 0.1) 40%, transparent 70%);
-}
-
-@keyframes landing-aura-pulse {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.08); }
-}
-
-.landing-scroll-hint {
-  animation: landing-bounce 2s ease-in-out infinite;
-}
-
-@keyframes landing-bounce {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(8px); }
-}
-
-@media (min-width: 1024px) {
-  .landing-scroll-hint {
-    animation-name: landing-bounce-centered;
+  .landing-nav-link {
+    padding: 0 0.7rem;
   }
 }
 
-@keyframes landing-bounce-centered {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(8px); }
+@media (max-width: 380px) {
+  .landing-nav .landing-brand-word {
+    display: none;
+  }
 }

@@ -3,15 +3,15 @@
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Minus, Sparkles, Shield, Zap, Crown } from "lucide-react";
+import { Check, Crown, Gift, Minus, RefreshCcw, Shield, Sparkles, Zap } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
-import { ScrollReveal } from "./ScrollReveal";
-import { FloatingOrbs } from "./FloatingOrbs";
-import { StoreDownloadButtons } from "./StoreDownloadButtons";
 import { PlanSavingsCard } from "./PlanSavingsCard";
 import { PricingBillingToggle } from "./PricingBillingToggle";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
+import { PricingHero } from "./pricing/PricingHero";
+import { PricingFinale } from "./pricing/PricingFinale";
+import { usePlanCarousel } from "./pricing/use-plan-carousel";
+import { LandingMotion } from "./motion/LandingMotion";
 import { InlineAlert } from "@/components/InlineAlert";
 import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
@@ -35,6 +35,14 @@ import {
   type PlanId,
   type PricingPlan,
 } from "@/lib/marketing/pricing-plans";
+
+/** Phones open the plan row on the recommended plan. */
+const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular));
+
+/** The same price as a daily amount (a year of months over 365 days). */
+function perDay(monthly: number) {
+  return Math.round(((monthly * 12) / 365) * 100) / 100;
+}
 
 function FeatureValue({
   value,
@@ -62,20 +70,16 @@ function FeatureValue({
     );
   }
   return (
-    <span
-      className={`text-sm font-medium ${
-        emphasize ? "text-white" : "text-zinc-200"
-      }`}
-    >
+    <span className={`pp-value ${emphasize ? "pp-value--strong" : ""}`}>
       {value}
     </span>
   );
 }
 
 function PlanIcon({ id }: { id: PlanId }) {
-  if (id === "premium") return <Crown className="h-5 w-5 text-amber-400" />;
-  if (id === "pro") return <Zap className="h-5 w-5 text-purple-300" />;
-  return <Sparkles className="h-5 w-5 text-zinc-400" />;
+  if (id === "premium") return <Crown className="h-5 w-5" />;
+  if (id === "pro") return <Zap className="h-5 w-5" />;
+  return <Sparkles className="h-5 w-5" />;
 }
 
 /** `/pricing?checkout=<plan>` (app hand-off) continues on the Creem checkout page. */
@@ -238,6 +242,7 @@ export function PricingPage() {
     setNeedsStepUp,
     portalError,
   } = useBillingPortal();
+  const { trackRef, active, goTo } = usePlanCarousel(PRICING_PLANS.length, POPULAR_INDEX);
 
   // Defense in depth: middleware and NativeAppEntry send the store app to
   // /login. Browsers get the full page in the server HTML (K-083): only a
@@ -251,7 +256,7 @@ export function PricingPage() {
   }
 
   return (
-    <div className="landing-site">
+    <div className="landing-site pp">
       <ProductEventBeacon name="acquisition.pricing_viewed" page="pricing" />
       <Suspense fallback={null}>
         <WebCheckoutReturn />
@@ -261,53 +266,30 @@ export function PricingPage() {
       </Suspense>
       <LandingNav pricingPage />
       <main>
-        <section className="pricing-hero relative overflow-hidden pb-8 pt-28 sm:pt-36">
-          <div className="absolute inset-0">
-            <FitnessWallpaper softVignette />
-          </div>
-          <FloatingOrbs />
-          <div className="landing-hero-glow" aria-hidden />
+        <PricingHero />
 
-          <div className="landing-container relative z-10">
-            <ScrollReveal>
-              <p className="mb-4 text-center text-sm font-semibold uppercase tracking-[0.28em] text-purple-300/80">
-                {t("pricing.hero.eyebrow")}
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={100}>
-              <h1 className="landing-hero-title text-center">
-                {t("pricing.hero.title")}
-                <br />
-                <span className="landing-gradient-text">
-                  {t("pricing.hero.title_accent")}
-                </span>
-              </h1>
-            </ScrollReveal>
-            <ScrollReveal delay={180}>
-              <p className="mx-auto mt-6 max-w-2xl text-center text-lg leading-relaxed text-zinc-400">
-                {t("pricing.hero.description")}
-              </p>
-            </ScrollReveal>
-            <ScrollReveal delay={260}>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-500">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                  <Shield className="h-4 w-4 text-emerald-400" />
-                  {t("pricing.hero.secure_checkout")}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2">
-                  <Sparkles className="h-4 w-4 text-purple-400" />
-                  {t("pricing.hero.includes_kai")}
-                </span>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
-
-        <section className="landing-section !pt-4">
+        <section id="plans" className="pp-plans" aria-labelledby="pp-plans-title">
+          <h2 id="pp-plans-title" className="sr-only">
+            {t("pricing.plans.pick")}
+          </h2>
           <div className="landing-container">
-            <ScrollReveal className="flex justify-center">
+            <div className="pp-controls">
               <PricingBillingToggle value={billingInterval} onChange={setBillingInterval} />
-            </ScrollReveal>
+              <div className="pp-picker" role="group" aria-label={t("pricing.plans.pick")}>
+                {PRICING_PLANS.map((plan, index) => (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    className="pp-picker-btn"
+                    data-plan={plan.id}
+                    aria-pressed={index === active}
+                    onClick={() => goTo(index)}
+                  >
+                    {t(`pricing.plan.${plan.id}.name`)}
+                  </button>
+                ))}
+              </div>
+            </div>
 
             {(portalError || needsStepUp) && (
               <div className="mx-auto mt-6 max-w-lg">
@@ -328,165 +310,157 @@ export function PricingPage() {
               </div>
             )}
 
-            <div className="pricing-cards mt-10">
+            <div className="pricing-cards pp-cards" ref={trackRef}>
               {PRICING_PLANS.map((plan, index) => {
                 const display = getDisplayPrice(plan, billingInterval);
+                const planName = t(`pricing.plan.${plan.id}.name`);
                 return (
-                  <ScrollReveal key={plan.id} delay={index * 120} direction="up">
-                    <div className="pricing-plan-column">
-                      <article
-                        className={`pricing-card pricing-card--${plan.accent} ${
-                          plan.popular ? "pricing-card--popular" : ""
-                        }`}
-                      >
-                        {plan.popular && (
-                          <div className="pricing-popular-badge">
-                            <Zap className="h-3.5 w-3.5" />
-                            {t("landing.pricing.most_popular")}
-                          </div>
-                        )}
+                  <div
+                    key={plan.id}
+                    className="pricing-plan-column"
+                    data-plan-column
+                    data-active={index === active}
+                    data-reveal
+                  >
+                    <article
+                      className={`pp-plan pp-plan--${plan.id}`}
+                      data-popular={plan.popular ? "true" : undefined}
+                      data-tilt
+                      aria-labelledby={`pp-plan-${plan.id}`}
+                    >
+                      <span className="pp-plan-shine" aria-hidden />
+                      {plan.popular && (
+                        <div className="pricing-popular-badge">
+                          <Zap className="h-3.5 w-3.5" aria-hidden />
+                          {t("landing.pricing.most_popular")}
+                        </div>
+                      )}
+
+                      <header className="pp-plan-head">
+                        <span className="pp-plan-icon" aria-hidden>
+                          <PlanIcon id={plan.id} />
+                        </span>
+                        <div>
+                          <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
+                            {planName}
+                          </h3>
+                          <p className="pp-plan-tagline">{t(`pricing.plan.${plan.id}.tagline`)}</p>
+                        </div>
                         {billingInterval === "yearly" && (
-                          <div className="pricing-year-free-badge">
-                            {t("pricing.one_month_free")}
-                          </div>
+                          <span className="pricing-year-free-badge">{t("pricing.one_month_free")}</span>
                         )}
+                      </header>
 
-                        <div className="pricing-card-header">
-                          <div className="flex items-center gap-2">
-                            <PlanIcon id={plan.id} />
-                            <h2 className="text-xl font-bold text-white">
-                              {t(`pricing.plan.${plan.id}.name`)}
-                            </h2>
-                          </div>
-                          <p className="mt-1 text-xs font-semibold uppercase tracking-wider text-zinc-500">
-                            {t(`pricing.plan.${plan.id}.tagline`)}
-                          </p>
-                        </div>
+                      <div className="pp-price">
+                        {billingInterval === "yearly" && (
+                          <s className="pp-price-was" aria-hidden>
+                            {formatPrice(plan.priceMonthly)}
+                          </s>
+                        )}
+                        <span key={billingInterval} className="pricing-amount pp-amount">
+                          {formatPrice(display.amount)}
+                        </span>
+                        <span className="pp-price-unit">/ {t("pricing.unit.month")}</span>
+                      </div>
+                      <p className="pp-per-day">
+                        {t("pricing.per_day", { amount: formatPrice(perDay(display.amount)) })}
+                      </p>
+                      <p className="pp-billed">
+                        {billingInterval === "monthly"
+                          ? t("pricing.billed_monthly")
+                          : t("pricing.billed_yearly_note", {
+                              amount: formatPrice(
+                                plan.priceYearlyTotal ?? plan.priceMonthly * 11,
+                              ),
+                            })}
+                      </p>
 
-                        <div className="pricing-card-price">
-                          <span className="pricing-amount">{formatPrice(display.amount)}</span>
-                          <span className="text-sm text-zinc-500">
-                            / {t("pricing.unit.month")}
-                          </span>
-                        </div>
-                        <p className="mt-1 text-xs text-zinc-500">
-                          {billingInterval === "monthly"
-                            ? t("pricing.billed_monthly")
-                            : t("pricing.billed_yearly_note", {
-                                amount: formatPrice(
-                                  plan.priceYearlyTotal ?? plan.priceMonthly * 11,
-                                ),
-                              })}
-                        </p>
-                        <p className="mt-1 text-xs text-zinc-500">
-                          {t("pricing.depends_on_region")}
-                        </p>
+                      <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
 
-                        <p className="mt-4 text-sm leading-relaxed text-zinc-400">
-                          {t(`pricing.plan.${plan.id}.description`)}
-                        </p>
-
-                        <ul className="mt-6 flex flex-1 flex-col gap-2.5">
-                          {plan.perks.map((_, perkIndex) => (
-                            <li
-                              key={`${plan.id}-${perkIndex}`}
-                              className="flex items-start gap-2 text-sm text-zinc-300"
-                            >
-                              <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                              <span>
-                                {t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}
-                              </span>
-                            </li>
-                          ))}
-                        </ul>
-
+                      <span className="landing-magnet pp-plan-cta" data-magnetic>
                         <PlanCheckoutButton
                           plan={plan}
                           interval={billingInterval}
                           hasPlan={hasPlan}
                           onManagePlan={() => void openPortal()}
-                          className={`landing-btn mt-8 w-full ${
-                            plan.popular ? "landing-btn--primary" : "landing-btn--ghost"
+                          className={`landing-btn landing-btn--lg w-full ${
+                            plan.popular ? "landing-btn--primary" : "landing-btn--ghost pp-btn-plan"
                           } ${portalLoading && hasPlan ? "opacity-70" : ""}`}
                         >
                           {plan.popular
                             ? t("pricing.cta.start_pro")
-                            : t("pricing.cta.get_plan", {
-                                plan: t(`pricing.plan.${plan.id}.name`),
-                              })}
+                            : t("pricing.cta.get_plan", { plan: planName })}
                         </PlanCheckoutButton>
-                      </article>
+                      </span>
 
-                      <PlanSavingsCard plan={plan} interval={billingInterval} />
-                    </div>
-                  </ScrollReveal>
+                      <ul className="pp-perks">
+                        {plan.perks.map((_, perkIndex) => (
+                          <li key={`${plan.id}-${perkIndex}`} data-lead={perkIndex === 0 && plan.id !== "essential"}>
+                            <span className="pp-perk-check" aria-hidden>
+                              <Check className="h-3.5 w-3.5" strokeWidth={3} />
+                            </span>
+                            <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="pp-region">{t("pricing.depends_on_region")}</p>
+                    </article>
+
+                    <PlanSavingsCard plan={plan} interval={billingInterval} />
+                  </div>
                 );
               })}
             </div>
 
-            <ScrollReveal delay={200} className="mx-auto mt-10 max-w-3xl">
-              <div className="rounded-2xl border border-white/10 bg-white/[0.03] px-5 py-4 text-sm leading-relaxed text-zinc-400">
-                <p>{t("pricing.legal_disclosure")}</p>
-                <p className="mt-2 text-xs text-zinc-500">
-                  {t("pricing.health_warning_short")}
-                </p>
-                <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
-                  <a
-                    href={PAYMENT_BUYER_TERMS_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400/90 underline-offset-2 hover:underline"
-                  >
-                    {t("pricing.payment_buyer_terms")}
-                  </a>
-                  <a
-                    href={REFUND_PATH}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400/90 underline-offset-2 hover:underline"
-                  >
-                    {t("legal.refund")}
-                  </a>
-                  <a
-                    href={PAYMENT_PRIVACY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-emerald-400/90 underline-offset-2 hover:underline"
-                  >
-                    {t("pricing.payment_privacy")}
-                  </a>
-                  <Link
-                    href="/terms"
-                    className="text-emerald-400/90 underline-offset-2 hover:underline"
-                  >
-                    {t("legal.terms")}
-                  </Link>
-                  <Link
-                    href="/disclaimer"
-                    className="text-emerald-400/90 underline-offset-2 hover:underline"
-                  >
-                    {t("legal.disclaimer")}
-                  </Link>
-                </p>
-              </div>
-            </ScrollReveal>
+            <ul className="pp-trust pp-trust--row" data-reveal>
+              <li>
+                <Shield className="h-4 w-4" aria-hidden />
+                {t("pricing.hero.secure_checkout")}
+              </li>
+              <li>
+                <RefreshCcw className="h-4 w-4" aria-hidden />
+                {t("pricing.trust.cancel")}
+              </li>
+              <li>
+                <Gift className="h-4 w-4" aria-hidden />
+                {t("pricing.yearly")} · {t("pricing.one_month_free")}
+              </li>
+              <li>
+                <Sparkles className="h-4 w-4" aria-hidden />
+                {t("pricing.hero.includes_kai")}
+              </li>
+            </ul>
+
+            <div className="pp-legal" data-reveal>
+              <p>{t("pricing.legal_disclosure")}</p>
+              <p className="pp-legal-warning">{t("pricing.health_warning_short")}</p>
+              <p className="pp-legal-links">
+                <a href={PAYMENT_BUYER_TERMS_URL} target="_blank" rel="noopener noreferrer">
+                  {t("pricing.payment_buyer_terms")}
+                </a>
+                <a href={REFUND_PATH} target="_blank" rel="noopener noreferrer">
+                  {t("legal.refund")}
+                </a>
+                <a href={PAYMENT_PRIVACY_URL} target="_blank" rel="noopener noreferrer">
+                  {t("pricing.payment_privacy")}
+                </a>
+                <Link href="/terms">{t("legal.terms")}</Link>
+                <Link href="/disclaimer">{t("legal.disclaimer")}</Link>
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="landing-section">
+        <section id="compare" className="home-section pp-compare" aria-labelledby="pp-compare-title">
           <div className="landing-container">
-            <ScrollReveal>
-              <div className="text-center">
-                <h2 className="landing-section-title">
-                  {t("pricing.comparison.title")}
-                </h2>
-                <p className="mx-auto mt-4 max-w-xl text-zinc-400">
-                  {t("pricing.comparison.description")}
-                </p>
-              </div>
-            </ScrollReveal>
+            <header className="home-head home-head--center" data-reveal>
+              <h2 id="pp-compare-title" className="landing-display home-h2">
+                {t("pricing.comparison.title")}
+              </h2>
+              <p className="landing-lead">{t("pricing.comparison.description")}</p>
+            </header>
 
-            <ScrollReveal delay={120} className="mt-12">
+            <div data-reveal>
               {/* K-128: a scrollable region keyboard users can focus and scroll. */}
               <div
                 className="pricing-table-wrap"
@@ -513,6 +487,7 @@ export function PricingPage() {
                       <tr
                         key={row.label}
                         className={row.highlight ? "pricing-row--highlight" : undefined}
+                        data-row
                       >
                         <th scope="row">
                           {t(`pricing.comparison.row.${rowIndex}.label`)}
@@ -557,46 +532,22 @@ export function PricingPage() {
                   </tbody>
                 </table>
               </div>
-              <p className="mt-4 text-center text-sm text-zinc-500">
-                {t("pricing.depends_on_region")}
-              </p>
-            </ScrollReveal>
+              <p className="pp-region pp-region--center">{t("pricing.depends_on_region")}</p>
+            </div>
           </div>
         </section>
 
-        <section className="landing-section !pb-20">
-          <div className="landing-container">
-            <ScrollReveal direction="scale">
-              <div className="landing-cta-panel pricing-final-cta">
-                <div className="landing-cta-glow" aria-hidden />
-                <h2 className="text-center text-3xl font-bold text-white md:text-4xl">
-                  {t("pricing.final.title")}
-                </h2>
-                <p className="mx-auto mt-4 max-w-lg text-center text-lg text-zinc-400">
-                  {t("pricing.final.description")}
-                </p>
-                <div className="mt-10">
-                  <StoreDownloadButtons />
-                </div>
-                <div className="mt-6 flex justify-center">
-                  <Link href="/" className="landing-btn landing-btn--ghost">
-                    {t("pricing.final.back_home")}
-                  </Link>
-                </div>
-                <p className="mt-6 text-center text-xs text-zinc-600">
-                  {t("pricing.final.disclaimer", {
-                    interval:
-                      billingInterval === "yearly"
-                        ? t("pricing.yearly").toLocaleLowerCase(lang)
-                        : t("pricing.monthly").toLocaleLowerCase(lang),
-                  })}
-                </p>
-              </div>
-            </ScrollReveal>
-          </div>
-        </section>
+        <PricingFinale
+          disclaimer={t("pricing.final.disclaimer", {
+            interval:
+              billingInterval === "yearly"
+                ? t("pricing.yearly").toLocaleLowerCase(lang)
+                : t("pricing.monthly").toLocaleLowerCase(lang),
+          })}
+        />
       </main>
       <LandingFooter />
+      <LandingMotion />
     </div>
   );
 }

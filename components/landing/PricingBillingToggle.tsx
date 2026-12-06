@@ -8,6 +8,7 @@ type Props = {
   onChange: (interval: BillingInterval) => void;
 };
 
+/** Two equal halves and a pill that slides to the chosen one; the yearly gift floats above. */
 export function PricingBillingToggle({ value, onChange }: Props) {
   const { t } = useLang();
 
@@ -16,7 +17,9 @@ export function PricingBillingToggle({ value, onChange }: Props) {
       className="pricing-billing-toggle"
       role="group"
       aria-label={t("pricing.billing_period")}
+      data-value={value}
     >
+      <span className="pricing-billing-toggle__pill" aria-hidden />
       <button
         type="button"
         className={`pricing-billing-toggle__btn ${

@@ -1,0 +1,714 @@
+/* ===== PRICING PAGE (.pp) =====
+ * The homepage language applied to the plans: the same sky, display type and
+ * motion layer. Each plan carries one accent (--a / --a2): Essential violet,
+ * Pro ember (the recommended plan, with a living rim), Premium gold.
+ * Everything is scoped to .pp so the shared pricing classes in account.css
+ * stay as they are for any other page.
+ */
+
+@property --pp-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---- Hero: short, centred, the plans one thumb away ---- */
+.pp .pp-hero.home-hero {
+  display: block;
+  min-height: auto;
+  padding-top: calc(var(--nav-h) + clamp(1.5rem, 1rem + 3vw, 4.5rem));
+  padding-bottom: clamp(2rem, 1.25rem + 3vw, 4.5rem);
+}
+
+.pp-hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.pp .pp-hero-title {
+  max-width: 18ch;
+  font-size: clamp(2.3rem, 1rem + 5vw, 5.2rem);
+}
+
+.pp-hero-desc {
+  max-width: 54ch;
+  margin-top: clamp(1rem, 0.8rem + 0.8vw, 1.6rem);
+}
+
+.pp-team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: clamp(1.25rem, 1rem + 1vw, 2rem);
+  padding: 0.45rem 1.1rem 0.45rem 0.55rem;
+  border-radius: 9999px;
+  border: 1px solid var(--k-line);
+  background: var(--k-glass);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+.pp-team-faces {
+  display: flex;
+}
+
+.pp .pp-team-face {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-inline-start: -0.6rem;
+  animation: pp-bob 3.2s ease-in-out calc(var(--i, 0) * -0.45s) infinite;
+}
+
+.pp .pp-team-face:first-child {
+  margin-inline-start: 0;
+}
+
+@keyframes pp-bob {
+  50% { transform: translateY(-3px); }
+}
+
+.pp-team-text {
+  font-size: 0.88rem;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--k-mist);
+  text-align: start;
+}
+
+.pp-trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pp-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid var(--k-line);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--k-mist);
+}
+
+.pp-trust li svg {
+  flex-shrink: 0;
+  color: var(--k-maya);
+}
+
+.pp-hero-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  margin-top: 1.25rem;
+  font-size: 0.95rem;
+  font-weight: 750;
+  color: var(--k-ink);
+}
+
+.pp-hero-jump svg {
+  animation: pp-nudge 1.8s ease-in-out infinite;
+}
+
+.pp-hero-jump:focus-visible {
+  outline: 2px solid var(--k-kai);
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+@keyframes pp-nudge {
+  50% { transform: translateY(4px); }
+}
+
+/* ---- Plans ---- */
+.pp-plans {
+  position: relative;
+  padding-bottom: var(--section-y);
+  scroll-margin-top: calc(var(--nav-h) - 0.5rem);
+}
+
+.pp-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.75rem;
+}
+
+/* Billing toggle: two equal halves, a pill that slides on a spring. */
+.pp .pricing-billing-toggle {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: min(23rem, 100%);
+  padding: 0.35rem;
+  border-color: var(--k-line-strong);
+  background: rgba(15, 8, 34, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+}
+
+.pricing-billing-toggle__pill {
+  position: absolute;
+  inset-block: 0.35rem;
+  inset-inline-start: 0.35rem;
+  width: calc(50% - 0.35rem);
+  border-radius: 9999px;
+  background: linear-gradient(120deg, #8c52ff, #b48cff);
+  box-shadow: 0 6px 24px rgba(140, 82, 255, 0.5);
+  transition:
+    transform 0.6s var(--spring),
+    background 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+.pricing-billing-toggle[data-value="yearly"] .pricing-billing-toggle__pill {
+  transform: translateX(100%);
+  background: linear-gradient(120deg, #24b377, #3ddc97);
+  box-shadow: 0 6px 24px rgba(61, 220, 151, 0.45);
+}
+
+[dir="rtl"] .pricing-billing-toggle[data-value="yearly"] .pricing-billing-toggle__pill {
+  transform: translateX(-100%);
+}
+
+.pp .pricing-billing-toggle__btn {
+  position: relative;
+  z-index: 1;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0 1rem;
+  font-size: 0.95rem;
+  font-weight: 750;
+  color: var(--k-mist);
+  background: none;
+  box-shadow: none;
+}
+
+.pp .pricing-billing-toggle__btn--active {
+  color: #fff;
+  background: none;
+  box-shadow: none;
+}
+
+.pp .pricing-billing-toggle__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: -3px;
+}
+
+.pp .pricing-billing-toggle__badge {
+  position: absolute;
+  top: -0.95rem;
+  inset-inline-end: -0.35rem;
+  padding: 0.2rem 0.55rem;
+  border: 0;
+  font-size: 0.62rem;
+  font-weight: 850;
+  white-space: nowrap;
+  color: #05230f;
+  background: linear-gradient(135deg, #a7f3d0, #3ddc97);
+  box-shadow: 0 6px 18px rgba(61, 220, 151, 0.45);
+  animation: pp-gift 2.6s var(--ease-in-out) infinite;
+}
+
+@keyframes pp-gift {
+  0%, 70%, 100% { transform: rotate(0deg) scale(1); }
+  78% { transform: rotate(-6deg) scale(1.08); }
+  86% { transform: rotate(5deg) scale(1.08); }
+}
+
+/* Plan picker (phones): follows the swipe row. */
+.pp-picker {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 9999px;
+  border: 1px solid var(--k-line);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.pp-picker-btn {
+  min-height: 2.5rem;
+  padding: 0 1rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--k-dim);
+  transition: color 0.25s ease, background 0.25s ease;
+}
+
+.pp-picker-btn[aria-pressed="true"] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pp-picker-btn[data-plan="pro"][aria-pressed="true"] {
+  background: linear-gradient(120deg, rgba(255, 138, 61, 0.35), rgba(255, 92, 97, 0.35));
+}
+
+.pp-picker-btn[data-plan="premium"][aria-pressed="true"] {
+  background: rgba(255, 200, 97, 0.2);
+}
+
+.pp-picker-btn:focus-visible {
+  outline: 2px solid var(--k-kai);
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .pp-picker {
+    display: none;
+  }
+}
+
+.pp .pp-cards {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 2.25rem;
+  align-items: start;
+}
+
+.pp .pricing-plan-column {
+  gap: 0.85rem;
+  height: auto;
+}
+
+@media (min-width: 1024px) {
+  .pp .pp-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    margin-top: 3rem;
+  }
+
+  .pp .pricing-plan-column {
+    height: 100%;
+  }
+}
+
+/* Phones and tablets: a swipe row that opens on Pro, the neighbours peeking in. */
+@media (max-width: 1023px) {
+  .pp .pp-cards {
+    display: flex;
+    gap: 0.85rem;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 1.25rem var(--gutter) 0.5rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+  }
+
+  .pp .pp-cards::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pp .pricing-plan-column {
+    flex: 0 0 min(84vw, 26rem);
+    scroll-snap-align: center;
+    transition: opacity 0.4s ease;
+  }
+
+  .pp .pricing-plan-column[data-active="false"] {
+    opacity: 0.55;
+  }
+}
+
+.pp-plan {
+  --a: #b48cff;
+  --a2: #8c52ff;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.6rem 1.4rem 1.4rem;
+  border-radius: 1.75rem;
+  border: 1px solid color-mix(in srgb, var(--a) 28%, transparent);
+  background: linear-gradient(170deg, color-mix(in srgb, var(--a) 14%, #140b2b) 0%, #0b0618 72%);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.pp-plan--pro {
+  --a: #ff8a3d;
+  --a2: #ff5c61;
+  border-color: transparent;
+  padding-top: 2.1rem;
+  box-shadow:
+    0 30px 90px -18px rgba(255, 110, 70, 0.42),
+    0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.pp-plan--premium {
+  --a: #ffc861;
+  --a2: #ff9f3d;
+}
+
+/* Light that follows the pointer (the tilt sets --mx / --my). */
+.pp-plan-shine {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in srgb, var(--a) 20%, transparent),
+    transparent 62%
+  );
+}
+
+/* Pro: a living gradient rim. */
+.pp-plan[data-popular="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(from var(--pp-angle), #ff8a3d, #ff5c61, #8c52ff, #5aa9ff, #ffc861, #ff8a3d);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: pp-rim 6s linear infinite;
+}
+
+@keyframes pp-rim {
+  to { --pp-angle: 360deg; }
+}
+
+.pp .pricing-popular-badge {
+  top: -0.9rem;
+  gap: 0.4rem;
+  padding: 0.4rem 1rem;
+  font-size: 0.7rem;
+  font-weight: 850;
+  letter-spacing: 0.08em;
+  background: linear-gradient(110deg, #ff8a3d, #ff5c61 50%, #ff8a3d);
+  background-size: 200% 100%;
+  box-shadow: 0 10px 28px rgba(255, 110, 70, 0.5);
+  animation: pp-sheen 3s linear infinite;
+}
+
+@keyframes pp-sheen {
+  to { background-position: -200% 0; }
+}
+
+.pp-plan-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.pp-plan-icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border-radius: 0.95rem;
+  color: var(--a);
+  background: color-mix(in srgb, var(--a) 15%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--a) 35%, transparent);
+}
+
+.pp-plan-name {
+  font-family: var(--font-display-stack);
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1.1;
+  color: var(--k-ink);
+}
+
+/* The badge already says it on the recommended plan. */
+.pp-plan[data-popular="true"] .pp-plan-tagline {
+  display: none;
+}
+
+.pp-plan-tagline {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--a);
+}
+
+.pp .pricing-year-free-badge {
+  position: static;
+  align-self: flex-start;
+  margin-inline-start: auto;
+  animation: pp-pop 0.5s var(--spring) both;
+}
+
+@keyframes pp-pop {
+  from { opacity: 0; transform: scale(0.6); }
+}
+
+.pp-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.55rem;
+  margin-top: 1.4rem;
+}
+
+.pp-price-was {
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--k-dim);
+  text-decoration-thickness: 2px;
+  text-decoration-color: rgba(255, 92, 97, 0.85);
+  animation: pp-pop 0.45s var(--spring) both;
+}
+
+.pp .pp-amount {
+  display: inline-block;
+  font-family: var(--font-display-stack);
+  font-size: clamp(2.6rem, 2rem + 2vw, 3.4rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  background: linear-gradient(180deg, #fff 35%, color-mix(in srgb, var(--a) 65%, #fff));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pp-roll 0.65s var(--spring) both;
+}
+
+@keyframes pp-roll {
+  from {
+    opacity: 0;
+    transform: translateY(45%) scale(0.92);
+    filter: blur(4px);
+  }
+}
+
+.pp-price-unit {
+  font-weight: 650;
+  color: var(--k-dim);
+}
+
+.pp-per-day {
+  align-self: flex-start;
+  margin-top: 0.65rem;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 750;
+  color: color-mix(in srgb, var(--a) 70%, #fff);
+  background: color-mix(in srgb, var(--a) 13%, transparent);
+}
+
+.pp-billed {
+  margin-top: 0.55rem;
+  font-size: 0.8rem;
+  color: var(--k-dim);
+}
+
+.pp-plan-desc {
+  margin-top: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--k-mist);
+}
+
+.pp-plan-cta {
+  display: block;
+  margin-top: 1.35rem;
+}
+
+.pp .pp-btn-plan {
+  border-color: color-mix(in srgb, var(--a) 45%, transparent);
+  background: color-mix(in srgb, var(--a) 8%, transparent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pp .pp-btn-plan:hover {
+    border-color: var(--a);
+    background: color-mix(in srgb, var(--a) 18%, transparent);
+  }
+}
+
+.pp-perks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1.4rem 0 0;
+  padding: 1.2rem 0 0;
+  border-top: 1px dashed var(--k-line-strong);
+  list-style: none;
+}
+
+.pp-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #e4def7;
+}
+
+.pp-perks li[data-lead="true"] {
+  font-weight: 750;
+  color: var(--k-ink);
+}
+
+.pp-perk-check {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  margin-top: 0.05rem;
+  border-radius: 50%;
+  color: #06030d;
+  background: linear-gradient(135deg, var(--a), var(--a2));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--a) 45%, transparent);
+}
+
+.pp-region {
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: #77709a;
+}
+
+.pp-plan .pp-region {
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.pp-region--center {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ---- Finale ---- */
+.pp-final-stores {
+  margin-top: 1.5rem;
+}
+
+.pp-final-note {
+  margin-top: 1.25rem;
+  font-size: 0.75rem;
+  color: #77709a;
+}
+
+/* ---- Phones ---- */
+@media (max-width: 639px) {
+  .pp-price {
+    flex-wrap: nowrap;
+    gap: 0.4rem;
+  }
+
+  .pp .pp-amount {
+    font-size: 2.35rem;
+  }
+
+  .pp-price-was {
+    font-size: 0.9rem;
+  }
+
+  .pp-price-unit {
+    white-space: nowrap;
+    font-size: 0.9rem;
+  }
+
+  /* All three plans fit beside the feature names. */
+  .pp .pricing-table {
+    min-width: 0;
+    font-size: 0.78rem;
+  }
+
+  .pp .pricing-table thead th {
+    padding: 0.9rem 0.35rem;
+    font-size: 0.85rem;
+  }
+
+  .pp .pricing-table thead th:first-child,
+  .pp .pricing-table tbody th {
+    width: 36%;
+    padding-inline: 0.75rem 0.4rem;
+  }
+
+  .pp .pricing-table tbody th {
+    padding-block: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  .pp .pricing-table tbody td {
+    padding: 0.75rem 0.3rem;
+  }
+
+  .pp-value {
+    font-size: 0.74rem;
+  }
+
+  .pp .pricing-check,
+  .pp .pricing-dash {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .pp .pricing-th-badge {
+    font-size: 0.55rem;
+  }
+
+  .pp .pp-hero-title {
+    font-size: clamp(2.1rem, 1rem + 6.4vw, 3rem);
+  }
+
+  .pp-hero-desc {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .pp-team {
+    padding-inline-end: 0.9rem;
+  }
+
+  .pp-team-text {
+    font-size: 0.8rem;
+  }
+
+  .pp-trust li {
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp .pp-team-face,
+  .pp-hero-jump svg,
+  .pp .pricing-billing-toggle__badge,
+  .pp-plan[data-popular="true"]::before,
+  .pp .pricing-popular-badge,
+  .pp .pp-amount,
+  .pp-price-was,
+  .pp .pricing-year-free-badge,
+  .pricing-savings-card__body {
+    animation: none;
+  }
+
+  .pricing-billing-toggle__pill {
+    transition: none;
+  }
+}
+
+.pp-final-stores:empty {
+  display: none;
+}
