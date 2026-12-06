@@ -105,6 +105,9 @@ workflows:
     environment:
       android_signing:
         - kaify_android_upload
+      # K-115 crash reporting: add SENTRY_DSN_ANDROID to this workflow's
+      # environment in Codemagic (Sentry → Project Settings → Client Keys → DSN;
+      # a public value). Without it the build works and Sentry stays off.
       vars:
         NATIVE_API_BASE_URL: "https://kaifyai.org"
         NEXT_PUBLIC_API_BASE_URL: "https://kaifyai.org"

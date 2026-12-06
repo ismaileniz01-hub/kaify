@@ -1,0 +1,355 @@
+"use client";
+
+/**
+ * One message in LiveChatPanel's thread: avatar, bubble, menu, delete
+ * checkbox, retry, confirmation card. Split out of LiveChatPanel (K-110);
+ * the panel passes its state and handlers in `ctx`.
+ */
+import type { Dispatch, RefObject, SetStateAction } from "react";
+import type { Contact, ContactId } from "@/lib/contacts";
+import type { useLang } from "@/lib/lang-context";
+import type { useSession } from "@/lib/session-context";
+import { publicAssetUrl } from "@/lib/public-asset-url";
+import { ChatRichCard } from "@/components/chat/ChatRichCard";
+import { AnalyticsConfirmationCard } from "@/components/chat/AnalyticsConfirmationCard";
+import { ChatMessageText } from "@/components/chat/ChatMessageText";
+import { stripWrittenScoreDump } from "@/lib/chat/score-message-text";
+import { ChatDeliveryTicks } from "@/components/chat/ChatDeliveryTicks";
+import { chatBubbleEnterClass } from "@/lib/chat/message-motion";
+import { Check } from "lucide-react";
+import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
+import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
+import {
+  isLeoScoreMessage,
+  MessageOverflowMenu,
+  canSelectForDelete,
+  type LiveMessage,
+} from "./live-chat-message";
+
+export type LiveChatRowContext = {
+  contact: Contact;
+  coachId: ContactId;
+  t: ReturnType<typeof useLang>["t"];
+  youLabel: string;
+  coachAvatar: string;
+  userAvatar: string | null | undefined;
+  userName: string | null | undefined;
+  primary: string;
+  primaryLight: string;
+  secondary: string;
+  ring: string;
+  shadow: string;
+  selectingDelete: boolean;
+  selectedIds: Set<string>;
+  toggleDeleteSelect: (id: string) => void;
+  enterDeleteSelect: (msg: LiveMessage) => void;
+  openMenuId: string | null;
+  openMenuRef: RefObject<HTMLDivElement | null>;
+  setOpenMenuId: Dispatch<SetStateAction<string | null>>;
+  reportCoachMessage: (messageId: string, text: string) => Promise<void>;
+  handleRetry: (msg: LiveMessage) => void;
+  sending: boolean;
+  deleting: boolean;
+  setMessages: Dispatch<SetStateAction<LiveMessage[]>>;
+  refreshHome: ReturnType<typeof useSession>["refreshHome"];
+};
+
+type Props = {
+  msg: LiveMessage;
+  index: number;
+  visibleMessages: LiveMessage[];
+  ctx: LiveChatRowContext;
+};
+
+export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) {
+  const {
+    contact,
+    coachId,
+    t,
+    youLabel,
+    coachAvatar,
+    userAvatar,
+    userName,
+    primary,
+    primaryLight,
+    secondary,
+    ring,
+    shadow,
+    selectingDelete,
+    selectedIds,
+    toggleDeleteSelect,
+    enterDeleteSelect,
+    openMenuId,
+    openMenuRef,
+    setOpenMenuId,
+    reportCoachMessage,
+    handleRetry,
+    sending,
+    deleting,
+    setMessages,
+    refreshHome,
+  } = ctx;
+  const isCoach = msg.from === "coach";
+  const side = isCoach ? "coach" : "user";
+  const isTyping = isCoach && msg.streaming && msg.text === "";
+  const isStreamingText = isCoach && msg.streaming && msg.text !== "";
+  const isFailed = msg.status === "failed";
+  const group = chatGroupPosition(visibleMessages, index);
+  const authorLabel = isCoach ? contact.name : youLabel;
+  const bubbleAriaLabel = isFailed
+    ? `${authorLabel}: ${msg.text}. ${t("chat.message.failed")}`
+    : `${authorLabel}: ${msg.text}`;
+
+  const canSelect = canSelectForDelete(msg);
+  const selected = selectedIds.has(msg.id);
+  const showMenu = !selectingDelete && canSelect;
+  // The photo has its own entrance; stacking both reads as overlap.
+  const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
+
+  return (
+    <div
+      role="listitem"
+      className={`flex items-end gap-2 ${isCoach ? "justify-start" : "justify-end"} ${
+        index === 0 ? "" : group.first ? "mt-3" : "mt-1"
+      }`}
+      onClick={
+        selectingDelete && canSelect
+          ? () => toggleDeleteSelect(msg.id)
+          : undefined
+      }
+    >
+      {selectingDelete && canSelect && (
+        // K-080: a real checkbox, so keyboard and screen-reader
+        // users can pick messages to delete (44px target).
+        <button
+          type="button"
+          role="checkbox"
+          aria-checked={selected}
+          aria-label={t("chat.delete.select_message", { author: authorLabel })}
+          onClick={(event) => {
+            event.stopPropagation();
+            toggleDeleteSelect(msg.id);
+          }}
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+        >
+          <span
+            aria-hidden
+            className={`flex h-5 w-5 items-center justify-center rounded-full border ${
+              selected
+                ? "border-emerald-400 bg-emerald-500 text-white"
+                : "border-zinc-500 bg-transparent"
+            }`}
+          >
+            {selected ? <Check className="h-3 w-3" /> : null}
+          </span>
+        </button>
+      )}
+      {isCoach && (
+        <ChatAvatarSlot>
+          {group.last ? (
+            <CoachChatAvatar src={publicAssetUrl(coachAvatar)} />
+          ) : null}
+        </ChatAvatarSlot>
+      )}
+      <div
+        className={`flex min-w-0 max-w-[min(78%,22rem)] flex-col ${
+          isCoach ? "items-start" : "items-end"
+        }`}
+      >
+          <>
+            <div
+              className={`${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2.5 text-sm leading-relaxed ${
+                isTyping ? "min-h-[2.75rem]" : ""
+              } ${
+                isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
+              }`}
+              onAnimationEnd={(event) => {
+                if (!msg.enter) return;
+                if (!event.animationName.startsWith("message-in")) return;
+                setMessages((prev) =>
+                  prev.map((row) =>
+                    row.id === msg.id ? { ...row, enter: false } : row,
+                  ),
+                );
+              }}
+              aria-label={isTyping ? undefined : bubbleAriaLabel}
+              aria-busy={isTyping || isStreamingText || undefined}
+              aria-invalid={isFailed || undefined}
+              style={
+                isCoach
+                  ? {
+                      borderRadius: chatBubbleRadius(side, group.last),
+                      backgroundColor: `${primary}18`,
+                      border: `1px solid ${ring}`,
+                      color: "#fff",
+                      boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`,
+                    }
+                  : {
+                      borderRadius: chatBubbleRadius(side, group.last),
+                      background: `linear-gradient(135deg, ${primary}, ${secondary})`,
+                      color: "#fff",
+                      boxShadow: `0 8px 22px ${shadow}`,
+                      ...(isFailed
+                        ? { border: "1px solid rgba(248,113,113,0.55)" }
+                        : {}),
+                    }
+              }
+            >
+              {isTyping ? (
+                <span className="flex items-center gap-2 py-0.5">
+                  <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
+                  <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
+                  <span className="typing-dot" style={{ backgroundColor: primaryLight }} aria-hidden />
+                  <span className="text-xs text-zinc-300">
+                    {t("chat.thinking")}
+                  </span>
+                </span>
+              ) : (
+              <>
+              {msg.photoPreviewUrl ? (
+                <div className="chat-photo-in mb-2 aspect-[4/3] w-56 max-w-full overflow-hidden rounded-xl bg-black/25">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={msg.photoPreviewUrl}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+              ) : null}
+              {isCoach && !isStreamingText && isLeoScoreMessage(msg) ? (
+                <ChatRichCard
+                  contactId={coachId}
+                  messageType={msg.messageType ?? "score"}
+                  payload={msg.payload ?? {}}
+                  fallbackText={msg.text}
+                />
+              ) : null}
+              <ChatMessageText
+                text={
+                  isCoach && isLeoScoreMessage(msg)
+                    ? stripWrittenScoreDump(msg.text)
+                    : msg.text
+                }
+                streaming={isStreamingText}
+                typeIn={isCoach && Boolean(msg.fresh)}
+              />
+              <div className="mt-1 flex items-center gap-1.5">
+                <p className="chat-message-time inline-flex items-center opacity-60">
+                  {msg.time}
+                  {!isCoach ? <ChatDeliveryTicks status={msg.status} /> : null}
+                </p>
+                {showMenu ? (
+                  <MessageOverflowMenu
+                    open={openMenuId === msg.id}
+                    menuRef={openMenuId === msg.id ? openMenuRef : undefined}
+                    label={t("chat.message.menu")}
+                    deleteLabel={t("chat.delete.action")}
+                    deleting={deleting}
+                    align={isCoach ? "start" : "end"}
+                    onToggle={() =>
+                      setOpenMenuId((current) =>
+                        current === msg.id ? null : msg.id,
+                      )
+                    }
+                    onDelete={() => enterDeleteSelect(msg)}
+                  />
+                ) : null}
+              </div>
+              </>
+              )}
+              {isCoach && !msg.streaming && msg.id && !String(msg.id).startsWith("local-") ? (
+                <button
+                  type="button"
+                  className="mt-1 inline-flex min-h-6 min-w-6 items-center rounded px-1.5 text-xs font-medium text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
+                  onClick={() => void reportCoachMessage(msg.id, msg.text)}
+                >
+                  {t("chat.message.report")}
+                </button>
+              ) : null}
+            </div>
+            {isTyping ? (
+              <p className="sr-only" aria-live="polite">
+                {t("chat.a11y.typing", { name: contact.name })}
+              </p>
+            ) : null}
+            {isFailed && (
+              <div
+                role="status"
+                className="mt-1.5 flex items-center justify-end gap-2"
+              >
+                <span className="text-[11px] text-red-300/90">
+                  {t("chat.message.failed")}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => handleRetry(msg)}
+                  disabled={sending}
+                  className="rounded-md px-2 py-0.5 text-[11px] font-medium text-red-200 underline-offset-2 hover:underline disabled:opacity-50"
+                >
+                  {t("chat.message.retry")}
+                </button>
+              </div>
+            )}
+            {isCoach &&
+            msg.payload &&
+            typeof msg.payload === "object" &&
+            "confirmation" in (msg.payload as object) ? (
+              <AnalyticsConfirmationCard
+                payload={
+                  (msg.payload as {
+                    confirmation: {
+                      pendingId: string;
+                      summary: string;
+                      status?: "pending" | "confirmed" | "rejected";
+                    };
+                  }).confirmation
+                }
+                onResolved={(status) => {
+                  setMessages((prev) =>
+                    prev.map((item) => {
+                      if (item.id !== msg.id || !item.payload || typeof item.payload !== "object") {
+                        return item;
+                      }
+                      const payload = item.payload as {
+                        confirmation?: Record<string, unknown>;
+                      };
+                      return {
+                        ...item,
+                        payload: {
+                          ...payload,
+                          saved: status === "confirmed",
+                          confirmation: {
+                            ...(payload.confirmation ?? {}),
+                            status,
+                          },
+                        },
+                      };
+                    }),
+                  );
+                  void refreshHome();
+                }}
+              />
+            ) : null}
+            {isCoach && !msg.streaming && !isLeoScoreMessage(msg) ? (
+              <ChatRichCard
+                contactId={coachId}
+                messageType={msg.messageType ?? "text"}
+                payload={msg.payload ?? {}}
+                fallbackText={msg.text}
+              />
+            ) : null}
+          </>
+      </div>
+      {!isCoach && (
+        <ChatAvatarSlot>
+          {group.last ? (
+            <UserChatAvatar
+              src={userAvatar ? publicAssetUrl(userAvatar) : null}
+              name={userName}
+            />
+          ) : null}
+        </ChatAvatarSlot>
+      )}
+    </div>
+  );
+}

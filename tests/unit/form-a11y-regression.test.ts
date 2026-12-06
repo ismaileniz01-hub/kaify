@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { componentSource } from "../helpers/source";
 
 const FORMS = [
   "components/onboarding/OnboardingProfileForm.tsx",
@@ -12,7 +13,7 @@ const FORMS = [
 
 describe("auth/onboarding form a11y (A11Y-006)", () => {
   it.each(FORMS)("%s associates labels via htmlFor or wrapping label+id", (rel) => {
-    const src = readFileSync(join(process.cwd(), rel), "utf8");
+    const src = componentSource(rel);
     expect(src.includes("htmlFor") || src.includes("htmlfor")).toBe(true);
     expect(src).toMatch(/aria-invalid|ariaInvalid/);
   });

@@ -214,17 +214,22 @@ async function upsertOneKeyedFact(input: {
   });
 
   if (existing?.id) {
-    const { error } = await admin
+    const changes = {
+      summary,
+      key_facts: keyFacts,
+      coach_id: input.coachId ?? null,
+      source_message_id: input.sourceMessageId ?? null,
+      created_at: now,
+    };
+    let { error } = await admin
       .from("coaching_memory")
-      .update({
-        summary,
-        key_facts: keyFacts,
-        fact_key: input.fact.key,
-        coach_id: input.coachId ?? null,
-        source_message_id: input.sourceMessageId ?? null,
-        created_at: now,
-      })
+      .update({ ...changes, fact_key: input.fact.key })
       .eq("id", existing.id);
+    // Production has no fact_key column yet (20260821220000 not applied):
+    // without this retry a changed fact was never saved.
+    if (error && isMissingFactKeyColumn(error)) {
+      ({ error } = await admin.from("coaching_memory").update(changes).eq("id", existing.id));
+    }
     if (error) {
       logger.warn("[memory.service] keyed update failed", { error: error.message });
     }

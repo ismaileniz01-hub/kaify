@@ -1,4 +1,4 @@
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { runCouncilTurn } from "@/lib/kaios/council/turns";
@@ -13,9 +13,10 @@ export { teamMeetingWeekKey } from "@/lib/team/meeting-week";
  * (lib/kaios/council/turns.ts); the older one-shot meeting was removed (K-052).
  */
 export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO[]> {
-  const admin = createAdminSupabaseClient();
+  // K-055: own rows only, under RLS.
+  const supabase = await createServerSupabaseClient();
 
-  const { data, error } = await admin
+  const { data, error } = await supabase
     .from("chat_messages")
     .select(CHAT_MESSAGE_LIST_COLUMNS)
     .eq("user_id", userId)
@@ -31,8 +32,8 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
 }
 
 export async function assertTeamChatUnlocked(userId: string): Promise<void> {
-  const admin = createAdminSupabaseClient();
-  const { data } = await admin
+  const supabase = await createServerSupabaseClient();
+  const { data } = await supabase
     .from("profiles")
     .select("team_chat_unlocked, tier")
     .eq("id", userId)

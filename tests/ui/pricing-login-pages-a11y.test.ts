@@ -6,6 +6,7 @@
  * K-130: every product page had the same title, two H1s on library pages,
  *        and some pages had no <main>.
  */
+import { globalCss } from "../helpers/css";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -24,7 +25,7 @@ describe("/pricing accessibility (K-128)", () => {
 
   it("the comparison table is a focusable, named region", () => {
     expect(page).toMatch(/className="pricing-table-wrap"\s+role="region"\s+aria-label=\{t\("pricing\.comparison\.title"\)\}\s+tabIndex=\{0\}/);
-    expect(read("app/globals.css")).toMatch(/\.pricing-table-wrap:focus-visible \{/);
+    expect(globalCss()).toMatch(/\.pricing-table-wrap:focus-visible \{/);
   });
 
   it("header and footer navs have distinct names", () => {
@@ -59,7 +60,7 @@ describe("login form (K-129)", () => {
   });
 
   it("native checkboxes are 20 px", () => {
-    expect(read("app/globals.css")).toMatch(/:where\(input\[type="checkbox"\]\) \{\s+width: 1\.25rem;\s+height: 1\.25rem;/);
+    expect(globalCss()).toMatch(/:where\(input\[type="checkbox"\]\) \{\s+width: 1\.25rem;\s+height: 1\.25rem;/);
   });
 });
 

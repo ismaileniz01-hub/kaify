@@ -38,7 +38,7 @@ Each run records:
 - Latest applied migration version
 - Avatar storage object sample count
 - Git commit SHA (`RAILWAY_GIT_COMMIT_SHA`)
-- **Comparison with the previous run (K-041):** a table that loses more than 20% of its rows, or drops to zero, fails the run (`status = 'error'`, `detail` lists `row_drop:<table>:<before>-><after>`). The failed run shows up in the cost-check cron report and, when `ALERT_WEBHOOK_URL` is set, as a webhook alert.
+- **Comparison with the previous run (K-041):** a table that loses more than 20% of its rows, or drops to zero, fails the run (`status = 'error'`, `detail` lists `row_drop:<table>:<before>-><after>`). The failed run shows up in the cost-check cron report and as a Sentry issue (`[alert] …`, tag `alert_type`; also posted to `ALERT_WEBHOOK_URL` when that is set).
 
 Query recent manifests:
 
@@ -107,20 +107,27 @@ Store encrypted `.sql` in secure object storage (not git).
 
 ---
 
-## Quarterly restore drill checklist
+## Quarterly restore drill (automated, free)
 
-- [ ] Restore staging clone from production backup (Supabase branch or new project)
-- [ ] Run `npm run ci` against restored staging
-- [ ] Verify login, check-in, chat, export flows
-- [ ] Compare `backup_verification_runs` manifest counts ±5%
-- [ ] Document drill date in this file (see log below)
-- [ ] Time the drill — target RTO &lt; 4 h
+Workflow [`restore-drill.yml`](../../.github/workflows/restore-drill.yml) runs
+[`scripts/ops/restore-drill.sh`](../../scripts/ops/restore-drill.sh) on a GitHub runner,
+quarterly (1 Jan/Apr/Jul/Oct, 04:00 UTC) and on demand (Actions → Restore drill → Run workflow):
+
+1. Dumps production read-only with the Supabase CLI (roles, schema, data — Supabase's documented restore format), using the `db-drift` environment's secrets.
+2. Starts a fresh local Supabase stack on the runner with the production Postgres version and **no migrations**, the way a new project starts.
+3. Restores roles → schema → data in one transaction (`session_replication_role = replica`), and times it.
+4. Checks: each manifest table is present and has no more than 5% fewer rows than the last daily manifest (which is itself in the backup); RLS policies exist; `auth.users` is not empty.
+5. Deletes the dump and the stack. The log and job summary show only pass/fail and relative row counts, never data.
+
+It needs no paid branch or second project. Until the `db-drift` environment has its secrets, the production job reports "not configured"; the **rehearsal** job (pull requests that change the drill, or dispatch with `mode = rehearsal`) runs the same restore against a database built from the repository's migrations.
+
+Still manual, after a real restore: log in, check in, chat and export against a restored project, and record the drill below.
 
 ### Drill log
 
 | Date | Operator | Scenario | RTO achieved | Notes |
 |------|----------|----------|--------------|-------|
-| _pending — owner_ | | B — restore the latest backup into a Supabase branch or new project, run the checklist above | | First drill not yet run (needs a paid restore target) |
+| _pending_ | Restore drill workflow | B — production dump restored into a fresh local stack | | Runs once the `db-drift` environment is configured; the rehearsal job proves the procedure on every change |
 
 ---
 

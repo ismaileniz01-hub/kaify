@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 import {
   type ConsentType,
@@ -80,8 +81,8 @@ async function hasActiveConsent(
   userId: string,
   consentType: ConsentType,
 ): Promise<boolean> {
-  const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  // K-055: runs for the signed-in caller on every gated route; read under RLS.
+  const db = (await createServerSupabaseClient()) as unknown as SupabaseClient;
   const expectedVersion = consentPolicyVersion(consentType);
 
   const { data: consent, error: consentError } = await db

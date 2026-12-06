@@ -1,25 +1,15 @@
 /**
- * K-110: a few files grew into god-files (globals.css, LiveChatPanel,
- * SignupWizard, StreakRoad). Splitting them is UI work that needs a visual
- * check on device, so for now this stops them and every other source file
- * from growing. When one is split, lower or drop its entry.
+ * K-110: globals.css, marketing.css, LiveChatPanel, SignupWizard, StreakRoad
+ * and chat.service had grown into god-files (1100-4800 lines). They are split
+ * now; this keeps every source file at or under the limit.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const ROOT = process.cwd();
-/** New and ordinary files must stay under this many lines. */
-const DEFAULT_MAX = 900;
-/** Known large files: today's size is the ceiling. */
-const KNOWN: Record<string, number> = {
-  "app/globals.css": 4791,
-  "app/styles/marketing.css": 1705,
-  "components/chat/LiveChatPanel.tsx": 1466,
-  "components/auth/SignupWizard.tsx": 1290,
-  "components/StreakRoad.tsx": 1175,
-  "lib/services/chat.service.ts": 1108,
-};
+/** Every source file must stay at or under this many lines. */
+const MAX_LINES = 900;
 // Generated from the database schema.
 const SKIP = new Set(["lib/types/database.types.ts"]);
 
@@ -39,15 +29,11 @@ function lineCount(file: string): number {
 describe("source files do not grow into god-files (K-110)", () => {
   const files = ["app", "components", "lib", "hooks"].flatMap((dir) => sourceFiles(join(ROOT, dir)));
 
-  it(`no other source file is over ${DEFAULT_MAX} lines`, () => {
+  it(`no source file is over ${MAX_LINES} lines`, () => {
     const over = files
-      .filter((file) => !SKIP.has(file) && !(file in KNOWN))
+      .filter((file) => !SKIP.has(file))
       .map((file) => ({ file, lines: lineCount(file) }))
-      .filter((entry) => entry.lines > DEFAULT_MAX);
+      .filter((entry) => entry.lines > MAX_LINES);
     expect(over).toEqual([]);
-  });
-
-  it.each(Object.entries(KNOWN))("%s stays at or under %i lines", (file, max) => {
-    expect(lineCount(file)).toBeLessThanOrEqual(max);
   });
 });

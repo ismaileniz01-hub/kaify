@@ -4,8 +4,7 @@ import {
   markMessageFailed,
   shouldReuseIdempotencyKeyOnRetry,
 } from "@/lib/chat/message-lifecycle";
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { liveChatSource } from "../helpers/source";
 
 describe("chat message lifecycle (UX-005 + A11Y-001)", () => {
   it("marks failed without removing the message", () => {
@@ -33,10 +32,7 @@ describe("chat message lifecycle (UX-005 + A11Y-001)", () => {
   });
 
   it("LiveChatPanel wires failed status, retry, and accessible log", () => {
-    const src = readFileSync(
-      join(process.cwd(), "components/chat/LiveChatPanel.tsx"),
-      "utf8",
-    );
+    const src = liveChatSource();
     expect(src).toContain('role="log"');
     expect(src).toContain('aria-live="polite"');
     expect(src).toContain("chat.message.failed");

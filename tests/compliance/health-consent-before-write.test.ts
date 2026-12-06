@@ -1,6 +1,5 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { componentSource } from "../helpers/source";
 
 /**
  * K-065: onboarding (weight, height, health conditions), step sync, workout
@@ -8,8 +7,6 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  * explicit health + AI consent (GDPR Art. 9, KVKK m.6). Every such write now
  * needs AI_HEALTH consent on the server, and the forms record it first.
  */
-const ROOT = process.cwd();
-const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 
 // The route-level checks run the real routes now:
 // tests/compliance/health-consent-routes.test.ts (K-053).
@@ -63,7 +60,7 @@ describe("forms record health consent before posting health data (K-065)", () =>
   it.each(["components/auth/SignupWizard.tsx", "components/onboarding/OnboardingProfileForm.tsx"])(
     "%s shows the consent boxes and records consent before /api/onboarding",
     (file) => {
-      const src = read(file);
+      const src = componentSource(file);
       expect(src).toContain("<HealthConsentChecks");
       const consentAt = src.indexOf("await recordHealthConsent(");
       const postAt = src.indexOf('"/api/onboarding"');
@@ -73,7 +70,7 @@ describe("forms record health consent before posting health data (K-065)", () =>
   );
 
   it("the signup wizard cannot finish or skip without both boxes", () => {
-    const src = read("components/auth/SignupWizard.tsx");
+    const src = componentSource("components/auth/SignupWizard.tsx");
     expect(src).toMatch(/case "nutrition": \{\s*if \(!healthConsent \|\| !aiConsent\) return false;/);
     expect(src).toMatch(/disabled=\{busy \|\| !healthConsent \|\| !aiConsent\}/);
   });

@@ -1,37 +1,33 @@
 import { after } from "next/server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import { ModelRouter } from "@/lib/ai/model-router";
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { buildReplyLanguageDirective } from "@/lib/i18n/reply-language-directive";
-import {
-  buildFitnessContextSummary,
-  formatTrustedProfileContext,
-} from "@/lib/ai/chat-context";
+import { buildFitnessContextSummary } from "@/lib/ai/chat-context";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
-import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
-import { prioritizeTeamFactLines } from "@/lib/kaios/context/physique-summary";
-import { peekQuota, refundQuota, settleQuota } from "@/lib/ai/quota-guard";
+import { refundQuota } from "@/lib/ai/quota-guard";
 import { AiError, toApiError } from "@/lib/ai/errors";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import { getRecentMemories, persistUserMessageMemories } from "@/lib/services/memory.service";
-import { TOKEN_BUDGET, CONTEXT_BUDGET } from "@/lib/ai/budget";
+import { TOKEN_BUDGET } from "@/lib/ai/budget";
 import {
   orchestrateCoachChat,
   type OrchestrateResultMeta,
 } from "@/lib/kaios/orchestrator";
-import { prepareMemoriesForContext, extractUserMemoryFacts, sanitizeMemories } from "@/lib/kaios/memory";
+import {
+  prepareMemoriesForContext,
+  extractUserMemoryFacts,
+  sanitizeMemories,
+} from "@/lib/kaios/memory";
 import { resolveActiveLocale } from "@/lib/kaios/localization/resolve";
 import { isReplyLanguageMismatch } from "@/lib/i18n/reply-language-guard";
 import { resolveKaiFamiliarityStage } from "@/lib/kaios/kai/familiarity";
 import { linkPendingConfirmationToMessage } from "@/lib/services/analytics-confirmation.service";
 import { lastAssistantMessage } from "@/lib/kaios/context/short-turn";
-import {
-  outputBudgetForCoach,
-  resolveIntent,
-  type CoachId,
-} from "@/lib/kaios/routing/intent";
+import { outputBudgetForCoach, resolveIntent } from "@/lib/kaios/routing/intent";
 import { isStreamCompletionSuspicious } from "@/lib/kaios/stream/unicode";
 import { aiCopy } from "@/lib/ai/ai-copy";
 import {
@@ -39,7 +35,11 @@ import {
   highRiskSafetyResponse,
   type HighRiskCategory,
 } from "@/lib/ai/high-risk-safety";
-import { emitProductEvent, emitFirstActivation, productEventIdempotencyKey } from "@/lib/events/product";
+import {
+  emitProductEvent,
+  emitFirstActivation,
+  productEventIdempotencyKey,
+} from "@/lib/events/product";
 import {
   detectInjectionSignals,
   sanitizeUserText,
@@ -55,267 +55,25 @@ import {
   scrubAlexGenderedAddress,
   sanitizeCoachVisibleText,
 } from "@/lib/kaios/coach-retry";
-import {
-  mapChatMessageRow,
-  type ChatMessageDTO,
-} from "@/lib/types/domain.types";
-import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
-import type { ChatTurn } from "@/lib/ai/types";
 import type { SseChunk } from "@/lib/api/sse";
-import type { ProfileGenderValue } from "@/lib/profile-mapper";
-import { parseGenderInput } from "@/lib/profile-mapper";
-import type { Database, Json } from "@/lib/types/database.types";
-
-type CoachingStateRow =
-  Database["public"]["Tables"]["user_coaching_state"]["Row"];
-
-const CONTEXT_TURNS = CONTEXT_BUDGET.historyTurns;
-
-/** Soft-block when multiple injection phrases match (avoids single-keyword false positives). */
-const INJECTION_SOFT_BLOCK_SCORE = 3;
-
-/**
- * K-026: the "please try again" line is shown to the user but never stored as
- * a coach reply. Stored, it polluted history and model context, and a retry
- * of the same message would replay it as if it were the answer (K-027).
- */
-async function persistAndDoneCoachRetry(params: {
-  userId: string;
-  coachId: string;
-  locale: string;
-  replyToMessageId?: string | null;
-}): Promise<SseChunk> {
-  const content = coachRetryLine(params.locale);
-  return {
-    event: "done",
-    data: {
-      messageId: null,
-      userMessageId: params.replyToMessageId ?? null,
-      messageType: "text",
-      payload: null,
-      content,
-    },
-  };
-}
-
-function trimHistoryContent(
-  content: string,
-  role: "user" | "coach",
-): string {
-  const max =
-    role === "user"
-      ? CONTEXT_BUDGET.historyUserChars
-      : CONTEXT_BUDGET.historyCoachChars;
-  if (content.length <= max) return content;
-  return `${content.slice(0, max - 1)}…`;
-}
-
-// ---------------------------------------------------------------------------
-// Helpers
-// ---------------------------------------------------------------------------
-
-async function getProfileLocaleAndSafety(
-  admin: ReturnType<typeof createAdminSupabaseClient>,
-  userId: string,
-): Promise<{
-  savedLocale: string;
-  allergies: string | null;
-  createdAt: string | null;
-  userGender: ProfileGenderValue | null;
-  experienceLevel: string | null;
-  trainingDaysPerWeek: number | null;
-  activityLevel: string | null;
-  heightCm: number | null;
-  weightKg: number | null;
-  dietaryPreference: string | null;
-  dislikedFoods: string | null;
-  healthConditions: string | null;
-  equipmentAccess: string | null;
-  primaryGoal: string | null;
-}> {
-  const [data, { data: settings }, { data: equipment }] = await Promise.all([
-    readSafetyProfile("chat.profile", () =>
-      admin
-        .from("profiles")
-        .select(
-          "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
-        )
-        .eq("id", userId)
-        .maybeSingle(),
-    ),
-    admin
-      .from("user_settings")
-      .select("primary_goal")
-      .eq("user_id", userId)
-      .maybeSingle(),
-    // Separate query keeps chat compatible while the additive migration rolls out.
-    admin
-      .from("profiles")
-      .select("equipment_access")
-      .eq("id", userId)
-      .maybeSingle(),
-  ]);
-  const parsed = data?.gender ? parseGenderInput(data.gender) : null;
-  const userGender =
-    parsed === "male" || parsed === "female" ? parsed : null;
-  const experienceLevel =
-    typeof data?.experience_level === "string" && data.experience_level.trim()
-      ? data.experience_level.trim()
-      : null;
-  const activityLevel =
-    typeof data?.activity_level === "string" && data.activity_level.trim()
-      ? data.activity_level.trim()
-      : null;
-  const dietaryPreference =
-    typeof data?.dietary_preference === "string" &&
-    data.dietary_preference.trim()
-      ? data.dietary_preference.trim()
-      : null;
-  return {
-    savedLocale: resolveLocale(data?.locale),
-    allergies:
-      typeof data?.allergies === "string" && data.allergies.trim()
-        ? data.allergies.trim()
-        : null,
-    createdAt:
-      typeof data?.created_at === "string" ? data.created_at : null,
-    userGender,
-    experienceLevel,
-    trainingDaysPerWeek:
-      typeof data?.training_days_per_week === "number"
-        ? data.training_days_per_week
-        : null,
-    activityLevel,
-    heightCm: typeof data?.height_cm === "number" ? data.height_cm : null,
-    weightKg: typeof data?.weight_kg === "number" ? data.weight_kg : null,
-    dietaryPreference,
-    dislikedFoods:
-      typeof data?.disliked_foods === "string" ? data.disliked_foods : null,
-    healthConditions:
-      typeof data?.health_conditions === "string"
-        ? data.health_conditions
-        : null,
-    equipmentAccess:
-      typeof equipment?.equipment_access === "string"
-        ? equipment.equipment_access
-        : null,
-    primaryGoal:
-      typeof settings?.primary_goal === "string" && settings.primary_goal.trim()
-        ? settings.primary_goal.trim()
-        : null,
-  };
-}
-
-async function getCoachingState(
-  admin: ReturnType<typeof createAdminSupabaseClient>,
-  userId: string,
-): Promise<CoachingStateRow | null> {
-  const { data } = await admin
-    .from("user_coaching_state")
-    .select("*")
-    .eq("user_id", userId)
-    .maybeSingle();
-  return data ?? null;
-}
-
-function buildStateSummary(
-  state: CoachingStateRow | null,
-  fitnessContext?: string,
-  extras?: {
-    allergies?: string | null;
-    familiarityStage?: string | null;
-    userGender?: ProfileGenderValue | null;
-    experienceLevel?: string | null;
-    trainingDaysPerWeek?: number | null;
-    activityLevel?: string | null;
-    heightCm?: number | null;
-    weightKg?: number | null;
-    dietaryPreference?: string | null;
-    dislikedFoods?: string | null;
-    healthConditions?: string | null;
-    equipmentAccess?: string | null;
-    primaryGoal?: string | null;
-    crossCoachSnapshot?: string | null;
-  },
-): string {
-  const parts: string[] = [];
-  const profileContext = formatTrustedProfileContext({
-    primaryGoal: extras?.primaryGoal,
-    experienceLevel: extras?.experienceLevel,
-    trainingDaysPerWeek: extras?.trainingDaysPerWeek,
-    activityLevel: extras?.activityLevel,
-    heightCm: extras?.heightCm,
-    weightKg: extras?.weightKg,
-    dietaryPreference: extras?.dietaryPreference,
-    dislikedFoods: extras?.dislikedFoods,
-    healthConditions: extras?.healthConditions,
-    equipmentAccess: extras?.equipmentAccess,
-  });
-  if (profileContext) parts.push(profileContext);
-  if (extras?.allergies) parts.push(`allergies: ${extras.allergies}`);
-  if (extras?.userGender === "male") parts.push("user_gender: male");
-  if (extras?.userGender === "female") parts.push("user_gender: female");
-  if (state?.injury_notes) parts.push(`injuries/limitations: ${state.injury_notes}`);
-  if (extras?.crossCoachSnapshot && extras.crossCoachSnapshot.trim()) {
-    parts.push(extras.crossCoachSnapshot.trim());
-  }
-  if (state?.last_workout_summary)
-    parts.push(`alex_last_workout: ${state.last_workout_summary}`);
-  if (state && state.training_focus.length > 0)
-    parts.push(`training_focus: ${state.training_focus.join(", ")}`);
-  if (state?.motivation_style) parts.push(`motivation style: ${state.motivation_style}`);
-  if (extras?.familiarityStage && extras.familiarityStage !== "unknown") {
-    parts.push(`familiarity_stage: ${extras.familiarityStage}`);
-  } else if (extras?.familiarityStage === "unknown") {
-    parts.push("familiarity_stage: unknown");
-  }
-  if (fitnessContext && fitnessContext.trim().length > 0) {
-    parts.push(fitnessContext);
-  }
-  return parts.join("; ");
-}
-
-async function fetchRecentTurns(
-  admin: ReturnType<typeof createAdminSupabaseClient>,
-  userId: string,
-  coachId: string,
-): Promise<ChatTurn[]> {
-  const { data, error } = await admin
-    .from("chat_messages")
-    .select("sender, content, created_at")
-    .eq("user_id", userId)
-    .eq("coach_id", coachId)
-    .eq("thread_type", "direct")
-    .order("created_at", { ascending: false })
-    .limit(CONTEXT_TURNS);
-
-  if (error) {
-    logger.error("[chat.service] history error", { error: error.message });
-    return [];
-  }
-
-  const rows = (data ?? []).slice().reverse();
-  const turns: ChatTurn[] = [];
-  for (const row of rows) {
-    if (!row.content) continue;
-    if (row.sender === "user") {
-      turns.push({
-        role: "user",
-        content: trimHistoryContent(row.content, "user"),
-      });
-    } else if (row.sender === "coach") {
-      turns.push({
-        role: "assistant",
-        content: trimHistoryContent(row.content, "coach"),
-      });
-    }
-  }
-  return turns;
-}
-
-// ---------------------------------------------------------------------------
-// Public API
-// ---------------------------------------------------------------------------
+import type { Json } from "@/lib/types/database.types";
+import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
+import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
+import {
+  INJECTION_SOFT_BLOCK_SCORE,
+  persistAndDoneCoachRetry,
+  getProfileLocaleAndSafety,
+  getCoachingState,
+  buildStateSummary,
+  fetchRecentTurns,
+  findCoachReplyTo,
+  lookupExistingUserMessageId,
+  asCoachId,
+  compactTeamFacts,
+  settleChatQuota,
+  type StreamReplyParams,
+} from "./chat-reply-context";
+export { type StreamReplyParams, findCoachReplyTo } from "./chat-reply-context";
 
 export type GetHistoryParams = {
   userId: string;
@@ -327,9 +85,10 @@ export type GetHistoryParams = {
 export async function getHistory(
   params: GetHistoryParams,
 ): Promise<ChatMessageDTO[]> {
-  const admin = createAdminSupabaseClient();
+  // K-055: the caller's own messages, read under RLS (chat_messages_select_own).
+  const supabase = await createServerSupabaseClient();
 
-  let query = admin
+  let query = supabase
     .from("chat_messages")
     .select(CHAT_MESSAGE_LIST_COLUMNS)
     .eq("user_id", params.userId)
@@ -356,124 +115,6 @@ export async function getHistory(
         stripSpotlightScaffolding(dto.content ?? "", true),
       ),
     };
-  });
-}
-
-export type StreamReplyParams = {
-  userId: string;
-  coachId: string;
-  message: string;
-  /** Authenticated UI locale for this turn; resolved against supported locales. */
-  explicitLocale?: string | null;
-  /** Tokens already reserved by the route before streaming starts. */
-  tokensReserved?: number;
-  /** Client Idempotency-Key — unique per user so retries do not insert twice. */
-  clientIdempotencyKey?: string | null;
-  /** Optional client-generated UUID so the UI can delete the user bubble immediately. */
-  clientMessageId?: string | null;
-  /** Client disconnect / request abort — must cancel the provider fetch. */
-  signal?: AbortSignal;
-};
-
-/** K-027: the coach reply linked to one user message (exported for tests). */
-export async function findCoachReplyTo(
-  admin: ReturnType<typeof createAdminSupabaseClient>,
-  params: { userId: string; coachId: string },
-  userMessageId: string | null,
-): Promise<{ id: string; content: string | null; message_type: string; payload: unknown } | null> {
-  if (!userMessageId) return null;
-  const { data } = await admin
-    .from("chat_messages")
-    .select("id, content, message_type, payload")
-    .eq("user_id", params.userId)
-    .eq("coach_id", params.coachId)
-    .eq("sender", "coach")
-    .eq("reply_to_message_id", userMessageId)
-    .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  return data ?? null;
-}
-
-async function lookupExistingUserMessageId(
-  admin: ReturnType<typeof createAdminSupabaseClient>,
-  params: {
-    userId: string;
-    clientIdempotencyKey?: string | null;
-    clientMessageId?: string | null;
-  },
-): Promise<string | null> {
-  if (params.clientIdempotencyKey) {
-    const { data } = await admin
-      .from("chat_messages")
-      .select("id")
-      .eq("user_id", params.userId)
-      .eq("client_idempotency_key", params.clientIdempotencyKey)
-      .maybeSingle();
-    if (data?.id) return data.id;
-  }
-  if (params.clientMessageId) {
-    const { data } = await admin
-      .from("chat_messages")
-      .select("id")
-      .eq("user_id", params.userId)
-      .eq("id", params.clientMessageId)
-      .maybeSingle();
-    if (data?.id) return data.id;
-  }
-  return null;
-}
-
-function asCoachId(coachId: string): CoachId | null {
-  if (
-    coachId === "alex" ||
-    coachId === "maya" ||
-    coachId === "leo" ||
-    coachId === "kai"
-  ) {
-    return coachId;
-  }
-  return null;
-}
-
-/** Compact cross-coach facts — never ownership labels or teammate personality. */
-function compactTeamFacts(snapshot: string): string[] {
-  return prioritizeTeamFactLines(snapshot, 10);
-}
-
-async function settleChatQuota(params: {
-  userId: string;
-  tokensReserved: number;
-  totalTokens: number;
-  locale?: string;
-}) {
-  const reserved = params.tokensReserved;
-  const extraTokens = params.totalTokens - reserved;
-  if (extraTokens > 0) {
-    return (
-      (await settleQuota({
-        userId: params.userId,
-        resource: "text_tokens",
-        amount: extraTokens,
-      })) ??
-      (await peekQuota({
-        userId: params.userId,
-        resource: "text_tokens",
-        locale: params.locale,
-      }))
-    );
-  }
-  if (extraTokens < 0) {
-    await refundQuota({
-      userId: params.userId,
-      resource: "text_tokens",
-      amount: -extraTokens,
-    });
-  }
-  return peekQuota({
-    userId: params.userId,
-    resource: "text_tokens",
-    locale: params.locale,
   });
 }
 

@@ -1,0 +1,577 @@
+/* ===== Kai Evolution Animations ===== */
+
+/* Yanma - sallanma */
+@keyframes burnShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  10% { transform: translate(-2px, -1px) rotate(-1deg); }
+  20% { transform: translate(1px, -2px) rotate(1deg); }
+  30% { transform: translate(-1px, 1px) rotate(-0.5deg); }
+  40% { transform: translate(2px, 0) rotate(0.5deg); }
+  50% { transform: translate(-1px, -1px) rotate(-0.5deg); }
+  60% { transform: translate(1px, 1px) rotate(0.5deg); }
+  70% { transform: translate(-2px, 0) rotate(-1deg); }
+  80% { transform: translate(0, -1px) rotate(0deg); }
+  90% { transform: translate(1px, -2px) rotate(1deg); }
+}
+
+/* Yanma - nabız */
+@keyframes burnPulse {
+  0%, 100% { transform: scale(1); filter: brightness(1.8) saturate(1.5) sepia(0.5) hue-rotate(-10deg); }
+  25% { transform: scale(1.05); filter: brightness(2) saturate(1.8) sepia(0.6) hue-rotate(-15deg); }
+  50% { transform: scale(0.95); filter: brightness(1.6) saturate(1.3) sepia(0.4) hue-rotate(-5deg); }
+  75% { transform: scale(1.02); filter: brightness(1.9) saturate(1.6) sepia(0.5) hue-rotate(-12deg); }
+}
+
+/* Alev yükselmesi */
+@keyframes flameRise {
+  0% { transform: translateY(0) scaleY(1); opacity: 0.8; }
+  50% { transform: translateY(-40px) scaleY(1.5); opacity: 0.4; }
+  100% { transform: translateY(-80px) scaleY(0.5); opacity: 0; }
+}
+
+/* Kıvılcım */
+@keyframes sparkle {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 0.5; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+/* Sıcaklık dalgası */
+@keyframes heatWave {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.3; }
+  33% { transform: scale(1.1) rotate(5deg); opacity: 0.5; }
+  66% { transform: scale(0.9) rotate(-5deg); opacity: 0.2; }
+}
+
+/* Titreşim */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  25% { opacity: 0.8; }
+  50% { opacity: 1; }
+  75% { opacity: 0.7; }
+}
+
+/* Alev noktaları */
+@keyframes flameDot {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  25% { transform: scaleY(2); opacity: 0.7; }
+  50% { transform: scaleY(0.5); opacity: 0.5; }
+  75% { transform: scaleY(1.5); opacity: 0.8; }
+}
+
+/* Işık halkası */
+@keyframes lightRing {
+  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+
+/* Eriyip yok olma */
+@keyframes meltAway {
+  0% { transform: scale(1) translateY(0); opacity: 1; }
+  50% { transform: scale(0.8) translateY(10px); opacity: 0.5; }
+  100% { transform: scale(0.5) translateY(20px); opacity: 0; }
+}
+
+/* Solma */
+@keyframes fadeOut {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Damlama */
+@keyframes drip {
+  0% { transform: translateX(-50%) scaleY(1); opacity: 1; }
+  50% { transform: translateX(-50%) scaleY(2); opacity: 0.5; }
+  100% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+}
+
+/* Doğuş */
+@keyframes born {
+  0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+  50% { transform: scale(1.2) rotate(10deg); opacity: 0.7; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+/* Parlama */
+@keyframes glowPulse {
+  0%, 100% { filter: brightness(1.5) saturate(1.3) drop-shadow(0 0 30px rgba(251,191,36,0.6)); }
+  50% { filter: brightness(2) saturate(1.5) drop-shadow(0 0 50px rgba(251,191,36,0.8)); }
+}
+
+/* Belirme */
+@keyframes fadeIn {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* Patlama halkası */
+@keyframes explosionRing {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.4; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+/* Patlama */
+@keyframes explosion {
+  0% { transform: scale(0.3); opacity: 0; }
+  30% { transform: scale(1.2); opacity: 0.8; }
+  60% { transform: scale(1.5); opacity: 0.4; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+/* Yükselme */
+@keyframes riseUp {
+  0% { transform: translateY(30px); opacity: 0; }
+  50% { transform: translateY(-10px); opacity: 0.7; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Yüzme */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Ekran sarsıntısı - Level 4 için güçlendirilmiş */
+@keyframes screenShake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  5% { transform: translate(-4px, 2px) rotate(-1deg); }
+  10% { transform: translate(3px, -3px) rotate(1deg); }
+  15% { transform: translate(-2px, -2px) rotate(-0.5deg); }
+  20% { transform: translate(4px, 0) rotate(0.5deg); }
+  25% { transform: translate(-3px, 3px) rotate(-1deg); }
+  30% { transform: translate(2px, 2px) rotate(0.5deg); }
+  35% { transform: translate(-4px, -1px) rotate(-0.5deg); }
+  40% { transform: translate(3px, -2px) rotate(1deg); }
+  45% { transform: translate(-1px, 3px) rotate(-0.5deg); }
+  50% { transform: translate(2px, -3px) rotate(0.5deg); }
+  55% { transform: translate(-3px, 1px) rotate(-1deg); }
+  60% { transform: translate(4px, 2px) rotate(1deg); }
+  65% { transform: translate(-2px, -3px) rotate(-0.5deg); }
+  70% { transform: translate(1px, 3px) rotate(0.5deg); }
+  75% { transform: translate(-4px, -2px) rotate(-1deg); }
+  80% { transform: translate(3px, 1px) rotate(0.5deg); }
+  85% { transform: translate(-1px, -2px) rotate(-0.5deg); }
+  90% { transform: translate(2px, 3px) rotate(1deg); }
+  95% { transform: translate(-3px, -1px) rotate(-0.5deg); }
+}
+
+/* Ekran sarsıntısı 2 - daha şiddetli yatay */
+@keyframes screenShake2 {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-6px, 1px); }
+  20% { transform: translate(5px, -2px); }
+  30% { transform: translate(-4px, -1px); }
+  40% { transform: translate(6px, 0); }
+  50% { transform: translate(-5px, 2px); }
+  60% { transform: translate(4px, 1px); }
+  70% { transform: translate(-6px, -1px); }
+  80% { transform: translate(0, 2px); }
+  90% { transform: translate(5px, -1px); }
+}
+
+/* Ekran sarsıntısı 3 - dikey ağırlıklı */
+@keyframes screenShake3 {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(1px, -5px); }
+  20% { transform: translate(-2px, 4px); }
+  30% { transform: translate(-1px, -4px); }
+  40% { transform: translate(0, 5px); }
+  50% { transform: translate(2px, -4px); }
+  60% { transform: translate(1px, 3px); }
+  70% { transform: translate(-1px, -5px); }
+  80% { transform: translate(2px, 0); }
+  90% { transform: translate(-1px, 4px); }
+}
+
+/* Ekran sarsıntısı 4 - çapraz şiddetli */
+@keyframes screenShake4 {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  8% { transform: translate(-5px, -4px) rotate(-1.5deg); }
+  16% { transform: translate(4px, 5px) rotate(1.5deg); }
+  24% { transform: translate(-3px, -3px) rotate(-1deg); }
+  32% { transform: translate(5px, 4px) rotate(1deg); }
+  40% { transform: translate(-4px, -5px) rotate(-1.5deg); }
+  48% { transform: translate(3px, 3px) rotate(1deg); }
+  56% { transform: translate(-5px, -4px) rotate(-1.5deg); }
+  64% { transform: translate(4px, 5px) rotate(1.5deg); }
+  72% { transform: translate(-3px, -3px) rotate(-1deg); }
+  80% { transform: translate(5px, 4px) rotate(1deg); }
+  88% { transform: translate(-4px, -5px) rotate(-1.5deg); }
+  96% { transform: translate(3px, 3px) rotate(1deg); }
+}
+
+/* Ateş tabanı nabzı */
+@keyframes fireBase {
+  0%, 100% { transform: translate(-50%, 0) scale(1); opacity: 0.5; }
+  50% { transform: translate(-50%, 0) scale(1.15); opacity: 0.7; }
+}
+
+/* Duman yükselmesi */
+@keyframes smokeRise {
+  0% { transform: translateY(0) scale(1); opacity: 0.3; }
+  50% { transform: translateY(-40px) scale(1.5); opacity: 0.15; }
+  100% { transform: translateY(-80px) scale(2); opacity: 0; }
+}
+
+/* Kıvılcım patlaması */
+@keyframes sparkBurst {
+  0% { transform: scale(0) translate(0, 0); opacity: 1; }
+  30% { transform: scale(1.5) translate(var(--sx, 20px), var(--sy, -30px)); opacity: 0.8; }
+  60% { transform: scale(0.8) translate(var(--sx2, 40px), var(--sy2, -60px)); opacity: 0.4; }
+  100% { transform: scale(0) translate(var(--sx3, 60px), var(--sy3, -100px)); opacity: 0; }
+}
+
+/* Ateş halkası */
+@keyframes fireRing {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.2); opacity: 0.7; }
+}
+
+/* Yanma overlay */
+@keyframes burnOverlay {
+  0%, 100% { opacity: 0.6; }
+  25% { opacity: 0.8; }
+  50% { opacity: 0.4; }
+  75% { opacity: 0.7; }
+}
+
+/* Alev çubuğu */
+@keyframes flameBar {
+  0%, 100% { transform: scaleY(1); opacity: 1; }
+  25% { transform: scaleY(2.5); opacity: 0.7; }
+  50% { transform: scaleY(0.5); opacity: 0.5; }
+  75% { transform: scaleY(1.8); opacity: 0.8; }
+}
+
+/* Işık nabzı */
+@keyframes lightPulse {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.1); opacity: 0.6; }
+}
+
+/* Enerji yükselmesi */
+@keyframes energyRise {
+  0% { transform: translateY(0) scale(0); opacity: 0; }
+  20% { transform: translateY(-10px) scale(1); opacity: 1; }
+  80% { transform: translateY(-60px) scale(0.5); opacity: 0.5; }
+  100% { transform: translateY(-100px) scale(0); opacity: 0; }
+}
+
+/* Eriyip yok olma parıltısı */
+@keyframes meltGlow {
+  0%, 100% { transform: scale(1); opacity: 0.2; }
+  50% { transform: scale(1.3); opacity: 0.4; }
+}
+
+/* Doğuş parıltısı */
+@keyframes bornGlow {
+  0%, 100% { transform: scale(1); opacity: 0.3; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+/* Işık ışını */
+@keyframes lightBeam {
+  0%, 100% { opacity: 0.4; transform: scaleY(1); }
+  50% { opacity: 0.8; transform: scaleY(1.3); }
+}
+
+/* Işık sütunu yükselmesi */
+@keyframes lightBeamRise {
+  0% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+  30% { transform: translateX(-50%) scaleY(1); opacity: 0.6; }
+  60% { transform: translateX(-50%) scaleY(1.2); opacity: 0.3; }
+  100% { transform: translateX(-50%) scaleY(0.5); opacity: 0; }
+}
+
+/* ===== Level 4 Özel Efektleri ===== */
+
+/* Altın ışın - dönen */
+@keyframes goldenBeam {
+  0% { transform: rotate(0deg) scaleX(1); opacity: 0.6; }
+  25% { transform: rotate(90deg) scaleX(1.2); opacity: 0.8; }
+  50% { transform: rotate(180deg) scaleX(1); opacity: 0.6; }
+  75% { transform: rotate(270deg) scaleX(1.3); opacity: 0.9; }
+  100% { transform: rotate(360deg) scaleX(1); opacity: 0.6; }
+}
+
+/* Işık tacı - dönen */
+@keyframes crownRotate {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* Enerji dalgası - genişleyen */
+@keyframes energyWave {
+  0% { transform: scale(0.3); opacity: 0.8; }
+  50% { transform: scale(1.5); opacity: 0.3; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Yıldız patlaması */
+@keyframes starBurst {
+  0% { transform: scale(0) rotate(0deg); opacity: 1; }
+  50% { transform: scale(1.5) rotate(180deg); opacity: 0.5; }
+  100% { transform: scale(2) rotate(360deg); opacity: 0; }
+}
+
+/* Işık sütunu - Level 4 */
+@keyframes lightColumn {
+  0% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+  20% { transform: translateX(-50%) scaleY(1); opacity: 0.8; }
+  50% { transform: translateX(-50%) scaleY(1.3); opacity: 0.5; }
+  80% { transform: translateX(-50%) scaleY(1.1); opacity: 0.6; }
+  100% { transform: translateX(-50%) scaleY(0.8); opacity: 0.3; }
+}
+
+/* Parçacık yükselmesi - altın */
+@keyframes goldParticle {
+  0% { transform: translateY(0) scale(1); opacity: 1; }
+  50% { transform: translateY(-60px) scale(1.5); opacity: 0.6; }
+  100% { transform: translateY(-120px) scale(0.3); opacity: 0; }
+}
+
+/* Işık halkası - nabız */
+@keyframes lightRingPulse {
+  0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1.3); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(0.8); opacity: 0.5; }
+}
+
+/* Parlama - Level 4 */
+@keyframes level4Glow {
+  0%, 100% { filter: brightness(1.5) saturate(1.3) drop-shadow(0 0 30px rgba(251,191,36,0.6)) drop-shadow(0 0 60px rgba(251,191,36,0.3)); }
+  50% { filter: brightness(2) saturate(1.5) drop-shadow(0 0 50px rgba(251,191,36,0.8)) drop-shadow(0 0 100px rgba(251,191,36,0.4)); }
+}
+
+/* Kristal oluşumu */
+@keyframes crystalForm {
+  0% { transform: scale(0) rotate(0deg); opacity: 0; }
+  30% { transform: scale(1.2) rotate(120deg); opacity: 0.7; }
+  60% { transform: scale(0.9) rotate(240deg); opacity: 0.9; }
+  100% { transform: scale(1) rotate(360deg); opacity: 1; }
+}
+
+/* Işın çizgisi - tarama */
+@keyframes scanLine {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+/* Altın tozu */
+@keyframes goldDust {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.8; }
+  25% { transform: translateY(-20px) translateX(10px) scale(1.2); opacity: 0.6; }
+  50% { transform: translateY(-40px) translateX(-5px) scale(0.8); opacity: 0.4; }
+  75% { transform: translateY(-60px) translateX(15px) scale(1.1); opacity: 0.2; }
+  100% { transform: translateY(-80px) translateX(0) scale(0.5); opacity: 0; }
+}
+
+/* Işık çemberi */
+@keyframes lightCircle {
+  0% { transform: translate(-50%, -50%) scale(0.5) rotate(0deg); opacity: 0; }
+  20% { transform: translate(-50%, -50%) scale(1) rotate(72deg); opacity: 0.6; }
+  40% { transform: translate(-50%, -50%) scale(1.2) rotate(144deg); opacity: 0.4; }
+  60% { transform: translate(-50%, -50%) scale(1.4) rotate(216deg); opacity: 0.6; }
+  80% { transform: translate(-50%, -50%) scale(1.6) rotate(288deg); opacity: 0.3; }
+  100% { transform: translate(-50%, -50%) scale(1.8) rotate(360deg); opacity: 0; }
+}
+
+/* Işık patlaması - merkezden */
+@keyframes lightBurst {
+  0% { transform: scale(0); opacity: 0; }
+  30% { transform: scale(1.5); opacity: 0.8; }
+  60% { transform: scale(2); opacity: 0.4; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+/* Yükselen ışık */
+@keyframes risingLight {
+  0% { transform: translateY(100%) scale(0.5); opacity: 0; }
+  30% { transform: translateY(50%) scale(1); opacity: 0.6; }
+  60% { transform: translateY(20%) scale(1.2); opacity: 0.3; }
+  100% { transform: translateY(-10%) scale(0.8); opacity: 0; }
+}
+
+/* Dönen hale */
+@keyframes haloSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(180deg) scale(1.1); }
+  100% { transform: translate(-50%, -50%) rotate(360deg) scale(1); }
+}
+
+/* Işık sütunu - yukarı */
+@keyframes lightPillar {
+  0% { transform: translateX(-50%) scaleY(0); opacity: 0; }
+  20% { transform: translateX(-50%) scaleY(1); opacity: 0.7; }
+  50% { transform: translateX(-50%) scaleY(1.5); opacity: 0.4; }
+  80% { transform: translateX(-50%) scaleY(1.2); opacity: 0.5; }
+  100% { transform: translateX(-50%) scaleY(0.6); opacity: 0; }
+}
+
+/* Enerji topu */
+@keyframes energyOrb {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+  30% { transform: translate(-50%, -50%) scale(1.2); opacity: 0.7; }
+  60% { transform: translate(-50%, -50%) scale(1.5); opacity: 0.4; }
+  100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+}
+
+/* Işık çizgisi - dairesel */
+@keyframes lightArc {
+  0% { transform: rotate(0deg) translateX(80px) rotate(0deg); opacity: 0.8; }
+  25% { transform: rotate(90deg) translateX(100px) rotate(-90deg); opacity: 0.5; }
+  50% { transform: rotate(180deg) translateX(80px) rotate(-180deg); opacity: 0.8; }
+  75% { transform: rotate(270deg) translateX(100px) rotate(-270deg); opacity: 0.5; }
+  100% { transform: rotate(360deg) translateX(80px) rotate(-360deg); opacity: 0.8; }
+}
+
+/* Işık saçağı */
+@keyframes lightFringe {
+  0% { transform: scaleY(0); opacity: 0; }
+  30% { transform: scaleY(1); opacity: 0.6; }
+  60% { transform: scaleY(1.3); opacity: 0.3; }
+  100% { transform: scaleY(0.5); opacity: 0; }
+}
+
+/* ===== Elektrik Aura Efekti ===== */
+
+@keyframes electric-aura-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+  25% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(0.97);
+    opacity: 0.4;
+  }
+  75% {
+    transform: scale(1.03);
+    opacity: 0.7;
+  }
+}
+
+@keyframes electric-bolt-zap {
+  0% {
+    transform: translateY(0) scaleX(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  30% {
+    transform: translateY(-20px) scaleX(1.5);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(-40px) scaleX(0.8);
+    opacity: 0.6;
+  }
+  70% {
+    transform: translateY(-60px) scaleX(1.3);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-80px) scaleX(0.5);
+    opacity: 0;
+  }
+}
+
+@keyframes electric-flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  5% {
+    opacity: 0.3;
+  }
+  10% {
+    opacity: 1;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  55% {
+    opacity: 0.2;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+.electric-aura {
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: 50%;
+  animation: electric-aura-pulse 0.8s ease-in-out infinite, electric-flicker 0.3s ease-in-out infinite;
+}
+
+.electric-aura::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 35%,
+    color-mix(in srgb, var(--spark-color, #7dd3fc) 20%, transparent) 45%,
+    color-mix(in srgb, var(--spark-color, #7dd3fc) 35%, transparent) 55%,
+    color-mix(in srgb, var(--spark-color, #7dd3fc) 20%, transparent) 65%,
+    transparent 75%
+  );
+  box-shadow:
+    0 0 20px 5px color-mix(in srgb, var(--spark-color, #38bdf8) 40%, transparent),
+    0 0 40px 10px color-mix(in srgb, var(--spark-color, #38bdf8) 20%, transparent),
+    0 0 80px 20px color-mix(in srgb, var(--spark-color, #38bdf8) 10%, transparent);
+  animation: electric-aura-pulse 0.6s ease-in-out infinite reverse;
+}
+
+.electric-aura::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 40%,
+    color-mix(in srgb, var(--spark-color, #7dd3fc) 15%, transparent) 50%,
+    color-mix(in srgb, var(--spark-color, #bae6fd) 25%, transparent) 60%,
+    transparent 70%
+  );
+  box-shadow:
+    inset 0 0 15px 3px color-mix(in srgb, var(--spark-color, #38bdf8) 25%, transparent),
+    0 0 15px 5px color-mix(in srgb, var(--spark-color, #bae6fd) 20%, transparent);
+  animation: electric-flicker 0.2s ease-in-out infinite;
+}
+
+.electric-bolt {
+  position: absolute;
+  width: 2px;
+  height: 8px;
+  background: var(--spark-color, #7dd3fc);
+  border-radius: 1px;
+  filter: blur(0.5px);
+  box-shadow: 0 0 6px 2px color-mix(in srgb, var(--spark-color, #7dd3fc) 80%, transparent);
+  animation: electric-bolt-zap 0.6s ease-out infinite;
+}
+
+.electric-bolt:nth-child(1) { left: 15%; top: 25%; animation-delay: 0s; height: 12px; }
+.electric-bolt:nth-child(2) { left: 30%; top: 15%; animation-delay: 0.1s; height: 8px; }
+.electric-bolt:nth-child(3) { left: 50%; top: 10%; animation-delay: 0.2s; height: 14px; }
+.electric-bolt:nth-child(4) { left: 65%; top: 18%; animation-delay: 0.3s; height: 10px; }
+.electric-bolt:nth-child(5) { left: 80%; top: 28%; animation-delay: 0.4s; height: 6px; }
+.electric-bolt:nth-child(6) { left: 45%; top: 35%; animation-delay: 0.5s; height: 11px; }

@@ -19,13 +19,15 @@ One service per aggregate/use case. Services:
   Every query on it must filter by the authenticated `userId`.
 - Throw `ApiError` with stable codes
 
-**Today (audit K-055):** 41 of 49 services (67 files and 139 calls across
-app/ and lib/) still use the service-role
-client for ordinary reads, so RLS is not a second line of defence for them.
-Moving them needs the production RLS policies checked first (they drifted
-from the migrations, K-139). Until then
+**Today (audit K-055):** 66 files and 135 calls across app/ and lib/ still use
+the service-role client, many for ordinary reads, so RLS is not a second line
+of defence for them. The production read policies were checked on 2026-12-06:
+RLS is on for every public table and each user table has an own-row SELECT
+policy that `authenticated` can use. Chat and team-chat history, the consent
+check and the user's support ticket now read through
+`createServerSupabaseClient()` (`tests/services/rls-user-reads.test.ts`).
 `tests/architecture/service-role-ratchet.test.ts` stops the count from
-growing; lower its ceilings as services move.
+growing; lower its ceilings as more reads move.
 
 ## 3. Domain facades (`lib/domains/**`)
 

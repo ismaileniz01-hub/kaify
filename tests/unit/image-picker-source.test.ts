@@ -1,13 +1,11 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { liveChatSource } from "../helpers/source";
 
 describe("authenticated image picker wiring", () => {
   it("opens the shared camera/gallery modal from LiveChatPanel", () => {
-    const source = readFileSync(
-      join(process.cwd(), "components/chat/LiveChatPanel.tsx"),
-      "utf8",
-    );
+    const source = liveChatSource();
     expect(source).toContain("prepareChatPhoto");
     expect(source).toContain("canAttachChatPhoto");
     expect(source).toContain("<ImagePickerModal");

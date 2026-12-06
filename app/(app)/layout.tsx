@@ -7,7 +7,10 @@ import { NavigationExperience } from "@/components/navigation/NavigationExperien
 import { AppChrome } from "@/components/navigation/AppChrome";
 // K-120: light-theme.css is not loaded while LIGHT_THEME_ENABLED is false
 // (lib/theme-context.tsx); import it here again when the light theme returns.
-import "../styles/marketing.css";
+import "../styles/marketing/landing.css";
+import "../styles/marketing/landing-sections.css";
+import "../styles/marketing/landing-extras.css";
+import "../styles/marketing/pricing-signup.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {

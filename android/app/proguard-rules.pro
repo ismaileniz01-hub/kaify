@@ -12,13 +12,13 @@
 #   public *;
 #}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+# K-115: keep line numbers so Sentry crash reports point at a line; the file
+# name itself is hidden below.
+-keepattributes SourceFile,LineNumberTable
 
 # If you keep the line number information, uncomment this to
 # hide the original source file name.
-#-renamesourcefileattribute SourceFile
+-renamesourcefileattribute SourceFile
 
 # ---------------------------------------------------------------------------
 # Capacitor keep rules — plugins are resolved via reflection/annotations, so

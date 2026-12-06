@@ -1,7 +1,10 @@
 import type { ReactNode } from "react";
 import { CookieConsentBanner } from "@/components/consent/CookieConsentBanner";
 import { OptionalAnalytics } from "@/components/consent/OptionalAnalytics";
-import "../styles/marketing.css";
+import "../styles/marketing/landing.css";
+import "../styles/marketing/landing-sections.css";
+import "../styles/marketing/landing-extras.css";
+import "../styles/marketing/pricing-signup.css";
 
 /**
  * Public marketing / legal routes — statically prerendered and served from

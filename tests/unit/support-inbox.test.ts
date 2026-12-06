@@ -7,6 +7,10 @@ const rpc = vi.fn();
 vi.mock("@/lib/supabase/admin", () => ({
   createAdminSupabaseClient: () => ({ from, rpc }),
 }));
+// K-055: the user's own ticket is read under RLS.
+vi.mock("@/lib/supabase/server", () => ({
+  createServerSupabaseClient: async () => ({ from, rpc }),
+}));
 
 vi.mock("@/lib/services/notifications.service", () => ({
   createNotification: vi.fn(),

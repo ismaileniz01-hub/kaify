@@ -1,9 +1,11 @@
-import { existsSync, readFileSync } from "node:fs";
+import { globalCss } from "../helpers/css";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { componentSource } from "../helpers/source";
 
 function source(path: string): string {
-  return readFileSync(join(process.cwd(), path), "utf8");
+  return componentSource(path);
 }
 
 describe("native shell UX contracts", () => {
@@ -78,7 +80,7 @@ describe("chrome haptics and 44px targets (wave B)", () => {
 
   it("keeps native login back control at 44px", () => {
     expect(source("native-app/src/styles.css")).toContain("min-height: 44px");
-    expect(source("app/globals.css")).toContain(".touch-44");
+    expect(globalCss()).toContain(".touch-44");
   });
 });
 

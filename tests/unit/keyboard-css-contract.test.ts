@@ -1,8 +1,7 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
+import { globalCss } from "../helpers/css";
 import { describe, expect, it } from "vitest";
 
-const css = readFileSync(join(process.cwd(), "app/globals.css"), "utf8");
+const css = globalCss();
 
 function rule(selector: string): string {
   const start = css.indexOf(`${selector} {`);

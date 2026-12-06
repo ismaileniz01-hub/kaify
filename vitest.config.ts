@@ -37,15 +37,15 @@ export default defineConfig({
         "lib/native/**",
         "lib/capacitor/**",
       ],
-      // K-032 ratchet. Measured 2026-12-05: statements 52.6%, branches 49.5%,
-      // functions 57.9%, lines 53.8%. The floor sits ~2.5 points below; raise
-      // it when coverage grows. tests/architecture/coverage-scope.test.ts
-      // fails if anyone lowers it.
+      // K-032 ratchet. Measured 2026-12-06: statements 63.8%, branches 59.2%,
+      // functions 68.4%, lines 65.5%. The floor sits just below; raise it when
+      // coverage grows. tests/architecture/coverage-scope.test.ts fails if
+      // anyone lowers it.
       thresholds: {
-        statements: 50,
-        branches: 47,
-        functions: 55,
-        lines: 51,
+        statements: 63,
+        branches: 58,
+        functions: 67,
+        lines: 65,
       },
     },
   },

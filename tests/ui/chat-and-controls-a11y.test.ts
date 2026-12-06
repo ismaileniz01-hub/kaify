@@ -9,11 +9,12 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import en from "@/lib/lang/en.json";
 import tr from "@/lib/lang/tr.json";
+import { liveChatSource } from "../helpers/source";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 describe("chat delete selection and control names (K-080)", () => {
-  const chat = read("components/chat/LiveChatPanel.tsx");
+  const chat = liveChatSource();
 
   it("selecting a message for deletion is a keyboard-operable checkbox", () => {
     expect(chat).toMatch(

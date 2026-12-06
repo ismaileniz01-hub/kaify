@@ -1,3 +1,4 @@
+import { globalCss } from "../helpers/css";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -8,7 +9,7 @@ const read = (path: string) => readFileSync(join(root, path), "utf8");
 
 describe("phase 3–4 chrome contract", () => {
   it("sizes the header as auto / flexible title / auto", () => {
-    expect(read("app/globals.css")).toContain(
+    expect(globalCss()).toContain(
       "grid-template-columns: auto minmax(0, 1fr) auto",
     );
   });
@@ -41,7 +42,7 @@ describe("phase 3–4 chrome contract", () => {
     const dialog = read("components/ui/MotionDialog.tsx");
     expect(dialog).toContain("motion-dialog__body");
     expect(dialog).toContain("motion-dialog__footer");
-    expect(read("app/globals.css")).toContain(
+    expect(globalCss()).toContain(
       "max-height: min(90dvh, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 2rem))",
     );
   });
