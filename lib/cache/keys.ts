@@ -26,8 +26,8 @@ export const CacheTTL = {
   sessionSlice: 45,
 } as const;
 
-function utcDayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+function utcDayKey(offsetDays = 0): string {
+  return new Date(Date.now() + offsetDays * 86_400_000).toISOString().slice(0, 10);
 }
 
 export const CacheKeys = {
@@ -78,8 +78,16 @@ export const CacheInvalidation = {
     CacheKeys.analyticsToday(userId),
     CacheKeys.homeBundle(userId),
   ],
-  /** Exact keys for the current UTC day + their stale companions. */
-  homeBundle: (userId: string) => [CacheKeys.homeBundle(userId)],
+  /**
+   * Exact home-bundle keys a write can affect: the UTC day before, of and after
+   * now (a local day spans two UTC days). Callers also delete stale companions.
+   * No SCAN: writes must stay O(1) however large the keyspace is (K-048).
+   */
+  homeBundle: (userId: string) => [
+    CacheKeys.homeBundle(userId, utcDayKey(-1)),
+    CacheKeys.homeBundle(userId),
+    CacheKeys.homeBundle(userId, utcDayKey(1)),
+  ],
   leaderboardRank: (userId: string) => [CacheKeys.leaderboardRank(userId)],
   sessionSlices: (userId: string) => [
     CacheKeys.sessionGems(userId),

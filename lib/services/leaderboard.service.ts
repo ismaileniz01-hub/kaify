@@ -59,7 +59,7 @@ async function loadGlobalLeaderboardEntries(
   });
   if (error) {
     logger.error("[leaderboard.service] global error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Sıralama alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the ranking.");
   }
   return (data ?? []).map(mapLeaderboardEntry);
 }
@@ -76,7 +76,7 @@ async function loadCountryLeaderboardEntries(
   });
   if (error) {
     logger.error("[leaderboard.service] country error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Ülke sıralaması alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the country ranking.");
   }
   return (data ?? []).map(mapCountryLeaderboardEntry);
 }

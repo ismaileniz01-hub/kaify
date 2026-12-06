@@ -28,14 +28,14 @@ export const POST = defineRouteRaw(
   async ({ user, request }) => {
     const email = user.email?.trim().toLowerCase();
     if (!email) {
-      return fail(new ApiError("VALIDATION_ERROR", "Hesap e-postası bulunamadı."));
+      return fail(new ApiError("VALIDATION_ERROR", "No account email was found."));
     }
 
     const raw = await request.json().catch(() => null);
     const parsed = bodySchema.safeParse(raw);
     if (!parsed.success) {
       return fail(
-        new ApiError("VALIDATION_ERROR", "Geçersiz doğrulama kodu.", parsed.error.issues),
+        new ApiError("VALIDATION_ERROR", "Invalid verification code.", parsed.error.issues),
       );
     }
 
@@ -58,7 +58,7 @@ export const POST = defineRouteRaw(
       const verifiedUser = attempt.data.user;
       if (!verifiedUser || verifiedUser.id !== user.id) {
         return withCookies(
-          fail(new ApiError("FORBIDDEN", "Doğrulama kullanıcıyla eşleşmedi.")),
+          fail(new ApiError("FORBIDDEN", "The verification does not match this user.")),
         );
       }
 

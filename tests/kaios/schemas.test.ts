@@ -4,7 +4,7 @@ import {
   parseCasualCoachResponse,
   parseKaiosEnvelope,
   parseMealAnalysisResponse,
-} from "@/lib/kaios/schemas";
+} from "@/lib/kaios/schemas/envelope";
 
 describe("KAIOS envelope schemas", () => {
   it("parses a valid casual coach envelope", () => {

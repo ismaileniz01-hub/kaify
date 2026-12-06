@@ -120,7 +120,7 @@ export async function upsertUserSettings(
       .eq("id", userId);
 
     if (profileError) {
-      throw new ApiError("INTERNAL_ERROR", "Liderlik tablosu ayarı kaydedilemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not save the leaderboard setting.");
     }
   }
 
@@ -193,7 +193,7 @@ export async function upsertUserSettings(
     .single();
 
   if (error || !data) {
-    throw new ApiError("INTERNAL_ERROR", "Ayarlar kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the settings.");
   }
 
   const preference =

@@ -37,7 +37,7 @@ export async function fetchOwnedRowPage(
   const { data, error } = await query.range(from, to);
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Veri dışa aktarımı tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete the data export.");
   }
 
   const rows = ((data ?? []) as unknown as Array<Record<string, unknown>>).map((row) => {
@@ -73,7 +73,7 @@ export async function fetchOwnedRowsPaged(
     if (rows.length > EXPORT_TABLE_ROW_CAP) {
       throw new ApiError(
         "INTERNAL_ERROR",
-        "Veri dışa aktarımı bu hesap için çok büyük. Lütfen destek ile iletişime geç.",
+        "The data export is too large for this account. Please contact support.",
       );
     }
     if (page.complete) return rows;

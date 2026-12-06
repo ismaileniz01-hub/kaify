@@ -1,5 +1,11 @@
 ﻿# KAIOS Migration Report (Release-Audit Closeout)
 
+> **Update 2026-12 (audit K-052):** the soak is over. The legacy chat and
+> team-meeting pipelines, `lib/ai/structured-chat.ts`, `syncAgents` and the
+> `KAIOS_RUNTIME` / `AI_STRUCTURED_CARDS` switches were removed. KAIOS is the
+> only path; roll back by redeploying an older build. Sections below that
+> mention the flag describe the state before that change.
+
 ## Release decisions
 
 | Gate | Decision |

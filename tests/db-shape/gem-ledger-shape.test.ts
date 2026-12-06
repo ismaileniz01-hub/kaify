@@ -88,6 +88,19 @@ describe.each(SHAPES)("gem ledger RPCs on the $name shape", ({ legacy }) => {
       [BUYER, item.id],
     );
     expect(inv.n).toBe(1);
+
+    // K-102: once the item leaves the inventory, buying it again with the
+    // spent key must not hand it out for free.
+    await s.db.query("delete from public.user_market_inventory where user_id = $1 and item_id = $2", [BUYER, item.id]);
+    await expect(
+      svc(() => s.db.query("select public.purchase_market_item($1, $2, $3)", [BUYER, item.id, key])),
+    ).rejects.toThrow(/Purchase key already used/);
+    const after = await one<{ n: number }>(
+      "select count(*)::int as n from public.user_market_inventory where user_id = $1 and item_id = $2",
+      [BUYER, item.id],
+    );
+    expect(after.n).toBe(0);
+    expect(await balance(BUYER)).toBe(before - item.price);
   });
 
   it("process_referral credits both sides exactly once", async () => {

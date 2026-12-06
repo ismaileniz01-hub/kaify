@@ -24,7 +24,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = registerSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz token.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid token.", parsed.error.issues);
     }
 
     await saveNativeToken(user.id, parsed.data.platform, parsed.data.token);
@@ -43,7 +43,7 @@ export const DELETE = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = unregisterSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz istek.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid request.", parsed.error.issues);
     }
 
     await deleteNativeToken(user.id, parsed.data.token);

@@ -28,7 +28,7 @@ export const PATCH = defineRoute(
     const raw = await request.json().catch(() => ({}));
     const parsed = patchSchema.safeParse(raw ?? {});
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz istek.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid request.", parsed.error.issues);
     }
 
     const updated = await markNotificationsRead(parsed.data.ids);

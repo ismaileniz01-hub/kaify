@@ -105,7 +105,7 @@ export const GET = defineDynamicRoute<{ coachId: string }>(
   async ({ user, request, params }) => {
     const coach = coachIdSchema.safeParse(params.coachId);
     if (!coach.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz koç.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid coach.");
     }
 
     const url = new URL(request.url);
@@ -114,7 +114,7 @@ export const GET = defineDynamicRoute<{ coachId: string }>(
       before: url.searchParams.get("before") ?? undefined,
     });
     if (!query.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz sorgu.", query.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid query.", query.error.issues);
     }
 
     return getHistory({
@@ -146,13 +146,13 @@ export const POST = defineDynamicRouteRaw<{ coachId: string }>(
   async ({ user, request, params }) => {
     const coach = coachIdSchema.safeParse(params.coachId);
     if (!coach.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz koç.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid coach.");
     }
 
     const body = await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT);
     const parsed = sendMessageSchema.safeParse(body);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz istek.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid request.", parsed.error.issues);
     }
 
     const key = getOptionalIdempotencyKey(request);

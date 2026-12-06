@@ -210,7 +210,7 @@ describe("POST /api/auth/otp/send", () => {
 
   it("returns 429 OTP_RESEND_COOLDOWN with Retry-After on early resend", async () => {
     enforceOtpResendCooldown.mockRejectedValueOnce(
-      new ApiError("OTP_RESEND_COOLDOWN", "Yeni kod istemeden önce lütfen biraz bekle.", {
+      new ApiError("OTP_RESEND_COOLDOWN", "Please wait a moment before requesting a new code.", {
         retryAfterMs: 45_000,
         retryAfterSeconds: 45,
       }),

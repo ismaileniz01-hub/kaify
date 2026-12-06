@@ -21,7 +21,8 @@ describe("home cache identity (PERF-002)", () => {
   it("invalidation covers exact key, stale companion, and legacy pattern", () => {
     const userId = "user-abc";
     const exact = CacheInvalidation.homeBundle(userId);
-    expect(exact).toEqual([CacheKeys.homeBundle(userId)]);
+    expect(exact).toContain(CacheKeys.homeBundle(userId));
+    expect(exact).toHaveLength(3);
     expect(staleCompanionKey(exact[0]!)).toBe(`${exact[0]}:stale`);
     expect(CachePatterns.homeBundleAll(userId)).toBe(
       `home:bundle:*:${userId}:*`,

@@ -47,7 +47,7 @@ export async function saveSubscription(
   if (existing && existing.user_id !== userId) {
     throw new ApiError(
       "FORBIDDEN",
-      "Bu cihaz bildirim aboneliği başka bir hesaba bağlı.",
+      "This device's notification subscription belongs to another account.",
     );
   }
 
@@ -103,7 +103,7 @@ export async function saveNativeToken(
   if (existing && existing.user_id !== userId) {
     throw new ApiError(
       "FORBIDDEN",
-      "Bu cihaz push token'ı başka bir hesaba bağlı.",
+      "This device's push token belongs to another account.",
     );
   }
 

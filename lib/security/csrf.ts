@@ -21,7 +21,7 @@ export async function assertCsrf(request: NextRequest): Promise<void> {
   const headerToken = request.headers.get(CSRF_HEADER_NAME);
 
   if (!(await verifyCsrfPair(cookieToken ?? "", headerToken ?? ""))) {
-    throw new ApiError("FORBIDDEN", "CSRF doğrulaması başarısız.");
+    throw new ApiError("FORBIDDEN", "CSRF validation failed.");
   }
 }
 

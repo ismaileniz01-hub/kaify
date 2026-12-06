@@ -19,10 +19,10 @@ export async function getUsageStatus(): Promise<UsageStatusDTO> {
       throw new ApiError("CONFLICT", error.message);
     }
     logger.error("[usage-limit.service:status] rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Kullanım durumu alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load usage status.");
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Kullanım durumu alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load usage status.");
   }
 
   return mapUsageStatus(data);
@@ -59,7 +59,7 @@ export async function checkAndIncrementUsage(
       if (/tier limits not configured/i.test(error.message)) {
         throw new ApiError(
           "QUOTA_EXCEEDED",
-          "Aktif bir planın yok. Devam etmek için abone ol.",
+          "You have no active plan. Subscribe to continue.",
           {
             warning_trigger: "LIMIT_100",
             resource: params.resource,
@@ -71,10 +71,10 @@ export async function checkAndIncrementUsage(
       throw new ApiError("VALIDATION_ERROR", error.message);
     }
     logger.error("[usage-limit.service:check] rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Kullanım limiti kontrol edilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not check the usage limit.");
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Kullanım limiti kontrol edilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not check the usage limit.");
   }
 
   return data;

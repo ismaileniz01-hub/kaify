@@ -1,7 +1,8 @@
 ﻿import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { buildRuntimeContext, compilePrompt } from "@/lib/kaios";
+import { buildRuntimeContext } from "@/lib/kaios/context/builder";
+import { compilePrompt } from "@/lib/kaios/compiler/prompt";
 
 const FULL_SPEC_HEADERS = [
   "Kaify AI Operating System —",

@@ -22,7 +22,7 @@ export async function writeAnalyticsDailyPatch(
 
   if (error) {
     logger.error("[analytics-write] upsert error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Analiz verisi güncellenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not update analytics data.");
   }
 }
 
@@ -47,7 +47,7 @@ export async function writeAnalyticsMealIncrement(
     logger.error("[analytics-write] meal increment error", {
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Öğün verisi eklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not add the meal data.");
   }
 }
 
@@ -84,12 +84,12 @@ export async function writeConfirmAnalyticsPending(
 
   if (error) {
     if (error.code === "P0002") {
-      throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+      throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
     }
     logger.error("[analytics-write] confirm pending error", {
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Onay uygulanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not apply the consent.");
   }
 }
 
@@ -121,7 +121,7 @@ export async function writeHealthStepsBatch(
     logger.error("[analytics-write] health_steps upsert error", {
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Adım verisi kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save step data.");
   }
 }
 

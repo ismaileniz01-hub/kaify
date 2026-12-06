@@ -1,6 +1,6 @@
 /* Kaify Ai service worker — Web Push notifications. */
 
-/* Keep in sync with lib/security/safe-notification-url.ts */
+/* Tested directly by tests/security/safe-notification-url.test.ts */
 var SAFE_NOTIFICATION_FALLBACK = "/welcome";
 
 function resolveSafeNotificationUrl(candidate) {

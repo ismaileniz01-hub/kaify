@@ -29,10 +29,10 @@ export const POST = defineRoute(
     } | null;
     const message = typeof raw?.message === "string" ? raw.message : "";
     if (!message.trim()) {
-      throw new ApiError("VALIDATION_ERROR", "Mesaj boş olamaz.");
+      throw new ApiError("VALIDATION_ERROR", "The message cannot be empty.");
     }
     if (message.length > MAX_SUPPORT_MESSAGE_CHARS) {
-      throw new ApiError("VALIDATION_ERROR", "Mesaj çok uzun.");
+      throw new ApiError("VALIDATION_ERROR", "The message is too long.");
     }
     return withIdempotency({
       userId: user.id,

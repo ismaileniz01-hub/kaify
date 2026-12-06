@@ -3,7 +3,6 @@ export { getHistory, streamCoachReply } from "@/lib/services/chat.service";
 export { analyzePhoto } from "@/lib/services/analysis.service";
 export {
   assertTeamChatUnlocked,
-  generateWeeklyTeamMeeting,
   getTeamChatHistory,
   teamMeetingWeekKey,
   runCouncilTurn,

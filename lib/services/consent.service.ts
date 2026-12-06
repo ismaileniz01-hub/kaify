@@ -48,14 +48,14 @@ export async function recordConsent(input: ConsentRecordInput): Promise<void> {
   });
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Onay kaydı oluşturulamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not create the consent record.");
   }
 }
 
 /** Records consent withdrawal (GDPR Art. 7(3)). */
 export async function revokeConsent(input: ConsentRecordInput): Promise<void> {
   if (!isRevocableConsentType(input.consentType)) {
-    throw new ApiError("VALIDATION_ERROR", "Bu onay türü geri çekilemez.");
+    throw new ApiError("VALIDATION_ERROR", "This consent type cannot be withdrawn.");
   }
 
   const admin = createAdminSupabaseClient();
@@ -72,7 +72,7 @@ export async function revokeConsent(input: ConsentRecordInput): Promise<void> {
   });
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Onay geri çekme kaydı oluşturulamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not record the consent withdrawal.");
   }
 }
 
@@ -95,7 +95,7 @@ async function hasActiveConsent(
     .maybeSingle();
 
   if (consentError) {
-    throw new ApiError("INTERNAL_ERROR", "Onay durumu okunamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not read the consent status.");
   }
   if (!consent) return false;
 
@@ -111,7 +111,7 @@ async function hasActiveConsent(
     .maybeSingle();
 
   if (revokeError) {
-    throw new ApiError("INTERNAL_ERROR", "Onay durumu okunamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not read the consent status.");
   }
 
   return !revocation;
@@ -137,8 +137,8 @@ export async function assertConsent(
     throw new ApiError(
       "FORBIDDEN",
       consentType === CONSENT_TYPES.AI_HEALTH || consentType === CONSENT_TYPES.PHOTO_ANALYSIS
-        ? "AI ve sağlık verisi işleme onayı gerekli."
-        : "Kullanım koşulları ve gizlilik politikası onayı gerekli.",
+        ? "Consent to AI processing of health data is required."
+        : "Acceptance of the Terms and Privacy Policy is required.",
     );
   }
 }

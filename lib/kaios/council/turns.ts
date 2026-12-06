@@ -110,7 +110,7 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
     .limit(80);
 
   if (error) {
-    throw new ApiError("INTERNAL_ERROR", "Takım sohbeti yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the team chat.");
   }
   // K-028: the newest 80 (ascending returned the oldest 80 forever).
   return (data ?? []).reverse().map(mapChatMessageRow);
@@ -133,7 +133,7 @@ async function claimTeamMeetingWeek(userId: string, weekStart: string): Promise<
   });
   if (!error) return true;
   if (error.code === "23505") return false;
-  throw new ApiError("INTERNAL_ERROR", "Takım toplantısı doğrulanamadı.");
+  throw new ApiError("INTERNAL_ERROR", "Could not verify the team meeting.");
 }
 
 function tryParseCouncilJson(content: string): {
@@ -294,12 +294,12 @@ async function runCouncilTurnClaimed(params: {
     weekClaimed = await claimTeamMeetingWeek(params.userId, weekStart);
     claim.held = weekClaimed;
     if (!weekClaimed) {
-      throw new ApiError("CONFLICT", "Bu hafta takım toplantısı zaten yapıldı.");
+      throw new ApiError("CONFLICT", "The team meeting already took place this week.");
     }
   } else if (!alreadyStarted) {
     throw new ApiError(
       "VALIDATION_ERROR",
-      "Önce takım toplantısını başlatmalısın.",
+      "Start the team meeting first.",
     );
   }
 
@@ -382,7 +382,7 @@ async function runCouncilTurnClaimed(params: {
           .select(CHAT_MESSAGE_LIST_COLUMNS);
     if (safetyError) {
       if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
-      throw new ApiError("INTERNAL_ERROR", "Takım mesajları kaydedilemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not save team messages.");
     }
     return {
       messages: (safetyRows ?? []).map(mapChatMessageRow),
@@ -570,7 +570,7 @@ async function runCouncilTurnClaimed(params: {
       amount: tokenReserve,
     });
     if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
-    throw new ApiError("INTERNAL_ERROR", "Takım mesajları kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save team messages.");
   }
   claim.settled = true;
 
@@ -607,12 +607,4 @@ async function runCouncilTurnClaimed(params: {
     awaitUser,
     decisionComplete,
   };
-}
-
-/** Legacy-compatible entry used by existing route when KAIOS council is on. */
-export async function generateWeeklyTeamMeeting(
-  userId: string,
-): Promise<ChatMessageDTO[]> {
-  const result = await runCouncilTurn({ userId });
-  return result.messages;
 }

@@ -23,10 +23,10 @@ function mapRpcError(
     return new ApiError("CONFLICT", error.message);
   }
   if (error.code === "P0002") {
-    return new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    return new ApiError("NOT_FOUND", "Profile not found.");
   }
   logger.error(`[${context}] rpc error`, { error: error.message });
-  return new ApiError("INTERNAL_ERROR", "İşlem tamamlanamadı.");
+  return new ApiError("INTERNAL_ERROR", "Could not complete the operation.");
 }
 
 /**
@@ -107,7 +107,7 @@ export async function completeOnboarding(
     throw mapRpcError("onboarding.service:complete", error);
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Onboarding tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete onboarding.");
   }
 
   const profile = mapProfileRow(data);
@@ -152,7 +152,7 @@ export async function saveSignupBasics(
   const { data: sessionData } = await supabase.auth.getUser();
   const userId = sessionData.user?.id;
   if (!userId) {
-    throw new ApiError("UNAUTHORIZED", "Oturum gerekli.");
+    throw new ApiError("UNAUTHORIZED", "A session is required.");
   }
 
   const { data, error } = await supabase
@@ -171,7 +171,7 @@ export async function saveSignupBasics(
     logger.error("[onboarding.service:basics] error", {
       error: error?.message ?? "no row",
     });
-    throw new ApiError("INTERNAL_ERROR", "Profil kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the profile.");
   }
 
   emitProductEvent({
@@ -199,7 +199,7 @@ export async function activateUser(): Promise<ProfileDTO> {
     throw mapRpcError("onboarding.service:activate", error);
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Kullanıcı aktifleştirilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not activate the user.");
   }
 
   return mapProfileRow(data);

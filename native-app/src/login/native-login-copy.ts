@@ -1,4 +1,5 @@
 import type { LangCode } from "@/lib/lang-context-types";
+import { detectLangFromNavigator, otpLocaleForLang } from "@/lib/i18n/detect-lang";
 
 type NativeLoginCopy = {
   checkEmail: string;
@@ -34,6 +35,23 @@ type NativeLoginCopy = {
   continueApple: string;
   continueGoogle: string;
   socialFailed: string;
+  resendCode: string;
+  networkError: string;
+  badResponse: string;
+  resendCooldown: string;
+  rateLimited: string;
+  securityFailed: string;
+  authUnavailable: string;
+  invalidEmail: string;
+  invalidCode: string;
+  invalidCredentials: string;
+  enterEmailPassword: string;
+  sendFailed: string;
+  verifyFailed: string;
+  signInFailed: string;
+  sessionNotReturned: string;
+  handoffFailed: string;
+  membershipRequired: string;
 };
 
 const EN: NativeLoginCopy = {
@@ -72,6 +90,23 @@ const EN: NativeLoginCopy = {
   continueApple: "Continue with Apple",
   continueGoogle: "Continue with Google",
   socialFailed: "Apple or Google sign-in did not finish. Try again.",
+  resendCode: "Resend code",
+  networkError: "Connection error. Check your internet and try again.",
+  badResponse: "Could not read the server response. Please try again.",
+  resendCooldown: "Please wait a moment before requesting a new code.",
+  rateLimited: "Too many requests. Please wait a moment.",
+  securityFailed: "Security check failed. Please try again.",
+  authUnavailable: "Sign-in is unavailable right now. Please try again later.",
+  invalidEmail: "Enter a valid email address.",
+  invalidCode: "Invalid or expired code. Please try again.",
+  invalidCredentials: "Invalid email or password.",
+  enterEmailPassword: "Enter your email and password.",
+  sendFailed: "Could not send the code. Please try again.",
+  verifyFailed: "Verification failed. Please try again.",
+  signInFailed: "Sign-in failed. Please try again.",
+  sessionNotReturned: "Sign-in finished on the server but the app session did not come back. Please try again.",
+  handoffFailed: "Signed in, but the session could not be handed over. Check your internet and try again.",
+  membershipRequired: "This app is for members. Create your account and subscribe at kaifyai.org, then sign in here.",
 };
 
 const TR: NativeLoginCopy = {
@@ -110,8 +145,61 @@ const TR: NativeLoginCopy = {
   continueApple: "Apple ile devam et",
   continueGoogle: "Google ile devam et",
   socialFailed: "Apple veya Google girişi tamamlanmadı. Tekrar dene.",
+  resendCode: "Kodu tekrar gönder",
+  networkError: "Bağlantı hatası. İnternetini kontrol edip tekrar dene.",
+  badResponse: "Sunucu yanıtı okunamadı. Lütfen tekrar dene.",
+  resendCooldown: "Yeni kod istemeden önce lütfen biraz bekle.",
+  rateLimited: "Çok hızlı istek gönderdin. Lütfen biraz bekle.",
+  securityFailed: "Güvenlik doğrulaması başarısız. Lütfen tekrar dene.",
+  authUnavailable: "Kimlik doğrulama şu an kullanılamıyor. Lütfen sonra tekrar dene.",
+  invalidEmail: "Geçerli bir e-posta adresi gir.",
+  invalidCode: "Kod geçersiz veya süresi dolmuş. Lütfen tekrar dene.",
+  invalidCredentials: "E-posta veya şifre hatalı.",
+  enterEmailPassword: "E-postanı ve şifreni gir.",
+  sendFailed: "Kod gönderilemedi. Lütfen tekrar dene.",
+  verifyFailed: "Doğrulama başarısız. Lütfen tekrar dene.",
+  signInFailed: "Giriş başarısız. Lütfen tekrar dene.",
+  sessionNotReturned: "Sunucu girişi tamamladı ama uygulama oturumu dönmedi. Lütfen tekrar dene.",
+  handoffFailed: "Giriş tamamlandı ama oturum aktarılamadı. İnternetini kontrol edip tekrar dene.",
+  membershipRequired: "Bu uygulama üyeler içindir. Hesabını kaifyai.org’da oluşturup abone ol, sonra buradan giriş yap.",
 };
 
 export function nativeLoginCopy(lang: LangCode | "tr" | "en"): NativeLoginCopy {
   return lang === "tr" ? TR : EN;
+}
+
+/** Copy in the device language (K-113: errors were hard-coded Turkish). */
+export function deviceLoginCopy(): NativeLoginCopy {
+  return nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+}
+
+export type NativeAuthPurpose = "send" | "verify" | "password";
+
+/** Maps a Kaify API error code to device-language copy; never shows raw server text. */
+export function nativeAuthErrorMessage(
+  code: string | undefined,
+  purpose: NativeAuthPurpose,
+  copy: NativeLoginCopy = deviceLoginCopy(),
+): string {
+  switch (code) {
+    case "NETWORK_ERROR":
+      return copy.networkError;
+    case "BAD_RESPONSE":
+      return copy.badResponse;
+    case "OTP_RESEND_COOLDOWN":
+      return copy.resendCooldown;
+    case "RATE_LIMITED":
+      return copy.rateLimited;
+    case "FORBIDDEN":
+      return copy.securityFailed;
+    case "SERVICE_UNAVAILABLE":
+      return copy.authUnavailable;
+    case "UNAUTHORIZED":
+    case "VALIDATION_ERROR":
+      if (purpose === "send") return copy.invalidEmail;
+      return purpose === "verify" ? copy.invalidCode : copy.invalidCredentials;
+    default:
+      if (purpose === "send") return copy.sendFailed;
+      return purpose === "verify" ? copy.verifyFailed : copy.signInFailed;
+  }
 }

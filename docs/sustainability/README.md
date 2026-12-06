@@ -63,6 +63,5 @@ Local full gate: `npm run ci`
 - [tech-debt-register.md](./tech-debt-register.md)
 - [CONTRIBUTING.md](../../CONTRIBUTING.md)
 - [Architecture track](../architecture/README.md)
-- [Enterprise scorecard](../enterprise/README.md)
 
 Contact: support@kaifyai.org

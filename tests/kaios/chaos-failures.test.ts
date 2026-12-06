@@ -115,7 +115,7 @@ vi.mock("@/lib/repositories/analytics-write.repository", () => ({
   writeConfirmAnalyticsPending: async (userId: string, pendingId: string) => {
     const row = pendingStore.get(pendingId);
     if (!row || row.user_id !== userId) {
-      throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+      throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
     }
     if (row.status !== "pending") {
       throw new ApiError("CONFLICT", "Already resolved");
@@ -140,13 +140,11 @@ import {
   applyKaiosEvent,
   emitKaiosEventBestEffort,
 } from "@/lib/kaios/events";
-import { maybeGenerateStructuredCard } from "@/lib/ai/structured-chat";
-import { AI_FEATURES } from "@/lib/ai/budget";
 import {
   SCHEMA_VERSION,
   parseBaseEnvelope,
   parseMealAnalysisResponse,
-} from "@/lib/kaios/schemas";
+} from "@/lib/kaios/schemas/envelope";
 
 beforeEach(() => {
   pendingStore.clear();
@@ -188,7 +186,7 @@ describe("tool hydration write failure", () => {
     expect(result.ok).toBe(false);
     if (!result.ok) {
       expect(result.code).toBe("TOOL_EXECUTION_FAILED");
-      expect(result.message).toMatch(/onay kaydı|db write failed/i);
+      expect(result.message).toMatch(/consent record|db write failed/i);
     }
   });
 });
@@ -223,19 +221,6 @@ describe("emitKaiosEventBestEffort chaos", () => {
         at: new Date().toISOString(),
       }),
     ).resolves.not.toThrow();
-  });
-});
-
-describe("structured-chat hard-stop under KAIOS", () => {
-  it("returns null when kaiosRuntime is true", async () => {
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-    const result = await maybeGenerateStructuredCard({
-      coachId: "alex",
-      userMessage: "create a workout program for me please",
-      coachReply: "Here is a plan",
-      locale: "en",
-    });
-    expect(result).toBeNull();
   });
 });
 

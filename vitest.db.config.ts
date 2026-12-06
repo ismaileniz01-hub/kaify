@@ -19,7 +19,7 @@ export default defineConfig({
     sequence: { concurrent: false },
     reporters: process.env.CI ? ["default", "json"] : ["default"],
     outputFile: {
-      json: "audit/remediation/_vitest-db-last.json",
+      json: "test-results/vitest-db-last.json",
     },
   },
   resolve: {

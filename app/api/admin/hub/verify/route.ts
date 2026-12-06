@@ -28,7 +28,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz şifre.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid password.", parsed.error.issues);
     }
 
     await requireAdminRole();
@@ -42,7 +42,7 @@ export const POST = defineRoute(
         targetId: user.id,
         ip: getClientIP(request),
       });
-      throw new ApiError("FORBIDDEN", "Yanlış şifre.");
+      throw new ApiError("FORBIDDEN", "Wrong password.");
     }
 
     const jar = await cookies();

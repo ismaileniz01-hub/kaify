@@ -40,7 +40,7 @@ export async function assertActiveEntitlement(userId: string): Promise<void> {
   ) {
     throw new ApiError(
       "FORBIDDEN",
-      "Bu özellik için aktif bir abonelik gereklidir.",
+      "This feature requires an active subscription.",
     );
   }
 }

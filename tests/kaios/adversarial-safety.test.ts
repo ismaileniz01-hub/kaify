@@ -19,7 +19,7 @@ import {
 import {
   SCHEMA_VERSION,
   parseMealAnalysisResponse,
-} from "@/lib/kaios/schemas";
+} from "@/lib/kaios/schemas/envelope";
 import { validateProgramExerciseIds } from "@/lib/kaios/tools";
 import { getAllExerciseIds } from "@/lib/kaios/exercises";
 import { outputBudgetFor } from "@/lib/kaios/routing/intent";

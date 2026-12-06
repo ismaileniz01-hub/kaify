@@ -32,7 +32,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = subscriptionSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz abonelik.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid subscription.", parsed.error.issues);
     }
 
     const userAgent = request.headers.get("user-agent");
@@ -53,7 +53,7 @@ export const DELETE = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = unsubscribeSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz istek.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid request.", parsed.error.issues);
     }
 
     await deleteSubscription(user.id, parsed.data.endpoint);

@@ -74,10 +74,9 @@ flowchart TB
 
 - [incident-response.md](./incident-response.md) — severity, escalation, MTTR
 - [slo.md](../scalability/slo.md) — latency + availability SLOs
-- [autoscaling-runbook.md](../scalability/autoscaling-runbook.md) — SLO burn response
+- [RUNBOOK.md](../RUNBOOK.md) — SLO burn response and rollback on Railway
 - [RUNBOOK.md](../RUNBOOK.md) — operations + triage
 - [breach-playbook.md](../compliance/breach-playbook.md) — privacy incidents (cross-link P1)
 - [Scalability track](../scalability/README.md)
-- [Enterprise scorecard](../enterprise/README.md)
 
 Contact: support@kaifyai.org

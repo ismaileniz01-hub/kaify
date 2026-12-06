@@ -1,5 +1,4 @@
 import { createHash, randomUUID } from "node:crypto";
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { featureFlags } from "@/lib/feature-flags";
 import { logger } from "@/lib/logger";
@@ -38,7 +37,7 @@ async function persistProductEvent(input: ProductEventInput): Promise<void> {
     return;
   }
 
-  const admin = createAdminSupabaseClient() as unknown as SupabaseClient;
+  const admin = createAdminSupabaseClient();
   const { error } = await admin.from("product_events").insert({
     event_id: randomUUID(),
     event_name: sanitized.event_name,

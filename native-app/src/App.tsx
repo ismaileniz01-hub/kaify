@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { App as CapacitorApp } from "@capacitor/app";
 import { Capacitor } from "@capacitor/core";
 import { SplashScreen } from "@capacitor/splash-screen";
@@ -6,7 +6,6 @@ import { nativeScreenFromUrl } from "@/lib/native/deep-links";
 import {
   loadProfile,
   profileHasPaidAccess,
-  sendKaiMessage,
   type NativeProfile,
 } from "./api";
 import {
@@ -15,7 +14,7 @@ import {
 } from "@/lib/i18n/detect-lang";
 import { sendNativeEmailOtp, signInNativeWithPassword, verifyNativeEmailOtp } from "./auth-otp";
 import { beginNativeSocialSignIn, emailFromSocialReturn } from "./social-sign-in";
-import { nativeLoginCopy } from "./login/native-login-copy";
+import { deviceLoginCopy, nativeLoginCopy } from "./login/native-login-copy";
 import { NATIVE_CLIENT_VERSION } from "./client-version";
 import { enterRealKaify, resumeRealKaify } from "./enter-kaify";
 import {
@@ -23,7 +22,6 @@ import {
   clearNativeLogin,
   readNativeLoginAt,
   recordNativeLogin,
-  supabase,
 } from "./session";
 import { isLoginWithinMaxAge } from "@/lib/auth/session-max-age";
 import {
@@ -31,13 +29,13 @@ import {
   NativeLoginScreen,
   type NativeAuthStep,
 } from "./login/NativeLoginScreen";
-import { NativeFitnessWallpaper } from "./login/NativeFitnessWallpaper";
 import { useNativeKeyboardOffset } from "./login/useNativeKeyboardOffset";
 
-type Screen = "login" | "verify" | "welcome" | "chat";
-
-const MEMBERSHIP_REQUIRED =
-  "This app is for members. Create your account and subscribe at kaifyai.org, then sign in here.";
+/**
+ * The shell is sign-in only (ADR 007 addendum, K-104). After sign-in the
+ * WebView hands off to kaifyai.org; there are no local member screens.
+ */
+type Screen = "login" | "verify";
 
 function nativeOs(): string {
   try {
@@ -64,6 +62,18 @@ function postNativeEvent(
   }).catch(() => undefined);
 }
 
+/** Thrown auth failures show device-language copy, never raw exception text. */
+function thrownAuthMessage(
+  cause: unknown,
+  fallback: "signInFailed" | "verifyFailed",
+): string {
+  const copy = deviceLoginCopy();
+  const raw = cause instanceof Error ? cause.message : "";
+  return /load failed|failed to fetch|networkerror/i.test(raw)
+    ? copy.networkError
+    : copy[fallback];
+}
+
 export function App() {
   useNativeKeyboardOffset();
 
@@ -79,12 +89,8 @@ export function App() {
   const [authBusy, setAuthBusy] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
-  const [reply, setReply] = useState("");
   const profileRef = useRef(profile);
   profileRef.current = profile;
-  const screenRef = useRef(screen);
-  screenRef.current = screen;
 
   const rejectNonMember = useCallback(async (detail?: string) => {
     clearNativeLogin();
@@ -94,7 +100,7 @@ export function App() {
     setOtp("");
     setAuthStep("email");
     setScreen("login");
-    setError(detail?.trim() || MEMBERSHIP_REQUIRED);
+    setError(detail?.trim() || deviceLoginCopy().membershipRequired);
   }, []);
 
   const enterAsMember = useCallback(
@@ -125,16 +131,6 @@ export function App() {
     },
     [rejectNonMember],
   );
-
-  const resolveSignedInDestination = useCallback(async () => {
-    const nextProfile = await loadProfile();
-    setProfile(nextProfile);
-    if (!profileHasPaidAccess(nextProfile)) {
-      await rejectNonMember();
-      return;
-    }
-    setScreen("welcome");
-  }, [rejectNonMember]);
 
   useEffect(() => {
     document.documentElement.lang = detectLangFromNavigator();
@@ -245,7 +241,13 @@ export function App() {
       });
       const currentProfile = profileRef.current;
       if (next === "welcome" || next === "chat") {
-        setScreen(profileHasPaidAccess(currentProfile) ? next : "login");
+        // Member pages live on kaifyai.org; reopen it when signed in.
+        if (profileHasPaidAccess(currentProfile)) {
+          setBusy(true);
+          resumeRealKaify();
+        } else {
+          setScreen("login");
+        }
         return;
       }
       if (next === "login" && /[?&](code|email|error)=/.test(event.url)) {
@@ -264,11 +266,6 @@ export function App() {
       // Browser/dev shells do not expose the native App plugin.
     });
     void CapacitorApp.addListener("backButton", () => {
-      const current = screenRef.current;
-      if (current === "chat") {
-        setScreen("welcome");
-        return;
-      }
       void CapacitorApp.minimizeApp();
     })
       .then((handle) => {
@@ -284,7 +281,7 @@ export function App() {
       removeResumeListener?.();
       removeBackListener?.();
     };
-  }, [resolveSignedInDestination]);
+  }, []);
 
   async function startSocial(provider: "apple" | "google") {
     setAuthBusy(true);
@@ -315,11 +312,8 @@ export function App() {
       setAuthStep("code");
       setScreen("verify");
       return result;
-    } catch (cause) {
-      const message =
-        cause instanceof Error
-          ? cause.message
-          : "Kod gönderilemedi. Lütfen tekrar dene.";
+    } catch {
+      const message = deviceLoginCopy().sendFailed;
       setError(message);
       return { ok: false as const, message };
     } finally {
@@ -344,13 +338,7 @@ export function App() {
       );
       return result;
     } catch (cause) {
-      const raw =
-        cause instanceof Error
-          ? cause.message
-          : "Sign-in failed. Please try again.";
-      const message = /load failed|failed to fetch|networkerror/i.test(raw)
-        ? "Bağlantı hatası. İnternetini kontrol edip tekrar dene."
-        : raw;
+      const message = thrownAuthMessage(cause, "signInFailed");
       setError(message);
       return { ok: false as const, message };
     } finally {
@@ -374,13 +362,7 @@ export function App() {
       );
       return result;
     } catch (cause) {
-      const raw =
-        cause instanceof Error
-          ? cause.message
-          : "Doğrulama başarısız. Lütfen tekrar dene.";
-      const message = /load failed|failed to fetch|networkerror/i.test(raw)
-        ? "Bağlantı hatası. İnternetini kontrol edip tekrar dene."
-        : raw;
+      const message = thrownAuthMessage(cause, "verifyFailed");
       setError(message);
       return { ok: false as const, message };
     } finally {
@@ -388,134 +370,40 @@ export function App() {
     }
   }
 
-  async function openChat() {
-    if (!profileHasPaidAccess(profile)) {
-      await rejectNonMember();
-      return;
-    }
-    setScreen("chat");
-  }
-
-  async function submitChat(event: FormEvent) {
-    event.preventDefault();
-    if (!message.trim()) return;
-    if (!profileHasPaidAccess(profile)) {
-      await rejectNonMember();
-      return;
-    }
-    setBusy(true);
-    setError("");
-    try {
-      setReply(await sendKaiMessage(message.trim()));
-      setMessage("");
-    } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Chat failed.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function signOut() {
-    clearNativeLogin();
-    await supabase.auth.signOut();
-    setProfile(null);
-    setPassword("");
-    setAuthStep("email");
-    setScreen("login");
-  }
-
-  const showAuth = screen === "login" || screen === "verify";
-
-  if (busy && showAuth) {
+  if (busy) {
     return <NativeLoginBoot />;
   }
 
-  if (showAuth) {
-    return (
-      <NativeLoginScreen
-        mode="login"
-        step={screen === "verify" || authStep === "code" ? "code" : "email"}
-        email={email}
-        password={password}
-        otp={otp}
-        busy={authBusy}
-        online={online}
-        error={error}
-        acceptedLegal={acceptedLegal}
-        acceptedAi={acceptedAi}
-        loginOnly
-        onEmailChange={setEmail}
-        onPasswordChange={setPassword}
-        onOtpChange={setOtp}
-        onAcceptedLegalChange={setAcceptedLegal}
-        onAcceptedAiChange={setAcceptedAi}
-        onModeChange={() => {
-          // Native shell is sign-in only; account creation is website-only.
-        }}
-        onStepChange={(step) => {
-          setAuthStep(step);
-          if (step === "email") setScreen("login");
-        }}
-        onSendCode={sendCode}
-        onPasswordSignIn={signInWithPassword}
-        onVerifyCode={verifyCode}
-        onClearError={() => setError("")}
-        onSocialSignIn={startSocial}
-      />
-    );
-  }
-
   return (
-    <div className="phone-shell login-page">
-      <NativeFitnessWallpaper />
-      <main className="shell">
-      {!online && (
-        <div className="offline" role="status">
-          You&apos;re offline. Your secure session is saved; reconnect to continue.
-          <button
-            className="link"
-            type="button"
-            onClick={() => {
-              setOnline(navigator.onLine);
-              if (navigator.onLine) {
-                void resolveSignedInDestination().catch((cause) => {
-                  setError(cause instanceof Error ? cause.message : "Reconnect failed.");
-                });
-              }
-            }}
-          >
-            Try again
-          </button>
-        </div>
-      )}
-      <header>
-        <div><span className="mark">K</span><strong>Kaify Ai</strong></div>
-        {profile && <button className="link" onClick={() => void signOut()}>Sign out</button>}
-      </header>
-      {error && <div className="error" role="alert">{error}</div>}
-
-      {screen === "welcome" && (
-        <section className="card hero">
-          <p className="eyebrow">LOCAL APP READY</p>
-          <h1>Your coaching team is ready.</h1>
-          <p>Login, welcome and chat are rendered from the installed bundle. Live data comes from the versioned Kaify API.</p>
-          <button onClick={() => void openChat()}>Chat with Kai</button>
-        </section>
-      )}
-
-      {screen === "chat" && (
-        <section className="card chat">
-          <button className="link" onClick={() => setScreen("welcome")}>← Back</button>
-          <p className="eyebrow">KAI COACH</p>
-          <h1>What are we working on?</h1>
-          {reply && <div className="reply">{reply}</div>}
-          <form onSubmit={(event) => void submitChat(event)}>
-            <label>Your message<textarea value={message} onChange={(event) => setMessage(event.target.value)} rows={4} maxLength={4000} /></label>
-            <button disabled={busy || !online || !message.trim()}>{busy ? "Kai is thinking…" : "Send"}</button>
-          </form>
-        </section>
-      )}
-    </main>
-    </div>
+    <NativeLoginScreen
+      mode="login"
+      step={screen === "verify" || authStep === "code" ? "code" : "email"}
+      email={email}
+      password={password}
+      otp={otp}
+      busy={authBusy}
+      online={online}
+      error={error}
+      acceptedLegal={acceptedLegal}
+      acceptedAi={acceptedAi}
+      loginOnly
+      onEmailChange={setEmail}
+      onPasswordChange={setPassword}
+      onOtpChange={setOtp}
+      onAcceptedLegalChange={setAcceptedLegal}
+      onAcceptedAiChange={setAcceptedAi}
+      onModeChange={() => {
+        // Native shell is sign-in only; account creation is website-only.
+      }}
+      onStepChange={(step) => {
+        setAuthStep(step);
+        if (step === "email") setScreen("login");
+      }}
+      onSendCode={sendCode}
+      onPasswordSignIn={signInWithPassword}
+      onVerifyCode={verifyCode}
+      onClearError={() => setError("")}
+      onSocialSignIn={startSocial}
+    />
   );
 }

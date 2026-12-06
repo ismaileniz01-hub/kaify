@@ -33,7 +33,7 @@ export const POST = defineRoute(
     const raw = await parseJsonWithLimit(request, MAX_JSON_BODY_AVATAR);
     const parsed = bodySchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid image.", parsed.error.issues);
     }
 
     return withIdempotency({
@@ -80,7 +80,7 @@ export const POST = defineRoute(
           logger.error("[avatar] upload failed", {
             error: error instanceof Error ? error.message : "unknown",
           });
-          throw new ApiError("INTERNAL_ERROR", "Avatar yüklenemedi.");
+          throw new ApiError("INTERNAL_ERROR", "Could not upload the avatar.");
         }
       },
     });

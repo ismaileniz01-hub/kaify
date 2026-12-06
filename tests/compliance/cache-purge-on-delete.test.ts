@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { CachePatterns } from "@/lib/cache/keys";
-import { EXPLICIT_CLEANUP } from "@/lib/compliance/deletion-config";
+import { EXPLICIT_CLEANUP } from "./deletion-config";
 
 describe("account deletion cache purge (PRIV-001)", () => {
   it("documents cache:user in explicit cleanup registry", () => {

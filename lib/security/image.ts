@@ -32,13 +32,13 @@ async function decodeOrReject<T>(run: () => Promise<T>): Promise<T> {
     return await run();
   } catch (error) {
     if (error instanceof ApiError) throw error;
-    throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");
+    throw new ApiError("VALIDATION_ERROR", "Invalid image file.");
   }
 }
 
 function assertAllowedFormat(format: string | undefined): void {
   if (!format || !ALLOWED_INPUT_FORMATS.has(format)) {
-    throw new ApiError("VALIDATION_ERROR", "Desteklenmeyen görsel biçimi.");
+    throw new ApiError("VALIDATION_ERROR", "Unsupported image format.");
   }
 }
 const STORED_MAX_DIMENSION = 2048;
@@ -70,17 +70,17 @@ async function prepareVisionImageUnchecked(
 ): Promise<{ base64: string; mimeType: "image/jpeg" }> {
   const input = Buffer.from(base64, "base64");
   if (input.byteLength === 0) {
-    throw new ApiError("VALIDATION_ERROR", "Boş görsel.");
+    throw new ApiError("VALIDATION_ERROR", "Empty image.");
   }
   if (input.byteLength > MAX_OUTPUT_BYTES) {
-    throw new ApiError("VALIDATION_ERROR", "Görsel 5MB'dan büyük olamaz.");
+    throw new ApiError("VALIDATION_ERROR", "The image cannot be larger than 5 MB.");
   }
 
   const pipeline = openImage(input);
   const meta = await pipeline.metadata();
   assertAllowedFormat(meta.format);
   if (!meta.width || !meta.height || meta.width < 1 || meta.height < 1) {
-    throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");
+    throw new ApiError("VALIDATION_ERROR", "Invalid image file.");
   }
 
   const buffer = await pipeline
@@ -112,10 +112,10 @@ async function validateAndProcessImageUnchecked(
   declaredMime: "image/jpeg" | "image/png" | "image/webp",
 ): Promise<ValidatedImage> {
   if (input.byteLength === 0) {
-    throw new ApiError("VALIDATION_ERROR", "Boş görsel.");
+    throw new ApiError("VALIDATION_ERROR", "Empty image.");
   }
   if (input.byteLength > MAX_OUTPUT_BYTES) {
-    throw new ApiError("VALIDATION_ERROR", "Görsel 5MB'dan büyük olamaz.");
+    throw new ApiError("VALIDATION_ERROR", "The image cannot be larger than 5 MB.");
   }
 
   const pipeline = openImage(input);
@@ -123,7 +123,7 @@ async function validateAndProcessImageUnchecked(
   assertAllowedFormat(meta.format);
 
   if (!meta.width || !meta.height || meta.width < 1 || meta.height < 1) {
-    throw new ApiError("VALIDATION_ERROR", "Geçersiz görsel dosyası.");
+    throw new ApiError("VALIDATION_ERROR", "Invalid image file.");
   }
 
   const resized = pipeline.resize({
@@ -152,7 +152,7 @@ async function validateAndProcessImageUnchecked(
   }
 
   if (buffer.byteLength > MAX_OUTPUT_BYTES) {
-    throw new ApiError("VALIDATION_ERROR", "Görsel işlendikten sonra çok büyük.");
+    throw new ApiError("VALIDATION_ERROR", "The image is too large after processing.");
   }
 
   return { buffer, mimeType, ext };

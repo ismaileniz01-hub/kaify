@@ -17,14 +17,14 @@ export const POST = defineRoute(
     try {
       rawBody = await request.json();
     } catch {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz JSON gövdesi.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid JSON body.");
     }
 
     const parsed = onboardingSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz onboarding verisi.",
+        "Invalid onboarding data.",
         parsed.error.issues,
       );
     }

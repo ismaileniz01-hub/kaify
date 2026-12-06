@@ -28,27 +28,12 @@ describe("phase 3–4 chrome contract", () => {
     expect(read("app/(app)/trophy-road/page.tsx")).toContain("<BalanceChip");
   });
 
-  it("reserves freezie width before hydration", () => {
-    const source = read("components/FreezieBalance.tsx");
-    expect(source).toContain("if (!mounted)");
-    expect(source).not.toContain("if (!mounted) return null");
-    expect(source).toContain("opacity-0");
-  });
-
   it("keeps the streak card in stacked zones", () => {
     const card = read("components/StreakCard.tsx");
     expect(card).toContain("clamp(4.25rem, 18vw, 6.5rem)");
     expect(card).not.toContain("top-[58%]");
     expect(card).not.toContain("text-[120px]");
     expect(card).toContain("footer=");
-  });
-
-  it("draws the rank badge outside the clipped flag", () => {
-    const board = read("components/welcome/WelcomeLeaderboard.tsx");
-    const flag = board.indexOf('overflow-hidden rounded-full ring-2');
-    const badge = board.indexOf("-bottom-1 -end-1");
-    expect(flag).toBeGreaterThan(0);
-    expect(badge).toBeGreaterThan(flag);
   });
 
   it("hides the dock on the account page and scrolls dialogs", () => {

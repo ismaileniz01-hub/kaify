@@ -1,5 +1,11 @@
 /** Stable v1 public API surface (Architecture Faz 4). */
-export const API_V1_SUNSET = "Sun, 01 Jan 2027 00:00:00 GMT";
+
+/**
+ * K-107: when v1 shipped (2026-07-05), as an RFC 9745 Deprecation date.
+ * No Sunset: the web and native clients still call the legacy paths, so a
+ * removal date would be false.
+ */
+export const API_V1_DEPRECATED_AT = "@1783209600";
 
 /** Paths excluded from legacy deprecation headers. */
 export const API_LEGACY_EXCLUDED_PREFIXES = [
@@ -70,10 +76,28 @@ export function isLegacyPublicApi(pathname: string): boolean {
   return true;
 }
 
-export function legacyApiDeprecationHeaders(): Record<string, string> {
+function matchesRoute(pattern: string, path: string): boolean {
+  const a = pattern.split("/");
+  const b = path.split("/");
+  return a.length === b.length && a.every((part, i) => /^\[.+\]$/.test(part) || part === b[i]);
+}
+
+/** The v1 path that replaces a legacy path, or null when there is none. */
+export function v1SuccessorPath(pathname: string): string | null {
+  const candidate = pathname.replace(/^\/api\//, "/api/v1/").replace(/\/+$/, "");
+  return API_V1_ROUTES.some((route) => matchesRoute(route, candidate)) ? candidate : null;
+}
+
+/**
+ * Deprecation headers for a legacy path with a v1 successor, pointing at that
+ * successor. Paths without one get none (K-107: every path used to point at
+ * /api/v1/profile).
+ */
+export function legacyApiDeprecationHeaders(pathname: string): Record<string, string> | null {
+  const successor = v1SuccessorPath(pathname);
+  if (!successor) return null;
   return {
-    Deprecation: "true",
-    Sunset: API_V1_SUNSET,
-    Link: "</api/v1/profile>; rel=\"successor-version\"",
+    Deprecation: API_V1_DEPRECATED_AT,
+    Link: `<${successor}>; rel="successor-version"`,
   };
 }

@@ -306,9 +306,9 @@ export function NativeLoginScreen({
                 disabled={busy || !online || remaining > 0 || sendInFlight}
                 onClick={() => void handleSend()}
                 aria-describedby={resendStatusId}
-                aria-label={resendButtonLabel(remaining)}
+                aria-label={resendButtonLabel(remaining, copy.resendCode)}
               >
-                {resendButtonLabel(remaining)}
+                {resendButtonLabel(remaining, copy.resendCode)}
               </button>
               <span id={resendStatusId} className="sr-only" aria-live="polite">
                 {remaining > 0

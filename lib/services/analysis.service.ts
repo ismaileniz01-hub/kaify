@@ -298,7 +298,7 @@ export async function analyzePhoto(
   if (!persona || !coach.supports_vision) {
     throw new ApiError(
       "VALIDATION_ERROR",
-      "Bu koç fotoğraf analizini desteklemiyor.",
+      "This coach does not support photo analysis.",
     );
   }
   const visionCoachId = persona.id;
@@ -451,7 +451,7 @@ export async function analyzePhoto(
       error: userPhotoError.message,
     });
     await refundQuota({ userId: params.userId, resource, amount: 1 });
-    throw new ApiError("INTERNAL_ERROR", "Fotoğraf kaydı başarısız.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the photo.");
   }
 
   const { data: inserted, error: insertError } = await admin
@@ -476,7 +476,7 @@ export async function analyzePhoto(
       error: insertError?.message ?? "missing row",
     });
     await refundQuota({ userId: params.userId, resource, amount: 1 });
-    throw new ApiError("INTERNAL_ERROR", "Analiz sonucu kaydedilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not save the analysis result.");
   }
 
   if (persona.kind === "body") {

@@ -42,10 +42,10 @@ export async function createPendingGift(input: {
 
   if (error) {
     logger.error("[pending-gift] create rpc failed", { error: error.message });
-    mapRpcError(error, "[pending-gift:create]", "Hediye oluşturulamadı.");
+    mapRpcError(error, "[pending-gift:create]", "Could not create the gift.");
   }
   if (!data || typeof data !== "object") {
-    throw new ApiError("INTERNAL_ERROR", "Hediye oluşturulamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not create the gift.");
   }
 
   const row = data as Record<string, unknown>;
@@ -83,7 +83,7 @@ export async function listPendingGiftsForUser(): Promise<PendingGiftDTO[]> {
 
   if (error) {
     logger.error("[pending-gift] list failed", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Hediyeler alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load gifts.");
   }
 
   return (data ?? []).map((row) => ({
@@ -102,10 +102,10 @@ export async function claimPendingGift(giftId: string): Promise<ClaimPendingGift
   });
 
   if (error) {
-    mapRpcError(error, "[pending-gift:claim]", "Hediye alınamadı.");
+    mapRpcError(error, "[pending-gift:claim]", "Could not claim the gift.");
   }
   if (!data || typeof data !== "object") {
-    throw new ApiError("INTERNAL_ERROR", "Hediye alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not claim the gift.");
   }
 
   const payload = data as Record<string, unknown>;

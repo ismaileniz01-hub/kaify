@@ -2,6 +2,11 @@ import { isCompleteOtp, normalizeOtpInput } from "@/lib/auth/otp";
 import { DEFAULT_RESEND_AFTER_SECONDS } from "./otp-resend-timer";
 import { NATIVE_CLIENT_VERSION } from "./client-version";
 import { supabase } from "./session";
+import {
+  deviceLoginCopy,
+  nativeAuthErrorMessage,
+  type NativeAuthPurpose,
+} from "./login/native-login-copy";
 
 export { NATIVE_CLIENT_VERSION };
 
@@ -23,14 +28,6 @@ export type NativeOtpFailure = {
   retryAfterSeconds?: number;
 };
 
-function friendlyNetworkMessage(raw: string, fallback: string): string {
-  return /load failed|failed to fetch|networkerror|the internet connection appears to be offline/i.test(
-    raw,
-  )
-    ? "Bağlantı hatası. İnternetini kontrol edip tekrar dene."
-    : fallback || raw;
-}
-
 async function parseApiJson<T>(
   response: Response,
 ): Promise<ApiSuccess<T> | ApiFailure> {
@@ -39,7 +36,7 @@ async function parseApiJson<T>(
   } catch {
     return {
       success: false,
-      error: { code: "BAD_RESPONSE", message: "Sunucu yanıtı okunamadı." },
+      error: { code: "BAD_RESPONSE", message: "Unreadable server response." },
     };
   }
 }
@@ -65,21 +62,6 @@ function readRetryAfterSeconds(response: Response, payload: ApiFailure): number 
   return undefined;
 }
 
-function mapSendErrorMessage(code: string | undefined, fallback: string): string {
-  switch (code) {
-    case "OTP_RESEND_COOLDOWN":
-      return "Yeni kod istemeden önce lütfen biraz bekle.";
-    case "RATE_LIMITED":
-      return "Çok hızlı istek gönderdin. Lütfen biraz bekle.";
-    case "FORBIDDEN":
-      return "Güvenlik doğrulaması başarısız. Lütfen tekrar dene.";
-    case "SERVICE_UNAVAILABLE":
-      return "Kimlik doğrulama şu an kullanılamıyor. Lütfen sonra tekrar dene.";
-    default:
-      return fallback || "Kod gönderilemedi. Lütfen tekrar dene.";
-  }
-}
-
 function nativeSessionSuccess(
   accessToken: string,
   refreshToken: string,
@@ -101,6 +83,7 @@ function nativeSessionSuccess(
 async function publicAuthPost<T>(
   path: string,
   body: Record<string, unknown>,
+  purpose: NativeAuthPurpose,
 ): Promise<
   | { ok: true; data: T }
   | { ok: false; message: string; code?: string; retryAfterSeconds?: number }
@@ -116,14 +99,10 @@ async function publicAuthPost<T>(
       },
       body: JSON.stringify(body),
     });
-  } catch (cause) {
-    const raw = cause instanceof Error ? cause.message : "";
+  } catch {
     return {
       ok: false,
-      message: friendlyNetworkMessage(
-        raw,
-        "Bağlantı hatası. İnternetini kontrol edip tekrar dene.",
-      ),
+      message: nativeAuthErrorMessage("NETWORK_ERROR", purpose),
       code: "NETWORK_ERROR",
     };
   }
@@ -131,13 +110,9 @@ async function publicAuthPost<T>(
   const payload = await parseApiJson<T>(response);
   if (!response.ok || payload.success !== true) {
     const code = payload.success === false ? payload.error?.code : undefined;
-    const fallback =
-      payload.success === false
-        ? payload.error?.message || "İstek başarısız."
-        : `İstek başarısız (${response.status}).`;
     return {
       ok: false,
-      message: mapSendErrorMessage(code, fallback),
+      message: nativeAuthErrorMessage(code, purpose),
       code,
       retryAfterSeconds:
         payload.success === false
@@ -158,7 +133,7 @@ export async function sendNativeEmailOtp(
   }>("/api/auth/otp/send", {
     email: email.trim().toLowerCase(),
     locale,
-  });
+  }, "send");
   if (!result.ok) return result;
   const resendAfterSeconds =
     typeof result.data.resendAfterSeconds === "number" &&
@@ -177,7 +152,7 @@ export async function signInNativeWithPassword(
 > {
   const trimmed = email.trim().toLowerCase();
   if (!trimmed.includes("@") || password.length < 8) {
-    return { ok: false, message: "Enter your email and password." };
+    return { ok: false, message: deviceLoginCopy().enterEmailPassword };
   }
 
   const result = await publicAuthPost<{
@@ -187,24 +162,14 @@ export async function signInNativeWithPassword(
   }>("/api/auth/password", {
     email: trimmed,
     password,
-  });
-  if (!result.ok) {
-    return {
-      ok: false,
-      message:
-        result.code === "UNAUTHORIZED"
-          ? "Invalid email or password."
-          : result.message || "Sign-in failed. Please try again.",
-      code: result.code,
-    };
-  }
+  }, "password");
+  if (!result.ok) return result;
 
   const session = result.data.session;
   if (!session?.accessToken || !session.refreshToken) {
     return {
       ok: false,
-      message:
-        "Sunucu girişi tamamladı ama uygulama oturumu dönmedi. Lütfen tekrar dene.",
+      message: deviceLoginCopy().sessionNotReturned,
     };
   }
 
@@ -236,7 +201,7 @@ export async function verifyNativeEmailOtp(
 > {
   const normalized = normalizeOtpInput(token);
   if (!isCompleteOtp(normalized)) {
-    return { ok: false, message: "E-postandaki 6 haneli kodu gir." };
+    return { ok: false, message: deviceLoginCopy().enterCodeLogin };
   }
 
   const result = await publicAuthPost<{
@@ -246,15 +211,14 @@ export async function verifyNativeEmailOtp(
   }>("/api/auth/otp/verify", {
     email: email.trim().toLowerCase(),
     token: normalized,
-  });
+  }, "verify");
   if (!result.ok) return result;
 
   const session = result.data.session;
   if (!session?.accessToken || !session.refreshToken) {
     return {
       ok: false,
-      message:
-        "Sunucu girişi tamamladı ama uygulama oturumu dönmedi. Lütfen tekrar dene.",
+      message: deviceLoginCopy().sessionNotReturned,
     };
   }
 

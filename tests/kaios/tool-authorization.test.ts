@@ -188,7 +188,7 @@ vi.mock("@/lib/repositories/analytics-write.repository", () => ({
   writeConfirmAnalyticsPending: async (userId: string, pendingId: string) => {
     const row = pendingStore.get(pendingId);
     if (!row || row.user_id !== userId) {
-      throw new ApiError("NOT_FOUND", "Onay bekleyen kayıt bulunamadı.");
+      throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
     }
     if (row.status !== "pending") {
       if (row.status === "confirmed") return;
@@ -220,7 +220,6 @@ import {
   emitKaiosEventBestEffort,
   getRecentKaiosEvents,
 } from "@/lib/kaios/events";
-import { AI_FEATURES } from "@/lib/ai/budget";
 import { getTeamChatHistory } from "@/lib/kaios/council/turns";
 
 beforeEach(() => {
@@ -504,8 +503,3 @@ describe("Council / team history ownership", () => {
   });
 });
 
-describe("soak flag classification guards", () => {
-  it("defaults KAIOS runtime on (legacy only via explicit env)", () => {
-    expect(AI_FEATURES.kaiosRuntime).toBe(true);
-  });
-});

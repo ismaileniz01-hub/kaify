@@ -61,10 +61,14 @@ describe("coverage scope honesty (TEST-001)", () => {
     expect(included.length).toBeGreaterThan(100);
   });
 
-  it("thresholds are below the dishonest 75% cherry-picked gate", () => {
+  // K-032/K-053: this test used to cap the threshold below 50%. It is a
+  // ratchet now: the floor may go up, never down.
+  it("coverage thresholds never drop below the ratchet floor", () => {
     const cfg = readFileSync(join(process.cwd(), "vitest.config.ts"), "utf8");
-    const statements = cfg.match(/statements:\s*(\d+)/)?.[1];
-    expect(Number(statements)).toBeLessThan(50);
-    expect(Number(statements)).toBeGreaterThanOrEqual(20);
+    const floor = { statements: 50, branches: 47, functions: 55, lines: 51 };
+    for (const [metric, min] of Object.entries(floor)) {
+      const value = Number(cfg.match(new RegExp(`${metric}:\\s*(\\d+)`))?.[1]);
+      expect(value, metric).toBeGreaterThanOrEqual(min);
+    }
   });
 });

@@ -11,31 +11,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
 
-const HEALTH_WRITE_ROUTES = [
-  "app/api/onboarding/route.ts",
-  "app/api/health/steps/route.ts",
-  "app/api/analytics/workout-log/route.ts",
-  "app/api/workout/session/route.ts",
-  "app/api/analytics/confirm/route.ts",
-];
-
-const V1_REEXPORTS: Record<string, string> = {
-  "app/api/v1/onboarding/route.ts": "../../onboarding/route",
-  "app/api/v1/health/steps/route.ts": "../../../health/steps/route",
-  "app/api/v1/analytics/workout-log/route.ts": "@/app/api/analytics/workout-log/route",
-  "app/api/v1/workout/session/route.ts": "../../../workout/session/route",
-  "app/api/v1/analytics/confirm/route.ts": "../../../analytics/confirm/route",
-};
-
-describe("health writes require health consent on the server (K-065)", () => {
-  it.each(HEALTH_WRITE_ROUTES)("%s requires AI_HEALTH consent", (route) => {
-    expect(read(route)).toMatch(/requireAiConsent: true/);
-  });
-
-  it.each(Object.entries(V1_REEXPORTS))("%s re-exports the gated handler", (route, target) => {
-    expect(read(route)).toContain(`from "${target}"`);
-  });
-});
+// The route-level checks run the real routes now:
+// tests/compliance/health-consent-routes.test.ts (K-053).
 
 const assertConsent = vi.hoisted(() => vi.fn());
 const fromSpy = vi.hoisted(() => vi.fn());

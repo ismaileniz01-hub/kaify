@@ -15,7 +15,7 @@ type PostgrestErrorLike = {
 export function mapRpcError(
   error: PostgrestErrorLike,
   context: string,
-  fallbackMessage = "İşlem başarısız.",
+  fallbackMessage = "The operation failed.",
 ): never {
   logger.error(`${context} rpc error`, {
     code: error.code,

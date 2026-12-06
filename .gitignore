@@ -15,13 +15,11 @@
 /blob-report/
 /playwright/.cache/
 /.lighthouseci/
-audit/remediation/_vitest-db-last.json
 
 # next.js
 /.next/
 /out/
 /native-dist/
-/.capacitor-build-stash/
 
 # production
 /build

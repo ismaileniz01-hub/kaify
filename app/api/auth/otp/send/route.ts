@@ -42,7 +42,7 @@ export const POST = defineRouteRaw(
     if (!skipCaptcha) {
       const captchaOk = await validateRecaptcha(parsed.data.recaptchaToken ?? "");
       if (!captchaOk) {
-        return fail(new ApiError("FORBIDDEN", "reCAPTCHA doğrulaması başarısız."));
+        return fail(new ApiError("FORBIDDEN", "reCAPTCHA verification failed."));
       }
     } else {
       // Anyone can send a native Origin: the captcha-free path has its own budget.

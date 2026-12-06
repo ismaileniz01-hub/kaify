@@ -28,7 +28,7 @@ describe("RETENTION constants", () => {
       "utf8",
     );
     const deletion = readFileSync(
-      join(process.cwd(), "lib", "compliance", "deletion-config.ts"),
+      join(process.cwd(), "tests", "compliance", "deletion-config.ts"),
       "utf8",
     );
     expect(policy).toContain("**24 months** after last activity");

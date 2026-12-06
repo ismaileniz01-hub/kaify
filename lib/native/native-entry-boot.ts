@@ -1,3 +1,5 @@
+import { NATIVE_ENTRY_COPY } from "./native-entry-copy";
+
 /** Hash tokens stay in the browser; this boot script never sends them in the URL path. */
 export const NATIVE_ENTRY_ESTABLISH_PATH = "/api/auth/session/establish";
 export const NATIVE_ENTRY_COMPLETE_PATH = "/api/auth/session/native-complete";
@@ -52,7 +54,7 @@ export const NATIVE_WELCOME_HANDOFF_PATH = `${NATIVE_ENTRY_SUCCESS_PATH}?${NATIV
 
 /** CSP hash of NATIVE_ENTRY_BOOT_SCRIPT so WKWebView can run it without a nonce race. */
 export const NATIVE_ENTRY_BOOT_CSP_HASH =
-  "sha256-z+lt111nKzyHEa4BnXLHKDnHyGZnWvDsyLUIeH/eFq4=";
+  "sha256-5vZ8KsYFwo8O8E7LLv/07THkk4QoCl+KCJSBNbFMPs4=";
 
 type NativeEntryTokens = { accessToken: string; refreshToken: string };
 
@@ -309,7 +311,7 @@ export function hasNativeHandoffClient(): boolean {
 
 /**
  * Immediate Home handoff. Do not fetch or form-POST — WKWebView drops those
- * cookies and the wait leaves users on "Kaify açılıyor". Keep this IIFE import-free.
+ * cookies and the wait leaves users on the "Opening Kaify" screen. Keep this IIFE import-free.
  */
 export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
   var status = document.getElementById("native-entry-status");
@@ -318,6 +320,14 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
   var HANDOFF_KEY = "${NATIVE_ENTRY_HANDOFF_KEY}";
   var HINT = "${NATIVE_SESSION_HINT_COOKIE}";
   var BEARER = "${NATIVE_BEARER_COOKIE}";
+  var COPY = (navigator.language || "").toLowerCase().indexOf("tr") === 0
+    ? ${JSON.stringify(NATIVE_ENTRY_COPY.tr)}
+    : ${JSON.stringify(NATIVE_ENTRY_COPY.en)};
+  if (status) status.textContent = COPY.opening;
+  var retryButton = document.getElementById("native-entry-retry");
+  if (retryButton) retryButton.textContent = COPY.retry;
+  var backButton = document.getElementById("native-entry-back");
+  if (backButton) backButton.textContent = COPY.back;
   function fail(msg) {
     if (status) {
       status.textContent = msg;
@@ -419,7 +429,7 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
     }
   }
   if (!accessToken || !refreshToken) {
-    fail("Oturum bilgisi eksik. Uygulamayı kapatıp tekrar aç.");
+    fail(COPY.sessionMissing);
     return;
   }
   saveStored(accessToken, refreshToken);
@@ -436,7 +446,7 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
 export function nativeSessionHandoffHtml(tokens: NativeEntryTokens): string {
   const payload = encodeNativeHandoffPayload(tokens);
   return `<!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
@@ -444,10 +454,10 @@ export function nativeSessionHandoffHtml(tokens: NativeEntryTokens): string {
 <title>Kaify</title>
 </head>
 <body>
-<p id="${NATIVE_ENTRY_STATUS_ID}">Kaify açılıyor…</p>
+<p id="${NATIVE_ENTRY_STATUS_ID}">${NATIVE_ENTRY_COPY.en.opening}</p>
 <div id="native-entry-actions" hidden>
-<button type="button" id="native-entry-retry">Tekrar dene</button>
-<button type="button" id="native-entry-back">Girişe dön</button>
+<button type="button" id="native-entry-retry">${NATIVE_ENTRY_COPY.en.retry}</button>
+<button type="button" id="native-entry-back">${NATIVE_ENTRY_COPY.en.back}</button>
 </div>
 <div id="${NATIVE_HANDOFF_PAYLOAD_ID}" hidden>${payload}</div>
 <script>${NATIVE_ENTRY_BOOT_SCRIPT}</script>

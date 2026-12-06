@@ -74,16 +74,16 @@ export async function trackReferral(params: {
 
   if (error) {
     if (error.code === "P0002") {
-      throw new ApiError("NOT_FOUND", "Referans kodu bulunamadı.");
+      throw new ApiError("NOT_FOUND", "Referral code not found.");
     }
     if (error.code === "P0001") {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz referans işlemi.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid referral action.");
     }
     logger.error("[referral.service] rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Referans işlenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not process the referral.");
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Referans işlenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not process the referral.");
   }
 
   const result = data as ProcessReferralResult;
@@ -165,7 +165,7 @@ export async function claimReferralSkinReward(
 ): Promise<ClaimReferralSkinResult> {
   const status = await getReferralSkinClaimStatus(userId);
   if (!status.referredByCode) {
-    throw new ApiError("FORBIDDEN", "Referans ödülü yok.");
+    throw new ApiError("FORBIDDEN", "There is no referral reward.");
   }
 
   if (status.claimed) {
@@ -209,7 +209,7 @@ export async function getReferralSummary(
     .maybeSingle();
 
   if (profileError || !profile) {
-    throw new ApiError("INTERNAL_ERROR", "Referans bilgisi alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load referral details.");
   }
 
   const { count, error: countError } = await supabase
@@ -219,7 +219,7 @@ export async function getReferralSummary(
 
   if (countError) {
     logger.error("[referral.service] count error", { error: countError.message });
-    throw new ApiError("INTERNAL_ERROR", "Referans sayısı alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the referral count.");
   }
 
   const ownsSkin = await userOwnsReferralSkin(userId);

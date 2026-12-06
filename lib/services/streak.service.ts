@@ -11,8 +11,8 @@ import { mapCheckInResult, type CheckInDTO } from "@/lib/types/domain.types";
 /**
  * Performs the authenticated user's daily check-in.
  *
- * The underlying RPC is fully idempotent per UTC day (a second call the same day
- * is a no-op that returns the current state). Check-in is intentionally NOT
+ * The underlying RPC is idempotent per local day in the user's profile timezone
+ * (K-098): a second call the same day is a no-op that returns the current state. Check-in is intentionally NOT
  * gated by usage limits — the streak must never be punished (Streak İstisnası).
  *
  * RPC is service_role-only; the API validates the caller and passes p_user_id.
@@ -36,10 +36,10 @@ export async function performCheckIn(
       throw new ApiError("CONFLICT", error.message);
     }
     logger.error("[streak.service:checkIn] rpc error", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Check-in işlemi tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete the check-in.");
   }
   if (!data) {
-    throw new ApiError("INTERNAL_ERROR", "Check-in işlemi tamamlanamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not complete the check-in.");
   }
 
   const dto = mapCheckInResult(data);

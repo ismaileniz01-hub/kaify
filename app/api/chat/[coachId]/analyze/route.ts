@@ -40,7 +40,7 @@ export const POST = defineDynamicRoute<{ coachId: string }>(
     if (!coach.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Bu koç fotoğraf analizini desteklemiyor.",
+        "This coach does not support photo analysis.",
       );
     }
 
@@ -49,7 +49,7 @@ export const POST = defineDynamicRoute<{ coachId: string }>(
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz görsel verisi.",
+        "Invalid image data.",
         parsed.error.issues,
       );
     }

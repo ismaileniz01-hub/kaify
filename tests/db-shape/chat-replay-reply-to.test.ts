@@ -66,9 +66,10 @@ describe.each(SHAPES)("chat replay matches the reply on the $name shape (K-027)"
   });
 });
 
-describe("both replay paths use the linked reply (K-027)", () => {
+describe("the replay path uses the linked reply (K-027)", () => {
+  // K-052 removed the legacy pipeline, so one replay path is left.
   it("chat.service has no 'newest coach message' replay left", () => {
     const src = readFileSync(join(process.cwd(), "lib/services/chat.service.ts"), "utf8");
-    expect(src.match(/findCoachReplyTo\(admin, params, existingUserId\)/g)?.length).toBe(2);
+    expect(src.match(/findCoachReplyTo\(admin, params, existingUserId\)/g)?.length).toBe(1);
   });
 });

@@ -285,7 +285,10 @@ export async function readLeoAnalysisMessages(
     .select("payload")
     .eq("user_id", userId)
     .eq("coach_id", "leo")
-    .eq("message_type", "analysis")
+    .eq("sender", "coach")
+    // Body scans are stored as "score" (analysis.service); "analysis" is kept
+    // for older rows. Reading only "analysis" left bodyScore at 0 (K-097).
+    .in("message_type", ["score", "analysis"])
     .gte("created_at", `${weekStart}T00:00:00.000Z`)
     .lt("created_at", `${today}T23:59:59.999Z`);
   if (error) throw readError("readLeoAnalysisMessages", error);

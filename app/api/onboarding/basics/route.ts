@@ -14,7 +14,7 @@ export const POST = defineRoute(
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz kayıt profili.",
+        "Invalid signup profile.",
         parsed.error.issues,
       );
     }

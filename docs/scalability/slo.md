@@ -44,4 +44,4 @@ Code source: `lib/scalability/slo.ts`
 - [ ] Vercel Speed Insights p75 regression alert
 - [ ] Supabase dashboard: connection count + slow queries weekly
 
-See [autoscaling-runbook.md](./autoscaling-runbook.md) when SLO burn accelerates.
+See [RUNBOOK.md](../RUNBOOK.md) when SLO burn accelerates.

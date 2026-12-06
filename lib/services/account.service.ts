@@ -1,4 +1,3 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
 import { purgeUserCaches } from "@/lib/cache/invalidate";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
@@ -56,14 +55,14 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
     .maybeSingle();
 
   if (!profile) {
-    throw new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
   const { data: authUser } = await admin.auth.admin.getUserById(userId);
   const authEmail = authUser.user?.email ?? null;
 
   const data: Record<string, unknown[]> = {};
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
   const failures: string[] = [];
 
   for (const { table, column, ownerRelation } of USER_EXPORT_TABLES) {
@@ -88,7 +87,7 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
   if (failures.length > 0) {
     throw new ApiError(
       "INTERNAL_ERROR",
-      "Veri dışa aktarımı tamamlanamadı.",
+      "Could not complete the data export.",
       { failedTables: failures },
     );
   }
@@ -118,7 +117,7 @@ export async function logDataExportCounts(
   context: ExportAuditContext,
 ): Promise<void> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const { error } = await db.from("data_export_logs").insert({
     user_id: userId,
@@ -186,7 +185,7 @@ async function exportUserDataHeaderAndStreamTables(
   write: (chunk: string) => void,
 ): Promise<{ rowCount: number }> {
   const admin = createAdminSupabaseClient();
-  const db = admin as unknown as SupabaseClient;
+  const db = admin;
 
   const { data: profile } = await admin
     .from("profiles")
@@ -195,7 +194,7 @@ async function exportUserDataHeaderAndStreamTables(
     .maybeSingle();
 
   if (!profile) {
-    throw new ApiError("NOT_FOUND", "Profil bulunamadı.");
+    throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
   const { data: authUser } = await admin.auth.admin.getUserById(userId);
@@ -244,7 +243,7 @@ async function exportUserDataHeaderAndStreamTables(
       if (rowCount > 100_000) {
         throw new ApiError(
           "INTERNAL_ERROR",
-          "Veri dışa aktarımı bu hesap için çok büyük. Lütfen destek ile iletişime geç.",
+          "The data export is too large for this account. Please contact support.",
         );
       }
     }
@@ -283,7 +282,7 @@ export async function deleteUserAccount(userId: string): Promise<void> {
     });
     throw new ApiError(
       "INTERNAL_ERROR",
-      "Hesap şu anda silinemedi. Aboneliğine ve verilerine dokunulmadı; lütfen destek ile iletişime geç.",
+      "The account could not be deleted right now. Your subscription and data were not touched; please contact support.",
     );
   }
 
@@ -320,7 +319,7 @@ export async function deleteUserAccount(userId: string): Promise<void> {
       userId,
       error: error.message,
     });
-    throw new ApiError("INTERNAL_ERROR", "Hesap silinemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not delete the account.");
   }
 
   // Erasure requires active cache purge — do not rely on TTL alone.

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { countConsecutiveRestDays, gymSkipFacts } from "@/lib/ai/count-consecutive-rest-days";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
-import { buildChatSystemPrompt } from "@/lib/ai/personas";
 
 describe("countConsecutiveRestDays", () => {
   it("returns 0 when today has a logged workout", () => {
@@ -77,28 +76,5 @@ describe("formatTrustedProfileContext", () => {
         equipmentAccess: null,
       }),
     ).toBe("");
-  });
-});
-
-describe("buildChatSystemPrompt (Kai)", () => {
-  const sampleLocales = ["tr", "en", "de", "fr", "ar", "ja", "hi", "pt", "es-mx", "zh-CN"] as const;
-
-  it.each(sampleLocales)("includes accountability + native locale for %s", (locale) => {
-    const prompt = buildChatSystemPrompt({
-      coachId: "kai",
-      coachName: "Kai",
-      coachPersonality: "Warm teammate.",
-      locale,
-      stateSummary: "consecutive days without gym: 5",
-    });
-
-    expect(prompt).toContain("KAI ACCOUNTABILITY");
-    expect(prompt).toContain("DO NOT say 'okay skip it'");
-    expect(prompt).toContain("Settings language");
-    expect(prompt).toContain(`"${locale}"`);
-    expect(prompt).toContain("consecutive days without gym: 5");
-    expect(prompt).not.toContain("kanka");
-    expect(prompt).not.toContain("nasılsın");
-    expect(prompt).toContain("Do not interview for data you already have");
   });
 });

@@ -9,7 +9,7 @@ Welcome to Kaify Ai. This guide gets you from clone to first PR in under an hour
 - Node.js 20+
 - npm 10+
 - Supabase CLI (optional, for local DB)
-- Vercel CLI (optional, for deploy)
+- No deploy CLI needed: Railway deploys `main` after CI (see RUNBOOK section 3)
 
 ## 1. Setup
 
@@ -86,4 +86,4 @@ npm run build
 
 - Compliance: [compliance/README.md](../compliance/README.md)
 - ADRs: [architecture/adr/](./architecture/adr/)
-- Deploy: [DEPLOY_CHECKLIST.md](../DEPLOY_CHECKLIST.md)
+- Deploy: [RUNBOOK.md section 3](../RUNBOOK.md)

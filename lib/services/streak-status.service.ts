@@ -28,7 +28,7 @@ export async function getStreakStatus(userId: string): Promise<StreakStatusDTO> 
 
   if (streakResult.error) {
     logger.error("[streak-status.service] streak error", { error: streakResult.error.message });
-    throw new ApiError("INTERNAL_ERROR", "Streak bilgisi alınamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load streak details.");
   }
 
   const streak = streakResult.data;

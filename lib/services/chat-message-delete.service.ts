@@ -149,10 +149,10 @@ export async function deleteChatMessages(params: {
     ),
   ];
   if (requested.length === 0) {
-    throw new ApiError("VALIDATION_ERROR", "Silinecek mesaj seçilmedi.");
+    throw new ApiError("VALIDATION_ERROR", "No message was selected for deletion.");
   }
   if (requested.length > MAX_DELETE_IDS) {
-    throw new ApiError("VALIDATION_ERROR", "Bir seferde çok fazla mesaj seçildi.");
+    throw new ApiError("VALIDATION_ERROR", "Too many messages selected at once.");
   }
 
   const admin = createAdminSupabaseClient();
@@ -186,12 +186,12 @@ export async function deleteChatMessages(params: {
     .eq("thread_type", "direct")
     .in("id", requested);
   if (ownedError) {
-    throw new ApiError("INTERNAL_ERROR", "Mesaj silme bilgisi okunamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not read message deletion data.");
   }
 
   const impactIds = (owned ?? []).map((row) => row.id);
   if (impactIds.length === 0) {
-    throw new ApiError("NOT_FOUND", "Silinecek mesaj bulunamadı.");
+    throw new ApiError("NOT_FOUND", "No message to delete was found.");
   }
 
   const { error: unlinkError } = await admin
@@ -218,7 +218,7 @@ export async function deleteChatMessages(params: {
     .eq("user_id", params.userId)
     .in("message_id", impactIds);
   if (pendingError) {
-    throw new ApiError("INTERNAL_ERROR", "Bağlı analytics kayıtları okunamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not read linked analytics records.");
   }
   const { data: pendingBySource, error: pendingSourceError } = await pendingAdmin
     .from("analytics_pending_confirmations")
@@ -226,7 +226,7 @@ export async function deleteChatMessages(params: {
     .eq("user_id", params.userId)
     .in("source_message_id", impactIds);
   if (pendingSourceError) {
-    throw new ApiError("INTERNAL_ERROR", "Bağlı analytics kaynakları okunamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not read linked analytics sources.");
   }
   const pendingRows = [
     ...new Map(
@@ -259,7 +259,7 @@ export async function deleteChatMessages(params: {
       .eq("user_id", params.userId)
       .in("id", deletedPendingIds);
     if (error) {
-      throw new ApiError("INTERNAL_ERROR", "Bağlı analytics kayıtları silinemedi.");
+      throw new ApiError("INTERNAL_ERROR", "Could not delete linked analytics records.");
     }
   }
 
@@ -269,7 +269,7 @@ export async function deleteChatMessages(params: {
     .eq("user_id", params.userId)
     .select("id");
   if (memoryError) {
-    throw new ApiError("INTERNAL_ERROR", "Koç hafızası temizlenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not clear the coach's memory.");
   }
 
   const { data: deletedRows, error: deleteError } = await admin
@@ -280,10 +280,10 @@ export async function deleteChatMessages(params: {
     .select("id");
   if (deleteError) {
     logger.error("[chat-delete] message delete failed", { error: deleteError.message });
-    throw new ApiError("INTERNAL_ERROR", "Mesaj silinemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not delete the message.");
   }
   if (!deletedRows || deletedRows.length === 0) {
-    throw new ApiError("NOT_FOUND", "Silinecek mesaj bulunamadı.");
+    throw new ApiError("NOT_FOUND", "No message to delete was found.");
   }
 
   try {

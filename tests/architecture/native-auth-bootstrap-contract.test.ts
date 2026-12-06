@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -50,6 +50,15 @@ describe("native auth bootstrap packaging", () => {
     expect(codemagic).toContain("npx cap sync ios");
     expect(codemagic).toContain("npx cap sync android");
     expect(codemagic).not.toMatch(/npm run build:cap/);
+  });
+
+  // K-104: the static export of the whole Next app was a dead second build.
+  it("has no static-export Capacitor build of the Next app", () => {
+    expect(existsSync("scripts/build-capacitor.mjs")).toBe(false);
+    expect(readFileSync("package.json", "utf8")).not.toContain("build:cap");
+    const nextConfig = readFileSync("next.config.mjs", "utf8");
+    expect(nextConfig).not.toContain("IS_CAPACITOR");
+    expect(nextConfig).not.toContain("output:");
   });
 
   it("keeps WebView auth off supabase.co and login unblocked at boot", () => {

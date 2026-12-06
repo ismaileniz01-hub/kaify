@@ -21,7 +21,7 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = purchaseSchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz ürün.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid product.", parsed.error.issues);
     }
     return withIdempotency({
       userId: user.id,
@@ -41,7 +41,7 @@ export const PATCH = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = applySchema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz aura.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid aura.", parsed.error.issues);
     }
     return withIdempotency({
       userId: user.id,

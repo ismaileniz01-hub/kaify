@@ -35,14 +35,14 @@ export const PATCH = defineRoute(
     try {
       rawBody = await request.json();
     } catch {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz JSON gövdesi.");
+      throw new ApiError("VALIDATION_ERROR", "Invalid JSON body.");
     }
 
     const parsed = profileUpdateSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        "Geçersiz profil verisi.",
+        "Invalid profile data.",
         parsed.error.issues,
       );
     }
@@ -69,14 +69,14 @@ export const DELETE = defineRouteRaw(
     try {
       rawBody = await request.json();
     } catch {
-      throw new ApiError("VALIDATION_ERROR", "Silme işlemi için onay gerekir.");
+      throw new ApiError("VALIDATION_ERROR", "Deletion requires confirmation.");
     }
 
     const parsed = deleteSchema.safeParse(rawBody);
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        'Hesabı silmek için gövdede { "confirm": "DELETE" } gönderilmelidir.',
+        'To delete the account, send { "confirm": "DELETE" } in the body.',
       );
     }
 

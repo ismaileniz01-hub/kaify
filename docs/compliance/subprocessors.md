@@ -5,7 +5,7 @@ Last updated: 2026-08-21
 | Processor | Purpose | Location | Data processed |
 |-----------|---------|----------|----------------|
 | **Supabase** | Database, auth, storage | EU (Frankfurt) | Account, health, chat, analytics |
-| **Vercel** | Hosting, edge | Global | HTTP logs, deployment |
+| **Railway** | Hosting (Next.js server) | Service region | HTTP logs, deployment |
 | **Google (Gemini)** | AI vision & text | US | Prompts, images (transient) |
 | **DeepSeek** | AI text synthesis | CN/US API | Prompts (no raw image storage) |
 | **Sentry** | Error monitoring | EU/US | Stack traces, scrubbed context |

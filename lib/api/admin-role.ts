@@ -11,7 +11,7 @@ export async function requireAdminRole(): Promise<AuthedUser> {
   const user = await requireUser();
 
   if (!(await resolveIsHubAdmin(user.id))) {
-    throw new ApiError("FORBIDDEN", "Bu işlem için yönetici yetkisi gerekir.");
+    throw new ApiError("FORBIDDEN", "This action requires admin rights.");
   }
 
   return user;
@@ -20,6 +20,6 @@ export async function requireAdminRole(): Promise<AuthedUser> {
 export async function assertAdminHubUnlocked(userId: string): Promise<void> {
   const unlocked = await verifyAdminHubSession(userId);
   if (!unlocked) {
-    throw new ApiError("FORBIDDEN", "Admin Hub şifresi gerekli.");
+    throw new ApiError("FORBIDDEN", "The Admin Hub password is required.");
   }
 }

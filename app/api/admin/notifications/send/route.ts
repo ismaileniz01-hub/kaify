@@ -21,12 +21,12 @@ export const POST = defineRoute(
     const raw = await request.json().catch(() => null);
     const parsed = schema.safeParse(raw);
     if (!parsed.success) {
-      throw new ApiError("VALIDATION_ERROR", "Geçersiz bildirim.", parsed.error.issues);
+      throw new ApiError("VALIDATION_ERROR", "Invalid notification.", parsed.error.issues);
     }
 
     const userId = normalizeUserId(parsed.data.userId);
     if (!userId) {
-      throw new ApiError("VALIDATION_ERROR", "Geçerli bir kullanıcı ID girin.");
+      throw new ApiError("VALIDATION_ERROR", "Enter a valid user ID.");
     }
 
     const admin = createAdminSupabaseClient();
@@ -37,7 +37,7 @@ export const POST = defineRoute(
       .maybeSingle();
 
     if (!target) {
-      throw new ApiError("NOT_FOUND", "Kullanıcı bulunamadı.");
+      throw new ApiError("NOT_FOUND", "User not found.");
     }
 
     await createNotification({

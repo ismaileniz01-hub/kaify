@@ -33,7 +33,7 @@ async function listTicketMessages(ticketId: string): Promise<SupportMessageDTO[]
 
   if (error) {
     logger.error("[support] load messages failed", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Destek mesajları yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load support messages.");
   }
 
   return (data ?? []).map((m) => ({
@@ -75,7 +75,7 @@ export async function getUserSupportTicket(userId: string): Promise<SupportTicke
 
   if (listError) {
     logger.error("[support] load user ticket failed", { error: listError.message });
-    throw new ApiError("INTERNAL_ERROR", "Destek talebi yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the support ticket.");
   }
 
   const existing = rows?.[0];
@@ -104,7 +104,7 @@ export async function getOrCreateUserTicket(userId: string): Promise<SupportTick
     .single();
   if (error || !created) {
     logger.error("[support] create ticket failed", { error: error?.message });
-    throw new ApiError("INTERNAL_ERROR", "Destek talebi oluşturulamadı.");
+    throw new ApiError("INTERNAL_ERROR", "Could not create the support ticket.");
   }
   return toTicketDto(created, []);
 }
@@ -114,7 +114,7 @@ export async function sendUserSupportMessage(
   body: string,
 ): Promise<SupportTicketDTO> {
   const trimmed = body.trim();
-  if (!trimmed) throw new ApiError("VALIDATION_ERROR", "Mesaj boş olamaz.");
+  if (!trimmed) throw new ApiError("VALIDATION_ERROR", "The message cannot be empty.");
 
   const admin = supportDb();
   const ticket = await getOrCreateUserTicket(userId);
@@ -126,7 +126,7 @@ export async function sendUserSupportMessage(
   });
   if (error) {
     logger.error("[support] send user message failed", { error: error.message });
-    throw new ApiError("INTERNAL_ERROR", "Mesaj gönderilemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not send the message.");
   }
 
   await admin
@@ -211,7 +211,7 @@ async function listAdminSupportTicketsViaTables(): Promise<AdminSupportTicketSum
 
   if (ticketsError) {
     logSupportQueryError("list tickets failed", ticketsError);
-    throw new ApiError("INTERNAL_ERROR", "Destek kutusu yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the support inbox.");
   }
 
   const list = tickets ?? [];
@@ -292,7 +292,7 @@ export async function getAdminSupportTicket(ticketId: string): Promise<{
     .eq("id", ticketId)
     .maybeSingle();
 
-  if (!t) throw new ApiError("NOT_FOUND", "Talep bulunamadı.");
+  if (!t) throw new ApiError("NOT_FOUND", "Ticket not found.");
 
   const [{ data: profile }, email] = await Promise.all([
     admin.from("profiles").select("*").eq("id", t.user_id).maybeSingle(),
@@ -326,7 +326,7 @@ export async function sendAdminSupportReply(
   body: string,
 ): Promise<void> {
   const trimmed = body.trim();
-  if (!trimmed) throw new ApiError("VALIDATION_ERROR", "Mesaj boş olamaz.");
+  if (!trimmed) throw new ApiError("VALIDATION_ERROR", "The message cannot be empty.");
 
   const admin = supportDb();
   const { data: ticket } = await admin
@@ -335,14 +335,14 @@ export async function sendAdminSupportReply(
     .eq("id", ticketId)
     .maybeSingle();
 
-  if (!ticket) throw new ApiError("NOT_FOUND", "Talep bulunamadı.");
+  if (!ticket) throw new ApiError("NOT_FOUND", "Ticket not found.");
 
   const { error } = await admin.from("support_messages").insert({
     ticket_id: ticketId,
     sender: "admin",
     body: trimmed,
   });
-  if (error) throw new ApiError("INTERNAL_ERROR", "Yanıt gönderilemedi.");
+  if (error) throw new ApiError("INTERNAL_ERROR", "Could not send the reply.");
 
   await admin
     .from("support_tickets")

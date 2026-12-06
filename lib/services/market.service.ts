@@ -45,7 +45,7 @@ export async function getMarketState(userId: string): Promise<MarketStateDTO> {
           .order("sort_order");
         if (error) {
           logger.error("[market.service] items read error", { error: error.message });
-          throw new ApiError("INTERNAL_ERROR", "Market yüklenemedi.");
+          throw new ApiError("INTERNAL_ERROR", "Could not load the market.");
         }
         return data ?? [];
       }),
@@ -59,11 +59,11 @@ export async function getMarketState(userId: string): Promise<MarketStateDTO> {
 
   if (ownedError) {
     logger.error("[market.service] inventory read error", { error: ownedError.message });
-    throw new ApiError("INTERNAL_ERROR", "Market envanteri yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load the market inventory.");
   }
   if (kaiError) {
     logger.error("[market.service] kai read error", { error: kaiError.message });
-    throw new ApiError("INTERNAL_ERROR", "Kai durumu yüklenemedi.");
+    throw new ApiError("INTERNAL_ERROR", "Could not load Kai's status.");
   }
 
   const ownedSet = new Set((owned ?? []).map((r) => r.item_id));
@@ -95,11 +95,11 @@ export async function purchaseMarketItem(
   });
 
   if (error) {
-    mapRpcError(error, "[market.service] purchase", "Satın alma işlemi başarısız.");
+    mapRpcError(error, "[market.service] purchase", "The purchase failed.");
   }
 
   if (!data || typeof data !== "object") {
-    throw new ApiError("INTERNAL_ERROR", "Satın alma işlemi başarısız.");
+    throw new ApiError("INTERNAL_ERROR", "The purchase failed.");
   }
 
   const result = data as { balance?: number; item_id?: string; active_aura?: string };
@@ -130,7 +130,7 @@ export async function applyMarketAura(
     .maybeSingle();
 
   if (!owned && itemId !== "default") {
-    throw new ApiError("FORBIDDEN", "Bu efekte sahip değilsiniz.");
+    throw new ApiError("FORBIDDEN", "You do not own this effect.");
   }
 
   const { data, error } = await admin.rpc("set_active_aura", {
@@ -139,7 +139,7 @@ export async function applyMarketAura(
   });
 
   if (error) {
-    mapRpcError(error, "[market.service] set_active_aura", "Aura uygulanamadı.");
+    mapRpcError(error, "[market.service] set_active_aura", "Could not apply the aura.");
   }
 
   const activeAura =

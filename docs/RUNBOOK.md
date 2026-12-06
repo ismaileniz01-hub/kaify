@@ -3,7 +3,7 @@
 Operational reference for running Kaify Ai in production. Audience: whoever is on
 call. Keep this file up to date when infra changes.
 
-**Pre-deploy / return checklist:** see [`docs/DEPLOY_CHECKLIST.md`](./DEPLOY_CHECKLIST.md).
+Every environment variable is listed in [`.env.example`](../.env.example); deploy steps are in section 3 below.
 
 ## 1. System overview
 
@@ -15,7 +15,7 @@ call. Keep this file up to date when infra changes.
 | Scheduled jobs   | **Supabase pg_cron**                    | Vercel Cron does not run on Railway (see §6) |
 | Error tracking   | **Sentry**                              | `@sentry/nextjs`, release = commit SHA |
 | Push             | Web Push (VAPID) + **FCM** (native)     | Capacitor app on iOS/Android |
-| Auth model       | Email code (OTP) + Apple/Google         | Password sign-in only for the store-review account (`/api/auth/password`) |
+| Auth model       | Email code (OTP), email + password, Apple/Google | Any account with a password can use `/api/auth/password` (also the store-review account); TOTP is optional |
 
 Request flow: `middleware.ts` (IP rate limit, bot/origin checks, CSP nonce,
 `x-request-id`) → route handler → service layer (`lib/services/**`) → Supabase
@@ -266,6 +266,6 @@ Full procedures: [`docs/operations/disaster-recovery.md`](./operations/disaster-
 
 - **Daily manifest:** `/api/cron/cleanup` (03:00 UTC) writes row-count snapshot to `backup_verification_runs`.
 - **Supabase backups:** enable daily backups + PITR in Supabase dashboard (Database → Backups).
-- **Code rollback:** Vercel promote previous deployment (§3).
+- **Code rollback:** Railway → redeploy the last known-good deployment (§3). There is no runtime switch back to an older chat pipeline (K-052).
 - **DB restore:** Supabase dashboard → restore to point-in-time; then redeploy matching commit.
 - **Quarterly drill:** restore staging clone and document RTO in DR runbook.

@@ -11,7 +11,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
   if (contentLength) {
     const len = Number.parseInt(contentLength, 10);
     if (!Number.isNaN(len) && len > maxBytes) {
-      throw new ApiError("VALIDATION_ERROR", "İstek gövdesi çok büyük.");
+      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
     }
   }
 
@@ -19,7 +19,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
   if (!body) {
     const text = await request.text();
     if (new TextEncoder().encode(text).length > maxBytes) {
-      throw new ApiError("VALIDATION_ERROR", "İstek gövdesi çok büyük.");
+      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
     }
     return text;
   }
@@ -38,7 +38,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
       } catch {
         /* ignore */
       }
-      throw new ApiError("VALIDATION_ERROR", "İstek gövdesi çok büyük.");
+      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
     }
     chunks.push(value);
   }
@@ -65,6 +65,6 @@ export async function parseJsonWithLimit(
   try {
     return JSON.parse(text) as unknown;
   } catch {
-    throw new ApiError("VALIDATION_ERROR", "Geçersiz JSON gövdesi.");
+    throw new ApiError("VALIDATION_ERROR", "Invalid JSON body.");
   }
 }
