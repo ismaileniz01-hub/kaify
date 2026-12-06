@@ -30,11 +30,11 @@ function tracked(...dirs: string[]): string[] {
 describe("server API errors are not hard-coded Turkish (K-113)", () => {
   it("every ApiError message literal in app/ and lib/ is English", () => {
     const offenders: string[] = [];
-    const call = /new (?:ApiError|ApiClientError)\(\s*"[A-Z_]+",\s*(?:[^;]*?\?\s*)?"([^"]+)"(?:\s*:\s*"([^"]+)")?/g;
+    const call = /new (?:ApiError|ApiClientError)\(\s*"[A-Z_]+",\s*(?:[^;]*?\?\s*)?(?:"([^"]+)"|'([^']+)'|`([^`]+)`)(?:\s*:\s*"([^"]+)")?/g;
     for (const file of tracked("app", "lib")) {
       const source = readFileSync(file, "utf8");
       for (const match of source.matchAll(call)) {
-        for (const message of [match[1], match[2]]) {
+        for (const message of [match[1], match[2], match[3], match[4]]) {
           if (message && (TURKISH_LETTERS.test(message) || TURKISH_WORDS.test(message))) {
             offenders.push(`${file}: ${message}`);
           }

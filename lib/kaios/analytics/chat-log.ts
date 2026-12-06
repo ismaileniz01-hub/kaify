@@ -63,7 +63,7 @@ const GLASS_COUNT_WORDS: Record<string, number> = {
 const MAX_GLASSES = 12;
 /** K-100: beer, coffee, juice and the like are not water. */
 const NON_WATER_RE =
-  /(?<!\p{L})(?:bira|beer|şarap|sarap|wine|rakı|raki|vodka|viski|whisk(?:e)?y|gin|tekila|tequila|kokteyl|cocktail|alkol|alcohol|kola|cola|coke|soda|gazoz|meyve\s+suyu|portakal\s+suyu|juice|kahve|coffee|çay|cay|tea|enerji\s+içeceği|energy\s+drink|süt|sut|milk|ayran|smoothie)(?!\p{L})/iu;
+  /(?<!\p{L})(?:bira|beer|şarap|sarap|wine|rakı|raki|vodka|viski|whisk(?:e)?y|gin|tekila|tequila|kokteyl|cocktail|alkol|alcohol|kola|cola|coke|gazoz|meyve\s+suyu|portakal\s+suyu|juice|kahve|coffee|çay|cay|tea|enerji\s+içeceği|energy\s+drink|süt|sut|milk|ayran|smoothie)(?!\p{L})/iu;
 const EXPLICIT_WATER_RE = /(?<!\p{L})(?:su|water|agua|wasser|eau|ماء)(?!\p{L})/iu;
 
 function glassLiters(message: string): number | null {

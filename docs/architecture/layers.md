@@ -19,7 +19,8 @@ One service per aggregate/use case. Services:
   Every query on it must filter by the authenticated `userId`.
 - Throw `ApiError` with stable codes
 
-**Today (audit K-055):** 41 of 49 services still use the service-role
+**Today (audit K-055):** 41 of 49 services (67 files and 139 calls across
+app/ and lib/) still use the service-role
 client for ordinary reads, so RLS is not a second line of defence for them.
 Moving them needs the production RLS policies checked first (they drifted
 from the migrations, K-139). Until then

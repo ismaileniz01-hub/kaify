@@ -1,33 +1,49 @@
 /**
- * K-055: 41 of 49 services use the service-role client, which skips RLS, so
+ * K-055: most server code uses the service-role client, which skips RLS, so
  * a missing user_id filter would leak across users with nothing behind it.
  * Moving reads to the RLS client needs the production policies verified
  * first (they drifted, K-139), so for now this ratchet stops the number from
- * growing. When a service moves to createServerSupabaseClient, lower the
- * ceilings.
+ * growing. When code moves to createServerSupabaseClient, lower the ceilings.
+ *
+ * Counts every call in app/ and lib/ (not only lib/services), and any alias
+ * import, so moving a call into a helper does not hide it.
  */
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const MAX_FILES = 41;
-const MAX_CALLS = 99;
+const MAX_FILES = 67;
+const MAX_CALLS = 139;
+const ROOT = process.cwd();
 
-describe("service-role use in lib/services does not grow (K-055)", () => {
-  const dir = join(process.cwd(), "lib", "services");
-  const files = readdirSync(dir).filter((name) => name.endsWith(".ts"));
-  const usage = files
-    .map((name) => ({
-      name,
-      calls: (readFileSync(join(dir, name), "utf8").match(/createAdminSupabaseClient\(\)/g) ?? []).length,
-    }))
-    .filter((entry) => entry.calls > 0);
+function sourceFiles(dir: string, out: string[] = []): string[] {
+  for (const name of readdirSync(dir)) {
+    const full = join(dir, name);
+    if (statSync(full).isDirectory()) sourceFiles(full, out);
+    else if (/\.(ts|tsx)$/.test(name)) out.push(relative(ROOT, full).split(sep).join("/"));
+  }
+  return out;
+}
 
-  it(`at most ${MAX_FILES} service files use the service-role client`, () => {
-    expect(usage.length, usage.map((u) => u.name).join(", ")).toBeLessThanOrEqual(MAX_FILES);
+const CALL = /(?<!function\s)\bcreateAdminSupabaseClient\s*\(/g;
+const ALIAS = /createAdminSupabaseClient\s+as\s+\w+/;
+
+describe("service-role use does not grow (K-055)", () => {
+  const usage = ["app", "lib"]
+    .flatMap((dir) => sourceFiles(join(ROOT, dir)))
+    .map((file) => ({ file, source: readFileSync(join(ROOT, file), "utf8") }))
+    .map(({ file, source }) => ({ file, calls: (source.match(CALL) ?? []).length, aliased: ALIAS.test(source) }))
+    .filter((entry) => entry.calls > 0 || entry.aliased);
+
+  it(`at most ${MAX_FILES} files in app/ and lib/ use the service-role client`, () => {
+    expect(usage.length, usage.map((u) => u.file).join(", ")).toBeLessThanOrEqual(MAX_FILES);
   });
 
-  it(`at most ${MAX_CALLS} service-role client calls in services`, () => {
+  it(`at most ${MAX_CALLS} service-role client calls in app/ and lib/`, () => {
     expect(usage.reduce((sum, u) => sum + u.calls, 0)).toBeLessThanOrEqual(MAX_CALLS);
+  });
+
+  it("nobody imports the service-role client under another name", () => {
+    expect(usage.filter((u) => u.aliased).map((u) => u.file)).toEqual([]);
   });
 });

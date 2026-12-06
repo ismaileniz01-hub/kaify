@@ -45,5 +45,7 @@ describe("water parsing (K-100)", () => {
     expect(parseHydrationLiters("500 ml su içtim")).toBe(0.5);
     expect(parseHydrationLiters("1,5 litre su içtim")).toBe(1.5);
     expect(parseHydrationLiters("evet", "Bir bardak su içtin mi?")).toBe(0.25);
+    // Turkish "soda" is sparkling mineral water.
+    expect(parseHydrationLiters("bir soda içtim", "Bir bardak su içtin mi?")).toBe(0.25);
   });
 });

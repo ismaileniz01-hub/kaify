@@ -10,7 +10,7 @@ function envFlag(name: string, defaultValue = false): boolean {
 }
 
 /**
- * Only flags something reads (K-106). AI_CHAT_ANALYTICS lives in lib/ai/budget.ts.
+ * Only flags something reads (K-106).
  */
 export const featureFlags = {
   /**

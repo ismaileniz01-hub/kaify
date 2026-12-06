@@ -26,8 +26,10 @@ export function isSourceTextOnly(source: string): boolean {
   const readsProductSource =
     /readFileSync|readSrc\(|source\(/.test(source) &&
     /["'`](lib|app|components|native-app|hooks)\/[^"'`]+\.(ts|tsx|mjs)["'`]/.test(source);
+  // Type-only imports are erased at runtime, so they run nothing.
+  const withoutTypeImports = source.replace(/import\s+type\s[^;]*?from\s*["'][^"']+["'];?/g, "");
   const runsProductCode =
-    /(from\s+|import\()\s*["']@\/(lib|app|components|native-app|hooks)\//.test(source) ||
+    /(from\s+|import\()\s*["']@\/(lib|app|components|native-app|hooks)\//.test(withoutTypeImports) ||
     // PGlite tests run the real migrations.
     /bootSupabaseLike\(/.test(source);
   return readsProductSource && !runsProductCode;
@@ -48,5 +50,6 @@ describe("source-text-only tests do not grow (K-053)", () => {
     expect(isSourceTextOnly('import { f } from "@/lib/a";\nreadFileSync("lib/a.ts");')).toBe(false);
     expect(isSourceTextOnly('const { f } = await import("@/lib/a"); readFileSync("lib/a.ts");')).toBe(false);
     expect(isSourceTextOnly('import { f } from "@/lib/a"; f();')).toBe(false);
+    expect(isSourceTextOnly('import type { T } from "@/lib/a";\nreadFileSync("lib/a.ts");')).toBe(true);
   });
 });

@@ -76,7 +76,7 @@ export const DELETE = defineRouteRaw(
     if (!parsed.success) {
       throw new ApiError(
         "VALIDATION_ERROR",
-        'Hesabı silmek için gövdede { "confirm": "DELETE" } gönderilmelidir.',
+        'To delete the account, send { "confirm": "DELETE" } in the body.',
       );
     }
 

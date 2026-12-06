@@ -18,12 +18,6 @@ function envInt(name: string, fallback: number): number {
   return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-function envBool(name: string, fallback: boolean): boolean {
-  const raw = process.env[name]?.trim().toLowerCase();
-  if (!raw) return fallback;
-  return raw === "1" || raw === "true" || raw === "yes";
-}
-
 export const TOKEN_BUDGET = {
   /** Main coach chat reply (DeepSeek stream). */
   chatReply: envInt("AI_MAX_CHAT_TOKENS", 800),
@@ -64,13 +58,4 @@ export const CONTEXT_BUDGET = {
    */
   historyUserChars: envInt("AI_HISTORY_USER_CHARS", 400),
   historyCoachChars: envInt("AI_HISTORY_COACH_CHARS", 600),
-} as const;
-
-/** Runtime feature toggles — set on the host (Railway) without code changes. */
-export const AI_FEATURES = {
-  /**
-   * Cheap post-reply extraction that logs workouts/macros to analytics.
-   * Set AI_CHAT_ANALYTICS=false to skip.
-   */
-  chatAnalytics: envBool("AI_CHAT_ANALYTICS", true),
 } as const;
