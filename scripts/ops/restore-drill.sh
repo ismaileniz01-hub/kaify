@@ -23,6 +23,9 @@ REPO="$(cd "$(dirname "$0")/../.." && pwd)"
 WORK="$(mktemp -d)"
 DB_URL="postgresql://postgres:postgres@127.0.0.1:54322/postgres"
 EXCLUDE="studio,edge-runtime,logflare,vector"
+# Storage vector tables belong to supabase_storage_admin and a new project
+# creates its own; postgres may not write them, so their (empty) data is skipped.
+DATA_EXCLUDE="storage.buckets_vectors,storage.vector_indexes"
 TABLES="profiles user_streaks gem_ledger chat_messages analytics_daily workout_plans workout_sessions"
 STARTED=$(date +%s)
 FAILED=0
@@ -63,18 +66,20 @@ if [ "$MODE" = "rehearsal" ]; then
        select '00000000-0000-0000-0000-000000000000', gen_random_uuid(), 'authenticated', 'authenticated',
               'drill-' || g || '@example.test', '', now(), now(), now(), '{}', '{}'
        from generate_series(1, 3) g" >/dev/null
-  sql "insert into public.profiles (id) select id from auth.users where email like 'drill-%@example.test' on conflict (id) do nothing" >/dev/null || true
+  sql "insert into public.profiles (id, referral_code)
+       select id, upper(substr(md5(id::text), 1, 8)) from auth.users where email like 'drill-%@example.test'
+       on conflict (id) do nothing" >/dev/null
   count_tables >"$WORK/source-counts.txt"
   sql "select count(*) from pg_policies where schemaname = 'public'" >"$WORK/source-policies.txt"
   supabase db dump --local -f "$WORK/roles.sql" --role-only
   supabase db dump --local -f "$WORK/schema.sql"
-  supabase db dump --local -f "$WORK/data.sql" --use-copy --data-only
+  supabase db dump --local -f "$WORK/data.sql" --use-copy --data-only -x "$DATA_EXCLUDE"
   supabase stop --no-backup >/dev/null
 else
   cd "$REPO"
   supabase db dump --linked -f "$WORK/roles.sql" --role-only
   supabase db dump --linked -f "$WORK/schema.sql"
-  supabase db dump --linked -f "$WORK/data.sql" --use-copy --data-only
+  supabase db dump --linked -f "$WORK/data.sql" --use-copy --data-only -x "$DATA_EXCLUDE"
 fi
 say "- dump: ok ($(($(date +%s) - STARTED)) s)"
 
