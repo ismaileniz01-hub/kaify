@@ -41,12 +41,13 @@ function MarketSectionHeader({
       <div className="min-w-0">
         <h2
           id={id}
-          className={`type-label ${premium ? "text-amber-300" : "text-purple-300"}`}
+          className="ink-heading"
+          data-premium={premium || undefined}
         >
           {label}
         </h2>
         {description ? (
-          <p className="type-caption mt-1 max-w-[30ch] text-zinc-500">{description}</p>
+          <p className="ink-meta mt-1 max-w-[34ch]">{description}</p>
         ) : null}
       </div>
     </div>
@@ -152,30 +153,27 @@ export default function MarketPage() {
     return (
       <div
         key={effect.id}
-        className={`relative overflow-hidden rounded-3xl border bg-black/20 ${effect.borderColor} shadow-lg transition-[transform,border-color,box-shadow,opacity] duration-200 ${
-          isBuying ? "scale-[0.985] opacity-70" : ""
-        } ${isActive ? "ring-2 ring-white/25" : ""} ${effect.premium ? "border-amber-400/40 shadow-amber-950/20" : "shadow-black/25"}`}
+        className={`mk-card ${isBuying ? "mk-card--busy" : ""}`}
+        data-active={isActive || undefined}
       >
         {effect.premium && (
-          <span className="absolute right-2 top-2 z-10 rounded-full border border-amber-400/40 bg-amber-500/20 px-2 py-0.5 text-[9px] font-bold tracking-wide text-amber-200">
+          <span className="an-chip mk-card__badge">
             {t("market.premium_badge")}
           </span>
         )}
-
-        <div className={`absolute inset-0 bg-gradient-to-b ${effect.bgGradient} opacity-60`} />
 
         <div className="relative flex items-center justify-center pb-3 pt-6">
           <MarketAuraPreview auraId={effect.id} />
         </div>
 
         <div className="relative px-3 pb-4 text-center">
-          <h3 className="text-sm font-semibold tracking-tight text-white">{t(effect.nameKey)}</h3>
-          <p className="mt-1 flex items-center justify-center gap-1 text-xs text-zinc-400">
+          <h3 className="mk-card__name">{t(effect.nameKey)}</h3>
+          <p className="mk-card__price">
             <span>{effect.price}</span>
             <GemIcon size={12} />
           </p>
           {isActive && (
-            <span className="mt-1 inline-block rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-white/60">
+            <span className="an-chip mt-2 inline-block">
               {t("market.active")}
             </span>
           )}
@@ -184,7 +182,7 @@ export default function MarketPage() {
         <div className="relative px-3 pb-4">
           {isOwned ? (
             isActive ? (
-              <div className="flex w-full items-center justify-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 py-2.5 text-sm font-medium text-emerald-400">
+              <div className="mk-state">
                 <Check className="h-4 w-4" />
                 {t("market.in_use")}
               </div>
@@ -192,11 +190,11 @@ export default function MarketPage() {
               <button
                 onClick={() => void handleApply(effect)}
                 disabled={isApplying}
-                className={`flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r ${effect.gradient} py-2.5 text-sm font-medium text-white shadow-lg ${effect.glowColor} transition active:scale-95 hover:opacity-90 disabled:opacity-60`}
+                className="ink-button w-full disabled:opacity-60"
               >
                 {isApplying ? (
                   <>
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
                     {t("market.applying")}
                   </>
                 ) : (
@@ -211,15 +209,11 @@ export default function MarketPage() {
             <button
               onClick={() => handleBuy(effect)}
               disabled={!canAfford || isBuying}
-              className={`flex w-full items-center justify-center gap-2 rounded-xl py-2.5 text-sm font-medium transition active:scale-95 ${
-                canAfford
-                  ? `bg-gradient-to-r ${effect.gradient} text-white shadow-lg ${effect.glowColor} hover:opacity-90`
-                  : "cursor-not-allowed border border-zinc-700 bg-zinc-800/50 text-zinc-500"
-              }`}
+              className={`ink-button w-full ${canAfford ? "" : "mk-disabled"}`}
             >
               {isBuying ? (
                 <>
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
                   {t("market.buying")}
                 </>
               ) : (
@@ -236,7 +230,7 @@ export default function MarketPage() {
   };
 
   return (
-    <div className="phone-shell welcome-gradient relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
+    <div className="phone-shell relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
       <AppHeader
         backHref="/welcome"
         backLabel={t("nav.back")}
@@ -268,13 +262,13 @@ export default function MarketPage() {
         )}
 
         {successEffect && (
-          <div className="relative overflow-hidden rounded-3xl border border-emerald-400/30 bg-gradient-to-br from-emerald-900/35 to-emerald-950/20 px-5 py-6 text-center shadow-xl shadow-emerald-950/20">
-            <PartyPopper className="relative mx-auto mb-3 h-8 w-8 text-emerald-400" />
-            <h3 className="relative text-base font-bold text-emerald-300">
+          <div className="ink-panel mk-success ink-enter">
+            <PartyPopper className="mx-auto mb-3 h-6 w-6 text-[var(--good)]" />
+            <h3 className="ink-heading">
               {t("market.purchase_success")}
             </h3>
-            <p className="relative mt-1 text-sm text-emerald-200/70">
-              <span className={`bg-gradient-to-r ${successEffect.gradient} bg-clip-text font-semibold text-transparent`}>
+            <p className="mt-1 text-sm text-[var(--fg-2)]">
+              <span className="font-semibold text-[var(--fg-1)]">
                 {t(successEffect.nameKey)}
               </span>{" "}
               {t("market.earned_effect", { name: "" })}
@@ -282,7 +276,7 @@ export default function MarketPage() {
 
             <button
               onClick={() => handleApply(successEffect)}
-              className={`touch-44 relative mx-auto mt-4 flex items-center gap-2 rounded-2xl bg-gradient-to-r ${successEffect.gradient} px-6 py-2.5 text-sm font-semibold text-white shadow-lg active:scale-[0.98] hover:opacity-90`}
+              className="ink-button ink-button--primary touch-44 mx-auto mt-4"
             >
               <Sparkles className="h-4 w-4" />
               {t("market.apply")}
@@ -299,7 +293,7 @@ export default function MarketPage() {
             />
             <div className="grid grid-cols-2 gap-3">
               {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="premium-skeleton h-52 rounded-3xl" />
+                <div key={i} className="ink-skeleton h-52" />
               ))}
             </div>
           </section>

@@ -168,8 +168,8 @@ export function DailyChestBanner({ onClaimed }: Props) {
 
   return (
     <>
-      <div className="w-full shrink-0 rounded-2xl border border-amber-400/40 bg-gradient-to-br from-amber-950/55 via-purple-950/45 to-violet-950/55 p-4 shadow-[0_8px_32px_rgba(124,58,237,0.25)]">
-        <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-amber-300/90">
+      <div className="ink-panel w-full shrink-0 p-4">
+        <p className="ink-label">
           {t("chest.daily_label")}
         </p>
 
@@ -177,14 +177,14 @@ export function DailyChestBanner({ onClaimed }: Props) {
           <KaiChestImage size={72} pulse={canClaim && !statusLoading} />
 
           <div className="min-w-0 flex-1">
-            <h3 className="text-base font-bold leading-tight text-white">
+            <h3 className="ink-heading">
               {t("chest.daily_title")}
             </h3>
-            <p className="mt-1 text-[11px] leading-snug text-zinc-400">
+            <p className="mt-1 text-xs leading-snug text-[var(--fg-2)]">
               {t("chest.daily_desc")}
             </p>
             {showClaimed && countdown && (
-              <p className="mt-1.5 flex items-center gap-1 text-[10px] text-purple-300">
+              <p className="mt-1.5 flex items-center gap-1 text-[11px] text-[var(--fg-3)]">
                 <Timer className="h-3 w-3 shrink-0" />
                 {t("chest.next_in", { time: countdown })}
               </p>
@@ -230,10 +230,8 @@ export function DailyChestBanner({ onClaimed }: Props) {
             void handleOpen();
           }}
           disabled={buttonDisabled && !(statusError && !status)}
-          className={`mt-4 flex w-full items-center justify-center gap-2 rounded-xl py-3 text-sm font-bold transition active:scale-[0.98] ${
-            !buttonDisabled || (statusError && !status)
-              ? "bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-900 shadow-[0_4px_16px_rgba(251,191,36,0.4)]"
-              : "cursor-not-allowed border border-zinc-700 bg-zinc-800/60 text-zinc-500"
+          className={`ink-button mt-4 w-full ${
+            !buttonDisabled || (statusError && !status) ? "ink-button--primary" : "mk-disabled"
           }`}
         >
           <Gift className="h-4 w-4" />

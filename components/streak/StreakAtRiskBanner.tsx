@@ -53,20 +53,21 @@ export function StreakAtRiskBanner({
   return (
     <Link
       href="/streak"
-      className={`streak-drama-pulse block rounded-2xl border bg-gradient-to-r p-4 transition active:scale-[0.99] ${config.gradient}`}
+      className="ink-panel sk-risk ink-press block p-4"
+      data-variant={variant}
     >
       <div className="flex items-start gap-3">
-        <div className={`mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-black/25 ${config.iconClass}`}>
+        <div className="sk-risk__icon mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center">
           <Icon className="h-5 w-5" />
         </div>
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-bold text-white">
+          <p className="ink-heading">
             {t(config.titleKey, { streak: currentStreak })}
           </p>
-          <p className="mt-1 text-xs leading-relaxed text-zinc-300">
+          <p className="mt-1 text-[13px] leading-relaxed text-[var(--fg-2)]">
             {t(config.bodyKey, { streak: currentStreak, days: drama.daysSinceCheckIn })}
           </p>
-          <p className="mt-2 text-[10px] font-semibold uppercase tracking-wide text-amber-300/90">
+          <p className="mt-2 text-xs font-semibold text-[var(--fg-1)]">
             {t("streak.drama.cta")}
           </p>
         </div>

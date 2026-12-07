@@ -80,8 +80,6 @@ export default function StreakPage() {
   return (
     <div className="phone-shell streak-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
       <AppHeader
-        backHref="/welcome"
-        backLabel={t("nav.back")}
         title={t("nav.streak")}
         trailing={
           <>
@@ -90,7 +88,7 @@ export default function StreakPage() {
                 void hapticSelection();
                 setShowCard(true);
               }}
-              className="app-header__action border-orange-500/25 bg-orange-500/10 text-orange-300"
+              className="app-header__action"
               aria-label={t("streak.get_card")}
             >
               <ImageIcon className="h-4 w-4" />
@@ -104,7 +102,7 @@ export default function StreakPage() {
       />
 
       {isAuthenticated && (
-        <div className="space-y-2 px-4 pb-2">
+        <div className="sk-top">
           <StreakAtRiskBanner
             currentStreak={streak.currentStreak}
             lastCheckInDate={streak.lastCheckInDate}
@@ -114,7 +112,8 @@ export default function StreakPage() {
             type="button"
             onClick={() => void handleCheckIn()}
             disabled={checkingIn || alreadyToday}
-            className="touch-44 w-full rounded-2xl border border-orange-300/20 bg-gradient-to-r from-orange-500/20 to-amber-500/10 px-4 py-2.5 text-sm font-semibold text-orange-100 shadow-lg shadow-orange-950/20 hover:border-orange-300/30 hover:from-orange-500/28 hover:to-amber-500/16 active:scale-[0.985] disabled:opacity-50"
+            className="ink-button ink-button--primary sk-checkin"
+            data-done={alreadyToday || undefined}
           >
             {checkingIn
               ? t("common.loading")
