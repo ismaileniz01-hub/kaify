@@ -1,0 +1,168 @@
+/**
+ * Sample data for the local design preview (KAIFY_DESIGN_PREVIEW). Typed
+ * against the real DTOs so a schema change breaks the build instead of the
+ * preview. Plausible numbers for one person's week; nothing here reaches a
+ * server.
+ */
+import { resolveTodayJob } from "@/lib/activation/today-job";
+import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
+import type { ProfileDTO } from "@/lib/types/domain.types";
+import type { SessionBundleDTO } from "@/lib/services/session.service";
+import type { HomeDTO } from "@/lib/services/home.service";
+import type {
+  AnalyticsBundleDTO,
+  AnalyticsDailyDTO,
+  CalorieDayDTO,
+} from "@/lib/services/analytics.service";
+
+function isoDay(offset: number): string {
+  const d = new Date();
+  d.setDate(d.getDate() + offset);
+  return d.toISOString().slice(0, 10);
+}
+
+const NOW = new Date().toISOString();
+
+export const PREVIEW_PROFILE: ProfileDTO = {
+  id: "00000000-0000-4000-8000-000000000001",
+  displayName: "Deniz",
+  avatarUrl: null,
+  gender: "female",
+  heightCm: 171,
+  weightKg: 66.4,
+  experienceLevel: "intermediate",
+  equipmentAccess: "gym",
+  isNatural: true,
+  bio: null,
+  countryCode: "TR",
+  cityName: "İzmir",
+  locale: "tr",
+  timezone: "Europe/Istanbul",
+  role: "user",
+  onboardingStatus: "ACTIVE",
+  tier: "pro",
+  tierStartedAt: NOW,
+  billingCycle: "monthly",
+  referralCode: "DENIZ7",
+  referredByCode: null,
+  teamChatUnlocked: true,
+  createdAt: NOW,
+  updatedAt: NOW,
+};
+
+/** Seven days, oldest first: a real-looking week with one rest day and one over-goal day. */
+const WEEK: Array<Omit<CalorieDayDTO, "date" | "calorieGoal" | "maintenanceCalories">> = [
+  { caloriesConsumed: 1840, caloriesBurned: 410, foodLogged: true, workoutsCompleted: 1 },
+  { caloriesConsumed: 2010, caloriesBurned: 0, foodLogged: true, workoutsCompleted: 0 },
+  { caloriesConsumed: 1765, caloriesBurned: 520, foodLogged: true, workoutsCompleted: 1 },
+  { caloriesConsumed: 2290, caloriesBurned: 180, foodLogged: true, workoutsCompleted: 0 },
+  { caloriesConsumed: 1920, caloriesBurned: 465, foodLogged: true, workoutsCompleted: 1 },
+  { caloriesConsumed: 1680, caloriesBurned: 0, foodLogged: false, workoutsCompleted: 0 },
+  { caloriesConsumed: 1395, caloriesBurned: 330, foodLogged: true, workoutsCompleted: 1 },
+];
+
+const CALORIE_GOAL = 1950;
+const MAINTENANCE = 2250;
+
+export const PREVIEW_TODAY: AnalyticsDailyDTO = {
+  entryDate: isoDay(0),
+  weightKg: 66.4,
+  caloriesConsumed: 1395,
+  caloriesBurned: 330,
+  maintenanceCalories: MAINTENANCE,
+  calorieGoal: CALORIE_GOAL,
+  workoutsCompleted: 1,
+  workoutsTarget: 4,
+  waterLiters: 1.75,
+  waterGoalLiters: 2.5,
+  steps: 7412,
+  proteinG: 96,
+  carbsG: 142,
+  fatG: 41,
+  proteinGoalG: 130,
+  carbsGoalG: 210,
+  fatGoalG: 62,
+};
+
+export const PREVIEW_ANALYTICS: AnalyticsBundleDTO = {
+  today: PREVIEW_TODAY,
+  weeklySteps: [6120, 9840, 5230, 11280, 8015, 3460, 7412].map((steps, i) => ({
+    date: isoDay(i - 6),
+    steps,
+  })),
+  calorieHistory: WEEK.map((day, i) => ({
+    ...day,
+    date: isoDay(i - 6),
+    calorieGoal: CALORIE_GOAL,
+    maintenanceCalories: MAINTENANCE,
+  })),
+  weightTrendKg: -0.6,
+  weeklyScore: {
+    foodScore: 78,
+    bodyScore: 64,
+    combinedScore: 72,
+    foodDaysLogged: 6,
+    bodyScansCount: 1,
+    weeklyGoalPercent: 75,
+  },
+  weekWorkoutsCompleted: 4,
+};
+
+const STREAK = 23;
+
+export const PREVIEW_HOME: HomeDTO = {
+  displayName: PREVIEW_PROFILE.displayName,
+  motivation: "",
+  dailyTip: "",
+  kaiFoodInsight: null,
+  stats: { steps: PREVIEW_TODAY.steps, streak: STREAK, goalPercent: 72 },
+  kaiLevel: 3,
+  todayJob: resolveTodayJob({
+    checkedInToday: true,
+    goalsConfigured: true,
+    mealLogged: true,
+    workoutLogged: true,
+    waterLogged: false,
+  }),
+  weeklyReview: resolveWeeklyReview({
+    workouts: 4,
+    meals: 17,
+    waterDays: 5,
+    streak: STREAK,
+    workoutsTarget: 4,
+  }),
+  firstTask: { checkInDone: true, goalsDone: true, chatDone: true },
+  goals: {
+    configured: true,
+    primaryGoal: "recomposition",
+    calorieGoal: CALORIE_GOAL,
+    workoutsTarget: 4,
+    waterGoalLiters: 2.5,
+  },
+};
+
+export const PREVIEW_SESSION: SessionBundleDTO = {
+  profile: PREVIEW_PROFILE,
+  isAdmin: false,
+  gems: { balance: 1240, totalEarned: 3860, totalSpent: 2620 },
+  streak: {
+    currentStreak: STREAK,
+    longestStreak: 41,
+    freezieBalance: 2,
+    lastCheckInDate: isoDay(0),
+    kaiUnlockedLevel: 3,
+  },
+  referral: { referralCode: PREVIEW_PROFILE.referralCode },
+  home: PREVIEW_HOME,
+  kai: { unlockedLevel: 3, activeAura: "none", ownedEffectIds: [] },
+};
+
+/** GET responses by path (query string ignored). Screens add theirs as they are redesigned. */
+export const PREVIEW_GET: Record<string, unknown> = {
+  "/api/session": PREVIEW_SESSION,
+  "/api/profile": PREVIEW_PROFILE,
+  "/api/home": PREVIEW_HOME,
+  "/api/analytics": PREVIEW_ANALYTICS,
+  "/api/gems": PREVIEW_SESSION.gems,
+  "/api/kai": PREVIEW_SESSION.kai,
+};

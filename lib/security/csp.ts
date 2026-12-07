@@ -36,6 +36,8 @@ export function buildContentSecurityPolicy(
     ...(nonce
       ? [`'nonce-${nonce}'`, `'${NATIVE_ENTRY_BOOT_CSP_HASH}'`, "'strict-dynamic'"]
       : ["'unsafe-inline'"]),
+    // next dev (React Refresh) evaluates modules; never present in production builds.
+    ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : []),
     "https://www.google.com",
     "https://www.gstatic.com",
     "https://cdn.sender.net",
