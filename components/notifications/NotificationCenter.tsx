@@ -1,12 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import {
   Award,
   BarChart3,
   Bell,
-  BellRing,
   CheckCheck,
   Droplet,
   Flame,
@@ -41,14 +40,6 @@ const TYPE_ICON: Record<NotificationType, LucideIcon> = {
   system: Bell,
 };
 
-function hexToRgba(hex: string, alpha: number): string {
-  const clean = hex.replace("#", "");
-  const r = parseInt(clean.substring(0, 2), 16);
-  const g = parseInt(clean.substring(2, 4), 16);
-  const b = parseInt(clean.substring(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
 function NotificationCard({
   item,
   index,
@@ -71,24 +62,13 @@ function NotificationCard({
     <button
       type="button"
       onClick={onClick}
-      className={`animate-in animate-in--${Math.min(index + 1, 8)} group flex w-full items-start gap-3 rounded-2xl border px-3.5 py-3.5 text-left transition active:scale-[0.99] ${
-        item.read
-          ? "border-white/5 bg-white/[0.03] hover:bg-white/[0.05]"
-          : "border-white/10 bg-white/[0.06] hover:bg-white/[0.08]"
-      }`}
-      style={
-        item.read
-          ? undefined
-          : { boxShadow: `0 0 24px ${hexToRgba(color, 0.12)}` }
-      }
+      className={`ink-enter nc-item group flex w-full items-start gap-3 text-left${item.read ? "" : " nc-item--unread"}`}
+      style={{ "--i": Math.min(index, 8) } as CSSProperties}
     >
       <div className="relative h-12 w-12 shrink-0">
         <span
           className="absolute inset-0 rounded-full p-[2px]"
-          style={{
-            background: `linear-gradient(135deg, ${hexToRgba(color, 0.9)}, ${hexToRgba(color, 0.35)})`,
-            boxShadow: item.read ? "none" : `0 0 14px ${hexToRgba(color, 0.35)}`,
-          }}
+          style={{ background: item.read ? "var(--ink-line-strong)" : color }}
         >
           <PremiumImage
             src={visual.avatar}
@@ -100,7 +80,7 @@ function NotificationCard({
           />
         </span>
         <span
-          className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full ring-2 ring-[#0c0614]"
+          className="absolute -bottom-0.5 -right-0.5 flex h-5 w-5 items-center justify-center rounded-full ring-2 ring-[var(--ink-1)]"
           style={{ background: color }}
         >
           <Icon className="h-3 w-3 text-white" strokeWidth={2.5} />
@@ -109,15 +89,15 @@ function NotificationCard({
 
       <div className="min-w-0 flex-1">
         <div className="flex items-start justify-between gap-2">
-          <p className="text-sm font-semibold leading-snug text-white">{title}</p>
-          <span className="shrink-0 text-[10px] text-zinc-500">
+          <p className="text-sm font-semibold leading-snug text-[var(--fg-1)]">{title}</p>
+          <span className="ink-meta shrink-0">
             {formatRelativeShort(item.createdAt, lang, t)}
           </span>
         </div>
-        <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wide" style={{ color: hexToRgba(color, 0.9) }}>
+        <p className="mt-0.5 text-[11px] font-medium" style={{ color }}>
           {visual.from}
         </p>
-        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-zinc-400">{body}</p>
+        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--fg-2)]">{body}</p>
       </div>
 
       {!item.read && (
@@ -157,52 +137,41 @@ function NotificationPanel({
       onClose={onClose}
       labelledBy="notif-panel-title"
       fullBleed
-      className="z-[200] bg-[#030208]/90 backdrop-blur-xl"
+      className="z-[200] bg-black/70"
       panelClassName="notif-panel relative flex h-[100dvh] w-full max-w-[420px] flex-col overflow-hidden shadow-2xl"
     >
       <div
         className="flex min-h-0 flex-1 flex-col"
       >
         {/* Header */}
-        <div className="relative shrink-0 overflow-hidden border-b border-white/10 px-4 pb-4 pt-[calc(var(--safe-top)+0.75rem)]">
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 bg-gradient-to-br from-purple-600/30 via-violet-900/20 to-transparent"
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full bg-purple-500/20 blur-3xl"
-          />
+        <div className="relative shrink-0 border-b border-[var(--ink-line)] px-4 pb-4 pt-[calc(var(--safe-top)+0.75rem)]">
           <div className="relative flex items-start justify-between gap-3">
             <div className="min-w-0">
               <div className="flex items-center gap-2">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-purple-500/25 ring-1 ring-purple-400/30">
-                  <BellRing className="h-4 w-4 text-purple-200" strokeWidth={2} />
-                </span>
-                <h2 id="notif-panel-title" className="text-xl font-bold text-white">
+                <h2 id="notif-panel-title" className="ink-title">
                   {t("notif.title")}
                 </h2>
               </div>
-              <p className="mt-1.5 text-xs text-purple-100/70">{t("notif.panel.subtitle")}</p>
+              <p className="ink-label mt-1">{t("notif.panel.subtitle")}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
               aria-label={t("nav.back")}
-                          className="touch-44 min-h-11 min-w-11 flex items-center justify-center rounded-full bg-white/10 text-zinc-300 ring-1 ring-white/15 transition hover:bg-white/15 active:scale-95"
+                          className="touch-44 ink-icon-button min-h-11 min-w-11"
             >
               <X className="h-4 w-4" strokeWidth={2} />
             </button>
           </div>
 
           <div className="relative mt-4 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2 rounded-full bg-black/30 px-3 py-1.5 ring-1 ring-white/10">
-              <span className="text-[11px] text-zinc-400">{t("notif.panel.total")}</span>
-              <span className="text-sm font-semibold text-white">{notifications.length}</span>
+            <div className="flex items-center gap-2">
+              <span className="ink-meta">{t("notif.panel.total")}</span>
+              <span className="ink-figure ink-figure--sm">{notifications.length}</span>
               {unreadCount > 0 && (
                 <>
-                  <span className="text-zinc-600">·</span>
-                  <span className="text-[11px] text-purple-300">
+                  <span className="text-[var(--fg-3)]" aria-hidden>·</span>
+                  <span className="ink-meta text-[var(--accent)]">
                     {t("notif.panel.unread", { count: unreadCount })}
                   </span>
                 </>
@@ -212,7 +181,7 @@ function NotificationPanel({
               <button
                 type="button"
                 onClick={() => void handleMarkAllRead()}
-                className="flex min-h-11 items-center gap-1.5 rounded-full bg-purple-500/20 px-3 py-2 text-[11px] font-semibold text-purple-200 ring-1 ring-purple-400/30 transition hover:bg-purple-500/30 active:scale-95"
+                className="ink-button px-3 text-xs"
               >
                 <CheckCheck className="h-3.5 w-3.5" />
                 {t("notif.mark_all_read")}
@@ -221,7 +190,7 @@ function NotificationPanel({
           </div>
         </div>
 
-        <div className="shrink-0 border-b border-white/5 bg-[#0a0612]/80">
+        <div className="shrink-0 border-b border-[var(--ink-line)] pb-2">
           <PushToggle />
         </div>
 
@@ -230,17 +199,17 @@ function NotificationPanel({
           {loading && notifications.length === 0 ? (
             <div className="space-y-3 py-4">
               {[0, 1, 2].map((i) => (
-                <div key={i} className="premium-skeleton h-20 rounded-2xl" aria-hidden />
+                <div key={i} className="ink-skeleton h-20" aria-hidden />
               ))}
             </div>
           ) : notifications.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-              <div className="flex h-20 w-20 items-center justify-center rounded-3xl bg-gradient-to-br from-purple-500/20 to-violet-900/10 ring-1 ring-purple-400/20">
-                <Bell className="h-9 w-9 text-purple-300/60" strokeWidth={1.5} />
+              <div className="flex h-14 w-14 items-center justify-center rounded-[var(--r-card)] border border-[var(--ink-line)] bg-[var(--ink-2)]">
+                <Bell className="h-6 w-6 text-[var(--fg-3)]" strokeWidth={1.75} />
               </div>
               <div>
-                <p className="text-base font-semibold text-zinc-300">{t("notif.empty.title")}</p>
-                <p className="mx-auto mt-2 max-w-[260px] text-sm leading-relaxed text-zinc-500">
+                <p className="ink-heading">{t("notif.empty.title")}</p>
+                <p className="ink-label mx-auto mt-2 max-w-[260px]">
                   {t("notif.empty.subtitle")}
                 </p>
               </div>

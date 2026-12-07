@@ -262,3 +262,31 @@
 .st-send:hover {
   color: var(--ink-0);
 }
+
+/* ---------- Notification panel ---------- */
+
+body:has(.app-ui) .notif-panel {
+  background: var(--ink-1);
+  border-inline: 1px solid var(--ink-line);
+}
+
+.nc-item {
+  padding: 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-1);
+  transition: background-color var(--dur-press) var(--ease-ink), transform var(--dur-press) var(--ease-ink);
+}
+
+.nc-item:hover {
+  background: var(--ink-2);
+}
+
+.nc-item:active {
+  transform: scale(0.99);
+}
+
+.nc-item--unread {
+  border-color: var(--ink-line-strong);
+  background: var(--ink-2);
+}
