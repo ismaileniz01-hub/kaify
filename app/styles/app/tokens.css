@@ -1,0 +1,259 @@
+/*
+ * Kaify app design system: "night training log".
+ *
+ * Near-neutral ink surfaces, three text roles, one rare accent (Kai violet)
+ * and four coach colours that only mark what each coach owns. Figures are set
+ * in a mono face so numbers line up like a sports watch display.
+ * Loaded by app/(app)/layout.tsx only; marketing never sees it.
+ */
+:root {
+  /* Surfaces, darkest first. Slight cool tint, no hue. */
+  --ink-0: #08090b;
+  --ink-1: #0e1013;
+  --ink-2: #15181c;
+  --ink-3: #1d2126;
+  --ink-4: #262b31;
+  --ink-line: rgb(255 255 255 / 0.07);
+  --ink-line-strong: rgb(255 255 255 / 0.12);
+
+  /* Text roles */
+  --fg-1: #eceef1;
+  --fg-2: #a2a8b1;
+  --fg-3: #6f757e;
+
+  /* The one accent, and the coach marks */
+  --accent: #b48cff;
+  --accent-soft: rgb(180 140 255 / 0.14);
+  --coach-alex: #ff5c61;
+  --coach-maya: #3ddc97;
+  --coach-leo: #5aa9ff;
+  --coach-kai: #b48cff;
+  --good: #3ddc97;
+  --warn: #ffb547;
+  --bad: #ff5c61;
+
+  /* Shape */
+  --r-control: 10px;
+  --r-card: 14px;
+  --r-panel: 18px;
+
+  /* Type */
+  --font-ui: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
+  --font-figure: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Motion: one curve; quick feedback, calm entrances */
+  --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 140ms;
+  --dur-swap: 220ms;
+  --dur-enter: 380ms;
+}
+
+/* ---------- Base ---------- */
+
+/* On <body> so sheets and toasts portaled out of the shell inherit it too. */
+body:has(.app-ui) {
+  --kaify-black: var(--ink-0);
+  --fg-muted: var(--fg-2);
+  --fg-subtle: var(--fg-1);
+  --font-geist-sans: var(--font-ui);
+  --font-geist-mono: var(--font-figure);
+  /* Older screens still use Tailwind's purple ramp; calm it to Kai violet
+     until each screen is redrawn. */
+  --color-purple-200: #e4d6ff;
+  --color-purple-300: #cdb4ff;
+  --color-purple-400: #b48cff;
+  --color-purple-500: #9b74ec;
+  --color-purple-600: #8160d4;
+  --color-purple-700: #654bb0;
+  --color-violet-400: #b48cff;
+  --color-violet-500: #9b74ec;
+  --color-violet-600: #8160d4;
+
+  background: var(--ink-0);
+  color: var(--fg-1);
+  font-family: var(--font-ui);
+  font-optical-sizing: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body:has(.app-ui) ::selection {
+  background: var(--accent-soft);
+  color: var(--fg-1);
+}
+
+body:has(.app-ui) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Phone shell ---------- */
+
+.app-ui .phone-shell {
+  background: var(--ink-0);
+}
+
+.app-ui .analytics-gradient,
+.app-ui .chat-gradient {
+  background: var(--ink-0);
+}
+
+@media (min-width: 768px) {
+  body:has(.app-ui .phone-shell) {
+    background: #050607;
+  }
+
+  .app-ui .phone-shell {
+    border-color: var(--ink-line);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.6);
+  }
+}
+
+/* ---------- Header ---------- */
+
+.app-ui .app-header::before {
+  background: rgb(8 9 11 / 0.82);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  mask-image: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-swap) var(--ease-ink);
+}
+
+.app-ui .app-header[data-scrolled="true"]::before {
+  border-bottom-color: var(--ink-line);
+}
+
+.app-ui .app-header__title {
+  color: var(--fg-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.app-ui .app-header__action {
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0.125rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+  transition:
+    color var(--dur-press) var(--ease-ink),
+    background-color var(--dur-press) var(--ease-ink),
+    transform var(--dur-press) var(--ease-ink);
+}
+
+.app-ui .app-header__action:hover {
+  border-color: var(--ink-line-strong);
+  background: var(--ink-3);
+  color: var(--fg-1);
+}
+
+.app-ui .app-header__action:active {
+  transform: scale(0.95);
+}
+
+.app-ui .app-header__divider {
+  display: none;
+}
+
+/* ---------- Bottom dock ---------- */
+
+.app-ui .bottom-nav {
+  padding: 0.25rem 0.5rem max(0.375rem, var(--safe-bottom));
+  border-top: 1px solid var(--ink-line);
+  background: rgb(10 11 14 / 0.9);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
+  view-transition-name: app-dock;
+}
+
+.app-ui .bottom-nav__link {
+  position: relative;
+  gap: 0.25rem;
+  border-radius: var(--r-control);
+  color: var(--fg-3);
+  transition:
+    color var(--dur-swap) var(--ease-ink),
+    transform var(--dur-press) var(--ease-ink);
+}
+
+.app-ui .bottom-nav__link:hover {
+  background: transparent;
+  color: var(--fg-2);
+}
+
+.app-ui .bottom-nav__link:active {
+  transform: scale(0.94);
+}
+
+.app-ui .bottom-nav__link--active,
+.app-ui .bottom-nav__link--active:hover {
+  background: transparent;
+  color: var(--fg-1);
+}
+
+/* A short bar above the active tab; it slides between tabs on navigation. */
+.app-ui .bottom-nav__link--active::before {
+  position: absolute;
+  top: -0.3125rem;
+  left: 50%;
+  width: 1.25rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+  transform: translateX(-50%);
+  view-transition-name: dock-mark;
+}
+
+.app-ui .bottom-nav__label {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ---------- Route transitions ---------- */
+
+@supports (view-transition-name: none) {
+  ::view-transition-group(app-dock) {
+    animation: none;
+  }
+
+  ::view-transition-group(dock-mark) {
+    animation-duration: var(--dur-enter);
+    animation-timing-function: var(--ease-ink);
+  }
+
+  html[data-route-transition="true"]::view-transition-old(root) {
+    animation: ink-route-out 160ms var(--ease-ink) both;
+  }
+
+  html[data-route-transition="true"]::view-transition-new(root) {
+    animation: ink-route-in 320ms var(--ease-ink) both;
+  }
+}
+
+@keyframes ink-route-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes ink-route-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-ui *,
+  .app-ui *::before,
+  .app-ui *::after {
+    transition-duration: 1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

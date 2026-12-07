@@ -1,0 +1,327 @@
+/* Shared app building blocks. Tokens live in ./tokens.css. */
+
+/* ---------- Panels ---------- */
+
+.ink-panel {
+  position: relative;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-panel);
+  background: var(--ink-1);
+}
+
+.ink-panel--raised {
+  background: var(--ink-2);
+}
+
+.ink-panel--pad {
+  padding: 1rem;
+}
+
+.ink-card {
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-1);
+  padding: 0.875rem;
+}
+
+.ink-divider {
+  height: 1px;
+  border: 0;
+  background: var(--ink-line);
+}
+
+/* ---------- Text ---------- */
+
+.ink-title {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.ink-heading {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+}
+
+.ink-label {
+  margin: 0;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.ink-meta {
+  margin: 0;
+  color: var(--fg-3);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* ---------- Figures ---------- */
+
+.ink-figure {
+  color: var(--fg-1);
+  font-family: var(--font-figure);
+  font-variant-numeric: tabular-nums slashed-zero;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.ink-figure--xl {
+  font-size: 2.75rem;
+  font-weight: 450;
+  letter-spacing: -0.05em;
+}
+
+.ink-figure--lg {
+  font-size: 1.75rem;
+  letter-spacing: -0.04em;
+}
+
+.ink-figure--md {
+  font-size: 1.25rem;
+}
+
+.ink-figure--sm {
+  font-size: 0.9375rem;
+  letter-spacing: -0.02em;
+}
+
+.ink-unit {
+  margin-inline-start: 0.25em;
+  color: var(--fg-3);
+  font-family: var(--font-ui);
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.ink-figure--sm .ink-unit,
+.ink-figure--md .ink-unit {
+  font-size: 0.7em;
+}
+
+.ink-delta {
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+
+.ink-delta[data-tone="good"] {
+  color: var(--good);
+}
+
+.ink-delta[data-tone="bad"] {
+  color: var(--bad);
+}
+
+.ink-delta[data-tone="flat"] {
+  color: var(--fg-3);
+}
+
+/* ---------- Coach dot (signature) ---------- */
+
+.ink-dot {
+  display: inline-block;
+  width: 0.4375rem;
+  height: 0.4375rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--dot, var(--accent));
+}
+
+.ink-dot[data-coach="alex"] { --dot: var(--coach-alex); }
+.ink-dot[data-coach="maya"] { --dot: var(--coach-maya); }
+.ink-dot[data-coach="leo"] { --dot: var(--coach-leo); }
+.ink-dot[data-coach="kai"] { --dot: var(--coach-kai); }
+
+/* ---------- Meter (thin progress) ---------- */
+
+.ink-meter {
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--ink-3);
+}
+
+.ink-meter > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  border-radius: inherit;
+  background: var(--meter, var(--fg-1));
+  transform: scaleX(var(--fill, 0));
+  transform-origin: left center;
+  transition: transform 600ms var(--ease-ink);
+}
+
+[dir="rtl"] .ink-meter > span {
+  inset: 0 0 0 auto;
+  transform-origin: right center;
+}
+
+/* ---------- Segmented control ---------- */
+
+.ink-segmented {
+  position: relative;
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  padding: 3px;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-1);
+  isolation: isolate;
+}
+
+.ink-segmented__thumb {
+  position: absolute;
+  z-index: -1;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / var(--count));
+  border-radius: 7px;
+  background: var(--ink-3);
+  box-shadow: 0 1px 0 rgb(255 255 255 / 0.05) inset;
+  transform: translateX(calc(100% * var(--index)));
+  transition: transform var(--dur-swap) var(--ease-ink);
+}
+
+[dir="rtl"] .ink-segmented__thumb {
+  right: 3px;
+  left: auto;
+  transform: translateX(calc(-100% * var(--index)));
+}
+
+.ink-segmented__option {
+  min-height: 2rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-swap) var(--ease-ink);
+}
+
+.ink-segmented__option[aria-pressed="true"],
+.ink-segmented__option[aria-selected="true"] {
+  color: var(--fg-1);
+}
+
+/* ---------- Buttons ---------- */
+
+.ink-press {
+  transition: transform var(--dur-press) var(--ease-ink), background-color var(--dur-press) var(--ease-ink);
+}
+
+.ink-press:active {
+  transform: scale(0.97);
+}
+
+.ink-button {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-ink), background-color var(--dur-press) var(--ease-ink);
+}
+
+.ink-button:hover {
+  background: var(--ink-3);
+}
+
+.ink-button:active {
+  transform: scale(0.97);
+}
+
+.ink-button--primary {
+  border-color: transparent;
+  background: var(--fg-1);
+  color: var(--ink-0);
+}
+
+.ink-button--primary:hover {
+  background: #ffffff;
+}
+
+.ink-icon-button {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-ink), color var(--dur-press) var(--ease-ink);
+}
+
+.ink-icon-button:hover {
+  color: var(--fg-1);
+}
+
+.ink-icon-button:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Rows ---------- */
+
+.ink-row {
+  display: flex;
+  min-height: 3rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.ink-row + .ink-row {
+  border-top: 1px solid var(--ink-line);
+}
+
+/* ---------- Entrances ---------- */
+
+.ink-enter {
+  animation: ink-enter var(--dur-enter) var(--ease-ink) both;
+  animation-delay: calc(var(--i, 0) * 50ms);
+}
+
+@keyframes ink-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Loading placeholder: a still block, no pulse. */
+.ink-skeleton {
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+}

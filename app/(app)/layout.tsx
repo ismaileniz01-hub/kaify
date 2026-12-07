@@ -11,6 +11,11 @@ import "../styles/marketing/landing.css";
 import "../styles/marketing/landing-sections.css";
 import "../styles/marketing/landing-extras.css";
 import "../styles/marketing/pricing-signup.css";
+import "@fontsource-variable/google-sans-flex/rond.css";
+import "@fontsource-variable/geist-mono/wght.css";
+import "../styles/app/tokens.css";
+import "../styles/app/components.css";
+import "../styles/app/analytics.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {
