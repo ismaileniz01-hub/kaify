@@ -87,7 +87,7 @@ export function ExerciseDetailSheet({
         data-keyboard-cta
         disabled={saving || done}
         onClick={() => void handleDidThis()}
-        className="min-h-11 rounded-full bg-emerald-500 px-4 text-sm font-bold text-zinc-950 disabled:opacity-50"
+        className="ink-button ink-button--primary w-full disabled:opacity-50"
       >
         {done
           ? t("library.did_this.done")
@@ -98,7 +98,7 @@ export function ExerciseDetailSheet({
       <button
         type="button"
         onClick={handleAskAlex}
-        className="min-h-11 rounded-full border border-white/15 px-4 text-sm font-semibold text-white"
+        className="ink-button w-full"
       >
         {t("library.ask_alex")}
       </button>
@@ -111,19 +111,20 @@ export function ExerciseDetailSheet({
       onClose={onClose}
       labelledBy="exercise-detail-title"
       variant="sheet"
-      className="z-50"
-      panelClassName="w-full max-w-sm rounded-t-3xl border border-white/10 bg-zinc-950 shadow-2xl sm:rounded-3xl"
-      footer={<div className="border-t border-white/10 p-4">{footer}</div>}
+      className="z-[70]"
+      panelClassName="an-sheet lb-sheet w-full max-w-sm sm:rounded-[18px]"
+      footer={<div className="lb-sheet__foot">{footer}</div>}
     >
         <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-300">
+            <p className="ink-meta flex items-center gap-1.5">
+              <span className="ink-dot" data-coach="alex" aria-hidden />
               {placeLabel} · {muscle}
             </p>
             <h2
               id="exercise-detail-title"
-              className="mt-1 text-lg font-bold text-white"
+              className="ink-title lb-sheet__title mt-1.5"
             >
               {name}
             </h2>
@@ -131,27 +132,27 @@ export function ExerciseDetailSheet({
           <button
             type="button"
             onClick={onClose}
-            className="touch-44 min-h-11 text-xs font-medium text-zinc-400 hover:text-white"
+            className="touch-44 ink-label min-h-11 hover:text-[var(--fg-1)]"
           >
             {t("common.cancel")}
           </button>
         </div>
 
-        <p className="mt-4 text-sm leading-relaxed text-zinc-400">
+        <p className="ink-label mt-4">
           {t("library.no_video")}
         </p>
-        <dl className="mt-3 grid grid-cols-2 gap-2 text-xs text-zinc-300">
-          <div className="rounded-xl bg-white/5 px-3 py-2">
-            <dt className="text-zinc-500">{t("library.detail.muscle")}</dt>
-            <dd className="mt-0.5 font-medium">{muscle}</dd>
+        <dl className="lb-facts">
+          <div className="lb-fact">
+            <dt className="ink-meta">{t("library.detail.muscle")}</dt>
+            <dd className="ink-heading mt-0.5">{muscle}</dd>
           </div>
-          <div className="rounded-xl bg-white/5 px-3 py-2">
-            <dt className="text-zinc-500">{t("library.detail.place")}</dt>
-            <dd className="mt-0.5 font-medium">{placeLabel}</dd>
+          <div className="lb-fact">
+            <dt className="ink-meta">{t("library.detail.place")}</dt>
+            <dd className="ink-heading mt-0.5">{placeLabel}</dd>
           </div>
         </dl>
-        <div className="mt-3 grid grid-cols-3 gap-2">
-          <label className="text-xs text-zinc-400">
+        <div className="lb-dose">
+          <label className="lb-field">
             {t("workout.sets_label")}
             <input
               type="number"
@@ -160,10 +161,10 @@ export function ExerciseDetailSheet({
               inputMode="numeric"
               value={sets}
               onChange={(event) => setSets(event.target.value)}
-              className="mt-1 min-h-11 w-full rounded-lg bg-white/5 px-2 text-white"
+              className="lb-input lb-input--figure"
             />
           </label>
-          <label className="text-xs text-zinc-400">
+          <label className="lb-field">
             {t("workout.reps_label")}
             <input
               type="number"
@@ -172,10 +173,10 @@ export function ExerciseDetailSheet({
               inputMode="numeric"
               value={reps}
               onChange={(event) => setReps(event.target.value)}
-              className="mt-1 min-h-11 w-full rounded-lg bg-white/5 px-2 text-white"
+              className="lb-input lb-input--figure"
             />
           </label>
-          <label className="text-xs text-zinc-400">
+          <label className="lb-field">
             {t("workout.load_label")}
             <input
               type="number"
@@ -184,7 +185,7 @@ export function ExerciseDetailSheet({
               inputMode="decimal"
               value={loadKg}
               onChange={(event) => setLoadKg(event.target.value)}
-              className="mt-1 min-h-11 w-full rounded-lg bg-white/5 px-2 text-white"
+              className="lb-input lb-input--figure"
             />
           </label>
         </div>

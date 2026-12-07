@@ -59,25 +59,22 @@ export default function ContactSupportPage() {
   };
 
   return (
-    <div className="phone-shell analytics-gradient relative flex flex-col">
+    <div className="phone-shell relative flex flex-col">
       <AppHeader
         backHref="/settings"
         backLabel={t("nav.back")}
         title={t("settings.contact")}
       />
 
-      <main className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-6">
-        <p className="text-xs text-zinc-500">{t("support.intro")}</p>
+      <main className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-6 pt-1">
+        <p className="ink-label px-1">{t("support.intro")}</p>
 
-        <div className="flex-1 space-y-2 rounded-2xl border border-white/10 bg-black/20 p-3">
+        <div className="ink-panel flex-1 space-y-2 p-3">
           {(ticket?.messages ?? []).map((m) => (
             <div
               key={m.id}
-              className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm ${
-                m.sender === "user"
-                  ? "ml-auto bg-purple-600/80 text-white"
-                  : "bg-white/10 text-zinc-200"
-              }`}
+              className="st-bubble"
+              data-side={m.sender === "user" ? "user" : "team"}
             >
               {m.body}
             </div>
@@ -104,7 +101,7 @@ export default function ContactSupportPage() {
               if (e.key === "Enter") void send();
             }}
             placeholder={t("support.placeholder")}
-            className="min-w-0 flex-1 rounded-xl border border-white/10 bg-white/5 px-3 py-3 text-sm text-white outline-none focus:border-purple-500/40"
+            className="st-input min-w-0 flex-1 px-3 py-3 text-sm"
           />
           <button
             type="button"
@@ -112,7 +109,7 @@ export default function ContactSupportPage() {
             disabled={busy || !message.trim()}
             onClick={() => void send()}
             aria-label={t("support.send")}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-purple-600 text-white disabled:opacity-40"
+            className="ink-icon-button st-send h-11 w-11 shrink-0 disabled:opacity-40"
           >
             <Send className="h-4 w-4" />
           </button>

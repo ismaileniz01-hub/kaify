@@ -34,25 +34,25 @@ export function NotificationScheduleSection() {
   };
 
   return (
-    <section className="mt-5">
-      <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+    <section className="st-section">
+      <h2 className="ink-label st-group-title">
         {t("settings.daily_push_cap")}
       </h2>
-      <div className="space-y-3 rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3.5">
+      <div className="ink-panel st-card space-y-3">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">
-            <Bell className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
+          <div className="st-icon">
+            <Bell className="h-4 w-4" strokeWidth={1.75} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-white">{t("settings.daily_push_cap")}</p>
-            <p className="text-[11px] leading-snug text-zinc-500">{t("settings.daily_push_cap.desc")}</p>
+            <p className="st-label">{t("settings.daily_push_cap")}</p>
+            <p className="ink-meta">{t("settings.daily_push_cap.desc")}</p>
           </div>
         </div>
         <label className="block">
           <select
             disabled={busy}
             aria-label={t("settings.daily_push_cap")}
-            className="w-full rounded-xl border border-white/10 bg-black/30 px-2 py-2 text-xs text-white"
+            className="st-input w-full px-2.5 py-2"
             value={cap}
             onChange={(event) => {
               const next = Number(event.target.value);

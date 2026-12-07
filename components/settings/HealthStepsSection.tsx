@@ -88,18 +88,18 @@ export function HealthStepsSection() {
   };
 
   return (
-    <section className="mt-5">
-      <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+    <section className="st-section">
+      <h2 className="ink-label st-group-title">
         {t("health.steps.title")}
       </h2>
-      <div className="rounded-2xl border border-white/5 bg-white/[0.03] px-4 py-3.5">
+      <div className="ink-panel st-card">
         <div className="flex items-start gap-3">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">
-            <Activity className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
+          <div className="st-icon">
+            <Activity className="h-4 w-4" strokeWidth={1.75} />
           </div>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-medium text-white">{t("health.steps.title")}</p>
-            <p className="text-[11px] text-zinc-500">{t("health.steps.desc")}</p>
+            <p className="st-label">{t("health.steps.title")}</p>
+            <p className="ink-meta">{t("health.steps.desc")}</p>
             {message ? (
               <InlineAlert className="mt-2" message={message} />
             ) : null}
@@ -110,7 +110,7 @@ export function HealthStepsSection() {
                     type="button"
                     disabled={busy}
                     onClick={() => void handleSync()}
-                    className="min-h-11 rounded-full bg-purple-600 px-4 text-xs font-semibold text-white disabled:opacity-50"
+                    className="ink-button ink-button--primary disabled:opacity-50"
                   >
                     {t("analytics.refresh")}
                   </button>
@@ -118,7 +118,7 @@ export function HealthStepsSection() {
                     type="button"
                     disabled={busy}
                     onClick={handleDisconnect}
-                    className="min-h-11 rounded-full border border-white/15 px-4 text-xs font-semibold text-zinc-200"
+                    className="ink-button"
                   >
                     {t("health.steps.disconnect")}
                   </button>
@@ -131,7 +131,7 @@ export function HealthStepsSection() {
                     requestStepAccessNow();
                     void handleConnect();
                   }}
-                  className="min-h-11 rounded-full bg-purple-600 px-4 text-xs font-semibold text-white disabled:opacity-50"
+                  className="ink-button ink-button--primary disabled:opacity-50"
                 >
                   {t("health.steps.connect")}
                 </button>

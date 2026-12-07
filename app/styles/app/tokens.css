@@ -257,3 +257,12 @@ body:has(.app-ui) :focus-visible {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Route loading placeholders: still ink blocks, no shimmer sweep. */
+.app-ui .premium-skeleton {
+  background: var(--ink-2);
+}
+
+.app-ui .premium-skeleton::after {
+  content: none;
+}

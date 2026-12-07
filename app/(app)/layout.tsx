@@ -19,6 +19,9 @@ import "../styles/app/analytics.css";
 import "../styles/app/home.css";
 import "../styles/app/chat.css";
 import "../styles/app/streak.css";
+import "../styles/app/library.css";
+import "../styles/app/leaderboard.css";
+import "../styles/app/settings.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {

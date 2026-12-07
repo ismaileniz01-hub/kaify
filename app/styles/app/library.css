@@ -1,0 +1,297 @@
+/* Library: place picker, muscle-group index, workout plan, exercise sheet. */
+
+.lb-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0 1rem 2rem;
+}
+
+.lb-board > * {
+  flex-shrink: 0;
+}
+
+.lb-intro {
+  padding: 0.25rem 0.25rem 0.25rem;
+}
+
+.lb-count {
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-chevron {
+  flex-shrink: 0;
+  color: var(--fg-3);
+}
+
+/* ---------- Places ---------- */
+
+.lb-places {
+  overflow: hidden;
+}
+
+.lb-place {
+  min-height: 4.5rem;
+  color: inherit;
+  text-decoration: none;
+  transition: background-color var(--dur-press) var(--ease-ink);
+}
+
+.lb-place:hover {
+  background: var(--ink-2);
+}
+
+.lb-place:active {
+  background: var(--ink-3);
+}
+
+.lb-place__icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+}
+
+/* ---------- Muscle-group rail ---------- */
+
+.lb-rail {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  gap: 0.375rem;
+  margin: 0 -1rem;
+  padding: 0.25rem 1rem 0.5rem;
+  overflow-x: auto;
+  background: linear-gradient(var(--ink-0) 75%, transparent);
+  scrollbar-width: none;
+}
+
+.lb-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.lb-rail__chip {
+  flex-shrink: 0;
+  min-height: 2.25rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: var(--ink-1);
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--dur-press) var(--ease-ink), background-color var(--dur-press) var(--ease-ink);
+}
+
+.lb-rail__chip:hover,
+.lb-rail__chip:focus-visible {
+  background: var(--ink-2);
+  color: var(--fg-1);
+}
+
+/* ---------- Group index ---------- */
+
+.lb-group {
+  overflow: hidden;
+  scroll-margin-top: 3.25rem;
+}
+
+.lb-group__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem 0.625rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.lb-group__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lb-group__list > li + li {
+  border-top: 1px solid var(--ink-line);
+}
+
+.lb-exercise {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--dur-press) var(--ease-ink);
+}
+
+.lb-exercise:hover {
+  background: var(--ink-2);
+}
+
+.lb-exercise:active {
+  background: var(--ink-3);
+}
+
+.lb-exercise__index {
+  width: 1.5rem;
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-exercise__name {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 0.875rem;
+  line-height: 1.35;
+}
+
+/* ---------- Workout plan ---------- */
+
+.lb-plan {
+  padding: 1rem;
+}
+
+.lb-plan__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.lb-plan__list {
+  margin: 0.875rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--ink-line);
+}
+
+.lb-plan__item {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.lb-plan__dose {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--fg-2);
+  font-family: var(--font-figure);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lb-plan__marks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.lb-plan__mark {
+  padding: 0 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.lb-plan__templates {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.875rem;
+}
+
+.lb-plan button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- Fields ---------- */
+
+.lb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  color: var(--fg-3);
+  font-size: 0.75rem;
+}
+
+.lb-input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 0.875rem;
+  transition: border-color var(--dur-press) var(--ease-ink);
+}
+
+.lb-input:focus {
+  border-color: var(--ink-line-strong);
+  outline: none;
+}
+
+.lb-input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.lb-input--figure {
+  font-family: var(--font-figure);
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Exercise sheet ---------- */
+
+.lb-sheet__title {
+  font-size: 1.25rem;
+}
+
+.lb-sheet__foot {
+  padding: 0.875rem 1rem calc(0.875rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ink-line);
+}
+
+.lb-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.lb-fact {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+}
+
+.lb-fact dd {
+  margin: 0;
+}
+
+.lb-dose {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}

@@ -278,7 +278,7 @@ export default function SecuritySettingsPage() {
   };
 
   return (
-    <main className="min-h-screen bg-zinc-950 px-4 py-6 text-white">
+    <main className="min-h-screen bg-[var(--ink-0)] px-4 py-6 text-[var(--fg-1)]">
       <div className="mx-auto max-w-lg space-y-6">
         {needsStepUp && (
           <StepUpChallenge
@@ -293,25 +293,25 @@ export default function SecuritySettingsPage() {
         )}
 
         <header className="flex items-center gap-3">
-          <Link href="/settings" className="rounded-full p-2 hover:bg-white/10">
+          <Link href="/settings" className="ink-icon-button">
             <ArrowLeft className="h-5 w-5" />
           </Link>
           <h1 className="text-xl font-bold">{t("mfa.settings.title")}</h1>
         </header>
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <section className="ink-panel p-5">
           <div className="flex items-start gap-3">
             {enabled ? (
               <ShieldCheck className="mt-0.5 h-6 w-6 text-emerald-400" />
             ) : (
-              <Shield className="mt-0.5 h-6 w-6 text-zinc-400" />
+              <Shield className="mt-0.5 h-6 w-6 text-[var(--fg-2)]" />
             )}
             <div className="flex-1">
               <p className="font-semibold">{t("mfa.settings.status")}</p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-[var(--fg-2)]">
                 {enabled ? t("mfa.settings.enabled") : t("mfa.settings.disabled")}
               </p>
-              <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+              <p className="mt-3 text-xs leading-relaxed text-[var(--fg-3)]">
                 {t("mfa.settings.desc")}
               </p>
             </div>
@@ -342,15 +342,15 @@ export default function SecuritySettingsPage() {
         </section>
 
         {pending && (
-          <section className="space-y-4 rounded-2xl border border-white/10 bg-white/5 p-5" data-keyboard-scope>
-            <p className="text-sm text-zinc-300">{t("mfa.enroll.scan")}</p>
+          <section className="space-y-4 ink-panel p-5" data-keyboard-scope>
+            <p className="text-sm text-[var(--fg-2)]">{t("mfa.enroll.scan")}</p>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={pending.qrCode}
               alt="TOTP QR"
               className="mx-auto h-48 w-48 rounded-xl bg-white p-2"
             />
-            <p className="break-all text-center font-mono text-xs text-zinc-400">
+            <p className="break-all text-center font-mono text-xs text-[var(--fg-2)]">
               {pending.secret}
             </p>
             <input
@@ -360,14 +360,14 @@ export default function SecuritySettingsPage() {
               value={code}
               onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))}
               placeholder={t("mfa.enroll.code_placeholder")}
-              className="w-full rounded-xl border border-white/10 bg-black/30 px-4 py-3 text-center text-lg tracking-widest"
+              className="st-input w-full px-4 py-3 text-center font-mono text-lg tracking-widest"
             />
             <button
               type="button"
               data-keyboard-cta
               onClick={() => void confirmEnroll()}
               disabled={loading || code.length < 6}
-              className="w-full rounded-xl bg-white py-3 text-sm font-semibold text-zinc-900 disabled:opacity-50"
+              className="ink-button ink-button--primary w-full disabled:opacity-50"
             >
               {t("mfa.enroll.confirm")}
             </button>
@@ -389,9 +389,9 @@ export default function SecuritySettingsPage() {
           />
         )}
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <section className="ink-panel p-5">
           <p className="font-semibold">{t("settings.security.sessions.title")}</p>
-          <p className="mt-1 text-sm text-zinc-400">
+          <p className="mt-1 text-sm text-[var(--fg-2)]">
             {t("settings.security.sessions.desc")}
           </p>
           <div className="mt-4 flex flex-col gap-2">
@@ -399,7 +399,7 @@ export default function SecuritySettingsPage() {
               type="button"
               onClick={() => void revokeOtherSessions()}
               disabled={loading}
-              className="w-full rounded-xl border border-white/10 py-3 text-sm font-medium disabled:opacity-50"
+              className="ink-button w-full disabled:opacity-50"
             >
               {t("settings.security.sessions.revoke_others")}
             </button>
@@ -414,10 +414,10 @@ export default function SecuritySettingsPage() {
           </div>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <section className="ink-panel p-5">
           <p className="font-semibold">{t("consent.revoke.title")}</p>
-          <p className="mt-1 text-sm text-zinc-400">{t("consent.revoke.desc")}</p>
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-1 text-sm text-[var(--fg-2)]">{t("consent.revoke.desc")}</p>
+          <p className="mt-2 text-xs text-[var(--fg-3)]">
             {aiConsentActive ? t("consent.revoke.active") : t("consent.revoke.inactive")}
           </p>
           <button
@@ -430,10 +430,10 @@ export default function SecuritySettingsPage() {
           </button>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <section className="ink-panel p-5">
           <p className="font-semibold">{t("consent.revoke.push.title")}</p>
-          <p className="mt-1 text-sm text-zinc-400">{t("consent.revoke.push.desc")}</p>
-          <p className="mt-2 text-xs text-zinc-500">
+          <p className="mt-1 text-sm text-[var(--fg-2)]">{t("consent.revoke.push.desc")}</p>
+          <p className="mt-2 text-xs text-[var(--fg-3)]">
             {pushConsentActive
               ? t("consent.revoke.push.active")
               : t("consent.revoke.push.inactive")}
@@ -448,12 +448,12 @@ export default function SecuritySettingsPage() {
           </button>
         </section>
 
-        <section className="rounded-2xl border border-white/10 bg-white/5 p-5">
+        <section className="ink-panel p-5">
           <div className="flex items-start gap-3">
-            <Download className="mt-0.5 h-6 w-6 text-zinc-400" />
+            <Download className="mt-0.5 h-6 w-6 text-[var(--fg-2)]" />
             <div className="flex-1">
               <p className="font-semibold">{t("settings.export.title")}</p>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-1 text-sm text-[var(--fg-2)]">
                 {t("settings.export.desc")}
               </p>
             </div>
@@ -462,15 +462,15 @@ export default function SecuritySettingsPage() {
             type="button"
             onClick={() => void exportData()}
             disabled={loading}
-            className="mt-4 w-full rounded-xl border border-white/10 py-3 text-sm font-medium disabled:opacity-50"
+            className="ink-button mt-4 w-full disabled:opacity-50"
           >
             {t("settings.export.action")}
           </button>
         </section>
 
-        <section className="rounded-2xl border border-red-500/30 bg-red-500/5 p-5">
+        <section className="ink-panel st-danger p-5">
           <p className="font-semibold text-red-200">{t("settings.delete.title")}</p>
-          <p className="mt-1 text-sm text-zinc-400">{t("settings.delete.desc")}</p>
+          <p className="mt-1 text-sm text-[var(--fg-2)]">{t("settings.delete.desc")}</p>
           {!showDeleteConfirm ? (
             <button
               type="button"

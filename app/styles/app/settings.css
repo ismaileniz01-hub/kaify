@@ -1,0 +1,264 @@
+/* Settings and account: grouped rows, quiet actions, one danger zone. */
+
+.st-board {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0.25rem 1rem 2rem;
+}
+
+.st-board > * {
+  flex-shrink: 0;
+}
+
+.st-section {
+  margin: 0;
+}
+
+.st-group-title {
+  margin: 0 0 0.5rem;
+  padding: 0 0.25rem;
+}
+
+.st-group {
+  overflow: hidden;
+}
+
+.st-card {
+  padding: 0.875rem 1rem;
+}
+
+.st-row {
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.st-row--top {
+  align-items: flex-start;
+}
+
+.st-row--line {
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.st-row--link {
+  transition: background-color var(--dur-press) var(--ease-ink);
+}
+
+.st-row--link:hover {
+  background: var(--ink-2);
+}
+
+.st-row--link:active {
+  background: var(--ink-3);
+}
+
+.st-icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+}
+
+.st-label {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.st-mono {
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.st-action {
+  border: 0;
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dur-press) var(--ease-ink);
+}
+
+.st-action:hover {
+  color: var(--fg-1);
+}
+
+.st-action--bad {
+  color: var(--bad);
+}
+
+.st-action--bad:hover {
+  color: var(--bad);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.st-button--bad {
+  border-color: transparent;
+  background: var(--bad);
+  color: var(--ink-0);
+}
+
+.st-button--bad:hover {
+  background: var(--bad);
+  filter: brightness(1.08);
+}
+
+.st-select,
+.st-input {
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 0.8125rem;
+  outline: none;
+  transition: border-color var(--dur-press) var(--ease-ink);
+}
+
+.st-select {
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+}
+
+.st-select:hover,
+.st-select:focus,
+.st-input:focus {
+  border-color: var(--ink-line-strong);
+}
+
+.st-input::placeholder {
+  color: var(--fg-3);
+}
+
+.st-picker {
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--r-panel);
+  background: var(--ink-1);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+}
+
+.st-danger {
+  padding: 0.875rem 1rem;
+  border-color: color-mix(in srgb, var(--bad) 22%, var(--ink-line));
+}
+
+.st-referral {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--ink-line);
+}
+
+.st-referral__code {
+  color: var(--fg-1);
+  font-family: var(--font-figure);
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+}
+
+.st-dialog {
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--r-panel);
+  background: var(--ink-1);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+}
+
+.st-dialog__title {
+  font-size: 1.125rem;
+}
+
+/* ---------- Push permission card ---------- */
+
+.push-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-1);
+}
+
+.push-card__icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+}
+
+.push-card[data-state="on"] .push-card__icon {
+  color: var(--good);
+}
+
+.push-card[data-state="denied"] .push-card__icon {
+  color: var(--warn);
+}
+
+.push-wrap {
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+.st-board .push-wrap {
+  padding: 0;
+}
+
+/* ---------- Support thread ---------- */
+
+.st-bubble {
+  max-width: 85%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--r-card);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.st-bubble[data-side="user"] {
+  margin-inline-start: auto;
+  border-end-end-radius: 4px;
+  background: var(--fg-1);
+  color: var(--ink-0);
+}
+
+.st-bubble[data-side="team"] {
+  border: 1px solid var(--ink-line);
+  border-end-start-radius: 4px;
+  background: var(--ink-2);
+  color: var(--fg-1);
+}
+
+.st-send {
+  border-color: transparent;
+  background: var(--fg-1);
+  color: var(--ink-0);
+}
+
+.st-send:hover {
+  color: var(--ink-0);
+}
