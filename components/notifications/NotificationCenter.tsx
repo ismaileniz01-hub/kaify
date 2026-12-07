@@ -283,11 +283,11 @@ export function NotificationCenter() {
           setOpen(true);
         }}
         aria-label={t("notif.title")}
-        className="relative touch-44 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-zinc-400 ring-2 ring-white/15 transition hover:brightness-110 active:scale-95"
+        className="app-header__action relative"
       >
         <Bell className="h-4 w-4" strokeWidth={2} />
         {unreadCount > 0 && (
-          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-purple-600 px-1 text-[9px] font-bold text-white ring-2 ring-[#0a0a0a]">
+          <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--accent)] px-1 text-[9px] font-semibold text-[var(--ink-0)] ring-2 ring-[var(--ink-0)]">
             {unreadCount > 9 ? "9+" : unreadCount}
           </span>
         )}

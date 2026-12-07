@@ -16,6 +16,7 @@ import "@fontsource-variable/geist-mono/wght.css";
 import "../styles/app/tokens.css";
 import "../styles/app/components.css";
 import "../styles/app/analytics.css";
+import "../styles/app/home.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {

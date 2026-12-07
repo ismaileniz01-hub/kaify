@@ -68,8 +68,7 @@ describe("chrome haptics and 44px targets (wave B)", () => {
       "app/(app)/settings/page.tsx",
       "app/(app)/streak/page.tsx",
       "components/StreakRoad.tsx",
-      "components/welcome/WelcomeCard.tsx",
-      "components/welcome/WelcomeExtras.tsx",
+      "components/welcome/home/HomeBlocks.tsx",
       "components/welcome/FirstTaskChecklist.tsx",
       "components/chat/CoachStarterChips.tsx",
     ];
