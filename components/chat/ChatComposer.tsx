@@ -160,7 +160,7 @@ export function ChatComposer({
         <div
           className="chat-send-launch pointer-events-none absolute bottom-[calc(100%-0.35rem)] end-14 z-30 line-clamp-4 max-w-[70%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed text-white shadow-lg"
           style={{
-            background: `linear-gradient(135deg, ${accentColor}, ${accentColor}cc)`,
+            background: "var(--ink-3)",
           }}
           onAnimationEnd={() => setLaunchText(null)}
           aria-hidden
@@ -202,7 +202,7 @@ export function ChatComposer({
           <div className="mt-2 flex gap-2">
             <button
               type="button"
-              className="touch-44 rounded-xl bg-purple-600 px-3 text-xs font-semibold text-white"
+              className="ink-button ink-button--primary touch-44 px-3 text-xs"
               onClick={confirmSpeechRationale}
             >
               {t("speech.permission.continue")}
@@ -248,7 +248,7 @@ export function ChatComposer({
           readOnly={isListening && Boolean(interimTranscript)}
           autoComplete="off"
           enterKeyHint="send"
-          className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm leading-5 text-white caret-purple-300 placeholder:text-zinc-500 focus:outline-none disabled:opacity-50"
+          className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm leading-5 text-white caret-[var(--accent)] placeholder:text-zinc-500 focus:outline-none disabled:opacity-50"
         />
 
         <button
@@ -257,8 +257,8 @@ export function ChatComposer({
           disabled={sending}
           className={`touch-44 flex shrink-0 items-center justify-center rounded-2xl disabled:opacity-40 ${
             isListening
-              ? "animate-pulse bg-red-500/25 text-red-200 ring-1 ring-red-400/55"
-              : "bg-purple-500/12 text-purple-300 ring-1 ring-purple-400/25 hover:bg-purple-500/22 hover:text-purple-200"
+              ? "chat-mic chat-mic--live"
+              : "chat-mic"
           }`}
           aria-label={t("chat.aria.voice")}
           aria-pressed={isListening}
@@ -271,7 +271,7 @@ export function ChatComposer({
             type="button"
             onClick={fireSend}
             disabled={!canSend}
-            className={`touch-44 flex shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-purple-500 to-violet-600 text-white shadow-lg shadow-purple-950/40 active:scale-95 disabled:shadow-none disabled:opacity-35 ${
+            className={`chat-send touch-44 flex shrink-0 items-center justify-center rounded-2xl disabled:opacity-35 ${
               sendBurst ? "chat-send-burst" : ""
             }`}
             aria-label={t("chat.aria.send")}
@@ -283,7 +283,7 @@ export function ChatComposer({
             type="button"
             onClick={fireSend}
             disabled={!canSend}
-            className={`touch-44 shrink-0 rounded-2xl bg-gradient-to-r from-purple-500 to-violet-600 px-4 py-2.5 text-xs font-semibold text-white shadow-lg shadow-purple-950/30 active:scale-[0.97] disabled:shadow-none disabled:opacity-35 ${
+            className={`chat-send touch-44 shrink-0 rounded-2xl px-4 py-2.5 text-xs font-semibold disabled:opacity-35 ${
               sendBurst ? "chat-send-burst" : ""
             }`}
           >

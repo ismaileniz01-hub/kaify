@@ -113,17 +113,16 @@ export function ChatRichCard({
       <div
         className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
         style={{
-          backgroundColor: `${primary}10`,
-          border: `1px solid ${ring}`,
-          boxShadow: `0 0 20px ${ring}`,
+          backgroundColor: "var(--ink-1)",
+          border: "1px solid var(--ink-line)",
         }}
       >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: `1px solid ${ring}` }}>
+        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
           <div
             className="flex h-14 w-14 flex-col items-center justify-center rounded-full text-white"
-            style={{ background: `linear-gradient(135deg, ${primary}, ${primaryLight})` }}
+            style={{ background: primary }}
           >
-            <span className="text-base font-black leading-none">{cal}</span>
+            <span className="text-base font-semibold leading-none">{cal}</span>
             <span className="text-[9px] leading-none opacity-80">kcal</span>
           </div>
           <div>
@@ -173,16 +172,15 @@ export function ChatRichCard({
       <div
         className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
         style={{
-          backgroundColor: `${primary}10`,
-          border: `1px solid ${ring}`,
-          boxShadow: `0 0 20px ${ring}`,
+          backgroundColor: "var(--ink-1)",
+          border: "1px solid var(--ink-line)",
         }}
       >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: `1px solid ${ring}` }}>
+        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
           <div
-            className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-black text-white"
+            className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-semibold text-white"
             style={{
-              background: `conic-gradient(${primary} ${a.overallScore}%, #1a1a2e ${a.overallScore}%)`,
+              background: `conic-gradient(${primary} ${a.overallScore}%, var(--ink-3) ${a.overallScore}%)`,
             }}
           >
             {a.overallScore}
@@ -235,12 +233,12 @@ export function ChatRichCard({
     return (
       <div
         className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
-        style={{ backgroundColor: `${primary}10`, border: `1px solid ${ring}` }}
+        style={{ backgroundColor: "var(--ink-1)", border: "1px solid var(--ink-line)" }}
       >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: `1px solid ${ring}` }}>
+        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
           <div
-            className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-black text-white"
-            style={{ background: `conic-gradient(${primary} ${calPct}%, #1a1a2e ${calPct}%)` }}
+            className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-semibold text-white"
+            style={{ background: `conic-gradient(${primary} ${calPct}%, var(--ink-3) ${calPct}%)` }}
           >
             {target ? `${calPct}%` : total}
           </div>
@@ -278,7 +276,7 @@ export function ChatRichCard({
           </div>
         )}
         {Array.isArray(mp.meals) && mp.meals.length > 0 && (
-          <div className="flex flex-col gap-2 p-3" style={{ borderTop: `1px solid ${ring}` }}>
+          <div className="flex flex-col gap-2 p-3" style={{ borderTop: "1px solid var(--ink-line)" }}>
             {mp.meals.map((meal, i) => (
               <div key={i}>
                 <p className="mb-1 text-[11px] font-bold text-zinc-300">
@@ -359,14 +357,14 @@ export function ChatRichCard({
     return (
       <div
         className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
-        style={{ backgroundColor: `${primary}10`, border: `1px solid ${ring}` }}
+        style={{ backgroundColor: "var(--ink-1)", border: "1px solid var(--ink-line)" }}
       >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: `1px solid ${ring}` }}>
+        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
           <Activity className="h-6 w-6" style={{ color: primary }} />
           <p className="text-sm font-bold text-white">{ds.greeting ?? t("chat.rich.daily_summary")}</p>
         </div>
         {ds.workout && (
-          <div className="p-3 text-xs text-zinc-300" style={{ borderBottom: `1px solid ${ring}` }}>
+          <div className="p-3 text-xs text-zinc-300" style={{ borderBottom: "1px solid var(--ink-line)" }}>
             <p className="font-bold text-zinc-400">{t("chat.rich.workout")}</p>
             <p>✅ {ds.workout.completed}</p>
             <p>⏭️ {ds.workout.next}</p>
@@ -374,7 +372,7 @@ export function ChatRichCard({
           </div>
         )}
         {ds.nutrition && (
-          <div className="p-3 text-xs" style={{ borderBottom: `1px solid ${ring}` }}>
+          <div className="p-3 text-xs" style={{ borderBottom: "1px solid var(--ink-line)" }}>
             <p className="font-bold text-zinc-400">{t("chat.rich.nutrition")}</p>
             <div
               className="mt-1 h-1.5 rounded-full bg-zinc-800"
@@ -390,7 +388,7 @@ export function ChatRichCard({
           </div>
         )}
         {ds.bodyScore?.focus && (
-          <div className="p-3 text-xs text-zinc-300" style={{ borderBottom: `1px solid ${ring}` }}>
+          <div className="p-3 text-xs text-zinc-300" style={{ borderBottom: "1px solid var(--ink-line)" }}>
             <p className="flex items-center gap-1 font-bold text-zinc-400">
               <Target className="h-3 w-3" /> {t("chat.rich.body")}
             </p>

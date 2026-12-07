@@ -70,11 +70,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     coachAvatar,
     userAvatar,
     userName,
-    primary,
     primaryLight,
-    secondary,
-    ring,
-    shadow,
     selectingDelete,
     selectedIds,
     toggleDeleteSelect,
@@ -158,7 +154,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
       >
           <>
             <div
-              className={`${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2.5 text-sm leading-relaxed ${
+              className={`chat-bubble ${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2.5 text-sm leading-relaxed ${
                 isTyping ? "min-h-[2.75rem]" : ""
               } ${
                 isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
@@ -175,25 +171,8 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               aria-label={isTyping ? undefined : bubbleAriaLabel}
               aria-busy={isTyping || isStreamingText || undefined}
               aria-invalid={isFailed || undefined}
-              style={
-                isCoach
-                  ? {
-                      borderRadius: chatBubbleRadius(side, group.last),
-                      backgroundColor: `${primary}18`,
-                      border: `1px solid ${ring}`,
-                      color: "#fff",
-                      boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`,
-                    }
-                  : {
-                      borderRadius: chatBubbleRadius(side, group.last),
-                      background: `linear-gradient(135deg, ${primary}, ${secondary})`,
-                      color: "#fff",
-                      boxShadow: `0 8px 22px ${shadow}`,
-                      ...(isFailed
-                        ? { border: "1px solid rgba(248,113,113,0.55)" }
-                        : {}),
-                    }
-              }
+              data-side={side}
+              style={{ borderRadius: chatBubbleRadius(side, group.last) }}
             >
               {isTyping ? (
                 <span className="flex items-center gap-2 py-0.5">

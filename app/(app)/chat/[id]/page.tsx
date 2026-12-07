@@ -189,10 +189,10 @@ export default function ChatPage() {
               />
             </span>
             <span className="flex min-w-0 flex-col items-start">
-              <span className="max-w-full truncate font-semibold" style={{ color: contact.color.primaryLight }}>
+              <span className="max-w-full truncate font-semibold text-[var(--fg-1)]">
                 {contact.name}
               </span>
-              <span className="flex min-w-0 max-w-full items-center gap-1 text-xs font-normal" style={{ color: contact.color.primaryLight }}>
+              <span className="flex min-w-0 max-w-full items-center gap-1.5 text-xs font-normal text-[var(--fg-3)]">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: contact.color.primary }} />
                 <span className="truncate">{t(contact.roleKey as "contact.alex.role")}</span>
               </span>

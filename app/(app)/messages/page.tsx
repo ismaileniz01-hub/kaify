@@ -127,20 +127,17 @@ export default function MessagesPage() {
     !(!isAuthenticated && !sessionLoading);
 
   return (
-    <div className="phone-shell messages-gradient messages-pattern relative flex flex-col">
+    <div className="phone-shell relative flex flex-col">
       <AppHeader
-        backHref="/welcome"
-        backLabel={t("nav.back")}
         title={t("nav.messages")}
         trailing={
-          <span className="type-caption shrink-0 whitespace-nowrap font-medium type-muted" suppressHydrationWarning>
+          <span className="ink-meta shrink-0 whitespace-nowrap pe-1" suppressHydrationWarning>
             {todayLabel(lang)}
           </span>
         }
-        divider
       />
 
-      <main className="min-h-0 flex-1 space-y-2.5 overflow-y-auto px-4 pb-8">
+      <main className="ms-board min-h-0 flex-1 overflow-y-auto">
         {loadError && (
           <InlineAlert
             message={loadError}
@@ -152,13 +149,15 @@ export default function MessagesPage() {
         )}
 
         {showInboxSkeleton && (
-          <div className="space-y-2.5">
+          <div className="ink-panel ms-list">
             {[0, 1, 2, 3].map((i) => (
-              <div
-                key={i}
-                className="premium-skeleton h-[76px] rounded-2xl"
-                aria-hidden
-              />
+              <div key={i} className="ms-row ms-row--ghost" aria-hidden>
+                <span className="ms-row__portrait ink-skeleton" />
+                <span className="ms-row__text">
+                  <span className="ink-skeleton ms-ghost-line" />
+                  <span className="ink-skeleton ms-ghost-line ms-ghost-line--short" />
+                </span>
+              </div>
             ))}
             <p className="sr-only">{t("common.loading")}</p>
           </div>
@@ -173,10 +172,9 @@ export default function MessagesPage() {
           />
         )}
 
-        {(!isAuthenticated || inbox !== null) &&
-          !sessionLoading &&
-          !loading &&
-          rows.map((row, i) => {
+        {(!isAuthenticated || inbox !== null) && !sessionLoading && !loading && rows.length > 0 && (
+          <div className="ink-panel ms-list">
+          {rows.map((row, i) => {
             const id = row.coachId as ContactId;
             const c = CONTACTS[id];
             return (
@@ -199,39 +197,38 @@ export default function MessagesPage() {
               />
             );
           })}
+          </div>
+        )}
 
         {planAllowsTeam && !sessionLoading && (
           <Link
             href={teamUnlocked ? "/chat/team" : "/myaccount"}
-            className={`animate-in mt-4 flex min-h-[76px] items-center gap-3 rounded-2xl border px-4 py-3.5 shadow-lg shadow-black/15 ${
-              teamUnlocked
-                ? "border-purple-400/20 bg-gradient-to-r from-purple-500/10 to-violet-950/10 hover:border-purple-400/30 hover:from-purple-500/15"
-                : "border-zinc-700/50 bg-zinc-900/50 opacity-60"
-            }`}
+            className="ink-panel ms-team ink-press"
+            data-locked={teamUnlocked ? undefined : true}
           >
-            <div className="flex shrink-0 -space-x-1" aria-hidden>
+            <div className="ms-team__stack" aria-hidden>
               {(["alex", "maya", "leo", "kai"] as ContactId[]).map((id) => (
                 <div
                   key={id}
-                  className="relative h-10 w-10 overflow-hidden rounded-full border-2 border-zinc-900 bg-zinc-900"
+                  className="ms-team__face"
                 >
                   <Image
                     src={id === "kai" ? publicAssetUrl(kaiAvatar) : publicAssetUrl(CONTACTS[id].avatar)}
                     alt=""
                     width={40}
                     height={40}
-                    className="avatar-art h-full w-full p-0.5"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               ))}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-white">{t("messages.team_title")}</p>
-              <p className="type-caption text-zinc-400">
+              <p className="ms-row__name">{t("messages.team_title")}</p>
+              <p className="ink-meta">
                 {teamUnlocked ? t("messages.team_sub") : t("messages.team_locked")}
               </p>
             </div>
-            <ChevronRight className="h-4 w-4 text-zinc-500 rtl:rotate-180" />
+            <ChevronRight className="ms-row__chevron h-4 w-4 rtl:rotate-180" />
           </Link>
         )}
       </main>

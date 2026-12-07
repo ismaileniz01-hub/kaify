@@ -21,15 +21,7 @@ type MessageRowProps = {
   coachId?: string;
 };
 
-/** Hex rengi rgba'ya çevir */
-function hexToRgba(hex: string, alpha: number): string {
-  const clean = hex.replace("#", "");
-  const r = parseInt(clean.substring(0, 2), 16);
-  const g = parseInt(clean.substring(2, 4), 16);
-  const b = parseInt(clean.substring(4, 6), 16);
-  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
-}
-
+/** One coach thread in the inbox: portrait, name, last line, time. */
 export function MessageRow({
   name,
   role,
@@ -40,70 +32,45 @@ export function MessageRow({
   tag,
   href,
   index = 0,
-  color = "#a855f7",
   coachId,
 }: MessageRowProps) {
-  const delay = Math.min(index + 3, 8);
-  const glowColor = hexToRgba(color, 0.2);
   const transitionStyle = coachId
-    ? ({
-        boxShadow: `0 8px 20px ${glowColor}`,
-        viewTransitionName: coachAvatarTransitionName(coachId),
-      } as CSSProperties)
-    : ({ boxShadow: `0 8px 20px ${glowColor}` } as CSSProperties);
+    ? ({ viewTransitionName: coachAvatarTransitionName(coachId) } as CSSProperties)
+    : undefined;
 
   return (
     <Link
       href={href}
-      className={`message-row animate-in animate-in--${delay} group flex min-h-[76px] items-center gap-3 rounded-2xl px-3.5 py-3`}
-      style={{ "--message-accent": color } as CSSProperties}
+      className="ms-row ink-enter group"
+      data-coach={coachId}
+      style={{ "--i": index } as CSSProperties}
     >
-      <div
-        className="contact-avatar relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/80"
-        style={transitionStyle}
-      >
+      <div className="contact-avatar ms-row__portrait" style={transitionStyle}>
         <PremiumImage
           src={publicAssetUrl(avatarSrc)}
           alt={name}
           width={48}
           height={48}
           priority
-          className="avatar-art h-full w-full p-0.5"
+          className="ms-row__img"
         />
       </div>
 
-      <div className="min-w-0 flex-1">
-        <div className="flex min-w-0 items-baseline gap-2">
-          <p className="max-w-[65%] shrink-0 truncate text-sm font-semibold text-white">{name}</p>
-          <span className="type-caption min-w-0 truncate type-muted">{role}</span>
+      <div className="ms-row__text">
+        <div className="ms-row__top">
+          <p className="ms-row__name">{name}</p>
+          <span className="ms-row__role">{role}</span>
+          <span className="ms-row__time">{time}</span>
         </div>
-        <p className="type-body mt-0.5 truncate text-xs text-zinc-400">{preview}</p>
+        <div className="ms-row__bottom">
+          <p className="ms-row__preview" data-unread={badge !== undefined && badge > 0 ? true : undefined}>
+            {preview}
+          </p>
+          {tag ? <span className="an-chip">{tag}</span> : null}
+          {badge !== undefined && badge > 0 ? <span className="ms-row__badge">{badge}</span> : null}
+        </div>
       </div>
-
-      <div className="flex shrink-0 flex-col items-end gap-1">
-        <span className="type-caption type-muted">{time}</span>
-        {(badge !== undefined && badge > 0) || tag ? (
-          <span className="flex items-center gap-1">
-            {tag && (
-              <span className="type-caption rounded-full bg-white/5 px-1.5 py-0.5 type-muted">
-                {tag}
-              </span>
-            )}
-            {badge !== undefined && badge > 0 && (
-              <span
-                className="flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-[11px] font-bold text-white shadow-sm"
-                style={{ background: hexToRgba(color, 0.8) }}
-              >
-                {badge}
-              </span>
-            )}
-          </span>
-        ) : null}
-      </div>
-      <ChevronRight
-        className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-300 rtl:rotate-180 rtl:group-hover:-translate-x-0.5"
-        aria-hidden
-      />
+      <ChevronRight className="ms-row__chevron h-4 w-4 rtl:rotate-180" aria-hidden />
     </Link>
   );
 }

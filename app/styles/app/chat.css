@@ -1,0 +1,283 @@
+/* Messages inbox and coach chat. Built on ./tokens.css. */
+
+/* ---------- Inbox ---------- */
+
+.ms-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem 2rem;
+}
+
+.ms-board > * {
+  flex-shrink: 0;
+}
+
+.ms-list {
+  overflow: hidden;
+}
+
+.ms-row {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  color: inherit;
+  transition: background-color var(--dur-press) var(--ease-ink);
+}
+
+.ms-row + .ms-row {
+  border-top: 1px solid var(--ink-line);
+}
+
+.ms-row:active {
+  background: var(--ink-2);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ms-row:hover {
+    background: var(--ink-2);
+  }
+}
+
+.ms-row__portrait {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: none;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 1.5px var(--ink-1), 0 0 0 2.5px var(--coach-ring, var(--ink-line-strong));
+}
+
+.ms-row[data-coach="alex"] { --coach-ring: var(--coach-alex); }
+.ms-row[data-coach="maya"] { --coach-ring: var(--coach-maya); }
+.ms-row[data-coach="leo"] { --coach-ring: var(--coach-leo); }
+.ms-row[data-coach="kai"] { --coach-ring: var(--coach-kai); }
+
+.ms-row__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ms-row[data-coach="kai"] .ms-row__img {
+  object-fit: contain;
+  padding: 2px;
+}
+
+.ms-row__text {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ms-row__top,
+.ms-row__bottom {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ms-row__bottom {
+  align-items: center;
+}
+
+.ms-row__name {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ms-row__role {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-3);
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-row__time {
+  margin-inline-start: auto;
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ms-row__preview {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ms-row__preview[data-unread] {
+  color: var(--fg-1);
+}
+
+.ms-row__badge {
+  display: inline-flex;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--coach-ring, var(--accent));
+  color: var(--ink-0);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+
+.ms-row__chevron {
+  flex: none;
+  color: var(--fg-3);
+}
+
+.ms-row--ghost {
+  pointer-events: none;
+}
+
+.ms-ghost-line {
+  display: block;
+  width: 60%;
+  height: 0.625rem;
+  border-radius: 4px;
+}
+
+.ms-ghost-line--short {
+  width: 85%;
+}
+
+.ms-team {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  color: inherit;
+}
+
+.ms-team[data-locked] {
+  opacity: 0.6;
+}
+
+.ms-team__stack {
+  display: flex;
+  flex: none;
+}
+
+.ms-team__face {
+  width: 1.875rem;
+  height: 1.875rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-2);
+  box-shadow: 0 0 0 2px var(--ink-1);
+}
+
+.ms-team__face + .ms-team__face {
+  margin-inline-start: -0.5rem;
+}
+
+/* ---------- Chat ---------- */
+
+.app-ui .chat-pattern::before,
+.app-ui .messages-pattern::before {
+  display: none;
+}
+
+.app-ui .chat-shell {
+  background: var(--ink-0);
+}
+
+.chat-bubble {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.chat-bubble[data-side="coach"] {
+  border: 1px solid var(--ink-line);
+  background: var(--ink-1);
+  color: var(--fg-1);
+}
+
+.chat-bubble[data-side="user"] {
+  border: 1px solid transparent;
+  background: var(--ink-3);
+  color: var(--fg-1);
+}
+
+.chat-bubble[data-side="user"][aria-invalid="true"] {
+  border-color: rgb(255 92 97 / 0.5);
+}
+
+.app-ui .chat-message-time {
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  opacity: 1;
+}
+
+.app-ui .chat-composer {
+  border-top-color: var(--ink-line);
+  background: rgb(8 9 11 / 0.92);
+}
+
+.app-ui .chat-composer__surface,
+.app-ui .glass-input {
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  background: var(--ink-1);
+  box-shadow: none;
+}
+
+.app-ui .chat-composer__surface:focus-within {
+  border-color: var(--ink-line-strong);
+  box-shadow: none;
+}
+
+.chat-mic {
+  border-radius: var(--r-control);
+  color: var(--fg-2);
+}
+
+.chat-mic:hover {
+  background: var(--ink-2);
+  color: var(--fg-1);
+}
+
+.chat-mic--live {
+  background: rgb(255 92 97 / 0.16);
+  color: var(--bad);
+}
+
+.chat-send {
+  border-radius: var(--r-control);
+  background: var(--fg-1);
+  color: var(--ink-0);
+  transition: transform var(--dur-press) var(--ease-ink), opacity var(--dur-swap) var(--ease-ink);
+}
+
+.chat-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.chat-send:disabled {
+  background: var(--ink-3);
+  color: var(--fg-3);
+}

@@ -5,6 +5,7 @@
  * server.
  */
 import { resolveTodayJob } from "@/lib/activation/today-job";
+import { PREVIEW_CHATS, PREVIEW_INBOX } from "./fixtures-chat";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
@@ -165,4 +166,6 @@ export const PREVIEW_GET: Record<string, unknown> = {
   "/api/analytics": PREVIEW_ANALYTICS,
   "/api/gems": PREVIEW_SESSION.gems,
   "/api/kai": PREVIEW_SESSION.kai,
+  "/api/messages": PREVIEW_INBOX,
+  ...Object.fromEntries(Object.entries(PREVIEW_CHATS).map(([id, rows]) => [`/api/chat/${id}`, rows])),
 };

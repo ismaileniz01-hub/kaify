@@ -41,9 +41,9 @@ export function ChatPinnedBanner({
         <Pin className="h-4 w-4 shrink-0" style={{ color: primaryLight }} aria-hidden />
         {metric ? (
           <div
-            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-black text-white"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-semibold text-white"
             style={{
-              background: `linear-gradient(135deg, ${primary}, ${primaryLight})`,
+              background: primary,
               boxShadow: `0 0 12px ${ring}`,
             }}
           >
@@ -52,7 +52,7 @@ export function ChatPinnedBanner({
         ) : null}
         <div className="min-w-0 flex-1">
           <p
-            className="text-[10px] font-semibold uppercase tracking-wide"
+            className="text-[10px] font-semibold"
             style={{ color: primaryLight }}
           >
             {label}
