@@ -619,15 +619,23 @@ div.an-today__main {
 
 .an-gauge__fill {
   stroke: url(#an-gauge-g);
-  stroke-dasharray: 100;
+  stroke-dasharray: 100 200;
   stroke-dashoffset: var(--gauge-off);
   filter: drop-shadow(0 0 8px rgb(169 139 255 / 0.5));
-  animation: an-gauge-draw 1400ms var(--ease-ink) 700ms both;
+  stroke-dashoffset: 100;
+}
+
+.an-score:not([data-seen]) .an-gauge__fill {
+  opacity: 0;
+}
+
+[data-seen] .an-gauge__fill {
+  animation: an-gauge-draw 1400ms var(--ease-ink) 150ms forwards;
 }
 
 @keyframes an-gauge-draw {
-  from {
-    stroke-dashoffset: 100;
+  to {
+    stroke-dashoffset: var(--gauge-off);
   }
 }
 

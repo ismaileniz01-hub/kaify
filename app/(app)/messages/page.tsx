@@ -39,6 +39,10 @@ export default function MessagesPage() {
   const [inbox, setInbox] = useState<InboxCoachDTO[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  // Set after mount: the server renders in the default language, so a label
+  // built during render kept the server's English date.
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(todayLabel(lang)), [lang]);
 
   const loadInbox = useCallback(() => {
     if (!isAuthenticated) return;
@@ -131,9 +135,7 @@ export default function MessagesPage() {
       <AppHeader
         title={t("nav.messages")}
         trailing={
-          <span className="ink-meta shrink-0 whitespace-nowrap pe-1" suppressHydrationWarning>
-            {todayLabel(lang)}
-          </span>
+          <span className="ink-meta shrink-0 whitespace-nowrap pe-1">{today}</span>
         }
       />
 

@@ -92,7 +92,7 @@ export function StreakRoad({
 }: StreakRoadProps) {
   const { t, lang } = useLang();
   const { isAuthenticated, applyGemBalance } = useSession();
-  const { unlockLevel } = useKai();
+  const { unlockLevel, avatar: kaiAvatar } = useKai();
   const { play } = useSound();
   const [claimedMilestones, setClaimedMilestones] = useState<Set<number>>(new Set());
   const [claimedStations, setClaimedStations] = useState<Set<number>>(new Set());
@@ -330,7 +330,18 @@ export function StreakRoad({
           aria-valuenow={Math.round(zoneProgress * 100)}
           aria-label={t(activeSeg.labelKey)}
         >
-          <span className="sk-hud__zone-name">{t(activeSeg.labelKey)}</span>
+          <span className="sk-hud__zone-name">
+            {activeSeg.kaiLevel ? (
+              <Image
+                src={KAI_LEVEL_AVATARS[activeSeg.kaiLevel]}
+                alt=""
+                width={22}
+                height={22}
+                className="sk-hud__next"
+              />
+            ) : null}
+            {t(activeSeg.labelKey)}
+          </span>
           <span className="ink-meter">
             <span style={{ "--fill": zoneProgress } as CSSProperties} />
           </span>
@@ -407,6 +418,13 @@ export function StreakRoad({
               freeze={stop.day % 7 === 0 && stop.kind === "day"}
               label={`${stop.day} ${t("streak.day")}`}
               rowRef={isAnchor ? anchorRef : undefined}
+              zone={stop.segIdx}
+              zoneStart={stop.zoneStart}
+              token={
+                state === "current" ? (
+                  <Image src={kaiAvatar} alt="" width={40} height={40} className="sk-stop__token-img" />
+                ) : undefined
+              }
               face={
                 stop.kind === "kai" && segment.kaiLevel ? (
                   <Image

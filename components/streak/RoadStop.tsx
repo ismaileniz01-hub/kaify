@@ -33,6 +33,11 @@ type RoadStopProps = {
   rowRef?: Ref<HTMLLIElement>;
   /** Content that replaces the default node face (the Kai avatar). */
   face?: ReactNode;
+  /** Which stretch of the road (0–3); each has its own colour. */
+  zone?: number;
+  zoneStart?: boolean;
+  /** The player token standing on today's stop. */
+  token?: ReactNode;
   side?: ReactNode;
 };
 
@@ -49,6 +54,9 @@ export function RoadStop({
   rowRef,
   face,
   side,
+  zone = 0,
+  zoneStart = false,
+  token,
 }: RoadStopProps) {
   const height = STOP_HEIGHT[kind];
   const linkHeight = below ? height / 2 + below.height / 2 : 0;
@@ -68,6 +76,8 @@ export function RoadStop({
       data-state={state}
       data-enter={enterIndex != null || undefined}
       data-claimed={claimed || undefined}
+      data-zone={zone}
+      data-zone-start={zoneStart || undefined}
       aria-current={state === "current" ? "step" : undefined}
       aria-label={label}
       style={style}
@@ -124,6 +134,12 @@ export function RoadStop({
           </span>
         )}
       </span>
+
+      {token ? (
+        <span className="sk-stop__token" aria-hidden>
+          {token}
+        </span>
+      ) : null}
 
       {side && (
         <div className="sk-stop__side" data-side={x >= 50 ? "start" : "end"}>

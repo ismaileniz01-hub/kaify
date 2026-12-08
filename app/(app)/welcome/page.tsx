@@ -3,7 +3,7 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import type { CSSProperties } from "react";
-import { Settings, Trophy, User } from "lucide-react";
+import { Settings, Store, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
 import { HeaderMenu } from "@/components/navigation/HeaderMenu";
 import { CoachRow, HomeLinks, TodayFigures, TodayJobCard } from "@/components/welcome/home/HomeBlocks";
@@ -182,6 +182,17 @@ function WelcomeContent() {
         trailing={
           <>
             <BalanceChip gems={gemBalance.balance} freezies={streak.freezieBalance} />
+            <Link
+              href="/trophy-road"
+              prefetch
+              className="app-header__action app-header__action--market"
+              aria-label={t("nav.market")}
+              onClick={() => {
+                void hapticSelection();
+              }}
+            >
+              <Store className="h-4 w-4" />
+            </Link>
             <Link
               href="/leaderboard"
               prefetch

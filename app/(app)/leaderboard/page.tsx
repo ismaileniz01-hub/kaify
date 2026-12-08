@@ -18,6 +18,7 @@ import { FlagImage } from "@/components/FlagImage";
 import { EmptyState } from "@/components/EmptyState";
 import { Figure } from "@/components/app-ui/Figure";
 import { resolveApiPath } from "@/lib/api/client";
+import { Podium } from "@/components/leaderboard/Podium";
 
 type CountryEntry = {
   countryCode: string;
@@ -210,6 +211,9 @@ export default function LeaderboardPage() {
   }, [sessionLoading, isAuthenticated, profile?.countryCode, retryTick, t]);
 
   const max = data?.leaderboard[0]?.totalStreak ?? 0;
+  // With three or more countries the top three stand on the podium and the
+  // list continues from fourth place.
+  const podiumCount = data && data.leaderboard.length >= 3 ? 3 : 0;
 
   return (
     <div className="phone-shell relative flex flex-col overflow-hidden">
@@ -237,6 +241,8 @@ export default function LeaderboardPage() {
           <>
             <YourCountry data={data} lang={lang} />
 
+            <Podium top={data.leaderboard.slice(0, podiumCount)} userCountry={data.userCountry} lang={lang} />
+
             <section className="ink-enter" style={{ "--i": 1 } as CSSProperties} aria-labelledby="lr-list-title">
               <header className="lr-list__head">
                 <h2 id="lr-list-title" className="ink-kicker">
@@ -244,12 +250,12 @@ export default function LeaderboardPage() {
                 </h2>
                 <span className="ink-kicker">{t("leaderboard.streak_column")}</span>
               </header>
-              <ol className="ink-panel lr-list">
-                {data.leaderboard.map((entry, i) => (
+              <ol className="ink-panel lr-list" start={podiumCount + 1}>
+                {data.leaderboard.slice(podiumCount).map((entry, i) => (
                   <CountryRow
                     key={entry.countryCode}
                     entry={entry}
-                    rank={i + 1}
+                    rank={podiumCount + i + 1}
                     max={max}
                     isUser={entry.countryCode === data.userCountry}
                     lang={lang}

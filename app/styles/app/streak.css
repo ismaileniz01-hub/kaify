@@ -746,3 +746,110 @@
 .app-ui .market-section__heading::after {
   background: var(--ink-line);
 }
+
+/* ---------- Zones: each stretch of the road has its own light ---------- */
+.sk-stop {
+  --zone: var(--accent);
+}
+
+.sk-stop[data-zone="1"] { --zone: var(--coach-leo); }
+.sk-stop[data-zone="2"] { --zone: var(--ember); }
+.sk-stop[data-zone="3"] { --zone: var(--gold); }
+
+/* A wash of the zone colour runs behind its stops. */
+.sk-stop > .sk-stop__link {
+  z-index: 0;
+}
+
+.sk-stop::after {
+  content: "";
+  position: absolute;
+  inset: 0 -1rem 0 -1.75rem;
+  z-index: -1;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--zone) 7%, transparent), transparent 45%, transparent 55%, color-mix(in srgb, var(--zone) 5%, transparent));
+  pointer-events: none;
+}
+
+/* The gate into a zone: a dashed line across the road. */
+.sk-stop[data-zone-start]::after {
+  border-bottom: 1px dashed color-mix(in srgb, var(--zone) 45%, transparent);
+}
+
+.sk-stop__link[data-lit] path {
+  stroke: var(--zone);
+}
+
+.sk-stop[data-state="done"] .sk-stop__node {
+  border-color: color-mix(in srgb, var(--zone) 60%, transparent);
+  background: linear-gradient(160deg, color-mix(in srgb, var(--zone) 32%, var(--ink-2)), color-mix(in srgb, var(--zone) 12%, var(--ink-1)));
+}
+
+.sk-stop:is([data-state="done"], [data-state="current"]) .sk-stop__mile {
+  color: var(--zone);
+}
+
+.sk-stop[data-zone-start] .sk-zone-tag strong {
+  color: var(--zone);
+}
+
+/* ---------- The player token: Kai stands on today's stop ---------- */
+.sk-stop__token {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) * 1%);
+  z-index: 2;
+  width: 40px;
+  height: 40px;
+  translate: -50% -150%;
+  filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55));
+  animation: sk-token-hop 820ms var(--spring) 420ms both;
+}
+
+.sk-stop__token-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@keyframes sk-token-hop {
+  0% {
+    opacity: 0;
+    transform: translateY(-24px) scale(0.6);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+
+.sk-stop[data-claimed] .sk-stop__token {
+  animation: sk-token-hop 820ms var(--spring) 200ms both;
+}
+
+.sk-hud__zone-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.sk-hud__next {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 6px rgb(169 139 255 / 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-stop__token {
+    animation: none;
+  }
+}
+
+/* Each stop keeps its wash inside itself; today's stop sits above its
+   neighbours so the token can stand over the row above. */
+.sk-stop {
+  isolation: isolate;
+}
+
+.sk-stop[data-state="current"] {
+  z-index: 3;
+}

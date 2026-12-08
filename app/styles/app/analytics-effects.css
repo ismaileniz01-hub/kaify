@@ -1,0 +1,123 @@
+/* Analytics: scroll-triggered effects (budget meter, gauge ticks and tip,
+   panels that rise into place). Split from analytics.css to keep it short. */
+
+/* Budget meter: how much of the week's budget is eaten so far. */
+.an-meter {
+  position: relative;
+  height: 0.5rem;
+  margin: 0.125rem 0 0.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(220 212 245 / 0.08);
+}
+
+.an-meter__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--meter);
+  border-radius: inherit;
+  background: linear-gradient(90deg, #1f8f62, var(--good));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--good) 45%, transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.an-meter[data-tone="warn"] .an-meter__fill {
+  background: linear-gradient(90deg, #b8641f, var(--warn));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--warn) 45%, transparent);
+}
+
+.an-meter__fill::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.45) 50%, transparent 70%);
+  transform: translateX(-100%);
+  content: "";
+}
+
+[data-seen] .an-meter__fill {
+  animation: an-meter-fill 1200ms var(--ease-ink) 150ms forwards;
+}
+
+[data-seen] .an-meter__fill::after {
+  animation: an-meter-sheen 900ms ease-out 1300ms both;
+}
+
+@keyframes an-meter-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes an-meter-sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.an-gauge__tick {
+  stroke: rgb(220 212 245 / 0.18);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  transition: stroke 240ms ease;
+}
+
+[data-seen] .an-gauge__tick[data-lit] {
+  stroke: #ddd0ff;
+  transition-delay: calc(150ms + var(--t) * 14ms);
+}
+
+.an-gauge__tip {
+  transform-box: fill-box;
+  transform-origin: center;
+  fill: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 6px #ff8a9a) drop-shadow(0 0 14px rgb(169 139 255 / 0.8));
+}
+
+[data-seen] .an-gauge__tip {
+  animation: an-tip-in 500ms var(--spring) 1500ms forwards;
+}
+
+@keyframes an-tip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Lower panels rise into place as they scroll in (composes with ink-enter,
+   which owns opacity/transform; this uses the separate translate/scale). */
+.an-reveal {
+  translate: 0 24px;
+  scale: 0.97;
+  transition: translate 640ms var(--ease-ink), scale 640ms var(--ease-ink);
+}
+
+.an-reveal[data-seen] {
+  translate: 0 0;
+  scale: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-reveal {
+    translate: none;
+    scale: none;
+  }
+
+  .an-meter__fill,
+  .an-gauge__fill {
+    animation: none !important;
+    transform: none;
+    stroke-dashoffset: var(--gauge-off);
+  }
+
+  .an-gauge__tip {
+    opacity: 1;
+    animation: none !important;
+  }
+}

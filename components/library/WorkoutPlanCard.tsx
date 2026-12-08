@@ -1,12 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { ArrowRight, BedDouble, CircleSlash, Dumbbell, House, TrendingDown } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { WorkoutPlanDTO } from "@/lib/training/plan-dto";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { errorToMessage } from "@/lib/i18n/api-error";
+
+const MARK_ICONS = { rest: BedDouble, missed: CircleSlash, deload: TrendingDown } as const;
 
 export function WorkoutPlanCard() {
   const { t } = useLang();
@@ -149,33 +152,54 @@ export function WorkoutPlanCard() {
 
       {plan.id ? (
         <div className="lb-plan__marks">
-          {(["rest", "missed", "deload"] as const).map((status) => (
-            <button
-              key={status}
-              type="button"
-              disabled={busy}
-              onClick={() => void mark(status)}
-              className="ink-button lb-plan__mark"
-            >
-              {t(`workout.${status}`)}
-            </button>
-          ))}
+          {(["rest", "missed", "deload"] as const).map((status) => {
+            const Icon = MARK_ICONS[status];
+            return (
+              <button
+                key={status}
+                type="button"
+                disabled={busy}
+                onClick={() => void mark(status)}
+                className="ink-button lb-plan__mark"
+                data-mark={status}
+              >
+                <Icon className="h-4 w-4" aria-hidden />
+                {t(`workout.${status}`)}
+              </button>
+            );
+          })}
         </div>
       ) : null}
 
       {plan.templates.length > 0 ? (
         <div className="lb-plan__templates">
-          {plan.templates.map((template) => (
-            <button
-              key={template.slug}
-              type="button"
-              disabled={busy}
-              onClick={() => void apply(template.slug)}
-              className={plan.id ? "ink-button" : "ink-button ink-button--primary"}
-            >
-              {t("workout.apply")}: {t(template.titleKey as "workout.template.gym_full")}
-            </button>
-          ))}
+          <p className="ink-kicker">{t("workout.program_title")}</p>
+          {plan.templates.map((template) => {
+            const PlaceIcon = template.place === "home" ? House : Dumbbell;
+            return (
+              <button
+                key={template.slug}
+                type="button"
+                disabled={busy}
+                onClick={() => void apply(template.slug)}
+                className="lb-tpl"
+                data-place={template.place}
+                data-primary={plan.id ? undefined : ""}
+              >
+                <span className="lb-tpl__icon" aria-hidden>
+                  <PlaceIcon className="h-5 w-5" />
+                </span>
+                <span className="lb-tpl__text">
+                  <span className="lb-tpl__place">{t(template.place === "home" ? "library.home" : "library.gym")}</span>
+                  <span className="lb-tpl__title">{t(template.titleKey as "workout.template.gym_full")}</span>
+                </span>
+                <span className="lb-tpl__cta">
+                  {t("workout.apply")}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              </button>
+            );
+          })}
         </div>
       ) : null}
     </section>

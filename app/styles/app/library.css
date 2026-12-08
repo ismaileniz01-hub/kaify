@@ -205,15 +205,108 @@
 }
 
 .lb-plan__mark {
+  gap: 0.375rem;
   padding: 0 0.5rem;
   font-size: 0.8125rem;
+}
+
+.lb-plan__mark svg {
+  color: var(--fg-3);
 }
 
 .lb-plan__templates {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  margin-top: 0.875rem;
+  margin-top: 1.125rem;
+  padding-top: 0.875rem;
+  border-top: 1px dashed var(--ink-line-strong, var(--ink-line));
+}
+
+/* Template switcher: a tile that says where (gym/home), what, and the action. */
+.lb-tpl {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+  color: var(--fg-1);
+  text-align: left;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 120ms ease;
+}
+
+.lb-tpl:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) {
+  .lb-tpl:hover:not(:disabled) {
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    background: var(--ink-3);
+  }
+}
+
+.lb-tpl__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--r-control);
+  background: color-mix(in srgb, var(--accent) 14%, var(--ink-3));
+  color: var(--accent);
+}
+
+.lb-tpl[data-place="home"] .lb-tpl__icon {
+  background: color-mix(in srgb, var(--coach-maya, #3fd0a4) 14%, var(--ink-3));
+  color: var(--coach-maya, #3fd0a4);
+}
+
+.lb-tpl__text {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.lb-tpl__place {
+  color: var(--fg-3);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lb-tpl__title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.lb-tpl__cta {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 999px;
+  background: var(--ink-4);
+  color: var(--fg-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.lb-tpl[data-primary] {
+  border-color: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.lb-tpl[data-primary] .lb-tpl__cta {
+  background: var(--brand-gradient);
+  color: #fff;
 }
 
 .lb-plan button:disabled {
