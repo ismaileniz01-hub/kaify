@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { MessageRow } from "@/components/messages/MessageRow";
 import { InlineAlert } from "@/components/InlineAlert";
 import { EmptyState } from "@/components/EmptyState";
@@ -149,15 +149,9 @@ export default function MessagesPage() {
         )}
 
         {showInboxSkeleton && (
-          <div className="ink-panel ms-list">
+          <div className="ms-grid">
             {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="ms-row ms-row--ghost" aria-hidden>
-                <span className="ms-row__portrait ink-skeleton" />
-                <span className="ms-row__text">
-                  <span className="ink-skeleton ms-ghost-line" />
-                  <span className="ink-skeleton ms-ghost-line ms-ghost-line--short" />
-                </span>
-              </div>
+              <div key={i} className="ms-card ms-card--ghost ink-skeleton" aria-hidden />
             ))}
             <p className="sr-only">{t("common.loading")}</p>
           </div>
@@ -173,7 +167,7 @@ export default function MessagesPage() {
         )}
 
         {(!isAuthenticated || inbox !== null) && !sessionLoading && !loading && rows.length > 0 && (
-          <div className="ink-panel ms-list">
+          <div className="ms-grid">
           {rows.map((row, i) => {
             const id = row.coachId as ContactId;
             const c = CONTACTS[id];
@@ -203,32 +197,30 @@ export default function MessagesPage() {
         {planAllowsTeam && !sessionLoading && (
           <Link
             href={teamUnlocked ? "/chat/team" : "/myaccount"}
-            className="ink-panel ms-team ink-press"
+            className="ms-team ink-enter ink-press"
+            style={{ "--i": 4 } as CSSProperties}
             data-locked={teamUnlocked ? undefined : true}
           >
             <div className="ms-team__stack" aria-hidden>
               {(["alex", "maya", "leo", "kai"] as ContactId[]).map((id) => (
-                <div
-                  key={id}
-                  className="ms-team__face"
-                >
+                <div key={id} className="ms-team__face" data-coach={id}>
                   <Image
                     src={id === "kai" ? publicAssetUrl(kaiAvatar) : publicAssetUrl(CONTACTS[id].avatar)}
                     alt=""
-                    width={40}
-                    height={40}
+                    width={80}
+                    height={80}
                     className="h-full w-full object-cover"
                   />
                 </div>
               ))}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="ms-row__name">{t("messages.team_title")}</p>
+              <p className="ms-team__title">{t("messages.team_title")}</p>
               <p className="ink-meta">
                 {teamUnlocked ? t("messages.team_sub") : t("messages.team_locked")}
               </p>
             </div>
-            <ChevronRight className="ms-row__chevron h-4 w-4 rtl:rotate-180" />
+            <ChevronRight className="ms-team__chevron h-4 w-4 rtl:rotate-180" aria-hidden />
           </Link>
         )}
       </main>

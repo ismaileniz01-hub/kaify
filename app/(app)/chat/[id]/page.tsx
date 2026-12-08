@@ -169,7 +169,10 @@ export default function ChatPage() {
   };
 
   return (
-    <div className={`phone-shell chat-shell chat-gradient ${patternClass} relative flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden`}>
+    <div
+      className={`phone-shell chat-shell chat-gradient ${patternClass} relative flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden`}
+      data-coach={contactId}
+    >
 
       <AppHeader
         backHref="/messages"

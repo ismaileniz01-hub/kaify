@@ -16,7 +16,7 @@ import { ChatMessageText } from "@/components/chat/ChatMessageText";
 import { stripWrittenScoreDump } from "@/lib/chat/score-message-text";
 import { ChatDeliveryTicks } from "@/components/chat/ChatDeliveryTicks";
 import { chatBubbleEnterClass } from "@/lib/chat/message-motion";
-import { Check } from "lucide-react";
+import { Check, Heart } from "lucide-react";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
 import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
 import {
@@ -52,6 +52,9 @@ export type LiveChatRowContext = {
   deleting: boolean;
   setMessages: Dispatch<SetStateAction<LiveMessage[]>>;
   refreshHome: ReturnType<typeof useSession>["refreshHome"];
+  /** Coach messages the user double-tapped a heart on (this device only). */
+  hearts: Set<string>;
+  toggleHeart: (id: string) => void;
 };
 
 type Props = {
@@ -84,6 +87,8 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     deleting,
     setMessages,
     refreshHome,
+    hearts,
+    toggleHeart,
   } = ctx;
   const isCoach = msg.from === "coach";
   const side = isCoach ? "coach" : "user";
@@ -101,6 +106,8 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
   const showMenu = !selectingDelete && canSelect;
   // The photo has its own entrance; stacking both reads as overlap.
   const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
+  const canHeart = isCoach && !isTyping && !msg.streaming && !selectingDelete;
+  const hearted = isCoach && hearts.has(msg.id);
 
   return (
     <div
@@ -172,6 +179,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               aria-busy={isTyping || isStreamingText || undefined}
               aria-invalid={isFailed || undefined}
               data-side={side}
+              onDoubleClick={canHeart ? () => toggleHeart(msg.id) : undefined}
               style={{ borderRadius: chatBubbleRadius(side, group.last) }}
             >
               {isTyping ? (
@@ -244,6 +252,11 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 >
                   {t("chat.message.report")}
                 </button>
+              ) : null}
+              {hearted ? (
+                <span className="chat-heart" aria-hidden>
+                  <Heart className="h-3 w-3" fill="currentColor" />
+                </span>
               ) : null}
             </div>
             {isTyping ? (

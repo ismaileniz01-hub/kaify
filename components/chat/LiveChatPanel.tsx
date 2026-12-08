@@ -37,6 +37,8 @@ import {
   type LiveChatPanelProps,
 } from "./live-chat-message";
 import { LiveChatMessageRow, type LiveChatRowContext } from "@/components/chat/LiveChatMessageRow";
+import { useChatHearts } from "@/components/chat/useChatHearts";
+import { useSound } from "@/lib/use-sound";
 import {
   sendLiveChatText,
   uploadLiveChatPhoto,
@@ -50,6 +52,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const { toast } = useToast();
   const { avatar: kaiAvatar } = useKai();
   const { userProfile, refreshHome } = useSession();
+  const { play } = useSound();
+  const playHeart = useCallback(() => play("react"), [play]);
+  const { hearts, toggleHeart } = useChatHearts(playHeart);
+  const lastHeardRef = useRef<string | null>(null);
   const { primary, primaryLight, secondary, ring, shadow } = contact.color;
   const coachAvatar = coachId === "kai" ? kaiAvatar : contact.avatar;
   const userAvatar = userProfile?.avatar;
@@ -457,6 +463,15 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     if (coachId === "leo" || pinnedFresh) setPinOpen(true);
   }, [coachId, pinnedId, pinnedFresh]);
 
+  // A soft ding when a fresh coach reply has finished arriving.
+  useEffect(() => {
+    const last = messages[messages.length - 1];
+    if (!last || last.from !== "coach" || last.streaming || !last.fresh) return;
+    if (lastHeardRef.current === last.id) return;
+    lastHeardRef.current = last.id;
+    play("receive");
+  }, [messages, play]);
+
   const rowContext: LiveChatRowContext = {
     contact,
     coachId,
@@ -483,6 +498,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     deleting,
     setMessages,
     refreshHome,
+    hearts,
+    toggleHeart,
   };
 
   return (
@@ -651,7 +668,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
       <ChatComposer
         input={input}
         onInputChange={setInput}
-        onSend={() => void handleSend()}
+        onSend={() => {
+          if (!sending && (input.trim() || composerPhoto)) play("send");
+          void handleSend();
+        }}
         sending={sending}
         showCamera={VISION_COACHES.has(coachId)}
         onCameraClick={() => setImagePickerOpen(true)}

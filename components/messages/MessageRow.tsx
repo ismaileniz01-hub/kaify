@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ChevronRight } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import { coachAvatarTransitionName } from "@/lib/motion/shared-element";
@@ -21,7 +20,10 @@ type MessageRowProps = {
   coachId?: string;
 };
 
-/** One coach thread in the inbox: portrait, name, last line, time. */
+/**
+ * One coach thread in the inbox, as a tall card: the coach stands in their own
+ * colour light, with the last line and time underneath.
+ */
 export function MessageRow({
   name,
   role,
@@ -37,40 +39,39 @@ export function MessageRow({
   const transitionStyle = coachId
     ? ({ viewTransitionName: coachAvatarTransitionName(coachId) } as CSSProperties)
     : undefined;
+  const unread = badge !== undefined && badge > 0;
 
   return (
     <Link
       href={href}
-      className="ms-row ink-enter group"
+      className="ms-card ink-enter ink-press"
       data-coach={coachId}
+      data-unread={unread || undefined}
       style={{ "--i": index } as CSSProperties}
     >
-      <div className="contact-avatar ms-row__portrait" style={transitionStyle}>
+      <div className="ms-card__figure" style={transitionStyle}>
         <PremiumImage
           src={publicAssetUrl(avatarSrc)}
           alt={name}
-          width={48}
-          height={48}
+          width={256}
+          height={256}
+          sizes="180px"
           priority
-          className="ms-row__img"
+          className="ms-card__img"
         />
       </div>
 
-      <div className="ms-row__text">
-        <div className="ms-row__top">
-          <p className="ms-row__name">{name}</p>
-          <span className="ms-row__role">{role}</span>
-          <span className="ms-row__time">{time}</span>
+      {unread ? <span className="ms-card__badge">{badge}</span> : null}
+
+      <div className="ms-card__body">
+        <div className="ms-card__top">
+          <p className="ms-card__name">{name}</p>
+          <span className="ms-card__time">{time}</span>
         </div>
-        <div className="ms-row__bottom">
-          <p className="ms-row__preview" data-unread={badge !== undefined && badge > 0 ? true : undefined}>
-            {preview}
-          </p>
-          {tag ? <span className="an-chip">{tag}</span> : null}
-          {badge !== undefined && badge > 0 ? <span className="ms-row__badge">{badge}</span> : null}
-        </div>
+        <span className="ms-card__role">{role}</span>
+        <p className="ms-card__preview">{preview}</p>
+        {tag ? <span className="an-chip">{tag}</span> : null}
       </div>
-      <ChevronRight className="ms-row__chevron h-4 w-4 rtl:rotate-180" aria-hidden />
     </Link>
   );
 }
