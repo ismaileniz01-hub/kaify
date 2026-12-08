@@ -22,6 +22,7 @@ export default function StreakPage() {
   const { streak, isAuthenticated, isLoading, checkIn, profile } = useSession();
   const [showCard, setShowCard] = useState(false);
   const [checkingIn, setCheckingIn] = useState(false);
+  const [claimTick, setClaimTick] = useState(0);
   const [checkInMsg, setCheckInMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export default function StreakPage() {
         kind: "ok",
         text: t("streak.checkin_success", { streak: result.currentStreak }),
       });
+      setClaimTick((n) => n + 1);
       void hapticNotification("success");
     } catch (error) {
       console.error("[streak] check-in failed:", error);
@@ -133,7 +135,7 @@ export default function StreakPage() {
       )}
 
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
-        <StreakRoad currentStreak={currentStreak} />
+        <StreakRoad currentStreak={currentStreak} claimTick={claimTick} />
       </main>
 
       <StreakCard
