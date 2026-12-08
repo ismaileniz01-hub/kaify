@@ -1,6 +1,6 @@
 "use client";
 
-import { Image as ImageIcon } from "lucide-react";
+import { Flame, Image as ImageIcon } from "lucide-react";
 import { StreakRoad } from "@/components/StreakRoad";
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
 import { StreakCard } from "@/components/StreakCard";
@@ -110,19 +110,6 @@ export default function StreakPage() {
             lastCheckInDate={streak.lastCheckInDate}
             freezieBalance={streak.freezieBalance}
           />
-          <button
-            type="button"
-            onClick={() => void handleCheckIn()}
-            disabled={checkingIn || alreadyToday}
-            className="ink-button ink-button--primary sk-checkin"
-            data-done={alreadyToday || undefined}
-          >
-            {checkingIn
-              ? t("common.loading")
-              : alreadyToday
-                ? t("streak.checkin_done")
-                : t("streak.checkin_button")}
-          </button>
           {checkInMsg && (
             <InlineAlert
               variant={checkInMsg.kind === "ok" ? "success" : "error"}
@@ -139,7 +126,22 @@ export default function StreakPage() {
           currentStreak={currentStreak}
           claimTick={claimTick}
           lastCheckInDate={streak.lastCheckInDate}
+          doneToday={isAuthenticated && alreadyToday}
         />
+        {/* The day's action sits in the thumb zone; once done, the HUD says so. */}
+        {isAuthenticated && !alreadyToday ? (
+          <div className="sk-dock">
+            <button
+              type="button"
+              onClick={() => void handleCheckIn()}
+              disabled={checkingIn}
+              className="ink-button ink-button--primary sk-checkin"
+            >
+              <Flame className="h-4 w-4" aria-hidden />
+              {checkingIn ? t("common.loading") : t("streak.checkin_button")}
+            </button>
+          </div>
+        ) : null}
       </main>
 
       <StreakCard

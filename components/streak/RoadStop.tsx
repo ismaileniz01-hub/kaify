@@ -2,19 +2,23 @@
 
 import type { CSSProperties, ReactNode, Ref } from "react";
 import { Flame, Gem, Snowflake, Trophy } from "lucide-react";
+import { TrailArt, type ArtKind } from "./TrailArt";
+
+/** One drawing beside the trail: what, where (% of width), how big, mirrored. */
+export type SceneryItem = { kind: ArtKind; x: number; size: number; flip: boolean };
 
 export type StopState = "done" | "current" | "next" | "locked";
 export type StopKind = "day" | "chest" | "trophy" | "kai";
 
 /** Row height of each kind of stop, in px. The road link spans half of two rows. */
-export const STOP_HEIGHT: Record<StopKind, number> = { day: 58, chest: 88, trophy: 96, kai: 140 };
-const NODE_SIZE: Record<StopKind, number> = { day: 36, chest: 50, trophy: 56, kai: 80 };
+export const STOP_HEIGHT: Record<StopKind, number> = { day: 72, chest: 104, trophy: 112, kai: 156 };
+const NODE_SIZE: Record<StopKind, number> = { day: 46, chest: 58, trophy: 64, kai: 88 };
 const EMBERS = [0, 1, 2, 3, 4, 5, 6, 7];
 
-/** Horizontal place of a stop, in % of the road width: a gentle snake. */
+/** Horizontal place of a stop, in % of the road width: a wide snake. */
 export function stopX(day: number, kind: StopKind): number {
-  const off = Math.sin(day * 0.78) * 26;
-  if (kind === "kai" || kind === "trophy") return off >= 0 ? 70 : 30;
+  const off = Math.sin(day * 0.62) * 31;
+  if (kind === "kai" || kind === "trophy") return off >= 0 ? 74 : 26;
   return 50 + off;
 }
 
@@ -38,6 +42,12 @@ type RoadStopProps = {
   zoneStart?: boolean;
   /** The player token standing on today's stop. */
   token?: ReactNode;
+  /** Which side of the node the token stands on, away from the next stop. */
+  tokenSide?: "left" | "right";
+  /** The zone's name on a gate across the road, on its first stop. */
+  gate?: ReactNode;
+  /** Drawings on the free sides of the trail. */
+  scenery?: SceneryItem[];
   side?: ReactNode;
 };
 
@@ -57,10 +67,16 @@ export function RoadStop({
   zone = 0,
   zoneStart = false,
   token,
+  tokenSide = "right",
+  gate,
+  scenery,
 }: RoadStopProps) {
   const height = STOP_HEIGHT[kind];
   const linkHeight = below ? height / 2 + below.height / 2 : 0;
   const lit = state === "done" || state === "current";
+  const trail = below
+    ? `M ${below.x} ${linkHeight} C ${below.x} ${linkHeight / 2} ${x} ${linkHeight / 2} ${x} 0`
+    : "";
   const style = {
     height,
     "--x": x,
@@ -92,17 +108,34 @@ export function RoadStop({
           aria-hidden
         >
           {/* Drawn from the stop below up to this one, so the road grows upward. */}
+          {/* A trail: worn edge, ground, then footsteps along the middle. */}
+          <path className="sk-trail__edge" d={trail} vectorEffect="non-scaling-stroke" />
+          <path className="sk-trail__ground" d={trail} vectorEffect="non-scaling-stroke" />
           <path
-            d={`M ${below.x} ${linkHeight} C ${below.x} ${linkHeight / 2} ${x} ${linkHeight / 2} ${x} 0`}
+            className="sk-trail__steps"
+            d={trail}
             pathLength={lit ? 1 : undefined}
             vectorEffect="non-scaling-stroke"
           />
         </svg>
       )}
 
-      {day % 7 === 0 ? (
-        <span className="sk-stop__mile" aria-hidden>
-          {day}
+      {scenery?.map((item, n) => (
+        <span
+          key={n}
+          className="sk-art"
+          data-kind={item.kind}
+          data-flip={item.flip || undefined}
+          style={{ "--ax": item.x, "--as": `${item.size}px` } as CSSProperties}
+          aria-hidden
+        >
+          <TrailArt kind={item.kind} />
+        </span>
+      ))}
+
+      {gate ? (
+        <span className="sk-stop__gate" aria-hidden>
+          {gate}
         </span>
       ) : null}
 
@@ -136,7 +169,7 @@ export function RoadStop({
       </span>
 
       {token ? (
-        <span className="sk-stop__token" aria-hidden>
+        <span className="sk-stop__token" data-side={tokenSide} aria-hidden>
           {token}
         </span>
       ) : null}

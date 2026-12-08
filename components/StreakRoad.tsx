@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useState, useRef, type CSSProperties, type ReactNode } from "react";
-import { Flame, Gem, Lock } from "lucide-react";
+import { Check, Flame, Gem, Lock } from "lucide-react";
 import Image from "next/image";
 import { useKai } from "@/lib/kai-context";
 import { useSound } from "@/lib/use-sound";
@@ -17,7 +17,8 @@ import {
 } from "@/lib/streak-rewards.constants";
 import { hapticSelection } from "@/lib/native/haptics";
 import { KaiEvolutionOverlay } from "./streak/KaiEvolutionOverlay";
-import { GemChip, RoadStop, STOP_HEIGHT, stopX, type StopKind, type StopState } from "./streak/RoadStop";
+import { GemChip, RoadStop, STOP_HEIGHT, stopX, type SceneryItem, type StopKind, type StopState } from "./streak/RoadStop";
+import { ZONE_ART } from "./streak/TrailArt";
 import { Figure } from "./app-ui/Figure";
 import { celebrate } from "./app-ui/celebrate";
 import { WeekStrip } from "./streak/WeekStrip";
@@ -29,6 +30,8 @@ type StreakRoadProps = {
   claimTick?: number;
   /** Last check-in day (YYYY-MM-DD), to light this week's days. */
   lastCheckInDate?: string | null;
+  /** Today is already checked in: the HUD shows a quiet done mark. */
+  doneToday?: boolean;
 };
 
 type RoadSegment = {
@@ -68,6 +71,30 @@ const ROAD_STOPS: PlannedStop[] = Array.from({ length: ROAD_END }, (_, i) => {
   return { day, kind, segIdx, zoneStart: day === segment.start + 1, x: stopX(day, kind) };
 });
 
+/* Drawings beside the trail, placed from the day number so they never move:
+   a large piece on each free side, and a grass tuft by the trail's edge. */
+function sceneryFor(stop: PlannedStop, sideTaken: "left" | "right" | null): SceneryItem[] {
+  const art = ZONE_ART[stop.segIdx];
+  const h = (n: number) => (stop.day * n) % 97;
+  const items: SceneryItem[] = [];
+  const room = stop.kind === "day" ? 24 : 30;
+  if (sideTaken !== "left" && stop.x - room > 14) {
+    const kind = art[h(7) % art.length];
+    items.push({ kind, x: 6 + (h(13) % 9), size: kind === "mountain" ? 64 : 34 + (h(5) % 18), flip: h(3) % 2 === 0 });
+  }
+  if (sideTaken !== "right" && stop.x + room < 86) {
+    const kind = art[h(11) % art.length];
+    items.push({ kind, x: 94 - (h(17) % 9), size: kind === "mountain" ? 64 : 34 + (h(19) % 18), flip: h(23) % 2 === 0 });
+  }
+  if (stop.kind === "day" && stop.day % 3 === 0) {
+    const left = stop.day % 2 === 0;
+    if (sideTaken !== (left ? "left" : "right")) {
+      items.push({ kind: "grass", x: stop.x + (left ? -15 : 15), size: 18, flip: !left });
+    }
+  }
+  return items;
+}
+
 const CLAIM_COLORS = ["#ff8a3d", "#ffc861", "#a98bff", "#f5f3ff", "#3ddc97"];
 
 function getSegmentIndex(streak: number): number {
@@ -89,6 +116,7 @@ export function StreakRoad({
   onKaiLevelUp,
   claimTick = 0,
   lastCheckInDate = null,
+  doneToday = false,
 }: StreakRoadProps) {
   const { t, lang } = useLang();
   const { isAuthenticated, applyGemBalance } = useSession();
@@ -345,9 +373,16 @@ export function StreakRoad({
           <span className="ink-meter">
             <span style={{ "--fill": zoneProgress } as CSSProperties} />
           </span>
-          <span className="sk-hud__zone-range">
-            {Math.min(currentStreak, activeSeg.end)} / {activeSeg.end} {t("streak.day")}
-          </span>
+          {doneToday ? (
+            <span className="sk-hud__done">
+              <Check className="h-3 w-3" aria-hidden />
+              {t("streak.checkin_done")}
+            </span>
+          ) : (
+            <span className="sk-hud__zone-range">
+              {Math.min(currentStreak, activeSeg.end)} / {activeSeg.end} {t("streak.day")}
+            </span>
+          )}
         </div>
         </div>
         <WeekStrip
@@ -375,16 +410,6 @@ export function StreakRoad({
           const isAnchor = stop.day === anchorDay;
 
           const side: ReactNode[] = [];
-          if (stop.zoneStart) {
-            side.push(
-              <span key="zone" className="sk-zone-tag">
-                <strong>{t(segment.labelKey)}</strong>
-                <small>
-                  {segment.start}–{segment.end} {t("streak.day")}
-                </small>
-              </span>,
-            );
-          }
           if (stop.kind === "kai" && segment.kaiLevel && segment.milestone) {
             side.push(kaiCard(segment.kaiLevel, segment.milestone));
           } else if (stop.kind === "trophy") {
@@ -420,6 +445,18 @@ export function StreakRoad({
               rowRef={isAnchor ? anchorRef : undefined}
               zone={stop.segIdx}
               zoneStart={stop.zoneStart}
+              gate={
+                stop.zoneStart ? (
+                  <span className="sk-gate">
+                    <strong>{t(segment.labelKey)}</strong>
+                    <small>
+                      {segment.start}–{segment.end} {t("streak.day")}
+                    </small>
+                  </span>
+                ) : undefined
+              }
+              scenery={sceneryFor(stop, side.length ? (stop.x >= 50 ? "left" : "right") : null)}
+              tokenSide={(ROAD_STOPS[stop.day]?.x ?? 0) < stop.x ? "right" : "left"}
               token={
                 state === "current" ? (
                   <Image src={kaiAvatar} alt="" width={40} height={40} className="sk-stop__token-img" />
