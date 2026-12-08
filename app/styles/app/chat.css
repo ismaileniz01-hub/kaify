@@ -71,6 +71,7 @@
   height: 100%;
   object-fit: contain;
   object-position: center top;
+  filter: saturate(0.82) contrast(1.06);
   animation: ms-rise 760ms var(--spring) calc(var(--i, 0) * 80ms + 160ms) both;
 }
 
@@ -227,7 +228,7 @@
   --coach-c: var(--accent);
   background:
     radial-gradient(100% 38% at 50% 0%, color-mix(in srgb, var(--coach-c) 18%, transparent), transparent 72%),
-    radial-gradient(rgb(196 181 253 / 0.05) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    radial-gradient(rgb(220 212 245 / 0.05) 1px, transparent 1.5px) 0 0 / 24px 24px,
     var(--ink-0);
 }
 

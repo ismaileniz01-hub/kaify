@@ -614,14 +614,14 @@ div.an-today__main {
 }
 
 .an-gauge__track {
-  stroke: rgb(196 181 253 / 0.1);
+  stroke: rgb(220 212 245 / 0.1);
 }
 
 .an-gauge__fill {
   stroke: url(#an-gauge-g);
   stroke-dasharray: 100;
   stroke-dashoffset: var(--gauge-off);
-  filter: drop-shadow(0 0 8px rgb(180 140 255 / 0.5));
+  filter: drop-shadow(0 0 8px rgb(169 139 255 / 0.5));
   animation: an-gauge-draw 1400ms var(--ease-ink) 700ms both;
 }
 

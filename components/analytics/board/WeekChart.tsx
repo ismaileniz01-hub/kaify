@@ -142,7 +142,7 @@ export function WeekChart({
   return (
     <section className="ink-panel an-chart ink-enter" style={{ "--i": 1 } as CSSProperties} aria-labelledby="an-week-title">
       <div className="an-chart__head">
-        <h2 id="an-week-title" className="ink-heading">
+        <h2 id="an-week-title" className="ink-kicker">
           {metric === "calories" ? t("analytics.weekly_energy.title") : t("analytics.weekly_chart")}
         </h2>
         <Segmented

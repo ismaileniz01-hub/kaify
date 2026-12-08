@@ -7,8 +7,9 @@ export type StopState = "done" | "current" | "next" | "locked";
 export type StopKind = "day" | "chest" | "trophy" | "kai";
 
 /** Row height of each kind of stop, in px. The road link spans half of two rows. */
-export const STOP_HEIGHT: Record<StopKind, number> = { day: 66, chest: 88, trophy: 96, kai: 140 };
-const NODE_SIZE: Record<StopKind, number> = { day: 44, chest: 54, trophy: 60, kai: 80 };
+export const STOP_HEIGHT: Record<StopKind, number> = { day: 58, chest: 88, trophy: 96, kai: 140 };
+const NODE_SIZE: Record<StopKind, number> = { day: 36, chest: 50, trophy: 56, kai: 80 };
+const EMBERS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 /** Horizontal place of a stop, in % of the road width: a gentle snake. */
 export function stopX(day: number, kind: StopKind): number {
@@ -89,8 +90,21 @@ export function RoadStop({
         </svg>
       )}
 
+      {day % 7 === 0 ? (
+        <span className="sk-stop__mile" aria-hidden>
+          {day}
+        </span>
+      ) : null}
+
       <span className="sk-stop__node" aria-hidden>
         {state === "current" && <span key={claimed ? "claimed" : "idle"} className="sk-stop__halo" />}
+        {state === "current" && (
+          <span key={claimed ? "embers-claimed" : "embers"} className="sk-embers">
+            {EMBERS.map((e) => (
+              <span key={e} style={{ "--e": e } as CSSProperties} />
+            ))}
+          </span>
+        )}
         {face ??
           (kind === "chest" ? (
             <Gem className="h-5 w-5" />

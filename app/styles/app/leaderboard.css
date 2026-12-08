@@ -156,3 +156,50 @@
   gap: 0.75rem;
   padding: 1rem;
 }
+
+/* The top three carry medal colours: gold, silver, bronze. */
+.lr-row[data-rank] {
+  --medal: var(--gold);
+}
+
+.lr-row[data-rank="2"] {
+  --medal: #cfd6e4;
+}
+
+.lr-row[data-rank="3"] {
+  --medal: #d68b55;
+}
+
+.lr-row[data-rank] .lr-row__rank {
+  color: var(--medal);
+  font-weight: 750;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--medal) 45%, transparent);
+}
+
+.lr-row[data-rank] .lr-row__flag {
+  box-shadow: 0 0 0 1.5px var(--ink-1), 0 0 0 3px color-mix(in srgb, var(--medal) 70%, transparent);
+}
+
+.lr-row[data-rank] .lr-row__bar {
+  background:
+    linear-gradient(90deg, var(--medal), color-mix(in srgb, var(--medal) 35%, transparent)) no-repeat 0 0 /
+      calc(var(--share) * 100%) 100%,
+    var(--ink-3);
+}
+
+/* Share bars fill once as the list arrives. */
+.lr-row__bar {
+  animation: lr-bar-grow 900ms var(--ease-ink) 280ms both;
+}
+
+@keyframes lr-bar-grow {
+  from {
+    background-size: 0% 100%, auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-row__bar {
+    animation: none;
+  }
+}

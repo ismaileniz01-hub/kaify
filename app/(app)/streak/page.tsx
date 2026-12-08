@@ -135,7 +135,11 @@ export default function StreakPage() {
       )}
 
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
-        <StreakRoad currentStreak={currentStreak} claimTick={claimTick} />
+        <StreakRoad
+          currentStreak={currentStreak}
+          claimTick={claimTick}
+          lastCheckInDate={streak.lastCheckInDate}
+        />
       </main>
 
       <StreakCard

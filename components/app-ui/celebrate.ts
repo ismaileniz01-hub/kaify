@@ -3,7 +3,7 @@
  * animated with transform/opacity only, removed when they land, so nothing
  * keeps running afterwards. Skipped entirely under reduced motion.
  */
-const COLORS = ["#b48cff", "#ff5c61", "#3ddc97", "#5aa9ff", "#ffc861", "#ff8a3d"];
+const COLORS = ["#a98bff", "#ff5c61", "#3ddc97", "#5aa9ff", "#ffc861", "#ff8a3d"];
 
 export function celebrate(
   origin: { x: number; y: number } | Element | null,

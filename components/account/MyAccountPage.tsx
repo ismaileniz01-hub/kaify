@@ -87,7 +87,7 @@ function formatMemberSince(iso: string | undefined, lang: Parameters<typeof form
 
 function tierIcon(tier: string | null | undefined) {
   if (tier === "premium_max") return <Crown className="h-5 w-5 text-[#ffc861]" strokeWidth={1.75} />;
-  if (tier === "pro") return <Zap className="h-5 w-5 text-[#b48cff]" strokeWidth={1.75} />;
+  if (tier === "pro") return <Zap className="h-5 w-5 text-[#a98bff]" strokeWidth={1.75} />;
   if (tier === "essential") return <Sparkles className="h-5 w-5 text-zinc-300" strokeWidth={1.75} />;
   return <Sparkles className="h-5 w-5 text-zinc-500" strokeWidth={1.75} />;
 }
@@ -426,7 +426,7 @@ export function MyAccountPage() {
 
                 <div className="grid gap-4 px-6 py-6 sm:grid-cols-3 sm:px-10 sm:py-8">
                   <div className="account-stat">
-                    <Gem className="h-5 w-5 text-[#b48cff]" strokeWidth={1.75} />
+                    <Gem className="h-5 w-5 text-[#a98bff]" strokeWidth={1.75} />
                     <div>
                       <p className="account-stat__label">{t("myaccount.gems")}</p>
                       <p className="account-stat__value">{formatNumber(gemBalance.balance, lang)}</p>

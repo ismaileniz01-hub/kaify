@@ -36,7 +36,7 @@ export function WeekLedger({
   return (
     <section className="ink-panel an-ledger ink-enter" style={{ "--i": 7 } as CSSProperties} aria-labelledby="an-ledger-title">
       <div className="an-ledger__head">
-        <h2 id="an-ledger-title" className="ink-heading an-tag">
+        <h2 id="an-ledger-title" className="ink-kicker an-tag">
           <span className="ink-dot" data-coach="leo" />
           {t("analytics.weekly_energy.balance_title")}
         </h2>
@@ -95,7 +95,7 @@ export function WeekScore({ score }: { score: WeeklyFitnessScoreDTO | null | und
   return (
     <section className="ink-panel an-score ink-enter" style={{ "--i": 8 } as CSSProperties} aria-labelledby="an-score-title">
       <div className="an-score__top">
-        <h2 id="an-score-title" className="ink-heading an-tag">
+        <h2 id="an-score-title" className="ink-kicker an-tag">
           <span className="ink-dot" data-coach="kai" />
           {t("analytics.weekly_score.goal_progress")}
         </h2>
@@ -113,7 +113,7 @@ export function WeekScore({ score }: { score: WeeklyFitnessScoreDTO | null | und
           <defs>
             <linearGradient id="an-gauge-g" x1="0" y1="0" x2="1" y2="0">
               <stop offset="0%" stopColor="#7c3aed" />
-              <stop offset="55%" stopColor="#b48cff" />
+              <stop offset="55%" stopColor="#a98bff" />
               <stop offset="100%" stopColor="#ff8a9a" />
             </linearGradient>
           </defs>

@@ -115,7 +115,7 @@ export function CoachRow() {
 
   return (
     <section className="hm-coaches ink-enter" style={{ "--i": 3 } as CSSProperties} aria-labelledby="hm-coaches-title">
-      <h2 id="hm-coaches-title" className="ink-heading hm-section-title">
+      <h2 id="hm-coaches-title" className="ink-kicker hm-section-title">
         {t("welcome.messages.sub")}
       </h2>
       <ul className="hm-coaches__list">

@@ -75,7 +75,11 @@ function CountryRow({
   const { t } = useLang();
   const share = max > 0 ? Math.max(0.02, entry.totalStreak / max) : 0;
   return (
-    <li className="lr-row" data-user={isUser || undefined} data-top={rank <= 3 || undefined}>
+    <li
+      className="lr-row"
+      data-user={isUser || undefined} data-top={rank <= 3 || undefined}
+      data-rank={rank <= 3 ? rank : undefined}
+    >
       <span className="lr-row__rank">{String(rank).padStart(2, "0")}</span>
       <span className="lr-row__flag" aria-hidden>
         <FlagImage flagCode={entry.flagCode} size={32} className="h-full w-full object-cover" />
@@ -235,10 +239,10 @@ export default function LeaderboardPage() {
 
             <section className="ink-enter" style={{ "--i": 1 } as CSSProperties} aria-labelledby="lr-list-title">
               <header className="lr-list__head">
-                <h2 id="lr-list-title" className="ink-label">
+                <h2 id="lr-list-title" className="ink-kicker">
                   {t("leaderboard.all_countries")}
                 </h2>
-                <span className="ink-meta">{t("leaderboard.streak_column")}</span>
+                <span className="ink-kicker">{t("leaderboard.streak_column")}</span>
               </header>
               <ol className="ink-panel lr-list">
                 {data.leaderboard.map((entry, i) => (

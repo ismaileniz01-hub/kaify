@@ -307,12 +307,12 @@ function WelcomeContent() {
 
         <section className="ink-panel hm-notes ink-enter" style={{ "--i": 4 } as CSSProperties}>
           <div className="hm-note">
-            <p className="ink-label">{t("home.tip")}</p>
+            <p className="ink-kicker">{t("home.tip")}</p>
             <p className="hm-note__text">{tip}</p>
           </div>
           {home?.kaiFoodInsight ? (
             <div className="hm-note">
-              <p className="ink-label an-tag">
+              <p className="ink-kicker an-tag">
                 <span className="ink-dot" data-coach="kai" />
                 {t("home.kai_food_title")}
               </p>

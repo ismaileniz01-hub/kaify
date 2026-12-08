@@ -1,49 +1,50 @@
 /*
  * Kaify app design system: "night arena".
  *
- * The website's violet night, carried into the app: deep ink surfaces with a
- * violet cast, glass panels with a lit top edge, Kai violet as the brand
- * accent and four coach colours that own their sections. Figures use Google
+ * The website's violet night, carried into the app for an adult audience:
+ * near-black surfaces with only a hint of violet, tight radii, hairline
+ * edges, Kai violet as the one brand accent and four coach colours that own
+ * their sections. Bold type is kept for the figures that matter. Figures use Google
  * Sans Flex with tabular numerals. Motion is springy but brief, and only ever
  * animates transform and opacity so it stays cheap on battery.
  * Loaded by app/(app)/layout.tsx only; marketing never sees it.
  */
 :root {
   /* Surfaces, darkest first: the website's violet night. */
-  --ink-0: #07040e;
-  --ink-1: #0f0a1c;
-  --ink-2: #171029;
-  --ink-3: #201737;
-  --ink-4: #2c2148;
-  --ink-line: rgb(196 181 253 / 0.1);
-  --ink-line-strong: rgb(196 181 253 / 0.2);
-  --glass: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  --ink-0: #07060b;
+  --ink-1: #100e16;
+  --ink-2: #17151f;
+  --ink-3: #201d2a;
+  --ink-4: #2c2838;
+  --ink-line: rgb(220 212 245 / 0.09);
+  --ink-line-strong: rgb(220 212 245 / 0.18);
+  --glass: linear-gradient(180deg, rgb(255 255 255 / 0.045), rgb(255 255 255 / 0.01));
   --edge-light: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
   /* Text roles */
-  --fg-1: #f5f3ff;
-  --fg-2: #b9b2d4;
-  --fg-3: #847ca3;
+  --fg-1: #f4f2fa;
+  --fg-2: #b3aec4;
+  --fg-3: #7c778d;
 
   /* The one accent, and the coach marks */
-  --accent: #b48cff;
-  --accent-soft: rgb(180 140 255 / 0.14);
-  --accent-deep: #7c3aed;
-  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #b48cff 55%, #ff8a9a 120%);
+  --accent: #a98bff;
+  --accent-soft: rgb(169 139 255 / 0.14);
+  --accent-deep: #6d32e0;
+  --brand-gradient: linear-gradient(135deg, #5b21b6 0%, #7c3aed 45%, #a98bff 100%);
   --ember: #ff8a3d;
   --gold: #ffc861;
   --coach-alex: #ff5c61;
   --coach-maya: #3ddc97;
   --coach-leo: #5aa9ff;
-  --coach-kai: #b48cff;
+  --coach-kai: #a98bff;
   --good: #3ddc97;
   --warn: #ffb547;
   --bad: #ff5c61;
 
   /* Shape */
-  --r-control: 12px;
-  --r-card: 16px;
-  --r-panel: 22px;
+  --r-control: 10px;
+  --r-card: 12px;
+  --r-panel: 16px;
 
   /* Type */
   --font-ui: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
@@ -71,11 +72,11 @@ body:has(.app-ui) {
      until each screen is redrawn. */
   --color-purple-200: #e4d6ff;
   --color-purple-300: #cdb4ff;
-  --color-purple-400: #b48cff;
+  --color-purple-400: #a98bff;
   --color-purple-500: #9b74ec;
   --color-purple-600: #8160d4;
   --color-purple-700: #654bb0;
-  --color-violet-400: #b48cff;
+  --color-violet-400: #a98bff;
   --color-violet-500: #9b74ec;
   --color-violet-600: #8160d4;
 
@@ -103,10 +104,12 @@ body:has(.app-ui) :focus-visible {
 .app-ui .phone-shell,
 .app-ui .analytics-gradient,
 .app-ui .chat-gradient {
+  /* A faint film grain over the night, painted once. */
   background:
-    radial-gradient(120% 42% at 50% -8%, rgb(124 58 237 / 0.26), transparent 62%),
-    radial-gradient(70% 30% at 108% 4%, rgb(255 138 61 / 0.1), transparent 70%),
-    radial-gradient(60% 30% at -10% 10%, rgb(90 169 255 / 0.07), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(120% 40% at 50% -10%, rgb(109 50 224 / 0.2), transparent 62%),
+    radial-gradient(70% 30% at 108% 4%, rgb(255 138 61 / 0.06), transparent 70%),
+    radial-gradient(60% 30% at -10% 10%, rgb(90 169 255 / 0.05), transparent 70%),
     var(--ink-0);
 }
 
@@ -217,8 +220,8 @@ body:has(.app-ui) :focus-visible {
   width: 3.25rem;
   height: 1.75rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgb(139 92 246 / 0.34), rgb(180 140 255 / 0.16));
-  box-shadow: inset 0 0 0 1px rgb(196 181 253 / 0.22), 0 6px 18px -6px rgb(139 92 246 / 0.7);
+  background: linear-gradient(135deg, rgb(139 92 246 / 0.34), rgb(169 139 255 / 0.16));
+  box-shadow: inset 0 0 0 1px rgb(220 212 245 / 0.22), 0 6px 18px -6px rgb(139 92 246 / 0.7);
   content: "";
   transform: translateX(-50%);
   view-transition-name: dock-mark;

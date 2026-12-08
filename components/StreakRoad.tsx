@@ -20,12 +20,15 @@ import { KaiEvolutionOverlay } from "./streak/KaiEvolutionOverlay";
 import { GemChip, RoadStop, STOP_HEIGHT, stopX, type StopKind, type StopState } from "./streak/RoadStop";
 import { Figure } from "./app-ui/Figure";
 import { celebrate } from "./app-ui/celebrate";
+import { WeekStrip } from "./streak/WeekStrip";
 
 type StreakRoadProps = {
   currentStreak: number;
   onKaiLevelUp?: (newLevel: KaiLevel) => void;
   /** Goes up by one after each successful check-in, to celebrate that day. */
   claimTick?: number;
+  /** Last check-in day (YYYY-MM-DD), to light this week's days. */
+  lastCheckInDate?: string | null;
 };
 
 type RoadSegment = {
@@ -65,7 +68,7 @@ const ROAD_STOPS: PlannedStop[] = Array.from({ length: ROAD_END }, (_, i) => {
   return { day, kind, segIdx, zoneStart: day === segment.start + 1, x: stopX(day, kind) };
 });
 
-const CLAIM_COLORS = ["#ff8a3d", "#ffc861", "#b48cff", "#f5f3ff", "#3ddc97"];
+const CLAIM_COLORS = ["#ff8a3d", "#ffc861", "#a98bff", "#f5f3ff", "#3ddc97"];
 
 function getSegmentIndex(streak: number): number {
   if (streak < 7) return 0;
@@ -81,8 +84,13 @@ function getProgressInSegment(streak: number, segment: RoadSegment): number {
   return (clamped - segment.start) / range;
 }
 
-export function StreakRoad({ currentStreak, onKaiLevelUp, claimTick = 0 }: StreakRoadProps) {
-  const { t } = useLang();
+export function StreakRoad({
+  currentStreak,
+  onKaiLevelUp,
+  claimTick = 0,
+  lastCheckInDate = null,
+}: StreakRoadProps) {
+  const { t, lang } = useLang();
   const { isAuthenticated, applyGemBalance } = useSession();
   const { unlockLevel } = useKai();
   const { play } = useSound();
@@ -306,12 +314,13 @@ export function StreakRoad({ currentStreak, onKaiLevelUp, claimTick = 0 }: Strea
   return (
     <div className="sk-map">
       <div className="sk-hud">
+        <div className="sk-hud__row">
         <span className="sk-hud__flame" aria-hidden>
           <Flame className="h-5 w-5" />
         </span>
         <div className="sk-hud__count">
           <Figure value={currentStreak} format={(n) => String(Math.round(n))} size="lg" />
-          <span className="ink-label">{t("streak.daily")}</span>
+          <span className="ink-kicker">{t("streak.daily")}</span>
         </div>
         <div
           className="sk-hud__zone"
@@ -329,6 +338,13 @@ export function StreakRoad({ currentStreak, onKaiLevelUp, claimTick = 0 }: Strea
             {Math.min(currentStreak, activeSeg.end)} / {activeSeg.end} {t("streak.day")}
           </span>
         </div>
+        </div>
+        <WeekStrip
+          lang={lang}
+          label={t("home.weekly_review.label")}
+          currentStreak={currentStreak}
+          lastCheckInDate={lastCheckInDate}
+        />
       </div>
 
       {/* Day 1 sits at the bottom; the road climbs stop by stop. */}
