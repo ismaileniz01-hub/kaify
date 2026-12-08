@@ -92,29 +92,54 @@
 
 /* ---------- Today's figures ---------- */
 
-.hm-figures {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-panel);
-  background: var(--ink-1);
+.hm-pulse {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.125rem 1.25rem;
+  overflow: hidden;
 }
 
-.hm-figures__item {
+/* A mint wash behind the ring, painted once. */
+.hm-pulse::before {
+  position: absolute;
+  top: -30%;
+  left: -12%;
+  width: 60%;
+  height: 160%;
+  background: radial-gradient(closest-side, rgb(61 220 151 / 0.16), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.hm-pulse__stats {
   display: flex;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
-  gap: 0.5rem;
-  padding: 0.875rem 0.875rem 1rem;
-}
-
-.hm-figures__item + .hm-figures__item {
-  border-inline-start: 1px solid var(--ink-line);
-}
-
-.hm-figures dd {
+  gap: 1rem;
   margin: 0;
+}
+
+.hm-pulse__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.hm-pulse__stat + .hm-pulse__stat {
+  padding-top: 1rem;
+  border-top: 1px solid var(--ink-line);
+}
+
+.hm-pulse__stat dd {
+  margin: 0;
+}
+
+.hm-pulse__flame {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--ember);
 }
 
 /* ---------- Coaches ---------- */

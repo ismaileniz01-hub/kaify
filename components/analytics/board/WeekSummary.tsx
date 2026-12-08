@@ -34,7 +34,7 @@ export function WeekLedger({
         )} ${unit === "imperial" ? "lb" : "kg"}`;
 
   return (
-    <section className="ink-panel an-ledger" aria-labelledby="an-ledger-title">
+    <section className="ink-panel an-ledger ink-enter" style={{ "--i": 7 } as CSSProperties} aria-labelledby="an-ledger-title">
       <div className="an-ledger__head">
         <h2 id="an-ledger-title" className="ink-heading an-tag">
           <span className="ink-dot" data-coach="leo" />
@@ -93,27 +93,43 @@ export function WeekScore({ score }: { score: WeeklyFitnessScoreDTO | null | und
   const pct = Math.min(100, Math.max(0, Math.round(score.weeklyGoalPercent)));
 
   return (
-    <section className="ink-panel an-score" aria-labelledby="an-score-title">
+    <section className="ink-panel an-score ink-enter" style={{ "--i": 8 } as CSSProperties} aria-labelledby="an-score-title">
       <div className="an-score__top">
-        <div>
-          <h2 id="an-score-title" className="ink-heading an-tag">
-            <span className="ink-dot" data-coach="kai" />
-            {t("analytics.weekly_score.goal_progress")}
-          </h2>
-          <p className="ink-meta">{t("analytics.weekly_score.goal_hint")}</p>
-        </div>
-        <Figure value={pct} format={(n) => formatNumber(Math.round(n), lang)} size="lg" unit="%" />
+        <h2 id="an-score-title" className="ink-heading an-tag">
+          <span className="ink-dot" data-coach="kai" />
+          {t("analytics.weekly_score.goal_progress")}
+        </h2>
+        <p className="ink-meta">{t("analytics.weekly_score.goal_hint")}</p>
       </div>
       <div
-        className="ink-meter"
+        className="an-gauge"
         role="progressbar"
         aria-label={t("analytics.weekly_score.goal_progress")}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={pct}
-        style={{ "--fill": pct / 100, "--meter": "var(--accent)" } as CSSProperties}
       >
-        <span />
+        <svg viewBox="0 0 200 110" aria-hidden>
+          <defs>
+            <linearGradient id="an-gauge-g" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#7c3aed" />
+              <stop offset="55%" stopColor="#b48cff" />
+              <stop offset="100%" stopColor="#ff8a9a" />
+            </linearGradient>
+          </defs>
+          <path d="M16 100 A84 84 0 0 1 184 100" pathLength={100} className="an-gauge__track" />
+          {pct > 0 ? (
+            <path
+              d="M16 100 A84 84 0 0 1 184 100"
+              pathLength={100}
+              className="an-gauge__fill"
+              style={{ "--gauge-off": 100 - pct } as CSSProperties}
+            />
+          ) : null}
+        </svg>
+        <div className="an-gauge__center">
+          <Figure value={pct} format={(n) => formatNumber(Math.round(n), lang)} size="xl" unit="%" />
+        </div>
       </div>
       <dl className="an-score__parts">
         <div>

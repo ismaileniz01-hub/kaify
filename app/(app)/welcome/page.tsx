@@ -10,7 +10,8 @@ import { CoachRow, HomeLinks, TodayFigures, TodayJobCard } from "@/components/we
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
 import { DailyMotivationQuote } from "@/components/welcome/DailyMotivationQuote";
 import { useSession } from "@/lib/session-context";
-import { useState, useEffect } from "react";
+import { useCallback, useLayoutEffect, useState, useEffect } from "react";
+import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
 import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -141,6 +142,12 @@ function WelcomeContent() {
   }, [isAuthenticated]);
 
   const [today, setToday] = useState<string | null>(null);
+  const [arriving, setArriving] = useState(false);
+  // Before first paint, so held entrances never flash in early.
+  useLayoutEffect(() => {
+    if (claimArrival()) setArriving(true);
+  }, []);
+  const endArrival = useCallback(() => setArriving(false), []);
   useEffect(() => {
     setToday(formatDate(new Date(), lang, { weekday: "long", day: "numeric", month: "long" }));
   }, [lang]);
@@ -200,7 +207,10 @@ function WelcomeContent() {
         }
       />
 
-      <main className="hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto">
+      {arriving ? (
+        <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} onReveal={endArrival} />
+      ) : null}
+      <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${arriving ? " is-holding" : ""}`}>
         <section className="hm-intro ink-enter">
           <p className="ink-meta hm-intro__date">{today ?? "\u00a0"}</p>
           <h1 className="ink-title">

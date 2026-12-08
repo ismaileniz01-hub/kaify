@@ -78,7 +78,6 @@
     "@capacitor/status-bar": "^8.0.2",
     "@capgo/capacitor-health": "^8.10.4",
     "@capgo/capacitor-speech-recognition": "^8.1.9",
-    "@fontsource-variable/geist-mono": "^5.3.1",
     "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@sentry/nextjs": "^10.62.0",
     "@supabase/ssr": "^0.12.0",

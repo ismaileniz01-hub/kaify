@@ -1,0 +1,234 @@
+/* Shared motion pieces: rings, confetti, the day's first-open intro.
+   Everything here is one-shot and animates transform/opacity (rings animate
+   stroke-dashoffset once) so idle screens cost nothing. */
+
+/* ---------- Rings ---------- */
+
+.ink-ring {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ink-ring svg {
+  display: block;
+  overflow: visible;
+}
+
+.ink-ring__track {
+  fill: none;
+  stroke: rgb(196 181 253 / 0.1);
+}
+
+.ink-ring__fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--ring-off);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ring-glow) 55%, transparent));
+  animation: ink-ring-draw 1300ms var(--ease-ink) var(--ring-delay, 0ms) both;
+}
+
+@keyframes ink-ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-len);
+  }
+}
+
+.ink-ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- Confetti ---------- */
+
+.ink-confetti {
+  position: fixed;
+  z-index: 400;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ink-confetti > span {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: ink-confetti-fly 1100ms cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay, 0ms) forwards;
+}
+
+.ink-confetti > span[data-shape="dot"] {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+@keyframes ink-confetti-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(var(--rot)) scale(1);
+  }
+}
+
+/* ---------- Hold entrances while the intro plays ---------- */
+
+.is-holding .ink-enter {
+  animation-play-state: paused;
+}
+
+/* ---------- Day's first open ---------- */
+
+.arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  background:
+    radial-gradient(90% 55% at 50% 45%, rgb(124 58 237 / 0.28), transparent 70%),
+    var(--ink-0);
+  cursor: pointer;
+}
+
+.arrival[data-phase="leave"] {
+  pointer-events: none;
+  animation: arrival-leave 500ms var(--ease-ink) forwards;
+}
+
+@keyframes arrival-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+.arrival__stage {
+  position: relative;
+  width: 7rem;
+  height: 7rem;
+}
+
+.arrival__light {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 999px;
+  background: var(--c);
+  box-shadow: 0 0 18px 4px color-mix(in srgb, var(--c) 60%, transparent);
+  animation:
+    arrival-fly 720ms var(--spring) both,
+    arrival-merge 260ms var(--ease-ink) 760ms forwards;
+}
+
+.arrival__light[data-coach="alex"] { --c: var(--coach-alex); --from: translate(-46vw, -40vh); --to: translate(-30px, -30px); }
+.arrival__light[data-coach="maya"] { --c: var(--coach-maya); --from: translate(46vw, -40vh); --to: translate(30px, -30px); animation-delay: 60ms, 760ms; }
+.arrival__light[data-coach="leo"] { --c: var(--coach-leo); --from: translate(-46vw, 40vh); --to: translate(-30px, 30px); animation-delay: 120ms, 760ms; }
+.arrival__light[data-coach="kai"] { --c: var(--coach-kai); --from: translate(46vw, 40vh); --to: translate(30px, 30px); animation-delay: 180ms, 760ms; }
+
+@keyframes arrival-fly {
+  from {
+    opacity: 0;
+    transform: var(--from) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: var(--to);
+  }
+}
+
+@keyframes arrival-merge {
+  from {
+    opacity: 1;
+    transform: var(--to);
+  }
+  to {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+}
+
+.arrival__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background:
+    conic-gradient(from 210deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai), var(--coach-alex));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+  opacity: 0;
+  transform: scale(0.35) rotate(-120deg);
+  animation: arrival-ring 620ms var(--spring) 760ms forwards;
+}
+
+@keyframes arrival-ring {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.arrival__bloom {
+  position: absolute;
+  inset: -40%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(214 196 255 / 0.55), rgb(139 92 246 / 0.2) 55%, transparent);
+  opacity: 0;
+  transform: scale(0.2);
+  animation: arrival-bloom 700ms var(--ease-ink) 900ms forwards;
+}
+
+@keyframes arrival-bloom {
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.arrival__greeting {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  animation: arrival-greet 600ms var(--ease-ink) 520ms forwards;
+}
+
+@keyframes arrival-greet {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+    letter-spacing: 0.08em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: -0.02em;
+  }
+}

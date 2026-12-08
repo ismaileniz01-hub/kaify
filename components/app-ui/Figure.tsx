@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 
 type FigureProps = {
   value: number | null;
@@ -14,32 +14,46 @@ type FigureProps = {
 };
 
 const TWEEN_MS = 520;
+const COUNT_UP_MS = 1100;
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
 /**
- * Tweens a number toward its new value (ease-out), so figures count rather
- * than jump. The first paint shows the real value: no count-up on load.
+ * Tweens a number toward its value so figures count rather than jump. The
+ * first known value counts up from zero (a one-off arrival, ease-out expo);
+ * later changes glide from the old value.
  */
 export function useTweenedNumber(target: number | null): number | null {
   const [shown, setShown] = useState(target);
-  const fromRef = useRef(target);
+  const fromRef = useRef<number | null>(null);
   const frameRef = useRef<number | null>(null);
 
-  useEffect(() => {
-    const from = fromRef.current;
-    if (target == null || from == null || from === target || prefersReducedMotion()) {
+  useLayoutEffect(() => {
+    let from = fromRef.current;
+    const first = from == null;
+    if (target == null || prefersReducedMotion() || from === target) {
       fromRef.current = target;
       setShown(target);
       return;
     }
+    if (first) {
+      if (target === 0) {
+        fromRef.current = 0;
+        setShown(0);
+        return;
+      }
+      from = 0;
+      setShown(0);
+    }
+    const origin = from as number;
+    const duration = first ? COUNT_UP_MS : TWEEN_MS;
     const start = performance.now();
     const step = (now: number) => {
-      const t = Math.min(1, (now - start) / TWEEN_MS);
-      const eased = 1 - Math.pow(1 - t, 3);
-      const next = from + (target - from) * eased;
+      const t = Math.min(1, (now - start) / duration);
+      const eased = first ? (t === 1 ? 1 : 1 - Math.pow(2, -10 * t)) : 1 - Math.pow(1 - t, 3);
+      const next = origin + (target - origin) * eased;
       fromRef.current = next;
       setShown(next);
       if (t < 1) frameRef.current = requestAnimationFrame(step);

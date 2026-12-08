@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { ArrowRight, ChevronRight } from "lucide-react";
+import { ArrowRight, ChevronRight, Flame } from "lucide-react";
 import { Figure } from "@/components/app-ui/Figure";
+import { Ring } from "@/components/app-ui/Ring";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import type { TodayJob } from "@/lib/activation/today-job";
 import { CONTACTS, CONTACT_LIST, type ContactId } from "@/lib/contacts";
@@ -64,30 +65,46 @@ export function TodayJobCard({ job, onSetGoals }: { job: TodayJob; onSetGoals: (
   );
 }
 
-/** Steps, streak and goal for today, set like a watch face. */
+/** Today's pulse: the calorie-goal ring, with steps and streak beside it. */
 export function TodayFigures({ stats, steps }: { stats: HomeDTO["stats"] | null; steps: number | null }) {
   const { t, lang } = useLang();
   const whole = (n: number) => formatNumber(Math.round(n), lang);
-  const items = [
-    { key: "steps", coach: "alex", label: t("analytics.steps"), value: steps ?? stats?.steps ?? null, unit: undefined },
-    { key: "streak", coach: "kai", label: t("nav.streak"), value: stats?.streak ?? null, unit: t("home.day") },
-    { key: "goal", coach: "maya", label: t("home.goal"), value: stats?.goalPercent ?? null, unit: "%" },
-  ];
+  const goal = stats?.goalPercent ?? null;
+  const stepCount = steps ?? stats?.steps ?? null;
+  const streak = stats?.streak ?? null;
 
   return (
-    <dl className="hm-figures ink-enter" style={{ "--i": 2 } as CSSProperties}>
-      {items.map((item) => (
-        <div key={item.key} className="hm-figures__item">
+    <section className="ink-panel hm-pulse ink-enter" style={{ "--i": 2 } as CSSProperties} aria-label={t("home.goal")}>
+      <Ring
+        size={128}
+        stroke={13}
+        delayMs={420}
+        tracks={[{ value: goal == null ? null : goal / 100, colors: ["#3ddc97", "#5ee8c0"] }]}
+      >
+        <Figure value={goal} format={whole} size="lg" unit="%" />
+        <span className="ink-meta mt-1">{t("home.goal")}</span>
+      </Ring>
+      <dl className="hm-pulse__stats">
+        <div className="hm-pulse__stat" data-coach="alex">
           <dt className="ink-meta an-tag">
-            <span className="ink-dot" data-coach={item.coach} />
-            {item.label}
+            <span className="ink-dot" data-coach="alex" />
+            {t("analytics.steps")}
           </dt>
           <dd>
-            <Figure value={item.value} format={whole} size="md" unit={item.unit} />
+            <Figure value={stepCount} format={whole} size="lg" />
           </dd>
         </div>
-      ))}
-    </dl>
+        <div className="hm-pulse__stat" data-coach="kai">
+          <dt className="ink-meta an-tag">
+            <Flame className="hm-pulse__flame" aria-hidden />
+            {t("nav.streak")}
+          </dt>
+          <dd>
+            <Figure value={streak} format={whole} size="lg" unit={t("home.day")} />
+          </dd>
+        </div>
+      </dl>
+    </section>
   );
 }
 

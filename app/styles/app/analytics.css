@@ -98,40 +98,75 @@ div.an-today__main {
   gap: 0.75rem;
 }
 
-.an-today__figure {
-  margin-top: 0.875rem;
+.an-today__hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 0.75rem;
 }
 
-.an-today__meter {
-  margin-top: 0.875rem;
+/* A mint wash behind the calorie ring, painted once. */
+.an-today__hero::before {
+  position: absolute;
+  top: -20%;
+  left: -14%;
+  width: 70%;
+  height: 140%;
+  background: radial-gradient(closest-side, rgb(61 220 151 / 0.14), transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .an-today__io {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0.875rem 0 0;
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
 }
 
 .an-today__io dd {
-  margin: 0.25rem 0 0;
+  margin: 0.2rem 0 0;
+}
+
+.an-today__burn {
+  color: #ffb08a;
 }
 
 .an-macros {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.875rem;
+  gap: 0.5rem;
   margin: 0;
-  padding: 0.875rem 1rem 1rem;
+  padding: 0.875rem 0.875rem 1rem;
   border-top: 1px solid var(--ink-line);
   list-style: none;
+}
+
+.an-macros > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.an-macros__pct {
+  color: var(--fg-1);
+  font-family: var(--font-figure);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .an-macros__value {
   display: flex;
   align-items: baseline;
+  justify-content: center;
   gap: 0.25rem;
-  margin: 0.25rem 0 0.5rem;
+  margin: 0.125rem 0 0;
   white-space: nowrap;
 }
 
@@ -230,12 +265,12 @@ div.an-today__main {
 .an-chart__over {
   transform-box: fill-box;
   transform-origin: 50% 100%;
-  animation: an-grow 560ms var(--ease-ink) both;
+  animation: an-grow var(--dur-spring) var(--spring) both;
 }
 
 .an-chart__bar {
-  fill: var(--ink-4);
-  transition: fill var(--dur-swap) var(--ease-ink);
+  opacity: 0.55;
+  transition: opacity var(--dur-swap) var(--ease-ink);
 }
 
 .an-chart__over {
@@ -244,7 +279,25 @@ div.an-today__main {
 }
 
 .an-chart__col[data-selected] .an-chart__bar {
-  fill: var(--fg-1);
+  opacity: 1;
+}
+
+/* The week's shape: a line that draws itself once the bars have landed. */
+.an-chart__trend {
+  fill: none;
+  stroke: rgb(245 243 255 / 0.75);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  pointer-events: none;
+  animation: an-trend-draw 1100ms var(--ease-ink) 640ms forwards;
+}
+
+@keyframes an-trend-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .an-chart__col[data-selected] .an-chart__over {
@@ -313,10 +366,88 @@ div.an-today__main {
 }
 
 .an-tile {
+  position: relative;
   display: flex;
   min-height: 8.25rem;
   flex-direction: column;
   gap: 0.75rem;
+  overflow: hidden;
+}
+
+/* Each tile carries a faint wash of its coach's colour in one corner. */
+.an-tile::before {
+  position: absolute;
+  top: -40%;
+  right: -30%;
+  width: 90%;
+  height: 90%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tile-c, var(--accent)) 22%, transparent), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.an-tile[data-coach="alex"] { --tile-c: var(--coach-alex); }
+.an-tile[data-coach="maya"] { --tile-c: var(--coach-maya); }
+.an-tile[data-coach="leo"] { --tile-c: var(--coach-leo); }
+.an-tile[data-coach="kai"] { --tile-c: var(--coach-kai); }
+
+/* ---------- Water glass ---------- */
+
+.an-water-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.an-water {
+  position: relative;
+  width: 1.375rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid rgb(61 220 151 / 0.35);
+  border-radius: 6px 6px 9px 9px;
+  background: rgb(61 220 151 / 0.06);
+}
+
+.an-water > span {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7cf0c4, #1f9e6b);
+  transform: translateY(calc((1 - var(--fill)) * 100%));
+  animation: an-water-fill 1400ms var(--ease-ink) 500ms both;
+}
+
+@keyframes an-water-fill {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Step sparkline ---------- */
+
+.an-spark {
+  display: flex;
+  height: 1.75rem;
+  align-items: flex-end;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.an-spark li {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  border-radius: 2px;
+  background: rgb(255 92 97 / 0.4);
+  transform-origin: 50% 100%;
+  animation: an-grow var(--dur-spring) var(--spring) var(--d, 0ms) both;
+}
+
+.an-spark li[data-last] {
+  background: linear-gradient(180deg, #ff9a8b, #ff5c61);
 }
 
 .an-tile__foot {
@@ -358,10 +489,26 @@ div.an-today__main {
   height: 0.375rem;
   border-radius: 2px;
   background: var(--ink-3);
+  animation: an-tick-pop 420ms var(--spring) both;
+}
+
+.an-week-ticks li:nth-child(2) { animation-delay: 60ms; }
+.an-week-ticks li:nth-child(3) { animation-delay: 120ms; }
+.an-week-ticks li:nth-child(4) { animation-delay: 180ms; }
+.an-week-ticks li:nth-child(5) { animation-delay: 240ms; }
+.an-week-ticks li:nth-child(6) { animation-delay: 300ms; }
+.an-week-ticks li:nth-child(7) { animation-delay: 360ms; }
+
+@keyframes an-tick-pop {
+  from {
+    opacity: 0;
+    transform: scaleX(0.2);
+  }
 }
 
 .an-week-ticks li[data-on] {
-  background: var(--coach-alex);
+  background: linear-gradient(90deg, #ff5c61, #ff8a3d);
+  box-shadow: 0 0 8px rgb(255 92 97 / 0.5);
 }
 
 .an-week-ticks li[data-future] {
@@ -444,9 +591,53 @@ div.an-today__main {
 
 .an-score__top {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
+  flex-direction: column;
+}
+
+.an-gauge {
+  position: relative;
+  width: min(15rem, 100%);
+  margin: 0.25rem auto 0;
+}
+
+.an-gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.an-gauge__track,
+.an-gauge__fill {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.an-gauge__track {
+  stroke: rgb(196 181 253 / 0.1);
+}
+
+.an-gauge__fill {
+  stroke: url(#an-gauge-g);
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--gauge-off);
+  filter: drop-shadow(0 0 8px rgb(180 140 255 / 0.5));
+  animation: an-gauge-draw 1400ms var(--ease-ink) 700ms both;
+}
+
+@keyframes an-gauge-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+.an-gauge__center {
+  position: absolute;
+  right: 0;
+  bottom: 0.25rem;
+  left: 0;
+  display: flex;
+  justify-content: center;
 }
 
 .an-score__top .ink-meta {

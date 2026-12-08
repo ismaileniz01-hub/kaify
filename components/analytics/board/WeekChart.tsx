@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { Figure } from "@/components/app-ui/Figure";
 import { Segmented } from "@/components/app-ui/Segmented";
 import { formatDate, formatNumber, localeFor } from "@/lib/i18n/format";
@@ -125,8 +125,22 @@ export function WeekChart({
     ? `${current.readout}: ${formatNumber(Math.round(current.value), lang)} ${unit}`
     : t("analytics.no_trend");
 
+  // A smooth line through the bar tops: the week's shape at a glance.
+  const tops = columns
+    .map((col, i) => (col.future || col.empty ? null : { x: slotW * i + slotW / 2, y: y(col.value) - 6 }))
+    .filter((p): p is { x: number; y: number } => p != null);
+  const shapePath =
+    tops.length > 1
+      ? tops.reduce((d, p, i) => {
+          if (i === 0) return `M${p.x},${p.y}`;
+          const prev = tops[i - 1];
+          const mx = (prev.x + p.x) / 2;
+          return `${d} C${mx},${prev.y} ${mx},${p.y} ${p.x},${p.y}`;
+        }, "")
+      : null;
+
   return (
-    <section className="ink-panel an-chart" aria-labelledby="an-week-title">
+    <section className="ink-panel an-chart ink-enter" style={{ "--i": 1 } as CSSProperties} aria-labelledby="an-week-title">
       <div className="an-chart__head">
         <h2 id="an-week-title" className="ink-heading">
           {metric === "calories" ? t("analytics.weekly_energy.title") : t("analytics.weekly_chart")}
@@ -202,6 +216,16 @@ export function WeekChart({
             onPointerCancel={() => (scrubbing.current = false)}
           >
             <svg key={`${metric}-${period}`} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden>
+              <defs>
+                <linearGradient id="an-bar-calories" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#7cf0c4" />
+                  <stop offset="100%" stopColor="#1f9e6b" stopOpacity="0.55" />
+                </linearGradient>
+                <linearGradient id="an-bar-steps" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#ff9a8b" />
+                  <stop offset="100%" stopColor="#c23a46" stopOpacity="0.55" />
+                </linearGradient>
+              </defs>
               <line x1="0" x2={W} y1={BASE} y2={BASE} className="an-chart__axis" />
               {columns.map((col, i) => {
                 const cx = slotW * i + slotW / 2;
@@ -230,7 +254,8 @@ export function WeekChart({
                           height={Math.max(2, BASE - top)}
                           rx={4}
                           className="an-chart__bar"
-                          style={{ animationDelay: `${i * 40}ms` }}
+                          fill={`url(#an-bar-${metric})`}
+                          style={{ animationDelay: `${180 + i * Math.min(70, 420 / columns.length)}ms` }}
                         />
                         {over != null ? (
                           <rect
@@ -240,7 +265,7 @@ export function WeekChart({
                             height={Math.max(0, over - top)}
                             rx={4}
                             className="an-chart__over"
-                            style={{ animationDelay: `${i * 40}ms` }}
+                            style={{ animationDelay: `${180 + i * Math.min(70, 420 / columns.length)}ms` }}
                           />
                         ) : null}
                       </>
@@ -248,6 +273,7 @@ export function WeekChart({
                   </g>
                 );
               })}
+              {shapePath ? <path d={shapePath} pathLength={1} vectorEffect="non-scaling-stroke" className="an-chart__trend" data-metric={metric} /> : null}
             </svg>
             <div className="an-chart__labels" style={{ gridTemplateColumns: `repeat(${columns.length}, minmax(0, 1fr))` }}>
               {columns.map((col, i) => (

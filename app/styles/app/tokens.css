@@ -1,29 +1,37 @@
 /*
- * Kaify app design system: "night training log".
+ * Kaify app design system: "night arena".
  *
- * Near-neutral ink surfaces, three text roles, one rare accent (Kai violet)
- * and four coach colours that only mark what each coach owns. Figures are set
- * in a mono face so numbers line up like a sports watch display.
+ * The website's violet night, carried into the app: deep ink surfaces with a
+ * violet cast, glass panels with a lit top edge, Kai violet as the brand
+ * accent and four coach colours that own their sections. Figures use Google
+ * Sans Flex with tabular numerals. Motion is springy but brief, and only ever
+ * animates transform and opacity so it stays cheap on battery.
  * Loaded by app/(app)/layout.tsx only; marketing never sees it.
  */
 :root {
-  /* Surfaces, darkest first. Slight cool tint, no hue. */
-  --ink-0: #08090b;
-  --ink-1: #0e1013;
-  --ink-2: #15181c;
-  --ink-3: #1d2126;
-  --ink-4: #262b31;
-  --ink-line: rgb(255 255 255 / 0.07);
-  --ink-line-strong: rgb(255 255 255 / 0.12);
+  /* Surfaces, darkest first: the website's violet night. */
+  --ink-0: #07040e;
+  --ink-1: #0f0a1c;
+  --ink-2: #171029;
+  --ink-3: #201737;
+  --ink-4: #2c2148;
+  --ink-line: rgb(196 181 253 / 0.1);
+  --ink-line-strong: rgb(196 181 253 / 0.2);
+  --glass: linear-gradient(180deg, rgb(255 255 255 / 0.05), rgb(255 255 255 / 0.015));
+  --edge-light: inset 0 1px 0 rgb(255 255 255 / 0.06);
 
   /* Text roles */
-  --fg-1: #eceef1;
-  --fg-2: #a2a8b1;
-  --fg-3: #6f757e;
+  --fg-1: #f5f3ff;
+  --fg-2: #b9b2d4;
+  --fg-3: #847ca3;
 
   /* The one accent, and the coach marks */
   --accent: #b48cff;
   --accent-soft: rgb(180 140 255 / 0.14);
+  --accent-deep: #7c3aed;
+  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #b48cff 55%, #ff8a9a 120%);
+  --ember: #ff8a3d;
+  --gold: #ffc861;
   --coach-alex: #ff5c61;
   --coach-maya: #3ddc97;
   --coach-leo: #5aa9ff;
@@ -33,16 +41,18 @@
   --bad: #ff5c61;
 
   /* Shape */
-  --r-control: 10px;
-  --r-card: 14px;
-  --r-panel: 18px;
+  --r-control: 12px;
+  --r-card: 16px;
+  --r-panel: 22px;
 
   /* Type */
   --font-ui: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
-  --font-figure: "Geist Mono Variable", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --font-figure: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
 
-  /* Motion: one curve; quick feedback, calm entrances */
+  /* Motion: one curve for most things, one real spring for arrivals */
   --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1.004 83.8%, 1);
+  --dur-spring: 640ms;
   --dur-press: 140ms;
   --dur-swap: 220ms;
   --dur-enter: 380ms;
@@ -88,13 +98,16 @@ body:has(.app-ui) :focus-visible {
 
 /* ---------- Phone shell ---------- */
 
-.app-ui .phone-shell {
-  background: var(--ink-0);
-}
-
+/* A still aurora at the top of every screen: violet from the brand, a warm
+   ember edge. Painted once, never animated. */
+.app-ui .phone-shell,
 .app-ui .analytics-gradient,
 .app-ui .chat-gradient {
-  background: var(--ink-0);
+  background:
+    radial-gradient(120% 42% at 50% -8%, rgb(124 58 237 / 0.26), transparent 62%),
+    radial-gradient(70% 30% at 108% 4%, rgb(255 138 61 / 0.1), transparent 70%),
+    radial-gradient(60% 30% at -10% 10%, rgb(90 169 255 / 0.07), transparent 70%),
+    var(--ink-0);
 }
 
 @media (min-width: 768px) {
@@ -111,7 +124,7 @@ body:has(.app-ui) :focus-visible {
 /* ---------- Header ---------- */
 
 .app-ui .app-header::before {
-  background: rgb(8 9 11 / 0.82);
+  background: rgb(7 4 14 / 0.72);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
   mask-image: none;
@@ -135,8 +148,9 @@ body:has(.app-ui) :focus-visible {
   height: 2.5rem;
   margin: 0.125rem;
   border: 1px solid var(--ink-line);
-  border-radius: var(--r-control);
-  background: var(--ink-2);
+  border-radius: 999px;
+  background: var(--glass), var(--ink-1);
+  box-shadow: var(--edge-light);
   color: var(--fg-2);
   transition:
     color var(--dur-press) var(--ease-ink),
@@ -163,7 +177,7 @@ body:has(.app-ui) :focus-visible {
 .app-ui .bottom-nav {
   padding: 0.25rem 0.5rem max(0.375rem, var(--safe-bottom));
   border-top: 1px solid var(--ink-line);
-  background: rgb(10 11 14 / 0.9);
+  background: rgb(9 6 18 / 0.86);
   -webkit-backdrop-filter: blur(20px) saturate(140%);
   backdrop-filter: blur(20px) saturate(140%);
   view-transition-name: app-dock;
@@ -194,18 +208,28 @@ body:has(.app-ui) :focus-visible {
   color: var(--fg-1);
 }
 
-/* A short bar above the active tab; it slides between tabs on navigation. */
+/* A lit pill behind the active icon; it glides between tabs on navigation. */
 .app-ui .bottom-nav__link--active::before {
   position: absolute;
-  top: -0.3125rem;
+  top: 0.125rem;
   left: 50%;
-  width: 1.25rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--accent);
+  z-index: -1;
+  width: 3.25rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgb(139 92 246 / 0.34), rgb(180 140 255 / 0.16));
+  box-shadow: inset 0 0 0 1px rgb(196 181 253 / 0.22), 0 6px 18px -6px rgb(139 92 246 / 0.7);
   content: "";
   transform: translateX(-50%);
   view-transition-name: dock-mark;
+}
+
+.app-ui .bottom-nav__link--active svg {
+  color: #e9ddff;
+}
+
+.app-ui .bottom-nav__link {
+  isolation: isolate;
 }
 
 .app-ui .bottom-nav__label {
@@ -222,29 +246,31 @@ body:has(.app-ui) :focus-visible {
   }
 
   ::view-transition-group(dock-mark) {
-    animation-duration: var(--dur-enter);
-    animation-timing-function: var(--ease-ink);
+    animation-duration: var(--dur-spring);
+    animation-timing-function: var(--spring);
   }
 
   html[data-route-transition="true"]::view-transition-old(root) {
-    animation: ink-route-out 160ms var(--ease-ink) both;
+    animation: ink-route-out 180ms var(--ease-ink) both;
   }
 
   html[data-route-transition="true"]::view-transition-new(root) {
-    animation: ink-route-in 320ms var(--ease-ink) both;
+    animation: ink-route-in 460ms var(--ease-ink) both;
   }
 }
 
 @keyframes ink-route-out {
   to {
     opacity: 0;
+    transform: scale(0.985);
+    filter: blur(2px);
   }
 }
 
 @keyframes ink-route-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(14px) scale(0.99);
   }
 }
 
