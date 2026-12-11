@@ -79,7 +79,7 @@ export function BodyRings({ data }: { data: AnalyticsBundleDTO | null }) {
   ];
 
   return (
-    <section className="ink-panel an-body ink-enter" style={{ "--i": 4 } as CSSProperties}>
+    <section className="ink-panel an-body ink-enter" style={{ "--i": 5 } as CSSProperties}>
       <CardHead icon={<Activity className="h-4 w-4" aria-hidden />} title={t("analytics.weekly_score.body")} />
       <ul className="an-body__rings">
         {rings.map((r, i) => (
@@ -127,7 +127,7 @@ export function NutritionCard({ data }: { data: AnalyticsBundleDTO | null }) {
     .join(", ");
 
   return (
-    <section className="ink-panel an-food ink-enter" style={{ "--i": 5 } as CSSProperties}>
+    <section className="ink-panel an-food ink-enter" style={{ "--i": 3 } as CSSProperties}>
       <CardHead icon={<Utensils className="h-4 w-4" aria-hidden />} title={t("analytics.weekly_score.food")} />
       <div className="an-food__top">
         <div className="min-w-0 flex-1">

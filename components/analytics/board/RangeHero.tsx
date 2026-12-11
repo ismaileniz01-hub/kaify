@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowDown, ArrowUp, ChevronRight, Dumbbell, Flame, Sparkles, Target } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronRight, Dumbbell, Flame, Footprints, Sparkles, Target } from "lucide-react";
 import { Ring } from "@/components/app-ui/Ring";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
@@ -11,7 +11,8 @@ import {
   type AnalyticsRange,
   type RangeView,
 } from "@/lib/analytics/range-view";
-import type { AnalyticsDailyDTO, WeeklyFitnessScoreDTO } from "@/lib/services/analytics.service";
+import { netOfSteps, stepCalories } from "@/lib/analytics/step-energy";
+import type { AnalyticsDailyDTO, WeeklyFitnessScoreDTO, WeeklyStepsDTO } from "@/lib/services/analytics.service";
 import { AreaChart } from "./AreaChart";
 import { stripTrendArrow } from "./trend";
 
@@ -55,8 +56,8 @@ function Hills() {
 }
 
 /**
- * The calories at the top of the board: the picked day's intake over its
- * budget with what is left, the range's average against the period before,
+ * The calories at the top of the board: the picked day's intake, less what
+ * its steps burned, over its budget with what is left, the range's average against the period before,
  * and the intake curve (today's ring on the day view).
  */
 export function RangeHero({
@@ -64,11 +65,13 @@ export function RangeHero({
   view,
   previous,
   today,
+  steps,
 }: {
   range: AnalyticsRange;
   view: RangeView;
   previous: RangeView | null;
   today: AnalyticsDailyDTO | null;
+  steps: WeeklyStepsDTO;
 }) {
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
@@ -79,7 +82,10 @@ export function RangeHero({
   const point = view.points[index];
   const isToday = isDay || index === last;
 
-  const consumed = isToday && today ? today.caloriesConsumed : (point?.consumed ?? null);
+  const eaten = isToday && today ? today.caloriesConsumed : (point?.consumed ?? null);
+  const daySteps = isToday && today ? today.steps : (steps.find((d) => d.date === point?.date)?.steps ?? 0);
+  const walked = stepCalories(daySteps, today?.weightKg);
+  const consumed = eaten == null ? null : netOfSteps(eaten, walked);
   const goal = isToday && today ? today.calorieGoal : (point?.goal ?? view.goal);
   const left = consumed != null && goal > 0 ? goal - consumed : null;
 
@@ -117,6 +123,17 @@ export function RangeHero({
           </span>
         ) : null}
       </p>
+      {eaten != null && walked > 0 ? (
+        <p className="an-hero__net">
+          <span>
+            {t("analytics.history.eaten")} <span className="an-num">{fmt(eaten)}</span>
+          </span>
+          <span className="an-hero__walk">
+            <Footprints className="h-3.5 w-3.5" aria-hidden />
+            {t("analytics.steps")} <span className="an-num">−{fmt(walked)}</span>
+          </span>
+        </p>
+      ) : null}
       <p className="an-hero__compare">
         {compare ? (
           <>
@@ -162,6 +179,10 @@ export function RangeHero({
             <div>
               <dt className="ink-meta">{t("analytics.history.workout_burn")}</dt>
               <dd className="ink-figure ink-figure--md an-hero__burn">{today ? fmt(today.caloriesBurned) : "—"}</dd>
+            </div>
+            <div>
+              <dt className="ink-meta">{t("analytics.steps")}</dt>
+              <dd className="ink-figure ink-figure--md an-hero__walk">−{fmt(walked)}</dd>
             </div>
             <div>
               <dt className="ink-meta">{t("analytics.history.maintenance")}</dt>
@@ -283,11 +304,11 @@ export function GoalInsight({ score, onOpen }: { score: WeeklyFitnessScoreDTO | 
     </>
   );
   return onOpen ? (
-    <button type="button" className="ink-panel an-insight ink-press ink-enter" style={{ "--i": 3 } as CSSProperties} onClick={onOpen}>
+    <button type="button" className="ink-panel an-insight ink-press ink-enter" style={{ "--i": 4 } as CSSProperties} onClick={onOpen}>
       {body}
     </button>
   ) : (
-    <section className="ink-panel an-insight ink-enter" style={{ "--i": 3 } as CSSProperties}>
+    <section className="ink-panel an-insight ink-enter" style={{ "--i": 4 } as CSSProperties}>
       {body}
     </section>
   );

@@ -199,6 +199,27 @@
   color: #ff7b7b;
 }
 
+.an-hero__net {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.875rem;
+  margin: 0.5rem 0 0;
+  color: var(--fg-2);
+  font-size: 0.875rem;
+}
+
+.an-hero__walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  color: #ffb547;
+}
+
+.an-hero__walk .an-num {
+  color: inherit;
+}
+
 .an-hero__compare {
   display: flex;
   flex-wrap: wrap;

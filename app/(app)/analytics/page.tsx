@@ -140,15 +140,15 @@ export default function AnalyticsPage() {
           ]}
         />
 
-        <RangeHero range={range} view={view} previous={previous} today={today} />
+        <RangeHero range={range} view={view} previous={previous} today={today} steps={data?.weeklySteps ?? []} />
 
         <RangeStats range={range} view={view} previous={previous} today={today} />
+
+        <NutritionCard data={data} />
 
         <GoalInsight score={data?.weeklyScore} />
 
         <BodyRings data={data} />
-
-        <NutritionCard data={data} />
 
         <StepsBars data={data} range={range} />
 
