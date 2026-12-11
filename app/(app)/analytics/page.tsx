@@ -1,7 +1,7 @@
 "use client";
 
 import { CalendarDays, ChevronRight, RefreshCw, Target } from "lucide-react";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { BodyCard, NutritionCard } from "@/components/analytics/board/BodyCards";
 import { StepsCard } from "@/components/analytics/board/StepsCard";
 import { GoalInsight, RangeHero, RangeStats } from "@/components/analytics/board/RangeHero";
@@ -38,7 +38,7 @@ export default function AnalyticsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [goalsOpen, setGoalsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [range, setRange] = useState<AnalyticsRange>("week");
+  const [range, setRange] = useState<AnalyticsRange>("day");
 
   useEffect(() => {
     setData((current) => current ?? readAnalyticsCache());
@@ -147,25 +147,29 @@ export default function AnalyticsPage() {
           ]}
         />
 
-        <RangeHero range={range} view={view} previous={previous} today={today} />
+        {/* Keyed by range: switching Day, Week or Month plays the board in
+            again as on opening, and the cards below wait for a scroll. */}
+        <Fragment key={range}>
+          <RangeHero range={range} view={view} previous={previous} today={today} />
 
-        <NutritionCard data={data} range={range} view={view} />
+          <NutritionCard data={data} range={range} view={view} />
 
-        <RangeStats range={range} view={view} previous={previous} today={today} />
+          <RangeStats range={range} view={view} previous={previous} today={today} />
 
-        {range !== "month" ? <GoalInsight score={data?.weeklyScore} /> : null}
+          {range !== "month" ? <GoalInsight score={data?.weeklyScore} /> : null}
 
-        <BodyCard data={data} />
+          <BodyCard data={data} />
 
-        <StepsCard data={data} range={range} view={view} previous={previous} />
+          <StepsCard data={data} range={range} view={view} previous={previous} />
 
-        {range === "week" ? (
-          <WeekLedger
-            days={history}
-            calorieGoal={today?.calorieGoal ?? 2100}
-            maintenanceCalories={today?.maintenanceCalories}
-          />
-        ) : null}
+          {range === "week" ? (
+            <WeekLedger
+              days={history}
+              calorieGoal={today?.calorieGoal ?? 2100}
+              maintenanceCalories={today?.maintenanceCalories}
+            />
+          ) : null}
+        </Fragment>
 
         {isAuthenticated &&
           (goalsOpen ? (
