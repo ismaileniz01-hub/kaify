@@ -1,0 +1,189 @@
+/* Sending and receiving in a coach chat.
+   Send: the arrow flies up and comes back from below, a ring spreads from
+   the button, the bubble springs up into place and a sheen crosses it.
+   Receive: the coach's bubble opens out of a blur from the avatar side, its
+   frame breathes in the coach's colour while they write, and it glows once
+   when the reply has landed. The bubble entrances keep the "message-in"
+   names the row listens for to drop its enter flag, and end last, so the
+   sheen and glow finish with them. */
+
+/* ---------- Send button ---------- */
+
+.chat-composer .chat-send {
+  position: relative;
+}
+
+.chat-composer .chat-send-burst svg {
+  animation: chat-arrow-fly 440ms var(--ease-ink);
+}
+
+.chat-composer .chat-send-burst::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--chat-accent, var(--accent));
+  border-radius: inherit;
+  pointer-events: none;
+  content: "";
+  animation: chat-send-ring 560ms ease-out both;
+}
+
+@keyframes chat-arrow-fly {
+  45% {
+    opacity: 0;
+    translate: 0 -140%;
+  }
+
+  46% {
+    opacity: 0;
+    translate: 0 140%;
+  }
+}
+
+@keyframes chat-send-ring {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+
+  to {
+    opacity: 0;
+    scale: 1.8;
+  }
+}
+
+/* ---------- The user's bubble ---------- */
+
+.app-ui .animate-message--user {
+  transform-origin: 100% 100%;
+  animation: message-in-user-spring 640ms var(--spring) 40ms both;
+}
+
+[dir="rtl"] .app-ui .animate-message--user {
+  transform-origin: 0 100%;
+}
+
+/* One sheen across the bubble as it settles. */
+.app-ui .animate-message--user::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / 0.32) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  pointer-events: none;
+  content: "";
+  animation: chat-bubble-sheen 460ms var(--ease-ink) 200ms both;
+}
+
+@keyframes message-in-user-spring {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.84);
+  }
+
+  35% {
+    opacity: 1;
+  }
+}
+
+@keyframes chat-bubble-sheen {
+  from {
+    background-position: 120% 0;
+  }
+
+  to {
+    background-position: -120% 0;
+  }
+}
+
+/* ---------- The coach's bubble ---------- */
+
+.app-ui .animate-message--coach {
+  transform-origin: 0 100%;
+  animation: message-in-coach-bloom 620ms var(--spring) both;
+}
+
+[dir="rtl"] .app-ui .animate-message--coach {
+  transform-origin: 100% 100%;
+}
+
+@keyframes message-in-coach-bloom {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(14px) scale(0.78);
+  }
+
+  40% {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+
+/* While the coach writes, the frame breathes in their colour… */
+.chat-bubble[data-side="coach"][aria-busy="true"]::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--coach-c, var(--accent)) 70%, transparent),
+    0 0 18px color-mix(in srgb, var(--coach-c, var(--accent)) 35%, transparent);
+  pointer-events: none;
+  content: "";
+  animation: chat-writing-breathe 1.4s ease-in-out infinite alternate;
+}
+
+/* …and glows once when the reply has landed. */
+.chat-bubble--landed[data-side="coach"]::after {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--coach-c, var(--accent)) 80%, transparent),
+    0 0 26px color-mix(in srgb, var(--coach-c, var(--accent)) 45%, transparent);
+  pointer-events: none;
+  content: "";
+  animation: chat-landed-glow 1100ms var(--ease-ink) both;
+}
+
+@keyframes chat-writing-breathe {
+  from {
+    opacity: 0.25;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes chat-landed-glow {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/* The "preparing" dots glow in the coach's colour. */
+.chat-bubble[data-side="coach"] .typing-dot {
+  box-shadow: 0 0 8px color-mix(in srgb, var(--coach-c, var(--accent)) 70%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-composer .chat-send-burst svg,
+  .chat-composer .chat-send-burst::after,
+  .app-ui .animate-message--user,
+  .app-ui .animate-message--user::after,
+  .app-ui .animate-message--coach,
+  .chat-bubble[data-side="coach"][aria-busy="true"]::after,
+  .chat-bubble--landed[data-side="coach"]::after {
+    animation: none;
+  }
+
+  .chat-composer .chat-send-burst::after,
+  .app-ui .animate-message--user::after,
+  .chat-bubble--landed[data-side="coach"]::after {
+    opacity: 0;
+  }
+}

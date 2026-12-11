@@ -176,6 +176,9 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 isTyping ? "min-h-[2.75rem]" : ""
               } ${
                 isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
+              } ${
+                // A reply that arrived this session glows once as it lands.
+                isCoach && msg.fresh && !msg.streaming ? "chat-bubble--landed" : ""
               }`}
               onAnimationEnd={(event) => {
                 if (!msg.enter) return;

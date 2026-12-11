@@ -23,6 +23,7 @@ import "../styles/app/home.css";
 import "../styles/app/chat.css";
 import "../styles/app/messages-effects.css";
 import "../styles/app/chat-thread.css";
+import "../styles/app/chat-message-motion.css";
 import "../styles/app/streak.css";
 import "../styles/app/streak-road.css";
 import "../styles/app/library.css";
