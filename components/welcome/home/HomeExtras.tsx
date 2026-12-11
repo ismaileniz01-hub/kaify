@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type CSSProperties, type MouseEvent } from "react";
-import { Camera, Check, Droplet, Dumbbell } from "lucide-react";
+import { Camera, Check, Dumbbell, ScanLine } from "lucide-react";
 import { apiGet } from "@/lib/api/client";
 import { setChatDraft } from "@/lib/chat/alex-draft";
 import { splitReplyQuote } from "@/lib/chat/reply-quote";
@@ -15,10 +15,6 @@ import { hapticImpact } from "@/lib/native/haptics";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
-
-function reducedMotion(): boolean {
-  return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 /** The part of the day, known only after mount so server and client agree. */
 export function useDaypart(): Daypart | null {
@@ -32,60 +28,30 @@ export function useDaypart(): Daypart | null {
   return part;
 }
 
-/** A drop of water from the button into the water ring. */
-function flyDrop(from: Element) {
-  const ring = document.querySelector(".hm-pulse .ink-ring");
-  if (!ring || reducedMotion()) return 0;
-  const a = from.getBoundingClientRect();
-  const b = ring.getBoundingClientRect();
-  const drop = document.createElement("span");
-  drop.className = "hm-drop";
-  drop.setAttribute("aria-hidden", "true");
-  drop.style.left = `${a.left + a.width / 2}px`;
-  drop.style.top = `${a.top + a.height / 2}px`;
-  document.body.appendChild(drop);
-  const dx = b.left + b.width / 2 - (a.left + a.width / 2);
-  const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  const run = drop.animate(
-    [
-      { transform: "translate(-50%, -50%) scale(0.6)", opacity: 0 },
-      { transform: `translate(calc(-50% + ${dx * 0.45}px), calc(-50% + ${dy * 0.7}px)) scale(1.15)`, opacity: 1, offset: 0.55 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.3)`, opacity: 0 },
-    ],
-    { duration: 620, easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
-  );
-  run.onfinish = () => drop.remove();
-  ring.classList.remove("hm-ring--sip");
-  void (ring as HTMLElement).offsetWidth;
-  ring.classList.add("hm-ring--sip");
-  return 560;
-}
-
 /**
- * One tap to the coach who logs it: water and a finished workout open the
- * chat with a ready draft (you still press send), the meal opens Maya's camera.
+ * One tap to the coach who handles it: a body scan opens Leo's photo picker,
+ * a meal opens Maya's, and a finished workout opens Alex with a ready draft
+ * (you still press send).
  */
 export function QuickLog() {
   const { t } = useLang();
   const router = useRouter();
 
-  const go = (event: MouseEvent<HTMLElement>, href: string, draft?: { coach: ContactId; text: string }, drop = false) => {
+  const go = (event: MouseEvent<HTMLElement>, href: string, draft?: { coach: ContactId; text: string }) => {
     event.preventDefault();
     void hapticImpact("light");
     if (draft) setChatDraft(draft.coach, draft.text);
-    const wait = drop ? flyDrop(event.currentTarget) : 0;
-    window.setTimeout(() => router.push(href), wait);
+    router.push(href);
   };
 
   const items = [
     {
-      key: "water",
-      icon: Droplet,
-      label: t("home.quick.water"),
-      href: "/chat/maya",
-      coach: "maya" as const,
-      onClick: (e: MouseEvent<HTMLElement>) =>
-        go(e, "/chat/maya", { coach: "maya", text: t("home.quick.water_draft") }, true),
+      key: "scan",
+      icon: ScanLine,
+      label: t("home.quick.scan"),
+      href: "/chat/leo?camera=1",
+      coach: "leo" as const,
+      onClick: (e: MouseEvent<HTMLElement>) => go(e, "/chat/leo?camera=1"),
     },
     {
       key: "meal",
@@ -135,7 +101,6 @@ const CHECK_TITLES: Record<ChecklistKind, string> = {
   check_in: "home.today_job.check_in.title",
   meal: "home.today_job.meal.title",
   workout: "home.today_job.workout.title",
-  water: "home.today_job.water.title",
 };
 
 /** Today's four basics under the job card; done ones are struck through. */

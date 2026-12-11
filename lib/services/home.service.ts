@@ -176,7 +176,10 @@ export async function getHomeCoreData(
     goalsConfigured,
     mealLogged: (todayNutrition?.caloriesConsumed ?? 0) > 0,
     workoutLogged: (todayNutrition?.workoutsCompleted ?? 0) > 0,
-    waterLogged: (todayNutrition?.waterLiters ?? 0) > 0,
+    calorieShare:
+      todayNutrition && todayNutrition.calorieGoal > 0
+        ? todayNutrition.caloriesConsumed / todayNutrition.calorieGoal
+        : null,
     inactivityDays,
   });
 
@@ -310,7 +313,7 @@ export async function getFastHomeData(
       goalsConfigured,
       mealLogged: calories > 0,
       workoutLogged: Number(todayRow?.workouts_completed ?? 0) > 0,
-      waterLogged: Number(todayRow?.water_liters ?? 0) > 0,
+      calorieShare: calorieGoal > 0 ? calories / calorieGoal : null,
       inactivityDays: daysSince(
         streak.lastCheckInDate ? `${streak.lastCheckInDate}T00:00:00Z` : null,
       ),

@@ -27,7 +27,8 @@ export function resolveTodayJob(input: {
   goalsConfigured: boolean;
   mealLogged?: boolean;
   workoutLogged?: boolean;
-  waterLogged?: boolean;
+  /** Calories logged today as a share of the goal (0–1+). */
+  calorieShare?: number | null;
   inactivityDays?: number | null;
 }): TodayJob {
   if ((input.inactivityDays ?? 0) >= 7 && !input.checkedInToday) {
@@ -76,13 +77,15 @@ export function resolveTodayJob(input: {
       ctaKey: "home.today_job.workout.cta",
     };
   }
-  if (!input.waterLogged) {
+  // The day's meals are rarely all in yet: until most of the calorie goal
+  // is logged, the next meal is the thing to log.
+  if ((input.calorieShare ?? 1) < 0.8) {
     return {
-      kind: "log_water",
+      kind: "log_meal",
       href: "/chat/maya",
-      titleKey: "home.today_job.water.title",
-      bodyKey: "home.today_job.water.body",
-      ctaKey: "home.today_job.water.cta",
+      titleKey: "home.today_job.meal.title",
+      bodyKey: "home.today_job.meal.body",
+      ctaKey: "home.today_job.meal.cta",
     };
   }
   return {

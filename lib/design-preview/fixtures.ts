@@ -165,7 +165,7 @@ export const PREVIEW_HOME: HomeDTO = {
     goalsConfigured: true,
     mealLogged: true,
     workoutLogged: true,
-    waterLogged: false,
+    calorieShare: PREVIEW_TODAY.caloriesConsumed / PREVIEW_TODAY.calorieGoal,
   }),
   weeklyReview: resolveWeeklyReview({
     workouts: 4,

@@ -23,7 +23,6 @@ const JOB_CHECK: Partial<Record<TodayJob["kind"], ChecklistKind>> = {
   check_in: "check_in",
   log_meal: "meal",
   log_workout: "workout",
-  log_water: "water",
 };
 
 /** Which coach owns each kind of daily job (drives the coach dot). */
@@ -85,16 +84,25 @@ export function TodayJobCard({
 }
 
 const RING_COLORS = {
-  calories: ["#3ddc97", "#5ee8c0"],
-  protein: ["#ff6b8a", "#ff9aae"],
-  water: ["#5aa9ff", "#8cc6ff"],
-  workouts: ["#ff8a3d", "#ffb37a"],
+  calories: ["#3ddc97", "#7af0c4"],
+  protein: ["#ff7aa2", "#ffb0c8"],
+  water: ["#5aa9ff", "#9fd0ff"],
+  workouts: ["#ffb547", "#ffd590"],
 } as const;
 
+type Tile = {
+  key: "steps" | "protein" | "water" | "workouts";
+  label: string;
+  value: string;
+  unit: string;
+  share: number | null;
+};
+
 /**
- * Today's pulse: nested rings for calories, protein, water and training
- * (one calorie ring until today's numbers are known), steps and streak
- * beside them, a legend and the last seven days below.
+ * Today's pulse. Rings for calories, protein, water and weekly workouts
+ * (one calorie ring until today's numbers are known); calories and the
+ * streak beside them; steps, protein, water and workouts as tiles below;
+ * the last seven days at the bottom.
  */
 export function TodayFigures({
   stats,
@@ -119,68 +127,68 @@ export function TodayFigures({
   const goal = stats?.goalPercent ?? null;
   const stepCount = steps ?? stats?.steps ?? null;
   const streak = stats?.streak ?? null;
-  const legend = today
+  const workoutsDone = weekWorkouts ?? today?.workouts ?? 0;
+
+  const tracks = today
     ? [
-        { key: "calories", label: t("analytics.calories"), value: `${whole(today.calories)} / ${whole(today.calorieGoal)}`, unit: "kcal", share: share(today.calories, today.calorieGoal) },
+        { value: share(today.calories, today.calorieGoal), colors: [...RING_COLORS.calories] as [string, string] },
+        { value: share(today.proteinG, today.proteinGoalG), colors: [...RING_COLORS.protein] as [string, string] },
+        { value: share(today.waterLiters, today.waterGoalLiters), colors: [...RING_COLORS.water] as [string, string] },
+        { value: share(workoutsDone, today.workoutsTarget), colors: [...RING_COLORS.workouts] as [string, string] },
+      ]
+    : [{ value: goal == null ? null : goal / 100, colors: [...RING_COLORS.calories] as [string, string] }];
+
+  const tiles: Tile[] = today
+    ? [
+        { key: "steps", label: t("analytics.steps"), value: stepCount == null ? "—" : whole(stepCount), unit: "", share: null },
         { key: "protein", label: t("analytics.protein"), value: `${whole(today.proteinG)} / ${whole(today.proteinGoalG)}`, unit: "g", share: share(today.proteinG, today.proteinGoalG) },
         { key: "water", label: t("analytics.water"), value: `${tenths(today.waterLiters)} / ${tenths(today.waterGoalLiters)}`, unit: "L", share: share(today.waterLiters, today.waterGoalLiters) },
-        { key: "workouts", label: t("analytics.workouts_week"), value: `${whole(weekWorkouts ?? today.workouts)} / ${whole(today.workoutsTarget)}`, unit: "", share: share(weekWorkouts ?? today.workouts, today.workoutsTarget) },
-      ] as const
-    : null;
-  const tracks = legend
-    ? legend.map((row) => ({ value: row.share, colors: [...RING_COLORS[row.key]] as [string, string], label: row.label }))
-    : [{ value: goal == null ? null : goal / 100, colors: ["#3ddc97", "#5ee8c0"] as [string, string] }];
+        { key: "workouts", label: t("analytics.workouts_week"), value: `${whole(workoutsDone)} / ${whole(today.workoutsTarget)}`, unit: "", share: share(workoutsDone, today.workoutsTarget) },
+      ]
+    : [{ key: "steps", label: t("analytics.steps"), value: stepCount == null ? "—" : whole(stepCount), unit: "", share: null }];
 
   return (
     <section className="ink-panel hm-pulse hm-pulse--rich ink-enter" style={{ "--i": 2 } as CSSProperties} aria-label={t("home.goal")}>
       <div className="hm-pulse__top">
-      <Ring
-        size={legend ? 148 : 128}
-        stroke={legend ? 8 : 13}
-        gap={legend ? 3 : 4}
-        delayMs={420}
-        tracks={tracks}
-      >
-        <Figure value={goal} format={whole} size={legend ? "md" : "lg"} unit="%" />
-        {legend ? null : <span className="ink-meta mt-1">{t("home.goal")}</span>}
-      </Ring>
-      <dl className="hm-pulse__stats">
-        <div className="hm-pulse__stat" data-coach="alex">
-          <dt className="ink-meta an-tag">
-            <span className="ink-dot" data-coach="alex" />
-            {t("analytics.steps")}
-          </dt>
-          <dd>
-            <Figure value={stepCount} format={whole} size="lg" />
-          </dd>
-        </div>
-        <div className="hm-pulse__stat" data-coach="kai">
-          <dt className="ink-meta an-tag">
-            <Flame key={flameBurst} className={`hm-pulse__flame${flameBurst ? " hm-pulse__flame--burst" : ""}`} aria-hidden />
-            {t("nav.streak")}
-          </dt>
-          <dd>
-            <Figure value={streak} format={whole} size="lg" unit={t("home.day")} />
-          </dd>
-        </div>
-      </dl>
-      </div>
-      {legend ? (
-        <dl className="hm-legend">
-          {legend.map((row, i) => (
-            <div key={row.key} className="hm-legend__row" data-ring={row.key} style={{ "--i": i } as CSSProperties}>
-              <dt className="ink-meta">
-                <span className="hm-legend__swatch" aria-hidden />
-                {row.label}
-              </dt>
-              <dd>
-                {row.value}
-                {row.unit ? <span className="hm-legend__unit"> {row.unit}</span> : null}
-              </dd>
-            </div>
-          ))}
+        <Ring size={today ? 148 : 128} stroke={today ? 8 : 13} gap={today ? 3 : 4} delayMs={420} tracks={tracks}>
+          <Figure value={goal} format={whole} size={today ? "md" : "lg"} unit="%" />
+          {today ? null : <span className="ink-meta mt-1">{t("home.goal")}</span>}
+        </Ring>
+        <dl className="hm-pulse__stats">
+          <div className="hm-stat" data-tone="calories">
+            <dt className="ink-meta">{t("analytics.calories")}</dt>
+            <dd>
+              <Figure value={today?.calories ?? null} format={whole} size="lg" />
+              {today ? <span className="hm-stat__of">/ {whole(today.calorieGoal)} kcal</span> : null}
+            </dd>
+          </div>
+          <div className="hm-stat" data-tone="streak">
+            <dt className="ink-meta">
+              <Flame key={flameBurst} className={`hm-pulse__flame${flameBurst ? " hm-pulse__flame--burst" : ""}`} aria-hidden />
+              {t("nav.streak")}
+            </dt>
+            <dd>
+              <Figure value={streak} format={whole} size="lg" unit={t("home.day")} />
+            </dd>
+          </div>
         </dl>
-      ) : null}
+      </div>
+      <dl className="hm-tiles">
+        {tiles.map((tile, i) => (
+          <div key={tile.key} className="hm-tile" data-tone={tile.key} style={{ "--i": i } as CSSProperties}>
+            <dt className="ink-meta">{tile.label}</dt>
+            <dd>
+              {tile.value}
+              {tile.unit ? <span className="hm-tile__unit"> {tile.unit}</span> : null}
+            </dd>
+            {tile.share != null ? (
+              <span className="hm-tile__bar" aria-hidden>
+                <span style={{ width: `${Math.round(tile.share * 100)}%` }} />
+              </span>
+            ) : null}
+          </div>
+        ))}
+      </dl>
       {week ? <WeekStrip dots={week} /> : null}
     </section>
   );

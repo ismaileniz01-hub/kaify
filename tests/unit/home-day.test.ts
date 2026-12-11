@@ -24,14 +24,14 @@ describe("home day helpers", () => {
 
   it("ticks the basics from today's numbers", () => {
     expect(todayChecklist({ checkedIn: true, today: null }).map((i) => i.done)).toEqual([
-      true, false, false, false,
+      true, false, false,
     ]);
     const today = {
       calories: 300, calorieGoal: 2000, proteinG: 0, proteinGoalG: 120,
       waterLiters: 0.5, waterGoalLiters: 2.5, workouts: 0, workoutsTarget: 4,
     };
     expect(todayChecklist({ checkedIn: false, today }).map((i) => i.done)).toEqual([
-      false, true, false, true,
+      false, true, false,
     ]);
   });
 

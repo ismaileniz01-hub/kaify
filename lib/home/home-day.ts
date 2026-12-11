@@ -45,9 +45,9 @@ export function weekStrip(
   });
 }
 
-export type ChecklistKind = "check_in" | "meal" | "workout" | "water";
+export type ChecklistKind = "check_in" | "meal" | "workout";
 
-/** Today's four basics and whether each is already done. */
+/** Today's three basics and whether each is already done. */
 export function todayChecklist(input: {
   checkedIn: boolean;
   today: HomeTodayDTO | null | undefined;
@@ -57,7 +57,6 @@ export function todayChecklist(input: {
     { kind: "check_in", done: input.checkedIn },
     { kind: "meal", done: (t?.calories ?? 0) > 0 },
     { kind: "workout", done: (t?.workouts ?? 0) > 0 },
-    { kind: "water", done: (t?.waterLiters ?? 0) > 0 },
   ];
 }
 
