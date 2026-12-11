@@ -186,7 +186,38 @@
   }
 }
 
+/* The columns, the average line and the bubble wait until the card is seen. */
+.an-steps .an-steps__fill,
+.an-steps .an-steps__bubble {
+  animation-play-state: paused;
+}
+
+.an-steps[data-seen] .an-steps__fill,
+.an-steps[data-seen] .an-steps__bubble {
+  animation-play-state: running;
+}
+
+.an-steps__avg-line {
+  transform-origin: left center;
+  scale: 0 1;
+}
+
+.an-steps[data-seen] .an-steps__avg-line {
+  animation: an-line-draw 900ms var(--ease-ink) 650ms forwards;
+}
+
+@keyframes an-line-draw {
+  to {
+    scale: 1 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .an-steps__avg-line {
+    animation: none !important;
+    scale: none;
+  }
+
   .an-steps__fill,
   .an-steps__bubble {
     animation: none;

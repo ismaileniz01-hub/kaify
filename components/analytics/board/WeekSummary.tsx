@@ -9,7 +9,10 @@ import type { CalorieDayDTO } from "@/lib/services/analytics.service";
 
 const LB_PER_KG = 2.205;
 
-/** The week's calorie budget and energy balance, as a short ledger. */
+/**
+ * The week's energy balance, as a short ledger: eaten, burned and the net.
+ * The budget itself is the figure at the top of the board.
+ */
 export function WeekLedger({
   days,
   calorieGoal,
@@ -22,7 +25,6 @@ export function WeekLedger({
   const { t, lang, unit } = useLang();
   const s = summarizeWeeklyEnergy(days, { calorieGoal, maintenanceCalories });
   const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
-  const budgetPct = s.budgetTargetToDate > 0 ? Math.min(100, (s.consumed / s.budgetTargetToDate) * 100) : 0;
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${fmt(Math.abs(n))}`;
   const estimate = s.estimatedWeightChangeKg;
@@ -55,21 +57,10 @@ export function WeekLedger({
 
       <dl className="an-ledger__rows">
         <div className="an-ledger__row">
-          <dt>{t("analytics.weekly_energy.budget_title")}</dt>
+          <dt>{t("analytics.weekly_energy.eaten")}</dt>
           <dd>
             <span className="ink-figure ink-figure--sm">{fmt(s.consumed)}</span>
-            <span className="an-ledger__of"> / {fmt(s.budgetTargetToDate)} kcal</span>
-          </dd>
-        </div>
-        <div className="an-meter" data-tone={s.over > 0 ? "warn" : "good"} aria-hidden>
-          <span className="an-meter__fill" style={{ "--meter": `${budgetPct}%` } as CSSProperties} />
-        </div>
-        <div className="an-ledger__row">
-          <dt />
-          <dd className="an-ledger__note" data-tone={s.over > 0 ? "warn" : "good"}>
-            {s.over > 0
-              ? t("analytics.weekly_energy.over", { value: fmt(s.over) })
-              : t("analytics.weekly_energy.remaining", { value: fmt(s.remaining) })}
+            <span className="an-ledger__of"> kcal</span>
           </dd>
         </div>
         <div className="an-ledger__row">
@@ -81,7 +72,7 @@ export function WeekLedger({
         </div>
         <div className="an-ledger__row">
           <dt>{t("analytics.weekly_energy.net")}</dt>
-          <dd>
+          <dd className="an-ledger__net" data-sign={s.energyBalance > 0 ? "plus" : s.energyBalance < 0 ? "minus" : undefined}>
             <span className="ink-figure ink-figure--sm">{signed(s.energyBalance)}</span>
             <span className="an-ledger__of"> kcal</span>
           </dd>

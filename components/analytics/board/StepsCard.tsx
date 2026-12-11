@@ -2,10 +2,12 @@
 
 import { useState, type CSSProperties } from "react";
 import { Footprints } from "lucide-react";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { percentChange, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
+import { useTweenedNumber } from "@/components/app-ui/Figure";
 import { Trend } from "./RangeHero";
 
 function shiftDay(key: string, days: number): string {
@@ -51,12 +53,30 @@ export function StepsCard({
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const [picked, setPicked] = useState<{ range: AnalyticsRange; date: string } | null>(null);
+  const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
   const history = data?.weeklySteps ?? [];
   const today = data?.today.entryDate ?? view.points.at(-1)?.date ?? "";
 
+  const byDate = new Map(history.map((d) => [d.date, d.steps]));
+  if (data?.today.steps) byDate.set(today, Math.max(byDate.get(today) ?? 0, data.today.steps));
+  const days = today ? chartDays(range, view, today, byDate) : [];
+  const counted = days.filter((d): d is { date: string; steps: number } => d.steps != null);
+  const total = counted.reduce((sum, d) => sum + d.steps, 0);
+  const average = counted.length ? total / counted.length : 0;
+  const shown = range === "day" ? (byDate.get(today) ?? 0) : total;
+
+  const shownTween = useTweenedNumber(visible ? shown : null);
+
   if (!today || history.every((d) => d.steps <= 0)) {
     return (
-      <section className="ink-panel an-steps ink-enter" style={{ "--i": 6 } as CSSProperties}>
+      // Same element as the full card, so the scroll observer stays attached
+      // when the data arrives.
+      <section
+        ref={ref}
+        className="ink-panel an-steps an-reveal ink-enter"
+        data-seen={visible ? "" : undefined}
+        style={{ "--i": 6 } as CSSProperties}
+      >
         <header className="an-card-head">
           <span className="an-card-head__icon">
             <Footprints className="h-4 w-4" aria-hidden />
@@ -67,14 +87,6 @@ export function StepsCard({
       </section>
     );
   }
-
-  const byDate = new Map(history.map((d) => [d.date, d.steps]));
-  if (data?.today.steps) byDate.set(today, Math.max(byDate.get(today) ?? 0, data.today.steps));
-  const days = chartDays(range, view, today, byDate);
-  const counted = days.filter((d): d is { date: string; steps: number } => d.steps != null);
-  const total = counted.reduce((sum, d) => sum + d.steps, 0);
-  const average = counted.length ? total / counted.length : 0;
-  const shown = range === "day" ? (byDate.get(today) ?? 0) : total;
 
   const before = previous?.points.map((p) => byDate.get(p.date) ?? 0) ?? [];
   const beforeTotal = before.reduce((sum, n) => sum + n, 0);
@@ -95,7 +107,12 @@ export function StepsCard({
       : formatDate(`${date}T12:00:00`, lang, { weekday: "narrow" });
 
   return (
-    <section className="ink-panel an-steps ink-enter" style={{ "--i": 6 } as CSSProperties}>
+    <section
+      ref={ref}
+      className="ink-panel an-steps an-reveal ink-enter"
+      data-seen={visible ? "" : undefined}
+      style={{ "--i": 6 } as CSSProperties}
+    >
       <header className="an-card-head">
         <span className="an-card-head__icon an-steps__icon">
           <Footprints className="h-4 w-4" aria-hidden />
@@ -111,7 +128,7 @@ export function StepsCard({
       </header>
 
       <p className="an-steps__figure">
-        <span className="an-steps__num">{fmt(shown)}</span>
+        <span className="an-steps__num">{fmt(visible ? (shownTween ?? shown) : 0)}</span>
         <span className="an-steps__avg">
           {t("analytics.avg_steps")} {fmt(average)}
         </span>

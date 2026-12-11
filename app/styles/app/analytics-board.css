@@ -549,60 +549,130 @@
   font-weight: 650;
 }
 
-.an-body__rings {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
+/* ---------- Weight ---------- */
 
-.an-body__rings li {
+.an-weight {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.875rem;
 }
 
-.an-body__figure {
-  color: var(--fg-1);
-  font-family: var(--font-figure);
-  font-size: 1.0625rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 650;
-  line-height: 1;
+.an-weight__figure {
+  display: flex;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin: 0;
 }
 
-.an-body__figure small {
-  margin-left: 0.125rem;
+.an-weight__unit {
   color: var(--fg-2);
-  font-size: 0.6875rem;
+  font-size: 0.9375rem;
+  font-weight: 500;
 }
 
-.an-body__label {
-  margin-top: 0.25rem;
-  color: var(--fg-3);
-  font-size: 0.6875rem;
-}
-
-.an-body__note {
-  color: var(--fg-3);
-  font-size: 0.75rem;
+.an-weight__trend {
+  margin-bottom: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.05);
+  color: var(--fg-2);
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
-  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
 }
 
-.an-body__note[data-tone="good"] {
+.an-weight__trend[data-tone="good"] {
+  background: color-mix(in srgb, var(--good) 14%, transparent);
   color: var(--good);
 }
 
-.an-body__note[data-tone="warn"] {
+.an-weight__trend[data-tone="warn"] {
+  background: color-mix(in srgb, var(--warn) 14%, transparent);
   color: var(--warn);
 }
 
-.an-body__rings li[data-ring="weight"] .ink-ring__track {
-  stroke: rgb(169 139 255 / 0.28);
+.an-weight__scans {
+  margin: 0.75rem 0 0;
+}
+
+/* A short ruler: ticks every half unit, a ghost line at the last weigh-in
+   and a glowing mark at today's weight. */
+.an-scale {
+  position: relative;
+  height: 3.5rem;
+  margin-top: 1rem;
+  direction: ltr;
+}
+
+.an-scale__ticks {
+  position: absolute;
+  inset: 0.75rem 0 1.25rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.an-scale__tick {
+  width: 2px;
+  height: 0.625rem;
+  border-radius: 2px;
+  background: rgb(220 212 245 / 0.16);
+}
+
+.an-scale__tick[data-major] {
+  height: 1.125rem;
+  background: rgb(220 212 245 / 0.32);
+}
+
+.an-scale__ghost {
+  position: absolute;
+  bottom: 1.25rem;
+  left: calc(var(--from) * 100%);
+  height: 1.75rem;
+  border-left: 2px dashed rgb(220 212 245 / 0.35);
+  translate: -1px 0;
+}
+
+.an-scale__mover {
+  position: absolute;
+  inset: 0 0 1.25rem;
+  pointer-events: none;
+}
+
+.an-scale__mark {
+  position: absolute;
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  height: 2.25rem;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #efe7ff, #9b7bff);
+  box-shadow: 0 0 14px rgb(169 139 255 / 0.85);
+}
+
+.an-scale__mark::before {
+  position: absolute;
+  top: -5px;
+  left: -3.5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 10px rgb(200 180 255 / 0.9);
+  content: "";
+}
+
+.an-scale__ends {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: space-between;
+  color: var(--fg-3);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .an-food__top {

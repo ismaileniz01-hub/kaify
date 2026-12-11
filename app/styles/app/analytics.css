@@ -111,15 +111,11 @@
   font-size: 0.75rem;
 }
 
-.an-ledger__note {
-  font-size: 0.75rem;
-}
-
-.an-ledger__note[data-tone="good"] {
+.an-ledger__net[data-sign="minus"] .ink-figure {
   color: var(--good);
 }
 
-.an-ledger__note[data-tone="warn"] {
+.an-ledger__net[data-sign="plus"] .ink-figure {
   color: var(--warn);
 }
 

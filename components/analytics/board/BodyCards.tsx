@@ -3,12 +3,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Activity, Utensils } from "lucide-react";
 import { Figure } from "@/components/app-ui/Figure";
-import { Ring } from "@/components/app-ui/Ring";
+import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { RANGE_SPAN, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
-import { stripTrendArrow } from "./trend";
 
 const LB_PER_KG = 2.205;
 
@@ -25,78 +24,86 @@ function CardHead({ icon, title }: { icon: ReactNode; title: string }) {
   );
 }
 
-/** Weight, water and steps as three rings with the change under each. */
-export function BodyRings({ data }: { data: AnalyticsBundleDTO | null }) {
-  const { t, lang, unit } = useLang();
-  const today = data?.today ?? null;
-  const imperial = unit === "imperial";
-  const one = (n: number) => formatNumber(n, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-  const whole = (n: number) => formatNumber(Math.round(n), lang);
-  const weight = today?.weightKg != null ? Number(today.weightKg) * (imperial ? LB_PER_KG : 1) : null;
-  const trend = data?.weightTrendKg ?? null;
-  const week = (data?.weeklySteps ?? []).slice(-7);
-  const avgSteps = week.length ? week.reduce((sum, d) => sum + d.steps, 0) / week.length : 0;
-  const steps = today?.steps ?? 0;
-  const water = today?.waterLiters ?? 0;
-  const waterGoal = today?.waterGoalLiters ?? 0;
+/**
+ * Where the weight sits on a short scale: the last weigh-in as a ghost mark
+ * and today's mark gliding over from it when the card scrolls in.
+ */
+function WeightScale({ now, before, unit }: { now: number; before: number | null; unit: string }) {
+  const { lang } = useLang();
+  const { ref, visible } = useScrollReveal<HTMLDivElement>({ threshold: 0.4 });
+  const low = Math.floor(Math.min(now, before ?? now) - 1.5);
+  const high = Math.max(low + 4, Math.ceil(Math.max(now, before ?? now) + 1.5));
+  const at = (v: number) => (v - low) / (high - low);
+  const ticks = Array.from({ length: (high - low) * 2 + 1 }, (_, i) => low + i / 2);
+  return (
+    <div
+      ref={ref}
+      className="an-scale"
+      data-seen={visible ? "" : undefined}
+      style={{ "--from": at(before ?? now), "--to": at(now) } as CSSProperties}
+      aria-hidden
+    >
+      <div className="an-scale__ticks">
+        {ticks.map((v, i) => (
+          <span key={v} className="an-scale__tick" data-major={Number.isInteger(v) || undefined} style={{ "--i": i } as CSSProperties} />
+        ))}
+      </div>
+      {before != null ? <span className="an-scale__ghost" /> : null}
+      <span className="an-scale__mover">
+        <span className="an-scale__mark" />
+      </span>
+      <div className="an-scale__ends">
+        <span>
+          {formatNumber(low, lang)} {unit}
+        </span>
+        <span>
+          {formatNumber(high, lang)} {unit}
+        </span>
+      </div>
+    </div>
+  );
+}
 
-  const rings = [
-    {
-      key: "weight",
-      label: t("analytics.weight"),
-      value: null as number | null,
-      colors: ["#6d32e0", "#b79bff"] as [string, string],
-      figure: weight == null ? "—" : one(weight),
-      unit: imperial ? "lb" : "kg",
-      note:
-        trend == null
-          ? t("analytics.no_trend")
-          : trend === 0
-            ? t("analytics.weight_stable")
-            : `${trend < 0 ? "↓" : "↑"} ${one(Math.abs(trend) * (imperial ? LB_PER_KG : 1))}`,
-      tone: trend == null || trend === 0 ? "muted" : trend < 0 ? "good" : "warn",
-    },
-    {
-      key: "water",
-      label: t("analytics.hydration"),
-      value: ratio(water, waterGoal),
-      colors: ["#2b8fff", "#8fd0ff"] as [string, string],
-      figure: one(water),
-      unit: "L",
-      note: stripTrendArrow(t("analytics.hydration.trend", { percent: Math.round(ratio(water, waterGoal) * 100) })),
-      tone: "muted",
-    },
-    {
-      key: "steps",
-      label: t("analytics.steps"),
-      value: avgSteps > 0 ? ratio(steps, avgSteps) : null,
-      colors: ["#ff8a3d", "#ffc861"] as [string, string],
-      figure: whole(steps),
-      unit: "",
-      note: `${t("analytics.avg_steps")} ${whole(avgSteps)}`,
-      tone: "muted",
-    },
-  ];
+/** The weight, its change since the last weigh-in and the week's body scans. */
+export function BodyCard({ data }: { data: AnalyticsBundleDTO | null }) {
+  const { t, lang, unit } = useLang();
+  const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.2 });
+  const imperial = unit === "imperial";
+  const factor = imperial ? LB_PER_KG : 1;
+  const unitLabel = imperial ? "lb" : "kg";
+  const one = (n: number) => formatNumber(n, lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const kg = data?.today.weightKg;
+  const weight = kg != null ? Number(kg) * factor : null;
+  const trend = data?.weightTrendKg ?? null;
+  const change = trend == null ? null : trend * factor;
+  const scans = data?.weeklyScore.bodyScansCount ?? 0;
+  const tone = change == null || change === 0 ? "muted" : change < 0 ? "good" : "warn";
 
   return (
-    <section className="ink-panel an-body ink-enter" style={{ "--i": 5 } as CSSProperties}>
+    <section
+      ref={ref}
+      className="ink-panel an-body an-reveal ink-enter"
+      data-seen={visible ? "" : undefined}
+      style={{ "--i": 5 } as CSSProperties}
+    >
       <CardHead icon={<Activity className="h-4 w-4" aria-hidden />} title={t("analytics.weekly_score.body")} />
-      <ul className="an-body__rings">
-        {rings.map((r, i) => (
-          <li key={r.key} data-ring={r.key}>
-            <Ring size={92} stroke={7} delayMs={420 + i * 120} tracks={[{ value: r.value, colors: r.colors }]}>
-              <span className="an-body__figure">
-                {r.figure}
-                {r.unit ? <small>{r.unit}</small> : null}
-              </span>
-              <span className="an-body__label">{r.label}</span>
-            </Ring>
-            <span className="an-body__note" data-tone={r.tone}>
-              {r.note}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <div className="an-weight">
+        <p className="an-weight__figure">
+          <Figure value={weight} format={one} size="xl" />
+          <span className="an-weight__unit">{unitLabel}</span>
+        </p>
+        <span className="an-weight__trend" data-tone={tone}>
+          {change == null
+            ? t("analytics.no_trend")
+            : change === 0
+              ? t("analytics.weight_stable")
+              : `${change < 0 ? "↓" : "↑"} ${one(Math.abs(change))} ${unitLabel}`}
+        </span>
+      </div>
+      {weight != null ? (
+        <WeightScale now={weight} before={change ? weight - change : null} unit={unitLabel} />
+      ) : null}
+      <p className="ink-meta an-weight__scans">{t("analytics.weekly_score.body_scans", { count: scans })}</p>
     </section>
   );
 }

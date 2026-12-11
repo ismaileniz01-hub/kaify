@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { ArrowDown, ArrowUp, ChevronRight, Droplet, Dumbbell, Flame, Target } from "lucide-react";
+import { useTweenedNumber } from "@/components/app-ui/Figure";
 import { Ring } from "@/components/app-ui/Ring";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
@@ -30,6 +31,33 @@ export function Trend({ change, tone, children }: { change: number; tone: Tone; 
     <span className="an-trend" data-tone={tone}>
       {Icon ? <Icon className="an-trend__arrow" aria-hidden strokeWidth={2.4} /> : null}
       {children}
+    </span>
+  );
+}
+
+/** Where the sparkles over the hills sit (percent of the hero) and when they twinkle. */
+const SPARKLES = [
+  { x: 62, y: 14, d: 0 },
+  { x: 78, y: 30, d: 1.1 },
+  { x: 90, y: 10, d: 2.3 },
+  { x: 70, y: 44, d: 0.6 },
+  { x: 86, y: 52, d: 1.8 },
+  { x: 55, y: 34, d: 2.9 },
+];
+
+/** Slow glows and a few twinkling sparkles behind the figure. */
+function Aurora() {
+  return (
+    <span className="an-aurora" aria-hidden>
+      <i className="an-aurora__glow" data-glow="a" />
+      <i className="an-aurora__glow" data-glow="b" />
+      {SPARKLES.map((s) => (
+        <i
+          key={`${s.x}-${s.y}`}
+          className="an-aurora__spark"
+          style={{ "--x": `${s.x}%`, "--y": `${s.y}%`, "--d": `${s.d}s` } as CSSProperties}
+        />
+      ))}
     </span>
   );
 }
@@ -81,6 +109,10 @@ export function RangeHero({
   const consumed = isDay ? (today?.caloriesConsumed ?? view.points[0]?.consumed ?? null) : view.consumed;
   const goal = isDay ? (today?.calorieGoal ?? view.goal) : view.budget;
   const left = consumed != null && goal > 0 ? goal - consumed : null;
+  // The figures count up on arrival and glide when the range changes.
+  const consumedShown = useTweenedNumber(consumed);
+  const goalShown = useTweenedNumber(goal > 0 ? goal : null);
+  const leftShown = useTweenedNumber(left);
 
   // Like for like: the period before covers as many days as this one.
   const comparable = previous && previous.loggedDays > 0 && view.loggedDays > 0 ? previous : null;
@@ -106,19 +138,20 @@ export function RangeHero({
 
   return (
     <section className="an-hero ink-enter" aria-label={t("analytics.calories")}>
+      <Aurora />
       <Hills />
 
       <div className="an-hero__figure">
-        <span className="an-hero__num">{consumed == null ? "—" : fmt(consumed)}</span>
-        {goal > 0 ? <span className="an-hero__of">/ {fmt(goal)}</span> : null}
+        <span className="an-hero__num">{consumedShown == null ? "—" : fmt(consumedShown)}</span>
+        {goalShown != null ? <span className="an-hero__of">/ {fmt(goalShown)}</span> : null}
       </div>
       <p className="an-hero__unit">
         kcal
         {left != null ? (
           <span className="an-hero__left" data-tone={left >= 0 ? "good" : "bad"}>
             {left >= 0
-              ? t("analytics.weekly_energy.remaining", { value: fmt(left) })
-              : t("analytics.weekly_energy.over", { value: fmt(-left) })}
+              ? t("analytics.weekly_energy.remaining", { value: fmt(Math.abs(leftShown ?? left)) })
+              : t("analytics.weekly_energy.over", { value: fmt(Math.abs(leftShown ?? left)) })}
           </span>
         ) : null}
       </p>
@@ -217,6 +250,8 @@ export function RangeStats({
   const waterGoal = isDay && today ? today.waterGoalLiters : view.waterGoal;
   const before = previous && previous.days > 0 ? previous : null;
 
+  const burnedShown = useTweenedNumber(burned) ?? burned;
+  const waterShown = useTweenedNumber(water) ?? water;
   const burnChange = before ? percentChange(burned, before.burned) : null;
   const waterChange = before ? percentChange(water, before.water) : null;
   const stats = [
@@ -224,7 +259,10 @@ export function RangeStats({
       key: "burn",
       icon: <Flame className="h-5 w-5" aria-hidden strokeWidth={1.8} />,
       label: t("analytics.history.workout_burn"),
-      value: burned >= 10000 ? `${formatNumber(burned / 1000, lang, { maximumFractionDigits: 1 })}k` : fmt(burned),
+      value:
+        burnedShown >= 10000
+          ? `${formatNumber(burnedShown / 1000, lang, { maximumFractionDigits: 1 })}k`
+          : fmt(burnedShown),
       unit: "kcal",
       change: burnChange,
       shown: burnChange == null ? null : `${fmt(Math.abs(burnChange))}%`,
@@ -243,7 +281,7 @@ export function RangeStats({
       icon: <Droplet className="h-5 w-5" aria-hidden strokeWidth={1.8} />,
       label: t("analytics.water"),
       // A week or month of water is too wide to fit beside its target.
-      value: isDay && waterGoal > 0 ? `${litres(water)} / ${litres(waterGoal)}` : litres(water),
+      value: isDay && waterGoal > 0 ? `${litres(waterShown)} / ${litres(waterGoal)}` : litres(waterShown),
       unit: "L",
       change: waterChange,
       shown: waterChange == null ? null : `${fmt(Math.abs(waterChange))}%`,

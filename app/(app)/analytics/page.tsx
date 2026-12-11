@@ -2,7 +2,7 @@
 
 import { CalendarDays, ChevronRight, RefreshCw, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BodyRings, NutritionCard } from "@/components/analytics/board/BodyCards";
+import { BodyCard, NutritionCard } from "@/components/analytics/board/BodyCards";
 import { StepsCard } from "@/components/analytics/board/StepsCard";
 import { GoalInsight, RangeHero, RangeStats } from "@/components/analytics/board/RangeHero";
 import { WeekLedger } from "@/components/analytics/board/WeekSummary";
@@ -153,9 +153,9 @@ export default function AnalyticsPage() {
 
         <RangeStats range={range} view={view} previous={previous} today={today} />
 
-        <GoalInsight score={data?.weeklyScore} />
+        {range !== "month" ? <GoalInsight score={data?.weeklyScore} /> : null}
 
-        <BodyRings data={data} />
+        <BodyCard data={data} />
 
         <StepsCard data={data} range={range} view={view} previous={previous} />
 
