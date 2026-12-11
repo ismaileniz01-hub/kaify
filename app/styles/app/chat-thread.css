@@ -1,8 +1,9 @@
-/* Coach chat thread polish: a round coach portrait in the coach's pose
-   beside coach bubbles, tighter bubbles with a curved tail, day dividers,
-   quick replies over the composer, a round send arrow in the coach's
-   colour, the header stat chip, Maya's meal card in the analytics colours,
-   and the thread flowing in once when it opens. */
+/* Coach chat thread polish: a round coach portrait beside coach bubbles,
+   a Snapchat-style coach figure at the bottom left that writes and answers,
+   tighter bubbles with a curved tail, day dividers, quick replies over the
+   composer, a round send arrow in the coach's colour, the header stat chip,
+   Maya's meal card in the analytics colours, and the thread flowing in once
+   when it opens. */
 
 /* ---------- Coach face ---------- */
 
@@ -385,6 +386,85 @@
   }
 }
 
+/* ---------- Presence figure ---------- */
+
+/* The coach stands in the avatar gutter at the bottom left while they write
+   (writing pose, a gentle bob) and for a moment after (answered pose), then
+   slips back down. The gutter is 64px (padding, slot, gap), so a 60px figure
+   never covers a bubble. */
+.chat-presence {
+  position: absolute;
+  z-index: 6;
+  bottom: 0.25rem;
+  left: 0.125rem;
+  width: 3.75rem;
+  height: 3.75rem;
+  pointer-events: none;
+  animation: chat-presence-in 520ms var(--spring) both;
+}
+
+[dir="rtl"] .chat-presence {
+  right: 0.125rem;
+  left: auto;
+}
+
+/* A soft pool of the coach's colour under their feet. */
+.chat-presence::before {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 70%;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--coach-c, var(--accent)) 55%, transparent), transparent);
+  translate: -50% 35%;
+  content: "";
+}
+
+.chat-presence__img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: drop-shadow(0 4px 10px rgb(0 0 0 / 0.45));
+  transform-origin: 50% 100%;
+  animation: chat-pose-in 380ms var(--spring) both;
+}
+
+.chat-presence[data-state="typing"] .chat-presence__img {
+  animation:
+    chat-pose-in 380ms var(--spring) both,
+    chat-presence-bob 900ms ease-in-out 380ms infinite alternate;
+}
+
+.chat-presence[data-state="leaving"] {
+  animation: chat-presence-out 320ms var(--ease-ink) both;
+}
+
+@keyframes chat-presence-in {
+  from {
+    opacity: 0;
+    translate: 0 70%;
+    scale: 0.6;
+  }
+}
+
+@keyframes chat-presence-out {
+  to {
+    opacity: 0;
+    translate: 0 60%;
+    scale: 0.7;
+  }
+}
+
+@keyframes chat-presence-bob {
+  to {
+    translate: 0 -3px;
+    scale: 1.02 0.99;
+  }
+}
+
 /* ---------- Opening ---------- */
 
 /* The last screenful of the thread rises in, oldest first; rows further up
@@ -421,7 +501,11 @@
   .chat-food__meter > span,
   .chat-food__bar > span,
   .chat-thread--opening > *,
-  .chat-coach-face__img {
+  .chat-coach-face__img,
+  .chat-presence,
+  .chat-presence__img,
+  .chat-presence[data-state="typing"] .chat-presence__img,
+  .chat-presence[data-state="leaving"] {
     animation: none;
   }
 

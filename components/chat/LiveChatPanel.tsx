@@ -29,7 +29,8 @@ import { consumeAlexDraft } from "@/lib/chat/alex-draft";
 import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
 import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
 import { chatDayLabel, shouldOfferQuickReplies, startsNewDay } from "@/lib/chat/day-divider";
-import { latestCoachMessageId } from "@/lib/chat/coach-pose";
+import { isCoachWriting, latestCoachMessageId } from "@/lib/chat/coach-pose";
+import { CoachPresence, useCoachPresence } from "@/components/chat/CoachPresence";
 import {
   MESSAGE_RENDER_WINDOW,
   formatMessageTime,
@@ -462,6 +463,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
 
   const youLabel = t("chat.a11y.you");
   const visibleMessages = messages.slice(-MESSAGE_RENDER_WINDOW);
+  const presence = useCoachPresence(isCoachWriting(visibleMessages));
   const pinned = useMemo(
     () => findLatestPinnableMessage(coachId, messages),
     [coachId, messages],
@@ -491,6 +493,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     youLabel,
     coachAvatar,
     latestCoachId: latestCoachMessageId(visibleMessages),
+    presenceShown: presence !== "hidden",
     userAvatar,
     userName,
     primary,
@@ -643,6 +646,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           </div>
         </div>
       </div>
+      <CoachPresence coachId={coachId} state={presence} idleSrc={coachAvatar} />
       {showJumpToLatest ? (
         <button
           type="button"

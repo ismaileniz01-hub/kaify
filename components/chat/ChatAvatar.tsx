@@ -16,10 +16,9 @@ export function ChatAvatarSlot({ children, coach = false }: { children?: ReactNo
 }
 
 /**
- * Coach art is a full-length character sprite in a pose (thinking with a
- * "…" cloud while a reply is prepared, presenting once it lands). It is
- * framed in a round, coach-lit portrait cropped to the upper body so the pose
- * still reads; a new pose pops in.
+ * Coach art is a full-length character sprite, framed in a round, coach-lit
+ * portrait cropped to the upper body. The live writing/answered poses play
+ * on the presence figure (CoachPresence) instead.
  */
 export function CoachChatAvatar({ src }: { src: string }) {
   return (
