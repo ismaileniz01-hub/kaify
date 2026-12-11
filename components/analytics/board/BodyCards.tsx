@@ -3,11 +3,11 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Activity, Utensils } from "lucide-react";
 import { Figure } from "@/components/app-ui/Figure";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { RANGE_SPAN, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
+import { useSeen } from "./use-seen";
 
 const LB_PER_KG = 2.205;
 
@@ -30,7 +30,7 @@ function CardHead({ icon, title }: { icon: ReactNode; title: string }) {
  */
 function WeightScale({ now, before, unit }: { now: number; before: number | null; unit: string }) {
   const { lang } = useLang();
-  const { ref, visible } = useScrollReveal<HTMLDivElement>({ threshold: 0.4 });
+  const { ref, seen: visible } = useSeen<HTMLDivElement>(0.4);
   const low = Math.floor(Math.min(now, before ?? now) - 1.5);
   const high = Math.max(low + 4, Math.ceil(Math.max(now, before ?? now) + 1.5));
   const at = (v: number) => (v - low) / (high - low);
@@ -67,7 +67,7 @@ function WeightScale({ now, before, unit }: { now: number; before: number | null
 /** The weight, its change since the last weigh-in and the week's body scans. */
 export function BodyCard({ data }: { data: AnalyticsBundleDTO | null }) {
   const { t, lang, unit } = useLang();
-  const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.2 });
+  const { ref, seen: visible } = useSeen<HTMLElement>(0.2);
   const imperial = unit === "imperial";
   const factor = imperial ? LB_PER_KG : 1;
   const unitLabel = imperial ? "lb" : "kg";
@@ -124,6 +124,7 @@ export function NutritionCard({
   const { t, lang } = useLang();
   const today = data?.today ?? null;
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
+  const { ref, seen } = useSeen<HTMLElement>(0.2);
   if (!today) return null;
   const isDay = range === "day";
   const span = RANGE_SPAN[range];
@@ -166,12 +167,17 @@ export function NutritionCard({
     .join(", ");
 
   return (
-    <section className="ink-panel an-food ink-enter" style={{ "--i": 2 } as CSSProperties}>
+    <section
+      ref={ref}
+      className="ink-panel an-food an-reveal ink-enter"
+      data-seen={seen ? "" : undefined}
+      style={{ "--i": 2 } as CSSProperties}
+    >
       <CardHead icon={<Utensils className="h-4 w-4" aria-hidden />} title={t("analytics.weekly_score.food")} />
       <div className="an-food__top">
         <div className="min-w-0 flex-1">
           <p className="an-food__figure">
-            <Figure value={consumed} format={fmt} size="lg" />
+            <Figure value={seen ? consumed : null} format={fmt} size="lg" empty="0" />
             <span className="ink-meta">/ {fmt(goal)} kcal</span>
           </p>
           <span className="an-food__bar" data-over={over || undefined} aria-hidden>

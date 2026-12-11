@@ -15,6 +15,7 @@ import {
 import type { AnalyticsDailyDTO, WeeklyFitnessScoreDTO } from "@/lib/services/analytics.service";
 import { AreaChart } from "./AreaChart";
 import { stripTrendArrow } from "./trend";
+import { useSeen } from "./use-seen";
 
 const COMPARE_KEY: Record<AnalyticsRange, string> = {
   day: "analytics.vs_day",
@@ -250,8 +251,10 @@ export function RangeStats({
   const waterGoal = isDay && today ? today.waterGoalLiters : view.waterGoal;
   const before = previous && previous.days > 0 ? previous : null;
 
-  const burnedShown = useTweenedNumber(burned) ?? burned;
-  const waterShown = useTweenedNumber(water) ?? water;
+  // The row counts up when it scrolls in, not while it is still below the fold.
+  const { ref, seen } = useSeen<HTMLElement>(0.4);
+  const burnedShown = useTweenedNumber(seen ? burned : null) ?? 0;
+  const waterShown = useTweenedNumber(seen ? water : null) ?? 0;
   const burnChange = before ? percentChange(burned, before.burned) : null;
   const waterChange = before ? percentChange(water, before.water) : null;
   const stats = [
@@ -289,7 +292,13 @@ export function RangeStats({
   ];
 
   return (
-    <section className="an-stats ink-enter" style={{ "--i": 3 } as CSSProperties} aria-label={t("analytics.weekly")}>
+    <section
+      ref={ref}
+      className="an-stats an-reveal ink-enter"
+      data-seen={seen ? "" : undefined}
+      style={{ "--i": 3 } as CSSProperties}
+      aria-label={t("analytics.weekly")}
+    >
       {stats.map((s) => (
         <div key={s.key} className="an-stats__item" data-stat={s.key}>
           <span className="an-stats__icon">{s.icon}</span>
@@ -316,6 +325,7 @@ export function RangeStats({
 /** How far into the week's targets the user is, as one short card. */
 export function GoalInsight({ score, onOpen }: { score: WeeklyFitnessScoreDTO | null | undefined; onOpen?: () => void }) {
   const { t, lang } = useLang();
+  const { ref, seen } = useSeen<HTMLElement>(0.4);
   if (!score) return null;
   const pct = Math.min(100, Math.max(0, Math.round(score.weeklyGoalPercent)));
   const body = (
@@ -337,11 +347,23 @@ export function GoalInsight({ score, onOpen }: { score: WeeklyFitnessScoreDTO | 
     </>
   );
   return onOpen ? (
-    <button type="button" className="ink-panel an-insight ink-press ink-enter" style={{ "--i": 4 } as CSSProperties} onClick={onOpen}>
+    <button
+      ref={ref}
+      type="button"
+      className="ink-panel an-insight an-reveal ink-press ink-enter"
+      data-seen={seen ? "" : undefined}
+      style={{ "--i": 4 } as CSSProperties}
+      onClick={onOpen}
+    >
       {body}
     </button>
   ) : (
-    <section className="ink-panel an-insight ink-enter" style={{ "--i": 4 } as CSSProperties}>
+    <section
+      ref={ref}
+      className="ink-panel an-insight an-reveal ink-enter"
+      data-seen={seen ? "" : undefined}
+      style={{ "--i": 4 } as CSSProperties}
+    >
       {body}
     </section>
   );

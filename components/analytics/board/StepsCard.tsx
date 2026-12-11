@@ -2,13 +2,13 @@
 
 import { useState, type CSSProperties } from "react";
 import { Footprints } from "lucide-react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { percentChange, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
 import { useTweenedNumber } from "@/components/app-ui/Figure";
 import { Trend } from "./RangeHero";
+import { useSeen } from "./use-seen";
 
 function shiftDay(key: string, days: number): string {
   const date = new Date(`${key}T12:00:00.000Z`);
@@ -53,7 +53,7 @@ export function StepsCard({
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const [picked, setPicked] = useState<{ range: AnalyticsRange; date: string } | null>(null);
-  const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
+  const { ref, seen: visible } = useSeen<HTMLElement>(0.3);
   const history = data?.weeklySteps ?? [];
   const today = data?.today.entryDate ?? view.points.at(-1)?.date ?? "";
 

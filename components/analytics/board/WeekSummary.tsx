@@ -1,11 +1,11 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { summarizeWeeklyEnergy } from "@/lib/analytics/weekly-energy";
 import type { CalorieDayDTO } from "@/lib/services/analytics.service";
+import { useSeen } from "./use-seen";
 
 const LB_PER_KG = 2.205;
 
@@ -24,7 +24,7 @@ export function WeekLedger({
 }) {
   const { t, lang, unit } = useLang();
   const s = summarizeWeeklyEnergy(days, { calorieGoal, maintenanceCalories });
-  const { ref, visible } = useScrollReveal<HTMLElement>({ threshold: 0.3 });
+  const { ref, seen: visible } = useSeen<HTMLElement>(0.3);
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${fmt(Math.abs(n))}`;
   const estimate = s.estimatedWeightChangeKg;

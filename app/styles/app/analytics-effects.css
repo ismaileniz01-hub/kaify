@@ -58,15 +58,15 @@
 }
 
 .an-stats__icon {
-  animation: an-pop 640ms var(--spring) 560ms both;
+  animation: an-pop 640ms var(--spring) 200ms both;
 }
 
 .an-stats__item:nth-child(2) .an-stats__icon {
-  animation-delay: 650ms;
+  animation-delay: 290ms;
 }
 
 .an-stats__item:nth-child(3) .an-stats__icon {
-  animation-delay: 740ms;
+  animation-delay: 380ms;
 }
 
 /* The hills settle, then keep breathing very slowly. */
@@ -273,6 +273,14 @@
 .an-reveal[data-seen] {
   translate: 0 0;
   scale: 1;
+}
+
+/* Everything inside a card below the fold (its entrance, rings, bars, donut,
+   icons) waits until the card scrolls in, so it plays where it can be seen.
+   Paused animations hold their delays too. */
+.an-reveal:not([data-seen]),
+.an-reveal:not([data-seen]) * {
+  animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
