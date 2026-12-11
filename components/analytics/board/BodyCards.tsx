@@ -124,7 +124,8 @@ export function NutritionCard({
   const { t, lang } = useLang();
   const today = data?.today ?? null;
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
-  const { ref, seen } = useSeen<HTMLElement>();
+  // On the day view the card sits right under the ring, so it plays on opening.
+  const { ref, seen } = useSeen<HTMLElement>(0, range !== "day");
   if (!today) return null;
   const isDay = range === "day";
   const span = RANGE_SPAN[range];

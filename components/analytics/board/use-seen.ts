@@ -18,11 +18,12 @@ function canScroll(node: Element): boolean {
  * for the first scroll, so its animation plays where it is watched. (When
  * there is nothing to scroll, cards in view count straight away.) The ref is
  * a callback, so a card that renders nothing until its data arrives is still
- * watched once it appears.
+ * watched once it appears. Pass `waitForScroll` false for a card that should
+ * play as soon as it is on screen when the page opens.
  */
-export function useSeen<T extends Element>(threshold = 0.1) {
+export function useSeen<T extends Element>(threshold = 0.1, waitForScroll = true) {
   const [node, setNode] = useState<T | null>(null);
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(!waitForScroll);
   const [seen, setSeen] = useState(false);
 
   useEffect(() => {
