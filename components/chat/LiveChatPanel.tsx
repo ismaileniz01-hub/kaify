@@ -25,7 +25,7 @@ import {
   type KeyboardMeasurement,
 } from "@/lib/native/keyboard-inset";
 import { shouldReuseIdempotencyKeyOnRetry } from "@/lib/chat/message-lifecycle";
-import { consumeAlexDraft } from "@/lib/chat/alex-draft";
+import { consumeChatDraft } from "@/lib/chat/alex-draft";
 import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
 import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
 import { chatDayLabel, shouldOfferQuickReplies, startsNewDay } from "@/lib/chat/day-divider";
@@ -203,10 +203,18 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     };
   }, [coachId]);
 
+  // A draft left by Home's quick log or the library; ?camera=1 opens the
+  // photo picker straight away (Home's meal button).
   useEffect(() => {
-    if (coachId !== "alex") return;
-    const draft = consumeAlexDraft();
+    const draft = consumeChatDraft(coachId);
     if (draft) setInput((current) => current || draft);
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("camera") === "1" && VISION_COACHES.has(coachId)) {
+      params.delete("camera");
+      const rest = params.toString();
+      window.history.replaceState(null, "", `${window.location.pathname}${rest ? `?${rest}` : ""}`);
+      setImagePickerOpen(true);
+    }
   }, [coachId]);
 
   useEffect(() => {

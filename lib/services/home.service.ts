@@ -1,4 +1,5 @@
 import { getOwnProfile } from "@/lib/services/profile.service";
+import { homeToday, type HomeTodayDTO } from "@/lib/home/today";
 import { getStreakStatus, type StreakStatusDTO } from "@/lib/services/streak-status.service";
 import {
   getTodayNutritionSnapshot,
@@ -26,6 +27,8 @@ import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/produ
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { PrimaryGoal } from "@/lib/validations/goals.schema";
 
+export type { HomeTodayDTO } from "@/lib/home/today";
+
 export type HomeDTO = {
   displayName: string;
   motivation: string;
@@ -36,6 +39,8 @@ export type HomeDTO = {
     streak: number;
     goalPercent: number | null;
   };
+  /** Today's intake against goals, for the home rings (null until known). */
+  today?: HomeTodayDTO | null;
   kaiLevel: number;
   todayJob: TodayJob;
   weeklyReview: WeeklyReview;
@@ -246,6 +251,7 @@ export async function localizeHomeData(
     dailyTip,
     kaiFoodInsight: buildKaiFoodInsight(core.nutrition, resolvedLocale),
     stats: core.stats,
+    today: homeToday(core.nutrition),
     kaiLevel: core.kaiLevel,
     todayJob: core.todayJob,
     weeklyReview: core.weeklyReview,

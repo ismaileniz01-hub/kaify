@@ -8,3 +8,14 @@ describe("alex draft", () => {
     expect(consumeAlexDraft()).toBeNull();
   });
 });
+
+describe("coach drafts", () => {
+  it("keeps one draft per coach and hands it over once", async () => {
+    const { consumeChatDraft, setChatDraft } = await import("@/lib/chat/alex-draft");
+    setChatDraft("maya", "  I drank a glass of water ");
+    setChatDraft("leo", "   ");
+    expect(consumeChatDraft("leo")).toBeNull();
+    expect(consumeChatDraft("maya")).toBe("I drank a glass of water");
+    expect(consumeChatDraft("maya")).toBeNull();
+  });
+});

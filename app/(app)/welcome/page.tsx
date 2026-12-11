@@ -7,6 +7,10 @@ import { Flame, Settings, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
 import { HeaderMenu } from "@/components/navigation/HeaderMenu";
 import { CoachRow, HomeLinks, TodayFigures, TodayJobCard } from "@/components/welcome/home/HomeBlocks";
+import { KaiSays, QuickLog, useCoachInbox, useDaypart } from "@/components/welcome/home/HomeExtras";
+import { todayChecklist, weekStrip } from "@/lib/home/home-day";
+import { celebrate } from "@/components/app-ui/celebrate";
+import { useToast } from "@/components/ui/ToastProvider";
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
 import { DailyMotivationQuote } from "@/components/welcome/DailyMotivationQuote";
 import { useSession } from "@/lib/session-context";
@@ -72,7 +76,12 @@ function WelcomeContent() {
     clearSessionError,
     refreshSession,
     refreshHome,
+    checkIn,
   } = useSession();
+  const { toast } = useToast();
+  const daypart = useDaypart();
+  const coachLines = useCoachInbox(isAuthenticated || isPreviewMode);
+  const [flameBurst, setFlameBurst] = useState(0);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -153,7 +162,7 @@ function WelcomeContent() {
   }, [lang]);
 
   // Kai's level follows the server; unlocking it here keeps the avatar current.
-  const { unlockedLevel, unlockLevel } = useKai();
+  const { unlockedLevel, unlockLevel, avatar: kaiAvatar } = useKai();
   useEffect(() => {
     if (home?.kaiLevel && home.kaiLevel > unlockedLevel) {
       unlockLevel(home.kaiLevel as 1 | 2 | 3 | 4);
@@ -162,9 +171,39 @@ function WelcomeContent() {
 
   const initial = (displayName || "").trim().charAt(0).toUpperCase();
   const tip = home?.dailyTip?.trim() || t("home.tip.text");
+  // Name and the time of day only after mount: the server has neither, and a
+  // mismatch would make React rebuild the page.
+  const greeting = daypart
+    ? t(`home.greeting.${daypart}`, { name: displayName || "" })
+    : t("welcome.title", { name: "" });
+  const now = daypart ? new Date() : null;
+  const localToday = now
+    ? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
+    : null;
+  const week = now ? weekStrip(now, streak.lastCheckInDate, streak.currentStreak) : undefined;
+  const checklist =
+    home && now
+      ? todayChecklist({ checkedIn: streak.lastCheckInDate === localToday, today: home.today })
+      : undefined;
+
+  const checkInHere = async () => {
+    try {
+      const result = await checkIn();
+      setFlameBurst((n) => n + 1);
+      celebrate(document.querySelector(".sk-risk__cta, .hm-pulse__flame"), {
+        colors: ["#ff8a3d", "#ffc861", "#ff5c61", "#ffffff"],
+      });
+      toast({ title: t("streak.checkin_success", { streak: result.currentStreak }), tone: "success" });
+    } catch {
+      toast({ title: t("streak.checkin_error"), tone: "error" });
+    }
+  };
 
   return (
-    <div className="phone-shell welcome-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
+    <div
+      className="phone-shell welcome-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden"
+      data-daypart={daypart ?? undefined}
+    >
       <AppHeader
         leading={
           <button
@@ -224,10 +263,8 @@ function WelcomeContent() {
       <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${arriving ? " is-holding" : ""}`}>
         <section className="hm-intro ink-enter">
           <p className="ink-meta hm-intro__date">{today ?? "\u00a0"}</p>
-          <h1 className="ink-title">
-            {t("welcome.title", {
-              name: displayName || "…",
-            })}
+          <h1 className="ink-title hm-greeting" key={daypart ?? "ssr"}>
+            {greeting.replace(/[\s,]+$/, "")}
           </h1>
           <p className="hm-intro__quote">
             <DailyMotivationQuote serverQuote={home?.motivation} fallback={t("welcome.subtitle")} />
@@ -247,7 +284,7 @@ function WelcomeContent() {
             <InlineAlert
               variant="error"
               className="mt-3"
-              message="Bağlantı kurulamadı. Oturumun açık kalması için tekrar dene."
+              message={t("session.error")}
               onRetry={() => {
                 clearSessionError();
                 void refreshSession();
@@ -302,24 +339,35 @@ function WelcomeContent() {
           </section>
         )}
 
-        {home ? <TodayJobCard job={home.todayJob} onSetGoals={() => setGoalsOpen(true)} /> : null}
+        <QuickLog />
 
-        <TodayFigures stats={home?.stats ?? null} steps={todaySteps} />
+        {home ? (
+          <TodayJobCard job={home.todayJob} onSetGoals={() => setGoalsOpen(true)} checklist={checklist} />
+        ) : null}
+
+        <TodayFigures
+          stats={home?.stats ?? null}
+          steps={todaySteps}
+          today={home?.today}
+          week={week}
+          weekWorkouts={home?.weeklyReview.workouts}
+          flameBurst={flameBurst}
+        />
 
         {isAuthenticated && (
           <StreakAtRiskBanner
             currentStreak={streak.currentStreak}
             lastCheckInDate={streak.lastCheckInDate}
             freezieBalance={streak.freezieBalance}
+            onCheckIn={checkInHere}
           />
         )}
 
-        <CoachRow />
+        <CoachRow lines={coachLines} />
 
         <section className="ink-panel hm-notes ink-enter" style={{ "--i": 4 } as CSSProperties}>
           <div className="hm-note">
-            <p className="ink-kicker">{t("home.tip")}</p>
-            <p className="hm-note__text">{tip}</p>
+            <KaiSays avatar={kaiAvatar} label={t("home.tip")} text={tip} />
           </div>
           {home?.kaiFoodInsight ? (
             <div className="hm-note">
@@ -334,7 +382,11 @@ function WelcomeContent() {
 
         <HomeLinks
           links={[
-            { href: "/trophy-road", title: t("welcome.market"), sub: t("welcome.market.sub") },
+            {
+              href: "/analytics",
+              title: t("analytics.weekly_score.label"),
+              sub: t("analytics.weekly_score.goal_hint"),
+            },
             { href: "/library", title: t("home.exercise_library"), sub: t("home.explore_exercises") },
           ]}
         />

@@ -10,6 +10,7 @@ import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
 import type { HomeDTO } from "@/lib/services/home.service";
+import { homeToday } from "@/lib/home/today";
 import type {
   AnalyticsBundleDTO,
   AnalyticsDailyDTO,
@@ -157,6 +158,7 @@ export const PREVIEW_HOME: HomeDTO = {
   dailyTip: "",
   kaiFoodInsight: null,
   stats: { steps: PREVIEW_TODAY.steps, streak: STREAK, goalPercent: 72 },
+  today: homeToday(PREVIEW_TODAY),
   kaiLevel: 3,
   todayJob: resolveTodayJob({
     checkedInToday: true,
