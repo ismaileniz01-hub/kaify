@@ -17,6 +17,7 @@ import "../styles/app/components.css";
 import "../styles/app/motion.css";
 import "../styles/app/analytics.css";
 import "../styles/app/analytics-effects.css";
+import "../styles/app/analytics-board.css";
 import "../styles/app/home.css";
 import "../styles/app/chat.css";
 import "../styles/app/streak.css";

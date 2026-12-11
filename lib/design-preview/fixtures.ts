@@ -97,6 +97,20 @@ export const PREVIEW_ANALYTICS: AnalyticsBundleDTO = {
     calorieGoal: CALORIE_GOAL,
     maintenanceCalories: MAINTENANCE,
   })),
+  monthHistory: Array.from({ length: 30 }, (_, i) => {
+    const offset = i - 29;
+    const week = offset >= -6 ? WEEK[offset + 6] : null;
+    const consumed = week?.caloriesConsumed ?? Math.round(1950 + Math.sin(i * 0.9) * 230 + Math.cos(i * 2.3) * 120);
+    return {
+      date: isoDay(offset),
+      caloriesConsumed: consumed,
+      caloriesBurned: week?.caloriesBurned ?? (i % 3 === 0 ? 0 : 280 + ((i * 53) % 260)),
+      calorieGoal: CALORIE_GOAL,
+      maintenanceCalories: MAINTENANCE,
+      foodLogged: week?.foodLogged ?? i % 9 !== 4,
+      workoutsCompleted: week?.workoutsCompleted ?? (i % 3 === 0 ? 0 : 1),
+    };
+  }),
   weightTrendKg: -0.6,
   weeklyScore: {
     foodScore: 78,

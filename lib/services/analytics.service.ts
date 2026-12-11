@@ -91,6 +91,8 @@ export type AnalyticsBundleDTO = {
   today: AnalyticsDailyDTO;
   weeklySteps: WeeklyStepsDTO;
   calorieHistory: CalorieDayDTO[];
+  /** The last 30 days, oldest first, for the month view. */
+  monthHistory?: CalorieDayDTO[];
   weightTrendKg: number | null;
   weeklyScore: WeeklyFitnessScoreDTO;
   weekWorkoutsCompleted: number;
@@ -354,15 +356,18 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
   const chartStepDates = localDateKeysEnding(today, 90);
   const lastSevenDates = new Set(localDateKeysEnding(today, 7));
   const calendarWeekDates = localCalendarWeekKeys(today);
+  const monthDates = localDateKeysEnding(today, 30);
   const stepStart = chartStepDates[0];
   const weekStart = calendarWeekDates[0];
+  // One read covers the calendar week and the last 30 days.
+  const historyStart = monthDates[0] < weekStart ? monthDates[0] : weekStart;
 
   const [todayRow, weekRows, prevWeightKg, weekNutrition, lastWeightKg, lastGoalRow, profileWeightKg, nutritionProfile] =
     await Promise.all([
       readAnalyticsDailyRow(readClient, userId, today),
       readHealthStepsRange(readClient, userId, stepStart, today),
       readPreviousWeightKg(readClient, userId, today),
-      readWeeklyAnalyticsSummary(readClient, userId, weekStart, today),
+      readWeeklyAnalyticsSummary(readClient, userId, historyStart, today),
       readLatestWeightKg(readClient, userId, today),
       readLatestGoalRow(readClient, userId, today),
       readProfileWeightKg(readClient, userId).catch(() => null),
@@ -411,8 +416,7 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
     weightTrendKg = Math.abs(delta) < 0.05 ? 0 : delta;
   }
 
-  const calorieHistory: CalorieDayDTO[] = [];
-  for (const key of calendarWeekDates) {
+  const dayFor = (key: string): CalorieDayDTO => {
     const found = weekNutrition.find((r) => r.entry_date === key) as
       | {
           calories_consumed?: number;
@@ -441,7 +445,7 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
       key === today
         ? Math.max(Number(found?.fat_g) || 0, todayDto.fatG)
         : Number(found?.fat_g) || 0;
-    calorieHistory.push({
+    return {
       date: key,
       caloriesConsumed,
       caloriesBurned: Number(found?.calories_burned) || 0,
@@ -453,8 +457,10 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
       foodLogged:
         caloriesConsumed > 0 || proteinG > 0 || carbsG > 0 || fatG > 0,
       workoutsCompleted: Number(found?.workouts_completed) || 0,
-    });
-  }
+    };
+  };
+  const calorieHistory = calendarWeekDates.map(dayFor);
+  const monthHistory = monthDates.map(dayFor);
 
   const weeklyScore = await computeWeeklyScore(
     userId,
@@ -468,6 +474,7 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
     today: todayDto,
     weeklySteps,
     calorieHistory,
+    monthHistory,
     weightTrendKg,
     weeklyScore,
     weekWorkoutsCompleted,

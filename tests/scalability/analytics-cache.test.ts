@@ -112,6 +112,12 @@ describe("getAnalyticsBundle", () => {
     expect(bundle.calorieHistory.map((day) => day.foodLogged)).toEqual([
       true, true, false,
     ]);
+    // The month view: the last 30 days, oldest first, from the same read.
+    expect(bundle.monthHistory).toHaveLength(30);
+    expect(bundle.monthHistory?.[0].date).toBe("2026-07-28");
+    expect(bundle.monthHistory?.at(-1)?.date).toBe("2026-08-26");
+    expect(bundle.monthHistory?.find((day) => day.date === "2026-08-24")?.caloriesConsumed).toBe(1600);
+    expect(vi.mocked(repository.readWeeklyAnalyticsSummary).mock.calls.map((call) => call[2])).toContain("2026-07-28");
     vi.useRealTimers();
   });
 });

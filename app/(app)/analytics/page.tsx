@@ -1,11 +1,12 @@
 "use client";
 
 import { ChevronRight, RefreshCw, Target } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
-import { BodyTiles } from "@/components/analytics/board/BodyTiles";
-import { TodayPanel } from "@/components/analytics/board/TodayPanel";
-import { WeekChart } from "@/components/analytics/board/WeekChart";
-import { WeekLedger, WeekScore } from "@/components/analytics/board/WeekSummary";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { BodyRings, NutritionCard, StepsBars } from "@/components/analytics/board/BodyCards";
+import { GoalInsight, RangeHero, RangeStats } from "@/components/analytics/board/RangeHero";
+import { WeekLedger } from "@/components/analytics/board/WeekSummary";
+import { Segmented } from "@/components/app-ui/Segmented";
+import { buildRangeView, rangeDays, type AnalyticsRange } from "@/lib/analytics/range-view";
 import { CalorieHistorySheet } from "@/components/analytics/CalorieHistorySheet";
 import { GoalsEditor } from "@/components/goals/GoalsEditor";
 import { readAnalyticsCache, writeAnalyticsCache, ANALYTICS_UPDATED_EVENT } from "@/lib/analytics-client-cache";
@@ -31,6 +32,7 @@ export default function AnalyticsPage() {
   const [lastUpdated, setLastUpdated] = useState<Date | null>(null);
   const [goalsOpen, setGoalsOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [range, setRange] = useState<AnalyticsRange>("week");
 
   useEffect(() => {
     setData((current) => current ?? readAnalyticsCache());
@@ -79,6 +81,11 @@ export default function AnalyticsPage() {
     today?.workoutsCompleted ??
     0;
   const openHistory = today ? () => setHistoryOpen(true) : undefined;
+  const view = useMemo(() => {
+    const todayKey = today?.entryDate ?? data?.calorieHistory?.at(-1)?.date ?? "";
+    const week = data?.calorieHistory ?? [];
+    return buildRangeView(rangeDays(range, week, data?.monthHistory, todayKey), today?.calorieGoal ?? 2100);
+  }, [range, data?.calorieHistory, data?.monthHistory, today]);
 
   return (
     <div className="phone-shell analytics-gradient relative flex flex-col">
@@ -113,19 +120,37 @@ export default function AnalyticsPage() {
           />
         )}
 
-        <TodayPanel today={today} onOpen={openHistory} />
-
-        <WeekChart history={history} steps={data?.weeklySteps ?? []} onOpenHistory={openHistory} />
-
-        <BodyTiles data={data} weekWorkouts={weekWorkouts} />
-
-        <WeekLedger
-          days={history}
-          calorieGoal={today?.calorieGoal ?? 2100}
-          maintenanceCalories={today?.maintenanceCalories}
+        <Segmented
+          className="an-range ink-enter"
+          label={t("analytics.weekly")}
+          value={range}
+          onChange={setRange}
+          options={[
+            { value: "day", label: t("analytics.range.day") },
+            { value: "week", label: t("analytics.range.week") },
+            { value: "month", label: t("analytics.range.month") },
+          ]}
         />
 
-        <WeekScore score={data?.weeklyScore} />
+        <RangeHero range={range} view={view} today={today} onOpenHistory={openHistory} />
+
+        <RangeStats range={range} view={view} today={today} weekWorkouts={weekWorkouts} />
+
+        <GoalInsight score={data?.weeklyScore} />
+
+        <BodyRings data={data} />
+
+        <NutritionCard data={data} />
+
+        <StepsBars data={data} range={range} />
+
+        {range === "week" ? (
+          <WeekLedger
+            days={history}
+            calorieGoal={today?.calorieGoal ?? 2100}
+            maintenanceCalories={today?.maintenanceCalories}
+          />
+        ) : null}
 
         {isAuthenticated &&
           (goalsOpen ? (

@@ -55,41 +55,6 @@
   }
 }
 
-.an-gauge__tick {
-  stroke: rgb(220 212 245 / 0.18);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  transition: stroke 240ms ease;
-}
-
-[data-seen] .an-gauge__tick[data-lit] {
-  stroke: #ddd0ff;
-  transition-delay: calc(150ms + var(--t) * 14ms);
-}
-
-.an-gauge__tip {
-  transform-box: fill-box;
-  transform-origin: center;
-  fill: #fff;
-  opacity: 0;
-  filter: drop-shadow(0 0 6px #ff8a9a) drop-shadow(0 0 14px rgb(169 139 255 / 0.8));
-}
-
-[data-seen] .an-gauge__tip {
-  animation: an-tip-in 500ms var(--spring) 1500ms forwards;
-}
-
-@keyframes an-tip-in {
-  from {
-    opacity: 0;
-    transform: scale(0.2);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
 /* Lower panels rise into place as they scroll in (composes with ink-enter,
    which owns opacity/transform; this uses the separate translate/scale). */
 .an-reveal {
@@ -109,15 +74,9 @@
     scale: none;
   }
 
-  .an-meter__fill,
-  .an-gauge__fill {
+  .an-meter__fill {
     animation: none !important;
     transform: none;
     stroke-dashoffset: var(--gauge-off);
-  }
-
-  .an-gauge__tip {
-    opacity: 1;
-    animation: none !important;
   }
 }
