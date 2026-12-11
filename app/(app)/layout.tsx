@@ -21,6 +21,7 @@ import "../styles/app/analytics-board.css";
 import "../styles/app/analytics-steps.css";
 import "../styles/app/home.css";
 import "../styles/app/chat.css";
+import "../styles/app/messages-effects.css";
 import "../styles/app/streak.css";
 import "../styles/app/streak-road.css";
 import "../styles/app/library.css";

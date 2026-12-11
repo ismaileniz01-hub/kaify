@@ -1,0 +1,260 @@
+/* Messages inbox motion: a light that travels round each coach card's frame
+   in the coach's colour (brighter and quicker on unread threads), one sheen
+   across each card after it arrives, coaches that hover gently, a pulse on
+   unread badges, and the team card's colour frame turning slowly while its
+   faces pop in. Transforms, opacity and one animated angle; all of it stops
+   for reduced motion. */
+
+@property --ms-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+@property --ms-team-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 120deg;
+}
+
+/* ---------- Coach cards ---------- */
+
+/* The travelling light: a conic gradient cut down to the 1px frame. */
+.ms-card::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--ms-angle),
+    transparent 0 50%,
+    color-mix(in srgb, var(--coach-c) 55%, transparent) 70%,
+    var(--coach-c) 82%,
+    #fff 88%,
+    var(--coach-c) 93%,
+    transparent 100%
+  );
+  opacity: 0;
+  pointer-events: none;
+  content: "";
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation:
+    ms-frame-in 900ms ease-out calc(var(--i, 0) * 90ms + 500ms) forwards,
+    ms-frame-turn 7s linear calc(var(--i, 0) * -1.75s) infinite;
+}
+
+.ms-card[data-unread]::before {
+  animation:
+    ms-frame-in-bright 900ms ease-out calc(var(--i, 0) * 90ms + 500ms) forwards,
+    ms-frame-turn 3.6s linear calc(var(--i, 0) * -0.9s) infinite;
+}
+
+/* One sheen across the card once it has landed. */
+.ms-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--coach-c) 22%, rgb(255 255 255 / 0.14)) 50%,
+    transparent 65%
+  );
+  pointer-events: none;
+  transform: translateX(-120%);
+  content: "";
+  animation: ms-sheen 1100ms var(--ease-ink) calc(var(--i, 0) * 110ms + 700ms) both;
+}
+
+/* The coach keeps hovering a little after rising in. */
+.ms-card__img {
+  animation:
+    ms-rise 760ms var(--spring) calc(var(--i, 0) * 80ms + 160ms) both,
+    ms-hover 6s ease-in-out calc(var(--i, 0) * -1.4s + 1s) infinite alternate;
+}
+
+/* The card lifts a touch under a pointer. */
+@media (hover: hover) {
+  .ms-card {
+    transition:
+      translate 320ms var(--ease-ink),
+      box-shadow 320ms var(--ease-ink),
+      border-color 320ms var(--ease-ink);
+  }
+
+  .ms-card:hover {
+    border-color: color-mix(in srgb, var(--coach-c) 45%, transparent);
+    box-shadow:
+      var(--edge-light),
+      0 14px 34px -12px color-mix(in srgb, var(--coach-c) 55%, transparent);
+    translate: 0 -3px;
+  }
+}
+
+/* An unread badge sends out a soft ring now and then. */
+.ms-card__badge::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--coach-c) 70%, transparent);
+  content: "";
+  animation: ms-ping 2.4s ease-out calc(var(--i, 0) * 80ms + 1200ms) infinite;
+}
+
+@keyframes ms-frame-in {
+  to {
+    opacity: 0.85;
+  }
+}
+
+@keyframes ms-frame-in-bright {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ms-frame-turn {
+  to {
+    --ms-angle: 360deg;
+  }
+}
+
+@keyframes ms-sheen {
+  to {
+    transform: translateX(120%);
+  }
+}
+
+@keyframes ms-hover {
+  to {
+    translate: 0 -5px;
+  }
+}
+
+@keyframes ms-ping {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--coach-c) 70%, transparent);
+  }
+
+  70%,
+  100% {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+/* ---------- Team card ---------- */
+
+.ms-team {
+  background:
+    linear-gradient(var(--ink-1), var(--ink-1)) padding-box,
+    linear-gradient(
+        var(--ms-team-angle),
+        var(--coach-alex),
+        var(--coach-maya),
+        var(--coach-leo),
+        var(--coach-kai),
+        var(--coach-alex)
+      )
+      border-box;
+  animation:
+    ink-enter-fade 420ms var(--ease-ink) both,
+    ink-enter-rise var(--dur-spring) var(--spring) both,
+    ms-team-turn 8s linear 900ms infinite;
+  animation-delay: calc(var(--i, 0) * 70ms), calc(var(--i, 0) * 70ms), 900ms;
+}
+
+.ms-team__face {
+  animation: ms-face-in 560ms var(--spring) both;
+}
+
+.ms-team__face:nth-child(1) {
+  animation-delay: 520ms;
+}
+
+.ms-team__face:nth-child(2) {
+  animation-delay: 600ms;
+}
+
+.ms-team__face:nth-child(3) {
+  animation-delay: 680ms;
+}
+
+.ms-team__face:nth-child(4) {
+  animation-delay: 760ms;
+}
+
+.ms-team__chevron {
+  animation: ms-nudge 1.8s ease-in-out 1.4s infinite;
+}
+
+[dir="rtl"] .ms-team__chevron {
+  animation-name: ms-nudge-rtl;
+}
+
+@keyframes ms-team-turn {
+  to {
+    --ms-team-angle: 480deg;
+  }
+}
+
+@keyframes ms-face-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+}
+
+@keyframes ms-nudge {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+
+  30% {
+    translate: 3px 0;
+  }
+}
+
+@keyframes ms-nudge-rtl {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+
+  30% {
+    translate: -3px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-card::before,
+  .ms-card::after,
+  .ms-card__img,
+  .ms-card__badge::after,
+  .ms-team,
+  .ms-team__face,
+  .ms-team__chevron {
+    animation: none !important;
+  }
+
+  .ms-card::before {
+    opacity: 0.4;
+  }
+
+  .ms-card::after {
+    display: none;
+  }
+
+  .ms-card:hover {
+    translate: none;
+  }
+}
