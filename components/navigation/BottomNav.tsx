@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BarChart3, BookOpen, Flame, Home, MessageCircle } from "lucide-react";
+import { BarChart3, BookOpen, Home, MessageCircle, Store } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { shouldShowBottomNav } from "@/lib/navigation/bottom-nav";
 import { hapticSelection } from "@/lib/native/haptics";
@@ -34,10 +34,10 @@ const TABS = [
     isActive: (path: string) => path.startsWith("/library"),
   },
   {
-    href: "/streak",
-    labelKey: "nav.streak" as const,
-    icon: Flame,
-    isActive: (path: string) => path.startsWith("/streak"),
+    href: "/trophy-road",
+    labelKey: "nav.market" as const,
+    icon: Store,
+    isActive: (path: string) => path.startsWith("/trophy-road"),
   },
 ] as const;
 

@@ -167,23 +167,23 @@ body:has(.app-ui) :focus-visible {
   color: var(--fg-1);
 }
 
-.app-ui .app-header__action--market {
-  color: var(--gold);
+.app-ui .app-header__action--streak {
+  color: #ff8a3d;
 }
 
 /* Home carries balance + four actions; tighten them so the menu stays on screen. */
-.app-ui .app-header__side--trailing:has(.app-header__action--market) {
+.app-ui .app-header__side--trailing:has(.app-header__action--streak) {
   gap: 0.25rem;
 }
 
-.app-ui .app-header__side--trailing:has(.app-header__action--market) .app-header__action {
+.app-ui .app-header__side--trailing:has(.app-header__action--streak) .app-header__action {
   width: 2.25rem;
   height: 2.25rem;
   margin: 0;
 }
 
 @media (max-width: 374px) {
-  .app-ui .app-header__side--trailing:has(.app-header__action--market) .app-header__action {
+  .app-ui .app-header__side--trailing:has(.app-header__action--streak) .app-header__action {
     width: 2rem;
     height: 2rem;
   }
