@@ -95,6 +95,24 @@
   }
 }
 
+/* Emoji alone bounce in with a little turn. */
+.app-ui .animate-message--user[data-emoji],
+.app-ui .animate-message--coach[data-emoji] {
+  animation: message-in-emoji 720ms var(--spring) both;
+}
+
+@keyframes message-in-emoji {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.3) rotate(-14deg);
+  }
+
+  45% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.18) rotate(6deg);
+  }
+}
+
 /* ---------- The coach's bubble ---------- */
 
 .app-ui .animate-message--coach {
@@ -176,6 +194,8 @@
   .app-ui .animate-message--user,
   .app-ui .animate-message--user::after,
   .app-ui .animate-message--coach,
+  .app-ui .animate-message--user[data-emoji],
+  .app-ui .animate-message--coach[data-emoji],
   .chat-bubble[data-side="coach"][aria-busy="true"]::after,
   .chat-bubble--landed[data-side="coach"]::after {
     animation: none;

@@ -43,6 +43,96 @@
   line-height: 1.45;
 }
 
+/* Depth: a lit top edge and a soft shadow; the user's bubble a richer
+   violet. A press gives a little. */
+.chat-bubble {
+  transition: scale 160ms var(--ease-ink);
+}
+
+.chat-bubble:active {
+  scale: 0.985;
+}
+
+.chat-bubble[data-side="user"] {
+  background: linear-gradient(155deg, #9d6bff 0%, #7c3aed 48%, #6d28d9 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 20px rgb(109 40 217 / 0.28);
+}
+
+.chat-bubble[data-side="coach"] {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.05),
+    0 6px 18px rgb(0 0 0 / 0.22);
+}
+
+/* Time, ticks and the menu sit at the end of the last line; the text keeps
+   a matching gap there so they never overlap it. */
+.chat-meta {
+  position: absolute;
+  bottom: 0.4rem;
+  display: flex;
+  height: 1rem;
+  align-items: center;
+  gap: 0.375rem;
+  inset-inline-end: 0.75rem;
+}
+
+/* Coach: the time; user: time and ticks; plus the menu dots when shown. */
+.chat-meta-space {
+  display: inline-block;
+  width: 2.75rem;
+  height: 1px;
+}
+
+.chat-bubble[data-side="user"] .chat-meta-space {
+  width: 4rem;
+}
+
+.chat-bubble:has(.chat-meta button[aria-haspopup]) .chat-meta-space {
+  width: 4.5rem;
+}
+
+.chat-bubble[data-side="user"]:has(.chat-meta button[aria-haspopup]) .chat-meta-space {
+  width: 5.75rem;
+}
+
+/* Under an emoji the meta sits together at the end. */
+.chat-meta--below {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.125rem;
+}
+
+.chat-meta--below button[aria-haspopup] {
+  margin-inline-start: 0;
+}
+
+/* One to three emoji alone: large, no bubble. */
+.chat-bubble[data-emoji] {
+  padding: 0 0.125rem;
+  border-color: transparent;
+  background: none;
+  box-shadow: none;
+  font-size: 2.6rem;
+  line-height: 1.15;
+}
+
+.chat-bubble[data-emoji="3"] {
+  font-size: 2.1rem;
+}
+
+.chat-bubble[data-emoji]::before,
+.chat-bubble[data-emoji]::after {
+  display: none;
+}
+
+.chat-bubble[data-emoji] .chat-message-time {
+  font-size: 0.625rem;
+}
+
 /* A curved tail on the last bubble of a run, sweeping towards the avatar.
    The inner 6px sits under the bubble's small tail corner so no notch shows;
    the outer 12px is a shallow curve cut away from the top. */
@@ -507,6 +597,10 @@
   .chat-presence[data-state="typing"] .chat-presence__img,
   .chat-presence[data-state="leaving"] {
     animation: none;
+  }
+
+  .chat-bubble {
+    transition: none;
   }
 
   .chat-composer .chat-send {

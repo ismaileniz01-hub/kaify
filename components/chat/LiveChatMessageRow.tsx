@@ -20,6 +20,7 @@ import { Check, Heart } from "lucide-react";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
 import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
 import { coachPoseSrc } from "@/lib/chat/coach-pose";
+import { emojiOnlyCount } from "@/lib/chat/emoji-only";
 import {
   isLeoScoreMessage,
   MessageOverflowMenu,
@@ -117,12 +118,18 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
   const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
   const canHeart = isCoach && !isTyping && !msg.streaming && !selectingDelete;
   const hearted = isCoach && hearts.has(msg.id);
+  const leoCard = isCoach && isLeoScoreMessage(msg);
+  // One to three emoji alone are shown large, without a bubble.
+  const emojis =
+    !isTyping && !msg.photoPreviewUrl && !leoCard ? emojiOnlyCount(msg.text) : 0;
+  // Time and ticks tuck into the end of the last line, as in most messengers.
+  const inlineMeta = !isTyping && !emojis && !leoCard && msg.text.trim() !== "";
 
   return (
     <div
       role="listitem"
       className={`flex items-end gap-2 ${isCoach ? "justify-start" : "justify-end"} ${
-        index === 0 ? "" : group.first ? "mt-3" : "mt-1"
+        index === 0 ? "" : group.first ? "mt-3" : "mt-0.5"
       }`}
       onClick={
         selectingDelete && canSelect
@@ -193,9 +200,10 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               aria-busy={isTyping || isStreamingText || undefined}
               aria-invalid={isFailed || undefined}
               data-side={side}
-              data-tail={group.last && !isTyping ? "" : undefined}
+              data-tail={group.last && !isTyping && !emojis ? "" : undefined}
+              data-emoji={emojis || undefined}
               onDoubleClick={canHeart ? () => toggleHeart(msg.id) : undefined}
-              style={{ borderRadius: chatBubbleRadius(side, group.last) }}
+              style={{ borderRadius: chatBubbleRadius(side, group.last, group.first) }}
             >
               {isTyping ? (
                 <span className="flex items-center gap-2 py-0.5">
@@ -234,8 +242,17 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 }
                 streaming={isStreamingText}
                 typeIn={isCoach && Boolean(msg.fresh)}
+                metaSpace={inlineMeta}
               />
-              <div className="mt-1 flex items-center gap-1.5">
+              <div
+                className={
+                  inlineMeta
+                    ? "chat-meta"
+                    : emojis
+                      ? "chat-meta--below"
+                      : "mt-1 flex items-center gap-1.5"
+                }
+              >
                 <p className="chat-message-time inline-flex items-center opacity-60">
                   {msg.time}
                   {!isCoach ? <ChatDeliveryTicks status={msg.status} /> : null}

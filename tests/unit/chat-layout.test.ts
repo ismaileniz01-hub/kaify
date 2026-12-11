@@ -66,7 +66,14 @@ describe("chat message groups", () => {
   it("puts the tail on the avatar side of the last bubble only", () => {
     expect(chatBubbleRadius("coach", true)).toBe("18px 18px 18px 6px");
     expect(chatBubbleRadius("user", true)).toBe("18px 18px 6px 18px");
-    expect(chatBubbleRadius("coach", false)).toBe("18px");
+  });
+
+  it("tightens the avatar-side corners where bubbles of one run meet", () => {
+    expect(chatBubbleRadius("coach", false)).toBe("18px 18px 18px 6px");
+    expect(chatBubbleRadius("coach", false, false)).toBe("6px 18px 18px 6px");
+    expect(chatBubbleRadius("coach", true, false)).toBe("6px 18px 18px 6px");
+    expect(chatBubbleRadius("user", false, true)).toBe("18px 18px 6px 18px");
+    expect(chatBubbleRadius("user", true, false)).toBe("18px 6px 6px 18px");
   });
 });
 
