@@ -15,6 +15,7 @@ import { formatTime } from "@/lib/i18n/format";
 import { useSession } from "@/lib/session-context";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { CoachHeaderStat } from "@/components/chat/CoachHeaderStat";
+import { coachPoseSrc } from "@/lib/chat/coach-pose";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 import { coachAvatarTransitionName } from "@/lib/motion/shared-element";
 
@@ -83,42 +84,8 @@ export default function ChatPage() {
 
   const formatGuestTime = () => formatTime(new Date(), lang);
 
-  const getAvatarSrc = () => {
-    if (contactId === "alex") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/alex-typing.png";
-        case "sent":
-          return "/avatars/alex-sent.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "maya") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/dr maya 1.png";
-        case "sent":
-          return "/avatars/dr maya 2.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "leo") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/leo-1.png";
-        case "sent":
-          return "/avatars/leo-2.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "kai") {
-      return kaiAvatar;
-    }
-    return contact.avatar;
-  };
+  const getAvatarSrc = () =>
+    coachPoseSrc(contactId, avatarState, contactId === "kai" ? kaiAvatar : contact.avatar);
 
   // Contact yazarken -> typing, yazmayı bitirince -> sent
   const handleTypingChange = (typing: boolean) => {

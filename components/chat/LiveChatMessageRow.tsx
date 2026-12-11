@@ -19,6 +19,7 @@ import { chatBubbleEnterClass } from "@/lib/chat/message-motion";
 import { Check, Heart } from "lucide-react";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
 import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
+import { coachPoseSrc, messagePose } from "@/lib/chat/coach-pose";
 import {
   isLeoScoreMessage,
   MessageOverflowMenu,
@@ -32,6 +33,8 @@ export type LiveChatRowContext = {
   t: ReturnType<typeof useLang>["t"];
   youLabel: string;
   coachAvatar: string;
+  /** The newest coach message, whose avatar shows the thinking/answered pose. */
+  latestCoachId: string | null;
   userAvatar: string | null | undefined;
   userName: string | null | undefined;
   primary: string;
@@ -71,6 +74,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     t,
     youLabel,
     coachAvatar,
+    latestCoachId,
     userAvatar,
     userName,
     primaryLight,
@@ -150,9 +154,13 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
         </button>
       )}
       {isCoach && (
-        <ChatAvatarSlot>
+        <ChatAvatarSlot coach>
           {group.last ? (
-            <CoachChatAvatar src={publicAssetUrl(coachAvatar)} />
+            <CoachChatAvatar
+              src={publicAssetUrl(
+                coachPoseSrc(coachId, messagePose(msg, latestCoachId), coachAvatar),
+              )}
+            />
           ) : null}
         </ChatAvatarSlot>
       )}

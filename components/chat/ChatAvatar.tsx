@@ -3,27 +3,33 @@ import Image from "next/image";
 import { User } from "lucide-react";
 import { chatUserInitials, isChatUserPhoto } from "@/lib/chat/chat-avatar";
 
-/** Fixed 32px slot so bubbles stay aligned whether or not the avatar shows. */
-export function ChatAvatarSlot({ children }: { children?: ReactNode }) {
+/**
+ * Fixed slot so bubbles stay aligned whether or not the avatar shows: 32px
+ * for the user, 40px for the coach so their pose still reads.
+ */
+export function ChatAvatarSlot({ children, coach = false }: { children?: ReactNode; coach?: boolean }) {
   return (
-    <div className="flex h-8 w-8 shrink-0 self-end" aria-hidden>
+    <div className={`flex shrink-0 self-end ${coach ? "h-10 w-10" : "h-8 w-8"}`} aria-hidden>
       {children}
     </div>
   );
 }
 
 /**
- * Coach art is a full-length character sprite; beside a bubble only the face
- * reads, so it is framed in a round, coach-lit portrait cropped to the head.
+ * Coach art is a full-length character sprite in a pose (thinking with a
+ * "…" cloud while a reply is prepared, presenting once it lands). It is
+ * framed in a round, coach-lit portrait cropped to the upper body so the pose
+ * still reads; a new pose pops in.
  */
 export function CoachChatAvatar({ src }: { src: string }) {
   return (
-    <div className="contact-avatar chat-coach-face h-8 w-8">
+    <div className="contact-avatar chat-coach-face h-10 w-10">
       <Image
+        key={src}
         src={src}
         alt=""
-        width={64}
-        height={64}
+        width={80}
+        height={80}
         unoptimized
         className="chat-coach-face__img"
       />

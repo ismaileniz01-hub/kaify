@@ -29,6 +29,7 @@ import { consumeAlexDraft } from "@/lib/chat/alex-draft";
 import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
 import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
 import { chatDayLabel, shouldOfferQuickReplies, startsNewDay } from "@/lib/chat/day-divider";
+import { latestCoachMessageId } from "@/lib/chat/coach-pose";
 import {
   MESSAGE_RENDER_WINDOW,
   formatMessageTime,
@@ -489,6 +490,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     t,
     youLabel,
     coachAvatar,
+    latestCoachId: latestCoachMessageId(visibleMessages),
     userAvatar,
     userName,
     primary,
@@ -598,11 +600,6 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             }}
           />
         )}
-        {!loadingHistory ? (
-          <p role="note" className="chat-disclaimer">
-            {t("chat.disclaimer.footer")}
-          </p>
-        ) : null}
         {!loadingHistory && messages.length === 0 && !error && (
           <>
             <EmptyState
@@ -704,7 +701,6 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
         />
       ) : null}
       <ChatComposer
-        hideDisclaimer
         input={input}
         onInputChange={setInput}
         onSend={() => {

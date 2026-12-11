@@ -17,8 +17,6 @@ type ChatComposerProps = {
   showCamera?: boolean;
   onCameraClick?: () => void;
   onVoiceError?: (message: string) => void;
-  /** The thread shows the coaches-are-not-doctors note itself. */
-  hideDisclaimer?: boolean;
   /** Pending photo attached to the composer (not yet sent). */
   attachmentPreviewUrl?: string | null;
   onRemoveAttachment?: () => void;
@@ -34,7 +32,6 @@ export function ChatComposer({
   showCamera = false,
   onCameraClick,
   onVoiceError,
-  hideDisclaimer = false,
   attachmentPreviewUrl = null,
   onRemoveAttachment,
   accentColor = "#a855f7",
@@ -280,14 +277,12 @@ export function ChatComposer({
           <ArrowUp className="h-5 w-5" strokeWidth={2.5} aria-hidden />
         </button>
       </div>
-      {hideDisclaimer ? null : (
-        <p
-          role="note"
-          className="mt-2 px-2 text-center text-[10px] leading-snug text-zinc-500"
-        >
-          {t("chat.disclaimer.footer")}
-        </p>
-      )}
+      <p
+        role="note"
+        className="mt-2 px-2 text-center text-[10px] leading-snug text-zinc-500"
+      >
+        {t("chat.disclaimer.footer")}
+      </p>
     </footer>
   );
 }
