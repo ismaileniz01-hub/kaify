@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Diena",
   "analytics.range.week": "Savaitė",
   "analytics.range.month": "Mėnuo",
+  "analytics.vs_day": "{percent}%, palyginti su vakar",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

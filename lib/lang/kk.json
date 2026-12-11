@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Күн",
   "analytics.range.week": "Апта",
   "analytics.range.month": "Ай",
+  "analytics.vs_day": "{percent}% кешемен салыстырғанда",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

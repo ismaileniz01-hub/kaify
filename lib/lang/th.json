@@ -1212,6 +1212,7 @@
   "analytics.range.day": "วัน",
   "analytics.range.week": "สัปดาห์",
   "analytics.range.month": "เดือน",
+  "analytics.vs_day": "{percent}% เทียบกับเมื่อวาน",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

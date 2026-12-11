@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Day",
   "analytics.range.week": "Week",
   "analytics.range.month": "Month",
+  "analytics.vs_day": "{percent}% vs. yesterday",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

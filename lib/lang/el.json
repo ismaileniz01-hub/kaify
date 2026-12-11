@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Ημέρα",
   "analytics.range.week": "Εβδομάδα",
   "analytics.range.month": "Μήνας",
+  "analytics.vs_day": "{percent}% έναντι χθες",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

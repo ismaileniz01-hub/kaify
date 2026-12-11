@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Päev",
   "analytics.range.week": "Nädal",
   "analytics.range.month": "Kuu",
+  "analytics.vs_day": "{percent}% võrreldes eilsega",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

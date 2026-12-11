@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Deň",
   "analytics.range.week": "Týždeň",
   "analytics.range.month": "Mesiac",
+  "analytics.vs_day": "{percent}% v porovnaní so včerajškom",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

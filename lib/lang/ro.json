@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Zi",
   "analytics.range.week": "Săptămână",
   "analytics.range.month": "Lună",
+  "analytics.vs_day": "{percent}% față de ieri",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

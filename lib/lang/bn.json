@@ -1212,6 +1212,7 @@
   "analytics.range.day": "দিন",
   "analytics.range.week": "সপ্তাহ",
   "analytics.range.month": "মাস",
+  "analytics.vs_day": "{percent}% বনাম গতকাল",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

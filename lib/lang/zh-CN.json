@@ -1212,6 +1212,7 @@
   "analytics.range.day": "日",
   "analytics.range.week": "周",
   "analytics.range.month": "月",
+  "analytics.vs_day": "{percent}% 较昨日",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

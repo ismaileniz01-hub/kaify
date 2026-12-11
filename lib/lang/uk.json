@@ -1212,6 +1212,7 @@
   "analytics.range.day": "День",
   "analytics.range.week": "Тиждень",
   "analytics.range.month": "Місяць",
+  "analytics.vs_day": "{percent}% порівняно з учора",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

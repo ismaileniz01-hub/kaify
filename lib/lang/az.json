@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Gün",
   "analytics.range.week": "Həftə",
   "analytics.range.month": "Ay",
+  "analytics.vs_day": "dünənə görə {percent}%",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

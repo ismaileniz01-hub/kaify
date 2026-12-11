@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Ditë",
   "analytics.range.week": "Javë",
   "analytics.range.month": "Muaj",
+  "analytics.vs_day": "{percent}% kundrejt dje",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

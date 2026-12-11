@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Päivä",
   "analytics.range.week": "Viikko",
   "analytics.range.month": "Kuukausi",
+  "analytics.vs_day": "{percent}% eiliseen verrattuna",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

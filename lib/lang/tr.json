@@ -1195,6 +1195,7 @@
   "analytics.range.day": "Gün",
   "analytics.range.week": "Hafta",
   "analytics.range.month": "Ay",
+  "analytics.vs_day": "Düne göre %{percent}",
   "analytics.weekly_energy.eaten": "Alınan",
   "analytics.weekly_energy.burned": "Verilen",
   "analytics.weekly_energy.kg": "Kilo",

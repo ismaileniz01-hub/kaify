@@ -1212,6 +1212,7 @@
   "analytics.range.day": "दिन",
   "analytics.range.week": "सप्ताह",
   "analytics.range.month": "महीना",
+  "analytics.vs_day": "{percent}% बनाम कल",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Dan",
   "analytics.range.week": "Sedmica",
   "analytics.range.month": "Mjesec",
+  "analytics.vs_day": "{percent}% u odnosu na jučer",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

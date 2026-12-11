@@ -91,7 +91,10 @@ export type AnalyticsBundleDTO = {
   today: AnalyticsDailyDTO;
   weeklySteps: WeeklyStepsDTO;
   calorieHistory: CalorieDayDTO[];
-  /** The last 30 days, oldest first, for the month view. */
+  /**
+   * The last 60 days, oldest first: the month view shows the latest 30, and
+   * the 30 before them are what the month is compared with.
+   */
   monthHistory?: CalorieDayDTO[];
   weightTrendKg: number | null;
   weeklyScore: WeeklyFitnessScoreDTO;
@@ -356,10 +359,10 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
   const chartStepDates = localDateKeysEnding(today, 90);
   const lastSevenDates = new Set(localDateKeysEnding(today, 7));
   const calendarWeekDates = localCalendarWeekKeys(today);
-  const monthDates = localDateKeysEnding(today, 30);
+  const monthDates = localDateKeysEnding(today, 60);
   const stepStart = chartStepDates[0];
   const weekStart = calendarWeekDates[0];
-  // One read covers the calendar week and the last 30 days.
+  // One read covers the calendar week and the last 60 days.
   const historyStart = monthDates[0] < weekStart ? monthDates[0] : weekStart;
 
   const [todayRow, weekRows, prevWeightKg, weekNutrition, lastWeightKg, lastGoalRow, profileWeightKg, nutritionProfile] =

@@ -97,8 +97,8 @@ export const PREVIEW_ANALYTICS: AnalyticsBundleDTO = {
     calorieGoal: CALORIE_GOAL,
     maintenanceCalories: MAINTENANCE,
   })),
-  monthHistory: Array.from({ length: 30 }, (_, i) => {
-    const offset = i - 29;
+  monthHistory: Array.from({ length: 60 }, (_, i) => {
+    const offset = i - 59;
     const week = offset >= -6 ? WEEK[offset + 6] : null;
     const consumed = week?.caloriesConsumed ?? Math.round(1950 + Math.sin(i * 0.9) * 230 + Math.cos(i * 2.3) * 120);
     return {

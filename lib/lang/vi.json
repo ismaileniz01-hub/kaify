@@ -1212,6 +1212,7 @@
   "analytics.range.day": "Ngày",
   "analytics.range.week": "Tuần",
   "analytics.range.month": "Tháng",
+  "analytics.vs_day": "{percent}% so với hôm qua",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

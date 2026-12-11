@@ -1212,6 +1212,7 @@
   "analytics.range.day": "يوم",
   "analytics.range.week": "أسبوع",
   "analytics.range.month": "شهر",
+  "analytics.vs_day": "{percent}% مقابل أمس",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

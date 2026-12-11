@@ -1212,6 +1212,7 @@
   "analytics.range.day": "יום",
   "analytics.range.week": "שבוע",
   "analytics.range.month": "חודש",
+  "analytics.vs_day": "{percent}% לעומת אתמול",
   "analytics.weekly_energy.eaten": "Eaten",
   "analytics.weekly_energy.burned": "Burned",
   "analytics.weekly_energy.kg": "Weight",

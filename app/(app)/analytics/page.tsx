@@ -1,12 +1,12 @@
 "use client";
 
-import { ChevronRight, RefreshCw, Target } from "lucide-react";
+import { CalendarDays, ChevronRight, RefreshCw, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { BodyRings, NutritionCard, StepsBars } from "@/components/analytics/board/BodyCards";
 import { GoalInsight, RangeHero, RangeStats } from "@/components/analytics/board/RangeHero";
 import { WeekLedger } from "@/components/analytics/board/WeekSummary";
 import { Segmented } from "@/components/app-ui/Segmented";
-import { buildRangeView, rangeDays, type AnalyticsRange } from "@/lib/analytics/range-view";
+import { buildRangeView, previousDays, rangeDays, type AnalyticsRange } from "@/lib/analytics/range-view";
 import { CalorieHistorySheet } from "@/components/analytics/CalorieHistorySheet";
 import { GoalsEditor } from "@/components/goals/GoalsEditor";
 import { readAnalyticsCache, writeAnalyticsCache, ANALYTICS_UPDATED_EVENT } from "@/lib/analytics-client-cache";
@@ -17,7 +17,6 @@ import { errorToMessage } from "@/lib/i18n/api-error";
 import { formatTime } from "@/lib/i18n/format";
 import { apiGet } from "@/lib/api/client";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
-import { AppHeader } from "@/components/navigation/AppHeader";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { syncNativeHealthSteps } from "@/lib/native/health-steps";
 
@@ -75,39 +74,48 @@ export default function AnalyticsPage() {
 
   const today = data?.today ?? null;
   const history = data?.calorieHistory ?? [];
-  const weekWorkouts =
-    data?.weekWorkoutsCompleted ??
-    data?.calorieHistory?.reduce((sum, day) => sum + day.workoutsCompleted, 0) ??
-    today?.workoutsCompleted ??
-    0;
   const openHistory = today ? () => setHistoryOpen(true) : undefined;
-  const view = useMemo(() => {
+  const { view, previous } = useMemo(() => {
     const todayKey = today?.entryDate ?? data?.calorieHistory?.at(-1)?.date ?? "";
     const week = data?.calorieHistory ?? [];
-    return buildRangeView(rangeDays(range, week, data?.monthHistory, todayKey), today?.calorieGoal ?? 2100);
+    const goal = today?.calorieGoal ?? 2100;
+    const before = previousDays(range, week, data?.monthHistory, todayKey);
+    return {
+      view: buildRangeView(rangeDays(range, week, data?.monthHistory, todayKey), goal),
+      previous: before.length ? buildRangeView(before, goal) : null,
+    };
   }, [range, data?.calorieHistory, data?.monthHistory, today]);
 
   return (
     <div className="phone-shell analytics-gradient relative flex flex-col">
-      <AppHeader
-        title={t("analytics.page_title")}
-        trailing={
-          <button
-            type="button"
-            onClick={() => loadAnalytics()}
-            disabled={refreshing || !isAuthenticated}
-            className="app-header__action disabled:opacity-40"
-            aria-label={t("analytics.refresh")}
-          >
-            <RefreshCw className={`h-4 w-4 ${refreshing ? "an-spin" : ""}`} />
-          </button>
-        }
-      />
-
       <main className="an-board flex-1 overflow-y-auto">
-        <p className="ink-meta an-updated" aria-live="polite">
-          {lastUpdated && !loadError ? t("analytics.updated", { time: formatTime(lastUpdated, lang) }) : "\u00a0"}
-        </p>
+        <header className="an-top">
+          <div className="min-w-0">
+            <h1 className="an-top__title">{t("analytics.page_title")}</h1>
+            <button
+              type="button"
+              className="an-top__sub"
+              onClick={() => loadAnalytics()}
+              disabled={refreshing || !isAuthenticated}
+              aria-label={t("analytics.refresh")}
+            >
+              <span aria-live="polite">
+                {lastUpdated && !loadError ? t("analytics.updated", { time: formatTime(lastUpdated, lang) }) : "\u00a0"}
+              </span>
+              <RefreshCw className={`h-3.5 w-3.5 shrink-0 ${refreshing ? "an-spin" : ""}`} aria-hidden />
+            </button>
+          </div>
+          {openHistory ? (
+            <button
+              type="button"
+              className="an-top__action"
+              onClick={openHistory}
+              aria-label={t("analytics.history.title")}
+            >
+              <CalendarDays className="h-5 w-5" aria-hidden />
+            </button>
+          ) : null}
+        </header>
 
         {loadError && (
           <InlineAlert
@@ -132,9 +140,9 @@ export default function AnalyticsPage() {
           ]}
         />
 
-        <RangeHero range={range} view={view} today={today} onOpenHistory={openHistory} />
+        <RangeHero range={range} view={view} previous={previous} today={today} />
 
-        <RangeStats range={range} view={view} today={today} weekWorkouts={weekWorkouts} />
+        <RangeStats range={range} view={view} previous={previous} today={today} />
 
         <GoalInsight score={data?.weeklyScore} />
 

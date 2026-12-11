@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildRangeView, rangeDays } from "@/lib/analytics/range-view";
+import {
+  buildRangeView,
+  intakeChangeIsGood,
+  percentChange,
+  previousDays,
+  rangeDays,
+} from "@/lib/analytics/range-view";
 import type { CalorieDayDTO } from "@/lib/services/analytics.service";
 
 function day(date: string, consumed: number, extra: Partial<CalorieDayDTO> = {}): CalorieDayDTO {
@@ -55,5 +61,56 @@ describe("buildRangeView", () => {
     const view = buildRangeView([], 1900);
     expect(view.average).toBeNull();
     expect(view.goal).toBe(1900);
+  });
+});
+
+describe("previousDays", () => {
+  const dates = (days: CalorieDayDTO[]) => days.map((d) => d.date);
+  const LONG = Array.from({ length: 60 }, (_, i) => {
+    const date = new Date(Date.UTC(2026, 9, 13 + i)).toISOString().slice(0, 10);
+    return day(date, 1800);
+  });
+  const today = LONG.at(-1)!.date; // 2026-12-11
+  const week = LONG.slice(-3); // a week three days in
+
+  it("compares the day with yesterday", () => {
+    expect(dates(previousDays("day", week, LONG, today))).toEqual(["2026-12-10"]);
+  });
+
+  it("compares a week under way with the same days of last week", () => {
+    expect(dates(previousDays("week", week, LONG, today))).toEqual(["2026-12-02", "2026-12-03", "2026-12-04"]);
+  });
+
+  it("compares the month with the 30 days before it", () => {
+    const before = previousDays("month", week, LONG, today);
+    expect(before).toHaveLength(30);
+    expect(before[0].date).toBe("2026-10-13");
+    expect(before.at(-1)?.date).toBe("2026-11-11");
+  });
+
+  it("is empty when the history is too short", () => {
+    expect(previousDays("week", week, undefined, today)).toEqual([]);
+    expect(previousDays("month", week, LONG.slice(-40), today)).toEqual([]);
+  });
+});
+
+describe("percentChange", () => {
+  it("rounds the change and needs a base", () => {
+    expect(percentChange(1120, 1000)).toBe(12);
+    expect(percentChange(900, 1000)).toBe(-10);
+    expect(percentChange(900, 0)).toBeNull();
+    expect(percentChange(null, 1000)).toBeNull();
+  });
+});
+
+describe("intakeChangeIsGood", () => {
+  it("is good when the average moves toward the target", () => {
+    expect(intakeChangeIsGood(1800, 1500, 2000)).toBe(true);
+    expect(intakeChangeIsGood(2400, 2100, 2000)).toBe(false);
+    expect(intakeChangeIsGood(2050, 2300, 2000)).toBe(true);
+  });
+
+  it("prefers less without a target", () => {
+    expect(intakeChangeIsGood(1800, 1900, 0)).toBe(true);
   });
 });

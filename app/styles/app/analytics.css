@@ -12,12 +12,6 @@
   flex-shrink: 0;
 }
 
-.an-updated {
-  margin-top: -0.25rem;
-  text-align: center;
-  font-variant-numeric: tabular-nums;
-}
-
 .an-tag {
   display: inline-flex;
   align-items: center;
