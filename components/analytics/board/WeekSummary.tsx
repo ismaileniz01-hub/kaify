@@ -24,7 +24,7 @@ export function WeekLedger({
 }) {
   const { t, lang, unit } = useLang();
   const s = summarizeWeeklyEnergy(days, { calorieGoal, maintenanceCalories });
-  const { ref, seen: visible } = useSeen<HTMLElement>(0.3);
+  const { ref, seen: visible } = useSeen<HTMLElement>();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const signed = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${fmt(Math.abs(n))}`;
   const estimate = s.estimatedWeightChangeKg;

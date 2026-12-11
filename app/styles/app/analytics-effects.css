@@ -262,17 +262,67 @@
 
 /* ---------- Panels rising into place ---------- */
 
-/* Composes with ink-enter, which owns opacity/transform; this uses the
-   separate translate/scale. */
-.an-reveal {
-  translate: 0 24px;
-  scale: 0.97;
-  transition: translate 640ms var(--ease-ink), scale 640ms var(--ease-ink);
+/* A card below the fold rises well up from below as it scrolls in (its own
+   entrance replaces the page-load one, so no load-time delay is left), then
+   its parts follow one after another. */
+.an-reveal.ink-enter {
+  animation: an-card-in 900ms var(--spring) both;
 }
 
-.an-reveal[data-seen] {
-  translate: 0 0;
-  scale: 1;
+.an-reveal > * {
+  animation: an-part-in 700ms var(--ease-ink) both;
+}
+
+.an-reveal > :nth-child(1) {
+  animation-delay: 140ms;
+}
+
+.an-reveal > :nth-child(2) {
+  animation-delay: 240ms;
+}
+
+.an-reveal > :nth-child(3) {
+  animation-delay: 340ms;
+}
+
+.an-reveal > :nth-child(4) {
+  animation-delay: 440ms;
+}
+
+.an-reveal > :nth-child(n + 5) {
+  animation-delay: 540ms;
+}
+
+/* The stats row is three items side by side: they come in left to right. */
+.an-stats.an-reveal > * {
+  animation-name: an-part-rise;
+}
+
+@keyframes an-card-in {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+    scale: 0.92;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes an-part-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes an-part-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.9;
+  }
 }
 
 /* Everything inside a card below the fold (its entrance, rings, bars, donut,
@@ -284,9 +334,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .an-reveal {
-    translate: none;
-    scale: none;
+  .an-reveal.ink-enter,
+  .an-reveal > * {
+    animation: none !important;
   }
 
   .an-top__title,

@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
  * the observer attaches whenever the element appears: a card that renders
  * nothing until its data arrives still gets watched.
  */
-export function useSeen<T extends Element>(threshold = 0.25) {
+export function useSeen<T extends Element>(threshold = 0.1) {
   const [node, setNode] = useState<T | null>(null);
   const [seen, setSeen] = useState(false);
 
@@ -24,7 +24,7 @@ export function useSeen<T extends Element>(threshold = 0.25) {
           observer.disconnect();
         }
       },
-      { threshold, rootMargin: "0px 0px -8% 0px" },
+      { threshold, rootMargin: "0px 0px -4% 0px" },
     );
     observer.observe(node);
     return () => observer.disconnect();

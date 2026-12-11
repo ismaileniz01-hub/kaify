@@ -53,7 +53,7 @@ export function StepsCard({
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   const [picked, setPicked] = useState<{ range: AnalyticsRange; date: string } | null>(null);
-  const { ref, seen: visible } = useSeen<HTMLElement>(0.3);
+  const { ref, seen: visible } = useSeen<HTMLElement>();
   const history = data?.weeklySteps ?? [];
   const today = data?.today.entryDate ?? view.points.at(-1)?.date ?? "";
 

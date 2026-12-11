@@ -252,7 +252,7 @@ export function RangeStats({
   const before = previous && previous.days > 0 ? previous : null;
 
   // The row counts up when it scrolls in, not while it is still below the fold.
-  const { ref, seen } = useSeen<HTMLElement>(0.4);
+  const { ref, seen } = useSeen<HTMLElement>();
   const burnedShown = useTweenedNumber(seen ? burned : null) ?? 0;
   const waterShown = useTweenedNumber(seen ? water : null) ?? 0;
   const burnChange = before ? percentChange(burned, before.burned) : null;
@@ -325,7 +325,7 @@ export function RangeStats({
 /** How far into the week's targets the user is, as one short card. */
 export function GoalInsight({ score, onOpen }: { score: WeeklyFitnessScoreDTO | null | undefined; onOpen?: () => void }) {
   const { t, lang } = useLang();
-  const { ref, seen } = useSeen<HTMLElement>(0.4);
+  const { ref, seen } = useSeen<HTMLElement>();
   if (!score) return null;
   const pct = Math.min(100, Math.max(0, Math.round(score.weeklyGoalPercent)));
   const body = (

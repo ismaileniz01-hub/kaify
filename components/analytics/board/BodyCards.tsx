@@ -67,7 +67,7 @@ function WeightScale({ now, before, unit }: { now: number; before: number | null
 /** The weight, its change since the last weigh-in and the week's body scans. */
 export function BodyCard({ data }: { data: AnalyticsBundleDTO | null }) {
   const { t, lang, unit } = useLang();
-  const { ref, seen: visible } = useSeen<HTMLElement>(0.2);
+  const { ref, seen: visible } = useSeen<HTMLElement>();
   const imperial = unit === "imperial";
   const factor = imperial ? LB_PER_KG : 1;
   const unitLabel = imperial ? "lb" : "kg";
@@ -124,7 +124,7 @@ export function NutritionCard({
   const { t, lang } = useLang();
   const today = data?.today ?? null;
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
-  const { ref, seen } = useSeen<HTMLElement>(0.2);
+  const { ref, seen } = useSeen<HTMLElement>();
   if (!today) return null;
   const isDay = range === "day";
   const span = RANGE_SPAN[range];
