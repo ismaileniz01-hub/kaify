@@ -203,21 +203,10 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.25rem 0.875rem;
+  gap: 0.25rem;
   margin: 0.5rem 0 0;
   color: var(--fg-2);
   font-size: 0.875rem;
-}
-
-.an-hero__walk {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3125rem;
-  color: #ffb547;
-}
-
-.an-hero__walk .an-num {
-  color: inherit;
 }
 
 .an-hero__compare {
@@ -729,56 +718,6 @@
   background: var(--macro);
 }
 
-.an-steps__body {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-  margin-top: 0.75rem;
-}
-
-.an-steps__figure {
-  display: flex;
-  flex: none;
-  flex-direction: column;
-  gap: 0.25rem;
-}
-
-.an-steps__bars {
-  display: flex;
-  height: 4.5rem;
-  flex: 1;
-  align-items: flex-end;
-  gap: 0.3125rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.an-steps__bars[data-month] {
-  gap: 2px;
-}
-
-.an-steps__bars li {
-  display: flex;
-  height: 100%;
-  flex: 1;
-  align-items: flex-end;
-}
-
-.an-steps__bars li span {
-  width: 100%;
-  height: calc(max(var(--h), 0.04) * 100%);
-  border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(180deg, rgb(169 139 255 / 0.5), rgb(109 50 224 / 0.25));
-  transform-origin: bottom center;
-  animation: an-grow-y 700ms var(--spring) calc(200ms + var(--i) * 30ms) both;
-}
-
-.an-steps__bars li[data-today] span {
-  background: linear-gradient(180deg, #c9b6ff, #7c3aed);
-  box-shadow: 0 0 12px rgb(169 139 255 / 0.5);
-}
-
 @keyframes an-grow-y {
   from {
     transform: scaleY(0);
@@ -794,8 +733,7 @@
   .an-hills__front,
   .an-food__bar > span,
   .an-food__macro-bar > span,
-  .an-food__donut,
-  .an-steps__bars li span {
+  .an-food__donut {
     animation: none;
     opacity: 1;
     stroke-dashoffset: 0;

@@ -2,11 +2,18 @@
 
 import { CalendarDays, ChevronRight, RefreshCw, Target } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { BodyRings, NutritionCard, StepsBars } from "@/components/analytics/board/BodyCards";
+import { BodyRings, NutritionCard } from "@/components/analytics/board/BodyCards";
+import { StepsCard } from "@/components/analytics/board/StepsCard";
 import { GoalInsight, RangeHero, RangeStats } from "@/components/analytics/board/RangeHero";
 import { WeekLedger } from "@/components/analytics/board/WeekSummary";
 import { Segmented } from "@/components/app-ui/Segmented";
-import { buildRangeView, previousDays, rangeDays, type AnalyticsRange } from "@/lib/analytics/range-view";
+import {
+  buildRangeView,
+  previousDays,
+  rangeDays,
+  RANGE_SPAN,
+  type AnalyticsRange,
+} from "@/lib/analytics/range-view";
 import { CalorieHistorySheet } from "@/components/analytics/CalorieHistorySheet";
 import { GoalsEditor } from "@/components/goals/GoalsEditor";
 import { readAnalyticsCache, writeAnalyticsCache, ANALYTICS_UPDATED_EVENT } from "@/lib/analytics-client-cache";
@@ -81,7 +88,7 @@ export default function AnalyticsPage() {
     const goal = today?.calorieGoal ?? 2100;
     const before = previousDays(range, week, data?.monthHistory, todayKey);
     return {
-      view: buildRangeView(rangeDays(range, week, data?.monthHistory, todayKey), goal),
+      view: buildRangeView(rangeDays(range, week, data?.monthHistory, todayKey), goal, RANGE_SPAN[range]),
       previous: before.length ? buildRangeView(before, goal) : null,
     };
   }, [range, data?.calorieHistory, data?.monthHistory, today]);
@@ -140,17 +147,17 @@ export default function AnalyticsPage() {
           ]}
         />
 
-        <RangeHero range={range} view={view} previous={previous} today={today} steps={data?.weeklySteps ?? []} />
+        <RangeHero range={range} view={view} previous={previous} today={today} />
+
+        <NutritionCard data={data} range={range} view={view} />
 
         <RangeStats range={range} view={view} previous={previous} today={today} />
-
-        <NutritionCard data={data} />
 
         <GoalInsight score={data?.weeklyScore} />
 
         <BodyRings data={data} />
 
-        <StepsBars data={data} range={range} />
+        <StepsCard data={data} range={range} view={view} previous={previous} />
 
         {range === "week" ? (
           <WeekLedger

@@ -17,6 +17,11 @@ function day(date: string, consumed: number, extra: Partial<CalorieDayDTO> = {})
     maintenanceCalories: 2300,
     foodLogged: consumed > 0,
     workoutsCompleted: 0,
+    waterLiters: 0,
+    waterGoalLiters: 2.5,
+    proteinG: 0,
+    carbsG: 0,
+    fatG: 0,
     ...extra,
   };
 }
@@ -55,6 +60,30 @@ describe("buildRangeView", () => {
     expect(view.loggedDays).toBe(2);
     expect(view.days).toBe(3);
     expect(view.goal).toBe(2000);
+  });
+
+  it("totals the range and budgets the days still to come in it", () => {
+    const view = buildRangeView(
+      [
+        day("a", 1800, { waterLiters: 2, proteinG: 100, carbsG: 200, fatG: 60 }),
+        day("b", 2100, { calorieGoal: 1950, waterLiters: 1.5, proteinG: 90 }),
+      ],
+      1900,
+      7,
+    );
+    expect(view.consumed).toBe(3900);
+    expect(view.elapsedBudget).toBe(3950);
+    // Two days that happened plus five more at the latest target.
+    expect(view.budget).toBe(3950 + 5 * 1950);
+    expect(view.water).toBe(3.5);
+    expect(view.waterGoal).toBe(7 * 2.5);
+    expect([view.protein, view.carbs, view.fat]).toEqual([190, 200, 60]);
+  });
+
+  it("budgets only the days given when no span is passed", () => {
+    const view = buildRangeView([day("a", 1800), day("b", 1700)], 1900);
+    expect(view.budget).toBe(4000);
+    expect(view.waterGoal).toBe(5);
   });
 
   it("has no average without a logged day and uses the fallback goal", () => {

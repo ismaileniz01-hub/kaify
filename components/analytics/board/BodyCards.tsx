@@ -1,12 +1,12 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from "react";
-import { Activity, Footprints, Utensils } from "lucide-react";
+import { Activity, Utensils } from "lucide-react";
 import { Figure } from "@/components/app-ui/Figure";
 import { Ring } from "@/components/app-ui/Ring";
-import { formatDate, formatNumber } from "@/lib/i18n/format";
+import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
-import type { AnalyticsRange } from "@/lib/analytics/range-view";
+import { RANGE_SPAN, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
 import { stripTrendArrow } from "./trend";
 
@@ -101,18 +101,50 @@ export function BodyRings({ data }: { data: AnalyticsBundleDTO | null }) {
   );
 }
 
-/** Today's intake against the target, and the three macros. */
-export function NutritionCard({ data }: { data: AnalyticsBundleDTO | null }) {
+/**
+ * Intake against the target and the three macros: today's on the day view,
+ * the range's totals against its whole budget on the week and month.
+ */
+export function NutritionCard({
+  data,
+  range,
+  view,
+}: {
+  data: AnalyticsBundleDTO | null;
+  range: AnalyticsRange;
+  view: RangeView;
+}) {
   const { t, lang } = useLang();
   const today = data?.today ?? null;
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
   if (!today) return null;
-  const goal = today.calorieGoal;
-  const over = goal > 0 && today.caloriesConsumed > goal;
+  const isDay = range === "day";
+  const span = RANGE_SPAN[range];
+  const consumed = isDay ? today.caloriesConsumed : view.consumed;
+  const goal = isDay ? today.calorieGoal : view.budget;
+  const over = goal > 0 && consumed > goal;
   const macros = [
-    { key: "protein", label: t("analytics.protein"), value: today.proteinG, goal: today.proteinGoalG, color: "#ff6b8a" },
-    { key: "carbs", label: t("analytics.carbs"), value: today.carbsG, goal: today.carbsGoalG, color: "#ffc861" },
-    { key: "fat", label: t("analytics.fat"), value: today.fatG, goal: today.fatGoalG, color: "#5aa9ff" },
+    {
+      key: "protein",
+      label: t("analytics.protein"),
+      value: isDay ? today.proteinG : view.protein,
+      goal: today.proteinGoalG * span,
+      color: "#ff6b8a",
+    },
+    {
+      key: "carbs",
+      label: t("analytics.carbs"),
+      value: isDay ? today.carbsG : view.carbs,
+      goal: today.carbsGoalG * span,
+      color: "#ffc861",
+    },
+    {
+      key: "fat",
+      label: t("analytics.fat"),
+      value: isDay ? today.fatG : view.fat,
+      goal: today.fatGoalG * span,
+      color: "#5aa9ff",
+    },
   ];
   const kcal = macros.map((m, i) => m.value * (i === 2 ? 9 : 4));
   const total = kcal.reduce((a, b) => a + b, 0);
@@ -127,16 +159,16 @@ export function NutritionCard({ data }: { data: AnalyticsBundleDTO | null }) {
     .join(", ");
 
   return (
-    <section className="ink-panel an-food ink-enter" style={{ "--i": 3 } as CSSProperties}>
+    <section className="ink-panel an-food ink-enter" style={{ "--i": 2 } as CSSProperties}>
       <CardHead icon={<Utensils className="h-4 w-4" aria-hidden />} title={t("analytics.weekly_score.food")} />
       <div className="an-food__top">
         <div className="min-w-0 flex-1">
           <p className="an-food__figure">
-            <Figure value={today.caloriesConsumed} format={fmt} size="lg" />
+            <Figure value={consumed} format={fmt} size="lg" />
             <span className="ink-meta">/ {fmt(goal)} kcal</span>
           </p>
           <span className="an-food__bar" data-over={over || undefined} aria-hidden>
-            <span style={{ "--fill": ratio(today.caloriesConsumed, goal) } as CSSProperties} />
+            <span style={{ "--fill": ratio(consumed, goal) } as CSSProperties} />
           </span>
         </div>
         <span
@@ -159,48 +191,6 @@ export function NutritionCard({ data }: { data: AnalyticsBundleDTO | null }) {
           </li>
         ))}
       </ul>
-    </section>
-  );
-}
-
-/** Steps per day over the range, today's bar lit. */
-export function StepsBars({ data, range }: { data: AnalyticsBundleDTO | null; range: AnalyticsRange }) {
-  const { t, lang } = useLang();
-  const all = data?.weeklySteps ?? [];
-  const days = all.slice(range === "month" ? -30 : -7);
-  if (days.length === 0) {
-    return (
-      <section className="ink-panel an-steps ink-enter" style={{ "--i": 6 } as CSSProperties}>
-        <CardHead icon={<Footprints className="h-4 w-4" aria-hidden />} title={t("analytics.steps")} />
-        <p className="ink-meta mt-2">{t("analytics.steps_empty")}</p>
-      </section>
-    );
-  }
-  const max = Math.max(...days.map((d) => d.steps), 1);
-  const avg = days.reduce((sum, d) => sum + d.steps, 0) / days.length;
-  const shown = range === "day" ? (data?.today.steps ?? days.at(-1)!.steps) : avg;
-
-  return (
-    <section className="ink-panel an-steps ink-enter" style={{ "--i": 6 } as CSSProperties}>
-      <CardHead icon={<Footprints className="h-4 w-4" aria-hidden />} title={t("analytics.steps")} />
-      <div className="an-steps__body">
-        <div className="an-steps__figure">
-          {range !== "day" ? <span className="ink-meta">{t("analytics.avg_steps")}</span> : null}
-          <Figure value={shown} format={(n) => formatNumber(Math.round(n), lang)} size="lg" />
-        </div>
-        <ol className="an-steps__bars" data-month={range === "month" || undefined}>
-          {days.map((d, i) => (
-            <li
-              key={d.date}
-              data-today={i === days.length - 1 || undefined}
-              style={{ "--h": d.steps / max, "--i": i } as CSSProperties}
-              title={`${formatDate(`${d.date}T12:00:00`, lang, { day: "numeric", month: "short" })}: ${formatNumber(d.steps, lang)}`}
-            >
-              <span />
-            </li>
-          ))}
-        </ol>
-      </div>
     </section>
   );
 }

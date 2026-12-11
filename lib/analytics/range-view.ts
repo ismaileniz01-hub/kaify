@@ -15,6 +15,18 @@ export type RangeView = {
   average: number | null;
   /** Intake target for the most recent day in the range. */
   goal: number;
+  /** Everything eaten over the range so far. */
+  consumed: number;
+  /** The targets of the days that have happened. */
+  elapsedBudget: number;
+  /** The targets of the whole range: a week counts all seven days. */
+  budget: number;
+  water: number;
+  /** Water targets of the whole range, like `budget`. */
+  waterGoal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
   burned: number;
   workouts: number;
   loggedDays: number;
@@ -23,6 +35,9 @@ export type RangeView = {
 };
 
 const MONTH_DAYS = 30;
+
+/** How many days each range's budget covers. */
+export const RANGE_SPAN: Record<AnalyticsRange, number> = { day: 1, week: 7, month: MONTH_DAYS };
 
 /** The month history when the API sent it, else the week. */
 function history(week: CalorieDayDTO[], month: CalorieDayDTO[] | undefined): CalorieDayDTO[] {
@@ -71,7 +86,14 @@ export function previousDays(
   return before.length >= MONTH_DAYS ? before.slice(-MONTH_DAYS) : [];
 }
 
-export function buildRangeView(days: CalorieDayDTO[], fallbackGoal: number): RangeView {
+const sum = (days: CalorieDayDTO[], pick: (day: CalorieDayDTO) => number | undefined) =>
+  days.reduce((total, day) => total + Math.max(0, Number(pick(day)) || 0), 0);
+
+/**
+ * Totals and the intake curve for a run of days. `span` is how many days the
+ * budget covers: days still to come in it take the latest day's targets.
+ */
+export function buildRangeView(days: CalorieDayDTO[], fallbackGoal: number, span = days.length): RangeView {
   const points = days.map((day) => ({
     date: day.date,
     consumed: Math.max(0, day.caloriesConsumed),
@@ -82,10 +104,22 @@ export function buildRangeView(days: CalorieDayDTO[], fallbackGoal: number): Ran
   const average = logged.length
     ? logged.reduce((sum, p) => sum + p.consumed, 0) / logged.length
     : null;
+  const goal = points.at(-1)?.goal ?? fallbackGoal;
+  const toCome = Math.max(0, span - points.length);
+  const elapsedBudget = points.reduce((total, p) => total + p.goal, 0);
+  const lastWaterGoal = Number(days.at(-1)?.waterGoalLiters) || 0;
   return {
     points,
     average,
-    goal: points.at(-1)?.goal ?? fallbackGoal,
+    goal,
+    consumed: points.reduce((total, p) => total + p.consumed, 0),
+    elapsedBudget,
+    budget: elapsedBudget + goal * toCome,
+    water: sum(days, (day) => day.waterLiters),
+    waterGoal: sum(days, (day) => day.waterGoalLiters) + lastWaterGoal * toCome,
+    protein: sum(days, (day) => day.proteinG),
+    carbs: sum(days, (day) => day.carbsG),
+    fat: sum(days, (day) => day.fatG),
     burned: days.reduce((sum, day) => sum + Math.max(0, day.caloriesBurned), 0),
     workouts: days.reduce((sum, day) => sum + Math.max(0, day.workoutsCompleted), 0),
     loggedDays: logged.length,

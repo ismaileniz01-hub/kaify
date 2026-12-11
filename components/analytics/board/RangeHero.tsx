@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
-import { ArrowDown, ArrowUp, ChevronRight, Dumbbell, Flame, Footprints, Sparkles, Target } from "lucide-react";
+import { ArrowDown, ArrowUp, ChevronRight, Droplet, Dumbbell, Flame, Target } from "lucide-react";
 import { Ring } from "@/components/app-ui/Ring";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
@@ -11,8 +11,7 @@ import {
   type AnalyticsRange,
   type RangeView,
 } from "@/lib/analytics/range-view";
-import { netOfSteps, stepCalories } from "@/lib/analytics/step-energy";
-import type { AnalyticsDailyDTO, WeeklyFitnessScoreDTO, WeeklyStepsDTO } from "@/lib/services/analytics.service";
+import type { AnalyticsDailyDTO, WeeklyFitnessScoreDTO } from "@/lib/services/analytics.service";
 import { AreaChart } from "./AreaChart";
 import { stripTrendArrow } from "./trend";
 
@@ -22,10 +21,10 @@ const COMPARE_KEY: Record<AnalyticsRange, string> = {
   month: "analytics.vs_month",
 };
 
-type Tone = "good" | "bad" | "flat";
+export type Tone = "good" | "bad" | "flat";
 
 /** A green or red arrow with the change beside it; no arrow when flat. */
-function Trend({ change, tone, children }: { change: number; tone: Tone; children: ReactNode }) {
+export function Trend({ change, tone, children }: { change: number; tone: Tone; children: ReactNode }) {
   const Icon = change > 0 ? ArrowUp : change < 0 ? ArrowDown : null;
   return (
     <span className="an-trend" data-tone={tone}>
@@ -56,22 +55,21 @@ function Hills() {
 }
 
 /**
- * The calories at the top of the board: the picked day's intake, less what
- * its steps burned, over its budget with what is left, the range's average against the period before,
- * and the intake curve (today's ring on the day view).
+ * The calories at the top of the board: what was eaten over the range against
+ * the range's whole budget (seven days' worth for a week, thirty for a month)
+ * with what is left, the change from the period before, and the intake curve
+ * (today's ring on the day view).
  */
 export function RangeHero({
   range,
   view,
   previous,
   today,
-  steps,
 }: {
   range: AnalyticsRange;
   view: RangeView;
   previous: RangeView | null;
   today: AnalyticsDailyDTO | null;
-  steps: WeeklyStepsDTO;
 }) {
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
@@ -79,21 +77,22 @@ export function RangeHero({
   const isDay = range === "day";
   const last = Math.max(0, view.points.length - 1);
   const index = picked && picked.range === range ? Math.min(picked.index, last) : last;
-  const point = view.points[index];
-  const isToday = isDay || index === last;
 
-  const eaten = isToday && today ? today.caloriesConsumed : (point?.consumed ?? null);
-  const daySteps = isToday && today ? today.steps : (steps.find((d) => d.date === point?.date)?.steps ?? 0);
-  const walked = stepCalories(daySteps, today?.weightKg);
-  const consumed = eaten == null ? null : netOfSteps(eaten, walked);
-  const goal = isToday && today ? today.calorieGoal : (point?.goal ?? view.goal);
+  const consumed = isDay ? (today?.caloriesConsumed ?? view.points[0]?.consumed ?? null) : view.consumed;
+  const goal = isDay ? (today?.calorieGoal ?? view.goal) : view.budget;
   const left = consumed != null && goal > 0 ? goal - consumed : null;
 
-  const change = percentChange(view.average, previous?.average ?? null);
+  // Like for like: the period before covers as many days as this one.
+  const comparable = previous && previous.loggedDays > 0 && view.loggedDays > 0 ? previous : null;
+  const change = comparable ? percentChange(view.consumed, comparable.consumed) : null;
   const compare = (() => {
-    if (change == null || view.average == null || previous?.average == null) return null;
+    if (change == null || !comparable) return null;
     const tone: Tone =
-      change === 0 ? "flat" : intakeChangeIsGood(view.average, previous.average, view.goal) ? "good" : "bad";
+      change === 0
+        ? "flat"
+        : intakeChangeIsGood(view.consumed, comparable.consumed, view.elapsedBudget)
+          ? "good"
+          : "bad";
     const text = stripTrendArrow(t(COMPARE_KEY[range], { percent: "§" }));
     const match = text.match(/%\s?§|§\s?%/);
     if (!match || match.index == null) return null;
@@ -123,15 +122,9 @@ export function RangeHero({
           </span>
         ) : null}
       </p>
-      {eaten != null && walked > 0 ? (
+      {!isDay && view.average != null ? (
         <p className="an-hero__net">
-          <span>
-            {t("analytics.history.eaten")} <span className="an-num">{fmt(eaten)}</span>
-          </span>
-          <span className="an-hero__walk">
-            <Footprints className="h-3.5 w-3.5" aria-hidden />
-            {t("analytics.steps")} <span className="an-num">−{fmt(walked)}</span>
-          </span>
+          {t("analytics.avg_steps")} <span className="an-num">{fmt(view.average)}</span> kcal
         </p>
       ) : null}
       <p className="an-hero__compare">
@@ -144,7 +137,7 @@ export function RangeHero({
             {compare.after ? <span>{compare.after}</span> : null}
           </>
         ) : (
-          " "
+          " "
         )}
       </p>
 
@@ -174,15 +167,11 @@ export function RangeHero({
           <dl className="an-hero__io">
             <div>
               <dt className="ink-meta">{t("analytics.history.eaten")}</dt>
-              <dd className="ink-figure ink-figure--md">{today ? fmt(today.caloriesConsumed) : "—"}</dd>
+              <dd className="ink-figure ink-figure--md">{consumed == null ? "—" : fmt(consumed)}</dd>
             </div>
             <div>
               <dt className="ink-meta">{t("analytics.history.workout_burn")}</dt>
               <dd className="ink-figure ink-figure--md an-hero__burn">{today ? fmt(today.caloriesBurned) : "—"}</dd>
-            </div>
-            <div>
-              <dt className="ink-meta">{t("analytics.steps")}</dt>
-              <dd className="ink-figure ink-figure--md an-hero__walk">−{fmt(walked)}</dd>
             </div>
             <div>
               <dt className="ink-meta">{t("analytics.history.maintenance")}</dt>
@@ -205,7 +194,7 @@ export function RangeHero({
   );
 }
 
-/** Workout burn, workouts and days logged, each against the period before. */
+/** Workout burn, workouts and water, each against the period before. */
 export function RangeStats({
   range,
   view,
@@ -219,12 +208,17 @@ export function RangeStats({
 }) {
   const { t, lang } = useLang();
   const fmt = (n: number) => formatNumber(Math.round(n), lang);
+  const litres = (n: number) => formatNumber(n, lang, { maximumFractionDigits: 1 });
+  const isDay = range === "day";
   const target = today?.workoutsTarget ?? 0;
-  const burned = range === "day" && today ? today.caloriesBurned : view.burned;
-  const workouts = range === "day" && today ? today.workoutsCompleted : view.workouts;
+  const burned = isDay && today ? today.caloriesBurned : view.burned;
+  const workouts = isDay && today ? today.workoutsCompleted : view.workouts;
+  const water = isDay && today ? Math.max(today.waterLiters, view.water) : view.water;
+  const waterGoal = isDay && today ? today.waterGoalLiters : view.waterGoal;
   const before = previous && previous.days > 0 ? previous : null;
 
   const burnChange = before ? percentChange(burned, before.burned) : null;
+  const waterChange = before ? percentChange(water, before.water) : null;
   const stats = [
     {
       key: "burn",
@@ -245,20 +239,21 @@ export function RangeStats({
       shown: before ? fmt(Math.abs(workouts - before.workouts)) : null,
     },
     {
-      key: "logged",
-      icon: <Sparkles className="h-5 w-5" aria-hidden strokeWidth={1.8} />,
-      label: t("analytics.weekly_score.food"),
-      value: `${fmt(view.loggedDays)} / ${fmt(view.days)}`,
-      unit: "",
-      change: before ? view.loggedDays - before.loggedDays : null,
-      shown: before ? fmt(Math.abs(view.loggedDays - before.loggedDays)) : null,
+      key: "water",
+      icon: <Droplet className="h-5 w-5" aria-hidden strokeWidth={1.8} />,
+      label: t("analytics.water"),
+      // A week or month of water is too wide to fit beside its target.
+      value: isDay && waterGoal > 0 ? `${litres(water)} / ${litres(waterGoal)}` : litres(water),
+      unit: "L",
+      change: waterChange,
+      shown: waterChange == null ? null : `${fmt(Math.abs(waterChange))}%`,
     },
   ];
 
   return (
-    <section className="an-stats ink-enter" style={{ "--i": 2 } as CSSProperties} aria-label={t("analytics.weekly")}>
+    <section className="an-stats ink-enter" style={{ "--i": 3 } as CSSProperties} aria-label={t("analytics.weekly")}>
       {stats.map((s) => (
-        <div key={s.key} className="an-stats__item">
+        <div key={s.key} className="an-stats__item" data-stat={s.key}>
           <span className="an-stats__icon">{s.icon}</span>
           <span className="an-stats__label">{s.label}</span>
           <span className="an-stats__value">
@@ -271,7 +266,7 @@ export function RangeStats({
                 {s.shown}
               </Trend>
             ) : (
-              " "
+              " "
             )}
           </span>
         </div>

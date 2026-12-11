@@ -76,6 +76,11 @@ export type CalorieDayDTO = {
   maintenanceCalories: number;
   foodLogged: boolean;
   workoutsCompleted: number;
+  waterLiters: number;
+  waterGoalLiters: number;
+  proteinG: number;
+  carbsG: number;
+  fatG: number;
 };
 
 export type WeeklyFitnessScoreDTO = {
@@ -430,6 +435,8 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
           carbs_g?: number;
           fat_g?: number;
           workouts_completed?: number;
+          water_liters?: number;
+          water_goal_liters?: number;
         }
       | undefined;
     const caloriesConsumed =
@@ -460,6 +467,14 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
       foodLogged:
         caloriesConsumed > 0 || proteinG > 0 || carbsG > 0 || fatG > 0,
       workoutsCompleted: Number(found?.workouts_completed) || 0,
+      waterLiters:
+        key === today
+          ? Math.max(Number(found?.water_liters) || 0, todayDto.waterLiters)
+          : Number(found?.water_liters) || 0,
+      waterGoalLiters: Number(found?.water_goal_liters) || todayDto.waterGoalLiters,
+      proteinG,
+      carbsG,
+      fatG,
     };
   };
   const calorieHistory = calendarWeekDates.map(dayFor);

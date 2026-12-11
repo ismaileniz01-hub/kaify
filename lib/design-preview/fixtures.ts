@@ -52,7 +52,9 @@ export const PREVIEW_PROFILE: ProfileDTO = {
 };
 
 /** Seven days, oldest first: a real-looking week with one rest day and one over-goal day. */
-const WEEK: Array<Omit<CalorieDayDTO, "date" | "calorieGoal" | "maintenanceCalories">> = [
+type FixtureDay = Pick<CalorieDayDTO, "caloriesConsumed" | "caloriesBurned" | "foodLogged" | "workoutsCompleted">;
+
+const WEEK: FixtureDay[] = [
   { caloriesConsumed: 1840, caloriesBurned: 410, foodLogged: true, workoutsCompleted: 1 },
   { caloriesConsumed: 2010, caloriesBurned: 0, foodLogged: true, workoutsCompleted: 0 },
   { caloriesConsumed: 1765, caloriesBurned: 520, foodLogged: true, workoutsCompleted: 1 },
@@ -64,6 +66,26 @@ const WEEK: Array<Omit<CalorieDayDTO, "date" | "calorieGoal" | "maintenanceCalor
 
 const CALORIE_GOAL = 1950;
 const MAINTENANCE = 2250;
+const WATER_GOAL = 2.5;
+
+/** Water and macros that follow the day's calories, so the totals look real. */
+function dayExtras(consumed: number, logged: boolean, i: number) {
+  if (!logged) return { waterLiters: 0.75, waterGoalLiters: WATER_GOAL, proteinG: 0, carbsG: 0, fatG: 0 };
+  return {
+    waterLiters: Math.round((1.6 + ((i * 7) % 11) / 10) * 4) / 4,
+    waterGoalLiters: WATER_GOAL,
+    proteinG: Math.round((consumed * 0.27) / 4),
+    carbsG: Math.round((consumed * 0.45) / 4),
+    fatG: Math.round((consumed * 0.28) / 9),
+  };
+}
+
+/** Sixty days of steps, oldest first, ending with the week below. */
+const STEPS = Array.from({ length: 60 }, (_, i) =>
+  i >= 53
+    ? [6120, 9840, 5230, 11280, 8015, 3460, 7412][i - 53]
+    : Math.round(7600 + Math.sin(i * 0.7) * 2600 + Math.cos(i * 1.9) * 1300),
+);
 
 export const PREVIEW_TODAY: AnalyticsDailyDTO = {
   entryDate: isoDay(0),
@@ -87,12 +109,12 @@ export const PREVIEW_TODAY: AnalyticsDailyDTO = {
 
 export const PREVIEW_ANALYTICS: AnalyticsBundleDTO = {
   today: PREVIEW_TODAY,
-  weeklySteps: [6120, 9840, 5230, 11280, 8015, 3460, 7412].map((steps, i) => ({
-    date: isoDay(i - 6),
-    steps,
-  })),
+  weeklySteps: STEPS.map((steps, i) => ({ date: isoDay(i - 59), steps })),
   calorieHistory: WEEK.map((day, i) => ({
     ...day,
+    ...(i === 6
+      ? { waterLiters: 1.75, waterGoalLiters: WATER_GOAL, proteinG: 96, carbsG: 142, fatG: 41 }
+      : dayExtras(day.caloriesConsumed, day.foodLogged, i + 53)),
     date: isoDay(i - 6),
     calorieGoal: CALORIE_GOAL,
     maintenanceCalories: MAINTENANCE,
@@ -101,13 +123,17 @@ export const PREVIEW_ANALYTICS: AnalyticsBundleDTO = {
     const offset = i - 59;
     const week = offset >= -6 ? WEEK[offset + 6] : null;
     const consumed = week?.caloriesConsumed ?? Math.round(1950 + Math.sin(i * 0.9) * 230 + Math.cos(i * 2.3) * 120);
+    const logged = week?.foodLogged ?? i % 9 !== 4;
     return {
+      ...(offset === 0
+        ? { waterLiters: 1.75, waterGoalLiters: WATER_GOAL, proteinG: 96, carbsG: 142, fatG: 41 }
+        : dayExtras(consumed, logged, i)),
       date: isoDay(offset),
       caloriesConsumed: consumed,
       caloriesBurned: week?.caloriesBurned ?? (i % 3 === 0 ? 0 : 280 + ((i * 53) % 260)),
       calorieGoal: CALORIE_GOAL,
       maintenanceCalories: MAINTENANCE,
-      foodLogged: week?.foodLogged ?? i % 9 !== 4,
+      foodLogged: logged,
       workoutsCompleted: week?.workoutsCompleted ?? (i % 3 === 0 ? 0 : 1),
     };
   }),
