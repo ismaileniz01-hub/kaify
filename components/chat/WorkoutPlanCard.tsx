@@ -1,6 +1,43 @@
 "use client";
 
-import { Lightbulb } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Check, Lightbulb } from "lucide-react";
+import { celebrate } from "@/components/app-ui/celebrate";
+
+const DONE_KEY = "kaify-workout-done";
+const DONE_LIMIT = 60;
+
+/** Ticked exercises per plan message, kept on this device only. */
+function useWorkoutTicks(doneKey?: string) {
+  const [done, setDone] = useState<Set<string>>(() => new Set());
+  useEffect(() => {
+    if (!doneKey) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DONE_KEY) ?? "{}") as Record<string, string[]>;
+      setDone(new Set(all[doneKey] ?? []));
+    } catch {
+      // Storage blocked: ticks last for this visit only.
+    }
+  }, [doneKey]);
+
+  const toggle = (id: string) => {
+    const next = new Set(done);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setDone(next);
+    if (!doneKey) return;
+    try {
+      const all = JSON.parse(localStorage.getItem(DONE_KEY) ?? "{}") as Record<string, string[]>;
+      all[doneKey] = [...next];
+      const keys = Object.keys(all);
+      for (const old of keys.slice(0, Math.max(0, keys.length - DONE_LIMIT))) delete all[old];
+      localStorage.setItem(DONE_KEY, JSON.stringify(all));
+    } catch {
+      // Not saved; the tick still shows.
+    }
+  };
+  return { done, toggle };
+}
 
 export type WorkoutPlanCardExercise = {
   name: string;
@@ -24,6 +61,8 @@ type WorkoutPlanCardProps = {
   tipsLabel?: string;
   tips?: string[];
   className?: string;
+  /** Saves ticks under this key (the message id). */
+  doneKey?: string;
 };
 
 const FOCUS_COLORS = ["#ef4444", "#f97316", "#eab308", "#22c55e", "#3b82f6", "#a855f7"];
@@ -37,7 +76,25 @@ export function WorkoutPlanCard({
   tipsLabel,
   tips,
   className,
+  doneKey,
 }: WorkoutPlanCardProps) {
+  const { done, toggle } = useWorkoutTicks(doneKey);
+  const dayRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const tick = (di: number, ei: number) => {
+    const id = `${di}-${ei}`;
+    const finishing =
+      !done.has(id) &&
+      days[di]!.exercises.every((_, j) => j === ei || done.has(`${di}-${j}`));
+    toggle(id);
+    // The day's last exercise: a little party on that day.
+    if (finishing) {
+      celebrate(dayRefs.current[di] ?? null, {
+        colors: [primary, primaryLight, "#ffffff", "#3ddc97"],
+        count: 22,
+        spread: 120,
+      });
+    }
+  };
   const dayCount = days.length;
   const ringPct = Math.min(100, Math.round((dayCount / 7) * 100));
 
@@ -67,11 +124,17 @@ export function WorkoutPlanCard({
       <div className="flex flex-col gap-2 p-2">
         {days.map((day, di) => {
           const focusColor = FOCUS_COLORS[di % FOCUS_COLORS.length]!;
+          const dayDone =
+            day.exercises.length > 0 && day.exercises.every((_, ei) => done.has(`${di}-${ei}`));
           return (
             <div
               key={`${day.day}-${di}`}
-              className="rounded-xl px-3 py-2"
-              style={{ backgroundColor: `${primary}14` }}
+              ref={(el) => {
+                dayRefs.current[di] = el;
+              }}
+              className="workout-day rounded-xl px-3 py-2"
+              data-done={dayDone || undefined}
+              style={{ backgroundColor: `${primary}14`, "--day-c": primary } as CSSProperties}
             >
               <div className="mb-1.5 flex items-center gap-2">
                 <div
@@ -94,14 +157,24 @@ export function WorkoutPlanCard({
                   </span>
                 ) : null}
               </div>
-              {day.exercises.map((ex, ei) => (
-                <div key={`${ex.name}-${ei}`} className="flex items-start gap-2 py-1">
-                  <span className="mt-0.5 w-4 shrink-0 text-[10px] font-bold text-zinc-500">
-                    {ei + 1}
+              {day.exercises.map((ex, ei) => {
+                const ticked = done.has(`${di}-${ei}`);
+                return (
+                <button
+                  type="button"
+                  role="checkbox"
+                  aria-checked={ticked}
+                  key={`${ex.name}-${ei}`}
+                  onClick={() => tick(di, ei)}
+                  className="workout-ex flex w-full items-start gap-2 py-1 text-start"
+                  data-done={ticked || undefined}
+                >
+                  <span className="workout-ex__tick" aria-hidden>
+                    {ticked ? <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> : ei + 1}
                   </span>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="truncate text-[12px] font-medium text-white">
+                      <span className="workout-ex__name truncate text-[12px] font-medium text-white">
                         {ex.name}
                       </span>
                       {ex.setsLabel ? (
@@ -122,8 +195,9 @@ export function WorkoutPlanCard({
                       </p>
                     ) : null}
                   </div>
-                </div>
-              ))}
+                </button>
+                );
+              })}
             </div>
           );
         })}

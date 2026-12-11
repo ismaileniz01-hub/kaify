@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useCallback, useRef, useState, type CSSProperties } from "react";
-import { ArrowUp, Camera, Mic, X } from "lucide-react";
+import { ArrowUp, Camera, Mic, Reply, X } from "lucide-react";
+import { replySnippet } from "@/lib/chat/reply-quote";
 import { useLang } from "@/lib/lang-context";
 import { useSpeechRecognition } from "@/lib/use-speech-recognition";
 import { speechLocaleForLang } from "@/lib/speech-locale";
@@ -22,6 +23,9 @@ type ChatComposerProps = {
   onRemoveAttachment?: () => void;
   /** Coach accent for the send-button burst. */
   accentColor?: string;
+  /** The message being answered, shown above the field. */
+  replyTo?: { author: string; text: string } | null;
+  onCancelReply?: () => void;
 };
 
 export function ChatComposer({
@@ -35,6 +39,8 @@ export function ChatComposer({
   attachmentPreviewUrl = null,
   onRemoveAttachment,
   accentColor = "#a855f7",
+  replyTo = null,
+  onCancelReply,
 }: ChatComposerProps) {
   const { t, lang } = useLang();
   const [sendBurst, setSendBurst] = useState(false);
@@ -191,6 +197,25 @@ export function ChatComposer({
           </button>
         </div>
       ) : null}
+      {replyTo ? (
+        <div className="chat-reply-bar mb-2 flex items-center gap-2 rounded-2xl px-3 py-2">
+          <Reply className="h-4 w-4 shrink-0 text-[var(--chat-accent)]" aria-hidden />
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold text-[var(--chat-accent)]">
+              {t("chat.reply.to", { name: replyTo.author })}
+            </p>
+            <p className="truncate text-xs text-zinc-400">{replySnippet(replyTo.text)}</p>
+          </div>
+          <button
+            type="button"
+            onClick={onCancelReply}
+            className="touch-44 flex shrink-0 items-center justify-center rounded-xl text-zinc-400 hover:bg-white/10 hover:text-white"
+            aria-label={t("common.close")}
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+      ) : null}
       {speechRationaleOpen ? (
         <div className="mb-2 rounded-2xl border border-white/10 bg-black/40 px-3 py-2.5">
           <p className="text-xs leading-relaxed text-zinc-300">
@@ -247,6 +272,14 @@ export function ChatComposer({
           enterKeyHint="send"
           className="min-w-0 flex-1 bg-transparent px-2 py-2 text-sm leading-5 text-white caret-[var(--accent)] placeholder:text-zinc-500 focus:outline-none disabled:opacity-50"
         />
+
+        {isListening ? (
+          <span className="chat-wave" aria-hidden>
+            {[0, 1, 2, 3, 4].map((i) => (
+              <span key={i} style={{ "--i": i } as CSSProperties} />
+            ))}
+          </span>
+        ) : null}
 
         <button
           type="button"

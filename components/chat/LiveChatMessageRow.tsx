@@ -16,7 +16,10 @@ import { ChatMessageText } from "@/components/chat/ChatMessageText";
 import { stripWrittenScoreDump } from "@/lib/chat/score-message-text";
 import { ChatDeliveryTicks } from "@/components/chat/ChatDeliveryTicks";
 import { chatBubbleEnterClass } from "@/lib/chat/message-motion";
-import { Check, Heart } from "lucide-react";
+import { Check, Reply } from "lucide-react";
+import { REACTION_OPTIONS } from "@/components/chat/useChatReactions";
+import { useBubbleGestures } from "@/components/chat/useBubbleGestures";
+import { splitReplyQuote } from "@/lib/chat/reply-quote";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
 import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
 import { coachPoseSrc } from "@/lib/chat/coach-pose";
@@ -58,9 +61,15 @@ export type LiveChatRowContext = {
   deleting: boolean;
   setMessages: Dispatch<SetStateAction<LiveMessage[]>>;
   refreshHome: ReturnType<typeof useSession>["refreshHome"];
-  /** Coach messages the user double-tapped a heart on (this device only). */
-  hearts: Set<string>;
-  toggleHeart: (id: string) => void;
+  /** One reaction per coach message (this device only). */
+  reactions: Map<string, string>;
+  react: (id: string, emoji: string) => void;
+  /** The reaction just picked, to play its fly-up once. */
+  lastReaction: { id: string; emoji: string; at: number } | null;
+  startReply: (msg: LiveMessage) => void;
+  copyMessage: (text: string) => void;
+  /** The user's photo the coach is reading right now. */
+  scanningPhotoId: string | null;
 };
 
 type Props = {
@@ -95,8 +104,12 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     deleting,
     setMessages,
     refreshHome,
-    hearts,
-    toggleHeart,
+    reactions,
+    react,
+    lastReaction,
+    startReply,
+    copyMessage,
+    scanningPhotoId,
   } = ctx;
   const isCoach = msg.from === "coach";
   const side = isCoach ? "coach" : "user";
@@ -113,17 +126,33 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
   const selected = selectedIds.has(msg.id);
   const canReport =
     isCoach && !msg.streaming && Boolean(msg.id) && !String(msg.id).startsWith("local-");
-  const showMenu = !selectingDelete && (canSelect || canReport);
   // The photo has its own entrance; stacking both reads as overlap.
   const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
-  const canHeart = isCoach && !isTyping && !msg.streaming && !selectingDelete;
-  const hearted = isCoach && hearts.has(msg.id);
+  const settled = !isTyping && !msg.streaming && !selectingDelete;
+  const canReact = isCoach && settled;
+  const reaction = isCoach ? reactions.get(msg.id) : undefined;
+  const justReacted = reaction != null && lastReaction?.id === msg.id;
+  const { quote, body } = splitReplyQuote(msg.text);
+  const canReply = settled && !isFailed && body.trim() !== "";
+  const showMenu = settled && (canSelect || canReport || body.trim() !== "");
+  const gestures = useBubbleGestures({
+    enabled: settled,
+    inward: isCoach ? 1 : -1,
+    onLongPress: showMenu ? () => setOpenMenuId(msg.id) : undefined,
+    onSwipe: canReply ? () => startReply(msg) : undefined,
+  });
   const leoCard = isCoach && isLeoScoreMessage(msg);
+  const previousLeo = leoCard
+    ? visibleMessages
+        .slice(0, index)
+        .reverse()
+        .find((row) => row.from === "coach" && isLeoScoreMessage(row))
+    : undefined;
   // One to three emoji alone are shown large, without a bubble.
   const emojis =
-    !isTyping && !msg.photoPreviewUrl && !leoCard ? emojiOnlyCount(msg.text) : 0;
+    !isTyping && !msg.photoPreviewUrl && !leoCard && !quote ? emojiOnlyCount(msg.text) : 0;
   // Time and ticks tuck into the end of the last line, as in most messengers.
-  const inlineMeta = !isTyping && !emojis && !leoCard && msg.text.trim() !== "";
+  const inlineMeta = !isTyping && !emojis && !leoCard && body.trim() !== "";
 
   return (
     <div
@@ -173,10 +202,22 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
         </ChatAvatarSlot>
       )}
       <div
-        className={`flex min-w-0 max-w-[min(78%,22rem)] flex-col ${
+        className={`chat-swipe flex min-w-0 max-w-[min(78%,22rem)] flex-col ${
           isCoach ? "items-start" : "items-end"
         }`}
+        style={gestures.pull ? { translate: `${gestures.pull * (isCoach ? 1 : -1)}px 0` } : undefined}
+        data-pulled={gestures.pull >= 56 || undefined}
       >
+        {gestures.pull ? (
+          <span
+            className="chat-swipe__icon"
+            data-side={side}
+            style={{ opacity: Math.min(1, gestures.pull / 56) }}
+            aria-hidden
+          >
+            <Reply className="h-4 w-4" />
+          </span>
+        ) : null}
           <>
             <div
               className={`chat-bubble ${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2 ${
@@ -186,7 +227,8 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               } ${
                 // A reply that arrived this session glows once as it lands.
                 isCoach && msg.fresh && !msg.streaming ? "chat-bubble--landed" : ""
-              }`}
+              } ${reaction ? "mb-2.5" : ""}`}
+              {...gestures.handlers}
               onAnimationEnd={(event) => {
                 if (!msg.enter) return;
                 if (!event.animationName.startsWith("message-in")) return;
@@ -202,7 +244,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               data-side={side}
               data-tail={group.last && !isTyping && !emojis ? "" : undefined}
               data-emoji={emojis || undefined}
-              onDoubleClick={canHeart ? () => toggleHeart(msg.id) : undefined}
+              onDoubleClick={canReact ? () => react(msg.id, "❤️") : undefined}
               style={{ borderRadius: chatBubbleRadius(side, group.last, group.first) }}
             >
               {isTyping ? (
@@ -217,14 +259,27 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               ) : (
               <>
               {msg.photoPreviewUrl ? (
-                <div className="chat-photo-in mb-2 aspect-[4/3] w-56 max-w-full overflow-hidden rounded-xl bg-black/25">
+                <div
+                  className="chat-photo-in relative mb-2 aspect-[4/3] w-56 max-w-full overflow-hidden rounded-xl bg-black/25"
+                  data-scanning={scanningPhotoId === msg.id || undefined}
+                >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={msg.photoPreviewUrl}
                     alt=""
                     className="h-full w-full object-cover"
                   />
+                  {scanningPhotoId === msg.id ? (
+                    <span className="chat-scan" aria-hidden>
+                      <span className="chat-scan__label">{t("chat.scanning")}</span>
+                    </span>
+                  ) : null}
                 </div>
+              ) : null}
+              {quote ? (
+                <p className="chat-quote" data-side={side}>
+                  {quote}
+                </p>
               ) : null}
               {isCoach && !isStreamingText && isLeoScoreMessage(msg) ? (
                 <ChatRichCard
@@ -232,13 +287,16 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                   messageType={msg.messageType ?? "score"}
                   payload={msg.payload ?? {}}
                   fallbackText={msg.text}
+                  previousPayload={previousLeo?.payload ?? undefined}
+                  previousText={previousLeo?.text}
+                  fresh={Boolean(msg.fresh)}
                 />
               ) : null}
               <ChatMessageText
                 text={
                   isCoach && isLeoScoreMessage(msg)
                     ? stripWrittenScoreDump(msg.text)
-                    : msg.text
+                    : body
                 }
                 streaming={isStreamingText}
                 typeIn={isCoach && Boolean(msg.fresh)}
@@ -277,14 +335,36 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                         ? () => void reportCoachMessage(msg.id, msg.text)
                         : undefined
                     }
+                    replyLabel={canReply ? t("chat.message.reply") : undefined}
+                    onReply={canReply ? () => startReply(msg) : undefined}
+                    copyLabel={body.trim() ? t("settings.user_id.copy") : undefined}
+                    onCopy={body.trim() ? () => copyMessage(body) : undefined}
+                    reactions={
+                      canReact
+                        ? {
+                            options: REACTION_OPTIONS,
+                            current: reaction,
+                            onPick: (emoji) => react(msg.id, emoji),
+                          }
+                        : undefined
+                    }
                   />
                 ) : null}
               </div>
               </>
               )}
-              {hearted ? (
-                <span className="chat-heart" aria-hidden>
-                  <Heart className="h-3 w-3" fill="currentColor" />
+              {reaction ? (
+                <span
+                  key={justReacted ? `badge-${lastReaction?.at}` : "badge"}
+                  className={`chat-reaction ${justReacted ? "chat-reaction--new" : ""}`}
+                  aria-hidden
+                >
+                  {reaction}
+                </span>
+              ) : null}
+              {justReacted ? (
+                <span key={`fly-${lastReaction?.at}`} className="chat-react-fly" aria-hidden>
+                  {reaction}
                 </span>
               ) : null}
             </div>
@@ -357,6 +437,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 messageType={msg.messageType ?? "text"}
                 payload={msg.payload ?? {}}
                 fallbackText={msg.text}
+                messageId={msg.id}
               />
             ) : null}
           </>

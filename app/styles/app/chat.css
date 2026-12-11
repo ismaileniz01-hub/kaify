@@ -282,43 +282,9 @@
   height: 8px;
 }
 
-/* Double-tap heart on a coach message. */
-.chat-heart {
-  position: absolute;
-  right: -0.5rem;
-  bottom: -0.625rem;
-  display: inline-flex;
-  width: 1.5rem;
-  height: 1.5rem;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: var(--ink-2);
-  box-shadow: 0 0 0 2px var(--ink-0);
-  color: #ff5c7a;
-  animation: chat-heart-pop 560ms var(--spring) both;
-}
-
-[dir="rtl"] .chat-heart {
-  right: auto;
-  left: -0.5rem;
-}
-
-@keyframes chat-heart-pop {
-  0% {
-    opacity: 0;
-    scale: 0.2;
-  }
-  55% {
-    opacity: 1;
-    scale: 1.35;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .app-ui .animate-message--coach,
-  .app-ui .animate-message--user,
-  .chat-heart {
+  .app-ui .animate-message--user {
     animation: none;
   }
 }

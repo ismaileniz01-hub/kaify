@@ -7,6 +7,7 @@ import { useLang } from "@/lib/lang-context";
 import type { MessageType } from "@/lib/types/database.types";
 import { WorkoutPlanCard } from "@/components/chat/WorkoutPlanCard";
 import { ChatFoodCard } from "@/components/chat/ChatFoodCard";
+import { ChatScoreCard } from "@/components/chat/ChatScoreCard";
 import { resolvePhysiqueCard } from "@/lib/kaios/context/physique-summary";
 import {
   displayPlanLabel,
@@ -20,6 +21,13 @@ type ChatRichCardProps = {
   messageType: MessageType;
   payload: unknown;
   fallbackText?: string;
+  /** Leo: the scan before this one, for the change chip. */
+  previousPayload?: unknown;
+  previousText?: string;
+  /** The reply just arrived (celebrations play once). */
+  fresh?: boolean;
+  /** Keeps workout ticks per message. */
+  messageId?: string;
 };
 
 const SCORE_COLORS = ["#ef4444", "#f59e0b", "#3b82f6", "#22c55e", "#a855f7", "#ec4899"];
@@ -68,6 +76,10 @@ export function ChatRichCard({
   messageType,
   payload,
   fallbackText,
+  previousPayload,
+  previousText,
+  fresh = false,
+  messageId,
 }: ChatRichCardProps) {
   const { t } = useLang();
   const contact = CONTACTS[contactId];
@@ -112,53 +124,23 @@ export function ChatRichCard({
     contactId === "leo"
   ) {
     const a = scorePayloadToAnalysis(p, fallbackText);
-    if (a.categories.length === 0 && a.overallScore === 0) {
-      // Not a physique card — keep looking for a plan card.
-    } else {
-    return (
-      <div
-        className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
-        style={{
-          backgroundColor: "var(--ink-1)",
-          border: "1px solid var(--ink-line)",
-        }}
-      >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
-          <div
-            className="flex h-14 w-14 items-center justify-center rounded-full text-lg font-semibold text-white"
-            style={{
-              background: `conic-gradient(${primary} ${a.overallScore}%, var(--ink-3) ${a.overallScore}%)`,
-            }}
-          >
-            {a.overallScore}
-          </div>
-          <div>
-            <p className="text-sm font-bold text-white">{t("analysis.score")}</p>
-            <p className="text-xs text-zinc-400">{t("analysis.overall")}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2 p-3">
-          {a.categories.map((cat, i) => (
-            <div key={i} className="flex items-center gap-2">
-              <span className="w-24 truncate text-[11px] text-zinc-400">{t(cat.key)}</span>
-              <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-800">
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${(cat.score / cat.maxScore) * 100}%`,
-                    backgroundColor: cat.color,
-                  }}
-                />
-              </div>
-              <span className="w-10 text-end text-[11px] font-bold" style={{ color: cat.color }}>
-                {cat.score}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    if (a.categories.length > 0 || a.overallScore > 0) {
+      const before =
+        previousPayload && typeof previousPayload === "object" && !Array.isArray(previousPayload)
+          ? scorePayloadToAnalysis(previousPayload as Record<string, unknown>, previousText)
+          : null;
+      return (
+        <ChatScoreCard
+          overallScore={a.overallScore}
+          categories={a.categories}
+          previousScore={before && before.overallScore > 0 ? before.overallScore : null}
+          fresh={fresh}
+          primary={primary}
+          primaryLight={primaryLight}
+        />
+      );
     }
+    // Not a physique card — keep looking for a plan card.
   }
 
   if (messageType === "meal_plan" || cardType === "meal_plan") {
@@ -280,6 +262,7 @@ export function ChatRichCard({
           }))}
           tipsLabel={tips.length > 0 ? t("workout.tips") : undefined}
           tips={tips}
+          doneKey={messageId}
         />
       );
     }

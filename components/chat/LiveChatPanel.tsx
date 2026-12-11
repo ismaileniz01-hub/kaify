@@ -40,7 +40,9 @@ import {
   type LiveChatPanelProps,
 } from "./live-chat-message";
 import { LiveChatMessageRow, type LiveChatRowContext } from "@/components/chat/LiveChatMessageRow";
-import { useChatHearts } from "@/components/chat/useChatHearts";
+import { useChatReactions } from "@/components/chat/useChatReactions";
+import { useChatThreadExtras } from "@/components/chat/useChatThreadExtras";
+import { buildReplyText } from "@/lib/chat/reply-quote";
 import { useSound } from "@/lib/use-sound";
 import {
   sendLiveChatText,
@@ -56,8 +58,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const { avatar: kaiAvatar } = useKai();
   const { userProfile, refreshHome } = useSession();
   const { play } = useSound();
-  const playHeart = useCallback(() => play("react"), [play]);
-  const { hearts, toggleHeart } = useChatHearts(playHeart);
+  const playReact = useCallback(() => play("react"), [play]);
+  const { reactions, react, lastReaction } = useChatReactions(playReact);
   const lastHeardRef = useRef<string | null>(null);
   const { primary, primaryLight, secondary, ring, shadow } = contact.color;
   const coachAvatar = coachId === "kai" ? kaiAvatar : contact.avatar;
@@ -180,6 +182,11 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     const timer = window.setTimeout(() => setThreadSettled(true), 1600);
     return () => window.clearTimeout(timer);
   }, [loadingHistory, threadSettled]);
+
+  const wallRef = useRef<HTMLDivElement>(null);
+  const onCopied = useCallback(() => toast({ title: t("streak.copied"), tone: "success" }), [toast, t]);
+  const { unreadId, replyTo, startReply, cancelReply, copyMessage, keyboardOpen } =
+    useChatThreadExtras({ coachId, messages, loadingHistory, listRef, wallRef, onCopied });
 
   useEffect(() => {
     if (!VISION_COACHES.has(coachId)) return;
@@ -319,7 +326,9 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     }
     if (!text) return;
     setInput("");
-    await sendTextMessage(text);
+    const outgoing = replyTo ? buildReplyText(replyTo.text, text) : text;
+    cancelReply();
+    await sendTextMessage(outgoing);
   };
 
   const reportCoachMessage = async (messageId: string, text: string) => {
@@ -514,12 +523,23 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     deleting,
     setMessages,
     refreshHome,
-    hearts,
-    toggleHeart,
+    reactions,
+    react,
+    lastReaction,
+    startReply,
+    copyMessage,
+    // The photo just sent gets a scanning sweep while the coach reads it.
+    scanningPhotoId: (() => {
+      const lastUser = [...visibleMessages].reverse().find((row) => row.from === "user");
+      return sending && lastUser?.photoPreviewUrl ? lastUser.id : null;
+    })(),
   };
 
   return (
-    <div className="flex min-h-0 flex-1 flex-col">
+    <div
+      className="flex min-h-0 flex-1 flex-col"
+      data-keyboard={keyboardOpen ? "open" : undefined}
+    >
       <PhotoAnalyzeConsentModal
         open={photoConsentOpen}
         onClose={() => {
@@ -564,7 +584,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           />
         </ChatPinnedBanner>
       ) : null}
-      <div className="relative flex min-h-0 flex-1 flex-col">
+      <div ref={wallRef} className="chat-wall relative flex min-h-0 flex-1 flex-col">
       <div
         ref={listRef}
         className="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-4"
@@ -633,6 +653,11 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
                 {startsNewDay(visibleMessages, index) ? (
                   <div role="listitem" className="chat-day">
                     <span>{chatDayLabel(msg.at, lang, t)}</span>
+                  </div>
+                ) : null}
+                {msg.id === unreadId ? (
+                  <div role="listitem" className="chat-unread" data-unread-divider>
+                    <span>{t("chat.unread")}</span>
                   </div>
                 ) : null}
                 <LiveChatMessageRow
@@ -718,6 +743,15 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
         attachmentPreviewUrl={composerPhoto?.url ?? null}
         onRemoveAttachment={() => setComposerPhoto(null)}
         accentColor={primary}
+        replyTo={
+          replyTo
+            ? {
+                author: replyTo.from === "coach" ? contact.name : youLabel,
+                text: replyTo.text,
+              }
+            : null
+        }
+        onCancelReply={cancelReply}
       />
       </>
       )}
