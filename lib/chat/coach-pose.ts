@@ -3,10 +3,15 @@ import type { ContactId } from "@/lib/contacts";
 /** What the coach is doing: idle, preparing a reply, or just answered. */
 export type CoachPose = "idle" | "typing" | "sent";
 
+/*
+ * From public/avatars: "1" is the thinking pose (hand on chin, "…" cloud),
+ * "2" the presenting pose. alex-typing.png is the arms-crossed idle art
+ * despite its name, so Alex thinks in "alex 1".
+ */
 const POSES: Partial<Record<ContactId, { typing: string; sent: string }>> = {
-  alex: { typing: "/avatars/alex-typing.png", sent: "/avatars/alex-sent.png" },
-  maya: { typing: "/avatars/dr maya 1.png", sent: "/avatars/dr maya 2.png" },
-  leo: { typing: "/avatars/leo-1.png", sent: "/avatars/leo-2.png" },
+  alex: { typing: "/avatars/alex 1.webp", sent: "/avatars/alex 2.webp" },
+  maya: { typing: "/avatars/dr maya 1.webp", sent: "/avatars/dr maya 2.webp" },
+  leo: { typing: "/avatars/leo-1.webp", sent: "/avatars/leo-2.webp" },
 };
 
 /**

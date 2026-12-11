@@ -3,10 +3,11 @@ import { coachPoseSrc, latestCoachMessageId, messagePose } from "@/lib/chat/coac
 
 describe("coach poses", () => {
   it("maps each coach's thinking and presenting art", () => {
-    expect(coachPoseSrc("alex", "typing", "/a.webp")).toBe("/avatars/alex-typing.png");
-    expect(coachPoseSrc("alex", "sent", "/a.webp")).toBe("/avatars/alex-sent.png");
-    expect(coachPoseSrc("maya", "typing", "/m.webp")).toBe("/avatars/dr maya 1.png");
-    expect(coachPoseSrc("leo", "sent", "/l.webp")).toBe("/avatars/leo-2.png");
+    expect(coachPoseSrc("alex", "typing", "/a.webp")).toBe("/avatars/alex 1.webp");
+    expect(coachPoseSrc("alex", "sent", "/a.webp")).toBe("/avatars/alex 2.webp");
+    expect(coachPoseSrc("maya", "typing", "/m.webp")).toBe("/avatars/dr maya 1.webp");
+    expect(coachPoseSrc("leo", "typing", "/l.webp")).toBe("/avatars/leo-1.webp");
+    expect(coachPoseSrc("leo", "sent", "/l.webp")).toBe("/avatars/leo-2.webp");
     expect(coachPoseSrc("maya", "idle", "/m.webp")).toBe("/m.webp");
     expect(coachPoseSrc("kai", "typing", "/kai-3.png")).toBe("/kai-3.png");
   });
