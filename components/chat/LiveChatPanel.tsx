@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiGet, apiPost, createIdempotencyKey } from "@/lib/api/client";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
 import { CONTACTS } from "@/lib/contacts";
@@ -28,6 +28,7 @@ import { shouldReuseIdempotencyKeyOnRetry } from "@/lib/chat/message-lifecycle";
 import { consumeAlexDraft } from "@/lib/chat/alex-draft";
 import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
 import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
+import { chatDayLabel, shouldOfferQuickReplies, startsNewDay } from "@/lib/chat/day-divider";
 import {
   MESSAGE_RENDER_WINDOW,
   formatMessageTime,
@@ -84,6 +85,9 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     url: string;
   } | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  // The thread flows in once when history first lands; later messages keep
+  // their own entrance.
+  const [threadSettled, setThreadSettled] = useState(false);
   const threadRef = useRef<HTMLDivElement>(null);
   const stickToBottomRef = useRef(true);
   const renderedCountRef = useRef(0);
@@ -151,6 +155,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           from: row.sender === "user" ? "user" : "coach",
           text: row.content ?? "",
           time: formatMessageTime(row.createdAt, lang),
+          at: row.createdAt,
           messageType: row.messageType,
           payload: row.payload ?? undefined,
           status: "delivered" as const,
@@ -167,6 +172,12 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
       cancelled = true;
     };
   }, [coachId, t, lang]);
+
+  useEffect(() => {
+    if (loadingHistory || threadSettled) return;
+    const timer = window.setTimeout(() => setThreadSettled(true), 1600);
+    return () => window.clearTimeout(timer);
+  }, [loadingHistory, threadSettled]);
 
   useEffect(() => {
     if (!VISION_COACHES.has(coachId)) return;
@@ -587,6 +598,11 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             }}
           />
         )}
+        {!loadingHistory ? (
+          <p role="note" className="chat-disclaimer">
+            {t("chat.disclaimer.footer")}
+          </p>
+        ) : null}
         {!loadingHistory && messages.length === 0 && !error && (
           <>
             <EmptyState
@@ -607,15 +623,25 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           aria-relevant="additions"
           aria-label={t("chat.a11y.log")}
         >
-          <div role="list" ref={threadRef} className="flex flex-col">
+          <div
+            role="list"
+            ref={threadRef}
+            className={`flex flex-col ${threadSettled ? "" : "chat-thread--opening"}`}
+          >
             {visibleMessages.map((msg, index) => (
-              <LiveChatMessageRow
-                key={msg.id}
-                msg={msg}
-                index={index}
-                visibleMessages={visibleMessages}
-                ctx={rowContext}
-              />
+              <Fragment key={msg.id}>
+                {startsNewDay(visibleMessages, index) ? (
+                  <div role="listitem" className="chat-day">
+                    <span>{chatDayLabel(msg.at, lang, t)}</span>
+                  </div>
+                ) : null}
+                <LiveChatMessageRow
+                  msg={msg}
+                  index={index}
+                  visibleMessages={visibleMessages}
+                  ctx={rowContext}
+                />
+              </Fragment>
             ))}
           </div>
         </div>
@@ -665,7 +691,20 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           {t("chat.queued")}
         </p>
       ) : null}
+      {!loadingHistory &&
+      shouldOfferQuickReplies(visibleMessages, {
+        busy: sending,
+        draft: input,
+        hasPhoto: Boolean(composerPhoto),
+      }) ? (
+        <CoachStarterChips
+          coachId={coachId}
+          variant="row"
+          onPick={(text) => void sendTextMessage(text)}
+        />
+      ) : null}
       <ChatComposer
+        hideDisclaimer
         input={input}
         onInputChange={setInput}
         onSend={() => {

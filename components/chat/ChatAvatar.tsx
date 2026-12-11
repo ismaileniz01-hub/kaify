@@ -12,17 +12,20 @@ export function ChatAvatarSlot({ children }: { children?: ReactNode }) {
   );
 }
 
-/** Coach art is a transparent character sprite: contain, never crop. */
+/**
+ * Coach art is a full-length character sprite; beside a bubble only the face
+ * reads, so it is framed in a round, coach-lit portrait cropped to the head.
+ */
 export function CoachChatAvatar({ src }: { src: string }) {
   return (
-    <div className="contact-avatar h-8 w-8">
+    <div className="contact-avatar chat-coach-face h-8 w-8">
       <Image
         src={src}
         alt=""
-        width={32}
-        height={32}
+        width={64}
+        height={64}
         unoptimized
-        className="h-full w-full object-contain"
+        className="chat-coach-face__img"
       />
     </div>
   );

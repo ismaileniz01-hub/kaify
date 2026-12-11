@@ -103,7 +103,9 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
 
   const canSelect = canSelectForDelete(msg);
   const selected = selectedIds.has(msg.id);
-  const showMenu = !selectingDelete && canSelect;
+  const canReport =
+    isCoach && !msg.streaming && Boolean(msg.id) && !String(msg.id).startsWith("local-");
+  const showMenu = !selectingDelete && (canSelect || canReport);
   // The photo has its own entrance; stacking both reads as overlap.
   const enterMotion = Boolean(msg.enter) && !msg.photoPreviewUrl;
   const canHeart = isCoach && !isTyping && !msg.streaming && !selectingDelete;
@@ -161,7 +163,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
       >
           <>
             <div
-              className={`chat-bubble ${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2.5 text-sm leading-relaxed ${
+              className={`chat-bubble ${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2 ${
                 isTyping ? "min-h-[2.75rem]" : ""
               } ${
                 isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
@@ -179,6 +181,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               aria-busy={isTyping || isStreamingText || undefined}
               aria-invalid={isFailed || undefined}
               data-side={side}
+              data-tail={group.last && !isTyping ? "" : undefined}
               onDoubleClick={canHeart ? () => toggleHeart(msg.id) : undefined}
               style={{ borderRadius: chatBubbleRadius(side, group.last) }}
             >
@@ -232,27 +235,24 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                     label={t("chat.message.menu")}
                     deleteLabel={t("chat.delete.action")}
                     deleting={deleting}
-                    align={isCoach ? "start" : "end"}
+                    align="end"
                     onToggle={() =>
                       setOpenMenuId((current) =>
                         current === msg.id ? null : msg.id,
                       )
                     }
-                    onDelete={() => enterDeleteSelect(msg)}
+                    onDelete={canSelect ? () => enterDeleteSelect(msg) : undefined}
+                    reportLabel={canReport ? t("chat.message.report") : undefined}
+                    onReport={
+                      canReport
+                        ? () => void reportCoachMessage(msg.id, msg.text)
+                        : undefined
+                    }
                   />
                 ) : null}
               </div>
               </>
               )}
-              {isCoach && !msg.streaming && msg.id && !String(msg.id).startsWith("local-") ? (
-                <button
-                  type="button"
-                  className="mt-1 inline-flex min-h-6 min-w-6 items-center rounded px-1.5 text-xs font-medium text-zinc-400 underline-offset-2 hover:text-zinc-200 hover:underline"
-                  onClick={() => void reportCoachMessage(msg.id, msg.text)}
-                >
-                  {t("chat.message.report")}
-                </button>
-              ) : null}
               {hearted ? (
                 <span className="chat-heart" aria-hidden>
                   <Heart className="h-3 w-3" fill="currentColor" />

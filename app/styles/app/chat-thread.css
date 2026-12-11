@@ -1,0 +1,445 @@
+/* Coach chat thread polish: a round face beside coach bubbles, tighter
+   bubbles with a curved tail, day dividers, the coaches-are-not-doctors note
+   at the top of the thread, quick replies over the composer, a round send
+   arrow in the coach's colour, the header stat chip, Maya's meal card in the
+   analytics colours, and the thread flowing in once when it opens. */
+
+/* ---------- Coach face ---------- */
+
+.chat-coach-face {
+  overflow: hidden;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 50% 30%,
+    color-mix(in srgb, var(--coach-c, var(--accent)) 42%, var(--ink-2)),
+    var(--ink-2) 75%
+  );
+  box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--coach-c, var(--accent)) 55%, transparent);
+}
+
+.chat-coach-face__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  scale: 1.9;
+  transform-origin: 50% 6%;
+}
+
+/* ---------- Bubbles ---------- */
+
+.chat-bubble {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+/* A curved tail on the last bubble of a run, sweeping towards the avatar.
+   The inner 6px sits under the bubble's small tail corner so no notch shows;
+   the outer 12px is a shallow curve cut away from the top. */
+.chat-bubble[data-tail]::before {
+  position: absolute;
+  bottom: 0;
+  width: 18px;
+  height: 12px;
+  pointer-events: none;
+  content: "";
+}
+
+.chat-bubble[data-tail][data-side="user"]::before {
+  right: -12px;
+  background: #6d28d9;
+  -webkit-mask: radial-gradient(ellipse 13px 9px at 100% 0, transparent 97%, #000);
+  mask: radial-gradient(ellipse 13px 9px at 100% 0, transparent 97%, #000);
+}
+
+.chat-bubble[data-tail][data-side="coach"]::before {
+  left: -12px;
+  background: var(--ink-1);
+  -webkit-mask: radial-gradient(ellipse 13px 9px at 0 0, transparent 97%, #000);
+  mask: radial-gradient(ellipse 13px 9px at 0 0, transparent 97%, #000);
+}
+
+[dir="rtl"] .chat-bubble[data-tail][data-side="user"]::before {
+  right: auto;
+  left: -12px;
+  -webkit-mask: radial-gradient(ellipse 13px 9px at 0 0, transparent 97%, #000);
+  mask: radial-gradient(ellipse 13px 9px at 0 0, transparent 97%, #000);
+}
+
+[dir="rtl"] .chat-bubble[data-tail][data-side="coach"]::before {
+  right: -12px;
+  left: auto;
+  -webkit-mask: radial-gradient(ellipse 13px 9px at 100% 0, transparent 97%, #000);
+  mask: radial-gradient(ellipse 13px 9px at 100% 0, transparent 97%, #000);
+}
+
+/* ---------- Day dividers and the note ---------- */
+
+.chat-day {
+  position: sticky;
+  z-index: 5;
+  top: 0.25rem;
+  display: flex;
+  justify-content: center;
+  margin: 0.75rem 0 0.5rem;
+  pointer-events: none;
+}
+
+.chat-day:first-child {
+  margin-top: 0;
+}
+
+.chat-day > span {
+  padding: 0.2rem 0.7rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 999px;
+  background: rgb(14 14 18 / 0.82);
+  color: var(--fg-2);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.chat-disclaimer {
+  max-width: 19rem;
+  margin: 0 auto 0.25rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--ink-line);
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--fg-3);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  text-align: center;
+}
+
+/* ---------- Quick replies ---------- */
+
+.chat-quick {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.25rem 1rem 0.5rem;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+
+.chat-quick::-webkit-scrollbar {
+  display: none;
+}
+
+.chat-quick__chip {
+  flex-shrink: 0;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--coach-c, var(--accent)) 40%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--coach-c, var(--accent)) 12%, var(--ink-1));
+  color: var(--fg-1);
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  transition: scale var(--dur-press, 120ms) var(--ease-ink), background-color 200ms;
+  animation: chat-quick-in 460ms var(--spring) calc(var(--i, 0) * 70ms + 180ms) both;
+}
+
+.chat-quick__chip:active {
+  scale: 0.95;
+}
+
+@keyframes chat-quick-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+    scale: 0.92;
+  }
+}
+
+/* ---------- Send arrow ---------- */
+
+.chat-composer .chat-send {
+  aspect-ratio: 1;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--chat-accent, var(--accent));
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--chat-accent, var(--accent)) 40%, transparent);
+  color: #fff;
+  transition:
+    scale 320ms var(--spring),
+    opacity 200ms var(--ease-ink),
+    background-color 200ms var(--ease-ink),
+    box-shadow 200ms var(--ease-ink);
+}
+
+.chat-composer .chat-send:disabled {
+  background: var(--ink-3);
+  box-shadow: none;
+  color: var(--fg-3);
+  opacity: 0.45;
+  scale: 0.78;
+}
+
+/* ---------- Header stat ---------- */
+
+.chat-stat {
+  display: inline-flex;
+  height: 2rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0 0.65rem 0 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--coach-c, var(--accent)) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--coach-c, var(--accent)) 13%, var(--ink-1));
+  color: var(--fg-1);
+  animation: chat-stat-in 520ms var(--spring) 380ms both;
+}
+
+.chat-stat__icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--coach-c, var(--accent));
+}
+
+.chat-stat__value {
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.chat-stat__ring {
+  width: 1.125rem;
+  height: 1.125rem;
+  rotate: -90deg;
+}
+
+.chat-stat__ring circle {
+  fill: none;
+  stroke: var(--ink-3);
+  stroke-width: 3;
+}
+
+.chat-stat__ring .chat-stat__arc {
+  stroke: var(--coach-c, var(--accent));
+  stroke-dasharray: 100;
+  stroke-dashoffset: calc(100 - var(--pct, 0));
+  stroke-linecap: round;
+  animation: chat-stat-draw 900ms var(--ease-ink) 600ms both;
+}
+
+@keyframes chat-stat-in {
+  from {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+
+@keyframes chat-stat-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+
+/* ---------- Meal card ---------- */
+
+.chat-food {
+  min-width: 15rem;
+  overflow: hidden;
+  border: 1px solid var(--ink-line);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--coach-c, var(--accent)) 10%, var(--ink-1)), var(--ink-1));
+}
+
+.chat-food__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--ink-line);
+}
+
+.chat-food__ring {
+  position: relative;
+  display: flex;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  animation: chat-food-ring 760ms var(--spring) 200ms both;
+}
+
+.chat-food__ring::before {
+  position: absolute;
+  inset: 5px;
+  border-radius: inherit;
+  background: var(--ink-1);
+  content: "";
+}
+
+.chat-food__kcal,
+.chat-food__unit {
+  position: relative;
+  line-height: 1;
+}
+
+.chat-food__kcal {
+  color: #fff;
+  font-family: var(--font-figure);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+.chat-food__unit {
+  margin-top: 2px;
+  color: var(--fg-3);
+  font-size: 0.5625rem;
+}
+
+.chat-food__goal {
+  margin-top: 2px;
+  color: var(--fg-2);
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+}
+
+.chat-food__meter {
+  display: block;
+  height: 4px;
+  margin-top: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-3);
+}
+
+.chat-food__meter > span,
+.chat-food__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left center;
+  animation: chat-grow 850ms var(--ease-ink) 320ms both;
+}
+
+.chat-food__meter > span {
+  width: calc(var(--share, 0) * 100%);
+  background: var(--coach-c, var(--accent));
+}
+
+.chat-food__label {
+  display: flex;
+  width: 6rem;
+  align-items: center;
+  gap: 0.4rem;
+  overflow: hidden;
+  color: var(--fg-2);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chat-food__label::before {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--macro);
+  content: "";
+}
+
+.chat-food__bar {
+  height: 6px;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.08);
+}
+
+.chat-food__bar > span {
+  background: var(--macro);
+}
+
+.chat-food__grams {
+  width: 2.5rem;
+  color: var(--macro);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-align: end;
+}
+
+[dir="rtl"] .chat-food__meter > span,
+[dir="rtl"] .chat-food__bar > span {
+  transform-origin: right center;
+}
+
+@keyframes chat-food-ring {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes chat-grow {
+  from {
+    scale: 0 1;
+  }
+}
+
+/* ---------- Opening ---------- */
+
+/* The last screenful of the thread rises in, oldest first; rows further up
+   are off screen and simply appear. */
+.chat-thread--opening > * {
+  animation: chat-row-in 620ms var(--spring) both;
+}
+
+.chat-thread--opening > :nth-last-child(n + 9) {
+  animation: none;
+}
+
+.chat-thread--opening > :nth-last-child(8) { animation-delay: 40ms; }
+.chat-thread--opening > :nth-last-child(7) { animation-delay: 100ms; }
+.chat-thread--opening > :nth-last-child(6) { animation-delay: 160ms; }
+.chat-thread--opening > :nth-last-child(5) { animation-delay: 220ms; }
+.chat-thread--opening > :nth-last-child(4) { animation-delay: 280ms; }
+.chat-thread--opening > :nth-last-child(3) { animation-delay: 340ms; }
+.chat-thread--opening > :nth-last-child(2) { animation-delay: 400ms; }
+.chat-thread--opening > :nth-last-child(1) { animation-delay: 460ms; }
+
+.chat-disclaimer {
+  animation: chat-fade-in 500ms var(--ease-ink) both;
+}
+
+@keyframes chat-row-in {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+
+@keyframes chat-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chat-quick__chip,
+  .chat-stat,
+  .chat-stat__ring .chat-stat__arc,
+  .chat-food__ring,
+  .chat-food__meter > span,
+  .chat-food__bar > span,
+  .chat-thread--opening > *,
+  .chat-disclaimer {
+    animation: none;
+  }
+
+  .chat-composer .chat-send {
+    transition: none;
+  }
+}

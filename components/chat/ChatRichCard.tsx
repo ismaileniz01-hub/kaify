@@ -6,6 +6,7 @@ import { CONTACTS } from "@/lib/contacts";
 import { useLang } from "@/lib/lang-context";
 import type { MessageType } from "@/lib/types/database.types";
 import { WorkoutPlanCard } from "@/components/chat/WorkoutPlanCard";
+import { ChatFoodCard } from "@/components/chat/ChatFoodCard";
 import { resolvePhysiqueCard } from "@/lib/kaios/context/physique-summary";
 import {
   displayPlanLabel,
@@ -101,61 +102,7 @@ export function ChatRichCard({
   // score card so a meal photo never renders an empty "Body Analysis Score".
   // Spoken kcal/protein lines still draw the ring when the payload has no chart.
   if (food && !structuredMeals) {
-    const cal = Math.round(food.calories ?? 0);
-    const macros: { key: string; label: string; grams: number; color: string }[] = [
-      { key: "protein", label: t("analysis.protein"), grams: Math.round(food.protein ?? 0), color: "#22c55e" },
-      { key: "carb", label: t("analysis.carb"), grams: Math.round(food.carb ?? 0), color: "#f59e0b" },
-      { key: "fat", label: t("analysis.fat"), grams: Math.round(food.fat ?? 0), color: "#ef4444" },
-    ];
-    const totalG = macros.reduce((sum, m) => sum + m.grams, 0) || 1;
-
-    return (
-      <div
-        className="chat-card-unfold mt-2 overflow-hidden rounded-2xl"
-        style={{
-          backgroundColor: "var(--ink-1)",
-          border: "1px solid var(--ink-line)",
-        }}
-      >
-        <div className="flex items-center gap-3 p-3" style={{ borderBottom: "1px solid var(--ink-line)" }}>
-          <div
-            className="flex h-14 w-14 flex-col items-center justify-center rounded-full text-white"
-            style={{ background: primary }}
-          >
-            <span className="text-base font-semibold leading-none">{cal}</span>
-            <span className="text-[9px] leading-none opacity-80">kcal</span>
-          </div>
-          <div>
-            <p className="text-sm font-bold text-white">{t("analysis.calories")}</p>
-            <p className="text-xs text-zinc-400">{t("analysis.macros")}</p>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2 p-3">
-          {macros.map((m) => (
-            <div key={m.key} className="flex items-center gap-2">
-              <span className="w-24 truncate text-[11px] text-zinc-400">{m.label}</span>
-              <div
-                className="h-1.5 flex-1 overflow-hidden rounded-full bg-zinc-800"
-                role="progressbar"
-                aria-label={m.label}
-                aria-valuemin={0}
-                aria-valuemax={100}
-                aria-valuenow={Math.round((m.grams / Math.max(totalG, 1)) * 100)}
-                aria-valuetext={`${m.grams}g`}
-              >
-                <div
-                  className="h-full rounded-full"
-                  style={{ width: `${(m.grams / totalG) * 100}%`, backgroundColor: m.color }}
-                />
-              </div>
-              <span className="w-10 text-end text-[11px] font-bold" style={{ color: m.color }}>
-                {m.grams}g
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
-    );
+    return <ChatFoodCard food={food} />;
   }
 
   if (

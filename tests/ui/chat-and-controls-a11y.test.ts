@@ -27,10 +27,12 @@ describe("chat delete selection and control names (K-080)", () => {
     }
   });
 
-  it("the Report button is at least 24x24 px", () => {
-    const report = chat.slice(chat.indexOf("reportCoachMessage(msg.id") - 400, chat.indexOf("reportCoachMessage(msg.id"));
-    expect(report).toMatch(/min-h-6 min-w-6/);
-    expect(report).not.toMatch(/text-\[10px\]/);
+  it("Report is a full-width item in the message menu, not a small link", () => {
+    expect(chat).toMatch(/reportLabel=\{canReport \? t\("chat\.message\.report"\)/);
+    const menu = read("components/chat/live-chat-message.tsx");
+    const item = menu.slice(menu.indexOf("onReport();"), menu.indexOf("{reportLabel}"));
+    expect(item).toMatch(/w-full px-3 py-2 text-start text-sm/);
+    expect(item).not.toMatch(/text-\[10px\]/);
   });
 
   it("settings language search and unit select have accessible names", () => {

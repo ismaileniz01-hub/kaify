@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useCallback, useRef, useState, type CSSProperties } from "react";
-import { Camera, Mic, Send, X } from "lucide-react";
+import { ArrowUp, Camera, Mic, X } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { useSpeechRecognition } from "@/lib/use-speech-recognition";
 import { speechLocaleForLang } from "@/lib/speech-locale";
@@ -17,8 +17,8 @@ type ChatComposerProps = {
   showCamera?: boolean;
   onCameraClick?: () => void;
   onVoiceError?: (message: string) => void;
-  /** Demo / icon-only send button */
-  compactSend?: boolean;
+  /** The thread shows the coaches-are-not-doctors note itself. */
+  hideDisclaimer?: boolean;
   /** Pending photo attached to the composer (not yet sent). */
   attachmentPreviewUrl?: string | null;
   onRemoveAttachment?: () => void;
@@ -34,7 +34,7 @@ export function ChatComposer({
   showCamera = false,
   onCameraClick,
   onVoiceError,
-  compactSend = false,
+  hideDisclaimer = false,
   attachmentPreviewUrl = null,
   onRemoveAttachment,
   accentColor = "#a855f7",
@@ -266,37 +266,28 @@ export function ChatComposer({
           <Mic className="h-5 w-5" />
         </button>
 
-        {compactSend ? (
-          <button
-            type="button"
-            onClick={fireSend}
-            disabled={!canSend}
-            className={`chat-send touch-44 flex shrink-0 items-center justify-center rounded-2xl disabled:opacity-35 ${
-              sendBurst ? "chat-send-burst" : ""
-            }`}
-            aria-label={t("chat.aria.send")}
-          >
-            <Send className="h-4 w-4" />
-          </button>
-        ) : (
-          <button
-            type="button"
-            onClick={fireSend}
-            disabled={!canSend}
-            className={`chat-send touch-44 shrink-0 rounded-2xl px-4 py-2.5 text-xs font-semibold disabled:opacity-35 ${
-              sendBurst ? "chat-send-burst" : ""
-            }`}
-          >
-            {t("chat.send")}
-          </button>
-        )}
+        {/* A round arrow in the coach's colour that grows in once there is
+            something to send. */}
+        <button
+          type="button"
+          onClick={fireSend}
+          disabled={!canSend}
+          className={`chat-send touch-44 flex shrink-0 items-center justify-center ${
+            sendBurst ? "chat-send-burst" : ""
+          }`}
+          aria-label={t("chat.aria.send")}
+        >
+          <ArrowUp className="h-5 w-5" strokeWidth={2.5} aria-hidden />
+        </button>
       </div>
-      <p
-        role="note"
-        className="mt-2 px-2 text-center text-[10px] leading-snug text-zinc-500"
-      >
-        {t("chat.disclaimer.footer")}
-      </p>
+      {hideDisclaimer ? null : (
+        <p
+          role="note"
+          className="mt-2 px-2 text-center text-[10px] leading-snug text-zinc-500"
+        >
+          {t("chat.disclaimer.footer")}
+        </p>
+      )}
     </footer>
   );
 }

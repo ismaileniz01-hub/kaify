@@ -14,6 +14,7 @@ import { useLang } from "@/lib/lang-context";
 import { formatTime } from "@/lib/i18n/format";
 import { useSession } from "@/lib/session-context";
 import { AppHeader } from "@/components/navigation/AppHeader";
+import { CoachHeaderStat } from "@/components/chat/CoachHeaderStat";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 import { coachAvatarTransitionName } from "@/lib/motion/shared-element";
 
@@ -202,6 +203,7 @@ export default function ChatPage() {
             </span>
           </span>
         }
+        trailing={isAuthenticated ? <CoachHeaderStat coachId={contactId} /> : undefined}
         divider
       />
 
@@ -245,7 +247,6 @@ export default function ChatPage() {
                 isAuthenticated && contactId !== "kai" && contactId !== "alex"
               }
               onCameraClick={() => setShowImagePicker(true)}
-              compactSend
               accentColor={contact.color.primary}
             />
           </>

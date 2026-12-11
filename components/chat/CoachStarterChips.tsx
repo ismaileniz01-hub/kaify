@@ -1,19 +1,46 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { COACH_STARTERS } from "@/lib/chat/starters";
 import type { ContactId } from "@/lib/contacts";
 import { useLang } from "@/lib/lang-context";
 import { hapticSelection } from "@/lib/native/haptics";
 
+/**
+ * The coach's suggested prompts: wrapped under the empty state, or as a
+ * sideways-scrolling row of quick replies over the composer.
+ */
 export function CoachStarterChips({
   coachId,
   onPick,
+  variant = "wrap",
 }: {
   coachId: ContactId;
   onPick: (text: string) => void;
+  variant?: "wrap" | "row";
 }) {
   const { t } = useLang();
   const starters = COACH_STARTERS[coachId];
+  if (variant === "row") {
+    return (
+      <div className="chat-quick" role="group">
+        {starters.map((starter, i) => (
+          <button
+            key={starter.id}
+            type="button"
+            className="chat-quick__chip"
+            style={{ "--i": i } as CSSProperties}
+            onClick={() => {
+              void hapticSelection();
+              onPick(t(starter.promptKey as "chat.starter.kai.today"));
+            }}
+          >
+            {t(starter.promptKey as "chat.starter.kai.today")}
+          </button>
+        ))}
+      </div>
+    );
+  }
   return (
     <div className="mt-3 flex flex-wrap gap-2">
       {coachId === "leo" ? (
