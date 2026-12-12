@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Fi òkúta {gems} pamọ́",
   "market.freezie.full": "Ó ti kún",
   "market.freezie.bought": "A ti fi freezie +{count} kún un!",
-  "market.freezie.error": "A kò lè ra freezie. Gbìyànjú lẹ́ẹ̀kan sí i."
+  "market.freezie.error": "A kò lè ra freezie. Gbìyànjú lẹ́ẹ̀kan sí i.",
+  "market.tab.icons": "Àwọn àmì",
+  "market.icon.title": "Àmì ìṣàfilọ́lẹ̀",
+  "market.icon.desc": "Yí àmì KAIFY padà lórí ojú-ìwé ilé rẹ.",
+  "market.icon.classic": "Àtijọ́",
+  "market.icon.night": "Ọ̀gànjọ́",
+  "market.icon.gold": "Àlọ́ Wúrà",
+  "market.icon.owned": "Tìrẹ",
+  "market.icon.webNote": "O lè yí àmì padà nínú ìṣàfilọ́lẹ̀ KAIFY.",
+  "market.icon.updateNote": "Ṣe àtúnṣe ìṣàfilọ́lẹ̀ láti yí àmì padà.",
+  "market.icon.androidNote": "Lórí Android, àmì máa yí padà nígbà tí o bá kúrò nínú ìṣàfilọ́lẹ̀.",
+  "market.icon.applied": "A ti yí àmì ìṣàfilọ́lẹ̀ padà",
+  "market.icon.appliedLater": "Àmì máa yí padà nígbà tí o bá kúrò nínú ìṣàfilọ́lẹ̀",
+  "market.icon.applyError": "A kò lè yí àmì padà. Gbìyànjú lẹ́ẹ̀kan sí i.",
+  "market.icon.signin": "Wọlé láti ra àwọn àmì.",
+  "market.icon.error": "Ìrajà kò ṣẹ.",
+  "market.icon.bought": "A ti ṣí àmì náà. Lò ó nínú ìṣàfilọ́lẹ̀."
 }

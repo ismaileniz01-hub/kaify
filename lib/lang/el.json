@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Κέρδισε {gems} λίθους",
   "market.freezie.full": "Γεμάτο",
   "market.freezie.bought": "+{count} freezie προστέθηκαν!",
-  "market.freezie.error": "Η αγορά του freezie απέτυχε. Δοκίμασε ξανά."
+  "market.freezie.error": "Η αγορά του freezie απέτυχε. Δοκίμασε ξανά.",
+  "market.tab.icons": "Εικονίδια",
+  "market.icon.title": "Εικονίδιο εφαρμογής",
+  "market.icon.desc": "Άλλαξε το εικονίδιο KAIFY στην αρχική οθόνη.",
+  "market.icon.classic": "Κλασικό",
+  "market.icon.night": "Μεσάνυχτα",
+  "market.icon.gold": "Χρυσός Θρύλος",
+  "market.icon.owned": "Δικό σου",
+  "market.icon.webNote": "Μπορείς να αλλάξεις το εικονίδιο στην εφαρμογή KAIFY.",
+  "market.icon.updateNote": "Ενημέρωσε την εφαρμογή για να αλλάξεις το εικονίδιο.",
+  "market.icon.androidNote": "Στο Android το εικονίδιο αλλάζει όταν βγεις από την εφαρμογή.",
+  "market.icon.applied": "Το εικονίδιο άλλαξε",
+  "market.icon.appliedLater": "Το εικονίδιο θα αλλάξει όταν βγεις από την εφαρμογή",
+  "market.icon.applyError": "Δεν ήταν δυνατή η αλλαγή. Δοκίμασε ξανά.",
+  "market.icon.signin": "Συνδέσου για να αγοράσεις εικονίδια.",
+  "market.icon.error": "Η αγορά δεν ολοκληρώθηκε.",
+  "market.icon.bought": "Το εικονίδιο ξεκλειδώθηκε. Εφάρμοσέ το στην εφαρμογή."
 }

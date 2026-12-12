@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems} جواهر صرفه‌جویی",
   "market.freezie.full": "پر",
   "market.freezie.bought": "+{count} freezie اضافه شد!",
-  "market.freezie.error": "خرید freezie انجام نشد. دوباره تلاش کن."
+  "market.freezie.error": "خرید freezie انجام نشد. دوباره تلاش کن.",
+  "market.tab.icons": "آیکون‌ها",
+  "market.icon.title": "آیکون برنامه",
+  "market.icon.desc": "آیکون KAIFY را در صفحهٔ اصلی عوض کن.",
+  "market.icon.classic": "کلاسیک",
+  "market.icon.night": "نیمه‌شب",
+  "market.icon.gold": "افسانهٔ طلایی",
+  "market.icon.owned": "مال توست",
+  "market.icon.webNote": "آیکون را می‌توانی در برنامهٔ KAIFY عوض کنی.",
+  "market.icon.updateNote": "برای تغییر آیکون، برنامه را به‌روز کن.",
+  "market.icon.androidNote": "در اندروید آیکون وقتی از برنامه خارج شوی عوض می‌شود.",
+  "market.icon.applied": "آیکون برنامه عوض شد",
+  "market.icon.appliedLater": "آیکون وقتی از برنامه خارج شوی عوض می‌شود",
+  "market.icon.applyError": "تغییر آیکون انجام نشد. دوباره امتحان کن.",
+  "market.icon.signin": "برای خرید آیکون وارد شو.",
+  "market.icon.error": "خرید انجام نشد.",
+  "market.icon.bought": "آیکون باز شد. در برنامه اعمالش کن."
 }

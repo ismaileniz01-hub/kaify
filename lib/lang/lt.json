@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Sutaupyk {gems} brangakmenių",
   "market.freezie.full": "Pilna",
   "market.freezie.bought": "Pridėta +{count} freezie!",
-  "market.freezie.error": "Nepavyko nupirkti freezie. Bandyk dar kartą."
+  "market.freezie.error": "Nepavyko nupirkti freezie. Bandyk dar kartą.",
+  "market.tab.icons": "Piktogramos",
+  "market.icon.title": "Programėlės piktograma",
+  "market.icon.desc": "Pakeisk KAIFY piktogramą pradžios ekrane.",
+  "market.icon.classic": "Klasikinė",
+  "market.icon.night": "Vidurnaktis",
+  "market.icon.gold": "Auksinė legenda",
+  "market.icon.owned": "Tavo",
+  "market.icon.webNote": "Piktogramą gali pakeisti KAIFY programėlėje.",
+  "market.icon.updateNote": "Atnaujink programėlę, kad pakeistum piktogramą.",
+  "market.icon.androidNote": "„Android“ piktograma pasikeičia, kai išeini iš programėlės.",
+  "market.icon.applied": "Programėlės piktograma pakeista",
+  "market.icon.appliedLater": "Piktograma pasikeis, kai išeisi iš programėlės",
+  "market.icon.applyError": "Nepavyko pakeisti piktogramos. Bandyk dar kartą.",
+  "market.icon.signin": "Prisijunk, kad pirktum piktogramas.",
+  "market.icon.error": "Pirkimas nepavyko.",
+  "market.icon.bought": "Piktograma atrakinta. Pritaikyk ją programėlėje."
 }

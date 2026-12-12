@@ -1794,5 +1794,21 @@
   "market.freezie.save": "وفّر {gems} جوهرة",
   "market.freezie.full": "ممتلئ",
   "market.freezie.bought": "تمت إضافة {count} Freezie!",
-  "market.freezie.error": "تعذّر شراء Freezie. حاول مرة أخرى."
+  "market.freezie.error": "تعذّر شراء Freezie. حاول مرة أخرى.",
+  "market.tab.icons": "الأيقونات",
+  "market.icon.title": "أيقونة التطبيق",
+  "market.icon.desc": "غيّر أيقونة KAIFY على شاشتك الرئيسية.",
+  "market.icon.classic": "كلاسيكية",
+  "market.icon.night": "منتصف الليل",
+  "market.icon.gold": "الأسطورة الذهبية",
+  "market.icon.owned": "تملكها",
+  "market.icon.webNote": "يمكنك تغيير الأيقونة من تطبيق KAIFY.",
+  "market.icon.updateNote": "حدّث التطبيق لتغيير أيقونته.",
+  "market.icon.androidNote": "على أندرويد تتغير الأيقونة عند الخروج من التطبيق.",
+  "market.icon.applied": "تم تغيير أيقونة التطبيق",
+  "market.icon.appliedLater": "ستتغير الأيقونة عند الخروج من التطبيق",
+  "market.icon.applyError": "تعذّر تغيير الأيقونة. حاول مرة أخرى.",
+  "market.icon.signin": "سجّل الدخول لشراء الأيقونات.",
+  "market.icon.error": "لم تكتمل عملية الشراء.",
+  "market.icon.bought": "تم فتح الأيقونة. طبّقها من التطبيق."
 }

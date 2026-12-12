@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Tiết kiệm {gems} đá quý",
   "market.freezie.full": "Đầy",
   "market.freezie.bought": "Đã thêm +{count} freezie!",
-  "market.freezie.error": "Không mua được freezie. Hãy thử lại."
+  "market.freezie.error": "Không mua được freezie. Hãy thử lại.",
+  "market.tab.icons": "Biểu tượng",
+  "market.icon.title": "Biểu tượng ứng dụng",
+  "market.icon.desc": "Đổi biểu tượng KAIFY trên màn hình chính.",
+  "market.icon.classic": "Cổ điển",
+  "market.icon.night": "Nửa đêm",
+  "market.icon.gold": "Huyền thoại Vàng",
+  "market.icon.owned": "Đã có",
+  "market.icon.webNote": "Bạn có thể đổi biểu tượng trong ứng dụng KAIFY.",
+  "market.icon.updateNote": "Cập nhật ứng dụng để đổi biểu tượng.",
+  "market.icon.androidNote": "Trên Android, biểu tượng đổi khi bạn thoát ứng dụng.",
+  "market.icon.applied": "Đã đổi biểu tượng ứng dụng",
+  "market.icon.appliedLater": "Biểu tượng sẽ đổi khi bạn thoát ứng dụng",
+  "market.icon.applyError": "Không đổi được biểu tượng. Hãy thử lại.",
+  "market.icon.signin": "Đăng nhập để mua biểu tượng.",
+  "market.icon.error": "Giao dịch không thành công.",
+  "market.icon.bought": "Đã mở khóa biểu tượng. Áp dụng trong ứng dụng."
 }

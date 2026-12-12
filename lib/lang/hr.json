@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Uštedi {gems} dragulja",
   "market.freezie.full": "Puno",
   "market.freezie.bought": "+{count} freezie dodano!",
-  "market.freezie.error": "Freezie nije kupljen. Pokušaj ponovno."
+  "market.freezie.error": "Freezie nije kupljen. Pokušaj ponovno.",
+  "market.tab.icons": "Ikone",
+  "market.icon.title": "Ikona aplikacije",
+  "market.icon.desc": "Promijeni KAIFY ikonu na početnom zaslonu.",
+  "market.icon.classic": "Klasična",
+  "market.icon.night": "Ponoć",
+  "market.icon.gold": "Zlatna legenda",
+  "market.icon.owned": "Tvoja",
+  "market.icon.webNote": "Ikonu možeš promijeniti u KAIFY aplikaciji.",
+  "market.icon.updateNote": "Ažuriraj aplikaciju da promijeniš ikonu.",
+  "market.icon.androidNote": "Na Androidu se ikona mijenja kad izađeš iz aplikacije.",
+  "market.icon.applied": "Ikona aplikacije promijenjena",
+  "market.icon.appliedLater": "Ikona će se promijeniti kad izađeš iz aplikacije",
+  "market.icon.applyError": "Ikonu nije moguće promijeniti. Pokušaj ponovno.",
+  "market.icon.signin": "Prijavi se za kupnju ikona.",
+  "market.icon.error": "Kupnja nije uspjela.",
+  "market.icon.bought": "Ikona otključana. Primijeni je u aplikaciji."
 }

@@ -209,7 +209,7 @@ export const PREVIEW_GET: Record<string, unknown> = {
   "/api/gems": PREVIEW_SESSION.gems,
   "/api/kai": PREVIEW_SESSION.kai,
   "/api/messages": PREVIEW_INBOX,
-  "/api/market": { items: [], activeAura: "none", ownedIds: ["blue"] },
+  "/api/market": { items: [], activeAura: "none", ownedIds: ["blue"], ownedIcons: ["alex"] },
   "/api/market/chest": {
     canClaim: false,
     nextClaimAt: new Date(Date.now() + 5 * 3_600_000).toISOString(),

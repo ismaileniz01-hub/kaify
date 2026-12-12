@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Ušetříš {gems} drahokamů",
   "market.freezie.full": "Plno",
   "market.freezie.bought": "+{count} freezie přidáno!",
-  "market.freezie.error": "Freezie se nepodařilo koupit. Zkus to znovu."
+  "market.freezie.error": "Freezie se nepodařilo koupit. Zkus to znovu.",
+  "market.tab.icons": "Ikony",
+  "market.icon.title": "Ikona aplikace",
+  "market.icon.desc": "Změň ikonu KAIFY na domovské obrazovce.",
+  "market.icon.classic": "Klasická",
+  "market.icon.night": "Půlnoc",
+  "market.icon.gold": "Zlatá legenda",
+  "market.icon.owned": "Vlastníš",
+  "market.icon.webNote": "Ikonu můžeš změnit v aplikaci KAIFY.",
+  "market.icon.updateNote": "Aktualizuj aplikaci, abys mohl změnit ikonu.",
+  "market.icon.androidNote": "Na Androidu se ikona změní, až aplikaci opustíš.",
+  "market.icon.applied": "Ikona aplikace změněna",
+  "market.icon.appliedLater": "Ikona se změní, až aplikaci opustíš",
+  "market.icon.applyError": "Ikonu se nepodařilo změnit. Zkus to znovu.",
+  "market.icon.signin": "Pro nákup ikon se přihlas.",
+  "market.icon.error": "Nákup neproběhl.",
+  "market.icon.bought": "Ikona odemčena. Použij ji v aplikaci."
 }

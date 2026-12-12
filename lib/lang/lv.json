@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Ietaupi {gems} dārgakmeņus",
   "market.freezie.full": "Pilns",
   "market.freezie.bought": "Pievienots +{count} freezie!",
-  "market.freezie.error": "Neizdevās nopirkt freezie. Mēģini vēlreiz."
+  "market.freezie.error": "Neizdevās nopirkt freezie. Mēģini vēlreiz.",
+  "market.tab.icons": "Ikonas",
+  "market.icon.title": "Lietotnes ikona",
+  "market.icon.desc": "Nomaini KAIFY ikonu sākuma ekrānā.",
+  "market.icon.classic": "Klasiskā",
+  "market.icon.night": "Pusnakts",
+  "market.icon.gold": "Zelta leģenda",
+  "market.icon.owned": "Tava",
+  "market.icon.webNote": "Ikonu vari nomainīt KAIFY lietotnē.",
+  "market.icon.updateNote": "Atjaunini lietotni, lai nomainītu ikonu.",
+  "market.icon.androidNote": "Android ierīcē ikona mainās, kad izej no lietotnes.",
+  "market.icon.applied": "Lietotnes ikona nomainīta",
+  "market.icon.appliedLater": "Ikona mainīsies, kad izej no lietotnes",
+  "market.icon.applyError": "Neizdevās nomainīt ikonu. Mēģini vēlreiz.",
+  "market.icon.signin": "Piesakies, lai pirktu ikonas.",
+  "market.icon.error": "Pirkums neizdevās.",
+  "market.icon.bought": "Ikona atbloķēta. Lieto to lietotnē."
 }

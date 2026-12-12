@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems} রত্ন সাশ্রয়",
   "market.freezie.full": "পূর্ণ",
   "market.freezie.bought": "+{count} freezie যোগ হয়েছে!",
-  "market.freezie.error": "Freezie কেনা যায়নি। আবার চেষ্টা করুন।"
+  "market.freezie.error": "Freezie কেনা যায়নি। আবার চেষ্টা করুন।",
+  "market.tab.icons": "আইকন",
+  "market.icon.title": "অ্যাপ আইকন",
+  "market.icon.desc": "হোম স্ক্রিনে KAIFY আইকন বদলাও।",
+  "market.icon.classic": "ক্লাসিক",
+  "market.icon.night": "মধ্যরাত",
+  "market.icon.gold": "সোনালি কিংবদন্তি",
+  "market.icon.owned": "তোমার",
+  "market.icon.webNote": "KAIFY অ্যাপে আইকন বদলাতে পারবে।",
+  "market.icon.updateNote": "আইকন বদলাতে অ্যাপ আপডেট করো।",
+  "market.icon.androidNote": "অ্যান্ড্রয়েডে অ্যাপ থেকে বের হলে আইকন বদলায়।",
+  "market.icon.applied": "অ্যাপ আইকন বদলেছে",
+  "market.icon.appliedLater": "অ্যাপ থেকে বের হলে আইকন বদলাবে",
+  "market.icon.applyError": "আইকন বদলানো যায়নি। আবার চেষ্টা করো।",
+  "market.icon.signin": "আইকন কিনতে সাইন ইন করো।",
+  "market.icon.error": "কেনাকাটা সম্পন্ন হয়নি।",
+  "market.icon.bought": "আইকন আনলক হয়েছে। অ্যাপে প্রয়োগ করো।"
 }

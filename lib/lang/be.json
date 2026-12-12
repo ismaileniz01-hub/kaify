@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Эканомія {gems} самацветаў",
   "market.freezie.full": "Поўна",
   "market.freezie.bought": "+{count} freezie дададзена!",
-  "market.freezie.error": "Не ўдалося купіць freezie. Паспрабуй яшчэ раз."
+  "market.freezie.error": "Не ўдалося купіць freezie. Паспрабуй яшчэ раз.",
+  "market.tab.icons": "Значкі",
+  "market.icon.title": "Значок праграмы",
+  "market.icon.desc": "Змяні значок KAIFY на галоўным экране.",
+  "market.icon.classic": "Класічны",
+  "market.icon.night": "Поўнач",
+  "market.icon.gold": "Залатая легенда",
+  "market.icon.owned": "Ёсць",
+  "market.icon.webNote": "Значок можна змяніць у праграме KAIFY.",
+  "market.icon.updateNote": "Абнаві праграму, каб змяніць значок.",
+  "market.icon.androidNote": "На Android значок мяняецца, калі выйдзеш з праграмы.",
+  "market.icon.applied": "Значок праграмы зменены",
+  "market.icon.appliedLater": "Значок зменіцца, калі выйдзеш з праграмы",
+  "market.icon.applyError": "Не ўдалося змяніць значок. Паспрабуй яшчэ.",
+  "market.icon.signin": "Увайдзі, каб купляць значкі.",
+  "market.icon.error": "Купля не прайшла.",
+  "market.icon.bought": "Значок адкрыты. Прымяні яго ў праграме."
 }

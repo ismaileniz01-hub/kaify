@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Bespaar {gems} edelstenen",
   "market.freezie.full": "Vol",
   "market.freezie.bought": "+{count} freezie toegevoegd!",
-  "market.freezie.error": "Freezie kopen lukte niet. Probeer het opnieuw."
+  "market.freezie.error": "Freezie kopen lukte niet. Probeer het opnieuw.",
+  "market.tab.icons": "Iconen",
+  "market.icon.title": "App-icoon",
+  "market.icon.desc": "Verander het KAIFY-icoon op je beginscherm.",
+  "market.icon.classic": "Klassiek",
+  "market.icon.night": "Middernacht",
+  "market.icon.gold": "Gouden Legende",
+  "market.icon.owned": "Van jou",
+  "market.icon.webNote": "Je kunt het icoon wijzigen in de KAIFY-app.",
+  "market.icon.updateNote": "Werk de app bij om het icoon te wijzigen.",
+  "market.icon.androidNote": "Op Android verandert het icoon wanneer je de app verlaat.",
+  "market.icon.applied": "App-icoon gewijzigd",
+  "market.icon.appliedLater": "Het icoon verandert wanneer je de app verlaat",
+  "market.icon.applyError": "Icoon wijzigen mislukt. Probeer het opnieuw.",
+  "market.icon.signin": "Log in om iconen te kopen.",
+  "market.icon.error": "De aankoop is niet gelukt.",
+  "market.icon.bought": "Icoon ontgrendeld. Pas het toe in de app."
 }

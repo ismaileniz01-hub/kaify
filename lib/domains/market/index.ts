@@ -4,6 +4,7 @@ export {
   purchaseMarketItem,
   applyMarketAura,
   buyFreezies,
+  buyAppIcon,
   type FreezieOffer,
   type MarketItemDTO,
   type MarketStateDTO,

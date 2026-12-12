@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems} रत्न बचाएँ",
   "market.freezie.full": "भरा हुआ",
   "market.freezie.bought": "+{count} freezie जोड़ा गया!",
-  "market.freezie.error": "Freezie नहीं ख़रीदा जा सका। फिर कोशिश करें।"
+  "market.freezie.error": "Freezie नहीं ख़रीदा जा सका। फिर कोशिश करें।",
+  "market.tab.icons": "आइकन",
+  "market.icon.title": "ऐप आइकन",
+  "market.icon.desc": "होम स्क्रीन पर KAIFY आइकन बदलें।",
+  "market.icon.classic": "क्लासिक",
+  "market.icon.night": "मध्यरात्रि",
+  "market.icon.gold": "स्वर्ण किंवदंती",
+  "market.icon.owned": "आपका",
+  "market.icon.webNote": "आप KAIFY ऐप में आइकन बदल सकते हैं।",
+  "market.icon.updateNote": "आइकन बदलने के लिए ऐप अपडेट करें।",
+  "market.icon.androidNote": "Android पर ऐप से बाहर जाने पर आइकन बदलता है।",
+  "market.icon.applied": "ऐप आइकन बदल गया",
+  "market.icon.appliedLater": "ऐप से बाहर जाने पर आइकन बदलेगा",
+  "market.icon.applyError": "आइकन नहीं बदल सका। फिर कोशिश करें।",
+  "market.icon.signin": "आइकन खरीदने के लिए साइन इन करें।",
+  "market.icon.error": "खरीदारी पूरी नहीं हुई।",
+  "market.icon.bought": "आइकन अनलॉक हुआ। ऐप में लागू करें।"
 }

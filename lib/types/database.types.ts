@@ -794,6 +794,12 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["user_market_inventory"]["Row"]>;
         Relationships: [];
       };
+      user_app_icons: {
+        Row: { user_id: string; icon_id: string; purchased_at: string };
+        Insert: { user_id: string; icon_id: string };
+        Update: Partial<Database["public"]["Tables"]["user_app_icons"]["Row"]>;
+        Relationships: [];
+      };
       user_settings: {
         Row: {
           user_id: string;
@@ -1646,6 +1652,10 @@ export type Database = {
       };
       buy_freezies: {
         Args: { p_user_id: string; p_offer: string; p_idempotency_key: string };
+        Returns: Json;
+      };
+      buy_app_icon: {
+        Args: { p_user_id: string; p_icon_id: string; p_idempotency_key: string };
         Returns: Json;
       };
       mark_gem_purchase_refunded: {

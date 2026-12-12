@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Economisești {gems} gemme",
   "market.freezie.full": "Plin",
   "market.freezie.bought": "+{count} freezie adăugat!",
-  "market.freezie.error": "Freezie nu a putut fi cumpărat. Încearcă din nou."
+  "market.freezie.error": "Freezie nu a putut fi cumpărat. Încearcă din nou.",
+  "market.tab.icons": "Pictograme",
+  "market.icon.title": "Pictograma aplicației",
+  "market.icon.desc": "Schimbă pictograma KAIFY de pe ecranul principal.",
+  "market.icon.classic": "Clasică",
+  "market.icon.night": "Miezul nopții",
+  "market.icon.gold": "Legenda de aur",
+  "market.icon.owned": "A ta",
+  "market.icon.webNote": "Poți schimba pictograma în aplicația KAIFY.",
+  "market.icon.updateNote": "Actualizează aplicația ca să schimbi pictograma.",
+  "market.icon.androidNote": "Pe Android, pictograma se schimbă când ieși din aplicație.",
+  "market.icon.applied": "Pictograma a fost schimbată",
+  "market.icon.appliedLater": "Pictograma se schimbă când ieși din aplicație",
+  "market.icon.applyError": "Pictograma nu a putut fi schimbată. Încearcă din nou.",
+  "market.icon.signin": "Conectează-te ca să cumperi pictograme.",
+  "market.icon.error": "Achiziția nu a reușit.",
+  "market.icon.bought": "Pictogramă deblocată. Aplic-o în aplicație."
 }

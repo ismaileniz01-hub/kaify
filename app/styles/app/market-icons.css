@@ -1,0 +1,136 @@
+/* Market · app icons (K-122). Shares .mk-aura__btn / .mk-aura__state with the auras. */
+
+.mk-icons {
+  padding: 1rem;
+  border: 1px solid rgb(255 214 120 / 0.28);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(90% 80% at 50% 0%, rgb(255 200 90 / 0.16), transparent 65%),
+    linear-gradient(170deg, #1a1226, #0b0812 70%);
+}
+
+.mk-icons__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.mk-icons__title svg {
+  color: #ffd27a;
+}
+
+.mk-icons__desc {
+  margin-top: 0.25rem;
+  color: rgb(255 240 210 / 0.68);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.mk-icons__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.875rem;
+  background: rgb(255 255 255 / 0.05);
+  color: rgb(235 228 255 / 0.78);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.mk-icons__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+.mk-icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.875rem 0.625rem 0.625rem;
+  border: 1px solid rgb(255 255 255 / 0.08);
+  border-radius: 1.125rem;
+  background:
+    radial-gradient(70% 55% at 50% 22%, color-mix(in srgb, var(--accent) 26%, transparent), transparent 70%),
+    rgb(255 255 255 / 0.03);
+}
+
+.mk-icon[data-rarity="legendary"] {
+  border-color: rgb(255 210 120 / 0.42);
+}
+
+/* An odd card out (the last legendary) spans the row instead of leaving a hole. */
+.mk-icon:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.mk-icon:last-child:nth-child(odd) .mk-aura__btn,
+.mk-icon:last-child:nth-child(odd) .mk-aura__state {
+  max-width: 12rem;
+}
+
+.mk-icon[data-active] {
+  border-color: rgb(95 240 176 / 0.55);
+}
+
+.mk-icon__art {
+  width: 4.75rem;
+  aspect-ratio: 1;
+  border-radius: 22.4%;
+  overflow: hidden;
+  box-shadow:
+    0 10px 22px rgb(0 0 0 / 0.55),
+    0 0 26px color-mix(in srgb, var(--accent) 40%, transparent),
+    0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.mk-icon__art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mk-icon__name {
+  margin-top: 0.625rem;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mk-icon__rarity {
+  margin-top: 0.125rem;
+  color: rgb(235 228 255 / 0.55);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.mk-icon[data-rarity="legendary"] .mk-icon__rarity {
+  color: #ffd27a;
+}
+
+.mk-icon[data-rarity="legendary"] .mk-aura__btn[data-kind="buy"] {
+  background: linear-gradient(180deg, #ffe08a, #f5b52e 45%, #c47d0e);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.6), 0 3px 0 #b45309;
+  color: #3b1d00;
+}
+
+.mk-icon__owned {
+  background: rgb(255 255 255 / 0.06);
+  color: rgb(235 228 255 / 0.75);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-icon {
+    animation: mk-rise 480ms var(--spring, cubic-bezier(0.34, 1.56, 0.64, 1)) calc(var(--i) * 50ms) both;
+  }
+}

@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems} gemmes économisées",
   "market.freezie.full": "Plein",
   "market.freezie.bought": "+{count} freezie ajouté !",
-  "market.freezie.error": "Impossible d'acheter le freezie. Réessaie."
+  "market.freezie.error": "Impossible d'acheter le freezie. Réessaie.",
+  "market.tab.icons": "Icônes",
+  "market.icon.title": "Icône de l'app",
+  "market.icon.desc": "Change l'icône KAIFY sur ton écran d'accueil.",
+  "market.icon.classic": "Classique",
+  "market.icon.night": "Minuit",
+  "market.icon.gold": "Légende dorée",
+  "market.icon.owned": "À toi",
+  "market.icon.webNote": "Tu peux changer l'icône dans l'app KAIFY.",
+  "market.icon.updateNote": "Mets l'app à jour pour changer son icône.",
+  "market.icon.androidNote": "Sur Android, l'icône change quand tu quittes l'app.",
+  "market.icon.applied": "Icône changée",
+  "market.icon.appliedLater": "L'icône changera quand tu quitteras l'app",
+  "market.icon.applyError": "Impossible de changer l'icône. Réessaie.",
+  "market.icon.signin": "Connecte-toi pour acheter des icônes.",
+  "market.icon.error": "L'achat n'a pas abouti.",
+  "market.icon.bought": "Icône débloquée. Applique-la dans l'app."
 }

@@ -1794,5 +1794,21 @@
   "market.freezie.save": "חסוך {gems} אבני חן",
   "market.freezie.full": "מלא",
   "market.freezie.bought": "נוספו {count} freezie!",
-  "market.freezie.error": "לא ניתן לקנות freezie. נסה שוב."
+  "market.freezie.error": "לא ניתן לקנות freezie. נסה שוב.",
+  "market.tab.icons": "סמלים",
+  "market.icon.title": "סמל האפליקציה",
+  "market.icon.desc": "שנה את סמל KAIFY במסך הבית.",
+  "market.icon.classic": "קלאסי",
+  "market.icon.night": "חצות",
+  "market.icon.gold": "האגדה המוזהבת",
+  "market.icon.owned": "שלך",
+  "market.icon.webNote": "אפשר לשנות את הסמל באפליקציית KAIFY.",
+  "market.icon.updateNote": "עדכן את האפליקציה כדי לשנות את הסמל.",
+  "market.icon.androidNote": "באנדרואיד הסמל משתנה כשיוצאים מהאפליקציה.",
+  "market.icon.applied": "סמל האפליקציה שונה",
+  "market.icon.appliedLater": "הסמל ישתנה כשתצא מהאפליקציה",
+  "market.icon.applyError": "לא ניתן לשנות את הסמל. נסה שוב.",
+  "market.icon.signin": "התחבר כדי לקנות סמלים.",
+  "market.icon.error": "הרכישה לא הושלמה.",
+  "market.icon.bought": "הסמל נפתח. החל אותו באפליקציה."
 }

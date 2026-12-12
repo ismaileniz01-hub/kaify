@@ -24,6 +24,7 @@ export const USER_EXPORT_TABLES: readonly ExportTableSpec[] = [
   { table: "analytics_daily", column: "user_id", description: "Daily fitness analytics aggregates" },
   { table: "health_steps", column: "user_id", description: "Step count records" },
   { table: "user_market_inventory", column: "user_id", description: "Purchased market items" },
+  { table: "user_app_icons", column: "user_id", description: "App icons bought with gems" },
   { table: "user_settings", column: "user_id", description: "Notification and display preferences" },
   { table: "referral_events", column: "referrer_id", description: "Referral reward events you triggered" },
   { table: "streak_gem_claims", column: "user_id", description: "Streak milestone gem reward claims" },

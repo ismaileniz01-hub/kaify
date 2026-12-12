@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems} drágakő megtakarítás",
   "market.freezie.full": "Tele",
   "market.freezie.bought": "+{count} freezie hozzáadva!",
-  "market.freezie.error": "Nem sikerült megvenni a freezie-t. Próbáld újra."
+  "market.freezie.error": "Nem sikerült megvenni a freezie-t. Próbáld újra.",
+  "market.tab.icons": "Ikonok",
+  "market.icon.title": "Alkalmazásikon",
+  "market.icon.desc": "Cseréld le a KAIFY ikont a kezdőképernyőn.",
+  "market.icon.classic": "Klasszikus",
+  "market.icon.night": "Éjfél",
+  "market.icon.gold": "Arany legenda",
+  "market.icon.owned": "A tiéd",
+  "market.icon.webNote": "Az ikont a KAIFY alkalmazásban cserélheted.",
+  "market.icon.updateNote": "Frissítsd az alkalmazást az ikon cseréjéhez.",
+  "market.icon.androidNote": "Androidon az ikon akkor cserélődik, amikor kilépsz az alkalmazásból.",
+  "market.icon.applied": "Alkalmazásikon lecserélve",
+  "market.icon.appliedLater": "Az ikon akkor cserélődik, amikor kilépsz",
+  "market.icon.applyError": "Nem sikerült lecserélni az ikont. Próbáld újra.",
+  "market.icon.signin": "Jelentkezz be ikonok vásárlásához.",
+  "market.icon.error": "A vásárlás nem sikerült.",
+  "market.icon.bought": "Ikon feloldva. Alkalmazd az appban."
 }

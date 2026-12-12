@@ -1794,5 +1794,21 @@
   "market.freezie.save": "{gems}ジェムお得",
   "market.freezie.full": "満杯",
   "market.freezie.bought": "Freezie +{count}を追加しました！",
-  "market.freezie.error": "Freezieを購入できませんでした。もう一度お試しください。"
+  "market.freezie.error": "Freezieを購入できませんでした。もう一度お試しください。",
+  "market.tab.icons": "アイコン",
+  "market.icon.title": "アプリアイコン",
+  "market.icon.desc": "ホーム画面のKAIFYアイコンを変更します。",
+  "market.icon.classic": "クラシック",
+  "market.icon.night": "ミッドナイト",
+  "market.icon.gold": "ゴールデンレジェンド",
+  "market.icon.owned": "所持",
+  "market.icon.webNote": "アイコンはKAIFYアプリで変更できます。",
+  "market.icon.updateNote": "アイコンを変更するにはアプリを更新してください。",
+  "market.icon.androidNote": "Androidではアプリを閉じるとアイコンが変わります。",
+  "market.icon.applied": "アプリアイコンを変更しました",
+  "market.icon.appliedLater": "アプリを閉じるとアイコンが変わります",
+  "market.icon.applyError": "アイコンを変更できませんでした。もう一度お試しください。",
+  "market.icon.signin": "アイコンを購入するにはログインしてください。",
+  "market.icon.error": "購入が完了しませんでした。",
+  "market.icon.bought": "アイコンを解放しました。アプリで適用してください。"
 }

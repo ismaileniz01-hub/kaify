@@ -1793,5 +1793,21 @@
   "market.freezie.save": "{gems} gem tasarruf",
   "market.freezie.full": "Dolu",
   "market.freezie.bought": "+{count} freezie eklendi!",
-  "market.freezie.error": "Freezie alınamadı. Tekrar dene."
+  "market.freezie.error": "Freezie alınamadı. Tekrar dene.",
+  "market.tab.icons": "İkonlar",
+  "market.icon.title": "Uygulama ikonu",
+  "market.icon.desc": "Ana ekrandaki KAIFY ikonunu değiştir.",
+  "market.icon.classic": "Klasik",
+  "market.icon.night": "Gece Yarısı",
+  "market.icon.gold": "Altın Efsane",
+  "market.icon.owned": "Sende",
+  "market.icon.webNote": "İkonu KAIFY uygulamasından değiştirebilirsin.",
+  "market.icon.updateNote": "İkonu değiştirmek için uygulamayı güncelle.",
+  "market.icon.androidNote": "Android'de ikon, uygulamadan çıkınca değişir.",
+  "market.icon.applied": "Uygulama ikonu değişti",
+  "market.icon.appliedLater": "İkon, uygulamadan çıkınca değişecek",
+  "market.icon.applyError": "İkon değiştirilemedi. Tekrar dene.",
+  "market.icon.signin": "İkon almak için giriş yap.",
+  "market.icon.error": "Satın alma tamamlanmadı.",
+  "market.icon.bought": "İkon açıldı. Uygulamada uygulayabilirsin."
 }

@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Kurse {gems} gurë",
   "market.freezie.full": "Plot",
   "market.freezie.bought": "+{count} freezie u shtuan!",
-  "market.freezie.error": "Freezie nuk u ble. Provo sërish."
+  "market.freezie.error": "Freezie nuk u ble. Provo sërish.",
+  "market.tab.icons": "Ikona",
+  "market.icon.title": "Ikona e aplikacionit",
+  "market.icon.desc": "Ndrysho ikonën e KAIFY në ekranin kryesor.",
+  "market.icon.classic": "Klasike",
+  "market.icon.night": "Mesnatë",
+  "market.icon.gold": "Legjenda e Artë",
+  "market.icon.owned": "E jotja",
+  "market.icon.webNote": "Ikonën mund ta ndryshosh në aplikacionin KAIFY.",
+  "market.icon.updateNote": "Përditëso aplikacionin për të ndryshuar ikonën.",
+  "market.icon.androidNote": "Në Android ikona ndryshon kur del nga aplikacioni.",
+  "market.icon.applied": "Ikona u ndryshua",
+  "market.icon.appliedLater": "Ikona ndryshon kur të dalësh nga aplikacioni",
+  "market.icon.applyError": "Ikona nuk u ndryshua. Provo përsëri.",
+  "market.icon.signin": "Hyr për të blerë ikona.",
+  "market.icon.error": "Blerja nuk u krye.",
+  "market.icon.bought": "Ikona u hap. Zbatoje në aplikacion."
 }

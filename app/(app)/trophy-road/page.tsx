@@ -15,9 +15,18 @@ import {
   AuraCard,
   FeaturedAura,
   GemWallet,
+  STORE_TABS,
   StoreTabs,
   type StoreTab,
 } from "@/components/market/store/StoreParts";
+import { AppIconShelf } from "@/components/market/store/AppIconShelf";
+import type { AppIconId, AppIconOffer } from "@/lib/app-icons";
+import {
+  appIconSupport,
+  currentAppIcon,
+  setAppIcon,
+  type AppIconSupport,
+} from "@/lib/native/app-icon";
 import { GemPacks, type PackOutcome } from "@/components/market/store/GemPacks";
 import { FreezieShelf, FREEZIE_OFFERS, type FreezieOfferId } from "@/components/market/store/FreezieShelf";
 import { celebrate } from "@/components/app-ui/celebrate";
@@ -85,8 +94,28 @@ export default function MarketPage() {
   const [tab, setTab] = useState<StoreTab>("gems");
   useEffect(() => {
     setFeatured(featuredFor(new Date()));
-    if (new URLSearchParams(window.location.search).get("tab") === "effects")
-      setTab("effects");
+    const requested = new URLSearchParams(window.location.search).get("tab");
+    const initial = STORE_TABS.find((id) => id === requested);
+    if (initial) setTab(initial);
+  }, []);
+
+  // Which icon this phone shows, and whether it can change it at all.
+  const [iconSupport, setIconSupport] = useState<AppIconSupport | null>(null);
+  const [currentIcon, setCurrentIcon] = useState<AppIconId | null>(null);
+  const [ownedIcons, setOwnedIcons] = useState<string[]>([]);
+  const [iconBusy, setIconBusy] = useState<AppIconId | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void appIconSupport().then(async (support) => {
+      if (!alive) return;
+      setIconSupport(support);
+      if (!support.supported) return;
+      const icon = await currentAppIcon();
+      if (alive) setCurrentIcon(icon);
+    });
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const openTab = useCallback((next: StoreTab, focusPacks = false) => {
@@ -110,10 +139,13 @@ export default function MarketPage() {
 
   const refreshMarketState = useCallback(async () => {
     if (!isAuthenticated) return;
-    const state = await apiGet<{ ownedIds: string[]; activeAura: string }>(
-      "/api/market",
-    );
+    const state = await apiGet<{
+      ownedIds: string[];
+      activeAura: string;
+      ownedIcons?: string[];
+    }>("/api/market");
     syncFromServer(state.ownedIds, state.activeAura);
+    setOwnedIcons(state.ownedIcons ?? []);
   }, [isAuthenticated, syncFromServer]);
 
   useOfflineRetry(() => {
@@ -233,6 +265,61 @@ export default function MarketPage() {
       void hapticNotification("error");
     } finally {
       setBuyingFreezie(null);
+    }
+  };
+
+  const applyIcon = async (icon: AppIconOffer) => {
+    if (!iconSupport?.supported) return;
+    setIconBusy(icon.id);
+    try {
+      const { pending } = await setAppIcon(icon.id);
+      setCurrentIcon(icon.id);
+      toast({
+        title: pending ? t("market.icon.appliedLater") : t("market.icon.applied"),
+        tone: "success",
+      });
+      void hapticNotification("success");
+    } catch {
+      toast({ title: t("market.icon.applyError"), tone: "error" });
+      void hapticNotification("error");
+    } finally {
+      setIconBusy(null);
+    }
+  };
+
+  const handleBuyIcon = async (icon: AppIconOffer) => {
+    if (!isAuthenticated) {
+      toast({ title: t("market.icon.signin"), tone: "info" });
+      return;
+    }
+    if (gemState.balance < icon.price) {
+      openTab("gems", true);
+      return;
+    }
+    setIconBusy(icon.id);
+    void hapticImpact("medium");
+    try {
+      await apiPost<{ gemBalance: number; iconId: string }>("/api/market/icons", {
+        icon: icon.id,
+      });
+      setOwnedIcons((list) => (list.includes(icon.id) ? list : [...list, icon.id]));
+      await Promise.all([refreshMarketState().catch(() => undefined), refreshBalance?.()]);
+      celebrate(document.querySelector(".mk-icons"), {
+        colors: [icon.accent, "#ffd27a", "#ffffff"],
+        count: 40,
+      });
+    } catch (err) {
+      toast({ title: errorToMessage(err, t) || t("market.icon.error"), tone: "error" });
+      void hapticNotification("error");
+      setIconBusy(null);
+      return;
+    }
+    setIconBusy(null);
+    if (iconSupport?.supported) {
+      await applyIcon(icon);
+    } else {
+      toast({ title: t("market.icon.bought"), tone: "success" });
+      void hapticNotification("success");
     }
   };
 
@@ -433,6 +520,25 @@ export default function MarketPage() {
               </section>
             </>
           )}
+        </div>
+
+        <div
+          id="mk-panel-icons"
+          role="tabpanel"
+          aria-labelledby="mk-tab-icons"
+          hidden={tab !== "icons"}
+          className="mk-panel"
+        >
+          <AppIconShelf
+            owned={ownedIcons}
+            current={currentIcon}
+            support={iconSupport}
+            balance={gemState.balance}
+            busy={iconBusy}
+            signedIn={isAuthenticated}
+            onBuy={(icon) => void handleBuyIcon(icon)}
+            onApply={(icon) => void applyIcon(icon)}
+          />
         </div>
       </main>
     </div>

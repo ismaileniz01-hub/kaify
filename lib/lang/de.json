@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Spare {gems} Edelsteine",
   "market.freezie.full": "Voll",
   "market.freezie.bought": "+{count} Freezie hinzugefügt!",
-  "market.freezie.error": "Freezie konnte nicht gekauft werden. Versuch es noch einmal."
+  "market.freezie.error": "Freezie konnte nicht gekauft werden. Versuch es noch einmal.",
+  "market.tab.icons": "Icons",
+  "market.icon.title": "App-Icon",
+  "market.icon.desc": "Ändere das KAIFY-Icon auf deinem Startbildschirm.",
+  "market.icon.classic": "Klassisch",
+  "market.icon.night": "Mitternacht",
+  "market.icon.gold": "Goldene Legende",
+  "market.icon.owned": "Gehört dir",
+  "market.icon.webNote": "Du kannst das Icon in der KAIFY-App ändern.",
+  "market.icon.updateNote": "Aktualisiere die App, um das Icon zu ändern.",
+  "market.icon.androidNote": "Unter Android ändert sich das Icon, wenn du die App verlässt.",
+  "market.icon.applied": "App-Icon geändert",
+  "market.icon.appliedLater": "Das Icon ändert sich, wenn du die App verlässt",
+  "market.icon.applyError": "Icon konnte nicht geändert werden. Versuch es noch mal.",
+  "market.icon.signin": "Melde dich an, um Icons zu kaufen.",
+  "market.icon.error": "Der Kauf hat nicht geklappt.",
+  "market.icon.bought": "Icon freigeschaltet. Wende es in der App an."
 }

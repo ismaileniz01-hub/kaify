@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Säästä {gems} jalokiveä",
   "market.freezie.full": "Täynnä",
   "market.freezie.bought": "+{count} freezie lisätty!",
-  "market.freezie.error": "Freezien osto epäonnistui. Yritä uudelleen."
+  "market.freezie.error": "Freezien osto epäonnistui. Yritä uudelleen.",
+  "market.tab.icons": "Kuvakkeet",
+  "market.icon.title": "Sovelluskuvake",
+  "market.icon.desc": "Vaihda KAIFY-kuvake aloitusnäytölläsi.",
+  "market.icon.classic": "Klassinen",
+  "market.icon.night": "Keskiyö",
+  "market.icon.gold": "Kultainen legenda",
+  "market.icon.owned": "Omasi",
+  "market.icon.webNote": "Voit vaihtaa kuvakkeen KAIFY-sovelluksessa.",
+  "market.icon.updateNote": "Päivitä sovellus vaihtaaksesi kuvakkeen.",
+  "market.icon.androidNote": "Androidissa kuvake vaihtuu, kun poistut sovelluksesta.",
+  "market.icon.applied": "Sovelluskuvake vaihdettu",
+  "market.icon.appliedLater": "Kuvake vaihtuu, kun poistut sovelluksesta",
+  "market.icon.applyError": "Kuvaketta ei voitu vaihtaa. Yritä uudelleen.",
+  "market.icon.signin": "Kirjaudu sisään ostaaksesi kuvakkeita.",
+  "market.icon.error": "Osto ei onnistunut.",
+  "market.icon.bought": "Kuvake avattu. Ota se käyttöön sovelluksessa."
 }

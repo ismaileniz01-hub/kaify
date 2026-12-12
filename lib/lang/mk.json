@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Заштеди {gems} камења",
   "market.freezie.full": "Полно",
   "market.freezie.bought": "+{count} freezie додадени!",
-  "market.freezie.error": "Freezie не можеше да се купи. Обиди се повторно."
+  "market.freezie.error": "Freezie не можеше да се купи. Обиди се повторно.",
+  "market.tab.icons": "Икони",
+  "market.icon.title": "Икона на апликацијата",
+  "market.icon.desc": "Смени ја иконата KAIFY на почетниот екран.",
+  "market.icon.classic": "Класична",
+  "market.icon.night": "Полноќ",
+  "market.icon.gold": "Златна легенда",
+  "market.icon.owned": "Твоја",
+  "market.icon.webNote": "Иконата можеш да ја смениш во апликацијата KAIFY.",
+  "market.icon.updateNote": "Ажурирај ја апликацијата за да ја смениш иконата.",
+  "market.icon.androidNote": "На Android иконата се менува кога ќе излезеш од апликацијата.",
+  "market.icon.applied": "Иконата е сменета",
+  "market.icon.appliedLater": "Иконата ќе се смени кога ќе излезеш од апликацијата",
+  "market.icon.applyError": "Иконата не можеше да се смени. Обиди се повторно.",
+  "market.icon.signin": "Најави се за да купуваш икони.",
+  "market.icon.error": "Купувањето не успеа.",
+  "market.icon.bought": "Иконата е отклучена. Примени ја во апликацијата."
 }

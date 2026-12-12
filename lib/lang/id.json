@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Hemat {gems} permata",
   "market.freezie.full": "Penuh",
   "market.freezie.bought": "+{count} freezie ditambahkan!",
-  "market.freezie.error": "Gagal membeli freezie. Coba lagi."
+  "market.freezie.error": "Gagal membeli freezie. Coba lagi.",
+  "market.tab.icons": "Ikon",
+  "market.icon.title": "Ikon aplikasi",
+  "market.icon.desc": "Ganti ikon KAIFY di layar utama.",
+  "market.icon.classic": "Klasik",
+  "market.icon.night": "Tengah Malam",
+  "market.icon.gold": "Legenda Emas",
+  "market.icon.owned": "Milikmu",
+  "market.icon.webNote": "Kamu bisa mengganti ikon di aplikasi KAIFY.",
+  "market.icon.updateNote": "Perbarui aplikasi untuk mengganti ikon.",
+  "market.icon.androidNote": "Di Android, ikon berubah saat kamu keluar dari aplikasi.",
+  "market.icon.applied": "Ikon aplikasi diganti",
+  "market.icon.appliedLater": "Ikon berubah saat kamu keluar dari aplikasi",
+  "market.icon.applyError": "Gagal mengganti ikon. Coba lagi.",
+  "market.icon.signin": "Masuk untuk membeli ikon.",
+  "market.icon.error": "Pembelian tidak berhasil.",
+  "market.icon.bought": "Ikon terbuka. Terapkan di aplikasi."
 }

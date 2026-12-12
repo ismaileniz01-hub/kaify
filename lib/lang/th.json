@@ -1794,5 +1794,21 @@
   "market.freezie.save": "ประหยัด {gems} อัญมณี",
   "market.freezie.full": "เต็ม",
   "market.freezie.bought": "เพิ่ม freezie +{count} แล้ว!",
-  "market.freezie.error": "ซื้อ freezie ไม่สำเร็จ ลองอีกครั้ง"
+  "market.freezie.error": "ซื้อ freezie ไม่สำเร็จ ลองอีกครั้ง",
+  "market.tab.icons": "ไอคอน",
+  "market.icon.title": "ไอคอนแอป",
+  "market.icon.desc": "เปลี่ยนไอคอน KAIFY บนหน้าจอหลัก",
+  "market.icon.classic": "คลาสสิก",
+  "market.icon.night": "เที่ยงคืน",
+  "market.icon.gold": "ตำนานทองคำ",
+  "market.icon.owned": "มีแล้ว",
+  "market.icon.webNote": "เปลี่ยนไอคอนได้ในแอป KAIFY",
+  "market.icon.updateNote": "อัปเดตแอปเพื่อเปลี่ยนไอคอน",
+  "market.icon.androidNote": "บน Android ไอคอนจะเปลี่ยนเมื่อออกจากแอป",
+  "market.icon.applied": "เปลี่ยนไอคอนแอปแล้ว",
+  "market.icon.appliedLater": "ไอคอนจะเปลี่ยนเมื่อออกจากแอป",
+  "market.icon.applyError": "เปลี่ยนไอคอนไม่สำเร็จ ลองอีกครั้ง",
+  "market.icon.signin": "เข้าสู่ระบบเพื่อซื้อไอคอน",
+  "market.icon.error": "การซื้อไม่สำเร็จ",
+  "market.icon.bought": "ปลดล็อกไอคอนแล้ว ใช้งานได้ในแอป"
 }

@@ -1794,5 +1794,21 @@
   "market.freezie.save": "省 {gems} 颗宝石",
   "market.freezie.full": "已满",
   "market.freezie.bought": "已添加 {count} 个 freezie！",
-  "market.freezie.error": "无法购买 freezie，请重试。"
+  "market.freezie.error": "无法购买 freezie，请重试。",
+  "market.tab.icons": "图标",
+  "market.icon.title": "应用图标",
+  "market.icon.desc": "更换主屏幕上的 KAIFY 图标。",
+  "market.icon.classic": "经典",
+  "market.icon.night": "午夜",
+  "market.icon.gold": "黄金传奇",
+  "market.icon.owned": "已拥有",
+  "market.icon.webNote": "你可以在 KAIFY 应用中更换图标。",
+  "market.icon.updateNote": "请更新应用以更换图标。",
+  "market.icon.androidNote": "在安卓上，离开应用后图标才会更换。",
+  "market.icon.applied": "应用图标已更换",
+  "market.icon.appliedLater": "离开应用后图标会更换",
+  "market.icon.applyError": "无法更换图标，请重试。",
+  "market.icon.signin": "登录后即可购买图标。",
+  "market.icon.error": "购买未完成。",
+  "market.icon.bought": "图标已解锁，请在应用中使用。"
 }

@@ -1794,5 +1794,21 @@
   "market.freezie.save": "보석 {gems}개 절약",
   "market.freezie.full": "가득 참",
   "market.freezie.bought": "Freezie +{count}개 추가!",
-  "market.freezie.error": "Freezie를 구매하지 못했어요. 다시 시도하세요."
+  "market.freezie.error": "Freezie를 구매하지 못했어요. 다시 시도하세요.",
+  "market.tab.icons": "아이콘",
+  "market.icon.title": "앱 아이콘",
+  "market.icon.desc": "홈 화면의 KAIFY 아이콘을 바꿔 보세요.",
+  "market.icon.classic": "클래식",
+  "market.icon.night": "미드나잇",
+  "market.icon.gold": "골든 레전드",
+  "market.icon.owned": "보유 중",
+  "market.icon.webNote": "아이콘은 KAIFY 앱에서 바꿀 수 있어요.",
+  "market.icon.updateNote": "아이콘을 바꾸려면 앱을 업데이트하세요.",
+  "market.icon.androidNote": "Android에서는 앱을 나가면 아이콘이 바뀌어요.",
+  "market.icon.applied": "앱 아이콘이 바뀌었어요",
+  "market.icon.appliedLater": "앱을 나가면 아이콘이 바뀌어요",
+  "market.icon.applyError": "아이콘을 바꾸지 못했어요. 다시 시도하세요.",
+  "market.icon.signin": "아이콘을 사려면 로그인하세요.",
+  "market.icon.error": "구매가 완료되지 않았어요.",
+  "market.icon.bought": "아이콘이 열렸어요. 앱에서 적용하세요."
 }

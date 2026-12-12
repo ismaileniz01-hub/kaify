@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Iffranka {gems} ħaġar",
   "market.freezie.full": "Mimli",
   "market.freezie.bought": "+{count} freezie miżjud!",
-  "market.freezie.error": "Ma setax jinxtara l-freezie. Erġa' pprova."
+  "market.freezie.error": "Ma setax jinxtara l-freezie. Erġa' pprova.",
+  "market.tab.icons": "Ikoni",
+  "market.icon.title": "Ikona tal-app",
+  "market.icon.desc": "Ibdel l-ikona ta' KAIFY fuq l-iskrin ewlieni.",
+  "market.icon.classic": "Klassika",
+  "market.icon.night": "Nofsillejl",
+  "market.icon.gold": "Leġġenda tad-Deheb",
+  "market.icon.owned": "Tiegħek",
+  "market.icon.webNote": "Tista' tibdel l-ikona fl-app ta' KAIFY.",
+  "market.icon.updateNote": "Aġġorna l-app biex tibdel l-ikona.",
+  "market.icon.androidNote": "Fuq Android l-ikona tinbidel meta toħroġ mill-app.",
+  "market.icon.applied": "L-ikona tal-app inbidlet",
+  "market.icon.appliedLater": "L-ikona tinbidel meta toħroġ mill-app",
+  "market.icon.applyError": "Ma setgħetx tinbidel l-ikona. Erġa' pprova.",
+  "market.icon.signin": "Idħol biex tixtri ikoni.",
+  "market.icon.error": "Ix-xiri ma rnexxiex.",
+  "market.icon.bought": "Ikona miftuħa. Applikaha fl-app."
 }

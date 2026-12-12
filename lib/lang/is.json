@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Sparaðu {gems} gimsteina",
   "market.freezie.full": "Fullt",
   "market.freezie.bought": "+{count} freezie bætt við!",
-  "market.freezie.error": "Ekki tókst að kaupa freezie. Reyndu aftur."
+  "market.freezie.error": "Ekki tókst að kaupa freezie. Reyndu aftur.",
+  "market.tab.icons": "Tákn",
+  "market.icon.title": "Forritstákn",
+  "market.icon.desc": "Skiptu um KAIFY-táknið á heimaskjánum.",
+  "market.icon.classic": "Klassískt",
+  "market.icon.night": "Miðnætti",
+  "market.icon.gold": "Gullna goðsögnin",
+  "market.icon.owned": "Þitt",
+  "market.icon.webNote": "Þú getur skipt um tákn í KAIFY-appinu.",
+  "market.icon.updateNote": "Uppfærðu appið til að skipta um tákn.",
+  "market.icon.androidNote": "Á Android breytist táknið þegar þú ferð úr appinu.",
+  "market.icon.applied": "Forritstákni breytt",
+  "market.icon.appliedLater": "Táknið breytist þegar þú ferð úr appinu",
+  "market.icon.applyError": "Ekki tókst að breyta tákninu. Reyndu aftur.",
+  "market.icon.signin": "Skráðu þig inn til að kaupa tákn.",
+  "market.icon.error": "Kaupin gengu ekki í gegn.",
+  "market.icon.bought": "Tákn opnað. Notaðu það í appinu."
 }

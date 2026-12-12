@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Spara {gems} ädelstenar",
   "market.freezie.full": "Fullt",
   "market.freezie.bought": "+{count} freezie tillagd!",
-  "market.freezie.error": "Det gick inte att köpa freezien. Försök igen."
+  "market.freezie.error": "Det gick inte att köpa freezien. Försök igen.",
+  "market.tab.icons": "Ikoner",
+  "market.icon.title": "Appikon",
+  "market.icon.desc": "Byt KAIFY-ikonen på hemskärmen.",
+  "market.icon.classic": "Klassisk",
+  "market.icon.night": "Midnatt",
+  "market.icon.gold": "Gyllene legenden",
+  "market.icon.owned": "Din",
+  "market.icon.webNote": "Du kan byta ikon i KAIFY-appen.",
+  "market.icon.updateNote": "Uppdatera appen för att byta ikon.",
+  "market.icon.androidNote": "På Android byts ikonen när du lämnar appen.",
+  "market.icon.applied": "Appikonen är bytt",
+  "market.icon.appliedLater": "Ikonen byts när du lämnar appen",
+  "market.icon.applyError": "Det gick inte att byta ikon. Försök igen.",
+  "market.icon.signin": "Logga in för att köpa ikoner.",
+  "market.icon.error": "Köpet gick inte igenom.",
+  "market.icon.bought": "Ikon upplåst. Använd den i appen."
 }

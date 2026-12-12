@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties, KeyboardEvent, ReactNode } from "react";
-import { Check, Flame, Gift, Lock, Plus, Sparkles, Wand2 } from "lucide-react";
+import { Check, Flame, Gift, Lock, Plus, Smartphone, Sparkles, Wand2 } from "lucide-react";
 import { GemIcon } from "@/components/GemIcon";
 import { MarketAuraPreview } from "@/components/market/MarketAuraPreview";
 import { Figure } from "@/components/app-ui/Figure";
@@ -11,19 +11,23 @@ import { useLang } from "@/lib/lang-context";
 import { GemArt } from "./GemArt";
 
 export type Rarity = "common" | "rare" | "legendary";
-export type StoreTab = "gems" | "effects";
+export type StoreTab = "gems" | "effects" | "icons";
+export const STORE_TABS: readonly StoreTab[] = ["gems", "effects", "icons"];
 
-/** The two halves of the store: buy gems, spend gems. */
+/** The store's sections: buy gems, then spend them on effects or app icons. */
 export function StoreTabs({ tab, onChange }: { tab: StoreTab; onChange: (tab: StoreTab) => void }) {
   const { t } = useLang();
   const tabs: { id: StoreTab; label: string; icon: ReactNode }[] = [
     { id: "gems", label: t("market.tab.gems"), icon: <GemIcon size={16} /> },
     { id: "effects", label: t("market.tab.effects"), icon: <Wand2 className="h-4 w-4" /> },
+    { id: "icons", label: t("market.tab.icons"), icon: <Smartphone className="h-4 w-4" /> },
   ];
   const move = (event: KeyboardEvent) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
-    const next: StoreTab = tab === "gems" ? "effects" : "gems";
+    const at = STORE_TABS.indexOf(tab);
+    const step = event.key === "ArrowRight" ? 1 : -1;
+    const next = STORE_TABS[(at + step + STORE_TABS.length) % STORE_TABS.length];
     onChange(next);
     document.getElementById(`mk-tab-${next}`)?.focus();
   };

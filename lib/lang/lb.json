@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Spuer {gems} Edelsteng",
   "market.freezie.full": "Voll",
   "market.freezie.bought": "+{count} Freezie derbäi!",
-  "market.freezie.error": "Freezie konnt net kaf ginn. Probéier nach eng Kéier."
+  "market.freezie.error": "Freezie konnt net kaf ginn. Probéier nach eng Kéier.",
+  "market.tab.icons": "Ikonen",
+  "market.icon.title": "App-Ikon",
+  "market.icon.desc": "Änner d'KAIFY-Ikon op dengem Startbildschierm.",
+  "market.icon.classic": "Klassesch",
+  "market.icon.night": "Mëtternuecht",
+  "market.icon.gold": "Gëlle Legend",
+  "market.icon.owned": "Gehéiert dir",
+  "market.icon.webNote": "Du kanns d'Ikon an der KAIFY-App änneren.",
+  "market.icon.updateNote": "Aktualiséier d'App, fir d'Ikon ze änneren.",
+  "market.icon.androidNote": "Op Android ännert d'Ikon sech, wann s du d'App verléiss.",
+  "market.icon.applied": "App-Ikon geännert",
+  "market.icon.appliedLater": "D'Ikon ännert sech, wann s du d'App verléiss",
+  "market.icon.applyError": "D'Ikon konnt net geännert ginn. Probéier nach eng Kéier.",
+  "market.icon.signin": "Mell dech un, fir Ikonen ze kafen.",
+  "market.icon.error": "De Kaf huet net geklappt.",
+  "market.icon.bought": "Ikon fräigeschalt. Benotz se an der App."
 }

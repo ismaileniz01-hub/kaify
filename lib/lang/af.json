@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Spaar {gems} juwele",
   "market.freezie.full": "Vol",
   "market.freezie.bought": "+{count} freezie bygevoeg!",
-  "market.freezie.error": "Kon nie die freezie koop nie. Probeer weer."
+  "market.freezie.error": "Kon nie die freezie koop nie. Probeer weer.",
+  "market.tab.icons": "Ikone",
+  "market.icon.title": "Toepassingsikoon",
+  "market.icon.desc": "Verander die KAIFY-ikoon op jou tuisskerm.",
+  "market.icon.classic": "Klassiek",
+  "market.icon.night": "Middernag",
+  "market.icon.gold": "Goue Legende",
+  "market.icon.owned": "Joune",
+  "market.icon.webNote": "Jy kan die ikoon in die KAIFY-toep verander.",
+  "market.icon.updateNote": "Dateer die toep op om sy ikoon te verander.",
+  "market.icon.androidNote": "Op Android verander die ikoon wanneer jy die toep verlaat.",
+  "market.icon.applied": "Toepikoon verander",
+  "market.icon.appliedLater": "Die ikoon verander wanneer jy die toep verlaat",
+  "market.icon.applyError": "Kon nie die ikoon verander nie. Probeer weer.",
+  "market.icon.signin": "Meld aan om ikone te koop.",
+  "market.icon.error": "Die aankoop het nie deurgegaan nie.",
+  "market.icon.bought": "Ikoon ontsluit. Pas dit in die toep toe."
 }

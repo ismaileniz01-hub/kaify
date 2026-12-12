@@ -1794,5 +1794,21 @@
   "market.freezie.save": "Säästa {gems} kalliskivi",
   "market.freezie.full": "Täis",
   "market.freezie.bought": "+{count} freezie lisatud!",
-  "market.freezie.error": "Freezie ostmine ebaõnnestus. Proovi uuesti."
+  "market.freezie.error": "Freezie ostmine ebaõnnestus. Proovi uuesti.",
+  "market.tab.icons": "Ikoonid",
+  "market.icon.title": "Rakenduse ikoon",
+  "market.icon.desc": "Muuda avaekraanil KAIFY ikooni.",
+  "market.icon.classic": "Klassikaline",
+  "market.icon.night": "Kesköö",
+  "market.icon.gold": "Kuldne legend",
+  "market.icon.owned": "Sinu oma",
+  "market.icon.webNote": "Ikooni saad muuta KAIFY rakenduses.",
+  "market.icon.updateNote": "Ikooni muutmiseks uuenda rakendust.",
+  "market.icon.androidNote": "Androidis muutub ikoon, kui rakendusest lahkud.",
+  "market.icon.applied": "Rakenduse ikoon muudetud",
+  "market.icon.appliedLater": "Ikoon muutub, kui rakendusest lahkud",
+  "market.icon.applyError": "Ikooni ei õnnestunud muuta. Proovi uuesti.",
+  "market.icon.signin": "Ikoonide ostmiseks logi sisse.",
+  "market.icon.error": "Ost ei õnnestunud.",
+  "market.icon.bought": "Ikoon avatud. Rakenda see rakenduses."
 }

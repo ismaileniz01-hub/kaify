@@ -31,6 +31,7 @@ import "../styles/app/streak.css";
 import "../styles/app/streak-road.css";
 import "../styles/app/streak-road-fx.css";
 import "../styles/app/market-store.css";
+import "../styles/app/market-icons.css";
 import "../styles/app/library.css";
 import "../styles/app/leaderboard.css";
 import "../styles/app/settings.css";
