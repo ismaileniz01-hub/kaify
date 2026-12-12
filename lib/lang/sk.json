@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% v porovnaní s minulým mesiacom",
   "analytics.vs_last_quarter": "▲ {percent}% v porovnaní s minulým štvrťrokom",
   "streak.card.style.poster": "Plagát",
-  "streak.card.style.sticker": "Nálepka",
   "streak.card.best": "Najdlhšia",
   "streak.card.goal": "Dnešný cieľ",
   "streak.card.workout": "Denný tréning",
-  "streak.card.style_label": "Štýl karty",
-  "streak.card.sticker_hint": "Priehľadné PNG — polož ho na fotku vo svojom príbehu."
+  "streak.card.style_label": "Štýl karty"
 }

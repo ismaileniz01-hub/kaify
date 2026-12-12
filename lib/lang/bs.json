@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% u odnosu na prošli mjesec",
   "analytics.vs_last_quarter": "▲ {percent}% u odnosu na posljednju četvrtinu",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Naljepnica",
   "streak.card.best": "Najduži",
   "streak.card.goal": "Današnji cilj",
   "streak.card.workout": "Dnevni trening",
-  "streak.card.style_label": "Stil kartice",
-  "streak.card.sticker_hint": "Providni PNG — stavi ga preko fotografije u svojoj priči."
+  "streak.card.style_label": "Stil kartice"
 }

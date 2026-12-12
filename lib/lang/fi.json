@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent} % viime kuuhun verrattuna",
   "analytics.vs_last_quarter": "▲ {percent} % viimeiseen neljännekseen verrattuna",
   "streak.card.style.poster": "Juliste",
-  "streak.card.style.sticker": "Tarra",
   "streak.card.best": "Pisin",
   "streak.card.goal": "Päivän tavoite",
   "streak.card.workout": "Päivän treeni",
-  "streak.card.style_label": "Kortin tyyli",
-  "streak.card.sticker_hint": "Läpinäkyvä PNG — aseta se tarinassasi kuvan päälle."
+  "streak.card.style_label": "Kortin tyyli"
 }

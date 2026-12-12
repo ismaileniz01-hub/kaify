@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% față de luna trecută",
   "analytics.vs_last_quarter": "▲ {percent}% față de ultimul trimestru",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Autocolant",
   "streak.card.best": "Cea mai lungă",
   "streak.card.goal": "Obiectivul de azi",
   "streak.card.workout": "Antrenament zilnic",
-  "streak.card.style_label": "Stil card",
-  "streak.card.sticker_hint": "PNG transparent — pune-l peste o fotografie în story."
+  "streak.card.style_label": "Stil card"
 }

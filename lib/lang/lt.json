@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}%, palyginti su praėjusiu mėn",
   "analytics.vs_last_quarter": "▲ {percent}%, palyginti su praėjusiu ketvirčiu",
   "streak.card.style.poster": "Plakatas",
-  "streak.card.style.sticker": "Lipdukas",
   "streak.card.best": "Ilgiausia",
   "streak.card.goal": "Šiandienos tikslas",
   "streak.card.workout": "Dienos treniruotė",
-  "streak.card.style_label": "Kortelės stilius",
-  "streak.card.sticker_hint": "Permatomas PNG — uždėk jį ant nuotraukos savo istorijoje."
+  "streak.card.style_label": "Kortelės stilius"
 }

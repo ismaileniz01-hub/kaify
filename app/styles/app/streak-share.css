@@ -1,9 +1,8 @@
 /*
  * Streak share card (components/StreakCard.tsx). Drawn at 360 × 640 and
- * exported at 3x for a 1080 × 1920 story. Three looks:
- *   poster  — near-black with one ember light, the road to Kai's next level
- *   kai     — Kai in front, violet night
- *   sticker — transparent PNG, white type, to lay over a photo
+ * exported at 3x for a 1080 × 1920 story. Two looks:
+ *   poster — near-black with one ember light, the road to today's goal
+ *   kai    — Kai in front, violet night
  * Everything the export needs lives on .ssc itself (no app tokens), so the
  * captured PNG looks the same everywhere.
  */
@@ -41,21 +40,6 @@
   overflow: hidden;
   box-shadow: 0 30px 80px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
 }
-/* A checkerboard behind the sticker so its transparency is visible. */
-.ssc-stage[data-style="sticker"] {
-  background:
-    radial-gradient(120% 70% at 30% 20%, rgb(255 138 61 / 0.35), transparent 60%),
-    radial-gradient(90% 60% at 80% 90%, rgb(90 169 255 / 0.3), transparent 60%),
-    repeating-conic-gradient(#1b1a20 0% 25%, #121117 0% 50%) 0 0 / 20px 20px;
-}
-.ssc-hint {
-  max-width: 300px;
-  margin-inline: auto;
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.45;
-  color: rgb(255 255 255 / 0.55);
-}
 
 /* ------------------------------------------------------------------ card */
 .ssc {
@@ -75,9 +59,6 @@
   font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
   isolation: isolate;
-}
-.ssc[data-style="sticker"] {
-  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
 }
 
 .ssc__bg {
@@ -296,18 +277,6 @@
 }
 .ssc[data-style="kai"] .ssc__stats {
   margin-top: auto;
-}
-
-/* --------------------------------------------------------------- sticker */
-.ssc[data-style="sticker"] .ssc__hero {
-  margin-top: auto;
-}
-.ssc[data-style="sticker"] .ssc__trail {
-  margin-top: 26px;
-}
-.ssc[data-style="sticker"] .ssc__date,
-.ssc[data-style="sticker"] .ssc__foot {
-  color: rgb(255 255 255 / 0.8);
 }
 
 @media (prefers-reduced-motion: no-preference) {

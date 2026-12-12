@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ Өткен аймен салыстырғанда {percent}%",
   "analytics.vs_last_quarter": "▲ {percent}% өткен тоқсанмен салыстырғанда",
   "streak.card.style.poster": "Постер",
-  "streak.card.style.sticker": "Стикер",
   "streak.card.best": "Ең ұзақ",
   "streak.card.goal": "Бүгінгі мақсат",
   "streak.card.workout": "Күнделікті жаттығу",
-  "streak.card.style_label": "Карта стилі",
-  "streak.card.sticker_hint": "Мөлдір PNG — оны сторидегі суреттің үстіне қой."
+  "streak.card.style_label": "Карта стилі"
 }

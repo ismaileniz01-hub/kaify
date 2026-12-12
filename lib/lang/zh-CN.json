@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% 较上月",
   "analytics.vs_last_quarter": "▲ {percent}% 较上季度",
   "streak.card.style.poster": "海报",
-  "streak.card.style.sticker": "贴纸",
   "streak.card.best": "最长",
   "streak.card.goal": "今日目标",
   "streak.card.workout": "每日运动",
-  "streak.card.style_label": "卡片样式",
-  "streak.card.sticker_hint": "透明 PNG —— 在快拍里叠到照片上。"
+  "streak.card.style_label": "卡片样式"
 }

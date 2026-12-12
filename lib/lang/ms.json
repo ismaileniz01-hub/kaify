@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% berbanding bulan lepas",
   "analytics.vs_last_quarter": "▲ {percent}% berbanding suku lepas",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Pelekat",
   "streak.card.best": "Terpanjang",
   "streak.card.goal": "Sasaran hari ini",
   "streak.card.workout": "Senaman harian",
-  "streak.card.style_label": "Gaya kad",
-  "streak.card.sticker_hint": "PNG lut sinar — letakkan di atas foto dalam story anda."
+  "streak.card.style_label": "Gaya kad"
 }

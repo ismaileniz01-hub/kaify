@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% ift. sidste måned",
   "analytics.vs_last_quarter": "▲ {percent}% i forhold til sidste kvartal",
   "streak.card.style.poster": "Plakat",
-  "streak.card.style.sticker": "Klistermærke",
   "streak.card.best": "Længste",
   "streak.card.goal": "Dagens mål",
   "streak.card.workout": "Daglig træning",
-  "streak.card.style_label": "Kortstil",
-  "streak.card.sticker_hint": "Gennemsigtig PNG — læg den over et foto i din story."
+  "streak.card.style_label": "Kortstil"
 }

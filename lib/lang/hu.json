@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% a múlt hónaphoz képest",
   "analytics.vs_last_quarter": "▲ {percent}% az előző negyedévhez képest",
   "streak.card.style.poster": "Poszter",
-  "streak.card.style.sticker": "Matrica",
   "streak.card.best": "Leghosszabb",
   "streak.card.goal": "Mai cél",
   "streak.card.workout": "Napi edzés",
-  "streak.card.style_label": "Kártyastílus",
-  "streak.card.sticker_hint": "Átlátszó PNG — tedd rá egy fotóra a történetedben."
+  "streak.card.style_label": "Kártyastílus"
 }

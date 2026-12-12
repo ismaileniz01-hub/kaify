@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% par rapport au mois dernier",
   "analytics.vs_last_quarter": "▲ {percent}% par rapport au dernier trimestre",
   "streak.card.style.poster": "Affiche",
-  "streak.card.style.sticker": "Sticker",
   "streak.card.best": "Plus longue",
   "streak.card.goal": "Objectif du jour",
   "streak.card.workout": "Séance du jour",
-  "streak.card.style_label": "Style de carte",
-  "streak.card.sticker_hint": "PNG transparent : pose-le sur une photo dans ta story."
+  "streak.card.style_label": "Style de carte"
 }

@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% salīdzinājumā ar iepriekšējo mēnesi",
   "analytics.vs_last_quarter": "▲ {percent}% salīdzinājumā ar iepriekšējo ceturksni",
   "streak.card.style.poster": "Plakāts",
-  "streak.card.style.sticker": "Uzlīme",
   "streak.card.best": "Garākā",
   "streak.card.goal": "Šodienas mērķis",
   "streak.card.workout": "Dienas treniņš",
-  "streak.card.style_label": "Kartītes stils",
-  "streak.card.sticker_hint": "Caurspīdīgs PNG — uzliec to uz foto savā stāstā."
+  "streak.card.style_label": "Kartītes stils"
 }

@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% vs. bulan lalu",
   "analytics.vs_last_quarter": "▲ {percent}% vs. kuartal terakhir",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Stiker",
   "streak.card.best": "Terpanjang",
   "streak.card.goal": "Target hari ini",
   "streak.card.workout": "Latihan harian",
-  "streak.card.style_label": "Gaya kartu",
-  "streak.card.sticker_hint": "PNG transparan — taruh di atas foto di story-mu."
+  "streak.card.style_label": "Gaya kartu"
 }

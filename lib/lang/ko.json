@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ 지난달 대비 {percent}%",
   "analytics.vs_last_quarter": "▲ 지난 분기 대비 {percent}%",
   "streak.card.style.poster": "포스터",
-  "streak.card.style.sticker": "스티커",
   "streak.card.best": "최장",
   "streak.card.goal": "오늘의 목표",
   "streak.card.workout": "오늘의 운동",
-  "streak.card.style_label": "카드 스타일",
-  "streak.card.sticker_hint": "투명 PNG — 스토리 사진 위에 올려 보세요."
+  "streak.card.style_label": "카드 스타일"
 }

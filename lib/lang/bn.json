@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% বনাম গত মাসে",
   "analytics.vs_last_quarter": "▲ {percent}% বনাম শেষ ত্রৈমাসিক",
   "streak.card.style.poster": "পোস্টার",
-  "streak.card.style.sticker": "স্টিকার",
   "streak.card.best": "সবচেয়ে দীর্ঘ",
   "streak.card.goal": "আজকের লক্ষ্য",
   "streak.card.workout": "দৈনিক ব্যায়াম",
-  "streak.card.style_label": "কার্ডের স্টাইল",
-  "streak.card.sticker_hint": "স্বচ্ছ PNG — তোমার স্টোরিতে একটি ছবির ওপর বসাও।"
+  "streak.card.style_label": "কার্ডের স্টাইল"
 }

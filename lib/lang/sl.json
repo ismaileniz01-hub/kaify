@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent} % v primerjavi s prejšnjim mesecem",
   "analytics.vs_last_quarter": "▲ {percent} % v primerjavi s prejšnjim četrtletjem",
   "streak.card.style.poster": "Plakat",
-  "streak.card.style.sticker": "Nalepka",
   "streak.card.best": "Najdaljši",
   "streak.card.goal": "Današnji cilj",
   "streak.card.workout": "Dnevna vadba",
-  "streak.card.style_label": "Slog kartice",
-  "streak.card.sticker_hint": "Prozoren PNG — položi ga čez fotografijo v svoji zgodbi."
+  "streak.card.style_label": "Slog kartice"
 }

@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% jämfört med förra månaden",
   "analytics.vs_last_quarter": "▲ {percent}% jämfört med förra kvartalet",
   "streak.card.style.poster": "Affisch",
-  "streak.card.style.sticker": "Klistermärke",
   "streak.card.best": "Längsta",
   "streak.card.goal": "Dagens mål",
   "streak.card.workout": "Daglig träning",
-  "streak.card.style_label": "Kortstil",
-  "streak.card.sticker_hint": "Genomskinlig PNG — lägg den över ett foto i din story."
+  "streak.card.style_label": "Kortstil"
 }

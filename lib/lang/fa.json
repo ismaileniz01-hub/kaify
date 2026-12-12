@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% در مقایسه با ماه گذشته",
   "analytics.vs_last_quarter": "▲ {percent}% در مقایسه با سه ماهه گذشته",
   "streak.card.style.poster": "پوستر",
-  "streak.card.style.sticker": "استیکر",
   "streak.card.best": "طولانی‌ترین",
   "streak.card.goal": "هدف امروز",
   "streak.card.workout": "تمرین روزانه",
-  "streak.card.style_label": "سبک کارت",
-  "streak.card.sticker_hint": "PNG شفاف — آن را روی یک عکس در استوری‌ات بگذار."
+  "streak.card.style_label": "سبک کارت"
 }

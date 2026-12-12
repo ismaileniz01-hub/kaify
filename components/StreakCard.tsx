@@ -31,7 +31,7 @@ type StreakCardProps = {
 /** The card is drawn at story size / 3 and exported at 3x: 1080 × 1920. */
 const CARD_W = 360;
 const CARD_H = 640;
-const STYLES: ShareStyle[] = ["poster", "kai", "sticker"];
+const STYLES: ShareStyle[] = ["poster", "kai"];
 
 function dataUrlToBlob(dataUrl: string): Blob {
   const [head, body] = dataUrl.split(",");
@@ -153,12 +153,12 @@ export function StreakCard({
         width: CARD_W,
         height: CARD_H,
         cacheBust: true,
-        ...(style === "sticker" ? {} : { backgroundColor: "#07050a" }),
+        backgroundColor: "#07050a",
       });
     } finally {
       setCapturing(false);
     }
-  }, [style]);
+  }, []);
 
   const fileName = `kaify-streak-${streak}-${style}.png`;
 
@@ -290,7 +290,7 @@ export function StreakCard({
       >
         <div style={{ transform: `scale(${scale})`, transformOrigin: "top left", width: CARD_W, height: CARD_H }}>
           <div ref={cardRef} className="ssc" data-style={style} data-capturing={capturing || undefined} style={{ width: CARD_W, height: CARD_H }}>
-            {style !== "sticker" ? <div className="ssc__bg" aria-hidden="true" /> : null}
+            <div className="ssc__bg" aria-hidden="true" />
 
             <header className="ssc__top">
               <span className="ssc__brand">
@@ -345,7 +345,6 @@ export function StreakCard({
           </div>
         </div>
       </div>
-      {style === "sticker" ? <p className="ssc-hint">{t("streak.card.sticker_hint")}</p> : null}
     </MotionDialog>
   );
 }

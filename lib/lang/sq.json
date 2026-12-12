@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% kundrejt muajit të kaluar",
   "analytics.vs_last_quarter": "▲ {percent}% kundrejt tremujorit të fundit",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Ngjitëse",
   "streak.card.best": "Më e gjata",
   "streak.card.goal": "Synimi i sotëm",
   "streak.card.workout": "Stërvitja ditore",
-  "streak.card.style_label": "Stili i kartës",
-  "streak.card.sticker_hint": "PNG transparent — vendose mbi një foto në story-n tënde."
+  "streak.card.style_label": "Stili i kartës"
 }

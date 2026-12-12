@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% έναντι του προηγούμενου μήνα",
   "analytics.vs_last_quarter": "▲ {percent}% έναντι του τελευταίου τριμήνου",
   "streak.card.style.poster": "Αφίσα",
-  "streak.card.style.sticker": "Αυτοκόλλητο",
   "streak.card.best": "Μεγαλύτερο",
   "streak.card.goal": "Σημερινός στόχος",
   "streak.card.workout": "Καθημερινή προπόνηση",
-  "streak.card.style_label": "Στυλ κάρτας",
-  "streak.card.sticker_hint": "Διαφανές PNG — βάλ' το πάνω σε μια φωτογραφία στο story σου."
+  "streak.card.style_label": "Στυλ κάρτας"
 }

@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% versus vorige maand",
   "analytics.vs_last_quarter": "▲ {percent}% versus vorig kwartaal",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Sticker",
   "streak.card.best": "Langste",
   "streak.card.goal": "Doel van vandaag",
   "streak.card.workout": "Dagelijkse training",
-  "streak.card.style_label": "Kaartstijl",
-  "streak.card.sticker_hint": "Transparante PNG — leg hem over een foto in je story."
+  "streak.card.style_label": "Kaartstijl"
 }

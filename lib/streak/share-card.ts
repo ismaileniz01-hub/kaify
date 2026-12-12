@@ -1,4 +1,4 @@
-export type ShareStyle = "poster" | "kai" | "sticker";
+export type ShareStyle = "poster" | "kai";
 
 export type TrailPoint = { x: number; y: number };
 

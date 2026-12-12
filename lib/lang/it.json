@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% rispetto al mese scorso",
   "analytics.vs_last_quarter": "▲ {percent}% rispetto allo scorso trimestre",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Sticker",
   "streak.card.best": "Più lunga",
   "streak.card.goal": "Obiettivo di oggi",
   "streak.card.workout": "Allenamento del giorno",
-  "streak.card.style_label": "Stile scheda",
-  "streak.card.sticker_hint": "PNG trasparente: mettilo sopra una foto nella tua storia."
+  "streak.card.style_label": "Stile scheda"
 }

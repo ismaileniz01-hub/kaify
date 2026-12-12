@@ -1759,10 +1759,8 @@
   "landing.nav.label": "Ana gezinme",
   "landing.footer.nav_label": "Site bağlantıları",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Çıkartma",
   "streak.card.best": "En uzun",
   "streak.card.goal": "Bugünkü hedef",
   "streak.card.workout": "Günlük spor",
-  "streak.card.style_label": "Kart stili",
-  "streak.card.sticker_hint": "Şeffaf PNG — hikâyende bir fotoğrafın üstüne koy."
+  "streak.card.style_label": "Kart stili"
 }

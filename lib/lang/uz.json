@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% oʻtgan oyga nisbatan",
   "analytics.vs_last_quarter": "▲ {percent}% oxirgi chorakka nisbatan",
   "streak.card.style.poster": "Poster",
-  "streak.card.style.sticker": "Stiker",
   "streak.card.best": "Eng uzun",
   "streak.card.goal": "Bugungi maqsad",
   "streak.card.workout": "Kunlik mashq",
-  "streak.card.style_label": "Karta uslubi",
-  "streak.card.sticker_hint": "Shaffof PNG — uni hikoyangdagi rasm ustiga qoʻy."
+  "streak.card.style_label": "Karta uslubi"
 }

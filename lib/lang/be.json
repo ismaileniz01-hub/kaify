@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% у параўнанні з мінулым месяцам",
   "analytics.vs_last_quarter": "▲ {percent}% у параўнанні з мінулым кварталам",
   "streak.card.style.poster": "Постэр",
-  "streak.card.style.sticker": "Стыкер",
   "streak.card.best": "Найдаўжэйшая",
   "streak.card.goal": "Мэта на сёння",
   "streak.card.workout": "Штодзённая трэніроўка",
-  "streak.card.style_label": "Стыль карткі",
-  "streak.card.sticker_hint": "Празрысты PNG — пакладзі яго на фота ў гісторыі."
+  "streak.card.style_label": "Стыль карткі"
 }

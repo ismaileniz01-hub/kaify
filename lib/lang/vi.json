@@ -1760,10 +1760,8 @@
   "analytics.vs_last_month": "▲ {percent}% so với tháng trước",
   "analytics.vs_last_quarter": "▲ {percent}% so với quý trước",
   "streak.card.style.poster": "Áp phích",
-  "streak.card.style.sticker": "Nhãn dán",
   "streak.card.best": "Dài nhất",
   "streak.card.goal": "Mục tiêu hôm nay",
   "streak.card.workout": "Tập luyện hằng ngày",
-  "streak.card.style_label": "Kiểu thẻ",
-  "streak.card.sticker_hint": "PNG trong suốt — đặt lên ảnh trong story của bạn."
+  "streak.card.style_label": "Kiểu thẻ"
 }
