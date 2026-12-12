@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Nie udało się zmienić ikony. Spróbuj ponownie.",
   "market.icon.signin": "Zaloguj się, aby kupować ikony.",
   "market.icon.error": "Zakup się nie powiódł.",
-  "market.icon.bought": "Ikona odblokowana. Zastosuj ją w aplikacji."
+  "market.icon.bought": "Ikona odblokowana. Zastosuj ją w aplikacji.",
+  "arrival.tapToStart": "Dotknij, aby zacząć"
 }

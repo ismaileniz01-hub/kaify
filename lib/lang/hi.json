@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "आइकन नहीं बदल सका। फिर कोशिश करें।",
   "market.icon.signin": "आइकन खरीदने के लिए साइन इन करें।",
   "market.icon.error": "खरीदारी पूरी नहीं हुई।",
-  "market.icon.bought": "आइकन अनलॉक हुआ। ऐप में लागू करें।"
+  "market.icon.bought": "आइकन अनलॉक हुआ। ऐप में लागू करें।",
+  "arrival.tapToStart": "शुरू करने के लिए टैप करें"
 }

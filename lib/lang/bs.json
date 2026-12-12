@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikona nije promijenjena. Pokušaj ponovo.",
   "market.icon.signin": "Prijavi se da kupuješ ikone.",
   "market.icon.error": "Kupovina nije uspjela.",
-  "market.icon.bought": "Ikona otključana. Primijeni je u aplikaciji."
+  "market.icon.bought": "Ikona otključana. Primijeni je u aplikaciji.",
+  "arrival.tapToStart": "Dodirni za početak"
 }

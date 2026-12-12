@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "D'Ikon konnt net geännert ginn. Probéier nach eng Kéier.",
   "market.icon.signin": "Mell dech un, fir Ikonen ze kafen.",
   "market.icon.error": "De Kaf huet net geklappt.",
-  "market.icon.bought": "Ikon fräigeschalt. Benotz se an der App."
+  "market.icon.bought": "Ikon fräigeschalt. Benotz se an der App.",
+  "arrival.tapToStart": "Tipp fir unzefänken"
 }

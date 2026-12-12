@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikonet kunne ikke skiftes. Prøv igen.",
   "market.icon.signin": "Log ind for at købe ikoner.",
   "market.icon.error": "Købet gik ikke igennem.",
-  "market.icon.bought": "Ikon låst op. Brug det i appen."
+  "market.icon.bought": "Ikon låst op. Brug det i appen.",
+  "arrival.tapToStart": "Tryk for at begynde"
 }

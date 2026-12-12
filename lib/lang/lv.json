@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Neizdevās nomainīt ikonu. Mēģini vēlreiz.",
   "market.icon.signin": "Piesakies, lai pirktu ikonas.",
   "market.icon.error": "Pirkums neizdevās.",
-  "market.icon.bought": "Ikona atbloķēta. Lieto to lietotnē."
+  "market.icon.bought": "Ikona atbloķēta. Lieto to lietotnē.",
+  "arrival.tapToStart": "Pieskaries, lai sāktu"
 }

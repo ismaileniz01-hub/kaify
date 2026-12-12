@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "تغییر آیکون انجام نشد. دوباره امتحان کن.",
   "market.icon.signin": "برای خرید آیکون وارد شو.",
   "market.icon.error": "خرید انجام نشد.",
-  "market.icon.bought": "آیکون باز شد. در برنامه اعمالش کن."
+  "market.icon.bought": "آیکون باز شد. در برنامه اعمالش کن.",
+  "arrival.tapToStart": "برای شروع ضربه بزن"
 }

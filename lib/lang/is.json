@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ekki tókst að breyta tákninu. Reyndu aftur.",
   "market.icon.signin": "Skráðu þig inn til að kaupa tákn.",
   "market.icon.error": "Kaupin gengu ekki í gegn.",
-  "market.icon.bought": "Tákn opnað. Notaðu það í appinu."
+  "market.icon.bought": "Tákn opnað. Notaðu það í appinu.",
+  "arrival.tapToStart": "Ýttu til að byrja"
 }

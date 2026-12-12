@@ -26,9 +26,13 @@ import { apiGet } from "@/lib/api/client";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { syncNativeHealthSteps } from "@/lib/native/health-steps";
+import { useCardChimes, usePageSound } from "@/lib/sound/use-page-sound";
 
 export default function AnalyticsPage() {
   const { t, lang } = useLang();
+  usePageSound("analytics");
+  // Each card rings softly as it scrolls in and lands.
+  useCardChimes(".an-reveal");
   const { isAuthenticated, home, refreshHome } = useSession();
   // The cache lives in the browser, so it is read after mount: reading it
   // during the first render made the server and client HTML differ.

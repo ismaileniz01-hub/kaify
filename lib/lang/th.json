@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "เปลี่ยนไอคอนไม่สำเร็จ ลองอีกครั้ง",
   "market.icon.signin": "เข้าสู่ระบบเพื่อซื้อไอคอน",
   "market.icon.error": "การซื้อไม่สำเร็จ",
-  "market.icon.bought": "ปลดล็อกไอคอนแล้ว ใช้งานได้ในแอป"
+  "market.icon.bought": "ปลดล็อกไอคอนแล้ว ใช้งานได้ในแอป",
+  "arrival.tapToStart": "แตะเพื่อเริ่ม"
 }

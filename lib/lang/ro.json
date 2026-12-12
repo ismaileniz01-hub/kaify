@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Pictograma nu a putut fi schimbată. Încearcă din nou.",
   "market.icon.signin": "Conectează-te ca să cumperi pictograme.",
   "market.icon.error": "Achiziția nu a reușit.",
-  "market.icon.bought": "Pictogramă deblocată. Aplic-o în aplicație."
+  "market.icon.bought": "Pictogramă deblocată. Aplic-o în aplicație.",
+  "arrival.tapToStart": "Atinge pentru a începe"
 }

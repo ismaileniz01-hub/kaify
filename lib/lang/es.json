@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "No se pudo cambiar el icono. Inténtalo de nuevo.",
   "market.icon.signin": "Inicia sesión para comprar iconos.",
   "market.icon.error": "La compra no se completó.",
-  "market.icon.bought": "Icono desbloqueado. Aplícalo en la app."
+  "market.icon.bought": "Icono desbloqueado. Aplícalo en la app.",
+  "arrival.tapToStart": "Toca para empezar"
 }

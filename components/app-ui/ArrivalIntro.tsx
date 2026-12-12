@@ -1,10 +1,22 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import { canPlaySoundNow, playArrivalLand, playArrivalOpen, sfxEnabled } from "@/lib/sound/ui-sounds";
 
 const STORAGE_KEY = "kaify-arrival-day";
-const REVEAL_MS = 1050;
-const DONE_MS = 1550;
+/** The lights land about here; their bells ring with them. */
+const LAND_MS = 520;
+/** Lights circle once they have landed. */
+const IDLE_MS = 950;
+/** Without a tap, the portal opens on its own about here. */
+const AUTO_OPEN_MS = 1600;
+/** After the portal starts: home is revealed, then the intro unmounts. */
+const REVEAL_AFTER_OPEN_MS = 640;
+const DONE_AFTER_OPEN_MS = 1500;
+
+type Phase = "enter" | "idle" | "open" | "done";
+type Mode = "auto" | "tap";
 
 function todayKey(): string {
   const now = new Date();
@@ -29,44 +41,126 @@ export function claimArrival(): boolean {
 }
 
 /**
- * The day's first open: four coach lights fly in from the corners, fold into
- * Kai's ring, and the ring blooms open onto the home screen. About 1.5s,
- * tap to skip; transform/opacity only; unmounts itself when done.
+ * The day's first open. Four coach lights fly in from the corners and ring a
+ * bell each as they land, circle for a moment, then fold into Kai's ring,
+ * and the ring opens like a portal onto the home screen with a warm chord.
+ *
+ * It plays on its own, sound and all, wherever sound may start without a tap
+ * (the app: Capacitor allows it on iOS and Android). Only where it may not,
+ * the lights keep circling and wait for a tap, which then opens the portal
+ * with the sound. A tap also skips ahead at any time.
  */
-export function ArrivalIntro({ greeting, onReveal }: { greeting: string; onReveal: () => void }) {
-  const [phase, setPhase] = useState<"play" | "leave" | "done">("play");
+export function ArrivalIntro({
+  greeting,
+  tapHint,
+  onReveal,
+}: {
+  greeting: string;
+  tapHint: string;
+  onReveal: () => void;
+}) {
+  const [phase, setPhase] = useState<Phase>("enter");
+  const [mode, setMode] = useState<Mode | null>(null);
+  const phaseRef = useRef<Phase>("enter");
+  const landedRef = useRef(false);
+  const timers = useRef<number[]>([]);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  const later = useCallback((fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  }, []);
+
+  const moveTo = useCallback((next: Phase) => {
+    phaseRef.current = next;
+    setPhase(next);
+  }, []);
+
+  const open = useCallback(() => {
+    if (phaseRef.current === "open" || phaseRef.current === "done") return;
+    if (!landedRef.current) {
+      landedRef.current = true;
+      playArrivalLand(0.045);
+    }
+    playArrivalOpen();
+    moveTo("open");
+    later(onReveal, REVEAL_AFTER_OPEN_MS);
+    later(() => moveTo("done"), DONE_AFTER_OPEN_MS);
+  }, [later, moveTo, onReveal]);
 
   useEffect(() => {
-    const reveal = window.setTimeout(() => {
-      setPhase("leave");
-      onReveal();
-    }, REVEAL_MS);
-    const done = window.setTimeout(() => setPhase("done"), DONE_MS);
+    let alive = true;
+    const started = performance.now();
+    later(() => {
+      if (phaseRef.current === "enter") moveTo("idle");
+    }, IDLE_MS);
+    // Sound first and without a tap where the device allows it; a tap only as the fallback.
+    const decide = sfxEnabled() ? canPlaySoundNow() : Promise.resolve(true);
+    void decide.then((auto) => {
+      if (!alive) return;
+      setMode(auto ? "auto" : "tap");
+      if (!auto) return;
+      const elapsed = performance.now() - started;
+      later(() => {
+        if (landedRef.current || phaseRef.current === "open" || phaseRef.current === "done") return;
+        landedRef.current = true;
+        playArrivalLand();
+      }, Math.max(0, LAND_MS - elapsed));
+      later(open, Math.max(0, AUTO_OPEN_MS - elapsed));
+    });
+    const pending = timers.current;
     return () => {
-      window.clearTimeout(reveal);
-      window.clearTimeout(done);
+      alive = false;
+      pending.forEach((id) => window.clearTimeout(id));
+      pending.length = 0;
     };
-  }, [onReveal]);
+  }, [later, moveTo, open]);
 
-  if (phase === "done") return null;
+  const waiting = mode === "tap" && (phase === "enter" || phase === "idle");
+  useEffect(() => {
+    if (waiting) rootRef.current?.focus();
+  }, [waiting]);
 
-  const skip = () => {
-    if (phase !== "play") return;
-    setPhase("leave");
-    onReveal();
-  };
+  if (phase === "done" || typeof document === "undefined") return null;
 
-  return (
-    <div className="arrival" data-phase={phase} onClick={skip} aria-hidden>
-      <div className="arrival__stage">
-        <span className="arrival__bloom" />
-        <span className="arrival__ring" />
-        <span className="arrival__light" data-coach="alex" />
-        <span className="arrival__light" data-coach="maya" />
-        <span className="arrival__light" data-coach="leo" />
-        <span className="arrival__light" data-coach="kai" />
+  // Rendered into <body>: the home shell is transformed, which would trap a
+  // fixed overlay inside it and under the bottom nav.
+  return createPortal(
+    <>
+      <div
+        ref={rootRef}
+        className="arrival"
+        data-phase={phase}
+        data-mode={mode ?? "auto"}
+        onPointerDown={open}
+        onKeyDown={(event) => {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open();
+          }
+        }}
+        role={waiting ? "button" : undefined}
+        tabIndex={waiting ? 0 : -1}
+        aria-label={waiting ? tapHint : undefined}
+        aria-hidden={waiting ? undefined : true}
+      >
+        <div className="arrival__stage">
+          <span className="arrival__bloom" />
+          <span className="arrival__ring" />
+          <span className="arrival__spin">
+            <span className="arrival__light" data-coach="alex" />
+            <span className="arrival__light" data-coach="maya" />
+            <span className="arrival__light" data-coach="leo" />
+            <span className="arrival__light" data-coach="kai" />
+          </span>
+        </div>
+        <p className="arrival__greeting">{greeting}</p>
+        <p className="arrival__hint">
+          <span className="arrival__tap" aria-hidden />
+          {tapHint}
+        </p>
       </div>
-      <p className="arrival__greeting">{greeting}</p>
-    </div>
+      <span className="arrival-portal" data-on={phase === "open" ? "" : undefined} aria-hidden />
+    </>,
+    document.body,
   );
 }

@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "İkonu dəyişmək alınmadı. Yenidən cəhd et.",
   "market.icon.signin": "İkon almaq üçün daxil ol.",
   "market.icon.error": "Alış tamamlanmadı.",
-  "market.icon.bought": "İkon açıldı. Tətbiqdə tətbiq et."
+  "market.icon.bought": "İkon açıldı. Tətbiqdə tətbiq et.",
+  "arrival.tapToStart": "Başlamaq üçün toxun"
 }

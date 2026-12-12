@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "无法更换图标，请重试。",
   "market.icon.signin": "登录后即可购买图标。",
   "market.icon.error": "购买未完成。",
-  "market.icon.bought": "图标已解锁，请在应用中使用。"
+  "market.icon.bought": "图标已解锁，请在应用中使用。",
+  "arrival.tapToStart": "轻点开始"
 }

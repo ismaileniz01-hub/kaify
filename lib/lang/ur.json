@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "آئیکن نہیں بدلا جا سکا۔ دوبارہ کوشش کریں۔",
   "market.icon.signin": "آئیکن خریدنے کے لیے سائن ان کریں۔",
   "market.icon.error": "خریداری مکمل نہیں ہوئی۔",
-  "market.icon.bought": "آئیکن کھل گیا۔ ایپ میں لگائیں۔"
+  "market.icon.bought": "آئیکن کھل گیا۔ ایپ میں لگائیں۔",
+  "arrival.tapToStart": "شروع کرنے کے لیے ٹیپ کریں"
 }

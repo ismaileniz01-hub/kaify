@@ -1804,5 +1804,6 @@
   "market.icon.applyError": "Couldn't change the icon. Try again.",
   "market.icon.signin": "Sign in to buy icons.",
   "market.icon.error": "The purchase didn't go through.",
-  "market.icon.bought": "Icon unlocked. Apply it in the app."
+  "market.icon.bought": "Icon unlocked. Apply it in the app.",
+  "arrival.tapToStart": "Tap to begin"
 }

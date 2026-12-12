@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "تعذّر تغيير الأيقونة. حاول مرة أخرى.",
   "market.icon.signin": "سجّل الدخول لشراء الأيقونات.",
   "market.icon.error": "لم تكتمل عملية الشراء.",
-  "market.icon.bought": "تم فتح الأيقونة. طبّقها من التطبيق."
+  "market.icon.bought": "تم فتح الأيقونة. طبّقها من التطبيق.",
+  "arrival.tapToStart": "اضغط للبدء"
 }

@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "לא ניתן לשנות את הסמל. נסה שוב.",
   "market.icon.signin": "התחבר כדי לקנות סמלים.",
   "market.icon.error": "הרכישה לא הושלמה.",
-  "market.icon.bought": "הסמל נפתח. החל אותו באפליקציה."
+  "market.icon.bought": "הסמל נפתח. החל אותו באפליקציה.",
+  "arrival.tapToStart": "הקש כדי להתחיל"
 }

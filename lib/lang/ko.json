@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "아이콘을 바꾸지 못했어요. 다시 시도하세요.",
   "market.icon.signin": "아이콘을 사려면 로그인하세요.",
   "market.icon.error": "구매가 완료되지 않았어요.",
-  "market.icon.bought": "아이콘이 열렸어요. 앱에서 적용하세요."
+  "market.icon.bought": "아이콘이 열렸어요. 앱에서 적용하세요.",
+  "arrival.tapToStart": "탭해서 시작하세요"
 }

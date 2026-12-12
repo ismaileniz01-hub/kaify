@@ -20,6 +20,7 @@ import { formatInboxTime } from "@/lib/i18n/format";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
 import { CONTACTS, CONTACT_LIST } from "@/lib/contacts";
 import { AppHeader } from "@/components/navigation/AppHeader";
+import { usePageSound } from "@/lib/sound/use-page-sound";
 
 const INBOX_LOAD_TIMEOUT_MS = 10_000;
 
@@ -34,6 +35,7 @@ function todayLabel(lang: string): string {
 
 export default function MessagesPage() {
   const { lang, t } = useLang();
+  usePageSound("messages");
   const { avatar: kaiAvatar } = useKai();
   const { isAuthenticated, isLoading: sessionLoading, profile } = useSession();
   const [inbox, setInbox] = useState<InboxCoachDTO[] | null>(null);

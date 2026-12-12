@@ -151,12 +151,17 @@ function WelcomeContent() {
   }, [isAuthenticated]);
 
   const [today, setToday] = useState<string | null>(null);
+  // `arriving`: the intro is on screen; `holding`: home entrances wait for it.
   const [arriving, setArriving] = useState(false);
+  const [holding, setHolding] = useState(false);
   // Before first paint, so held entrances never flash in early.
   useLayoutEffect(() => {
-    if (claimArrival()) setArriving(true);
+    if (claimArrival()) {
+      setArriving(true);
+      setHolding(true);
+    }
   }, []);
-  const endArrival = useCallback(() => setArriving(false), []);
+  const endArrival = useCallback(() => setHolding(false), []);
   useEffect(() => {
     setToday(formatDate(new Date(), lang, { weekday: "long", day: "numeric", month: "long" }));
   }, [lang]);
@@ -258,9 +263,9 @@ function WelcomeContent() {
       />
 
       {arriving ? (
-        <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} onReveal={endArrival} />
+        <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} tapHint={t("arrival.tapToStart")} onReveal={endArrival} />
       ) : null}
-      <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${arriving ? " is-holding" : ""}`}>
+      <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
         <section className="hm-intro ink-enter">
           <p className="ink-meta hm-intro__date">{today ?? "\u00a0"}</p>
           <h1 className="ink-title hm-greeting" key={daypart ?? "ssr"}>

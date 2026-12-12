@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Kuvaketta ei voitu vaihtaa. Yritä uudelleen.",
   "market.icon.signin": "Kirjaudu sisään ostaaksesi kuvakkeita.",
   "market.icon.error": "Osto ei onnistunut.",
-  "market.icon.bought": "Kuvake avattu. Ota se käyttöön sovelluksessa."
+  "market.icon.bought": "Kuvake avattu. Ota se käyttöön sovelluksessa.",
+  "arrival.tapToStart": "Aloita napauttamalla"
 }

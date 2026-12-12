@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikona nuk u ndryshua. Provo përsëri.",
   "market.icon.signin": "Hyr për të blerë ikona.",
   "market.icon.error": "Blerja nuk u krye.",
-  "market.icon.bought": "Ikona u hap. Zbatoje në aplikacion."
+  "market.icon.bought": "Ikona u hap. Zbatoje në aplikacion.",
+  "arrival.tapToStart": "Prek për të filluar"
 }

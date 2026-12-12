@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Det gick inte att byta ikon. Försök igen.",
   "market.icon.signin": "Logga in för att köpa ikoner.",
   "market.icon.error": "Köpet gick inte igenom.",
-  "market.icon.bought": "Ikon upplåst. Använd den i appen."
+  "market.icon.bought": "Ikon upplåst. Använd den i appen.",
+  "arrival.tapToStart": "Tryck för att börja"
 }

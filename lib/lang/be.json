@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Не ўдалося змяніць значок. Паспрабуй яшчэ.",
   "market.icon.signin": "Увайдзі, каб купляць значкі.",
   "market.icon.error": "Купля не прайшла.",
-  "market.icon.bought": "Значок адкрыты. Прымяні яго ў праграме."
+  "market.icon.bought": "Значок адкрыты. Прымяні яго ў праграме.",
+  "arrival.tapToStart": "Націсні, каб пачаць"
 }

@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikonu sa nepodarilo zmeniť. Skús to znova.",
   "market.icon.signin": "Na nákup ikon sa prihlás.",
   "market.icon.error": "Nákup neprebehol.",
-  "market.icon.bought": "Ikona odomknutá. Použi ju v aplikácii."
+  "market.icon.bought": "Ikona odomknutá. Použi ju v aplikácii.",
+  "arrival.tapToStart": "Ťukni a začni"
 }

@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikon tidak dapat ditukar. Cuba lagi.",
   "market.icon.signin": "Log masuk untuk membeli ikon.",
   "market.icon.error": "Pembelian tidak berjaya.",
-  "market.icon.bought": "Ikon dibuka. Gunakannya dalam aplikasi."
+  "market.icon.bought": "Ikon dibuka. Gunakannya dalam aplikasi.",
+  "arrival.tapToStart": "Ketik untuk bermula"
 }

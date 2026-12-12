@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Kon nie die ikoon verander nie. Probeer weer.",
   "market.icon.signin": "Meld aan om ikone te koop.",
   "market.icon.error": "Die aankoop het nie deurgegaan nie.",
-  "market.icon.bought": "Ikoon ontsluit. Pas dit in die toep toe."
+  "market.icon.bought": "Ikoon ontsluit. Pas dit in die toep toe.",
+  "arrival.tapToStart": "Tik om te begin"
 }

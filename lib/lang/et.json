@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Ikooni ei õnnestunud muuta. Proovi uuesti.",
   "market.icon.signin": "Ikoonide ostmiseks logi sisse.",
   "market.icon.error": "Ost ei õnnestunud.",
-  "market.icon.bought": "Ikoon avatud. Rakenda see rakenduses."
+  "market.icon.bought": "Ikoon avatud. Rakenda see rakenduses.",
+  "arrival.tapToStart": "Puuduta, et alustada"
 }

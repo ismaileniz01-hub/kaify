@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "আইকন বদলানো যায়নি। আবার চেষ্টা করো।",
   "market.icon.signin": "আইকন কিনতে সাইন ইন করো।",
   "market.icon.error": "কেনাকাটা সম্পন্ন হয়নি।",
-  "market.icon.bought": "আইকন আনলক হয়েছে। অ্যাপে প্রয়োগ করো।"
+  "market.icon.bought": "আইকন আনলক হয়েছে। অ্যাপে প্রয়োগ করো।",
+  "arrival.tapToStart": "শুরু করতে ট্যাপ করো"
 }

@@ -1810,5 +1810,6 @@
   "market.icon.applyError": "Không đổi được biểu tượng. Hãy thử lại.",
   "market.icon.signin": "Đăng nhập để mua biểu tượng.",
   "market.icon.error": "Giao dịch không thành công.",
-  "market.icon.bought": "Đã mở khóa biểu tượng. Áp dụng trong ứng dụng."
+  "market.icon.bought": "Đã mở khóa biểu tượng. Áp dụng trong ứng dụng.",
+  "arrival.tapToStart": "Chạm để bắt đầu"
 }
