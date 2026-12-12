@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Prijavi se za kupnju ikona.",
   "market.icon.error": "Kupnja nije uspjela.",
   "market.icon.bought": "Ikona otključana. Primijeni je u aplikaciji.",
-  "arrival.tapToStart": "Dodirni za početak"
+  "arrival.tapToStart": "Dodirni za početak",
+  "home.v2.of_goal": "od cilja",
+  "home.v2.details": "Detalji",
+  "home.v2.week_avg": "kcal dnevni prosj.",
+  "home.v2.days_on_goal": "{count}/7 u cilju",
+  "home.v2.today_running": "danas, zasad",
+  "home.v2.goal_share": "{pct} % cilja",
+  "home.v2.message": "Piši Mayi",
+  "home.v2.protein_left": "Danas je ostalo {value} g proteina. Neka sljedeći obrok bude bogat proteinima.",
+  "home.v2.protein_done": "Dosegnuo si današnji cilj proteina. Odlično."
 }

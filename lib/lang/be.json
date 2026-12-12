@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Увайдзі, каб купляць значкі.",
   "market.icon.error": "Купля не прайшла.",
   "market.icon.bought": "Значок адкрыты. Прымяні яго ў праграме.",
-  "arrival.tapToStart": "Націсні, каб пачаць"
+  "arrival.tapToStart": "Націсні, каб пачаць",
+  "home.v2.of_goal": "ад мэты",
+  "home.v2.details": "Падрабязней",
+  "home.v2.week_avg": "ккал у сярэднім",
+  "home.v2.days_on_goal": "{count}/7 у мэце",
+  "home.v2.today_running": "сёння, пакуль",
+  "home.v2.goal_share": "{pct}% ад мэты",
+  "home.v2.message": "Напісаць Майі",
+  "home.v2.protein_left": "Сёння засталося {value} г бялку. Зрабі наступны прыём ежы бялковым.",
+  "home.v2.protein_done": "Ты дасягнуў сённяшняй мэты па бялку. Выдатна."
 }

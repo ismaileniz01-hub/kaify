@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Masuk untuk membeli ikon.",
   "market.icon.error": "Pembelian tidak berhasil.",
   "market.icon.bought": "Ikon terbuka. Terapkan di aplikasi.",
-  "arrival.tapToStart": "Ketuk untuk mulai"
+  "arrival.tapToStart": "Ketuk untuk mulai",
+  "home.v2.of_goal": "dari target",
+  "home.v2.details": "Detail",
+  "home.v2.week_avg": "kkal rata-rata harian",
+  "home.v2.days_on_goal": "{count}/7 sesuai target",
+  "home.v2.today_running": "hari ini, sejauh ini",
+  "home.v2.goal_share": "{pct}% dari target",
+  "home.v2.message": "Kirim pesan ke Maya",
+  "home.v2.protein_left": "Protein tersisa {value} g hari ini. Buat makanan berikutnya kaya protein.",
+  "home.v2.protein_done": "Target protein hari ini tercapai. Mantap."
 }

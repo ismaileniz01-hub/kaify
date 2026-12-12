@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Mell dech un, fir Ikonen ze kafen.",
   "market.icon.error": "De Kaf huet net geklappt.",
   "market.icon.bought": "Ikon fräigeschalt. Benotz se an der App.",
-  "arrival.tapToStart": "Tipp fir unzefänken"
+  "arrival.tapToStart": "Tipp fir unzefänken",
+  "home.v2.of_goal": "vum Zil",
+  "home.v2.details": "Detailer",
+  "home.v2.week_avg": "kcal Dagesduerchschnëtt",
+  "home.v2.days_on_goal": "{count}/7 am Zil",
+  "home.v2.today_running": "haut, bis elo",
+  "home.v2.goal_share": "{pct} % vum Zil",
+  "home.v2.message": "Maya schreiwen",
+  "home.v2.protein_left": "Haut feelen nach {value} g Protein. Maach däi nächst Iessen proteinräich.",
+  "home.v2.protein_done": "Du hues däi Proteinzil fir haut erreecht. Super."
 }

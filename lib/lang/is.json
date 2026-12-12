@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Skráðu þig inn til að kaupa tákn.",
   "market.icon.error": "Kaupin gengu ekki í gegn.",
   "market.icon.bought": "Tákn opnað. Notaðu það í appinu.",
-  "arrival.tapToStart": "Ýttu til að byrja"
+  "arrival.tapToStart": "Ýttu til að byrja",
+  "home.v2.of_goal": "af markmiði",
+  "home.v2.details": "Nánar",
+  "home.v2.week_avg": "kcal dagsmeðaltal",
+  "home.v2.days_on_goal": "{count}/7 á markmiði",
+  "home.v2.today_running": "í dag hingað til",
+  "home.v2.goal_share": "{pct}% af markmiði",
+  "home.v2.message": "Skrifa Maya",
+  "home.v2.protein_left": "{value} g af próteini eftir í dag. Hafðu næstu máltíð próteinríka.",
+  "home.v2.protein_done": "Þú náðir próteinmarkmiði dagsins. Vel gert."
 }

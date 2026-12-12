@@ -1811,5 +1811,14 @@
   "market.icon.signin": "سجّل الدخول لشراء الأيقونات.",
   "market.icon.error": "لم تكتمل عملية الشراء.",
   "market.icon.bought": "تم فتح الأيقونة. طبّقها من التطبيق.",
-  "arrival.tapToStart": "اضغط للبدء"
+  "arrival.tapToStart": "اضغط للبدء",
+  "home.v2.of_goal": "من الهدف",
+  "home.v2.details": "التفاصيل",
+  "home.v2.week_avg": "سعرة متوسط يومي",
+  "home.v2.days_on_goal": "{count}/7 على الهدف",
+  "home.v2.today_running": "اليوم حتى الآن",
+  "home.v2.goal_share": "{pct}% من الهدف",
+  "home.v2.message": "راسل مايا",
+  "home.v2.protein_left": "تبقى {value} غ من البروتين اليوم. اجعل وجبتك القادمة غنية بالبروتين.",
+  "home.v2.protein_done": "وصلت إلى هدف البروتين اليوم. أحسنت."
 }

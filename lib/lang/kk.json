@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Белгіше сатып алу үшін кір.",
   "market.icon.error": "Сатып алу аяқталмады.",
   "market.icon.bought": "Белгіше ашылды. Оны қолданбада қолдан.",
-  "arrival.tapToStart": "Бастау үшін түрт"
+  "arrival.tapToStart": "Бастау үшін түрт",
+  "home.v2.of_goal": "мақсаттың",
+  "home.v2.details": "Толығырақ",
+  "home.v2.week_avg": "ккал күндік орт.",
+  "home.v2.days_on_goal": "{count}/7 мақсатта",
+  "home.v2.today_running": "бүгін, әзірге",
+  "home.v2.goal_share": "мақсаттың {pct}%",
+  "home.v2.message": "Маяға жазу",
+  "home.v2.protein_left": "Бүгін {value} г ақуыз қалды. Келесі тамақты ақуызға бай ет.",
+  "home.v2.protein_done": "Бүгінгі ақуыз мақсатына жеттің. Жарайсың."
 }

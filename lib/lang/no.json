@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Logg inn for å kjøpe ikoner.",
   "market.icon.error": "Kjøpet gikk ikke gjennom.",
   "market.icon.bought": "Ikon låst opp. Bruk det i appen.",
-  "arrival.tapToStart": "Trykk for å begynne"
+  "arrival.tapToStart": "Trykk for å begynne",
+  "home.v2.of_goal": "av målet",
+  "home.v2.details": "Detaljer",
+  "home.v2.week_avg": "kcal daglig snitt",
+  "home.v2.days_on_goal": "{count}/7 på mål",
+  "home.v2.today_running": "i dag så langt",
+  "home.v2.goal_share": "{pct} % av målet",
+  "home.v2.message": "Skriv til Maya",
+  "home.v2.protein_left": "{value} g protein igjen i dag. Gjør neste måltid proteinrikt.",
+  "home.v2.protein_done": "Du har nådd dagens proteinmål. Bra jobbet."
 }

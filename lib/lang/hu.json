@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Jelentkezz be ikonok vásárlásához.",
   "market.icon.error": "A vásárlás nem sikerült.",
   "market.icon.bought": "Ikon feloldva. Alkalmazd az appban.",
-  "arrival.tapToStart": "Koppints a kezdéshez"
+  "arrival.tapToStart": "Koppints a kezdéshez",
+  "home.v2.of_goal": "a célból",
+  "home.v2.details": "Részletek",
+  "home.v2.week_avg": "kcal napi átlag",
+  "home.v2.days_on_goal": "{count}/7 célban",
+  "home.v2.today_running": "ma eddig",
+  "home.v2.goal_share": "a cél {pct}%-a",
+  "home.v2.message": "Írj Mayának",
+  "home.v2.protein_left": "Ma még {value} g fehérje hiányzik. A következő étkezésed legyen fehérjedús.",
+  "home.v2.protein_done": "Elérted a mai fehérjecélt. Szép munka."
 }

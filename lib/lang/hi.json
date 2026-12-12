@@ -1811,5 +1811,14 @@
   "market.icon.signin": "आइकन खरीदने के लिए साइन इन करें।",
   "market.icon.error": "खरीदारी पूरी नहीं हुई।",
   "market.icon.bought": "आइकन अनलॉक हुआ। ऐप में लागू करें।",
-  "arrival.tapToStart": "शुरू करने के लिए टैप करें"
+  "arrival.tapToStart": "शुरू करने के लिए टैप करें",
+  "home.v2.of_goal": "लक्ष्य का",
+  "home.v2.details": "विवरण",
+  "home.v2.week_avg": "kcal दैनिक औसत",
+  "home.v2.days_on_goal": "{count}/7 लक्ष्य पर",
+  "home.v2.today_running": "आज, अब तक",
+  "home.v2.goal_share": "लक्ष्य का {pct}%",
+  "home.v2.message": "माया को लिखें",
+  "home.v2.protein_left": "आज {value} g प्रोटीन बाकी है। अगला भोजन प्रोटीन से भरपूर रखें।",
+  "home.v2.protein_done": "आज का प्रोटीन लक्ष्य पूरा हो गया। बढ़िया।"
 }

@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Idħol biex tixtri ikoni.",
   "market.icon.error": "Ix-xiri ma rnexxiex.",
   "market.icon.bought": "Ikona miftuħa. Applikaha fl-app.",
-  "arrival.tapToStart": "Agħfas biex tibda"
+  "arrival.tapToStart": "Agħfas biex tibda",
+  "home.v2.of_goal": "tal-għan",
+  "home.v2.details": "Dettalji",
+  "home.v2.week_avg": "kcal medja kuljum",
+  "home.v2.days_on_goal": "{count}/7 fuq l-għan",
+  "home.v2.today_running": "illum, s'issa",
+  "home.v2.goal_share": "{pct}% tal-għan",
+  "home.v2.message": "Ikteb lil Maya",
+  "home.v2.protein_left": "Fadallek {value} g proteina llum. Agħmel l-ikla li jmiss rikka fil-proteina.",
+  "home.v2.protein_done": "Lħaqt l-għan tal-proteina tal-lum. Prosit."
 }

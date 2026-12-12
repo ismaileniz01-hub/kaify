@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Συνδέσου για να αγοράσεις εικονίδια.",
   "market.icon.error": "Η αγορά δεν ολοκληρώθηκε.",
   "market.icon.bought": "Το εικονίδιο ξεκλειδώθηκε. Εφάρμοσέ το στην εφαρμογή.",
-  "arrival.tapToStart": "Πάτα για να ξεκινήσεις"
+  "arrival.tapToStart": "Πάτα για να ξεκινήσεις",
+  "home.v2.of_goal": "του στόχου",
+  "home.v2.details": "Λεπτομέρειες",
+  "home.v2.week_avg": "kcal ημερήσιος μ.ό.",
+  "home.v2.days_on_goal": "{count}/7 στον στόχο",
+  "home.v2.today_running": "σήμερα, μέχρι τώρα",
+  "home.v2.goal_share": "{pct}% του στόχου",
+  "home.v2.message": "Γράψε στη Μάγια",
+  "home.v2.protein_left": "Απομένουν {value} g πρωτεΐνης σήμερα. Κάνε το επόμενο γεύμα πλούσιο σε πρωτεΐνη.",
+  "home.v2.protein_done": "Έπιασες τον σημερινό στόχο πρωτεΐνης. Μπράβο."
 }

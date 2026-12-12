@@ -1811,5 +1811,14 @@
   "market.icon.signin": "İkon almaq üçün daxil ol.",
   "market.icon.error": "Alış tamamlanmadı.",
   "market.icon.bought": "İkon açıldı. Tətbiqdə tətbiq et.",
-  "arrival.tapToStart": "Başlamaq üçün toxun"
+  "arrival.tapToStart": "Başlamaq üçün toxun",
+  "home.v2.of_goal": "hədəfin",
+  "home.v2.details": "Ətraflı",
+  "home.v2.week_avg": "kkal gündəlik orta",
+  "home.v2.days_on_goal": "{count}/7 hədəfdə",
+  "home.v2.today_running": "bu gün, indiyədək",
+  "home.v2.goal_share": "hədəf: %{pct}",
+  "home.v2.message": "Mayaya yaz",
+  "home.v2.protein_left": "Bu gün {value} q protein qalıb. Növbəti yeməyini proteinli seç.",
+  "home.v2.protein_done": "Bugünkü protein hədəfinə çatdın. Əla gedirsən."
 }

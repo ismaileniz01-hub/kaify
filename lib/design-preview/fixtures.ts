@@ -11,6 +11,7 @@ import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
 import type { HomeDTO } from "@/lib/services/home.service";
 import { homeToday } from "@/lib/home/today";
+import { getDailyMotivationQuoteSync } from "@/lib/motivation-quotes";
 import type {
   AnalyticsBundleDTO,
   AnalyticsDailyDTO,
@@ -154,7 +155,7 @@ const STREAK = 23;
 
 export const PREVIEW_HOME: HomeDTO = {
   displayName: PREVIEW_PROFILE.displayName,
-  motivation: "",
+  motivation: getDailyMotivationQuoteSync(PREVIEW_PROFILE.locale),
   dailyTip: "",
   kaiFoodInsight: null,
   stats: { steps: PREVIEW_TODAY.steps, streak: STREAK, goalPercent: 72 },

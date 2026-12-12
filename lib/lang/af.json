@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Meld aan om ikone te koop.",
   "market.icon.error": "Die aankoop het nie deurgegaan nie.",
   "market.icon.bought": "Ikoon ontsluit. Pas dit in die toep toe.",
-  "arrival.tapToStart": "Tik om te begin"
+  "arrival.tapToStart": "Tik om te begin",
+  "home.v2.of_goal": "van doel",
+  "home.v2.details": "Besonderhede",
+  "home.v2.week_avg": "kcal daaglikse gem.",
+  "home.v2.days_on_goal": "{count}/7 op doel",
+  "home.v2.today_running": "vandag tot dusver",
+  "home.v2.goal_share": "{pct}% van doel",
+  "home.v2.message": "Stuur Maya 'n boodskap",
+  "home.v2.protein_left": "Nog {value} g proteïen vandag. Maak jou volgende maaltyd proteïenryk.",
+  "home.v2.protein_done": "Jy het vandag se proteïendoel bereik. Mooi so."
 }

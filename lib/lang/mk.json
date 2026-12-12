@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Најави се за да купуваш икони.",
   "market.icon.error": "Купувањето не успеа.",
   "market.icon.bought": "Иконата е отклучена. Примени ја во апликацијата.",
-  "arrival.tapToStart": "Допри за да започнеш"
+  "arrival.tapToStart": "Допри за да започнеш",
+  "home.v2.of_goal": "од целта",
+  "home.v2.details": "Детали",
+  "home.v2.week_avg": "ккал дневен просек",
+  "home.v2.days_on_goal": "{count}/7 во целта",
+  "home.v2.today_running": "денес, досега",
+  "home.v2.goal_share": "{pct}% од целта",
+  "home.v2.message": "Пиши ѝ на Маја",
+  "home.v2.protein_left": "Денес остануваат {value} г протеин. Следниот оброк нека биде богат со протеин.",
+  "home.v2.protein_done": "Ја постигна денешната цел за протеин. Браво."
 }

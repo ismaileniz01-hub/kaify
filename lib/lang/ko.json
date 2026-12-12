@@ -1811,5 +1811,14 @@
   "market.icon.signin": "아이콘을 사려면 로그인하세요.",
   "market.icon.error": "구매가 완료되지 않았어요.",
   "market.icon.bought": "아이콘이 열렸어요. 앱에서 적용하세요.",
-  "arrival.tapToStart": "탭해서 시작하세요"
+  "arrival.tapToStart": "탭해서 시작하세요",
+  "home.v2.of_goal": "목표 대비",
+  "home.v2.details": "자세히",
+  "home.v2.week_avg": "kcal 일평균",
+  "home.v2.days_on_goal": "{count}/7일 목표 달성",
+  "home.v2.today_running": "오늘, 지금까지",
+  "home.v2.goal_share": "목표의 {pct}%",
+  "home.v2.message": "마야에게 보내기",
+  "home.v2.protein_left": "오늘 단백질이 {value}g 남았어요. 다음 식사는 단백질 위주로 해 보세요.",
+  "home.v2.protein_done": "오늘 단백질 목표를 채웠어요. 잘하고 있어요."
 }

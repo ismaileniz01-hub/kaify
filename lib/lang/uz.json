@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Belgi sotib olish uchun kir.",
   "market.icon.error": "Xarid amalga oshmadi.",
   "market.icon.bought": "Belgi ochildi. Uni ilovada qo'lla.",
-  "arrival.tapToStart": "Boshlash uchun bosing"
+  "arrival.tapToStart": "Boshlash uchun bosing",
+  "home.v2.of_goal": "maqsaddan",
+  "home.v2.details": "Batafsil",
+  "home.v2.week_avg": "kkal kunlik o'rtacha",
+  "home.v2.days_on_goal": "{count}/7 maqsadda",
+  "home.v2.today_running": "bugun, hozircha",
+  "home.v2.goal_share": "maqsadning {pct}%",
+  "home.v2.message": "Mayaga yozish",
+  "home.v2.protein_left": "Bugun {value} g oqsil qoldi. Keyingi taomni oqsilga boy qil.",
+  "home.v2.protein_done": "Bugungi oqsil maqsadiga yetding. Barakalla."
 }

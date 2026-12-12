@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Kirjaudu sisään ostaaksesi kuvakkeita.",
   "market.icon.error": "Osto ei onnistunut.",
   "market.icon.bought": "Kuvake avattu. Ota se käyttöön sovelluksessa.",
-  "arrival.tapToStart": "Aloita napauttamalla"
+  "arrival.tapToStart": "Aloita napauttamalla",
+  "home.v2.of_goal": "tavoitteesta",
+  "home.v2.details": "Tiedot",
+  "home.v2.week_avg": "kcal päivän ka.",
+  "home.v2.days_on_goal": "{count}/7 tavoitteessa",
+  "home.v2.today_running": "tänään tähän mennessä",
+  "home.v2.goal_share": "{pct} % tavoitteesta",
+  "home.v2.message": "Kirjoita Mayalle",
+  "home.v2.protein_left": "Proteiinia puuttuu tänään {value} g. Tee seuraavasta ateriasta proteiinipitoinen.",
+  "home.v2.protein_done": "Saavutit tämän päivän proteiinitavoitteen. Hienoa."
 }

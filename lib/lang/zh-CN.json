@@ -1811,5 +1811,14 @@
   "market.icon.signin": "登录后即可购买图标。",
   "market.icon.error": "购买未完成。",
   "market.icon.bought": "图标已解锁，请在应用中使用。",
-  "arrival.tapToStart": "轻点开始"
+  "arrival.tapToStart": "轻点开始",
+  "home.v2.of_goal": "目标",
+  "home.v2.details": "详情",
+  "home.v2.week_avg": "kcal 日均",
+  "home.v2.days_on_goal": "{count}/7 天达标",
+  "home.v2.today_running": "今天，截至目前",
+  "home.v2.goal_share": "目标的 {pct}%",
+  "home.v2.message": "给 Maya 发消息",
+  "home.v2.protein_left": "今天还差 {value} g 蛋白质。下一餐多补点蛋白质吧。",
+  "home.v2.protein_done": "今天的蛋白质目标已达成。做得好。"
 }

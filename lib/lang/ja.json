@@ -1811,5 +1811,14 @@
   "market.icon.signin": "アイコンを購入するにはログインしてください。",
   "market.icon.error": "購入が完了しませんでした。",
   "market.icon.bought": "アイコンを解放しました。アプリで適用してください。",
-  "arrival.tapToStart": "タップしてはじめる"
+  "arrival.tapToStart": "タップしてはじめる",
+  "home.v2.of_goal": "目標の",
+  "home.v2.details": "詳細",
+  "home.v2.week_avg": "kcal 1日平均",
+  "home.v2.days_on_goal": "{count}/7日 目標内",
+  "home.v2.today_running": "今日・ここまで",
+  "home.v2.goal_share": "目標の{pct}%",
+  "home.v2.message": "マヤに送る",
+  "home.v2.protein_left": "今日はあと{value}gのたんぱく質。次の食事はたんぱく質多めにしよう。",
+  "home.v2.protein_done": "今日のたんぱく質目標を達成しました。いい調子です。"
 }

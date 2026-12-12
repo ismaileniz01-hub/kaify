@@ -1811,5 +1811,14 @@
   "market.icon.signin": "برای خرید آیکون وارد شو.",
   "market.icon.error": "خرید انجام نشد.",
   "market.icon.bought": "آیکون باز شد. در برنامه اعمالش کن.",
-  "arrival.tapToStart": "برای شروع ضربه بزن"
+  "arrival.tapToStart": "برای شروع ضربه بزن",
+  "home.v2.of_goal": "از هدف",
+  "home.v2.details": "جزئیات",
+  "home.v2.week_avg": "کالری میانگین روزانه",
+  "home.v2.days_on_goal": "{count}/7 در هدف",
+  "home.v2.today_running": "امروز تا الان",
+  "home.v2.goal_share": "{pct}٪ از هدف",
+  "home.v2.message": "پیام به مایا",
+  "home.v2.protein_left": "امروز {value} گرم پروتئین مانده. وعده بعدی را پرپروتئین کن.",
+  "home.v2.protein_done": "به هدف پروتئین امروز رسیدی. عالی."
 }

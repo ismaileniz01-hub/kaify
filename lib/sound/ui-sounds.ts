@@ -13,6 +13,11 @@ const SFX_KEY = "kaify-sfx-enabled";
 export type PageSound = "messages" | "analytics";
 
 type AudioCtor = typeof AudioContext;
+/** The window as the shared sound code sees it: one context, older WebKit's name for it. */
+type SoundWindow = Window & {
+  [AUDIO_CTX_KEY]?: AudioContext;
+  webkitAudioContext?: AudioCtor;
+};
 
 /** The user's "sound effects" setting; on unless they turned it off. */
 export function sfxEnabled(): boolean {
@@ -26,11 +31,11 @@ export function sfxEnabled(): boolean {
 
 function audioContext(): AudioContext | null {
   if (typeof window === "undefined") return null;
-  const shared = window as unknown as Record<string, AudioContext | undefined>;
+  const shared: SoundWindow = window;
   const existing = shared[AUDIO_CTX_KEY];
   if (existing && existing.state !== "closed") return existing;
   const Ctor: AudioCtor | undefined =
-    window.AudioContext ?? (window as unknown as { webkitAudioContext?: AudioCtor }).webkitAudioContext;
+    window.AudioContext ?? shared.webkitAudioContext;
   if (!Ctor) return null;
   try {
     const ctx = new Ctor();

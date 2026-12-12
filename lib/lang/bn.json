@@ -1811,5 +1811,14 @@
   "market.icon.signin": "আইকন কিনতে সাইন ইন করো।",
   "market.icon.error": "কেনাকাটা সম্পন্ন হয়নি।",
   "market.icon.bought": "আইকন আনলক হয়েছে। অ্যাপে প্রয়োগ করো।",
-  "arrival.tapToStart": "শুরু করতে ট্যাপ করো"
+  "arrival.tapToStart": "শুরু করতে ট্যাপ করো",
+  "home.v2.of_goal": "লক্ষ্যের",
+  "home.v2.details": "বিস্তারিত",
+  "home.v2.week_avg": "kcal দৈনিক গড়",
+  "home.v2.days_on_goal": "{count}/7 লক্ষ্যে",
+  "home.v2.today_running": "আজ, এখন পর্যন্ত",
+  "home.v2.goal_share": "লক্ষ্যের {pct}%",
+  "home.v2.message": "মায়াকে লেখো",
+  "home.v2.protein_left": "আজ আরও {value} g প্রোটিন বাকি। পরের খাবারটা প্রোটিনসমৃদ্ধ করো।",
+  "home.v2.protein_done": "আজকের প্রোটিন লক্ষ্য পূরণ হয়েছে। দারুণ।"
 }

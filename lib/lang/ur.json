@@ -1811,5 +1811,14 @@
   "market.icon.signin": "آئیکن خریدنے کے لیے سائن ان کریں۔",
   "market.icon.error": "خریداری مکمل نہیں ہوئی۔",
   "market.icon.bought": "آئیکن کھل گیا۔ ایپ میں لگائیں۔",
-  "arrival.tapToStart": "شروع کرنے کے لیے ٹیپ کریں"
+  "arrival.tapToStart": "شروع کرنے کے لیے ٹیپ کریں",
+  "home.v2.of_goal": "ہدف کا",
+  "home.v2.details": "تفصیل",
+  "home.v2.week_avg": "kcal روزانہ اوسط",
+  "home.v2.days_on_goal": "{count}/7 ہدف پر",
+  "home.v2.today_running": "آج، اب تک",
+  "home.v2.goal_share": "ہدف کا {pct}%",
+  "home.v2.message": "مایا کو لکھیں",
+  "home.v2.protein_left": "آج {value} g پروٹین باقی ہے۔ اگلا کھانا پروٹین سے بھرپور رکھیں۔",
+  "home.v2.protein_done": "آج کا پروٹین ہدف پورا ہو گیا۔ شاباش۔"
 }

@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Войди, чтобы покупать значки.",
   "market.icon.error": "Покупка не прошла.",
   "market.icon.bought": "Значок открыт. Примени его в приложении.",
-  "arrival.tapToStart": "Нажми, чтобы начать"
+  "arrival.tapToStart": "Нажми, чтобы начать",
+  "home.v2.of_goal": "от цели",
+  "home.v2.details": "Подробнее",
+  "home.v2.week_avg": "ккал в среднем",
+  "home.v2.days_on_goal": "{count}/7 в цели",
+  "home.v2.today_running": "сегодня, пока",
+  "home.v2.goal_share": "{pct}% от цели",
+  "home.v2.message": "Написать Майе",
+  "home.v2.protein_left": "Сегодня осталось {value} г белка. Сделай следующий приём пищи белковым.",
+  "home.v2.protein_done": "Ты достиг сегодняшней цели по белку. Отлично."
 }

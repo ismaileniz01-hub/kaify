@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Wọlé láti ra àwọn àmì.",
   "market.icon.error": "Ìrajà kò ṣẹ.",
   "market.icon.bought": "A ti ṣí àmì náà. Lò ó nínú ìṣàfilọ́lẹ̀.",
-  "arrival.tapToStart": "Tẹ̀ láti bẹ̀rẹ̀"
+  "arrival.tapToStart": "Tẹ̀ láti bẹ̀rẹ̀",
+  "home.v2.of_goal": "ti àfojúsùn",
+  "home.v2.details": "Àlàyé",
+  "home.v2.week_avg": "kcal àròpin ojoojúmọ́",
+  "home.v2.days_on_goal": "{count}/7 lórí àfojúsùn",
+  "home.v2.today_running": "òní, títí di báyìí",
+  "home.v2.goal_share": "{pct}% àfojúsùn",
+  "home.v2.message": "Kọ̀wé sí Maya",
+  "home.v2.protein_left": "Protein {value} g ló kù lónìí. Jẹ́ kí oúnjẹ tó kàn ní protein púpọ̀.",
+  "home.v2.protein_done": "O ti dé àfojúsùn protein ti òní. O ṣeun."
 }

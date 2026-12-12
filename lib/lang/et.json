@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Ikoonide ostmiseks logi sisse.",
   "market.icon.error": "Ost ei õnnestunud.",
   "market.icon.bought": "Ikoon avatud. Rakenda see rakenduses.",
-  "arrival.tapToStart": "Puuduta, et alustada"
+  "arrival.tapToStart": "Puuduta, et alustada",
+  "home.v2.of_goal": "eesmärgist",
+  "home.v2.details": "Üksikasjad",
+  "home.v2.week_avg": "kcal päeva keskm.",
+  "home.v2.days_on_goal": "{count}/7 eesmärgis",
+  "home.v2.today_running": "täna seni",
+  "home.v2.goal_share": "{pct}% eesmärgist",
+  "home.v2.message": "Kirjuta Mayale",
+  "home.v2.protein_left": "Täna on jäänud {value} g valku. Tee järgmine söögikord valgurikkaks.",
+  "home.v2.protein_done": "Tänane valgueesmärk on täis. Tubli."
 }

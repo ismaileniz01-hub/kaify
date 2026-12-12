@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Pro nákup ikon se přihlas.",
   "market.icon.error": "Nákup neproběhl.",
   "market.icon.bought": "Ikona odemčena. Použij ji v aplikaci.",
-  "arrival.tapToStart": "Klepni a začni"
+  "arrival.tapToStart": "Klepni a začni",
+  "home.v2.of_goal": "z cíle",
+  "home.v2.details": "Podrobnosti",
+  "home.v2.week_avg": "kcal denní průměr",
+  "home.v2.days_on_goal": "{count}/7 v cíli",
+  "home.v2.today_running": "dnes zatím",
+  "home.v2.goal_share": "{pct} % cíle",
+  "home.v2.message": "Napsat Maye",
+  "home.v2.protein_left": "Dnes zbývá {value} g bílkovin. Dej si další jídlo bohaté na bílkoviny.",
+  "home.v2.protein_done": "Dnešní cíl bílkovin máš splněný. Skvělá práce."
 }

@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Prisijunk, kad pirktum piktogramas.",
   "market.icon.error": "Pirkimas nepavyko.",
   "market.icon.bought": "Piktograma atrakinta. Pritaikyk ją programėlėje.",
-  "arrival.tapToStart": "Bakstelėk, kad pradėtum"
+  "arrival.tapToStart": "Bakstelėk, kad pradėtum",
+  "home.v2.of_goal": "tikslo",
+  "home.v2.details": "Išsamiau",
+  "home.v2.week_avg": "kcal dienos vid.",
+  "home.v2.days_on_goal": "{count}/7 tiksle",
+  "home.v2.today_running": "šiandien iki šiol",
+  "home.v2.goal_share": "{pct} % tikslo",
+  "home.v2.message": "Rašyk Mayai",
+  "home.v2.protein_left": "Šiandien liko {value} g baltymų. Kitą valgį rink turtingą baltymų.",
+  "home.v2.protein_done": "Pasiekei šiandienos baltymų tikslą. Puiku."
 }

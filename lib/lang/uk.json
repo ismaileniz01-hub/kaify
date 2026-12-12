@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Увійди, щоб купувати значки.",
   "market.icon.error": "Покупка не вдалася.",
   "market.icon.bought": "Значок відкрито. Застосуй його в застосунку.",
-  "arrival.tapToStart": "Торкнися, щоб почати"
+  "arrival.tapToStart": "Торкнися, щоб почати",
+  "home.v2.of_goal": "від цілі",
+  "home.v2.details": "Докладніше",
+  "home.v2.week_avg": "ккал у середньому",
+  "home.v2.days_on_goal": "{count}/7 у цілі",
+  "home.v2.today_running": "сьогодні, поки що",
+  "home.v2.goal_share": "{pct}% від цілі",
+  "home.v2.message": "Написати Маї",
+  "home.v2.protein_left": "Сьогодні залишилось {value} г білка. Зроби наступний прийом їжі білковим.",
+  "home.v2.protein_done": "Ти досяг сьогоднішньої цілі з білка. Чудово."
 }

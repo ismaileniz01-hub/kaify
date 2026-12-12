@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Melde dich an, um Icons zu kaufen.",
   "market.icon.error": "Der Kauf hat nicht geklappt.",
   "market.icon.bought": "Icon freigeschaltet. Wende es in der App an.",
-  "arrival.tapToStart": "Tippe zum Starten"
+  "arrival.tapToStart": "Tippe zum Starten",
+  "home.v2.of_goal": "vom Ziel",
+  "home.v2.details": "Details",
+  "home.v2.week_avg": "kcal Tagesschnitt",
+  "home.v2.days_on_goal": "{count}/7 im Ziel",
+  "home.v2.today_running": "heute, bisher",
+  "home.v2.goal_share": "{pct} % vom Ziel",
+  "home.v2.message": "Maya schreiben",
+  "home.v2.protein_left": "Heute fehlen noch {value} g Protein. Mach deine nächste Mahlzeit proteinreich.",
+  "home.v2.protein_done": "Du hast dein Proteinziel für heute erreicht. Stark."
 }

@@ -1805,5 +1805,14 @@
   "market.icon.signin": "Sign in to buy icons.",
   "market.icon.error": "The purchase didn't go through.",
   "market.icon.bought": "Icon unlocked. Apply it in the app.",
-  "arrival.tapToStart": "Tap to begin"
+  "arrival.tapToStart": "Tap to begin",
+  "home.v2.of_goal": "of goal",
+  "home.v2.details": "Details",
+  "home.v2.week_avg": "kcal daily avg",
+  "home.v2.days_on_goal": "{count}/7 on goal",
+  "home.v2.today_running": "today, so far",
+  "home.v2.goal_share": "{pct}% of goal",
+  "home.v2.message": "Message Maya",
+  "home.v2.protein_left": "{value} g of protein left today. Make your next meal protein-rich to close the gap.",
+  "home.v2.protein_done": "You've reached today's protein goal. Nicely done."
 }

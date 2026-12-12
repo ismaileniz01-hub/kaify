@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Đăng nhập để mua biểu tượng.",
   "market.icon.error": "Giao dịch không thành công.",
   "market.icon.bought": "Đã mở khóa biểu tượng. Áp dụng trong ứng dụng.",
-  "arrival.tapToStart": "Chạm để bắt đầu"
+  "arrival.tapToStart": "Chạm để bắt đầu",
+  "home.v2.of_goal": "mục tiêu",
+  "home.v2.details": "Chi tiết",
+  "home.v2.week_avg": "kcal TB mỗi ngày",
+  "home.v2.days_on_goal": "{count}/7 đạt mục tiêu",
+  "home.v2.today_running": "hôm nay, đến giờ",
+  "home.v2.goal_share": "{pct}% mục tiêu",
+  "home.v2.message": "Nhắn cho Maya",
+  "home.v2.protein_left": "Hôm nay còn {value} g protein. Hãy để bữa tiếp theo giàu protein.",
+  "home.v2.protein_done": "Bạn đã đạt mục tiêu protein hôm nay. Tuyệt lắm."
 }

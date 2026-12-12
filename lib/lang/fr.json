@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Connecte-toi pour acheter des icônes.",
   "market.icon.error": "L'achat n'a pas abouti.",
   "market.icon.bought": "Icône débloquée. Applique-la dans l'app.",
-  "arrival.tapToStart": "Touche pour commencer"
+  "arrival.tapToStart": "Touche pour commencer",
+  "home.v2.of_goal": "de l'objectif",
+  "home.v2.details": "Détails",
+  "home.v2.week_avg": "kcal moy. par jour",
+  "home.v2.days_on_goal": "{count}/7 dans l'objectif",
+  "home.v2.today_running": "aujourd'hui, pour l'instant",
+  "home.v2.goal_share": "{pct} % de l'objectif",
+  "home.v2.message": "Écrire à Maya",
+  "home.v2.protein_left": "Il te reste {value} g de protéines aujourd'hui. Mise sur un prochain repas riche en protéines.",
+  "home.v2.protein_done": "Tu as atteint ton objectif de protéines du jour. Bravo."
 }

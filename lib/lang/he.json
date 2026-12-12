@@ -1811,5 +1811,14 @@
   "market.icon.signin": "התחבר כדי לקנות סמלים.",
   "market.icon.error": "הרכישה לא הושלמה.",
   "market.icon.bought": "הסמל נפתח. החל אותו באפליקציה.",
-  "arrival.tapToStart": "הקש כדי להתחיל"
+  "arrival.tapToStart": "הקש כדי להתחיל",
+  "home.v2.of_goal": "מהיעד",
+  "home.v2.details": "פרטים",
+  "home.v2.week_avg": "קק״ל ממוצע יומי",
+  "home.v2.days_on_goal": "{count}/7 ביעד",
+  "home.v2.today_running": "היום, עד עכשיו",
+  "home.v2.goal_share": "{pct}% מהיעד",
+  "home.v2.message": "כתוב למאיה",
+  "home.v2.protein_left": "נשארו היום {value} גרם חלבון. תן לארוחה הבאה להיות עשירה בחלבון.",
+  "home.v2.protein_done": "הגעת ליעד החלבון של היום. כל הכבוד."
 }

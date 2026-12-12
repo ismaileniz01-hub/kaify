@@ -1811,5 +1811,14 @@
   "market.icon.signin": "เข้าสู่ระบบเพื่อซื้อไอคอน",
   "market.icon.error": "การซื้อไม่สำเร็จ",
   "market.icon.bought": "ปลดล็อกไอคอนแล้ว ใช้งานได้ในแอป",
-  "arrival.tapToStart": "แตะเพื่อเริ่ม"
+  "arrival.tapToStart": "แตะเพื่อเริ่ม",
+  "home.v2.of_goal": "ของเป้าหมาย",
+  "home.v2.details": "รายละเอียด",
+  "home.v2.week_avg": "kcal เฉลี่ยต่อวัน",
+  "home.v2.days_on_goal": "{count}/7 วันตรงเป้า",
+  "home.v2.today_running": "วันนี้ ถึงตอนนี้",
+  "home.v2.goal_share": "{pct}% ของเป้าหมาย",
+  "home.v2.message": "ส่งข้อความหามายา",
+  "home.v2.protein_left": "วันนี้เหลือโปรตีนอีก {value} g มื้อถัดไปเน้นโปรตีนนะ",
+  "home.v2.protein_done": "ถึงเป้าโปรตีนวันนี้แล้ว เยี่ยมมาก"
 }

@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Conectează-te ca să cumperi pictograme.",
   "market.icon.error": "Achiziția nu a reușit.",
   "market.icon.bought": "Pictogramă deblocată. Aplic-o în aplicație.",
-  "arrival.tapToStart": "Atinge pentru a începe"
+  "arrival.tapToStart": "Atinge pentru a începe",
+  "home.v2.of_goal": "din obiectiv",
+  "home.v2.details": "Detalii",
+  "home.v2.week_avg": "kcal medie zilnică",
+  "home.v2.days_on_goal": "{count}/7 în obiectiv",
+  "home.v2.today_running": "azi, până acum",
+  "home.v2.goal_share": "{pct}% din obiectiv",
+  "home.v2.message": "Scrie-i Mayei",
+  "home.v2.protein_left": "Mai ai {value} g de proteine azi. Fă următoarea masă bogată în proteine.",
+  "home.v2.protein_done": "Ai atins obiectivul de proteine de azi. Bravo."
 }

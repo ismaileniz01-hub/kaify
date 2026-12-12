@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Log in om iconen te kopen.",
   "market.icon.error": "De aankoop is niet gelukt.",
   "market.icon.bought": "Icoon ontgrendeld. Pas het toe in de app.",
-  "arrival.tapToStart": "Tik om te beginnen"
+  "arrival.tapToStart": "Tik om te beginnen",
+  "home.v2.of_goal": "van doel",
+  "home.v2.details": "Details",
+  "home.v2.week_avg": "kcal daggemiddelde",
+  "home.v2.days_on_goal": "{count}/7 op doel",
+  "home.v2.today_running": "vandaag, tot nu toe",
+  "home.v2.goal_share": "{pct}% van doel",
+  "home.v2.message": "Stuur Maya een bericht",
+  "home.v2.protein_left": "Nog {value} g eiwit te gaan vandaag. Maak je volgende maaltijd eiwitrijk.",
+  "home.v2.protein_done": "Je hebt je eiwitdoel van vandaag gehaald. Goed bezig."
 }

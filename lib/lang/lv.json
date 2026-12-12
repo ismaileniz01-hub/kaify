@@ -1811,5 +1811,14 @@
   "market.icon.signin": "Piesakies, lai pirktu ikonas.",
   "market.icon.error": "Pirkums neizdevās.",
   "market.icon.bought": "Ikona atbloķēta. Lieto to lietotnē.",
-  "arrival.tapToStart": "Pieskaries, lai sāktu"
+  "arrival.tapToStart": "Pieskaries, lai sāktu",
+  "home.v2.of_goal": "no mērķa",
+  "home.v2.details": "Sīkāk",
+  "home.v2.week_avg": "kcal dienas vid.",
+  "home.v2.days_on_goal": "{count}/7 mērķī",
+  "home.v2.today_running": "šodien līdz šim",
+  "home.v2.goal_share": "{pct}% no mērķa",
+  "home.v2.message": "Raksti Maijai",
+  "home.v2.protein_left": "Šodien atlikuši {value} g olbaltumvielu. Nākamo maltīti izvēlies olbaltumvielām bagātu.",
+  "home.v2.protein_done": "Sasniedzi šodienas olbaltumvielu mērķi. Lieliski."
 }

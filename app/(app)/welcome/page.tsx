@@ -2,17 +2,22 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import type { CSSProperties } from "react";
 import { Flame, Settings, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
 import { HeaderMenu } from "@/components/navigation/HeaderMenu";
-import { CoachRow, HomeLinks, TodayFigures, TodayJobCard } from "@/components/welcome/home/HomeBlocks";
-import { KaiSays, QuickLog, useCoachInbox, useDaypart } from "@/components/welcome/home/HomeExtras";
-import { todayChecklist, weekStrip } from "@/lib/home/home-day";
+import {
+  BodyCard,
+  CalorieCard,
+  CoachCard,
+  HomeHero,
+  WeekCard,
+  splitGreeting,
+  useDaypart,
+  useHomeAnalytics,
+} from "@/components/welcome/home/HomeBoard";
 import { celebrate } from "@/components/app-ui/celebrate";
 import { useToast } from "@/components/ui/ToastProvider";
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
-import { DailyMotivationQuote } from "@/components/welcome/DailyMotivationQuote";
 import { useSession } from "@/lib/session-context";
 import { useCallback, useLayoutEffect, useState, useEffect } from "react";
 import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
@@ -80,8 +85,7 @@ function WelcomeContent() {
   } = useSession();
   const { toast } = useToast();
   const daypart = useDaypart();
-  const coachLines = useCoachInbox(isAuthenticated || isPreviewMode);
-  const [flameBurst, setFlameBurst] = useState(0);
+  const analytics = useHomeAnalytics(isAuthenticated);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -167,7 +171,7 @@ function WelcomeContent() {
   }, [lang]);
 
   // Kai's level follows the server; unlocking it here keeps the avatar current.
-  const { unlockedLevel, unlockLevel, avatar: kaiAvatar } = useKai();
+  const { unlockedLevel, unlockLevel } = useKai();
   useEffect(() => {
     if (home?.kaiLevel && home.kaiLevel > unlockedLevel) {
       unlockLevel(home.kaiLevel as 1 | 2 | 3 | 4);
@@ -178,24 +182,33 @@ function WelcomeContent() {
   const tip = home?.dailyTip?.trim() || t("home.tip.text");
   // Name and the time of day only after mount: the server has neither, and a
   // mismatch would make React rebuild the page.
-  const greeting = daypart
-    ? t(`home.greeting.${daypart}`, { name: displayName || "" })
-    : t("welcome.title", { name: "" });
-  const now = daypart ? new Date() : null;
-  const localToday = now
-    ? `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`
-    : null;
-  const week = now ? weekStrip(now, streak.lastCheckInDate, streak.currentStreak) : undefined;
-  const checklist =
-    home && now
-      ? todayChecklist({ checkedIn: streak.lastCheckInDate === localToday, today: home.today })
-      : undefined;
+  const greeting = splitGreeting(
+    daypart
+      ? t(`home.greeting.${daypart}`, { name: "{name}" })
+      : t("welcome.title", { name: "{name}" }),
+    daypart ? displayName || "" : "",
+  );
+
+  // Today's figures: the analysis bundle when it is in, home's own until then.
+  const day = analytics?.today ?? null;
+  const calorieGoal = day?.calorieGoal || home?.today?.calorieGoal || home?.goals.calorieGoal || 0;
+  const eaten = day?.caloriesConsumed ?? home?.today?.calories ?? 0;
+  const proteinG = day?.proteinG ?? home?.today?.proteinG ?? 0;
+  const proteinGoalG = day?.proteinGoalG ?? home?.today?.proteinGoalG ?? 0;
+  const proteinLeft = Math.max(Math.round(proteinGoalG - proteinG), 0);
+  const coachText =
+    proteinGoalG > 0 && (day || home?.today)
+      ? proteinLeft > 0
+        ? t("home.v2.protein_left", { value: proteinLeft })
+        : t("home.v2.protein_done")
+      : tip;
+  const waterGoal = day?.waterGoalLiters ?? home?.today?.waterGoalLiters ?? 0;
+  const workoutsTarget = day?.workoutsTarget ?? home?.goals.workoutsTarget ?? 0;
 
   const checkInHere = async () => {
     try {
       const result = await checkIn();
-      setFlameBurst((n) => n + 1);
-      celebrate(document.querySelector(".sk-risk__cta, .hm-pulse__flame"), {
+      celebrate(document.querySelector(".sk-risk__cta"), {
         colors: ["#ff8a3d", "#ffc861", "#ff5c61", "#ffffff"],
       });
       toast({ title: t("streak.checkin_success", { streak: result.currentStreak }), tone: "success" });
@@ -266,14 +279,7 @@ function WelcomeContent() {
         <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} tapHint={t("arrival.tapToStart")} onReveal={endArrival} />
       ) : null}
       <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
-        <section className="hm-intro ink-enter">
-          <p className="ink-meta hm-intro__date">{today ?? "\u00a0"}</p>
-          <h1 className="ink-title hm-greeting" key={daypart ?? "ssr"}>
-            {greeting.replace(/[\s,]+$/, "")}
-          </h1>
-          <p className="hm-intro__quote">
-            <DailyMotivationQuote serverQuote={home?.motivation} fallback={t("welcome.subtitle")} />
-          </p>
+        <HomeHero greeting={greeting} quote={home?.motivation?.trim() || t("welcome.subtitle")}>
           {isPreviewMode &&
             !isLoading &&
             !nativeHandoff &&
@@ -303,7 +309,7 @@ function WelcomeContent() {
               message={t("referral.welcome_banner", { code: pendingReferral })}
             />
           )}
-        </section>
+        </HomeHero>
 
         {isAuthenticated && <PendingGiftCard />}
 
@@ -344,21 +350,6 @@ function WelcomeContent() {
           </section>
         )}
 
-        <QuickLog />
-
-        {home ? (
-          <TodayJobCard job={home.todayJob} onSetGoals={() => setGoalsOpen(true)} checklist={checklist} />
-        ) : null}
-
-        <TodayFigures
-          stats={home?.stats ?? null}
-          steps={todaySteps}
-          today={home?.today}
-          week={week}
-          weekWorkouts={home?.weeklyReview.workouts}
-          flameBurst={flameBurst}
-        />
-
         {isAuthenticated && (
           <StreakAtRiskBanner
             currentStreak={streak.currentStreak}
@@ -368,33 +359,37 @@ function WelcomeContent() {
           />
         )}
 
-        <CoachRow lines={coachLines} />
+        {home ? (
+          <CalorieCard
+            eaten={eaten}
+            goal={calorieGoal}
+            macros={{ protein: proteinG, carbs: day?.carbsG ?? 0, fat: day?.fatG ?? 0 }}
+            macroGoals={{ protein: proteinGoalG, carbs: day?.carbsGoalG ?? 0, fat: day?.fatGoalG ?? 0 }}
+            ready={!holding}
+          />
+        ) : null}
 
-        <section className="ink-panel hm-notes ink-enter" style={{ "--i": 4 } as CSSProperties}>
-          <div className="hm-note">
-            <KaiSays avatar={kaiAvatar} label={t("home.tip")} text={tip} />
+        {analytics && analytics.calorieHistory.length > 0 ? (
+          <WeekCard days={analytics.calorieHistory} todayIso={analytics.today.entryDate} />
+        ) : null}
+
+        {home ? (
+          <div className="hb-pair">
+            <BodyCard
+              weightKg={day?.weightKg != null ? Number(day.weightKg) : null}
+              weightChangeKg={analytics?.weightTrendKg ?? null}
+              steps={todaySteps ?? home.stats.steps}
+              water={waterGoal > 0 ? { liters: day?.waterLiters ?? home.today?.waterLiters ?? 0, goal: waterGoal } : null}
+              workouts={
+                workoutsTarget > 0
+                  ? { done: analytics?.weekWorkoutsCompleted ?? home.weeklyReview.workouts, target: workoutsTarget }
+                  : null
+              }
+            />
+            <CoachCard text={coachText} />
           </div>
-          {home?.kaiFoodInsight ? (
-            <div className="hm-note">
-              <p className="ink-kicker an-tag">
-                <span className="ink-dot" data-coach="kai" />
-                {t("home.kai_food_title")}
-              </p>
-              <p className="hm-note__text">{home.kaiFoodInsight}</p>
-            </div>
-          ) : null}
-        </section>
-
-        <HomeLinks
-          links={[
-            {
-              href: "/analytics",
-              title: t("analytics.weekly_score.label"),
-              sub: t("analytics.weekly_score.goal_hint"),
-            },
-            { href: "/library", title: t("home.exercise_library"), sub: t("home.explore_exercises") },
-          ]}
-        />
+        ) : null}
+        <div className="hb-end" aria-hidden />
       </main>
 
       {/* Profil Modal */}
