@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rară",
   "market.rarity.legendary": "Legendară",
   "market.tab.gems": "Gemme",
-  "market.tab.effects": "Efecte"
+  "market.tab.effects": "Efecte",
+  "market.freezie.title": "Protecția seriei",
+  "market.freezie.desc": "Un freezie îți salvează seria în ziua pe care o ratezi. Poți avea cel mult {max}.",
+  "market.freezie.held": "Ai {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Economisești {gems} gemme",
+  "market.freezie.full": "Plin",
+  "market.freezie.bought": "+{count} freezie adăugat!",
+  "market.freezie.error": "Freezie nu a putut fi cumpărat. Încearcă din nou."
 }

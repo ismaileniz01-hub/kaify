@@ -1644,6 +1644,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      buy_freezies: {
+        Args: { p_user_id: string; p_offer: string; p_idempotency_key: string };
+        Returns: Json;
+      };
       mark_gem_purchase_refunded: {
         Args: { p_store: string; p_transaction_id: string };
         Returns: boolean;

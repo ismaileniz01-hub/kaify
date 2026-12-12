@@ -9,15 +9,16 @@
  * Counts every call in app/ and lib/ (not only lib/services), and any alias
  * import, so moving a call into a helper does not hide it.
  *
- * 2026-12-12 (K-120): +1 file / +1 call for gem-purchase.service.ts, which
- * credits App Store / Google Play gem packs through service-role-only RPCs.
+ * 2026-12-12 (K-120): +1 file for gem-purchase.service.ts, which credits
+ * App Store / Google Play gem packs through service-role-only RPCs; the call
+ * count stays, as market.service.ts now shares one call site.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const MAX_FILES = 67;
-const MAX_CALLS = 136;
+const MAX_CALLS = 135;
 const ROOT = process.cwd();
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

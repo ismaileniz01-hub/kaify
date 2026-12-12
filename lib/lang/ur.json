@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "نایاب",
   "market.rarity.legendary": "افسانوی",
   "market.tab.gems": "جواہر",
-  "market.tab.effects": "اثرات"
+  "market.tab.effects": "اثرات",
+  "market.freezie.title": "اسٹریک تحفظ",
+  "market.freezie.desc": "Freezie چھوٹے ہوئے دن آپ کی اسٹریک بچاتا ہے۔ آپ زیادہ سے زیادہ {max} رکھ سکتے ہیں۔",
+  "market.freezie.held": "آپ کے پاس {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} جواہر کی بچت",
+  "market.freezie.full": "بھرا ہوا",
+  "market.freezie.bought": "+{count} freezie شامل ہو گیا!",
+  "market.freezie.error": "Freezie نہیں خریدا جا سکا۔ دوبارہ کوشش کریں۔"
 }

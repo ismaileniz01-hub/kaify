@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Skaars",
   "market.rarity.legendary": "Legendaries",
   "market.tab.gems": "Juwele",
-  "market.tab.effects": "Effekte"
+  "market.tab.effects": "Effekte",
+  "market.freezie.title": "Reeksbeskerming",
+  "market.freezie.desc": "'n Freezie red jou reeks op 'n dag wat jy mis. Jy kan tot {max} hou.",
+  "market.freezie.held": "{count}/{max} in besit",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Spaar {gems} juwele",
+  "market.freezie.full": "Vol",
+  "market.freezie.bought": "+{count} freezie bygevoeg!",
+  "market.freezie.error": "Kon nie die freezie koop nie. Probeer weer."
 }

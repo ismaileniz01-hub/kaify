@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rijetka",
   "market.rarity.legendary": "Legendarna",
   "market.tab.gems": "Dragulji",
-  "market.tab.effects": "Efekti"
+  "market.tab.effects": "Efekti",
+  "market.freezie.title": "Zaštita niza",
+  "market.freezie.desc": "Freezie čuva tvoj niz na dan koji propustiš. Možeš imati najviše {max}.",
+  "market.freezie.held": "Imaš {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Uštedi {gems} dragulja",
+  "market.freezie.full": "Puno",
+  "market.freezie.bought": "+{count} freezie dodano!",
+  "market.freezie.error": "Freezie nije kupljen. Pokušaj ponovno."
 }

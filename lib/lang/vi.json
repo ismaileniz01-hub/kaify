@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Hiếm",
   "market.rarity.legendary": "Huyền thoại",
   "market.tab.gems": "Đá quý",
-  "market.tab.effects": "Hiệu ứng"
+  "market.tab.effects": "Hiệu ứng",
+  "market.freezie.title": "Bảo vệ chuỗi",
+  "market.freezie.desc": "Freezie giữ chuỗi của bạn vào ngày bạn bỏ lỡ. Bạn có thể giữ tối đa {max}.",
+  "market.freezie.held": "Đang có {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Tiết kiệm {gems} đá quý",
+  "market.freezie.full": "Đầy",
+  "market.freezie.bought": "Đã thêm +{count} freezie!",
+  "market.freezie.error": "Không mua được freezie. Hãy thử lại."
 }

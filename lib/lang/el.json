@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Σπάνια",
   "market.rarity.legendary": "Θρυλική",
   "market.tab.gems": "Λίθοι",
-  "market.tab.effects": "Εφέ"
+  "market.tab.effects": "Εφέ",
+  "market.freezie.title": "Προστασία σερί",
+  "market.freezie.desc": "Το Freezie σώζει το σερί σου τη μέρα που θα χάσεις. Μπορείς να έχεις έως {max}.",
+  "market.freezie.held": "Έχεις {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Κέρδισε {gems} λίθους",
+  "market.freezie.full": "Γεμάτο",
+  "market.freezie.bought": "+{count} freezie προστέθηκαν!",
+  "market.freezie.error": "Η αγορά του freezie απέτυχε. Δοκίμασε ξανά."
 }

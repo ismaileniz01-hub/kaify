@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Haruldane",
   "market.rarity.legendary": "Legendaarne",
   "market.tab.gems": "Kalliskivid",
-  "market.tab.effects": "Efektid"
+  "market.tab.effects": "Efektid",
+  "market.freezie.title": "Seeria kaitse",
+  "market.freezie.desc": "Freezie päästab su seeria päeval, mil vahele jätad. Saad hoida kuni {max}.",
+  "market.freezie.held": "Sul on {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Säästa {gems} kalliskivi",
+  "market.freezie.full": "Täis",
+  "market.freezie.bought": "+{count} freezie lisatud!",
+  "market.freezie.error": "Freezie ostmine ebaõnnestus. Proovi uuesti."
 }

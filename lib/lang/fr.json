@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rare",
   "market.rarity.legendary": "Légendaire",
   "market.tab.gems": "Gemmes",
-  "market.tab.effects": "Effets"
+  "market.tab.effects": "Effets",
+  "market.freezie.title": "Protection de série",
+  "market.freezie.desc": "Un freezie sauve ta série un jour où tu rates. Tu peux en garder {max} au maximum.",
+  "market.freezie.held": "{count}/{max} en réserve",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} gemmes économisées",
+  "market.freezie.full": "Plein",
+  "market.freezie.bought": "+{count} freezie ajouté !",
+  "market.freezie.error": "Impossible d'acheter le freezie. Réessaie."
 }

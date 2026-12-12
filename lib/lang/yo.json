@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Ṣọ̀wọ́n",
   "market.rarity.legendary": "Àròsọ",
   "market.tab.gems": "Òkúta",
-  "market.tab.effects": "Ipa"
+  "market.tab.effects": "Ipa",
+  "market.freezie.title": "Ààbò ìtẹ̀léra",
+  "market.freezie.desc": "Freezie ń dáàbò bo ìtẹ̀léra rẹ ní ọjọ́ tí o bá pàdánù. O lè ní tó {max}.",
+  "market.freezie.held": "O ní {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Fi òkúta {gems} pamọ́",
+  "market.freezie.full": "Ó ti kún",
+  "market.freezie.bought": "A ti fi freezie +{count} kún un!",
+  "market.freezie.error": "A kò lè ra freezie. Gbìyànjú lẹ́ẹ̀kan sí i."
 }

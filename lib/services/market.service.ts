@@ -9,6 +9,11 @@ import { createDomainEvent } from "@/lib/events/types";
 import { emitDomainEvent } from "@/lib/events/emit";
 import { invalidateSessionSliceCaches } from "@/lib/cache/invalidate";
 
+/** Purchases run service-role-only RPCs (purchase_market_item, buy_freezies). */
+function serviceDb() {
+  return createAdminSupabaseClient();
+}
+
 export type MarketItemDTO = {
   id: string;
   nameKey: string;
@@ -85,7 +90,7 @@ export async function purchaseMarketItem(
   userId: string,
   itemId: string,
 ): Promise<{ balance: number; itemId: string; activeAura: string }> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceDb();
   const idempotencyKey = `market:${userId}:${itemId}`;
 
   const { data, error } = await admin.rpc("purchase_market_item", {
@@ -120,7 +125,7 @@ export async function applyMarketAura(
   userId: string,
   itemId: string,
 ): Promise<{ activeAura: string }> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceDb();
 
   const { data: owned } = await admin
     .from("user_market_inventory")
@@ -148,4 +153,30 @@ export async function applyMarketAura(
       : itemId;
 
   return { activeAura };
+}
+
+export type FreezieOffer = "single" | "triple";
+
+/**
+ * Buys freezies with gems (K-121). The offer's price and count live in the
+ * database function; `attemptKey` names this purchase attempt, so a retry
+ * charges and grants once.
+ */
+export async function buyFreezies(
+  userId: string,
+  offer: FreezieOffer,
+  attemptKey: string,
+): Promise<{ gemBalance: number; freezieBalance: number }> {
+  const { data, error } = await serviceDb().rpc("buy_freezies", {
+    p_user_id: userId,
+    p_offer: offer,
+    p_idempotency_key: `freezie:${userId}:${attemptKey}`,
+  });
+  if (error) mapRpcError(error, "[market.service] buy_freezies", "The purchase failed.");
+  const result = (data ?? {}) as { gem_balance?: number; freezie_balance?: number };
+  void invalidateSessionSliceCaches(userId).catch(() => undefined);
+  return {
+    gemBalance: Number(result.gem_balance ?? 0),
+    freezieBalance: Number(result.freezie_balance ?? 0),
+  };
 }

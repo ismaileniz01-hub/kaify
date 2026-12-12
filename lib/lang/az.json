@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Nadir",
   "market.rarity.legendary": "Əfsanəvi",
   "market.tab.gems": "Daşlar",
-  "market.tab.effects": "Effektlər"
+  "market.tab.effects": "Effektlər",
+  "market.freezie.title": "Seriya qoruması",
+  "market.freezie.desc": "Freezie buraxdığın gündə seriyanı qoruyur. Ən çox {max} saxlaya bilərsən.",
+  "market.freezie.held": "Səndə {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} daş qənaət",
+  "market.freezie.full": "Dolu",
+  "market.freezie.bought": "+{count} freezie əlavə olundu!",
+  "market.freezie.error": "Freezie alınmadı. Yenidən cəhd et."
 }

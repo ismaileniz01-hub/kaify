@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Редкая",
   "market.rarity.legendary": "Легендарная",
   "market.tab.gems": "Самоцветы",
-  "market.tab.effects": "Эффекты"
+  "market.tab.effects": "Эффекты",
+  "market.freezie.title": "Защита серии",
+  "market.freezie.desc": "Freezie сохраняет серию в пропущенный день. Можно держать до {max}.",
+  "market.freezie.held": "У тебя {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Экономия {gems} самоцветов",
+  "market.freezie.full": "Заполнено",
+  "market.freezie.bought": "+{count} freezie добавлено!",
+  "market.freezie.error": "Не удалось купить freezie. Попробуй ещё раз."
 }

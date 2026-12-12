@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "کمیاب",
   "market.rarity.legendary": "افسانه‌ای",
   "market.tab.gems": "جواهر",
-  "market.tab.effects": "افکت‌ها"
+  "market.tab.effects": "افکت‌ها",
+  "market.freezie.title": "محافظت از زنجیره",
+  "market.freezie.desc": "Freezie زنجیره‌ات را در روزی که جا بیندازی حفظ می‌کند. حداکثر {max} تا می‌توانی داشته باشی.",
+  "market.freezie.held": "داری {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} جواهر صرفه‌جویی",
+  "market.freezie.full": "پر",
+  "market.freezie.bought": "+{count} freezie اضافه شد!",
+  "market.freezie.error": "خرید freezie انجام نشد. دوباره تلاش کن."
 }

@@ -41,6 +41,7 @@ export const API_V1_ROUTES = [
   "/api/v1/market",
   "/api/v1/market/purchase",
   "/api/v1/market/chest",
+  "/api/v1/market/freezies",
   "/api/v1/analytics",
   "/api/v1/analytics/confirm",
   "/api/v1/analytics/goals",

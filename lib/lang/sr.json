@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Ретка",
   "market.rarity.legendary": "Легендарна",
   "market.tab.gems": "Драгуљи",
-  "market.tab.effects": "Ефекти"
+  "market.tab.effects": "Ефекти",
+  "market.freezie.title": "Заштита низа",
+  "market.freezie.desc": "Freezie чува твој низ на дан који пропустиш. Можеш имати највише {max}.",
+  "market.freezie.held": "Имаш {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Уштеди {gems} драгуља",
+  "market.freezie.full": "Пуно",
+  "market.freezie.bought": "+{count} freezie додато!",
+  "market.freezie.error": "Freezie није купљен. Покушај поново."
 }

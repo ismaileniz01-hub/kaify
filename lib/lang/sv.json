@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Sällsynt",
   "market.rarity.legendary": "Legendarisk",
   "market.tab.gems": "Ädelstenar",
-  "market.tab.effects": "Effekter"
+  "market.tab.effects": "Effekter",
+  "market.freezie.title": "Sviteskydd",
+  "market.freezie.desc": "En freezie räddar din svit en dag du missar. Du kan ha upp till {max}.",
+  "market.freezie.held": "{count}/{max} i förråd",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Spara {gems} ädelstenar",
+  "market.freezie.full": "Fullt",
+  "market.freezie.bought": "+{count} freezie tillagd!",
+  "market.freezie.error": "Det gick inte att köpa freezien. Försök igen."
 }

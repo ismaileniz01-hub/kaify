@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rari",
   "market.rarity.legendary": "Leġġendarja",
   "market.tab.gems": "Ħaġar prezzjuż",
-  "market.tab.effects": "Effetti"
+  "market.tab.effects": "Effetti",
+  "market.freezie.title": "Protezzjoni tas-sensiela",
+  "market.freezie.desc": "Freezie jsalva s-sensiela tiegħek f'jum li taqbeż. Tista' żżomm sa {max}.",
+  "market.freezie.held": "Għandek {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Iffranka {gems} ħaġar",
+  "market.freezie.full": "Mimli",
+  "market.freezie.bought": "+{count} freezie miżjud!",
+  "market.freezie.error": "Ma setax jinxtara l-freezie. Erġa' pprova."
 }

@@ -1780,5 +1780,13 @@
   "market.rarity.rare": "Rare",
   "market.rarity.legendary": "Legendary",
   "market.tab.gems": "Gems",
-  "market.tab.effects": "Effects"
+  "market.tab.effects": "Effects",
+  "market.freezie.title": "Streak protection",
+  "market.freezie.desc": "A freezie saves your streak on a day you miss. You can hold up to {max}.",
+  "market.freezie.held": "{count}/{max} held",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Save {gems} gems",
+  "market.freezie.full": "Full",
+  "market.freezie.bought": "+{count} freezie added!",
+  "market.freezie.error": "Couldn't buy the freezie. Try again."
 }

@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Reta",
   "market.rarity.legendary": "Legendinė",
   "market.tab.gems": "Brangakmeniai",
-  "market.tab.effects": "Efektai"
+  "market.tab.effects": "Efektai",
+  "market.freezie.title": "Serijos apsauga",
+  "market.freezie.desc": "Freezie išsaugo seriją dieną, kurią praleidi. Gali turėti iki {max}.",
+  "market.freezie.held": "Turi {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Sutaupyk {gems} brangakmenių",
+  "market.freezie.full": "Pilna",
+  "market.freezie.bought": "Pridėta +{count} freezie!",
+  "market.freezie.error": "Nepavyko nupirkti freezie. Bandyk dar kartą."
 }

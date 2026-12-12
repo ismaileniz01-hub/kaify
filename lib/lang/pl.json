@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rzadka",
   "market.rarity.legendary": "Legendarna",
   "market.tab.gems": "Klejnoty",
-  "market.tab.effects": "Efekty"
+  "market.tab.effects": "Efekty",
+  "market.freezie.title": "Ochrona serii",
+  "market.freezie.desc": "Freezie ratuje serię w dniu, który opuścisz. Możesz mieć najwyżej {max}.",
+  "market.freezie.held": "Masz {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Oszczędzasz {gems} klejnotów",
+  "market.freezie.full": "Pełno",
+  "market.freezie.bought": "Dodano +{count} freezie!",
+  "market.freezie.error": "Nie udało się kupić freezie. Spróbuj ponownie."
 }

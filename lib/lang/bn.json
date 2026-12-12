@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "বিরল",
   "market.rarity.legendary": "কিংবদন্তি",
   "market.tab.gems": "রত্ন",
-  "market.tab.effects": "ইফেক্ট"
+  "market.tab.effects": "ইফেক্ট",
+  "market.freezie.title": "স্ট্রিক সুরক্ষা",
+  "market.freezie.desc": "কোনো দিন মিস করলে Freezie আপনার স্ট্রিক বাঁচায়। সর্বোচ্চ {max}টি রাখতে পারবেন।",
+  "market.freezie.held": "আছে {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} রত্ন সাশ্রয়",
+  "market.freezie.full": "পূর্ণ",
+  "market.freezie.bought": "+{count} freezie যোগ হয়েছে!",
+  "market.freezie.error": "Freezie কেনা যায়নি। আবার চেষ্টা করুন।"
 }

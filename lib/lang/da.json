@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Sjælden",
   "market.rarity.legendary": "Legendarisk",
   "market.tab.gems": "Ædelsten",
-  "market.tab.effects": "Effekter"
+  "market.tab.effects": "Effekter",
+  "market.freezie.title": "Stribebeskyttelse",
+  "market.freezie.desc": "En freezie redder din stribe på en dag, du misser. Du kan have op til {max}.",
+  "market.freezie.held": "{count}/{max} i beholdning",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Spar {gems} ædelsten",
+  "market.freezie.full": "Fuld",
+  "market.freezie.bought": "+{count} freezie tilføjet!",
+  "market.freezie.error": "Kunne ikke købe freezien. Prøv igen."
 }

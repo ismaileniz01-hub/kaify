@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Сирек",
   "market.rarity.legendary": "Аңыздық",
   "market.tab.gems": "Асыл тастар",
-  "market.tab.effects": "Эффектілер"
+  "market.tab.effects": "Эффектілер",
+  "market.freezie.title": "Серияны қорғау",
+  "market.freezie.desc": "Freezie өткізіп алған күні серияңды сақтайды. Ең көбі {max} ұстай аласың.",
+  "market.freezie.held": "Сенде {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} тас үнемдейсің",
+  "market.freezie.full": "Толы",
+  "market.freezie.bought": "+{count} freezie қосылды!",
+  "market.freezie.error": "Freezie сатып алынбады. Қайта көр."
 }

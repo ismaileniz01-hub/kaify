@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Vzácná",
   "market.rarity.legendary": "Legendární",
   "market.tab.gems": "Drahokamy",
-  "market.tab.effects": "Efekty"
+  "market.tab.effects": "Efekty",
+  "market.freezie.title": "Ochrana série",
+  "market.freezie.desc": "Freezie ti zachrání sérii v den, kdy vynecháš. Můžeš mít nejvýš {max}.",
+  "market.freezie.held": "Máš {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Ušetříš {gems} drahokamů",
+  "market.freezie.full": "Plno",
+  "market.freezie.bought": "+{count} freezie přidáno!",
+  "market.freezie.error": "Freezie se nepodařilo koupit. Zkus to znovu."
 }

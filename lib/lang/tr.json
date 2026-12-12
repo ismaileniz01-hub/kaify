@@ -1785,5 +1785,13 @@
   "market.rarity.rare": "Nadir",
   "market.rarity.legendary": "Efsanevi",
   "market.tab.gems": "Gemler",
-  "market.tab.effects": "Efektler"
+  "market.tab.effects": "Efektler",
+  "market.freezie.title": "Seri koruması",
+  "market.freezie.desc": "Freezie, kaçırdığın bir günde serini korur. En fazla {max} tane tutabilirsin.",
+  "market.freezie.held": "Elinde {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} gem tasarruf",
+  "market.freezie.full": "Dolu",
+  "market.freezie.bought": "+{count} freezie eklendi!",
+  "market.freezie.error": "Freezie alınamadı. Tekrar dene."
 }

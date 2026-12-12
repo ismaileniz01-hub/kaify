@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Reta",
   "market.rarity.legendary": "Leģendāra",
   "market.tab.gems": "Dārgakmeņi",
-  "market.tab.effects": "Efekti"
+  "market.tab.effects": "Efekti",
+  "market.freezie.title": "Sērijas aizsardzība",
+  "market.freezie.desc": "Freezie saglabā sēriju dienā, kuru izlaid. Vari turēt līdz {max}.",
+  "market.freezie.held": "Tev ir {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Ietaupi {gems} dārgakmeņus",
+  "market.freezie.full": "Pilns",
+  "market.freezie.bought": "Pievienots +{count} freezie!",
+  "market.freezie.error": "Neizdevās nopirkt freezie. Mēģini vēlreiz."
 }

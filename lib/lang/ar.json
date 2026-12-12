@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "نادر",
   "market.rarity.legendary": "أسطوري",
   "market.tab.gems": "الجواهر",
-  "market.tab.effects": "التأثيرات"
+  "market.tab.effects": "التأثيرات",
+  "market.freezie.title": "حماية السلسلة",
+  "market.freezie.desc": "تحمي Freezie سلسلتك في يوم تفوّته. يمكنك الاحتفاظ بـ {max} كحد أقصى.",
+  "market.freezie.held": "لديك {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "وفّر {gems} جوهرة",
+  "market.freezie.full": "ممتلئ",
+  "market.freezie.bought": "تمت إضافة {count} Freezie!",
+  "market.freezie.error": "تعذّر شراء Freezie. حاول مرة أخرى."
 }

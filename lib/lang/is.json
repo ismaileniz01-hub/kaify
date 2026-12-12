@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Sjaldgæf",
   "market.rarity.legendary": "Goðsagnakennd",
   "market.tab.gems": "Gimsteinar",
-  "market.tab.effects": "Áhrif"
+  "market.tab.effects": "Áhrif",
+  "market.freezie.title": "Rununarvörn",
+  "market.freezie.desc": "Freezie bjargar rununni á degi sem þú missir af. Þú getur átt allt að {max}.",
+  "market.freezie.held": "Átt {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Sparaðu {gems} gimsteina",
+  "market.freezie.full": "Fullt",
+  "market.freezie.bought": "+{count} freezie bætt við!",
+  "market.freezie.error": "Ekki tókst að kaupa freezie. Reyndu aftur."
 }

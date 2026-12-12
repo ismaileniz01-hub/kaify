@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "दुर्लभ",
   "market.rarity.legendary": "महान",
   "market.tab.gems": "रत्न",
-  "market.tab.effects": "इफ़ेक्ट"
+  "market.tab.effects": "इफ़ेक्ट",
+  "market.freezie.title": "स्ट्रीक सुरक्षा",
+  "market.freezie.desc": "Freezie छूटे हुए दिन आपकी स्ट्रीक बचाता है। आप अधिकतम {max} रख सकते हैं।",
+  "market.freezie.held": "आपके पास {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} रत्न बचाएँ",
+  "market.freezie.full": "भरा हुआ",
+  "market.freezie.bought": "+{count} freezie जोड़ा गया!",
+  "market.freezie.error": "Freezie नहीं ख़रीदा जा सका। फिर कोशिश करें।"
 }

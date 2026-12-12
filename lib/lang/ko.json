@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "희귀",
   "market.rarity.legendary": "전설",
   "market.tab.gems": "보석",
-  "market.tab.effects": "이펙트"
+  "market.tab.effects": "이펙트",
+  "market.freezie.title": "연속 기록 보호",
+  "market.freezie.desc": "Freezie는 빠진 날의 연속 기록을 지켜줘요. 최대 {max}개까지 가질 수 있어요.",
+  "market.freezie.held": "보유 {count}/{max}",
+  "market.freezie.count": "Freezie ×{count}",
+  "market.freezie.save": "보석 {gems}개 절약",
+  "market.freezie.full": "가득 참",
+  "market.freezie.bought": "Freezie +{count}개 추가!",
+  "market.freezie.error": "Freezie를 구매하지 못했어요. 다시 시도하세요."
 }

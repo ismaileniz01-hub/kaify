@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "נדירה",
   "market.rarity.legendary": "אגדית",
   "market.tab.gems": "אבני חן",
-  "market.tab.effects": "אפקטים"
+  "market.tab.effects": "אפקטים",
+  "market.freezie.title": "הגנת רצף",
+  "market.freezie.desc": "Freezie שומר על הרצף ביום שפספסת. אפשר להחזיק עד {max}.",
+  "market.freezie.held": "יש לך {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "חסוך {gems} אבני חן",
+  "market.freezie.full": "מלא",
+  "market.freezie.bought": "נוספו {count} freezie!",
+  "market.freezie.error": "לא ניתן לקנות freezie. נסה שוב."
 }

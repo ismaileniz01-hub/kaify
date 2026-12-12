@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Langka",
   "market.rarity.legendary": "Legendaris",
   "market.tab.gems": "Permata",
-  "market.tab.effects": "Efek"
+  "market.tab.effects": "Efek",
+  "market.freezie.title": "Perlindungan streak",
+  "market.freezie.desc": "Freezie menyelamatkan streak-mu di hari yang terlewat. Kamu bisa menyimpan hingga {max}.",
+  "market.freezie.held": "Punya {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Hemat {gems} permata",
+  "market.freezie.full": "Penuh",
+  "market.freezie.bought": "+{count} freezie ditambahkan!",
+  "market.freezie.error": "Gagal membeli freezie. Coba lagi."
 }

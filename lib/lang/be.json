@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Рэдкая",
   "market.rarity.legendary": "Легендарная",
   "market.tab.gems": "Самацветы",
-  "market.tab.effects": "Эфекты"
+  "market.tab.effects": "Эфекты",
+  "market.freezie.title": "Абарона серыі",
+  "market.freezie.desc": "Freezie захоўвае серыю ў дзень, які ты прапусціў. Можна мець да {max}.",
+  "market.freezie.held": "У цябе {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Эканомія {gems} самацветаў",
+  "market.freezie.full": "Поўна",
+  "market.freezie.bought": "+{count} freezie дададзена!",
+  "market.freezie.error": "Не ўдалося купіць freezie. Паспрабуй яшчэ раз."
 }

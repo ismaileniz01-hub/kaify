@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Rara",
   "market.rarity.legendary": "Legendaria",
   "market.tab.gems": "Gemas",
-  "market.tab.effects": "Efectos"
+  "market.tab.effects": "Efectos",
+  "market.freezie.title": "Protección de racha",
+  "market.freezie.desc": "Un freezie salva tu racha el día que faltes. Puedes tener hasta {max}.",
+  "market.freezie.held": "Tienes {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Ahorra {gems} gemas",
+  "market.freezie.full": "Lleno",
+  "market.freezie.bought": "¡+{count} freezie agregado!",
+  "market.freezie.error": "No se pudo comprar el freezie. Inténtalo de nuevo."
 }

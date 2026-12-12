@@ -658,3 +658,120 @@
     box-shadow: 0 0 0 3px rgb(124 196 255 / 0.28), 0 0 24px rgb(124 196 255 / 0.25);
   }
 }
+
+/* --------------------------------------------------------------- freezies */
+
+.mk-freeze {
+  padding: 1rem;
+  border: 1px solid rgb(124 196 255 / 0.3);
+  border-radius: 1.5rem;
+  background:
+    radial-gradient(80% 90% at 100% 0%, rgb(124 196 255 / 0.22), transparent 65%),
+    linear-gradient(160deg, #0f1a33, #0c0a1e 70%);
+}
+
+.mk-freeze__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.mk-freeze__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.mk-freeze__title svg {
+  color: #9fd6ff;
+}
+
+.mk-freeze__desc {
+  margin-top: 0.25rem;
+  color: rgb(207 232 255 / 0.7);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+.mk-freeze__held {
+  flex: none;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(124 196 255 / 0.14);
+  color: #cfe8ff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-freeze__offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin-top: 0.875rem;
+}
+
+.mk-freeze__offer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.75rem 0.625rem 0.625rem;
+  border: 1px solid rgb(124 196 255 / 0.22);
+  border-radius: 1.125rem;
+  background: rgb(255 255 255 / 0.03);
+}
+
+.mk-freeze__flakes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.25rem;
+}
+
+.mk-freeze__flake {
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-inline: -0.375rem;
+  color: #bfe6ff;
+  filter: drop-shadow(0 0 10px rgb(124 196 255 / 0.7));
+}
+
+.mk-freeze__count {
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 800;
+}
+
+.mk-freeze__offer .mk-pack__bonus {
+  margin-top: 0.25rem;
+}
+
+.mk-aura__btn[data-kind="freeze"] {
+  background: linear-gradient(180deg, #7cc4ff, #2563eb);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 3px 0 #1e3a8a;
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-freeze__flake {
+    animation: mk-flake 6s linear calc(var(--n) * -1.4s) infinite;
+  }
+}
+
+@keyframes mk-flake {
+  0% {
+    rotate: 0deg;
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+  100% {
+    rotate: 360deg;
+    translate: 0 0;
+  }
+}

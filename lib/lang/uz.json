@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Noyob",
   "market.rarity.legendary": "Afsonaviy",
   "market.tab.gems": "Toshlar",
-  "market.tab.effects": "Effektlar"
+  "market.tab.effects": "Effektlar",
+  "market.freezie.title": "Seriya himoyasi",
+  "market.freezie.desc": "Freezie o'tkazib yuborgan kuningda seriyangni saqlaydi. Ko'pi bilan {max} ta saqlay olasan.",
+  "market.freezie.held": "Sizda {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} tosh tejaysan",
+  "market.freezie.full": "To'la",
+  "market.freezie.bought": "+{count} freezie qo'shildi!",
+  "market.freezie.error": "Freezie sotib olinmadi. Qayta urinib ko'r."
 }

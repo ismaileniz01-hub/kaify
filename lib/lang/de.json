@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Selten",
   "market.rarity.legendary": "Legendär",
   "market.tab.gems": "Edelsteine",
-  "market.tab.effects": "Effekte"
+  "market.tab.effects": "Effekte",
+  "market.freezie.title": "Serienschutz",
+  "market.freezie.desc": "Ein Freezie rettet deine Serie an einem verpassten Tag. Du kannst bis zu {max} haben.",
+  "market.freezie.held": "{count}/{max} im Besitz",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Spare {gems} Edelsteine",
+  "market.freezie.full": "Voll",
+  "market.freezie.bought": "+{count} Freezie hinzugefügt!",
+  "market.freezie.error": "Freezie konnte nicht gekauft werden. Versuch es noch einmal."
 }

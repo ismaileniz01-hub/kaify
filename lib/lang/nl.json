@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Zeldzaam",
   "market.rarity.legendary": "Legendarisch",
   "market.tab.gems": "Edelstenen",
-  "market.tab.effects": "Effecten"
+  "market.tab.effects": "Effecten",
+  "market.freezie.title": "Reeksbescherming",
+  "market.freezie.desc": "Een freezie redt je reeks op een dag die je mist. Je kunt er maximaal {max} hebben.",
+  "market.freezie.held": "{count}/{max} in bezit",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Bespaar {gems} edelstenen",
+  "market.freezie.full": "Vol",
+  "market.freezie.bought": "+{count} freezie toegevoegd!",
+  "market.freezie.error": "Freezie kopen lukte niet. Probeer het opnieuw."
 }

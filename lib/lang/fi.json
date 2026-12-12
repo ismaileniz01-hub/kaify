@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Harvinainen",
   "market.rarity.legendary": "Legendaarinen",
   "market.tab.gems": "Jalokivet",
-  "market.tab.effects": "Efektit"
+  "market.tab.effects": "Efektit",
+  "market.freezie.title": "Putken suoja",
+  "market.freezie.desc": "Freezie pelastaa putkesi päivänä, jonka missaat. Voit pitää enintään {max}.",
+  "market.freezie.held": "Sinulla {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Säästä {gems} jalokiveä",
+  "market.freezie.full": "Täynnä",
+  "market.freezie.bought": "+{count} freezie lisätty!",
+  "market.freezie.error": "Freezien osto epäonnistui. Yritä uudelleen."
 }

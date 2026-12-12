@@ -180,3 +180,21 @@ describe("POST /api/webhooks/revenuecat", () => {
     expect(rpc).not.toHaveBeenCalled();
   });
 });
+
+describe("freezies for gems (K-121)", () => {
+  it("the market shows the same offers and limit the database charges", async () => {
+    const { readFileSync } = await import("node:fs");
+    const { FREEZIE_OFFERS, FREEZIE_MAX_HELD } = await import("@/components/market/store/FreezieShelf");
+    const sql = readFileSync("supabase/migrations/20261212130000_k121_buy_freezies_with_gems.sql", "utf8");
+    for (const offer of FREEZIE_OFFERS) {
+      expect(sql).toContain(`when '${offer.id}' then v_count := ${offer.count}; v_price := ${offer.price};`);
+    }
+    expect(sql).toContain(`c_max_held   constant integer := ${FREEZIE_MAX_HELD};`);
+  });
+
+  it("a bundle is cheaper per freezie than buying one at a time", async () => {
+    const { FREEZIE_OFFERS } = await import("@/components/market/store/FreezieShelf");
+    const [single, triple] = FREEZIE_OFFERS;
+    expect(triple.price / triple.count).toBeLessThan(single.price / single.count);
+  });
+});

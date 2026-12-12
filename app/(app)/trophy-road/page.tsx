@@ -19,6 +19,7 @@ import {
   type StoreTab,
 } from "@/components/market/store/StoreParts";
 import { GemPacks, type PackOutcome } from "@/components/market/store/GemPacks";
+import { FreezieShelf, FREEZIE_OFFERS, type FreezieOfferId } from "@/components/market/store/FreezieShelf";
 import { celebrate } from "@/components/app-ui/celebrate";
 import { useToast } from "@/components/ui/ToastProvider";
 import { formatNumber } from "@/lib/i18n/format";
@@ -206,6 +207,35 @@ export default function MarketPage() {
     onApply: () => void handleApply(effect),
   });
 
+  const [buyingFreezie, setBuyingFreezie] = useState<FreezieOfferId | null>(null);
+  const handleBuyFreezies = async (offerId: FreezieOfferId) => {
+    const offer = FREEZIE_OFFERS.find((o) => o.id === offerId);
+    if (!offer) return;
+    if (gemState.balance < offer.price) {
+      openTab("gems", true);
+      return;
+    }
+    setBuyingFreezie(offerId);
+    void hapticImpact("medium");
+    try {
+      await apiPost<{ gemBalance: number; freezieBalance: number }>("/api/market/freezies", {
+        offer: offerId,
+      });
+      await Promise.all([refreshBalance?.(), refreshSession()]);
+      celebrate(document.querySelector(".mk-freeze"), {
+        colors: ["#bfe6ff", "#7cc4ff", "#ffffff", "#a98bff"],
+        count: 36,
+      });
+      toast({ title: t("market.freezie.bought", { count: offer.count }), tone: "success" });
+      void hapticNotification("success");
+    } catch (err) {
+      toast({ title: errorToMessage(err, t) || t("market.freezie.error"), tone: "error" });
+      void hapticNotification("error");
+    } finally {
+      setBuyingFreezie(null);
+    }
+  };
+
   const onPackOutcome = (outcome: PackOutcome) => {
     if (outcome.kind === "error") {
       toast({ title: t("market.gems.error"), tone: "error" });
@@ -337,6 +367,15 @@ export default function MarketPage() {
           hidden={tab !== "effects"}
           className="mk-panel"
         >
+          {isAuthenticated ? (
+            <FreezieShelf
+              held={streak.freezieBalance ?? 0}
+              balance={gemState.balance}
+              busy={buyingFreezie}
+              onBuy={(offer) => void handleBuyFreezies(offer)}
+            />
+          ) : null}
+
           {showGridSkeleton ? (
             <section
               className="market-section"

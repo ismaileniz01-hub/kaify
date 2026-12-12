@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Ретка",
   "market.rarity.legendary": "Легендарна",
   "market.tab.gems": "Камења",
-  "market.tab.effects": "Ефекти"
+  "market.tab.effects": "Ефекти",
+  "market.freezie.title": "Заштита на серијата",
+  "market.freezie.desc": "Freezie ја чува серијата на ден што ќе го пропуштиш. Можеш да имаш најмногу {max}.",
+  "market.freezie.held": "Имаш {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Заштеди {gems} камења",
+  "market.freezie.full": "Полно",
+  "market.freezie.bought": "+{count} freezie додадени!",
+  "market.freezie.error": "Freezie не можеше да се купи. Обиди се повторно."
 }

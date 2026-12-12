@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Ritka",
   "market.rarity.legendary": "Legendás",
   "market.tab.gems": "Drágakövek",
-  "market.tab.effects": "Effektek"
+  "market.tab.effects": "Effektek",
+  "market.freezie.title": "Sorozatvédelem",
+  "market.freezie.desc": "A freezie megmenti a sorozatod egy kihagyott napon. Legfeljebb {max} lehet nálad.",
+  "market.freezie.held": "Nálad: {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "{gems} drágakő megtakarítás",
+  "market.freezie.full": "Tele",
+  "market.freezie.bought": "+{count} freezie hozzáadva!",
+  "market.freezie.error": "Nem sikerült megvenni a freezie-t. Próbáld újra."
 }

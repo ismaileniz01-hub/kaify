@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Рідкісна",
   "market.rarity.legendary": "Легендарна",
   "market.tab.gems": "Самоцвіти",
-  "market.tab.effects": "Ефекти"
+  "market.tab.effects": "Ефекти",
+  "market.freezie.title": "Захист серії",
+  "market.freezie.desc": "Freezie зберігає серію в пропущений день. Можна мати до {max}.",
+  "market.freezie.held": "У тебе {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Економія {gems} самоцвітів",
+  "market.freezie.full": "Заповнено",
+  "market.freezie.bought": "+{count} freezie додано!",
+  "market.freezie.error": "Не вдалося купити freezie. Спробуй ще раз."
 }

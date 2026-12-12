@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "Sjelden",
   "market.rarity.legendary": "Legendarisk",
   "market.tab.gems": "Edelsteiner",
-  "market.tab.effects": "Effekter"
+  "market.tab.effects": "Effekter",
+  "market.freezie.title": "Rekkebeskyttelse",
+  "market.freezie.desc": "En freezie redder rekken din på en dag du går glipp av. Du kan ha opptil {max}.",
+  "market.freezie.held": "{count}/{max} i beholdning",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Spar {gems} edelsteiner",
+  "market.freezie.full": "Full",
+  "market.freezie.bought": "+{count} freezie lagt til!",
+  "market.freezie.error": "Kunne ikke kjøpe freezie. Prøv igjen."
 }

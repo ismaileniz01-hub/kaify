@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "レア",
   "market.rarity.legendary": "レジェンド",
   "market.tab.gems": "ジェム",
-  "market.tab.effects": "エフェクト"
+  "market.tab.effects": "エフェクト",
+  "market.freezie.title": "連続記録の保護",
+  "market.freezie.desc": "Freezieは休んだ日の連続記録を守ります。最大{max}個まで持てます。",
+  "market.freezie.held": "所持 {count}/{max}",
+  "market.freezie.count": "Freezie ×{count}",
+  "market.freezie.save": "{gems}ジェムお得",
+  "market.freezie.full": "満杯",
+  "market.freezie.bought": "Freezie +{count}を追加しました！",
+  "market.freezie.error": "Freezieを購入できませんでした。もう一度お試しください。"
 }

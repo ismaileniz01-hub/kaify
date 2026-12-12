@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "E rrallë",
   "market.rarity.legendary": "Legjendare",
   "market.tab.gems": "Gurë",
-  "market.tab.effects": "Efekte"
+  "market.tab.effects": "Efekte",
+  "market.freezie.title": "Mbrojtja e serisë",
+  "market.freezie.desc": "Freezie e shpëton serinë tënde në ditën që e humbet. Mund të mbash deri në {max}.",
+  "market.freezie.held": "Ke {count}/{max}",
+  "market.freezie.count": "{count} × Freezie",
+  "market.freezie.save": "Kurse {gems} gurë",
+  "market.freezie.full": "Plot",
+  "market.freezie.bought": "+{count} freezie u shtuan!",
+  "market.freezie.error": "Freezie nuk u ble. Provo sërish."
 }

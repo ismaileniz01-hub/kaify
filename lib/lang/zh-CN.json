@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "稀有",
   "market.rarity.legendary": "传说",
   "market.tab.gems": "宝石",
-  "market.tab.effects": "特效"
+  "market.tab.effects": "特效",
+  "market.freezie.title": "连续记录保护",
+  "market.freezie.desc": "Freezie 会在你错过的那天保住连续记录。最多可持有 {max} 个。",
+  "market.freezie.held": "持有 {count}/{max}",
+  "market.freezie.count": "Freezie ×{count}",
+  "market.freezie.save": "省 {gems} 颗宝石",
+  "market.freezie.full": "已满",
+  "market.freezie.bought": "已添加 {count} 个 freezie！",
+  "market.freezie.error": "无法购买 freezie，请重试。"
 }

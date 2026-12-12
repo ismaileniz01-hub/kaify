@@ -1786,5 +1786,13 @@
   "market.rarity.rare": "หายาก",
   "market.rarity.legendary": "ตำนาน",
   "market.tab.gems": "อัญมณี",
-  "market.tab.effects": "เอฟเฟกต์"
+  "market.tab.effects": "เอฟเฟกต์",
+  "market.freezie.title": "ป้องกันสตรีค",
+  "market.freezie.desc": "Freezie ช่วยรักษาสตรีคในวันที่คุณพลาด เก็บได้สูงสุด {max} อัน",
+  "market.freezie.held": "มี {count}/{max}",
+  "market.freezie.count": "Freezie × {count}",
+  "market.freezie.save": "ประหยัด {gems} อัญมณี",
+  "market.freezie.full": "เต็ม",
+  "market.freezie.bought": "เพิ่ม freezie +{count} แล้ว!",
+  "market.freezie.error": "ซื้อ freezie ไม่สำเร็จ ลองอีกครั้ง"
 }
