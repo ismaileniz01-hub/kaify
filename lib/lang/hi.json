@@ -1758,5 +1758,12 @@
   "analytics.avg": "औसत",
   "analytics.vs_last_week": "▲ {percent}% बनाम पिछले सप्ताह",
   "analytics.vs_last_month": "▲ {percent}% बनाम पिछले महीने",
-  "analytics.vs_last_quarter": "▲ {percent}% बनाम पिछली तिमाही"
+  "analytics.vs_last_quarter": "▲ {percent}% बनाम पिछली तिमाही",
+  "streak.card.style.poster": "पोस्टर",
+  "streak.card.style.sticker": "स्टिकर",
+  "streak.card.best": "सबसे लंबी",
+  "streak.card.next": "अगला लेवल",
+  "streak.card.max": "शिखर",
+  "streak.card.style_label": "कार्ड स्टाइल",
+  "streak.card.sticker_hint": "पारदर्शी PNG — इसे अपनी स्टोरी में किसी फ़ोटो पर लगाओ।"
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "Vid.",
   "analytics.vs_last_week": "▲ {percent}% salīdzinājumā ar iepriekšējo nedēļu",
   "analytics.vs_last_month": "▲ {percent}% salīdzinājumā ar iepriekšējo mēnesi",
-  "analytics.vs_last_quarter": "▲ {percent}% salīdzinājumā ar iepriekšējo ceturksni"
+  "analytics.vs_last_quarter": "▲ {percent}% salīdzinājumā ar iepriekšējo ceturksni",
+  "streak.card.style.poster": "Plakāts",
+  "streak.card.style.sticker": "Uzlīme",
+  "streak.card.best": "Garākā",
+  "streak.card.next": "Nākamais līmenis",
+  "streak.card.max": "Virsotne",
+  "streak.card.style_label": "Kartītes stils",
+  "streak.card.sticker_hint": "Caurspīdīgs PNG — uzliec to uz foto savā stāstā."
 }

@@ -1757,5 +1757,12 @@
   "auth.social.no_email": "Bu hesaptan bir e-posta adresi okunamadı.",
   "auth.social.back_to_signup": "Kayıt sayfasına dön",
   "landing.nav.label": "Ana gezinme",
-  "landing.footer.nav_label": "Site bağlantıları"
+  "landing.footer.nav_label": "Site bağlantıları",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Çıkartma",
+  "streak.card.best": "En uzun",
+  "streak.card.next": "Sonraki seviye",
+  "streak.card.max": "Zirve",
+  "streak.card.style_label": "Kart stili",
+  "streak.card.sticker_hint": "Şeffaf PNG — hikâyende bir fotoğrafın üstüne koy."
 }

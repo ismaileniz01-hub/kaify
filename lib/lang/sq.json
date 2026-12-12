@@ -1758,5 +1758,12 @@
   "analytics.avg": "Mesatar",
   "analytics.vs_last_week": "▲ {percent}% kundrejt javës së kaluar",
   "analytics.vs_last_month": "▲ {percent}% kundrejt muajit të kaluar",
-  "analytics.vs_last_quarter": "▲ {percent}% kundrejt tremujorit të fundit"
+  "analytics.vs_last_quarter": "▲ {percent}% kundrejt tremujorit të fundit",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Ngjitëse",
+  "streak.card.best": "Më e gjata",
+  "streak.card.next": "Niveli tjetër",
+  "streak.card.max": "Maja",
+  "streak.card.style_label": "Stili i kartës",
+  "streak.card.sticker_hint": "PNG transparent — vendose mbi një foto në story-n tënde."
 }

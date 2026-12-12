@@ -1,236 +1,322 @@
 "use client";
 
-import { useRef, useState, useCallback } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import { Download, Share2, X, Flame } from "lucide-react";
-import { KAI_LEVEL_AVATARS, type KaiLevel } from "@/lib/kai-level";
-import { useLang } from "@/lib/lang-context";
+import { Download, Flame, Share2, X } from "lucide-react";
 import { toPng } from "html-to-image";
+import { KAI_LEVEL_AVATARS, getKaiLevelInfo, type KaiLevel } from "@/lib/kai-level";
+import { useLang } from "@/lib/lang-context";
 import { MotionDialog } from "@/components/ui/MotionDialog";
+import { cardTrail, numberSize, type ShareStyle } from "@/lib/streak/share-card";
 
 type StreakCardProps = {
   open: boolean;
   streak: number;
+  longestStreak?: number;
   kaiLevel: KaiLevel;
   userName?: string;
   onClose: () => void;
 };
 
-function getCardTheme(level: KaiLevel) {
-  switch (level) {
-    case 1:
-      return {
-        gradient: "linear-gradient(160deg, #ea580c, #b45309, #7f1d1d)",
-        accent: "#ff6b00",
-        glow: "rgba(251,191,36,0.6)",
-        glowIntense: "rgba(251,191,36,0.9)",
-        flameColor: "#ff6b00",
-        flameColor2: "#ffd700",
-        titleColor: "text-amber-300",
-        badgeBg: "bg-orange-500/20",
-        badgeText: "text-orange-300",
-      };
-    case 2:
-      return {
-        gradient: "linear-gradient(160deg, #d97706, #9a3412, #7f1d1d)",
-        accent: "#f59e0b",
-        glow: "rgba(245,158,11,0.7)",
-        glowIntense: "rgba(245,158,11,1)",
-        flameColor: "#f59e0b",
-        flameColor2: "#fbbf24",
-        titleColor: "text-amber-200",
-        badgeBg: "bg-amber-500/20",
-        badgeText: "text-amber-200",
-      };
-    case 3:
-      return {
-        gradient: "linear-gradient(160deg, #6b21a8, #4c1d95, #1e1b4b)",
-        accent: "#8b5cf6",
-        glow: "rgba(139,92,246,0.7)",
-        glowIntense: "rgba(139,92,246,1)",
-        flameColor: "#a78bfa",
-        flameColor2: "#c4b5fd",
-        titleColor: "text-purple-300",
-        badgeBg: "bg-purple-500/20",
-        badgeText: "text-purple-300",
-      };
-    case 4:
-      return {
-        gradient: "linear-gradient(160deg, #581c87, #86198f, #831843)",
-        accent: "#a855f7",
-        glow: "rgba(168,85,247,0.8)",
-        glowIntense: "rgba(168,85,247,1)",
-        flameColor: "#c084fc",
-        flameColor2: "#e9d5ff",
-        titleColor: "text-purple-200",
-        badgeBg: "bg-purple-500/20",
-        badgeText: "text-purple-200",
-      };
-  }
+/** The card is drawn at story size / 3 and exported at 3x: 1080 × 1920. */
+const CARD_W = 360;
+const CARD_H = 640;
+const STYLES: ShareStyle[] = ["poster", "kai", "sticker"];
+
+function dataUrlToBlob(dataUrl: string): Blob {
+  const [head, body] = dataUrl.split(",");
+  const mime = /:(.*?);/.exec(head)?.[1] ?? "image/png";
+  const bytes = atob(body);
+  const arr = new Uint8Array(bytes.length);
+  for (let i = 0; i < bytes.length; i++) arr[i] = bytes.charCodeAt(i);
+  return new Blob([arr], { type: mime });
 }
 
-// Sabit konumlar - her seferinde aynı görünsün
-const BG_ICONS = [
-  { icon: "🏋️", x: "8%", y: "5%", size: 24 },
-  { icon: "💪", x: "32%", y: "3%", size: 28 },
-  { icon: "🏃", x: "56%", y: "6%", size: 22 },
-  { icon: "🎯", x: "80%", y: "4%", size: 26 },
-  { icon: "⚡", x: "12%", y: "35%", size: 30 },
-  { icon: "🔥", x: "38%", y: "38%", size: 24 },
-  { icon: "💎", x: "62%", y: "33%", size: 28 },
-  { icon: "🏆", x: "86%", y: "36%", size: 22 },
-  { icon: "💯", x: "6%", y: "68%", size: 26 },
-  { icon: "⭐", x: "30%", y: "72%", size: 24 },
-  { icon: "🏅", x: "54%", y: "66%", size: 30 },
-  { icon: "🥇", x: "78%", y: "70%", size: 22 },
-];
+function useCardScale(open: boolean) {
+  const [scale, setScale] = useState(0.8);
+  useEffect(() => {
+    if (!open) return;
+    const fit = () => {
+      const w = Math.min(window.innerWidth - 32, 384) / CARD_W;
+      const h = (window.innerHeight - 250) / CARD_H;
+      setScale(Math.max(0.4, Math.min(1, w, h)));
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [open]);
+  return scale;
+}
 
-export function StreakCard({ open, streak, kaiLevel, onClose }: StreakCardProps) {
+function Trail({ streak, gid }: { streak: number; gid: string }) {
+  const trail = useMemo(() => cardTrail(streak), [streak]);
+  const run = `${trail.lit} ${trail.length + 1}`;
+  return (
+    <div className="ssc__trail">
+      <svg viewBox="0 0 312 112" width="312" height="112" aria-hidden="true">
+        <defs>
+          <linearGradient id={`${gid}-run`} x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#ffd3a8" />
+            <stop offset="1" stopColor="#ff8a3d" />
+          </linearGradient>
+        </defs>
+        {/* Presentation attributes, not classes: the PNG export keeps them. */}
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d={trail.path} stroke="rgba(247,244,255,0.16)" strokeWidth={3} strokeDasharray="1 7" />
+          <path
+            d={trail.path}
+            stroke="rgba(255,138,61,0.28)"
+            strokeWidth={12}
+            strokeDasharray={run}
+            className="ssc__trail-run"
+          />
+          <path
+            d={trail.path}
+            stroke={`url(#${gid}-run)`}
+            strokeWidth={4}
+            strokeDasharray={run}
+            className="ssc__trail-run"
+          />
+        </g>
+        {trail.ticks.map((p, i) => (
+          <circle key={i} cx={p.x} cy={p.y} r={2.2} fill={p.lit ? "#ffffff" : "rgba(247,244,255,0.22)"} />
+        ))}
+        <circle cx={trail.end.x} cy={trail.end.y} r={5} fill="none" stroke="#ffc861" strokeWidth={2} strokeDasharray="3 3" />
+        <g className="ssc__here">
+          <circle cx={trail.here.x} cy={trail.here.y} r={11} fill="rgba(255,138,61,0.25)" />
+          <circle cx={trail.here.x} cy={trail.here.y} r={6} fill="#ffffff" stroke="#ff8a3d" strokeWidth={3} />
+        </g>
+      </svg>
+      <span className="ssc__trail-from" style={{ left: trail.start.x, top: trail.start.y + 12 }}>
+        Lv.{trail.fromLevel}
+      </span>
+      <span className="ssc__trail-to" style={{ left: trail.end.x, top: trail.end.y - 26 }}>
+        {trail.toLevel ? `Lv.${trail.toLevel}` : "MAX"}
+      </span>
+    </div>
+  );
+}
+
+export function StreakCard({ open, streak, longestStreak = 0, kaiLevel, onClose }: StreakCardProps) {
   const { lang, t } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
-  const [downloading, setDownloading] = useState(false);
+  const gid = useId().replace(/:/g, "");
+  const scale = useCardScale(open);
+  const [style, setStyle] = useState<ShareStyle>("poster");
+  const [busy, setBusy] = useState(false);
+  const [capturing, setCapturing] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const theme = getCardTheme(kaiLevel);
-
-  // Base64 data URL'yi Blob'a çevir
-  const dataUrlToBlob = (dataUrl: string): Blob => {
-    const parts = dataUrl.split(",");
-    const mime = parts[0].match(/:(.*?);/)![1];
-    const bytes = atob(parts[1]);
-    const arr = new Uint8Array(bytes.length);
-    for (let i = 0; i < bytes.length; i++) {
-      arr[i] = bytes.charCodeAt(i);
+  const best = Math.max(longestStreak, streak);
+  const info = getKaiLevelInfo(streak);
+  const toNext = info.nextLevelAt !== null ? info.nextLevelAt - streak : null;
+  const unit = t("streak.days");
+  const date = useMemo(() => {
+    try {
+      return new Date().toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
+    } catch {
+      return new Date().toISOString().slice(0, 10);
     }
-    return new Blob([arr], { type: mime });
-  };
+  }, [lang]);
+
+  // The export clones the card, and a cloned animation starts over from its
+  // first frame; capturing switches them off so the PNG shows the end state.
+  const render = useCallback(async () => {
+    if (!cardRef.current) return null;
+    setCapturing(true);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    try {
+      return await toPng(cardRef.current, {
+        pixelRatio: 3,
+        width: CARD_W,
+        height: CARD_H,
+        cacheBust: true,
+        ...(style === "sticker" ? {} : { backgroundColor: "#07050a" }),
+      });
+    } finally {
+      setCapturing(false);
+    }
+  }, [style]);
+
+  const fileName = `kaify-streak-${streak}-${style}.png`;
 
   const handleDownload = useCallback(async () => {
-    if (!cardRef.current) return;
-    setDownloading(true);
+    setBusy(true);
     try {
-      const dataUrl = await toPng(cardRef.current, {
-        quality: 1,
-        pixelRatio: 3,
-        backgroundColor: "#0a0a0a",
-        cacheBust: true,
-      });
-      const link = document.createElement("a");
-      link.download = `kaify-streak-${streak}.png`;
-      link.href = dataUrl;
-      link.click();
+      const dataUrl = await render();
+      if (dataUrl) {
+        const link = document.createElement("a");
+        link.download = fileName;
+        link.href = dataUrl;
+        link.click();
+      }
     } catch (err) {
       console.error("Failed to capture card:", err);
     }
-    setDownloading(false);
-  }, [streak]);
+    setBusy(false);
+  }, [render, fileName]);
 
   const handleShare = useCallback(async () => {
-    if (!cardRef.current) return;
-    setDownloading(true);
+    setBusy(true);
     try {
-      const dataUrl = await toPng(cardRef.current, {
-        quality: 1,
-        pixelRatio: 3,
-        backgroundColor: "#0a0a0a",
-        cacheBust: true,
-      });
-      const blob = dataUrlToBlob(dataUrl);
-
-      if (navigator.share) {
-        const file = new File([blob], `kaify-streak-${streak}.png`, { type: "image/png" });
-        await navigator.share({
-          title: `Kaify Ai - ${streak} Day Streak!`,
-          files: [file],
-        });
-      } else {
-        await navigator.clipboard.write([
-          new ClipboardItem({ "image/png": blob }),
-        ]);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
+      const dataUrl = await render();
+      if (dataUrl) {
+        const blob = dataUrlToBlob(dataUrl);
+        const file = new File([blob], fileName, { type: "image/png" });
+        if (navigator.canShare?.({ files: [file] })) {
+          await navigator.share({ title: `Kaify Ai · ${streak}`, files: [file] });
+        } else {
+          await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 2000);
+        }
       }
     } catch (err) {
-      console.error("Failed to share:", err);
+      if (!(err instanceof DOMException && err.name === "AbortError")) {
+        console.error("Failed to share:", err);
+      }
     }
-    setDownloading(false);
-  }, [streak]);
+    setBusy(false);
+  }, [render, fileName, streak]);
+
+  const stats = (
+    <dl className="ssc__stats">
+      <div>
+        <dt>{t("streak.card.best")}</dt>
+        <dd>
+          {best}
+          <small> {unit}</small>
+        </dd>
+      </div>
+      <div>
+        <dt>Kai</dt>
+        <dd>Lv.{kaiLevel}</dd>
+      </div>
+      <div>
+        <dt>{t("streak.card.next")}</dt>
+        <dd>
+          {toNext !== null ? (
+            <>
+              {toNext}
+              <small> {unit}</small>
+            </>
+          ) : (
+            t("streak.card.max")
+          )}
+        </dd>
+      </div>
+    </dl>
+  );
 
   return (
     <MotionDialog
       open={open}
       onClose={onClose}
       labelledBy="streak-card-title"
-      className="z-50 bg-black/80"
+      className="z-50 bg-black/85"
       panelClassName="relative flex w-full max-w-sm flex-col items-center gap-3"
       footer={
         <div className="flex w-full gap-3 px-1 pb-1">
-          <button onClick={handleDownload} disabled={downloading} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 px-4 text-sm font-semibold text-white transition hover:from-purple-500 hover:to-violet-500 disabled:opacity-50">
+          <button
+            onClick={handleDownload}
+            disabled={busy}
+            className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full bg-white px-4 text-sm font-semibold text-black transition hover:bg-white/90 disabled:opacity-50"
+          >
             <Download className="h-4 w-4" />
-            {downloading ? "Generating..." : t("streak.download")}
+            {busy ? t("streak.generating") : t("streak.download")}
           </button>
-          <button onClick={handleShare} disabled={downloading} className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-white/10 px-4 text-sm font-semibold text-white transition hover:bg-white/20 disabled:opacity-50">
+          <button
+            onClick={handleShare}
+            disabled={busy}
+            className="flex min-h-11 flex-1 items-center justify-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 text-sm font-semibold text-white transition hover:bg-white/10 disabled:opacity-50"
+          >
             <Share2 className="h-4 w-4" />
             {copied ? t("common.copied") : t("streak.share")}
           </button>
         </div>
       }
     >
-      <button onClick={onClose} className="touch-44 mb-2 flex h-11 w-11 items-center justify-center self-end rounded-full bg-white/10 text-zinc-400 transition hover:bg-white/20 hover:text-white" aria-label={t("common.close")}>
-        <X className="h-4 w-4" />
-      </button>
+      <div className="flex w-full items-center justify-between gap-3">
+        <div className="ssc-styles" role="radiogroup" aria-label={t("streak.card.style_label")}>
+          {STYLES.map((s) => (
+            <button
+              key={s}
+              type="button"
+              role="radio"
+              aria-checked={style === s}
+              data-on={style === s || undefined}
+              onClick={() => setStyle(s)}
+            >
+              {s === "kai" ? "Kai" : t(`streak.card.style.${s}`)}
+            </button>
+          ))}
+        </div>
+        <button
+          onClick={onClose}
+          className="touch-44 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-zinc-400 transition hover:bg-white/20 hover:text-white"
+          aria-label={t("common.close")}
+        >
+          <X className="h-4 w-4" />
+        </button>
+      </div>
 
       <div
-        ref={cardRef}
-        className="relative flex w-full flex-col overflow-hidden rounded-3xl shadow-2xl"
-        style={{ background: theme.gradient, aspectRatio: "9 / 16", maxHeight: "min(68dvh, 640px)" }}
+        className="ssc-stage"
+        data-style={style}
+        style={{ width: CARD_W * scale, height: CARD_H * scale }}
       >
-        <div className="pointer-events-none absolute inset-0" style={{ background: `linear-gradient(180deg, ${theme.flameColor2}12 0%, transparent 30%, rgba(168,85,247,0.15) 50%, rgba(124,58,237,0.45) 85%, rgba(88,28,135,0.5) 100%)` }} />
-        <div className="pointer-events-none absolute inset-0 opacity-70" style={{ background: `radial-gradient(circle at 30% 20%, ${theme.glowIntense}, transparent 60%), radial-gradient(circle at 70% 80%, ${theme.glow}, transparent 50%)` }} />
-        {BG_ICONS.map((item, i) => (
-          <span key={i} className="pointer-events-none absolute select-none" style={{ left: item.x, top: item.y, fontSize: item.size, opacity: 0.28, filter: `drop-shadow(0 0 6px ${theme.flameColor2}50)` }}>
-            {item.icon}
-          </span>
-        ))}
+        <div style={{ transform: `scale(${scale})`, transformOrigin: "top left", width: CARD_W, height: CARD_H }}>
+          <div ref={cardRef} className="ssc" data-style={style} data-capturing={capturing || undefined} style={{ width: CARD_W, height: CARD_H }}>
+            {style !== "sticker" ? <div className="ssc__bg" aria-hidden="true" /> : null}
 
-        <div className="relative z-10 flex items-center justify-between gap-3 px-5 pt-5">
-          <div className="flex min-w-0 items-center gap-2">
-            <Image src="/kaify-logo.png" alt="Kaify Ai" width={32} height={32} className="avatar-art h-8 w-8 shrink-0" style={{ filter: `drop-shadow(0 0 12px ${theme.glow})` }} />
-            <span className="truncate text-lg font-black tracking-wide text-white" style={{ textShadow: `0 0 24px ${theme.glow}` }}>Kaify Ai</span>
+            <header className="ssc__top">
+              <span className="ssc__brand">
+                <Image src="/kaify-logo.png" alt="" width={22} height={22} unoptimized />
+                Kaify Ai
+              </span>
+              <span className="ssc__date">{date}</span>
+            </header>
+
+            {style === "poster" ? (
+              <Image
+                className="ssc__kai-peek"
+                src={KAI_LEVEL_AVATARS[kaiLevel]}
+                alt=""
+                width={128}
+                height={128}
+                unoptimized
+                priority
+              />
+            ) : null}
+
+            {style === "kai" ? (
+              <div className="ssc__kai-hero" aria-hidden="true">
+                <Image src={KAI_LEVEL_AVATARS[kaiLevel]} alt="" width={250} height={250} unoptimized priority />
+              </div>
+            ) : null}
+
+            <div className="ssc__hero">
+              <p id="streak-card-title" className="ssc__kicker">
+                <Flame className="h-3.5 w-3.5" fill="currentColor" strokeWidth={0} />
+                {t("streak.daily").toLocaleUpperCase(lang)}
+              </p>
+              <p className="ssc__num" style={{ fontSize: numberSize(streak, style) }}>
+                {streak}
+                <span>{unit}</span>
+              </p>
+            </div>
+
+            {style !== "kai" ? <Trail streak={streak} gid={gid} /> : null}
+
+            {stats}
+
+            <footer className="ssc__foot">
+              <span>kaifyai.org</span>
+            </footer>
           </div>
-          <div className="shrink-0 rounded-full bg-white/15 px-3 py-1 text-sm font-bold text-white" style={{ border: `1px solid ${theme.flameColor2}50` }}>
-            Lv.{kaiLevel}
-          </div>
-        </div>
-
-        <div className="relative z-10 flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden px-4">
-          <div className="streak-card-fx pointer-events-none absolute h-40 w-40 rounded-full" style={{
-            background: `conic-gradient(from 0deg, ${theme.flameColor}, ${theme.flameColor2}, ${theme.glowIntense}, ${theme.flameColor})`,
-            animation: "spin 4s linear infinite",
-            maskImage: "radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%)",
-            WebkitMaskImage: "radial-gradient(circle, transparent 58%, black 60%, black 70%, transparent 72%)",
-            opacity: 0.7,
-          }} />
-          <div className="relative z-10 flex items-center gap-2">
-            <Flame className="h-10 w-10 shrink-0" style={{ color: theme.flameColor, filter: `drop-shadow(0 0 18px ${theme.flameColor})` }} />
-            <span className="font-black leading-none tracking-tighter text-white" style={{ fontSize: "clamp(4.25rem, 18vw, 6.5rem)", textShadow: `0 0 40px ${theme.glow}` }}>{streak}</span>
-          </div>
-          <span id="streak-card-title" className="relative z-10 mt-2 text-sm font-bold tracking-[0.28em]" style={{ color: theme.flameColor2 }}>
-            {t("streak.daily").toLocaleUpperCase(lang)}
-          </span>
-        </div>
-
-        <div className="relative z-10 flex justify-center py-2">
-          <Image src={KAI_LEVEL_AVATARS[kaiLevel]} alt="Kai" width={132} height={132} className="avatar-art h-[132px] w-[132px]" priority />
-        </div>
-
-        <div className="relative z-10 px-5 pb-5 text-center">
-          <p className="text-sm font-semibold italic" style={{ color: theme.flameColor2 }}>
-            &ldquo;{t("streak.daily")} — keep the fire burning! 🔥&rdquo;
-          </p>
-          <p className="mt-2 text-xl font-black tracking-wider text-purple-200">Kaify Ai</p>
         </div>
       </div>
+      {style === "sticker" ? <p className="ssc-hint">{t("streak.card.sticker_hint")}</p> : null}
     </MotionDialog>
   );
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "اوسط",
   "analytics.vs_last_week": "▲ {percent}% بمقابلہ گزشتہ ہفتہ",
   "analytics.vs_last_month": "▲ {percent}% بمقابلہ گزشتہ ماہ",
-  "analytics.vs_last_quarter": "▲ {percent}% بمقابلہ آخری سہ ماہی"
+  "analytics.vs_last_quarter": "▲ {percent}% بمقابلہ آخری سہ ماہی",
+  "streak.card.style.poster": "پوسٹر",
+  "streak.card.style.sticker": "اسٹیکر",
+  "streak.card.best": "سب سے لمبی",
+  "streak.card.next": "اگلا لیول",
+  "streak.card.max": "چوٹی",
+  "streak.card.style_label": "کارڈ اسٹائل",
+  "streak.card.sticker_hint": "شفاف PNG — اسے اپنی اسٹوری میں کسی تصویر پر لگاؤ۔"
 }

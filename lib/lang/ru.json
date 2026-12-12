@@ -1758,5 +1758,12 @@
   "analytics.avg": "Среднее",
   "analytics.vs_last_week": "▲ {percent}% по сравнению с прошлой неделей",
   "analytics.vs_last_month": "▲ {percent}% по сравнению с прошлым месяцем",
-  "analytics.vs_last_quarter": "▲ {percent}% по сравнению с прошлым кварталом"
+  "analytics.vs_last_quarter": "▲ {percent}% по сравнению с прошлым кварталом",
+  "streak.card.style.poster": "Постер",
+  "streak.card.style.sticker": "Стикер",
+  "streak.card.best": "Самая длинная",
+  "streak.card.next": "Следующий уровень",
+  "streak.card.max": "Вершина",
+  "streak.card.style_label": "Стиль карточки",
+  "streak.card.sticker_hint": "Прозрачный PNG — положи его на фото в своей истории."
 }

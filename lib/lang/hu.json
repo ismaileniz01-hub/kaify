@@ -1758,5 +1758,12 @@
   "analytics.avg": "Átl.",
   "analytics.vs_last_week": "▲ {percent}% a múlt héthez képest",
   "analytics.vs_last_month": "▲ {percent}% a múlt hónaphoz képest",
-  "analytics.vs_last_quarter": "▲ {percent}% az előző negyedévhez képest"
+  "analytics.vs_last_quarter": "▲ {percent}% az előző negyedévhez képest",
+  "streak.card.style.poster": "Poszter",
+  "streak.card.style.sticker": "Matrica",
+  "streak.card.best": "Leghosszabb",
+  "streak.card.next": "Következő szint",
+  "streak.card.max": "Csúcs",
+  "streak.card.style_label": "Kártyastílus",
+  "streak.card.sticker_hint": "Átlátszó PNG — tedd rá egy fotóra a történetedben."
 }

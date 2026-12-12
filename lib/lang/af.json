@@ -1758,5 +1758,12 @@
   "analytics.avg": "Gem.",
   "analytics.vs_last_week": "▲ {percent}% teenoor verlede week",
   "analytics.vs_last_month": "▲ {percent}% teenoor verlede maand",
-  "analytics.vs_last_quarter": "▲ {percent}% teenoor verlede kwartaal"
+  "analytics.vs_last_quarter": "▲ {percent}% teenoor verlede kwartaal",
+  "streak.card.style.poster": "Plakkaat",
+  "streak.card.style.sticker": "Plakker",
+  "streak.card.best": "Langste",
+  "streak.card.next": "Volgende vlak",
+  "streak.card.max": "Top",
+  "streak.card.style_label": "Kaartstyl",
+  "streak.card.sticker_hint": "Deursigtige PNG — sit dit oor 'n foto in jou storie."
 }

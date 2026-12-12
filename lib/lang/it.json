@@ -1758,5 +1758,12 @@
   "analytics.avg": "Media",
   "analytics.vs_last_week": "▲ {percent}% rispetto alla settimana scorsa",
   "analytics.vs_last_month": "▲ {percent}% rispetto al mese scorso",
-  "analytics.vs_last_quarter": "▲ {percent}% rispetto allo scorso trimestre"
+  "analytics.vs_last_quarter": "▲ {percent}% rispetto allo scorso trimestre",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Sticker",
+  "streak.card.best": "Più lunga",
+  "streak.card.next": "Livello successivo",
+  "streak.card.max": "Vetta",
+  "streak.card.style_label": "Stile scheda",
+  "streak.card.sticker_hint": "PNG trasparente: mettilo sopra una foto nella tua storia."
 }

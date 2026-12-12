@@ -1758,5 +1758,12 @@
   "analytics.avg": "Durchschn.",
   "analytics.vs_last_week": "▲ {percent} % im Vergleich zur letzten Woche",
   "analytics.vs_last_month": "▲ {percent} % im Vergleich zum Vormonat",
-  "analytics.vs_last_quarter": "▲ {percent} % im Vergleich zum letzten Quartal"
+  "analytics.vs_last_quarter": "▲ {percent} % im Vergleich zum letzten Quartal",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Sticker",
+  "streak.card.best": "Längste",
+  "streak.card.next": "Nächstes Level",
+  "streak.card.max": "Gipfel",
+  "streak.card.style_label": "Kartenstil",
+  "streak.card.sticker_hint": "Transparentes PNG — leg es in deiner Story über ein Foto."
 }

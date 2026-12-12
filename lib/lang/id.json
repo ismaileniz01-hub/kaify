@@ -1758,5 +1758,12 @@
   "analytics.avg": "Rata-rata",
   "analytics.vs_last_week": "▲ {percent}% vs. minggu lalu",
   "analytics.vs_last_month": "▲ {percent}% vs. bulan lalu",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. kuartal terakhir"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. kuartal terakhir",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Stiker",
+  "streak.card.best": "Terpanjang",
+  "streak.card.next": "Level berikutnya",
+  "streak.card.max": "Puncak",
+  "streak.card.style_label": "Gaya kartu",
+  "streak.card.sticker_hint": "PNG transparan — taruh di atas foto di story-mu."
 }

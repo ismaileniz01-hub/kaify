@@ -1758,5 +1758,12 @@
   "analytics.avg": "Keskim.",
   "analytics.vs_last_week": "▲ {percent}% viime viikkoon verrattuna",
   "analytics.vs_last_month": "▲ {percent} % viime kuuhun verrattuna",
-  "analytics.vs_last_quarter": "▲ {percent} % viimeiseen neljännekseen verrattuna"
+  "analytics.vs_last_quarter": "▲ {percent} % viimeiseen neljännekseen verrattuna",
+  "streak.card.style.poster": "Juliste",
+  "streak.card.style.sticker": "Tarra",
+  "streak.card.best": "Pisin",
+  "streak.card.next": "Seuraava taso",
+  "streak.card.max": "Huippu",
+  "streak.card.style_label": "Kortin tyyli",
+  "streak.card.sticker_hint": "Läpinäkyvä PNG — aseta se tarinassasi kuvan päälle."
 }

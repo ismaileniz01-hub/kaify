@@ -1758,5 +1758,12 @@
   "analytics.avg": "Avg.",
   "analytics.vs_last_week": "▲ {percent}% vs lescht Woch",
   "analytics.vs_last_month": "▲ {percent}% vs leschte Mount",
-  "analytics.vs_last_quarter": "▲ {percent}% vs leschte Trimester"
+  "analytics.vs_last_quarter": "▲ {percent}% vs leschte Trimester",
+  "streak.card.style.poster": "Plakat",
+  "streak.card.style.sticker": "Sticker",
+  "streak.card.best": "Längst",
+  "streak.card.next": "Nächst Level",
+  "streak.card.max": "Spëtzt",
+  "streak.card.style_label": "Kaartestil",
+  "streak.card.sticker_hint": "Transparent PNG — leeë se an denger Story iwwer eng Foto."
 }

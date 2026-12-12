@@ -1758,5 +1758,12 @@
   "analytics.avg": "เฉลี่ย",
   "analytics.vs_last_week": "▲ {percent}% เทียบกับสัปดาห์ที่แล้ว",
   "analytics.vs_last_month": "▲ {percent}% เทียบกับเดือนที่แล้ว",
-  "analytics.vs_last_quarter": "▲ {percent}% เทียบกับไตรมาสที่แล้ว"
+  "analytics.vs_last_quarter": "▲ {percent}% เทียบกับไตรมาสที่แล้ว",
+  "streak.card.style.poster": "โปสเตอร์",
+  "streak.card.style.sticker": "สติกเกอร์",
+  "streak.card.best": "ยาวที่สุด",
+  "streak.card.next": "เลเวลถัดไป",
+  "streak.card.max": "สูงสุด",
+  "streak.card.style_label": "สไตล์การ์ด",
+  "streak.card.sticker_hint": "PNG โปร่งใส — วางทับรูปในสตอรี่ของคุณ"
 }

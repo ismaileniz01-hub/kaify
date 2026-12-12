@@ -1758,5 +1758,12 @@
   "analytics.avg": "متوسط",
   "analytics.vs_last_week": "▲ {percent}% مقابل الأسبوع الماضي",
   "analytics.vs_last_month": "▲ {percent}% مقابل الشهر الماضي",
-  "analytics.vs_last_quarter": "▲ {percent}% مقابل الربع الأخير"
+  "analytics.vs_last_quarter": "▲ {percent}% مقابل الربع الأخير",
+  "streak.card.style.poster": "ملصق",
+  "streak.card.style.sticker": "ستيكر",
+  "streak.card.best": "الأطول",
+  "streak.card.next": "المستوى التالي",
+  "streak.card.max": "القمة",
+  "streak.card.style_label": "نمط البطاقة",
+  "streak.card.sticker_hint": "PNG شفاف — ضعه فوق صورة في قصتك."
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "Gj.sn.",
   "analytics.vs_last_week": "▲ {percent}% vs. forrige uke",
   "analytics.vs_last_month": "▲ {percent}% vs. forrige måned",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. forrige kvartal"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. forrige kvartal",
+  "streak.card.style.poster": "Plakat",
+  "streak.card.style.sticker": "Klistremerke",
+  "streak.card.best": "Lengste",
+  "streak.card.next": "Neste nivå",
+  "streak.card.max": "Topp",
+  "streak.card.style_label": "Kortstil",
+  "streak.card.sticker_hint": "Gjennomsiktig PNG — legg den over et bilde i historien din."
 }

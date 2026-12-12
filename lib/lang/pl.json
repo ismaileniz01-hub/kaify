@@ -1758,5 +1758,12 @@
   "analytics.avg": "Śr.",
   "analytics.vs_last_week": "▲ {percent}% w porównaniu z zeszłym tygodniem",
   "analytics.vs_last_month": "▲ {percent}% w porównaniu do poprzedniego miesiąca",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. ostatni kwartał"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. ostatni kwartał",
+  "streak.card.style.poster": "Plakat",
+  "streak.card.style.sticker": "Naklejka",
+  "streak.card.best": "Najdłuższa",
+  "streak.card.next": "Następny poziom",
+  "streak.card.max": "Szczyt",
+  "streak.card.style_label": "Styl karty",
+  "streak.card.sticker_hint": "Przezroczysty PNG — połóż go na zdjęciu w swojej relacji."
 }

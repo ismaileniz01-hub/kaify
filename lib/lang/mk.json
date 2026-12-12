@@ -1758,5 +1758,12 @@
   "analytics.avg": "Просечно",
   "analytics.vs_last_week": "▲ {percent}% наспроти минатата недела",
   "analytics.vs_last_month": "▲ {percent}% наспроти минатиот месец",
-  "analytics.vs_last_quarter": "▲ {percent}% наспроти последниот квартал"
+  "analytics.vs_last_quarter": "▲ {percent}% наспроти последниот квартал",
+  "streak.card.style.poster": "Постер",
+  "streak.card.style.sticker": "Налепница",
+  "streak.card.best": "Најдолга",
+  "streak.card.next": "Следно ниво",
+  "streak.card.max": "Врв",
+  "streak.card.style_label": "Стил на картичка",
+  "streak.card.sticker_hint": "Проѕирен PNG — стави го врз фотографија во твојата приказна."
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "গড়",
   "analytics.vs_last_week": "▲ {percent}% বনাম গত সপ্তাহে",
   "analytics.vs_last_month": "▲ {percent}% বনাম গত মাসে",
-  "analytics.vs_last_quarter": "▲ {percent}% বনাম শেষ ত্রৈমাসিক"
+  "analytics.vs_last_quarter": "▲ {percent}% বনাম শেষ ত্রৈমাসিক",
+  "streak.card.style.poster": "পোস্টার",
+  "streak.card.style.sticker": "স্টিকার",
+  "streak.card.best": "সবচেয়ে দীর্ঘ",
+  "streak.card.next": "পরের লেভেল",
+  "streak.card.max": "শীর্ষ",
+  "streak.card.style_label": "কার্ডের স্টাইল",
+  "streak.card.sticker_hint": "স্বচ্ছ PNG — তোমার স্টোরিতে একটি ছবির ওপর বসাও।"
 }

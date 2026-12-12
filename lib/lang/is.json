@@ -1758,5 +1758,12 @@
   "analytics.avg": "Meðaltal",
   "analytics.vs_last_week": "▲ {percent}% miðað við síðustu viku",
   "analytics.vs_last_month": "▲ {percent}% miðað við síðasta mánuð",
-  "analytics.vs_last_quarter": "▲ {percent}% miðað við síðasta ársfjórðung"
+  "analytics.vs_last_quarter": "▲ {percent}% miðað við síðasta ársfjórðung",
+  "streak.card.style.poster": "Veggspjald",
+  "streak.card.style.sticker": "Límmiði",
+  "streak.card.best": "Lengsta",
+  "streak.card.next": "Næsta stig",
+  "streak.card.max": "Toppur",
+  "streak.card.style_label": "Kortastíll",
+  "streak.card.sticker_hint": "Gegnsæ PNG — settu hana yfir mynd í sögunni þinni."
 }

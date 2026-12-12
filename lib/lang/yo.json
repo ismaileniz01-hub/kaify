@@ -1758,5 +1758,12 @@
   "analytics.avg": "Apapọ",
   "analytics.vs_last_week": "▲ {percent}% la ọsẹ to kọja",
   "analytics.vs_last_month": "▲ {percent}% la osu to koja",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. mẹẹdogun to koja"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. mẹẹdogun to koja",
+  "streak.card.style.poster": "Pósítà",
+  "streak.card.style.sticker": "Sítíkà",
+  "streak.card.best": "Èyí tó gùn jù",
+  "streak.card.next": "Ìpele tó kàn",
+  "streak.card.max": "Òkè",
+  "streak.card.style_label": "Ìrísí káàdì",
+  "streak.card.sticker_hint": "PNG tó ṣe kedere — fi sí orí fọ́tò nínú ìtàn rẹ."
 }

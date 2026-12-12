@@ -1758,5 +1758,12 @@
   "analytics.avg": "Середнє",
   "analytics.vs_last_week": "▲ {percent}% порівняно з минулим тижнем",
   "analytics.vs_last_month": "▲ {percent}% порівняно з минулим місяцем",
-  "analytics.vs_last_quarter": "▲ {percent}% порівняно з минулим кварталом"
+  "analytics.vs_last_quarter": "▲ {percent}% порівняно з минулим кварталом",
+  "streak.card.style.poster": "Постер",
+  "streak.card.style.sticker": "Стікер",
+  "streak.card.best": "Найдовша",
+  "streak.card.next": "Наступний рівень",
+  "streak.card.max": "Вершина",
+  "streak.card.style_label": "Стиль картки",
+  "streak.card.sticker_hint": "Прозорий PNG — поклади його на фото у своїй історії."
 }

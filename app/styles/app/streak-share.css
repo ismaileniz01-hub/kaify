@@ -1,0 +1,320 @@
+/*
+ * Streak share card (components/StreakCard.tsx). Drawn at 360 × 640 and
+ * exported at 3x for a 1080 × 1920 story. Three looks:
+ *   poster  — near-black with one ember light, the road to Kai's next level
+ *   kai     — Kai in front, violet night
+ *   sticker — transparent PNG, white type, to lay over a photo
+ * Everything the export needs lives on .ssc itself (no app tokens), so the
+ * captured PNG looks the same everywhere.
+ */
+
+.ssc-styles {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.08);
+}
+.ssc-styles button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 0.6);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+.ssc-styles button[data-on] {
+  background: #fff;
+  color: #07050a;
+}
+.ssc-styles button:focus-visible {
+  outline: 2px solid #ffc861;
+  outline-offset: 2px;
+}
+
+.ssc-stage {
+  position: relative;
+  flex: none;
+  margin-inline: auto;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.08);
+}
+/* A checkerboard behind the sticker so its transparency is visible. */
+.ssc-stage[data-style="sticker"] {
+  background:
+    radial-gradient(120% 70% at 30% 20%, rgb(255 138 61 / 0.35), transparent 60%),
+    radial-gradient(90% 60% at 80% 90%, rgb(90 169 255 / 0.3), transparent 60%),
+    repeating-conic-gradient(#1b1a20 0% 25%, #121117 0% 50%) 0 0 / 20px 20px;
+}
+.ssc-hint {
+  max-width: 300px;
+  margin-inline: auto;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 0.55);
+}
+
+/* ------------------------------------------------------------------ card */
+.ssc {
+  --ember: #ff8a3d;
+  --ember-hi: #ffd3a8;
+  --gold: #ffc861;
+  --ink: #f7f4ff;
+  --dim: rgb(247 244 255 / 0.56);
+  --rule: rgb(247 244 255 / 0.14);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 24px 20px;
+  overflow: hidden;
+  color: var(--ink);
+  font-family: "Google Sans Flex Variable", system-ui, sans-serif;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  isolation: isolate;
+}
+.ssc[data-style="sticker"] {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
+}
+
+.ssc__bg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(90% 55% at 50% 108%, rgb(255 138 61 / 0.42), transparent 70%),
+    radial-gradient(60% 40% at 8% -4%, rgb(255 200 97 / 0.16), transparent 70%),
+    linear-gradient(180deg, #0d0a09 0%, #07050a 60%, #120806 100%);
+}
+/* Film grain: a little texture keeps the black from looking flat. */
+.ssc__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.ssc[data-style="kai"] .ssc__bg {
+  background:
+    radial-gradient(70% 45% at 50% 30%, rgb(168 85 247 / 0.55), transparent 70%),
+    radial-gradient(80% 40% at 50% 110%, rgb(255 138 61 / 0.3), transparent 70%),
+    linear-gradient(180deg, #170b33 0%, #0b0618 55%, #07050a 100%);
+}
+
+.ssc__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ssc__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.ssc__brand img {
+  width: 22px;
+  height: 22px;
+}
+.ssc__date {
+  color: var(--dim);
+  letter-spacing: 0.04em;
+}
+
+.ssc__hero {
+  margin-top: 54px;
+}
+.ssc__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--ember);
+}
+.ssc__num {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 6px;
+  margin-left: -6px;
+  font-weight: 760;
+  line-height: 0.86;
+  letter-spacing: -0.065em;
+  color: var(--ink);
+}
+.ssc__num span {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--dim);
+}
+.ssc[data-style="poster"] .ssc__num {
+  background: linear-gradient(180deg, #fff 35%, var(--ember-hi) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.ssc[data-style="poster"] .ssc__num span {
+  -webkit-text-fill-color: var(--dim);
+}
+
+/* ------------------------------------------------------------------ road */
+.ssc__trail {
+  position: relative;
+  width: 312px;
+  height: 112px;
+  margin-top: auto;
+}
+.ssc__trail svg {
+  overflow: visible;
+}
+.ssc__trail-run {
+  filter: none;
+}
+.ssc__trail-from,
+.ssc__trail-to {
+  position: absolute;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+.ssc__trail-from {
+  color: var(--dim);
+}
+.ssc__trail-to {
+  transform: translateX(-100%);
+  color: var(--gold);
+}
+
+/* ----------------------------------------------------------------- stats */
+.ssc__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+}
+.ssc__stats > div + div {
+  padding-left: 14px;
+  border-left: 1px solid var(--rule);
+}
+.ssc__stats dt {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ssc__stats dd {
+  margin-top: 5px;
+  white-space: nowrap;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.ssc__stats dd small {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--dim);
+}
+
+.ssc__foot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 18px;
+  min-height: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+.ssc__kai-peek {
+  position: absolute;
+  z-index: -1;
+  right: 6px;
+  top: 70px;
+  width: 128px;
+  height: 128px;
+  transform: scaleX(-1);
+  filter: drop-shadow(0 10px 24px rgb(0 0 0 / 0.5));
+}
+
+/* ------------------------------------------------------------------- kai */
+.ssc__kai-hero {
+  display: grid;
+  place-items: center;
+  margin-top: 6px;
+  height: 250px;
+}
+.ssc__kai-hero img {
+  width: 250px;
+  height: 250px;
+  filter: drop-shadow(0 18px 40px rgb(124 58 237 / 0.6));
+}
+.ssc[data-style="kai"] .ssc__hero {
+  margin-top: 0;
+  text-align: center;
+}
+.ssc[data-style="kai"] .ssc__kicker {
+  color: var(--gold);
+}
+.ssc[data-style="kai"] .ssc__num {
+  justify-content: center;
+  margin-left: 0;
+}
+.ssc[data-style="kai"] .ssc__stats {
+  margin-top: auto;
+}
+
+/* --------------------------------------------------------------- sticker */
+.ssc[data-style="sticker"] .ssc__hero {
+  margin-top: auto;
+}
+.ssc[data-style="sticker"] .ssc__trail {
+  margin-top: 26px;
+}
+.ssc[data-style="sticker"] .ssc__date,
+.ssc[data-style="sticker"] .ssc__foot {
+  color: rgb(255 255 255 / 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ssc__trail-run {
+    animation: ssc-draw 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .ssc__here {
+    animation: ssc-pop 420ms 700ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+.ssc[data-capturing] * {
+  animation: none !important;
+}
+@keyframes ssc-draw {
+  from {
+    stroke-dasharray: 0 400;
+  }
+}
+@keyframes ssc-pop {
+  from {
+    transform: scale(0);
+  }
+}

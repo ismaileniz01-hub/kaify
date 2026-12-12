@@ -147,6 +147,7 @@ export default function StreakPage() {
       <StreakCard
         open={showCard}
         streak={currentStreak}
+        longestStreak={streak.longestStreak}
         kaiLevel={unlockedLevel}
         onClose={() => setShowCard(false)}
       />

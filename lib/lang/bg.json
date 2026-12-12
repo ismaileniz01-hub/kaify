@@ -1758,5 +1758,12 @@
   "analytics.avg": "ср.",
   "analytics.vs_last_week": "▲ {percent}% спрямо миналата седмица",
   "analytics.vs_last_month": "▲ {percent}% спрямо миналия месец",
-  "analytics.vs_last_quarter": "▲ {percent}% спрямо последното тримесечие"
+  "analytics.vs_last_quarter": "▲ {percent}% спрямо последното тримесечие",
+  "streak.card.style.poster": "Постер",
+  "streak.card.style.sticker": "Стикер",
+  "streak.card.best": "Най-дълга",
+  "streak.card.next": "Следващо ниво",
+  "streak.card.max": "Връх",
+  "streak.card.style_label": "Стил на картата",
+  "streak.card.sticker_hint": "Прозрачен PNG — сложи го върху снимка в историята си."
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "Avg.",
   "analytics.vs_last_week": "▲ {percent}% vs. last week",
   "analytics.vs_last_month": "▲ {percent}% vs. last month",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. last quarter"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. last quarter",
+  "streak.card.style.poster": "Plakat",
+  "streak.card.style.sticker": "Kleebis",
+  "streak.card.best": "Pikim",
+  "streak.card.next": "Järgmine tase",
+  "streak.card.max": "Tipp",
+  "streak.card.style_label": "Kaardi stiil",
+  "streak.card.sticker_hint": "Läbipaistev PNG — pane see oma loos foto peale."
 }

@@ -1758,5 +1758,12 @@
   "analytics.avg": "Priem.",
   "analytics.vs_last_week": "▲ {percent}% v porovnaní s minulým týždňom",
   "analytics.vs_last_month": "▲ {percent}% v porovnaní s minulým mesiacom",
-  "analytics.vs_last_quarter": "▲ {percent}% v porovnaní s minulým štvrťrokom"
+  "analytics.vs_last_quarter": "▲ {percent}% v porovnaní s minulým štvrťrokom",
+  "streak.card.style.poster": "Plagát",
+  "streak.card.style.sticker": "Nálepka",
+  "streak.card.best": "Najdlhšia",
+  "streak.card.next": "Ďalšia úroveň",
+  "streak.card.max": "Vrchol",
+  "streak.card.style_label": "Štýl karty",
+  "streak.card.sticker_hint": "Priehľadné PNG — polož ho na fotku vo svojom príbehu."
 }

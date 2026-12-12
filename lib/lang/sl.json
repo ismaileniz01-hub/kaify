@@ -1758,5 +1758,12 @@
   "analytics.avg": "Povpr.",
   "analytics.vs_last_week": "▲ {percent} % v primerjavi s prejšnjim tednom",
   "analytics.vs_last_month": "▲ {percent} % v primerjavi s prejšnjim mesecem",
-  "analytics.vs_last_quarter": "▲ {percent} % v primerjavi s prejšnjim četrtletjem"
+  "analytics.vs_last_quarter": "▲ {percent} % v primerjavi s prejšnjim četrtletjem",
+  "streak.card.style.poster": "Plakat",
+  "streak.card.style.sticker": "Nalepka",
+  "streak.card.best": "Najdaljši",
+  "streak.card.next": "Naslednja raven",
+  "streak.card.max": "Vrh",
+  "streak.card.style_label": "Slog kartice",
+  "streak.card.sticker_hint": "Prozoren PNG — položi ga čez fotografijo v svoji zgodbi."
 }

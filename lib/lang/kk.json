@@ -1758,5 +1758,12 @@
   "analytics.avg": "Орт.",
   "analytics.vs_last_week": "▲ {percent}% өткен аптамен салыстырғанда",
   "analytics.vs_last_month": "▲ Өткен аймен салыстырғанда {percent}%",
-  "analytics.vs_last_quarter": "▲ {percent}% өткен тоқсанмен салыстырғанда"
+  "analytics.vs_last_quarter": "▲ {percent}% өткен тоқсанмен салыстырғанда",
+  "streak.card.style.poster": "Постер",
+  "streak.card.style.sticker": "Стикер",
+  "streak.card.best": "Ең ұзақ",
+  "streak.card.next": "Келесі деңгей",
+  "streak.card.max": "Шың",
+  "streak.card.style_label": "Карта стилі",
+  "streak.card.sticker_hint": "Мөлдір PNG — оны сторидегі суреттің үстіне қой."
 }

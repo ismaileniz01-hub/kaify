@@ -1758,5 +1758,12 @@
   "analytics.avg": "Genomsnittlig",
   "analytics.vs_last_week": "▲ {percent}% jämfört med förra veckan",
   "analytics.vs_last_month": "▲ {percent}% jämfört med förra månaden",
-  "analytics.vs_last_quarter": "▲ {percent}% jämfört med förra kvartalet"
+  "analytics.vs_last_quarter": "▲ {percent}% jämfört med förra kvartalet",
+  "streak.card.style.poster": "Affisch",
+  "streak.card.style.sticker": "Klistermärke",
+  "streak.card.best": "Längsta",
+  "streak.card.next": "Nästa nivå",
+  "streak.card.max": "Topp",
+  "streak.card.style_label": "Kortstil",
+  "streak.card.sticker_hint": "Genomskinlig PNG — lägg den över ett foto i din story."
 }

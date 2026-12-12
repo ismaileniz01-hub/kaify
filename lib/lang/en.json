@@ -1752,5 +1752,12 @@
   "auth.social.no_email": "We could not read an email address from that account.",
   "auth.social.back_to_signup": "Back to sign up",
   "landing.nav.label": "Main navigation",
-  "landing.footer.nav_label": "Site links"
+  "landing.footer.nav_label": "Site links",
+  "streak.card.style.poster": "Poster",
+  "streak.card.style.sticker": "Sticker",
+  "streak.card.best": "Longest",
+  "streak.card.next": "Next level",
+  "streak.card.max": "Top",
+  "streak.card.style_label": "Card style",
+  "streak.card.sticker_hint": "Transparent PNG — lay it over a photo in your story."
 }

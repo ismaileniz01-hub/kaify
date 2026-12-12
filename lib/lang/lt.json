@@ -1758,5 +1758,12 @@
   "analytics.avg": "Vid.",
   "analytics.vs_last_week": "▲ {percent}%, palyginti su praėjusią savaitę",
   "analytics.vs_last_month": "▲ {percent}%, palyginti su praėjusiu mėn",
-  "analytics.vs_last_quarter": "▲ {percent}%, palyginti su praėjusiu ketvirčiu"
+  "analytics.vs_last_quarter": "▲ {percent}%, palyginti su praėjusiu ketvirčiu",
+  "streak.card.style.poster": "Plakatas",
+  "streak.card.style.sticker": "Lipdukas",
+  "streak.card.best": "Ilgiausia",
+  "streak.card.next": "Kitas lygis",
+  "streak.card.max": "Viršūnė",
+  "streak.card.style_label": "Kortelės stilius",
+  "streak.card.sticker_hint": "Permatomas PNG — uždėk jį ant nuotraukos savo istorijoje."
 }
