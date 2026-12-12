@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "maqsadning {pct}%",
   "home.v2.message": "Mayaga yozish",
   "home.v2.protein_left": "Bugun {value} g oqsil qoldi. Keyingi taomni oqsilga boy qil.",
-  "home.v2.protein_done": "Bugungi oqsil maqsadiga yetding. Barakalla."
+  "home.v2.protein_done": "Bugungi oqsil maqsadiga yetding. Barakalla.",
+  "pricing.one_time.button": "Bir martalik toʻlov · {price}",
+  "checkout.one_time.title": "Bir martalik toʻlov",
+  "checkout.one_time.note": "Bir martalik toʻlov, obuna emas. Yangilanmaydi.",
+  "checkout.one_time.cta": "Toʻlovga oʻtish"
 }

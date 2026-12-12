@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% da meta",
   "home.v2.message": "Falar com a Maya",
   "home.v2.protein_left": "Faltam {value} g de proteína hoje. Faça a próxima refeição rica em proteína.",
-  "home.v2.protein_done": "Você atingiu a meta de proteína de hoje. Muito bem."
+  "home.v2.protein_done": "Você atingiu a meta de proteína de hoje. Muito bem.",
+  "pricing.one_time.button": "Pagamento único · {price}",
+  "checkout.one_time.title": "Pagamento único",
+  "checkout.one_time.note": "Um pagamento único, não uma assinatura. Não é renovado.",
+  "checkout.one_time.cta": "Continuar para o pagamento"
 }

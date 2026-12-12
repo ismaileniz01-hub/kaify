@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% от целта",
   "home.v2.message": "Пиши на Мая",
   "home.v2.protein_left": "Остават {value} г протеин за днес. Направи следващото хранене богато на протеин.",
-  "home.v2.protein_done": "Достигна днешната цел за протеин. Браво."
+  "home.v2.protein_done": "Достигна днешната цел за протеин. Браво.",
+  "pricing.one_time.button": "Еднократно плащане · {price}",
+  "checkout.one_time.title": "Еднократно плащане",
+  "checkout.one_time.note": "Еднократно плащане, а не абонамент. Не се подновява.",
+  "checkout.one_time.cta": "Към плащането"
 }

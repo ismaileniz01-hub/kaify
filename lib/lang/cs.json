@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % cíle",
   "home.v2.message": "Napsat Maye",
   "home.v2.protein_left": "Dnes zbývá {value} g bílkovin. Dej si další jídlo bohaté na bílkoviny.",
-  "home.v2.protein_done": "Dnešní cíl bílkovin máš splněný. Skvělá práce."
+  "home.v2.protein_done": "Dnešní cíl bílkovin máš splněný. Skvělá práce.",
+  "pricing.one_time.button": "Jednorázová platba · {price}",
+  "checkout.one_time.title": "Jednorázová platba",
+  "checkout.one_time.note": "Jedna platba, nikoli předplatné. Neobnovuje se.",
+  "checkout.one_time.cta": "Pokračovat k platbě"
 }

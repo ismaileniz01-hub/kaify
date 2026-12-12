@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% af markmiði",
   "home.v2.message": "Skrifa Maya",
   "home.v2.protein_left": "{value} g af próteini eftir í dag. Hafðu næstu máltíð próteinríka.",
-  "home.v2.protein_done": "Þú náðir próteinmarkmiði dagsins. Vel gert."
+  "home.v2.protein_done": "Þú náðir próteinmarkmiði dagsins. Vel gert.",
+  "pricing.one_time.button": "Eingreiðsla · {price}",
+  "checkout.one_time.title": "Eingreiðsla",
+  "checkout.one_time.note": "Ein greiðsla, ekki áskrift. Hún endurnýjast ekki.",
+  "checkout.one_time.cta": "Halda áfram í greiðslu"
 }

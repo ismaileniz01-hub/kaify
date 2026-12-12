@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % tikslo",
   "home.v2.message": "Rašyk Mayai",
   "home.v2.protein_left": "Šiandien liko {value} g baltymų. Kitą valgį rink turtingą baltymų.",
-  "home.v2.protein_done": "Pasiekei šiandienos baltymų tikslą. Puiku."
+  "home.v2.protein_done": "Pasiekei šiandienos baltymų tikslą. Puiku.",
+  "pricing.one_time.button": "Vienkartinis mokėjimas · {price}",
+  "checkout.one_time.title": "Vienkartinis mokėjimas",
+  "checkout.one_time.note": "Vienas mokėjimas, ne prenumerata. Jis neatnaujinamas.",
+  "checkout.one_time.cta": "Tęsti mokėjimą"
 }

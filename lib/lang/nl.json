@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% van doel",
   "home.v2.message": "Stuur Maya een bericht",
   "home.v2.protein_left": "Nog {value} g eiwit te gaan vandaag. Maak je volgende maaltijd eiwitrijk.",
-  "home.v2.protein_done": "Je hebt je eiwitdoel van vandaag gehaald. Goed bezig."
+  "home.v2.protein_done": "Je hebt je eiwitdoel van vandaag gehaald. Goed bezig.",
+  "pricing.one_time.button": "Eenmalige betaling · {price}",
+  "checkout.one_time.title": "Eenmalige betaling",
+  "checkout.one_time.note": "Eén betaling, geen abonnement. Het wordt niet verlengd.",
+  "checkout.one_time.cta": "Doorgaan naar betalen"
 }

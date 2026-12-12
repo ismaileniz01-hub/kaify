@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% ของเป้าหมาย",
   "home.v2.message": "ส่งข้อความหามายา",
   "home.v2.protein_left": "วันนี้เหลือโปรตีนอีก {value} g มื้อถัดไปเน้นโปรตีนนะ",
-  "home.v2.protein_done": "ถึงเป้าโปรตีนวันนี้แล้ว เยี่ยมมาก"
+  "home.v2.protein_done": "ถึงเป้าโปรตีนวันนี้แล้ว เยี่ยมมาก",
+  "pricing.one_time.button": "ชำระครั้งเดียว · {price}",
+  "checkout.one_time.title": "ชำระครั้งเดียว",
+  "checkout.one_time.note": "เป็นการชำระเงินครั้งเดียว ไม่ใช่การสมัครสมาชิก และไม่ต่ออายุ",
+  "checkout.one_time.cta": "ไปที่การชำระเงิน"
 }

@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% eesmärgist",
   "home.v2.message": "Kirjuta Mayale",
   "home.v2.protein_left": "Täna on jäänud {value} g valku. Tee järgmine söögikord valgurikkaks.",
-  "home.v2.protein_done": "Tänane valgueesmärk on täis. Tubli."
+  "home.v2.protein_done": "Tänane valgueesmärk on täis. Tubli.",
+  "pricing.one_time.button": "Ühekordne makse · {price}",
+  "checkout.one_time.title": "Ühekordne makse",
+  "checkout.one_time.note": "Üks makse, mitte tellimus. See ei uuene.",
+  "checkout.one_time.cta": "Jätka maksmisega"
 }

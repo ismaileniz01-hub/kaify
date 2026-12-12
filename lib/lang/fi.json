@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % tavoitteesta",
   "home.v2.message": "Kirjoita Mayalle",
   "home.v2.protein_left": "Proteiinia puuttuu tänään {value} g. Tee seuraavasta ateriasta proteiinipitoinen.",
-  "home.v2.protein_done": "Saavutit tämän päivän proteiinitavoitteen. Hienoa."
+  "home.v2.protein_done": "Saavutit tämän päivän proteiinitavoitteen. Hienoa.",
+  "pricing.one_time.button": "Kertamaksu · {price}",
+  "checkout.one_time.title": "Kertamaksu",
+  "checkout.one_time.note": "Yksittäinen maksu, ei tilaus. Se ei uusiudu.",
+  "checkout.one_time.cta": "Jatka maksamaan"
 }

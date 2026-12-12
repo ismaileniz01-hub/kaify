@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% de la meta",
   "home.v2.message": "Escríbele a Maya",
   "home.v2.protein_left": "Te quedan {value} g de proteína hoy. Haz que tu próxima comida sea rica en proteína.",
-  "home.v2.protein_done": "Alcanzaste tu meta de proteína de hoy. Muy bien."
+  "home.v2.protein_done": "Alcanzaste tu meta de proteína de hoy. Muy bien.",
+  "pricing.one_time.button": "Pago único · {price}",
+  "checkout.one_time.title": "Pago único",
+  "checkout.one_time.note": "Es un pago único, no una suscripción. No se renueva.",
+  "checkout.one_time.cta": "Continuar al pago"
 }

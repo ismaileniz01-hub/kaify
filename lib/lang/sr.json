@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% циља",
   "home.v2.message": "Пиши Маји",
   "home.v2.protein_left": "Данас је остало {value} г протеина. Нека следећи оброк буде богат протеинима.",
-  "home.v2.protein_done": "Достигао си данашњи циљ протеина. Одлично."
+  "home.v2.protein_done": "Достигао си данашњи циљ протеина. Одлично.",
+  "pricing.one_time.button": "Једнократно плаћање · {price}",
+  "checkout.one_time.title": "Једнократно плаћање",
+  "checkout.one_time.note": "Једно плаћање, није претплата. Не обнавља се.",
+  "checkout.one_time.cta": "Настави на плаћање"
 }

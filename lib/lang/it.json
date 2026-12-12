@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% dell'obiettivo",
   "home.v2.message": "Scrivi a Maya",
   "home.v2.protein_left": "Ti mancano {value} g di proteine oggi. Rendi il prossimo pasto ricco di proteine.",
-  "home.v2.protein_done": "Hai raggiunto l'obiettivo di proteine di oggi. Ottimo."
+  "home.v2.protein_done": "Hai raggiunto l'obiettivo di proteine di oggi. Ottimo.",
+  "pricing.one_time.button": "Pagamento unico · {price}",
+  "checkout.one_time.title": "Pagamento unico",
+  "checkout.one_time.note": "Un pagamento unico, non un abbonamento. Non si rinnova.",
+  "checkout.one_time.cta": "Continua al pagamento"
 }

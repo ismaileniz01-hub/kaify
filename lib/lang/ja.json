@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "目標の{pct}%",
   "home.v2.message": "マヤに送る",
   "home.v2.protein_left": "今日はあと{value}gのたんぱく質。次の食事はたんぱく質多めにしよう。",
-  "home.v2.protein_done": "今日のたんぱく質目標を達成しました。いい調子です。"
+  "home.v2.protein_done": "今日のたんぱく質目標を達成しました。いい調子です。",
+  "pricing.one_time.button": "一回払い · {price}",
+  "checkout.one_time.title": "一回払い",
+  "checkout.one_time.note": "一回限りのお支払いで、サブスクリプションではありません。更新されません。",
+  "checkout.one_time.cta": "お支払いへ進む"
 }

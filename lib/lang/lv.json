@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% no mērķa",
   "home.v2.message": "Raksti Maijai",
   "home.v2.protein_left": "Šodien atlikuši {value} g olbaltumvielu. Nākamo maltīti izvēlies olbaltumvielām bagātu.",
-  "home.v2.protein_done": "Sasniedzi šodienas olbaltumvielu mērķi. Lieliski."
+  "home.v2.protein_done": "Sasniedzi šodienas olbaltumvielu mērķi. Lieliski.",
+  "pricing.one_time.button": "Vienreizējs maksājums · {price}",
+  "checkout.one_time.title": "Vienreizējs maksājums",
+  "checkout.one_time.note": "Viens maksājums, nevis abonements. Tas netiek atjaunots.",
+  "checkout.one_time.cta": "Turpināt uz maksājumu"
 }

@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "लक्ष्य का {pct}%",
   "home.v2.message": "माया को लिखें",
   "home.v2.protein_left": "आज {value} g प्रोटीन बाकी है। अगला भोजन प्रोटीन से भरपूर रखें।",
-  "home.v2.protein_done": "आज का प्रोटीन लक्ष्य पूरा हो गया। बढ़िया।"
+  "home.v2.protein_done": "आज का प्रोटीन लक्ष्य पूरा हो गया। बढ़िया।",
+  "pricing.one_time.button": "एकमुश्त भुगतान · {price}",
+  "checkout.one_time.title": "एकमुश्त भुगतान",
+  "checkout.one_time.note": "यह एक बार का भुगतान है, सदस्यता नहीं। यह नवीनीकृत नहीं होता।",
+  "checkout.one_time.cta": "भुगतान पर जाएँ"
 }

@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % cilja",
   "home.v2.message": "Piši Mayi",
   "home.v2.protein_left": "Danes ostane še {value} g beljakovin. Naj bo naslednji obrok bogat z beljakovinami.",
-  "home.v2.protein_done": "Dosegel si današnji cilj beljakovin. Odlično."
+  "home.v2.protein_done": "Dosegel si današnji cilj beljakovin. Odlično.",
+  "pricing.one_time.button": "Enkratno plačilo · {price}",
+  "checkout.one_time.title": "Enkratno plačilo",
+  "checkout.one_time.note": "Eno plačilo, ne naročnina. Ne podaljša se.",
+  "checkout.one_time.cta": "Nadaljuj na plačilo"
 }

@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % vum Zil",
   "home.v2.message": "Maya schreiwen",
   "home.v2.protein_left": "Haut feelen nach {value} g Protein. Maach däi nächst Iessen proteinräich.",
-  "home.v2.protein_done": "Du hues däi Proteinzil fir haut erreecht. Super."
+  "home.v2.protein_done": "Du hues däi Proteinzil fir haut erreecht. Super.",
+  "pricing.one_time.button": "Eemoleg Bezuelung · {price}",
+  "checkout.one_time.title": "Eemoleg Bezuelung",
+  "checkout.one_time.note": "Eng eenzeg Bezuelung, keen Abonnement. Si verlängert sech net.",
+  "checkout.one_time.cta": "Weider zur Bezuelung"
 }

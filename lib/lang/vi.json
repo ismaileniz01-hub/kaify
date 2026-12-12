@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% mục tiêu",
   "home.v2.message": "Nhắn cho Maya",
   "home.v2.protein_left": "Hôm nay còn {value} g protein. Hãy để bữa tiếp theo giàu protein.",
-  "home.v2.protein_done": "Bạn đã đạt mục tiêu protein hôm nay. Tuyệt lắm."
+  "home.v2.protein_done": "Bạn đã đạt mục tiêu protein hôm nay. Tuyệt lắm.",
+  "pricing.one_time.button": "Thanh toán một lần · {price}",
+  "checkout.one_time.title": "Thanh toán một lần",
+  "checkout.one_time.note": "Đây là khoản thanh toán một lần, không phải gói đăng ký. Không tự gia hạn.",
+  "checkout.one_time.cta": "Tiếp tục thanh toán"
 }

@@ -1819,5 +1819,9 @@
   "home.v2.goal_share": "hedef: %{pct}",
   "home.v2.message": "Maya'ya yaz",
   "home.v2.protein_left": "Bugün {value} g protein kaldı. Bir sonraki öğünü protein ağırlıklı seç, açık kapanır.",
-  "home.v2.protein_done": "Bugünkü protein hedefine ulaştın. Güzel gidiyorsun."
+  "home.v2.protein_done": "Bugünkü protein hedefine ulaştın. Güzel gidiyorsun.",
+  "pricing.one_time.button": "Tek seferlik ödeme · {price}",
+  "checkout.one_time.title": "Tek seferlik ödeme",
+  "checkout.one_time.note": "Tek seferlik bir ödemedir, abonelik değildir. Yenilenmez.",
+  "checkout.one_time.cta": "Ödemeye geç"
 }

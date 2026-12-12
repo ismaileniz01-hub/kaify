@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "hədəf: %{pct}",
   "home.v2.message": "Mayaya yaz",
   "home.v2.protein_left": "Bu gün {value} q protein qalıb. Növbəti yeməyini proteinli seç.",
-  "home.v2.protein_done": "Bugünkü protein hədəfinə çatdın. Əla gedirsən."
+  "home.v2.protein_done": "Bugünkü protein hədəfinə çatdın. Əla gedirsən.",
+  "pricing.one_time.button": "Birdəfəlik ödəniş · {price}",
+  "checkout.one_time.title": "Birdəfəlik ödəniş",
+  "checkout.one_time.note": "Bir dəfəlik ödənişdir, abunə deyil. Yenilənmir.",
+  "checkout.one_time.cta": "Ödənişə keç"
 }

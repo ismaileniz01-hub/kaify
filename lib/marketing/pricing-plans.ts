@@ -1,5 +1,12 @@
 
 export type PlanId = "essential" | "pro" | "premium";
+
+/**
+ * The one-time payment offered beside the plans (EUR). The amount charged is
+ * the price of the Creem product in CREEM_PRODUCT_ONE_TIME, so keep the two
+ * equal. It is a single order: it grants no plan by itself.
+ */
+export const ONE_TIME_PRICE_EUR = 3400;
 export type BillingInterval = "monthly" | "yearly";
 
 export type ElsewhereStackItem = {

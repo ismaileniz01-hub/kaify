@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% от цели",
   "home.v2.message": "Написать Майе",
   "home.v2.protein_left": "Сегодня осталось {value} г белка. Сделай следующий приём пищи белковым.",
-  "home.v2.protein_done": "Ты достиг сегодняшней цели по белку. Отлично."
+  "home.v2.protein_done": "Ты достиг сегодняшней цели по белку. Отлично.",
+  "pricing.one_time.button": "Разовый платёж · {price}",
+  "checkout.one_time.title": "Разовый платёж",
+  "checkout.one_time.note": "Один платёж, не подписка. Не продлевается.",
+  "checkout.one_time.cta": "Перейти к оплате"
 }

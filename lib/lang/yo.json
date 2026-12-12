@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% àfojúsùn",
   "home.v2.message": "Kọ̀wé sí Maya",
   "home.v2.protein_left": "Protein {value} g ló kù lónìí. Jẹ́ kí oúnjẹ tó kàn ní protein púpọ̀.",
-  "home.v2.protein_done": "O ti dé àfojúsùn protein ti òní. O ṣeun."
+  "home.v2.protein_done": "O ti dé àfojúsùn protein ti òní. O ṣeun.",
+  "pricing.one_time.button": "Ìsanwó ẹ̀ẹ̀kan · {price}",
+  "checkout.one_time.title": "Ìsanwó ẹ̀ẹ̀kan",
+  "checkout.one_time.note": "Ìsanwó kan ṣoṣo ni, kì í ṣe àbápín. Kò ní tún ara rẹ̀ ṣe.",
+  "checkout.one_time.cta": "Tẹ̀síwájú sí ìsanwó"
 }

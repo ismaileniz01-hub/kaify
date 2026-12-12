@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct} % vom Ziel",
   "home.v2.message": "Maya schreiben",
   "home.v2.protein_left": "Heute fehlen noch {value} g Protein. Mach deine nächste Mahlzeit proteinreich.",
-  "home.v2.protein_done": "Du hast dein Proteinziel für heute erreicht. Stark."
+  "home.v2.protein_done": "Du hast dein Proteinziel für heute erreicht. Stark.",
+  "pricing.one_time.button": "Einmalzahlung · {price}",
+  "checkout.one_time.title": "Einmalzahlung",
+  "checkout.one_time.note": "Eine einmalige Zahlung, kein Abonnement. Sie verlängert sich nicht.",
+  "checkout.one_time.cta": "Weiter zur Zahlung"
 }

@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "ہدف کا {pct}%",
   "home.v2.message": "مایا کو لکھیں",
   "home.v2.protein_left": "آج {value} g پروٹین باقی ہے۔ اگلا کھانا پروٹین سے بھرپور رکھیں۔",
-  "home.v2.protein_done": "آج کا پروٹین ہدف پورا ہو گیا۔ شاباش۔"
+  "home.v2.protein_done": "آج کا پروٹین ہدف پورا ہو گیا۔ شاباش۔",
+  "pricing.one_time.button": "یک وقتی ادائیگی · {price}",
+  "checkout.one_time.title": "یک وقتی ادائیگی",
+  "checkout.one_time.note": "یہ ایک بار کی ادائیگی ہے، سبسکرپشن نہیں۔ یہ تجدید نہیں ہوتی۔",
+  "checkout.one_time.cta": "ادائیگی پر جائیں"
 }

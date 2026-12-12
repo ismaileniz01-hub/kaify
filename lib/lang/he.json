@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% מהיעד",
   "home.v2.message": "כתוב למאיה",
   "home.v2.protein_left": "נשארו היום {value} גרם חלבון. תן לארוחה הבאה להיות עשירה בחלבון.",
-  "home.v2.protein_done": "הגעת ליעד החלבון של היום. כל הכבוד."
+  "home.v2.protein_done": "הגעת ליעד החלבון של היום. כל הכבוד.",
+  "pricing.one_time.button": "תשלום חד־פעמי · {price}",
+  "checkout.one_time.title": "תשלום חד־פעמי",
+  "checkout.one_time.note": "תשלום אחד, לא מנוי. הוא לא מתחדש.",
+  "checkout.one_time.cta": "המשך לתשלום"
 }

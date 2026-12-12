@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "мақсаттың {pct}%",
   "home.v2.message": "Маяға жазу",
   "home.v2.protein_left": "Бүгін {value} г ақуыз қалды. Келесі тамақты ақуызға бай ет.",
-  "home.v2.protein_done": "Бүгінгі ақуыз мақсатына жеттің. Жарайсың."
+  "home.v2.protein_done": "Бүгінгі ақуыз мақсатына жеттің. Жарайсың.",
+  "pricing.one_time.button": "Бір реттік төлем · {price}",
+  "checkout.one_time.title": "Бір реттік төлем",
+  "checkout.one_time.note": "Бір реттік төлем, жазылым емес. Жаңартылмайды.",
+  "checkout.one_time.cta": "Төлемге өту"
 }

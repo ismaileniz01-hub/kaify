@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "a cél {pct}%-a",
   "home.v2.message": "Írj Mayának",
   "home.v2.protein_left": "Ma még {value} g fehérje hiányzik. A következő étkezésed legyen fehérjedús.",
-  "home.v2.protein_done": "Elérted a mai fehérjecélt. Szép munka."
+  "home.v2.protein_done": "Elérted a mai fehérjecélt. Szép munka.",
+  "pricing.one_time.button": "Egyszeri fizetés · {price}",
+  "checkout.one_time.title": "Egyszeri fizetés",
+  "checkout.one_time.note": "Egyetlen fizetés, nem előfizetés. Nem újul meg.",
+  "checkout.one_time.cta": "Tovább a fizetéshez"
 }

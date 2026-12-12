@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% ад мэты",
   "home.v2.message": "Напісаць Майі",
   "home.v2.protein_left": "Сёння засталося {value} г бялку. Зрабі наступны прыём ежы бялковым.",
-  "home.v2.protein_done": "Ты дасягнуў сённяшняй мэты па бялку. Выдатна."
+  "home.v2.protein_done": "Ты дасягнуў сённяшняй мэты па бялку. Выдатна.",
+  "pricing.one_time.button": "Аднаразовы плацёж · {price}",
+  "checkout.one_time.title": "Аднаразовы плацёж",
+  "checkout.one_time.note": "Адзін плацёж, не падпіска. Не падаўжаецца.",
+  "checkout.one_time.cta": "Перайсці да аплаты"
 }

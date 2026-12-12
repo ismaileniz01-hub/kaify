@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% af målet",
   "home.v2.message": "Skriv til Maya",
   "home.v2.protein_left": "{value} g protein tilbage i dag. Gør dit næste måltid proteinrigt.",
-  "home.v2.protein_done": "Du har nået dagens proteinmål. Flot klaret."
+  "home.v2.protein_done": "Du har nået dagens proteinmål. Flot klaret.",
+  "pricing.one_time.button": "Engangsbetaling · {price}",
+  "checkout.one_time.title": "Engangsbetaling",
+  "checkout.one_time.note": "En enkelt betaling, ikke et abonnement. Den fornyes ikke.",
+  "checkout.one_time.cta": "Fortsæt til betaling"
 }

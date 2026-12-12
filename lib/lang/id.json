@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% dari target",
   "home.v2.message": "Kirim pesan ke Maya",
   "home.v2.protein_left": "Protein tersisa {value} g hari ini. Buat makanan berikutnya kaya protein.",
-  "home.v2.protein_done": "Target protein hari ini tercapai. Mantap."
+  "home.v2.protein_done": "Target protein hari ini tercapai. Mantap.",
+  "pricing.one_time.button": "Pembayaran sekali · {price}",
+  "checkout.one_time.title": "Pembayaran sekali",
+  "checkout.one_time.note": "Satu kali pembayaran, bukan langganan. Tidak diperpanjang.",
+  "checkout.one_time.cta": "Lanjut ke pembayaran"
 }

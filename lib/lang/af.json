@@ -1820,5 +1820,9 @@
   "home.v2.goal_share": "{pct}% van doel",
   "home.v2.message": "Stuur Maya 'n boodskap",
   "home.v2.protein_left": "Nog {value} g proteïen vandag. Maak jou volgende maaltyd proteïenryk.",
-  "home.v2.protein_done": "Jy het vandag se proteïendoel bereik. Mooi so."
+  "home.v2.protein_done": "Jy het vandag se proteïendoel bereik. Mooi so.",
+  "pricing.one_time.button": "Eenmalige betaling · {price}",
+  "checkout.one_time.title": "Eenmalige betaling",
+  "checkout.one_time.note": "’n Enkele betaling, nie ’n intekening nie. Dit hernu nie.",
+  "checkout.one_time.cta": "Gaan voort na betaling"
 }
