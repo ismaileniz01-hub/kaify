@@ -11,7 +11,9 @@ import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
 import type { HomeDTO } from "@/lib/services/home.service";
 import { homeToday } from "@/lib/home/today";
-import { getDailyMotivationQuoteSync } from "@/lib/motivation-quotes";
+// Only the preview user's language: the catalog of all 56 would add ~500 KB
+// to the app shell, because the bundler cannot prove this module unused.
+import trQuotes from "@/lib/motivation-quotes/tr.json";
 import type {
   AnalyticsBundleDTO,
   AnalyticsDailyDTO,
@@ -155,7 +157,7 @@ const STREAK = 23;
 
 export const PREVIEW_HOME: HomeDTO = {
   displayName: PREVIEW_PROFILE.displayName,
-  motivation: getDailyMotivationQuoteSync(PREVIEW_PROFILE.locale),
+  motivation: trQuotes[Math.floor(Date.now() / 86_400_000) % trQuotes.length] ?? "",
   dailyTip: "",
   kaiFoodInsight: null,
   stats: { steps: PREVIEW_TODAY.steps, streak: STREAK, goalPercent: 72 },
