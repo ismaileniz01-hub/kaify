@@ -23,6 +23,7 @@ import "../styles/app/analytics-steps.css";
 import "../styles/app/home.css";
 import "../styles/app/home-hero.css";
 import "../styles/app/home-board.css";
+import "../styles/app/home-chart.css";
 import "../styles/app/chat.css";
 import "../styles/app/messages-effects.css";
 import "../styles/app/chat-thread.css";

@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { createPortal } from "react-dom";
-import { canPlaySoundNow, playArrivalLand, playArrivalOpen, sfxEnabled } from "@/lib/sound/ui-sounds";
+import { canPlaySoundNow, playArrivalLand, playArrivalOpen, prepareSound, sfxEnabled } from "@/lib/sound/ui-sounds";
 
 const STORAGE_KEY = "kaify-arrival-day";
 /** The lights land about here; their bells ring with them. */
@@ -49,39 +49,43 @@ const DECODE_MS = 620;
 /**
  * The greeting resolving left to right out of random glyphs, like a readout
  * coming online. Spaces and punctuation stay put so the line keeps its shape.
+ * It writes the text straight into the element: re-rendering the intro every
+ * few frames would cost the phone main-thread time mid-animation.
  */
-function useDecodedText(text: string, startMs: number, durationMs: number): string {
-  const [shown, setShown] = useState(() => text.replace(/[\p{L}\p{N}]/gu, "\u00a0"));
+function useDecodedText(ref: RefObject<HTMLElement | null>, text: string, startMs: number, durationMs: number): void {
   useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const letter = /[\p{L}\p{N}]/u;
+    const chars = Array.from(text);
+    el.textContent = chars.map((ch) => (letter.test(ch) ? "\u00a0" : ch)).join("");
     let frame = 0;
     let last = 0;
     const begin = performance.now() + startMs;
-    const chars = Array.from(text);
     const tick = (now: number) => {
       const k = (now - begin) / durationMs;
       if (k >= 1) {
-        setShown(text);
+        el.textContent = text;
         return;
       }
-      if (now - last > 45) {
+      if (k >= 0 && now - last > 45) {
         last = now;
-        const solved = Math.max(0, Math.floor(k * chars.length));
-        setShown(
-          chars
-            .map((ch, i) => {
-              if (i < solved || !/[\p{L}\p{N}]/u.test(ch)) return ch;
-              if (k < 0) return "\u00a0";
-              return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-            })
-            .join(""),
-        );
+        const solved = Math.floor(k * chars.length);
+        el.textContent = chars
+          .map((ch, i) => (i < solved || !letter.test(ch) ? ch : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]))
+          .join("");
       }
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [text, startMs, durationMs]);
-  return shown;
+  }, [ref, text, startMs, durationMs]);
+}
+
+/** How far the portal's hole must grow (from 40px) to clear the screen's corners. */
+function irisEnd(): number {
+  if (typeof window === "undefined") return 18;
+  return (0.75 * Math.max(window.innerWidth, window.innerHeight)) / 40;
 }
 
 /**
@@ -111,7 +115,10 @@ export function ArrivalIntro({
   const landedRef = useRef(false);
   const timers = useRef<number[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
-  const decoded = useDecodedText(greeting, DECODE_AT_MS, DECODE_MS);
+  const greetingRef = useRef<HTMLParagraphElement>(null);
+  useDecodedText(greetingRef, greeting, DECODE_AT_MS, DECODE_MS);
+  const [scale] = useState(irisEnd);
+  const scaleStyle = { "--iris-end": scale } as CSSProperties;
 
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -141,7 +148,7 @@ export function ArrivalIntro({
       if (phaseRef.current === "enter") moveTo("idle");
     }, IDLE_MS);
     // Sound first and without a tap where the device allows it; a tap only as the fallback.
-    const decide = sfxEnabled() ? canPlaySoundNow() : Promise.resolve(true);
+    const decide = sfxEnabled() ? canPlaySoundNow().then((ok) => (prepareSound(), ok)) : Promise.resolve(true);
     void decide.then((auto) => {
       if (!alive) return;
       setMode(auto ? "auto" : "tap");
@@ -176,6 +183,7 @@ export function ArrivalIntro({
       <div
         ref={rootRef}
         className="arrival"
+        style={scaleStyle}
         data-phase={phase}
         data-mode={mode ?? "auto"}
         onPointerDown={open}
@@ -190,21 +198,24 @@ export function ArrivalIntro({
         aria-label={waiting ? tapHint : undefined}
         aria-hidden={waiting ? undefined : true}
       >
+        <span className="arrival__veil" />
+        <span className="arrival__iris" />
         <span className="arrival__grid" />
         <span className="arrival__scan" />
         <div className="arrival__stage">
           <span className="arrival__bloom" />
-          <svg className="arrival__hud" viewBox="0 0 200 200" focusable="false">
-            <g className="arrival__hud-outer">
-              <circle cx="100" cy="100" r="94" pathLength={100} />
-              {[0, 90, 180, 270].map((deg) => (
-                <line key={deg} x1="100" y1="2" x2="100" y2="10" transform={`rotate(${deg} 100 100)`} />
-              ))}
-            </g>
-            <g className="arrival__hud-arcs">
-              <circle cx="100" cy="100" r="80" pathLength={100} />
-            </g>
-            <circle className="arrival__hud-inner" cx="100" cy="100" r="54" />
+          {/* Three separate layers so each ring turns on the GPU. */}
+          <svg className="arrival__hud arrival__hud-outer" viewBox="0 0 200 200" focusable="false">
+            <circle cx="100" cy="100" r="94" pathLength={100} />
+            {[0, 90, 180, 270].map((deg) => (
+              <line key={deg} x1="100" y1="2" x2="100" y2="10" transform={`rotate(${deg} 100 100)`} />
+            ))}
+          </svg>
+          <svg className="arrival__hud arrival__hud-arcs" viewBox="0 0 200 200" focusable="false">
+            <circle cx="100" cy="100" r="80" pathLength={100} />
+          </svg>
+          <svg className="arrival__hud arrival__hud-inner" viewBox="0 0 200 200" focusable="false">
+            <circle cx="100" cy="100" r="54" />
           </svg>
           <span className="arrival__ring" />
           <span className="arrival__core" />
@@ -218,14 +229,14 @@ export function ArrivalIntro({
           </span>
         </div>
         <span className="arrival__flare" />
-        <p className="arrival__greeting">{decoded}</p>
+        <p ref={greetingRef} className="arrival__greeting" />
         <p className="arrival__hint">
           <span className="arrival__tap" aria-hidden />
           {tapHint}
         </p>
       </div>
-      <span className="arrival-warp" data-on={phase === "open" ? "" : undefined} aria-hidden />
-      <span className="arrival-portal" data-on={phase === "open" ? "" : undefined} aria-hidden />
+      <span className="arrival-warp" style={scaleStyle} data-on={phase === "open" ? "" : undefined} aria-hidden />
+      <span className="arrival-portal" style={scaleStyle} data-on={phase === "open" ? "" : undefined} aria-hidden />
     </>,
     document.body,
   );

@@ -112,7 +112,7 @@ describe("ui sounds", () => {
     const s = await import("@/lib/sound/ui-sounds");
     s.playArrivalLand();
     const afterLand = FakeAudioContext.started;
-    expect(afterLand).toBe(16); // four lights, two FM pings each (carrier and modulator)
+    expect(afterLand).toBe(12); // four crystal chimes, three partials each
     s.playArrivalOpen();
     s.playPageSound("analytics");
     s.playPageSound("messages");

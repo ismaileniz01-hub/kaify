@@ -10,31 +10,25 @@
  * opens like a warp portal: a hole in the overlay grows from the centre,
  * edged with the coach colours and hyperspace streaks.
  *
- * The hole is a mask on the overlay; its edge and the streaks are siblings
- * so the mask does not clip them. Where @property is missing the hole does
- * not grow, so the overlay also fades out at the end. Transform and opacity
- * only; the intro never runs under reduced motion.
+ * Built to stay smooth on phones: everything that moves is a GPU layer that
+ * only changes transform or opacity, so no frame repaints or re-lays out
+ * anything. The portal hole is not a mask that grows (that repaints the
+ * whole screen every frame): it is the dark backdrop drawn once with a small
+ * round hole in it, which the GPU scales up. The portal's coloured edge and
+ * the warp streaks are fixed-size layers scaled the same way. The scale that
+ * makes the hole reach the screen's corners comes from the component
+ * (--iris-end), measured once.
  */
 
-@property --arrival-hole {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
 .arrival {
+  --iris-end: 18;
+  --portal-ease: cubic-bezier(0.75, 0, 0.2, 1);
   position: fixed;
   inset: 0;
   z-index: 1000;
   display: grid;
   place-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(70% 45% at 50% 50%, rgb(124 58 237 / 0.26), transparent 70%),
-    radial-gradient(120% 80% at 50% 50%, rgb(30 20 60 / 0.6), transparent 80%),
-    var(--ink-0);
-  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--arrival-hole), #000 calc(var(--arrival-hole) + 1px));
-  mask: radial-gradient(circle at 50% 50%, transparent var(--arrival-hole), #000 calc(var(--arrival-hole) + 1px));
   cursor: pointer;
   outline: none;
   -webkit-tap-highlight-color: transparent;
@@ -42,17 +36,53 @@
 
 .arrival[data-phase="open"] {
   pointer-events: none;
-  animation:
-    arrival-hole 760ms cubic-bezier(0.75, 0, 0.2, 1) 620ms forwards,
-    arrival-leave 360ms ease 1120ms forwards;
+  animation: arrival-leave 360ms ease 1120ms forwards;
 }
 
-@keyframes arrival-hole {
+/* The backdrop. The veil covers the screen until the portal opens; at that
+   instant the iris (the same backdrop, with a hole) takes over and grows. */
+.arrival__veil,
+.arrival__iris {
+  position: absolute;
+  background:
+    radial-gradient(70vw 45vh at 50% 50%, rgb(124 58 237 / 0.26), transparent 70%),
+    radial-gradient(120vw 80vh at 50% 50%, rgb(30 20 60 / 0.6), transparent 80%),
+    var(--ink-0);
+  pointer-events: none;
+}
+
+.arrival__veil {
+  inset: 0;
+}
+
+.arrival__iris {
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 40px, #000 41px);
+  mask: radial-gradient(circle at 50% 50%, transparent 40px, #000 41px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.arrival[data-phase="open"] .arrival__veil {
+  animation: arrival-fade-out 1ms linear 620ms forwards;
+}
+
+.arrival[data-phase="open"] .arrival__iris {
+  animation: arrival-iris 760ms var(--portal-ease) 620ms forwards;
+}
+
+@keyframes arrival-iris {
   from {
-    --arrival-hole: 40px;
+    opacity: 1;
+    scale: 1;
   }
   to {
-    --arrival-hole: 75vmax;
+    opacity: 1;
+    scale: var(--iris-end);
   }
 }
 
@@ -146,11 +176,8 @@
   pointer-events: none;
 }
 
-.arrival__hud-outer,
-.arrival__hud-arcs,
-.arrival__hud-inner {
-  transform-box: view-box;
-  transform-origin: 100px 100px;
+.arrival__hud {
+  will-change: transform, opacity;
 }
 
 .arrival__hud-outer {
@@ -163,6 +190,7 @@
 }
 
 .arrival__hud-outer circle {
+  stroke: rgb(200 182 255 / 0.45);
   stroke-dasharray: 0.4 1.6;
 }
 
@@ -175,6 +203,7 @@
   stroke: rgb(169 139 255 / 0.8);
   stroke-width: 2;
   opacity: 0;
+  /* Drawn once into the layer; turning it never repaints the glow. */
   filter: drop-shadow(0 0 4px rgb(169 139 255 / 0.8));
   animation:
     arrival-hud-in 700ms var(--ease-ink) 360ms forwards,
@@ -503,7 +532,7 @@
 }
 
 .arrival[data-phase="open"] .arrival__grid {
-  animation: arrival-grid-out 700ms cubic-bezier(0.6, 0, 0.8, 0.3) forwards;
+  animation: arrival-grid-out 600ms cubic-bezier(0.6, 0, 0.8, 0.3) forwards;
 }
 
 @keyframes arrival-grid-out {
@@ -517,71 +546,101 @@
   }
 }
 
-/* The coloured edge of the opening portal. */
+/* The coloured edge of the opening portal and the hyperspace streaks just
+   outside it: fixed-size layers the GPU scales with the hole. */
 .arrival-portal,
 .arrival-warp {
   position: fixed;
   z-index: 1001;
   top: 50%;
   left: 50%;
-  width: calc(var(--arrival-hole) * 2);
-  height: calc(var(--arrival-hole) * 2);
-  translate: -50% -50%;
   border-radius: 999px;
   opacity: 0;
   pointer-events: none;
+  will-change: transform, opacity;
 }
 
 .arrival-portal {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
   background: conic-gradient(from 210deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai), var(--coach-alex));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
 }
 
 .arrival-portal[data-on] {
-  animation: arrival-portal 760ms cubic-bezier(0.75, 0, 0.2, 1) 620ms forwards;
+  animation: arrival-portal 760ms var(--portal-ease, cubic-bezier(0.75, 0, 0.2, 1)) 620ms forwards;
 }
 
 @keyframes arrival-portal {
   0% {
     opacity: 1;
-    --arrival-hole: 42px;
+    scale: 1;
   }
-  65% {
+  55% {
     opacity: 1;
   }
   100% {
     opacity: 0;
-    --arrival-hole: 75vmax;
+    scale: var(--iris-end);
   }
 }
 
-/* Hyperspace: thin light streaks just outside the growing portal. */
 .arrival-warp {
   z-index: 1002;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
   background: repeating-conic-gradient(from 3deg, rgb(235 228 255 / 0.85) 0 0.5deg, transparent 0.5deg 6deg);
   -webkit-mask: radial-gradient(farthest-side, transparent 52%, #000 78%, transparent 100%);
   mask: radial-gradient(farthest-side, transparent 52%, #000 78%, transparent 100%);
 }
 
 .arrival-warp[data-on] {
-  animation: arrival-warp 760ms cubic-bezier(0.75, 0, 0.2, 1) 620ms forwards;
+  animation: arrival-warp 760ms var(--portal-ease, cubic-bezier(0.75, 0, 0.2, 1)) 620ms forwards;
 }
 
 @keyframes arrival-warp {
   0% {
     opacity: 0;
+    scale: 1;
     rotate: 0deg;
-    --arrival-hole: 70px;
   }
   25% {
     opacity: 0.9;
   }
   100% {
     opacity: 0;
+    scale: calc(var(--iris-end) * 0.72);
     rotate: 25deg;
-    --arrival-hole: 95vmax;
   }
+}
+
+/* Every moving piece gets its GPU layer up front, so the first frame of
+   each move does not stop to set one up. */
+.arrival__grid,
+.arrival__scan,
+.arrival__spin,
+.arrival__light,
+.arrival__light::before,
+.arrival__trail,
+.arrival__lock,
+.arrival__core,
+.arrival__ring,
+.arrival__bloom,
+.arrival__flare {
+  will-change: transform, opacity;
+}
+
+/* Low-end phones (html[data-perf="lite"]): the grid comes up but does not
+   drift, and the portal opens without the full-screen streak layer. */
+html[data-perf="lite"] .arrival__grid {
+  animation: arrival-grid-in 900ms ease 80ms forwards;
+}
+
+html[data-perf="lite"] .arrival-warp {
+  display: none;
 }
 
 /* ---------- Words ---------- */

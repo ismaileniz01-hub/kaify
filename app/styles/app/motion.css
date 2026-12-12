@@ -86,8 +86,12 @@
 
 /* ---------- Hold entrances while the intro plays ---------- */
 
-.is-holding .ink-enter {
-  animation-play-state: paused;
+/* While the day's first open plays over home, nothing under it moves:
+   entrances wait for it, and loops do not spend the phone's frames unseen. */
+.is-holding *,
+.is-holding *::before,
+.is-holding *::after {
+  animation-play-state: paused !important;
 }
 
 /* The day's first open lives in arrival.css. */

@@ -89,7 +89,11 @@ function bus(ctx: AudioContext): AudioNode {
   const impulse = ctx.createBuffer(2, Math.floor(rate * 2.6), rate);
   for (let ch = 0; ch < 2; ch++) {
     const data = impulse.getChannelData(ch);
-    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / data.length, 3);
+    const n = data.length;
+    for (let i = 0; i < n; i++) {
+      const fall = 1 - i / n;
+      data[i] = (Math.random() * 2 - 1) * fall * fall * fall;
+    }
   }
   const verb = ctx.createConvolver();
   verb.buffer = impulse;
@@ -119,14 +123,41 @@ function bell(ctx: AudioContext, out: AudioNode, freq: number, at: number, gain:
   });
 }
 
-/** Airy filtered noise that rises in pitch: the "whoosh" under a transition. */
-function swell(ctx: AudioContext, out: AudioNode, at: number, length: number, gain: number, from = 300, to = 5600) {
+// One second of white noise per context, made once and reused (looped) by every swell.
+const noises = new WeakMap<AudioContext, AudioBuffer>();
+
+function noise(ctx: AudioContext): AudioBuffer {
+  const cached = noises.get(ctx);
+  if (cached) return cached;
   const rate = ctx.sampleRate;
-  const buffer = ctx.createBuffer(1, Math.floor(rate * (length + 0.4)), rate);
+  const buffer = ctx.createBuffer(1, rate, rate);
   const data = buffer.getChannelData(0);
   for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+  noises.set(ctx, buffer);
+  return buffer;
+}
+
+/**
+ * Builds the reverb and the noise ahead of time (a few hundred thousand
+ * samples), so the first sound does not cost the phone a frame mid-animation.
+ */
+export function prepareSound(): void {
+  if (!sfxEnabled()) return;
+  const ctx = audioContext();
+  if (!ctx) return;
+  try {
+    bus(ctx);
+    noise(ctx);
+  } catch {
+    // Nothing to prepare: the sounds stay silent.
+  }
+}
+
+/** Airy filtered noise that rises in pitch: the "whoosh" under a transition. */
+function swell(ctx: AudioContext, out: AudioNode, at: number, length: number, gain: number, from = 300, to = 5600) {
   const src = ctx.createBufferSource();
-  src.buffer = buffer;
+  src.buffer = noise(ctx);
+  src.loop = true;
   const band = ctx.createBiquadFilter();
   band.type = "bandpass";
   band.Q.value = 1.4;
@@ -174,96 +205,90 @@ function panned(ctx: AudioContext, out: AudioNode, pan: number): AudioNode {
 }
 
 /**
- * A digital ping: frequency modulation at an inharmonic ratio, with the
- * modulation dying away faster than the tone. Metallic at the start, pure at
- * the tail, which is what makes it read as "machine" rather than "bell".
+ * A crystal chime: a soft-attack sine with a quiet octave and a faint
+ * inharmonic shimmer, long and gentle, so it rings like glass rather than
+ * clicks. The console-startup kind of tone.
  */
-function ping(ctx: AudioContext, out: AudioNode, freq: number, at: number, gain: number, length: number) {
-  const carrier = ctx.createOscillator();
-  carrier.type = "sine";
-  carrier.frequency.value = freq;
-  const mod = ctx.createOscillator();
-  mod.type = "sine";
-  mod.frequency.value = freq * 3.51;
-  const depth = ctx.createGain();
-  depth.gain.setValueAtTime(freq * 2.2, at);
-  depth.gain.exponentialRampToValueAtTime(1, at + length * 0.35);
-  mod.connect(depth).connect(carrier.frequency);
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0, at);
-  env.gain.linearRampToValueAtTime(gain, at + 0.004);
-  env.gain.exponentialRampToValueAtTime(0.0001, at + length);
-  carrier.connect(env).connect(out);
-  carrier.start(at);
-  mod.start(at);
-  carrier.stop(at + length + 0.05);
-  mod.stop(at + length + 0.05);
-}
-
-/** A charging riser: two detuned saws climbing an octave under a resonant sweep. */
-function riser(ctx: AudioContext, out: AudioNode, at: number, length: number, gain: number) {
-  const low = ctx.createBiquadFilter();
-  low.type = "lowpass";
-  low.Q.value = 7;
-  low.frequency.setValueAtTime(220, at);
-  low.frequency.exponentialRampToValueAtTime(5200, at + length);
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0, at);
-  env.gain.linearRampToValueAtTime(gain, at + length * 0.85);
-  env.gain.linearRampToValueAtTime(0, at + length + 0.06);
-  low.connect(env).connect(out);
-  [-9, 9].forEach((cents) => {
+function crystal(ctx: AudioContext, out: AudioNode, freq: number, at: number, gain: number, length: number) {
+  ([
+    [1, 1, length],
+    [2, 0.28, length * 0.6],
+    [4.07, 0.08, length * 0.3],
+  ] as const).forEach(([ratio, level, decay]) => {
     const osc = ctx.createOscillator();
-    osc.type = "sawtooth";
-    osc.detune.value = cents;
-    osc.frequency.setValueAtTime(110, at);
-    osc.frequency.exponentialRampToValueAtTime(440, at + length);
-    osc.connect(low);
+    osc.type = "sine";
+    osc.frequency.value = freq * ratio;
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(gain * level, at + 0.012);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + decay);
+    osc.connect(env).connect(out);
     osc.start(at);
-    osc.stop(at + length + 0.1);
+    osc.stop(at + decay + 0.05);
   });
 }
 
-/** The low impact as the portal breaks open: a sine dropping into the sub. */
-function boom(ctx: AudioContext, out: AudioNode, at: number, gain: number) {
-  const osc = ctx.createOscillator();
-  osc.type = "sine";
-  osc.frequency.setValueAtTime(140, at);
-  osc.frequency.exponentialRampToValueAtTime(38, at + 0.55);
-  const env = ctx.createGain();
-  env.gain.setValueAtTime(0, at);
-  env.gain.linearRampToValueAtTime(gain, at + 0.012);
-  env.gain.exponentialRampToValueAtTime(0.0001, at + 1.3);
-  osc.connect(env).connect(out);
-  osc.start(at);
-  osc.stop(at + 1.4);
-}
-
-/** A wide synth chord: detuned saw pairs under a slowly opening filter, spread left and right. */
-function synthPad(ctx: AudioContext, out: AudioNode, freqs: readonly number[], at: number, peak: number, length: number) {
+/** A warm, wide chord that blooms slowly: sine and triangle pairs, detuned, spread left and right. */
+function bloomPad(ctx: AudioContext, out: AudioNode, freqs: readonly number[], at: number, peak: number, length: number) {
   freqs.forEach((freq, i) => {
-    const side = panned(ctx, out, i % 2 ? 0.55 : -0.55);
+    const side = panned(ctx, out, i % 2 ? 0.5 : -0.5);
     const low = ctx.createBiquadFilter();
     low.type = "lowpass";
-    low.Q.value = 2;
-    low.frequency.setValueAtTime(600, at);
-    low.frequency.exponentialRampToValueAtTime(3400, at + 0.5);
-    low.frequency.exponentialRampToValueAtTime(900, at + length);
+    low.frequency.setValueAtTime(400, at);
+    low.frequency.exponentialRampToValueAtTime(3000, at + 0.9);
     const env = ctx.createGain();
     env.gain.setValueAtTime(0, at);
-    env.gain.linearRampToValueAtTime(peak / (1 + i * 0.25), at + 0.08);
+    env.gain.linearRampToValueAtTime(peak / (1 + i * 0.2), at + 0.4);
     env.gain.exponentialRampToValueAtTime(0.0001, at + length);
     low.connect(env).connect(side);
-    [-12, 12].forEach((cents) => {
+    (["sine", "triangle"] as const).forEach((type, k) => {
       const osc = ctx.createOscillator();
-      osc.type = "sawtooth";
+      osc.type = type;
       osc.frequency.value = freq;
-      osc.detune.value = cents;
+      osc.detune.value = k ? 7 : -7;
       osc.connect(low);
       osc.start(at);
       osc.stop(at + length + 0.1);
     });
   });
+}
+
+/** A high shimmer that hangs over the chord, with a slow vibrato. */
+function shimmer(ctx: AudioContext, out: AudioNode, freqs: readonly number[], at: number, gain: number, length: number) {
+  const lfo = ctx.createOscillator();
+  lfo.frequency.value = 5.2;
+  const depth = ctx.createGain();
+  depth.gain.value = 9; // cents
+  lfo.connect(depth);
+  lfo.start(at);
+  lfo.stop(at + length + 0.1);
+  freqs.forEach((freq, i) => {
+    const osc = ctx.createOscillator();
+    osc.type = "sine";
+    osc.frequency.value = freq;
+    depth.connect(osc.detune);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(gain, at + 0.5 + i * 0.1);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    osc.connect(env).connect(panned(ctx, out, i % 2 ? 0.7 : -0.7));
+    osc.start(at);
+    osc.stop(at + length + 0.1);
+  });
+}
+
+/** A soft low swell under the opening: felt more than heard, with no click. */
+function subSwell(ctx: AudioContext, out: AudioNode, freq: number, at: number, gain: number, length: number) {
+  const osc = ctx.createOscillator();
+  osc.type = "sine";
+  osc.frequency.value = freq;
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, at);
+  env.gain.linearRampToValueAtTime(gain, at + 0.25);
+  env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  osc.connect(env).connect(out);
+  osc.start(at);
+  osc.stop(at + length + 0.1);
 }
 
 function play(draw: (ctx: AudioContext, out: AudioNode, now: number) => void): void {
@@ -277,41 +302,39 @@ function play(draw: (ctx: AudioContext, out: AudioNode, now: number) => void): v
 }
 
 const E_MAJOR_9 = [164.81, 246.94, 311.13, 369.99, 493.88] as const;
-/** One lock-on tone per coach light, rising: A5, C#6, E6, A6. */
-const LOCK_TONES = [880, 1108.73, 1318.51, 1760] as const;
+/** One crystal chime per coach light, rising through E major: E5, G#5, B5, E6. */
+const LOCK_TONES = [659.25, 830.61, 987.77, 1318.51] as const;
 /** Where each light lands: Alex and Leo on the left, Maya and Kai on the right. */
 const LOCK_PAN = [-0.6, 0.6, -0.6, 0.6] as const;
-/** A major 9 with an added sixth, spread wide: bright, open, a little sci-fi. */
-const PORTAL_CHORD = [110, 164.81, 246.94, 277.18, 369.99, 415.3] as const;
-const PORTAL_SPARKLE = [1760, 2217.46, 2637.02, 3322.44, 3520] as const;
+/** E major add9, low to high and spread wide: warm, open, unresolved. */
+const PORTAL_CHORD = [82.41, 123.47, 164.81, 207.65, 246.94, 369.99] as const;
+const PORTAL_SHIMMER = [1318.51, 1975.53] as const;
+const PORTAL_SPARKLE = [1318.51, 1661.22, 1975.53, 2637.02, 3322.44] as const;
 const CARD_STEPS = [1318.51, 1479.98, 1661.22, 1975.53, 2217.46] as const;
 
-/** The four coach lights lock on: a "bip-bip" each, rising, from where it lands. */
+/** The four coach lights lock on: a soft crystal chime each, rising, from where it lands. */
 export function playArrivalLand(gap = 0.065): void {
   play((ctx, out, now) =>
-    LOCK_TONES.forEach((freq, i) => {
-      const side = panned(ctx, out, LOCK_PAN[i]);
-      const at = now + i * gap;
-      ping(ctx, side, freq, at, 0.07, 0.22);
-      ping(ctx, side, freq * 2, at + 0.055, 0.05, 0.5);
-    }),
+    LOCK_TONES.forEach((freq, i) => crystal(ctx, panned(ctx, out, LOCK_PAN[i]), freq, now + i * gap, 0.085, 2.2)),
   );
 }
 
 /**
- * The portal opens onto home: a riser charges while the lights spiral in,
- * then a low boom, a wide synth chord and a fast sparkle as it breaks open
- * (timed to the hole, about 0.6 s in), with air rushing past.
+ * The portal opens onto home, in the manner of a console starting up: air
+ * rises while the lights gather, then, as the portal breaks open (about
+ * 0.6 s in), a warm chord blooms over a soft low swell, a shimmer hangs
+ * above it and a run of crystal chimes falls through the reverb.
  */
 export function playArrivalOpen(): void {
   play((ctx, out, now) => {
     const hit = now + 0.6;
-    riser(ctx, out, now, 0.58, 0.05);
-    swell(ctx, out, now + 0.25, 0.35, 0.05, 900, 7000);
-    boom(ctx, out, hit, 0.32);
-    swell(ctx, out, hit, 0.5, 0.06, 7000, 500);
-    synthPad(ctx, out, PORTAL_CHORD, hit, 0.03, 3.2);
-    PORTAL_SPARKLE.forEach((freq, i) => ping(ctx, panned(ctx, out, -0.7 + i * 0.35), freq, hit + 0.08 + i * 0.045, 0.03, 0.9));
+    swell(ctx, out, now, 0.66, 0.07, 250, 6500);
+    subSwell(ctx, out, 41.2, hit - 0.1, 0.22, 2.8);
+    bloomPad(ctx, out, PORTAL_CHORD, hit, 0.04, 4);
+    shimmer(ctx, out, PORTAL_SHIMMER, hit + 0.1, 0.014, 3.6);
+    PORTAL_SPARKLE.forEach((freq, i) =>
+      crystal(ctx, panned(ctx, out, -0.6 + i * 0.3), freq, hit + 0.12 + i * 0.07, 0.035, 1.8),
+    );
   });
 }
 

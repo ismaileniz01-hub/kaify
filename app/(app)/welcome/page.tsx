@@ -21,6 +21,7 @@ import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
 import { useSession } from "@/lib/session-context";
 import { useCallback, useLayoutEffect, useState, useEffect } from "react";
 import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
+import { applyPerfTier } from "@/lib/perf-tier";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
 import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -160,6 +161,7 @@ function WelcomeContent() {
   const [holding, setHolding] = useState(false);
   // Before first paint, so held entrances never flash in early.
   useLayoutEffect(() => {
+    applyPerfTier();
     if (claimArrival()) {
       setArriving(true);
       setHolding(true);
