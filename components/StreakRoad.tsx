@@ -77,19 +77,19 @@ function sceneryFor(stop: PlannedStop, sideTaken: "left" | "right" | null): Scen
   const art = ZONE_ART[stop.segIdx];
   const h = (n: number) => (stop.day * n) % 97;
   const items: SceneryItem[] = [];
-  const room = stop.kind === "day" ? 24 : 30;
+  const room = stop.kind === "day" ? 26 : 32;
   if (sideTaken !== "left" && stop.x - room > 14) {
     const kind = art[h(7) % art.length];
-    items.push({ kind, x: 6 + (h(13) % 9), size: kind === "mountain" ? 64 : 34 + (h(5) % 18), flip: h(3) % 2 === 0 });
+    items.push({ kind, x: 6 + (h(13) % 9), size: kind === "mountain" ? 84 : 44 + (h(5) % 22), flip: h(3) % 2 === 0 });
   }
   if (sideTaken !== "right" && stop.x + room < 86) {
     const kind = art[h(11) % art.length];
-    items.push({ kind, x: 94 - (h(17) % 9), size: kind === "mountain" ? 64 : 34 + (h(19) % 18), flip: h(23) % 2 === 0 });
+    items.push({ kind, x: 94 - (h(17) % 9), size: kind === "mountain" ? 84 : 44 + (h(19) % 22), flip: h(23) % 2 === 0 });
   }
   if (stop.kind === "day" && stop.day % 3 === 0) {
     const left = stop.day % 2 === 0;
     if (sideTaken !== (left ? "left" : "right")) {
-      items.push({ kind: "grass", x: stop.x + (left ? -15 : 15), size: 18, flip: !left });
+      items.push({ kind: "grass", x: stop.x + (left ? -17 : 17), size: 22, flip: !left });
     }
   }
   return items;

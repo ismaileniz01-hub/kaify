@@ -6,6 +6,8 @@
 .sk-map {
   position: relative;
   padding-bottom: 1.5rem;
+  /* Swaying scenery at the edges must not widen the page. */
+  overflow-x: clip;
 }
 
 /* ---------- HUD ---------- */
@@ -258,18 +260,28 @@
 
 .sk-trail__edge {
   stroke: rgb(220 212 245 / 0.07);
-  stroke-width: 36;
+  stroke-width: 48;
 }
 
 .sk-trail__ground {
   stroke: #1d1a26;
-  stroke-width: 30;
+  stroke-width: 40;
 }
 
 .sk-trail__steps {
   stroke: rgb(220 212 245 / 0.16);
-  stroke-dasharray: 0 13;
-  stroke-width: 4;
+  stroke-dasharray: 0 15;
+  stroke-width: 5;
+}
+
+/* Light running up the walked trail toward today; still without motion. */
+.sk-trail__flow {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 2 22;
+  stroke-linecap: round;
+  stroke-width: 3;
+  opacity: 0;
 }
 
 .sk-stop__link[data-lit] .sk-trail__edge {
@@ -321,7 +333,7 @@
 
 .sk-stop__num {
   font-family: var(--font-figure);
-  font-size: 0.9375rem;
+  font-size: 1.25rem;
   font-variant-numeric: tabular-nums;
   font-weight: 650;
   line-height: 1;
@@ -338,7 +350,7 @@
 }
 
 .sk-stop[data-state="current"] .sk-stop__node {
-  --node: 66px;
+  --node: 88px;
   border: 2px solid var(--gold);
   background: radial-gradient(circle at 50% 30%, #ffb15c, var(--ember) 55%, #c2410c);
   box-shadow:
@@ -348,7 +360,7 @@
 }
 
 .sk-stop[data-state="current"] .sk-stop__num {
-  font-size: 1.125rem;
+  font-size: 1.625rem;
   font-weight: 750;
 }
 
@@ -409,11 +421,11 @@
 
 .sk-stop__freeze {
   position: absolute;
-  top: -4px;
-  right: -4px;
+  top: -3px;
+  right: -3px;
   display: inline-flex;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   align-items: center;
   justify-content: center;
   border-radius: 50%;
@@ -482,7 +494,7 @@
   z-index: 0;
   width: var(--as);
   height: var(--as);
-  opacity: 0.5;
+  opacity: 0.6;
   translate: -50% -78%;
   pointer-events: none;
 }
@@ -608,15 +620,15 @@
   top: 50%;
   left: calc(var(--x) * 1%);
   z-index: 4;
-  width: 44px;
-  height: 44px;
-  translate: calc(-50% + 40px) calc(-50% - 36px);
+  width: 56px;
+  height: 56px;
+  translate: calc(-50% + 54px) calc(-50% - 46px);
   filter: drop-shadow(0 6px 8px rgb(0 0 0 / 0.55));
   animation: sk-token-hop 820ms var(--spring) 420ms both;
 }
 
 .sk-stop__token[data-side="left"] {
-  translate: calc(-50% - 40px) calc(-50% - 36px);
+  translate: calc(-50% - 54px) calc(-50% - 46px);
 }
 
 .sk-stop__token-img {
@@ -714,7 +726,7 @@
   background: rgb(169 139 255 / 0.14);
   color: #dccbff;
   font-family: var(--font-figure);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -795,5 +807,350 @@
   .sk-stop[data-enter] .sk-stop__link[data-lit] .sk-trail__steps,
   .sk-stop__token {
     animation: none;
+  }
+}
+
+/* ---------- Living map: looping effects ----------
+   Quiet, repeating motion so the road never sits still: light runs up the
+   walked trail, done stops catch a passing glint, today breathes, the next
+   stop's ring turns, trees sway and fireflies blink. Only transform, opacity
+   and a few small strokes move; all of it stops under reduced motion. The
+   stagger comes from --d (the day), so each effect travels down the road. */
+
+/* Fireflies at the map's edges, one per stop, blinking out of step. */
+.sk-stop::before {
+  content: "";
+  position: absolute;
+  top: var(--fy, 30%);
+  left: var(--fx, 8%);
+  z-index: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--zone) 45%, #fff7d6);
+  box-shadow: 0 0 10px 2px color-mix(in srgb, var(--zone) 60%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sk-stop:nth-child(4n + 1) { --fx: 6%; --fy: 22%; }
+.sk-stop:nth-child(4n + 2) { --fx: 91%; --fy: 64%; }
+.sk-stop:nth-child(4n + 3) { --fx: 14%; --fy: 78%; }
+.sk-stop:nth-child(4n) { --fx: 84%; --fy: 18%; }
+
+/* The next stop wears a dashed ring of its own, which can turn. */
+.sk-stop[data-state="next"] .sk-stop__node {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--zone) 35%, transparent);
+}
+
+.sk-stop[data-state="next"] .sk-stop__node::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  border: 2px dashed color-mix(in srgb, var(--zone) 85%, transparent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* A shooting star now and then across the sky beside the road. */
+.sk-star {
+  position: absolute;
+  top: 12%;
+  left: 62%;
+  z-index: 0;
+  width: 70px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.9));
+  opacity: 0;
+  rotate: -28deg;
+  pointer-events: none;
+}
+
+.sk-stop:nth-child(even) .sk-star {
+  left: 8%;
+  rotate: -18deg;
+}
+
+/* Done stops send out a soft ring, one after another down the road. */
+.sk-stop[data-state="done"] .sk-stop__node::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid color-mix(in srgb, var(--zone) 70%, transparent);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* A glint that crosses done stops, clipped to the round node. */
+.sk-stop[data-state="done"] .sk-stop__node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / 0.34) 50%, transparent 62%) 160% 0 / 260% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sk-stop::before {
+    animation: sk-firefly 5.2s ease-in-out calc(var(--d) * -0.73s) infinite;
+  }
+
+  .sk-stop__link[data-lit] .sk-trail__flow {
+    opacity: 0.55;
+    animation: sk-flow 1.8s linear infinite;
+  }
+
+  .sk-stop[data-state="done"] .sk-stop__node::after {
+    animation: sk-glint 6s ease-in-out calc(var(--d) * -0.28s) infinite;
+  }
+
+  .sk-stop[data-state="next"] .sk-stop__node::before {
+    animation: sk-turn 14s linear infinite;
+  }
+
+  .sk-stop[data-state="next"] .sk-stop__node {
+    animation: sk-breathe 2.6s ease-in-out infinite;
+  }
+
+  /* Today: the wave keeps going out, and the embers keep rising. */
+  .sk-stop__halo {
+    animation: sk-halo 2.4s var(--ease-ink) 560ms infinite;
+  }
+
+  .sk-embers > span {
+    animation: sk-ember 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) calc(var(--e) * 320ms + 650ms) infinite;
+  }
+
+  .sk-stop[data-state="current"]:not([data-claimed]) .sk-stop__node {
+    animation:
+      sk-node-in 560ms var(--spring) calc(var(--i) * 70ms + 80ms) both,
+      sk-glow 2.4s ease-in-out 1.2s infinite;
+  }
+
+  .sk-stop__token-img {
+    animation: sk-bob 2.8s ease-in-out 1.4s infinite;
+  }
+
+  .sk-art:is([data-kind="pine"], [data-kind="spruce"], [data-kind="grass"], [data-kind="flower"], [data-kind="bush"]) {
+    transform-origin: 50% 100%;
+    animation: sk-sway 4.8s ease-in-out calc(var(--d) * -0.61s) infinite alternate;
+  }
+
+  .sk-stop[data-enter] .sk-art:is([data-kind="pine"], [data-kind="spruce"], [data-kind="grass"], [data-kind="flower"], [data-kind="bush"]) {
+    animation:
+      sk-art-in 700ms var(--ease-ink) calc(var(--i) * 70ms + 200ms) both,
+      sk-sway 4.8s ease-in-out calc(var(--d) * -0.61s) infinite alternate;
+  }
+
+  .sk-art[data-kind="crystal"] {
+    animation: sk-twinkle 3.2s ease-in-out calc(var(--d) * -0.4s) infinite;
+  }
+
+  .sk-gem {
+    animation: sk-bob 2.2s ease-in-out calc(var(--d) * -0.3s) infinite;
+  }
+
+  .sk-hud__flame svg {
+    transform-origin: 50% 90%;
+    animation: sk-flicker 1.6s ease-in-out infinite;
+  }
+
+  .sk-week__days li[data-today]:not([data-done]) .sk-week__dot {
+    animation: sk-breathe 2.2s ease-in-out infinite;
+  }
+
+  .sk-star {
+    animation: sk-shoot 9s ease-out calc(var(--d) * -1.7s) infinite;
+  }
+
+  .sk-stop[data-state="done"] .sk-stop__node::before {
+    animation: sk-ripple 4.5s ease-out calc(var(--d) * 0.32s) infinite;
+  }
+
+  .sk-stop__freeze svg {
+    animation: sk-turn 6s linear infinite;
+  }
+
+  .sk-stop[data-state="current"] .sk-stop__node > svg {
+    transform-origin: 50% 90%;
+    animation: sk-flicker 1.4s ease-in-out infinite;
+  }
+
+  .sk-gem {
+    background:
+      linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%) 180% 0 / 250% 100% no-repeat,
+      rgb(169 139 255 / 0.14);
+    animation:
+      sk-bob 2.2s ease-in-out calc(var(--d) * -0.3s) infinite,
+      sk-sheen 3.6s ease-in-out calc(var(--d) * -0.5s) infinite;
+  }
+
+  /* transform, not translate: the node is centred with translate. */
+  .sk-stop[data-state="locked"] .sk-stop__node {
+    animation: sk-float 3.6s ease-in-out calc(var(--d) * -0.45s) infinite;
+  }
+}
+
+@keyframes sk-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes sk-shoot {
+  0%,
+  84% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-130px);
+  }
+}
+
+@keyframes sk-ripple {
+  0% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+    scale: 1.45;
+  }
+}
+
+@keyframes sk-sheen {
+  0%,
+  55% {
+    background-position: 180% 0, 0 0;
+  }
+  85%,
+  100% {
+    background-position: -80% 0, 0 0;
+  }
+}
+
+@keyframes sk-firefly {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  45% {
+    opacity: 0.95;
+    transform: translate(6px, -10px);
+  }
+  70% {
+    opacity: 0.35;
+    transform: translate(-4px, -18px);
+  }
+}
+
+/* Each link is drawn from the stop below up to this one, so a negative
+   offset carries the dots upward, toward today. */
+@keyframes sk-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+@keyframes sk-glint {
+  0%,
+  62% {
+    opacity: 0;
+    background-position: 160% 0;
+  }
+  66% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    background-position: -60% 0;
+  }
+}
+
+@keyframes sk-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes sk-breathe {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.07;
+  }
+}
+
+@keyframes sk-glow {
+  0%,
+  100% {
+    scale: 1;
+  }
+  50% {
+    scale: 1.05;
+  }
+}
+
+@keyframes sk-bob {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 -4px;
+  }
+}
+
+@keyframes sk-sway {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+
+@keyframes sk-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+
+@keyframes sk-flicker {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  30% {
+    scale: 1.06 1.12;
+  }
+  55% {
+    scale: 0.97 0.95;
+  }
+  80% {
+    scale: 1.03 1.07;
   }
 }

@@ -11,8 +11,8 @@ export type StopState = "done" | "current" | "next" | "locked";
 export type StopKind = "day" | "chest" | "trophy" | "kai";
 
 /** Row height of each kind of stop, in px. The road link spans half of two rows. */
-export const STOP_HEIGHT: Record<StopKind, number> = { day: 72, chest: 104, trophy: 112, kai: 156 };
-const NODE_SIZE: Record<StopKind, number> = { day: 46, chest: 58, trophy: 64, kai: 88 };
+export const STOP_HEIGHT: Record<StopKind, number> = { day: 100, chest: 132, trophy: 140, kai: 184 };
+const NODE_SIZE: Record<StopKind, number> = { day: 64, chest: 76, trophy: 84, kai: 110 };
 const EMBERS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 /** Horizontal place of a stop, in % of the road width: a wide snake. */
@@ -82,6 +82,8 @@ export function RoadStop({
     "--x": x,
     "--node": `${NODE_SIZE[kind]}px`,
     "--i": enterIndex ?? 0,
+    /* Drives the looping effects' stagger, so they travel down the road. */
+    "--d": day,
   } as CSSProperties;
 
   return (
@@ -117,6 +119,9 @@ export function RoadStop({
             pathLength={lit ? 1 : undefined}
             vectorEffect="non-scaling-stroke"
           />
+          {lit ? (
+            <path className="sk-trail__flow" d={trail} vectorEffect="non-scaling-stroke" />
+          ) : null}
         </svg>
       )}
 
@@ -132,6 +137,8 @@ export function RoadStop({
           <TrailArt kind={item.kind} />
         </span>
       ))}
+
+      {day % 5 === 2 ? <span className="sk-star" aria-hidden /> : null}
 
       {gate ? (
         <span className="sk-stop__gate" aria-hidden>
@@ -150,12 +157,12 @@ export function RoadStop({
         )}
         {face ??
           (kind === "chest" ? (
-            <Gem className="h-5 w-5" />
+            <Gem className="h-6 w-6" />
           ) : kind === "trophy" ? (
-            <Trophy className="h-6 w-6" />
+            <Trophy className="h-7 w-7" />
           ) : state === "current" ? (
             <>
-              <Flame className="h-4 w-4" />
+              <Flame className="h-5 w-5" />
               <span className="sk-stop__num">{day}</span>
             </>
           ) : (
@@ -163,7 +170,7 @@ export function RoadStop({
           ))}
         {freeze && (
           <span className="sk-stop__freeze">
-            <Snowflake className="h-2.5 w-2.5" />
+            <Snowflake className="h-3 w-3" />
           </span>
         )}
       </span>
