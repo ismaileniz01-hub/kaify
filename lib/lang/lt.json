@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Plakatas",
   "streak.card.style.sticker": "Lipdukas",
   "streak.card.best": "Ilgiausia",
-  "streak.card.next": "Kitas lygis",
-  "streak.card.max": "Viršūnė",
+  "streak.card.goal": "Šiandienos tikslas",
+  "streak.card.workout": "Dienos treniruotė",
   "streak.card.style_label": "Kortelės stilius",
   "streak.card.sticker_hint": "Permatomas PNG — uždėk jį ant nuotraukos savo istorijoje."
 }

@@ -1756,8 +1756,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Sticker",
   "streak.card.best": "Longest",
-  "streak.card.next": "Next level",
-  "streak.card.max": "Top",
+  "streak.card.goal": "Today's goal",
+  "streak.card.workout": "Daily workout",
   "streak.card.style_label": "Card style",
   "streak.card.sticker_hint": "Transparent PNG — lay it over a photo in your story."
 }

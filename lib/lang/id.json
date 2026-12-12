@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Stiker",
   "streak.card.best": "Terpanjang",
-  "streak.card.next": "Level berikutnya",
-  "streak.card.max": "Puncak",
+  "streak.card.goal": "Target hari ini",
+  "streak.card.workout": "Latihan harian",
   "streak.card.style_label": "Gaya kartu",
   "streak.card.sticker_hint": "PNG transparan — taruh di atas foto di story-mu."
 }

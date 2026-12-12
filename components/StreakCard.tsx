@@ -4,16 +4,26 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react"
 import Image from "next/image";
 import { Download, Flame, Share2, X } from "lucide-react";
 import { toPng } from "html-to-image";
-import { KAI_LEVEL_AVATARS, getKaiLevelInfo, type KaiLevel } from "@/lib/kai-level";
+import { KAI_LEVEL_AVATARS, type KaiLevel } from "@/lib/kai-level";
 import { useLang } from "@/lib/lang-context";
 import { MotionDialog } from "@/components/ui/MotionDialog";
-import { cardTrail, numberSize, type ShareStyle } from "@/lib/streak/share-card";
+import {
+  cardTrail,
+  dailyWorkout,
+  goalProgress,
+  numberSize,
+  type ShareStyle,
+} from "@/lib/streak/share-card";
 
 type StreakCardProps = {
   open: boolean;
   streak: number;
   longestStreak?: number;
   kaiLevel: KaiLevel;
+  /** Today's goal percent, the same number as the home ring's centre. */
+  goalPercent?: number | null;
+  /** Workouts logged today; the daily target is one. */
+  workoutsToday?: number | null;
   userName?: string;
   onClose: () => void;
 };
@@ -48,8 +58,8 @@ function useCardScale(open: boolean) {
   return scale;
 }
 
-function Trail({ streak, gid }: { streak: number; gid: string }) {
-  const trail = useMemo(() => cardTrail(streak), [streak]);
+function Trail({ goalPercent, label, gid }: { goalPercent: number | null; label: string; gid: string }) {
+  const trail = useMemo(() => cardTrail(goalProgress(goalPercent)), [goalPercent]);
   const run = `${trail.lit} ${trail.length + 1}`;
   return (
     <div className="ssc__trail">
@@ -88,16 +98,29 @@ function Trail({ streak, gid }: { streak: number; gid: string }) {
         </g>
       </svg>
       <span className="ssc__trail-from" style={{ left: trail.start.x, top: trail.start.y + 12 }}>
-        Lv.{trail.fromLevel}
+        {label}
       </span>
-      <span className="ssc__trail-to" style={{ left: trail.end.x, top: trail.end.y - 26 }}>
-        {trail.toLevel ? `Lv.${trail.toLevel}` : "MAX"}
+      {trail.progress < 0.8 ? (
+        <span className="ssc__trail-to" style={{ left: trail.end.x, top: trail.end.y - 26 }}>
+          100%
+        </span>
+      ) : null}
+      <span className="ssc__trail-here" style={{ left: Math.min(286, Math.max(26, trail.here.x)), top: trail.here.y - 38 }}>
+        {goalPercent == null ? "–" : `${Math.round(goalPercent)}%`}
       </span>
     </div>
   );
 }
 
-export function StreakCard({ open, streak, longestStreak = 0, kaiLevel, onClose }: StreakCardProps) {
+export function StreakCard({
+  open,
+  streak,
+  longestStreak = 0,
+  kaiLevel,
+  goalPercent = null,
+  workoutsToday = null,
+  onClose,
+}: StreakCardProps) {
   const { lang, t } = useLang();
   const cardRef = useRef<HTMLDivElement>(null);
   const gid = useId().replace(/:/g, "");
@@ -108,8 +131,7 @@ export function StreakCard({ open, streak, longestStreak = 0, kaiLevel, onClose 
   const [copied, setCopied] = useState(false);
 
   const best = Math.max(longestStreak, streak);
-  const info = getKaiLevelInfo(streak);
-  const toNext = info.nextLevelAt !== null ? info.nextLevelAt - streak : null;
+  const goalText = goalPercent == null ? "–" : String(Math.round(goalPercent));
   const unit = t("streak.days");
   const date = useMemo(() => {
     try {
@@ -192,19 +214,20 @@ export function StreakCard({ open, streak, longestStreak = 0, kaiLevel, onClose 
         <dt>Kai</dt>
         <dd>Lv.{kaiLevel}</dd>
       </div>
-      <div>
-        <dt>{t("streak.card.next")}</dt>
-        <dd>
-          {toNext !== null ? (
-            <>
-              {toNext}
-              <small> {unit}</small>
-            </>
-          ) : (
-            t("streak.card.max")
-          )}
-        </dd>
-      </div>
+      {style === "kai" ? (
+        <div>
+          <dt>{t("streak.card.goal")}</dt>
+          <dd>
+            {goalText}
+            {goalPercent == null ? null : <small>%</small>}
+          </dd>
+        </div>
+      ) : (
+        <div>
+          <dt>{t("streak.card.workout")}</dt>
+          <dd>{dailyWorkout(workoutsToday)}</dd>
+        </div>
+      )}
     </dl>
   );
 
@@ -306,7 +329,13 @@ export function StreakCard({ open, streak, longestStreak = 0, kaiLevel, onClose 
               </p>
             </div>
 
-            {style !== "kai" ? <Trail streak={streak} gid={gid} /> : null}
+            {style !== "kai" ? (
+              <Trail
+                goalPercent={goalPercent}
+                label={t("streak.card.goal").toLocaleUpperCase(lang)}
+                gid={gid}
+              />
+            ) : null}
 
             {stats}
 

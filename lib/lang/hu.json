@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poszter",
   "streak.card.style.sticker": "Matrica",
   "streak.card.best": "Leghosszabb",
-  "streak.card.next": "Következő szint",
-  "streak.card.max": "Csúcs",
+  "streak.card.goal": "Mai cél",
+  "streak.card.workout": "Napi edzés",
   "streak.card.style_label": "Kártyastílus",
   "streak.card.sticker_hint": "Átlátszó PNG — tedd rá egy fotóra a történetedben."
 }

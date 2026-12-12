@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Autocolant",
   "streak.card.best": "Cea mai lungă",
-  "streak.card.next": "Nivelul următor",
-  "streak.card.max": "Vârf",
+  "streak.card.goal": "Obiectivul de azi",
+  "streak.card.workout": "Antrenament zilnic",
   "streak.card.style_label": "Stil card",
   "streak.card.sticker_hint": "PNG transparent — pune-l peste o fotografie în story."
 }

@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "โปสเตอร์",
   "streak.card.style.sticker": "สติกเกอร์",
   "streak.card.best": "ยาวที่สุด",
-  "streak.card.next": "เลเวลถัดไป",
-  "streak.card.max": "สูงสุด",
+  "streak.card.goal": "เป้าหมายวันนี้",
+  "streak.card.workout": "ออกกำลังกายวันนี้",
   "streak.card.style_label": "สไตล์การ์ด",
   "streak.card.sticker_hint": "PNG โปร่งใส — วางทับรูปในสตอรี่ของคุณ"
 }

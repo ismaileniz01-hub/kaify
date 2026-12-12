@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "פוסטר",
   "streak.card.style.sticker": "מדבקה",
   "streak.card.best": "הארוך ביותר",
-  "streak.card.next": "הרמה הבאה",
-  "streak.card.max": "פסגה",
+  "streak.card.goal": "היעד של היום",
+  "streak.card.workout": "אימון יומי",
   "streak.card.style_label": "סגנון כרטיס",
   "streak.card.sticker_hint": "PNG שקוף — הנח אותו מעל תמונה בסטורי שלך."
 }

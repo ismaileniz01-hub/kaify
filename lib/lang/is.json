@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Veggspjald",
   "streak.card.style.sticker": "Límmiði",
   "streak.card.best": "Lengsta",
-  "streak.card.next": "Næsta stig",
-  "streak.card.max": "Toppur",
+  "streak.card.goal": "Markmið dagsins",
+  "streak.card.workout": "Dagleg æfing",
   "streak.card.style_label": "Kortastíll",
   "streak.card.sticker_hint": "Gegnsæ PNG — settu hana yfir mynd í sögunni þinni."
 }

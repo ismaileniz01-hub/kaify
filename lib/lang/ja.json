@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "ポスター",
   "streak.card.style.sticker": "ステッカー",
   "streak.card.best": "最長",
-  "streak.card.next": "次のレベル",
-  "streak.card.max": "最高",
+  "streak.card.goal": "今日の目標",
+  "streak.card.workout": "今日の運動",
   "streak.card.style_label": "カードのスタイル",
   "streak.card.sticker_hint": "透過PNG — ストーリーで写真の上に重ねよう。"
 }

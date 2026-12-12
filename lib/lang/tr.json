@@ -1761,8 +1761,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Çıkartma",
   "streak.card.best": "En uzun",
-  "streak.card.next": "Sonraki seviye",
-  "streak.card.max": "Zirve",
+  "streak.card.goal": "Bugünkü hedef",
+  "streak.card.workout": "Günlük spor",
   "streak.card.style_label": "Kart stili",
   "streak.card.sticker_hint": "Şeffaf PNG — hikâyende bir fotoğrafın üstüne koy."
 }

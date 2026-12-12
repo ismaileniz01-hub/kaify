@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "پوستر",
   "streak.card.style.sticker": "استیکر",
   "streak.card.best": "طولانی‌ترین",
-  "streak.card.next": "سطح بعدی",
-  "streak.card.max": "قله",
+  "streak.card.goal": "هدف امروز",
+  "streak.card.workout": "تمرین روزانه",
   "streak.card.style_label": "سبک کارت",
   "streak.card.sticker_hint": "PNG شفاف — آن را روی یک عکس در استوری‌ات بگذار."
 }

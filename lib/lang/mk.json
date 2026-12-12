@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Постер",
   "streak.card.style.sticker": "Налепница",
   "streak.card.best": "Најдолга",
-  "streak.card.next": "Следно ниво",
-  "streak.card.max": "Врв",
+  "streak.card.goal": "Денешна цел",
+  "streak.card.workout": "Дневен тренинг",
   "streak.card.style_label": "Стил на картичка",
   "streak.card.sticker_hint": "Проѕирен PNG — стави го врз фотографија во твојата приказна."
 }

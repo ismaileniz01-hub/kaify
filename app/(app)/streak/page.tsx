@@ -19,7 +19,7 @@ export default function StreakPage() {
   const { gemState } = useGem();
   const { unlockedLevel, unlockLevel } = useKai();
   const { t } = useLang();
-  const { streak, isAuthenticated, isLoading, checkIn, profile } = useSession();
+  const { streak, isAuthenticated, isLoading, checkIn, profile, home } = useSession();
   const [showCard, setShowCard] = useState(false);
   const [checkingIn, setCheckingIn] = useState(false);
   const [claimTick, setClaimTick] = useState(0);
@@ -148,6 +148,8 @@ export default function StreakPage() {
         open={showCard}
         streak={currentStreak}
         longestStreak={streak.longestStreak}
+        goalPercent={home?.stats.goalPercent ?? null}
+        workoutsToday={home?.today?.workouts ?? null}
         kaiLevel={unlockedLevel}
         onClose={() => setShowCard(false)}
       />

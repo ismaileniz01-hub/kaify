@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "ملصق",
   "streak.card.style.sticker": "ستيكر",
   "streak.card.best": "الأطول",
-  "streak.card.next": "المستوى التالي",
-  "streak.card.max": "القمة",
+  "streak.card.goal": "هدف اليوم",
+  "streak.card.workout": "تمرين اليوم",
   "streak.card.style_label": "نمط البطاقة",
   "streak.card.sticker_hint": "PNG شفاف — ضعه فوق صورة في قصتك."
 }

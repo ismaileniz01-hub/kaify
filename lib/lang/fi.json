@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Juliste",
   "streak.card.style.sticker": "Tarra",
   "streak.card.best": "Pisin",
-  "streak.card.next": "Seuraava taso",
-  "streak.card.max": "Huippu",
+  "streak.card.goal": "Päivän tavoite",
+  "streak.card.workout": "Päivän treeni",
   "streak.card.style_label": "Kortin tyyli",
   "streak.card.sticker_hint": "Läpinäkyvä PNG — aseta se tarinassasi kuvan päälle."
 }

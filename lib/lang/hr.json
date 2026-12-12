@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Naljepnica",
   "streak.card.best": "Najdulji",
-  "streak.card.next": "Sljedeća razina",
-  "streak.card.max": "Vrh",
+  "streak.card.goal": "Današnji cilj",
+  "streak.card.workout": "Dnevni trening",
   "streak.card.style_label": "Stil kartice",
   "streak.card.sticker_hint": "Prozirni PNG — stavi ga preko fotografije u svojoj priči."
 }

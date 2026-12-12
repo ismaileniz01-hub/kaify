@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Ngjitëse",
   "streak.card.best": "Më e gjata",
-  "streak.card.next": "Niveli tjetër",
-  "streak.card.max": "Maja",
+  "streak.card.goal": "Synimi i sotëm",
+  "streak.card.workout": "Stërvitja ditore",
   "streak.card.style_label": "Stili i kartës",
   "streak.card.sticker_hint": "PNG transparent — vendose mbi një foto në story-n tënde."
 }

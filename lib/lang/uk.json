@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Постер",
   "streak.card.style.sticker": "Стікер",
   "streak.card.best": "Найдовша",
-  "streak.card.next": "Наступний рівень",
-  "streak.card.max": "Вершина",
+  "streak.card.goal": "Ціль на сьогодні",
+  "streak.card.workout": "Тренування дня",
   "streak.card.style_label": "Стиль картки",
   "streak.card.sticker_hint": "Прозорий PNG — поклади його на фото у своїй історії."
 }

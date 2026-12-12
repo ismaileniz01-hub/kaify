@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Stiker",
   "streak.card.best": "Ən uzun",
-  "streak.card.next": "Növbəti səviyyə",
-  "streak.card.max": "Zirvə",
+  "streak.card.goal": "Bugünkü hədəf",
+  "streak.card.workout": "Gündəlik idman",
   "streak.card.style_label": "Kart üslubu",
   "streak.card.sticker_hint": "Şəffaf PNG — hekayəndə şəklin üstünə qoy."
 }

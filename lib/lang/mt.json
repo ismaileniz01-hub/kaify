@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Poster",
   "streak.card.style.sticker": "Sticker",
   "streak.card.best": "L-itwal",
-  "streak.card.next": "Il-livell li jmiss",
-  "streak.card.max": "Quċċata",
+  "streak.card.goal": "Il-mira tal-lum",
+  "streak.card.workout": "Taħriġ ta' kuljum",
   "streak.card.style_label": "Stil tal-karta",
   "streak.card.sticker_hint": "PNG trasparenti — poġġih fuq ritratt fl-istorja tiegħek."
 }

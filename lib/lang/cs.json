@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Plakát",
   "streak.card.style.sticker": "Samolepka",
   "streak.card.best": "Nejdelší",
-  "streak.card.next": "Další úroveň",
-  "streak.card.max": "Vrchol",
+  "streak.card.goal": "Dnešní cíl",
+  "streak.card.workout": "Denní trénink",
   "streak.card.style_label": "Styl karty",
   "streak.card.sticker_hint": "Průhledné PNG — polož ho přes fotku ve svém příběhu."
 }

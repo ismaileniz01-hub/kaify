@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "पोस्टर",
   "streak.card.style.sticker": "स्टिकर",
   "streak.card.best": "सबसे लंबी",
-  "streak.card.next": "अगला लेवल",
-  "streak.card.max": "शिखर",
+  "streak.card.goal": "आज का लक्ष्य",
+  "streak.card.workout": "रोज़ का वर्कआउट",
   "streak.card.style_label": "कार्ड स्टाइल",
   "streak.card.sticker_hint": "पारदर्शी PNG — इसे अपनी स्टोरी में किसी फ़ोटो पर लगाओ।"
 }

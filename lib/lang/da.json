@@ -1762,8 +1762,8 @@
   "streak.card.style.poster": "Plakat",
   "streak.card.style.sticker": "Klistermærke",
   "streak.card.best": "Længste",
-  "streak.card.next": "Næste niveau",
-  "streak.card.max": "Top",
+  "streak.card.goal": "Dagens mål",
+  "streak.card.workout": "Daglig træning",
   "streak.card.style_label": "Kortstil",
   "streak.card.sticker_hint": "Gennemsigtig PNG — læg den over et foto i din story."
 }
