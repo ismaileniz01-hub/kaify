@@ -54,7 +54,8 @@ export type GemTransactionType =
   | "trophy_unlock"
   | "market_purchase"
   | "referral_bonus"
-  | "admin_adjustment";
+  | "admin_adjustment"
+  | "iap_purchase";
 
 type ProfileRow = {
   id: string;
@@ -1112,6 +1113,38 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["paddle_subscriptions"]["Row"]>;
         Relationships: [];
       };
+      gem_purchases: {
+        Row: {
+          store: "app_store" | "play_store" | "test_store" | "other";
+          transaction_id: string;
+          user_id: string | null;
+          product_id: string;
+          gems: number;
+          environment: "production" | "sandbox";
+          price: number | null;
+          currency_code: string | null;
+          source: "webhook" | "sync";
+          status: "completed" | "refunded";
+          refunded_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          store: "app_store" | "play_store" | "test_store" | "other";
+          transaction_id: string;
+          product_id: string;
+          gems: number;
+          source: "webhook" | "sync";
+          user_id?: string | null;
+          environment?: "production" | "sandbox";
+          price?: number | null;
+          currency_code?: string | null;
+          status?: "completed" | "refunded";
+          refunded_at?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["gem_purchases"]["Row"]>;
+        Relationships: [];
+      };
       supporter_purchases: {
         Row: {
           transaction_id: string;
@@ -1596,6 +1629,24 @@ export type Database = {
       admin_get_overview_stats: {
         Args: Record<string, never>;
         Returns: Json;
+      };
+      credit_gem_purchase: {
+        Args: {
+          p_user_id: string;
+          p_store: string;
+          p_transaction_id: string;
+          p_product_id: string;
+          p_gems: number;
+          p_environment: string;
+          p_price: number | null;
+          p_currency_code: string | null;
+          p_source: string;
+        };
+        Returns: Json;
+      };
+      mark_gem_purchase_refunded: {
+        Args: { p_store: string; p_transaction_id: string };
+        Returns: boolean;
       };
       apply_daily_chest_reward: {
         Args: {

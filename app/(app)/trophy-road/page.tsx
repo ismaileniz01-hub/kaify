@@ -1,18 +1,27 @@
 "use client";
 
-import { Check, ShoppingCart, Sparkles, PartyPopper } from "lucide-react";
-import { useState, useEffect, useCallback } from "react";
+import { ShoppingCart, Sparkles, PartyPopper } from "lucide-react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { useSession } from "@/lib/session-context";
 import { apiGet, apiPost, apiPatch } from "@/lib/api/client";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
-import { GemIcon } from "@/components/GemIcon";
 import { useGem } from "@/lib/gem-context";
 import { useKai } from "@/lib/kai-context";
 import { useLang } from "@/lib/lang-context";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { DailyChestBanner } from "@/components/market/DailyChestBanner";
-import { MarketAuraPreview } from "@/components/market/MarketAuraPreview";
+import {
+  AuraCard,
+  FeaturedAura,
+  GemWallet,
+  StoreTabs,
+  type StoreTab,
+} from "@/components/market/store/StoreParts";
+import { GemPacks, type PackOutcome } from "@/components/market/store/GemPacks";
+import { celebrate } from "@/components/app-ui/celebrate";
+import { useToast } from "@/components/ui/ToastProvider";
+import { formatNumber } from "@/lib/i18n/format";
 import { EmptyState } from "@/components/EmptyState";
 import { MARKET_EFFECTS, type MarketEffect } from "@/lib/market-catalog";
 import { AppHeader } from "@/components/navigation/AppHeader";
@@ -24,6 +33,13 @@ type EffectColor = MarketEffect;
 const EFFECTS = MARKET_EFFECTS;
 const STANDARD_EFFECTS = EFFECTS.filter((e) => !e.premium);
 const PREMIUM_EFFECTS = EFFECTS.filter((e) => e.premium);
+
+/** Today's featured legendary aura: the same for everyone on a given day. */
+function featuredFor(date: Date): EffectColor | null {
+  if (PREMIUM_EFFECTS.length === 0) return null;
+  const day = Math.floor(date.getTime() / 86_400_000);
+  return PREMIUM_EFFECTS[day % PREMIUM_EFFECTS.length];
+}
 
 function MarketSectionHeader({
   id,
@@ -39,11 +55,7 @@ function MarketSectionHeader({
   return (
     <div className="market-section__heading">
       <div className="min-w-0">
-        <h2
-          id={id}
-          className="ink-heading"
-          data-premium={premium || undefined}
-        >
+        <h2 id={id} className="ink-heading" data-premium={premium || undefined}>
           {label}
         </h2>
         {description ? (
@@ -55,10 +67,41 @@ function MarketSectionHeader({
 }
 
 export default function MarketPage() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
+  const { toast } = useToast();
   const { gemState, spend, refreshBalance } = useGem();
-  const { ownedEffects, purchaseEffect, setAuraColor, auraColor, syncFromServer } = useKai();
-  const { isAuthenticated, isLoading, refreshSession, streak } = useSession();
+  const {
+    ownedEffects,
+    purchaseEffect,
+    setAuraColor,
+    auraColor,
+    syncFromServer,
+  } = useKai();
+  const { isAuthenticated, isLoading, refreshSession, streak, profile } =
+    useSession();
+  const packsRef = useRef<HTMLElement>(null);
+  const [featured, setFeatured] = useState<EffectColor | null>(null);
+  const [tab, setTab] = useState<StoreTab>("gems");
+  useEffect(() => {
+    setFeatured(featuredFor(new Date()));
+    if (new URLSearchParams(window.location.search).get("tab") === "effects")
+      setTab("effects");
+  }, []);
+
+  const openTab = useCallback((next: StoreTab, focusPacks = false) => {
+    setTab(next);
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", next);
+    window.history.replaceState(window.history.state, "", url);
+    requestAnimationFrame(() => {
+      if (focusPacks)
+        packsRef.current?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      else packsRef.current?.closest(".mk-store")?.scrollTo({ top: 0 });
+    });
+  }, []);
   const [purchasing, setPurchasing] = useState<string | null>(null);
   const [applying, setApplying] = useState<string | null>(null);
   const [successEffect, setSuccessEffect] = useState<EffectColor | null>(null);
@@ -66,7 +109,9 @@ export default function MarketPage() {
 
   const refreshMarketState = useCallback(async () => {
     if (!isAuthenticated) return;
-    const state = await apiGet<{ ownedIds: string[]; activeAura: string }>("/api/market");
+    const state = await apiGet<{ ownedIds: string[]; activeAura: string }>(
+      "/api/market",
+    );
     syncFromServer(state.ownedIds, state.activeAura);
   }, [isAuthenticated, syncFromServer]);
 
@@ -107,7 +152,10 @@ export default function MarketPage() {
     }
 
     setTimeout(() => {
-      const success = spend(effect.price, t("market.guest_purchase", { name: t(effect.nameKey) }));
+      const success = spend(
+        effect.price,
+        t("market.guest_purchase", { name: t(effect.nameKey) }),
+      );
       if (success) {
         purchaseEffect(effect.id);
         setSuccessEffect(effect);
@@ -143,91 +191,58 @@ export default function MarketPage() {
 
   const showGridSkeleton = isAuthenticated && isLoading;
 
-  const renderEffectCard = (effect: EffectColor) => {
-    const isOwned = ownedEffects.includes(effect.id);
-    const isActive = auraColor === effect.id;
-    const isBuying = purchasing === effect.id;
-    const isApplying = applying === effect.id;
-    const canAfford = gemState.balance >= effect.price;
+  const actionsFor = (effect: EffectColor) => ({
+    owned: ownedEffects.includes(effect.id),
+    active: auraColor === effect.id,
+    busy: purchasing === effect.id || applying === effect.id,
+    canAfford: gemState.balance >= effect.price,
+    onBuy: () => {
+      if (gemState.balance < effect.price) {
+        openTab("gems", true);
+        return;
+      }
+      void handleBuy(effect);
+    },
+    onApply: () => void handleApply(effect),
+  });
 
-    return (
-      <div
-        key={effect.id}
-        className={`mk-card ${isBuying ? "mk-card--busy" : ""}`}
-        data-active={isActive || undefined}
-      >
-        {effect.premium && (
-          <span className="an-chip mk-card__badge">
-            {t("market.premium_badge")}
-          </span>
-        )}
-
-        <div className="relative flex items-center justify-center pb-3 pt-6">
-          <MarketAuraPreview auraId={effect.id} />
-        </div>
-
-        <div className="relative px-3 pb-4 text-center">
-          <h3 className="mk-card__name">{t(effect.nameKey)}</h3>
-          <p className="mk-card__price">
-            <span>{effect.price}</span>
-            <GemIcon size={12} />
-          </p>
-          {isActive && (
-            <span className="an-chip mt-2 inline-block">
-              {t("market.active")}
-            </span>
-          )}
-        </div>
-
-        <div className="relative px-3 pb-4">
-          {isOwned ? (
-            isActive ? (
-              <div className="mk-state">
-                <Check className="h-4 w-4" />
-                {t("market.in_use")}
-              </div>
-            ) : (
-              <button
-                onClick={() => void handleApply(effect)}
-                disabled={isApplying}
-                className="ink-button w-full disabled:opacity-60"
-              >
-                {isApplying ? (
-                  <>
-                    <div className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
-                    {t("market.applying")}
-                  </>
-                ) : (
-                  <>
-                    <Sparkles className="h-4 w-4" />
-                    {t("market.apply")}
-                  </>
-                )}
-              </button>
-            )
-          ) : (
-            <button
-              onClick={() => handleBuy(effect)}
-              disabled={!canAfford || isBuying}
-              className={`ink-button w-full ${canAfford ? "" : "mk-disabled"}`}
-            >
-              {isBuying ? (
-                <>
-                  <div className="h-4 w-4 animate-spin rounded-full border-2 border-current/30 border-t-current" />
-                  {t("market.buying")}
-                </>
-              ) : (
-                <>
-                  <ShoppingCart className="h-4 w-4" />
-                  {canAfford ? t("market.buy") : t("market.insufficient")}
-                </>
-              )}
-            </button>
-          )}
-        </div>
-      </div>
-    );
+  const onPackOutcome = (outcome: PackOutcome) => {
+    if (outcome.kind === "error") {
+      toast({ title: t("market.gems.error"), tone: "error" });
+      void hapticNotification("error");
+      return;
+    }
+    void hapticNotification("success");
+    celebrate(outcome.origin, {
+      colors: ["#b48cff", "#ff7aa2", "#7cc4ff", "#ffc861"],
+      count: 46,
+    });
+    toast({
+      title:
+        outcome.gemBalance === null
+          ? t("market.gems.pending")
+          : t("market.gems.bought", {
+              gems: formatNumber(outcome.pack.gems, lang),
+            }),
+      tone: "success",
+    });
+    void refreshBalance?.();
   };
+
+  const auraGrid = (list: EffectColor[]) => (
+    <div className="mk-aura-grid">
+      {list.map((effect, i) => (
+        <AuraCard
+          key={effect.id}
+          effect={effect}
+          index={i}
+          {...actionsFor(effect)}
+        />
+      ))}
+    </div>
+  );
+
+  const userId = isAuthenticated ? (profile?.id ?? null) : null;
 
   return (
     <div className="phone-shell relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
@@ -245,13 +260,8 @@ export default function MarketPage() {
         }
       />
 
-      <main className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-8 pt-4">
-        <DailyChestBanner
-          onClaimed={() => {
-            void refreshBalance?.();
-            void refreshSession();
-          }}
-        />
+      <main className="mk-store flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 pb-8 pt-3">
+        <StoreTabs tab={tab} onChange={(next) => openTab(next)} />
 
         {error && (
           <InlineAlert
@@ -264,9 +274,7 @@ export default function MarketPage() {
         {successEffect && (
           <div className="ink-panel mk-success ink-enter">
             <PartyPopper className="mx-auto mb-3 h-6 w-6 text-[var(--good)]" />
-            <h3 className="ink-heading">
-              {t("market.purchase_success")}
-            </h3>
+            <h3 className="ink-heading">{t("market.purchase_success")}</h3>
             <p className="mt-1 text-sm text-[var(--fg-2)]">
               <span className="font-semibold text-[var(--fg-1)]">
                 {t(successEffect.nameKey)}
@@ -284,57 +292,109 @@ export default function MarketPage() {
           </div>
         )}
 
-        {showGridSkeleton ? (
-          <section className="market-section" aria-labelledby="market-standard-title">
-            <MarketSectionHeader
-              id="market-standard-title"
-              label={t("market.catalog")}
-              description={t("market.catalog.desc")}
-            />
-            <div className="grid grid-cols-2 gap-3">
-              {[1, 2, 3, 4].map((i) => (
-                <div key={i} className="ink-skeleton h-52" />
-              ))}
-            </div>
-          </section>
-        ) : STANDARD_EFFECTS.length === 0 && PREMIUM_EFFECTS.length === 0 ? (
-          <EmptyState
-            title={t("market.empty.title")}
-            subtitle={t("market.empty.subtitle")}
-            icon={<ShoppingCart className="h-5 w-5" aria-hidden />}
-            tone="info"
+        <div
+          id="mk-panel-gems"
+          role="tabpanel"
+          aria-labelledby="mk-tab-gems"
+          hidden={tab !== "gems"}
+          className="mk-panel"
+        >
+          <GemWallet
+            balance={gemState.balance}
+            onBuy={() =>
+              packsRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              })
+            }
           />
-        ) : (
-          <>
-            <section className="market-section" aria-labelledby="market-standard-title">
+
+          <DailyChestBanner
+            onClaimed={() => {
+              void refreshBalance?.();
+              void refreshSession();
+            }}
+          />
+
+          <section
+            ref={packsRef}
+            className="market-section mk-packs-section"
+            aria-labelledby="market-gems-title"
+          >
+            <MarketSectionHeader
+              id="market-gems-title"
+              label={t("market.gems.title")}
+              description={t("market.gems.desc")}
+            />
+            <GemPacks userId={userId} onOutcome={onPackOutcome} />
+          </section>
+        </div>
+
+        <div
+          id="mk-panel-effects"
+          role="tabpanel"
+          aria-labelledby="mk-tab-effects"
+          hidden={tab !== "effects"}
+          className="mk-panel"
+        >
+          {showGridSkeleton ? (
+            <section
+              className="market-section"
+              aria-labelledby="market-standard-title"
+            >
               <MarketSectionHeader
                 id="market-standard-title"
                 label={t("market.catalog")}
                 description={t("market.catalog.desc")}
               />
               <div className="grid grid-cols-2 gap-3">
-                {STANDARD_EFFECTS.map((effect) => renderEffectCard(effect))}
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="ink-skeleton h-52" />
+                ))}
               </div>
             </section>
+          ) : STANDARD_EFFECTS.length === 0 && PREMIUM_EFFECTS.length === 0 ? (
+            <EmptyState
+              title={t("market.empty.title")}
+              subtitle={t("market.empty.subtitle")}
+              icon={<ShoppingCart className="h-5 w-5" aria-hidden />}
+              tone="info"
+            />
+          ) : (
+            <>
+              {featured ? (
+                <FeaturedAura effect={featured} {...actionsFor(featured)} />
+              ) : null}
 
-            {PREMIUM_EFFECTS.length > 0 && (
+              {PREMIUM_EFFECTS.length > 0 && (
+                <section
+                  className="market-section"
+                  data-premium="true"
+                  aria-labelledby="market-premium-title"
+                >
+                  <MarketSectionHeader
+                    id="market-premium-title"
+                    label={t("market.premium_section")}
+                    premium
+                  />
+                  {auraGrid(PREMIUM_EFFECTS)}
+                </section>
+              )}
+
               <section
-                className="market-section mt-4"
-                data-premium="true"
-                aria-labelledby="market-premium-title"
+                className="market-section"
+                aria-labelledby="market-standard-title"
               >
                 <MarketSectionHeader
-                  id="market-premium-title"
-                  label={t("market.premium_section")}
-                  premium
+                  id="market-standard-title"
+                  label={t("market.catalog")}
+                  description={t("market.catalog.desc")}
                 />
-                <div className="grid grid-cols-2 gap-3">
-                  {PREMIUM_EFFECTS.map((effect) => renderEffectCard(effect))}
-                </div>
+                {auraGrid(STANDARD_EFFECTS)}
               </section>
-            )}
-          </>
-        )}
+            </>
+          )}
+        </div>
       </main>
     </div>
   );

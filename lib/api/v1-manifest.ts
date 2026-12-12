@@ -37,6 +37,7 @@ export const API_V1_ROUTES = [
   "/api/v1/streak",
   "/api/v1/streak/rewards",
   "/api/v1/gems",
+  "/api/v1/gems/purchases/sync",
   "/api/v1/market",
   "/api/v1/market/purchase",
   "/api/v1/market/chest",

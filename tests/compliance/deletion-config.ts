@@ -110,6 +110,12 @@ export const RETAINED_AFTER_DELETE: readonly DeletionTableSpec[] = [
     notes: "Supporter pack purchase retained for billing reconciliation",
   },
   {
+    table: "gem_purchases",
+    column: "user_id",
+    behavior: "set_null",
+    notes: "App Store / Google Play gem pack retained for billing reconciliation and refunds",
+  },
+  {
     table: "admin_audit_log",
     column: "admin_id",
     behavior: "set_null",
