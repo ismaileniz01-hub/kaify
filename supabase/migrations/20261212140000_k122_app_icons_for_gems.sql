@@ -22,7 +22,10 @@ create policy "user_app_icons_select_own"
   using (user_id = auth.uid());
 
 revoke all on public.user_app_icons from anon;
+revoke insert, update, delete on public.user_app_icons from authenticated;
 grant select on public.user_app_icons to authenticated;
+-- The server (exports, account deletion, owned-icon reads) uses service_role.
+grant all on table public.user_app_icons to service_role;
 
 create or replace function public.buy_app_icon(
   p_user_id         uuid,
