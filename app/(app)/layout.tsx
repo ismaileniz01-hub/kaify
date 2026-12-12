@@ -15,6 +15,7 @@ import "@fontsource-variable/google-sans-flex/rond.css";
 import "../styles/app/tokens.css";
 import "../styles/app/components.css";
 import "../styles/app/motion.css";
+import "../styles/app/arrival.css";
 import "../styles/app/analytics.css";
 import "../styles/app/analytics-effects.css";
 import "../styles/app/analytics-board.css";

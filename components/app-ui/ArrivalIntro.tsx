@@ -40,10 +40,56 @@ export function claimArrival(): boolean {
   }
 }
 
+const COACHES = ["alex", "maya", "leo", "kai"] as const;
+const GLYPHS = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&+<>/";
+/** The name decodes from glyphs as the lights lock on. */
+const DECODE_AT_MS = 480;
+const DECODE_MS = 620;
+
 /**
- * The day's first open. Four coach lights fly in from the corners and ring a
- * bell each as they land, circle for a moment, then fold into Kai's ring,
- * and the ring opens like a portal onto the home screen with a warm chord.
+ * The greeting resolving left to right out of random glyphs, like a readout
+ * coming online. Spaces and punctuation stay put so the line keeps its shape.
+ */
+function useDecodedText(text: string, startMs: number, durationMs: number): string {
+  const [shown, setShown] = useState(() => text.replace(/[\p{L}\p{N}]/gu, "\u00a0"));
+  useEffect(() => {
+    let frame = 0;
+    let last = 0;
+    const begin = performance.now() + startMs;
+    const chars = Array.from(text);
+    const tick = (now: number) => {
+      const k = (now - begin) / durationMs;
+      if (k >= 1) {
+        setShown(text);
+        return;
+      }
+      if (now - last > 45) {
+        last = now;
+        const solved = Math.max(0, Math.floor(k * chars.length));
+        setShown(
+          chars
+            .map((ch, i) => {
+              if (i < solved || !/[\p{L}\p{N}]/u.test(ch)) return ch;
+              if (k < 0) return "\u00a0";
+              return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+            })
+            .join(""),
+        );
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, [text, startMs, durationMs]);
+  return shown;
+}
+
+/**
+ * The day's first open, as a system coming online. Four coach lights streak
+ * in from the corners and lock on with a target bracket and a digital blip
+ * each, a HUD ring draws itself around them and the name decodes. Then the
+ * lights spiral into one core, a flare cuts across, and the core opens like
+ * a warp portal onto home over a charged riser, a low boom and a wide chord.
  *
  * It plays on its own, sound and all, wherever sound may start without a tap
  * (the app: Capacitor allows it on iOS and Android). Only where it may not,
@@ -65,6 +111,7 @@ export function ArrivalIntro({
   const landedRef = useRef(false);
   const timers = useRef<number[]>([]);
   const rootRef = useRef<HTMLDivElement>(null);
+  const decoded = useDecodedText(greeting, DECODE_AT_MS, DECODE_MS);
 
   const later = useCallback((fn: () => void, ms: number) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -143,22 +190,41 @@ export function ArrivalIntro({
         aria-label={waiting ? tapHint : undefined}
         aria-hidden={waiting ? undefined : true}
       >
+        <span className="arrival__grid" />
+        <span className="arrival__scan" />
         <div className="arrival__stage">
           <span className="arrival__bloom" />
+          <svg className="arrival__hud" viewBox="0 0 200 200" focusable="false">
+            <g className="arrival__hud-outer">
+              <circle cx="100" cy="100" r="94" pathLength={100} />
+              {[0, 90, 180, 270].map((deg) => (
+                <line key={deg} x1="100" y1="2" x2="100" y2="10" transform={`rotate(${deg} 100 100)`} />
+              ))}
+            </g>
+            <g className="arrival__hud-arcs">
+              <circle cx="100" cy="100" r="80" pathLength={100} />
+            </g>
+            <circle className="arrival__hud-inner" cx="100" cy="100" r="54" />
+          </svg>
           <span className="arrival__ring" />
+          <span className="arrival__core" />
           <span className="arrival__spin">
-            <span className="arrival__light" data-coach="alex" />
-            <span className="arrival__light" data-coach="maya" />
-            <span className="arrival__light" data-coach="leo" />
-            <span className="arrival__light" data-coach="kai" />
+            {COACHES.map((coach) => (
+              <span key={coach} className="arrival__light" data-coach={coach}>
+                <i className="arrival__trail" />
+                <i className="arrival__lock" />
+              </span>
+            ))}
           </span>
         </div>
-        <p className="arrival__greeting">{greeting}</p>
+        <span className="arrival__flare" />
+        <p className="arrival__greeting">{decoded}</p>
         <p className="arrival__hint">
           <span className="arrival__tap" aria-hidden />
           {tapHint}
         </p>
       </div>
+      <span className="arrival-warp" data-on={phase === "open" ? "" : undefined} aria-hidden />
       <span className="arrival-portal" data-on={phase === "open" ? "" : undefined} aria-hidden />
     </>,
     document.body,

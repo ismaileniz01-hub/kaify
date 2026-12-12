@@ -164,6 +164,108 @@ function pad(ctx: AudioContext, out: AudioNode, freqs: readonly number[], at: nu
   });
 }
 
+/** Places a sound left or right where the device can; straight through where it cannot. */
+function panned(ctx: AudioContext, out: AudioNode, pan: number): AudioNode {
+  if (typeof ctx.createStereoPanner !== "function") return out;
+  const node = ctx.createStereoPanner();
+  node.pan.value = pan;
+  node.connect(out);
+  return node;
+}
+
+/**
+ * A digital ping: frequency modulation at an inharmonic ratio, with the
+ * modulation dying away faster than the tone. Metallic at the start, pure at
+ * the tail, which is what makes it read as "machine" rather than "bell".
+ */
+function ping(ctx: AudioContext, out: AudioNode, freq: number, at: number, gain: number, length: number) {
+  const carrier = ctx.createOscillator();
+  carrier.type = "sine";
+  carrier.frequency.value = freq;
+  const mod = ctx.createOscillator();
+  mod.type = "sine";
+  mod.frequency.value = freq * 3.51;
+  const depth = ctx.createGain();
+  depth.gain.setValueAtTime(freq * 2.2, at);
+  depth.gain.exponentialRampToValueAtTime(1, at + length * 0.35);
+  mod.connect(depth).connect(carrier.frequency);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, at);
+  env.gain.linearRampToValueAtTime(gain, at + 0.004);
+  env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+  carrier.connect(env).connect(out);
+  carrier.start(at);
+  mod.start(at);
+  carrier.stop(at + length + 0.05);
+  mod.stop(at + length + 0.05);
+}
+
+/** A charging riser: two detuned saws climbing an octave under a resonant sweep. */
+function riser(ctx: AudioContext, out: AudioNode, at: number, length: number, gain: number) {
+  const low = ctx.createBiquadFilter();
+  low.type = "lowpass";
+  low.Q.value = 7;
+  low.frequency.setValueAtTime(220, at);
+  low.frequency.exponentialRampToValueAtTime(5200, at + length);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, at);
+  env.gain.linearRampToValueAtTime(gain, at + length * 0.85);
+  env.gain.linearRampToValueAtTime(0, at + length + 0.06);
+  low.connect(env).connect(out);
+  [-9, 9].forEach((cents) => {
+    const osc = ctx.createOscillator();
+    osc.type = "sawtooth";
+    osc.detune.value = cents;
+    osc.frequency.setValueAtTime(110, at);
+    osc.frequency.exponentialRampToValueAtTime(440, at + length);
+    osc.connect(low);
+    osc.start(at);
+    osc.stop(at + length + 0.1);
+  });
+}
+
+/** The low impact as the portal breaks open: a sine dropping into the sub. */
+function boom(ctx: AudioContext, out: AudioNode, at: number, gain: number) {
+  const osc = ctx.createOscillator();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(140, at);
+  osc.frequency.exponentialRampToValueAtTime(38, at + 0.55);
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, at);
+  env.gain.linearRampToValueAtTime(gain, at + 0.012);
+  env.gain.exponentialRampToValueAtTime(0.0001, at + 1.3);
+  osc.connect(env).connect(out);
+  osc.start(at);
+  osc.stop(at + 1.4);
+}
+
+/** A wide synth chord: detuned saw pairs under a slowly opening filter, spread left and right. */
+function synthPad(ctx: AudioContext, out: AudioNode, freqs: readonly number[], at: number, peak: number, length: number) {
+  freqs.forEach((freq, i) => {
+    const side = panned(ctx, out, i % 2 ? 0.55 : -0.55);
+    const low = ctx.createBiquadFilter();
+    low.type = "lowpass";
+    low.Q.value = 2;
+    low.frequency.setValueAtTime(600, at);
+    low.frequency.exponentialRampToValueAtTime(3400, at + 0.5);
+    low.frequency.exponentialRampToValueAtTime(900, at + length);
+    const env = ctx.createGain();
+    env.gain.setValueAtTime(0, at);
+    env.gain.linearRampToValueAtTime(peak / (1 + i * 0.25), at + 0.08);
+    env.gain.exponentialRampToValueAtTime(0.0001, at + length);
+    low.connect(env).connect(side);
+    [-12, 12].forEach((cents) => {
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.value = freq;
+      osc.detune.value = cents;
+      osc.connect(low);
+      osc.start(at);
+      osc.stop(at + length + 0.1);
+    });
+  });
+}
+
 function play(draw: (ctx: AudioContext, out: AudioNode, now: number) => void): void {
   const ctx = ready();
   if (!ctx) return;
@@ -175,21 +277,61 @@ function play(draw: (ctx: AudioContext, out: AudioNode, now: number) => void): v
 }
 
 const E_MAJOR_9 = [164.81, 246.94, 311.13, 369.99, 493.88] as const;
-const COACH_BELLS = [659.25, 830.61, 987.77, 1244.51] as const;
+/** One lock-on tone per coach light, rising: A5, C#6, E6, A6. */
+const LOCK_TONES = [880, 1108.73, 1318.51, 1760] as const;
+/** Where each light lands: Alex and Leo on the left, Maya and Kai on the right. */
+const LOCK_PAN = [-0.6, 0.6, -0.6, 0.6] as const;
+/** A major 9 with an added sixth, spread wide: bright, open, a little sci-fi. */
+const PORTAL_CHORD = [110, 164.81, 246.94, 277.18, 369.99, 415.3] as const;
+const PORTAL_SPARKLE = [1760, 2217.46, 2637.02, 3322.44, 3520] as const;
 const CARD_STEPS = [1318.51, 1479.98, 1661.22, 1975.53, 2217.46] as const;
 
-/** The four coach lights land: one rising bell each. */
+/** The four coach lights lock on: a "bip-bip" each, rising, from where it lands. */
 export function playArrivalLand(gap = 0.065): void {
-  play((ctx, out, now) => COACH_BELLS.forEach((f, i) => bell(ctx, out, f, now + i * gap, 0.11, 1.8)));
+  play((ctx, out, now) =>
+    LOCK_TONES.forEach((freq, i) => {
+      const side = panned(ctx, out, LOCK_PAN[i]);
+      const at = now + i * gap;
+      ping(ctx, side, freq, at, 0.07, 0.22);
+      ping(ctx, side, freq * 2, at + 0.055, 0.05, 0.5);
+    }),
+  );
 }
 
-/** The portal opens onto home: a rising swell into a warm chord. */
+/**
+ * The portal opens onto home: a riser charges while the lights spiral in,
+ * then a low boom, a wide synth chord and a fast sparkle as it breaks open
+ * (timed to the hole, about 0.6 s in), with air rushing past.
+ */
 export function playArrivalOpen(): void {
   play((ctx, out, now) => {
-    swell(ctx, out, now, 0.62, 0.08, 300, 6000);
-    pad(ctx, out, E_MAJOR_9, now + 0.6, 0.045, 3);
-    bell(ctx, out, 1975.53, now + 0.72, 0.045, 1.6);
+    const hit = now + 0.6;
+    riser(ctx, out, now, 0.58, 0.05);
+    swell(ctx, out, now + 0.25, 0.35, 0.05, 900, 7000);
+    boom(ctx, out, hit, 0.32);
+    swell(ctx, out, hit, 0.5, 0.06, 7000, 500);
+    synthPad(ctx, out, PORTAL_CHORD, hit, 0.03, 3.2);
+    PORTAL_SPARKLE.forEach((freq, i) => ping(ctx, panned(ctx, out, -0.7 + i * 0.35), freq, hit + 0.08 + i * 0.045, 0.03, 0.9));
   });
+}
+
+const VISITED_KEY = "kaify-page-sound:";
+
+/**
+ * True the first time a page is opened since the app was launched, false on
+ * every return after that, so the arrival sound plays once and later visits
+ * stay quiet. Kept in sessionStorage: a fresh launch starts over.
+ */
+export function claimFirstVisit(page: PageSound): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const key = VISITED_KEY + page;
+    if (window.sessionStorage.getItem(key)) return false;
+    window.sessionStorage.setItem(key, "1");
+    return true;
+  } catch {
+    return false; // no storage: stay quiet rather than ring on every visit
+  }
 }
 
 const lastPage = new Map<PageSound, number>();

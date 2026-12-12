@@ -59,13 +59,19 @@ class FakeAudioContext {
 }
 
 const store = new Map<string, string>();
+const session = new Map<string, string>();
 
 function install(running = true) {
   FakeAudioContext.started = 0;
   FakeAudioContext.instances = 0;
   FakeAudioContext.startsRunning = running;
   store.clear();
+  session.clear();
   vi.stubGlobal("window", {
+    sessionStorage: {
+      getItem: (k: string) => session.get(k) ?? null,
+      setItem: (k: string, v: string) => void session.set(k, v),
+    },
     AudioContext: FakeAudioContext,
     localStorage: {
       getItem: (k: string) => store.get(k) ?? null,
@@ -106,13 +112,46 @@ describe("ui sounds", () => {
     const s = await import("@/lib/sound/ui-sounds");
     s.playArrivalLand();
     const afterLand = FakeAudioContext.started;
-    expect(afterLand).toBe(12); // four bells, three partials each
+    expect(afterLand).toBe(16); // four lights, two FM pings each (carrier and modulator)
     s.playArrivalOpen();
     s.playPageSound("analytics");
     s.playPageSound("messages");
     s.playCardChime(7);
     expect(FakeAudioContext.started).toBeGreaterThan(afterLand + 30);
     expect(FakeAudioContext.instances).toBe(1);
+  });
+
+  it("places the lock-on pings left and right where the device can pan", async () => {
+    const pans: number[] = [];
+    Object.assign(FakeAudioContext.prototype, {
+      createStereoPanner() {
+        const pan = new FakeParam();
+        return Object.assign(new FakeNode(), {
+          pan: new Proxy(pan, {
+            set(target, key, value) {
+              if (key === "value") pans.push(value as number);
+              return Reflect.set(target, key, value);
+            },
+          }),
+        });
+      },
+    });
+    try {
+      const s = await import("@/lib/sound/ui-sounds");
+      s.playArrivalLand();
+      expect(pans).toEqual([-0.6, 0.6, -0.6, 0.6]);
+    } finally {
+      Reflect.deleteProperty(FakeAudioContext.prototype, "createStereoPanner");
+    }
+  });
+
+  it("claims a page's first visit since launch only once", async () => {
+    const s = await import("@/lib/sound/ui-sounds");
+    expect(s.claimFirstVisit("analytics")).toBe(true);
+    expect(s.claimFirstVisit("analytics")).toBe(false);
+    expect(s.claimFirstVisit("messages")).toBe(true);
+    session.clear(); // a fresh launch
+    expect(s.claimFirstVisit("analytics")).toBe(true);
   });
 
   it("plays a page sound once even if the page mounts twice", async () => {
