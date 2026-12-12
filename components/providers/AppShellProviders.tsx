@@ -1,5 +1,6 @@
 "use client";
 
+import "@/lib/design-preview/boot";
 import type { ReactNode } from "react";
 import { SessionProvider } from "@/lib/session-context";
 import { GemProvider } from "@/lib/gem-context";

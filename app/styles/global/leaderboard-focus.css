@@ -302,18 +302,7 @@ html:not([data-theme="light"]) .text-zinc-600 {
     outline-offset: 2px;
   }
 
-  .fire-aura,
-  .fire-aura::before,
-  .fire-aura::after,
-  .electric-aura,
-  .premium-aura,
-  .premium-aura::before,
-  .premium-aura::after,
-  .premium-aura-phoenix::before,
-  .premium-aura-nebula::before,
-  .premium-aura-thunder::before,
-  .premium-aura-eclipse::before,
-  .premium-aura-prism::before,
+  .kaura *,
   .streak-drama-pulse,
   .streak-card-fx,
   .phone-shell,

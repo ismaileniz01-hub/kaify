@@ -1,0 +1,285 @@
+/*
+ * The home week chart. It is a stack of layers over one box: static SVGs
+ * (grid, goal line, labels) that never animate inside, plus the parts that
+ * move, each its own GPU layer: the bars rise (scale), the line is wiped in
+ * (two opposite slides), the sheen glides inside the area's outline (a
+ * fixed mask), a light travels the curve (offset-path) and today pulses.
+ * So the chart plays without repainting, which keeps it smooth on phones.
+ */
+
+.hb-chart {
+  position: relative;
+  height: 9.375rem;
+  margin-top: 0.75rem;
+  touch-action: pan-y;
+}
+
+.hb-chart__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.hb-chart__grid {
+  stroke: rgb(255 255 255 / 0.045);
+}
+
+.hb-chart__stub {
+  fill: rgb(255 255 255 / 0.05);
+}
+
+.hb-chart__bar {
+  position: absolute;
+  border-radius: 5px;
+  background: linear-gradient(180deg, rgb(169 139 255 / 0.28), rgb(169 139 255 / 0.04));
+  transform-origin: 50% 100%;
+  animation: hb-bar-up 900ms var(--spring) calc(400ms + var(--i) * 70ms) both;
+}
+
+.hb-chart__bar[data-today] {
+  background: repeating-linear-gradient(
+    -45deg,
+    rgb(169 139 255 / 0.3) 0 2px,
+    rgb(169 139 255 / 0.08) 2px 5px
+  );
+}
+
+@keyframes hb-bar-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.hb-chart__goal {
+  stroke: rgb(255 255 255 / 0.22);
+  stroke-dasharray: 3 4;
+}
+
+.hb-chart__goal-tag {
+  fill: var(--fg-3);
+  font: 600 9.5px var(--font-figure);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hb-chart__area {
+  animation: hb-fade 1s ease 1s both;
+}
+
+@keyframes hb-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+.hb-chart__sheen-box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  pointer-events: none;
+}
+
+.hb-chart__sheen {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 21.875%; /* 70 of the chart's 320 units */
+  background: linear-gradient(90deg, rgb(255 255 255 / 0), rgb(255 255 255 / 0.12), rgb(255 255 255 / 0));
+  translate: -115% 0;
+  animation: hb-sheen 6s ease-in-out 2s infinite;
+}
+
+@keyframes hb-sheen {
+  from {
+    translate: -115% 0;
+  }
+  60%,
+  to {
+    translate: 486% 0;
+  }
+}
+
+/* The line draws left to right: the window slides in from the left while
+   its content slides the other way, so the line itself stays put. */
+.hb-chart__wipe,
+.hb-chart__wipe-in {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hb-chart__wipe {
+  overflow: hidden;
+  animation: hb-wipe 1.6s var(--ease-ink) 0.5s both;
+}
+
+.hb-chart__wipe-in {
+  animation: hb-wipe-in 1.6s var(--ease-ink) 0.5s both;
+}
+
+@keyframes hb-wipe {
+  from {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes hb-wipe-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.hb-chart__line {
+  fill: none;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+/* A short light that travels the curve now and then. */
+.hb-chart__flow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 2.6px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.2), #fff);
+  box-shadow: 0 0 4px #c9b6ff;
+  offset-rotate: auto;
+  offset-distance: 0%;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: hb-flow 4.2s cubic-bezier(0.45, 0, 0.25, 1) 2.4s infinite;
+}
+
+@keyframes hb-flow {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  8%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+
+.hb-chart__today {
+  fill: none;
+  stroke: #c9b6ff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 2 5;
+  opacity: 0.8;
+}
+
+.hb-chart__pin {
+  fill: var(--ink-0);
+  stroke: #c9b6ff;
+  stroke-width: 2.2;
+}
+
+.hb-chart__pin-halo {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border-radius: 50%;
+  background: #a98bff;
+  opacity: 0;
+  pointer-events: none;
+  animation: hb-pin 2.6s ease-out 2s infinite;
+}
+
+@keyframes hb-pin {
+  from {
+    opacity: 0.5;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+.hb-chart__cursor {
+  stroke: rgb(255 255 255 / 0.18);
+}
+
+.hb-chart__hit {
+  fill: var(--good);
+}
+
+.hb-chart__day {
+  fill: var(--fg-3);
+  font: 500 10.5px var(--font-figure);
+}
+
+.hb-chart__day[data-today] {
+  fill: var(--fg-1);
+  font-weight: 650;
+}
+
+.hb-chart__tip {
+  position: absolute;
+  margin: 0;
+  padding: 0.3rem 0.5625rem;
+  translate: var(--tip-x, -50%) calc(-100% - 12px);
+  border-radius: 0.5rem;
+  border: 1px solid var(--ink-line-strong);
+  background: var(--ink-3);
+  color: var(--fg-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  transition:
+    left 150ms var(--ease-ink),
+    top 150ms var(--ease-ink);
+  animation: hb-fade 300ms ease 1.9s both;
+}
+
+.hb-chart__tip small {
+  margin-inline-start: 0.3rem;
+  color: var(--fg-3);
+  font-size: inherit;
+  font-weight: 500;
+}
+
+/* Low-end phones keep the chart's entrance but skip its endless extras,
+   along with home's other decorative loops. */
+html[data-perf="lite"] .hb-chart__flow,
+html[data-perf="lite"] .hb-chart__sheen-box {
+  display: none;
+}
+
+html[data-perf="lite"] .hb-hero__glow,
+html[data-perf="lite"] .hb-orbit__spin,
+html[data-perf="lite"] .hb-orbit__wave,
+html[data-perf="lite"] .hb-macro__bar b::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-chart *,
+  .hb-chart *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .hb-chart__flow,
+  .hb-chart__sheen-box {
+    display: none;
+  }
+}

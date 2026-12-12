@@ -1,0 +1,767 @@
+/*
+ * The day's first open, as a system coming online.
+ *
+ * enter (0–1s): a faint grid and one scan line come up; four coach lights
+ * streak in from the corners trailing light, and each locks on with a
+ * target bracket; a HUD ring assembles around them; the name decodes.
+ * idle: the lights circle inside the HUD (and wait for a tap only when the
+ * device needs one for sound).
+ * open: the lights spiral into one core, a flare cuts across, and the core
+ * opens like a warp portal: a hole in the overlay grows from the centre,
+ * edged with the coach colours and hyperspace streaks.
+ *
+ * Built to stay smooth on phones: everything that moves is a GPU layer that
+ * only changes transform or opacity, so no frame repaints or re-lays out
+ * anything. The portal hole is not a mask that grows (that repaints the
+ * whole screen every frame): it is the dark backdrop drawn once with a small
+ * round hole in it, which the GPU scales up. The portal's coloured edge and
+ * the warp streaks are fixed-size layers scaled the same way. The scale that
+ * makes the hole reach the screen's corners comes from the component
+ * (--iris-end), measured once.
+ */
+
+.arrival {
+  --iris-end: 18;
+  --portal-ease: cubic-bezier(0.75, 0, 0.2, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  cursor: pointer;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.arrival[data-phase="open"] {
+  pointer-events: none;
+  animation: arrival-leave 360ms ease 1120ms forwards;
+}
+
+/* The backdrop. The veil covers the screen until the portal opens; at that
+   instant the iris (the same backdrop, with a hole) takes over and grows. */
+.arrival__veil,
+.arrival__iris {
+  position: absolute;
+  background:
+    radial-gradient(70vw 45vh at 50% 50%, rgb(124 58 237 / 0.26), transparent 70%),
+    radial-gradient(120vw 80vh at 50% 50%, rgb(30 20 60 / 0.6), transparent 80%),
+    var(--ink-0);
+  pointer-events: none;
+}
+
+.arrival__veil {
+  inset: 0;
+}
+
+.arrival__iris {
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent 40px, #000 41px);
+  mask: radial-gradient(circle at 50% 50%, transparent 40px, #000 41px);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.arrival[data-phase="open"] .arrival__veil {
+  animation: arrival-fade-out 1ms linear 620ms forwards;
+}
+
+.arrival[data-phase="open"] .arrival__iris {
+  animation: arrival-iris 760ms var(--portal-ease) 620ms forwards;
+}
+
+@keyframes arrival-iris {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 1;
+    scale: var(--iris-end);
+  }
+}
+
+@keyframes arrival-leave {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes arrival-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* ---------- Backdrop: grid and scan line ---------- */
+
+.arrival__grid {
+  position: absolute;
+  inset: -2px;
+  background:
+    linear-gradient(rgb(169 139 255 / 0.13) 1px, transparent 1px) 50% 50% / 34px 34px,
+    linear-gradient(90deg, rgb(169 139 255 / 0.13) 1px, transparent 1px) 50% 50% / 34px 34px;
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+  mask: radial-gradient(closest-side, #000 20%, transparent 100%);
+  opacity: 0;
+  animation:
+    arrival-grid-in 900ms ease 80ms forwards,
+    arrival-grid-drift 14s linear 80ms infinite;
+}
+
+@keyframes arrival-grid-in {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes arrival-grid-drift {
+  to {
+    translate: 0 34px;
+  }
+}
+
+.arrival__scan {
+  position: absolute;
+  top: 0;
+  inset-inline: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgb(200 182 255 / 0.9) 30%, #fff 50%, rgb(200 182 255 / 0.9) 70%, transparent);
+  box-shadow: 0 0 18px 3px rgb(169 139 255 / 0.55);
+  opacity: 0;
+  animation: arrival-scan 1100ms cubic-bezier(0.45, 0, 0.3, 1) 60ms forwards;
+}
+
+@keyframes arrival-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12% {
+    opacity: 0.85;
+  }
+  80% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(100dvh);
+  }
+}
+
+/* ---------- Stage: HUD, lights, core ---------- */
+
+.arrival__stage {
+  position: relative;
+  width: 7rem;
+  height: 7rem;
+}
+
+.arrival__hud {
+  position: absolute;
+  inset: -2.25rem;
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.arrival__hud {
+  will-change: transform, opacity;
+}
+
+.arrival__hud-outer {
+  stroke: rgb(200 182 255 / 0.45);
+  stroke-width: 1;
+  opacity: 0;
+  animation:
+    arrival-hud-in 700ms var(--ease-ink) 260ms forwards,
+    arrival-turn 24s linear 260ms infinite;
+}
+
+.arrival__hud-outer circle {
+  stroke: rgb(200 182 255 / 0.45);
+  stroke-dasharray: 0.4 1.6;
+}
+
+.arrival__hud-outer line {
+  stroke: rgb(230 220 255 / 0.85);
+  stroke-width: 1.6;
+}
+
+.arrival__hud-arcs {
+  stroke: rgb(169 139 255 / 0.8);
+  stroke-width: 2;
+  opacity: 0;
+  /* Drawn once into the layer; turning it never repaints the glow. */
+  filter: drop-shadow(0 0 4px rgb(169 139 255 / 0.8));
+  animation:
+    arrival-hud-in 700ms var(--ease-ink) 360ms forwards,
+    arrival-turn-back 9s linear 360ms infinite;
+}
+
+.arrival__hud-arcs circle {
+  stroke-dasharray: 22 6 6 16 30 20;
+}
+
+.arrival__hud-inner {
+  stroke: rgb(169 139 255 / 0.22);
+  stroke-width: 1;
+  opacity: 0;
+  animation: arrival-hud-in 600ms var(--ease-ink) 440ms forwards;
+}
+
+@keyframes arrival-hud-in {
+  0% {
+    opacity: 0;
+    scale: 0.55;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@keyframes arrival-turn {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@keyframes arrival-turn-back {
+  to {
+    rotate: -1turn;
+  }
+}
+
+.arrival__spin {
+  position: absolute;
+  inset: 0;
+  animation: arrival-turn 6s linear 760ms infinite;
+}
+
+/* Each light is a point at the centre moved out to its corner; the dot,
+   its trail and its lock bracket hang off that point. */
+.arrival__light {
+  --d: 0ms;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  animation: arrival-fly 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+
+.arrival__light::before {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 28%, var(--c) 46%);
+  box-shadow:
+    0 0 14px 3px color-mix(in srgb, var(--c) 70%, transparent),
+    0 0 36px 8px color-mix(in srgb, var(--c) 30%, transparent);
+  animation: arrival-pulse 1.4s ease-in-out calc(var(--d) + 900ms) infinite alternate;
+}
+
+.arrival__light[data-coach="alex"] { --c: var(--coach-alex); --from: translate(-48vw, -42vh); --to: translate(-32px, -32px); --tail: 45deg; }
+.arrival__light[data-coach="maya"] { --c: var(--coach-maya); --from: translate(48vw, -42vh); --to: translate(32px, -32px); --tail: 135deg; --d: 60ms; }
+.arrival__light[data-coach="leo"] { --c: var(--coach-leo); --from: translate(-48vw, 42vh); --to: translate(-32px, 32px); --tail: -45deg; --d: 120ms; }
+.arrival__light[data-coach="kai"] { --c: var(--coach-kai); --from: translate(48vw, 42vh); --to: translate(32px, 32px); --tail: -135deg; --d: 180ms; }
+
+@keyframes arrival-fly {
+  from {
+    opacity: 0;
+    transform: var(--from);
+  }
+  20% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: var(--to);
+  }
+}
+
+@keyframes arrival-pulse {
+  to {
+    scale: 1.35;
+  }
+}
+
+/* The streak a light leaves behind, pointing back where it came from. */
+.arrival__trail {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  width: 46vmax;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c) 70%, transparent) 70%, #fff);
+  transform-origin: 100% 50%;
+  rotate: var(--tail);
+  opacity: 0;
+  animation: arrival-trail 700ms cubic-bezier(0.16, 1, 0.3, 1) var(--d) both;
+}
+
+@keyframes arrival-trail {
+  0% {
+    opacity: 0;
+    scale: 0.25 1;
+  }
+  15% {
+    opacity: 1;
+    scale: 1 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 0 1;
+  }
+}
+
+/* Target lock: corner brackets snap in around the light, then settle. */
+.arrival__lock {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  margin: -15px;
+  --b: color-mix(in srgb, var(--c) 80%, #fff);
+  background:
+    linear-gradient(var(--b), var(--b)) 0 0 / 8px 1.5px,
+    linear-gradient(var(--b), var(--b)) 0 0 / 1.5px 8px,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 8px 1.5px,
+    linear-gradient(var(--b), var(--b)) 100% 0 / 1.5px 8px,
+    linear-gradient(var(--b), var(--b)) 0 100% / 8px 1.5px,
+    linear-gradient(var(--b), var(--b)) 0 100% / 1.5px 8px,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 8px 1.5px,
+    linear-gradient(var(--b), var(--b)) 100% 100% / 1.5px 8px;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: arrival-lock 900ms cubic-bezier(0.2, 0.9, 0.2, 1) calc(var(--d) + 500ms) forwards;
+}
+
+@keyframes arrival-lock {
+  0% {
+    opacity: 0;
+    scale: 2.4;
+    rotate: 0deg;
+  }
+  25% {
+    opacity: 1;
+    scale: 1;
+  }
+  35% {
+    opacity: 0.4;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.55;
+    scale: 0.85;
+    rotate: 45deg;
+  }
+}
+
+.arrival__core {
+  position: absolute;
+  inset: 30%;
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff 0 20%, rgb(214 196 255 / 0.9) 38%, rgb(139 92 246 / 0.35) 62%, transparent 72%);
+  opacity: 0;
+  scale: 0;
+}
+
+.arrival__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: conic-gradient(from 210deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai), var(--coach-alex));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  opacity: 0;
+  transform: scale(0.3) rotate(-160deg);
+}
+
+.arrival__bloom {
+  position: absolute;
+  inset: -40%;
+  border-radius: 999px;
+  background: radial-gradient(closest-side, rgb(214 196 255 / 0.55), rgb(139 92 246 / 0.2) 55%, transparent);
+  opacity: 0;
+  transform: scale(0.2);
+}
+
+.arrival__flare {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(90deg, transparent, rgb(169 139 255 / 0.7) 25%, #fff 50%, rgb(169 139 255 / 0.7) 75%, transparent);
+  box-shadow: 0 0 22px 4px rgb(169 139 255 / 0.6);
+  opacity: 0;
+  scale: 0 1;
+}
+
+/* ---------- Open: spiral in, flash, warp ---------- */
+
+.arrival[data-phase="open"] .arrival__light {
+  animation: arrival-spiral 420ms cubic-bezier(0.6, 0, 0.9, 0.4) calc(var(--d) / 3) forwards;
+}
+
+@keyframes arrival-spiral {
+  /* Turning while the radius shrinks: each light spirals into the core. */
+  from {
+    opacity: 1;
+    transform: rotate(0deg) var(--to);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: rotate(220deg) translate(0, 0) scale(0.2);
+  }
+}
+
+.arrival[data-phase="open"] .arrival__lock,
+.arrival[data-phase="open"] .arrival__trail {
+  animation: arrival-fade-out 140ms ease forwards;
+}
+
+.arrival[data-phase="open"] .arrival__hud-outer,
+.arrival[data-phase="open"] .arrival__hud-arcs,
+.arrival[data-phase="open"] .arrival__hud-inner {
+  animation: arrival-hud-collapse 520ms cubic-bezier(0.6, 0, 0.8, 0.3) forwards;
+}
+
+@keyframes arrival-hud-collapse {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 0.3;
+    rotate: 140deg;
+  }
+}
+
+.arrival[data-phase="open"] .arrival__core {
+  animation: arrival-core 900ms var(--ease-ink) 300ms forwards;
+}
+
+@keyframes arrival-core {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+  30% {
+    opacity: 1;
+    scale: 1.1;
+  }
+  45% {
+    scale: 0.9;
+  }
+  100% {
+    opacity: 0;
+    scale: 5;
+  }
+}
+
+.arrival[data-phase="open"] .arrival__ring {
+  animation:
+    arrival-ring 440ms var(--spring) 200ms forwards,
+    arrival-fade-out 160ms ease 640ms forwards;
+}
+
+@keyframes arrival-ring {
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.arrival[data-phase="open"] .arrival__bloom {
+  animation: arrival-bloom 700ms var(--ease-ink) 440ms forwards;
+}
+
+@keyframes arrival-bloom {
+  40% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: scale(3.2);
+  }
+}
+
+.arrival[data-phase="open"] .arrival__flare {
+  animation: arrival-flare 460ms cubic-bezier(0.2, 0.8, 0.2, 1) 520ms forwards;
+}
+
+@keyframes arrival-flare {
+  0% {
+    opacity: 0;
+    scale: 0 1;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.2 0.4;
+  }
+}
+
+.arrival[data-phase="open"] .arrival__grid {
+  animation: arrival-grid-out 600ms cubic-bezier(0.6, 0, 0.8, 0.3) forwards;
+}
+
+@keyframes arrival-grid-out {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+
+/* The coloured edge of the opening portal and the hyperspace streaks just
+   outside it: fixed-size layers the GPU scales with the hole. */
+.arrival-portal,
+.arrival-warp {
+  position: fixed;
+  z-index: 1001;
+  top: 50%;
+  left: 50%;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.arrival-portal {
+  width: 84px;
+  height: 84px;
+  margin: -42px 0 0 -42px;
+  background: conic-gradient(from 210deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai), var(--coach-alex));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+}
+
+.arrival-portal[data-on] {
+  animation: arrival-portal 760ms var(--portal-ease, cubic-bezier(0.75, 0, 0.2, 1)) 620ms forwards;
+}
+
+@keyframes arrival-portal {
+  0% {
+    opacity: 1;
+    scale: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: var(--iris-end);
+  }
+}
+
+.arrival-warp {
+  z-index: 1002;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  background: repeating-conic-gradient(from 3deg, rgb(235 228 255 / 0.85) 0 0.5deg, transparent 0.5deg 6deg);
+  -webkit-mask: radial-gradient(farthest-side, transparent 52%, #000 78%, transparent 100%);
+  mask: radial-gradient(farthest-side, transparent 52%, #000 78%, transparent 100%);
+}
+
+.arrival-warp[data-on] {
+  animation: arrival-warp 760ms var(--portal-ease, cubic-bezier(0.75, 0, 0.2, 1)) 620ms forwards;
+}
+
+@keyframes arrival-warp {
+  0% {
+    opacity: 0;
+    scale: 1;
+    rotate: 0deg;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    scale: calc(var(--iris-end) * 0.72);
+    rotate: 25deg;
+  }
+}
+
+/* Every moving piece gets its GPU layer up front, so the first frame of
+   each move does not stop to set one up. */
+.arrival__grid,
+.arrival__scan,
+.arrival__spin,
+.arrival__light,
+.arrival__light::before,
+.arrival__trail,
+.arrival__lock,
+.arrival__core,
+.arrival__ring,
+.arrival__bloom,
+.arrival__flare {
+  will-change: transform, opacity;
+}
+
+/* Low-end phones (html[data-perf="lite"]): the grid comes up but does not
+   drift, and the portal opens without the full-screen streak layer. */
+html[data-perf="lite"] .arrival__grid {
+  animation: arrival-grid-in 900ms ease 80ms forwards;
+}
+
+html[data-perf="lite"] .arrival-warp {
+  display: none;
+}
+
+/* ---------- Words ---------- */
+
+.arrival__greeting,
+.arrival__hint {
+  position: absolute;
+  inset-inline: 1.5rem;
+  margin: 0;
+  text-align: center;
+}
+
+.arrival__greeting {
+  top: calc(50% + 6rem);
+  color: var(--fg-1);
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: pre;
+  text-shadow: 0 0 18px rgb(169 139 255 / 0.55);
+  opacity: 0;
+  animation: arrival-greet 500ms var(--ease-ink) 460ms forwards;
+}
+
+@keyframes arrival-greet {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.arrival[data-phase="open"] .arrival__greeting {
+  animation: arrival-glitch 300ms steps(1, end) forwards;
+}
+
+/* A quick digital glitch as the name hands over to the portal. */
+@keyframes arrival-glitch {
+  0% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  20% {
+    opacity: 0.8;
+    translate: -4px 0;
+    text-shadow: 3px 0 rgb(255 92 97 / 0.8), -3px 0 rgb(90 169 255 / 0.8);
+  }
+  40% {
+    opacity: 1;
+    translate: 3px 0;
+  }
+  60% {
+    opacity: 0.5;
+    translate: -2px 0;
+    text-shadow: -2px 0 rgb(61 220 151 / 0.8), 2px 0 rgb(169 139 255 / 0.8);
+  }
+  80% {
+    opacity: 0.25;
+    translate: 1px 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.arrival__hint {
+  top: calc(50% + 8.75rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0;
+  translate: 0 6px;
+  transition:
+    opacity 260ms ease,
+    translate 600ms var(--ease-ink);
+}
+
+.arrival__tap {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid rgb(214 196 255 / 0.5);
+  animation: arrival-tap 2s ease-out infinite;
+}
+
+@keyframes arrival-tap {
+  from {
+    transform: scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Only when sound needs a tap: the lights keep circling and the hint shows.
+   It leaves on its own transition, so it never flashes when the portal opens. */
+.arrival[data-mode="tap"][data-phase="idle"] .arrival__hint {
+  opacity: 1;
+  translate: 0 0;
+  transition-duration: 600ms;
+}
+
+/* Home comes up through the portal, settling from slightly closer. */
+.is-arriving {
+  animation: arrival-home 1000ms var(--ease-ink) both;
+}
+
+@keyframes arrival-home {
+  from {
+    opacity: 0.4;
+    transform: scale(1.08);
+  }
+}

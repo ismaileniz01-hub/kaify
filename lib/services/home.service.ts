@@ -1,4 +1,5 @@
 import { getOwnProfile } from "@/lib/services/profile.service";
+import { homeToday, type HomeTodayDTO } from "@/lib/home/today";
 import { getStreakStatus, type StreakStatusDTO } from "@/lib/services/streak-status.service";
 import {
   getTodayNutritionSnapshot,
@@ -26,6 +27,8 @@ import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/produ
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { PrimaryGoal } from "@/lib/validations/goals.schema";
 
+export type { HomeTodayDTO } from "@/lib/home/today";
+
 export type HomeDTO = {
   displayName: string;
   motivation: string;
@@ -36,6 +39,8 @@ export type HomeDTO = {
     streak: number;
     goalPercent: number | null;
   };
+  /** Today's intake against goals, for the home rings (null until known). */
+  today?: HomeTodayDTO | null;
   kaiLevel: number;
   todayJob: TodayJob;
   weeklyReview: WeeklyReview;
@@ -171,7 +176,10 @@ export async function getHomeCoreData(
     goalsConfigured,
     mealLogged: (todayNutrition?.caloriesConsumed ?? 0) > 0,
     workoutLogged: (todayNutrition?.workoutsCompleted ?? 0) > 0,
-    waterLogged: (todayNutrition?.waterLiters ?? 0) > 0,
+    calorieShare:
+      todayNutrition && todayNutrition.calorieGoal > 0
+        ? todayNutrition.caloriesConsumed / todayNutrition.calorieGoal
+        : null,
     inactivityDays,
   });
 
@@ -246,6 +254,7 @@ export async function localizeHomeData(
     dailyTip,
     kaiFoodInsight: buildKaiFoodInsight(core.nutrition, resolvedLocale),
     stats: core.stats,
+    today: homeToday(core.nutrition),
     kaiLevel: core.kaiLevel,
     todayJob: core.todayJob,
     weeklyReview: core.weeklyReview,
@@ -304,7 +313,7 @@ export async function getFastHomeData(
       goalsConfigured,
       mealLogged: calories > 0,
       workoutLogged: Number(todayRow?.workouts_completed ?? 0) > 0,
-      waterLogged: Number(todayRow?.water_liters ?? 0) > 0,
+      calorieShare: calorieGoal > 0 ? calories / calorieGoal : null,
       inactivityDays: daysSince(
         streak.lastCheckInDate ? `${streak.lastCheckInDate}T00:00:00Z` : null,
       ),

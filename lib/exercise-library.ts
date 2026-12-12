@@ -195,36 +195,3 @@ export const GYM_EXERCISE_GROUPS: ExerciseGroup[] = [
     ],
   },
 ];
-
-export const groupColors: Record<ExerciseGroupId, string> = {
-  chest: "border-blue-500/60",
-  back: "border-emerald-500/60",
-  shoulders: "border-purple-500/60",
-  arms: "border-orange-500/60",
-  legs: "border-rose-500/60",
-  core: "border-amber-500/60",
-  traps: "border-cyan-500/60",
-  forearms: "border-lime-500/60",
-};
-
-export const groupGradients: Record<ExerciseGroupId, string> = {
-  chest: "from-blue-950/60 via-zinc-900 to-zinc-900",
-  back: "from-emerald-950/60 via-zinc-900 to-zinc-900",
-  shoulders: "from-purple-950/60 via-zinc-900 to-zinc-900",
-  arms: "from-orange-950/60 via-zinc-900 to-zinc-900",
-  legs: "from-rose-950/60 via-zinc-900 to-zinc-900",
-  core: "from-amber-950/60 via-zinc-900 to-zinc-900",
-  traps: "from-cyan-950/60 via-zinc-900 to-zinc-900",
-  forearms: "from-lime-950/60 via-zinc-900 to-zinc-900",
-};
-
-export const groupIcons: Record<ExerciseGroupId, string> = {
-  chest: "🫀",
-  back: "🦍",
-  shoulders: "💪",
-  arms: "💪",
-  legs: "🦵",
-  core: "🔥",
-  traps: "🏔️",
-  forearms: "✊",
-};

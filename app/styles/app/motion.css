@@ -1,0 +1,97 @@
+/* Shared motion pieces: rings, confetti, the day's first-open intro.
+   Everything here is one-shot and animates transform/opacity (rings animate
+   stroke-dashoffset once) so idle screens cost nothing. */
+
+/* ---------- Rings ---------- */
+
+.ink-ring {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.ink-ring svg {
+  display: block;
+  overflow: visible;
+}
+
+.ink-ring__track {
+  fill: none;
+  stroke: rgb(220 212 245 / 0.1);
+}
+
+.ink-ring__fill {
+  fill: none;
+  stroke-linecap: round;
+  stroke-dashoffset: var(--ring-off);
+  filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ring-glow) 55%, transparent));
+  animation: ink-ring-draw 1300ms var(--ease-ink) var(--ring-delay, 0ms) both;
+}
+
+@keyframes ink-ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-len);
+  }
+}
+
+.ink-ring__center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+/* ---------- Confetti ---------- */
+
+.ink-confetti {
+  position: fixed;
+  z-index: 400;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.ink-confetti > span {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 6px;
+  height: 10px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: ink-confetti-fly 1100ms cubic-bezier(0.15, 0.7, 0.3, 1) var(--delay, 0ms) forwards;
+}
+
+.ink-confetti > span[data-shape="dot"] {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+}
+
+@keyframes ink-confetti-fly {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0) scale(0.6);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), calc(var(--dy) + 90px)) rotate(var(--rot)) scale(1);
+  }
+}
+
+/* ---------- Hold entrances while the intro plays ---------- */
+
+/* While the day's first open plays over home, nothing under it moves:
+   entrances wait for it, and loops do not spend the phone's frames unseen. */
+.is-holding *,
+.is-holding *::before,
+.is-holding *::after {
+  animation-play-state: paused !important;
+}
+
+/* The day's first open lives in arrival.css. */

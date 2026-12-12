@@ -88,37 +88,24 @@ export function PushToggle() {
     setState("off");
   }
 
-  const accent = state === "on" ? "#22c55e" : "#a855f7";
-
   return (
-    <div className="px-4 pb-1 pt-2">
-      <div
-        className="flex items-center gap-3 rounded-xl border-2 px-3.5 py-3"
-        style={{
-          borderColor:
-            state === "on" ? "rgba(34,197,94,0.35)" : "rgba(168,85,247,0.35)",
-          background:
-            state === "on" ? "rgba(34,197,94,0.07)" : "rgba(168,85,247,0.07)",
-        }}
-      >
-        <div
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full"
-          style={{ background: `${accent}26`, boxShadow: `0 0 8px ${accent}40` }}
-        >
+    <div className="push-wrap">
+      <div className="push-card" data-state={state}>
+        <div className="push-card__icon" aria-hidden>
           {state === "on" ? (
-            <BellRing className="h-5 w-5" strokeWidth={2} style={{ color: accent }} />
+            <BellRing className="h-4 w-4" strokeWidth={1.75} />
           ) : (
-            <BellOff className="h-5 w-5" strokeWidth={2} style={{ color: accent }} />
+            <BellOff className="h-4 w-4" strokeWidth={1.75} />
           )}
         </div>
 
         <div className="min-w-0 flex-1">
-          <p className="text-sm font-semibold text-white">
+          <p className="st-label">
             {state === "on"
               ? t("notif.push.enabled_title")
               : t("notif.push.enable_title")}
           </p>
-          <p className="mt-0.5 text-xs text-zinc-400">
+          <p className="ink-meta mt-0.5">
             {state === "denied"
               ? t(native ? "notif.push.denied_native" : "notif.push.denied")
               : state === "on"
@@ -133,7 +120,7 @@ export function PushToggle() {
                 onChange={(e) => setConsentChecked(e.target.checked)}
                 className="mt-0.5 rounded border-white/20"
               />
-              <span className="text-[11px] leading-snug text-zinc-400">
+              <span className="ink-meta">
                 {t("notif.push.consent_checkbox")}
               </span>
             </label>
@@ -145,11 +132,7 @@ export function PushToggle() {
             type="button"
             onClick={() => (state === "on" ? void disable() : void enable())}
             disabled={state === "busy" || (state === "off" && !hasConsent && !consentChecked)}
-            className="flex min-h-11 shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-[11px] font-semibold text-white ring-1 transition hover:brightness-110 active:scale-95 disabled:opacity-60"
-            style={{
-              background: `${accent}26`,
-              boxShadow: `inset 0 0 0 1px ${accent}55`,
-            }}
+            className={`ink-button shrink-0 px-3 text-xs disabled:opacity-60${state === "on" ? "" : " ink-button--primary"}`}
           >
             {state === "busy" && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
             {state === "on"

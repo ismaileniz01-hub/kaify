@@ -17,6 +17,10 @@ export type SoundType =
   | "typing"
   | "scan"
   | "levelup"
+  | "claim"
+  | "milestone"
+  | "tap"
+  | "react"
   | "whoosh"
   | "transform"
   | "chestDrop"
@@ -155,6 +159,36 @@ export function useSound() {
           playTone(ctx, 659, 0.2, "sine", 0.07, 0.15);
           playTone(ctx, 784, 0.3, "sine", 0.06, 0.3);
           playTone(ctx, 1047, 0.4, "sine", 0.08, 0.5);
+          break;
+        }
+        case "claim": {
+          // Daily reward: a quick bright arpeggio with a sparkle on top
+          playTone(ctx, 784, 0.12, "triangle", 0.06);
+          playTone(ctx, 988, 0.12, "triangle", 0.06, 0.07);
+          playTone(ctx, 1319, 0.22, "sine", 0.07, 0.14);
+          playTone(ctx, 2637, 0.18, "sine", 0.025, 0.2);
+          playNoiseBurst(ctx, 0.12, 0.012, 0.14);
+          break;
+        }
+        case "milestone": {
+          // Bigger win: rising major chord that lands on a held octave
+          playTone(ctx, 523, 0.18, "triangle", 0.07);
+          playTone(ctx, 659, 0.18, "triangle", 0.06, 0.1);
+          playTone(ctx, 784, 0.2, "triangle", 0.06, 0.2);
+          playTone(ctx, 1047, 0.5, "sine", 0.08, 0.3);
+          playTone(ctx, 1568, 0.45, "sine", 0.03, 0.34);
+          playNoiseBurst(ctx, 0.25, 0.015, 0.3);
+          break;
+        }
+        case "tap": {
+          // Barely-there tick for chips and toggles
+          playTone(ctx, 1200, 0.025, "sine", 0.025);
+          break;
+        }
+        case "react": {
+          // Little upward blip when a message gets a reaction
+          playTone(ctx, 660, 0.06, "sine", 0.05);
+          playTone(ctx, 990, 0.09, "sine", 0.05, 0.05);
           break;
         }
         case "whoosh": {

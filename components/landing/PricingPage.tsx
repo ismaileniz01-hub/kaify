@@ -27,6 +27,7 @@ import {
   REFUND_PATH,
 } from "@/lib/legal/constants";
 import {
+  ONE_TIME_PRICE_EUR,
   PLAN_COMPARISON,
   PRICING_PLANS,
   formatPrice,
@@ -229,6 +230,39 @@ function PlanCheckoutButton({
   );
 }
 
+/**
+ * A small link to the one-time payment, on the web only: payments inside the
+ * phone app go through the stores.
+ */
+function OneTimeOfferLink() {
+  const { t, lang } = useLang();
+  const [web, setWeb] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void import("@/lib/billing/native-web-checkout").then(async ({ isWebCheckoutContext }) => {
+      const ok = await isWebCheckoutContext();
+      if (!cancelled) setWeb(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (!web) return null;
+  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
+    ONE_TIME_PRICE_EUR,
+  );
+  return (
+    <p className="mt-6 text-center">
+      <Link
+        href="/checkout/one-time"
+        className="inline-flex items-center rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
+      >
+        {t("pricing.one_time.button", { price })}
+      </Link>
+    </p>
+  );
+}
+
 export function PricingPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>("monthly");
   const native = useNativeApp();
@@ -411,6 +445,8 @@ export function PricingPage() {
                 );
               })}
             </div>
+
+            <OneTimeOfferLink />
 
             <ul className="pp-trust pp-trust--row" data-reveal>
               <li>

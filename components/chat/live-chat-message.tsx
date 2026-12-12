@@ -3,7 +3,7 @@
 /**
  * Message model and small helpers for LiveChatPanel (split out for K-110).
  */
-import { type Ref } from "react";
+import { type CSSProperties, type Ref } from "react";
 import { createIdempotencyKey } from "@/lib/api/client";
 import type { MessageType } from "@/lib/types/database.types";
 import type { ContactId } from "@/lib/contacts";
@@ -20,6 +20,8 @@ export type LiveMessage = {
   from: "user" | "coach";
   text: string;
   time: string;
+  /** When it was sent (ISO); missing for messages sent this session. */
+  at?: string;
   streaming?: boolean;
   messageType?: MessageType;
   payload?: unknown;
@@ -65,7 +67,10 @@ export function newPersistedMessageId(): string {
 
 /**
  * Lives in the bubble's meta row; the menu is positioned against the bubble
- * (which is `relative`) and opens toward the screen edge the bubble hugs.
+ * (which is `relative`) and opens upward over the bubble, toward the screen
+ * edge the bubble hugs, so the newest message's menu never drops under the
+ * composer. A long press on the bubble opens it too. Coach messages get a
+ * row of reactions on top.
  */
 export function MessageOverflowMenu({
   open,
@@ -76,6 +81,13 @@ export function MessageOverflowMenu({
   align,
   onToggle,
   onDelete,
+  reportLabel,
+  onReport,
+  replyLabel,
+  onReply,
+  copyLabel,
+  onCopy,
+  reactions,
 }: {
   open: boolean;
   menuRef?: Ref<HTMLDivElement>;
@@ -84,8 +96,22 @@ export function MessageOverflowMenu({
   deleting: boolean;
   align: "start" | "end";
   onToggle: () => void;
-  onDelete: () => void;
+  /** Missing when the message cannot be deleted (not saved yet). */
+  onDelete?: () => void;
+  /** Coach messages can be reported from the same menu. */
+  reportLabel?: string;
+  onReport?: () => void;
+  replyLabel?: string;
+  onReply?: () => void;
+  copyLabel?: string;
+  onCopy?: () => void;
+  reactions?: { options: readonly string[]; current?: string; onPick: (emoji: string) => void };
 }) {
+  const pick = (event: { stopPropagation: () => void }, run: () => void) => {
+    event.stopPropagation();
+    onToggle();
+    run();
+  };
   return (
     <div ref={menuRef} className="contents">
       <button
@@ -104,22 +130,75 @@ export function MessageOverflowMenu({
       {open ? (
         <div
           role="menu"
-          className={`absolute top-full z-20 mt-1 min-w-[9rem] overflow-hidden rounded-xl border border-white/10 bg-zinc-900/95 py-1 shadow-xl backdrop-blur-sm ${
+          className={`chat-menu absolute bottom-9 z-20 min-w-[11rem] overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/95 py-1 shadow-xl backdrop-blur-sm ${
             align === "start" ? "start-0" : "end-0"
           }`}
         >
-          <button
-            role="menuitem"
-            type="button"
-            onClick={(event) => {
-              event.stopPropagation();
-              onDelete();
-            }}
-            disabled={deleting}
-            className="w-full px-3 py-2 text-start text-sm text-red-300 transition-colors hover:bg-white/5 disabled:opacity-50"
-          >
-            {deleteLabel}
-          </button>
+          {reactions ? (
+            <div className="chat-menu__reactions">
+              {reactions.options.map((emoji, i) => (
+                <button
+                  key={emoji}
+                  role="menuitemradio"
+                  aria-checked={reactions.current === emoji}
+                  type="button"
+                  className="chat-menu__emoji"
+                  style={{ "--i": i } as CSSProperties}
+                  onClick={(event) => pick(event, () => reactions.onPick(emoji))}
+                >
+                  {emoji}
+                </button>
+              ))}
+            </div>
+          ) : null}
+          {onReply && replyLabel ? (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={(event) => pick(event, onReply)}
+              className="w-full px-3 py-2 text-start text-sm text-zinc-200 transition-colors hover:bg-white/5"
+            >
+              {replyLabel}
+            </button>
+          ) : null}
+          {onCopy && copyLabel ? (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={(event) => pick(event, onCopy)}
+              className="w-full px-3 py-2 text-start text-sm text-zinc-200 transition-colors hover:bg-white/5"
+            >
+              {copyLabel}
+            </button>
+          ) : null}
+          {onReport && reportLabel ? (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onToggle();
+                onReport();
+              }}
+              className="w-full px-3 py-2 text-start text-sm text-zinc-200 transition-colors hover:bg-white/5"
+            >
+              {reportLabel}
+            </button>
+          ) : null}
+          {onDelete ? (
+            <button
+              role="menuitem"
+              type="button"
+              onClick={(event) => {
+                event.stopPropagation();
+                onDelete();
+              }}
+              disabled={deleting}
+              className="w-full px-3 py-2 text-start text-sm text-red-300 transition-colors hover:bg-white/5 disabled:opacity-50"
+            >
+              {deleteLabel}
+            </button>
+          ) : null}
         </div>
       ) : null}
     </div>

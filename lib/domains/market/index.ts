@@ -3,6 +3,9 @@ export {
   getMarketState,
   purchaseMarketItem,
   applyMarketAura,
+  buyFreezies,
+  buyAppIcon,
+  type FreezieOffer,
   type MarketItemDTO,
   type MarketStateDTO,
 } from "@/lib/services/market.service";

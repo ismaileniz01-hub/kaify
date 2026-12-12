@@ -196,7 +196,7 @@ export async function readWeeklyAnalyticsSummary(
   const withMaintenance = await client
     .from("analytics_daily")
     .select(
-      "entry_date, calories_consumed, calories_burned, calorie_goal, maintenance_calorie_goal, protein_g, carbs_g, fat_g, protein_goal_g, workouts_completed",
+      "entry_date, calories_consumed, calories_burned, calorie_goal, maintenance_calorie_goal, protein_g, carbs_g, fat_g, protein_goal_g, workouts_completed, water_liters, water_goal_liters",
     )
     .eq("user_id", userId)
     .gte("entry_date", weekStart)
@@ -206,7 +206,7 @@ export async function readWeeklyAnalyticsSummary(
   const { data, error } = await client
     .from("analytics_daily")
     .select(
-      "entry_date, calories_consumed, calories_burned, calorie_goal, protein_g, carbs_g, fat_g, protein_goal_g, workouts_completed",
+      "entry_date, calories_consumed, calories_burned, calorie_goal, protein_g, carbs_g, fat_g, protein_goal_g, workouts_completed, water_liters, water_goal_liters",
     )
     .eq("user_id", userId)
     .gte("entry_date", weekStart)

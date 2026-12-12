@@ -2,15 +2,26 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { BarChart3, Flame, MessageCircle, Settings, ShoppingCart, Trophy, User } from "lucide-react";
+import { Flame, Settings, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
 import { HeaderMenu } from "@/components/navigation/HeaderMenu";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
-import { WelcomeCard } from "@/components/welcome/WelcomeCard";
+import {
+  BodyCard,
+  CalorieCard,
+  CoachCard,
+  HomeHero,
+  WeekCard,
+  splitGreeting,
+  useDaypart,
+  useHomeAnalytics,
+} from "@/components/welcome/home/HomeBoard";
+import { celebrate } from "@/components/app-ui/celebrate";
+import { useToast } from "@/components/ui/ToastProvider";
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
-import { DailyMotivationQuote } from "@/components/welcome/DailyMotivationQuote";
 import { useSession } from "@/lib/session-context";
-import { useState, useEffect } from "react";
+import { useCallback, useLayoutEffect, useState, useEffect } from "react";
+import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
+import { applyPerfTier } from "@/lib/perf-tier";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
 import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -18,7 +29,8 @@ import { AppHeader } from "@/components/navigation/AppHeader";
 import { hapticSelection } from "@/lib/native/haptics";
 import { FirstTaskChecklist } from "@/components/welcome/FirstTaskChecklist";
 import { GoalsEditor } from "@/components/goals/GoalsEditor";
-import { formatNumber } from "@/lib/i18n/format";
+import { formatDate } from "@/lib/i18n/format";
+import { useKai } from "@/lib/kai-context";
 import {
   HEALTH_STEPS_SYNCED_EVENT,
   syncNativeHealthSteps,
@@ -48,14 +60,6 @@ const PendingGiftCard = dynamic(
     })),
   { ssr: false },
 );
-const WelcomeExtras = dynamic(
-  () =>
-    import("@/components/welcome/WelcomeExtras").then((m) => ({
-      default: m.WelcomeExtras,
-    })),
-  { ssr: false },
-);
-
 function WelcomeContent() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [goalsOpen, setGoalsOpen] = useState(false);
@@ -78,7 +82,11 @@ function WelcomeContent() {
     clearSessionError,
     refreshSession,
     refreshHome,
+    checkIn,
   } = useSession();
+  const { toast } = useToast();
+  const daypart = useDaypart();
+  const analytics = useHomeAnalytics(isAuthenticated);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -147,10 +155,75 @@ function WelcomeContent() {
     return () => window.removeEventListener(HEALTH_STEPS_SYNCED_EVENT, onSynced);
   }, [isAuthenticated]);
 
-  return (
-    <div className="phone-shell welcome-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
-      <FitnessWallpaper softVignette />
+  const [today, setToday] = useState<string | null>(null);
+  // `arriving`: the intro is on screen; `holding`: home entrances wait for it.
+  const [arriving, setArriving] = useState(false);
+  const [holding, setHolding] = useState(false);
+  // Before first paint, so held entrances never flash in early.
+  useLayoutEffect(() => {
+    applyPerfTier();
+    if (claimArrival()) {
+      setArriving(true);
+      setHolding(true);
+    }
+  }, []);
+  const endArrival = useCallback(() => setHolding(false), []);
+  useEffect(() => {
+    setToday(formatDate(new Date(), lang, { weekday: "long", day: "numeric", month: "long" }));
+  }, [lang]);
 
+  // Kai's level follows the server; unlocking it here keeps the avatar current.
+  const { unlockedLevel, unlockLevel } = useKai();
+  useEffect(() => {
+    if (home?.kaiLevel && home.kaiLevel > unlockedLevel) {
+      unlockLevel(home.kaiLevel as 1 | 2 | 3 | 4);
+    }
+  }, [home?.kaiLevel, unlockedLevel, unlockLevel]);
+
+  const initial = (displayName || "").trim().charAt(0).toUpperCase();
+  const tip = home?.dailyTip?.trim() || t("home.tip.text");
+  // Name and the time of day only after mount: the server has neither, and a
+  // mismatch would make React rebuild the page.
+  const greeting = splitGreeting(
+    daypart
+      ? t(`home.greeting.${daypart}`, { name: "{name}" })
+      : t("welcome.title", { name: "{name}" }),
+    daypart ? displayName || "" : "",
+  );
+
+  // Today's figures: the analysis bundle when it is in, home's own until then.
+  const day = analytics?.today ?? null;
+  const calorieGoal = day?.calorieGoal || home?.today?.calorieGoal || home?.goals.calorieGoal || 0;
+  const eaten = day?.caloriesConsumed ?? home?.today?.calories ?? 0;
+  const proteinG = day?.proteinG ?? home?.today?.proteinG ?? 0;
+  const proteinGoalG = day?.proteinGoalG ?? home?.today?.proteinGoalG ?? 0;
+  const proteinLeft = Math.max(Math.round(proteinGoalG - proteinG), 0);
+  const coachText =
+    proteinGoalG > 0 && (day || home?.today)
+      ? proteinLeft > 0
+        ? t("home.v2.protein_left", { value: proteinLeft })
+        : t("home.v2.protein_done")
+      : tip;
+  const waterGoal = day?.waterGoalLiters ?? home?.today?.waterGoalLiters ?? 0;
+  const workoutsTarget = day?.workoutsTarget ?? home?.goals.workoutsTarget ?? 0;
+
+  const checkInHere = async () => {
+    try {
+      const result = await checkIn();
+      celebrate(document.querySelector(".sk-risk__cta"), {
+        colors: ["#ff8a3d", "#ffc861", "#ff5c61", "#ffffff"],
+      });
+      toast({ title: t("streak.checkin_success", { streak: result.currentStreak }), tone: "success" });
+    } catch {
+      toast({ title: t("streak.checkin_error"), tone: "error" });
+    }
+  };
+
+  return (
+    <div
+      className="phone-shell welcome-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden"
+      data-daypart={daypart ?? undefined}
+    >
       <AppHeader
         leading={
           <button
@@ -159,19 +232,26 @@ function WelcomeContent() {
               void hapticSelection();
               setProfileOpen(true);
             }}
-            className="app-header__action border-purple-400/25 bg-purple-500/15 text-purple-300"
+            className="app-header__action hm-avatar"
             aria-label={t("profile.title")}
           >
-            <User className="h-4 w-4" strokeWidth={2} />
+            {initial && today ? <span aria-hidden>{initial}</span> : <User className="h-4 w-4" strokeWidth={2} />}
           </button>
         }
         trailing={
           <>
-            <BalanceChip
-              gems={gemBalance.balance}
-              freezies={streak.freezieBalance}
-              animate
-            />
+            <BalanceChip gems={gemBalance.balance} freezies={streak.freezieBalance} />
+            <Link
+              href="/streak"
+              prefetch
+              className="app-header__action app-header__action--streak"
+              aria-label={t("nav.streak")}
+              onClick={() => {
+                void hapticSelection();
+              }}
+            >
+              <Flame className="h-4 w-4" />
+            </Link>
             <Link
               href="/leaderboard"
               prefetch
@@ -181,7 +261,7 @@ function WelcomeContent() {
                 void hapticSelection();
               }}
             >
-              <Trophy className="h-4 w-4 text-amber-400" />
+              <Trophy className="h-4 w-4" />
             </Link>
             <NotificationCenter />
             <HeaderMenu
@@ -197,34 +277,18 @@ function WelcomeContent() {
         }
       />
 
-      <main className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto">
-        <section className="animate-in animate-in--2 flex flex-col items-center px-6 pt-5 text-center">
-          <h1
-            className="welcome-title text-4xl font-extrabold leading-[1.05] tracking-tight drop-shadow-[0_4px_32px_rgba(168,85,247,0.35)] sm:text-5xl"
-            style={{
-              fontFamily: "var(--font-geist-sans), system-ui, sans-serif",
-            }}
-          >
-            {t("welcome.title", {
-              name: displayName || "…",
-            })}
-          </h1>
-          <p className="mt-4 max-w-[280px] text-sm font-medium leading-relaxed text-purple-100/80">
-            <DailyMotivationQuote
-              serverQuote={home?.motivation}
-              fallback={t("welcome.subtitle")}
-            />
-          </p>
+      {arriving ? (
+        <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} tapHint={t("arrival.tapToStart")} onReveal={endArrival} />
+      ) : null}
+      <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
+        <HomeHero greeting={greeting} quote={home?.motivation?.trim() || t("welcome.subtitle")}>
           {isPreviewMode &&
             !isLoading &&
             !nativeHandoff &&
             !hasNativeHandoffClient() && (
-            <div className="mt-3 space-y-2">
-              <p className="text-[10px] text-amber-400/80">{t("welcome.preview_mode")}</p>
-              <Link
-                href="/login"
-                className="inline-flex rounded-full bg-purple-500/20 px-4 py-1.5 text-xs font-semibold text-purple-200 ring-1 ring-purple-400/30 transition hover:bg-purple-500/30"
-              >
+            <div className="hm-intro__notice">
+              <p className="ink-meta">{t("welcome.preview_mode")}</p>
+              <Link href="/login" className="ink-button">
                 {t("welcome.sign_in_cta")}
               </Link>
             </div>
@@ -232,8 +296,8 @@ function WelcomeContent() {
           {sessionError && !isAuthenticated && (
             <InlineAlert
               variant="error"
-              className="mt-3 max-w-xs"
-              message="Bağlantı kurulamadı. Oturumun açık kalması için tekrar dene."
+              className="mt-3"
+              message={t("session.error")}
               onRetry={() => {
                 clearSessionError();
                 void refreshSession();
@@ -243,11 +307,11 @@ function WelcomeContent() {
           {!isAuthenticated && pendingReferral && (
             <InlineAlert
               variant="info"
-              className="mt-3 max-w-xs"
+              className="mt-3"
               message={t("referral.welcome_banner", { code: pendingReferral })}
             />
           )}
-        </section>
+        </HomeHero>
 
         {isAuthenticated && <PendingGiftCard />}
 
@@ -259,21 +323,23 @@ function WelcomeContent() {
               home.firstTask.goalsDone &&
               home.firstTask.chatDone
             )) && (
-          <section className="animate-in animate-in--3 mt-6 space-y-3 px-4">
+          <section className="hm-setup">
             {goalsOpen ? (
-              <GoalsEditor
-                initial={{
-                  primaryGoal: home.goals.primaryGoal,
-                  calorieGoal: home.goals.calorieGoal,
-                  workoutsTarget: home.goals.workoutsTarget,
-                  waterGoalLiters: home.goals.waterGoalLiters,
-                }}
-                onCancel={() => setGoalsOpen(false)}
-                onSaved={async () => {
-                  setGoalsOpen(false);
-                  await refreshHome(lang);
-                }}
-              />
+              <div className="ink-panel ink-panel--pad">
+                <GoalsEditor
+                  initial={{
+                    primaryGoal: home.goals.primaryGoal,
+                    calorieGoal: home.goals.calorieGoal,
+                    workoutsTarget: home.goals.workoutsTarget,
+                    waterGoalLiters: home.goals.waterGoalLiters,
+                  }}
+                  onCancel={() => setGoalsOpen(false)}
+                  onSaved={async () => {
+                    setGoalsOpen(false);
+                    await refreshHome(lang);
+                  }}
+                />
+              </div>
             ) : null}
             <FirstTaskChecklist
               progress={{
@@ -286,62 +352,46 @@ function WelcomeContent() {
           </section>
         )}
 
-        <section className="mt-6 px-4">
-          <div className="grid grid-cols-2 gap-3">
-            <div className="animate-in animate-in--4">
-              <WelcomeCard
-                href="/analytics"
-                title={t("welcome.analytics")}
-                subtitle={
-                  todaySteps != null && todaySteps > 0
-                    ? `${formatNumber(todaySteps, lang)} ${t("analytics.steps")}`
-                    : t("welcome.analytics.sub")
-                }
-                icon={BarChart3}
-                gradient="green"
-              />
-            </div>
-            <div className="animate-in animate-in--5">
-              <WelcomeCard
-                href="/messages"
-                title={t("welcome.messages")}
-                subtitle={t("welcome.messages.sub")}
-                icon={MessageCircle}
-                gradient="blue"
-              />
-            </div>
-            <div className="animate-in animate-in--6">
-              <WelcomeCard
-                href="/streak"
-                title={t("welcome.streak")}
-                subtitle={t("welcome.streak.sub")}
-                icon={Flame}
-                gradient="orange"
-              />
-            </div>
-            <div className="animate-in animate-in--7">
-              <WelcomeCard
-                href="/trophy-road"
-                title={t("welcome.market")}
-                subtitle={t("welcome.market.sub")}
-                icon={ShoppingCart}
-                gradient="gold"
-              />
-            </div>
-          </div>
-        </section>
+        {isAuthenticated && (
+          <StreakAtRiskBanner
+            currentStreak={streak.currentStreak}
+            lastCheckInDate={streak.lastCheckInDate}
+            freezieBalance={streak.freezieBalance}
+            onCheckIn={checkInHere}
+          />
+        )}
 
-        {/* Extra suggestions */}
-        <section className="animate-in animate-in--8 mt-6 space-y-3 px-4 pb-10">
-          {isAuthenticated && (
-            <StreakAtRiskBanner
-              currentStreak={streak.currentStreak}
-              lastCheckInDate={streak.lastCheckInDate}
-              freezieBalance={streak.freezieBalance}
+        {home ? (
+          <CalorieCard
+            eaten={eaten}
+            goal={calorieGoal}
+            macros={{ protein: proteinG, carbs: day?.carbsG ?? 0, fat: day?.fatG ?? 0 }}
+            macroGoals={{ protein: proteinGoalG, carbs: day?.carbsGoalG ?? 0, fat: day?.fatGoalG ?? 0 }}
+            ready={!holding}
+          />
+        ) : null}
+
+        {analytics && analytics.calorieHistory.length > 0 ? (
+          <WeekCard days={analytics.calorieHistory} todayIso={analytics.today.entryDate} />
+        ) : null}
+
+        {home ? (
+          <div className="hb-pair">
+            <BodyCard
+              weightKg={day?.weightKg != null ? Number(day.weightKg) : null}
+              weightChangeKg={analytics?.weightTrendKg ?? null}
+              steps={todaySteps ?? home.stats.steps}
+              water={waterGoal > 0 ? { liters: day?.waterLiters ?? home.today?.waterLiters ?? 0, goal: waterGoal } : null}
+              workouts={
+                workoutsTarget > 0
+                  ? { done: analytics?.weekWorkoutsCompleted ?? home.weeklyReview.workouts, target: workoutsTarget }
+                  : null
+              }
             />
-          )}
-          <WelcomeExtras />
-        </section>
+            <CoachCard text={coachText} />
+          </div>
+        ) : null}
+        <div className="hb-end" aria-hidden />
       </main>
 
       {/* Profil Modal */}

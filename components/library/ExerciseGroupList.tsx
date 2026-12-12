@@ -1,15 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronRight } from "lucide-react";
 import { ExerciseDetailSheet } from "@/components/library/ExerciseDetailSheet";
 import { useLang } from "@/lib/lang-context";
-import {
-  groupColors,
-  groupGradients,
-  groupIcons,
-  type ExerciseGroup,
-  type ExerciseGroupId,
-} from "@/lib/exercise-library";
+import { hapticSelection } from "@/lib/native/haptics";
+import type { ExerciseGroup, ExerciseGroupId } from "@/lib/exercise-library";
 
 type Place = "gym" | "home";
 
@@ -25,46 +21,61 @@ export function ExerciseGroupList({ groups, place }: Props) {
     groupId: ExerciseGroupId;
   } | null>(null);
 
+  const jumpTo = (id: ExerciseGroupId) => {
+    void hapticSelection();
+    document
+      .getElementById(`lb-group-${place}-${id}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   return (
     <>
-      {groups.map((group, gi) => (
-        <div
-          key={group.id}
-          className={`relative overflow-hidden rounded-2xl border-2 bg-gradient-to-b shadow-xl shadow-black/40 transition-all duration-300 ${groupGradients[group.id]}`}
-          style={{ animationDelay: `${(gi + 1) * 80}ms` }}
-        >
-          <div
-            className={`flex items-center gap-3 border-b border-white/[0.06] px-4 py-3 ${groupColors[group.id]}`}
+      <nav className="lb-rail ink-enter" aria-label={t("library.detail.muscle")}>
+        {groups.map((group) => (
+          <button
+            key={group.id}
+            type="button"
+            className="lb-rail__chip"
+            onClick={() => jumpTo(group.id)}
           >
-            <span className="text-lg">{groupIcons[group.id]}</span>
-            <h2 className="text-sm font-bold text-white">
+            {t(`exercise.${group.id}`)}
+          </button>
+        ))}
+      </nav>
+
+      {groups.map((group) => (
+        <section
+          key={group.id}
+          id={`lb-group-${place}-${group.id}`}
+          className="ink-panel lb-group"
+          aria-labelledby={`lb-group-${place}-${group.id}-title`}
+        >
+          <header className="lb-group__head">
+            <h2 id={`lb-group-${place}-${group.id}-title`} className="ink-heading">
               {t(`exercise.${group.id}`)}
             </h2>
-          </div>
-          <div className="divide-y divide-white/[0.04]">
+            <span className="lb-count" aria-hidden>
+              {group.exercises.length}
+            </span>
+          </header>
+          <ol className="lb-group__list">
             {group.exercises.map((exercise, ei) => (
-              <button
-                key={exercise.key}
-                type="button"
-                onClick={() =>
-                  setSelected({ key: exercise.key, groupId: group.id })
-                }
-                className="flex w-full items-center px-4 py-2.5 text-left transition hover:bg-white/[0.04]"
-              >
-                <div className="flex min-w-0 items-center gap-3">
-                  <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/[0.06]">
-                    <span className="text-[10px] font-bold text-zinc-500">
-                      {ei + 1}
-                    </span>
-                  </div>
-                  <span className="text-sm text-zinc-300">
-                    {t(exercise.key)}
+              <li key={exercise.key}>
+                <button
+                  type="button"
+                  onClick={() => setSelected({ key: exercise.key, groupId: group.id })}
+                  className="ink-row lb-exercise"
+                >
+                  <span className="lb-exercise__index" aria-hidden>
+                    {String(ei + 1).padStart(2, "0")}
                   </span>
-                </div>
-              </button>
+                  <span className="lb-exercise__name">{t(exercise.key)}</span>
+                  <ChevronRight className="lb-chevron h-4 w-4 rtl:rotate-180" aria-hidden />
+                </button>
+              </li>
             ))}
-          </div>
-        </div>
+          </ol>
+        </section>
       ))}
       {selected ? (
         <ExerciseDetailSheet

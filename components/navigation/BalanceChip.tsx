@@ -19,7 +19,7 @@ export function BalanceChip({ gems, freezies, animate = false }: BalanceChipProp
   return (
     <div className="balance-chip inline-flex h-8 shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-[#0a0612] px-2">
       <GemIcon size={14} sparkle={animate} />
-      <span className="min-w-[1.25rem] text-xs font-bold tabular-nums text-purple-300">
+      <span className="min-w-[1.25rem] balance-chip__value text-xs font-bold tabular-nums text-purple-300">
         {formatNumber(gems, lang)}
       </span>
       <span className="h-3 w-px shrink-0 bg-white/15" aria-hidden />
@@ -29,7 +29,7 @@ export function BalanceChip({ gems, freezies, animate = false }: BalanceChipProp
         style={animate ? { animation: "spin 3s linear infinite" } : undefined}
       />
       <span
-        className="min-w-[1.25rem] text-xs font-bold tabular-nums text-sky-300"
+        className="min-w-[1.25rem] balance-chip__value text-xs font-bold tabular-nums text-sky-300"
         title={t("freezie.title")}
       >
         {freezies == null ? "–" : formatNumber(freezies, lang)}

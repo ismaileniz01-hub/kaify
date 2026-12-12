@@ -65,7 +65,7 @@ export function FirstTaskChecklist({
             {t("home.first_task.subtitle", { done: doneCount, total: 3 })}
           </p>
         </div>
-        <p className="text-xs font-bold text-purple-300">{doneCount}/3</p>
+        <p className="ink-figure ink-figure--sm">{doneCount}/3</p>
       </div>
 
       <ul className="mt-3 space-y-2">

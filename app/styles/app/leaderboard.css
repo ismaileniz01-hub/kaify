@@ -1,0 +1,423 @@
+/* Leaderboard: your country, ranked list with share bars. */
+
+.lr-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem 2rem;
+}
+
+.lr-board > * {
+  flex-shrink: 0;
+}
+
+.lr-you {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem;
+}
+
+.lr-you__flag,
+.lr-row__flag {
+  display: inline-flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: 999px;
+}
+
+.lr-you__flag {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.lr-you__rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.125rem;
+}
+
+.lr-list__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0.25rem 0.25rem 0.5rem;
+}
+
+.lr-list {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.lr-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.lr-row + .lr-row {
+  border-top: 1px solid var(--ink-line);
+}
+
+.lr-row[data-user] {
+  background: color-mix(in srgb, var(--accent) 7%, var(--ink-1));
+}
+
+.lr-row[data-user]::before {
+  position: absolute;
+  inset-block: 0.625rem;
+  inset-inline-start: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  content: "";
+}
+
+.lr-row__rank {
+  width: 1.375rem;
+  flex-shrink: 0;
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-row[data-top] .lr-row__rank {
+  color: var(--fg-1);
+}
+
+.lr-row__flag {
+  width: 2rem;
+  height: 2rem;
+}
+
+.lr-row__name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--fg-1);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lr-row__you {
+  flex-shrink: 0;
+  padding: 0.0625rem 0.375rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 18%, transparent);
+  color: var(--accent);
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+/* Streak total as a share of the leader's, so the gaps read without math. */
+.lr-row__bar {
+  display: block;
+  height: 2px;
+  margin: 0.375rem 0 0.3125rem;
+  border-radius: 2px;
+  background: linear-gradient(var(--fg-3), var(--fg-3)) no-repeat 0 0 / calc(var(--share) * 100%) 100%,
+    var(--ink-3);
+}
+
+[dir="rtl"] .lr-row__bar {
+  background-position: 100% 0;
+}
+
+.lr-row[data-top] .lr-row__bar,
+.lr-row[data-user] .lr-row__bar {
+  background-image: linear-gradient(var(--coach-kai), var(--coach-kai));
+}
+
+.lr-row__streak {
+  flex-shrink: 0;
+  color: var(--fg-1);
+  font-family: var(--font-figure);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-foot {
+  padding: 0.625rem 0.25rem 0;
+  text-align: center;
+}
+
+.lr-error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+/* The top three carry medal colours: gold, silver, bronze. */
+.lr-row[data-rank] {
+  --medal: var(--gold);
+}
+
+.lr-row[data-rank="2"] {
+  --medal: #cfd6e4;
+}
+
+.lr-row[data-rank="3"] {
+  --medal: #d68b55;
+}
+
+.lr-row[data-rank] .lr-row__rank {
+  color: var(--medal);
+  font-weight: 750;
+  text-shadow: 0 0 12px color-mix(in srgb, var(--medal) 45%, transparent);
+}
+
+.lr-row[data-rank] .lr-row__flag {
+  box-shadow: 0 0 0 1.5px var(--ink-1), 0 0 0 3px color-mix(in srgb, var(--medal) 70%, transparent);
+}
+
+.lr-row[data-rank] .lr-row__bar {
+  background:
+    linear-gradient(90deg, var(--medal), color-mix(in srgb, var(--medal) 35%, transparent)) no-repeat 0 0 /
+      calc(var(--share) * 100%) 100%,
+    var(--ink-3);
+}
+
+/* Share bars fill once as the list arrives. */
+.lr-row__bar {
+  animation: lr-bar-grow 900ms var(--ease-ink) 280ms both;
+}
+
+@keyframes lr-bar-grow {
+  from {
+    background-size: 0% 100%, auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-row__bar {
+    animation: none;
+  }
+}
+
+/* ---------- Podium ---------- */
+
+.lr-podium {
+  position: relative;
+  padding-top: 0.25rem;
+}
+
+.lr-podium__title {
+  margin: 0 0 0.25rem 0.25rem;
+}
+
+.lr-podium__stage {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr 1fr;
+  align-items: end;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lr-podium__spot {
+  --medal: var(--gold);
+  --step: 4.75rem;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  isolation: isolate;
+}
+
+.lr-podium__spot[data-rank="1"] {
+  --step: 6.5rem;
+}
+
+.lr-podium__spot[data-rank="2"] {
+  --medal: #cfd6e4;
+}
+
+.lr-podium__spot[data-rank="3"] {
+  --medal: #d68b55;
+  --step: 3.75rem;
+}
+
+/* A soft spotlight on the winner. */
+.lr-podium__beam {
+  position: absolute;
+  z-index: -1;
+  top: -1.5rem;
+  bottom: 0;
+  left: 50%;
+  width: 150%;
+  background: conic-gradient(from 160deg at 50% 0%, transparent 0deg, color-mix(in srgb, var(--gold) 22%, transparent) 20deg, transparent 40deg);
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+  animation: lr-beam-in 1400ms var(--ease-ink) 1100ms forwards;
+}
+
+@keyframes lr-beam-in {
+  to {
+    opacity: 1;
+  }
+}
+
+.lr-podium__flag {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: 0.875rem;
+}
+
+.lr-podium__disc {
+  display: block;
+  width: 3.375rem;
+  height: 3.375rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ink-3);
+  box-shadow:
+    0 0 0 2px var(--ink-0),
+    0 0 0 4px var(--medal),
+    0 8px 24px color-mix(in srgb, var(--medal) 35%, transparent);
+}
+
+.lr-podium__spot[data-rank="1"] .lr-podium__flag {
+  padding-top: 1.125rem;
+}
+
+.lr-podium__spot[data-rank="1"] .lr-podium__disc {
+  width: 4.25rem;
+  height: 4.25rem;
+}
+
+.lr-podium__crown {
+  position: absolute;
+  z-index: 1;
+  top: -0.5rem;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--gold);
+  fill: color-mix(in srgb, var(--gold) 35%, transparent);
+  filter: drop-shadow(0 0 8px rgb(255 200 97 / 0.6));
+  animation: lr-crown-drop 700ms var(--spring) 1200ms both;
+}
+
+@keyframes lr-crown-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-12deg) scale(0.6);
+  }
+}
+
+.lr-podium__name {
+  display: flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0.25rem 0 0;
+  overflow: hidden;
+  color: var(--fg-1);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.lr-podium__streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  color: var(--ember, #ff8a4c);
+}
+
+.lr-podium__step {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: var(--step);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.125rem;
+  margin-top: 0.375rem;
+  padding-top: 0.5rem;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--medal) 30%, var(--ink-line));
+  border-bottom: 0;
+  border-radius: var(--r-card) var(--r-card) 0 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--medal) 20%, var(--ink-2)), var(--ink-1) 85%);
+  transform-origin: bottom center;
+  animation: lr-step-rise 720ms var(--spring) calc(200ms + var(--rise) * 220ms) both;
+}
+
+/* Top edge catches light, like a lit stage lip. */
+.lr-podium__step::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--medal), transparent);
+  content: "";
+}
+
+@keyframes lr-step-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.lr-podium__rank {
+  color: var(--medal);
+  font-family: var(--font-figure);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--medal) 55%, transparent);
+}
+
+.lr-podium__spot[data-rank="1"] .lr-podium__rank {
+  font-size: 2.25rem;
+}
+
+.lr-podium__users {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--fg-3);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lr-podium__spot > :not(.lr-podium__step, .lr-podium__beam) {
+  animation: lr-spot-in 520ms var(--ease-ink) calc(520ms + var(--rise) * 220ms) both;
+}
+
+@keyframes lr-spot-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lr-podium__step,
+  .lr-podium__crown,
+  .lr-podium__spot > * {
+    animation: none !important;
+  }
+
+  .lr-podium__beam {
+    opacity: 1;
+  }
+}

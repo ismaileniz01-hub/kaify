@@ -16,7 +16,7 @@ import {
   Check,
   Gift,
 } from "lucide-react";
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useMemo, useCallback, type CSSProperties } from "react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { PushToggle } from "@/components/notifications/PushToggle";
 import { useTheme } from "@/lib/theme-context";
@@ -33,7 +33,6 @@ import { AppHeader } from "@/components/navigation/AppHeader";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 import { useAndroidBackClose } from "@/hooks/useAndroidBackClose";
 import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
-import { MarketAuraPreview } from "@/components/market/MarketAuraPreview";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
@@ -441,14 +440,14 @@ export default function SettingsPage() {
   }, [isAuthenticated, isAdmin]);
 
   return (
-    <div className="phone-shell analytics-gradient relative flex flex-col">
+    <div className="phone-shell st-page relative flex flex-col">
       <AppHeader
         backHref="/welcome"
         backLabel={t("nav.back")}
         title={t("settings.title")}
       />
 
-      <main className="flex-1 overflow-y-auto px-4 pb-8">
+      <main className="st-board flex-1 overflow-y-auto">
         {loadError && (
           <InlineAlert
             className="mt-2"
@@ -490,7 +489,7 @@ export default function SettingsPage() {
         {isAuthenticated && !settingsLoaded && (
           <div className="mt-4 space-y-2" aria-hidden>
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-14 animate-pulse rounded-2xl bg-white/5" />
+              <div key={i} className="ink-skeleton h-14" />
             ))}
           </div>
         )}
@@ -505,29 +504,29 @@ export default function SettingsPage() {
           settingsGroups.map((group, gi) => (
           <section
             key={group.title}
-            className="animate-in mt-5 first:mt-2"
-            style={{ animationDelay: `${0.1 + gi * 0.05}s` }}
+            className="st-section ink-enter"
+            style={{ "--i": gi } as CSSProperties}
           >
-            <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+            <h2 className="ink-label st-group-title">
               {t(group.title)}
             </h2>
-            <div className="overflow-hidden rounded-2xl border border-white/5 bg-white/[0.03]">
+            <div className="ink-panel st-group">
               {group.items.map((item, ii) => {
                 if (item.label === "settings.billing" && native) {
                   return (
                     <div
                       key={item.label}
-                      className="flex items-start gap-3 border-b border-white/5 px-4 py-3.5"
+                      className="st-row st-row--top st-row--line"
                     >
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">
-                        <item.icon className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
+                      <div className="st-icon">
+                        <item.icon className="h-4 w-4" strokeWidth={1.75} />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="text-sm font-medium text-white">{t(item.label)}</p>
-                        <p className="mt-0.5 text-[11px] leading-snug text-zinc-500">
+                        <p className="st-label">{t(item.label)}</p>
+                        <p className="ink-meta mt-0.5">
                           {t(item.description)}
                         </p>
-                        <p className="mt-1.5 text-[11px] leading-snug text-zinc-400">
+                        <p className="ink-meta mt-1.5">
                           {t("myaccount.billing_on_website")}
                         </p>
                       </div>
@@ -541,21 +540,21 @@ export default function SettingsPage() {
                   item.label !== "settings.billing"
                     ? item.href
                     : null;
-                const rowClass = `flex items-center gap-3 px-4 py-3.5 ${
+                const rowClass = `st-row ${
                   ii < group.items.length - 1 ||
                   (group.title === "settings.profile" && isAuthenticated && profile?.id)
-                    ? "border-b border-white/5"
+                    ? "st-row--line"
                     : ""
                 }`;
                 const iconAndLabels = (
                   <>
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">
-                    <item.icon className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
+                  <div className="st-icon">
+                    <item.icon className="h-4 w-4" strokeWidth={1.75} />
                   </div>
 
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-sm font-medium text-white">{t(item.label)}</span>
-                    <span className="text-[11px] text-zinc-500">{t(item.description)}</span>
+                    <span className="st-label">{t(item.label)}</span>
+                    <span className="ink-meta">{t(item.description)}</span>
                   </div>
                   </>
                 );
@@ -564,13 +563,13 @@ export default function SettingsPage() {
                     <Link
                       key={item.label}
                       href={navigableHref}
-                      className={`${rowClass} transition hover:bg-white/[0.04]`}
+                      className={`${rowClass} st-row--link`}
                       onClick={() => {
                         void hapticSelection();
                       }}
                     >
                       {iconAndLabels}
-                      <span className="shrink-0 text-xs font-medium text-purple-400">
+                      <span className="st-action shrink-0">
                         {t(item.value || "")}
                       </span>
                     </Link>
@@ -595,7 +594,7 @@ export default function SettingsPage() {
                       >
                         <span
                           className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                            toggles[item.label] ? "bg-purple-500" : "bg-zinc-700"
+                            toggles[item.label] ? "bg-[var(--accent)]" : "bg-[var(--ink-4)]"
                           } ${isAuthenticated && !settingsLoaded ? "opacity-50" : ""}`}
                           aria-hidden
                         >
@@ -617,11 +616,11 @@ export default function SettingsPage() {
                           aria-expanded={langPickerOpen}
                           aria-haspopup="listbox"
                           aria-label={t("settings.language")}
-                          className="touch-44 flex max-w-[9.5rem] items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-zinc-200 transition-all hover:border-white/20 hover:bg-white/[0.06]"
+                          className="touch-44 st-select flex max-w-[9.5rem] items-center gap-2"
                         >
                           <span className="truncate">{currentLangLabel}</span>
                           <svg
-                            className={`h-3.5 w-3.5 text-zinc-500 transition-transform ${langPickerOpen ? "rotate-180" : ""}`}
+                            className={`h-3.5 w-3.5 text-[var(--fg-3)] transition-transform ${langPickerOpen ? "rotate-180" : ""}`}
                             fill="none"
                             viewBox="0 0 24 24"
                             stroke="currentColor"
@@ -641,9 +640,9 @@ export default function SettingsPage() {
                                 setLangSearch("");
                               }}
                             />
-                            <div className="fixed start-1/2 top-1/2 z-50 max-h-[min(70dvh,36rem)] w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 animate-in overflow-hidden rounded-2xl border border-white/10 bg-zinc-900/95 shadow-2xl shadow-black/50 backdrop-blur-xl">
-                              <div className="relative border-b border-white/5 px-3 py-2.5">
-                                <Search className="absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-500" />
+                            <div className="fixed start-1/2 top-1/2 z-50 max-h-[min(70dvh,36rem)] w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 animate-in st-picker overflow-hidden">
+                              <div className="relative border-b border-[var(--ink-line)] px-3 py-2.5">
+                                <Search className="absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-3)]" />
                                 <input
                                   type="text"
                                   value={langSearch}
@@ -651,12 +650,12 @@ export default function SettingsPage() {
                                   placeholder={`${t("settings.lang")}...`}
                                   aria-label={t("settings.lang")}
                                   autoFocus
-                                  className="w-full rounded-lg border border-white/5 bg-white/[0.03] py-1.5 pl-7 pr-2 text-xs text-zinc-200 outline-none placeholder:text-zinc-600 focus:border-purple-500/40"
+                                  className="st-input w-full py-1.5 pl-7 pr-2"
                                 />
                               </div>
                               <div className="max-h-[min(60dvh,28rem)] overflow-y-auto overscroll-contain py-1">
                                 {filteredLangs.length === 0 ? (
-                                  <div className="px-4 py-6 text-center text-xs text-zinc-600">
+                                  <div className="ink-meta px-4 py-6 text-center">
                                     {t("settings.lang_not_found")}
                                   </div>
                                 ) : (
@@ -674,13 +673,13 @@ export default function SettingsPage() {
                                         }}
                                         className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs transition ${
                                           isActive
-                                            ? "bg-purple-500/10 text-purple-300"
-                                            : "text-zinc-300 hover:bg-white/[0.04] hover:text-white"
+                                            ? "bg-[var(--ink-3)] text-[var(--fg-1)]"
+                                            : "text-[var(--fg-2)] hover:bg-[var(--ink-2)] hover:text-[var(--fg-1)]"
                                         }`}
                                       >
                                         <span className="flex-1 truncate">{opt.label}</span>
                                         {isActive && (
-                                          <Check className="h-3.5 w-3.5 shrink-0 text-purple-400" strokeWidth={2.5} />
+                                          <Check className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" strokeWidth={2.5} />
                                         )}
                                       </button>
                                     );
@@ -703,12 +702,12 @@ export default function SettingsPage() {
                             void persistSettings({ unitSystem: next });
                           }
                         }}
-                        className="rounded-lg border border-white/10 bg-white/5 px-2.5 py-1.5 text-xs text-zinc-300 outline-none transition focus:border-purple-500/50"
+                        className="st-select"
                       >
-                        <option value="settings.unit.metric" className="bg-zinc-900">
+                        <option value="settings.unit.metric" className="bg-[var(--ink-2)]">
                           {t("settings.unit.metric")}
                         </option>
-                        <option value="settings.unit.imperial" className="bg-zinc-900">
+                        <option value="settings.unit.imperial" className="bg-[var(--ink-2)]">
                           {t("settings.unit.imperial")}
                         </option>
                       </select>
@@ -719,7 +718,7 @@ export default function SettingsPage() {
                           type="button"
                           onClick={() => setLogoutOpen(true)}
                           disabled={logoutLoading}
-                          className="text-xs font-medium text-purple-400 transition hover:text-purple-300 disabled:opacity-50"
+                          className="st-action disabled:opacity-50"
                         >
                           {logoutLoading ? "…" : t(item.value || "")}
                         </button>
@@ -729,7 +728,7 @@ export default function SettingsPage() {
                           type="button"
                           onClick={() => void openPortal()}
                           disabled={portalLoading}
-                          className="text-xs font-medium text-purple-400 transition hover:text-purple-300 disabled:opacity-50"
+                          className="st-action disabled:opacity-50"
                         >
                           {portalLoading ? "…" : t(item.value || "")}
                         </button>
@@ -737,30 +736,30 @@ export default function SettingsPage() {
                       ) : item.href ? (
                         <Link
                           href={item.href}
-                          className="text-xs font-medium text-purple-400 transition hover:text-purple-300"
+                          className="st-action"
                         >
                           {t(item.value || "")}
                         </Link>
                       ) : (
-                        <span className="text-xs font-medium text-purple-400">{t(item.value || "")}</span>
+                        <span className="st-action">{t(item.value || "")}</span>
                       ))}
                   </div>
                 </div>
                 );
               })}
               {group.title === "settings.profile" && isAuthenticated && profile?.id && (
-                <div className="flex items-center gap-3 px-4 py-3.5">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white/5">
-                    <Fingerprint className="h-4 w-4 text-zinc-400" strokeWidth={1.5} />
+                <div className="st-row">
+                  <div className="st-icon">
+                    <Fingerprint className="h-4 w-4" strokeWidth={1.75} />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="text-sm font-medium text-white">{t("settings.user_id")}</span>
-                    <span className="truncate font-mono text-[11px] text-zinc-500">{profile.id}</span>
+                    <span className="st-label">{t("settings.user_id")}</span>
+                    <span className="st-mono truncate">{profile.id}</span>
                   </div>
                   <button
                     type="button"
                     onClick={() => void handleCopyUserId()}
-                    className="shrink-0 text-xs font-medium text-purple-400 transition hover:text-purple-300"
+                    className="st-action shrink-0"
                   >
                     {userIdCopied ? t("settings.user_id.copied") : t("settings.user_id.copy")}
                   </button>
@@ -770,51 +769,48 @@ export default function SettingsPage() {
           </section>
         ))}
 
-        <section className="animate-in mt-5" style={{ animationDelay: "0.45s" }}>
-          <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+        <section className="st-section ink-enter">
+          <h2 className="ink-label st-group-title">
             {t("settings.delete.section")}
           </h2>
-          <div className="rounded-2xl border border-red-500/15 bg-red-500/5 px-4 py-3.5">
+          <div className="ink-panel st-danger">
             {isAuthenticated && <DeleteAccountSection />}
           </div>
         </section>
 
-        <section className="animate-in mt-5" style={{ animationDelay: "0.5s" }}>
-          <div className="relative overflow-hidden rounded-2xl border border-sky-400/20 bg-gradient-to-br from-sky-950/40 via-white/[0.03] to-indigo-950/30">
-            <div className="pointer-events-none absolute -right-1 -top-1 z-10 scale-90 opacity-95 sm:scale-100">
-              <MarketAuraPreview auraId="thunder" />
-            </div>
-            <div className="flex items-start gap-3 px-4 py-3.5 pr-24 sm:pr-28">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-500/15">
-                <Gift className="h-4 w-4 text-sky-300" strokeWidth={1.5} />
+        <section className="st-section ink-enter">
+          <div className="ink-panel st-group">
+            <div className="st-row st-row--top">
+              <div className="st-icon">
+                <Gift className="h-4 w-4" strokeWidth={1.75} />
               </div>
               <div className="flex min-w-0 flex-1 flex-col">
-                <span className="text-sm font-medium text-white">{t("settings.referral")}</span>
-                <span className="text-[11px] leading-snug text-zinc-400">
+                <span className="st-label">{t("settings.referral")}</span>
+                <span className="ink-meta">
                   {t("settings.referral.desc")}
                 </span>
-                <span className="mt-1 text-[10px] font-medium uppercase tracking-wide text-sky-300/90">
+                <span className="ink-meta mt-1 text-[var(--fg-2)]">
                   {t("settings.referral.reward_hint")}
                 </span>
               </div>
             </div>
-            <div className="flex items-center justify-between border-t border-white/5 px-4 py-3">
-              <span className="font-mono text-base font-bold tracking-wider text-sky-300">
+            <div className="st-referral">
+              <span className="st-referral__code">
                 {referralCode || "......"}
               </span>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={() => void handleCopyReferral()}
-                  className="text-xs text-sky-300 hover:text-sky-200"
+                  className="st-action"
                 >
                   {referralCopied ? t("settings.referral.copied") : t("settings.referral.copy")}
                 </button>
-                <span className="text-xs text-zinc-600">·</span>
+                <span className="text-xs text-[var(--fg-3)]" aria-hidden>·</span>
                 <button
                   type="button"
                   onClick={() => void handleShareReferral()}
-                  className="text-xs text-sky-300 hover:text-sky-200"
+                  className="st-action"
                 >
                   {t("settings.referral.share")}
                 </button>
@@ -824,26 +820,26 @@ export default function SettingsPage() {
         </section>
 
         <div className="mb-4 mt-8 text-center">
-          <p className="text-[11px] text-zinc-600">{t("settings.version")}</p>
+          <p className="ink-meta">{t("settings.version")}</p>
         </div>
       </main>
       <MotionDialog
         open={logoutOpen}
         onClose={() => setLogoutOpen(false)}
         labelledBy="logout-confirm-title"
-        panelClassName="w-full max-w-sm rounded-3xl border border-white/10 bg-zinc-950 shadow-2xl"
+        panelClassName="st-dialog w-full max-w-sm"
         footer={
           <div className="flex gap-2 px-5 pb-5">
             <button
               type="button"
-              className="touch-44 min-h-11 flex-1 rounded-full border border-white/15 text-sm text-zinc-200"
+              className="touch-44 ink-button flex-1"
               onClick={() => setLogoutOpen(false)}
             >
               {t("common.cancel")}
             </button>
             <button
               type="button"
-              className="touch-44 min-h-11 flex-1 rounded-full bg-purple-600 text-sm font-semibold text-white"
+              className="touch-44 ink-button ink-button--primary flex-1"
               disabled={logoutLoading}
               onClick={() => void handleLogout()}
             >
@@ -853,10 +849,10 @@ export default function SettingsPage() {
         }
       >
         <div className="px-5 pb-2 pt-5">
-          <h2 id="logout-confirm-title" className="text-lg font-semibold text-white">
+          <h2 id="logout-confirm-title" className="ink-title st-dialog__title">
             {t("settings.logout.confirm_title")}
           </h2>
-          <p className="mt-2 text-sm text-zinc-400">{t("settings.logout.confirm_body")}</p>
+          <p className="ink-label mt-2">{t("settings.logout.confirm_body")}</p>
         </div>
       </MotionDialog>
     </div>

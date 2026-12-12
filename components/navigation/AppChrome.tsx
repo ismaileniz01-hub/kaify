@@ -11,7 +11,7 @@ export function AppChrome({ children }: { children: ReactNode }) {
   const showNav = shouldShowBottomNav(pathname);
 
   return (
-    <div className={showNav ? "has-bottom-nav" : undefined}>
+    <div className={showNav ? "app-ui has-bottom-nav" : "app-ui"}>
       {children}
       <BottomNav />
     </div>

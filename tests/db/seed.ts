@@ -103,6 +103,28 @@ export async function seedUserOwnedRows(
       }),
       `user_market_inventory ${label}`,
     );
+    // K-120 gem packs bought in a store (test store row)
+    await must(
+      admin.from("gem_purchases").upsert(
+        {
+          store: "test_store",
+          transaction_id: `seed-${label}-${uid}`,
+          user_id: uid,
+          product_id: "gems_small",
+          gems: 100,
+          environment: "sandbox",
+          source: "sync",
+        },
+        { onConflict: "store,transaction_id" },
+      ),
+      `gem_purchases ${label}`,
+    );
+
+    // K-122 app icons bought with gems
+    await must(
+      admin.from("user_app_icons").upsert({ user_id: uid, icon_id: "seed-icon" }),
+      `user_app_icons ${label}`,
+    );
 
     // notifications
     const notif = await mustData(

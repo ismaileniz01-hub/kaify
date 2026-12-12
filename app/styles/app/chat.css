@@ -1,0 +1,352 @@
+/* Messages inbox and coach chat. Built on ./tokens.css. */
+
+/* ---------- Inbox ---------- */
+
+.ms-board {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem 2rem;
+}
+
+.ms-board > * {
+  flex-shrink: 0;
+}
+
+/* Four coaches as tall cards: each stands in their own colour light. */
+.ms-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.ms-card {
+  --coach-c: var(--accent);
+  position: relative;
+  display: flex;
+  min-height: 14.5rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-panel);
+  background:
+    radial-gradient(110% 80% at 50% 8%, color-mix(in srgb, var(--coach-c) 34%, transparent), transparent 68%),
+    linear-gradient(180deg, var(--ink-2), var(--ink-1) 70%);
+  box-shadow: var(--edge-light);
+  color: inherit;
+  isolation: isolate;
+}
+
+.ms-card[data-coach="alex"],
+.ms-team__face[data-coach="alex"] { --coach-c: var(--coach-alex); }
+.ms-card[data-coach="maya"],
+.ms-team__face[data-coach="maya"] { --coach-c: var(--coach-maya); }
+.ms-card[data-coach="leo"],
+.ms-team__face[data-coach="leo"] { --coach-c: var(--coach-leo); }
+.ms-card[data-coach="kai"],
+.ms-team__face[data-coach="kai"] { --coach-c: var(--coach-kai); }
+
+.ms-card[data-unread] {
+  border-color: color-mix(in srgb, var(--coach-c) 55%, transparent);
+}
+
+.ms-card--ghost {
+  border-color: transparent;
+}
+
+.ms-card__figure {
+  position: absolute;
+  inset: 0.25rem 0 auto;
+  z-index: -1;
+  display: flex;
+  height: 62%;
+  justify-content: center;
+  -webkit-mask-image: linear-gradient(#000 62%, transparent);
+  mask-image: linear-gradient(#000 62%, transparent);
+}
+
+.ms-card__img {
+  width: auto;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  filter: saturate(0.82) contrast(1.06);
+  animation: ms-rise 760ms var(--spring) calc(var(--i, 0) * 80ms + 160ms) both;
+}
+
+@keyframes ms-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+}
+
+.ms-card__badge {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: inline-flex;
+  min-width: 1.375rem;
+  height: 1.375rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0 0.375rem;
+  border-radius: 999px;
+  background: var(--coach-c);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--coach-c) 60%, transparent);
+  color: var(--ink-0);
+  font-family: var(--font-figure);
+  font-size: 0.75rem;
+  font-weight: 700;
+  animation: ms-badge 520ms var(--spring) calc(var(--i, 0) * 80ms + 520ms) both;
+}
+
+@keyframes ms-badge {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+}
+
+.ms-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  padding: 0 0.875rem 0.875rem;
+}
+
+.ms-card__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.ms-card__name {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.ms-card__time {
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ms-card__role {
+  color: color-mix(in srgb, var(--coach-c) 70%, var(--fg-1));
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.ms-card__preview {
+  display: -webkit-box;
+  margin: 0.375rem 0 0;
+  overflow: hidden;
+  color: var(--fg-2);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ms-card[data-unread] .ms-card__preview {
+  color: var(--fg-1);
+  font-weight: 500;
+}
+
+/* Team room: a wide card with a brand hairline. */
+.ms-team {
+  display: flex;
+  min-height: 5rem;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid transparent;
+  border-radius: var(--r-panel);
+  background:
+    linear-gradient(var(--ink-1), var(--ink-1)) padding-box,
+    linear-gradient(120deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai)) border-box;
+  color: inherit;
+}
+
+.ms-team[data-locked] {
+  opacity: 0.6;
+}
+
+.ms-team__stack {
+  display: flex;
+  flex: none;
+}
+
+.ms-team__face {
+  width: 2.5rem;
+  height: 2.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--coach-c, var(--accent)) 28%, var(--ink-2));
+  box-shadow: 0 0 0 2px var(--ink-1);
+}
+
+.ms-team__face + .ms-team__face {
+  margin-inline-start: -0.75rem;
+}
+
+.ms-team__title {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.ms-team__chevron {
+  flex: none;
+  color: var(--fg-3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-card__img,
+  .ms-card__badge {
+    animation: none;
+  }
+}
+
+/* ---------- Chat ---------- */
+
+.app-ui .chat-pattern::before,
+.app-ui .messages-pattern::before {
+  display: none;
+}
+
+/* Each coach's room is lit in their colour. */
+.app-ui .chat-shell {
+  --coach-c: var(--accent);
+  background:
+    radial-gradient(100% 38% at 50% 0%, color-mix(in srgb, var(--coach-c) 18%, transparent), transparent 72%),
+    radial-gradient(rgb(220 212 245 / 0.05) 1px, transparent 1.5px) 0 0 / 24px 24px,
+    var(--ink-0);
+}
+
+.app-ui .chat-shell[data-coach="alex"] { --coach-c: var(--coach-alex); }
+.app-ui .chat-shell[data-coach="maya"] { --coach-c: var(--coach-maya); }
+.app-ui .chat-shell[data-coach="leo"] { --coach-c: var(--coach-leo); }
+.app-ui .chat-shell[data-coach="kai"] { --coach-c: var(--coach-kai); }
+
+.chat-bubble {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.chat-bubble[data-side="coach"] {
+  border: 1px solid color-mix(in srgb, var(--coach-c, var(--accent)) 22%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--coach-c, var(--accent)) 11%, var(--ink-1)), var(--ink-1));
+  color: var(--fg-1);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.chat-bubble[data-side="user"] {
+  border: 1px solid transparent;
+  background: linear-gradient(150deg, #8b5cf6, #6d28d9);
+  box-shadow: 0 6px 18px rgb(124 58 237 / 0.25);
+  color: #fff;
+}
+
+.chat-bubble[data-side="user"] .chat-message-time {
+  color: rgb(255 255 255 / 0.7);
+}
+
+/* New messages pop in on a spring, from the corner they are anchored to. */
+.app-ui .animate-message--coach {
+  animation: chat-pop 520ms var(--spring) both;
+}
+
+.app-ui .animate-message--user {
+  animation: chat-pop 480ms var(--spring) 30ms both;
+}
+
+@keyframes chat-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.84);
+  }
+}
+
+.app-ui .typing-dot {
+  width: 8px;
+  height: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-ui .animate-message--coach,
+  .app-ui .animate-message--user {
+    animation: none;
+  }
+}
+
+.chat-bubble[data-side="user"][aria-invalid="true"] {
+  border-color: rgb(255 92 97 / 0.5);
+}
+
+.app-ui .chat-message-time {
+  color: var(--fg-3);
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  opacity: 1;
+}
+
+.app-ui .chat-composer {
+  border-top-color: var(--ink-line);
+  background: rgb(8 9 11 / 0.92);
+}
+
+.app-ui .chat-composer__surface,
+.app-ui .glass-input {
+  border: 1px solid var(--ink-line);
+  border-radius: 14px;
+  background: var(--ink-1);
+  box-shadow: none;
+}
+
+.app-ui .chat-composer__surface:focus-within {
+  border-color: var(--ink-line-strong);
+  box-shadow: none;
+}
+
+.chat-mic {
+  border-radius: var(--r-control);
+  color: var(--fg-2);
+}
+
+.chat-mic:hover {
+  background: var(--ink-2);
+  color: var(--fg-1);
+}
+
+.chat-mic--live {
+  background: rgb(255 92 97 / 0.16);
+  color: var(--bad);
+}
+
+.chat-send {
+  border-radius: var(--r-control);
+  background: var(--brand-gradient);
+  box-shadow: 0 6px 18px rgb(124 58 237 / 0.35);
+  color: #fff;
+  transition: transform var(--dur-press) var(--ease-ink), opacity var(--dur-swap) var(--ease-ink);
+}
+
+.chat-send:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.chat-send:disabled {
+  box-shadow: none;
+  background: var(--ink-3);
+  color: var(--fg-3);
+}

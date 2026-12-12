@@ -21,12 +21,18 @@ export function chatGroupPosition<T extends { from: string }>(
 }
 
 const TAIL_RADIUS = "6px";
+const JOIN_RADIUS = "6px";
 const RADIUS = "18px";
 
-/** Bubble corners: the tail corner points at the avatar on the group's last bubble. */
-export function chatBubbleRadius(side: "coach" | "user", last: boolean): string {
-  if (!last) return RADIUS;
+/**
+ * Bubble corners. A run from one sender reads as one block: on the avatar
+ * side, corners that meet a neighbour in the run are tight, the run's own top
+ * stays round, and the last bubble's bottom corner holds the tail.
+ */
+export function chatBubbleRadius(side: "coach" | "user", last: boolean, first = true): string {
+  const top = first ? RADIUS : JOIN_RADIUS;
+  const bottom = last ? TAIL_RADIUS : JOIN_RADIUS;
   return side === "coach"
-    ? `${RADIUS} ${RADIUS} ${RADIUS} ${TAIL_RADIUS}`
-    : `${RADIUS} ${RADIUS} ${TAIL_RADIUS} ${RADIUS}`;
+    ? `${top} ${RADIUS} ${RADIUS} ${bottom}`
+    : `${RADIUS} ${top} ${bottom} ${RADIUS}`;
 }

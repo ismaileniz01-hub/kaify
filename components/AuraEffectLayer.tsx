@@ -1,8 +1,9 @@
 "use client";
 
-import type { AvatarEffect } from "@/lib/aura-effects";
+import { useEffect, useRef, type CSSProperties } from "react";
+import type { AvatarEffect, AuraMotif } from "@/lib/aura-effects";
 import { auraCssVars, type AuraVisualConfig } from "@/lib/aura-effects";
-import { getMotionBudget, particleCount, prefersReducedMotion } from "@/lib/motion/perf-guards";
+import { getMotionBudget, particleCount } from "@/lib/motion/perf-guards";
 
 type AuraEffectLayerProps = {
   effect: AvatarEffect;
@@ -12,160 +13,95 @@ type AuraEffectLayerProps = {
   className?: string;
 };
 
-const scaleClass = {
-  sm: "premium-aura--sm",
-  md: "",
-  lg: "premium-aura--lg",
+/** How many moving pieces each motif draws at full budget. */
+const PIECES: Record<AuraMotif, number> = {
+  neon: 0,
+  flame: 5,
+  crystal: 4,
+  rays: 0,
+  mist: 0,
+  crown: 8,
+  holy: 3,
+  embers: 10,
+  ripple: 3,
+  electric: 3,
+  phoenix: 8,
+  nebula: 10,
+  thunder: 3,
+  eclipse: 6,
+  prism: 6,
 };
 
-function FireLayer({ style, count }: { style: React.CSSProperties; count: number }) {
-  if (count <= 0) return null;
-  return (
-    <div className="fire-aura" style={style}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="fire-spark" style={style} />
-      ))}
-    </div>
-  );
-}
+const RUNES = ["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ"];
 
-function ElectricLayer({ style, count }: { style: React.CSSProperties; count: number }) {
-  if (count <= 0) return null;
-  return (
-    <div className="electric-aura" style={style}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="electric-bolt" style={style} />
-      ))}
-    </div>
-  );
-}
+/** Jagged arcs for the electric aura, drawn on a 100×100 box around Kai. */
+const ARCS = [
+  "M14 38 L22 30 L19 26 L28 18 L26 14 L35 9",
+  "M86 62 L78 70 L82 74 L72 82 L75 86 L65 92",
+  "M88 30 L80 36 L84 42 L76 46",
+];
 
-function PhoenixLayer({
-  style,
-  scale,
-  count,
-}: {
-  style: React.CSSProperties;
-  scale: string;
-  count: number;
-}) {
-  return (
-    <div className={`premium-aura premium-aura-phoenix ${scale}`} style={style}>
-      <span className="phoenix-wing phoenix-wing--left" aria-hidden />
-      <span className="phoenix-wing phoenix-wing--right" aria-hidden />
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="phoenix-ember" style={style} aria-hidden />
-      ))}
-    </div>
-  );
-}
+/**
+ * Animated aura behind an avatar. Every aura has its own motif (neon orbit,
+ * flame tongues, crystal frame, …). Pieces only move while the aura is on
+ * screen, and under reduced motion only the still glow remains.
+ */
+export function AuraEffectLayer({ effect, config, scale = "md", className = "" }: AuraEffectLayerProps) {
+  const ref = useRef<HTMLDivElement>(null);
 
-function NebulaLayer({
-  style,
-  scale,
-  count,
-}: {
-  style: React.CSSProperties;
-  scale: string;
-  count: number;
-}) {
-  return (
-    <div className={`premium-aura premium-aura-nebula ${scale}`} style={style}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="nebula-star" aria-hidden />
-      ))}
-      <span className="nebula-core" aria-hidden />
-    </div>
-  );
-}
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) node.removeAttribute("data-off");
+      else node.setAttribute("data-off", "");
+    });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
-function ThunderLayer({
-  style,
-  scale,
-  count,
-}: {
-  style: React.CSSProperties;
-  scale: string;
-  count: number;
-}) {
-  return (
-    <div className={`premium-aura premium-aura-thunder ${scale}`} style={style}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="thunder-bolt" style={style} aria-hidden />
-      ))}
-      <span className="thunder-core" aria-hidden />
-    </div>
-  );
-}
-
-function EclipseLayer({ style, scale }: { style: React.CSSProperties; scale: string }) {
-  return (
-    <div className={`premium-aura premium-aura-eclipse ${scale}`} style={style}>
-      <span className="eclipse-ring" aria-hidden />
-      <span className="eclipse-corona" aria-hidden />
-      {["ᚠ", "ᚢ", "ᚦ", "ᚨ", "ᚱ", "ᚲ"].map((rune, i) => (
-        <span key={i} className="eclipse-rune" aria-hidden>
-          {rune}
-        </span>
-      ))}
-    </div>
-  );
-}
-
-function PrismLayer({
-  style,
-  scale,
-  count,
-}: {
-  style: React.CSSProperties;
-  scale: string;
-  count: number;
-}) {
-  return (
-    <div className={`premium-aura premium-aura-prism ${scale}`} style={style}>
-      {Array.from({ length: count }, (_, i) => (
-        <span key={i} className="prism-shard" aria-hidden />
-      ))}
-      <span className="prism-beam prism-beam--1" aria-hidden />
-      <span className="prism-beam prism-beam--2" aria-hidden />
-      <span className="prism-beam prism-beam--3" aria-hidden />
-    </div>
-  );
-}
-
-/** Renders animated aura particles behind an avatar. */
-export function AuraEffectLayer({
-  effect,
-  config,
-  scale = "md",
-  className = "",
-}: AuraEffectLayerProps) {
   if (effect === "none") return null;
-  if (prefersReducedMotion()) return null;
 
-  const budget = getMotionBudget();
+  const motif = config.motif;
+  const count = particleCount(PIECES[motif], getMotionBudget());
   const style = auraCssVars(config);
-  const scaleCls = scaleClass[scale];
 
   return (
-    <div className={`pointer-events-none absolute inset-0 ${className}`} aria-hidden>
-      {effect === "fire" && <FireLayer style={style} count={particleCount(8, budget)} />}
-      {effect === "electric" && (
-        <ElectricLayer style={style} count={particleCount(6, budget)} />
-      )}
-      {effect === "phoenix" && (
-        <PhoenixLayer style={style} scale={scaleCls} count={particleCount(10, budget)} />
-      )}
-      {effect === "nebula" && (
-        <NebulaLayer style={style} scale={scaleCls} count={particleCount(12, budget)} />
-      )}
-      {effect === "thunder" && (
-        <ThunderLayer style={style} scale={scaleCls} count={particleCount(8, budget)} />
-      )}
-      {effect === "eclipse" && <EclipseLayer style={style} scale={scaleCls} />}
-      {effect === "prism" && (
-        <PrismLayer style={style} scale={scaleCls} count={particleCount(6, budget)} />
-      )}
+    <div
+      ref={ref}
+      className={`kaura kaura--${scale} ${className}`.trim()}
+      data-motif={motif}
+      style={style}
+      aria-hidden
+    >
+      <span className="kaura__glow" />
+      <span className="kaura__ring" />
+      <span className="kaura__ring kaura__ring--2" />
+      {motif === "electric" ? (
+        <svg className="kaura__arcs" viewBox="0 0 100 100" fill="none">
+          {ARCS.slice(0, Math.max(1, count)).map((d, i) => (
+            <path key={d} d={d} style={{ "--k": i } as CSSProperties} />
+          ))}
+        </svg>
+      ) : null}
+      {motif === "eclipse"
+        ? RUNES.slice(0, Math.max(3, count)).map((rune, i) => (
+            <span key={rune} className="kaura__rune" style={{ "--k": i, "--n": RUNES.length } as CSSProperties}>
+              {rune}
+            </span>
+          ))
+        : null}
+      {motif === "phoenix" ? (
+        <>
+          <span className="kaura__wing kaura__wing--l" />
+          <span className="kaura__wing kaura__wing--r" />
+        </>
+      ) : null}
+      {motif !== "eclipse" && motif !== "electric"
+        ? Array.from({ length: count }, (_, i) => (
+            <span key={i} className="kaura__p" style={{ "--k": i, "--n": count } as CSSProperties} />
+          ))
+        : null}
     </div>
   );
 }

@@ -9,6 +9,11 @@ import { createDomainEvent } from "@/lib/events/types";
 import { emitDomainEvent } from "@/lib/events/emit";
 import { invalidateSessionSliceCaches } from "@/lib/cache/invalidate";
 
+/** Purchases run service-role-only RPCs (purchase_market_item, buy_freezies). */
+function serviceDb() {
+  return createAdminSupabaseClient();
+}
+
 export type MarketItemDTO = {
   id: string;
   nameKey: string;
@@ -21,6 +26,8 @@ export type MarketStateDTO = {
   items: MarketItemDTO[];
   activeAura: string;
   ownedIds: string[];
+  /** Alternate app icons the user bought (K-122). */
+  ownedIcons: string[];
 };
 
 type MarketItemRow = {
@@ -36,7 +43,7 @@ export async function getMarketState(userId: string): Promise<MarketStateDTO> {
 
   // The catalog is the same for everyone and changes rarely → cache it.
   // The user's owned items and active aura are per-user → always live.
-  const [items, { data: owned, error: ownedError }, { data: kai, error: kaiError }] =
+  const [items, { data: owned, error: ownedError }, { data: kai, error: kaiError }, ownedIcons] =
     await Promise.all([
       cached<MarketItemRow[]>(CacheKeys.marketItems(), CacheTTL.marketCatalog, async () => {
         const { data, error } = await supabase
@@ -55,6 +62,7 @@ export async function getMarketState(userId: string): Promise<MarketStateDTO> {
         .select("active_aura")
         .eq("user_id", userId)
         .maybeSingle(),
+      readOwnedAppIcons(supabase, userId),
     ]);
 
   if (ownedError) {
@@ -78,14 +86,35 @@ export async function getMarketState(userId: string): Promise<MarketStateDTO> {
     })),
     activeAura: kai?.active_aura ?? "default",
     ownedIds: [...ownedSet],
+    ownedIcons,
   };
+}
+
+/**
+ * Icons the user owns. A failure here (for example before the K-122
+ * migration is applied) must not take the whole market down: log it and
+ * show none as owned.
+ */
+async function readOwnedAppIcons(
+  supabase: Awaited<ReturnType<typeof createServerSupabaseClient>>,
+  userId: string,
+): Promise<string[]> {
+  const { data, error } = await supabase
+    .from("user_app_icons")
+    .select("icon_id")
+    .eq("user_id", userId);
+  if (error) {
+    logger.warn("[market.service] app icons read error", { error: error.message });
+    return [];
+  }
+  return (data ?? []).map((row) => row.icon_id);
 }
 
 export async function purchaseMarketItem(
   userId: string,
   itemId: string,
 ): Promise<{ balance: number; itemId: string; activeAura: string }> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceDb();
   const idempotencyKey = `market:${userId}:${itemId}`;
 
   const { data, error } = await admin.rpc("purchase_market_item", {
@@ -120,7 +149,7 @@ export async function applyMarketAura(
   userId: string,
   itemId: string,
 ): Promise<{ activeAura: string }> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceDb();
 
   const { data: owned } = await admin
     .from("user_market_inventory")
@@ -148,4 +177,51 @@ export async function applyMarketAura(
       : itemId;
 
   return { activeAura };
+}
+
+export type FreezieOffer = "single" | "triple";
+
+/**
+ * Buys freezies with gems (K-121). The offer's price and count live in the
+ * database function; `attemptKey` names this purchase attempt, so a retry
+ * charges and grants once.
+ */
+export async function buyFreezies(
+  userId: string,
+  offer: FreezieOffer,
+  attemptKey: string,
+): Promise<{ gemBalance: number; freezieBalance: number }> {
+  const { data, error } = await serviceDb().rpc("buy_freezies", {
+    p_user_id: userId,
+    p_offer: offer,
+    p_idempotency_key: `freezie:${userId}:${attemptKey}`,
+  });
+  if (error) mapRpcError(error, "[market.service] buy_freezies", "The purchase failed.");
+  const result = (data ?? {}) as { gem_balance?: number; freezie_balance?: number };
+  void invalidateSessionSliceCaches(userId).catch(() => undefined);
+  return {
+    gemBalance: Number(result.gem_balance ?? 0),
+    freezieBalance: Number(result.freezie_balance ?? 0),
+  };
+}
+
+/** Buy an alternate app icon with gems (K-122). Owning it twice charges nothing. */
+export async function buyAppIcon(
+  userId: string,
+  iconId: string,
+  attemptKey: string,
+): Promise<{ gemBalance: number; iconId: string; duplicate: boolean }> {
+  const { data, error } = await serviceDb().rpc("buy_app_icon", {
+    p_user_id: userId,
+    p_icon_id: iconId,
+    p_idempotency_key: `app-icon:${userId}:${attemptKey}`,
+  });
+  if (error) mapRpcError(error, "[market.service] buy_app_icon", "The purchase failed.");
+  const result = (data ?? {}) as { gem_balance?: number; icon_id?: string; duplicate?: boolean };
+  void invalidateSessionSliceCaches(userId).catch(() => undefined);
+  return {
+    gemBalance: Number(result.gem_balance ?? 0),
+    iconId: result.icon_id ?? iconId,
+    duplicate: Boolean(result.duplicate),
+  };
 }

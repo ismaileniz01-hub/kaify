@@ -1,6 +1,6 @@
 "use client";
 
-import { Image as ImageIcon } from "lucide-react";
+import { Flame, Image as ImageIcon } from "lucide-react";
 import { StreakRoad } from "@/components/StreakRoad";
 import { StreakAtRiskBanner } from "@/components/streak/StreakAtRiskBanner";
 import { StreakCard } from "@/components/StreakCard";
@@ -19,9 +19,10 @@ export default function StreakPage() {
   const { gemState } = useGem();
   const { unlockedLevel, unlockLevel } = useKai();
   const { t } = useLang();
-  const { streak, isAuthenticated, isLoading, checkIn, profile } = useSession();
+  const { streak, isAuthenticated, isLoading, checkIn, profile, home } = useSession();
   const [showCard, setShowCard] = useState(false);
   const [checkingIn, setCheckingIn] = useState(false);
+  const [claimTick, setClaimTick] = useState(0);
   const [checkInMsg, setCheckInMsg] = useState<{ kind: "ok" | "err"; text: string } | null>(null);
 
   useEffect(() => {
@@ -46,6 +47,7 @@ export default function StreakPage() {
         kind: "ok",
         text: t("streak.checkin_success", { streak: result.currentStreak }),
       });
+      setClaimTick((n) => n + 1);
       void hapticNotification("success");
     } catch (error) {
       console.error("[streak] check-in failed:", error);
@@ -80,8 +82,6 @@ export default function StreakPage() {
   return (
     <div className="phone-shell streak-page relative flex h-dvh max-h-dvh flex-col overflow-x-hidden">
       <AppHeader
-        backHref="/welcome"
-        backLabel={t("nav.back")}
         title={t("nav.streak")}
         trailing={
           <>
@@ -90,7 +90,7 @@ export default function StreakPage() {
                 void hapticSelection();
                 setShowCard(true);
               }}
-              className="app-header__action border-orange-500/25 bg-orange-500/10 text-orange-300"
+              className="app-header__action"
               aria-label={t("streak.get_card")}
             >
               <ImageIcon className="h-4 w-4" />
@@ -104,24 +104,12 @@ export default function StreakPage() {
       />
 
       {isAuthenticated && (
-        <div className="space-y-2 px-4 pb-2">
+        <div className="sk-top">
           <StreakAtRiskBanner
             currentStreak={streak.currentStreak}
             lastCheckInDate={streak.lastCheckInDate}
             freezieBalance={streak.freezieBalance}
           />
-          <button
-            type="button"
-            onClick={() => void handleCheckIn()}
-            disabled={checkingIn || alreadyToday}
-            className="touch-44 w-full rounded-2xl border border-orange-300/20 bg-gradient-to-r from-orange-500/20 to-amber-500/10 px-4 py-2.5 text-sm font-semibold text-orange-100 shadow-lg shadow-orange-950/20 hover:border-orange-300/30 hover:from-orange-500/28 hover:to-amber-500/16 active:scale-[0.985] disabled:opacity-50"
-          >
-            {checkingIn
-              ? t("common.loading")
-              : alreadyToday
-                ? t("streak.checkin_done")
-                : t("streak.checkin_button")}
-          </button>
           {checkInMsg && (
             <InlineAlert
               variant={checkInMsg.kind === "ok" ? "success" : "error"}
@@ -134,12 +122,34 @@ export default function StreakPage() {
       )}
 
       <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
-        <StreakRoad currentStreak={currentStreak} />
+        <StreakRoad
+          currentStreak={currentStreak}
+          claimTick={claimTick}
+          lastCheckInDate={streak.lastCheckInDate}
+          doneToday={isAuthenticated && alreadyToday}
+        />
+        {/* The day's action sits in the thumb zone; once done, the HUD says so. */}
+        {isAuthenticated && !alreadyToday ? (
+          <div className="sk-dock">
+            <button
+              type="button"
+              onClick={() => void handleCheckIn()}
+              disabled={checkingIn}
+              className="ink-button ink-button--primary sk-checkin"
+            >
+              <Flame className="h-4 w-4" aria-hidden />
+              {checkingIn ? t("common.loading") : t("streak.checkin_button")}
+            </button>
+          </div>
+        ) : null}
       </main>
 
       <StreakCard
         open={showCard}
         streak={currentStreak}
+        longestStreak={streak.longestStreak}
+        goalPercent={home?.stats.goalPercent ?? null}
+        workoutsToday={home?.today?.workouts ?? null}
         kaiLevel={unlockedLevel}
         onClose={() => setShowCard(false)}
       />

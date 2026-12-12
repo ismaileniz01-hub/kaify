@@ -87,10 +87,10 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
   };
 
   return (
-    <div className="rounded-2xl border border-purple-400/25 bg-zinc-950/90 p-4" data-keyboard-scope>
+    <div className="ink-panel p-4" data-keyboard-scope>
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-base font-bold text-white">{t("goals.title")}</h2>
+          <h2 className="ink-heading">{t("goals.title")}</h2>
           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
             {t("goals.subtitle")}
           </p>
@@ -118,7 +118,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
         <select
           value={primaryGoal}
           onChange={(e) => setPrimaryGoal(e.target.value as PrimaryGoal | "")}
-          className="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-900 px-3 py-2.5 text-sm text-white"
+          className="st-input mt-1.5 w-full px-3 py-2.5 text-sm"
         >
           <option value="">{t("goals.primary.placeholder")}</option>
           {PRIMARY_GOALS.map((goal) => (
@@ -139,7 +139,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
             max={6000}
             value={calorieGoal}
             onChange={(e) => setCalorieGoal(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-900 px-3 py-2.5 text-sm text-white"
+            className="st-input mt-1.5 w-full px-3 py-2.5 text-sm"
           />
         </label>
         <label className="block text-xs font-medium text-zinc-400">
@@ -151,7 +151,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
             max={14}
             value={workoutsTarget}
             onChange={(e) => setWorkoutsTarget(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-900 px-3 py-2.5 text-sm text-white"
+            className="st-input mt-1.5 w-full px-3 py-2.5 text-sm"
           />
         </label>
         <label className="block text-xs font-medium text-zinc-400">
@@ -164,7 +164,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
             step={0.1}
             value={waterGoalLiters}
             onChange={(e) => setWaterGoalLiters(e.target.value)}
-            className="mt-1.5 w-full rounded-xl border border-white/10 bg-zinc-900 px-3 py-2.5 text-sm text-white"
+            className="st-input mt-1.5 w-full px-3 py-2.5 text-sm"
           />
         </label>
       </div>
@@ -178,7 +178,7 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
         data-keyboard-cta
         disabled={!valid || saving}
         onClick={() => void handleSave()}
-        className="mt-4 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-purple-600 px-5 text-sm font-bold text-white transition hover:bg-purple-700 disabled:cursor-not-allowed disabled:opacity-50"
+        className="ink-button ink-button--primary mt-4 w-full disabled:cursor-not-allowed disabled:opacity-50"
       >
         {saving ? t("goals.saving") : t("goals.save")}
       </button>

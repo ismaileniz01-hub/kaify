@@ -1,12 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { ArrowRight, BedDouble, CircleSlash, Dumbbell, House, TrendingDown } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { WorkoutPlanDTO } from "@/lib/training/plan-dto";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { errorToMessage } from "@/lib/i18n/api-error";
+
+const MARK_ICONS = { rest: BedDouble, missed: CircleSlash, deload: TrendingDown } as const;
 
 export function WorkoutPlanCard() {
   const { t } = useLang();
@@ -78,119 +81,127 @@ export function WorkoutPlanCard() {
   };
 
   return (
-    <section className="animate-in animate-in--3 mt-8 px-6">
-      <div className="rounded-2xl border border-white/10 bg-zinc-950/80 p-4 text-left">
-        <p className="text-[11px] font-semibold uppercase tracking-widest text-emerald-300">
-          {t("workout.today")}
+    <section className="ink-panel lb-plan ink-enter" style={{ "--i": 2 } as CSSProperties} aria-labelledby="lb-plan-title">
+      <header className="lb-plan__head">
+        <span className="ink-dot" data-coach="alex" aria-hidden />
+        <p className="ink-meta">{t("workout.today")}</p>
+      </header>
+      <h2 id="lb-plan-title" className="ink-heading mt-1">
+        {t(plan.titleKey as "workout.no_plan")}
+      </h2>
+      {plan.id ? (
+        <p className="ink-meta mt-0.5">
+          {t(
+            plan.status === "deload"
+              ? "workout.status.deload"
+              : "workout.status.active",
+          )}
         </p>
-        <h2 className="mt-1 text-base font-bold text-white">
-          {t(plan.titleKey as "workout.no_plan")}
-        </h2>
-        {plan.id ? (
-          <p className="mt-1 text-xs text-zinc-400">
-            {t(
-              plan.status === "deload"
-                ? "workout.status.deload"
-                : "workout.status.active",
-            )}
-          </p>
-        ) : null}
+      ) : null}
 
-        {error ? (
-          <InlineAlert className="mt-3" variant="error" message={error} />
-        ) : null}
+      {error ? (
+        <InlineAlert className="mt-3" variant="error" message={error} />
+      ) : null}
 
-        {plan.today.length > 0 ? (
-          <ul className="mt-3 space-y-2">
-            {plan.today.map((item) => {
-              const swaps = item.substitutes;
-              return (
-                <li
-                  key={`${item.exerciseKey}-${item.sortOrder}`}
-                  className="rounded-xl bg-white/5 px-3 py-2"
-                >
-                  <p className="text-sm font-medium text-white">
+      {plan.today.length > 0 ? (
+        <ol className="lb-plan__list">
+          {plan.today.map((item) => {
+            const swaps = item.substitutes;
+            return (
+              <li key={`${item.exerciseKey}-${item.sortOrder}`} className="lb-plan__item">
+                <div className="flex items-baseline justify-between gap-3">
+                  <p className="lb-exercise__name">
                     {t(item.exerciseKey as "library.ex.gym.bench_press")}
                   </p>
-                  <p className="text-xs text-zinc-400">
+                  <p className="lb-plan__dose">
                     {item.targetSets}×{item.targetReps}
                     {item.loadKg > 0 ? ` · ${item.loadKg} kg` : ""}
                   </p>
-                  {swaps.length > 0 ? (
-                    <label className="mt-2 block text-xs text-zinc-400">
-                      {t("workout.swap")}
-                      <select
-                        className="mt-1 w-full rounded-lg bg-zinc-900 px-2 py-1 text-white"
-                        disabled={busy}
-                        defaultValue=""
-                        onChange={(event) => {
-                          const next = event.target.value;
-                          if (next) void swap(item.exerciseKey, next);
-                          event.target.value = "";
-                        }}
-                      >
-                        <option value="">{t("workout.swap")}</option>
-                        {swaps.map((key) => (
-                          <option key={key} value={key}>
-                            {t(key as "library.ex.gym.bench_press")}
-                          </option>
-                        ))}
-                      </select>
-                    </label>
-                  ) : null}
-                </li>
-              );
-            })}
-          </ul>
-        ) : (
-          <p className="mt-3 text-sm text-zinc-400">
-            {t(plan.restDay ? "workout.rest_day" : "workout.choose_template")}
-          </p>
-        )}
+                </div>
+                {swaps.length > 0 ? (
+                  <label className="lb-field mt-2">
+                    <span className="sr-only">{t("workout.swap")}</span>
+                    <select
+                      className="lb-input"
+                      disabled={busy}
+                      defaultValue=""
+                      onChange={(event) => {
+                        const next = event.target.value;
+                        if (next) void swap(item.exerciseKey, next);
+                        event.target.value = "";
+                      }}
+                    >
+                      <option value="">{t("workout.swap")}</option>
+                      {swaps.map((key) => (
+                        <option key={key} value={key}>
+                          {t(key as "library.ex.gym.bench_press")}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p className="ink-label mt-3">
+          {t(plan.restDay ? "workout.rest_day" : "workout.choose_template")}
+        </p>
+      )}
 
-        {plan.id ? (
-          <div className="mt-3 grid grid-cols-3 gap-2">
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void mark("rest")}
-              className="min-h-11 rounded-full border border-white/15 px-2 text-xs font-semibold text-white disabled:opacity-50"
-            >
-              {t("workout.rest")}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void mark("missed")}
-              className="min-h-11 rounded-full border border-white/15 px-2 text-xs font-semibold text-white disabled:opacity-50"
-            >
-              {t("workout.missed")}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => void mark("deload")}
-              className="min-h-11 rounded-full border border-white/15 px-2 text-xs font-semibold text-white disabled:opacity-50"
-            >
-              {t("workout.deload")}
-            </button>
-          </div>
-        ) : null}
-
-        <div className="mt-3 flex flex-col gap-2">
-          {plan.templates.map((template) => (
-            <button
-              key={template.slug}
-              type="button"
-              disabled={busy}
-              onClick={() => void apply(template.slug)}
-              className="min-h-11 rounded-full bg-emerald-500/90 px-4 text-sm font-bold text-zinc-950 disabled:opacity-50"
-            >
-              {t("workout.apply")}: {t(template.titleKey as "workout.template.gym_full")}
-            </button>
-          ))}
+      {plan.id ? (
+        <div className="lb-plan__marks">
+          {(["rest", "missed", "deload"] as const).map((status) => {
+            const Icon = MARK_ICONS[status];
+            return (
+              <button
+                key={status}
+                type="button"
+                disabled={busy}
+                onClick={() => void mark(status)}
+                className="ink-button lb-plan__mark"
+                data-mark={status}
+              >
+                <Icon className="h-4 w-4" aria-hidden />
+                {t(`workout.${status}`)}
+              </button>
+            );
+          })}
         </div>
-      </div>
+      ) : null}
+
+      {plan.templates.length > 0 ? (
+        <div className="lb-plan__templates">
+          <p className="ink-kicker">{t("workout.program_title")}</p>
+          {plan.templates.map((template) => {
+            const PlaceIcon = template.place === "home" ? House : Dumbbell;
+            return (
+              <button
+                key={template.slug}
+                type="button"
+                disabled={busy}
+                onClick={() => void apply(template.slug)}
+                className="lb-tpl"
+                data-place={template.place}
+                data-primary={plan.id ? undefined : ""}
+              >
+                <span className="lb-tpl__icon" aria-hidden>
+                  <PlaceIcon className="h-5 w-5" />
+                </span>
+                <span className="lb-tpl__text">
+                  <span className="lb-tpl__place">{t(template.place === "home" ? "library.home" : "library.gym")}</span>
+                  <span className="lb-tpl__title">{t(template.titleKey as "workout.template.gym_full")}</span>
+                </span>
+                <span className="lb-tpl__cta">
+                  {t("workout.apply")}
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
     </section>
   );
 }

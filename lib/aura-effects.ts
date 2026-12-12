@@ -11,8 +11,27 @@ export type AvatarEffect =
   | "eclipse"
   | "prism";
 
+/** The look each aura draws around Kai; every aura has its own. */
+export type AuraMotif =
+  | "neon"
+  | "flame"
+  | "crystal"
+  | "rays"
+  | "mist"
+  | "crown"
+  | "holy"
+  | "embers"
+  | "ripple"
+  | "electric"
+  | "phoenix"
+  | "nebula"
+  | "thunder"
+  | "eclipse"
+  | "prism";
+
 export type AuraVisualConfig = {
   effect: AvatarEffect;
+  motif: AuraMotif;
   primary: string;
   secondary: string;
   tailwindSpark: string;
@@ -38,6 +57,7 @@ export function isPremiumAura(id: string): id is PremiumAuraId {
 const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   blue: {
     effect: "fire",
+    motif: "neon",
     primary: "#67e8f9",
     secondary: "#3b82f6",
     tailwindSpark: "text-cyan-300",
@@ -46,6 +66,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   red: {
     effect: "fire",
+    motif: "flame",
     primary: "#fca5a5",
     secondary: "#ef4444",
     tailwindSpark: "text-red-300",
@@ -54,6 +75,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   green: {
     effect: "fire",
+    motif: "crystal",
     primary: "#6ee7b7",
     secondary: "#22c55e",
     tailwindSpark: "text-emerald-300",
@@ -62,6 +84,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   pink: {
     effect: "fire",
+    motif: "rays",
     primary: "#f9a8d4",
     secondary: "#ec4899",
     tailwindSpark: "text-pink-300",
@@ -70,6 +93,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   purple: {
     effect: "fire",
+    motif: "mist",
     primary: "#d8b4fe",
     secondary: "#a855f7",
     tailwindSpark: "text-purple-300",
@@ -78,6 +102,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   gold: {
     effect: "fire",
+    motif: "crown",
     primary: "#fde047",
     secondary: "#eab308",
     tailwindSpark: "text-yellow-300",
@@ -86,6 +111,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   white: {
     effect: "fire",
+    motif: "holy",
     primary: "#ffffff",
     secondary: "#e4e4e7",
     tailwindSpark: "text-white",
@@ -94,6 +120,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   orange: {
     effect: "fire",
+    motif: "embers",
     primary: "#fdba74",
     secondary: "#f97316",
     tailwindSpark: "text-orange-300",
@@ -102,6 +129,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   indigo: {
     effect: "fire",
+    motif: "ripple",
     primary: "#a5b4fc",
     secondary: "#6366f1",
     tailwindSpark: "text-indigo-300",
@@ -110,6 +138,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   electric: {
     effect: "electric",
+    motif: "electric",
     primary: "#7dd3fc",
     secondary: "#38bdf8",
     tailwindSpark: "text-sky-300",
@@ -118,6 +147,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   phoenix: {
     effect: "phoenix",
+    motif: "phoenix",
     primary: "#ff6b00",
     secondary: "#ffd700",
     tailwindSpark: "text-orange-300",
@@ -126,6 +156,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   nebula: {
     effect: "nebula",
+    motif: "nebula",
     primary: "#e879f9",
     secondary: "#6366f1",
     tailwindSpark: "text-fuchsia-300",
@@ -134,6 +165,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   thunder: {
     effect: "thunder",
+    motif: "thunder",
     primary: "#e0f2fe",
     secondary: "#0ea5e9",
     tailwindSpark: "text-sky-200",
@@ -142,6 +174,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   eclipse: {
     effect: "eclipse",
+    motif: "eclipse",
     primary: "#fbbf24",
     secondary: "#581c87",
     tailwindSpark: "text-amber-300",
@@ -150,6 +183,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
   },
   prism: {
     effect: "prism",
+    motif: "prism",
     primary: "#22d3ee",
     secondary: "#f472b6",
     tailwindSpark: "text-cyan-300",
@@ -160,6 +194,7 @@ const AURA_VISUALS: Record<Exclude<AuraColor, "default">, AuraVisualConfig> = {
 
 const DEFAULT_VISUAL: AuraVisualConfig = {
   effect: "fire",
+  motif: "mist",
   primary: "#d8b4fe",
   secondary: "#a855f7",
   tailwindSpark: "text-purple-300",

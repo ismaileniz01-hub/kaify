@@ -14,6 +14,8 @@ import { useLang } from "@/lib/lang-context";
 import { formatTime } from "@/lib/i18n/format";
 import { useSession } from "@/lib/session-context";
 import { AppHeader } from "@/components/navigation/AppHeader";
+import { CoachHeaderStat } from "@/components/chat/CoachHeaderStat";
+import { coachPoseSrc } from "@/lib/chat/coach-pose";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 import { coachAvatarTransitionName } from "@/lib/motion/shared-element";
 
@@ -82,42 +84,8 @@ export default function ChatPage() {
 
   const formatGuestTime = () => formatTime(new Date(), lang);
 
-  const getAvatarSrc = () => {
-    if (contactId === "alex") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/alex-typing.png";
-        case "sent":
-          return "/avatars/alex-sent.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "maya") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/dr maya 1.png";
-        case "sent":
-          return "/avatars/dr maya 2.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "leo") {
-      switch (avatarState) {
-        case "typing":
-          return "/avatars/leo-1.png";
-        case "sent":
-          return "/avatars/leo-2.png";
-        default:
-          return contact.avatar;
-      }
-    }
-    if (contactId === "kai") {
-      return kaiAvatar;
-    }
-    return contact.avatar;
-  };
+  const getAvatarSrc = () =>
+    coachPoseSrc(contactId, avatarState, contactId === "kai" ? kaiAvatar : contact.avatar);
 
   // Contact yazarken -> typing, yazmayı bitirince -> sent
   const handleTypingChange = (typing: boolean) => {
@@ -169,7 +137,10 @@ export default function ChatPage() {
   };
 
   return (
-    <div className={`phone-shell chat-shell chat-gradient ${patternClass} relative flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden`}>
+    <div
+      className={`phone-shell chat-shell chat-gradient ${patternClass} relative flex h-[100dvh] max-h-[100dvh] flex-col overflow-hidden`}
+      data-coach={contactId}
+    >
 
       <AppHeader
         backHref="/messages"
@@ -189,16 +160,17 @@ export default function ChatPage() {
               />
             </span>
             <span className="flex min-w-0 flex-col items-start">
-              <span className="max-w-full truncate font-semibold" style={{ color: contact.color.primaryLight }}>
+              <span className="max-w-full truncate font-semibold text-[var(--fg-1)]">
                 {contact.name}
               </span>
-              <span className="flex min-w-0 max-w-full items-center gap-1 text-xs font-normal" style={{ color: contact.color.primaryLight }}>
+              <span className="flex min-w-0 max-w-full items-center gap-1.5 text-xs font-normal text-[var(--fg-3)]">
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ backgroundColor: contact.color.primary }} />
                 <span className="truncate">{t(contact.roleKey as "contact.alex.role")}</span>
               </span>
             </span>
           </span>
         }
+        trailing={isAuthenticated ? <CoachHeaderStat coachId={contactId} /> : undefined}
         divider
       />
 
@@ -242,7 +214,6 @@ export default function ChatPage() {
                 isAuthenticated && contactId !== "kai" && contactId !== "alex"
               }
               onCameraClick={() => setShowImagePicker(true)}
-              compactSend
               accentColor={contact.color.primary}
             />
           </>

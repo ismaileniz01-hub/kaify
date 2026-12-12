@@ -33,16 +33,16 @@ function UsageBar({
   const { t, lang } = useLang();
   const pct = Math.min(100, Math.max(0, Math.round(percent)));
   const color =
-    pct >= 100 ? "bg-red-500" : pct >= 80 ? "bg-amber-500" : "bg-purple-500";
+    pct >= 100 ? "bg-[var(--bad)]" : pct >= 80 ? "bg-[var(--warn)]" : "bg-[var(--fg-2)]";
 
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-3 text-xs">
-        <span className="min-w-0 text-zinc-400">{label}</span>
-        <span className="shrink-0 font-semibold tabular-nums text-zinc-200">{pct}%</span>
+        <span className="min-w-0 text-[var(--fg-2)]">{label}</span>
+        <span className="st-mono shrink-0 text-[var(--fg-1)]">{pct}%</span>
       </div>
       {showCounts ? (
-        <p className="mb-1 text-[10px] text-zinc-500">
+        <p className="ink-meta mb-1">
           {t("usage.used_of", {
             used: formatNumber(used, lang),
             limit: formatNumber(limit, lang),
@@ -50,7 +50,7 @@ function UsageBar({
         </p>
       ) : null}
       <div
-        className="h-1.5 overflow-hidden rounded-full bg-white/10"
+        className="h-1 overflow-hidden rounded-full bg-[var(--ink-3)]"
         role="progressbar"
         aria-label={label}
         aria-valuemin={0}
@@ -61,7 +61,7 @@ function UsageBar({
         <div className={`h-full rounded-full ${color}`} style={{ width: `${pct}%` }} />
       </div>
       {warning && warningLabel && (
-        <p className="mt-1 text-[10px] text-amber-400/90">{warningLabel}</p>
+        <p className="ink-meta mt-1 text-[var(--warn)]">{warningLabel}</p>
       )}
     </div>
   );
@@ -89,8 +89,8 @@ export function UsageQuotaSection() {
 
   if (loading) {
     return (
-      <section className="animate-in mt-5">
-        <div className="h-24 animate-pulse rounded-2xl bg-white/5" aria-hidden />
+      <section className="st-section">
+        <div className="ink-skeleton h-24" aria-hidden />
       </section>
     );
   }
@@ -101,14 +101,14 @@ export function UsageQuotaSection() {
   const showUpgrade = !usage.tier || usage.tier === "essential";
 
   return (
-    <section className="animate-in mt-5">
-      <h2 className="mb-2 px-1 text-[11px] font-semibold uppercase tracking-widest text-zinc-500">
+    <section className="st-section">
+      <h2 className="ink-label st-group-title">
         {t("usage.title")}
       </h2>
-      <div className="space-y-3 rounded-2xl border border-white/5 bg-white/[0.03] p-4">
-        <p className="text-xs text-zinc-500">
+      <div className="ink-panel st-card space-y-3">
+        <p className="ink-meta">
           {t("usage.plan")}:{" "}
-          <span className="font-medium text-zinc-300">{formatTierLabel(usage.tier)}</span>
+          <span className="font-medium text-[var(--fg-1)]">{formatTierLabel(usage.tier)}</span>
         </p>
         <UsageBar
           label={t("usage.token_usage")}
@@ -154,8 +154,8 @@ export function UsageQuotaSection() {
           }
         />
         {showUpgrade && (
-          <div className="border-t border-white/5 pt-3">
-            <p className="text-[11px] text-zinc-500">
+          <div className="border-t border-[var(--ink-line)] pt-3">
+            <p className="ink-meta">
               {native ? t("usage.manage_on_website") : t("usage.upgrade_hint")}
             </p>
             {!native && hasPlan ? (
@@ -163,7 +163,7 @@ export function UsageQuotaSection() {
                 type="button"
                 onClick={() => void openPortal()}
                 disabled={portalLoading}
-                className="mt-2 inline-flex text-xs font-semibold text-purple-300 underline-offset-2 hover:underline disabled:opacity-50"
+                className="st-action mt-2 inline-flex disabled:opacity-50"
               >
                 {portalLoading ? t("profile.saving") : t("usage.upgrade")}
               </button>
@@ -171,7 +171,7 @@ export function UsageQuotaSection() {
             {!native && !hasPlan ? (
               <Link
                 href="/pricing"
-                className="mt-2 inline-flex text-xs font-semibold text-purple-300 underline-offset-2 hover:underline"
+                className="st-action mt-2 inline-flex"
               >
                 {t("usage.upgrade")}
               </Link>

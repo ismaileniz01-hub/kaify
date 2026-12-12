@@ -55,7 +55,7 @@ export function DeleteAccountSection() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="text-xs font-medium text-red-400 transition hover:text-red-300"
+        className="st-action st-action--bad"
       >
         {t("settings.delete.action")}
       </button>
@@ -77,16 +77,16 @@ export function DeleteAccountSection() {
   }
 
   return (
-    <div className="mt-3 space-y-3 rounded-xl border border-red-500/20 bg-red-500/5 p-4" data-keyboard-scope>
-      <p className="text-sm font-semibold text-red-200">{t("settings.delete.title")}</p>
-      <p className="text-xs leading-relaxed text-zinc-400">{t("settings.delete.retention")}</p>
+    <div className="mt-3 space-y-3" data-keyboard-scope>
+      <p className="st-label">{t("settings.delete.title")}</p>
+      <p className="ink-meta">{t("settings.delete.retention")}</p>
       <label className="block">
         <span className="type-caption type-muted">{t("settings.delete.reason_label")}</span>
         <textarea
           value={reason}
           onChange={(e) => setReason(e.target.value)}
           rows={3}
-          className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-xs text-white outline-none focus:border-red-500/40"
+          className="st-input mt-1 w-full px-3 py-2"
           placeholder={t("settings.delete.reason_placeholder")}
         />
       </label>
@@ -95,16 +95,16 @@ export function DeleteAccountSection() {
         <input
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
-          className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-xs text-white outline-none focus:border-red-500/40"
+          className="st-input mt-1 w-full px-3 py-2 font-mono"
           placeholder="DELETE"
         />
       </label>
-      {error && <p className="text-xs text-red-300">{error}</p>}
+      {error && <p className="text-xs text-[var(--bad)]">{error}</p>}
       <div className="flex gap-2">
         <button
           type="button"
           onClick={() => setOpen(false)}
-          className="flex-1 rounded-lg border border-white/10 py-2 text-xs text-zinc-300"
+          className="ink-button flex-1"
         >
           {t("common.cancel")}
         </button>
@@ -113,7 +113,7 @@ export function DeleteAccountSection() {
           data-keyboard-cta
           disabled={confirm !== "DELETE" || busy}
           onClick={() => void deleteAccount()}
-          className="flex-1 rounded-lg bg-red-600/80 py-2 text-xs font-semibold text-white disabled:opacity-40"
+          className="ink-button st-button--bad flex-1 disabled:opacity-40"
         >
           {busy ? t("common.loading") : t("settings.delete.submit")}
         </button>

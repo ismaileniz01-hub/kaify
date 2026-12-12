@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { Flame, Gem, Lock, Snowflake } from "lucide-react";
+import { useEffect, useLayoutEffect, useState, useRef, type CSSProperties, type ReactNode } from "react";
+import { Check, Flame, Gem, Lock } from "lucide-react";
 import Image from "next/image";
 import { useKai } from "@/lib/kai-context";
 import { useSound } from "@/lib/use-sound";
@@ -17,10 +17,21 @@ import {
 } from "@/lib/streak-rewards.constants";
 import { hapticSelection } from "@/lib/native/haptics";
 import { KaiEvolutionOverlay } from "./streak/KaiEvolutionOverlay";
+import { GemChip, RoadStop, STOP_HEIGHT, stopX, type SceneryItem, type StopKind, type StopState } from "./streak/RoadStop";
+import { ZONE_ART } from "./streak/TrailArt";
+import { Figure } from "./app-ui/Figure";
+import { celebrate } from "./app-ui/celebrate";
+import { WeekStrip } from "./streak/WeekStrip";
 
 type StreakRoadProps = {
   currentStreak: number;
   onKaiLevelUp?: (newLevel: KaiLevel) => void;
+  /** Goes up by one after each successful check-in, to celebrate that day. */
+  claimTick?: number;
+  /** Last check-in day (YYYY-MM-DD), to light this week's days. */
+  lastCheckInDate?: string | null;
+  /** Today is already checked in: the HUD shows a quiet done mark. */
+  doneToday?: boolean;
 };
 
 type RoadSegment = {
@@ -38,10 +49,53 @@ const SEGMENTS: RoadSegment[] = [
   { start: 61, end: 120, labelKey: "streak.segment.legend", milestone: 120, kaiLevel: 4 },
 ];
 
-const GEM_ICON_STYLE = {
-  color: "#a855f7",
-  filter: "drop-shadow(0 0 6px rgba(168,85,247,0.5))",
-};
+const GEM_ICON_STYLE = { color: "var(--accent)" };
+
+type PlannedStop = { day: number; kind: StopKind; segIdx: number; zoneStart: boolean; x: number };
+
+const ROAD_END = SEGMENTS[SEGMENTS.length - 1].end;
+
+/** Every stop of the road, day 1 first. It is drawn bottom-up, like a game map. */
+const ROAD_STOPS: PlannedStop[] = Array.from({ length: ROAD_END }, (_, i) => {
+  const day = i + 1;
+  const segIdx = SEGMENTS.findIndex((s) => day > s.start && day <= s.end);
+  const segment = SEGMENTS[segIdx];
+  const kind: StopKind =
+    day === segment.milestone
+      ? segment.kaiLevel
+        ? "kai"
+        : "trophy"
+      : day === SPECIAL_STATION_DAY
+        ? "chest"
+        : "day";
+  return { day, kind, segIdx, zoneStart: day === segment.start + 1, x: stopX(day, kind) };
+});
+
+/* Drawings beside the trail, placed from the day number so they never move:
+   a large piece on each free side, and a grass tuft by the trail's edge. */
+function sceneryFor(stop: PlannedStop, sideTaken: "left" | "right" | null): SceneryItem[] {
+  const art = ZONE_ART[stop.segIdx];
+  const h = (n: number) => (stop.day * n) % 97;
+  const items: SceneryItem[] = [];
+  const room = stop.kind === "day" ? 26 : 32;
+  if (sideTaken !== "left" && stop.x - room > 14) {
+    const kind = art[h(7) % art.length];
+    items.push({ kind, x: 6 + (h(13) % 9), size: kind === "mountain" ? 84 : 44 + (h(5) % 22), flip: h(3) % 2 === 0 });
+  }
+  if (sideTaken !== "right" && stop.x + room < 86) {
+    const kind = art[h(11) % art.length];
+    items.push({ kind, x: 94 - (h(17) % 9), size: kind === "mountain" ? 84 : 44 + (h(19) % 22), flip: h(23) % 2 === 0 });
+  }
+  if (stop.kind === "day" && stop.day % 3 === 0) {
+    const left = stop.day % 2 === 0;
+    if (sideTaken !== (left ? "left" : "right")) {
+      items.push({ kind: "grass", x: stop.x + (left ? -17 : 17), size: 22, flip: !left });
+    }
+  }
+  return items;
+}
+
+const CLAIM_COLORS = ["#ff8a3d", "#ffc861", "#a98bff", "#f5f3ff", "#3ddc97"];
 
 function getSegmentIndex(streak: number): number {
   if (streak < 7) return 0;
@@ -57,10 +111,16 @@ function getProgressInSegment(streak: number, segment: RoadSegment): number {
   return (clamped - segment.start) / range;
 }
 
-export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
-  const { t } = useLang();
+export function StreakRoad({
+  currentStreak,
+  onKaiLevelUp,
+  claimTick = 0,
+  lastCheckInDate = null,
+  doneToday = false,
+}: StreakRoadProps) {
+  const { t, lang } = useLang();
   const { isAuthenticated, applyGemBalance } = useSession();
-  const { unlockLevel } = useKai();
+  const { unlockLevel, avatar: kaiAvatar } = useKai();
   const { play } = useSound();
   const [claimedMilestones, setClaimedMilestones] = useState<Set<number>>(new Set());
   const [claimedStations, setClaimedStations] = useState<Set<number>>(new Set());
@@ -75,6 +135,36 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
   const [showEvolution, setShowEvolution] = useState(false);
   const [evolutionPhase, setEvolutionPhase] = useState<"idle" | "burning" | "evolving" | "done">("idle");
   const claimedRef = useRef(false);
+  const anchorRef = useRef<HTMLLIElement>(null);
+  const streakRef = useRef(currentStreak);
+  const lastTickRef = useRef(claimTick);
+
+  useEffect(() => {
+    streakRef.current = currentStreak;
+  }, [currentStreak]);
+
+  // Open the map on today's stop instead of scrolling the whole road.
+  useLayoutEffect(() => {
+    anchorRef.current?.scrollIntoView({ block: "center" });
+  }, []);
+
+  // A fresh check-in: glide to the new stop, then burst confetti with a chime.
+  useEffect(() => {
+    if (claimTick === lastTickRef.current) return;
+    lastTickRef.current = claimTick;
+    const row = anchorRef.current;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row?.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" });
+    window.setTimeout(() => {
+      const day = streakRef.current;
+      const big = SEGMENTS.some((s) => s.milestone === day) || day === SPECIAL_STATION_DAY;
+      play(big ? "milestone" : "claim");
+      celebrate(row?.querySelector(".sk-stop__node") ?? row ?? null, {
+        colors: CLAIM_COLORS,
+        count: big ? 40 : 28,
+      });
+    }, 420);
+  }, [claimTick, play]);
 
   // Hydration sonrası localStorage'dan oku
   useEffect(() => {
@@ -162,6 +252,8 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
           applyGemBalance(result.gemBalance);
         }
         if (result.totalAwarded > 0) {
+          play("milestone");
+          celebrate(null, { colors: CLAIM_COLORS, count: 36 });
           setJustClaimed({ type: "milestone", value: currentStreak });
           setTimeout(() => setJustClaimed(null), 2000);
         }
@@ -170,7 +262,7 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
         // Non-fatal — UI still renders; user can retry on next visit.
       })
       .finally(() => setServerRewardsSynced(true));
-  }, [hydrated, isAuthenticated, serverRewardsSynced, currentStreak, applyGemBalance]);
+  }, [hydrated, isAuthenticated, serverRewardsSynced, currentStreak, applyGemBalance, play]);
 
   // Milestone / station UI state from localStorage (display only).
   useEffect(() => {
@@ -206,287 +298,186 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
     }
   }, [currentStreak, claimedMilestones, claimedStations]);
 
+  const anchorDay = Math.min(Math.max(currentStreak, 1), ROAD_END);
+  const activeSeg = SEGMENTS[currentSegmentIdx];
+  const zoneProgress = getProgressInSegment(currentStreak, activeSeg);
+
+  const kaiCard = (level: KaiLevel, milestone: number) => {
+    const unlocked = currentStreak >= milestone;
+    const ready = pendingKaiLevel === level;
+    return (
+      <div key="kai" className="sk-kai" data-ready={ready || undefined}>
+        <span className="sk-kai__title">
+          {ready ? (
+            <>
+              <Flame className="h-3.5 w-3.5" />
+              {t("streak.kai_level_ready", { level })}
+            </>
+          ) : unlocked && !pendingKaiLevel ? (
+            `✓ ${t("streak.kai_level", { level })}`
+          ) : (
+            <>
+              <Lock className="h-3.5 w-3.5" />
+              {t("streak.kai_level", { level })}
+            </>
+          )}
+        </span>
+        <span className="sk-kai__sub">
+          {unlocked && !pendingKaiLevel ? t("streak.meet_new_look") : t("streak.unlock_at", { day: milestone })}
+        </span>
+        {ready && (
+          <button
+            type="button"
+            onClick={handleClaimEvolution}
+            className="ink-button ink-button--primary sk-kai__claim touch-44"
+          >
+            <Flame className="h-3.5 w-3.5" />
+            {t("streak.claim", { level })}
+          </button>
+        )}
+      </div>
+    );
+  };
+
   return (
-    <div className="flex flex-col gap-6 px-4 py-6">
-      {/* Başlık - glow efektli */}
-      <div className="relative flex items-center justify-center gap-3">
-        {/* Glow efekti */}
-        <div className="absolute w-64 h-64 rounded-full blur-3xl opacity-20" style={{ background: `radial-gradient(circle, rgba(251,146,60,0.8), transparent 70%)`, animation: "pulse 3s ease-in-out infinite" }} />
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-orange-500/20 to-amber-600/10 ring-1 ring-orange-500/30" style={{ boxShadow: "0 0 30px rgba(251,146,60,0.3), inset 0 0 20px rgba(251,146,60,0.1)" }}>
-          <Flame className="h-7 w-7 text-orange-300" style={{ filter: "drop-shadow(0 0 10px rgba(251,146,60,0.6))", animation: "streakFlameDance 2s ease-in-out infinite" }} />
+    <div className="sk-map">
+      <div className="sk-hud">
+        <div className="sk-hud__row">
+        <span className="sk-hud__flame" aria-hidden>
+          <Flame className="h-5 w-5" />
+        </span>
+        <div className="sk-hud__count">
+          <Figure value={currentStreak} format={(n) => String(Math.round(n))} size="lg" />
+          <span className="ink-kicker">{t("streak.daily")}</span>
         </div>
-        <div className="text-center">
-          <p className="text-3xl font-bold text-white" style={{ textShadow: "0 0 20px rgba(251,146,60,0.5), 0 0 40px rgba(251,146,60,0.3)" }}>{currentStreak}</p>
-          <p className="text-xs text-zinc-500">{t("streak.daily")}</p>
+        <div
+          className="sk-hud__zone"
+          role="progressbar"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(zoneProgress * 100)}
+          aria-label={t(activeSeg.labelKey)}
+        >
+          <span className="sk-hud__zone-name">
+            {activeSeg.kaiLevel ? (
+              <Image
+                src={KAI_LEVEL_AVATARS[activeSeg.kaiLevel]}
+                alt=""
+                width={22}
+                height={22}
+                className="sk-hud__next"
+              />
+            ) : null}
+            {t(activeSeg.labelKey)}
+          </span>
+          <span className="ink-meter">
+            <span style={{ "--fill": zoneProgress } as CSSProperties} />
+          </span>
+          {doneToday ? (
+            <span className="sk-hud__done">
+              <Check className="h-3 w-3" aria-hidden />
+              {t("streak.checkin_done")}
+            </span>
+          ) : (
+            <span className="sk-hud__zone-range">
+              {Math.min(currentStreak, activeSeg.end)} / {activeSeg.end} {t("streak.day")}
+            </span>
+          )}
         </div>
+        </div>
+        <WeekStrip
+          lang={lang}
+          label={t("home.weekly_review.label")}
+          currentStreak={currentStreak}
+          lastCheckInDate={lastCheckInDate}
+        />
       </div>
 
-      {/* Yol */}
-      <div className="relative">
-        {/* Dikey yol çizgisi */}
-        <div className="absolute start-[18px] top-0 bottom-0 w-0.5 bg-gradient-to-b from-orange-500/40 via-amber-500/30 to-zinc-700/20" />
+      {/* Day 1 sits at the bottom; the road climbs stop by stop. */}
+      <ol className="sk-road">
+        {ROAD_STOPS.map((stop, i) => {
+          const below = i > 0 ? ROAD_STOPS[i - 1] : null;
+          const segment = SEGMENTS[stop.segIdx];
+          const state: StopState =
+            stop.day < currentStreak
+              ? "done"
+              : stop.day === currentStreak
+                ? "current"
+                : stop.day === currentStreak + 1
+                  ? "next"
+                  : "locked";
+          const distance = stop.day - anchorDay;
+          const isAnchor = stop.day === anchorDay;
 
-        <div className="flex flex-col gap-0">
-          {SEGMENTS.map((segment, segIdx) => {
-            const isActive = segIdx === currentSegmentIdx;
-            const isCompleted = segIdx < currentSegmentIdx;
-            const progress = isActive
-              ? getProgressInSegment(currentStreak, segment)
-              : isCompleted
-                ? 1
-                : 0;
-
-            const range = segment.end - segment.start;
-            const dots = range;
-            const isMilestoneReached =
-              segment.milestone && currentStreak >= segment.milestone;
-            const isMilestoneClaimed =
-              segment.milestone && claimedMilestones.has(segment.milestone);
-
-            // Kai level durumu
-            const kaiLevel = segment.kaiLevel;
-            const isKaiUnlocked = kaiLevel ? currentStreak >= segment.milestone! : false;
-
-            return (
-              <div key={segIdx} className="relative">
-                {/* Segment başlığı */}
-                <div className="flex items-center gap-3 py-3">
-                  <div
-                    className={`relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold transition-all duration-500 ${
-                      isCompleted
-                        ? "bg-gradient-to-br from-orange-500 to-amber-600 text-white shadow-lg shadow-orange-500/30"
-                        : isActive
-                          ? "bg-gradient-to-br from-orange-500/80 to-amber-600/70 text-white ring-2 ring-orange-400/50 shadow-lg shadow-orange-500/20"
-                          : "bg-zinc-800 text-zinc-600 ring-1 ring-zinc-700"
-                    }`}
-                  >
-                    {isCompleted ? "✓" : segIdx + 1}
-                  </div>
-                  <div className="flex flex-col">
-                    <span
-                      className={`text-sm font-semibold ${
-                        isCompleted || isActive ? "text-orange-200" : "text-zinc-500"
-                      }`}
-                    >
-                      {t(segment.labelKey)}
-                    </span>
-                    <span className="text-[10px] text-zinc-600">
-                      {segment.start} - {segment.end} {t("streak.day")}
-                    </span>
-                  </div>
-
-                  {/* Kai level rozeti */}
-                  {kaiLevel && (
-                    <div className="ms-auto flex items-center gap-1">
-                      {pendingKaiLevel === kaiLevel ? (
-                        <button
-                          onClick={handleClaimEvolution}
-                          className="touch-44 flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:from-orange-400 hover:to-amber-400 active:scale-95"
-                        >
-                          <Flame className="h-3 w-3" />
-                          {t("streak.claim")} Lv.{kaiLevel}
-                        </button>
-                      ) : isKaiUnlocked ? (
-                        <div className="flex items-center gap-1 rounded-full bg-amber-500/15 px-2 py-0.5 text-[10px] text-amber-400">
-                          <div className="relative h-4 w-4">
-                            <Image
-                              src={KAI_LEVEL_AVATARS[kaiLevel]}
-              alt={t("streak.kai_level", { level: kaiLevel })}
-                              width={16}
-                              height={16}
-                              className="h-full w-full object-contain"
-                            />
-                          </div>
-                          Lv.{kaiLevel}
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-1 rounded-full bg-zinc-800 px-2 py-0.5 text-[10px] text-zinc-500">
-                          <Lock className="h-3 w-3" />
-                          Lv.{kaiLevel}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {/* Milestone gem ödülü */}
-                  {segment.milestone && isMilestoneReached && !kaiLevel && (
-                    <div className="ms-auto flex items-center gap-1">
-                      {isMilestoneClaimed ? (
-                        <div className="flex items-center gap-1 rounded-full bg-purple-500/15 px-2 py-0.5 text-[10px] text-purple-400">
-                          <Gem size={12} style={GEM_ICON_STYLE} />
-                          +{MILESTONE_GEM_REWARD}
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-1 rounded-full bg-purple-500/20 px-2 py-0.5 text-[10px] text-purple-400 animate-pulse">
-                          <Gem size={12} style={GEM_ICON_STYLE} />
-                          +{MILESTONE_GEM_REWARD}
-                        </div>
-                      )}
-                    </div>
-                  )}
-
-                  {isActive && !segment.milestone && (
-                    <span className="ms-auto text-[10px] font-medium text-orange-400">
-                      %{Math.round(progress * 100)}
-                    </span>
-                  )}
-                </div>
-
-                {/* Segment içi noktalar (duraklar/istasyonlar) */}
-                <div className="relative ms-[18px] ps-9">
-                  <div
-                    className="absolute start-0 top-0 bottom-0 w-0.5 bg-zinc-800/50"
-                    role={isActive ? "progressbar" : undefined}
-                    aria-valuemin={isActive ? 0 : undefined}
-                    aria-valuemax={isActive ? 100 : undefined}
-                    aria-valuenow={isActive ? Math.round(progress * 100) : undefined}
-                    aria-label={isActive ? t("streak.daily") : undefined}
-                  >
-                    <div
-                      className="w-full bg-gradient-to-b from-orange-500 to-amber-500 transition-all duration-700 ease-out"
-                      style={{ height: `${progress * 100}%` }}
-                    />
-                  </div>
-
-                  <div className="flex flex-col">
-                    {Array.from({ length: dots }, (_, i) => {
-                      const dotStreak = segment.start + i + 1;
-                      const isReached = currentStreak >= dotStreak;
-                      const isCurrent = currentStreak === dotStreak;
-                      const isMilestoneDot =
-                        segment.milestone === dotStreak;
-                      const isSpecialStation =
-                        dotStreak === SPECIAL_STATION_DAY;
-                      const isStationClaimed =
-                        claimedStations.has(dotStreak);
-
-                      return (
-                        <div
-                          key={i}
-                          className={`flex items-center gap-2 py-[3px] transition-all duration-300 ${
-                            isCurrent ? "scale-105" : ""
-                          }`}
-                        >
-                          <div
-                            className={`relative z-10 shrink-0 rounded-full transition-all duration-500 ${
-                              isMilestoneDot
-                                ? isReached
-                                  ? "h-3 w-3 bg-amber-400 shadow-[0_0_8px_3px_rgba(251,191,36,0.5)] ring-1 ring-amber-300/50"
-                                  : "h-3 w-3 bg-zinc-700 ring-1 ring-zinc-600"
-                                : isSpecialStation
-                                  ? isReached
-                                    ? "h-4 w-4 bg-purple-400 shadow-[0_0_12px_4px_rgba(168,85,247,0.6)] ring-2 ring-purple-300/60"
-                                    : "h-4 w-4 bg-zinc-700 ring-2 ring-zinc-600"
-                                  : isReached
-                                    ? "h-2 w-2 bg-orange-400 shadow-[0_0_6px_2px_rgba(251,146,60,0.4)]"
-                                    : "h-2 w-2 bg-zinc-700"
-                            } ${isCurrent && !isMilestoneDot && !isSpecialStation ? "h-3 w-3 ring-2 ring-orange-300/50" : ""}`}
-                          />
-                          <span
-                            className={`flex items-center gap-1 text-[10px] transition-all duration-300 ${
-                              isReached
-                                ? "font-medium text-orange-200/80"
-                                : "text-zinc-600"
-                            } ${isCurrent ? "font-bold text-orange-200" : ""} ${isMilestoneDot ? "font-bold" : ""} ${isSpecialStation ? "font-bold text-purple-300" : ""}`}
-                          >
-                            {dotStreak % 7 === 0 ? (
-                              <span className="inline-flex items-center gap-0.5">
-                                {dotStreak}
-                                <Snowflake className="h-2.5 w-2.5" style={{ color: "#38bdf8", filter: "drop-shadow(0 0 3px rgba(56,189,248,0.5))" }} />
-                              </span>
-                            ) : dotStreak}
-                            {isReached && (
-                              <span className="inline-flex items-center">
-                                {isStationClaimed ? (
-                                  <span className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0 text-[8px] ${isSpecialStation ? "bg-purple-500/20 text-purple-300" : "bg-purple-500/15 text-purple-400"}`}>
-                                    <Gem size={isSpecialStation ? 10 : 8} style={GEM_ICON_STYLE} />
-                                    {isSpecialStation ? SPECIAL_STATION_GEM_REWARD : STATION_GEM_REWARD}
-                                  </span>
-                                ) : (
-                                  <span className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0 text-[8px] animate-pulse ${isSpecialStation ? "bg-purple-500/30 text-purple-300" : "bg-purple-500/20 text-purple-400"}`}>
-                                    <Gem size={isSpecialStation ? 10 : 8} style={GEM_ICON_STYLE} />
-                                    {isSpecialStation ? SPECIAL_STATION_GEM_REWARD : STATION_GEM_REWARD}
-                                  </span>
-                                )}
-                              </span>
-                            )}
-                          </span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Kai Level görseli - segmentin sonunda (milestone noktasından sonra) */}
-                {kaiLevel && (
-                  <div className="ms-[18px] ps-9 pt-4 pb-2">
-                    <div className={`flex items-center gap-4 rounded-xl border p-4 transition-all duration-500 ${
-                      isKaiUnlocked && !pendingKaiLevel
-                        ? "border-amber-500/30 bg-gradient-to-br from-amber-500/10 to-orange-600/5"
-                        : "border-zinc-700/50 bg-zinc-900/50"
-                    }`}>
-                      {/* Kai avatar */}
-                      <div className={`relative h-16 w-16 shrink-0 transition-all duration-500 ${
-                        isKaiUnlocked ? "opacity-100" : "opacity-40"
-                      }`}>
-                        <Image
-                          src={KAI_LEVEL_AVATARS[kaiLevel]}
-                          alt={t("streak.kai_level", { level: kaiLevel })}
-                          width={64}
-                          height={64}
-                          className="h-full w-full object-contain"
-                        />
-                      </div>
-
-                      {/* Level bilgisi */}
-                      <div className="flex flex-col">
-                        <div className="flex items-center gap-2">
-                          {isKaiUnlocked && !pendingKaiLevel ? (
-                            <span className="text-sm font-bold text-amber-300">
-                              ✓ {t("streak.kai_level", { level: kaiLevel })}
-                            </span>
-                          ) : pendingKaiLevel === kaiLevel ? (
-                            <span className="flex items-center gap-1.5 text-sm font-bold text-amber-400">
-                              <Flame className="h-4 w-4 text-orange-400 animate-pulse" />
-                              {t("streak.kai_level_ready", { level: kaiLevel })}
-                            </span>
-                          ) : (
-                            <span className="flex items-center gap-1.5 text-sm font-bold text-zinc-500">
-                              <Lock className="h-4 w-4" />
-                              {t("streak.kai_level", { level: kaiLevel })}
-                            </span>
-                          )}
-                        </div>
-                        <span className={`text-xs ${
-                          isKaiUnlocked ? "text-amber-400/70" : "text-zinc-600"
-                        }`}>
-                          {t("streak.unlock_at", { day: segment.milestone! })}
-                        </span>
-                        {isKaiUnlocked && !pendingKaiLevel && (
-                          <span className="mt-1 text-[10px] text-amber-400/50">
-                            {t("streak.meet_new_look")}
-                          </span>
-                        )}
-                        {pendingKaiLevel === kaiLevel && (
-                          <button
-                            onClick={handleClaimEvolution}
-                            className="touch-44 mt-2 flex min-h-11 items-center gap-1.5 rounded-lg bg-gradient-to-r from-orange-500 to-amber-500 px-3 py-2 text-xs font-bold text-white shadow-lg shadow-orange-500/30 transition-all hover:from-orange-400 hover:to-amber-400 active:scale-95"
-                          >
-                            <Flame className="h-3.5 w-3.5" />
-                            {t("streak.claim")}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </div>
+          const side: ReactNode[] = [];
+          if (stop.kind === "kai" && segment.kaiLevel && segment.milestone) {
+            side.push(kaiCard(segment.kaiLevel, segment.milestone));
+          } else if (stop.kind === "trophy") {
+            side.push(
+              <span key="reward" className="sk-side-note">
+                <GemChip amount={MILESTONE_GEM_REWARD} />
+                {t("streak.day_streak", { day: stop.day })}
+              </span>,
             );
-          })}
-        </div>
+          } else if (stop.kind === "chest") {
+            side.push(
+              <span key="reward" className="sk-side-note">
+                <GemChip amount={SPECIAL_STATION_GEM_REWARD} />
+                {t("streak.day_reward", { day: stop.day })}
+              </span>,
+            );
+          } else if (state === "current" || state === "next") {
+            side.push(<GemChip key="reward" amount={STATION_GEM_REWARD} />);
+          }
 
-        {/* 120 hedefi - Kai Level 4 burada unlock olur, ayrıca gösterilmesine gerek yok çünkü Efsane segmentinde zaten var */}
-      </div>
+          return (
+            <RoadStop
+              key={isAnchor ? `${stop.day}-${claimTick}` : stop.day}
+              day={stop.day}
+              kind={stop.kind}
+              state={state}
+              x={stop.x}
+              below={below ? { x: below.x, height: STOP_HEIGHT[below.kind] } : null}
+              enterIndex={distance >= -6 && distance <= 5 ? distance + 6 : null}
+              claimed={isAnchor && claimTick > 0}
+              freeze={stop.day % 7 === 0 && stop.kind === "day"}
+              label={`${stop.day} ${t("streak.day")}`}
+              rowRef={isAnchor ? anchorRef : undefined}
+              zone={stop.segIdx}
+              zoneStart={stop.zoneStart}
+              gate={
+                stop.zoneStart ? (
+                  <span className="sk-gate">
+                    <strong>{t(segment.labelKey)}</strong>
+                    <small>
+                      {segment.start}–{segment.end} {t("streak.day")}
+                    </small>
+                  </span>
+                ) : undefined
+              }
+              scenery={sceneryFor(stop, side.length ? (stop.x >= 50 ? "left" : "right") : null)}
+              tokenSide={(ROAD_STOPS[stop.day]?.x ?? 0) < stop.x ? "right" : "left"}
+              token={
+                state === "current" ? (
+                  <Image src={kaiAvatar} alt="" width={40} height={40} className="sk-stop__token-img" />
+                ) : undefined
+              }
+              face={
+                stop.kind === "kai" && segment.kaiLevel ? (
+                  <Image
+                    src={KAI_LEVEL_AVATARS[segment.kaiLevel]}
+                    alt=""
+                    width={64}
+                    height={64}
+                    className="sk-stop__avatar"
+                  />
+                ) : undefined
+              }
+              side={side.length ? side : undefined}
+            />
+          );
+        })}
+      </ol>
 
       {/* Evrim animasyonu - Dinamik (her level geçişi için) */}
       {showEvolution && pendingKaiLevel && (
@@ -500,10 +491,10 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
       {/* Just claimed animasyonu */}
       {justClaimed && (
         <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
-          <div className={`animate-bounce rounded-2xl px-6 py-4 text-center backdrop-blur-sm ring-1 ${
+          <div className={`sk-pop rounded-2xl px-6 py-4 text-center backdrop-blur-sm ring-1 ${
             justClaimed.type === "station" && justClaimed.value === SPECIAL_STATION_DAY
-              ? "bg-gradient-to-br from-purple-500/40 to-violet-600/30 ring-purple-400/50"
-              : "bg-gradient-to-br from-purple-500/30 to-violet-600/20 ring-purple-400/30"
+              ? "bg-[var(--ink-2)] ring-[var(--accent)]"
+              : "bg-[var(--ink-2)] ring-[var(--ink-line-strong)]"
           }`}>
             <Gem className="mx-auto h-8 w-8" style={GEM_ICON_STYLE} />
             <p className="mt-1 text-lg font-bold text-purple-200">
@@ -523,12 +514,12 @@ export function StreakRoad({ currentStreak, onKaiLevelUp }: StreakRoadProps) {
       {/* Kai level up animasyonu */}
       {kaiLevelUp && (
         <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
-          <div className="animate-bounce rounded-2xl bg-gradient-to-br from-amber-500/30 to-orange-600/20 px-8 py-6 text-center backdrop-blur-sm ring-1 ring-amber-400/30">
-            <Flame className="mx-auto h-10 w-10 text-orange-400" />
-            <p className="mt-2 text-xl font-bold text-orange-200">
+          <div className="sk-pop rounded-2xl bg-[var(--ink-2)] px-8 py-6 text-center backdrop-blur-sm ring-1 ring-[var(--ink-line-strong)]">
+            <Flame className="mx-auto h-10 w-10 text-[var(--accent)]" />
+            <p className="mt-2 text-xl font-bold text-[var(--fg-1)]">
               {t("streak.kai_level_up", { level: kaiLevelUp })}
             </p>
-            <p className="text-sm text-orange-300/70">
+            <p className="text-sm text-[var(--fg-2)]">
               {(() => {
                 const info = KAI_LEVEL_THRESHOLDS.find((row) => row.level === kaiLevelUp);
                 return info ? t(info.labelKey) : "";

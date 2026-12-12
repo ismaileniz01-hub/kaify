@@ -4,7 +4,11 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
-import { getCreemProductId, isCreemServerConfigured } from "@/lib/billing/creem-config";
+import {
+  getCreemOneTimeProductId,
+  getCreemProductId,
+  isCreemServerConfigured,
+} from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
@@ -13,7 +17,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const requestSchema = z.object({
-  planId: z.enum(["essential", "pro", "premium"]),
+  /** "one_time": the single €3,400 order beside the plans (no plan granted). */
+  planId: z.enum(["essential", "pro", "premium", "one_time"]),
   interval: z.enum(["monthly", "yearly"]).default("monthly"),
   /** Immediate performance requested; withdrawal right acknowledged (/refund §3). */
   withdrawalConsent: z.literal(true),
@@ -48,6 +53,32 @@ export const POST = defineRoute(
       throw new ApiError("VALIDATION_ERROR", "Choose a plan and confirm the withdrawal notice.");
     }
     const { planId, interval, discountCode } = parsed.data;
+
+    // A one-time order: no subscription to clash with and no discount codes.
+    // The webhook links the customer and grants no plan for it.
+    if (planId === "one_time") {
+      const oneTimeProduct = getCreemOneTimeProductId();
+      if (!oneTimeProduct) {
+        throw new ApiError("SERVICE_UNAVAILABLE", "This payment is not available right now.");
+      }
+      const order = await createCreemCheckout({
+        product_id: oneTimeProduct,
+        request_id: randomUUID(),
+        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+        ...(user.email ? { customer: { email: user.email } } : {}),
+        metadata: {
+          user_id: user.id,
+          plan: "one_time",
+          interval: "one_time",
+          withdrawal_waiver_at: new Date().toISOString(),
+        },
+      });
+      if (!order.checkout_url?.startsWith("https://")) {
+        logger.error("[billing] creem checkout without url", { checkoutId: order.id });
+        throw new ApiError("INTERNAL_ERROR", "Checkout could not be started.");
+      }
+      return { url: order.checkout_url };
+    }
 
     const productId = getCreemProductId(planId, interval);
     if (!productId) {

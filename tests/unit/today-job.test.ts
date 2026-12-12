@@ -27,7 +27,6 @@ describe("resolveTodayJob", () => {
         goalsConfigured: true,
         mealLogged: false,
         workoutLogged: false,
-        waterLogged: false,
       }).kind,
     ).toBe("log_meal");
   });
@@ -39,29 +38,14 @@ describe("resolveTodayJob", () => {
         goalsConfigured: true,
         mealLogged: true,
         workoutLogged: false,
-        waterLogged: false,
       }),
     ).toMatchObject({ kind: "log_workout", href: "/library" });
   });
 
-  it("asks for water last, then continues", () => {
-    expect(
-      resolveTodayJob({
-        checkedInToday: true,
-        goalsConfigured: true,
-        mealLogged: true,
-        workoutLogged: true,
-        waterLogged: false,
-      }).kind,
-    ).toBe("log_water");
-    expect(
-      resolveTodayJob({
-        checkedInToday: true,
-        goalsConfigured: true,
-        mealLogged: true,
-        workoutLogged: true,
-        waterLogged: true,
-      }).kind,
-    ).toBe("continue");
+  it("asks for the next meal until most calories are in, then continues", () => {
+    const done = { checkedInToday: true, goalsConfigured: true, mealLogged: true, workoutLogged: true };
+    expect(resolveTodayJob({ ...done, calorieShare: 0.5 })).toMatchObject({ kind: "log_meal", href: "/chat/maya" });
+    expect(resolveTodayJob({ ...done, calorieShare: 0.9 }).kind).toBe("continue");
+    expect(resolveTodayJob(done).kind).toBe("continue");
   });
 });

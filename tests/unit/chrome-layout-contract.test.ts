@@ -31,7 +31,10 @@ describe("phase 3–4 chrome contract", () => {
 
   it("keeps the streak card in stacked zones", () => {
     const card = read("components/StreakCard.tsx");
-    expect(card).toContain("clamp(4.25rem, 18vw, 6.5rem)");
+    // A fixed 360 × 640 story card, scaled to fit the dialog, with the big
+    // number sized by its digit count.
+    expect(card).toContain("numberSize(streak, style)");
+    expect(card).toContain("transform: `scale(${scale})`");
     expect(card).not.toContain("top-[58%]");
     expect(card).not.toContain("text-[120px]");
     expect(card).toContain("footer=");

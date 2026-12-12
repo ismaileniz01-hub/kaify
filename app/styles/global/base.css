@@ -249,126 +249,6 @@ p.type-caption {
     0 0 60px rgba(147, 51, 234, 0.04);
 }
 
-/* Kai ateş aurası - karakter çerçevesinden taşan */
-@keyframes fire-aura-pulse {
-  0%, 100% {
-    transform: scale(1);
-    opacity: 0.6;
-  }
-  25% {
-    transform: scale(1.08);
-    opacity: 0.8;
-  }
-  50% {
-    transform: scale(0.95);
-    opacity: 0.5;
-  }
-  75% {
-    transform: scale(1.05);
-    opacity: 0.7;
-  }
-}
-
-@keyframes fire-aura-rotate {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes fire-aura-spark {
-  0%, 100% {
-    transform: translateY(0) scale(1);
-    opacity: 0;
-  }
-  20% {
-    opacity: 1;
-  }
-  50% {
-    transform: translateY(-30px) scale(1.5);
-    opacity: 0.8;
-  }
-  80% {
-    opacity: 0.3;
-  }
-  100% {
-    transform: translateY(-60px) scale(0.2);
-    opacity: 0;
-  }
-}
-
-.fire-aura {
-  position: absolute;
-  inset: -12px;
-  pointer-events: none;
-  z-index: 5;
-  border-radius: 50%;
-  animation: fire-aura-pulse 1.2s ease-in-out infinite;
-}
-
-/* Dış aura halkası - renk değişkenine göre */
-.fire-aura::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    transparent 40%,
-    color-mix(in srgb, var(--spark-color, #ffd700) 15%, transparent) 50%,
-    color-mix(in srgb, var(--spark-color, #ffd700) 25%, transparent) 60%,
-    color-mix(in srgb, var(--spark-color, #ffd700) 15%, transparent) 70%,
-    transparent 80%
-  );
-  box-shadow:
-    0 0 30px 10px color-mix(in srgb, var(--spark-color, #ff4500) 30%, transparent),
-    0 0 60px 20px color-mix(in srgb, var(--spark-color, #ff8c00) 15%, transparent),
-    0 0 100px 30px color-mix(in srgb, var(--spark-color, #ffc800) 8%, transparent);
-  animation: fire-aura-pulse 1.5s ease-in-out infinite;
-}
-
-/* İç aura - daha parlak */
-.fire-aura::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    transparent 45%,
-    color-mix(in srgb, var(--spark-color, #ff6400) 10%, transparent) 55%,
-    color-mix(in srgb, var(--spark-color, #ffc800) 20%, transparent) 65%,
-    transparent 75%
-  );
-  box-shadow:
-    inset 0 0 20px 5px color-mix(in srgb, var(--spark-color, #ff6400) 20%, transparent),
-    0 0 20px 8px color-mix(in srgb, var(--spark-color, #ff9600) 20%, transparent);
-  animation: fire-aura-pulse 1s ease-in-out infinite reverse;
-}
-
-/* Yükselen kıvılcımlar - karakterin etrafından */
-.fire-spark {
-  position: absolute;
-  width: 3px;
-  height: 3px;
-  background: var(--spark-color, #ffd700);
-  border-radius: 50%;
-  filter: blur(0.5px);
-  box-shadow: 0 0 4px 1px color-mix(in srgb, var(--spark-color, #ffd700) 80%, transparent);
-  animation: fire-aura-spark 1.5s ease-out infinite;
-}
-
-.fire-spark:nth-child(1) { left: 10%; top: 20%; animation-delay: 0s; }
-.fire-spark:nth-child(2) { left: 25%; top: 10%; animation-delay: 0.2s; }
-.fire-spark:nth-child(3) { left: 40%; top: 5%; animation-delay: 0.4s; }
-.fire-spark:nth-child(4) { left: 55%; top: 8%; animation-delay: 0.6s; }
-.fire-spark:nth-child(5) { left: 70%; top: 15%; animation-delay: 0.8s; }
-.fire-spark:nth-child(6) { left: 85%; top: 25%; animation-delay: 1.0s; }
-.fire-spark:nth-child(7) { left: 15%; top: 40%; animation-delay: 0.3s; }
-.fire-spark:nth-child(8) { left: 80%; top: 45%; animation-delay: 0.7s; }
-
 /* Embossed fitness icons — logo arka planı stili */
 .fitness-emboss {
   color: rgba(216, 160, 255, 0.58);
@@ -508,11 +388,6 @@ html.native-app .fitness-emboss {
 
 html.native-app .fitness-layer-icon:nth-child(n + 16) {
   display: none;
-}
-
-html.native-app .fire-spark,
-html.native-app [class*="fire-aura"] {
-  animation: none !important;
 }
 
 .app-navigation-root {

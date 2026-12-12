@@ -1,0 +1,378 @@
+/* Analytics motion: the opening sequence (title, figure, chip, trend, stat
+   icons), the drifting glow and sparkles behind the hero, the weight scale
+   and panels that rise into place as they scroll in. Everything here is
+   transform, opacity or filter, and all of it stops for reduced motion. */
+
+/* ---------- Opening ---------- */
+
+.an-top__title {
+  animation: an-title-in 900ms var(--ease-ink) both;
+}
+
+.an-top__sub {
+  animation: an-fade-up 600ms var(--ease-ink) 240ms both;
+}
+
+.an-top__action {
+  animation: an-pop 640ms var(--spring) 320ms both;
+}
+
+.an-hero__num {
+  animation: an-figure-in 900ms var(--ease-ink) 140ms both;
+}
+
+.an-hero__of {
+  animation: an-fade-up 600ms var(--ease-ink) 420ms both;
+}
+
+.an-hero__unit {
+  animation: an-fade-up 600ms var(--ease-ink) 520ms both;
+}
+
+.an-hero__left {
+  position: relative;
+  overflow: hidden;
+  animation: an-pop 640ms var(--spring) 760ms both;
+}
+
+/* One sheen across the remaining chip once it has popped in. */
+.an-hero__left::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(255 255 255 / 0.4) 50%, transparent 70%);
+  transform: translateX(-110%);
+  animation: an-sheen 900ms ease-out 1400ms both;
+  content: "";
+}
+
+.an-hero__net {
+  animation: an-fade-up 600ms var(--ease-ink) 860ms both;
+}
+
+.an-hero__compare {
+  animation: an-fade-up 600ms var(--ease-ink) 940ms both;
+}
+
+.an-hero__compare .an-trend__arrow {
+  animation: an-nudge 700ms var(--spring) 1300ms both;
+}
+
+.an-stats__icon {
+  animation: an-pop 640ms var(--spring) 200ms both;
+}
+
+.an-stats__item:nth-child(2) .an-stats__icon {
+  animation-delay: 290ms;
+}
+
+.an-stats__item:nth-child(3) .an-stats__icon {
+  animation-delay: 380ms;
+}
+
+/* The hills settle, then keep breathing very slowly. */
+.an-hero .an-hills__front {
+  animation:
+    an-hill-rise 1100ms var(--ease-ink) 120ms both,
+    an-hill-breathe 9s ease-in-out 1300ms infinite alternate;
+}
+
+@keyframes an-title-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    letter-spacing: 0.04em;
+    translate: 0 10px;
+  }
+}
+
+@keyframes an-figure-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    scale: 0.94;
+  }
+}
+
+@keyframes an-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+
+@keyframes an-pop {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+}
+
+@keyframes an-sheen {
+  to {
+    transform: translateX(110%);
+  }
+}
+
+@keyframes an-nudge {
+  0% {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+
+  60% {
+    opacity: 1;
+    translate: 0 2px;
+  }
+}
+
+@keyframes an-hill-breathe {
+  to {
+    translate: -6px 4px;
+  }
+}
+
+/* ---------- Glow and sparkles behind the hero ---------- */
+
+.an-aurora {
+  position: absolute;
+  z-index: -2;
+  inset: -2rem 0 auto;
+  height: 24rem;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(180deg, #000 60%, transparent);
+}
+
+.an-aurora__glow {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.an-aurora__glow[data-glow="a"] {
+  top: -3rem;
+  right: -4rem;
+  width: 17rem;
+  height: 17rem;
+  background: radial-gradient(circle, rgb(124 77 255 / 0.42), transparent 68%);
+  animation:
+    an-fade-in 1600ms ease-out both,
+    an-drift-a 14s ease-in-out infinite alternate;
+}
+
+.an-aurora__glow[data-glow="b"] {
+  top: 6rem;
+  left: -4rem;
+  width: 13rem;
+  height: 13rem;
+  background: radial-gradient(circle, rgb(58 43 209 / 0.32), transparent 68%);
+  animation:
+    an-fade-in 1600ms ease-out 300ms both,
+    an-drift-b 18s ease-in-out infinite alternate;
+}
+
+.an-aurora__spark {
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgb(200 180 255 / 0.9);
+  opacity: 0;
+  animation: an-twinkle 3.6s ease-in-out calc(1200ms + var(--d)) infinite;
+}
+
+@keyframes an-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes an-drift-a {
+  to {
+    transform: translate(-2.5rem, 2rem) scale(1.15);
+  }
+}
+
+@keyframes an-drift-b {
+  to {
+    transform: translate(3rem, -1.5rem) scale(0.9);
+  }
+}
+
+@keyframes an-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  50% {
+    opacity: 0.9;
+    scale: 1;
+  }
+}
+
+/* ---------- Weight scale ---------- */
+
+.an-scale__tick {
+  transform-origin: bottom center;
+  scale: 1 0;
+}
+
+.an-scale[data-seen] .an-scale__tick {
+  animation: an-tick-up 500ms var(--spring) calc(150ms + var(--i) * 25ms) forwards;
+}
+
+.an-scale__ghost {
+  opacity: 0;
+}
+
+.an-scale[data-seen] .an-scale__ghost {
+  animation: an-ghost-in 500ms ease-out 300ms forwards;
+}
+
+.an-scale__mover {
+  transform: translateX(calc(var(--from) * 100%));
+}
+
+.an-scale[data-seen] .an-scale__mover {
+  animation: an-scale-glide 1300ms var(--spring) 550ms forwards;
+}
+
+@keyframes an-tick-up {
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes an-ghost-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes an-scale-glide {
+  to {
+    transform: translateX(calc(var(--to) * 100%));
+  }
+}
+
+/* ---------- Panels rising into place ---------- */
+
+/* A card below the fold rises well up from below as it scrolls in (its own
+   entrance replaces the page-load one, so no load-time delay is left), then
+   its parts follow one after another. */
+.an-reveal.ink-enter {
+  animation: an-card-in 900ms var(--spring) both;
+}
+
+.an-reveal > * {
+  animation: an-part-in 700ms var(--ease-ink) both;
+}
+
+.an-reveal > :nth-child(1) {
+  animation-delay: 140ms;
+}
+
+.an-reveal > :nth-child(2) {
+  animation-delay: 240ms;
+}
+
+.an-reveal > :nth-child(3) {
+  animation-delay: 340ms;
+}
+
+.an-reveal > :nth-child(4) {
+  animation-delay: 440ms;
+}
+
+.an-reveal > :nth-child(n + 5) {
+  animation-delay: 540ms;
+}
+
+/* The stats row is three items side by side: they come in left to right. */
+.an-stats.an-reveal > * {
+  animation-name: an-part-rise;
+}
+
+@keyframes an-card-in {
+  from {
+    opacity: 0;
+    translate: 0 64px;
+    scale: 0.92;
+  }
+
+  40% {
+    opacity: 1;
+  }
+}
+
+@keyframes an-part-in {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes an-part-rise {
+  from {
+    opacity: 0;
+    translate: 0 22px;
+    scale: 0.9;
+  }
+}
+
+/* Everything inside a card below the fold (its entrance, rings, bars, donut,
+   icons) waits until the card scrolls in, so it plays where it can be seen.
+   Paused animations hold their delays too. */
+.an-reveal:not([data-seen]),
+.an-reveal:not([data-seen]) * {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .an-reveal.ink-enter,
+  .an-reveal > * {
+    animation: none !important;
+  }
+
+  .an-top__title,
+  .an-top__sub,
+  .an-top__action,
+  .an-hero__num,
+  .an-hero__of,
+  .an-hero__unit,
+  .an-hero__left,
+  .an-hero__left::after,
+  .an-hero__net,
+  .an-hero__compare,
+  .an-hero__compare .an-trend__arrow,
+  .an-stats__icon,
+  .an-hero .an-hills__front,
+  .an-aurora__glow,
+  .an-aurora__spark,
+  .an-scale .an-scale__tick,
+  .an-scale .an-scale__ghost,
+  .an-scale .an-scale__mover {
+    animation: none !important;
+  }
+
+  .an-hero__left::after {
+    display: none;
+  }
+
+  .an-scale__tick {
+    scale: none;
+  }
+
+  .an-scale__ghost {
+    opacity: 1;
+  }
+
+  .an-scale__mover {
+    transform: translateX(calc(var(--to) * 100%));
+  }
+}
