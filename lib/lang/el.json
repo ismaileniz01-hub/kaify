@@ -1821,8 +1821,8 @@
   "home.v2.message": "Γράψε στη Μάγια",
   "home.v2.protein_left": "Απομένουν {value} g πρωτεΐνης σήμερα. Κάνε το επόμενο γεύμα πλούσιο σε πρωτεΐνη.",
   "home.v2.protein_done": "Έπιασες τον σημερινό στόχο πρωτεΐνης. Μπράβο.",
-  "pricing.one_time.button": "Εφάπαξ πληρωμή · {price}",
-  "checkout.one_time.title": "Εφάπαξ πληρωμή",
-  "checkout.one_time.note": "Μία πληρωμή, όχι συνδρομή. Δεν ανανεώνεται.",
+  "pricing.one_time.button": "Premium εφ' όρου ζωής · {price}",
+  "checkout.one_time.title": "Premium εφ' όρου ζωής",
+  "checkout.one_time.note": "Μία πληρωμή, Premium για πάντα. Δεν ανανεώνεται ποτέ.",
   "checkout.one_time.cta": "Συνέχεια στην πληρωμή"
 }

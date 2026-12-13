@@ -1821,8 +1821,8 @@
   "home.v2.message": "마야에게 보내기",
   "home.v2.protein_left": "오늘 단백질이 {value}g 남았어요. 다음 식사는 단백질 위주로 해 보세요.",
   "home.v2.protein_done": "오늘 단백질 목표를 채웠어요. 잘하고 있어요.",
-  "pricing.one_time.button": "일회성 결제 · {price}",
-  "checkout.one_time.title": "일회성 결제",
-  "checkout.one_time.note": "구독이 아닌 한 번의 결제입니다. 갱신되지 않습니다.",
+  "pricing.one_time.button": "평생 Premium · {price}",
+  "checkout.one_time.title": "평생 Premium",
+  "checkout.one_time.note": "한 번 결제로 평생 Premium. 갱신되지 않습니다.",
   "checkout.one_time.cta": "결제로 계속"
 }

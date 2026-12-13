@@ -27,6 +27,11 @@ function query(name: string) {
       filters.push((row) => values.includes(row[column]));
       return builder;
     },
+    like: (column: string, pattern: string) => {
+      const prefix = pattern.replace(/%$/, "");
+      filters.push((row) => String(row[column] ?? "").startsWith(prefix));
+      return builder;
+    },
     is: (column: string, value: unknown) => {
       filters.push((row) => (row[column] ?? null) === value);
       return builder;
@@ -299,5 +304,77 @@ describe("Creem webhook entitlement", () => {
       event("subscription.active", subscription("active", { metadata: {} })),
     );
     expect(result).toEqual({ ok: false, reason: "user_not_found", retryable: true });
+  });
+});
+
+describe("Creem lifetime Premium (one-time order)", () => {
+  const LIFETIME = "prod_lifetime";
+  const tierOf = (id: string) => table("profiles").find((p) => p.id === id);
+
+  function lifetimeCheckout(orderStatus = "paid", product = LIFETIME): Row {
+    return {
+      id: "ch_life",
+      object: "checkout",
+      customer: { id: "cust_1", email: "buyer@example.com" },
+      product: { id: product },
+      order: { id: "ord_1", status: orderStatus, product },
+      metadata: { user_id: USER },
+    };
+  }
+
+  function orderRefund(full = true): Row {
+    return {
+      id: "ref_life",
+      object: "refund",
+      refund_amount: full ? 340000 : 1000,
+      transaction: { amount_paid: 340000 },
+      order: "ord_1",
+      customer: "cust_1",
+    };
+  }
+
+  beforeEach(() => vi.stubEnv("CREEM_PRODUCT_ONE_TIME", LIFETIME));
+
+  it("grants premium_max with no expiry on a paid one-time checkout", async () => {
+    expect(await handleCreemEvent(event("checkout.completed", lifetimeCheckout()))).toEqual({ ok: true });
+    expect(tierOf(USER)).toMatchObject({ tier: "premium_max", tier_expires_at: null });
+    expect(table("creem_subscriptions")[0]).toMatchObject({
+      subscription_id: "lifetime:ord_1",
+      status: "active",
+      user_id: USER,
+      current_period_end: null,
+    });
+  });
+
+  it("grants nothing for an unpaid order or another one-time product", async () => {
+    await handleCreemEvent(event("checkout.completed", lifetimeCheckout("pending")));
+    await handleCreemEvent(event("checkout.completed", lifetimeCheckout("paid", "prod_other")));
+    expect(rpcCalls).toHaveLength(0);
+    expect(table("creem_subscriptions")).toHaveLength(0);
+  });
+
+  it("keeps lifetime when a regular subscription renews or ends", async () => {
+    await handleCreemEvent(event("checkout.completed", lifetimeCheckout()));
+    await handleCreemEvent(event("subscription.paid", subscription("active")));
+    expect(tierOf(USER)).toMatchObject({ tier: "premium_max", tier_expires_at: null });
+    await handleCreemEvent(event("subscription.expired", subscription("expired")));
+    expect(tierOf(USER)).toMatchObject({ tier: "premium_max", tier_expires_at: null });
+  });
+
+  it("a full refund revokes lifetime; a partial one does not", async () => {
+    await handleCreemEvent(event("checkout.completed", lifetimeCheckout()));
+    await handleCreemEvent(event("refund.created", orderRefund(false)));
+    expect(tierOf(USER)?.tier).toBe("premium_max");
+    await handleCreemEvent(event("refund.created", orderRefund(true)));
+    expect(tierOf(USER)?.tier).toBeNull();
+    expect(table("creem_subscriptions")[0]?.status).toBe("refunded");
+  });
+
+  it("after a lifetime refund a live subscription keeps its own plan", async () => {
+    await handleCreemEvent(event("subscription.paid", subscription("active")));
+    await handleCreemEvent(event("checkout.completed", lifetimeCheckout()));
+    expect(tierOf(USER)?.tier).toBe("premium_max");
+    await handleCreemEvent(event("dispute.created", { ...orderRefund(), id: "dsp_1", object: "dispute" }));
+    expect(tierOf(USER)).toMatchObject({ tier: "pro", tier_expires_at: PERIOD_END });
   });
 });

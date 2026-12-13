@@ -1821,8 +1821,8 @@
   "home.v2.message": "Scrie-i Mayei",
   "home.v2.protein_left": "Mai ai {value} g de proteine azi. Fă următoarea masă bogată în proteine.",
   "home.v2.protein_done": "Ai atins obiectivul de proteine de azi. Bravo.",
-  "pricing.one_time.button": "Plată unică · {price}",
-  "checkout.one_time.title": "Plată unică",
-  "checkout.one_time.note": "O singură plată, nu un abonament. Nu se reînnoiește.",
+  "pricing.one_time.button": "Premium pe viață · {price}",
+  "checkout.one_time.title": "Premium pe viață",
+  "checkout.one_time.note": "O singură plată, Premium pe viață. Nu se reînnoiește niciodată.",
   "checkout.one_time.cta": "Continuă spre plată"
 }

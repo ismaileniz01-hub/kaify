@@ -1821,8 +1821,8 @@
   "home.v2.message": "Mayaya yaz",
   "home.v2.protein_left": "Bu gün {value} q protein qalıb. Növbəti yeməyini proteinli seç.",
   "home.v2.protein_done": "Bugünkü protein hədəfinə çatdın. Əla gedirsən.",
-  "pricing.one_time.button": "Birdəfəlik ödəniş · {price}",
-  "checkout.one_time.title": "Birdəfəlik ödəniş",
-  "checkout.one_time.note": "Bir dəfəlik ödənişdir, abunə deyil. Yenilənmir.",
+  "pricing.one_time.button": "Ömürlük Premium · {price}",
+  "checkout.one_time.title": "Ömürlük Premium",
+  "checkout.one_time.note": "Bir ödəniş, ömürlük Premium. Heç vaxt yenilənmir.",
   "checkout.one_time.cta": "Ödənişə keç"
 }

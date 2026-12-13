@@ -1821,8 +1821,8 @@
   "home.v2.message": "Napísať Maye",
   "home.v2.protein_left": "Dnes zostáva {value} g bielkovín. Daj si ďalšie jedlo bohaté na bielkoviny.",
   "home.v2.protein_done": "Dnešný cieľ bielkovín máš splnený. Výborne.",
-  "pricing.one_time.button": "Jednorazová platba · {price}",
-  "checkout.one_time.title": "Jednorazová platba",
-  "checkout.one_time.note": "Jedna platba, nie predplatné. Neobnovuje sa.",
+  "pricing.one_time.button": "Doživotný Premium · {price}",
+  "checkout.one_time.title": "Doživotný Premium",
+  "checkout.one_time.note": "Jedna platba, Premium navždy. Nikdy sa neobnovuje.",
   "checkout.one_time.cta": "Pokračovať na platbu"
 }

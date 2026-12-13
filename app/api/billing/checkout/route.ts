@@ -17,7 +17,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const requestSchema = z.object({
-  /** "one_time": the single €3,400 order beside the plans (no plan granted). */
+  /** "one_time": the €3,400 lifetime order; its webhook grants Premium for life. */
   planId: z.enum(["essential", "pro", "premium", "one_time"]),
   interval: z.enum(["monthly", "yearly"]).default("monthly"),
   /** Immediate performance requested; withdrawal right acknowledged (/refund §3). */
@@ -55,7 +55,7 @@ export const POST = defineRoute(
     const { planId, interval, discountCode } = parsed.data;
 
     // A one-time order: no subscription to clash with and no discount codes.
-    // The webhook links the customer and grants no plan for it.
+    // The webhook grants lifetime Premium (lib/services/creem-lifetime.ts).
     if (planId === "one_time") {
       const oneTimeProduct = getCreemOneTimeProductId();
       if (!oneTimeProduct) {

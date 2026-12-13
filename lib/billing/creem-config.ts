@@ -48,7 +48,7 @@ export function getCreemProductId(
   return process.env[PRODUCT_ENV[planId][interval]]?.trim() || undefined;
 }
 
-/** The one-time product (a single order, not a subscription), if configured. */
+/** The lifetime Premium product (one order, never renews), if configured. */
 export function getCreemOneTimeProductId(): string | undefined {
   return process.env.CREEM_PRODUCT_ONE_TIME?.trim() || undefined;
 }

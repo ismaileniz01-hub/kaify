@@ -1821,8 +1821,8 @@
   "home.v2.message": "Написати Маї",
   "home.v2.protein_left": "Сьогодні залишилось {value} г білка. Зроби наступний прийом їжі білковим.",
   "home.v2.protein_done": "Ти досяг сьогоднішньої цілі з білка. Чудово.",
-  "pricing.one_time.button": "Разовий платіж · {price}",
-  "checkout.one_time.title": "Разовий платіж",
-  "checkout.one_time.note": "Один платіж, не підписка. Не поновлюється.",
+  "pricing.one_time.button": "Довічний Premium · {price}",
+  "checkout.one_time.title": "Довічний Premium",
+  "checkout.one_time.note": "Один платіж — Premium назавжди. Ніколи не поновлюється.",
   "checkout.one_time.cta": "Перейти до оплати"
 }

@@ -1821,8 +1821,8 @@
   "home.v2.message": "Maya schreiwen",
   "home.v2.protein_left": "Haut feelen nach {value} g Protein. Maach däi nächst Iessen proteinräich.",
   "home.v2.protein_done": "Du hues däi Proteinzil fir haut erreecht. Super.",
-  "pricing.one_time.button": "Eemoleg Bezuelung · {price}",
-  "checkout.one_time.title": "Eemoleg Bezuelung",
-  "checkout.one_time.note": "Eng eenzeg Bezuelung, keen Abonnement. Si verlängert sech net.",
+  "pricing.one_time.button": "Liewenslaang Premium · {price}",
+  "checkout.one_time.title": "Liewenslaang Premium",
+  "checkout.one_time.note": "Eng Bezuelung, Premium fir ëmmer. Gëtt ni verlängert.",
   "checkout.one_time.cta": "Weider zur Bezuelung"
 }

@@ -1821,8 +1821,8 @@
   "home.v2.message": "Skriv till Maya",
   "home.v2.protein_left": "{value} g protein kvar i dag. Gör nästa måltid proteinrik.",
   "home.v2.protein_done": "Du har nått dagens proteinmål. Snyggt.",
-  "pricing.one_time.button": "Engångsbetalning · {price}",
-  "checkout.one_time.title": "Engångsbetalning",
-  "checkout.one_time.note": "En enda betalning, inte ett abonnemang. Den förnyas inte.",
+  "pricing.one_time.button": "Livstids-Premium · {price}",
+  "checkout.one_time.title": "Livstids-Premium",
+  "checkout.one_time.note": "En betalning, Premium för livet. Förnyas aldrig.",
   "checkout.one_time.cta": "Fortsätt till betalning"
 }

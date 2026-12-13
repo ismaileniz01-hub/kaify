@@ -1821,8 +1821,8 @@
   "home.v2.message": "Mesej Maya",
   "home.v2.protein_left": "Baki protein {value} g hari ini. Jadikan hidangan seterusnya kaya protein.",
   "home.v2.protein_done": "Sasaran protein hari ini tercapai. Bagus.",
-  "pricing.one_time.button": "Bayaran sekali · {price}",
-  "checkout.one_time.title": "Bayaran sekali",
-  "checkout.one_time.note": "Satu bayaran, bukan langganan. Ia tidak diperbaharui.",
+  "pricing.one_time.button": "Premium seumur hidup · {price}",
+  "checkout.one_time.title": "Premium seumur hidup",
+  "checkout.one_time.note": "Satu bayaran, Premium seumur hidup. Tidak pernah diperbaharui.",
   "checkout.one_time.cta": "Teruskan ke pembayaran"
 }

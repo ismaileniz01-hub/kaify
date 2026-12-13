@@ -1821,8 +1821,8 @@
   "home.v2.message": "Маяға жазу",
   "home.v2.protein_left": "Бүгін {value} г ақуыз қалды. Келесі тамақты ақуызға бай ет.",
   "home.v2.protein_done": "Бүгінгі ақуыз мақсатына жеттің. Жарайсың.",
-  "pricing.one_time.button": "Бір реттік төлем · {price}",
-  "checkout.one_time.title": "Бір реттік төлем",
-  "checkout.one_time.note": "Бір реттік төлем, жазылым емес. Жаңартылмайды.",
+  "pricing.one_time.button": "Өмірлік Premium · {price}",
+  "checkout.one_time.title": "Өмірлік Premium",
+  "checkout.one_time.note": "Бір төлем — Premium өмір бойы. Ешқашан ұзартылмайды.",
   "checkout.one_time.cta": "Төлемге өту"
 }
