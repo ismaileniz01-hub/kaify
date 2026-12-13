@@ -1821,8 +1821,8 @@
   "home.v2.message": "Shkruaji Majës",
   "home.v2.protein_left": "Të kanë mbetur {value} g proteinë sot. Bëje vaktin e radhës të pasur me proteinë.",
   "home.v2.protein_done": "E arrite qëllimin e proteinës për sot. Të lumtë.",
-  "pricing.one_time.button": "Pagesë e njëhershme · {price}",
-  "checkout.one_time.title": "Pagesë e njëhershme",
-  "checkout.one_time.note": "Një pagesë e vetme, jo abonim. Nuk rinovohet.",
+  "pricing.one_time.button": "Premium përjetë · {price}",
+  "checkout.one_time.title": "Premium përjetë",
+  "checkout.one_time.note": "Një pagesë, Premium përjetë. Nuk rinovohet kurrë.",
   "checkout.one_time.cta": "Vazhdo te pagesa"
 }

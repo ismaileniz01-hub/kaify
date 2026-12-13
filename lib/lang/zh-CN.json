@@ -1821,8 +1821,8 @@
   "home.v2.message": "给 Maya 发消息",
   "home.v2.protein_left": "今天还差 {value} g 蛋白质。下一餐多补点蛋白质吧。",
   "home.v2.protein_done": "今天的蛋白质目标已达成。做得好。",
-  "pricing.one_time.button": "一次性付款 · {price}",
-  "checkout.one_time.title": "一次性付款",
-  "checkout.one_time.note": "这是一次性付款，不是订阅，不会续费。",
+  "pricing.one_time.button": "终身 Premium · {price}",
+  "checkout.one_time.title": "终身 Premium",
+  "checkout.one_time.note": "一次付款，终身 Premium。永不续费。",
   "checkout.one_time.cta": "继续付款"
 }

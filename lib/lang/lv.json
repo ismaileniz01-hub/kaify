@@ -1821,8 +1821,8 @@
   "home.v2.message": "Raksti Maijai",
   "home.v2.protein_left": "Šodien atlikuši {value} g olbaltumvielu. Nākamo maltīti izvēlies olbaltumvielām bagātu.",
   "home.v2.protein_done": "Sasniedzi šodienas olbaltumvielu mērķi. Lieliski.",
-  "pricing.one_time.button": "Vienreizējs maksājums · {price}",
-  "checkout.one_time.title": "Vienreizējs maksājums",
-  "checkout.one_time.note": "Viens maksājums, nevis abonements. Tas netiek atjaunots.",
+  "pricing.one_time.button": "Mūža Premium · {price}",
+  "checkout.one_time.title": "Mūža Premium",
+  "checkout.one_time.note": "Viens maksājums, Premium uz mūžu. Nekad netiek atjaunots.",
   "checkout.one_time.cta": "Turpināt uz maksājumu"
 }

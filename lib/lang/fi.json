@@ -1821,8 +1821,8 @@
   "home.v2.message": "Kirjoita Mayalle",
   "home.v2.protein_left": "Proteiinia puuttuu tänään {value} g. Tee seuraavasta ateriasta proteiinipitoinen.",
   "home.v2.protein_done": "Saavutit tämän päivän proteiinitavoitteen. Hienoa.",
-  "pricing.one_time.button": "Kertamaksu · {price}",
-  "checkout.one_time.title": "Kertamaksu",
-  "checkout.one_time.note": "Yksittäinen maksu, ei tilaus. Se ei uusiudu.",
+  "pricing.one_time.button": "Elinikäinen Premium · {price}",
+  "checkout.one_time.title": "Elinikäinen Premium",
+  "checkout.one_time.note": "Yksi maksu, Premium koko elämäksi. Ei uusiudu koskaan.",
   "checkout.one_time.cta": "Jatka maksamaan"
 }

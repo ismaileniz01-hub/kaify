@@ -1821,8 +1821,8 @@
   "home.v2.message": "Написать Майе",
   "home.v2.protein_left": "Сегодня осталось {value} г белка. Сделай следующий приём пищи белковым.",
   "home.v2.protein_done": "Ты достиг сегодняшней цели по белку. Отлично.",
-  "pricing.one_time.button": "Разовый платёж · {price}",
-  "checkout.one_time.title": "Разовый платёж",
-  "checkout.one_time.note": "Один платёж, не подписка. Не продлевается.",
+  "pricing.one_time.button": "Пожизненный Premium · {price}",
+  "checkout.one_time.title": "Пожизненный Premium",
+  "checkout.one_time.note": "Один платёж — Premium навсегда. Никогда не продлевается.",
   "checkout.one_time.cta": "Перейти к оплате"
 }

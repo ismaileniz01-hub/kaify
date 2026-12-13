@@ -1821,8 +1821,8 @@
   "home.v2.message": "মায়াকে লেখো",
   "home.v2.protein_left": "আজ আরও {value} g প্রোটিন বাকি। পরের খাবারটা প্রোটিনসমৃদ্ধ করো।",
   "home.v2.protein_done": "আজকের প্রোটিন লক্ষ্য পূরণ হয়েছে। দারুণ।",
-  "pricing.one_time.button": "এককালীন পেমেন্ট · {price}",
-  "checkout.one_time.title": "এককালীন পেমেন্ট",
-  "checkout.one_time.note": "এটি একবারের পেমেন্ট, সাবস্ক্রিপশন নয়। এটি নবায়ন হয় না।",
+  "pricing.one_time.button": "আজীবন Premium · {price}",
+  "checkout.one_time.title": "আজীবন Premium",
+  "checkout.one_time.note": "একবার পেমেন্ট, আজীবন Premium। এটি কখনও নবায়ন হয় না।",
   "checkout.one_time.cta": "পেমেন্টে যান"
 }

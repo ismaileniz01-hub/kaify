@@ -1815,8 +1815,8 @@
   "home.v2.message": "Message Maya",
   "home.v2.protein_left": "{value} g of protein left today. Make your next meal protein-rich to close the gap.",
   "home.v2.protein_done": "You've reached today's protein goal. Nicely done.",
-  "pricing.one_time.button": "One-time payment · {price}",
-  "checkout.one_time.title": "One-time payment",
-  "checkout.one_time.note": "A single payment, not a subscription. It does not renew.",
+  "pricing.one_time.button": "Lifetime Premium · {price}",
+  "checkout.one_time.title": "Lifetime Premium",
+  "checkout.one_time.note": "One payment, Premium for life. It never renews.",
   "checkout.one_time.cta": "Continue to payment"
 }

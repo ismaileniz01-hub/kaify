@@ -1821,8 +1821,8 @@
   "home.v2.message": "پیام به مایا",
   "home.v2.protein_left": "امروز {value} گرم پروتئین مانده. وعده بعدی را پرپروتئین کن.",
   "home.v2.protein_done": "به هدف پروتئین امروز رسیدی. عالی.",
-  "pricing.one_time.button": "پرداخت یک‌باره · {price}",
-  "checkout.one_time.title": "پرداخت یک‌باره",
-  "checkout.one_time.note": "یک پرداخت واحد است، نه اشتراک. تمدید نمی‌شود.",
+  "pricing.one_time.button": "Premium مادام‌العمر · {price}",
+  "checkout.one_time.title": "Premium مادام‌العمر",
+  "checkout.one_time.note": "یک پرداخت، Premium برای همیشه. هرگز تمدید نمی‌شود.",
   "checkout.one_time.cta": "ادامه به پرداخت"
 }

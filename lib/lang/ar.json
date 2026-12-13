@@ -1821,8 +1821,8 @@
   "home.v2.message": "راسل مايا",
   "home.v2.protein_left": "تبقى {value} غ من البروتين اليوم. اجعل وجبتك القادمة غنية بالبروتين.",
   "home.v2.protein_done": "وصلت إلى هدف البروتين اليوم. أحسنت.",
-  "pricing.one_time.button": "دفعة لمرة واحدة · {price}",
-  "checkout.one_time.title": "دفعة لمرة واحدة",
-  "checkout.one_time.note": "دفعة واحدة وليست اشتراكًا. لا تتجدد.",
+  "pricing.one_time.button": "بريميوم مدى الحياة · {price}",
+  "checkout.one_time.title": "بريميوم مدى الحياة",
+  "checkout.one_time.note": "دفعة واحدة، وبريميوم مدى الحياة. لا يتجدد أبدًا.",
   "checkout.one_time.cta": "المتابعة إلى الدفع"
 }

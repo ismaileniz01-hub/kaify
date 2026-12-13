@@ -10,6 +10,16 @@ import {
 } from "@/lib/services/billing-core.service";
 import { logger } from "@/lib/logger";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
+import {
+  grantLifetime,
+  hasActiveLifetime,
+  isLifetimeProduct,
+  lifetimeKey,
+  orderIdOf,
+  orderIsPaid,
+  orderProductIdOf,
+  revokeLifetime,
+} from "@/lib/services/creem-lifetime";
 
 /**
  * Creem webhooks (https://docs.creem.io/code/webhooks). Signature: hex
@@ -136,6 +146,15 @@ async function resolveUserId(admin: Admin, event: CreemEvent): Promise<string | 
       .from("creem_subscriptions")
       .select("user_id")
       .eq("subscription_id", subscriptionId)
+      .maybeSingle();
+    if (data?.user_id) return data.user_id;
+  }
+  const orderId = orderIdOf(event.object);
+  if (!subscriptionId && orderId) {
+    const { data } = await admin
+      .from("creem_subscriptions")
+      .select("user_id")
+      .eq("subscription_id", lifetimeKey(orderId))
       .maybeSingle();
     if (data?.user_id) return data.user_id;
   }
@@ -281,10 +300,16 @@ export function creemRefundIsFull(refund: Record<string, unknown>): boolean {
 }
 
 async function provision(
+  admin: Admin,
   userId: string,
   productId: string,
   periodEnd: string | null,
 ): Promise<{ ok: true } | { ok: false; reason: string }> {
+  // Lifetime Premium outranks any subscription and never expires.
+  if (await hasActiveLifetime(admin, userId)) {
+    await applyTier(userId, "premium_max", "yearly", null);
+    return { ok: true };
+  }
   const info = creemProductInfo(productId);
   if (!info) return { ok: false, reason: "unknown_product" };
   await applyTier(userId, info.tier, info.cycle, periodEnd);
@@ -330,6 +355,20 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
         // link the customer; the subscription.* event carries the state.
         const customer = customerOf(event);
         if (customer.id) await upsertCustomer(admin, customer.id, customer.email, userId);
+        const orderId = orderIdOf(event.object);
+        const productId = orderProductIdOf(event.object);
+        if (eventType === "checkout.completed" && orderId && isLifetimeProduct(productId) && orderIsPaid(event.object)) {
+          if (!userId) return failRetryable("user_not_found");
+          if (!customer.id) return failRetryable("customer_missing");
+          await grantLifetime(admin, {
+            userId,
+            orderId,
+            customerId: customer.id,
+            productId: productId ?? "",
+            eventId,
+            createdAt: event.createdAt,
+          });
+        }
       } else if (subscriptionId && (await isStale(admin, subscriptionId, event))) {
         logger.info("billing.creem_stale_event_ignored", { eventId, eventType, subscriptionId });
       } else {
@@ -337,7 +376,7 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
         if (synced) {
           if (!userId) return failRetryable("user_not_found");
           if (creemStatusGrantsAccess(synced.status)) {
-            const result = await provision(userId, synced.productId, synced.periodEnd);
+            const result = await provision(admin, userId, synced.productId, synced.periodEnd);
             if (!result.ok) return failRetryable(result.reason);
           } else if (creemStatusEndsAccess(synced.status)) {
             await revokeSubscription(userId);
@@ -347,7 +386,17 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
       }
     } else if (eventType === "refund.created" || eventType === "dispute.created") {
       const revoke = eventType === "dispute.created" || creemRefundIsFull(event.object);
-      if (revoke && subscriptionId) {
+      const refundedOrder = subscriptionId ? undefined : orderIdOf(event.object);
+      // No user means the order is not a lifetime order we granted.
+      if (revoke && refundedOrder && userId) {
+        await revokeLifetime(admin, {
+          userId,
+          orderId: refundedOrder,
+          status: eventType === "dispute.created" ? "disputed" : "refunded",
+          eventId,
+          createdAt: event.createdAt,
+        });
+      } else if (revoke && subscriptionId) {
         if (!userId) return failRetryable("user_not_found");
         const { error } = await admin
           .from("creem_subscriptions")

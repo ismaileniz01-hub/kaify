@@ -1821,8 +1821,8 @@
   "home.v2.message": "Piši Mayi",
   "home.v2.protein_left": "Danes ostane še {value} g beljakovin. Naj bo naslednji obrok bogat z beljakovinami.",
   "home.v2.protein_done": "Dosegel si današnji cilj beljakovin. Odlično.",
-  "pricing.one_time.button": "Enkratno plačilo · {price}",
-  "checkout.one_time.title": "Enkratno plačilo",
-  "checkout.one_time.note": "Eno plačilo, ne naročnina. Ne podaljša se.",
+  "pricing.one_time.button": "Doživljenjski Premium · {price}",
+  "checkout.one_time.title": "Doživljenjski Premium",
+  "checkout.one_time.note": "Eno plačilo, Premium za vedno. Nikoli se ne podaljša.",
   "checkout.one_time.cta": "Nadaljuj na plačilo"
 }

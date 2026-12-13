@@ -1821,8 +1821,8 @@
   "home.v2.message": "ส่งข้อความหามายา",
   "home.v2.protein_left": "วันนี้เหลือโปรตีนอีก {value} g มื้อถัดไปเน้นโปรตีนนะ",
   "home.v2.protein_done": "ถึงเป้าโปรตีนวันนี้แล้ว เยี่ยมมาก",
-  "pricing.one_time.button": "ชำระครั้งเดียว · {price}",
-  "checkout.one_time.title": "ชำระครั้งเดียว",
-  "checkout.one_time.note": "เป็นการชำระเงินครั้งเดียว ไม่ใช่การสมัครสมาชิก และไม่ต่ออายุ",
+  "pricing.one_time.button": "Premium ตลอดชีพ · {price}",
+  "checkout.one_time.title": "Premium ตลอดชีพ",
+  "checkout.one_time.note": "ชำระครั้งเดียว ใช้ Premium ได้ตลอดชีพ ไม่มีการต่ออายุ",
   "checkout.one_time.cta": "ไปที่การชำระเงิน"
 }

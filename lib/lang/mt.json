@@ -1821,8 +1821,8 @@
   "home.v2.message": "Ikteb lil Maya",
   "home.v2.protein_left": "Fadallek {value} g proteina llum. Agħmel l-ikla li jmiss rikka fil-proteina.",
   "home.v2.protein_done": "Lħaqt l-għan tal-proteina tal-lum. Prosit.",
-  "pricing.one_time.button": "Ħlas ta' darba · {price}",
-  "checkout.one_time.title": "Ħlas ta' darba",
-  "checkout.one_time.note": "Ħlas wieħed, mhux abbonament. Ma jiġġeddidx.",
+  "pricing.one_time.button": "Premium għal għomrok · {price}",
+  "checkout.one_time.title": "Premium għal għomrok",
+  "checkout.one_time.note": "Ħlas wieħed, Premium għal dejjem. Qatt ma jiġġedded.",
   "checkout.one_time.cta": "Kompli għall-ħlas"
 }

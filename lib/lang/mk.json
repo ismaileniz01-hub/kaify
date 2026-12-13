@@ -1821,8 +1821,8 @@
   "home.v2.message": "Пиши ѝ на Маја",
   "home.v2.protein_left": "Денес остануваат {value} г протеин. Следниот оброк нека биде богат со протеин.",
   "home.v2.protein_done": "Ја постигна денешната цел за протеин. Браво.",
-  "pricing.one_time.button": "Еднократно плаќање · {price}",
-  "checkout.one_time.title": "Еднократно плаќање",
-  "checkout.one_time.note": "Едно плаќање, не претплата. Не се обновува.",
+  "pricing.one_time.button": "Доживотен Premium · {price}",
+  "checkout.one_time.title": "Доживотен Premium",
+  "checkout.one_time.note": "Едно плаќање, Premium засекогаш. Никогаш не се обновува.",
   "checkout.one_time.cta": "Продолжи кон плаќање"
 }

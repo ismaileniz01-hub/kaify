@@ -1821,8 +1821,8 @@
   "home.v2.message": "Napisz do Mayi",
   "home.v2.protein_left": "Dziś zostało {value} g białka. Niech następny posiłek będzie bogaty w białko.",
   "home.v2.protein_done": "Osiągnąłeś dzisiejszy cel białka. Świetnie.",
-  "pricing.one_time.button": "Płatność jednorazowa · {price}",
-  "checkout.one_time.title": "Płatność jednorazowa",
-  "checkout.one_time.note": "Jedna płatność, a nie subskrypcja. Nie odnawia się.",
+  "pricing.one_time.button": "Dożywotni Premium · {price}",
+  "checkout.one_time.title": "Dożywotni Premium",
+  "checkout.one_time.note": "Jedna płatność, Premium na zawsze. Nigdy się nie odnawia.",
   "checkout.one_time.cta": "Przejdź do płatności"
 }
