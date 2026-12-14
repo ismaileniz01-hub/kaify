@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   hasActiveSubscription,
+  hasLapsedPlan,
   hasPaidPlan,
   requiresActiveSubscription,
   resolvePostAuthRedirect,
@@ -77,5 +78,16 @@ describe("post-auth-redirect", () => {
     };
     expect(hasPaidPlan(expired)).toBe(false);
     expect(resolvePostAuthRedirect(expired, "/chat/kai")).toBe("/pricing");
+  });
+
+  it("tells a lapsed member apart from someone who never paid", () => {
+    const past = new Date(Date.now() - 86_400_000).toISOString();
+    const future = new Date(Date.now() + 86_400_000).toISOString();
+    const start = "2026-01-01T00:00:00Z";
+    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: past })).toBe(true);
+    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: future })).toBe(false);
+    expect(hasLapsedPlan({ tier: "premium_max", tierStartedAt: start, tierExpiresAt: null })).toBe(false);
+    expect(hasLapsedPlan({ tier: null, tierStartedAt: null })).toBe(false);
+    expect(hasLapsedPlan(null)).toBe(false);
   });
 });

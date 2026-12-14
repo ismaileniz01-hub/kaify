@@ -12,6 +12,8 @@ export const API_ERROR_STATUS = {
   QUOTA_EXCEEDED: 403,
   STEP_UP_REQUIRED: 403,
   NOT_FOUND: 404,
+  /** Sign-in code asked for an address with no confirmed account. */
+  ACCOUNT_NOT_FOUND: 404,
   CONFLICT: 409,
   RATE_LIMITED: 429,
   /** OTP resend before the per-email cooldown elapsed. */

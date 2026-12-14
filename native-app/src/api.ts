@@ -68,6 +68,14 @@ export function profileHasPaidAccess(
   return Number.isFinite(expiresAt) && expiresAt > now;
 }
 
+/** Paid once, but the plan's end date has passed: a lapsed member. */
+export function profilePlanLapsed(
+  profile: NativeProfile | null,
+  now = Date.now(),
+): boolean {
+  return Boolean(profile?.tierStartedAt) && !profileHasPaidAccess(profile, now);
+}
+
 export async function loadProfile(
   bearerToken?: string,
 ): Promise<NativeProfile | null> {

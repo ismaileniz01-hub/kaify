@@ -18,6 +18,7 @@ import {
   type PlanId,
 } from "@/lib/marketing/pricing-plans";
 import styles from "./checkout.module.css";
+import { KaifyMark } from "@/components/brand/KaifyMark";
 
 const KAI_BY_PLAN: Record<PlanId, string> = {
   essential: "/avatars/kai-level-2.webp",
@@ -147,9 +148,8 @@ export function CheckoutPage() {
       ))}
 
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5" aria-label="Kaify Ai">
-          <Image src="/kaify-logo.png" alt="" width={40} height={40} className="rounded-xl shadow-lg shadow-purple-900/50" priority />
-          <span className="text-lg font-bold tracking-wide">Kaify Ai</span>
+        <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="Kaify AI">
+          <KaifyMark size={15} />
         </Link>
         <Link
           href="/pricing"

@@ -13,7 +13,7 @@ import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
 import path from "node:path";
 
-const SRC = "public/kaify-logo.png";
+const SRC = "public/brand/kaify-ai-emblem.png";
 const OUT = "public/icons";
 const THEME_BG = { r: 10, g: 10, b: 10, alpha: 1 }; // #0a0a0a
 

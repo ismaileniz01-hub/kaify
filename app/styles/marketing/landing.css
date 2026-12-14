@@ -214,6 +214,10 @@ html:has(.landing-site) {
   letter-spacing: -0.02em;
 }
 
+.landing-brand {
+  min-height: 2.75rem;
+}
+
 .landing-brand:focus-visible {
   outline: 2px solid var(--k-kai);
   outline-offset: 4px;
@@ -642,8 +646,9 @@ html:has(.landing-site) {
 
 /* Laptop widths: the link row needs the room, so the wordmark steps aside. */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .landing-nav .landing-brand-word {
-    display: none;
+  .landing-nav .landing-brand-word,
+  .landing-nav .kaify-mark__word {
+    display: none !important;
   }
 
   .landing-nav-link {
@@ -652,7 +657,8 @@ html:has(.landing-site) {
 }
 
 @media (max-width: 380px) {
-  .landing-nav .landing-brand-word {
-    display: none;
+  .landing-nav .landing-brand-word,
+  .landing-nav .kaify-mark__word {
+    display: none !important;
   }
 }

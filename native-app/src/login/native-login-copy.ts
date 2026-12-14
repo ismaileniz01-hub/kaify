@@ -52,6 +52,8 @@ type NativeLoginCopy = {
   sessionNotReturned: string;
   handoffFailed: string;
   membershipRequired: string;
+  accountNotFound: string;
+  subscriptionEnded: string;
 };
 
 const EN: NativeLoginCopy = {
@@ -107,6 +109,8 @@ const EN: NativeLoginCopy = {
   sessionNotReturned: "Sign-in finished on the server but the app session did not come back. Please try again.",
   handoffFailed: "Signed in, but the session could not be handed over. Check your internet and try again.",
   membershipRequired: "This app is for members. Create your account and subscribe at kaifyai.org, then sign in here.",
+  accountNotFound: "No Kaify account uses this email, so we didn't send a code. Create your account at kaifyai.org first.",
+  subscriptionEnded: "Your subscription has ended, so we signed you out. Once your payment goes through, sign in again with the same email.",
 };
 
 const TR: NativeLoginCopy = {
@@ -162,6 +166,8 @@ const TR: NativeLoginCopy = {
   sessionNotReturned: "Sunucu girişi tamamladı ama uygulama oturumu dönmedi. Lütfen tekrar dene.",
   handoffFailed: "Giriş tamamlandı ama oturum aktarılamadı. İnternetini kontrol edip tekrar dene.",
   membershipRequired: "Bu uygulama üyeler içindir. Hesabını kaifyai.org’da oluşturup abone ol, sonra buradan giriş yap.",
+  accountNotFound: "Bu e-postayla açılmış bir Kaify hesabı yok, bu yüzden kod göndermedik. Önce kaifyai.org’da hesabını oluştur.",
+  subscriptionEnded: "Aboneliğin sona erdi, bu yüzden oturumunu kapattık. Ödemen yenilenince aynı e-postayla tekrar giriş yapabilirsin.",
 };
 
 export function nativeLoginCopy(lang: LangCode | "tr" | "en"): NativeLoginCopy {
@@ -188,6 +194,8 @@ export function nativeAuthErrorMessage(
       return copy.badResponse;
     case "OTP_RESEND_COOLDOWN":
       return copy.resendCooldown;
+    case "ACCOUNT_NOT_FOUND":
+      return copy.accountNotFound;
     case "RATE_LIMITED":
       return copy.rateLimited;
     case "FORBIDDEN":

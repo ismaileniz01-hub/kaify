@@ -38,6 +38,11 @@ vi.mock("@/lib/auth/send-otp-server", () => ({
   sendAuthEmailOtp: (...args: unknown[]) => sendAuthEmailOtp(...args),
 }));
 
+const lookupConfirmedAccount = vi.fn();
+vi.mock("@/lib/auth/account-lookup-server", () => ({
+  lookupConfirmedAccount: (...args: unknown[]) => lookupConfirmedAccount(...args),
+}));
+
 const validateRecaptcha = vi.fn().mockResolvedValue(true);
 vi.mock("@/lib/api-security", async () => {
   const actual = await vi.importActual<typeof import("@/lib/api-security")>(
@@ -84,6 +89,8 @@ beforeEach(() => {
   vi.stubEnv("NODE_ENV", "test");
   vi.stubEnv("RECAPTCHA_SECRET_KEY", "");
   sendAuthEmailOtp.mockReset();
+  lookupConfirmedAccount.mockReset();
+  lookupConfirmedAccount.mockResolvedValue("found");
   verifyOtp.mockReset();
   validateRecaptcha.mockReset();
   validateRecaptcha.mockResolvedValue(true);
@@ -173,6 +180,55 @@ describe("POST /api/auth/otp/send", () => {
     );
     expect(res.status).toBe(200);
     expect(validateRecaptcha).toHaveBeenCalledWith("web-tok");
+  });
+
+  describe("sign-in intent", () => {
+    const send = (body: Record<string, unknown>) =>
+      otpSendPost(
+        jsonRequest(
+          { email: "Member@Example.com", recaptchaToken: "web-tok", ...body },
+          { origin: "https://kaifyai.org" },
+        ),
+      );
+
+    it("answers ACCOUNT_NOT_FOUND and sends nothing when no confirmed account exists", async () => {
+      lookupConfirmedAccount.mockResolvedValue("missing");
+      const res = await send({ intent: "login" });
+      expect(res.status).toBe(404);
+      const body = (await res.json()) as { error: { code: string } };
+      expect(body.error.code).toBe("ACCOUNT_NOT_FOUND");
+      expect(sendAuthEmailOtp).not.toHaveBeenCalled();
+    });
+
+    it("sends the code when the account exists", async () => {
+      sendAuthEmailOtp.mockResolvedValue({ ok: true });
+      const res = await send({ intent: "login" });
+      expect(res.status).toBe(200);
+      expect(lookupConfirmedAccount).toHaveBeenCalledWith("Member@Example.com");
+      expect(sendAuthEmailOtp).toHaveBeenCalled();
+    });
+
+    it("fails open when the lookup cannot tell", async () => {
+      lookupConfirmedAccount.mockResolvedValue("unknown");
+      sendAuthEmailOtp.mockResolvedValue({ ok: true });
+      const res = await send({ intent: "login" });
+      expect(res.status).toBe(200);
+      expect(sendAuthEmailOtp).toHaveBeenCalled();
+    });
+
+    it("never looks up addresses for sign-up or older clients", async () => {
+      sendAuthEmailOtp.mockResolvedValue({ ok: true });
+      expect((await send({})).status).toBe(200);
+      expect((await send({ intent: "signup" })).status).toBe(200);
+      expect(lookupConfirmedAccount).not.toHaveBeenCalled();
+    });
+
+    it("runs the per-address throttles before the lookup", async () => {
+      enforceOtpTargetRateLimit.mockRejectedValue(new ApiError("RATE_LIMITED", "slow down"));
+      const res = await send({ intent: "login" });
+      expect(res.status).toBe(429);
+      expect(lookupConfirmedAccount).not.toHaveBeenCalled();
+    });
   });
 
   it("skips captcha for exact native origins and returns resendAfterSeconds", async () => {

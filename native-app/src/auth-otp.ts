@@ -127,12 +127,15 @@ export async function sendNativeEmailOtp(
   email: string,
   locale: "tr" | "en" = "en",
 ): Promise<NativeOtpSendSuccess | NativeOtpFailure> {
+  // The store app only signs members in: an address without an account gets
+  // ACCOUNT_NOT_FOUND instead of a code.
   const result = await publicAuthPost<{
     sent: true;
     resendAfterSeconds?: number;
   }>("/api/auth/otp/send", {
     email: email.trim().toLowerCase(),
     locale,
+    intent: "login",
   }, "send");
   if (!result.ok) return result;
   const resendAfterSeconds =

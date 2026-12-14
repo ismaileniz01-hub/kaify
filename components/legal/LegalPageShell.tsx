@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { useLang } from "@/lib/lang-context";
+import { KaifyMark } from "@/components/brand/KaifyMark";
 
 type LegalPageShellProps = {
   title: string;
@@ -31,8 +32,8 @@ export function LegalPageShell({
     <div className="min-h-screen bg-zinc-950 text-zinc-100">
       <header className="border-b border-white/10 bg-zinc-950/90 backdrop-blur">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
-          <Link href="/" className="text-sm text-zinc-400 hover:text-white">
-            ← Kaify Ai
+          <Link href="/" className="text-zinc-300 hover:text-white" aria-label="Kaify AI">
+            <KaifyMark size={12} />
           </Link>
           {/* K-084: wraps instead of overflowing 360px screens. */}
           <nav

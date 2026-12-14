@@ -30,6 +30,20 @@ export function hasPaidPlan(
   return entitlementIsActive(profile);
 }
 
+/**
+ * Paid once, but the plan has run out: the billing webhook stamped a start
+ * date and the end date is behind us. Never-paid accounts are not lapsed.
+ */
+export function hasLapsedPlan(
+  profile: ProfileLike | null | undefined,
+): boolean {
+  if (!profile?.tierStartedAt) return false;
+  return !entitlementIsActive(profile);
+}
+
+/** Login screen notice after a lapsed member was signed out. */
+export const LOGIN_REASON_EXPIRED = "expired";
+
 type PostAuthOptions = {
   /** Store binary: never open website checkout routes. */
   native?: boolean;

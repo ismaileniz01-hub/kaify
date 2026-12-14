@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -10,6 +9,7 @@ import { useLang } from "@/lib/lang-context";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { LandingAccountMenu, useAccountSnapshot } from "./LandingAccountMenu";
 import { LandingLangSelect } from "./LandingLangSelect";
+import { KaifyMark } from "@/components/brand/KaifyMark";
 
 const LINKS = [
   { href: "#about", labelKey: "landing.nav.about" },
@@ -139,11 +139,8 @@ export function LandingNav({
     <header className={`landing-nav ${scrolled || menuOpen ? "landing-nav--scrolled" : ""}`}>
       <div className="landing-container">
         <div className="landing-nav-bar">
-          <Link href="/" className="landing-brand" aria-label="Kaify Ai">
-            <Image src="/kaify-logo.png" alt="" width={48} height={48} priority />
-            <span className="landing-brand-word" aria-hidden>
-              Kaify Ai
-            </span>
+          <Link href="/" className="landing-brand" aria-label="Kaify AI">
+            <KaifyMark size={17} />
           </Link>
 
           <nav aria-label={t("landing.nav.label")} className="landing-nav-links hidden lg:flex">
