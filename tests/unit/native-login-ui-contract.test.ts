@@ -22,7 +22,7 @@ describe("native login UI contract (canonical web parity)", () => {
   });
 
   it("matches canonical web login copy and CTA", () => {
-    expect(login).toContain("Kaify Ai");
+    expect(login).toContain("NativeKaiFrame");
     expect(login).toContain("nativeLoginCopy");
     expect(copy).toContain("4 coaches. One team. Designed for you.");
     expect(copy).toContain("Send login code");

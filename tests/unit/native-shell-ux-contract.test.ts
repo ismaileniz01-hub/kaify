@@ -62,7 +62,7 @@ describe("chrome haptics and 44px targets (wave B)", () => {
       "components/navigation/AppHeader.tsx",
       "app/(app)/welcome/page.tsx",
       "components/notifications/NotificationCenter.tsx",
-      "components/auth/EmailOtpLogin.tsx",
+      "components/auth/KaiEmailLogin.tsx",
       "components/auth/SignupWizard.tsx",
       "native-app/src/login/NativeLoginScreen.tsx",
       "app/(app)/settings/page.tsx",
@@ -109,7 +109,7 @@ describe("wave C+D native UX remaining gaps", () => {
     expect(source("components/auth/SignupWizard.tsx")).toContain(
       "useScrollFocusedInputIntoView",
     );
-    expect(source("components/auth/EmailOtpLogin.tsx")).toContain(
+    expect(source("components/auth/KaiEmailLogin.tsx")).toContain(
       "useScrollFocusedInputIntoView",
     );
     expect(source("app/(app)/settings/contact/page.tsx")).toContain(
@@ -178,12 +178,10 @@ describe("wave E UX locks", () => {
 });
 
 describe("signup legal gate (source contract)", () => {
-  it("blocks web OTP signup until terms are accepted", () => {
-    const login = source("components/auth/EmailOtpLogin.tsx");
-    expect(login).toContain("legalAccepted");
-    expect(login).toContain('t("login.error.legal_required")');
-    expect(login).toMatch(/isSignup && !legalAccepted/);
-    expect(login).toContain("LegalConsentCheckbox");
+  it("web sign-in never creates accounts: it sends sign-in codes only", () => {
+    const login = source("components/auth/KaiEmailLogin.tsx");
+    expect(login).toMatch(/sendEmailLoginCode\([^)]*"login"\)/);
+    expect(login).not.toMatch(/sendEmailLoginCode\([^)]*"signup"/);
   });
 
   it("blocks the signup wizard until terms are accepted", () => {

@@ -4,6 +4,7 @@ import {
   useId,
   useRef,
   useState,
+  type FocusEvent,
   type FormEvent,
 } from "react";
 import {
@@ -29,6 +30,8 @@ import {
   resendButtonLabel,
 } from "../otp-resend-timer";
 import { NativeFitnessWallpaper } from "./NativeFitnessWallpaper";
+import { NativeKaiFrame } from "./NativeKaiFrame";
+import { useKai } from "@/components/kai-stage/KaiStage";
 import { NativeOtpDigitInput } from "./NativeOtpDigitInput";
 import { nativeLoginCopy } from "./native-login-copy";
 import {
@@ -69,9 +72,9 @@ export type NativeLoginScreenProps = {
 
 /**
  * Canonical Kaify login UI for Capacitor (iOS + Android).
- * Visual parity with app/(app)/login + EmailOtpLogin — local Vite shell only.
+ * Same Kai stage as app/(app)/login (see NativeKaiFrame) — local Vite shell only.
  */
-export function NativeLoginScreen({
+function NativeLoginForm({
   mode,
   step,
   email,
@@ -110,6 +113,30 @@ export function NativeLoginScreen({
   const [sendInFlight, setSendInFlight] = useState(false);
   const emailRef = useRef(email);
   emailRef.current = email;
+  const kai = useKai();
+
+  // Kai reacts to what happens in the form.
+  useEffect(() => {
+    if (!error) return;
+    if (error === copy.accountNotFound) kai.react("noAccount");
+    else if (error === copy.subscriptionEnded || error === copy.membershipRequired) kai.react("expired");
+    else kai.react("wrong");
+  }, [copy.accountNotFound, copy.membershipRequired, copy.subscriptionEnded, error, kai]);
+  useEffect(() => {
+    if (step === "code") kai.react("codeSent");
+  }, [kai, step]);
+  const kaiFocus = {
+    onFocusCapture: (e: FocusEvent<HTMLDivElement>) => {
+      const el = e.target as HTMLElement;
+      if (el.closest("[data-otp-code]") || (el as HTMLInputElement).type === "password") kai.react("secretFocus");
+      else if ((el as HTMLInputElement).type === "email") kai.react("emailFocus");
+    },
+    onBlurCapture: (e: FocusEvent<HTMLDivElement>) => {
+      const el = e.target as HTMLElement;
+      if (el.closest("[data-otp-code]") || (el as HTMLInputElement).type === "password") kai.react("secretBlur");
+    },
+    onInputCapture: () => kai.typed(),
+  };
 
   const remaining = remainingResendSeconds(resendAvailableAt, nowTick);
 
@@ -192,6 +219,7 @@ export function NativeLoginScreen({
     if (!canSend || sendInFlight) return;
     if (step === "code" && remaining > 0) return;
     void hapticSelection();
+    kai.react("checking");
     setSendInFlight(true);
     try {
       const result = await onSendCode();
@@ -240,9 +268,7 @@ export function NativeLoginScreen({
 
   if (step === "code") {
     return (
-      <div className="phone-shell login-page" data-testid="native-login">
-        <NativeFitnessWallpaper />
-        <main className="login-page-main">
+      <div className="native-kai-panel" data-testid="native-login" {...kaiFocus}>
           <div className="login-otp-panel login-otp-panel--code">
             <div className="login-otp-heading">
               <h2>{copy.checkEmail}</h2>
@@ -327,31 +353,15 @@ export function NativeLoginScreen({
               </p>
             ) : null}
           </div>
-        </main>
       </div>
     );
   }
 
   return (
-    <div className="phone-shell login-page" data-testid="native-login">
-      <NativeFitnessWallpaper />
-      <main className="login-page-main">
+    <div className="native-kai-panel" data-testid="native-login" {...kaiFocus}>
         <div className="login-hero">
-          <div className="login-logo-wrap">
-            <div className="login-logo-glow" aria-hidden />
-            <img
-              src="./kaify-logo.png"
-              alt="Kaify Ai"
-              width={220}
-              height={220}
-              className="login-logo"
-            />
-          </div>
           <div className="login-hero-copy">
-            <h1>Kaify Ai</h1>
-            <p className="login-subtitle">
-              {copy.subtitle}
-            </p>
+            <h1>{copy.kai.title}</h1>
             {isSignup ? (
               <p className="login-mode-line">
                 {copy.haveAccount}{" "}
@@ -549,8 +559,16 @@ export function NativeLoginScreen({
             </p>
           ) : null}
         </form>
-      </main>
     </div>
+  );
+}
+
+/** Store-app sign-in: the Kai stage around the form. */
+export function NativeLoginScreen(props: NativeLoginScreenProps) {
+  return (
+    <NativeKaiFrame>
+      <NativeLoginForm {...props} />
+    </NativeKaiFrame>
   );
 }
 

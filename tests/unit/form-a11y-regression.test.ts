@@ -7,7 +7,7 @@ const FORMS = [
   "components/onboarding/OnboardingProfileForm.tsx",
   "components/ProfileModal.tsx",
   "components/auth/SignupWizard.tsx",
-  "components/auth/EmailOtpLogin.tsx",
+  "components/auth/KaiEmailLogin.tsx",
   "components/auth/StepUpChallenge.tsx",
 ] as const;
 
@@ -18,9 +18,9 @@ describe("auth/onboarding form a11y (A11Y-006)", () => {
     expect(src).toMatch(/aria-invalid|ariaInvalid/);
   });
 
-  it("EmailOtpLogin no longer mounts a duplicate OTP text input", () => {
+  it("the sign-in card does not mount a duplicate OTP text input", () => {
     const src = readFileSync(
-      join(process.cwd(), "components/auth/EmailOtpLogin.tsx"),
+      join(process.cwd(), "components/auth/KaiEmailLogin.tsx"),
       "utf8",
     );
     expect(src).toContain("OtpDigitInput");
