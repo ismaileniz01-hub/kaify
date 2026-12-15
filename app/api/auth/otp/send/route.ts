@@ -11,6 +11,7 @@ import {
 } from "@/lib/api/rate-guard";
 import { mapGoTrueOtpSendError } from "@/lib/auth/map-otp-send-error";
 import { sendAuthEmailOtp } from "@/lib/auth/send-otp-server";
+import { lookupConfirmedAccount } from "@/lib/auth/account-lookup-server";
 import { shouldSkipOtpCaptchaForNativeOrigin } from "@/lib/native/otp-cors";
 import { SupabaseEnvError } from "@/lib/supabase/env";
 import { otpSendSchema } from "@/lib/validations/auth-otp.schema";
@@ -64,6 +65,18 @@ export const POST = defineRouteRaw(
     } catch (error) {
       if (error instanceof ApiError) return fail(error);
       throw error;
+    }
+
+    // Sign-in screens ask first, so an address without an account gets a
+    // clear answer instead of a code. Runs after captcha and the per-address
+    // throttles, which also bound how fast anyone can probe addresses.
+    if (parsed.data.intent === "login") {
+      const account = await lookupConfirmedAccount(parsed.data.email);
+      if (account === "missing") {
+        return fail(
+          new ApiError("ACCOUNT_NOT_FOUND", "No account uses this email address."),
+        );
+      }
     }
 
     try {

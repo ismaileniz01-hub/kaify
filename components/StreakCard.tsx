@@ -14,6 +14,7 @@ import {
   numberSize,
   type ShareStyle,
 } from "@/lib/streak/share-card";
+import { KaifyMark } from "@/components/brand/KaifyMark";
 
 type StreakCardProps = {
   open: boolean;
@@ -294,8 +295,7 @@ export function StreakCard({
 
             <header className="ssc__top">
               <span className="ssc__brand">
-                <Image src="/kaify-logo.png" alt="" width={22} height={22} unoptimized />
-                Kaify Ai
+                <KaifyMark size={13} />
               </span>
               <span className="ssc__date">{date}</span>
             </header>

@@ -39,24 +39,25 @@ describe("/pricing accessibility (K-128)", () => {
 });
 
 describe("login form (K-129)", () => {
-  const login = read("components/auth/EmailOtpLogin.tsx");
+  const login = read("components/auth/KaiEmailLogin.tsx");
+  const css = read("components/kai-stage/kai-stage.css");
 
   it("both steps are real forms with submit buttons", () => {
     expect(login.match(/<form\s+noValidate/g)?.length).toBe(2);
-    expect(login).toMatch(/type="submit"\s+data-action="password"/);
-    expect(login).toMatch(/submitter\?\.dataset\.action === "password"/);
+    expect(login.match(/type="submit"/g)?.length).toBe(2);
   });
 
   it("moves focus to the error message", () => {
     expect(login).toMatch(/if \(error\) errorRef\.current\?\.focus\(\);/);
-    expect(login.match(/ref=\{errorRef\}/g)?.length).toBe(2);
-    expect(login.match(/tabIndex=\{-1\}/g)?.length).toBeGreaterThanOrEqual(2);
+    expect(login).toMatch(/ref=\{errorRef\}[^>]*role="alert"[^>]*tabIndex=\{-1\}/);
+    // Both steps render the same error box.
+    expect(login.match(/\{errorBox/g)?.length).toBe(2);
   });
 
-  it("inputs are 16 px and helper text is at least 12 px", () => {
-    expect(login).not.toMatch(/bg-transparent text-sm text-white/);
-    expect(login).not.toMatch(/text-\[11px\]/);
-    expect(login).toMatch(/login-otp-back flex min-h-11/);
+  it("inputs are 16 px, helper text at least 12 px, small controls 44 px", () => {
+    expect(css).toMatch(/\.kstage \.f input\{[^}]*font:450 16px/);
+    expect(css).toMatch(/\.kstage \.hint\{[^}]*font-size:12\.5px/);
+    expect(css).toContain(".kstage .backbtn,.kstage .link,.kstage .resend button{min-height:44px}");
   });
 
   it("native checkboxes are 20 px", () => {

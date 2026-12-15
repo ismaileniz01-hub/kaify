@@ -6,6 +6,7 @@ import { nativeScreenFromUrl } from "@/lib/native/deep-links";
 import {
   loadProfile,
   profileHasPaidAccess,
+  profilePlanLapsed,
   type NativeProfile,
 } from "./api";
 import {
@@ -112,7 +113,11 @@ export function App() {
       // Pass bearer explicitly — never wait on WKWebView getSession locks.
       const nextProfile = await loadProfile(accessToken);
       if (!profileHasPaidAccess(nextProfile)) {
-        await rejectNonMember();
+        // Lapsed members hear that the plan ended; they sign in again once
+        // the renewal payment lands.
+        await rejectNonMember(
+          profilePlanLapsed(nextProfile) ? deviceLoginCopy().subscriptionEnded : undefined,
+        );
         return { ok: false as const };
       }
       setProfile(nextProfile);

@@ -9,6 +9,7 @@ export async function sendEmailLoginCode(
   email: string,
   recaptchaToken?: string,
   locale: "tr" | "en" = "en",
+  intent: "login" | "signup" = "signup",
 ): Promise<
   | { ok: true }
   | { ok: false; code: string; message: string; retryAfterSeconds?: number }
@@ -17,6 +18,7 @@ export async function sendEmailLoginCode(
     await apiPost<{ sent: true }>("/api/auth/otp/send", {
       email: email.trim().toLowerCase(),
       locale,
+      intent,
       ...(recaptchaToken ? { recaptchaToken } : {}),
     });
     return { ok: true };

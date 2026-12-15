@@ -1,5 +1,7 @@
 import type { LangCode } from "@/lib/lang-context-types";
 import { detectLangFromNavigator, otpLocaleForLang } from "@/lib/i18n/detect-lang";
+import type { KaiLines } from "@/components/kai-stage/kai-engine";
+import type { KaiStageLabels } from "@/components/kai-stage/KaiStage";
 
 type NativeLoginCopy = {
   checkEmail: string;
@@ -52,6 +54,21 @@ type NativeLoginCopy = {
   sessionNotReturned: string;
   handoffFailed: string;
   membershipRequired: string;
+  accountNotFound: string;
+  subscriptionEnded: string;
+  kai: {
+    title: string;
+    lines: KaiLines;
+    labels: KaiStageLabels;
+    noAccountKicker: string;
+    noAccountTitle: string;
+    expiredKicker: string;
+    expiredTitle: string;
+    noPlanKicker: string;
+    noPlanTitle: string;
+    tryOther: string;
+    otherAccount: string;
+  };
 };
 
 const EN: NativeLoginCopy = {
@@ -107,6 +124,35 @@ const EN: NativeLoginCopy = {
   sessionNotReturned: "Sign-in finished on the server but the app session did not come back. Please try again.",
   handoffFailed: "Signed in, but the session could not be handed over. Check your internet and try again.",
   membershipRequired: "This app is for members. Create your account and subscribe at kaifyai.org, then sign in here.",
+  accountNotFound: "No Kaify account uses this email, so we didn't send a code. Create your account at kaifyai.org first.",
+  subscriptionEnded: "Your subscription has ended, so we signed you out. Once your payment goes through, sign in again with the same email.",
+  kai: {
+    title: "Welcome back.",
+    lines: {
+      hello: "Hi, I'm Kai. Welcome back.",
+      typeEmail: "Type your email, I'll handle the rest.",
+      emailOk: "Got it.",
+      checking: "Let me check…",
+      codeSent: "Found you. Your code is on its way.",
+      notLooking: "I'm not looking.",
+      wrong: "That didn't work. Let's try again.",
+      success: "You're in. Let's go!",
+      noAccount: "I don't know this email. Create your account at kaifyai.org first.",
+      expired: "Your subscription has ended. Once it's renewed, we'll carry on.",
+      signup: "A new teammate! Let's set up your account.",
+      wake: "I'm here! Just resting my eyes.",
+      poke: ["Ready to warm up.", "Alex, Maya, Leo and me. One team."],
+    },
+    labels: { pulse: "PULSE", coaches: "COACHES", online: "online", tagline: "Four coaches. One team.", tap: "TAP TO START", skip: "SKIP" },
+    noAccountKicker: "NO ACCOUNT FOUND",
+    noAccountTitle: "This email isn't registered.",
+    expiredKicker: "SUBSCRIPTION ENDED",
+    expiredTitle: "We miss you.",
+    noPlanKicker: "NO ACTIVE PLAN",
+    noPlanTitle: "Your account has no plan yet.",
+    tryOther: "Try another email",
+    otherAccount: "Sign in with another account",
+  },
 };
 
 const TR: NativeLoginCopy = {
@@ -162,6 +208,35 @@ const TR: NativeLoginCopy = {
   sessionNotReturned: "Sunucu girişi tamamladı ama uygulama oturumu dönmedi. Lütfen tekrar dene.",
   handoffFailed: "Giriş tamamlandı ama oturum aktarılamadı. İnternetini kontrol edip tekrar dene.",
   membershipRequired: "Bu uygulama üyeler içindir. Hesabını kaifyai.org’da oluşturup abone ol, sonra buradan giriş yap.",
+  accountNotFound: "Bu e-postayla açılmış bir Kaify hesabı yok, bu yüzden kod göndermedik. Önce kaifyai.org’da hesabını oluştur.",
+  subscriptionEnded: "Aboneliğin sona erdi, bu yüzden oturumunu kapattık. Ödemen yenilenince aynı e-postayla tekrar giriş yapabilirsin.",
+  kai: {
+    title: "Tekrar hoş geldin.",
+    lines: {
+      hello: "Selam, ben Kai. Tekrar hoş geldin.",
+      typeEmail: "E-postanı yaz, gerisi bende.",
+      emailOk: "Tamamdır.",
+      checking: "Bir bakayım…",
+      codeSent: "Buldum. Kodun yolda.",
+      notLooking: "Bakmıyorum.",
+      wrong: "Olmadı. Bir daha deneyelim.",
+      success: "İçeridesin. Hadi başlayalım!",
+      noAccount: "Bu e-postayı tanımıyorum. Önce kaifyai.org'da hesap açalım.",
+      expired: "Aboneliğin sona ermiş. Yenilenince kaldığımız yerden devam ederiz.",
+      signup: "Yeni bir takım arkadaşı! Hesabını açalım.",
+      wake: "Buradayım! Sadece gözlerimi dinlendiriyordum.",
+      poke: ["Isınmaya hazırım.", "Alex, Maya, Leo ve ben. Tek takım."],
+    },
+    labels: { pulse: "NABIZ", coaches: "KOÇLAR", online: "çevrimiçi", tagline: "Dört koç. Tek takım.", tap: "BAŞLAMAK İÇİN DOKUN", skip: "GEÇ" },
+    noAccountKicker: "HESAP BULUNAMADI",
+    noAccountTitle: "Bu e-posta kayıtlı değil.",
+    expiredKicker: "ABONELİK SONA ERDİ",
+    expiredTitle: "Seni özledik.",
+    noPlanKicker: "AKTİF PLAN YOK",
+    noPlanTitle: "Hesabında henüz bir plan yok.",
+    tryOther: "Başka bir e-posta dene",
+    otherAccount: "Başka bir hesapla giriş yap",
+  },
 };
 
 export function nativeLoginCopy(lang: LangCode | "tr" | "en"): NativeLoginCopy {
@@ -188,6 +263,8 @@ export function nativeAuthErrorMessage(
       return copy.badResponse;
     case "OTP_RESEND_COOLDOWN":
       return copy.resendCooldown;
+    case "ACCOUNT_NOT_FOUND":
+      return copy.accountNotFound;
     case "RATE_LIMITED":
       return copy.rateLimited;
     case "FORBIDDEN":

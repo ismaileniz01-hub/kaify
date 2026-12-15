@@ -40,17 +40,29 @@ test.describe("public smoke", () => {
     await expect(banner).toBeHidden({ timeout: 1_000 });
   });
 
-  test("reduced motion disables page entrance animation", async ({ page }) => {
+  test("reduced motion skips the intro and stills the Kai stage", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/login");
+    await expect(page.locator(".kstage .intro")).toBeHidden();
     const animationName = await page
-      .locator(".phone-shell")
+      .locator(".kstage .kai-breathe")
       .first()
       .evaluate((element) => getComputedStyle(element).animationName);
     expect(animationName).toBe("none");
   });
 
+  test("first visit shows the intro, and skip opens the sign-in card", async ({ page }) => {
+    await page.goto("/login");
+    const skip = page.getByRole("button", { name: /skip|geç/i });
+    await expect(skip).toBeVisible();
+    await skip.click();
+    await expect(page.getByRole("link", { name: /create account|hesap oluştur/i })).toBeVisible();
+    await page.reload();
+    await expect(page.locator(".kstage .intro")).toBeHidden();
+  });
+
   test("in-app navigation exposes immediate route progress", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("kaify.intro.v1", "1"));
     await page.goto("/login");
     const progress = page.locator(".route-progress");
     await expect(progress).toHaveAttribute("aria-hidden", "true");
@@ -60,6 +72,11 @@ test.describe("public smoke", () => {
       await route.continue();
     });
 
+    // Answer the cookie banner first: it sits over the bottom of the card.
+    await page
+      .getByRole("dialog", { name: /cookie|çerez/i })
+      .getByRole("button", { name: /reject|reddet|decline/i })
+      .click();
     await page.getByRole("link", { name: /create account|sign up|kayıt|hesap/i }).click();
     await expect(progress).toHaveAttribute("aria-hidden", "false");
     await expect(page).toHaveURL(/\/signup/);

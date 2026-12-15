@@ -1,0 +1,302 @@
+/* Kai login stage: ported from the approved v5 prototype. Every rule is
+   scoped to .kstage and every keyframe is prefixed ks-, so nothing leaks into
+   the rest of the app. Units: --u is one pixel of the 512x350 Kai artwork. */
+.kstage{
+  --ink-0:#07060b;--line:rgb(220 212 245 / .08);--line-strong:rgb(220 212 245 / .15);
+  --fg-1:#f4f2fa;--fg-2:#a9a4ba;--fg-3:#6f6a80;
+  --accent:#a98bff;--bad:#ff6b70;--alex:#ff5c61;--maya:#3ddc97;--leo:#5aa9ff;--kai:#a98bff;
+  --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.45,0,.2,1);
+--spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
+  --u:.72px;
+  position:relative;min-height:100dvh;overflow:hidden;overflow:clip;isolation:isolate;background:var(--ink-0);color:var(--fg-1);
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.kstage *,.kstage *::before,.kstage *::after{box-sizing:border-box}
+.kstage :where(h1,h2,p){margin:0}
+.kstage .screen{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100dvh;max-width:440px;margin:0 auto;
+  padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.kstage .brand{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:8;min-height:34px;font-size:13px}
+.kstage .card-wrap{margin-top:auto}
+.kstage .foot{margin-top:14px;text-align:center;color:var(--fg-3);font-size:11.5px;line-height:1.55}
+.kstage .foot a{color:var(--fg-2);text-decoration:none}
+.kstage .foot a:hover{color:var(--fg-1)}
+.kstage.pre .foot{opacity:0}.kstage.enter .foot{animation:ks-fadeIn .8s var(--ease) both}
+.kstage .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.kstage :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* ================= background ================= */
+.kstage .sky{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:clip;
+  background:radial-gradient(90% 55% at 50% 30%,rgb(88 48 170 / .40),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgb(40 26 90 / .5),transparent 70%),var(--ink-0)}
+.kstage .sky .spot{position:absolute;left:50%;top:60px;width:520px;height:520px;margin-left:-260px;border-radius:50%;background:radial-gradient(circle,rgb(169 139 255 / .24),rgb(124 58 237 / .07) 45%,transparent 70%);transition:transform 1.2s var(--ease)}
+.kstage .sky .rays{position:absolute;left:50%;top:-90px;width:760px;height:760px;margin-left:-380px;border-radius:50%;opacity:0;
+  background:repeating-conic-gradient(from 0deg,transparent 0deg 9deg,rgb(169 139 255 / .13) 11deg 13deg,transparent 15deg 24deg);
+  -webkit-mask:radial-gradient(circle,#000 10%,transparent 62%);mask:radial-gradient(circle,#000 10%,transparent 62%);transition:opacity 1.2s;animation:ks-turn 60s linear infinite}
+.kstage.win .rays{opacity:1}
+.kstage.win .spot{transform:scale(1.25)}
+@keyframes ks-turn{to{transform:rotate(360deg)}}
+.kstage .grid{position:absolute;inset:0;opacity:.5;background-image:linear-gradient(rgb(169 139 255 / .05) 1px,transparent 1px),linear-gradient(90deg,rgb(169 139 255 / .05) 1px,transparent 1px);
+  background-size:100% 44px,44px 100%;background-position:0 0,center 0;-webkit-mask:radial-gradient(80% 50% at 50% 42%,#000,transparent 75%);mask:radial-gradient(80% 50% at 50% 42%,#000,transparent 75%);animation:ks-gridDrift 30s linear infinite}
+@keyframes ks-gridDrift{to{background-position:0 44px,center 0}}
+.kstage .chart{position:absolute;left:0;right:0;top:28%;height:170px;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.kstage .chart .half{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
+.kstage .chart .half.l{left:0}
+.kstage .chart .half.r{right:0;transform:scaleX(-1)}
+.kstage .chart svg{position:absolute;left:0;top:0;height:100%;width:400%;animation:ks-scroll 28s linear infinite}
+@keyframes ks-scroll{to{transform:translateX(-50%)}}
+.kstage .chart .ln{fill:none;stroke:rgb(169 139 255 / .42);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.kstage .chart .ar{fill:url(#chartFill)}
+.kstage .chart .ln2{fill:none;stroke:rgb(90 169 255 / .22);stroke-width:1;stroke-dasharray:3 5;vector-effect:non-scaling-stroke}
+.kstage.win .chart .ln{stroke:rgb(196 176 255 / .8)}
+.kstage .cursor{position:absolute;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgb(169 139 255 / .35) 30%,rgb(169 139 255 / .35) 70%,transparent)}
+.kstage .cursor.l{left:22%}
+.kstage .cursor.r{right:22%}
+.kstage .cdot{position:absolute;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#e8dcff;box-shadow:0 0 0 3px rgb(169 139 255 / .25),0 0 12px 2px rgb(169 139 255 / .7)}
+.kstage .cdot.l{left:22%}
+.kstage .cdot.r{left:78%}
+.kstage .embers i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#d9c8ff;box-shadow:0 0 6px 2px rgb(169 139 255 / .6);opacity:0;animation:ks-ember var(--d) linear var(--w) infinite}
+@keyframes ks-ember{0%{opacity:0;transform:translate(0,0) scale(.6)}12%{opacity:.85}70%{opacity:.5}100%{opacity:0;transform:translate(var(--x),-560px) scale(1)}}
+.kstage .tele span{position:absolute;font-size:10.5px;font-weight:560;letter-spacing:.04em;color:rgb(220 212 245 / .5);white-space:nowrap;display:flex;align-items:center;gap:6px;opacity:0;animation:ks-tele 5.5s var(--soft) forwards}
+.kstage .tele span i{width:5px;height:5px;border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c)}
+@keyframes ks-tele{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}75%{opacity:.8}100%{opacity:0;transform:translateY(-36px)}}
+.kstage .streak{position:absolute;width:140px;height:1.5px;border-radius:2px;background:linear-gradient(90deg,transparent,rgb(230 220 255 / .9));opacity:0;transform-origin:100% 50%}
+.kstage .streak.go{animation:ks-streak 1.1s var(--soft) forwards}
+.kstage .streak.r{transform-origin:0 50%;background:linear-gradient(270deg,transparent,rgb(230 220 255 / .9))}
+.kstage .streak.r.go{animation:ks-streakR 1.1s var(--soft) forwards}
+@keyframes ks-streakR{0%{opacity:0;transform:translate(0,0) rotate(-18deg) scaleX(.3)}20%{opacity:1}100%{opacity:0;transform:translate(-460px,150px) rotate(-18deg) scaleX(1)}}
+@keyframes ks-streak{0%{opacity:0;transform:translate(0,0) rotate(18deg) scaleX(.3)}20%{opacity:1}100%{opacity:0;transform:translate(460px,150px) rotate(18deg) scaleX(1)}}
+.kstage .grain{position:absolute;inset:0;z-index:40;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.kstage .vignette{position:absolute;inset:0;z-index:39;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgb(0 0 0 / .55))}
+.kstage .lang{font-size:12px;font-weight:560;color:var(--fg-2);letter-spacing:.06em;padding:7px 12px;border-radius:999px;background:rgb(255 255 255 / .04);box-shadow:inset 0 0 0 1px var(--line)}
+.kstage .hud{display:flex;justify-content:space-between;margin-top:14px;margin-bottom:calc(330 * var(--u));position:relative;z-index:0;transition:transform .8s var(--ease)}
+.kstage .chip{display:flex;align-items:center;gap:9px;padding:8px 12px 8px 9px;border-radius:16px;background:rgb(20 17 30 / .55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px var(--line),0 10px 30px -12px #000;animation:ks-bob 6s var(--soft) infinite}
+.kstage .chip:nth-child(2){animation-delay:-3s}
+@keyframes ks-bob{50%{transform:translateY(-4px)}}
+.kstage .chip small{display:block;font-size:9.5px;font-weight:650;letter-spacing:.16em;color:var(--fg-3)}
+.kstage .chip .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1.15;display:flex;align-items:baseline;gap:3px}
+.kstage .chip .v span{font-size:11px;color:var(--fg-2);font-weight:500}
+.kstage .ecg{width:46px;height:26px;overflow:hidden;border-radius:8px;background:rgb(255 92 97 / .08)}
+.kstage .ecg svg{width:92px;height:26px;display:block}
+.kstage .ecg path{fill:none;stroke:var(--alex);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 3px rgb(255 92 97 / .7))}
+.kstage .heart{color:var(--alex);display:inline-block;transform-origin:50% 60%;font-size:12px}
+.kstage .heart.beat{animation:ks-beat .3s var(--ease)}
+@keyframes ks-beat{40%{transform:scale(1.35)}}
+.kstage .week{display:flex;align-items:flex-end;gap:3px;height:26px;padding:3px 5px;border-radius:8px;background:rgb(90 169 255 / .08)}
+.kstage .week i{width:4px;height:var(--h);border-radius:2px;background:rgb(90 169 255 / .45);transform-origin:50% 100%;animation:ks-grow .9s var(--spring) var(--d) both}
+.kstage .week i.today{background:var(--leo);box-shadow:0 0 6px var(--leo);transition:height .8s var(--spring)}
+.kstage .week i.today::after{content:"";display:block;height:100%;border-radius:2px;background:#fff;opacity:0;animation:ks-todayP 2.2s var(--soft) 1.2s infinite}
+@keyframes ks-grow{from{transform:scaleY(0)}}
+@keyframes ks-todayP{50%{opacity:.45}}
+.kstage .pop{animation:ks-popN .5s var(--spring)}
+@keyframes ks-popN{40%{transform:scale(1.35);color:var(--leo)}}
+/* ================= Kai ================= */
+.kstage .card-wrap{position:relative;margin-top:auto}
+.kstage .kai-box{position:absolute;left:50%;width:calc(512 * var(--u));height:calc(350 * var(--u));margin-left:calc(-292 * var(--u));bottom:calc(100% - 12 * var(--u));z-index:1;pointer-events:none}
+.kstage .halo{position:absolute;left:calc(292 * var(--u));top:calc(150 * var(--u));width:0;height:0}
+.kstage .halo svg{position:absolute;left:-180px;top:-180px;width:360px;height:360px;overflow:visible}
+.kstage .halo .r1{fill:none;stroke:rgb(169 139 255 / .10)}
+.kstage .halo .r2{fill:none;stroke:rgb(169 139 255 / .14);stroke-dasharray:2 7;transform-origin:180px 180px;animation:ks-turn 50s linear infinite}
+.kstage .halo .r3{fill:none;stroke:rgb(169 139 255 / .08);stroke-dasharray:1 9}
+.kstage .sweep{position:absolute;left:-90px;top:-90px;width:180px;height:180px;border-radius:50%;box-shadow:0 0 0 1px rgb(169 139 255 / .35),0 0 24px rgb(169 139 255 / .25) inset;opacity:0;animation:ks-ping 4.5s var(--soft) infinite}
+.kstage .sweep.b{animation-delay:2.25s}
+@keyframes ks-ping{0%{opacity:0;transform:scale(.5)}15%{opacity:.8}100%{opacity:0;transform:scale(2.1)}}
+.kstage .orb{position:absolute;left:0;top:0;width:0;height:0;animation:ks-turn var(--t) linear infinite;animation-delay:var(--dl)}
+.kstage .orb i{position:absolute;left:var(--r);top:-3px;width:6px;height:6px;border-radius:50%;background:var(--c);box-shadow:0 0 10px 2px var(--c)}
+.kstage.win .orb{animation-duration:calc(var(--t) / 6)}
+.kstage .kai-pose,.kstage .kai-tilt,.kstage .kai-breathe{position:absolute;inset:0;transform-origin:60% 100%}
+.kstage .kai-pose{transition:transform .9s var(--spring)}
+.kstage .kai-tilt{transition:transform 1.1s var(--ease);transform:rotate(var(--tilt,0deg)) translateX(var(--tx,0px))}
+.kstage .kai-breathe{animation:ks-breathe 4.6s var(--soft) infinite}
+@keyframes ks-breathe{50%{transform:translateY(calc(2 * var(--u))) scale(1.006,.994)}}
+.kstage .kai[data-pose="sleep"] .kai-breathe{animation-duration:6.5s}
+.kstage .kai-art{position:absolute;inset:0;filter:drop-shadow(0 0 .6px rgb(210 190 255 / .5)) drop-shadow(0 24px 40px rgb(0 0 0 / .55))}
+.kstage .kai-art > *{position:absolute;display:block}
+.kstage .k-base,.kstage .k-face{left:0;top:0;width:100%;height:100%}
+.kstage .k-face{overflow:visible}
+.kstage .k-wing{left:0;top:0;width:calc(248 * var(--u));height:calc(380 * var(--u));transform-origin:94.35% 67.9%;transition:transform 1.2s var(--ease)}
+.kstage .k-tail{left:calc(376 * var(--u));top:calc(246 * var(--u));width:calc(126 * var(--u));height:calc(152 * var(--u));transform-origin:58% 96%;animation:ks-tail 3.6s var(--soft) infinite alternate}
+.kstage .k-tail img{width:100%;height:100%;display:block}
+@keyframes ks-tail{from{transform:rotate(-6deg)}to{transform:rotate(7deg)}}
+.kstage .kai.wag .k-tail{animation:ks-wag .32s var(--soft) 5 alternate}
+@keyframes ks-wag{from{transform:rotate(-12deg)}to{transform:rotate(14deg)}}
+.kstage .kai[data-pose="sleep"] .k-tail{animation-duration:7s}
+.kstage .kai.flutter .k-wing{animation:ks-flutter .9s var(--soft)}
+@keyframes ks-flutter{30%{transform:rotate(-5deg) scaleY(1.02)}65%{transform:rotate(2.5deg)}}
+.kstage .kai.flap .k-wing{animation:ks-flap 1.15s var(--soft)}
+@keyframes ks-flap{15%{transform:rotate(-7deg) scaleY(1.03)}32%{transform:rotate(3.5deg) scaleY(.98)}50%{transform:rotate(-7deg) scaleY(1.03)}68%{transform:rotate(3deg)}84%{transform:rotate(-3deg)}}
+.kstage .kai[data-pose="sleep"] .k-wing{transform:rotate(3.5deg)}
+.kstage .kai[data-pose="duck"] .k-wing,.kstage .kai[data-pose="peek"] .k-wing{transform:rotate(2deg)}
+.kstage .kai[data-pose="proud"] .k-wing{transform:rotate(-4deg)}
+.kstage .kai[data-pose="duck"] .kai-pose{transform:translateY(calc(150 * var(--u))) rotate(-2deg)}
+.kstage .kai[data-pose="hidden"] .kai-pose{transform:translateY(calc(330 * var(--u)))}
+.kstage .kai[data-pose="peek"] .kai-pose{transform:translateY(calc(112 * var(--u))) rotate(2deg)}
+.kstage .kai[data-pose="lean"] .kai-pose{transform:translateY(calc(12 * var(--u))) rotate(-1.4deg)}
+.kstage .kai[data-pose="proud"] .kai-pose{transform:translateY(calc(-14 * var(--u))) scale(1.03)}
+.kstage .kai[data-pose="sleep"] .kai-pose{transform:translateY(calc(44 * var(--u))) rotate(3deg);transition-duration:2.4s;transition-timing-function:var(--soft)}
+.kstage .kai.no .kai-breathe{animation:ks-no .7s var(--ease)}
+@keyframes ks-no{20%{transform:translateX(-6px) rotate(-1.6deg)}45%{transform:translateX(5px) rotate(1.3deg)}70%{transform:translateX(-3px)}}
+.kstage .kai.nod .kai-breathe{animation:ks-nod .3s var(--ease)}
+@keyframes ks-nod{50%{transform:translateY(3px) rotate(.4deg)}}
+.kstage .kai.hop .kai-breathe{animation:ks-hop .7s var(--ease)}
+@keyframes ks-hop{30%{transform:translateY(-14px) scale(1.01,.99)}60%{transform:translateY(2px) scale(1.01,.98)}}
+.kstage .kai.startle .kai-breathe{animation:ks-startle .6s var(--ease)}
+@keyframes ks-startle{25%{transform:translateY(-18px) rotate(-1.5deg)}55%{transform:translateY(3px)}}
+/* face (all vector) */
+.kstage .eline{fill:none;stroke:#16051e;stroke-linecap:round;stroke-linejoin:round}
+.kstage .eshade{fill:none;stroke:#3b1350;stroke-width:7;opacity:.32}
+.kstage .brow{fill:none;stroke:#1a0724;stroke-width:2.3;stroke-linecap:round;opacity:0;transition:opacity .25s}
+.kstage .kai[data-brows="worried"] .brow.w,.kstage .kai[data-brows="focus"] .brow.f{opacity:.85}
+.kstage .blush{fill:#ff8cc0;opacity:0;transition:opacity .5s;filter:blur(1.6px)}
+.kstage .kai[data-blush="on"] .blush{opacity:.6}
+.kstage .lip{fill:none;stroke:#17061e;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.kstage .mouth{fill:#2b0b2f;stroke:#17061e;stroke-width:1.7;stroke-linejoin:round}
+.kstage .tongue{fill:#d8698d}
+.kstage .fang{fill:#fbf6ff;stroke:#17061e;stroke-width:.6;stroke-linejoin:round}
+.kstage .gem{position:absolute;left:calc(325 * var(--u) - 26px);top:calc(289 * var(--u) - 26px);width:52px;height:52px;border-radius:50%;
+  background:radial-gradient(circle,rgb(214 255 250 / .95),rgb(120 220 230 / .45) 30%,rgb(169 139 255 / .15) 55%,transparent 70%);mix-blend-mode:screen;opacity:.35;animation:ks-gem 4s var(--soft) infinite}
+@keyframes ks-gem{50%{opacity:.7;transform:scale(1.15)}}
+.kstage .kai.glow .gem{animation:ks-gemPop 1.2s var(--ease)}
+@keyframes ks-gemPop{30%{opacity:1;transform:scale(2)}}
+.kstage .smoke{left:calc(334 * var(--u));top:calc(166 * var(--u));width:0;height:0}
+.kstage .smoke i{position:absolute;left:-8px;top:-8px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle,rgb(235 228 255 / .55),transparent 70%);opacity:0}
+.kstage .smoke.go i{animation:ks-smoke 1.6s var(--ease) forwards}
+.kstage .smoke.go i:nth-child(2){animation-delay:.12s}
+.kstage .smoke.go i:nth-child(3){animation-delay:.26s}
+@keyframes ks-smoke{0%{opacity:0;transform:translate(0,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x,18px),-46px) scale(2.6)}}
+.kstage .smoke i:nth-child(2){--x:6px}
+.kstage .smoke i:nth-child(3){--x:28px}
+.kstage .kai-hit{position:absolute;left:calc(230 * var(--u));top:calc(20 * var(--u));width:calc(180 * var(--u));height:calc(200 * var(--u));pointer-events:auto;cursor:pointer;border-radius:50%}
+.kstage .paws{position:absolute;left:50%;top:0;width:calc(512 * var(--u));margin-left:calc(-292 * var(--u));z-index:3;pointer-events:none;transition:opacity .5s,transform .8s var(--spring)}
+.kstage .paws.away{opacity:0;transform:translateY(-14px)}
+.kstage .paw{position:absolute;top:calc(-9 * var(--u));height:calc(52 * var(--u));transform-origin:50% 0;transition:transform .7s var(--spring);-webkit-mask:linear-gradient(transparent,#000 7px);mask:linear-gradient(transparent,#000 7px)}
+.kstage .paw img{width:100%;height:100%;display:block;filter:drop-shadow(0 5px 5px rgb(0 0 0 / .6))}
+.kstage .paw.l{left:calc(236 * var(--u));width:calc(72 * var(--u))}
+.kstage .paw.r{left:calc(322 * var(--u));width:calc(82 * var(--u))}
+.kstage .paws .shade{position:absolute;top:0;left:calc(226 * var(--u));width:calc(190 * var(--u));height:44px;background:radial-gradient(50% 60% at 50% 0,rgb(0 0 0 / .45),transparent);border-radius:50%}
+.kstage .paw.tap{animation:ks-tap .26s var(--ease)}
+@keyframes ks-tap{45%{transform:translateY(-4px) rotate(-2deg)}}
+.kstage .paws.grip .paw{transform:translateY(2px) scaleY(.95)}
+.kstage .paws.lift .paw.l{transform:translateY(-9px) rotate(-8deg)}
+.kstage .paws.lift .paw.r{transform:translateY(-9px) rotate(8deg)}
+.kstage .zz{position:absolute;left:calc(50% + 62px);bottom:calc(100% + 150px);z-index:5;pointer-events:none;color:var(--fg-3);font-weight:500}
+.kstage .zz span{position:absolute;opacity:0}
+.kstage.sleeping .zz span{animation:ks-zz 3s var(--soft) infinite}
+.kstage .zz span:nth-child(2){animation-delay:1s!important;font-size:15px}
+.kstage .zz span:nth-child(3){animation-delay:2s!important;font-size:19px}
+@keyframes ks-zz{0%{opacity:0;transform:translate(0,0)}30%{opacity:.9}100%{opacity:0;transform:translate(22px,-40px)}}
+.kstage .say{position:absolute;z-index:6;left:calc(50% + 58px);right:0;bottom:calc(100% + 128px);padding:10px 12px 11px;border-radius:16px 16px 16px 4px;
+  background:rgb(22 19 32 / .72);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:inset 0 0 0 1px var(--line-strong),0 16px 30px -12px rgb(0 0 0 / .8);font-size:13px;line-height:1.35;font-weight:450;
+  transform-origin:0 100%;transform:translateY(6px) scale(.96);opacity:0;transition:transform .5s var(--ease),opacity .3s}
+.kstage .say b{display:block;font-size:10px;font-weight:650;letter-spacing:.2em;color:var(--accent);margin-bottom:3px}
+.kstage .say.on{transform:none;opacity:1}
+/* ================= card ================= */
+.kstage .card{position:relative;z-index:2;border-radius:26px;padding:44px 18px 16px;background:linear-gradient(180deg,rgb(30 26 44 / .92),rgb(16 14 22 / .96));-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .09),inset 0 0 0 1px var(--line),0 -10px 40px -10px rgb(0 0 0 / .6),0 40px 70px -30px #000}
+.kstage .card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgb(200 180 255 / .55),transparent)}
+.kstage .card.shake{animation:ks-shake .5s var(--ease)}
+@keyframes ks-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.kstage.pre .card-wrap,.kstage.pre .hud,.kstage.pre .brand,.kstage.pre .legal{opacity:0}
+.kstage.enter .card{animation:ks-cardIn .9s var(--ease) both}
+.kstage.enter .hud .chip{animation:ks-chipIn .8s var(--ease) both,ks-bob 6s var(--soft) 1s infinite}
+.kstage.enter .hud .chip:nth-child(2){animation-delay:.12s,-2s}
+.kstage.enter .brand,.kstage.enter .legal{animation:ks-fadeIn .8s var(--ease) both}
+@keyframes ks-cardIn{from{opacity:0;transform:translateY(40px) scale(.97)}}
+@keyframes ks-chipIn{from{opacity:0;transform:translateY(-10px)}}
+@keyframes ks-fadeIn{from{opacity:0}}
+.kstage .title h2{font-size:27px;line-height:1.08;font-weight:620;letter-spacing:-.04em}
+.kstage .title p{margin-top:7px;color:var(--fg-2);font-size:14.5px;line-height:1.45}
+.kstage .f{position:relative;margin-top:16px;height:58px;border-radius:15px;background:rgb(255 255 255 / .035);box-shadow:inset 0 0 0 1px var(--line-strong);transition:box-shadow .25s,background .25s}
+.kstage .f:focus-within{background:rgb(255 255 255 / .055);box-shadow:inset 0 0 0 1.5px rgb(169 139 255 / .9),0 0 0 4px rgb(169 139 255 / .12)}
+.kstage .f.err{box-shadow:inset 0 0 0 1.5px var(--bad),0 0 0 4px rgb(255 107 112 / .1)}
+.kstage .f label{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--fg-3);font-size:15.5px;pointer-events:none;transform-origin:0 50%;transition:transform .35s var(--ease),color .2s}
+.kstage .f input{position:absolute;inset:0;width:100%;padding:21px 48px 5px 16px;border:0;background:none;outline:none;color:var(--fg-1);border-radius:15px;font:450 16px var(--font);letter-spacing:-.01em;caret-color:var(--accent)}
+.kstage .f input:focus + label,.kstage .f input:not(:placeholder-shown) + label{transform:translateY(-18px) scale(.76);color:var(--fg-2)}
+.kstage .f .ok{position:absolute;right:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--maya);opacity:0;transform:scale(.6);transition:transform .5s var(--spring),opacity .2s}
+.kstage .f.valid .ok{opacity:1;transform:none}
+.kstage .f .eye{position:absolute;right:6px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:var(--fg-2);cursor:pointer;border-radius:12px}
+.kstage .hint{min-height:16px;margin:7px 2px 0;font-size:12.5px;color:var(--bad);opacity:0;transform:translateY(-3px);transition:.25s var(--ease)}
+.kstage .hint.on{opacity:1;transform:none}
+.kstage .cta{position:relative;width:100%;height:56px;margin-top:4px;border:0;border-radius:15px;cursor:pointer;overflow:hidden;background:linear-gradient(180deg,#fbfaff,#e6e1f5);color:#0c0a12;font:600 15.5px var(--font);letter-spacing:-.015em;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:inset 0 1px 0 #fff,0 1px 0 rgb(0 0 0 / .4),0 14px 34px -14px rgb(169 139 255 / .55);transition:transform .16s var(--ease),filter .25s}
+.kstage .cta::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255 / .9) 50%,transparent 65%);transform:translateX(-120%);animation:ks-shine 5.5s var(--soft) 2s infinite}
+@keyframes ks-shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.kstage .cta:active{transform:scale(.975)}
+.kstage .cta:disabled{filter:brightness(.55);cursor:default}
+.kstage .cta:disabled::after{display:none}
+.kstage .cta .arrow{transition:transform .35s var(--ease)}
+.kstage .cta:hover .arrow{transform:translateX(3px)}
+.kstage .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgb(12 10 18 / .2);border-top-color:#0c0a12;animation:ks-sp .7s linear infinite}
+@keyframes ks-sp{to{transform:rotate(360deg)}}
+.kstage .link{border:0;background:none;color:var(--fg-2);font:520 14px var(--font);cursor:pointer;padding:10px 4px;transition:color .2s}
+.kstage .link:hover{color:var(--fg-1)}
+.kstage .alt{display:flex;justify-content:center;margin-top:4px}
+.kstage .join{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding-top:12px;border-top:1px solid var(--line)}
+.kstage .join span{color:var(--fg-3);font-size:13.5px}
+.kstage .join a{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 15px;border-radius:999px;color:var(--fg-1);text-decoration:none;font:560 14px var(--font);background:rgb(169 139 255 / .1);box-shadow:inset 0 0 0 1px rgb(169 139 255 / .35);transition:background .25s,box-shadow .25s,transform .16s var(--ease)}
+.kstage .join a:hover{background:rgb(169 139 255 / .18);box-shadow:inset 0 0 0 1px rgb(169 139 255 / .6)}
+.kstage .join a:active{transform:scale(.96)}
+.kstage .join a svg{transition:transform .3s var(--ease)}
+.kstage .join a:hover svg{transform:translate(2px,-2px)}
+.kstage .step{animation:ks-stepIn .55s var(--ease)}
+@keyframes ks-stepIn{from{opacity:0;transform:translateY(8px);filter:blur(4px)}}
+.kstage .backbtn{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--fg-2);font:520 13.5px var(--font);cursor:pointer;padding:0;margin-bottom:12px}
+.kstage .mail{color:var(--fg-1);font-weight:520}
+.kstage .otp{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}
+.kstage .otp input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;clip-path:inset(50%);border:0;background:transparent;color:transparent;font-size:16px;pointer-events:none}
+.kstage .cell{height:58px;border-radius:14px;background:rgb(255 255 255 / .035);box-shadow:inset 0 0 0 1px var(--line-strong);display:grid;place-items:center;font-size:24px;font-weight:540;font-variant-numeric:tabular-nums;transition:box-shadow .2s,background .2s}
+.kstage .cell.cur{box-shadow:inset 0 0 0 1.5px rgb(169 139 255 / .9),0 0 0 4px rgb(169 139 255 / .12)}
+.kstage .cell.cur:empty::after{content:"";width:1.5px;height:22px;background:var(--accent);animation:ks-bl 1s steps(1) infinite}
+@keyframes ks-bl{50%{opacity:0}}
+.kstage .cell.filled{background:rgb(255 255 255 / .06)}
+.kstage .cell.in{animation:ks-cin .32s var(--ease)}
+@keyframes ks-cin{from{transform:translateY(4px);opacity:.3}}
+.kstage .otp.err .cell{box-shadow:inset 0 0 0 1.5px var(--bad);animation:ks-shake .5s var(--ease)}
+.kstage .resend{margin-top:12px;text-align:center;color:var(--fg-3);font-size:13px}
+.kstage .resend button{border:0;background:none;color:var(--fg-1);font:540 13px var(--font);cursor:pointer}
+.kstage .notice{text-align:center}
+.kstage .notice .k{font-size:11px;font-weight:650;letter-spacing:.24em;color:var(--accent)}
+.kstage .notice .k.warn{color:#ffb86b}
+.kstage .notice h2{margin-top:8px;font-size:26px;font-weight:620;letter-spacing:-.04em}
+.kstage .notice p{margin:8px 4px 18px;color:var(--fg-2);font-size:14px;line-height:1.5}
+.kstage a.cta{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+@keyframes ks-chipC{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* ================= intro ================= */
+.kstage .intro{position:absolute;inset:0;z-index:80;background:radial-gradient(60% 40% at 50% 46%,#120d22,#040308 70%);display:none;overflow:hidden;cursor:pointer}
+.kstage .intro.on{display:block}
+.kstage .intro .bloom{position:absolute;left:50%;top:46%;width:520px;height:520px;margin:-260px 0 0 -260px;border-radius:50%;background:radial-gradient(circle,rgb(169 139 255 / .35),rgb(124 58 237 / .08) 40%,transparent 68%);opacity:0;transform:scale(.6)}
+.kstage .intro .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff,rgb(220 205 255 / .6) 18%,transparent 55%);opacity:0;pointer-events:none}
+.kstage .intro .shock{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-shadow:0 0 0 1.5px rgb(220 205 255 / .8),0 0 30px rgb(169 139 255 / .6);opacity:0}
+.kstage .idots{position:absolute;left:50%;top:46%;width:0;height:0}
+.kstage .idots i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c),inset 0 0 3px rgb(255 255 255 / .7);opacity:0}
+.kstage .intro.wait .idots i:nth-child(1){transform:translateX(-39px)}
+.kstage .intro.wait .idots i:nth-child(2){transform:translateX(-13px)}
+.kstage .intro.wait .idots i:nth-child(3){transform:translateX(13px)}
+.kstage .intro.wait .idots i:nth-child(4){transform:translateX(39px)}
+.kstage .intro.wait .idots i{opacity:1;animation:ks-idle 2.4s var(--soft) infinite;animation-delay:var(--wd)}
+@keyframes ks-idle{50%{filter:brightness(1.5);box-shadow:0 0 22px 6px var(--c),inset 0 0 3px rgb(255 255 255 / .7)}}
+.kstage .iword{position:absolute;left:0;right:0;top:46%;margin-top:-18px;text-align:center;font-size:28px;white-space:nowrap;font-weight:620;letter-spacing:.34em;padding-left:.34em;color:var(--fg-1)}
+.kstage .iword span{display:inline-block;opacity:0}
+.kstage .iword .sp{width:.3em}
+.kstage .iword .ai{background:linear-gradient(100deg,#d9ccff,#a98bff 45%,#7cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
+.kstage .itag{position:absolute;left:0;right:0;top:46%;margin-top:28px;text-align:center;font-size:13.5px;color:var(--fg-2);letter-spacing:.02em;opacity:0}
+.kstage .iglyph{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-86px 0 0 -20px;opacity:0;overflow:visible;filter:drop-shadow(0 0 8px rgb(169 139 255 / .6))}
+.kstage .itap{position:absolute;left:0;right:0;top:46%;margin-top:64px;text-align:center;font-size:13px;font-weight:520;letter-spacing:.16em;color:var(--fg-2);opacity:0;transition:opacity .6s}
+.kstage .intro.wait .itap{opacity:1;animation:ks-tapP 2.4s var(--soft) infinite}
+@keyframes ks-tapP{50%{opacity:.35}}
+.kstage .iskip{position:absolute;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));min-height:44px;min-width:64px;border:0;background:rgb(255 255 255 / .05);box-shadow:inset 0 0 0 1px var(--line);color:var(--fg-3);font:540 12px var(--font);letter-spacing:.1em;padding:8px 13px;border-radius:999px;cursor:pointer}
+@media (max-height:740px){.kstage{--u:.6px}.kstage .hud{display:none}.kstage .brand{margin-bottom:calc(340 * var(--u))}.kstage .say{bottom:calc(100% + 104px)}}
+@media (prefers-reduced-motion:reduce){.kstage *,.kstage *::before,.kstage *::after{animation:none!important;transition-duration:.01ms!important}}
+.kstage .week i.coach{background:var(--c);box-shadow:0 0 6px var(--c);opacity:.75}
+.kstage.win .week i.coach{animation:ks-grow .9s var(--spring) both,ks-todayP 1.2s var(--soft) infinite}
+.kstage .kotp{margin-top:18px}
+.kstage .kotp .otp-digit-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;width:100%}
+.kstage .kotp .otp-digit-cell{width:100%;min-width:0;height:58px;padding:0;border:0;border-radius:14px;background:rgb(255 255 255 / .035);box-shadow:inset 0 0 0 1px var(--line-strong);
+  text-align:center;font:540 24px/1 inherit;font-variant-numeric:tabular-nums;color:var(--fg-1);caret-color:var(--accent);outline:none;transition:box-shadow .2s,background .2s}
+.kstage .kotp .otp-digit-cell:focus{box-shadow:inset 0 0 0 1.5px rgb(169 139 255 / .9),0 0 0 4px rgb(169 139 255 / .12)}
+.kstage .kotp .otp-digit-cell--filled{background:rgb(255 255 255 / .06)}
+.kstage .card.shake .kotp .otp-digit-cell{box-shadow:inset 0 0 0 1.5px var(--bad)}
+.kstage .card .title h2,.kstage .card .notice h2{color:var(--fg-1)}
+.kstage .card button,.kstage .card input,.kstage .card a{font-family:inherit}
+.kstage .resend button:disabled{opacity:.5}
+/* 44 px touch targets for the small text controls */
+.kstage .backbtn,.kstage .link,.kstage .resend button{min-height:44px}

@@ -208,9 +208,15 @@ describe("Creem webhook entitlement", () => {
     await handleCreemEvent(event("subscription.active", subscription("active")));
     await handleCreemEvent(event("subscription.scheduled_cancel", subscription("scheduled_cancel")));
     expect(table("profiles").find((p) => p.id === USER)?.tier).toBe("pro");
+    const row = table("profiles").find((p) => p.id === USER) as Record<string, unknown>;
+    row.tier_started_at = "2026-11-01T00:00:00.000Z";
 
     await handleCreemEvent(event("subscription.canceled", subscription("canceled")));
-    expect(table("profiles").find((p) => p.id === USER)?.tier).toBeNull();
+    const after = table("profiles").find((p) => p.id === USER) as Record<string, unknown>;
+    expect(after.tier).toBeNull();
+    expect(after.tier_expires_at).toBeNull();
+    // Kept on purpose: the app reads it as "paid once" and signs the member out.
+    expect(after.tier_started_at).toBe("2026-11-01T00:00:00.000Z");
   });
 
   it("does not let an older event undo a newer state", async () => {

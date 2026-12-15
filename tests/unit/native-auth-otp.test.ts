@@ -48,7 +48,7 @@ describe("native Kaify OTP client (resend contract)", () => {
     const body = JSON.parse(
       (fetchMock.mock.calls[0][1] as { body: string }).body,
     );
-    expect(body).toEqual({ email: "user@example.com", locale: "en" });
+    expect(body).toEqual({ email: "user@example.com", locale: "en", intent: "login" });
     expect(body.recaptchaToken).toBeUndefined();
     expect(body.recaptchaEnterpriseToken).toBeUndefined();
   });
@@ -177,5 +177,28 @@ describe("native Kaify OTP client (resend contract)", () => {
       refreshToken: "refresh",
       handoffTicket: "t1",
     });
+  });
+});
+
+describe("native sign-in only asks for codes on member addresses", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("sends intent login and explains a missing account", async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: false,
+      status: 404,
+      headers: new Headers(),
+      json: async () => ({
+        success: false,
+        error: { code: "ACCOUNT_NOT_FOUND", message: "No account" },
+      }),
+    });
+    vi.stubGlobal("fetch", fetchMock);
+
+    const result = await sendNativeEmailOtp("new@example.com");
+    const body = JSON.parse(String(fetchMock.mock.calls[0][1].body)) as { intent?: string };
+    expect(body.intent).toBe("login");
+    expect(result).toMatchObject({ ok: false, code: "ACCOUNT_NOT_FOUND" });
+    if (!result.ok) expect(result.message).toMatch(/kaifyai\.org/);
   });
 });

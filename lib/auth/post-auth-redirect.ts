@@ -1,15 +1,13 @@
 import type { SubscriptionTier } from "@/lib/types/database.types";
 import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
-import { entitlementIsActive } from "@/lib/billing/entitlement";
+import { entitlementIsActive, planEndIsLive } from "@/lib/billing/entitlement-window";
 
 export function hasActiveSubscription(
   tier: SubscriptionTier | null | undefined,
   tierExpiresAt?: string | null,
 ): boolean {
   if (tier == null) return false;
-  if (!tierExpiresAt) return true;
-  const expiresAt = Date.parse(tierExpiresAt);
-  return Number.isFinite(expiresAt) && expiresAt > Date.now();
+  return planEndIsLive(tierExpiresAt);
 }
 
 type ProfileLike = {
@@ -29,6 +27,22 @@ export function hasPaidPlan(
   }
   return entitlementIsActive(profile);
 }
+
+/**
+ * Paid once, but the plan is over: billing stamped a start date, and either
+ * the canceled/expired webhook revoked the tier (it keeps the start date) or
+ * the end date passed the renewal grace. Never-paid accounts are not lapsed.
+ * A plan that renews on time never shows up here.
+ */
+export function hasLapsedPlan(
+  profile: ProfileLike | null | undefined,
+): boolean {
+  if (!profile?.tierStartedAt) return false;
+  return !entitlementIsActive(profile);
+}
+
+/** Login screen notice after a lapsed member was signed out. */
+export const LOGIN_REASON_EXPIRED = "expired";
 
 type PostAuthOptions = {
   /** Store binary: never open website checkout routes. */

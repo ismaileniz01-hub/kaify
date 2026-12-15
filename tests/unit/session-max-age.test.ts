@@ -14,7 +14,7 @@ function jwt(payload: object): string {
   return `${b64({ alg: "HS256" })}.${b64(payload)}.sig`;
 }
 
-describe("35-day sign-in window", () => {
+describe("30-day sign-in window", () => {
   const now = Date.UTC(2026, 8, 26);
 
   it("reads the earliest amr timestamp as the sign-in time", () => {
@@ -27,9 +27,9 @@ describe("35-day sign-in window", () => {
     expect(sessionAuthenticatedAtMs(token)).toBe(now - 3600 * 1000);
   });
 
-  it("rejects sessions older than 35 days and keeps younger ones", () => {
-    const young = jwt({ amr: [{ method: "otp", timestamp: (now - 34 * DAY_MS) / 1000 }] });
-    const old = jwt({ amr: [{ method: "otp", timestamp: (now - 36 * DAY_MS) / 1000 }] });
+  it("rejects sessions older than 30 days and keeps younger ones", () => {
+    const young = jwt({ amr: [{ method: "otp", timestamp: (now - 29 * DAY_MS) / 1000 }] });
+    const old = jwt({ amr: [{ method: "otp", timestamp: (now - 31 * DAY_MS) / 1000 }] });
     expect(isSessionPastMaxAge(young, now)).toBe(false);
     expect(isSessionPastMaxAge(old, now)).toBe(true);
   });

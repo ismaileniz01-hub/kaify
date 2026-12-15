@@ -1,22 +1,13 @@
 import { ApiError } from "@/lib/api/errors";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import type { SubscriptionTier } from "@/lib/types/database.types";
 
-export type EntitlementSnapshot = {
-  tier?: SubscriptionTier | null;
-  tierStartedAt?: string | null;
-  tierExpiresAt?: string | null;
-};
-
-export function entitlementIsActive(
-  entitlement: EntitlementSnapshot | null | undefined,
-  nowMs: number = Date.now(),
-): boolean {
-  if (!entitlement?.tier || !entitlement.tierStartedAt) return false;
-  if (!entitlement.tierExpiresAt) return true;
-  const expiresAt = Date.parse(entitlement.tierExpiresAt);
-  return Number.isFinite(expiresAt) && expiresAt > nowMs;
-}
+export {
+  entitlementIsActive,
+  planEndIsLive,
+  RENEWAL_GRACE_MS,
+  type EntitlementSnapshot,
+} from "./entitlement-window";
+import { entitlementIsActive } from "./entitlement-window";
 
 export async function assertActiveEntitlement(userId: string): Promise<void> {
   const admin = createAdminSupabaseClient();

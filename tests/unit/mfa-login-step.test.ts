@@ -26,8 +26,8 @@ describe("MFA step after first-factor sign-in", () => {
   });
 
   it("the login form checks it before any API call that needs the session", () => {
-    const src = readFileSync("components/auth/EmailOtpLogin.tsx", "utf8");
-    const goAfterAuth = src.slice(src.indexOf("const goAfterAuth = useCallback"));
+    const src = readFileSync("components/auth/KaiEmailLogin.tsx", "utf8");
+    const goAfterAuth = src.slice(src.indexOf("const afterAuth = useCallback"));
     const check = goAfterAuth.indexOf("needsMfaStepAfterSignIn(");
     expect(check).toBeGreaterThan(-1);
     expect(goAfterAuth.indexOf('router.replace("/login/mfa")')).toBeGreaterThan(check);

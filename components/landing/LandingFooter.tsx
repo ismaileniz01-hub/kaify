@@ -1,9 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useLang } from "@/lib/lang-context";
 import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
+import { KaifyMark } from "@/components/brand/KaifyMark";
 
 export function LandingFooter() {
   const { t } = useLang();
@@ -13,11 +13,8 @@ export function LandingFooter() {
       <div className="landing-container">
         <div className="landing-footer-top">
           <div className="landing-footer-intro">
-            <Link href="/" className="landing-brand" aria-label="Kaify Ai">
-              <Image src="/kaify-logo.png" alt="" width={48} height={48} />
-              <span className="landing-brand-word" aria-hidden>
-                Kaify Ai
-              </span>
+            <Link href="/" className="landing-brand" aria-label="Kaify AI">
+              <KaifyMark size={17} />
             </Link>
             <p>{t("landing.hero.eyebrow")}</p>
           </div>
@@ -41,7 +38,7 @@ export function LandingFooter() {
       </div>
 
       <span className="landing-footer-word" aria-hidden data-footer-word>
-        {"Kaify".split("").map((letter, i) => (
+        {"Kaify AI".split("").map((letter, i) => (
           <span key={i} className="landing-footer-letter">
             {letter}
           </span>
@@ -49,7 +46,7 @@ export function LandingFooter() {
       </span>
 
       <div className="landing-container landing-footer-bottom">
-        <span>Kaify Ai © 2026</span>
+        <span>Kaify AI © 2026</span>
       </div>
     </footer>
   );

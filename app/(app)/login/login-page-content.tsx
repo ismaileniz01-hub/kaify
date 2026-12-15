@@ -1,10 +1,10 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
-import { AuthModeToggle } from "@/components/auth/AuthModeToggle";
-import { EmailOtpLogin } from "@/components/auth/EmailOtpLogin";
+import Link from "next/link";
+import { useEffect, useMemo } from "react";
+import { KaiEmailLogin } from "@/components/auth/KaiEmailLogin";
+import { KaiStage, type KaiStageLabels } from "@/components/kai-stage/KaiStage";
+import type { KaiLines } from "@/components/kai-stage/kai-engine";
 import { useLang } from "@/lib/lang-context";
 import type { AuthMode } from "@/lib/auth/safe-redirect";
 import { captureReferralFromUrl } from "@/lib/referral";
@@ -14,13 +14,14 @@ import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 type LoginPageContentProps = {
   mode: AuthMode;
   redirectTo: string;
+  /** Signed out because the plan ran out: open on the expiry notice. */
+  expired?: boolean;
 };
 
-export function LoginPageContent({ mode, redirectTo }: LoginPageContentProps) {
+export function LoginPageContent({ mode, redirectTo, expired = false }: LoginPageContentProps) {
   const { t } = useLang();
   const native = useNativeApp();
   useKeyboardOffset();
-  const [step, setStep] = useState<"email" | "code">("email");
 
   useEffect(() => {
     captureReferralFromUrl(window.location.search);
@@ -34,60 +35,54 @@ export function LoginPageContent({ mode, redirectTo }: LoginPageContentProps) {
     window.location.replace(q ? `/signup?${q}` : "/signup");
   }, [mode, native, redirectTo]);
 
-  const subtitle = t("login.subtitle");
+  const lines = useMemo<KaiLines>(
+    () => ({
+      hello: t("login.kai.hello"),
+      typeEmail: t("login.kai.type_email"),
+      emailOk: t("login.kai.email_ok"),
+      checking: t("login.kai.checking"),
+      codeSent: t("login.kai.code_sent"),
+      notLooking: t("login.kai.not_looking"),
+      wrong: t("login.kai.wrong"),
+      success: t("login.kai.success"),
+      noAccount: t("login.kai.no_account_say"),
+      expired: t("login.kai.expired_say"),
+      signup: t("login.kai.signup_say"),
+      wake: t("login.kai.wake"),
+      poke: [t("login.kai.poke1"), t("login.kai.poke2")],
+    }),
+    [t],
+  );
+
+  const labels = useMemo<KaiStageLabels>(
+    () => ({
+      pulse: t("login.kai.hud_pulse"),
+      coaches: t("login.kai.hud_coaches"),
+      online: t("login.kai.hud_online"),
+      tagline: t("login.kai.intro_tagline"),
+      tap: t("login.kai.intro_tap"),
+      skip: t("login.kai.intro_skip"),
+    }),
+    [t],
+  );
 
   return (
-    <div className="phone-shell login-page relative flex min-h-dvh flex-col">
-      <FitnessWallpaper />
-
-      <main className="login-page-main relative z-10 flex min-h-0 flex-1 flex-col px-6 sm:px-8">
-        {step === "email" ? (
+    <main className="login-page">
+      <h1 className="sr-only">{t("login.kai.title")}</h1>
+      <KaiStage
+        lines={lines}
+        labels={labels}
+        assetBase="/kai"
+        greeting={expired ? "expired" : "hello"}
+        footer={
           <>
-            <div className="flex flex-1 flex-col items-center justify-center gap-6">
-              <div className="relative flex items-center justify-center">
-                <div
-                  className="absolute h-52 w-52 rounded-full bg-purple-500/25 blur-3xl"
-                  aria-hidden
-                />
-                <Image
-                  src="/kaify-logo.png"
-                  alt="Kaify Ai"
-                  width={220}
-                  height={220}
-                  className="relative h-44 w-44 object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.35)] sm:h-48 sm:w-48"
-                  priority
-                />
-              </div>
-
-              <div className="flex w-full max-w-sm flex-col items-center gap-4 text-center">
-                <h1 className="text-5xl font-bold leading-none tracking-[0.08em] text-white sm:text-6xl">
-                  {t("login.title")}
-                </h1>
-                <p className="max-w-[300px] text-sm font-medium leading-snug tracking-wide text-purple-100/85 sm:text-base">
-                  {subtitle}
-                </p>
-                <AuthModeToggle mode="signin" redirectTo={redirectTo} />
-              </div>
-            </div>
-
-            <div className="mx-auto mt-8 w-full max-w-sm shrink-0">
-              <EmailOtpLogin
-                mode="signin"
-                redirectTo={redirectTo}
-                onStepChange={setStep}
-              />
-            </div>
+            {t("login.terms")} <Link href="/terms">{t("login.terms_link")}</Link> {t("login.legal_and")}{" "}
+            <Link href="/privacy">{t("login.privacy_link")}</Link>
           </>
-        ) : (
-          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-4">
-            <EmailOtpLogin
-              mode="signin"
-              redirectTo={redirectTo}
-              onStepChange={setStep}
-            />
-          </div>
-        )}
-      </main>
-    </div>
+        }
+      >
+        <KaiEmailLogin redirectTo={redirectTo} initialStep={expired ? "expired" : "email"} />
+      </KaiStage>
+    </main>
   );
 }

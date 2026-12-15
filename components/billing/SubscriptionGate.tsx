@@ -3,7 +3,9 @@
 import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import {
+  hasLapsedPlan,
   hasPaidPlan,
+  LOGIN_REASON_EXPIRED,
   requiresActiveSubscription,
 } from "@/lib/auth/post-auth-redirect";
 import { isNativePlatform } from "@/lib/native/platform";
@@ -16,6 +18,8 @@ import { useSession } from "@/lib/session-context";
 /**
  * Redirects authenticated users without a paid plan away from in-app routes.
  * Native: no pricing CTA — return to the local login shell.
+ * Web: a member whose plan ran out is signed out and told so on /login; they
+ * sign in again once the renewal lands. Never-paid accounts go to pricing.
  */
 export function SubscriptionGate() {
   const pathname = usePathname();
@@ -31,6 +35,11 @@ export function SubscriptionGate() {
       if (native) {
         await signOut();
         await returnToNativeLoginShell();
+        return;
+      }
+      if (hasLapsedPlan(profile)) {
+        await signOut();
+        router.replace(`/login?reason=${LOGIN_REASON_EXPIRED}`);
         return;
       }
       router.replace("/pricing");

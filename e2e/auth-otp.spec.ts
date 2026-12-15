@@ -45,6 +45,8 @@ test.describe("auth critical path", () => {
       }
     });
 
+    // Skip the first-launch Kai intro so the sign-in card is usable.
+    await page.addInitScript(() => localStorage.setItem("kaify.intro.v1", "1"));
     await page.goto("/login");
     await expect(page.locator("body")).toBeVisible();
     // Email field is always present for OTP flow (copy may be i18n).
@@ -61,6 +63,8 @@ test.describe("auth critical path", () => {
       "Set E2E_AUTH_ENABLED=1, E2E_OTP_EMAIL, E2E_OTP_CODE on staging",
     );
 
+    // Skip the first-launch Kai intro so the sign-in card is usable.
+    await page.addInitScript(() => localStorage.setItem("kaify.intro.v1", "1"));
     await page.goto("/login");
     const email = page.locator('input[type="email"], input[name="email"]').first();
     await email.fill(otpEmail!);

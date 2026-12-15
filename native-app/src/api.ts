@@ -5,6 +5,7 @@ import {
   PRIVACY_VERSION,
   TERMS_VERSION,
 } from "@/lib/legal/constants";
+import { planEndIsLive } from "@/lib/billing/entitlement-window";
 
 export type NativeProfile = {
   id: string;
@@ -63,9 +64,15 @@ export function profileHasPaidAccess(
   now = Date.now(),
 ): boolean {
   if (!profile?.tier || !profile.tierStartedAt) return false;
-  if (!profile.tierExpiresAt) return true;
-  const expiresAt = Date.parse(profile.tierExpiresAt);
-  return Number.isFinite(expiresAt) && expiresAt > now;
+  return planEndIsLive(profile.tierExpiresAt, now);
+}
+
+/** Paid once, but the plan is over (revoked, or past the renewal grace). */
+export function profilePlanLapsed(
+  profile: NativeProfile | null,
+  now = Date.now(),
+): boolean {
+  return Boolean(profile?.tierStartedAt) && !profileHasPaidAccess(profile, now);
 }
 
 export async function loadProfile(

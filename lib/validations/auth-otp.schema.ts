@@ -4,6 +4,12 @@ export const otpSendSchema = z.object({
   email: z.string().trim().email().max(320),
   recaptchaToken: z.string().min(1).optional(),
   locale: z.enum(["tr", "en"]).default("en"),
+  /**
+   * "login": only addresses with a confirmed account get a code; others get
+   * ACCOUNT_NOT_FOUND. "signup" (the default, for older clients) keeps the
+   * create-if-missing behaviour.
+   */
+  intent: z.enum(["login", "signup"]).default("signup"),
 });
 
 export const otpVerifySchema = z.object({
