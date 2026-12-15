@@ -13,6 +13,11 @@ import {
   verifyTotpLogin,
 } from "@/lib/auth/mfa";
 import { InlineAlert } from "@/components/InlineAlert";
+import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
+
+/** Where sign-in was heading before the second step. */
+const nextPath = () =>
+  sanitizeAuthRedirect(new URLSearchParams(window.location.search).get("next"));
 
 export default function MfaVerifyPage() {
   const { t } = useLang();
@@ -39,13 +44,13 @@ export default function MfaVerifyPage() {
 
       const assurance = await getMfaAssurance(supabase);
       if (!assurance.verificationRequired) {
-        router.replace("/welcome");
+        router.replace(nextPath());
         return;
       }
 
       const factors = await listVerifiedTotpFactors(supabase);
       if (factors.length === 0) {
-        router.replace("/welcome");
+        router.replace(nextPath());
         return;
       }
 
@@ -75,7 +80,7 @@ export default function MfaVerifyPage() {
         return;
       }
 
-      router.replace("/welcome");
+      router.replace(nextPath());
     } catch {
       setError(t("login.error.failed"));
     } finally {

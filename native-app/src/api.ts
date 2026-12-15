@@ -12,6 +12,7 @@ export type NativeProfile = {
   tier?: string | null;
   tierStartedAt?: string | null;
   tierExpiresAt?: string | null;
+  subscriptionCanceled?: boolean;
   onboardingStatus?: string;
 };
 
@@ -67,12 +68,12 @@ export function profileHasPaidAccess(
   return planEndIsLive(profile.tierExpiresAt, now);
 }
 
-/** Paid once, but the plan is over (revoked, or past the renewal grace). */
-export function profilePlanLapsed(
+/** The member canceled and the paid time is over (not a late payment). */
+export function profilePlanCanceled(
   profile: NativeProfile | null,
   now = Date.now(),
 ): boolean {
-  return Boolean(profile?.tierStartedAt) && !profileHasPaidAccess(profile, now);
+  return Boolean(profile?.subscriptionCanceled) && !profileHasPaidAccess(profile, now);
 }
 
 export async function loadProfile(

@@ -48,6 +48,8 @@ export type ProfileDTO = {
   onboardingStatus: Database["public"]["Enums"]["onboarding_status"];
   tier: Database["public"]["Enums"]["subscription_tier"] | null;
   tierStartedAt: string | null;
+  /** The member's last subscription was canceled for good (own profile only). */
+  subscriptionCanceled?: boolean;
   billingCycle: BillingCycle;
   referralCode: string;
   referredByCode: string | null;

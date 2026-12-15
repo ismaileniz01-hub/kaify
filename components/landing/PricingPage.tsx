@@ -10,6 +10,7 @@ import { PlanSavingsCard } from "./PlanSavingsCard";
 import { PricingBillingToggle } from "./PricingBillingToggle";
 import { PricingHero } from "./pricing/PricingHero";
 import { PricingFinale } from "./pricing/PricingFinale";
+import { RenewPanel, signInFor } from "./pricing/RenewPanel";
 import { usePlanCarousel } from "./pricing/use-plan-carousel";
 import { LandingMotion } from "./motion/LandingMotion";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -184,7 +185,13 @@ function PlanCheckoutButton({
         );
         const fetched = await fetchWebCheckoutProfile();
         if (!fetched) {
-          router.push("/signup?next=/pricing");
+          // Renewing members have an account: sign in, then on to payment.
+          const renew = new URLSearchParams(window.location.search).get("renew") === "1";
+          router.push(
+            renew
+              ? signInFor(`/checkout?plan=${plan.id}&interval=${interval}`)
+              : "/signup?next=/pricing",
+          );
           return;
         }
         userId = fetched.id;
@@ -307,6 +314,9 @@ export function PricingPage() {
             {t("pricing.plans.pick")}
           </h2>
           <div className="landing-container">
+            <Suspense fallback={null}>
+              <RenewPanel />
+            </Suspense>
             <div className="pp-controls">
               <PricingBillingToggle value={billingInterval} onChange={setBillingInterval} />
               <div className="pp-picker" role="group" aria-label={t("pricing.plans.pick")}>

@@ -25,6 +25,30 @@ async function withSignedProfileAvatar(
 }
 
 /**
+ * Did the member's last subscription end by cancellation? Creem also reports
+ * "expired" while it still retries a renewal, and "refunded"/"disputed" are
+ * our own marks; only "canceled" is final. Asked only for members whose plan
+ * was taken away, so everyone else costs no extra query.
+ */
+async function lastSubscriptionCanceled(
+  supabase: Awaited<ReturnType<typeof createServerSupabaseClient>>,
+  userId: string,
+): Promise<boolean> {
+  const { data, error } = await supabase
+    .from("creem_subscriptions")
+    .select("status")
+    .eq("user_id", userId)
+    .order("updated_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) {
+    logger.warn("[profile.service] subscription status read failed", { error: error.message });
+    return false;
+  }
+  return data?.status === "canceled" || data?.status === "cancelled";
+}
+
+/**
  * Fetches the authenticated user's own profile.
  * RLS restricts the row to the caller; the explicit id filter is defense-in-depth.
  */
@@ -45,6 +69,9 @@ export async function getOwnProfile(
   }
 
   const dto = mapProfileRow(data);
+  if (!dto.tier && dto.tierStartedAt) {
+    dto.subscriptionCanceled = await lastSubscriptionCanceled(supabase, userId);
+  }
   if (options?.signAvatar === false) {
     const avatar = dto.avatarUrl;
     if (avatar && !avatar.startsWith("http") && !avatar.startsWith("/")) {

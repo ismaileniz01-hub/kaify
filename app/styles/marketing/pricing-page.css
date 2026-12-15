@@ -137,6 +137,62 @@
   scroll-margin-top: calc(var(--nav-h) - 0.5rem);
 }
 
+/* Renewal: "sign in first", then "pick a plan". */
+.pp-renew {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1rem;
+  max-width: 44rem;
+  min-height: 5.5rem;
+  margin: 0 auto 1.75rem;
+  padding: 1.1rem 1.25rem;
+  scroll-margin-top: 8rem;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  border-radius: 1.25rem;
+  background: rgba(124, 58, 237, 0.14);
+}
+
+.pp-renew[data-state="ready"] {
+  border-color: rgba(52, 211, 153, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.pp-renew-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+
+.pp-renew-text {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.pp-renew-text h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.pp-renew-text p {
+  margin-top: 0.2rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: #d4cfe8;
+}
+
+@media (max-width: 560px) {
+  .pp-renew-cta {
+    width: 100%;
+  }
+}
+
 .pp-controls {
   display: flex;
   flex-direction: column;
