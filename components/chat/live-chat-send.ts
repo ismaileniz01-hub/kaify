@@ -27,7 +27,6 @@ import {
   quotaResourceFromError,
   visionQuotaResourceFromError,
   isAnalyzeQuotaDenied,
-  type QuotaResource,
 } from "@/lib/i18n/api-error";
 import { isSoftCoachFailure, isUsableCoachReply } from "@/lib/kaios/coach-retry";
 import {
@@ -53,10 +52,8 @@ export type LiveChatSendDeps = {
   setSending: Dispatch<SetStateAction<boolean>>;
   setError: Dispatch<SetStateAction<string | null>>;
   setErrorUpgrade: Dispatch<SetStateAction<boolean>>;
-  /** The server refused a chat message for its allowance. */
-  onLimitRefused: (resource: QuotaResource) => void;
-  /** The answer reported that the allowance is nearly or fully used. */
-  onUsageWarning: () => void;
+  /** A message was answered, or refused for its allowance. */
+  onUsageChanged: () => void;
   setShowJumpToLatest: Dispatch<SetStateAction<boolean>>;
   setMessages: Dispatch<SetStateAction<LiveMessage[]>>;
   setQueueNotice: Dispatch<SetStateAction<boolean>>;
@@ -90,8 +87,7 @@ export async function sendLiveChatText(
     setSending,
     setError,
     setErrorUpgrade,
-    onLimitRefused,
-    onUsageWarning,
+    onUsageChanged,
     setShowJumpToLatest,
     setMessages,
     setQueueNotice,
@@ -215,9 +211,7 @@ export async function sendLiveChatText(
             typeof data.content === "string" && data.content.trim().length > 0
               ? data.content
               : streamTextRef.current || "";
-          if (data.warning_trigger === "LIMIT_80" || data.warning_trigger === "LIMIT_100") {
-            onUsageWarning();
-          }
+          onUsageChanged();
           setMessages((prev) =>
             markMessageDelivered(
               prev.map((msg) => {
@@ -267,9 +261,8 @@ export async function sendLiveChatText(
         },
         onError: (code, details) => {
           const err = { code, details };
-          const quota = quotaResourceFromError(err);
-          if (quota) {
-            onLimitRefused(quota);
+          if (quotaResourceFromError(err)) {
+            onUsageChanged();
             onCoachTyping?.(false);
             failUserMessage();
             return;
@@ -519,8 +512,7 @@ export async function uploadLiveChatPhoto(
       const quota = visionQuotaResourceFromError(coachId, err);
       if (quota) {
         const text = quotaErrorMessage(quota, t);
-        // A bigger plan does not lift the daily fair-use limit.
-        setErrorUpgrade(quota !== "daily_ai_tokens");
+        setErrorUpgrade(true);
         setError(text);
         photoFileByMsgIdRef.current.delete(photoUserId);
         setMessages((prev) =>

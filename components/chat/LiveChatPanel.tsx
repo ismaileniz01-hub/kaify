@@ -73,11 +73,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorUpgrade, setErrorUpgrade] = useState(false);
-  const { limit, topPlan, refresh: refreshUsage, onRefused, dismiss: dismissLimit } = useChatLimit();
+  const { limit, topPlan, refresh: refreshUsage, dismiss: dismissLimit } = useChatLimit();
   // Photos have their own allowance, so Maya and Leo stay reachable when only
-  // the monthly chat is used up. The daily limit covers everything.
-  const composerRests =
-    limit?.kind === "day" || (limit?.kind === "month" && !VISION_COACHES.has(coachId));
+  // the chat tokens are used up.
+  const composerRests = limit?.kind === "full" && !VISION_COACHES.has(coachId);
   // Deletes are optimistic with a 7s undo window, so the UI never blocks on them.
   const [deleting] = useState(false);
   const [selectingDelete, setSelectingDelete] = useState(false);
@@ -257,8 +256,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     setSending,
     setError,
     setErrorUpgrade,
-    onLimitRefused: onRefused,
-    onUsageWarning: () => void refreshUsage(),
+    onUsageChanged: () => void refreshUsage(),
     setShowJumpToLatest,
     setMessages,
     setQueueNotice,

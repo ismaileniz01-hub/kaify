@@ -20,7 +20,6 @@ K6_VUS=20 K6_DURATION=60s BASE_URL=https://kaifyai.org \
 
 ## AI cost
 
-Existing caps stay in env (`AI_COST_USER_DAILY_TOKENS_CAP`,
-`AI_COST_PLATFORM_DAILY_USD_CAP`, `AI_COST_DAILY_ANOMALY_MULTIPLIER`) and
+Existing caps stay in env (`AI_COST_PLATFORM_DAILY_USD_CAP`, `AI_COST_DAILY_ANOMALY_MULTIPLIER`) and
 `/api/cron/cost-check`. This phase did not change those numbers and did not
 project cost at 1K/10K/100K users.

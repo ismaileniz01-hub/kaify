@@ -290,6 +290,10 @@ type UserUsageCounterRow = {
   maya_period_date: string;
   leo_photos_used: number;
   leo_week_start: string;
+  text_week_used: number;
+  text_week_start: string;
+  text_day_used: number;
+  text_day: string;
   updated_at: string;
 };
 
@@ -353,6 +357,8 @@ export type UsageCheckResult = {
   remaining: number;
   percent: number;
   resets_at?: string;
+  /** Chat tokens only: the allowance these numbers are about. */
+  period?: "month" | "week" | null;
 };
 
 export type UsageNode = {
@@ -367,6 +373,8 @@ export type UsageNode = {
 export type UsageStatusResult = {
   tier: SubscriptionTier | null;
   text_tokens: UsageNode;
+  text_week?: UsageNode;
+  text_day?: UsageNode;
   maya_photo: UsageNode;
   leo_photo: UsageNode;
 };

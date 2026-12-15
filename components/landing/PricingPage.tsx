@@ -578,6 +578,7 @@ export function PricingPage() {
                   </tbody>
                 </table>
               </div>
+              <p className="pp-region pp-region--center">{t("limit.week_rule")}</p>
               <p className="pp-region pp-region--center">{t("pricing.depends_on_region")}</p>
             </div>
           </div>

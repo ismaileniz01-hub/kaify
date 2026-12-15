@@ -15,9 +15,9 @@ describe("hot-path query shape", () => {
     expect(src).not.toMatch(/\bsum\(/i);
   });
 
-  it("AI daily budget reads ai_daily_usage not a ledger page loop", () => {
+  it("the AI budget reads a daily aggregate, not a ledger page loop", () => {
     const src = readFileSync(join(process.cwd(), "lib/ai/daily-cost-cap.ts"), "utf8");
-    expect(src).toContain("ai_daily_usage");
+    expect(src).toContain("ai_platform_daily_usage");
     expect(src).not.toContain(".range(");
     expect(src).not.toContain('.from("ai_usage_ledger")');
   });
@@ -34,7 +34,6 @@ describe("hot-path query shape", () => {
 
   it("home GET does not scan AI budget", () => {
     const src = readFileSync(join(process.cwd(), "app/api/home/route.ts"), "utf8");
-    expect(src).not.toContain("dailyAiBudget");
     expect(src).not.toContain("requireAi");
   });
 

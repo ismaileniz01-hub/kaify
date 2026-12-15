@@ -6,11 +6,13 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
 
-type Fake = { percent?: number; ending?: boolean; failed?: boolean };
+/** percent: the month; week and day: the shares of it, in percent. */
+type Fake = { percent?: number; week?: number; day?: number; ending?: boolean; failed?: boolean };
 
 async function fakeMember(page: Page, state: Fake = {}) {
   let { ending = false } = state;
   let verified = false;
+  let week = state.week ?? 30;
   const changes: string[] = [];
   const renews = inDays(24);
   const tier = state.failed ? null : "essential";
@@ -32,10 +34,10 @@ async function fakeMember(page: Page, state: Fake = {}) {
     createdAt: inDays(-90),
     updatedAt: inDays(-1),
   };
-  const node = (percent: number, days: number) => ({
-    used: percent * 10_000,
-    limit: 1_000_000,
-    remaining: 1_000_000 - percent * 10_000,
+  const node = (percent: number, days: number, limit = 1_000_000) => ({
+    used: (percent * limit) / 100,
+    limit,
+    remaining: Math.max(limit - (percent * limit) / 100, 0),
     percent,
     warning: null,
     resetsAt: inDays(days),
@@ -84,7 +86,14 @@ async function fakeMember(page: Page, state: Fake = {}) {
         return ok(profile);
       case "GET /api/usage": {
         const text = node(state.percent ?? 42, 9);
-        return ok({ tier, textTokens: text, mayaPhoto: node(0, 1), leoPhoto: node(0, 5) });
+        return ok({
+          tier,
+          textTokens: text,
+          textWeek: node(week, 4, 250_000),
+          textDay: node(state.day ?? 20, 0.5, 35_714),
+          mayaPhoto: node(0, 1),
+          leoPhoto: node(0, 5),
+        });
       }
       case "GET /api/billing/status":
         return ok(plan());
@@ -105,11 +114,12 @@ async function fakeMember(page: Page, state: Fake = {}) {
       case "GET /api/chat/maya":
         return ok([]);
       case "POST /api/chat/kai":
+        week = 100;
         return route.fulfill({
           status: 403,
           json: {
             success: false,
-            error: { code: "FORBIDDEN", message: "x", details: { resource: "daily_ai_tokens" } },
+            error: { code: "QUOTA_EXCEEDED", message: "x", details: { resource: "text_tokens", period: "week" } },
           },
         });
       default:
@@ -202,6 +212,19 @@ test.describe("chat allowance", () => {
     await expect(page.locator(".chat-composer")).toHaveCount(0);
   });
 
+  test("past today's average: a small note once, and chat stays open", async ({ page }) => {
+    await fakeMember(page, { week: 45, day: 130 });
+    await page.goto("/chat/kai");
+    await dismissCookies(page);
+    const note = page.locator(".chat-limit--near");
+    await expect(note).toContainText("You're past today's average.");
+    await expect(page.locator(".chat-composer")).toBeVisible();
+    await note.getByRole("button").click();
+    await page.reload();
+    await expect(page.locator(".chat-composer")).toBeVisible();
+    await expect(note).toHaveCount(0);
+  });
+
   test("Maya still takes photos when only the monthly chat is used up", async ({ page }) => {
     await fakeMember(page, { percent: 100 });
     await page.goto("/chat/maya");
@@ -209,12 +232,13 @@ test.describe("chat allowance", () => {
     await expect(page.locator(".chat-composer")).toBeVisible();
   });
 
-  test("the daily limit says when to come back, not 'no permission'", async ({ page }) => {
+  test("a message refused for the week says when to come back, not 'no permission'", async ({ page }) => {
     await fakeMember(page);
     await page.goto("/chat/kai");
     await dismissCookies(page);
     await page.locator(".chat-composer").getByRole("textbox").fill("hello");
     await page.keyboard.press("Enter");
-    await expect(page.locator(".chat-limit--full")).toContainText("That's enough chat for today");
+    await expect(page.locator(".chat-limit--full")).toContainText("You've used all of this week's chat");
+    await expect(page.locator(".chat-composer")).toHaveCount(0);
   });
 });

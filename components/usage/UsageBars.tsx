@@ -36,19 +36,29 @@ function Bar({ label, node, detail }: { label: string; node: UsageNodeDTO; detai
   );
 }
 
-/** Chat tokens as a share of the plan; photos as a count. */
+/** Chat tokens as a share of the week and month; photos as a count. */
 export function UsageBars({ usage }: { usage: UsageStatusDTO }) {
   const { t, lang } = useLang();
   const count = (node: UsageNodeDTO) => `${formatNumber(node.used, lang)} / ${formatNumber(node.limit, lang)}`;
+  const tokens = (node: UsageNodeDTO) =>
+    formatNumber(
+      node.limit,
+      lang,
+      // "1M" is clear everywhere; a short form of 250,000 is not.
+      node.limit < 1_000_000 ? {} : { notation: "compact", maximumFractionDigits: 1 },
+    );
+  const week = usage.textWeek;
   return (
     <div className="ub-list">
+      {week ? (
+        <Bar label={t("limit.this_week")} node={week} detail={t("limit.tokens_week", { count: tokens(week) })} />
+      ) : null}
       <Bar
-        label={t("usage.token_usage")}
+        label={t(week ? "limit.this_month" : "usage.token_usage")}
         node={usage.textTokens}
-        detail={t("limit.tokens_month", {
-          count: formatNumber(usage.textTokens.limit, lang, { notation: "compact", maximumFractionDigits: 1 }),
-        })}
+        detail={t("limit.tokens_month", { count: tokens(usage.textTokens) })}
       />
+      {week ? <p className="ub-note">{t("limit.week_rule")}</p> : null}
       <Bar label={t("usage.maya_photo")} node={usage.mayaPhoto} detail={count(usage.mayaPhoto)} />
       <Bar label={t("usage.leo_photo")} node={usage.leoPhoto} detail={count(usage.leoPhoto)} />
     </div>

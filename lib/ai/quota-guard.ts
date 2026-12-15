@@ -33,6 +33,7 @@ function assertAllowed(
       resource: result.resource,
       used: result.used,
       limit: result.limit,
+      period: result.period ?? undefined,
     });
   }
 }

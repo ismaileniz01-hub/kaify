@@ -35,8 +35,8 @@ const KNOWN_CODES = [
   "STREAM_ERROR",
 ] as const;
 
-/** "daily_ai_tokens" is the fair-use limit for one day (lib/ai/daily-cost-cap.ts). */
-export type QuotaResource = "maya_photo" | "leo_photo" | "text_tokens" | "daily_ai_tokens";
+/** "week_tokens": chat tokens, refused for this week's share and not the month. */
+export type QuotaResource = "maya_photo" | "leo_photo" | "text_tokens" | "week_tokens";
 
 export type AnalyzeQuotaDenied = {
   quotaExceeded: true;
@@ -65,7 +65,7 @@ function asQuotaResource(value: unknown): QuotaResource | null {
     value === "maya_photo" ||
     value === "leo_photo" ||
     value === "text_tokens" ||
-    value === "daily_ai_tokens"
+    value === "week_tokens"
   ) {
     return value;
   }
@@ -85,6 +85,7 @@ export function quotaResourceFromError(error: unknown): QuotaResource | null {
   if (code !== "FORBIDDEN" && code !== "QUOTA_EXCEEDED") return null;
   const details = detailsRecord(error);
   const fromDetails = asQuotaResource(details?.resource);
+  if (fromDetails === "text_tokens" && details?.period === "week") return "week_tokens";
   if (fromDetails) return fromDetails;
   if (code === "QUOTA_EXCEEDED") return "text_tokens";
   return null;
@@ -113,8 +114,8 @@ function quotaMessageKey(resource: QuotaResource): string {
       return "errors.QUOTA_MAYA_PHOTO";
     case "leo_photo":
       return "errors.QUOTA_LEO_PHOTO";
-    case "daily_ai_tokens":
-      return "limit.day_title";
+    case "week_tokens":
+      return "limit.week_title";
     default:
       return "errors.QUOTA_TEXT";
   }
