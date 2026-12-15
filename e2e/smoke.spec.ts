@@ -116,6 +116,28 @@ test.describe("public smoke", () => {
     await expect(page.locator(".kstage .intro")).toBeHidden();
   });
 
+  // Two transform animations on one element run on the main thread, so the
+  // dots froze for a second whenever the page was busy loading.
+  test("each moving piece of the intro has a single transform animation", async ({ page }) => {
+    await page.goto("/login");
+    await expect(page.locator(".kstage .intro.on")).toBeVisible();
+    await page.locator(".kstage .intro").dispatchEvent("click");
+    await expect(page.locator(".kstage .intro.wait")).toHaveCount(0);
+    const perElement = await page.evaluate(() => {
+      const intro = document.querySelector(".kstage .intro")!;
+      const counts = new Map<Element, number>();
+      for (const animation of intro.getAnimations({ subtree: true })) {
+        const effect = animation.effect as KeyframeEffect;
+        if (!effect.target || effect.pseudoElement) continue;
+        if (!effect.getKeyframes().some((k) => "transform" in k || "translate" in k)) continue;
+        counts.set(effect.target, (counts.get(effect.target) ?? 0) + 1);
+      }
+      return [...counts.values()];
+    });
+    expect(perElement.length).toBeGreaterThan(15);
+    expect(Math.max(...perElement)).toBe(1);
+  });
+
   for (const [lang, width] of [["de", 360], ["bn", 320], ["ar", 360]] as const) {
     test(`Kai's bubble stays clear of the top row and the card (${lang}, ${width} px)`, async ({ page }) => {
       await page.setViewportSize({ width, height: 760 });

@@ -22,6 +22,12 @@ describe("hero image and reCAPTCHA badge (K-136)", () => {
   it("the reCAPTCHA badge sits inline, not fixed over the form", () => {
     expect(read("components/security/InvisibleRecaptcha.tsx")).toMatch(/size="invisible" badge="inline"/);
   });
+
+  it("Google's script waits for the sign-in intro, but never for the visitor", () => {
+    const login = read("components/auth/KaiEmailLogin.tsx");
+    expect(login.match(/<InvisibleRecaptcha captchaRef=\{captchaRef\} defer=\{!captchaOn\} \/>/g)?.length).toBe(2);
+    expect(login).toContain('["focusin", "pointerdown", "keydown"]');
+  });
 });
 
 describe("no dead stylesheet on product pages (K-120)", () => {

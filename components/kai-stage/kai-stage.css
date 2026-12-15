@@ -19,7 +19,7 @@
 .kstage .foot{margin-top:14px;text-align:center;color:var(--fg-3);font-size:11.5px;line-height:1.55}
 .kstage .foot a{color:var(--fg-2);text-decoration:none}
 .kstage .foot a:hover{color:var(--fg-1)}
-.kstage.pre .foot{opacity:0}.kstage.enter .foot{animation:ks-fadeIn .8s var(--ease) both}
+.kstage.held .foot{opacity:0}.kstage.enter .foot{animation:ks-fadeIn .8s var(--ease) both}
 .kstage .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .kstage :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* ================= background ================= */
@@ -196,7 +196,8 @@
 .kstage .card::before{content:"";position:absolute;left:24px;right:24px;top:0;height:1px;background:linear-gradient(90deg,transparent,rgb(200 180 255 / .55),transparent)}
 .kstage .card.shake{animation:ks-shake .5s var(--ease)}
 @keyframes ks-shake{20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
-.kstage.pre .card-wrap,.kstage.pre .hud,.kstage.pre .brand,.kstage.pre .legal{opacity:0}
+/* Drawn behind the closed curtain from "release" on, so opening it costs nothing. */
+.kstage.held .card-wrap,.kstage.held .hud,.kstage.held .brand,.kstage.held .legal{opacity:0}
 .kstage.enter .card{animation:ks-cardIn .9s var(--ease) both}
 .kstage.enter .hud .chip{animation:ks-chipIn .8s var(--ease) both,ks-bob 6s var(--soft) 1s infinite}
 .kstage.enter .hud .chip:nth-child(2){animation-delay:.12s,-2s}
@@ -268,25 +269,26 @@
 .kstage .intro .flash{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,#fff,rgb(220 205 255 / .6) 18%,transparent 55%);opacity:0;pointer-events:none}
 .kstage .intro .shock{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;box-shadow:0 0 0 1.5px rgb(220 205 255 / .8),0 0 30px rgb(169 139 255 / .6);opacity:0}
 .kstage .idots{position:absolute;left:50%;top:46%;width:0;height:0}
-.kstage .idots i{position:absolute;left:-7px;top:-7px;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c),inset 0 0 3px rgb(255 255 255 / .7);opacity:0}
+.kstage .idots i{position:absolute;left:-7px;top:-7px;width:14px;height:14px}
+.kstage .idots b{position:absolute;inset:0;border-radius:50%;background:var(--c);box-shadow:0 0 14px 3px var(--c),inset 0 0 3px rgb(255 255 255 / .7);opacity:0}
 .kstage .intro.wait .idots i:nth-child(1){transform:translateX(-39px)}
 .kstage .intro.wait .idots i:nth-child(2){transform:translateX(-13px)}
 .kstage .intro.wait .idots i:nth-child(3){transform:translateX(13px)}
 .kstage .intro.wait .idots i:nth-child(4){transform:translateX(39px)}
-.kstage .intro.wait .idots i{opacity:1}
-.kstage .idots i::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgb(255 255 255 / .35);box-shadow:0 0 22px 6px var(--c);opacity:0}
-.kstage .intro.wait .idots i::after{animation:ks-idle 2.4s var(--soft) infinite;animation-delay:var(--wd)}
+.kstage .intro.wait .idots b{opacity:1}
+.kstage .idots b::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgb(255 255 255 / .35);box-shadow:0 0 22px 6px var(--c);opacity:0}
+.kstage .intro.wait .idots b::after{animation:ks-idle 2.4s var(--soft) infinite;animation-delay:var(--wd)}
 @keyframes ks-idle{50%{opacity:1}}
 /* First visit, page still loading: the dots wait where the intro starts. The
    stage takes over when it is ready; if it never is, the cover lifts itself. */
 html[data-kai-intro] .kstage .intro{display:block;animation:ks-cover .4s 15s forwards}
 html[data-kai-intro] .kstage .intro .iskip{visibility:hidden}
-html[data-kai-intro] .kstage .idots i{opacity:1}
+html[data-kai-intro] .kstage .idots b{opacity:1}
 html[data-kai-intro] .kstage .idots i:nth-child(1){transform:translateX(-39px)}
 html[data-kai-intro] .kstage .idots i:nth-child(2){transform:translateX(-13px)}
 html[data-kai-intro] .kstage .idots i:nth-child(3){transform:translateX(13px)}
 html[data-kai-intro] .kstage .idots i:nth-child(4){transform:translateX(39px)}
-html[data-kai-intro] .kstage .idots i::after{animation:ks-idle 2.4s var(--soft) infinite;animation-delay:var(--wd)}
+html[data-kai-intro] .kstage .idots b::after{animation:ks-idle 2.4s var(--soft) infinite;animation-delay:var(--wd)}
 @keyframes ks-cover{to{opacity:0;visibility:hidden}}
 .kstage .intro.auto .itap{display:none}
 /* Nothing moves behind the closed curtain, and Kai never shows half loaded. */
@@ -294,7 +296,8 @@ html[data-kai-intro] .kstage .idots i::after{animation:ks-idle 2.4s var(--soft) 
 .kstage .kai{transition:opacity .45s}
 .kstage.loading .kai,.kstage.loading .paws{opacity:0}
 .kstage .iword{direction:ltr;position:absolute;left:0;right:0;top:46%;margin-top:-18px;text-align:center;font-size:28px;white-space:nowrap;font-weight:620;letter-spacing:.34em;padding-left:.34em;color:var(--fg-1)}
-.kstage .iword span{display:inline-block;opacity:0}
+.kstage .iword span,.kstage .iword b{display:inline-block;font-weight:inherit}
+.kstage .iword b{opacity:0}
 .kstage .iword .sp{width:.3em}
 .kstage .iword .ai{background:linear-gradient(100deg,#d9ccff,#a98bff 45%,#7cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 .kstage .itag{position:absolute;left:0;right:0;top:46%;margin-top:28px;text-align:center;font-size:13.5px;color:var(--fg-2);letter-spacing:.02em;opacity:0}
@@ -320,6 +323,8 @@ html[data-kai-intro] .kstage .idots i::after{animation:ks-idle 2.4s var(--soft) 
 /* 44 px touch targets for the small text controls */
 .kstage .backbtn,.kstage .link,.kstage .resend button{min-height:44px}
 /* Google's required reCAPTCHA badge: smaller, quieter, clear of the buttons */
+/* Its place is kept while it loads, so the card does not jump. */
+.kstage .captcha-slot{min-height:64px}
 .kstage .grecaptcha-badge{margin:16px auto -12px;transform:scale(.8);transform-origin:50% 0;opacity:.75}
 /* Right-to-left pages: the picture keeps its own direction, the text flips. */
 .kstage .sky,.kstage .kai,.kstage .paws,.kstage .zz,.kstage .ecg,.kstage .week,.kstage .chip:first-child .v{direction:ltr}

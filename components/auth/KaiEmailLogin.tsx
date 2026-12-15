@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { OtpDigitInput } from "@/components/auth/OtpDigitInput";
-import { useKai } from "@/components/kai-stage/KaiStage";
+import { useKai, useKaiReady } from "@/components/kai-stage/KaiStage";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 import {
   executeInvisibleRecaptcha,
@@ -85,6 +85,23 @@ export function KaiEmailLogin({
   const errorRef = useRef<HTMLParagraphElement>(null);
   const wasValid = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
+
+  // Google's script keeps a slow phone busy for most of a second. It loads
+  // when the visitor touches the card, or once Kai has settled in.
+  const kaiReady = useKaiReady();
+  const [captchaOn, setCaptchaOn] = useState(false);
+  useEffect(() => {
+    if (captchaOn) return;
+    const on = () => setCaptchaOn(true);
+    const card = cardRef.current?.closest(".card");
+    const events = ["focusin", "pointerdown", "keydown"] as const;
+    events.forEach((ev) => card?.addEventListener(ev, on));
+    const timer = kaiReady ? setTimeout(on, 3500) : undefined;
+    return () => {
+      events.forEach((ev) => card?.removeEventListener(ev, on));
+      clearTimeout(timer);
+    };
+  }, [captchaOn, kaiReady]);
 
   useEffect(() => {
     if (error) errorRef.current?.focus();
@@ -351,7 +368,7 @@ export function KaiEmailLogin({
             </button>
           )}
         </div>
-        <InvisibleRecaptcha captchaRef={captchaRef} />
+        <InvisibleRecaptcha captchaRef={captchaRef} defer={!captchaOn} />
       </div>
     );
   }
@@ -469,7 +486,7 @@ export function KaiEmailLogin({
           {t("login.mode.signup")} <Ext />
         </a>
       </div>
-      <InvisibleRecaptcha captchaRef={captchaRef} />
+      <InvisibleRecaptcha captchaRef={captchaRef} defer={!captchaOn} />
     </div>
   );
 }
