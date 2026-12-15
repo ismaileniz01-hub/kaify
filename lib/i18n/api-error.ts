@@ -35,7 +35,8 @@ const KNOWN_CODES = [
   "STREAM_ERROR",
 ] as const;
 
-export type QuotaResource = "maya_photo" | "leo_photo" | "text_tokens";
+/** "daily_ai_tokens" is the fair-use limit for one day (lib/ai/daily-cost-cap.ts). */
+export type QuotaResource = "maya_photo" | "leo_photo" | "text_tokens" | "daily_ai_tokens";
 
 export type AnalyzeQuotaDenied = {
   quotaExceeded: true;
@@ -63,7 +64,8 @@ function asQuotaResource(value: unknown): QuotaResource | null {
   if (
     value === "maya_photo" ||
     value === "leo_photo" ||
-    value === "text_tokens"
+    value === "text_tokens" ||
+    value === "daily_ai_tokens"
   ) {
     return value;
   }
@@ -111,6 +113,8 @@ function quotaMessageKey(resource: QuotaResource): string {
       return "errors.QUOTA_MAYA_PHOTO";
     case "leo_photo":
       return "errors.QUOTA_LEO_PHOTO";
+    case "daily_ai_tokens":
+      return "limit.day_title";
     default:
       return "errors.QUOTA_TEXT";
   }

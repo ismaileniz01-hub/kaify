@@ -34,8 +34,7 @@ import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputInto
 import { useAndroidBackClose } from "@/hooks/useAndroidBackClose";
 import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
 import { MotionDialog } from "@/components/ui/MotionDialog";
-import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
-import { useBillingPortal } from "@/components/billing/useBillingPortal";
+import { MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { useNativeApp } from "@/lib/native/platform";
 import { nativeShellLoginUrl } from "@/lib/native/sign-out-native";
 
@@ -131,6 +130,7 @@ const SETTINGS_GROUPS: { title: string; items: SettingItem[] }[] = [
         description: "settings.billing.desc",
         type: "link",
         value: "settings.billing.action",
+        href: MEMBERSHIP_PATH,
       },
       {
         icon: MessageCircle,
@@ -224,13 +224,6 @@ export default function SettingsPage() {
   const [saveError, setSaveError] = useState<string | null>(null);
   const [logoutLoading, setLogoutLoading] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
-  const {
-    openPortal,
-    portalLoading,
-    needsStepUp: needsBillingStepUp,
-    setNeedsStepUp: setNeedsBillingStepUp,
-    portalError,
-  } = useBillingPortal();
   const native = useNativeApp();
   const [toggles, setToggles] = useState<Record<string, boolean>>({
     "settings.workout": true,
@@ -458,25 +451,6 @@ export default function SettingsPage() {
             dismissLabel={t("common.dismiss")}
           />
         )}
-        {portalError && (
-          <InlineAlert
-            className="mt-2"
-            variant="error"
-            message={portalError}
-            dismissLabel={t("common.dismiss")}
-          />
-        )}
-        {needsBillingStepUp && (
-          <div className="mt-3">
-            <StepUpChallenge
-              onCancel={() => setNeedsBillingStepUp(false)}
-              onVerified={() => {
-                setNeedsBillingStepUp(false);
-                void openPortal();
-              }}
-            />
-          </div>
-        )}
         {saveError && (
           <InlineAlert
             className="mt-2"
@@ -536,8 +510,7 @@ export default function SettingsPage() {
                 const navigableHref =
                   item.type === "link" &&
                   item.href &&
-                  item.label !== "settings.logout" &&
-                  item.label !== "settings.billing"
+                  item.label !== "settings.logout"
                     ? item.href
                     : null;
                 const rowClass = `st-row ${
@@ -722,17 +695,6 @@ export default function SettingsPage() {
                         >
                           {logoutLoading ? "…" : t(item.value || "")}
                         </button>
-                      ) : item.label === "settings.billing" ? (
-                        native ? null : (
-                        <button
-                          type="button"
-                          onClick={() => void openPortal()}
-                          disabled={portalLoading}
-                          className="st-action disabled:opacity-50"
-                        >
-                          {portalLoading ? "…" : t(item.value || "")}
-                        </button>
-                        )
                       ) : item.href ? (
                         <Link
                           href={item.href}

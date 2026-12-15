@@ -50,6 +50,8 @@ export type ProfileDTO = {
   tierStartedAt: string | null;
   /** The member's last subscription was canceled for good (own profile only). */
   subscriptionCanceled?: boolean;
+  /** The plan stopped because a renewal payment failed (own profile only). */
+  paymentIssue?: boolean;
   billingCycle: BillingCycle;
   referralCode: string;
   referredByCode: string | null;
@@ -237,6 +239,8 @@ export type UsageNodeDTO = {
   remaining: number;
   percent: number;
   warning: WarningTrigger | null;
+  /** When this allowance starts again (ISO). */
+  resetsAt: string;
 };
 
 export type UsageStatusDTO = {
@@ -246,21 +250,30 @@ export type UsageStatusDTO = {
   leoPhoto: UsageNodeDTO;
 };
 
-function mapUsageNode(node: UsageNode): UsageNodeDTO {
+/** Until the database sends resets_at: the calendar periods it counts in. */
+function calendarReset(period: "month" | "week" | "day", now = new Date()): string {
+  const [y, m, d] = [now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()];
+  if (period === "month") return new Date(Date.UTC(y, m + 1, 1)).toISOString();
+  const days = period === "day" ? 1 : 7 - ((now.getUTCDay() + 6) % 7);
+  return new Date(Date.UTC(y, m, d + days)).toISOString();
+}
+
+function mapUsageNode(node: UsageNode, period: "month" | "week" | "day"): UsageNodeDTO {
   return {
     used: node.used,
     limit: node.limit,
     remaining: node.remaining,
     percent: node.percent,
     warning: node.warning,
+    resetsAt: node.resets_at ?? calendarReset(period),
   };
 }
 
 export function mapUsageStatus(result: UsageStatusResult): UsageStatusDTO {
   return {
     tier: result.tier,
-    textTokens: mapUsageNode(result.text_tokens),
-    mayaPhoto: mapUsageNode(result.maya_photo),
-    leoPhoto: mapUsageNode(result.leo_photo),
+    textTokens: mapUsageNode(result.text_tokens, "month"),
+    mayaPhoto: mapUsageNode(result.maya_photo, "day"),
+    leoPhoto: mapUsageNode(result.leo_photo, "week"),
   };
 }

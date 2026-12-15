@@ -8,7 +8,7 @@ import { ArrowLeft, ArrowRight, Check, Lock, RefreshCcw, ShieldCheck, Zap } from
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
-import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
+import { hasPaidPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { PRIVACY_PATH, REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
 import {
   PRICING_PLANS,
@@ -94,7 +94,7 @@ export function CheckoutPage() {
       return;
     }
     if (auth === "subscribed") {
-      router.push("/settings");
+      router.push(MEMBERSHIP_PATH);
       return;
     }
     if (!consent) {

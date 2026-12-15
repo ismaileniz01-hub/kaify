@@ -10,6 +10,7 @@ import {
   createSignedAvatarUrl,
   removeStaleAvatarObjects,
 } from "@/lib/services/avatar-storage.service";
+import { currentSubscription, hasPaymentIssue, isCanceled } from "@/lib/billing/subscription-state";
 import { assertConsent } from "@/lib/services/consent.service";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
 
@@ -25,27 +26,27 @@ async function withSignedProfileAvatar(
 }
 
 /**
- * Did the member's last subscription end by cancellation? Creem also reports
- * "expired" while it still retries a renewal, and "refunded"/"disputed" are
- * our own marks; only "canceled" is final. Asked only for members whose plan
- * was taken away, so everyone else costs no extra query.
+ * Why the plan is gone. Creem also reports "expired" while it still retries a
+ * renewal, and "refunded"/"disputed" are our own marks; only "canceled" is
+ * final. Asked only for members whose plan was taken away, so everyone else
+ * costs no extra query.
  */
-async function lastSubscriptionCanceled(
+async function readEndedSubscription(
   supabase: Awaited<ReturnType<typeof createServerSupabaseClient>>,
   userId: string,
-): Promise<boolean> {
+): Promise<Pick<ProfileDTO, "subscriptionCanceled" | "paymentIssue">> {
   const { data, error } = await supabase
     .from("creem_subscriptions")
-    .select("status")
+    .select("status, updated_at")
     .eq("user_id", userId)
     .order("updated_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
+    .limit(10);
   if (error) {
     logger.warn("[profile.service] subscription status read failed", { error: error.message });
-    return false;
+    return { subscriptionCanceled: false, paymentIssue: false };
   }
-  return data?.status === "canceled" || data?.status === "cancelled";
+  const row = currentSubscription(data ?? []);
+  return { subscriptionCanceled: isCanceled(row), paymentIssue: hasPaymentIssue(row) };
 }
 
 /**
@@ -70,7 +71,7 @@ export async function getOwnProfile(
 
   const dto = mapProfileRow(data);
   if (!dto.tier && dto.tierStartedAt) {
-    dto.subscriptionCanceled = await lastSubscriptionCanceled(supabase, userId);
+    Object.assign(dto, await readEndedSubscription(supabase, userId));
   }
   if (options?.signAvatar === false) {
     const avatar = dto.avatarUrl;

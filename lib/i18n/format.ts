@@ -39,6 +39,11 @@ export function formatDate(
   return new Date(value).toLocaleDateString(localeFor(lang), options);
 }
 
+/** Dates like "8. 1. 2027." already end a sentence; keep one full stop. */
+export function singleStop(text: string): string {
+  return text.replace(/\.{2}(?!\.)/g, ".");
+}
+
 export function formatTime(
   value: string | number | Date,
   lang: LangCode,

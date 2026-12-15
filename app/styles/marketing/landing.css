@@ -662,3 +662,10 @@ html:has(.landing-site) {
     display: none !important;
   }
 }
+
+/* Signed in, the account button takes the wordmark's room on phones. */
+@media (max-width: 480px) {
+  .landing-nav:has(.landing-account) .kaify-mark__word {
+    display: none !important;
+  }
+}

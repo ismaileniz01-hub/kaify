@@ -7,6 +7,7 @@ const HIDDEN_PREFIXES = [
   "/admin",
   "/onboarding",
   "/myaccount",
+  "/membership",
 ] as const;
 
 export function shouldShowBottomNav(pathname: string): boolean {

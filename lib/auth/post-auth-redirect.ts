@@ -17,6 +17,8 @@ type ProfileLike = {
   tierExpiresAt?: string | null;
   /** The last subscription was canceled, not just late with a payment. */
   subscriptionCanceled?: boolean;
+  /** The plan stopped because a renewal payment failed. */
+  paymentIssue?: boolean;
 };
 
 /** True when billing actually granted a plan — not a leftover default tier. */
@@ -48,9 +50,21 @@ export const LOGIN_REASON_EXPIRED = "expired";
 /** Pricing in renewal mode: sign in first, then pick a plan. */
 export const RENEW_PATH = "/pricing?renew=1#renew";
 
+/** Plan, usage, payments. Open to members whose plan has stopped. */
+export const MEMBERSHIP_PATH = "/membership";
+
 /** Pages where an unpaid member can pay, so sign-in may lead back there. */
 export function isPurchasePath(path: string): boolean {
-  return /^\/(pricing|checkout)(?=$|[/?#])/.test(path);
+  return /^\/(pricing|checkout|membership)(?=$|[/?#])/.test(path);
+}
+
+/**
+ * Where a signed-in member without a live plan goes on the web. After a failed
+ * payment that is the membership page (update the card), not pricing: a second
+ * subscription there could be charged twice.
+ */
+export function unpaidHome(profile: ProfileLike | null | undefined): string {
+  return profile?.paymentIssue ? MEMBERSHIP_PATH : "/pricing";
 }
 
 type PostAuthOptions = {
@@ -76,7 +90,7 @@ export function resolvePostAuthRedirect(
     if (options?.native) {
       return "/login";
     }
-    return isPurchasePath(safe) ? safe : "/pricing";
+    return isPurchasePath(safe) ? safe : unpaidHome(profile);
   }
   return safe;
 }
