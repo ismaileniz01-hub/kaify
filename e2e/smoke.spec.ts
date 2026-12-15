@@ -61,6 +61,33 @@ test.describe("public smoke", () => {
     await expect(page.locator(".kstage .intro")).toBeHidden();
   });
 
+  // The dictionary loads after the first paint. Kai must keep moving and switch
+  // language then, not freeze with closed eyes and English lines.
+  test("Kai stays alive and speaks Turkish after the language loads", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("kaify-lang", "tr");
+      localStorage.setItem("kaify.intro.v1", "1");
+    });
+    await page.goto("/login");
+    await expect(page.getByRole("heading", { name: "Tekrar hoş geldin.", level: 2 })).toBeVisible();
+    await expect(page.locator(".kstage .say span")).toHaveText("Selam, ben Kai. Tekrar hoş geldin.");
+    await expect(page.locator('.kstage [data-label="coaches"]')).toHaveText("KOÇLAR");
+    await expect(page.locator("#ks-week > *")).toHaveCount(4);
+    const pulse = () => page.locator("#ks-ecg").getAttribute("d");
+    const before = await pulse();
+    expect(before).toBeTruthy();
+    await expect.poll(pulse).not.toBe(before);
+  });
+
+  test("the first-visit intro keeps playing after the language loads", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("kaify-lang", "tr"));
+    await page.goto("/login");
+    await expect(page.locator("#ks-iskip")).toHaveText("GEÇ");
+    await page.locator("#ks-iskip").click();
+    await expect(page.locator(".kstage .intro")).toBeHidden();
+    await expect(page.locator("#ks-week > *")).toHaveCount(4);
+  });
+
   test("in-app navigation exposes immediate route progress", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("kaify.intro.v1", "1"));
     await page.goto("/login");
