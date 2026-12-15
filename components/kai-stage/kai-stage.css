@@ -300,3 +300,5 @@
 .kstage .resend button:disabled{opacity:.5}
 /* 44 px touch targets for the small text controls */
 .kstage .backbtn,.kstage .link,.kstage .resend button{min-height:44px}
+/* Google's required reCAPTCHA badge: smaller, quieter, clear of the buttons */
+.kstage .grecaptcha-badge{margin:16px auto -12px;transform:scale(.8);transform-origin:50% 0;opacity:.75}
