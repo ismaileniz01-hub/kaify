@@ -77,6 +77,8 @@ export function KaifyMark({
         gap: "0.7em",
         lineHeight: 1,
         whiteSpace: "nowrap",
+        // The name reads left to right in every language.
+        direction: "ltr",
         fontSize: size,
         ...style,
       }}

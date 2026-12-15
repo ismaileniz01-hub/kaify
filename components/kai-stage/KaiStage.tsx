@@ -4,6 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -11,7 +12,7 @@ import {
 } from "react";
 import { KaifyMark } from "@/components/brand/KaifyMark";
 import { mountKaiEngine, type KaiApi, type KaiEvent, type KaiLines } from "./kai-engine";
-import { kaiIntroSeen, playKaiIntro } from "./kai-intro";
+import { KAI_INTRO_PENDING_ATTR, kaiIntroSeen, playKaiIntro } from "./kai-intro";
 import {
   KAI_STAGE_SKY,
   kaiStageHud,
@@ -65,6 +66,18 @@ type KaiStageProps = {
   children: ReactNode;
 };
 
+/** Before paint in the browser; plain effect on the server, where neither runs. */
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+/** Resolves when every layer of Kai is decoded (or failed, or took too long). */
+function artDecoded(root: HTMLElement): Promise<unknown> {
+  const images = Array.from(root.querySelectorAll<HTMLImageElement>(".kai img, .paws img"));
+  return Promise.race([
+    Promise.all(images.map((img) => img.decode().catch(() => undefined))),
+    new Promise((resolve) => window.setTimeout(resolve, 6000)),
+  ]);
+}
+
 /**
  * The Kai login stage: animated background, Kai hanging over the card, and
  * the first-launch intro. The form goes in as children and talks to Kai via
@@ -101,7 +114,7 @@ export function KaiStage({
     intro: { __html: kaiStageIntro(labels) },
   }));
 
-  useEffect(() => {
+  useBrowserLayoutEffect(() => {
     const root = rootRef.current;
     const screen = screenRef.current;
     const overlay = introRef.current;
@@ -111,8 +124,22 @@ export function KaiStage({
     const timers: number[] = [];
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const enter = () => {
+    const art = artDecoded(root);
+    // Kai appears whole: no wing first, body later.
+    if (Array.from(root.querySelectorAll<HTMLImageElement>(".kai img")).some((img) => !img.complete)) {
+      root.classList.add("loading");
+      void art.then(() => root.classList.remove("loading"));
+    }
+
+    // Waking the whole page restyles all of it, which takes a slow phone a few
+    // hundred ms. Done while the intro's last frame stands still, nobody sees it.
+    const release = () => {
       screen.removeAttribute("inert");
+      root.classList.remove("held");
+    };
+
+    const enter = () => {
+      release();
       root.classList.remove("pre");
       root.classList.add("enter");
       api.pose("hidden");
@@ -128,13 +155,15 @@ export function KaiStage({
 
     let handle: ReturnType<typeof playKaiIntro> | null = null;
     if (intro && !reduce && !kaiIntroSeen()) {
-      root.classList.add("pre");
+      root.classList.add("pre", "held");
       screen.setAttribute("inert", "");
-      handle = playKaiIntro(overlay, enter);
+      handle = playKaiIntro(overlay, enter, art, release);
     } else {
       api.setReady(true);
       timers.push(window.setTimeout(() => api.react(greetingRef.current), 600));
     }
+
+    document.documentElement.removeAttribute(KAI_INTRO_PENDING_ATTR);
 
     return () => {
       timers.forEach((t) => window.clearTimeout(t));

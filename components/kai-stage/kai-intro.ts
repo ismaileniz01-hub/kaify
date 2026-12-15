@@ -7,7 +7,10 @@
 
 export const KAI_INTRO_SEEN_KEY = "kaify.intro.v1";
 
-type Ctx = { ctx: AudioContext; out: GainNode; echo: GainNode };
+type Ctx = { ctx: AudioContext; out: GainNode; echo: GainNode; noise: AudioBuffer; stop: () => void };
+
+/** The last scheduled note has faded by then; the audio engine can close. */
+const SOUND_MS = 16000;
 
 function makeAudio(): Ctx | null {
   const C =
@@ -22,18 +25,37 @@ function makeAudio(): Ctx | null {
   const tone = ctx.createBiquadFilter();
   master.gain.value = 0.5;
   wet.gain.value = 0.75;
-  // Long, dark hall: low-passed noise with a slow decay.
+  // One second of noise, looped by every breath.
+  const noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+  const nd = noise.getChannelData(0);
+  for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  // Long, dark hall: low-passed noise with a slow decay. Half a million
+  // samples in one go froze slow phones, so it is built in short slices and
+  // joins the sound when it is done.
   const len = Math.floor(ctx.sampleRate * 5.5);
   const ir = ctx.createBuffer(2, len, ctx.sampleRate);
-  for (let c = 0; c < 2; c++) {
-    const d = ir.getChannelData(c);
-    let lp = 0;
-    for (let i = 0; i < len; i++) {
-      lp += (Math.random() * 2 - 1 - lp) * (0.5 - (0.42 * i) / len);
-      d[i] = lp * Math.pow(1 - i / len, 2.2) * 2;
+  let at = 0;
+  let timer = 0;
+  const lp = [0, 0];
+  const data = [ir.getChannelData(0), ir.getChannelData(1)];
+  const slice = () => {
+    const until = performance.now() + 5;
+    while (at < len && performance.now() < until) {
+      const end = Math.min(len, at + 512);
+      const env = Math.pow(1 - at / len, 2.2) * 2;
+      const k = 0.5 - (0.42 * at) / len;
+      for (let c = 0; c < 2; c++) {
+        for (let i = at; i < end; i++) {
+          lp[c] += (Math.random() * 2 - 1 - lp[c]) * k;
+          data[c][i] = lp[c] * env;
+        }
+      }
+      at = end;
     }
-  }
-  verb.buffer = ir;
+    if (at < len) timer = window.setTimeout(slice, 8);
+    else verb.buffer = ir;
+  };
+  timer = window.setTimeout(slice, 0);
   tone.type = "lowpass";
   tone.frequency.value = 5200;
   master.connect(tone);
@@ -59,7 +81,11 @@ function makeAudio(): Ctx | null {
   dl.connect(merge, 0, 0);
   dr.connect(merge, 0, 1);
   merge.connect(master);
-  return { ctx, out: master, echo };
+  const stop = () => {
+    window.clearTimeout(timer);
+    if (ctx.state !== "closed") void ctx.close().catch(() => undefined);
+  };
+  return { ctx, out: master, echo, noise, stop };
 }
 
 type VoiceOpts = { dur?: number; peak?: number; attack?: number; type?: OscillatorType; pan?: number; det?: number; to?: AudioNode };
@@ -85,14 +111,11 @@ function voice(a: Ctx, t: number, f: number, o: VoiceOpts = {}) {
 
 function breath(a: Ctx, t: number, dur: number, from: number, to: number, peak: number) {
   const { ctx, out } = a;
-  const len = Math.floor(ctx.sampleRate * (dur + 0.2));
-  const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-  const d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
   const s = ctx.createBufferSource();
   const f = ctx.createBiquadFilter();
   const g = ctx.createGain();
-  s.buffer = buf;
+  s.buffer = a.noise;
+  s.loop = true;
   f.type = "bandpass";
   f.Q.value = 0.7;
   f.frequency.setValueAtTime(from, t);
@@ -166,7 +189,14 @@ export type IntroHandle = { skip: () => void; destroy: () => void };
  * Plays the intro inside `overlay` (markup from kaiStageIntro). Browsers that
  * block sound until a tap get a "tap to start" state; skipping always works.
  */
-export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHandle {
+export function playKaiIntro(
+  overlay: HTMLElement,
+  onDone: () => void,
+  /** Settles when Kai's art is decoded: the curtain never opens on a half-drawn Kai. */
+  artReady: Promise<unknown> = Promise.resolve(),
+  /** The last frame stands still: the moment to do heavy work unseen. */
+  onSettled: () => void = () => undefined,
+): IntroHandle {
   const $ = (sel: string) => overlay.querySelector<HTMLElement>(sel);
   const timers: number[] = [];
   let audio: Ctx | null = null;
@@ -185,8 +215,8 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
     overlay
       .animate(
         [
-          { opacity: 1, transform: "scale(1)", filter: "blur(0)" },
-          { opacity: 0, transform: "scale(1.08)", filter: "blur(6px)" },
+          { opacity: 1, transform: "scale(1)" },
+          { opacity: 0, transform: "scale(1.08)" },
         ],
         { duration: 700, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" },
       )
@@ -199,10 +229,18 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
     if (started) return;
     started = true;
     overlay.classList.remove("wait");
-    if (withSound && audio) introSound(audio, audio.ctx.currentTime + 0.05);
+    // Building the notes takes a moment on a slow phone. The picture waits for
+    // exactly what is left until the first note, so the two stay together.
+    let lead = 0;
+    if (withSound && audio) {
+      const t = audio.ctx.currentTime + 0.12;
+      introSound(audio, t);
+      lead = Math.max(0, (t - audio.ctx.currentTime) * 1000);
+      window.setTimeout(audio.stop, SOUND_MS);
+    }
     $("#ks-ibloom")?.animate(
       [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }],
-      { duration: 1600, easing: E, fill: "forwards" },
+      { duration: 1600, delay: lead, easing: E, fill: "forwards" },
     );
     const dots = Array.from($("#ks-idots")?.children ?? []) as HTMLElement[];
     dots.forEach((d, i) => {
@@ -216,7 +254,7 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
           { opacity: 1, transform: `rotate(0deg) translate(${x}px,0px) scale(1.45)`, offset: 0.55 },
           { opacity: 1, transform: `rotate(0deg) translate(${x}px,0px) scale(1)` },
         ],
-        { duration: 520, delay: 250 + i * 230, easing: E, fill: "forwards" },
+        { duration: 520, delay: lead + 250 + i * 230, easing: E, fill: "forwards" },
       );
       d.animate(
         [
@@ -226,39 +264,42 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
           { opacity: 1, transform: "rotate(360deg) translate(0px,0px) scale(.35)", offset: 0.91 },
           { opacity: 0, transform: "rotate(360deg) translate(0px,0px) scale(0)" },
         ],
-        { duration: 1700, delay: 1500, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" },
+        { duration: 1700, delay: lead + 1500, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" },
       );
     });
-    timers.push(
-      window.setTimeout(() => {
-        $("#ks-iflash")?.animate([{ opacity: 0 }, { opacity: 0.95, offset: 0.12 }, { opacity: 0 }], {
-          duration: 1100,
-          easing: "ease-out",
-          fill: "forwards",
-        });
-        $("#ks-ishock")?.animate(
-          [{ opacity: 1, transform: "scale(.4)" }, { opacity: 0, transform: "scale(14)" }],
-          { duration: 1300, easing: E, fill: "forwards" },
-        );
-      }, 3050),
+    // Delays, not timers: the compositor keeps the flash on the beat even when
+    // the page is still busy loading.
+    $("#ks-iflash")?.animate([{ opacity: 0 }, { opacity: 0.95, offset: 0.12 }, { opacity: 0 }], {
+      duration: 1100,
+      delay: lead + 3050,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+    $("#ks-ishock")?.animate(
+      [{ opacity: 1, transform: "scale(.4)" }, { opacity: 0, transform: "scale(14)" }],
+      { duration: 1300, delay: lead + 3050, easing: E, fill: "forwards" },
     );
-    const word = $("#ks-iword");
-    Array.from(word?.children ?? []).forEach((l, i) =>
-      (l as HTMLElement).animate(
+    // The word closes up from wide tracking: each letter slides to its place.
+    const letters = Array.from($("#ks-iword")?.children ?? []) as HTMLElement[];
+    letters.forEach((l, i) => {
+      const from = ((i - (letters.length - 1) / 2) * 0.56).toFixed(2);
+      l.animate(
         [
-          { opacity: 0, filter: "blur(10px)", transform: "translateY(8px) scale(1.2)" },
-          { opacity: 1, filter: "blur(0)", transform: "none" },
+          { opacity: 0, transform: "translateY(8px) scale(1.2)" },
+          { opacity: 1, transform: "none" },
         ],
-        { duration: 900, delay: 3250 + i * 70, easing: E, fill: "forwards" },
-      ),
-    );
-    word?.animate(
-      [{ letterSpacing: ".9em", paddingLeft: ".9em" }, { letterSpacing: ".34em", paddingLeft: ".34em" }],
-      { duration: 1600, delay: 3250, easing: E, fill: "forwards" },
-    );
+        { duration: 900, delay: lead + 3250 + i * 70, easing: E, fill: "forwards" },
+      );
+      l.animate([{ translate: `${from}em 0` }, { translate: "0 0" }], {
+        duration: 1600,
+        delay: lead + 3250,
+        easing: E,
+        fill: "both",
+      });
+    });
     $("#ks-itag")?.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], {
       duration: 800,
-      delay: 3900,
+      delay: lead + 3900,
       easing: E,
       fill: "forwards",
     });
@@ -268,9 +309,16 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
         { opacity: 1, transform: "translateY(-4px) scale(1.1) rotate(8deg)", offset: 0.7 },
         { opacity: 1, transform: "none" },
       ],
-      { duration: 1100, delay: 3150, easing: E, fill: "forwards" },
+      { duration: 1100, delay: lead + 3150, easing: E, fill: "forwards" },
     );
-    timers.push(window.setTimeout(finish, 5600));
+    timers.push(window.setTimeout(onSettled, lead + 5000));
+    timers.push(
+      window.setTimeout(() => {
+        // A slow network gets a little longer, never a stuck curtain.
+        timers.push(window.setTimeout(finish, 4000));
+        void artReady.then(finish, finish);
+      }, lead + 5600),
+    );
   };
 
   overlay.classList.add("on");
@@ -284,14 +332,18 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
     if (audio) void audio.ctx.resume().then(() => run(true), () => run(false));
     else run(false);
   };
-  if (audio && audio.ctx.state === "running") run(true);
-  else {
-    overlay.classList.add("wait");
-    overlay.addEventListener("click", onTap);
+  overlay.classList.add("wait");
+  overlay.addEventListener("click", onTap);
+  // Sound already allowed: start on its own, once the page has stopped loading
+  // and the first frames will not be dropped.
+  if (audio && audio.ctx.state === "running") {
+    overlay.classList.add("auto");
+    whenQuiet(() => run(true), timers);
   }
   const skipBtn = $("#ks-iskip");
   const onSkip = (e: Event) => {
     e.stopPropagation();
+    if (!started) audio?.stop();
     started = true;
     finish();
   };
@@ -304,13 +356,42 @@ export function playKaiIntro(overlay: HTMLElement, onDone: () => void): IntroHan
       overlay.removeEventListener("click", onTap);
       skipBtn?.removeEventListener("click", onSkip);
       overlay.getAnimations({ subtree: true }).forEach((a) => a.cancel());
-      if (audio) {
-        const ctx = audio.ctx;
-        window.setTimeout(() => void ctx.close().catch(() => undefined), 8000);
-      }
+      // Leave the last chord time to ring out after a quick sign-in.
+      if (audio) window.setTimeout(audio.stop, started ? 8000 : 0);
     },
   };
 }
+
+/** Runs `fn` after a few smooth frames in a row, or after 1.2 s regardless. */
+function whenQuiet(fn: () => void, timers: number[]) {
+  let done = false;
+  const go = () => {
+    if (done) return;
+    done = true;
+    fn();
+  };
+  timers.push(window.setTimeout(go, 1200));
+  let last = performance.now();
+  let calm = 0;
+  const tick = (now: number) => {
+    if (done) return;
+    calm = now - last < 34 ? calm + 1 : 0;
+    last = now;
+    if (calm >= 6) go();
+    else requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+/** Set on <html> before the first paint by KAI_INTRO_BOOT_SCRIPT. */
+export const KAI_INTRO_PENDING_ATTR = "data-kai-intro";
+
+/**
+ * Runs inline, before React. Without it a first visitor on a slow phone sees
+ * the sign-in form for seconds, then the intro covers it. The stage removes
+ * the attribute when it takes over; the CSS cover also lifts by itself.
+ */
+export const KAI_INTRO_BOOT_SCRIPT = `try{if(!localStorage.getItem(${JSON.stringify(KAI_INTRO_SEEN_KEY)})&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.setAttribute(${JSON.stringify(KAI_INTRO_PENDING_ATTR)},"")}catch(e){}`;
 
 export function kaiIntroSeen(): boolean {
   try {
