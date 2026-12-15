@@ -32,7 +32,6 @@ export const POST = defineRoute(
     requireAi: true,
     requireAiConsent: true,
     requireTermsConsent: true,
-    dailyAiBudget: true,
   },
   async ({ user, request }) => {
     let body: TeamPostBody = {};

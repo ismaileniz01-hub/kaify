@@ -246,6 +246,10 @@ export type UsageNodeDTO = {
 export type UsageStatusDTO = {
   tier: SubscriptionTier | null;
   textTokens: UsageNodeDTO;
+  /** This week's share of the month; null until the database counts it. */
+  textWeek: UsageNodeDTO | null;
+  /** Today against an even share of the week. Information only. */
+  textDay: UsageNodeDTO | null;
   mayaPhoto: UsageNodeDTO;
   leoPhoto: UsageNodeDTO;
 };
@@ -273,6 +277,8 @@ export function mapUsageStatus(result: UsageStatusResult): UsageStatusDTO {
   return {
     tier: result.tier,
     textTokens: mapUsageNode(result.text_tokens, "month"),
+    textWeek: result.text_week ? mapUsageNode(result.text_week, "week") : null,
+    textDay: result.text_day ? mapUsageNode(result.text_day, "day") : null,
     mayaPhoto: mapUsageNode(result.maya_photo, "day"),
     leoPhoto: mapUsageNode(result.leo_photo, "week"),
   };

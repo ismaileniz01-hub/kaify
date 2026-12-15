@@ -28,7 +28,6 @@ vi.mock("@/lib/services/consent.service", async (importOriginal) => ({
 vi.mock("@/lib/billing/entitlement", () => ({ assertActiveEntitlement: async () => undefined }));
 vi.mock("@/lib/api/ai-guard", () => ({ assertAiAvailable: async () => undefined }));
 vi.mock("@/lib/ai/daily-cost-cap", () => ({
-  assertUserDailyAiBudget: async () => undefined,
   assertPlatformDailyAiBudget: async () => undefined,
 }));
 function unreachableDatabase() {

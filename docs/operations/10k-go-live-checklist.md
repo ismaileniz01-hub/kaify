@@ -45,7 +45,6 @@ Vercel Hobby cannot run sub-daily crons. Production freshness needs pg_cron:
 | `CSRF_SECRET` / `ADMIN_HUB_PASSWORD` | Required (no service-role fallback) |
 | `AI_COST_PLATFORM_DAILY_USD_CAP` | `75` default (raise if needed; `0` disables) |
 | `AI_COST_PLATFORM_PRESSURE_RATIO` | `0.7` |
-| `AI_COST_USER_DAILY_TOKENS_CAP` | `150000` |
 | `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` | Recommended |
 
 ## E. Load proof

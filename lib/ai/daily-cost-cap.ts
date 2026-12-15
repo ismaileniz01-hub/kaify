@@ -6,23 +6,11 @@ import { enterDegradedMode } from "@/lib/resilience/degraded-mode";
 import { getCronCostSnapshot } from "@/lib/services/cost-cron.service";
 import { microToUsd } from "@/lib/ai/cost";
 
-function envInt(name: string, fallback: number): number {
-  const raw = process.env[name];
-  if (!raw) return fallback;
-  const n = Number.parseInt(raw, 10);
-  return Number.isFinite(n) && n >= 0 ? n : fallback;
-}
-
 function envFloat(name: string, fallback: number): number {
   const raw = process.env[name];
   if (!raw) return fallback;
   const n = Number.parseFloat(raw);
   return Number.isFinite(n) && n >= 0 ? n : fallback;
-}
-
-/** Hard daily token ceiling per user — blocks AI routes when exceeded. */
-export function userDailyTokenHardCap(): number {
-  return envInt("AI_COST_USER_DAILY_TOKENS_CAP", 150_000);
 }
 
 /**
@@ -155,61 +143,6 @@ export async function assertPlatformDailyAiBudget(): Promise<void> {
       throw new ApiError(
         "SERVICE_UNAVAILABLE",
         "Could not check the AI cost limit. Please try again later.",
-      );
-    }
-  }
-}
-
-/**
- * Rejects AI work when the user has consumed more than the daily hard cap.
- * Reads the UTC-day aggregate (trigger-maintained from ai_usage_ledger).
- */
-export async function assertUserDailyAiBudget(userId: string): Promise<void> {
-  const cap = userDailyTokenHardCap();
-  if (cap <= 0) return;
-
-  try {
-    const admin = createAdminSupabaseClient();
-    const { date } = utcDayBounds();
-    const { data, error } = await admin
-      .from("ai_daily_usage")
-      .select("total_tokens")
-      .eq("user_id", userId)
-      .eq("usage_date", date)
-      .maybeSingle();
-
-    if (error) {
-      logger.error("[daily-cost-cap] daily aggregate read failed", {
-        userId,
-        error: error.message,
-      });
-      if (process.env.NODE_ENV === "production") {
-        throw new ApiError(
-          "SERVICE_UNAVAILABLE",
-          "Could not check the AI usage limit. Please try again later.",
-        );
-      }
-      return;
-    }
-
-    const used = Number(data?.total_tokens ?? 0);
-    if (used >= cap) {
-      throw new ApiError(
-        "FORBIDDEN",
-        "You reached your daily AI usage limit. You can try again tomorrow.",
-        { used, cap, resource: "daily_ai_tokens" },
-      );
-    }
-  } catch (error) {
-    if (error instanceof ApiError) throw error;
-    logger.error("[daily-cost-cap] unexpected error", {
-      userId,
-      error: error instanceof Error ? error.message : "unknown",
-    });
-    if (process.env.NODE_ENV === "production") {
-      throw new ApiError(
-        "SERVICE_UNAVAILABLE",
-        "Could not check the AI usage limit. Please try again later.",
       );
     }
   }

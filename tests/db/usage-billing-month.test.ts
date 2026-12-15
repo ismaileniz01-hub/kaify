@@ -76,7 +76,8 @@ describe.skipIf(!dbTestsEnabled())("usage_billing_month (live)", () => {
     });
     expect(used.error).toBeNull();
     expect(used.data).toMatchObject({ allowed: true, used: 1000 });
-    expect(Date.parse(used.data.resets_at)).toBe(Date.parse(resets_at));
+    const status = await member.client.rpc("get_usage_status");
+    expect(Date.parse(status.data.text_tokens.resets_at)).toBe(Date.parse(resets_at));
     const refund = await admin.rpc("refund_usage", {
       p_user_id: member.user.id,
       p_resource: "text_tokens",

@@ -30,7 +30,6 @@ export const POST = defineDynamicRoute<{ coachId: string }>(
     route: "POST /api/chat/[coachId]/analyze",
     rateLimit: "analyze",
     requireAi: true,
-    dailyAiBudget: true,
     requireTermsConsent: true,
     requireAiConsent: true,
     requirePhotoConsent: true,

@@ -10,7 +10,7 @@ import {
   type AiRateAction,
 } from "@/lib/api/rate-guard";
 import { requireSensitiveActionAuth } from "@/lib/auth/step-up";
-import { assertUserDailyAiBudget, assertPlatformDailyAiBudget } from "@/lib/ai/daily-cost-cap";
+import { assertPlatformDailyAiBudget } from "@/lib/ai/daily-cost-cap";
 import { assertCsrf } from "@/lib/security/csrf";
 import { getClientIP } from "@/lib/api-security";
 import { assertConsent } from "@/lib/services/consent.service";
@@ -43,7 +43,6 @@ export type DefineRouteOptions = {
     | "public_media"
   >;
   requireAi?: boolean;
-  dailyAiBudget?: boolean;
   /** MFA step-up for delete/export and similar destructive actions. */
   sensitiveAction?: boolean;
   /** Skip AAL2 for pre-MFA / step-up bootstrap routes. */
@@ -116,9 +115,6 @@ async function runRouteGuards(
   if (options.requireAi) {
     checks.push(() => assertAiAvailable());
     checks.push(() => assertPlatformDailyAiBudget());
-  }
-  if (authMode !== "none" && options.dailyAiBudget) {
-    checks.push(() => assertUserDailyAiBudget(user.id));
   }
   await assertAllInOrder(checks);
 }

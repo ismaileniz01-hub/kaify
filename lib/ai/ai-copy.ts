@@ -32,7 +32,7 @@ export type AiCopyKey =
 
 const COPY: Record<string, Record<AiCopyKey, string>> = {
   en: {
-    quota_text: "Your monthly message limit is used up. Upgrade your plan to continue.",
+    quota_text: "Your message limit is used up for now. Upgrade your plan to continue.",
     quota_maya_photo: "Your daily photo analysis limit is used up. Try again tomorrow or upgrade.",
     quota_leo_photo: "Your weekly photo analysis limit is used up. Upgrade to continue.",
     quota_generic: "Your usage limit is used up.",
@@ -58,7 +58,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     coach_retry: "Sorry — that was a technical error on our side. We'll fix it as soon as we can. Please try again in a moment.",
   },
   tr: {
-    quota_text: "Aylık mesaj limitin doldu. Devam etmek için planını yükseltebilirsin.",
+    quota_text: "Mesaj limitin şimdilik doldu. Devam etmek için planını yükseltebilirsin.",
     quota_maya_photo: "Günlük fotoğraf analiz hakkın doldu. Yarın tekrar deneyebilir ya da planını yükseltebilirsin.",
     quota_leo_photo: "Haftalık fotoğraf analiz hakkın doldu. Planını yükselterek devam edebilirsin.",
     quota_generic: "Kullanım limitin doldu.",
@@ -84,7 +84,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     coach_retry: "Özür dilerim, bu bizim tarafta teknik bir hataydı. En kısa sürede düzelteceğiz. Birazdan tekrar dener misin?",
   },
   de: {
-    quota_text: "Dein monatliches Nachrichtenlimit ist aufgebraucht. Upgrade deinen Plan, um fortzufahren.",
+    quota_text: "Dein Nachrichtenlimit ist vorerst aufgebraucht. Upgrade deinen Plan, um fortzufahren.",
     quota_maya_photo: "Dein tägliches Fotoanalyse-Limit ist aufgebraucht. Versuche es morgen oder upgrade.",
     quota_leo_photo: "Dein wöchentliches Fotoanalyse-Limit ist aufgebraucht. Upgrade, um fortzufahren.",
     quota_generic: "Dein Nutzungslimit ist aufgebraucht.",
@@ -110,7 +110,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     coach_retry: "Entschuldigung — das war ein technischer Fehler bei uns. Wir beheben das so schnell wie möglich. Bitte versuche es gleich noch einmal.",
   },
   es: {
-    quota_text: "Se agotó tu límite mensual de mensajes. Mejora tu plan para continuar.",
+    quota_text: "Se agotó tu límite de mensajes por ahora. Mejora tu plan para continuar.",
     quota_maya_photo: "Se agotó tu límite diario de análisis de fotos. Prueba mañana o mejora tu plan.",
     quota_leo_photo: "Se agotó tu límite semanal de análisis de fotos. Mejora tu plan para continuar.",
     quota_generic: "Se agotó tu límite de uso.",
@@ -136,7 +136,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     coach_retry: "Perdón — esto fue un error técnico de nuestra parte. Lo corregiremos lo antes posible. Inténtalo de nuevo en un momento.",
   },
   ar: {
-    quota_text: "نفد حد رسائلك الشهري. رقِّ خطتك للمتابعة.",
+    quota_text: "نفد حد رسائلك حاليًا. رقِّ خطتك للمتابعة.",
     quota_maya_photo: "نفد حد تحليل الصور اليومي. حاول غدًا أو رقِّ خطتك.",
     quota_leo_photo: "نفد حد تحليل الصور الأسبوعي. رقِّ خطتك للمتابعة.",
     quota_generic: "نفد حد الاستخدام.",

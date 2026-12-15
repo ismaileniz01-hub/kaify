@@ -22,76 +22,18 @@ vi.mock("@/lib/services/cost-cron.service", () => ({
 
 import {
   assertPlatformDailyAiBudget,
-  assertUserDailyAiBudget,
   platformDailyUsdHardCap,
-  userDailyTokenHardCap,
 } from "@/lib/ai/daily-cost-cap";
-
-function mockDailyUsage(totalTokens: number | null) {
-  const chain = {
-    select: vi.fn().mockReturnThis(),
-    eq: vi.fn().mockReturnThis(),
-    maybeSingle: vi.fn().mockResolvedValue({
-      data: totalTokens === null ? null : { total_tokens: totalTokens },
-      error: null,
-    }),
-  };
-  from.mockReturnValue(chain);
-  return chain;
-}
 
 afterEach(() => {
   vi.clearAllMocks();
-  delete process.env.AI_COST_USER_DAILY_TOKENS_CAP;
   delete process.env.AI_COST_PLATFORM_DAILY_USD_CAP;
   delete process.env.AI_COST_PLATFORM_PRESSURE_RATIO;
 });
 
 describe("daily-cost-cap", () => {
-  it("userDailyTokenHardCap defaults to 150_000", () => {
-    expect(userDailyTokenHardCap()).toBe(150_000);
-  });
-
   it("platformDailyUsdHardCap defaults to 75", () => {
     expect(platformDailyUsdHardCap()).toBe(75);
-  });
-
-  it("allows usage below the cap", async () => {
-    mockDailyUsage(30_000);
-    await expect(assertUserDailyAiBudget("u1")).resolves.toBeUndefined();
-  });
-
-  it("blocks usage at or above the cap", async () => {
-    process.env.AI_COST_USER_DAILY_TOKENS_CAP = "50000";
-    mockDailyUsage(55_000);
-
-    await expect(assertUserDailyAiBudget("u1")).rejects.toMatchObject({
-      code: "FORBIDDEN",
-    });
-  });
-
-  it("fails closed in production when ledger read errors", async () => {
-    vi.stubEnv("NODE_ENV", "production");
-    from.mockReturnValue({
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: { message: "db down" } }),
-    });
-    await expect(assertUserDailyAiBudget("u1")).rejects.toMatchObject({
-      code: "SERVICE_UNAVAILABLE",
-    });
-    vi.unstubAllEnvs();
-  });
-
-  it("fails open outside production when ledger read errors", async () => {
-    vi.stubEnv("NODE_ENV", "test");
-    from.mockReturnValue({
-      select: vi.fn().mockReturnThis(),
-      eq: vi.fn().mockReturnThis(),
-      maybeSingle: vi.fn().mockResolvedValue({ data: null, error: { message: "db down" } }),
-    });
-    await expect(assertUserDailyAiBudget("u1")).resolves.toBeUndefined();
-    vi.unstubAllEnvs();
   });
 
   it("platform hard cap enters degraded mode and blocks AI", async () => {

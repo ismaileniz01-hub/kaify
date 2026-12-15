@@ -22,7 +22,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.ub-foot {
+.ub-foot,
+.ub-note {
   font-size: 0.78rem;
   color: #a9a2c4;
 }
