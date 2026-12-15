@@ -62,8 +62,11 @@ export async function revokeSubscription(userId: string): Promise<void> {
   }
 
   // K-011: legacy subscription_tier is mirrored only where that column exists.
+  // tier_started_at stays: it records that this member paid once, so the app
+  // can tell an ended plan (sign out, "subscription ended") from never-paid.
+  // apply_subscription stamps a fresh start date when they subscribe again.
   const { error } = await writeProfileWithLegacyMirror(
-    { tier: null, tier_expires_at: null, tier_started_at: null },
+    { tier: null, tier_expires_at: null },
     (payload) => admin.from("profiles").update(payload as never).eq("id", userId),
   );
   if (error) {

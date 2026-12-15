@@ -266,6 +266,57 @@ function NativeLoginForm({
     }
   }
 
+  // "No account" and "subscription ended" take over the card, like on the
+  // website, so the warning sits right under Kai instead of below the form.
+  const notice =
+    step === "email" && error === copy.accountNotFound
+      ? "noAccount"
+      : step === "email" && error === copy.subscriptionEnded
+        ? "expired"
+        : step === "email" && error === copy.membershipRequired
+          ? "noPlan"
+          : null;
+
+  useEffect(() => {
+    if (!notice) return;
+    document
+      .querySelector(".native-kai-shell")
+      ?.scrollTo({ top: 0, behavior: "smooth" });
+  }, [notice]);
+
+  if (notice) {
+    const signedOut = notice !== "noAccount";
+    const kicker = {
+      noAccount: copy.kai.noAccountKicker,
+      expired: copy.kai.expiredKicker,
+      noPlan: copy.kai.noPlanKicker,
+    }[notice];
+    const title = {
+      noAccount: copy.kai.noAccountTitle,
+      expired: copy.kai.expiredTitle,
+      noPlan: copy.kai.noPlanTitle,
+    }[notice];
+    return (
+      <div className="native-kai-panel" data-testid="native-login">
+        <div className="step notice">
+          <div className="k warn">{kicker}</div>
+          <h2>{title}</h2>
+          <p role="alert">{error}</p>
+          <button
+            type="button"
+            className="cta"
+            onClick={() => {
+              onClearError();
+              handleEmailChange("");
+            }}
+          >
+            {signedOut ? copy.kai.otherAccount : copy.kai.tryOther}
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   if (step === "code") {
     return (
       <div className="native-kai-panel" data-testid="native-login" {...kaiFocus}>

@@ -15,6 +15,8 @@ const otpCode = process.env.E2E_OTP_CODE?.trim();
 const kaiosE2E = authEnabled && Boolean(otpEmail && otpCode);
 
 async function loginWithOtp(page: import("@playwright/test").Page) {
+  // Skip the first-launch Kai intro so the sign-in card is usable.
+  await page.addInitScript(() => localStorage.setItem("kaify.intro.v1", "1"));
   await page.goto("/login");
   const email = page.locator('input[type="email"], input[name="email"]').first();
   await email.fill(otpEmail!);

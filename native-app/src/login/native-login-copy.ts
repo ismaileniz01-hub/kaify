@@ -56,7 +56,19 @@ type NativeLoginCopy = {
   membershipRequired: string;
   accountNotFound: string;
   subscriptionEnded: string;
-  kai: { title: string; lines: KaiLines; labels: KaiStageLabels };
+  kai: {
+    title: string;
+    lines: KaiLines;
+    labels: KaiStageLabels;
+    noAccountKicker: string;
+    noAccountTitle: string;
+    expiredKicker: string;
+    expiredTitle: string;
+    noPlanKicker: string;
+    noPlanTitle: string;
+    tryOther: string;
+    otherAccount: string;
+  };
 };
 
 const EN: NativeLoginCopy = {
@@ -132,6 +144,14 @@ const EN: NativeLoginCopy = {
       poke: ["Ready to warm up.", "Alex, Maya, Leo and me. One team."],
     },
     labels: { pulse: "PULSE", coaches: "COACHES", online: "online", tagline: "Four coaches. One team.", tap: "TAP TO START", skip: "SKIP" },
+    noAccountKicker: "NO ACCOUNT FOUND",
+    noAccountTitle: "This email isn't registered.",
+    expiredKicker: "SUBSCRIPTION ENDED",
+    expiredTitle: "We miss you.",
+    noPlanKicker: "NO ACTIVE PLAN",
+    noPlanTitle: "Your account has no plan yet.",
+    tryOther: "Try another email",
+    otherAccount: "Sign in with another account",
   },
 };
 
@@ -208,6 +228,14 @@ const TR: NativeLoginCopy = {
       poke: ["Isınmaya hazırım.", "Alex, Maya, Leo ve ben. Tek takım."],
     },
     labels: { pulse: "NABIZ", coaches: "KOÇLAR", online: "çevrimiçi", tagline: "Dört koç. Tek takım.", tap: "BAŞLAMAK İÇİN DOKUN", skip: "GEÇ" },
+    noAccountKicker: "HESAP BULUNAMADI",
+    noAccountTitle: "Bu e-posta kayıtlı değil.",
+    expiredKicker: "ABONELİK SONA ERDİ",
+    expiredTitle: "Seni özledik.",
+    noPlanKicker: "AKTİF PLAN YOK",
+    noPlanTitle: "Hesabında henüz bir plan yok.",
+    tryOther: "Başka bir e-posta dene",
+    otherAccount: "Başka bir hesapla giriş yap",
   },
 };
 

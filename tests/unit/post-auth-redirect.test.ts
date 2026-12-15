@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { RENEWAL_GRACE_MS } from "@/lib/billing/entitlement-window";
+const PAST_GRACE = Date.now() - RENEWAL_GRACE_MS - 60_000;
 import {
   hasActiveSubscription,
   hasLapsedPlan,
@@ -59,7 +61,7 @@ describe("post-auth-redirect", () => {
     expect(
       hasActiveSubscription(
         "essential",
-        new Date(Date.now() - 60_000).toISOString(),
+        new Date(PAST_GRACE).toISOString(),
       ),
     ).toBe(false);
     expect(
@@ -74,19 +76,24 @@ describe("post-auth-redirect", () => {
     const expired = {
       tier: "pro" as const,
       tierStartedAt: "2026-01-01T00:00:00.000Z",
-      tierExpiresAt: new Date(Date.now() - 60_000).toISOString(),
+      tierExpiresAt: new Date(PAST_GRACE).toISOString(),
     };
     expect(hasPaidPlan(expired)).toBe(false);
     expect(resolvePostAuthRedirect(expired, "/chat/kai")).toBe("/pricing");
   });
 
   it("tells a lapsed member apart from someone who never paid", () => {
-    const past = new Date(Date.now() - 86_400_000).toISOString();
+    const past = new Date(PAST_GRACE).toISOString();
+    const renewing = new Date(Date.now() - 3_600_000).toISOString();
     const future = new Date(Date.now() + 86_400_000).toISOString();
     const start = "2026-01-01T00:00:00Z";
     expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: past })).toBe(true);
     expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: future })).toBe(false);
     expect(hasLapsedPlan({ tier: "premium_max", tierStartedAt: start, tierExpiresAt: null })).toBe(false);
+    // Renewal charge still on its way: not lapsed, no sign-out.
+    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: renewing })).toBe(false);
+    // Canceled/expired webhook revoked the tier but kept the start date.
+    expect(hasLapsedPlan({ tier: null, tierStartedAt: start, tierExpiresAt: null })).toBe(true);
     expect(hasLapsedPlan({ tier: null, tierStartedAt: null })).toBe(false);
     expect(hasLapsedPlan(null)).toBe(false);
   });
