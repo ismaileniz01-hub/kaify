@@ -48,6 +48,13 @@ const noop: KaiControls = {
 
 const KaiContext = createContext<KaiControls>(noop);
 
+const KaiReadyContext = createContext(true);
+
+/** False while the intro plays and Kai arrives: hold back anything heavy. */
+export function useKaiReady(): boolean {
+  return useContext(KaiReadyContext);
+}
+
 export function useKai(): KaiControls {
   return useContext(KaiContext);
 }
@@ -98,6 +105,7 @@ export function KaiStage({
   const screenRef = useRef<HTMLDivElement>(null);
   const introRef = useRef<HTMLDivElement>(null);
   const apiRef = useRef<KaiApi | null>(null);
+  const [ready, setReady] = useState(false);
   const linesRef = useRef(lines);
   linesRef.current = lines;
   const greetingRef = useRef(greeting);
@@ -149,6 +157,7 @@ export function KaiStage({
           root.classList.remove("enter");
           api.setReady(true);
           api.react(greetingRef.current);
+          setReady(true);
         }, 1300),
       );
     };
@@ -160,7 +169,12 @@ export function KaiStage({
       handle = playKaiIntro(overlay, enter, art, release);
     } else {
       api.setReady(true);
-      timers.push(window.setTimeout(() => api.react(greetingRef.current), 600));
+      timers.push(
+        window.setTimeout(() => {
+          api.react(greetingRef.current);
+          setReady(true);
+        }, 600),
+      );
     }
 
     document.documentElement.removeAttribute(KAI_INTRO_PENDING_ATTR);
@@ -221,7 +235,9 @@ export function KaiStage({
               <b aria-hidden>KAI</b>
               <span />
             </div>
-            <div className="card">{children}</div>
+            <div className="card">
+              <KaiReadyContext.Provider value={ready}>{children}</KaiReadyContext.Provider>
+            </div>
             <div className="paws" aria-hidden dangerouslySetInnerHTML={html.paws} />
           </div>
           {footer && <div className="foot">{footer}</div>}

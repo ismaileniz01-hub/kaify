@@ -12,8 +12,11 @@ function siteKey(): string | null {
 /** Invisible reCAPTCHA widget — render once near OTP send controls. */
 export function InvisibleRecaptcha({
   captchaRef,
+  defer = false,
 }: {
   captchaRef: RefObject<ReCAPTCHA | null>;
+  /** Keep the badge's place but do not load Google's script yet. */
+  defer?: boolean;
 }) {
   const key = siteKey();
   if (!key) return null;
@@ -21,8 +24,8 @@ export function InvisibleRecaptcha({
   // /signup. "inline" keeps Google's required badge in the page flow, after
   // the form, where it overlaps nothing.
   return (
-    <div className="flex justify-center">
-      <ReCAPTCHA ref={captchaRef} sitekey={key} size="invisible" badge="inline" />
+    <div className="captcha-slot flex justify-center">
+      {!defer && <ReCAPTCHA ref={captchaRef} sitekey={key} size="invisible" badge="inline" />}
     </div>
   );
 }
@@ -37,6 +40,10 @@ export async function executeInvisibleRecaptcha(
 ): Promise<string | undefined> {
   const key = siteKey();
   if (!key) return undefined;
+  // Deferred widget: the press that submits also mounts it, a moment later.
+  for (let i = 0; i < 40 && !captchaRef.current; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
   try {
     const token = await captchaRef.current?.executeAsync();
     captchaRef.current?.reset();

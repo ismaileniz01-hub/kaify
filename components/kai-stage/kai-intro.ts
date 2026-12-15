@@ -242,19 +242,22 @@ export function playKaiIntro(
       [{ opacity: 0, transform: "scale(.6)" }, { opacity: 1, transform: "scale(1)" }],
       { duration: 1600, delay: lead, easing: E, fill: "forwards" },
     );
+    // One animation per element, never two: a browser keeps an element whose
+    // transform has two animations on the main thread, and it freezes there
+    // whenever the page is busy. So the dot travels and its core pops.
     const dots = Array.from($("#ks-idots")?.children ?? []) as HTMLElement[];
     dots.forEach((d, i) => {
       const x = ROW[i];
       const ang = ((-90 + i * 90) * Math.PI) / 180;
       const cx = (Math.cos(ang) * 36).toFixed(1);
       const cy = (Math.sin(ang) * 36).toFixed(1);
-      d.animate(
+      d.firstElementChild?.animate(
         [
-          { opacity: 0, transform: `rotate(0deg) translate(${x}px,0px) scale(0)` },
-          { opacity: 1, transform: `rotate(0deg) translate(${x}px,0px) scale(1.45)`, offset: 0.55 },
-          { opacity: 1, transform: `rotate(0deg) translate(${x}px,0px) scale(1)` },
+          { opacity: 0, transform: "scale(0)" },
+          { opacity: 1, transform: "scale(1.45)", offset: 0.55 },
+          { opacity: 1, transform: "scale(1)" },
         ],
-        { duration: 520, delay: lead + 250 + i * 230, easing: E, fill: "forwards" },
+        { duration: 520, delay: lead + 250 + i * 230, easing: E, fill: "both" },
       );
       d.animate(
         [
@@ -264,7 +267,7 @@ export function playKaiIntro(
           { opacity: 1, transform: "rotate(360deg) translate(0px,0px) scale(.35)", offset: 0.91 },
           { opacity: 0, transform: "rotate(360deg) translate(0px,0px) scale(0)" },
         ],
-        { duration: 1700, delay: lead + 1500, easing: "cubic-bezier(.45,0,.2,1)", fill: "forwards" },
+        { duration: 1700, delay: lead + 1500, easing: "cubic-bezier(.45,0,.2,1)", fill: "both" },
       );
     });
     // Delays, not timers: the compositor keeps the flash on the beat even when
@@ -283,14 +286,14 @@ export function playKaiIntro(
     const letters = Array.from($("#ks-iword")?.children ?? []) as HTMLElement[];
     letters.forEach((l, i) => {
       const from = ((i - (letters.length - 1) / 2) * 0.56).toFixed(2);
-      l.animate(
+      l.firstElementChild?.animate(
         [
           { opacity: 0, transform: "translateY(8px) scale(1.2)" },
           { opacity: 1, transform: "none" },
         ],
         { duration: 900, delay: lead + 3250 + i * 70, easing: E, fill: "forwards" },
       );
-      l.animate([{ translate: `${from}em 0` }, { translate: "0 0" }], {
+      l.animate([{ transform: `translateX(${from}em)` }, { transform: "translateX(0)" }], {
         duration: 1600,
         delay: lead + 3250,
         easing: E,
