@@ -64,6 +64,7 @@ test.describe("public smoke", () => {
   // The dictionary loads after the first paint. Kai must keep moving and switch
   // language then, not freeze with closed eyes and English lines.
   test("Kai stays alive and speaks Turkish after the language loads", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
     await page.addInitScript(() => {
       localStorage.setItem("kaify-lang", "tr");
       localStorage.setItem("kaify.intro.v1", "1");
@@ -73,11 +74,79 @@ test.describe("public smoke", () => {
     await expect(page.locator(".kstage .say span")).toHaveText("Selam, ben Kai. Tekrar hoş geldin.");
     await expect(page.locator('.kstage [data-label="coaches"]')).toHaveText("KOÇLAR");
     await expect(page.locator("#ks-week > *")).toHaveCount(4);
-    const pulse = () => page.locator("#ks-ecg").getAttribute("d");
+    await expect(page.locator("#ks-eLup")).toHaveAttribute("d", /^M/);
+    const pulse = () =>
+      page.locator(".kstage .ecg svg").evaluate((el) => getComputedStyle(el).transform);
     const before = await pulse();
-    expect(before).toBeTruthy();
     await expect.poll(pulse).not.toBe(before);
   });
+
+  // A per-frame loop that never stops dropped slow phones to a few frames a
+  // second. Kai may draw while he moves, then the page has to go quiet.
+  test("a resting Kai asks for no frames", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.addInitScript(() => {
+      localStorage.setItem("kaify.intro.v1", "1");
+      const w = window as Window & { __frames?: number };
+      w.__frames = 0;
+      const raf = window.requestAnimationFrame.bind(window);
+      window.requestAnimationFrame = (cb) => {
+        w.__frames = (w.__frames ?? 0) + 1;
+        return raf(cb);
+      };
+    });
+    await page.goto("/login");
+    await expect(page.locator(".kstage .say.on")).toBeVisible();
+    const framesIn400ms = () =>
+      page.evaluate(async () => {
+        const w = window as Window & { __frames?: number };
+        const start = w.__frames ?? 0;
+        await new Promise((resolve) => setTimeout(resolve, 400));
+        return (w.__frames ?? 0) - start;
+      });
+    await expect.poll(framesIn400ms, { timeout: 15_000, intervals: [50] }).toBe(0);
+  });
+
+  test("a first visitor waits on the intro, never on a form that gets covered", async ({ page }) => {
+    await page.route("**/_next/static/chunks/**", (route) => route.abort());
+    await page.goto("/login", { waitUntil: "domcontentloaded" });
+    await expect(page.locator(".kstage .intro")).toBeVisible();
+    await page.evaluate(() => localStorage.setItem("kaify.intro.v1", "1"));
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await expect(page.locator(".kstage .intro")).toBeHidden();
+  });
+
+  for (const [lang, width] of [["de", 360], ["bn", 320], ["ar", 360]] as const) {
+    test(`Kai's bubble stays clear of the top row and the card (${lang}, ${width} px)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 760 });
+      await page.addInitScript((code) => {
+        localStorage.setItem("kaify-lang", code);
+        localStorage.setItem("kaify.intro.v1", "1");
+      }, lang);
+      await page.goto("/login?reason=expired");
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator(".kstage .say.on")).toBeVisible();
+      await expect(page.locator(".kstage .say span")).not.toHaveText(/subscription/);
+      await expect
+        .poll(() =>
+          page.evaluate(() => {
+            const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+            const say = box(".kstage .say");
+            return (
+              say.top >= box(".kstage .hud").bottom &&
+              say.bottom <= box(".kstage .card").top &&
+              say.right <= window.innerWidth
+            );
+          }),
+        )
+        .toBe(true);
+      const letters = await page.evaluate(() => {
+        (document.querySelector(".kstage .intro") as HTMLElement).style.display = "block";
+        return [...document.querySelectorAll("#ks-iword span")].map((n) => n.getBoundingClientRect().left);
+      });
+      expect(letters).toEqual([...letters].sort((a, b) => a - b));
+    });
+  }
 
   test("the first-visit intro keeps playing after the language loads", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("kaify-lang", "tr"));
