@@ -170,6 +170,43 @@ test.describe("public smoke", () => {
     });
   }
 
+  test("renewing: pricing asks to sign in first, then lets the member pick a plan", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("kaify-lang", "en");
+      localStorage.setItem("kaify.intro.v1", "1");
+    });
+    let signedIn = false;
+    await page.route(/\/api\/(v1\/)?profile$/, (route) =>
+      signedIn
+        ? route.fulfill({
+            json: {
+              success: true,
+              data: { id: "u1", tier: null, tierStartedAt: "2026-01-01T00:00:00Z", subscriptionCanceled: true },
+            },
+          })
+        : route.fulfill({ status: 401, json: { success: false, error: { code: "UNAUTHORIZED", message: "x" } } }),
+    );
+    await page.goto("/login?reason=expired");
+    await page.getByRole("link", { name: "Renew subscription" }).click();
+    await expect(page).toHaveURL(/\/pricing\?renew=1/);
+    const panel = page.locator("#renew");
+    await expect(panel).toContainText("Sign in with the same email first");
+    await expect(panel).toBeInViewport();
+    await expect(panel.getByRole("link", { name: "Sign in" })).toHaveAttribute(
+      "href",
+      `/login?next=${encodeURIComponent("/pricing?renew=1#renew")}`,
+    );
+    // A plan button also leads to sign-in, never to a second account.
+    await page.locator('[data-plan-column] button', { hasText: "Start with Pro" }).click();
+    await expect(page).toHaveURL(/\/login\?next=%2Fcheckout%3Fplan%3Dpro/);
+
+    signedIn = true;
+    await page.goto("/pricing?renew=1#renew");
+    await expect(panel).toContainText("You're signed in. Pick a plan to renew.");
+    await page.locator('[data-plan-column] button', { hasText: "Start with Pro" }).click();
+    await expect(page).toHaveURL(/\/checkout\?plan=pro/);
+  });
+
   test("the first-visit intro keeps playing after the language loads", async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("kaify-lang", "tr"));
     await page.goto("/login");

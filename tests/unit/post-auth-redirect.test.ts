@@ -3,7 +3,8 @@ import { RENEWAL_GRACE_MS } from "@/lib/billing/entitlement-window";
 const PAST_GRACE = Date.now() - RENEWAL_GRACE_MS - 60_000;
 import {
   hasActiveSubscription,
-  hasLapsedPlan,
+  hasCanceledPlan,
+  RENEW_PATH,
   hasPaidPlan,
   requiresActiveSubscription,
   resolvePostAuthRedirect,
@@ -82,19 +83,27 @@ describe("post-auth-redirect", () => {
     expect(resolvePostAuthRedirect(expired, "/chat/kai")).toBe("/pricing");
   });
 
-  it("tells a lapsed member apart from someone who never paid", () => {
-    const past = new Date(PAST_GRACE).toISOString();
-    const renewing = new Date(Date.now() - 3_600_000).toISOString();
-    const future = new Date(Date.now() + 86_400_000).toISOString();
+  it("shows the ended notice only to members who canceled", () => {
     const start = "2026-01-01T00:00:00Z";
-    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: past })).toBe(true);
-    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: future })).toBe(false);
-    expect(hasLapsedPlan({ tier: "premium_max", tierStartedAt: start, tierExpiresAt: null })).toBe(false);
-    // Renewal charge still on its way: not lapsed, no sign-out.
-    expect(hasLapsedPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: renewing })).toBe(false);
-    // Canceled/expired webhook revoked the tier but kept the start date.
-    expect(hasLapsedPlan({ tier: null, tierStartedAt: start, tierExpiresAt: null })).toBe(true);
-    expect(hasLapsedPlan({ tier: null, tierStartedAt: null })).toBe(false);
-    expect(hasLapsedPlan(null)).toBe(false);
+    const revoked = { tier: null, tierStartedAt: start, tierExpiresAt: null };
+    expect(hasCanceledPlan({ ...revoked, subscriptionCanceled: true })).toBe(true);
+    // Late renewal payment, refund: the plan stopped, but nobody canceled.
+    expect(hasCanceledPlan({ ...revoked, subscriptionCanceled: false })).toBe(false);
+    expect(hasCanceledPlan(revoked)).toBe(false);
+    expect(
+      hasCanceledPlan({ tier: "pro", tierStartedAt: start, tierExpiresAt: new Date(PAST_GRACE).toISOString() }),
+    ).toBe(false);
+    // Canceled once, subscribed again.
+    expect(hasCanceledPlan({ tier: "pro", tierStartedAt: start, subscriptionCanceled: true })).toBe(false);
+    expect(hasCanceledPlan({ tier: null, tierStartedAt: null })).toBe(false);
+    expect(hasCanceledPlan(null)).toBe(false);
+  });
+
+  it("brings a renewing member back to the purchase page after sign-in", () => {
+    const unpaid = { tier: null, tierStartedAt: "2026-01-01T00:00:00Z" };
+    expect(resolvePostAuthRedirect(unpaid, RENEW_PATH)).toBe(RENEW_PATH);
+    expect(resolvePostAuthRedirect(unpaid, "/checkout?plan=pro&interval=yearly")).toBe("/checkout?plan=pro&interval=yearly");
+    expect(resolvePostAuthRedirect(unpaid, "/checkout-x")).toBe("/pricing");
+    expect(resolvePostAuthRedirect(unpaid, "/pricing", { native: true })).toBe("/login");
   });
 });

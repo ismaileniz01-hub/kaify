@@ -30,7 +30,7 @@ describe("MFA step after first-factor sign-in", () => {
     const goAfterAuth = src.slice(src.indexOf("const afterAuth = useCallback"));
     const check = goAfterAuth.indexOf("needsMfaStepAfterSignIn(");
     expect(check).toBeGreaterThan(-1);
-    expect(goAfterAuth.indexOf('router.replace("/login/mfa")')).toBeGreaterThan(check);
+    expect(goAfterAuth.indexOf('router.replace(`/login/mfa?next=')).toBeGreaterThan(check);
     expect(check).toBeLessThan(goAfterAuth.indexOf("applyPendingReferral()"));
     expect(check).toBeLessThan(goAfterAuth.indexOf("fetchWebCheckoutProfile()"));
   });

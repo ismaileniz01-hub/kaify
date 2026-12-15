@@ -20,7 +20,13 @@ import {
 } from "@/lib/auth/email-otp";
 import { PENDING_OTP_EMAIL_KEY } from "@/lib/auth/logout";
 import { needsMfaStepAfterSignIn } from "@/lib/auth/mfa";
-import { hasLapsedPlan, hasPaidPlan, resolvePostAuthRedirect } from "@/lib/auth/post-auth-redirect";
+import {
+  hasCanceledPlan,
+  hasPaidPlan,
+  isPurchasePath,
+  RENEW_PATH,
+  resolvePostAuthRedirect,
+} from "@/lib/auth/post-auth-redirect";
 import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
@@ -35,7 +41,6 @@ import { otpSendSchema } from "@/lib/validations/auth-otp.schema";
 
 const RESEND_COOLDOWN_SEC = 60;
 export const KAIFY_SIGNUP_URL = "/signup";
-const PRICING_URL = "/pricing";
 
 type Step = "email" | "code" | "noAccount" | "expired";
 
@@ -55,7 +60,8 @@ const validEmail = (v: string) => otpSendSchema.safeParse({ email: v.trim() }).s
 /**
  * Sign-in card for the Kai login stage (web). Email code first; the server
  * answers ACCOUNT_NOT_FOUND for addresses without an account, so no code is
- * sent for nothing. A member whose plan ran out sees the expiry step.
+ * sent for nothing. A member who canceled sees the expiry step,
+ * unless they came here from pricing to renew.
  */
 export function KaiEmailLogin({
   redirectTo = "/welcome",
@@ -187,13 +193,13 @@ export function KaiEmailLogin({
   const afterAuth = useCallback(async () => {
     sessionStorage.removeItem(PENDING_OTP_EMAIL_KEY);
     if (await needsMfaStepAfterSignIn(tryCreateBrowserSupabaseClient())) {
-      router.replace("/login/mfa");
+      router.replace(`/login/mfa?next=${encodeURIComponent(safeRedirect)}`);
       return;
     }
     await applyPendingReferral();
     const me = await fetchWebCheckoutProfile();
     const native = await isNativePlatform();
-    if (!native && !hasPaidPlan(me) && hasLapsedPlan(me)) {
+    if (!native && !hasPaidPlan(me) && hasCanceledPlan(me) && !isPurchasePath(safeRedirect)) {
       setStep("expired");
       kai.react("expired");
       return;
@@ -288,7 +294,7 @@ export function KaiEmailLogin({
             : t("login.kai.no_account_body", { email: email || name })}
         </p>
         {expired ? (
-          <Link className="cta" href={PRICING_URL}>
+          <Link className="cta" href={RENEW_PATH}>
             {t("login.kai.renew")} <Arrow />
           </Link>
         ) : (
