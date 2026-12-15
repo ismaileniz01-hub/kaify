@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useRef,
+  useState,
   type ReactNode,
 } from "react";
 import { KaifyMark } from "@/components/brand/KaifyMark";
@@ -89,16 +90,16 @@ export function KaiStage({
   const greetingRef = useRef(greeting);
   greetingRef.current = greeting;
 
-  const html = useMemo(
-    () => ({
-      sky: { __html: KAI_STAGE_SKY },
-      hud: { __html: kaiStageHud(labels) },
-      kai: { __html: kaiStageKai(assetBase) },
-      paws: { __html: kaiStagePaws(assetBase) },
-      intro: { __html: kaiStageIntro(labels) },
-    }),
-    [assetBase, labels],
-  );
+  // Built once. The engine animates these exact nodes, and React replaces them
+  // whenever it gets a new HTML object, so a language change (the dictionary
+  // arrives after the first paint) must only touch the text: see below.
+  const [html] = useState(() => ({
+    sky: { __html: KAI_STAGE_SKY },
+    hud: { __html: kaiStageHud(labels) },
+    kai: { __html: kaiStageKai(assetBase) },
+    paws: { __html: kaiStagePaws(assetBase) },
+    intro: { __html: kaiStageIntro(labels) },
+  }));
 
   useEffect(() => {
     const root = rootRef.current;
@@ -142,6 +143,15 @@ export function KaiStage({
       apiRef.current = null;
     };
   }, [intro]);
+
+  useEffect(() => {
+    rootRef.current?.querySelectorAll<HTMLElement>("[data-label]").forEach((el) => {
+      el.textContent = labels[el.dataset.label as keyof KaiStageLabels];
+    });
+  }, [labels]);
+  useEffect(() => {
+    apiRef.current?.setLines(lines);
+  }, [lines]);
 
   const controls = useMemo<KaiControls>(
     () => ({

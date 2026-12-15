@@ -47,6 +47,8 @@ export type KaiLines = {
 export type KaiApi = {
   react: (event: KaiEvent) => void;
   speak: (text: string, ms?: number) => void;
+  /** Swap the copy after a language change, including the line on screen. */
+  setLines: (next: KaiLines) => void;
   typed: () => void;
   lookAtPoint: (x: number, y: number) => void;
   pose: (pose: KaiPose) => void;
@@ -112,7 +114,8 @@ function ecgPath(off: number): string {
   return d;
 }
 
-export function mountKaiEngine(root: HTMLElement, lines: KaiLines): KaiApi {
+export function mountKaiEngine(root: HTMLElement, initialLines: KaiLines): KaiApi {
+  const lines: KaiLines = { ...initialLines };
   const q = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T & Element>(sel);
   const id = <T extends Element = HTMLElement>(name: string) => q<T>(`#ks-${name}`);
   const kai = q(".kai") as HTMLElement;
@@ -216,15 +219,28 @@ export function mountKaiEngine(root: HTMLElement, lines: KaiLines): KaiApi {
   }
 
   let sayTimer = 0;
+  let saying = "";
   const speak = (text: string, ms = 2800) => {
+    saying = text;
     window.clearTimeout(sayTimer);
     say.classList.remove("on");
     later(() => {
-      sayText.textContent = text;
+      sayText.textContent = saying;
       say.classList.add("on");
       M.talkUntil = performance.now() + Math.min(1700, 380 + text.length * 45);
     }, 120);
     if (ms) sayTimer = later(() => say.classList.remove("on"), ms + 120);
+  };
+  const setLines = (next: KaiLines) => {
+    const key = (Object.keys(next) as (keyof KaiLines)[]).find(
+      (k) => k !== "poke" && lines[k] === saying,
+    );
+    const poke = lines.poke.indexOf(saying);
+    const translated = key ? (next[key] as string) : next.poke[poke];
+    Object.assign(lines, next);
+    if (!saying || !translated) return;
+    if (sayText.textContent === saying) sayText.textContent = translated;
+    saying = translated;
   };
 
   /* ---------- background ---------- */
@@ -520,6 +536,7 @@ export function mountKaiEngine(root: HTMLElement, lines: KaiLines): KaiApi {
   return {
     react,
     speak,
+    setLines,
     lookAtPoint,
     pose,
     typed: () => {
