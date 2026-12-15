@@ -74,8 +74,45 @@ export function cancelCreemSubscription(
 ): Promise<Record<string, unknown>> {
   return creemFetch(`/subscriptions/${encodeURIComponent(subscriptionId)}/cancel`, {
     method: "POST",
-    body: { mode },
+    // A scheduled cancel ends the plan at the period end (not a pause).
+    body: mode === "scheduled" ? { mode, onExecute: "cancel" } : { mode },
   });
+}
+
+/** Undo a scheduled cancel: the subscription renews again. */
+export function resumeCreemSubscription(subscriptionId: string): Promise<Record<string, unknown>> {
+  return creemFetch(`/subscriptions/${encodeURIComponent(subscriptionId)}/resume`, { method: "POST" });
+}
+
+/**
+ * Move a subscription to another product now. Creem charges the difference for
+ * the days left (or refunds it when the new plan is cheaper).
+ */
+export function changeCreemSubscriptionProduct(
+  subscriptionId: string,
+  productId: string,
+): Promise<Record<string, unknown>> {
+  return creemFetch(`/subscriptions/${encodeURIComponent(subscriptionId)}/upgrade`, {
+    method: "POST",
+    body: { product_id: productId, update_behavior: "proration-charge-immediately" },
+  });
+}
+
+export type CreemTransaction = {
+  id: string;
+  amount: number;
+  amount_paid?: number | null;
+  refunded_amount?: number | null;
+  currency: string;
+  status: string;
+  created_at: string | number;
+};
+
+/** A customer's payments, newest first. */
+export async function listCreemTransactions(customerId: string): Promise<CreemTransaction[]> {
+  const query = new URLSearchParams({ customer_id: customerId, page_number: "1", page_size: "24" });
+  const result = await creemFetch<{ items?: CreemTransaction[] }>(`/transactions/search?${query}`, { method: "GET" });
+  return Array.isArray(result.items) ? result.items : [];
 }
 
 export async function createCreemPortalLink(customerId: string): Promise<string> {

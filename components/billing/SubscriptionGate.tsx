@@ -7,6 +7,7 @@ import {
   hasPaidPlan,
   LOGIN_REASON_EXPIRED,
   requiresActiveSubscription,
+  unpaidHome,
 } from "@/lib/auth/post-auth-redirect";
 import { isNativePlatform } from "@/lib/native/platform";
 import {
@@ -19,7 +20,8 @@ import { useSession } from "@/lib/session-context";
  * Redirects authenticated users without a paid plan away from in-app routes.
  * Native: no pricing CTA — return to the local login shell.
  * Web: a member who canceled is signed out and told so on /login. Everyone
- * else without a plan (late payment, never paid) goes to pricing signed in.
+ * else stays signed in: a failed payment leads to /membership, never paid to
+ * pricing.
  */
 export function SubscriptionGate() {
   const pathname = usePathname();
@@ -42,7 +44,7 @@ export function SubscriptionGate() {
         router.replace(`/login?reason=${LOGIN_REASON_EXPIRED}`);
         return;
       }
-      router.replace("/pricing");
+      router.replace(unpaidHome(profile));
     })();
   }, [isAuthenticated, isLoading, pathname, profile, router, signOut]);
 

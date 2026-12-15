@@ -62,6 +62,7 @@ export function nativeScreenFromUrl(raw: string): NativeScreen {
     pathname === "/pricing" ||
     pathname.startsWith("/pricing/") ||
     pathname === "/myaccount" ||
+    pathname === "/membership" ||
     pathname.startsWith("/myaccount/")
   ) {
     return "login";

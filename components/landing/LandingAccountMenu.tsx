@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LogOut, User } from "lucide-react";
+import { CreditCard, LogOut, User } from "lucide-react";
+import { MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { useLang } from "@/lib/lang-context";
 import { useSessionOptional } from "@/lib/session-contexts";
 import type { ProfileDTO } from "@/lib/types/domain.types";
@@ -143,6 +144,15 @@ export function LandingAccountMenu({ snapshot }: { snapshot: AccountSnapshot }) 
           >
             <User className="h-4 w-4" />
             {t("landing.nav.my_account")}
+          </Link>
+          <Link
+            href={MEMBERSHIP_PATH}
+            role="menuitem"
+            className="landing-account-item"
+            onClick={() => setOpen(false)}
+          >
+            <CreditCard className="h-4 w-4" />
+            {t("membership.title")}
           </Link>
           <button
             type="button"

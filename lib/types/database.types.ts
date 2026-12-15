@@ -352,6 +352,7 @@ export type UsageCheckResult = {
   limit: number;
   remaining: number;
   percent: number;
+  resets_at?: string;
 };
 
 export type UsageNode = {
@@ -360,6 +361,7 @@ export type UsageNode = {
   remaining: number;
   percent: number;
   warning: WarningTrigger | null;
+  resets_at?: string;
 };
 
 export type UsageStatusResult = {

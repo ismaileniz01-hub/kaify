@@ -10,6 +10,7 @@ import {
   isCreemServerConfigured,
 } from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
+import { retryWindowStart } from "@/lib/billing/subscription-state";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
 
@@ -90,7 +91,11 @@ export const POST = defineRoute(
       .from("creem_subscriptions")
       .select("subscription_id")
       .eq("user_id", user.id)
-      .in("status", ["active", "scheduled_cancel", "past_due"])
+      // A failed renewal Creem may still collect blocks too: with a second
+      // plan the member could pay twice. They update the card on /membership.
+      .or(
+        `status.in.(active,scheduled_cancel,past_due),and(status.in.(expired,unpaid),updated_at.gte.${retryWindowStart()})`,
+      )
       .limit(1);
     if (error) throw error;
     if (live && live.length > 0) {

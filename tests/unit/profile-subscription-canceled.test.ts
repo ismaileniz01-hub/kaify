@@ -4,6 +4,7 @@ const db = vi.hoisted(() => ({
   profile: {} as Record<string, unknown>,
   status: null as string | null,
   statusReads: 0,
+  updatedAt: "",
 }));
 
 vi.mock("@/lib/supabase/admin", () => ({ createAdminSupabaseClient: vi.fn() }));
@@ -14,12 +15,12 @@ vi.mock("@/lib/supabase/server", () => ({
         select: () => query,
         eq: () => query,
         order: () => query,
-        limit: () => query,
-        single: async () => ({ data: db.profile, error: null }),
-        maybeSingle: async () => {
+        limit: async () => {
           if (table === "creem_subscriptions") db.statusReads += 1;
-          return { data: db.status ? { status: db.status } : null, error: null };
+          return { data: db.status ? [{ status: db.status, updated_at: db.updatedAt }] : [], error: null };
         },
+        single: async () => ({ data: db.profile, error: null }),
+        maybeSingle: async () => ({ data: null, error: null }),
       };
       return query;
     },
@@ -35,18 +36,25 @@ describe("subscriptionCanceled on the own profile", () => {
     db.profile = { id: "u1", tier: null, tier_started_at: "2026-01-01T00:00:00Z" };
     db.status = null;
     db.statusReads = 0;
+    db.updatedAt = new Date().toISOString();
   });
 
   it.each([
-    ["canceled", true],
-    ["expired", false],
-    ["unpaid", false],
-    ["refunded", false],
-    ["disputed", false],
-    [null, false],
-  ])("last subscription %s -> %s", async (status, expected) => {
+    ["canceled", true, false],
+    ["expired", false, true],
+    ["unpaid", false, true],
+    ["refunded", false, false],
+    ["disputed", false, false],
+    [null, false, false],
+  ])("last subscription %s -> canceled %s, payment issue %s", async (status, canceled, paymentIssue) => {
     db.status = status;
-    expect((await read()).subscriptionCanceled).toBe(expected);
+    expect(await read()).toMatchObject({ subscriptionCanceled: canceled, paymentIssue });
+  });
+
+  it("an expired plan Creem gave up on is over, so the member can buy again", async () => {
+    db.status = "expired";
+    db.updatedAt = new Date(Date.now() - 31 * 86_400_000).toISOString();
+    expect(await read()).toMatchObject({ subscriptionCanceled: false, paymentIssue: false });
   });
 
   it("asks only for members whose plan was taken away", async () => {

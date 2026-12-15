@@ -1,6 +1,7 @@
 const EXEMPT_PREFIXES = [
   "/signup",
   "/myaccount",
+  "/membership",
   "/settings",
   "/delete-account",
 ] as const;

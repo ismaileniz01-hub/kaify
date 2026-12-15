@@ -29,10 +29,8 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { InlineAlert } from "@/components/InlineAlert";
-import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
-import { useBillingPortal } from "@/components/billing/useBillingPortal";
 import { formatTierLabel } from "@/lib/billing/tier-labels";
-import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
+import { hasPaidPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { parseGenderInput } from "@/lib/profile-mapper";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber, formatDate } from "@/lib/i18n/format";
@@ -40,7 +38,7 @@ import { errorToMessage } from "@/lib/i18n/api-error";
 import { useSession } from "@/lib/session-context";
 import { useNativeApp } from "@/lib/native/platform";
 import type { UserProfile } from "@/lib/user";
-import { apiGet, apiPatch } from "@/lib/api/client";
+import { apiPatch } from "@/lib/api/client";
 import {
   EQUIPMENT_ACCESS_OPTIONS,
   type EquipmentAccess,
@@ -118,15 +116,6 @@ export function MyAccountPage() {
   const [equipmentDraft, setEquipmentDraft] =
     useState<EquipmentAccess>("gym");
   const [loadStuck, setLoadStuck] = useState(false);
-  const [billingStatus, setBillingStatus] = useState<string | null>(null);
-  const [billingEndsAt, setBillingEndsAt] = useState<string | null>(null);
-  const {
-    openPortal,
-    portalLoading,
-    needsStepUp: needsBillingStepUp,
-    setNeedsStepUp: setNeedsBillingStepUp,
-    portalError,
-  } = useBillingPortal();
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -148,16 +137,6 @@ export function MyAccountPage() {
   useEffect(() => {
     if (userProfile?.name) setNameDraft(userProfile.name);
   }, [userProfile?.name]);
-
-  useEffect(() => {
-    if (!isAuthenticated) return;
-    void apiGet<{ status: string; endsAt: string | null }>("/api/billing/status")
-      .then((row) => {
-        setBillingStatus(row.status);
-        setBillingEndsAt(row.endsAt);
-      })
-      .catch(() => undefined);
-  }, [isAuthenticated]);
 
   useEffect(() => {
     if (
@@ -409,13 +388,10 @@ export function MyAccountPage() {
                     })}
                   </p>
 
-                  {(saveError || portalError || saveSuccess) && (
+                  {(saveError || saveSuccess) && (
                     <div className="mt-4 w-full max-w-md">
                       {saveError && (
                         <InlineAlert variant="error" message={saveError} />
-                      )}
-                      {portalError && !saveError && (
-                        <InlineAlert variant="error" message={portalError} />
                       )}
                       {saveSuccess && (
                         <InlineAlert variant="success" message={t("myaccount.saved")} />
@@ -444,14 +420,6 @@ export function MyAccountPage() {
                     <div>
                       <p className="account-stat__label">{t("myaccount.plan")}</p>
                       <p className="account-stat__value">{formatTierLabel(profile.tier)}</p>
-                      {billingStatus ? (
-                        <p className="text-[11px] text-zinc-500">
-                          {t("myaccount.billing_status", { status: billingStatus })}
-                          {billingEndsAt
-                            ? ` · ${t("myaccount.billing_ends", { date: billingEndsAt.slice(0, 10) })}`
-                            : ""}
-                        </p>
-                      ) : null}
                     </div>
                   </div>
                 </div>
@@ -541,21 +509,13 @@ export function MyAccountPage() {
                       {t("myaccount.choose_plan")}
                     </Link>
                   )}
-                  {hasPlan && !native ? (
-                    <button
-                      type="button"
-                      onClick={() => void openPortal()}
-                      disabled={portalLoading}
-                      className="account-btn account-btn--ghost flex-1 justify-center"
-                    >
-                      <CreditCard className="h-4 w-4" />
-                      {portalLoading ? t("profile.saving") : t("myaccount.manage_billing")}
-                    </button>
-                  ) : hasPlan && native ? (
-                    <p className="w-full text-center text-xs leading-relaxed text-zinc-400">
-                      {t("myaccount.billing_on_website")}
-                    </p>
-                  ) : null}
+                  <Link
+                    href={MEMBERSHIP_PATH}
+                    className="account-btn account-btn--ghost flex-1 justify-center"
+                  >
+                    <CreditCard className="h-4 w-4" />
+                    {t("membership.title")}
+                  </Link>
                   <Link
                     href="/settings"
                     className="account-btn account-btn--ghost flex-1 justify-center"
@@ -572,17 +532,6 @@ export function MyAccountPage() {
                     {t("myaccount.sign_out")}
                   </button>
                 </div>
-                {needsBillingStepUp && (
-                  <div className="border-t border-white/8 px-6 py-4 sm:px-10">
-                    <StepUpChallenge
-                      onCancel={() => setNeedsBillingStepUp(false)}
-                      onVerified={() => {
-                        setNeedsBillingStepUp(false);
-                        void openPortal();
-                      }}
-                    />
-                  </div>
-                )}
               </div>
             </ScrollReveal>
           </div>

@@ -5,6 +5,8 @@ import { apiGet, apiPost, createIdempotencyKey } from "@/lib/api/client";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
 import { CONTACTS } from "@/lib/contacts";
 import { ChatRichCard } from "@/components/chat/ChatRichCard";
+import { ChatLimitNotice, useChatLimit } from "./ChatLimitNotice";
+import { MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { ChatPinnedBanner } from "@/components/chat/ChatPinnedBanner";
 import { InlineAlert } from "@/components/InlineAlert";
 import { EmptyState } from "@/components/EmptyState";
@@ -71,7 +73,11 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorUpgrade, setErrorUpgrade] = useState(false);
-  const [quotaWarning, setQuotaWarning] = useState<"LIMIT_80" | "LIMIT_100" | null>(null);
+  const { limit, topPlan, refresh: refreshUsage, onRefused, dismiss: dismissLimit } = useChatLimit();
+  // Photos have their own allowance, so Maya and Leo stay reachable when only
+  // the monthly chat is used up. The daily limit covers everything.
+  const composerRests =
+    limit?.kind === "day" || (limit?.kind === "month" && !VISION_COACHES.has(coachId));
   // Deletes are optimistic with a 7s undo window, so the UI never blocks on them.
   const [deleting] = useState(false);
   const [selectingDelete, setSelectingDelete] = useState(false);
@@ -251,7 +257,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     setSending,
     setError,
     setErrorUpgrade,
-    setQuotaWarning,
+    onLimitRefused: onRefused,
+    onUsageWarning: () => void refreshUsage(),
     setShowJumpToLatest,
     setMessages,
     setQueueNotice,
@@ -606,24 +613,12 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             <p className="sr-only">{t("common.loading")}</p>
           </div>
         )}
-        {quotaWarning && (
-          <InlineAlert
-            variant={quotaWarning === "LIMIT_100" ? "error" : "info"}
-            message={
-              quotaWarning === "LIMIT_100"
-                ? t("chat.quota.warning_100")
-                : t("chat.quota.warning_80")
-            }
-            dismissLabel={t("common.dismiss")}
-            onDismiss={() => setQuotaWarning(null)}
-          />
-        )}
         {error && (
           <InlineAlert
             variant={errorUpgrade ? "info" : "error"}
             message={error}
             dismissLabel={t("common.dismiss")}
-            actionHref={errorUpgrade ? "/myaccount" : undefined}
+            actionHref={errorUpgrade ? MEMBERSHIP_PATH : undefined}
             actionLabel={errorUpgrade ? t("usage.upgrade") : undefined}
             onDismiss={() => {
               setError(null);
@@ -725,6 +720,9 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
           {t("chat.queued")}
         </p>
       ) : null}
+      {limit ? <ChatLimitNotice limit={limit} topPlan={topPlan} onDismiss={dismissLimit} /> : null}
+      {composerRests ? null : (
+      <>
       {!loadingHistory &&
       shouldOfferQuickReplies(visibleMessages, {
         busy: sending,
@@ -761,6 +759,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
         }
         onCancelReply={cancelReply}
       />
+      </>
+      )}
       </>
       )}
     </div>

@@ -200,7 +200,7 @@ export default function MessagesPage() {
 
         {planAllowsTeam && !sessionLoading && (
           <Link
-            href={teamUnlocked ? "/chat/team" : "/myaccount"}
+            href={teamUnlocked ? "/chat/team" : "/membership"}
             className="ms-team ink-enter ink-press"
             style={{ "--i": 4 } as CSSProperties}
             data-locked={teamUnlocked ? undefined : true}
