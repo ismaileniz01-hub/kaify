@@ -120,6 +120,23 @@ export async function seedUserOwnedRows(
       `gem_purchases ${label}`,
     );
 
+    // $0.99 Freezie bought in a store
+    await must(
+      admin.from("freezie_purchases").upsert(
+        {
+          store: "test_store",
+          transaction_id: `seed-${label}-${uid}`,
+          user_id: uid,
+          product_id: "kaify_freezie_1",
+          freezies: 1,
+          environment: "sandbox",
+          source: "sync",
+        },
+        { onConflict: "store,transaction_id" },
+      ),
+      `freezie_purchases ${label}`,
+    );
+
     // K-122 app icons bought with gems
     await must(
       admin.from("user_app_icons").upsert({ user_id: uid, icon_id: "seed-icon" }),
