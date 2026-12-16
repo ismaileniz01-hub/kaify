@@ -1,5 +1,7 @@
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
 import { toFrame, type Frame } from "./frame";
+import { readOutline } from "./outline";
+import { createTurner, drawTurned, turnBack, turnBackInSpace } from "./upright";
 
 /**
  * Keep equal to the exact version in package.json. Versions from 1.0.0 on send
@@ -22,7 +24,21 @@ export type PoseReader = {
   close(): void;
 };
 
+/** What an exercise needs besides the body points. Both cost time, so they are off unless needed. */
+export type PoseNeeds = {
+  /** The edge of the back. */
+  outline: boolean;
+  /** The person lies on a bench. */
+  lying: boolean;
+};
+
 const PACE_OF = 30;
+/** The model looks at 256 x 256 pixels around the person; more than this only slows down the outline. */
+const LONGEST = 640;
+/** A back changes slowly. Reading its edge costs more than the body points do. */
+const OUTLINE_MS = 90;
+/** An outline older than this is not used any more. */
+const OUTLINE_OLD_MS = 250;
 
 /** Weak phones get the smaller model: fewer, less exact points are better than a slideshow. */
 function isWeakDevice(): boolean {
@@ -31,7 +47,7 @@ function isWeakDevice(): boolean {
 }
 
 /** Downloads and starts the pose model. Everything runs on this device. */
-export async function loadPoseReader(exact: boolean): Promise<PoseReader> {
+export async function loadPoseReader(exact: boolean, needs: PoseNeeds): Promise<PoseReader> {
   const { FilesetResolver, PoseLandmarker } = await import("@mediapipe/tasks-vision");
   const files = await FilesetResolver.forVisionTasks(WASM_PATH);
   const create = async (size: ModelSize, delegate: "GPU" | "CPU"): Promise<{ size: ModelSize; landmarker: PoseLandmarker }> => ({
@@ -40,6 +56,7 @@ export async function loadPoseReader(exact: boolean): Promise<PoseReader> {
       baseOptions: { modelAssetPath: modelPath(size), delegate },
       runningMode: "VIDEO",
       numPoses: 1,
+      outputSegmentationMasks: needs.outline,
       minPoseDetectionConfidence: 0.6,
       minPosePresenceConfidence: 0.6,
       minTrackingConfidence: 0.6,
@@ -50,6 +67,10 @@ export async function loadPoseReader(exact: boolean): Promise<PoseReader> {
   const { size, landmarker } = await (exact ? create("heavy", "GPU").catch(normal) : normal()).catch(() =>
     create("lite", "CPU"),
   );
+  const canvas = needs.outline || needs.lying ? document.createElement("canvas") : null;
+  const turner = needs.lying ? createTurner() : null;
+  let outline: Frame["outline"] = null;
+  let outlineAt = -Infinity;
   let last = 0;
   let took: number[] = [];
   return {
@@ -58,9 +79,31 @@ export async function loadPoseReader(exact: boolean): Promise<PoseReader> {
       // The model refuses a time that does not move forward.
       last = Math.max(last + 1, t);
       const begun = performance.now();
-      const { landmarks, worldLandmarks } = landmarker.detectForVideo(video, last);
+      const turn = turner?.turn() ?? 0;
+      if (canvas) drawTurned(canvas, video, video.videoWidth, video.videoHeight, turn, LONGEST);
+      const { landmarks, worldLandmarks, segmentationMasks } = landmarker.detectForVideo(canvas ?? video, last);
+      const points = landmarks[0] ?? null;
+      const mask = segmentationMasks?.[0];
+      if (mask && points && canvas && t - outlineAt >= OUTLINE_MS) {
+        const body = { data: mask.getAsFloat32Array(), width: mask.width, height: mask.height, from: 0.5 };
+        const [left, right] = [0, 1].map((side) =>
+          readOutline(body, points[23 + side], points[11 + side], canvas.width / canvas.height),
+        );
+        outline = { left, right };
+        outlineAt = t;
+      }
+      segmentationMasks?.forEach((used) => used.close());
+      if (!points || t - outlineAt > OUTLINE_OLD_MS) outline = null;
+      if (canvas) turner?.found(points, canvas.width / canvas.height, t);
       took = [...took.slice(1 - PACE_OF), performance.now() - begun];
-      return landmarks[0] ? toFrame(t, landmarks[0], worldLandmarks[0], video.videoWidth / video.videoHeight) : null;
+      if (!points) return null;
+      return toFrame(
+        t,
+        points.map((point) => turnBack(point, turn)),
+        worldLandmarks[0].map((point) => turnBackInSpace(point, turn)),
+        video.videoWidth / video.videoHeight,
+        outline,
+      );
     },
     pace: () => (took.length < PACE_OF ? null : [...took].sort((a, b) => a - b)[PACE_OF / 2]),
     close: () => landmarker.close(),

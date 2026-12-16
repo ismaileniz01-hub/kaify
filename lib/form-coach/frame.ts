@@ -1,4 +1,5 @@
 import { SESSION_RULES } from "./instruction";
+import { OUTLINE_AT, type Outline } from "./outline";
 import { SIGNALS } from "./signals";
 import type { CameraView, Landmark, SignalDef, SignalId } from "./types";
 
@@ -9,7 +10,13 @@ export const SIDES: readonly Side[] = ["left", "right"];
 export type Point = { x: number; y: number; z: number; v: number };
 
 /** One analysed picture: the pose points in the picture, and in metres around the hip. */
-export type Frame = { t: number; points: Point[]; world: Point[] };
+export type Frame = {
+  t: number;
+  points: Point[];
+  world: Point[];
+  /** The edge of the body next to the torso, measured from the left and from the right hip-shoulder line. */
+  outline?: Record<Side, Outline | null> | null;
+};
 
 /** The model gives 33 points. The middle of each hand is added behind them. */
 export const HAND = 33;
@@ -70,6 +77,16 @@ function referenceLength(frame: Frame, scene: Scene, per: readonly [Landmark, La
   return length > 0.01 ? length : null;
 }
 
+/** Lines of the trunk, long enough to tell how large a metre is in the picture. */
+const TRUNK = [[11, 12], [11, 23], [12, 24], [23, 24]] as const;
+
+/** Picture lengths per metre. */
+function perMetre(frame: Frame): number | null {
+  const size = (points: Point[]) => TRUNK.reduce((sum, [a, b]) => sum + distance(points[a], points[b]), 0);
+  const metres = size(frame.world);
+  return metres > 0.1 ? size(frame.points) / metres : null;
+}
+
 /** Computes one signal for one side of the body, or null when a point is not clearly visible. */
 export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): number | null {
   const def: SignalDef = SIGNALS[id];
@@ -82,8 +99,11 @@ export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): n
       // From the side the picture shows the true angle. From elsewhere limbs point
       // towards the camera, so the model's depth estimate is needed.
       if (scene.view === "side") return angleAt(a, b, c, false);
-      const inSpace = (landmark: Landmark) => frame.world[indexOf(landmark, side)];
-      return angleAt(inSpace(def.a), inSpace(def.b), inSpace(def.c), true);
+      // Its places in the picture are better than its places in space, so only the depth is taken from there.
+      const scale = perMetre(scene.rest ?? frame);
+      if (scale === null) return null;
+      const inSpace = (landmark: Landmark, point: Point) => ({ ...point, z: frame.world[indexOf(landmark, side)].z * scale });
+      return angleAt(inSpace(def.a, a), inSpace(def.b, b), inSpace(def.c, c), true);
     }
     case "tilt":
     case "lean": {
@@ -92,6 +112,16 @@ export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): n
       const across = def.kind === "tilt" ? Math.abs(to.x - from.x) : (to.x - from.x) * scene.forward;
       return degrees(Math.atan2(across, to.y - from.y));
     }
+    case "along": {
+      const [a, b, from, to] = [at(def.a), at(def.b), at(def.from), at(def.to)];
+      const length = referenceLength(frame, scene, [def.from, def.to], side);
+      if (!a || !b || !from || !to || length === null) return null;
+      const now = distance(from, to);
+      if (now < 0.01) return null;
+      return ((b.x - a.x) * (to.x - from.x) + (b.y - a.y) * (to.y - from.y)) / now / length;
+    }
+    case "back":
+      return scene.view === "side" ? backEdge(frame, side, def) : null;
     case "offset": {
       const [point, from, to] = [at(def.point), at(def.from), at(def.to)];
       if (!point || !from || !to) return null;
@@ -113,6 +143,14 @@ export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): n
       if (def.axis === "forward") return ((a.x - b.x) * scene.forward) / length;
       return (def.axis === "x" ? Math.abs(a.x - b.x) : distance(a, b)) / length;
     }
+    case "swing": {
+      const [shoulder, elbow, hip] = [at("shoulder"), at("elbow"), at("hip")];
+      if (!shoulder || !elbow || !hip) return null;
+      const torso = { x: shoulder.x - hip.x, y: shoulder.y - hip.y };
+      const arm = { x: elbow.x - shoulder.x, y: elbow.y - shoulder.y };
+      const toChest = (arm.x * torso.y - arm.y * torso.x) * scene.forward;
+      return degrees(Math.atan2(toChest, -(arm.x * torso.x + arm.y * torso.y)));
+    }
     case "travel": {
       const now = at(def.point);
       const before = scene.rest ? pointOf(scene.rest, def.point, side) : null;
@@ -125,6 +163,41 @@ export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): n
       return left === null || right === null ? null : Math.abs(left - right);
     }
   }
+}
+
+/** Two neighbouring places on a back never differ more than this; a weight or an arm behind it does. */
+const BACK_STEP = 0.12;
+const BACK_MOST = 0.55;
+/** An elbow further behind the torso than this hides the back, in torso lengths. */
+const ELBOW_BEHIND = 0.12;
+
+/** The back is on the far side of the body from the chest, whichever way the person leans or lies. */
+function backEdge(
+  frame: Frame,
+  side: Side,
+  { low, high, minus }: Extract<SignalDef, { kind: "back" }>,
+): number | null {
+  const outline = frame.outline?.[side];
+  const [shoulder, hip] = [pointOf(frame, "shoulder", side), pointOf(frame, "hip", side)];
+  if (!outline || !shoulder || !hip) return null;
+  // Someone who shows the left side looks to the left.
+  const isLeftNearer = frame.world[11].z + frame.world[23].z < frame.world[12].z + frame.world[24].z;
+  const torso = distance(shoulder, hip);
+  const isHidden = SIDES.some((arm) => {
+    const elbow = frame.points[indexOf("elbow", arm)];
+    const [ux, uy] = [(shoulder.x - hip.x) / torso, (shoulder.y - hip.y) / torso];
+    const toTheLeft = ((elbow.y - hip.y) * ux - (elbow.x - hip.x) * uy) / torso;
+    return (isLeftNearer ? -toTheLeft : toTheLeft) > ELBOW_BEHIND;
+  });
+  if (isHidden) return null;
+  const edge = isLeftNearer ? outline.right : outline.left;
+  const between = (from: number, to: number) => edge.filter((_, i) => OUTLINE_AT[i] >= from - 1e-9 && OUTLINE_AT[i] <= to + 1e-9);
+  // Places next to the wanted ones must fit too, or something else than the back is being measured.
+  const known = between(Math.min(low, minus?.[0] ?? 1), high).filter((value): value is number => value !== null && value < BACK_MOST);
+  if (known.length < between(Math.min(low, minus?.[0] ?? 1), high).length) return null;
+  if (known.some((value, i) => i > 0 && Math.abs(value - known[i - 1]) > BACK_STEP)) return null;
+  const mean = (values: Array<number | null>) => values.reduce<number>((sum, value) => sum + (value ?? 0), 0) / values.length;
+  return mean(between(low, high)) - (minus ? mean(between(...minus)) : 0);
 }
 
 /** The side that the camera sees better. */
@@ -192,9 +265,10 @@ function withHands(points: Point[]): Point[] {
 type RawPoint = { x: number; y: number; z: number; visibility?: number };
 
 /** Model output (0-1 from the top left) to a frame. `aspect` is picture width / height. */
-export function toFrame(t: number, landmarks: RawPoint[], world: RawPoint[], aspect: number): Frame {
+export function toFrame(t: number, landmarks: RawPoint[], world: RawPoint[], aspect: number, outline?: Frame["outline"]): Frame {
   return {
     t,
+    outline,
     points: withHands(
       landmarks.map((p) => ({ x: p.x * aspect, y: 1 - p.y, z: p.z, v: isInside(p) ? (p.visibility ?? 0) : 0 })),
     ),
@@ -236,6 +310,7 @@ export function createSmoother(minCutoff = 1.6, beta = 1.2) {
         t: frame.t,
         points: smooth(frame.points, last.points, speed[0], dt),
         world: smooth(frame.world, last.world, speed[1], dt),
+        outline: frame.outline,
       };
       return last;
     },

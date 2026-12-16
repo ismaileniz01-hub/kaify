@@ -1,0 +1,76 @@
+# Form check: where it stands and what comes next
+
+Measured on 2026-12-17. How it works is in [form-coach.md](form-coach.md).
+
+## How it was measured
+
+**Lab.** Eight 3D people (Microsoft Rocketbox, MIT) do 27 gym exercises, once correctly and once with each
+named mistake, with changing camera, light, body and size of the mistake. The films go through the real
+MediaPipe model and the real analyser. Because the true joints are known, every result can be checked.
+
+- **Tuning:** 5 people, 1470 films. Limits were chosen on these.
+- **Exam:** 3 other people, 735 films, evaluated once after the limits were frozen.
+- An earlier exam with the same 3 people but other films gave 79 % / 85 %. It led to more tuning films, not to
+  limits chosen on the exam people.
+
+**Recordings.** Two trainer videos with gym equipment (lat pulldown, T-bar row) and about 20 short CC0 clips.
+The CC0 clips look computer-generated and often cut to another camera, so they only serve to find false alarms.
+
+## Results of the exam
+
+| | Found mistakes | |
+| --- | --- | --- |
+| All | 307 of 365 | 84 % |
+| **Arm position** | 128 of 140 | **91 %** |
+| **Back, hips and torso** | 99 of 115 | **86 %** |
+| Range of motion | 68 of 95 | 72 % |
+| Machines and cables only | 174 of 195 | 89 % |
+
+| Correct sets | | |
+| --- | --- | --- |
+| Without any warning | 266 of 290 | 92 % |
+| Machines and cables only | 150 of 160 | 94 % |
+| Reps counted exactly | 275 of 290 | 95 % |
+
+The percentages leave out 80 films of mistakes that the app itself lists as "not checked". Counted as missed,
+the app finds 307 of 445 (69 %).
+
+Exercises with at least one camera form check: 98 of 102 (96 %, before 84). The other four are a clock only:
+two wrist curls, farmer's walk and plate pinch. 27 exercises were tried in the lab; the others share their rules.
+
+Round back (bent-over row, deadlift, Romanian deadlift, cable row): 14 of 20. Small roundings are missed.
+
+## What the recordings changed
+
+Each of these was invisible in the lab at first:
+
+- A trainer pulls the elbows far behind the back. One row was counted as two. Rows are now followed by a
+  signed arm angle (`arm_swing`).
+- Shoulders rise on their own in a lateral raise. "Shrugging" was reported for correct reps and is now "not checked".
+- A bench press with the elbows close to the body was told "keep the elbows under the wrists". The forearm is
+  now measured directly (`hand_towards_hip`).
+- Arms seen a little from the side looked uneven. They are now compared at the top of the movement only.
+- Someone who started at once was never counted in rows.
+
+## What the camera cannot tell
+
+Shown to the user as "not checked": shrugging in presses, pulls and raises, fully locked knees on the leg press and
+hack squat, leaning back at the top of a deadlift, hips rising first in a deadlift, a hollow back in the hip thrust,
+bent wrists in the overhead press and pushdown, arms too far back on the pec deck, uneven arms on a bench, and how
+high the heel rises in calf raises.
+
+## Not proven
+
+- **No real phone in a real gym yet.** People and equipment in front of the camera, mirrors, bad light and loose
+  clothes are only partly covered by the lab. Nobody should read the numbers above as results in a gym.
+- The mistakes in the lab were drawn from technique guides. No trainer has checked them or the limits.
+- The score stays hidden (`SESSION_RULES.limitsAreProven` is false).
+
+## Next steps
+
+1. **Gym test.** 5 to 10 people, one phone, the 10 most used machines. Two sets each, one correct and one with a
+   mistake on purpose. Save only the joints, not the video. Goal: 90 % of the correct sets without a warning.
+2. **Trainer.** One trainer labels the same sets and reads the guides.
+3. Adjust the limits to both, repeat the exam, then show the score.
+4. Weak spots to work on: range of motion in cable row and lat pulldown, small back roundings, elbows on the bench.
+5. Store build, so that Android speaks.

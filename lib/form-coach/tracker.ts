@@ -79,7 +79,7 @@ export function createTracker() {
         points[i] = { ...point, v: SESSION_RULES.minLandmarkConfidence };
       }
     });
-    return { t, points, world };
+    return { ...raw, points, world };
   }
 
   return {

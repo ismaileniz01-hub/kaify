@@ -18,6 +18,13 @@ export type Landmark =
  * - offset: distance of `point` from the line divided by the line length; above the line is positive
  * - gap: distance a→b divided by the reference length. `y`: positive when a is higher.
  *   `forward`: positive when a is further forward. `x` and `xy` are unsigned.
+ * - along: how far b lies from a in the direction from→to, divided by the length from→to.
+ *   Depth does not disturb it: an elbow that points at the camera simply comes out near 0.
+ * - back: distance from the hip-shoulder line to the edge of the back, in torso lengths,
+ *   averaged between two heights (0 hip, 1 shoulder), less the same at two other heights.
+ *   Only the side view shows it.
+ * - swing: the angle of shoulder→elbow against the torso, signed; in front of the chest is positive,
+ *   behind the back negative. Unlike `angle` it goes on when the elbow passes the body.
  * - travel: how far a point moved from its resting position, per torso length
  * - sideDiff: absolute left/right difference of another signal
  */
@@ -26,6 +33,9 @@ export type SignalDef =
   | { kind: "tilt" | "lean"; from: Landmark; to: Landmark }
   | { kind: "offset"; point: Landmark; from: Landmark; to: Landmark }
   | { kind: "gap"; a: Landmark; b: Landmark; axis: "x" | "y" | "xy" | "forward"; per: readonly [Landmark, Landmark] }
+  | { kind: "along"; a: Landmark; b: Landmark; from: Landmark; to: Landmark }
+  | { kind: "back"; low: number; high: number; minus?: readonly [low: number, high: number] }
+  | { kind: "swing" }
   | { kind: "travel"; point: Landmark }
   | { kind: "sideDiff"; of: string };
 
@@ -73,10 +83,14 @@ export type Detection =
       measure: "min" | "max" | "range" | "rise" | "fall";
       limit: Limit;
       during?: "effort" | "return";
+      /** Look only near one end of the rep, such as at the elbows while the bar is down. */
+      at?: "start" | "turn";
       /** Measure the arm or leg that is not doing the work. */
       limb?: "support";
       /** Views in which this number can be trusted. Omitted: any view. */
       views?: readonly CameraView[];
+      /** Mark the part of the body that belongs to this number instead. */
+      shows?: SignalId;
     };
 
 /** stop: end the set now. fix: correct it now. tip: worth knowing, said less often. */

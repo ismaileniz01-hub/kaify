@@ -7,7 +7,7 @@ type Issue = {
 };
 
 type BySignal = Extract<Detection, { by: "signal" }>;
-type Extra = Partial<Pick<BySignal, "during" | "limb" | "views">>;
+type Extra = Partial<Pick<BySignal, "during" | "at" | "limb" | "views" | "shows">>;
 
 export const over = (signal: SignalId, measure: BySignal["measure"], above: number, extra: Extra = {}): Detection =>
   ({ by: "signal", signal, measure, limit: { above }, ...extra });
@@ -42,8 +42,9 @@ export const ISSUES = {
   holds_too_high: tip(over("knee", "max", 115)),
 
   // Speed
-  drops_fast: fix(faster("return", 0.8)),
-  rushes: fix(faster("rep", 1.3)),
+  // The slow first and last moments are not timed, so a lowering of one full second measures about 0.7.
+  drops_fast: fix(faster("return", 0.55)),
+  rushes: fix(faster("rep", 1.1)),
   no_pause: tip(faster("pause", 0.6)),
   // A bounce lasts a few hundredths of a second, less than the camera can time.
   bounces: fix(null),
@@ -53,7 +54,7 @@ export const ISSUES = {
   hips_high: fix(over("hip_line", "max", 0.1, SIDE)),
   hips_drop: fix(over("hip", "max", 125, SIDE)),
   body_breaks: fix(over("hip", "range", 18, SIDE)),
-  torso_swings: fix(over("torso_tilt", "range", 12)),
+  torso_swings: fix(over("torso_tilt", "range", 11)),
   // A coach's correct rows measured 12-16 degrees.
   torso_rises: fix(over("torso_tilt", "range", 20, SIDE)),
   torso_turns: fix(over("shoulder_width", "range", 0.2)),
@@ -68,18 +69,18 @@ export const ISSUES = {
   leaves_pad: fix(over("torso_tilt", "range", 9, SIDE)),
   hip_bends: fix(under("hip", "min", 155, SIDE)),
   back_off_wall: fix(over("torso_tilt", "max", 10, SIDE)),
-  // Pose landmarks have no points on the spine, so its curve is never claimed.
-  back_rounds: stop(null),
-  back_arches: fix(null),
+  // Pose landmarks have no points on the spine; the edge of the back shows its curve, from the side only.
+  back_rounds: stop(over("back_middle", "max", 0.31, { views: ["side"] })),
+  back_arches: fix(over("back_hollow", "max", 0.095, { views: ["side"] })),
   low_back_lifts: fix(null),
-  pelvis_tucks: fix(null),
+  pelvis_tucks: fix(over("hip_travel", "max", 0.1, SIDE)),
 
   // Arms and shoulders
-  elbows_flare: fix(over("arm_raise", "max", 78, { views: ["front", "back"] })),
+  elbows_flare: fix(under("elbow_below_shoulder", "min", 0.18)),
   elbows_drop: fix(under("elbow_height", "min", -0.2)),
   elbow_bends: fix(over("elbow", "range", 28)),
   elbow_drifts: fix(over("upper_arm_tilt", "range", 20, SIDE)),
-  arm_leaves_pad: fix(over("upper_arm_tilt", "range", 12, SIDE)),
+  arm_leaves_pad: fix(over("upper_arm_tilt", "range", 13, SIDE)),
   arms_bend: fix(under("elbow", "min", 150)),
   shrugs: fix(over("ear_to_shoulder", "fall", 0.09)),
   above_shoulder: fix(over("wrist_height", "max", 0.12)),
@@ -94,7 +95,7 @@ export const ISSUES = {
   pulls_too_high: fix(over("arm_raise", "max", 78, SIDE)),
   bar_too_high: fix(over("arm_raise", "max", 78, SIDE)),
   bar_drifts: fix(over("wrist_ahead_of_knee", "rise", 0.2, SIDE)),
-  behind_neck: stop(under("wrist_ahead_of_shoulder", "min", -0.05, SIDE)),
+  behind_neck: stop(under("wrist_ahead_of_shoulder", "min", -0.09, SIDE)),
   arms_swing: fix(over("arm_raise", "range", 25)),
   arms_only: fix(under("shoulder_width", "range", 0.15, FRONT)),
   rotation_missing: tip(null),
@@ -102,7 +103,7 @@ export const ISSUES = {
   shoulders_forward: fix(null),
   // Straight wrists measured 154 degrees and more. From the front the hand points at the camera.
   wrist_bends: fix(under("wrist", "min", 130, { views: ["side"] })),
-  forearm_tilts: fix(null),
+  forearm_tilts: fix(over("forearm_tilt", "max", 30)),
   forearm_lifts: fix(null),
   hands_touch_floor: tip(null),
   weights_clash: tip(null),
@@ -113,10 +114,11 @@ export const ISSUES = {
   pulls_neck: fix(null),
 
   // Legs and feet
-  knees_cave: fix(under("knees_over_feet", "min", 0.8, FRONT)),
+  knees_cave: fix(under("knees_over_feet", "min", 0.76, FRONT)),
   knee_caves: fix(under("knee_line", "min", -0.08, FRONT)),
   knees_past_toes: tip(over("knee_ahead_of_toe", "max", 0.1, SIDE)),
-  knee_locks: fix(over("knee", "max", 176, SIDE)),
+  // A locked knee and a nearly straight one differ by less than the model's error.
+  knee_locks: fix(null),
   knee_angle_changes: fix(over("knee", "range", 38, SIDE)),
   knees_bend: fix(under("knee", "min", 150)),
   support_leg_bends: fix(under("knee", "min", 152, { limb: "support" })),

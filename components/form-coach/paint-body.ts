@@ -25,7 +25,7 @@ const REACHED: Color = [74, 222, 128];
 
 const css = (color: Color, alpha = 1) => `rgb(${color.join(" ")} / ${alpha})`;
 const blend = (from: Color, to: Color, share: number) =>
-  from.map((c, i) => Math.round(c + (to[i] - c) * share)) as unknown as Color;
+  [0, 1, 2].map((i) => Math.round(from[i] + (to[i] - from[i]) * share)) as [number, number, number];
 const keyOf = ([a, b]: Line) => (a < b ? `${a}-${b}` : `${b}-${a}`);
 const middle = (a: Point, b: Point): Point => ({
   x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, v: Math.max(a.v, b.v),

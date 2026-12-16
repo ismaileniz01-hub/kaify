@@ -96,8 +96,8 @@ describe("live form check", () => {
   });
 
   it("sees wrists that bend back, and leaves straight ones alone", () => {
-    const press = (bend: number) => (p: number): Pose => ({ upperArm: mix(100, 8, p), forearm: 0, hand: bend });
-    const ids = (bend: number) => run("gym.overhead_press", set(6, 3, press(bend)), 24).result.issues.map(({ id }) => id);
+    const bent = (bend: number) => (p: number): Pose => curl(p, { hand: mix(170, 50, p) + bend });
+    const ids = (bend: number) => run("gym.reverse_curl", set(6, 3, bent(bend)), 24).result.issues.map(({ id }) => id);
     expect(ids(-70)).toContain("wrist_bends");
     expect(ids(-15)).not.toContain("wrist_bends");
   });
@@ -300,7 +300,7 @@ describe("live form check", () => {
   });
 
   it("explains why half reps are not counted", () => {
-    const { last, result } = run("gym.barbell_curl", set(4, 2.5, (p) => curl(p * 0.45)), 14);
+    const { last, result } = run("gym.barbell_curl", set(4, 2.5, (p) => curl(p * 0.35)), 14);
     expect(last).toMatchObject({ tooShort: true, reps: 0 });
     expect(result.advice).toBe("not_enough_data");
   });
@@ -364,7 +364,7 @@ describe("rep counter", () => {
 
   it("ignores small movements and a pause at the turn", () => {
     expect(feed(reps(5, 2, 0, 0.25))).toHaveLength(0);
-    expect(feed(reps(5, 2, 0, 0.45))).toEqual(Array(5).fill("short"));
+    expect(feed(reps(5, 2, 0, 0.4))).toEqual(Array(5).fill("short"));
     const paused = [...Array(15).keys()].map((i) => i / 15)
       .concat(Array.from({ length: 45 }, (_, i) => 1 - 0.1 * wave((i / 15) % 1)))
       .concat([...Array(15).keys()].map((i) => 1 - i / 15), Array(10).fill(0));

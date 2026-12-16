@@ -5,6 +5,7 @@ import { createSetAnalyser, type LiveState, type SetAnalyser } from "@/lib/form-
 import type { Instruction } from "@/lib/form-coach/instruction";
 import { learnFrom, readModelChoice, saveModelChoice, type ModelChoice } from "@/lib/form-coach/model-choice";
 import { loadPoseReader, type PoseReader } from "@/lib/form-coach/pose";
+import { SIGNALS } from "@/lib/form-coach/signals";
 import type { SetResult } from "@/lib/form-coach/types";
 import { createPainter } from "./paint-body";
 
@@ -50,8 +51,8 @@ export function useFormCamera(
   useEffect(() => setModel(readModelChoice()), []);
   const isExact = model === "exact";
   const reader = useRef<PoseReader | null>(null);
-  /** Which kind of model the loaded reader was asked for. */
-  const loadedExact = useRef(false);
+  /** What the loaded reader was asked for. */
+  const loadedFor = useRef("");
   const analyser = useRef<SetAnalyser | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const loop = useRef(0);
@@ -138,18 +139,23 @@ export function useFormCamera(
         return;
       }
       try {
-        if (reader.current && loadedExact.current !== isExact) {
+        const needs = {
+          outline: instruction.signals.some((signal) => SIGNALS[signal].kind === "back"),
+          lying: instruction.lying,
+        };
+        const wanted = JSON.stringify([isExact, needs]);
+        if (reader.current && loadedFor.current !== wanted) {
           reader.current.close();
           reader.current = null;
         }
         if (!reader.current) {
-          const loaded = await loadPoseReader(isExact);
+          const loaded = await loadPoseReader(isExact, needs);
           if (session.current !== mine) {
             loaded.close();
             return;
           }
           reader.current = loaded;
-          loadedExact.current = isExact;
+          loadedFor.current = wanted;
         }
       } catch {
         fail("load_failed");

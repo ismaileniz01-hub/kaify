@@ -37,7 +37,7 @@ export type LivePose = {
 };
 
 type Values = Partial<Record<SignalId, number | null>>;
-type Sample = { t: number; hip: Point | null; values: Record<Side, Values> };
+type Sample = { t: number; hip: Point | null; values: Record<Side, Values>; /** 0 at the start of a rep, 1 at the turn. */ progress: Record<Side, number | null> };
 type Seen = { found: IssueId[]; unseen: IssueId[] };
 type BySignal = Extract<Detection, { by: "signal" }>;
 type Shown = { linesUntil: number; textUntil: number; lines: Line[] };
@@ -47,6 +47,10 @@ const STRICT_MS = 4_000;
 const IN_PICTURE = 0.3;
 /** Ask for the right direction this long, then start and judge only what can be seen from here. */
 const TURN_MS = 8_000;
+/** Someone who has not been still after this long has simply begun. */
+const NO_WAIT_MS = 5_000;
+/** The start of someone's own movement may be this far from the expected one, as a share of a rep. */
+const OWN_START = 0.6;
 /** A still body moves less than this, in torso lengths. */
 const STILL = 0.05;
 /** The set ends by itself after this long without the person or without a movement. */
@@ -60,6 +64,8 @@ const LEFT_POSE_TILT = 35;
 /** Wait this long for the clearly visible side before trusting the far side. */
 const FAR_SIDE_MS = 500;
 const UNIT_MS = 1_000;
+/** Share of a rep in which a joint must be seen before anything is said about it. */
+const READABLE = 0.6;
 /** Pictures per second needed to judge speed. */
 const MIN_FPS = 8;
 /** Without reps, a drift such as the head dropping is judged over this much time. */
@@ -174,6 +180,7 @@ export function createSetAnalyser(instruction: Instruction) {
   let near: Side = "left";
   let waitingSince: number | null = null;
   let still: Frame[] = [];
+  let early: Frame[] = [];
   let samples: Sample[] = [];
   let startedAt = 0;
   let now = 0;
@@ -274,6 +281,17 @@ export function createSetAnalyser(instruction: Instruction) {
       ? [otherSide(side)]
       : workingSides(side, from);
 
+  /** Is this moment part of the rep that the check is about? */
+  const isInZone = ({ at }: BySignal, sample: Sample, side: Side, rep: Rep | null = null): boolean => {
+    const p = sample.progress[side];
+    if (at === undefined) return true;
+    if (p === null) return false;
+    // Once the rep is over, its own ends are known, also when it was too short.
+    const [low, high] = rep ? [Math.min(rep.low, rep.high), rep.high] : [0, 1];
+    const zone = rules.endZone * (high - low);
+    return at === "start" ? p <= low + zone : p >= high - zone;
+  };
+
   /** Left against right means something only while both work. */
   const canCompare = (detect: BySignal, side: Side, from: number): boolean =>
     !isBothArms(detect.signal) || !isReps || lastActive[otherSide(side)] >= from;
@@ -309,14 +327,14 @@ export function createSetAnalyser(instruction: Instruction) {
         detect.during && effort && ret
           ? detect.during === "effort" ? effort : ret
           : [drift ? to - DRIFT_MS : from, to];
-      const inside = samples.filter((s) => s.t >= a && s.t <= b);
+      const inside = samples.filter((s) => s.t >= a && s.t <= b && isInZone(detect, s, side, rep));
       const verdicts = limbsOf(detect, side, from).flatMap((limb) => {
         const points = inside.flatMap((s) => {
           const value = s.values[limb][detect.signal];
           return typeof value === "number" ? [{ t: s.t, value }] : [];
         });
         // Mostly hidden: say nothing instead of guessing.
-        if (points.length < 3 || points.length < inside.length * 0.6) return [];
+        if (points.length < 3 || points.length < inside.length * READABLE) return [];
         const isWrong = isBroken(detect, points);
         if (isWrong) wrongLimbs.push(limb);
         return [isWrong];
@@ -329,7 +347,7 @@ export function createSetAnalyser(instruction: Instruction) {
       if (verdict === null) result.unseen.push(check.id);
       if (!verdict) continue;
       result.found.push(check.id);
-      const signal = check.detect.by === "signal" ? check.detect.signal : mainSignal;
+      const signal = check.detect.by === "signal" ? (check.detect.shows ?? check.detect.signal) : mainSignal;
       // Depth and speed belong to every arm or leg that did the rep, also one seen too badly to judge.
       const moved = SIDES.filter((limb) => limb === side || (!rule?.alternating && lastActive[limb] >= from));
       const limbs = check.detect.by === "signal" ? wrongLimbs : moved;
@@ -362,10 +380,12 @@ export function createSetAnalyser(instruction: Instruction) {
         for (const limb of isReps && detect.limb !== "support" ? [side] : limbsOf(detect, side, from)) {
           const key = `${id} ${limb}`;
           const values = samples.flatMap((s) => {
-            const value = s.t >= from ? s.values[limb][detect.signal] : null;
+            const value = s.t >= from && isInZone(detect, s, side) ? s.values[limb][detect.signal] : null;
             return typeof value === "number" ? [value] : [];
           });
-          if (typeof samples.at(-1)?.values[limb][detect.signal] !== "number" || !isBrokenNow(detect, values)) {
+          const latest = samples.at(-1);
+          const isSeen = latest && isInZone(detect, latest, side) && typeof latest.values[limb][detect.signal] === "number";
+          if (!isSeen || !isBrokenNow(detect, values)) {
             broken.delete(key);
             continue;
           }
@@ -376,7 +396,7 @@ export function createSetAnalyser(instruction: Instruction) {
           // Without reps "again" means that it simply goes on.
           drawnAt.set(id, t);
           const repeats = isReps ? (streak[id] ?? 0) + 1 : t - state.since >= rules.repsBeforeCue * UNIT_MS ? rules.repsBeforeCue : 1;
-          point(id, linesOf(detect.signal, limb), t, repeats);
+          point(id, linesOf(detect.shows ?? detect.signal, limb), t, repeats);
         }
       }
     }
@@ -393,15 +413,35 @@ export function createSetAnalyser(instruction: Instruction) {
       if (shared > 0.4 * Math.min(last.to - last.from, rep.to - rep.from)) return;
     }
     reps.push({ ...rep, side });
-    const sizes = samples.flatMap((s) => {
-      const value = s.t >= rep.from && s.t <= rep.to && mainSignal ? s.values[side][mainSignal] : null;
+    const during = samples.filter((s) => s.t >= rep.from && s.t <= rep.to);
+    const sizes = during.flatMap((s) => {
+      const value = instruction.angle ? s.values[side][instruction.angle] : null;
       return typeof value === "number" ? [value] : [];
     });
-    if (sizes.length > 0) angles.push({ low: Math.min(...sizes), high: Math.max(...sizes) });
+    // A joint hidden at the turn would show a range that is far too small.
+    if (sizes.length > 0 && sizes.length >= during.length * READABLE) angles.push({ low: Math.min(...sizes), high: Math.max(...sizes) });
     const seen = judge(rep.from, rep.to, side, rep);
     units.push(seen);
     framesInSet = { ...frames };
     follow(seen, now);
+  }
+
+  /** Some people begin at once. Then the moments nearest to the start of the rep are the resting pose. */
+  function startedWithoutWaiting(frame: Frame, waited: number): Frame[] | null {
+    early = [...early.filter((before) => frame.t - before.t <= NO_WAIT_MS), frame];
+    if (waited < NO_WAIT_MS || !isReps || rule?.relative) return null;
+    // Signed measures need to know where the person looks.
+    scene.forward = facing(frame, near);
+    const moves = early.flatMap((before) => {
+      const p = progress(before, near);
+      return p === null ? [] : [{ before, p }];
+    });
+    const low = Math.min(...moves.map(({ p }) => p));
+    const size = Math.max(...moves.map(({ p }) => p)) - low;
+    // Bodies, machines and camera places differ, so the start is where this person's own movement begins.
+    if (size < rules.countFrom || Math.abs(low) > OWN_START) return null;
+    const atStart = moves.filter(({ p }) => p <= low + rules.endZone * size).map(({ before }) => before);
+    return atStart.length >= rules.calibrationFrames ? atStart : null;
   }
 
   function waitForStillness(frame: Frame) {
@@ -433,11 +473,13 @@ export function createSetAnalyser(instruction: Instruction) {
         const [a, b] = [pointOf(frame, landmark, near), pointOf(before, landmark, near)];
         return a && b ? Math.hypot(a.x - b.x, a.y - b.y) / torso > STILL : false;
       });
-    if (still[0] && moved(still[0])) still = [];
+    while (still[0] && moved(still[0])) still.shift();
     still.push(frame);
-    if (frame.t - still[0].t < rules.calibrationSeconds * 1000 || still.length < rules.calibrationFrames) return;
+    const isStill = frame.t - still[0].t >= rules.calibrationSeconds * 1000 && still.length >= rules.calibrationFrames;
+    const rest = isStill ? still : startedWithoutWaiting(frame, waited);
+    if (!rest) return;
 
-    scene.rest = averageFrame(still);
+    scene.rest = averageFrame(rest);
     // Where the phone really stands decides how angles are measured.
     if (isWrongView && seen) scene.view = seen;
     scene.forward = facing(scene.rest, near);
@@ -515,13 +557,14 @@ export function createSetAnalyser(instruction: Instruction) {
   }
 
   function readPose(frame: Frame): LivePose {
-    const def = mainSignal ? (SIGNALS[mainSignal] as SignalDef) : null;
-    if (!mainSignal || def?.kind !== "angle") return { points: frame.points, main: null };
+    const shownAngle = instruction.angle;
+    const def = shownAngle ? (SIGNALS[shownAngle] as SignalDef) : null;
+    if (!shownAngle || def?.kind !== "angle") return { points: frame.points, main: null };
     const far = otherSide(near);
     // With one arm or leg at a time the number follows the one that moves.
     const moving = lastActive[far] > lastActive[near] ? far : near;
-    const side = [moving, otherSide(moving)].find((s) => measure(mainSignal, frame, s, scene) !== null);
-    const degrees = side ? measure(mainSignal, frame, side, scene) : null;
+    const side = [moving, otherSide(moving)].find((s) => measure(shownAngle, frame, s, scene) !== null);
+    const degrees = side ? measure(shownAngle, frame, side, scene) : null;
     if (!side || degrees === null) return { points: frame.points, main: null };
     const [a, b, c] = [def.a, def.b, def.c].map((landmark) => indexOf(landmark, side));
     return { points: frame.points, main: { a, b, c, degrees, progress: phase === "running" ? (progress(frame, side) ?? 0) : 0 } };
@@ -588,7 +631,13 @@ export function createSetAnalyser(instruction: Instruction) {
       for (const side of SIDES) {
         for (const signal of instruction.signals) values[side][signal] = measure(signal, frame, side, scene);
       }
-      samples.push({ t, hip: pointOf(frame, "hip", near), values });
+      const shared = usesBothSides ? progress(frame, near) : null;
+      samples.push({
+        t,
+        hip: pointOf(frame, "hip", near),
+        values,
+        progress: usesBothSides ? { left: shared, right: shared } : { left: progress(frame, "left"), right: progress(frame, "right") },
+      });
       if (t - samples[0].t > 35_000) samples = samples.filter((s) => t - s.t <= 30_000);
 
       if (isReps) watchReps(frame);
@@ -608,7 +657,7 @@ export function createSetAnalyser(instruction: Instruction) {
       );
       const hidden = checks.filter((check) => !judged.includes(check)).map(({ id }) => id);
       const round = (ms: number) => Math.round(ms / 100) / 10;
-      const joint = mainSignal && JOINT_OF[mainSignal];
+      const joint = instruction.angle && JOINT_OF[instruction.angle];
       const out = reps.map((r) => r.turnFrom - r.from);
       const back = reps.map((r) => r.to - r.turnTo);
       const [effort, ret] = rule?.effort === "toStart" ? [back, out] : [out, back];

@@ -8,7 +8,7 @@ import type {
 } from "./types";
 
 /** Raise when exercises, patterns, issues or limits change, so old results stay comparable. */
-export const INSTRUCTION_VERSION = 1;
+export const INSTRUCTION_VERSION = 2;
 
 /** One set of rules for every exercise: how to watch, when to speak, how to score. */
 export const SESSION_RULES = {
@@ -17,14 +17,19 @@ export const SESSION_RULES = {
   /** Below this share of readable frames the set gets no score. */
   minVisibility: 0.7,
   /** Stand still this long at the start; resting values are measured here. */
-  calibrationSeconds: 2,
-  calibrationFrames: 12,
+  calibrationSeconds: 1.2,
+  calibrationFrames: 8,
   /** A mistake must last this long inside a rep, so one noisy frame never counts. */
   minIssueMs: 150,
-  /** Share of the start→turn range that makes a movement count as a rep. */
-  countFrom: 0.6,
-  /** Share of the range that may be missing before the rep is "too short". */
-  reachTolerance: 0.1,
+  /**
+   * Share of the start→turn range that makes a movement count as a rep. Machines differ,
+   * and a half rep has to be counted to be corrected.
+   */
+  countFrom: 0.45,
+  /** The last part of the range that counts as "near the end" for checks with `at`. */
+  endZone: 0.25,
+  /** Share of the range that may be missing before the rep is "too short". People and machines differ by up to a fifth. */
+  reachTolerance: 0.2,
   /** Speak after the same mistake in this many reps in a row; "stop" speaks at once. */
   repsBeforeCue: 2,
   secondsBetweenCues: 6,
@@ -57,6 +62,10 @@ export type Instruction = {
   mode: PatternMode;
   rep: RepRule | null;
   hold: NonNullable<Pattern["hold"]> | null;
+  /** The joint whose angle is shown during and after the set. */
+  angle: SignalId | null;
+  /** Turn the picture until the head is at the top before looking for the pose. */
+  lying: boolean;
   /** Mistakes the camera checks, most important first. */
   checks: Check[];
   /** Known mistakes it must not judge. Show them as a reminder instead. */
@@ -86,7 +95,7 @@ function canJudge(detect: Detection, spec: ExerciseSpec, pattern: Pattern): bool
   if (detect.by !== "signal") return pattern.mode === "reps";
   if (spec.level === "count") return false;
   if (detect.views && !detect.views.includes(spec.view)) return false;
-  return detect.during === undefined || pattern.mode === "reps";
+  return (detect.during === undefined && detect.at === undefined) || pattern.mode === "reps";
 }
 
 export function landmarksOf(id: SignalId): Landmark[] {
@@ -95,6 +104,9 @@ export function landmarksOf(id: SignalId): Landmark[] {
     case "angle": return [def.a, def.b, def.c];
     case "gap": return [def.a, def.b, ...def.per];
     case "offset": return [def.point, def.from, def.to];
+    case "along": return [def.a, def.b, def.from, def.to];
+    case "back": return ["shoulder", "hip"];
+    case "swing": return ["shoulder", "elbow", "hip"];
     case "travel": return [def.point, "shoulder", "hip"];
     case "sideDiff": return landmarksOf(def.of as SignalId);
     default: return [def.from, def.to];
@@ -121,7 +133,11 @@ export function getInstruction(exerciseKey: string): Instruction | null {
     }
   }
 
+  const main = pattern.rep?.signal ?? pattern.hold?.signal;
+  const angle = pattern.angle ?? (main && SIGNALS[main].kind === "angle" ? main : null);
+
   const signals = unique([
+    ...(angle && spec.level !== "timer" ? [angle] : []),
     ...(pattern.rep && spec.level !== "timer" ? [pattern.rep.signal] : []),
     ...(pattern.hold ? [pattern.hold.signal] : []),
     ...checks.flatMap(({ detect }) => (detect.by === "signal" ? [detect.signal] : [])),
@@ -135,6 +151,8 @@ export function getInstruction(exerciseKey: string): Instruction | null {
     mode: pattern.mode,
     rep: pattern.rep ?? null,
     hold: pattern.hold ?? null,
+    angle,
+    lying: pattern.lying === true,
     checks,
     notChecked,
     issues: spec.issues,

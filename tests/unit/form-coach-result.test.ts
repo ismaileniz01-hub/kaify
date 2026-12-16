@@ -42,11 +42,11 @@ describe("set results", () => {
     }
   });
 
-  it("ignores mistakes this exercise cannot show and never scores blocked machines", () => {
-    const bench = instructionOf("gym.bench_press");
-    const result = summarizeSet(bench, set(Array.from({ length: 8 }, () => ["elbows_flare"])));
-    expect(result).toMatchObject({ score: null, issues: [], advice: "keep" });
-    expect(result.notChecked).toContain("elbows_flare");
+  it("ignores mistakes this exercise cannot show", () => {
+    const machine = instructionOf("gym.pec_deck_machine");
+    const result = summarizeSet(machine, set(Array.from({ length: 8 }, () => ["arms_too_far_back"])));
+    expect(result).toMatchObject({ issues: [], advice: "keep" });
+    expect(result.notChecked).toContain("arms_too_far_back");
   });
 
   it("counts seconds, not reps, for holds", () => {

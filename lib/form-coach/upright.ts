@@ -1,0 +1,67 @@
+/** How the picture is turned before the model sees it: not at all, or so that a head on the left (1) or right (-1) ends up at the top. */
+export type Turn = 0 | 1 | -1;
+
+type Spot = { x: number; y: number };
+
+const NOSE = 0;
+const HIPS = [23, 24];
+/** Nobody found for this long: look at the picture another way. */
+const TRY_MS = 700;
+
+/**
+ * The pose model was trained on upright people and often loses someone on a
+ * bench. This decides how to turn the picture so that the head is at the top.
+ */
+export function createTurner() {
+  let turn: Turn = 0;
+  let since: number | null = null;
+  return {
+    turn: (): Turn => turn,
+    /** Tell it what was found in the turned picture. Places are 0-1 from the top left of the turned picture, `aspect` is its width / height. */
+    found(points: Spot[] | null, aspect: number, t: number) {
+      if (!points) {
+        since ??= t;
+        if (t - since < TRY_MS) return;
+        since = t;
+        turn = turn === 0 ? 1 : turn === 1 ? -1 : 0;
+        return;
+      }
+      since = null;
+      const across = (points[NOSE].x - (points[HIPS[0]].x + points[HIPS[1]].x) / 2) * aspect;
+      const down = points[NOSE].y - (points[HIPS[0]].y + points[HIPS[1]].y) / 2;
+      if (turn === 0) {
+        if (Math.abs(across) > 1.2 * Math.abs(down)) turn = across < 0 ? 1 : -1;
+      } else if (down > 1.2 * Math.abs(across)) {
+        turn = turn === 1 ? -1 : 1;
+      } else if (Math.abs(across) > 1.2 * Math.abs(down)) {
+        // Lying across the turned picture means sitting or standing in the real one.
+        turn = 0;
+      }
+    },
+  };
+}
+
+/** A place in the turned picture, as a place in the real one. */
+export function turnBack<T extends Spot>(point: T, turn: Turn): T {
+  if (turn === 0) return point;
+  return turn === 1 ? { ...point, x: point.y, y: 1 - point.x } : { ...point, x: 1 - point.y, y: point.x };
+}
+
+/** The same for directions in metres, whose origin is the hip. */
+export function turnBackInSpace<T extends Spot>(point: T, turn: Turn): T {
+  if (turn === 0) return point;
+  return turn === 1 ? { ...point, x: point.y, y: -point.x } : { ...point, x: -point.y, y: point.x };
+}
+
+/** Draws the picture turned and no larger than needed. */
+export function drawTurned(canvas: HTMLCanvasElement, source: CanvasImageSource, width: number, height: number, turn: Turn, longest: number) {
+  const scale = Math.min(1, longest / Math.max(width, height));
+  const [w, h] = [Math.round(width * scale), Math.round(height * scale)];
+  const [across, down] = turn === 0 ? [w, h] : [h, w];
+  if (canvas.width !== across || canvas.height !== down) Object.assign(canvas, { width: across, height: down });
+  const context = canvas.getContext("2d");
+  if (!context) return;
+  if (turn === 0) context.setTransform(1, 0, 0, 1, 0, 0);
+  else context.setTransform(0, turn, -turn, 0, turn === 1 ? h : 0, turn === 1 ? 0 : w);
+  context.drawImage(source, 0, 0, w, h);
+}

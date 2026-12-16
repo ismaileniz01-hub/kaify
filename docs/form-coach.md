@@ -30,6 +30,8 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `load-text.ts` | `loadFormText(lang)`, falls back to English | – |
 | `pose.ts` | Loads MediaPipe, turns a camera picture into body points | – |
 | `tracker.ts` | Follows every joint: undoes left/right mix-ups, jumps and short gaps | – |
+| `upright.ts` | For people on a bench: turns the picture so the head is at the top, and the points back | – |
+| `outline.ts` | Reads the edge of the back from the body mask | – |
 | `frame.ts` | Smooths the points, finds the near side and the camera position, computes each signal | – |
 | `model-choice.ts` | Decides whether the largest model is offered on this phone | – |
 | `rep-counter.ts` | Counts swings of one number; knows nothing about exercises | – |
@@ -71,6 +73,9 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 - **Camera position:** if an exercise needs a side view but the person is seen from the front (or the other way
   round), the app asks them to turn for up to 8 seconds. After that it only counts reps and lists the mistakes
   as not checked. Front and diagonal were measured on recordings; a true side view was not.
+- **On a bench** (`lying` in `patterns.ts`) the picture is turned before the model sees it. Badly placed joints fell
+  from 18-28 % to about 3 % with the camera at 60 degrees.
+- **No waiting needed:** someone who starts at once is followed after 5 seconds, from the start of their own movement.
 - **Hands:** the middle of the knuckles is point 33 (left) and 34 (right). The wrist is judged from the side only.
 
 ## What the camera may claim
@@ -78,12 +83,16 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 | Level | Exercises | The app says |
 | --- | --- | --- |
 | `full` | 46 | Reps and form |
-| `partial` | 38 | Reps and part of the form |
-| `count` | 14 | Reps, range and speed only, because the machine hides the body. No score |
+| `partial` | 52 | Reps and part of the form |
+| `count` | 0 | Reps, range and speed only. No exercise needs it any more |
 | `timer` | 4 | Time only |
 
 - Mistakes the chosen view cannot show are in `notChecked`. Show them as "not checked", never as "correct".
-- Pose models see joints, not the spine. A rounded back is never claimed.
+- Pose models see joints, not the spine. A round or hollow back is judged from the edge of the body, from the side
+  only, and only while no arm or weight hides it. `outputSegmentationMasks` is on for those exercises only; it adds
+  about 2 ms per picture on a desktop.
+- The angle of a joint is shown only where it was close to the truth. Bench, bent-over rows, face pulls and hip
+  thrusts show none.
 - If fewer than 70 % of the frames are readable, or there are fewer than 3 reps, there is no score.
 - Do not present the result as medical advice, and do not promise injury prevention.
 
@@ -121,14 +130,10 @@ Camera frames stay on the device. Only `SetResult` may be stored.
 
 ## What is not proven yet
 
-- **The limits are starting values.** They come from published technique guides, not from measurements
-  with our camera setup. Before users see a score, record real sets (correct and wrong), compare them with
-  a trainer's judgement and adjust `signals.ts`, `issues.ts` and `patterns.ts`.
-- It was tried with three open videos (squat, deadlift, bent-over row) and with drawn stick figures for
-  the rest. **No real phone and no machine exercise was tried yet.** Four limits that gave false alarms on
-  correct reps were loosened (`heels_lift`, `knee_angle_changes`, `bar_drifts`, `torso_rises`).
+- **No real phone in a real gym yet, and no trainer has checked the limits.** They were tuned on 3D people with known
+  joints and tried on people the rules had never seen. Numbers, weak spots and next steps:
+  [form-coach-roadmap.md](form-coach-roadmap.md). The score stays hidden until then.
 - `neck_off_line` gave false alarms on a correct row and deadlift, so those exercises do not use it.
-- `wrist_bends` and `uneven_arms` were tried with drawn figures only. Straight wrists were measured on recordings.
 - `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
 - Turkish, English, German, French, Spanish, Italian and Arabic were written one by one (`HAND_WRITTEN` in

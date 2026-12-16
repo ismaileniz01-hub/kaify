@@ -17,8 +17,8 @@ type Sample = { t: number; p: number };
 const DWELL = 0.06;
 /** Movement against the current direction that cannot be noise any more. */
 const REVERSAL = 0.12;
-/** The way back must cover this much before a rep can be complete. */
-const RETURN = 0.5;
+/** The way back must cover this share of the way out before a rep can be complete. */
+const RETURN = 0.6;
 /** A movement from this size on was meant as a rep, even if it is too short to count. */
 const ATTEMPT = 0.3;
 const ATTEMPT_MS = 400;
@@ -109,7 +109,7 @@ export function createRepCounter() {
       }
       // Trembling at the end of a rep must not delay counting it.
       if (p < back!.p) back = { t: back!.p - p > TREMBLE ? t : back!.t, p };
-      const returned = high!.p - back!.p >= RETURN;
+      const returned = high!.p - back!.p >= RETURN * Math.min(1, high!.p - low!.p);
       if (!returned && p >= high!.p) {
         // Only a pause or a small bounce near the turning point.
         phase = "out";
