@@ -33,7 +33,7 @@ export function hasPaidPlan(
 }
 
 /**
- * A member on a full plan, not the paid 7-day trial. Pricing and checkout
+ * A member on a full plan, not the paid 3-day trial. Pricing and checkout
  * still sell plans to a trial member, so they use this instead of hasPaidPlan.
  */
 export function hasFullPlan(profile: ProfileLike | null | undefined): boolean {

@@ -22,7 +22,7 @@ export const dynamic = "force-dynamic";
 const requestSchema = z.object({
   /**
    * "one_time": the €3,400 lifetime order; its webhook grants Premium for life.
-   * "trial": the $1.99 paid 7-day trial (one order, once per account).
+   * "trial": the $1.99 paid 3-day trial (one order, once per account).
    */
   planId: z.enum(["essential", "pro", "premium", "one_time", "trial"]),
   interval: z.enum(["monthly", "yearly"]).default("monthly"),
@@ -86,7 +86,7 @@ export const POST = defineRoute(
       return { url: order.checkout_url };
     }
 
-    // The paid 7-day trial: one card order, once per account, never renews.
+    // The paid 3-day trial: one card order, once per account, never renews.
     // Its webhook grants the trial tier (lib/services/creem-trial.ts).
     if (planId === "trial") {
       const trialProduct = getCreemTrialProductId();

@@ -13,7 +13,7 @@ import { TRIAL_DAYS, TRIAL_PRICE_USD } from "@/lib/billing/trial";
 const PATH = "/checkout/trial";
 
 /**
- * The paid 7-day trial ($1.99 by card, lower limits, never renews). Same
+ * The paid 3-day trial ($1.99 by card, lower limits, never renews). Same
  * clickwrap as the plan checkout (Terms + Privacy and the withdrawal notice),
  * then Creem's hosted checkout for the single order.
  */

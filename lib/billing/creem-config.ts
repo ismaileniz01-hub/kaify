@@ -48,7 +48,7 @@ export function getCreemProductId(
   return process.env[PRODUCT_ENV[planId][interval]]?.trim() || undefined;
 }
 
-/** The paid 7-day trial ($1.99, one order, never renews), if configured. */
+/** The paid 3-day trial ($1.99, one order, never renews), if configured. */
 export function getCreemTrialProductId(): string | undefined {
   return process.env.CREEM_PRODUCT_TRIAL?.trim() || undefined;
 }

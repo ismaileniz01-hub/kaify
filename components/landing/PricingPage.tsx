@@ -274,7 +274,7 @@ function OneTimeOfferLink() {
 }
 
 /**
- * The paid 7-day trial ($1.99 by card, lower limits, never renews). Web only,
+ * The paid 3-day trial ($1.99 by card, lower limits, never renews). Web only,
  * like the lifetime order: the store apps sell through in-app purchase.
  * Hidden for members who already have a plan or the trial.
  */

@@ -4,9 +4,9 @@ import { applyTier, revokeSubscription } from "@/lib/services/billing-core.servi
 import { TRIAL_DAYS } from "@/lib/billing/trial";
 
 /**
- * Paid 7-day trial: one Creem order for $1.99 (CREEM_PRODUCT_TRIAL), paid by
- * card, that grants the `trial` tier (lower limits, see tier_limits) for seven
- * days. It never renews: when the week is over the member picks a plan.
+ * Paid 3-day trial: one Creem order for $1.99 (CREEM_PRODUCT_TRIAL), paid by
+ * card, that grants the `trial` tier (lower limits, see tier_limits) for three
+ * days. It never renews: when it is over the member picks a plan.
  *
  * The order is mirrored in creem_subscriptions as `trial:<order id>` with
  * status "trial". That status is not "active", so it never keeps another plan

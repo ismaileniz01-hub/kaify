@@ -15,7 +15,7 @@ export type Json =
   | Json[];
 
 export type OnboardingStatus = "PAID" | "FORMS_COMPLETED" | "ACTIVE";
-/** "trial": the paid 7-day trial ($1.99 one order, lower limits, no renewal). */
+/** "trial": the paid 3-day trial ($1.99 one order, lower limits, no renewal). */
 export type SubscriptionTier = "trial" | "essential" | "pro" | "premium_max";
 export type UsageResource = "text_tokens" | "maya_photo" | "leo_photo";
 export type WarningTrigger = "LIMIT_80" | "LIMIT_100";

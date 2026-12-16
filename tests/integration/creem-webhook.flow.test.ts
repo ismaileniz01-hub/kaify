@@ -402,13 +402,13 @@ describe("Creem paid trial (one-time order)", () => {
 
   beforeEach(() => vi.stubEnv("CREEM_PRODUCT_TRIAL", TRIAL));
 
-  it("grants the trial tier for seven days and records the order", async () => {
+  it("grants the trial tier for three days and records the order", async () => {
     expect(await handleCreemEvent(event("checkout.completed", trialCheckout()))).toEqual({ ok: true });
     const profile = tierOf(USER);
     expect(profile?.tier).toBe("trial");
     const ends = Date.parse(String(profile?.tier_expires_at));
-    expect(ends - Date.now()).toBeGreaterThan(6.9 * 24 * 3600_000);
-    expect(ends - Date.now()).toBeLessThan(7.1 * 24 * 3600_000);
+    expect(ends - Date.now()).toBeGreaterThan(2.9 * 24 * 3600_000);
+    expect(ends - Date.now()).toBeLessThan(3.1 * 24 * 3600_000);
     expect(table("creem_subscriptions")[0]).toMatchObject({ subscription_id: "trial:ord_t", status: "trial" });
   });
 

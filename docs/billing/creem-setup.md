@@ -49,7 +49,7 @@ deployed (deploy the code first, then run the migrations).
 
 | Railway variable | Creem product | Price | Product id |
 | --- | --- | --- | --- |
-| `CREEM_PRODUCT_TRIAL` | Kaify Ai 7-day trial | $1.99 one-time | `prod_2cL9mnxDQZRY9ZtxSMegY8` |
+| `CREEM_PRODUCT_TRIAL` | Kaify Ai 3-day trial | $1.99 one-time | `prod_2cL9mnxDQZRY9ZtxSMegY8` |
 | `CREEM_PRODUCT_ESSENTIAL_YEARLY` | Kaify Ai Essential (Yearly, 20% off) | $143.90 / year | `prod_7VNVrW9GS1JZVdqAV3Nten` |
 | `CREEM_PRODUCT_PRO_YEARLY` | Kaify Ai Pro (Yearly, 20% off) | $239.90 / year | `prod_4xqyEIcFmP9iDQbke0goS3` |
 | `CREEM_PRODUCT_PREMIUM_MAX_YEARLY` | Kaify Ai Premium (Yearly, 20% off) | $335.90 / year | `prod_6cm8c8AcwC9fjwWGQPqOVx` |

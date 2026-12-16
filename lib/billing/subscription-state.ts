@@ -16,7 +16,7 @@ const norm = (row: SubscriptionRow | null | undefined) => (row?.status ?? "").to
 /** One-time lifetime orders share the table under a `lifetime:<order>` id. */
 export const isLifetimeRow = (id: string | null | undefined) => Boolean(id?.startsWith("lifetime:"));
 
-/** The paid 7-day trial order, mirrored as `trial:<order>` (never a subscription). */
+/** The paid 3-day trial order, mirrored as `trial:<order>` (never a subscription). */
 export const isTrialRow = (id: string | null | undefined) => Boolean(id?.startsWith("trial:"));
 
 /** A running subscription wins over ended ones; otherwise the newest row. */
