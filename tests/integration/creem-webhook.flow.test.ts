@@ -384,3 +384,52 @@ describe("Creem lifetime Premium (one-time order)", () => {
     expect(tierOf(USER)).toMatchObject({ tier: "pro", tier_expires_at: PERIOD_END });
   });
 });
+
+describe("Creem paid trial (one-time order)", () => {
+  const TRIAL = "prod_trial";
+  const tierOf = (id: string) => table("profiles").find((p) => p.id === id);
+
+  function trialCheckout(orderStatus = "paid"): Row {
+    return {
+      id: "ch_trial",
+      object: "checkout",
+      customer: { id: "cust_1", email: "buyer@example.com" },
+      product: { id: TRIAL },
+      order: { id: "ord_t", status: orderStatus, product: TRIAL },
+      metadata: { user_id: USER },
+    };
+  }
+
+  beforeEach(() => vi.stubEnv("CREEM_PRODUCT_TRIAL", TRIAL));
+
+  it("grants the trial tier for seven days and records the order", async () => {
+    expect(await handleCreemEvent(event("checkout.completed", trialCheckout()))).toEqual({ ok: true });
+    const profile = tierOf(USER);
+    expect(profile?.tier).toBe("trial");
+    const ends = Date.parse(String(profile?.tier_expires_at));
+    expect(ends - Date.now()).toBeGreaterThan(6.9 * 24 * 3600_000);
+    expect(ends - Date.now()).toBeLessThan(7.1 * 24 * 3600_000);
+    expect(table("creem_subscriptions")[0]).toMatchObject({ subscription_id: "trial:ord_t", status: "trial" });
+  });
+
+  it("grants nothing for an unpaid trial order", async () => {
+    await handleCreemEvent(event("checkout.completed", trialCheckout("pending")));
+    expect(tierOf(USER)?.tier ?? null).toBeNull();
+  });
+
+  it("a full refund ends the trial", async () => {
+    await handleCreemEvent(event("checkout.completed", trialCheckout()));
+    await handleCreemEvent(
+      event("refund.created", {
+        id: "ref_t",
+        object: "refund",
+        refund_amount: 199,
+        transaction: { amount_paid: 199 },
+        order: "ord_t",
+        customer: "cust_1",
+      }),
+    );
+    expect(tierOf(USER)?.tier ?? null).toBeNull();
+    expect(table("creem_subscriptions")[0]?.status).toBe("refunded");
+  });
+});

@@ -8,10 +8,11 @@ import { ArrowLeft, ArrowRight, Check, Lock, RefreshCcw, ShieldCheck, Zap } from
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
-import { hasPaidPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
+import { hasFullPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { PRIVACY_PATH, REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
 import {
   PRICING_PLANS,
+  YEARLY_DISCOUNT_PERCENT,
   formatPrice,
   getYearlyTotal,
   type BillingInterval,
@@ -73,7 +74,7 @@ export function CheckoutPage() {
     void fetchWebCheckoutProfile().then((profile) => {
       if (cancelled) return;
       if (!profile) setAuth("guest");
-      else setAuth(hasPaidPlan(profile) ? "subscribed" : "ready");
+      else setAuth(hasFullPlan(profile) ? "subscribed" : "ready");
     });
     return () => {
       cancelled = true;
@@ -274,7 +275,7 @@ export function CheckoutPage() {
                     {t(value === "monthly" ? "pricing.monthly" : "pricing.yearly")}
                     {value === "yearly" ? (
                       <span className={`${styles.badge} ml-1.5 rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300`}>
-                        {t("checkout.month_free")}
+                        {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
                       </span>
                     ) : null}
                   </button>

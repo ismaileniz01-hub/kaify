@@ -7,7 +7,7 @@ export function hasActiveSubscription(
   tierExpiresAt?: string | null,
 ): boolean {
   if (tier == null) return false;
-  return planEndIsLive(tierExpiresAt);
+  return planEndIsLive(tierExpiresAt, Date.now(), tier);
 }
 
 type ProfileLike = {
@@ -30,6 +30,14 @@ export function hasPaidPlan(
     return hasActiveSubscription(profile.tier, profile.tierExpiresAt);
   }
   return entitlementIsActive(profile);
+}
+
+/**
+ * A member on a full plan, not the paid 7-day trial. Pricing and checkout
+ * still sell plans to a trial member, so they use this instead of hasPaidPlan.
+ */
+export function hasFullPlan(profile: ProfileLike | null | undefined): boolean {
+  return hasPaidPlan(profile) && profile?.tier !== "trial";
 }
 
 /**

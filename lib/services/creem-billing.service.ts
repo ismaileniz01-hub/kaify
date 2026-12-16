@@ -20,6 +20,7 @@ import {
   orderProductIdOf,
   revokeLifetime,
 } from "@/lib/services/creem-lifetime";
+import { grantTrial, isTrialProduct, revokeTrial, trialKey } from "@/lib/services/creem-trial";
 
 /**
  * Creem webhooks (https://docs.creem.io/code/webhooks). Signature: hex
@@ -151,12 +152,14 @@ async function resolveUserId(admin: Admin, event: CreemEvent): Promise<string | 
   }
   const orderId = orderIdOf(event.object);
   if (!subscriptionId && orderId) {
-    const { data } = await admin
-      .from("creem_subscriptions")
-      .select("user_id")
-      .eq("subscription_id", lifetimeKey(orderId))
-      .maybeSingle();
-    if (data?.user_id) return data.user_id;
+    for (const key of [lifetimeKey(orderId), trialKey(orderId)]) {
+      const { data } = await admin
+        .from("creem_subscriptions")
+        .select("user_id")
+        .eq("subscription_id", key)
+        .maybeSingle();
+      if (data?.user_id) return data.user_id;
+    }
   }
   const fromMeta = metadataUserId(event);
   if (fromMeta) {
@@ -368,6 +371,17 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
             eventId,
             createdAt: event.createdAt,
           });
+        } else if (eventType === "checkout.completed" && orderId && isTrialProduct(productId) && orderIsPaid(event.object)) {
+          if (!userId) return failRetryable("user_not_found");
+          if (!customer.id) return failRetryable("customer_missing");
+          await grantTrial(admin, {
+            userId,
+            orderId,
+            customerId: customer.id,
+            productId: productId ?? "",
+            eventId,
+            createdAt: event.createdAt,
+          });
         }
       } else if (subscriptionId && (await isStale(admin, subscriptionId, event))) {
         logger.info("billing.creem_stale_event_ignored", { eventId, eventType, subscriptionId });
@@ -381,7 +395,7 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
           } else if (creemStatusEndsAccess(synced.status)) {
             await revokeSubscription(userId);
           }
-          // past_due / paused / trialing: mirror only (Kaify has no trial).
+          // past_due / paused / trialing: mirror only (the paid trial is a one-time order, creem-trial.ts).
         }
       }
     } else if (eventType === "refund.created" || eventType === "dispute.created") {
@@ -389,13 +403,14 @@ export async function handleCreemEvent(event: CreemEvent): Promise<CreemHandleRe
       const refundedOrder = subscriptionId ? undefined : orderIdOf(event.object);
       // No user means the order is not a lifetime order we granted.
       if (revoke && refundedOrder && userId) {
-        await revokeLifetime(admin, {
+        const orderRevoke = {
           userId,
           orderId: refundedOrder,
-          status: eventType === "dispute.created" ? "disputed" : "refunded",
+          status: eventType === "dispute.created" ? ("disputed" as const) : ("refunded" as const),
           eventId,
           createdAt: event.createdAt,
-        });
+        };
+        if (!(await revokeLifetime(admin, orderRevoke))) await revokeTrial(admin, orderRevoke);
       } else if (revoke && subscriptionId) {
         if (!userId) return failRetryable("user_not_found");
         const { error } = await admin

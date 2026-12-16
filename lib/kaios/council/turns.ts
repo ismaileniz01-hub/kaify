@@ -11,10 +11,9 @@ import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { ModelRouter } from "@/lib/ai/model-router";
 import { TOKEN_BUDGET } from "@/lib/ai/budget";
 import {
-  peekQuota,
+  CHAT_MESSAGE_COST,
   refundQuota,
   reserveQuota,
-  settleQuota,
 } from "@/lib/ai/quota-guard";
 import { sanitizeUserText, wrapUntrustedInput } from "@/lib/ai/prompt-safety";
 import {
@@ -434,7 +433,8 @@ async function runCouncilTurnClaimed(params: {
     .map((m) => `${m.coachId ?? m.sender}: ${m.content ?? ""}`)
     .join("\n");
 
-  const tokenReserve = TOKEN_BUDGET.teamChat;
+  // One team-chat turn costs one message of the allowance (CHAT_MESSAGE_COST).
+  const tokenReserve = CHAT_MESSAGE_COST;
   try {
     await reserveQuota({
       userId: params.userId,
@@ -488,7 +488,7 @@ async function runCouncilTurnClaimed(params: {
       usageContext: { userId: params.userId, operation: "council_turn" },
     });
     content = result.content;
-    usageTokens = result.usage?.total_tokens ?? tokenReserve;
+    usageTokens = result.usage?.total_tokens ?? 0;
   } catch (error) {
     await refundQuota({
       userId: params.userId,
@@ -585,22 +585,6 @@ async function runCouncilTurnClaimed(params: {
     });
   }
 
-  const extra = usageTokens - tokenReserve;
-  if (extra > 0) {
-    await settleQuota({
-      userId: params.userId,
-      resource: "text_tokens",
-      amount: extra,
-    });
-  } else if (extra < 0) {
-    await refundQuota({
-      userId: params.userId,
-      resource: "text_tokens",
-      amount: -extra,
-    });
-  } else {
-    await peekQuota({ userId: params.userId, resource: "text_tokens" });
-  }
 
   return {
     messages: (inserted ?? []).map(mapChatMessageRow),

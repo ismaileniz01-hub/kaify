@@ -8,7 +8,7 @@ import {
   listCreemTransactions,
   resumeCreemSubscription,
 } from "@/lib/billing/creem-server";
-import { currentSubscription, hasPaymentIssue, isLifetimeRow } from "@/lib/billing/subscription-state";
+import { currentSubscription, hasPaymentIssue, isLifetimeRow, isTrialRow } from "@/lib/billing/subscription-state";
 import { formatTierLabel } from "@/lib/billing/tier-labels";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { logger } from "@/lib/logger";
@@ -35,7 +35,8 @@ export type SubscriptionLifecycleDTO = {
   manageable: boolean;
 };
 
-const PLAN_OF_TIER: Record<SubscriptionTier, PlanId> = {
+const PLAN_OF_TIER: Record<SubscriptionTier, PlanId | null> = {
+  trial: null,
   essential: "essential",
   pro: "pro",
   premium_max: "premium",
@@ -54,14 +55,17 @@ async function readSubscription(userId: string) {
   const rows = data ?? [];
   // Lifetime Premium outranks any subscription, as in the webhook.
   const lifetime = rows.find((row) => isLifetimeRow(row.subscription_id) && row.status === "active");
-  const row = currentSubscription(rows.filter((r) => !isLifetimeRow(r.subscription_id)));
-  return { lifetime: Boolean(lifetime), row };
+  const row = currentSubscription(
+    rows.filter((r) => !isLifetimeRow(r.subscription_id) && !isTrialRow(r.subscription_id)),
+  );
+  const trial = rows.find((r) => isTrialRow(r.subscription_id) && r.status === "trial");
+  return { lifetime: Boolean(lifetime), row, trialEndsAt: trial?.current_period_end ?? null };
 }
 
 export async function getSubscriptionLifecycle(
   userId: string,
 ): Promise<SubscriptionLifecycleDTO> {
-  const [profile, { lifetime, row }] = await Promise.all([getOwnProfile(userId), readSubscription(userId)]);
+  const [profile, { lifetime, row, trialEndsAt }] = await Promise.all([getOwnProfile(userId), readSubscription(userId)]);
   const paid = hasPaidPlan(profile);
   const cancelScheduled = row?.status === "scheduled_cancel";
   const running = row?.status === "active" || cancelScheduled;
@@ -77,7 +81,8 @@ export async function getSubscriptionLifecycle(
     lifetime,
     paymentIssue: !lifetime && hasPaymentIssue(row),
     renewsAt: row?.status === "active" ? periodEnd : null,
-    endsAt: cancelScheduled ? periodEnd : null,
+    // The paid trial ends on its own date; it never renews.
+    endsAt: cancelScheduled ? periodEnd : profile.tier === "trial" ? trialEndsAt : null,
     scheduledChange: cancelScheduled ? "cancel" : null,
     scheduledChangeAt: cancelScheduled ? periodEnd : null,
     manageable: running,

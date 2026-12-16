@@ -10,7 +10,7 @@ import {
   completeIdempotency,
   releaseIdempotency,
 } from "@/lib/api/idempotency-store";
-import { CHAT_TOKEN_RESERVE, reserveQuota } from "@/lib/ai/quota-guard";
+import { CHAT_MESSAGE_COST, reserveQuota } from "@/lib/ai/quota-guard";
 import { getHistory, streamCoachReply } from "@/lib/domains/ai";
 import {
   MAX_JSON_BODY_CHAT,
@@ -175,7 +175,7 @@ export const POST = defineDynamicRouteRaw<{ coachId: string }>(
       await reserveQuota({
         userId: user.id,
         resource: "text_tokens",
-        amount: CHAT_TOKEN_RESERVE,
+        amount: CHAT_MESSAGE_COST,
       });
     } catch (error) {
       await releaseIdempotency(user.id, endpoint, key);
@@ -193,7 +193,7 @@ export const POST = defineDynamicRouteRaw<{ coachId: string }>(
           userId: user.id,
           coachId: coach.data,
           message: parsed.data.message,
-          tokensReserved: CHAT_TOKEN_RESERVE,
+          tokensReserved: CHAT_MESSAGE_COST,
           clientIdempotencyKey: key,
           clientMessageId: parsed.data.clientMessageId ?? null,
           explicitLocale: parsed.data.locale ?? null,

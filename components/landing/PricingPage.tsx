@@ -20,8 +20,9 @@ import { useSessionOptional } from "@/lib/session-contexts";
 import { useNativeApp } from "@/lib/native/platform";
 import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
 import { openInstalledAppOrWebsite } from "@/lib/billing/native-web-checkout";
-import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
+import { hasFullPlan } from "@/lib/auth/post-auth-redirect";
 import { useLang } from "@/lib/lang-context";
+import { TRIAL_DAYS, TRIAL_PRICE_USD } from "@/lib/billing/trial";
 import {
   PAYMENT_BUYER_TERMS_URL,
   PAYMENT_PRIVACY_URL,
@@ -31,8 +32,10 @@ import {
   ONE_TIME_PRICE_EUR,
   PLAN_COMPARISON,
   PRICING_PLANS,
+  YEARLY_DISCOUNT_PERCENT,
   formatPrice,
   getDisplayPrice,
+  getYearlyTotal,
   type BillingInterval,
   type PlanId,
   type PricingPlan,
@@ -178,7 +181,7 @@ function PlanCheckoutButton({
         return;
       }
       let userId = profile?.id ?? null;
-      let subscribed = hasPlan || hasPaidPlan(profile);
+      let subscribed = hasPlan || hasFullPlan(profile);
       if (!userId) {
         const { fetchWebCheckoutProfile } = await import(
           "@/lib/billing/web-checkout-profile"
@@ -195,7 +198,7 @@ function PlanCheckoutButton({
           return;
         }
         userId = fetched.id;
-        subscribed = hasPaidPlan(fetched);
+        subscribed = hasFullPlan(fetched);
       }
       if (subscribed) {
         onManagePlan();
@@ -270,12 +273,45 @@ function OneTimeOfferLink() {
   );
 }
 
+/**
+ * The paid 7-day trial ($1.99 by card, lower limits, never renews). Web only,
+ * like the lifetime order: the store apps sell through in-app purchase.
+ * Hidden for members who already have a plan or the trial.
+ */
+function TrialOfferCard({ hidden }: { hidden: boolean }) {
+  const { t, lang } = useLang();
+  const [web, setWeb] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void import("@/lib/billing/native-web-checkout").then(async ({ isWebCheckoutContext }) => {
+      const ok = await isWebCheckoutContext();
+      if (!cancelled) setWeb(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (!web || hidden) return null;
+  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" }).format(TRIAL_PRICE_USD);
+  return (
+    <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-5 text-center sm:flex-row sm:text-left">
+      <div className="flex-1">
+        <p className="text-base font-bold text-white">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</p>
+        <p className="mt-1 text-sm text-zinc-400">{t("pricing.trial.body", { days: TRIAL_DAYS })}</p>
+      </div>
+      <Link href="/checkout/trial" className="landing-btn landing-btn--ghost shrink-0">
+        {t("pricing.trial.cta", { price })}
+      </Link>
+    </div>
+  );
+}
+
 export function PricingPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>("monthly");
   const native = useNativeApp();
   const { lang, t } = useLang();
   const session = useSessionOptional();
-  const hasPlan = hasPaidPlan(session?.profile);
+  const hasPlan = hasFullPlan(session?.profile);
   const {
     openPortal,
     portalLoading,
@@ -391,7 +427,7 @@ export function PricingPage() {
                           <p className="pp-plan-tagline">{t(`pricing.plan.${plan.id}.tagline`)}</p>
                         </div>
                         {billingInterval === "yearly" && (
-                          <span className="pricing-year-free-badge">{t("pricing.one_month_free")}</span>
+                          <span className="pricing-year-free-badge">{t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}</span>
                         )}
                       </header>
 
@@ -413,9 +449,8 @@ export function PricingPage() {
                         {billingInterval === "monthly"
                           ? t("pricing.billed_monthly")
                           : t("pricing.billed_yearly_note", {
-                              amount: formatPrice(
-                                plan.priceYearlyTotal ?? plan.priceMonthly * 11,
-                              ),
+                              amount: formatPrice(getYearlyTotal(plan)),
+                              percent: YEARLY_DISCOUNT_PERCENT,
                             })}
                       </p>
 
@@ -456,6 +491,8 @@ export function PricingPage() {
               })}
             </div>
 
+            <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
+
             <OneTimeOfferLink />
 
             <ul className="pp-trust pp-trust--row" data-reveal>
@@ -469,7 +506,7 @@ export function PricingPage() {
               </li>
               <li>
                 <Gift className="h-4 w-4" aria-hidden />
-                {t("pricing.yearly")} · {t("pricing.one_month_free")}
+                {t("pricing.yearly")} · {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
               </li>
               <li>
                 <Sparkles className="h-4 w-4" aria-hidden />

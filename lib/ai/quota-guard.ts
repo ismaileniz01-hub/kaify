@@ -6,8 +6,12 @@ import {
 } from "@/lib/services/usage-limit.service";
 import type { UsageCheckResult, UsageResource } from "@/lib/types/database.types";
 
-/** Minimum tokens reserved atomically before a chat stream starts. */
-export const CHAT_TOKEN_RESERVE = 500;
+/**
+ * The "text_tokens" allowance counts coach messages, not model tokens: each
+ * coach reply (and each team-chat turn) costs one, reserved atomically before
+ * the AI call and refunded if it fails. Plans list these as messages a month.
+ */
+export const CHAT_MESSAGE_COST = 1;
 
 function quotaMessage(resource: UsageResource, locale?: string): string {
   switch (resource) {

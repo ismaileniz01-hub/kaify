@@ -45,8 +45,11 @@ export const ELSEWHERE_MONTHLY_BY_PLAN: Record<PlanId, number> = {
   premium: 340,
 };
 
-/** Annual billing = pay for 11 months, get 12 (1 month free). */
-export const YEARLY_BILLING_MONTHS_PAID = 11;
+/** Annual billing = 12 months at 20% off the monthly price. */
+export const YEARLY_DISCOUNT = 0.2;
+
+/** Yearly discount as a whole percent, for badges ("-20%"). */
+export const YEARLY_DISCOUNT_PERCENT = Math.round(YEARLY_DISCOUNT * 100);
 
 export type PlanFeature = {
   label: string;
@@ -63,7 +66,7 @@ export type PricingPlan = {
   priceMonthly: number;
   /**
    * Optional override for annual total. When omitted, derived from
-   * `priceMonthly * YEARLY_BILLING_MONTHS_PAID`.
+   * `priceMonthly * 12 * (1 - YEARLY_DISCOUNT)`.
    */
   priceYearlyTotal?: number;
   tagline: string;
@@ -84,8 +87,8 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "zinc",
     perks: [
       "All 4 AI coaches unlocked",
-      "1M coaching tokens / month",
-      "1 Maya meal scan / day",
+      "300 coach messages / month",
+      "2 Maya meal scans / day",
       "1 Leo physique scan / week",
       "Streaks, gems & Kai",
     ],
@@ -101,7 +104,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "purple",
     perks: [
       "Everything in Essential",
-      "2.5M coaching tokens / month",
+      "750 coach messages / month",
       "3 Maya meal scans / day",
       "2 Leo physique scans / week",
       "Priority AI responses",
@@ -119,7 +122,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "amber",
     perks: [
       "Everything in Pro",
-      "5M coaching tokens / month",
+      "1,500 coach messages / month",
       "5 Maya meal scans / day",
       "3 Leo physique scans / week",
       "Deepest coach memory",
@@ -132,7 +135,7 @@ export const PRICING_PLANS: PricingPlan[] = [
 
 export function getYearlyTotal(plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">): number {
   if (plan.priceYearlyTotal != null) return plan.priceYearlyTotal;
-  return roundMoney(plan.priceMonthly * YEARLY_BILLING_MONTHS_PAID);
+  return roundMoney(plan.priceMonthly * 12 * (1 - YEARLY_DISCOUNT));
 }
 
 export function getYearlyMonthlyEquivalent(
@@ -156,7 +159,7 @@ export function getDisplayPrice(
   return {
     amount: getYearlyMonthlyEquivalent(plan),
     suffix: "/ month",
-    billedNote: `${formatPrice(yearlyTotal)} billed yearly · 1 month free`,
+    billedNote: `${formatPrice(yearlyTotal)} billed yearly · save ${YEARLY_DISCOUNT_PERCENT}%`,
   };
 }
 
@@ -215,15 +218,15 @@ export const PLAN_COMPARISON: PlanFeature[] = [
     premium: true,
   },
   {
-    label: "Monthly coaching capacity",
-    essential: "1M tokens / month",
-    pro: "2.5M tokens / month",
-    premium: "5M tokens / month",
+    label: "Coach messages",
+    essential: "300 / month",
+    pro: "750 / month",
+    premium: "1,500 / month",
     highlight: true,
   },
   {
     label: "Maya meal photo scans",
-    essential: "1 / day",
+    essential: "2 / day",
     pro: "3 / day",
     premium: "5 / day",
     highlight: true,

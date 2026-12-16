@@ -2,7 +2,7 @@
 
 import { apiPost } from "@/lib/api/client";
 import { getNativePlatform } from "@/lib/native/platform";
-import { GEM_PACKS, type GemPack } from "@/lib/billing/gem-packs";
+import { FREEZIE_PRODUCT, GEM_PACKS, type GemPack } from "@/lib/billing/gem-packs";
 
 /**
  * Gem packs in the native app: RevenueCat over StoreKit / Google Play
@@ -60,7 +60,7 @@ export async function packPrices(userId: string): Promise<Record<string, string>
   const p = await purchases(userId);
   if (!p) return {};
   const { products } = await p.getProducts({
-    productIdentifiers: GEM_PACKS.map((pack) => pack.productId),
+    productIdentifiers: [...GEM_PACKS.map((pack) => pack.productId), FREEZIE_PRODUCT.productId],
     type: ONE_TIME,
   });
   return Object.fromEntries(products.map((product) => [product.identifier, product.priceString]));
@@ -76,10 +76,19 @@ export type BuyResult =
  * webhook would also do it; the server applies each transaction once).
  */
 export async function buyPack(userId: string, pack: GemPack): Promise<BuyResult> {
+  return buyProduct(userId, pack.productId);
+}
+
+/** Buys one Freezie ($0.99, FREEZIE_PRODUCT); the server credits it once. */
+export async function buyFreezie(userId: string): Promise<BuyResult> {
+  return buyProduct(userId, FREEZIE_PRODUCT.productId);
+}
+
+async function buyProduct(userId: string, productId: string): Promise<BuyResult> {
   const p = await purchases(userId);
   if (!p) return { status: "unavailable" };
   const { products } = await p.getProducts({
-    productIdentifiers: [pack.productId],
+    productIdentifiers: [productId],
     type: ONE_TIME,
   });
   const product = products[0];

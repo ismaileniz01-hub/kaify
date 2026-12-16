@@ -64,3 +64,14 @@ export async function startCreemOneTimeCheckout(): Promise<void> {
   if (!url.startsWith("https://")) throw new Error("invalid_checkout_url");
   window.location.assign(url);
 }
+
+/** The paid 7-day trial: one $1.99 card order, once per account. */
+export async function startCreemTrialCheckout(): Promise<void> {
+  await recordCheckoutTermsConsent();
+  const { url } = await apiPost<{ url: string }>("/api/billing/checkout", {
+    planId: "trial",
+    withdrawalConsent: true,
+  });
+  if (!url.startsWith("https://")) throw new Error("invalid_checkout_url");
+  window.location.assign(url);
+}

@@ -33,6 +33,28 @@
   }
 }
 
+/* Only the home screen so far: the phone stands alone in the middle. */
+.home-board.home-board--single {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+}
+
+.home-board-col--side {
+  align-items: center;
+}
+
+.home-phone.home-phone--side {
+  width: min(100%, 14.5rem);
+  opacity: 0.92;
+}
+
+@media (max-width: 1023px) {
+  /* Phones: only the main screen; the board would be too narrow for three. */
+  .home-board-col--side {
+    display: none;
+  }
+}
+
 .home-board-col {
   display: flex;
   flex-direction: column;
@@ -53,23 +75,8 @@
     order: -1;
   }
 
-  /* Phones: the stat cards overlap the phone's lower edge (they fly out of it with motion on). */
   .home-board {
     gap: 1rem;
-  }
-
-  .home-board-col--stats {
-    position: relative;
-    z-index: 2;
-    margin-top: -5rem;
-  }
-
-  .home-board-col--stats > .grid {
-    gap: 0.6rem;
-  }
-
-  .home-weekly {
-    display: none;
   }
 }
 
@@ -108,20 +115,6 @@
   pointer-events: none;
   background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.16) 50%, transparent 60%);
   transform: translateX(-120%);
-}
-
-.home-macros {
-  padding: 1.1rem;
-  border-radius: 1.25rem;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  background: rgba(16, 9, 32, 0.75);
-}
-
-.home-macros-title {
-  margin-bottom: 0.9rem;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #fff;
 }
 
 /* ---- Streak: Kai's line-up ---- */
@@ -632,4 +625,51 @@
   text-align: center;
   font-size: 0.92rem;
   color: var(--k-mist);
+}
+
+/* The leaderboard card shows a real app screenshot while the live board is empty. */
+.home-rank-shot {
+  display: block;
+  width: min(100%, 18rem);
+  height: auto;
+  margin: 0.5rem auto 0;
+  border-radius: 1.5rem;
+}
+
+/* App Store / Google Play badges under the hero (only once the apps are listed). */
+.store-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.store-badge {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 9.5rem;
+  min-height: 3rem;
+  padding: 0.4rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #000;
+  color: #fff;
+  line-height: 1.1;
+  transition: border-color 0.2s ease;
+}
+
+.store-badge:hover,
+.store-badge:focus-visible {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+.store-badge__top {
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+}
+
+.store-badge__name {
+  font-size: 1.15rem;
+  font-weight: 600;
 }

@@ -15,7 +15,8 @@ export type Json =
   | Json[];
 
 export type OnboardingStatus = "PAID" | "FORMS_COMPLETED" | "ACTIVE";
-export type SubscriptionTier = "essential" | "pro" | "premium_max";
+/** "trial": the paid 7-day trial ($1.99 one order, lower limits, no renewal). */
+export type SubscriptionTier = "trial" | "essential" | "pro" | "premium_max";
 export type UsageResource = "text_tokens" | "maya_photo" | "leo_photo";
 export type WarningTrigger = "LIMIT_80" | "LIMIT_100";
 export type BillingCycle = "monthly" | "yearly";
@@ -1161,6 +1162,38 @@ export type Database = {
         Update: Partial<Database["public"]["Tables"]["gem_purchases"]["Row"]>;
         Relationships: [];
       };
+      freezie_purchases: {
+        Row: {
+          store: "app_store" | "play_store" | "test_store" | "other";
+          transaction_id: string;
+          user_id: string | null;
+          product_id: string;
+          freezies: number;
+          environment: "production" | "sandbox";
+          price: number | null;
+          currency_code: string | null;
+          source: "webhook" | "sync";
+          status: "completed" | "refunded";
+          refunded_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          store: "app_store" | "play_store" | "test_store" | "other";
+          transaction_id: string;
+          product_id: string;
+          freezies: number;
+          source: "webhook" | "sync";
+          user_id?: string | null;
+          environment?: "production" | "sandbox";
+          price?: number | null;
+          currency_code?: string | null;
+          status?: "completed" | "refunded";
+          refunded_at?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<Database["public"]["Tables"]["freezie_purchases"]["Row"]>;
+        Relationships: [];
+      };
       supporter_purchases: {
         Row: {
           transaction_id: string;
@@ -1669,6 +1702,24 @@ export type Database = {
         Returns: Json;
       };
       mark_gem_purchase_refunded: {
+        Args: { p_store: string; p_transaction_id: string };
+        Returns: boolean;
+      };
+      credit_freezie_purchase: {
+        Args: {
+          p_user_id: string;
+          p_store: string;
+          p_transaction_id: string;
+          p_product_id: string;
+          p_freezies: number;
+          p_environment: string;
+          p_price: number | null;
+          p_currency_code: string | null;
+          p_source: string;
+        };
+        Returns: Json;
+      };
+      mark_freezie_purchase_refunded: {
         Args: { p_store: string; p_transaction_id: string };
         Returns: boolean;
       };
