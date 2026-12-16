@@ -45,8 +45,11 @@ export const ELSEWHERE_MONTHLY_BY_PLAN: Record<PlanId, number> = {
   premium: 340,
 };
 
-/** Annual billing = pay for 11 months, get 12 (1 month free). */
-export const YEARLY_BILLING_MONTHS_PAID = 11;
+/** Annual billing = 12 months at 20% off the monthly price. */
+export const YEARLY_DISCOUNT = 0.2;
+
+/** Yearly discount as a whole percent, for badges ("-20%"). */
+export const YEARLY_DISCOUNT_PERCENT = Math.round(YEARLY_DISCOUNT * 100);
 
 export type PlanFeature = {
   label: string;
@@ -63,7 +66,7 @@ export type PricingPlan = {
   priceMonthly: number;
   /**
    * Optional override for annual total. When omitted, derived from
-   * `priceMonthly * YEARLY_BILLING_MONTHS_PAID`.
+   * `priceMonthly * 12 * (1 - YEARLY_DISCOUNT)`.
    */
   priceYearlyTotal?: number;
   tagline: string;
@@ -85,7 +88,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     perks: [
       "All 4 AI coaches unlocked",
       "1M coaching tokens / month",
-      "1 Maya meal scan / day",
+      "2 Maya meal scans / day",
       "1 Leo physique scan / week",
       "Streaks, gems & Kai",
     ],
@@ -132,7 +135,7 @@ export const PRICING_PLANS: PricingPlan[] = [
 
 export function getYearlyTotal(plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">): number {
   if (plan.priceYearlyTotal != null) return plan.priceYearlyTotal;
-  return roundMoney(plan.priceMonthly * YEARLY_BILLING_MONTHS_PAID);
+  return roundMoney(plan.priceMonthly * 12 * (1 - YEARLY_DISCOUNT));
 }
 
 export function getYearlyMonthlyEquivalent(
@@ -156,7 +159,7 @@ export function getDisplayPrice(
   return {
     amount: getYearlyMonthlyEquivalent(plan),
     suffix: "/ month",
-    billedNote: `${formatPrice(yearlyTotal)} billed yearly · 1 month free`,
+    billedNote: `${formatPrice(yearlyTotal)} billed yearly · save ${YEARLY_DISCOUNT_PERCENT}%`,
   };
 }
 
@@ -223,7 +226,7 @@ export const PLAN_COMPARISON: PlanFeature[] = [
   },
   {
     label: "Maya meal photo scans",
-    essential: "1 / day",
+    essential: "2 / day",
     pro: "3 / day",
     premium: "5 / day",
     highlight: true,

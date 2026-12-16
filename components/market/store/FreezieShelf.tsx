@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { Lock, Snowflake } from "lucide-react";
 import { GemIcon } from "@/components/GemIcon";
 import { useLang } from "@/lib/lang-context";
+import { FREEZIE_PRODUCT, formatUsd } from "@/lib/billing/gem-packs";
 
 export type FreezieOfferId = "single" | "triple";
 
@@ -16,17 +17,23 @@ export const FREEZIE_MAX_HELD = 5;
 
 const SINGLE_PRICE = FREEZIE_OFFERS[0].price;
 
-/** Streak protection: freezies for gems, next to the auras. */
+/**
+ * Streak protection: freezies for gems, next to the auras. In the store app
+ * one Freezie can also be bought for $0.99 (cash), at the store's own price.
+ */
 export function FreezieShelf({
   held,
   balance,
   busy,
   onBuy,
+  cash,
 }: {
   held: number;
   balance: number;
-  busy: FreezieOfferId | null;
+  busy: FreezieOfferId | "cash" | null;
   onBuy: (offer: FreezieOfferId) => void;
+  /** Set only where the store can sell it (native app with a store key). */
+  cash?: { price: string | null; onBuy: () => void } | null;
 }) {
   const { t } = useLang();
   return (
@@ -83,6 +90,28 @@ export function FreezieShelf({
             </article>
           );
         })}
+        {cash ? (
+          <article className="mk-freeze__offer" style={{ "--i": FREEZIE_OFFERS.length } as CSSProperties}>
+            <div className="mk-freeze__flakes" aria-hidden>
+              <Snowflake className="mk-freeze__flake" style={{ "--n": 0 } as CSSProperties} />
+            </div>
+            <p className="mk-freeze__count">{t("market.freezie.count", { count: FREEZIE_PRODUCT.freezies })}</p>
+            <span className="mk-pack__bonus mk-pack__bonus--none" aria-hidden>
+              &nbsp;
+            </span>
+            <button
+              type="button"
+              className="mk-aura__btn"
+              data-kind="freeze"
+              disabled={busy !== null}
+              aria-busy={busy === "cash" || undefined}
+              aria-label={t("market.freezie.cash_label", { price: cash.price ?? formatUsd(FREEZIE_PRODUCT.usd) })}
+              onClick={cash.onBuy}
+            >
+              {busy === "cash" ? t("market.buying") : (cash.price ?? formatUsd(FREEZIE_PRODUCT.usd))}
+            </button>
+          </article>
+        ) : null}
       </div>
     </section>
   );

@@ -8,6 +8,7 @@ import { useLang } from "@/lib/lang-context";
 import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
 import { COACH_ROSTER } from "./coach-roster";
 import { requestCoach } from "./coach-events";
+import { StoreBadges } from "./StoreBadges";
 
 /** Alex, Maya and Leo orbit Kai in the hero; Kai holds the centre. */
 const SATELLITES = COACH_ROSTER.filter((coach) => coach.id !== "kai");
@@ -74,6 +75,8 @@ export function LandingHero() {
           <p className="home-hero-hint home-enter" style={{ "--d": "600ms" } as React.CSSProperties}>
             {t("landing.hero.price_hint", { price: startingPrice })}
           </p>
+
+          <StoreBadges className="home-enter" />
         </div>
 
         <div className="home-hero-stage" data-hero-stage>

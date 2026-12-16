@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { Flame, TrendingUp, Trophy } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
 import { COUNTRY_NAMES } from "@/lib/country-names";
 import type { CountryLeaderboardDTO } from "@/lib/types/domain.types";
+import { appScreen } from "@/lib/marketing/app-screens";
 
 const RANK_COLORS = ["#ffc861", "#d4d4e8", "#e0995e", "#b48cff", "#5aa9ff"] as const;
 
@@ -79,6 +81,7 @@ export function LandingLeaderboard() {
   const { t } = useLang();
   const [countries, setCountries] = useState<RankedCountry[]>([]);
   const [loaded, setLoaded] = useState(false);
+  const shot = appScreen("leaderboard");
 
   useEffect(() => {
     let cancelled = false;
@@ -146,7 +149,17 @@ export function LandingLeaderboard() {
               <span>{t("landing.leaderboard.total_streaks")}</span>
             </div>
 
-            {loaded && countries.length === 0 ? (
+            {loaded && countries.length === 0 && shot ? (
+              // No members on the live board yet: a real screenshot of the app's board.
+              <Image
+                src={shot.src}
+                alt={t(shot.altKey)}
+                width={shot.width}
+                height={shot.height}
+                sizes="(min-width: 1024px) 24rem, 80vw"
+                className="home-rank-shot"
+              />
+            ) : loaded && countries.length === 0 ? (
               <p className="home-rank-empty">{t("landing.leaderboard.empty")}</p>
             ) : (
               <ol className="home-rank-list">

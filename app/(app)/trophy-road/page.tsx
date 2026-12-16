@@ -239,7 +239,7 @@ export default function MarketPage() {
     onApply: () => void handleApply(effect),
   });
 
-  const [buyingFreezie, setBuyingFreezie] = useState<FreezieOfferId | null>(null);
+  const [buyingFreezie, setBuyingFreezie] = useState<FreezieOfferId | "cash" | null>(null);
   const handleBuyFreezies = async (offerId: FreezieOfferId) => {
     const offer = FREEZIE_OFFERS.find((o) => o.id === offerId);
     if (!offer) return;
@@ -320,6 +320,47 @@ export default function MarketPage() {
     } else {
       toast({ title: t("market.icon.bought"), tone: "success" });
       void hapticNotification("success");
+    }
+  };
+
+  // A Freezie for $0.99 in the store app (RevenueCat), next to the gem offers.
+  const [freezieCash, setFreezieCash] = useState<{ price: string | null } | null>(null);
+  const cashUserId = isAuthenticated ? (profile?.id ?? null) : null;
+  useEffect(() => {
+    let live = true;
+    void (async () => {
+      const { iapAvailable, packPrices } = await import("@/lib/billing/iap");
+      if (!cashUserId || !(await iapAvailable(cashUserId))) return;
+      const { FREEZIE_PRODUCT } = await import("@/lib/billing/gem-packs");
+      const prices = await packPrices(cashUserId).catch((): Record<string, string> => ({}));
+      if (live) setFreezieCash({ price: prices[FREEZIE_PRODUCT.productId] ?? null });
+    })().catch(() => undefined);
+    return () => {
+      live = false;
+    };
+  }, [cashUserId]);
+
+  const handleBuyFreezieCash = async () => {
+    if (!cashUserId) return;
+    setBuyingFreezie("cash");
+    void hapticImpact("medium");
+    try {
+      const { buyFreezie } = await import("@/lib/billing/iap");
+      const result = await buyFreezie(cashUserId);
+      if (result.status === "cancelled") return;
+      if (result.status === "unavailable") throw new Error("unavailable");
+      await Promise.all([refreshBalance?.(), refreshSession()]);
+      celebrate(document.querySelector(".mk-freeze"), {
+        colors: ["#bfe6ff", "#7cc4ff", "#ffffff", "#a98bff"],
+        count: 36,
+      });
+      toast({ title: t("market.freezie.bought", { count: 1 }), tone: "success" });
+      void hapticNotification("success");
+    } catch {
+      toast({ title: t("market.freezie.error"), tone: "error" });
+      void hapticNotification("error");
+    } finally {
+      setBuyingFreezie(null);
     }
   };
 
@@ -460,6 +501,7 @@ export default function MarketPage() {
               balance={gemState.balance}
               busy={buyingFreezie}
               onBuy={(offer) => void handleBuyFreezies(offer)}
+              cash={freezieCash ? { price: freezieCash.price, onBuy: () => void handleBuyFreezieCash() } : null}
             />
           ) : null}
 

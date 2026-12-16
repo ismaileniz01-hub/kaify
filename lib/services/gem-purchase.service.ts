@@ -3,7 +3,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { mapRpcError } from "@/lib/supabase/rpc-errors";
 import { invalidateSessionSliceCaches } from "@/lib/cache/invalidate";
 import { logger } from "@/lib/logger";
-import { packByProductId } from "@/lib/billing/gem-packs";
+import { FREEZIE_PRODUCT, isFreezieProduct, packByProductId } from "@/lib/billing/gem-packs";
 
 /**
  * Gem packs bought in the App Store / Google Play through RevenueCat.
@@ -90,6 +90,30 @@ export async function creditGemPurchase(input: CreditInput): Promise<CreditResul
   return { applied: Boolean(payload.applied), gemBalance: Number(payload.gem_balance ?? 0) };
 }
 
+export type FreezieCreditResult = { applied: boolean; freezieBalance: number } | { skipped: "bad_user" };
+
+/** A $0.99 Freezie (FREEZIE_PRODUCT), credited once per store transaction. */
+export async function creditFreeziePurchase(input: CreditInput): Promise<FreezieCreditResult> {
+  if (!UUID.test(input.userId)) return { skipped: "bad_user" };
+  const { data, error } = await admin().rpc("credit_freezie_purchase", {
+    p_user_id: input.userId,
+    p_store: input.store,
+    p_transaction_id: input.transactionId,
+    p_product_id: FREEZIE_PRODUCT.productId,
+    p_freezies: FREEZIE_PRODUCT.freezies,
+    p_environment: input.sandbox ? "sandbox" : "production",
+    p_price: input.price ?? null,
+    p_currency_code: input.currency ?? null,
+    p_source: input.source,
+  });
+  if (error) mapRpcError(error, "[gem-purchase] credit_freezie_purchase");
+  const payload = (data ?? {}) as { applied?: boolean; freezie_balance?: number };
+  if (payload.applied) {
+    void invalidateSessionSliceCaches(input.userId).catch(() => undefined);
+  }
+  return { applied: Boolean(payload.applied), freezieBalance: Number(payload.freezie_balance ?? 0) };
+}
+
 /* ------------------------------------------------------------------ webhook */
 
 export type RevenueCatEvent = {
@@ -123,7 +147,7 @@ export async function handleRevenueCatEvent(event: RevenueCatEvent): Promise<Web
     }
     const userId = [event.app_user_id, event.original_app_user_id].find((id) => id && UUID.test(id));
     if (!userId) return { ok: true, handled: "ignored" };
-    const result = await creditGemPurchase({
+    const input: CreditInput = {
       userId,
       store,
       transactionId,
@@ -132,12 +156,24 @@ export async function handleRevenueCatEvent(event: RevenueCatEvent): Promise<Web
       price: typeof event.price === "number" ? event.price : null,
       currency: event.currency ?? null,
       source: "webhook",
-    });
+    };
+    const result = isFreezieProduct(event.product_id)
+      ? await creditFreeziePurchase(input)
+      : await creditGemPurchase(input);
     if ("skipped" in result) return { ok: true, handled: "ignored" };
     return { ok: true, handled: result.applied ? "credited" : "duplicate" };
   }
 
   // A refunded consumable arrives as a cancellation of that transaction.
+  if (type === "CANCELLATION" && transactionId && isFreezieProduct(event.product_id)) {
+    const { error } = await admin().rpc("mark_freezie_purchase_refunded", {
+      p_store: store,
+      p_transaction_id: transactionId,
+    });
+    if (error) mapRpcError(error, "[gem-purchase] mark_freezie_purchase_refunded");
+    logger.warn("[gem-purchase] freezie refund", { store, transactionId, reason: event.cancel_reason });
+    return { ok: true, handled: "refunded" };
+  }
   if (type === "CANCELLATION" && transactionId && packByProductId(event.product_id)) {
     const { error } = await admin().rpc("mark_gem_purchase_refunded", {
       p_store: store,
@@ -166,9 +202,12 @@ type RevenueCatSubscriber = {
 
 /**
  * Reads the user's one-time purchases from RevenueCat and credits any gem
- * pack not yet credited. Returns how many were newly applied and the balance.
+ * pack or Freezie not yet credited. Returns how many were newly applied and
+ * the balances.
  */
-export async function syncGemPurchases(userId: string): Promise<{ credited: number; gemBalance: number | null }> {
+export async function syncGemPurchases(
+  userId: string,
+): Promise<{ credited: number; gemBalance: number | null; freezieBalance: number | null }> {
   const key = process.env.REVENUECAT_SECRET_API_KEY?.trim();
   if (!key) throw new Error("revenuecat_not_configured");
 
@@ -182,7 +221,26 @@ export async function syncGemPurchases(userId: string): Promise<{ credited: numb
 
   let credited = 0;
   let gemBalance: number | null = null;
+  let freezieBalance: number | null = null;
   for (const [productId, purchases] of Object.entries(body.subscriber?.non_subscriptions ?? {})) {
+    if (isFreezieProduct(productId)) {
+      for (const p of purchases) {
+        const transactionId = p.store_transaction_id || p.id;
+        if (!transactionId) continue;
+        const result = await creditFreeziePurchase({
+          userId,
+          store: storeFromRevenueCat(p.store),
+          transactionId,
+          productId,
+          sandbox: Boolean(p.is_sandbox),
+          source: "sync",
+        });
+        if ("skipped" in result) continue;
+        freezieBalance = result.freezieBalance;
+        if (result.applied) credited += 1;
+      }
+      continue;
+    }
     if (!packByProductId(productId)) continue;
     for (const p of purchases) {
       const transactionId = p.store_transaction_id || p.id;
@@ -200,5 +258,5 @@ export async function syncGemPurchases(userId: string): Promise<{ credited: numb
       if (result.applied) credited += 1;
     }
   }
-  return { credited, gemBalance };
+  return { credited, gemBalance, freezieBalance };
 }

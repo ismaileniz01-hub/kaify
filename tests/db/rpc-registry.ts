@@ -9,6 +9,7 @@
  * K-006 adds analytics_daily_ensure_row and K-009 adds account_delete_preflight (46).
  * K-120 adds credit_gem_purchase and mark_gem_purchase_refunded, K-121 buy_freezies
  * and K-122 buy_app_icon, all service_role only (50).
+ * credit_freezie_purchase and mark_freezie_purchase_refunded ($0.99 Freezie), service_role only (52).
  * The 4 removed names are NOT prosecdef on live schema:
  *   build_usage_node, is_valid_timezone, set_updated_at, protect_profile_columns.
  */
@@ -25,7 +26,7 @@ export type RpcRegistryEntry = {
 };
 
 /** Live clean-schema SECURITY DEFINER count (pg_proc.prosecdef). */
-export const AUDIT_SECURITY_DEFINER_COUNT = 50;
+export const AUDIT_SECURITY_DEFINER_COUNT = 52;
 
 export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   // ---- client_callable (EXECUTE granted to authenticated and/or anon) ----
@@ -56,6 +57,8 @@ export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   { name: "admin_create_pending_gift", mode: "service_only" },
   { name: "credit_gem_purchase", mode: "service_only", note: "K-120: store receipt verified server-side first" },
   { name: "mark_gem_purchase_refunded", mode: "service_only", note: "K-120: store refund webhooks" },
+  { name: "credit_freezie_purchase", mode: "service_only", note: "$0.99 Freezie: store receipt verified server-side first" },
+  { name: "mark_freezie_purchase_refunded", mode: "service_only", note: "$0.99 Freezie: store refund webhooks" },
   { name: "buy_freezies", mode: "service_only", note: "K-121: gem spend + freezie grant in one transaction" },
   { name: "buy_app_icon", mode: "service_only", note: "K-122: gem spend + icon grant in one transaction" },
   { name: "admin_list_support_inbox", mode: "service_only" },

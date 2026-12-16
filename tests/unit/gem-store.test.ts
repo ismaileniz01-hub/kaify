@@ -113,6 +113,23 @@ describe("handleRevenueCatEvent", () => {
     expect(rpc).toHaveBeenCalledWith("mark_gem_purchase_refunded", { p_store: "play_store", p_transaction_id: "GPA.1234" });
   });
 
+  it("credits one Freezie for the $0.99 product and marks its refund", async () => {
+    rpc.mockResolvedValue({ data: { applied: true, freezie_balance: 3 }, error: null });
+    const freezie = { ...purchase, product_id: "kaify_freezie_1" };
+    await expect(svc.handleRevenueCatEvent(freezie)).resolves.toEqual({ ok: true, handled: "credited" });
+    expect(rpc).toHaveBeenCalledWith(
+      "credit_freezie_purchase",
+      expect.objectContaining({ p_user_id: USER, p_transaction_id: "GPA.1234", p_freezies: 1, p_source: "webhook" }),
+    );
+    rpc.mockReset();
+    rpc.mockResolvedValue({ data: true, error: null });
+    await svc.handleRevenueCatEvent({ ...freezie, type: "CANCELLATION" });
+    expect(rpc).toHaveBeenCalledWith("mark_freezie_purchase_refunded", {
+      p_store: "play_store",
+      p_transaction_id: "GPA.1234",
+    });
+  });
+
   it("treats sandbox purchases as sandbox", async () => {
     rpc.mockResolvedValue({ data: { applied: true, gem_balance: 300 }, error: null });
     await svc.handleRevenueCatEvent({ ...purchase, store: "APP_STORE", environment: "SANDBOX" });
@@ -140,7 +157,7 @@ describe("syncGemPurchases", () => {
       ),
     );
     rpc.mockResolvedValue({ data: { applied: true, gem_balance: 1540 }, error: null });
-    await expect(svc.syncGemPurchases(USER)).resolves.toEqual({ credited: 1, gemBalance: 1540 });
+    await expect(svc.syncGemPurchases(USER)).resolves.toEqual({ credited: 1, gemBalance: 1540, freezieBalance: null });
     expect(rpc).toHaveBeenCalledTimes(1);
     expect(rpc).toHaveBeenCalledWith(
       "credit_gem_purchase",

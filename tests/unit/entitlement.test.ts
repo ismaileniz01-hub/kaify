@@ -41,3 +41,17 @@ describe("entitlementIsActive", () => {
     ).toBe(true);
   });
 });
+
+describe("paid trial window", () => {
+  const now = Date.parse("2026-12-20T12:00:00Z");
+  it("ends the trial exactly at its end date, with no renewal grace", () => {
+    const end = "2026-12-20T11:00:00Z";
+    expect(entitlementIsActive({ tier: "trial", tierStartedAt: "2026-12-13T11:00:00Z", tierExpiresAt: end }, now)).toBe(false);
+    expect(entitlementIsActive({ tier: "essential", tierStartedAt: "2026-11-20T11:00:00Z", tierExpiresAt: end }, now)).toBe(true);
+  });
+  it("keeps a trial active before its end date", () => {
+    expect(
+      entitlementIsActive({ tier: "trial", tierStartedAt: "2026-12-14T00:00:00Z", tierExpiresAt: "2026-12-21T00:00:00Z" }, now),
+    ).toBe(true);
+  });
+});

@@ -1,6 +1,6 @@
 "use client";
 
-import type { BillingInterval } from "@/lib/marketing/pricing-plans";
+import { YEARLY_DISCOUNT_PERCENT, type BillingInterval } from "@/lib/marketing/pricing-plans";
 import { useLang } from "@/lib/lang-context";
 
 type Props = {
@@ -40,7 +40,7 @@ export function PricingBillingToggle({ value, onChange }: Props) {
       >
         {t("pricing.yearly")}
         <span className="pricing-billing-toggle__badge">
-          {t("pricing.one_month_free")}
+          {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
         </span>
       </button>
     </div>

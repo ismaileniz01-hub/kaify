@@ -1,6 +1,7 @@
 import type { SubscriptionTier } from "@/lib/types/database.types";
 
 const TIER_LABELS: Record<SubscriptionTier, string> = {
+  trial: "Trial",
   essential: "Essential",
   pro: "Pro",
   premium_max: "Premium",

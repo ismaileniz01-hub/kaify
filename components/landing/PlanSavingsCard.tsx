@@ -8,6 +8,8 @@ import {
   getDisplayPrice,
   getElsewhereStackItems,
   getPlanSavings,
+  getYearlyTotal,
+  YEARLY_DISCOUNT_PERCENT,
   type BillingInterval,
   type PricingPlan,
 } from "@/lib/marketing/pricing-plans";
@@ -95,7 +97,8 @@ export function PlanSavingsCard({ plan, interval }: Props) {
         {showYearlySavings && (
           <p className="pricing-savings-card__billed">
             {t("pricing.billed_yearly_note", {
-              amount: formatPrice(plan.priceYearlyTotal ?? plan.priceMonthly * 11),
+              amount: formatPrice(getYearlyTotal(plan)),
+              percent: YEARLY_DISCOUNT_PERCENT,
             })}
           </p>
         )}

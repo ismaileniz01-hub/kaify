@@ -24,6 +24,17 @@ export const GEM_PACKS: readonly GemPack[] = [
   { id: "hoard", productId: "kaify_gems_6000", gems: 6000, usd: 24.99, tier: 4, badge: "best" },
 ];
 
+/**
+ * One Freezie for real money ($0.99), a consumable like the gem packs. It
+ * must exist in App Store Connect, the Play Console and RevenueCat under this
+ * id. The server credits it with credit_freezie_purchase.
+ */
+export const FREEZIE_PRODUCT = { productId: "kaify_freezie_1", freezies: 1, usd: 0.99 } as const;
+
+export function isFreezieProduct(productId: string | null | undefined): boolean {
+  return Boolean(productId) && productId!.split(":")[0] === FREEZIE_PRODUCT.productId;
+}
+
 export function packByProductId(productId: string | null | undefined): GemPack | null {
   if (!productId) return null;
   // Google Play ids can carry a ":base-plan" suffix; consumables do not, but be lenient.

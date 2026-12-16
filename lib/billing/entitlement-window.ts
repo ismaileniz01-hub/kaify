@@ -16,14 +16,19 @@ export type EntitlementSnapshot = {
  */
 export const RENEWAL_GRACE_MS = 48 * 60 * 60 * 1000;
 
-/** No end date (lifetime) or an end date still inside the renewal grace. */
+/**
+ * No end date (lifetime) or an end date still inside the renewal grace. The
+ * paid trial never renews, so it ends exactly at its end date.
+ */
 export function planEndIsLive(
   tierExpiresAt: string | null | undefined,
   nowMs: number = Date.now(),
+  tier?: SubscriptionTier | null,
 ): boolean {
   if (!tierExpiresAt) return true;
   const expiresAt = Date.parse(tierExpiresAt);
-  return Number.isFinite(expiresAt) && expiresAt + RENEWAL_GRACE_MS > nowMs;
+  const grace = tier === "trial" ? 0 : RENEWAL_GRACE_MS;
+  return Number.isFinite(expiresAt) && expiresAt + grace > nowMs;
 }
 
 export function entitlementIsActive(
@@ -31,5 +36,5 @@ export function entitlementIsActive(
   nowMs: number = Date.now(),
 ): boolean {
   if (!entitlement?.tier || !entitlement.tierStartedAt) return false;
-  return planEndIsLive(entitlement.tierExpiresAt, nowMs);
+  return planEndIsLive(entitlement.tierExpiresAt, nowMs, entitlement.tier);
 }
