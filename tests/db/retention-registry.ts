@@ -36,6 +36,7 @@ export const RETENTION_REGISTRY: readonly RetentionRegistryEntry[] = [
   { table: "user_market_inventory", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Owned cosmetics; not high-churn events." },
   { table: "user_app_icons", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Owned app icons (K-122); account deletion cascades." },
   { table: "gem_purchases", classification: "LEGAL_AUDIT", purged: false, rationale: "Store purchase receipts for gem packs (K-120): refunds and tax records." },
+  { table: "freezie_purchases", classification: "LEGAL_AUDIT", purged: false, rationale: "Store purchase receipts for $0.99 Freezies: refunds and tax records." },
   { table: "user_settings", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Current preferences." },
   { table: "referrals", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Active referral edges." },
   { table: "referral_events", classification: "PRODUCT_HISTORY", retainMonths: RETENTION.referralEventsMonths, purged: true, rationale: "Referral audit; not billing." },

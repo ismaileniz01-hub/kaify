@@ -1,5 +1,5 @@
 /**
- * Live: chat tokens have a weekly share of the month; a busy day never stops chat.
+ * Live: chat messages have a weekly share of the month; a busy day never stops chat.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
@@ -58,30 +58,30 @@ describe.skipIf(!dbTestsEnabled())("weekly chat allowance (live)", () => {
   }, 60_000);
 
   it("stops at a quarter of the month and says it is the week", async () => {
-    expect(await spend(week - 100)).toMatchObject({ allowed: true, period: "week", limit: week, remaining: 100 });
-    const refused = await spend(500);
-    expect(refused).toMatchObject({ allowed: false, period: "week", remaining: 100 });
+    expect(await spend(week - 10)).toMatchObject({ allowed: true, period: "week", limit: week, remaining: 10 });
+    const refused = await spend(20);
+    expect(refused).toMatchObject({ allowed: false, period: "week", remaining: 10 });
     expect(new Date(refused.resets_at).getUTCDay()).toBe(1);
     expect(Date.parse(refused.resets_at)).toBeGreaterThan(Date.now());
     // A refusal counts nothing.
-    expect(await status()).toMatchObject({ text_tokens: { used: week - 100 }, text_week: { used: week - 100 } });
+    expect(await status()).toMatchObject({ text_tokens: { used: week - 10 }, text_week: { used: week - 10 } });
   });
 
   it("starts over in a new week while the month goes on", async () => {
     await spend(week);
     await set({ text_week_start: "2026-01-05", text_day: "2026-01-05" });
-    expect(await spend(1000)).toMatchObject({ allowed: true, period: "week", used: 1000 });
+    expect(await spend(10)).toMatchObject({ allowed: true, period: "week", used: 10 });
     expect(await status()).toMatchObject({
-      text_tokens: { used: week + 1000 },
-      text_week: { used: 1000 },
-      text_day: { used: 1000 },
+      text_tokens: { used: week + 10 },
+      text_week: { used: 10 },
+      text_day: { used: 10 },
     });
   });
 
   it("the month still stops chat when less of it is left than of the week", async () => {
     await spend(1);
-    await set({ text_tokens_used: month - 200, text_week_used: 0, text_day_used: 0 });
-    expect(await spend(500)).toMatchObject({ allowed: false, period: "month", limit: month, remaining: 200 });
+    await set({ text_tokens_used: month - 5, text_week_used: 0, text_day_used: 0 });
+    expect(await spend(20)).toMatchObject({ allowed: false, period: "month", limit: month, remaining: 5 });
   });
 
   it("a day past its even share is only reported", async () => {
@@ -97,17 +97,17 @@ describe.skipIf(!dbTestsEnabled())("weekly chat allowance (live)", () => {
   });
 
   it("a refund gives back the week and the day too", async () => {
-    await spend(1000);
+    await spend(30);
     const { error } = await admin.rpc("refund_usage", {
       p_user_id: member.user.id,
       p_resource: "text_tokens",
-      p_amount: 400,
+      p_amount: 12,
     });
     expect(error).toBeNull();
     expect(await status()).toMatchObject({
-      text_tokens: { used: 600 },
-      text_week: { used: 600 },
-      text_day: { used: 600 },
+      text_tokens: { used: 18 },
+      text_week: { used: 18 },
+      text_day: { used: 18 },
     });
   });
 });

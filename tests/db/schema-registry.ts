@@ -38,6 +38,7 @@ export const SCHEMA_REGISTRY: readonly SchemaRegistryEntry[] = [
   { table: "health_steps", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "user_market_inventory", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "gem_purchases", mode: "user_own", ownerColumn: "user_id", note: "select-only (K-120)" },
+  { table: "freezie_purchases", mode: "user_own", ownerColumn: "user_id", note: "select-only ($0.99 Freezie)" },
   { table: "user_app_icons", mode: "user_own", ownerColumn: "user_id", note: "select-only (K-122)" },
   { table: "user_settings", mode: "user_own", ownerColumn: "user_id" },
   { table: "referrals", mode: "user_own", ownerColumn: "referrer_id", note: "select via referrer" },

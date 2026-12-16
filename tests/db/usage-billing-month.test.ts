@@ -72,16 +72,16 @@ describe.skipIf(!dbTestsEnabled())("usage_billing_month (live)", () => {
     const used = await admin.rpc("check_and_increment_usage", {
       p_user_id: member.user.id,
       p_resource: "text_tokens",
-      p_amount: 1000,
+      p_amount: 10,
     });
     expect(used.error).toBeNull();
-    expect(used.data).toMatchObject({ allowed: true, used: 1000 });
+    expect(used.data).toMatchObject({ allowed: true, used: 10 });
     const status = await member.client.rpc("get_usage_status");
     expect(Date.parse(status.data.text_tokens.resets_at)).toBe(Date.parse(resets_at));
     const refund = await admin.rpc("refund_usage", {
       p_user_id: member.user.id,
       p_resource: "text_tokens",
-      p_amount: 400,
+      p_amount: 4,
     });
     expect(refund.error).toBeNull();
     const { data } = await admin
@@ -90,7 +90,7 @@ describe.skipIf(!dbTestsEnabled())("usage_billing_month (live)", () => {
       .eq("user_id", member.user.id)
       .single();
     expect(data).toMatchObject({ text_period_start: period_start });
-    expect(Number(data!.text_tokens_used)).toBe(600);
+    expect(Number(data!.text_tokens_used)).toBe(6);
   });
 
   it("members cannot ask for another member's month", async () => {
