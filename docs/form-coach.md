@@ -10,7 +10,7 @@ the rules it reads before a set, the analysis during it and the result after it.
 3. The app shows where to put the phone (`view.<view>`) and waits until `landmarks` are visible.
 4. The user stands still for 2 seconds. Resting values are measured (calibration).
 5. During the set the analyser computes only `signals`, counts reps with `rep` and looks only for `checks`.
-6. It speaks at most one short `cue` at a time.
+6. A mistake turns that part of the body red at once. At most one short `cue` is spoken at a time.
 7. What was seen is turned into a `SetResult` with the rules in `SESSION_RULES`.
 8. The app shows the result in the user's language, by id.
 
@@ -33,6 +33,7 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `rep-counter.ts` | Counts swings of one number; knows nothing about exercises | – |
 | `analyser.ts` | `createSetAnalyser()`: calibration, reps, checks, cues, automatic end | – |
 | `result.ts` | `summarizeSet()`: turns a set into a `SetResult` | – |
+| `body-lines.ts` | Which lines of the body turn red for each signal | – |
 | `voice.ts` | Speaks counts and cues, or plays a tone if the phone has no voice for the language | – |
 
 The screen is `components/form-coach/FormCheckDialog.tsx`, the camera is `useFormCamera.ts` next to it.
@@ -65,12 +66,24 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 - If fewer than 70 % of the frames are readable, or there are fewer than 3 reps, there is no score.
 - Do not present the result as medical advice, and do not promise injury prevention.
 
+## During a set: how the coach reacts
+
+- **Red:** a limit broken for 250 ms during a rep colours the wrong part, on the wrong side, and the edges of
+  the picture, and shows the `cue` in large type. Mistakes only known at the end of a rep (depth, speed) show then.
+- From the side or at an angle only the near side is judged. From the front or back both sides are.
+- **Voice:** the same mistake in a second rep in a row is spoken, at most every 6 seconds (15 for a `tip`).
+  `stop` is spoken at once.
+- **Praise:** a spoken mistake that is gone in a rep without any other mistake is praised once.
+- **Goal:** the planned reps of the sheet are shown as "3/8". The last two reps and the goal are announced.
+  The set never ends because of the goal.
+- **Android:** the WebView cannot speak, so `SpeakPlugin.java` uses the phone's voice. Until a store build
+  with it is installed, Android plays tones only.
+
 ## From set to result
 
 These rules are data in `SESSION_RULES`.
 
 - A mistake must last 150 ms inside a rep to count for that rep.
-- A cue is spoken after the same mistake in 2 reps in a row, at most every 6 seconds. `stop` is spoken at once.
 - After the set, a mistake is reported if it appears in at least 30 % of the reps and at least 2 reps.
 - At most 2 mistakes are reported, most serious first.
 - Score = 100 − Σ (penalty × share of reps). Penalties: stop 60, fix 35, tip 15.

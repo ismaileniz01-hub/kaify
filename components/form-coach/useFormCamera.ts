@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import type { NormalizedLandmark } from "@mediapipe/tasks-vision";
 import { createSetAnalyser, type LiveState, type SetAnalyser } from "@/lib/form-coach/analyser";
+import type { Line } from "@/lib/form-coach/body-lines";
 import type { Instruction } from "@/lib/form-coach/instruction";
 import { loadPoseReader, type PoseReader } from "@/lib/form-coach/pose";
 import type { SetResult } from "@/lib/form-coach/types";
@@ -14,28 +15,45 @@ export type CameraStage = "idle" | "loading" | "live";
 /** About 20 pictures per second is enough for strength training and saves battery. */
 const FRAME_MS = 48;
 const DARK = 38;
-const BONES = [
+const BONES: Line[] = [
   [11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24],
   [23, 25], [25, 27], [24, 26], [26, 28], [27, 31], [28, 32],
-] as const;
+];
+const CALM = [94, 234, 212];
+const WRONG = [255, 77, 79];
 
-function drawBody(canvas: HTMLCanvasElement, video: HTMLVideoElement, points: NormalizedLandmark[], isWrong: boolean) {
-  if (canvas.width !== video.videoWidth) canvas.width = video.videoWidth;
-  if (canvas.height !== video.videoHeight) canvas.height = video.videoHeight;
-  const context = canvas.getContext("2d");
-  if (!context) return;
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  context.lineWidth = Math.max(3, canvas.height / 160);
-  context.lineCap = "round";
-  context.strokeStyle = isWrong ? "#ffb020" : "#5eead4";
-  for (const [a, b] of BONES) {
-    const [from, to] = [points[a], points[b]];
-    if (!from || !to || from.visibility < 0.5 || to.visibility < 0.5) continue;
-    context.beginPath();
-    context.moveTo(from.x * canvas.width, from.y * canvas.height);
-    context.lineTo(to.x * canvas.width, to.y * canvas.height);
-    context.stroke();
-  }
+const keyOf = ([a, b]: Line) => (a < b ? `${a}-${b}` : `${b}-${a}`);
+
+/** Draws the body. The wrong part fades to a thicker red line, so it is not told by colour alone. */
+function createPainter() {
+  const heat = new Map(BONES.map((line) => [keyOf(line), { line, value: 0 }]));
+  return (canvas: HTMLCanvasElement, video: HTMLVideoElement, points: NormalizedLandmark[], wrong: Line[]) => {
+    if (canvas.width !== video.videoWidth) canvas.width = video.videoWidth;
+    if (canvas.height !== video.videoHeight) canvas.height = video.videoHeight;
+    const context = canvas.getContext("2d");
+    if (!context) return;
+    context.clearRect(0, 0, canvas.width, canvas.height);
+    context.lineCap = "round";
+    // Same thickness on the screen for wide and tall pictures.
+    const pixel = Math.max(canvas.width / (canvas.clientWidth || canvas.width), canvas.height / (canvas.clientHeight || canvas.height));
+    const red = new Set(wrong.map(keyOf));
+    // Lines such as heel to toe appear only while they are wrong.
+    for (const line of wrong) if (!heat.has(keyOf(line))) heat.set(keyOf(line), { line, value: 0 });
+    const isBone = new Set(BONES.map(keyOf));
+    for (const [key, entry] of [...heat].sort((a, b) => a[1].value - b[1].value)) {
+      entry.value += ((red.has(key) ? 1 : 0) - entry.value) * 0.35;
+      if (entry.value < 0.02) entry.value = 0;
+      if (entry.value === 0 && !isBone.has(key)) continue;
+      const [from, to] = [points[entry.line[0]], points[entry.line[1]]];
+      if (!from || !to || from.visibility < 0.5 || to.visibility < 0.5) continue;
+      context.lineWidth = pixel * (4 + 5 * entry.value);
+      context.strokeStyle = `rgb(${CALM.map((c, i) => Math.round(c + (WRONG[i] - c) * entry.value)).join(" ")})`;
+      context.beginPath();
+      context.moveTo(from.x * canvas.width, from.y * canvas.height);
+      context.lineTo(to.x * canvas.width, to.y * canvas.height);
+      context.stroke();
+    }
+  };
 }
 
 function createLightMeter() {
@@ -168,6 +186,7 @@ export function useFormCamera(
       }
       analyser.current = createSetAnalyser(instruction);
       const isDark = createLightMeter();
+      const paint = createPainter();
       let shown = "";
       let lastFrame = 0;
       let lastLight = -Infinity;
@@ -188,7 +207,7 @@ export function useFormCamera(
         try {
           const { frame, drawable } = reader.current.read(element, now);
           state = analyser.current.push(frame, now);
-          if (overlay.current) drawBody(overlay.current, element, drawable, state.cue !== null);
+          if (overlay.current) paint(overlay.current, element, drawable, state.lines);
         } catch {
           fail("load_failed");
           return;

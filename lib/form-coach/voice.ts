@@ -1,3 +1,5 @@
+import { loadNativeVoice, type NativeVoice } from "@/lib/native/speak";
+
 /**
  * The phone stands a few metres away, so counts and corrections are spoken.
  * Where the device has no voice for the language, short tones are used instead.
@@ -5,6 +7,11 @@
 export function createVoice(lang: string) {
   let audio: AudioContext | null = null;
   let muted = false;
+  let closed = false;
+  let native: NativeVoice | null = null;
+  void loadNativeVoice(lang).then((found) => {
+    if (!closed) native = found;
+  });
   const speech = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
   const base = lang.split("-")[0].toLowerCase();
   const findVoice = () => speech?.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(base)) ?? null;
@@ -23,6 +30,10 @@ export function createVoice(lang: string) {
   }
 
   function say(text: string, urgent: boolean): boolean {
+    if (native) {
+      native.say(text, urgent);
+      return true;
+    }
     const voice = findVoice();
     if (!speech || !voice) return false;
     if (urgent) speech.cancel();
@@ -58,10 +69,14 @@ export function createVoice(lang: string) {
     },
     mute(value: boolean) {
       muted = value;
-      if (value) speech?.cancel();
+      if (!value) return;
+      speech?.cancel();
+      native?.stop();
     },
     close() {
+      closed = true;
       speech?.cancel();
+      native?.stop();
       void audio?.close().catch(() => undefined);
       audio = null;
     },

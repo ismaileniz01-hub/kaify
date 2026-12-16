@@ -222,6 +222,7 @@ export function ExerciseDetailSheet({
       <FormCheckDialog
         guide={guide}
         name={name}
+        targetReps={Math.min(50, Math.max(0, Math.floor(Number(reps)) || 0))}
         onClose={() => setChecking(false)}
         onUseReps={(counted) => {
           setReps(String(Math.min(50, counted)));

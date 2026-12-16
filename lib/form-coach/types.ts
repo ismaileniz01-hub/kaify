@@ -8,7 +8,7 @@
 export type Landmark =
   | "ear" | "shoulder" | "elbow" | "wrist" | "hip" | "knee" | "ankle" | "heel" | "toe"
   | "leftShoulder" | "rightShoulder" | "leftWrist" | "rightWrist"
-  | "leftHip" | "rightHip" | "leftKnee" | "rightKnee" | "leftAnkle" | "rightAnkle";
+  | "leftElbow" | "rightElbow" | "leftHip" | "rightHip" | "leftKnee" | "rightKnee" | "leftAnkle" | "rightAnkle";
 
 /**
  * How one number is computed from the landmarks of a frame.
@@ -79,7 +79,7 @@ export type Detection =
       views?: readonly CameraView[];
     };
 
-/** stop: end the set now. fix: correct on the next rep. tip: mention after the set. */
+/** stop: end the set now. fix: correct it now. tip: worth knowing, said less often. */
 export type Severity = "stop" | "fix" | "tip";
 
 export type PatternMode = "reps" | "hold" | "steady" | "timer";
@@ -102,6 +102,8 @@ export type SetResult = {
   instructionVersion: number;
   level: TrackingLevel;
   reps: { counted: number; clean: number };
+  /** One entry per counted rep: true when no reported mistake was in it. */
+  marks: boolean[];
   seconds: number;
   /** Median seconds per rep half; null for holds and timers. */
   tempo: { effort: number; return: number } | null;

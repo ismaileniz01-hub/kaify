@@ -34,7 +34,9 @@
   "no_issues": "Nessun errore nei punti che la fotocamera ha potuto controllare.",
   "no_permission": "L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni e riprova.",
   "no_camera": "Impossibile aprire la fotocamera. Chiudi le altre app che la usano e riprova.",
-  "load_failed": "Impossibile avviare il controllo. Verifica la connessione e riprova."
+  "load_failed": "Impossibile avviare il controllo. Verifica la connessione e riprova.",
+  "cam_red": "Se qualcosa non va, quella parte diventa rossa e senti come correggerla.",
+  "rest": "Riposo"
  },
  "rules": {
   "warm_up": "Fai prima 1-2 serie di riscaldamento con un peso leggero.",
@@ -79,7 +81,10 @@
   "one_person": "Nell'inquadratura deve esserci una sola persona.",
   "hold_still": "Resta fermo nella posizione iniziale.",
   "begin": "Pronto. Puoi iniziare.",
-  "lost": "Non ti vedo bene. Il conteggio è in pausa."
+  "lost": "Non ti vedo bene. Il conteggio è in pausa.",
+  "fixed": "Ora è corretto. Continua così.",
+  "last_two": "Ancora due ripetizioni.",
+  "target": "Obiettivo raggiunto. Puoi finire la serie."
  },
  "advice": {
   "stop_and_check": "Fermati qui. Correggi la tecnica prima della prossima serie.",

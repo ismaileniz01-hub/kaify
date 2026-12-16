@@ -34,7 +34,9 @@
   "no_issues": "No se vieron errores en los puntos que la cámara pudo revisar.",
   "no_permission": "El acceso a la cámara está desactivado. Permítelo en los ajustes y vuelve a intentarlo.",
   "no_camera": "No se pudo abrir la cámara. Cierra otras aplicaciones que la usen y vuelve a intentarlo.",
-  "load_failed": "No se pudo iniciar la revisión. Comprueba tu conexión y vuelve a intentarlo."
+  "load_failed": "No se pudo iniciar la revisión. Comprueba tu conexión y vuelve a intentarlo.",
+  "cam_red": "Si algo está mal, esa parte se pone roja y oyes cómo corregirla.",
+  "rest": "Descanso"
  },
  "rules": {
   "warm_up": "Haz primero 1 o 2 series de calentamiento con poco peso.",
@@ -79,7 +81,10 @@
   "one_person": "Solo debe aparecer una persona en la imagen.",
   "hold_still": "Quédate quieto en la posición inicial.",
   "begin": "Listo. Puedes empezar.",
-  "lost": "No te veo bien. El conteo está en pausa."
+  "lost": "No te veo bien. El conteo está en pausa.",
+  "fixed": "Ya está corregido. Sigue así.",
+  "last_two": "Dos repeticiones más.",
+  "target": "Objetivo cumplido. Puedes terminar la serie."
  },
  "advice": {
   "stop_and_check": "Para aquí. Corrige la técnica antes de la siguiente serie.",

@@ -61,14 +61,17 @@ export function summarizeSet(instruction: Instruction, seen: SetObservation): Se
 
   const isClean = (unit: IssueId[]) => !unit.some((id) => certain.some((issue) => issue.id === id));
 
+  const marks = instruction.mode === "reps" ? seen.units.map(isClean) : [];
+
   return {
     exerciseKey: instruction.key,
     instructionVersion: instruction.version,
     level: instruction.level,
     reps:
       instruction.mode === "reps"
-        ? { counted: total, clean: seen.units.filter(isClean).length }
+        ? { counted: total, clean: marks.filter(Boolean).length }
         : { counted: 0, clean: 0 },
+    marks,
     seconds: seen.seconds,
     tempo: instruction.mode === "reps" ? seen.tempo : null,
     issues,

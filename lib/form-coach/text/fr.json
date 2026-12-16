@@ -34,7 +34,9 @@
   "no_issues": "Aucune erreur sur les points que la caméra a pu vérifier.",
   "no_permission": "L'accès à la caméra est désactivé. Autorise-le dans les réglages, puis réessaie.",
   "no_camera": "Impossible d'ouvrir la caméra. Ferme les autres applications qui l'utilisent, puis réessaie.",
-  "load_failed": "La vérification n'a pas pu démarrer. Vérifie ta connexion, puis réessaie."
+  "load_failed": "La vérification n'a pas pu démarrer. Vérifie ta connexion, puis réessaie.",
+  "cam_red": "Si quelque chose ne va pas, cette partie devient rouge et tu entends comment la corriger.",
+  "rest": "Repos"
  },
  "rules": {
   "warm_up": "Fais d'abord 1 ou 2 séries d'échauffement avec une charge légère.",
@@ -79,7 +81,10 @@
   "one_person": "Une seule personne doit être dans l'image.",
   "hold_still": "Reste immobile dans la position de départ.",
   "begin": "Prêt. Tu peux commencer.",
-  "lost": "Je ne te vois pas bien. Le comptage est en pause."
+  "lost": "Je ne te vois pas bien. Le comptage est en pause.",
+  "fixed": "C'est corrigé. Continue comme ça.",
+  "last_two": "Encore deux répétitions.",
+  "target": "Objectif atteint. Tu peux finir la série."
  },
  "advice": {
   "stop_and_check": "Arrête-toi ici. Corrige ta technique avant la prochaine série.",

@@ -34,7 +34,9 @@
   "no_issues": "No mistakes seen in the points the camera could check.",
   "no_permission": "Camera access is off. Allow it in your settings, then try again.",
   "no_camera": "The camera could not be opened. Close other apps that use it, then try again.",
-  "load_failed": "The form check could not start. Check your connection, then try again."
+  "load_failed": "The form check could not start. Check your connection, then try again.",
+  "cam_red": "If something is wrong, that part turns red and you hear how to correct it.",
+  "rest": "Rest"
  },
  "rules": {
   "warm_up": "Do 1-2 warm-up sets with a light weight first.",
@@ -79,7 +81,10 @@
   "one_person": "Only one person should be in the picture.",
   "hold_still": "Stand still in the start position.",
   "begin": "Ready. You can begin.",
-  "lost": "I cannot see you well. Counting is paused."
+  "lost": "I cannot see you well. Counting is paused.",
+  "fixed": "That fixed it. Keep going like this.",
+  "last_two": "Two more reps.",
+  "target": "Target reached. You can finish the set."
  },
  "advice": {
   "stop_and_check": "Stop here. Correct your form before the next set.",

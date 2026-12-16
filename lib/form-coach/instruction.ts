@@ -28,6 +28,9 @@ export const SESSION_RULES = {
   /** Speak after the same mistake in this many reps in a row; "stop" speaks at once. */
   repsBeforeCue: 2,
   secondsBetweenCues: 6,
+  secondsBetweenTips: 15,
+  /** A mistake turns the body red on the screen once it has lasted this long. */
+  minLiveMs: 250,
   /** A mistake is reported after the set only from this share of reps and this many reps. */
   reportShare: 0.3,
   reportMinReps: 2,

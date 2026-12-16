@@ -34,7 +34,9 @@
   "no_issues": "Kameranın kontrol edebildiği noktalarda hata görülmedi.",
   "no_permission": "Kamera izni kapalı. Ayarlardan izin ver, sonra tekrar dene.",
   "no_camera": "Kamera açılamadı. Kamerayı kullanan diğer uygulamaları kapat, sonra tekrar dene.",
-  "load_failed": "Form kontrolü başlatılamadı. Bağlantını kontrol et, sonra tekrar dene."
+  "load_failed": "Form kontrolü başlatılamadı. Bağlantını kontrol et, sonra tekrar dene.",
+  "cam_red": "Bir hata görürsem o taraf kırmızı olur ve nasıl düzelteceğini söylerim.",
+  "rest": "Dinlenme"
  },
  "rules": {
   "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",
@@ -79,7 +81,10 @@
   "one_person": "Görüntüde yalnızca bir kişi olmalı.",
   "hold_still": "Başlangıç duruşunda kıpırdamadan bekle.",
   "begin": "Hazır. Başlayabilirsin.",
-  "lost": "Seni iyi göremiyorum. Sayım durdu."
+  "lost": "Seni iyi göremiyorum. Sayım durdu.",
+  "fixed": "Şimdi düzeldi. Böyle devam et.",
+  "last_two": "Son iki tekrar.",
+  "target": "Hedef tamam. Seti bitirebilirsin."
  },
  "advice": {
   "stop_and_check": "Burada dur. Sonraki setten önce formunu düzelt.",

@@ -22,6 +22,8 @@ const RETURN = 0.5;
 /** A movement from this size on was meant as a rep, even if it is too short to count. */
 const ATTEMPT = 0.3;
 const ATTEMPT_MS = 400;
+/** From here on a movement is treated as the beginning of a rep. */
+const BEGUN = 0.25;
 const SETTLE_MS = 250;
 const MAX_REP_MS = 30_000;
 
@@ -63,6 +65,15 @@ export function createRepCounter() {
   };
 
   return {
+    /** The rep under way: when it began and which half is running now. Null between reps. */
+    current(): { from: number; half: "out" | "back"; halfFrom: number } | null {
+      const now = samples.at(-1);
+      if (!low || !now || (phase === "rest" && now.p - low.p < BEGUN)) return null;
+      const bottom = low;
+      const until = high?.t ?? now.t;
+      const from = samples.filter((s) => s.t >= bottom.t && s.t <= until && s.p <= bottom.p + DWELL).at(-1)?.t ?? bottom.t;
+      return phase === "back" ? { from, half: "back", halfFrom: high!.t } : { from, half: "out", halfFrom: from };
+    },
     /** Returns the finished rep, or "short" after a movement that was too small to count. */
     push(t: number, p: number): Rep | "short" | null {
       const now = { t, p };

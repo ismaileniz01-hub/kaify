@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createSetAnalyser, type LiveState } from "@/lib/form-coach/analyser";
+import { linesOf } from "@/lib/form-coach/body-lines";
 import { EXERCISES } from "@/lib/form-coach/exercises";
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { getInstruction, type Instruction } from "@/lib/form-coach/instruction";
@@ -85,15 +86,47 @@ describe("live form check", () => {
     expect(result.reps).toEqual({ counted: 8, clean: 8 });
     expect(result).toMatchObject({ score: 100, advice: "keep", issues: [] });
     expect(result.tempo!.return).toBeGreaterThan(0.8);
-    expect(states.every(({ cue }) => cue === null)).toBe(true);
+    expect(states.every(({ cue, fault, lines }) => cue === null && fault === null && lines.length === 0)).toBe(true);
+    expect(result.marks).toEqual(Array(8).fill(true));
   });
 
-  it("notices swinging and says so after the second rep", () => {
+  it("shows swinging at once and says so in the second rep", () => {
     const { result, states } = run("gym.barbell_curl", set(6, 3, (p) => curl(p, { torso: -22 * p })), 24);
     expect(result.reps.counted).toBe(6);
     expect(result.issues.map(({ id }) => id)).toContain("torso_swings");
-    const first = states.find(({ cue }) => cue !== null)!;
-    expect(first).toMatchObject({ cue: "torso_swings", reps: 2 });
+    const shown = states.find(({ fault }) => fault !== null)!;
+    expect(shown).toMatchObject({ fault: "torso_swings", reps: 0, cue: null });
+    expect(shown.lines).toEqual(linesOf("torso_tilt", "left"));
+    expect(states.find(({ cue }) => cue !== null)).toMatchObject({ cue: "torso_swings", reps: 1 });
+  });
+
+  it("notices when a mistake is gone and turns the body back to normal", () => {
+    const { states, last } = run(
+      "gym.barbell_curl",
+      (s) => (t) => set(6, 3, (p) => curl(p, { torso: s < 12 ? -22 * p : 0 }))(s)(t),
+      24,
+    );
+    expect(last.praiseCount).toBe(1);
+    expect(states.find(({ praise }) => praise)).toMatchObject({ reps: 4, cue: null, fault: null, lines: [] });
+    expect(last).toMatchObject({ fault: null, lines: [] });
+  });
+
+  it("colours only the arm that is wrong", () => {
+    const raise = (p: number, top: number): Pose => ({ upperArm: mix(172, top, p), forearm: mix(172, top, p) });
+    const { states, result } = run(
+      "gym.lateral_raise",
+      (s) => (t) => {
+        const p = s < 3 || s >= 21 ? 0 : wave(((s - 3) / 3) % 1);
+        return figure({ left: raise(p, 92), right: raise(p, 55) }, t, true);
+      },
+      24,
+    );
+    const red = states.filter(({ fault, lines }) => fault === "above_shoulder" && lines.length > 0);
+    expect(red.length).toBeGreaterThan(5);
+    for (const { lines } of red) expect(lines).toEqual(linesOf("wrist_height", "right"));
+    expect(result.reps.counted).toBe(6);
+    expect(result.issues.map(({ id }) => id)).toContain("above_shoulder");
+    expect(result.marks).toEqual(Array(6).fill(false));
   });
 
   it("notices arms that never straighten", () => {
@@ -146,6 +179,7 @@ describe("live form check", () => {
     expect(clean.issues).toEqual([]);
     const sagging = run("home.wide_grip_pushups", set(6, 3, pushUp(0.16)), 24).result;
     expect(sagging.issues.map(({ id }) => id)).toContain("hips_sag");
+    expect(sagging.reps.clean).toBe(0);
   });
 
   it("counts held seconds in a wall sit and ends when the person stands up", () => {
@@ -226,7 +260,7 @@ describe("live form check", () => {
     (key) => {
       const front = instructionOf(key).view !== "side";
       const { result, states } = run(key, () => (t) => figure({}, t, front, 0.004), 15);
-      expect(states.some(({ tooShort }) => tooShort)).toBe(false);
+      expect(states.some(({ tooShort, lines }) => tooShort || lines.length > 0)).toBe(false);
       expect(result.reps.counted).toBe(0);
       expect(result.issues).toEqual([]);
     },

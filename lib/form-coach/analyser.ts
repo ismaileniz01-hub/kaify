@@ -1,3 +1,4 @@
+import { linesOf, type Line } from "./body-lines";
 import { averageFrame, createSmoother, facing, indexOf, measure, nearSide, pointOf, SIDES, type Frame, type Point, type Scene, type Side } from "./frame";
 import { SESSION_RULES, landmarksOf, type Check, type Instruction } from "./instruction";
 import { createRepCounter, type Rep } from "./rep-counter";
@@ -12,9 +13,16 @@ export type LiveState = {
   status: LiveStatus;
   reps: number;
   seconds: number;
-  /** The correction to show now, and a number that changes each time it must be spoken again. */
+  /** The mistake to show now; it stays a moment so it can be read. */
+  fault: IssueId | null;
+  /** The parts of the body to draw in red. */
+  lines: Line[];
+  /** The correction to speak, and a number that changes each time it must be spoken again. */
   cue: IssueId | null;
   cueCount: number;
+  /** Goes up when a mistake that was pointed out is gone. `praise` is true for a moment after it. */
+  praiseCount: number;
+  praise: boolean;
   /** The last movements were too short to count as reps. */
   tooShort: boolean;
 };
@@ -22,6 +30,8 @@ export type LiveState = {
 type Values = Partial<Record<SignalId, number | null>>;
 type Sample = { t: number; hip: Point | null; values: Record<Side, Values> };
 type Seen = { found: IssueId[]; unseen: IssueId[] };
+type BySignal = Extract<Detection, { by: "signal" }>;
+type Shown = { linesUntil: number; textUntil: number; lines: Line[] };
 
 /** After this long without all points, the set may start with the points it cannot do without. */
 const STRICT_MS = 8_000;
@@ -44,6 +54,11 @@ const MIN_FPS = 8;
 const DRIFT_MS = 5_000;
 /** Ending a "rep" this far from where it began, in torso lengths, is walking. */
 const WALKED = 0.6;
+/** A mistake stays on the screen this long after it was last seen. */
+const LINES_MS = 500;
+const TEXT_MS = 2_500;
+const PRAISE_MS = 2_500;
+const SEVERITY_ORDER = { stop: 0, fix: 1, tip: 2 } as const;
 
 const isOutside = (limit: Limit, value: number): boolean => {
   if ("below" in limit) return value < limit.below;
@@ -52,7 +67,7 @@ const isOutside = (limit: Limit, value: number): boolean => {
 };
 
 /** Turns one measurement over time into values that can be compared with a limit. */
-function trace(measureAs: Extract<Detection, { by: "signal" }>["measure"], values: number[]): number[] {
+function trace(measureAs: BySignal["measure"], values: number[]): number[] {
   if (measureAs === "min" || measureAs === "max") return values;
   let low = Infinity;
   let high = -Infinity;
@@ -65,17 +80,39 @@ function trace(measureAs: Extract<Detection, { by: "signal" }>["measure"], value
   });
 }
 
+/** Limits such as "the knee must reach 80" are only known to be missed when the rep is over. */
+const isKnownAtEnd = ({ measure: by, limit }: BySignal): boolean =>
+  (by === "range" && "below" in limit) || (by === "max" && "below" in limit) || (by === "min" && "above" in limit);
+
+/** "Between 1 and 2.6 at its largest": too large is known at once, too small only at the end. */
+const whileMoving = ({ measure: by, limit }: BySignal): Limit =>
+  by === "max" && "outside" in limit ? { above: limit.outside[1] } : limit;
+
+/** True when the limit is broken right now. */
+function isBrokenNow(detect: BySignal, values: number[]): boolean {
+  const limit = whileMoving(detect);
+  const value = values.at(-1);
+  if (value === undefined || isKnownAtEnd(detect)) return false;
+  if (!isOutside(limit, trace(detect.measure, values).at(-1) ?? value)) return false;
+  // Swinging back to where the rep began is the correction, not the mistake.
+  return detect.measure !== "range" || !("above" in limit) || Math.abs(value - values[0]) > limit.above / 2;
+}
+
 /** True when the limit is broken without interruption for long enough to be more than noise. */
 function isBroken(
-  detect: Extract<Detection, { by: "signal" }>,
+  detect: BySignal,
   points: Array<{ t: number; value: number }>,
 ): boolean {
-  const { limit } = detect;
+  if (detect.measure === "max" && "outside" in detect.limit) {
+    const least = detect.limit.outside[0];
+    if (points.every((p) => p.value < least)) return true;
+  }
+  const limit = whileMoving(detect);
   // "Never got far enough" is only known at the end: the whole stretch has to stay below.
   if (detect.measure === "range" && "below" in limit) {
     return isOutside(limit, trace("range", points.map((p) => p.value)).at(-1) ?? 0);
   }
-  if ((detect.measure === "max" && "below" in limit) || (detect.measure === "min" && "above" in limit)) {
+  if (isKnownAtEnd(detect)) {
     return points.every((p) => isOutside(limit, p.value));
   }
   const traced = trace(detect.measure, points.map((p) => p.value));
@@ -86,6 +123,10 @@ function isBroken(
     return since !== null && points[i].t - since >= SESSION_RULES.minIssueMs;
   });
 }
+
+const mergeLines = (...lists: Line[][]): Line[] => [
+  ...new Map(lists.flat().map((line) => [line.join("-"), line] as const)).values(),
+];
 
 /** Watches one set. Feed it every analysed picture, or null when nobody was found. */
 export function createSetAnalyser(instruction: Instruction) {
@@ -99,6 +140,9 @@ export function createSetAnalyser(instruction: Instruction) {
 
   // The distance between both hands is one number for the whole body, not one per side.
   const usesBothSides = mainSignal !== null && landmarksOf(mainSignal).some((landmark) => landmark.startsWith("left"));
+
+  // From the side or at an angle the body hides its far half.
+  const seesBothSides = instruction.view !== "side" && instruction.view !== "diagonal";
 
   const smoother = createSmoother();
   const counters = { left: createRepCounter(), right: createRepCounter() };
@@ -131,7 +175,14 @@ export function createSetAnalyser(instruction: Instruction) {
   let cue: IssueId | null = null;
   let cueCount = 0;
   let lastCueAt = -Infinity;
+  let praiseCount = 0;
+  let praisedAt = -Infinity;
+  /** Since when a limit has been broken without a break, per mistake and side. */
+  const broken = new Map<string, { since: number; frames: number }>();
+  const shown = new Map<IssueId, Shown>();
+  const lastActive: Record<Side, number> = { left: -Infinity, right: -Infinity };
   let shortInARow = 0;
+  let shortLinesUntil = 0;
 
   const restTorso = (): number => {
     const [shoulder, hip] = [scene.rest!.points[indexOf("shoulder", near)], scene.rest!.points[indexOf("hip", near)]];
@@ -148,26 +199,55 @@ export function createSetAnalyser(instruction: Instruction) {
     return (relative - rule.start) / (rule.turn - rule.start);
   };
 
-  function speak(seen: IssueId[], at: number) {
-    const next: typeof streak = {};
-    for (const id of seen) next[id] = (streak[id] ?? 0) + 1;
-    streak = next;
-    const severityOf = (id: IssueId) => checks.find((check) => check.id === id)?.severity;
-    const urgent = seen.find((id) => severityOf(id) === "stop");
-    const repeated = seen.find((id) => severityOf(id) === "fix" && next[id]! >= rules.repsBeforeCue);
-    const quietLongEnough = at - lastCueAt >= rules.secondsBetweenCues * 1000;
-    if (urgent || (repeated && quietLongEnough)) {
-      cue = urgent ?? repeated!;
-      cueCount += 1;
-      lastCueAt = at;
-    } else if (cue && !seen.includes(cue)) {
-      cue = null;
-    }
+  const severityOf = (id: IssueId) => checks.find((check) => check.id === id)?.severity ?? "fix";
+  const worstFirst = (a: IssueId, b: IssueId) => SEVERITY_ORDER[severityOf(a)] - SEVERITY_ORDER[severityOf(b)];
+
+  /** Shows a mistake at once. `repeats` is in how many reps in a row it was seen, this one included. */
+  function point(id: IssueId, lines: Line[], at: number, repeats: number, linesMs = LINES_MS) {
+    const before = shown.get(id);
+    shown.set(id, {
+      linesUntil: Math.max(before?.linesUntil ?? 0, at + linesMs),
+      textUntil: at + TEXT_MS,
+      lines: before && before.linesUntil > at ? mergeLines(before.lines, lines) : lines,
+    });
+    // One mistake at a time is enough to think about, so a spoken one is not talked over.
+    const severity = severityOf(id);
+    const quiet = severity === "tip" ? rules.secondsBetweenTips : rules.secondsBetweenCues;
+    const isUrgent = severity === "stop" && cue !== id;
+    if (!isUrgent && (repeats < rules.repsBeforeCue || at - lastCueAt < quiet * 1000)) return;
+    cue = id;
+    cueCount += 1;
+    lastCueAt = at;
   }
+
+  /** Follows mistakes from rep to rep (or second to second) and notices when one is gone. */
+  function follow(seen: Seen, at: number) {
+    const next: typeof streak = {};
+    for (const id of seen.found) next[id] = (streak[id] ?? 0) + 1;
+    streak = next;
+    if (!cue || seen.found.includes(cue) || seen.unseen.includes(cue)) return;
+    cue = null;
+    if (seen.found.length > 0) return;
+    praiseCount += 1;
+    praisedAt = at;
+  }
+
+  /** Arms or legs that do this rep. From the side only the near one is seen well enough to judge. */
+  function workingSides(side: Side, from: number): Side[] {
+    if (!seesBothSides || rule?.alternating) return [side];
+    const other: Side = side === "left" ? "right" : "left";
+    return usesBothSides || !rule || lastActive[other] >= from ? [side, other] : [side];
+  }
+
+  const limbsOf = (detect: Detection, side: Side, from: number): Side[] =>
+    detect.by === "signal" && detect.limb === "support"
+      ? [side === "left" ? "right" : "left"]
+      : workingSides(side, from);
 
   /** Judges one rep or one second against every check. */
   function judge(from: number, to: number, side: Side, rep: Rep | null): Seen {
     const result: Seen = { found: [], unseen: [] };
+    let wrongLimbs: Side[] = [];
     const toStart = rule?.effort === "toStart";
     const halves = rep && {
       out: [rep.from, rep.turnFrom] as const,
@@ -194,22 +274,75 @@ export function createSetAnalyser(instruction: Instruction) {
         detect.during && effort && ret
           ? detect.during === "effort" ? effort : ret
           : [drift ? to - DRIFT_MS : from, to];
-      const limb: Side = detect.limb === "support" ? (side === "left" ? "right" : "left") : side;
       const inside = samples.filter((s) => s.t >= a && s.t <= b);
-      const points = inside.flatMap((s) => {
-        const value = s.values[limb][detect.signal];
-        return typeof value === "number" ? [{ t: s.t, value }] : [];
+      const verdicts = limbsOf(detect, side, from).flatMap((limb) => {
+        const points = inside.flatMap((s) => {
+          const value = s.values[limb][detect.signal];
+          return typeof value === "number" ? [{ t: s.t, value }] : [];
+        });
+        // Mostly hidden: say nothing instead of guessing.
+        if (points.length < 3 || points.length < inside.length * 0.6) return [];
+        const isWrong = isBroken(detect, points);
+        if (isWrong) wrongLimbs.push(limb);
+        return [isWrong];
       });
-      // Mostly hidden: say nothing instead of guessing.
-      if (points.length < 3 || points.length < inside.length * 0.6) return null;
-      return isBroken(detect, points);
+      return verdicts.length === 0 ? null : verdicts.includes(true);
     };
     for (const check of checks) {
+      wrongLimbs = [];
       const verdict = wrong(check);
       if (verdict === null) result.unseen.push(check.id);
-      else if (verdict) result.found.push(check.id);
+      if (!verdict) continue;
+      result.found.push(check.id);
+      const signal = check.detect.by === "signal" ? check.detect.signal : mainSignal;
+      // Depth and speed belong to every arm or leg that did the rep, also one seen too badly to judge.
+      const moved = SIDES.filter((limb) => limb === side || (!rule?.alternating && lastActive[limb] >= from));
+      const limbs = check.detect.by === "signal" ? wrongLimbs : moved;
+      // A mistake seen during the rep was already drawn while it happened.
+      const isNews = !shown.has(check.id);
+      const lines = signal && isNews ? mergeLines(...limbs.map((limb) => linesOf(signal, limb))) : [];
+      point(check.id, lines, now, (streak[check.id] ?? 0) + 1, isNews ? TEXT_MS : 0);
     }
     return result;
+  }
+
+  /** Looks for mistakes in the running rep, so the person can still correct it. */
+  function watchForm(frame: Frame) {
+    const t = frame.t;
+    for (const side of isReps ? SIDES : [near]) {
+      const running = isReps ? counters[side].current() : { from: t - DRIFT_MS, half: "out" as const, halfFrom: t - DRIFT_MS };
+      if (!running) continue;
+      lastActive[side] = t;
+      const isEffort = running.half === (rule?.effort === "toStart" ? "back" : "out");
+      const begin = samples.find((s) => s.t >= running.from)?.hip;
+      const hip = samples.at(-1)?.hip;
+      if (isReps && begin && hip && Math.abs(begin.x - hip.x) > WALKED * restTorso()) continue;
+      // The badly seen far side is judged only while it works alone.
+      if (!seesBothSides && side !== near && counters[near].current()) continue;
+
+      for (const { id, detect } of checks) {
+        if (detect.by !== "signal" || (detect.during && (detect.during === "effort") !== isEffort)) continue;
+        const from = Math.max(startedAt, detect.during ? running.halfFrom : running.from);
+        for (const limb of isReps && detect.limb !== "support" ? [side] : limbsOf(detect, side, from)) {
+          const key = `${id} ${limb}`;
+          const values = samples.flatMap((s) => {
+            const value = s.t >= from ? s.values[limb][detect.signal] : null;
+            return typeof value === "number" ? [value] : [];
+          });
+          if (typeof samples.at(-1)?.values[limb][detect.signal] !== "number" || !isBrokenNow(detect, values)) {
+            broken.delete(key);
+            continue;
+          }
+          const state = broken.get(key) ?? { since: t, frames: 0 };
+          state.frames += 1;
+          broken.set(key, state);
+          if (state.frames < 3 || t - state.since < rules.minLiveMs) continue;
+          // Without reps "again" means that it simply goes on.
+          const repeats = isReps ? (streak[id] ?? 0) + 1 : t - state.since >= rules.repsBeforeCue * UNIT_MS ? rules.repsBeforeCue : 1;
+          point(id, linesOf(detect.signal, limb), t, repeats);
+        }
+      }
+    }
   }
 
   function count(rep: Rep, side: Side) {
@@ -226,7 +359,7 @@ export function createSetAnalyser(instruction: Instruction) {
     const seen = judge(rep.from, rep.to, side, rep);
     units.push(seen);
     framesInSet = { ...frames };
-    speak(seen.found, rep.to);
+    follow(seen, now);
   }
 
   function waitForStillness(frame: Frame) {
@@ -285,11 +418,14 @@ export function createSetAnalyser(instruction: Instruction) {
       lastMovement = frame.t;
       if (rep === "short") {
         // Shrugs and similar movements are so small that a short one looks like noise.
-        if (side === near && !rule?.relative) shortInARow += 1;
+        if (side === near && !rule?.relative) {
+          shortInARow += 1;
+          shortLinesUntil = frame.t + TEXT_MS;
+        }
         continue;
       }
       shortInARow = 0;
-      if (side === near || instruction.view !== "side") count(rep, side);
+      if (side === near || seesBothSides) count(rep, side);
       else pending = { rep, side, at: frame.t };
     }
     if (pending && frame.t - pending.at >= FAR_SIDE_MS) {
@@ -321,20 +457,31 @@ export function createSetAnalyser(instruction: Instruction) {
       const seen = judge(unitStart, frame.t, near, null);
       units.push(seen);
       framesInSet = { ...frames };
-      speak(seen.found, frame.t);
+      follow(seen, frame.t);
       unitStart = frame.t;
     }
   }
 
-  const state = (): LiveState => ({
-    phase,
-    status,
-    reps: reps.length,
-    seconds: phase === "waiting" ? 0 : Math.round(isReps ? (now - startedAt) / 1000 : heldMs / 1000),
-    cue,
-    cueCount,
-    tooShort: shortInARow >= rules.repsBeforeCue,
-  });
+  const state = (): LiveState => {
+    for (const [id, mark] of shown) if (mark.textUntil < now && mark.linesUntil < now) shown.delete(id);
+    const tooShort = shortInARow >= rules.repsBeforeCue;
+    const red = [...shown.values()].filter((mark) => mark.linesUntil >= now).map((mark) => mark.lines);
+    if (tooShort && mainSignal && shortLinesUntil >= now) red.push(linesOf(mainSignal, near));
+    const recent = [...shown].filter(([, mark]) => mark.textUntil >= now).map(([id]) => id);
+    return {
+      phase,
+      status,
+      reps: reps.length,
+      seconds: phase === "waiting" ? 0 : Math.round(isReps ? (now - startedAt) / 1000 : heldMs / 1000),
+      fault: recent.sort(worstFirst)[0] ?? null,
+      lines: mergeLines(...red),
+      cue,
+      cueCount,
+      praiseCount,
+      praise: praiseCount > 0 && recent.length === 0 && now - praisedAt < PRAISE_MS,
+      tooShort,
+    };
+  };
 
   return {
     push(raw: Frame | null, t: number): LiveState {
@@ -377,6 +524,7 @@ export function createSetAnalyser(instruction: Instruction) {
 
       if (isReps) watchReps(frame);
       else watchSeconds(frame);
+      if (phase === "running" && outOfPoseSince === null) watchForm(frame);
       previous = frame;
       return state();
     },
