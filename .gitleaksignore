@@ -11,6 +11,7 @@
 2d171717f8d3620801d4b4413088b739e3df973a:android/.idea/planningMode.xml:generic-api-key:6
 36a53487c9d479c7b5591c8ee9c93d91b4e4320e:codemagic.yaml:jwt:17
 50e580f83a95e3ed5e264bdf11f3944005244918:tests/unit/logger.test.ts:jwt:71
+58c56cfbdffab8edf8ea104a21c38868c4364611:lib/lang/tr.json:generic-api-key:1566
 792300bcff93eb5517bb6b3e9c301f506b778c5d:scripts/kaios-registry/requirements-01-05.mjs:generic-api-key:25
 792300bcff93eb5517bb6b3e9c301f506b778c5d:scripts/kaios-registry/requirements-01-05.mjs:generic-api-key:26
 792300bcff93eb5517bb6b3e9c301f506b778c5d:scripts/kaios-registry/requirements-06-10.mjs:generic-api-key:26
