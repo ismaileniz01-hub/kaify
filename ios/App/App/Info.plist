@@ -63,7 +63,7 @@
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Kaify Ai converts your speech to text when you use voice input in coach chat.</string>
 	<key>NSCameraUsageDescription</key>
-	<string>Kaify Ai uses the camera so you can photograph meals and form for coach vision analysis, and to update your profile photo.</string>
+	<string>Kaify Ai uses the camera so you can photograph meals and form for coach vision analysis, check your exercise form live on your device, and update your profile photo.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Kaify Ai accesses your photo library so you can choose meal or form photos for coach analysis and set a profile avatar.</string>
 	<key>NSHealthShareUsageDescription</key>

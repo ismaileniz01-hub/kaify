@@ -20,7 +20,10 @@ export type IssueText = {
 
 export type UiTextId =
   | "setup" | "movement" | "good_rep" | "breathing" | "tempo" | "main_muscles" | "helper_muscles"
-  | "mistakes" | "safety" | "easier" | "harder" | "rules" | "not_checked";
+  | "mistakes" | "safety" | "easier" | "harder" | "rules" | "not_checked"
+  | "cam_start" | "timer_start" | "cam_trial" | "cam_private" | "cam_download" | "start" | "finish" | "close"
+  | "reps" | "time" | "clean_reps" | "sound_on" | "sound_off" | "switch_camera" | "loading" | "result" | "again"
+  | "use_reps" | "no_issues" | "no_permission" | "no_camera" | "load_failed";
 export type RuleId = "warm_up" | "weight" | "range" | "pain" | "pressure";
 export type StatusId = "step_back" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost";
 

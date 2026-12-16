@@ -10,6 +10,11 @@ describe("buildContentSecurityPolicy", () => {
     expect(csp).toContain(`'nonce-${nonce}'`);
   });
 
+  it("lets only product pages compile WebAssembly (live form check)", () => {
+    expect(csp).toContain("'wasm-unsafe-eval'");
+    expect(buildContentSecurityPolicy(null)).not.toContain("wasm-unsafe-eval");
+  });
+
   it("includes core hardening directives", () => {
     expect(csp).toContain("default-src 'self'");
     expect(csp).toContain("object-src 'none'");

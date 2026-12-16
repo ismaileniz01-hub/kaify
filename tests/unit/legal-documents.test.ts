@@ -17,7 +17,7 @@ import { buildSitemap } from "@/lib/seo/sitemap";
 describe("legal document pack v2", () => {
   it("bumps versions for re-consent", () => {
     expect(TERMS_VERSION).toBe("2.1.0");
-    expect(PRIVACY_VERSION).toBe("2026-08-22");
+    expect(PRIVACY_VERSION).toBe("2026-12-16");
     expect(COOKIES_VERSION).toBe("2026-08-21");
   });
 
@@ -52,6 +52,10 @@ describe("legal document pack v2", () => {
     expect(blob).toContain("Firebase");
     expect(blob).toContain("support@kaifyai.org");
     expect(blob).not.toContain("privacy@kaifyai.org");
+  });
+
+  it("says that live form check video stays on the device", () => {
+    expect(JSON.stringify(PRIVACY_DOCUMENT)).toMatch(/live form check[^"]*not recorded[^"]*not sent/i);
   });
 
   it("documents cookie inventory essentials", () => {

@@ -44,8 +44,9 @@ export const ISSUES = {
   // Speed
   drops_fast: fix(faster("return", 0.8)),
   rushes: fix(faster("rep", 1.3)),
-  no_pause: tip(faster("pause", 0.2)),
-  bounces: fix(faster("pause", 0.1)),
+  no_pause: tip(faster("pause", 0.6)),
+  // A bounce lasts a few hundredths of a second, less than the camera can time.
+  bounces: fix(null),
 
   // Trunk and hips
   hips_sag: fix(under("hip_line", "min", -0.08, SIDE)),
@@ -91,7 +92,7 @@ export const ISSUES = {
   shoulders_behind_hands: fix(over("wrist_ahead_of_shoulder", "max", 0.25, SIDE)),
   pulls_too_high: fix(over("arm_raise", "max", 78, SIDE)),
   bar_too_high: fix(over("arm_raise", "max", 78, SIDE)),
-  bar_drifts: fix(over("wrist_ahead_of_knee", "max", 0.35, SIDE)),
+  bar_drifts: fix(over("wrist_ahead_of_knee", "rise", 0.2, SIDE)),
   behind_neck: stop(under("wrist_ahead_of_shoulder", "min", -0.05, SIDE)),
   arms_swing: fix(over("arm_raise", "range", 25)),
   arms_only: fix(under("shoulder_width", "range", 0.15, FRONT)),
@@ -114,10 +115,10 @@ export const ISSUES = {
   knee_caves: fix(under("knee_line", "min", -0.08, FRONT)),
   knees_past_toes: tip(over("knee_ahead_of_toe", "max", 0.1, SIDE)),
   knee_locks: fix(over("knee", "max", 176, SIDE)),
-  knee_angle_changes: fix(over("knee", "range", 25, SIDE)),
+  knee_angle_changes: fix(over("knee", "range", 38, SIDE)),
   knees_bend: fix(under("knee", "min", 150)),
   support_leg_bends: fix(under("knee", "min", 152, { limb: "support" })),
-  heels_lift: fix(over("heel_lift", "rise", 0.1, SIDE)),
+  heels_lift: fix(over("heel_lift", "rise", 0.15, SIDE)),
   stiff_landing: stop(over("knee", "min", 145, { ...SIDE, during: "return" })),
   step_length_off: tip({ by: "signal", signal: "step_length", measure: "max", limit: { outside: [1, 2.6] }, ...SIDE }),
   stance_too_wide: tip(over("foot_spread", "max", 2.6, FRONT)),

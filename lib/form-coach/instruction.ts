@@ -18,6 +18,7 @@ export const SESSION_RULES = {
   minVisibility: 0.7,
   /** Stand still this long at the start; resting values are measured here. */
   calibrationSeconds: 2,
+  calibrationFrames: 12,
   /** A mistake must last this long inside a rep, so one noisy frame never counts. */
   minIssueMs: 150,
   /** Share of the start→turn range that makes a movement count as a rep. */
@@ -33,6 +34,11 @@ export const SESSION_RULES = {
   /** More corrections than this at once help nobody. */
   maxReportedIssues: 2,
   minRepsForScore: 3,
+  /**
+   * The limits are starting values. Until they are checked against recorded sets,
+   * the app shows no score and never suggests a harder set.
+   */
+  limitsAreProven: false as boolean,
   /** score = 100 - sum(penalty x share of reps with the mistake), never below 0. */
   penalty: { stop: 60, fix: 35, tip: 15 } satisfies Record<Severity, number>,
 } as const;
@@ -80,7 +86,7 @@ function canJudge(detect: Detection, spec: ExerciseSpec, pattern: Pattern): bool
   return detect.during === undefined || pattern.mode === "reps";
 }
 
-function landmarksOf(id: SignalId): Landmark[] {
+export function landmarksOf(id: SignalId): Landmark[] {
   const def: SignalDef = SIGNALS[id];
   switch (def.kind) {
     case "angle": return [def.a, def.b, def.c];

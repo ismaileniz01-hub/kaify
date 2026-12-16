@@ -1,0 +1,259 @@
+import { describe, expect, it } from "vitest";
+import { createSetAnalyser, type LiveState } from "@/lib/form-coach/analyser";
+import { EXERCISES } from "@/lib/form-coach/exercises";
+import type { Frame, Point } from "@/lib/form-coach/frame";
+import { getInstruction, type Instruction } from "@/lib/form-coach/instruction";
+import { createRepCounter } from "@/lib/form-coach/rep-counter";
+
+/** A stick figure seen by the camera. Angles in degrees, 0 = up, positive = forward (to the right). */
+type Pose = { torso?: number; upperArm?: number; forearm?: number; thigh?: number; shin?: number; hipLift?: number; x?: number };
+const FPS = 15;
+const rad = (degrees: number) => (degrees * Math.PI) / 180;
+const from = (p: { x: number; y: number }, angle: number, length: number) => ({
+  x: p.x + Math.sin(rad(angle)) * length,
+  y: p.y + Math.cos(rad(angle)) * length,
+});
+
+let seed = 1;
+const noise = (size: number) => {
+  seed = (seed * 16807) % 2147483647;
+  return (seed / 2147483647 - 0.5) * 2 * size;
+};
+
+/** Side view: the left side is near. Front view: `front` mirrors the arms and legs. */
+function figure(pose: Pose | { left: Pose; right: Pose }, t: number, front = false, jitter = 0.002): Frame {
+  const bySide = "left" in pose ? pose : { left: pose, right: pose };
+  const points: Point[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, v: 0.9 }));
+  for (const side of ["left", "right"] as const) {
+    const p = { torso: 0, upperArm: 178, forearm: 178, thigh: 0, shin: 0, hipLift: 0, x: 0.5, ...bySide[side] };
+    // The person faces the camera in front view, so their left is on the right of the picture.
+    const out = front ? (side === "left" ? 1 : -1) : 1;
+    const ankle = { x: p.x + (front ? out * 0.06 : 0), y: 0.1 };
+    const knee = from(ankle, out * p.shin, 0.2);
+    const hipRaw = from(knee, out * p.thigh, 0.2);
+    const hip = { x: hipRaw.x, y: hipRaw.y + p.hipLift };
+    const chest = from(hip, front ? 0 : p.torso, 0.25);
+    const shoulder = front ? { x: chest.x + out * 0.03, y: chest.y } : chest;
+    const elbow = from(shoulder, out * p.upperArm, 0.14);
+    const wrist = from(elbow, out * p.forearm, 0.13);
+    const ear = from(shoulder, front ? 0 : p.torso, 0.08);
+    const heel = { x: ankle.x - (front ? 0 : 0.02), y: 0.08 };
+    const toe = { x: ankle.x + (front ? out * 0.01 : 0.06), y: 0.08 };
+    const list = { ear, shoulder, elbow, wrist, hip, knee, ankle, heel, toe };
+    const index = { ear: 7, shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 };
+    for (const [name, at] of Object.entries(list)) {
+      const i = index[name as keyof typeof index] + (side === "right" ? 1 : 0);
+      points[i] = { x: at.x + noise(jitter), y: at.y + noise(jitter), z: 0, v: side === "left" || front ? 0.95 : 0.3 };
+    }
+  }
+  points[0] = { ...points[7], x: points[7].x + (front ? 0 : 0.04) };
+  return { t, points, world: points.map((p) => ({ ...p })) };
+}
+
+const instructionOf = (key: string) => getInstruction(key) as Instruction;
+/** 0 → 1 → 0 with a smooth start and stop. */
+const wave = (phase: number) => (1 - Math.cos(2 * Math.PI * phase)) / 2;
+const mix = (a: number, b: number, p: number) => a + (b - a) * p;
+
+function run(
+  key: string,
+  at: (seconds: number) => Frame | null | ((t: number) => Frame),
+  seconds: number,
+) {
+  const analyser = createSetAnalyser(instructionOf(key));
+  const states: LiveState[] = [];
+  for (let i = 0; i < seconds * FPS; i += 1) {
+    const t = (i * 1000) / FPS;
+    const made = at(t / 1000);
+    states.push(analyser.push(typeof made === "function" ? made(t) : made, t));
+  }
+  return { states, last: states[states.length - 1], result: analyser.finish() };
+}
+
+/** Three quiet seconds, then `reps` movements of `length` seconds. */
+const set = (reps: number, length: number, pose: (p: number) => Parameters<typeof figure>[0], front = false) =>
+  (s: number) => (t: number) => {
+    const phase = (s - 3) / length;
+    return figure(pose(phase < 0 || phase >= reps ? 0 : wave(phase % 1)), t, front);
+  };
+
+const curl = (p: number, extra: Pose = {}): Pose => ({ upperArm: 178, forearm: mix(170, 50, p), ...extra });
+
+describe("live form check", () => {
+  it("counts clean curls and praises them", () => {
+    const { result, states } = run("gym.barbell_curl", set(8, 3, (p) => curl(p)), 30);
+    expect(result.reps).toEqual({ counted: 8, clean: 8 });
+    expect(result).toMatchObject({ score: 100, advice: "keep", issues: [] });
+    expect(result.tempo!.return).toBeGreaterThan(0.8);
+    expect(states.every(({ cue }) => cue === null)).toBe(true);
+  });
+
+  it("notices swinging and says so after the second rep", () => {
+    const { result, states } = run("gym.barbell_curl", set(6, 3, (p) => curl(p, { torso: -22 * p })), 24);
+    expect(result.reps.counted).toBe(6);
+    expect(result.issues.map(({ id }) => id)).toContain("torso_swings");
+    const first = states.find(({ cue }) => cue !== null)!;
+    expect(first).toMatchObject({ cue: "torso_swings", reps: 2 });
+  });
+
+  it("notices arms that never straighten", () => {
+    const { result } = run(
+      "gym.barbell_curl",
+      (s) => (t) => figure(s < 3 ? curl(0) : curl(mix(0.28, 1, wave(((s - 3) / 3 + 0.5) % 1))), t),
+      24,
+    );
+    expect(result.reps.counted).toBeGreaterThanOrEqual(5);
+    expect(result.issues.map(({ id }) => id)).toContain("no_full_stretch");
+  });
+
+  it("notices weights that drop", () => {
+    const { result } = run(
+      "gym.barbell_curl",
+      (s) => (t) => {
+        const phase = s < 3 || s >= 18 ? 0 : ((s - 3) % 2.5) / 2.5;
+        return figure(curl(phase < 0.7 ? wave(phase / 1.4) : wave(0.5 + Math.min(1, (phase - 0.7) / 0.16) / 2)), t);
+      },
+      21,
+    );
+    expect(result.issues.map(({ id }) => id)).toContain("drops_fast");
+  });
+
+  it("counts both arms as one rep and alternating arms separately", () => {
+    const raise = (p: number): Pose => ({ upperArm: mix(172, 92, p), forearm: mix(172, 95, p) });
+    expect(run("gym.lateral_raise", set(6, 3, raise, true), 24).result.reps.counted).toBe(6);
+    const oneByOne = (s: number) => (t: number) => {
+      const phase = s < 3 || s >= 21 ? 0 : (s - 3) / 3;
+      const p = wave(phase % 1);
+      const isLeft = Math.floor(phase) % 2 === 0;
+      return figure({ left: raise(isLeft ? p : 0), right: raise(isLeft ? 0 : p) }, t, true);
+    };
+    expect(run("gym.lateral_raise", oneByOne, 24).result.reps.counted).toBe(6);
+  });
+
+  it("sees a lateral raise that goes too high", () => {
+    const high = (p: number): Pose => ({ upperArm: mix(172, 60, p), forearm: mix(172, 60, p) });
+    expect(run("gym.lateral_raise", set(6, 3, high, true), 24).result.issues.map(({ id }) => id)).toContain("above_shoulder");
+  });
+
+  it("tells a straight push-up from sagging hips", () => {
+    // The body is a line from the feet (left) to the shoulders (right); the hands stay on the floor.
+    const pushUp = (sag: number) => (p: number): Pose => ({
+      shin: mix(72, 84, p), thigh: mix(72, 84, p), torso: mix(72, 84, p), hipLift: -sag,
+      upperArm: mix(180, 250, p), forearm: mix(180, 165, p),
+    });
+    const clean = run("home.wide_grip_pushups", set(6, 3, pushUp(0)), 24).result;
+    expect(clean.reps.counted).toBe(6);
+    expect(clean.issues).toEqual([]);
+    const sagging = run("home.wide_grip_pushups", set(6, 3, pushUp(0.16)), 24).result;
+    expect(sagging.issues.map(({ id }) => id)).toContain("hips_sag");
+  });
+
+  it("counts held seconds in a wall sit and ends when the person stands up", () => {
+    const sit: Pose = { shin: 0, thigh: -88, torso: 0 };
+    const { result, last } = run("home.wall_sit", (s) => (t) => figure(s < 23 ? sit : {}, t), 28);
+    expect(last.phase).toBe("ended");
+    expect(result.seconds).toBeGreaterThanOrEqual(19);
+    expect(result.seconds).toBeLessThanOrEqual(22);
+    expect(result.reps.counted).toBe(0);
+  });
+
+  it("does not count walking away as reps", () => {
+    const walk = (s: number) => (t: number) => {
+      if (s < 3) return figure({}, t);
+      const p = wave(((s - 3) / 1.1) % 1);
+      return figure({ x: 0.3 + (s - 3) * 0.2, thigh: -30 * p, shin: 35 * p }, t);
+    };
+    expect(run("gym.lunge", walk, 6).result.reps.counted).toBe(0);
+  });
+
+  it("waits for the person, reports when they are lost and ends the set", () => {
+    const { states } = run(
+      "gym.barbell_curl",
+      (s) => (s < 1 || s > 14 ? null : (t) => set(3, 3, (p) => curl(p))(s - 1)(t)),
+      22,
+    );
+    expect(states[0]).toMatchObject({ phase: "waiting", status: "step_back" });
+    expect(states[2 * FPS]).toMatchObject({ phase: "waiting", status: "hold_still" });
+    expect(states[16 * FPS]).toMatchObject({ status: "lost" });
+    expect(states.at(-1)).toMatchObject({ phase: "ended", reps: 3 });
+  });
+
+  it("ends a set that stops half way, as a deadlift does when the person stays standing", () => {
+    const pose = set(4, 3, (p) => curl(p));
+    const { last, result } = run("gym.barbell_curl", (s) => (t) => (s > 16.5 ? figure(curl(1), t) : pose(s)(t)), 32);
+    expect(last.phase).toBe("ended");
+    expect(result.reps.counted).toBe(4);
+  });
+
+  it("explains why half reps are not counted", () => {
+    const { last, result } = run("gym.barbell_curl", set(4, 2.5, (p) => curl(p * 0.45)), 14);
+    expect(last).toMatchObject({ tooShort: true, reps: 0 });
+    expect(result.advice).toBe("not_enough_data");
+  });
+
+  it("gives no score when the person was hidden most of the time", () => {
+    const { result } = run(
+      "gym.barbell_curl",
+      (s) => (t) => {
+        const frame = set(6, 3, (p) => curl(p))(s)(t);
+        // The wrist is readable in short moments only.
+        if (s > 6 && s % 3 > 0.4) frame.points[15] = { ...frame.points[15], v: 0.2 };
+        return frame;
+      },
+      24,
+    );
+    expect(result).toMatchObject({ score: null, advice: "not_enough_data" });
+  });
+
+  it("moves a check the camera could not see to notChecked", () => {
+    const { result } = run(
+      "gym.barbell_squat",
+      (s) => (t) => {
+        const p = s < 12 || s >= 27 ? 0 : wave(((s - 12) / 3) % 1);
+        const frame = figure({ shin: 30 * p, thigh: -65 * p, torso: 35 * p }, t);
+        for (const i of [29, 30, 31, 32]) frame.points[i] = { ...frame.points[i], v: 0.1 };
+        return frame;
+      },
+      30,
+    );
+    expect(result.reps.counted).toBe(5);
+    expect(result.notChecked).toContain("heels_lift");
+    expect(result.issues.map(({ id }) => id)).not.toContain("heels_lift");
+  });
+
+  it.each(Object.keys(EXERCISES).filter((key) => EXERCISES[key].level !== "timer"))(
+    "%s: standing still is never a rep",
+    (key) => {
+      const front = instructionOf(key).view !== "side";
+      const { result, states } = run(key, () => (t) => figure({}, t, front, 0.004), 15);
+      expect(states.some(({ tooShort }) => tooShort)).toBe(false);
+      expect(result.reps.counted).toBe(0);
+      expect(result.issues).toEqual([]);
+    },
+  );
+});
+
+describe("rep counter", () => {
+  const feed = (values: number[]) => {
+    const counter = createRepCounter();
+    return values.flatMap((p, i) => counter.push((i * 1000) / FPS, p) ?? []);
+  };
+  const reps = (count: number, length: number, low = 0, high = 1) =>
+    Array.from({ length: count * length * FPS + FPS }, (_, i) =>
+      mix(low, high, i < count * length * FPS ? wave((i / (length * FPS)) % 1) : 0));
+
+  it("works when the camera reads the angles too small or too large", () => {
+    expect(feed(reps(5, 2))).toHaveLength(5);
+    expect(feed(reps(5, 2, 0.25, 0.9))).toHaveLength(5);
+    expect(feed(reps(5, 2, -0.3, 1.4))).toHaveLength(5);
+  });
+
+  it("ignores small movements and a pause at the turn", () => {
+    expect(feed(reps(5, 2, 0, 0.25))).toHaveLength(0);
+    expect(feed(reps(5, 2, 0, 0.45))).toEqual(Array(5).fill("short"));
+    const paused = [...Array(15).keys()].map((i) => i / 15)
+      .concat(Array.from({ length: 45 }, (_, i) => 1 - 0.1 * wave((i / 15) % 1)))
+      .concat([...Array(15).keys()].map((i) => 1 - i / 15), Array(10).fill(0));
+    expect(feed(paused)).toHaveLength(1);
+  });
+});

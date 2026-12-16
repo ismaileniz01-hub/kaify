@@ -1,0 +1,214 @@
+import { SESSION_RULES } from "./instruction";
+import { SIGNALS } from "./signals";
+import type { CameraView, Landmark, SignalDef, SignalId } from "./types";
+
+export type Side = "left" | "right";
+export const SIDES: readonly Side[] = ["left", "right"];
+
+/** x grows to the right and y grows upwards, both in picture heights. `v` is the confidence, 0-1. */
+export type Point = { x: number; y: number; z: number; v: number };
+
+/** One analysed picture: 33 pose points in the picture and 33 in metres around the hip. */
+export type Frame = { t: number; points: Point[]; world: Point[] };
+
+/** Index of the left point in the pose model; the right one follows directly. */
+const INDEX = {
+  ear: 7, shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31,
+} as const;
+type Part = keyof typeof INDEX;
+const NOSE = 0;
+
+export type Scene = {
+  view: CameraView;
+  /** The calibrated starting pose. */
+  rest: Frame | null;
+  /** +1 when the person faces the right edge of the picture, -1 for the left. */
+  forward: 1 | -1;
+};
+
+/** "shoulder" means the side being measured, "leftShoulder" always the left one. */
+function resolve(landmark: Landmark, side: Side): { part: Part; side: Side } {
+  const match = /^(left|right)([A-Z].*)$/.exec(landmark);
+  if (!match) return { part: landmark as Part, side };
+  return { part: match[2].toLowerCase() as Part, side: match[1] as Side };
+}
+
+export function indexOf(landmark: Landmark, side: Side): number {
+  const at = resolve(landmark, side);
+  return INDEX[at.part] + (at.side === "right" ? 1 : 0);
+}
+
+export function pointOf(frame: Frame, landmark: Landmark, side: Side): Point | null {
+  const point = frame.points[indexOf(landmark, side)];
+  return point && point.v >= SESSION_RULES.minLandmarkConfidence ? point : null;
+}
+
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+const degrees = (radians: number) => (radians * 180) / Math.PI;
+
+function angleAt(a: Point, b: Point, c: Point, depth: boolean): number | null {
+  const u = [a.x - b.x, a.y - b.y, depth ? a.z - b.z : 0];
+  const w = [c.x - b.x, c.y - b.y, depth ? c.z - b.z : 0];
+  const size = Math.hypot(...u) * Math.hypot(...w);
+  if (size < 1e-9) return null;
+  const cosine = (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / size;
+  return degrees(Math.acos(Math.min(1, Math.max(-1, cosine))));
+}
+
+/** Reference length. Body parts keep their calibrated length, left-right widths are measured now. */
+function referenceLength(frame: Frame, scene: Scene, per: readonly [Landmark, Landmark], side: Side): number | null {
+  const isWidth = resolve(per[0], side).side !== resolve(per[1], side).side;
+  const source = !isWidth && scene.rest ? scene.rest : frame;
+  const a = pointOf(source, per[0], side) ?? pointOf(frame, per[0], side);
+  const b = pointOf(source, per[1], side) ?? pointOf(frame, per[1], side);
+  if (!a || !b) return null;
+  const length = isWidth ? Math.abs(a.x - b.x) : distance(a, b);
+  return length > 0.01 ? length : null;
+}
+
+/** Computes one signal for one side of the body, or null when a point is not clearly visible. */
+export function measure(id: SignalId, frame: Frame, side: Side, scene: Scene): number | null {
+  const def: SignalDef = SIGNALS[id];
+  const at = (landmark: Landmark) => pointOf(frame, landmark, side);
+
+  switch (def.kind) {
+    case "angle": {
+      const [a, b, c] = [at(def.a), at(def.b), at(def.c)];
+      if (!a || !b || !c) return null;
+      // From the side the picture shows the true angle. From elsewhere limbs point
+      // towards the camera, so the model's depth estimate is needed.
+      if (scene.view === "side") return angleAt(a, b, c, false);
+      const inSpace = (landmark: Landmark) => frame.world[indexOf(landmark, side)];
+      return angleAt(inSpace(def.a), inSpace(def.b), inSpace(def.c), true);
+    }
+    case "tilt":
+    case "lean": {
+      const [from, to] = [at(def.from), at(def.to)];
+      if (!from || !to) return null;
+      const across = def.kind === "tilt" ? Math.abs(to.x - from.x) : (to.x - from.x) * scene.forward;
+      return degrees(Math.atan2(across, to.y - from.y));
+    }
+    case "offset": {
+      const [point, from, to] = [at(def.point), at(def.from), at(def.to)];
+      if (!point || !from || !to) return null;
+      const length = distance(from, to);
+      if (length < 0.01) return null;
+      const [dx, dy] = [(to.x - from.x) / length, (to.y - from.y) / length];
+      const cross = dx * (point.y - from.y) - dy * (point.x - from.x);
+      if (scene.view === "side" || Math.abs(dx) > 0.5) return (cross * (Math.sign(dx) || 1)) / length;
+      // An upright line seen from the front: positive points away from the middle of the body.
+      const other = frame.points[indexOf("hip", side === "left" ? "right" : "left")];
+      const toTheRight = -cross * (Math.sign(dy) || 1);
+      return (toTheRight * (Math.sign(from.x - other.x) || 1)) / length;
+    }
+    case "gap": {
+      const [a, b] = [at(def.a), at(def.b)];
+      const length = referenceLength(frame, scene, def.per, side);
+      if (!a || !b || length === null) return null;
+      if (def.axis === "y") return (a.y - b.y) / length;
+      if (def.axis === "forward") return ((a.x - b.x) * scene.forward) / length;
+      return (def.axis === "x" ? Math.abs(a.x - b.x) : distance(a, b)) / length;
+    }
+    case "travel": {
+      const now = at(def.point);
+      const before = scene.rest ? pointOf(scene.rest, def.point, side) : null;
+      const torso = referenceLength(frame, scene, ["shoulder", "hip"], side);
+      return now && before && torso ? distance(now, before) / torso : null;
+    }
+    case "sideDiff": {
+      const left = measure(def.of as SignalId, frame, "left", scene);
+      const right = measure(def.of as SignalId, frame, "right", scene);
+      return left === null || right === null ? null : Math.abs(left - right);
+    }
+  }
+}
+
+/** The side that the camera sees better. */
+export function nearSide(frame: Frame): Side {
+  const seen = (side: Side) =>
+    (Object.keys(INDEX) as Part[]).reduce((sum, part) => sum + (frame.points[indexOf(part, side)]?.v ?? 0), 0);
+  return seen("left") >= seen("right") ? "left" : "right";
+}
+
+/** Standing: where the face and feet point. Lying or bent over: towards the head. */
+export function facing(frame: Frame, side: Side): 1 | -1 {
+  const raw = (landmark: Landmark) => frame.points[indexOf(landmark, side)];
+  const [shoulder, hip] = [raw("shoulder"), raw("hip")];
+  const isFlat = Math.abs(shoulder.x - hip.x) > 1.2 * Math.abs(shoulder.y - hip.y);
+  const direction = isFlat
+    ? shoulder.x - hip.x
+    : frame.points[NOSE].x - raw("ear").x + (raw("toe").x - raw("heel").x);
+  return direction >= 0 ? 1 : -1;
+}
+
+/** Average of several frames, used as the calibrated starting pose. */
+export function averageFrame(frames: Frame[]): Frame {
+  const mean = (pick: (frame: Frame) => Point[]): Point[] =>
+    pick(frames[0]).map((_, i) => {
+      const sum = { x: 0, y: 0, z: 0, v: 0 };
+      for (const frame of frames) {
+        const point = pick(frame)[i];
+        sum.x += point.x;
+        sum.y += point.y;
+        sum.z += point.z;
+        sum.v += point.v;
+      }
+      const n = frames.length;
+      return { x: sum.x / n, y: sum.y / n, z: sum.z / n, v: sum.v / n };
+    });
+  return { t: frames[frames.length - 1].t, points: mean((f) => f.points), world: mean((f) => f.world) };
+}
+
+type RawPoint = { x: number; y: number; z: number; visibility?: number };
+
+/** Model output (0-1 from the top left) to a frame. `aspect` is picture width / height. */
+export function toFrame(t: number, landmarks: RawPoint[], world: RawPoint[], aspect: number): Frame {
+  return {
+    t,
+    points: landmarks.map((p) => ({ x: p.x * aspect, y: 1 - p.y, z: p.z, v: isInside(p) ? (p.visibility ?? 0) : 0 })),
+    world: world.map((p) => ({ x: p.x, y: -p.y, z: p.z, v: p.visibility ?? 0 })),
+  };
+}
+
+/** The model also guesses points outside the picture; those are never trusted. */
+const isInside = (p: RawPoint) => p.x > -0.02 && p.x < 1.02 && p.y > -0.02 && p.y < 1.02;
+
+/** One Euro filter: steady when the body is still, quick when it moves. */
+export function createSmoother(minCutoff = 1.6, beta = 1.2) {
+  let last: Frame | null = null;
+  let speed: Array<{ x: number; y: number; z: number }[]> = [];
+  const weight = (cutoff: number, dt: number) => {
+    const r = 2 * Math.PI * cutoff * dt;
+    return r / (r + 1);
+  };
+  const smooth = (now: Point[], before: Point[], velocity: { x: number; y: number; z: number }[], dt: number) =>
+    now.map((point, i) => {
+      const old = before[i];
+      const v = velocity[i];
+      const next = { ...point };
+      for (const axis of ["x", "y", "z"] as const) {
+        v[axis] += weight(1, dt) * ((point[axis] - old[axis]) / dt - v[axis]);
+        next[axis] = old[axis] + weight(minCutoff + beta * Math.abs(v[axis]) * 4, dt) * (point[axis] - old[axis]);
+      }
+      return next;
+    });
+  return {
+    push(frame: Frame): Frame {
+      const dt = last ? (frame.t - last.t) / 1000 : 0;
+      if (!last || dt <= 0 || dt > 0.6) {
+        speed = [frame.points, frame.world].map((list) => list.map(() => ({ x: 0, y: 0, z: 0 })));
+        last = frame;
+        return frame;
+      }
+      last = {
+        t: frame.t,
+        points: smooth(frame.points, last.points, speed[0], dt),
+        world: smooth(frame.world, last.world, speed[1], dt),
+      };
+      return last;
+    },
+    reset() {
+      last = null;
+    },
+  };
+}

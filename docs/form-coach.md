@@ -1,8 +1,7 @@
 # Form coach: how the live form check reads an exercise
 
-This page is the single entry point for anyone (person or agent) who builds the camera feature.
-The camera and the pose model are **not built yet**. What exists is everything they need to read
-before a set and everything they must return after one.
+This page is the single entry point for anyone (person or agent) who works on the live form check:
+the rules it reads before a set, the analysis during it and the result after it.
 
 ## The idea in one minute
 
@@ -29,8 +28,28 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `instruction.ts` | `getInstruction()` joins the above; `SESSION_RULES` holds timing and scoring | – |
 | `text/<lang>.json` | All written guides, mistakes, cues and advice, found by id | one per language |
 | `load-text.ts` | `loadFormText(lang)`, falls back to English | – |
+| `pose.ts` | Loads MediaPipe, turns a camera picture into body points | – |
+| `frame.ts` | Smooths the points, finds the near side, computes each signal | – |
+| `rep-counter.ts` | Counts swings of one number; knows nothing about exercises | – |
+| `analyser.ts` | `createSetAnalyser()`: calibration, reps, checks, cues, automatic end | – |
+| `result.ts` | `summarizeSet()`: turns a set into a `SetResult` | – |
+| `voice.ts` | Speaks counts and cues, or plays a tone if the phone has no voice for the language | – |
+
+The screen is `components/form-coach/FormCheckDialog.tsx`, the camera is `useFormCamera.ts` next to it.
+It opens from the exercise sheet in the library.
 
 A rule lives in one place. "Hips sag" is written once and used by every push-up and plank.
+
+## MediaPipe and privacy
+
+- `@mediapipe/tasks-vision` is pinned to exactly **0.10.35**. Versions from 1.0.0 on send usage logs to
+  Google. `form-coach-mediapipe.test.ts` fails if the version or the address changes. Read the package
+  before any upgrade, and change `MEDIAPIPE_VERSION` in `pose.ts` with it.
+- `scripts/copy-mediapipe.mjs` copies the WebAssembly files to `public/` before `dev` and `build`. The two
+  models (`full` for normal phones, `lite` for weak ones) are in the repository. Nothing loads from Google.
+- The first use downloads about 13 MB. The browser keeps it afterwards.
+- Product pages allow `wasm-unsafe-eval` and `camera=(self)`. Public pages may not run WebAssembly.
+- The video is never recorded or sent. The privacy policy says so; keep it true.
 
 ## What the camera may claim
 
@@ -48,8 +67,7 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 
 ## From set to result
 
-These rules are data in `SESSION_RULES`. The function that applies them ships together with the camera,
-because this repository does not keep modules the app does not use yet.
+These rules are data in `SESSION_RULES`.
 
 - A mistake must last 150 ms inside a rep to count for that rep.
 - A cue is spoken after the same mistake in 2 reps in a row, at most every 6 seconds. `stop` is spoken at once.
@@ -57,6 +75,10 @@ because this repository does not keep modules the app does not use yet.
 - At most 2 mistakes are reported, most serious first.
 - Score = 100 − Σ (penalty × share of reps). Penalties: stop 60, fix 35, tip 15.
 - One piece of advice: stop and check, lighten, fix one thing, keep, progress, or not enough data.
+- The score is computed but **not shown**, and "progress" (a harder set) is never advised while
+  `SESSION_RULES.limitsAreProven` is false.
+- Below 8 pictures per second, speed is not judged.
+- `SetResult` is shown once and not stored. The user can copy the reps into the workout log.
 
 `SetResult` contains only codes and numbers. It can be stored, compared over time and shown in any
 language. `instructionVersion` says which rules produced it; raise `INSTRUCTION_VERSION` when limits change.
@@ -68,6 +90,10 @@ Camera frames stay on the device. Only `SetResult` may be stored.
 - **The limits are starting values.** They come from published technique guides, not from measurements
   with our camera setup. Before users see a score, record real sets (correct and wrong), compare them with
   a trainer's judgement and adjust `signals.ts`, `issues.ts` and `patterns.ts`.
+- It was tried with three open videos (squat, deadlift, bent-over row) and with drawn stick figures for
+  the rest. **No real phone and no machine exercise was tried yet.** Three limits that gave false alarms on
+  correct reps were loosened (`heels_lift`, `knee_angle_changes`, `bar_drifts`).
+- `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
 - Turkish, English, German, French, Spanish, Italian and Arabic were written one by one (`HAND_WRITTEN` in
   `load-text.ts`), but not checked by native speakers. **The other languages have no file yet and show
@@ -79,4 +105,4 @@ Camera frames stay on the device. Only `SetResult` may be stored.
   `text/*.json` (or reuse one with `textOf`).
 - **Mistake:** add it to `issues.ts` and to `issues` in every `text/*.json`.
 - **Limit for one movement family:** override it under `detect` in `patterns.ts`, not in `issues.ts`.
-- Run `npx vitest run tests/unit/form-coach.test.ts`. It fails when an exercise, id or translation is missing.
+- Run `npx vitest run tests/unit/form-coach`. It fails when an exercise, id or translation is missing.
