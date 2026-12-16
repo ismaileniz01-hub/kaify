@@ -685,6 +685,26 @@
   line-height: 1.35;
 }
 
+.fc-exact {
+  display: flex;
+  max-width: 34rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.fc-exact input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  accent-color: #0d9488;
+}
+
+.fc-exact b {
+  display: block;
+  color: var(--fg-1);
+}
+
 .fc-result {
   display: flex;
   max-width: 34rem;

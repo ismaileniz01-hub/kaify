@@ -25,6 +25,7 @@ const ATTEMPT_MS = 400;
 /** From here on a movement is treated as the beginning of a rep. */
 const BEGUN = 0.25;
 const SETTLE_MS = 250;
+const TREMBLE = 0.01;
 const MAX_REP_MS = 30_000;
 
 /**
@@ -106,7 +107,8 @@ export function createRepCounter() {
         }
         return null;
       }
-      if (p < back!.p) back = now;
+      // Trembling at the end of a rep must not delay counting it.
+      if (p < back!.p) back = { t: back!.p - p > TREMBLE ? t : back!.t, p };
       const returned = high!.p - back!.p >= RETURN;
       if (!returned && p >= high!.p) {
         // Only a pause or a small bounce near the turning point.

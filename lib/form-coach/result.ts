@@ -10,6 +10,7 @@ export type SetObservation = {
   units: IssueId[][];
   seconds: number;
   tempo: SetResult["tempo"];
+  angle?: SetResult["angle"];
   /** Share of frames in which every needed landmark was visible, 0-1. */
   visibility: number;
 };
@@ -74,6 +75,7 @@ export function summarizeSet(instruction: Instruction, seen: SetObservation): Se
     marks,
     seconds: seen.seconds,
     tempo: instruction.mode === "reps" ? seen.tempo : null,
+    angle: seen.angle ?? null,
     issues,
     notChecked: instruction.notChecked,
     visibility: seen.visibility,

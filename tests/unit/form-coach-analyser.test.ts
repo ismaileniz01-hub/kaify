@@ -7,7 +7,7 @@ import { getInstruction, type Instruction } from "@/lib/form-coach/instruction";
 import { createRepCounter } from "@/lib/form-coach/rep-counter";
 
 /** A stick figure seen by the camera. Angles in degrees, 0 = up, positive = forward (to the right). */
-type Pose = { torso?: number; upperArm?: number; forearm?: number; thigh?: number; shin?: number; hipLift?: number; x?: number };
+type Pose = { torso?: number; upperArm?: number; forearm?: number; hand?: number; thigh?: number; shin?: number; hipLift?: number; x?: number };
 const FPS = 15;
 const rad = (degrees: number) => (degrees * Math.PI) / 180;
 const from = (p: { x: number; y: number }, angle: number, length: number) => ({
@@ -24,7 +24,7 @@ const noise = (size: number) => {
 /** Side view: the left side is near. Front view: `front` mirrors the arms and legs. */
 function figure(pose: Pose | { left: Pose; right: Pose }, t: number, front = false, jitter = 0.002): Frame {
   const bySide = "left" in pose ? pose : { left: pose, right: pose };
-  const points: Point[] = Array.from({ length: 33 }, () => ({ x: 0.5, y: 0.5, z: 0, v: 0.9 }));
+  const points: Point[] = Array.from({ length: 35 }, () => ({ x: 0.5, y: 0.5, z: 0, v: 0.9 }));
   for (const side of ["left", "right"] as const) {
     const p = { torso: 0, upperArm: 178, forearm: 178, thigh: 0, shin: 0, hipLift: 0, x: 0.5, ...bySide[side] };
     // The person faces the camera in front view, so their left is on the right of the picture.
@@ -37,11 +37,12 @@ function figure(pose: Pose | { left: Pose; right: Pose }, t: number, front = fal
     const shoulder = front ? { x: chest.x + out * 0.03, y: chest.y } : chest;
     const elbow = from(shoulder, out * p.upperArm, 0.14);
     const wrist = from(elbow, out * p.forearm, 0.13);
+    const hand = from(wrist, out * (p.hand ?? p.forearm), 0.04);
     const ear = from(shoulder, front ? 0 : p.torso, 0.08);
     const heel = { x: ankle.x - (front ? 0 : 0.02), y: 0.08 };
     const toe = { x: ankle.x + (front ? out * 0.01 : 0.06), y: 0.08 };
-    const list = { ear, shoulder, elbow, wrist, hip, knee, ankle, heel, toe };
-    const index = { ear: 7, shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 };
+    const list = { ear, shoulder, elbow, wrist, hand, hip, knee, ankle, heel, toe };
+    const index = { ear: 7, shoulder: 11, elbow: 13, wrist: 15, hand: 33, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31 };
     for (const [name, at] of Object.entries(list)) {
       const i = index[name as keyof typeof index] + (side === "right" ? 1 : 0);
       points[i] = { x: at.x + noise(jitter), y: at.y + noise(jitter), z: 0, v: side === "left" || front ? 0.95 : 0.3 };
@@ -88,6 +89,81 @@ describe("live form check", () => {
     expect(result.tempo!.return).toBeGreaterThan(0.8);
     expect(states.every(({ cue, fault, lines }) => cue === null && fault === null && lines.length === 0)).toBe(true);
     expect(result.marks).toEqual(Array(8).fill(true));
+    expect(result.angle!.joint).toBe("elbow");
+    expect(result.angle!.low).toBeGreaterThan(45);
+    expect(result.angle!.low).toBeLessThan(60);
+    expect(result.angle!.high).toBeGreaterThan(165);
+  });
+
+  it("sees wrists that bend back, and leaves straight ones alone", () => {
+    const press = (bend: number) => (p: number): Pose => ({ upperArm: mix(100, 8, p), forearm: 0, hand: bend });
+    const ids = (bend: number) => run("gym.overhead_press", set(6, 3, press(bend)), 24).result.issues.map(({ id }) => id);
+    expect(ids(-70)).toContain("wrist_bends");
+    expect(ids(-15)).not.toContain("wrist_bends");
+  });
+
+  it("compares both arms only while both work", () => {
+    const raise = (p: number): Pose => ({ upperArm: mix(172, 92, p), forearm: mix(172, 95, p) });
+    const uneven = (left: number, right: number) =>
+      run(
+        "gym.upright_row",
+        (s) => (t) => {
+          const p = s < 3 || s >= 21 ? 0 : wave(((s - 3) / 3) % 1);
+          const arm = (top: number): Pose => ({ upperArm: mix(172, top, p), forearm: mix(172, top - 110, p) });
+          return figure({ left: arm(left), right: arm(right) }, t, true);
+        },
+        24,
+      ).result.issues.map(({ id }) => id);
+    expect(uneven(95, 140)).toContain("uneven_arms");
+    expect(uneven(95, 97)).not.toContain("uneven_arms");
+    const oneArm = run("gym.lateral_raise", (s) => (t) => set(6, 3, (p) => raise(p), true)(s)(t), 24);
+    expect(oneArm.result.issues.map(({ id }) => id)).not.toContain("uneven_arms");
+    const onlyLeft = run(
+      "gym.lateral_raise",
+      (s) => (t) => figure({ left: raise(s < 3 || s >= 21 ? 0 : wave(((s - 3) / 3) % 1)), right: raise(0) }, t, true),
+      24,
+    ).result;
+    expect(onlyLeft.reps.counted).toBe(6);
+    expect(onlyLeft.issues).toEqual([]);
+  });
+
+  it("asks to turn when the phone stands in the wrong place, then judges only what it can see", () => {
+    const fromTheFront = (frame: Frame): Frame => {
+      for (const left of [11, 23]) {
+        frame.world[left] = { ...frame.world[left], x: frame.world[left].x + 0.15 };
+        frame.world[left + 1] = { ...frame.world[left + 1], x: frame.world[left + 1].x - 0.15 };
+      }
+      return frame;
+    };
+    const { states, result } = run(
+      "gym.barbell_curl",
+      (s) => (t) => fromTheFront(set(5, 3, (p) => curl(p, { torso: -22 * p }))(s - 9)(t)),
+      30,
+    );
+    expect(states[FPS]).toMatchObject({ phase: "waiting", status: "turn_side" });
+    expect(result.reps.counted).toBe(5);
+    expect(result.notChecked).toContain("torso_swings");
+    expect(result.issues.map(({ id }) => id)).not.toContain("torso_swings");
+  });
+
+  it("shows the angle of the visible leg when the other one is hidden", () => {
+    const analyser = createSetAnalyser(instructionOf("gym.barbell_squat"));
+    const angleWithout = (hidden: number) => {
+      const frame = figure({}, 0, true);
+      frame.points[hidden] = { ...frame.points[hidden], v: 0.1 };
+      analyser.push(null, 0);
+      analyser.push(frame, 0);
+      return analyser.pose()!.main;
+    };
+    expect(angleWithout(26)).toMatchObject({ a: 23, b: 25, c: 27 });
+    expect(angleWithout(25)).toMatchObject({ a: 24, b: 26, c: 28 });
+  });
+
+  it("turns red in every wrong rep, not only in the first", () => {
+    const { states } = run("gym.barbell_squat", set(5, 2, (p) => ({ shin: 18 * p, thigh: -40 * p, torso: 20 * p })), 16);
+    for (const rep of [1, 2, 3, 4, 5]) {
+      expect(states.some(({ reps, lines }) => reps === rep && lines.length > 0), `rep ${rep}`).toBe(true);
+    }
   });
 
   it("shows swinging at once and says so in the second rep", () => {
@@ -121,9 +197,13 @@ describe("live form check", () => {
       },
       24,
     );
-    const red = states.filter(({ fault, lines }) => fault === "above_shoulder" && lines.length > 0);
+    const [, leftForearm] = linesOf("wrist_height", "left");
+    const red = states.filter(({ lines }) => lines.some(([, to]) => to === 16));
     expect(red.length).toBeGreaterThan(5);
-    for (const { lines } of red) expect(lines).toEqual(linesOf("wrist_height", "right"));
+    for (const { lines } of red) {
+      expect(lines).toEqual(expect.arrayContaining(linesOf("wrist_height", "right")));
+      expect(lines).not.toContainEqual(leftForearm);
+    }
     expect(result.reps.counted).toBe(6);
     expect(result.issues.map(({ id }) => id)).toContain("above_shoulder");
     expect(result.marks).toEqual(Array(6).fill(false));

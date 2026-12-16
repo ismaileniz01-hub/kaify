@@ -8,12 +8,16 @@ export const SIDES: readonly Side[] = ["left", "right"];
 /** x grows to the right and y grows upwards, both in picture heights. `v` is the confidence, 0-1. */
 export type Point = { x: number; y: number; z: number; v: number };
 
-/** One analysed picture: 33 pose points in the picture and 33 in metres around the hip. */
+/** One analysed picture: the pose points in the picture, and in metres around the hip. */
 export type Frame = { t: number; points: Point[]; world: Point[] };
+
+/** The model gives 33 points. The middle of each hand is added behind them. */
+export const HAND = 33;
+const KNUCKLES = [17, 19];
 
 /** Index of the left point in the pose model; the right one follows directly. */
 const INDEX = {
-  ear: 7, shoulder: 11, elbow: 13, wrist: 15, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31,
+  ear: 7, shoulder: 11, elbow: 13, wrist: 15, hand: HAND, hip: 23, knee: 25, ankle: 27, heel: 29, toe: 31,
 } as const;
 type Part = keyof typeof INDEX;
 const NOSE = 0;
@@ -141,6 +145,23 @@ export function facing(frame: Frame, side: Side): 1 | -1 {
   return direction >= 0 ? 1 : -1;
 }
 
+/** Fewer metres between left and right than this say nothing about the direction. */
+const MIN_WIDTH_M = 0.1;
+/** Degrees between the body's left-right line and the picture. Recorded: front 0-20, diagonal 25-58. */
+const FRONT_UP_TO = 22;
+const SIDE_FROM = 65;
+
+/** From where the camera really sees the person, or null when that is not clear. */
+export function seenFrom(frame: Frame): "side" | "front" | null {
+  const turns = (["shoulder", "hip"] as const).map((part) => {
+    const [a, b] = SIDES.map((side) => frame.world[indexOf(part, side)]);
+    const [across, deep] = [Math.abs(a.x - b.x), Math.abs(a.z - b.z)];
+    return Math.hypot(across, deep) < MIN_WIDTH_M ? null : degrees(Math.atan2(deep, across));
+  });
+  if (turns.every((turn) => turn !== null && turn <= FRONT_UP_TO)) return "front";
+  return turns.every((turn) => turn !== null && turn >= SIDE_FROM) ? "side" : null;
+}
+
 /** Average of several frames, used as the calibrated starting pose. */
 export function averageFrame(frames: Frame[]): Frame {
   const mean = (pick: (frame: Frame) => Point[]): Point[] =>
@@ -159,14 +180,25 @@ export function averageFrame(frames: Frame[]): Frame {
   return { t: frames[frames.length - 1].t, points: mean((f) => f.points), world: mean((f) => f.world) };
 }
 
+/** Adds the middle of the knuckles of both hands. */
+function withHands(points: Point[]): Point[] {
+  const hands = SIDES.map((_, side): Point => {
+    const [a, b] = KNUCKLES.map((i) => points[i + side]);
+    return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, v: Math.min(a.v, b.v) };
+  });
+  return [...points, ...hands];
+}
+
 type RawPoint = { x: number; y: number; z: number; visibility?: number };
 
 /** Model output (0-1 from the top left) to a frame. `aspect` is picture width / height. */
 export function toFrame(t: number, landmarks: RawPoint[], world: RawPoint[], aspect: number): Frame {
   return {
     t,
-    points: landmarks.map((p) => ({ x: p.x * aspect, y: 1 - p.y, z: p.z, v: isInside(p) ? (p.visibility ?? 0) : 0 })),
-    world: world.map((p) => ({ x: p.x, y: -p.y, z: p.z, v: p.visibility ?? 0 })),
+    points: withHands(
+      landmarks.map((p) => ({ x: p.x * aspect, y: 1 - p.y, z: p.z, v: isInside(p) ? (p.visibility ?? 0) : 0 })),
+    ),
+    world: withHands(world.map((p) => ({ x: p.x, y: -p.y, z: p.z, v: p.visibility ?? 0 }))),
   };
 }
 

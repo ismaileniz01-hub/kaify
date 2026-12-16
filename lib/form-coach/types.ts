@@ -6,7 +6,7 @@
 
 /** Pose landmarks by name. One-sided names mean "the side facing the camera". */
 export type Landmark =
-  | "ear" | "shoulder" | "elbow" | "wrist" | "hip" | "knee" | "ankle" | "heel" | "toe"
+  | "ear" | "shoulder" | "elbow" | "wrist" | "hand" | "hip" | "knee" | "ankle" | "heel" | "toe"
   | "leftShoulder" | "rightShoulder" | "leftWrist" | "rightWrist"
   | "leftElbow" | "rightElbow" | "leftHip" | "rightHip" | "leftKnee" | "rightKnee" | "leftAnkle" | "rightAnkle";
 
@@ -94,6 +94,9 @@ export const MUSCLE_IDS = [
 ] as const;
 export type MuscleId = (typeof MUSCLE_IDS)[number];
 
+/** Joints whose angle can be shown as a number. */
+export type JointId = "elbow" | "shoulder" | "hip" | "knee";
+
 export type AdviceId = "stop_and_check" | "lighten" | "fix_one_thing" | "keep" | "progress" | "not_enough_data";
 
 /** What the analyser returns after a set. Only codes, never text, so it works in every language. */
@@ -107,6 +110,8 @@ export type SetResult = {
   seconds: number;
   /** Median seconds per rep half; null for holds and timers. */
   tempo: { effort: number; return: number } | null;
+  /** Median smallest and largest angle per rep, in whole degrees; null when the rep is not an angle. */
+  angle: { joint: JointId; low: number; high: number } | null;
   issues: Array<{ id: IssueId; severity: Severity; reps: number; share: number }>;
   /** Known mistakes the camera could not judge. Must be shown as "not checked". */
   notChecked: IssueId[];

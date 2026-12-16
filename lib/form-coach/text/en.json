@@ -36,7 +36,13 @@
   "no_camera": "The camera could not be opened. Close other apps that use it, then try again.",
   "load_failed": "The form check could not start. Check your connection, then try again.",
   "cam_red": "If something is wrong, that part turns red and you hear how to correct it.",
-  "rest": "Rest"
+  "rest": "Rest",
+  "exact": "More exact tracking",
+  "exact_hint": "Follows your joints more steadily. It downloads 31 MB, so use Wi-Fi.",
+  "angle_elbow": "Elbow angle",
+  "angle_shoulder": "Shoulder angle",
+  "angle_hip": "Hip angle",
+  "angle_knee": "Knee angle"
  },
  "rules": {
   "warm_up": "Do 1-2 warm-up sets with a light weight first.",
@@ -84,7 +90,9 @@
   "lost": "I cannot see you well. Counting is paused.",
   "fixed": "That fixed it. Keep going like this.",
   "last_two": "Two more reps.",
-  "target": "Target reached. You can finish the set."
+  "target": "Target reached. You can finish the set.",
+  "turn_side": "Turn your side to the phone.",
+  "turn_front": "Turn to face the phone."
  },
  "advice": {
   "stop_and_check": "Stop here. Correct your form before the next set.",

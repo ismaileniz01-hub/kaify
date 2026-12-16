@@ -1,0 +1,110 @@
+import { describe, expect, it } from "vitest";
+import { HAND, seenFrom, toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
+import { learnFrom } from "@/lib/form-coach/model-choice";
+import { createTracker } from "@/lib/form-coach/tracker";
+
+const [LEFT_KNEE, RIGHT_KNEE, LEFT_WRIST] = [25, 26, 15];
+const STEP_MS = 50;
+
+/** A person seen at an angle: the right side stands a little further to the right. */
+function body(t: number, change?: (points: Point[]) => void): Frame {
+  const heights: Record<number, number> = { 7: 0.9, 11: 0.8, 13: 0.65, 15: 0.5, 17: 0.47, 19: 0.47, 21: 0.47, 23: 0.5, 25: 0.3, 27: 0.1, 29: 0.08, 31: 0.08, 33: 0.47 };
+  const points: Point[] = Array.from({ length: 35 }, () => ({ x: 0.5, y: 0.9, z: 0, v: 0.9 }));
+  for (const [left, y] of Object.entries(heights)) {
+    points[Number(left)] = { x: 0.4, y, z: 0, v: 0.95 };
+    points[Number(left) + 1] = { x: 0.6, y, z: 0, v: 0.8 };
+  }
+  change?.(points);
+  return { t, points, world: points.map((p) => ({ ...p })) };
+}
+
+function follow(change: (i: number, points: Point[]) => void, count = 60): Frame[] {
+  const tracker = createTracker();
+  return Array.from({ length: count }, (_, i) => tracker.push(body(i * STEP_MS, (points) => change(i, points))));
+}
+const swapLegs = (points: Point[]) => {
+  for (const i of [25, 27, 29, 31]) [points[i], points[i + 1]] = [points[i + 1], points[i]];
+};
+
+describe("joint tracker", () => {
+  it("undoes a short mix-up of left and right, in the picture and in space", () => {
+    const frames = follow((i, points) => {
+      if (i >= 20 && i < 25) swapLegs(points);
+    });
+    for (const { points, world } of frames) {
+      expect(points[LEFT_KNEE].x).toBeCloseTo(0.4);
+      expect(world[RIGHT_KNEE].x).toBeCloseTo(0.6);
+    }
+  });
+
+  it("believes the model when it insists on the other side", () => {
+    const last = follow((i, points) => {
+      if (i >= 20) swapLegs(points);
+    }).at(-1)!;
+    expect(last.points[LEFT_KNEE].x).toBeCloseTo(0.6);
+  });
+
+  it("ignores a joint that is thrown away for a moment and follows a lasting change", () => {
+    const thrown = follow((i, points) => {
+      if (i === 20 || i === 21) points[LEFT_WRIST] = { ...points[LEFT_WRIST], x: 0.95 };
+    });
+    for (const { points } of thrown) expect(points[LEFT_WRIST].x).toBeCloseTo(0.4);
+    const moved = follow((i, points) => {
+      if (i >= 20) points[LEFT_WRIST] = { ...points[LEFT_WRIST], x: 0.95 };
+    });
+    expect(moved.at(-1)!.points[LEFT_WRIST].x).toBeCloseTo(0.95);
+  });
+
+  it("keeps a joint for a moment behind something, but not longer", () => {
+    const hide = (until: number) =>
+      follow((i, points) => {
+        if (i >= 20 && i < until) points[LEFT_KNEE] = { ...points[LEFT_KNEE], v: 0.4 };
+      });
+    expect(Math.min(...hide(24).map(({ points }) => points[LEFT_KNEE].v))).toBeGreaterThanOrEqual(0.6);
+    expect(hide(40)[35].points[LEFT_KNEE].v).toBe(0.4);
+  });
+
+  it("does not hold on to one person when another one is found", () => {
+    const frames = follow((i, points) => {
+      if (i >= 20) for (const point of points) point.x += 0.8;
+    });
+    expect(frames[21].points[23].x).toBeGreaterThan(1);
+  });
+});
+
+describe("what the camera sees", () => {
+  const raw = Array.from({ length: 33 }, (_, i) => ({ x: i / 100, y: 0.5, z: 0, visibility: i === 19 ? 0.4 : 0.9 }));
+
+  it("adds the middle of both hands, as sure as the less sure knuckle", () => {
+    const { points } = toFrame(0, raw, raw, 1);
+    expect(points).toHaveLength(35);
+    expect(points[HAND]).toMatchObject({ x: 0.18, v: 0.4 });
+    expect(points[HAND + 1]).toMatchObject({ x: 0.19, v: 0.9 });
+  });
+
+  const turned = (degrees: number): Frame => {
+    const frame = body(0);
+    const angle = (degrees * Math.PI) / 180;
+    for (const left of [11, 23]) {
+      frame.world[left] = { x: 0.15 * Math.cos(angle), y: 0, z: 0.15 * Math.sin(angle), v: 0.9 };
+      frame.world[left + 1] = { x: -0.15 * Math.cos(angle), y: 0, z: -0.15 * Math.sin(angle), v: 0.9 };
+    }
+    return frame;
+  };
+
+  it("tells front from side and does not guess in between", () => {
+    expect([0, 15, 45, 80, 90].map((angle) => seenFrom(turned(angle)))).toEqual(["front", "front", null, "side", "side"]);
+  });
+});
+
+describe("choice of the pose model", () => {
+  it("offers the largest model only to a device that was fast enough, and drops it when it is slow", () => {
+    expect(learnFrom({ size: "full", pace: () => 20 }, null)).toBe("fast");
+    expect(learnFrom({ size: "full", pace: () => 60 }, null)).toBeNull();
+    expect(learnFrom({ size: "full", pace: () => null }, null)).toBeNull();
+    expect(learnFrom({ size: "lite", pace: () => 10 }, null)).toBeNull();
+    expect(learnFrom({ size: "heavy", pace: () => 50 }, "exact")).toBe("exact");
+    expect(learnFrom({ size: "heavy", pace: () => 120 }, "exact")).toBe("slow");
+    expect(learnFrom({ size: "full", pace: () => 20 }, "slow")).toBe("slow");
+  });
+});

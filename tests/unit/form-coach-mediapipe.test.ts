@@ -21,8 +21,8 @@ describe("pose model of the live form check", () => {
     }
   });
 
-  it("ships both models with the app", () => {
-    for (const size of ["full", "lite"]) {
+  it("ships all models with the app", () => {
+    for (const size of ["heavy", "full", "lite"]) {
       expect(existsSync(join(root, `public/mediapipe/models/pose_landmarker_${size}.task`))).toBe(true);
     }
   });

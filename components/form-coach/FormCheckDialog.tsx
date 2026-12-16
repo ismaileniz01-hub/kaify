@@ -56,6 +56,14 @@ function ResultView({ guide, result }: { guide: LoadedGuide; result: SetResult }
             <dd>{result.reps.clean}</dd>
           </div>
         ) : null}
+        {isReps && enoughData && result.angle ? (
+          <div>
+            <dt className="ink-meta">{ui[`angle_${result.angle.joint}`]}</dt>
+            <dd dir="ltr">
+              {result.angle.low}°–{result.angle.high}°
+            </dd>
+          </div>
+        ) : null}
         <div>
           <dt className="ink-meta">{ui.time}</dt>
           <dd>{clock(result.seconds)}</dd>
@@ -294,6 +302,19 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
                 )}
               </ul>
             )}
+            {!result && !isTimer && camera.canBeExact ? (
+              <label className="fc-exact touch-44">
+                <input
+                  type="checkbox"
+                  checked={camera.isExact}
+                  onChange={(event) => camera.chooseExact(event.target.checked)}
+                />
+                <span>
+                  <b>{ui.exact}</b>
+                  {ui.exact_hint}
+                </span>
+              </label>
+            ) : null}
           </div>
         ) : null}
 

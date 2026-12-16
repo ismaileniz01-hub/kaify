@@ -1,5 +1,5 @@
 import type { LangCode } from "@/lib/lang-context-types";
-import type { AdviceId, BreathId, CameraView, IssueId, MuscleId, TempoId, TrackingLevel } from "./types";
+import type { AdviceId, BreathId, CameraView, IssueId, JointId, MuscleId, TempoId, TrackingLevel } from "./types";
 
 export type ExerciseText = {
   setup: string[];
@@ -23,9 +23,9 @@ export type UiTextId =
   | "mistakes" | "safety" | "easier" | "harder" | "rules" | "not_checked"
   | "cam_start" | "timer_start" | "cam_trial" | "cam_private" | "cam_download" | "start" | "finish" | "close"
   | "reps" | "time" | "clean_reps" | "sound_on" | "sound_off" | "switch_camera" | "loading" | "result" | "again"
-  | "cam_red" | "rest" | "use_reps" | "no_issues" | "no_permission" | "no_camera" | "load_failed";
+  | "cam_red" | "rest" | "exact" | "exact_hint" | `angle_${JointId}` | "use_reps" | "no_issues" | "no_permission" | "no_camera" | "load_failed";
 export type RuleId = "warm_up" | "weight" | "range" | "pain" | "pressure";
-export type StatusId = "step_back" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target";
+export type StatusId = "step_back" | "turn_side" | "turn_front" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target";
 
 /** One file per language. Everything is found by id, so results need no text of their own. */
 export type FormText = {

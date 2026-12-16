@@ -56,7 +56,7 @@ describe("red lines", () => {
       for (const side of ["left", "right"] as const) {
         const lines = linesOf(signal, side);
         expect(lines.length, signal).toBeGreaterThan(0);
-        for (const [a, b] of lines) expect(a >= 7 && b <= 32 && a !== b, `${signal} ${a}-${b}`).toBe(true);
+        for (const [a, b] of lines) expect(a >= 7 && b <= 34 && a !== b, `${signal} ${a}-${b}`).toBe(true);
       }
     }
   });

@@ -36,7 +36,13 @@
   "no_camera": "No se pudo abrir la cámara. Cierra otras aplicaciones que la usen y vuelve a intentarlo.",
   "load_failed": "No se pudo iniciar la revisión. Comprueba tu conexión y vuelve a intentarlo.",
   "cam_red": "Si algo está mal, esa parte se pone roja y oyes cómo corregirla.",
-  "rest": "Descanso"
+  "rest": "Descanso",
+  "exact": "Seguimiento más preciso",
+  "exact_hint": "Sigue tus articulaciones con más estabilidad. Descarga 31 MB, usa wifi.",
+  "angle_elbow": "Ángulo del codo",
+  "angle_shoulder": "Ángulo del hombro",
+  "angle_hip": "Ángulo de la cadera",
+  "angle_knee": "Ángulo de la rodilla"
  },
  "rules": {
   "warm_up": "Haz primero 1 o 2 series de calentamiento con poco peso.",
@@ -84,7 +90,9 @@
   "lost": "No te veo bien. El conteo está en pausa.",
   "fixed": "Ya está corregido. Sigue así.",
   "last_two": "Dos repeticiones más.",
-  "target": "Objetivo cumplido. Puedes terminar la serie."
+  "target": "Objetivo cumplido. Puedes terminar la serie.",
+  "turn_side": "Ponte de perfil al teléfono.",
+  "turn_front": "Ponte de frente al teléfono."
  },
  "advice": {
   "stop_and_check": "Para aquí. Corrige la técnica antes de la siguiente serie.",

@@ -36,7 +36,13 @@
   "no_camera": "Kamera açılamadı. Kamerayı kullanan diğer uygulamaları kapat, sonra tekrar dene.",
   "load_failed": "Form kontrolü başlatılamadı. Bağlantını kontrol et, sonra tekrar dene.",
   "cam_red": "Bir hata görürsem o taraf kırmızı olur ve nasıl düzelteceğini söylerim.",
-  "rest": "Dinlenme"
+  "rest": "Dinlenme",
+  "exact": "Daha hassas takip",
+  "exact_hint": "Eklemlerini daha sabit izler. 31 MB indirir, Wi-Fi kullan.",
+  "angle_elbow": "Dirsek açısı",
+  "angle_shoulder": "Omuz açısı",
+  "angle_hip": "Kalça açısı",
+  "angle_knee": "Diz açısı"
  },
  "rules": {
   "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",
@@ -84,7 +90,9 @@
   "lost": "Seni iyi göremiyorum. Sayım durdu.",
   "fixed": "Şimdi düzeldi. Böyle devam et.",
   "last_two": "Son iki tekrar.",
-  "target": "Hedef tamam. Seti bitirebilirsin."
+  "target": "Hedef tamam. Seti bitirebilirsin.",
+  "turn_side": "Telefona yan dön.",
+  "turn_front": "Yüzünü telefona dön."
  },
  "advice": {
   "stop_and_check": "Burada dur. Sonraki setten önce formunu düzelt.",

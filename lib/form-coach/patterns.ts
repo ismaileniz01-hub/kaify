@@ -23,6 +23,9 @@ const reps = (
   { tempo = "controlled", detect, ...flags }: More = {},
 ): Pattern => ({ mode: "reps", breath, tempo, rep: { signal, start, turn, effort, ...flags }, detect });
 
+/** The height of both elbows in the picture, steadier than comparing two angles in space. */
+const UNEVEN_RAISE = over("elbow_height_diff", "max", 0.25, { views: ["front", "back"] });
+
 /**
  * Movement patterns. An exercise points to one pattern and inherits its rep
  * rule, breathing, tempo and detections. Angles are degrees, the rest ratios.
@@ -49,10 +52,10 @@ export const PATTERNS = {
   face_pull: reps("pull", "elbow", 160, 80, "toTurn"),
 
   // Shoulders, arms and traps
-  raise: reps("effort", "arm_raise", 15, 85, "toTurn"),
+  raise: reps("effort", "arm_raise", 15, 85, "toTurn", { detect: { uneven_arms: UNEVEN_RAISE } }),
   rear_raise: reps("effort", "wrist_spread", 0.8, 2.4, "toTurn"),
   upright_row: reps("effort", "elbow", 165, 80, "toTurn", {
-    detect: { above_shoulder: over("elbow_height", "max", 0.08) },
+    detect: { above_shoulder: over("elbow_height", "max", 0.08), uneven_arms: UNEVEN_RAISE },
   }),
   curl: reps("effort", "elbow", 160, 55, "toTurn"),
   pushdown: reps("push", "elbow", 75, 165, "toTurn"),

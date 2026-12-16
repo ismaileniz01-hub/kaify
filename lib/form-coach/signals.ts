@@ -7,6 +7,8 @@ export const SIGNALS = {
   arm_raise: { kind: "angle", a: "hip", b: "shoulder", c: "elbow" },
   hip: { kind: "angle", a: "shoulder", b: "hip", c: "knee" },
   knee: { kind: "angle", a: "hip", b: "knee", c: "ankle" },
+  /** 180 is a straight line from the forearm to the knuckles. */
+  wrist: { kind: "angle", a: "elbow", b: "wrist", c: "hand" },
   neck: { kind: "angle", a: "ear", b: "shoulder", c: "hip" },
   torso_tilt: { kind: "tilt", from: "hip", to: "shoulder" },
   torso_lean: { kind: "lean", from: "hip", to: "shoulder" },
@@ -41,4 +43,5 @@ export const SIGNALS = {
   hip_travel: { kind: "travel", point: "hip" },
   shoulder_travel: { kind: "travel", point: "shoulder" },
   elbow_side_diff: { kind: "sideDiff", of: "elbow" },
+  elbow_height_diff: { kind: "sideDiff", of: "elbow_height" },
 } as const satisfies Record<string, SignalDef>;

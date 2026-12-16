@@ -54,7 +54,8 @@ export const ISSUES = {
   hips_drop: fix(over("hip", "max", 125, SIDE)),
   body_breaks: fix(over("hip", "range", 18, SIDE)),
   torso_swings: fix(over("torso_tilt", "range", 12)),
-  torso_rises: fix(over("torso_tilt", "range", 15, SIDE)),
+  // A coach's correct rows measured 12-16 degrees.
+  torso_rises: fix(over("torso_tilt", "range", 20, SIDE)),
   torso_turns: fix(over("shoulder_width", "range", 0.2)),
   leans_back: fix(under("torso_lean", "min", -10, SIDE)),
   leans_sideways: fix(over("shoulder_level", "max", 0.12, FRONT)),
@@ -99,7 +100,8 @@ export const ISSUES = {
   rotation_missing: tip(null),
   rolls_shoulders: tip(null),
   shoulders_forward: fix(null),
-  wrist_bends: fix(null),
+  // Straight wrists measured 154 degrees and more. From the front the hand points at the camera.
+  wrist_bends: fix(under("wrist", "min", 130, { views: ["side"] })),
   forearm_tilts: fix(null),
   forearm_lifts: fix(null),
   hands_touch_floor: tip(null),

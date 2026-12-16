@@ -19,6 +19,7 @@ const PARTS: Record<SignalId, Landmark[][]> = {
   arm_raise: UPPER_ARM,
   hip: HIP,
   knee: LEG,
+  wrist: [["elbow", "wrist", "hand"]],
   neck: NECK,
   torso_tilt: TORSO,
   torso_lean: TORSO,
@@ -48,6 +49,7 @@ const PARTS: Record<SignalId, Landmark[][]> = {
   hip_travel: [...TORSO, ["leftHip", "rightHip"]],
   shoulder_travel: SHOULDERS,
   elbow_side_diff: [["leftShoulder", "leftElbow", "leftWrist"], ["rightShoulder", "rightElbow", "rightWrist"]],
+  elbow_height_diff: [["leftShoulder", "leftElbow"], ["rightShoulder", "rightElbow"]],
 };
 
 export function linesOf(signal: SignalId, side: Side): Line[] {

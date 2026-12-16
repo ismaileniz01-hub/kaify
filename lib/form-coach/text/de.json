@@ -36,7 +36,13 @@
   "no_camera": "Die Kamera ließ sich nicht öffnen. Schließ andere Apps, die sie nutzen, und versuch es noch einmal.",
   "load_failed": "Die Prüfung konnte nicht starten. Prüf deine Verbindung und versuch es noch einmal.",
   "cam_red": "Wenn etwas nicht stimmt, wird die Stelle rot und du hörst, wie du es korrigierst.",
-  "rest": "Pause"
+  "rest": "Pause",
+  "exact": "Genauere Erkennung",
+  "exact_hint": "Verfolgt deine Gelenke ruhiger. Lädt 31 MB herunter, nutze WLAN.",
+  "angle_elbow": "Ellenbogenwinkel",
+  "angle_shoulder": "Schulterwinkel",
+  "angle_hip": "Hüftwinkel",
+  "angle_knee": "Kniewinkel"
  },
  "rules": {
   "warm_up": "Mach zuerst 1-2 Aufwärmsätze mit leichtem Gewicht.",
@@ -84,7 +90,9 @@
   "lost": "Ich sehe dich nicht gut. Das Zählen ist pausiert.",
   "fixed": "Jetzt stimmt es. Weiter so.",
   "last_two": "Noch zwei Wiederholungen.",
-  "target": "Ziel erreicht. Du kannst den Satz beenden."
+  "target": "Ziel erreicht. Du kannst den Satz beenden.",
+  "turn_side": "Dreh dich seitlich zum Handy.",
+  "turn_front": "Dreh dich mit dem Gesicht zum Handy."
  },
  "advice": {
   "stop_and_check": "Hör hier auf. Korrigiere deine Technik vor dem nächsten Satz.",
