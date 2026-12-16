@@ -8,7 +8,7 @@ import { resolveLocale } from "@/lib/i18n/dictionary";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { prioritizeTeamFactLines } from "@/lib/kaios/context/physique-summary";
-import { peekQuota } from "@/lib/ai/quota-guard";
+import { peekQuota, refundQuota, settleQuota } from "@/lib/ai/quota-guard";
 import { CONTEXT_BUDGET } from "@/lib/ai/budget";
 import { type CoachId } from "@/lib/kaios/routing/intent";
 import { coachRetryLine } from "@/lib/kaios/coach-retry";
@@ -351,17 +351,35 @@ export function compactTeamFacts(snapshot: string): string[] {
   return prioritizeTeamFactLines(snapshot, 10);
 }
 
-/**
- * The allowance counts messages: the one message reserved before the reply
- * is the whole charge, whatever the model's token count. This only reads the
- * allowance back for the client after a reply.
- */
 export async function settleChatQuota(params: {
   userId: string;
   tokensReserved: number;
   totalTokens: number;
   locale?: string;
 }) {
+  const reserved = params.tokensReserved;
+  const extraTokens = params.totalTokens - reserved;
+  if (extraTokens > 0) {
+    return (
+      (await settleQuota({
+        userId: params.userId,
+        resource: "text_tokens",
+        amount: extraTokens,
+      })) ??
+      (await peekQuota({
+        userId: params.userId,
+        resource: "text_tokens",
+        locale: params.locale,
+      }))
+    );
+  }
+  if (extraTokens < 0) {
+    await refundQuota({
+      userId: params.userId,
+      resource: "text_tokens",
+      amount: -extraTokens,
+    });
+  }
   return peekQuota({
     userId: params.userId,
     resource: "text_tokens",

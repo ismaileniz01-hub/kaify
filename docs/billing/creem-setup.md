@@ -56,4 +56,4 @@ deployed (deploy the code first, then run the migrations).
 
 The monthly products and the lifetime product are unchanged. Once the new
 ids are live, the old yearly products (12 months for the price of 11) can be
-archived in Creem; their descriptions still mention tokens.
+archived in Creem.

@@ -11,8 +11,8 @@ import { useLang } from "@/lib/lang-context";
 import { useNativeApp } from "@/lib/native/platform";
 import type { UsageNodeDTO, UsageStatusDTO } from "@/lib/types/domain.types";
 
-/** One coach message costs this much of the allowance (CHAT_MESSAGE_COST on the server). */
-const MESSAGE_RESERVE = 1;
+/** One message reserves this much (CHAT_TOKEN_RESERVE on the server). */
+const MESSAGE_RESERVE = 500;
 const DISMISSED_KEY = "kaify.usage.near";
 const DAY = { day: "numeric", month: "long" } as const;
 

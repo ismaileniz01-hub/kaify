@@ -165,7 +165,7 @@ describe("streamCoachReply (K-052 characterization)", () => {
     expect(quota.settleQuota).not.toHaveBeenCalled();
   });
 
-  it("streams a normal reply, stores it and bills one message", async () => {
+  it("streams a normal reply, stores it and bills tokens above the reserve", async () => {
     const reply = "Do three sets of eight squats with a steady tempo.";
     vi.mocked(orchestrateCoachChat).mockImplementation(async function* (_input, out) {
       yield { event: "delta", data: { content: reply } };
@@ -190,7 +190,7 @@ describe("streamCoachReply (K-052 characterization)", () => {
     const coachRows = db.inserts.filter((i) => i.table === "chat_messages" && i.row.sender === "coach");
     expect(coachRows).toHaveLength(1);
     expect(coachRows[0]!.row.content).toBe(reply);
-    expect(quota.settleQuota).not.toHaveBeenCalled();
+    expect(quota.settleQuota).toHaveBeenCalledWith(expect.objectContaining({ amount: 200 }));
     expect(quota.refundQuota).not.toHaveBeenCalled();
     expect(done.usage).toEqual({ used: 1200, limit: 100000, remaining: 98800, percent: 1 });
     expect(ModelRouter.completeText).not.toHaveBeenCalled();

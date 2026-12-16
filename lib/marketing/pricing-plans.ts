@@ -87,7 +87,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "zinc",
     perks: [
       "All 4 AI coaches unlocked",
-      "300 coach messages / month",
+      "1M coaching tokens / month",
       "2 Maya meal scans / day",
       "1 Leo physique scan / week",
       "Streaks, gems & Kai",
@@ -104,7 +104,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "purple",
     perks: [
       "Everything in Essential",
-      "750 coach messages / month",
+      "2.5M coaching tokens / month",
       "3 Maya meal scans / day",
       "2 Leo physique scans / week",
       "Priority AI responses",
@@ -122,7 +122,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "amber",
     perks: [
       "Everything in Pro",
-      "1,500 coach messages / month",
+      "5M coaching tokens / month",
       "5 Maya meal scans / day",
       "3 Leo physique scans / week",
       "Deepest coach memory",
@@ -218,10 +218,10 @@ export const PLAN_COMPARISON: PlanFeature[] = [
     premium: true,
   },
   {
-    label: "Coach messages",
-    essential: "300 / month",
-    pro: "750 / month",
-    premium: "1,500 / month",
+    label: "Monthly coaching capacity",
+    essential: "1M tokens / month",
+    pro: "2.5M tokens / month",
+    premium: "5M tokens / month",
     highlight: true,
   },
   {

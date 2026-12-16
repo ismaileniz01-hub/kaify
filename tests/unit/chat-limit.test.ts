@@ -7,7 +7,7 @@ const NOW = Date.parse("2026-12-15T12:00:00Z");
 const RESET = "2027-01-09T00:00:00Z";
 const WEEK_RESET = "2026-12-21T00:00:00Z";
 const DAY_RESET = "2026-12-16T00:00:00Z";
-const node = (percent: number, resetsAt: string, limit = 300) => ({
+const node = (percent: number, resetsAt: string, limit = 1_000_000) => ({
   used: (percent * limit) / 100,
   limit,
   remaining: Math.max(limit - (percent * limit) / 100, 0),
