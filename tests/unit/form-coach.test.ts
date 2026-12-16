@@ -1,0 +1,108 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { GYM_EXERCISE_GROUPS, HOME_EXERCISE_GROUPS } from "@/lib/exercise-library";
+import { EXERCISES } from "@/lib/form-coach/exercises";
+import { getInstruction, toFormKey, type Instruction } from "@/lib/form-coach/instruction";
+import { ISSUES } from "@/lib/form-coach/issues";
+import { formTextLang, loadFormText, type FormText } from "@/lib/form-coach/load-text";
+import { PATTERNS } from "@/lib/form-coach/patterns";
+import { SIGNALS } from "@/lib/form-coach/signals";
+import { MUSCLE_IDS } from "@/lib/form-coach/types";
+import { LANG_OPTIONS } from "@/lib/lang-context";
+
+const libraryKeys = [...GYM_EXERCISE_GROUPS, ...HOME_EXERCISE_GROUPS].flatMap((group) =>
+  group.exercises.map(({ key }) => toFormKey(key)),
+);
+const TEXT_DIR = join(process.cwd(), "lib/form-coach/text");
+const textOf = (lang: string) =>
+  JSON.parse(readFileSync(join(TEXT_DIR, `${lang}.json`), "utf8")) as FormText;
+const textLangs = readdirSync(TEXT_DIR).map((file) => file.replace(".json", ""));
+const instructionOf = (key: string) => getInstruction(key) as Instruction;
+
+describe("form coach instructions", () => {
+  it("cover exactly the exercises of the library", () => {
+    expect(Object.keys(EXERCISES).sort()).toEqual([...new Set(libraryKeys)].sort());
+  });
+
+  it.each(Object.keys(EXERCISES))("%s resolves to a usable instruction", (key) => {
+    const instruction = instructionOf(`library.ex.${key}`);
+    expect(instruction.key).toBe(key);
+    expect(instruction.muscles.main.length).toBeGreaterThan(0);
+    // Every known mistake is either checked or openly listed as not checked.
+    const sorted = (ids: string[]) => [...ids].sort();
+    expect(sorted([...instruction.checks.map(({ id }) => id), ...instruction.notChecked])).toEqual(
+      sorted(instruction.issues),
+    );
+    for (const signal of instruction.signals) expect(SIGNALS).toHaveProperty(signal);
+    if (instruction.level === "timer") {
+      expect(instruction.checks).toEqual([]);
+    } else {
+      expect(instruction.landmarks.length).toBeGreaterThan(0);
+    }
+    if (instruction.level === "count") {
+      expect(instruction.checks.every(({ detect }) => detect.by !== "signal")).toBe(true);
+    }
+    if (instruction.level === "full" || instruction.level === "partial") {
+      expect(instruction.checks.length).toBeGreaterThan(0);
+    }
+  });
+
+  it("uses every pattern and issue", () => {
+    const specs = Object.values(EXERCISES);
+    expect(Object.keys(PATTERNS).filter((id) => !specs.some((s) => s.pattern === id))).toEqual([]);
+    expect(Object.keys(ISSUES).filter((id) => !specs.some((s) => s.issues.includes(id as never)))).toEqual([]);
+  });
+
+  it("returns null for unknown keys", () => {
+    expect(getInstruction("library.ex.gym.unknown")).toBeNull();
+    expect(getInstruction("toString")).toBeNull();
+  });
+});
+
+describe("form coach texts", () => {
+  const english = textOf("en");
+  const shape = (value: unknown): unknown =>
+    typeof value === "string"
+      ? "text"
+      : Array.isArray(value)
+        ? value.map(shape)
+        : Object.fromEntries(
+            Object.entries(value as object).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => [k, shape(v)]),
+          );
+  const strings = (value: unknown): string[] =>
+    typeof value === "string" ? [value] : Object.values(value as object).flatMap(strings);
+
+  it("names every id the instructions use", () => {
+    expect(Object.keys(english.issues).sort()).toEqual(Object.keys(ISSUES).sort());
+    expect(Object.keys(english.muscle).sort()).toEqual([...MUSCLE_IDS].sort());
+    for (const key of Object.keys(EXERCISES)) {
+      const { textKey, breath, tempo, view, level } = instructionOf(key);
+      expect(english.exercises, key).toHaveProperty([textKey]);
+      expect(english.breath[breath] && english.tempo[tempo] && english.view[view] && english.level[level]).toBeTruthy();
+    }
+  });
+
+  it.each(textLangs)("%s is complete", (lang) => {
+    const text = textOf(lang);
+    expect(shape({ ...text, exercises: {} })).toEqual(shape({ ...english, exercises: {} }));
+    expect(Object.keys(text.exercises).sort()).toEqual(Object.keys(english.exercises).sort());
+    for (const [key, exercise] of Object.entries(text.exercises)) {
+      expect(exercise.setup.length, key).toBeGreaterThan(1);
+      expect(exercise.steps.length, key).toBeGreaterThan(1);
+      // A missing warning would hide a risk from speakers of that language.
+      expect(Boolean(exercise.safety), key).toBe(Boolean(english.exercises[key].safety));
+    }
+    expect(strings(text).filter((line) => !line.trim() || /[{}<>|]/.test(line))).toEqual([]);
+  });
+
+  it("every app language loads a guide", async () => {
+    for (const { code } of LANG_OPTIONS) {
+      const loaded = await loadFormText(code);
+      expect(loaded.lang).toBe(formTextLang(code));
+      expect(loaded.text.ui.setup).toBeTruthy();
+    }
+    expect(textLangs.filter((lang) => formTextLang(lang as "en") !== lang)).toEqual([]);
+    expect(formTextLang("es-mx")).toBe("es");
+  });
+});

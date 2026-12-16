@@ -1,0 +1,139 @@
+import { EXERCISES, type ExerciseSpec } from "./exercises";
+import { ISSUES } from "./issues";
+import { PATTERNS, type Pattern } from "./patterns";
+import { SIGNALS } from "./signals";
+import type {
+  BreathId, CameraView, Detection, IssueId, Landmark, MuscleId, PatternMode, RepRule,
+  Severity, SignalDef, SignalId, TempoId, TrackingLevel,
+} from "./types";
+
+/** Raise when exercises, patterns, issues or limits change, so old results stay comparable. */
+export const INSTRUCTION_VERSION = 1;
+
+/** One set of rules for every exercise: how to watch, when to speak, how to score. */
+export const SESSION_RULES = {
+  /** A landmark counts as seen from this confidence on. */
+  minLandmarkConfidence: 0.6,
+  /** Below this share of readable frames the set gets no score. */
+  minVisibility: 0.7,
+  /** Stand still this long at the start; resting values are measured here. */
+  calibrationSeconds: 2,
+  /** A mistake must last this long inside a rep, so one noisy frame never counts. */
+  minIssueMs: 150,
+  /** Share of the start→turn range that makes a movement count as a rep. */
+  countFrom: 0.6,
+  /** Share of the range that may be missing before the rep is "too short". */
+  reachTolerance: 0.1,
+  /** Speak after the same mistake in this many reps in a row; "stop" speaks at once. */
+  repsBeforeCue: 2,
+  secondsBetweenCues: 6,
+  /** A mistake is reported after the set only from this share of reps and this many reps. */
+  reportShare: 0.3,
+  reportMinReps: 2,
+  /** More corrections than this at once help nobody. */
+  maxReportedIssues: 2,
+  minRepsForScore: 3,
+  /** score = 100 - sum(penalty x share of reps with the mistake), never below 0. */
+  penalty: { stop: 60, fix: 35, tip: 15 } satisfies Record<Severity, number>,
+} as const;
+
+export type Check = { id: IssueId; severity: Severity; detect: Detection };
+
+/** Everything the analyser needs for one exercise, with all lookups done. */
+export type Instruction = {
+  version: number;
+  key: string;
+  level: TrackingLevel;
+  view: CameraView;
+  mode: PatternMode;
+  rep: RepRule | null;
+  hold: NonNullable<Pattern["hold"]> | null;
+  /** Mistakes the camera checks, most important first. */
+  checks: Check[];
+  /** Known mistakes it must not judge. Show them as a reminder instead. */
+  notChecked: IssueId[];
+  issues: IssueId[];
+  signals: SignalId[];
+  /** Body points that must be visible before the set may start. */
+  landmarks: Landmark[];
+  muscles: { main: MuscleId[]; helpers: MuscleId[] };
+  breath: BreathId;
+  tempo: TempoId;
+  /** Key of the written guide in text/<lang>.json. */
+  textKey: string;
+};
+
+const PREFIX = "library.ex.";
+
+/** Accepts "library.ex.gym.bench_press" or "gym.bench_press". */
+export function toFormKey(exerciseKey: string): string {
+  return exerciseKey.startsWith(PREFIX) ? exerciseKey.slice(PREFIX.length) : exerciseKey;
+}
+
+/** Can this exercise, seen from this side, really show the mistake? */
+function canJudge(detect: Detection, spec: ExerciseSpec, pattern: Pattern): boolean {
+  if (spec.level === "timer") return false;
+  // Range and speed come from the rep signal itself, so they survive blocking equipment.
+  if (detect.by !== "signal") return pattern.mode === "reps";
+  if (spec.level === "count") return false;
+  if (detect.views && !detect.views.includes(spec.view)) return false;
+  return detect.during === undefined || pattern.mode === "reps";
+}
+
+function landmarksOf(id: SignalId): Landmark[] {
+  const def: SignalDef = SIGNALS[id];
+  switch (def.kind) {
+    case "angle": return [def.a, def.b, def.c];
+    case "gap": return [def.a, def.b, ...def.per];
+    case "offset": return [def.point, def.from, def.to];
+    case "travel": return [def.point, "shoulder", "hip"];
+    case "sideDiff": return landmarksOf(def.of as SignalId);
+    default: return [def.from, def.to];
+  }
+}
+
+const unique = <T,>(values: T[]): T[] => [...new Set(values)];
+
+export function getInstruction(exerciseKey: string): Instruction | null {
+  const key = toFormKey(exerciseKey);
+  if (!Object.hasOwn(EXERCISES, key)) return null;
+  const spec = EXERCISES[key];
+  const pattern: Pattern = PATTERNS[spec.pattern];
+
+  const checks: Check[] = [];
+  const notChecked: IssueId[] = [];
+  for (const id of spec.issues) {
+    const own = pattern.detect?.[id];
+    const detect: Detection | null = own === undefined ? ISSUES[id].detect : own;
+    if (detect && canJudge(detect, spec, pattern)) {
+      checks.push({ id, severity: ISSUES[id].severity, detect });
+    } else {
+      notChecked.push(id);
+    }
+  }
+
+  const signals = unique([
+    ...(pattern.rep && spec.level !== "timer" ? [pattern.rep.signal] : []),
+    ...(pattern.hold ? [pattern.hold.signal] : []),
+    ...checks.flatMap(({ detect }) => (detect.by === "signal" ? [detect.signal] : [])),
+  ]);
+
+  return {
+    version: INSTRUCTION_VERSION,
+    key,
+    level: spec.level,
+    view: spec.view,
+    mode: pattern.mode,
+    rep: pattern.rep ?? null,
+    hold: pattern.hold ?? null,
+    checks,
+    notChecked,
+    issues: spec.issues,
+    signals,
+    landmarks: unique(signals.flatMap(landmarksOf)),
+    muscles: spec.muscles,
+    breath: spec.breath ?? pattern.breath,
+    tempo: pattern.tempo,
+    textKey: spec.textOf ?? key,
+  };
+}

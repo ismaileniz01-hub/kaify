@@ -1,0 +1,2062 @@
+{
+ "ui": {
+  "setup": "Hazırlık",
+  "movement": "Hareket",
+  "good_rep": "Doğru tekrar",
+  "breathing": "Nefes",
+  "tempo": "Tempo",
+  "main_muscles": "Ana kaslar",
+  "helper_muscles": "Yardımcı kaslar",
+  "mistakes": "Sık hatalar",
+  "safety": "Güvenlik",
+  "easier": "Kolayı",
+  "harder": "Zoru",
+  "rules": "Her harekette geçerli kurallar",
+  "not_checked": "Kamera bunları kontrol edemez, kendin dikkat et."
+ },
+ "rules": {
+  "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",
+  "weight": "Son tekrarda da formun bozulmayacak bir ağırlık seç.",
+  "range": "Kontrol edebildiğin en geniş aralıkta çalış.",
+  "pain": "Keskin ağrı, uyuşma, baş dönmesi veya göğüs ağrısında hemen bırak.",
+  "pressure": "Yüksek tansiyonun veya kalp sorunun varsa nefesini hiç tutma ve önce doktoruna danış."
+ },
+ "breath": {
+  "push": "İterken nefes ver, dönerken al.",
+  "pull": "Çekerken nefes ver, dönerken al.",
+  "effort": "Zorlandığın yönde nefes ver, dönerken al.",
+  "steady": "Düzenli nefes al ver, nefesini tutma.",
+  "brace": "Tekrara başlamadan nefes alıp karnını sık. Zor noktayı geçince nefes ver."
+ },
+ "tempo": {
+  "controlled": "Zorlandığın yönde 1-2 saniye, dönüşte 2-3 saniye.",
+  "jump": "Yukarı hızlı, iniş yumuşak. Yeni tekrardan önce dengeni bul.",
+  "hold": "Sabit bekle. Formun bozulunca bitir.",
+  "slow": "Yavaş ve kesintisiz, tekrar başına 4-6 saniye.",
+  "rhythm": "Kalçan ve sırtın sabit kaldığı en yüksek hızda.",
+  "walk": "Kısa ve düzenli adımlar. Acele etme.",
+  "climb": "Her adımdan sonra dur ve dengeni bul."
+ },
+ "view": {
+  "side": "Telefonu yan tarafına, kalça yüksekliğinde, 2-3 metre uzağa koy.",
+  "front": "Telefonu karşına, göğüs yüksekliğinde, 2-3 metre uzağa koy.",
+  "diagonal": "Telefonu çapraz önüne, kalça yüksekliğinde, 2-3 metre uzağa koy.",
+  "back": "Telefonu arkana, göğüs yüksekliğinde, 2-3 metre uzağa koy.",
+  "head": "Telefonu başının arkasına, sehpadan biraz yükseğe, 2 metre uzağa koy.",
+  "above": "Telefonu seni yukarıdan görecek yüksek bir yere koy."
+ },
+ "level": {
+  "full": "Tekrarlarını sayar ve formunu kontrol eder.",
+  "partial": "Tekrarlarını sayar ve formunun bir kısmını kontrol eder.",
+  "count": "Tekrarlarını sayar, hareket aralığını ve hızını kontrol eder. Alet vücudunun geri kalanını kapatır.",
+  "timer": "Yalnızca süre tutar. Kamera bu hareketi değerlendiremez."
+ },
+ "status": {
+  "step_back": "Tüm vücudun görünene kadar geri git.",
+  "too_dark": "Ortam çok karanlık. Daha fazla ışık aç.",
+  "one_person": "Görüntüde yalnızca bir kişi olmalı.",
+  "hold_still": "Başlangıç duruşunda kıpırdamadan bekle.",
+  "begin": "Hazır. Başlayabilirsin.",
+  "lost": "Seni iyi göremiyorum. Sayım durdu."
+ },
+ "advice": {
+  "stop_and_check": "Burada dur. Sonraki setten önce formunu düzelt.",
+  "lighten": "Sonraki sette ağırlığı azalt.",
+  "fix_one_thing": "Ağırlık aynı kalsın. Sonraki sette bu tek noktaya çalış.",
+  "keep": "İyi set. Sonrakini de aynı şekilde yap.",
+  "progress": "Temiz set. Sonrakini biraz zorlaştırabilirsin.",
+  "not_enough_data": "Kamera bu seti değerlendirecek kadar göremedi."
+ },
+ "muscle": {
+  "chest": "Göğüs",
+  "upper_chest": "Üst göğüs",
+  "lower_chest": "Alt göğüs",
+  "front_delts": "Ön omuz",
+  "side_delts": "Yan omuz",
+  "rear_delts": "Arka omuz",
+  "shoulders": "Omuz",
+  "rotator_cuff": "Omuz döndürücüler",
+  "triceps": "Arka kol",
+  "biceps": "Pazı",
+  "forearms": "Önkol",
+  "grip": "Kavrama",
+  "lats": "Kanat",
+  "mid_back": "Orta sırt",
+  "upper_back": "Üst sırt",
+  "traps": "Trapez",
+  "lower_back": "Bel",
+  "abs": "Karın",
+  "obliques": "Yan karın",
+  "glutes": "Kalça",
+  "side_glutes": "Yan kalça",
+  "quads": "Ön bacak",
+  "hamstrings": "Arka bacak",
+  "inner_thighs": "İç bacak",
+  "hip_flexors": "Kalça bükücüler",
+  "calves": "Baldır",
+  "deep_calves": "Derin baldır kası (soleus)",
+  "heart_lungs": "Kalp ve akciğer",
+  "stabilizers": "Denge kasları"
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Yeterince inmiyorsun",
+   "why": "Kasın gerildiği kısım atlanır.",
+   "cue": "Biraz daha aşağı in."
+  },
+  "partial_top": {
+   "what": "Hareketi erken bitiriyorsun",
+   "why": "Kas tam kasılmaz.",
+   "cue": "Hareketi sonuna kadar tamamla."
+  },
+  "partial_pull": {
+   "what": "Yeterince çekmiyorsun",
+   "why": "Kürek kemiklerin birbirine yaklaşmaz.",
+   "cue": "Biraz daha çek."
+  },
+  "heel_not_low": {
+   "what": "Topuğun yeterince inmiyor",
+   "why": "Baldır gerilmez, oysa en önemli kısım budur.",
+   "cue": "Topuğunu daha aşağı indir."
+  },
+  "no_full_stretch": {
+   "what": "Dönüşü tamamlamıyorsun",
+   "why": "Kasın gerildiği kısım atlanır.",
+   "cue": "Kolların uzayana kadar geri dön."
+  },
+  "arms_not_straight": {
+   "what": "Kolların tam açılmıyor",
+   "why": "Hareketin en zor kısmı eksik kalır.",
+   "cue": "Kollarını tamamen uzat."
+  },
+  "hips_not_open": {
+   "what": "Kalçan tam açılmıyor",
+   "why": "Kalça kasın tam kasılmaz.",
+   "cue": "Kalçanı biraz daha it ve sık."
+  },
+  "knee_drive_short": {
+   "what": "Dizin yeterince öne gelmiyor",
+   "why": "Karnın işin yarısını yapar.",
+   "cue": "Dizini göğsüne daha çok çek."
+  },
+  "holds_too_high": {
+   "what": "Çok yüksekte bekliyorsun",
+   "why": "Ön bacağına daha az yük biner.",
+   "cue": "Biraz daha aşağı kay."
+  },
+  "drops_fast": {
+   "what": "Çok hızlı dönüyorsun",
+   "why": "Kasların dinlenir, yük eklemlerine biner.",
+   "cue": "Dönüşte yavaşla."
+  },
+  "rushes": {
+   "what": "Çok hızlı yapıyorsun",
+   "why": "İşi kasların yerine savurma yapar.",
+   "cue": "Yavaşla, kontrolü koru."
+  },
+  "no_pause": {
+   "what": "Beklemeden dönüyorsun",
+   "why": "Kas tam kasılmaz.",
+   "cue": "Sonda kısa bir süre dur."
+  },
+  "bounces": {
+   "what": "Barı göğsünden sektiriyorsun",
+   "why": "Kontrolü kaybedersin, darbeyi kaburgaların alır.",
+   "cue": "Göğsünde kısaca dur."
+  },
+  "hips_sag": {
+   "what": "Kalçan düşüyor",
+   "why": "Yük karnından beline kayar.",
+   "cue": "Karnını sık, kalçanı kaldır."
+  },
+  "hips_high": {
+   "what": "Kalçan çok yukarıda",
+   "why": "Karnın ve göğsün daha az çalışır.",
+   "cue": "Kalçanı vücudunla aynı çizgiye indir."
+  },
+  "hips_drop": {
+   "what": "Kalçan alçalıyor",
+   "why": "Yük omzundan göğsüne kayar.",
+   "cue": "Kalçanı yüksekte tut."
+  },
+  "body_breaks": {
+   "what": "Vücudun kalçadan kırılıyor",
+   "why": "Sırtın çekmez, kalçan sallanır.",
+   "cue": "Vücudunu tek parça hareket ettir."
+  },
+  "torso_swings": {
+   "what": "Gövdeni savuruyorsun",
+   "why": "Ağırlığı savurma kaldırır, belin zorlanır.",
+   "cue": "Gövdeni sabit tut, gerekirse ağırlığı azalt."
+  },
+  "torso_rises": {
+   "what": "Gövden yükseliyor",
+   "why": "İşi bacakların ve belin alır.",
+   "cue": "Gövde açını koru."
+  },
+  "torso_turns": {
+   "what": "Gövden dönüyor",
+   "why": "Kasın işini burulma yapar.",
+   "cue": "Göğsünü ve kalçanı düz tut."
+  },
+  "leans_back": {
+   "what": "Geriye yaslanıyorsun",
+   "why": "Belin sıkışır.",
+   "cue": "Kalçanı ve karnını sık, dik dur."
+  },
+  "leans_sideways": {
+   "what": "Yana eğiliyorsun",
+   "why": "Yük belinin bir tarafına biner.",
+   "cue": "Omuzlarını aynı hizada tut."
+  },
+  "chest_drops": {
+   "what": "Göğsün öne düşüyor",
+   "why": "Yük beline kayar.",
+   "cue": "Göğsünü yukarıda tut."
+  },
+  "hips_rise_first": {
+   "what": "Kalçan önce kalkıyor",
+   "why": "Ağırlığı tek başına belin kaldırır.",
+   "cue": "Göğsünü ve kalçanı birlikte kaldır."
+  },
+  "overextends_top": {
+   "what": "Üstte geriye yaslanıyorsun",
+   "why": "Belin sıkışır.",
+   "cue": "Yalnızca dik dur, geriye yaslanma."
+  },
+  "lifts_too_high": {
+   "what": "Çok yükseğe kalkıyorsun",
+   "why": "Belin sıkışır.",
+   "cue": "Daha az kalk, kontrollü ol."
+  },
+  "hips_lift": {
+   "what": "Kalçan pedden kalkıyor",
+   "why": "Belin çukurlaşır ve yükü alır.",
+   "cue": "Kalçanı pede bastır."
+  },
+  "hips_move": {
+   "what": "Kalçan oynuyor",
+   "why": "Karnının işini kalçan yapar.",
+   "cue": "Kalçanı sabit tut, karnını kıvır."
+  },
+  "leaves_pad": {
+   "what": "Pedden ayrılıyorsun",
+   "why": "Desteğini kaybedersin, belin yardım eder.",
+   "cue": "Pede yaslı kal."
+  },
+  "hip_bends": {
+   "what": "Kalçan kırılıyor",
+   "why": "Karnın yükten kaçar.",
+   "cue": "Vücudunu tek çizgide tut."
+  },
+  "back_off_wall": {
+   "what": "Sırtın duvardan ayrılıyor",
+   "why": "Desteğini kaybedersin.",
+   "cue": "Sırtını duvara yasla."
+  },
+  "back_rounds": {
+   "what": "Sırtın yuvarlanıyor",
+   "why": "Omurgana binen yük artar.",
+   "cue": "Dur, ağırlığı azalt ve sırtını düzelt."
+  },
+  "back_arches": {
+   "what": "Belin çukurlaşıyor",
+   "why": "Yükü belin alır.",
+   "cue": "Karnını sık, kaburganı aşağı çek."
+  },
+  "low_back_lifts": {
+   "what": "Belin yerden kalkıyor",
+   "why": "Kalça kasların omurganı çeker.",
+   "cue": "Belini yere bastır, bacaklarını yükselt."
+  },
+  "pelvis_tucks": {
+   "what": "Kalçan pedden kıvrılıyor",
+   "why": "Belin yük altında yuvarlanır.",
+   "cue": "O kadar derine inme."
+  },
+  "elbows_flare": {
+   "what": "Dirseklerin yana açılıyor",
+   "why": "Omzuna daha çok yük biner.",
+   "cue": "Dirseklerini gövdene yaklaştır."
+  },
+  "elbows_drop": {
+   "what": "Dirseklerin düşüyor",
+   "why": "Hareket normal sırt çekişine döner.",
+   "cue": "Dirseklerini omuz hizasında tut."
+  },
+  "elbow_bends": {
+   "what": "Dirsek açın değişiyor",
+   "why": "İşi kolların alır.",
+   "cue": "Dirsek açını sabit tut."
+  },
+  "elbow_drifts": {
+   "what": "Üst kolun oynuyor",
+   "why": "İşi omzun alır.",
+   "cue": "Üst kolunu sabit tut."
+  },
+  "arm_leaves_pad": {
+   "what": "Üst kolun pedden kalkıyor",
+   "why": "Omzun ve sırtın yardım eder.",
+   "cue": "Üst kolunu pede bastır."
+  },
+  "arms_bend": {
+   "what": "Kolların bükülüyor",
+   "why": "Trapezin yerine pazın çeker.",
+   "cue": "Kollarını düz tut."
+  },
+  "shrugs": {
+   "what": "Omuzların kulağına kalkıyor",
+   "why": "İşi boyun kasların alır.",
+   "cue": "Omuzlarını kulaklarından uzağa, aşağı çek."
+  },
+  "above_shoulder": {
+   "what": "Omuz hizasını aşıyorsun",
+   "why": "Omuz ekleminde yer daralır.",
+   "cue": "Omuz hizasında dur."
+  },
+  "hand_above_elbow": {
+   "what": "Ellerin dirseklerinden yüksekte",
+   "why": "Yük omzunun önüne kayar.",
+   "cue": "Hareketi dirseklerinle yönet."
+  },
+  "shoulder_too_deep": {
+   "what": "Çok derine iniyorsun",
+   "why": "Omzunun önü aşırı gerilir.",
+   "cue": "O kadar aşağı inme."
+  },
+  "arms_too_far_back": {
+   "what": "Kolların çok geriye gidiyor",
+   "why": "Omzunun önü aşırı gerilir.",
+   "cue": "Omuz hizasında dur."
+  },
+  "uneven_arms": {
+   "what": "Kolların eşit değil",
+   "why": "Bir taraf daha çok çalışır.",
+   "cue": "İki kolunu birlikte hareket ettir."
+  },
+  "support_arm_bends": {
+   "what": "Destek kolun bükülüyor",
+   "why": "Hareket normal şınava döner.",
+   "cue": "Diğer kolunu uzat."
+  },
+  "hands_too_far_up": {
+   "what": "Ellerin çok yukarıda",
+   "why": "Omzun ve bileğin zorlanır.",
+   "cue": "Ellerini göğsünün altına al."
+  },
+  "hands_too_narrow": {
+   "what": "Ellerin birbirine çok yakın",
+   "why": "Bileklerin ve dirseklerin zorlanır.",
+   "cue": "Ellerini omuz genişliğine aç."
+  },
+  "shoulders_behind_hands": {
+   "what": "Omuzların ellerinin üstünde değil",
+   "why": "Omzun yükten kaçar.",
+   "cue": "Omuzlarını ellerinin üstüne getir."
+  },
+  "pulls_too_high": {
+   "what": "Çok yukarı çekiyorsun",
+   "why": "Sırtın yerine boynun ve kolun çalışır.",
+   "cue": "Dirseklerini kalçana doğru çek."
+  },
+  "bar_too_high": {
+   "what": "Bar çok yukarı iniyor",
+   "why": "Omzunun önü zorlanır.",
+   "cue": "Barı alt göğsüne indir."
+  },
+  "bar_drifts": {
+   "what": "Ağırlık vücudundan uzaklaşıyor",
+   "why": "Beline ve omzuna binen yük büyür.",
+   "cue": "Ağırlığı vücuduna yakın tut."
+  },
+  "behind_neck": {
+   "what": "Ensenin arkasına çekiyorsun",
+   "why": "Omzun ve boynun riske girer.",
+   "cue": "Önüne, üst göğsüne çek."
+  },
+  "arms_swing": {
+   "what": "Kollarını savuruyorsun",
+   "why": "Savurma işi yapar, karnın dinlenir.",
+   "cue": "Kollarını sabit tut."
+  },
+  "arms_only": {
+   "what": "Yalnızca kolların hareket ediyor",
+   "why": "Yan karnın çalışmaz.",
+   "cue": "Omuzlarını da döndür."
+  },
+  "rotation_missing": {
+   "what": "Dönüşü tamamlamıyorsun",
+   "why": "Omzunun bir bölümü çalışmaz.",
+   "cue": "Ellerini sonuna kadar çevir."
+  },
+  "rolls_shoulders": {
+   "what": "Omuzlarını yuvarlıyorsun",
+   "why": "Eklem boşuna sürtünür.",
+   "cue": "Düz yukarı kaldır."
+  },
+  "shoulders_forward": {
+   "what": "Omuzların öne düşüyor",
+   "why": "Göğsün ve üst sırtın gerginliğini kaybeder.",
+   "cue": "Göğsünü kaldır, omuzlarını geride tut."
+  },
+  "wrist_bends": {
+   "what": "Bileğin geriye kırılıyor",
+   "why": "Bileğin zorlanır.",
+   "cue": "Bileğini düz tut."
+  },
+  "forearm_tilts": {
+   "what": "Dirseklerin bileklerinin altında değil",
+   "why": "Yük dirseğini ve omzunu yana çeker.",
+   "cue": "Dirseklerini bileklerinin altında tut."
+  },
+  "forearm_lifts": {
+   "what": "Önkolun kalkıyor",
+   "why": "Üst kolun yardım eder.",
+   "cue": "Önkolunu yerinde tut."
+  },
+  "hands_touch_floor": {
+   "what": "Ellerin yere değiyor",
+   "why": "Kasların dinlenir.",
+   "cue": "Ellerini yerden uzak tut."
+  },
+  "weights_clash": {
+   "what": "Dambıllar birbirine çarpıyor",
+   "why": "Kontrolü kaybedebilirsin.",
+   "cue": "Değmeden hemen önce dur."
+  },
+  "weak_pinch": {
+   "what": "Avucunla tutuyorsun",
+   "why": "Parmakların çalışmaz.",
+   "cue": "Parmak uçlarınla sık, tüm parmaklarını kullan."
+  },
+  "neck_off_line": {
+   "what": "Başın hizadan çıkıyor",
+   "why": "Boynun zorlanır.",
+   "cue": "Boynunu uzun ve sırtınla aynı çizgide tut."
+  },
+  "pulls_neck": {
+   "what": "Boynundan çekiyorsun",
+   "why": "Boynun zorlanır.",
+   "cue": "Çenenle göğsün arasında boşluk bırak."
+  },
+  "knees_cave": {
+   "what": "Dizlerin içe kaçıyor",
+   "why": "Diz eklemine yandan yük biner.",
+   "cue": "Dizlerini ayak uçlarınla aynı yöne it."
+  },
+  "knee_caves": {
+   "what": "Dizin içe kaçıyor",
+   "why": "Diz eklemine yandan yük biner.",
+   "cue": "Dizini ayak ucunla aynı yönde tut."
+  },
+  "knees_past_toes": {
+   "what": "Dizlerin çok önde",
+   "why": "Dizinin önündeki baskı artar.",
+   "cue": "Ayaklarını biraz öne al."
+  },
+  "knee_locks": {
+   "what": "Dizlerini kilitliyorsun",
+   "why": "Yük kastan ekleme geçer.",
+   "cue": "Dizlerini hafif bükük bırak."
+  },
+  "knee_angle_changes": {
+   "what": "Dizlerin fazla bükülüyor",
+   "why": "Hareket squat'a döner.",
+   "cue": "Dizlerini sabit tut, kalçanı geriye ver."
+  },
+  "knees_bend": {
+   "what": "Dizlerin bükülüyor",
+   "why": "İşi ön bacağın alır.",
+   "cue": "Bacaklarını düz tut."
+  },
+  "support_leg_bends": {
+   "what": "Diğer bacağın bükülüyor",
+   "why": "Gerilmeyi ve dengeni kaybedersin.",
+   "cue": "Diğer bacağını düz tut."
+  },
+  "heels_lift": {
+   "what": "Topukların kalkıyor",
+   "why": "Öne devrilirsin, yük dizlerine biner.",
+   "cue": "Topuklarını yere bastır."
+  },
+  "stiff_landing": {
+   "what": "Düz bacakla iniyorsun",
+   "why": "Darbeyi eklemlerin alır.",
+   "cue": "Dizlerini büküp yumuşak in."
+  },
+  "step_length_off": {
+   "what": "Adım boyun uygun değil",
+   "why": "Kısa adım dizini, uzun adım kasığını zorlar.",
+   "cue": "Adımını ayarla."
+  },
+  "stance_too_wide": {
+   "what": "Ayakların fazla açık",
+   "why": "Kasığın ve kalçan zorlanır.",
+   "cue": "Ayaklarını biraz yaklaştır."
+  },
+  "kicks_too_big": {
+   "what": "Vuruşların çok büyük",
+   "why": "Belin oynamaya başlar.",
+   "cue": "Daha küçük vuruşlar yap."
+  },
+  "hips_far_from_bench": {
+   "what": "Kalçan sehpadan uzaklaşıyor",
+   "why": "Omzun daha çok geriye zorlanır.",
+   "cue": "Sehpaya yakın kal."
+  },
+  "no_hip_curl": {
+   "what": "Yalnızca bacakların hareket ediyor",
+   "why": "Karnının işini kalça kasların yapar.",
+   "cue": "Üstte kalçanı yukarı kıvır."
+  },
+  "step_too_crossed": {
+   "what": "Bacağını çok çaprazlıyorsun",
+   "why": "Dizin ve kalçan burulur.",
+   "cue": "Biraz daha az çaprazla."
+  },
+  "feet_too_early": {
+   "what": "Ayakların çok erken hareket ediyor",
+   "why": "Kolların hazır olmadan ağırlık omzuna biner.",
+   "cue": "Önce kollarınla it, sonra ayaklarını taşı."
+  },
+  "lifts_with_back": {
+   "what": "Belinle kaldırıyorsun",
+   "why": "Beline ani yük biner.",
+   "cue": "Dizlerini bük, bacaklarınla kaldır."
+  },
+  "too_heavy": {
+   "what": "Ağırlık fazla",
+   "why": "Dirseğinin dışındaki kiriş zorlanır.",
+   "cue": "Daha hafif bir ağırlık seç."
+  }
+ },
+ "exercises": {
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Ellerini omuzlarından bir el kadar geniş aç, parmaklar öne baksın.",
+    "Ayaklarını bitiştir veya kalça genişliğinde aç, parmak uçlarında dur.",
+    "Karnını ve kalçanı sık; baş, sırt, kalça ve topuk tek çizgide olsun."
+   ],
+   "steps": [
+    "Dirseklerini büküp göğsünü ellerinin arasına indir; üst kolların gövdenle yaklaşık 45-60 derece yapsın.",
+    "Göğsün yere birkaç santim kalınca dur.",
+    "Yeri iterek tek parça halinde yüksel, dirseklerini sertçe kilitleme."
+   ],
+   "good": "Altta göğüs yere çok yakın, üstte kollar uzamış.",
+   "safety": "Dirsekler omuz hizasında tam yana açılırsa omuza binen yük artar.",
+   "easier": "Ellerini sehpaya koy ya da dizlerinin üstünde yap.",
+   "harder": "Tempoyu yavaşlat veya ayaklarını yükselt."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Ellerini göğsünün ortasının altına koy; başparmakların ve işaret parmakların birbirine değsin.",
+    "Vücudunu baştan topuğa düz tut.",
+    "Bileğin ağrıyorsa ellerini birkaç santim aç."
+   ],
+   "steps": [
+    "Dirseklerini gövdene yakın, geriye doğru bükerek in.",
+    "Göğsün ellerine yaklaşınca dur.",
+    "Ellerinle yeri iterek kollarını uzat."
+   ],
+   "good": "Göğüs ellere yaklaşır, üstte kollar uzar.",
+   "safety": "Bilek veya dirsek ağrısında normal dar şınava geç.",
+   "easier": "Dizlerinin üstünde veya ellerin sehpadayken yap.",
+   "harder": "Alt noktada 1-2 saniye bekle."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Ayaklarını kaymayan sağlam bir yükseltiye koy; 20-40 cm ile başla.",
+    "Ellerini omuzdan biraz geniş yerleştir.",
+    "Karnını ve kalçanı sık, boynunu uzun tut."
+   ],
+   "steps": [
+    "Dirseklerini yaklaşık 45 derecede tutarak in.",
+    "Göğsün yere yaklaşınca dur; yüzün değil göğsün önde olsun.",
+    "Vücudunu düz tutarak it."
+   ],
+   "good": "Göğüs yere yakın, üstte kollar uzamış.",
+   "safety": "Yükselti ne kadar yüksekse omuza o kadar yük biner. Baş dönmesi olursa bırak.",
+   "easier": "Düz zeminde şınav yap.",
+   "harder": "Yükseltiyi artır veya sırt çantasına ağırlık koy."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Ellerini omuz genişliğinin yaklaşık iki katı kadar aç.",
+    "Parmaklarını hafif dışa çevir.",
+    "Ayaklarını önce geniş tut, denge gelince bitiştir."
+   ],
+   "steps": [
+    "Ağırlığını bir elin üstüne kaydır ve o dirseği bükerek in.",
+    "Diğer kolun düz kalsın ve yalnızca destek olsun.",
+    "İterek ortaya dön, sonra taraf değiştir."
+   ],
+   "good": "Çalışan taraftaki göğüs ele yaklaşır, karşı kol düz kalır.",
+   "safety": "Çalışan dirsek gövdeyle 80 dereceden fazla açılmasın; omuz eklemi zorlanır.",
+   "easier": "Önce geniş şınavı rahat yap veya ellerini sehpaya koy.",
+   "harder": "Destek kolunu parmak uçlarına indir."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Sırtüstü uzan, dizlerini bük, ayaklarını yere bas.",
+    "Dambılları uyluğundan destek alarak göğsünün yanına getir.",
+    "Kürek kemiklerini geriye ve aşağıya çek."
+   ],
+   "steps": [
+    "Dambılları göğsünün üstüne doğru it.",
+    "Üst kollarını gövdenle yaklaşık 45 derece tutarak indir.",
+    "Dirseğinin arkası yere hafifçe değince yarım saniye dur, tekrar it."
+   ],
+   "good": "Altta üst kol yere değer, üstte kollar uzar.",
+   "safety": "Dirseğini yere çarpma. Set bitince dambılları göğsüne alıp yana dönerek kalk.",
+   "easier": "Daha hafif ağırlıkla veya tek tek yap.",
+   "harder": "Alttaki duruşu 2 saniyeye çıkar."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Şınav duruşundan ayaklarını ellerine yaklaştırıp kalçanı olabildiğince yükselt.",
+    "Ellerini omuzdan biraz geniş koy.",
+    "Ağırlığını ellerine ver; arka bacağın gerginse dizlerini hafif bük."
+   ],
+   "steps": [
+    "Dirseklerini yaklaşık 45 derecede tutup başını ellerinin biraz önüne indir.",
+    "Başın yere yaklaşınca dur.",
+    "Yeri iterek kalçanı tekrar yukarı gönder."
+   ],
+   "good": "Baş yere birkaç santim kalır; üstte kollar uzar, kalça yüksekte kalır.",
+   "safety": "Boynunun üstüne yük bindirme. Göz tansiyonu veya kontrolsüz yüksek tansiyonda baş aşağı duruştan kaçın.",
+   "easier": "Ellerini sehpaya koy veya ayaklarını uzaklaştır.",
+   "harder": "Ayaklarını sandalyeye koy."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Duvara ayak tabanların değecek şekilde yüzüstü uzan.",
+    "Ellerini omuz hizasına koy.",
+    "Önünde ve yanında boş alan bırak."
+   ],
+   "steps": [
+    "Kendini şınav duruşuna it, sonra bir ayağını duvara koy.",
+    "Küçük adımlarla ayakların yukarı çıkarken ellerin duvara yaklaşsın.",
+    "Sırtını düz tutabildiğin yerde dur, aynı adımlarla geri in."
+   ],
+   "good": "Kontrolünü kaybetmeden çıkabildiğin en yüksek nokta.",
+   "safety": "Baş aşağı duruş içerir: kontrolsüz tansiyon, göz tansiyonu, baş dönmesi ve omuz ağrısında yapma.",
+   "easier": "Vücudun 45 derecedeyken dur.",
+   "harder": "Duvara 5-10 cm kalana kadar yaklaş ve bekle."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Önkollarını yere koy, dirseklerin omuz genişliğinde olsun.",
+    "Kalçanı yukarı kaldırıp ters V oluştur.",
+    "Boynunu serbest bırak."
+   ],
+   "steps": [
+    "Omuzlarını dirseklerinin önüne taşıyarak gövdeni öne kaydır.",
+    "Çenen ellerine yaklaşınca dur.",
+    "Önkollarınla yeri itip kalçanı geri ve yukarı gönder."
+   ],
+   "good": "Önde omuzlar dirsekleri geçer, arkada gövde uzar.",
+   "safety": "Omuz ağrısında öne kayma mesafesini kısalt.",
+   "easier": "Önkol plank'ta kısa ileri geri kaymalar yap.",
+   "harder": "Ayaklarını ellerine yaklaştır."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Ayakta dik dur, dizlerini yumuşat.",
+    "Dambılları uyluklarının yanında tut, dirseğini hafif bük.",
+    "Karnını sık, omuzlarını kulaklarından uzaklaştır."
+   ],
+   "steps": [
+    "Kollarını gövdenin tam yanına değil, yaklaşık 30 derece önüne doğru aç.",
+    "Dirseğin elinle aynı seviyede veya biraz üstte kalsın.",
+    "Kolların omuz hizasına gelince dur ve yavaşça indir."
+   ],
+   "good": "Kollar yere yaklaşık paralel.",
+   "safety": "Yukarıda başparmağını yere çevirme. Ağrı varsa hareketi daha aşağıda bitir.",
+   "easier": "Tek kolla, diğer elinle bir yere tutunarak yap.",
+   "harder": "Üstte 1 saniye bekle."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Ayakta dik dur, ayaklarını kalça genişliğinde veya birini biraz önde tut.",
+    "Dambılları uyluklarının önünde tut.",
+    "Karnını sık, dirseğini hafif bük."
+   ],
+   "steps": [
+    "Bir kolunu öne doğru, karşı duvara uzanır gibi kaldır.",
+    "Omuz hizasına gelince kısa dur.",
+    "Yavaş indir, sonra diğer kola geç."
+   ],
+   "good": "Kol yere paralel.",
+   "safety": "Omzunda sıkışma hissedersen avucunu içe çevir ve daha aşağıda dur.",
+   "easier": "Dirseğini biraz daha bük veya daha hafif al.",
+   "harder": "İndirişi 4 saniyeye çıkar."
+  },
+  "home.superman": {
+   "setup": [
+    "Yüzüstü uzan, kollarını ileri uzat, avuçların birbirine baksın.",
+    "Alnın yere yakın, boynun uzun olsun.",
+    "Karnını hafif sık."
+   ],
+   "steps": [
+    "Kollarını ve bacaklarını aynı anda birkaç santim kaldır.",
+    "Kalçanı sıkarak 1-3 saniye bekle.",
+    "Yavaşça indir."
+   ],
+   "good": "Göğüs üstü ve uyluklar yerden hafifçe ayrılır; yükseklik hedef değildir.",
+   "safety": "Bel ağrısı artıyorsa bırak. Hamilelikte yüzüstü yapılmamalı.",
+   "easier": "Kollarını yanında tut veya çapraz kol-bacak kaldır.",
+   "harder": "Kollarını önce yana, sonra ileri taşı."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Yüzüstü uzan, alnın yere yakın olsun.",
+    "Kollarını ileri uzat.",
+    "Kürek kemiklerini hafifçe geriye ve aşağıya çek."
+   ],
+   "steps": [
+    "Ellerini yerden birkaç santim kaldır.",
+    "Düz kollarla geniş bir yay çizip ellerini kalçana getir.",
+    "Aynı yoldan başının önüne dön, ellerini yere değdirme."
+   ],
+   "good": "Eller bir uçta başın önünde, diğer uçta kalçanın yanında.",
+   "safety": "Omzun takılıyorsa yayı küçült.",
+   "easier": "Alnını havluya koy, ellerini her yarım turda yere indir.",
+   "harder": "Elinde küçük su şişesi tut."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kasanın sağlam ve kuru olduğunu kontrol et.",
+    "Kasanın iki yanını göğüs hizasında tut, ayaklarını eşiğe yaklaştır.",
+    "Kolların uzayana kadar geriye yaslan, vücudunu düz tut."
+   ],
+   "steps": [
+    "Önce kürek kemiklerini birbirine yaklaştır.",
+    "Dirseklerini geriye götürüp göğsünü kasaya çek.",
+    "Bir saniye dur, kolların uzayana kadar yavaşça geri yaslan."
+   ],
+   "good": "Göğüs kasaya yaklaşır, geride kollar uzar.",
+   "safety": "Gevşek pervaz, camlı kapı veya kaygan zeminde yapma.",
+   "easier": "Daha dik dur.",
+   "harder": "Ayaklarını ileri al veya tek kolla çek."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Barı bel hizasına kur ve sabit olduğunu kontrol et.",
+    "Barın altına uzan, omuzdan biraz geniş tut.",
+    "Topuklarını yere bas, kalçanı sık, vücudunu düz yap."
+   ],
+   "steps": [
+    "Kürek kemiklerini geriye çekerek başla.",
+    "Göğsünün alt kısmını bara doğru çek, dirseklerin gövdeyle 45 derece olsun.",
+    "Üstte kısa dur, kolların uzayana kadar in."
+   ],
+   "good": "Göğüs bara değer veya çok yaklaşır.",
+   "safety": "Evde masa altında yapacaksan masanın devrilmeyeceğinden emin ol.",
+   "easier": "Barı yükselt veya dizlerini bük.",
+   "harder": "Ayaklarını sehpaya koy."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Yüzüstü uzan, kollarını ileri uzat.",
+    "Göbeğini hafifçe içeri çek.",
+    "Alnını yere yakın tut."
+   ],
+   "steps": [
+    "Göğsünü birkaç santim kaldır.",
+    "Kollarını yanlardan kalçana doğru süpür.",
+    "Dirseklerini büküp ellerini gövdene yakın tutarak tekrar ileri uzan."
+   ],
+   "good": "Kollar önde tam uzar, arkada kalçaya ulaşır.",
+   "safety": "Omuz veya bel ağrısında göğsünü yerde bırak.",
+   "easier": "Kolları sırayla hareket ettir.",
+   "harder": "Her uçta 2 saniye bekle."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Sırtını duvara yasla, ayaklarını duvardan yaklaşık yarım metre öne al.",
+    "Ayaklarını kalça genişliğinde aç.",
+    "Sırtını ve başını duvarda tut."
+   ],
+   "steps": [
+    "Duvardan kayarak in.",
+    "Dizlerin yaklaşık 90 derece olunca dur; dizlerin ayak bileklerinin üstünde olsun.",
+    "Topukların yerde, ellerin uyluğuna dayanmadan bekle."
+   ],
+   "good": "Uyluklar yere paralel. 20-30 saniyeyle başla.",
+   "safety": "Nefesini tutmak tansiyonu yükseltir. Diz ağrısında daha yukarıda dur.",
+   "easier": "Daha yüksekte bekle (diz 110-120 derece).",
+   "harder": "Süreyi uzat veya dizlerinin üstüne ağırlık koy."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Ayaklarını kalça-omuz genişliğinde aç.",
+    "Kaymaz zeminde ve ayakkabıyla yap.",
+    "Göğsünü dik, karnını sıkı tut."
+   ],
+   "steps": [
+    "Kalçanı geriye vererek yarım squat'a veya biraz altına in.",
+    "Kalça, diz ve bileğini birlikte açarak yukarı sıçra.",
+    "Ayak ortasına yumuşak in, dizlerini büküp kalçanı geriye vererek darbeyi em."
+   ],
+   "good": "Her iniş sessiz ve dengeli; ayaklar aynı anda yere basar.",
+   "safety": "Yorulup inişin bozulduğunda seti bitir. Diz, bilek ağrısı veya hamilelikte sıçramasız squat yap.",
+   "easier": "Sıçramadan hızlı kalk.",
+   "harder": "Yüksekliği artır, önce inişin kalitesini koru."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Ayaklarını kalça genişliğinde aç.",
+    "Göğsünü dik tut, kalçan öne baksın.",
+    "Gerekirse bir yere hafifçe tutun."
+   ],
+   "steps": [
+    "Bir ayağını arkaya ve hafif çapraza al; kalçanı döndürme.",
+    "Ağırlığın büyük kısmı öndeki ayaktayken düz aşağı in.",
+    "Öndeki topuğunla yeri iterek başlangıca dön."
+   ],
+   "good": "Öndeki uyluk yere paralele yaklaşır, arka diz yere yakındır.",
+   "safety": "Diz veya kalça ağrısında geriye normal lunge daha uygundur.",
+   "easier": "Çaprazı küçült, daha az in.",
+   "harder": "Elinde dambıl tut."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Ayaklarını kalça genişliğinde, parmakların öne bakacak şekilde tut.",
+    "Göğsünü dik tut.",
+    "Yanında geniş alan bırak."
+   ],
+   "steps": [
+    "Bir yana geniş adım at.",
+    "Kalçanı geriye verip o dizini bük; diğer bacağın düz kalsın.",
+    "Bastığın ayağınla yeri itip ortaya dön."
+   ],
+   "good": "Çalışan kaval kemiği dike yakın, iki topuk yerde.",
+   "safety": "İç bacağında çekme hissedersen adımı küçült.",
+   "easier": "Daha az in veya bir desteğe tutun.",
+   "harder": "Göğsünde ağırlık tut."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Sırtüstü uzan, dizlerini bük.",
+    "Ayaklarını kalça genişliğinde, topuklarını kalçana yakın koy.",
+    "Karnını hafif sıkıp belini yere yaklaştır."
+   ],
+   "steps": [
+    "Topuklarınla iterek kalçanı kaldır.",
+    "Omuz, kalça ve dizin tek çizgiye gelince dur.",
+    "Kalçanı 1-2 saniye sık, yavaş indir."
+   ],
+   "good": "Omuz, kalça ve diz aynı çizgide; daha yukarısı bele yüklenir.",
+   "safety": "Arka bacağına kramp girerse topuklarını kalçana biraz daha yaklaştır.",
+   "easier": "Hareketi kısalt.",
+   "harder": "Tek bacakla yap veya kalçana ağırlık koy."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sağlam ve kaymayan bir sehpanın kenarına otur, ellerini kalçanın yanına koy.",
+    "Dizlerini bük, ayaklarını yere bas, kalçanı sehpanın hemen önüne al.",
+    "Omuzlarını kulaklarından uzaklaştır."
+   ],
+   "steps": [
+    "Dirseklerini geriye bükerek sırtını sehpaya yakın indir.",
+    "Dirseklerin en fazla 90 derece olunca, omzun gerilmeden önce dur.",
+    "Ellerinle bastırıp kollarını uzat."
+   ],
+   "good": "Dirsek en fazla 90 derece; omuzda gerilme hissi sınırdır.",
+   "safety": "Bu hareket omzu hareket sınırının sonuna götürür. Omzun ağrıyorsa veya daha önce çıktıysa yapma; elmas şınav daha güvenli seçenektir.",
+   "easier": "Elmas şınavı dizlerinin üstünde yap.",
+   "harder": "Derinliği artırma. Elmas şınav veya paralel bar dips'e geç."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Sandalyeyi duvara daya ki kaymasın.",
+    "Ellerini oturağın kenarına omuz genişliğinde koy.",
+    "Ayaklarını geriye al, vücudunu düz yap."
+   ],
+   "steps": [
+    "Dirseklerini gövdene yakın bükerek in.",
+    "Göğsün sandalyeye yaklaşınca dur.",
+    "İterek kollarını uzat."
+   ],
+   "good": "Göğüs oturağa çok yakın.",
+   "safety": "Tekerlekli, katlanır veya hafif sandalye kullanma.",
+   "easier": "Daha yüksek bir yüzey (tezgâh, duvar) kullan.",
+   "harder": "Daha alçak yüzeye veya yere geç."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Dik dur, dambılları yanında tut.",
+    "Dirseklerini gövdenin yanına getir.",
+    "Bileğini düz, karnını sıkı tut."
+   ],
+   "steps": [
+    "Dirseğini sabit tutup dambılı yukarı bük, çıkarken avucunu yukarı çevir.",
+    "Önkolun dike yaklaşınca kısa sık.",
+    "Kolun tamamen uzayana kadar yavaş indir."
+   ],
+   "good": "Altta kol uzamış, üstte dambıl omuz önünde.",
+   "safety": "Bileğin ağrırsa avuçların birbirine baksın (hammer curl).",
+   "easier": "Oturarak veya tek kolla yap.",
+   "harder": "İndirişi 4 saniyeye çıkar."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Dik dur, avuçların gövdene baksın.",
+    "Dirseklerini gövdenin yanında tut.",
+    "Omuzlarını aşağıda ve geride tut."
+   ],
+   "steps": [
+    "Avucunun yönünü değiştirmeden dambılı omzunun önüne kaldır.",
+    "Kısa dur.",
+    "Kolun tamamen uzayana kadar yavaş indir."
+   ],
+   "good": "Altta kol uzamış, üstte dambıl omuz önünde.",
+   "easier": "Kolları sırayla çalıştır.",
+   "harder": "Üstte 1 saniye bekle."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Sırtüstü uzan, belini yere bastır.",
+    "Dizlerini 90 derecede havaya kaldır.",
+    "Parmak uçlarını başının yanına koy, başını çekme."
+   ],
+   "steps": [
+    "Bir dizini göğsüne çekerken diğer bacağını uzat.",
+    "Gövdeni çevirip karşı omzunu dize yaklaştır.",
+    "1 saniye dur, yavaşça taraf değiştir."
+   ],
+   "good": "Kürek kemiği yerden ayrılır, karşı bacak uzar.",
+   "safety": "Belin yerden kalkıyorsa bacağını daha yukarıda uzat.",
+   "easier": "Ayak uçlarını yere değdirerek yap.",
+   "harder": "Bacağını yere daha yakın uzat."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Sırtüstü uzan, kollarını yanına koy.",
+    "Belini yere bastır.",
+    "Dizlerini hafif bük, bacaklarını birleştir."
+   ],
+   "steps": [
+    "Bacaklarını yere dik olana kadar kaldır.",
+    "Belin yerde kalırken yavaşça indir.",
+    "Belin kalkmaya başlamadan dur ve tekrar kaldır."
+   ],
+   "good": "Altta bel yerden ayrılmadan önceki son nokta; bacağın yere değmesi gerekmez.",
+   "safety": "Bel ağrısı varsa dizlerini bükerek yap.",
+   "easier": "Dizlerini 90 derece bük veya tek bacakla yap.",
+   "harder": "Daha aşağı in, altta 1 saniye bekle."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Sırtüstü uzan, belini yere bastır.",
+    "Ellerini yanına koy.",
+    "İki bacağını yerden 15-30 cm kaldır."
+   ],
+   "steps": [
+    "Bacaklarını düz tutup sırayla küçük vuruşlar yap.",
+    "Belini her vuruşta yerde tut.",
+    "Belin kalkmaya başlayınca bacaklarını yükselt veya seti bitir."
+   ],
+   "good": "Süre veya sayı hedefi; bel yerden ayrılınca set biter.",
+   "safety": "Bel ağrısında bacaklarını daha yüksekte tut.",
+   "easier": "Dizlerini bük veya bacaklarını 45 dereceye kaldır.",
+   "harder": "Bacaklarını yere yaklaştır."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Şınav duruşuna geç, omuzların bileklerinin üstünde olsun.",
+    "Karnını sık, kalçanı omuz hizasında tut.",
+    "Yeri ellerinle it."
+   ],
+   "steps": [
+    "Bir dizini göğsüne doğru çek.",
+    "Ayaklarını değiştirerek diğer dizini çek.",
+    "Kalçan sabit kaldıkça hızını artır."
+   ],
+   "good": "Diz göğüs altına gelir, kalça yüksekliği değişmez.",
+   "safety": "Bilek ağrısında ellerini sehpaya koy.",
+   "easier": "Yavaş adımlarla yap veya ellerini yükselt.",
+   "harder": "Dizini karşı dirseğe doğru çek."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Şınav veya önkol plank duruşuna geç.",
+    "Ellerin omuzlarının altında olsun.",
+    "Ayaklarını bitiştir, karnını ve kalçanı sık."
+   ],
+   "steps": [
+    "Ayaklarını omuzdan biraz geniş olacak şekilde zıplayarak aç.",
+    "Hemen yumuşakça kapat.",
+    "Kalçanı ve omuzlarını sabit tut."
+   ],
+   "good": "Kalça sabitken ayakların açılıp kapanması.",
+   "safety": "Sıçrama darbesi istemiyorsan ayaklarını sırayla yana at.",
+   "easier": "Adım adım aç kapat.",
+   "harder": "Önkol plank'ta yap."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Sehpaya uzan, gözlerin barın altında olsun; ayaklarını yere sağlam bas.",
+    "Barı omuzdan biraz geniş tut, başparmağınla sar; altta önkolların dik olmalı.",
+    "Kürek kemiklerini geriye ve aşağıya çek, kalçanı sehpada tut."
+   ],
+   "steps": [
+    "Barı raftan alıp omuz hizana getir.",
+    "Üst kolların gövdenle yaklaşık 45-70 derece yaparken barı alt göğsüne indir.",
+    "Göğsüne hafifçe değince sektirmeden yukarı ve hafif geriye it."
+   ],
+   "good": "Bar göğse hafif değer, üstte kollar uzar.",
+   "safety": "Emniyet kollarını göğüs hizasına kur veya yardımcı al. Omuz ağrısında tutuşu daralt.",
+   "easier": "Dambıl press veya chest press makinesi.",
+   "harder": "Göğüste 1 saniye bekle."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Sehpayı 30-45 dereceye kur.",
+    "Barı omuzdan biraz geniş tut, kürek kemiklerini sehpaya bastır.",
+    "Ayaklarını yere bas, kalçanı sehpada tut."
+   ],
+   "steps": [
+    "Barı üst göğsünün üstüne getir.",
+    "Önkolların dik kalırken köprücük kemiğinin biraz altına indir.",
+    "Aynı çizgide yukarı it."
+   ],
+   "good": "Bar üst göğse değer veya çok yaklaşır.",
+   "safety": "Emniyet kolu veya yardımcı kullan.",
+   "easier": "Dambılla veya daha düşük açıda yap.",
+   "harder": "Altta 1 saniye bekle."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Sehpayı 30-45 dereceye kur.",
+    "Dambılları dizlerinin üstüne koy, yaslanırken dizlerinle destekleyip omuz hizana al.",
+    "Kürek kemiklerini geriye ve aşağıya çek."
+   ],
+   "steps": [
+    "Dambılları üst göğsünün üstüne it.",
+    "Dirseklerin yaklaşık 45 derecede, önkolların dik inerek dambılları göğsünün yanına indir.",
+    "Göğsünde gerilme hissedince dur ve it."
+   ],
+   "good": "Dambıllar üst göğüs hizasında, göğüs gerilmiş.",
+   "safety": "Set sonunda dambılları dizlerine alarak otur; yana atma.",
+   "easier": "Daha hafif veya tek kolla yap.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Bacaklarını yastıkların altına sağlam yerleştir.",
+    "Barı omuzdan biraz geniş tut, kürek kemiklerini geri çek.",
+    "Barı yardımcıyla raftan al."
+   ],
+   "steps": [
+    "Barı alt göğsüne doğru kontrollü indir.",
+    "Göğsüne hafif değince dur.",
+    "Barı omuz hizasına doğru dik it."
+   ],
+   "good": "Bar alt göğse değer.",
+   "safety": "Bar elinden kaçarsa boynuna doğru yuvarlanır, bu yüzden yardımcısız yapma. Yüksek tansiyon veya göz tansiyonun varsa baş aşağı durma.",
+   "easier": "Dambılla veya chest press makinesinde yap.",
+   "harder": "İndirişi 3-4 saniye yap."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Sırtüstü uzan, ayaklarını yere bas, kürek kemiklerini sehpaya bastır.",
+    "Hafif dambılları göğsünün üstünde tut, avuçlar birbirine baksın.",
+    "Dirseğini hafif bük ve bu açıyı sabitle."
+   ],
+   "steps": [
+    "Kollarını geniş bir yay çizerek yana aç.",
+    "Ellerin göğüs hizasına gelince dur.",
+    "Bir ağaca sarılır gibi aynı yaydan geri getir."
+   ],
+   "good": "Altta eller göğüs veya omuz hizasında; daha aşağı inme.",
+   "safety": "Bu hareketi ağır yapma; omuzda keskin gerilme varsa aralığı kısalt.",
+   "easier": "Pec deck veya kablo fly.",
+   "harder": "Altta 1 saniye bekle."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Makaraları omuz veya biraz üstüne ayarla.",
+    "Bir adım öne çık, bir ayağını öne al, hafif öne eğil.",
+    "Göğsünü dik, dirseklerini hafif bükük tut."
+   ],
+   "steps": [
+    "Ellerini geniş bir yayla önünde birleştir.",
+    "Göğsünü sıkıp 1 saniye dur.",
+    "Kolların omuz hizasına gelene kadar yavaşça aç."
+   ],
+   "good": "Önde eller birleşir, geride kollar omuz hizasında.",
+   "safety": "Ağırlık seni geriye çekiyorsa fazladır.",
+   "easier": "Daha hafif ya da oturarak yap.",
+   "harder": "Önde 2 saniye bekle."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Makaraları yukarı (alt göğüs), omuz hizasına (orta) veya aşağı (üst göğüs) ayarla.",
+    "Ortada dur, bir adım öne çık, kalçadan hafif öne eğil.",
+    "Omuzlarını aşağıda tut, dirseğini hafif bük."
+   ],
+   "steps": [
+    "Ellerini vücudunun önünde bir araya getir.",
+    "Rahatsızlık yoksa bileklerini hafif çaprazla ve göğsünü sık.",
+    "Kolların gövde hizasına gelene kadar yavaşça aç."
+   ],
+   "good": "Önde eller birleşir veya hafif çaprazlanır.",
+   "safety": "Omuz önünde ağrı varsa ellerini çaprazlama.",
+   "easier": "Tek kolla yap.",
+   "harder": "Çapraz noktasında 2 saniye bekle."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Koltuğu tutamaklar göğsünün ortasına gelecek şekilde ayarla.",
+    "Sırtını ve kürek kemiklerini pede yasla, ayaklarını yere bas.",
+    "Bileğini önkolunla aynı çizgide tut."
+   ],
+   "steps": [
+    "Tutamakları öne doğru it.",
+    "Kolların uzayınca sertçe kilitlemeden kısa dur.",
+    "Göğsün gerilene kadar yavaşça geri al; ağırlık yığını çarpmasın."
+   ],
+   "good": "Geride tutamaklar göğüs hizasına yaklaşır, önde kollar uzar.",
+   "safety": "Tutamaklar göğsünden çok gerideyse başlangıç pimini öne al.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Tek kolla it veya dönüşü 4 saniye yap."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Koltuğu ellerin göğüs-omuz hizasında olacak şekilde ayarla.",
+    "Sırtını pede yasla.",
+    "Dirseğini hafif bük ve açısını sabitle."
+   ],
+   "steps": [
+    "Kolları önde birleştir.",
+    "1 saniye göğsünü sık.",
+    "Göğsünde rahat bir gerilme hissedene kadar yavaş aç."
+   ],
+   "good": "Önde tutamaklar birleşir; geride kollar gövde hizasını çok geçmez.",
+   "safety": "Başlangıç pimini omzunu geriye zorlamayacak noktaya al.",
+   "easier": "Açılmayı kısalt.",
+   "harder": "Önde 2 saniye bekle."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Ayaklarını kalça genişliğinde aç; bar ayağının tam ortasının üstünde olsun.",
+    "Kalçadan eğilip barı bacaklarının hemen dışından tut.",
+    "Kaval kemiklerin bara değsin, göğsünü kaldır, sırtını düzleştir, omuzların barın biraz önünde olsun."
+   ],
+   "steps": [
+    "Derin nefes al, karnını sık, kollarını gererek barın boşluğunu al.",
+    "Yeri ayaklarınla it; göğsün ve kalçan birlikte yükselsin, bar bacağına yakın kalsın.",
+    "Dik durunca bitir; kalçanı geriye vererek barı aynı yoldan indir."
+   ],
+   "good": "Üstte dik duruş; kalça ve diz açık, geriye yaslanma yok.",
+   "safety": "Belin yuvarlanıyorsa set biter. Bel fıtığı veya aktif bel ağrısında uzmana danış. Bir avuç yukarı bir avuç aşağı tutuş, yukarı bakan koldaki pazı bağını zorlayabilir.",
+   "easier": "Barı bloklara koy veya trap bar kullan.",
+   "harder": "Yükü küçük adımlarla artır."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Barı omuzdan biraz geniş, avuçların karşıya bakacak şekilde tut.",
+    "Kolların uzamış asıl, karnını sık.",
+    "Önce omuzlarını kulaklarından aşağı çek."
+   ],
+   "steps": [
+    "Dirseklerini kaburgalarına doğru aşağı çekerek yüksel.",
+    "Çenen bar hizasına gelince kısa dur.",
+    "Kolların uzayana kadar 2-3 saniyede in."
+   ],
+   "good": "Üstte çene bar hizasında, altta kollar uzamış.",
+   "safety": "Bardan atlayarak inme; basamak kullan.",
+   "easier": "Direnç bandı, destekli makine veya yalnızca yavaş iniş.",
+   "harder": "Bele ağırlık tak."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Diz pedini uyluklarına sıkıca oturt.",
+    "Barı omuzdan biraz geniş tut.",
+    "Göğsünü dik tut, gövdeni en fazla 20-30 derece geriye yatır."
+   ],
+   "steps": [
+    "Önce omuzlarını aşağı çek.",
+    "Dirseklerini aşağı ve gövdene doğru indirip barı üst göğsüne getir.",
+    "Dirseklerin aşağı değil geriye gitmeye başlayınca dur; yavaşça yukarı bırak."
+   ],
+   "good": "Bar üst göğse yaklaşır, üstte kollar uzar.",
+   "safety": "Barı ensenin arkasına çekme: ek bir faydası gösterilmedi, omuz ve boynu zorlar.",
+   "easier": "Daha dar veya paralel tutuş kullan.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Barı omuzdan biraz geniş tut.",
+    "Dizlerini hafif büküp kalçanı geriye ver; gövden yere paralele yakın veya 45 derece olsun.",
+    "Sırtını düz tut, kollarını aşağı sal."
+   ],
+   "steps": [
+    "Dirseklerini geriye çekerek barı göbeğine doğru getir.",
+    "Kürek kemiklerini 1 saniye sık.",
+    "Gövde açını bozmadan barı yavaş indir."
+   ],
+   "good": "Bar göbeğe yaklaşır, altta kollar uzar.",
+   "safety": "Belin yorulunca gövde kalkmaya başlar; seti orada bitir.",
+   "easier": "Göğüs destekli row veya tek kol dambıl row.",
+   "harder": "Her tekrarda barı yere koyup başla."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Geniş barı omuzdan biraz geniş tut.",
+    "Dik otur, dizlerini hafif bük.",
+    "Göğsünü kaldır, omuzlarını aşağı çek."
+   ],
+   "steps": [
+    "Dirseklerini yana ve geriye açarak barı alt göğsüne çek.",
+    "Kürek kemiklerini 1 saniye sık.",
+    "Kolların uzayana kadar yavaş bırak, sırtın yuvarlanmasın."
+   ],
+   "good": "Dirsekler gövde hizasında veya biraz gerisinde.",
+   "easier": "Göğüs destekli makinede yap.",
+   "harder": "Geride 2 saniye bekle."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Ayaklarını platforma koy, dizlerini hafif bük.",
+    "Tutamağı al, dik otur.",
+    "Göğsünü kaldır, karnını sık."
+   ],
+   "steps": [
+    "Önce kürek kemiklerini geri çek.",
+    "Dirseklerini gövdene yakın tutup tutamağı göbeğine getir.",
+    "1 saniye sık, kolların uzayana kadar yavaş bırak."
+   ],
+   "good": "Dirsekler gövdenin biraz gerisinde, önde kollar uzamış.",
+   "safety": "Ağırlığı alırken ve bırakırken belini yuvarlama.",
+   "easier": "Göğüs destekli row.",
+   "harder": "Dönüşü 4 saniye yap."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Göğüs pedinin üst kenarını üst göğsüne ayarla.",
+    "Ayaklarını sağlam bas, göğsünü pede yasla.",
+    "Kollarını uzatıp tutamağı al."
+   ],
+   "steps": [
+    "Dirseklerini geriye çekerek ağırlığı gövdene getir.",
+    "Kürek kemiklerini 1 saniye sık.",
+    "Kolların uzayana kadar yavaş indir."
+   ],
+   "good": "Dirsekler gövdeyi geçer, altta kollar uzar.",
+   "safety": "Desteksiz sürümde belini düz tut; yorulunca bırak.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Üstte 2 saniye bekle."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Bir elini omzunun, dizini kalçanın altına gelecek şekilde sehpaya koy.",
+    "Sırtını düzleştir, boynunu uzun tut.",
+    "Diğer elinle dambılı al, kolunu uzat."
+   ],
+   "steps": [
+    "Dirseğini kalçana doğru geriye çek.",
+    "Gövden dönmeden çıkabildiğin en üst noktada kısa dur.",
+    "Kolun uzayana kadar yavaş indir, omzunun düşmesine izin verme."
+   ],
+   "good": "Üstte dirsek gövde hizasını geçer, altta kol uzar.",
+   "safety": "Sırtını yuvarlayıp yerden dambıl kapma; sehpadan veya dizini bükerek al.",
+   "easier": "Daha hafif al.",
+   "harder": "Altta 1 saniye gerilmeyi tut."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Makarayı en üste al, düz bar veya ip tak.",
+    "Bir iki adım geri çekil, kalçadan öne eğil, dizlerini yumuşat.",
+    "Kollarını uzat, dirseğini hafif bük ve sabitle."
+   ],
+   "steps": [
+    "Barı geniş bir yayla uyluklarına indir.",
+    "Kanat kaslarını 1 saniye sık.",
+    "Kolların baş hizasına gelene kadar yavaş bırak."
+   ],
+   "good": "Altta eller uylukta, üstte kollar kulak hizasında.",
+   "easier": "Daha dik durup kısa aralıkta yap.",
+   "harder": "Üstte 1 saniye gerilmeyi tut."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Barı göğüs üstü hizasında rafa koy, omuzdan biraz geniş tut.",
+    "Barı üst göğsüne yerleştir, dirseklerin barın hafif önünde olsun.",
+    "Kalçanı ve karnını sık."
+   ],
+   "steps": [
+    "Başını hafif geri alıp barı yüzünün önünden dik it.",
+    "Bar alnını geçince başını kollarının arasına getir.",
+    "Üstte kısa dur, barı aynı çizgide üst göğsüne indir."
+   ],
+   "good": "Üstte bar, omuz, kalça ve ayak ortası tek çizgide.",
+   "safety": "Kolunu belini çukurlaştırmadan yukarı kaldıramıyorsan önce oturarak veya dambılla çalış.",
+   "easier": "Oturarak dambıl press.",
+   "harder": "Altta 1 saniye bekle."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Sehpayı 75-85 dereceye kur.",
+    "Kalçanı ve sırtını pede yasla, ayaklarını yere bas.",
+    "Dambılları omuz hizasına al; dirseklerin gövdenin hafif önünde olsun."
+   ],
+   "steps": [
+    "Dambılları yukarı ve hafif içe it.",
+    "Kolların uzayınca dambılları çarpmadan kısa dur.",
+    "Dambıllar kulak-omuz hizasına gelene kadar yavaş indir."
+   ],
+   "good": "Altta dambıllar kulak ile omuz arasında, üstte kollar uzamış.",
+   "safety": "Dambılları dizlerinden destekle kaldır.",
+   "easier": "Tek kolla veya makinede yap.",
+   "harder": "Altta 1 saniye bekle."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Kalçadan eğilip gövdeni yere paralele yaklaştır veya göğsünü eğik sehpaya yasla.",
+    "Hafif dambılları avuçların birbirine bakacak şekilde tut.",
+    "Dirseğini hafif bük ve sabitle."
+   ],
+   "steps": [
+    "Kollarını omuz hizasında yana aç.",
+    "Ellerin kulak hizasında kalsın; kalçana doğru çekme.",
+    "Kısa dur, yavaş indir."
+   ],
+   "good": "Kollar gövdeyle aynı hizada.",
+   "safety": "Desteksizken belin yorulursa sehpalı sürüme geç.",
+   "easier": "Göğsünü 45 derecelik sehpaya yasla.",
+   "harder": "Üstte 2 saniye bekle."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sırtı dik sehpaya otur.",
+    "Dambılları çene hizasında, avuçların yüzüne bakacak şekilde tut.",
+    "Karnını sık, sırtını pede yasla."
+   ],
+   "steps": [
+    "Dirseklerini yana açarken avuçlarını karşıya çevir.",
+    "Dönüşü bitirirken yukarı it.",
+    "Aynı yoldan ters çevirerek indir."
+   ],
+   "good": "Altta avuçlar yüze, üstte karşıya bakar.",
+   "safety": "Omuz ağrısı varsa dönüşsüz dambıl press yap.",
+   "easier": "Daha hafif al.",
+   "harder": "İndirişi 4 saniye yap."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Makarayı göz hizasına al, ip tak.",
+    "İpin uçlarını başparmakların sana bakacak şekilde tut.",
+    "Bir iki adım geri çekil, dik dur."
+   ],
+   "steps": [
+    "Dirseklerini yüksekte ve geniş tutarak ipi yüzüne çek.",
+    "Sonda ellerini kulaklarının yanına açıp başparmaklarını geriye çevir.",
+    "1-2 saniye dur, kolların uzayana kadar yavaş bırak."
+   ],
+   "good": "Eller kulak hizasında, dirsekler omuz hizasında.",
+   "safety": "Bu hareket ağır yapılmaz; amaç kontrol.",
+   "easier": "Direnç bandıyla yap.",
+   "harder": "Sonda 3 saniye bekle."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Barı omuz genişliğinden daha geniş tut.",
+    "Dik dur, omuzlarını geride tut.",
+    "Omuz geçmişin varsa bu hareketi atla, lateral raise yap."
+   ],
+   "steps": [
+    "Dirseklerini yana açarak barı vücuduna yakın kaldır.",
+    "Dirseklerin omuz hizasına gelmeden veya gelince dur.",
+    "Yavaş indir."
+   ],
+   "good": "Bar alt-orta göğüs hizasında; dirsekler omuzdan yukarı çıkmaz.",
+   "safety": "Bu hareket omzu sıkıştırabilir ve uzmanlar bu konuda aynı görüşte değil. Omzun ağrıyorsa yapma.",
+   "easier": "Dambılla veya lateral raise ile değiştir.",
+   "harder": "Ağırlık yerine tekrar sayısını artır."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Barı omuz genişliğinde, avuçların yukarı bakacak şekilde tut.",
+    "Dirseklerini gövdenin yanına getir.",
+    "Karnını ve kalçanı sık."
+   ],
+   "steps": [
+    "Dirseklerini sabit tutup barı omuz önüne bük.",
+    "Üstte kısa sık.",
+    "Kolların uzayana kadar 2-3 saniyede indir."
+   ],
+   "good": "Altta kollar uzamış, üstte önkol dike yakın.",
+   "safety": "Bileğin ağrırsa EZ bar kullan.",
+   "easier": "Dambılla veya kabloda yap.",
+   "harder": "İndirişi 4 saniye yap."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Koltuğu koltuk altın pedin üst kenarına oturacak şekilde ayarla.",
+    "Üst kollarını pede tamamen yasla.",
+    "Barı omuz genişliğinde tut."
+   ],
+   "steps": [
+    "Ağırlığı omzuna doğru bük.",
+    "Üstte kısa sık.",
+    "Kolun neredeyse tam uzayana kadar 3 saniyede indir; en alta düşürme."
+   ],
+   "good": "Altta kol uzamış ama ağırlık hâlâ kontrolünde.",
+   "safety": "En altta pazı bağına yük çok biner; nadir de olsa bu harekette bağ kopması bildirilmiştir. Ağırlığı küçük adımlarla artır.",
+   "easier": "Makinede veya dambılla tek tek yap.",
+   "harder": "Altta 1 saniye kontrollü bekle."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Koltuğu dirseğin makinenin dönme noktasıyla hizalanacak şekilde ayarla.",
+    "Üst kolunu pede yasla.",
+    "Tutamağı avuçların yukarı bakarken al."
+   ],
+   "steps": [
+    "Tutamağı omzuna doğru bük.",
+    "1 saniye sık.",
+    "Kolun uzayana kadar 2-3 saniyede bırak; ağırlıklar çarpmasın."
+   ],
+   "good": "Altta kol uzamış, üstte tam kasılma.",
+   "safety": "Dirseğin önünde keskin ağrı varsa bırak.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Tek kolla yap."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Makarayı en alta al, tek tutamak tak.",
+    "Kabloya arkanı dön, bir adım öne çık.",
+    "Kolun gövdenin arkasında uzasın, göğsün karşıya baksın."
+   ],
+   "steps": [
+    "Dirseğin geride sabitken tutamağı omzuna bük.",
+    "Kısa sık.",
+    "Kolun arkada tamamen uzayana kadar yavaş bırak."
+   ],
+   "good": "Altta kol gövdenin gerisinde uzamış.",
+   "safety": "Omuz önünde ağrı varsa kabloya daha yakın dur.",
+   "easier": "Normal kablo curl.",
+   "harder": "Altta 1-2 saniye gerilmeyi tut."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Sehpayı 45-60 dereceye kur, göğsünü yasla.",
+    "Kollarını yere dik sal.",
+    "Ayak uçlarını yere sağlam bas."
+   ],
+   "steps": [
+    "Üst kolunu hiç oynatmadan ağırlığı bük.",
+    "Üstte 1 saniye sık.",
+    "Kolların uzayana kadar yavaş indir."
+   ],
+   "good": "Altta kol dik ve uzamış, üstte tam kasılma.",
+   "easier": "Daha hafif dambıl kullan.",
+   "harder": "Üstte 2 saniye bekle."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Makarayı baş üstüne al, bar veya ip tak.",
+    "Makineye yakın dur, hafif öne eğil.",
+    "Dirseklerini gövdenin yanına sabitle."
+   ],
+   "steps": [
+    "Yalnızca dirseğini açarak barı uyluklarına bastır.",
+    "Kolun uzayınca sertçe kilitlemeden 1 saniye sık.",
+    "Önkolun göğüs hizasına çıkana kadar yavaş bırak."
+   ],
+   "good": "Altta kollar uzamış, üstte eller göğüs hizasında.",
+   "safety": "Dirseğin ağrırsa ip kullan ve ağırlığı azalt.",
+   "easier": "Direnç bandıyla yap.",
+   "harder": "İpi altta iki yana aç."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Dambılı iki elinle üst plakasının altından tut.",
+    "Başının üstüne kaldır, bir ayağını hafif öne al.",
+    "Kaburgalarını aşağı çek, dirseklerin öne baksın."
+   ],
+   "steps": [
+    "Üst kollarını sabit tutup dambılı başının arkasına indir.",
+    "Dirseklerin yaklaşık 90 derece veya rahat gerilme noktasına gelince dur.",
+    "Kollarını yukarı uzat."
+   ],
+   "good": "Altta dambıl ensenin gerisinde, üstte kollar uzamış.",
+   "safety": "Ağırlığın kilidini kontrol et. Kolunu yukarı kaldırınca omzun ağrıyorsa pushdown yap.",
+   "easier": "Tek kolla hafif veya kabloyla yap.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Sehpaya uzan, ayaklarını yere bas.",
+    "EZ barı omuz genişliğinde veya biraz dar tut.",
+    "Kollarını uzat, üst kollarını hafifçe başına doğru yatır."
+   ],
+   "steps": [
+    "Üst kolların sabitken dirseklerinden bük.",
+    "Barı alnının hemen arkasına indir.",
+    "Kollarını uzat, dirseklerini içeride tut."
+   ],
+   "good": "Altta bar alnın arkasında, üstte kollar uzamış.",
+   "safety": "Ağırlık yüzünün üstünde: yardımcı al veya dambıl kullan. Dirsek ağrısında pushdown'a geç.",
+   "easier": "Dambılla veya yerde yap.",
+   "harder": "Altta 1 saniye bekle."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Barı omuz genişliğinde tut; ellerini birbirine değdirecek kadar daraltma.",
+    "Kürek kemiklerini geri çek, ayaklarını yere bas.",
+    "Barı omuz hizana getir."
+   ],
+   "steps": [
+    "Dirseklerini kaburgalarına yakın tutup barı alt göğsüne indir.",
+    "Göğsüne hafif değince dur.",
+    "Kollarını uzatarak it."
+   ],
+   "good": "Bar göğse değer, üstte kollar uzar.",
+   "safety": "Emniyet kolu veya yardımcı kullan. Bilek ağrısında ellerini biraz aç.",
+   "easier": "Dambılla veya makinede yap.",
+   "harder": "Göğüste 1 saniye bekle."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Bir elini sehpaya veya dizine koy, kalçadan öne eğil.",
+    "Sırtını düz tut.",
+    "Üst kolunu gövdene paralel kaldır, dirseğini 90 derece bük."
+   ],
+   "steps": [
+    "Üst kolun sabitken önkolunu geriye uzat.",
+    "Kolun düzleşince 1 saniye sık.",
+    "90 dereceye yavaşça dön."
+   ],
+   "good": "Geride kol tamamen düz.",
+   "easier": "Tek tek ve hafif ağırlıkla yap.",
+   "harder": "Kabloyla yap."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Barı omuz hizasının biraz altına kur, üst sırtına yerleştir (boyun omuruna değil).",
+    "Kürek kemiklerini sık, barı sıkıca tut, 2-3 küçük adımla geri çık.",
+    "Ayaklarını yaklaşık omuz genişliğinde aç, uçlarını hafif dışa çevir."
+   ],
+   "steps": [
+    "Nefes alıp karnını her yönden sık.",
+    "Kalça ve dizini birlikte bükerek ayaklarının arasına otur; dizlerin ayak ucunla aynı yöne gitsin.",
+    "Ayağının tamamıyla yeri it, göğsünle kalçan birlikte yükselsin."
+   ],
+   "good": "Uyluk en az yere paralele yakın; topuk kalkmadan ve bel yuvarlanmadan inebildiğin derinlik.",
+   "safety": "Emniyet kollarını en alt noktana göre kur. Dizin ayak ucunu biraz geçmesi normaldir; zorla engellemek yükü kalça ve bele kaydırır.",
+   "easier": "Goblet squat veya kutuya squat.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Sırtını ve kalçanı pede tam yasla.",
+    "Ayaklarını platformun ortasına, kalça-omuz genişliğinde koy.",
+    "Emniyeti açmadan önce ağırlığı bacaklarınla tut."
+   ],
+   "steps": [
+    "Dizlerini ayak ucunla aynı yönde bükerek platformu indir.",
+    "Dizlerin yaklaşık 90 derece olunca veya kalçan kalkmadan hemen önce dur.",
+    "Topuk ve ayak ortasıyla it, dizlerini kilitlemeden bitir."
+   ],
+   "good": "Altta diz yaklaşık 90 derece ve kalça pedde, üstte diz hafif bükük.",
+   "safety": "Dizlerini asla sertçe kilitleme. Ellerini dizlerine koyma, yan tutamakları tut.",
+   "easier": "Daha hafif ve kısa aralık.",
+   "harder": "Tek bacakla yap."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Dik dur, ayaklarını kalça genişliğinde tut.",
+    "Dambılları yanında tut veya ağırlıksız başla.",
+    "Karnını sık, karşıya bak."
+   ],
+   "steps": [
+    "Öne orta boy bir adım at.",
+    "İki dizini büküp arka dizini yere birkaç santim kalana kadar indir.",
+    "Öndeki ayağının tamamıyla iterek kalk."
+   ],
+   "good": "Öndeki uyluk yere paralele yakın, arka diz yere değmeden durur.",
+   "safety": "Diz ağrısında geriye lunge genelde daha rahattır.",
+   "easier": "Yerinde split squat veya tutunarak yap.",
+   "harder": "Yürüyerek veya daha ağır yap."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Sırtını pede yasla, dizini makinenin dönme noktasıyla hizala.",
+    "Alt pedi ayak bileğinin hemen üstüne getir.",
+    "Yan tutamakları tut."
+   ],
+   "steps": [
+    "Bacaklarını düzleşene kadar uzat.",
+    "Üstte 1 saniye sık, tekme atar gibi savurma.",
+    "Dizin yaklaşık 90 derece olana kadar yavaş indir."
+   ],
+   "good": "Üstte bacak düz, altta diz en az 90 derece.",
+   "safety": "Ön çapraz bağ ameliyatı sonrası veya diz ağrısında uzmana danışmadan yapma.",
+   "easier": "Ağrısız aralıkta, hafif ağırlıkla yap.",
+   "harder": "Tek bacakla yap veya üstte 2 saniye bekle."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Dizini makinenin dönme noktasıyla hizala.",
+    "Pedi topuğunun biraz üstüne, baldırın altına getir.",
+    "Yatarak yapıyorsan kalçanı pede bastır, oturarak yapıyorsan uyluk pedini sıkılaştır."
+   ],
+   "steps": [
+    "Topuğunu kalçana doğru çek.",
+    "Dizin 90 dereceyi geçince 1 saniye sık.",
+    "Bacağın neredeyse düzleşene kadar yavaş bırak."
+   ],
+   "good": "Diz 90 dereceden fazla bükülür, dönüşte bacak uzar.",
+   "safety": "Arka bacağına kramp girerse ağırlığı azalt.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Tek bacakla yap. Salonda ikisi de varsa oturarak olan arka bacağı daha çok büyütüyor."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Barı uyluğunun önünde, omuz genişliğinde tut.",
+    "Ayaklarını kalça genişliğinde aç, dizlerini hafif büküp sabitle.",
+    "Göğsünü kaldır, omuzlarını geride tut."
+   ],
+   "steps": [
+    "Kalçanı arkadaki duvara değdirecekmiş gibi geriye ver.",
+    "Barı bacağına yakın kaydırarak indir.",
+    "Kalçan daha geriye gidemeyince dur ve kalçanı öne iterek kalk."
+   ],
+   "good": "Çoğu kişide bar diz altı ile kaval ortası arasındadır. Esneklik belirler, yer değil.",
+   "safety": "Derinlik için belini yuvarlama. Bel ağrısında uzmana danış.",
+   "easier": "Dambılla, kısa aralıkta yap.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Ayaklarını geniş aç, uçlarını 30-45 derece dışa çevir.",
+    "Bar ayak ortasının üstünde olsun; ellerini bacaklarının arasından omuz genişliğinde koy.",
+    "Dizlerini ayak ucuna doğru it, göğsünü kaldır, omuzların barın biraz önünde olsun."
+   ],
+   "steps": [
+    "Nefes al, karnını sık, barın boşluğunu al.",
+    "Dizlerini dışarıda tutup yeri iki yana açar gibi it.",
+    "Bar dizini geçince kalçanı öne getirip dik dur; kontrollü indir."
+   ],
+   "good": "Üstte kalça ve diz birlikte açılır, geriye yaslanma yok.",
+   "safety": "Plaka ayak parmağına çok yakın olabilir; kontrol et. Kasık ağrısında duruşu daralt.",
+   "easier": "Kettlebell sumo deadlift.",
+   "harder": "Yükü küçük adımlarla artır."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Kürek kemiklerinin alt kenarını sehpaya yasla.",
+    "Barı yastıkla kalça kıvrımına koy.",
+    "Ayaklarını, üstte kaval kemiklerin dik olacak mesafeye yerleştir."
+   ],
+   "steps": [
+    "Çeneni hafif içeri al, kaburgalarını aşağıda tut.",
+    "Topuklarınla itip kalçanı omuz ve diz hizasına çıkar.",
+    "1-2 saniye sık, yavaş indir."
+   ],
+   "good": "Üstte gövde yere paralel, kaval kemikleri dik.",
+   "safety": "Sehpanın kaymadığından emin ol. Üstte belini değil kalçanı sık.",
+   "easier": "Yerde glute bridge.",
+   "harder": "Tek bacakla yap veya üstte 3 saniye bekle."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Makarayı en alta al, bilekliği tak.",
+    "Makineye dönük dur, tutun, hafif öne eğil.",
+    "Destek dizini yumuşat, karnını sık."
+   ],
+   "steps": [
+    "Bacağını kalçadan geriye ve hafif yukarı it.",
+    "Belin oynamadan gidebildiğin yerde 1 saniye sık.",
+    "Yavaşça geri getir."
+   ],
+   "good": "Hareket bel çukurlaşmadan önce biter; aralık küçüktür.",
+   "easier": "Dört ayak üstünde ağırlıksız yap.",
+   "harder": "Üstte 2-3 saniye bekle."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Dizlerinin dışını pedlere yasla.",
+    "Dik otur veya kalçadan hafif öne eğil.",
+    "Tutamakları tut, karnını sık."
+   ],
+   "steps": [
+    "Dizlerini rahat açabildiğin yere kadar dışa it.",
+    "1 saniye sık.",
+    "Ağırlık yığını çarpmadan yavaşça kapat."
+   ],
+   "good": "Gövde sabitken açılabilen en geniş nokta.",
+   "safety": "Kalça yanında keskin ağrı olursa bırak.",
+   "easier": "Direnç bandıyla yap.",
+   "harder": "Açıkken 2-3 saniye bekle."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Sehpanın önünde dur; yaklaşık diz yüksekliğinde olsun.",
+    "Arka ayağının üstünü sehpaya koy.",
+    "Öndeki ayağını, altta topuğun kalkmayacağı kadar ileri al."
+   ],
+   "steps": [
+    "Ağırlığının yaklaşık yüzde 80'ini öndeki ayağında tut.",
+    "Düz aşağı inerek arka dizini yere yaklaştır.",
+    "Öndeki ayağının tamamıyla itip kalk."
+   ],
+   "good": "Öndeki uyluk yere paralele yakın.",
+   "safety": "Önce ağırlıksız dengeni bul.",
+   "easier": "Yerinde split squat, arka ayak yerde.",
+   "harder": "Dambıl ekle. Kalça için gövdeni kalçadan hafif öne eğ."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Ayağının ön yarısını basamağa koy, topuğun boşta kalsın.",
+    "Bir yere tutun.",
+    "Dizlerini düz tut ama kilitleme."
+   ],
+   "steps": [
+    "Topuğunu gerilme hissedene kadar indir ve 1 saniye dur.",
+    "Ayak parmaklarının kökünde olabildiğince yüksel.",
+    "1 saniye sık, 2-3 saniyede in."
+   ],
+   "good": "Altta topuk basamaktan aşağıda, üstte parmak ucunda.",
+   "safety": "Aşil ağrısında en alta inme.",
+   "easier": "Düz zeminde iki ayakla yap.",
+   "harder": "Tek ayakla yap."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Ayağının ön yarısını platforma koy.",
+    "Pedi dizinin hemen üstünde uyluğuna oturt.",
+    "Emniyeti aç."
+   ],
+   "steps": [
+    "Topuğunu indirebildiğin kadar indir, 1 saniye dur.",
+    "Olabildiğince yukarı çık ve sık.",
+    "Yavaş dön."
+   ],
+   "good": "Altta tam gerilme, üstte tam yükselme.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Altta 2 saniye bekle."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Omuz pedlerini omuz hizana ayarla.",
+    "Ayağının ön yarısını platforma koy.",
+    "Dizlerini düz tut ama kilitleme, karnını sık."
+   ],
+   "steps": [
+    "Topuğunu yavaşça gerilme noktasına indir, 1 saniye dur.",
+    "Parmak köklerinde olabildiğince yüksel.",
+    "1 saniye sık, yavaş in."
+   ],
+   "good": "Altta topuk platformdan aşağıda, üstte en yüksek nokta.",
+   "safety": "Ağır yükte belini çukurlaştırma.",
+   "easier": "Ağırlıksız basamakta yap.",
+   "harder": "Tek ayakla yap. Baldırı büyütmek için ayakta sürüm oturarak olandan daha etkili."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Sırtını ve kalçanı pede yasla, omuzlarını pedlerin altına al.",
+    "Ayaklarını platformun ortasına omuz genişliğinde koy, uçları hafif dışa çevir.",
+    "Emniyeti ağırlığı tuttuktan sonra aç."
+   ],
+   "steps": [
+    "Dizlerini ayak ucu yönünde bükerek yavaş in.",
+    "Uylukların platforma paralel olunca veya topuğun kalkmadan dur.",
+    "Ayağının tamamıyla it, dizlerini kilitleme."
+   ],
+   "good": "Uyluk platforma paralel veya biraz altında, topuklar yerde.",
+   "safety": "Ayaklarını çok yukarı koyarsan altta kalçan pedden kalkar ve bel yüklenir.",
+   "easier": "Kısa aralık ve az ağırlık.",
+   "harder": "Altta 1-2 saniye bekle."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Sırtüstü uzan, dizlerini bük.",
+    "Plakayı göğsünde veya göğsünün üstünde uzatılmış kollarla tut.",
+    "Belini yere yaklaştır."
+   ],
+   "steps": [
+    "Kaburganı kalçana yaklaştırarak kürek kemiklerini yerden kaldır.",
+    "1 saniye sık.",
+    "Karnını gevşetmeden yavaş in."
+   ],
+   "good": "Kürek kemikleri yerden ayrılır, bel yerde kalır.",
+   "safety": "Boyun ağrısında bir elinle başını destekle.",
+   "easier": "Ağırlıksız crunch.",
+   "harder": "Üstte 2 saniye bekle."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Barı omuz genişliğinde tut.",
+    "Omuzlarını kulaklarından uzaklaştır, sallanmayı durdur.",
+    "Kalçanı hafif içeri al."
+   ],
+   "steps": [
+    "Bacaklarını veya dizlerini öne kaldır.",
+    "Üstte kalçanı göğsüne doğru kıvır; karnı asıl çalıştıran kısım budur.",
+    "Sallanmadan yavaş indir."
+   ],
+   "good": "Uyluk yere paralelin üstünde ve kalça yukarı kıvrılmış.",
+   "safety": "Omuz ağrısında kaptan sandalyesi kullan.",
+   "easier": "Dizlerini bükerek yap.",
+   "harder": "Bacaklarını düz tut."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Makaraya dönük diz çök, ipi başının iki yanında tut.",
+    "Kalçanı dizlerinin üstünde sabitle.",
+    "Sırtını uzatarak başla."
+   ],
+   "steps": [
+    "Kaburganı kalçana yaklaştırır gibi gövdeni kıvır.",
+    "Dirseklerin uyluğuna yaklaşınca 1 saniye sık.",
+    "Karnını gevşetmeden yavaş yüksel."
+   ],
+   "good": "Dirsekler uyluk ortasına yaklaşır, kalça yerinden oynamaz.",
+   "safety": "Bel ağrısında hafif ve kısa aralıkla yap.",
+   "easier": "Yerde crunch.",
+   "harder": "Altta 2 saniye bekle."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Düz sehpaya uzan, başının arkasından sehpayı sıkı tut.",
+    "Dizlerini çekip kalçanı kaldır, ağırlığını üst sırtına ver (boynuna değil).",
+    "Bacaklarını yukarı uzat, vücudunu düz yap."
+   ],
+   "steps": [
+    "Omuzdan ayağa düz çizgini koruyarak yavaş in.",
+    "Belin çukurlaşmadan önce dur.",
+    "Aynı çizgide yüksel veya dizini çekerek başa dön."
+   ],
+   "good": "Düz çizgiyi koruyabildiğin en alt nokta.",
+   "safety": "Boynuna yük bindirme. Bel veya boyun sorununda yapma.",
+   "easier": "Dizler göğse çekilmiş halde veya yalnızca iniş.",
+   "harder": "Tek bacak, sonra iki bacak düz."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Sehpayı düşük eğime kur, ayaklarını sabitle.",
+    "Ellerini göğsünde çaprazla.",
+    "Karnını sık, kaburganı aşağı çek."
+   ],
+   "steps": [
+    "Sırtını yuvarlayarak omur omur geriye in.",
+    "Kürek kemiklerin pede değince dur.",
+    "Karnınla kıvrılarak kalk."
+   ],
+   "good": "Altta kürekler pede hafif değer, üstte gövde dike yakın.",
+   "safety": "Geriye inerken bel çukurlaşırsa omurların arkasına yük biner. Bel ağrısında crunch yap.",
+   "easier": "Düz zeminde crunch.",
+   "harder": "Göğsünde plaka tut."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Yere otur, dizlerini bük.",
+    "Sırtın düz kalacak kadar geriye yaslan.",
+    "Ağırlığı göğsünün önünde iki elinle tut, topuklarını önce yerde tut."
+   ],
+   "steps": [
+    "Omuzlarını ve göğsünü bir yana çevir.",
+    "Ağırlık kalçanın yanına gelince kısa dur.",
+    "Ortadan geçerek diğer yana dön."
+   ],
+   "good": "Göğüs yana döner; yalnızca kolların değil.",
+   "safety": "Yük altında dönme beli zorlayabilir; bel fıtığında yapma.",
+   "easier": "Ağırlıksız, ayaklar yerde.",
+   "harder": "Ayaklarını kaldır."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Pedi kalça kıvrımının hemen altına ayarla; kalçandan serbestçe bükülebilmelisin.",
+    "Ayaklarını platforma sabitle.",
+    "Plakayı göğsünde tut, sırtını düz tut."
+   ],
+   "steps": [
+    "Belini sabit tutup kalçadan öne eğil.",
+    "Arka bacağın gerilince dur.",
+    "Kalçanı sıkarak vücudun düz çizgi olana kadar kalk."
+   ],
+   "good": "Üstte baş, sırt ve bacak tek çizgide; geriye bükülme yok.",
+   "safety": "Ped çok yüksekse hareket bele kalır. Bel ağrısında ağırlıksız başla.",
+   "easier": "Ağırlıksız, kısa aralık.",
+   "harder": "Üstte 2 saniye bekle."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Dirseklerini omuzlarının altına koy.",
+    "Birinden plakayı beline, kalçana yakın koymasını iste.",
+    "Ayaklarını kalça genişliğinde aç."
+   ],
+   "steps": [
+    "Kalçanı sık, kaburganı aşağı çek.",
+    "Dirseklerinle yeri it, vücudunu düz tut.",
+    "Formun bozulunca bitir, önce plakayı aldır."
+   ],
+   "good": "Süre hedefi; düz çizgi bozulunca set biter. 20-30 saniyeyle başla.",
+   "safety": "Bel ağrısı başlarsa hemen bırak.",
+   "easier": "Ağırlıksız plank veya dizler yerde.",
+   "harder": "Süreyi değil ağırlığı küçük adımlarla artır."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Barı omuz genişliğinde veya biraz daha geniş tut.",
+    "Dik dur, kollarını düz sal.",
+    "Karnını sık, çeneni düz tut."
+   ],
+   "steps": [
+    "Omuzlarını kulaklarına doğru düz yukarı kaldır.",
+    "1-2 saniye sık.",
+    "Omuzların tam aşağı inene kadar yavaş bırak."
+   ],
+   "good": "Üstte omuzlar en yüksek noktada, altta tam gerilme.",
+   "safety": "Omuzlarını yuvarlama; eklem gereksiz sürtünür.",
+   "easier": "Dambılla yap.",
+   "harder": "Üstte 3 saniye bekle."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Dambılları yanlarında tut, avuçların gövdene baksın.",
+    "Dik dur, kollarını düz sal.",
+    "Bir ayağını hafif öne alabilirsin."
+   ],
+   "steps": [
+    "Omuzlarını düz yukarı kaldır.",
+    "1-2 saniye sık.",
+    "Yavaşça tam aşağı indir."
+   ],
+   "good": "Üstte en yüksek nokta, altta omuzlar serbest.",
+   "easier": "Daha hafif yap.",
+   "harder": "Kollarını yaklaşık 30 derece yana açarak hafif ağırlıkla yap; trapez daha çok çalışabilir."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Makarayı en alta al, düz bar tak.",
+    "Bir adım geri çekil, dik dur.",
+    "Barı omuz genişliğinde, kolların düz tut."
+   ],
+   "steps": [
+    "Omuzlarını yukarı kaldır; kablonun yönüne göre hafif geriye gidebilir.",
+    "1-2 saniye sık.",
+    "Yavaşça indir."
+   ],
+   "good": "Üstte en yüksek nokta, altta tam gerilme.",
+   "easier": "Ağırlığı azalt.",
+   "harder": "Üstte 3 saniye bekle."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Emniyet kollarını barı diz hizasının hemen altına getirecek şekilde kur.",
+    "Ayaklarını kalça genişliğinde aç, barı bacaklarının dışından tut.",
+    "Kalçanı geri ver, sırtını düzleştir, kollarını ger."
+   ],
+   "steps": [
+    "Nefes al, karnını sık.",
+    "Kalçanı öne iterek dik dur, bar bacağına yakın kalsın.",
+    "Kalçanı geri vererek barı kontrollü indir, demire çarpma."
+   ],
+   "good": "Üstte kalça açık ve dik duruş.",
+   "safety": "Aralık kısa diye aşırı yüklemek en sık hatadır. Belin yuvarlanıyorsa ağırlığı azalt.",
+   "easier": "Romanian deadlift.",
+   "harder": "Barı diz altına indir."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Trap barın ortasında dur, tutamakları ortadan al.",
+    "Sırtını düz tutup bacaklarınla kaldır.",
+    "Dik dur, kollarını düz sal."
+   ],
+   "steps": [
+    "Omuzlarını yukarı ve çok hafif geriye kaldır.",
+    "1-2 saniye sık.",
+    "Yavaşça indir; set bitince barı bacaklarınla yere bırak."
+   ],
+   "good": "Üstte en yüksek nokta, altta tam gerilme.",
+   "safety": "Barı yerden kaldırırken ve bırakırken deadlift kuralları geçerlidir.",
+   "easier": "Dambılla yap.",
+   "harder": "Üstte 3 saniye bekle."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Önkolunu sehpaya koy, bileğin kenardan dışarıda kalsın.",
+    "Avucun yukarı baksın.",
+    "Dambılı sıkıca tut."
+   ],
+   "steps": [
+    "Bileğini aşağı doğru yavaşça aç.",
+    "Altta 1 saniye dur.",
+    "Bileğini yukarı büküp sık."
+   ],
+   "good": "Altta bilek tamamen açılmış, üstte bükülmüş.",
+   "safety": "Dambılı parmak ucuna kadar yuvarlamak bileği zorlar; kavramanı gevşetme.",
+   "easier": "Daha hafif al.",
+   "harder": "İndirişi 4 saniye yap."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Önkolunu sehpaya veya uyluğuna koy, bileğin dışarıda kalsın.",
+    "Avucun aşağı baksın.",
+    "Hafif bir ağırlık seç."
+   ],
+   "steps": [
+    "Bileğini yavaşça aşağı bırak.",
+    "Altta kısa dur.",
+    "Elinin üstünü yukarı kaldır, kısa sık."
+   ],
+   "good": "Altta bilek bükülmüş, üstte el önkol hizasında veya biraz üstünde.",
+   "safety": "Tenisçi dirseği ağrısında uzmana danış.",
+   "easier": "Direnç bandıyla yap.",
+   "harder": "İndirişi 4 saniye yap."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Barı omuz genişliğinde, avuçların aşağı bakacak şekilde tut.",
+    "Dirseklerini gövdenin yanında sabitle.",
+    "Bileğini önkolunla düz tut."
+   ],
+   "steps": [
+    "Bileğin düz kalırken barı omuz önüne bük.",
+    "Kısa dur.",
+    "Kolların uzayana kadar yavaş indir."
+   ],
+   "good": "Altta kollar uzamış, üstte önkol dike yakın.",
+   "safety": "Bileğin ağrırsa EZ bar kullan.",
+   "easier": "Hammer curl.",
+   "harder": "İndirişi 4 saniye yap."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Yürüyeceğin yolu boşalt.",
+    "Ağırlıkların arasında dur, sırtını düz tutup bacaklarınla kaldır.",
+    "Göğsünü dik, omuzlarını geride tut."
+   ],
+   "steps": [
+    "Karnını sık, kısa ve düzenli adımlarla yürü.",
+    "Ağırlıkların sallanmasına izin verme.",
+    "Belirlediğin mesafede dur, bacaklarınla çömelerek bırak."
+   ],
+   "good": "Mesafe veya süre hedefi: 20-40 metre ya da 20-40 saniye.",
+   "safety": "Duruşun bozulunca ağırlığı bırak. Ayağının üstüne düşürme.",
+   "easier": "Daha hafif veya daha kısa mesafe.",
+   "harder": "Tek elde taşı (suitcase carry)."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "İki plakayı düz yüzleri dışa bakacak şekilde birleştir.",
+    "Dört parmağını bir yüze, başparmağını diğerine koy.",
+    "Ayaklarını plakaların altından uzak tut."
+   ],
+   "steps": [
+    "Plakaları sıkıca kaldırıp yanında tut.",
+    "Dik dur, omzunu geride tut.",
+    "Kavraman kaymaya başlamadan önce yere bırak."
+   ],
+   "good": "Süre hedefi: 15-30 saniye.",
+   "safety": "Plaka ayağına düşebilir; kapalı ayakkabı giy.",
+   "easier": "Tek ve daha kalın plaka kullan.",
+   "harder": "Süreyi veya ağırlığı artır."
+  }
+ }
+}

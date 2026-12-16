@@ -8,6 +8,7 @@ import { setAlexDraft } from "@/lib/chat/alex-draft";
 import { useLang } from "@/lib/lang-context";
 import type { ExerciseGroupId } from "@/lib/exercise-library";
 import { InlineAlert } from "@/components/InlineAlert";
+import { ExerciseGuide, useExerciseGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 
@@ -29,6 +30,7 @@ export function ExerciseDetailSheet({
   const { t } = useLang();
   useScrollFocusedInputIntoView();
   const router = useRouter();
+  const guide = useExerciseGuide(exerciseKey);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
   const [done, setDone] = useState(false);
@@ -138,9 +140,11 @@ export function ExerciseDetailSheet({
           </button>
         </div>
 
-        <p className="ink-label mt-4">
-          {t("library.no_video")}
-        </p>
+        {guide === false ? (
+          <p className="ink-label mt-4">
+            {t("library.no_video")}
+          </p>
+        ) : null}
         <dl className="lb-facts">
           <div className="lb-fact">
             <dt className="ink-meta">{t("library.detail.muscle")}</dt>
@@ -193,6 +197,8 @@ export function ExerciseDetailSheet({
         {error ? (
           <InlineAlert className="mt-3" variant="error" message={error} />
         ) : null}
+
+        {guide ? <ExerciseGuide guide={guide} /> : null}
         </div>
     </MotionDialog>
   );
