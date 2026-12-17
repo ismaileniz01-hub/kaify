@@ -1,5 +1,7 @@
 import { loadNativeVoice, type NativeVoice } from "@/lib/native/speak";
 
+const GOOD_VOICE = /enhanced|premium|natural|neural|siri/i;
+
 /**
  * The phone stands a few metres away, so counts and corrections are spoken.
  * Where the device has no voice for the language, short tones are used instead.
@@ -14,7 +16,16 @@ export function createVoice(lang: string) {
   });
   const speech = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
   const base = lang.split("-")[0].toLowerCase();
-  const findVoice = () => speech?.getVoices().find((voice) => voice.lang.toLowerCase().startsWith(base)) ?? null;
+  const findVoice = () => {
+    const fitting = speech?.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith(base)) ?? [];
+    // Systems list several voices; the better ones say so in their name. One on the phone works without a network.
+    // The exact region comes first: a Cantonese voice (zh-HK) would misread zh-CN.
+    const worth = (voice: SpeechSynthesisVoice) =>
+      (voice.lang.toLowerCase().replace("_", "-") === lang.toLowerCase() ? 4 : 0) +
+      (GOOD_VOICE.test(voice.name) ? 2 : 0) +
+      (voice.localService ? 1 : 0);
+    return fitting.sort((a, b) => worth(b) - worth(a))[0] ?? null;
+  };
 
   function tone(frequency: number, ms: number) {
     if (!audio || audio.state !== "running") return;
@@ -29,7 +40,8 @@ export function createVoice(lang: string) {
     oscillator.stop(end);
   }
 
-  function say(text: string, urgent: boolean): boolean {
+  /** `wait` puts the line after the one that is being spoken instead of dropping it. */
+  function say(text: string, urgent: boolean, wait = false): boolean {
     if (native) {
       native.say(text, urgent);
       return true;
@@ -37,7 +49,7 @@ export function createVoice(lang: string) {
     const voice = findVoice();
     if (!speech || !voice) return false;
     if (urgent) speech.cancel();
-    else if (speech.speaking) return true;
+    else if (speech.speaking && !wait) return true;
     const line = new SpeechSynthesisUtterance(text);
     line.voice = voice;
     line.lang = voice.lang;
@@ -66,6 +78,10 @@ export function createVoice(lang: string) {
     },
     status(text: string) {
       if (!muted && !say(text, true)) tone(660, 300);
+    },
+    /** Encouragement: never interrupts anything, and stays silent where there is no voice. */
+    talk(text: string) {
+      if (!muted) say(text, false, true);
     },
     mute(value: boolean) {
       muted = value;

@@ -1,13 +1,17 @@
 import { linesOf, type Line } from "./body-lines";
-import { averageFrame, facing, indexOf, measure, nearSide, pointOf, seenFrom, SIDES, type Frame, type Point, type Scene, type Side } from "./frame";
+import {
+  averageFrame, directionOf, facing, indexOf, measure, nearSide, perMetre, placeOf, pointOf, SIDES, turnFrame, turnNeeded,
+  type Frame, type Place, type Point, type Scene, type Side,
+} from "./frame";
 import { SESSION_RULES, landmarksOf, type Check, type Instruction } from "./instruction";
 import { createRepCounter, type Rep } from "./rep-counter";
 import { summarizeSet } from "./result";
 import { SIGNALS } from "./signals";
 import { createTracker } from "./tracker";
+import { canCountFrom, isOwnDirection, trustsFrom } from "./places";
 import type { Detection, IssueId, JointId, Limit, SetResult, SignalDef, SignalId } from "./types";
 
-export type LiveStatus = "step_back" | "turn_side" | "turn_front" | "hold_still" | "begin" | "lost" | null;
+export type LiveStatus = "step_back" | "move" | "hold_still" | "begin" | "lost" | null;
 
 /** What the screen shows while a set is running. Only codes and numbers. */
 export type LiveState = {
@@ -27,6 +31,10 @@ export type LiveState = {
   praise: boolean;
   /** The last movements were too short to count as reps. */
   tooShort: boolean;
+  /** How long the last counted rep took. */
+  repSeconds: number | null;
+  /** How many of the checks of this exercise work from where the phone stands; null until that is known. */
+  checking: { from: Place; can: number; all: number } | null;
 };
 
 /** The followed body points, and the joint that does the work. Changes with every picture. */
@@ -45,8 +53,14 @@ type Shown = { linesUntil: number; textUntil: number; lines: Line[] };
 /** After this long without all points, the set may start with the points it cannot do without. */
 const STRICT_MS = 4_000;
 const IN_PICTURE = 0.3;
-/** Ask for the right direction this long, then start and judge only what can be seen from here. */
+/** Ask for another place this long, then start and judge only what can be seen from here. */
 const TURN_MS = 8_000;
+/** Not being seen well for this long means that the phone stands in a bad place. */
+const BAD_PLACE_MS = 9_000;
+const LOST_MS = 3_000;
+/** Someone who turned this far away from how they stood at the start, for this long, is followed there. */
+const TURNED = 35;
+const TURNED_MS = 1_500;
 /** Someone who has not been still after this long has simply begun. */
 const NO_WAIT_MS = 5_000;
 /** The start of someone's own movement may be this far from the expected one, as a share of a rep. */
@@ -56,6 +70,8 @@ const STILL = 0.05;
 /** The set ends by itself after this long without the person or without a movement. */
 const GONE_MS = 5_000;
 const IDLE_MS = 10_000;
+/** Once the planned reps are done, standing still this long means that the set is over. */
+const DONE_MS = 4_000;
 /** Rep progress must change by this much to count as movement. */
 const MOVED = 0.2;
 const LEFT_POSE_MS = 2_000;
@@ -154,7 +170,7 @@ const mergeLines = (...lists: Line[][]): Line[] => [
 ];
 
 /** Watches one set. Feed it every analysed picture, or null when nobody was found. */
-export function createSetAnalyser(instruction: Instruction) {
+export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
   const { rep: rule, hold, checks } = instruction;
   const rules = SESSION_RULES;
   const isReps = instruction.mode === "reps" && rule !== null;
@@ -167,7 +183,7 @@ export function createSetAnalyser(instruction: Instruction) {
   const usesBothSides = mainSignal !== null && landmarksOf(mainSignal).some((landmark) => landmark.startsWith("left"));
 
   // From the side or at an angle the body hides its far half.
-  const seesBothSides = instruction.view !== "side" && instruction.view !== "diagonal";
+  let seesBothSides = instruction.view !== "side" && instruction.view !== "diagonal";
 
   const tracker = createTracker();
   const counters = { left: createRepCounter(), right: createRepCounter() };
@@ -198,8 +214,15 @@ export function createSetAnalyser(instruction: Instruction) {
   const reps: Array<Rep & { side: Side }> = [];
   /** Smallest and largest angle of the working joint in each rep. */
   const angles: Array<{ low: number; high: number }> = [];
-  /** The phone stands where it cannot show the mistakes of this exercise. */
-  let isWrongView = false;
+  /** From where the phone sees the person. Known once the set starts. */
+  let place: Place | null = null;
+  /** Degrees by which every picture is turned, so that the rules see the body from their own side. */
+  let turn = 0;
+  let hipsAtStart: number | null = null;
+  let turnedSince: number | null = null;
+  let scale: number | null = null;
+  let untrusted = new Set<IssueId>();
+  let badSince: number | null = null;
   let pose: LivePose | null = null;
   let pending: { rep: Rep; side: Side; at: number } | null = null;
   let streak: Partial<Record<IssueId, number>> = {};
@@ -308,7 +331,8 @@ export function createSetAnalyser(instruction: Instruction) {
     const effort = halves && (toStart ? halves.back : halves.out);
     const ret = halves && (toStart ? halves.out : halves.back);
 
-    const wrong = ({ detect }: Check): boolean | null => {
+    const wrong = ({ id, detect }: Check): boolean | null => {
+      if (untrusted.has(id)) return null;
       if (detect.by === "reach") {
         if (!rep) return null;
         return detect.end === "turn" ? rep.high < 1 - rules.reachTolerance : rep.low > rules.reachTolerance;
@@ -321,7 +345,7 @@ export function createSetAnalyser(instruction: Instruction) {
         const [a, b] = detect.part === "return" ? ret : detect.part === "pause" ? [rep.turnFrom, rep.turnTo] : [rep.from, rep.to];
         return isOutside(detect.limit, (b - a) / 1000);
       }
-      if (isWrongView || !canCompare(detect, side, from)) return null;
+      if (!canCompare(detect, side, from)) return null;
       const drift = !rep && detect.measure === "range";
       const [a, b] =
         detect.during && effort && ret
@@ -374,7 +398,7 @@ export function createSetAnalyser(instruction: Instruction) {
       if (!seesBothSides && side !== near && counters[near].current()) continue;
 
       for (const { id, detect } of checks) {
-        if (isWrongView || detect.by !== "signal" || (detect.during && (detect.during === "effort") !== isEffort)) continue;
+        if (untrusted.has(id) || detect.by !== "signal" || (detect.during && (detect.during === "effort") !== isEffort)) continue;
         const from = Math.max(startedAt, detect.during ? running.halfFrom : running.from);
         if (!canCompare(detect, side, from)) continue;
         for (const limb of isReps && detect.limb !== "support" ? [side] : limbsOf(detect, side, from)) {
@@ -430,10 +454,12 @@ export function createSetAnalyser(instruction: Instruction) {
   function startedWithoutWaiting(frame: Frame, waited: number): Frame[] | null {
     early = [...early.filter((before) => frame.t - before.t <= NO_WAIT_MS), frame];
     if (waited < NO_WAIT_MS || !isReps || rule?.relative) return null;
+    const direction = directionOf(frame);
+    if (direction !== null) stand(direction, frame);
     // Signed measures need to know where the person looks.
-    scene.forward = facing(frame, near);
+    scene.forward = facing(turned(frame), near);
     const moves = early.flatMap((before) => {
-      const p = progress(before, near);
+      const p = progress(turned(before), near);
       return p === null ? [] : [{ before, p }];
     });
     const low = Math.min(...moves.map(({ p }) => p));
@@ -444,6 +470,35 @@ export function createSetAnalyser(instruction: Instruction) {
     return atStart.length >= rules.calibrationFrames ? atStart : null;
   }
 
+  const turned = (frame: Frame): Frame => turnFrame(frame, turn, scale ?? undefined);
+
+  /** Remembers from where the phone sees the person, and what can be judged from there. */
+  function stand(direction: number, frame: Frame) {
+    const from = placeOf(direction);
+    const isOwn = isOwnDirection(instruction.view, direction);
+    place = from;
+    turn = isOwn ? 0 : turnNeeded(direction, instruction.view);
+    scale = turn === 0 ? null : perMetre(frame);
+    seesBothSides = isOwn ? instruction.view !== "side" && instruction.view !== "diagonal" : from === "front" || from === "back";
+    untrusted = new Set(isOwn ? [] : checks.filter(({ id }) => !trustsFrom(instruction, id, from)).map(({ id }) => id));
+  }
+
+  /** The person turned around in the middle of the set: go on from the new side. */
+  function followTurns(frame: Frame) {
+    const now = directionOf(frame, ["hip"]);
+    if (now === null || hipsAtStart === null) return;
+    const away = ((now - hipsAtStart + 540) % 360) - 180;
+    if (Math.abs(away) < TURNED) {
+      turnedSince = null;
+      return;
+    }
+    turnedSince ??= frame.t;
+    if (frame.t - turnedSince < TURNED_MS) return;
+    turnedSince = null;
+    hipsAtStart = now;
+    stand(directionOf(frame) ?? now, frame);
+  }
+
   function waitForStillness(frame: Frame) {
     near = nearSide(frame);
     const far = otherSide(near);
@@ -451,15 +506,15 @@ export function createSetAnalyser(instruction: Instruction) {
     waitingSince = sees(frame, near, needed) || sees(frame, far, needed) ? (waitingSince ?? frame.t) : null;
     const waited = waitingSince === null ? 0 : frame.t - waitingSince;
     if (waitingSince === null || (waited < STRICT_MS && !isInPicture(frame, near))) {
-      status = "step_back";
+      badSince ??= frame.t;
+      status = waitingSince === null && frame.t - badSince > BAD_PLACE_MS ? "move" : "step_back";
       still = [];
       return;
     }
-    const seen = seenFrom(frame);
-    const wanted = instruction.view;
-    isWrongView = seen !== null && seen !== wanted && (wanted === "side" || wanted === "front");
-    if (isWrongView && waited < TURN_MS) {
-      status = wanted === "side" ? "turn_side" : "turn_front";
+    badSince = null;
+    const seen = directionOf(frame);
+    if (seen !== null && waited < TURN_MS && !isOwnDirection(instruction.view, seen) && !canCountFrom(instruction, placeOf(seen))) {
+      status = "move";
       still = [];
       return;
     }
@@ -479,9 +534,12 @@ export function createSetAnalyser(instruction: Instruction) {
     const rest = isStill ? still : startedWithoutWaiting(frame, waited);
     if (!rest) return;
 
-    scene.rest = averageFrame(rest);
-    // Where the phone really stands decides how angles are measured.
-    if (isWrongView && seen) scene.view = seen;
+    const resting = averageFrame(rest);
+    // Where the phone really stands decides what can be judged. Unknown: trust the recommended place.
+    const direction = directionOf(resting);
+    if (direction !== null) stand(direction, resting);
+    hipsAtStart = directionOf(resting, ["hip"]);
+    scene.rest = turned(resting);
     scene.forward = facing(scene.rest, near);
     for (const side of SIDES) restValue[side] = rule ? (measure(rule.signal, scene.rest, side, scene) ?? 0) : 0;
     phase = "running";
@@ -526,7 +584,8 @@ export function createSetAnalyser(instruction: Instruction) {
       count(pending.rep, pending.side);
       pending = null;
     }
-    if (reps.length > 0 && frame.t - lastMovement > IDLE_MS) phase = "ended";
+    const isDone = plannedReps > 0 && reps.length >= plannedReps;
+    if (reps.length > 0 && frame.t - lastMovement > (isDone ? DONE_MS : IDLE_MS)) phase = "ended";
   }
 
   function watchSeconds(frame: Frame) {
@@ -556,18 +615,19 @@ export function createSetAnalyser(instruction: Instruction) {
     }
   }
 
-  function readPose(frame: Frame): LivePose {
+  /** Drawn where the camera sees it, measured as the rules see it. */
+  function readPose({ points }: Frame, frame: Frame): LivePose {
     const shownAngle = instruction.angle;
     const def = shownAngle ? (SIGNALS[shownAngle] as SignalDef) : null;
-    if (!shownAngle || def?.kind !== "angle") return { points: frame.points, main: null };
+    if (!shownAngle || def?.kind !== "angle") return { points, main: null };
     const far = otherSide(near);
     // With one arm or leg at a time the number follows the one that moves.
     const moving = lastActive[far] > lastActive[near] ? far : near;
     const side = [moving, otherSide(moving)].find((s) => measure(shownAngle, frame, s, scene) !== null);
     const degrees = side ? measure(shownAngle, frame, side, scene) : null;
-    if (!side || degrees === null) return { points: frame.points, main: null };
+    if (!side || degrees === null) return { points, main: null };
     const [a, b, c] = [def.a, def.b, def.c].map((landmark) => indexOf(landmark, side));
-    return { points: frame.points, main: { a, b, c, degrees, progress: phase === "running" ? (progress(frame, side) ?? 0) : 0 } };
+    return { points, main: { a, b, c, degrees, progress: phase === "running" ? (progress(frame, side) ?? 0) : 0 } };
   }
 
   const state = (): LiveState => {
@@ -588,6 +648,8 @@ export function createSetAnalyser(instruction: Instruction) {
       praiseCount,
       praise: praiseCount > 0 && recent.length === 0 && now - praisedAt < PRAISE_MS,
       tooShort,
+      repSeconds: reps.length > 0 ? Math.round((reps.at(-1)!.to - reps.at(-1)!.from) / 100) / 10 : null,
+      checking: place === null ? null : { from: place, can: checks.length - untrusted.size, all: checks.length },
     };
   };
 
@@ -598,19 +660,22 @@ export function createSetAnalyser(instruction: Instruction) {
     push(raw: Frame | null, t: number): LiveState {
       if (phase === "ended") return state();
       now = t;
-      const frame = raw ? tracker.push(raw) : null;
+      const picture = raw ? tracker.push(raw) : null;
       if (!raw) tracker.reset();
-      pose = frame && readPose(frame);
+      if (picture && phase === "running") followTurns(picture);
+      const frame = picture && phase === "running" ? turned(picture) : picture;
+      pose = picture && frame && readPose(picture, frame);
 
       if (phase === "waiting") {
         if (frame) waitForStillness(frame);
         else {
-          status = "step_back";
+          badSince ??= t;
+          status = t - badSince > BAD_PLACE_MS ? "move" : "step_back";
           still = [];
         }
         if (phase === "waiting") return state();
         lastReadable = t;
-        previous = frame;
+        previous = frame && turned(frame);
         return state();
       }
 
@@ -619,7 +684,7 @@ export function createSetAnalyser(instruction: Instruction) {
         frame !== null && (sees(frame, near, needed) || sees(frame, far, needed)) && isSamePerson(frame);
       frames.all += 1;
       if (!readable) {
-        if (t - lastReadable > 1_000) status = "lost";
+        if (t - lastReadable > 1_000) status = t - lastReadable > LOST_MS ? "move" : "lost";
         if (t - lastReadable > GONE_MS) phase = "ended";
         return state();
       }

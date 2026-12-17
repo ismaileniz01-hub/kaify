@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { HAND, seenFrom, toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
+import { directionOf, HAND, placeOf, toFrame, turnFrame, turnNeeded, type Frame, type Point } from "@/lib/form-coach/frame";
 import { learnFrom } from "@/lib/form-coach/model-choice";
 import { createTracker } from "@/lib/form-coach/tracker";
 
@@ -92,8 +92,29 @@ describe("what the camera sees", () => {
     return frame;
   };
 
-  it("tells front from side and does not guess in between", () => {
-    expect([0, 15, 45, 80, 90].map((angle) => seenFrom(turned(angle)))).toEqual(["front", "front", null, "side", "side"]);
+  it("reads the direction of the body and names the place of the phone", () => {
+    const places = [0, 15, 45, 90, 140, 175, -90].map((angle) => placeOf(Math.round(directionOf(turned(angle))!)));
+    expect(places).toEqual(["front", "front", "diagonal", "side", "rear", "back", "side"]);
+  });
+
+  it("does not guess a direction from a body without width", () => {
+    expect(directionOf(body(0))).not.toBeNull();
+    const flat = body(0, (points) => {
+      for (const i of [11, 12, 23, 24]) points[i].x = 0.5;
+    });
+    expect(directionOf(flat)).toBeNull();
+  });
+
+  it.each([-170, -120, -60, 0, 30, 100, 160])("looks at a person standing at %i degrees as if from the side", (angle) => {
+    const frame = turned(angle);
+    const seen = directionOf(turnFrame(frame, turnNeeded(angle, "side"), 1))!;
+    expect(Math.abs(seen)).toBeCloseTo(90);
+    // Left stays left: the near side does not change.
+    expect(Math.sign(seen)).toBe(angle < 0 ? -1 : 1);
+  });
+
+  it("never turns a view from above", () => {
+    expect(turnNeeded(70, "above")).toBe(0);
   });
 });
 

@@ -107,6 +107,12 @@ export function applyKaiosEvent(event: KaiosEvent): KaiosEventResult {
   return { statePatches, memoryHints, needsAi: false };
 }
 
+/** A note of a guided workout (lib/training/workout-report.ts) from today or yesterday. */
+function isRecentNote(summary: string | null | undefined): boolean {
+  const day = /^\{"d":"(\d{4}-\d{2}-\d{2})"/.exec(summary ?? "")?.[1];
+  return day !== undefined && Date.now() - Date.parse(day) < 36 * 60 * 60 * 1000;
+}
+
 /**
  * Persist compact structured memory hints from events (no LLM).
  * Failures are logged and never block the product write path.
@@ -127,7 +133,7 @@ async function persistEventStatePatches(
     const admin = createAdminSupabaseClient();
     const { data } = await admin
       .from("user_coaching_state")
-      .select("nutrition_prefs, posture_flags, training_focus")
+      .select("nutrition_prefs, posture_flags, training_focus, last_workout_summary")
       .eq("user_id", userId)
       .maybeSingle();
 
@@ -140,7 +146,8 @@ async function persistEventStatePatches(
         typeof patches.last_workout === "string"
           ? patches.last_workout
           : "workout_completed";
-      update.last_workout_summary = summary.slice(0, 240);
+      // "I finished" in the chat must not erase what the camera saw of the same workout.
+      if (!isRecentNote(data?.last_workout_summary)) update.last_workout_summary = summary.slice(0, 240);
     }
     if (patches.last_meal_macros !== undefined || patches.last_water_liters !== undefined) {
       const prefs = asJsonObject(data?.nutrition_prefs ?? null);

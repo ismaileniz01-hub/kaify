@@ -117,7 +117,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         },
         {
           type: "p",
-          text: "Live form check: if you start it, the camera picture is analysed on your own device to find body points such as shoulders and knees, count repetitions and show corrections. The video is not recorded, not stored and not sent to us or to anyone else. The analysis does not identify you. It uses the camera only while the form check is open.",
+          text: "Live form check: if you start it, the camera picture is analysed on your own device to find body points such as shoulders and knees, count repetitions and show corrections. The video is not recorded, not stored and not sent to us or to anyone else. The analysis does not identify you. It uses the camera only while the form check is open. When you finish a guided workout, only its figures are saved to your account: exercises, sets, repetitions, weight, the share of clean repetitions and which corrections were needed. A short summary of them is given to your AI coaches so that they can adapt your training.",
         },
         {
           type: "p",

@@ -95,11 +95,11 @@ describe("live form check", () => {
     expect(result.angle!.high).toBeGreaterThan(165);
   });
 
-  it("sees wrists that bend back, and leaves straight ones alone", () => {
-    const bent = (bend: number) => (p: number): Pose => curl(p, { hand: mix(170, 50, p) + bend });
-    const ids = (bend: number) => run("gym.reverse_curl", set(6, 3, bent(bend)), 24).result.issues.map(({ id }) => id);
-    expect(ids(-70)).toContain("wrist_bends");
-    expect(ids(-15)).not.toContain("wrist_bends");
+  it("says openly that it cannot judge the wrist of a curl", () => {
+    const bent = (p: number): Pose => curl(p, { hand: mix(170, 50, p) - 70 });
+    const { result } = run("gym.reverse_curl", set(6, 3, bent), 24);
+    expect(result.issues.map(({ id }) => id)).not.toContain("wrist_bends");
+    expect(result.notChecked).toContain("wrist_bends");
   });
 
   it("compares both arms only while both work", () => {
@@ -127,7 +127,7 @@ describe("live form check", () => {
     expect(onlyLeft.issues).toEqual([]);
   });
 
-  it("asks to turn when the phone stands in the wrong place, then judges only what it can see", () => {
+  it("counts from another place too, and judges only what it can see from there", () => {
     const fromTheFront = (frame: Frame): Frame => {
       for (const left of [11, 23]) {
         frame.world[left] = { ...frame.world[left], x: frame.world[left].x + 0.15 };
@@ -140,7 +140,7 @@ describe("live form check", () => {
       (s) => (t) => fromTheFront(set(5, 3, (p) => curl(p, { torso: -22 * p }))(s - 9)(t)),
       30,
     );
-    expect(states[FPS]).toMatchObject({ phase: "waiting", status: "turn_side" });
+    expect(states.every(({ status }) => status !== "move")).toBe(true);
     expect(result.reps.counted).toBe(5);
     expect(result.notChecked).toContain("torso_swings");
     expect(result.issues.map(({ id }) => id)).not.toContain("torso_swings");

@@ -1,13 +1,20 @@
 "use client";
 
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
-import { ArrowRight, BedDouble, CircleSlash, Dumbbell, House, TrendingDown } from "lucide-react";
+import dynamic from "next/dynamic";
+import { ArrowRight, BedDouble, CircleSlash, Dumbbell, House, Play, TrendingDown } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { WorkoutPlanDTO } from "@/lib/training/plan-dto";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { errorToMessage } from "@/lib/i18n/api-error";
+import { isTimed, type RunExercise } from "@/lib/training/workout-run";
+
+const WorkoutRunner = dynamic(
+  () => import("@/components/workout/WorkoutRunner").then((module) => module.WorkoutRunner),
+  { ssr: false },
+);
 
 const MARK_ICONS = { rest: BedDouble, missed: CircleSlash, deload: TrendingDown } as const;
 
@@ -16,6 +23,8 @@ export function WorkoutPlanCard() {
   const [plan, setPlan] = useState<WorkoutPlanDTO | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The open workout: the exercise whose start button was pressed, or null for the list. */
+  const [open, setOpen] = useState<{ exercise: string | null } | null>(null);
 
   const load = useCallback(async () => {
     try {
@@ -80,6 +89,21 @@ export function WorkoutPlanCard() {
     }
   };
 
+  const idOf = (item: WorkoutPlanDTO["today"][number]) => `${item.exerciseKey}-${item.sortOrder}`;
+  const exercises: RunExercise[] = plan.today.map((item) => {
+    const timed = isTimed(item.exerciseKey);
+    return {
+      id: idOf(item),
+      key: item.exerciseKey,
+      planned: null,
+      name: t(item.exerciseKey as "library.ex.gym.bench_press"),
+      sets: item.targetSets,
+      reps: timed ? 0 : item.targetReps,
+      seconds: timed ? item.targetReps : 0,
+      loadKg: item.loadKg,
+    };
+  });
+
   return (
     <section className="ink-panel lb-plan ink-enter" style={{ "--i": 2 } as CSSProperties} aria-labelledby="lb-plan-title">
       <header className="lb-plan__head">
@@ -108,38 +132,51 @@ export function WorkoutPlanCard() {
           {plan.today.map((item) => {
             const swaps = item.substitutes;
             return (
-              <li key={`${item.exerciseKey}-${item.sortOrder}`} className="lb-plan__item">
+              <li key={idOf(item)} className="lb-plan__item">
                 <div className="flex items-baseline justify-between gap-3">
                   <p className="lb-exercise__name">
                     {t(item.exerciseKey as "library.ex.gym.bench_press")}
                   </p>
                   <p className="lb-plan__dose">
-                    {item.targetSets}×{item.targetReps}
+                    <bdi dir="ltr">
+                      {item.targetSets}×{item.targetReps}
+                    </bdi>
                     {item.loadKg > 0 ? ` · ${item.loadKg} kg` : ""}
                   </p>
                 </div>
-                {swaps.length > 0 ? (
-                  <label className="lb-field mt-2">
-                    <span className="sr-only">{t("workout.swap")}</span>
-                    <select
-                      className="lb-input"
-                      disabled={busy}
-                      defaultValue=""
-                      onChange={(event) => {
-                        const next = event.target.value;
-                        if (next) void swap(item.exerciseKey, next);
-                        event.target.value = "";
-                      }}
-                    >
-                      <option value="">{t("workout.swap")}</option>
-                      {swaps.map((key) => (
-                        <option key={key} value={key}>
-                          {t(key as "library.ex.gym.bench_press")}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                ) : null}
+                <div className="lb-plan__do">
+                  {swaps.length > 0 ? (
+                    <label className="lb-field">
+                      <span className="sr-only">{t("workout.swap")}</span>
+                      <select
+                        className="lb-input"
+                        disabled={busy}
+                        defaultValue=""
+                        onChange={(event) => {
+                          const next = event.target.value;
+                          if (next) void swap(item.exerciseKey, next);
+                          event.target.value = "";
+                        }}
+                      >
+                        <option value="">{t("workout.swap")}</option>
+                        {swaps.map((key) => (
+                          <option key={key} value={key}>
+                            {t(key as "library.ex.gym.bench_press")}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="ink-button"
+                    disabled={busy}
+                    aria-label={`${t("workout.start")}: ${t(item.exerciseKey as "library.ex.gym.bench_press")}`}
+                    onClick={() => setOpen({ exercise: idOf(item) })}
+                  >
+                    <Play size={15} aria-hidden /> {t("workout.start")}
+                  </button>
+                </div>
               </li>
             );
           })}
@@ -149,6 +186,30 @@ export function WorkoutPlanCard() {
           {t(plan.restDay ? "workout.rest_day" : "workout.choose_template")}
         </p>
       )}
+
+      {plan.today.length > 0 ? (
+        <button
+          type="button"
+          className="ink-button ink-button--primary mt-4 w-full"
+          disabled={busy}
+          onClick={() => setOpen({ exercise: null })}
+        >
+          <Play size={16} aria-hidden /> {t("workout.start_workout")}
+        </button>
+      ) : null}
+
+      {open ? (
+        <WorkoutRunner
+          source={`plan:${plan.id}:${plan.version}:${plan.today[0]?.dayIndex ?? 0}`}
+          title={t("workout.today")}
+          exercises={exercises}
+          startWith={open.exercise}
+          onClose={() => {
+            setOpen(null);
+            void load();
+          }}
+        />
+      ) : null}
 
       {plan.id ? (
         <div className="lb-plan__marks">

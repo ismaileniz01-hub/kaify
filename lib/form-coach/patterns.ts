@@ -243,7 +243,7 @@ export const PATTERNS = {
   back_extension: reps("effort", "hip", 170, 105, "toStart", {
     detect: { overextends_top: under("hip_line", "min", -0.06), hips_not_open: reach("start") },
   }),
-  wall_sit: { mode: "hold", breath: "steady", tempo: "hold", hold: { signal: "knee", min: 80, max: 115 } },
+  wall_sit: { mode: "hold", breath: "steady", tempo: "hold", hold: { signal: "knee", min: 80, max: 135 } },
 
   // Core
   plank: { mode: "hold", breath: "steady", tempo: "hold", hold: { signal: "hip_line", min: -0.08, max: 0.1 } },

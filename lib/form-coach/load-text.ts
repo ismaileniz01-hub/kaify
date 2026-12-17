@@ -1,4 +1,5 @@
 import type { LangCode } from "@/lib/lang-context-types";
+import type { TalkText } from "./talk";
 import type { AdviceId, BreathId, CameraView, IssueId, JointId, MuscleId, TempoId, TrackingLevel } from "./types";
 
 export type ExerciseText = {
@@ -23,9 +24,16 @@ export type UiTextId =
   | "mistakes" | "safety" | "easier" | "harder" | "rules" | "not_checked"
   | "cam_start" | "timer_start" | "cam_trial" | "cam_private" | "cam_download" | "start" | "finish" | "close"
   | "reps" | "time" | "clean_reps" | "sound_on" | "sound_off" | "switch_camera" | "loading" | "result" | "again"
-  | "cam_red" | "rest" | "exact" | "exact_hint" | `angle_${JointId}` | "use_reps" | "no_issues" | "no_permission" | "no_camera" | "load_failed";
+  | "cam_red" | "rest" | "exact" | "exact_hint" | `angle_${JointId}` | "use_reps" | "no_issues" | "no_permission" | "no_camera" | "load_failed"
+  | "set_of" | "next_set" | "next_exercise" | "finish_exercise" | "finish_workout" | "finish_anyway"
+  | "begin_exercise" | "resume" | "swap" | "instead_of" | "by_hand" | "by_camera" | "set_done" | "start_now"
+  | "more_rest" | "auto_next" | "weight" | "more" | "less" | "congrats" | "all_sets" | "sets" | "total_weight"
+  | "best" | "improve" | "verdict_perfect" | "verdict_strong" | "verdict_good" | "verdict_started"
+  | "verdict_perfect_why" | "verdict_strong_why" | "verdict_good_why" | "verdict_started_why" | "sending"
+  | "sent" | "send_failed" | "retry" | "ask_alex" | "done" | "kept" | "from_here" | "alex_draft"
+  | "cam_summary" | "any_place";
 export type RuleId = "warm_up" | "weight" | "range" | "pain" | "pressure";
-export type StatusId = "step_back" | "turn_side" | "turn_front" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target";
+export type StatusId = "step_back" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target" | "move";
 
 /** One file per language. Everything is found by id, so results need no text of their own. */
 export type FormText = {
@@ -38,14 +46,19 @@ export type FormText = {
   status: Record<StatusId, string>;
   advice: Record<AdviceId, string>;
   muscle: Record<MuscleId, string>;
+  /** Encouragement; several lines each, so it does not repeat itself. */
+  talk: TalkText;
   issues: Record<IssueId, IssueText>;
+  /** Empty where only the live coach is translated; `loadFormText` then fills in the English guides. */
   exercises: Record<string, ExerciseText>;
 };
 
 type Loader = () => Promise<{ default: FormText }>;
 
-/** Written by hand. All other languages are machine translated from English. */
-export const HAND_WRITTEN = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
+/** Written guides and live coach. */
+export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
+/** Every screen and voice line of the live coach; the written exercise guides stay English. */
+export const LIVE_TEXT = ["pt", "ru", "zh-CN", "hi", "ja", "ko", "id"] as const;
 
 const LOADERS: Partial<Record<LangCode, Loader>> = {
   tr: () => import("./text/tr.json"),
@@ -55,6 +68,13 @@ const LOADERS: Partial<Record<LangCode, Loader>> = {
   es: () => import("./text/es.json"),
   it: () => import("./text/it.json"),
   ar: () => import("./text/ar.json"),
+  pt: () => import("./text/pt.json"),
+  ru: () => import("./text/ru.json"),
+  "zh-CN": () => import("./text/zh-CN.json"),
+  hi: () => import("./text/hi.json"),
+  ja: () => import("./text/ja.json"),
+  ko: () => import("./text/ko.json"),
+  id: () => import("./text/id.json"),
 };
 
 /** Regional variants read the guide of their base language. */
@@ -65,8 +85,22 @@ export function formTextLang(lang: LangCode): LangCode {
   return LOADERS[base] ? base : "en";
 }
 
-export async function loadFormText(lang: LangCode): Promise<{ lang: LangCode; text: FormText }> {
+/** Puts values into a line such as "Set {n}/{m}". */
+export const fill = (line: string, values: Record<string, string | number>): string =>
+  line.replace(/\{(\w+)\}/g, (whole, name: string) => String(values[name] ?? whole));
+
+export type LoadedText = {
+  lang: LangCode;
+  /** Language of the written guides in `text.exercises`. */
+  guideLang: LangCode;
+  text: FormText;
+};
+
+export async function loadFormText(lang: LangCode): Promise<LoadedText> {
   const found = formTextLang(lang);
-  const loader = LOADERS[found] as Loader;
-  return { lang: found, text: (await loader()).default };
+  const load = async (code: LangCode) => (await (LOADERS[code] as Loader)()).default;
+  const text = await load(found);
+  if (Object.keys(text.exercises).length > 0) return { lang: found, guideLang: found, text };
+  const { exercises } = await load("en");
+  return { lang: found, guideLang: "en", text: { ...text, exercises } };
 }

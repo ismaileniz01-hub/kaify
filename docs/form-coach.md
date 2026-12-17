@@ -5,7 +5,7 @@ the rules it reads before a set, the analysis during it and the result after it.
 
 ## The idea in one minute
 
-1. The user picks an exercise from the library.
+1. The user presses "Start" next to an exercise of the plan from Alex, or picks one from the library.
 2. `getInstruction("library.ex.gym.lat_pulldown")` returns one object with all rules for it.
 3. The app shows where to put the phone (`view.<view>`) and waits until `landmarks` are visible.
 4. The user stands still for 2 seconds. Resting values are measured (calibration).
@@ -25,7 +25,8 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `issues.ts` | Every known mistake, its severity and how to detect it | 86, shared |
 | `patterns.ts` | Movement families: rep rule, breathing, tempo, stricter or looser limits | shared |
 | `exercises.ts` | One row per exercise: pattern, level, camera view, muscles, mistakes | 102 |
-| `instruction.ts` | `getInstruction()` joins the above; `SESSION_RULES` holds timing and scoring | – |
+| `measured.ts` | Rep rules and limits of single exercises, each chosen on lab films; `null` = told as "not checked" | – |
+| `instruction.ts` | `getInstruction()` joins the above (exercise before family before mistake); `SESSION_RULES` holds timing and scoring | – |
 | `text/<lang>.json` | All written guides, mistakes, cues and advice, found by id | one per language |
 | `load-text.ts` | `loadFormText(lang)`, falls back to English | – |
 | `pose.ts` | Loads MediaPipe, turns a camera picture into body points | – |
@@ -33,6 +34,8 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `upright.ts` | For people on a bench: turns the picture so the head is at the top, and the points back | – |
 | `outline.ts` | Reads the edge of the back from the body mask | – |
 | `frame.ts` | Smooths the points, finds the near side and the camera position, computes each signal | – |
+| `places.ts` | From which camera positions an exercise can be counted and which mistakes were proven there | – |
+| `talk.ts` | Decides when the coach says something between corrections | – |
 | `model-choice.ts` | Decides whether the largest model is offered on this phone | – |
 | `rep-counter.ts` | Counts swings of one number; knows nothing about exercises | – |
 | `analyser.ts` | `createSetAnalyser()`: calibration, reps, checks, cues, automatic end | – |
@@ -42,7 +45,7 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 
 The screen is `components/form-coach/FormCheckDialog.tsx`. Next to it are the camera (`useFormCamera.ts`)
 and the drawing of the body (`paint-body.ts`).
-It opens from the exercise sheet in the library.
+It opens from the exercise sheet in the library and from a workout (see "A whole workout").
 
 A rule lives in one place. "Hips sag" is written once and used by every push-up and plank.
 
@@ -70,9 +73,11 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
   can move is held for up to 200 ms, a joint hidden for up to 250 ms stays known. If the model insists longer,
   the model is right. With errors put into real recordings on purpose, the worst angle error fell from 81 to
   14 degrees and the typical one to below 1. Clean recordings are unchanged.
-- **Camera position:** if an exercise needs a side view but the person is seen from the front (or the other way
-  round), the app asks them to turn for up to 8 seconds. After that it only counts reps and lists the mistakes
-  as not checked. Front and diagonal were measured on recordings; a true side view was not.
+- **Camera anywhere:** the phone may stand to the left, right, front, back or at an angle. `turnFrame` turns the 3D
+  points as if the camera stood where the rules expect it, so reps count from nearly everywhere. `places.ts` holds
+  what about 1400 lab films from all around showed: where reps cannot be counted (the person is asked to move the
+  phone or themselves) and which mistakes may still be named. All other mistakes are listed as not checked.
+- If the person is not seen well, the count stops and the app says so ("move").
 - **On a bench** (`lying` in `patterns.ts`) the picture is turned before the model sees it. Badly placed joints fell
   from 18-28 % to about 3 % with the camera at 60 degrees.
 - **No waiting needed:** someone who starts at once is followed after 5 seconds, from the start of their own movement.
@@ -82,10 +87,10 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 
 | Level | Exercises | The app says |
 | --- | --- | --- |
-| `full` | 46 | Reps and form |
+| `full` | 45 | Reps and form |
 | `partial` | 52 | Reps and part of the form |
 | `count` | 0 | Reps, range and speed only. No exercise needs it any more |
-| `timer` | 4 | Time only |
+| `timer` | 5 | Time only |
 
 - Mistakes the chosen view cannot show are in `notChecked`. Show them as "not checked", never as "correct".
 - Pose models see joints, not the spine. A round or hollow back is judged from the edge of the body, from the side
@@ -104,6 +109,9 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 - **Voice:** the same mistake in a second rep in a row is spoken, at most every 6 seconds (15 for a `tip`).
   `stop` is spoken at once.
 - **Praise:** a spoken mistake that is gone in a rep without any other mistake is praised once.
+- **Talk** (`talk.ts`): encouragement when a rep gets hard, at half time and near the goal, a reminder of the posture, a
+  word when someone stands still. At least 9 seconds apart, 4 seconds after a correction, never over another line and
+  never the same line twice in a row.
 - **Goal:** the planned reps of the sheet are shown as "3/8". The last two reps and the goal are announced.
   The set never ends because of the goal.
 - **Android:** the WebView cannot speak, so `SpeakPlugin.java` uses the phone's voice. Until a store build
@@ -121,12 +129,36 @@ These rules are data in `SESSION_RULES`.
 - The score is computed but **not shown**, and "progress" (a harder set) is never advised while
   `SESSION_RULES.limitsAreProven` is false.
 - Below 8 pictures per second, speed is not judged.
-- `SetResult` is shown once and not stored. The user can copy the reps into the workout log.
+- From the library the result is shown once and not stored. In a workout its figures are kept, see below.
 
 `SetResult` contains only codes and numbers. It can be stored, compared over time and shown in any
 language. `instructionVersion` says which rules produced it; raise `INSTRUCTION_VERSION` when limits change.
 
-Camera frames stay on the device. Only `SetResult` may be stored.
+Camera frames stay on the device. Only figures may be stored.
+
+## A whole workout
+
+`components/workout/WorkoutRunner.tsx` guides through a plan: exercise, sets, rest, next exercise, result.
+
+| File | Does |
+| --- | --- |
+| `lib/training/plan-to-run.ts`, `match-exercise.ts` | Turns the plan card from Alex (free text, any spelling) into exercises of the library. What is not recognised is done without the camera |
+| `lib/training/alternatives.ts` | "Swap": the best other exercise for the same purpose; every further press gives the next one |
+| `lib/training/workout-run.ts` | The state of a workout, its summary and verdict. Kept on the device for 10 hours, so it can be resumed |
+| `lib/training/workout-report.ts` | What Alex learns |
+| `components/workout/WorkoutResult.tsx` | The result screen. Full sets bring confetti. It never judges reps that the camera did not see |
+
+- It starts from the plan card in the chat and from the plan in the library. "Finish workout" is always there; with
+  sets left it asks once more.
+- Every exercise can be done without the camera.
+- After a set with a mistake the coach says the advice of the result, and the cue before the next set. Praise and "give it
+  everything" are only for sets without one (`correctionOf`).
+- **Report to Alex:** `POST /api/workout/session` takes `report`: known keys and numbers only, never free text. The
+  server writes one compact JSON note (at most 320 characters, about 90 tokens) into
+  `user_coaching_state.last_workout_summary`. There is only ever one note, and it replaces the last one. When it
+  gets too long, good exercises are dropped first. Example:
+  `{"d":"2026-12-17","min":42,"sets":"9/10","ex":["bench_press 3x8@60 clean82 fix:elbows_flare"],"skip":["lunge"]}`
+- The privacy policy names these figures.
 
 ## What is not proven yet
 
@@ -136,14 +168,16 @@ Camera frames stay on the device. Only `SetResult` may be stored.
 - `neck_off_line` gave false alarms on a correct row and deadlift, so those exercises do not use it.
 - `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
-- Turkish, English, German, French, Spanish, Italian and Arabic were written one by one (`HAND_WRITTEN` in
-  `load-text.ts`), but not checked by native speakers. **The other languages have no file yet and show
-  English.** A file added later by machine translation must not be listed in `HAND_WRITTEN`.
+- **Languages:** Turkish, English, German, French, Spanish, Italian and Arabic have everything (`FULL_TEXT` in
+  `load-text.ts`). Portuguese, Russian, Chinese, Hindi, Japanese, Korean and Indonesian have every screen and voice
+  line of the live coach and all mistakes (`LIVE_TEXT`); the written guide of each exercise is still English there.
+  All other app languages show English. Nothing was checked by native speakers.
 
 ## Adding or changing things
 
 - **Exercise:** add it to `lib/exercise-library.ts`, add a row in `exercises.ts`, add its text in every
-  `text/*.json` (or reuse one with `textOf`).
+  `text/*.json` of `FULL_TEXT` (or reuse one with `textOf`).
 - **Mistake:** add it to `issues.ts` and to `issues` in every `text/*.json`.
 - **Limit for one movement family:** override it under `detect` in `patterns.ts`, not in `issues.ts`.
+  For one exercise: `measured.ts`.
 - Run `npx vitest run tests/unit/form-coach`. It fails when an exercise, id or translation is missing.

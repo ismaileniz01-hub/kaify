@@ -42,7 +42,51 @@
   "angle_elbow": "Dirsek açısı",
   "angle_shoulder": "Omuz açısı",
   "angle_hip": "Kalça açısı",
-  "angle_knee": "Diz açısı"
+  "angle_knee": "Diz açısı",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Sıradaki set",
+  "next_exercise": "Sıradaki hareket",
+  "finish_exercise": "Hareketi bitir",
+  "finish_workout": "Antrenmanı bitir",
+  "finish_anyway": "Eksik setler var. Yine de bitir",
+  "begin_exercise": "Başla",
+  "resume": "Devam et",
+  "swap": "Değiştir",
+  "instead_of": "Planlanan: {name}",
+  "by_hand": "Kamerasız yap",
+  "by_camera": "Kamerayla yap",
+  "set_done": "Seti bitirdim",
+  "start_now": "Şimdi başla",
+  "more_rest": "+15 sn",
+  "auto_next": "Dinlenme bitince set kendiliğinden başlar.",
+  "weight": "Ağırlık (kg)",
+  "more": "Artır",
+  "less": "Azalt",
+  "congrats": "Tebrikler!",
+  "all_sets": "Bütün setleri bitirdin.",
+  "sets": "Set",
+  "total_weight": "Toplam ağırlık",
+  "best": "En iyi hareketin",
+  "improve": "Bir dahaki sefere",
+  "verdict_perfect": "Harika bir antrenman",
+  "verdict_strong": "Güçlü bir antrenman",
+  "verdict_good": "İyi iş çıkardın",
+  "verdict_started": "Başlamak da iştir",
+  "verdict_perfect_why": "Bütün setleri tamamladın ve tekrarların temizdi.",
+  "verdict_strong_why": "Bütün setleri tamamladın. Şimdi sıra tekrarları temizlemekte.",
+  "verdict_good_why": "Antrenmanın çoğunu tamamladın.",
+  "verdict_started_why": "Bugün kısa sürdü. Sonrakinde bir set fazlasını hedefle.",
+  "sending": "Özet Alex'e iletiliyor",
+  "sent": "Alex antrenmanının özetini aldı.",
+  "send_failed": "Özet kaydedilemedi. Bağlantını kontrol edip tekrar dene.",
+  "retry": "Tekrar dene",
+  "ask_alex": "Alex'le konuş",
+  "done": "Tamam",
+  "kept": "Antrenmanın bu cihazda duruyor. Bugün kaldığın yerden devam edebilirsin.",
+  "from_here": "Bu açıdan {m} noktanın {n} tanesini kontrol edebiliyorum.",
+  "alex_draft": "Antrenmanımı bitirdim. Sence nasıl geçti, sonraki sefere neyi değiştireyim?",
+  "cam_summary": "Antrenman bitince Alex'e yalnızca kısa bir özet gider: set, tekrar, ağırlık ve düzeltilecek nokta.",
+  "any_place": "Başka bir yere koyman da olur. Seni göremezsem söylerim."
  },
  "rules": {
   "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",
@@ -91,8 +135,7 @@
   "fixed": "Şimdi düzeldi. Böyle devam et.",
   "last_two": "Son iki tekrar.",
   "target": "Hedef tamam. Seti bitirebilirsin.",
-  "turn_side": "Telefona yan dön.",
-  "turn_front": "Yüzünü telefona dön."
+  "move": "Seni buradan iyi göremiyorum. Telefonun ya da senin yerini değiştir."
  },
  "advice": {
   "stop_and_check": "Burada dur. Sonraki setten önce formunu düzelt.",
@@ -132,6 +175,73 @@
   "deep_calves": "Derin baldır kası (soleus)",
   "heart_lungs": "Kalp ve akciğer",
   "stabilizers": "Denge kasları"
+ },
+ "talk": {
+  "good": [
+   "Çok iyi, aynen böyle.",
+   "Temiz tekrar, devam et.",
+   "Formun güzel duruyor.",
+   "Ritmin çok iyi.",
+   "İşte bu."
+  ],
+  "push": [
+   "Hadi, yapabilirsin.",
+   "Bırakma, az kaldı.",
+   "Güçlüsün, devam.",
+   "Bir tane daha, hadi."
+  ],
+  "grind": [
+   "Zorlandığını görüyorum, hadi bitir şunu.",
+   "Yavaşladın ama kontrol sende. Devam.",
+   "İşte kas şimdi çalışıyor. Bırakma."
+  ],
+  "half": [
+   "Yarısı bitti, böyle devam.",
+   "Yolun yarısındasın."
+  ],
+  "posture": [
+   "Duruşunu koru, karnını sık.",
+   "Nefesini tutma, düzenli nefes al.",
+   "Omuzlarını gevşek tut.",
+   "Dönüşte acele etme."
+  ],
+  "extra": [
+   "Hedefi geçtin, harika.",
+   "Bu da bonus.",
+   "Formun bozulmuyorsa devam."
+  ],
+  "idle": [
+   "Hazır olunca devam et.",
+   "Bir nefes al, sonra bir tane daha."
+  ],
+  "hold": [
+   "Çok iyi, sabit kal.",
+   "Dayan, gidiyor.",
+   "Biraz daha, yapabilirsin."
+  ],
+  "rest": [
+   "İyi setti. Şimdi dinlen.",
+   "Set tamam. Nefesini topla.",
+   "Güzel. Biraz su iç, dinlen."
+  ],
+  "rest_soon": [
+   "Son on saniye, hazırlan."
+  ],
+  "set_go": [
+   "Hadi, sıradaki set. Yerini al.",
+   "Dinlenme bitti. Yerine geç."
+  ],
+  "last_set": [
+   "Son set. Her şeyini ver.",
+   "Bu son set, hadi."
+  ],
+  "exercise_done": [
+   "Tebrikler, bu hareket bitti.",
+   "Bütün setler tamam, tebrikler."
+  ],
+  "workout_done": [
+   "Tebrikler, antrenman bitti. Harika iş çıkardın."
+  ]
  },
  "issues": {
   "partial_depth": {

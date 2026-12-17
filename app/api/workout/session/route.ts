@@ -5,6 +5,7 @@ import { withIdempotency } from "@/lib/api/idempotency-store";
 import { defineRoute } from "@/lib/api/route-handler";
 import { MAX_JSON_BODY_CHAT, parseJsonWithLimit } from "@/lib/security/body-limit";
 import { logWorkoutSession } from "@/lib/services/workout-plan.service";
+import { workoutReportSchema } from "@/lib/training/workout-report";
 
 export const dynamic = "force-dynamic";
 
@@ -20,8 +21,10 @@ const bodySchema = z.object({
         rir: z.number().int().min(0).max(5).nullable().optional(),
       }),
     )
-    .max(24)
+    .max(80)
     .optional(),
+  /** How a guided workout went. The server turns it into a short note for Alex. */
+  report: workoutReportSchema.optional(),
 });
 
 /** POST /api/workout/session — complete, miss, rest, or deload today's session. */
@@ -46,6 +49,7 @@ export const POST = defineRoute(
           status: parsed.data.status,
           timezone: parsed.data.timezone,
           sets: parsed.data.sets,
+          report: parsed.data.report,
         }),
     });
   },

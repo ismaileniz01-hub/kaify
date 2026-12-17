@@ -45,6 +45,7 @@ alex.behavior:
   program_stability: change exercises only with reason
   substitutions: preserve training objective; respect equipment/limitations
   session_log: when user reports finishing training (including "today is done" / "bugün bitti"), celebrate; product attaches a confirm card — never claim already saved; never say you cannot log. Tell them to tap Yes. If you mention kcal, estimate from THIS session — never a stock 400.
+  last_workout_note: alex_last_workout may be compact JSON the app measured (d date, min minutes, sets done/planned, ex "name setsxreps@kg clean% fix:mistake", skip, swap); next time open with its one most useful fact in plain words, cue the fix, add load only where clean is 85+ and sets are complete; never recite the JSON or codes
   cardio_for_recomp: if primary_goal is recomposition or lose_weight, every programmed day MUST end with 30 min Zone 2 cardio
 `.trim();
 

@@ -1,0 +1,679 @@
+{
+ "ui": {
+  "setup": "Persiapan",
+  "movement": "Gerakan",
+  "good_rep": "Repetisi yang benar",
+  "breathing": "Pernapasan",
+  "tempo": "Tempo",
+  "main_muscles": "Otot utama",
+  "helper_muscles": "Otot pembantu",
+  "mistakes": "Kesalahan umum",
+  "safety": "Keamanan",
+  "easier": "Lebih mudah",
+  "harder": "Lebih sulit",
+  "rules": "Aturan untuk semua latihan",
+  "not_checked": "Kamera tidak bisa memeriksa ini. Perhatikan sendiri.",
+  "cam_start": "Periksa gerakanku dengan kamera",
+  "timer_start": "Mulai pengatur waktu",
+  "cam_trial": "Ini versi percobaan dan bisa salah. Jika ada yang sakit, berhentilah, apa pun kata aplikasi.",
+  "cam_private": "Video tetap di perangkatmu. Tidak direkam dan tidak dikirim.",
+  "cam_download": "Sekitar 15 MB diunduh pada pemakaian pertama.",
+  "start": "Mulai",
+  "finish": "Selesaikan set",
+  "close": "Tutup",
+  "reps": "Repetisi",
+  "time": "Waktu",
+  "clean_reps": "Repetisi bersih",
+  "sound_on": "Suara nyala",
+  "sound_off": "Suara mati",
+  "switch_camera": "Ganti kamera",
+  "loading": "Menyiapkan kamera",
+  "result": "Set kamu",
+  "again": "Lakukan satu set lagi",
+  "use_reps": "Pakai jumlah repetisi ini",
+  "no_issues": "Tidak ada kesalahan di bagian yang bisa diperiksa kamera.",
+  "no_permission": "Akses kamera mati. Izinkan di pengaturan, lalu coba lagi.",
+  "no_camera": "Kamera tidak bisa dibuka. Tutup aplikasi lain yang memakainya, lalu coba lagi.",
+  "load_failed": "Pemeriksaan gerakan tidak bisa dimulai. Periksa koneksimu, lalu coba lagi.",
+  "cam_red": "Jika ada yang salah, bagian itu menjadi merah dan kamu mendengar cara memperbaikinya.",
+  "rest": "Istirahat",
+  "exact": "Pelacakan lebih akurat",
+  "exact_hint": "Mengikuti sendimu dengan lebih stabil. Mengunduh 31 MB, jadi pakai Wi-Fi.",
+  "angle_elbow": "Sudut siku",
+  "angle_shoulder": "Sudut bahu",
+  "angle_hip": "Sudut pinggul",
+  "angle_knee": "Sudut lutut",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Set berikutnya",
+  "next_exercise": "Latihan berikutnya",
+  "finish_exercise": "Selesaikan gerakan ini",
+  "finish_workout": "Selesaikan latihan",
+  "finish_anyway": "Masih ada set yang belum. Tetap selesaikan",
+  "begin_exercise": "Mulai",
+  "resume": "Lanjutkan",
+  "swap": "Ganti",
+  "instead_of": "Rencana: {name}",
+  "by_hand": "Lakukan tanpa kamera",
+  "by_camera": "Lakukan dengan kamera",
+  "set_done": "Set selesai",
+  "start_now": "Mulai sekarang",
+  "more_rest": "+15 dtk",
+  "auto_next": "Set berikutnya mulai sendiri setelah istirahat.",
+  "weight": "Beban (kg)",
+  "more": "Tambah",
+  "less": "Kurangi",
+  "congrats": "Kerja bagus!",
+  "all_sets": "Semua set sudah selesai.",
+  "sets": "Set",
+  "total_weight": "Total beban",
+  "best": "Gerakan terbaikmu",
+  "improve": "Untuk lain kali",
+  "verdict_perfect": "Latihan yang luar biasa",
+  "verdict_strong": "Latihan yang kuat",
+  "verdict_good": "Kerja bagus",
+  "verdict_started": "Memulai juga berarti",
+  "verdict_perfect_why": "Semua set selesai dan repetisimu bersih.",
+  "verdict_strong_why": "Semua set selesai. Langkah berikutnya: repetisi yang lebih bersih.",
+  "verdict_good_why": "Sebagian besar latihan sudah selesai.",
+  "verdict_started_why": "Hari ini singkat. Lain kali, coba tambah satu set.",
+  "sending": "Mengirim ringkasan ke Alex",
+  "sent": "Alex sudah menerima ringkasan latihanmu.",
+  "send_failed": "Ringkasan tidak tersimpan. Periksa koneksimu dan coba lagi.",
+  "retry": "Coba lagi",
+  "ask_alex": "Bicara dengan Alex",
+  "done": "Selesai",
+  "kept": "Latihanmu tersimpan di perangkat ini. Kamu bisa melanjutkannya nanti hari ini.",
+  "from_here": "Dari sini aku bisa memeriksa {n} dari {m} hal.",
+  "alex_draft": "Latihanku sudah selesai. Bagaimana hasilnya, dan apa yang perlu kuubah lain kali?",
+  "cam_summary": "Setelah latihan, Alex hanya menerima ringkasan singkat: set, repetisi, beban, dan yang perlu diperbaiki.",
+  "any_place": "Tempat lain juga boleh. Kalau aku tidak bisa melihatmu, aku akan bilang."
+ },
+ "rules": {
+  "warm_up": "Lakukan dulu 1-2 set pemanasan dengan beban ringan.",
+  "weight": "Pilih beban yang membuat gerakanmu tetap benar sampai repetisi terakhir.",
+  "range": "Gunakan rentang gerak terbesar yang bisa kamu kendalikan.",
+  "pain": "Segera berhenti jika terasa nyeri tajam, mati rasa, pusing, atau nyeri dada.",
+  "pressure": "Jika kamu punya tekanan darah tinggi atau masalah jantung, jangan pernah menahan napas dan tanyakan dulu ke dokter."
+ },
+ "breath": {
+  "push": "Buang napas saat mendorong, tarik napas saat kembali.",
+  "pull": "Buang napas saat menarik beban, hirup napas saat kembali.",
+  "effort": "Buang napas di bagian berat, tarik napas saat kembali.",
+  "steady": "Bernapaslah teratur. Jangan menahan napas.",
+  "brace": "Tarik napas dan kencangkan perut sebelum repetisi. Buang napas setelah titik terberat."
+ },
+ "tempo": {
+  "controlled": "1-2 detik untuk bagian berat, 2-3 detik untuk kembali.",
+  "jump": "Naik cepat, mendarat lembut. Cari keseimbangan sebelum repetisi berikutnya.",
+  "hold": "Tahan tanpa bergerak. Berhenti saat posisimu rusak.",
+  "slow": "Pelan tanpa berhenti, 4-6 detik per repetisi.",
+  "rhythm": "Secepat mungkin selama pinggul dan punggung tetap diam.",
+  "walk": "Langkah pendek dan rata. Jangan terburu-buru.",
+  "climb": "Berhenti setelah setiap langkah dan cari keseimbangan."
+ },
+ "view": {
+  "side": "Letakkan ponsel di sampingmu, setinggi pinggul, jarak 2-3 meter.",
+  "front": "Letakkan ponsel di depanmu, setinggi dada, jarak 2-3 meter.",
+  "diagonal": "Letakkan ponsel di depan secara diagonal, setinggi pinggul, jarak 2-3 meter.",
+  "back": "Letakkan ponsel di belakangmu, setinggi dada, jarak 2-3 meter.",
+  "head": "Letakkan ponsel di belakang kepala, sedikit lebih tinggi dari bangku, jarak 2 meter.",
+  "above": "Letakkan ponsel di tempat tinggi supaya melihat ke bawah ke arahmu."
+ },
+ "level": {
+  "full": "Menghitung repetisi dan memeriksa gerakanmu.",
+  "partial": "Menghitung repetisi dan memeriksa sebagian gerakanmu.",
+  "count": "Menghitung repetisi serta memeriksa rentang dan kecepatan. Bagian tubuh lain tertutup alat.",
+  "timer": "Hanya mencatat waktu. Kamera tidak bisa menilai latihan ini."
+ },
+ "status": {
+  "step_back": "Mundur sampai seluruh tubuhmu terlihat.",
+  "too_dark": "Terlalu gelap. Nyalakan lebih banyak lampu.",
+  "one_person": "Hanya boleh ada satu orang di gambar.",
+  "hold_still": "Diam di posisi awal.",
+  "begin": "Siap. Kamu bisa mulai.",
+  "lost": "Aku tidak bisa melihatmu dengan jelas. Hitungan dijeda.",
+  "fixed": "Sudah benar. Lanjutkan seperti ini.",
+  "last_two": "Dua repetisi lagi.",
+  "target": "Target tercapai. Kamu bisa menyelesaikan set ini.",
+  "move": "Dari sini aku tidak melihatmu dengan jelas. Pindahkan ponsel atau posisimu."
+ },
+ "advice": {
+  "stop_and_check": "Berhenti di sini. Perbaiki gerakan sebelum set berikutnya.",
+  "lighten": "Kurangi beban di set berikutnya.",
+  "fix_one_thing": "Pertahankan beban dan fokus pada satu hal ini di set berikutnya.",
+  "keep": "Set yang bagus. Lakukan yang berikutnya dengan cara sama.",
+  "progress": "Set yang bersih. Berikutnya boleh sedikit lebih sulit.",
+  "not_enough_data": "Kamera tidak melihat cukup banyak untuk menilai set ini."
+ },
+ "muscle": {
+  "chest": "Dada",
+  "upper_chest": "Dada atas",
+  "lower_chest": "Dada bawah",
+  "front_delts": "Bahu depan",
+  "side_delts": "Bahu samping",
+  "rear_delts": "Bahu belakang",
+  "shoulders": "Bahu",
+  "rotator_cuff": "Rotator cuff",
+  "triceps": "Trisep",
+  "biceps": "Bisep",
+  "forearms": "Lengan bawah",
+  "grip": "Genggaman",
+  "lats": "Lat",
+  "mid_back": "Punggung tengah",
+  "upper_back": "Punggung atas",
+  "traps": "Trapezius",
+  "lower_back": "Punggung bawah",
+  "abs": "Perut",
+  "obliques": "Perut samping",
+  "glutes": "Bokong",
+  "side_glutes": "Pinggul samping",
+  "quads": "Paha depan",
+  "hamstrings": "Paha belakang",
+  "inner_thighs": "Paha dalam",
+  "hip_flexors": "Fleksor pinggul",
+  "calves": "Betis",
+  "deep_calves": "Otot betis dalam (soleus)",
+  "heart_lungs": "Jantung dan paru-paru",
+  "stabilizers": "Otot keseimbangan"
+ },
+ "talk": {
+  "good": [
+   "Bagus sekali, persis seperti itu.",
+   "Repetisi bersih, lanjutkan.",
+   "Gerakanmu terlihat bagus.",
+   "Iramanya pas.",
+   "Nah, begitu."
+  ],
+  "push": [
+   "Ayo, kamu bisa.",
+   "Jangan berhenti, sedikit lagi.",
+   "Kamu kuat, lanjutkan.",
+   "Satu lagi, ayo."
+  ],
+  "grind": [
+   "Aku lihat mulai berat. Selesaikan.",
+   "Lebih pelan, tapi tetap terkendali. Lanjut.",
+   "Di sinilah yang penting. Jangan berhenti."
+  ],
+  "half": [
+   "Sudah setengah jalan, pertahankan.",
+   "Setengahnya selesai."
+  ],
+  "posture": [
+   "Jaga posisi dan kencangkan perut.",
+   "Tetap bernapas, jangan ditahan.",
+   "Rilekskan bahu.",
+   "Jangan buru-buru saat kembali."
+  ],
+  "extra": [
+   "Targetmu terlewati, hebat.",
+   "Yang ini bonus.",
+   "Lanjutkan selama gerakanmu tetap benar."
+  ],
+  "idle": [
+   "Lanjutkan kalau sudah siap.",
+   "Tarik napas, lalu satu lagi."
+  ],
+  "hold": [
+   "Bagus sekali, tetap diam.",
+   "Tahan, sudah bagus.",
+   "Sebentar lagi, kamu bisa."
+  ],
+  "rest": [
+   "Set yang bagus. Sekarang istirahat.",
+   "Set selesai. Atur napasmu.",
+   "Bagus. Minum air dan istirahat."
+  ],
+  "rest_soon": [
+   "Sepuluh detik lagi, bersiap."
+  ],
+  "set_go": [
+   "Set berikutnya. Ambil posisimu.",
+   "Istirahat selesai. Siap di posisi."
+  ],
+  "last_set": [
+   "Set terakhir. Kerahkan semuanya.",
+   "Ini set terakhir, ayo."
+  ],
+  "exercise_done": [
+   "Kerja bagus, gerakan ini selesai.",
+   "Semua set selesai, kerja bagus."
+  ],
+  "workout_done": [
+   "Kerja bagus, latihan selesai. Hebat sekali."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Turunmu kurang rendah",
+   "why": "Bagian saat otot meregang hilang.",
+   "cue": "Turun sedikit lagi."
+  },
+  "partial_top": {
+   "what": "Kamu berhenti terlalu cepat",
+   "why": "Otot tidak mengencang penuh.",
+   "cue": "Selesaikan gerakannya."
+  },
+  "partial_pull": {
+   "what": "Tarikanmu kurang jauh",
+   "why": "Tulang belikat tidak merapat.",
+   "cue": "Tarik sedikit lagi."
+  },
+  "heel_not_low": {
+   "what": "Tumitmu kurang turun",
+   "why": "Betis tidak meregang, padahal itu bagian terpenting.",
+   "cue": "Turunkan tumit lebih jauh."
+  },
+  "no_full_stretch": {
+   "what": "Kamu tidak kembali penuh",
+   "why": "Bagian saat otot meregang hilang.",
+   "cue": "Kembali sampai lengan lurus."
+  },
+  "arms_not_straight": {
+   "what": "Lenganmu tidak lurus",
+   "why": "Bagian tersulit gerakan ini hilang.",
+   "cue": "Luruskan lengan sepenuhnya."
+  },
+  "hips_not_open": {
+   "what": "Pinggulmu tidak terbuka penuh",
+   "why": "Bokong tidak mengencang penuh.",
+   "cue": "Dorong pinggul lagi dan kencangkan bokong."
+  },
+  "knee_drive_short": {
+   "what": "Lututmu kurang maju",
+   "why": "Perut hanya bekerja setengahnya.",
+   "cue": "Tarik lutut lebih dekat ke dada."
+  },
+  "holds_too_high": {
+   "what": "Posisimu terlalu tinggi",
+   "why": "Paha menerima beban lebih sedikit.",
+   "cue": "Turun sedikit lagi."
+  },
+  "drops_fast": {
+   "what": "Kamu kembali terlalu cepat",
+   "why": "Otot beristirahat dan sendi menanggung beban.",
+   "cue": "Pelan saat kembali."
+  },
+  "rushes": {
+   "what": "Kamu bergerak terlalu cepat",
+   "why": "Ayunan yang bekerja, bukan ototmu.",
+   "cue": "Lebih pelan dan terkendali."
+  },
+  "no_pause": {
+   "what": "Kamu tidak berhenti sejenak",
+   "why": "Otot tidak mengencang penuh.",
+   "cue": "Berhenti sebentar di akhir."
+  },
+  "bounces": {
+   "what": "Kamu memantulkan palang di dada",
+   "why": "Kamu kehilangan kendali dan tulang rusuk terbentur.",
+   "cue": "Berhenti sebentar di dada."
+  },
+  "hips_sag": {
+   "what": "Pinggulmu turun",
+   "why": "Punggung bawah menanggung beban, bukan perut.",
+   "cue": "Kencangkan perut dan angkat pinggul."
+  },
+  "hips_high": {
+   "what": "Pinggulmu terlalu tinggi",
+   "why": "Perut dan dada bekerja lebih sedikit.",
+   "cue": "Turunkan pinggul sampai satu garis."
+  },
+  "hips_drop": {
+   "what": "Pinggulmu mulai turun",
+   "why": "Beban pindah dari bahu ke dada.",
+   "cue": "Jaga pinggul tetap tinggi."
+  },
+  "body_breaks": {
+   "what": "Tubuhmu menekuk di pinggul",
+   "why": "Pinggul berayun, punggung tidak menarik.",
+   "cue": "Gerakkan tubuh sebagai satu kesatuan."
+  },
+  "torso_swings": {
+   "what": "Tubuh atasmu berayun",
+   "why": "Ayunan mengangkat beban dan punggung bawah terbebani.",
+   "cue": "Diamkan tubuhmu. Kurangi beban jika perlu."
+  },
+  "torso_rises": {
+   "what": "Tubuh atasmu naik",
+   "why": "Kaki dan punggung bawah mengambil alih.",
+   "cue": "Pertahankan sudut tubuh atas."
+  },
+  "torso_turns": {
+   "what": "Tubuhmu berputar",
+   "why": "Putaran menggantikan kerja otot.",
+   "cue": "Jaga dada dan pinggul tetap lurus."
+  },
+  "leans_back": {
+   "what": "Kamu condong ke belakang",
+   "why": "Punggung bawah tertekan.",
+   "cue": "Kencangkan bokong dan perut, berdiri tegak."
+  },
+  "leans_sideways": {
+   "what": "Kamu condong ke samping",
+   "why": "Satu sisi punggung menanggung beban.",
+   "cue": "Jaga bahu tetap rata."
+  },
+  "chest_drops": {
+   "what": "Dadamu jatuh ke depan",
+   "why": "Beban pindah ke punggung bawah.",
+   "cue": "Jaga dada tetap tegak."
+  },
+  "hips_rise_first": {
+   "what": "Pinggulmu naik lebih dulu",
+   "why": "Punggung mengangkat beban sendirian.",
+   "cue": "Angkat dada dan pinggul bersamaan."
+  },
+  "overextends_top": {
+   "what": "Kamu condong ke belakang di atas",
+   "why": "Punggung bawah tertekan.",
+   "cue": "Cukup berdiri tegak. Jangan condong ke belakang."
+  },
+  "lifts_too_high": {
+   "what": "Kamu mengangkat terlalu tinggi",
+   "why": "Punggung bawah tertekan.",
+   "cue": "Angkat lebih rendah dan terkendali."
+  },
+  "hips_lift": {
+   "what": "Pinggulmu lepas dari bantalan",
+   "why": "Punggung bawah melengkung dan menanggung beban.",
+   "cue": "Tekan pinggul ke bantalan."
+  },
+  "hips_move": {
+   "what": "Pinggulmu bergerak",
+   "why": "Pinggul mengerjakan tugas perut.",
+   "cue": "Diamkan pinggul dan gulung perut."
+  },
+  "leaves_pad": {
+   "what": "Kamu lepas dari bantalan",
+   "why": "Kamu kehilangan tumpuan dan punggung bawah membantu.",
+   "cue": "Tetap menempel di bantalan."
+  },
+  "hip_bends": {
+   "what": "Pinggulmu menekuk",
+   "why": "Perut kehilangan beban.",
+   "cue": "Jaga tubuh tetap satu garis."
+  },
+  "back_off_wall": {
+   "what": "Punggungmu lepas dari dinding",
+   "why": "Kamu kehilangan tumpuan.",
+   "cue": "Tekan punggung ke dinding."
+  },
+  "back_rounds": {
+   "what": "Punggungmu membulat",
+   "why": "Beban pada tulang belakang bertambah.",
+   "cue": "Berhenti, kurangi beban, dan luruskan punggung."
+  },
+  "back_arches": {
+   "what": "Punggung bawahmu melengkung",
+   "why": "Punggung bawah menanggung beban.",
+   "cue": "Kencangkan perut dan tarik rusuk ke bawah."
+  },
+  "low_back_lifts": {
+   "what": "Punggung bawahmu terangkat dari lantai",
+   "why": "Otot pinggul menarik tulang belakang.",
+   "cue": "Tekan punggung bawah dan naikkan kaki."
+  },
+  "pelvis_tucks": {
+   "what": "Pinggulmu tergulung dari bantalan",
+   "why": "Punggung bawah membulat saat terbebani.",
+   "cue": "Jangan turun sedalam itu."
+  },
+  "elbows_flare": {
+   "what": "Sikumu membuka ke luar",
+   "why": "Bahu menerima beban lebih besar.",
+   "cue": "Dekatkan siku ke tubuh."
+  },
+  "elbows_drop": {
+   "what": "Sikumu turun",
+   "why": "Ini menjadi gerakan mendayung biasa.",
+   "cue": "Jaga siku setinggi bahu."
+  },
+  "elbow_bends": {
+   "what": "Sudut sikumu berubah",
+   "why": "Lengan mengambil alih.",
+   "cue": "Pertahankan tekukan siku yang sama."
+  },
+  "elbow_drifts": {
+   "what": "Lengan atasmu bergerak",
+   "why": "Bahu mengambil alih.",
+   "cue": "Diamkan lengan atas."
+  },
+  "arm_leaves_pad": {
+   "what": "Lengan atasmu lepas dari bantalan",
+   "why": "Bahu dan punggung ikut membantu.",
+   "cue": "Tekan lengan atas ke bantalan."
+  },
+  "arms_bend": {
+   "what": "Lenganmu menekuk",
+   "why": "Bisep yang menarik, bukan trapezius.",
+   "cue": "Jaga lengan tetap lurus."
+  },
+  "shrugs": {
+   "what": "Bahumu naik ke telinga",
+   "why": "Otot leher mengambil alih.",
+   "cue": "Turunkan bahu, jauhkan dari telinga."
+  },
+  "above_shoulder": {
+   "what": "Kamu mengangkat melewati bahu",
+   "why": "Ruang di sendi bahu menyempit.",
+   "cue": "Berhenti setinggi bahu."
+  },
+  "hand_above_elbow": {
+   "what": "Tanganmu lebih tinggi dari siku",
+   "why": "Beban pindah ke bahu depan.",
+   "cue": "Pimpin gerakan dengan siku."
+  },
+  "shoulder_too_deep": {
+   "what": "Kamu turun terlalu dalam",
+   "why": "Bagian depan bahu meregang berlebihan.",
+   "cue": "Jangan turun serendah itu."
+  },
+  "arms_too_far_back": {
+   "what": "Lenganmu terlalu jauh ke belakang",
+   "why": "Bagian depan bahu meregang berlebihan.",
+   "cue": "Berhenti setinggi bahu."
+  },
+  "uneven_arms": {
+   "what": "Kedua lenganmu tidak rata",
+   "why": "Satu sisi bekerja lebih banyak.",
+   "cue": "Gerakkan kedua lengan bersamaan."
+  },
+  "support_arm_bends": {
+   "what": "Lengan penopangmu menekuk",
+   "why": "Ini menjadi push-up biasa.",
+   "cue": "Luruskan lengan yang lain."
+  },
+  "hands_too_far_up": {
+   "what": "Tanganmu terlalu ke depan",
+   "why": "Bahu dan pergelangan terbebani.",
+   "cue": "Letakkan tangan di bawah dada."
+  },
+  "hands_too_narrow": {
+   "what": "Tanganmu terlalu rapat",
+   "why": "Pergelangan dan siku terbebani.",
+   "cue": "Buka tangan selebar bahu."
+  },
+  "shoulders_behind_hands": {
+   "what": "Bahumu tidak di atas tangan",
+   "why": "Bahu kehilangan beban.",
+   "cue": "Bawa bahu ke atas tangan."
+  },
+  "pulls_too_high": {
+   "what": "Kamu menarik terlalu tinggi",
+   "why": "Leher dan lengan bekerja, bukan punggung.",
+   "cue": "Tarik siku ke arah pinggul."
+  },
+  "bar_too_high": {
+   "what": "Palang turun terlalu tinggi",
+   "why": "Bahu depan terbebani.",
+   "cue": "Turunkan palang ke dada bawah."
+  },
+  "bar_drifts": {
+   "what": "Beban menjauh dari tubuh",
+   "why": "Beban pada punggung dan bahu bertambah.",
+   "cue": "Jaga beban dekat dengan tubuh."
+  },
+  "behind_neck": {
+   "what": "Kamu menarik ke belakang leher",
+   "why": "Bahu dan leher berisiko cedera.",
+   "cue": "Tarik ke dada atas, di depan tubuh."
+  },
+  "arms_swing": {
+   "what": "Kamu mengayun lengan",
+   "why": "Lengan membuat ayunan dan perut beristirahat.",
+   "cue": "Diamkan lenganmu."
+  },
+  "arms_only": {
+   "what": "Hanya lenganmu yang bergerak",
+   "why": "Perut samping tidak bekerja.",
+   "cue": "Putar bahumu juga."
+  },
+  "rotation_missing": {
+   "what": "Putaranmu belum selesai",
+   "why": "Sebagian bahu tidak bekerja.",
+   "cue": "Putar tangan sampai selesai."
+  },
+  "rolls_shoulders": {
+   "what": "Kamu memutar bahu",
+   "why": "Sendi bergesekan tanpa manfaat.",
+   "cue": "Angkat lurus ke atas."
+  },
+  "shoulders_forward": {
+   "what": "Bahumu jatuh ke depan",
+   "why": "Dada dan punggung atas kehilangan tegangan.",
+   "cue": "Angkat dada dan tarik bahu ke belakang."
+  },
+  "wrist_bends": {
+   "what": "Pergelanganmu menekuk ke belakang",
+   "why": "Pergelangan tangan terbebani.",
+   "cue": "Jaga pergelangan tetap lurus."
+  },
+  "forearm_tilts": {
+   "what": "Sikumu tidak di bawah pergelangan",
+   "why": "Beban menarik siku dan bahu ke samping.",
+   "cue": "Jaga siku di bawah pergelangan."
+  },
+  "forearm_lifts": {
+   "what": "Lengan bawahmu terangkat",
+   "why": "Lengan atas ikut membantu.",
+   "cue": "Biarkan lengan bawah tetap menempel."
+  },
+  "hands_touch_floor": {
+   "what": "Tanganmu menyentuh lantai",
+   "why": "Otot jadi beristirahat.",
+   "cue": "Jauhkan tangan dari lantai."
+  },
+  "weights_clash": {
+   "what": "Dumbel saling berbenturan",
+   "why": "Kamu bisa kehilangan kendali.",
+   "cue": "Berhenti tepat sebelum bersentuhan."
+  },
+  "weak_pinch": {
+   "what": "Kamu memegang dengan telapak",
+   "why": "Jari-jari tidak bekerja.",
+   "cue": "Jepit dengan semua ujung jari."
+  },
+  "neck_off_line": {
+   "what": "Kepalamu keluar dari garis",
+   "why": "Leher terbebani.",
+   "cue": "Panjangkan leher, segaris dengan punggung."
+  },
+  "pulls_neck": {
+   "what": "Kamu menarik leher",
+   "why": "Leher terbebani.",
+   "cue": "Beri jarak antara dagu dan dada."
+  },
+  "knees_cave": {
+   "what": "Lututmu jatuh ke dalam",
+   "why": "Sendi lutut terbebani dari samping.",
+   "cue": "Dorong lutut ke luar, searah jari kaki."
+  },
+  "knee_caves": {
+   "what": "Lututmu jatuh ke arah dalam",
+   "why": "Sendi lutut terbebani dari samping.",
+   "cue": "Jaga lutut searah jari kaki."
+  },
+  "knees_past_toes": {
+   "what": "Lututmu terlalu maju",
+   "why": "Bagian depan lutut lebih tertekan.",
+   "cue": "Majukan kaki sedikit."
+  },
+  "knee_locks": {
+   "what": "Kamu mengunci lutut",
+   "why": "Beban pindah dari otot ke sendi.",
+   "cue": "Jaga lutut sedikit menekuk."
+  },
+  "knee_angle_changes": {
+   "what": "Lututmu terlalu menekuk",
+   "why": "Ini menjadi squat.",
+   "cue": "Diamkan lutut dan dorong pinggul ke belakang."
+  },
+  "knees_bend": {
+   "what": "Lututmu menekuk",
+   "why": "Paha mengambil alih.",
+   "cue": "Jaga kaki tetap lurus."
+  },
+  "support_leg_bends": {
+   "what": "Kaki yang lain menekuk",
+   "why": "Kamu kehilangan regangan dan keseimbangan.",
+   "cue": "Luruskan kaki yang lain."
+  },
+  "heels_lift": {
+   "what": "Tumitmu terangkat",
+   "why": "Kamu condong ke depan dan lutut menanggung beban.",
+   "cue": "Tekan tumit ke lantai."
+  },
+  "stiff_landing": {
+   "what": "Kamu mendarat dengan kaki kaku",
+   "why": "Sendi menerima benturan.",
+   "cue": "Tekuk lutut dan mendarat lembut."
+  },
+  "step_length_off": {
+   "what": "Panjang langkahmu kurang pas",
+   "why": "Langkah pendek membebani lutut, langkah panjang membebani selangkangan.",
+   "cue": "Sesuaikan langkahmu."
+  },
+  "stance_too_wide": {
+   "what": "Kakimu terlalu lebar",
+   "why": "Selangkangan dan pinggul terbebani.",
+   "cue": "Rapatkan kaki sedikit."
+  },
+  "kicks_too_big": {
+   "what": "Tendanganmu terlalu besar",
+   "why": "Punggung bawah mulai bergerak.",
+   "cue": "Tendang lebih kecil."
+  },
+  "hips_far_from_bench": {
+   "what": "Pinggulmu menjauh dari bangku",
+   "why": "Bahu terpaksa lebih ke belakang.",
+   "cue": "Tetap dekat dengan bangku."
+  },
+  "no_hip_curl": {
+   "what": "Hanya kakimu yang bergerak",
+   "why": "Otot pinggul mengerjakan tugas perut.",
+   "cue": "Gulung pinggul ke atas di puncak."
+  },
+  "step_too_crossed": {
+   "what": "Kamu menyilang terlalu jauh",
+   "why": "Lutut dan pinggul terpelintir.",
+   "cue": "Silangkan sedikit lebih dekat."
+  },
+  "feet_too_early": {
+   "what": "Kakimu bergerak terlalu cepat",
+   "why": "Beban sampai ke bahu sebelum lengan siap.",
+   "cue": "Dorong dulu, lalu pindahkan kaki."
+  },
+  "lifts_with_back": {
+   "what": "Kamu mengangkat dengan punggung",
+   "why": "Punggung bawah tiba-tiba terbebani.",
+   "cue": "Tekuk lutut dan angkat dengan kaki."
+  },
+  "too_heavy": {
+   "what": "Bebannya terlalu berat",
+   "why": "Tendon di luar siku terbebani.",
+   "cue": "Pilih beban yang lebih ringan."
+  }
+ },
+ "exercises": {}
+}

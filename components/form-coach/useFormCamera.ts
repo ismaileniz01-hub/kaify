@@ -42,6 +42,8 @@ export function useFormCamera(
   video: RefObject<HTMLVideoElement | null>,
   overlay: RefObject<HTMLCanvasElement | null>,
   onResult: (result: SetResult) => void,
+  /** Planned reps of the set, 0 when unknown. The set ends by itself soon after them. */
+  plannedReps: number,
 ) {
   const [stage, setStage] = useState<CameraStage>("idle");
   const [error, setError] = useState<CameraError | null>(null);
@@ -175,7 +177,7 @@ export function useFormCamera(
         fail("load_failed");
         return;
       }
-      analyser.current = createSetAnalyser(instruction);
+      analyser.current = createSetAnalyser(instruction, plannedReps);
       const isDark = createLightMeter();
       const paint = createPainter();
       let shown = "";
@@ -213,7 +215,7 @@ export function useFormCamera(
       };
       loop.current = requestAnimationFrame(tick);
     },
-    [finish, instruction, isExact, overlay, release, video],
+    [finish, instruction, isExact, overlay, plannedReps, release, video],
   );
 
   useEffect(() => {

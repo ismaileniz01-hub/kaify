@@ -81,7 +81,7 @@ function referenceLength(frame: Frame, scene: Scene, per: readonly [Landmark, La
 const TRUNK = [[11, 12], [11, 23], [12, 24], [23, 24]] as const;
 
 /** Picture lengths per metre. */
-function perMetre(frame: Frame): number | null {
+export function perMetre(frame: Frame): number | null {
   const size = (points: Point[]) => TRUNK.reduce((sum, [a, b]) => sum + distance(points[a], points[b]), 0);
   const metres = size(frame.world);
   return metres > 0.1 ? size(frame.points) / metres : null;
@@ -220,19 +220,58 @@ export function facing(frame: Frame, side: Side): 1 | -1 {
 
 /** Fewer metres between left and right than this say nothing about the direction. */
 const MIN_WIDTH_M = 0.1;
-/** Degrees between the body's left-right line and the picture. Recorded: front 0-20, diagonal 25-58. */
-const FRONT_UP_TO = 22;
-const SIDE_FROM = 65;
 
-/** From where the camera really sees the person, or null when that is not clear. */
-export function seenFrom(frame: Frame): "side" | "front" | null {
-  const turns = (["shoulder", "hip"] as const).map((part) => {
-    const [a, b] = SIDES.map((side) => frame.world[indexOf(part, side)]);
-    const [across, deep] = [Math.abs(a.x - b.x), Math.abs(a.z - b.z)];
-    return Math.hypot(across, deep) < MIN_WIDTH_M ? null : degrees(Math.atan2(deep, across));
-  });
-  if (turns.every((turn) => turn !== null && turn <= FRONT_UP_TO)) return "front";
-  return turns.every((turn) => turn !== null && turn >= SIDE_FROM) ? "side" : null;
+/**
+ * Where the person looks, in degrees: 0 at the camera, 90 or -90 to one side, 180 away from it.
+ * Read from the model's depth. Filmed from known places it was off by 8 degrees on average.
+ */
+export function directionOf(frame: Frame, parts: ReadonlyArray<"shoulder" | "hip"> = ["shoulder", "hip"]): number | null {
+  let [across, deep] = [0, 0];
+  for (const part of parts) {
+    const [left, right] = SIDES.map((side) => frame.world[indexOf(part, side)]);
+    across += left.x - right.x;
+    deep += left.z - right.z;
+  }
+  return Math.hypot(across, deep) < MIN_WIDTH_M * parts.length ? null : degrees(Math.atan2(deep, across));
+}
+
+/** The kind of view from which a direction is seen. */
+export type Place = "front" | "diagonal" | "side" | "rear" | "back";
+const PLACE_UP_TO: ReadonlyArray<readonly [number, Place]> = [[22, "front"], [65, "diagonal"], [118, "side"], [158, "rear"], [180, "back"]];
+export const placeOf = (direction: number): Place =>
+  PLACE_UP_TO.find(([most]) => Math.abs(direction) <= most)?.[1] ?? "back";
+
+/** The direction in which a person stands for each recommended view. */
+const DIRECTION: Partial<Record<CameraView, number>> = { front: 0, diagonal: 42, side: 90, head: 150, back: 180 };
+
+/** Degrees to turn a person so that they are seen as the rules expect; the near side stays the near side. */
+export function turnNeeded(direction: number, view: CameraView): number {
+  const wanted = DIRECTION[view];
+  return wanted === undefined ? 0 : (direction < 0 ? -wanted : wanted) - direction;
+}
+
+/**
+ * Looks at the same body from another place: the height stays as in the picture, the rest comes from the
+ * model's depth. This way one set of rules works wherever the phone stands.
+ */
+export function turnFrame(frame: Frame, by: number, scale: number | null = perMetre(frame)): Frame {
+  if (by === 0 || scale === null) return frame;
+  const [cos, sin] = [Math.cos((by * Math.PI) / 180), Math.sin((by * Math.PI) / 180)];
+  const left = indexOf("hip", "left");
+  const middle = (frame.points[left].x + frame.points[left + 1].x) / 2;
+  const centre = (frame.world[left].x + frame.world[left + 1].x) / 2;
+  const depth = (frame.world[left].z + frame.world[left + 1].z) / 2;
+  const turn = (x: number, z: number) => ({ x: x * cos - z * sin, z: x * sin + z * cos });
+  return {
+    t: frame.t,
+    // The edge of the back can only be seen from the side itself.
+    outline: null,
+    points: frame.points.map((point, i) => {
+      const { x } = turn(point.x - middle, (frame.world[i].z - depth) * scale);
+      return { ...point, x: middle + x };
+    }),
+    world: frame.world.map((point) => ({ ...point, ...turn(point.x - centre, point.z - depth) })),
+  };
 }
 
 /** Average of several frames, used as the calibrated starting pose. */

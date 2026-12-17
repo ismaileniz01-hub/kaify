@@ -42,7 +42,51 @@
   "angle_elbow": "Angle du coude",
   "angle_shoulder": "Angle de l'épaule",
   "angle_hip": "Angle de la hanche",
-  "angle_knee": "Angle du genou"
+  "angle_knee": "Angle du genou",
+  "set_of": "Série {n}/{m}",
+  "next_set": "Série suivante",
+  "next_exercise": "Exercice suivant",
+  "finish_exercise": "Finir l'exercice",
+  "finish_workout": "Finir la séance",
+  "finish_anyway": "Il manque des séries. Finir quand même",
+  "begin_exercise": "Démarrer",
+  "resume": "Continuer",
+  "swap": "Changer",
+  "instead_of": "Prévu : {name}",
+  "by_hand": "Faire sans la caméra",
+  "by_camera": "Faire avec la caméra",
+  "set_done": "Série finie",
+  "start_now": "Commencer maintenant",
+  "more_rest": "+15 s",
+  "auto_next": "La série suivante démarre seule après le repos.",
+  "weight": "Poids (kg)",
+  "more": "Plus",
+  "less": "Moins",
+  "congrats": "Bravo !",
+  "all_sets": "Tu as fini toutes les séries.",
+  "sets": "Séries",
+  "total_weight": "Poids total",
+  "best": "Ton meilleur exercice",
+  "improve": "Pour la prochaine fois",
+  "verdict_perfect": "Une superbe séance",
+  "verdict_strong": "Une séance solide",
+  "verdict_good": "Bon travail",
+  "verdict_started": "Commencer, ça compte aussi",
+  "verdict_perfect_why": "Tu as fini toutes les séries avec des répétitions propres.",
+  "verdict_strong_why": "Tu as fini toutes les séries. Prochaine étape : des répétitions plus propres.",
+  "verdict_good_why": "Tu as fait la plus grande partie de ta séance.",
+  "verdict_started_why": "C'était court aujourd'hui. Vise une série de plus la prochaine fois.",
+  "sending": "Envoi du résumé à Alex",
+  "sent": "Alex a le résumé de ta séance.",
+  "send_failed": "Le résumé n'a pas été enregistré. Vérifie ta connexion et réessaie.",
+  "retry": "Réessayer",
+  "ask_alex": "Parler à Alex",
+  "done": "Terminé",
+  "kept": "Ta séance reste sur cet appareil. Tu peux la continuer plus tard aujourd'hui.",
+  "from_here": "D'ici, je peux vérifier {n} points sur {m}.",
+  "alex_draft": "J'ai fini ma séance. Comment ça s'est passé, et que dois-je changer la prochaine fois ?",
+  "cam_summary": "Après la séance, Alex reçoit seulement un court résumé : séries, répétitions, poids et point à corriger.",
+  "any_place": "Un autre endroit convient aussi. Si je ne te vois pas, je te le dirai."
  },
  "rules": {
   "warm_up": "Fais d'abord 1 ou 2 séries d'échauffement avec une charge légère.",
@@ -91,8 +135,7 @@
   "fixed": "C'est corrigé. Continue comme ça.",
   "last_two": "Encore deux répétitions.",
   "target": "Objectif atteint. Tu peux finir la série.",
-  "turn_side": "Mets-toi de profil par rapport au téléphone.",
-  "turn_front": "Mets-toi face au téléphone."
+  "move": "Je te vois mal d'ici. Déplace le téléphone ou change de place."
  },
  "advice": {
   "stop_and_check": "Arrête-toi ici. Corrige ta technique avant la prochaine série.",
@@ -132,6 +175,73 @@
   "deep_calves": "Muscle profond du mollet (soléaire)",
   "heart_lungs": "Cœur et poumons",
   "stabilizers": "Muscles de l'équilibre"
+ },
+ "talk": {
+  "good": [
+   "Très bien, continue comme ça.",
+   "Répétition propre, continue.",
+   "Ta technique est belle.",
+   "Super rythme.",
+   "C'est ça."
+  ],
+  "push": [
+   "Allez, tu peux le faire.",
+   "Ne lâche pas, c'est presque fini.",
+   "Tu as la force, continue.",
+   "Encore une, allez."
+  ],
+  "grind": [
+   "Je vois que ça devient dur. Va au bout.",
+   "Plus lent, mais tu contrôles. Continue.",
+   "C'est maintenant que ça compte. Ne lâche pas."
+  ],
+  "half": [
+   "La moitié est faite, continue.",
+   "Mi-chemin."
+  ],
+  "posture": [
+   "Garde la position et serre les abdos.",
+   "Respire, ne bloque pas ton souffle.",
+   "Garde les épaules relâchées.",
+   "Prends ton temps au retour."
+  ],
+  "extra": [
+   "Objectif dépassé, super.",
+   "Celle-là, c'est du bonus.",
+   "Continue tant que ta technique tient."
+  ],
+  "idle": [
+   "Reprends quand tu veux.",
+   "Respire un coup, puis encore une."
+  ],
+  "hold": [
+   "Très bien, reste comme ça.",
+   "Tiens bon, ça se passe bien.",
+   "Encore un peu, tu peux le faire."
+  ],
+  "rest": [
+   "Bonne série. Repos maintenant.",
+   "Série finie. Reprends ton souffle.",
+   "Bien. Bois un peu et repose-toi."
+  ],
+  "rest_soon": [
+   "Encore dix secondes, prépare-toi."
+  ],
+  "set_go": [
+   "Série suivante. Prends ta place.",
+   "Le repos est fini. Mets-toi en position."
+  ],
+  "last_set": [
+   "Dernière série. Donne tout.",
+   "C'est la dernière série, allez."
+  ],
+  "exercise_done": [
+   "Bravo, cet exercice est fini.",
+   "Toutes les séries sont faites, bravo."
+  ],
+  "workout_done": [
+   "Bravo, la séance est finie. Super travail."
+  ]
  },
  "issues": {
   "partial_depth": {

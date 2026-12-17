@@ -1,26 +1,54 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { SwitchCamera, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { isRtlLang } from "@/lib/lang-context";
+import { clock } from "@/lib/training/workout-run";
+import { fill } from "@/lib/form-coach/load-text";
+import { createTalker } from "@/lib/form-coach/talk";
 import type { SetResult } from "@/lib/form-coach/types";
-import { createVoice, type Voice } from "@/lib/form-coach/voice";
+import { useCoachVoice, type CoachVoice } from "./useCoachVoice";
 import { useFormCamera } from "./useFormCamera";
+
+/** Several sets in a row, as part of a workout. The camera rests between them. */
+export type Series = {
+  /** "Set 2/4", next to the name. */
+  label: string;
+  /** One voice for the whole workout. */
+  sound: CoachVoice;
+  /** Goes up when the next set has to start by itself. */
+  go: number;
+  /** Shown before the first set, for example the weight. */
+  before: ReactNode;
+  /** Shown after a set, above what the camera saw. */
+  after: ReactNode;
+  /** Its buttons. */
+  foot: ReactNode;
+  onSet: (result: SetResult) => void;
+  /** Leaves the camera and does the exercise without it. */
+  onByHand: () => void;
+};
 
 type Props = {
   guide: LoadedGuide;
   name: string;
   /** Planned reps of the set, 0 when unknown. */
   targetReps: number;
+  /** Planned seconds, for exercises that are held. */
+  targetSeconds?: number;
   onClose: () => void;
   /** Puts the counted reps into the workout log form. */
-  onUseReps: (reps: number) => void;
+  onUseReps?: (reps: number) => void;
+  series?: Series;
 };
 
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`;
+/** How long an encouraging line stays on the screen. */
+const LINE_MS = 3_500;
+const TALK_MS = 400;
+
 
 /** Time since the set ended, so the next one does not start too early. */
 function useSecondsSince(start: number): number {
@@ -32,7 +60,7 @@ function useSecondsSince(start: number): number {
   return seconds;
 }
 
-function ResultView({ guide, result }: { guide: LoadedGuide; result: SetResult }) {
+function ResultView({ guide, result, hasRest }: { guide: LoadedGuide; result: SetResult; hasRest: boolean }) {
   const { ui, issues, advice } = guide.text;
   const [endedAt] = useState(() => Date.now());
   const rest = useSecondsSince(endedAt);
@@ -68,10 +96,12 @@ function ResultView({ guide, result }: { guide: LoadedGuide; result: SetResult }
           <dt className="ink-meta">{ui.time}</dt>
           <dd>{clock(result.seconds)}</dd>
         </div>
-        <div>
-          <dt className="ink-meta">{ui.rest}</dt>
-          <dd>{clock(rest)}</dd>
-        </div>
+        {hasRest ? (
+          <div>
+            <dt className="ink-meta">{ui.rest}</dt>
+            <dd>{clock(rest)}</dd>
+          </div>
+        ) : null}
       </dl>
       {isReps && judged ? (
         <ol className="fc-marks" aria-hidden>
@@ -113,26 +143,27 @@ function ResultView({ guide, result }: { guide: LoadedGuide; result: SetResult }
   );
 }
 
-export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }: Props) {
-  const { instruction, text, lang } = guide;
+export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, onClose, onUseReps, series }: Props) {
+  const { instruction, text, lang, guideLang } = guide;
   const { ui, status, issues } = text;
   const isTimer = instruction.level === "timer";
   const isReps = instruction.mode === "reps" && !isTimer;
   const video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
-  const voice = useRef<Voice | null>(null);
-  const [muted, setMuted] = useState(false);
+  const ownSound = useCoachVoice(lang);
+  const { voice, muted, toggle: toggleSound, talk } = series?.sound ?? ownSound;
   const [result, setResult] = useState<SetResult | null>(null);
   const [timerStart, setTimerStart] = useState<number | null>(null);
   const [seconds, setSeconds] = useState(0);
-  const camera = useFormCamera(instruction, video, overlay, setResult);
+  const [spoken, setSpoken] = useState<string | null>(null);
+  const target = isReps ? targetReps : 0;
+  const deliver = (measured: SetResult) => {
+    setResult(measured);
+    // A set that never began is not a set.
+    if (isReps ? measured.reps.counted > 0 : measured.seconds > 2) series?.onSet(measured);
+  };
+  const camera = useFormCamera(instruction, video, overlay, deliver, target);
   const { live, stage } = camera;
-
-  useEffect(() => {
-    const created = createVoice(lang);
-    voice.current = created;
-    return () => created.close();
-  }, [lang]);
 
   useEffect(() => {
     if (timerStart === null) return;
@@ -142,59 +173,102 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
 
   // Say what a whole rep looks like instead of silently not counting.
   const reachCheck = instruction.checks.find(({ detect }) => detect.by === "reach" && detect.end === "turn");
-  const wholeRep = reachCheck ? issues[reachCheck.id].cue : text.exercises[instruction.textKey].good;
+  const wholeRep = reachCheck
+    ? issues[reachCheck.id].cue
+    : guideLang === lang
+      ? text.exercises[instruction.textKey].good
+      : issues.partial_top.cue;
   const hint = live?.tooShort ? wholeRep : null;
   const notice = !live
     ? null
     : live.tooDark && live.phase === "waiting"
       ? "too_dark"
       : live.status;
+  // "Move" alone leaves the question where to.
+  const noticeLine = notice === null ? null : notice === "move" ? `${status.move} ${text.view[instruction.view]}` : status[notice];
   const reps = live?.reps ?? 0;
-  const target = isReps ? targetReps : 0;
-  const milestone = !target ? null : reps === target ? "target" : target >= 5 && reps === target - 2 ? "last_two" : null;
+  const isTimeUp = !isReps && targetSeconds > 0 && (isTimer ? seconds : (live?.seconds ?? 0)) >= targetSeconds;
+  const milestone = isTimeUp ? "target" : !target ? null : reps === target ? "target" : target >= 5 && reps === target - 2 ? "last_two" : null;
 
   // What is on the screen: not being seen first, then mistakes, then everything pleasant.
   const wrong = live?.fault ?? live?.cue ?? null;
   const message = !live
     ? null
-    : notice === "lost"
-      ? { kind: "status", line: status.lost }
+    : notice === "lost" || notice === "move"
+      ? { kind: "status", line: noticeLine }
       : wrong || hint
         ? { kind: "wrong", line: wrong ? issues[wrong].cue : hint }
         : live.praise
           ? { kind: "good", line: status.fixed }
           : notice
-            ? { kind: "status", line: status[notice] }
+            ? { kind: "status", line: noticeLine }
             : milestone
               ? { kind: "good", line: status[milestone] }
-              : null;
+              : spoken
+                ? { kind: "good", line: spoken }
+                : null;
 
   const cue = live?.cue ?? null;
   const cueCount = live?.cueCount ?? 0;
   const praiseCount = live?.praiseCount ?? 0;
   const said = useRef({ reps: 0, cueCount: 0, praiseCount: 0 });
+  const [talker, setTalker] = useState(createTalker);
   useEffect(() => {
     const before = said.current;
     said.current = { reps, cueCount, praiseCount };
     // One line per moment, the most important one.
-    if (cue && cueCount > before.cueCount) voice.current?.correction(issues[cue].cue);
+    const isCorrection = cue !== null && cueCount > before.cueCount;
+    if (isCorrection) voice.current?.correction(issues[cue].cue);
     else if (reps > before.reps && milestone) voice.current?.status(status[milestone]);
     else if (praiseCount > before.praiseCount) voice.current?.status(status.fixed);
-    else if (reps > before.reps) voice.current?.rep(reps);
+    else {
+      if (reps > before.reps) voice.current?.rep(reps);
+      return;
+    }
+    talker.spoke(performance.now());
     // The counters say when to speak; a new text alone must not.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reps, cueCount, praiseCount]);
 
   useEffect(() => {
-    if (hint) voice.current?.correction(hint);
-  }, [hint]);
+    if (isTimeUp) voice.current?.status(status.target);
+  }, [isTimeUp, status, voice]);
 
   useEffect(() => {
-    if (notice) voice.current?.status(status[notice]);
-  }, [notice, status]);
+    if (hint) voice.current?.correction(hint);
+  }, [hint, voice]);
+
+  useEffect(() => {
+    if (noticeLine) voice.current?.status(noticeLine);
+  }, [noticeLine, voice]);
+
+  // Encouragement in the silence between the corrections.
+  const moment = useRef({ live, isBusy: false });
+  useEffect(() => {
+    moment.current = { live, isBusy: message !== null && message.kind !== "good" };
+  });
+  useEffect(() => {
+    if (stage !== "live") return;
+    const id = setInterval(() => {
+      const { live: now, isBusy } = moment.current;
+      if (now?.phase !== "running") return;
+      const { reps: done, repSeconds } = now;
+      const next = talker.next({ t: performance.now(), reps: done, target, repSeconds, isBusy, isHold: !isReps });
+      if (next) setSpoken(talk(next, text.talk));
+    }, TALK_MS);
+    return () => clearInterval(id);
+  }, [stage, talker, talk, target, isReps, text.talk]);
+  useEffect(() => {
+    if (!spoken) return;
+    const id = setTimeout(() => setSpoken(null), LINE_MS);
+    return () => clearTimeout(id);
+  }, [spoken]);
 
   const begin = () => {
     setResult(null);
+    setSpoken(null);
+    setTalker(createTalker());
+    said.current = { reps: 0, cueCount: 0, praiseCount: 0 };
     voice.current?.unlock();
     if (isTimer) {
       setSeconds(0);
@@ -208,16 +282,17 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
     const { summarizeSet } = await import("@/lib/form-coach/result");
     const total = Math.round((Date.now() - (timerStart ?? Date.now())) / 1000);
     setTimerStart(null);
-    setResult(summarizeSet(instruction, { units: [], seconds: total, tempo: null, visibility: 0 }));
+    deliver(summarizeSet(instruction, { units: [], seconds: total, tempo: null, visibility: 0 }));
   };
 
-  const toggleSound = useCallback(() => {
-    setMuted((before) => {
-      voice.current?.mute(!before);
-      return !before;
-    });
-  }, []);
+  const go = series?.go ?? 0;
+  useEffect(() => {
+    if (go > 0) begin();
+    // Only the signal starts a set.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [go]);
 
+  const isCounted = result !== null && (isReps ? result.reps.counted > 0 : result.seconds > 2);
   const running = timerStart !== null || stage !== "idle";
 
   return (
@@ -226,7 +301,8 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
       <div className="fc__inner" lang={lang} dir={isRtlLang(lang) ? "rtl" : "ltr"}>
         <header className="fc__head">
           <h2 id="form-check-title" className="ink-title">
-            {result ? ui.result : name}
+            {result && !series ? ui.result : name}
+            {series ? <span className="ink-meta fc__set">{series.label}</span> : null}
           </h2>
           {running && !isTimer ? (
             <>
@@ -265,7 +341,11 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
               <p className="fc__count" aria-hidden>
                 {isReps ? live.reps : clock(live.seconds)}
                 {target ? <small>/{target}</small> : null}
+                {!isReps && targetSeconds ? <small>/{clock(targetSeconds)}</small> : null}
               </p>
+              {live.checking && live.checking.can < live.checking.all ? (
+                <p className="fc__seen">{fill(ui.from_here, { n: live.checking.can, m: live.checking.all })}</p>
+              ) : null}
               <p className="fc__message" role="status" data-kind={message?.kind}>
                 {message?.kind === "wrong" ? <TriangleAlert aria-hidden /> : null}
                 {message ? <span>{message.line}</span> : null}
@@ -277,25 +357,31 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
         {timerStart !== null ? (
           <p className="fc__timer" role="timer">
             {clock(seconds)}
+            {targetSeconds ? <small>/{clock(targetSeconds)}</small> : null}
           </p>
         ) : null}
 
         {!running ? (
           <div className="fc__body">
             {camera.error ? <InlineAlert variant="error" message={ui[camera.error]} /> : null}
+            {series ? (result ? series.after : series.before) : null}
             {result ? (
-              <ResultView guide={guide} result={result} />
+              <ResultView guide={guide} result={result} hasRest={!series} />
             ) : (
               <ul className="fc-intro">
                 {isTimer ? (
                   <li>{text.level.timer}</li>
                 ) : (
                   <>
-                    <li>{text.view[instruction.view]}</li>
+                    <li>
+                      {text.view[instruction.view]} {ui.any_place}
+                    </li>
                     <li>{text.level[instruction.level]}</li>
                     {instruction.checks.length > 0 ? <li>{ui.cam_red}</li> : null}
                     <li>{status.one_person}</li>
-                    <li>{ui.cam_private}</li>
+                    <li>
+                      {ui.cam_private} {series ? ui.cam_summary : null}
+                    </li>
                     <li>{ui.cam_download}</li>
                     <li>{ui.cam_trial}</li>
                   </>
@@ -328,9 +414,11 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
             >
               {ui.finish}
             </button>
+          ) : series && isCounted ? (
+            series.foot
           ) : (
             <>
-              {result && result.reps.counted > 0 ? (
+              {onUseReps && result && result.reps.counted > 0 ? (
                 <button
                   type="button"
                   className="ink-button ink-button--primary w-full"
@@ -341,11 +429,16 @@ export function FormCheckDialog({ guide, name, targetReps, onClose, onUseReps }:
               ) : null}
               <button
                 type="button"
-                className={`ink-button w-full ${result && result.reps.counted > 0 ? "" : "ink-button--primary"}`}
+                className={`ink-button w-full ${onUseReps && result && result.reps.counted > 0 ? "" : "ink-button--primary"}`}
                 onClick={begin}
               >
                 {result ? ui.again : ui.start}
               </button>
+              {series && !result && !isTimer ? (
+                <button type="button" className="ink-button w-full" onClick={series.onByHand}>
+                  {ui.by_hand}
+                </button>
+              ) : null}
             </>
           )}
         </footer>

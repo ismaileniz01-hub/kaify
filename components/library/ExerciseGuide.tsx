@@ -3,12 +3,11 @@
 import { useEffect, useState } from "react";
 import { isRtlLang, useLang } from "@/lib/lang-context";
 import type { Instruction } from "@/lib/form-coach/instruction";
-import type { FormText, RuleId } from "@/lib/form-coach/load-text";
-import type { LangCode } from "@/lib/lang-context-types";
+import type { LoadedText, RuleId } from "@/lib/form-coach/load-text";
 
 const RULES: RuleId[] = ["warm_up", "weight", "range", "pain", "pressure"];
 
-export type LoadedGuide = { instruction: Instruction; text: FormText; lang: LangCode };
+export type LoadedGuide = { instruction: Instruction } & LoadedText;
 
 /** Loads the written guide on demand. `null` while loading, `false` when there is none. */
 export function useExerciseGuide(exerciseKey: string): LoadedGuide | null | false {
@@ -36,11 +35,11 @@ export function useExerciseGuide(exerciseKey: string): LoadedGuide | null | fals
   return guide;
 }
 
-function Steps({ title, items }: { title: string; items: string[] }) {
+function Steps({ title, items, lang }: { title: string; items: string[]; lang: string }) {
   return (
     <section>
       <h3 className="ink-heading">{title}</h3>
-      <ol className="lb-guide__steps">
+      <ol className="lb-guide__steps" lang={lang}>
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -50,29 +49,29 @@ function Steps({ title, items }: { title: string; items: string[] }) {
 }
 
 export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
-  const { instruction, text, lang } = guide;
+  const { instruction, text, lang, guideLang } = guide;
   const { ui } = text;
   const exercise = text.exercises[instruction.textKey];
   const names = (ids: Instruction["muscles"]["main"]) => ids.map((id) => text.muscle[id]).join(", ");
-  const facts: Array<[string, string]> = [
+  const facts: Array<[string, string, string?]> = [
     [ui.main_muscles, names(instruction.muscles.main)],
     [ui.helper_muscles, names(instruction.muscles.helpers)],
-    [ui.good_rep, exercise.good],
+    [ui.good_rep, exercise.good, guideLang],
     [ui.breathing, text.breath[instruction.breath]],
     [ui.tempo, text.tempo[instruction.tempo]],
   ];
 
   return (
-    // The guide can fall back to English, so it carries its own language and direction.
+    // The texts can fall back to English (all of them, or only the written guide), so they carry their own language.
     <div className="lb-guide" lang={lang} dir={isRtlLang(lang) ? "rtl" : "ltr"}>
-      <Steps title={ui.setup} items={exercise.setup} />
-      <Steps title={ui.movement} items={exercise.steps} />
+      <Steps title={ui.setup} items={exercise.setup} lang={guideLang} />
+      <Steps title={ui.movement} items={exercise.steps} lang={guideLang} />
 
       <dl className="lb-guide__facts">
-        {facts.map(([term, value]) => (
+        {facts.map(([term, value, valueLang]) => (
           <div key={term}>
             <dt className="ink-meta">{term}</dt>
-            <dd>{value}</dd>
+            <dd lang={valueLang}>{value}</dd>
           </div>
         ))}
       </dl>
@@ -80,7 +79,7 @@ export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
       {exercise.safety ? (
         <section className="lb-guide__safety">
           <h3 className="ink-heading">{ui.safety}</h3>
-          <p>{exercise.safety}</p>
+          <p lang={guideLang}>{exercise.safety}</p>
         </section>
       ) : null}
 
@@ -107,11 +106,11 @@ export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
         <dl className="lb-guide__facts">
           <div>
             <dt className="ink-meta">{ui.easier}</dt>
-            <dd>{exercise.easier}</dd>
+            <dd lang={guideLang}>{exercise.easier}</dd>
           </div>
           <div>
             <dt className="ink-meta">{ui.harder}</dt>
-            <dd>{exercise.harder}</dd>
+            <dd lang={guideLang}>{exercise.harder}</dd>
           </div>
         </dl>
       </details>

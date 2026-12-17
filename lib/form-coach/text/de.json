@@ -42,7 +42,51 @@
   "angle_elbow": "Ellenbogenwinkel",
   "angle_shoulder": "Schulterwinkel",
   "angle_hip": "Hüftwinkel",
-  "angle_knee": "Kniewinkel"
+  "angle_knee": "Kniewinkel",
+  "set_of": "Satz {n}/{m}",
+  "next_set": "Nächster Satz",
+  "next_exercise": "Nächste Übung",
+  "finish_exercise": "Übung beenden",
+  "finish_workout": "Training beenden",
+  "finish_anyway": "Es fehlen noch Sätze. Trotzdem beenden",
+  "begin_exercise": "Start",
+  "resume": "Weiter",
+  "swap": "Tauschen",
+  "instead_of": "Geplant: {name}",
+  "by_hand": "Ohne Kamera machen",
+  "by_camera": "Mit Kamera machen",
+  "set_done": "Satz fertig",
+  "start_now": "Jetzt starten",
+  "more_rest": "+15 s",
+  "auto_next": "Nach der Pause startet der nächste Satz von selbst.",
+  "weight": "Gewicht (kg)",
+  "more": "Mehr",
+  "less": "Weniger",
+  "congrats": "Gut gemacht!",
+  "all_sets": "Du hast alle Sätze geschafft.",
+  "sets": "Sätze",
+  "total_weight": "Gesamtgewicht",
+  "best": "Deine beste Übung",
+  "improve": "Für das nächste Mal",
+  "verdict_perfect": "Ein großartiges Training",
+  "verdict_strong": "Ein starkes Training",
+  "verdict_good": "Gute Arbeit",
+  "verdict_started": "Auch Anfangen zählt",
+  "verdict_perfect_why": "Du hast alle Sätze geschafft und sauber gearbeitet.",
+  "verdict_strong_why": "Du hast alle Sätze geschafft. Als Nächstes: sauberere Wiederholungen.",
+  "verdict_good_why": "Du hast den größten Teil deines Trainings geschafft.",
+  "verdict_started_why": "Heute war es kurz. Nimm dir nächstes Mal einen Satz mehr vor.",
+  "sending": "Alex bekommt die Zusammenfassung",
+  "sent": "Alex hat die Zusammenfassung deines Trainings.",
+  "send_failed": "Die Zusammenfassung wurde nicht gespeichert. Prüfe deine Verbindung und versuche es noch einmal.",
+  "retry": "Noch einmal versuchen",
+  "ask_alex": "Mit Alex sprechen",
+  "done": "Fertig",
+  "kept": "Dein Training bleibt auf diesem Gerät. Du kannst es heute später fortsetzen.",
+  "from_here": "Von hier aus kann ich {n} von {m} Punkten prüfen.",
+  "alex_draft": "Ich bin mit meinem Training fertig. Wie lief es, und was soll ich beim nächsten Mal ändern?",
+  "cam_summary": "Nach dem Training bekommt Alex nur eine kurze Zusammenfassung: Sätze, Wiederholungen, Gewicht und was du verbessern kannst.",
+  "any_place": "Ein anderer Platz geht auch. Wenn ich dich nicht sehe, sage ich es dir."
  },
  "rules": {
   "warm_up": "Mach zuerst 1-2 Aufwärmsätze mit leichtem Gewicht.",
@@ -91,8 +135,7 @@
   "fixed": "Jetzt stimmt es. Weiter so.",
   "last_two": "Noch zwei Wiederholungen.",
   "target": "Ziel erreicht. Du kannst den Satz beenden.",
-  "turn_side": "Dreh dich seitlich zum Handy.",
-  "turn_front": "Dreh dich mit dem Gesicht zum Handy."
+  "move": "Von hier sehe ich dich nicht gut. Stell das Handy oder dich woanders hin."
  },
  "advice": {
   "stop_and_check": "Hör hier auf. Korrigiere deine Technik vor dem nächsten Satz.",
@@ -132,6 +175,73 @@
   "deep_calves": "Tiefe Wadenmuskeln (Soleus)",
   "heart_lungs": "Herz und Lunge",
   "stabilizers": "Stützmuskeln"
+ },
+ "talk": {
+  "good": [
+   "Sehr gut, genau so.",
+   "Saubere Wiederholung, weiter so.",
+   "Deine Technik sieht gut aus.",
+   "Super Rhythmus.",
+   "Genau so."
+  ],
+  "push": [
+   "Komm, du schaffst das.",
+   "Nicht aufhören, gleich geschafft.",
+   "Du bist stark, weiter.",
+   "Noch eine, komm."
+  ],
+  "grind": [
+   "Ich sehe, es wird schwer. Zieh es durch.",
+   "Langsamer, aber du hast es im Griff. Weiter.",
+   "Jetzt zählt es. Nicht aufhören."
+  ],
+  "half": [
+   "Die Hälfte ist geschafft, weiter so.",
+   "Halbzeit."
+  ],
+  "posture": [
+   "Bleib aufrecht und spanne den Bauch an.",
+   "Atme weiter, halte nicht die Luft an.",
+   "Lass die Schultern locker.",
+   "Lass dir auf dem Rückweg Zeit."
+  ],
+  "extra": [
+   "Ziel übertroffen, super.",
+   "Das ist ein Bonus.",
+   "Weiter, solange die Technik stimmt."
+  ],
+  "idle": [
+   "Mach weiter, wenn du bereit bist.",
+   "Einmal durchatmen, dann noch eine."
+  ],
+  "hold": [
+   "Sehr gut, bleib ruhig.",
+   "Halte durch, es läuft gut.",
+   "Noch ein bisschen, du schaffst das."
+  ],
+  "rest": [
+   "Guter Satz. Jetzt Pause.",
+   "Satz fertig. Komm zu Atem.",
+   "Schön. Trink etwas und ruh dich aus."
+  ],
+  "rest_soon": [
+   "Noch zehn Sekunden, mach dich bereit."
+  ],
+  "set_go": [
+   "Nächster Satz. Geh auf deinen Platz.",
+   "Die Pause ist vorbei. Geh in Position."
+  ],
+  "last_set": [
+   "Letzter Satz. Gib alles.",
+   "Das ist der letzte Satz, komm."
+  ],
+  "exercise_done": [
+   "Gut gemacht, diese Übung ist fertig.",
+   "Alle Sätze geschafft, gut gemacht."
+  ],
+  "workout_done": [
+   "Gut gemacht, das Training ist fertig. Starke Leistung."
+  ]
  },
  "issues": {
   "partial_depth": {

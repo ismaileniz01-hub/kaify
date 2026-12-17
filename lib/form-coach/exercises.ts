@@ -32,7 +32,7 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
   "home.archer_pushups": ex("push_up", "partial", "front", ["chest"], ["triceps", "front_delts", "abs"], ["support_arm_bends", "torso_turns", "drops_fast"]),
   "home.floor_press": ex("floor_press", "partial", "side", ["chest", "triceps"], ["front_delts"], ["elbows_flare", "leaves_pad", "weights_clash"]),
   "home.pike_pushups": ex("pike_push_up", "full", "side", ["shoulders"], ["triceps", "upper_chest", "abs"], ["hips_drop", "elbows_flare", "shoulders_behind_hands"]),
-  "home.wall_walk": ex("wall_walk", "partial", "side", ["shoulders", "abs"], ["triceps", "upper_back", "glutes"], ["hips_sag", "feet_too_early", "rushes"]),
+  "home.wall_walk": ex("wall_walk", "timer", "side", ["shoulders", "abs"], ["triceps", "upper_back", "glutes"], ["hips_sag", "feet_too_early", "rushes"]),
   "home.dolphin_pushups": ex("dolphin", "full", "side", ["shoulders", "abs"], ["upper_back", "hamstrings"], ["hips_drop", "back_rounds", "partial_depth"]),
   "home.side_lateral_raise": ex("raise", "full", "front", ["side_delts"], ["traps", "stabilizers"], ["torso_swings", "above_shoulder", "shrugs", "hand_above_elbow", "uneven_arms"]),
   "home.front_raise": ex("raise", "full", "side", ["front_delts"], ["upper_chest", "traps"], ["leans_back", "above_shoulder", "drops_fast"]),
@@ -84,7 +84,7 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
   "gym.lateral_raise": ex("raise", "full", "front", ["side_delts"], ["traps", "stabilizers"], ["torso_swings", "above_shoulder", "shrugs", "hand_above_elbow", "uneven_arms"], { textOf: "home.side_lateral_raise" }),
   "gym.front_raise": ex("raise", "full", "side", ["front_delts"], ["upper_chest", "traps"], ["leans_back", "above_shoulder", "drops_fast"], { textOf: "home.front_raise" }),
   "gym.rear_delt_fly": ex("rear_raise", "partial", "front", ["rear_delts"], ["mid_back", "traps"], ["elbow_bends", "torso_rises", "rushes"]),
-  "gym.arnold_press": ex("shoulder_press", "full", "front", ["front_delts", "side_delts"], ["triceps", "upper_chest"], ["back_arches", "rotation_missing", "arms_not_straight"]),
+  "gym.arnold_press": ex("shoulder_press", "partial", "front", ["front_delts", "side_delts"], ["triceps", "upper_chest"], ["back_arches", "rotation_missing", "arms_not_straight", "uneven_arms"]),
   "gym.face_pull": ex("face_pull", "full", "side", ["rear_delts", "mid_back"], ["rotator_cuff", "traps"], ["elbows_drop", "leans_back", "rotation_missing"]),
   "gym.upright_row": ex("upright_row", "full", "front", ["side_delts", "traps"], ["biceps"], ["above_shoulder", "shrugs", "torso_swings", "uneven_arms"]),
 

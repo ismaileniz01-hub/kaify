@@ -42,7 +42,51 @@
   "angle_elbow": "Ángulo del codo",
   "angle_shoulder": "Ángulo del hombro",
   "angle_hip": "Ángulo de la cadera",
-  "angle_knee": "Ángulo de la rodilla"
+  "angle_knee": "Ángulo de la rodilla",
+  "set_of": "Serie {n}/{m}",
+  "next_set": "Siguiente serie",
+  "next_exercise": "Siguiente ejercicio",
+  "finish_exercise": "Terminar ejercicio",
+  "finish_workout": "Terminar entrenamiento",
+  "finish_anyway": "Faltan series. Terminar de todos modos",
+  "begin_exercise": "Empezar",
+  "resume": "Continuar",
+  "swap": "Cambiar",
+  "instead_of": "Planificado: {name}",
+  "by_hand": "Hacerlo sin la cámara",
+  "by_camera": "Hacerlo con la cámara",
+  "set_done": "Serie hecha",
+  "start_now": "Empezar ya",
+  "more_rest": "+15 s",
+  "auto_next": "La siguiente serie empieza sola después del descanso.",
+  "weight": "Peso (kg)",
+  "more": "Más",
+  "less": "Menos",
+  "congrats": "¡Bien hecho!",
+  "all_sets": "Has terminado todas las series.",
+  "sets": "Series",
+  "total_weight": "Peso total",
+  "best": "Tu mejor ejercicio",
+  "improve": "Para la próxima vez",
+  "verdict_perfect": "Un gran entrenamiento",
+  "verdict_strong": "Un entrenamiento fuerte",
+  "verdict_good": "Buen trabajo",
+  "verdict_started": "Empezar también cuenta",
+  "verdict_perfect_why": "Has terminado todas las series con repeticiones limpias.",
+  "verdict_strong_why": "Has terminado todas las series. El siguiente paso son repeticiones más limpias.",
+  "verdict_good_why": "Has hecho la mayor parte del entrenamiento.",
+  "verdict_started_why": "Hoy ha sido corto. La próxima vez, intenta una serie más.",
+  "sending": "Enviando el resumen a Alex",
+  "sent": "Alex tiene el resumen de tu entrenamiento.",
+  "send_failed": "El resumen no se ha guardado. Revisa tu conexión e inténtalo de nuevo.",
+  "retry": "Intentar de nuevo",
+  "ask_alex": "Hablar con Alex",
+  "done": "Listo",
+  "kept": "Tu entrenamiento se queda en este dispositivo. Puedes seguir hoy más tarde.",
+  "from_here": "Desde aquí puedo revisar {n} de {m} puntos.",
+  "alex_draft": "He terminado mi entrenamiento. ¿Cómo ha ido y qué debo cambiar la próxima vez?",
+  "cam_summary": "Al terminar, Alex recibe solo un resumen corto: series, repeticiones, peso y qué corregir.",
+  "any_place": "También vale otro sitio. Si no te veo, te lo digo."
  },
  "rules": {
   "warm_up": "Haz primero 1 o 2 series de calentamiento con poco peso.",
@@ -91,8 +135,7 @@
   "fixed": "Ya está corregido. Sigue así.",
   "last_two": "Dos repeticiones más.",
   "target": "Objetivo cumplido. Puedes terminar la serie.",
-  "turn_side": "Ponte de perfil al teléfono.",
-  "turn_front": "Ponte de frente al teléfono."
+  "move": "Desde aquí no te veo bien. Mueve el teléfono o cambia de sitio."
  },
  "advice": {
   "stop_and_check": "Para aquí. Corrige la técnica antes de la siguiente serie.",
@@ -132,6 +175,73 @@
   "deep_calves": "Músculo profundo de la pantorrilla (sóleo)",
   "heart_lungs": "Corazón y pulmones",
   "stabilizers": "Músculos del equilibrio"
+ },
+ "talk": {
+  "good": [
+   "Muy bien, así mismo.",
+   "Repetición limpia, sigue.",
+   "Tu técnica se ve bien.",
+   "Muy buen ritmo.",
+   "Eso es."
+  ],
+  "push": [
+   "Vamos, tú puedes.",
+   "No pares, ya casi está.",
+   "Tienes fuerza, sigue.",
+   "Una más, vamos."
+  ],
+  "grind": [
+   "Veo que cuesta. Termínala.",
+   "Más lento, pero con control. Sigue.",
+   "Ahora es cuando cuenta. No pares."
+  ],
+  "half": [
+   "Ya llevas la mitad, sigue así.",
+   "Mitad hecha."
+  ],
+  "posture": [
+   "Mantén la postura y aprieta el abdomen.",
+   "Sigue respirando, no aguantes el aire.",
+   "Hombros relajados.",
+   "Sin prisa al volver."
+  ],
+  "extra": [
+   "Has pasado tu objetivo, genial.",
+   "Esa es un extra.",
+   "Sigue mientras la técnica aguante."
+  ],
+  "idle": [
+   "Sigue cuando quieras.",
+   "Respira y haz una más."
+  ],
+  "hold": [
+   "Muy bien, no te muevas.",
+   "Aguanta, vas bien.",
+   "Un poco más, tú puedes."
+  ],
+  "rest": [
+   "Buena serie. Ahora descansa.",
+   "Serie hecha. Recupera el aliento.",
+   "Bien. Bebe agua y descansa."
+  ],
+  "rest_soon": [
+   "Quedan diez segundos, prepárate."
+  ],
+  "set_go": [
+   "Siguiente serie. Ponte en tu sitio.",
+   "Se acabó el descanso. Colócate."
+  ],
+  "last_set": [
+   "Última serie. Dalo todo.",
+   "Es la última serie, vamos."
+  ],
+  "exercise_done": [
+   "Bien hecho, este ejercicio está terminado.",
+   "Todas las series hechas, muy bien."
+  ],
+  "workout_done": [
+   "Bien hecho, has terminado el entrenamiento. Gran trabajo."
+  ]
  },
  "issues": {
   "partial_depth": {

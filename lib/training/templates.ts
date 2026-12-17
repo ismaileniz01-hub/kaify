@@ -1,3 +1,4 @@
+import { alternativesFor } from "@/lib/training/alternatives";
 import type { MovementClass } from "@/lib/training/progression";
 import {
   GYM_EXERCISE_GROUPS,
@@ -44,16 +45,9 @@ export function movementForExerciseKey(exerciseKey: string): MovementClass {
   return group ? movementForGroup(group) : "upper";
 }
 
+/** Exercises that can take its place, best first. */
 export function substitutesFor(exerciseKey: string): string[] {
-  const groupId = groupIdForExerciseKey(exerciseKey);
-  if (!groupId) return [];
-  const catalog = exerciseKey.includes(".home.")
-    ? HOME_EXERCISE_GROUPS
-    : GYM_EXERCISE_GROUPS;
-  const group = catalog.find((row) => row.id === groupId);
-  return (group?.exercises ?? [])
-    .map((row) => row.key)
-    .filter((key) => key !== exerciseKey);
+  return alternativesFor(exerciseKey);
 }
 
 export function isValidSwap(fromKey: string, toKey: string): boolean {

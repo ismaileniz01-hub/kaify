@@ -788,6 +788,8 @@
   "workout.rest": "Rest",
   "workout.missed": "Missed",
   "workout.deload": "Deload",
+  "workout.start": "Start",
+  "workout.start_workout": "Start workout",
   "workout.swap": "Swap exercise",
   "workout.sets_label": "Sets",
   "workout.reps_label": "Reps",

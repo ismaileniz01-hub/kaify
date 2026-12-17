@@ -42,7 +42,51 @@
   "angle_elbow": "Elbow angle",
   "angle_shoulder": "Shoulder angle",
   "angle_hip": "Hip angle",
-  "angle_knee": "Knee angle"
+  "angle_knee": "Knee angle",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Next set",
+  "next_exercise": "Next exercise",
+  "finish_exercise": "Finish exercise",
+  "finish_workout": "Finish workout",
+  "finish_anyway": "Some sets are missing. Finish anyway",
+  "begin_exercise": "Start",
+  "resume": "Continue",
+  "swap": "Swap",
+  "instead_of": "Planned: {name}",
+  "by_hand": "Do it without the camera",
+  "by_camera": "Do it with the camera",
+  "set_done": "Set done",
+  "start_now": "Start now",
+  "more_rest": "+15 s",
+  "auto_next": "The next set starts by itself after the rest.",
+  "weight": "Weight (kg)",
+  "more": "More",
+  "less": "Less",
+  "congrats": "Well done!",
+  "all_sets": "You finished every set.",
+  "sets": "Sets",
+  "total_weight": "Total weight",
+  "best": "Your best exercise",
+  "improve": "For next time",
+  "verdict_perfect": "A great workout",
+  "verdict_strong": "A strong workout",
+  "verdict_good": "Good work",
+  "verdict_started": "Starting counts too",
+  "verdict_perfect_why": "You finished every set and your reps were clean.",
+  "verdict_strong_why": "You finished every set. Cleaner reps are the next step.",
+  "verdict_good_why": "You finished most of your workout.",
+  "verdict_started_why": "It was a short one today. Aim for one more set next time.",
+  "sending": "Sending the summary to Alex",
+  "sent": "Alex has the summary of your workout.",
+  "send_failed": "The summary was not saved. Check your connection and try again.",
+  "retry": "Try again",
+  "ask_alex": "Talk to Alex",
+  "done": "Done",
+  "kept": "Your workout stays on this device. You can continue it later today.",
+  "from_here": "From here I can check {n} of {m} points.",
+  "alex_draft": "I finished my workout. How did it go, and what should I change next time?",
+  "cam_summary": "After the workout Alex gets only a short summary: sets, reps, weight and what to correct.",
+  "any_place": "Another place works too. If I cannot see you, I will tell you."
  },
  "rules": {
   "warm_up": "Do 1-2 warm-up sets with a light weight first.",
@@ -91,8 +135,7 @@
   "fixed": "That fixed it. Keep going like this.",
   "last_two": "Two more reps.",
   "target": "Target reached. You can finish the set.",
-  "turn_side": "Turn your side to the phone.",
-  "turn_front": "Turn to face the phone."
+  "move": "I cannot see you well from here. Move the phone or yourself."
  },
  "advice": {
   "stop_and_check": "Stop here. Correct your form before the next set.",
@@ -132,6 +175,73 @@
   "deep_calves": "Deep calf muscle (soleus)",
   "heart_lungs": "Heart and lungs",
   "stabilizers": "Balance muscles"
+ },
+ "talk": {
+  "good": [
+   "Very good, just like that.",
+   "Clean rep, keep going.",
+   "Your form looks good.",
+   "Great rhythm.",
+   "That's it."
+  ],
+  "push": [
+   "Come on, you can do it.",
+   "Don't stop, almost there.",
+   "You're strong, keep going.",
+   "One more, come on."
+  ],
+  "grind": [
+   "I can see it's getting hard. Finish it.",
+   "Slower, but you're in control. Keep going.",
+   "This is where it counts. Don't stop."
+  ],
+  "half": [
+   "Halfway there, keep it up.",
+   "Half done."
+  ],
+  "posture": [
+   "Stay tall and brace your core.",
+   "Keep breathing, don't hold your breath.",
+   "Keep your shoulders relaxed.",
+   "Don't rush the way back."
+  ],
+  "extra": [
+   "You passed your target, great.",
+   "That one is a bonus.",
+   "Keep going while your form holds."
+  ],
+  "idle": [
+   "Continue when you're ready.",
+   "Take a breath, then one more."
+  ],
+  "hold": [
+   "Very good, stay still.",
+   "Hold on, it's going well.",
+   "A little longer, you can do it."
+  ],
+  "rest": [
+   "Good set. Rest now.",
+   "Set done. Catch your breath.",
+   "Nice. Have some water and rest."
+  ],
+  "rest_soon": [
+   "Ten seconds left, get ready."
+  ],
+  "set_go": [
+   "Next set. Take your place.",
+   "Rest is over. Get into position."
+  ],
+  "last_set": [
+   "Last set. Give it everything.",
+   "This is the last set, come on."
+  ],
+  "exercise_done": [
+   "Well done, this exercise is finished.",
+   "All sets done, well done."
+  ],
+  "workout_done": [
+   "Well done, the workout is finished. Great job."
+  ]
  },
  "issues": {
   "partial_depth": {

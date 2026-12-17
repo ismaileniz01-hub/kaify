@@ -5,7 +5,7 @@ import { GYM_EXERCISE_GROUPS, HOME_EXERCISE_GROUPS } from "@/lib/exercise-librar
 import { EXERCISES } from "@/lib/form-coach/exercises";
 import { getInstruction, toFormKey, type Instruction } from "@/lib/form-coach/instruction";
 import { ISSUES } from "@/lib/form-coach/issues";
-import { formTextLang, loadFormText, type FormText } from "@/lib/form-coach/load-text";
+import { formTextLang, FULL_TEXT, LIVE_TEXT, loadFormText, type FormText } from "@/lib/form-coach/load-text";
 import { PATTERNS } from "@/lib/form-coach/patterns";
 import { SIGNALS } from "@/lib/form-coach/signals";
 import { MUSCLE_IDS } from "@/lib/form-coach/types";
@@ -86,14 +86,17 @@ describe("form coach texts", () => {
   it.each(textLangs)("%s is complete", (lang) => {
     const text = textOf(lang);
     expect(shape({ ...text, exercises: {} })).toEqual(shape({ ...english, exercises: {} }));
-    expect(Object.keys(text.exercises).sort()).toEqual(Object.keys(english.exercises).sort());
+    const guides = (LIVE_TEXT as readonly string[]).includes(lang) ? [] : Object.keys(english.exercises).sort();
+    expect(Object.keys(text.exercises).sort()).toEqual(guides);
     for (const [key, exercise] of Object.entries(text.exercises)) {
       expect(exercise.setup.length, key).toBeGreaterThan(1);
       expect(exercise.steps.length, key).toBeGreaterThan(1);
       // A missing warning would hide a risk from speakers of that language.
       expect(Boolean(exercise.safety), key).toBe(Boolean(english.exercises[key].safety));
     }
-    expect(strings(text).filter((line) => !line.trim() || /[{}<>|]/.test(line))).toEqual([]);
+    const places = (line: string) => line.match(/\{\w+\}/g)?.sort() ?? [];
+    expect(strings(text).filter((line) => !line.trim() || /[{}<>|]/.test(line.replace(/\{(n|m|name)\}/g, "")))).toEqual([]);
+    for (const [id, line] of Object.entries(english.ui)) expect(places(text.ui[id as keyof typeof text.ui]), id).toEqual(places(line));
   });
 
   it("every app language loads a guide", async () => {
@@ -101,7 +104,11 @@ describe("form coach texts", () => {
       const loaded = await loadFormText(code);
       expect(loaded.lang).toBe(formTextLang(code));
       expect(loaded.text.ui.setup).toBeTruthy();
+      // Without its own guides a language shows the English ones, and says so.
+      expect(Object.keys(loaded.text.exercises)).toEqual(Object.keys(english.exercises));
+      expect(loaded.guideLang).toBe((LIVE_TEXT as readonly string[]).includes(loaded.lang) ? "en" : loaded.lang);
     }
+    expect([...FULL_TEXT, ...LIVE_TEXT].sort()).toEqual([...textLangs].sort());
     expect(textLangs.filter((lang) => formTextLang(lang as "en") !== lang)).toEqual([]);
     expect(formTextLang("es-mx")).toBe("es");
   });

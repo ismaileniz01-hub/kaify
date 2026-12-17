@@ -1,14 +1,15 @@
 import { EXERCISES, type ExerciseSpec } from "./exercises";
 import { ISSUES } from "./issues";
+import { MEASURED } from "./measured";
 import { PATTERNS, type Pattern } from "./patterns";
 import { SIGNALS } from "./signals";
 import type {
-  BreathId, CameraView, Detection, IssueId, Landmark, MuscleId, PatternMode, RepRule,
+  BreathId, CameraView, Detection, IssueId, Landmark, MuscleId, PatternId, PatternMode, RepRule,
   Severity, SignalDef, SignalId, TempoId, TrackingLevel,
 } from "./types";
 
 /** Raise when exercises, patterns, issues or limits change, so old results stay comparable. */
-export const INSTRUCTION_VERSION = 2;
+export const INSTRUCTION_VERSION = 3;
 
 /** One set of rules for every exercise: how to watch, when to speak, how to score. */
 export const SESSION_RULES = {
@@ -57,6 +58,7 @@ export type Check = { id: IssueId; severity: Severity; detect: Detection };
 export type Instruction = {
   version: number;
   key: string;
+  pattern: PatternId;
   level: TrackingLevel;
   view: CameraView;
   mode: PatternMode;
@@ -119,7 +121,16 @@ export function getInstruction(exerciseKey: string): Instruction | null {
   const key = toFormKey(exerciseKey);
   if (!Object.hasOwn(EXERCISES, key)) return null;
   const spec = EXERCISES[key];
-  const pattern: Pattern = PATTERNS[spec.pattern];
+  const base: Pattern = PATTERNS[spec.pattern];
+  const measured = MEASURED[key];
+  const pattern: Pattern = measured
+    ? {
+        ...base,
+        angle: measured.angle ?? base.angle,
+        rep: base.rep && { ...base.rep, ...measured.rep },
+        detect: { ...base.detect, ...measured.detect },
+      }
+    : base;
 
   const checks: Check[] = [];
   const notChecked: IssueId[] = [];
@@ -146,6 +157,7 @@ export function getInstruction(exerciseKey: string): Instruction | null {
   return {
     version: INSTRUCTION_VERSION,
     key,
+    pattern: spec.pattern,
     level: spec.level,
     view: spec.view,
     mode: pattern.mode,
