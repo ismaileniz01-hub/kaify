@@ -73,7 +73,7 @@ export type Limit = { below: number } | { above: number } | { outside: readonly 
 /** How the analyser decides that a mistake happened in a rep. */
 export type Detection =
   /** The rep did not get within tolerance of its `start` or `turn` value. */
-  | { by: "reach"; end: "start" | "turn" }
+  | { by: "reach"; end: "start" | "turn"; missing?: number }
   /** Seconds spent in one part of the rep. */
   | { by: "time"; part: "return" | "pause" | "rep"; limit: Limit }
   /** A measurement of a signal inside the rep, or inside one half of it. */

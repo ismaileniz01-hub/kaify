@@ -1,0 +1,683 @@
+{
+ "ui": {
+  "setup": "Forberedelse",
+  "movement": "Bevegelse",
+  "good_rep": "En god repetisjon",
+  "breathing": "Pust",
+  "tempo": "Tempo",
+  "main_muscles": "Viktigste muskler",
+  "helper_muscles": "Hjelpende muskler",
+  "mistakes": "Vanlige feil",
+  "safety": "Sikkerhet",
+  "easier": "Lettere",
+  "harder": "Tyngre",
+  "rules": "Regler for alle øvelser",
+  "not_checked": "Kameraet kan ikke sjekke dette. Følg med på det selv.",
+  "cam_start": "Sjekk formen min med kameraet",
+  "timer_start": "Start tidtakeren",
+  "cam_trial": "Dette er en testversjon og kan ta feil. Gjør noe vondt, stopp, uansett hva appen sier.",
+  "cam_private": "Bildet blir på enheten din. Ingenting tas opp eller sendes.",
+  "cam_download": "Første gang lastes omtrent 15 MB ned.",
+  "start": "Start",
+  "finish": "Avslutt settet",
+  "close": "Lukk",
+  "reps": "Repetisjoner",
+  "time": "Tid",
+  "clean_reps": "Rene repetisjoner",
+  "sound_on": "Lyd på",
+  "sound_off": "Lyd av",
+  "switch_camera": "Bytt kamera",
+  "loading": "Kameraet gjøres klart",
+  "result": "Settet ditt",
+  "again": "Ta et sett til",
+  "use_reps": "Bruk disse repetisjonene",
+  "no_issues": "Ingen feil å se i det kameraet kunne sjekke.",
+  "no_permission": "Kameraet er av. Gi tilgang i innstillingene og prøv igjen.",
+  "no_camera": "Kameraet kunne ikke åpnes. Lukk andre apper som bruker det, og prøv igjen.",
+  "load_failed": "Formsjekken kunne ikke starte. Sjekk tilkoblingen og prøv igjen.",
+  "cam_red": "Når noe er feil, blir den delen rød, og du hører hvordan du retter det.",
+  "rest": "Hvile",
+  "exact": "Mer nøyaktig sporing",
+  "exact_hint": "Følger leddene mer stabilt. Den laster ned 31 MB, så bruk wifi.",
+  "angle_elbow": "Albuevinkel",
+  "angle_shoulder": "Skuldervinkel",
+  "angle_hip": "Hoftevinkel",
+  "angle_knee": "Knevinkel",
+  "set_of": "Sett {n}/{m}",
+  "next_set": "Neste sett",
+  "next_exercise": "Neste øvelse",
+  "finish_exercise": "Avslutt øvelsen",
+  "finish_workout": "Avslutt treningen",
+  "finish_anyway": "Noen sett mangler. Avslutt likevel",
+  "begin_exercise": "Start",
+  "resume": "Fortsett",
+  "swap": "Bytt",
+  "instead_of": "Planlagt: {name}",
+  "by_hand": "Gjør det uten kamera",
+  "by_camera": "Gjør det med kamera",
+  "set_done": "Settet er ferdig",
+  "start_now": "Start nå",
+  "more_rest": "+15 s",
+  "auto_next": "Neste sett starter av seg selv etter hvilen.",
+  "weight": "Vekt (kg)",
+  "more": "Mer",
+  "less": "Mindre",
+  "congrats": "Godt jobbet!",
+  "all_sets": "Du har gjort alle settene.",
+  "sets": "Sett",
+  "total_weight": "Total vekt",
+  "best": "Din beste øvelse",
+  "improve": "Til neste gang",
+  "verdict_perfect": "En fantastisk økt",
+  "verdict_strong": "En sterk økt",
+  "verdict_good": "Bra jobbet",
+  "verdict_started": "Å begynne teller også",
+  "verdict_perfect_why": "Du gjorde alle settene, og repetisjonene var rene.",
+  "verdict_strong_why": "Du gjorde alle settene. Neste steg er renere repetisjoner.",
+  "verdict_good_why": "Du gjorde det meste av økten.",
+  "verdict_started_why": "Det ble kort i dag. Prøv ett sett til neste gang.",
+  "sending": "Oppsummeringen sendes til Alex",
+  "sent": "Alex har oppsummeringen av økten din.",
+  "send_failed": "Oppsummeringen ble ikke lagret. Sjekk tilkoblingen og prøv igjen.",
+  "retry": "Prøv igjen",
+  "ask_alex": "Snakk med Alex",
+  "done": "Ferdig",
+  "kept": "Økten blir på denne enheten. Du kan fortsette senere i dag.",
+  "from_here": "Herfra kan jeg sjekke {n} av {m} punkter.",
+  "alex_draft": "Jeg er ferdig med økten. Hvordan gikk det, og hva bør jeg endre neste gang?",
+  "cam_summary": "Etter økten får Alex bare en kort oppsummering: sett, repetisjoner, vekt og hva du kan forbedre.",
+  "any_place": "Et annet sted går også bra. Ser jeg deg ikke, sier jeg ifra.",
+  "replay_wrong": "Slik gjorde du det.",
+  "replay_best": "Din reneste repetisjon.",
+  "replay_note": "En tegning, ikke en video.",
+  "one_side": "Sett den på samme side som armen som jobber."
+ },
+ "rules": {
+  "warm_up": "Ta først 1-2 oppvarmingssett med lett vekt.",
+  "weight": "Velg en vekt der formen holder til siste repetisjon.",
+  "range": "Bruk det største bevegelsesutslaget du har kontroll på.",
+  "pain": "Stopp med en gang ved skarp smerte, nummenhet, svimmelhet eller brystsmerter.",
+  "pressure": "Har du høyt blodtrykk eller hjerteproblemer, hold aldri pusten, og spør lege først."
+ },
+ "breath": {
+  "push": "Pust ut når du presser, og inn når du går tilbake.",
+  "pull": "Pust ut når du trekker, og inn når du går tilbake.",
+  "effort": "Pust ut i den tunge delen, og inn når du går tilbake.",
+  "steady": "Pust jevnt. Ikke hold pusten.",
+  "brace": "Pust inn og stram magen før repetisjonen. Pust ut etter det tyngste punktet."
+ },
+ "tempo": {
+  "controlled": "1-2 sekunder på den tunge delen, 2-3 sekunder tilbake.",
+  "jump": "Raskt opp, myk landing. Finn balansen før neste repetisjon.",
+  "hold": "Hold stille. Stopp når formen blir dårligere.",
+  "slow": "Sakte og uten stopp, 4-6 sekunder per repetisjon.",
+  "rhythm": "Så raskt du kan mens hofter og rygg er i ro.",
+  "walk": "Korte, like steg. Ikke skynd deg.",
+  "climb": "Stopp etter hvert steg og finn balansen."
+ },
+ "view": {
+  "side": "Sett telefonen ved siden av deg, i hoftehøyde, 2-3 meter unna.",
+  "front": "Sett telefonen foran deg, i brysthøyde, 2-3 meter unna.",
+  "diagonal": "Sett telefonen på skrå foran deg, i hoftehøyde, 2-3 meter unna.",
+  "back": "Sett telefonen bak deg, i brysthøyde, 2-3 meter unna.",
+  "head": "Sett telefonen bak hodet, litt høyere enn benken, 2 meter unna.",
+  "above": "Sett telefonen høyt, så den ser ned på deg."
+ },
+ "level": {
+  "full": "Teller repetisjonene og sjekker formen.",
+  "partial": "Teller repetisjonene og sjekker en del av formen.",
+  "count": "Teller repetisjonene og sjekker utslag og tempo. Apparatet skjuler resten av kroppen.",
+  "timer": "Tar bare tiden. Kameraet kan ikke vurdere denne øvelsen."
+ },
+ "status": {
+  "step_back": "Gå bakover til hele kroppen vises.",
+  "too_dark": "Det er for mørkt. Skru på mer lys.",
+  "one_person": "Jeg følger bare deg. Har jeg valgt en annen, trykk på deg selv på skjermen.",
+  "hold_still": "Stå stille i startstillingen.",
+  "begin": "Klar. Du kan begynne.",
+  "lost": "Jeg ser deg ikke godt. Tellingen er på pause.",
+  "fixed": "Det er bedre. Fortsett slik.",
+  "last_two": "To repetisjoner til.",
+  "target": "Målet er nådd. Du kan avslutte settet.",
+  "move": "Jeg ser deg ikke godt herfra. Flytt telefonen eller deg selv."
+ },
+ "advice": {
+  "stop_and_check": "Stopp her. Rett på formen før neste sett.",
+  "lighten": "Ta mindre vekt i neste sett.",
+  "fix_one_thing": "Behold vekten og jobb med dette ene punktet i neste sett.",
+  "keep": "Bra sett. Gjør det neste likt.",
+  "progress": "Rent sett. Det neste kan være litt tyngre.",
+  "not_enough_data": "Kameraet så for lite til å vurdere dette settet."
+ },
+ "muscle": {
+  "chest": "Bryst",
+  "upper_chest": "Øvre bryst",
+  "lower_chest": "Nedre bryst",
+  "front_delts": "Fremre skuldre",
+  "side_delts": "Siden av skuldrene",
+  "rear_delts": "Bakre skuldre",
+  "shoulders": "Skuldre",
+  "rotator_cuff": "Rotatorcuffen",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Underarmer",
+  "grip": "Grep",
+  "lats": "Brede ryggmuskel",
+  "mid_back": "Midten av ryggen",
+  "upper_back": "Øvre rygg",
+  "traps": "Trapesmuskelen",
+  "lower_back": "Korsryggen",
+  "abs": "Magemuskler",
+  "obliques": "Skrå magemuskler",
+  "glutes": "Rumpe",
+  "side_glutes": "Utsiden av hoftene",
+  "quads": "Forside lår",
+  "hamstrings": "Bakside lår",
+  "inner_thighs": "Innside lår",
+  "hip_flexors": "Hofteleddsbøyere",
+  "calves": "Legger",
+  "deep_calves": "Dyp leggmuskel (soleus)",
+  "heart_lungs": "Hjerte og lunger",
+  "stabilizers": "Balansemuskler"
+ },
+ "talk": {
+  "good": [
+   "Veldig bra, akkurat sånn.",
+   "Ren repetisjon, fortsett.",
+   "Formen ser bra ut.",
+   "Fin rytme.",
+   "Der satt den."
+  ],
+  "push": [
+   "Kom igjen, du klarer det.",
+   "Ikke stopp, du er nesten der.",
+   "Du er sterk, fortsett.",
+   "Én til, kom igjen."
+  ],
+  "grind": [
+   "Jeg ser at det blir tungt. Fullfør.",
+   "Saktere, men med kontroll. Fortsett.",
+   "Det er nå det teller. Ikke stopp."
+  ],
+  "half": [
+   "Du er halvveis, hold ut.",
+   "Halvparten er gjort."
+  ],
+  "posture": [
+   "Hold deg rett og stram magen.",
+   "Pust, ikke hold pusten.",
+   "Slapp av i skuldrene.",
+   "Ikke skynd deg på vei tilbake."
+  ],
+  "extra": [
+   "Du er over målet, strålende.",
+   "Den er bonus.",
+   "Fortsett så lenge formen holder."
+  ],
+  "idle": [
+   "Fortsett når du er klar.",
+   "Trekk pusten, så én til."
+  ],
+  "hold": [
+   "Veldig bra, hold stille.",
+   "Hold ut, det går bra.",
+   "Litt til, du klarer det."
+  ],
+  "rest": [
+   "Bra sett. Hvil nå.",
+   "Settet er ferdig. Hent pusten.",
+   "Fint. Drikk litt vann og hvil."
+  ],
+  "rest_soon": [
+   "Ti sekunder igjen, gjør deg klar."
+  ],
+  "set_go": [
+   "Neste sett. Ta plassen din.",
+   "Hvilen er over. Gjør deg klar."
+  ],
+  "last_set": [
+   "Siste sett. Gi alt.",
+   "Dette er siste sett, kom igjen."
+  ],
+  "exercise_done": [
+   "Godt jobbet, øvelsen er ferdig.",
+   "Alle settene er gjort, godt jobbet."
+  ],
+  "workout_done": [
+   "Gratulerer, økten er ferdig. Fantastisk jobbet."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Du går ikke langt nok ned",
+   "why": "Delen der muskelen strekkes, mangler.",
+   "cue": "Gå litt lenger ned."
+  },
+  "partial_top": {
+   "what": "Du stopper for tidlig",
+   "why": "Muskelen strammes ikke helt.",
+   "cue": "Fullfør bevegelsen."
+  },
+  "partial_pull": {
+   "what": "Du trekker ikke langt nok",
+   "why": "Skulderbladene samles ikke.",
+   "cue": "Trekk litt lenger."
+  },
+  "heel_not_low": {
+   "what": "Hælene går ikke langt nok ned",
+   "why": "Leggen strekkes ikke, og den delen teller mest.",
+   "cue": "La hælene synke dypere."
+  },
+  "no_full_stretch": {
+   "what": "Du går ikke helt tilbake",
+   "why": "Delen der muskelen strekkes, mangler.",
+   "cue": "Gå tilbake til armene er strake."
+  },
+  "arms_not_straight": {
+   "what": "Armene blir ikke strake",
+   "why": "Den tyngste delen av bevegelsen mangler.",
+   "cue": "Strekk armene helt ut."
+  },
+  "hips_not_open": {
+   "what": "Hoftene strekkes ikke helt",
+   "why": "Rumpa strammes ikke helt.",
+   "cue": "Press hoftene lenger frem og stram rumpa."
+  },
+  "knee_drive_short": {
+   "what": "Kneet kommer ikke langt nok frem",
+   "why": "Magen gjør bare halve jobben.",
+   "cue": "Trekk kneet nærmere brystet."
+  },
+  "holds_too_high": {
+   "what": "Du sitter for høyt",
+   "why": "Lårene bærer mindre.",
+   "cue": "Senk deg litt."
+  },
+  "drops_fast": {
+   "what": "Du går for fort tilbake",
+   "why": "Musklene hviler, og leddene tar støtet.",
+   "cue": "Gå saktere tilbake."
+  },
+  "rushes": {
+   "what": "Du beveger deg for fort",
+   "why": "Farten gjør jobben i stedet for musklene.",
+   "cue": "Senk farten og ha kontroll."
+  },
+  "no_pause": {
+   "what": "Du tar ikke pause",
+   "why": "Muskelen strammes ikke helt.",
+   "cue": "Ta en kort pause på slutten."
+  },
+  "bounces": {
+   "what": "Stangen spretter på brystet",
+   "why": "Du mister kontrollen, og ribbeina tar støtet.",
+   "cue": "Ta en kort pause på brystet."
+  },
+  "hips_sag": {
+   "what": "Hoftene synker",
+   "why": "Korsryggen bærer vekten i stedet for magen.",
+   "cue": "Stram magen og løft hoftene."
+  },
+  "hips_high": {
+   "what": "Hoftene er for høye",
+   "why": "Mage og bryst jobber mindre.",
+   "cue": "Senk hoftene til en rett linje."
+  },
+  "hips_drop": {
+   "what": "Hoftene synker",
+   "why": "Vekten flyttes fra skuldrene til brystet.",
+   "cue": "Hold hoftene høyt."
+  },
+  "body_breaks": {
+   "what": "Kroppen knekker i hoftene",
+   "why": "Hoftene svinger i stedet for at ryggen trekker.",
+   "cue": "Beveg kroppen som en helhet."
+  },
+  "torso_swings": {
+   "what": "Du svinger overkroppen",
+   "why": "Farten løfter vekten, og korsryggen belastes.",
+   "cue": "Hold kroppen stille. Ta mindre vekt om nødvendig."
+  },
+  "torso_rises": {
+   "what": "Overkroppen reiser seg",
+   "why": "Bein og korsrygg tar over.",
+   "cue": "Hold samme vinkel i overkroppen."
+  },
+  "torso_turns": {
+   "what": "Kroppen vrir seg",
+   "why": "Vridningen erstatter jobben til muskelen.",
+   "cue": "Hold bryst og hofter rett."
+  },
+  "leans_back": {
+   "what": "Du lener deg bakover",
+   "why": "Korsryggen presses sammen.",
+   "cue": "Stram rumpe og mage og stå rett."
+  },
+  "leans_sideways": {
+   "what": "Du lener deg til siden",
+   "why": "Den ene siden av ryggen bærer vekten.",
+   "cue": "Hold skuldrene i samme høyde."
+  },
+  "chest_drops": {
+   "what": "Brystet faller frem",
+   "why": "Vekten flyttes til korsryggen.",
+   "cue": "Hold brystet oppe."
+  },
+  "hips_rise_first": {
+   "what": "Hoftene løftes først",
+   "why": "Ryggen må løfte vekten alene.",
+   "cue": "Løft bryst og hofter samtidig."
+  },
+  "overextends_top": {
+   "what": "Du lener deg bakover på toppen",
+   "why": "Korsryggen presses sammen.",
+   "cue": "Bare stå rett. Ikke len deg bakover."
+  },
+  "lifts_too_high": {
+   "what": "Du løfter for høyt",
+   "why": "Korsryggen presses sammen.",
+   "cue": "Løft lavere og med kontroll."
+  },
+  "hips_lift": {
+   "what": "Hoftene slipper puten",
+   "why": "Korsryggen svaier og bærer vekten.",
+   "cue": "Press hoftene mot puten."
+  },
+  "hips_move": {
+   "what": "Hoftene beveger seg",
+   "why": "Hoftene gjør jobben til magen.",
+   "cue": "Hold hoftene stille og rull sammen magen."
+  },
+  "leaves_pad": {
+   "what": "Du slipper puten",
+   "why": "Du mister støtten, og korsryggen hjelper til.",
+   "cue": "Hold deg presset mot puten."
+  },
+  "hip_bends": {
+   "what": "Hoftene bøyes",
+   "why": "Magen mister spenningen.",
+   "cue": "Hold kroppen i én linje."
+  },
+  "back_off_wall": {
+   "what": "Ryggen slipper veggen",
+   "why": "Du mister støtten.",
+   "cue": "Press ryggen mot veggen."
+  },
+  "back_rounds": {
+   "what": "Ryggen blir rund",
+   "why": "Belastningen på ryggraden øker.",
+   "cue": "Stopp, ta mindre vekt og rett ut ryggen."
+  },
+  "back_arches": {
+   "what": "Korsryggen svaier",
+   "why": "Korsryggen bærer vekten.",
+   "cue": "Stram magen og trekk ribbeina ned."
+  },
+  "low_back_lifts": {
+   "what": "Korsryggen slipper gulvet",
+   "why": "Hoftemusklene drar i ryggraden.",
+   "cue": "Press korsryggen ned og hold beina høyere."
+  },
+  "pelvis_tucks": {
+   "what": "Hoftene ruller opp fra puten",
+   "why": "Korsryggen rundes under vekten.",
+   "cue": "Ikke gå så dypt."
+  },
+  "elbows_flare": {
+   "what": "Albuene peker ut",
+   "why": "Skuldrene bærer mer.",
+   "cue": "Før albuene nærmere kroppen."
+  },
+  "elbows_drop": {
+   "what": "Albuene synker",
+   "why": "Det blir en vanlig roing.",
+   "cue": "Hold albuene i skulderhøyde."
+  },
+  "elbow_bends": {
+   "what": "Vinkelen i albuene endrer seg",
+   "why": "Armene tar over.",
+   "cue": "Hold samme bøy i albuene."
+  },
+  "elbow_drifts": {
+   "what": "Overarmene beveger seg",
+   "why": "Skuldrene tar over.",
+   "cue": "Hold overarmene stille."
+  },
+  "arm_leaves_pad": {
+   "what": "Overarmen slipper puten",
+   "why": "Skulder og rygg hjelper til.",
+   "cue": "Press overarmen mot puten."
+  },
+  "arms_bend": {
+   "what": "Armene bøyes",
+   "why": "Biceps trekker i stedet for trapesmuskelen.",
+   "cue": "Hold armene strake."
+  },
+  "shrugs": {
+   "what": "Du trekker opp skuldrene",
+   "why": "Nakkemusklene tar over.",
+   "cue": "Senk skuldrene, bort fra ørene."
+  },
+  "above_shoulder": {
+   "what": "Du løfter over skulderhøyde",
+   "why": "Det blir mindre plass i skulderleddet.",
+   "cue": "Stopp i skulderhøyde."
+  },
+  "hand_above_elbow": {
+   "what": "Hendene er høyere enn albuene",
+   "why": "Vekten flyttes til forsiden av skuldrene.",
+   "cue": "La albuene lede."
+  },
+  "shoulder_too_deep": {
+   "what": "Du går for dypt",
+   "why": "Forsiden av skulderen strekkes for mye.",
+   "cue": "Ikke gå så langt ned."
+  },
+  "arms_too_far_back": {
+   "what": "Armene går for langt bak",
+   "why": "Forsiden av skulderen strekkes for mye.",
+   "cue": "Stopp i skulderhøyde."
+  },
+  "uneven_arms": {
+   "what": "Armene beveger seg ulikt",
+   "why": "Den ene siden jobber mer.",
+   "cue": "Beveg begge armene samtidig."
+  },
+  "support_arm_bends": {
+   "what": "Støttearmen bøyes",
+   "why": "Det blir en vanlig armheving.",
+   "cue": "Strekk den andre armen."
+  },
+  "hands_too_far_up": {
+   "what": "Hendene er for langt frem",
+   "why": "Skuldre og håndledd belastes.",
+   "cue": "Sett hendene under brystet."
+  },
+  "hands_too_narrow": {
+   "what": "Hendene er for tett sammen",
+   "why": "Håndledd og albuer belastes.",
+   "cue": "Sett hendene i skulderbredde."
+  },
+  "shoulders_behind_hands": {
+   "what": "Skuldrene er ikke over hendene",
+   "why": "Skuldrene mister belastningen.",
+   "cue": "Før skuldrene over hendene."
+  },
+  "pulls_too_high": {
+   "what": "Du trekker for høyt",
+   "why": "Nakke og armer jobber i stedet for ryggen.",
+   "cue": "Trekk albuene mot hoftene."
+  },
+  "bar_too_high": {
+   "what": "Stangen lander for høyt",
+   "why": "Forsiden av skuldrene belastes.",
+   "cue": "Senk stangen til nedre bryst."
+  },
+  "bar_drifts": {
+   "what": "Vekten kommer bort fra kroppen",
+   "why": "Belastningen på rygg og skuldre øker.",
+   "cue": "Hold vekten nær kroppen."
+  },
+  "behind_neck": {
+   "what": "Du trekker bak nakken",
+   "why": "Skuldre og nakke er utsatt.",
+   "cue": "Trekk mot øvre bryst, foran deg."
+  },
+  "arms_swing": {
+   "what": "Du svinger armene",
+   "why": "Armene gir fart, og magen hviler.",
+   "cue": "Hold armene stille."
+  },
+  "arms_only": {
+   "what": "Bare armene beveger seg",
+   "why": "De skrå magemusklene jobber ikke.",
+   "cue": "Vri skuldrene også."
+  },
+  "rotation_missing": {
+   "what": "Du fullfører ikke vridningen",
+   "why": "En del av skulderen jobber ikke.",
+   "cue": "Vri hendene helt."
+  },
+  "rolls_shoulders": {
+   "what": "Du ruller skuldrene",
+   "why": "Leddet slites uten nytte.",
+   "cue": "Løft rett opp."
+  },
+  "shoulders_forward": {
+   "what": "Skuldrene faller frem",
+   "why": "Bryst og øvre rygg mister spenningen.",
+   "cue": "Løft brystet og hold skuldrene bak."
+  },
+  "wrist_bends": {
+   "what": "Håndleddene bøyes bakover",
+   "why": "Håndleddene belastes.",
+   "cue": "Hold håndleddene rette."
+  },
+  "forearm_tilts": {
+   "what": "Albuene er ikke under håndleddene",
+   "why": "Vekten drar albuer og skuldre til siden.",
+   "cue": "Hold albuene under håndleddene."
+  },
+  "forearm_lifts": {
+   "what": "Underarmen løftes",
+   "why": "Overarmen hjelper til.",
+   "cue": "Hold underarmen nede."
+  },
+  "hands_touch_floor": {
+   "what": "Hendene berører gulvet",
+   "why": "Musklene får hvile.",
+   "cue": "Hold hendene over gulvet."
+  },
+  "weights_clash": {
+   "what": "Manualene kolliderer",
+   "why": "Du kan miste kontrollen.",
+   "cue": "Stopp rett før de møtes."
+  },
+  "weak_pinch": {
+   "what": "Du holder med håndflaten",
+   "why": "Fingre og tommel jobber ikke.",
+   "cue": "Klem med fingertuppene, og bruk alle fingrene."
+  },
+  "neck_off_line": {
+   "what": "Hodet er ikke på linje",
+   "why": "Nakken belastes.",
+   "cue": "Hold nakken lang, på linje med ryggen."
+  },
+  "pulls_neck": {
+   "what": "Du drar i nakken",
+   "why": "Nakken belastes.",
+   "cue": "Ha avstand mellom hake og bryst."
+  },
+  "knees_cave": {
+   "what": "Knærne faller innover",
+   "why": "Kneleddet belastes fra siden.",
+   "cue": "Press knærne utover, på linje med tærne."
+  },
+  "knee_caves": {
+   "what": "Kneet faller innover",
+   "why": "Kneleddet belastes fra siden.",
+   "cue": "Hold kneet på linje med tærne."
+  },
+  "knees_past_toes": {
+   "what": "Knærne er for langt frem",
+   "why": "Trykket på forsiden av knærne øker.",
+   "cue": "Flytt føttene litt frem."
+  },
+  "knee_locks": {
+   "what": "Du låser knærne",
+   "why": "Vekten flyttes fra muskelen til leddet.",
+   "cue": "Hold knærne lett bøyd."
+  },
+  "knee_angle_changes": {
+   "what": "Knærne bøyes for mye",
+   "why": "Det blir et knebøy.",
+   "cue": "Hold knærne stille og skyv hoftene bakover."
+  },
+  "knees_bend": {
+   "what": "Knærne bøyes",
+   "why": "Lårene tar over.",
+   "cue": "Hold beina strake."
+  },
+  "support_leg_bends": {
+   "what": "Det andre beinet bøyes",
+   "why": "Du mister strekken og balansen.",
+   "cue": "Hold det andre beinet strakt."
+  },
+  "heels_lift": {
+   "what": "Hælene løftes",
+   "why": "Du tipper frem, og knærne belastes.",
+   "cue": "Press hælene i gulvet."
+  },
+  "stiff_landing": {
+   "what": "Du lander på stive bein",
+   "why": "Leddene tar støtet.",
+   "cue": "Bøy knærne og land mykt."
+  },
+  "step_length_off": {
+   "what": "Steglengden er feil",
+   "why": "Et kort steg belaster kneet, et langt lysken.",
+   "cue": "Juster steget."
+  },
+  "stance_too_wide": {
+   "what": "Føttene står for bredt",
+   "why": "Lyske og hofter belastes.",
+   "cue": "Sett føttene litt nærmere hverandre."
+  },
+  "kicks_too_big": {
+   "what": "Du sparker for stort",
+   "why": "Korsryggen begynner å bevege seg.",
+   "cue": "Gjør mindre spark."
+  },
+  "hips_far_from_bench": {
+   "what": "Hoftene kommer bort fra benken",
+   "why": "Skuldrene tvinges lenger bak.",
+   "cue": "Hold deg nær benken."
+  },
+  "no_hip_curl": {
+   "what": "Bare beina beveger seg",
+   "why": "Hoftemusklene gjør jobben til magen.",
+   "cue": "Rull opp hoftene på toppen."
+  },
+  "step_too_crossed": {
+   "what": "Du krysser beinet for langt",
+   "why": "Kne og hofte vris.",
+   "cue": "Kryss litt mindre."
+  },
+  "feet_too_early": {
+   "what": "Føttene flyttes for tidlig",
+   "why": "Vekten lander på skuldrene før armene er klare.",
+   "cue": "Press først, flytt så føttene."
+  },
+  "lifts_with_back": {
+   "what": "Du løfter med ryggen",
+   "why": "Korsryggen belastes plutselig.",
+   "cue": "Bøy knærne og løft med beina."
+  },
+  "too_heavy": {
+   "what": "Vekten er for tung",
+   "why": "Senen på utsiden av albuen belastes.",
+   "cue": "Velg en lettere vekt."
+  }
+ },
+ "exercises": {}
+}

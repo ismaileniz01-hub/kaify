@@ -86,7 +86,11 @@
   "from_here": "From here I can check {n} of {m} points.",
   "alex_draft": "I finished my workout. How did it go, and what should I change next time?",
   "cam_summary": "After the workout Alex gets only a short summary: sets, reps, weight and what to correct.",
-  "any_place": "Another place works too. If I cannot see you, I will tell you."
+  "any_place": "Another place works too. If I cannot see you, I will tell you.",
+  "replay_wrong": "This is how you did it.",
+  "replay_best": "Your cleanest rep.",
+  "replay_note": "A drawing, not a video.",
+  "one_side": "Put it on the side of the arm that works."
  },
  "rules": {
   "warm_up": "Do 1-2 warm-up sets with a light weight first.",
@@ -128,7 +132,7 @@
  "status": {
   "step_back": "Step back until your whole body is in the picture.",
   "too_dark": "It is too dark. Turn on more light.",
-  "one_person": "Only one person should be in the picture.",
+  "one_person": "I only follow you. If I picked someone else, tap yourself on the screen.",
   "hold_still": "Stand still in the start position.",
   "begin": "Ready. You can begin.",
   "lost": "I cannot see you well. Counting is paused.",

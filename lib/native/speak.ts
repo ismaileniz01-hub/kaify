@@ -18,7 +18,7 @@ export async function loadNativeVoice(lang: string): Promise<NativeVoice | null>
     const { Capacitor, registerPlugin } = await import("@capacitor/core");
     if (!Capacitor.isPluginAvailable("Speak")) return null;
     const plugin = registerPlugin<SpeakPlugin>("Speak");
-    const { value } = await plugin.prepare({ lang });
+    const { value } = await plugin.prepare({ lang: lang === "no" ? "nb-NO" : lang });
     if (!value) return null;
     return {
       say: (text, urgent) => void plugin.speak({ text, urgent }).catch(() => undefined),

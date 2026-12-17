@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { SwitchCamera, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Flame, SwitchCamera, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { isRtlLang } from "@/lib/lang-context";
 import { clock } from "@/lib/training/workout-run";
 import { fill } from "@/lib/form-coach/load-text";
+import { WORKS_ONE_SIDE } from "@/lib/form-coach/places";
+import type { Take } from "@/lib/form-coach/takes";
 import { createTalker } from "@/lib/form-coach/talk";
 import type { SetResult } from "@/lib/form-coach/types";
+import { SetResultView } from "./SetResultView";
 import { useCoachVoice, type CoachVoice } from "./useCoachVoice";
 import { useFormCamera } from "./useFormCamera";
 
@@ -48,99 +51,21 @@ type Props = {
 /** How long an encouraging line stays on the screen. */
 const LINE_MS = 3_500;
 const TALK_MS = 400;
+/** "I cannot see you" and the like must last this long before they are shown and said. */
+const STEADY_MS = 700;
+/** The same hint is not spoken again before this. */
+const SAY_AGAIN_MS = 9_000;
+/** From this many clean reps in a row on, the row is shown. */
+const STREAK_FROM = 3;
 
-
-/** Time since the set ended, so the next one does not start too early. */
-function useSecondsSince(start: number): number {
-  const [seconds, setSeconds] = useState(0);
+/** A value once it has stayed the same for a moment, so nothing flashes up or is said for a blink. */
+function useSteady<T>(value: T, ms: number): T {
+  const [steady, setSteady] = useState(value);
   useEffect(() => {
-    const id = setInterval(() => setSeconds(Math.floor((Date.now() - start) / 1000)), 250);
-    return () => clearInterval(id);
-  }, [start]);
-  return seconds;
-}
-
-function ResultView({ guide, result, hasRest }: { guide: LoadedGuide; result: SetResult; hasRest: boolean }) {
-  const { ui, issues, advice } = guide.text;
-  const [endedAt] = useState(() => Date.now());
-  const rest = useSecondsSince(endedAt);
-  const isReps = guide.instruction.mode === "reps" && result.level !== "timer";
-  const enoughData = result.advice !== "not_enough_data";
-  // With no check left, only the count is known, so the set is not called good or clean.
-  const judged =
-    result.level !== "timer" && enoughData && guide.instruction.checks.some(({ id }) => !result.notChecked.includes(id));
-  return (
-    <div className="fc-result">
-      <dl className="fc-figures">
-        {isReps ? (
-          <div>
-            <dt className="ink-meta">{ui.reps}</dt>
-            <dd>{result.reps.counted}</dd>
-          </div>
-        ) : null}
-        {isReps && judged ? (
-          <div>
-            <dt className="ink-meta">{ui.clean_reps}</dt>
-            <dd>{result.reps.clean}</dd>
-          </div>
-        ) : null}
-        {isReps && enoughData && result.angle ? (
-          <div>
-            <dt className="ink-meta">{ui[`angle_${result.angle.joint}`]}</dt>
-            <dd dir="ltr">
-              {result.angle.low}°–{result.angle.high}°
-            </dd>
-          </div>
-        ) : null}
-        <div>
-          <dt className="ink-meta">{ui.time}</dt>
-          <dd>{clock(result.seconds)}</dd>
-        </div>
-        {hasRest ? (
-          <div>
-            <dt className="ink-meta">{ui.rest}</dt>
-            <dd>{clock(rest)}</dd>
-          </div>
-        ) : null}
-      </dl>
-      {isReps && judged ? (
-        <ol className="fc-marks" aria-hidden>
-          {result.marks.map((isClean, i) => (
-            <li key={i} data-clean={isClean} />
-          ))}
-        </ol>
-      ) : null}
-      {result.level === "timer" || (enoughData && !judged) ? null : <p className="fc-advice">{advice[result.advice]}</p>}
-      {result.issues.map(({ id, reps }) => (
-        <section key={id} className="fc-issue">
-          <h3 className="ink-heading">
-            {issues[id].what}
-            {isReps ? (
-              <span className="ink-meta">
-                {ui.reps}: {reps}/{result.reps.counted}
-              </span>
-            ) : null}
-          </h3>
-          <p>{issues[id].why}</p>
-          <p className="fc-issue__cue">{issues[id].cue}</p>
-        </section>
-      ))}
-      {judged && result.issues.length === 0 ? <p>{ui.no_issues}</p> : null}
-      {result.notChecked.length > 0 ? (
-        <section>
-          <p>{ui.not_checked}</p>
-          <ul className="fc-unchecked">
-            {result.notChecked.map((id) => (
-              <li key={id}>
-                <b>{issues[id].what}</b>
-                {issues[id].cue}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
-    </div>
-  );
+    const id = setTimeout(() => setSteady(value), ms);
+    return () => clearTimeout(id);
+  }, [value, ms]);
+  return steady;
 }
 
 export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, onClose, onUseReps, series }: Props) {
@@ -157,8 +82,10 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
   const [seconds, setSeconds] = useState(0);
   const [spoken, setSpoken] = useState<string | null>(null);
   const target = isReps ? targetReps : 0;
-  const deliver = (measured: SetResult) => {
+  const [takes, setTakes] = useState<Take[]>([]);
+  const deliver = (measured: SetResult, recorded: Take[] = []) => {
     setResult(measured);
+    setTakes(recorded);
     // A set that never began is not a set.
     if (isReps ? measured.reps.counted > 0 : measured.seconds > 2) series?.onSet(measured);
   };
@@ -179,11 +106,14 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
       ? text.exercises[instruction.textKey].good
       : issues.partial_top.cue;
   const hint = live?.tooShort ? wholeRep : null;
-  const notice = !live
+  const noticed = !live
     ? null
     : live.tooDark && live.phase === "waiting"
       ? "too_dark"
       : live.status;
+  const steadyNotice = useSteady(noticed, STEADY_MS);
+  // "Ready, begin" must not come late, and nothing old may stay.
+  const notice = noticed === "begin" || noticed === null ? noticed : noticed === steadyNotice ? noticed : null;
   // "Move" alone leaves the question where to.
   const noticeLine = notice === null ? null : notice === "move" ? `${status.move} ${text.view[instruction.view]}` : status[notice];
   const reps = live?.reps ?? 0;
@@ -208,6 +138,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
                 ? { kind: "good", line: spoken }
                 : null;
 
+  const isWhoShown = live !== null && live.isCrowded && live.reps === 0;
   const cue = live?.cue ?? null;
   const cueCount = live?.cueCount ?? 0;
   const praiseCount = live?.praiseCount ?? 0;
@@ -238,8 +169,12 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
     if (hint) voice.current?.correction(hint);
   }, [hint, voice]);
 
+  const told = useRef({ line: "", t: -Infinity });
   useEffect(() => {
-    if (noticeLine) voice.current?.status(noticeLine);
+    const t = performance.now();
+    if (!noticeLine || (told.current.line === noticeLine && t - told.current.t < SAY_AGAIN_MS)) return;
+    told.current = { line: noticeLine, t };
+    voice.current?.status(noticeLine);
   }, [noticeLine, voice]);
 
   // Encouragement in the silence between the corrections.
@@ -283,6 +218,18 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
     const total = Math.round((Date.now() - (timerStart ?? Date.now())) / 1000);
     setTimerStart(null);
     deliver(summarizeSet(instruction, { units: [], seconds: total, tempo: null, visibility: 0 }));
+  };
+
+  /** Somebody else was chosen: a tap says who trains. */
+  const tap = (event: MouseEvent<HTMLDivElement>) => {
+    const picture = video.current;
+    if (!picture?.videoWidth || !live || live.reps > 0) return;
+    const frame = event.currentTarget.getBoundingClientRect();
+    const scale = Math.min(frame.width / picture.videoWidth, frame.height / picture.videoHeight);
+    const across = (event.clientX - frame.left - frame.width / 2) / (picture.videoWidth * scale);
+    const down = (event.clientY - frame.top - frame.height / 2) / (picture.videoHeight * scale);
+    if (Math.abs(across) > 0.5 || Math.abs(down) > 0.5) return;
+    camera.pick({ x: 0.5 + (camera.facing === "user" ? -across : across), y: 0.5 + down });
   };
 
   const go = series?.go ?? 0;
@@ -331,19 +278,39 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
         </header>
 
         {/* Stays mounted: the camera needs the element before the picture is shown. */}
-        <div className="fc__stage" hidden={stage === "idle"} data-mirrored={camera.facing === "user"}>
+        <div className="fc__stage" hidden={stage === "idle"} data-mirrored={camera.facing === "user"} onClick={tap}>
           <video ref={video} className="fc__video" playsInline muted />
           <canvas ref={overlay} className="fc__overlay" aria-hidden />
           {stage === "loading" ? <p className="fc__loading" role="status">{ui.loading}</p> : null}
           {live ? (
             <>
               <div className="fc__tint" data-on={live.lines.length > 0} aria-hidden />
+              {target ? (
+                <div className="fc__bar" aria-hidden>
+                  <span style={{ transform: `scaleX(${Math.min(1, reps / target)})` }} />
+                </div>
+              ) : null}
               <p className="fc__count" aria-hidden>
-                {isReps ? live.reps : clock(live.seconds)}
+                {isReps ? (
+                  <span key={live.reps} className="fc__pop">
+                    {live.reps}
+                  </span>
+                ) : (
+                  clock(live.seconds)
+                )}
                 {target ? <small>/{target}</small> : null}
                 {!isReps && targetSeconds ? <small>/{clock(targetSeconds)}</small> : null}
               </p>
-              {live.checking && live.checking.can < live.checking.all ? (
+              {isReps && live.cleanInARow >= STREAK_FROM ? (
+                <p className="fc__streak" aria-label={`${ui.clean_reps}: ${live.cleanInARow}`}>
+                  <Flame aria-hidden />
+                  <span key={live.cleanInARow} className="fc__pop">
+                    {live.cleanInARow}
+                  </span>
+                </p>
+              ) : null}
+              {isWhoShown ? <p className="fc__who">{status.one_person}</p> : null}
+              {!isWhoShown && live.checking && live.checking.can < live.checking.all ? (
                 <p className="fc__seen">{fill(ui.from_here, { n: live.checking.can, m: live.checking.all })}</p>
               ) : null}
               <p className="fc__message" role="status" data-kind={message?.kind}>
@@ -366,7 +333,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
             {camera.error ? <InlineAlert variant="error" message={ui[camera.error]} /> : null}
             {series ? (result ? series.after : series.before) : null}
             {result ? (
-              <ResultView guide={guide} result={result} hasRest={!series} />
+              <SetResultView guide={guide} result={result} takes={takes} hasRest={!series} />
             ) : (
               <ul className="fc-intro">
                 {isTimer ? (
@@ -374,7 +341,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
                 ) : (
                   <>
                     <li>
-                      {text.view[instruction.view]} {ui.any_place}
+                      {text.view[instruction.view]} {WORKS_ONE_SIDE.has(instruction.key) ? ui.one_side : ui.any_place}
                     </li>
                     <li>{text.level[instruction.level]}</li>
                     {instruction.checks.length > 0 ? <li>{ui.cam_red}</li> : null}

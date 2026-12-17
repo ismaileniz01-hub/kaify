@@ -86,7 +86,11 @@
   "from_here": "Desde aquí puedo revisar {n} de {m} puntos.",
   "alex_draft": "He terminado mi entrenamiento. ¿Cómo ha ido y qué debo cambiar la próxima vez?",
   "cam_summary": "Al terminar, Alex recibe solo un resumen corto: series, repeticiones, peso y qué corregir.",
-  "any_place": "También vale otro sitio. Si no te veo, te lo digo."
+  "any_place": "También vale otro sitio. Si no te veo, te lo digo.",
+  "replay_wrong": "Así lo hiciste.",
+  "replay_best": "Tu repetición más limpia.",
+  "replay_note": "Es un dibujo, no un vídeo.",
+  "one_side": "Ponlo en el lado del brazo que trabaja."
  },
  "rules": {
   "warm_up": "Haz primero 1 o 2 series de calentamiento con poco peso.",
@@ -128,7 +132,7 @@
  "status": {
   "step_back": "Aléjate hasta que se vea todo tu cuerpo.",
   "too_dark": "Está demasiado oscuro. Enciende más luz.",
-  "one_person": "Solo debe aparecer una persona en la imagen.",
+  "one_person": "Solo te sigo a ti. Si elegí a otra persona, tócate en la pantalla.",
   "hold_still": "Quédate quieto en la posición inicial.",
   "begin": "Listo. Puedes empezar.",
   "lost": "No te veo bien. El conteo está en pausa.",

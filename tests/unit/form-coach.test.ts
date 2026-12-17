@@ -8,6 +8,7 @@ import { ISSUES } from "@/lib/form-coach/issues";
 import { formTextLang, FULL_TEXT, LIVE_TEXT, loadFormText, type FormText } from "@/lib/form-coach/load-text";
 import { PATTERNS } from "@/lib/form-coach/patterns";
 import { SIGNALS } from "@/lib/form-coach/signals";
+import { EASY_TO_MISS } from "@/lib/form-coach/tolerances";
 import { MUSCLE_IDS } from "@/lib/form-coach/types";
 import { LANG_OPTIONS } from "@/lib/lang-context";
 
@@ -31,9 +32,11 @@ describe("form coach instructions", () => {
     expect(instruction.muscles.main.length).toBeGreaterThan(0);
     // Every known mistake is either checked or openly listed as not checked.
     const sorted = (ids: string[]) => [...ids].sort();
-    expect(sorted([...instruction.checks.map(({ id }) => id), ...instruction.notChecked])).toEqual(
-      sorted(instruction.issues),
-    );
+    const told = new Set([...instruction.checks.map(({ id }) => id), ...instruction.notChecked]);
+    expect(sorted([...told])).toEqual(sorted(instruction.issues));
+    // Only what is easy to miss may be in both lists.
+    const inBoth = instruction.notChecked.filter((id) => instruction.checks.some((check) => check.id === id));
+    expect(inBoth).toEqual(EASY_TO_MISS[key] ?? []);
     for (const signal of instruction.signals) expect(SIGNALS).toHaveProperty(signal);
     if (instruction.level === "timer") {
       expect(instruction.checks).toEqual([]);

@@ -2,7 +2,39 @@
 
 Measured on 2026-12-17. How it works is in [form-coach.md](form-coach.md).
 
-## How it was measured
+## Newest exam: the whole system, people it had never seen
+
+3D people (Microsoft Rocketbox, MIT) were filmed and the films went through everything the app runs: choosing the person,
+the MediaPipe model, the analyser. Limits and rules were chosen on other people. The three exam people and these films
+were not used for any choice in this round, and nothing was changed after the result. The same three people had been
+used in the exams further down, before the rules were rebuilt.
+
+| Alone in the picture | | |
+| --- | --- | --- |
+| Correct sets without any report or spoken warning | 273 of 273 | 100 % (with this number of films: at least 98.6 %) |
+| Sets with a small flaw that pass without a report | 196 of 212 | 92.5 % |
+| Real mistakes found | 127 of 159 | 80 % |
+| A wrong mistake named next to the real one | 6 of 159 | 4 % |
+| Reps counted exactly | 583 of 609 | 96 % (within one: 97 %) |
+| Followed the right person | | 97.7 % of the pictures, the wrong one 0.1 % |
+
+| Others walk through, stand behind or train right beside | | |
+| --- | --- | --- |
+| Correct sets without a report | 176 of 182 | 97 % |
+| Correct sets without a spoken warning | 173 of 182 | 95 % |
+| Reps counted exactly | 145 of 172 | 84 % (within one: 92 %) |
+| Followed the right person | | 93.0 % of the pictures, the wrong one 1.9 % |
+| Real mistakes found (people used for tuning) | 101 of 159 | 64 % |
+
+Fewer mistakes are found than in the exam below (80 % instead of 84 %). That is on purpose: the app would rather stay
+silent than correct somebody who does it right. Weakest with others around: a bench or a person on the floor with somebody
+training right beside, and pull-ups.
+
+"Small flaw" is the same mistake at 30 % of its size.
+
+## Earlier exams
+
+### How it was measured
 
 **Lab.** Eight 3D people (Microsoft Rocketbox, MIT) do 27 gym exercises, once correctly and once with each
 named mistake, with changing camera, light, body and size of the mistake. The films go through the real
@@ -16,7 +48,7 @@ MediaPipe model and the real analyser. Because the true joints are known, every 
 **Recordings.** Two trainer videos with gym equipment (lat pulldown, T-bar row) and about 20 short CC0 clips.
 The CC0 clips look computer-generated and often cut to another camera, so they only serve to find false alarms.
 
-## Results of the exam
+### Results of the exam
 
 | | Found mistakes | |
 | --- | --- | --- |
@@ -38,7 +70,7 @@ the app finds 307 of 445 (69 %).
 Exercises with at least one camera form check: 97 of 102 (95 %). The other five are a clock only: two wrist curls,
 farmer's walk, plate pinch and wall walk.
 
-## The other exercises
+### The other exercises
 
 The first exam covered 27 exercises. Then about 60 more, which had only shared their rules, were filmed too.
 
@@ -92,4 +124,4 @@ high the heel rises in calf raises. `measured.ts` lists the same for single exer
 3. Adjust the limits to both, repeat the exam, then show the score.
 4. Weak spots to work on: range of motion in cable row and lat pulldown, small back roundings, elbows on the bench.
 5. Store build, so that Android speaks.
-6. Written guides in the seven languages that have only the live coach, and a native speaker for every language.
+6. Written guides in the 25 languages that have only the live coach, and a native speaker for every language.

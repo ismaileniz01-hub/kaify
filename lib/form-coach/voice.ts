@@ -1,6 +1,8 @@
 import { loadNativeVoice, type NativeVoice } from "@/lib/native/speak";
 
 const GOOD_VOICE = /enhanced|premium|natural|neural|siri/i;
+/** Voices of some languages go by another code. */
+const OTHER_NAMES: Record<string, string[]> = { no: ["nb", "nn"], he: ["iw"], id: ["in"], ms: ["id", "in"] };
 
 /**
  * The phone stands a few metres away, so counts and corrections are spoken.
@@ -16,8 +18,9 @@ export function createVoice(lang: string) {
   });
   const speech = typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null;
   const base = lang.split("-")[0].toLowerCase();
+  const names = [base, ...(OTHER_NAMES[base] ?? [])];
   const findVoice = () => {
-    const fitting = speech?.getVoices().filter((voice) => voice.lang.toLowerCase().startsWith(base)) ?? [];
+    const fitting = speech?.getVoices().filter((voice) => names.includes(voice.lang.toLowerCase().split(/[-_]/)[0])) ?? [];
     // Systems list several voices; the better ones say so in their name. One on the phone works without a network.
     // The exact region comes first: a Cantonese voice (zh-HK) would misread zh-CN.
     const worth = (voice: SpeechSynthesisVoice) =>

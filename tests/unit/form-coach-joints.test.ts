@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { directionOf, HAND, placeOf, toFrame, turnFrame, turnNeeded, type Frame, type Point } from "@/lib/form-coach/frame";
-import { learnFrom } from "@/lib/form-coach/model-choice";
+import { isTooSlow, learnFrom, wishOf } from "@/lib/form-coach/model-choice";
 import { createTracker } from "@/lib/form-coach/tracker";
 
 const [LEFT_KNEE, RIGHT_KNEE, LEFT_WRIST] = [25, 26, 15];
@@ -120,12 +120,19 @@ describe("what the camera sees", () => {
 
 describe("choice of the pose model", () => {
   it("offers the largest model only to a device that was fast enough, and drops it when it is slow", () => {
-    expect(learnFrom({ size: "full", pace: () => 20 }, null)).toBe("fast");
-    expect(learnFrom({ size: "full", pace: () => 60 }, null)).toBeNull();
-    expect(learnFrom({ size: "full", pace: () => null }, null)).toBeNull();
-    expect(learnFrom({ size: "lite", pace: () => 10 }, null)).toBeNull();
-    expect(learnFrom({ size: "heavy", pace: () => 50 }, "exact")).toBe("exact");
-    expect(learnFrom({ size: "heavy", pace: () => 120 }, "exact")).toBe("slow");
-    expect(learnFrom({ size: "full", pace: () => 20 }, "slow")).toBe("slow");
+    expect(learnFrom("full", 20, null)).toBe("fast");
+    expect(learnFrom("full", 60, null)).toBeNull();
+    expect(learnFrom("full", null, null)).toBeNull();
+    expect(learnFrom("lite", 10, null)).toBeNull();
+    expect(learnFrom("heavy", 50, "exact")).toBe("exact");
+    expect(learnFrom("heavy", 120, "exact")).toBe("slow");
+    expect(learnFrom("full", 20, "slow")).toBe("slow");
+  });
+
+  it("goes down to the smallest model where the normal one would stutter", () => {
+    expect(learnFrom("full", 120, null)).toBe("light");
+    expect(learnFrom("lite", 120, "light")).toBe("light");
+    expect([isTooSlow("full", 120), isTooSlow("full", 50), isTooSlow("lite", 120), isTooSlow("full", null)]).toEqual([true, false, false, false]);
+    expect([wishOf("light"), wishOf("exact"), wishOf("fast"), wishOf("slow"), wishOf(null)]).toEqual(["light", "exact", null, null, null]);
   });
 });

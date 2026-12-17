@@ -43,8 +43,8 @@ export const ISSUES = {
 
   // Speed
   // The slow first and last moments are not timed, so a lowering of one full second measures about 0.7.
-  drops_fast: fix(faster("return", 0.55)),
-  rushes: fix(faster("rep", 1.1)),
+  drops_fast: fix(faster("return", 0.4)),
+  rushes: fix(faster("rep", 0.9)),
   no_pause: tip(faster("pause", 0.6)),
   // A bounce lasts a few hundredths of a second, less than the camera can time.
   bounces: fix(null),

@@ -52,7 +52,7 @@ export function summarizeSet(instruction: Instruction, seen: SetObservation): Se
   // Something seen only once can be a wrong reading, so it is neither shown nor held against a rep.
   const certain = found.filter(
     (issue) =>
-      issue.severity === "stop" || (issue.share >= rules.reportShare && issue.reps >= rules.reportMinReps),
+      issue.reps >= Math.min(rules.reportMinReps, total) && (issue.severity === "stop" || issue.share >= rules.reportShare),
   );
   const issues = readable
     ? [...certain]
@@ -77,7 +77,7 @@ export function summarizeSet(instruction: Instruction, seen: SetObservation): Se
     tempo: instruction.mode === "reps" ? seen.tempo : null,
     angle: seen.angle ?? null,
     issues,
-    notChecked: instruction.notChecked,
+    notChecked: [...new Set(instruction.notChecked)].filter((id) => !issues.some((issue) => issue.id === id)),
     visibility: seen.visibility,
     score,
     advice: isTimer ? "keep" : chooseAdvice(issues, score, readable),

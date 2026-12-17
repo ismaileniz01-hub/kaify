@@ -65,3 +65,6 @@ const PROVEN: Partial<Record<PatternId, Partial<Record<Place, readonly IssueId[]
 export const trustsFrom = ({ pattern }: Instruction, id: IssueId, from: Place): boolean =>
   PROVEN[pattern]?.[from]?.includes(id) ?? false;
 export const canCountFrom = ({ pattern }: Instruction, from: Place): boolean => !BLIND[pattern]?.includes(from);
+
+/** One arm works and the body hides it from the other side, so the phone has to stand on its side. */
+export const WORKS_ONE_SIDE: ReadonlySet<string> = new Set(["gym.single_arm_dumbbell_row"]);

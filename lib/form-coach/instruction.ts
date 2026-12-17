@@ -3,13 +3,14 @@ import { ISSUES } from "./issues";
 import { MEASURED } from "./measured";
 import { PATTERNS, type Pattern } from "./patterns";
 import { SIGNALS } from "./signals";
+import { EASY_TO_MISS, TOLERANCES } from "./tolerances";
 import type {
   BreathId, CameraView, Detection, IssueId, Landmark, MuscleId, PatternId, PatternMode, RepRule,
   Severity, SignalDef, SignalId, TempoId, TrackingLevel,
 } from "./types";
 
 /** Raise when exercises, patterns, issues or limits change, so old results stay comparable. */
-export const INSTRUCTION_VERSION = 3;
+export const INSTRUCTION_VERSION = 4;
 
 /** One set of rules for every exercise: how to watch, when to speak, how to score. */
 export const SESSION_RULES = {
@@ -29,14 +30,16 @@ export const SESSION_RULES = {
   countFrom: 0.45,
   /** The last part of the range that counts as "near the end" for checks with `at`. */
   endZone: 0.25,
-  /** Share of the range that may be missing before the rep is "too short". People and machines differ by up to a fifth. */
-  reachTolerance: 0.2,
+  /** Share of the range that may be missing before the rep is "too short". People and machines differ by up to a quarter. */
+  reachTolerance: 0.25,
   /** Speak after the same mistake in this many reps in a row; "stop" speaks at once. */
   repsBeforeCue: 2,
   secondsBetweenCues: 6,
   secondsBetweenTips: 15,
   /** A mistake turns the body red on the screen once it has lasted this long. */
   minLiveMs: 250,
+  /** A dangerous one is spoken the first time, so it has to be clearer than that. */
+  minStopMs: 400,
   /** A mistake is reported after the set only from this share of reps and this many reps. */
   reportShare: 0.3,
   reportMinReps: 2,
@@ -115,6 +118,14 @@ export function landmarksOf(id: SignalId): Landmark[] {
   }
 }
 
+/** Puts the limit measured for this exercise in place of the general one. */
+function tolerate(detect: Detection | null, limit: number | null | undefined): Detection | null {
+  if (limit === undefined || !detect || detect.by === "time") return detect;
+  if (limit === null) return null;
+  if (detect.by === "reach") return { ...detect, missing: limit };
+  return { ...detect, limit: "above" in detect.limit ? { above: limit } : { below: limit } };
+}
+
 const unique = <T,>(values: T[]): T[] => [...new Set(values)];
 
 export function getInstruction(exerciseKey: string): Instruction | null {
@@ -136,9 +147,10 @@ export function getInstruction(exerciseKey: string): Instruction | null {
   const notChecked: IssueId[] = [];
   for (const id of spec.issues) {
     const own = pattern.detect?.[id];
-    const detect: Detection | null = own === undefined ? ISSUES[id].detect : own;
+    const detect = tolerate(own === undefined ? ISSUES[id].detect : own, TOLERANCES[key]?.[id]);
     if (detect && canJudge(detect, spec, pattern)) {
       checks.push({ id, severity: ISSUES[id].severity, detect });
+      if (EASY_TO_MISS[key]?.includes(id)) notChecked.push(id);
     } else {
       notChecked.push(id);
     }

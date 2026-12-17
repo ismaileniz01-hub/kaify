@@ -31,7 +31,7 @@ export type UiTextId =
   | "best" | "improve" | "verdict_perfect" | "verdict_strong" | "verdict_good" | "verdict_started"
   | "verdict_perfect_why" | "verdict_strong_why" | "verdict_good_why" | "verdict_started_why" | "sending"
   | "sent" | "send_failed" | "retry" | "ask_alex" | "done" | "kept" | "from_here" | "alex_draft"
-  | "cam_summary" | "any_place";
+  | "cam_summary" | "any_place" | "replay_wrong" | "replay_best" | "replay_note" | "one_side";
 export type RuleId = "warm_up" | "weight" | "range" | "pain" | "pressure";
 export type StatusId = "step_back" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target" | "move";
 
@@ -58,7 +58,10 @@ type Loader = () => Promise<{ default: FormText }>;
 /** Written guides and live coach. */
 export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
 /** Every screen and voice line of the live coach; the written exercise guides stay English. */
-export const LIVE_TEXT = ["pt", "ru", "zh-CN", "hi", "ja", "ko", "id"] as const;
+export const LIVE_TEXT = [
+  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id",
+  "nl", "pl", "uk", "sv", "ro", "cs", "da", "no", "hu", "fi", "el", "bg", "az", "vi", "th", "ms", "fa", "he",
+] as const;
 
 const LOADERS: Partial<Record<LangCode, Loader>> = {
   tr: () => import("./text/tr.json"),
@@ -75,6 +78,24 @@ const LOADERS: Partial<Record<LangCode, Loader>> = {
   ja: () => import("./text/ja.json"),
   ko: () => import("./text/ko.json"),
   id: () => import("./text/id.json"),
+  nl: () => import("./text/nl.json"),
+  pl: () => import("./text/pl.json"),
+  uk: () => import("./text/uk.json"),
+  sv: () => import("./text/sv.json"),
+  ro: () => import("./text/ro.json"),
+  cs: () => import("./text/cs.json"),
+  da: () => import("./text/da.json"),
+  no: () => import("./text/no.json"),
+  hu: () => import("./text/hu.json"),
+  fi: () => import("./text/fi.json"),
+  el: () => import("./text/el.json"),
+  bg: () => import("./text/bg.json"),
+  az: () => import("./text/az.json"),
+  vi: () => import("./text/vi.json"),
+  th: () => import("./text/th.json"),
+  ms: () => import("./text/ms.json"),
+  fa: () => import("./text/fa.json"),
+  he: () => import("./text/he.json"),
 };
 
 /** Regional variants read the guide of their base language. */

@@ -1,3 +1,5 @@
+import type { Box } from "./focus";
+
 /** How the picture is turned before the model sees it: not at all, or so that a head on the left (1) or right (-1) ends up at the top. */
 export type Turn = 0 | 1 | -1;
 
@@ -17,6 +19,10 @@ export function createTurner() {
   let since: number | null = null;
   return {
     turn: (): Turn => turn,
+    set(next: Turn) {
+      turn = next;
+      since = null;
+    },
     /** Tell it what was found in the turned picture. Places are 0-1 from the top left of the turned picture, `aspect` is its width / height. */
     found(points: Spot[] | null, aspect: number, t: number) {
       if (!points) {
@@ -53,15 +59,43 @@ export function turnBackInSpace<T extends Spot>(point: T, turn: Turn): T {
   return turn === 1 ? { ...point, x: point.y, y: -point.x } : { ...point, x: -point.y, y: point.x };
 }
 
+/** What is hidden from the model is painted in this. */
+const HIDDEN = "#6b6b6b";
+
+/** Places are 0-1 from the top left of the real picture. */
+export type Shown = {
+  /** Only this part is shown. */
+  only: Box | null;
+  /** Parts that are covered. */
+  covered: Box[];
+  /** Shown even where it is covered. */
+  keep: Box | null;
+};
+
 /** Draws the picture turned and no larger than needed. */
-export function drawTurned(canvas: HTMLCanvasElement, source: CanvasImageSource, width: number, height: number, turn: Turn, longest: number) {
+export function drawTurned(
+  canvas: HTMLCanvasElement | OffscreenCanvas, source: CanvasImageSource, width: number, height: number, turn: Turn, longest: number, shown: Shown,
+) {
   const scale = Math.min(1, longest / Math.max(width, height));
   const [w, h] = [Math.round(width * scale), Math.round(height * scale)];
   const [across, down] = turn === 0 ? [w, h] : [h, w];
   if (canvas.width !== across || canvas.height !== down) Object.assign(canvas, { width: across, height: down });
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d") as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
   if (!context) return;
   if (turn === 0) context.setTransform(1, 0, 0, 1, 0, 0);
   else context.setTransform(0, turn, -turn, 0, turn === 1 ? h : 0, turn === 1 ? 0 : w);
-  context.drawImage(source, 0, 0, w, h);
+  const part = ({ left, top, right, bottom }: Box) => {
+    const [x, y, wide, high] = [left, top, right - left, bottom - top];
+    if (wide <= 0 || high <= 0) return;
+    context.drawImage(source, x * width, y * height, wide * width, high * height, x * w, y * h, wide * w, high * h);
+  };
+  context.fillStyle = HIDDEN;
+  if (shown.only) {
+    context.fillRect(0, 0, w, h);
+    part(shown.only);
+  } else {
+    context.drawImage(source, 0, 0, w, h);
+  }
+  for (const { left, top, right, bottom } of shown.covered) context.fillRect(left * w, top * h, (right - left) * w, (bottom - top) * h);
+  if (shown.keep && shown.covered.length > 0) part(shown.keep);
 }

@@ -1,0 +1,683 @@
+{
+ "ui": {
+  "setup": "Chuẩn bị",
+  "movement": "Động tác",
+  "good_rep": "Một lần tập đúng",
+  "breathing": "Hít thở",
+  "tempo": "Nhịp độ",
+  "main_muscles": "Cơ chính",
+  "helper_muscles": "Cơ hỗ trợ",
+  "mistakes": "Lỗi thường gặp",
+  "safety": "An toàn",
+  "easier": "Dễ hơn",
+  "harder": "Khó hơn",
+  "rules": "Quy tắc cho mọi bài tập",
+  "not_checked": "Camera không kiểm tra được điều này. Bạn hãy tự để ý.",
+  "cam_start": "Kiểm tra tư thế bằng camera",
+  "timer_start": "Bật đồng hồ",
+  "cam_trial": "Đây là bản thử nghiệm và có thể sai. Nếu thấy đau, hãy dừng lại, dù ứng dụng nói gì.",
+  "cam_private": "Hình ảnh ở lại trên thiết bị của bạn. Không có gì được ghi lại hay gửi đi.",
+  "cam_download": "Lần đầu sẽ tải khoảng 15 MB.",
+  "start": "Bắt đầu",
+  "finish": "Kết thúc hiệp",
+  "close": "Đóng",
+  "reps": "Số lần",
+  "time": "Thời gian",
+  "clean_reps": "Số lần chuẩn",
+  "sound_on": "Bật âm thanh",
+  "sound_off": "Tắt âm thanh",
+  "switch_camera": "Đổi camera",
+  "loading": "Đang chuẩn bị camera",
+  "result": "Hiệp của bạn",
+  "again": "Tập thêm một hiệp",
+  "use_reps": "Dùng số lần này",
+  "no_issues": "Không thấy lỗi nào trong những điểm camera kiểm tra được.",
+  "no_permission": "Camera đang tắt. Hãy cho phép trong cài đặt rồi thử lại.",
+  "no_camera": "Không mở được camera. Hãy đóng ứng dụng khác đang dùng camera rồi thử lại.",
+  "load_failed": "Không khởi động được phần kiểm tra tư thế. Hãy kiểm tra kết nối rồi thử lại.",
+  "cam_red": "Khi có gì sai, phần đó chuyển sang màu đỏ và bạn nghe cách sửa.",
+  "rest": "Nghỉ",
+  "exact": "Theo dõi chính xác hơn",
+  "exact_hint": "Theo dõi các khớp ổn định hơn. Cần tải 31 MB, hãy dùng Wi-Fi.",
+  "angle_elbow": "Góc khuỷu tay",
+  "angle_shoulder": "Góc vai",
+  "angle_hip": "Góc hông",
+  "angle_knee": "Góc gối",
+  "set_of": "Hiệp {n}/{m}",
+  "next_set": "Hiệp tiếp theo",
+  "next_exercise": "Bài tiếp theo",
+  "finish_exercise": "Kết thúc bài",
+  "finish_workout": "Kết thúc buổi tập",
+  "finish_anyway": "Còn thiếu vài hiệp. Vẫn kết thúc",
+  "begin_exercise": "Bắt đầu",
+  "resume": "Tiếp tục",
+  "swap": "Đổi bài",
+  "instead_of": "Theo kế hoạch: {name}",
+  "by_hand": "Tập không dùng camera",
+  "by_camera": "Tập với camera",
+  "set_done": "Xong hiệp",
+  "start_now": "Bắt đầu ngay",
+  "more_rest": "+15 giây",
+  "auto_next": "Hiệp tiếp theo tự bắt đầu sau khi nghỉ.",
+  "weight": "Mức tạ (kg)",
+  "more": "Thêm",
+  "less": "Bớt",
+  "congrats": "Làm tốt lắm!",
+  "all_sets": "Bạn đã xong tất cả các hiệp.",
+  "sets": "Hiệp",
+  "total_weight": "Tổng mức tạ",
+  "best": "Bài tốt nhất của bạn",
+  "improve": "Cho lần sau",
+  "verdict_perfect": "Buổi tập tuyệt vời",
+  "verdict_strong": "Buổi tập mạnh mẽ",
+  "verdict_good": "Làm tốt lắm",
+  "verdict_started": "Bắt đầu cũng đáng giá",
+  "verdict_perfect_why": "Bạn đã xong tất cả các hiệp và các lần tập đều chuẩn.",
+  "verdict_strong_why": "Bạn đã xong tất cả các hiệp. Bước tiếp theo là tập chuẩn hơn.",
+  "verdict_good_why": "Bạn đã làm gần hết buổi tập.",
+  "verdict_started_why": "Hôm nay hơi ngắn. Lần sau hãy thử thêm một hiệp.",
+  "sending": "Đang gửi bản tóm tắt cho Alex",
+  "sent": "Alex đã có bản tóm tắt buổi tập của bạn.",
+  "send_failed": "Chưa lưu được bản tóm tắt. Hãy kiểm tra kết nối rồi thử lại.",
+  "retry": "Thử lại",
+  "ask_alex": "Nói chuyện với Alex",
+  "done": "Xong",
+  "kept": "Buổi tập được giữ trên thiết bị này. Bạn có thể tiếp tục sau trong hôm nay.",
+  "from_here": "Từ đây tôi kiểm tra được {n} trên {m} điểm.",
+  "alex_draft": "Tôi đã tập xong. Buổi tập thế nào và lần sau tôi nên thay đổi gì?",
+  "cam_summary": "Sau buổi tập, Alex chỉ nhận bản tóm tắt ngắn: số hiệp, số lần, mức tạ và điều cần cải thiện.",
+  "any_place": "Đặt chỗ khác cũng được. Nếu không thấy bạn, tôi sẽ báo.",
+  "replay_wrong": "Bạn đã làm như thế này.",
+  "replay_best": "Lần chuẩn nhất của bạn.",
+  "replay_note": "Hình vẽ, không phải video.",
+  "one_side": "Đặt điện thoại ở phía tay đang tập."
+ },
+ "rules": {
+  "warm_up": "Hãy làm 1-2 hiệp khởi động với tạ nhẹ trước.",
+  "weight": "Chọn mức tạ giúp bạn giữ đúng tư thế đến lần cuối.",
+  "range": "Tập với biên độ lớn nhất mà bạn kiểm soát được.",
+  "pain": "Dừng ngay nếu đau nhói, tê, chóng mặt hoặc đau ngực.",
+  "pressure": "Nếu bạn bị huyết áp cao hoặc bệnh tim, đừng bao giờ nín thở và hãy hỏi bác sĩ trước."
+ },
+ "breath": {
+  "push": "Thở ra khi đẩy, hít vào khi trở về.",
+  "pull": "Thở ra khi kéo, hít vào khi trở về.",
+  "effort": "Thở ra ở phần nặng, hít vào khi trở về.",
+  "steady": "Thở đều. Đừng nín thở.",
+  "brace": "Hít vào và siết bụng trước mỗi lần. Thở ra sau điểm nặng nhất."
+ },
+ "tempo": {
+  "controlled": "1-2 giây cho phần nặng, 2-3 giây khi trở về.",
+  "jump": "Lên nhanh, tiếp đất nhẹ. Lấy lại thăng bằng trước lần tiếp theo.",
+  "hold": "Giữ yên. Dừng lại khi tư thế xấu đi.",
+  "slow": "Chậm và không dừng, 4-6 giây mỗi lần.",
+  "rhythm": "Nhanh hết mức có thể khi hông và lưng vẫn đứng yên.",
+  "walk": "Bước ngắn và đều. Đừng vội.",
+  "climb": "Dừng sau mỗi bước và lấy lại thăng bằng."
+ },
+ "view": {
+  "side": "Đặt điện thoại bên cạnh bạn, ngang hông, cách 2-3 mét.",
+  "front": "Đặt điện thoại trước mặt bạn, ngang ngực, cách 2-3 mét.",
+  "diagonal": "Đặt điện thoại chếch phía trước bạn, ngang hông, cách 2-3 mét.",
+  "back": "Đặt điện thoại phía sau bạn, ngang ngực, cách 2-3 mét.",
+  "head": "Đặt điện thoại phía sau đầu, cao hơn ghế một chút, cách 2 mét.",
+  "above": "Đặt điện thoại ở trên cao để nhìn xuống bạn."
+ },
+ "level": {
+  "full": "Đếm số lần và kiểm tra tư thế.",
+  "partial": "Đếm số lần và kiểm tra một phần tư thế.",
+  "count": "Đếm số lần, kiểm tra biên độ và tốc độ. Máy tập che phần còn lại của cơ thể.",
+  "timer": "Chỉ tính thời gian. Camera không đánh giá được bài này."
+ },
+ "status": {
+  "step_back": "Lùi lại cho đến khi thấy toàn thân.",
+  "too_dark": "Tối quá. Hãy bật thêm đèn.",
+  "one_person": "Tôi chỉ theo dõi bạn. Nếu tôi chọn nhầm người, hãy chạm vào bạn trên màn hình.",
+  "hold_still": "Đứng yên ở tư thế bắt đầu.",
+  "begin": "Sẵn sàng. Bạn có thể bắt đầu.",
+  "lost": "Tôi không thấy rõ bạn. Đang tạm dừng đếm.",
+  "fixed": "Tốt hơn rồi. Cứ tiếp tục như vậy.",
+  "last_two": "Còn hai lần nữa.",
+  "target": "Đã đạt mục tiêu. Bạn có thể kết thúc hiệp.",
+  "move": "Từ đây tôi không thấy rõ bạn. Hãy dời điện thoại hoặc đổi chỗ đứng."
+ },
+ "advice": {
+  "stop_and_check": "Dừng ở đây. Sửa tư thế trước hiệp sau.",
+  "lighten": "Hiệp sau hãy giảm tạ.",
+  "fix_one_thing": "Giữ nguyên mức tạ và tập trung vào một điểm này ở hiệp sau.",
+  "keep": "Hiệp tốt. Hiệp sau hãy làm như vậy.",
+  "progress": "Hiệp rất chuẩn. Hiệp sau có thể nặng hơn một chút.",
+  "not_enough_data": "Camera thấy quá ít để đánh giá hiệp này."
+ },
+ "muscle": {
+  "chest": "Ngực",
+  "upper_chest": "Ngực trên",
+  "lower_chest": "Ngực dưới",
+  "front_delts": "Vai trước",
+  "side_delts": "Vai giữa",
+  "rear_delts": "Vai sau",
+  "shoulders": "Vai",
+  "rotator_cuff": "Chóp xoay vai",
+  "triceps": "Tay sau",
+  "biceps": "Tay trước",
+  "forearms": "Cẳng tay",
+  "grip": "Lực nắm",
+  "lats": "Cơ xô",
+  "mid_back": "Giữa lưng",
+  "upper_back": "Lưng trên",
+  "traps": "Cơ thang",
+  "lower_back": "Lưng dưới",
+  "abs": "Cơ bụng",
+  "obliques": "Cơ liên sườn",
+  "glutes": "Mông",
+  "side_glutes": "Bên hông",
+  "quads": "Đùi trước",
+  "hamstrings": "Đùi sau",
+  "inner_thighs": "Đùi trong",
+  "hip_flexors": "Cơ gập hông",
+  "calves": "Bắp chân",
+  "deep_calves": "Cơ bắp chân sâu (cơ dép)",
+  "heart_lungs": "Tim và phổi",
+  "stabilizers": "Cơ giữ thăng bằng"
+ },
+ "talk": {
+  "good": [
+   "Rất tốt, đúng như vậy.",
+   "Lần này chuẩn, tiếp tục.",
+   "Tư thế của bạn rất tốt.",
+   "Nhịp đẹp lắm.",
+   "Đúng rồi."
+  ],
+  "push": [
+   "Cố lên, bạn làm được.",
+   "Đừng dừng, sắp xong rồi.",
+   "Bạn rất khỏe, tiếp tục.",
+   "Một lần nữa, cố lên."
+  ],
+  "grind": [
+   "Tôi thấy bắt đầu nặng rồi. Làm cho xong nhé.",
+   "Chậm hơn nhưng vẫn kiểm soát. Tiếp tục.",
+   "Đây là lúc quan trọng. Đừng dừng."
+  ],
+  "half": [
+   "Được nửa chặng rồi, cố giữ nhé.",
+   "Xong một nửa rồi."
+  ],
+  "posture": [
+   "Giữ người thẳng và siết bụng.",
+   "Thở đi, đừng nín thở.",
+   "Thả lỏng vai.",
+   "Đừng vội khi trở về."
+  ],
+  "extra": [
+   "Bạn đã vượt mục tiêu, tuyệt vời.",
+   "Lần này là thưởng thêm.",
+   "Tiếp tục khi tư thế còn tốt."
+  ],
+  "idle": [
+   "Khi sẵn sàng thì tiếp tục.",
+   "Hít một hơi, rồi thêm một lần."
+  ],
+  "hold": [
+   "Rất tốt, giữ yên.",
+   "Cố giữ, đang tốt lắm.",
+   "Thêm chút nữa, bạn làm được."
+  ],
+  "rest": [
+   "Hiệp tốt. Giờ nghỉ đi.",
+   "Xong hiệp. Lấy lại hơi nhé.",
+   "Tốt lắm. Uống chút nước và nghỉ."
+  ],
+  "rest_soon": [
+   "Còn mười giây, chuẩn bị nhé."
+  ],
+  "set_go": [
+   "Hiệp tiếp theo. Vào vị trí.",
+   "Hết giờ nghỉ. Chuẩn bị nhé."
+  ],
+  "last_set": [
+   "Hiệp cuối. Dồn hết sức nhé.",
+   "Đây là hiệp cuối, cố lên."
+  ],
+  "exercise_done": [
+   "Làm tốt lắm, bài này xong rồi.",
+   "Xong tất cả các hiệp, làm tốt lắm."
+  ],
+  "workout_done": [
+   "Chúc mừng, buổi tập đã xong. Tuyệt vời."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Bạn xuống chưa đủ sâu",
+   "why": "Thiếu phần cơ được kéo giãn.",
+   "cue": "Xuống thêm một chút."
+  },
+  "partial_top": {
+   "what": "Bạn dừng quá sớm",
+   "why": "Cơ chưa siết hết.",
+   "cue": "Làm hết động tác."
+  },
+  "partial_pull": {
+   "what": "Bạn kéo chưa đủ",
+   "why": "Hai bả vai chưa khép lại.",
+   "cue": "Kéo thêm một chút."
+  },
+  "heel_not_low": {
+   "what": "Gót chân xuống chưa đủ",
+   "why": "Bắp chân không được giãn, mà phần này quan trọng nhất.",
+   "cue": "Hạ gót xuống thấp hơn."
+  },
+  "no_full_stretch": {
+   "what": "Bạn chưa trở về hết",
+   "why": "Thiếu phần cơ được kéo giãn.",
+   "cue": "Trở về cho đến khi tay thẳng."
+  },
+  "arms_not_straight": {
+   "what": "Tay bạn chưa duỗi thẳng",
+   "why": "Thiếu phần nặng nhất của động tác.",
+   "cue": "Duỗi thẳng tay hết mức."
+  },
+  "hips_not_open": {
+   "what": "Hông chưa mở hết",
+   "why": "Mông chưa siết hết.",
+   "cue": "Đẩy hông thêm và siết mông."
+  },
+  "knee_drive_short": {
+   "what": "Đầu gối chưa lên đủ",
+   "why": "Bụng chỉ làm một nửa công việc.",
+   "cue": "Kéo gối gần ngực hơn."
+  },
+  "holds_too_high": {
+   "what": "Bạn ngồi quá cao",
+   "why": "Đùi chịu ít lực hơn.",
+   "cue": "Hạ thấp thêm một chút."
+  },
+  "drops_fast": {
+   "what": "Bạn trở về quá nhanh",
+   "why": "Cơ được nghỉ còn khớp phải chịu lực.",
+   "cue": "Trở về chậm lại."
+  },
+  "rushes": {
+   "what": "Bạn tập quá nhanh",
+   "why": "Đà làm việc thay cho cơ.",
+   "cue": "Chậm lại và giữ kiểm soát."
+  },
+  "no_pause": {
+   "what": "Bạn không dừng lại",
+   "why": "Cơ chưa siết hết.",
+   "cue": "Dừng một chút ở cuối."
+  },
+  "bounces": {
+   "what": "Thanh đòn nảy khỏi ngực",
+   "why": "Bạn mất kiểm soát và xương sườn chịu va đập.",
+   "cue": "Dừng ngắn trên ngực."
+  },
+  "hips_sag": {
+   "what": "Hông bạn bị võng",
+   "why": "Lưng dưới chịu tải thay cho bụng.",
+   "cue": "Siết bụng và nâng hông lên."
+  },
+  "hips_high": {
+   "what": "Hông quá cao",
+   "why": "Bụng và ngực làm việc ít hơn.",
+   "cue": "Hạ hông thành một đường thẳng."
+  },
+  "hips_drop": {
+   "what": "Hông bạn hạ xuống",
+   "why": "Tải chuyển từ vai sang ngực.",
+   "cue": "Giữ hông cao."
+  },
+  "body_breaks": {
+   "what": "Người bạn gập ở hông",
+   "why": "Hông đung đưa thay vì lưng kéo.",
+   "cue": "Di chuyển cả người như một khối."
+  },
+  "torso_swings": {
+   "what": "Bạn đung đưa thân trên",
+   "why": "Đà nâng tạ và lưng dưới chịu tải.",
+   "cue": "Giữ người yên. Giảm tạ nếu cần."
+  },
+  "torso_rises": {
+   "what": "Thân trên bị nâng lên",
+   "why": "Chân và lưng dưới làm thay.",
+   "cue": "Giữ nguyên góc thân trên."
+  },
+  "torso_turns": {
+   "what": "Người bạn bị xoay",
+   "why": "Việc xoay thay thế công việc của cơ.",
+   "cue": "Giữ ngực và hông thẳng."
+  },
+  "leans_back": {
+   "what": "Bạn ngả ra sau",
+   "why": "Lưng dưới bị ép.",
+   "cue": "Siết mông và bụng, đứng thẳng."
+  },
+  "leans_sideways": {
+   "what": "Bạn nghiêng sang bên",
+   "why": "Một bên lưng phải chịu tải.",
+   "cue": "Giữ hai vai ngang nhau."
+  },
+  "chest_drops": {
+   "what": "Ngực bạn đổ về trước",
+   "why": "Tải chuyển xuống lưng dưới.",
+   "cue": "Giữ ngực cao."
+  },
+  "hips_rise_first": {
+   "what": "Hông bạn lên trước",
+   "why": "Lưng phải nâng tạ một mình.",
+   "cue": "Nâng ngực và hông cùng lúc."
+  },
+  "overextends_top": {
+   "what": "Bạn ngả ra sau ở trên cùng",
+   "why": "Lưng dưới bị ép.",
+   "cue": "Chỉ cần đứng thẳng. Đừng ngả ra sau."
+  },
+  "lifts_too_high": {
+   "what": "Bạn nâng quá cao",
+   "why": "Lưng dưới bị ép.",
+   "cue": "Nâng thấp hơn và có kiểm soát."
+  },
+  "hips_lift": {
+   "what": "Hông rời khỏi đệm",
+   "why": "Lưng dưới cong và chịu tải.",
+   "cue": "Ép hông xuống đệm."
+  },
+  "hips_move": {
+   "what": "Hông bạn di chuyển",
+   "why": "Hông làm thay việc của bụng.",
+   "cue": "Giữ hông yên và cuộn bụng."
+  },
+  "leaves_pad": {
+   "what": "Bạn rời khỏi đệm",
+   "why": "Bạn mất điểm tựa và lưng dưới giúp sức.",
+   "cue": "Giữ người sát đệm."
+  },
+  "hip_bends": {
+   "what": "Hông bạn gập lại",
+   "why": "Bụng mất độ căng.",
+   "cue": "Giữ người thành một đường thẳng."
+  },
+  "back_off_wall": {
+   "what": "Lưng rời khỏi tường",
+   "why": "Bạn mất điểm tựa.",
+   "cue": "Ép lưng vào tường."
+  },
+  "back_rounds": {
+   "what": "Lưng bạn bị gù",
+   "why": "Cột sống chịu tải nhiều hơn.",
+   "cue": "Dừng lại, giảm tạ và giữ thẳng lưng."
+  },
+  "back_arches": {
+   "what": "Lưng dưới bị ưỡn",
+   "why": "Lưng dưới chịu tải.",
+   "cue": "Siết bụng và hạ xương sườn."
+  },
+  "low_back_lifts": {
+   "what": "Lưng dưới rời khỏi sàn",
+   "why": "Cơ hông kéo cột sống.",
+   "cue": "Ép lưng dưới xuống và giữ chân cao hơn."
+  },
+  "pelvis_tucks": {
+   "what": "Hông cuộn khỏi đệm",
+   "why": "Lưng dưới bị gù khi chịu tải.",
+   "cue": "Đừng xuống sâu như vậy."
+  },
+  "elbows_flare": {
+   "what": "Khuỷu tay mở ra ngoài",
+   "why": "Vai chịu tải nhiều hơn.",
+   "cue": "Đưa khuỷu tay gần người hơn."
+  },
+  "elbows_drop": {
+   "what": "Khuỷu tay hạ xuống",
+   "why": "Động tác thành bài chèo thường.",
+   "cue": "Giữ khuỷu tay ngang vai."
+  },
+  "elbow_bends": {
+   "what": "Góc khuỷu tay thay đổi",
+   "why": "Tay làm thay.",
+   "cue": "Giữ nguyên độ cong khuỷu tay."
+  },
+  "elbow_drifts": {
+   "what": "Bắp tay di chuyển",
+   "why": "Vai làm thay.",
+   "cue": "Giữ bắp tay đứng yên."
+  },
+  "arm_leaves_pad": {
+   "what": "Bắp tay rời khỏi đệm",
+   "why": "Vai và lưng giúp sức.",
+   "cue": "Ép bắp tay xuống đệm."
+  },
+  "arms_bend": {
+   "what": "Tay bạn bị gập",
+   "why": "Tay trước kéo thay cho cơ thang.",
+   "cue": "Giữ tay thẳng."
+  },
+  "shrugs": {
+   "what": "Bạn rụt vai",
+   "why": "Cơ cổ làm thay.",
+   "cue": "Hạ vai xuống, xa tai."
+  },
+  "above_shoulder": {
+   "what": "Bạn nâng cao hơn vai",
+   "why": "Khớp vai còn ít chỗ hơn.",
+   "cue": "Dừng ở ngang vai."
+  },
+  "hand_above_elbow": {
+   "what": "Bàn tay cao hơn khuỷu tay",
+   "why": "Tải chuyển ra phía trước vai.",
+   "cue": "Để khuỷu tay dẫn động tác."
+  },
+  "shoulder_too_deep": {
+   "what": "Bạn xuống quá sâu",
+   "why": "Phía trước vai bị giãn quá mức.",
+   "cue": "Đừng xuống thấp như vậy."
+  },
+  "arms_too_far_back": {
+   "what": "Tay ra sau quá xa",
+   "why": "Phía trước vai bị giãn quá mức.",
+   "cue": "Dừng ở ngang vai."
+  },
+  "uneven_arms": {
+   "what": "Hai tay di chuyển không đều",
+   "why": "Một bên làm nhiều hơn.",
+   "cue": "Di chuyển hai tay cùng lúc."
+  },
+  "support_arm_bends": {
+   "what": "Tay chống bị gập",
+   "why": "Động tác thành hít đất thường.",
+   "cue": "Duỗi thẳng tay kia."
+  },
+  "hands_too_far_up": {
+   "what": "Bàn tay đặt quá xa phía trước",
+   "why": "Vai và cổ tay chịu áp lực.",
+   "cue": "Đặt tay dưới ngực."
+  },
+  "hands_too_narrow": {
+   "what": "Hai bàn tay quá gần nhau",
+   "why": "Cổ tay và khuỷu tay chịu áp lực.",
+   "cue": "Đặt tay rộng bằng vai."
+  },
+  "shoulders_behind_hands": {
+   "what": "Vai không ở trên bàn tay",
+   "why": "Vai mất tải.",
+   "cue": "Đưa vai lên trên bàn tay."
+  },
+  "pulls_too_high": {
+   "what": "Bạn kéo quá cao",
+   "why": "Cổ và tay làm thay cho lưng.",
+   "cue": "Kéo khuỷu tay về phía hông."
+  },
+  "bar_too_high": {
+   "what": "Thanh đòn hạ quá cao",
+   "why": "Phía trước vai chịu áp lực.",
+   "cue": "Hạ thanh đòn xuống ngực dưới."
+  },
+  "bar_drifts": {
+   "what": "Tạ rời xa người",
+   "why": "Tải lên lưng và vai tăng.",
+   "cue": "Giữ tạ gần người."
+  },
+  "behind_neck": {
+   "what": "Bạn kéo ra sau gáy",
+   "why": "Vai và cổ gặp nguy hiểm.",
+   "cue": "Kéo về ngực trên, phía trước mặt."
+  },
+  "arms_swing": {
+   "what": "Bạn vung tay",
+   "why": "Tay tạo đà còn bụng nghỉ.",
+   "cue": "Giữ tay đứng yên."
+  },
+  "arms_only": {
+   "what": "Chỉ có tay di chuyển",
+   "why": "Cơ liên sườn không làm việc.",
+   "cue": "Xoay cả vai nữa."
+  },
+  "rotation_missing": {
+   "what": "Bạn chưa xoay hết",
+   "why": "Một phần vai không làm việc.",
+   "cue": "Xoay bàn tay hết mức."
+  },
+  "rolls_shoulders": {
+   "what": "Bạn xoay tròn vai",
+   "why": "Khớp bị mài mà không có lợi ích.",
+   "cue": "Nâng thẳng lên."
+  },
+  "shoulders_forward": {
+   "what": "Vai đổ về trước",
+   "why": "Ngực và lưng trên mất độ căng.",
+   "cue": "Nâng ngực và giữ vai phía sau."
+  },
+  "wrist_bends": {
+   "what": "Cổ tay gập ra sau",
+   "why": "Cổ tay chịu áp lực.",
+   "cue": "Giữ cổ tay thẳng."
+  },
+  "forearm_tilts": {
+   "what": "Khuỷu tay không ở dưới cổ tay",
+   "why": "Tạ kéo khuỷu tay và vai sang bên.",
+   "cue": "Giữ khuỷu tay dưới cổ tay."
+  },
+  "forearm_lifts": {
+   "what": "Cẳng tay bị nâng lên",
+   "why": "Bắp tay giúp sức.",
+   "cue": "Giữ cẳng tay ở dưới."
+  },
+  "hands_touch_floor": {
+   "what": "Tay chạm sàn",
+   "why": "Cơ được nghỉ.",
+   "cue": "Giữ tay trên mặt sàn."
+  },
+  "weights_clash": {
+   "what": "Hai quả tạ va vào nhau",
+   "why": "Bạn có thể mất kiểm soát.",
+   "cue": "Dừng ngay trước khi chạm."
+  },
+  "weak_pinch": {
+   "what": "Bạn giữ bằng lòng bàn tay",
+   "why": "Các ngón tay không làm việc.",
+   "cue": "Bóp bằng đầu ngón và dùng tất cả các ngón."
+  },
+  "neck_off_line": {
+   "what": "Đầu không thẳng hàng",
+   "why": "Cổ chịu áp lực.",
+   "cue": "Giữ cổ dài, thẳng hàng với lưng."
+  },
+  "pulls_neck": {
+   "what": "Bạn kéo cổ",
+   "why": "Cổ chịu áp lực.",
+   "cue": "Giữ khoảng cách giữa cằm và ngực."
+  },
+  "knees_cave": {
+   "what": "Đầu gối đổ vào trong",
+   "why": "Khớp gối chịu lực từ bên.",
+   "cue": "Đẩy gối ra ngoài, theo hướng mũi chân."
+  },
+  "knee_caves": {
+   "what": "Đầu gối đổ vào trong",
+   "why": "Khớp gối chịu lực từ bên.",
+   "cue": "Giữ gối thẳng hàng với mũi chân."
+  },
+  "knees_past_toes": {
+   "what": "Đầu gối quá xa phía trước",
+   "why": "Áp lực phía trước gối tăng.",
+   "cue": "Đưa bàn chân ra trước một chút."
+  },
+  "knee_locks": {
+   "what": "Bạn khóa đầu gối",
+   "why": "Tải chuyển từ cơ sang khớp.",
+   "cue": "Giữ gối hơi cong."
+  },
+  "knee_angle_changes": {
+   "what": "Đầu gối gập quá nhiều",
+   "why": "Động tác thành squat.",
+   "cue": "Giữ gối yên và đẩy hông ra sau."
+  },
+  "knees_bend": {
+   "what": "Đầu gối bị gập",
+   "why": "Đùi làm thay.",
+   "cue": "Giữ chân thẳng."
+  },
+  "support_leg_bends": {
+   "what": "Chân kia bị gập",
+   "why": "Bạn mất độ giãn và thăng bằng.",
+   "cue": "Giữ chân kia thẳng."
+  },
+  "heels_lift": {
+   "what": "Gót chân nhấc lên",
+   "why": "Bạn đổ về trước và gối chịu tải.",
+   "cue": "Ép gót xuống sàn."
+  },
+  "stiff_landing": {
+   "what": "Bạn tiếp đất với chân cứng",
+   "why": "Khớp chịu va đập.",
+   "cue": "Gập gối và tiếp đất nhẹ."
+  },
+  "step_length_off": {
+   "what": "Độ dài bước chưa đúng",
+   "why": "Bước ngắn gây áp lực cho gối, bước dài cho háng.",
+   "cue": "Chỉnh lại bước chân."
+  },
+  "stance_too_wide": {
+   "what": "Hai chân quá rộng",
+   "why": "Háng và hông chịu áp lực.",
+   "cue": "Đặt hai chân gần nhau hơn một chút."
+  },
+  "kicks_too_big": {
+   "what": "Bạn đá quá rộng",
+   "why": "Lưng dưới bắt đầu di chuyển.",
+   "cue": "Đá nhỏ hơn."
+  },
+  "hips_far_from_bench": {
+   "what": "Hông rời xa ghế",
+   "why": "Vai bị ép ra sau.",
+   "cue": "Giữ người gần ghế."
+  },
+  "no_hip_curl": {
+   "what": "Chỉ có chân di chuyển",
+   "why": "Cơ hông làm thay việc của bụng.",
+   "cue": "Cuộn hông lên ở trên cùng."
+  },
+  "step_too_crossed": {
+   "what": "Bạn bắt chéo chân quá xa",
+   "why": "Gối và hông bị vặn.",
+   "cue": "Bắt chéo ít hơn một chút."
+  },
+  "feet_too_early": {
+   "what": "Bàn chân di chuyển quá sớm",
+   "why": "Tạ rơi vào vai trước khi tay sẵn sàng.",
+   "cue": "Đẩy trước rồi mới di chuyển chân."
+  },
+  "lifts_with_back": {
+   "what": "Bạn nâng bằng lưng",
+   "why": "Lưng dưới chịu tải đột ngột.",
+   "cue": "Gập gối và nâng bằng chân."
+  },
+  "too_heavy": {
+   "what": "Tạ quá nặng",
+   "why": "Gân phía ngoài khuỷu tay chịu áp lực.",
+   "cue": "Chọn mức tạ nhẹ hơn."
+  }
+ },
+ "exercises": {}
+}

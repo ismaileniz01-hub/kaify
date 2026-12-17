@@ -31,9 +31,9 @@ export const MEASURED: Record<string, Measured> = {
     angle: "elbow",
     detect: { ...PUSH_UP, hands_too_far_up: over("wrist_ahead_of_shoulder", "max", 0.17) },
   },
-  "home.decline_pushups": { rep: byShoulders(0.58), angle: "elbow", detect: PUSH_UP },
+  "home.decline_pushups": { rep: { signal: "hip_travel", start: 0, turn: 0.35 }, angle: "elbow", detect: PUSH_UP },
   "home.chair_pushups": { rep: byShoulders(0.5), angle: "elbow", detect: PUSH_UP },
-  "home.archer_pushups": { detect: { support_arm_bends: null, torso_turns: null } },
+  "home.archer_pushups": { rep: { signal: "shoulder_travel", start: 0.05, turn: 2.2 }, angle: "elbow", detect: { support_arm_bends: null, torso_turns: null } },
   "home.pike_pushups": {
     rep: byShoulders(0.2),
     detect: { hips_drop: under("leg_tilt", "min", 137), elbows_flare: null, shoulders_behind_hands: null },
@@ -62,10 +62,10 @@ export const MEASURED: Record<string, Measured> = {
     detect: { shoulders_behind_hands: over("wrist_ahead_of_shoulder", "max", 0.2), knee_drive_short: null },
   },
   "home.wall_sit": { detect: { knees_past_toes: over("knee_ahead_of_toe", "max", -0.15) } },
-  "home.superman": { detect: { no_pause: null, neck_off_line: null } },
-  "home.floor_press": { detect: { elbows_flare: null } },
+  "home.superman": { rep: { signal: "wrist_height", start: 0.04, turn: 0.32 }, detect: { no_pause: null, neck_off_line: null } },
+  "home.floor_press": { rep: { signal: "wrist_height", start: 0.84, turn: 0.43 }, angle: "elbow", detect: { elbows_flare: null } },
 
-  "gym.dumbbell_fly": { detect: { arms_too_far_back: null } },
+  "gym.dumbbell_fly": { rep: { signal: "wrist_height", start: 2.7, turn: 0.6 }, detect: { arms_too_far_back: null } },
   "gym.incline_dumbbell_bench_press": { detect: { partial_depth: null } },
   "gym.arnold_press": {
     rep: { signal: "wrist_height", start: 0.1, turn: 0.76 },
@@ -73,8 +73,8 @@ export const MEASURED: Record<string, Measured> = {
     detect: { arms_not_straight: null, uneven_arms: over("elbow_height_diff", "max", 0.25, { at: "turn" }) },
   },
   "gym.bayesian_curl": { detect: { elbow_drifts: over("arm_swing", "range", 26) } },
-  "gym.preacher_curl": { detect: { arm_leaves_pad: over("elbow_height", "max", -0.22) } },
-  "gym.decline_bench_press": { detect: { bar_too_high: null } },
+  "gym.preacher_curl": { rep: { signal: "wrist_over_elbow", start: -0.22, turn: 0.45 }, angle: "elbow", detect: { arm_leaves_pad: over("elbow_height", "max", -0.22) } },
+  "gym.decline_bench_press": { rep: { signal: "wrist_height", start: 1.3, turn: 0.39 }, angle: "elbow", detect: { bar_too_high: null } },
   "gym.cable_chest_fly": { detect: { elbow_bends: FLY_ELBOWS, torso_swings: over("torso_tilt", "range", 7) } },
   "gym.cable_crossover": { detect: { elbow_bends: FLY_ELBOWS } },
 
@@ -85,10 +85,10 @@ export const MEASURED: Record<string, Measured> = {
   "gym.wide_grip_row": { rep: { signal: "wrist_ahead_of_hip", start: 1.19, turn: 0.8 } },
   "gym.single_arm_dumbbell_row": { detect: { pulls_too_high: null, no_full_stretch: null } },
 
-  "gym.upright_row": { detect: { torso_swings: null } },
-  "gym.dumbbell_kickbacks": { detect: { arms_not_straight: under("elbow", "max", 158) } },
+  "gym.upright_row": { rep: { signal: "arm_raise", start: 11, turn: 72 }, angle: "elbow", detect: { torso_swings: null } },
+  "gym.dumbbell_kickbacks": { rep: { signal: "hand_towards_hip", start: 0.17, turn: 0.5 }, angle: "elbow", detect: { arms_not_straight: under("elbow", "max", 158) } },
   "gym.skull_crusher": { detect: { elbows_flare: null, elbow_drifts: over("upper_arm_tilt", "range", 28) } },
-  "gym.hyperextension_weighted": { detect: { overextends_top: null } },
+  "gym.hyperextension_weighted": { rep: { signal: "torso_tilt", start: 44, turn: 122 }, angle: "hip", detect: { overextends_top: null } },
   "gym.reverse_curl": { detect: { wrist_bends: null } },
   "gym.overhead_triceps_extension": { detect: { elbows_flare: null } },
 
@@ -104,8 +104,7 @@ export const MEASURED: Record<string, Measured> = {
   },
   "gym.rack_pull": { rep: byShoulders(0.6), detect: { back_rounds: null } },
 
-  "gym.cable_crunch": {
-    rep: { signal: "torso_tilt", start: 17, turn: 81 },
+  "gym.cable_crunch": { rep: { signal: "shoulder_travel", start: 0, turn: 1.14 }, 
     detect: { arms_swing: over("upper_arm_tilt", "range", 86) },
   },
   "gym.weighted_crunch": { detect: { arms_swing: over("wrist_ahead_of_shoulder", "range", 0.48) } },
@@ -114,7 +113,7 @@ export const MEASURED: Record<string, Measured> = {
     detect: { arms_swing: over("upper_arm_tilt", "range", 43) },
   },
   "gym.hanging_leg_raise": { detect: { no_hip_curl: over("hip_line", "max", -0.3, { at: "turn" }) } },
-  "gym.dragon_sit_up": { detect: { hip_bends: null } },
+  "gym.dragon_sit_up": { rep: { signal: "hip_travel", start: 0, turn: 0.73 }, detect: { hip_bends: null } },
   "gym.russian_twist_weighted": {
     rep: { signal: "wrist_ahead_of_knee", start: 0.73, turn: -0.48 },
     detect: { arms_only: null },
@@ -125,4 +124,13 @@ export const MEASURED: Record<string, Measured> = {
   "gym.dumbbell_shrug": SHRUG,
   "gym.trap_bar_shrug": SHRUG,
   "gym.cable_shrug": { rep: byShoulders(0.1), detect: { arms_bend: under("elbow", "min", 147), no_pause: null } },
+
+  "gym.deadlift": { rep: { signal: "hip_travel", start: 0, turn: 0.8 }, angle: "hip" },
+  "gym.romanian_deadlift": { rep: { signal: "hip_travel", start: 0, turn: 0.57 }, angle: "hip" },
+  "gym.standing_calf_raise": { rep: { signal: "hip_travel", start: 0, turn: 0.25 } },
+  "gym.bench_press": { rep: { signal: "elbow_height", start: 0.55, turn: -0.1 }, angle: "elbow" },
+  "gym.barbell_curl": { rep: { signal: "wrist_height", start: -0.96, turn: -0.3 }, angle: "elbow" },
+  "gym.machine_preacher_curl": { rep: { signal: "wrist_height", start: -0.6, turn: 0.157 }, angle: "elbow" },
+  "gym.close_grip_bench_press": { rep: { signal: "elbow_height", start: 0.55, turn: -0.08 }, angle: "elbow" },
+  "gym.leg_press": { rep: { signal: "shoulder_to_knee", start: 1.25, turn: 0.87 }, angle: "knee" },
 };

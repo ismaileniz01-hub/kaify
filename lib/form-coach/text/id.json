@@ -86,7 +86,11 @@
   "from_here": "Dari sini aku bisa memeriksa {n} dari {m} hal.",
   "alex_draft": "Latihanku sudah selesai. Bagaimana hasilnya, dan apa yang perlu kuubah lain kali?",
   "cam_summary": "Setelah latihan, Alex hanya menerima ringkasan singkat: set, repetisi, beban, dan yang perlu diperbaiki.",
-  "any_place": "Tempat lain juga boleh. Kalau aku tidak bisa melihatmu, aku akan bilang."
+  "any_place": "Tempat lain juga boleh. Kalau aku tidak bisa melihatmu, aku akan bilang.",
+  "replay_wrong": "Begini caramu melakukannya.",
+  "replay_best": "Repetisi terbaikmu.",
+  "replay_note": "Ini gambar, bukan video.",
+  "one_side": "Letakkan di sisi lengan yang bekerja."
  },
  "rules": {
   "warm_up": "Lakukan dulu 1-2 set pemanasan dengan beban ringan.",
@@ -128,7 +132,7 @@
  "status": {
   "step_back": "Mundur sampai seluruh tubuhmu terlihat.",
   "too_dark": "Terlalu gelap. Nyalakan lebih banyak lampu.",
-  "one_person": "Hanya boleh ada satu orang di gambar.",
+  "one_person": "Saya hanya mengikuti kamu. Jika saya memilih orang lain, ketuk dirimu di layar.",
   "hold_still": "Diam di posisi awal.",
   "begin": "Siap. Kamu bisa mulai.",
   "lost": "Aku tidak bisa melihatmu dengan jelas. Hitungan dijeda.",

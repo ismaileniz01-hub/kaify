@@ -61,3 +61,20 @@ describe("red lines", () => {
     }
   });
 });
+
+describe("choosing a voice of the browser", () => {
+  const spoken = (lang: string, voices: string[]) => {
+    const speak = vi.fn();
+    vi.stubGlobal("SpeechSynthesisUtterance", class { voice: unknown = null; constructor(public text: string) {} });
+    vi.stubGlobal("window", { speechSynthesis: { getVoices: () => voices.map((name) => ({ lang: name, name, localService: true })), speak, cancel: vi.fn(), speaking: false, pending: false } });
+    createVoice(lang).status("Hi");
+    vi.unstubAllGlobals();
+    return (speak.mock.calls[0]?.[0] as { voice: { lang: string } } | undefined)?.voice.lang ?? null;
+  };
+
+  it("knows the other codes of a language and never takes a similar one", () => {
+    expect(spoken("no", ["en-US", "nb-NO"])).toBe("nb-NO");
+    expect(spoken("he", ["iw_IL"])).toBe("iw_IL");
+    expect(spoken("fi", ["fil-PH"])).toBeNull();
+  });
+});

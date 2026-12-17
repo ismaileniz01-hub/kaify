@@ -86,7 +86,11 @@
   "from_here": "Bu açıdan {m} noktanın {n} tanesini kontrol edebiliyorum.",
   "alex_draft": "Antrenmanımı bitirdim. Sence nasıl geçti, sonraki sefere neyi değiştireyim?",
   "cam_summary": "Antrenman bitince Alex'e yalnızca kısa bir özet gider: set, tekrar, ağırlık ve düzeltilecek nokta.",
-  "any_place": "Başka bir yere koyman da olur. Seni göremezsem söylerim."
+  "any_place": "Başka bir yere koyman da olur. Seni göremezsem söylerim.",
+  "replay_wrong": "Böyle yaptın.",
+  "replay_best": "En temiz tekrarın.",
+  "replay_note": "Bu bir çizim, video değil.",
+  "one_side": "Telefonu çalışan kolunun tarafına koy."
  },
  "rules": {
   "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",
@@ -128,7 +132,7 @@
  "status": {
   "step_back": "Tüm vücudun görünene kadar geri git.",
   "too_dark": "Ortam çok karanlık. Daha fazla ışık aç.",
-  "one_person": "Görüntüde yalnızca bir kişi olmalı.",
+  "one_person": "Yalnız seni izliyorum. Başkasını seçtiysem ekranda kendine dokun.",
   "hold_still": "Başlangıç duruşunda kıpırdamadan bekle.",
   "begin": "Hazır. Başlayabilirsin.",
   "lost": "Seni iyi göremiyorum. Sayım durdu.",

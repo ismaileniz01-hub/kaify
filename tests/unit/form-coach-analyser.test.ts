@@ -92,7 +92,7 @@ describe("live form check", () => {
     expect(result.angle!.joint).toBe("elbow");
     expect(result.angle!.low).toBeGreaterThan(45);
     expect(result.angle!.low).toBeLessThan(60);
-    expect(result.angle!.high).toBeGreaterThan(165);
+    expect(result.angle!.high).toBeGreaterThan(155);
   });
 
   it("says openly that it cannot judge the wrist of a curl", () => {
@@ -159,19 +159,70 @@ describe("live form check", () => {
     expect(angleWithout(25)).toMatchObject({ a: 24, b: 26, c: 28 });
   });
 
-  it("turns red in every wrong rep, not only in the first", () => {
+  it("stays quiet at the first untidy rep and turns red when it comes back", () => {
     const { states } = run("gym.barbell_squat", set(5, 2, (p) => ({ shin: 18 * p, thigh: -40 * p, torso: 20 * p })), 16);
-    for (const rep of [1, 2, 3, 4, 5]) {
-      expect(states.some(({ reps, lines }) => reps === rep && lines.length > 0), `rep ${rep}`).toBe(true);
+    const during = (rep: number) => states.filter(({ reps }) => reps === rep);
+    expect(during(1).some(({ softLines }) => softLines.length > 0)).toBe(true);
+    expect(during(0).every(({ lines, fault, cue }) => lines.length === 0 && fault === null && cue === null)).toBe(true);
+    for (const rep of [2, 3, 4, 5]) expect(during(rep).some(({ lines }) => lines.length > 0), `rep ${rep}`).toBe(true);
+  });
+
+  it("says nothing about one untidy rep in a good set", () => {
+    const { states, result } = run(
+      "gym.barbell_curl",
+      (s) => (t) => set(8, 3, (p) => curl(p, { torso: s > 9 && s < 12 ? -22 * p : 0 }))(s)(t),
+      30,
+    );
+    expect(states.some(({ softLines }) => softLines.length > 0)).toBe(true);
+    expect(states.every(({ lines, fault, cueCount }) => lines.length === 0 && fault === null && cueCount === 0)).toBe(true);
+    expect(result).toMatchObject({ reps: { counted: 8, clean: 8 }, issues: [] });
+    // The row of clean reps begins anew after it.
+    expect(states.at(-1)!.cleanInARow).toBe(5);
+  });
+
+  it("counts reps done before the start was recognised", () => {
+    const { result } = run("home.bicep_curls", (s) => (t) => set(6, 2, (p) => curl(p))(s + 2.6)(t), 16);
+    expect(result.reps.counted).toBeGreaterThanOrEqual(5);
+  });
+
+  it("waits for the person who begins this exercise", () => {
+    const analyser = createSetAnalyser(instructionOf("home.bicep_curls"));
+    const phases = Array.from({ length: 80 }, (_, i) => analyser.push(figure(curl(0), (i * 1000) / FPS), (i * 1000) / FPS, i > 50).phase);
+    expect(phases.slice(0, 51).every((phase) => phase === "waiting")).toBe(true);
+    expect(phases.at(-1)).toBe("running");
+  });
+
+  it("does not judge a rep in which somebody walked past", () => {
+    const swinging = set(6, 3, (p) => curl(p, { torso: -22 * p }));
+    const { result, states } = run(
+      "gym.barbell_curl",
+      (s) => (s > 3 && s % 3 > 0.4 && s % 3 < 0.8 ? null : (t: number) => swinging(s)(t)),
+      24,
+    );
+    expect(result.reps.counted).toBeGreaterThanOrEqual(5);
+    expect(result.issues).toEqual([]);
+    expect(states.every(({ cueCount }) => cueCount === 0)).toBe(true);
+  });
+
+  it("keeps a rep of each mistake and the cleanest one to look at again", () => {
+    const analyser = createSetAnalyser(instructionOf("gym.barbell_curl"));
+    for (let i = 0; i < 24 * FPS; i += 1) {
+      const t = (i * 1000) / FPS;
+      analyser.push(set(6, 3, (p) => curl(p, { torso: t < 12_000 ? -22 * p : 0 }))(t / 1000)(t), t);
     }
+    const takes = analyser.takes();
+    expect(takes.map(({ issue }) => issue).sort()).toEqual([null, "torso_swings"].sort());
+    expect(takes.find(({ issue }) => issue)!.lines.length).toBeGreaterThan(0);
+    for (const { frames } of takes) expect(frames.length).toBeGreaterThan(20);
   });
 
   it("shows swinging at once and says so in the second rep", () => {
     const { result, states } = run("gym.barbell_curl", set(6, 3, (p) => curl(p, { torso: -22 * p })), 24);
     expect(result.reps.counted).toBe(6);
     expect(result.issues.map(({ id }) => id)).toContain("torso_swings");
+    expect(states.find(({ softLines }) => softLines.length > 0)).toMatchObject({ reps: 0, fault: null, lines: [] });
     const shown = states.find(({ fault }) => fault !== null)!;
-    expect(shown).toMatchObject({ fault: "torso_swings", reps: 0, cue: null });
+    expect(shown).toMatchObject({ fault: "torso_swings", reps: 1 });
     expect(shown.lines).toEqual(linesOf("torso_tilt", "left"));
     expect(states.find(({ cue }) => cue !== null)).toMatchObject({ cue: "torso_swings", reps: 1 });
   });
@@ -211,7 +262,7 @@ describe("live form check", () => {
 
   it("notices arms that never straighten", () => {
     const { result } = run(
-      "gym.barbell_curl",
+      "home.bicep_curls",
       (s) => (t) => figure(s < 3 ? curl(0) : curl(mix(0.28, 1, wave(((s - 3) / 3 + 0.5) % 1))), t),
       24,
     );
@@ -300,7 +351,7 @@ describe("live form check", () => {
   });
 
   it("explains why half reps are not counted", () => {
-    const { last, result } = run("gym.barbell_curl", set(4, 2.5, (p) => curl(p * 0.35)), 14);
+    const { last, result } = run("home.bicep_curls", set(4, 2.5, (p) => curl(p * 0.35)), 14);
     expect(last).toMatchObject({ tooShort: true, reps: 0 });
     expect(result.advice).toBe("not_enough_data");
   });

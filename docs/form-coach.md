@@ -29,7 +29,12 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `instruction.ts` | `getInstruction()` joins the above (exercise before family before mistake); `SESSION_RULES` holds timing and scoring | – |
 | `text/<lang>.json` | All written guides, mistakes, cues and advice, found by id | one per language |
 | `load-text.ts` | `loadFormText(lang)`, falls back to English | – |
-| `pose.ts` | Loads MediaPipe, turns a camera picture into body points | – |
+| `tolerances.ts` | How much of a flaw is still fine, for each exercise by itself; `null` = not judged | – |
+| `limits.ts` | Compares a measurement over time with its limit | – |
+| `pose.ts` | Loads MediaPipe | – |
+| `pose-reader.ts` | One picture in, the points of the chosen person out | – |
+| `pose-source.ts`, `pose.worker.ts` | Run the reader beside the page, or on the page where a browser cannot | – |
+| `focus.ts`, `start-poses.ts` | Choose the person who trains and stay with them, see "Only the person who trains" | – |
 | `tracker.ts` | Follows every joint: undoes left/right mix-ups, jumps and short gaps | – |
 | `upright.ts` | For people on a bench: turns the picture so the head is at the top, and the points back | – |
 | `outline.ts` | Reads the edge of the back from the body mask | – |
@@ -37,14 +42,17 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `places.ts` | From which camera positions an exercise can be counted and which mistakes were proven there | – |
 | `talk.ts` | Decides when the coach says something between corrections | – |
 | `model-choice.ts` | Decides whether the largest model is offered on this phone | – |
+| `despike.ts`, `body-shape.ts` | Bridge wrong readings behind a weight; check that the body really came back after a rep | – |
 | `rep-counter.ts` | Counts swings of one number; knows nothing about exercises | – |
 | `analyser.ts` | `createSetAnalyser()`: calibration, reps, checks, cues, automatic end | – |
 | `result.ts` | `summarizeSet()`: turns a set into a `SetResult` | – |
+| `takes.ts` | Keeps the joints of the worst and the cleanest rep for the moving drawing in the result. Never a picture | – |
+| `glide.ts` | Draws the body at the speed of the screen between two readings | – |
 | `body-lines.ts` | Which lines of the body turn red for each signal | – |
 | `voice.ts` | Speaks counts and cues, or plays a tone if the phone has no voice for the language | – |
 
-The screen is `components/form-coach/FormCheckDialog.tsx`. Next to it are the camera (`useFormCamera.ts`)
-and the drawing of the body (`paint-body.ts`).
+The screen is `components/form-coach/FormCheckDialog.tsx`. Next to it are the camera (`useFormCamera.ts`),
+the drawing of the body (`paint-body.ts`), the result (`SetResultView.tsx`) and the moving drawing in it (`Replay.tsx`).
 It opens from the exercise sheet in the library and from a workout (see "A whole workout").
 
 A rule lives in one place. "Hips sag" is written once and used by every push-up and plank.
@@ -63,6 +71,35 @@ A rule lives in one place. "Hips sag" is written once and used by every push-up 
 - The first use downloads about 13 MB. The browser keeps it afterwards.
 - Product pages allow `wasm-unsafe-eval` and `camera=(self)`. Public pages may not run WebAssembly.
 - The video is never recorded or sent. The privacy policy says so; keep it true.
+
+## Only the person who trains
+
+The model finds one person per picture, so others are found by covering who is already known (`focus.ts`).
+
+- **Choice:** near, in the middle, completely in the picture, and standing, sitting or lying as the exercise begins
+  (`START_POSES`). Somebody nearer who is in the middle of a movement is given 4 seconds to come back to the start.
+- Before the first rep everybody is compared again every 4 seconds. Then the choice is locked.
+- **Afterwards** the model sees only the surroundings of this person. Whoever steps in front is told apart by place, size,
+  speed and the colour of the clothes; the picture where that happened is not used. A rep that was partly hidden is
+  counted but not judged.
+- **Second thoughts:** if the set runs, others are in the picture and nothing was counted for 7 seconds, somebody else is
+  tried, at most three times.
+- **A tap** on the screen before the first rep says "this is me". It is never doubted.
+- Colours are compared on the device for the length of the set. No face is recognised and nothing is kept.
+
+## Smooth
+
+- The model runs in a web worker. The page only draws, at the speed of the screen (`glide.ts`).
+- In the real app with the largest scene of the lab, 99 % of the screen pictures came within 17 ms, also with the
+  processor slowed down 4 to 6 times. This was a computer, not a phone.
+- If a phone is too slow, the app changes to the smaller model by itself.
+
+## Not too strict
+
+- `TOLERANCES` lies between sets with small flaws and sets with the real mistake. Small flaws pass without a word.
+- A mistake in a single rep colours the body at most; it is spoken after the second rep in a row and reported only
+  from 30 % of the reps on.
+- `EASY_TO_MISS`: mistakes that are reported when plain, but are also listed as something to mind.
 
 ## Joints
 
@@ -169,9 +206,11 @@ Camera frames stay on the device. Only figures may be stored.
 - `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
 - **Languages:** Turkish, English, German, French, Spanish, Italian and Arabic have everything (`FULL_TEXT` in
-  `load-text.ts`). Portuguese, Russian, Chinese, Hindi, Japanese, Korean and Indonesian have every screen and voice
-  line of the live coach and all mistakes (`LIVE_TEXT`); the written guide of each exercise is still English there.
-  All other app languages show English. Nothing was checked by native speakers.
+  `load-text.ts`). 25 more have every screen and voice line of the live coach and all mistakes (`LIVE_TEXT`): Portuguese,
+  Russian, Chinese, Hindi, Japanese, Korean, Indonesian, Dutch, Polish, Ukrainian, Swedish, Romanian, Czech, Danish,
+  Norwegian, Hungarian, Finnish, Greek, Bulgarian, Azerbaijani, Vietnamese, Thai, Malay, Persian and Hebrew. The
+  written guide of each exercise is still English there. The other 22 app languages show English. Nothing was checked by
+  native speakers.
 
 ## Adding or changing things
 

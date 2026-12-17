@@ -37,6 +37,7 @@
   min-width: 0;
   flex: 1;
   color: var(--fg-1);
+  overflow-wrap: anywhere;
 }
 
 .fc__body {
@@ -110,6 +111,107 @@
   font-weight: 600;
 }
 
+.fc__pop {
+  display: inline-block;
+  animation: fc-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes fc-pop {
+  from {
+    transform: scale(1.45);
+  }
+}
+
+/* How much of the set is done. */
+.fc__bar {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 0.375rem;
+  background: rgb(255 255 255 / 0.16);
+}
+
+.fc__bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #2dd4a7, #4ade80);
+  transform-origin: 0 50%;
+  transition: transform 400ms var(--ease-ink);
+}
+
+[dir="rtl"] .fc__bar span {
+  transform-origin: 100% 50%;
+}
+
+/* Clean reps in a row. */
+.fc__streak {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1rem;
+  padding: 0.375rem 0.875rem 0.375rem 0.625rem;
+  border-radius: 999px;
+  background: rgb(0 0 0 / 0.6);
+  color: #ffb454;
+  font-size: clamp(1.5rem, 7vw, 2.5rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  animation: fc-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+.fc__streak svg {
+  width: 1em;
+  height: 1em;
+  fill: currentcolor;
+}
+
+/* Others are in the picture: who is it? */
+.fc__who {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  max-width: 55%;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--r-card);
+  background: rgb(0 0 0 / 0.72);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.fc-replay {
+  margin: 0.75rem 0;
+}
+
+.fc-replay canvas {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  border-radius: var(--r-card);
+  background: radial-gradient(ellipse at 50% 40%, #1d1a2b, #0b0913);
+}
+
+.fc-replay figcaption {
+  margin-top: 0.375rem;
+  color: var(--fg-3);
+  font-size: 0.8125rem;
+}
+
+.fc-replay b {
+  color: var(--fg-1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc__pop,
+  .fc__streak {
+    animation: none;
+  }
+}
+
 /* The picture turns softly red while something is wrong. */
 .fc__tint {
   position: absolute;
@@ -134,7 +236,7 @@
   padding: 1rem;
   background: rgb(0 0 0 / 0.72);
   color: #fff;
-  font-size: clamp(1.375rem, 6vw, 2.25rem);
+  font-size: clamp(1.125rem, min(6vw, 3vh), 2.25rem);
   font-weight: 600;
   line-height: 1.2;
   text-align: center;
@@ -147,7 +249,8 @@
 
 .fc__message[data-kind="wrong"] {
   background: #b3202a;
-  font-size: clamp(1.625rem, 7.5vw, 2.75rem);
+  /* Large, but on a short screen the body must stay visible above it. */
+  font-size: clamp(1.25rem, min(7.5vw, 3.6vh), 2.75rem);
   font-weight: 700;
 }
 
@@ -307,11 +410,17 @@
   display: block;
 }
 
+/* Below the counter, whose height it repeats. */
 .fc__seen {
-  align-self: center;
-  color: var(--fg-3);
+  position: absolute;
+  inset-block-start: calc(clamp(4.5rem, 22vw, 9rem) + 0.75rem);
+  inset-inline: 1rem;
+  width: fit-content;
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.5rem;
+  background: rgb(0 0 0 / 0.6);
+  color: rgb(255 255 255 / 0.86);
   font-size: 0.8125rem;
-  text-align: center;
 }
 
 .fc__timer small {
