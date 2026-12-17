@@ -40,6 +40,15 @@ const BLIND: Partial<Record<PatternId, readonly Place[]>> = {
   tilted_press: ["rear", "back"],
 };
 
+/** Where one exercise differs from the rest of its pattern: no plates at the sides, or a tower in front. */
+const BLIND_FOR: Record<string, readonly Place[]> = {
+  "home.bodyweight_squat": [],
+  "gym.goblet_squat": [],
+  "gym.assisted_pull_up": ["front"],
+  "gym.dumbbell_bench_press": ["front", "rear", "back"],
+  "gym.dumbbell_romanian_deadlift": ["front", "back"],
+};
+
 /**
  * Mistakes that were also found from a place the rules were not made for: at least three in four of them, and
  * almost never in a set without them. All others are told to the person as not checked.
@@ -64,7 +73,7 @@ const PROVEN: Partial<Record<PatternId, Partial<Record<Place, readonly IssueId[]
 
 export const trustsFrom = ({ pattern }: Instruction, id: IssueId, from: Place): boolean =>
   PROVEN[pattern]?.[from]?.includes(id) ?? false;
-export const canCountFrom = ({ pattern }: Instruction, from: Place): boolean => !BLIND[pattern]?.includes(from);
+export const canCountFrom = ({ key, pattern }: Instruction, from: Place): boolean => !(BLIND_FOR[key] ?? BLIND[pattern])?.includes(from);
 
 /** One arm works and the body hides it from the other side, so the phone has to stand on its side. */
 export const WORKS_ONE_SIDE: ReadonlySet<string> = new Set(["gym.single_arm_dumbbell_row"]);

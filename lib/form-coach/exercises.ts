@@ -26,6 +26,8 @@ const ex = (
 /** Keys match lib/exercise-library.ts without the "library.ex." prefix. */
 export const EXERCISES: Record<string, ExerciseSpec> = {
   // Home
+  "home.knee_pushups": ex("push_up", "full", "side", ["chest"], ["front_delts", "triceps", "abs"], ["hips_sag", "hips_high", "partial_depth"]),
+  "home.push_ups": ex("push_up", "full", "side", ["chest"], ["front_delts", "triceps", "abs"], ["hips_sag", "partial_depth", "hips_high", "elbows_flare"]),
   "home.wide_grip_pushups": ex("push_up", "full", "side", ["chest"], ["front_delts", "triceps", "abs"], ["hips_sag", "partial_depth", "hips_high"]),
   "home.diamond_pushups": ex("push_up", "full", "side", ["triceps"], ["chest", "front_delts", "abs"], ["hips_sag", "hands_too_far_up", "elbows_flare"]),
   "home.decline_pushups": ex("push_up", "full", "side", ["upper_chest", "front_delts"], ["triceps", "abs"], ["hips_sag", "partial_depth", "neck_off_line"]),
@@ -41,6 +43,7 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
   "home.doorway_rows": ex("row", "partial", "side", ["mid_back"], ["lats", "biceps", "grip"], ["body_breaks", "partial_pull", "drops_fast"]),
   "home.inverted_rows": ex("row", "full", "side", ["mid_back", "lats"], ["biceps", "rear_delts", "abs"], ["hips_sag", "pulls_too_high", "partial_pull"]),
   "home.swimmers": ex("prone_sweep", "partial", "above", ["upper_back", "shoulders"], ["lower_back", "glutes"], ["back_arches", "neck_off_line", "rushes"]),
+  "home.bodyweight_squat": ex("squat", "full", "diagonal", ["quads", "glutes"], ["inner_thighs", "hamstrings", "abs"], ["knees_cave", "chest_drops", "heels_lift", "partial_depth"]),
   "home.wall_sit": ex("wall_sit", "full", "side", ["quads"], ["glutes", "abs"], ["knees_past_toes", "holds_too_high", "back_off_wall"]),
   "home.jump_squats": ex("jump_squat", "full", "side", ["quads", "glutes"], ["calves", "hamstrings", "abs"], ["stiff_landing", "knees_cave", "partial_depth"]),
   "home.curtsy_lunges": ex("side_lunge", "partial", "front", ["glutes"], ["quads", "inner_thighs", "side_glutes"], ["knee_caves", "leans_sideways", "step_too_crossed"]),
@@ -58,6 +61,7 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
 
   // Gym: chest
   "gym.bench_press": ex("lying_press", "partial", "diagonal", ["chest"], ["triceps", "front_delts"], ["elbows_flare", "forearm_tilts", "uneven_arms", "partial_depth", "bounces"], { breath: "brace" }),
+  "gym.dumbbell_bench_press": ex("lying_press", "partial", "side", ["chest"], ["triceps", "front_delts"], ["elbows_flare", "forearm_tilts", "uneven_arms", "partial_depth"]),
   "gym.incline_bench_press": ex("tilted_press", "partial", "diagonal", ["upper_chest"], ["front_delts", "triceps"], ["elbows_flare", "forearm_tilts", "uneven_arms", "partial_depth", "hips_lift"], { breath: "brace" }),
   "gym.incline_dumbbell_bench_press": ex("tilted_press", "partial", "diagonal", ["upper_chest"], ["front_delts", "triceps"], ["elbows_flare", "forearm_tilts", "uneven_arms", "partial_depth"]),
   "gym.decline_bench_press": ex("tilted_press", "partial", "diagonal", ["lower_chest"], ["triceps", "front_delts"], ["bar_too_high", "forearm_tilts", "uneven_arms", "partial_depth"], { breath: "brace" }),
@@ -70,6 +74,7 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
   // Gym: back
   "gym.deadlift": ex("floor_pull", "partial", "side", ["glutes", "lower_back", "hamstrings"], ["quads", "upper_back", "grip"], ["back_rounds", "hips_rise_first", "overextends_top"]),
   "gym.pull_up": ex("vertical_pull", "full", "side", ["lats"], ["biceps", "mid_back", "abs"], ["torso_swings", "no_full_stretch", "partial_pull"]),
+  "gym.assisted_pull_up": ex("vertical_pull", "partial", "side", ["lats"], ["biceps", "mid_back"], ["torso_swings", "no_full_stretch", "partial_pull"]),
   "gym.lat_pulldown": ex("vertical_pull", "partial", "side", ["lats"], ["biceps", "mid_back", "rear_delts"], ["behind_neck", "torso_swings", "forearm_tilts", "shrugs", "no_full_stretch", "partial_pull"]),
   "gym.bent_over_row": ex("bent_row", "partial", "side", ["mid_back", "lats"], ["rear_delts", "biceps", "lower_back"], ["back_rounds", "torso_rises", "partial_pull"]),
   "gym.wide_grip_row": ex("seated_row", "partial", "side", ["upper_back", "rear_delts"], ["lats", "biceps"], ["torso_swings", "partial_pull", "drops_fast"]),
@@ -103,12 +108,15 @@ export const EXERCISES: Record<string, ExerciseSpec> = {
   "gym.dumbbell_kickbacks": ex("kickback_arm", "full", "side", ["triceps"], ["rear_delts", "abs"], ["elbow_drifts", "arms_not_straight", "rushes"]),
 
   // Gym: legs
+  "gym.goblet_squat": ex("squat", "full", "diagonal", ["quads", "glutes"], ["inner_thighs", "upper_back", "abs"], ["knees_cave", "chest_drops", "heels_lift", "partial_depth"]),
   "gym.barbell_squat": ex("squat", "partial", "diagonal", ["quads", "glutes"], ["inner_thighs", "lower_back", "abs"], ["knees_cave", "chest_drops", "heels_lift", "partial_depth"]),
   "gym.leg_press": ex("leg_press", "partial", "side", ["quads", "glutes"], ["hamstrings", "inner_thighs"], ["pelvis_tucks", "knee_locks", "partial_depth"]),
   "gym.lunge": ex("lunge", "full", "side", ["quads", "glutes"], ["hamstrings", "stabilizers"], ["knee_caves", "partial_depth", "step_length_off"]),
+  "gym.step_up": ex("step_up", "partial", "side", ["quads", "glutes"], ["hamstrings", "stabilizers"], ["chest_drops", "hips_not_open", "knee_caves", "drops_fast"]),
   "gym.leg_extension": ex("leg_extension", "partial", "side", ["quads"], [], ["drops_fast", "hips_lift", "partial_top"]),
   "gym.leg_curl": ex("leg_curl", "partial", "side", ["hamstrings"], ["calves"], ["hips_lift", "partial_top", "drops_fast"]),
   "gym.romanian_deadlift": ex("hip_hinge", "partial", "side", ["hamstrings", "glutes"], ["lower_back", "grip"], ["back_rounds", "knee_angle_changes", "bar_drifts"]),
+  "gym.dumbbell_romanian_deadlift": ex("hip_hinge", "partial", "side", ["hamstrings", "glutes"], ["lower_back", "grip"], ["back_rounds", "knee_angle_changes", "bar_drifts"]),
   "gym.sumo_deadlift": ex("floor_pull", "partial", "front", ["glutes", "inner_thighs", "quads"], ["lower_back", "upper_back", "grip"], ["back_rounds", "knees_cave", "stance_too_wide"]),
   "gym.hip_thrust": ex("hip_thrust", "full", "side", ["glutes"], ["hamstrings", "quads", "abs"], ["back_arches", "hips_not_open", "drops_fast"]),
   "gym.cable_glute_kickback": ex("kickback_leg", "full", "side", ["glutes"], ["hamstrings", "abs"], ["back_arches", "torso_swings", "rushes"]),

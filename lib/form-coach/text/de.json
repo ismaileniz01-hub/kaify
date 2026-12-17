@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Knie dich auf eine Matte und setz die Hände etwas weiter als schulterbreit auf, Finger nach vorn.",
+    "Geh mit den Händen nach vorn, bis Kopf, Rücken, Hüfte und Knie eine Linie bilden.",
+    "Spann Bauch und Po an. Die Hüfte bleibt offen und schiebt sich nicht nach hinten."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk die Brust zwischen die Hände, die Oberarme etwa 45-60 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust wenige Zentimeter über dem Boden ist.",
+    "Drück den Boden weg und komm mit Brust und Hüfte gemeinsam hoch."
+   ],
+   "good": "Deine Brust kommt ganz nah an den Boden und deine Arme sind oben gestreckt.",
+   "safety": "Stütz dich auf die weiche Stelle knapp über den Kniescheiben, nicht auf die Kniescheiben selbst.",
+   "easier": "Mach die Übung im Stehen, mit den Händen an der Wand oder auf einer Arbeitsplatte.",
+   "harder": "Senk dich in 3-4 Sekunden ab oder beginn mit ein paar normalen Liegestützen."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Setz die Hände etwas weiter als schulterbreit auf, Finger nach vorn.",
+    "Stell die Füße zusammen oder hüftbreit auf die Zehen.",
+    "Spann Bauch und Po an, sodass Kopf, Rücken, Hüfte und Fersen eine Linie bilden."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk die Brust zwischen die Hände, die Oberarme etwa 45-60 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust wenige Zentimeter über dem Boden ist.",
+    "Drück den Boden weg und komm in einem Stück hoch, ohne die Ellbogen ruckartig durchzustrecken."
+   ],
+   "good": "Deine Brust kommt ganz nah an den Boden und deine Arme sind oben gestreckt.",
+   "safety": "Zeigen die Ellbogen gerade zur Seite, werden die Schultern stärker belastet.",
+   "easier": "Setz die Hände auf eine Bank oder mach die Übung auf den Knien.",
+   "harder": "Geh langsamer runter oder leg die Füße höher."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Setz die Hände etwa eine Handbreit weiter als schulterbreit auf, Finger nach vorn.",
@@ -924,6 +956,22 @@
    "easier": "Beweg immer nur einen Arm.",
    "harder": "Halte jede Endposition 2 Sekunden."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Stell die Füße etwa schulterbreit auf, die Zehen leicht nach außen.",
+    "Streck die Arme für das Gleichgewicht nach vorn.",
+    "Spann den Bauch an und schau nach vorn."
+   ],
+   "steps": [
+    "Beug Hüfte und Knie gemeinsam und setz dich zwischen die Füße. Die Knie folgen der Richtung der Zehen.",
+    "Geh so tief, wie die Fersen am Boden und der Rücken gerade bleiben.",
+    "Drück den Boden mit dem ganzen Fuß weg. Brust und Hüfte steigen gemeinsam."
+   ],
+   "good": "Die Oberschenkel sind fast parallel zum Boden oder so tief, wie du ohne abhebende Fersen oder runden unteren Rücken kommst.",
+   "safety": "Wenn die Knie schmerzen, geh weniger tief und beweg dich langsamer.",
+   "easier": "Setz dich auf einen Stuhl und steh wieder auf.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
   "home.wall_sit": {
    "setup": [
     "Lehn den Rücken an eine Wand, die Füße etwa einen halben Meter davor.",
@@ -1163,6 +1211,22 @@
    "easier": "Nimm Kurzhanteln oder die Brustpresse.",
    "harder": "Halte 1 Sekunde auf der Brust."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Setz dich ans Ende einer flachen Bank, die Kurzhanteln auf den Knien.",
+    "Leg dich zurück und hilf den Hanteln mit den Knien nach oben.",
+    "Zieh die Schulterblätter nach hinten und unten und lass die Hüfte auf der Bank."
+   ],
+   "steps": [
+    "Drück die Kurzhanteln über der Brust nach oben.",
+    "Senk sie neben die Brust, Oberarme etwa 45 Grad vom Körper, Unterarme senkrecht.",
+    "Stopp, wenn du eine Dehnung in der Brust spürst, und drück dann."
+   ],
+   "good": "Unten sind die Hanteln auf Brusthöhe, oben sind die Arme gestreckt.",
+   "safety": "Bring die Kurzhanteln nach dem Satz auf die Knie und setz dich auf. Lass sie nicht zur Seite fallen.",
+   "easier": "Nimm weniger Gewicht oder immer nur einen Arm.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Stell die Bank auf 30-45 Grad.",
@@ -1322,6 +1386,22 @@
    "safety": "Spring nicht von der Stange; nimm eine Stufe.",
    "easier": "Nimm ein Widerstandsband, eine Klimmzugmaschine mit Unterstützung oder mach nur die langsame Abwärtsbewegung.",
    "harder": "Häng dir ein Gewicht an die Hüfte."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Stell die Unterstützung am Gerät ein. Mehr Gewicht am Stapel bedeutet mehr Hilfe.",
+    "Greif etwas weiter als schulterbreit und setz die Knie nacheinander auf das Polster.",
+    "Häng mit gestreckten Armen und spann den Bauch an."
+   ],
+   "steps": [
+    "Zieh die Ellbogen hinunter zu den Rippen, um dich hochzuziehen.",
+    "Halte kurz an, wenn dein Kinn die Stange erreicht.",
+    "Senk dich 2-3 Sekunden lang ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Oben ist dein Kinn auf Höhe der Stange, unten sind die Arme gestreckt.",
+   "safety": "Nimm ein Knie nach dem anderen herunter und halte dich fest, bis dein Fuß auf der Stufe steht. Das Polster schnellt hoch.",
+   "easier": "Stell mehr Unterstützung ein oder nimm ein dickeres Widerstandsband.",
+   "harder": "Stell alle ein bis zwei Wochen etwas weniger Unterstützung ein."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Nimm einen Arm und wenig Gewicht.",
    "harder": "Nimm den Kabelzug."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Halte eine Kurzhantel senkrecht mit beiden Händen nah an der Brust.",
+    "Stell die Füße etwa schulterbreit auf, die Zehen leicht nach außen.",
+    "Ellbogen nach unten, Brust bleibt oben, Bauch fest."
+   ],
+   "steps": [
+    "Beug Hüfte und Knie gemeinsam und setz dich zwischen die Füße. Die Knie folgen der Richtung der Zehen.",
+    "Lass die Ellbogen zwischen den Knien durch und halte die Hantel an der Brust.",
+    "Drück den Boden mit dem ganzen Fuß weg. Brust und Hüfte steigen gemeinsam."
+   ],
+   "good": "Die Oberschenkel sind fast parallel zum Boden oder so tief, wie du ohne abhebende Fersen oder runden unteren Rücken kommst.",
+   "safety": "Lass dich von der Hantel nicht nach vorn ziehen. Wenn es passiert, nimm weniger Gewicht.",
+   "easier": "Mach die Kniebeuge ohne Gewicht oder auf eine Box.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Stell die Stange etwas unter Schulterhöhe ein und leg sie auf den oberen Rücken, nicht auf den Nacken.",
@@ -1735,6 +1831,22 @@
    "easier": "Bleib auf der Stelle, ohne Schritte, oder halte dich fest.",
    "harder": "Mach Ausfallschritte im Gehen oder nimm mehr Gewicht."
   },
+  "gym.step_up": {
+   "setup": [
+    "Stell dich vor eine stabile Box oder Bank, die höchstens kniehoch ist.",
+    "Stell einen Fuß ganz darauf, auch die Ferse.",
+    "Spann den Bauch an und schau nach vorn."
+   ],
+   "steps": [
+    "Drück dich mit dem Fuß auf der Box hoch und steh ganz aufrecht.",
+    "Stoß dich nicht mit dem Fuß am Boden ab; er kommt nur mit.",
+    "Steig mit demselben Fuß langsam ab. Mach erst eine Seite fertig oder wechsle die Beine."
+   ],
+   "good": "Oben sind Knie und Hüfte gestreckt und du stehst einen Moment still.",
+   "safety": "Achte darauf, dass die Box nicht rutschen oder kippen kann.",
+   "easier": "Nimm eine niedrigere Stufe oder halte dich irgendwo fest.",
+   "harder": "Halte Kurzhanteln oder senk dich in 3 Sekunden ab."
+  },
   "gym.leg_extension": {
    "setup": [
     "Drück den Rücken ans Polster und bring die Knie auf Höhe des Drehpunkts der Maschine.",
@@ -1781,6 +1893,22 @@
    "good": "Bei den meisten endet die Stange zwischen knapp unter dem Knie und der Mitte des Schienbeins. Deine Beweglichkeit entscheidet, nicht der Boden.",
    "safety": "Mach den Rücken nicht rund, um tiefer zu kommen. Frag bei Rückenschmerzen zuerst eine Fachperson.",
    "easier": "Nimm Kurzhanteln und mach die Bewegung kleiner.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Halte die Kurzhanteln vor den Oberschenkeln, Handflächen zu dir.",
+    "Stell die Füße hüftbreit auf, beug die Knie leicht und behalte diesen Winkel bei.",
+    "Heb die Brust und halte die Schultern hinten."
+   ],
+   "steps": [
+    "Schieb die Hüfte zurück, als wolltest du die Wand hinter dir berühren.",
+    "Lass die Hanteln nah an den Beinen nach unten gleiten.",
+    "Stopp, wenn die Hüfte nicht weiter zurück kann, schieb sie dann vor und steh auf."
+   ],
+   "good": "Bei den meisten enden die Hanteln zwischen knapp unter dem Knie und der Mitte des Schienbeins. Deine Beweglichkeit entscheidet, nicht der Boden.",
+   "safety": "Mach den Rücken nicht rund, um tiefer zu kommen. Frag bei Rückenschmerzen zuerst eine Fachperson.",
+   "easier": "Nimm weniger Gewicht und mach die Bewegung kleiner.",
    "harder": "Halte unten 1-2 Sekunden."
   },
   "gym.sumo_deadlift": {

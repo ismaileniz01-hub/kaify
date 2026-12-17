@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kniel op een mat en zet je handen iets breder dan je schouders neer, vingers naar voren.",
+    "Loop met je handen naar voren tot hoofd, rug, heupen en knieën één lijn vormen.",
+    "Span je buik en billen aan. Je heupen blijven open en gaan niet naar achteren."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw borst tussen uw handen zakken, waarbij uw bovenarmen ongeveer 45-60 graden van uw lichaam verwijderd zijn.",
+    "Stop wanneer je borst een paar centimeter van de vloer verwijderd is.",
+    "Duw de vloer weg en kom met borst en heupen tegelijk omhoog."
+   ],
+   "good": "Je borst komt heel dicht bij de grond en je armen strekken zich bovenaan.",
+   "safety": "Steun op het zachte deel net boven je knieschijven, niet op de knieschijven zelf.",
+   "easier": "Doe het staand met je handen tegen een muur of op een aanrecht.",
+   "harder": "Zak in 3-4 seconden of begin met een paar gewone push-ups."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Zet je handen iets breder dan je schouders neer, vingers naar voren.",
+    "Houd uw voeten bij elkaar of op heupbreedte van elkaar, op uw tenen.",
+    "Span je buik- en bilspieren aan zodat hoofd, rug, heupen en hielen één lijn vormen."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw borst tussen uw handen zakken, waarbij uw bovenarmen ongeveer 45-60 graden van uw lichaam verwijderd zijn.",
+    "Stop wanneer je borst een paar centimeter van de vloer verwijderd is.",
+    "Duw de vloer weg en sta in één stuk op, zonder uw ellebogen recht te klappen."
+   ],
+   "good": "Je borst komt heel dicht bij de grond en je armen strekken zich bovenaan.",
+   "safety": "Ellebogen die recht opzij wijzen, belasten je schouders meer.",
+   "easier": "Leg je handen op een bankje of doe het op je knieën.",
+   "harder": "Laat u langzamer zakken of breng uw voeten omhoog."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Plaats uw handen ongeveer één hand breder dan uw schouders, met de vingers naar voren.",
@@ -924,6 +956,22 @@
    "easier": "Beweeg één arm tegelijk.",
    "harder": "Houd elke eindpositie 2 seconden vast."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Plaats uw voeten op schouderbreedte uit elkaar, met uw tenen iets naar buiten gedraaid.",
+    "Strek je armen naar voren voor je evenwicht.",
+    "Span je maag aan en kijk vooruit."
+   ],
+   "steps": [
+    "Buig heupen en knieën naar elkaar toe en ga tussen je voeten zitten. Je knieën volgen de richting van je tenen.",
+    "Zak zo ver als je hielen op de vloer blijven en je rug recht blijft.",
+    "Duw de vloer met uw hele voet weg. Borst en heupen komen samen omhoog."
+   ],
+   "good": "Je dijen zijn bijna gelijk met de vloer, of zo diep als je kunt gaan zonder je hielen op te tillen of je onderrug rond te maken.",
+   "safety": "Als je knieën pijn doen, ga dan minder diep en beweeg langzamer.",
+   "easier": "Ga op een stoel zitten en sta weer op.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
   "home.wall_sit": {
    "setup": [
     "Leun met je rug tegen een muur met je voeten ongeveer een halve meter ervoor.",
@@ -1163,6 +1211,22 @@
    "easier": "Gebruik dumbbells of de borstpersmachine.",
    "harder": "Pauzeer 1 seconde op je borst."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Ga op het uiteinde van een vlakke bank zitten met de dumbbells op je knieën.",
+    "Ga achterover liggen en help de dumbbells met je knieën omhoog.",
+    "Trek je schouderbladen naar achteren en naar beneden en houd je heupen op de bank."
+   ],
+   "steps": [
+    "Duw de dumbbells omhoog boven je borst.",
+    "Laat ze naast je borst zakken, bovenarmen ongeveer 45 graden van je lichaam en onderarmen verticaal.",
+    "Stop wanneer u een rek in uw borst voelt en duw vervolgens het gewicht omhoog."
+   ],
+   "good": "Onderaan zijn de dumbbells ter hoogte van je borst en bovenaan zijn je armen gestrekt.",
+   "safety": "Breng de dumbbells na de set naar je knieën en kom overeind. Laat ze niet naar de zijkant vallen.",
+   "easier": "Gebruik een lichter gewicht of één arm tegelijk.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Stel de bank in op 30-45 graden.",
@@ -1322,6 +1386,22 @@
    "safety": "Spring niet van de stang af; gebruik een opstapje.",
    "easier": "Gebruik een weerstandsband, een ondersteunde machine of alleen de langzame weg naar beneden.",
    "harder": "Hang een gewicht aan je middel."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Kies de hulp op het apparaat. Meer gewicht betekent meer hulp.",
+    "Pak de handgrepen iets breder dan je schouders vast en zet je knieën één voor één op het kussen.",
+    "Hang met gestrekte armen en span uw buik aan."
+   ],
+   "steps": [
+    "Trek uw ellebogen naar uw ribben toe om uzelf op te tillen.",
+    "Pauzeer kort wanneer je kin de stang bereikt.",
+    "Laat jezelf 2-3 seconden zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je kin bevindt zich ter hoogte van de stang bovenaan en je armen zijn recht onderaan.",
+   "safety": "Haal één knie tegelijk weg en houd vast tot je voet op de trede staat. Het kussen schiet omhoog.",
+   "easier": "Stel meer hulp in of gebruik een dikkere weerstandsband.",
+   "harder": "Stel elke week of twee weken iets minder hulp in."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Gebruik één arm en een licht gewicht.",
    "harder": "Gebruik een kabel."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Houd één dumbbell rechtop met beide handen, dicht bij je borst.",
+    "Plaats uw voeten op schouderbreedte uit elkaar, met uw tenen iets naar buiten gedraaid.",
+    "Ellebogen naar beneden, borst omhoog, buik aangespannen."
+   ],
+   "steps": [
+    "Buig heupen en knieën naar elkaar toe en ga tussen je voeten zitten. Je knieën volgen de richting van je tenen.",
+    "Laat je ellebogen tussen je knieën door gaan en houd de dumbbell tegen je borst.",
+    "Duw de vloer met uw hele voet weg. Borst en heupen komen samen omhoog."
+   ],
+   "good": "Je dijen zijn bijna gelijk met de vloer, of zo diep als je kunt gaan zonder je hielen op te tillen of je onderrug rond te maken.",
+   "safety": "Laat de dumbbell je niet naar voren trekken. Gebeurt dat wel, neem dan minder gewicht.",
+   "easier": "Squat zonder gewicht of tot op een box.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Plaats de stang iets onder schouderhoogte en laat hem op uw bovenrug rusten, niet op uw nek.",
@@ -1735,6 +1831,22 @@
    "easier": "Blijf op één plek zonder te stappen, of houd je ergens aan vast.",
    "harder": "Doe walking lunges of gebruik meer gewicht."
   },
+  "gym.step_up": {
+   "setup": [
+    "Ga voor een stevige box of bank staan die hooguit kniehoog is.",
+    "Zet één hele voet erop, ook de hiel.",
+    "Span je maag aan en kijk vooruit."
+   ],
+   "steps": [
+    "Duw met de voet op de box en ga helemaal rechtop staan.",
+    "Zet je niet af met de voet op de vloer; die volgt alleen.",
+    "Stap langzaam terug met dezelfde voet. Maak één kant af of wissel van been."
+   ],
+   "good": "Bovenaan zijn je knie en heup gestrekt en sta je even stil.",
+   "safety": "Zorg dat de box niet kan schuiven of kantelen.",
+   "easier": "Gebruik een lagere trede of houd je ergens aan vast.",
+   "harder": "Houd dumbbells vast of zak in 3 seconden."
+  },
   "gym.leg_extension": {
    "setup": [
     "Druk uw rug tegen het kussen en lijn uw knieën uit met het draaipunt van de machine.",
@@ -1781,6 +1893,22 @@
    "good": "Bij de meeste mensen eindigt de stang tussen net onder de knie en het midden van het scheenbeen. Jouw flexibiliteit bepaalt, niet de vloer.",
    "safety": "Maak je rug niet bol om dieper te komen. Vraag bij rugpijn eerst een deskundige.",
    "easier": "Gebruik dumbbells en een kortere beweging.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Houd de dumbbells voor je bovenbenen, handpalmen naar je toe.",
+    "Plaats uw voeten op heupbreedte uit elkaar, buig uw knieën lichtjes en houd deze hoek aan.",
+    "Til je borst op en houd je schouders naar achteren."
+   ],
+   "steps": [
+    "Duw je heupen naar achteren alsof je de muur achter je wilt aanraken.",
+    "Laat de dumbbells dicht langs je benen zakken.",
+    "Stop wanneer je heupen niet verder naar achteren kunnen, duw ze dan naar voren en sta op."
+   ],
+   "good": "Bij de meeste mensen eindigen de dumbbells tussen net onder de knie en het midden van het scheenbeen. Je lenigheid beslist, niet de vloer.",
+   "safety": "Maak je rug niet bol om dieper te komen. Vraag bij rugpijn eerst een deskundige.",
+   "easier": "Gebruik een lichter gewicht en een kortere beweging.",
    "harder": "Pauzeer onderaan 1-2 seconden."
   },
   "gym.sumo_deadlift": {

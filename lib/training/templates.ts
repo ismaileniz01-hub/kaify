@@ -112,7 +112,7 @@ export const WORKOUT_TEMPLATES: readonly WorkoutTemplate[] = [
         dayIndex: 0,
         labelKey: "workout.day.push",
         exercises: [
-          item("library.ex.home.wide_grip_pushups", 3, 10),
+          item("library.ex.home.push_ups", 3, 10),
           item("library.ex.home.pike_pushups", 3, 8),
           item("library.ex.home.chair_pushups", 3, 10),
         ],
@@ -130,7 +130,7 @@ export const WORKOUT_TEMPLATES: readonly WorkoutTemplate[] = [
         dayIndex: 2,
         labelKey: "workout.day.legs",
         exercises: [
-          item("library.ex.home.jump_squats", 3, 10),
+          item("library.ex.home.bodyweight_squat", 3, 12),
           item("library.ex.home.glute_bridges", 3, 12),
           item("library.ex.home.wall_sit", 3, 8),
         ],

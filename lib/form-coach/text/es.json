@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Arrodíllate en una esterilla y coloca las manos un poco más abiertas que los hombros, con los dedos hacia delante.",
+    "Avanza con las manos hasta que cabeza, espalda, cadera y rodillas formen una línea.",
+    "Aprieta el abdomen y los glúteos. La cadera se queda abierta, sin irse hacia atrás."
+   ],
+   "steps": [
+    "Flexiona los codos y baja el pecho entre las manos, con los brazos a unos 45-60 grados del cuerpo.",
+    "Para cuando el pecho esté a pocos centímetros del suelo.",
+    "Empuja el suelo y sube el pecho y la cadera a la vez."
+   ],
+   "good": "El pecho llega muy cerca del suelo y los brazos quedan estirados arriba.",
+   "safety": "Apóyate en la parte blanda justo encima de las rótulas, no en las rótulas.",
+   "easier": "Hazlo de pie, con las manos en una pared o una encimera.",
+   "harder": "Baja en 3-4 segundos o empieza con unas pocas flexiones normales."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Coloca las manos un poco más abiertas que los hombros, con los dedos hacia delante.",
+    "Mantén los pies juntos o a la anchura de la cadera, de puntillas.",
+    "Aprieta el abdomen y los glúteos para que cabeza, espalda, cadera y talones formen una línea."
+   ],
+   "steps": [
+    "Flexiona los codos y baja el pecho entre las manos, con los brazos a unos 45-60 grados del cuerpo.",
+    "Para cuando el pecho esté a pocos centímetros del suelo.",
+    "Empuja el suelo y sube en bloque, sin estirar los codos de golpe."
+   ],
+   "good": "El pecho llega muy cerca del suelo y los brazos quedan estirados arriba.",
+   "safety": "Los codos abiertos hacia los lados cargan más los hombros.",
+   "easier": "Pon las manos en un banco o hazlo de rodillas.",
+   "harder": "Baja más despacio o eleva los pies."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Coloca las manos un palmo más separadas que los hombros, con los dedos hacia delante.",
@@ -924,6 +956,22 @@
    "easier": "Mueve un brazo cada vez.",
    "harder": "Mantén cada posición final 2 segundos."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Coloca los pies más o menos a la anchura de los hombros, con las puntas un poco hacia fuera.",
+    "Estira los brazos hacia delante para mantener el equilibrio.",
+    "Aprieta el abdomen y mira al frente."
+   ],
+   "steps": [
+    "Flexiona cadera y rodillas a la vez y siéntate entre los pies. Las rodillas siguen la dirección de los pies.",
+    "Baja mientras los talones sigan en el suelo y la espalda siga recta.",
+    "Empuja el suelo con todo el pie. Pecho y cadera suben a la vez."
+   ],
+   "good": "Los muslos quedan casi paralelos al suelo, o tan abajo como puedas sin levantar los talones ni encorvar la zona lumbar.",
+   "safety": "Si te duelen las rodillas, baja menos y muévete más despacio.",
+   "easier": "Siéntate en una silla y vuelve a levantarte.",
+   "harder": "Haz una pausa de 1-2 segundos abajo."
+  },
   "home.wall_sit": {
    "setup": [
     "Apoya la espalda en una pared, con los pies a medio metro por delante.",
@@ -1163,6 +1211,22 @@
    "easier": "Usa mancuernas o la máquina de press de pecho.",
    "harder": "Haz una pausa de 1 segundo en el pecho."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Siéntate en el extremo de un banco plano con las mancuernas sobre las rodillas.",
+    "Túmbate y ayuda con las rodillas a subir las mancuernas.",
+    "Lleva los omóplatos atrás y abajo y mantén la cadera en el banco."
+   ],
+   "steps": [
+    "Empuja las mancuernas hacia arriba, sobre el pecho.",
+    "Bájalas junto al pecho, con los brazos a unos 45 grados del cuerpo y los antebrazos verticales.",
+    "Para cuando notes el estiramiento en el pecho y empuja."
+   ],
+   "good": "Abajo las mancuernas están a la altura del pecho y arriba los brazos están estirados.",
+   "safety": "Después de la serie, lleva las mancuernas a las rodillas y siéntate. No las dejes caer a los lados.",
+   "easier": "Usa menos peso o un brazo cada vez.",
+   "harder": "Haz una pausa de 1-2 segundos abajo."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Ajusta el banco a 30-45 grados.",
@@ -1322,6 +1386,22 @@
    "safety": "No saltes de la barra; usa un escalón.",
    "easier": "Usa una banda elástica, una máquina asistida o haz solo la bajada lenta.",
    "harder": "Cuélgate un peso de la cintura."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Elige la ayuda en la máquina. Más peso en la pila significa más ayuda.",
+    "Agarra las asas un poco más abiertas que los hombros y apoya las rodillas en la almohadilla, una después de la otra.",
+    "Cuélgate con los brazos estirados y aprieta el abdomen."
+   ],
+   "steps": [
+    "Lleva los codos hacia las costillas para subir.",
+    "Haz una pausa corta cuando la barbilla llegue a la barra.",
+    "Baja en 2-3 segundos hasta estirar los brazos."
+   ],
+   "good": "Arriba, la barbilla está a la altura de la barra; abajo, los brazos están estirados.",
+   "safety": "Baja una rodilla cada vez y no te sueltes hasta tener el pie en el escalón. La almohadilla sube de golpe.",
+   "easier": "Pon más ayuda o usa una banda elástica más gruesa.",
+   "harder": "Quita un poco de ayuda cada una o dos semanas."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Usa un brazo y poco peso.",
    "harder": "Usa una polea."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Sujeta una mancuerna en vertical con las dos manos, cerca del pecho.",
+    "Coloca los pies más o menos a la anchura de los hombros, con las puntas un poco hacia fuera.",
+    "Codos hacia abajo, pecho alto y abdomen firme."
+   ],
+   "steps": [
+    "Flexiona cadera y rodillas a la vez y siéntate entre los pies. Las rodillas siguen la dirección de los pies.",
+    "Deja que los codos pasen entre las rodillas y mantén la mancuerna pegada al pecho.",
+    "Empuja el suelo con todo el pie. Pecho y cadera suben a la vez."
+   ],
+   "good": "Los muslos quedan casi paralelos al suelo, o tan abajo como puedas sin levantar los talones ni encorvar la zona lumbar.",
+   "safety": "No dejes que la mancuerna te tire hacia delante. Si lo hace, usa menos peso.",
+   "easier": "Haz la sentadilla sin peso o hasta un cajón.",
+   "harder": "Haz una pausa de 1-2 segundos abajo."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Coloca la barra un poco por debajo de los hombros y apóyala en la espalda alta, no en el cuello.",
@@ -1735,6 +1831,22 @@
    "easier": "Quédate en el sitio sin dar pasos, o agárrate a algo.",
    "harder": "Haz zancadas caminando o usa más peso."
   },
+  "gym.step_up": {
+   "setup": [
+    "Ponte delante de un cajón o banco firme, como mucho a la altura de la rodilla.",
+    "Apoya un pie entero encima, también el talón.",
+    "Aprieta el abdomen y mira al frente."
+   ],
+   "steps": [
+    "Empuja con el pie del cajón y ponte totalmente de pie.",
+    "No te impulses con el pie del suelo; solo acompaña.",
+    "Baja despacio con el mismo pie. Termina un lado o cambia de pierna."
+   ],
+   "good": "Arriba la rodilla y la cadera están estiradas y te quedas quieto un momento.",
+   "safety": "Asegúrate de que el cajón no pueda resbalar ni volcar.",
+   "easier": "Usa un escalón más bajo o agárrate a algo.",
+   "harder": "Sujeta mancuernas o baja en 3 segundos."
+  },
   "gym.leg_extension": {
    "setup": [
     "Pega la espalda al respaldo y alinea las rodillas con el eje de la máquina.",
@@ -1781,6 +1893,22 @@
    "good": "En la mayoría de las personas la barra termina entre justo debajo de la rodilla y la mitad de la espinilla. Lo decide tu flexibilidad, no el suelo.",
    "safety": "No encorves la espalda para bajar más. Con dolor de espalda, consulta antes a un profesional.",
    "easier": "Usa mancuernas y un movimiento más corto.",
+   "harder": "Haz una pausa de 1-2 segundos abajo."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Sujeta las mancuernas delante de los muslos, con las palmas hacia ti.",
+    "Coloca los pies a la anchura de la cadera, flexiona un poco las rodillas y mantén ese ángulo.",
+    "Saca el pecho y mantén los hombros atrás."
+   ],
+   "steps": [
+    "Lleva la cadera atrás, como si quisieras tocar la pared que tienes detrás.",
+    "Deja que las mancuernas bajen cerca de las piernas.",
+    "Para cuando la cadera no pueda ir más atrás, empújala hacia delante y levántate."
+   ],
+   "good": "En la mayoría de las personas, las mancuernas llegan entre justo debajo de la rodilla y la mitad de la espinilla. Lo decide tu flexibilidad, no el suelo.",
+   "safety": "No encorves la espalda para bajar más. Con dolor de espalda, consulta antes a un profesional.",
+   "easier": "Usa menos peso y un movimiento más corto.",
    "harder": "Haz una pausa de 1-2 segundos abajo."
   },
   "gym.sumo_deadlift": {

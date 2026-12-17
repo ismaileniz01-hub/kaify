@@ -199,6 +199,8 @@ export const PATTERNS = {
     detect: { pelvis_tucks: over("hip_travel", "max", 0.16, SIDE_ONLY) },
   }),
   lunge: reps("brace", "knee", 165, 95, "toStart", { detect: { chest_drops: over("torso_tilt", "max", 35) } }),
+  // The whole body rises by the height of the box, so the hips are followed instead of the knee the box hides.
+  step_up: reps("push", "hip_travel", 0, 0.85, "toTurn", { angle: "knee", detect: { chest_drops: over("torso_tilt", "max", 36) } }),
   side_lunge: reps("brace", "knee", 165, 110, "toStart"),
   leg_extension: reps("effort", "knee", 95, 165, "toTurn"),
   leg_curl: reps("effort", "knee", 165, 78, "toTurn", { detect: { hips_lift: over("hip_travel", "max", 0.15) } }),

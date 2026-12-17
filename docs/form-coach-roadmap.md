@@ -35,6 +35,25 @@ does it right. Weakest with others around: a bench, bent-over rows and people on
 
 "Small flaw" is the same mistake at 30 % of its size.
 
+## Eight easier exercises, added afterwards
+
+The ladders of the training plan had no easy first step: knee push-up, push-up, bodyweight squat, goblet squat, assisted
+pull-up, dumbbell bench press, dumbbell Romanian deadlift, step-up. Their limits were chosen on five 3D people and then
+checked once on the other three, with nothing changed after the result.
+
+| | Alone | Others around |
+| --- | --- | --- |
+| Correct sets without a report | 80 of 80 | 46 of 48 |
+| Sets with a small flaw that pass without a report | 71 of 75 | |
+| Real mistakes found | 103 of 115 (90 %) | 36 of 46 (78 %) |
+| Reps counted exactly | 237 of 240 (99 %) | 76 of 82 (93 %) |
+
+- Dumbbell bench press is filmed from the side, not at an angle like the barbell: 12 of 12 sets counted exactly instead of
+  7 of 12. Its range is not judged, and elbows that point out are easy to miss (3 of the mistakes it missed).
+- Squats without plates are also counted from the side. Form needs the view at an angle.
+- The assisted pull-up machine hides the person from the front, so the app asks for another place there.
+- Step-ups should count for any box from about 20 cm up, with one leg or alternating. Only a 40 cm box and one leg were filmed.
+
 ## Earlier exams
 
 ### How it was measured
@@ -70,7 +89,7 @@ The CC0 clips look computer-generated and often cut to another camera, so they o
 The percentages leave out 80 films of mistakes that the app itself lists as "not checked". Counted as missed,
 the app finds 307 of 445 (69 %).
 
-Exercises with at least one camera form check: 97 of 102 (95 %). The other five are a clock only: two wrist curls,
+Exercises with at least one camera form check: 105 of 110 (95 %). The other five are a clock only: two wrist curls,
 farmer's walk, plate pinch and wall walk.
 
 ### The other exercises

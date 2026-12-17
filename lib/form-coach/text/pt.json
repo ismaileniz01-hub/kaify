@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Ajoelhe-se em um colchonete e coloque as mãos um pouco mais afastadas que os ombros, com os dedos para a frente.",
+    "Avance as mãos até que cabeça, costas, quadril e joelhos formem uma linha.",
+    "Contraia o abdômen e os glúteos. O quadril fica aberto, sem ir para trás."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe o peito entre as mãos, com os braços a cerca de 45-60 graus do corpo.",
+    "Pare quando seu peito estiver a alguns centímetros do chão.",
+    "Empurre o chão e suba com o peito e o quadril juntos."
+   ],
+   "good": "Seu peito fica bem próximo do chão e seus braços esticados na parte superior.",
+   "safety": "Apoie-se na parte macia logo acima das patelas, não nas patelas.",
+   "easier": "Faça em pé, com as mãos na parede ou em uma bancada.",
+   "harder": "Desça em 3-4 segundos ou comece com algumas flexões normais."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Coloque as mãos um pouco mais afastadas que os ombros, com os dedos para a frente.",
+    "Mantenha os pés juntos ou afastados na largura do quadril, na ponta dos pés.",
+    "Contraia os músculos do estômago e das nádegas para que a cabeça, as costas, os quadris e os calcanhares formem uma linha."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe o peito entre as mãos, com os braços a cerca de 45-60 graus do corpo.",
+    "Pare quando seu peito estiver a alguns centímetros do chão.",
+    "Afaste o chão e levante-se inteiro, sem esticar os cotovelos."
+   ],
+   "good": "Seu peito fica bem próximo do chão e seus braços esticados na parte superior.",
+   "safety": "Cotovelos apontados direto para os lados colocam mais carga nos ombros.",
+   "easier": "Coloque as mãos em um banco ou faça isso de joelhos.",
+   "harder": "Abaixe mais lentamente ou levante os pés."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Coloque as mãos cerca de uma mão mais larga que os ombros, com os dedos para a frente.",
@@ -924,6 +956,22 @@
    "easier": "Mova um braço de cada vez.",
    "harder": "Mantenha cada posição final por 2 segundos."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Coloque os pés afastados na largura dos ombros, com os dedos dos pés ligeiramente voltados para fora.",
+    "Estenda os braços à frente para manter o equilíbrio.",
+    "Contraia o estômago e olhe para frente."
+   ],
+   "steps": [
+    "Dobre os quadris e os joelhos juntos e sente-se entre os pés. Seus joelhos seguem a direção dos dedos dos pés.",
+    "Desça enquanto os calcanhares ficarem no chão e as costas ficarem retas.",
+    "Empurre o chão com todo o pé. Peito e quadris sobem juntos."
+   ],
+   "good": "Suas coxas estão quase no nível do chão, ou o mais fundo que você puder, sem levantar os calcanhares ou arredondar a parte inferior das costas.",
+   "safety": "Se os joelhos doerem, desça menos e mova-se mais devagar.",
+   "easier": "Sente-se em uma cadeira e levante-se novamente.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
   "home.wall_sit": {
    "setup": [
     "Encoste as costas na parede com os pés cerca de meio metro à frente dela.",
@@ -1163,6 +1211,22 @@
    "easier": "Use halteres ou a máquina de pressão torácica.",
    "harder": "Faça uma pausa de 1 segundo em seu peito."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sente-se na ponta de um banco reto com os halteres sobre os joelhos.",
+    "Deite-se e use os joelhos para ajudar os halteres a subir.",
+    "Puxe as omoplatas para trás e para baixo e mantenha os quadris no banco."
+   ],
+   "steps": [
+    "Empurre os halteres acima do peito.",
+    "Abaixe-os próximos ao peito, com os braços a cerca de 45 graus do corpo e os antebraços na vertical.",
+    "Pare quando sentir um alongamento no peito e empurre o peso para cima."
+   ],
+   "good": "Embaixo os halteres ficam na altura do peito e em cima os braços ficam estendidos.",
+   "safety": "Depois da série, leve os halteres até os joelhos e sente-se. Não os solte para os lados.",
+   "easier": "Use um peso mais leve ou um braço de cada vez.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Defina a bancada para 30-45 graus.",
@@ -1322,6 +1386,22 @@
    "safety": "Não pule da barra; desça usando um degrau.",
    "easier": "Use uma faixa de resistência, uma máquina assistida ou apenas a descida lenta.",
    "harder": "Pendure um peso na cintura."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Escolha a ajuda na máquina. Mais peso na pilha significa mais ajuda.",
+    "Segure as alças um pouco mais afastadas que os ombros e apoie os joelhos na almofada, um de cada vez.",
+    "Pendure com os braços esticados e contraia o estômago."
+   ],
+   "steps": [
+    "Puxe os cotovelos para baixo em direção às costelas para se levantar.",
+    "Faça uma breve pausa quando seu queixo atingir a barra.",
+    "Abaixe-se por 2 a 3 segundos até que seus braços fiquem retos."
+   ],
+   "good": "Seu queixo está nivelado com a barra na parte superior e seus braços estão retos na parte inferior.",
+   "safety": "Tire um joelho de cada vez e continue segurando até o pé estar no degrau. A almofada sobe de repente.",
+   "easier": "Coloque mais ajuda ou use uma faixa elástica mais grossa.",
+   "harder": "Diminua um pouco a ajuda a cada uma ou duas semanas."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Use um braço e um peso leve.",
    "harder": "Use um cabo."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Segure um halter na vertical com as duas mãos, perto do peito.",
+    "Coloque os pés afastados na largura dos ombros, com os dedos dos pés ligeiramente voltados para fora.",
+    "Cotovelos para baixo, peito erguido, abdômen firme."
+   ],
+   "steps": [
+    "Dobre os quadris e os joelhos juntos e sente-se entre os pés. Seus joelhos seguem a direção dos dedos dos pés.",
+    "Deixe os cotovelos passarem entre os joelhos e mantenha o halter junto ao peito.",
+    "Empurre o chão com todo o pé. Peito e quadris sobem juntos."
+   ],
+   "good": "Suas coxas estão quase no nível do chão, ou o mais fundo que você puder, sem levantar os calcanhares ou arredondar a parte inferior das costas.",
+   "safety": "Não deixe o halter puxar você para a frente. Se isso acontecer, use menos peso.",
+   "easier": "Agache sem peso ou até uma caixa.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Coloque a barra um pouco abaixo da altura dos ombros e apoie-a na parte superior das costas, não no pescoço.",
@@ -1735,6 +1831,22 @@
    "easier": "Fique em um lugar sem pisar ou segure-se em alguma coisa.",
    "harder": "Faça investidas caminhando ou use mais peso."
   },
+  "gym.step_up": {
+   "setup": [
+    "Fique em frente a uma caixa ou banco firme, no máximo na altura do joelho.",
+    "Apoie um pé inteiro em cima, incluindo o calcanhar.",
+    "Contraia o estômago e olhe para frente."
+   ],
+   "steps": [
+    "Empurre com o pé que está na caixa e fique totalmente em pé.",
+    "Não dê impulso com o pé do chão; ele só acompanha.",
+    "Desça devagar com o mesmo pé. Termine um lado ou troque de perna."
+   ],
+   "good": "Em cima, o joelho e o quadril estão estendidos e você fica parado por um momento.",
+   "safety": "Verifique se a caixa não pode escorregar nem virar.",
+   "easier": "Use um degrau mais baixo ou segure em algo.",
+   "harder": "Segure halteres ou desça em 3 segundos."
+  },
   "gym.leg_extension": {
    "setup": [
     "Pressione as costas contra a almofada e alinhe os joelhos com o ponto de viragem da máquina.",
@@ -1781,6 +1893,22 @@
    "good": "Para a maioria das pessoas, a barra termina logo abaixo do joelho e no meio da canela. Sua flexibilidade decide, não o chão.",
    "safety": "Não curve as costas para descer mais. Com dor nas costas, consulte antes um profissional.",
    "easier": "Use halteres e um movimento mais curto.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Segure os halteres na frente das coxas, com as palmas voltadas para você.",
+    "Afaste os pés na largura do quadril, dobre levemente os joelhos e mantenha esse ângulo.",
+    "Levante o peito e mantenha os ombros para trás."
+   ],
+   "steps": [
+    "Empurre os quadris para trás como se quisesse tocar a parede atrás de você.",
+    "Deixe os halteres descerem perto das pernas.",
+    "Pare quando seus quadris não puderem ir mais para trás, empurre-os para frente e levante-se."
+   ],
+   "good": "Para a maioria das pessoas, os halteres param entre logo abaixo do joelho e o meio da canela. Quem decide é a sua flexibilidade, não o chão.",
+   "safety": "Não curve as costas para descer mais. Com dor nas costas, consulte antes um profissional.",
+   "easier": "Use um peso mais leve e um movimento mais curto.",
    "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
   },
   "gym.sumo_deadlift": {

@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Mets-toi à genoux sur un tapis et place les mains un peu plus larges que les épaules, doigts vers l'avant.",
+    "Avance les mains jusqu'à ce que la tête, le dos, les hanches et les genoux forment une ligne.",
+    "Contracte le ventre et les fessiers. Les hanches restent ouvertes, sans partir en arrière."
+   ],
+   "steps": [
+    "Plie les coudes et descends la poitrine entre les mains, les bras à environ 45-60 degrés du corps.",
+    "Arrête-toi quand ta poitrine est à quelques centimètres du sol.",
+    "Repousse le sol et remonte la poitrine et les hanches ensemble."
+   ],
+   "good": "Ta poitrine arrive tout près du sol et tes bras sont tendus en haut.",
+   "safety": "Appuie-toi sur la partie souple juste au-dessus des rotules, pas sur les rotules.",
+   "easier": "Fais-le debout, les mains contre un mur ou sur un plan de travail.",
+   "harder": "Descends en 3-4 secondes ou commence par quelques pompes normales."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Place les mains un peu plus larges que les épaules, doigts vers l'avant.",
+    "Garde les pieds joints ou à largeur de hanches, sur la pointe des pieds.",
+    "Contracte le ventre et les fessiers pour que la tête, le dos, les hanches et les talons forment une ligne."
+   ],
+   "steps": [
+    "Plie les coudes et descends la poitrine entre les mains, les bras à environ 45-60 degrés du corps.",
+    "Arrête-toi quand ta poitrine est à quelques centimètres du sol.",
+    "Repousse le sol et remonte d'un seul bloc, sans tendre les coudes brusquement."
+   ],
+   "good": "Ta poitrine arrive tout près du sol et tes bras sont tendus en haut.",
+   "safety": "Des coudes pointés droit sur les côtés chargent davantage les épaules.",
+   "easier": "Pose les mains sur un banc ou fais-le sur les genoux.",
+   "harder": "Descends plus lentement ou surélève les pieds."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Place les mains environ une main plus large que les épaules, doigts vers l'avant.",
@@ -924,6 +956,22 @@
    "easier": "Bouge un bras à la fois.",
    "harder": "Tiens chaque position finale 2 secondes."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Place les pieds à peu près à largeur d'épaules, orteils légèrement vers l'extérieur.",
+    "Tends les bras devant toi pour l'équilibre.",
+    "Contracte le ventre et regarde devant toi."
+   ],
+   "steps": [
+    "Plie les hanches et les genoux ensemble et assieds-toi entre les pieds. Les genoux suivent la direction des orteils.",
+    "Descends tant que tes talons restent au sol et que ton dos reste plat.",
+    "Repousse le sol avec tout le pied. La poitrine et les hanches montent ensemble."
+   ],
+   "good": "Tes cuisses sont presque parallèles au sol, ou aussi bas que possible sans décoller les talons ni arrondir le bas du dos.",
+   "safety": "Si tes genoux font mal, descends moins bas et plus lentement.",
+   "easier": "Assieds-toi sur une chaise et relève-toi.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
   "home.wall_sit": {
    "setup": [
     "Adosse-toi à un mur, les pieds à environ un demi-mètre devant.",
@@ -1163,6 +1211,22 @@
    "easier": "Utilise des haltères ou la machine à pectoraux.",
    "harder": "Marque une pause de 1 seconde sur la poitrine."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Assieds-toi au bout d'un banc plat, les haltères sur les genoux.",
+    "Allonge-toi en aidant les haltères à monter avec les genoux.",
+    "Tire les omoplates vers l'arrière et le bas et garde les hanches sur le banc."
+   ],
+   "steps": [
+    "Pousse les haltères vers le haut, au-dessus de la poitrine.",
+    "Descends-les à côté de la poitrine, bras à environ 45 degrés du corps et avant-bras verticaux.",
+    "Arrête-toi quand tu sens la poitrine s'étirer, puis pousse."
+   ],
+   "good": "En bas, les haltères sont au niveau de la poitrine et en haut, les bras sont tendus.",
+   "safety": "Après la série, ramène les haltères sur les genoux et assieds-toi. Ne les laisse pas tomber sur les côtés.",
+   "easier": "Prends moins lourd ou travaille un bras à la fois.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Règle le banc à 30-45 degrés.",
@@ -1322,6 +1386,22 @@
    "safety": "Ne saute pas de la barre ; utilise une marche.",
    "easier": "Utilise une bande élastique, une machine assistée ou fais seulement la descente lente.",
    "harder": "Accroche une charge à ta taille."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Choisis l'aide sur la machine. Plus de poids sur la pile signifie plus d'aide.",
+    "Tiens les poignées un peu plus larges que les épaules et pose les genoux sur le coussin, l'un après l'autre.",
+    "Suspends-toi bras tendus et contracte le ventre."
+   ],
+   "steps": [
+    "Tire les coudes vers les côtes pour te hisser.",
+    "Marque une courte pause quand ton menton atteint la barre.",
+    "Descends en 2 à 3 secondes jusqu'à avoir les bras tendus."
+   ],
+   "good": "En haut, ton menton est au niveau de la barre ; en bas, tes bras sont tendus.",
+   "safety": "Descends un genou à la fois et tiens-toi jusqu'à ce que ton pied soit sur la marche. Le coussin remonte d'un coup.",
+   "easier": "Mets plus d'aide ou prends un élastique plus épais.",
+   "harder": "Enlève un peu d'aide toutes les une à deux semaines."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Travaille un bras avec une charge légère.",
    "harder": "Utilise une poulie."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Tiens un haltère à la verticale avec les deux mains, près de la poitrine.",
+    "Place les pieds à peu près à largeur d'épaules, orteils légèrement vers l'extérieur.",
+    "Coudes vers le bas, poitrine haute, ventre contracté."
+   ],
+   "steps": [
+    "Plie les hanches et les genoux ensemble et assieds-toi entre les pieds. Les genoux suivent la direction des orteils.",
+    "Laisse les coudes passer entre les genoux et garde l'haltère contre la poitrine.",
+    "Repousse le sol avec tout le pied. La poitrine et les hanches montent ensemble."
+   ],
+   "good": "Tes cuisses sont presque parallèles au sol, ou aussi bas que possible sans décoller les talons ni arrondir le bas du dos.",
+   "safety": "Ne laisse pas l'haltère te tirer vers l'avant. Si c'est le cas, prends moins lourd.",
+   "easier": "Fais le squat sans poids ou jusqu'à une box.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Règle la barre un peu sous la hauteur des épaules et pose-la sur le haut du dos, pas sur la nuque.",
@@ -1735,6 +1831,22 @@
    "easier": "Reste sur place sans faire de pas, ou tiens-toi à quelque chose.",
    "harder": "Fais des fentes marchées ou prends plus lourd."
   },
+  "gym.step_up": {
+   "setup": [
+    "Place-toi devant une box ou un banc stable, à hauteur de genou au maximum.",
+    "Pose un pied entier dessus, talon compris.",
+    "Contracte le ventre et regarde devant toi."
+   ],
+   "steps": [
+    "Pousse avec le pied posé sur la box et redresse-toi complètement.",
+    "Ne pousse pas avec le pied au sol ; il ne fait que suivre.",
+    "Redescends lentement du même pied. Termine un côté ou change de jambe."
+   ],
+   "good": "En haut, le genou et la hanche sont tendus et tu restes immobile un instant.",
+   "safety": "Vérifie que la box ne peut ni glisser ni basculer.",
+   "easier": "Prends une marche plus basse ou tiens-toi à quelque chose.",
+   "harder": "Tiens des haltères ou redescends en 3 secondes."
+  },
   "gym.leg_extension": {
    "setup": [
     "Plaque le dos contre le coussin et aligne les genoux avec l'axe de la machine.",
@@ -1781,6 +1893,22 @@
    "good": "Chez la plupart des gens, la barre s'arrête entre le dessous du genou et le milieu du tibia. C'est ta souplesse qui décide, pas le sol.",
    "safety": "N'arrondis pas le dos pour descendre plus bas. En cas de mal de dos, demande d'abord l'avis d'un professionnel.",
    "easier": "Utilise des haltères et réduis le mouvement.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Tiens les haltères devant les cuisses, paumes vers toi.",
+    "Place les pieds à largeur de hanches, fléchis légèrement les genoux et garde cet angle.",
+    "Monte la poitrine et garde les épaules en arrière."
+   ],
+   "steps": [
+    "Pousse les hanches en arrière, comme pour toucher le mur derrière toi.",
+    "Laisse descendre les haltères près des jambes.",
+    "Arrête-toi quand les hanches ne peuvent plus reculer, puis pousse-les vers l'avant et redresse-toi."
+   ],
+   "good": "Chez la plupart des gens, les haltères s'arrêtent entre le dessous du genou et le milieu du tibia. C'est ta souplesse qui décide, pas le sol.",
+   "safety": "N'arrondis pas le dos pour descendre plus bas. En cas de mal de dos, demande d'abord l'avis d'un professionnel.",
+   "easier": "Prends moins lourd et réduis le mouvement.",
    "harder": "Marque une pause de 1 à 2 secondes en bas."
   },
   "gym.sumo_deadlift": {

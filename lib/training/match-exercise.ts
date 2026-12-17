@@ -16,6 +16,8 @@ const ALIASES: ReadonlyArray<readonly [words: string, key: string]> = [
   ["machine fly", "gym.pec_deck_machine"],
   ["cable fly", "gym.cable_chest_fly"],
   ["crossover", "gym.cable_crossover"],
+  ["dumbbell press", "gym.dumbbell_bench_press"],
+  ["dumbbell bench", "gym.dumbbell_bench_press"],
   ["bench", "gym.bench_press"],
   ["bench press", "gym.bench_press"],
   ["ohp", "gym.overhead_press"],
@@ -43,7 +45,12 @@ const ALIASES: ReadonlyArray<readonly [words: string, key: string]> = [
   ["t bar", "gym.t_bar_row"],
   ["barfiks", "gym.pull_up"],
   ["chin up", "gym.pull_up"],
-  ["pullup", "gym.pull_up"],
+  ["assisted chin up", "gym.assisted_pull_up"],
+  ["band pull up", "gym.assisted_pull_up"],
+  ["yardimli barfiks", "gym.assisted_pull_up"],
+  ["destekli barfiks", "gym.assisted_pull_up"],
+  ["dumbbell rdl", "gym.dumbbell_romanian_deadlift"],
+  ["dumbbell romanian", "gym.dumbbell_romanian_deadlift"],
   ["rdl", "gym.romanian_deadlift"],
   ["romanian", "gym.romanian_deadlift"],
   ["stiff leg deadlift", "gym.romanian_deadlift"],
@@ -52,6 +59,13 @@ const ALIASES: ReadonlyArray<readonly [words: string, key: string]> = [
   ["bulgarian", "gym.bulgarian_split_squat"],
   ["split squat", "gym.bulgarian_split_squat"],
   ["jump squat", "home.jump_squats"],
+  ["goblet", "gym.goblet_squat"],
+  ["air squat", "home.bodyweight_squat"],
+  ["body weight squat", "home.bodyweight_squat"],
+  ["vucut agirligiyla squat", "home.bodyweight_squat"],
+  ["vucut agirligi squat", "home.bodyweight_squat"],
+  // The same word means another exercise at home; the place decides between the two.
+  ["squat", "home.bodyweight_squat"],
   ["squat", "gym.barbell_squat"],
   ["back squat", "gym.barbell_squat"],
   ["walking lunge", "gym.lunge"],
@@ -78,9 +92,13 @@ const ALIASES: ReadonlyArray<readonly [words: string, key: string]> = [
   ["bench dip", "home.triceps_dips"],
   ["diamond", "home.diamond_pushups"],
   ["pike", "home.pike_pushups"],
-  ["push up", "home.wide_grip_pushups"],
-  ["pushup", "home.wide_grip_pushups"],
-  ["sinav", "home.wide_grip_pushups"],
+  ["push up", "home.push_ups"],
+  ["sinav", "home.push_ups"],
+  ["kneeling push up", "home.knee_pushups"],
+  ["dizde sinav", "home.knee_pushups"],
+  ["diz ustu sinav", "home.knee_pushups"],
+  ["diz sinav", "home.knee_pushups"],
+  ["incline push up", "home.chair_pushups"],
   ["mekik", "gym.weighted_crunch"],
   ["crunch", "gym.weighted_crunch"],
   ["bicycle", "home.bicycle_crunches"],
@@ -100,7 +118,7 @@ const ALIASES: ReadonlyArray<readonly [words: string, key: string]> = [
 ];
 
 /** Words that make it another movement than the library entry without them. */
-const TELLING = ["front squat", "goblet", "good morning", "smith", "step up", "box jump", "burpee", "clean", "snatch", "thruster", "swing", "pullover"];
+const TELLING = ["front squat", "good morning", "smith", "wall push", "box jump", "burpee", "clean", "snatch", "thruster", "swing", "pullover"];
 const CARDIO = /\b(cardio|kardiyo|zone ?2|walk(ing)?|treadmill|kosu|yuruyus|bisiklet|bike|cycling|rower|running|jog(ging)?|hiit|elliptical|stretch(ing)?|esneme|warm ?up|isinma|jump rope|ip atlama)\b/;
 const SHORT: Record<string, string> = { db: "dumbbell", bb: "barbell", dumbell: "dumbbell", dambil: "dumbbell", halter: "barbell", ups: "up", one: "single" };
 const EMPTY = new Set(["with", "the", "on", "a", "and", "ile", "weighted", "machine", "makine", "makinesi", "or", "of"]);
@@ -115,6 +133,8 @@ const plain = (text: string): string =>
     .replace(/\p{M}/gu, "")
     .replace(/(\p{L})-(\p{L})/gu, "$1 $2")
     .replace(/[^\p{L}\p{N}]+/gu, " ")
+    // "pushups" and "push-ups" are the same two words.
+    .replace(/\b(push|pull|chin|sit|step)(ups?)\b/g, "$1 $2")
     .trim();
 
 const wordsOf = (text: string): string[] =>

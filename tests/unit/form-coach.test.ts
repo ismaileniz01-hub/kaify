@@ -6,6 +6,7 @@ import { EXERCISES } from "@/lib/form-coach/exercises";
 import { getInstruction, toFormKey, type Instruction } from "@/lib/form-coach/instruction";
 import { ISSUES } from "@/lib/form-coach/issues";
 import { formTextLang, FULL_TEXT, LIVE_TEXT, loadFormText, MACHINE_GUIDES, type FormText } from "@/lib/form-coach/load-text";
+import { canCountFrom } from "@/lib/form-coach/places";
 import { PATTERNS } from "@/lib/form-coach/patterns";
 import { SIGNALS } from "@/lib/form-coach/signals";
 import { EASY_TO_MISS } from "@/lib/form-coach/tolerances";
@@ -55,6 +56,20 @@ describe("form coach instructions", () => {
     const specs = Object.values(EXERCISES);
     expect(Object.keys(PATTERNS).filter((id) => !specs.some((s) => s.pattern === id))).toEqual([]);
     expect(Object.keys(ISSUES).filter((id) => !specs.some((s) => s.issues.includes(id as never)))).toEqual([]);
+  });
+
+  it("counts a squat from the side only when no plates are in the way", () => {
+    expect(canCountFrom(instructionOf("gym.barbell_squat"), "side")).toBe(false);
+    expect(canCountFrom(instructionOf("gym.goblet_squat"), "side")).toBe(true);
+    expect(canCountFrom(instructionOf("home.bodyweight_squat"), "side")).toBe(true);
+    expect(canCountFrom(instructionOf("gym.assisted_pull_up"), "front")).toBe(false);
+  });
+
+  it("judges the body line of a knee push-up down to the knees, not to the feet", () => {
+    const { checks } = instructionOf("home.knee_pushups");
+    for (const id of ["hips_sag", "hips_high"]) {
+      expect(checks.find((check) => check.id === id)?.detect).toMatchObject({ signal: "bridge_line" });
+    }
   });
 
   it("returns null for unknown keys", () => {

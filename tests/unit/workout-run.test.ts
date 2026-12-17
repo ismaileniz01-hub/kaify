@@ -38,6 +38,23 @@ describe("names that Alex writes", () => {
     ["Romanian Deadlifts", "gym.romanian_deadlift"],
     ["Pull-ups", "gym.pull_up"],
     ["Barfiks", "gym.pull_up"],
+    ["Yardımlı Barfiks", "gym.assisted_pull_up"],
+    ["Band Assisted Pull-ups", "gym.assisted_pull_up"],
+    ["Push-ups", "home.push_ups"],
+    ["Şınav", "home.push_ups"],
+    ["Knee Pushups", "home.knee_pushups"],
+    ["Dizde Şınav", "home.knee_pushups"],
+    ["Incline Push-up", "home.chair_pushups"],
+    ["Wide Grip Push-ups", "home.wide_grip_pushups"],
+    ["Goblet Squat", "gym.goblet_squat"],
+    ["Bodyweight Squats", "home.bodyweight_squat"],
+    ["Vücut ağırlığıyla squat", "home.bodyweight_squat"],
+    ["DB Bench Press", "gym.dumbbell_bench_press"],
+    ["Flat Dumbbell Press", "gym.dumbbell_bench_press"],
+    ["Dambıl RDL", "gym.dumbbell_romanian_deadlift"],
+    ["Dumbbell Shoulder Press", "gym.dumbbell_shoulder_press"],
+    ["Step-ups", "gym.step_up"],
+    ["Dumbbell Step Up", "gym.step_up"],
   ])("%s", (name, key) => {
     expect(createExerciseMatcher(nameIn(tr))(name)).toBe(ex(key));
     expect(createExerciseMatcher(nameIn(en))(name)).toBe(ex(key));
@@ -45,8 +62,14 @@ describe("names that Alex writes", () => {
 
   it("does not take another movement for a known one", () => {
     const match = createExerciseMatcher(nameIn(en));
-    for (const name of ["Goblet Squat", "Front squat", "30 min Zone 2 walk", "Stretching", ""]) expect(match(name), name).toBeNull();
+    for (const name of ["Front squat", "Wall push-ups", "30 min Zone 2 walk", "Stretching", ""]) expect(match(name), name).toBeNull();
     expect(isByTheClock("Zone 2 yürüyüş")).toBe(true);
+  });
+
+  it("lets the place decide what a plain squat is", () => {
+    const match = createExerciseMatcher(nameIn(tr));
+    expect(match("Squat", "gym")).toBe(ex("gym.barbell_squat"));
+    expect(match("Squat", "home")).toBe(ex("home.bodyweight_squat"));
   });
 
   it("reads sets, reps and times as Alex writes them", () => {

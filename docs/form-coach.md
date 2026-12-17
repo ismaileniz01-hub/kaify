@@ -24,7 +24,7 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `signals.ts` | What can be measured, e.g. knee angle, hip sag | shared |
 | `issues.ts` | Every known mistake, its severity and how to detect it | 86, shared |
 | `patterns.ts` | Movement families: rep rule, breathing, tempo, stricter or looser limits | shared |
-| `exercises.ts` | One row per exercise: pattern, level, camera view, muscles, mistakes | 102 |
+| `exercises.ts` | One row per exercise: pattern, level, camera view, muscles, mistakes | 110 |
 | `measured.ts` | Rep rules and limits of single exercises, each chosen on lab films; `null` = told as "not checked" | – |
 | `instruction.ts` | `getInstruction()` joins the above (exercise before family before mistake); `SESSION_RULES` holds timing and scoring | – |
 | `text/<lang>.json` | All written guides, mistakes, cues and advice, found by id | one per language |
@@ -138,8 +138,8 @@ The model finds one person per picture, so others are found by covering who is a
 
 | Level | Exercises | The app says |
 | --- | --- | --- |
-| `full` | 45 | Reps and form |
-| `partial` | 52 | Reps and part of the form |
+| `full` | 49 | Reps and form |
+| `partial` | 56 | Reps and part of the form |
 | `count` | 0 | Reps, range and speed only. No exercise needs it any more |
 | `timer` | 5 | Time only |
 

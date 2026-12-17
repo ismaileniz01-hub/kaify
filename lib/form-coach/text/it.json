@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Inginocchiati su un tappetino e metti le mani un po' più larghe delle spalle, dita in avanti.",
+    "Porta avanti le mani finché testa, schiena, fianchi e ginocchia formano una linea.",
+    "Contrai addome e glutei. I fianchi restano aperti, senza andare indietro."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa il petto tra le mani, con le braccia a circa 45-60 gradi dal corpo.",
+    "Fermati quando il petto è a pochi centimetri da terra.",
+    "Spingi via il pavimento e sali con petto e fianchi insieme."
+   ],
+   "good": "Il petto arriva vicinissimo a terra e in alto le braccia sono distese.",
+   "safety": "Appoggiati sulla parte morbida appena sopra le rotule, non sulle rotule.",
+   "easier": "Fallo in piedi, con le mani su un muro o un piano di lavoro.",
+   "harder": "Scendi in 3-4 secondi o inizia con qualche push-up normale."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Metti le mani un po' più larghe delle spalle, dita in avanti.",
+    "Tieni i piedi uniti o alla larghezza dei fianchi, sulle punte.",
+    "Contrai addome e glutei, così testa, schiena, bacino e talloni formano una linea."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa il petto tra le mani, con le braccia a circa 45-60 gradi dal corpo.",
+    "Fermati quando il petto è a pochi centimetri da terra.",
+    "Spingi via il pavimento e risali in un blocco unico, senza distendere i gomiti di scatto."
+   ],
+   "good": "Il petto arriva vicinissimo a terra e in alto le braccia sono distese.",
+   "safety": "Con i gomiti aperti di lato le spalle ricevono più carico.",
+   "easier": "Metti le mani su una panca o fallo sulle ginocchia.",
+   "harder": "Scendi più lentamente o solleva i piedi."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Metti le mani un palmo più larghe delle spalle, con le dita in avanti.",
@@ -924,6 +956,22 @@
    "easier": "Muovi un braccio alla volta.",
    "harder": "Mantieni ogni posizione finale per 2 secondi."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Metti i piedi circa alla larghezza delle spalle, con le punte leggermente in fuori.",
+    "Allunga le braccia in avanti per l'equilibrio.",
+    "Contrai l'addome e guarda avanti."
+   ],
+   "steps": [
+    "Piega insieme anche e ginocchia e siediti tra i piedi. Le ginocchia seguono la direzione delle punte.",
+    "Scendi finché i talloni restano a terra e la schiena resta dritta.",
+    "Spingi via il pavimento con tutto il piede. Petto e bacino salgono insieme."
+   ],
+   "good": "Le cosce sono quasi parallele al pavimento, o basse quanto riesci senza alzare i talloni o incurvare la zona lombare.",
+   "safety": "Se ti fanno male le ginocchia, scendi meno e muoviti più lentamente.",
+   "easier": "Siediti su una sedia e rialzati.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
   "home.wall_sit": {
    "setup": [
     "Appoggia la schiena a un muro, con i piedi a circa mezzo metro davanti.",
@@ -1163,6 +1211,22 @@
    "easier": "Usa i manubri o la chest press.",
    "harder": "Fai una pausa di 1 secondo sul petto."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Siediti all'estremità di una panca piana con i manubri sulle ginocchia.",
+    "Sdraiati e aiuta i manubri a salire con le ginocchia.",
+    "Porta le scapole indietro e in basso e tieni il bacino sulla panca."
+   ],
+   "steps": [
+    "Spingi i manubri in alto, sopra il petto.",
+    "Abbassali accanto al petto, con le braccia a circa 45 gradi dal corpo e gli avambracci verticali.",
+    "Fermati quando senti allungare il petto, poi spingi."
+   ],
+   "good": "In basso i manubri sono all'altezza del petto e in alto le braccia sono distese.",
+   "safety": "Dopo la serie porta i manubri sulle ginocchia e siediti. Non lasciarli cadere di lato.",
+   "easier": "Usa meno peso o un braccio alla volta.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Regola la panca a 30-45 gradi.",
@@ -1322,6 +1386,22 @@
    "safety": "Non saltare giù dalla sbarra; usa un gradino.",
    "easier": "Usa un elastico, una macchina assistita o fai solo la discesa lenta.",
    "harder": "Appendi un peso alla vita."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Scegli l'aiuto sulla macchina. Più peso sul pacco significa più aiuto.",
+    "Afferra le maniglie un po' più larghe delle spalle e appoggia le ginocchia sul cuscino, una dopo l'altra.",
+    "Appenditi a braccia distese e contrai l'addome."
+   ],
+   "steps": [
+    "Tira i gomiti verso le costole per sollevarti.",
+    "Fai una breve pausa quando il mento arriva alla sbarra.",
+    "Scendi in 2-3 secondi finché le braccia sono distese."
+   ],
+   "good": "In alto il mento è all'altezza della sbarra, in basso le braccia sono distese.",
+   "safety": "Scendi un ginocchio alla volta e tieniti finché il piede è sul gradino. Il cuscino risale di scatto.",
+   "easier": "Imposta più aiuto o usa una banda elastica più spessa.",
+   "harder": "Togli un po' di aiuto ogni una o due settimane."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Usa un braccio e un peso leggero.",
    "harder": "Usa un cavo."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Tieni un manubrio in verticale con entrambe le mani, vicino al petto.",
+    "Metti i piedi circa alla larghezza delle spalle, con le punte leggermente in fuori.",
+    "Gomiti verso il basso, petto alto, addome contratto."
+   ],
+   "steps": [
+    "Piega insieme anche e ginocchia e siediti tra i piedi. Le ginocchia seguono la direzione delle punte.",
+    "Lascia passare i gomiti tra le ginocchia e tieni il manubrio contro il petto.",
+    "Spingi via il pavimento con tutto il piede. Petto e bacino salgono insieme."
+   ],
+   "good": "Le cosce sono quasi parallele al pavimento, o basse quanto riesci senza alzare i talloni o incurvare la zona lombare.",
+   "safety": "Non lasciare che il manubrio ti tiri in avanti. Se succede, usa meno peso.",
+   "easier": "Fai lo squat senza peso o fino a un box.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Metti il bilanciere un po' sotto l'altezza delle spalle e appoggialo sulla schiena alta, non sul collo.",
@@ -1735,6 +1831,22 @@
    "easier": "Resta sul posto senza fare passi, o tieniti a qualcosa.",
    "harder": "Fai gli affondi camminati o usa più peso."
   },
+  "gym.step_up": {
+   "setup": [
+    "Mettiti davanti a un box o a una panca stabile, alta al massimo come il ginocchio.",
+    "Appoggia sopra tutto il piede, tallone compreso.",
+    "Contrai l'addome e guarda avanti."
+   ],
+   "steps": [
+    "Spingi con il piede sul box e alzati del tutto.",
+    "Non darti la spinta con il piede a terra; segue soltanto.",
+    "Scendi lentamente con lo stesso piede. Finisci un lato o cambia gamba."
+   ],
+   "good": "In alto ginocchio e anca sono distesi e resti fermo un momento.",
+   "safety": "Assicurati che il box non possa scivolare o ribaltarsi.",
+   "easier": "Usa un gradino più basso o tieniti a qualcosa.",
+   "harder": "Tieni dei manubri o scendi in 3 secondi."
+  },
   "gym.leg_extension": {
    "setup": [
     "Premi la schiena contro lo schienale e allinea le ginocchia con il perno della macchina.",
@@ -1781,6 +1893,22 @@
    "good": "Per la maggior parte delle persone il bilanciere si ferma tra appena sotto il ginocchio e metà tibia. Decide la tua mobilità, non il pavimento.",
    "safety": "Non incurvare la schiena per scendere di più. Con il mal di schiena, chiedi prima a un professionista.",
    "easier": "Usa i manubri e un movimento più corto.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Tieni i manubri davanti alle cosce, palmi verso di te.",
+    "Metti i piedi alla larghezza dei fianchi, piega leggermente le ginocchia e mantieni quell'angolo.",
+    "Alza il petto e tieni indietro le spalle."
+   ],
+   "steps": [
+    "Porta indietro il bacino, come per toccare il muro dietro di te.",
+    "Lascia scendere i manubri vicino alle gambe.",
+    "Fermati quando il bacino non può andare più indietro, poi spingilo in avanti e alzati."
+   ],
+   "good": "Per la maggior parte delle persone i manubri arrivano tra appena sotto il ginocchio e metà tibia. Decide la tua flessibilità, non il pavimento.",
+   "safety": "Non incurvare la schiena per scendere di più. Con il mal di schiena, chiedi prima a un professionista.",
+   "easier": "Usa meno peso e un movimento più corto.",
    "harder": "Fai una pausa di 1-2 secondi in basso."
   },
   "gym.sumo_deadlift": {

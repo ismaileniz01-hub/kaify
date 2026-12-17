@@ -25,6 +25,13 @@ const FLY_ELBOWS = under("wrist_to_hip", "max", 1.265);
 const SHRUG: Measured = { rep: byShoulders(0.1), detect: { arms_bend: null } };
 
 export const MEASURED: Record<string, Measured> = {
+  // The shins lie on the floor, so the line of the body ends at the knees.
+  "home.knee_pushups": {
+    rep: byShoulders(0.62),
+    angle: "elbow",
+    detect: { hips_sag: under("bridge_line", "min", -0.09), hips_high: over("bridge_line", "max", 0.14) },
+  },
+  "home.push_ups": { rep: byShoulders(0.58), angle: "elbow", detect: PUSH_UP },
   "home.wide_grip_pushups": { rep: byShoulders(0.58), angle: "elbow", detect: PUSH_UP },
   "home.diamond_pushups": {
     rep: byShoulders(0.58),
@@ -67,6 +74,16 @@ export const MEASURED: Record<string, Measured> = {
 
   "gym.dumbbell_fly": { rep: { signal: "wrist_height", start: 2.7, turn: 0.6 }, detect: { arms_too_far_back: null } },
   "gym.incline_dumbbell_bench_press": { detect: { partial_depth: null } },
+  // Dumbbells hide neither the arms nor the chest, so it is filmed from the side, where the model sees a lying person best.
+  "gym.dumbbell_bench_press": {
+    rep: { signal: "wrist_height", start: 0.89, turn: 0.28 },
+    detect: {
+      elbows_flare: under("elbow_below_shoulder", "range", 0.11),
+      // Hands that travel along the body towards the hips leave the elbows behind.
+      forearm_tilts: over("wrist_ahead_of_hip", "range", 0.47),
+      partial_depth: null,
+    },
+  },
   "gym.arnold_press": {
     rep: { signal: "wrist_height", start: 0.1, turn: 0.76 },
     angle: "elbow",
@@ -81,6 +98,10 @@ export const MEASURED: Record<string, Measured> = {
   "gym.pull_up": {
     rep: byShoulders(0.62),
     detect: { torso_swings: over("torso_tilt", "range", 10), partial_pull: reach("turn"), no_full_stretch: null },
+  },
+  "gym.assisted_pull_up": {
+    rep: byShoulders(0.62),
+    detect: { torso_swings: over("torso_tilt", "range", 16), partial_pull: reach("turn"), no_full_stretch: null },
   },
   "gym.wide_grip_row": { rep: { signal: "wrist_ahead_of_hip", start: 1.19, turn: 0.8 } },
   "gym.single_arm_dumbbell_row": { detect: { pulls_too_high: null, no_full_stretch: null } },
@@ -97,6 +118,7 @@ export const MEASURED: Record<string, Measured> = {
     angle: "knee",
     detect: { chest_drops: over("torso_tilt", "max", 23), heels_lift: null },
   },
+  "gym.step_up": { detect: { hips_not_open: over("torso_tilt", "min", 20, { at: "turn" }) } },
   "gym.sumo_deadlift": {
     rep: { signal: "hip_travel", start: 0, turn: 0.8 },
     angle: "hip",
@@ -127,6 +149,12 @@ export const MEASURED: Record<string, Measured> = {
 
   "gym.deadlift": { rep: { signal: "hip_travel", start: 0, turn: 0.8 }, angle: "hip" },
   "gym.romanian_deadlift": { rep: { signal: "hip_travel", start: 0, turn: 0.57 }, angle: "hip" },
+  // No plates in front of the body: the curve of the back shows by how much it changes within a rep.
+  "gym.dumbbell_romanian_deadlift": {
+    rep: { signal: "hip_travel", start: 0, turn: 0.54 },
+    angle: "hip",
+    detect: { back_rounds: over("back_middle", "range", 0.155, { views: ["side"] }) },
+  },
   "gym.standing_calf_raise": { rep: { signal: "hip_travel", start: 0, turn: 0.25 } },
   "gym.bench_press": { rep: { signal: "elbow_height", start: 0.55, turn: -0.1 }, angle: "elbow" },
   "gym.barbell_curl": { rep: { signal: "wrist_height", start: -0.96, turn: -0.3 }, angle: "elbow" },

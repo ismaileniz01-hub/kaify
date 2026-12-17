@@ -8,9 +8,11 @@ type Tool = "barbell" | "dumbbell" | "cable" | "machine" | "body";
 
 /** What the exercise needs, read from its key. Someone who cannot do an exercise often lacks the equipment. */
 function toolOf(key: string): Tool {
+  // Read first: the name of the machine is also the name of a body weight exercise.
+  if (key.endsWith("assisted_pull_up")) return "machine";
   if (/cable|pulldown|pushdown|face_pull|bayesian/.test(key)) return "cable";
   if (/machine|leg_press|leg_extension|leg_curl|hack_squat|calf_raise|preacher/.test(key)) return "machine";
-  if (/dumbbell|hammer|arnold|lateral|front_raise|rear_delt|bicep_curls|fly|spider/.test(key)) return "dumbbell";
+  if (/dumbbell|hammer|arnold|lateral|front_raise|rear_delt|bicep_curls|fly|spider|goblet|step_up/.test(key)) return "dumbbell";
   if (/pull_up|pushups|dips|raises?$|sit_up|crunch|plank/.test(key) || key.includes(".home.")) return "body";
   return "barbell";
 }
@@ -38,7 +40,7 @@ const KINDS: readonly (readonly PatternId[])[] = [
   ["rear_raise", "face_pull", "prone_sweep"],
   ["vertical_pull", "straight_arm_pull"],
   ["row", "seated_row", "bent_row"],
-  ["squat", "hack_squat", "leg_press", "lunge", "jump_squat", "side_lunge"],
+  ["squat", "hack_squat", "leg_press", "lunge", "step_up", "jump_squat", "side_lunge"],
   ["hip_hinge", "floor_pull", "rack_pull", "back_extension"],
   ["bridge", "hip_thrust", "kickback_leg"],
   ["pushdown", "extension", "kickback_arm"],

@@ -684,6 +684,38 @@
   }
  },
  "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kneel on a mat and place your hands slightly wider than your shoulders, fingers forward.",
+    "Walk your hands forward until head, back, hips and knees form one line.",
+    "Tighten your stomach and glutes. Your hips stay open, not pushed back."
+   ],
+   "steps": [
+    "Bend your elbows and lower your chest between your hands, upper arms about 45-60 degrees from your body.",
+    "Stop when your chest is a few centimetres from the floor.",
+    "Push the floor away and rise with your chest and hips together."
+   ],
+   "good": "Your chest comes very close to the floor and your arms straighten at the top.",
+   "safety": "Rest on the soft part just above your kneecaps, not on the kneecaps themselves.",
+   "easier": "Do it standing with your hands on a wall or a counter.",
+   "harder": "Lower in 3-4 seconds, or start with a few normal push-ups."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Place your hands slightly wider than your shoulders, fingers forward.",
+    "Keep your feet together or hip-width apart, on your toes.",
+    "Tighten your stomach and glutes so that head, back, hips and heels form one line."
+   ],
+   "steps": [
+    "Bend your elbows and lower your chest between your hands, upper arms about 45-60 degrees from your body.",
+    "Stop when your chest is a few centimetres from the floor.",
+    "Push the floor away and rise in one piece, without snapping your elbows straight."
+   ],
+   "good": "Your chest comes very close to the floor and your arms straighten at the top.",
+   "safety": "Elbows pointing straight out to the sides put more load on the shoulders.",
+   "easier": "Put your hands on a bench or do it on your knees.",
+   "harder": "Lower more slowly or raise your feet."
+  },
   "home.wide_grip_pushups": {
    "setup": [
     "Place your hands about one hand wider than your shoulders, fingers forward.",
@@ -924,6 +956,22 @@
    "easier": "Move one arm at a time.",
    "harder": "Hold each end position for 2 seconds."
   },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Place your feet about shoulder-width apart with your toes turned out slightly.",
+    "Stretch your arms out in front of you for balance.",
+    "Tighten your stomach and look ahead."
+   ],
+   "steps": [
+    "Bend hips and knees together and sit down between your feet. Your knees follow the direction of your toes.",
+    "Go down as far as your heels stay on the floor and your back stays flat.",
+    "Push the floor away with your whole foot. Chest and hips rise together."
+   ],
+   "good": "Your thighs are nearly level with the floor, or as deep as you can go without lifting your heels or rounding your lower back.",
+   "safety": "If your knees hurt, go less deep and move more slowly.",
+   "easier": "Sit down to a chair and stand up again.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
   "home.wall_sit": {
    "setup": [
     "Lean your back against a wall with your feet about half a metre in front of it.",
@@ -1163,6 +1211,22 @@
    "easier": "Use dumbbells or the chest press machine.",
    "harder": "Pause for 1 second on your chest."
   },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sit on the end of a flat bench with the dumbbells on your knees.",
+    "Lie back and use your knees to help the dumbbells up.",
+    "Pull your shoulder blades back and down and keep your hips on the bench."
+   ],
+   "steps": [
+    "Press the dumbbells up above your chest.",
+    "Lower them next to your chest, upper arms about 45 degrees from your body and forearms vertical.",
+    "Stop when you feel a stretch in your chest, then press."
+   ],
+   "good": "The dumbbells are level with your chest at the bottom and your arms are straight at the top.",
+   "safety": "After the set, bring the dumbbells to your knees and sit up. Do not drop them to the sides.",
+   "easier": "Use a lighter weight or one arm at a time.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
   "gym.incline_bench_press": {
    "setup": [
     "Set the bench to 30-45 degrees.",
@@ -1322,6 +1386,22 @@
    "safety": "Do not jump down from the bar; use a step.",
    "easier": "Use a resistance band, an assisted machine or only the slow way down.",
    "harder": "Hang a weight from your waist."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Choose the help on the machine. More weight on the stack means more help.",
+    "Hold the handles slightly wider than your shoulders and place your knees on the pad, one after the other.",
+    "Hang with straight arms and tighten your stomach."
+   ],
+   "steps": [
+    "Pull your elbows down towards your ribs to lift yourself.",
+    "Pause briefly when your chin reaches the bar.",
+    "Lower yourself for 2-3 seconds until your arms are straight."
+   ],
+   "good": "Your chin is level with the bar at the top and your arms are straight at the bottom.",
+   "safety": "Get off one knee at a time and hold on until your foot is on the step. The pad springs up.",
+   "easier": "Set more help or use a thicker resistance band.",
+   "harder": "Set a little less help every week or two."
   },
   "gym.lat_pulldown": {
    "setup": [
@@ -1687,6 +1767,22 @@
    "easier": "Use one arm and a light weight.",
    "harder": "Use a cable."
   },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hold one dumbbell upright with both hands, close to your chest.",
+    "Place your feet about shoulder-width apart with your toes turned out slightly.",
+    "Elbows point down, chest stays up, stomach tight."
+   ],
+   "steps": [
+    "Bend hips and knees together and sit down between your feet. Your knees follow the direction of your toes.",
+    "Let your elbows pass between your knees and keep the dumbbell against your chest.",
+    "Push the floor away with your whole foot. Chest and hips rise together."
+   ],
+   "good": "Your thighs are nearly level with the floor, or as deep as you can go without lifting your heels or rounding your lower back.",
+   "safety": "Do not let the dumbbell pull you forward. If it does, use less weight.",
+   "easier": "Squat without weight or down to a box.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
   "gym.barbell_squat": {
    "setup": [
     "Set the bar slightly below shoulder height and rest it on your upper back, not on your neck.",
@@ -1735,6 +1831,22 @@
    "easier": "Stay in one place without stepping, or hold on to something.",
    "harder": "Do walking lunges or use more weight."
   },
+  "gym.step_up": {
+   "setup": [
+    "Stand in front of a sturdy box or bench that is at most knee height.",
+    "Place one whole foot on it, heel included.",
+    "Tighten your stomach and look ahead."
+   ],
+   "steps": [
+    "Push through the foot on the box and stand up tall.",
+    "Do not push off with the foot on the floor; it only follows.",
+    "Step down slowly with the same foot. Finish one side or change legs."
+   ],
+   "good": "At the top your knee and hip are straight and you stand still for a moment.",
+   "safety": "Make sure that the box cannot slide or tip.",
+   "easier": "Use a lower step, or hold on to something.",
+   "harder": "Hold dumbbells or lower yourself in 3 seconds."
+  },
   "gym.leg_extension": {
    "setup": [
     "Press your back against the pad and line up your knees with the turning point of the machine.",
@@ -1781,6 +1893,22 @@
    "good": "For most people the bar ends between just below the knee and the middle of the shin. Your flexibility decides, not the floor.",
    "safety": "Do not round your back to go deeper. With back pain, ask a professional first.",
    "easier": "Use dumbbells and a shorter movement.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hold the dumbbells in front of your thighs, palms facing you.",
+    "Place your feet hip-width apart, bend your knees slightly and keep that angle.",
+    "Lift your chest and keep your shoulders back."
+   ],
+   "steps": [
+    "Push your hips back as if you wanted to touch the wall behind you.",
+    "Let the dumbbells slide down close to your legs.",
+    "Stop when your hips cannot go further back, then push them forward and stand up."
+   ],
+   "good": "For most people the dumbbells end between just below the knee and the middle of the shin. Your flexibility decides, not the floor.",
+   "safety": "Do not round your back to go deeper. With back pain, ask a professional first.",
+   "easier": "Use a lighter weight and a shorter movement.",
    "harder": "Pause for 1-2 seconds at the bottom."
   },
   "gym.sumo_deadlift": {
