@@ -156,6 +156,8 @@ describe("K-030: bounded Claude turns with a Gemini fallback", () => {
   });
 
   it("without a Gemini key the Claude error surfaces unchanged", async () => {
+    // Three tries with random pauses: the short test deadline could end first.
+    setLimits(null);
     vi.stubEnv("GEMINI_API_KEY", "");
     stubProviders(async () => new Response("unavailable", { status: 503 }));
     const err = await ModelRouter.completeText(messages).catch((e: unknown) => e);
