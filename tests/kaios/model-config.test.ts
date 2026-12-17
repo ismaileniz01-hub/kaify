@@ -15,12 +15,25 @@ import { buildGeminiGenerationConfig } from "@/lib/ai/gemini.client";
 describe("KAIOS model config contract", () => {
   it("defaults are the intended production IDs", () => {
     expect(DEEPSEEK_DEFAULT_MODEL).toBe("deepseek-chat");
-    expect(GEMINI_DEFAULT_MODEL).toBe("gemini-2.5-flash");
-    expect(GEMINI_DEFAULT_THINKING_LEVEL).toBe("MEDIUM");
+    expect(GEMINI_DEFAULT_MODEL).toBe("gemini-3.5-flash-lite");
+    expect(GEMINI_DEFAULT_THINKING_LEVEL).toBe("LOW");
     expect(isAllowedDeepSeekModel(DEEPSEEK_DEFAULT_MODEL)).toBe(true);
     expect(isAllowedGeminiModel(GEMINI_DEFAULT_MODEL)).toBe(true);
-    expect(isGemini25FlashModel(GEMINI_DEFAULT_MODEL)).toBe(true);
-    expect(isGemini3Model(GEMINI_DEFAULT_MODEL)).toBe(false);
+    expect(isGemini25FlashModel(GEMINI_DEFAULT_MODEL)).toBe(false);
+    expect(isGemini3Model(GEMINI_DEFAULT_MODEL)).toBe(true);
+  });
+
+  it("keeps Gemini 2.5 Flash allowed as the rollback model", () => {
+    expect(isAllowedGeminiModel("gemini-2.5-flash")).toBe(true);
+  });
+
+  it("3.5 Flash-Lite default vision config thinks LOW and omits temperature", () => {
+    const config = buildGeminiGenerationConfig(GEMINI_DEFAULT_MODEL, { temperature: 0.2 });
+    expect(config).toEqual({
+      responseMimeType: "application/json",
+      maxOutputTokens: 8192,
+      thinkingConfig: { thinkingLevel: "low" },
+    });
   });
 
   it("rejects unknown / obsolete model IDs", () => {

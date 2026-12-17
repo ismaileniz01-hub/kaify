@@ -4,6 +4,7 @@ import { TOKEN_BUDGET } from "@/lib/ai/budget";
 import { extractFirstJsonObjectLenient } from "@/lib/ai/extract-json";
 import { logger as geminiLogger } from "@/lib/logger";
 import {
+  GEMINI_DEFAULT_THINKING_LEVEL,
   gemini25ThinkingBudget,
   isGemini25FlashModel,
   isGemini3Model,
@@ -88,7 +89,7 @@ export function buildGeminiGenerationConfig(
     // returns empty candidates (finishReason MAX_TOKENS) and photo analysis fails.
     maxOutputTokens: options?.maxOutputTokens ?? TOKEN_BUDGET.visionJson,
   };
-  const thinkingLevel = options?.thinkingLevel ?? "MEDIUM";
+  const thinkingLevel = options?.thinkingLevel ?? GEMINI_DEFAULT_THINKING_LEVEL;
   if (isGemini3Model(model)) {
     generationConfig.thinkingConfig = {
       thinkingLevel: thinkingLevel.toLowerCase(),

@@ -173,7 +173,7 @@ export const ModelRouter = {
       });
       raw = await generateGeminiJson({
         ...visionRequest,
-        thinkingLevel: "LOW",
+        thinkingLevel: "MINIMAL",
       });
       geminiCalls = 2;
     }
@@ -186,7 +186,7 @@ export const ModelRouter = {
       });
       raw = await generateGeminiJson({
         ...visionRequest,
-        thinkingLevel: "LOW",
+        thinkingLevel: "MINIMAL",
       });
       geminiCalls = 2;
       interpreted = interpretVisionEnvelope(raw, MIN_QUALITY_SCORE);

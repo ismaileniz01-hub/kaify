@@ -107,7 +107,7 @@ describe("photo pipeline provider calls", () => {
     const retryArgs = generateGeminiJson.mock.calls[1][0] as {
       thinkingLevel?: string;
     };
-    expect(retryArgs.thinkingLevel).toBe("LOW");
+    expect(retryArgs.thinkingLevel).toBe("MINIMAL");
   });
 
   it("retries Gemini once after a vision timeout", async () => {
