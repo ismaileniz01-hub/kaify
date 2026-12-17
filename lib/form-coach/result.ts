@@ -20,8 +20,8 @@ type ReportedIssue = SetResult["issues"][number];
 const SEVERITY_ORDER = { stop: 0, fix: 1, tip: 2 } as const;
 
 function chooseAdvice(issues: ReportedIssue[], score: number | null, readable: boolean): AdviceId {
-  if (!readable) return "not_enough_data";
   if (issues.some((issue) => issue.severity === "stop")) return "stop_and_check";
+  if (!readable) return "not_enough_data";
   const fixes = issues.filter((issue) => issue.severity === "fix");
   // Several mistakes, or one in most reps, usually means the weight is too heavy.
   if (fixes.length > 1 || fixes.some((issue) => issue.share >= 0.6)) return "lighten";
@@ -54,11 +54,12 @@ export function summarizeSet(instruction: Instruction, seen: SetObservation): Se
     (issue) =>
       issue.reps >= Math.min(rules.reportMinReps, total) && (issue.severity === "stop" || issue.share >= rules.reportShare),
   );
-  const issues = readable
-    ? [...certain]
-        .sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || b.share - a.share)
-        .slice(0, rules.maxReportedIssues)
-    : [];
+  // Whoever was told to stop ends the set after a rep or two. Then the result says why.
+  const isSeen = isTimer || seen.visibility >= rules.minVisibility;
+  const issues = certain
+    .filter(({ severity }) => readable || (isSeen && severity === "stop"))
+    .sort((a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity] || b.share - a.share)
+    .slice(0, rules.maxReportedIssues);
 
   const isClean = (unit: IssueId[]) => !unit.some((id) => certain.some((issue) => issue.id === id));
 

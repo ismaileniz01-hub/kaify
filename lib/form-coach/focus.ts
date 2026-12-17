@@ -13,8 +13,10 @@ export type Spot = { x: number; y: number };
 export type Box = { left: number; top: number; right: number; bottom: number };
 type Seen = Spot & { z: number; visibility?: number };
 export type Person = { points: Seen[]; world: Seen[] };
-/** Mean colour of the chest, to tell people apart. */
-export type Look = readonly [number, number, number];
+/** Mean colour of the chest and, where they can be seen, of the thighs: red, green, blue each. Tells people apart. */
+export type Look = readonly number[];
+/** How the person of this workout is dressed. Lives as long as the workout is open and never leaves the device. */
+export type Known = { looks: Look[]; /** Where they were and how large one metre of them was. Between two sets the phone mostly stays. */ centre: Spot; perMetre: number };
 
 const [LEFT_SHOULDER, RIGHT_SHOULDER, LEFT_HIP, RIGHT_HIP] = [11, 12, 23, 24];
 const TRUNK = [[11, 12], [11, 23], [12, 24], [23, 24]] as const;
@@ -74,9 +76,9 @@ const SETTLE_MS = 700;
 const BESIDE_M = 0.3;
 /** Two finds that share this much of their boxes are one person. */
 const SAME_BODY = 0.3;
-/** So are two whose hips are this close and of which one lies mostly inside the other. */
-const SAME_HIPS_M = 0.5;
-const INSIDE = 0.5;
+/** So are two whose hips are this close and of which one lies to a good part inside the other: bent over, one body is easily read as two. */
+const SAME_HIPS_M = 0.66;
+const INSIDE = 0.38;
 /** A second reading of the same body replaces the first one when it fits the exercise this much better. */
 const CLEARLY_FITTER = 0.2;
 /** Degrees from the start of the exercise at which somebody no longer looks like doing it. */
@@ -85,6 +87,25 @@ const POSE_WEIGHT = [0.55, 0.3, 0.15];
 
 /** Before the set begins, everybody is compared again this often. */
 const LOOK_AROUND_MS = 4_000;
+/** In the next sets of a workout only somebody dressed like the person is chosen. After this long they may have changed. */
+const WAIT_FOR_MS = 8_000;
+const KNOWN_WORTH = 3;
+const STRANGE_WORTH = 0.2;
+/**
+ * Three in ten strangers wear colours that pass for the same. So colours say "this is them" only when they fit well and
+ * everybody else fits this much worse; and a rep has to follow before it is believed for good.
+ */
+const SAME_LOOK = 0.15;
+const APART_LOOKS = 0.08;
+const SAME_SPOT_WORTH = 1.6;
+const SAME_SPOT_M = 0.4;
+/** Looks seen less often than this were an arm or a weight in front of the chest. */
+const OFTEN = 0.15;
+/** Light differs between two places of a gym, so from one set to the next a little more is fine. */
+const STRANGE = 0.3;
+/** Lost for this long in a running set: they may have come nearer, or stand in another light in the same place. */
+const COME_NEARER_MS = 4_000;
+const OTHER_LIGHT_MS = 6_000;
 /** Somebody who does not stand, sit or lie as the exercise begins is probably somebody else. */
 const FITS = 0.5;
 const FIT_FOR = 3;
@@ -95,6 +116,24 @@ const BELIEVE_MS = 10_000;
 /** Somebody clearly nearer is in the middle of a movement: wait this long whether they begin the exercise. */
 const UNSURE_MS = 4_000;
 const NEARER = 1.2;
+/** A tap means whoever is there: this part of the picture is looked at first, and nobody further off than this many metres counts. */
+const TAPPED_PART = 0.42;
+const TAPPED_M = 0.35;
+/** From the third look on also further off: they may have squatted down since, or the finger was not exact. */
+const NEAR_TAP_M = [0.35, 0.35, 0.7, 1];
+const LIMB_M = 0.2;
+/** Nobody found there after this many looks: choose as if nobody had tapped. */
+const TAP_LOOKS = 4;
+/** Found again this near and about this large, it is the same person as in the look before. */
+const SAME_TRACK_M = 0.35;
+const TRACK_MS = 20_000;
+/**
+ * Whoever bends and stretches on the spot as the exercise does is the one who trains. Only movements of at least this many
+ * degrees tell: smaller ones may be a wrong reading, and beside a curl everybody else moves more.
+ */
+const TELLS = 40;
+const STIRS = 0.4;
+const TRAINS = 0.8;
 /** Whoever was followed and did nothing is chosen again only if nobody else is about as likely. */
 const IDLE_WORTH = 0.6;
 
@@ -114,6 +153,8 @@ export type View = {
   turn: Turn | null;
 };
 type Past = Body & { t: number };
+/** Somebody in the picture over several looks: how their posture changed, and how well it ever fitted the start. */
+type Track = { centre: Spot; perMetre: number; low: number[]; high: number[]; fit: number; t: number };
 
 const middle = (a: Spot, b: Spot): Spot => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 
@@ -169,20 +210,32 @@ function angle(a: Seen, b: Seen, c: Seen): number {
   return (Math.acos(Math.min(1, Math.max(-1, (u[0] * w[0] + u[1] * w[1] + u[2] * w[2]) / size))) * 180) / Math.PI;
 }
 
-/** 1 when somebody stands, sits or lies as the exercise begins, down to 0.25 when not at all. */
-export function poseFit({ world }: Person, start: StartPose | null): number {
-  if (!start) return 1;
+/** Degrees: how far the trunk is tilted, how far hips and knees are open. */
+function postureOf({ world }: Person): [number, number, number] {
   const half = (a: Seen, b: Seen) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 });
   const [shoulders, hips] = [half(world[11], world[12]), half(world[23], world[24])];
   const tilt = (Math.atan2(Math.hypot(shoulders.x - hips.x, shoulders.z - hips.z), hips.y - shoulders.y) * 180) / Math.PI;
   const both = (a: number, b: number, c: number) => (angle(world[a], world[b], world[c]) + angle(world[a + 1], world[b + 1], world[c + 1])) / 2;
-  const off = [tilt - start[0], both(11, 23, 25) - start[1], both(23, 25, 27) - start[2]];
+  return [tilt, both(11, 23, 25), both(23, 25, 27)];
+}
+
+/** 1 when somebody stands, sits or lies as the exercise begins, down to 0.15 when not at all. */
+export function poseFit(person: Person, start: StartPose | null): number {
+  if (!start) return 1;
+  const off = postureOf(person).map((degrees, i) => degrees - start[i]);
   // The trunk is seen best; knees behind a machine are mostly guessed.
   const mean = off.reduce((sum, value, i) => sum + Math.abs(value) * POSE_WEIGHT[i], 0);
   return Math.max(0.15, 1 - (mean / FAR_POSE) ** 1.5);
 }
 
 export function lookDistance(a: Look, b: Look): number {
+  const chest = colourDistance(a, b);
+  if (a.length < 6 || b.length < 6) return chest;
+  const legs = colourDistance(a.slice(3), b.slice(3));
+  return Math.sqrt((chest ** 2 + legs ** 2) / 2);
+}
+
+function colourDistance(a: Look, b: Look): number {
   // Light changes while people move, so the colour counts more than the brightness.
   const tone = ([r, g, b2]: Look) => { const sum = r + g + b2 + 30; return [r / sum, g / sum, b2 / sum]; };
   const [p, q] = [tone(a), tone(b)];
@@ -204,10 +257,16 @@ export function createFocus() {
   let chosenAt = 0;
   let seenAt = -Infinity;
   /** An arm or a weight in front of the chest changes its colour, so several are remembered. */
-  let looks: Look[] = [];
+  let looks: Array<{ look: Look; times: number }> = [];
   let rival: { since: number; centre: Spot } | null = null;
   /** Where the person is who said "this is me". Nobody else is chosen instead. */
   let picked: Spot | null = null;
+  let tapLooks = 0;
+  /** Who was followed before the tap. */
+  let before: Known | null = null;
+  /** Everybody the last look around found, the chosen one where they are now. */
+  let last: { aspect: number; chosen: Candidate; others: Candidate[]; t: number } | null = null;
+  let startWanted: StartPose | null = null;
   /** One person is found at a time and then covered, so the next one shows up. Null: the chosen one is followed. */
   let search: { found: Candidate[]; step: number; isCovered: boolean } | null = { found: [], step: 0, isCovered: false };
   let covered: Box[] = [];
@@ -221,13 +280,59 @@ export function createFocus() {
   let fitFor = 0;
   let isUnsure = false;
   let idleAt: Spot | null = null;
+  let tracks: Track[] = [];
+  /** Nobody else is followed any more. */
+  let isSure = false;
+  /** Somebody said "this is me" or did a rep. Without that, being sure can still turn out wrong. */
+  let isProven = false;
+  /** Who was followed in the sets before this one. */
+  let known: Known | null = null;
+  /** The chosen one is dressed like them. */
+  let isKnown = false;
+  let resetAt: number | null = null;
+  let staysLocked = false;
 
   const metres = (a: Spot, b: Spot, aspect: number, perMetre: number) => Math.hypot((a.x - b.x) * aspect, a.y - b.y) / perMetre;
-  const steps = (): Array<{ only: Box | null; turn: Turn }> => [
-    { only: MIDDLE, turn: 0 },
-    { only: null, turn: 0 },
-    ...(isLying ? ([1, -1] as const).map((turn) => ({ only: null, turn })) : []),
-  ];
+  const steps = (): Array<{ only: Box | null; turn: Turn }> => {
+    const turned = (only: Box | null) => (isLying ? ([1, -1] as const).map((turn) => ({ only, turn })) : []);
+    if (picked && !isLocked) {
+      const near = widen({ left: picked.x, right: picked.x, top: picked.y, bottom: picked.y }, TAPPED_PART, 1);
+      return [{ only: near, turn: 0 }, ...turned(near), { only: null, turn: 0 }, ...turned(null)];
+    }
+    return [{ only: MIDDLE, turn: 0 }, { only: null, turn: 0 }, ...turned(null)];
+  };
+
+  /** Metres between a tapped place and somebody's trunk. Arms and legs reach in front of others, so they count less. */
+  const fromTap = ({ person: { points }, body }: Candidate, spot: Spot, aspect: number): number => {
+    const chest = middle(points[LEFT_SHOULDER], points[RIGHT_SHOULDER]);
+    const far = (place: Spot) => metres(place, spot, aspect, body.perMetre);
+    const limbs = [points[0], ...[[13, 11], [14, 12], [25, 23], [26, 24]].map(([a, b]) => middle(points[a], points[b])), points[25], points[26]];
+    return Math.min(far(chest), far(middle(chest, body.centre)), far(body.centre), ...limbs.map((limb) => far(limb) + LIMB_M));
+  };
+
+  /** Remembers how somebody moves from look to look. Hips go up and down in a squat, so only the side counts. */
+  function note({ person, body: { centre, perMetre } }: Pick<Candidate, "person" | "body">, aspect: number, t: number): Track {
+    const posture = postureOf(person);
+    const fit = poseFit(person, start);
+    const before = tracks.find((one) =>
+      t - one.t < TRACK_MS
+      && (Math.abs(one.centre.x - centre.x) * aspect) / perMetre < SAME_TRACK_M
+      && Math.max(one.perMetre / perMetre, perMetre / one.perMetre) < SIZE_CHANGE);
+    const now: Track = {
+      centre, perMetre, t,
+      low: posture.map((degrees, i) => Math.min(degrees, before?.low[i] ?? Infinity)),
+      high: posture.map((degrees, i) => Math.max(degrees, before?.high[i] ?? -Infinity)),
+      fit: Math.max(fit, before?.fit ?? 0),
+    };
+    tracks = [...tracks.filter((one) => one !== before && t - one.t < TRACK_MS), now];
+    return now;
+  }
+
+  /** 1 for somebody who moves as this exercise does, 0 for who does not, or when the exercise moves only the arms. */
+  const trains = ({ low, high }: Track) => {
+    const shares = (start?.slice(3) ?? []).flatMap((wanted, i) => (wanted >= TELLS ? [(high[i] - low[i]) / wanted] : []));
+    return shares.length === 0 ? 0 : clamp((Math.min(...shares) - STIRS) / (TRAINS - STIRS));
+  };
 
   const isUnfit = ({ person }: Candidate) => poseFit(person, start) < FITS;
   /**
@@ -249,17 +354,30 @@ export function createFocus() {
   }
 
   /** How different these clothes are from all that was seen of the person. */
-  const unlike = (now: Look | null): number =>
-    now === null || looks.length === 0 ? (now === null ? 0 : Infinity) : Math.min(...looks.map((one) => lookDistance(now, one)));
+  const unlike = (now: Look | null, seen: readonly Look[] = looks.map(({ look }) => look)): number =>
+    now === null || seen.length === 0 ? (now === null ? 0 : Infinity) : Math.min(...seen.map((one) => lookDistance(now, one)));
 
   function take(body: Body, t: number, seenLook: Look | null) {
     chosen = body;
-    if (picked) picked = body.centre;
+    if (picked) {
+      picked = body.centre;
+      isSure = isProven = true;
+    }
     seenAt = t;
     rival = null;
     isAway = false;
     trail = [...trail.filter((old) => t - old.t < REMEMBER_MS), { ...body, t }];
-    if (seenLook && unlike(seenLook) > NEW_LOOK) looks = [...looks, seenLook].slice(-MOST_LOOKS);
+    if (!seenLook) return;
+    const nearest = looks.reduce((best, one) => (lookDistance(seenLook, one.look) < lookDistance(seenLook, best.look) ? one : best), looks[0]);
+    if (nearest && lookDistance(seenLook, nearest.look) <= NEW_LOOK) nearest.times += 1;
+    else looks = [...looks, { look: seenLook, times: 1 }].slice(-MOST_LOOKS);
+  }
+
+  /** How they usually look. */
+  function usualLooks(): Look[] {
+    const all = looks.reduce((sum, { times }) => sum + times, 0);
+    const most = Math.max(...looks.map(({ times }) => times));
+    return looks.filter(({ times }) => times === most || times >= OFTEN * all).map(({ look }) => look);
   }
 
   function beginSearch(found: Candidate[] = []) {
@@ -272,6 +390,8 @@ export function createFocus() {
   function decide(found: Candidate[], aspect: number, t: number): Candidate | null {
     let best: Candidate | null = null;
     let most = 0;
+    const likeKnown = (candidate: Candidate) => (known ? unlike(candidate.look, known.looks) : Infinity);
+    const closest = Math.min(...found.map(likeKnown));
     for (const candidate of found) {
       const { body, person } = candidate;
       const place = chosen ? metres(body.centre, chosen.centre, aspect, chosen.perMetre) : Infinity;
@@ -279,15 +399,30 @@ export function createFocus() {
       if (isLocked && chosen) {
         const size = Math.max(body.perMetre / chosen.perMetre, chosen.perMetre / body.perMetre);
         const other = unlike(candidate.look);
-        if (size > SIZE_CHANGE || other > OTHER_LOOK) continue;
+        const lost = t - seenAt;
+        const cameNearer = lost > COME_NEARER_MS && size < 2 && other < OTHER_LOOK / 2;
+        const isInOtherLight = lost > OTHER_LIGHT_MS && place < BACK_WITHIN_M && other < STRANGE;
+        if ((size > SIZE_CHANGE && !cameNearer) || (other > OTHER_LOOK && !isInOtherLight)) continue;
         value = 1 / (0.2 + place + other * 3);
       } else if (picked) {
-        value = 1 / (0.05 + Math.hypot((body.centre.x - picked.x) * aspect, body.centre.y - picked.y));
+        const off = fromTap(candidate, picked, aspect);
+        if (off > (NEAR_TAP_M[tapLooks] ?? TAPPED_M)) continue;
+        // Two people at that place: the nearer one covers the other.
+        value = body.perMetre / (0.15 + off);
       } else {
         const wasIdle = idleAt !== null && metres(body.centre, idleAt, aspect, body.perMetre) < BACK_WITHIN_M;
         const usual = place < BACK_WITHIN_M && !isUnsure ? CLEARLY_BETTER : 1;
+        const track = note(candidate, aspect, t);
+        const other = likeKnown(candidate);
+        const isLikely = known !== null && !wasIdle && other < OTHER_LOOK && other < closest + APART_LOOKS;
         // Who is in the middle of the first rep fits half: that must not speak for somebody who only stands there.
-        value = worth(person, body) * Math.min(1, poseFit(person, start) / FITS) * usual * (wasIdle ? IDLE_WORTH : 1);
+        const fit = Math.max(Math.min(1, track.fit / FITS), isLikely ? FITS : 0);
+        value = worth(person, body) * fit * (1 + trains(track)) * usual * (wasIdle ? IDLE_WORTH : 1);
+        if (known) {
+          if (other > STRANGE && idleAt === null && t - (resetAt ?? t) < WAIT_FOR_MS) continue;
+          value *= isLikely ? KNOWN_WORTH : other < STRANGE ? 1 : STRANGE_WORTH;
+          if (isInSpot(body, known, aspect)) value *= SAME_SPOT_WORTH;
+        }
       }
       if (value > most) [best, most] = [candidate, value];
     }
@@ -299,20 +434,29 @@ export function createFocus() {
       looks = [];
       fitFor = 0;
     }
+    isKnown = known !== null && best.look !== null && idleAt === null && likeKnown(best) < SAME_LOOK
+      && found.every((one) => one === best || likeKnown(one) > likeKnown(best) + APART_LOOKS);
     take(best.body, t, best.look);
+    last = { aspect, chosen: best, others: found.filter((one) => one !== best), t };
     const { core } = best.body;
     covered = found.filter((one) => one !== best).map(({ body }) => widen(body.core, 0.04, aspect)).filter((box) => box.left !== core.left);
     chosenAt = coveredAt = t;
     mustLetGo = true;
     search = null;
+    isLocked ||= staysLocked;
+    staysLocked = false;
     return best;
   }
+
+  const isInSpot = (body: Body, { centre, perMetre }: Known, aspect: number) =>
+    (Math.abs(body.centre.x - centre.x) * aspect) / perMetre < SAME_SPOT_M
+    && Math.max(body.perMetre / perMetre, perMetre / body.perMetre) < SAME_SIZE;
 
   /** Is this body the chosen person, judged by place, size and clothes? */
   function isChosen(person: Person, body: Body, aspect: number, t: number, lookAt: (person: Person) => Look | null): boolean {
     const before = chosen!;
     // Once they stood ready they no longer walk about: whoever does is somebody else.
-    const isSettled = isLocked || fitFor >= SETTLED_FOR;
+    const isSettled = isLocked || isSure || fitFor >= SETTLED_FOR;
     const gone = t - seenAt;
     const usual = isSettled ? trail.map(({ perMetre }) => perMetre).sort((a, b) => a - b)[Math.floor(trail.length / 2)] : before.perMetre;
     const size = Math.max(body.perMetre / usual, usual / body.perMetre);
@@ -347,6 +491,8 @@ export function createFocus() {
       const beside = Math.max(Math.min(...usualPlaces) - body.centre.x, body.centre.x - Math.max(...usualPlaces));
       if ((beside * aspect) / usual > MIXED_M) return false;
     }
+    // Out of sight for longer, somebody else may have taken the place. Then the clothes have to fit as well.
+    if (gone > MIXED_MS && unlike(lookAt(person)) > STRANGE) return false;
     if (place < SAME_PLACE_M && size < SAME_SIZE) return true;
     if (place < BACK_WITHIN_M && size < SIZE_CHANGE && !isOtherLook()) return true;
     if (!rival || metres(body.centre, rival.centre, aspect, before.perMetre) > IN_PLACE_M) rival = { since: t, centre: body.centre };
@@ -381,6 +527,7 @@ export function createFocus() {
     judge(person: Person | null, aspect: number, t: number, lookAt: LookAt): { isChosen: boolean; turn: Turn | null } {
       const nobody = { isChosen: false, turn: null };
       const body = person && bodyOf(person, aspect);
+      resetAt ??= t;
       if (search) {
         const { turn } = steps()[search.step];
         // With the head covered the model sometimes imagines a second body in the rest of the first one.
@@ -408,17 +555,26 @@ export function createFocus() {
         const best = decide(search.found, aspect, t);
         if (best) return { isChosen: false, turn: best.turn };
         if (!isLocked) chosen = null;
+        if (picked && !isLocked && ++tapLooks >= TAP_LOOKS) {
+          picked = null;
+          start = startWanted;
+          // Chosen before and gone since: look for the same clothes.
+          if (before) [known, resetAt] = [before, t];
+          isSure = isProven = false;
+        }
         beginSearch();
         return nobody;
       }
       if (person && body && isChosen(person, body, aspect, t, lookAt)) {
         take(body, t, Math.floor(t / 500) !== Math.floor(seenAt / 500) ? lookAt(person) : null);
+        if (last) last = { ...last, chosen: { ...last.chosen, person, body }, t };
         // Not ready yet: look around once in a while, the choice may have been wrong.
         firstAt ??= t;
         const waited = t - firstAt;
+        if (!isSure) note({ person, body }, aspect, t);
         if (poseFit(person, start) >= FITS) fitFor += 1;
         fits = isLocked || waited > BELIEVE_MS || (fitFor >= FIT_FOR && (!isUnsure || waited > UNSURE_MS));
-        if (!isLocked && !picked && t - chosenAt > (fits ? LOOK_AROUND_MS : DOUBT_AROUND_MS)) beginSearch([{ person, body, look: null, turn: 0 }]);
+        if (!isLocked && !isSure && t - chosenAt > (fits ? LOOK_AROUND_MS : DOUBT_AROUND_MS)) beginSearch([{ person, body, look: null, turn: 0 }]);
         return { isChosen: true, turn: null };
       }
       if (body && chosen && metres(body.centre, chosen.centre, aspect, chosen.perMetre) > BESIDE_M) {
@@ -433,10 +589,21 @@ export function createFocus() {
     },
     lock() {
       isLocked = true;
+      isSure ||= isKnown;
     },
+    /** A rep was counted: this is who trains here. */
+    confirm() {
+      isSure = isProven = true;
+    },
+    /** Only this person is followed from now on. */
+    isSure: () => isSure,
+    /** Who is followed, once that is proven. */
+    known: (): Known | null =>
+      isProven && chosen && looks.length > 0 ? { looks: usualLooks(), centre: chosen.centre, perMetre: chosen.perMetre } : null,
     /** The set runs and the person does nothing: maybe it is somebody else who trains here. */
     doubt() {
-      isLocked = false;
+      if (isProven) return;
+      isLocked = isSure = isKnown = false;
       idleAt = chosen?.centre ?? null;
       chosen = null;
       firstAt = null;
@@ -445,10 +612,26 @@ export function createFocus() {
       trail = [];
       beginSearch();
     },
-    /** The person tapped on themselves. */
-    pick(spot: Spot) {
-      isLocked = false;
+    /** The person tapped on themselves. `isRunning`: they were lost in the middle of a set that goes on. */
+    pick(spot: Spot, isRunning: boolean) {
+      if (last && chosen && !isAway && last.t === seenAt) {
+        const { aspect, others } = last;
+        const off = fromTap(last.chosen, spot, aspect);
+        // They are followed already.
+        if (off <= TAPPED_M && others.every((one) => fromTap(one, spot, aspect) > off)) {
+          isSure = isProven = true;
+          isUnsure = false;
+          search = null;
+          mustLetGo = true;
+          return;
+        }
+      }
+      before = chosen && looks.length > 0 ? { looks: usualLooks(), centre: chosen.centre, perMetre: chosen.perMetre } : known;
+      isLocked = isSure = isProven = false;
+      staysLocked = isRunning;
+      known = null;
       picked = spot;
+      tapLooks = 0;
       // Whoever says so is believed.
       start = null;
       chosen = null;
@@ -456,12 +639,15 @@ export function createFocus() {
       trail = [];
       beginSearch();
     },
-    reset(pose: StartPose | null, lying: boolean) {
-      start = pose;
+    /** A new set. `person`: who did the sets before it. */
+    reset(pose: StartPose | null, lying: boolean, person: Known | null = null) {
+      start = startWanted = pose;
       isLying = lying;
-      isAway = isLocked = false;
+      known = person;
+      resetAt = null;
+      isAway = isLocked = isSure = isProven = isKnown = staysLocked = false;
       looks = [];
-      chosen = rival = picked = null;
+      chosen = rival = picked = last = before = null;
       trail = [];
       seenAt = letGoAt = -Infinity;
       people = 0;
@@ -469,6 +655,7 @@ export function createFocus() {
       fitFor = 0;
       fits = true;
       isUnsure = false;
+      tracks = [];
       beginSearch();
     },
   };

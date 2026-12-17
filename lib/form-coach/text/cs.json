@@ -35,7 +35,7 @@
   "no_permission": "Kamera je vypnutá. Povol ji v nastavení a zkus to znovu.",
   "no_camera": "Kameru se nepodařilo otevřít. Zavři ostatní aplikace, které ji používají, a zkus to znovu.",
   "load_failed": "Kontrola techniky se nespustila. Zkontroluj připojení a zkus to znovu.",
-  "cam_red": "Když je něco špatně, ta část zčervená a uslyšíš, jak to opravit.",
+  "cam_red": "Malé chyby svítí žlutě, velké červeně. Uslyšíš také, jak je opravit.",
   "rest": "Odpočinek",
   "exact": "Přesnější sledování",
   "exact_hint": "Sleduje klouby stabilněji. Stáhne 31 MB, proto použij Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Takhle to vypadalo.",
   "replay_best": "Tvoje nejčistší opakování.",
   "replay_note": "Kresba, ne video.",
-  "one_side": "Postav ho na stranu paže, která pracuje."
+  "one_side": "Postav ho na stranu paže, která pracuje.",
+  "locked": "Sleduji jen tebe",
+  "gentle": "Malá oprava",
+  "firm": "Pozor",
+  "auto_translated": "Tento text byl přeložen automaticky."
  },
  "rules": {
   "warm_up": "Nejdřív udělej 1-2 zahřívací série s malou vahou.",

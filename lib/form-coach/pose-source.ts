@@ -5,7 +5,7 @@ import {
 import type { Answer, Order } from "./pose.worker";
 
 /** Reads pictures beside the page, or on the page where a browser cannot do it elsewhere. */
-export type PoseSource = Pick<PoseReader, "lock" | "pick" | "doubt" | "reset" | "close"> & {
+export type PoseSource = Pick<PoseReader, "lock" | "confirm" | "pick" | "doubt" | "reset" | "close"> & {
   size: ModelSize;
   /** One picture at a time: ask again only after the answer. */
   read(video: HTMLVideoElement, t: number): Promise<Reading>;
@@ -56,8 +56,9 @@ function askWorker(wish: ModelWish, needs: PoseNeeds): Promise<PoseSource> {
       },
       lock: () => send({ do: "lock" }),
       doubt: () => send({ do: "doubt" }),
-      pick: (spot) => send({ do: "pick", spot }),
-      reset: (start) => send({ do: "reset", start }),
+      confirm: () => send({ do: "confirm" }),
+      pick: (spot, isRunning) => send({ do: "pick", spot, isRunning }),
+      reset: (start, known = null) => send({ do: "reset", start, known }),
       close: () => {
         worker.terminate();
         fail("closed");

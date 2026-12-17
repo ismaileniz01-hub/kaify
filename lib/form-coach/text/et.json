@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Ettevalmistus",
+  "movement": "Liikumine",
+  "good_rep": "Hea kordus",
+  "breathing": "Hingamine",
+  "tempo": "Tempo",
+  "main_muscles": "Peamised lihased",
+  "helper_muscles": "Abilihased",
+  "mistakes": "Levinud vead",
+  "safety": "Ohutus",
+  "easier": "Kergem",
+  "harder": "Raskem",
+  "rules": "Reeglid igaks harjutuseks",
+  "not_checked": "Kaamera ei saa seda kontrollida. Jälgi seda ise.",
+  "cam_start": "Kontrolli tehnikat kaameraga",
+  "timer_start": "Käivita taimer",
+  "cam_trial": "See on prooviversioon ja võib eksida. Kui miski valutab, lõpeta, mida iganes rakendus ka ütleb.",
+  "cam_private": "Video jääb sinu seadmesse. Seda ei salvestata ega saadeta.",
+  "cam_download": "Esimesel korral laaditakse alla umbes 15 MB.",
+  "start": "Alusta",
+  "finish": "Lõpeta seeria",
+  "close": "Sulge",
+  "reps": "Kordused",
+  "time": "Aeg",
+  "clean_reps": "Puhtad kordused",
+  "sound_on": "Heli sees",
+  "sound_off": "Heli väljas",
+  "switch_camera": "Vaheta kaamerat",
+  "loading": "Kaamerat valmistatakse ette",
+  "result": "Sinu seeria",
+  "again": "Tee veel üks seeria",
+  "use_reps": "Kasuta neid kordusi",
+  "no_issues": "Punktides, mida kaamera sai kontrollida, vigu ei olnud.",
+  "no_permission": "Juurdepääs kaamerale on välja lülitatud. Luba see seadetes ja proovi uuesti.",
+  "no_camera": "Kaamerat ei õnnestunud avada. Sulge teised seda kasutavad rakendused ja proovi uuesti.",
+  "load_failed": "Tehnika kontroll ei käivitunud. Kontrolli ühendust ja proovi uuesti.",
+  "cam_red": "Väikesed vead helendavad kollaselt, suured punaselt. Kuuled ka, kuidas neid parandada.",
+  "rest": "Puhkus",
+  "exact": "Täpsem jälgimine",
+  "exact_hint": "Jälgib liigeseid stabiilsemalt. Laadib alla 31 MB, seega kasuta Wi-Fi-t.",
+  "angle_elbow": "Küünarnuki nurk",
+  "angle_shoulder": "Õla nurk",
+  "angle_hip": "Puusa nurk",
+  "angle_knee": "Põlve nurk",
+  "set_of": "Seeria {n}/{m}",
+  "next_set": "Järgmine seeria",
+  "next_exercise": "Järgmine harjutus",
+  "finish_exercise": "Lõpeta harjutus",
+  "finish_workout": "Lõpeta treening",
+  "finish_anyway": "Mõned seeriad on puudu. Lõpeta ikkagi",
+  "begin_exercise": "Alusta",
+  "resume": "Jätka",
+  "swap": "Vaheta",
+  "instead_of": "Kavas: {name}",
+  "by_hand": "Tee ilma kaamerata",
+  "by_camera": "Tee kaameraga",
+  "set_done": "Seeria tehtud",
+  "start_now": "Alusta kohe",
+  "more_rest": "+15 s",
+  "auto_next": "Pärast puhkust algab järgmine seeria ise.",
+  "weight": "Raskus (kg)",
+  "more": "Rohkem",
+  "less": "Vähem",
+  "congrats": "Tubli!",
+  "all_sets": "Kõik seeriad on tehtud.",
+  "sets": "Seeriad",
+  "total_weight": "Koguraskus",
+  "best": "Sinu parim harjutus",
+  "improve": "Järgmiseks korraks",
+  "verdict_perfect": "Suurepärane treening",
+  "verdict_strong": "Tugev treening",
+  "verdict_good": "Hea töö",
+  "verdict_started": "Ka alustamine loeb",
+  "verdict_perfect_why": "Kõik seeriad on tehtud ja kordused olid puhtad.",
+  "verdict_strong_why": "Kõik seeriad on tehtud. Järgmine samm on puhtamad kordused.",
+  "verdict_good_why": "Suurem osa treeningust on tehtud.",
+  "verdict_started_why": "Täna jäi lühikeseks. Proovi järgmisel korral ühte seeriat rohkem.",
+  "sending": "Kokkuvõte saadetakse Alexile",
+  "sent": "Alexil on sinu treeningu kokkuvõte.",
+  "send_failed": "Kokkuvõtet ei salvestatud. Kontrolli ühendust ja proovi uuesti.",
+  "retry": "Proovi uuesti",
+  "ask_alex": "Räägi Alexiga",
+  "done": "Valmis",
+  "kept": "Treening jääb sellesse seadmesse. Võid seda täna hiljem jätkata.",
+  "from_here": "Siit saan kontrollida {n} punkti {m}-st.",
+  "alex_draft": "Lõpetasin treeningu. Kuidas läks ja mida peaksin järgmisel korral muutma?",
+  "cam_summary": "Pärast treeningut saab Alex ainult lühikese kokkuvõtte: seeriad, kordused, raskus ja mida parandada.",
+  "any_place": "Sobib ka mõni teine koht. Kui ma sind ei näe, ütlen sulle.",
+  "replay_wrong": "Nii see välja nägi.",
+  "replay_best": "Sinu puhtaim kordus.",
+  "replay_note": "Joonistus, mitte video.",
+  "one_side": "Pane see töötava käe poolele.",
+  "locked": "Jälgin ainult sind",
+  "gentle": "Väike parandus",
+  "firm": "Ettevaatust",
+  "auto_translated": "See tekst on automaatselt tõlgitud."
+ },
+ "rules": {
+  "warm_up": "Tee esmalt 1-2 soojendusseeriat kerge raskusega.",
+  "weight": "Vali raskus, millega tehnika püsib hea viimase korduseni.",
+  "range": "Kasuta suurimat liikumisulatust, mida suudad kontrollida.",
+  "pain": "Lõpeta kohe, kui tunned teravat valu, tuimust, pearinglust või valu rinnus.",
+  "pressure": "Kui sul on kõrge vererõhk või südamehaigus, ära kunagi hoia hinge kinni ja küsi esmalt arstilt."
+ },
+ "breath": {
+  "push": "Hinga lükates välja ja tagasi tulles sisse.",
+  "pull": "Hinga tõmmates välja ja tagasi tulles sisse.",
+  "effort": "Hinga raskes osas välja ja tagasi tulles sisse.",
+  "steady": "Hinga ühtlaselt. Ära hoia hinge kinni.",
+  "brace": "Hinga enne kordust sisse ja pinguta kõht. Hinga välja pärast kõige raskemat kohta."
+ },
+ "tempo": {
+  "controlled": "1-2 sekundit raskeks osaks, 2-3 sekundit tagasi.",
+  "jump": "Kiiresti üles, pehme maandumine. Leia enne järgmist kordust tasakaal.",
+  "hold": "Püsi paigal. Lõpeta, kui tehnika laguneb.",
+  "slow": "Aeglaselt ja peatumata, 4-6 sekundit korduse kohta.",
+  "rhythm": "Nii kiiresti kui suudad, kuni puusad ja selg püsivad paigal.",
+  "walk": "Lühikesed, ühtlased sammud. Ära kiirusta.",
+  "climb": "Peatu pärast iga sammu ja leia tasakaal."
+ },
+ "view": {
+  "side": "Pane telefon enda kõrvale, puusa kõrgusele, 2-3 meetri kaugusele.",
+  "front": "Pane telefon enda ette, rinna kõrgusele, 2-3 meetri kaugusele.",
+  "diagonal": "Pane telefon viltu enda ette, puusa kõrgusele, 2-3 meetri kaugusele.",
+  "back": "Pane telefon enda taha, rinna kõrgusele, 2-3 meetri kaugusele.",
+  "head": "Pane telefon pea taha, pingist veidi kõrgemale, 2 meetri kaugusele.",
+  "above": "Pane telefon millegi kõrge peale, et see vaataks sind ülalt."
+ },
+ "level": {
+  "full": "Loeb kordusi ja kontrollib tehnikat.",
+  "partial": "Loeb kordusi ja kontrollib osa tehnikast.",
+  "count": "Loeb kordusi ning kontrollib ulatust ja kiirust. Masin varjab ülejäänud keha.",
+  "timer": "Mõõdab ainult aega. Seda harjutust kaamera hinnata ei saa."
+ },
+ "status": {
+  "step_back": "Astu tagasi, kuni kogu keha on pildil.",
+  "too_dark": "On liiga pime. Pane rohkem valgust põlema.",
+  "one_person": "Jälgin ainult sind. Kui valisin kellegi teise, puuduta ekraanil iseennast.",
+  "hold_still": "Seisa algasendis paigal.",
+  "begin": "Valmis. Võid alustada.",
+  "lost": "Ma ei näe sind hästi. Lugemine on peatatud.",
+  "fixed": "Just nii, parandatud. Jätka samamoodi.",
+  "last_two": "Veel kaks kordust.",
+  "target": "Eesmärk on täidetud. Võid seeria lõpetada.",
+  "move": "Siit ma ei näe sind hästi. Liiguta telefoni või ennast."
+ },
+ "advice": {
+  "stop_and_check": "Peatu siin. Paranda enne järgmist seeriat tehnika.",
+  "lighten": "Võta järgmises seerias väiksem raskus.",
+  "fix_one_thing": "Jäta raskus samaks ja tööta järgmises seerias selle ühe asjaga.",
+  "keep": "Hea seeria. Tee järgmine samamoodi.",
+  "progress": "Puhas seeria. Võid järgmise veidi raskemaks teha.",
+  "not_enough_data": "Kaamera ei näinud piisavalt, et seda seeriat hinnata."
+ },
+ "muscle": {
+  "chest": "Rind",
+  "upper_chest": "Ülarind",
+  "lower_chest": "Alarind",
+  "front_delts": "Õlgade esiosa",
+  "side_delts": "Õlgade külg",
+  "rear_delts": "Õlgade tagaosa",
+  "shoulders": "Õlad",
+  "rotator_cuff": "Rotaatormansett",
+  "triceps": "Triitseps",
+  "biceps": "Biitseps",
+  "forearms": "Küünarvarred",
+  "grip": "Haare",
+  "lats": "Selja lailihased",
+  "mid_back": "Selja keskosa",
+  "upper_back": "Ülaselg",
+  "traps": "Trapetslihased",
+  "lower_back": "Alaselg",
+  "abs": "Kõhulihased",
+  "obliques": "Külgmised kõhulihased",
+  "glutes": "Tuharad",
+  "side_glutes": "Puusade väliskülg",
+  "quads": "Reie esikülg",
+  "hamstrings": "Reie tagakülg",
+  "inner_thighs": "Reie sisekülg",
+  "hip_flexors": "Puusa painutajad",
+  "calves": "Sääred",
+  "deep_calves": "Sügav säärelihas (soleus)",
+  "heart_lungs": "Süda ja kopsud",
+  "stabilizers": "Tasakaalulihased"
+ },
+ "talk": {
+  "good": [
+   "Väga hea, täpselt nii.",
+   "Puhas kordus, jätka.",
+   "Tehnika näeb hea välja.",
+   "Suurepärane rütm.",
+   "Just nii."
+  ],
+  "push": [
+   "Anna minna, sa suudad.",
+   "Ära peatu, peaaegu valmis.",
+   "Oled tugev, jätka.",
+   "Veel üks, anna minna."
+  ],
+  "grind": [
+   "Näen, et läheb raskeks. Vii lõpuni.",
+   "Aeglasemalt, aga kontrolli all. Jätka.",
+   "Nüüd loeb kõige rohkem. Ära peatu."
+  ],
+  "half": [
+   "Pool on tehtud, jätka samas vaimus.",
+   "Pool tehtud."
+  ],
+  "posture": [
+   "Seisa sirgelt ja pinguta kõht.",
+   "Hinga, ära hoia hinge kinni.",
+   "Lõdvesta õlad.",
+   "Ära kiirusta tagasi tulles."
+  ],
+  "extra": [
+   "Eesmärk ületatud, suurepärane.",
+   "See on juba boonus.",
+   "Jätka, kuni tehnika püsib."
+  ],
+  "idle": [
+   "Jätka, kui oled valmis.",
+   "Hinga sisse ja veel üks."
+  ],
+  "hold": [
+   "Väga hea, püsi paigal.",
+   "Pea vastu, läheb hästi.",
+   "Veel natuke, sa suudad."
+  ],
+  "rest": [
+   "Hea seeria. Nüüd puhka.",
+   "Seeria tehtud. Tõmba hinge.",
+   "Tubli. Joo vett ja puhka."
+  ],
+  "rest_soon": [
+   "Kümme sekundit jäänud, valmistu."
+  ],
+  "set_go": [
+   "Järgmine seeria. Mine kohale.",
+   "Puhkus on läbi. Võta asend sisse."
+  ],
+  "last_set": [
+   "Viimane seeria. Anna endast kõik.",
+   "See on viimane seeria, anna minna."
+  ],
+  "exercise_done": [
+   "Tubli, see harjutus on tehtud.",
+   "Kõik seeriad tehtud, tubli."
+  ],
+  "workout_done": [
+   "Tubli, treening on tehtud. Suurepärane töö."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Sa ei lähe piisavalt alla",
+   "why": "Puudu on osa, kus lihas venib.",
+   "cue": "Mine veidi madalamale."
+  },
+  "partial_top": {
+   "what": "Sa lõpetad liiga vara",
+   "why": "Lihas ei pinguldu lõpuni.",
+   "cue": "Vii liikumine lõpuni."
+  },
+  "partial_pull": {
+   "what": "Sa ei tõmba piisavalt kaugele",
+   "why": "Abaluud ei lähene teineteisele.",
+   "cue": "Tõmba veidi kaugemale."
+  },
+  "heel_not_low": {
+   "what": "Kannad ei lähe piisavalt alla",
+   "why": "Säär ei veni, aga see osa on kõige tähtsam.",
+   "cue": "Lase kannad madalamale."
+  },
+  "no_full_stretch": {
+   "what": "Sa ei tule lõpuni tagasi",
+   "why": "Puudu on osa, kus lihas venib.",
+   "cue": "Tule tagasi, kuni käed on sirged."
+  },
+  "arms_not_straight": {
+   "what": "Käed ei lähe sirgeks",
+   "why": "Puudu on liikumise raskeim osa.",
+   "cue": "Siruta käed täiesti sirgeks."
+  },
+  "hips_not_open": {
+   "what": "Puusad ei avane lõpuni",
+   "why": "Tuharad ei pinguldu lõpuni.",
+   "cue": "Lükka puusad kaugemale ja pigista tuharaid."
+  },
+  "knee_drive_short": {
+   "what": "Põlv ei tule piisavalt ette",
+   "why": "Kõht teeb ainult poole tööst.",
+   "cue": "Tõmba põlv rinnale lähemale."
+  },
+  "holds_too_high": {
+   "what": "Sa hoiad liiga kõrgel",
+   "why": "Reied kannavad vähem koormust.",
+   "cue": "Libise veidi madalamale."
+  },
+  "drops_fast": {
+   "what": "Sa tuled liiga kiiresti tagasi",
+   "why": "Lihased puhkavad ja koormuse kannavad liigesed.",
+   "cue": "Tule tagasi aeglasemalt."
+  },
+  "rushes": {
+   "what": "Sa liigud liiga kiiresti",
+   "why": "Lihaste asemel töötab hoog.",
+   "cue": "Aeglusta ja hoia kontrolli."
+  },
+  "no_pause": {
+   "what": "Sa ei tee pausi",
+   "why": "Lihas ei pinguldu lõpuni.",
+   "cue": "Peatu lõpus korraks."
+  },
+  "bounces": {
+   "what": "Sa põrgatad kangi rinnalt",
+   "why": "Kaotad kontrolli ja löögi saavad ribid.",
+   "cue": "Peatu korraks rinnal."
+  },
+  "hips_sag": {
+   "what": "Puusad vajuvad",
+   "why": "Koormuse kannab kõhu asemel alaselg.",
+   "cue": "Pinguta kõht ja tõsta puusad."
+  },
+  "hips_high": {
+   "what": "Puusad on liiga kõrgel",
+   "why": "Kõht ja rind töötavad vähem.",
+   "cue": "Lase puusad ühele joonele."
+  },
+  "hips_drop": {
+   "what": "Puusad langevad",
+   "why": "Koormus läheb õlgadelt rinnale.",
+   "cue": "Hoia puusad kõrgel."
+  },
+  "body_breaks": {
+   "what": "Keha murdub puusast",
+   "why": "Selg ei tõmba, vaid puusad kõiguvad.",
+   "cue": "Liiguta keha ühes tükis."
+  },
+  "torso_swings": {
+   "what": "Sa kõigutad ülakeha",
+   "why": "Raskust tõstab hoog ja alaselg kannatab.",
+   "cue": "Hoia keha paigal. Vajadusel võta väiksem raskus."
+  },
+  "torso_rises": {
+   "what": "Ülakeha tõuseb",
+   "why": "Töö võtavad üle jalad ja alaselg.",
+   "cue": "Säilita ülakeha kalle."
+  },
+  "torso_turns": {
+   "what": "Keha pöördub",
+   "why": "Pööramine asendab lihase tööd.",
+   "cue": "Hoia rind ja puusad otse."
+  },
+  "leans_back": {
+   "what": "Sa kaldud taha",
+   "why": "Alaselg surutakse kokku.",
+   "cue": "Pinguta tuharad ja kõht ning seisa sirgelt."
+  },
+  "leans_sideways": {
+   "what": "Sa kaldud küljele",
+   "why": "Koormuse kannab üks seljapool.",
+   "cue": "Hoia õlad ühel kõrgusel."
+  },
+  "chest_drops": {
+   "what": "Rind vajub ette",
+   "why": "Koormus läheb alaseljale.",
+   "cue": "Hoia rind üleval."
+  },
+  "hips_rise_first": {
+   "what": "Puusad tõusevad esimesena",
+   "why": "Selg peab raskuse üksi tõstma.",
+   "cue": "Tõsta rind ja puusad koos."
+  },
+  "overextends_top": {
+   "what": "Üleval kaldud taha",
+   "why": "Alaselg surutakse kokku.",
+   "cue": "Seisa lihtsalt sirgelt. Ära kaldu taha."
+  },
+  "lifts_too_high": {
+   "what": "Sa tõstad liiga kõrgele",
+   "why": "Alaselg surutakse kokku.",
+   "cue": "Tõsta vähem ja hoia kontrolli."
+  },
+  "hips_lift": {
+   "what": "Puusad tulevad toelt lahti",
+   "why": "Alaselg läheb nõgusaks ja kannab koormust.",
+   "cue": "Suru puusad vastu tuge."
+  },
+  "hips_move": {
+   "what": "Puusad liiguvad",
+   "why": "Puusad teevad kõhu tööd.",
+   "cue": "Hoia puusad paigal ja rulli kõhtu."
+  },
+  "leaves_pad": {
+   "what": "Sa tuled toelt lahti",
+   "why": "Kaotad toe ja alaselg aitab kaasa.",
+   "cue": "Püsi vastu tuge surutud."
+  },
+  "hip_bends": {
+   "what": "Puusad painduvad",
+   "why": "Kõht kaotab koormuse.",
+   "cue": "Hoia keha ühel joonel."
+  },
+  "back_off_wall": {
+   "what": "Selg tuleb seinalt lahti",
+   "why": "Kaotad toe.",
+   "cue": "Suru selg vastu seina."
+  },
+  "back_rounds": {
+   "what": "Selg läheb küüru",
+   "why": "Koormus selgroole kasvab.",
+   "cue": "Peatu, võta väiksem raskus ja siruta selg."
+  },
+  "back_arches": {
+   "what": "Alaselg läheb nõgusaks",
+   "why": "Koormuse kannab alaselg.",
+   "cue": "Pinguta kõht ja tõmba ribid alla."
+  },
+  "low_back_lifts": {
+   "what": "Alaselg tõuseb põrandalt",
+   "why": "Puusalihased tõmbavad selgroogu.",
+   "cue": "Suru alaselg alla ja tõsta jalad kõrgemale."
+  },
+  "pelvis_tucks": {
+   "what": "Puusad tõusevad istmelt",
+   "why": "Alaselg läheb koormuse all küüru.",
+   "cue": "Ära mine nii sügavale."
+  },
+  "elbows_flare": {
+   "what": "Küünarnukid lähevad laiali",
+   "why": "Õlad kannavad rohkem koormust.",
+   "cue": "Too küünarnukid kehale lähemale."
+  },
+  "elbows_drop": {
+   "what": "Küünarnukid vajuvad",
+   "why": "Sellest saab tavaline sõudmine.",
+   "cue": "Hoia küünarnukid õlgade kõrgusel."
+  },
+  "elbow_bends": {
+   "what": "Küünarnuki nurk muutub",
+   "why": "Töö võtavad üle käed.",
+   "cue": "Hoia küünarnukid sama nurga all."
+  },
+  "elbow_drifts": {
+   "what": "Õlavarred liiguvad",
+   "why": "Töö võtavad üle õlad.",
+   "cue": "Hoia õlavarred paigal."
+  },
+  "arm_leaves_pad": {
+   "what": "Õlavars tõuseb toelt",
+   "why": "Õlg ja selg aitavad kaasa.",
+   "cue": "Suru õlavars vastu tuge."
+  },
+  "arms_bend": {
+   "what": "Käed painduvad",
+   "why": "Trapetslihaste asemel tõmbab biitseps.",
+   "cue": "Hoia käed sirged."
+  },
+  "shrugs": {
+   "what": "Õlad tõusevad kõrvade juurde",
+   "why": "Töö võtavad üle kaelalihased.",
+   "cue": "Tõmba õlad alla, kõrvadest eemale."
+  },
+  "above_shoulder": {
+   "what": "Sa tõstad õlgadest kõrgemale",
+   "why": "Õlaliigeses on vähem ruumi.",
+   "cue": "Peatu õlgade kõrgusel."
+  },
+  "hand_above_elbow": {
+   "what": "Käed on küünarnukkidest kõrgemal",
+   "why": "Koormus läheb õlgade esiosale.",
+   "cue": "Juhi liikumist küünarnukkidega."
+  },
+  "shoulder_too_deep": {
+   "what": "Sa lähed liiga sügavale",
+   "why": "Õla esiosa venib üle.",
+   "cue": "Ära mine nii madalale."
+  },
+  "arms_too_far_back": {
+   "what": "Käed lähevad liiga kaugele taha",
+   "why": "Õla esiosa venib üle.",
+   "cue": "Peatu õlgade joonel."
+  },
+  "uneven_arms": {
+   "what": "Käed ei liigu võrdselt",
+   "why": "Üks pool teeb rohkem tööd.",
+   "cue": "Liiguta mõlemat kätt koos."
+  },
+  "support_arm_bends": {
+   "what": "Tugikäsi paindub",
+   "why": "Sellest saab tavaline kätekõverdus.",
+   "cue": "Siruta teine käsi."
+  },
+  "hands_too_far_up": {
+   "what": "Käed on liiga kaugel ees",
+   "why": "Õlad ja randmed kannatavad.",
+   "cue": "Pane käed rinna alla."
+  },
+  "hands_too_narrow": {
+   "what": "Käed on liiga lähestikku",
+   "why": "Randmed ja küünarnukid kannatavad.",
+   "cue": "Pane käed õlgade laiusele."
+  },
+  "shoulders_behind_hands": {
+   "what": "Õlad ei ole käte kohal",
+   "why": "Õlad kaotavad koormuse.",
+   "cue": "Too õlad käte kohale."
+  },
+  "pulls_too_high": {
+   "what": "Sa tõmbad liiga kõrgele",
+   "why": "Selja asemel töötavad kael ja käed.",
+   "cue": "Tõmba küünarnukid puusade poole."
+  },
+  "bar_too_high": {
+   "what": "Kang laskub liiga kõrgele",
+   "why": "Õlgade esiosa kannatab.",
+   "cue": "Lase kang alarinnale."
+  },
+  "bar_drifts": {
+   "what": "Raskus eemaldub kehast",
+   "why": "Koormus seljale ja õlgadele kasvab.",
+   "cue": "Hoia raskus keha lähedal."
+  },
+  "behind_neck": {
+   "what": "Sa tõmbad kaela taha",
+   "why": "Õlad ja kael on ohus.",
+   "cue": "Tõmba ülarinna juurde, enda ette."
+  },
+  "arms_swing": {
+   "what": "Sa vehid kätega",
+   "why": "Käed tekitavad hoogu ja kõht puhkab.",
+   "cue": "Hoia käed paigal."
+  },
+  "arms_only": {
+   "what": "Liiguvad ainult käed",
+   "why": "Külgmised kõhulihased ei tööta.",
+   "cue": "Pööra ka õlgu."
+  },
+  "rotation_missing": {
+   "what": "Sa ei vii pööret lõpuni",
+   "why": "Osa õlast ei tööta.",
+   "cue": "Pööra käed lõpuni."
+  },
+  "rolls_shoulders": {
+   "what": "Sa ringitad õlgu",
+   "why": "Liiges hõõrdub ilma kasuta.",
+   "cue": "Tõsta otse üles."
+  },
+  "shoulders_forward": {
+   "what": "Õlad vajuvad ette",
+   "why": "Rind ja ülaselg kaotavad pinge.",
+   "cue": "Tõsta rind ja hoia õlad taga."
+  },
+  "wrist_bends": {
+   "what": "Randmed painduvad taha",
+   "why": "Randmed kannatavad.",
+   "cue": "Hoia randmed sirged."
+  },
+  "forearm_tilts": {
+   "what": "Küünarnukid ei ole randmete all",
+   "why": "Koormus tõmbab küünarnukke ja õlgu küljele.",
+   "cue": "Hoia küünarnukid randmete all."
+  },
+  "forearm_lifts": {
+   "what": "Küünarvars tõuseb",
+   "why": "Õlavars aitab kaasa.",
+   "cue": "Hoia küünarvars all."
+  },
+  "hands_touch_floor": {
+   "what": "Käed puudutavad põrandat",
+   "why": "Lihased saavad puhata.",
+   "cue": "Hoia käed põrandast eemal."
+  },
+  "weights_clash": {
+   "what": "Hantlid löövad kokku",
+   "why": "Võid kaotada kontrolli.",
+   "cue": "Peatu vahetult enne kokkupuudet."
+  },
+  "weak_pinch": {
+   "what": "Sa hoiad peopesaga",
+   "why": "Sõrmed ja pöial ei tööta.",
+   "cue": "Pigista sõrmeotstega ja kasuta kõiki sõrmi."
+  },
+  "neck_off_line": {
+   "what": "Pea ei ole joonel",
+   "why": "Kael kannatab.",
+   "cue": "Hoia kael pikk, seljaga ühel joonel."
+  },
+  "pulls_neck": {
+   "what": "Sa tõmbad kaelast",
+   "why": "Kael kannatab.",
+   "cue": "Jäta lõua ja rinna vahele ruumi."
+  },
+  "knees_cave": {
+   "what": "Põlved vajuvad sissepoole",
+   "why": "Põlveliiges saab koormust küljelt.",
+   "cue": "Lükka põlved väljapoole, varvaste suunas."
+  },
+  "knee_caves": {
+   "what": "Põlv vajub sissepoole",
+   "why": "Põlveliiges saab koormust küljelt.",
+   "cue": "Hoia põlv varvaste suunas."
+  },
+  "knees_past_toes": {
+   "what": "Põlved on liiga kaugel ees",
+   "why": "Põlvede esiosa saab rohkem survet.",
+   "cue": "Pane jalad veidi ettepoole."
+  },
+  "knee_locks": {
+   "what": "Sa lukustad põlved",
+   "why": "Koormus läheb lihastelt liigesele.",
+   "cue": "Hoia põlved kergelt kõverdatud."
+  },
+  "knee_angle_changes": {
+   "what": "Põlved painduvad liiga palju",
+   "why": "Sellest saab kükk.",
+   "cue": "Hoia põlved paigal ja lükka puusad taha."
+  },
+  "knees_bend": {
+   "what": "Põlved painduvad",
+   "why": "Töö võtavad üle reied.",
+   "cue": "Hoia jalad sirged."
+  },
+  "support_leg_bends": {
+   "what": "Teine jalg paindub",
+   "why": "Kaotad venituse ja tasakaalu.",
+   "cue": "Hoia teine jalg sirge."
+  },
+  "heels_lift": {
+   "what": "Kannad tõusevad",
+   "why": "Kaldud ette ja koormuse kannavad põlved.",
+   "cue": "Suru kannad vastu põrandat."
+  },
+  "stiff_landing": {
+   "what": "Sa maandud jäikadele jalgadele",
+   "why": "Löögi saavad liigesed.",
+   "cue": "Painuta põlvi ja maandu pehmelt."
+  },
+  "step_length_off": {
+   "what": "Sammu pikkus ei ole õige",
+   "why": "Lühike samm koormab põlve, pikk kubet.",
+   "cue": "Kohanda sammu."
+  },
+  "stance_too_wide": {
+   "what": "Jalad on liiga laialt",
+   "why": "Kube ja puusad kannatavad.",
+   "cue": "Too jalad veidi lähemale."
+  },
+  "kicks_too_big": {
+   "what": "Hood on liiga suured",
+   "why": "Alaselg hakkab liikuma.",
+   "cue": "Tee väiksemaid hooge."
+  },
+  "hips_far_from_bench": {
+   "what": "Puusad eemalduvad pingist",
+   "why": "Õlad lähevad liiga kaugele taha.",
+   "cue": "Püsi pingi lähedal."
+  },
+  "no_hip_curl": {
+   "what": "Liiguvad ainult jalad",
+   "why": "Puusalihased teevad kõhu tööd.",
+   "cue": "Rulli üleval puusad üles."
+  },
+  "step_too_crossed": {
+   "what": "Sa ristad jala liiga kaugele",
+   "why": "Põlv ja puus väänduvad.",
+   "cue": "Rista veidi vähem."
+  },
+  "feet_too_early": {
+   "what": "Jalad liiguvad liiga vara",
+   "why": "Raskus jõuab õlgadele enne, kui käed on valmis.",
+   "cue": "Lükka esmalt üles, siis liiguta jalgu."
+  },
+  "lifts_with_back": {
+   "what": "Sa tõstad seljaga",
+   "why": "Alaselg saab järsku koormuse.",
+   "cue": "Painuta põlvi ja tõsta jalgadega."
+  },
+  "too_heavy": {
+   "what": "Raskus on liiga suur",
+   "why": "Küünarnuki väliskülje kõõlus kannatab.",
+   "cue": "Vali väiksem raskus."
+  }
+ },
+ "exercises": {}
+}

@@ -35,7 +35,7 @@
   "no_permission": "A kamera ki van kapcsolva. Engedélyezd a beállításokban, és próbáld újra.",
   "no_camera": "A kamerát nem sikerült megnyitni. Zárd be a többi alkalmazást, amely használja, és próbáld újra.",
   "load_failed": "A technika ellenőrzése nem indult el. Ellenőrizd a kapcsolatot, és próbáld újra.",
-  "cam_red": "Ha valami nem jó, az a rész piros lesz, és hallod, hogyan javítsd ki.",
+  "cam_red": "A kis hibák sárgán, a nagyok pirosan világítanak. Azt is hallod, hogyan javítsd ki őket.",
   "rest": "Pihenő",
   "exact": "Pontosabb követés",
   "exact_hint": "Stabilabban követi az ízületeket. 31 MB-ot tölt le, ezért használj wifit.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Így csináltad.",
   "replay_best": "A legtisztább ismétlésed.",
   "replay_note": "Rajz, nem videó.",
-  "one_side": "Tedd a dolgozó karod felőli oldalra."
+  "one_side": "Tedd a dolgozó karod felőli oldalra.",
+  "locked": "Csak téged követlek",
+  "gentle": "Apró javítás",
+  "firm": "Figyelem",
+  "auto_translated": "Ezt a szöveget automatikusan fordították."
  },
  "rules": {
   "warm_up": "Először végezz 1-2 bemelegítő sorozatot kis súllyal.",

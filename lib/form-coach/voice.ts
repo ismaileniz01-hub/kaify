@@ -74,10 +74,11 @@ export function createVoice(lang: string) {
     rep(count: number) {
       if (!muted && !say(String(count), false)) tone(880, 120);
     },
-    correction(text: string) {
+    /** Without a voice one low tone means "a small thing", two mean "careful". */
+    correction(text: string, isFirm: boolean) {
       if (muted || say(text, true)) return;
       tone(330, 250);
-      setTimeout(() => tone(330, 250), 320);
+      if (isFirm) setTimeout(() => tone(330, 250), 320);
     },
     status(text: string) {
       if (!muted && !say(text, true)) tone(660, 300);

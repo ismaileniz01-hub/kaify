@@ -34,6 +34,8 @@ export const SESSION_RULES = {
   reachTolerance: 0.25,
   /** Speak after the same mistake in this many reps in a row; "stop" speaks at once. */
   repsBeforeCue: 2,
+  /** A correction is gentle at first. Still wrong after this many reps in a row, it becomes firm. */
+  repsBeforeFirm: 5,
   secondsBetweenCues: 6,
   secondsBetweenTips: 15,
   /** A mistake turns the body red on the screen once it has lasted this long. */

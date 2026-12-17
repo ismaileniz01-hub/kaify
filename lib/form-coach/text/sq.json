@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Përgatitja",
+  "movement": "Lëvizja",
+  "good_rep": "Një përsëritje e mirë",
+  "breathing": "Frymëmarrja",
+  "tempo": "Ritmi",
+  "main_muscles": "Muskujt kryesorë",
+  "helper_muscles": "Muskujt ndihmës",
+  "mistakes": "Gabime të zakonshme",
+  "safety": "Siguria",
+  "easier": "Më lehtë",
+  "harder": "Më vështirë",
+  "rules": "Rregulla për çdo ushtrim",
+  "not_checked": "Kamera nuk mund ta kontrollojë këtë. Kujdesu vetë.",
+  "cam_start": "Kontrollo teknikën me kamerë",
+  "timer_start": "Nis kohëmatësin",
+  "cam_trial": "Ky është version prove dhe mund të gabojë. Nëse diçka të dhemb, ndalo, pavarësisht çfarë thotë aplikacioni.",
+  "cam_private": "Videoja mbetet në pajisjen tënde. Nuk regjistrohet dhe nuk dërgohet.",
+  "cam_download": "Herën e parë shkarkohen rreth 15 MB.",
+  "start": "Fillo",
+  "finish": "Përfundo serinë",
+  "close": "Mbyll",
+  "reps": "Përsëritje",
+  "time": "Koha",
+  "clean_reps": "Përsëritje të pastra",
+  "sound_on": "Zëri i ndezur",
+  "sound_off": "Zëri i fikur",
+  "switch_camera": "Ndërro kamerën",
+  "loading": "Kamera po përgatitet",
+  "result": "Seria jote",
+  "again": "Bëj edhe një seri",
+  "use_reps": "Përdor këto përsëritje",
+  "no_issues": "Nuk u pa asnjë gabim në pikat që kamera mundi të kontrollonte.",
+  "no_permission": "Qasja te kamera është e fikur. Lejoje te cilësimet dhe provo përsëri.",
+  "no_camera": "Kamera nuk u hap. Mbyll aplikacionet e tjera që e përdorin dhe provo përsëri.",
+  "load_failed": "Kontrolli i teknikës nuk u nis. Kontrollo lidhjen dhe provo përsëri.",
+  "cam_red": "Gabimet e vogla ndriçojnë verdhë, të mëdhatë kuq. Dëgjon edhe si t'i rregullosh.",
+  "rest": "Pushim",
+  "exact": "Ndjekje më e saktë",
+  "exact_hint": "I ndjek nyjet më qetë. Shkarkon 31 MB, ndaj përdor Wi-Fi.",
+  "angle_elbow": "Këndi i bërrylit",
+  "angle_shoulder": "Këndi i supit",
+  "angle_hip": "Këndi i ijes",
+  "angle_knee": "Këndi i gjurit",
+  "set_of": "Seria {n}/{m}",
+  "next_set": "Seria tjetër",
+  "next_exercise": "Ushtrimi tjetër",
+  "finish_exercise": "Përfundo ushtrimin",
+  "finish_workout": "Përfundo stërvitjen",
+  "finish_anyway": "Mungojnë disa seri. Përfundo gjithsesi",
+  "begin_exercise": "Fillo",
+  "resume": "Vazhdo",
+  "swap": "Ndërro",
+  "instead_of": "Planifikuar: {name}",
+  "by_hand": "Bëje pa kamerë",
+  "by_camera": "Bëje me kamerë",
+  "set_done": "Seria u krye",
+  "start_now": "Fillo tani",
+  "more_rest": "+15 s",
+  "auto_next": "Pas pushimit seria tjetër nis vetë.",
+  "weight": "Pesha (kg)",
+  "more": "Më shumë",
+  "less": "Më pak",
+  "congrats": "Bravo!",
+  "all_sets": "I përfundove të gjitha seritë.",
+  "sets": "Seri",
+  "total_weight": "Pesha totale",
+  "best": "Ushtrimi yt më i mirë",
+  "improve": "Për herën tjetër",
+  "verdict_perfect": "Stërvitje e shkëlqyer",
+  "verdict_strong": "Stërvitje e fortë",
+  "verdict_good": "Punë e mirë",
+  "verdict_started": "Edhe fillimi ka vlerë",
+  "verdict_perfect_why": "I përfundove të gjitha seritë dhe përsëritjet ishin të pastra.",
+  "verdict_strong_why": "I përfundove të gjitha seritë. Hapi tjetër janë përsëritje më të pastra.",
+  "verdict_good_why": "E përfundove pjesën më të madhe të stërvitjes.",
+  "verdict_started_why": "Sot ishte e shkurtër. Herën tjetër provo një seri më shumë.",
+  "sending": "Përmbledhja po i dërgohet Alex",
+  "sent": "Alex e ka përmbledhjen e stërvitjes tënde.",
+  "send_failed": "Përmbledhja nuk u ruajt. Kontrollo lidhjen dhe provo përsëri.",
+  "retry": "Provo përsëri",
+  "ask_alex": "Fol me Alex",
+  "done": "U krye",
+  "kept": "Stërvitja mbetet në këtë pajisje. Mund ta vazhdosh më vonë sot.",
+  "from_here": "Nga këtu mund të kontrolloj {n} nga {m} pika.",
+  "alex_draft": "E përfundova stërvitjen. Si shkoi dhe çfarë duhet të ndryshoj herën tjetër?",
+  "cam_summary": "Pas stërvitjes Alex merr vetëm një përmbledhje të shkurtër: seri, përsëritje, peshë dhe çfarë duhet rregulluar.",
+  "any_place": "Bën edhe një vend tjetër. Nëse nuk të shoh, do të të them.",
+  "replay_wrong": "Kështu dukej.",
+  "replay_best": "Përsëritja jote më e pastër.",
+  "replay_note": "Vizatim, jo video.",
+  "one_side": "Vendose në anën e krahut që punon.",
+  "locked": "Ndjek vetëm ty",
+  "gentle": "Korrigjim i vogël",
+  "firm": "Kujdes",
+  "auto_translated": "Ky tekst është përkthyer automatikisht."
+ },
+ "rules": {
+  "warm_up": "Bëj së pari 1-2 seri ngrohjeje me peshë të lehtë.",
+  "weight": "Zgjidh një peshë me të cilën teknika mbetet e mirë deri në përsëritjen e fundit.",
+  "range": "Përdor lëvizjen më të gjerë që mund ta kontrollosh.",
+  "pain": "Ndalo menjëherë nëse ndien dhimbje të mprehtë, mpirje, marramendje ose dhimbje në gjoks.",
+  "pressure": "Nëse ke tension të lartë ose problem me zemrën, mos e mbaj kurrë frymën dhe pyet më parë mjekun."
+ },
+ "breath": {
+  "push": "Nxirr frymën kur shtyn, merr frymë kur kthehesh.",
+  "pull": "Nxirr frymën kur tërheq, merr frymë kur kthehesh.",
+  "effort": "Nxirr frymën në pjesën e vështirë, merr frymë kur kthehesh.",
+  "steady": "Merr frymë njëtrajtësisht. Mos e mbaj frymën.",
+  "brace": "Merr frymë dhe shtrëngo barkun para përsëritjes. Nxirre pas pikës më të vështirë."
+ },
+ "tempo": {
+  "controlled": "1-2 sekonda për pjesën e vështirë, 2-3 sekonda për kthimin.",
+  "jump": "Shpejt lart, zbritje e butë. Gjej ekuilibrin para përsëritjes tjetër.",
+  "hold": "Qëndro pa lëvizur. Ndalo kur teknika prishet.",
+  "slow": "Ngadalë dhe pa ndalur, 4-6 sekonda për përsëritje.",
+  "rhythm": "Sa më shpejt që mundesh, për sa kohë ijet dhe shpina nuk lëvizin.",
+  "walk": "Hapa të shkurtër e të njëjtë. Mos nxito.",
+  "climb": "Ndalo pas çdo hapi dhe gjej ekuilibrin."
+ },
+ "view": {
+  "side": "Vendose telefonin në krah, në lartësinë e ijeve, 2-3 metra larg.",
+  "front": "Vendose telefonin përpara teje, në lartësinë e gjoksit, 2-3 metra larg.",
+  "diagonal": "Vendose telefonin diagonalisht përpara teje, në lartësinë e ijeve, 2-3 metra larg.",
+  "back": "Vendose telefonin pas teje, në lartësinë e gjoksit, 2-3 metra larg.",
+  "head": "Vendose telefonin pas kokës, pak më lart se stoli, 2 metra larg.",
+  "above": "Vendose telefonin mbi diçka të lartë, që të të shohë nga lart."
+ },
+ "level": {
+  "full": "Numëron përsëritjet dhe kontrollon teknikën.",
+  "partial": "Numëron përsëritjet dhe kontrollon një pjesë të teknikës.",
+  "count": "Numëron përsëritjet dhe kontrollon gjerësinë e shpejtësinë. Pajisja fsheh pjesën tjetër të trupit.",
+  "timer": "Mat vetëm kohën. Kamera nuk mund ta vlerësojë këtë ushtrim."
+ },
+ "status": {
+  "step_back": "Bëj prapa derisa të duket i gjithë trupi.",
+  "too_dark": "Është shumë errët. Ndiz më shumë dritë.",
+  "one_person": "Ndjek vetëm ty. Nëse kam zgjedhur dikë tjetër, prek veten në ekran.",
+  "hold_still": "Qëndro pa lëvizur në pozicionin fillestar.",
+  "begin": "Gati. Mund të fillosh.",
+  "lost": "Nuk të shoh mirë. Numërimi është në pauzë.",
+  "fixed": "Kjo është, u rregullua. Vazhdo kështu.",
+  "last_two": "Edhe dy përsëritje.",
+  "target": "Objektivi u arrit. Mund ta përfundosh serinë.",
+  "move": "Nga këtu nuk të shoh mirë. Lëviz telefonin ose veten."
+ },
+ "advice": {
+  "stop_and_check": "Ndalo këtu. Rregullo teknikën para serisë tjetër.",
+  "lighten": "Merr më pak peshë në serinë tjetër.",
+  "fix_one_thing": "Mbaje peshën dhe puno me këtë pikë në serinë tjetër.",
+  "keep": "Seri e mirë. Bëje tjetrën njësoj.",
+  "progress": "Seri e pastër. Tjetrën mund ta bësh pak më të vështirë.",
+  "not_enough_data": "Kamera nuk pa mjaftueshëm për ta vlerësuar këtë seri."
+ },
+ "muscle": {
+  "chest": "Gjoksi",
+  "upper_chest": "Gjoksi i sipërm",
+  "lower_chest": "Gjoksi i poshtëm",
+  "front_delts": "Supet përpara",
+  "side_delts": "Supet anash",
+  "rear_delts": "Supet prapa",
+  "shoulders": "Supet",
+  "rotator_cuff": "Manshetë rrotulluese",
+  "triceps": "Tricepsi",
+  "biceps": "Bicepsi",
+  "forearms": "Parakrahët",
+  "grip": "Kapja",
+  "lats": "Muskujt e gjerë të shpinës",
+  "mid_back": "Mesi i shpinës",
+  "upper_back": "Shpina e sipërme",
+  "traps": "Trapezët",
+  "lower_back": "Shpina e poshtme",
+  "abs": "Barku",
+  "obliques": "Muskujt anësorë të barkut",
+  "glutes": "Vithet",
+  "side_glutes": "Ana e jashtme e ijeve",
+  "quads": "Kofshët përpara",
+  "hamstrings": "Kofshët prapa",
+  "inner_thighs": "Ana e brendshme e kofshëve",
+  "hip_flexors": "Përkulësit e ijes",
+  "calves": "Pulpat",
+  "deep_calves": "Muskuli i thellë i pulpës (soleus)",
+  "heart_lungs": "Zemra dhe mushkëritë",
+  "stabilizers": "Muskujt e ekuilibrit"
+ },
+ "talk": {
+  "good": [
+   "Shumë mirë, pikërisht kështu.",
+   "Përsëritje e pastër, vazhdo.",
+   "Teknika duket mirë.",
+   "Ritëm i shkëlqyer.",
+   "Kjo është."
+  ],
+  "push": [
+   "Hajde, mundesh.",
+   "Mos ndalo, edhe pak.",
+   "Je i fortë, vazhdo.",
+   "Edhe një, hajde."
+  ],
+  "grind": [
+   "E shoh që po bëhet e vështirë. Përfundoje.",
+   "Më ngadalë, por me kontroll. Vazhdo.",
+   "Tani ka rëndësi. Mos ndalo."
+  ],
+  "half": [
+   "Je në gjysmë, vazhdo kështu.",
+   "Gjysma u krye."
+  ],
+  "posture": [
+   "Qëndro drejt dhe shtrëngo barkun.",
+   "Merr frymë, mos e mbaj.",
+   "Lëshoji supet.",
+   "Mos nxito në kthim."
+  ],
+  "extra": [
+   "E kalove objektivin, shkëlqyeshëm.",
+   "Kjo është shtesë.",
+   "Vazhdo sa kohë teknika mban."
+  ],
+  "idle": [
+   "Vazhdo kur të jesh gati.",
+   "Merr frymë, pastaj edhe një."
+  ],
+  "hold": [
+   "Shumë mirë, mos lëviz.",
+   "Mbahu, po shkon mirë.",
+   "Edhe pak, mundesh."
+  ],
+  "rest": [
+   "Seri e mirë. Tani pusho.",
+   "Seria u krye. Merr frymë.",
+   "Bukur. Pi ujë dhe pusho."
+  ],
+  "rest_soon": [
+   "Edhe dhjetë sekonda, bëhu gati."
+  ],
+  "set_go": [
+   "Seria tjetër. Zër vendin.",
+   "Pushimi mbaroi. Merr pozicionin."
+  ],
+  "last_set": [
+   "Seria e fundit. Jepi të gjitha.",
+   "Kjo është seria e fundit, hajde."
+  ],
+  "exercise_done": [
+   "Bravo, ky ushtrim përfundoi.",
+   "Të gjitha seritë u kryen, bravo."
+  ],
+  "workout_done": [
+   "Bravo, stërvitja përfundoi. Punë e shkëlqyer."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Nuk ulesh mjaftueshëm",
+   "why": "Mungon pjesa ku muskuli shtrihet.",
+   "cue": "Ulu pak më poshtë."
+  },
+  "partial_top": {
+   "what": "Ndalon shumë herët",
+   "why": "Muskuli nuk tendoset plotësisht.",
+   "cue": "Përfundoje lëvizjen."
+  },
+  "partial_pull": {
+   "what": "Nuk tërheq mjaftueshëm",
+   "why": "Shpatullat nuk bashkohen.",
+   "cue": "Tërhiq pak më tej."
+  },
+  "heel_not_low": {
+   "what": "Thembrat nuk ulen mjaftueshëm",
+   "why": "Pulpa nuk shtrihet, dhe kjo pjesë është më e rëndësishmja.",
+   "cue": "Uli thembrat më poshtë."
+  },
+  "no_full_stretch": {
+   "what": "Nuk kthehesh deri në fund",
+   "why": "Mungon pjesa ku muskuli shtrihet.",
+   "cue": "Kthehu derisa krahët të jenë drejt."
+  },
+  "arms_not_straight": {
+   "what": "Krahët nuk drejtohen",
+   "why": "Mungon pjesa më e vështirë e lëvizjes.",
+   "cue": "Drejtoji krahët plotësisht."
+  },
+  "hips_not_open": {
+   "what": "Ijet nuk hapen plotësisht",
+   "why": "Vithet nuk tendosen plotësisht.",
+   "cue": "Shtyji ijet më tej dhe shtrëngo vithet."
+  },
+  "knee_drive_short": {
+   "what": "Gjuri nuk vjen mjaftueshëm përpara",
+   "why": "Barku bën vetëm gjysmën e punës.",
+   "cue": "Afroje gjurin te gjoksi."
+  },
+  "holds_too_high": {
+   "what": "Qëndron shumë lart",
+   "why": "Kofshët mbajnë më pak ngarkesë.",
+   "cue": "Rrëshqit pak më poshtë."
+  },
+  "drops_fast": {
+   "what": "Kthehesh shumë shpejt",
+   "why": "Muskujt pushojnë dhe ngarkesën e mbajnë nyjet.",
+   "cue": "Ngadalëso në kthim."
+  },
+  "rushes": {
+   "what": "Lëviz shumë shpejt",
+   "why": "Punën e bën vrulli, jo muskujt.",
+   "cue": "Ngadalëso dhe ruaj kontrollin."
+  },
+  "no_pause": {
+   "what": "Nuk bën pauzë",
+   "why": "Muskuli nuk tendoset plotësisht.",
+   "cue": "Ndalo shkurt në fund."
+  },
+  "bounces": {
+   "what": "E përplas shufrën në gjoks",
+   "why": "Humb kontrollin dhe goditjen e marrin brinjët.",
+   "cue": "Ndalo shkurt mbi gjoks."
+  },
+  "hips_sag": {
+   "what": "Ijet po varen",
+   "why": "Ngarkesën e mban shpina e poshtme, jo barku.",
+   "cue": "Shtrëngo barkun dhe ngri ijet."
+  },
+  "hips_high": {
+   "what": "Ijet janë shumë lart",
+   "why": "Barku dhe gjoksi punojnë më pak.",
+   "cue": "Uli ijet në një vijë."
+  },
+  "hips_drop": {
+   "what": "Ijet po bien",
+   "why": "Ngarkesa kalon nga supet te gjoksi.",
+   "cue": "Mbaji ijet lart."
+  },
+  "body_breaks": {
+   "what": "Trupi thyhet te ijet",
+   "why": "Lëkunden ijet në vend që të tërheqë shpina.",
+   "cue": "Lëvize trupin si një të tërë."
+  },
+  "torso_swings": {
+   "what": "Lëkund pjesën e sipërme të trupit",
+   "why": "Peshën e ngre vrulli dhe vuan shpina e poshtme.",
+   "cue": "Mbaje trupin pa lëvizur. Nëse duhet, merr më pak peshë."
+  },
+  "torso_rises": {
+   "what": "Pjesa e sipërme e trupit ngrihet",
+   "why": "Punën e marrin këmbët dhe shpina e poshtme.",
+   "cue": "Ruaje këndin e trupit."
+  },
+  "torso_turns": {
+   "what": "Trupi po rrotullohet",
+   "why": "Rrotullimi zëvendëson punën e muskulit.",
+   "cue": "Mbaji gjoksin dhe ijet drejt."
+  },
+  "leans_back": {
+   "what": "Përkulesh prapa",
+   "why": "Shpina e poshtme shtypet.",
+   "cue": "Shtrëngo vithet dhe barkun dhe qëndro drejt."
+  },
+  "leans_sideways": {
+   "what": "Anohesh në krah",
+   "why": "Ngarkesën e mban njëra anë e shpinës.",
+   "cue": "Mbaji supet në një lartësi."
+  },
+  "chest_drops": {
+   "what": "Gjoksi bie përpara",
+   "why": "Ngarkesa kalon te shpina e poshtme.",
+   "cue": "Mbaje gjoksin lart."
+  },
+  "hips_rise_first": {
+   "what": "Ijet ngrihen të parat",
+   "why": "Shpina duhet ta ngrejë peshën vetëm.",
+   "cue": "Ngriji gjoksin dhe ijet bashkë."
+  },
+  "overextends_top": {
+   "what": "Lart përkulesh prapa",
+   "why": "Shpina e poshtme shtypet.",
+   "cue": "Thjesht qëndro drejt. Mos u përkul prapa."
+  },
+  "lifts_too_high": {
+   "what": "Ngre shumë lart",
+   "why": "Shpina e poshtme shtypet.",
+   "cue": "Ngri më pak dhe ruaj kontrollin."
+  },
+  "hips_lift": {
+   "what": "Ijet shkëputen nga mbështetësja",
+   "why": "Shpina e poshtme harkohet dhe mban ngarkesën.",
+   "cue": "Shtypi ijet te mbështetësja."
+  },
+  "hips_move": {
+   "what": "Ijet po lëvizin",
+   "why": "Ijet bëjnë punën e barkut.",
+   "cue": "Mbaji ijet pa lëvizur dhe përkul barkun."
+  },
+  "leaves_pad": {
+   "what": "Shkëputesh nga mbështetësja",
+   "why": "Humb mbështetjen dhe ndihmon shpina e poshtme.",
+   "cue": "Qëndro i shtypur te mbështetësja."
+  },
+  "hip_bends": {
+   "what": "Ijet po përkulen",
+   "why": "Barku humb ngarkesën.",
+   "cue": "Mbaje trupin në një vijë."
+  },
+  "back_off_wall": {
+   "what": "Shpina shkëputet nga muri",
+   "why": "Humb mbështetjen.",
+   "cue": "Shtype shpinën te muri."
+  },
+  "back_rounds": {
+   "what": "Shpina po kërruset",
+   "why": "Ngarkesa mbi shtyllën kurrizore rritet.",
+   "cue": "Ndalo, merr më pak peshë dhe drejto shpinën."
+  },
+  "back_arches": {
+   "what": "Shpina e poshtme harkohet",
+   "why": "Ngarkesën e mban shpina e poshtme.",
+   "cue": "Shtrëngo barkun dhe uli brinjët."
+  },
+  "low_back_lifts": {
+   "what": "Shpina e poshtme ngrihet nga dyshemeja",
+   "why": "Muskujt e ijes tërheqin shtyllën kurrizore.",
+   "cue": "Shtype shpinën e poshtme dhe ngri këmbët."
+  },
+  "pelvis_tucks": {
+   "what": "Ijet ngrihen nga ndenjësja",
+   "why": "Shpina e poshtme kërruset nën ngarkesë.",
+   "cue": "Mos shko aq thellë."
+  },
+  "elbows_flare": {
+   "what": "Bërrylat hapen jashtë",
+   "why": "Supet mbajnë më shumë ngarkesë.",
+   "cue": "Afroji bërrylat te trupi."
+  },
+  "elbows_drop": {
+   "what": "Bërrylat po bien",
+   "why": "Bëhet tërheqje e zakonshme.",
+   "cue": "Mbaji bërrylat në lartësinë e supeve."
+  },
+  "elbow_bends": {
+   "what": "Këndi i bërrylave ndryshon",
+   "why": "Punën e marrin krahët.",
+   "cue": "Ruaje të njëjtin kënd te bërrylat."
+  },
+  "elbow_drifts": {
+   "what": "Pjesa e sipërme e krahëve lëviz",
+   "why": "Punën e marrin supet.",
+   "cue": "Mbaje pjesën e sipërme të krahëve pa lëvizur."
+  },
+  "arm_leaves_pad": {
+   "what": "Krahu shkëputet nga mbështetësja",
+   "why": "Ndihmojnë supi dhe shpina.",
+   "cue": "Shtype krahun te mbështetësja."
+  },
+  "arms_bend": {
+   "what": "Krahët po përkulen",
+   "why": "Tërheq bicepsi në vend të trapezëve.",
+   "cue": "Mbaji krahët drejt."
+  },
+  "shrugs": {
+   "what": "Supet ngrihen te veshët",
+   "why": "Punën e marrin muskujt e qafës.",
+   "cue": "Uli supet, larg veshëve."
+  },
+  "above_shoulder": {
+   "what": "Ngre mbi lartësinë e supeve",
+   "why": "Në nyjen e supit ka më pak vend.",
+   "cue": "Ndalo në lartësinë e supeve."
+  },
+  "hand_above_elbow": {
+   "what": "Duart janë më lart se bërrylat",
+   "why": "Ngarkesa kalon te pjesa e përparme e supeve.",
+   "cue": "Drejtoje lëvizjen me bërryla."
+  },
+  "shoulder_too_deep": {
+   "what": "Shkon shumë thellë",
+   "why": "Pjesa e përparme e supit shtrihet tepër.",
+   "cue": "Mos zbrit aq poshtë."
+  },
+  "arms_too_far_back": {
+   "what": "Krahët shkojnë shumë prapa",
+   "why": "Pjesa e përparme e supit shtrihet tepër.",
+   "cue": "Ndalo në nivelin e supeve."
+  },
+  "uneven_arms": {
+   "what": "Krahët nuk lëvizin njësoj",
+   "why": "Njëra anë punon më shumë.",
+   "cue": "Lëvizi të dy krahët bashkë."
+  },
+  "support_arm_bends": {
+   "what": "Krahu mbështetës përkulet",
+   "why": "Bëhet pompë e zakonshme.",
+   "cue": "Drejtoje krahun tjetër."
+  },
+  "hands_too_far_up": {
+   "what": "Duart janë shumë përpara",
+   "why": "Vuajnë supet dhe kyçet.",
+   "cue": "Vendosi duart nën gjoks."
+  },
+  "hands_too_narrow": {
+   "what": "Duart janë shumë afër njëra-tjetrës",
+   "why": "Vuajnë kyçet dhe bërrylat.",
+   "cue": "Vendosi duart në gjerësinë e supeve."
+  },
+  "shoulders_behind_hands": {
+   "what": "Supet nuk janë mbi duar",
+   "why": "Supet humbin ngarkesën.",
+   "cue": "Silli supet mbi duar."
+  },
+  "pulls_too_high": {
+   "what": "Tërheq shumë lart",
+   "why": "Punojnë qafa dhe krahët në vend të shpinës.",
+   "cue": "Tërhiqi bërrylat drejt ijeve."
+  },
+  "bar_too_high": {
+   "what": "Shufra zbret shumë lart",
+   "why": "Vuan pjesa e përparme e supeve.",
+   "cue": "Ule shufrën te gjoksi i poshtëm."
+  },
+  "bar_drifts": {
+   "what": "Pesha largohet nga trupi",
+   "why": "Rritet ngarkesa mbi shpinë dhe supe.",
+   "cue": "Mbaje peshën afër trupit."
+  },
+  "behind_neck": {
+   "what": "Tërheq pas qafës",
+   "why": "Supet dhe qafa janë në rrezik.",
+   "cue": "Tërhiq te gjoksi i sipërm, përpara teje."
+  },
+  "arms_swing": {
+   "what": "Lëkund krahët",
+   "why": "Krahët krijojnë vrull dhe barku pushon.",
+   "cue": "Mbaji krahët pa lëvizur."
+  },
+  "arms_only": {
+   "what": "Lëvizin vetëm krahët",
+   "why": "Muskujt anësorë të barkut nuk punojnë.",
+   "cue": "Rrotullo edhe supet."
+  },
+  "rotation_missing": {
+   "what": "Nuk e përfundon rrotullimin",
+   "why": "Një pjesë e supit nuk punon.",
+   "cue": "Rrotulloji duart deri në fund."
+  },
+  "rolls_shoulders": {
+   "what": "I rrotullon supet në rreth",
+   "why": "Nyja fërkohet pa asnjë dobi.",
+   "cue": "Ngri drejt lart."
+  },
+  "shoulders_forward": {
+   "what": "Supet bien përpara",
+   "why": "Gjoksi dhe shpina e sipërme humbin tensionin.",
+   "cue": "Ngri gjoksin dhe mbaji supet prapa."
+  },
+  "wrist_bends": {
+   "what": "Kyçet përkulen prapa",
+   "why": "Kyçet vuajnë.",
+   "cue": "Mbaji kyçet drejt."
+  },
+  "forearm_tilts": {
+   "what": "Bërrylat nuk janë nën kyçe",
+   "why": "Ngarkesa i tërheq bërrylat dhe supet anash.",
+   "cue": "Mbaji bërrylat nën kyçe."
+  },
+  "forearm_lifts": {
+   "what": "Parakrahu po ngrihet",
+   "why": "Ndihmon pjesa e sipërme e krahut.",
+   "cue": "Mbaje parakrahun poshtë."
+  },
+  "hands_touch_floor": {
+   "what": "Duart prekin dyshemenë",
+   "why": "Muskujt pushojnë.",
+   "cue": "Mos i vendos duart në dysheme."
+  },
+  "weights_clash": {
+   "what": "Shtangat përplasen",
+   "why": "Mund të humbësh kontrollin.",
+   "cue": "Ndalo pak para se të preken."
+  },
+  "weak_pinch": {
+   "what": "Mban me pëllëmbë",
+   "why": "Gishtat nuk punojnë.",
+   "cue": "Shtrëngo me majat e gishtave dhe përdor të gjithë gishtat."
+  },
+  "neck_off_line": {
+   "what": "Koka nuk është në vijë",
+   "why": "Qafa vuan.",
+   "cue": "Mbaje qafën të gjatë, në vijë me shpinën."
+  },
+  "pulls_neck": {
+   "what": "E tërheq qafën",
+   "why": "Qafa vuan.",
+   "cue": "Lër hapësirë mes mjekrës dhe gjoksit."
+  },
+  "knees_cave": {
+   "what": "Gjunjët bien brenda",
+   "why": "Nyja e gjurit ngarkohet anash.",
+   "cue": "Shtyji gjunjët jashtë, në drejtim të gishtave."
+  },
+  "knee_caves": {
+   "what": "Gjuri bie brenda",
+   "why": "Nyja e gjurit ngarkohet anash.",
+   "cue": "Mbaje gjurin në drejtim të gishtave."
+  },
+  "knees_past_toes": {
+   "what": "Gjunjët janë shumë përpara",
+   "why": "Rritet presioni në pjesën e përparme të gjunjëve.",
+   "cue": "Vendosi këmbët pak më përpara."
+  },
+  "knee_locks": {
+   "what": "I bllokon gjunjët",
+   "why": "Ngarkesa kalon nga muskujt te nyja.",
+   "cue": "Mbaji gjunjët pak të përkulur."
+  },
+  "knee_angle_changes": {
+   "what": "Gjunjët përkulen shumë",
+   "why": "Bëhet ulje.",
+   "cue": "Mbaji gjunjët pa lëvizur dhe shtyji ijet prapa."
+  },
+  "knees_bend": {
+   "what": "Gjunjët po përkulen",
+   "why": "Punën e marrin kofshët.",
+   "cue": "Mbaji këmbët drejt."
+  },
+  "support_leg_bends": {
+   "what": "Këmba tjetër përkulet",
+   "why": "Humb shtrirjen dhe ekuilibrin.",
+   "cue": "Mbaje këmbën tjetër drejt."
+  },
+  "heels_lift": {
+   "what": "Thembrat ngrihen",
+   "why": "Anohesh përpara dhe ngarkesën e mbajnë gjunjët.",
+   "cue": "Shtypi thembrat në dysheme."
+  },
+  "stiff_landing": {
+   "what": "Zbret me këmbë të ngurta",
+   "why": "Goditjen e marrin nyjet.",
+   "cue": "Përkuli gjunjët dhe zbrit butë."
+  },
+  "step_length_off": {
+   "what": "Gjatësia e hapit nuk është e duhur",
+   "why": "Hapi i shkurtër ngarkon gjurin, i gjati ijën.",
+   "cue": "Përshtate hapin."
+  },
+  "stance_too_wide": {
+   "what": "Këmbët janë shumë hapur",
+   "why": "Vuajnë ijet dhe pjesa e brendshme e kofshëve.",
+   "cue": "Afroji pak këmbët."
+  },
+  "kicks_too_big": {
+   "what": "Goditjet janë shumë të mëdha",
+   "why": "Shpina e poshtme fillon të lëvizë.",
+   "cue": "Bëj lëvizje më të vogla."
+  },
+  "hips_far_from_bench": {
+   "what": "Ijet largohen nga stoli",
+   "why": "Supet shkojnë shumë prapa.",
+   "cue": "Qëndro afër stolit."
+  },
+  "no_hip_curl": {
+   "what": "Lëvizin vetëm këmbët",
+   "why": "Muskujt e ijes bëjnë punën e barkut.",
+   "cue": "Lart, përkuli ijet përpjetë."
+  },
+  "step_too_crossed": {
+   "what": "E kryqëzon këmbën shumë",
+   "why": "Gjuri dhe ija përdridhen.",
+   "cue": "Kryqëzo pak më pak."
+  },
+  "feet_too_early": {
+   "what": "Këmbët lëvizin shumë herët",
+   "why": "Pesha arrin te supet para se krahët të jenë gati.",
+   "cue": "Shtyj së pari, pastaj lëvizi këmbët."
+  },
+  "lifts_with_back": {
+   "what": "Ngre me shpinë",
+   "why": "Shpina e poshtme ngarkohet papritur.",
+   "cue": "Përkuli gjunjët dhe ngri me këmbë."
+  },
+  "too_heavy": {
+   "what": "Pesha është shumë e madhe",
+   "why": "Vuan tendina në anën e jashtme të bërrylit.",
+   "cue": "Zgjidh një peshë më të lehtë."
+  }
+ },
+ "exercises": {}
+}

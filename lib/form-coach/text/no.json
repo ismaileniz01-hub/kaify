@@ -35,7 +35,7 @@
   "no_permission": "Kameraet er av. Gi tilgang i innstillingene og prøv igjen.",
   "no_camera": "Kameraet kunne ikke åpnes. Lukk andre apper som bruker det, og prøv igjen.",
   "load_failed": "Formsjekken kunne ikke starte. Sjekk tilkoblingen og prøv igjen.",
-  "cam_red": "Når noe er feil, blir den delen rød, og du hører hvordan du retter det.",
+  "cam_red": "Små feil lyser gult, store rødt. Du hører også hvordan du retter dem.",
   "rest": "Hvile",
   "exact": "Mer nøyaktig sporing",
   "exact_hint": "Følger leddene mer stabilt. Den laster ned 31 MB, så bruk wifi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Slik gjorde du det.",
   "replay_best": "Din reneste repetisjon.",
   "replay_note": "En tegning, ikke en video.",
-  "one_side": "Sett den på samme side som armen som jobber."
+  "one_side": "Sett den på samme side som armen som jobber.",
+  "locked": "Jeg følger bare deg",
+  "gentle": "Liten retting",
+  "firm": "Pass på",
+  "auto_translated": "Denne teksten er automatisk oversatt."
  },
  "rules": {
   "warm_up": "Ta først 1-2 oppvarmingssett med lett vekt.",

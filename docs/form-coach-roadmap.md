@@ -5,30 +5,33 @@ Measured on 2026-12-17. How it works is in [form-coach.md](form-coach.md).
 ## Newest exam: the whole system, people it had never seen
 
 3D people (Microsoft Rocketbox, MIT) were filmed and the films went through everything the app runs: choosing the person,
-the MediaPipe model, the analyser. Limits and rules were chosen on other people. The three exam people and these films
-were not used for any choice in this round, and nothing was changed after the result. The same three people had been
-used in the exams further down, before the rules were rebuilt.
+the MediaPipe model, the analyser. Limits and rules were chosen on other people. These films were made after the last
+change of the rules and nothing was changed after the result. The same three people had been used in earlier exams.
 
 | Alone in the picture | | |
 | --- | --- | --- |
-| Correct sets without any report or spoken warning | 273 of 273 | 100 % (with this number of films: at least 98.6 %) |
-| Sets with a small flaw that pass without a report | 196 of 212 | 92.5 % |
-| Real mistakes found | 127 of 159 | 80 % |
-| A wrong mistake named next to the real one | 6 of 159 | 4 % |
-| Reps counted exactly | 583 of 609 | 96 % (within one: 97 %) |
-| Followed the right person | | 97.7 % of the pictures, the wrong one 0.1 % |
+| Correct sets without a report | 269 of 273 | 98.5 % |
+| Correct sets without a spoken warning | 270 of 273 | 98.9 % |
+| Correct sets without any red | 273 of 273 | 100 % |
+| Sets with a small flaw that pass without a report | 197 of 212 | 93 % |
+| Real mistakes found | 122 of 159 | 77 % |
+| A wrong mistake named next to the real one | 7 of 159 | 4 % |
+| Told firmly: correct sets / small flaws / real mistakes | 0 of 273 / 3 of 212 / 39 of 159 | 0 % / 1 % / 25 % |
+| Reps counted exactly | 579 of 609 | 95 % (within one: 97 %) |
+| Followed the right person | | 97.7 % of the pictures, somebody else 0 % |
 
 | Others walk through, stand behind or train right beside | | |
 | --- | --- | --- |
-| Correct sets without a report | 176 of 182 | 97 % |
-| Correct sets without a spoken warning | 173 of 182 | 95 % |
-| Reps counted exactly | 145 of 172 | 84 % (within one: 92 %) |
-| Followed the right person | | 93.0 % of the pictures, the wrong one 1.9 % |
-| Real mistakes found (people used for tuning) | 101 of 159 | 64 % |
+| Correct sets without a report | 174 of 182 | 96 % |
+| Correct sets without a spoken warning | 175 of 182 | 96 % |
+| Reps counted exactly | 150 of 172 | 87 % (within one: 94 %) |
+| Followed the right person | | 92.2 % of the pictures, somebody else 3.2 % |
 
-Fewer mistakes are found than in the exam below (80 % instead of 84 %). That is on purpose: the app would rather stay
-silent than correct somebody who does it right. Weakest with others around: a bench or a person on the floor with somebody
-training right beside, and pull-ups.
+In 4 of the 182 crowded films somebody else was followed for most of the set. That happens when the person is hidden or
+bent over at the start and somebody right beside stands free. A tap on the right person corrects it; tried in the app.
+
+About one in four real mistakes is missed. That is on purpose: the app would rather stay silent than correct somebody who
+does it right. Weakest with others around: a bench, bent-over rows and people on the floor with somebody right beside.
 
 "Small flaw" is the same mistake at 30 % of its size.
 
@@ -124,4 +127,4 @@ high the heel rises in calf raises. `measured.ts` lists the same for single exer
 3. Adjust the limits to both, repeat the exam, then show the score.
 4. Weak spots to work on: range of motion in cable row and lat pulldown, small back roundings, elbows on the bench.
 5. Store build, so that Android speaks.
-6. Written guides in the 25 languages that have only the live coach, and a native speaker for every language.
+6. Written guides in the 37 languages that have only the live coach, and a native speaker for every language.

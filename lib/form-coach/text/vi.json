@@ -35,7 +35,7 @@
   "no_permission": "Camera đang tắt. Hãy cho phép trong cài đặt rồi thử lại.",
   "no_camera": "Không mở được camera. Hãy đóng ứng dụng khác đang dùng camera rồi thử lại.",
   "load_failed": "Không khởi động được phần kiểm tra tư thế. Hãy kiểm tra kết nối rồi thử lại.",
-  "cam_red": "Khi có gì sai, phần đó chuyển sang màu đỏ và bạn nghe cách sửa.",
+  "cam_red": "Lỗi nhỏ sáng màu vàng, lỗi lớn sáng màu đỏ. Bạn cũng sẽ nghe cách sửa.",
   "rest": "Nghỉ",
   "exact": "Theo dõi chính xác hơn",
   "exact_hint": "Theo dõi các khớp ổn định hơn. Cần tải 31 MB, hãy dùng Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Bạn đã làm như thế này.",
   "replay_best": "Lần chuẩn nhất của bạn.",
   "replay_note": "Hình vẽ, không phải video.",
-  "one_side": "Đặt điện thoại ở phía tay đang tập."
+  "one_side": "Đặt điện thoại ở phía tay đang tập.",
+  "locked": "Chỉ theo dõi bạn",
+  "gentle": "Sửa nhỏ",
+  "firm": "Cẩn thận",
+  "auto_translated": "Văn bản này được dịch tự động."
  },
  "rules": {
   "warm_up": "Hãy làm 1-2 hiệp khởi động với tạ nhẹ trước.",

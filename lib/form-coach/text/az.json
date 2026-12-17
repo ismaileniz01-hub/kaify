@@ -35,7 +35,7 @@
   "no_permission": "Kamera bağlıdır. Ayarlardan icazə verin və yenidən cəhd edin.",
   "no_camera": "Kamera açılmadı. Onu istifadə edən başqa tətbiqləri bağlayın və yenidən cəhd edin.",
   "load_failed": "Forma yoxlaması başlamadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
-  "cam_red": "Nəsə səhv olanda həmin hissə qırmızı olur və necə düzəldəcəyinizi eşidirsiniz.",
+  "cam_red": "Kiçik səhvlər sarı, böyüklər qırmızı parlayır. Necə düzəldəcəyini də eşidirsən.",
   "rest": "İstirahət",
   "exact": "Daha dəqiq izləmə",
   "exact_hint": "Oynaqları daha sabit izləyir. 31 MB yükləyir, ona görə Wi-Fi istifadə edin.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Siz belə etdiniz.",
   "replay_best": "Ən təmiz təkrarınız.",
   "replay_note": "Bu rəsmdir, video deyil.",
-  "one_side": "Telefonu işləyən qolun tərəfinə qoyun."
+  "one_side": "Telefonu işləyən qolun tərəfinə qoyun.",
+  "locked": "Yalnız səni izləyirəm",
+  "gentle": "Kiçik düzəliş",
+  "firm": "Diqqət",
+  "auto_translated": "Bu mətn avtomatik tərcümə edilib."
  },
  "rules": {
   "warm_up": "Əvvəl yüngül çəki ilə 1-2 isinmə dəsti edin.",

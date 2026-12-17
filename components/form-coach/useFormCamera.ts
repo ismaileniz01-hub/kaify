@@ -2,7 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { createSetAnalyser, type LiveState, type SetAnalyser } from "@/lib/form-coach/analyser";
-import type { Spot } from "@/lib/form-coach/focus";
+import type { Known, Spot } from "@/lib/form-coach/focus";
+import type { Frame } from "@/lib/form-coach/frame";
 import { createGlide } from "@/lib/form-coach/glide";
 import type { Instruction } from "@/lib/form-coach/instruction";
 import {
@@ -17,7 +18,7 @@ import type { SetResult } from "@/lib/form-coach/types";
 import { createPainter } from "./paint-body";
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
-export type CameraState = LiveState & { tooDark: boolean; /** Others are in the picture too. */ isCrowded: boolean };
+export type CameraState = LiveState & { tooDark: boolean; /** Others are in the picture too. */ isCrowded: boolean; /** It is sure who trains here: only this person is followed. */ isSure: boolean };
 export type CameraStage = "idle" | "loading" | "live";
 
 /** About 20 pictures per second are enough for strength training and save battery. */
@@ -30,9 +31,23 @@ const REST = 1.35;
 /** Some browsers do not say when a new picture has come. After this long it is a new one. */
 const SAME_PICTURE_MS = 120;
 /** A set in which nothing was counted for this long may follow the wrong person. */
-const IDLE_MS = 7_000;
+const IDLE_MS = 5_500;
 const MOST_DOUBTS = 3;
+/** Held this long, it is no accident. */
+const HELD_S = 4;
 const DARK = 38;
+/** Found again this many trunk lengths from where they were, it is the same person. */
+const SAME_PLACE = 0.6;
+
+type Place = { x: number; y: number; trunk: number };
+
+/** Middle of the hips and length of the trunk in a picture. */
+function placeOf({ points }: Frame): Place {
+  const half = (a: number, b: number) => ({ x: (points[a].x + points[b].x) / 2, y: (points[a].y + points[b].y) / 2 });
+  const [hips, shoulders] = [half(23, 24), half(11, 12)];
+  return { ...hips, trunk: Math.hypot(hips.x - shoulders.x, hips.y - shoulders.y) };
+}
+
 function createLightMeter() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = 16;
@@ -58,6 +73,8 @@ export function useFormCamera(
   onResult: (result: SetResult, takes: Take[]) => void,
   /** Planned reps of the set, 0 when unknown. The set ends by itself soon after them. */
   plannedReps: number,
+  /** Who trains here, kept from set to set by whoever shows the workout. */
+  person: RefObject<Known | null>,
 ) {
   const [stage, setStage] = useState<CameraStage>("idle");
   const [error, setError] = useState<CameraError | null>(null);
@@ -74,6 +91,10 @@ export function useFormCamera(
   const analyser = useRef<SetAnalyser | null>(null);
   const counted = useRef(0);
   const doubts = useRef(0);
+  /** Where the followed person is in the last picture, null when they were not found. */
+  const place = useRef<Place | null>(null);
+  /** Everybody is compared again since `t`: was it the same person at `from`? Then the set simply goes on. */
+  const search = useRef<{ from: Place; t: number } | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const loop = useRef(0);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
@@ -195,7 +216,7 @@ export function useFormCamera(
       pace.current = null;
       counted.current = 0;
       doubts.current = 0;
-      reader.current.reset(START_POSES[instruction.key] ?? null);
+      reader.current.reset(START_POSES[instruction.key] ?? null, person.current);
       analyser.current = createSetAnalyser(instruction, plannedReps);
       const isDark = createLightMeter();
       const paint = createPainter();
@@ -219,7 +240,7 @@ export function useFormCamera(
           light.close();
           return;
         }
-        light.reset(START_POSES[instruction.key] ?? null);
+        light.reset(START_POSES[instruction.key] ?? null, person.current);
         reader.current?.close();
         reader.current = light;
         loadedFor.current = JSON.stringify(["light", needs]);
@@ -227,32 +248,52 @@ export function useFormCamera(
         isBusy = false;
       };
       let isGoingLight = false;
+      let confirmed = 0;
       let runningSince = 0;
+      search.current = place.current = null;
 
       const use = (next: Reading, t: number) => {
         if (!analyser.current) return;
         reading = next;
         pace.current = next.pace;
         const before = state?.phase;
+        const at = next.frame && placeOf(next.frame);
+        // A picture that was read before the search began says nothing about it.
+        if (search.current && at && t > search.current.t) {
+          const { from } = search.current;
+          const isSame = Math.hypot(at.x - from.x, at.y - from.y) < SAME_PLACE * Math.max(at.trunk, from.trunk);
+          search.current = null;
+          // Only somebody else begins a new set; whoever just took their time goes on.
+          if (!isSame) analyser.current = createSetAnalyser(instruction, plannedReps);
+          else if (before === "running") reader.current?.lock();
+        }
         state = analyser.current.push(next.frame, t, next.fits);
         glide.push(analyser.current.pose()?.points ?? null, t);
         if (state.phase === "running" && before !== "running") {
           reader.current?.lock();
           runningSince = t;
         }
+        // Whoever did a rep, or held the position for a while, is the person.
+        // Said again with every rep: after a tap that found nobody, somebody else may be followed.
+        const did = instruction.mode === "reps" ? state.reps : Math.floor(state.seconds / HELD_S);
+        if (state.phase === "running" && did > confirmed) reader.current?.confirm();
+        confirmed = did;
+        if (next.known) person.current = next.known;
+        place.current = at;
         counted.current = state.reps;
         // The one who was chosen only stands there, and others are in the picture: look again who trains here.
         const isIdle = state.phase === "running" && state.reps === 0 && instruction.mode === "reps" && t - runningSince > IDLE_MS;
-        if (isIdle && next.people > 1 && doubts.current < MOST_DOUBTS) {
+        if (isIdle && at && next.people > 1 && doubts.current < MOST_DOUBTS) {
           doubts.current += 1;
+          runningSince = t;
+          search.current = { from: at, t };
           reader.current?.doubt();
-          analyser.current = createSetAnalyser(instruction, plannedReps);
         }
         if (!isGoingLight && state.phase === "waiting" && reader.current?.size === "full" && isTooSlow("full", next.pace)) {
           isGoingLight = true;
           goLight().catch(() => undefined);
         }
-        const live = { ...state, tooDark, isCrowded: next.people > 1 };
+        const live = { ...state, tooDark, isCrowded: next.people > 1, isSure: next.isSure };
         const key = JSON.stringify(live);
         if (key !== shown) {
           shown = key;
@@ -299,6 +340,7 @@ export function useFormCamera(
           main: pose?.main ?? null,
           ready: pose?.ready ?? 0,
           isRunning: state.phase === "running",
+          isSure: reading?.isSure ?? false,
           reps: state.reps,
           wrong: state.lines,
           soft: state.softLines,
@@ -310,7 +352,7 @@ export function useFormCamera(
       };
       loop.current = requestAnimationFrame(tick);
     },
-    [finish, instruction, overlay, plannedReps, release, video, wish],
+    [finish, instruction, overlay, person, plannedReps, release, video, wish],
   );
 
   useEffect(() => {
@@ -334,11 +376,16 @@ export function useFormCamera(
   /** A tap on the picture: this is me. Places are 0-1 from the top left of the picture as the camera took it. */
   const pick = useCallback(
     (spot: Spot) => {
-      if (!analyser.current || counted.current > 0) return;
-      reader.current?.pick(spot);
+      if (!analyser.current) return;
+      const from = place.current ?? search.current?.from;
+      const wasLost = from === undefined && counted.current > 0;
+      reader.current?.pick(spot, wasLost);
       // They said who they are: that is not doubted.
       doubts.current = MOST_DOUBTS;
-      analyser.current = createSetAnalyser(instruction, plannedReps);
+      // Lost and found again, or a touch on the one who is followed anyway: the set goes on. Otherwise the reps so far
+      // were somebody else's.
+      search.current = from ? { from, t: performance.now() } : null;
+      if (!from && !wasLost) analyser.current = createSetAnalyser(instruction, plannedReps);
     },
     [instruction, plannedReps],
   );

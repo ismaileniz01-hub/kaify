@@ -24,14 +24,14 @@ describe("voice of the live form check", () => {
     await vi.waitFor(() => expect(plugin.prepare).toHaveBeenCalledWith({ lang: "tr" }));
     await Promise.resolve();
     voice.rep(3);
-    voice.correction("Sırtını düz tut.");
+    voice.correction("Sırtını düz tut.", false);
     expect(plugin.speak.mock.calls).toEqual([
       [{ text: "3", urgent: false }],
       [{ text: "Sırtını düz tut.", urgent: true }],
     ]);
     voice.mute(true);
     expect(plugin.stop).toHaveBeenCalled();
-    voice.correction("x");
+    voice.correction("x", true);
     expect(plugin.speak).toHaveBeenCalledTimes(2);
     voice.close();
   });
@@ -39,7 +39,7 @@ describe("voice of the live form check", () => {
   it("stays silent instead of failing when an older app has no voice", () => {
     isPluginAvailable.mockReturnValueOnce(false);
     const voice = createVoice("tr");
-    expect(() => voice.correction("x")).not.toThrow();
+    expect(() => voice.correction("x", true)).not.toThrow();
     voice.close();
   });
 

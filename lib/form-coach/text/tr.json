@@ -35,7 +35,7 @@
   "no_permission": "Kamera izni kapalı. Ayarlardan izin ver, sonra tekrar dene.",
   "no_camera": "Kamera açılamadı. Kamerayı kullanan diğer uygulamaları kapat, sonra tekrar dene.",
   "load_failed": "Form kontrolü başlatılamadı. Bağlantını kontrol et, sonra tekrar dene.",
-  "cam_red": "Bir hata görürsem o taraf kırmızı olur ve nasıl düzelteceğini söylerim.",
+  "cam_red": "Küçük hatalar sarı, büyük hatalar kırmızı parlar. Nasıl düzelteceğini de duyarsın.",
   "rest": "Dinlenme",
   "exact": "Daha hassas takip",
   "exact_hint": "Eklemlerini daha sabit izler. 31 MB indirir, Wi-Fi kullan.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Böyle yaptın.",
   "replay_best": "En temiz tekrarın.",
   "replay_note": "Bu bir çizim, video değil.",
-  "one_side": "Telefonu çalışan kolunun tarafına koy."
+  "one_side": "Telefonu çalışan kolunun tarafına koy.",
+  "locked": "Sana kilitlendim",
+  "gentle": "Küçük düzeltme",
+  "firm": "Dikkat",
+  "auto_translated": "Bu metin otomatik çevrildi."
  },
  "rules": {
   "warm_up": "Önce hafif ağırlıkla 1-2 ısınma seti yap.",

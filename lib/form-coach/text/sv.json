@@ -35,7 +35,7 @@
   "no_permission": "Kameran är avstängd. Tillåt den i inställningarna och försök igen.",
   "no_camera": "Kameran kunde inte öppnas. Stäng andra appar som använder den och försök igen.",
   "load_failed": "Formkontrollen kunde inte starta. Kontrollera anslutningen och försök igen.",
-  "cam_red": "När något är fel blir den delen röd och du hör hur du rättar till det.",
+  "cam_red": "Små fel lyser gult, stora rött. Du får också höra hur du rättar dem.",
   "rest": "Vila",
   "exact": "Noggrannare spårning",
   "exact_hint": "Följer lederna stadigare. Den laddar ner 31 MB, så använd wifi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Så här gjorde du.",
   "replay_best": "Din renaste repetition.",
   "replay_note": "En teckning, ingen video.",
-  "one_side": "Ställ den på samma sida som armen som jobbar."
+  "one_side": "Ställ den på samma sida som armen som jobbar.",
+  "locked": "Jag följer bara dig",
+  "gentle": "Liten rättelse",
+  "firm": "Se upp",
+  "auto_translated": "Den här texten är automatiskt översatt."
  },
  "rules": {
   "warm_up": "Gör först 1-2 uppvärmningsset med lätt vikt.",

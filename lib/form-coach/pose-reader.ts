@@ -1,5 +1,5 @@
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
-import { createFocus, type Box, type Look, type Person, type Spot } from "./focus";
+import { createFocus, type Box, type Known, type Look, type Person, type Spot } from "./focus";
 import { toFrame, type Frame } from "./frame";
 import { readOutline } from "./outline";
 import type { StartPose } from "./start-poses";
@@ -25,11 +25,17 @@ export type PoseReader = {
   /** From now on nobody else can be chosen. */
   lock(): void;
   /** The person tapped on themselves. */
-  pick(spot: Spot): void;
+  pick(spot: Spot, isRunning: boolean): void;
+  /** A rep was counted: this is the person. */
+  confirm(): void;
+  /** Who is followed, once that is sure. */
+  known(): Known | null;
+  /** Only this person is followed from now on. */
+  isSure(): boolean;
   /** Nothing is counted although others are there: look again who trains here. */
   doubt(): void;
-  /** A new set begins. */
-  reset(start: StartPose | null): void;
+  /** A new set begins. `known`: who did the sets before it. */
+  reset(start: StartPose | null, known?: Known | null): void;
   /** Typical milliseconds per picture, or null before enough pictures were read. */
   pace(): number | null;
   close(): void;
@@ -37,10 +43,19 @@ export type PoseReader = {
 export type Picture = HTMLVideoElement | HTMLCanvasElement | ImageBitmap;
 
 /** What one picture told. */
-export type Reading = { frame: Frame | null; spotlight: Box | null; people: number; fits: boolean; pace: number | null };
+export type Reading = {
+  frame: Frame | null;
+  spotlight: Box | null;
+  people: number;
+  fits: boolean;
+  pace: number | null;
+  known: Known | null;
+  isSure: boolean;
+};
 
 export const readWith = (reader: PoseReader, picture: Picture, t: number): Reading => ({
-  frame: reader.read(picture, t), spotlight: reader.spotlight(), people: reader.people(), fits: reader.fits(), pace: reader.pace(),
+  frame: reader.read(picture, t), spotlight: reader.spotlight(), people: reader.people(), fits: reader.fits(),
+  pace: reader.pace(), known: reader.known(), isSure: reader.isSure(),
 });
 
 /** What an exercise needs besides the body points. Both cost time, so they are off unless needed. */
@@ -61,6 +76,8 @@ const OUTLINE_OLD_MS = 250;
 const NOTHING = { only: { left: 0, top: 0, right: 0, bottom: 0 }, covered: [], keep: null };
 /** Small enough to read its colours in no time. */
 const LOOK_WIDTH = 64;
+/** Legs behind a machine have the colour of the machine. */
+const LEGS_SEEN = 0.8;
 
 export const sizeOf = (picture: Picture): [number, number] =>
   "videoWidth" in picture ? [picture.videoWidth, picture.videoHeight] : [picture.width, picture.height];
@@ -72,7 +89,7 @@ const makeSheet = (): Sheet => (typeof document === "undefined" ? new OffscreenC
 const pencil = (sheet: Sheet, options?: CanvasRenderingContext2DSettings) =>
   sheet.getContext("2d", options) as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
 
-/** Reads the mean colour of somebody's chest from a tiny copy of the picture. */
+/** Reads the mean colours of somebody's clothes from a tiny copy of the picture. */
 function createLookReader() {
   const canvas = makeSheet();
   canvas.width = LOOK_WIDTH;
@@ -86,18 +103,27 @@ function createLookReader() {
         context.drawImage(picture, 0, 0, canvas.width, canvas.height);
         isDrawn = true;
       }
+      const colourAt = (spots: Spot[]): number[] | null => {
+        const sum = [0, 0, 0];
+        for (const spot of spots) {
+          const [x, y] = [Math.floor(spot.x * canvas.width), Math.floor(spot.y * canvas.height)];
+          if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return null;
+          const { data } = context.getImageData(x, y, 1, 1);
+          for (let i = 0; i < 3; i++) sum[i] += data[i] / spots.length;
+        }
+        return sum;
+      };
+      const between = (a: Spot, b: Spot, share: number): Spot => ({ x: a.x + (b.x - a.x) * share, y: a.y + (b.y - a.y) * share });
       const trunk = [11, 12, 23, 24].map((i) => points[i]);
       const centre = { x: trunk.reduce((s, p) => s + p.x, 0) / 4, y: trunk.reduce((s, p) => s + p.y, 0) / 4 };
       // Places between the middle of the chest and its corners: clothes, not the wall behind them.
-      const spots = [centre, ...trunk.map((p) => ({ x: (p.x + centre.x) / 2, y: (p.y + centre.y) / 2 }))];
-      const sum = [0, 0, 0];
-      for (const spot of spots) {
-        const [x, y] = [Math.floor(spot.x * canvas.width), Math.floor(spot.y * canvas.height)];
-        if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return null;
-        const { data } = context.getImageData(x, y, 1, 1);
-        for (let i = 0; i < 3; i++) sum[i] += data[i] / spots.length;
-      }
-      return [sum[0], sum[1], sum[2]];
+      const chest = colourAt([centre, ...trunk.map((p) => between(p, centre, 0.5))]);
+      if (!chest) return null;
+      const areLegsSeen = [23, 24, 25, 26].every((i) => (points[i].visibility ?? 1) >= LEGS_SEEN);
+      const legs = areLegsSeen
+        ? colourAt([[23, 25], [24, 26]].flatMap(([hip, knee]) => [0.3, 0.55].map((share) => between(points[hip], points[knee], share))))
+        : null;
+      return legs ? [...chest, ...legs] : chest;
     };
   };
 }
@@ -160,9 +186,12 @@ export function createPoseReader(landmarker: PoseLandmarker, size: ModelSize, ne
     fits: focus.fits,
     lock: focus.lock,
     pick: focus.pick,
+    confirm: focus.confirm,
+    known: focus.known,
+    isSure: focus.isSure,
     doubt: focus.doubt,
-    reset(start) {
-      focus.reset(start, needs.lying);
+    reset(start, known = null) {
+      focus.reset(start, needs.lying, known);
       turner = needs.lying ? createTurner() : null;
     },
     pace: () => (took.length < PACE_OF ? null : [...took].sort((a, b) => a - b)[PACE_OF / 2]),

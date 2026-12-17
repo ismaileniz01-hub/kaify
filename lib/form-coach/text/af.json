@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Voorbereiding",
+  "movement": "Beweging",
+  "good_rep": "'n Goeie herhaling",
+  "breathing": "Asemhaling",
+  "tempo": "Tempo",
+  "main_muscles": "Hoofspiere",
+  "helper_muscles": "Hulpspiere",
+  "mistakes": "Algemene foute",
+  "safety": "Veiligheid",
+  "easier": "Makliker",
+  "harder": "Moeiliker",
+  "rules": "Reëls vir elke oefening",
+  "not_checked": "Die kamera kan dit nie nagaan nie. Hou dit self dop.",
+  "cam_start": "Kyk na my vorm met die kamera",
+  "timer_start": "Begin die tydhouer",
+  "cam_trial": "Dit is 'n proefweergawe en kan verkeerd wees. As iets seer is, stop, wat die app ook al sê.",
+  "cam_private": "Die video bly op jou toestel. Dit word nie opgeneem of gestuur nie.",
+  "cam_download": "Die eerste keer word omtrent 15 MB afgelaai.",
+  "start": "Begin",
+  "finish": "Voltooi stel",
+  "close": "Maak toe",
+  "reps": "Herhalings",
+  "time": "Tyd",
+  "clean_reps": "Skoon herhalings",
+  "sound_on": "Klank aan",
+  "sound_off": "Klank af",
+  "switch_camera": "Wissel kamera",
+  "loading": "Die kamera word gereed gemaak",
+  "result": "Jou stel",
+  "again": "Doen nog 'n stel",
+  "use_reps": "Gebruik hierdie herhalings",
+  "no_issues": "Geen foute gesien in die punte wat die kamera kon nagaan nie.",
+  "no_permission": "Toegang tot die kamera is af. Laat dit in jou instellings toe en probeer weer.",
+  "no_camera": "Die kamera kon nie oopmaak nie. Maak ander apps toe wat dit gebruik en probeer weer.",
+  "load_failed": "Die vormtoets kon nie begin nie. Kyk na jou verbinding en probeer weer.",
+  "cam_red": "Klein foute gloei geel, grotes rooi. Jy hoor ook hoe om dit reg te maak.",
+  "rest": "Rus",
+  "exact": "Akkurater volging",
+  "exact_hint": "Volg jou gewrigte rustiger. Dit laai 31 MB af, so gebruik Wi-Fi.",
+  "angle_elbow": "Elmbooghoek",
+  "angle_shoulder": "Skouerhoek",
+  "angle_hip": "Heuphoek",
+  "angle_knee": "Kniehoek",
+  "set_of": "Stel {n}/{m}",
+  "next_set": "Volgende stel",
+  "next_exercise": "Volgende oefening",
+  "finish_exercise": "Voltooi oefening",
+  "finish_workout": "Voltooi oefensessie",
+  "finish_anyway": "Party stelle ontbreek. Voltooi tog",
+  "begin_exercise": "Begin",
+  "resume": "Gaan voort",
+  "swap": "Ruil",
+  "instead_of": "Beplan: {name}",
+  "by_hand": "Doen dit sonder die kamera",
+  "by_camera": "Doen dit met die kamera",
+  "set_done": "Stel klaar",
+  "start_now": "Begin nou",
+  "more_rest": "+15 s",
+  "auto_next": "Die volgende stel begin vanself ná die rus.",
+  "weight": "Gewig (kg)",
+  "more": "Meer",
+  "less": "Minder",
+  "congrats": "Goed gedaan!",
+  "all_sets": "Jy het elke stel voltooi.",
+  "sets": "Stelle",
+  "total_weight": "Totale gewig",
+  "best": "Jou beste oefening",
+  "improve": "Vir volgende keer",
+  "verdict_perfect": "'n Uitstekende oefensessie",
+  "verdict_strong": "'n Sterk oefensessie",
+  "verdict_good": "Goeie werk",
+  "verdict_started": "Om te begin tel ook",
+  "verdict_perfect_why": "Jy het elke stel voltooi en jou herhalings was skoon.",
+  "verdict_strong_why": "Jy het elke stel voltooi. Skoner herhalings is die volgende stap.",
+  "verdict_good_why": "Jy het die grootste deel van jou oefensessie voltooi.",
+  "verdict_started_why": "Dit was vandag kort. Probeer volgende keer een stel meer.",
+  "sending": "Die opsomming word na Alex gestuur",
+  "sent": "Alex het die opsomming van jou oefensessie.",
+  "send_failed": "Die opsomming is nie gestoor nie. Kyk na jou verbinding en probeer weer.",
+  "retry": "Probeer weer",
+  "ask_alex": "Praat met Alex",
+  "done": "Klaar",
+  "kept": "Jou oefensessie bly op hierdie toestel. Jy kan later vandag daarmee voortgaan.",
+  "from_here": "Van hier af kan ek {n} van {m} punte nagaan.",
+  "alex_draft": "Ek het my oefensessie voltooi. Hoe het dit gegaan en wat moet ek volgende keer verander?",
+  "cam_summary": "Ná die oefensessie kry Alex net 'n kort opsomming: stelle, herhalings, gewig en wat om reg te maak.",
+  "any_place": "'n Ander plek werk ook. As ek jou nie kan sien nie, sal ek jou sê.",
+  "replay_wrong": "So het jy dit gedoen.",
+  "replay_best": "Jou skoonste herhaling.",
+  "replay_note": "'n Tekening, nie 'n video nie.",
+  "one_side": "Sit dit aan die kant van die arm wat werk.",
+  "locked": "Ek volg net jou",
+  "gentle": "Klein regstelling",
+  "firm": "Pas op",
+  "auto_translated": "Hierdie teks is outomaties vertaal."
+ },
+ "rules": {
+  "warm_up": "Doen eers 1-2 opwarmingstelle met 'n ligte gewig.",
+  "weight": "Kies 'n gewig waarmee jou vorm tot die laaste herhaling goed bly.",
+  "range": "Gebruik die grootste beweging wat jy kan beheer.",
+  "pain": "Stop dadelik as jy skerp pyn, gevoelloosheid, duiseligheid of borspyn voel.",
+  "pressure": "As jy hoë bloeddruk of 'n hartprobleem het, moet jy nooit jou asem ophou nie en eers jou dokter vra."
+ },
+ "breath": {
+  "push": "Asem uit as jy stoot en in as jy terugkom.",
+  "pull": "Asem uit as jy trek en in as jy terugkom.",
+  "effort": "Asem uit tydens die moeilike deel en in as jy terugkom.",
+  "steady": "Asem egalig. Moenie jou asem ophou nie.",
+  "brace": "Asem in en span jou maag voor die herhaling. Asem uit ná die moeilikste punt."
+ },
+ "tempo": {
+  "controlled": "1-2 sekondes vir die moeilike deel, 2-3 sekondes terug.",
+  "jump": "Vinnig op, sagte landing. Vind jou balans voor die volgende herhaling.",
+  "hold": "Hou stil. Stop wanneer jou vorm verswak.",
+  "slow": "Stadig en sonder om te stop, 4-6 sekondes per herhaling.",
+  "rhythm": "So vinnig as jy kan terwyl jou heupe en rug stil bly.",
+  "walk": "Kort, egalige treë. Moenie jaag nie.",
+  "climb": "Wag ná elke tree en vind jou balans."
+ },
+ "view": {
+  "side": "Sit die foon langs jou, op heuphoogte, 2-3 meter ver.",
+  "front": "Sit die foon voor jou, op borshoogte, 2-3 meter ver.",
+  "diagonal": "Sit die foon skuins voor jou, op heuphoogte, 2-3 meter ver.",
+  "back": "Sit die foon agter jou, op borshoogte, 2-3 meter ver.",
+  "head": "Sit die foon agter jou kop, effens hoër as die bank, 2 meter ver.",
+  "above": "Sit die foon op iets hoogs sodat dit van bo op jou afkyk."
+ },
+ "level": {
+  "full": "Tel jou herhalings en kyk na jou vorm.",
+  "partial": "Tel jou herhalings en kyk na 'n deel van jou vorm.",
+  "count": "Tel jou herhalings en kyk na omvang en spoed. Die masjien versteek die res van jou lyf.",
+  "timer": "Hou net tyd. Die kamera kan nie hierdie oefening beoordeel nie."
+ },
+ "status": {
+  "step_back": "Staan terug totdat jou hele lyf in die prent is.",
+  "too_dark": "Dit is te donker. Sit meer lig aan.",
+  "one_person": "Ek volg net jou. As ek iemand anders gekies het, tik op jouself op die skerm.",
+  "hold_still": "Staan stil in die beginposisie.",
+  "begin": "Gereed. Jy kan begin.",
+  "lost": "Ek kan jou nie goed sien nie. Die telling is gestop.",
+  "fixed": "Dis reg, dis reggemaak. Hou so aan.",
+  "last_two": "Nog twee herhalings.",
+  "target": "Teiken bereik. Jy kan die stel voltooi.",
+  "move": "Ek kan jou nie goed van hier af sien nie. Skuif die foon of jouself."
+ },
+ "advice": {
+  "stop_and_check": "Stop hier. Maak jou vorm reg voor die volgende stel.",
+  "lighten": "Gebruik minder gewig in die volgende stel.",
+  "fix_one_thing": "Hou die gewig en werk in die volgende stel aan hierdie een punt.",
+  "keep": "Goeie stel. Doen die volgende een net so.",
+  "progress": "Skoon stel. Jy kan die volgende een 'n bietjie moeiliker maak.",
+  "not_enough_data": "Die kamera het nie genoeg gesien om hierdie stel te beoordeel nie."
+ },
+ "muscle": {
+  "chest": "Bors",
+  "upper_chest": "Boonste bors",
+  "lower_chest": "Onderste bors",
+  "front_delts": "Voorste skouers",
+  "side_delts": "Syskouers",
+  "rear_delts": "Agterste skouers",
+  "shoulders": "Skouers",
+  "rotator_cuff": "Rotatormanchet",
+  "triceps": "Triseps",
+  "biceps": "Biseps",
+  "forearms": "Voorarms",
+  "grip": "Greep",
+  "lats": "Breë rugspiere",
+  "mid_back": "Middelrug",
+  "upper_back": "Boonste rug",
+  "traps": "Trapesius",
+  "lower_back": "Onderrug",
+  "abs": "Maagspiere",
+  "obliques": "Symaagspiere",
+  "glutes": "Boude",
+  "side_glutes": "Buitenste heupe",
+  "quads": "Voorste dye",
+  "hamstrings": "Agterste dye",
+  "inner_thighs": "Binnedye",
+  "hip_flexors": "Heupbuigers",
+  "calves": "Kuite",
+  "deep_calves": "Diep kuitspier (soleus)",
+  "heart_lungs": "Hart en longe",
+  "stabilizers": "Balansspiere"
+ },
+ "talk": {
+  "good": [
+   "Baie goed, net so.",
+   "Skoon herhaling, hou aan.",
+   "Jou vorm lyk goed.",
+   "Uitstekende ritme.",
+   "Dis hy."
+  ],
+  "push": [
+   "Komaan, jy kan dit doen.",
+   "Moenie stop nie, amper daar.",
+   "Jy is sterk, hou aan.",
+   "Nog een, komaan."
+  ],
+  "grind": [
+   "Ek sien dit word moeilik. Maak dit klaar.",
+   "Stadiger, maar in beheer. Hou aan.",
+   "Nou tel dit. Moenie stop nie."
+  ],
+  "half": [
+   "Halfpad daar, hou so aan.",
+   "Helfte klaar."
+  ],
+  "posture": [
+   "Staan regop en span jou maag.",
+   "Hou aan asemhaal, moenie jou asem ophou nie.",
+   "Hou jou skouers ontspanne.",
+   "Moenie op die pad terug jaag nie."
+  ],
+  "extra": [
+   "Jy is verby jou teiken, uitstekend.",
+   "Daardie een is 'n bonus.",
+   "Hou aan solank jou vorm hou."
+  ],
+  "idle": [
+   "Gaan voort as jy gereed is.",
+   "Haal asem, dan nog een."
+  ],
+  "hold": [
+   "Baie goed, bly stil.",
+   "Hou vas, dit gaan goed.",
+   "Nog 'n bietjie, jy kan dit doen."
+  ],
+  "rest": [
+   "Goeie stel. Rus nou.",
+   "Stel klaar. Kry jou asem terug.",
+   "Mooi. Drink water en rus."
+  ],
+  "rest_soon": [
+   "Nog tien sekondes, maak gereed."
+  ],
+  "set_go": [
+   "Volgende stel. Neem jou plek in.",
+   "Die rus is verby. Kom in posisie."
+  ],
+  "last_set": [
+   "Laaste stel. Gee alles.",
+   "Dit is die laaste stel, komaan."
+  ],
+  "exercise_done": [
+   "Goed gedaan, hierdie oefening is klaar.",
+   "Al die stelle is klaar, goed gedaan."
+  ],
+  "workout_done": [
+   "Goed gedaan, die oefensessie is klaar. Uitstekende werk."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Jy gaan nie laag genoeg nie",
+   "why": "Die deel waar die spier rek, ontbreek.",
+   "cue": "Gaan 'n bietjie laer."
+  },
+  "partial_top": {
+   "what": "Jy stop te vroeg",
+   "why": "Die spier span nie heeltemal saam nie.",
+   "cue": "Maak die beweging klaar."
+  },
+  "partial_pull": {
+   "what": "Jy trek nie ver genoeg nie",
+   "why": "Jou skouerblaaie kom nie bymekaar nie.",
+   "cue": "Trek 'n bietjie verder."
+  },
+  "heel_not_low": {
+   "what": "Jou hakke gaan nie laag genoeg nie",
+   "why": "Die kuit rek nie, en daardie deel is die belangrikste.",
+   "cue": "Laat sak jou hakke verder."
+  },
+  "no_full_stretch": {
+   "what": "Jy kom nie heeltemal terug nie",
+   "why": "Die deel waar die spier rek, ontbreek.",
+   "cue": "Kom terug totdat jou arms reguit is."
+  },
+  "arms_not_straight": {
+   "what": "Jou arms word nie reguit nie",
+   "why": "Die moeilikste deel van die beweging ontbreek.",
+   "cue": "Strek jou arms heeltemal."
+  },
+  "hips_not_open": {
+   "what": "Jou heupe gaan nie heeltemal oop nie",
+   "why": "Jou boude span nie heeltemal saam nie.",
+   "cue": "Stoot jou heupe verder en knyp jou boude."
+  },
+  "knee_drive_short": {
+   "what": "Jou knie kom nie ver genoeg vorentoe nie",
+   "why": "Jou maag doen net die helfte van die werk.",
+   "cue": "Trek jou knie nader aan jou bors."
+  },
+  "holds_too_high": {
+   "what": "Jy hou te hoog",
+   "why": "Jou dye dra minder las.",
+   "cue": "Gly 'n bietjie laer."
+  },
+  "drops_fast": {
+   "what": "Jy kom te vinnig terug",
+   "why": "Jou spiere rus en jou gewrigte dra die las.",
+   "cue": "Kom stadiger terug."
+  },
+  "rushes": {
+   "what": "Jy beweeg te vinnig",
+   "why": "Momentum doen die werk in plaas van jou spiere.",
+   "cue": "Gaan stadiger en bly in beheer."
+  },
+  "no_pause": {
+   "what": "Jy wag nie",
+   "why": "Die spier span nie heeltemal saam nie.",
+   "cue": "Wag kort aan die einde."
+  },
+  "bounces": {
+   "what": "Jy bons die stang teen jou bors",
+   "why": "Jy verloor beheer en jou ribbes kry die slag.",
+   "cue": "Stop kort op jou bors."
+  },
+  "hips_sag": {
+   "what": "Jou heupe sak",
+   "why": "Jou onderrug dra die las in plaas van jou maag.",
+   "cue": "Span jou maag en lig jou heupe."
+  },
+  "hips_high": {
+   "what": "Jou heupe is te hoog",
+   "why": "Jou maag en bors werk minder.",
+   "cue": "Laat sak jou heupe tot in een lyn."
+  },
+  "hips_drop": {
+   "what": "Jou heupe val",
+   "why": "Die las skuif van jou skouers na jou bors.",
+   "cue": "Hou jou heupe hoog."
+  },
+  "body_breaks": {
+   "what": "Jou lyf knak by die heupe",
+   "why": "Jou heupe swaai terwyl jou rug moet trek.",
+   "cue": "Beweeg jou lyf as een geheel."
+  },
+  "torso_swings": {
+   "what": "Jy swaai jou bolyf",
+   "why": "Momentum lig die gewig en jou onderrug ly daaronder.",
+   "cue": "Hou jou lyf stil. Gebruik minder gewig as dit nodig is."
+  },
+  "torso_rises": {
+   "what": "Jou bolyf kom op",
+   "why": "Jou bene en onderrug neem oor.",
+   "cue": "Behou die hoek van jou bolyf."
+  },
+  "torso_turns": {
+   "what": "Jou lyf draai",
+   "why": "Die draai vervang die werk van die spier.",
+   "cue": "Hou jou bors en heupe reguit."
+  },
+  "leans_back": {
+   "what": "Jy leun agteroor",
+   "why": "Jou onderrug word saamgepers.",
+   "cue": "Span jou boude en maag en staan regop."
+  },
+  "leans_sideways": {
+   "what": "Jy leun na die kant",
+   "why": "Een kant van jou rug dra die las.",
+   "cue": "Hou jou skouers gelyk."
+  },
+  "chest_drops": {
+   "what": "Jou bors val vorentoe",
+   "why": "Die las skuif na jou onderrug.",
+   "cue": "Hou jou bors op."
+  },
+  "hips_rise_first": {
+   "what": "Jou heupe kom eerste op",
+   "why": "Jou rug moet die gewig alleen lig.",
+   "cue": "Lig jou bors en heupe saam."
+  },
+  "overextends_top": {
+   "what": "Jy leun bo agteroor",
+   "why": "Jou onderrug word saamgepers.",
+   "cue": "Staan net regop. Moenie agteroor leun nie."
+  },
+  "lifts_too_high": {
+   "what": "Jy lig te hoog",
+   "why": "Jou onderrug word saamgepers.",
+   "cue": "Lig minder en bly in beheer."
+  },
+  "hips_lift": {
+   "what": "Jou heupe verlaat die kussing",
+   "why": "Jou onderrug trek hol en dra die las.",
+   "cue": "Druk jou heupe teen die kussing."
+  },
+  "hips_move": {
+   "what": "Jou heupe beweeg",
+   "why": "Jou heupe doen jou maag se werk.",
+   "cue": "Hou jou heupe stil en krul jou maag."
+  },
+  "leaves_pad": {
+   "what": "Jy kom van die kussing af",
+   "why": "Jy verloor steun en jou onderrug help.",
+   "cue": "Bly teen die kussing gedruk."
+  },
+  "hip_bends": {
+   "what": "Jou heupe buig",
+   "why": "Jou maag verloor die las.",
+   "cue": "Hou jou lyf in een lyn."
+  },
+  "back_off_wall": {
+   "what": "Jou rug verlaat die muur",
+   "why": "Jy verloor jou steun.",
+   "cue": "Druk jou rug teen die muur."
+  },
+  "back_rounds": {
+   "what": "Jou rug word krom",
+   "why": "Die las op jou ruggraat word groter.",
+   "cue": "Stop, gebruik minder gewig en maak jou rug reguit."
+  },
+  "back_arches": {
+   "what": "Jou onderrug trek hol",
+   "why": "Jou onderrug dra die las.",
+   "cue": "Span jou maag en trek jou ribbes af."
+  },
+  "low_back_lifts": {
+   "what": "Jou onderrug lig van die vloer af",
+   "why": "Jou heupspiere trek aan jou ruggraat.",
+   "cue": "Druk jou onderrug af en lig jou bene hoër."
+  },
+  "pelvis_tucks": {
+   "what": "Jou heupe lig van die sitplek af",
+   "why": "Jou onderrug word onder las krom.",
+   "cue": "Moenie so diep gaan nie."
+  },
+  "elbows_flare": {
+   "what": "Jou elmboë wys uitwaarts",
+   "why": "Jou skouers dra meer las.",
+   "cue": "Bring jou elmboë nader aan jou lyf."
+  },
+  "elbows_drop": {
+   "what": "Jou elmboë sak",
+   "why": "Dit word 'n gewone roeibeweging.",
+   "cue": "Hou jou elmboë op skouerhoogte."
+  },
+  "elbow_bends": {
+   "what": "Die hoek van jou elmboë verander",
+   "why": "Jou arms neem die werk oor.",
+   "cue": "Hou jou elmboë ewe veel gebuig."
+  },
+  "elbow_drifts": {
+   "what": "Jou boarms beweeg",
+   "why": "Jou skouers neem die werk oor.",
+   "cue": "Hou jou boarms stil."
+  },
+  "arm_leaves_pad": {
+   "what": "Jou boarm verlaat die kussing",
+   "why": "Jou skouer en rug help.",
+   "cue": "Druk jou boarm teen die kussing."
+  },
+  "arms_bend": {
+   "what": "Jou arms buig",
+   "why": "Jou biseps trek in plaas van jou trapesius.",
+   "cue": "Hou jou arms reguit."
+  },
+  "shrugs": {
+   "what": "Jou skouers kom op na jou ore",
+   "why": "Jou nekspiere neem oor.",
+   "cue": "Trek jou skouers af, weg van jou ore."
+  },
+  "above_shoulder": {
+   "what": "Jy lig hoër as skouerhoogte",
+   "why": "Daar is minder plek in die skouergewrig.",
+   "cue": "Stop op skouerhoogte."
+  },
+  "hand_above_elbow": {
+   "what": "Jou hande is hoër as jou elmboë",
+   "why": "Die las skuif na die voorkant van jou skouers.",
+   "cue": "Lei met jou elmboë."
+  },
+  "shoulder_too_deep": {
+   "what": "Jy gaan te diep",
+   "why": "Die voorkant van jou skouer word oorrek.",
+   "cue": "Moenie so laag gaan nie."
+  },
+  "arms_too_far_back": {
+   "what": "Jou arms gaan te ver agtertoe",
+   "why": "Die voorkant van jou skouer word oorrek.",
+   "cue": "Stop op skouervlak."
+  },
+  "uneven_arms": {
+   "what": "Jou arms is nie gelyk nie",
+   "why": "Een kant doen meer werk.",
+   "cue": "Beweeg albei arms saam."
+  },
+  "support_arm_bends": {
+   "what": "Jou steunarm buig",
+   "why": "Dit word 'n gewone opstoot.",
+   "cue": "Strek jou ander arm."
+  },
+  "hands_too_far_up": {
+   "what": "Jou hande is te ver vorentoe",
+   "why": "Jou skouers en polse ly daaronder.",
+   "cue": "Sit jou hande onder jou bors."
+  },
+  "hands_too_narrow": {
+   "what": "Jou hande is te na aan mekaar",
+   "why": "Jou polse en elmboë ly daaronder.",
+   "cue": "Sit jou hande skouerwydte uitmekaar."
+  },
+  "shoulders_behind_hands": {
+   "what": "Jou skouers is nie bo jou hande nie",
+   "why": "Jou skouers verloor die las.",
+   "cue": "Bring jou skouers bo jou hande."
+  },
+  "pulls_too_high": {
+   "what": "Jy trek te hoog",
+   "why": "Jou nek en arms werk in plaas van jou rug.",
+   "cue": "Trek jou elmboë na jou heupe."
+  },
+  "bar_too_high": {
+   "what": "Die stang kom te hoog af",
+   "why": "Die voorkant van jou skouers ly daaronder.",
+   "cue": "Laat sak die stang na jou onderste bors."
+  },
+  "bar_drifts": {
+   "what": "Die gewig beweeg weg van jou lyf",
+   "why": "Die las op jou rug en skouers word groter.",
+   "cue": "Hou die gewig naby jou lyf."
+  },
+  "behind_neck": {
+   "what": "Jy trek agter jou nek",
+   "why": "Jou skouers en nek is in gevaar.",
+   "cue": "Trek na jou boonste bors, voor jou."
+  },
+  "arms_swing": {
+   "what": "Jy swaai jou arms",
+   "why": "Jou arms maak momentum en jou maag rus.",
+   "cue": "Hou jou arms stil."
+  },
+  "arms_only": {
+   "what": "Net jou arms beweeg",
+   "why": "Jou symaagspiere werk nie.",
+   "cue": "Draai jou skouers ook."
+  },
+  "rotation_missing": {
+   "what": "Jy maak nie die draai klaar nie",
+   "why": "'n Deel van die skouer werk nie.",
+   "cue": "Draai jou hande heeltemal."
+  },
+  "rolls_shoulders": {
+   "what": "Jy rol jou skouers",
+   "why": "Die gewrig skuur sonder enige voordeel.",
+   "cue": "Lig reguit op."
+  },
+  "shoulders_forward": {
+   "what": "Jou skouers val vorentoe",
+   "why": "Jou bors en boonste rug verloor spanning.",
+   "cue": "Lig jou bors en hou jou skouers terug."
+  },
+  "wrist_bends": {
+   "what": "Jou polse buig agtertoe",
+   "why": "Jou polse ly daaronder.",
+   "cue": "Hou jou polse reguit."
+  },
+  "forearm_tilts": {
+   "what": "Jou elmboë is nie onder jou polse nie",
+   "why": "Die las trek jou elmboë en skouers sywaarts.",
+   "cue": "Hou jou elmboë onder jou polse."
+  },
+  "forearm_lifts": {
+   "what": "Jou voorarm lig",
+   "why": "Jou boarm help.",
+   "cue": "Hou jou voorarm onder."
+  },
+  "hands_touch_floor": {
+   "what": "Jou hande raak aan die vloer",
+   "why": "Die spiere kry kans om te rus.",
+   "cue": "Hou jou hande van die vloer af."
+  },
+  "weights_clash": {
+   "what": "Die handgewigte stamp teen mekaar",
+   "why": "Jy kan beheer verloor.",
+   "cue": "Stop net voor hulle raak."
+  },
+  "weak_pinch": {
+   "what": "Jy hou met jou handpalm vas",
+   "why": "Jou vingers en duim werk nie.",
+   "cue": "Knyp met jou vingerpunte en gebruik al jou vingers."
+  },
+  "neck_off_line": {
+   "what": "Jou kop is uit lyn",
+   "why": "Jou nek ly daaronder.",
+   "cue": "Hou jou nek lank, in lyn met jou rug."
+  },
+  "pulls_neck": {
+   "what": "Jy trek aan jou nek",
+   "why": "Jou nek ly daaronder.",
+   "cue": "Los 'n gaping tussen jou ken en bors."
+  },
+  "knees_cave": {
+   "what": "Jou knieë val na binne",
+   "why": "Die kniegewrig word van die kant af belas.",
+   "cue": "Stoot jou knieë uit, in lyn met jou tone."
+  },
+  "knee_caves": {
+   "what": "Jou knie val na binne",
+   "why": "Die kniegewrig word van die kant af belas.",
+   "cue": "Hou jou knie in lyn met jou tone."
+  },
+  "knees_past_toes": {
+   "what": "Jou knieë is te ver vorentoe",
+   "why": "Die voorkant van jou knieë kry meer druk.",
+   "cue": "Skuif jou voete 'n bietjie vorentoe."
+  },
+  "knee_locks": {
+   "what": "Jy sluit jou knieë",
+   "why": "Die las skuif van die spiere na die gewrig.",
+   "cue": "Hou jou knieë effens gebuig."
+  },
+  "knee_angle_changes": {
+   "what": "Jou knieë buig te veel",
+   "why": "Dit word 'n hurk.",
+   "cue": "Hou jou knieë stil en stoot jou heupe terug."
+  },
+  "knees_bend": {
+   "what": "Jou knieë buig",
+   "why": "Jou dye neem die werk oor.",
+   "cue": "Hou jou bene reguit."
+  },
+  "support_leg_bends": {
+   "what": "Jou ander been buig",
+   "why": "Jy verloor die rek en jou balans.",
+   "cue": "Hou jou ander been reguit."
+  },
+  "heels_lift": {
+   "what": "Jou hakke lig",
+   "why": "Jy kantel vorentoe en jou knieë dra die las.",
+   "cue": "Druk jou hakke in die vloer."
+  },
+  "stiff_landing": {
+   "what": "Jy land met stywe bene",
+   "why": "Jou gewrigte kry die slag.",
+   "cue": "Buig jou knieë en land sag."
+  },
+  "step_length_off": {
+   "what": "Jou treelengte is nie reg nie",
+   "why": "'n Kort tree belas die knie, 'n lang een die lies.",
+   "cue": "Pas jou tree aan."
+  },
+  "stance_too_wide": {
+   "what": "Jou voete is te wyd uitmekaar",
+   "why": "Jou lies en heupe ly daaronder.",
+   "cue": "Bring jou voete 'n bietjie nader."
+  },
+  "kicks_too_big": {
+   "what": "Jou skoppe is te groot",
+   "why": "Jou onderrug begin beweeg.",
+   "cue": "Maak kleiner skoppe."
+  },
+  "hips_far_from_bench": {
+   "what": "Jou heupe beweeg weg van die bank",
+   "why": "Jou skouers word te ver agtertoe gedwing.",
+   "cue": "Bly naby die bank."
+  },
+  "no_hip_curl": {
+   "what": "Net jou bene beweeg",
+   "why": "Jou heupspiere doen jou maag se werk.",
+   "cue": "Krul jou heupe bo op."
+  },
+  "step_too_crossed": {
+   "what": "Jy kruis jou been te ver",
+   "why": "Jou knie en heup word gedraai.",
+   "cue": "Kruis 'n bietjie minder."
+  },
+  "feet_too_early": {
+   "what": "Jou voete beweeg te vroeg",
+   "why": "Die gewig bereik jou skouers voor jou arms gereed is.",
+   "cue": "Stoot eers op en skuif dan jou voete."
+  },
+  "lifts_with_back": {
+   "what": "Jy lig met jou rug",
+   "why": "Jou onderrug word skielik belas.",
+   "cue": "Buig jou knieë en lig met jou bene."
+  },
+  "too_heavy": {
+   "what": "Die gewig is te swaar",
+   "why": "Die sening aan die buitekant van jou elmboog ly daaronder.",
+   "cue": "Kies 'n ligter gewig."
+  }
+ },
+ "exercises": {}
+}

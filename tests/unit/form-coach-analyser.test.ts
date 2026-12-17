@@ -159,12 +159,13 @@ describe("live form check", () => {
     expect(angleWithout(25)).toMatchObject({ a: 24, b: 26, c: 28 });
   });
 
-  it("stays quiet at the first untidy rep and turns red when it comes back", () => {
+  it("stays quiet at the first untidy rep and speaks gently when it comes back", () => {
     const { states } = run("gym.barbell_squat", set(5, 2, (p) => ({ shin: 18 * p, thigh: -40 * p, torso: 20 * p })), 16);
     const during = (rep: number) => states.filter(({ reps }) => reps === rep);
     expect(during(1).some(({ softLines }) => softLines.length > 0)).toBe(true);
     expect(during(0).every(({ lines, fault, cue }) => lines.length === 0 && fault === null && cue === null)).toBe(true);
-    for (const rep of [2, 3, 4, 5]) expect(during(rep).some(({ lines }) => lines.length > 0), `rep ${rep}`).toBe(true);
+    for (const rep of [2, 3, 4, 5]) expect(during(rep).some(({ softLines, fault }) => softLines.length > 0 && fault !== null), `rep ${rep}`).toBe(true);
+    expect(states.every(({ lines, isFirm }) => lines.length === 0 && !isFirm)).toBe(true);
   });
 
   it("says nothing about one untidy rep in a good set", () => {
@@ -222,9 +223,17 @@ describe("live form check", () => {
     expect(result.issues.map(({ id }) => id)).toContain("torso_swings");
     expect(states.find(({ softLines }) => softLines.length > 0)).toMatchObject({ reps: 0, fault: null, lines: [] });
     const shown = states.find(({ fault }) => fault !== null)!;
-    expect(shown).toMatchObject({ fault: "torso_swings", reps: 1 });
-    expect(shown.lines).toEqual(linesOf("torso_tilt", "left"));
+    expect(shown).toMatchObject({ fault: "torso_swings", reps: 1, isFirm: false, lines: [] });
+    expect(shown.softLines).toEqual(linesOf("torso_tilt", "left"));
     expect(states.find(({ cue }) => cue !== null)).toMatchObject({ cue: "torso_swings", reps: 1 });
+  });
+
+  it("becomes firm when a correction changes nothing, and at once when the mistake is big", () => {
+    const firmAt = (swing: number) =>
+      run("gym.barbell_curl", set(8, 3, (p) => curl(p, { torso: -swing * p })), 30).states.find(({ lines, isFirm }) => isFirm && lines.length > 0)?.reps;
+    expect(firmAt(22)).toBe(4);
+    expect(firmAt(40)).toBe(1);
+    expect(firmAt(6)).toBeUndefined();
   });
 
   it("notices when a mistake is gone and turns the body back to normal", () => {
@@ -238,6 +247,13 @@ describe("live form check", () => {
     expect(last).toMatchObject({ fault: null, lines: [] });
   });
 
+  it("keeps the wrong part coloured as long as the words about it are there", () => {
+    const { states } = run("gym.barbell_curl", set(8, 3, (p) => curl(p, { torso: -30 * p })), 30);
+    const told = states.filter(({ fault }) => fault !== null);
+    expect(told.length).toBeGreaterThan(5);
+    expect(told.every(({ lines, softLines }) => lines.length + softLines.length > 0)).toBe(true);
+  });
+
   it("colours only the arm that is wrong", () => {
     const raise = (p: number, top: number): Pose => ({ upperArm: mix(172, top, p), forearm: mix(172, top, p) });
     const { states, result } = run(
@@ -249,12 +265,10 @@ describe("live form check", () => {
       24,
     );
     const [, leftForearm] = linesOf("wrist_height", "left");
-    const red = states.filter(({ lines }) => lines.some(([, to]) => to === 16));
-    expect(red.length).toBeGreaterThan(5);
-    for (const { lines } of red) {
-      expect(lines).toEqual(expect.arrayContaining(linesOf("wrist_height", "right")));
-      expect(lines).not.toContainEqual(leftForearm);
-    }
+    const drawn = states.map(({ lines, softLines }) => [...lines, ...softLines]).filter((lines) => lines.some(([, to]) => to === 16));
+    const isWholeArm = (lines: typeof drawn[number]) => linesOf("wrist_height", "right").every((line) => lines.some((one) => `${one}` === `${line}`));
+    expect(drawn.filter(isWholeArm).length).toBeGreaterThan(5);
+    for (const lines of drawn) expect(lines).not.toContainEqual(leftForearm);
     expect(result.reps.counted).toBe(6);
     expect(result.issues.map(({ id }) => id)).toContain("above_shoulder");
     expect(result.marks).toEqual(Array(6).fill(false));

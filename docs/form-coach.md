@@ -78,13 +78,20 @@ The model finds one person per picture, so others are found by covering who is a
 
 - **Choice:** near, in the middle, completely in the picture, and standing, sitting or lying as the exercise begins
   (`START_POSES`). Somebody nearer who is in the middle of a movement is given 4 seconds to come back to the start.
-- Before the first rep everybody is compared again every 4 seconds. Then the choice is locked.
+  Whoever bends and stretches as this exercise does counts more than somebody who only stands there.
+- While nobody is ready everybody is compared again every 4 seconds. When the set runs the choice is locked.
+- **Locked for good** ("Locked on you"): after the first rep, after 4 seconds of a held position, or after a tap. From
+  then on nobody else is looked for until the set ends.
+- **Next sets of the workout** look for the same person first: same clothes, same place, same size (`Known`). Colours
+  alone are not enough, because about three in ten strangers wear similar ones. Forgotten when the workout is closed.
 - **Afterwards** the model sees only the surroundings of this person. Whoever steps in front is told apart by place, size,
   speed and the colour of the clothes; the picture where that happened is not used. A rep that was partly hidden is
   counted but not judged.
-- **Second thoughts:** if the set runs, others are in the picture and nothing was counted for 7 seconds, somebody else is
-  tried, at most three times.
-- **A tap** on the screen before the first rep says "this is me". It is never doubted.
+- **Second thoughts:** if the set runs, others are in the picture and nothing was counted for 5.5 seconds, everybody is
+  compared again, at most three times. If it is the same person the set simply goes on.
+- **A tap** on a person says "this is me", before or during the set. It is never doubted. If nobody is found there, the
+  choice is automatic again. On somebody else it starts the count anew; on oneself, beside everybody, or on a person
+  lost in a running set it does not.
 - Colours are compared on the device for the length of the set. No face is recognised and nothing is kept.
 
 ## Smooth
@@ -101,8 +108,15 @@ The model finds one person per picture, so others are found by covering who is a
   from 30 % of the reps on.
 - `EASY_TO_MISS`: mistakes that are reported when plain, but are also listed as something to mind.
 
-## Joints
+- **Gentle or firm:** `stop` mistakes, and others far beyond their limit, are shown in red with "Careful!" and spoken
+  firmly (`limits.ts`, `LiveState.isFirm`). Everything else that is worth a word is amber and friendly.
+- A set of fewer than 3 reps is not judged, except that a `stop` mistake called out in it is also in the result.
 
+## Body and joints
+
+- The whole body is covered with light (`body-suit.ts`). The wrong part turns amber or red, and its joints grow, so it is
+  not told by colour alone. A clean rep lights up green.
+- Corners close around the person like the lens of a camera when the choice is locked. With "less motion" nothing moves.
 - All joints are drawn, with hands, feet and head. A joint the model is unsure about is drawn faintly.
 - The joint that does the work shows its angle live. It turns green when the rep is deep enough. The result
   shows the typical smallest and largest angle (`SetResult.angle`).
@@ -205,12 +219,14 @@ Camera frames stay on the device. Only figures may be stored.
 - `neck_off_line` gave false alarms on a correct row and deadlift, so those exercises do not use it.
 - `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
-- **Languages:** Turkish, English, German, French, Spanish, Italian and Arabic have everything (`FULL_TEXT` in
-  `load-text.ts`). 25 more have every screen and voice line of the live coach and all mistakes (`LIVE_TEXT`): Portuguese,
-  Russian, Chinese, Hindi, Japanese, Korean, Indonesian, Dutch, Polish, Ukrainian, Swedish, Romanian, Czech, Danish,
-  Norwegian, Hungarian, Finnish, Greek, Bulgarian, Azerbaijani, Vietnamese, Thai, Malay, Persian and Hebrew. The
-  written guide of each exercise is still English there. The other 22 app languages show English. Nothing was checked by
-  native speakers.
+- **Languages:** all 54 app languages have every screen and voice line of the live coach and all mistakes. The lists are
+  in `load-text.ts`. The written guide of each exercise exists in 15 of them:
+  - `FULL_TEXT`: Turkish, English, German, French, Spanish, Italian, Arabic.
+  - `MACHINE_GUIDES`: Portuguese, Russian, Chinese, Hindi, Japanese, Korean, Indonesian, Dutch. Translated by a machine, and
+    the app says so above the guide. Their safety warnings were written by hand.
+  - `LIVE_TEXT`: the other 37 show the guide in English.
+
+  Nothing was checked by native speakers.
 
 ## Adding or changing things
 

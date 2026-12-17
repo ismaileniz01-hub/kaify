@@ -49,7 +49,7 @@ function Steps({ title, items, lang }: { title: string; items: string[]; lang: s
 }
 
 export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
-  const { instruction, text, lang, guideLang } = guide;
+  const { instruction, text, lang, guideLang, isMachineGuide } = guide;
   const { ui } = text;
   const exercise = text.exercises[instruction.textKey];
   const names = (ids: Instruction["muscles"]["main"]) => ids.map((id) => text.muscle[id]).join(", ");
@@ -123,6 +123,7 @@ export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
           ))}
         </ul>
       </details>
+      {isMachineGuide ? <p className="ink-meta">{ui.auto_translated}</p> : null}
     </div>
   );
 }

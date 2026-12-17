@@ -1,13 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
-import { Flame, SwitchCamera, TriangleAlert, Volume2, VolumeX, X } from "lucide-react";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
+import { Check, Flame, Lock, SwitchCamera, TriangleAlert, Volume2, VolumeX, Wand2, X } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { isRtlLang } from "@/lib/lang-context";
 import { clock } from "@/lib/training/workout-run";
 import { fill } from "@/lib/form-coach/load-text";
+import type { Known } from "@/lib/form-coach/focus";
 import { WORKS_ONE_SIDE } from "@/lib/form-coach/places";
 import type { Take } from "@/lib/form-coach/takes";
 import { createTalker } from "@/lib/form-coach/talk";
@@ -22,6 +23,8 @@ export type Series = {
   label: string;
   /** One voice for the whole workout. */
   sound: CoachVoice;
+  /** Who does this workout, remembered from set to set until it is closed. */
+  person: RefObject<Known | null>;
   /** Goes up when the next set has to start by itself. */
   go: number;
   /** Shown before the first set, for example the weight. */
@@ -53,10 +56,14 @@ const LINE_MS = 3_500;
 const TALK_MS = 400;
 /** "I cannot see you" and the like must last this long before they are shown and said. */
 const STEADY_MS = 700;
+/** While it is still open who of several people trains, the first choice may be somebody who walks by. */
+const UNSURE_STEADY_MS = 1_600;
 /** The same hint is not spoken again before this. */
 const SAY_AGAIN_MS = 9_000;
 /** From this many clean reps in a row on, the row is shown. */
 const STREAK_FROM = 3;
+/** Longer lines are written smaller. */
+const LONG_LINE = 72;
 
 /** A value once it has stayed the same for a moment, so nothing flashes up or is said for a blink. */
 function useSteady<T>(value: T, ms: number): T {
@@ -89,7 +96,8 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
     // A set that never began is not a set.
     if (isReps ? measured.reps.counted > 0 : measured.seconds > 2) series?.onSet(measured);
   };
-  const camera = useFormCamera(instruction, video, overlay, deliver, target);
+  const ownPerson = useRef<Known | null>(null);
+  const camera = useFormCamera(instruction, video, overlay, deliver, target, series?.person ?? ownPerson);
   const { live, stage } = camera;
 
   useEffect(() => {
@@ -111,7 +119,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
     : live.tooDark && live.phase === "waiting"
       ? "too_dark"
       : live.status;
-  const steadyNotice = useSteady(noticed, STEADY_MS);
+  const steadyNotice = useSteady(noticed, live?.isCrowded && !live.isSure ? UNSURE_STEADY_MS : STEADY_MS);
   // "Ready, begin" must not come late, and nothing old may stay.
   const notice = noticed === "begin" || noticed === null ? noticed : noticed === steadyNotice ? noticed : null;
   // "Move" alone leaves the question where to.
@@ -127,7 +135,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
     : notice === "lost" || notice === "move"
       ? { kind: "status", line: noticeLine }
       : wrong || hint
-        ? { kind: "wrong", line: wrong ? issues[wrong].cue : hint }
+        ? { kind: wrong && live.isFirm ? "firm" : "gentle", line: wrong ? issues[wrong].cue : hint }
         : live.praise
           ? { kind: "good", line: status.fixed }
           : notice
@@ -138,18 +146,31 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
                 ? { kind: "good", line: spoken }
                 : null;
 
-  const isWhoShown = live !== null && live.isCrowded && live.reps === 0;
+  const [touch, setTouch] = useState<{ x: number; y: number; id: number } | null>(null);
+  const said = useRef({ reps: 0, cueCount: 0, praiseCount: 0 });
+  const isSure = live?.isSure ?? false;
+  // Also when the person is lost in the middle of a set: a tap brings them back.
+  const isWhoShown = live !== null && live.isCrowded && (!isSure || notice === "lost");
+  // Said only before the set: later it would talk over the count.
+  useEffect(() => {
+    if (isSure && said.current.reps === 0 && live?.phase === "waiting") voice.current?.status(ui.locked);
+    // Once, at the moment it becomes sure.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isSure]);
+  const share = live === null ? null : target ? Math.min(1, reps / target) : !isReps && targetSeconds ? Math.min(1, live.seconds / targetSeconds) : null;
   const cue = live?.cue ?? null;
   const cueCount = live?.cueCount ?? 0;
   const praiseCount = live?.praiseCount ?? 0;
-  const said = useRef({ reps: 0, cueCount: 0, praiseCount: 0 });
   const [talker, setTalker] = useState(createTalker);
   useEffect(() => {
     const before = said.current;
     said.current = { reps, cueCount, praiseCount };
     // One line per moment, the most important one.
     const isCorrection = cue !== null && cueCount > before.cueCount;
-    if (isCorrection) voice.current?.correction(issues[cue].cue);
+    if (isCorrection) {
+      const line = issues[cue].cue;
+      voice.current?.correction(live?.isFirm ? `${ui.firm}! ${line}` : line, live?.isFirm ?? false);
+    }
     else if (reps > before.reps && milestone) voice.current?.status(status[milestone]);
     else if (praiseCount > before.praiseCount) voice.current?.status(status.fixed);
     else {
@@ -166,7 +187,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
   }, [isTimeUp, status, voice]);
 
   useEffect(() => {
-    if (hint) voice.current?.correction(hint);
+    if (hint) voice.current?.correction(hint, false);
   }, [hint, voice]);
 
   const told = useRef({ line: "", t: -Infinity });
@@ -223,12 +244,13 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
   /** Somebody else was chosen: a tap says who trains. */
   const tap = (event: MouseEvent<HTMLDivElement>) => {
     const picture = video.current;
-    if (!picture?.videoWidth || !live || live.reps > 0) return;
+    if (!picture?.videoWidth || !live) return;
     const frame = event.currentTarget.getBoundingClientRect();
     const scale = Math.min(frame.width / picture.videoWidth, frame.height / picture.videoHeight);
     const across = (event.clientX - frame.left - frame.width / 2) / (picture.videoWidth * scale);
     const down = (event.clientY - frame.top - frame.height / 2) / (picture.videoHeight * scale);
     if (Math.abs(across) > 0.5 || Math.abs(down) > 0.5) return;
+    setTouch({ x: event.clientX - frame.left, y: event.clientY - frame.top, id: event.timeStamp });
     camera.pick({ x: 0.5 + (camera.facing === "user" ? -across : across), y: 0.5 + down });
   };
 
@@ -285,38 +307,58 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
           {live ? (
             <>
               <div className="fc__tint" data-on={live.lines.length > 0} aria-hidden />
-              {target ? (
-                <div className="fc__bar" aria-hidden>
-                  <span style={{ transform: `scaleX(${Math.min(1, reps / target)})` }} />
-                </div>
-              ) : null}
-              <p className="fc__count" aria-hidden>
-                {isReps ? (
-                  <span key={live.reps} className="fc__pop">
-                    {live.reps}
-                  </span>
-                ) : (
-                  clock(live.seconds)
+              {touch ? <span key={touch.id} className="fc__touch" style={{ left: touch.x, top: touch.y }} onAnimationEnd={() => setTouch(null)} aria-hidden /> : null}
+              <div className="fc__dial" aria-hidden>
+                {share === null ? null : (
+                  <svg viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="45" pathLength="1" />
+                    {/* At zero the round end would still leave a dot. */}
+                    {share > 0 ? <circle cx="50" cy="50" r="45" pathLength="1" style={{ strokeDashoffset: 1 - share }} /> : null}
+                  </svg>
                 )}
-                {target ? <small>/{target}</small> : null}
-                {!isReps && targetSeconds ? <small>/{clock(targetSeconds)}</small> : null}
-              </p>
-              {isReps && live.cleanInARow >= STREAK_FROM ? (
-                <p className="fc__streak" aria-label={`${ui.clean_reps}: ${live.cleanInARow}`}>
-                  <Flame aria-hidden />
-                  <span key={live.cleanInARow} className="fc__pop">
-                    {live.cleanInARow}
+                <p className="fc__count" data-long={!isReps}>
+                  <span key={isReps ? live.reps : "clock"} className="fc__pop">
+                    {isReps ? live.reps : clock(live.seconds)}
                   </span>
+                  {target ? <small>/{target}</small> : null}
+                  {!isReps && targetSeconds ? <small>/{clock(targetSeconds)}</small> : null}
                 </p>
-              ) : null}
-              {isWhoShown ? <p className="fc__who">{status.one_person}</p> : null}
-              {!isWhoShown && live.checking && live.checking.can < live.checking.all ? (
-                <p className="fc__seen">{fill(ui.from_here, { n: live.checking.can, m: live.checking.all })}</p>
-              ) : null}
-              <p className="fc__message" role="status" data-kind={message?.kind}>
-                {message?.kind === "wrong" ? <TriangleAlert aria-hidden /> : null}
-                {message ? <span>{message.line}</span> : null}
-              </p>
+              </div>
+              <div className="fc__chips">
+                {isSure ? (
+                  <p className="fc__chip fc__chip--sure">
+                    <Lock aria-hidden />
+                    {ui.locked}
+                  </p>
+                ) : null}
+                {isReps && live.cleanInARow >= STREAK_FROM ? (
+                  <p className="fc__chip fc__chip--streak" aria-label={`${ui.clean_reps}: ${live.cleanInARow}`}>
+                    <Flame aria-hidden />
+                    <span key={live.cleanInARow} className="fc__pop">
+                      {live.cleanInARow}
+                    </span>
+                  </p>
+                ) : null}
+                {isWhoShown ? <p className="fc__chip fc__chip--text">{status.one_person}</p> : null}
+                {!isWhoShown && live.phase === "running" && live.checking && live.checking.can < live.checking.all ? (
+                  <p className="fc__chip fc__chip--text fc__chip--quiet">
+                    {fill(ui.from_here, { n: live.checking.can, m: live.checking.all })}
+                  </p>
+                ) : null}
+              </div>
+              <div className="fc__message" role="status" data-kind={message?.kind} data-long={(message?.line?.length ?? 0) > LONG_LINE}>
+                {message ? (
+                  <>
+                    {message.kind === "firm" ? <TriangleAlert aria-hidden /> : null}
+                    {message.kind === "gentle" ? <Wand2 aria-hidden /> : null}
+                    {message.kind === "good" ? <Check aria-hidden /> : null}
+                    <p>
+                      {message.kind === "firm" || message.kind === "gentle" ? <small>{ui[message.kind]}</small> : null}
+                      {message.line}
+                    </p>
+                  </>
+                ) : null}
+              </div>
             </>
           ) : null}
         </div>

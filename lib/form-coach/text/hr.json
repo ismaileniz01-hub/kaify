@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Priprema",
+  "movement": "Pokret",
+  "good_rep": "Dobro ponavljanje",
+  "breathing": "Disanje",
+  "tempo": "Tempo",
+  "main_muscles": "Glavni mišići",
+  "helper_muscles": "Pomoćni mišići",
+  "mistakes": "Česte greške",
+  "safety": "Sigurnost",
+  "easier": "Lakše",
+  "harder": "Teže",
+  "rules": "Pravila za svaku vježbu",
+  "not_checked": "Kamera ovo ne može provjeriti. Pazi na to sam(a).",
+  "cam_start": "Provjeri moju tehniku kamerom",
+  "timer_start": "Pokreni mjerač vremena",
+  "cam_trial": "Ovo je probna verzija i može pogriješiti. Ako nešto boli, stani, što god aplikacija rekla.",
+  "cam_private": "Video ostaje na tvom uređaju. Ne snima se i ne šalje.",
+  "cam_download": "Prvi put se preuzima oko 15 MB.",
+  "start": "Počni",
+  "finish": "Završi seriju",
+  "close": "Zatvori",
+  "reps": "Ponavljanja",
+  "time": "Vrijeme",
+  "clean_reps": "Čista ponavljanja",
+  "sound_on": "Zvuk uključen",
+  "sound_off": "Zvuk isključen",
+  "switch_camera": "Promijeni kameru",
+  "loading": "Kamera se priprema",
+  "result": "Tvoja serija",
+  "again": "Napravi još jednu seriju",
+  "use_reps": "Koristi ova ponavljanja",
+  "no_issues": "Nema grešaka u točkama koje je kamera mogla provjeriti.",
+  "no_permission": "Pristup kameri je isključen. Dopusti ga u postavkama i pokušaj ponovno.",
+  "no_camera": "Kamera se nije mogla otvoriti. Zatvori druge aplikacije koje je koriste i pokušaj ponovno.",
+  "load_failed": "Provjera tehnike nije se mogla pokrenuti. Provjeri vezu i pokušaj ponovno.",
+  "cam_red": "Male greške svijetle žuto, velike crveno. Čut ćeš i kako ih ispraviti.",
+  "rest": "Odmor",
+  "exact": "Preciznije praćenje",
+  "exact_hint": "Mirnije prati zglobove. Preuzima 31 MB, zato koristi Wi-Fi.",
+  "angle_elbow": "Kut lakta",
+  "angle_shoulder": "Kut ramena",
+  "angle_hip": "Kut kuka",
+  "angle_knee": "Kut koljena",
+  "set_of": "Serija {n}/{m}",
+  "next_set": "Sljedeća serija",
+  "next_exercise": "Sljedeća vježba",
+  "finish_exercise": "Završi vježbu",
+  "finish_workout": "Završi trening",
+  "finish_anyway": "Nedostaju neke serije. Svejedno završi",
+  "begin_exercise": "Počni",
+  "resume": "Nastavi",
+  "swap": "Zamijeni",
+  "instead_of": "Planirano: {name}",
+  "by_hand": "Radi bez kamere",
+  "by_camera": "Radi s kamerom",
+  "set_done": "Serija gotova",
+  "start_now": "Počni sada",
+  "more_rest": "+15 s",
+  "auto_next": "Sljedeća serija počinje sama nakon odmora.",
+  "weight": "Težina (kg)",
+  "more": "Više",
+  "less": "Manje",
+  "congrats": "Bravo!",
+  "all_sets": "Sve su serije gotove.",
+  "sets": "Serije",
+  "total_weight": "Ukupna težina",
+  "best": "Tvoja najbolja vježba",
+  "improve": "Za sljedeći put",
+  "verdict_perfect": "Odličan trening",
+  "verdict_strong": "Jak trening",
+  "verdict_good": "Dobar posao",
+  "verdict_started": "I početak se računa",
+  "verdict_perfect_why": "Sve serije su gotove, a ponavljanja su bila čista.",
+  "verdict_strong_why": "Sve serije su gotove. Sljedeći korak su čišća ponavljanja.",
+  "verdict_good_why": "Veći dio treninga je iza tebe.",
+  "verdict_started_why": "Danas je bilo kratko. Sljedeći put pokušaj s jednom serijom više.",
+  "sending": "Sažetak se šalje Alexu",
+  "sent": "Alex ima sažetak tvog treninga.",
+  "send_failed": "Sažetak nije spremljen. Provjeri vezu i pokušaj ponovno.",
+  "retry": "Pokušaj ponovno",
+  "ask_alex": "Razgovaraj s Alexom",
+  "done": "Gotovo",
+  "kept": "Trening ostaje na ovom uređaju. Možeš ga nastaviti kasnije danas.",
+  "from_here": "Odavde mogu provjeriti {n} od {m} točaka.",
+  "alex_draft": "Trening je gotov. Kako je prošao i što da sljedeći put promijenim?",
+  "cam_summary": "Nakon treninga Alex dobiva samo kratak sažetak: serije, ponavljanja, težinu i što ispraviti.",
+  "any_place": "Može i na drugom mjestu. Ako te ne vidim, reći ću ti.",
+  "replay_wrong": "Ovako je izgledalo.",
+  "replay_best": "Tvoje najčišće ponavljanje.",
+  "replay_note": "Crtež, ne video.",
+  "one_side": "Stavi ga na stranu ruke koja radi.",
+  "locked": "Pratim samo tebe",
+  "gentle": "Mala ispravka",
+  "firm": "Pazi",
+  "auto_translated": "Ovaj je tekst automatski preveden."
+ },
+ "rules": {
+  "warm_up": "Prvo napravi 1-2 serije zagrijavanja s malom težinom.",
+  "weight": "Odaberi težinu s kojom tehnika ostaje dobra do zadnjeg ponavljanja.",
+  "range": "Koristi najveći opseg pokreta koji možeš kontrolirati.",
+  "pain": "Odmah stani ako osjetiš oštru bol, utrnulost, vrtoglavicu ili bol u prsima.",
+  "pressure": "Ako imaš visok tlak ili problem sa srcem, nikad ne zadržavaj dah i prvo pitaj liječnika."
+ },
+ "breath": {
+  "push": "Izdahni dok guraš, a udahni dok se vraćaš.",
+  "pull": "Izdahni dok vučeš, a udahni dok se vraćaš.",
+  "effort": "Izdahni u teškom dijelu, a udahni dok se vraćaš.",
+  "steady": "Diši ravnomjerno. Ne zadržavaj dah.",
+  "brace": "Udahni i stegni trbuh prije ponavljanja. Izdahni nakon najteže točke."
+ },
+ "tempo": {
+  "controlled": "1-2 sekunde za teški dio, 2-3 sekunde za povratak.",
+  "jump": "Brzo gore, mekan doskok. Nađi ravnotežu prije sljedećeg ponavljanja.",
+  "hold": "Ostani miran. Stani kad se tehnika pokvari.",
+  "slow": "Polako i bez stajanja, 4-6 sekundi po ponavljanju.",
+  "rhythm": "Što brže možeš, dok kukovi i leđa miruju.",
+  "walk": "Kratki, jednaki koraci. Ne žuri.",
+  "climb": "Zastani nakon svakog koraka i nađi ravnotežu."
+ },
+ "view": {
+  "side": "Stavi mobitel sa strane, u visini kukova, na 2-3 metra.",
+  "front": "Stavi mobitel ispred sebe, u visini prsa, na 2-3 metra.",
+  "diagonal": "Stavi mobitel dijagonalno ispred sebe, u visini kukova, na 2-3 metra.",
+  "back": "Stavi mobitel iza sebe, u visini prsa, na 2-3 metra.",
+  "head": "Stavi mobitel iza glave, malo više od klupe, na 2 metra.",
+  "above": "Stavi mobitel na nešto visoko, tako da te gleda odozgo."
+ },
+ "level": {
+  "full": "Broji ponavljanja i provjerava tehniku.",
+  "partial": "Broji ponavljanja i provjerava dio tehnike.",
+  "count": "Broji ponavljanja te provjerava opseg i brzinu. Sprava skriva ostatak tijela.",
+  "timer": "Mjeri samo vrijeme. Kamera ne može ocijeniti ovu vježbu."
+ },
+ "status": {
+  "step_back": "Odmakni se dok se ne vidi cijelo tijelo.",
+  "too_dark": "Previše je mračno. Upali više svjetla.",
+  "one_person": "Pratim samo tebe. Ako sam odabrao nekoga drugog, dodirni sebe na ekranu.",
+  "hold_still": "Stoj mirno u početnom položaju.",
+  "begin": "Spremno. Možeš početi.",
+  "lost": "Ne vidim te dobro. Brojanje je pauzirano.",
+  "fixed": "To je to, ispravljeno. Samo tako nastavi.",
+  "last_two": "Još dva ponavljanja.",
+  "target": "Cilj je postignut. Možeš završiti seriju.",
+  "move": "Odavde te ne vidim dobro. Pomakni mobitel ili sebe."
+ },
+ "advice": {
+  "stop_and_check": "Stani ovdje. Popravi tehniku prije sljedeće serije.",
+  "lighten": "U sljedećoj seriji uzmi manju težinu.",
+  "fix_one_thing": "Zadrži težinu i u sljedećoj seriji radi na ovoj jednoj točki.",
+  "keep": "Dobra serija. Sljedeću napravi isto tako.",
+  "progress": "Čista serija. Sljedeću možeš malo otežati.",
+  "not_enough_data": "Kamera nije vidjela dovoljno da ocijeni ovu seriju."
+ },
+ "muscle": {
+  "chest": "Prsa",
+  "upper_chest": "Gornji dio prsa",
+  "lower_chest": "Donji dio prsa",
+  "front_delts": "Prednji dio ramena",
+  "side_delts": "Bočni dio ramena",
+  "rear_delts": "Stražnji dio ramena",
+  "shoulders": "Ramena",
+  "rotator_cuff": "Rotatorna manšeta",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Podlaktice",
+  "grip": "Stisak",
+  "lats": "Široki leđni mišići",
+  "mid_back": "Sredina leđa",
+  "upper_back": "Gornji dio leđa",
+  "traps": "Trapezi",
+  "lower_back": "Donji dio leđa",
+  "abs": "Trbušni mišići",
+  "obliques": "Bočni trbušni mišići",
+  "glutes": "Stražnjica",
+  "side_glutes": "Vanjski dio kukova",
+  "quads": "Prednji dio bedara",
+  "hamstrings": "Stražnji dio bedara",
+  "inner_thighs": "Unutarnji dio bedara",
+  "hip_flexors": "Pregibači kuka",
+  "calves": "Listovi",
+  "deep_calves": "Duboki mišić lista (soleus)",
+  "heart_lungs": "Srce i pluća",
+  "stabilizers": "Mišići za ravnotežu"
+ },
+ "talk": {
+  "good": [
+   "Jako dobro, baš tako.",
+   "Čisto ponavljanje, nastavi.",
+   "Tehnika izgleda dobro.",
+   "Odličan ritam.",
+   "To je to."
+  ],
+  "push": [
+   "Hajde, možeš ti to.",
+   "Ne staj, još malo.",
+   "Jako dobro ti ide, nastavi.",
+   "Još jedno, hajde."
+  ],
+  "grind": [
+   "Vidim da postaje teško. Dovrši.",
+   "Sporije, ali pod kontrolom. Nastavi.",
+   "Sad se računa. Ne staj."
+  ],
+  "half": [
+   "Na pola si puta, samo tako.",
+   "Pola je gotovo."
+  ],
+  "posture": [
+   "Drži se uspravno i stegni trbuh.",
+   "Diši, ne zadržavaj dah.",
+   "Opusti ramena.",
+   "Ne žuri na povratku."
+  ],
+  "extra": [
+   "Cilj je prijeđen, odlično.",
+   "Ovo je bonus.",
+   "Nastavi dok je tehnika dobra."
+  ],
+  "idle": [
+   "Nastavi kad možeš.",
+   "Udahni, pa još jedno."
+  ],
+  "hold": [
+   "Jako dobro, ostani miran.",
+   "Izdrži, dobro ide.",
+   "Još malo, možeš ti to."
+  ],
+  "rest": [
+   "Dobra serija. Sad se odmori.",
+   "Serija gotova. Dođi do daha.",
+   "Lijepo. Popij vode i odmori se."
+  ],
+  "rest_soon": [
+   "Još deset sekundi, pripremi se."
+  ],
+  "set_go": [
+   "Sljedeća serija. Zauzmi mjesto.",
+   "Odmor je gotov. Namjesti se."
+  ],
+  "last_set": [
+   "Zadnja serija. Daj sve od sebe.",
+   "Ovo je zadnja serija, hajde."
+  ],
+  "exercise_done": [
+   "Bravo, ova vježba je gotova.",
+   "Sve serije su gotove, bravo."
+  ],
+  "workout_done": [
+   "Bravo, trening je gotov. Odlično odrađeno."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Ne spuštaš se dovoljno nisko",
+   "why": "Nedostaje dio u kojem se mišić isteže.",
+   "cue": "Spusti se malo niže."
+  },
+  "partial_top": {
+   "what": "Staješ prerano",
+   "why": "Mišić se ne steže do kraja.",
+   "cue": "Završi pokret."
+  },
+  "partial_pull": {
+   "what": "Ne povlačiš dovoljno daleko",
+   "why": "Lopatice se ne spajaju.",
+   "cue": "Povuci malo dalje."
+  },
+  "heel_not_low": {
+   "what": "Pete se ne spuštaju dovoljno",
+   "why": "List se ne isteže, a taj je dio najvažniji.",
+   "cue": "Spusti pete još niže."
+  },
+  "no_full_stretch": {
+   "what": "Ne vraćaš se do kraja",
+   "why": "Nedostaje dio u kojem se mišić isteže.",
+   "cue": "Vrati se dok ruke ne budu ravne."
+  },
+  "arms_not_straight": {
+   "what": "Ruke se ne ispruže",
+   "why": "Nedostaje najteži dio pokreta.",
+   "cue": "Ispruži ruke do kraja."
+  },
+  "hips_not_open": {
+   "what": "Kukovi se ne otvaraju do kraja",
+   "why": "Stražnjica se ne steže do kraja.",
+   "cue": "Gurni kukove dalje i stegni stražnjicu."
+  },
+  "knee_drive_short": {
+   "what": "Koljeno ne dolazi dovoljno naprijed",
+   "why": "Trbušni mišići rade samo pola posla.",
+   "cue": "Privuci koljeno bliže prsima."
+  },
+  "holds_too_high": {
+   "what": "Držiš previsoko",
+   "why": "Bedra nose manje tereta.",
+   "cue": "Klizni malo niže."
+  },
+  "drops_fast": {
+   "what": "Vraćaš se prebrzo",
+   "why": "Mišići se odmaraju, a zglobovi nose teret.",
+   "cue": "Uspori na povratku."
+  },
+  "rushes": {
+   "what": "Krećeš se prebrzo",
+   "why": "Zamah radi umjesto mišića.",
+   "cue": "Uspori i zadrži kontrolu."
+  },
+  "no_pause": {
+   "what": "Ne zastaješ",
+   "why": "Mišić se ne steže do kraja.",
+   "cue": "Kratko zastani na kraju."
+  },
+  "bounces": {
+   "what": "Odbijaš šipku od prsa",
+   "why": "Gubiš kontrolu, a rebra primaju udarac.",
+   "cue": "Kratko zastani na prsima."
+  },
+  "hips_sag": {
+   "what": "Kukovi ti propadaju",
+   "why": "Teret nose donja leđa umjesto trbuha.",
+   "cue": "Stegni trbuh i podigni kukove."
+  },
+  "hips_high": {
+   "what": "Kukovi su previsoko",
+   "why": "Trbuh i prsa rade manje.",
+   "cue": "Spusti kukove u ravnu liniju."
+  },
+  "hips_drop": {
+   "what": "Kukovi ti padaju",
+   "why": "Teret prelazi s ramena na prsa.",
+   "cue": "Drži kukove visoko."
+  },
+  "body_breaks": {
+   "what": "Tijelo se lomi u kukovima",
+   "why": "Kukovi se njišu umjesto da leđa vuku.",
+   "cue": "Pomiči tijelo u jednom komadu."
+  },
+  "torso_swings": {
+   "what": "Njišeš gornji dio tijela",
+   "why": "Zamah diže težinu, a donja leđa trpe.",
+   "cue": "Drži tijelo mirno. Ako treba, uzmi manju težinu."
+  },
+  "torso_rises": {
+   "what": "Gornji dio tijela se diže",
+   "why": "Noge i donja leđa preuzimaju posao.",
+   "cue": "Zadrži kut gornjeg dijela tijela."
+  },
+  "torso_turns": {
+   "what": "Tijelo ti se okreće",
+   "why": "Okretanje zamjenjuje rad mišića.",
+   "cue": "Drži prsa i kukove ravno."
+  },
+  "leans_back": {
+   "what": "Naginješ se unatrag",
+   "why": "Donja leđa su stisnuta.",
+   "cue": "Stegni stražnjicu i trbuh i stoj uspravno."
+  },
+  "leans_sideways": {
+   "what": "Naginješ se u stranu",
+   "why": "Jedna strana leđa nosi teret.",
+   "cue": "Drži ramena u ravnini."
+  },
+  "chest_drops": {
+   "what": "Prsa ti padaju naprijed",
+   "why": "Teret prelazi na donja leđa.",
+   "cue": "Drži prsa gore."
+  },
+  "hips_rise_first": {
+   "what": "Kukovi se dižu prvi",
+   "why": "Leđa moraju sama dizati težinu.",
+   "cue": "Diži prsa i kukove zajedno."
+  },
+  "overextends_top": {
+   "what": "Na vrhu se naginješ unatrag",
+   "why": "Donja leđa su stisnuta.",
+   "cue": "Samo stoj uspravno. Ne naginji se unatrag."
+  },
+  "lifts_too_high": {
+   "what": "Dižeš previsoko",
+   "why": "Donja leđa su stisnuta.",
+   "cue": "Diži manje i zadrži kontrolu."
+  },
+  "hips_lift": {
+   "what": "Kukovi se odvajaju od podloge",
+   "why": "Donja leđa se izvijaju i nose teret.",
+   "cue": "Pritisni kukove uz podlogu."
+  },
+  "hips_move": {
+   "what": "Kukovi ti se miču",
+   "why": "Kukovi rade posao trbuha.",
+   "cue": "Drži kukove mirno i savij trbuh."
+  },
+  "leaves_pad": {
+   "what": "Odvajaš se od naslona",
+   "why": "Gubiš oslonac, a donja leđa pomažu.",
+   "cue": "Ostani pritisnut uz naslon."
+  },
+  "hip_bends": {
+   "what": "Kukovi ti se savijaju",
+   "why": "Trbuh gubi teret.",
+   "cue": "Drži tijelo u jednoj liniji."
+  },
+  "back_off_wall": {
+   "what": "Leđa se odvajaju od zida",
+   "why": "Gubiš oslonac.",
+   "cue": "Pritisni leđa uz zid."
+  },
+  "back_rounds": {
+   "what": "Leđa ti se zaobljuju",
+   "why": "Raste opterećenje kralježnice.",
+   "cue": "Stani, uzmi manju težinu i izravnaj leđa."
+  },
+  "back_arches": {
+   "what": "Donja leđa se izvijaju",
+   "why": "Teret nose donja leđa.",
+   "cue": "Stegni trbuh i povuci rebra dolje."
+  },
+  "low_back_lifts": {
+   "what": "Donja leđa se dižu s poda",
+   "why": "Mišići kuka vuku kralježnicu.",
+   "cue": "Pritisni donja leđa dolje i podigni noge."
+  },
+  "pelvis_tucks": {
+   "what": "Kukovi se odvajaju od sjedala",
+   "why": "Donja leđa se zaobljuju pod teretom.",
+   "cue": "Ne idi tako duboko."
+  },
+  "elbows_flare": {
+   "what": "Laktovi su ti predaleko",
+   "why": "Ramena nose više tereta.",
+   "cue": "Približi laktove tijelu."
+  },
+  "elbows_drop": {
+   "what": "Laktovi ti padaju",
+   "why": "Pretvara se u obično veslanje.",
+   "cue": "Drži laktove u visini ramena."
+  },
+  "elbow_bends": {
+   "what": "Kut laktova se mijenja",
+   "why": "Ruke preuzimaju posao.",
+   "cue": "Zadrži isti kut u laktovima."
+  },
+  "elbow_drifts": {
+   "what": "Nadlaktice se miču",
+   "why": "Ramena preuzimaju posao.",
+   "cue": "Drži nadlaktice mirno."
+  },
+  "arm_leaves_pad": {
+   "what": "Nadlaktica se odvaja od podloge",
+   "why": "Pomažu rame i leđa.",
+   "cue": "Pritisni nadlakticu uz podlogu."
+  },
+  "arms_bend": {
+   "what": "Ruke ti se savijaju",
+   "why": "Vuče biceps umjesto trapeza.",
+   "cue": "Drži ruke ravno."
+  },
+  "shrugs": {
+   "what": "Ramena se dižu prema ušima",
+   "why": "Mišići vrata preuzimaju posao.",
+   "cue": "Povuci ramena dolje, dalje od ušiju."
+  },
+  "above_shoulder": {
+   "what": "Dižeš iznad visine ramena",
+   "why": "U zglobu ramena ima manje mjesta.",
+   "cue": "Stani u visini ramena."
+  },
+  "hand_above_elbow": {
+   "what": "Šake su više od laktova",
+   "why": "Teret prelazi na prednji dio ramena.",
+   "cue": "Vodi pokret laktovima."
+  },
+  "shoulder_too_deep": {
+   "what": "Ideš preduboko",
+   "why": "Prednji dio ramena se previše isteže.",
+   "cue": "Ne spuštaj se tako nisko."
+  },
+  "arms_too_far_back": {
+   "what": "Ruke idu predaleko unatrag",
+   "why": "Prednji dio ramena se previše isteže.",
+   "cue": "Stani u razini ramena."
+  },
+  "uneven_arms": {
+   "what": "Ruke nisu jednake",
+   "why": "Jedna strana radi više.",
+   "cue": "Pomiči obje ruke zajedno."
+  },
+  "support_arm_bends": {
+   "what": "Potporna ruka se savija",
+   "why": "Pretvara se u običan sklek.",
+   "cue": "Ispruži drugu ruku."
+  },
+  "hands_too_far_up": {
+   "what": "Šake su previše naprijed",
+   "why": "Trpe ramena i zapešća.",
+   "cue": "Stavi šake ispod prsa."
+  },
+  "hands_too_narrow": {
+   "what": "Šake su preblizu jedna drugoj",
+   "why": "Trpe zapešća i laktovi.",
+   "cue": "Razmakni šake na širinu ramena."
+  },
+  "shoulders_behind_hands": {
+   "what": "Ramena nisu iznad šaka",
+   "why": "Ramena gube teret.",
+   "cue": "Dovedi ramena iznad šaka."
+  },
+  "pulls_too_high": {
+   "what": "Vučeš previsoko",
+   "why": "Rade vrat i ruke umjesto leđa.",
+   "cue": "Vuci laktove prema kukovima."
+  },
+  "bar_too_high": {
+   "what": "Šipka se spušta previsoko",
+   "why": "Trpi prednji dio ramena.",
+   "cue": "Spusti šipku na donji dio prsa."
+  },
+  "bar_drifts": {
+   "what": "Težina se udaljava od tijela",
+   "why": "Raste opterećenje leđa i ramena.",
+   "cue": "Drži težinu uz tijelo."
+  },
+  "behind_neck": {
+   "what": "Vučeš iza vrata",
+   "why": "Ramena i vrat su u opasnosti.",
+   "cue": "Vuci prema gornjim prsima, ispred sebe."
+  },
+  "arms_swing": {
+   "what": "Mašeš rukama",
+   "why": "Ruke stvaraju zamah, a trbuh se odmara.",
+   "cue": "Drži ruke mirno."
+  },
+  "arms_only": {
+   "what": "Miču se samo ruke",
+   "why": "Bočni trbušni mišići ne rade.",
+   "cue": "Okreći i ramena."
+  },
+  "rotation_missing": {
+   "what": "Ne dovršavaš okret",
+   "why": "Dio ramena ne radi.",
+   "cue": "Okreni šake do kraja."
+  },
+  "rolls_shoulders": {
+   "what": "Kružiš ramenima",
+   "why": "Zglob se tare bez ikakve koristi.",
+   "cue": "Diži ravno gore."
+  },
+  "shoulders_forward": {
+   "what": "Ramena ti padaju naprijed",
+   "why": "Prsa i gornja leđa gube napetost.",
+   "cue": "Podigni prsa i drži ramena natrag."
+  },
+  "wrist_bends": {
+   "what": "Zapešća se savijaju unatrag",
+   "why": "Zapešća trpe.",
+   "cue": "Drži zapešća ravno."
+  },
+  "forearm_tilts": {
+   "what": "Laktovi nisu ispod zapešća",
+   "why": "Teret vuče laktove i ramena u stranu.",
+   "cue": "Drži laktove ispod zapešća."
+  },
+  "forearm_lifts": {
+   "what": "Podlaktica ti se diže",
+   "why": "Nadlaktica pomaže.",
+   "cue": "Drži podlakticu dolje."
+  },
+  "hands_touch_floor": {
+   "what": "Šake dodiruju pod",
+   "why": "Mišići se odmaraju.",
+   "cue": "Drži šake iznad poda."
+  },
+  "weights_clash": {
+   "what": "Bučice se sudaraju",
+   "why": "Možeš izgubiti kontrolu.",
+   "cue": "Stani tik prije dodira."
+  },
+  "weak_pinch": {
+   "what": "Držiš dlanom",
+   "why": "Prsti i palac ne rade.",
+   "cue": "Stisni vrhovima prstiju i koristi sve prste."
+  },
+  "neck_off_line": {
+   "what": "Glava nije u liniji",
+   "why": "Vrat trpi.",
+   "cue": "Drži vrat dug, u liniji s leđima."
+  },
+  "pulls_neck": {
+   "what": "Povlačiš vrat",
+   "why": "Vrat trpi.",
+   "cue": "Ostavi razmak između brade i prsa."
+  },
+  "knees_cave": {
+   "what": "Koljena padaju prema unutra",
+   "why": "Koljeno je opterećeno sa strane.",
+   "cue": "Guraj koljena van, u smjeru prstiju."
+  },
+  "knee_caves": {
+   "what": "Koljeno pada prema unutra",
+   "why": "Koljeno je opterećeno sa strane.",
+   "cue": "Drži koljeno u smjeru prstiju."
+  },
+  "knees_past_toes": {
+   "what": "Koljena su previše naprijed",
+   "why": "Prednji dio koljena trpi veći pritisak.",
+   "cue": "Pomakni stopala malo naprijed."
+  },
+  "knee_locks": {
+   "what": "Zaključavaš koljena",
+   "why": "Teret prelazi s mišića na zglob.",
+   "cue": "Drži koljena blago savijena."
+  },
+  "knee_angle_changes": {
+   "what": "Koljena se previše savijaju",
+   "why": "Pretvara se u čučanj.",
+   "cue": "Drži koljena mirno i guraj kukove unatrag."
+  },
+  "knees_bend": {
+   "what": "Koljena ti se savijaju",
+   "why": "Bedra preuzimaju posao.",
+   "cue": "Drži noge ravno."
+  },
+  "support_leg_bends": {
+   "what": "Druga noga se savija",
+   "why": "Gubiš istezanje i ravnotežu.",
+   "cue": "Drži drugu nogu ravno."
+  },
+  "heels_lift": {
+   "what": "Pete ti se dižu",
+   "why": "Padaš naprijed, a koljena nose teret.",
+   "cue": "Pritisni pete u pod."
+  },
+  "stiff_landing": {
+   "what": "Doskačeš ukočenim nogama",
+   "why": "Udarac primaju zglobovi.",
+   "cue": "Savij koljena i meko doskoči."
+  },
+  "step_length_off": {
+   "what": "Duljina koraka nije dobra",
+   "why": "Kratak korak opterećuje koljeno, a dug prepone.",
+   "cue": "Prilagodi korak."
+  },
+  "stance_too_wide": {
+   "what": "Stopala su preširoko",
+   "why": "Trpe prepone i kukovi.",
+   "cue": "Malo približi stopala."
+  },
+  "kicks_too_big": {
+   "what": "Zamasi su preveliki",
+   "why": "Donja leđa se počinju micati.",
+   "cue": "Radi manje zamahe."
+  },
+  "hips_far_from_bench": {
+   "what": "Kukovi se udaljavaju od klupe",
+   "why": "Ramena idu previše unatrag.",
+   "cue": "Ostani blizu klupe."
+  },
+  "no_hip_curl": {
+   "what": "Miču se samo noge",
+   "why": "Mišići kuka rade posao trbuha.",
+   "cue": "Na vrhu podvij kukove prema gore."
+  },
+  "step_too_crossed": {
+   "what": "Prekrižiš nogu predaleko",
+   "why": "Koljeno i kuk se uvijaju.",
+   "cue": "Prekriži malo manje."
+  },
+  "feet_too_early": {
+   "what": "Stopala se miču prerano",
+   "why": "Težina dođe na ramena prije nego što su ruke spremne.",
+   "cue": "Prvo se odgurni, pa pomakni stopala."
+  },
+  "lifts_with_back": {
+   "what": "Dižeš leđima",
+   "why": "Donja leđa su naglo opterećena.",
+   "cue": "Savij koljena i diži nogama."
+  },
+  "too_heavy": {
+   "what": "Težina je prevelika",
+   "why": "Trpi tetiva na vanjskoj strani lakta.",
+   "cue": "Odaberi manju težinu."
+  }
+ },
+ "exercises": {}
+}

@@ -35,7 +35,7 @@
   "no_permission": "Camera este oprită. Permite accesul din setări și încearcă din nou.",
   "no_camera": "Camera nu a putut fi deschisă. Închide alte aplicații care o folosesc și încearcă din nou.",
   "load_failed": "Verificarea tehnicii nu a pornit. Verifică conexiunea și încearcă din nou.",
-  "cam_red": "Când ceva nu e bine, partea aceea devine roșie și auzi cum să corectezi.",
+  "cam_red": "Greșelile mici se aprind galben, cele mari roșu. Auzi și cum să le corectezi.",
   "rest": "Pauză",
   "exact": "Urmărire mai precisă",
   "exact_hint": "Urmărește articulațiile mai stabil. Descarcă 31 MB, așa că folosește Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Așa ai făcut.",
   "replay_best": "Cea mai curată repetare a ta.",
   "replay_note": "Un desen, nu un video.",
-  "one_side": "Pune-l pe partea brațului care lucrează."
+  "one_side": "Pune-l pe partea brațului care lucrează.",
+  "locked": "Te urmăresc doar pe tine",
+  "gentle": "Mică corectare",
+  "firm": "Atenție",
+  "auto_translated": "Acest text a fost tradus automat."
  },
  "rules": {
   "warm_up": "Fă întâi 1-2 serii de încălzire cu greutate mică.",

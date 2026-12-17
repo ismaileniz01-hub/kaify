@@ -1,4 +1,4 @@
-import type { Spot } from "./focus";
+import type { Known, Spot } from "./focus";
 import { loadPoseReader } from "./pose";
 import { readWith, type ModelSize, type ModelWish, type PoseNeeds, type PoseReader, type Reading } from "./pose-reader";
 import type { StartPose } from "./start-poses";
@@ -9,8 +9,9 @@ export type Order =
   | { do: "read"; picture: ImageBitmap; t: number }
   | { do: "lock" }
   | { do: "doubt" }
-  | { do: "pick"; spot: Spot }
-  | { do: "reset"; start: StartPose | null };
+  | { do: "confirm" }
+  | { do: "pick"; spot: Spot; isRunning: boolean }
+  | { do: "reset"; start: StartPose | null; known: Known | null };
 
 export type Answer = { is: "loaded"; size: ModelSize } | { is: "read"; reading: Reading } | { is: "failed"; why: string };
 
@@ -29,8 +30,9 @@ addEventListener("message", async ({ data }: MessageEvent<Order>) => {
       if (reading) answer({ is: "read", reading });
     } else if (data.do === "lock") reader?.lock();
     else if (data.do === "doubt") reader?.doubt();
-    else if (data.do === "pick") reader?.pick(data.spot);
-    else reader?.reset(data.start);
+    else if (data.do === "pick") reader?.pick(data.spot, data.isRunning);
+    else if (data.do === "confirm") reader?.confirm();
+    else reader?.reset(data.start, data.known);
   } catch (error) {
     answer({ is: "failed", why: String(error) });
   }

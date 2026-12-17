@@ -35,7 +35,7 @@
   "no_permission": "Der Kamerazugriff ist aus. Erlaube ihn in den Einstellungen und versuch es noch einmal.",
   "no_camera": "Die Kamera ließ sich nicht öffnen. Schließ andere Apps, die sie nutzen, und versuch es noch einmal.",
   "load_failed": "Die Prüfung konnte nicht starten. Prüf deine Verbindung und versuch es noch einmal.",
-  "cam_red": "Wenn etwas nicht stimmt, wird die Stelle rot und du hörst, wie du es korrigierst.",
+  "cam_red": "Kleine Fehler leuchten gelb, große rot. Du hörst auch, wie du sie korrigierst.",
   "rest": "Pause",
   "exact": "Genauere Erkennung",
   "exact_hint": "Verfolgt deine Gelenke ruhiger. Lädt 31 MB herunter, nutze WLAN.",
@@ -90,7 +90,11 @@
   "replay_wrong": "So hast du es gemacht.",
   "replay_best": "Deine sauberste Wiederholung.",
   "replay_note": "Eine Zeichnung, kein Video.",
-  "one_side": "Stell es auf die Seite des arbeitenden Arms."
+  "one_side": "Stell es auf die Seite des arbeitenden Arms.",
+  "locked": "Ich folge nur dir",
+  "gentle": "Kleine Korrektur",
+  "firm": "Achtung",
+  "auto_translated": "Dieser Text wurde automatisch übersetzt."
  },
  "rules": {
   "warm_up": "Mach zuerst 1-2 Aufwärmsätze mit leichtem Gewicht.",

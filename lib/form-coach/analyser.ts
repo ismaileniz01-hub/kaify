@@ -6,7 +6,7 @@ import {
   type Frame, type Place, type Point, type Scene, type Side,
 } from "./frame";
 import { SESSION_RULES, landmarksOf, type Check, type Instruction } from "./instruction";
-import { isBroken, isBrokenNow, isOutside, type BySignal } from "./limits";
+import { farther, isBroken, isBrokenNow, isOutside, type BySignal } from "./limits";
 import { createRepCounter, type Rep } from "./rep-counter";
 import { summarizeSet } from "./result";
 import { SIGNALS } from "./signals";
@@ -25,9 +25,11 @@ export type LiveState = {
   seconds: number;
   /** The mistake to show now; it stays a moment so it can be read. Only mistakes that came back, or dangerous ones. */
   fault: IssueId | null;
-  /** The parts of the body to draw in red. */
+  /** Is `fault`, or the spoken correction, a big or dangerous mistake, or one that stays? Otherwise it is told gently. */
+  isFirm: boolean;
+  /** The parts of the body to draw in red: big or dangerous mistakes. */
   lines: Line[];
-  /** Parts where something was off for the first time. Drawn softly and without a word: everybody has one untidy rep. */
+  /** Small mistakes. The first time they come without a word: everybody has one untidy rep. */
   softLines: Line[];
   /** The correction to speak, and a number that changes each time it must be spoken again. */
   cue: IssueId | null;
@@ -57,7 +59,8 @@ export type LivePose = {
 type Values = Partial<Record<SignalId, number | null>>;
 type Sample = { t: number; hip: Point | null; shape: Shape; values: Record<Side, Values>; /** 0 at the start of a rep, 1 at the turn. */ progress: Record<Side, number | null> };
 type Seen = { found: IssueId[]; unseen: IssueId[] };
-type Shown = { linesUntil: number; textUntil: number; lines: Line[]; isSure: boolean };
+type Found = { id: IssueId; lines: Line[]; at: number; /** In how many reps in a row it was seen, this one included. */ repeats: number; isFar: boolean; linesMs?: number };
+type Shown = { linesUntil: number; textUntil: number; lines: Line[]; isSure: boolean; isFirm: boolean };
 
 /** After this long without all points, the set may start with the points it cannot do without. */
 const STRICT_MS = 4_000;
@@ -210,6 +213,7 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
   let pending: { rep: Rep; side: Side; at: number } | null = null;
   let streak: Partial<Record<IssueId, number>> = {};
   let cue: IssueId | null = null;
+  let isCueFirm = false;
   let cueCount = 0;
   let lastCueAt = -Infinity;
   let praiseCount = 0;
@@ -245,22 +249,25 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
   const severityOf = (id: IssueId) => checks.find((check) => check.id === id)?.severity ?? "fix";
   const worstFirst = (a: IssueId, b: IssueId) => SEVERITY_ORDER[severityOf(a)] - SEVERITY_ORDER[severityOf(b)];
 
-  /** Shows a mistake at once. `repeats` is in how many reps in a row it was seen, this one included. */
-  function point(id: IssueId, lines: Line[], at: number, repeats: number, linesMs = LINES_MS) {
+  /** Shows a mistake at once. */
+  function point({ id, lines, at, repeats, isFar, linesMs = LINES_MS }: Found) {
     const before = shown.get(id);
     const severity = severityOf(id);
     const isSure = severity === "stop" || repeats >= rules.repsBeforeCue || (before?.isSure ?? false);
+    const isFirm = severity === "stop" || (isSure && severity === "fix" && (isFar || repeats >= rules.repsBeforeFirm)) || (before?.isFirm ?? false);
     shown.set(id, {
       isSure,
+      isFirm,
       linesUntil: Math.max(before?.linesUntil ?? 0, at + linesMs),
       textUntil: at + TEXT_MS,
-      lines: before && before.linesUntil > at ? mergeLines(before.lines, lines) : lines,
+      lines: before && (before.linesUntil > at || lines.length === 0) ? mergeLines(before.lines, lines) : lines,
     });
     // One mistake at a time is enough to think about, so a spoken one is not talked over.
     const quiet = severity === "tip" ? rules.secondsBetweenTips : rules.secondsBetweenCues;
     const isUrgent = severity === "stop" && cue !== id;
     if (!isUrgent && (repeats < rules.repsBeforeCue || at - lastCueAt < quiet * 1000)) return;
     cue = id;
+    isCueFirm = isFirm;
     cueCount += 1;
     lastCueAt = at;
   }
@@ -312,6 +319,7 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
     const result: Seen = { found: [], unseen: [] };
     wrongNow = [];
     let wrongLimbs: Side[] = [];
+    let isFar = false;
     const toStart = rule?.effort === "toStart";
     const halves = rep && {
       out: [rep.from, rep.turnFrom] as const,
@@ -353,13 +361,17 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
         if (points.length < 3 || points.length < inside.length * READABLE) return [];
         const isWrong = isBroken(detect, points);
         if (isWrong) wrongLimbs.push(limb);
+        isFar ||= isWrong && isBroken(farther(detect), points);
         return [isWrong];
       });
       return verdicts.length === 0 ? null : verdicts.includes(true);
     };
     for (const check of checks) {
       wrongLimbs = [];
-      const verdict = wrong(check);
+      isFar = false;
+      // A danger that was already called out stays a mistake of this rep, even if it was hidden afterwards.
+      const wasCalled = check.severity === "stop" && (drawnAt.get(check.id) ?? -Infinity) >= from;
+      const verdict = wrong(check) ?? (wasCalled || null);
       if (verdict === null) result.unseen.push(check.id);
       if (!verdict) continue;
       result.found.push(check.id);
@@ -371,7 +383,10 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
       const isNews = (drawnAt.get(check.id) ?? -Infinity) < from;
       const lines = signal ? mergeLines(...limbs.map((limb) => linesOf(signal, limb))) : [];
       wrongNow.push({ id: check.id, lines });
-      point(check.id, isNews ? lines : [], now, (streak[check.id] ?? 0) + 1, !isNews ? 0 : streak[check.id] ? AGAIN_MS : TEXT_MS);
+      point({
+        id: check.id, lines: isNews ? lines : [], at: now, repeats: (streak[check.id] ?? 0) + 1, isFar,
+        linesMs: !isNews ? 0 : streak[check.id] ? AGAIN_MS : TEXT_MS,
+      });
     }
     return result;
   }
@@ -414,7 +429,7 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
           // Without reps "again" means that it simply goes on.
           drawnAt.set(id, t);
           const repeats = isReps ? (streak[id] ?? 0) + 1 : lasted >= rules.repsBeforeCue * UNIT_MS ? rules.repsBeforeCue : 1;
-          point(id, linesOf(detect.shows ?? detect.signal, limb), t, repeats);
+          point({ id, lines: linesOf(detect.shows ?? detect.signal, limb), at: t, repeats, isFar: isBrokenNow(farther(detect), values) });
         }
       }
     }
@@ -748,19 +763,22 @@ export function createSetAnalyser(instruction: Instruction, plannedReps = 0) {
   const state = (): LiveState => {
     for (const [id, mark] of shown) if (mark.textUntil < now && mark.linesUntil < now) shown.delete(id);
     const tooShort = shortInARow >= rules.repsBeforeCue;
-    const drawn = [...shown.values()].filter((mark) => mark.linesUntil >= now);
-    const red = drawn.filter((mark) => mark.isSure).map((mark) => mark.lines);
-    if (tooShort && mainSignal && shortLinesUntil >= now) red.push(linesOf(mainSignal, near));
     const recent = [...shown].filter(([, mark]) => mark.isSure && mark.textUntil >= now).map(([id]) => id);
+    const fault = recent.sort(worstFirst)[0] ?? null;
+    // The part that the words are about stays coloured as long as they are there.
+    const drawn = [...shown].filter(([id, mark]) => mark.linesUntil >= now || id === fault).map(([, mark]) => mark);
+    const soft = drawn.filter((mark) => !mark.isFirm).map((mark) => mark.lines);
+    if (tooShort && mainSignal && shortLinesUntil >= now) soft.push(linesOf(mainSignal, near));
     return {
       phase,
       // Whoever is already in the middle of the set need not be told to begin.
       status: status === "begin" && reps.length > 0 ? null : status,
       reps: reps.length,
       seconds: phase === "waiting" ? 0 : Math.round(isReps ? (now - startedAt) / 1000 : heldMs / 1000),
-      fault: recent.sort(worstFirst)[0] ?? null,
-      lines: mergeLines(...red),
-      softLines: mergeLines(...drawn.filter((mark) => !mark.isSure).map((mark) => mark.lines)),
+      fault,
+      isFirm: fault ? shown.get(fault)!.isFirm : cue !== null && isCueFirm,
+      lines: mergeLines(...drawn.filter((mark) => mark.isFirm).map((mark) => mark.lines)),
+      softLines: mergeLines(...soft),
       cue,
       cueCount,
       praiseCount,

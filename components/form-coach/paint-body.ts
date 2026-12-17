@@ -3,19 +3,9 @@ import type { Line } from "@/lib/form-coach/body-lines";
 import type { Box } from "@/lib/form-coach/focus";
 import type { Point } from "@/lib/form-coach/frame";
 import { SESSION_RULES } from "@/lib/form-coach/instruction";
+import { createSuit, css, withMiddles, type Color, type Spot } from "./body-suit";
 
-/** Points between two others, added behind the body points. */
-export const NECK = 35;
-export const HEAD = 36;
-export const BONES: Line[] = [
-  [11, 12], [11, 23], [12, 24], [23, 24],
-  [11, 13], [13, 15], [15, 33], [12, 14], [14, 16], [16, 34],
-  [23, 25], [25, 27], [27, 29], [29, 31], [31, 27], [24, 26], [26, 28], [28, 30], [30, 32], [32, 28],
-  [NECK, HEAD],
-];
 const JOINTS = [11, 12, 13, 14, 15, 16, 23, 24, 25, 26, 27, 28];
-const SMALL_JOINTS = [29, 30, 31, 32, 33, 34];
-const HEAD_SIZE = 0.5;
 /** A joint the model is not sure about is drawn faintly, one it only guesses is not drawn. */
 const GUESSED = 0.3;
 /** One of these draws the path of the weight: the one that travels the most. */
@@ -25,11 +15,17 @@ const TRACE_MS = 1_100;
 const TRACE_MIN = 0.06;
 const PULSE_MS = 600;
 const FRAME_FADE_MS = 700;
+/** The light that runs over the body when the set begins: "I have got you". */
+const SWEEP_MS = 1_100;
+/** The frame closes around the person like the lens of a camera when it is sure who trains here. */
+const SNAP_MS = 380;
+const SNAP_SHOWN_MS = 1_100;
+const FRAME_GAP = 22;
 
-type Color = readonly [number, number, number];
-const CALM: Color = [94, 234, 212];
-const WRONG: Color = [255, 77, 79];
-const UNTIDY: Color = [255, 190, 80];
+export const SUIT_TOP: Color = [167, 139, 250];
+export const CALM: Color = [94, 234, 212];
+export const WRONG: Color = [255, 77, 79];
+export const UNTIDY: Color = [255, 190, 80];
 const REACHED: Color = [74, 222, 128];
 
 /** Everything that is drawn over one picture. */
@@ -39,6 +35,8 @@ export type Scene = {
   /** 0-1: how much of the wait for a still body is over. */
   ready: number;
   isRunning: boolean;
+  /** Only this person is followed from now on. */
+  isSure: boolean;
   reps: number;
   wrong: Line[];
   /** Untidy for the first time. */
@@ -51,23 +49,19 @@ export type Scene = {
   isCalm: boolean;
 };
 
-const css = (color: Color, alpha = 1) => `rgb(${color.join(" ")} / ${alpha})`;
 const blend = (from: Color, to: Color, share: number) =>
   [0, 1, 2].map((i) => Math.round(from[i] + (to[i] - from[i]) * share)) as [number, number, number];
 const keyOf = ([a, b]: Line) => (a < b ? `${a}-${b}` : `${b}-${a}`);
-const middle = (a: Point, b: Point): Point => ({
-  x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2, v: Math.max(a.v, b.v),
-});
-const isBone = new Set(BONES.map(keyOf));
 /** Moves `from` towards `to`, at the same speed however many pictures per second are drawn. */
 const ease = (from: number, to: number, ms: number, halfMs: number) => to + (from - to) * 0.5 ** (ms / halfMs);
 
 /**
- * Draws the followed body: bones, joints, the path of the weight and the angle of the joint that does the
- * work. The wrong part fades to thicker red lines and larger joints, so it is not told by colour alone.
+ * Covers the followed body with light and draws its joints, the path of the weight and the angle of the joint that does
+ * the work. A wrong part glows in another colour and its joints grow, so it is not told by colour alone.
  */
 export function createPainter() {
-  const heat = new Map(BONES.map((line) => [keyOf(line), { line, value: 0, warmth: 0 }]));
+  /** Parts that are or were wrong, and how strongly they still glow. */
+  const heat = new Map<string, { line: Line; value: number; warmth: number }>();
   let shownDegrees: number | null = null;
   let last = 0;
   let traces: Array<{ t: number; points: Array<{ x: number; y: number }> }> = [];
@@ -76,7 +70,9 @@ export function createPainter() {
   let reps = 0;
   let pulseAt = -Infinity;
   let startedAt: number | null = null;
+  let sureAt: number | null = null;
   let ready = 0;
+  const suit = createSuit();
 
   return (canvas: HTMLCanvasElement, video: HTMLVideoElement, scene: Scene) => {
     const { main, now, isRunning, isMirrored, isCalm } = scene;
@@ -87,7 +83,9 @@ export function createPainter() {
     const context = canvas.getContext("2d");
     if (!context) return;
     context.clearRect(0, 0, canvas.width, canvas.height);
-    if (isRunning) startedAt ??= now;
+    // Somebody else was chosen: the set begins anew.
+    startedAt = isRunning ? (startedAt ?? now) : null;
+    sureAt = scene.isSure && scene.points ? (sureAt ?? now) : scene.isSure ? sureAt : null;
     if (scene.reps > reps) pulseAt = now;
     reps = scene.reps;
     ready = scene.ready > ready ? ease(ready, scene.ready, ms, 60) : scene.ready;
@@ -101,76 +99,72 @@ export function createPainter() {
     context.lineCap = context.lineJoin = "round";
     // Same thickness on the screen for wide and tall pictures.
     const pixel = Math.max(canvas.width / (canvas.clientWidth || canvas.width), canvas.height / (canvas.clientHeight || canvas.height));
-    const points = [...scene.points];
-    points[NECK] = middle(points[11], points[12]);
-    points[HEAD] = middle(points[7], points[8]);
     const at = (p: Point) => ({ x: p.x * canvas.height, y: (1 - p.y) * canvas.height });
-    const sureness = (p: Point) => (p.v >= SESSION_RULES.minLandmarkConfidence ? 1 : p.v >= GUESSED ? 0.35 : 0);
+    const { points } = scene;
+    const spots: Spot[] = withMiddles(points.map((p) => ({ ...at(p), v: p.v })));
+    const sureness = (p: { v: number }) => (p.v >= SESSION_RULES.minLandmarkConfidence ? 1 : p.v >= GUESSED ? 0.35 : 0);
 
     const sinceStart = startedAt === null ? 0 : now - startedAt;
-    if (sinceStart < FRAME_FADE_MS) corners(context, points.filter((p) => sureness(p) > 0).map(at), pixel, sinceStart / FRAME_FADE_MS);
+    const sinceSure = sureAt === null ? Infinity : now - sureAt;
+    const seen = points.filter((p) => sureness(p) > 0).map(at);
+    if (sinceSure < SNAP_SHOWN_MS) {
+      const open = isCalm ? 0 : (1 - Math.min(1, sinceSure / SNAP_MS)) ** 3;
+      const alpha = Math.min(1, (SNAP_SHOWN_MS - sinceSure) / (SNAP_SHOWN_MS - 2 * SNAP_MS));
+      corners(context, seen, pixel, FRAME_GAP + 70 * open, [{ share: 1, color: css(CALM, alpha) }]);
+    } else if (startedAt === null) {
+      // They fill while the person stands still.
+      const fill = ready > 0.03 ? [{ share: ready, color: css(REACHED) }] : [];
+      corners(context, seen, pixel, FRAME_GAP, [{ share: 1, color: css([255, 255, 255], 0.45) }, ...fill]);
+    } else if (sinceStart < FRAME_FADE_MS) {
+      const gone = sinceStart / FRAME_FADE_MS;
+      corners(context, seen, pixel, FRAME_GAP + (isCalm ? 0 : 26 * gone), [{ share: 1, color: css(REACHED, 1 - gone) }]);
+    }
     if (isRunning && !isCalm) trace(context, points, at, pixel, now);
 
     const red = new Set(scene.wrong.map(keyOf));
     const amber = new Set(scene.soft.map(keyOf));
-    // Lines such as ear to shoulder appear only while they are wrong.
     for (const line of [...scene.wrong, ...scene.soft]) {
       if (!heat.has(keyOf(line))) heat.set(keyOf(line), { line, value: 0, warmth: 0 });
     }
     const jointHeat = new Map<number, number>();
-    for (const [key, entry] of [...heat].sort((a, b) => a[1].value - b[1].value)) {
+    const marks = [];
+    for (const [key, entry] of heat) {
       entry.value = ease(entry.value, red.has(key) ? 1 : 0, ms, 80);
       entry.warmth = ease(entry.warmth, amber.has(key) && !red.has(key) ? 1 : 0, ms, 120);
       if (entry.value < 0.02) entry.value = 0;
       if (entry.warmth < 0.02) entry.warmth = 0;
-      for (const i of entry.line) jointHeat.set(i, (jointHeat.get(i) ?? 0) + entry.value);
-      if (entry.value + entry.warmth === 0 && !isBone.has(key)) continue;
-      const [a, b] = entry.line.map((i) => points[i]);
-      const alpha = Math.min(sureness(a), sureness(b));
-      if (alpha === 0) continue;
-      const [from, to] = [at(a), at(b)];
-      // The neck ends at the outline of the head.
-      const end = entry.line[1] === HEAD ? 1 - HEAD_SIZE : 1;
-      const stroke = (width: number, color: string) => {
-        context.lineWidth = pixel * width;
-        context.strokeStyle = color;
-        context.beginPath();
-        context.moveTo(from.x, from.y);
-        context.lineTo(from.x + (to.x - from.x) * end, from.y + (to.y - from.y) * end);
-        context.stroke();
-      };
-      const color = blend(blend(CALM, UNTIDY, entry.warmth), WRONG, entry.value);
-      const width = 4 + 5 * entry.value + 1.5 * entry.warmth;
-      // A wide faint line below it glows, at a fraction of the price of a real blur.
-      stroke(width * 2.6, css(color, alpha * 0.16));
-      stroke(width, css(color, alpha));
+      const strength = Math.min(1, entry.value + entry.warmth);
+      if (strength === 0) continue;
+      for (const i of entry.line) jointHeat.set(i, Math.max(jointHeat.get(i) ?? 0, entry.value + entry.warmth / 2));
+      marks.push({ line: entry.line, color: blend(UNTIDY, WRONG, entry.value / (entry.value + entry.warmth)), strength });
     }
-
-    if (sureness(points[HEAD]) > 0) {
-      const [neck, head] = [at(points[NECK]), at(points[HEAD])];
-      context.lineWidth = pixel * 3;
-      context.strokeStyle = css(CALM, sureness(points[HEAD]));
-      context.beginPath();
-      context.arc(head.x, head.y, Math.hypot(head.x - neck.x, head.y - neck.y) * HEAD_SIZE, 0, 2 * Math.PI);
-      context.stroke();
-    }
+    const pulse = (now - pulseAt) / PULSE_MS;
+    // The whole body lights up green for a moment when a rep counts and nothing was wrong.
+    const glow = pulse < 1 && scene.wrong.length + scene.soft.length === 0 ? (1 - pulse) ** 2 : 0;
+    suit(context, spots, {
+      top: blend(SUIT_TOP, REACHED, glow),
+      bottom: blend(CALM, REACHED, glow),
+      fill: 0.36 + 0.2 * glow,
+      edge: pixel * 1.4,
+      marks,
+      sweep: isRunning && !isCalm && sinceStart < SWEEP_MS ? sinceStart / SWEEP_MS : null,
+    }, now);
 
     const dot = (i: number, size: number) => {
       const alpha = sureness(points[i]);
       if (alpha === 0) return;
-      const { x, y } = at(points[i]);
+      const { x, y } = spots[i];
       // A joint between two wrong lines is the one to correct, so it grows the most.
       const hot = jointHeat.get(i) ?? 0;
       context.beginPath();
       context.arc(x, y, pixel * (size + 2.5 * hot), 0, 2 * Math.PI);
       context.fillStyle = css([255, 255, 255], alpha);
       context.fill();
-      context.lineWidth = pixel * (2.5 + hot);
-      context.strokeStyle = css(blend([13, 148, 136], WRONG, Math.min(1, hot)), alpha);
+      context.lineWidth = pixel * (1.5 + 1.5 * hot);
+      context.strokeStyle = css(blend([13, 148, 136], scene.wrong.length > 0 ? WRONG : UNTIDY, Math.min(1, hot)), alpha);
       context.stroke();
     };
-    for (const i of SMALL_JOINTS) dot(i, 2.5);
-    for (const i of JOINTS) dot(i, 5);
+    for (const i of JOINTS) dot(i, 3);
 
     if (!main) {
       shownDegrees = null;
@@ -178,7 +172,6 @@ export function createPainter() {
     }
     shownDegrees = shownDegrees === null ? main.degrees : ease(shownDegrees, main.degrees, ms, 50);
     const [a, joint, c] = [main.a, main.b, main.c].map((i) => at(points[i]));
-    const pulse = (now - pulseAt) / PULSE_MS;
     if (pulse < 1 && !isCalm) {
       // A ring runs out from the working joint: this rep counted.
       context.beginPath();
@@ -206,7 +199,7 @@ export function createPainter() {
     context.lineWidth = pixel * 3;
     context.strokeStyle = css(color);
     context.stroke();
-    dot(main.b, 6);
+    dot(main.b, 4.5);
 
     // The number stands on the free side of the joint.
     const away = start + turn / 2 + Math.PI;
@@ -256,16 +249,19 @@ export function createPainter() {
     }
   }
 
-  /** Corners around the found body. They fill while the person stands still and turn green when the set begins. */
-  function corners(context: CanvasRenderingContext2D, spots: Array<{ x: number; y: number }>, pixel: number, gone: number) {
+  /** Corners around the found body, `gap` pixels of the screen away from it. `share` of 1 is their whole length. */
+  function corners(
+    context: CanvasRenderingContext2D, spots: Array<{ x: number; y: number }>, pixel: number, gap: number,
+    strokes: Array<{ share: number; color: string }>,
+  ) {
     if (spots.length < 6) return;
-    const margin = pixel * (22 + 26 * gone);
+    const margin = pixel * gap;
     const [xs, ys] = [spots.map(({ x }) => x), spots.map(({ y }) => y)];
     const [left, right] = [Math.min(...xs) - margin, Math.max(...xs) + margin];
     const [top, bottom] = [Math.min(...ys) - margin, Math.max(...ys) + margin];
     const long = Math.min(right - left, bottom - top) * 0.22;
-    const isOn = gone > 0;
-    const draw = (reach: number, color: string) => {
+    for (const { share, color } of strokes) {
+      const reach = long * share;
       context.beginPath();
       for (const [x, y, dx, dy] of [[left, top, 1, 1], [right, top, -1, 1], [right, bottom, -1, -1], [left, bottom, 1, -1]]) {
         context.moveTo(x + dx * reach, y);
@@ -275,9 +271,7 @@ export function createPainter() {
       context.lineWidth = pixel * 5;
       context.strokeStyle = color;
       context.stroke();
-    };
-    draw(long, css(isOn ? REACHED : [255, 255, 255], isOn ? 1 - gone : 0.45));
-    if (!isOn && ready > 0.03) draw(long * ready, css(REACHED));
+    }
   }
 
   /** The way of the weight in the last second. */

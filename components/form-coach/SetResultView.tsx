@@ -5,6 +5,7 @@ import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import type { Take } from "@/lib/form-coach/takes";
 import type { SetResult } from "@/lib/form-coach/types";
 import { clock } from "@/lib/training/workout-run";
+import { UNTIDY, WRONG } from "./paint-body";
 import { Replay } from "./Replay";
 
 /** Time since the set ended, so the next one does not start too early. */
@@ -77,7 +78,7 @@ export function SetResultView({ guide, result, takes, hasRest }: Props) {
         </ol>
       ) : null}
       {result.level === "timer" || (enoughData && !judged) ? null : <p className="fc-advice">{advice[result.advice]}</p>}
-      {result.issues.map(({ id, reps }) => (
+      {result.issues.map(({ id, reps, severity }) => (
         <section key={id} className="fc-issue">
           <h3 className="ink-heading">
             {issues[id].what}
@@ -87,13 +88,13 @@ export function SetResultView({ guide, result, takes, hasRest }: Props) {
               </span>
             ) : null}
           </h3>
-          <Replay take={takes.find(({ issue }) => issue === id)} label={ui.replay_wrong} note={ui.replay_note} />
+          <Replay take={takes.find(({ issue }) => issue === id)} label={ui.replay_wrong} note={ui.replay_note} color={severity === "stop" ? WRONG : UNTIDY} />
           <p>{issues[id].why}</p>
           <p className="fc-issue__cue">{issues[id].cue}</p>
         </section>
       ))}
       {judged && result.issues.length === 0 ? <p>{ui.no_issues}</p> : null}
-      {result.issues.length === 0 ? <Replay take={best} label={ui.replay_best} note={ui.replay_note} /> : null}
+      {result.issues.length === 0 ? <Replay take={best} label={ui.replay_best} note={ui.replay_note} color={UNTIDY} /> : null}
       {result.notChecked.length > 0 ? (
         <section>
           <p>{ui.not_checked}</p>

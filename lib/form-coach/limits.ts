@@ -1,4 +1,5 @@
 import { SESSION_RULES } from "./instruction";
+import { SIGNALS } from "./signals";
 import type { Detection, Limit } from "./types";
 
 export type BySignal = Extract<Detection, { by: "signal" }>;
@@ -8,6 +9,20 @@ export const isOutside = (limit: Limit, value: number): boolean => {
   if ("above" in limit) return value > limit.above;
   return value < limit.outside[0] || value > limit.outside[1];
 };
+
+/** How far beyond the limit a mistake is called a big one: degrees for angles, otherwise shares of the body. */
+const FAR_DEGREES = 14;
+const FAR_SHARE = 0.16;
+
+/** The same check for a mistake nobody should make: clearly further off than the limit. */
+export function farther(detect: BySignal): BySignal {
+  const { limit } = detect;
+  const isDegrees = ["angle", "tilt", "swing"].includes(SIGNALS[detect.signal].kind);
+  const by = isDegrees ? FAR_DEGREES : FAR_SHARE;
+  if ("below" in limit) return { ...detect, limit: { below: limit.below - by } };
+  if ("above" in limit) return { ...detect, limit: { above: limit.above + by } };
+  return { ...detect, limit: { outside: [limit.outside[0] - by, limit.outside[1] + by] } };
+}
 
 /** Turns one measurement over time into values that can be compared with a limit. */
 function trace(measureAs: BySignal["measure"], values: number[]): number[] {

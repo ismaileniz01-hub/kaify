@@ -42,6 +42,15 @@ describe("set results", () => {
     }
   });
 
+  it("says why somebody was told to stop, even after two reps", () => {
+    const row = getInstruction("gym.bent_over_row")!;
+    expect(row.checks.find(({ id }) => id === "back_rounds")?.severity).toBe("stop");
+    const told = summarizeSet(row, set([["back_rounds"], ["back_rounds"]]));
+    expect(told).toMatchObject({ advice: "stop_and_check", score: null, issues: [{ id: "back_rounds" }] });
+    // Seen too badly, it stays quiet.
+    expect(summarizeSet(row, set([["back_rounds"], ["back_rounds"]], 0.4)).issues).toEqual([]);
+  });
+
   it("ignores mistakes this exercise cannot show", () => {
     const machine = instructionOf("gym.pec_deck_machine");
     const result = summarizeSet(machine, set(Array.from({ length: 8 }, () => ["arms_too_far_back"])));

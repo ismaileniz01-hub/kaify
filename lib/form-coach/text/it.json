@@ -35,7 +35,7 @@
   "no_permission": "L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni e riprova.",
   "no_camera": "Impossibile aprire la fotocamera. Chiudi le altre app che la usano e riprova.",
   "load_failed": "Impossibile avviare il controllo. Verifica la connessione e riprova.",
-  "cam_red": "Se qualcosa non va, quella parte diventa rossa e senti come correggerla.",
+  "cam_red": "I piccoli errori si illuminano di giallo, quelli grandi di rosso. Senti anche come correggerli.",
   "rest": "Riposo",
   "exact": "Rilevamento più preciso",
   "exact_hint": "Segue le articolazioni in modo più stabile. Scarica 31 MB, usa il Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Ecco come l'hai fatto.",
   "replay_best": "La tua ripetizione più pulita.",
   "replay_note": "È un disegno, non un video.",
-  "one_side": "Mettilo dal lato del braccio che lavora."
+  "one_side": "Mettilo dal lato del braccio che lavora.",
+  "locked": "Seguo solo te",
+  "gentle": "Piccola correzione",
+  "firm": "Attenzione",
+  "auto_translated": "Questo testo è stato tradotto automaticamente."
  },
  "rules": {
   "warm_up": "Fai prima 1-2 serie di riscaldamento con un peso leggero.",

@@ -10,6 +10,7 @@ import { MotionDialog } from "@/components/ui/MotionDialog";
 import { apiPost } from "@/lib/api/client";
 import { notifyAnalyticsUpdated } from "@/lib/analytics-client-cache";
 import { setAlexDraft } from "@/lib/chat/alex-draft";
+import type { Known } from "@/lib/form-coach/focus";
 import { getInstruction } from "@/lib/form-coach/instruction";
 import { fill, loadFormText, type FormText, type LoadedText } from "@/lib/form-coach/load-text";
 import { errorToMessage } from "@/lib/i18n/api-error";
@@ -171,10 +172,11 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
   );
 }
 
-function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, guideLang }: Props & Texts) {
+function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, guideLang, isMachineGuide }: Props & Texts) {
   const { t } = useLang();
   const router = useRouter();
   const sound = useCoachVoice(lang);
+  const person = useRef<Known | null>(null);
   const { ui } = text;
   const [run, setRun] = useState<WorkoutRun>(
     () =>
@@ -213,8 +215,8 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const active = run.exercises.find(({ id }) => id === activeId) ?? null;
   const guide = useMemo<LoadedGuide | null>(() => {
     const instruction = active?.key ? getInstruction(active.key) : null;
-    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, guideLang } : null;
-  }, [active?.key, guideLang, lang, text]);
+    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, guideLang, isMachineGuide } : null;
+  }, [active?.key, guideLang, isMachineGuide, lang, text]);
   const done = active ? doneOf(run, active.id) : [];
   const isOver = active !== null && done.length >= active.sets;
   const isResting = rest !== null || isOver;
@@ -479,6 +481,7 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
         series={{
           label,
           sound,
+          person,
           go,
           before: load,
           after,

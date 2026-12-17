@@ -35,7 +35,7 @@
   "no_permission": "El acceso a la cámara está desactivado. Permítelo en los ajustes y vuelve a intentarlo.",
   "no_camera": "No se pudo abrir la cámara. Cierra otras aplicaciones que la usen y vuelve a intentarlo.",
   "load_failed": "No se pudo iniciar la revisión. Comprueba tu conexión y vuelve a intentarlo.",
-  "cam_red": "Si algo está mal, esa parte se pone roja y oyes cómo corregirla.",
+  "cam_red": "Los errores pequeños brillan en amarillo y los grandes en rojo. También oyes cómo corregirlos.",
   "rest": "Descanso",
   "exact": "Seguimiento más preciso",
   "exact_hint": "Sigue tus articulaciones con más estabilidad. Descarga 31 MB, usa wifi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Así lo hiciste.",
   "replay_best": "Tu repetición más limpia.",
   "replay_note": "Es un dibujo, no un vídeo.",
-  "one_side": "Ponlo en el lado del brazo que trabaja."
+  "one_side": "Ponlo en el lado del brazo que trabaja.",
+  "locked": "Solo te sigo a ti",
+  "gentle": "Pequeña corrección",
+  "firm": "Cuidado",
+  "auto_translated": "Este texto se tradujo automáticamente."
  },
  "rules": {
   "warm_up": "Haz primero 1 o 2 series de calentamiento con poco peso.",

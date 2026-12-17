@@ -35,7 +35,7 @@
   "no_permission": "Brak dostępu do kamery. Zezwól w ustawieniach i spróbuj ponownie.",
   "no_camera": "Nie udało się otworzyć kamery. Zamknij inne aplikacje, które jej używają, i spróbuj ponownie.",
   "load_failed": "Nie udało się uruchomić kontroli techniki. Sprawdź połączenie i spróbuj ponownie.",
-  "cam_red": "Gdy coś jest źle, ta część robi się czerwona i słyszysz, jak to poprawić.",
+  "cam_red": "Małe błędy świecą na żółto, duże na czerwono. Usłyszysz też, jak je poprawić.",
   "rest": "Odpoczynek",
   "exact": "Dokładniejsze śledzenie",
   "exact_hint": "Stabilniej śledzi stawy. Pobiera 31 MB, więc użyj Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Tak to wyglądało u ciebie.",
   "replay_best": "Twoje najczystsze powtórzenie.",
   "replay_note": "To rysunek, nie wideo.",
-  "one_side": "Ustaw go po stronie pracującej ręki."
+  "one_side": "Ustaw go po stronie pracującej ręki.",
+  "locked": "Śledzę tylko ciebie",
+  "gentle": "Mała poprawka",
+  "firm": "Uwaga",
+  "auto_translated": "Ten tekst przetłumaczono automatycznie."
  },
  "rules": {
   "warm_up": "Najpierw zrób 1-2 serie rozgrzewkowe z małym ciężarem.",

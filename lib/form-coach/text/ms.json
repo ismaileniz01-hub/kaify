@@ -35,7 +35,7 @@
   "no_permission": "Kamera dimatikan. Benarkan dalam tetapan dan cuba lagi.",
   "no_camera": "Kamera tidak dapat dibuka. Tutup aplikasi lain yang menggunakannya dan cuba lagi.",
   "load_failed": "Semakan teknik tidak dapat dimulakan. Semak sambungan anda dan cuba lagi.",
-  "cam_red": "Apabila ada yang salah, bahagian itu menjadi merah dan anda mendengar cara membetulkannya.",
+  "cam_red": "Kesilapan kecil menyala kuning, yang besar merah. Anda juga mendengar cara membetulkannya.",
   "rest": "Rehat",
   "exact": "Penjejakan lebih tepat",
   "exact_hint": "Mengikut sendi dengan lebih stabil. Ia memuat turun 31 MB, jadi guna Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Beginilah anda melakukannya.",
   "replay_best": "Ulangan anda yang paling kemas.",
   "replay_note": "Lukisan, bukan video.",
-  "one_side": "Letak telefon di sebelah lengan yang bekerja."
+  "one_side": "Letak telefon di sebelah lengan yang bekerja.",
+  "locked": "Hanya mengikuti anda",
+  "gentle": "Pembetulan kecil",
+  "firm": "Hati-hati",
+  "auto_translated": "Teks ini diterjemahkan secara automatik."
  },
  "rules": {
   "warm_up": "Buat 1-2 set pemanasan dengan beban ringan dahulu.",

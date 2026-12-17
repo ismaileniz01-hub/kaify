@@ -35,7 +35,7 @@
   "no_permission": "L'accès à la caméra est désactivé. Autorise-le dans les réglages, puis réessaie.",
   "no_camera": "Impossible d'ouvrir la caméra. Ferme les autres applications qui l'utilisent, puis réessaie.",
   "load_failed": "La vérification n'a pas pu démarrer. Vérifie ta connexion, puis réessaie.",
-  "cam_red": "Si quelque chose ne va pas, cette partie devient rouge et tu entends comment la corriger.",
+  "cam_red": "Les petites erreurs s'allument en jaune, les grandes en rouge. Tu entends aussi comment les corriger.",
   "rest": "Repos",
   "exact": "Suivi plus précis",
   "exact_hint": "Suit tes articulations de façon plus stable. Télécharge 31 Mo, utilise le Wi-Fi.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Voilà comment tu l'as fait.",
   "replay_best": "Ta répétition la plus propre.",
   "replay_note": "Un dessin, pas une vidéo.",
-  "one_side": "Place-le du côté du bras qui travaille."
+  "one_side": "Place-le du côté du bras qui travaille.",
+  "locked": "Je ne suis que toi",
+  "gentle": "Petite correction",
+  "firm": "Attention",
+  "auto_translated": "Ce texte a été traduit automatiquement."
  },
  "rules": {
   "warm_up": "Fais d'abord 1 ou 2 séries d'échauffement avec une charge légère.",

@@ -31,7 +31,8 @@ export type UiTextId =
   | "best" | "improve" | "verdict_perfect" | "verdict_strong" | "verdict_good" | "verdict_started"
   | "verdict_perfect_why" | "verdict_strong_why" | "verdict_good_why" | "verdict_started_why" | "sending"
   | "sent" | "send_failed" | "retry" | "ask_alex" | "done" | "kept" | "from_here" | "alex_draft"
-  | "cam_summary" | "any_place" | "replay_wrong" | "replay_best" | "replay_note" | "one_side";
+  | "cam_summary" | "any_place" | "replay_wrong" | "replay_best" | "replay_note" | "one_side"
+  | "locked" | "gentle" | "firm" | "auto_translated";
 export type RuleId = "warm_up" | "weight" | "range" | "pain" | "pressure";
 export type StatusId = "step_back" | "too_dark" | "one_person" | "hold_still" | "begin" | "lost" | "fixed" | "last_two" | "target" | "move";
 
@@ -57,10 +58,14 @@ type Loader = () => Promise<{ default: FormText }>;
 
 /** Written guides and live coach. */
 export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
+/** The live coach is written by hand, the guides were translated by a machine and say so. */
+export const MACHINE_GUIDES = [
+  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl",
+] as const;
 /** Every screen and voice line of the live coach; the written exercise guides stay English. */
 export const LIVE_TEXT = [
-  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id",
-  "nl", "pl", "uk", "sv", "ro", "cs", "da", "no", "hu", "fi", "el", "bg", "az", "vi", "th", "ms", "fa", "he",
+  "pl", "uk", "sv", "ro", "cs", "da", "no", "hu", "fi", "el", "bg", "az", "vi", "th", "ms", "fa", "he", "hr", "sk",
+  "sr", "sl", "lt", "lv", "et", "sq", "mk", "be", "bs", "is", "af", "mt", "lb", "kk", "uz", "ur", "bn", "yo",
 ] as const;
 
 const LOADERS: Partial<Record<LangCode, Loader>> = {
@@ -96,6 +101,26 @@ const LOADERS: Partial<Record<LangCode, Loader>> = {
   ms: () => import("./text/ms.json"),
   fa: () => import("./text/fa.json"),
   he: () => import("./text/he.json"),
+  hr: () => import("./text/hr.json"),
+  sk: () => import("./text/sk.json"),
+  sr: () => import("./text/sr.json"),
+  sl: () => import("./text/sl.json"),
+  lt: () => import("./text/lt.json"),
+  lv: () => import("./text/lv.json"),
+  et: () => import("./text/et.json"),
+  sq: () => import("./text/sq.json"),
+  mk: () => import("./text/mk.json"),
+  be: () => import("./text/be.json"),
+  bs: () => import("./text/bs.json"),
+  is: () => import("./text/is.json"),
+  af: () => import("./text/af.json"),
+  mt: () => import("./text/mt.json"),
+  lb: () => import("./text/lb.json"),
+  kk: () => import("./text/kk.json"),
+  uz: () => import("./text/uz.json"),
+  ur: () => import("./text/ur.json"),
+  bn: () => import("./text/bn.json"),
+  yo: () => import("./text/yo.json"),
 };
 
 /** Regional variants read the guide of their base language. */
@@ -114,6 +139,8 @@ export type LoadedText = {
   lang: LangCode;
   /** Language of the written guides in `text.exercises`. */
   guideLang: LangCode;
+  /** The guides were translated by a machine and nobody has read them yet. */
+  isMachineGuide: boolean;
   text: FormText;
 };
 
@@ -121,7 +148,9 @@ export async function loadFormText(lang: LangCode): Promise<LoadedText> {
   const found = formTextLang(lang);
   const load = async (code: LangCode) => (await (LOADERS[code] as Loader)()).default;
   const text = await load(found);
-  if (Object.keys(text.exercises).length > 0) return { lang: found, guideLang: found, text };
+  if (Object.keys(text.exercises).length > 0) {
+    return { lang: found, guideLang: found, isMachineGuide: (MACHINE_GUIDES as readonly string[]).includes(found), text };
+  }
   const { exercises } = await load("en");
-  return { lang: found, guideLang: "en", text: { ...text, exercises } };
+  return { lang: found, guideLang: "en", isMachineGuide: false, text: { ...text, exercises } };
 }

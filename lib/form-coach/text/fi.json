@@ -35,7 +35,7 @@
   "no_permission": "Kamera ei ole käytössä. Salli se asetuksissa ja yritä uudelleen.",
   "no_camera": "Kameraa ei voitu avata. Sulje muut sitä käyttävät sovellukset ja yritä uudelleen.",
   "load_failed": "Tekniikan tarkistus ei käynnistynyt. Tarkista yhteys ja yritä uudelleen.",
-  "cam_red": "Kun jokin on väärin, se kohta muuttuu punaiseksi ja kuulet, miten korjaat sen.",
+  "cam_red": "Pienet virheet hohtavat keltaisina, suuret punaisina. Kuulet myös, miten korjaat ne.",
   "rest": "Lepo",
   "exact": "Tarkempi seuranta",
   "exact_hint": "Seuraa niveliä vakaammin. Lataa 31 Mt, joten käytä wifiä.",
@@ -90,7 +90,11 @@
   "replay_wrong": "Näin sinä teit sen.",
   "replay_best": "Puhtain toistosi.",
   "replay_note": "Piirros, ei video.",
-  "one_side": "Aseta se työtä tekevän käden puolelle."
+  "one_side": "Aseta se työtä tekevän käden puolelle.",
+  "locked": "Seuraan vain sinua",
+  "gentle": "Pieni korjaus",
+  "firm": "Varo",
+  "auto_translated": "Tämä teksti on käännetty automaattisesti."
  },
  "rules": {
   "warm_up": "Tee ensin 1-2 lämmittelysarjaa kevyellä painolla.",
