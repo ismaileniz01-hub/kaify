@@ -59,7 +59,7 @@ describe("K-099: background writes survive a graceful shutdown", () => {
 
   it("the AI usage ledger write is registered with after()", async () => {
     recordAiUsage({
-      provider: "deepseek",
+      provider: "anthropic",
       context: { userId: "u-1", operation: "chat" },
       usage: { prompt_tokens: 1, completion_tokens: 1, total_tokens: 2 },
     });

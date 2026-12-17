@@ -1,12 +1,15 @@
 import { z } from "zod";
 import {
-  DEEPSEEK_ALLOWED_MODELS,
-  DEEPSEEK_DEFAULT_MODEL,
+  CLAUDE_ALLOWED_MODELS,
+  CLAUDE_DEFAULT_CHAT_EFFORT,
+  CLAUDE_DEFAULT_MODEL,
+  CLAUDE_DEFAULT_VISION_EFFORT,
+  CLAUDE_EFFORTS,
   GEMINI_ALLOWED_MODELS,
   GEMINI_DEFAULT_MODEL,
   GEMINI_DEFAULT_THINKING_LEVEL,
   GEMINI_THINKING_LEVELS,
-  isAllowedDeepSeekModel,
+  isAllowedClaudeModel,
   isAllowedGeminiModel,
   type GeminiThinkingLevel,
 } from "@/lib/ai/models";
@@ -59,33 +62,32 @@ export function assertServerRuntime(caller: string): void {
 }
 
 // ---------------------------------------------------------------------------
-// DeepSeek (text logic & synthesis)
+// Claude (chat, photos and all other text)
 // ---------------------------------------------------------------------------
 
-const deepSeekConfigSchema = z.object({
-  apiKey: keySchema("DEEPSEEK_API_KEY"),
-  baseUrl: z.string().url("DEEPSEEK_BASE_URL must be a valid URL"),
+const claudeConfigSchema = z.object({
+  apiKey: keySchema("ANTHROPIC_API_KEY"),
   model: z
     .string()
-    .min(1, "DEEPSEEK_MODEL is required")
     .refine(
-      isAllowedDeepSeekModel,
-      `DEEPSEEK_MODEL must be one of: ${DEEPSEEK_ALLOWED_MODELS.join(", ")}`,
+      isAllowedClaudeModel,
+      `CLAUDE_MODEL must be one of: ${CLAUDE_ALLOWED_MODELS.join(", ")}`,
     ),
+  chatEffort: z.enum(CLAUDE_EFFORTS),
+  visionEffort: z.enum(CLAUDE_EFFORTS),
 });
 
-export type DeepSeekConfig = z.infer<typeof deepSeekConfigSchema>;
+export type ClaudeConfig = z.infer<typeof claudeConfigSchema>;
 
-export function getDeepSeekConfig(): DeepSeekConfig {
-  assertServerRuntime("getDeepSeekConfig");
+export function getClaudeConfig(): ClaudeConfig {
+  assertServerRuntime("getClaudeConfig");
 
-  const candidate = {
-    apiKey: process.env.DEEPSEEK_API_KEY ?? "",
-    baseUrl: (process.env.DEEPSEEK_BASE_URL ?? "https://api.deepseek.com").trim(),
-    model: (process.env.DEEPSEEK_MODEL ?? DEEPSEEK_DEFAULT_MODEL).trim(),
-  };
-
-  const parsed = deepSeekConfigSchema.safeParse(candidate);
+  const parsed = claudeConfigSchema.safeParse({
+    apiKey: process.env.ANTHROPIC_API_KEY ?? "",
+    model: process.env.CLAUDE_MODEL?.trim() || CLAUDE_DEFAULT_MODEL,
+    chatEffort: process.env.CLAUDE_CHAT_EFFORT?.trim() || CLAUDE_DEFAULT_CHAT_EFFORT,
+    visionEffort: process.env.CLAUDE_VISION_EFFORT?.trim() || CLAUDE_DEFAULT_VISION_EFFORT,
+  });
   if (!parsed.success) {
     throw new AiEnvError(formatZodError(parsed.error));
   }
@@ -93,7 +95,7 @@ export function getDeepSeekConfig(): DeepSeekConfig {
 }
 
 // ---------------------------------------------------------------------------
-// Gemini (vision & measurement)
+// Gemini (backup)
 // ---------------------------------------------------------------------------
 
 const geminiConfigSchema = z.object({

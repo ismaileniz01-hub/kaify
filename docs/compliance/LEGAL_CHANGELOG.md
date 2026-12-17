@@ -5,6 +5,13 @@
 
 ---
 
+## 2026-12-18 — AI provider change (engineering)
+
+- Privacy Policy **2026-12-18**, Terms **v2.1.1** (en, tr), KVKK text: Anthropic (Claude) handles coaching chat and photo analysis, Google Gemini is the backup, DeepSeek is no longer used.
+- No counsel approval. Both version bumps ask members for consent again.
+
+---
+
 ## 2026-08-21 — Legal rewrite v2 (engineering)
 
 ### Terms of Service → **v2.0.0**

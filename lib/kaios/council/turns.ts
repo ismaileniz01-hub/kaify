@@ -391,8 +391,8 @@ async function runCouncilTurnClaimed(params: {
     };
   }
 
-  // K-066: the user's name is not sent to the model provider (DeepSeek
-  // processes text in China). Coaches address the user as "you".
+  // K-066: the user's name is not sent to the model provider.
+  // Coaches address the user as "you".
   const userGender =
     profile?.gender === "male" || profile?.gender === "female"
       ? profile.gender

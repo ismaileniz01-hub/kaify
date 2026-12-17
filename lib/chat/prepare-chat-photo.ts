@@ -3,7 +3,7 @@
  *
  * Phone camera files are often HEIC (iOS) or 3–8MB JPEGs. The analyze API
  * is a JSON body on Vercel (~4MB cap), so the raw FileReader base64 of a
- * 3MB photo never reaches Gemini and the UI shows "photo analysis failed".
+ * 3MB photo never reaches the vision model and the UI shows "photo analysis failed".
  * Decode in the browser (Safari/WKWebView can read HEIC), resize, emit JPEG.
  */
 

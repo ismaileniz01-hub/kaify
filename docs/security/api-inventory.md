@@ -7,7 +7,7 @@ All routes under `app/api/**` use the `defineRoute` family from `lib/api/route-h
 | `/api/auth/callback` | GET | — | — | **Allowlist** — OAuth redirect |
 | `/api/check-in` | POST | user | checkin | Idempotency-Key |
 | `/api/chat/[coachId]` | GET/POST | user | chat (POST) | POST = SSE + AI guards |
-| `/api/chat/[coachId]/analyze` | POST | user | analyze | Gemini + AI guards |
+| `/api/chat/[coachId]/analyze` | POST | user | analyze | Claude + AI guards |
 | `/api/chat/team` | GET/POST | user | team_meeting (POST) | |
 | `/api/profile` | GET/PATCH/DELETE | user | profile_delete (DELETE) | DELETE = sensitiveAction |
 | `/api/profile/export` | GET | user | profile_export | sensitiveAction |

@@ -5,7 +5,7 @@ Last updated: 2026-07-05
 | Context | Module | Tables / RPCs | Notes |
 |---------|--------|---------------|-------|
 | **Identity** | `lib/domains/auth` | auth.users, profiles | MFA, CSRF, sessions |
-| **Coaching / AI** | `lib/domains/ai` | chat_messages, coaching_memory | DeepSeek + Gemini |
+| **Coaching / AI** | `lib/domains/ai` | chat_messages, coaching_memory | Claude, Gemini backup |
 | **Gamification** | `lib/services/streak.service`, `gem.service` | user_streaks, gem_ledger | Check-in RPC |
 | **Market** | `lib/domains/market` | market_items, user_market_inventory | Catalog from DB |
 | **Billing** | `lib/domains/billing` | billing_events, profiles.tier | Creem webhook |

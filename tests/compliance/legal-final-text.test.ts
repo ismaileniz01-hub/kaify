@@ -43,7 +43,7 @@ describe("published legal documents", () => {
 
   it("Terms disclaim affiliation with AI model providers and rule out companion use", () => {
     const en = JSON.stringify(TERMS_DOCUMENT);
-    expect(en).toMatch(/not affiliated with, endorsed by, or sponsored by Google, DeepSeek/);
+    expect(en).toMatch(/not affiliated with, endorsed by, or sponsored by Anthropic, Google/);
     expect(en).toMatch(/companion/);
     expect(JSON.stringify(TERMS_DOCUMENT_TR)).toMatch(/bağımsız bir üründür/);
   });

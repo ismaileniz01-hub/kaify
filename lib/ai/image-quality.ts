@@ -8,7 +8,7 @@ import {
 
 /**
  * Minimum acceptable PHOTO quality (lighting/angle/sharpness — NOT physique)
- * before DeepSeek synthesis runs. Env-tunable; invalid env falls back to 3.
+ * before the synthesis runs. Env-tunable; invalid env falls back to 3.
  */
 export const MIN_QUALITY_SCORE = (() => {
   const raw = Number.parseInt(process.env.AI_MIN_QUALITY_SCORE ?? "", 10);

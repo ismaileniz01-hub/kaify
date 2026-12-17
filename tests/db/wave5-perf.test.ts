@@ -31,7 +31,7 @@ describe.skipIf(!enabled)("wave5 performance integrity (live)", () => {
   it("ledger insert maintains ai_daily_usage and reconcile matches", async () => {
     const { error: insError } = await admin.from("ai_usage_ledger").insert({
       user_id: userA.user.id,
-      provider: "deepseek",
+      provider: "anthropic",
       operation: "chat",
       prompt_tokens: 10,
       completion_tokens: 5,
@@ -78,7 +78,7 @@ describe.skipIf(!enabled)("wave5 performance integrity (live)", () => {
     const today = new Date().toISOString().slice(0, 10);
     const rows = Array.from({ length: 24 }, (_, i) => ({
       user_id: userA.user.id,
-      provider: "deepseek",
+      provider: "anthropic",
       operation: "chat",
       prompt_tokens: 1,
       completion_tokens: 1,
@@ -114,7 +114,7 @@ describe.skipIf(!enabled)("wave5 performance integrity (live)", () => {
         user_id, provider, operation, prompt_tokens, completion_tokens,
         total_tokens, estimated_usd_micro, created_at
       ) values (
-        '${userA.user.id}', 'deepseek', 'chat', 3, 3, 6, 1,
+        '${userA.user.id}', 'anthropic', 'chat', 3, 3, 6, 1,
         ((timezone('UTC', now()))::date - 1)::timestamp at time zone 'UTC'
       )
     `);

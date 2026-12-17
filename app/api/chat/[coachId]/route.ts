@@ -127,7 +127,7 @@ export const GET = defineDynamicRoute<{ coachId: string }>(
 );
 
 /**
- * POST /api/chat/[coachId] — streamed DeepSeek reply (SSE).
+ * POST /api/chat/[coachId] — streamed coach reply (SSE).
  *
  * Retry / reconnect: clients MUST reuse the same Idempotency-Key.
  * - in-flight duplicate → 409 CONFLICT (no second quota/message)

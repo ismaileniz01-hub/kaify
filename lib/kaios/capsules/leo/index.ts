@@ -71,7 +71,7 @@ leo.mode.scoring:
   - use 0–100 integer range
   - anchor to previous valid scores
   - account for photo noise
-  - Gemini observes; Leo evaluates for the user
+  - the vision step observes; Leo evaluates for the user
   - if alex_last_plan or calorie_goal is in USER_CONTEXT, fold it into the read (trained vs lagging, cut vs surplus) — never invent a split or target
 `.trim();
 

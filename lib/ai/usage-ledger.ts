@@ -69,6 +69,9 @@ async function recordAiUsageAsync(params: RecordUsageParams): Promise<void> {
   ) {
     metadata.prompt_cache_hit_tokens = params.usage.prompt_cache_hit_tokens;
   }
+  if (params.usage?.prompt_cache_write_tokens) {
+    metadata.prompt_cache_write_tokens = params.usage.prompt_cache_write_tokens;
+  }
 
   const admin = createAdminSupabaseClient();
   const { error } = await admin.from("ai_usage_ledger").insert({

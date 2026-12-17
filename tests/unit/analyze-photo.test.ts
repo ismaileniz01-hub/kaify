@@ -74,8 +74,8 @@ const leoResult = {
   drift: [],
   quality: { usable: true },
   usage: { total_tokens: 900 },
-  geminiCalls: 1,
-  deepseekCalls: 1,
+  visionCalls: 1,
+  textCalls: 1,
 };
 
 function params(coachId = "leo") {

@@ -7,13 +7,14 @@ export type ChatTurn = {
   content: string;
 };
 
-/** DeepSeek/OpenAI-compatible usage object (cache fields optional). */
+/** Token usage of one call. `prompt_tokens` includes cached input. */
 export type TokenUsage = {
   prompt_tokens: number;
   completion_tokens: number;
   total_tokens: number;
   prompt_cache_hit_tokens?: number;
-  prompt_cache_miss_tokens?: number;
+  /** Input written to the cache: billed above fresh input. */
+  prompt_cache_write_tokens?: number;
 };
 
 /** Events emitted by the streaming text generator. */

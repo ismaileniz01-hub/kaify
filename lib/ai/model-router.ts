@@ -1,8 +1,10 @@
 import {
   createChatCompletion,
+  generateClaudeJson,
+  isRefusal,
   streamChatCompletion,
   type CompletionOptions,
-} from "@/lib/ai/deepseek.client";
+} from "@/lib/ai/claude.client";
 import {
   generateGeminiJson,
   generateGeminiText,
@@ -10,6 +12,7 @@ import {
 } from "@/lib/ai/gemini.client";
 import { MIN_QUALITY_SCORE, formatLowQualityUserMessage } from "@/lib/ai/image-quality";
 import { computeScoreDrift, type ScoreDrift } from "@/lib/ai/consistency";
+import { AiEnvError } from "@/lib/ai/env";
 import { AiError } from "@/lib/ai/errors";
 import { aiCopy } from "@/lib/ai/ai-copy";
 import { logger as aiLogger } from "@/lib/logger";
@@ -28,6 +31,7 @@ import { isReplyLanguageMismatch } from "@/lib/i18n/reply-language-guard";
 import {
   interpretVisionEnvelope,
   type ImageQuality,
+  type InterpretedVisionEnvelope,
   type MuscleScores,
   type TechnicalAnalysis,
 } from "@/lib/validations/analysis.schema";
@@ -37,12 +41,11 @@ import type {
   StreamEvent,
   TokenUsage,
 } from "@/lib/ai/types";
+import type { UsageContext } from "@/lib/ai/usage-ledger";
 
 /**
- * ModelRouter — hybrid engine.
- *
- *  Text / logic / synthesis  -> DeepSeek
- *  Vision observation        -> one Gemini structured call (quality + observations)
+ * ModelRouter: Claude writes every coach reply and reads every photo. Gemini
+ * takes over a single turn when Claude cannot answer it.
  */
 
 export type ImagePipelineParams = {
@@ -62,35 +65,38 @@ export type ImagePipelineResult = {
   drift: ScoreDrift[];
   summary: string;
   usage: TokenUsage | null;
-  geminiCalls: number;
-  deepseekCalls: number;
+  visionCalls: number;
+  textCalls: number;
 };
 
-function isVisionRetryable(error: unknown): error is AiError {
-  return (
-    error instanceof AiError &&
-    (error.code === "AI_BAD_OUTPUT" ||
-      error.code === "AI_UPSTREAM" ||
-      error.code === "AI_TIMEOUT")
-  );
-}
-
 /**
- * K-030: DeepSeek was the only text provider, so an outage or a hung stream
- * took every coach reply down with it. When DeepSeek fails before it produced
- * any output (timeout, 5xx, open breaker) and the caller is still waiting, the
- * same turn is answered by Gemini. Partial replies are never replayed.
+ * K-030: one provider alone means an outage or a hung stream takes every coach
+ * reply down with it. When Claude fails before it produced any output (timeout,
+ * 5xx, open breaker, missing key) and the caller is still waiting, Gemini
+ * answers the same turn. Partial replies are never replayed, and a safety
+ * decline is never taken to another provider.
  */
 function shouldFallBack(error: unknown, signal?: AbortSignal): boolean {
   if (signal?.aborted) return false;
-  if (!(error instanceof AiError)) return false;
-  if (error.code !== "AI_TIMEOUT" && error.code !== "AI_UPSTREAM") return false;
-  return isGeminiConfigured();
+  const unavailable =
+    error instanceof AiEnvError ||
+    (error instanceof AiError &&
+      (error.code === "AI_TIMEOUT" ||
+        error.code === "AI_UPSTREAM" ||
+        error.code === "AI_CONFIG"));
+  return unavailable && isGeminiConfigured();
 }
 
-function geminiFallback(messages: ChatTurn[], options: CompletionOptions | undefined, error: AiError) {
-  aiLogger.warn("[model-router] DeepSeek failed; answering with Gemini", {
-    code: error.code,
+function geminiFallback(
+  messages: ChatTurn[],
+  options: CompletionOptions | undefined,
+  error: unknown,
+) {
+  const code = errorCode(error);
+  // A missing or rejected key does not heal by itself: someone has to act.
+  const level = error instanceof AiEnvError || code === "AI_CONFIG" ? "error" : "warn";
+  aiLogger[level]("[model-router] Claude failed; answering with Gemini", {
+    code,
     operation: options?.usageContext?.operation ?? null,
   });
   return generateGeminiText({
@@ -100,6 +106,57 @@ function geminiFallback(messages: ChatTurn[], options: CompletionOptions | undef
     signal: options?.signal,
     usageContext: options?.usageContext,
   });
+}
+
+function errorCode(error: unknown): string {
+  return error instanceof AiError || error instanceof AiEnvError ? error.code : "unknown";
+}
+
+type VisionRequest = {
+  prompt: string;
+  image: ImageInput;
+  signal?: AbortSignal;
+  usageContext: UsageContext;
+};
+
+/**
+ * One photo reading, plus at most one second look when the first failed or came
+ * back unusable. The second look goes to Gemini if it is configured.
+ */
+async function readPhoto(
+  request: VisionRequest,
+  kind: string,
+): Promise<{ interpreted: InterpretedVisionEnvelope; visionCalls: number }> {
+  try {
+    const raw = await generateClaudeJson(request);
+    const interpreted = interpretVisionEnvelope(raw, MIN_QUALITY_SCORE);
+    if (interpreted.status !== "INVALID_PROVIDER_OUTPUT") {
+      return { interpreted, visionCalls: 1 };
+    }
+    aiLogger.warn("[model-router] vision envelope invalid; second look", { kind });
+  } catch (error) {
+    if (isRefusal(error) || request.signal?.aborted) throw error;
+    aiLogger.warn("[model-router] photo reading failed; second look", {
+      code: errorCode(error),
+      kind,
+    });
+  }
+  const raw = isGeminiConfigured()
+    ? await generateGeminiJson({ ...request, temperature: 0.2, thinkingLevel: "LOW" })
+    : await generateClaudeJson({ ...request, effort: "low" });
+  return { interpreted: interpretVisionEnvelope(raw, MIN_QUALITY_SCORE), visionCalls: 2 };
+}
+
+async function completeWithFallback(
+  messages: ChatTurn[],
+  options?: CompletionOptions,
+): Promise<{ content: string; usage: TokenUsage | null }> {
+  try {
+    return await createChatCompletion(messages, options);
+  } catch (error) {
+    if (!shouldFallBack(error, options?.signal)) throw error;
+    return geminiFallback(messages, options, error);
+  }
 }
 
 async function* streamWithFallback(
@@ -114,7 +171,7 @@ async function* streamWithFallback(
     }
   } catch (error) {
     if (started || !shouldFallBack(error, options?.signal)) throw error;
-    const reply = await geminiFallback(messages, options, error as AiError);
+    const reply = await geminiFallback(messages, options, error);
     yield { type: "delta", content: reply.content };
     yield { type: "done", usage: reply.usage, finishReason: "stop" };
   }
@@ -128,74 +185,35 @@ export const ModelRouter = {
     return streamWithFallback(messages, options);
   },
 
-  async completeText(
+  completeText(
     messages: ChatTurn[],
     options?: CompletionOptions,
   ): Promise<{ content: string; usage: TokenUsage | null }> {
-    try {
-      return await createChatCompletion(messages, options);
-    } catch (error) {
-      if (!shouldFallBack(error, options?.signal)) throw error;
-      return geminiFallback(messages, options, error as AiError);
-    }
+    return completeWithFallback(messages, options);
   },
 
   /**
-   * One Gemini vision envelope → fail-closed quality → DeepSeek coach synthesis.
-   * Insufficient quality stops before DeepSeek.
+   * One vision envelope → fail-closed quality → coach synthesis.
+   * Insufficient quality stops before the synthesis.
    */
   async analyzeImagePipeline(
     params: ImagePipelineParams,
   ): Promise<ImagePipelineResult> {
     const profile = ANALYSIS_PERSONAS[params.persona];
 
-    const visionRequest = {
-      prompt: buildVisionPrompt(profile.kind, params.userNote),
-      image: params.image,
-      temperature: 0.2,
-      signal: params.signal,
-      usageContext: params.userId
-        ? { userId: params.userId, operation: "vision" as const }
-        : { operation: "vision" as const },
-    };
-
-    let geminiCalls = 1;
-    let raw: unknown;
-    try {
-      raw = await generateGeminiJson(visionRequest);
-    } catch (error) {
-      if (!isVisionRetryable(error)) {
-        throw error;
-      }
-      aiLogger.warn("[model-router] vision json retry after provider failure", {
-        code: error instanceof AiError ? error.code : "unknown",
-        kind: profile.kind,
-      });
-      raw = await generateGeminiJson({
-        ...visionRequest,
-        thinkingLevel: "LOW",
-      });
-      geminiCalls = 2;
-    }
-
-    let interpreted = interpretVisionEnvelope(raw, MIN_QUALITY_SCORE);
-    if (interpreted.status === "INVALID_PROVIDER_OUTPUT" && geminiCalls < 2) {
-      aiLogger.warn("[model-router] vision envelope invalid; retrying", {
-        kind: profile.kind,
-        raw: JSON.stringify(raw).slice(0, 600),
-      });
-      raw = await generateGeminiJson({
-        ...visionRequest,
-        thinkingLevel: "LOW",
-      });
-      geminiCalls = 2;
-      interpreted = interpretVisionEnvelope(raw, MIN_QUALITY_SCORE);
-    }
+    const { interpreted, visionCalls } = await readPhoto(
+      {
+        prompt: buildVisionPrompt(profile.kind, params.userNote),
+        image: params.image,
+        signal: params.signal,
+        usageContext: { userId: params.userId, operation: "vision" },
+      },
+      profile.kind,
+    );
 
     if (interpreted.status === "INVALID_PROVIDER_OUTPUT") {
       aiLogger.error("[model-router] combined vision envelope invalid", {
         kind: profile.kind,
-        raw: JSON.stringify(raw).slice(0, 600),
       });
       throw new AiError("AI_BAD_OUTPUT", aiCopy(params.locale, "bad_analysis_output"));
     }
@@ -227,7 +245,7 @@ export const ModelRouter = {
       userNote: params.userNote,
       userState: params.userState,
     });
-    const first = await createChatCompletion(synth.messages, {
+    const first = await completeWithFallback(synth.messages, {
       temperature: 0.7,
       maxTokens: TOKEN_BUDGET.synthesis,
       signal: params.signal,
@@ -238,11 +256,11 @@ export const ModelRouter = {
 
     let rawSummary = scrubModelOutput(first.content, synth.canary);
     let usage = first.usage;
-    let deepseekCalls = 1;
+    let textCalls = 1;
     if (isReplyLanguageMismatch(rawSummary, params.locale)) {
       const originalSummary = rawSummary;
       try {
-        const retry = await createChatCompletion(
+        const retry = await completeWithFallback(
           [
             {
               role: "system",
@@ -265,7 +283,7 @@ export const ModelRouter = {
               : { operation: "synthesis" },
           },
         );
-        deepseekCalls += 1;
+        textCalls += 1;
         rawSummary = retry.content;
         if (usage && retry.usage) {
           usage = {
@@ -303,8 +321,8 @@ export const ModelRouter = {
       drift,
       summary,
       usage,
-      geminiCalls,
-      deepseekCalls,
+      visionCalls,
+      textCalls,
     };
   },
 };

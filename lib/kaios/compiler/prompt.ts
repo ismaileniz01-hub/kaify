@@ -1,5 +1,5 @@
 ﻿/**
- * Compile RuntimeContext into ChatTurn[] with a DeepSeek-cacheable system prefix.
+ * Compile RuntimeContext into ChatTurn[] with a cacheable system prefix.
  *
  * Prefix (message 0) is byte-identical for a given coach + locale. Volatile
  * user state, task steering, history, and the current turn come after it so
@@ -32,7 +32,6 @@ import {
 import {
   CACHE_PREFIX_VERSION,
   maxVolatileTokens,
-  padPrefixToCacheChunks,
   prefixHitRatio,
   trimTurnsToTokenBudget,
 } from "@/lib/kaios/compiler/cache-prefix";
@@ -49,7 +48,7 @@ export type CompiledPrompt = {
 };
 
 export {
-  DEEPSEEK_PREFIX_HIT_TARGET,
+  PREFIX_HIT_TARGET,
   prefixHitRatio,
 } from "@/lib/kaios/compiler/cache-prefix";
 
@@ -171,8 +170,7 @@ function buildStableSystem(ctx: RuntimeContext): string {
  */
 export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
   const canary = createCanary();
-  const padded = padPrefixToCacheChunks(buildStableSystem(ctx));
-  const stableSystem = padded.text;
+  const stableSystem = buildStableSystem(ctx);
 
   let trustedBlock = buildTrustedBlock(ctx);
   let knowledgeBlock = buildKnowledgeBlock(ctx);
@@ -249,7 +247,6 @@ export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
     outputHint: estimateTextTokens(`${outputHint}\n${turnSteering}`),
     history: historyTokens,
     userMessage: userTokens,
-    cachePad: padded.padTokens,
   });
 
   const allVolatile = volatileTokens + historyTokens + userTokens;

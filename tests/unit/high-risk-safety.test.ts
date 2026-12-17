@@ -51,13 +51,13 @@ describe("F3-10 high-risk routing survives a provider outage", () => {
     __resetAllCircuits();
     for (let i = 0; i < 3; i += 1) {
       await expect(
-        withCircuit("deepseek", async () => {
-          throw new UpstreamHttpError(503, "provider down", "deepseek");
+        withCircuit("anthropic", async () => {
+          throw new UpstreamHttpError(503, "provider down", "anthropic");
         }),
       ).rejects.toBeInstanceOf(UpstreamHttpError);
     }
     await expect(
-      withCircuit("deepseek", async () => "should not run"),
+      withCircuit("anthropic", async () => "should not run"),
     ).rejects.toBeInstanceOf(CircuitOpenError);
 
     expect(classifyHighRiskMessage("I plan to kill myself tonight")).toBe(

@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 
 /**
  * K-066: the weekly council and team chat put the user's display name next
- * to health data in prompts sent to DeepSeek (China). Prompt-building code
+ * to health data in prompts sent to the AI provider. Prompt-building code
  * must not read identity fields at all, so a name or email cannot reach a
  * model provider by accident.
  */

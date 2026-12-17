@@ -10,7 +10,7 @@ import {
  */
 
 /** AI providers surfaced in the health check. */
-export const CIRCUIT_PROVIDERS = ["deepseek", "gemini"] as const;
+export const CIRCUIT_PROVIDERS = ["anthropic", "gemini"] as const;
 
 export type CircuitSnapshot = {
   provider: string;

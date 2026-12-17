@@ -1,3 +1,5 @@
+import { AiError } from "@/lib/ai/errors";
+
 /**
  * Bounded JSON extraction for model outputs.
  *
@@ -158,4 +160,20 @@ export function extractJsonArray(
     return { ok: false, reason: "not_json" };
   }
   return { ok: true, value: extracted.value };
+}
+
+/** Parse a model's JSON reply, salvaging fenced or prose-wrapped objects. */
+export function parseModelJsonText(text: string): unknown {
+  const stripped = text
+    .trim()
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "")
+    .trim();
+  try {
+    return JSON.parse(stripped) as unknown;
+  } catch {
+    const salvaged = extractFirstJsonObjectLenient(stripped);
+    if (salvaged.ok) return salvaged.value;
+    throw new AiError("AI_BAD_OUTPUT", "The model did not return valid JSON");
+  }
 }

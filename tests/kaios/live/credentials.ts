@@ -27,7 +27,7 @@ loadDotEnvLocal();
  */
 
 export type LiveCredentialReport = {
-  deepseek: boolean;
+  anthropic: boolean;
   gemini: boolean;
   supabase: boolean;
   supabaseServiceRole: boolean;
@@ -51,7 +51,7 @@ function present(value: string | undefined): boolean {
 
 export function liveCredentials(): LiveCredentialReport {
   return {
-    deepseek: present(process.env.DEEPSEEK_API_KEY),
+    anthropic: present(process.env.ANTHROPIC_API_KEY),
     gemini: present(process.env.GEMINI_API_KEY),
     supabase:
       present(process.env.NEXT_PUBLIC_SUPABASE_URL) &&

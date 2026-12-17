@@ -38,7 +38,7 @@ flowchart LR
   App[Railway: Next.js server]
   Redis[(Upstash Redis)]
   Supa[(Supabase Postgres)]
-  AI[DeepSeek / Gemini]
+  AI[Claude, Gemini backup]
 
   Client --> App
   App --> Redis

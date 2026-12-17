@@ -7,7 +7,7 @@ import { resolveLocale } from "@/lib/i18n/dictionary";
 import type { TechnicalAnalysis } from "@/lib/validations/analysis.schema";
 
 /**
- * When DeepSeek synthesis is wiped as a leak/retry, still show Gemini macros
+ * When the synthesis is wiped as a leak/retry, still show the photo macros
  * instead of "I didn't catch that" — the plate was already read.
  */
 export function fallbackPhotoSummaryFromAnalysis(
@@ -51,7 +51,7 @@ export function fallbackPhotoSummaryFromAnalysis(
     : `Overall score from the visible regions is ${overall}.`;
 }
 
-/** Keep a usable synthesis, else a deterministic summary from Gemini numbers. */
+/** Keep a usable synthesis, else a deterministic summary from the photo numbers. */
 export function resolvePhotoCoachSummary(input: {
   summary: string;
   locale: string;

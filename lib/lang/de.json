@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "Heute Token",
   "admin.costs.stat.period_usd": "{days}d USD",
   "admin.costs.stat.period_calls": "{days}d Anrufe",
-  "admin.costs.cache.title": "Präfix-Cache (DeepSeek)",
+  "admin.costs.cache.title": "Präfix-Cache",
   "admin.costs.cache.body": "In den letzten {days} Tagen kamen {percent} % der Eingabe-Tokens aus dem Cache ({hit} / {prompt} Eingabeaufforderungs-Token · {calls} Aufrufe). Höheres Verhältnis = niedrigere reale Rechnung.",
   "admin.costs.by_provider": "Nach Anbieter",
   "admin.costs.by_provider.empty": "Noch keine Aufzeichnungen – hier erscheinen neue KI-Aufrufe, nachdem die Migration angewendet wurde.",

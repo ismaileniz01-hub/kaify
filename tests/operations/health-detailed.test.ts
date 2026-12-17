@@ -56,20 +56,20 @@ describe("detailed health", () => {
 
   it("reports impaired non-critical checks but stays 200", async () => {
     db.queueStorage("avatars:list", { data: null, error: { message: "bucket" } });
-    h.circuits = [{ provider: "deepseek", open: true }, { provider: "gemini", open: false }];
+    h.circuits = [{ provider: "anthropic", open: true }, { provider: "gemini", open: false }];
     h.degraded = { active: true, since: "2026-12-06T10:00:00Z" };
     h.crons = [{ jobName: "cleanup", stale: true, lastStatus: "ok" }];
     const { status, body } = await detailed();
     expect(status).toBe(200);
     expect(body.checks.storage).toEqual({ status: "degraded", detail: "bucket" });
-    expect(body.checks.ai).toEqual({ status: "degraded", detail: "open: deepseek" });
+    expect(body.checks.ai).toEqual({ status: "degraded", detail: "open: anthropic" });
     expect(body.checks.degradedMode.detail).toContain("2026-12-06");
     expect(body.checks.cron).toEqual({ status: "degraded", detail: "late or failing: cleanup" });
   });
 
   it("returns 503 when the database or rate limiter is down", async () => {
     db.queue("profiles:select", { data: null, error: { message: "refused" } });
-    h.circuits = [{ provider: "deepseek", open: true }];
+    h.circuits = [{ provider: "anthropic", open: true }];
     const { status, body } = await detailed();
     expect(status).toBe(503);
     expect(body.status).toBe("degraded");

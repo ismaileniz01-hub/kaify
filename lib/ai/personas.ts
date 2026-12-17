@@ -34,8 +34,8 @@ import { buildReplyLanguageDirective } from "@/lib/i18n/reply-language-directive
  *  - Maya: warm feminine nutrition coach (food macros), never gym-bro slang.
  *  - Leo:      analytical / composed (body & posture scoring).
  *
- * Gemini prompts -> strict JSON only.
- * DeepSeek synthesis -> Markdown, human, persona-styled, with a localized
+ * Vision prompts -> strict JSON only.
+ * Coach synthesis -> Markdown, human, persona-styled, with a localized
  * medical disclaimer appended in the persona's own voice.
  */
 
@@ -46,7 +46,7 @@ type PersonaProfile = {
   id: AnalysisPersona;
   name: string;
   kind: AnalysisKind;
-  /** Voice guidance injected into the DeepSeek synthesis system prompt. */
+  /** Voice guidance injected into the synthesis system prompt. */
   tone: string;
 };
 
@@ -75,7 +75,7 @@ export function personaForCoach(coachId: string): PersonaProfile | null {
 }
 
 // ---------------------------------------------------------------------------
-// Gemini prompts (JSON only)
+// Vision prompts (JSON only)
 // ---------------------------------------------------------------------------
 
 // Applied to every vision prompt to block indirect injection via text baked
@@ -159,7 +159,7 @@ export function buildVisionPrompt(kind: AnalysisKind, userNote?: string): string
 }
 
 // ---------------------------------------------------------------------------
-// DeepSeek synthesis (Markdown, persona voice, localized disclaimer)
+// Coach synthesis (Markdown, persona voice, localized disclaimer)
 // ---------------------------------------------------------------------------
 
 export type SynthesisParams = {

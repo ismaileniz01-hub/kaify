@@ -7,14 +7,14 @@ import {
 } from "@/lib/ai/cost";
 
 describe("ai/cost", () => {
-  it("estimates DeepSeek cost from token usage", () => {
-    const result = estimateCostMicroUsd("deepseek", {
+  it("estimates Claude cost from token usage", () => {
+    const result = estimateCostMicroUsd("anthropic", {
       prompt_tokens: 1_000_000,
       completion_tokens: 0,
       total_tokens: 1_000_000,
     });
-    expect(result.usdMicro).toBe(Math.round(inputRatePer1M("deepseek") * 1_000_000));
-    expect(microToUsd(result.usdMicro)).toBe(inputRatePer1M("deepseek"));
+    expect(result.usdMicro).toBe(Math.round(inputRatePer1M("anthropic") * 1_000_000));
+    expect(microToUsd(result.usdMicro)).toBe(inputRatePer1M("anthropic"));
   });
 
   it("splits total-only usage heuristically", () => {
@@ -23,7 +23,7 @@ describe("ai/cost", () => {
     expect(result.promptTokens + result.completionTokens).toBe(1000);
   });
 
-  it("defaults Gemini 2.5 Flash list rates when env unset", () => {
+  it("defaults Gemini 3.5 Flash-Lite list rates when env unset", () => {
     const prevIn = process.env.AI_COST_GEMINI_INPUT_PER_1M;
     const prevOut = process.env.AI_COST_GEMINI_OUTPUT_PER_1M;
     delete process.env.AI_COST_GEMINI_INPUT_PER_1M;
@@ -37,5 +37,17 @@ describe("ai/cost", () => {
       if (prevOut === undefined) delete process.env.AI_COST_GEMINI_OUTPUT_PER_1M;
       else process.env.AI_COST_GEMINI_OUTPUT_PER_1M = prevOut;
     }
+  });
+
+  it("prices cache reads at a tenth and cache writes at 125% of fresh input", () => {
+    const { usdMicro } = estimateCostMicroUsd("anthropic", {
+      prompt_tokens: 3_000_000,
+      completion_tokens: 0,
+      total_tokens: 3_000_000,
+      prompt_cache_hit_tokens: 1_000_000,
+      prompt_cache_write_tokens: 1_000_000,
+    });
+    // $0.10 fresh + $0.01 read + $0.125 written
+    expect(usdMicro).toBe(235_000);
   });
 });

@@ -64,6 +64,7 @@
     "play:review-account": "node scripts/ops/provision-play-review-account.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
     "@aparajita/capacitor-secure-storage": "^8.0.0",
     "@capacitor/android": "8.5.3",
     "@capacitor/app": "^8.1.0",

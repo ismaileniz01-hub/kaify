@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "Today tokens",
   "admin.costs.stat.period_usd": "{days}d USD",
   "admin.costs.stat.period_calls": "{days}d calls",
-  "admin.costs.cache.title": "Prefix cache (DeepSeek)",
+  "admin.costs.cache.title": "Prefix cache",
   "admin.costs.cache.body": "In the last {days} days, {percent}% of input tokens came from cache ({hit} / {prompt} prompt tok · {calls} calls). Higher ratio = lower real bill.",
   "admin.costs.by_provider": "By provider",
   "admin.costs.by_provider.empty": "No records yet — new AI calls appear here after the migration is applied.",

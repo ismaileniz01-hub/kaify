@@ -77,7 +77,7 @@ async function resetCounter(admin: AdminClient, userId: string): Promise<void> {
 
 /**
  * Opt-in conversation compress. Not invoked automatically from chat.
- * If used, the DeepSeek call is platform-metered (`operation: "memory"`).
+ * If used, the model call is platform-metered (`operation: "memory"`).
  */
 export async function condenseMemory(params: {
   userId: string;

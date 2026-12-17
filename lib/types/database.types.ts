@@ -310,7 +310,7 @@ type UsageEventRow = {
   created_at: string;
 };
 
-type AiProvider = "deepseek" | "gemini";
+type AiProvider = "deepseek" | "gemini" | "anthropic";
 
 type AiUsageLedgerRow = {
   id: string;

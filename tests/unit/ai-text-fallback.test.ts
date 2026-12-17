@@ -1,8 +1,8 @@
 /**
- * K-030: DeepSeek was the only text provider and a turn had no overall
- * deadline (60 s per attempt × 3 attempts, plus an unbounded stream). Now:
- *  - every DeepSeek phase has a deadline, so a hung provider ends the turn;
- *  - a DeepSeek failure before any output is answered by Gemini instead.
+ * K-030: one text provider without an overall deadline could hold or lose a
+ * turn. So:
+ *  - every Claude phase has a deadline, so a hung provider ends the turn;
+ *  - a Claude failure before any output is answered by Gemini instead.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -15,13 +15,10 @@ vi.mock("@/lib/ai/usage-ledger", () => ({
 }));
 
 import { ModelRouter } from "@/lib/ai/model-router";
-import * as deepseek from "@/lib/ai/deepseek.client";
+import { __setClaudeLimits as setLimits } from "@/lib/ai/claude.client";
 import { AiError } from "@/lib/ai/errors";
 import { __resetAllCircuits, __setCircuitSharedStore } from "@/lib/resilience/circuit";
 import type { StreamEvent } from "@/lib/ai/types";
-
-const setLimits = (v: Parameters<typeof deepseek.__setDeepSeekLimits>[0]) =>
-  (deepseek as Partial<typeof deepseek>).__setDeepSeekLimits?.(v);
 
 type Init = { signal?: AbortSignal; body?: string };
 
@@ -63,11 +60,10 @@ beforeEach(() => {
   __resetAllCircuits();
   __setCircuitSharedStore(null);
   geminiBodies = [];
-  vi.stubEnv("DEEPSEEK_API_KEY", "ds-test-key");
+  vi.stubEnv("ANTHROPIC_API_KEY", "sk-ant-test-key");
   vi.stubEnv("GEMINI_API_KEY", "gm-test-key");
   vi.stubEnv("UPSTASH_REDIS_REST_URL", "");
   vi.stubEnv("UPSTASH_REDIS_REST_TOKEN", "");
-  // Optional chaining keeps the test meaningful against code without the hook.
   setLimits({
     completeAttemptMs: 100,
     completeTotalMs: 250,
@@ -85,18 +81,18 @@ afterEach(() => {
   __resetAllCircuits();
 });
 
-function stubProviders(deepseek: (init?: Init) => Promise<Response>) {
-  vi.stubGlobal("fetch", async (url: string, init?: Init) => {
+function stubProviders(claude: (init?: Init) => Promise<Response>) {
+  vi.stubGlobal("fetch", async (url: string | URL, init?: Init) => {
     if (String(url).includes("generativelanguage.googleapis.com")) {
       geminiBodies.push(JSON.parse(init?.body ?? "{}"));
       return geminiReply("Do 3 sets of 8.");
     }
-    return deepseek(init);
+    return claude(init);
   });
 }
 
-describe("K-030: bounded DeepSeek turns with a Gemini fallback", () => {
-  it("a DeepSeek outage (503) is answered by Gemini on the streaming path", async () => {
+describe("K-030: bounded Claude turns with a Gemini fallback", () => {
+  it("a Claude outage (503) is answered by Gemini on the streaming path", async () => {
     stubProviders(async () => new Response("unavailable", { status: 503 }));
     const events = await collect(ModelRouter.streamText(messages));
     expect(events.filter((e) => e.type === "delta").map((e) => (e as { content: string }).content).join("")).toBe(
@@ -108,7 +104,7 @@ describe("K-030: bounded DeepSeek turns with a Gemini fallback", () => {
     expect(body.contents.map((c) => c.role)).toEqual(["user"]);
   });
 
-  it("a hung DeepSeek connection ends within its deadline and falls back", async () => {
+  it("a hung Claude connection ends within its deadline and falls back", async () => {
     stubProviders(hang);
     const started = Date.now();
     const result = await Promise.race([
@@ -130,7 +126,10 @@ describe("K-030: bounded DeepSeek turns with a Gemini fallback", () => {
           );
         },
       });
-      return new Response(body, { status: 200 });
+      return new Response(body, {
+        status: 200,
+        headers: { "content-type": "text/event-stream" },
+      });
     });
     const result = await Promise.race([
       collect(ModelRouter.streamText(messages)),
@@ -156,12 +155,18 @@ describe("K-030: bounded DeepSeek turns with a Gemini fallback", () => {
     expect(geminiBodies).toHaveLength(0);
   });
 
-  it("without a Gemini key the DeepSeek error surfaces unchanged", async () => {
+  it("without a Gemini key the Claude error surfaces unchanged", async () => {
     vi.stubEnv("GEMINI_API_KEY", "");
     stubProviders(async () => new Response("unavailable", { status: 503 }));
     const err = await ModelRouter.completeText(messages).catch((e: unknown) => e);
     expect(err).toBeInstanceOf(AiError);
     expect((err as AiError).code).toBe("AI_UPSTREAM");
     expect(geminiBodies).toHaveLength(0);
+  });
+
+  it("a missing Claude key falls back instead of stopping every coach", async () => {
+    vi.stubEnv("ANTHROPIC_API_KEY", "");
+    stubProviders(hang);
+    expect((await ModelRouter.completeText(messages)).content).toBe("Do 3 sets of 8.");
   });
 });

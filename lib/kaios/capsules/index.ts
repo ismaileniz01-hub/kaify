@@ -186,7 +186,7 @@ function uniqueCapsules(parts: string[]): string[] {
 }
 
 /**
- * Coach capsules that never change mid-conversation. DeepSeek prefix cache
+ * Coach capsules that never change mid-conversation. The prompt cache
  * requires this block to be byte-identical for a given coach (locale is applied
  * in the compiler). Task/intent steering lives in the volatile turn block.
  */

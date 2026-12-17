@@ -1618,7 +1618,7 @@
   "admin.costs.stat.today_tokens": "Bugün token",
   "admin.costs.stat.period_usd": "{days}g USD",
   "admin.costs.stat.period_calls": "{days}g çağrı",
-  "admin.costs.cache.title": "Prefix önbellek (DeepSeek)",
+  "admin.costs.cache.title": "Prefix önbellek",
   "admin.costs.cache.body": "Son {days} günde girdi tokenlerinin %{percent}'i önbellekten geldi ({hit} / {prompt} prompt tok · {calls} çağrı). Yüksek oran = düşük gerçek fatura.",
   "admin.costs.by_provider": "Sağlayıcıya göre",
   "admin.costs.by_provider.empty": "Henüz kayıt yok — migration uygulandıktan sonra yeni AI çağrıları burada görünür.",

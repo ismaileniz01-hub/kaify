@@ -30,7 +30,7 @@ export type ResilientOptions<T> = {
  * The self-healing entry point: retry (backoff+jitter) inside a circuit
  * breaker, with an optional fallback for graceful degradation.
  *
- *   resilient("deepseek", () => callProvider(), { fallback: () => cached })
+ *   resilient("anthropic", () => callProvider(), { fallback: () => cached })
  *
  * A single logical call = one circuit outcome (all internal retries collapse
  * into one success/failure), so the breaker reflects real dependency health.

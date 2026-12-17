@@ -187,15 +187,15 @@ describe("GET /api/cron/self-recovery", () => {
     expect(out).toMatchObject({ database: "ok", degradedBefore: true, recovered: true, degradedAfter: false });
     expect(h.exited).toBe(1);
 
-    h.circuits = [{ name: "deepseek", open: true }, { name: "gemini", open: false }];
+    h.circuits = [{ name: "anthropic", open: true }, { name: "gemini", open: false }];
     out = await body(await selfRecovery(req("/api/cron/self-recovery")));
-    expect(out).toMatchObject({ openCircuits: ["deepseek"], recovered: true });
-    expect(h.reset).toEqual(["deepseek"]);
+    expect(out).toMatchObject({ openCircuits: ["anthropic"], recovered: true });
+    expect(h.reset).toEqual(["anthropic"]);
   });
 
   it("changes nothing while the database is down", async () => {
     h.degradedActive = true;
-    h.circuits = [{ name: "deepseek", open: true }];
+    h.circuits = [{ name: "anthropic", open: true }];
     db.queue("profiles:select", { data: null, error: { message: "down" } });
     const out = await body(await selfRecovery(req("/api/cron/self-recovery")));
     expect(out).toMatchObject({ database: "down", recovered: false, degradedAfter: true });

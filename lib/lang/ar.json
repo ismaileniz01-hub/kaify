@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "اليوم الرموز",
   "admin.costs.stat.period_usd": "{days}d دولار أمريكي",
   "admin.costs.stat.period_calls": "{days}d مكالمات",
-  "admin.costs.cache.title": "ذاكرة التخزين المؤقت للبادئة (DeepSeek)",
+  "admin.costs.cache.title": "ذاكرة التخزين المؤقت للبادئة",
   "admin.costs.cache.body": "في آخر {days} يوم، {percent}% من رموز الإدخال جاءت من ذاكرة التخزين المؤقت ({hit} / {prompt} توك توك · {calls} المكالمات). نسبة أعلى = فاتورة حقيقية أقل.",
   "admin.costs.by_provider": "بواسطة المزود",
   "admin.costs.by_provider.empty": "لا توجد سجلات حتى الآن - تظهر مكالمات الذكاء الاصطناعي الجديدة هنا بعد تطبيق الترحيل.",

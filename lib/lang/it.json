@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "Gettoni di oggi",
   "admin.costs.stat.period_usd": "{days}d USD",
   "admin.costs.stat.period_calls": "{days}d chiama",
-  "admin.costs.cache.title": "Cache del prefisso (DeepSeek)",
+  "admin.costs.cache.title": "Cache del prefisso",
   "admin.costs.cache.body": "Negli ultimi {days} giorni, il {percent}% dei token di input proveniva dalla cache ({hit} / {prompt} prompt tok · {calls} chiamate). Rapporto più alto = fattura reale più bassa.",
   "admin.costs.by_provider": "Per fornitore",
   "admin.costs.by_provider.empty": "Ancora nessun record: le nuove chiamate AI vengono visualizzate qui dopo l'applicazione della migrazione.",

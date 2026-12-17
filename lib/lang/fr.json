@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "Jetons d'aujourd'hui",
   "admin.costs.stat.period_usd": "{days}d USD",
   "admin.costs.stat.period_calls": "{days}d appels",
-  "admin.costs.cache.title": "Cache de préfixes (DeepSeek)",
+  "admin.costs.cache.title": "Cache de préfixes",
   "admin.costs.cache.body": "Au cours des {days} derniers jours, {percent} % des jetons d'entrée provenaient du cache (appels d'invite {hit} / {prompt} · {calls}). Ratio plus élevé = facture réelle inférieure.",
   "admin.costs.by_provider": "Par fournisseur",
   "admin.costs.by_provider.empty": "Aucun enregistrement pour l'instant : les nouveaux appels IA apparaissent ici une fois la migration appliquée.",

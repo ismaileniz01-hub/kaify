@@ -15,7 +15,6 @@ export type TokenBreakdown = {
   outputHint: number;
   history: number;
   userMessage: number;
-  cachePad: number;
   prefix: number;
   total: number;
 };
@@ -55,13 +54,10 @@ export function estimateTextTokens(text: string): number {
 }
 
 export function buildTokenBreakdown(
-  parts: Omit<TokenBreakdown, "total" | "prefix" | "cachePad"> & {
-    cachePad?: number;
-  },
+  parts: Omit<TokenBreakdown, "total" | "prefix">,
 ): TokenBreakdown {
-  const cachePad = parts.cachePad ?? 0;
   const prefix =
-    parts.core + parts.safety + parts.capsules + parts.locale + cachePad;
+    parts.core + parts.safety + parts.capsules + parts.locale;
   const total =
     prefix +
     parts.trusted +
@@ -69,7 +65,7 @@ export function buildTokenBreakdown(
     parts.outputHint +
     parts.history +
     parts.userMessage;
-  return { ...parts, cachePad, prefix, total };
+  return { ...parts, prefix, total };
 }
 
 export function providerUsageFromTokenUsage(
@@ -90,7 +86,10 @@ export function providerUsageFromTokenUsage(
     outputTokens: usage.completion_tokens ?? null,
     totalTokens: usage.total_tokens ?? null,
     cacheHitTokens: usage.prompt_cache_hit_tokens ?? null,
-    cacheMissTokens: usage.prompt_cache_miss_tokens ?? null,
+    cacheMissTokens:
+      usage.prompt_cache_hit_tokens === undefined
+        ? null
+        : usage.prompt_tokens - usage.prompt_cache_hit_tokens,
     source: "provider",
   };
 }

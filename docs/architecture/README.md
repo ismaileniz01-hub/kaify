@@ -12,7 +12,7 @@ flowchart TB
   SVC[Service Layer lib/services]
   DOM[Domain Facades lib/domains]
   DB[(Supabase Postgres RLS)]
-  AI[DeepSeek + Gemini]
+  AI[Claude, Gemini backup]
   Cache[(Upstash Redis)]
 
   Client --> Edge --> API

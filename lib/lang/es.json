@@ -1659,7 +1659,7 @@
   "admin.costs.stat.today_tokens": "tokens de hoy",
   "admin.costs.stat.period_usd": "{days}d USD",
   "admin.costs.stat.period_calls": "{days}d llamadas",
-  "admin.costs.cache.title": "Caché de prefijo (DeepSeek)",
+  "admin.costs.cache.title": "Caché de prefijo",
   "admin.costs.cache.body": "En los últimos {days} días, el {percent}% de los tokens de entrada provinieron de la caché ({hit} / {prompt} avisos tok · {calls} llamadas). Mayor ratio = menor factura real.",
   "admin.costs.by_provider": "Por proveedor",
   "admin.costs.by_provider.empty": "Aún no hay registros: aquí aparecen nuevas llamadas de IA después de que se aplica la migración.",

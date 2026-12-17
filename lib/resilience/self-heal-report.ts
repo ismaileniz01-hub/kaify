@@ -1,5 +1,5 @@
-import { getDeepSeekConfig } from "@/lib/ai/env";
-import { createChatCompletion } from "@/lib/ai/deepseek.client";
+import { getClaudeConfig } from "@/lib/ai/env";
+import { createChatCompletion } from "@/lib/ai/claude.client";
 import { getCircuitSnapshots } from "@/lib/resilience/circuit";
 import { getDegradedState } from "@/lib/resilience/degraded-mode";
 import { getErrorMonitorSnapshot } from "@/lib/resilience/error-monitor";
@@ -38,9 +38,9 @@ export async function buildSelfHealSnapshot(options?: {
 
 async function generateSelfHealReport(snapshot: SelfHealSnapshot): Promise<string | null> {
   try {
-    getDeepSeekConfig();
+    getClaudeConfig();
   } catch {
-    return "AI raporu üretilemedi: DeepSeek yapılandırılmamış.";
+    return "AI raporu üretilemedi: Claude yapılandırılmamış.";
   }
 
   const context = JSON.stringify(

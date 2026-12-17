@@ -217,7 +217,7 @@ If notifications stop: verify the job is `active`, `CRON_SECRET` matches, and
 - **Operator hub**: `/admin` — users, today's AI cost, degraded mode, env flags.
   Sub-pages: `/admin/costs` (token/USD ledger), `/admin/self-heal`,
   `/admin/audit` (admin action trail).
-- **AI cost ledger**: every DeepSeek/Gemini call writes to `ai_usage_ledger`
+- **AI cost ledger**: every Claude/Gemini call writes to `ai_usage_ledger`
   (estimated USD from `AI_COST_*` env rates). Anomalies land in `cost_alerts`.
   Tune thresholds: `AI_COST_USER_DAILY_TOKENS_ALERT`,
   `AI_COST_DAILY_ANOMALY_MULTIPLIER`.

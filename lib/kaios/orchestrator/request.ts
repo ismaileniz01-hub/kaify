@@ -2,8 +2,8 @@
  * KAIOS request orchestrator — single conversational inference for normal turns.
  *
  * Streaming protocol (plan §4):
- * - needs_structure=false → DeepSeek stream → SSE delta* → done envelope
- * - needs_structure=true  → DeepSeek stream (JSON held) → live `message`
+ * - needs_structure=false → model stream → SSE delta* → done envelope
+ * - needs_structure=true  → model stream (JSON held) → live `message`
  *   field deltas → done (+ card from the same envelope)
  *
  * Never calls structured-chat second LLM.

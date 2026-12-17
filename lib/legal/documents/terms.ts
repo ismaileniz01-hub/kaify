@@ -17,7 +17,7 @@ import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT: LegalDocument = {
   title: "Terms of Service",
-  subtitle: `Last updated: November 28, 2026 · Version ${TERMS_VERSION} · English controlling`,
+  subtitle: `Last updated: December 18, 2026 · Version ${TERMS_VERSION} · English controlling`,
   intro: `These Terms of Service ("Terms") form a binding agreement between you and ${LEGAL_ENTITY} for use of Kaify Ai (${LEGAL_URL}), a subscription-based fitness and wellness technology service. By creating an account, clicking accept, or using Kaify Ai, you agree to these Terms and our Privacy Policy. If you do not agree, do not use Kaify Ai.`,
   sections: [
     {
@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai uses AI systems (including third-party providers such as Google Gemini for vision-related analysis and DeepSeek for conversational coaching) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Google, DeepSeek, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
+          text: "Kaify Ai uses AI systems (including third-party providers such as Anthropic for coaching chat and photo analysis, with Google Gemini as a backup) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Anthropic, Google, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
         },
         {
           type: "ul",

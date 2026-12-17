@@ -67,8 +67,8 @@ export type AnalyzePhotoResult = {
   messageId: string | null;
   userMessageId: string | null;
   confirmation: PhotoAnalyticsConfirmation | null;
-  geminiCalls: number;
-  deepseekCalls: number;
+  visionCalls: number;
+  textCalls: number;
   reused: boolean;
 };
 
@@ -285,8 +285,8 @@ async function queueFoodPhotoConfirmation(params: {
 /**
  * Photo analysis:
  *  1. Normalize image bytes (fingerprint source).
- *  2. Same-user / same-type fingerprint reuse (no Gemini, no extra quota).
- *  3. Else reserve quota → one Gemini envelope → DeepSeek synthesis → persist.
+ *  2. Same-user / same-type fingerprint reuse (no vision call, no extra quota).
+ *  3. Else reserve quota → one vision envelope → coach synthesis → persist.
  */
 export async function analyzePhoto(
   params: AnalyzePhotoParams,
@@ -360,8 +360,8 @@ export async function analyzePhoto(
         messageId: reusedRow.id,
         userMessageId: null,
         confirmation,
-        geminiCalls: 0,
-        deepseekCalls: 0,
+        visionCalls: 0,
+        textCalls: 0,
         reused: true,
       };
     }
@@ -524,8 +524,8 @@ export async function analyzePhoto(
     messageId: inserted?.id ?? null,
     userMessageId: insertedUserPhoto?.id ?? null,
     confirmation,
-    geminiCalls: result.geminiCalls,
-    deepseekCalls: result.deepseekCalls,
+    visionCalls: result.visionCalls,
+    textCalls: result.textCalls,
     reused: false,
   };
 }
