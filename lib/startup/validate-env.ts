@@ -43,6 +43,8 @@ export function validateEnvAtBoot(): void {
     CSRF_SECRET: process.env.CSRF_SECRET,
     ADMIN_HUB_PASSWORD: process.env.ADMIN_HUB_PASSWORD,
     ADMIN_HUB_SECRET: process.env.ADMIN_HUB_SECRET,
+    // Without it, chat and health notes are stored as plaintext (lib/security/field-crypto.ts).
+    DATA_ENCRYPTION_KEY: process.env.DATA_ENCRYPTION_KEY,
   };
   const missingSoft = Object.entries(softVars)
     .filter(([, v]) => !v || v.includes("your_"))

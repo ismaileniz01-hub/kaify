@@ -5,6 +5,7 @@ import { runCouncilTurn } from "@/lib/kaios/council/turns";
 import { aiCopy } from "@/lib/ai/ai-copy";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
 import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
+import { decryptMessageRows } from "@/lib/security/field-crypto";
 
 export { teamMeetingWeekKey } from "@/lib/team/meeting-week";
 
@@ -28,7 +29,7 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
     throw new ApiError("INTERNAL_ERROR", "Could not load the team chat.");
   }
 
-  return (data ?? []).map(mapChatMessageRow);
+  return decryptMessageRows(data).map(mapChatMessageRow);
 }
 
 export async function assertTeamChatUnlocked(userId: string): Promise<void> {
