@@ -4,6 +4,7 @@ import {
   COACH_RULES_CAPSULE,
   ALEX_PROGRESSION,
   MAYA_PROFILE,
+  KAI_RITUALS,
   SAFETY_CAPSULE,
   LOCALIZATION_CAPSULE,
   ALEX_CORE,
@@ -67,6 +68,7 @@ const ALL_CAPSULES: Array<[string, string]> = [
   ["LEO_TREND", LEO_TREND],
   ["LEO_POSTURE", LEO_POSTURE],
   ["KAI_CORE", KAI_CORE],
+  ["KAI_RITUALS", KAI_RITUALS],
   ["KAI_MOTIVATION", KAI_MOTIVATION],
   ["KAI_EMOTIONAL", KAI_EMOTIONAL],
   ["KAI_CELEBRATION", KAI_CELEBRATION],
@@ -165,6 +167,9 @@ describe("KAIOS capsules", () => {
     expect(COACH_RULES_CAPSULE).toContain("never claim to be human");
     expect(SAFETY_CAPSULE).toContain("eating_disorder_signs");
     expect(CORE_CAPSULE).not.toContain("never_claim_ai_bot_model");
+    expect(KAI_RITUALS).toContain("one playful objection");
+    expect(KAI_RITUALS).toMatch(/soft_only.*under_18/);
+    expect(KAI_RITUALS).toMatch(/never: guilt or abandonment words/);
     expect(ALEX_CORE).toContain("teammate_work");
     expect(MAYA_MEAL_PLANNING).toContain("calorie_goal");
     expect(MAYA_MEAL_PLANNING).toContain("alex_last_plan");

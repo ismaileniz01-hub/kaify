@@ -63,6 +63,7 @@ export {
   KAI_MODE_COUNCIL,
   KAI_MODE_CONTINUATION,
   KAI_MODE_RESISTANCE,
+  KAI_RITUALS,
   selectKaiCapsules,
 } from "@/lib/kaios/capsules/kai";
 export {
