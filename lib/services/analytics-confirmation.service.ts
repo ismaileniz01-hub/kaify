@@ -1,15 +1,18 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError } from "@/lib/api/errors";
 import { writeConfirmAnalyticsPending } from "@/lib/repositories/analytics-write.repository";
 import { invalidateHomeBundleCache, invalidateUserReadCaches } from "@/lib/cache/invalidate";
 import { sanitizeAnalyticsPatch, sanitizeMealMacros } from "@/lib/analytics/bounds";
-import { patchAnalyticsDaily } from "@/lib/services/analytics.service";
 import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
 import {
+  applyConfirmationEdit,
+  confirmationCardFromPending,
   mergeConfirmationStamp,
-  mergeCorrectedAnalyticsPayload,
   sanitizeAnalyticsDelta,
+  type ChatConfirmationPayload,
+  type ConfirmationEdit,
   type PendingAnalyticsPayload,
 } from "@/lib/analytics/confirmation-payload";
 import { emitProductEvent, emitFirstActivation, productEventIdempotencyKey } from "@/lib/events/product";
@@ -167,25 +170,45 @@ export async function confirmPendingAnalytics(
   pendingId: string,
 ): Promise<void> {
   const admin = createAdminSupabaseClient() as SupabaseClient;
-  const { data: pending } = await admin
+  const { data: pending, error: readError } = await admin
     .from("analytics_pending_confirmations")
-    .select("payload, message_id, source_message_id, status")
+    .select("payload, message_id, source_message_id, status, created_at")
     .eq("id", pendingId)
     .eq("user_id", userId)
     .maybeSingle();
-
-  const alreadyResolved =
-    pending?.status === "confirmed" || pending?.status === "rejected"
-      ? (pending.status as "confirmed" | "rejected")
-      : null;
-  if (alreadyResolved) {
+  if (readError) {
+    throw new ApiError("INTERNAL_ERROR", "Could not read the confirmation.");
+  }
+  if (!pending) {
+    throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.", {
+      reason: "missing",
+    });
+  }
+  if (pending.status === "rejected") {
+    // A card the user skipped never saves later (a "yes" after "no").
     await stampConfirmationOnChatMessages({
       admin,
       userId,
       pendingId,
-      status: alreadyResolved,
-      messageId: pending?.message_id,
-      sourceMessageId: pending?.source_message_id,
+      status: "rejected",
+      messageId: pending.message_id,
+      sourceMessageId: pending.source_message_id,
+    });
+    throw new ApiError("CONFLICT", "This card was skipped.", { reason: "rejected" });
+  }
+  if (pending.status === "pending" && pendingAnalyticsIsExpired(pending.created_at)) {
+    throw new ApiError("NOT_FOUND", "This card has expired.", { reason: "expired" });
+  }
+
+  if (pending.status === "confirmed") {
+    // Retry after a slow first try: already saved, so this is a success.
+    await stampConfirmationOnChatMessages({
+      admin,
+      userId,
+      pendingId,
+      status: "confirmed",
+      messageId: pending.message_id,
+      sourceMessageId: pending.source_message_id,
     });
     return;
   }
@@ -196,33 +219,21 @@ export async function confirmPendingAnalytics(
     userId,
     pendingId,
     status: "confirmed",
-    messageId: pending?.message_id,
-    sourceMessageId: pending?.source_message_id,
+    messageId: pending.message_id,
+    sourceMessageId: pending.source_message_id,
   });
 
   const payload =
-    pending?.payload && typeof pending.payload === "object"
+    pending.payload && typeof pending.payload === "object"
       ? (pending.payload as {
           meal?: { calories?: number; protein?: number; carbs?: number; fat?: number };
           patch?: Record<string, number>;
+          delta?: { waterLiters?: number; workoutsCompleted?: number };
           summary?: string;
         })
       : null;
-  if (payload?.meal && payload.patch) {
-    const extras: Record<string, number> = {};
-    const water = Number(payload.patch.waterLiters ?? payload.patch.water_liters);
-    if (Number.isFinite(water) && water > 0) extras.waterLiters = water;
-    if (Object.keys(extras).length > 0) {
-      try {
-        await patchAnalyticsDaily(userId, extras);
-      } catch (error) {
-        logger.warn("[analytics-confirmation] water patch after meal failed", {
-          pendingId,
-          error: error instanceof Error ? error.message : "unknown",
-        });
-      }
-    }
-  }
+  // The confirm RPC already applied any water in the card (delta or older
+  // patch); a second write here overwrote water logged in between.
   await Promise.all([
     invalidateUserReadCaches(userId),
     invalidateHomeBundleCache(userId),
@@ -232,6 +243,18 @@ export async function confirmPendingAnalytics(
       error: error instanceof Error ? error.message : "unknown",
     });
   });
+  await emitConfirmedEvents(userId, payload);
+}
+
+async function emitConfirmedEvents(
+  userId: string,
+  payload: {
+    meal?: { calories?: number; protein?: number; carbs?: number; fat?: number };
+    patch?: Record<string, number>;
+    delta?: { waterLiters?: number; workoutsCompleted?: number };
+    summary?: string;
+  } | null,
+): Promise<void> {
   if (payload?.meal) {
     await emitKaiosEventBestEffort({
       category: "nutrition",
@@ -251,7 +274,11 @@ export async function confirmPendingAnalytics(
     });
     emitFirstActivation("activation.first_scan_confirmed", userId, "scan");
   }
-  const workouts = Number(payload?.patch?.workoutsCompleted ?? payload?.patch?.workouts_completed);
+  const workouts = Number(
+    payload?.delta?.workoutsCompleted ??
+      payload?.patch?.workoutsCompleted ??
+      payload?.patch?.workouts_completed,
+  );
   if (Number.isFinite(workouts) && workouts > 0) {
     await emitKaiosEventBestEffort({
       category: "training",
@@ -261,7 +288,9 @@ export async function confirmPendingAnalytics(
       at: new Date().toISOString(),
     });
   }
-  const water = Number(payload?.patch?.waterLiters ?? payload?.patch?.water_liters);
+  const water = Number(
+    payload?.delta?.waterLiters ?? payload?.patch?.waterLiters ?? payload?.patch?.water_liters,
+  );
   if (Number.isFinite(water) && water > 0) {
     await emitKaiosEventBestEffort({
       category: "hydration",
@@ -333,45 +362,94 @@ export async function rejectPendingAnalytics(
 export async function correctPendingAnalytics(
   userId: string,
   pendingId: string,
-  macros: { calories: number; protein: number; carbs: number; fat: number },
+  edit: ConfirmationEdit,
 ): Promise<void> {
   const admin = createAdminSupabaseClient() as SupabaseClient;
-  const { data: pending } = await admin
+  const { data: pending, error: readError } = await admin
     .from("analytics_pending_confirmations")
-    .select("payload")
+    .select("payload, status, created_at")
     .eq("id", pendingId)
     .eq("user_id", userId)
-    .eq("status", "pending")
     .maybeSingle();
+  if (readError) {
+    throw new ApiError("INTERNAL_ERROR", "Could not read the confirmation.");
+  }
   if (!pending) {
-    throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.");
+    throw new ApiError("NOT_FOUND", "No pending record awaiting confirmation was found.", {
+      reason: "missing",
+    });
+  }
+  // A retry after the first try already saved: confirm is idempotent.
+  if (pending.status !== "pending") {
+    await confirmPendingAnalytics(userId, pendingId);
+    return;
+  }
+  if (pendingAnalyticsIsExpired(pending.created_at)) {
+    throw new ApiError("NOT_FOUND", "This card has expired.", { reason: "expired" });
   }
   const current =
     pending.payload && typeof pending.payload === "object"
       ? (pending.payload as PendingAnalyticsPayload)
-      : { summary: "corrected meal" };
-  const meal = sanitizeMealMacros(macros);
-  const next = mergeCorrectedAnalyticsPayload(current, meal);
-  await admin
+      : { summary: "corrected entry" };
+  const next = applyConfirmationEdit(current, edit);
+  if (next.meal) next.meal = sanitizeMealMacros(next.meal);
+  const { error: updateError } = await admin
     .from("analytics_pending_confirmations")
     .update({
       payload: next as unknown as Json,
     })
     .eq("id", pendingId)
-    .eq("user_id", userId);
-  await recordScanCorrection({
-    userId,
-    pendingId,
-    action: "correct",
-    meal,
-  });
-  emitProductEvent({
-    name: "scan.corrected",
-    userId,
-    properties: { scan_type: "meal", action: "correct" },
-    idempotencyKey: productEventIdempotencyKey(["scan.corrected", userId, pendingId]),
-  });
+    .eq("user_id", userId)
+    .eq("status", "pending");
+  if (updateError) {
+    throw new ApiError("INTERNAL_ERROR", "Could not save the edit.");
+  }
+  if (edit.kind === "meal" && next.meal) {
+    await recordScanCorrection({
+      userId,
+      pendingId,
+      action: "correct",
+      meal: next.meal,
+    });
+    emitProductEvent({
+      name: "scan.corrected",
+      userId,
+      properties: { scan_type: "meal", action: "correct" },
+      idempotencyKey: productEventIdempotencyKey(["scan.corrected", userId, pendingId]),
+    });
+  }
   await confirmPendingAnalytics(userId, pendingId);
+}
+
+/** Open cards the user has not answered yet, newest first (Analiz page tray). */
+export async function listOpenPendingAnalytics(
+  userId: string,
+  limit = 10,
+): Promise<Array<ChatConfirmationPayload & { coachId: string }>> {
+  // K-055: the caller's own cards, read under RLS (analytics_pending_own).
+  const supabase = await createServerSupabaseClient();
+  const { data, error } = await supabase
+    .from("analytics_pending_confirmations")
+    .select("id, coach_id, payload, created_at")
+    .eq("user_id", userId)
+    .eq("status", "pending")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  if (error) {
+    throw new ApiError("INTERNAL_ERROR", "Could not load open cards.");
+  }
+  const now = Date.now();
+  return (data ?? [])
+    .filter((row) => !pendingAnalyticsIsExpired(String(row.created_at), now))
+    .filter((row) => row.payload && typeof row.payload === "object")
+    .map((row) => ({
+      ...confirmationCardFromPending(
+        String(row.id),
+        row.payload as PendingAnalyticsPayload,
+        String(row.created_at),
+      ),
+      coachId: String(row.coach_id),
+    }));
 }
 
 async function recordScanCorrection(params: {

@@ -53,8 +53,17 @@ import {
   resolveEquipmentPreference,
 } from "@/lib/kaios/tools/dispatch";
 import { maybeQueueCoachLogConfirmation, looksLikeChatYes } from "@/lib/kaios/analytics/chat-log";
+import {
+  hideCoachLogMarkers,
+  parseCoachLogMarker,
+  stripCoachLogMarkers,
+  type CoachLogSignal,
+} from "@/lib/kaios/analytics/log-marker";
 import { confirmLatestPendingAnalytics } from "@/lib/services/analytics-confirmation.service";
-import type { PendingAnalyticsPayload } from "@/lib/analytics/confirmation-payload";
+import type {
+  ChatConfirmationPayload,
+  PendingAnalyticsPayload,
+} from "@/lib/analytics/confirmation-payload";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
 import { ensureAlexDailyCardio } from "@/lib/kaios/alex/daily-cardio";
@@ -92,7 +101,7 @@ function truthsFromChatYes(
     });
   }
   const waterLiters = Number(
-    applied.patch?.waterLiters ?? applied.patch?.water_liters,
+    applied.delta?.waterLiters ?? applied.patch?.waterLiters ?? applied.patch?.water_liters,
   );
   if (Number.isFinite(waterLiters) && waterLiters > 0) {
     truths.push({
@@ -102,7 +111,15 @@ function truthsFromChatYes(
       data: { saved: true, waterLiters },
     });
   }
-  if (
+  const workouts = Number(applied.delta?.workoutsCompleted);
+  if (Number.isFinite(workouts) && workouts > 0) {
+    truths.push({
+      status: "SUCCEEDED",
+      tool: "logWorkout",
+      message: "Confirmed from chat yes",
+      data: { saved: true, ...applied.delta },
+    });
+  } else if (
     truths.length === 0 &&
     applied.patch &&
     Object.keys(applied.patch).length > 0
@@ -337,18 +354,10 @@ export async function* orchestrateCoachChat(
   let envelope: BaseEnvelope;
   let awaitUser = false;
   let actionTruth: ActionTruthRecord[] = [...prefetch.truths];
-  let confirmation:
-    | {
-        pendingId: string;
-        summary: string;
-        calories?: number;
-        protein?: number;
-        carbs?: number;
-        fat?: number;
-        waterLiters?: number;
-      }
-    | undefined;
+  let confirmation: ChatConfirmationPayload | undefined;
   let appliedExistingConfirmation = false;
+  /** Hidden end-of-reply marker: the model saw a finished workout, water or meal. */
+  let logSignal: CoachLogSignal | null = null;
 
   if (!needsStructuredOutput(intent)) {
     modelCallCount = 1;
@@ -409,7 +418,8 @@ export async function* orchestrateCoachChat(
         assistantText = next;
         if (looksLikeJsonStreamPrefix(next)) {
           holdJsonStream = true;
-          const extracted = partialJsonStringField(next, "message");
+          const extractedRaw = partialJsonStringField(next, "message");
+          const extracted = extractedRaw ? hideCoachLogMarkers(extractedRaw) : extractedRaw;
           if (extracted && extracted.length > streamedVisible.length) {
             yield {
               event: "delta",
@@ -419,7 +429,10 @@ export async function* orchestrateCoachChat(
           }
           continue;
         }
-        const visible = visibleStreamDelta(previous, next);
+        const visible = visibleStreamDelta(
+          hideCoachLogMarkers(previous),
+          hideCoachLogMarkers(next),
+        );
         if (visible) {
           yield { event: "delta", data: { content: visible } };
           streamedVisible += visible;
@@ -433,6 +446,8 @@ export async function* orchestrateCoachChat(
     assistantText = coachVisibleMessage(
       scrubModelOutput(assistantText, compiled.canary),
     );
+    logSignal = parseCoachLogMarker(assistantText);
+    assistantText = stripCoachLogMarkers(assistantText);
     if (holdJsonStream && assistantText.length > streamedVisible.length) {
       const rest = assistantText.slice(streamedVisible.length);
       const chunkSize = 48;
@@ -510,7 +525,8 @@ export async function* orchestrateCoachChat(
           break;
         }
         assistantText = next;
-        const extracted = partialJsonStringField(next, "message");
+        const extractedRaw = partialJsonStringField(next, "message");
+        const extracted = extractedRaw ? hideCoachLogMarkers(extractedRaw) : extractedRaw;
         if (extracted && extracted.length > streamedVisible.length) {
           yield {
             event: "delta",
@@ -554,6 +570,12 @@ export async function* orchestrateCoachChat(
           intent,
         });
       }
+    }
+
+    logSignal = parseCoachLogMarker(assistantText);
+    assistantText = stripCoachLogMarkers(assistantText);
+    if (typeof envelope.message === "string") {
+      envelope = { ...envelope, message: stripCoachLogMarkers(envelope.message) };
     }
 
     if (assistantText.length > streamedVisible.length) {
@@ -613,6 +635,7 @@ export async function* orchestrateCoachChat(
       envelopeData: envelope.data,
       envelopeUi: envelope.ui,
       previousAssistantText: previousAssistant,
+      modelSaysMeal: logSignal?.kind === "meal",
     });
     actionTruth = [...actionTruth, ...foodLog.truths];
     if (foodLog.confirmation) confirmation = foodLog.confirmation;
@@ -656,6 +679,7 @@ export async function* orchestrateCoachChat(
       assistantText,
       previousAssistantMessage: previousAssistant,
       alreadyConfirming: Boolean(confirmation),
+      modelSignal: logSignal,
     });
     actionTruth = [...actionTruth, ...coachLog.truths];
     if (coachLog.confirmation) confirmation = coachLog.confirmation;
@@ -822,17 +846,10 @@ export async function* orchestrateCoachChat(
   if (confirmation && payload) {
     payload = {
       ...payload,
-      confirmation: {
-        pendingId: confirmation.pendingId,
-        summary: confirmation.summary,
-        ...(confirmation.calories != null ? { calories: confirmation.calories } : {}),
-        ...(confirmation.protein != null ? { protein: confirmation.protein } : {}),
-        ...(confirmation.carbs != null ? { carbs: confirmation.carbs } : {}),
-        ...(confirmation.fat != null ? { fat: confirmation.fat } : {}),
-        ...(confirmation.waterLiters != null
-          ? { waterLiters: confirmation.waterLiters }
-          : {}),
-      },
+      // Whole card: kind and numbers, so the right boxes show after a reload.
+      confirmation: Object.fromEntries(
+        Object.entries(confirmation).filter(([, value]) => value !== undefined),
+      ),
       saved: false,
     };
   }

@@ -11,6 +11,7 @@ import {
   correctPendingAnalytics,
   rejectPendingAnalytics,
 } from "@/lib/services/analytics-confirmation.service";
+import { parseConfirmationEdit } from "@/lib/analytics/confirmation-edit";
 
 export const dynamic = "force-dynamic";
 
@@ -18,14 +19,10 @@ export const POST = defineRoute(
   // K-065: confirmed meals are health data; store them only after health consent.
   { route: "POST /api/analytics/confirm", auth: "user", requireAiConsent: true },
   async ({ user, request }) => {
-    const raw = (await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT)) as {
-      pendingId?: string;
-      action?: string;
-      calories?: number;
-      protein?: number;
-      carbs?: number;
-      fat?: number;
-    } | null;
+    const raw = (await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT)) as Record<
+      string,
+      unknown
+    > | null;
     const pendingId = typeof raw?.pendingId === "string" ? raw.pendingId : "";
     const action =
       raw?.action === "reject" || raw?.action === "correct" ? raw.action : "confirm";
@@ -33,23 +30,19 @@ export const POST = defineRoute(
     if (!pendingId) {
       throw new ApiError("VALIDATION_ERROR", "pendingId is required.");
     }
+    const edit = action === "correct" ? parseConfirmationEdit(raw) : null;
 
     const key = getOptionalIdempotencyKey(request);
     return withIdempotency({
       userId: user.id,
       endpoint: "POST /api/analytics/confirm",
       key,
-      requestBody: { pendingId, action },
+      requestBody: { pendingId, action, edit },
       handler: async () => {
         if (action === "reject") {
           await rejectPendingAnalytics(user.id, pendingId);
-        } else if (action === "correct") {
-          await correctPendingAnalytics(user.id, pendingId, {
-            calories: Number(raw?.calories ?? 0),
-            protein: Number(raw?.protein ?? 0),
-            carbs: Number(raw?.carbs ?? 0),
-            fat: Number(raw?.fat ?? 0),
-          });
+        } else if (edit) {
+          await correctPendingAnalytics(user.id, pendingId, edit);
         } else {
           await confirmPendingAnalytics(user.id, pendingId);
         }

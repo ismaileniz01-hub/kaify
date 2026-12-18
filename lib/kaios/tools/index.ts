@@ -23,6 +23,7 @@ export type ToolResult =
 
 import { searchExercises, assertExerciseIdsExist } from "@/lib/kaios/exercises";
 import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { confirmationCardFromPending } from "@/lib/analytics/confirmation-payload";
 import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { extractPhysiqueFromLeoPayload } from "@/lib/kaios/context/physique-summary";
@@ -133,14 +134,12 @@ export async function executeTool(
           };
         }
         const summary = `${Math.round(calories)} kcal · P${Math.round(protein)} C${Math.round(carbs)} F${Math.round(fat)}`;
+        const payload = { summary, meal: { calories, protein, carbs, fat } };
         const pendingId = await createPendingAnalyticsConfirmation({
           userId,
           coachId: "maya",
           source: "chat",
-          payload: {
-            summary,
-            meal: { calories, protein, carbs, fat },
-          },
+          payload,
         });
         return {
           ok: true,
@@ -149,6 +148,7 @@ export async function executeTool(
             requiresConfirmation: true,
             saved: false,
             message: summary,
+            card: confirmationCardFromPending(pendingId, payload),
           },
         };
       }
@@ -163,14 +163,12 @@ export async function executeTool(
           };
         }
         const summary = `${liters}L water`;
+        const payload = { summary, delta: { waterLiters: liters } };
         const pendingId = await createPendingAnalyticsConfirmation({
           userId,
           coachId: "maya",
           source: "chat",
-          payload: {
-            summary,
-            delta: { waterLiters: liters },
-          },
+          payload,
         });
         return {
           ok: true,
@@ -180,6 +178,7 @@ export async function executeTool(
             saved: false,
             waterLiters: liters,
             message: summary,
+            card: confirmationCardFromPending(pendingId, payload),
           },
         };
       }

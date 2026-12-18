@@ -16,6 +16,7 @@ import {
 import {
   confirmationCardFromPending,
   type AnalyticsDelta,
+  type ChatConfirmationPayload,
 } from "@/lib/analytics/confirmation-payload";
 import type { ActionTruthRecord } from "@/lib/kaios/tools/action-truth";
 import {
@@ -25,6 +26,7 @@ import {
   parseWorkoutCompletion,
   type WorkoutPlanForBurn,
 } from "@/lib/kaios/analytics/workout-log";
+import type { CoachLogSignal } from "@/lib/kaios/analytics/log-marker";
 
 export type ChatLogPatch = {
   summary: string;
@@ -157,13 +159,16 @@ export function patchForCoachChatLog(
     sessionKcal?: number | null;
     sessionHint?: string;
     previousAssistant?: string;
+    /** The coach's own log marker; wins over the regex guesses. */
+    modelSignal?: CoachLogSignal | null;
   },
 ): ChatLogPatch | null {
+  const signal = opts?.modelSignal ?? null;
   if (coach === "maya") {
-    const liters = parseHydrationLiters(
-      userMessage,
-      opts?.previousAssistant,
-    );
+    const liters =
+      signal?.kind === "water"
+        ? signal.liters
+        : parseHydrationLiters(userMessage, opts?.previousAssistant);
     if (liters == null) return null;
     return {
       tool: "recordHydration",
@@ -172,7 +177,13 @@ export function patchForCoachChatLog(
     };
   }
   if (coach === "alex") {
-    const workout = parseWorkoutCompletion(userMessage);
+    const workout =
+      signal?.kind === "workout"
+        ? {
+            workoutsCompleted: signal.workouts,
+            caloriesBurned: signal.caloriesBurned,
+          }
+        : parseWorkoutCompletion(userMessage);
     if (!workout) return null;
     const sessionKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
     const delta: AnalyticsDelta = { workoutsCompleted: workout.workoutsCompleted };
@@ -247,14 +258,18 @@ export async function maybeQueueCoachLogConfirmation(input: {
   assistantText?: string;
   previousAssistantMessage?: string;
   alreadyConfirming?: boolean;
+  /** Parsed from the coach's ⟦log:…⟧ marker, if it wrote one. */
+  modelSignal?: CoachLogSignal | null;
 }): Promise<{
-  confirmation?: { pendingId: string; summary: string };
+  confirmation?: ChatConfirmationPayload;
   truths: ActionTruthRecord[];
 }> {
   if (input.alreadyConfirming) return { truths: [] };
   if (input.coach !== "alex" && input.coach !== "maya") return { truths: [] };
+  const modelSignal = input.modelSignal ?? null;
   if (
     input.coach === "alex" &&
+    modelSignal?.kind !== "workout" &&
     !looksLikeWorkoutCompletion(input.userMessage)
   ) {
     return { truths: [] };
@@ -290,39 +305,21 @@ export async function maybeQueueCoachLogConfirmation(input: {
     currentWater,
     sessionKcal,
     previousAssistant: input.previousAssistantMessage,
+    modelSignal,
   });
   if (!spec) return { truths: [] };
 
-  if (spec.tool === "recordHydration") {
-    const pendingPayload = { summary: spec.summary, delta: spec.delta };
-    const pendingId = await createPendingAnalyticsConfirmation({
-      userId: input.userId,
-      coachId: input.coach,
-      source: "chat",
-      payload: pendingPayload,
-    });
-    return {
-      confirmation: confirmationCardFromPending(pendingId, pendingPayload),
-      truths: [
-        {
-          status: "PENDING_CONFIRMATION",
-          tool: spec.tool,
-          message: "Awaiting user confirmation",
-          data: { pendingId, saved: false, ...spec.delta },
-        },
-      ],
-    };
-  }
-
+  const pendingPayload = { summary: spec.summary, delta: spec.delta };
   const pendingId = await createPendingAnalyticsConfirmation({
     userId: input.userId,
     coachId: input.coach,
     source: "chat",
-    payload: { summary: spec.summary, delta: spec.delta },
+    payload: pendingPayload,
   });
 
   return {
-    confirmation: { pendingId, summary: spec.summary },
+    // Full card for water and workouts alike, so it knows its kind.
+    confirmation: confirmationCardFromPending(pendingId, pendingPayload),
     truths: [
       {
         status: "PENDING_CONFIRMATION",

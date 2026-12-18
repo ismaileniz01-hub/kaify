@@ -46,6 +46,7 @@ export const API_V1_ROUTES = [
   "/api/v1/analytics",
   "/api/v1/analytics/confirm",
   "/api/v1/analytics/goals",
+  "/api/v1/analytics/pending",
   "/api/v1/analytics/workout-log",
   "/api/v1/settings",
   "/api/v1/onboarding",

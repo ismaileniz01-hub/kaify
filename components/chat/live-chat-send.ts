@@ -429,6 +429,7 @@ export async function uploadLiveChatPhoto(
           confirmation?: {
             pendingId: string;
             summary: string;
+            card?: Record<string, unknown>;
             content: string;
             messageId: string;
           } | null;
@@ -485,7 +486,8 @@ export async function uploadLiveChatPhoto(
                   analysis: analysis.analysis,
                   ...(analysis.confirmation
                     ? {
-                        confirmation: {
+                        // Full card (numbers included) so the boxes are not empty.
+                        confirmation: analysis.confirmation.card ?? {
                           pendingId: analysis.confirmation.pendingId,
                           summary: analysis.confirmation.summary,
                         },
