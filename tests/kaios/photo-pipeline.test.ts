@@ -232,24 +232,26 @@ describe("photo pipeline provider calls", () => {
     image: { base64: "abc", mimeType: "image/jpeg" as const },
   };
 
-  it("the second look goes to Gemini when it is configured", async () => {
+  it("with Gemini configured, a failed photo gets a second Gemini look, not Claude", async () => {
     geminiConfigured = true;
-    generateClaudeJson.mockRejectedValueOnce(new AiError("AI_UPSTREAM", "503"));
-    generateGeminiJson.mockResolvedValueOnce(validEnvelope);
+    generateGeminiJson
+      .mockRejectedValueOnce(new AiError("AI_UPSTREAM", "503"))
+      .mockResolvedValueOnce(validEnvelope);
     const result = await ModelRouter.analyzeImagePipeline(maya);
-    expect(generateClaudeJson).toHaveBeenCalledTimes(1);
-    expect(generateGeminiJson).toHaveBeenCalledTimes(1);
+    expect(generateGeminiJson).toHaveBeenCalledTimes(2);
+    expect(generateClaudeJson).not.toHaveBeenCalled();
     expect(result.visionCalls).toBe(2);
   });
 
-  it("a declined photo is not taken to another provider", async () => {
+  it("a declined under-18 body scan is not taken to another provider", async () => {
     geminiConfigured = true;
     generateClaudeJson.mockRejectedValueOnce(
       new AiError("AI_BAD_OUTPUT", "Claude declined the request", { refusal: true }),
     );
-    await expect(ModelRouter.analyzeImagePipeline(maya)).rejects.toMatchObject({
-      code: "AI_BAD_OUTPUT",
-    });
+    await expect(
+      ModelRouter.analyzeImagePipeline({ ...maya, persona: "leo", under18: true }),
+    ).rejects.toMatchObject({ code: "AI_BAD_OUTPUT" });
+    expect(generateClaudeJson).toHaveBeenCalledTimes(1);
     expect(generateGeminiJson).not.toHaveBeenCalled();
   });
 });
