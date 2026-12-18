@@ -41,7 +41,7 @@ import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
 import { resolveActiveLocale } from "@/lib/kaios/localization/resolve";
-import { CORE_CAPSULE, SAFETY_CAPSULE } from "@/lib/kaios/capsules";
+import { COACH_RULES_CAPSULE, CORE_CAPSULE, SAFETY_CAPSULE } from "@/lib/kaios/capsules";
 import {
   SCHEMA_VERSION,
   parseCouncilTurnResponse,
@@ -461,6 +461,7 @@ async function runCouncilTurnClaimed(params: {
   const system = [
     CORE_CAPSULE,
     SAFETY_CAPSULE,
+    COACH_RULES_CAPSULE,
     COUNCIL_CORE,
     COUNCIL_ROLE_DIGESTS,
     KAI_MODE_COUNCIL,

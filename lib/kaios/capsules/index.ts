@@ -4,6 +4,7 @@
  */
 
 import { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
+import { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
 import { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 import {
   LOCALIZATION_CAPSULE,
@@ -21,6 +22,7 @@ import {
 } from "@/lib/kaios/routing/intent";
 
 export { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
+export { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
 export { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 export {
   LOCALIZATION_CAPSULE,
@@ -244,7 +246,7 @@ export function loadCoachCapsules(
   task: string,
   locale?: string,
 ): string[] {
-  const shared = [SAFETY_CAPSULE, CORE_CAPSULE, LOCALIZATION_CAPSULE];
+  const shared = [SAFETY_CAPSULE, CORE_CAPSULE, COACH_RULES_CAPSULE, LOCALIZATION_CAPSULE];
   if (locale) shared.push(getLocalePack(locale));
 
   switch (coach) {

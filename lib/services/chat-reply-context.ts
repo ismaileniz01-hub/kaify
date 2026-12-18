@@ -8,6 +8,7 @@ import { decryptField, decryptMessageRow, decryptMessageRows } from "@/lib/secur
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
+import { isUnder18 } from "@/lib/date-utils";
 import { prioritizeTeamFactLines } from "@/lib/kaios/context/physique-summary";
 import { peekQuota, refundQuota, settleQuota } from "@/lib/ai/quota-guard";
 import { CONTEXT_BUDGET } from "@/lib/ai/budget";
@@ -85,13 +86,14 @@ export async function getProfileLocaleAndSafety(
   healthConditions: string | null;
   equipmentAccess: string | null;
   primaryGoal: string | null;
+  under18: boolean;
 }> {
   const [data, { data: settings }, { data: equipment }] = await Promise.all([
     readSafetyProfile("chat.profile", () =>
       admin
         .from("profiles")
         .select(
-          "locale, allergies, created_at, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+          "locale, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
         )
         .eq("id", userId)
         .maybeSingle(),
@@ -126,6 +128,7 @@ export async function getProfileLocaleAndSafety(
       : null;
   return {
     savedLocale: resolveLocale(data?.locale),
+    under18: isUnder18(data?.birth_date),
     allergies:
       typeof data?.allergies === "string" && data.allergies.trim()
         ? data.allergies.trim()
@@ -193,6 +196,7 @@ export function buildStateSummary(
     equipmentAccess?: string | null;
     primaryGoal?: string | null;
     crossCoachSnapshot?: string | null;
+    under18?: boolean;
   },
 ): string {
   const parts: string[] = [];
@@ -209,6 +213,7 @@ export function buildStateSummary(
     equipmentAccess: extras?.equipmentAccess,
   });
   if (profileContext) parts.push(profileContext);
+  if (extras?.under18) parts.push("user_age_band: under_18");
   if (extras?.allergies) parts.push(`allergies: ${extras.allergies}`);
   if (extras?.userGender === "male") parts.push("user_gender: male");
   if (extras?.userGender === "female") parts.push("user_gender: female");

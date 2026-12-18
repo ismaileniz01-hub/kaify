@@ -262,7 +262,7 @@ async function* streamKaiosCoachReply(
           .from("chat_messages")
           .select("id", { count: "exact", head: true })
           .eq("user_id", params.userId)
-          .eq("coach_id", "kai")
+          .eq("coach_id", coachId)
           .eq("thread_type", "direct"),
       ]);
 
@@ -277,13 +277,11 @@ async function* streamKaiosCoachReply(
       await admin.from("profiles").update({ locale }).eq("id", params.userId);
     }
 
-    const familiarityStage =
-      coachId === "kai"
-        ? resolveKaiFamiliarityStage({
-            accountCreatedAt: profileMeta.createdAt,
-            directMessageCount: msgCountRow.count ?? history.length,
-          })
-        : null;
+    // Every coach tunes its tone by how long this user has talked to it.
+    const familiarityStage = resolveKaiFamiliarityStage({
+      accountCreatedAt: profileMeta.createdAt,
+      directMessageCount: msgCountRow.count ?? history.length,
+    });
 
     const previousAssistant = lastAssistantMessage(history);
     const intent = resolveIntent({
@@ -332,6 +330,7 @@ async function* streamKaiosCoachReply(
       equipmentAccess: profileMeta.equipmentAccess,
       primaryGoal: profileMeta.primaryGoal,
       crossCoachSnapshot,
+      under18: profileMeta.under18,
     });
 
     const { data: insertedUserRow, error: userInsertError } = await admin
