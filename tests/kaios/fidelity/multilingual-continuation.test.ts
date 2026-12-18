@@ -457,7 +457,7 @@ describe("buddy nicknames per locale pack", () => {
     expect(blob).toMatch(/buddy_address/);
     expect(blob).toMatch(/nickname_cadence/i);
     // Kai earns nicknames by familiarity, not on a message count.
-    expect(blob).toMatch(/new_or_unknown: no nickname/);
+    expect(blob).toMatch(/new\/unknown: none/);
     expect(blob).not.toMatch(/every 3 Kai messages/);
     expect(blob).toMatch(/kanka/);
     expect(blob).toMatch(/distinct_coaches|not_alex|sounding like Alex/i);

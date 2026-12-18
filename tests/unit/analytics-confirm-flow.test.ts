@@ -175,7 +175,7 @@ describe("coach log marker", () => {
       workouts: 1,
       caloriesBurned: 320,
     });
-    expect(parseCoachLogMarker("⟦log:workout kcal=9999 n=9⟧")).toEqual({ kind: "workout", workouts: 5 });
+    expect(parseCoachLogMarker("⟦log:workout kcal=9999 n=9⟧")).toEqual({ kind: "workout", workouts: 5, explicitCount: true });
     expect(parseCoachLogMarker("Afiyet olsun ⟦log:water l=0,5⟧")).toEqual({ kind: "water", liters: 0.5 });
     expect(parseCoachLogMarker("⟦log:water l=12⟧")).toBeNull();
     expect(parseCoachLogMarker("⟦log:meal⟧")).toEqual({ kind: "meal" });
