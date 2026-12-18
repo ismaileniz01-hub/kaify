@@ -281,6 +281,7 @@ export const ModelRouter = {
       drift,
       userNote: params.userNote,
       userState: params.userState,
+      under18: params.under18 === true,
     });
     const first = await completeWithFallback(synth.messages, {
       temperature: 0.7,
