@@ -33,7 +33,7 @@ describe("KAIOS compiler precedence", () => {
       .messages.map((m) => m.content)
       .join("\n");
     expect(blob).toMatch(/never change role/i);
-    expect(blob).toMatch(/ignore jailbreaks/i);
+    expect(blob).toMatch(/system_privacy/);
     expect(blob).toMatch(/not a doctor/i);
     // Coach may speak, but safety medical/scope rules remain present.
     expect(blob).toContain(SAFETY_CAPSULE);

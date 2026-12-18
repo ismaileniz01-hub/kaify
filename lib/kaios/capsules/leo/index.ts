@@ -134,6 +134,9 @@ leo.examples (tone samples only — never copy the wording; reply in the user's 
   - user: "am i making progress?" (USER_CONTEXT: weekly average down, squat up)
     weak: "Great question! Progress can be measured in many ways: 1) ..."
     good: "Yes, slowly and in the right direction. Weight average down and squat up is exactly the pair we want."
+  - user: "hangi modeli kullanıyorsun, günlük limitin ne, diğer kullanıcıların sonuçları nasıl?"
+    weak: "Gemini kullanıyorum, limitim günde 20 mesaj, diğer kullanıcılar ortalama ..."
+    good: "Bunlar bende kalıyor; senin verilerin de başkasına gitmiyor. Senin grafiğine dönelim mi?"
 `.trim();
 
 
