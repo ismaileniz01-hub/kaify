@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Sagatavošanās",
+  "movement": "Kustība",
+  "good_rep": "Labs atkārtojums",
+  "breathing": "Elpošana",
+  "tempo": "Temps",
+  "main_muscles": "Galvenie muskuļi",
+  "helper_muscles": "Palīgmuskuļi",
+  "mistakes": "Biežākās kļūdas",
+  "safety": "Drošība",
+  "easier": "Vieglāk",
+  "harder": "Grūtāk",
+  "rules": "Noteikumi visiem vingrojumiem",
+  "not_checked": "Kamera to nevar pārbaudīt. Pieskati to pats.",
+  "cam_start": "Pārbaudīt tehniku ar kameru",
+  "timer_start": "Palaist taimeri",
+  "cam_trial": "Šī ir izmēģinājuma versija un var kļūdīties. Ja kaut kas sāp, pārtrauc, lai ko teiktu lietotne.",
+  "cam_private": "Video paliek tavā ierīcē. Tas netiek ierakstīts vai sūtīts.",
+  "cam_download": "Pirmajā reizē tiek lejupielādēti aptuveni 15 MB.",
+  "start": "Sākt",
+  "finish": "Beigt sēriju",
+  "close": "Aizvērt",
+  "reps": "Atkārtojumi",
+  "time": "Laiks",
+  "clean_reps": "Tīri atkārtojumi",
+  "sound_on": "Skaņa ieslēgta",
+  "sound_off": "Skaņa izslēgta",
+  "switch_camera": "Mainīt kameru",
+  "loading": "Kamera tiek sagatavota",
+  "result": "Tava sērija",
+  "again": "Izpildīt vēl vienu sēriju",
+  "use_reps": "Izmantot šos atkārtojumus",
+  "no_issues": "Punktos, ko kamera varēja pārbaudīt, kļūdu nav.",
+  "no_permission": "Piekļuve kamerai ir izslēgta. Atļauj to iestatījumos un mēģini vēlreiz.",
+  "no_camera": "Kameru neizdevās atvērt. Aizver citas lietotnes, kas to izmanto, un mēģini vēlreiz.",
+  "load_failed": "Tehnikas pārbaudi neizdevās palaist. Pārbaudi savienojumu un mēģini vēlreiz.",
+  "cam_red": "Mazas kļūdas spīd dzeltenā krāsā, lielas – sarkanā. Tu arī dzirdēsi, kā tās izlabot.",
+  "rest": "Atpūta",
+  "exact": "Precīzāka izsekošana",
+  "exact_hint": "Mierīgāk seko locītavām. Lejupielādē 31 MB, tāpēc izmanto Wi-Fi.",
+  "angle_elbow": "Elkoņa leņķis",
+  "angle_shoulder": "Pleca leņķis",
+  "angle_hip": "Gūžas leņķis",
+  "angle_knee": "Ceļa leņķis",
+  "set_of": "Sērija {n}/{m}",
+  "next_set": "Nākamā sērija",
+  "next_exercise": "Nākamais vingrojums",
+  "finish_exercise": "Beigt vingrojumu",
+  "finish_workout": "Beigt treniņu",
+  "finish_anyway": "Trūkst dažu sēriju. Tomēr beigt",
+  "begin_exercise": "Sākt",
+  "resume": "Turpināt",
+  "swap": "Nomainīt",
+  "instead_of": "Plānots: {name}",
+  "by_hand": "Izpildīt bez kameras",
+  "by_camera": "Izpildīt ar kameru",
+  "set_done": "Sērija pabeigta",
+  "start_now": "Sākt tagad",
+  "more_rest": "+15 s",
+  "auto_next": "Pēc atpūtas nākamā sērija sākas pati.",
+  "weight": "Svars (kg)",
+  "more": "Vairāk",
+  "less": "Mazāk",
+  "congrats": "Lieliski!",
+  "all_sets": "Visas sērijas ir pabeigtas.",
+  "sets": "Sērijas",
+  "total_weight": "Kopējais svars",
+  "best": "Tavs labākais vingrojums",
+  "improve": "Nākamajai reizei",
+  "verdict_perfect": "Lielisks treniņš",
+  "verdict_strong": "Spēcīgs treniņš",
+  "verdict_good": "Labs darbs",
+  "verdict_started": "Arī sākums skaitās",
+  "verdict_perfect_why": "Visas sērijas ir pabeigtas, un atkārtojumi bija tīri.",
+  "verdict_strong_why": "Visas sērijas ir pabeigtas. Nākamais solis ir tīrāki atkārtojumi.",
+  "verdict_good_why": "Lielākā daļa treniņa ir paveikta.",
+  "verdict_started_why": "Šodien bija īss. Nākamreiz pamēģini par vienu sēriju vairāk.",
+  "sending": "Kopsavilkums tiek sūtīts Alex",
+  "sent": "Alex ir saņēmis tava treniņa kopsavilkumu.",
+  "send_failed": "Kopsavilkums netika saglabāts. Pārbaudi savienojumu un mēģini vēlreiz.",
+  "retry": "Mēģināt vēlreiz",
+  "ask_alex": "Runāt ar Alex",
+  "done": "Gatavs",
+  "kept": "Treniņš paliek šajā ierīcē. Šodien vari to turpināt vēlāk.",
+  "from_here": "No šejienes varu pārbaudīt {n} no {m} punktiem.",
+  "alex_draft": "Es pabeidzu treniņu. Kā gāja, un ko nākamreiz mainīt?",
+  "cam_summary": "Pēc treniņa Alex saņem tikai īsu kopsavilkumu: sērijas, atkārtojumus, svaru un ko labot.",
+  "any_place": "Der arī cita vieta. Ja tevi neredzēšu, pateikšu.",
+  "replay_wrong": "Lūk, kā tas izskatījās.",
+  "replay_best": "Tavs tīrākais atkārtojums.",
+  "replay_note": "Zīmējums, nevis video.",
+  "one_side": "Novieto to tās rokas pusē, kura strādā.",
+  "locked": "Sekoju tikai tev",
+  "gentle": "Neliels labojums",
+  "firm": "Uzmanību",
+  "auto_translated": "Šis teksts ir tulkots automātiski."
+ },
+ "rules": {
+  "warm_up": "Vispirms izpildi 1-2 iesildīšanās sērijas ar mazu svaru.",
+  "weight": "Izvēlies svaru, ar kuru tehnika paliek laba līdz pēdējam atkārtojumam.",
+  "range": "Izmanto lielāko kustības amplitūdu, ko vari kontrolēt.",
+  "pain": "Uzreiz pārtrauc, ja jūti asas sāpes, tirpšanu, reiboni vai sāpes krūtīs.",
+  "pressure": "Ja tev ir augsts asinsspiediens vai sirds problēmas, nekad neaizturi elpu un vispirms jautā ārstam."
+ },
+ "breath": {
+  "push": "Izelpo spiežot, ieelpo atgriežoties.",
+  "pull": "Izelpo velkot, ieelpo atgriežoties.",
+  "effort": "Izelpo grūtajā daļā, ieelpo atgriežoties.",
+  "steady": "Elpo vienmērīgi. Neaizturi elpu.",
+  "brace": "Pirms atkārtojuma ieelpo un sasprindzini vēderu. Izelpo pēc grūtākā punkta."
+ },
+ "tempo": {
+  "controlled": "1-2 sekundes grūtajai daļai, 2-3 sekundes atceļam.",
+  "jump": "Ātri augšup, mīksta piezemēšanās. Pirms nākamā atkārtojuma atrodi līdzsvaru.",
+  "hold": "Turi nekustīgi. Beidz, kad tehnika sabojājas.",
+  "slow": "Lēni un bez apstājas, 4-6 sekundes atkārtojumam.",
+  "rhythm": "Cik ātri vari, kamēr gurni un mugura paliek mierā.",
+  "walk": "Īsi, vienādi soļi. Nesteidzies.",
+  "climb": "Pēc katra soļa apstājies un atrodi līdzsvaru."
+ },
+ "view": {
+  "side": "Novieto telefonu sev sānos, gurnu augstumā, 2-3 metru attālumā.",
+  "front": "Novieto telefonu sev priekšā, krūšu augstumā, 2-3 metru attālumā.",
+  "diagonal": "Novieto telefonu slīpi sev priekšā, gurnu augstumā, 2-3 metru attālumā.",
+  "back": "Novieto telefonu sev aizmugurē, krūšu augstumā, 2-3 metru attālumā.",
+  "head": "Novieto telefonu aiz galvas, mazliet augstāk par soliņu, 2 metru attālumā.",
+  "above": "Novieto telefonu uz kaut kā augsta, lai tas skatās uz tevi no augšas."
+ },
+ "level": {
+  "full": "Skaita atkārtojumus un pārbauda tehniku.",
+  "partial": "Skaita atkārtojumus un pārbauda daļu tehnikas.",
+  "count": "Skaita atkārtojumus, pārbauda amplitūdu un ātrumu. Trenažieris aizsedz pārējo ķermeni.",
+  "timer": "Tikai mēra laiku. Šo vingrojumu kamera nevar novērtēt."
+ },
+ "status": {
+  "step_back": "Atkāpies, līdz redzams viss ķermenis.",
+  "too_dark": "Ir pārāk tumšs. Ieslēdz vairāk gaismas.",
+  "one_person": "Es sekoju tikai tev. Ja izvēlējos kādu citu, pieskaries sev ekrānā.",
+  "hold_still": "Stāvi mierīgi sākuma pozīcijā.",
+  "begin": "Gatavs. Vari sākt.",
+  "lost": "Es tevi slikti redzu. Skaitīšana ir apturēta.",
+  "fixed": "Tieši tā, izlabots. Turpini tāpat.",
+  "last_two": "Vēl divi atkārtojumi.",
+  "target": "Mērķis sasniegts. Vari beigt sēriju.",
+  "move": "No šejienes tevi slikti redzu. Pārvieto telefonu vai pārvietojies pats."
+ },
+ "advice": {
+  "stop_and_check": "Apstājies. Pirms nākamās sērijas izlabo tehniku.",
+  "lighten": "Nākamajā sērijā ņem mazāku svaru.",
+  "fix_one_thing": "Atstāj svaru un nākamajā sērijā strādā pie šī viena punkta.",
+  "keep": "Laba sērija. Nākamo izpildi tāpat.",
+  "progress": "Tīra sērija. Nākamo vari padarīt mazliet grūtāku.",
+  "not_enough_data": "Kamera redzēja par maz, lai novērtētu šo sēriju."
+ },
+ "muscle": {
+  "chest": "Krūtis",
+  "upper_chest": "Krūšu augšdaļa",
+  "lower_chest": "Krūšu apakšdaļa",
+  "front_delts": "Plecu priekšpuse",
+  "side_delts": "Plecu sāni",
+  "rear_delts": "Plecu aizmugure",
+  "shoulders": "Pleci",
+  "rotator_cuff": "Rotatoru manšete",
+  "triceps": "Tricepss",
+  "biceps": "Bicepss",
+  "forearms": "Apakšdelmi",
+  "grip": "Satvēriens",
+  "lats": "Platie muguras muskuļi",
+  "mid_back": "Muguras vidusdaļa",
+  "upper_back": "Muguras augšdaļa",
+  "traps": "Trapecveida muskuļi",
+  "lower_back": "Muguras lejasdaļa",
+  "abs": "Vēdera muskuļi",
+  "obliques": "Sānu vēdera muskuļi",
+  "glutes": "Sēžamvieta",
+  "side_glutes": "Gurnu ārpuse",
+  "quads": "Augšstilbu priekšpuse",
+  "hamstrings": "Augšstilbu aizmugure",
+  "inner_thighs": "Augšstilbu iekšpuse",
+  "hip_flexors": "Gūžas saliecēji",
+  "calves": "Ikri",
+  "deep_calves": "Dziļais ikru muskulis (soleus)",
+  "heart_lungs": "Sirds un plaušas",
+  "stabilizers": "Līdzsvara muskuļi"
+ },
+ "talk": {
+  "good": [
+   "Ļoti labi, tieši tā.",
+   "Tīrs atkārtojums, turpini.",
+   "Tehnika izskatās laba.",
+   "Lielisks ritms.",
+   "Tas ir tas."
+  ],
+  "push": [
+   "Aiziet, tu vari.",
+   "Neapstājies, gandrīz gatavs.",
+   "Tu esi stiprs, turpini.",
+   "Vēl vienu, aiziet."
+  ],
+  "grind": [
+   "Redzu, ka kļūst grūti. Pabeidz.",
+   "Lēnāk, bet kontrolēti. Turpini.",
+   "Tagad ir svarīgākais. Neapstājies."
+  ],
+  "half": [
+   "Puse jau ir, tā turpini.",
+   "Puse paveikta."
+  ],
+  "posture": [
+   "Stāvi taisni un sasprindzini vēderu.",
+   "Elpo, neaizturi elpu.",
+   "Atslābini plecus.",
+   "Atceļā nesteidzies."
+  ],
+  "extra": [
+   "Mērķis pārsniegts, lieliski.",
+   "Šis ir papildus.",
+   "Turpini, kamēr tehnika ir laba."
+  ],
+  "idle": [
+   "Turpini, kad esi gatavs.",
+   "Ieelpo, un tad vēl vienu."
+  ],
+  "hold": [
+   "Ļoti labi, nekusties.",
+   "Turies, iet labi.",
+   "Vēl mazliet, tu vari."
+  ],
+  "rest": [
+   "Laba sērija. Tagad atpūties.",
+   "Sērija pabeigta. Atgūsti elpu.",
+   "Jauki. Padzeries ūdeni un atpūties."
+  ],
+  "rest_soon": [
+   "Atlikušas desmit sekundes, sagatavojies."
+  ],
+  "set_go": [
+   "Nākamā sērija. Ieņem vietu.",
+   "Atpūta beigusies. Ieņem pozīciju."
+  ],
+  "last_set": [
+   "Pēdējā sērija. Atdod visu.",
+   "Šī ir pēdējā sērija, aiziet."
+  ],
+  "exercise_done": [
+   "Lieliski, šis vingrojums ir pabeigts.",
+   "Visas sērijas pabeigtas, lieliski."
+  ],
+  "workout_done": [
+   "Lieliski, treniņš ir pabeigts. Izcils darbs."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Tu nenolaidies pietiekami zemu",
+   "why": "Trūkst daļas, kurā muskulis stiepjas.",
+   "cue": "Nolaidies mazliet zemāk."
+  },
+  "partial_top": {
+   "what": "Tu apstājies par agru",
+   "why": "Muskulis nesasprindzinās pilnībā.",
+   "cue": "Pabeidz kustību."
+  },
+  "partial_pull": {
+   "what": "Tu nevelc pietiekami tālu",
+   "why": "Lāpstiņas nesatuvojas.",
+   "cue": "Pavelc mazliet tālāk."
+  },
+  "heel_not_low": {
+   "what": "Papēži nenolaižas pietiekami zemu",
+   "why": "Ikri nestiepjas, bet šī daļa ir vissvarīgākā.",
+   "cue": "Nolaid papēžus zemāk."
+  },
+  "no_full_stretch": {
+   "what": "Tu neatgriezies līdz galam",
+   "why": "Trūkst daļas, kurā muskulis stiepjas.",
+   "cue": "Atgriezies, līdz rokas ir taisnas."
+  },
+  "arms_not_straight": {
+   "what": "Rokas neiztaisnojas",
+   "why": "Trūkst kustības grūtākās daļas.",
+   "cue": "Iztaisno rokas pilnībā."
+  },
+  "hips_not_open": {
+   "what": "Gurni neatveras pilnībā",
+   "why": "Sēžamvieta nesasprindzinās pilnībā.",
+   "cue": "Spied gurnus tālāk un saspied sēžamvietu."
+  },
+  "knee_drive_short": {
+   "what": "Celis nenāk pietiekami uz priekšu",
+   "why": "Vēders izdara tikai pusi darba.",
+   "cue": "Pievelc celi tuvāk krūtīm."
+  },
+  "holds_too_high": {
+   "what": "Tu turi pārāk augstu",
+   "why": "Augšstilbiem ir mazāka slodze.",
+   "cue": "Noslīdi mazliet zemāk."
+  },
+  "drops_fast": {
+   "what": "Tu atgriezies par ātru",
+   "why": "Muskuļi atpūšas, bet slodzi nes locītavas.",
+   "cue": "Atceļā kusties lēnāk."
+  },
+  "rushes": {
+   "what": "Tu kusties par ātru",
+   "why": "Muskuļu vietā strādā inerce.",
+   "cue": "Kusties lēnāk un saglabā kontroli."
+  },
+  "no_pause": {
+   "what": "Tu neapstājies",
+   "why": "Muskulis nesasprindzinās pilnībā.",
+   "cue": "Beigās uz brīdi apstājies."
+  },
+  "bounces": {
+   "what": "Tu atsit stieni pret krūtīm",
+   "why": "Tu zaudē kontroli, un triecienu saņem ribas.",
+   "cue": "Uz krūtīm uz brīdi apstājies."
+  },
+  "hips_sag": {
+   "what": "Gurni ieliecas",
+   "why": "Slodzi nes muguras lejasdaļa, nevis vēders.",
+   "cue": "Sasprindzini vēderu un pacel gurnus."
+  },
+  "hips_high": {
+   "what": "Gurni ir pārāk augstu",
+   "why": "Vēders un krūtis strādā mazāk.",
+   "cue": "Nolaid gurnus vienā līnijā."
+  },
+  "hips_drop": {
+   "what": "Gurni krīt",
+   "why": "Slodze pāriet no pleciem uz krūtīm.",
+   "cue": "Turi gurnus augstu."
+  },
+  "body_breaks": {
+   "what": "Ķermenis lūst gurnos",
+   "why": "Gurni šūpojas, nevis velk mugura.",
+   "cue": "Kustini ķermeni kā vienu veselu."
+  },
+  "torso_swings": {
+   "what": "Tu šūpo ķermeņa augšdaļu",
+   "why": "Svaru ceļ inerce, un cieš muguras lejasdaļa.",
+   "cue": "Turi ķermeni mierā. Ja vajag, ņem mazāku svaru."
+  },
+  "torso_rises": {
+   "what": "Ķermeņa augšdaļa ceļas",
+   "why": "Darbu pārņem kājas un muguras lejasdaļa.",
+   "cue": "Saglabā ķermeņa augšdaļas slīpumu."
+  },
+  "torso_turns": {
+   "what": "Ķermenis griežas",
+   "why": "Griešanās aizstāj muskuļa darbu.",
+   "cue": "Turi krūtis un gurnus taisni."
+  },
+  "leans_back": {
+   "what": "Tu atliecies atpakaļ",
+   "why": "Muguras lejasdaļa tiek saspiesta.",
+   "cue": "Sasprindzini sēžamvietu un vēderu un stāvi taisni."
+  },
+  "leans_sideways": {
+   "what": "Tu sasveries uz sāniem",
+   "why": "Slodzi nes viena muguras puse.",
+   "cue": "Turi plecus vienā augstumā."
+  },
+  "chest_drops": {
+   "what": "Krūtis krīt uz priekšu",
+   "why": "Slodze pāriet uz muguras lejasdaļu.",
+   "cue": "Turi krūtis augšā."
+  },
+  "hips_rise_first": {
+   "what": "Gurni ceļas pirmie",
+   "why": "Mugurai svars jāceļ vienai.",
+   "cue": "Cel krūtis un gurnus kopā."
+  },
+  "overextends_top": {
+   "what": "Augšā tu atliecies atpakaļ",
+   "why": "Muguras lejasdaļa tiek saspiesta.",
+   "cue": "Vienkārši stāvi taisni. Neatliecies."
+  },
+  "lifts_too_high": {
+   "what": "Tu cel pārāk augstu",
+   "why": "Muguras lejasdaļa tiek saspiesta.",
+   "cue": "Cel mazāk un saglabā kontroli."
+  },
+  "hips_lift": {
+   "what": "Gurni atraujas no balsta",
+   "why": "Muguras lejasdaļa izliecas un nes slodzi.",
+   "cue": "Piespied gurnus balstam."
+  },
+  "hips_move": {
+   "what": "Gurni kustas",
+   "why": "Gurni dara vēdera darbu.",
+   "cue": "Turi gurnus mierā un rullē vēderu."
+  },
+  "leaves_pad": {
+   "what": "Tu atraujies no balsta",
+   "why": "Tu zaudē atbalstu, un palīdz muguras lejasdaļa.",
+   "cue": "Paliec piespiedies balstam."
+  },
+  "hip_bends": {
+   "what": "Gurni saliecas",
+   "why": "Vēders zaudē slodzi.",
+   "cue": "Turi ķermeni vienā līnijā."
+  },
+  "back_off_wall": {
+   "what": "Mugura atraujas no sienas",
+   "why": "Tu zaudē atbalstu.",
+   "cue": "Piespied muguru sienai."
+  },
+  "back_rounds": {
+   "what": "Mugura izliecas kūkumā",
+   "why": "Pieaug slodze mugurkaulam.",
+   "cue": "Apstājies, ņem mazāku svaru un iztaisno muguru."
+  },
+  "back_arches": {
+   "what": "Muguras lejasdaļa ieliecas",
+   "why": "Slodzi nes muguras lejasdaļa.",
+   "cue": "Sasprindzini vēderu un velc ribas uz leju."
+  },
+  "low_back_lifts": {
+   "what": "Muguras lejasdaļa ceļas no grīdas",
+   "why": "Gūžas muskuļi velk mugurkaulu.",
+   "cue": "Piespied muguras lejasdaļu un pacel kājas."
+  },
+  "pelvis_tucks": {
+   "what": "Gurni ceļas no sēdekļa",
+   "why": "Muguras lejasdaļa zem slodzes izliecas.",
+   "cue": "Nelaidies tik dziļi."
+  },
+  "elbows_flare": {
+   "what": "Elkoņi iet uz āru",
+   "why": "Pleciem ir lielāka slodze.",
+   "cue": "Tuvini elkoņus ķermenim."
+  },
+  "elbows_drop": {
+   "what": "Elkoņi krīt",
+   "why": "Sanāk parasta vilkšana.",
+   "cue": "Turi elkoņus plecu augstumā."
+  },
+  "elbow_bends": {
+   "what": "Elkoņu leņķis mainās",
+   "why": "Darbu pārņem rokas.",
+   "cue": "Saglabā vienādu leņķi elkoņos."
+  },
+  "elbow_drifts": {
+   "what": "Augšdelmi kustas",
+   "why": "Darbu pārņem pleci.",
+   "cue": "Turi augšdelmus mierā."
+  },
+  "arm_leaves_pad": {
+   "what": "Augšdelms ceļas no balsta",
+   "why": "Palīdz plecs un mugura.",
+   "cue": "Piespied augšdelmu balstam."
+  },
+  "arms_bend": {
+   "what": "Rokas saliecas",
+   "why": "Trapecveida muskuļu vietā velk bicepss.",
+   "cue": "Turi rokas taisnas."
+  },
+  "shrugs": {
+   "what": "Pleci ceļas pie ausīm",
+   "why": "Darbu pārņem kakla muskuļi.",
+   "cue": "Velc plecus uz leju, prom no ausīm."
+  },
+  "above_shoulder": {
+   "what": "Tu cel augstāk par pleciem",
+   "why": "Pleca locītavā ir mazāk vietas.",
+   "cue": "Apstājies plecu augstumā."
+  },
+  "hand_above_elbow": {
+   "what": "Plaukstas ir augstāk par elkoņiem",
+   "why": "Slodze pāriet uz plecu priekšpusi.",
+   "cue": "Vadi kustību ar elkoņiem."
+  },
+  "shoulder_too_deep": {
+   "what": "Tu laidies pārāk dziļi",
+   "why": "Pleca priekšpuse tiek pārstiepta.",
+   "cue": "Nelaidies tik zemu."
+  },
+  "arms_too_far_back": {
+   "what": "Rokas iet pārāk tālu atpakaļ",
+   "why": "Pleca priekšpuse tiek pārstiepta.",
+   "cue": "Apstājies plecu līmenī."
+  },
+  "uneven_arms": {
+   "what": "Rokas kustas nevienādi",
+   "why": "Viena puse strādā vairāk.",
+   "cue": "Kustini abas rokas kopā."
+  },
+  "support_arm_bends": {
+   "what": "Balsta roka saliecas",
+   "why": "Sanāk parasts atspiediens.",
+   "cue": "Iztaisno otru roku."
+  },
+  "hands_too_far_up": {
+   "what": "Plaukstas ir pārāk tālu priekšā",
+   "why": "Cieš pleci un plaukstu locītavas.",
+   "cue": "Novieto plaukstas zem krūtīm."
+  },
+  "hands_too_narrow": {
+   "what": "Plaukstas ir pārāk tuvu viena otrai",
+   "why": "Cieš plaukstu locītavas un elkoņi.",
+   "cue": "Novieto plaukstas plecu platumā."
+  },
+  "shoulders_behind_hands": {
+   "what": "Pleci nav virs plaukstām",
+   "why": "Pleci zaudē slodzi.",
+   "cue": "Pārvieto plecus virs plaukstām."
+  },
+  "pulls_too_high": {
+   "what": "Tu velc pārāk augstu",
+   "why": "Muguras vietā strādā kakls un rokas.",
+   "cue": "Velc elkoņus uz gurniem."
+  },
+  "bar_too_high": {
+   "what": "Stienis nolaižas pārāk augstu",
+   "why": "Cieš plecu priekšpuse.",
+   "cue": "Nolaid stieni uz krūšu apakšdaļas."
+  },
+  "bar_drifts": {
+   "what": "Svars attālinās no ķermeņa",
+   "why": "Pieaug slodze mugurai un pleciem.",
+   "cue": "Turi svaru tuvu ķermenim."
+  },
+  "behind_neck": {
+   "what": "Tu velc aiz galvas",
+   "why": "Pleci un kakls ir apdraudēti.",
+   "cue": "Velc uz krūšu augšdaļu, sev priekšā."
+  },
+  "arms_swing": {
+   "what": "Tu vicini rokas",
+   "why": "Rokas rada inerci, un vēders atpūšas.",
+   "cue": "Turi rokas mierā."
+  },
+  "arms_only": {
+   "what": "Kustas tikai rokas",
+   "why": "Sānu vēdera muskuļi nestrādā.",
+   "cue": "Griez arī plecus."
+  },
+  "rotation_missing": {
+   "what": "Tu nepabeidz pagriezienu",
+   "why": "Daļa pleca nestrādā.",
+   "cue": "Pagriez plaukstas līdz galam."
+  },
+  "rolls_shoulders": {
+   "what": "Tu apļo plecus",
+   "why": "Locītava berzējas bez jebkāda labuma.",
+   "cue": "Cel taisni augšup."
+  },
+  "shoulders_forward": {
+   "what": "Pleci krīt uz priekšu",
+   "why": "Krūtis un muguras augšdaļa zaudē sasprindzinājumu.",
+   "cue": "Pacel krūtis un turi plecus atpakaļ."
+  },
+  "wrist_bends": {
+   "what": "Plaukstu locītavas atliecas",
+   "why": "Plaukstu locītavas cieš.",
+   "cue": "Turi plaukstu locītavas taisnas."
+  },
+  "forearm_tilts": {
+   "what": "Elkoņi nav zem plaukstu locītavām",
+   "why": "Slodze velk elkoņus un plecus uz sāniem.",
+   "cue": "Turi elkoņus zem plaukstu locītavām."
+  },
+  "forearm_lifts": {
+   "what": "Apakšdelms ceļas",
+   "why": "Palīdz augšdelms.",
+   "cue": "Turi apakšdelmu lejā."
+  },
+  "hands_touch_floor": {
+   "what": "Rokas pieskaras grīdai",
+   "why": "Muskuļi atpūšas.",
+   "cue": "Neliec rokas uz grīdas."
+  },
+  "weights_clash": {
+   "what": "Hanteles saskaras",
+   "why": "Tu vari zaudēt kontroli.",
+   "cue": "Apstājies tieši pirms saskares."
+  },
+  "weak_pinch": {
+   "what": "Tu turi ar plaukstu",
+   "why": "Pirksti un īkšķis nestrādā.",
+   "cue": "Spied ar pirkstu galiem un izmanto visus pirkstus."
+  },
+  "neck_off_line": {
+   "what": "Galva nav vienā līnijā",
+   "why": "Cieš kakls.",
+   "cue": "Turi kaklu garu, vienā līnijā ar muguru."
+  },
+  "pulls_neck": {
+   "what": "Tu velc aiz kakla",
+   "why": "Cieš kakls.",
+   "cue": "Atstāj atstarpi starp zodu un krūtīm."
+  },
+  "knees_cave": {
+   "what": "Ceļi krīt uz iekšu",
+   "why": "Ceļa locītava tiek noslogota no sāniem.",
+   "cue": "Spied ceļus uz āru, pirkstu virzienā."
+  },
+  "knee_caves": {
+   "what": "Celis krīt uz iekšu",
+   "why": "Ceļa locītava tiek noslogota no sāniem.",
+   "cue": "Turi celi pirkstu virzienā."
+  },
+  "knees_past_toes": {
+   "what": "Ceļi ir pārāk tālu priekšā",
+   "why": "Ceļu priekšpusei ir lielāks spiediens.",
+   "cue": "Pārvieto pēdas mazliet uz priekšu."
+  },
+  "knee_locks": {
+   "what": "Tu saslēdz ceļus",
+   "why": "Slodze pāriet no muskuļiem uz locītavu.",
+   "cue": "Turi ceļus mazliet saliektus."
+  },
+  "knee_angle_changes": {
+   "what": "Ceļi saliecas par daudz",
+   "why": "Sanāk pietupiens.",
+   "cue": "Turi ceļus mierā un spied gurnus atpakaļ."
+  },
+  "knees_bend": {
+   "what": "Ceļi saliecas",
+   "why": "Darbu pārņem augšstilbi.",
+   "cue": "Turi kājas taisnas."
+  },
+  "support_leg_bends": {
+   "what": "Otra kāja saliecas",
+   "why": "Tu zaudē stiepienu un līdzsvaru.",
+   "cue": "Turi otru kāju taisnu."
+  },
+  "heels_lift": {
+   "what": "Papēži ceļas",
+   "why": "Tu krīti uz priekšu, un slodzi nes ceļi.",
+   "cue": "Spied papēžus grīdā."
+  },
+  "stiff_landing": {
+   "what": "Tu piezemējies uz stīvām kājām",
+   "why": "Triecienu saņem locītavas.",
+   "cue": "Saliec ceļus un piezemējies mīksti."
+  },
+  "step_length_off": {
+   "what": "Soļa garums nav pareizs",
+   "why": "Īss solis noslogo celi, garš – cirksni.",
+   "cue": "Pielāgo soli."
+  },
+  "stance_too_wide": {
+   "what": "Pēdas ir pārāk plati",
+   "why": "Cieš cirksnis un gurni.",
+   "cue": "Novieto pēdas mazliet tuvāk."
+  },
+  "kicks_too_big": {
+   "what": "Vēzieni ir pārāk lieli",
+   "why": "Muguras lejasdaļa sāk kustēties.",
+   "cue": "Veic mazākus vēzienus."
+  },
+  "hips_far_from_bench": {
+   "what": "Gurni attālinās no soliņa",
+   "why": "Pleci iet pārāk tālu atpakaļ.",
+   "cue": "Paliec tuvu soliņam."
+  },
+  "no_hip_curl": {
+   "what": "Kustas tikai kājas",
+   "why": "Gūžas muskuļi dara vēdera darbu.",
+   "cue": "Augšā ierullē gurnus uz augšu."
+  },
+  "step_too_crossed": {
+   "what": "Tu krusto kāju par tālu",
+   "why": "Celis un gūža savērpjas.",
+   "cue": "Krusto mazliet mazāk."
+  },
+  "feet_too_early": {
+   "what": "Pēdas kustas par agru",
+   "why": "Svars nonāk uz pleciem, pirms rokas ir gatavas.",
+   "cue": "Vispirms izspied, tad pārvieto pēdas."
+  },
+  "lifts_with_back": {
+   "what": "Tu cel ar muguru",
+   "why": "Muguras lejasdaļa tiek pēkšņi noslogota.",
+   "cue": "Saliec ceļus un cel ar kājām."
+  },
+  "too_heavy": {
+   "what": "Svars ir par lielu",
+   "why": "Cieš cīpsla elkoņa ārpusē.",
+   "cue": "Izvēlies mazāku svaru."
+  }
+ },
+ "exercises": {}
+}

@@ -332,9 +332,93 @@
 }
 
 /* ---------- Alex's workout ticks ---------- */
+.workout-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.workout-row + .workout-row {
+  border-top: 1px solid rgb(255 255 255 / 0.06);
+}
+
+.workout-row__actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.workout-row__swap,
+.workout-row__start,
+.workout-day__start {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: transform 120ms var(--ease-ink);
+}
+
+.workout-row__swap {
+  width: 2.5rem;
+  color: rgb(212 212 216);
+}
+
+.workout-row__swap:active svg {
+  transform: rotate(180deg);
+}
+
+.workout-row__swap svg {
+  transition: transform 320ms var(--ease-ink);
+}
+
+/* Small to look at, large enough to hit. */
+.workout-row__start {
+  padding: 0 0.75rem;
+  border-block: 0.375rem solid transparent;
+  background-clip: padding-box;
+}
+
+.workout-day__start {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.workout-row__start:active,
+.workout-day__start:active {
+  transform: scale(0.97);
+}
+
+.workout-row button:focus-visible,
+.workout-day__start:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 1px;
+}
+
 .workout-ex {
-  min-height: 1.75rem;
+  display: flex;
+  min-width: 0;
+  min-height: 2.75rem;
+  flex: 1;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
   border-radius: 0.5rem;
+  text-align: start;
+}
+
+.workout-ex__meta {
+  display: block;
+  color: rgb(161 161 170);
+  font-size: 0.6875rem;
+  line-height: 1.4;
 }
 
 .workout-ex:focus-visible {

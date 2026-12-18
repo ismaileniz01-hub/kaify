@@ -211,7 +211,7 @@ const unlocked = await admin
 if (unlocked.error) fail("unlockTeamChat", unlocked.error);
 
 const consentRows = [
-  { type: "terms_privacy", version: "2.0.0+2026-08-22" },
+  { type: "terms_privacy", version: "2.1.0+2026-12-16" },
   { type: "ai_health", version: "ai_health_v2" },
   { type: "photo_analysis", version: "photo_analysis_v2" },
 ];

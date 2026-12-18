@@ -1,8 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Check, Lightbulb } from "lucide-react";
+import dynamic from "next/dynamic";
+import { Check, Lightbulb, Play, RefreshCw } from "lucide-react";
 import { celebrate } from "@/components/app-ui/celebrate";
+import { useLang } from "@/lib/lang-context";
+import { isFinished } from "@/lib/training/workout-run";
+import { usePlanSwaps } from "./usePlanSwaps";
+
+const WorkoutRunner = dynamic(
+  () => import("@/components/workout/WorkoutRunner").then((module) => module.WorkoutRunner),
+  { ssr: false },
+);
 
 const DONE_KEY = "kaify-workout-done";
 const DONE_LIMIT = 60;
@@ -20,10 +29,7 @@ function useWorkoutTicks(doneKey?: string) {
     }
   }, [doneKey]);
 
-  const toggle = (id: string) => {
-    const next = new Set(done);
-    if (next.has(id)) next.delete(id);
-    else next.add(id);
+  const save = (next: Set<string>) => {
     setDone(next);
     if (!doneKey) return;
     try {
@@ -36,11 +42,22 @@ function useWorkoutTicks(doneKey?: string) {
       // Not saved; the tick still shows.
     }
   };
-  return { done, toggle };
+  const toggle = (id: string) => {
+    const next = new Set(done);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    save(next);
+  };
+  const finish = (ids: string[]) => {
+    if (ids.some((id) => !done.has(id))) save(new Set([...done, ...ids]));
+  };
+  return { done, toggle, finish };
 }
 
 export type WorkoutPlanCardExercise = {
   name: string;
+  sets?: string | number;
+  reps?: string | number;
   setsLabel?: string;
   notes?: string;
 };
@@ -78,7 +95,11 @@ export function WorkoutPlanCard({
   className,
   doneKey,
 }: WorkoutPlanCardProps) {
-  const { done, toggle } = useWorkoutTicks(doneKey);
+  const { t } = useLang();
+  const { done, toggle, finish } = useWorkoutTicks(doneKey);
+  const plan = usePlanSwaps(days, doneKey);
+  /** The open workout: which day, and the exercise whose start button was pressed. */
+  const [open, setOpen] = useState<{ day: number; exercise: string | null } | null>(null);
   const dayRefs = useRef<(HTMLDivElement | null)[]>([]);
   const tick = (di: number, ei: number) => {
     const id = `${di}-${ei}`;
@@ -158,46 +179,71 @@ export function WorkoutPlanCard({
                 ) : null}
               </div>
               {day.exercises.map((ex, ei) => {
-                const ticked = done.has(`${di}-${ei}`);
+                const id = `${di}-${ei}`;
+                const ticked = done.has(id);
+                const planned = plan.exercises[di]?.[ei];
+                const name = planned?.planned && planned.key ? t(planned.key as "library.ex.gym.bench_press") : ex.name;
                 return (
-                <button
-                  type="button"
-                  role="checkbox"
-                  aria-checked={ticked}
-                  key={`${ex.name}-${ei}`}
-                  onClick={() => tick(di, ei)}
-                  className="workout-ex flex w-full items-start gap-2 py-1 text-start"
-                  data-done={ticked || undefined}
-                >
-                  <span className="workout-ex__tick" aria-hidden>
-                    {ticked ? <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> : ei + 1}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="workout-ex__name truncate text-[12px] font-medium text-white">
-                        {ex.name}
+                  <div key={`${ex.name}-${ei}`} className="workout-row">
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={ticked}
+                      onClick={() => tick(di, ei)}
+                      className="workout-ex"
+                      data-done={ticked || undefined}
+                    >
+                      <span className="workout-ex__tick" aria-hidden>
+                        {ticked ? <Check className="h-2.5 w-2.5" strokeWidth={3.5} /> : ei + 1}
                       </span>
-                      {ex.setsLabel ? (
-                        <span
-                          className="shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-bold"
-                          style={{
-                            backgroundColor: `${primary}33`,
-                            color: primaryLight,
-                          }}
+                      <span className="min-w-0 flex-1">
+                        <span className="workout-ex__name text-[13px] font-medium text-white">{name}</span>
+                        {name !== ex.name ? <s className="workout-ex__meta">{ex.name}</s> : null}
+                        {ex.setsLabel ? (
+                          <span className="workout-ex__meta" style={{ color: primaryLight }}>
+                            {ex.setsLabel}
+                          </span>
+                        ) : null}
+                        {ex.notes ? <span className="workout-ex__meta">{ex.notes}</span> : null}
+                      </span>
+                    </button>
+                    {ticked ? null : (
+                      <span className="workout-row__actions">
+                        {planned?.key ? (
+                          <button
+                            type="button"
+                            className="workout-row__swap"
+                            aria-label={`${t("workout.swap")}: ${name}`}
+                            title={t("workout.swap")}
+                            onClick={() => plan.swap(di, ei)}
+                          >
+                            <RefreshCw size={15} aria-hidden />
+                          </button>
+                        ) : null}
+                        <button
+                          type="button"
+                          className="workout-row__start"
+                          style={{ backgroundColor: `${primary}55` }}
+                          aria-label={`${t("workout.start")}: ${name}`}
+                          onClick={() => setOpen({ day: di, exercise: id })}
                         >
-                          {ex.setsLabel}
-                        </span>
-                      ) : null}
-                    </div>
-                    {ex.notes ? (
-                      <p className="mt-0.5 text-[10px] leading-snug text-zinc-500">
-                        {ex.notes}
-                      </p>
-                    ) : null}
+                          <Play size={12} fill="currentColor" aria-hidden /> {t("workout.start")}
+                        </button>
+                      </span>
+                    )}
                   </div>
-                </button>
                 );
               })}
+              {day.exercises.length > 0 && !dayDone ? (
+                <button
+                  type="button"
+                  className="workout-day__start"
+                  style={{ backgroundColor: primary }}
+                  onClick={() => setOpen({ day: di, exercise: null })}
+                >
+                  <Play size={15} fill="currentColor" aria-hidden /> {t("workout.start_workout")}
+                </button>
+              ) : null}
             </div>
           );
         })}
@@ -219,6 +265,20 @@ export function WorkoutPlanCard({
             </div>
           ))}
         </div>
+      ) : null}
+
+      {open && plan.exercises[open.day] ? (
+        <WorkoutRunner
+          source={plan.sourceOf(open.day)}
+          title={[days[open.day]?.day, days[open.day]?.focus].filter(Boolean).join(" · ")}
+          exercises={plan.exercises[open.day]!}
+          startWith={open.exercise}
+          onClose={() => setOpen(null)}
+          onProgress={(run) => {
+            plan.keep(open.day, run.exercises);
+            finish(run.exercises.filter((exercise) => isFinished(run, exercise)).map(({ id }) => id));
+          }}
+        />
       ) : null}
     </div>
   );

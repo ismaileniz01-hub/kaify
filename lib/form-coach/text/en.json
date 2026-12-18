@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Setup",
+  "movement": "Movement",
+  "good_rep": "A good rep",
+  "breathing": "Breathing",
+  "tempo": "Tempo",
+  "main_muscles": "Main muscles",
+  "helper_muscles": "Helping muscles",
+  "mistakes": "Common mistakes",
+  "safety": "Safety",
+  "easier": "Easier",
+  "harder": "Harder",
+  "rules": "Rules for every exercise",
+  "not_checked": "The camera cannot check these. Watch them yourself.",
+  "cam_start": "Check my form with the camera",
+  "timer_start": "Start the timer",
+  "cam_trial": "This is a trial version and can be wrong. If something hurts, stop, whatever the app says.",
+  "cam_private": "The video stays on your device. It is not recorded or sent.",
+  "cam_download": "About 15 MB is downloaded the first time.",
+  "start": "Start",
+  "finish": "Finish set",
+  "close": "Close",
+  "reps": "Reps",
+  "time": "Time",
+  "clean_reps": "Clean reps",
+  "sound_on": "Sound on",
+  "sound_off": "Sound off",
+  "switch_camera": "Switch camera",
+  "loading": "Getting the camera ready",
+  "result": "Your set",
+  "again": "Do another set",
+  "use_reps": "Use these reps",
+  "no_issues": "No mistakes seen in the points the camera could check.",
+  "no_permission": "Camera access is off. Allow it in your settings, then try again.",
+  "no_camera": "The camera could not be opened. Close other apps that use it, then try again.",
+  "load_failed": "The form check could not start. Check your connection, then try again.",
+  "cam_red": "Small mistakes glow yellow, big ones red. You also hear how to correct them.",
+  "rest": "Rest",
+  "exact": "More exact tracking",
+  "exact_hint": "Follows your joints more steadily. It downloads 31 MB, so use Wi-Fi.",
+  "angle_elbow": "Elbow angle",
+  "angle_shoulder": "Shoulder angle",
+  "angle_hip": "Hip angle",
+  "angle_knee": "Knee angle",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Next set",
+  "next_exercise": "Next exercise",
+  "finish_exercise": "Finish exercise",
+  "finish_workout": "Finish workout",
+  "finish_anyway": "Some sets are missing. Finish anyway",
+  "begin_exercise": "Start",
+  "resume": "Continue",
+  "swap": "Swap",
+  "instead_of": "Planned: {name}",
+  "by_hand": "Do it without the camera",
+  "by_camera": "Do it with the camera",
+  "set_done": "Set done",
+  "start_now": "Start now",
+  "more_rest": "+15 s",
+  "auto_next": "The next set starts by itself after the rest.",
+  "weight": "Weight (kg)",
+  "more": "More",
+  "less": "Less",
+  "congrats": "Well done!",
+  "all_sets": "You finished every set.",
+  "sets": "Sets",
+  "total_weight": "Total weight",
+  "best": "Your best exercise",
+  "improve": "For next time",
+  "verdict_perfect": "A great workout",
+  "verdict_strong": "A strong workout",
+  "verdict_good": "Good work",
+  "verdict_started": "Starting counts too",
+  "verdict_perfect_why": "You finished every set and your reps were clean.",
+  "verdict_strong_why": "You finished every set. Cleaner reps are the next step.",
+  "verdict_good_why": "You finished most of your workout.",
+  "verdict_started_why": "It was a short one today. Aim for one more set next time.",
+  "sending": "Sending the summary to Alex",
+  "sent": "Alex has the summary of your workout.",
+  "send_failed": "The summary was not saved. Check your connection and try again.",
+  "retry": "Try again",
+  "ask_alex": "Talk to Alex",
+  "done": "Done",
+  "kept": "Your workout stays on this device. You can continue it later today.",
+  "from_here": "From here I can check {n} of {m} points.",
+  "alex_draft": "I finished my workout. How did it go, and what should I change next time?",
+  "cam_summary": "After the workout Alex gets only a short summary: sets, reps, weight and what to correct.",
+  "any_place": "Another place works too. If I cannot see you, I will tell you.",
+  "replay_wrong": "This is how you did it.",
+  "replay_best": "Your cleanest rep.",
+  "replay_note": "A drawing, not a video.",
+  "one_side": "Put it on the side of the arm that works.",
+  "locked": "Locked on you",
+  "gentle": "Small correction",
+  "firm": "Careful",
+  "auto_translated": "This text was translated automatically."
+ },
+ "rules": {
+  "warm_up": "Do 1-2 warm-up sets with a light weight first.",
+  "weight": "Choose a weight that lets you keep good form until the last rep.",
+  "range": "Use the largest range of movement you can control.",
+  "pain": "Stop at once if you feel sharp pain, numbness, dizziness or chest pain.",
+  "pressure": "If you have high blood pressure or a heart problem, never hold your breath and ask your doctor first."
+ },
+ "breath": {
+  "push": "Breathe out as you push and in as you return.",
+  "pull": "Breathe out as you pull and in as you return.",
+  "effort": "Breathe out during the hard part and in as you return.",
+  "steady": "Keep breathing evenly. Do not hold your breath.",
+  "brace": "Breathe in and tighten your stomach before the rep. Breathe out after the hardest point."
+ },
+ "tempo": {
+  "controlled": "1-2 seconds for the hard part, 2-3 seconds to return.",
+  "jump": "Fast up, soft landing. Find your balance before the next rep.",
+  "hold": "Hold still. Stop when your form breaks.",
+  "slow": "Slow and without stopping, 4-6 seconds per rep.",
+  "rhythm": "As fast as you can while your hips and back stay still.",
+  "walk": "Short, even steps. Do not rush.",
+  "climb": "Pause after every step and find your balance."
+ },
+ "view": {
+  "side": "Put the phone at your side, at hip height, 2-3 metres away.",
+  "front": "Put the phone in front of you, at chest height, 2-3 metres away.",
+  "diagonal": "Put the phone diagonally in front of you, at hip height, 2-3 metres away.",
+  "back": "Put the phone behind you, at chest height, 2-3 metres away.",
+  "head": "Put the phone behind your head, slightly higher than the bench, 2 metres away.",
+  "above": "Put the phone on something high so that it looks down at you."
+ },
+ "level": {
+  "full": "Counts your reps and checks your form.",
+  "partial": "Counts your reps and checks part of your form.",
+  "count": "Counts your reps and checks range and speed. Equipment hides the rest of your body.",
+  "timer": "Only keeps time. The camera cannot judge this exercise."
+ },
+ "status": {
+  "step_back": "Step back until your whole body is in the picture.",
+  "too_dark": "It is too dark. Turn on more light.",
+  "one_person": "I only follow you. If I picked someone else, tap yourself on the screen.",
+  "hold_still": "Stand still in the start position.",
+  "begin": "Ready. You can begin.",
+  "lost": "I cannot see you well. Counting is paused.",
+  "fixed": "That fixed it. Keep going like this.",
+  "last_two": "Two more reps.",
+  "target": "Target reached. You can finish the set.",
+  "move": "I cannot see you well from here. Move the phone or yourself."
+ },
+ "advice": {
+  "stop_and_check": "Stop here. Correct your form before the next set.",
+  "lighten": "Use less weight in the next set.",
+  "fix_one_thing": "Keep the weight and work on this one point in the next set.",
+  "keep": "Good set. Do the next one the same way.",
+  "progress": "Clean set. You can make the next one a little harder.",
+  "not_enough_data": "The camera did not see enough to judge this set."
+ },
+ "muscle": {
+  "chest": "Chest",
+  "upper_chest": "Upper chest",
+  "lower_chest": "Lower chest",
+  "front_delts": "Front shoulders",
+  "side_delts": "Side shoulders",
+  "rear_delts": "Rear shoulders",
+  "shoulders": "Shoulders",
+  "rotator_cuff": "Rotator cuff",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Forearms",
+  "grip": "Grip",
+  "lats": "Lats",
+  "mid_back": "Middle back",
+  "upper_back": "Upper back",
+  "traps": "Trapezius",
+  "lower_back": "Lower back",
+  "abs": "Abs",
+  "obliques": "Side abs",
+  "glutes": "Glutes",
+  "side_glutes": "Outer hips",
+  "quads": "Front thighs",
+  "hamstrings": "Back thighs",
+  "inner_thighs": "Inner thighs",
+  "hip_flexors": "Hip flexors",
+  "calves": "Calves",
+  "deep_calves": "Deep calf muscle (soleus)",
+  "heart_lungs": "Heart and lungs",
+  "stabilizers": "Balance muscles"
+ },
+ "talk": {
+  "good": [
+   "Very good, just like that.",
+   "Clean rep, keep going.",
+   "Your form looks good.",
+   "Great rhythm.",
+   "That's it."
+  ],
+  "push": [
+   "Come on, you can do it.",
+   "Don't stop, almost there.",
+   "You're strong, keep going.",
+   "One more, come on."
+  ],
+  "grind": [
+   "I can see it's getting hard. Finish it.",
+   "Slower, but you're in control. Keep going.",
+   "This is where it counts. Don't stop."
+  ],
+  "half": [
+   "Halfway there, keep it up.",
+   "Half done."
+  ],
+  "posture": [
+   "Stay tall and brace your core.",
+   "Keep breathing, don't hold your breath.",
+   "Keep your shoulders relaxed.",
+   "Don't rush the way back."
+  ],
+  "extra": [
+   "You passed your target, great.",
+   "That one is a bonus.",
+   "Keep going while your form holds."
+  ],
+  "idle": [
+   "Continue when you're ready.",
+   "Take a breath, then one more."
+  ],
+  "hold": [
+   "Very good, stay still.",
+   "Hold on, it's going well.",
+   "A little longer, you can do it."
+  ],
+  "rest": [
+   "Good set. Rest now.",
+   "Set done. Catch your breath.",
+   "Nice. Have some water and rest."
+  ],
+  "rest_soon": [
+   "Ten seconds left, get ready."
+  ],
+  "set_go": [
+   "Next set. Take your place.",
+   "Rest is over. Get into position."
+  ],
+  "last_set": [
+   "Last set. Give it everything.",
+   "This is the last set, come on."
+  ],
+  "exercise_done": [
+   "Well done, this exercise is finished.",
+   "All sets done, well done."
+  ],
+  "workout_done": [
+   "Well done, the workout is finished. Great job."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "You do not go low enough",
+   "why": "The part where the muscle stretches is missing.",
+   "cue": "Go a little lower."
+  },
+  "partial_top": {
+   "what": "You stop too early",
+   "why": "The muscle does not tighten fully.",
+   "cue": "Finish the movement."
+  },
+  "partial_pull": {
+   "what": "You do not pull far enough",
+   "why": "Your shoulder blades do not come together.",
+   "cue": "Pull a little further."
+  },
+  "heel_not_low": {
+   "what": "Your heels do not go low enough",
+   "why": "The calf does not stretch, and that part matters most.",
+   "cue": "Lower your heels further."
+  },
+  "no_full_stretch": {
+   "what": "You do not return all the way",
+   "why": "The part where the muscle stretches is missing.",
+   "cue": "Return until your arms are straight."
+  },
+  "arms_not_straight": {
+   "what": "Your arms do not straighten",
+   "why": "The hardest part of the movement is missing.",
+   "cue": "Straighten your arms fully."
+  },
+  "hips_not_open": {
+   "what": "Your hips do not open fully",
+   "why": "Your glutes do not tighten fully.",
+   "cue": "Push your hips further and squeeze your glutes."
+  },
+  "knee_drive_short": {
+   "what": "Your knee does not come forward enough",
+   "why": "Your abs do only half of the work.",
+   "cue": "Pull your knee closer to your chest."
+  },
+  "holds_too_high": {
+   "what": "You hold too high",
+   "why": "Your thighs carry less load.",
+   "cue": "Slide a little lower."
+  },
+  "drops_fast": {
+   "what": "You return too fast",
+   "why": "Your muscles rest and your joints take the load.",
+   "cue": "Slow down on the way back."
+  },
+  "rushes": {
+   "what": "You move too fast",
+   "why": "Momentum does the work instead of your muscles.",
+   "cue": "Slow down and stay in control."
+  },
+  "no_pause": {
+   "what": "You do not pause",
+   "why": "The muscle does not tighten fully.",
+   "cue": "Pause briefly at the end."
+  },
+  "bounces": {
+   "what": "You bounce the bar off your chest",
+   "why": "You lose control and your ribs take the hit.",
+   "cue": "Stop briefly on your chest."
+  },
+  "hips_sag": {
+   "what": "Your hips are sagging",
+   "why": "Your lower back takes the load instead of your abs.",
+   "cue": "Tighten your stomach and lift your hips."
+  },
+  "hips_high": {
+   "what": "Your hips are too high",
+   "why": "Your abs and chest get less work.",
+   "cue": "Lower your hips into one line."
+  },
+  "hips_drop": {
+   "what": "Your hips are dropping",
+   "why": "The load moves from your shoulders to your chest.",
+   "cue": "Keep your hips high."
+  },
+  "body_breaks": {
+   "what": "Your body bends at the hips",
+   "why": "Your hips swing instead of your back pulling.",
+   "cue": "Move your body in one piece."
+  },
+  "torso_swings": {
+   "what": "You swing your upper body",
+   "why": "Momentum lifts the weight and your lower back is strained.",
+   "cue": "Keep your body still. Use less weight if you need to."
+  },
+  "torso_rises": {
+   "what": "Your upper body rises",
+   "why": "Your legs and lower back take over.",
+   "cue": "Keep the angle of your upper body."
+  },
+  "torso_turns": {
+   "what": "Your body turns",
+   "why": "Twisting replaces the work of the muscle.",
+   "cue": "Keep your chest and hips straight."
+  },
+  "leans_back": {
+   "what": "You lean back",
+   "why": "Your lower back is compressed.",
+   "cue": "Tighten your glutes and stomach, and stand tall."
+  },
+  "leans_sideways": {
+   "what": "You lean to the side",
+   "why": "One side of your back takes the load.",
+   "cue": "Keep your shoulders level."
+  },
+  "chest_drops": {
+   "what": "Your chest falls forward",
+   "why": "The load moves to your lower back.",
+   "cue": "Keep your chest up."
+  },
+  "hips_rise_first": {
+   "what": "Your hips rise first",
+   "why": "Your back has to lift the weight alone.",
+   "cue": "Lift your chest and hips together."
+  },
+  "overextends_top": {
+   "what": "You lean back at the top",
+   "why": "Your lower back is compressed.",
+   "cue": "Just stand tall. Do not lean back."
+  },
+  "lifts_too_high": {
+   "what": "You lift too high",
+   "why": "Your lower back is compressed.",
+   "cue": "Lift less and stay in control."
+  },
+  "hips_lift": {
+   "what": "Your hips leave the pad",
+   "why": "Your lower back arches and takes the load.",
+   "cue": "Press your hips into the pad."
+  },
+  "hips_move": {
+   "what": "Your hips are moving",
+   "why": "Your hips do the work of your abs.",
+   "cue": "Keep your hips still and curl your stomach."
+  },
+  "leaves_pad": {
+   "what": "You come off the pad",
+   "why": "You lose support and your lower back helps.",
+   "cue": "Stay pressed against the pad."
+  },
+  "hip_bends": {
+   "what": "Your hips bend",
+   "why": "Your abs lose the load.",
+   "cue": "Keep your body in one line."
+  },
+  "back_off_wall": {
+   "what": "Your back leaves the wall",
+   "why": "You lose your support.",
+   "cue": "Press your back against the wall."
+  },
+  "back_rounds": {
+   "what": "Your back rounds",
+   "why": "The load on your spine goes up.",
+   "cue": "Stop, use less weight and flatten your back."
+  },
+  "back_arches": {
+   "what": "Your lower back arches",
+   "why": "Your lower back takes the load.",
+   "cue": "Tighten your stomach and pull your ribs down."
+  },
+  "low_back_lifts": {
+   "what": "Your lower back lifts off the floor",
+   "why": "Your hip muscles pull on your spine.",
+   "cue": "Press your lower back down and raise your legs."
+  },
+  "pelvis_tucks": {
+   "what": "Your hips roll off the pad",
+   "why": "Your lower back rounds under load.",
+   "cue": "Do not go that deep."
+  },
+  "elbows_flare": {
+   "what": "Your elbows point out",
+   "why": "Your shoulders take more load.",
+   "cue": "Bring your elbows closer to your body."
+  },
+  "elbows_drop": {
+   "what": "Your elbows drop",
+   "why": "It turns into a normal row.",
+   "cue": "Keep your elbows at shoulder height."
+  },
+  "elbow_bends": {
+   "what": "The angle of your elbows changes",
+   "why": "Your arms take over the work.",
+   "cue": "Keep the same bend in your elbows."
+  },
+  "elbow_drifts": {
+   "what": "Your upper arms are moving",
+   "why": "Your shoulders take over the work.",
+   "cue": "Keep your upper arms still."
+  },
+  "arm_leaves_pad": {
+   "what": "Your upper arm leaves the pad",
+   "why": "Your shoulder and back help.",
+   "cue": "Press your upper arm into the pad."
+  },
+  "arms_bend": {
+   "what": "Your arms bend",
+   "why": "Your biceps pull instead of your traps.",
+   "cue": "Keep your arms straight."
+  },
+  "shrugs": {
+   "what": "Your shoulders rise to your ears",
+   "why": "Your neck muscles take over.",
+   "cue": "Pull your shoulders down, away from your ears."
+  },
+  "above_shoulder": {
+   "what": "You lift above shoulder height",
+   "why": "There is less room in the shoulder joint.",
+   "cue": "Stop at shoulder height."
+  },
+  "hand_above_elbow": {
+   "what": "Your hands are higher than your elbows",
+   "why": "The load moves to the front of your shoulders.",
+   "cue": "Lead with your elbows."
+  },
+  "shoulder_too_deep": {
+   "what": "You go too deep",
+   "why": "The front of your shoulder is overstretched.",
+   "cue": "Do not go that low."
+  },
+  "arms_too_far_back": {
+   "what": "Your arms go too far back",
+   "why": "The front of your shoulder is overstretched.",
+   "cue": "Stop at shoulder level."
+  },
+  "uneven_arms": {
+   "what": "Your arms are not even",
+   "why": "One side does more work.",
+   "cue": "Move both arms together."
+  },
+  "support_arm_bends": {
+   "what": "Your supporting arm bends",
+   "why": "It turns into a normal push-up.",
+   "cue": "Straighten your other arm."
+  },
+  "hands_too_far_up": {
+   "what": "Your hands are too far up",
+   "why": "Your shoulders and wrists are strained.",
+   "cue": "Put your hands under your chest."
+  },
+  "hands_too_narrow": {
+   "what": "Your hands are too close together",
+   "why": "Your wrists and elbows are strained.",
+   "cue": "Move your hands to shoulder width."
+  },
+  "shoulders_behind_hands": {
+   "what": "Your shoulders are not above your hands",
+   "why": "Your shoulders lose the load.",
+   "cue": "Bring your shoulders above your hands."
+  },
+  "pulls_too_high": {
+   "what": "You pull too high",
+   "why": "Your neck and arms work instead of your back.",
+   "cue": "Pull your elbows towards your hips."
+  },
+  "bar_too_high": {
+   "what": "The bar comes down too high",
+   "why": "The front of your shoulders is strained.",
+   "cue": "Lower the bar to your lower chest."
+  },
+  "bar_drifts": {
+   "what": "The weight moves away from your body",
+   "why": "The load on your back and shoulders grows.",
+   "cue": "Keep the weight close to your body."
+  },
+  "behind_neck": {
+   "what": "You pull behind your neck",
+   "why": "Your shoulders and neck are at risk.",
+   "cue": "Pull to your upper chest, in front of you."
+  },
+  "arms_swing": {
+   "what": "You swing your arms",
+   "why": "Your arms create momentum and your abs rest.",
+   "cue": "Keep your arms still."
+  },
+  "arms_only": {
+   "what": "Only your arms move",
+   "why": "Your side abs do not work.",
+   "cue": "Turn your shoulders too."
+  },
+  "rotation_missing": {
+   "what": "You do not finish the turn",
+   "why": "Part of the shoulder does not work.",
+   "cue": "Finish turning your hands."
+  },
+  "rolls_shoulders": {
+   "what": "You roll your shoulders",
+   "why": "The joint rubs without any benefit.",
+   "cue": "Lift straight up."
+  },
+  "shoulders_forward": {
+   "what": "Your shoulders fall forward",
+   "why": "Your chest and upper back lose tension.",
+   "cue": "Lift your chest and keep your shoulders back."
+  },
+  "wrist_bends": {
+   "what": "Your wrists bend back",
+   "why": "Your wrists are strained.",
+   "cue": "Keep your wrists straight."
+  },
+  "forearm_tilts": {
+   "what": "Your elbows are not under your wrists",
+   "why": "The load pulls your elbows and shoulders sideways.",
+   "cue": "Keep your elbows under your wrists."
+  },
+  "forearm_lifts": {
+   "what": "Your forearm lifts",
+   "why": "Your upper arm helps.",
+   "cue": "Keep your forearm down."
+  },
+  "hands_touch_floor": {
+   "what": "Your hands touch the floor",
+   "why": "The muscles get to rest.",
+   "cue": "Keep your hands off the floor."
+  },
+  "weights_clash": {
+   "what": "The dumbbells hit each other",
+   "why": "You can lose control of them.",
+   "cue": "Stop just before they touch."
+  },
+  "weak_pinch": {
+   "what": "You hold with your palm",
+   "why": "Your fingers and thumb do not work.",
+   "cue": "Squeeze with your fingertips and use all fingers."
+  },
+  "neck_off_line": {
+   "what": "Your head is out of line",
+   "why": "Your neck is strained.",
+   "cue": "Keep your neck long, in line with your back."
+  },
+  "pulls_neck": {
+   "what": "You pull on your neck",
+   "why": "Your neck is strained.",
+   "cue": "Leave a gap between your chin and chest."
+  },
+  "knees_cave": {
+   "what": "Your knees fall inwards",
+   "why": "The knee joint is loaded from the side.",
+   "cue": "Push your knees out, in line with your toes."
+  },
+  "knee_caves": {
+   "what": "Your knee falls inwards",
+   "why": "The knee joint is loaded from the side.",
+   "cue": "Keep your knee in line with your toes."
+  },
+  "knees_past_toes": {
+   "what": "Your knees are too far forward",
+   "why": "The front of your knees takes more pressure.",
+   "cue": "Move your feet a little forward."
+  },
+  "knee_locks": {
+   "what": "You lock your knees",
+   "why": "The load moves from the muscles to the joint.",
+   "cue": "Keep your knees slightly bent."
+  },
+  "knee_angle_changes": {
+   "what": "Your knees bend too much",
+   "why": "It turns into a squat.",
+   "cue": "Keep your knees still and push your hips back."
+  },
+  "knees_bend": {
+   "what": "Your knees bend",
+   "why": "Your thighs take over the work.",
+   "cue": "Keep your legs straight."
+  },
+  "support_leg_bends": {
+   "what": "Your other leg bends",
+   "why": "You lose the stretch and your balance.",
+   "cue": "Keep your other leg straight."
+  },
+  "heels_lift": {
+   "what": "Your heels lift",
+   "why": "You tip forward and your knees take the load.",
+   "cue": "Press your heels into the floor."
+  },
+  "stiff_landing": {
+   "what": "You land with stiff legs",
+   "why": "Your joints take the impact.",
+   "cue": "Bend your knees and land softly."
+  },
+  "step_length_off": {
+   "what": "Your step length is not right",
+   "why": "A short step strains the knee, a long one the groin.",
+   "cue": "Adjust your step."
+  },
+  "stance_too_wide": {
+   "what": "Your feet are too wide apart",
+   "why": "Your groin and hips are strained.",
+   "cue": "Bring your feet a little closer."
+  },
+  "kicks_too_big": {
+   "what": "Your kicks are too big",
+   "why": "Your lower back starts to move.",
+   "cue": "Make smaller kicks."
+  },
+  "hips_far_from_bench": {
+   "what": "Your hips move away from the bench",
+   "why": "Your shoulders are forced further back.",
+   "cue": "Stay close to the bench."
+  },
+  "no_hip_curl": {
+   "what": "Only your legs move",
+   "why": "Your hip muscles do the work of your abs.",
+   "cue": "Curl your hips up at the top."
+  },
+  "step_too_crossed": {
+   "what": "You cross your leg too far",
+   "why": "Your knee and hip get twisted.",
+   "cue": "Cross a little less."
+  },
+  "feet_too_early": {
+   "what": "Your feet move too early",
+   "why": "The weight reaches your shoulders before your arms are ready.",
+   "cue": "Push up first, then move your feet."
+  },
+  "lifts_with_back": {
+   "what": "You lift with your back",
+   "why": "Your lower back is loaded suddenly.",
+   "cue": "Bend your knees and lift with your legs."
+  },
+  "too_heavy": {
+   "what": "The weight is too heavy",
+   "why": "The tendon on the outside of your elbow is strained.",
+   "cue": "Choose a lighter weight."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kneel on a mat and place your hands slightly wider than your shoulders, fingers forward.",
+    "Walk your hands forward until head, back, hips and knees form one line.",
+    "Tighten your stomach and glutes. Your hips stay open, not pushed back."
+   ],
+   "steps": [
+    "Bend your elbows and lower your chest between your hands, upper arms about 45-60 degrees from your body.",
+    "Stop when your chest is a few centimetres from the floor.",
+    "Push the floor away and rise with your chest and hips together."
+   ],
+   "good": "Your chest comes very close to the floor and your arms straighten at the top.",
+   "safety": "Rest on the soft part just above your kneecaps, not on the kneecaps themselves.",
+   "easier": "Do it standing with your hands on a wall or a counter.",
+   "harder": "Lower in 3-4 seconds, or start with a few normal push-ups."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Place your hands slightly wider than your shoulders, fingers forward.",
+    "Keep your feet together or hip-width apart, on your toes.",
+    "Tighten your stomach and glutes so that head, back, hips and heels form one line."
+   ],
+   "steps": [
+    "Bend your elbows and lower your chest between your hands, upper arms about 45-60 degrees from your body.",
+    "Stop when your chest is a few centimetres from the floor.",
+    "Push the floor away and rise in one piece, without snapping your elbows straight."
+   ],
+   "good": "Your chest comes very close to the floor and your arms straighten at the top.",
+   "safety": "Elbows pointing straight out to the sides put more load on the shoulders.",
+   "easier": "Put your hands on a bench or do it on your knees.",
+   "harder": "Lower more slowly or raise your feet."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Place your hands about one hand wider than your shoulders, fingers forward.",
+    "Keep your feet together or hip-width apart, on your toes.",
+    "Tighten your stomach and glutes so that head, back, hips and heels form one line."
+   ],
+   "steps": [
+    "Bend your elbows and lower your chest between your hands, upper arms about 45-60 degrees from your body.",
+    "Stop when your chest is a few centimetres from the floor.",
+    "Push the floor away and rise in one piece, without snapping your elbows straight."
+   ],
+   "good": "Your chest comes very close to the floor and your arms straighten at the top.",
+   "safety": "Elbows pointing straight out to the sides put more load on the shoulders.",
+   "easier": "Put your hands on a bench or do it on your knees.",
+   "harder": "Lower more slowly or raise your feet."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Place your hands under the middle of your chest, thumbs and index fingers touching.",
+    "Keep your body straight from head to heels.",
+    "If your wrists hurt, move your hands a few centimetres apart."
+   ],
+   "steps": [
+    "Lower yourself with your elbows close to your body, pointing back.",
+    "Stop when your chest is near your hands.",
+    "Push the floor away and straighten your arms."
+   ],
+   "good": "Your chest comes close to your hands and your arms straighten at the top.",
+   "safety": "If your wrists or elbows hurt, switch to a push-up with your hands under your shoulders.",
+   "easier": "Do it on your knees or with your hands on a bench.",
+   "harder": "Hold the bottom position for 1-2 seconds."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Put your feet on a stable surface that cannot slip, 20-40 cm high to begin with.",
+    "Place your hands slightly wider than your shoulders.",
+    "Tighten your stomach and glutes and keep your neck long."
+   ],
+   "steps": [
+    "Lower yourself with your upper arms about 45 degrees from your body.",
+    "Stop when your chest is near the floor. Your chest goes first, not your face.",
+    "Keep your body straight and push up."
+   ],
+   "good": "Your chest is near the floor at the bottom and your arms are straight at the top.",
+   "safety": "The higher your feet, the more load on your shoulders. Stop if you feel dizzy.",
+   "easier": "Do push-ups on the flat floor.",
+   "harder": "Raise your feet higher or wear a loaded backpack."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Place your hands about twice as wide as your shoulders.",
+    "Turn your fingers slightly outwards.",
+    "Start with your feet wide apart and bring them together as your balance improves."
+   ],
+   "steps": [
+    "Shift your weight over one hand and bend that elbow to lower yourself.",
+    "Keep the other arm straight; it only supports you.",
+    "Push back to the middle, then change sides."
+   ],
+   "good": "Your chest comes close to the working hand while the other arm stays straight.",
+   "safety": "Keep the working upper arm less than 80 degrees from your body to protect the shoulder.",
+   "easier": "Master wide push-ups first or put your hands on a bench.",
+   "harder": "Support yourself with only the fingertips of the straight arm."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lie on your back, knees bent, feet flat on the floor.",
+    "Bring the dumbbells next to your chest with the help of your thighs.",
+    "Pull your shoulder blades back and down."
+   ],
+   "steps": [
+    "Press the dumbbells up above your chest.",
+    "Lower them with your upper arms about 45 degrees from your body.",
+    "Let the back of your upper arms touch the floor lightly, pause for half a second and press again."
+   ],
+   "good": "Your upper arms touch the floor at the bottom and your arms are straight at the top.",
+   "safety": "Do not hit the floor with your elbows. After the set, bring the dumbbells to your chest and roll to your side to get up.",
+   "easier": "Use a lighter weight or press one arm at a time.",
+   "harder": "Pause for 2 seconds at the bottom."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "From a push-up position, walk your feet towards your hands and lift your hips as high as you can.",
+    "Place your hands slightly wider than your shoulders.",
+    "Put your weight on your hands. Bend your knees a little if the back of your legs feels tight."
+   ],
+   "steps": [
+    "Bend your elbows and lower your head to a point slightly in front of your hands.",
+    "Stop when your head is near the floor.",
+    "Push the floor away and send your hips back up."
+   ],
+   "good": "Your head is a few centimetres from the floor, and your hips stay high the whole time.",
+   "safety": "Do not rest weight on your neck. Avoid head-down positions if you have glaucoma or uncontrolled high blood pressure.",
+   "easier": "Put your hands on a bench or move your feet further away.",
+   "harder": "Put your feet on a chair."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lie face down with the soles of your feet against a wall.",
+    "Place your hands next to your shoulders.",
+    "Leave free space in front of you and to both sides."
+   ],
+   "steps": [
+    "Push up into a push-up position, then place one foot on the wall.",
+    "Take small steps: your feet go up while your hands move towards the wall.",
+    "Stop where you can still keep your back straight, then come down with the same small steps."
+   ],
+   "good": "The highest point you can reach without losing control.",
+   "safety": "This is a head-down exercise. Do not do it if you have uncontrolled blood pressure, glaucoma, dizziness or shoulder pain.",
+   "easier": "Stop when your body is at a 45 degree angle.",
+   "harder": "Move closer until your chest is 5-10 cm from the wall and hold."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Put your forearms on the floor, elbows shoulder-width apart.",
+    "Lift your hips so that your body forms an upside-down V.",
+    "Relax your neck."
+   ],
+   "steps": [
+    "Move your body forward until your shoulders pass your elbows.",
+    "Stop when your chin is near your hands.",
+    "Press your forearms into the floor and send your hips back and up."
+   ],
+   "good": "At the front your shoulders pass your elbows; at the back your body is long.",
+   "safety": "If your shoulders hurt, move forward less.",
+   "easier": "Do short forward and back slides in a forearm plank.",
+   "harder": "Move your feet closer to your hands."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stand tall with your knees slightly bent.",
+    "Hold the dumbbells next to your thighs, elbows slightly bent.",
+    "Tighten your stomach and keep your shoulders away from your ears."
+   ],
+   "steps": [
+    "Raise your arms to the sides, but about 30 degrees in front of your body.",
+    "Lead with your elbows; your hands stay level with them or slightly lower.",
+    "Stop at shoulder height and lower slowly."
+   ],
+   "good": "Your arms are about level with the floor at the top.",
+   "safety": "Do not turn your thumbs towards the floor at the top. If it hurts, stop lower.",
+   "easier": "Use one arm and hold on to something with the other hand.",
+   "harder": "Pause for 1 second at the top."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stand tall with your feet hip-width apart.",
+    "Hold the dumbbells in front of your thighs.",
+    "Tighten your stomach and bend your elbows slightly."
+   ],
+   "steps": [
+    "Raise one arm forward as if reaching for the wall in front of you.",
+    "Pause briefly at shoulder height.",
+    "Lower slowly, then change arms."
+   ],
+   "good": "Your arm is level with the floor at the top.",
+   "safety": "If you feel pinching in your shoulder, turn your palm inwards and stop lower.",
+   "easier": "Bend your elbow a little more or use a lighter weight.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "home.superman": {
+   "setup": [
+    "Lie face down with your arms stretched forward, palms facing each other.",
+    "Keep your forehead near the floor and your neck long.",
+    "Tighten your stomach slightly."
+   ],
+   "steps": [
+    "Lift your arms and legs a few centimetres at the same time.",
+    "Squeeze your glutes and hold for 1-3 seconds.",
+    "Lower slowly."
+   ],
+   "good": "Your upper chest and thighs leave the floor slightly. Height is not the goal.",
+   "safety": "Stop if your back pain gets worse. Do not lie face down during pregnancy.",
+   "easier": "Keep your arms by your sides or lift one arm and the opposite leg.",
+   "harder": "Hold your arms out to the sides first, then stretched forward."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lie face down with your forehead near the floor.",
+    "Stretch your arms forward.",
+    "Pull your shoulder blades gently back and down."
+   ],
+   "steps": [
+    "Lift your hands a few centimetres off the floor.",
+    "Keep your arms straight and draw a wide arc until your hands reach your hips.",
+    "Return the same way without touching the floor."
+   ],
+   "good": "Your hands are in front of your head at one end and next to your hips at the other.",
+   "safety": "If your shoulder catches, make the arc smaller.",
+   "easier": "Rest your forehead on a towel and touch the floor after every half arc.",
+   "harder": "Hold a small water bottle in each hand."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Check that the door frame is solid and dry.",
+    "Hold both sides of the frame at chest height and put your feet close to it.",
+    "Lean back until your arms are straight, body in one line."
+   ],
+   "steps": [
+    "First pull your shoulder blades together.",
+    "Pull your elbows back and bring your chest to the frame.",
+    "Pause for one second, then lean back slowly until your arms are straight."
+   ],
+   "good": "Your chest comes close to the frame; at the back your arms are straight.",
+   "safety": "Do not use a loose frame, a glass door or a slippery floor.",
+   "easier": "Stand more upright.",
+   "harder": "Move your feet forward or pull with one arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Set a bar at waist height and check that it cannot move.",
+    "Lie under it and hold it slightly wider than your shoulders.",
+    "Put your heels on the floor, squeeze your glutes and make your body straight."
+   ],
+   "steps": [
+    "Begin by pulling your shoulder blades back.",
+    "Pull your lower chest to the bar, upper arms about 45 degrees from your body.",
+    "Pause briefly at the top, then lower until your arms are straight."
+   ],
+   "good": "Your chest touches the bar or comes very close to it.",
+   "safety": "If you use a table at home, make sure that it cannot tip over.",
+   "easier": "Set the bar higher or bend your knees.",
+   "harder": "Put your feet on a bench."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lie face down with your arms stretched forward.",
+    "Pull your belly in slightly.",
+    "Keep your forehead near the floor."
+   ],
+   "steps": [
+    "Lift your chest a few centimetres.",
+    "Sweep your arms out to the sides and down to your hips.",
+    "Bend your elbows, keep your hands close to your body and reach forward again."
+   ],
+   "good": "Your arms are fully stretched in front and reach your hips at the back.",
+   "safety": "If your shoulders or back hurt, leave your chest on the floor.",
+   "easier": "Move one arm at a time.",
+   "harder": "Hold each end position for 2 seconds."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Place your feet about shoulder-width apart with your toes turned out slightly.",
+    "Stretch your arms out in front of you for balance.",
+    "Tighten your stomach and look ahead."
+   ],
+   "steps": [
+    "Bend hips and knees together and sit down between your feet. Your knees follow the direction of your toes.",
+    "Go down as far as your heels stay on the floor and your back stays flat.",
+    "Push the floor away with your whole foot. Chest and hips rise together."
+   ],
+   "good": "Your thighs are nearly level with the floor, or as deep as you can go without lifting your heels or rounding your lower back.",
+   "safety": "If your knees hurt, go less deep and move more slowly.",
+   "easier": "Sit down to a chair and stand up again.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Lean your back against a wall with your feet about half a metre in front of it.",
+    "Place your feet hip-width apart.",
+    "Keep your back and head on the wall."
+   ],
+   "steps": [
+    "Slide down the wall.",
+    "Stop when your knees are at about 90 degrees, right above your ankles.",
+    "Keep your heels down and your hands off your thighs, and hold."
+   ],
+   "good": "Your thighs are level with the floor. Begin with 20-30 seconds.",
+   "safety": "Holding your breath raises blood pressure, so keep breathing. If your knees hurt, stay higher.",
+   "easier": "Hold a higher position, knees at 110-120 degrees.",
+   "harder": "Hold longer or put a weight on your thighs."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stand with your feet between hip and shoulder width.",
+    "Wear shoes and use a floor that is not slippery.",
+    "Keep your chest up and your stomach tight."
+   ],
+   "steps": [
+    "Push your hips back and lower to a half squat or slightly deeper.",
+    "Jump by straightening your hips, knees and ankles together.",
+    "Land softly on the middle of your feet, bend your knees and push your hips back to absorb the landing."
+   ],
+   "good": "Every landing is quiet and balanced, with both feet touching the floor together.",
+   "safety": "End the set when your landings get worse. With knee or ankle pain or during pregnancy, squat without jumping.",
+   "easier": "Rise quickly without jumping.",
+   "harder": "Jump higher, but only while your landings stay clean."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stand with your feet hip-width apart.",
+    "Keep your chest up and your hips facing forward.",
+    "Hold on to something lightly if you need to."
+   ],
+   "steps": [
+    "Step one foot back and slightly across behind you without turning your hips.",
+    "Keep most of your weight on the front foot and lower straight down.",
+    "Push through the front heel to return."
+   ],
+   "good": "Your front thigh is nearly level with the floor and your back knee is close to it.",
+   "safety": "If your knee or hip hurts, a normal backward lunge is a better choice.",
+   "easier": "Cross less and lower less.",
+   "harder": "Hold dumbbells."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stand with your feet hip-width apart, toes pointing forward.",
+    "Keep your chest up.",
+    "Leave plenty of space at your sides."
+   ],
+   "steps": [
+    "Take a wide step to one side.",
+    "Push your hips back and bend that knee while the other leg stays straight.",
+    "Push off the foot you stepped on and return to the middle."
+   ],
+   "good": "The shin of your working leg is nearly vertical and both heels are on the floor.",
+   "safety": "If you feel pulling on your inner thigh, take a smaller step.",
+   "easier": "Lower less or hold on to a support.",
+   "harder": "Hold a weight in front of your chest."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lie on your back with your knees bent.",
+    "Place your feet hip-width apart, heels close to your glutes.",
+    "Tighten your stomach slightly and bring your lower back close to the floor."
+   ],
+   "steps": [
+    "Push through your heels and lift your hips.",
+    "Stop when shoulders, hips and knees form one line.",
+    "Squeeze your glutes for 1-2 seconds and lower slowly."
+   ],
+   "good": "Shoulders, hips and knees are in one line. Going higher only loads your lower back.",
+   "safety": "If the back of your thighs cramps, move your heels a little closer to your glutes.",
+   "easier": "Make the movement shorter.",
+   "harder": "Use one leg or put a weight on your hips."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sit on the edge of a solid bench that cannot slip, hands next to your hips.",
+    "Bend your knees, put your feet flat on the floor and move your hips just in front of the bench.",
+    "Keep your shoulders away from your ears."
+   ],
+   "steps": [
+    "Bend your elbows backwards and lower your back close to the bench.",
+    "Stop at an elbow angle of 90 degrees at most, before your shoulders feel stretched.",
+    "Press down with your hands and straighten your arms."
+   ],
+   "good": "Your elbows bend to 90 degrees at most. A stretching feeling in the shoulder is the limit.",
+   "safety": "This exercise takes the shoulder to the end of its range. Do not do it if you have shoulder pain or have ever dislocated your shoulder; diamond push-ups are the safer choice.",
+   "easier": "Do diamond push-ups on your knees.",
+   "harder": "Do not go deeper. Move on to diamond push-ups or dips on parallel bars."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Push a chair against a wall so that it cannot slide.",
+    "Place your hands on the edge of the seat, shoulder-width apart.",
+    "Step your feet back and make your body straight."
+   ],
+   "steps": [
+    "Lower yourself with your elbows close to your body.",
+    "Stop when your chest is near the chair.",
+    "Push away and straighten your arms."
+   ],
+   "good": "Your chest is very close to the seat.",
+   "safety": "Do not use a chair that has wheels, folds or is very light.",
+   "easier": "Use a higher surface such as a counter or a wall.",
+   "harder": "Use a lower surface or the floor."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stand tall and hold the dumbbells at your sides.",
+    "Keep your elbows next to your body.",
+    "Keep your wrists straight and your stomach tight."
+   ],
+   "steps": [
+    "Keep your elbows still and curl the dumbbells up, turning your palms upwards.",
+    "Squeeze briefly when your forearms are almost vertical.",
+    "Lower slowly until your arms are straight."
+   ],
+   "good": "Your arms are straight at the bottom and the dumbbells are in front of your shoulders at the top.",
+   "safety": "If your wrists hurt, keep your palms facing each other.",
+   "easier": "Do it seated or with one arm at a time.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stand tall with your palms facing your body.",
+    "Keep your elbows next to your body.",
+    "Keep your shoulders down and back."
+   ],
+   "steps": [
+    "Lift the dumbbells in front of your shoulders without turning your palms.",
+    "Pause briefly.",
+    "Lower slowly until your arms are straight."
+   ],
+   "good": "Your arms are straight at the bottom and the dumbbells are in front of your shoulders at the top.",
+   "easier": "Use one arm at a time.",
+   "harder": "Pause for 1 second at the top."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lie on your back and press your lower back into the floor.",
+    "Lift your knees to 90 degrees.",
+    "Place your fingertips next to your head without pulling on it."
+   ],
+   "steps": [
+    "Bring one knee to your chest while the other leg straightens.",
+    "Turn your upper body and bring the opposite shoulder towards the knee.",
+    "Pause for 1 second and change sides slowly."
+   ],
+   "good": "Your shoulder blade leaves the floor and the other leg is straight.",
+   "safety": "If your lower back lifts off the floor, straighten your leg higher up.",
+   "easier": "Tap the floor with your toes between reps.",
+   "harder": "Straighten your leg closer to the floor."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lie on your back with your arms at your sides.",
+    "Press your lower back into the floor.",
+    "Keep your legs together and bend your knees slightly."
+   ],
+   "steps": [
+    "Raise your legs until they point straight up.",
+    "Lower them slowly while your lower back stays on the floor.",
+    "Stop before your lower back begins to lift, then raise your legs again."
+   ],
+   "good": "The lowest point is just before your lower back lifts. Your legs do not have to touch the floor.",
+   "safety": "With back pain, do it with bent knees.",
+   "easier": "Bend your knees to 90 degrees or use one leg at a time.",
+   "harder": "Lower further and pause for 1 second at the bottom."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lie on your back and press your lower back into the floor.",
+    "Place your hands at your sides.",
+    "Lift both legs 15-30 cm off the floor."
+   ],
+   "steps": [
+    "Keep your legs straight and make small kicks, one leg after the other.",
+    "Keep your lower back on the floor during every kick.",
+    "When it begins to lift, raise your legs higher or end the set."
+   ],
+   "good": "Work for time or a number of kicks. The set ends when your lower back lifts.",
+   "safety": "With back pain, hold your legs higher.",
+   "easier": "Bend your knees or raise your legs to 45 degrees.",
+   "harder": "Hold your legs closer to the floor."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Get into a push-up position with your shoulders above your wrists.",
+    "Tighten your stomach and keep your hips level with your shoulders.",
+    "Press the floor away with your hands."
+   ],
+   "steps": [
+    "Pull one knee towards your chest.",
+    "Switch legs and pull the other knee in.",
+    "Go faster only while your hips stay still."
+   ],
+   "good": "Your knee comes under your chest and your hips stay at the same height.",
+   "safety": "If your wrists hurt, put your hands on a bench.",
+   "easier": "Step slowly or raise your hands.",
+   "harder": "Pull your knee towards the opposite elbow."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Get into a push-up or forearm plank position.",
+    "Keep your shoulders above your hands or elbows.",
+    "Bring your feet together and tighten your stomach and glutes."
+   ],
+   "steps": [
+    "Jump your feet apart, slightly wider than your shoulders.",
+    "Jump them softly back together.",
+    "Keep your hips and shoulders still."
+   ],
+   "good": "Your feet open and close while your hips stay still.",
+   "safety": "To avoid the impact of jumping, step your feet out one at a time.",
+   "easier": "Step out and in instead of jumping.",
+   "harder": "Do it in a forearm plank."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lie on the bench with your eyes under the bar and your feet firmly on the floor.",
+    "Hold the bar slightly wider than your shoulders with your thumbs around it. At the bottom, your forearms should be vertical.",
+    "Pull your shoulder blades back and down and keep your hips on the bench."
+   ],
+   "steps": [
+    "Take the bar out of the rack and hold it above your shoulders.",
+    "Lower it to your lower chest with your upper arms about 45-70 degrees from your body.",
+    "Touch your chest lightly and press up and slightly back, without bouncing."
+   ],
+   "good": "The bar touches your chest lightly and your arms are straight at the top.",
+   "safety": "Set the safety bars at chest height or train with a partner. If your shoulders hurt, use a narrower grip.",
+   "easier": "Use dumbbells or the chest press machine.",
+   "harder": "Pause for 1 second on your chest."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sit on the end of a flat bench with the dumbbells on your knees.",
+    "Lie back and use your knees to help the dumbbells up.",
+    "Pull your shoulder blades back and down and keep your hips on the bench."
+   ],
+   "steps": [
+    "Press the dumbbells up above your chest.",
+    "Lower them next to your chest, upper arms about 45 degrees from your body and forearms vertical.",
+    "Stop when you feel a stretch in your chest, then press."
+   ],
+   "good": "The dumbbells are level with your chest at the bottom and your arms are straight at the top.",
+   "safety": "After the set, bring the dumbbells to your knees and sit up. Do not drop them to the sides.",
+   "easier": "Use a lighter weight or one arm at a time.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Set the bench to 30-45 degrees.",
+    "Hold the bar slightly wider than your shoulders and press your shoulder blades into the bench.",
+    "Keep your feet on the floor and your hips on the bench."
+   ],
+   "steps": [
+    "Bring the bar above your upper chest.",
+    "Lower it to just below your collarbones, forearms vertical.",
+    "Press it up along the same path."
+   ],
+   "good": "The bar touches your upper chest or comes very close.",
+   "safety": "Use safety bars or train with a partner.",
+   "easier": "Use dumbbells or a lower bench angle.",
+   "harder": "Pause for 1 second at the bottom."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Set the bench to 30-45 degrees.",
+    "Rest the dumbbells on your knees and use your knees to help them up as you lean back.",
+    "Pull your shoulder blades back and down."
+   ],
+   "steps": [
+    "Press the dumbbells up above your upper chest.",
+    "Lower them next to your chest, upper arms about 45 degrees from your body and forearms vertical.",
+    "Stop when you feel a stretch in your chest, then press."
+   ],
+   "good": "The dumbbells are level with your upper chest and you feel a stretch there.",
+   "safety": "After the set, bring the dumbbells to your knees and sit up. Do not drop them to the sides.",
+   "easier": "Use a lighter weight or one arm at a time.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Lock your legs firmly under the pads.",
+    "Hold the bar slightly wider than your shoulders and pull your shoulder blades back.",
+    "Take the bar out of the rack with the help of a partner."
+   ],
+   "steps": [
+    "Lower the bar to your lower chest with control.",
+    "Stop when it touches your chest lightly.",
+    "Press it up until it is above your shoulders."
+   ],
+   "good": "The bar touches your lower chest.",
+   "safety": "If you lose the bar, it rolls towards your neck, so never do this without a partner. Avoid head-down positions with high blood pressure or glaucoma.",
+   "easier": "Use dumbbells or the chest press machine.",
+   "harder": "Take 3-4 seconds to lower the bar."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lie on your back, feet on the floor, shoulder blades pressed into the bench.",
+    "Hold light dumbbells above your chest, palms facing each other.",
+    "Bend your elbows slightly and keep that angle."
+   ],
+   "steps": [
+    "Open your arms to the sides in a wide arc.",
+    "Stop when your hands are level with your chest.",
+    "Bring them back along the same arc, as if hugging a tree."
+   ],
+   "good": "At the bottom your hands are level with your chest or shoulders. Do not go lower.",
+   "safety": "Never use heavy weights here. If you feel a sharp stretch in your shoulder, make the movement shorter.",
+   "easier": "Use the pec deck machine or cables.",
+   "harder": "Pause for 1 second at the bottom."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Set the pulleys at shoulder height or slightly above.",
+    "Take a step forward, one foot in front, and lean forward slightly.",
+    "Keep your chest up and your elbows slightly bent."
+   ],
+   "steps": [
+    "Bring your hands together in front of you in a wide arc.",
+    "Squeeze your chest for 1 second.",
+    "Open slowly until your arms are level with your shoulders."
+   ],
+   "good": "Your hands meet in front; at the back your arms are level with your shoulders.",
+   "safety": "If the cables pull you backwards, the weight is too heavy.",
+   "easier": "Use a lighter weight or sit down.",
+   "harder": "Hold for 2 seconds at the front."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Set the pulleys high for the lower chest, at shoulder height for the middle chest or low for the upper chest.",
+    "Stand in the middle, take a step forward and lean forward slightly from the hips.",
+    "Keep your shoulders down and your elbows slightly bent."
+   ],
+   "steps": [
+    "Bring your hands together in front of your body.",
+    "If it feels comfortable, cross your wrists slightly and squeeze your chest.",
+    "Open slowly until your arms are level with your body."
+   ],
+   "good": "Your hands meet or cross slightly in front.",
+   "safety": "If the front of your shoulder hurts, do not cross your hands.",
+   "easier": "Use one arm at a time.",
+   "harder": "Hold the crossed position for 2 seconds."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Adjust the seat so that the handles are level with the middle of your chest.",
+    "Press your back and shoulder blades against the pad and put your feet on the floor.",
+    "Keep your wrists in line with your forearms."
+   ],
+   "steps": [
+    "Push the handles forward.",
+    "Pause briefly when your arms are straight, without snapping your elbows.",
+    "Return slowly until you feel a stretch in your chest. Do not let the weights slam."
+   ],
+   "good": "At the back the handles are close to your chest; at the front your arms are straight.",
+   "safety": "If the handles start far behind your chest, move the start position forward.",
+   "easier": "Use a lighter weight.",
+   "harder": "Push with one arm or take 4 seconds to return."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Adjust the seat so that your hands are between chest and shoulder height.",
+    "Press your back against the pad.",
+    "Bend your elbows slightly and keep that angle."
+   ],
+   "steps": [
+    "Bring the arms of the machine together in front of you.",
+    "Squeeze your chest for 1 second.",
+    "Open slowly until you feel a comfortable stretch in your chest."
+   ],
+   "good": "The handles meet in front; at the back your arms go only slightly past your body.",
+   "safety": "Choose a start position that does not force your shoulders back.",
+   "easier": "Open less far.",
+   "harder": "Hold for 2 seconds at the front."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stand with your feet hip-width apart, the bar above the middle of your feet.",
+    "Bend at the hips and hold the bar just outside your legs.",
+    "Touch the bar with your shins, lift your chest and flatten your back. Your shoulders are slightly in front of the bar."
+   ],
+   "steps": [
+    "Take a deep breath, tighten your stomach and pull your arms tight against the bar.",
+    "Push the floor away with your feet. Chest and hips rise together and the bar stays close to your legs.",
+    "Finish by standing tall, then push your hips back and lower the bar the same way."
+   ],
+   "good": "At the top you stand tall with straight hips and knees, without leaning back.",
+   "safety": "End the set if your back starts to round. With a herniated disc or current back pain, see a professional first. Holding the bar with one palm up and one palm down can strain the biceps tendon of the arm with the palm up.",
+   "easier": "Put the bar on blocks or use a trap bar.",
+   "harder": "Add weight in small steps."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Hold the bar slightly wider than your shoulders, palms facing away from you.",
+    "Hang with straight arms and tighten your stomach.",
+    "First pull your shoulders down, away from your ears."
+   ],
+   "steps": [
+    "Pull your elbows down towards your ribs to lift yourself.",
+    "Pause briefly when your chin reaches the bar.",
+    "Lower yourself for 2-3 seconds until your arms are straight."
+   ],
+   "good": "Your chin is level with the bar at the top and your arms are straight at the bottom.",
+   "safety": "Do not jump down from the bar; use a step.",
+   "easier": "Use a resistance band, an assisted machine or only the slow way down.",
+   "harder": "Hang a weight from your waist."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Choose the help on the machine. More weight on the stack means more help.",
+    "Hold the handles slightly wider than your shoulders and place your knees on the pad, one after the other.",
+    "Hang with straight arms and tighten your stomach."
+   ],
+   "steps": [
+    "Pull your elbows down towards your ribs to lift yourself.",
+    "Pause briefly when your chin reaches the bar.",
+    "Lower yourself for 2-3 seconds until your arms are straight."
+   ],
+   "good": "Your chin is level with the bar at the top and your arms are straight at the bottom.",
+   "safety": "Get off one knee at a time and hold on until your foot is on the step. The pad springs up.",
+   "easier": "Set more help or use a thicker resistance band.",
+   "harder": "Set a little less help every week or two."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Adjust the pad so that it holds your thighs firmly.",
+    "Hold the bar slightly wider than your shoulders.",
+    "Keep your chest up and lean back 20-30 degrees at most."
+   ],
+   "steps": [
+    "First pull your shoulders down.",
+    "Pull your elbows down and towards your body and bring the bar to your upper chest.",
+    "Stop when your elbows begin to move backwards instead of down, then let the bar rise slowly."
+   ],
+   "good": "The bar comes close to your upper chest and your arms are straight at the top.",
+   "safety": "Do not pull the bar behind your neck. It has no proven benefit and strains the shoulders and neck.",
+   "easier": "Use a narrower grip or one with your palms facing each other.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Hold the bar slightly wider than your shoulders.",
+    "Bend your knees slightly and push your hips back, until your upper body is between 45 degrees and nearly level with the floor.",
+    "Keep your back flat and let your arms hang."
+   ],
+   "steps": [
+    "Pull your elbows back and bring the bar towards your navel.",
+    "Squeeze your shoulder blades together for 1 second.",
+    "Lower the bar slowly without changing the angle of your upper body."
+   ],
+   "good": "The bar comes close to your navel and your arms are straight at the bottom.",
+   "safety": "When your lower back gets tired, your upper body begins to rise. End the set there.",
+   "easier": "Use a row with chest support or a one-arm dumbbell row.",
+   "harder": "Start every rep with the bar on the floor."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Hold a wide bar slightly wider than your shoulders.",
+    "Sit tall with your knees slightly bent.",
+    "Lift your chest and pull your shoulders down."
+   ],
+   "steps": [
+    "Pull your elbows out and back and bring the bar to your lower chest.",
+    "Squeeze your shoulder blades together for 1 second.",
+    "Release slowly until your arms are straight, without rounding your back."
+   ],
+   "good": "Your elbows are level with your body or slightly behind it.",
+   "easier": "Use a machine with chest support.",
+   "harder": "Hold for 2 seconds at the back."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Put your feet on the platform and bend your knees slightly.",
+    "Take the handle and sit tall.",
+    "Lift your chest and tighten your stomach."
+   ],
+   "steps": [
+    "First pull your shoulder blades back.",
+    "Pull the handle to your navel with your elbows close to your body.",
+    "Squeeze for 1 second and release slowly until your arms are straight."
+   ],
+   "good": "Your elbows are slightly behind your body; at the front your arms are straight.",
+   "safety": "Do not round your back when you pick up or put down the weight.",
+   "easier": "Use a row with chest support.",
+   "harder": "Take 4 seconds to return."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Adjust the pad so that its top edge is at your upper chest.",
+    "Put your feet down firmly and lean your chest against the pad.",
+    "Straighten your arms and take the handles."
+   ],
+   "steps": [
+    "Pull your elbows back and bring the weight towards your body.",
+    "Squeeze your shoulder blades together for 1 second.",
+    "Lower slowly until your arms are straight."
+   ],
+   "good": "Your elbows pass your body at the top and your arms are straight at the bottom.",
+   "safety": "Without chest support, keep your back flat and stop when it gets tired.",
+   "easier": "Use a lighter weight.",
+   "harder": "Hold for 2 seconds at the top."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Put one hand on the bench under your shoulder and one knee under your hip.",
+    "Flatten your back and keep your neck long.",
+    "Take the dumbbell with the other hand and straighten your arm."
+   ],
+   "steps": [
+    "Pull your elbow back towards your hip.",
+    "Pause briefly at the highest point you can reach without turning your body.",
+    "Lower slowly until your arm is straight, without letting your shoulder drop."
+   ],
+   "good": "Your elbow passes your body at the top and your arm is straight at the bottom.",
+   "safety": "Do not grab the dumbbell from the floor with a rounded back; bend your knees.",
+   "easier": "Use a lighter weight.",
+   "harder": "Hold the stretch for 1 second at the bottom."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Set the pulley at the top and attach a straight bar or a rope.",
+    "Take one or two steps back, lean forward from the hips and bend your knees slightly.",
+    "Straighten your arms with your elbows slightly bent and keep that angle."
+   ],
+   "steps": [
+    "Bring the bar down to your thighs in a wide arc.",
+    "Squeeze the muscles at the sides of your back for 1 second.",
+    "Let it rise slowly until your arms are level with your head."
+   ],
+   "good": "Your hands are at your thighs at the bottom and level with your ears at the top.",
+   "easier": "Stand more upright and use a shorter movement.",
+   "harder": "Hold the stretch for 1 second at the top."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Set the bar in the rack at upper chest height and hold it slightly wider than your shoulders.",
+    "Rest the bar on your upper chest with your elbows slightly in front of it.",
+    "Tighten your glutes and stomach."
+   ],
+   "steps": [
+    "Move your head back slightly and press the bar straight up, close to your face.",
+    "When the bar passes your forehead, bring your head between your arms.",
+    "Pause briefly at the top and lower the bar the same way to your upper chest."
+   ],
+   "good": "At the top, bar, shoulders, hips and the middle of your feet are in one line.",
+   "safety": "If you cannot raise your arms overhead without arching your back, start seated or with dumbbells.",
+   "easier": "Do a seated dumbbell press.",
+   "harder": "Pause for 1 second at the bottom."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Set the bench to 75-85 degrees.",
+    "Press your hips and back against the pad and put your feet on the floor.",
+    "Bring the dumbbells to shoulder height, elbows slightly in front of your body."
+   ],
+   "steps": [
+    "Press the dumbbells up and slightly inwards.",
+    "Pause briefly when your arms are straight, without knocking the dumbbells together.",
+    "Lower slowly until the dumbbells are between ear and shoulder height."
+   ],
+   "good": "The dumbbells are between ear and shoulder height at the bottom and your arms are straight at the top.",
+   "safety": "Use your knees to help lift the dumbbells to the start position.",
+   "easier": "Use one arm at a time or a machine.",
+   "harder": "Pause for 1 second at the bottom."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Bend forward from the hips until your upper body is nearly level with the floor, or lean your chest on an incline bench.",
+    "Hold light dumbbells with your palms facing each other.",
+    "Bend your elbows slightly and keep that angle."
+   ],
+   "steps": [
+    "Open your arms to the sides at shoulder level.",
+    "Keep your hands in line with your ears; do not pull towards your hips.",
+    "Pause briefly and lower slowly."
+   ],
+   "good": "Your arms are level with your body.",
+   "safety": "If your lower back gets tired, use the bench version.",
+   "easier": "Lean your chest on a bench set to 45 degrees.",
+   "harder": "Hold for 2 seconds at the top."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sit on a bench with an upright back.",
+    "Hold the dumbbells at chin height with your palms facing you.",
+    "Tighten your stomach and press your back against the pad."
+   ],
+   "steps": [
+    "Open your elbows to the sides and turn your palms forward.",
+    "As you finish the turn, press up.",
+    "Lower the same way while turning back."
+   ],
+   "good": "Your palms face you at the bottom and face forward at the top.",
+   "safety": "If your shoulders hurt, do the dumbbell press without turning.",
+   "easier": "Use a lighter weight.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Set the pulley at eye height and attach a rope.",
+    "Hold the ends of the rope with your thumbs pointing towards you.",
+    "Take one or two steps back and stand tall."
+   ],
+   "steps": [
+    "Pull the rope towards your face with your elbows high and wide.",
+    "At the end, move your hands apart next to your ears and turn your thumbs backwards.",
+    "Pause for 1-2 seconds and release slowly until your arms are straight."
+   ],
+   "good": "Your hands are next to your ears and your elbows are at shoulder height.",
+   "safety": "This is not a heavy exercise; the goal is control.",
+   "easier": "Use a resistance band.",
+   "harder": "Hold for 3 seconds at the end."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Hold the bar wider than your shoulders.",
+    "Stand tall with your shoulders back.",
+    "If you have ever had shoulder problems, skip this exercise and do lateral raises."
+   ],
+   "steps": [
+    "Open your elbows to the sides and lift the bar close to your body.",
+    "Stop before or when your elbows reach shoulder height.",
+    "Lower slowly."
+   ],
+   "good": "The bar is at the middle of your chest and your elbows are not higher than your shoulders.",
+   "safety": "This movement may pinch the shoulder, and experts disagree about it. Do not do it if your shoulders hurt.",
+   "easier": "Use dumbbells or do lateral raises instead.",
+   "harder": "Do more reps instead of adding weight."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Hold the bar shoulder-width apart, palms up.",
+    "Keep your elbows next to your body.",
+    "Tighten your stomach and glutes."
+   ],
+   "steps": [
+    "Keep your elbows still and curl the bar up in front of your shoulders.",
+    "Squeeze briefly at the top.",
+    "Lower for 2-3 seconds until your arms are straight."
+   ],
+   "good": "Your arms are straight at the bottom and your forearms are almost vertical at the top.",
+   "safety": "If your wrists hurt, use an EZ bar.",
+   "easier": "Use dumbbells or a cable.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Adjust the seat so that your armpits rest on the top edge of the pad.",
+    "Lay your upper arms completely on the pad.",
+    "Hold the bar shoulder-width apart."
+   ],
+   "steps": [
+    "Curl the weight towards your shoulders.",
+    "Squeeze briefly at the top.",
+    "Lower for 3 seconds until your arms are almost straight. Do not let the weight drop at the bottom."
+   ],
+   "good": "Your arms are straight at the bottom, but you still control the weight.",
+   "safety": "The load on the biceps tendon is highest at the bottom, and tendon tears have been reported in rare cases. Add weight in small steps.",
+   "easier": "Use the machine or one dumbbell at a time.",
+   "harder": "Pause for 1 second at the bottom with control."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Adjust the seat so that your elbows line up with the turning point of the machine.",
+    "Lay your upper arms on the pad.",
+    "Take the handles with your palms up."
+   ],
+   "steps": [
+    "Curl the handles towards your shoulders.",
+    "Squeeze for 1 second.",
+    "Release for 2-3 seconds until your arms are straight. Do not let the weights slam."
+   ],
+   "good": "Your arms are straight at the bottom and fully bent at the top.",
+   "safety": "Stop if you feel a sharp pain at the front of your elbow.",
+   "easier": "Use a lighter weight.",
+   "harder": "Use one arm at a time."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Set the pulley at the bottom and attach a single handle.",
+    "Stand with your back to the cable and take a step forward.",
+    "Let your arm stretch behind your body, chest facing forward."
+   ],
+   "steps": [
+    "Keep your elbow back and curl the handle towards your shoulder.",
+    "Squeeze briefly.",
+    "Release slowly until your arm is completely straight behind you."
+   ],
+   "good": "At the bottom your arm is straight behind your body.",
+   "safety": "If the front of your shoulder hurts, stand closer to the cable.",
+   "easier": "Do a normal cable curl.",
+   "harder": "Hold the stretch for 1-2 seconds at the bottom."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Set the bench to 45-60 degrees and lean your chest on it.",
+    "Let your arms hang straight down.",
+    "Press your toes firmly into the floor."
+   ],
+   "steps": [
+    "Curl the weight without moving your upper arms at all.",
+    "Squeeze for 1 second at the top.",
+    "Lower slowly until your arms are straight."
+   ],
+   "good": "Your arms hang straight at the bottom and are fully bent at the top.",
+   "easier": "Use lighter dumbbells.",
+   "harder": "Hold for 2 seconds at the top."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Set the pulley above your head and attach a bar or a rope.",
+    "Stand close to the machine and lean forward slightly.",
+    "Keep your elbows fixed next to your body."
+   ],
+   "steps": [
+    "Press the bar down to your thighs by moving only your forearms.",
+    "When your arms are straight, squeeze for 1 second without snapping your elbows.",
+    "Let it rise slowly until your forearms are at chest height."
+   ],
+   "good": "Your arms are straight at the bottom and your hands are at chest height at the top.",
+   "safety": "If your elbows hurt, use a rope and a lighter weight.",
+   "easier": "Use a resistance band.",
+   "harder": "Pull the ends of the rope apart at the bottom."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Hold one dumbbell with both hands under its upper plate.",
+    "Lift it above your head and put one foot slightly in front.",
+    "Pull your ribs down and point your elbows forward."
+   ],
+   "steps": [
+    "Keep your upper arms still and lower the dumbbell behind your head.",
+    "Stop when your elbows are at about 90 degrees or you feel a comfortable stretch.",
+    "Straighten your arms upwards."
+   ],
+   "good": "The dumbbell is behind your neck at the bottom and your arms are straight at the top.",
+   "safety": "Check that the dumbbell is locked properly. If your shoulders hurt with your arms overhead, do the pushdown instead.",
+   "easier": "Use one arm with a light weight, or a cable.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lie on a bench with your feet on the floor.",
+    "Hold an EZ bar at shoulder width or slightly narrower.",
+    "Straighten your arms and tilt your upper arms slightly towards your head."
+   ],
+   "steps": [
+    "Keep your upper arms still and bend only your elbows.",
+    "Lower the bar to just behind your forehead.",
+    "Straighten your arms and keep your elbows in."
+   ],
+   "good": "The bar is just behind your forehead at the bottom and your arms are straight at the top.",
+   "safety": "The weight is above your face, so train with a partner or use dumbbells. If your elbows hurt, switch to the pushdown.",
+   "easier": "Use dumbbells or lie on the floor.",
+   "harder": "Pause for 1 second at the bottom."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Hold the bar at shoulder width. Do not bring your hands so close that they touch.",
+    "Pull your shoulder blades back and put your feet on the floor.",
+    "Bring the bar above your shoulders."
+   ],
+   "steps": [
+    "Lower the bar to your lower chest with your elbows close to your ribs.",
+    "Stop when it touches your chest lightly.",
+    "Press until your arms are straight."
+   ],
+   "good": "The bar touches your chest and your arms are straight at the top.",
+   "safety": "Use safety bars or train with a partner. If your wrists hurt, hold the bar slightly wider.",
+   "easier": "Use dumbbells or a machine.",
+   "harder": "Pause for 1 second on your chest."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Put one hand on a bench or on your knee and bend forward from the hips.",
+    "Keep your back flat.",
+    "Raise your upper arm until it is level with your body and bend your elbow to 90 degrees."
+   ],
+   "steps": [
+    "Keep your upper arm still and move your forearm back.",
+    "When your arm is straight, squeeze for 1 second.",
+    "Return slowly to 90 degrees."
+   ],
+   "good": "Your arm is completely straight at the back.",
+   "easier": "Use one arm and a light weight.",
+   "harder": "Use a cable."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hold one dumbbell upright with both hands, close to your chest.",
+    "Place your feet about shoulder-width apart with your toes turned out slightly.",
+    "Elbows point down, chest stays up, stomach tight."
+   ],
+   "steps": [
+    "Bend hips and knees together and sit down between your feet. Your knees follow the direction of your toes.",
+    "Let your elbows pass between your knees and keep the dumbbell against your chest.",
+    "Push the floor away with your whole foot. Chest and hips rise together."
+   ],
+   "good": "Your thighs are nearly level with the floor, or as deep as you can go without lifting your heels or rounding your lower back.",
+   "safety": "Do not let the dumbbell pull you forward. If it does, use less weight.",
+   "easier": "Squat without weight or down to a box.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Set the bar slightly below shoulder height and rest it on your upper back, not on your neck.",
+    "Squeeze your shoulder blades, hold the bar tight and step back with 2-3 small steps.",
+    "Place your feet about shoulder-width apart with your toes turned out slightly."
+   ],
+   "steps": [
+    "Breathe in and tighten your whole stomach area.",
+    "Bend hips and knees together and sit down between your feet. Your knees follow the direction of your toes.",
+    "Push the floor away with your whole foot. Chest and hips rise together."
+   ],
+   "good": "Your thighs are nearly level with the floor, or as deep as you can go without lifting your heels or rounding your lower back.",
+   "safety": "Set the safety bars to your lowest point. It is normal for your knees to move slightly past your toes; forcing them back shifts the load to your hips and lower back.",
+   "easier": "Do a goblet squat or squat down to a box.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Press your back and hips fully against the pad.",
+    "Place your feet in the middle of the platform, between hip and shoulder width.",
+    "Hold the weight with your legs before you release the safety lock."
+   ],
+   "steps": [
+    "Bend your knees in the direction of your toes and lower the platform.",
+    "Stop when your knees are at about 90 degrees, or just before your hips lift off the pad.",
+    "Push through your heels and the middle of your feet, and finish without fully locking your knees."
+   ],
+   "good": "At the bottom your knees are at about 90 degrees with your hips on the pad; at the top your knees are slightly bent.",
+   "safety": "Never snap your knees straight. Hold the side handles and keep your hands off your knees.",
+   "easier": "Use a lighter weight and a shorter movement.",
+   "harder": "Use one leg at a time."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stand tall with your feet hip-width apart.",
+    "Hold dumbbells at your sides or start without weight.",
+    "Tighten your stomach and look ahead."
+   ],
+   "steps": [
+    "Take a medium step forward.",
+    "Bend both knees and lower your back knee until it is a few centimetres from the floor.",
+    "Push through your whole front foot and stand up."
+   ],
+   "good": "Your front thigh is nearly level with the floor and your back knee stops before touching it.",
+   "safety": "If your knees hurt, stepping backwards is usually more comfortable.",
+   "easier": "Stay in one place without stepping, or hold on to something.",
+   "harder": "Do walking lunges or use more weight."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stand in front of a sturdy box or bench that is at most knee height.",
+    "Place one whole foot on it, heel included.",
+    "Tighten your stomach and look ahead."
+   ],
+   "steps": [
+    "Push through the foot on the box and stand up tall.",
+    "Do not push off with the foot on the floor; it only follows.",
+    "Step down slowly with the same foot. Finish one side or change legs."
+   ],
+   "good": "At the top your knee and hip are straight and you stand still for a moment.",
+   "safety": "Make sure that the box cannot slide or tip.",
+   "easier": "Use a lower step, or hold on to something.",
+   "harder": "Hold dumbbells or lower yourself in 3 seconds."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Press your back against the pad and line up your knees with the turning point of the machine.",
+    "Set the lower pad just above your ankles.",
+    "Hold the side handles."
+   ],
+   "steps": [
+    "Straighten your legs.",
+    "Squeeze for 1 second at the top. Do not kick the weight up.",
+    "Lower slowly until your knees are at about 90 degrees."
+   ],
+   "good": "Your legs are straight at the top and your knees are bent to at least 90 degrees at the bottom.",
+   "safety": "After cruciate ligament surgery or with knee pain, ask a professional before doing this.",
+   "easier": "Use a light weight within a pain-free range.",
+   "harder": "Use one leg at a time or hold for 2 seconds at the top."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Line up your knees with the turning point of the machine.",
+    "Set the pad slightly above your heels, under your calves.",
+    "Lying down, press your hips into the pad. Sitting, tighten the pad over your thighs."
+   ],
+   "steps": [
+    "Pull your heels towards your glutes.",
+    "When your knees have bent past 90 degrees, squeeze for 1 second.",
+    "Release slowly until your legs are almost straight."
+   ],
+   "good": "Your knees bend past 90 degrees and your legs lengthen on the way back.",
+   "safety": "If the back of your thighs cramps, use a lighter weight.",
+   "easier": "Use a lighter weight.",
+   "harder": "Use one leg at a time. If your gym has both machines, the seated one builds the muscle more."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Hold the bar in front of your thighs at shoulder width.",
+    "Place your feet hip-width apart, bend your knees slightly and keep that angle.",
+    "Lift your chest and keep your shoulders back."
+   ],
+   "steps": [
+    "Push your hips back as if you wanted to touch the wall behind you.",
+    "Slide the bar down close to your legs.",
+    "Stop when your hips cannot go further back, then push them forward and stand up."
+   ],
+   "good": "For most people the bar ends between just below the knee and the middle of the shin. Your flexibility decides, not the floor.",
+   "safety": "Do not round your back to go deeper. With back pain, ask a professional first.",
+   "easier": "Use dumbbells and a shorter movement.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hold the dumbbells in front of your thighs, palms facing you.",
+    "Place your feet hip-width apart, bend your knees slightly and keep that angle.",
+    "Lift your chest and keep your shoulders back."
+   ],
+   "steps": [
+    "Push your hips back as if you wanted to touch the wall behind you.",
+    "Let the dumbbells slide down close to your legs.",
+    "Stop when your hips cannot go further back, then push them forward and stand up."
+   ],
+   "good": "For most people the dumbbells end between just below the knee and the middle of the shin. Your flexibility decides, not the floor.",
+   "safety": "Do not round your back to go deeper. With back pain, ask a professional first.",
+   "easier": "Use a lighter weight and a shorter movement.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Place your feet wide apart and turn your toes out 30-45 degrees.",
+    "The bar is above the middle of your feet. Hold it at shoulder width, with your hands between your legs.",
+    "Push your knees towards your toes, lift your chest and keep your shoulders slightly in front of the bar."
+   ],
+   "steps": [
+    "Breathe in, tighten your stomach and pull your arms tight against the bar.",
+    "Keep your knees out and push the floor apart with your feet.",
+    "When the bar passes your knees, bring your hips forward and stand tall. Lower with control."
+   ],
+   "good": "Hips and knees straighten together at the top, without leaning back.",
+   "safety": "The weight plates can be very close to your toes, so check before you lift. If your groin hurts, use a narrower stance.",
+   "easier": "Do a sumo deadlift with a kettlebell.",
+   "harder": "Add weight in small steps."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Rest the lower edge of your shoulder blades on a bench.",
+    "Put the bar with a pad in the fold of your hips.",
+    "Place your feet so that your shins are vertical at the top."
+   ],
+   "steps": [
+    "Tuck your chin slightly and keep your ribs down.",
+    "Push through your heels and lift your hips until they are level with your shoulders and knees.",
+    "Squeeze for 1-2 seconds and lower slowly."
+   ],
+   "good": "At the top your upper body is level with the floor and your shins are vertical.",
+   "safety": "Make sure that the bench cannot slide. At the top, squeeze your glutes instead of arching your back.",
+   "easier": "Do the glute bridge on the floor.",
+   "harder": "Use one leg or hold for 3 seconds at the top."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Set the pulley at the bottom and attach the ankle strap.",
+    "Face the machine, hold on to it and lean forward slightly.",
+    "Bend your standing knee slightly and tighten your stomach."
+   ],
+   "steps": [
+    "Move your leg back and slightly up from the hip.",
+    "Go only as far as your lower back stays still, then squeeze for 1 second.",
+    "Return slowly."
+   ],
+   "good": "The movement ends before your lower back arches. It is a small movement.",
+   "easier": "Do it on your hands and knees without weight.",
+   "harder": "Hold for 2-3 seconds at the top."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Place the outside of your knees against the pads.",
+    "Sit tall or lean forward slightly from the hips.",
+    "Hold the handles and tighten your stomach."
+   ],
+   "steps": [
+    "Push your knees out as far as is comfortable.",
+    "Squeeze for 1 second.",
+    "Close slowly without letting the weights slam."
+   ],
+   "good": "The widest position you can reach while your upper body stays still.",
+   "safety": "Stop if you feel a sharp pain at the side of your hip.",
+   "easier": "Use a resistance band.",
+   "harder": "Hold the open position for 2-3 seconds."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stand in front of a bench that is about knee height.",
+    "Put the top of your back foot on the bench.",
+    "Move your front foot far enough forward that its heel stays down at the bottom."
+   ],
+   "steps": [
+    "Keep about 80 percent of your weight on your front foot.",
+    "Lower straight down and bring your back knee close to the floor.",
+    "Push through your whole front foot and stand up."
+   ],
+   "good": "Your front thigh is nearly level with the floor.",
+   "safety": "Find your balance without weight first.",
+   "easier": "Keep your back foot on the floor.",
+   "harder": "Add dumbbells. To work your glutes more, lean forward slightly from the hips."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Put the front half of your feet on a step and let your heels hang free.",
+    "Hold on to something.",
+    "Keep your knees straight but not locked."
+   ],
+   "steps": [
+    "Lower your heels until you feel a stretch and pause for 1 second.",
+    "Rise as high as you can on the balls of your feet.",
+    "Squeeze for 1 second and lower for 2-3 seconds."
+   ],
+   "good": "Your heels are lower than the step at the bottom, and you stand high on your toes at the top.",
+   "safety": "With Achilles tendon pain, do not go all the way down.",
+   "easier": "Use both feet on the flat floor.",
+   "harder": "Use one foot at a time."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Put the front half of your feet on the platform.",
+    "Set the pad on your thighs, just above your knees.",
+    "Release the safety lock."
+   ],
+   "steps": [
+    "Lower your heels as far as you can and pause for 1 second.",
+    "Rise as high as you can and squeeze.",
+    "Return slowly."
+   ],
+   "good": "You feel a full stretch at the bottom and rise all the way at the top.",
+   "easier": "Use a lighter weight.",
+   "harder": "Pause for 2 seconds at the bottom."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Adjust the shoulder pads to your height.",
+    "Put the front half of your feet on the platform.",
+    "Keep your knees straight but not locked and tighten your stomach."
+   ],
+   "steps": [
+    "Lower your heels slowly until you feel a stretch and pause for 1 second.",
+    "Rise as high as you can on the balls of your feet.",
+    "Squeeze for 1 second and lower slowly."
+   ],
+   "good": "Your heels are lower than the platform at the bottom, and you reach your highest point at the top.",
+   "safety": "Do not arch your lower back under heavy weight.",
+   "easier": "Do it on a step without weight.",
+   "harder": "Use one foot at a time. To build the calves, standing works better than sitting."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Press your back and hips against the pad and bring your shoulders under the shoulder pads.",
+    "Place your feet shoulder-width apart in the middle of the platform, toes turned out slightly.",
+    "Release the safety lock only when your legs hold the weight."
+   ],
+   "steps": [
+    "Bend your knees in the direction of your toes and lower slowly.",
+    "Stop when your thighs are level with the platform, or before your heels lift.",
+    "Push with your whole foot and do not fully lock your knees."
+   ],
+   "good": "Your thighs are level with the platform or slightly lower, and your heels are down.",
+   "safety": "If your feet are too high on the platform, your hips lift off the pad at the bottom and your lower back takes the load.",
+   "easier": "Use a short movement and little weight.",
+   "harder": "Pause for 1-2 seconds at the bottom."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lie on your back with your knees bent.",
+    "Hold a weight plate on your chest, or above it with straight arms.",
+    "Bring your lower back close to the floor."
+   ],
+   "steps": [
+    "Pull your ribs towards your hips and lift your shoulder blades off the floor.",
+    "Squeeze for 1 second.",
+    "Lower slowly without relaxing your stomach."
+   ],
+   "good": "Your shoulder blades leave the floor and your lower back stays down.",
+   "safety": "If your neck hurts, support your head with one hand.",
+   "easier": "Do crunches without weight.",
+   "harder": "Hold for 2 seconds at the top."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Hold the bar at shoulder width.",
+    "Pull your shoulders away from your ears and stop swinging.",
+    "Tilt your hips slightly under your body."
+   ],
+   "steps": [
+    "Raise your legs or knees in front of you.",
+    "At the top, curl your hips towards your chest. This is the part that really works your abs.",
+    "Lower slowly without swinging."
+   ],
+   "good": "Your thighs are above horizontal and your hips curl upwards.",
+   "safety": "If your shoulders hurt, use a captain's chair with arm supports.",
+   "easier": "Bend your knees.",
+   "harder": "Keep your legs straight."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Kneel facing the pulley and hold the rope on both sides of your head.",
+    "Keep your hips fixed above your knees.",
+    "Start with your back long."
+   ],
+   "steps": [
+    "Curl your upper body as if pulling your ribs towards your hips.",
+    "When your elbows come close to your thighs, squeeze for 1 second.",
+    "Rise slowly without relaxing your stomach."
+   ],
+   "good": "Your elbows come close to the middle of your thighs and your hips do not move.",
+   "safety": "With back pain, use a light weight and a short movement.",
+   "easier": "Do crunches on the floor.",
+   "harder": "Hold for 2 seconds at the bottom."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lie on a flat bench and hold it firmly behind your head.",
+    "Pull your knees in and lift your hips so that your weight is on your upper back, not on your neck.",
+    "Stretch your legs up and make your body straight."
+   ],
+   "steps": [
+    "Keep the straight line from shoulders to feet and lower slowly.",
+    "Stop before your lower back arches.",
+    "Rise in the same line, or pull in your knees to return."
+   ],
+   "good": "The lowest point at which you can keep the straight line.",
+   "safety": "Do not put weight on your neck. Do not do this if you have back or neck problems.",
+   "easier": "Keep your knees pulled in, or do only the way down.",
+   "harder": "First with one leg straight, then with both."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Set the bench to a low angle and lock your feet in place.",
+    "Cross your arms on your chest.",
+    "Tighten your stomach and pull your ribs down."
+   ],
+   "steps": [
+    "Round your back and lower yourself one part of the spine after the other.",
+    "Stop when your shoulder blades touch the pad.",
+    "Curl back up with your stomach muscles."
+   ],
+   "good": "Your shoulder blades touch the pad lightly at the bottom and your upper body is nearly vertical at the top.",
+   "safety": "If your lower back arches on the way down, it takes the load. With back pain, do crunches.",
+   "easier": "Do crunches on the flat floor.",
+   "harder": "Hold a weight plate on your chest."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sit on the floor with your knees bent.",
+    "Lean back only as far as your back stays straight.",
+    "Hold the weight in front of your chest with both hands. Keep your heels on the floor at first."
+   ],
+   "steps": [
+    "Turn your shoulders and chest to one side.",
+    "Pause briefly when the weight is next to your hip.",
+    "Turn through the middle to the other side."
+   ],
+   "good": "Your chest turns to the side, not only your arms.",
+   "safety": "Twisting under load can strain the lower back. Do not do it with a herniated disc.",
+   "easier": "Do it without weight, feet on the floor.",
+   "harder": "Lift your feet."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Set the pad just below the fold of your hips, so that you can bend freely at the hips.",
+    "Lock your feet on the platform.",
+    "Hold a weight plate on your chest and keep your back flat."
+   ],
+   "steps": [
+    "Keep your back still and bend forward at the hips.",
+    "Stop when you feel a stretch at the back of your thighs.",
+    "Squeeze your glutes and rise until your body forms one line."
+   ],
+   "good": "At the top, head, back and legs are in one line, without bending backwards.",
+   "safety": "If the pad is too high, your lower back does the work. With back pain, start without weight.",
+   "easier": "Use no weight and a shorter movement.",
+   "harder": "Hold for 2 seconds at the top."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Place your elbows under your shoulders.",
+    "Ask someone to put the weight plate on your lower back, close to your hips.",
+    "Place your feet hip-width apart."
+   ],
+   "steps": [
+    "Squeeze your glutes and pull your ribs down.",
+    "Push the floor away with your elbows and keep your body straight.",
+    "Stop when your form breaks, and have the plate taken off first."
+   ],
+   "good": "Work for time, starting with 20-30 seconds. The set ends when you lose the straight line.",
+   "safety": "Stop at once if your back begins to hurt.",
+   "easier": "Do a plank without weight or on your knees.",
+   "harder": "Add weight in small steps instead of more time."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Hold the bar at shoulder width or slightly wider.",
+    "Stand tall and let your arms hang straight.",
+    "Tighten your stomach and keep your chin level."
+   ],
+   "steps": [
+    "Lift your shoulders straight up towards your ears.",
+    "Squeeze for 1-2 seconds.",
+    "Lower slowly until your shoulders are all the way down."
+   ],
+   "good": "Your shoulders are at their highest point at the top and fully stretched at the bottom.",
+   "safety": "Do not roll your shoulders; it only adds friction in the joint.",
+   "easier": "Use dumbbells.",
+   "harder": "Hold for 3 seconds at the top."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hold the dumbbells at your sides with your palms facing your body.",
+    "Stand tall and let your arms hang straight.",
+    "You can put one foot slightly in front."
+   ],
+   "steps": [
+    "Lift your shoulders straight up.",
+    "Squeeze for 1-2 seconds.",
+    "Lower slowly all the way down."
+   ],
+   "good": "Your shoulders are at their highest point at the top and relaxed at the bottom.",
+   "easier": "Use a lighter weight.",
+   "harder": "Use a light weight and hold your arms about 30 degrees out to the sides; this may work the upper back muscles more."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Set the pulley at the bottom and attach a straight bar.",
+    "Take a step back and stand tall.",
+    "Hold the bar at shoulder width with straight arms."
+   ],
+   "steps": [
+    "Lift your shoulders up. They may move back slightly, following the cable.",
+    "Squeeze for 1-2 seconds.",
+    "Lower slowly."
+   ],
+   "good": "Your shoulders are at their highest point at the top and fully stretched at the bottom.",
+   "easier": "Use a lighter weight.",
+   "harder": "Hold for 3 seconds at the top."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Set the safety bars so that the bar is just below your knees.",
+    "Place your feet hip-width apart and hold the bar outside your legs.",
+    "Push your hips back, flatten your back and pull your arms tight."
+   ],
+   "steps": [
+    "Breathe in and tighten your stomach.",
+    "Push your hips forward and stand tall with the bar close to your legs.",
+    "Push your hips back and lower the bar with control. Do not slam it on the safety bars."
+   ],
+   "good": "At the top your hips are straight and you stand tall.",
+   "safety": "The most common mistake is too much weight because the movement is short. If your back rounds, use less.",
+   "easier": "Do the Romanian deadlift.",
+   "harder": "Set the bar lower on your shins."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stand in the middle of the trap bar and hold the centre of the handles.",
+    "Keep your back flat and lift the bar with your legs.",
+    "Stand tall and let your arms hang straight."
+   ],
+   "steps": [
+    "Lift your shoulders up and very slightly back.",
+    "Squeeze for 1-2 seconds.",
+    "Lower slowly. After the set, put the bar down using your legs."
+   ],
+   "good": "Your shoulders are at their highest point at the top and fully stretched at the bottom.",
+   "safety": "Lift and put down the bar with a flat back, as in the deadlift.",
+   "easier": "Use dumbbells.",
+   "harder": "Hold for 3 seconds at the top."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Rest your forearm on a bench with your wrist over the edge.",
+    "Turn your palm up.",
+    "Hold the dumbbell firmly."
+   ],
+   "steps": [
+    "Let your wrist bend down slowly.",
+    "Pause for 1 second at the bottom.",
+    "Curl your wrist up and squeeze."
+   ],
+   "good": "Your wrist is fully open at the bottom and bent at the top.",
+   "safety": "Do not let the dumbbell roll to your fingertips, because this strains your wrist.",
+   "easier": "Use a lighter weight.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Rest your forearm on a bench or your thigh with your wrist over the edge.",
+    "Turn your palm down.",
+    "Choose a light weight."
+   ],
+   "steps": [
+    "Let your wrist bend down slowly.",
+    "Pause briefly at the bottom.",
+    "Lift the back of your hand and squeeze briefly."
+   ],
+   "good": "Your wrist is bent at the bottom, and your hand is level with your forearm or slightly higher at the top.",
+   "safety": "If you have tennis elbow pain, ask a professional first.",
+   "easier": "Use a resistance band.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Hold the bar at shoulder width, palms down.",
+    "Keep your elbows fixed next to your body.",
+    "Keep your wrists in line with your forearms."
+   ],
+   "steps": [
+    "Keep your wrists straight and curl the bar up in front of your shoulders.",
+    "Pause briefly.",
+    "Lower slowly until your arms are straight."
+   ],
+   "good": "Your arms are straight at the bottom and your forearms are almost vertical at the top.",
+   "safety": "If your wrists hurt, use an EZ bar.",
+   "easier": "Do hammer curls.",
+   "harder": "Take 4 seconds to lower the weight."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Clear the path you are going to walk.",
+    "Stand between the weights, keep your back flat and lift them with your legs.",
+    "Keep your chest up and your shoulders back."
+   ],
+   "steps": [
+    "Tighten your stomach and walk with short, even steps.",
+    "Do not let the weights swing.",
+    "Stop at your chosen distance, bend your knees and put the weights down."
+   ],
+   "good": "Walk for distance or time: 20-40 metres or 20-40 seconds.",
+   "safety": "Put the weights down when your posture breaks. Do not drop them on your feet.",
+   "easier": "Use less weight or a shorter distance.",
+   "harder": "Carry a weight in one hand only."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Put two weight plates together with the smooth sides facing out.",
+    "Place four fingers on one side and your thumb on the other.",
+    "Keep your feet away from under the plates."
+   ],
+   "steps": [
+    "Pinch the plates firmly, lift them and hold them at your side.",
+    "Stand tall with your shoulder back.",
+    "Put them down before your grip begins to slip."
+   ],
+   "good": "Hold for time: 15-30 seconds.",
+   "safety": "The plates can fall on your feet, so wear closed shoes.",
+   "easier": "Use one thicker plate.",
+   "harder": "Hold longer or use more weight."
+  }
+ }
+}

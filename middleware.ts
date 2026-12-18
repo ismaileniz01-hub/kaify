@@ -151,7 +151,7 @@ async function finalizeResponse(
   response.headers.set("X-XSS-Protection", "1; mode=block");
   response.headers.set(
     "Permissions-Policy",
-    "camera=(), microphone=(self), geolocation=(), browsing-topics=(), interest-cohort=()",
+    "camera=(self), microphone=(self), geolocation=(), browsing-topics=(), interest-cohort=()",
   );
   if (rateLimit) {
     response.headers.set("X-RateLimit-Limit", String(rateLimit.limit));
@@ -440,6 +440,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|mediapipe/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

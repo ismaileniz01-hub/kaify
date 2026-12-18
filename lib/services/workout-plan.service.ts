@@ -16,6 +16,7 @@ import {
   WORKOUT_TEMPLATES,
   type WorkoutTemplate,
 } from "@/lib/training/templates";
+import { coachNote, type WorkoutReport } from "@/lib/training/workout-report";
 import type { WorkoutPlanDTO, WorkoutPlanItemDTO } from "@/lib/training/plan-dto";
 
 export type { WorkoutPlanDTO, WorkoutPlanItemDTO };
@@ -247,13 +248,29 @@ export async function swapPlanExercise(
   return next;
 }
 
+/** Replaces the last note: it goes into every coach's context, so there is only ever one. */
+async function saveCoachNote(userId: string, note: string): Promise<void> {
+  const { error } = await adminClient()
+    .from("user_coaching_state")
+    .upsert(
+      { user_id: userId, last_workout_summary: note, updated_at: new Date().toISOString() },
+      { onConflict: "user_id" },
+    );
+  if (error) throw new ApiError("INTERNAL_ERROR", "Workout summary could not be saved.");
+}
+
 export async function logWorkoutSession(input: {
   userId: string;
   status: SessionStatus;
   timezone?: string | null;
   sets?: Array<{ exerciseKey: string; reps: number; loadKg: number; rir?: number | null }>;
+  report?: WorkoutReport;
 }): Promise<{ ok: true; workoutsCompleted?: number }> {
   const sessionDate = localTodayDate(input.timezone ?? "UTC");
+  // First, because writing it twice does no harm when the request is repeated.
+  if (input.status === "completed" && input.report) {
+    await saveCoachNote(input.userId, coachNote(input.report, sessionDate));
+  }
   const incrementIfCompleted = async () => {
     if (input.status !== "completed") return { ok: true as const };
     const workoutsCompleted = await markTodayWorkoutDone(input.userId);

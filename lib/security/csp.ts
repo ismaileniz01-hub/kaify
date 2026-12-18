@@ -36,6 +36,8 @@ export function buildContentSecurityPolicy(
     ...(nonce
       ? [`'nonce-${nonce}'`, `'${NATIVE_ENTRY_BOOT_CSP_HASH}'`, "'strict-dynamic'"]
       : ["'unsafe-inline'"]),
+    // Product pages start the pose model (WebAssembly) for the live form check.
+    ...(nonce ? ["'wasm-unsafe-eval'"] : []),
     // next dev (React Refresh) evaluates modules; never present in production builds.
     ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : []),
     "https://www.google.com",

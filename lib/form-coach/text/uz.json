@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Tayyorgarlik",
+  "movement": "Harakat",
+  "good_rep": "Yaxshi takror",
+  "breathing": "Nafas",
+  "tempo": "Sur’at",
+  "main_muscles": "Asosiy mushaklar",
+  "helper_muscles": "Yordamchi mushaklar",
+  "mistakes": "Ko‘p uchraydigan xatolar",
+  "safety": "Xavfsizlik",
+  "easier": "Osonroq",
+  "harder": "Qiyinroq",
+  "rules": "Har bir mashq uchun qoidalar",
+  "not_checked": "Kamera buni tekshira olmaydi. O‘zingiz kuzatib boring.",
+  "cam_start": "Texnikamni kamera bilan tekshirish",
+  "timer_start": "Taymerni boshlash",
+  "cam_trial": "Bu sinov versiyasi va xato qilishi mumkin. Biror joyingiz og‘risa, ilova nima desa ham to‘xtang.",
+  "cam_private": "Video qurilmangizda qoladi. U yozib olinmaydi va yuborilmaydi.",
+  "cam_download": "Birinchi marta taxminan 15 MB yuklab olinadi.",
+  "start": "Boshlash",
+  "finish": "Setni tugatish",
+  "close": "Yopish",
+  "reps": "Takrorlar",
+  "time": "Vaqt",
+  "clean_reps": "Toza takrorlar",
+  "sound_on": "Ovoz yoqilgan",
+  "sound_off": "Ovoz o‘chirilgan",
+  "switch_camera": "Kamerani almashtirish",
+  "loading": "Kamera tayyorlanmoqda",
+  "result": "Sizning setingiz",
+  "again": "Yana bir set bajarish",
+  "use_reps": "Shu takrorlarni ishlatish",
+  "no_issues": "Kamera tekshira olgan joylarda xato ko‘rinmadi.",
+  "no_permission": "Kameraga ruxsat o‘chirilgan. Sozlamalarda ruxsat bering va qayta urinib ko‘ring.",
+  "no_camera": "Kamera ochilmadi. Undan foydalanayotgan boshqa ilovalarni yoping va qayta urinib ko‘ring.",
+  "load_failed": "Texnikani tekshirish boshlanmadi. Internetni tekshiring va qayta urinib ko‘ring.",
+  "cam_red": "Kichik xatolar sariq, kattalari qizil yonadi. Qanday tuzatishni ham eshitasiz.",
+  "rest": "Dam olish",
+  "exact": "Aniqroq kuzatish",
+  "exact_hint": "Bo‘g‘imlarni barqarorroq kuzatadi. 31 MB yuklab olinadi, shuning uchun Wi-Fi dan foydalaning.",
+  "angle_elbow": "Tirsak burchagi",
+  "angle_shoulder": "Yelka burchagi",
+  "angle_hip": "Tos burchagi",
+  "angle_knee": "Tizza burchagi",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Keyingi set",
+  "next_exercise": "Keyingi mashq",
+  "finish_exercise": "Mashqni tugatish",
+  "finish_workout": "Mashg‘ulotni tugatish",
+  "finish_anyway": "Ba’zi setlar qolgan. Baribir tugatish",
+  "begin_exercise": "Boshlash",
+  "resume": "Davom etish",
+  "swap": "Almashtirish",
+  "instead_of": "Rejada: {name}",
+  "by_hand": "Kamerasiz bajarish",
+  "by_camera": "Kamera bilan bajarish",
+  "set_done": "Set tugadi",
+  "start_now": "Hozir boshlash",
+  "more_rest": "+15 s",
+  "auto_next": "Dam olishdan keyin keyingi set o‘zi boshlanadi.",
+  "weight": "Vazn (kg)",
+  "more": "Ko‘proq",
+  "less": "Kamroq",
+  "congrats": "Barakalla!",
+  "all_sets": "Barcha setlarni tugatdingiz.",
+  "sets": "Setlar",
+  "total_weight": "Umumiy vazn",
+  "best": "Eng yaxshi mashqingiz",
+  "improve": "Keyingi safar uchun",
+  "verdict_perfect": "Ajoyib mashg‘ulot",
+  "verdict_strong": "Kuchli mashg‘ulot",
+  "verdict_good": "Yaxshi ish",
+  "verdict_started": "Boshlashning o‘zi ham muhim",
+  "verdict_perfect_why": "Barcha setlarni tugatdingiz va takrorlar toza bo‘ldi.",
+  "verdict_strong_why": "Barcha setlarni tugatdingiz. Keyingi qadam: yanada toza takrorlar.",
+  "verdict_good_why": "Mashg‘ulotning katta qismini tugatdingiz.",
+  "verdict_started_why": "Bugun qisqa bo‘ldi. Keyingi safar yana bitta set qo‘shib ko‘ring.",
+  "sending": "Xulosa Alex’ga yuborilmoqda",
+  "sent": "Mashg‘ulotingiz xulosasi Alex’da.",
+  "send_failed": "Xulosa saqlanmadi. Internetni tekshiring va qayta urinib ko‘ring.",
+  "retry": "Qayta urinish",
+  "ask_alex": "Alex bilan gaplashish",
+  "done": "Tayyor",
+  "kept": "Mashg‘ulot shu qurilmada qoladi. Bugun keyinroq davom ettirishingiz mumkin.",
+  "from_here": "Bu yerdan {m} ta nuqtadan {n} tasini tekshira olaman.",
+  "alex_draft": "Mashg‘ulotni tugatdim. Qanday o‘tdi va keyingi safar nimani o‘zgartirishim kerak?",
+  "cam_summary": "Mashg‘ulotdan keyin Alex faqat qisqa xulosa oladi: setlar, takrorlar, vazn va nimani tuzatish kerakligi.",
+  "any_place": "Boshqa joy ham bo‘ladi. Sizni ko‘ra olmasam, aytaman.",
+  "replay_wrong": "Siz shunday bajardingiz.",
+  "replay_best": "Eng toza takroringiz.",
+  "replay_note": "Bu chizma, video emas.",
+  "one_side": "Uni ishlayotgan qo‘lingiz tomoniga qo‘ying.",
+  "locked": "Faqat sizni kuzataman",
+  "gentle": "Kichik tuzatish",
+  "firm": "Ehtiyot bo‘ling",
+  "auto_translated": "Bu matn avtomatik tarjima qilingan."
+ },
+ "rules": {
+  "warm_up": "Avval yengil vazn bilan 1-2 ta qizish seti bajaring.",
+  "weight": "Oxirgi takrorgacha texnikangiz yaxshi qoladigan vaznni tanlang.",
+  "range": "Nazorat qila oladigan eng katta harakat oralig‘idan foydalaning.",
+  "pain": "O‘tkir og‘riq, uvishish, bosh aylanishi yoki ko‘krak og‘rig‘ini sezsangiz, darhol to‘xtang.",
+  "pressure": "Qon bosimingiz yuqori bo‘lsa yoki yuragingizda muammo bo‘lsa, nafasingizni hech qachon ushlamang va avval shifokordan so‘rang."
+ },
+ "breath": {
+  "push": "Itarayotganda nafas chiqaring, qaytayotganda nafas oling.",
+  "pull": "Tortayotganda nafas chiqaring, qaytayotganda nafas oling.",
+  "effort": "Qiyin qismida nafas chiqaring, qaytayotganda nafas oling.",
+  "steady": "Bir maromda nafas oling. Nafasingizni ushlamang.",
+  "brace": "Takrordan oldin nafas oling va qorningizni taranglang. Eng qiyin nuqtadan keyin nafas chiqaring."
+ },
+ "tempo": {
+  "controlled": "Qiyin qismiga 1-2 soniya, qaytishga 2-3 soniya.",
+  "jump": "Tez yuqoriga, yumshoq qo‘nish. Keyingi takrordan oldin muvozanatni toping.",
+  "hold": "Qimirlamay turing. Texnika buzilganda to‘xtang.",
+  "slow": "Sekin va to‘xtamasdan, har takrorga 4-6 soniya.",
+  "rhythm": "Tos va bel qimirlamagan holda imkon qadar tez.",
+  "walk": "Qisqa, bir xil qadamlar. Shoshilmang.",
+  "climb": "Har qadamdan keyin to‘xtab, muvozanatni toping."
+ },
+ "view": {
+  "side": "Telefonni yoningizga, tos balandligida, 2-3 metr uzoqqa qo‘ying.",
+  "front": "Telefonni oldingizga, ko‘krak balandligida, 2-3 metr uzoqqa qo‘ying.",
+  "diagonal": "Telefonni oldingizga qiyalab, tos balandligida, 2-3 metr uzoqqa qo‘ying.",
+  "back": "Telefonni orqangizga, ko‘krak balandligida, 2-3 metr uzoqqa qo‘ying.",
+  "head": "Telefonni boshingiz orqasiga, skameykadan biroz balandroq, 2 metr uzoqqa qo‘ying.",
+  "above": "Telefonni balandroq joyga qo‘ying, u sizga tepadan qarab tursin."
+ },
+ "level": {
+  "full": "Takrorlarni sanaydi va texnikani tekshiradi.",
+  "partial": "Takrorlarni sanaydi va texnikaning bir qismini tekshiradi.",
+  "count": "Takrorlarni sanaydi, harakat oralig‘i va tezligini tekshiradi. Trenajyor tanangizning qolgan qismini to‘sadi.",
+  "timer": "Faqat vaqtni o‘lchaydi. Kamera bu mashqni baholay olmaydi."
+ },
+ "status": {
+  "step_back": "Butun tanangiz ko‘ringuncha orqaga yuring.",
+  "too_dark": "Juda qorong‘i. Ko‘proq chiroq yoqing.",
+  "one_person": "Men faqat sizni kuzataman. Boshqa odamni tanlagan bo‘lsam, ekranda o‘zingizga teging.",
+  "hold_still": "Boshlang‘ich holatda qimirlamay turing.",
+  "begin": "Tayyor. Boshlashingiz mumkin.",
+  "lost": "Sizni yaxshi ko‘ra olmayapman. Sanash to‘xtatildi.",
+  "fixed": "Ana shunday, tuzaldi. Shunday davom eting.",
+  "last_two": "Yana ikki takror.",
+  "target": "Maqsadga yetdingiz. Setni tugatishingiz mumkin.",
+  "move": "Bu yerdan sizni yaxshi ko‘ra olmayapman. Telefonni yoki o‘zingizni suring."
+ },
+ "advice": {
+  "stop_and_check": "Shu yerda to‘xtang. Keyingi setdan oldin texnikangizni to‘g‘rilang.",
+  "lighten": "Keyingi setda kamroq vazn oling.",
+  "fix_one_thing": "Vaznni saqlang va keyingi setda shu bitta narsa ustida ishlang.",
+  "keep": "Yaxshi set. Keyingisini ham shunday bajaring.",
+  "progress": "Toza set. Keyingisini biroz qiyinlashtirishingiz mumkin.",
+  "not_enough_data": "Kamera bu setni baholash uchun yetarlicha ko‘rmadi."
+ },
+ "muscle": {
+  "chest": "Ko‘krak",
+  "upper_chest": "Yuqori ko‘krak",
+  "lower_chest": "Pastki ko‘krak",
+  "front_delts": "Old yelkalar",
+  "side_delts": "Yon yelkalar",
+  "rear_delts": "Orqa yelkalar",
+  "shoulders": "Yelkalar",
+  "rotator_cuff": "Yelka rotatorlari",
+  "triceps": "Triseps",
+  "biceps": "Biseps",
+  "forearms": "Bilaklar",
+  "grip": "Ushlash kuchi",
+  "lats": "Orqaning keng mushaklari",
+  "mid_back": "Orqaning o‘rtasi",
+  "upper_back": "Yuqori orqa",
+  "traps": "Trapetsiya",
+  "lower_back": "Bel",
+  "abs": "Qorin mushaklari",
+  "obliques": "Yon qorin mushaklari",
+  "glutes": "Dumba",
+  "side_glutes": "Tosning tashqi tomoni",
+  "quads": "Sonning old tomoni",
+  "hamstrings": "Sonning orqa tomoni",
+  "inner_thighs": "Sonning ichki tomoni",
+  "hip_flexors": "Son bukuvchi mushaklar",
+  "calves": "Boldirlar",
+  "deep_calves": "Chuqur boldir mushagi (soleus)",
+  "heart_lungs": "Yurak va o‘pka",
+  "stabilizers": "Muvozanat mushaklari"
+ },
+ "talk": {
+  "good": [
+   "Juda yaxshi, xuddi shunday.",
+   "Toza takror, davom eting.",
+   "Texnikangiz yaxshi ko‘rinyapti.",
+   "Ajoyib ritm.",
+   "Ana shunday."
+  ],
+  "push": [
+   "Qani, qila olasiz.",
+   "To‘xtamang, oz qoldi.",
+   "Siz kuchlisiz, davom eting.",
+   "Yana bitta, qani."
+  ],
+  "grind": [
+   "Qiyinlashayotganini ko‘ryapman. Oxiriga yetkazing.",
+   "Sekinroq, lekin nazorat bilan. Davom eting.",
+   "Hozir eng muhim payt. To‘xtamang."
+  ],
+  "half": [
+   "Yarmiga yetdingiz, shunday davom eting.",
+   "Yarmi bajarildi."
+  ],
+  "posture": [
+   "Tik turing va qorningizni taranglang.",
+   "Nafas oling, nafasingizni ushlamang.",
+   "Yelkalaringizni bo‘shashtiring.",
+   "Qaytishda shoshilmang."
+  ],
+  "extra": [
+   "Maqsaddan oshdingiz, zo‘r.",
+   "Bunisi bonus.",
+   "Texnikangiz yaxshi ekan, davom eting."
+  ],
+  "idle": [
+   "Tayyor bo‘lganda davom eting.",
+   "Nafas oling, keyin yana bitta."
+  ],
+  "hold": [
+   "Juda yaxshi, qimirlamang.",
+   "Chidang, yaxshi ketyapti.",
+   "Yana ozgina, qila olasiz."
+  ],
+  "rest": [
+   "Yaxshi set. Endi dam oling.",
+   "Set tugadi. Nafasingizni rostlang.",
+   "Zo‘r. Suv iching va dam oling."
+  ],
+  "rest_soon": [
+   "O‘n soniya qoldi, tayyorlaning."
+  ],
+  "set_go": [
+   "Keyingi set. Joyingizga o‘ting.",
+   "Dam olish tugadi. Holatni egallang."
+  ],
+  "last_set": [
+   "Oxirgi set. Bor kuchingizni bering.",
+   "Bu oxirgi set, qani."
+  ],
+  "exercise_done": [
+   "Barakalla, bu mashq tugadi.",
+   "Barcha setlar bajarildi, barakalla."
+  ],
+  "workout_done": [
+   "Barakalla, mashg‘ulot tugadi. Ajoyib ish."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Yetarlicha pastga tushmayapsiz",
+   "why": "Mushak cho‘ziladigan qism yetishmayapti.",
+   "cue": "Biroz pastroq tushing."
+  },
+  "partial_top": {
+   "what": "Juda erta to‘xtayapsiz",
+   "why": "Mushak to‘liq qisqarmayapti.",
+   "cue": "Harakatni oxiriga yetkazing."
+  },
+  "partial_pull": {
+   "what": "Yetarlicha tortmayapsiz",
+   "why": "Kuraklaringiz bir-biriga yaqinlashmayapti.",
+   "cue": "Yana biroz torting."
+  },
+  "heel_not_low": {
+   "what": "Tovonlaringiz yetarlicha tushmayapti",
+   "why": "Boldir cho‘zilmayapti, bu esa eng muhim qism.",
+   "cue": "Tovonlaringizni pastroq tushiring."
+  },
+  "no_full_stretch": {
+   "what": "To‘liq qaytmayapsiz",
+   "why": "Mushak cho‘ziladigan qism yetishmayapti.",
+   "cue": "Qo‘llaringiz to‘g‘rilanguncha qayting."
+  },
+  "arms_not_straight": {
+   "what": "Qo‘llaringiz to‘g‘rilanmayapti",
+   "why": "Harakatning eng qiyin qismi yetishmayapti.",
+   "cue": "Qo‘llaringizni to‘liq to‘g‘rilang."
+  },
+  "hips_not_open": {
+   "what": "Tosingiz to‘liq ochilmayapti",
+   "why": "Dumba mushaklari to‘liq qisqarmayapti.",
+   "cue": "Tosingizni oldinga suring va dumbangizni qising."
+  },
+  "knee_drive_short": {
+   "what": "Tizzangiz yetarlicha oldinga kelmayapti",
+   "why": "Qorin mushaklari ishning faqat yarmini bajaryapti.",
+   "cue": "Tizzangizni ko‘krakka yaqinroq torting."
+  },
+  "holds_too_high": {
+   "what": "Juda yuqorida ushlab turibsiz",
+   "why": "Sonlarga kamroq yuk tushyapti.",
+   "cue": "Biroz pastroq siljing."
+  },
+  "drops_fast": {
+   "what": "Juda tez qaytyapsiz",
+   "why": "Mushaklar dam oladi, yuk esa bo‘g‘imlarga tushadi.",
+   "cue": "Qaytishda sekinlashing."
+  },
+  "rushes": {
+   "what": "Juda tez harakatlanyapsiz",
+   "why": "Mushaklar o‘rniga inersiya ishlayapti.",
+   "cue": "Sekinlashing va nazoratni saqlang."
+  },
+  "no_pause": {
+   "what": "Pauza qilmayapsiz",
+   "why": "Mushak to‘liq qisqarmayapti.",
+   "cue": "Oxirida qisqa to‘xtang."
+  },
+  "bounces": {
+   "what": "Shtangani ko‘kragingizdan sakratyapsiz",
+   "why": "Nazoratni yo‘qotasiz, zarba qovurg‘alarga tushadi.",
+   "cue": "Ko‘krakda qisqa to‘xtang."
+  },
+  "hips_sag": {
+   "what": "Tosingiz osilib qolyapti",
+   "why": "Yuk qorin o‘rniga belga tushyapti.",
+   "cue": "Qorningizni taranglang va tosingizni ko‘taring."
+  },
+  "hips_high": {
+   "what": "Tosingiz juda baland",
+   "why": "Qorin va ko‘krak kamroq ishlayapti.",
+   "cue": "Tosingizni bir chiziqqa tushiring."
+  },
+  "hips_drop": {
+   "what": "Tosingiz tushib ketyapti",
+   "why": "Yuk yelkalardan ko‘krakka o‘tyapti.",
+   "cue": "Tosingizni baland tuting."
+  },
+  "body_breaks": {
+   "what": "Tanangiz tosdan bukilyapti",
+   "why": "Orqa tortish o‘rniga tos tebranyapti.",
+   "cue": "Tanangizni bir butun holda harakatlantiring."
+  },
+  "torso_swings": {
+   "what": "Tanangizni tebratyapsiz",
+   "why": "Vaznni inersiya ko‘taryapti, bel esa zo‘riqyapti.",
+   "cue": "Tanangizni qimirlatmang. Kerak bo‘lsa, kamroq vazn oling."
+  },
+  "torso_rises": {
+   "what": "Tanangiz ko‘tarilyapti",
+   "why": "Ishni oyoqlar va bel o‘z zimmasiga olyapti.",
+   "cue": "Tanangizning qiyaligini saqlang."
+  },
+  "torso_turns": {
+   "what": "Tanangiz burilyapti",
+   "why": "Burilish mushak ishining o‘rnini bosyapti.",
+   "cue": "Ko‘krak va tosni to‘g‘ri tuting."
+  },
+  "leans_back": {
+   "what": "Orqaga egilyapsiz",
+   "why": "Belingiz siqilyapti.",
+   "cue": "Dumba va qorinni taranglang, tik turing."
+  },
+  "leans_sideways": {
+   "what": "Yon tomonga egilyapsiz",
+   "why": "Yuk orqaning bir tomoniga tushyapti.",
+   "cue": "Yelkalaringizni bir tekisda tuting."
+  },
+  "chest_drops": {
+   "what": "Ko‘kragingiz oldinga tushyapti",
+   "why": "Yuk belga o‘tyapti.",
+   "cue": "Ko‘kragingizni tik tuting."
+  },
+  "hips_rise_first": {
+   "what": "Avval tosingiz ko‘tarilyapti",
+   "why": "Orqangiz vaznni yolg‘iz ko‘tarishga majbur.",
+   "cue": "Ko‘krak va tosni birga ko‘taring."
+  },
+  "overextends_top": {
+   "what": "Yuqorida orqaga egilyapsiz",
+   "why": "Belingiz siqilyapti.",
+   "cue": "Shunchaki tik turing. Orqaga egilmang."
+  },
+  "lifts_too_high": {
+   "what": "Juda baland ko‘taryapsiz",
+   "why": "Belingiz siqilyapti.",
+   "cue": "Kamroq ko‘taring va nazoratni saqlang."
+  },
+  "hips_lift": {
+   "what": "Tosingiz yostiqdan uzilyapti",
+   "why": "Belingiz yoysimon bukilib, yukni ko‘taryapti.",
+   "cue": "Tosingizni yostiqqa bosing."
+  },
+  "hips_move": {
+   "what": "Tosingiz qimirlayapti",
+   "why": "Tos qorinning ishini bajaryapti.",
+   "cue": "Tosingizni qimirlatmang va qorningizni buking."
+  },
+  "leaves_pad": {
+   "what": "Yostiqdan uzilyapsiz",
+   "why": "Tayanchni yo‘qotasiz va bel yordam beradi.",
+   "cue": "Yostiqqa bosilib turing."
+  },
+  "hip_bends": {
+   "what": "Tosingiz bukilyapti",
+   "why": "Qorin yukni yo‘qotyapti.",
+   "cue": "Tanangizni bir chiziqda tuting."
+  },
+  "back_off_wall": {
+   "what": "Orqangiz devordan uzilyapti",
+   "why": "Tayanchni yo‘qotyapsiz.",
+   "cue": "Orqangizni devorga bosing."
+  },
+  "back_rounds": {
+   "what": "Orqangiz bukchayyapti",
+   "why": "Umurtqaga tushadigan yuk ortyapti.",
+   "cue": "To‘xtang, kamroq vazn oling va orqangizni tekislang."
+  },
+  "back_arches": {
+   "what": "Belingiz ichkariga bukilyapti",
+   "why": "Yuk belga tushyapti.",
+   "cue": "Qorningizni taranglang va qovurg‘alaringizni pastga torting."
+  },
+  "low_back_lifts": {
+   "what": "Belingiz poldan ko‘tarilyapti",
+   "why": "Son mushaklari umurtqani tortyapti.",
+   "cue": "Belingizni polga bosing va oyoqlaringizni ko‘taring."
+  },
+  "pelvis_tucks": {
+   "what": "Tosingiz o‘rindiqdan uzilyapti",
+   "why": "Bel yuk ostida bukchayyapti.",
+   "cue": "Bunchalik chuqur tushmang."
+  },
+  "elbows_flare": {
+   "what": "Tirsaklaringiz tashqariga qarab ketyapti",
+   "why": "Yelkalarga ko‘proq yuk tushyapti.",
+   "cue": "Tirsaklaringizni tanangizga yaqinlashtiring."
+  },
+  "elbows_drop": {
+   "what": "Tirsaklaringiz tushib ketyapti",
+   "why": "Bu oddiy tortishga aylanyapti.",
+   "cue": "Tirsaklaringizni yelka balandligida tuting."
+  },
+  "elbow_bends": {
+   "what": "Tirsak burchagi o‘zgaryapti",
+   "why": "Ishni qo‘llar o‘z zimmasiga olyapti.",
+   "cue": "Tirsaklaringizni bir xil bukilgan holda tuting."
+  },
+  "elbow_drifts": {
+   "what": "Yelkadan tirsakkacha qo‘lingiz qimirlayapti",
+   "why": "Ishni yelkalar o‘z zimmasiga olyapti.",
+   "cue": "Qo‘lingizning yuqori qismini qimirlatmang."
+  },
+  "arm_leaves_pad": {
+   "what": "Qo‘lingiz yostiqdan uzilyapti",
+   "why": "Yelka va orqa yordam beryapti.",
+   "cue": "Qo‘lingizning yuqori qismini yostiqqa bosing."
+  },
+  "arms_bend": {
+   "what": "Qo‘llaringiz bukilyapti",
+   "why": "Trapetsiya o‘rniga biseps tortyapti.",
+   "cue": "Qo‘llaringizni to‘g‘ri tuting."
+  },
+  "shrugs": {
+   "what": "Yelkalaringiz quloqqa ko‘tarilyapti",
+   "why": "Ishni bo‘yin mushaklari o‘z zimmasiga olyapti.",
+   "cue": "Yelkalaringizni pastga, quloqdan uzoqqa torting."
+  },
+  "above_shoulder": {
+   "what": "Yelkadan balandga ko‘taryapsiz",
+   "why": "Yelka bo‘g‘imida joy kamroq.",
+   "cue": "Yelka balandligida to‘xtang."
+  },
+  "hand_above_elbow": {
+   "what": "Qo‘llaringiz tirsakdan baland",
+   "why": "Yuk yelkaning old tomoniga o‘tyapti.",
+   "cue": "Harakatni tirsaklar bilan boshlang."
+  },
+  "shoulder_too_deep": {
+   "what": "Juda chuqur tushyapsiz",
+   "why": "Yelkaning old tomoni haddan ortiq cho‘zilyapti.",
+   "cue": "Bunchalik pastga tushmang."
+  },
+  "arms_too_far_back": {
+   "what": "Qo‘llaringiz juda orqaga ketyapti",
+   "why": "Yelkaning old tomoni haddan ortiq cho‘zilyapti.",
+   "cue": "Yelka chizig‘ida to‘xtang."
+  },
+  "uneven_arms": {
+   "what": "Qo‘llaringiz bir xil emas",
+   "why": "Bir tomon ko‘proq ishlayapti.",
+   "cue": "Ikkala qo‘lni birga harakatlantiring."
+  },
+  "support_arm_bends": {
+   "what": "Tayanch qo‘lingiz bukilyapti",
+   "why": "Bu oddiy otjimaniyega aylanyapti.",
+   "cue": "Ikkinchi qo‘lingizni to‘g‘rilang."
+  },
+  "hands_too_far_up": {
+   "what": "Qo‘llaringiz juda oldinda",
+   "why": "Yelka va bilaguzuklar zo‘riqyapti.",
+   "cue": "Qo‘llaringizni ko‘krak ostiga qo‘ying."
+  },
+  "hands_too_narrow": {
+   "what": "Qo‘llaringiz bir-biriga juda yaqin",
+   "why": "Bilaguzuk va tirsaklar zo‘riqyapti.",
+   "cue": "Qo‘llaringizni yelka kengligida qo‘ying."
+  },
+  "shoulders_behind_hands": {
+   "what": "Yelkalaringiz qo‘llaringiz ustida emas",
+   "why": "Yelkalar yukni yo‘qotyapti.",
+   "cue": "Yelkalaringizni qo‘llaringiz ustiga olib keling."
+  },
+  "pulls_too_high": {
+   "what": "Juda balandga tortyapsiz",
+   "why": "Orqa o‘rniga bo‘yin va qo‘llar ishlayapti.",
+   "cue": "Tirsaklaringizni tosga qarab torting."
+  },
+  "bar_too_high": {
+   "what": "Shtanga juda balandga tushyapti",
+   "why": "Yelkaning old tomoni zo‘riqyapti.",
+   "cue": "Shtangani ko‘krakning pastki qismiga tushiring."
+  },
+  "bar_drifts": {
+   "what": "Vazn tanangizdan uzoqlashyapti",
+   "why": "Orqa va yelkalarga tushadigan yuk ortyapti.",
+   "cue": "Vaznni tanangizga yaqin tuting."
+  },
+  "behind_neck": {
+   "what": "Bo‘yin orqasiga tortyapsiz",
+   "why": "Yelka va bo‘yin xavf ostida.",
+   "cue": "Ko‘krakning yuqori qismiga, oldingizga torting."
+  },
+  "arms_swing": {
+   "what": "Qo‘llaringizni silkityapsiz",
+   "why": "Qo‘llar inersiya hosil qiladi va qorin dam oladi.",
+   "cue": "Qo‘llaringizni qimirlatmang."
+  },
+  "arms_only": {
+   "what": "Faqat qo‘llaringiz harakatlanyapti",
+   "why": "Yon qorin mushaklari ishlamayapti.",
+   "cue": "Yelkalaringizni ham buring."
+  },
+  "rotation_missing": {
+   "what": "Burilishni oxiriga yetkazmayapsiz",
+   "why": "Yelkaning bir qismi ishlamayapti.",
+   "cue": "Qo‘llaringizni oxirigacha buring."
+  },
+  "rolls_shoulders": {
+   "what": "Yelkalaringizni aylantiryapsiz",
+   "why": "Bo‘g‘im foydasiz ishqalanyapti.",
+   "cue": "To‘g‘ri yuqoriga ko‘taring."
+  },
+  "shoulders_forward": {
+   "what": "Yelkalaringiz oldinga tushyapti",
+   "why": "Ko‘krak va yuqori orqa taranglikni yo‘qotyapti.",
+   "cue": "Ko‘kragingizni ko‘taring va yelkalaringizni orqada tuting."
+  },
+  "wrist_bends": {
+   "what": "Bilaguzuklaringiz orqaga bukilyapti",
+   "why": "Bilaguzuklar zo‘riqyapti.",
+   "cue": "Bilaguzuklaringizni to‘g‘ri tuting."
+  },
+  "forearm_tilts": {
+   "what": "Tirsaklaringiz bilaguzuk ostida emas",
+   "why": "Yuk tirsak va yelkalarni yon tomonga tortyapti.",
+   "cue": "Tirsaklaringizni bilaguzuk ostida tuting."
+  },
+  "forearm_lifts": {
+   "what": "Bilagingiz ko‘tarilyapti",
+   "why": "Qo‘lning yuqori qismi yordam beryapti.",
+   "cue": "Bilagingizni pastda tuting."
+  },
+  "hands_touch_floor": {
+   "what": "Qo‘llaringiz polga tegyapti",
+   "why": "Mushaklar dam olib qolyapti.",
+   "cue": "Qo‘llaringizni polga qo‘ymang."
+  },
+  "weights_clash": {
+   "what": "Gantellar bir-biriga urilyapti",
+   "why": "Nazoratni yo‘qotishingiz mumkin.",
+   "cue": "Tegishidan sal oldin to‘xtang."
+  },
+  "weak_pinch": {
+   "what": "Kaftingiz bilan ushlayapsiz",
+   "why": "Barmoqlar ishlamayapti.",
+   "cue": "Barmoq uchlari bilan qising va barcha barmoqlardan foydalaning."
+  },
+  "neck_off_line": {
+   "what": "Boshingiz chiziqdan chiqqan",
+   "why": "Bo‘yin zo‘riqyapti.",
+   "cue": "Bo‘yningizni uzun, orqangiz bilan bir chiziqda tuting."
+  },
+  "pulls_neck": {
+   "what": "Bo‘yningizni tortyapsiz",
+   "why": "Bo‘yin zo‘riqyapti.",
+   "cue": "Iyak va ko‘krak orasida joy qoldiring."
+  },
+  "knees_cave": {
+   "what": "Tizzalaringiz ichkariga kiryapti",
+   "why": "Tizza bo‘g‘imiga yon tomondan yuk tushyapti.",
+   "cue": "Tizzalaringizni tashqariga, oyoq uchlari tomon itaring."
+  },
+  "knee_caves": {
+   "what": "Tizzangiz ichkariga kiryapti",
+   "why": "Tizza bo‘g‘imiga yon tomondan yuk tushyapti.",
+   "cue": "Tizzangizni oyoq uchi yo‘nalishida tuting."
+  },
+  "knees_past_toes": {
+   "what": "Tizzalaringiz juda oldinda",
+   "why": "Tizzaning old tomoniga bosim ortyapti.",
+   "cue": "Oyoqlaringizni biroz oldinga qo‘ying."
+  },
+  "knee_locks": {
+   "what": "Tizzalaringizni qulflab qo‘yyapsiz",
+   "why": "Yuk mushaklardan bo‘g‘imga o‘tyapti.",
+   "cue": "Tizzalaringizni biroz bukilgan holda tuting."
+  },
+  "knee_angle_changes": {
+   "what": "Tizzalaringiz juda ko‘p bukilyapti",
+   "why": "Bu o‘tirib-turishga aylanyapti.",
+   "cue": "Tizzalaringizni qimirlatmang va tosingizni orqaga suring."
+  },
+  "knees_bend": {
+   "what": "Tizzalaringiz bukilyapti",
+   "why": "Ishni sonlar o‘z zimmasiga olyapti.",
+   "cue": "Oyoqlaringizni to‘g‘ri tuting."
+  },
+  "support_leg_bends": {
+   "what": "Ikkinchi oyog‘ingiz bukilyapti",
+   "why": "Cho‘zilish va muvozanatni yo‘qotyapsiz.",
+   "cue": "Ikkinchi oyog‘ingizni to‘g‘ri tuting."
+  },
+  "heels_lift": {
+   "what": "Tovonlaringiz ko‘tarilyapti",
+   "why": "Oldinga og‘yapsiz va yuk tizzalarga tushyapti.",
+   "cue": "Tovonlaringizni polga bosing."
+  },
+  "stiff_landing": {
+   "what": "Oyoqlaringiz qotgan holda qo‘nyapsiz",
+   "why": "Zarba bo‘g‘imlarga tushyapti.",
+   "cue": "Tizzalaringizni buking va yumshoq qo‘ning."
+  },
+  "step_length_off": {
+   "what": "Qadam uzunligi to‘g‘ri emas",
+   "why": "Qisqa qadam tizzani, uzuni chovni zo‘riqtiradi.",
+   "cue": "Qadamingizni moslang."
+  },
+  "stance_too_wide": {
+   "what": "Oyoqlaringiz juda keng",
+   "why": "Chov va tos zo‘riqyapti.",
+   "cue": "Oyoqlaringizni biroz yaqinlashtiring."
+  },
+  "kicks_too_big": {
+   "what": "Tepishlar juda katta",
+   "why": "Bel qimirlay boshlayapti.",
+   "cue": "Kichikroq harakat qiling."
+  },
+  "hips_far_from_bench": {
+   "what": "Tosingiz skameykadan uzoqlashyapti",
+   "why": "Yelkalar juda orqaga ketyapti.",
+   "cue": "Skameykaga yaqin turing."
+  },
+  "no_hip_curl": {
+   "what": "Faqat oyoqlaringiz harakatlanyapti",
+   "why": "Son mushaklari qorinning ishini bajaryapti.",
+   "cue": "Yuqorida tosingizni tepaga buking."
+  },
+  "step_too_crossed": {
+   "what": "Oyog‘ingizni juda ko‘p chalishtiryapsiz",
+   "why": "Tizza va tos buralyapti.",
+   "cue": "Biroz kamroq chalishtiring."
+  },
+  "feet_too_early": {
+   "what": "Oyoqlaringiz juda erta qimirlayapti",
+   "why": "Qo‘llar tayyor bo‘lmasdan vazn yelkalarga tushyapti.",
+   "cue": "Avval itaring, keyin oyoqlaringizni siljiting."
+  },
+  "lifts_with_back": {
+   "what": "Orqangiz bilan ko‘taryapsiz",
+   "why": "Belga birdan yuk tushyapti.",
+   "cue": "Tizzalaringizni buking va oyoqlar bilan ko‘taring."
+  },
+  "too_heavy": {
+   "what": "Vazn juda og‘ir",
+   "why": "Tirsakning tashqi tomonidagi pay zo‘riqyapti.",
+   "cue": "Yengilroq vazn tanlang."
+  }
+ },
+ "exercises": {}
+}

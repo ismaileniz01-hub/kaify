@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Tħejjija",
+  "movement": "Moviment",
+  "good_rep": "Ripetizzjoni tajba",
+  "breathing": "Nifs",
+  "tempo": "Ritmu",
+  "main_muscles": "Muskoli ewlenin",
+  "helper_muscles": "Muskoli li jgħinu",
+  "mistakes": "Żbalji komuni",
+  "safety": "Sigurtà",
+  "easier": "Eħfef",
+  "harder": "Itqal",
+  "rules": "Regoli għal kull eżerċizzju",
+  "not_checked": "Il-kamera ma tistax tiċċekkja dan. Oqgħod attent għalih int.",
+  "cam_start": "Iċċekkja t-teknika bil-kamera",
+  "timer_start": "Ibda t-tajmer",
+  "cam_trial": "Din hi verżjoni ta' prova u tista' tiżbalja. Jekk xi ħaġa tuġgħek, ieqaf, tgħid x'tgħid l-app.",
+  "cam_private": "Il-vidjo jibqa' fuq l-apparat tiegħek. Ma jiġix irrekordjat u ma jintbagħatx.",
+  "cam_download": "L-ewwel darba jitniżżlu madwar 15 MB.",
+  "start": "Ibda",
+  "finish": "Temm is-sett",
+  "close": "Agħlaq",
+  "reps": "Ripetizzjonijiet",
+  "time": "Ħin",
+  "clean_reps": "Ripetizzjonijiet nodfa",
+  "sound_on": "Ħoss mixgħul",
+  "sound_off": "Ħoss mitfi",
+  "switch_camera": "Ibdel il-kamera",
+  "loading": "Il-kamera qed titħejja",
+  "result": "Is-sett tiegħek",
+  "again": "Agħmel sett ieħor",
+  "use_reps": "Uża dawn ir-ripetizzjonijiet",
+  "no_issues": "Ma deher l-ebda żball fil-punti li l-kamera setgħet tiċċekkja.",
+  "no_permission": "L-aċċess għall-kamera mitfi. Ippermettih fis-settings u erġa' pprova.",
+  "no_camera": "Il-kamera ma setgħetx tinfetaħ. Agħlaq apps oħra li qed jużawha u erġa' pprova.",
+  "load_failed": "Il-kontroll tat-teknika ma setax jibda. Iċċekkja l-konnessjoni u erġa' pprova.",
+  "cam_red": "Żbalji żgħar jixegħlu bl-isfar, dawk kbar bl-aħmar. Tisma' wkoll kif tirranġahom.",
+  "rest": "Mistrieħ",
+  "exact": "Segwitu iktar preċiż",
+  "exact_hint": "Isegwi l-ġogi b'mod iktar stabbli. Iniżżel 31 MB, għalhekk uża l-Wi-Fi.",
+  "angle_elbow": "Angolu tal-minkeb",
+  "angle_shoulder": "Angolu tal-ispalla",
+  "angle_hip": "Angolu tal-ġenb",
+  "angle_knee": "Angolu tal-irkoppa",
+  "set_of": "Sett {n}/{m}",
+  "next_set": "Is-sett li jmiss",
+  "next_exercise": "L-eżerċizzju li jmiss",
+  "finish_exercise": "Temm l-eżerċizzju",
+  "finish_workout": "Temm it-taħriġ",
+  "finish_anyway": "Hemm settijiet neqsin. Temm xorta",
+  "begin_exercise": "Ibda",
+  "resume": "Kompli",
+  "swap": "Ibdel",
+  "instead_of": "Ippjanat: {name}",
+  "by_hand": "Agħmlu mingħajr kamera",
+  "by_camera": "Agħmlu bil-kamera",
+  "set_done": "Is-sett lest",
+  "start_now": "Ibda issa",
+  "more_rest": "+15 s",
+  "auto_next": "Is-sett li jmiss jibda waħdu wara l-mistrieħ.",
+  "weight": "Piż (kg)",
+  "more": "Iktar",
+  "less": "Inqas",
+  "congrats": "Prosit!",
+  "all_sets": "Lestejt is-settijiet kollha.",
+  "sets": "Settijiet",
+  "total_weight": "Piż totali",
+  "best": "L-aqwa eżerċizzju tiegħek",
+  "improve": "Għad-darba li jmiss",
+  "verdict_perfect": "Taħriġ eċċellenti",
+  "verdict_strong": "Taħriġ qawwi",
+  "verdict_good": "Xogħol tajjeb",
+  "verdict_started": "Anke l-bidu jgħodd",
+  "verdict_perfect_why": "Lestejt is-settijiet kollha u r-ripetizzjonijiet kienu nodfa.",
+  "verdict_strong_why": "Lestejt is-settijiet kollha. Il-pass li jmiss huma ripetizzjonijiet iktar nodfa.",
+  "verdict_good_why": "Lestejt il-biċċa l-kbira tat-taħriġ.",
+  "verdict_started_why": "Illum kien qasir. Id-darba li jmiss ipprova sett ieħor.",
+  "sending": "Is-sommarju qed jintbagħat lil Alex",
+  "sent": "Alex għandu s-sommarju tat-taħriġ tiegħek.",
+  "send_failed": "Is-sommarju ma ġiex issejvjat. Iċċekkja l-konnessjoni u erġa' pprova.",
+  "retry": "Erġa' pprova",
+  "ask_alex": "Kellem lil Alex",
+  "done": "Lest",
+  "kept": "It-taħriġ jibqa' fuq dan l-apparat. Tista' tkomplih iktar tard illum.",
+  "from_here": "Minn hawn nista' niċċekkja {n} minn {m} punti.",
+  "alex_draft": "Lestejt it-taħriġ. Kif mar u x'għandi nibdel id-darba li jmiss?",
+  "cam_summary": "Wara t-taħriġ Alex jirċievi biss sommarju qasir: settijiet, ripetizzjonijiet, piż u x'għandu jitranġa.",
+  "any_place": "Post ieħor tajjeb ukoll. Jekk ma narakx, ngħidlek.",
+  "replay_wrong": "Hekk għamiltha.",
+  "replay_best": "L-iktar ripetizzjoni nadifa tiegħek.",
+  "replay_note": "Tpinġija, mhux vidjo.",
+  "one_side": "Poġġih fuq in-naħa tad-driegħ li jaħdem.",
+  "locked": "Insegwi lilek biss",
+  "gentle": "Korrezzjoni żgħira",
+  "firm": "Attent",
+  "auto_translated": "Dan it-test ġie tradott awtomatikament."
+ },
+ "rules": {
+  "warm_up": "L-ewwel agħmel 1-2 settijiet ta' tisħin b'piż ħafif.",
+  "weight": "Agħżel piż li bih it-teknika tibqa' tajba sal-aħħar ripetizzjoni.",
+  "range": "Uża l-akbar moviment li tista' tikkontrolla.",
+  "pain": "Ieqaf mill-ewwel jekk tħoss uġigħ qawwi, tnemnim, sturdament jew uġigħ f'sidrek.",
+  "pressure": "Jekk għandek pressjoni għolja jew problema fil-qalb, qatt iżżomm nifsek u l-ewwel staqsi lit-tabib."
+ },
+ "breath": {
+  "push": "Ħu n-nifs 'il barra meta timbotta u 'l ġewwa meta tirritorna.",
+  "pull": "Ħu n-nifs 'il barra meta tiġbed u 'l ġewwa meta tirritorna.",
+  "effort": "Ħu n-nifs 'il barra fil-parti l-iebsa u 'l ġewwa meta tirritorna.",
+  "steady": "Ħu n-nifs b'mod regolari. Iżżommx nifsek.",
+  "brace": "Ħu n-nifs 'il ġewwa u ssikka ż-żaqq qabel ir-ripetizzjoni. Oħroġ in-nifs wara l-iktar punt diffiċli."
+ },
+ "tempo": {
+  "controlled": "1-2 sekondi għall-parti l-iebsa, 2-3 sekondi biex tirritorna.",
+  "jump": "Malajr 'il fuq, inżel bil-mod. Sib il-bilanċ qabel ir-ripetizzjoni li jmiss.",
+  "hold": "Żomm wieqaf. Ieqaf meta t-teknika tiħżien.",
+  "slow": "Bil-mod u mingħajr ma tieqaf, 4-6 sekondi kull ripetizzjoni.",
+  "rhythm": "Malajr kemm tista' sakemm il-ġenbejn u d-dahar jibqgħu weqfin.",
+  "walk": "Passi qosra u ndaqs. Tgħaġġilx.",
+  "climb": "Ieqaf wara kull pass u sib il-bilanċ."
+ },
+ "view": {
+  "side": "Poġġi t-telefon maġenbek, fl-għoli tal-ġenbejn, 2-3 metri 'l bogħod.",
+  "front": "Poġġi t-telefon quddiemek, fl-għoli tas-sider, 2-3 metri 'l bogħod.",
+  "diagonal": "Poġġi t-telefon djagonalment quddiemek, fl-għoli tal-ġenbejn, 2-3 metri 'l bogħod.",
+  "back": "Poġġi t-telefon warajk, fl-għoli tas-sider, 2-3 metri 'l bogħod.",
+  "head": "Poġġi t-telefon wara rasek, ftit ogħla mill-bank, 2 metri 'l bogħod.",
+  "above": "Poġġi t-telefon fuq xi ħaġa għolja biex iħares lejk minn fuq."
+ },
+ "level": {
+  "full": "Jgħodd ir-ripetizzjonijiet u jiċċekkja t-teknika.",
+  "partial": "Jgħodd ir-ripetizzjonijiet u jiċċekkja parti mit-teknika.",
+  "count": "Jgħodd ir-ripetizzjonijiet u jiċċekkja l-firxa u l-veloċità. Il-magna taħbi l-bqija tal-ġisem.",
+  "timer": "Ikejjel il-ħin biss. Il-kamera ma tistax tiġġudika dan l-eżerċizzju."
+ },
+ "status": {
+  "step_back": "Mur lura sakemm jidher ġismek kollu.",
+  "too_dark": "Hemm wisq dlam. Ixgħel iktar dawl.",
+  "one_person": "Insegwi lilek biss. Jekk għażilt lil xi ħaddieħor, tektek fuqek fuq l-iskrin.",
+  "hold_still": "Ibqa' wieqaf fil-pożizzjoni tal-bidu.",
+  "begin": "Lest. Tista' tibda.",
+  "lost": "Ma nistax narak sew. L-għadd waqaf.",
+  "fixed": "Hekk, irranġajtha. Kompli hekk.",
+  "last_two": "Żewġ ripetizzjonijiet oħra.",
+  "target": "Lħaqt il-mira. Tista' ttemm is-sett.",
+  "move": "Ma nistax narak sew minn hawn. Ċaqlaq it-telefon jew lilek innifsek."
+ },
+ "advice": {
+  "stop_and_check": "Ieqaf hawn. Irranġa t-teknika qabel is-sett li jmiss.",
+  "lighten": "Uża inqas piż fis-sett li jmiss.",
+  "fix_one_thing": "Żomm il-piż u aħdem fuq dan il-punt wieħed fis-sett li jmiss.",
+  "keep": "Sett tajjeb. Agħmel dak li jmiss l-istess.",
+  "progress": "Sett nadif. Tista' tagħmel dak li jmiss ftit itqal.",
+  "not_enough_data": "Il-kamera ma ratx biżżejjed biex tiġġudika dan is-sett."
+ },
+ "muscle": {
+  "chest": "Sider",
+  "upper_chest": "Sider ta' fuq",
+  "lower_chest": "Sider t'isfel",
+  "front_delts": "Spallejn ta' quddiem",
+  "side_delts": "Spallejn tal-ġenb",
+  "rear_delts": "Spallejn ta' wara",
+  "shoulders": "Spallejn",
+  "rotator_cuff": "Rotator cuff",
+  "triceps": "Triċeps",
+  "biceps": "Biċeps",
+  "forearms": "Dirgħajn t'isfel",
+  "grip": "Qabda",
+  "lats": "Muskoli wesgħin tad-dahar",
+  "mid_back": "Nofs id-dahar",
+  "upper_back": "Dahar ta' fuq",
+  "traps": "Trapeżju",
+  "lower_back": "Dahar t'isfel",
+  "abs": "Żaqq",
+  "obliques": "Muskoli tal-ġenb taż-żaqq",
+  "glutes": "Warrani",
+  "side_glutes": "Il-barra tal-ġenbejn",
+  "quads": "Koxox ta' quddiem",
+  "hamstrings": "Koxox ta' wara",
+  "inner_thighs": "Il-ġewwa tal-koxox",
+  "hip_flexors": "Muskoli li jgħollu l-koxxa",
+  "calves": "Pexxun",
+  "deep_calves": "Muskolu fond tal-pexxun (soleus)",
+  "heart_lungs": "Qalb u pulmuni",
+  "stabilizers": "Muskoli tal-bilanċ"
+ },
+ "talk": {
+  "good": [
+   "Tajjeb ħafna, eżatt hekk.",
+   "Ripetizzjoni nadifa, kompli.",
+   "It-teknika tidher tajba.",
+   "Ritmu eċċellenti.",
+   "Hekk hu."
+  ],
+  "push": [
+   "Ejja, kapaċi.",
+   "Tieqafx, kważi wasalt.",
+   "Int b'saħħtek, kompli.",
+   "Waħda oħra, ejja."
+  ],
+  "grind": [
+   "Qed nara li qed issir diffiċli. Temmha.",
+   "Iktar bil-mod, imma b'kontroll. Kompli.",
+   "Issa jgħodd. Tieqafx."
+  ],
+  "half": [
+   "Wasalt f'nofs triq, kompli hekk.",
+   "Nofs lest."
+  ],
+  "posture": [
+   "Oqgħod dritt u ssikka ż-żaqq.",
+   "Ħu n-nifs, iżżommux.",
+   "Ħalli l-ispallejn mistrieħa.",
+   "Tgħaġġilx fir-ritorn."
+  ],
+  "extra": [
+   "Qbiżt il-mira, eċċellenti.",
+   "Din bonus.",
+   "Kompli sakemm it-teknika żżomm."
+  ],
+  "idle": [
+   "Kompli meta tkun lest.",
+   "Ħu nifs, imbagħad waħda oħra."
+  ],
+  "hold": [
+   "Tajjeb ħafna, ibqa' wieqaf.",
+   "Żomm iebes, sejjer tajjeb.",
+   "Ftit ieħor, kapaċi."
+  ],
+  "rest": [
+   "Sett tajjeb. Issa strieħ.",
+   "Is-sett lest. Ħu nifs.",
+   "Sabiħ. Ixrob l-ilma u strieħ."
+  ],
+  "rest_soon": [
+   "Fadal għaxar sekondi, lesti ruħek."
+  ],
+  "set_go": [
+   "Is-sett li jmiss. Ħu postok.",
+   "Il-mistrieħ spiċċa. Mur fil-pożizzjoni."
+  ],
+  "last_set": [
+   "L-aħħar sett. Agħti kollox.",
+   "Dan hu l-aħħar sett, ejja."
+  ],
+  "exercise_done": [
+   "Prosit, dan l-eżerċizzju lest.",
+   "Is-settijiet kollha lesti, prosit."
+  ],
+  "workout_done": [
+   "Prosit, it-taħriġ lest. Xogħol eċċellenti."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "M'intix tinżel biżżejjed",
+   "why": "Il-parti fejn il-muskolu jiġġebbed hi nieqsa.",
+   "cue": "Inżel ftit iktar."
+  },
+  "partial_top": {
+   "what": "Tieqaf kmieni wisq",
+   "why": "Il-muskolu ma jissikkax għalkollox.",
+   "cue": "Temm il-moviment."
+  },
+  "partial_pull": {
+   "what": "M'intix tiġbed biżżejjed",
+   "why": "L-ispallejn ta' wara ma jingħaqdux.",
+   "cue": "Iġbed ftit iktar."
+  },
+  "heel_not_low": {
+   "what": "L-għarqbejn ma jinżlux biżżejjed",
+   "why": "Il-pexxun ma jiġġebbidx, u dik il-parti hi l-iktar importanti.",
+   "cue": "Niżżel l-għarqbejn iktar."
+  },
+  "no_full_stretch": {
+   "what": "Ma tirritornax għalkollox",
+   "why": "Il-parti fejn il-muskolu jiġġebbed hi nieqsa.",
+   "cue": "Erġa' lura sakemm id-dirgħajn ikunu dritti."
+  },
+  "arms_not_straight": {
+   "what": "Id-dirgħajn ma jiddrittawx",
+   "why": "L-iktar parti diffiċli tal-moviment hi nieqsa.",
+   "cue": "Iddritta d-dirgħajn għalkollox."
+  },
+  "hips_not_open": {
+   "what": "Il-ġenbejn ma jinfetħux għalkollox",
+   "why": "Il-warrani ma jissikkax għalkollox.",
+   "cue": "Imbotta l-ġenbejn iktar u ssikka l-warrani."
+  },
+  "knee_drive_short": {
+   "what": "L-irkoppa ma tiġix biżżejjed 'il quddiem",
+   "why": "Iż-żaqq jagħmel biss nofs ix-xogħol.",
+   "cue": "Iġbed l-irkoppa eqreb lejn sidrek."
+  },
+  "holds_too_high": {
+   "what": "Qed iżżomm għoli wisq",
+   "why": "Il-koxox iġorru inqas tagħbija.",
+   "cue": "Iżżerżaq ftit iktar 'l isfel."
+  },
+  "drops_fast": {
+   "what": "Tirritorna malajr wisq",
+   "why": "Il-muskoli jistrieħu u l-ġogi jġorru t-tagħbija.",
+   "cue": "Naqqas il-veloċità fir-ritorn."
+  },
+  "rushes": {
+   "what": "Tiċċaqlaq malajr wisq",
+   "why": "Il-momentum jaħdem minflok il-muskoli.",
+   "cue": "Naqqas il-veloċità u żomm il-kontroll."
+  },
+  "no_pause": {
+   "what": "Ma tieqafx ftit",
+   "why": "Il-muskolu ma jissikkax għalkollox.",
+   "cue": "Ieqaf ftit fl-aħħar."
+  },
+  "bounces": {
+   "what": "Tħabbat il-bar ma' sidrek",
+   "why": "Titlef il-kontroll u l-kustilji jieħdu d-daqqa.",
+   "cue": "Ieqaf ftit fuq sidrek."
+  },
+  "hips_sag": {
+   "what": "Il-ġenbejn qed jinżlu",
+   "why": "Id-dahar t'isfel iġorr it-tagħbija minflok iż-żaqq.",
+   "cue": "Issikka ż-żaqq u għolli l-ġenbejn."
+  },
+  "hips_high": {
+   "what": "Il-ġenbejn għoljin wisq",
+   "why": "Iż-żaqq u s-sider jaħdmu inqas.",
+   "cue": "Niżżel il-ġenbejn f'linja waħda."
+  },
+  "hips_drop": {
+   "what": "Il-ġenbejn qed jaqgħu",
+   "why": "It-tagħbija tgħaddi mill-ispallejn għas-sider.",
+   "cue": "Żomm il-ġenbejn għoljin."
+  },
+  "body_breaks": {
+   "what": "Ġismek jintlewa mill-ġenbejn",
+   "why": "Il-ġenbejn jitbandlu minflok ma jiġbed id-dahar.",
+   "cue": "Ċaqlaq ġismek f'daqqa."
+  },
+  "torso_swings": {
+   "what": "Qed titbandal bil-parti ta' fuq",
+   "why": "Il-momentum jgħolli l-piż u d-dahar t'isfel ibati.",
+   "cue": "Żomm ġismek wieqaf. Uża inqas piż jekk hemm bżonn."
+  },
+  "torso_rises": {
+   "what": "Il-parti ta' fuq tal-ġisem togħla",
+   "why": "Ir-riġlejn u d-dahar t'isfel jieħdu x-xogħol.",
+   "cue": "Żomm l-angolu tal-parti ta' fuq."
+  },
+  "torso_turns": {
+   "what": "Ġismek qed idur",
+   "why": "Id-dawran jieħu post ix-xogħol tal-muskolu.",
+   "cue": "Żomm is-sider u l-ġenbejn dritti."
+  },
+  "leans_back": {
+   "what": "Qed tmil lura",
+   "why": "Id-dahar t'isfel jingħafas.",
+   "cue": "Issikka l-warrani u ż-żaqq u oqgħod dritt."
+  },
+  "leans_sideways": {
+   "what": "Qed tmil lejn il-ġenb",
+   "why": "Naħa waħda tad-dahar iġġorr it-tagħbija.",
+   "cue": "Żomm l-ispallejn f'livell wieħed."
+  },
+  "chest_drops": {
+   "what": "Sidrek jaqa' 'l quddiem",
+   "why": "It-tagħbija tgħaddi għad-dahar t'isfel.",
+   "cue": "Żomm sidrek 'il fuq."
+  },
+  "hips_rise_first": {
+   "what": "Il-ġenbejn jogħlew l-ewwel",
+   "why": "Id-dahar ikollu jerfa' l-piż waħdu.",
+   "cue": "Għolli s-sider u l-ġenbejn flimkien."
+  },
+  "overextends_top": {
+   "what": "Fuq nett tmil lura",
+   "why": "Id-dahar t'isfel jingħafas.",
+   "cue": "Oqgħod dritt biss. Tmilx lura."
+  },
+  "lifts_too_high": {
+   "what": "Tgħolli wisq",
+   "why": "Id-dahar t'isfel jingħafas.",
+   "cue": "Għolli inqas u żomm il-kontroll."
+  },
+  "hips_lift": {
+   "what": "Il-ġenbejn jitilqu mill-kuxxin",
+   "why": "Id-dahar t'isfel jitgħawweġ u jġorr it-tagħbija.",
+   "cue": "Agħfas il-ġenbejn mal-kuxxin."
+  },
+  "hips_move": {
+   "what": "Il-ġenbejn qed jiċċaqalqu",
+   "why": "Il-ġenbejn jagħmlu x-xogħol taż-żaqq.",
+   "cue": "Żomm il-ġenbejn weqfin u itwi ż-żaqq."
+  },
+  "leaves_pad": {
+   "what": "Qed titlaq mill-kuxxin",
+   "why": "Titlef l-appoġġ u d-dahar t'isfel jgħin.",
+   "cue": "Ibqa' magħfus mal-kuxxin."
+  },
+  "hip_bends": {
+   "what": "Il-ġenbejn qed jintlewew",
+   "why": "Iż-żaqq jitlef it-tagħbija.",
+   "cue": "Żomm ġismek f'linja waħda."
+  },
+  "back_off_wall": {
+   "what": "Dahrek jitlaq mill-ħajt",
+   "why": "Titlef l-appoġġ.",
+   "cue": "Agħfas dahrek mal-ħajt."
+  },
+  "back_rounds": {
+   "what": "Dahrek qed jitgħawweġ",
+   "why": "It-tagħbija fuq is-sinsla tikber.",
+   "cue": "Ieqaf, uża inqas piż u iddritta dahrek."
+  },
+  "back_arches": {
+   "what": "Id-dahar t'isfel jitgħawweġ 'il ġewwa",
+   "why": "Id-dahar t'isfel iġorr it-tagħbija.",
+   "cue": "Issikka ż-żaqq u niżżel il-kustilji."
+  },
+  "low_back_lifts": {
+   "what": "Id-dahar t'isfel jogħla mill-art",
+   "why": "Il-muskoli tal-ġenbejn jiġbdu s-sinsla.",
+   "cue": "Agħfas id-dahar t'isfel u għolli r-riġlejn."
+  },
+  "pelvis_tucks": {
+   "what": "Il-ġenbejn jogħlew mis-sedil",
+   "why": "Id-dahar t'isfel jitgħawweġ taħt it-tagħbija.",
+   "cue": "Tinżilx daqshekk."
+  },
+  "elbows_flare": {
+   "what": "Il-minkbejn iħarsu 'l barra",
+   "why": "L-ispallejn iġorru iktar tagħbija.",
+   "cue": "Ressaq il-minkbejn lejn ġismek."
+  },
+  "elbows_drop": {
+   "what": "Il-minkbejn qed jinżlu",
+   "why": "Isir ġbid normali.",
+   "cue": "Żomm il-minkbejn fl-għoli tal-ispallejn."
+  },
+  "elbow_bends": {
+   "what": "L-angolu tal-minkbejn jinbidel",
+   "why": "Id-dirgħajn jieħdu x-xogħol.",
+   "cue": "Żomm l-istess angolu fil-minkbejn."
+  },
+  "elbow_drifts": {
+   "what": "Il-parti ta' fuq tad-dirgħajn tiċċaqlaq",
+   "why": "L-ispallejn jieħdu x-xogħol.",
+   "cue": "Żomm il-parti ta' fuq tad-dirgħajn wieqfa."
+  },
+  "arm_leaves_pad": {
+   "what": "Driegħek jitlaq mill-kuxxin",
+   "why": "L-ispalla u d-dahar jgħinu.",
+   "cue": "Agħfas driegħek mal-kuxxin."
+  },
+  "arms_bend": {
+   "what": "Id-dirgħajn qed jintlewew",
+   "why": "Il-biċeps jiġbed minflok it-trapeżju.",
+   "cue": "Żomm id-dirgħajn dritti."
+  },
+  "shrugs": {
+   "what": "L-ispallejn jogħlew lejn widnejk",
+   "why": "Il-muskoli tal-għonq jieħdu x-xogħol.",
+   "cue": "Niżżel l-ispallejn, 'il bogħod minn widnejk."
+  },
+  "above_shoulder": {
+   "what": "Tgħolli iktar mill-ispallejn",
+   "why": "Hemm inqas spazju fil-ġog tal-ispalla.",
+   "cue": "Ieqaf fl-għoli tal-ispallejn."
+  },
+  "hand_above_elbow": {
+   "what": "Idejk ogħla mill-minkbejn",
+   "why": "It-tagħbija tgħaddi għal quddiem tal-ispallejn.",
+   "cue": "Mexxi bil-minkbejn."
+  },
+  "shoulder_too_deep": {
+   "what": "Tinżel wisq",
+   "why": "Il-quddiem tal-ispalla jiġġebbed wisq.",
+   "cue": "Tinżilx daqshekk."
+  },
+  "arms_too_far_back": {
+   "what": "Id-dirgħajn imorru wisq lura",
+   "why": "Il-quddiem tal-ispalla jiġġebbed wisq.",
+   "cue": "Ieqaf fil-livell tal-ispallejn."
+  },
+  "uneven_arms": {
+   "what": "Id-dirgħajn mhumiex indaqs",
+   "why": "Naħa waħda taħdem iktar.",
+   "cue": "Ċaqlaq iż-żewġ dirgħajn flimkien."
+  },
+  "support_arm_bends": {
+   "what": "Id-driegħ li jżommok jintlewa",
+   "why": "Isir push-up normali.",
+   "cue": "Iddritta d-driegħ l-ieħor."
+  },
+  "hands_too_far_up": {
+   "what": "Idejk wisq 'il quddiem",
+   "why": "L-ispallejn u l-polz ibatu.",
+   "cue": "Poġġi idejk taħt sidrek."
+  },
+  "hands_too_narrow": {
+   "what": "Idejk viċin wisq ta' xulxin",
+   "why": "Il-polz u l-minkbejn ibatu.",
+   "cue": "Poġġi idejk fil-wisa' tal-ispallejn."
+  },
+  "shoulders_behind_hands": {
+   "what": "L-ispallejn mhumiex fuq idejk",
+   "why": "L-ispallejn jitilfu t-tagħbija.",
+   "cue": "Ġib l-ispallejn fuq idejk."
+  },
+  "pulls_too_high": {
+   "what": "Tiġbed għoli wisq",
+   "why": "L-għonq u d-dirgħajn jaħdmu minflok id-dahar.",
+   "cue": "Iġbed il-minkbejn lejn il-ġenbejn."
+  },
+  "bar_too_high": {
+   "what": "Il-bar jinżel għoli wisq",
+   "why": "Il-quddiem tal-ispallejn ibati.",
+   "cue": "Niżżel il-bar lejn is-sider t'isfel."
+  },
+  "bar_drifts": {
+   "what": "Il-piż jitbiegħed minn ġismek",
+   "why": "It-tagħbija fuq id-dahar u l-ispallejn tikber.",
+   "cue": "Żomm il-piż viċin ġismek."
+  },
+  "behind_neck": {
+   "what": "Tiġbed wara għonqok",
+   "why": "L-ispallejn u l-għonq huma f'riskju.",
+   "cue": "Iġbed lejn is-sider ta' fuq, quddiemek."
+  },
+  "arms_swing": {
+   "what": "Qed tbandal id-dirgħajn",
+   "why": "Id-dirgħajn joħolqu momentum u ż-żaqq jistrieħ.",
+   "cue": "Żomm id-dirgħajn weqfin."
+  },
+  "arms_only": {
+   "what": "Id-dirgħajn biss jiċċaqalqu",
+   "why": "Il-muskoli tal-ġenb taż-żaqq ma jaħdmux.",
+   "cue": "Dawwar l-ispallejn ukoll."
+  },
+  "rotation_missing": {
+   "what": "Ma ttemmx id-dawra",
+   "why": "Parti mill-ispalla ma taħdimx.",
+   "cue": "Dawwar idejk sal-aħħar."
+  },
+  "rolls_shoulders": {
+   "what": "Qed iddawwar l-ispallejn",
+   "why": "Il-ġog jitħakkek għalxejn.",
+   "cue": "Għolli dritt 'il fuq."
+  },
+  "shoulders_forward": {
+   "what": "L-ispallejn jaqgħu 'l quddiem",
+   "why": "Is-sider u d-dahar ta' fuq jitilfu t-tensjoni.",
+   "cue": "Għolli sidrek u żomm l-ispallejn lura."
+  },
+  "wrist_bends": {
+   "what": "Il-polz jintlewa lura",
+   "why": "Il-polz ibati.",
+   "cue": "Żomm il-polz dritt."
+  },
+  "forearm_tilts": {
+   "what": "Il-minkbejn mhumiex taħt il-polz",
+   "why": "It-tagħbija tiġbed il-minkbejn u l-ispallejn lejn il-ġenb.",
+   "cue": "Żomm il-minkbejn taħt il-polz."
+  },
+  "forearm_lifts": {
+   "what": "Id-driegħ t'isfel jogħla",
+   "why": "Id-driegħ ta' fuq jgħin.",
+   "cue": "Żomm id-driegħ t'isfel 'l isfel."
+  },
+  "hands_touch_floor": {
+   "what": "Idejk imissu l-art",
+   "why": "Il-muskoli jistrieħu.",
+   "cue": "Żomm idejk 'il bogħod mill-art."
+  },
+  "weights_clash": {
+   "what": "Id-dumbbells jaħbtu f'xulxin",
+   "why": "Tista' titlef il-kontroll.",
+   "cue": "Ieqaf eżatt qabel ma jmissu."
+  },
+  "weak_pinch": {
+   "what": "Qed iżżomm bil-pala ta' idek",
+   "why": "Is-swaba' ma jaħdmux.",
+   "cue": "Agħfas bil-ponot tas-swaba' u uża s-swaba' kollha."
+  },
+  "neck_off_line": {
+   "what": "Rasek mhix f'linja",
+   "why": "L-għonq ibati.",
+   "cue": "Żomm għonqok twil, f'linja ma' dahrek."
+  },
+  "pulls_neck": {
+   "what": "Qed tiġbed għonqok",
+   "why": "L-għonq ibati.",
+   "cue": "Ħalli spazju bejn il-geddum u s-sider."
+  },
+  "knees_cave": {
+   "what": "L-irkopptejn jaqgħu 'l ġewwa",
+   "why": "Il-ġog tal-irkoppa jitgħabba mill-ġenb.",
+   "cue": "Imbotta l-irkopptejn 'il barra, fid-direzzjoni tas-swaba'."
+  },
+  "knee_caves": {
+   "what": "L-irkoppa taqa' 'l ġewwa",
+   "why": "Il-ġog tal-irkoppa jitgħabba mill-ġenb.",
+   "cue": "Żomm l-irkoppa fid-direzzjoni tas-swaba'."
+  },
+  "knees_past_toes": {
+   "what": "L-irkopptejn wisq 'il quddiem",
+   "why": "Il-quddiem tal-irkopptejn jieħu iktar pressjoni.",
+   "cue": "Ressaq saqajk ftit 'il quddiem."
+  },
+  "knee_locks": {
+   "what": "Qed tissakkar l-irkopptejn",
+   "why": "It-tagħbija tgħaddi mill-muskoli għall-ġog.",
+   "cue": "Żomm l-irkopptejn mitwijin ftit."
+  },
+  "knee_angle_changes": {
+   "what": "L-irkopptejn jintlewew wisq",
+   "why": "Isir squat.",
+   "cue": "Żomm l-irkopptejn weqfin u imbotta l-ġenbejn lura."
+  },
+  "knees_bend": {
+   "what": "L-irkopptejn qed jintlewew",
+   "why": "Il-koxox jieħdu x-xogħol.",
+   "cue": "Żomm ir-riġlejn dritti."
+  },
+  "support_leg_bends": {
+   "what": "Ir-riġel l-ieħor jintlewa",
+   "why": "Titlef it-tiġbid u l-bilanċ.",
+   "cue": "Żomm ir-riġel l-ieħor dritt."
+  },
+  "heels_lift": {
+   "what": "L-għarqbejn qed jogħlew",
+   "why": "Tmil 'il quddiem u l-irkopptejn iġorru t-tagħbija.",
+   "cue": "Agħfas l-għarqbejn mal-art."
+  },
+  "stiff_landing": {
+   "what": "Tinżel b'riġlejn iebsin",
+   "why": "Il-ġogi jieħdu d-daqqa.",
+   "cue": "Itwi l-irkopptejn u inżel bil-mod."
+  },
+  "step_length_off": {
+   "what": "It-tul tal-pass mhux tajjeb",
+   "why": "Pass qasir jgħabbi l-irkoppa, wieħed twil l-irqiq tal-koxxa.",
+   "cue": "Irranġa l-pass."
+  },
+  "stance_too_wide": {
+   "what": "Saqajk wisq 'il bogħod minn xulxin",
+   "why": "L-irqiq tal-koxxa u l-ġenbejn ibatu.",
+   "cue": "Ressaq saqajk ftit eqreb."
+  },
+  "kicks_too_big": {
+   "what": "Id-daqqiet ta' sieq kbar wisq",
+   "why": "Id-dahar t'isfel jibda jiċċaqlaq.",
+   "cue": "Agħmilhom iżgħar."
+  },
+  "hips_far_from_bench": {
+   "what": "Il-ġenbejn jitbiegħdu mill-bank",
+   "why": "L-ispallejn imorru wisq lura.",
+   "cue": "Ibqa' viċin il-bank."
+  },
+  "no_hip_curl": {
+   "what": "Ir-riġlejn biss jiċċaqalqu",
+   "why": "Il-muskoli tal-ġenbejn jagħmlu x-xogħol taż-żaqq.",
+   "cue": "Itwi l-ġenbejn 'il fuq fl-aħħar."
+  },
+  "step_too_crossed": {
+   "what": "Issallab riġlek wisq",
+   "why": "L-irkoppa u l-ġenb jintlewew.",
+   "cue": "Sallab ftit inqas."
+  },
+  "feet_too_early": {
+   "what": "Saqajk jiċċaqalqu kmieni wisq",
+   "why": "Il-piż jasal fuq l-ispallejn qabel ma d-dirgħajn ikunu lesti.",
+   "cue": "L-ewwel imbotta 'l fuq, imbagħad ċaqlaq saqajk."
+  },
+  "lifts_with_back": {
+   "what": "Qed tgħolli b'dahrek",
+   "why": "Id-dahar t'isfel jitgħabba f'daqqa.",
+   "cue": "Itwi l-irkopptejn u għolli b'riġlejk."
+  },
+  "too_heavy": {
+   "what": "Il-piż tqil wisq",
+   "why": "It-tendini fuq barra tal-minkeb ibati.",
+   "cue": "Agħżel piż eħfef."
+  }
+ },
+ "exercises": {}
+}

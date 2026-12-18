@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Előkészület",
+  "movement": "Mozgás",
+  "good_rep": "Egy jó ismétlés",
+  "breathing": "Légzés",
+  "tempo": "Tempó",
+  "main_muscles": "Fő izmok",
+  "helper_muscles": "Segítő izmok",
+  "mistakes": "Gyakori hibák",
+  "safety": "Biztonság",
+  "easier": "Könnyebb",
+  "harder": "Nehezebb",
+  "rules": "Szabályok minden gyakorlathoz",
+  "not_checked": "Ezt a kamera nem tudja ellenőrizni. Figyelj rá te.",
+  "cam_start": "Technika ellenőrzése kamerával",
+  "timer_start": "Időmérő indítása",
+  "cam_trial": "Ez próbaváltozat, és tévedhet. Ha valami fáj, hagyd abba, bármit mond is az alkalmazás.",
+  "cam_private": "A kép az eszközödön marad. Semmit nem rögzítünk és nem küldünk el.",
+  "cam_download": "Első alkalommal körülbelül 15 MB töltődik le.",
+  "start": "Indítás",
+  "finish": "Sorozat vége",
+  "close": "Bezárás",
+  "reps": "Ismétlések",
+  "time": "Idő",
+  "clean_reps": "Tiszta ismétlések",
+  "sound_on": "Hang be",
+  "sound_off": "Hang ki",
+  "switch_camera": "Kameraváltás",
+  "loading": "Kamera előkészítése",
+  "result": "A sorozatod",
+  "again": "Még egy sorozat",
+  "use_reps": "Ezek az ismétlések jók",
+  "no_issues": "Abban, amit a kamera ellenőrizni tudott, nem látszott hiba.",
+  "no_permission": "A kamera ki van kapcsolva. Engedélyezd a beállításokban, és próbáld újra.",
+  "no_camera": "A kamerát nem sikerült megnyitni. Zárd be a többi alkalmazást, amely használja, és próbáld újra.",
+  "load_failed": "A technika ellenőrzése nem indult el. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "cam_red": "A kis hibák sárgán, a nagyok pirosan világítanak. Azt is hallod, hogyan javítsd ki őket.",
+  "rest": "Pihenő",
+  "exact": "Pontosabb követés",
+  "exact_hint": "Stabilabban követi az ízületeket. 31 MB-ot tölt le, ezért használj wifit.",
+  "angle_elbow": "Könyökszög",
+  "angle_shoulder": "Vállszög",
+  "angle_hip": "Csípőszög",
+  "angle_knee": "Térdszög",
+  "set_of": "Sorozat {n}/{m}",
+  "next_set": "Következő sorozat",
+  "next_exercise": "Következő gyakorlat",
+  "finish_exercise": "Gyakorlat vége",
+  "finish_workout": "Edzés vége",
+  "finish_anyway": "Hiányzik néhány sorozat. Befejezés így is",
+  "begin_exercise": "Indítás",
+  "resume": "Folytatás",
+  "swap": "Csere",
+  "instead_of": "Tervben: {name}",
+  "by_hand": "Kamera nélkül csinálom",
+  "by_camera": "Kamerával csinálom",
+  "set_done": "Sorozat kész",
+  "start_now": "Kezdés most",
+  "more_rest": "+15 mp",
+  "auto_next": "A pihenő után a következő sorozat magától indul.",
+  "weight": "Súly (kg)",
+  "more": "Több",
+  "less": "Kevesebb",
+  "congrats": "Szép munka!",
+  "all_sets": "Minden sorozat megvan.",
+  "sets": "Sorozatok",
+  "total_weight": "Összes súly",
+  "best": "A legjobb gyakorlatod",
+  "improve": "Legközelebbre",
+  "verdict_perfect": "Fantasztikus edzés",
+  "verdict_strong": "Erős edzés",
+  "verdict_good": "Jó munka",
+  "verdict_started": "A kezdés is számít",
+  "verdict_perfect_why": "Minden sorozat megvan, és tiszták voltak az ismétlések.",
+  "verdict_strong_why": "Minden sorozat megvan. A következő lépés: tisztább ismétlések.",
+  "verdict_good_why": "Az edzés nagy része megvan.",
+  "verdict_started_why": "Ma rövid volt. Legközelebb próbálj meg eggyel több sorozatot.",
+  "sending": "Az összegzés küldése Alexnek",
+  "sent": "Alex megkapta az edzésed összegzését.",
+  "send_failed": "Az összegzést nem sikerült menteni. Ellenőrizd a kapcsolatot, és próbáld újra.",
+  "retry": "Újra",
+  "ask_alex": "Beszélgetés Alexszel",
+  "done": "Kész",
+  "kept": "Az edzés ezen az eszközön marad. Ma később folytathatod.",
+  "from_here": "Innen {m} pontból {n} pontot tudok ellenőrizni.",
+  "alex_draft": "Befejeztem az edzést. Milyen volt, és mit változtassak legközelebb?",
+  "cam_summary": "Edzés után Alex csak egy rövid összegzést kap: sorozatok, ismétlések, súly és a javítanivalók.",
+  "any_place": "Máshonnan is jó. Ha nem látlak, szólok.",
+  "replay_wrong": "Így csináltad.",
+  "replay_best": "A legtisztább ismétlésed.",
+  "replay_note": "Rajz, nem videó.",
+  "one_side": "Tedd a dolgozó karod felőli oldalra.",
+  "locked": "Csak téged követlek",
+  "gentle": "Apró javítás",
+  "firm": "Figyelem",
+  "auto_translated": "Ezt a szöveget automatikusan fordították."
+ },
+ "rules": {
+  "warm_up": "Először végezz 1-2 bemelegítő sorozatot kis súllyal.",
+  "weight": "Olyan súlyt válassz, amellyel az utolsó ismétlésig jó marad a technikád.",
+  "range": "Akkora mozgástartományban dolgozz, amelyet még uralsz.",
+  "pain": "Éles fájdalom, zsibbadás, szédülés vagy mellkasi fájdalom esetén azonnal hagyd abba.",
+  "pressure": "Magas vérnyomás vagy szívprobléma esetén soha ne tartsd vissza a levegőt, és előbb kérdezd meg az orvosod."
+ },
+ "breath": {
+  "push": "Nyomáskor fújd ki, visszafelé szívd be a levegőt.",
+  "pull": "Húzáskor fújd ki, visszafelé szívd be a levegőt.",
+  "effort": "A nehéz résznél fújd ki, visszafelé szívd be a levegőt.",
+  "steady": "Lélegezz egyenletesen. Ne tartsd vissza a levegőt.",
+  "brace": "Ismétlés előtt szívd be a levegőt, és feszítsd meg a hasad. A legnehezebb pont után fújd ki."
+ },
+ "tempo": {
+  "controlled": "1-2 másodperc a nehéz rész, 2-3 másodperc visszafelé.",
+  "jump": "Gyorsan fel, puhán le. A következő ismétlés előtt találd meg az egyensúlyod.",
+  "hold": "Maradj mozdulatlan. Hagyd abba, ha romlik a technikád.",
+  "slow": "Lassan, megállás nélkül, ismétlésenként 4-6 másodperc.",
+  "rhythm": "Olyan gyorsan, ahogy csak tudod, mozdulatlan csípővel és háttal.",
+  "walk": "Rövid, egyforma lépések. Ne siess.",
+  "climb": "Minden lépés után állj meg, és találd meg az egyensúlyod."
+ },
+ "view": {
+  "side": "Tedd a telefont magad mellé, csípőmagasságba, 2-3 méterre.",
+  "front": "Tedd a telefont magad elé, mellmagasságba, 2-3 méterre.",
+  "diagonal": "Tedd a telefont ferdén magad elé, csípőmagasságba, 2-3 méterre.",
+  "back": "Tedd a telefont magad mögé, mellmagasságba, 2-3 méterre.",
+  "head": "Tedd a telefont a fejed mögé, kicsit a pad fölé, 2 méterre.",
+  "above": "Tedd a telefont magasra, hogy felülről lásson."
+ },
+ "level": {
+  "full": "Számolja az ismétléseket, és ellenőrzi a technikát.",
+  "partial": "Számolja az ismétléseket, és a technika egy részét ellenőrzi.",
+  "count": "Számolja az ismétléseket, és ellenőrzi a mozgástartományt és a tempót. A gép eltakarja a tested többi részét.",
+  "timer": "Csak az időt méri. Ezt a gyakorlatot a kamera nem tudja értékelni."
+ },
+ "status": {
+  "step_back": "Lépj hátrébb, hogy az egész tested látszódjon.",
+  "too_dark": "Túl sötét van. Kapcsolj több fényt.",
+  "one_person": "Csak téged követlek. Ha mást választottam, koppints magadra a képernyőn.",
+  "hold_still": "Állj mozdulatlanul a kezdőhelyzetben.",
+  "begin": "Kész. Kezdheted.",
+  "lost": "Nem látlak jól. A számolás szünetel.",
+  "fixed": "Így már jobb. Csak így tovább.",
+  "last_two": "Még két ismétlés.",
+  "target": "Megvan a cél. Befejezheted a sorozatot.",
+  "move": "Innen nem látlak jól. Mozdítsd el a telefont, vagy állj máshová."
+ },
+ "advice": {
+  "stop_and_check": "Itt állj meg. A következő sorozat előtt javíts a technikádon.",
+  "lighten": "A következő sorozatban vegyél kisebb súlyt.",
+  "fix_one_thing": "Maradj ennél a súlynál, és a következő sorozatban erre az egy dologra figyelj.",
+  "keep": "Jó sorozat. A következőt is így csináld.",
+  "progress": "Tiszta sorozat. A következő lehet egy kicsit nehezebb.",
+  "not_enough_data": "A kamera túl keveset látott ahhoz, hogy értékelje ezt a sorozatot."
+ },
+ "muscle": {
+  "chest": "Mell",
+  "upper_chest": "Felső mell",
+  "lower_chest": "Alsó mell",
+  "front_delts": "Elülső váll",
+  "side_delts": "Oldalsó váll",
+  "rear_delts": "Hátsó váll",
+  "shoulders": "Váll",
+  "rotator_cuff": "Rotátorköpeny",
+  "triceps": "Tricepsz",
+  "biceps": "Bicepsz",
+  "forearms": "Alkar",
+  "grip": "Fogás",
+  "lats": "Széles hátizom",
+  "mid_back": "Hát közepe",
+  "upper_back": "Felső hát",
+  "traps": "Csuklyásizom",
+  "lower_back": "Derék",
+  "abs": "Hasizom",
+  "obliques": "Ferde hasizom",
+  "glutes": "Farizom",
+  "side_glutes": "Csípő külső része",
+  "quads": "Comb elülső része",
+  "hamstrings": "Comb hátsó része",
+  "inner_thighs": "Comb belső része",
+  "hip_flexors": "Csípőhajlítók",
+  "calves": "Vádli",
+  "deep_calves": "Mély vádliizom (soleus)",
+  "heart_lungs": "Szív és tüdő",
+  "stabilizers": "Egyensúlyozó izmok"
+ },
+ "talk": {
+  "good": [
+   "Nagyon jó, pontosan így.",
+   "Tiszta ismétlés, folytasd.",
+   "Jól néz ki a technikád.",
+   "Szép ritmus.",
+   "Ez az."
+  ],
+  "push": [
+   "Gyerünk, menni fog.",
+   "Ne állj meg, mindjárt megvan.",
+   "Erős vagy, folytasd.",
+   "Még egy, gyerünk."
+  ],
+  "grind": [
+   "Látom, hogy nehezedik. Fejezd be.",
+   "Lassabb, de irányítod. Folytasd.",
+   "Most számít igazán. Ne állj meg."
+  ],
+  "half": [
+   "Félúton jársz, tarts ki.",
+   "A fele megvan."
+  ],
+  "posture": [
+   "Maradj egyenes, és feszítsd meg a hasad.",
+   "Lélegezz, ne tartsd vissza a levegőt.",
+   "Lazítsd el a vállad.",
+   "Visszafelé ne siess."
+  ],
+  "extra": [
+   "Túl vagy a célon, remek.",
+   "Ez már ráadás.",
+   "Folytasd, amíg jó a technikád."
+  ],
+  "idle": [
+   "Folytasd, ha készen állsz.",
+   "Egy levegő, aztán még egy."
+  ],
+  "hold": [
+   "Nagyon jó, maradj mozdulatlan.",
+   "Tarts ki, jól megy.",
+   "Még egy kicsit, menni fog."
+  ],
+  "rest": [
+   "Jó sorozat. Most pihenj.",
+   "Sorozat kész. Fújd ki magad.",
+   "Szép. Igyál egy kis vizet, és pihenj."
+  ],
+  "rest_soon": [
+   "Még tíz másodperc, készülj."
+  ],
+  "set_go": [
+   "Következő sorozat. Foglald el a helyed.",
+   "Vége a pihenőnek. Készülj fel."
+  ],
+  "last_set": [
+   "Utolsó sorozat. Adj bele mindent.",
+   "Ez az utolsó sorozat, gyerünk."
+  ],
+  "exercise_done": [
+   "Szép munka, ez a gyakorlat kész.",
+   "Minden sorozat megvan, szép munka."
+  ],
+  "workout_done": [
+   "Gratulálok, kész az edzés. Fantasztikus munka."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Nem mész elég mélyre",
+   "why": "Kimarad az a rész, ahol az izom nyúlik.",
+   "cue": "Menj egy kicsit lejjebb."
+  },
+  "partial_top": {
+   "what": "Túl korán megállsz",
+   "why": "Az izom nem feszül meg teljesen.",
+   "cue": "Fejezd be a mozdulatot."
+  },
+  "partial_pull": {
+   "what": "Nem húzod elég messzire",
+   "why": "A lapockáid nem közelednek egymáshoz.",
+   "cue": "Húzd egy kicsit tovább."
+  },
+  "heel_not_low": {
+   "what": "A sarkad nem megy elég mélyre",
+   "why": "A vádli nem nyúlik, pedig ez a rész a legfontosabb.",
+   "cue": "Engedd lejjebb a sarkad."
+  },
+  "no_full_stretch": {
+   "what": "Nem mész vissza teljesen",
+   "why": "Kimarad az a rész, ahol az izom nyúlik.",
+   "cue": "Menj vissza, amíg a karod egyenes nem lesz."
+  },
+  "arms_not_straight": {
+   "what": "Nem nyúlik ki a karod",
+   "why": "Kimarad a mozgás legnehezebb része.",
+   "cue": "Nyújtsd ki teljesen a karod."
+  },
+  "hips_not_open": {
+   "what": "A csípőd nem nyúlik ki teljesen",
+   "why": "A farizom nem feszül meg teljesen.",
+   "cue": "Told tovább a csípőd, és feszítsd meg a farizmod."
+  },
+  "knee_drive_short": {
+   "what": "A térded nem jön elég közel",
+   "why": "A hasad csak a munka felét végzi.",
+   "cue": "Húzd a térded közelebb a mellkasodhoz."
+  },
+  "holds_too_high": {
+   "what": "Túl magasan maradsz",
+   "why": "A combod kevesebbet dolgozik.",
+   "cue": "Ereszkedj egy kicsit lejjebb."
+  },
+  "drops_fast": {
+   "what": "Túl gyorsan mész vissza",
+   "why": "Az izmaid pihennek, az ízületeid kapják az ütést.",
+   "cue": "Visszafelé lassíts."
+  },
+  "rushes": {
+   "what": "Túl gyorsan mozogsz",
+   "why": "A lendület dolgozik az izmaid helyett.",
+   "cue": "Lassíts, és irányítsd a mozgást."
+  },
+  "no_pause": {
+   "what": "Nem tartasz szünetet",
+   "why": "Az izom nem feszül meg teljesen.",
+   "cue": "A végén állj meg egy pillanatra."
+  },
+  "bounces": {
+   "what": "A rúd visszapattan a mellkasodról",
+   "why": "Elveszíted az irányítást, és a bordáid kapják az ütést.",
+   "cue": "Tarts rövid szünetet a mellkasodon."
+  },
+  "hips_sag": {
+   "what": "Leesik a csípőd",
+   "why": "A has helyett a derekad tartja a terhet.",
+   "cue": "Feszítsd meg a hasad, és emeld meg a csípőd."
+  },
+  "hips_high": {
+   "what": "Túl magasan van a csípőd",
+   "why": "A has és a mell kevesebbet dolgozik.",
+   "cue": "Engedd le a csípőd egy vonalba."
+  },
+  "hips_drop": {
+   "what": "Süllyed a csípőd",
+   "why": "A teher a válladról a melledre kerül.",
+   "cue": "Tartsd magasan a csípőd."
+  },
+  "body_breaks": {
+   "what": "A tested megtörik a csípőnél",
+   "why": "A csípőd lendül, ahelyett hogy a hátad húzna.",
+   "cue": "Mozgasd a tested egyben."
+  },
+  "torso_swings": {
+   "what": "Lendíted a törzsed",
+   "why": "A lendület emeli a súlyt, és a derekad terhelődik.",
+   "cue": "Tartsd mozdulatlanul a tested. Ha kell, vegyél kevesebb súlyt."
+  },
+  "torso_rises": {
+   "what": "Felemelkedik a törzsed",
+   "why": "A láb és a derék veszi át a munkát.",
+   "cue": "Tartsd ugyanazt a törzsszöget."
+  },
+  "torso_turns": {
+   "what": "Elfordul a tested",
+   "why": "A fordulás helyettesíti az izom munkáját.",
+   "cue": "Tartsd egyenesen a mellkasod és a csípőd."
+  },
+  "leans_back": {
+   "what": "Hátradőlsz",
+   "why": "A derekad összenyomódik.",
+   "cue": "Feszítsd meg a farizmod és a hasad, és állj egyenesen."
+  },
+  "leans_sideways": {
+   "what": "Oldalra dőlsz",
+   "why": "A hátad egyik oldala viszi a terhet.",
+   "cue": "Tartsd egy magasságban a vállad."
+  },
+  "chest_drops": {
+   "what": "Előreesik a mellkasod",
+   "why": "A teher a derekadra kerül.",
+   "cue": "Tartsd fent a mellkasod."
+  },
+  "hips_rise_first": {
+   "what": "A csípőd emelkedik először",
+   "why": "A hátadnak egyedül kell emelnie a súlyt.",
+   "cue": "Egyszerre emeld a mellkasod és a csípőd."
+  },
+  "overextends_top": {
+   "what": "Fent hátradőlsz",
+   "why": "A derekad összenyomódik.",
+   "cue": "Csak állj egyenesen. Ne dőlj hátra."
+  },
+  "lifts_too_high": {
+   "what": "Túl magasra emelsz",
+   "why": "A derekad összenyomódik.",
+   "cue": "Emeld alacsonyabbra, irányítva."
+  },
+  "hips_lift": {
+   "what": "A csípőd elemelkedik a párnáról",
+   "why": "A derekad homorít, és viszi a terhet.",
+   "cue": "Nyomd a csípőd a párnába."
+  },
+  "hips_move": {
+   "what": "Mozog a csípőd",
+   "why": "A csípőd végzi a hasad munkáját.",
+   "cue": "Tartsd mozdulatlanul a csípőd, és gördítsd össze a hasad."
+  },
+  "leaves_pad": {
+   "what": "Elemelkedsz a párnáról",
+   "why": "Elveszíted a támaszt, és a derekad segít be.",
+   "cue": "Maradj a párnához nyomva."
+  },
+  "hip_bends": {
+   "what": "Behajlik a csípőd",
+   "why": "A hasad elveszíti a feszülést.",
+   "cue": "Tartsd a tested egy vonalban."
+  },
+  "back_off_wall": {
+   "what": "A hátad elválik a faltól",
+   "why": "Elveszíted a támaszt.",
+   "cue": "Nyomd a hátad a falhoz."
+  },
+  "back_rounds": {
+   "what": "Begörbül a hátad",
+   "why": "Nő a gerinc terhelése.",
+   "cue": "Állj meg, vegyél kevesebb súlyt, és egyenesítsd ki a hátad."
+  },
+  "back_arches": {
+   "what": "Homorít a derekad",
+   "why": "A derekad viszi a terhet.",
+   "cue": "Feszítsd meg a hasad, és húzd le a bordáid."
+  },
+  "low_back_lifts": {
+   "what": "A derekad elemelkedik a padlóról",
+   "why": "A csípőizmok húzzák a gerincet.",
+   "cue": "Nyomd le a derekad, és tartsd feljebb a lábad."
+  },
+  "pelvis_tucks": {
+   "what": "A csípőd felgördül a párnáról",
+   "why": "A derekad teher alatt görbül.",
+   "cue": "Ne menj ilyen mélyre."
+  },
+  "elbows_flare": {
+   "what": "Kifelé áll a könyököd",
+   "why": "A vállad többet visel.",
+   "cue": "Hozd közelebb a könyököd a testedhez."
+  },
+  "elbows_drop": {
+   "what": "Leesik a könyököd",
+   "why": "Sima evezés lesz belőle.",
+   "cue": "Tartsd a könyököd vállmagasságban."
+  },
+  "elbow_bends": {
+   "what": "Változik a könyököd szöge",
+   "why": "A karod veszi át a munkát.",
+   "cue": "Tartsd ugyanazt a könyökhajlást."
+  },
+  "elbow_drifts": {
+   "what": "Mozog a felkarod",
+   "why": "A vállad veszi át a munkát.",
+   "cue": "Tartsd mozdulatlanul a felkarod."
+  },
+  "arm_leaves_pad": {
+   "what": "A felkarod elemelkedik a párnáról",
+   "why": "A váll és a hát segít be.",
+   "cue": "Nyomd a felkarod a párnába."
+  },
+  "arms_bend": {
+   "what": "Behajlik a karod",
+   "why": "A csuklyásizom helyett a bicepsz húz.",
+   "cue": "Tartsd egyenesen a karod."
+  },
+  "shrugs": {
+   "what": "Felhúzod a vállad",
+   "why": "A nyakizmok veszik át a munkát.",
+   "cue": "Engedd le a vállad, távol a füledtől."
+  },
+  "above_shoulder": {
+   "what": "Vállmagasság fölé emelsz",
+   "why": "Kevesebb hely marad a vállízületben.",
+   "cue": "Állj meg vállmagasságban."
+  },
+  "hand_above_elbow": {
+   "what": "A kezed magasabban van, mint a könyököd",
+   "why": "A teher a váll elejére kerül.",
+   "cue": "A könyököd vezesse a mozgást."
+  },
+  "shoulder_too_deep": {
+   "what": "Túl mélyre mész",
+   "why": "A váll eleje túlságosan megnyúlik.",
+   "cue": "Ne menj ilyen mélyre."
+  },
+  "arms_too_far_back": {
+   "what": "A karod túl hátra megy",
+   "why": "A váll eleje túlságosan megnyúlik.",
+   "cue": "Állj meg vállmagasságban."
+  },
+  "uneven_arms": {
+   "what": "A karjaid nem egyformán mozognak",
+   "why": "Az egyik oldal többet dolgozik.",
+   "cue": "Mozgasd egyszerre a két karod."
+  },
+  "support_arm_bends": {
+   "what": "Behajlik a támasztó karod",
+   "why": "Sima fekvőtámasz lesz belőle.",
+   "cue": "Nyújtsd ki a másik karod."
+  },
+  "hands_too_far_up": {
+   "what": "A kezed túl elöl van",
+   "why": "A váll és a csukló terhelődik.",
+   "cue": "Tedd a kezed a mellkasod alá."
+  },
+  "hands_too_narrow": {
+   "what": "A kezeid túl közel vannak",
+   "why": "A csukló és a könyök terhelődik.",
+   "cue": "Tedd a kezed vállszélességbe."
+  },
+  "shoulders_behind_hands": {
+   "what": "A vállad nincs a kezed fölött",
+   "why": "A vállad kevesebb terhelést kap.",
+   "cue": "Vidd a vállad a kezed fölé."
+  },
+  "pulls_too_high": {
+   "what": "Túl magasra húzod",
+   "why": "A hátad helyett a nyakad és a karod dolgozik.",
+   "cue": "Húzd a könyököd a csípőd felé."
+  },
+  "bar_too_high": {
+   "what": "A rúd túl magasan ér a mellhez",
+   "why": "A váll eleje terhelődik.",
+   "cue": "A mellkas alsó részére engedd a rudat."
+  },
+  "bar_drifts": {
+   "what": "A súly eltávolodik a testedtől",
+   "why": "Nő a hát és a váll terhelése.",
+   "cue": "Tartsd közel a súlyt a testedhez."
+  },
+  "behind_neck": {
+   "what": "A tarkód mögé húzod",
+   "why": "A váll és a nyak veszélyben van.",
+   "cue": "A mellkasod felső részéhez húzd, elöl."
+  },
+  "arms_swing": {
+   "what": "Lendíted a karod",
+   "why": "A karod ad lendületet, a hasad pihen.",
+   "cue": "Tartsd mozdulatlanul a karod."
+  },
+  "arms_only": {
+   "what": "Csak a karod mozog",
+   "why": "A ferde hasizom nem dolgozik.",
+   "cue": "A vállad is fordítsd el."
+  },
+  "rotation_missing": {
+   "what": "Nem fordítod el teljesen",
+   "why": "A váll egy része nem dolgozik.",
+   "cue": "Fordítsd el teljesen a kezed."
+  },
+  "rolls_shoulders": {
+   "what": "Körzöl a válladdal",
+   "why": "Az ízület haszon nélkül kopik.",
+   "cue": "Egyenesen felfelé emeld."
+  },
+  "shoulders_forward": {
+   "what": "Előreesik a vállad",
+   "why": "A mell és a felső hát elveszíti a feszülést.",
+   "cue": "Emeld meg a mellkasod, és tartsd hátul a vállad."
+  },
+  "wrist_bends": {
+   "what": "Hátrahajlik a csuklód",
+   "why": "A csuklód terhelődik.",
+   "cue": "Tartsd egyenesen a csuklód."
+  },
+  "forearm_tilts": {
+   "what": "A könyököd nincs a csuklód alatt",
+   "why": "A súly oldalra húzza a könyököt és a vállat.",
+   "cue": "Tartsd a könyököd a csuklód alatt."
+  },
+  "forearm_lifts": {
+   "what": "Felemelkedik az alkarod",
+   "why": "A felkarod segít be.",
+   "cue": "Tartsd lent az alkarod."
+  },
+  "hands_touch_floor": {
+   "what": "A kezed a padlóhoz ér",
+   "why": "Az izmok pihenni tudnak.",
+   "cue": "Tartsd a kezed a padló fölött."
+  },
+  "weights_clash": {
+   "what": "Összekoccannak a súlyzók",
+   "why": "Elveszítheted az irányítást.",
+   "cue": "Állj meg közvetlenül az érintés előtt."
+  },
+  "weak_pinch": {
+   "what": "A tenyereddel tartod",
+   "why": "Az ujjaid nem dolgoznak.",
+   "cue": "Az ujjbegyeiddel szorítsd, és minden ujjad használd."
+  },
+  "neck_off_line": {
+   "what": "A fejed nincs egy vonalban",
+   "why": "A nyakad terhelődik.",
+   "cue": "Tartsd hosszúnak a nyakad, a hátaddal egy vonalban."
+  },
+  "pulls_neck": {
+   "what": "Húzod a nyakad",
+   "why": "A nyakad terhelődik.",
+   "cue": "Hagyj helyet az állad és a mellkasod között."
+  },
+  "knees_cave": {
+   "what": "Befelé dől a térded",
+   "why": "A térdízület oldalról terhelődik.",
+   "cue": "Nyomd kifelé a térdeid, a lábujjak irányába."
+  },
+  "knee_caves": {
+   "what": "Befelé dől a térded",
+   "why": "A térdízület oldalról terhelődik.",
+   "cue": "Tartsd a térded a lábujjak irányában."
+  },
+  "knees_past_toes": {
+   "what": "A térded túl elöl van",
+   "why": "Nő a nyomás a térd elején.",
+   "cue": "Tedd kicsit előrébb a lábfejed."
+  },
+  "knee_locks": {
+   "what": "Kifeszíted a térded",
+   "why": "A teher az izomról az ízületre kerül.",
+   "cue": "Hagyd enyhén hajlítva a térded."
+  },
+  "knee_angle_changes": {
+   "what": "Túlságosan behajlik a térded",
+   "why": "Guggolás lesz belőle.",
+   "cue": "Tartsd mozdulatlanul a térded, és told hátra a csípőd."
+  },
+  "knees_bend": {
+   "what": "Behajlik a térded",
+   "why": "A combod veszi át a munkát.",
+   "cue": "Tartsd egyenesen a lábad."
+  },
+  "support_leg_bends": {
+   "what": "Behajlik a másik lábad",
+   "why": "Elveszíted a nyújtást és az egyensúlyt.",
+   "cue": "Tartsd egyenesen a másik lábad."
+  },
+  "heels_lift": {
+   "what": "Felemelkedik a sarkad",
+   "why": "Előredőlsz, és a térded terhelődik.",
+   "cue": "Nyomd a sarkad a padlóba."
+  },
+  "stiff_landing": {
+   "what": "Merev lábbal érkezel",
+   "why": "Az ízületeid kapják az ütést.",
+   "cue": "Hajlítsd be a térded, és érkezz puhán."
+  },
+  "step_length_off": {
+   "what": "Nem jó a lépés hossza",
+   "why": "A rövid lépés a térdet, a hosszú az ágyékot terheli.",
+   "cue": "Igazíts a lépésen."
+  },
+  "stance_too_wide": {
+   "what": "Túl széles a terpeszed",
+   "why": "Az ágyék és a csípő terhelődik.",
+   "cue": "Tedd kicsit közelebb egymáshoz a lábaid."
+  },
+  "kicks_too_big": {
+   "what": "Túl nagyot rúgsz",
+   "why": "A derekad mozogni kezd.",
+   "cue": "Végezz kisebb mozdulatokat."
+  },
+  "hips_far_from_bench": {
+   "what": "A csípőd eltávolodik a padtól",
+   "why": "A vállad hátrafelé kényszerül.",
+   "cue": "Maradj közel a padhoz."
+  },
+  "no_hip_curl": {
+   "what": "Csak a lábad mozog",
+   "why": "A csípőizmok végzik a hasad munkáját.",
+   "cue": "Fent gördítsd fel a csípőd."
+  },
+  "step_too_crossed": {
+   "what": "Túl messzire keresztezed a lábad",
+   "why": "A térd és a csípő csavarodik.",
+   "cue": "Keresztezd egy kicsit kevésbé."
+  },
+  "feet_too_early": {
+   "what": "Túl korán mozdul a lábad",
+   "why": "A súly a válladra kerül, mielőtt a karod kész lenne.",
+   "cue": "Előbb nyomd ki, aztán lépj."
+  },
+  "lifts_with_back": {
+   "what": "A hátaddal emelsz",
+   "why": "A derekad hirtelen terhelést kap.",
+   "cue": "Hajlítsd be a térded, és a lábaddal emelj."
+  },
+  "too_heavy": {
+   "what": "Túl nagy a súly",
+   "why": "A könyök külső oldalán lévő ín terhelődik.",
+   "cue": "Válassz kisebb súlyt."
+  }
+ },
+ "exercises": {}
+}

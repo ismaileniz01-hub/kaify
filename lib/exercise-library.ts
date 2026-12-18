@@ -22,6 +22,8 @@ export const HOME_EXERCISE_GROUPS: ExerciseGroup[] = [
   {
     id: "chest",
     exercises: [
+      { key: "library.ex.home.knee_pushups" },
+      { key: "library.ex.home.push_ups" },
       { key: "library.ex.home.wide_grip_pushups" },
       { key: "library.ex.home.diamond_pushups" },
       { key: "library.ex.home.decline_pushups" },
@@ -52,6 +54,7 @@ export const HOME_EXERCISE_GROUPS: ExerciseGroup[] = [
   {
     id: "legs",
     exercises: [
+      { key: "library.ex.home.bodyweight_squat" },
       { key: "library.ex.home.wall_sit" },
       { key: "library.ex.home.jump_squats" },
       { key: "library.ex.home.curtsy_lunges" },
@@ -85,6 +88,7 @@ export const GYM_EXERCISE_GROUPS: ExerciseGroup[] = [
     id: "chest",
     exercises: [
       { key: "library.ex.gym.bench_press" },
+      { key: "library.ex.gym.dumbbell_bench_press" },
       { key: "library.ex.gym.incline_bench_press" },
       { key: "library.ex.gym.incline_dumbbell_bench_press" },
       { key: "library.ex.gym.decline_bench_press" },
@@ -100,6 +104,7 @@ export const GYM_EXERCISE_GROUPS: ExerciseGroup[] = [
     exercises: [
       { key: "library.ex.gym.deadlift" },
       { key: "library.ex.gym.pull_up" },
+      { key: "library.ex.gym.assisted_pull_up" },
       { key: "library.ex.gym.lat_pulldown" },
       { key: "library.ex.gym.bent_over_row" },
       { key: "library.ex.gym.wide_grip_row" },
@@ -142,12 +147,15 @@ export const GYM_EXERCISE_GROUPS: ExerciseGroup[] = [
   {
     id: "legs",
     exercises: [
+      { key: "library.ex.gym.goblet_squat" },
       { key: "library.ex.gym.barbell_squat" },
       { key: "library.ex.gym.leg_press" },
       { key: "library.ex.gym.lunge" },
+      { key: "library.ex.gym.step_up" },
       { key: "library.ex.gym.leg_extension" },
       { key: "library.ex.gym.leg_curl" },
       { key: "library.ex.gym.romanian_deadlift" },
+      { key: "library.ex.gym.dumbbell_romanian_deadlift" },
       { key: "library.ex.gym.sumo_deadlift" },
       { key: "library.ex.gym.hip_thrust" },
       { key: "library.ex.gym.cable_glute_kickback" },

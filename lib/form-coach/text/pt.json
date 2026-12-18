@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Preparação",
+  "movement": "Movimento",
+  "good_rep": "Uma boa repetição",
+  "breathing": "Respiração",
+  "tempo": "Ritmo",
+  "main_muscles": "Músculos principais",
+  "helper_muscles": "Músculos auxiliares",
+  "mistakes": "Erros comuns",
+  "safety": "Segurança",
+  "easier": "Mais fácil",
+  "harder": "Mais difícil",
+  "rules": "Regras para todos os exercícios",
+  "not_checked": "A câmera não consegue verificar estes pontos. Preste atenção neles você mesmo.",
+  "cam_start": "Verificar minha forma com a câmera",
+  "timer_start": "Iniciar o cronômetro",
+  "cam_trial": "Esta é uma versão de teste e pode errar. Se algo doer, pare, não importa o que o app diga.",
+  "cam_private": "O vídeo fica no seu aparelho. Ele não é gravado nem enviado.",
+  "cam_download": "Na primeira vez são baixados cerca de 15 MB.",
+  "start": "Começar",
+  "finish": "Terminar série",
+  "close": "Fechar",
+  "reps": "Repetições",
+  "time": "Tempo",
+  "clean_reps": "Repetições limpas",
+  "sound_on": "Som ligado",
+  "sound_off": "Som desligado",
+  "switch_camera": "Trocar câmera",
+  "loading": "Preparando a câmera",
+  "result": "Sua série",
+  "again": "Fazer outra série",
+  "use_reps": "Usar estas repetições",
+  "no_issues": "Nenhum erro visto nos pontos que a câmera pôde verificar.",
+  "no_permission": "O acesso à câmera está desligado. Permita nas configurações e tente de novo.",
+  "no_camera": "Não foi possível abrir a câmera. Feche outros apps que a usam e tente de novo.",
+  "load_failed": "A verificação não pôde começar. Confira sua conexão e tente de novo.",
+  "cam_red": "Erros pequenos brilham em amarelo, os grandes em vermelho. Você também ouve como corrigir.",
+  "rest": "Descanso",
+  "exact": "Acompanhamento mais preciso",
+  "exact_hint": "Segue suas articulações com mais firmeza. Baixa 31 MB, então use Wi-Fi.",
+  "angle_elbow": "Ângulo do cotovelo",
+  "angle_shoulder": "Ângulo do ombro",
+  "angle_hip": "Ângulo do quadril",
+  "angle_knee": "Ângulo do joelho",
+  "set_of": "Série {n}/{m}",
+  "next_set": "Próxima série",
+  "next_exercise": "Próximo exercício",
+  "finish_exercise": "Terminar exercício",
+  "finish_workout": "Terminar treino",
+  "finish_anyway": "Faltam séries. Terminar mesmo assim",
+  "begin_exercise": "Começar",
+  "resume": "Continuar",
+  "swap": "Trocar",
+  "instead_of": "Planejado: {name}",
+  "by_hand": "Fazer sem a câmera",
+  "by_camera": "Fazer com a câmera",
+  "set_done": "Série feita",
+  "start_now": "Começar agora",
+  "more_rest": "+15 s",
+  "auto_next": "A próxima série começa sozinha depois do descanso.",
+  "weight": "Peso (kg)",
+  "more": "Mais",
+  "less": "Menos",
+  "congrats": "Muito bem!",
+  "all_sets": "Você terminou todas as séries.",
+  "sets": "Séries",
+  "total_weight": "Peso total",
+  "best": "Seu melhor exercício",
+  "improve": "Para a próxima vez",
+  "verdict_perfect": "Um ótimo treino",
+  "verdict_strong": "Um treino forte",
+  "verdict_good": "Bom trabalho",
+  "verdict_started": "Começar também conta",
+  "verdict_perfect_why": "Você terminou todas as séries com repetições limpas.",
+  "verdict_strong_why": "Você terminou todas as séries. O próximo passo são repetições mais limpas.",
+  "verdict_good_why": "Você fez a maior parte do treino.",
+  "verdict_started_why": "Hoje foi curto. Da próxima vez, tente uma série a mais.",
+  "sending": "Enviando o resumo para Alex",
+  "sent": "Alex já tem o resumo do seu treino.",
+  "send_failed": "O resumo não foi salvo. Confira sua conexão e tente de novo.",
+  "retry": "Tentar de novo",
+  "ask_alex": "Falar com Alex",
+  "done": "Pronto",
+  "kept": "Seu treino fica neste aparelho. Você pode continuar mais tarde hoje.",
+  "from_here": "Daqui consigo verificar {n} de {m} pontos.",
+  "alex_draft": "Terminei meu treino. Como foi e o que devo mudar da próxima vez?",
+  "cam_summary": "Depois do treino, Alex recebe só um resumo curto: séries, repetições, peso e o que corrigir.",
+  "any_place": "Outro lugar também serve. Se eu não conseguir ver você, eu aviso.",
+  "replay_wrong": "Foi assim que você fez.",
+  "replay_best": "Sua repetição mais limpa.",
+  "replay_note": "É um desenho, não um vídeo.",
+  "one_side": "Coloque-o do lado do braço que trabalha.",
+  "locked": "Só sigo você",
+  "gentle": "Pequena correção",
+  "firm": "Cuidado",
+  "auto_translated": "Este texto foi traduzido automaticamente."
+ },
+ "rules": {
+  "warm_up": "Faça antes 1-2 séries de aquecimento com peso leve.",
+  "weight": "Escolha um peso que permita manter a boa forma até a última repetição.",
+  "range": "Use a maior amplitude de movimento que você consegue controlar.",
+  "pain": "Pare na hora se sentir dor aguda, dormência, tontura ou dor no peito.",
+  "pressure": "Se você tem pressão alta ou problema no coração, nunca prenda a respiração e fale antes com seu médico."
+ },
+ "breath": {
+  "push": "Solte o ar ao empurrar e puxe o ar ao voltar.",
+  "pull": "Solte o ar ao puxar o peso e inspire ao voltar.",
+  "effort": "Solte o ar na parte difícil e inspire ao voltar.",
+  "steady": "Respire de forma constante. Não prenda a respiração.",
+  "brace": "Inspire e contraia a barriga antes da repetição. Solte o ar depois do ponto mais difícil."
+ },
+ "tempo": {
+  "controlled": "1-2 segundos na parte difícil, 2-3 segundos para voltar.",
+  "jump": "Suba rápido, aterrisse suave. Recupere o equilíbrio antes da próxima repetição.",
+  "hold": "Fique parado. Termine quando a forma se perder.",
+  "slow": "Devagar e sem parar, 4-6 segundos por repetição.",
+  "rhythm": "O mais rápido que puder, com o quadril e as costas parados.",
+  "walk": "Passos curtos e iguais. Sem pressa.",
+  "climb": "Pare depois de cada passo e encontre o equilíbrio."
+ },
+ "view": {
+  "side": "Coloque o celular ao seu lado, na altura do quadril, a 2-3 metros.",
+  "front": "Coloque o celular à sua frente, na altura do peito, a 2-3 metros.",
+  "diagonal": "Coloque o celular na diagonal à sua frente, na altura do quadril, a 2-3 metros.",
+  "back": "Coloque o celular atrás de você, na altura do peito, a 2-3 metros.",
+  "head": "Coloque o celular atrás da sua cabeça, um pouco acima do banco, a 2 metros.",
+  "above": "Coloque o celular em um lugar alto, apontado para baixo na sua direção."
+ },
+ "level": {
+  "full": "Conta suas repetições e verifica sua forma.",
+  "partial": "Conta suas repetições e verifica parte da sua forma.",
+  "count": "Conta suas repetições e verifica amplitude e velocidade. O equipamento esconde o resto do corpo.",
+  "timer": "Só marca o tempo. A câmera não consegue avaliar este exercício."
+ },
+ "status": {
+  "step_back": "Dê uns passos para trás até o corpo inteiro aparecer.",
+  "too_dark": "Está escuro demais. Acenda mais luz.",
+  "one_person": "Sigo só você. Se escolhi outra pessoa, toque em você na tela.",
+  "hold_still": "Fique parado na posição inicial.",
+  "begin": "Pronto. Pode começar.",
+  "lost": "Não vejo você bem. A contagem está pausada.",
+  "fixed": "Corrigido. Continue assim.",
+  "last_two": "Mais duas repetições.",
+  "target": "Meta alcançada. Você pode terminar a série.",
+  "move": "Não vejo você bem daqui. Mude o celular ou você de lugar."
+ },
+ "advice": {
+  "stop_and_check": "Pare aqui. Corrija a forma antes da próxima série.",
+  "lighten": "Use menos peso na próxima série.",
+  "fix_one_thing": "Mantenha o peso e trabalhe só neste ponto na próxima série.",
+  "keep": "Boa série. Faça a próxima do mesmo jeito.",
+  "progress": "Série limpa. A próxima pode ser um pouco mais difícil.",
+  "not_enough_data": "A câmera não viu o bastante para avaliar esta série."
+ },
+ "muscle": {
+  "chest": "Peito",
+  "upper_chest": "Peito superior",
+  "lower_chest": "Peito inferior",
+  "front_delts": "Ombros, parte da frente",
+  "side_delts": "Ombros, parte lateral",
+  "rear_delts": "Ombros, parte de trás",
+  "shoulders": "Ombros",
+  "rotator_cuff": "Manguito rotador",
+  "triceps": "Tríceps",
+  "biceps": "Bíceps",
+  "forearms": "Antebraços",
+  "grip": "Pegada",
+  "lats": "Dorsais",
+  "mid_back": "Meio das costas",
+  "upper_back": "Parte alta das costas",
+  "traps": "Trapézio",
+  "lower_back": "Lombar",
+  "abs": "Abdômen",
+  "obliques": "Oblíquos",
+  "glutes": "Glúteos",
+  "side_glutes": "Lateral do quadril",
+  "quads": "Frente das coxas",
+  "hamstrings": "Parte de trás das coxas",
+  "inner_thighs": "Parte interna das coxas",
+  "hip_flexors": "Flexores do quadril",
+  "calves": "Panturrilhas",
+  "deep_calves": "Panturrilha profunda (sóleo)",
+  "heart_lungs": "Coração e pulmões",
+  "stabilizers": "Músculos do equilíbrio"
+ },
+ "talk": {
+  "good": [
+   "Muito bem, assim mesmo.",
+   "Repetição limpa, continue.",
+   "Sua forma está boa.",
+   "Ótimo ritmo.",
+   "É isso aí."
+  ],
+  "push": [
+   "Vamos, você consegue.",
+   "Não pare, está quase.",
+   "Você tem força, continue.",
+   "Mais uma, vamos."
+  ],
+  "grind": [
+   "Estou vendo que ficou difícil. Termine essa.",
+   "Mais devagar, mas com controle. Continue.",
+   "É agora que conta. Não pare."
+  ],
+  "half": [
+   "Metade feita, continue assim.",
+   "Você está na metade."
+  ],
+  "posture": [
+   "Mantenha a postura e contraia a barriga.",
+   "Continue respirando, não prenda o ar.",
+   "Ombros relaxados.",
+   "Sem pressa na volta."
+  ],
+  "extra": [
+   "Você passou da meta, ótimo.",
+   "Essa é bônus.",
+   "Continue enquanto a forma aguentar."
+  ],
+  "idle": [
+   "Continue quando quiser.",
+   "Respire e faça mais uma."
+  ],
+  "hold": [
+   "Muito bem, fique assim.",
+   "Aguente, está indo bem.",
+   "Mais um pouco, você consegue."
+  ],
+  "rest": [
+   "Boa série. Agora descanse.",
+   "Série feita. Recupere o fôlego.",
+   "Boa. Beba água e descanse."
+  ],
+  "rest_soon": [
+   "Faltam dez segundos, prepare-se."
+  ],
+  "set_go": [
+   "Próxima série. Vá para o seu lugar.",
+   "O descanso acabou. Fique em posição."
+  ],
+  "last_set": [
+   "Última série. Dê tudo.",
+   "Esta é a última série, vamos."
+  ],
+  "exercise_done": [
+   "Muito bem, este exercício acabou.",
+   "Todas as séries feitas, muito bem."
+  ],
+  "workout_done": [
+   "Muito bem, o treino acabou. Ótimo trabalho."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Você não desce o bastante",
+   "why": "Falta a parte em que o músculo alonga.",
+   "cue": "Desça um pouco mais."
+  },
+  "partial_top": {
+   "what": "Você para cedo demais",
+   "why": "O músculo não contrai por completo.",
+   "cue": "Termine o movimento."
+  },
+  "partial_pull": {
+   "what": "Você não puxa até o fim",
+   "why": "As escápulas não se aproximam.",
+   "cue": "Puxe um pouco mais."
+  },
+  "heel_not_low": {
+   "what": "Os calcanhares não descem o bastante",
+   "why": "A panturrilha não alonga, e essa é a parte mais importante.",
+   "cue": "Desça mais os calcanhares."
+  },
+  "no_full_stretch": {
+   "what": "Você não volta até o fim",
+   "why": "Falta a parte em que o músculo alonga.",
+   "cue": "Volte até esticar os braços."
+  },
+  "arms_not_straight": {
+   "what": "Seus braços não esticam",
+   "why": "Falta a parte mais difícil do movimento.",
+   "cue": "Estique os braços por completo."
+  },
+  "hips_not_open": {
+   "what": "Seu quadril não abre por completo",
+   "why": "Os glúteos não contraem por completo.",
+   "cue": "Empurre mais o quadril e aperte os glúteos."
+  },
+  "knee_drive_short": {
+   "what": "O joelho não vem à frente o bastante",
+   "why": "O abdômen faz só metade do trabalho.",
+   "cue": "Traga o joelho mais perto do peito."
+  },
+  "holds_too_high": {
+   "what": "Você está alto demais",
+   "why": "As coxas recebem menos carga.",
+   "cue": "Desça um pouco mais."
+  },
+  "drops_fast": {
+   "what": "Você volta rápido demais",
+   "why": "Os músculos descansam e as articulações recebem a carga.",
+   "cue": "Volte mais devagar."
+  },
+  "rushes": {
+   "what": "Você se move rápido demais",
+   "why": "O impulso trabalha no lugar dos músculos.",
+   "cue": "Mais devagar e com controle."
+  },
+  "no_pause": {
+   "what": "Você não faz a pausa",
+   "why": "O músculo não contrai por completo.",
+   "cue": "Faça uma pausa curta no final."
+  },
+  "bounces": {
+   "what": "Você quica a barra no peito",
+   "why": "Você perde o controle e as costelas recebem o impacto.",
+   "cue": "Pare um instante no peito."
+  },
+  "hips_sag": {
+   "what": "Seu quadril está caindo",
+   "why": "A lombar recebe a carga no lugar do abdômen.",
+   "cue": "Contraia a barriga e suba o quadril."
+  },
+  "hips_high": {
+   "what": "Seu quadril está alto demais",
+   "why": "Abdômen e peito trabalham menos.",
+   "cue": "Baixe o quadril até formar uma linha."
+  },
+  "hips_drop": {
+   "what": "Seu quadril está descendo",
+   "why": "A carga passa dos ombros para o peito.",
+   "cue": "Mantenha o quadril alto."
+  },
+  "body_breaks": {
+   "what": "Seu corpo dobra no quadril",
+   "why": "O quadril balança em vez de as costas puxarem.",
+   "cue": "Mova o corpo em bloco."
+  },
+  "torso_swings": {
+   "what": "Você balança o tronco",
+   "why": "O impulso levanta o peso e a lombar sofre.",
+   "cue": "Deixe o corpo parado. Use menos peso se precisar."
+  },
+  "torso_rises": {
+   "what": "Seu tronco está subindo",
+   "why": "As pernas e a lombar assumem o trabalho.",
+   "cue": "Mantenha a inclinação do tronco."
+  },
+  "torso_turns": {
+   "what": "Seu corpo gira",
+   "why": "A rotação substitui o trabalho do músculo.",
+   "cue": "Mantenha peito e quadril retos."
+  },
+  "leans_back": {
+   "what": "Você se inclina para trás",
+   "why": "A lombar é comprimida.",
+   "cue": "Contraia glúteos e barriga e fique ereto."
+  },
+  "leans_sideways": {
+   "what": "Você se inclina para o lado",
+   "why": "Um lado das costas recebe a carga.",
+   "cue": "Mantenha os ombros nivelados."
+  },
+  "chest_drops": {
+   "what": "Seu peito cai para a frente",
+   "why": "A carga vai para a lombar.",
+   "cue": "Mantenha o peito erguido."
+  },
+  "hips_rise_first": {
+   "what": "Seu quadril sobe primeiro",
+   "why": "As costas levantam o peso sozinhas.",
+   "cue": "Suba o peito e o quadril juntos."
+  },
+  "overextends_top": {
+   "what": "Você se inclina para trás no topo",
+   "why": "A lombar é comprimida.",
+   "cue": "Só fique ereto. Não vá para trás."
+  },
+  "lifts_too_high": {
+   "what": "Você sobe demais",
+   "why": "A lombar é comprimida.",
+   "cue": "Suba menos e com controle."
+  },
+  "hips_lift": {
+   "what": "Seu quadril sai do apoio",
+   "why": "A lombar arqueia e recebe a carga.",
+   "cue": "Pressione o quadril contra o apoio."
+  },
+  "hips_move": {
+   "what": "Seu quadril está se movendo",
+   "why": "O quadril faz o trabalho do abdômen.",
+   "cue": "Quadril parado, enrole a barriga."
+  },
+  "leaves_pad": {
+   "what": "Você se afasta do apoio",
+   "why": "Você perde o suporte e a lombar ajuda.",
+   "cue": "Fique encostado no apoio."
+  },
+  "hip_bends": {
+   "what": "Seu quadril dobra",
+   "why": "O abdômen perde a carga.",
+   "cue": "Mantenha o corpo em uma linha."
+  },
+  "back_off_wall": {
+   "what": "Suas costas saem da parede",
+   "why": "Você perde o apoio.",
+   "cue": "Encoste as costas na parede."
+  },
+  "back_rounds": {
+   "what": "Suas costas estão arredondadas",
+   "why": "A carga na coluna aumenta.",
+   "cue": "Pare, use menos peso e deixe as costas retas."
+  },
+  "back_arches": {
+   "what": "Sua lombar está arqueada",
+   "why": "A lombar recebe a carga.",
+   "cue": "Contraia a barriga e puxe as costelas para baixo."
+  },
+  "low_back_lifts": {
+   "what": "Sua lombar sai do chão",
+   "why": "Os músculos do quadril puxam a coluna.",
+   "cue": "Encoste a lombar no chão e suba as pernas."
+  },
+  "pelvis_tucks": {
+   "what": "Seu quadril descola do apoio",
+   "why": "A lombar arredonda sob carga.",
+   "cue": "Não desça tanto."
+  },
+  "elbows_flare": {
+   "what": "Seus cotovelos abrem para fora",
+   "why": "Os ombros recebem mais carga.",
+   "cue": "Aproxime os cotovelos do corpo."
+  },
+  "elbows_drop": {
+   "what": "Seus cotovelos caem",
+   "why": "Vira uma remada comum.",
+   "cue": "Mantenha os cotovelos na altura dos ombros."
+  },
+  "elbow_bends": {
+   "what": "O ângulo dos cotovelos muda",
+   "why": "Os braços assumem o trabalho.",
+   "cue": "Mantenha os cotovelos sempre na mesma dobra."
+  },
+  "elbow_drifts": {
+   "what": "Seus braços estão se movendo",
+   "why": "Os ombros assumem o trabalho.",
+   "cue": "Deixe a parte de cima dos braços parada."
+  },
+  "arm_leaves_pad": {
+   "what": "Seu braço sai do apoio",
+   "why": "Ombro e costas ajudam.",
+   "cue": "Pressione o braço contra o apoio."
+  },
+  "arms_bend": {
+   "what": "Seus braços dobram",
+   "why": "O bíceps puxa no lugar do trapézio.",
+   "cue": "Mantenha os braços esticados."
+  },
+  "shrugs": {
+   "what": "Seus ombros sobem até as orelhas",
+   "why": "Os músculos do pescoço assumem.",
+   "cue": "Baixe os ombros, longe das orelhas."
+  },
+  "above_shoulder": {
+   "what": "Você sobe acima dos ombros",
+   "why": "Sobra menos espaço na articulação do ombro.",
+   "cue": "Pare na altura dos ombros."
+  },
+  "hand_above_elbow": {
+   "what": "Suas mãos estão acima dos cotovelos",
+   "why": "A carga vai para a frente dos ombros.",
+   "cue": "Comece o movimento pelos cotovelos."
+  },
+  "shoulder_too_deep": {
+   "what": "Você desce demais",
+   "why": "A frente do ombro estica demais.",
+   "cue": "Não desça tanto."
+  },
+  "arms_too_far_back": {
+   "what": "Seus braços vão para trás demais",
+   "why": "A frente do ombro estica demais.",
+   "cue": "Pare na linha dos ombros."
+  },
+  "uneven_arms": {
+   "what": "Seus braços não estão iguais",
+   "why": "Um lado trabalha mais.",
+   "cue": "Mova os dois braços juntos."
+  },
+  "support_arm_bends": {
+   "what": "Seu braço de apoio dobra",
+   "why": "Vira uma flexão comum.",
+   "cue": "Estique o outro braço."
+  },
+  "hands_too_far_up": {
+   "what": "Suas mãos estão à frente demais",
+   "why": "Ombros e punhos sofrem.",
+   "cue": "Coloque as mãos embaixo do peito."
+  },
+  "hands_too_narrow": {
+   "what": "Suas mãos estão próximas demais",
+   "why": "Punhos e cotovelos sofrem.",
+   "cue": "Afaste as mãos até a largura dos ombros."
+  },
+  "shoulders_behind_hands": {
+   "what": "Seus ombros não estão acima das mãos",
+   "why": "Os ombros perdem a carga.",
+   "cue": "Leve os ombros para cima das mãos."
+  },
+  "pulls_too_high": {
+   "what": "Você puxa alto demais",
+   "why": "Pescoço e braços trabalham no lugar das costas.",
+   "cue": "Puxe os cotovelos em direção ao quadril."
+  },
+  "bar_too_high": {
+   "what": "A barra desce alto demais",
+   "why": "A frente dos ombros sofre.",
+   "cue": "Desça a barra até a parte baixa do peito."
+  },
+  "bar_drifts": {
+   "what": "O peso se afasta do corpo",
+   "why": "A carga nas costas e nos ombros aumenta.",
+   "cue": "Mantenha o peso perto do corpo."
+  },
+  "behind_neck": {
+   "what": "Você puxa atrás do pescoço",
+   "why": "Ombros e pescoço correm risco.",
+   "cue": "Puxe até o alto do peito, pela frente."
+  },
+  "arms_swing": {
+   "what": "Você balança os braços",
+   "why": "Os braços criam impulso e o abdômen descansa.",
+   "cue": "Deixe os braços parados."
+  },
+  "arms_only": {
+   "what": "Só os braços se movem",
+   "why": "Os oblíquos não trabalham.",
+   "cue": "Gire também os ombros."
+  },
+  "rotation_missing": {
+   "what": "Você não termina o giro",
+   "why": "Parte do ombro não trabalha.",
+   "cue": "Gire as mãos até o fim."
+  },
+  "rolls_shoulders": {
+   "what": "Você gira os ombros",
+   "why": "A articulação raspa sem nenhum benefício.",
+   "cue": "Suba em linha reta."
+  },
+  "shoulders_forward": {
+   "what": "Seus ombros caem para a frente",
+   "why": "Peito e costas perdem a tensão.",
+   "cue": "Erga o peito e leve os ombros para trás."
+  },
+  "wrist_bends": {
+   "what": "Seus punhos dobram para trás",
+   "why": "Os punhos sofrem.",
+   "cue": "Mantenha os punhos retos."
+  },
+  "forearm_tilts": {
+   "what": "Seus cotovelos não estão embaixo dos punhos",
+   "why": "A carga puxa cotovelos e ombros para o lado.",
+   "cue": "Mantenha os cotovelos embaixo dos punhos."
+  },
+  "forearm_lifts": {
+   "what": "Seu antebraço sobe",
+   "why": "O braço ajuda.",
+   "cue": "Deixe o antebraço apoiado."
+  },
+  "hands_touch_floor": {
+   "what": "Suas mãos tocam o chão",
+   "why": "Os músculos descansam.",
+   "cue": "Mantenha as mãos fora do chão."
+  },
+  "weights_clash": {
+   "what": "Os halteres batem um no outro",
+   "why": "Você pode perder o controle deles.",
+   "cue": "Pare um pouco antes de encostarem."
+  },
+  "weak_pinch": {
+   "what": "Você segura com a palma",
+   "why": "Os dedos e o polegar não trabalham.",
+   "cue": "Aperte com a ponta de todos os dedos."
+  },
+  "neck_off_line": {
+   "what": "Sua cabeça está fora da linha",
+   "why": "O pescoço sofre.",
+   "cue": "Pescoço longo, alinhado com as costas."
+  },
+  "pulls_neck": {
+   "what": "Você puxa o pescoço",
+   "why": "O pescoço sofre.",
+   "cue": "Deixe um espaço entre o queixo e o peito."
+  },
+  "knees_cave": {
+   "what": "Seus joelhos caem para dentro",
+   "why": "A articulação do joelho recebe carga lateral.",
+   "cue": "Leve os joelhos para fora, na linha dos pés."
+  },
+  "knee_caves": {
+   "what": "Seu joelho cai para dentro",
+   "why": "A articulação do joelho recebe carga lateral.",
+   "cue": "Mantenha o joelho na linha do pé."
+  },
+  "knees_past_toes": {
+   "what": "Seus joelhos estão à frente demais",
+   "why": "A frente dos joelhos recebe mais pressão.",
+   "cue": "Leve os pés um pouco à frente."
+  },
+  "knee_locks": {
+   "what": "Você trava os joelhos",
+   "why": "A carga passa dos músculos para a articulação.",
+   "cue": "Mantenha os joelhos levemente dobrados."
+  },
+  "knee_angle_changes": {
+   "what": "Seus joelhos dobram demais",
+   "why": "Vira um agachamento.",
+   "cue": "Joelhos parados, leve o quadril para trás."
+  },
+  "knees_bend": {
+   "what": "Seus joelhos dobram",
+   "why": "As coxas assumem o trabalho.",
+   "cue": "Mantenha as pernas esticadas."
+  },
+  "support_leg_bends": {
+   "what": "Sua outra perna dobra",
+   "why": "Você perde o alongamento e o equilíbrio.",
+   "cue": "Mantenha a outra perna esticada."
+  },
+  "heels_lift": {
+   "what": "Seus calcanhares sobem",
+   "why": "Você tomba para a frente e os joelhos recebem a carga.",
+   "cue": "Pressione os calcanhares no chão."
+  },
+  "stiff_landing": {
+   "what": "Você aterrissa com as pernas duras",
+   "why": "As articulações recebem o impacto.",
+   "cue": "Dobre os joelhos e aterrisse suave."
+  },
+  "step_length_off": {
+   "what": "O tamanho do passo não está certo",
+   "why": "Passo curto força o joelho, passo longo força a virilha.",
+   "cue": "Ajuste o passo."
+  },
+  "stance_too_wide": {
+   "what": "Seus pés estão afastados demais",
+   "why": "Virilha e quadril sofrem.",
+   "cue": "Aproxime um pouco os pés."
+  },
+  "kicks_too_big": {
+   "what": "Seus chutes são grandes demais",
+   "why": "A lombar começa a se mover.",
+   "cue": "Faça chutes menores."
+  },
+  "hips_far_from_bench": {
+   "what": "Seu quadril se afasta do banco",
+   "why": "Os ombros são forçados mais para trás.",
+   "cue": "Fique perto do banco."
+  },
+  "no_hip_curl": {
+   "what": "Só as pernas se movem",
+   "why": "Os músculos do quadril fazem o trabalho do abdômen.",
+   "cue": "Enrole o quadril para cima no topo."
+  },
+  "step_too_crossed": {
+   "what": "Você cruza demais a perna",
+   "why": "Joelho e quadril são torcidos.",
+   "cue": "Cruze um pouco menos."
+  },
+  "feet_too_early": {
+   "what": "Seus pés se movem cedo demais",
+   "why": "O peso chega aos ombros antes de os braços estarem prontos.",
+   "cue": "Primeiro empurre, depois mova os pés."
+  },
+  "lifts_with_back": {
+   "what": "Você levanta com as costas",
+   "why": "A lombar recebe carga de repente.",
+   "cue": "Dobre os joelhos e levante com as pernas."
+  },
+  "too_heavy": {
+   "what": "O peso é pesado demais",
+   "why": "O tendão de fora do cotovelo sofre.",
+   "cue": "Escolha um peso menor."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Ajoelhe-se em um colchonete e coloque as mãos um pouco mais afastadas que os ombros, com os dedos para a frente.",
+    "Avance as mãos até que cabeça, costas, quadril e joelhos formem uma linha.",
+    "Contraia o abdômen e os glúteos. O quadril fica aberto, sem ir para trás."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe o peito entre as mãos, com os braços a cerca de 45-60 graus do corpo.",
+    "Pare quando seu peito estiver a alguns centímetros do chão.",
+    "Empurre o chão e suba com o peito e o quadril juntos."
+   ],
+   "good": "Seu peito fica bem próximo do chão e seus braços esticados na parte superior.",
+   "safety": "Apoie-se na parte macia logo acima das patelas, não nas patelas.",
+   "easier": "Faça em pé, com as mãos na parede ou em uma bancada.",
+   "harder": "Desça em 3-4 segundos ou comece com algumas flexões normais."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Coloque as mãos um pouco mais afastadas que os ombros, com os dedos para a frente.",
+    "Mantenha os pés juntos ou afastados na largura do quadril, na ponta dos pés.",
+    "Contraia os músculos do estômago e das nádegas para que a cabeça, as costas, os quadris e os calcanhares formem uma linha."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe o peito entre as mãos, com os braços a cerca de 45-60 graus do corpo.",
+    "Pare quando seu peito estiver a alguns centímetros do chão.",
+    "Afaste o chão e levante-se inteiro, sem esticar os cotovelos."
+   ],
+   "good": "Seu peito fica bem próximo do chão e seus braços esticados na parte superior.",
+   "safety": "Cotovelos apontados direto para os lados colocam mais carga nos ombros.",
+   "easier": "Coloque as mãos em um banco ou faça isso de joelhos.",
+   "harder": "Abaixe mais lentamente ou levante os pés."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Coloque as mãos cerca de uma mão mais larga que os ombros, com os dedos para a frente.",
+    "Mantenha os pés juntos ou afastados na largura do quadril, na ponta dos pés.",
+    "Contraia os músculos do estômago e das nádegas para que a cabeça, as costas, os quadris e os calcanhares formem uma linha."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe o peito entre as mãos, com os braços a cerca de 45-60 graus do corpo.",
+    "Pare quando seu peito estiver a alguns centímetros do chão.",
+    "Afaste o chão e levante-se inteiro, sem esticar os cotovelos."
+   ],
+   "good": "Seu peito fica bem próximo do chão e seus braços esticados na parte superior.",
+   "safety": "Cotovelos apontados direto para os lados colocam mais carga nos ombros.",
+   "easier": "Coloque as mãos em um banco ou faça isso de joelhos.",
+   "harder": "Abaixe mais lentamente ou levante os pés."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Coloque as mãos no meio do peito, os polegares e os indicadores tocando-se.",
+    "Mantenha o corpo reto da cabeça aos calcanhares.",
+    "Se seus pulsos doerem, afaste as mãos alguns centímetros."
+   ],
+   "steps": [
+    "Abaixe-se com os cotovelos próximos ao corpo, apontando para trás.",
+    "Pare quando seu peito estiver perto de suas mãos.",
+    "Afaste o chão e estique os braços."
+   ],
+   "good": "Seu peito chega perto de suas mãos e seus braços esticados na parte superior.",
+   "safety": "Se os punhos ou cotovelos doerem, troque pela flexão com as mãos abaixo dos ombros.",
+   "easier": "Faça isso de joelhos ou com as mãos apoiadas em um banco.",
+   "harder": "Mantenha a posição inferior por 1-2 segundos."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Coloque os pés sobre uma superfície estável e que não escorregue, com 20-40 cm de altura para começar.",
+    "Coloque as mãos um pouco mais largas que os ombros.",
+    "Aperte os músculos do estômago e das nádegas e mantenha o pescoço longo."
+   ],
+   "steps": [
+    "Abaixe-se com os braços a cerca de 45 graus do corpo.",
+    "Pare quando seu peito estiver perto do chão. Seu peito vai primeiro, não seu rosto.",
+    "Mantenha o corpo reto e empurre para cima."
+   ],
+   "good": "Seu peito está próximo ao chão na parte inferior e seus braços estão retos na parte superior.",
+   "safety": "Quanto mais altos os pés, maior a carga nos ombros. Pare se sentir tontura.",
+   "easier": "Faça flexões no chão plano.",
+   "harder": "Levante mais os pés ou use uma mochila carregada."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Coloque as mãos cerca de duas vezes mais largas que os ombros.",
+    "Vire os dedos ligeiramente para fora.",
+    "Comece com os pés afastados e junte-os à medida que o equilíbrio melhora."
+   ],
+   "steps": [
+    "Transfira o peso para uma das mãos e dobre o cotovelo para se abaixar.",
+    "Mantenha o outro braço reto; ele apenas apóia você.",
+    "Empurre de volta para o meio e depois mude de lado."
+   ],
+   "good": "Seu peito se aproxima da mão ativa enquanto o outro braço permanece reto.",
+   "safety": "Mantenha o braço que trabalha a menos de 80 graus do corpo para proteger o ombro.",
+   "easier": "Domine primeiro flexões largas ou coloque as mãos em um banco.",
+   "harder": "Apoie-se apenas com as pontas dos dedos do braço esticado."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Deite-se de costas, joelhos dobrados e pés apoiados no chão.",
+    "Traga os halteres para perto do peito com a ajuda das coxas.",
+    "Puxe as omoplatas para trás e para baixo."
+   ],
+   "steps": [
+    "Empurre os halteres acima do peito.",
+    "Abaixe-os com os braços a cerca de 45 graus do corpo.",
+    "Deixe a parte de trás dos braços tocar levemente o chão, pare por meio segundo e empurre o peso para cima novamente."
+   ],
+   "good": "Os braços tocam o chão na parte inferior e os braços ficam retos na parte superior.",
+   "safety": "Não bata os cotovelos no chão. Depois da série, traga os halteres ao peito e vire de lado para se levantar.",
+   "easier": "Use um peso mais leve ou empurre com um braço de cada vez.",
+   "harder": "Pausa por 2 segundos na parte inferior."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Na posição de flexão, caminhe com os pés em direção às mãos e levante os quadris o mais alto que puder.",
+    "Coloque as mãos um pouco mais largas que os ombros.",
+    "Coloque seu peso nas mãos. Dobre um pouco os joelhos se a parte de trás das pernas estiver tensa."
+   ],
+   "steps": [
+    "Dobre os cotovelos e abaixe a cabeça até um ponto ligeiramente à frente das mãos.",
+    "Pare quando sua cabeça estiver perto do chão.",
+    "Afaste o chão e levante os quadris."
+   ],
+   "good": "Sua cabeça fica a alguns centímetros do chão e seus quadris ficam elevados o tempo todo.",
+   "safety": "Não apoie peso no pescoço. Evite posições com a cabeça para baixo se tiver glaucoma ou pressão alta sem controle.",
+   "easier": "Coloque as mãos em um banco ou afaste os pés.",
+   "harder": "Coloque os pés em uma cadeira."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Deite-se de bruços com as solas dos pés apoiadas na parede.",
+    "Coloque as mãos próximas aos ombros.",
+    "Deixe espaço livre à sua frente e em ambos os lados."
+   ],
+   "steps": [
+    "Empurre-se para uma posição de flexão e coloque um pé na parede.",
+    "Dê pequenos passos: os pés sobem enquanto as mãos se movem em direção à parede.",
+    "Pare onde você ainda consegue manter as costas retas e desça com os mesmos pequenos passos."
+   ],
+   "good": "O ponto mais alto que você pode alcançar sem perder o controle.",
+   "safety": "Este é um exercício de cabeça para baixo. Não o faça se tiver pressão sem controle, glaucoma, tontura ou dor no ombro.",
+   "easier": "Pare quando seu corpo estiver em um ângulo de 45 graus.",
+   "harder": "Aproxime-se até que seu peito esteja a 5-10 cm da parede e segure."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Coloque os antebraços no chão, com os cotovelos afastados na largura dos ombros.",
+    "Levante os quadris para que seu corpo forme um V invertido.",
+    "Relaxe seu pescoço."
+   ],
+   "steps": [
+    "Mova o corpo para frente até que os ombros passem pelos cotovelos.",
+    "Pare quando seu queixo estiver perto de suas mãos.",
+    "Pressione os antebraços no chão e mande os quadris para trás e para cima."
+   ],
+   "good": "Na frente, seus ombros passam pelos cotovelos; na parte de trás seu corpo é longo.",
+   "safety": "Se os ombros doerem, avance menos.",
+   "easier": "Faça deslizamentos curtos para frente e para trás em uma prancha de antebraço.",
+   "harder": "Aproxime os pés das mãos."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Fique em pé com os joelhos ligeiramente flexionados.",
+    "Segure os halteres próximos às coxas, com os cotovelos ligeiramente flexionados.",
+    "Contraia o estômago e mantenha os ombros afastados das orelhas."
+   ],
+   "steps": [
+    "Levante os braços para os lados, mas cerca de 30 graus à frente do corpo.",
+    "Lidere com os cotovelos; suas mãos ficam niveladas com eles ou ligeiramente mais baixas.",
+    "Pare na altura dos ombros e abaixe lentamente."
+   ],
+   "good": "Seus braços estão quase no nível do chão na parte superior.",
+   "safety": "Não vire os polegares para o chão no alto. Se doer, pare mais baixo.",
+   "easier": "Use um braço e segure algo com a outra mão.",
+   "harder": "Pausa por 1 segundo no topo."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Fique em pé com os pés afastados na largura do quadril.",
+    "Segure os halteres na frente das coxas.",
+    "Contraia o estômago e dobre ligeiramente os cotovelos."
+   ],
+   "steps": [
+    "Levante um braço para a frente como se estivesse alcançando a parede à sua frente.",
+    "Faça uma breve pausa na altura dos ombros.",
+    "Abaixe lentamente e depois troque de braço."
+   ],
+   "good": "Seu braço está nivelado com o chão na parte superior.",
+   "safety": "Se sentir um beliscão no ombro, vire a palma para dentro e pare mais baixo.",
+   "easier": "Dobre um pouco mais o cotovelo ou use um peso mais leve.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "home.superman": {
+   "setup": [
+    "Deite-se de bruços com os braços esticados para a frente, as palmas voltadas uma para a outra.",
+    "Mantenha a testa próxima ao chão e o pescoço comprido.",
+    "Contraia ligeiramente o estômago."
+   ],
+   "steps": [
+    "Levante os braços e as pernas alguns centímetros ao mesmo tempo.",
+    "Aperte os músculos das nádegas e segure por 1-3 segundos.",
+    "Abaixe lentamente."
+   ],
+   "good": "A parte superior do tórax e as coxas saem ligeiramente do chão. Altura não é o objetivo.",
+   "safety": "Pare se a dor nas costas piorar. Não se deite de barriga para baixo na gravidez.",
+   "easier": "Mantenha os braços ao lado do corpo ou levante um braço e a perna oposta.",
+   "harder": "Primeiro, estenda os braços para os lados e depois estique-os para a frente."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Deite-se de bruços com a testa perto do chão.",
+    "Estique os braços para a frente.",
+    "Puxe as omoplatas suavemente para trás e para baixo."
+   ],
+   "steps": [
+    "Levante as mãos alguns centímetros do chão.",
+    "Mantenha os braços retos e desenhe um amplo arco até que as mãos alcancem os quadris.",
+    "Volte da mesma forma sem tocar o chão."
+   ],
+   "good": "Suas mãos estão na frente da cabeça em uma extremidade e próximas aos quadris na outra.",
+   "safety": "Se o ombro travar, faça um arco menor.",
+   "easier": "Descanse a testa sobre uma toalha e toque o chão após cada meio arco.",
+   "harder": "Segure uma pequena garrafa de água em cada mão."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Verifique se a moldura da porta está sólida e seca.",
+    "Segure ambos os lados da armação na altura do peito e coloque os pés próximos a ela.",
+    "Incline-se para trás até que os braços fiquem retos e o corpo alinhado."
+   ],
+   "steps": [
+    "Primeiro junte as omoplatas.",
+    "Puxe os cotovelos para trás e traga o peito para o quadro.",
+    "Faça uma pausa por um segundo e depois incline-se lentamente para trás até que os braços fiquem retos."
+   ],
+   "good": "Seu peito chega perto da moldura; na parte de trás, seus braços estão retos.",
+   "safety": "Não use um batente solto, uma porta de vidro ou um piso escorregadio.",
+   "easier": "Fique mais ereto.",
+   "harder": "Mova os pés para frente ou puxe com um braço."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Coloque uma barra na altura da cintura e verifique se ela não se move.",
+    "Deite-se sob ele e segure-o um pouco mais largo que os ombros.",
+    "Coloque os calcanhares no chão, contraia os músculos das nádegas e endireite o corpo."
+   ],
+   "steps": [
+    "Comece puxando as omoplatas para trás.",
+    "Puxe a parte inferior do tórax até a barra, com os braços a cerca de 45 graus do corpo.",
+    "Faça uma breve pausa na parte superior e depois abaixe até que os braços fiquem retos."
+   ],
+   "good": "Seu peito toca a barra ou chega muito perto dela.",
+   "safety": "Se usar uma mesa em casa, confira se ela não pode tombar.",
+   "easier": "Aumente a barra ou dobre os joelhos.",
+   "harder": "Coloque os pés em um banco."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Deite-se de bruços com os braços esticados para a frente.",
+    "Contraia levemente a barriga.",
+    "Mantenha a testa perto do chão."
+   ],
+   "steps": [
+    "Levante alguns centímetros o peito.",
+    "Abra os braços para os lados e desça até os quadris.",
+    "Dobre os cotovelos, mantenha as mãos próximas ao corpo e estenda-as novamente para a frente."
+   ],
+   "good": "Seus braços estão totalmente esticados na frente e alcançam os quadris na parte de trás.",
+   "safety": "Se os ombros ou as costas doerem, deixe o peito no chão.",
+   "easier": "Mova um braço de cada vez.",
+   "harder": "Mantenha cada posição final por 2 segundos."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Coloque os pés afastados na largura dos ombros, com os dedos dos pés ligeiramente voltados para fora.",
+    "Estenda os braços à frente para manter o equilíbrio.",
+    "Contraia o estômago e olhe para frente."
+   ],
+   "steps": [
+    "Dobre os quadris e os joelhos juntos e sente-se entre os pés. Seus joelhos seguem a direção dos dedos dos pés.",
+    "Desça enquanto os calcanhares ficarem no chão e as costas ficarem retas.",
+    "Empurre o chão com todo o pé. Peito e quadris sobem juntos."
+   ],
+   "good": "Suas coxas estão quase no nível do chão, ou o mais fundo que você puder, sem levantar os calcanhares ou arredondar a parte inferior das costas.",
+   "safety": "Se os joelhos doerem, desça menos e mova-se mais devagar.",
+   "easier": "Sente-se em uma cadeira e levante-se novamente.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Encoste as costas na parede com os pés cerca de meio metro à frente dela.",
+    "Coloque os pés na largura do quadril.",
+    "Mantenha as costas e a cabeça apoiadas na parede."
+   ],
+   "steps": [
+    "Deslize pela parede.",
+    "Pare quando os joelhos estiverem a cerca de 90 graus, logo acima dos tornozelos.",
+    "Mantenha os calcanhares abaixados e as mãos longe das coxas e segure."
+   ],
+   "good": "Suas coxas estão no nível do chão. Comece com 20-30 segundos.",
+   "safety": "Prender a respiração aumenta a pressão arterial, então continue respirando. Se os joelhos doerem, fique mais alto.",
+   "easier": "Mantenha uma posição mais alta, joelhos a 110-120 graus.",
+   "harder": "Segure por mais tempo ou coloque um peso nas coxas."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Fique em pé com os pés entre a largura do quadril e dos ombros.",
+    "Use sapatos e piso que não seja escorregadio.",
+    "Mantenha o peito erguido e o estômago contraído."
+   ],
+   "steps": [
+    "Empurre os quadris para trás e abaixe-os até meio agachamento ou um pouco mais fundo.",
+    "Salte endireitando os quadris, joelhos e tornozelos juntos.",
+    "Pouse suavemente no meio dos pés, dobre os joelhos e empurre os quadris para trás para absorver a aterrissagem."
+   ],
+   "good": "Cada aterrissagem é silenciosa e equilibrada, com os dois pés tocando o chão juntos.",
+   "safety": "Termine a série quando as aterrissagens piorarem. Com dor no joelho ou no tornozelo, ou na gravidez, agache sem saltar.",
+   "easier": "Suba rapidamente sem pular.",
+   "harder": "Salte mais alto, mas apenas enquanto suas aterrissagens permanecerem limpas."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Fique em pé com os pés afastados na largura do quadril.",
+    "Mantenha o peito para cima e os quadris voltados para a frente.",
+    "Segure algo levemente se precisar."
+   ],
+   "steps": [
+    "Dê um passo para trás e ligeiramente atrás de você, sem virar os quadris.",
+    "Mantenha a maior parte do peso no pé da frente e abaixe-o diretamente.",
+    "Empurre o calcanhar dianteiro para retornar."
+   ],
+   "good": "A coxa da frente está quase nivelada com o chão e o joelho de trás próximo a ele.",
+   "safety": "Se o joelho ou o quadril doer, o afundo normal para trás é uma escolha melhor.",
+   "easier": "Cruze menos e abaixe menos.",
+   "harder": "Segure halteres."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Fique em pé com os pés afastados na largura do quadril e os dedos apontando para a frente.",
+    "Mantenha o peito erguido.",
+    "Deixe bastante espaço ao seu lado."
+   ],
+   "steps": [
+    "Dê um passo largo para o lado.",
+    "Empurre os quadris para trás e dobre o joelho enquanto a outra perna permanece reta.",
+    "Empurre o pé que você pisou e volte para o meio."
+   ],
+   "good": "A canela da perna ativa está quase vertical e ambos os calcanhares estão no chão.",
+   "safety": "Se sentir um puxão na parte interna da coxa, dê um passo menor.",
+   "easier": "Abaixe menos ou segure-se em um suporte.",
+   "harder": "Segure um peso na frente do peito."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Deite-se de costas com os joelhos dobrados.",
+    "Coloque os pés afastados na largura dos quadris e os calcanhares próximos aos músculos das nádegas.",
+    "Contraia levemente o estômago e aproxime a região lombar do chão."
+   ],
+   "steps": [
+    "Empurre os calcanhares e levante os quadris.",
+    "Pare quando os ombros, quadris e joelhos formarem uma linha.",
+    "Contraia os músculos das nádegas por 1-2 segundos e abaixe lentamente."
+   ],
+   "good": "Ombros, quadris e joelhos estão alinhados. Subir mais alto apenas carrega a parte inferior das costas.",
+   "safety": "Se a parte de trás das coxas tiver cãibra, aproxime um pouco os calcanhares dos glúteos.",
+   "easier": "Faça o movimento mais curto.",
+   "harder": "Use uma perna ou coloque um peso nos quadris."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sente-se na beira de um banco sólido que não escorregue, com as mãos próximas aos quadris.",
+    "Dobre os joelhos, coloque os pés apoiados no chão e mova os quadris bem na frente do banco.",
+    "Mantenha os ombros afastados das orelhas."
+   ],
+   "steps": [
+    "Dobre os cotovelos para trás e abaixe as costas perto do banco.",
+    "Pare em um ângulo de cotovelo de no máximo 90 graus, antes que seus ombros fiquem esticados.",
+    "Pressione para baixo com as mãos e estique os braços."
+   ],
+   "good": "Seus cotovelos dobram no máximo 90 graus. Uma sensação de alongamento no ombro é o limite.",
+   "safety": "Este exercício leva o ombro ao limite do movimento. Não o faça se tiver dor no ombro ou se já deslocou o ombro; a flexão diamante é a opção mais segura.",
+   "easier": "Faça flexões de diamante de joelhos.",
+   "harder": "Não vá mais fundo. Passe para flexões de diamante ou mergulhos em barras paralelas."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Empurre uma cadeira contra a parede para que ela não deslize.",
+    "Coloque as mãos na borda do assento, na largura dos ombros.",
+    "Dê um passo para trás e deixe o corpo reto."
+   ],
+   "steps": [
+    "Abaixe-se com os cotovelos próximos ao corpo.",
+    "Pare quando seu peito estiver perto da cadeira.",
+    "Afaste-se e estique os braços."
+   ],
+   "good": "Seu peito está muito próximo do assento.",
+   "safety": "Não use uma cadeira com rodas, dobrável ou muito leve.",
+   "easier": "Use uma superfície mais alta, como um balcão ou uma parede.",
+   "harder": "Use uma superfície inferior ou o chão."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Fique em pé e segure os halteres ao lado do corpo.",
+    "Mantenha os cotovelos próximos ao corpo.",
+    "Mantenha os pulsos retos e o estômago contraído."
+   ],
+   "steps": [
+    "Mantenha os cotovelos imóveis e levante os halteres, virando as palmas para cima.",
+    "Contraia o músculo brevemente quando os antebraços estiverem quase verticais.",
+    "Abaixe lentamente até que seus braços estejam retos."
+   ],
+   "good": "Seus braços estão retos na parte inferior e os halteres estão na frente dos ombros, na parte superior.",
+   "safety": "Se os punhos doerem, mantenha as palmas viradas uma para a outra.",
+   "easier": "Faça isso sentado ou com um braço de cada vez.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Fique em pé com as palmas das mãos voltadas para o corpo.",
+    "Mantenha os cotovelos próximos ao corpo.",
+    "Mantenha os ombros para baixo e para trás."
+   ],
+   "steps": [
+    "Levante os halteres na frente dos ombros sem virar as palmas das mãos.",
+    "Faça uma breve pausa.",
+    "Abaixe lentamente até que seus braços estejam retos."
+   ],
+   "good": "Seus braços estão retos na parte inferior e os halteres estão na frente dos ombros, na parte superior.",
+   "easier": "Use um braço de cada vez.",
+   "harder": "Pausa por 1 segundo no topo."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Deite-se de costas e pressione a parte inferior das costas no chão.",
+    "Levante os joelhos a 90 graus.",
+    "Coloque as pontas dos dedos próximas à cabeça, sem puxá-la."
+   ],
+   "steps": [
+    "Traga um joelho até o peito enquanto a outra perna estica.",
+    "Vire a parte superior do corpo e traga o ombro oposto em direção ao joelho.",
+    "Faça uma pausa por 1 segundo e mude de lado lentamente."
+   ],
+   "good": "Sua omoplata sai do chão e a outra perna fica reta.",
+   "safety": "Se a lombar sair do chão, estique a perna mais para cima.",
+   "easier": "Bata no chão com os dedos dos pés entre as repetições.",
+   "harder": "Estique a perna mais perto do chão."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Deite-se de costas com os braços ao lado do corpo.",
+    "Pressione a parte inferior das costas no chão.",
+    "Mantenha as pernas juntas e dobre ligeiramente os joelhos."
+   ],
+   "steps": [
+    "Levante as pernas até que apontem para cima.",
+    "Abaixe-os lentamente enquanto a parte inferior das costas permanece no chão.",
+    "Pare antes que a parte inferior das costas comece a se levantar e, em seguida, levante as pernas novamente."
+   ],
+   "good": "O ponto mais baixo é logo antes da parte inferior das costas se elevar. Suas pernas não precisam tocar o chão.",
+   "safety": "Com dor nas costas, faça com os joelhos dobrados.",
+   "easier": "Dobre os joelhos a 90 graus ou use uma perna de cada vez.",
+   "harder": "Abaixe ainda mais e faça uma pausa por 1 segundo na parte inferior."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Deite-se de costas e pressione a parte inferior das costas no chão.",
+    "Coloque as mãos ao lado do corpo.",
+    "Levante ambas as pernas 15-30 cm do chão."
+   ],
+   "steps": [
+    "Mantenha as pernas retas e dê pequenos chutes, uma perna após a outra.",
+    "Mantenha a parte inferior das costas no chão durante cada chute.",
+    "Quando começar a levantar, levante mais as pernas ou termine a série."
+   ],
+   "good": "Trabalhe para ganhar tempo ou vários chutes. A série termina quando a parte inferior das costas se eleva.",
+   "safety": "Com dor nas costas, mantenha as pernas mais altas.",
+   "easier": "Dobre os joelhos ou levante as pernas a 45 graus.",
+   "harder": "Mantenha as pernas mais próximas do chão."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Fique em uma posição de flexão com os ombros acima dos pulsos.",
+    "Contraia o estômago e mantenha os quadris nivelados com os ombros.",
+    "Pressione o chão com as mãos."
+   ],
+   "steps": [
+    "Puxe um joelho em direção ao peito.",
+    "Troque as pernas e puxe o outro joelho para dentro.",
+    "Vá mais rápido apenas enquanto seus quadris permanecerem imóveis."
+   ],
+   "good": "O joelho fica sob o peito e os quadris ficam na mesma altura.",
+   "safety": "Se os punhos doerem, apoie as mãos em um banco.",
+   "easier": "Dê um passo devagar ou levante as mãos.",
+   "harder": "Puxe o joelho em direção ao cotovelo oposto."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Fique em uma posição de flexão ou prancha de antebraço.",
+    "Mantenha os ombros acima das mãos ou cotovelos.",
+    "Junte os pés e contraia os músculos do estômago e das nádegas."
+   ],
+   "steps": [
+    "Afaste os pés, um pouco mais largos que os ombros.",
+    "Salte-os suavemente de volta.",
+    "Mantenha os quadris e ombros imóveis."
+   ],
+   "good": "Seus pés abrem e fecham enquanto seus quadris permanecem imóveis.",
+   "safety": "Para evitar o impacto do salto, leve os pés para fora um de cada vez.",
+   "easier": "Saia e entre em vez de pular.",
+   "harder": "Faça isso em uma prancha de antebraço."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Deite-se no banco com os olhos sob a barra e os pés firmemente apoiados no chão.",
+    "Segure a barra um pouco mais larga que os ombros, com os polegares ao redor dela. Na parte inferior, seus antebraços devem estar verticais.",
+    "Puxe as omoplatas para trás e para baixo e mantenha os quadris no banco."
+   ],
+   "steps": [
+    "Retire a barra do rack e segure-a acima dos ombros.",
+    "Abaixe-o até a parte inferior do tórax, com os braços a cerca de 45-70 graus do corpo.",
+    "Toque levemente no peito e empurre a barra para cima e ligeiramente para trás, sem saltar."
+   ],
+   "good": "A barra toca levemente seu peito e seus braços ficam retos na parte superior.",
+   "safety": "Ajuste as barras de segurança na altura do peito ou treine com um parceiro. Se os ombros doerem, use uma pegada mais fechada.",
+   "easier": "Use halteres ou a máquina de pressão torácica.",
+   "harder": "Faça uma pausa de 1 segundo em seu peito."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sente-se na ponta de um banco reto com os halteres sobre os joelhos.",
+    "Deite-se e use os joelhos para ajudar os halteres a subir.",
+    "Puxe as omoplatas para trás e para baixo e mantenha os quadris no banco."
+   ],
+   "steps": [
+    "Empurre os halteres acima do peito.",
+    "Abaixe-os próximos ao peito, com os braços a cerca de 45 graus do corpo e os antebraços na vertical.",
+    "Pare quando sentir um alongamento no peito e empurre o peso para cima."
+   ],
+   "good": "Embaixo os halteres ficam na altura do peito e em cima os braços ficam estendidos.",
+   "safety": "Depois da série, leve os halteres até os joelhos e sente-se. Não os solte para os lados.",
+   "easier": "Use um peso mais leve ou um braço de cada vez.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Defina a bancada para 30-45 graus.",
+    "Segure a barra um pouco mais larga que os ombros e pressione as omoplatas no banco.",
+    "Mantenha os pés no chão e os quadris no banco."
+   ],
+   "steps": [
+    "Traga a barra acima da parte superior do peito.",
+    "Abaixe-o logo abaixo das clavículas, com os antebraços na vertical.",
+    "Empurre-o pelo mesmo caminho."
+   ],
+   "good": "A barra toca a parte superior do peito ou chega muito perto.",
+   "safety": "Use barras de segurança ou treine com um parceiro.",
+   "easier": "Use halteres ou deixe o banco menos íngreme.",
+   "harder": "Pausa por 1 segundo na parte inferior."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Defina a bancada para 30-45 graus.",
+    "Apoie os halteres sobre os joelhos e use-os para ajudá-los a subir enquanto se inclina para trás.",
+    "Puxe as omoplatas para trás e para baixo."
+   ],
+   "steps": [
+    "Empurre os halteres acima da parte superior do peito.",
+    "Abaixe-os próximos ao peito, com os braços a cerca de 45 graus do corpo e os antebraços na vertical.",
+    "Pare quando sentir um alongamento no peito e empurre o peso para cima."
+   ],
+   "good": "Os halteres ficam na altura da parte superior do tórax e você sente um alongamento ali.",
+   "safety": "Depois da série, leve os halteres até os joelhos e sente-se. Não os solte para os lados.",
+   "easier": "Use um peso mais leve ou um braço de cada vez.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Trave as pernas firmemente sob as almofadas.",
+    "Segure a barra um pouco mais larga que os ombros e puxe as omoplatas para trás.",
+    "Retire a barra do rack com a ajuda de um parceiro."
+   ],
+   "steps": [
+    "Abaixe a barra até a parte inferior do peito com controle.",
+    "Pare quando tocar levemente seu peito.",
+    "Empurre-o para cima até ficar acima dos ombros."
+   ],
+   "good": "A barra toca a parte inferior do peito.",
+   "safety": "Se você perder a barra, ela rola em direção ao pescoço, então nunca faça isto sem um parceiro. Evite posições com a cabeça para baixo se tiver pressão alta ou glaucoma.",
+   "easier": "Use halteres ou a máquina de pressão torácica.",
+   "harder": "Reserve de 3 a 4 segundos para abaixar a barra."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Deite-se de costas, com os pés no chão e as omoplatas pressionadas contra o banco.",
+    "Segure halteres leves acima do peito, com as palmas voltadas uma para a outra.",
+    "Dobre ligeiramente os cotovelos e mantenha esse ângulo."
+   ],
+   "steps": [
+    "Abra os braços para os lados em um amplo arco.",
+    "Pare quando suas mãos estiverem na altura do peito.",
+    "Traga-os de volta ao longo do mesmo arco, como se estivesse abraçando uma árvore."
+   ],
+   "good": "Na parte inferior, suas mãos estão na altura do peito ou dos ombros. Não desça.",
+   "safety": "Nunca use pesos altos aqui. Se sentir um estiramento forte no ombro, faça um movimento mais curto.",
+   "easier": "Use a máquina ou cabos pec deck.",
+   "harder": "Pausa por 1 segundo na parte inferior."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Coloque as polias na altura dos ombros ou um pouco acima.",
+    "Dê um passo à frente, com um pé à frente, e incline-se ligeiramente para a frente.",
+    "Mantenha o peito erguido e os cotovelos ligeiramente flexionados."
+   ],
+   "steps": [
+    "Junte as mãos à sua frente em um amplo arco.",
+    "Aperte os músculos do peito por 1 segundo.",
+    "Abra lentamente até que os braços estejam na altura dos ombros."
+   ],
+   "good": "Suas mãos se encontram na frente; na parte de trás, seus braços estão na altura dos ombros.",
+   "safety": "Se os cabos puxarem você para trás, o peso está alto demais.",
+   "easier": "Use um peso mais leve ou sente-se.",
+   "harder": "Segure por 2 segundos na frente."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Coloque as polias altas para a parte inferior do tórax, na altura dos ombros para o meio do tórax ou baixas para a parte superior do tórax.",
+    "Fique no meio, dê um passo à frente e incline-se ligeiramente para a frente a partir dos quadris.",
+    "Mantenha os ombros abaixados e os cotovelos ligeiramente flexionados."
+   ],
+   "steps": [
+    "Junte as mãos na frente do corpo.",
+    "Se for confortável, cruze ligeiramente os pulsos e contraia o peito.",
+    "Abra lentamente até que seus braços estejam no nível do corpo."
+   ],
+   "good": "Suas mãos se encontram ou se cruzam ligeiramente na frente.",
+   "safety": "Se a parte da frente do ombro doer, não cruze as mãos.",
+   "easier": "Use um braço de cada vez.",
+   "harder": "Mantenha a posição cruzada por 2 segundos."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Ajuste o assento de forma que as alças fiquem niveladas com o meio do peito.",
+    "Pressione as costas e as omoplatas contra a almofada e coloque os pés no chão.",
+    "Mantenha os pulsos alinhados com os antebraços."
+   ],
+   "steps": [
+    "Empurre as alças para frente.",
+    "Faça uma breve pausa quando seus braços estiverem retos, sem estalar os cotovelos.",
+    "Volte lentamente até sentir um alongamento no peito. Não deixe os pesos baterem."
+   ],
+   "good": "Na parte de trás as alças ficam próximas ao peito; na frente, seus braços estão retos.",
+   "safety": "Se as pegadas começarem muito atrás do peito, ajuste a posição inicial para a frente.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Empurre com um braço ou demore 4 segundos para retornar."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Ajuste o assento de forma que suas mãos fiquem entre a altura do peito e dos ombros.",
+    "Pressione as costas contra a almofada.",
+    "Dobre ligeiramente os cotovelos e mantenha esse ângulo."
+   ],
+   "steps": [
+    "Junte os braços da máquina à sua frente.",
+    "Aperte os músculos do peito por 1 segundo.",
+    "Abra lentamente até sentir um alongamento confortável no peito."
+   ],
+   "good": "As alças se encontram na frente; na parte de trás, seus braços passam apenas um pouco além do corpo.",
+   "safety": "Escolha uma posição inicial que não force os ombros para trás.",
+   "easier": "Abra menos longe.",
+   "harder": "Segure por 2 segundos na frente."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Fique em pé com os pés afastados na largura dos quadris, a barra acima do meio dos pés.",
+    "Dobre os quadris e segure a barra do lado de fora das pernas.",
+    "Toque na barra com as canelas, levante o peito e alise as costas. Seus ombros estão ligeiramente à frente da barra."
+   ],
+   "steps": [
+    "Respire fundo, contraia o estômago e puxe os braços com força contra a barra.",
+    "Empurre o chão com os pés. Peito e quadril sobem juntos e a barra fica próxima às pernas.",
+    "Termine ficando em pé, empurre os quadris para trás e abaixe a barra da mesma maneira."
+   ],
+   "good": "No topo você fica em pé com quadris e joelhos retos, sem se inclinar para trás.",
+   "safety": "Termine a série se as costas começarem a curvar. Com hérnia de disco ou dor nas costas, consulte antes um profissional. Segurar a barra com uma palma para cima e outra para baixo pode forçar o tendão do bíceps do braço com a palma para cima.",
+   "easier": "Coloque a barra em blocos ou use uma barra de armadilha.",
+   "harder": "Adicione peso em pequenos passos."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Segure a barra um pouco mais larga que os ombros, com as palmas voltadas para você.",
+    "Pendure com os braços esticados e contraia o estômago.",
+    "Primeiro puxe os ombros para baixo, longe das orelhas."
+   ],
+   "steps": [
+    "Puxe os cotovelos para baixo em direção às costelas para se levantar.",
+    "Faça uma breve pausa quando seu queixo atingir a barra.",
+    "Abaixe-se por 2 a 3 segundos até que seus braços fiquem retos."
+   ],
+   "good": "Seu queixo está nivelado com a barra na parte superior e seus braços estão retos na parte inferior.",
+   "safety": "Não pule da barra; desça usando um degrau.",
+   "easier": "Use uma faixa de resistência, uma máquina assistida ou apenas a descida lenta.",
+   "harder": "Pendure um peso na cintura."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Escolha a ajuda na máquina. Mais peso na pilha significa mais ajuda.",
+    "Segure as alças um pouco mais afastadas que os ombros e apoie os joelhos na almofada, um de cada vez.",
+    "Pendure com os braços esticados e contraia o estômago."
+   ],
+   "steps": [
+    "Puxe os cotovelos para baixo em direção às costelas para se levantar.",
+    "Faça uma breve pausa quando seu queixo atingir a barra.",
+    "Abaixe-se por 2 a 3 segundos até que seus braços fiquem retos."
+   ],
+   "good": "Seu queixo está nivelado com a barra na parte superior e seus braços estão retos na parte inferior.",
+   "safety": "Tire um joelho de cada vez e continue segurando até o pé estar no degrau. A almofada sobe de repente.",
+   "easier": "Coloque mais ajuda ou use uma faixa elástica mais grossa.",
+   "harder": "Diminua um pouco a ajuda a cada uma ou duas semanas."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Ajuste a almofada para que ela segure firmemente as coxas.",
+    "Segure a barra um pouco mais larga que os ombros.",
+    "Mantenha o peito erguido e incline-se para trás de 20 a 30 graus, no máximo."
+   ],
+   "steps": [
+    "Primeiro puxe os ombros para baixo.",
+    "Puxe os cotovelos para baixo e em direção ao corpo e leve a barra até a parte superior do peito.",
+    "Pare quando os cotovelos começarem a se mover para trás em vez de para baixo e deixe a barra subir lentamente."
+   ],
+   "good": "A barra chega perto da parte superior do peito e os braços ficam retos na parte superior.",
+   "safety": "Não puxe a barra para trás do pescoço. Não há benefício comprovado e isso força os ombros e o pescoço.",
+   "easier": "Use uma pegada mais estreita ou com as palmas voltadas uma para a outra.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Segure a barra um pouco mais larga que os ombros.",
+    "Dobre ligeiramente os joelhos e empurre os quadris para trás, até que a parte superior do corpo fique entre 45 graus e quase nivelada com o chão.",
+    "Mantenha as costas retas e deixe os braços pendurados."
+   ],
+   "steps": [
+    "Puxe os cotovelos para trás e leve a barra em direção ao umbigo.",
+    "Aperte as omoplatas por 1 segundo.",
+    "Abaixe a barra lentamente sem alterar o ângulo da parte superior do corpo."
+   ],
+   "good": "A barra chega perto do umbigo e seus braços ficam retos na parte inferior.",
+   "safety": "Quando a lombar cansa, o tronco começa a subir. Termine a série aí.",
+   "easier": "Use uma remada com apoio no peito ou uma remada com halteres de um braço.",
+   "harder": "Comece cada repetição com a barra no chão."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Segure uma barra larga um pouco mais larga que os ombros.",
+    "Sente-se ereto com os joelhos ligeiramente flexionados.",
+    "Levante o peito e puxe os ombros para baixo."
+   ],
+   "steps": [
+    "Puxe os cotovelos para fora e para trás e leve a barra até a parte inferior do peito.",
+    "Aperte as omoplatas por 1 segundo.",
+    "Solte lentamente até que os braços fiquem retos, sem arredondar as costas."
+   ],
+   "good": "Seus cotovelos estão no nível do corpo ou ligeiramente atrás dele.",
+   "easier": "Use uma máquina com suporte para o peito.",
+   "harder": "Segure por 2 segundos na parte de trás."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Coloque os pés na plataforma e dobre ligeiramente os joelhos.",
+    "Pegue a alça e sente-se ereto.",
+    "Levante o peito e contraia o estômago."
+   ],
+   "steps": [
+    "Primeiro puxe as omoplatas para trás.",
+    "Puxe a alça até o umbigo com os cotovelos próximos ao corpo.",
+    "Mantenha o músculo contraído por 1 segundo e solte lentamente até que os braços fiquem retos."
+   ],
+   "good": "Seus cotovelos estão ligeiramente atrás do corpo; na frente, seus braços estão retos.",
+   "safety": "Não curve as costas ao pegar ou largar o peso.",
+   "easier": "Utilize uma remada com apoio no peito.",
+   "harder": "Demore 4 segundos para retornar."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Ajuste a almofada de forma que a borda superior fique na parte superior do peito.",
+    "Coloque os pés no chão com firmeza e encoste o peito na almofada.",
+    "Estique os braços e segure as alças."
+   ],
+   "steps": [
+    "Puxe os cotovelos para trás e traga o peso em direção ao corpo.",
+    "Aperte as omoplatas por 1 segundo.",
+    "Abaixe lentamente até que seus braços estejam retos."
+   ],
+   "good": "Os cotovelos passam pelo corpo na parte superior e os braços ficam retos na parte inferior.",
+   "safety": "Sem apoio para o peito, mantenha as costas retas e pare quando elas cansarem.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Segure por 2 segundos no topo."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Coloque uma mão no banco sob o ombro e um joelho sob o quadril.",
+    "Alise as costas e mantenha o pescoço longo.",
+    "Pegue o haltere com a outra mão e estique o braço."
+   ],
+   "steps": [
+    "Puxe o cotovelo em direção ao quadril.",
+    "Faça uma breve pausa no ponto mais alto que você pode alcançar sem virar o corpo.",
+    "Abaixe lentamente até que o braço fique reto, sem deixar o ombro cair."
+   ],
+   "good": "O cotovelo passa pelo corpo na parte superior e o braço fica reto na parte inferior.",
+   "safety": "Não pegue o halter do chão com as costas curvadas; dobre os joelhos.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Segure o alongamento por 1 segundo na parte inferior."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Coloque a polia no topo e prenda uma barra reta ou corda.",
+    "Dê um ou dois passos para trás, incline-se para a frente a partir dos quadris e dobre ligeiramente os joelhos.",
+    "Estique os braços com os cotovelos ligeiramente dobrados e mantenha esse ângulo."
+   ],
+   "steps": [
+    "Abaixe a barra até as coxas em um amplo arco.",
+    "Contraia os músculos nas laterais das costas por 1 segundo.",
+    "Deixe subir lentamente até que os braços fiquem na altura da cabeça."
+   ],
+   "good": "Suas mãos estão nas coxas, na parte inferior, e no nível das orelhas, na parte superior.",
+   "easier": "Fique mais ereto e use um movimento mais curto.",
+   "harder": "Segure o alongamento por 1 segundo na parte superior."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Coloque a barra no rack na altura do peito e segure-a um pouco mais larga que os ombros.",
+    "Apoie a barra na parte superior do peito com os cotovelos ligeiramente à frente dela.",
+    "Contraia os músculos das nádegas e o estômago."
+   ],
+   "steps": [
+    "Mova a cabeça ligeiramente para trás e empurre a barra para cima, perto do rosto.",
+    "Quando a barra passar pela sua testa, coloque a cabeça entre os braços.",
+    "Faça uma breve pausa na parte superior e abaixe a barra da mesma forma até a parte superior do peito."
+   ],
+   "good": "Na parte superior, barra, ombros, quadris e meio dos pés estão alinhados.",
+   "safety": "Se você não consegue erguer os braços acima da cabeça sem arquear as costas, comece sentado ou com halteres.",
+   "easier": "Faça um supino com halteres sentado.",
+   "harder": "Pausa por 1 segundo na parte inferior."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Defina a bancada para 75-85 graus.",
+    "Pressione os quadris e as costas contra a almofada e coloque os pés no chão.",
+    "Traga os halteres até a altura dos ombros, com os cotovelos ligeiramente à frente do corpo."
+   ],
+   "steps": [
+    "Empurre os halteres para cima e ligeiramente para dentro.",
+    "Faça uma breve pausa quando seus braços estiverem retos, sem bater os halteres.",
+    "Abaixe lentamente até que os halteres fiquem entre a altura das orelhas e dos ombros."
+   ],
+   "good": "Os halteres ficam entre a altura das orelhas e dos ombros na parte inferior e os braços ficam retos na parte superior.",
+   "safety": "Use os joelhos para ajudar a levar os halteres à posição inicial.",
+   "easier": "Use um braço de cada vez ou uma máquina.",
+   "harder": "Pausa por 1 segundo na parte inferior."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Incline-se para a frente a partir dos quadris até que a parte superior do corpo esteja quase nivelada com o chão ou incline o peito em um banco inclinado.",
+    "Segure halteres leves com as palmas voltadas uma para a outra.",
+    "Dobre ligeiramente os cotovelos e mantenha esse ângulo."
+   ],
+   "steps": [
+    "Abra os braços para os lados na altura dos ombros.",
+    "Mantenha as mãos alinhadas com os ouvidos; não puxe em direção aos quadris.",
+    "Faça uma breve pausa e abaixe lentamente."
+   ],
+   "good": "Seus braços estão no nível do seu corpo.",
+   "safety": "Se a lombar cansar, faça a versão no banco.",
+   "easier": "Apoie o peito em um banco ajustado a 45 graus.",
+   "harder": "Segure por 2 segundos no topo."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sente-se em um banco com as costas retas.",
+    "Segure os halteres na altura do queixo com as palmas voltadas para você.",
+    "Contraia o estômago e pressione as costas contra a almofada."
+   ],
+   "steps": [
+    "Abra os cotovelos para os lados e vire as palmas das mãos para a frente.",
+    "Ao terminar a curva, empurre o peso para cima.",
+    "Abaixe da mesma maneira enquanto vira para trás."
+   ],
+   "good": "As palmas das mãos estão voltadas para você na parte inferior e para a frente na parte superior.",
+   "safety": "Se os ombros doerem, faça o desenvolvimento com halteres sem girar.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Coloque a polia na altura dos olhos e prenda uma corda.",
+    "Segure as pontas da corda com os polegares apontando para você.",
+    "Dê um ou dois passos para trás e fique em pé."
+   ],
+   "steps": [
+    "Puxe a corda em direção ao rosto com os cotovelos altos e afastados.",
+    "No final, afaste as mãos próximas às orelhas e vire os polegares para trás.",
+    "Faça uma pausa de 1 a 2 segundos e solte lentamente até que os braços fiquem retos."
+   ],
+   "good": "Suas mãos estão próximas às orelhas e os cotovelos estão na altura dos ombros.",
+   "safety": "Este não é um exercício de peso alto; o objetivo é o controle.",
+   "easier": "Use uma faixa de resistência.",
+   "harder": "Segure por 3 segundos no final."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Segure a barra mais larga que os ombros.",
+    "Fique em pé com os ombros para trás.",
+    "Se você já teve problemas nos ombros, pule este exercício e faça elevações laterais."
+   ],
+   "steps": [
+    "Abra os cotovelos para os lados e levante a barra perto do corpo.",
+    "Não levante os cotovelos mais alto que os ombros.",
+    "Abaixe lentamente."
+   ],
+   "good": "A barra fica no meio do peito e os cotovelos não ficam mais altos que os ombros.",
+   "safety": "Este movimento pode pinçar o ombro, e os especialistas não concordam sobre ele. Não o faça se os ombros doerem.",
+   "easier": "Use halteres ou faça elevações laterais.",
+   "harder": "Faça mais repetições em vez de adicionar peso."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Segure a barra na largura dos ombros, com as palmas para cima.",
+    "Mantenha os cotovelos próximos ao corpo.",
+    "Contraia os músculos do estômago e das nádegas."
+   ],
+   "steps": [
+    "Mantenha os cotovelos imóveis e levante a barra na frente dos ombros.",
+    "Aperte o músculo brevemente na parte superior.",
+    "Abaixe por 2-3 segundos até que seus braços estejam retos."
+   ],
+   "good": "Seus braços estão retos na parte inferior e os antebraços estão quase verticais na parte superior.",
+   "safety": "Se os punhos doerem, use uma barra W (EZ).",
+   "easier": "Use halteres ou um cabo.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Ajuste o assento de modo que as axilas fiquem apoiadas na borda superior da almofada.",
+    "Coloque os braços completamente na almofada.",
+    "Segure a barra na largura dos ombros."
+   ],
+   "steps": [
+    "Enrole o peso em direção aos ombros.",
+    "Aperte o músculo brevemente na parte superior.",
+    "Abaixe por 3 segundos até que seus braços estejam quase retos. Não deixe o peso cair na parte inferior."
+   ],
+   "good": "Seus braços estão retos na parte inferior, mas você ainda controla o peso.",
+   "safety": "A carga no tendão do bíceps é maior embaixo, e há relatos raros de ruptura. Aumente o peso aos poucos.",
+   "easier": "Use a máquina ou um haltere de cada vez.",
+   "harder": "Pausa por 1 segundo na parte inferior com controle."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Ajuste o assento para que os cotovelos fiquem alinhados com o ponto de viragem da máquina.",
+    "Coloque os braços na almofada.",
+    "Pegue as alças com as palmas para cima."
+   ],
+   "steps": [
+    "Enrole as alças em direção aos ombros.",
+    "Mantenha o músculo tenso por 1 segundo.",
+    "Solte por 2-3 segundos até que seus braços estejam retos. Não deixe os pesos baterem."
+   ],
+   "good": "Seus braços estão retos na parte inferior e totalmente dobrados na parte superior.",
+   "safety": "Pare se sentir uma dor aguda na frente do cotovelo.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Use um braço de cada vez."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Coloque a polia na parte inferior e prenda uma única alça.",
+    "Fique de costas para o cabo e dê um passo à frente.",
+    "Deixe o braço esticar atrás do corpo, com o peito voltado para a frente."
+   ],
+   "steps": [
+    "Mantenha o cotovelo para trás e enrole a alça em direção ao ombro.",
+    "Aperte o músculo brevemente.",
+    "Solte lentamente até que seu braço esteja completamente reto atrás de você."
+   ],
+   "good": "Na parte inferior, seu braço está reto atrás do corpo.",
+   "safety": "Se a parte da frente do ombro doer, fique mais perto do cabo.",
+   "easier": "Faça uma curvatura normal do cabo.",
+   "harder": "Mantenha o alongamento por 1-2 segundos na parte inferior."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Defina o banco para 45-60 graus e apoie o peito nele.",
+    "Deixe seus braços pendurados para baixo.",
+    "Pressione os dedos dos pés firmemente no chão."
+   ],
+   "steps": [
+    "Enrole o peso sem mover os braços.",
+    "Mantenha o músculo tenso por 1 segundo no topo.",
+    "Abaixe lentamente até que seus braços estejam retos."
+   ],
+   "good": "Seus braços ficam retos na parte inferior e totalmente dobrados na parte superior.",
+   "easier": "Use halteres mais leves.",
+   "harder": "Segure por 2 segundos no topo."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Coloque a polia acima de sua cabeça e prenda uma barra ou corda.",
+    "Fique perto da máquina e incline-se ligeiramente para a frente.",
+    "Mantenha os cotovelos fixos próximos ao corpo."
+   ],
+   "steps": [
+    "Empurre a barra até as coxas, movendo apenas os antebraços.",
+    "Quando os braços estiverem retos, mantenha o músculo contraído por 1 segundo sem estalar os cotovelos.",
+    "Deixe subir lentamente até que os antebraços fiquem na altura do peito."
+   ],
+   "good": "Seus braços estão retos na parte inferior e as mãos estão na altura do peito na parte superior.",
+   "safety": "Se os cotovelos doerem, use uma corda e um peso mais leve.",
+   "easier": "Use uma faixa de resistência.",
+   "harder": "Separe as pontas da corda na parte inferior."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Segure um haltere com as duas mãos sob a placa superior.",
+    "Levante-o acima da cabeça e coloque um pé ligeiramente à frente.",
+    "Puxe as costelas para baixo e aponte os cotovelos para a frente."
+   ],
+   "steps": [
+    "Mantenha os braços imóveis e abaixe o haltere atrás da cabeça.",
+    "Pare quando os cotovelos estiverem em cerca de 90 graus ou você sentir um alongamento confortável.",
+    "Estique os braços para cima."
+   ],
+   "good": "O haltere está atrás do pescoço, na parte inferior, e os braços estão retos na parte superior.",
+   "safety": "Confira se o halter está bem travado. Se os ombros doerem com os braços acima da cabeça, faça o tríceps na polia.",
+   "easier": "Use um braço com peso leve ou um cabo.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Deite-se em um banco com os pés apoiados no chão.",
+    "Segure uma barra EZ na largura dos ombros ou um pouco mais estreita.",
+    "Estique os braços e incline ligeiramente os braços em direção à cabeça."
+   ],
+   "steps": [
+    "Mantenha os braços imóveis e dobre apenas os cotovelos.",
+    "Abaixe a barra logo atrás da testa.",
+    "Estique os braços e mantenha os cotovelos para dentro."
+   ],
+   "good": "A barra fica logo atrás da testa, na parte inferior, e os braços estão retos na parte superior.",
+   "safety": "O peso fica acima do rosto, então treine com um parceiro ou use halteres. Se os cotovelos doerem, troque pelo tríceps na polia.",
+   "easier": "Use halteres ou deite-se no chão.",
+   "harder": "Pausa por 1 segundo na parte inferior."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Segure a barra na largura dos ombros. Não coloque as mãos tão perto que elas se toquem.",
+    "Puxe as omoplatas para trás e coloque os pés no chão.",
+    "Traga a barra acima dos ombros."
+   ],
+   "steps": [
+    "Abaixe a barra até a parte inferior do peito, com os cotovelos próximos às costelas.",
+    "Pare quando tocar levemente seu peito.",
+    "Empurre até que seus braços estejam retos."
+   ],
+   "good": "A barra toca seu peito e seus braços ficam retos no topo.",
+   "safety": "Use barras de segurança ou treine com um parceiro. Se os punhos doerem, segure a barra um pouco mais aberta.",
+   "easier": "Use halteres ou uma máquina.",
+   "harder": "Faça uma pausa de 1 segundo em seu peito."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Coloque uma mão em um banco ou joelho e incline-se para a frente a partir dos quadris.",
+    "Mantenha as costas retas.",
+    "Levante o braço até que fique nivelado com o corpo e dobre o cotovelo a 90 graus."
+   ],
+   "steps": [
+    "Mantenha o braço imóvel e mova o antebraço para trás.",
+    "Quando seu braço estiver reto, mantenha o músculo tenso por 1 segundo.",
+    "Volte lentamente para 90 graus."
+   ],
+   "good": "Seu braço está completamente reto atrás.",
+   "easier": "Use um braço e um peso leve.",
+   "harder": "Use um cabo."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Segure um halter na vertical com as duas mãos, perto do peito.",
+    "Coloque os pés afastados na largura dos ombros, com os dedos dos pés ligeiramente voltados para fora.",
+    "Cotovelos para baixo, peito erguido, abdômen firme."
+   ],
+   "steps": [
+    "Dobre os quadris e os joelhos juntos e sente-se entre os pés. Seus joelhos seguem a direção dos dedos dos pés.",
+    "Deixe os cotovelos passarem entre os joelhos e mantenha o halter junto ao peito.",
+    "Empurre o chão com todo o pé. Peito e quadris sobem juntos."
+   ],
+   "good": "Suas coxas estão quase no nível do chão, ou o mais fundo que você puder, sem levantar os calcanhares ou arredondar a parte inferior das costas.",
+   "safety": "Não deixe o halter puxar você para a frente. Se isso acontecer, use menos peso.",
+   "easier": "Agache sem peso ou até uma caixa.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Coloque a barra um pouco abaixo da altura dos ombros e apoie-a na parte superior das costas, não no pescoço.",
+    "Aperte as omoplatas, segure a barra com força e dê 2 a 3 pequenos passos para trás.",
+    "Coloque os pés afastados na largura dos ombros, com os dedos dos pés ligeiramente voltados para fora."
+   ],
+   "steps": [
+    "Inspire e contraia toda a área do estômago.",
+    "Dobre os quadris e os joelhos juntos e sente-se entre os pés. Seus joelhos seguem a direção dos dedos dos pés.",
+    "Empurre o chão com todo o pé. Peito e quadris sobem juntos."
+   ],
+   "good": "Suas coxas estão quase no nível do chão, ou o mais fundo que você puder, sem levantar os calcanhares ou arredondar a parte inferior das costas.",
+   "safety": "Ajuste as barras de segurança no seu ponto mais baixo. É normal os joelhos passarem um pouco dos dedos dos pés; forçá-los para trás joga a carga no quadril e na lombar.",
+   "easier": "Faça um agachamento em taça ou em uma caixa.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Pressione as costas e os quadris totalmente contra a almofada.",
+    "Coloque os pés no meio da plataforma, entre a largura do quadril e dos ombros.",
+    "Segure o peso com as pernas antes de liberar a trava de segurança."
+   ],
+   "steps": [
+    "Dobre os joelhos na direção dos dedos dos pés e abaixe a plataforma.",
+    "Pare quando os joelhos estiverem a cerca de 90 graus ou pouco antes de os quadris se levantarem da almofada.",
+    "Empurre os calcanhares e o meio dos pés e termine sem travar totalmente os joelhos."
+   ],
+   "good": "Na parte inferior, seus joelhos estão a cerca de 90 graus com os quadris apoiados na almofada; no topo, seus joelhos estão ligeiramente flexionados.",
+   "safety": "Nunca estique os joelhos com um tranco. Segure as alças laterais e não apoie as mãos nos joelhos.",
+   "easier": "Use um peso mais leve e um movimento mais curto.",
+   "harder": "Use uma perna de cada vez."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Fique em pé com os pés afastados na largura do quadril.",
+    "Segure halteres ao lado do corpo ou comece sem peso.",
+    "Contraia o estômago e olhe para frente."
+   ],
+   "steps": [
+    "Dê um passo médio à frente.",
+    "Dobre os dois joelhos e abaixe o joelho de trás até que fique a alguns centímetros do chão.",
+    "Empurre todo o pé da frente e levante-se."
+   ],
+   "good": "A coxa da frente está quase nivelada com o chão e o joelho de trás para antes de tocá-la.",
+   "safety": "Se os joelhos doerem, dar o passo para trás costuma ser mais confortável.",
+   "easier": "Fique em um lugar sem pisar ou segure-se em alguma coisa.",
+   "harder": "Faça investidas caminhando ou use mais peso."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Fique em frente a uma caixa ou banco firme, no máximo na altura do joelho.",
+    "Apoie um pé inteiro em cima, incluindo o calcanhar.",
+    "Contraia o estômago e olhe para frente."
+   ],
+   "steps": [
+    "Empurre com o pé que está na caixa e fique totalmente em pé.",
+    "Não dê impulso com o pé do chão; ele só acompanha.",
+    "Desça devagar com o mesmo pé. Termine um lado ou troque de perna."
+   ],
+   "good": "Em cima, o joelho e o quadril estão estendidos e você fica parado por um momento.",
+   "safety": "Verifique se a caixa não pode escorregar nem virar.",
+   "easier": "Use um degrau mais baixo ou segure em algo.",
+   "harder": "Segure halteres ou desça em 3 segundos."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Pressione as costas contra a almofada e alinhe os joelhos com o ponto de viragem da máquina.",
+    "Coloque a almofada inferior logo acima dos tornozelos.",
+    "Segure as alças laterais."
+   ],
+   "steps": [
+    "Endireite as pernas.",
+    "Mantenha o músculo tenso por 1 segundo no topo. Não levante o peso.",
+    "Abaixe lentamente até que os joelhos fiquem a cerca de 90 graus."
+   ],
+   "good": "Suas pernas estão retas na parte superior e os joelhos estão dobrados a pelo menos 90 graus na parte inferior.",
+   "safety": "Depois de uma cirurgia do ligamento cruzado ou com dor no joelho, consulte um profissional antes de fazer este exercício.",
+   "easier": "Use um peso leve dentro de uma faixa sem dor.",
+   "harder": "Use uma perna de cada vez ou segure por 2 segundos no topo."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Alinhe os joelhos com o ponto de viragem da máquina.",
+    "Coloque a almofada ligeiramente acima dos calcanhares, sob as panturrilhas.",
+    "Deitado, pressione os quadris na almofada. Sentado, aperte a almofada sobre as coxas."
+   ],
+   "steps": [
+    "Puxe os calcanhares em direção aos músculos das nádegas.",
+    "Quando os joelhos dobrarem mais de 90 graus, mantenha o músculo contraído por 1 segundo.",
+    "Solte lentamente até que suas pernas estejam quase retas."
+   ],
+   "good": "Seus joelhos dobram mais de 90 graus e suas pernas se alongam no caminho de volta.",
+   "safety": "Se a parte de trás das coxas tiver cãibra, use um peso mais leve.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Use uma perna de cada vez. Se a sua academia tiver as duas máquinas, a sentada constrói mais músculos."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Segure a barra na frente das coxas, na largura dos ombros.",
+    "Afaste os pés na largura do quadril, dobre levemente os joelhos e mantenha esse ângulo.",
+    "Levante o peito e mantenha os ombros para trás."
+   ],
+   "steps": [
+    "Empurre os quadris para trás como se quisesse tocar a parede atrás de você.",
+    "Deslize a barra perto das pernas.",
+    "Pare quando seus quadris não puderem ir mais para trás, empurre-os para frente e levante-se."
+   ],
+   "good": "Para a maioria das pessoas, a barra termina logo abaixo do joelho e no meio da canela. Sua flexibilidade decide, não o chão.",
+   "safety": "Não curve as costas para descer mais. Com dor nas costas, consulte antes um profissional.",
+   "easier": "Use halteres e um movimento mais curto.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Segure os halteres na frente das coxas, com as palmas voltadas para você.",
+    "Afaste os pés na largura do quadril, dobre levemente os joelhos e mantenha esse ângulo.",
+    "Levante o peito e mantenha os ombros para trás."
+   ],
+   "steps": [
+    "Empurre os quadris para trás como se quisesse tocar a parede atrás de você.",
+    "Deixe os halteres descerem perto das pernas.",
+    "Pare quando seus quadris não puderem ir mais para trás, empurre-os para frente e levante-se."
+   ],
+   "good": "Para a maioria das pessoas, os halteres param entre logo abaixo do joelho e o meio da canela. Quem decide é a sua flexibilidade, não o chão.",
+   "safety": "Não curve as costas para descer mais. Com dor nas costas, consulte antes um profissional.",
+   "easier": "Use um peso mais leve e um movimento mais curto.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Coloque os pés bem afastados e vire os dedos dos pés 30-45 graus.",
+    "A barra fica acima do meio dos pés. Segure-o na largura dos ombros, com as mãos entre as pernas.",
+    "Empurre os joelhos em direção aos dedos dos pés, levante o peito e mantenha os ombros ligeiramente à frente da barra."
+   ],
+   "steps": [
+    "Inspire, contraia o estômago e puxe os braços com força contra a barra.",
+    "Mantenha os joelhos afastados e afaste o chão com os pés.",
+    "Quando a barra passar pelos joelhos, leve os quadris para a frente e fique em pé. Abaixe com controle."
+   ],
+   "good": "Quadris e joelhos esticados juntos na parte superior, sem inclinar-se para trás.",
+   "safety": "As anilhas podem ficar bem perto dos dedos dos pés, então confira antes de levantar. Se a virilha doer, afaste menos os pés.",
+   "easier": "Faça um levantamento terra de sumô com um kettlebell.",
+   "harder": "Adicione peso em pequenos passos."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Descanse a borda inferior das omoplatas em um banco.",
+    "Coloque a barra com uma almofada na dobra dos quadris.",
+    "Coloque os pés de forma que as canelas fiquem verticais na parte superior."
+   ],
+   "steps": [
+    "Contraia levemente o queixo e mantenha as costelas abaixadas.",
+    "Empurre os calcanhares e levante os quadris até que estejam no nível dos ombros e joelhos.",
+    "Mantenha o músculo tenso por 1-2 segundos e abaixe lentamente."
+   ],
+   "good": "Na parte superior, a parte superior do corpo está nivelada com o chão e as canelas estão verticais.",
+   "safety": "Confira se o banco não pode escorregar. No alto, contraia os glúteos em vez de arquear as costas.",
+   "easier": "Faça a ponte de glúteos no chão.",
+   "harder": "Use uma perna ou segure por 3 segundos no topo."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Coloque a polia na parte inferior e prenda a tira no tornozelo.",
+    "Fique de frente para a máquina, segure-a e incline-se ligeiramente para a frente.",
+    "Dobre ligeiramente o joelho de apoio e contraia o estômago."
+   ],
+   "steps": [
+    "Mova a perna para trás e ligeiramente para cima a partir do quadril.",
+    "Vá apenas até onde a parte inferior das costas permanecer imóvel e, em seguida, mantenha o músculo contraído por 1 segundo.",
+    "Volte devagar."
+   ],
+   "good": "O movimento termina antes dos arcos lombares. É um movimento pequeno.",
+   "easier": "Faça isso com as mãos e joelhos sem peso.",
+   "harder": "Segure por 2-3 segundos no topo."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Coloque a parte externa dos joelhos contra as almofadas.",
+    "Sente-se ereto ou incline-se ligeiramente para a frente a partir dos quadris.",
+    "Segure as alças e contraia o estômago."
+   ],
+   "steps": [
+    "Empurre os joelhos para fora o máximo que for confortável.",
+    "Mantenha o músculo tenso por 1 segundo.",
+    "Feche lentamente sem deixar os pesos baterem."
+   ],
+   "good": "A posição mais ampla que você pode alcançar enquanto a parte superior do corpo permanece imóvel.",
+   "safety": "Pare se sentir uma dor aguda na lateral do quadril.",
+   "easier": "Use uma faixa de resistência.",
+   "harder": "Mantenha a posição aberta por 2-3 segundos."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Fique na frente de um banco que esteja na altura dos joelhos.",
+    "Coloque a parte superior do pé traseiro no banco.",
+    "Mova o pé da frente o suficiente para frente para que o calcanhar fique na parte inferior."
+   ],
+   "steps": [
+    "Mantenha cerca de 80% do seu peso no pé da frente.",
+    "Abaixe-se e aproxime o joelho de trás do chão.",
+    "Empurre todo o pé da frente e levante-se."
+   ],
+   "good": "Sua coxa frontal está quase nivelada com o chão.",
+   "safety": "Encontre o equilíbrio primeiro sem peso.",
+   "easier": "Mantenha o pé de trás no chão.",
+   "harder": "Adicione halteres. Para trabalhar mais os músculos das nádegas, incline-se ligeiramente para a frente a partir dos quadris."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Coloque a metade da frente dos pés em um degrau e deixe os calcanhares soltos.",
+    "Segure alguma coisa.",
+    "Mantenha os joelhos retos, mas não travados."
+   ],
+   "steps": [
+    "Abaixe os calcanhares até sentir um alongamento e faça uma pausa por 1 segundo.",
+    "Suba o mais alto que puder na ponta dos pés.",
+    "Mantenha o músculo contraído por 1 segundo e abaixe por 2-3 segundos."
+   ],
+   "good": "Seus calcanhares são mais baixos do que o degrau na parte inferior e você fica na ponta dos pés na parte superior.",
+   "safety": "Com dor no tendão de Aquiles, não desça até o fim.",
+   "easier": "Use os dois pés no chão plano.",
+   "harder": "Use um pé de cada vez."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Coloque a metade frontal dos pés na plataforma.",
+    "Coloque a almofada nas coxas, logo acima dos joelhos.",
+    "Solte a trava de segurança."
+   ],
+   "steps": [
+    "Abaixe os calcanhares o máximo que puder e faça uma pausa por 1 segundo.",
+    "Suba o mais alto que puder e aperte.",
+    "Volte devagar."
+   ],
+   "good": "Você sente um alongamento completo na parte inferior e sobe totalmente no topo.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Pausa por 2 segundos na parte inferior."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Ajuste as ombreiras à sua altura.",
+    "Coloque a metade frontal dos pés na plataforma.",
+    "Mantenha os joelhos retos, mas não travados, e contraia o estômago."
+   ],
+   "steps": [
+    "Abaixe os calcanhares lentamente até sentir um alongamento e faça uma pausa por 1 segundo.",
+    "Suba o mais alto que puder na ponta dos pés.",
+    "Mantenha o músculo tenso por 1 segundo e abaixe lentamente."
+   ],
+   "good": "Seus calcanhares ficam mais baixos que a plataforma na parte inferior e você atinge o ponto mais alto no topo.",
+   "safety": "Não arqueie a lombar com peso alto.",
+   "easier": "Faça isso em um degrau sem peso.",
+   "harder": "Use um pé de cada vez. Para construir as panturrilhas, ficar em pé funciona melhor do que sentar."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Pressione as costas e os quadris contra a almofada e coloque os ombros sob as ombreiras.",
+    "Coloque os pés afastados na largura dos ombros no meio da plataforma, com os dedos ligeiramente voltados para fora.",
+    "Solte a trava de segurança somente quando suas pernas suportarem o peso."
+   ],
+   "steps": [
+    "Dobre os joelhos na direção dos dedos dos pés e abaixe lentamente.",
+    "Pare quando suas coxas estiverem niveladas com a plataforma ou antes de levantar os calcanhares.",
+    "Empurre com todo o pé e não trave totalmente os joelhos."
+   ],
+   "good": "Suas coxas estão no nível da plataforma ou um pouco mais abaixo e os calcanhares estão abaixados.",
+   "safety": "Se os pés estiverem altos demais na plataforma, o quadril sai do encosto embaixo e a lombar recebe a carga.",
+   "easier": "Use um movimento curto e pouco peso.",
+   "harder": "Faça uma pausa de 1-2 segundos na parte inferior."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Deite-se de costas com os joelhos dobrados.",
+    "Segure uma placa de peso no peito ou acima dela com os braços esticados.",
+    "Aproxime a região lombar do chão."
+   ],
+   "steps": [
+    "Puxe as costelas em direção aos quadris e levante as omoplatas do chão.",
+    "Mantenha o músculo tenso por 1 segundo.",
+    "Abaixe lentamente sem relaxar o estômago."
+   ],
+   "good": "Suas omoplatas saem do chão e a parte inferior das costas permanece abaixada.",
+   "safety": "Se o pescoço doer, apoie a cabeça com uma mão.",
+   "easier": "Faça flexões sem peso.",
+   "harder": "Segure por 2 segundos no topo."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Segure a barra na largura dos ombros.",
+    "Afaste os ombros das orelhas e pare de balançar.",
+    "Incline os quadris ligeiramente sob o corpo."
+   ],
+   "steps": [
+    "Levante as pernas ou joelhos à sua frente.",
+    "No topo, curve os quadris em direção ao peito. Esta é a parte que realmente trabalha os músculos abdominais.",
+    "Abaixe lentamente sem balançar."
+   ],
+   "good": "Suas coxas estão acima da horizontal e seus quadris curvam-se para cima.",
+   "safety": "Se os ombros doerem, use a cadeira romana com apoio para os braços.",
+   "easier": "Dobre os joelhos.",
+   "harder": "Mantenha as pernas retas."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Ajoelhe-se de frente para a polia e segure a corda em ambos os lados da cabeça.",
+    "Mantenha os quadris fixos acima dos joelhos.",
+    "Comece com as costas compridas."
+   ],
+   "steps": [
+    "Enrole a parte superior do corpo como se estivesse puxando as costelas em direção aos quadris.",
+    "Quando os cotovelos chegarem perto das coxas, mantenha o músculo contraído por 1 segundo.",
+    "Levante-se lentamente, sem relaxar o estômago."
+   ],
+   "good": "Os cotovelos chegam perto do meio das coxas e os quadris não se movem.",
+   "safety": "Com dor nas costas, use um peso leve e um movimento curto.",
+   "easier": "Faça flexões no chão.",
+   "harder": "Segure por 2 segundos na parte inferior."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Deite-se em um banco plano e segure-o firmemente atrás da cabeça.",
+    "Puxe os joelhos e levante os quadris de modo que o peso fique na parte superior das costas e não no pescoço.",
+    "Estique as pernas para cima e deixe o corpo reto."
+   ],
+   "steps": [
+    "Mantenha a linha reta dos ombros aos pés e abaixe lentamente.",
+    "Pare antes dos arcos lombares.",
+    "Suba na mesma linha ou puxe os joelhos para retornar."
+   ],
+   "good": "O ponto mais baixo no qual você pode manter a linha reta.",
+   "safety": "Não apoie o peso no pescoço. Não faça este exercício se tiver problemas nas costas ou no pescoço.",
+   "easier": "Mantenha os joelhos puxados para dentro ou faça apenas o caminho para baixo.",
+   "harder": "Primeiro com uma perna esticada, depois com as duas."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Coloque o banco em um ângulo baixo e trave os pés no lugar.",
+    "Cruze os braços sobre o peito.",
+    "Contraia o estômago e puxe as costelas para baixo."
+   ],
+   "steps": [
+    "Arredonde as costas e abaixe uma parte da coluna após a outra.",
+    "Pare quando suas omoplatas tocarem a almofada.",
+    "Enrole-se novamente com os músculos do estômago."
+   ],
+   "good": "Suas omoplatas tocam levemente a almofada na parte inferior e a parte superior do corpo fica quase vertical na parte superior.",
+   "safety": "Se a lombar arquear na descida, ela recebe a carga. Com dor nas costas, faça abdominais curtos.",
+   "easier": "Faça flexões no chão plano.",
+   "harder": "Segure uma placa de peso em seu peito."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sente-se no chão com os joelhos dobrados.",
+    "Incline-se para trás apenas até que suas costas fiquem retas.",
+    "Segure o peso na frente do peito com as duas mãos. Mantenha os calcanhares no chão primeiro."
+   ],
+   "steps": [
+    "Vire os ombros e o peito para o lado.",
+    "Faça uma breve pausa quando o peso estiver próximo ao seu quadril.",
+    "Vire pelo meio para o outro lado."
+   ],
+   "good": "Seu peito vira para o lado, não apenas os braços.",
+   "safety": "Girar com carga pode forçar a lombar. Não faça isto com hérnia de disco.",
+   "easier": "Faça sem peso, com os pés no chão.",
+   "harder": "Levante os pés."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Coloque a almofada logo abaixo da dobra dos quadris, para que você possa dobrar livremente os quadris.",
+    "Trave os pés na plataforma.",
+    "Segure uma placa de peso no peito e mantenha as costas retas."
+   ],
+   "steps": [
+    "Mantenha as costas imóveis e incline-se para a frente na altura dos quadris.",
+    "Pare quando sentir um alongamento na parte de trás das coxas.",
+    "Contraia os músculos das nádegas e levante-se até que o corpo forme uma linha."
+   ],
+   "good": "No topo, cabeça, costas e pernas ficam alinhadas, sem dobrar para trás.",
+   "safety": "Se a almofada estiver alta demais, a lombar faz o trabalho. Com dor nas costas, comece sem peso.",
+   "easier": "Não use peso e faça um movimento mais curto.",
+   "harder": "Segure por 2 segundos no topo."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Coloque os cotovelos sob os ombros.",
+    "Peça a alguém para colocar a placa de peso na parte inferior das costas, perto dos quadris.",
+    "Coloque os pés na largura do quadril."
+   ],
+   "steps": [
+    "Contraia os músculos das nádegas e puxe as costelas para baixo.",
+    "Empurre o chão com os cotovelos e mantenha o corpo reto.",
+    "Pare quando sua técnica de exercício falhar e retire a placa primeiro."
+   ],
+   "good": "Ganhe tempo, começando com 20-30 segundos. O set termina quando você perde a linha reta.",
+   "safety": "Pare na hora se as costas começarem a doer.",
+   "easier": "Faça uma prancha sem peso ou de joelhos.",
+   "harder": "Adicione peso em pequenos passos em vez de mais tempo."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Segure a barra na largura dos ombros ou um pouco mais larga.",
+    "Fique em pé e deixe os braços esticados.",
+    "Contraia o estômago e mantenha o queixo nivelado."
+   ],
+   "steps": [
+    "Levante os ombros em direção às orelhas.",
+    "Mantenha o músculo tenso por 1-2 segundos.",
+    "Abaixe lentamente até que seus ombros estejam totalmente abaixados."
+   ],
+   "good": "Seus ombros estão no ponto mais alto na parte superior e totalmente esticados na parte inferior.",
+   "safety": "Não gire os ombros em círculos; isso só aumenta o atrito na articulação.",
+   "easier": "Use halteres.",
+   "harder": "Segure por 3 segundos no topo."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Segure os halteres ao lado do corpo, com as palmas voltadas para o corpo.",
+    "Fique em pé e deixe os braços esticados.",
+    "Você pode colocar um pé ligeiramente à frente."
+   ],
+   "steps": [
+    "Levante os ombros para cima.",
+    "Mantenha o músculo tenso por 1-2 segundos.",
+    "Abaixe lentamente até o fim."
+   ],
+   "good": "Seus ombros estão no ponto mais alto na parte superior e relaxados na parte inferior.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Use um peso leve e mantenha os braços cerca de 30 graus para os lados; isso pode trabalhar mais os músculos da parte superior das costas."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Coloque a polia na parte inferior e prenda uma barra reta.",
+    "Dê um passo para trás e fique em pé.",
+    "Segure a barra na largura dos ombros com os braços esticados."
+   ],
+   "steps": [
+    "Levante os ombros. Eles podem recuar ligeiramente, seguindo o cabo.",
+    "Mantenha o músculo tenso por 1-2 segundos.",
+    "Abaixe lentamente."
+   ],
+   "good": "Seus ombros estão no ponto mais alto na parte superior e totalmente esticados na parte inferior.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Segure por 3 segundos no topo."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Defina as barras de segurança de forma que fiquem logo abaixo dos joelhos.",
+    "Afaste os pés na largura dos quadris e segure a barra fora das pernas.",
+    "Empurre os quadris para trás, alise as costas e puxe os braços com força."
+   ],
+   "steps": [
+    "Inspire e contraia o estômago.",
+    "Empurre os quadris para a frente e fique em pé com a barra perto das pernas.",
+    "Empurre os quadris para trás e abaixe a barra com controle. Não bata nas barras de segurança."
+   ],
+   "good": "No topo, seus quadris estão retos e você fica ereto.",
+   "safety": "O erro mais comum é peso demais, porque o movimento é curto. Se as costas curvarem, use menos.",
+   "easier": "Faça o levantamento terra romeno.",
+   "harder": "Coloque a barra mais abaixo nas canelas."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Fique no meio da barra de armadilha e segure o centro das alças.",
+    "Mantenha as costas retas e use as pernas para levantar a barra.",
+    "Fique em pé e deixe os braços esticados."
+   ],
+   "steps": [
+    "Levante os ombros e ligeiramente para trás.",
+    "Mantenha o músculo tenso por 1-2 segundos.",
+    "Abaixe lentamente. Após a série, abaixe a barra usando as pernas."
+   ],
+   "good": "Seus ombros estão no ponto mais alto na parte superior e totalmente esticados na parte inferior.",
+   "safety": "Pegue e largue a barra com as costas retas, como no levantamento terra.",
+   "easier": "Use halteres.",
+   "harder": "Segure por 3 segundos no topo."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Descanse o antebraço em um banco com o pulso sobre a borda.",
+    "Vire a palma da mão para cima.",
+    "Segure o haltere com firmeza."
+   ],
+   "steps": [
+    "Deixe seu pulso dobrar lentamente.",
+    "Pausa por 1 segundo na parte inferior.",
+    "Enrole o pulso e aperte."
+   ],
+   "good": "Seu pulso está totalmente aberto na parte inferior e dobrado na parte superior.",
+   "safety": "Não deixe o halter rolar para a ponta dos dedos, porque isso força o punho.",
+   "easier": "Use um peso mais leve.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Descanse o antebraço em um banco ou na coxa com o pulso sobre a borda.",
+    "Vire a palma da mão para baixo.",
+    "Escolha um peso leve."
+   ],
+   "steps": [
+    "Deixe seu pulso dobrar lentamente.",
+    "Faça uma breve pausa na parte inferior.",
+    "Levante as costas da mão e aperte brevemente."
+   ],
+   "good": "Seu pulso está dobrado na parte inferior e sua mão está na altura do antebraço ou um pouco mais alta na parte superior.",
+   "safety": "Se tiver dor de cotovelo de tenista, consulte antes um profissional.",
+   "easier": "Use uma faixa de resistência.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Segure a barra na largura dos ombros, com as palmas para baixo.",
+    "Mantenha os cotovelos fixos próximos ao corpo.",
+    "Mantenha os pulsos alinhados com os antebraços."
+   ],
+   "steps": [
+    "Mantenha os pulsos retos e levante a barra na frente dos ombros.",
+    "Faça uma breve pausa.",
+    "Abaixe lentamente até que seus braços estejam retos."
+   ],
+   "good": "Seus braços estão retos na parte inferior e os antebraços estão quase verticais na parte superior.",
+   "safety": "Se os punhos doerem, use uma barra W (EZ).",
+   "easier": "Faça cachos de martelo.",
+   "harder": "Demore 4 segundos para diminuir o peso."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Limpe o caminho que você vai trilhar.",
+    "Fique entre os pesos, mantenha as costas retas e use as pernas para levantá-los.",
+    "Mantenha o peito para cima e os ombros para trás."
+   ],
+   "steps": [
+    "Contraia o estômago e caminhe com passos curtos e regulares.",
+    "Não deixe os pesos balançarem.",
+    "Pare na distância escolhida, dobre os joelhos e coloque os pesos no chão."
+   ],
+   "good": "Caminhe por distância ou tempo: 20-40 metros ou 20-40 segundos.",
+   "safety": "Largue os pesos quando a postura se desfizer. Não os deixe cair nos pés.",
+   "easier": "Use menos peso ou uma distância menor.",
+   "harder": "Carregue um peso apenas com uma mão."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Coloque duas placas de peso juntas com os lados lisos voltados para fora.",
+    "Coloque quatro dedos de um lado e o polegar do outro.",
+    "Mantenha os pés afastados das placas."
+   ],
+   "steps": [
+    "Aperte as placas com firmeza, levante-as e segure-as ao seu lado.",
+    "Fique em pé com o ombro para trás.",
+    "Coloque-os no chão antes que seu aperto comece a escorregar."
+   ],
+   "good": "Segure o tempo: 15-30 segundos.",
+   "safety": "As anilhas podem cair nos pés, então use calçado fechado.",
+   "easier": "Use uma placa mais grossa.",
+   "harder": "Segure por mais tempo ou use mais peso."
+  }
+ }
+}

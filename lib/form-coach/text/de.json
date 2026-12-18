@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Vorbereitung",
+  "movement": "Bewegung",
+  "good_rep": "Saubere Wiederholung",
+  "breathing": "Atmung",
+  "tempo": "Tempo",
+  "main_muscles": "Hauptmuskeln",
+  "helper_muscles": "Hilfsmuskeln",
+  "mistakes": "Häufige Fehler",
+  "safety": "Sicherheit",
+  "easier": "Leichter",
+  "harder": "Schwerer",
+  "rules": "Regeln für jede Übung",
+  "not_checked": "Das kann die Kamera nicht prüfen. Achte selbst darauf.",
+  "cam_start": "Meine Ausführung mit der Kamera prüfen",
+  "timer_start": "Timer starten",
+  "cam_trial": "Das ist eine Testversion und kann sich irren. Wenn etwas wehtut, hör auf, egal was die App sagt.",
+  "cam_private": "Das Video bleibt auf deinem Gerät. Es wird weder aufgezeichnet noch gesendet.",
+  "cam_download": "Beim ersten Mal werden etwa 15 MB geladen.",
+  "start": "Starten",
+  "finish": "Satz beenden",
+  "close": "Schließen",
+  "reps": "Wiederholungen",
+  "time": "Zeit",
+  "clean_reps": "Saubere Wiederholungen",
+  "sound_on": "Ton an",
+  "sound_off": "Ton aus",
+  "switch_camera": "Kamera wechseln",
+  "loading": "Kamera wird vorbereitet",
+  "result": "Dein Satz",
+  "again": "Noch ein Satz",
+  "use_reps": "Diese Wiederholungen übernehmen",
+  "no_issues": "Keine Fehler bei den Punkten, die die Kamera prüfen konnte.",
+  "no_permission": "Der Kamerazugriff ist aus. Erlaube ihn in den Einstellungen und versuch es noch einmal.",
+  "no_camera": "Die Kamera ließ sich nicht öffnen. Schließ andere Apps, die sie nutzen, und versuch es noch einmal.",
+  "load_failed": "Die Prüfung konnte nicht starten. Prüf deine Verbindung und versuch es noch einmal.",
+  "cam_red": "Kleine Fehler leuchten gelb, große rot. Du hörst auch, wie du sie korrigierst.",
+  "rest": "Pause",
+  "exact": "Genauere Erkennung",
+  "exact_hint": "Verfolgt deine Gelenke ruhiger. Lädt 31 MB herunter, nutze WLAN.",
+  "angle_elbow": "Ellenbogenwinkel",
+  "angle_shoulder": "Schulterwinkel",
+  "angle_hip": "Hüftwinkel",
+  "angle_knee": "Kniewinkel",
+  "set_of": "Satz {n}/{m}",
+  "next_set": "Nächster Satz",
+  "next_exercise": "Nächste Übung",
+  "finish_exercise": "Übung beenden",
+  "finish_workout": "Training beenden",
+  "finish_anyway": "Es fehlen noch Sätze. Trotzdem beenden",
+  "begin_exercise": "Start",
+  "resume": "Weiter",
+  "swap": "Tauschen",
+  "instead_of": "Geplant: {name}",
+  "by_hand": "Ohne Kamera machen",
+  "by_camera": "Mit Kamera machen",
+  "set_done": "Satz fertig",
+  "start_now": "Jetzt starten",
+  "more_rest": "+15 s",
+  "auto_next": "Nach der Pause startet der nächste Satz von selbst.",
+  "weight": "Gewicht (kg)",
+  "more": "Mehr",
+  "less": "Weniger",
+  "congrats": "Gut gemacht!",
+  "all_sets": "Du hast alle Sätze geschafft.",
+  "sets": "Sätze",
+  "total_weight": "Gesamtgewicht",
+  "best": "Deine beste Übung",
+  "improve": "Für das nächste Mal",
+  "verdict_perfect": "Ein großartiges Training",
+  "verdict_strong": "Ein starkes Training",
+  "verdict_good": "Gute Arbeit",
+  "verdict_started": "Auch Anfangen zählt",
+  "verdict_perfect_why": "Du hast alle Sätze geschafft und sauber gearbeitet.",
+  "verdict_strong_why": "Du hast alle Sätze geschafft. Als Nächstes: sauberere Wiederholungen.",
+  "verdict_good_why": "Du hast den größten Teil deines Trainings geschafft.",
+  "verdict_started_why": "Heute war es kurz. Nimm dir nächstes Mal einen Satz mehr vor.",
+  "sending": "Alex bekommt die Zusammenfassung",
+  "sent": "Alex hat die Zusammenfassung deines Trainings.",
+  "send_failed": "Die Zusammenfassung wurde nicht gespeichert. Prüfe deine Verbindung und versuche es noch einmal.",
+  "retry": "Noch einmal versuchen",
+  "ask_alex": "Mit Alex sprechen",
+  "done": "Fertig",
+  "kept": "Dein Training bleibt auf diesem Gerät. Du kannst es heute später fortsetzen.",
+  "from_here": "Von hier aus kann ich {n} von {m} Punkten prüfen.",
+  "alex_draft": "Ich bin mit meinem Training fertig. Wie lief es, und was soll ich beim nächsten Mal ändern?",
+  "cam_summary": "Nach dem Training bekommt Alex nur eine kurze Zusammenfassung: Sätze, Wiederholungen, Gewicht und was du verbessern kannst.",
+  "any_place": "Ein anderer Platz geht auch. Wenn ich dich nicht sehe, sage ich es dir.",
+  "replay_wrong": "So hast du es gemacht.",
+  "replay_best": "Deine sauberste Wiederholung.",
+  "replay_note": "Eine Zeichnung, kein Video.",
+  "one_side": "Stell es auf die Seite des arbeitenden Arms.",
+  "locked": "Ich folge nur dir",
+  "gentle": "Kleine Korrektur",
+  "firm": "Achtung",
+  "auto_translated": "Dieser Text wurde automatisch übersetzt."
+ },
+ "rules": {
+  "warm_up": "Mach zuerst 1-2 Aufwärmsätze mit leichtem Gewicht.",
+  "weight": "Wähle ein Gewicht, mit dem deine Technik bis zur letzten Wiederholung sauber bleibt.",
+  "range": "Nutze den größten Bewegungsumfang, den du kontrollieren kannst.",
+  "pain": "Hör sofort auf bei stechendem Schmerz, Taubheit, Schwindel oder Brustschmerzen.",
+  "pressure": "Bei Bluthochdruck oder Herzproblemen: Halte nie die Luft an und frag vorher deinen Arzt."
+ },
+ "breath": {
+  "push": "Atme beim Drücken aus und auf dem Rückweg ein.",
+  "pull": "Atme beim Ziehen aus und auf dem Rückweg ein.",
+  "effort": "Atme beim anstrengenden Teil aus und auf dem Rückweg ein.",
+  "steady": "Atme gleichmäßig weiter. Halte nicht die Luft an.",
+  "brace": "Atme vor der Wiederholung ein und spanne den Bauch an. Atme nach dem schwersten Punkt aus."
+ },
+ "tempo": {
+  "controlled": "1-2 Sekunden für den anstrengenden Teil, 2-3 Sekunden zurück.",
+  "jump": "Schnell hoch, weich landen. Finde dein Gleichgewicht vor der nächsten Wiederholung.",
+  "hold": "Bleib ruhig. Hör auf, wenn deine Haltung nachlässt.",
+  "slow": "Langsam und ohne Pause, 4-6 Sekunden pro Wiederholung.",
+  "rhythm": "So schnell, wie Hüfte und Rücken ruhig bleiben.",
+  "walk": "Kurze, gleichmäßige Schritte. Nicht hetzen.",
+  "climb": "Halte nach jedem Schritt an und finde dein Gleichgewicht."
+ },
+ "view": {
+  "side": "Stell das Handy seitlich von dir auf, auf Hüfthöhe, 2-3 Meter entfernt.",
+  "front": "Stell das Handy vor dir auf, auf Brusthöhe, 2-3 Meter entfernt.",
+  "diagonal": "Stell das Handy schräg vor dir auf, auf Hüfthöhe, 2-3 Meter entfernt.",
+  "back": "Stell das Handy hinter dir auf, auf Brusthöhe, 2-3 Meter entfernt.",
+  "head": "Stell das Handy hinter deinem Kopf auf, etwas höher als die Bank, 2 Meter entfernt.",
+  "above": "Stell das Handy erhöht auf, sodass es auf dich herabschaut."
+ },
+ "level": {
+  "full": "Zählt deine Wiederholungen und prüft deine Technik.",
+  "partial": "Zählt deine Wiederholungen und prüft einen Teil deiner Technik.",
+  "count": "Zählt deine Wiederholungen und prüft Umfang und Tempo. Das Gerät verdeckt den Rest deines Körpers.",
+  "timer": "Misst nur die Zeit. Die Kamera kann diese Übung nicht beurteilen."
+ },
+ "status": {
+  "step_back": "Geh zurück, bis dein ganzer Körper im Bild ist.",
+  "too_dark": "Es ist zu dunkel. Mach mehr Licht an.",
+  "one_person": "Ich folge nur dir. Habe ich jemand anderen gewählt, tippe auf dich.",
+  "hold_still": "Bleib ruhig in der Startposition.",
+  "begin": "Bereit. Du kannst anfangen.",
+  "lost": "Ich sehe dich nicht gut. Das Zählen ist pausiert.",
+  "fixed": "Jetzt stimmt es. Weiter so.",
+  "last_two": "Noch zwei Wiederholungen.",
+  "target": "Ziel erreicht. Du kannst den Satz beenden.",
+  "move": "Von hier sehe ich dich nicht gut. Stell das Handy oder dich woanders hin."
+ },
+ "advice": {
+  "stop_and_check": "Hör hier auf. Korrigiere deine Technik vor dem nächsten Satz.",
+  "lighten": "Nimm im nächsten Satz weniger Gewicht.",
+  "fix_one_thing": "Behalte das Gewicht und arbeite im nächsten Satz an diesem einen Punkt.",
+  "keep": "Guter Satz. Mach den nächsten genauso.",
+  "progress": "Sauberer Satz. Der nächste darf etwas schwerer sein.",
+  "not_enough_data": "Die Kamera hat zu wenig gesehen, um diesen Satz zu beurteilen."
+ },
+ "muscle": {
+  "chest": "Brust",
+  "upper_chest": "Obere Brust",
+  "lower_chest": "Untere Brust",
+  "front_delts": "Vordere Schulter",
+  "side_delts": "Seitliche Schulter",
+  "rear_delts": "Hintere Schulter",
+  "shoulders": "Schultern",
+  "rotator_cuff": "Rotatorenmanschette",
+  "triceps": "Trizeps",
+  "biceps": "Bizeps",
+  "forearms": "Unterarme",
+  "grip": "Griffkraft",
+  "lats": "Latissimus",
+  "mid_back": "Mittlerer Rücken",
+  "upper_back": "Oberer Rücken",
+  "traps": "Trapezmuskel",
+  "lower_back": "Unterer Rücken",
+  "abs": "Bauch",
+  "obliques": "Seitliche Bauchmuskeln",
+  "glutes": "Po",
+  "side_glutes": "Seitliche Hüfte",
+  "quads": "Vordere Oberschenkel",
+  "hamstrings": "Hintere Oberschenkel",
+  "inner_thighs": "Innere Oberschenkel",
+  "hip_flexors": "Hüftbeuger",
+  "calves": "Waden",
+  "deep_calves": "Tiefe Wadenmuskeln (Soleus)",
+  "heart_lungs": "Herz und Lunge",
+  "stabilizers": "Stützmuskeln"
+ },
+ "talk": {
+  "good": [
+   "Sehr gut, genau so.",
+   "Saubere Wiederholung, weiter so.",
+   "Deine Technik sieht gut aus.",
+   "Super Rhythmus.",
+   "Genau so."
+  ],
+  "push": [
+   "Komm, du schaffst das.",
+   "Nicht aufhören, gleich geschafft.",
+   "Du bist stark, weiter.",
+   "Noch eine, komm."
+  ],
+  "grind": [
+   "Ich sehe, es wird schwer. Zieh es durch.",
+   "Langsamer, aber du hast es im Griff. Weiter.",
+   "Jetzt zählt es. Nicht aufhören."
+  ],
+  "half": [
+   "Die Hälfte ist geschafft, weiter so.",
+   "Halbzeit."
+  ],
+  "posture": [
+   "Bleib aufrecht und spanne den Bauch an.",
+   "Atme weiter, halte nicht die Luft an.",
+   "Lass die Schultern locker.",
+   "Lass dir auf dem Rückweg Zeit."
+  ],
+  "extra": [
+   "Ziel übertroffen, super.",
+   "Das ist ein Bonus.",
+   "Weiter, solange die Technik stimmt."
+  ],
+  "idle": [
+   "Mach weiter, wenn du bereit bist.",
+   "Einmal durchatmen, dann noch eine."
+  ],
+  "hold": [
+   "Sehr gut, bleib ruhig.",
+   "Halte durch, es läuft gut.",
+   "Noch ein bisschen, du schaffst das."
+  ],
+  "rest": [
+   "Guter Satz. Jetzt Pause.",
+   "Satz fertig. Komm zu Atem.",
+   "Schön. Trink etwas und ruh dich aus."
+  ],
+  "rest_soon": [
+   "Noch zehn Sekunden, mach dich bereit."
+  ],
+  "set_go": [
+   "Nächster Satz. Geh auf deinen Platz.",
+   "Die Pause ist vorbei. Geh in Position."
+  ],
+  "last_set": [
+   "Letzter Satz. Gib alles.",
+   "Das ist der letzte Satz, komm."
+  ],
+  "exercise_done": [
+   "Gut gemacht, diese Übung ist fertig.",
+   "Alle Sätze geschafft, gut gemacht."
+  ],
+  "workout_done": [
+   "Gut gemacht, das Training ist fertig. Starke Leistung."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Du gehst nicht tief genug",
+   "why": "Der Teil fehlt, in dem der Muskel gedehnt wird.",
+   "cue": "Geh etwas tiefer."
+  },
+  "partial_top": {
+   "what": "Du hörst zu früh auf",
+   "why": "Der Muskel spannt sich nicht ganz an.",
+   "cue": "Führe die Bewegung zu Ende."
+  },
+  "partial_pull": {
+   "what": "Du ziehst nicht weit genug",
+   "why": "Deine Schulterblätter kommen nicht zusammen.",
+   "cue": "Zieh etwas weiter."
+  },
+  "heel_not_low": {
+   "what": "Deine Fersen gehen nicht tief genug",
+   "why": "Die Wade wird nicht gedehnt, und das ist der wichtigste Teil.",
+   "cue": "Senk die Fersen tiefer."
+  },
+  "no_full_stretch": {
+   "what": "Du gehst nicht ganz zurück",
+   "why": "Der Teil fehlt, in dem der Muskel gedehnt wird.",
+   "cue": "Geh zurück, bis deine Arme gestreckt sind."
+  },
+  "arms_not_straight": {
+   "what": "Deine Arme werden nicht gestreckt",
+   "why": "Der schwerste Teil der Bewegung fehlt.",
+   "cue": "Streck die Arme ganz."
+  },
+  "hips_not_open": {
+   "what": "Deine Hüfte streckt sich nicht ganz",
+   "why": "Dein Po spannt sich nicht ganz an.",
+   "cue": "Schieb die Hüfte weiter und spann den Po an."
+  },
+  "knee_drive_short": {
+   "what": "Dein Knie kommt nicht weit genug vor",
+   "why": "Dein Bauch macht nur die halbe Arbeit.",
+   "cue": "Zieh das Knie näher zur Brust."
+  },
+  "holds_too_high": {
+   "what": "Du bleibst zu hoch",
+   "why": "Deine Oberschenkel tragen weniger Last.",
+   "cue": "Rutsch etwas tiefer."
+  },
+  "drops_fast": {
+   "what": "Du gehst zu schnell zurück",
+   "why": "Die Muskeln ruhen sich aus und die Gelenke tragen die Last.",
+   "cue": "Geh langsamer zurück."
+  },
+  "rushes": {
+   "what": "Du bewegst dich zu schnell",
+   "why": "Der Schwung arbeitet statt deiner Muskeln.",
+   "cue": "Langsamer, behalte die Kontrolle."
+  },
+  "no_pause": {
+   "what": "Du hältst nicht kurz an",
+   "why": "Der Muskel spannt sich nicht ganz an.",
+   "cue": "Halte am Ende kurz an."
+  },
+  "bounces": {
+   "what": "Du lässt die Stange von der Brust abprallen",
+   "why": "Du verlierst die Kontrolle und deine Rippen bekommen den Stoß ab.",
+   "cue": "Halte kurz auf der Brust an."
+  },
+  "hips_sag": {
+   "what": "Deine Hüfte hängt durch",
+   "why": "Der untere Rücken trägt die Last statt des Bauchs.",
+   "cue": "Spann den Bauch an und heb die Hüfte."
+  },
+  "hips_high": {
+   "what": "Deine Hüfte ist zu hoch",
+   "why": "Bauch und Brust arbeiten weniger.",
+   "cue": "Senk die Hüfte, bis du eine Linie bildest."
+  },
+  "hips_drop": {
+   "what": "Deine Hüfte sinkt ab",
+   "why": "Die Last wandert von den Schultern zur Brust.",
+   "cue": "Halte die Hüfte hoch."
+  },
+  "body_breaks": {
+   "what": "Du knickst in der Hüfte ein",
+   "why": "Die Hüfte schwingt, statt dass der Rücken zieht.",
+   "cue": "Beweg deinen Körper als Einheit."
+  },
+  "torso_swings": {
+   "what": "Du schwingst mit dem Oberkörper",
+   "why": "Schwung hebt das Gewicht und belastet den unteren Rücken.",
+   "cue": "Halte den Körper ruhig. Nimm notfalls weniger Gewicht."
+  },
+  "torso_rises": {
+   "what": "Dein Oberkörper richtet sich auf",
+   "why": "Beine und unterer Rücken übernehmen die Arbeit.",
+   "cue": "Behalte den Winkel deines Oberkörpers bei."
+  },
+  "torso_turns": {
+   "what": "Dein Körper dreht sich",
+   "why": "Die Drehung ersetzt die Muskelarbeit.",
+   "cue": "Halte Brust und Hüfte gerade."
+  },
+  "leans_back": {
+   "what": "Du lehnst dich zurück",
+   "why": "Der untere Rücken wird gestaucht.",
+   "cue": "Spann Po und Bauch an und bleib aufrecht."
+  },
+  "leans_sideways": {
+   "what": "Du lehnst dich zur Seite",
+   "why": "Eine Seite des Rückens trägt die Last.",
+   "cue": "Halte die Schultern auf gleicher Höhe."
+  },
+  "chest_drops": {
+   "what": "Deine Brust kippt nach vorn",
+   "why": "Die Last wandert in den unteren Rücken.",
+   "cue": "Halte die Brust oben."
+  },
+  "hips_rise_first": {
+   "what": "Deine Hüfte steigt zuerst",
+   "why": "Der Rücken muss das Gewicht allein heben.",
+   "cue": "Heb Brust und Hüfte gemeinsam."
+  },
+  "overextends_top": {
+   "what": "Du lehnst dich oben zurück",
+   "why": "Der untere Rücken wird gestaucht.",
+   "cue": "Steh einfach gerade. Lehn dich nicht zurück."
+  },
+  "lifts_too_high": {
+   "what": "Du hebst zu hoch",
+   "why": "Der untere Rücken wird gestaucht.",
+   "cue": "Heb weniger hoch und bleib kontrolliert."
+  },
+  "hips_lift": {
+   "what": "Deine Hüfte löst sich vom Polster",
+   "why": "Der untere Rücken geht ins Hohlkreuz und trägt die Last.",
+   "cue": "Drück die Hüfte ins Polster."
+  },
+  "hips_move": {
+   "what": "Deine Hüfte bewegt sich",
+   "why": "Die Hüfte übernimmt die Arbeit des Bauchs.",
+   "cue": "Halte die Hüfte ruhig und roll den Bauch ein."
+  },
+  "leaves_pad": {
+   "what": "Du löst dich vom Polster",
+   "why": "Du verlierst den Halt und der untere Rücken hilft mit.",
+   "cue": "Bleib fest am Polster."
+  },
+  "hip_bends": {
+   "what": "Deine Hüfte knickt ein",
+   "why": "Der Bauch verliert die Spannung.",
+   "cue": "Halte deinen Körper in einer Linie."
+  },
+  "back_off_wall": {
+   "what": "Dein Rücken löst sich von der Wand",
+   "why": "Du verlierst den Halt.",
+   "cue": "Drück den Rücken an die Wand."
+  },
+  "back_rounds": {
+   "what": "Dein Rücken wird rund",
+   "why": "Die Belastung der Wirbelsäule steigt.",
+   "cue": "Hör auf, nimm weniger Gewicht und streck den Rücken."
+  },
+  "back_arches": {
+   "what": "Du gehst ins Hohlkreuz",
+   "why": "Der untere Rücken trägt die Last.",
+   "cue": "Spann den Bauch an und zieh die Rippen nach unten."
+  },
+  "low_back_lifts": {
+   "what": "Dein unterer Rücken hebt ab",
+   "why": "Die Hüftmuskeln ziehen an der Wirbelsäule.",
+   "cue": "Drück den unteren Rücken auf den Boden und heb die Beine höher."
+  },
+  "pelvis_tucks": {
+   "what": "Dein Becken rollt vom Polster",
+   "why": "Der untere Rücken wird unter Last rund.",
+   "cue": "Geh nicht so tief."
+  },
+  "elbows_flare": {
+   "what": "Deine Ellbogen zeigen nach außen",
+   "why": "Die Schultern tragen mehr Last.",
+   "cue": "Nimm die Ellbogen näher an den Körper."
+  },
+  "elbows_drop": {
+   "what": "Deine Ellbogen sinken ab",
+   "why": "Daraus wird normales Rudern.",
+   "cue": "Halte die Ellbogen auf Schulterhöhe."
+  },
+  "elbow_bends": {
+   "what": "Dein Ellbogenwinkel ändert sich",
+   "why": "Die Arme übernehmen die Arbeit.",
+   "cue": "Behalte den Winkel im Ellbogen bei."
+  },
+  "elbow_drifts": {
+   "what": "Deine Oberarme bewegen sich",
+   "why": "Die Schultern übernehmen die Arbeit.",
+   "cue": "Halte die Oberarme ruhig."
+  },
+  "arm_leaves_pad": {
+   "what": "Dein Oberarm löst sich vom Polster",
+   "why": "Schulter und Rücken helfen mit.",
+   "cue": "Drück den Oberarm ins Polster."
+  },
+  "arms_bend": {
+   "what": "Deine Arme beugen sich",
+   "why": "Der Bizeps zieht statt des Trapezmuskels.",
+   "cue": "Halte die Arme gestreckt."
+  },
+  "shrugs": {
+   "what": "Deine Schultern ziehen zu den Ohren",
+   "why": "Die Nackenmuskeln übernehmen.",
+   "cue": "Zieh die Schultern nach unten, weg von den Ohren."
+  },
+  "above_shoulder": {
+   "what": "Du hebst über Schulterhöhe",
+   "why": "Im Schultergelenk wird es eng.",
+   "cue": "Stopp auf Schulterhöhe."
+  },
+  "hand_above_elbow": {
+   "what": "Deine Hände sind höher als die Ellbogen",
+   "why": "Die Last wandert in die vordere Schulter.",
+   "cue": "Führe mit den Ellbogen."
+  },
+  "shoulder_too_deep": {
+   "what": "Du gehst zu tief",
+   "why": "Die vordere Schulter wird überdehnt.",
+   "cue": "Geh nicht so tief."
+  },
+  "arms_too_far_back": {
+   "what": "Deine Arme gehen zu weit nach hinten",
+   "why": "Die vordere Schulter wird überdehnt.",
+   "cue": "Stopp auf Schulterhöhe."
+  },
+  "uneven_arms": {
+   "what": "Deine Arme arbeiten ungleich",
+   "why": "Eine Seite macht mehr Arbeit.",
+   "cue": "Beweg beide Arme gemeinsam."
+  },
+  "support_arm_bends": {
+   "what": "Dein Stützarm beugt sich",
+   "why": "Daraus wird ein normaler Liegestütz.",
+   "cue": "Streck den anderen Arm."
+  },
+  "hands_too_far_up": {
+   "what": "Deine Hände sind zu weit vorn",
+   "why": "Schultern und Handgelenke werden belastet.",
+   "cue": "Setz die Hände unter die Brust."
+  },
+  "hands_too_narrow": {
+   "what": "Deine Hände sind zu eng",
+   "why": "Handgelenke und Ellbogen werden belastet.",
+   "cue": "Greif schulterbreit."
+  },
+  "shoulders_behind_hands": {
+   "what": "Deine Schultern sind nicht über den Händen",
+   "why": "Die Schultern verlieren die Last.",
+   "cue": "Bring die Schultern über die Hände."
+  },
+  "pulls_too_high": {
+   "what": "Du ziehst zu hoch",
+   "why": "Nacken und Arme arbeiten statt des Rückens.",
+   "cue": "Zieh die Ellbogen zur Hüfte."
+  },
+  "bar_too_high": {
+   "what": "Die Stange kommt zu weit oben an",
+   "why": "Die vordere Schulter wird belastet.",
+   "cue": "Senk die Stange zur unteren Brust."
+  },
+  "bar_drifts": {
+   "what": "Das Gewicht entfernt sich vom Körper",
+   "why": "Die Last auf Rücken und Schultern wächst.",
+   "cue": "Halte das Gewicht nah am Körper."
+  },
+  "behind_neck": {
+   "what": "Du ziehst hinter den Nacken",
+   "why": "Schultern und Nacken sind gefährdet.",
+   "cue": "Zieh vor dir zur oberen Brust."
+  },
+  "arms_swing": {
+   "what": "Du schwingst mit den Armen",
+   "why": "Die Arme geben Schwung und der Bauch ruht.",
+   "cue": "Halte die Arme ruhig."
+  },
+  "arms_only": {
+   "what": "Nur deine Arme bewegen sich",
+   "why": "Die seitlichen Bauchmuskeln arbeiten nicht.",
+   "cue": "Dreh auch die Schultern mit."
+  },
+  "rotation_missing": {
+   "what": "Du drehst nicht ganz",
+   "why": "Ein Teil der Schulter arbeitet nicht.",
+   "cue": "Dreh die Hände bis zum Ende."
+  },
+  "rolls_shoulders": {
+   "what": "Du rollst die Schultern",
+   "why": "Das Gelenk reibt ohne Nutzen.",
+   "cue": "Heb gerade nach oben."
+  },
+  "shoulders_forward": {
+   "what": "Deine Schultern fallen nach vorn",
+   "why": "Brust und oberer Rücken verlieren Spannung.",
+   "cue": "Heb die Brust und halte die Schultern hinten."
+  },
+  "wrist_bends": {
+   "what": "Deine Handgelenke knicken ab",
+   "why": "Die Handgelenke werden belastet.",
+   "cue": "Halte die Handgelenke gerade."
+  },
+  "forearm_tilts": {
+   "what": "Deine Ellbogen sind nicht unter den Handgelenken",
+   "why": "Die Last zieht Ellbogen und Schultern zur Seite.",
+   "cue": "Halte die Ellbogen unter den Handgelenken."
+  },
+  "forearm_lifts": {
+   "what": "Dein Unterarm hebt ab",
+   "why": "Der Oberarm hilft mit.",
+   "cue": "Lass den Unterarm liegen."
+  },
+  "hands_touch_floor": {
+   "what": "Deine Hände berühren den Boden",
+   "why": "Die Muskeln ruhen sich aus.",
+   "cue": "Halte die Hände über dem Boden."
+  },
+  "weights_clash": {
+   "what": "Die Kurzhanteln stoßen zusammen",
+   "why": "Du kannst die Kontrolle verlieren.",
+   "cue": "Stopp, kurz bevor sie sich berühren."
+  },
+  "weak_pinch": {
+   "what": "Du hältst mit der Handfläche",
+   "why": "Finger und Daumen arbeiten nicht.",
+   "cue": "Drück mit den Fingerspitzen und nutze alle Finger."
+  },
+  "neck_off_line": {
+   "what": "Dein Kopf ist nicht in einer Linie",
+   "why": "Der Nacken wird belastet.",
+   "cue": "Halte den Nacken lang, in einer Linie mit dem Rücken."
+  },
+  "pulls_neck": {
+   "what": "Du ziehst am Nacken",
+   "why": "Der Nacken wird belastet.",
+   "cue": "Lass Platz zwischen Kinn und Brust."
+  },
+  "knees_cave": {
+   "what": "Deine Knie fallen nach innen",
+   "why": "Das Kniegelenk wird seitlich belastet.",
+   "cue": "Drück die Knie nach außen, in Richtung der Zehen."
+  },
+  "knee_caves": {
+   "what": "Dein Knie fällt nach innen",
+   "why": "Das Kniegelenk wird seitlich belastet.",
+   "cue": "Halte das Knie in Richtung der Zehen."
+  },
+  "knees_past_toes": {
+   "what": "Deine Knie sind zu weit vorn",
+   "why": "Der Druck vorn im Knie steigt.",
+   "cue": "Setz die Füße etwas weiter nach vorn."
+  },
+  "knee_locks": {
+   "what": "Du drückst die Knie ganz durch",
+   "why": "Die Last wandert vom Muskel ins Gelenk.",
+   "cue": "Lass die Knie leicht gebeugt."
+  },
+  "knee_angle_changes": {
+   "what": "Du beugst die Knie zu stark",
+   "why": "Daraus wird eine Kniebeuge.",
+   "cue": "Halte die Knie ruhig und schieb die Hüfte zurück."
+  },
+  "knees_bend": {
+   "what": "Deine Knie beugen sich",
+   "why": "Die Oberschenkel übernehmen die Arbeit.",
+   "cue": "Halte die Beine gestreckt."
+  },
+  "support_leg_bends": {
+   "what": "Dein anderes Bein beugt sich",
+   "why": "Du verlierst Dehnung und Gleichgewicht.",
+   "cue": "Halte das andere Bein gestreckt."
+  },
+  "heels_lift": {
+   "what": "Deine Fersen heben ab",
+   "why": "Du kippst nach vorn und die Knie tragen die Last.",
+   "cue": "Drück die Fersen in den Boden."
+  },
+  "stiff_landing": {
+   "what": "Du landest mit steifen Beinen",
+   "why": "Die Gelenke bekommen den Stoß ab.",
+   "cue": "Beug die Knie und lande weich."
+  },
+  "step_length_off": {
+   "what": "Deine Schrittlänge passt nicht",
+   "why": "Ein kurzer Schritt belastet das Knie, ein langer die Leiste.",
+   "cue": "Pass deinen Schritt an."
+  },
+  "stance_too_wide": {
+   "what": "Deine Füße stehen zu weit auseinander",
+   "why": "Leiste und Hüfte werden belastet.",
+   "cue": "Stell die Füße etwas enger."
+  },
+  "kicks_too_big": {
+   "what": "Deine Beinschläge sind zu groß",
+   "why": "Der untere Rücken beginnt sich zu bewegen.",
+   "cue": "Mach kleinere Schläge."
+  },
+  "hips_far_from_bench": {
+   "what": "Deine Hüfte entfernt sich von der Bank",
+   "why": "Die Schultern werden weiter nach hinten gezwungen.",
+   "cue": "Bleib nah an der Bank."
+  },
+  "no_hip_curl": {
+   "what": "Nur deine Beine bewegen sich",
+   "why": "Die Hüftmuskeln übernehmen die Arbeit des Bauchs.",
+   "cue": "Roll oben das Becken nach oben ein."
+  },
+  "step_too_crossed": {
+   "what": "Du kreuzt das Bein zu weit",
+   "why": "Knie und Hüfte verdrehen sich.",
+   "cue": "Kreuz etwas weniger."
+  },
+  "feet_too_early": {
+   "what": "Deine Füße bewegen sich zu früh",
+   "why": "Das Gewicht liegt auf den Schultern, bevor die Arme bereit sind.",
+   "cue": "Drück dich erst mit den Armen hoch, dann beweg die Füße."
+  },
+  "lifts_with_back": {
+   "what": "Du hebst mit dem Rücken",
+   "why": "Der untere Rücken wird plötzlich belastet.",
+   "cue": "Beug die Knie und heb aus den Beinen."
+  },
+  "too_heavy": {
+   "what": "Das Gewicht ist zu schwer",
+   "why": "Die Sehne außen am Ellbogen wird belastet.",
+   "cue": "Wähle ein leichteres Gewicht."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Knie dich auf eine Matte und setz die Hände etwas weiter als schulterbreit auf, Finger nach vorn.",
+    "Geh mit den Händen nach vorn, bis Kopf, Rücken, Hüfte und Knie eine Linie bilden.",
+    "Spann Bauch und Po an. Die Hüfte bleibt offen und schiebt sich nicht nach hinten."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk die Brust zwischen die Hände, die Oberarme etwa 45-60 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust wenige Zentimeter über dem Boden ist.",
+    "Drück den Boden weg und komm mit Brust und Hüfte gemeinsam hoch."
+   ],
+   "good": "Deine Brust kommt ganz nah an den Boden und deine Arme sind oben gestreckt.",
+   "safety": "Stütz dich auf die weiche Stelle knapp über den Kniescheiben, nicht auf die Kniescheiben selbst.",
+   "easier": "Mach die Übung im Stehen, mit den Händen an der Wand oder auf einer Arbeitsplatte.",
+   "harder": "Senk dich in 3-4 Sekunden ab oder beginn mit ein paar normalen Liegestützen."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Setz die Hände etwas weiter als schulterbreit auf, Finger nach vorn.",
+    "Stell die Füße zusammen oder hüftbreit auf die Zehen.",
+    "Spann Bauch und Po an, sodass Kopf, Rücken, Hüfte und Fersen eine Linie bilden."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk die Brust zwischen die Hände, die Oberarme etwa 45-60 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust wenige Zentimeter über dem Boden ist.",
+    "Drück den Boden weg und komm in einem Stück hoch, ohne die Ellbogen ruckartig durchzustrecken."
+   ],
+   "good": "Deine Brust kommt ganz nah an den Boden und deine Arme sind oben gestreckt.",
+   "safety": "Zeigen die Ellbogen gerade zur Seite, werden die Schultern stärker belastet.",
+   "easier": "Setz die Hände auf eine Bank oder mach die Übung auf den Knien.",
+   "harder": "Geh langsamer runter oder leg die Füße höher."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Setz die Hände etwa eine Handbreit weiter als schulterbreit auf, Finger nach vorn.",
+    "Stell die Füße zusammen oder hüftbreit auf die Zehen.",
+    "Spann Bauch und Po an, sodass Kopf, Rücken, Hüfte und Fersen eine Linie bilden."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk die Brust zwischen die Hände, die Oberarme etwa 45-60 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust wenige Zentimeter über dem Boden ist.",
+    "Drück den Boden weg und komm in einem Stück hoch, ohne die Ellbogen ruckartig durchzustrecken."
+   ],
+   "good": "Deine Brust kommt ganz nah an den Boden und deine Arme sind oben gestreckt.",
+   "safety": "Zeigen die Ellbogen gerade zur Seite, werden die Schultern stärker belastet.",
+   "easier": "Setz die Hände auf eine Bank oder mach die Übung auf den Knien.",
+   "harder": "Geh langsamer runter oder leg die Füße höher."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Setz die Hände unter die Mitte der Brust, Daumen und Zeigefinger berühren sich.",
+    "Halte den Körper von Kopf bis Ferse gerade.",
+    "Wenn die Handgelenke schmerzen, setz die Hände ein paar Zentimeter auseinander."
+   ],
+   "steps": [
+    "Geh runter, die Ellbogen nah am Körper und nach hinten gerichtet.",
+    "Stopp, wenn deine Brust nah an den Händen ist.",
+    "Drück den Boden weg und streck die Arme."
+   ],
+   "good": "Deine Brust kommt nah an die Hände und deine Arme sind oben gestreckt.",
+   "safety": "Wenn Handgelenke oder Ellbogen schmerzen, wechsle zu Liegestützen mit den Händen unter den Schultern.",
+   "easier": "Mach sie auf den Knien oder mit den Händen auf einer Bank.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Leg die Füße auf eine stabile, rutschfeste Fläche, am Anfang 20-40 cm hoch.",
+    "Setz die Hände etwas weiter als schulterbreit auf.",
+    "Spann Bauch und Po an und halte den Nacken lang."
+   ],
+   "steps": [
+    "Geh runter, die Oberarme etwa 45 Grad vom Körper entfernt.",
+    "Stopp, wenn deine Brust nah am Boden ist. Die Brust geht voran, nicht das Gesicht.",
+    "Halte den Körper gerade und drück dich hoch."
+   ],
+   "good": "Unten ist deine Brust nah am Boden, oben sind deine Arme gestreckt.",
+   "safety": "Je höher die Füße, desto mehr Last auf den Schultern. Hör auf, wenn dir schwindelig wird.",
+   "easier": "Mach Liegestütze auf dem flachen Boden.",
+   "harder": "Leg die Füße höher oder trag einen gefüllten Rucksack."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Setz die Hände etwa doppelt schulterbreit auf.",
+    "Dreh die Finger leicht nach außen.",
+    "Beginn mit weit geöffneten Füßen und stell sie enger, wenn dein Gleichgewicht besser wird."
+   ],
+   "steps": [
+    "Verlagere dein Gewicht über eine Hand und beug diesen Ellbogen, um runterzugehen.",
+    "Halte den anderen Arm gestreckt; er stützt dich nur.",
+    "Drück dich zurück zur Mitte und wechsle dann die Seite."
+   ],
+   "good": "Deine Brust kommt nah an die arbeitende Hand, der andere Arm bleibt gestreckt.",
+   "safety": "Halte den arbeitenden Oberarm weniger als 80 Grad vom Körper entfernt, um die Schulter zu schonen.",
+   "easier": "Lern zuerst breite Liegestütze oder setz die Hände auf eine Bank.",
+   "harder": "Stütz dich nur mit den Fingerspitzen des gestreckten Arms ab."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Leg dich auf den Rücken, Knie gebeugt, Füße flach auf dem Boden.",
+    "Bring die Kurzhanteln mithilfe der Oberschenkel neben deine Brust.",
+    "Zieh die Schulterblätter nach hinten und unten."
+   ],
+   "steps": [
+    "Drück die Kurzhanteln über der Brust nach oben.",
+    "Senk sie ab, die Oberarme etwa 45 Grad vom Körper entfernt.",
+    "Lass die Rückseite der Oberarme den Boden leicht berühren, halte eine halbe Sekunde und drück wieder."
+   ],
+   "good": "Unten berühren deine Oberarme den Boden, oben sind deine Arme gestreckt.",
+   "safety": "Schlag nicht mit den Ellbogen auf den Boden. Leg nach dem Satz die Hanteln auf die Brust und roll dich zum Aufstehen auf die Seite.",
+   "easier": "Nimm weniger Gewicht oder drück mit einem Arm.",
+   "harder": "Halte unten 2 Sekunden."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Geh aus der Liegestützposition mit den Füßen Richtung Hände und heb die Hüfte so hoch du kannst.",
+    "Setz die Hände etwas weiter als schulterbreit auf.",
+    "Bring dein Gewicht auf die Hände. Beug die Knie etwas, wenn die Rückseite der Beine spannt."
+   ],
+   "steps": [
+    "Beug die Ellbogen und senk den Kopf zu einem Punkt knapp vor den Händen.",
+    "Stopp, wenn dein Kopf nah am Boden ist.",
+    "Drück den Boden weg und schieb die Hüfte wieder nach oben."
+   ],
+   "good": "Dein Kopf ist wenige Zentimeter über dem Boden und die Hüfte bleibt die ganze Zeit hoch.",
+   "safety": "Stütz kein Gewicht auf den Nacken. Meide Positionen mit dem Kopf nach unten bei Glaukom oder unkontrolliertem Bluthochdruck.",
+   "easier": "Setz die Hände auf eine Bank oder stell die Füße weiter weg.",
+   "harder": "Leg die Füße auf einen Stuhl."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Leg dich auf den Bauch, die Fußsohlen an einer Wand.",
+    "Setz die Hände neben die Schultern.",
+    "Lass vor dir und auf beiden Seiten Platz frei."
+   ],
+   "steps": [
+    "Drück dich in die Liegestützposition und setz dann einen Fuß an die Wand.",
+    "Mach kleine Schritte: Die Füße gehen hoch, die Hände wandern zur Wand.",
+    "Stopp dort, wo dein Rücken noch gerade bleibt, und geh mit denselben kleinen Schritten zurück."
+   ],
+   "good": "Der höchste Punkt, den du ohne Kontrollverlust erreichst.",
+   "safety": "Bei dieser Übung ist dein Kopf unten. Mach sie nicht bei unkontrolliertem Blutdruck, Glaukom, Schwindel oder Schulterschmerzen.",
+   "easier": "Stopp, wenn dein Körper einen Winkel von 45 Grad hat.",
+   "harder": "Geh näher heran, bis deine Brust 5-10 cm von der Wand entfernt ist, und halte."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Leg die Unterarme auf den Boden, Ellbogen schulterbreit.",
+    "Heb die Hüfte, sodass dein Körper ein umgedrehtes V bildet.",
+    "Entspann den Nacken."
+   ],
+   "steps": [
+    "Schieb den Körper nach vorn, bis die Schultern vor den Ellbogen sind.",
+    "Stopp, wenn dein Kinn nah an den Händen ist.",
+    "Drück die Unterarme in den Boden und schieb die Hüfte nach hinten und oben."
+   ],
+   "good": "Vorn sind die Schultern vor den Ellbogen, hinten ist dein Körper lang.",
+   "safety": "Wenn die Schultern schmerzen, geh weniger weit nach vorn.",
+   "easier": "Schieb dich im Unterarmstütz nur kurz vor und zurück.",
+   "harder": "Stell die Füße näher an die Hände."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Steh aufrecht, die Knie leicht gebeugt.",
+    "Halte die Kurzhanteln neben den Oberschenkeln, Ellbogen leicht gebeugt.",
+    "Spann den Bauch an und halte die Schultern weg von den Ohren."
+   ],
+   "steps": [
+    "Heb die Arme zur Seite, aber etwa 30 Grad vor dem Körper.",
+    "Führe mit den Ellbogen; die Hände bleiben auf gleicher Höhe oder etwas tiefer.",
+    "Stopp auf Schulterhöhe und senk langsam ab."
+   ],
+   "good": "Oben sind deine Arme etwa parallel zum Boden.",
+   "safety": "Dreh oben die Daumen nicht zum Boden. Wenn es schmerzt, stopp früher.",
+   "easier": "Nimm einen Arm und halte dich mit der anderen Hand fest.",
+   "harder": "Halte oben 1 Sekunde."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Steh aufrecht, Füße hüftbreit.",
+    "Halte die Kurzhanteln vor den Oberschenkeln.",
+    "Spann den Bauch an und beug die Ellbogen leicht."
+   ],
+   "steps": [
+    "Heb einen Arm nach vorn, als würdest du zur Wand vor dir greifen.",
+    "Halte auf Schulterhöhe kurz an.",
+    "Senk langsam ab und wechsle den Arm."
+   ],
+   "good": "Oben ist dein Arm parallel zum Boden.",
+   "safety": "Wenn es in der Schulter zwickt, dreh die Handfläche nach innen und stopp früher.",
+   "easier": "Beug den Ellbogen etwas mehr oder nimm weniger Gewicht.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "home.superman": {
+   "setup": [
+    "Leg dich auf den Bauch, die Arme nach vorn gestreckt, Handflächen zueinander.",
+    "Halte die Stirn nah am Boden und den Nacken lang.",
+    "Spann den Bauch leicht an."
+   ],
+   "steps": [
+    "Heb Arme und Beine gleichzeitig ein paar Zentimeter an.",
+    "Spann den Po an und halte 1-3 Sekunden.",
+    "Senk langsam ab."
+   ],
+   "good": "Obere Brust und Oberschenkel lösen sich leicht vom Boden. Höhe ist nicht das Ziel.",
+   "safety": "Hör auf, wenn Rückenschmerzen stärker werden. Leg dich in der Schwangerschaft nicht auf den Bauch.",
+   "easier": "Lass die Arme neben dem Körper oder heb einen Arm und das gegenüberliegende Bein.",
+   "harder": "Halte die Arme erst seitlich, später nach vorn gestreckt."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Leg dich auf den Bauch, die Stirn nah am Boden.",
+    "Streck die Arme nach vorn.",
+    "Zieh die Schulterblätter sanft nach hinten und unten."
+   ],
+   "steps": [
+    "Heb die Hände ein paar Zentimeter vom Boden.",
+    "Halte die Arme gestreckt und zieh einen weiten Bogen, bis die Hände an der Hüfte sind.",
+    "Geh denselben Weg zurück, ohne den Boden zu berühren."
+   ],
+   "good": "An einem Ende sind die Hände vor dem Kopf, am anderen neben der Hüfte.",
+   "safety": "Wenn es in der Schulter hakt, mach den Bogen kleiner.",
+   "easier": "Leg die Stirn auf ein Handtuch und berühre nach jedem halben Bogen den Boden.",
+   "harder": "Halte in jeder Hand eine kleine Wasserflasche."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Prüf, ob der Türrahmen stabil und trocken ist.",
+    "Halte den Rahmen auf Brusthöhe an beiden Seiten und stell die Füße nah heran.",
+    "Lehn dich zurück, bis die Arme gestreckt sind und der Körper eine Linie bildet."
+   ],
+   "steps": [
+    "Zieh zuerst die Schulterblätter zusammen.",
+    "Zieh die Ellbogen zurück und bring die Brust zum Rahmen.",
+    "Halte eine Sekunde und lehn dich langsam zurück, bis die Arme gestreckt sind."
+   ],
+   "good": "Deine Brust kommt nah an den Rahmen; hinten sind deine Arme gestreckt.",
+   "safety": "Nimm keinen lockeren Rahmen, keine Glastür und keinen rutschigen Boden.",
+   "easier": "Steh aufrechter.",
+   "harder": "Stell die Füße weiter nach vorn oder zieh mit einem Arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Stell eine Stange auf Hüfthöhe ein und prüf, dass sie sich nicht bewegen kann.",
+    "Leg dich darunter und greif sie etwas weiter als schulterbreit.",
+    "Stell die Fersen auf den Boden, spann den Po an und mach den Körper gerade."
+   ],
+   "steps": [
+    "Beginn, indem du die Schulterblätter zurückziehst.",
+    "Zieh die untere Brust zur Stange, die Oberarme etwa 45 Grad vom Körper entfernt.",
+    "Halte oben kurz an und senk dich ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Deine Brust berührt die Stange oder kommt ihr ganz nah.",
+   "safety": "Wenn du zu Hause einen Tisch nimmst, achte darauf, dass er nicht kippen kann.",
+   "easier": "Stell die Stange höher oder beug die Knie.",
+   "harder": "Leg die Füße auf eine Bank."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Leg dich auf den Bauch, die Arme nach vorn gestreckt.",
+    "Zieh den Bauch leicht ein.",
+    "Halte die Stirn nah am Boden."
+   ],
+   "steps": [
+    "Heb die Brust ein paar Zentimeter an.",
+    "Führe die Arme im Bogen zur Seite und hinunter zur Hüfte.",
+    "Beug die Ellbogen, halte die Hände nah am Körper und streck dich wieder nach vorn."
+   ],
+   "good": "Vorn sind die Arme ganz gestreckt, hinten erreichen sie die Hüfte.",
+   "safety": "Wenn Schultern oder Rücken schmerzen, lass die Brust auf dem Boden.",
+   "easier": "Beweg immer nur einen Arm.",
+   "harder": "Halte jede Endposition 2 Sekunden."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Stell die Füße etwa schulterbreit auf, die Zehen leicht nach außen.",
+    "Streck die Arme für das Gleichgewicht nach vorn.",
+    "Spann den Bauch an und schau nach vorn."
+   ],
+   "steps": [
+    "Beug Hüfte und Knie gemeinsam und setz dich zwischen die Füße. Die Knie folgen der Richtung der Zehen.",
+    "Geh so tief, wie die Fersen am Boden und der Rücken gerade bleiben.",
+    "Drück den Boden mit dem ganzen Fuß weg. Brust und Hüfte steigen gemeinsam."
+   ],
+   "good": "Die Oberschenkel sind fast parallel zum Boden oder so tief, wie du ohne abhebende Fersen oder runden unteren Rücken kommst.",
+   "safety": "Wenn die Knie schmerzen, geh weniger tief und beweg dich langsamer.",
+   "easier": "Setz dich auf einen Stuhl und steh wieder auf.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Lehn den Rücken an eine Wand, die Füße etwa einen halben Meter davor.",
+    "Stell die Füße hüftbreit auf.",
+    "Halte Rücken und Kopf an der Wand."
+   ],
+   "steps": [
+    "Rutsch an der Wand nach unten.",
+    "Stopp, wenn die Knie etwa 90 Grad haben, genau über den Knöcheln.",
+    "Lass die Fersen unten, nimm die Hände von den Oberschenkeln und halte."
+   ],
+   "good": "Deine Oberschenkel sind parallel zum Boden. Beginn mit 20-30 Sekunden.",
+   "safety": "Luftanhalten erhöht den Blutdruck, also atme weiter. Wenn die Knie schmerzen, bleib höher.",
+   "easier": "Halte höher, mit den Knien bei 110-120 Grad.",
+   "harder": "Halte länger oder leg ein Gewicht auf die Oberschenkel."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stell die Füße zwischen hüft- und schulterbreit auf.",
+    "Trag Schuhe und such dir einen rutschfesten Boden.",
+    "Halte die Brust oben und den Bauch fest."
+   ],
+   "steps": [
+    "Schieb die Hüfte zurück und geh in eine halbe Kniebeuge oder etwas tiefer.",
+    "Spring ab, indem du Hüfte, Knie und Knöchel gemeinsam streckst.",
+    "Lande weich auf der Fußmitte, beug die Knie und schieb die Hüfte zurück, um den Stoß abzufangen."
+   ],
+   "good": "Jede Landung ist leise und stabil, beide Füße berühren den Boden gleichzeitig.",
+   "safety": "Beende den Satz, wenn deine Landungen schlechter werden. Bei Knie- oder Knöchelschmerzen oder in der Schwangerschaft mach Kniebeugen ohne Sprung.",
+   "easier": "Komm schnell hoch, ohne zu springen.",
+   "harder": "Spring höher, aber nur solange du sauber landest."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stell dich mit hüftbreiten Füßen hin.",
+    "Halte die Brust oben und die Hüfte nach vorn gerichtet.",
+    "Halte dich bei Bedarf leicht fest."
+   ],
+   "steps": [
+    "Setz einen Fuß nach hinten und leicht über Kreuz, ohne die Hüfte zu drehen.",
+    "Halte das meiste Gewicht auf dem vorderen Fuß und geh gerade nach unten.",
+    "Drück dich über die vordere Ferse zurück."
+   ],
+   "good": "Der vordere Oberschenkel ist fast parallel zum Boden und das hintere Knie nah am Boden.",
+   "safety": "Wenn Knie oder Hüfte schmerzen, ist ein normaler Ausfallschritt nach hinten besser.",
+   "easier": "Kreuz weniger und geh weniger tief.",
+   "harder": "Halte Kurzhanteln."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stell dich mit hüftbreiten Füßen hin, die Zehen nach vorn.",
+    "Halte die Brust oben.",
+    "Lass an beiden Seiten viel Platz."
+   ],
+   "steps": [
+    "Mach einen weiten Schritt zur Seite.",
+    "Schieb die Hüfte zurück und beug dieses Knie, das andere Bein bleibt gestreckt.",
+    "Drück dich vom vorgesetzten Fuß ab und komm zurück zur Mitte."
+   ],
+   "good": "Das Schienbein des arbeitenden Beins ist fast senkrecht und beide Fersen sind am Boden.",
+   "safety": "Wenn es an der Innenseite des Oberschenkels zieht, mach einen kleineren Schritt.",
+   "easier": "Geh weniger tief oder halte dich fest.",
+   "harder": "Halte ein Gewicht vor der Brust."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Leg dich auf den Rücken, die Knie gebeugt.",
+    "Stell die Füße hüftbreit auf, die Fersen nah am Po.",
+    "Spann den Bauch leicht an und bring den unteren Rücken näher zum Boden."
+   ],
+   "steps": [
+    "Drück dich über die Fersen ab und heb die Hüfte.",
+    "Stopp, wenn Schultern, Hüfte und Knie eine Linie bilden.",
+    "Spann den Po 1-2 Sekunden an und senk langsam ab."
+   ],
+   "good": "Schultern, Hüfte und Knie sind in einer Linie. Höher belastet nur den unteren Rücken.",
+   "safety": "Wenn die Rückseite der Oberschenkel krampft, stell die Fersen etwas näher an den Po.",
+   "easier": "Mach die Bewegung kleiner.",
+   "harder": "Nimm ein Bein oder leg ein Gewicht auf die Hüfte."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Setz dich auf die Kante einer stabilen, rutschfesten Bank, die Hände neben der Hüfte.",
+    "Beug die Knie, stell die Füße flach auf und schieb die Hüfte knapp vor die Bank.",
+    "Halte die Schultern weg von den Ohren."
+   ],
+   "steps": [
+    "Beug die Ellbogen nach hinten und senk den Rücken nah an der Bank ab.",
+    "Stopp spätestens bei 90 Grad im Ellbogen, bevor die Schultern spannen.",
+    "Drück die Hände nach unten und streck die Arme."
+   ],
+   "good": "Die Ellbogen beugen sich höchstens auf 90 Grad. Ein Dehngefühl in der Schulter ist die Grenze.",
+   "safety": "Diese Übung bringt die Schulter an das Ende ihrer Beweglichkeit. Mach sie nicht bei Schulterschmerzen oder wenn deine Schulter schon einmal ausgekugelt war; enge Liegestütze sind sicherer.",
+   "easier": "Mach enge Liegestütze auf den Knien.",
+   "harder": "Geh nicht tiefer. Wechsle zu engen Liegestützen oder Dips am Barren."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Stell einen Stuhl an die Wand, damit er nicht rutscht.",
+    "Setz die Hände schulterbreit auf die Kante der Sitzfläche.",
+    "Geh mit den Füßen zurück und mach den Körper gerade."
+   ],
+   "steps": [
+    "Geh runter, die Ellbogen nah am Körper.",
+    "Stopp, wenn deine Brust nah am Stuhl ist.",
+    "Drück dich weg und streck die Arme."
+   ],
+   "good": "Deine Brust ist ganz nah an der Sitzfläche.",
+   "safety": "Nimm keinen Stuhl mit Rollen, keinen Klappstuhl und keinen sehr leichten Stuhl.",
+   "easier": "Nimm eine höhere Fläche, zum Beispiel eine Arbeitsplatte oder die Wand.",
+   "harder": "Nimm eine niedrigere Fläche oder den Boden."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Steh aufrecht und halte die Kurzhanteln neben dem Körper.",
+    "Halte die Ellbogen neben dem Körper.",
+    "Halte die Handgelenke gerade und den Bauch fest."
+   ],
+   "steps": [
+    "Halte die Ellbogen ruhig, beug die Arme und dreh dabei die Handflächen nach oben.",
+    "Spann kurz an, wenn die Unterarme fast senkrecht sind.",
+    "Senk langsam ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben sind die Kurzhanteln vor den Schultern.",
+   "safety": "Wenn die Handgelenke schmerzen, lass die Handflächen zueinander zeigen.",
+   "easier": "Mach die Übung im Sitzen oder mit einem Arm.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Steh aufrecht, die Handflächen zeigen zum Körper.",
+    "Halte die Ellbogen neben dem Körper.",
+    "Halte die Schultern unten und hinten."
+   ],
+   "steps": [
+    "Heb die Kurzhanteln vor die Schultern, ohne die Handflächen zu drehen.",
+    "Halte kurz an.",
+    "Senk langsam ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben sind die Kurzhanteln vor den Schultern.",
+   "easier": "Nimm immer nur einen Arm.",
+   "harder": "Halte oben 1 Sekunde."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Leg dich auf den Rücken und drück den unteren Rücken in den Boden.",
+    "Heb die Knie auf 90 Grad.",
+    "Leg die Fingerspitzen neben den Kopf, ohne daran zu ziehen."
+   ],
+   "steps": [
+    "Bring ein Knie zur Brust, während sich das andere Bein streckt.",
+    "Dreh den Oberkörper und bring die gegenüberliegende Schulter zum Knie.",
+    "Halte 1 Sekunde und wechsle langsam die Seite."
+   ],
+   "good": "Dein Schulterblatt löst sich vom Boden und das andere Bein ist gestreckt.",
+   "safety": "Wenn der untere Rücken abhebt, streck das Bein weiter nach oben.",
+   "easier": "Tipp zwischen den Wiederholungen mit den Zehen auf den Boden.",
+   "harder": "Streck das Bein näher am Boden aus."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Leg dich auf den Rücken, die Arme neben dem Körper.",
+    "Drück den unteren Rücken in den Boden.",
+    "Halte die Beine zusammen und beug die Knie leicht."
+   ],
+   "steps": [
+    "Heb die Beine, bis sie gerade nach oben zeigen.",
+    "Senk sie langsam, der untere Rücken bleibt am Boden.",
+    "Stopp, bevor der untere Rücken abhebt, und heb die Beine wieder."
+   ],
+   "good": "Der tiefste Punkt ist kurz bevor der untere Rücken abhebt. Die Beine müssen den Boden nicht berühren.",
+   "safety": "Bei Rückenschmerzen mach die Übung mit gebeugten Knien.",
+   "easier": "Beug die Knie auf 90 Grad oder nimm immer nur ein Bein.",
+   "harder": "Geh tiefer und halte unten 1 Sekunde."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Leg dich auf den Rücken und drück den unteren Rücken in den Boden.",
+    "Leg die Hände neben den Körper.",
+    "Heb beide Beine 15-30 cm vom Boden."
+   ],
+   "steps": [
+    "Halte die Beine gestreckt und mach kleine Schläge, ein Bein nach dem anderen.",
+    "Lass den unteren Rücken bei jedem Schlag am Boden.",
+    "Wenn er abhebt, heb die Beine höher oder beende den Satz."
+   ],
+   "good": "Arbeite nach Zeit oder Anzahl der Schläge. Der Satz endet, wenn der untere Rücken abhebt.",
+   "safety": "Bei Rückenschmerzen halte die Beine höher.",
+   "easier": "Beug die Knie oder heb die Beine auf 45 Grad.",
+   "harder": "Halte die Beine näher am Boden."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Geh in die Liegestützposition, Schultern über den Handgelenken.",
+    "Spann den Bauch an und halte die Hüfte auf Schulterhöhe.",
+    "Drück den Boden mit den Händen weg."
+   ],
+   "steps": [
+    "Zieh ein Knie zur Brust.",
+    "Wechsle die Beine und zieh das andere Knie heran.",
+    "Werde nur schneller, solange die Hüfte ruhig bleibt."
+   ],
+   "good": "Dein Knie kommt unter die Brust und die Hüfte bleibt auf gleicher Höhe.",
+   "safety": "Wenn die Handgelenke schmerzen, setz die Hände auf eine Bank.",
+   "easier": "Mach langsame Schritte oder setz die Hände höher.",
+   "harder": "Zieh das Knie zum gegenüberliegenden Ellbogen."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Geh in die Liegestützposition oder in den Unterarmstütz.",
+    "Halte die Schultern über den Händen oder Ellbogen.",
+    "Stell die Füße zusammen und spann Bauch und Po an."
+   ],
+   "steps": [
+    "Spring mit den Füßen auseinander, etwas weiter als schulterbreit.",
+    "Spring weich wieder zusammen.",
+    "Halte Hüfte und Schultern ruhig."
+   ],
+   "good": "Die Füße öffnen und schließen sich, die Hüfte bleibt ruhig.",
+   "safety": "Um den Aufprall zu vermeiden, setz die Füße einzeln nach außen.",
+   "easier": "Mach Schritte nach außen und innen, statt zu springen.",
+   "harder": "Mach die Übung im Unterarmstütz."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Leg dich auf die Bank, die Augen unter der Stange, die Füße fest am Boden.",
+    "Greif die Stange etwas weiter als schulterbreit, die Daumen darum. Unten sollten deine Unterarme senkrecht sein.",
+    "Zieh die Schulterblätter nach hinten und unten und lass die Hüfte auf der Bank."
+   ],
+   "steps": [
+    "Nimm die Stange aus der Ablage und halte sie über den Schultern.",
+    "Senk sie zur unteren Brust, die Oberarme etwa 45-70 Grad vom Körper entfernt.",
+    "Berühr die Brust leicht und drück nach oben und leicht zurück, ohne abzuprallen."
+   ],
+   "good": "Die Stange berührt leicht die Brust und oben sind deine Arme gestreckt.",
+   "safety": "Stell die Sicherheitsstangen auf Brusthöhe ein oder trainier mit Partner. Wenn die Schultern schmerzen, greif enger.",
+   "easier": "Nimm Kurzhanteln oder die Brustpresse.",
+   "harder": "Halte 1 Sekunde auf der Brust."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Setz dich ans Ende einer flachen Bank, die Kurzhanteln auf den Knien.",
+    "Leg dich zurück und hilf den Hanteln mit den Knien nach oben.",
+    "Zieh die Schulterblätter nach hinten und unten und lass die Hüfte auf der Bank."
+   ],
+   "steps": [
+    "Drück die Kurzhanteln über der Brust nach oben.",
+    "Senk sie neben die Brust, Oberarme etwa 45 Grad vom Körper, Unterarme senkrecht.",
+    "Stopp, wenn du eine Dehnung in der Brust spürst, und drück dann."
+   ],
+   "good": "Unten sind die Hanteln auf Brusthöhe, oben sind die Arme gestreckt.",
+   "safety": "Bring die Kurzhanteln nach dem Satz auf die Knie und setz dich auf. Lass sie nicht zur Seite fallen.",
+   "easier": "Nimm weniger Gewicht oder immer nur einen Arm.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Stell die Bank auf 30-45 Grad.",
+    "Greif die Stange etwas weiter als schulterbreit und drück die Schulterblätter in die Bank.",
+    "Lass die Füße am Boden und die Hüfte auf der Bank."
+   ],
+   "steps": [
+    "Bring die Stange über die obere Brust.",
+    "Senk sie bis knapp unter die Schlüsselbeine, Unterarme senkrecht.",
+    "Drück sie auf demselben Weg nach oben."
+   ],
+   "good": "Die Stange berührt die obere Brust oder kommt ihr ganz nah.",
+   "safety": "Nimm Sicherheitsstangen oder trainier mit Partner.",
+   "easier": "Nimm Kurzhanteln oder stell die Bank flacher.",
+   "harder": "Halte unten 1 Sekunde."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Stell die Bank auf 30-45 Grad.",
+    "Leg die Kurzhanteln auf die Knie und hilf mit den Knien nach, wenn du dich zurücklehnst.",
+    "Zieh die Schulterblätter nach hinten und unten."
+   ],
+   "steps": [
+    "Drück die Kurzhanteln über die obere Brust.",
+    "Senk sie neben die Brust, Oberarme etwa 45 Grad vom Körper, Unterarme senkrecht.",
+    "Stopp, wenn du eine Dehnung in der Brust spürst, und drück dann."
+   ],
+   "good": "Die Kurzhanteln sind auf Höhe der oberen Brust und du spürst dort eine Dehnung.",
+   "safety": "Bring die Kurzhanteln nach dem Satz auf die Knie und setz dich auf. Lass sie nicht zur Seite fallen.",
+   "easier": "Nimm weniger Gewicht oder immer nur einen Arm.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Klemm die Beine fest unter die Polster.",
+    "Greif die Stange etwas weiter als schulterbreit und zieh die Schulterblätter zurück.",
+    "Nimm die Stange mithilfe eines Partners aus der Ablage."
+   ],
+   "steps": [
+    "Senk die Stange kontrolliert zur unteren Brust.",
+    "Stopp, wenn sie deine Brust leicht berührt.",
+    "Drück sie hoch, bis sie über den Schultern ist."
+   ],
+   "good": "Die Stange berührt die untere Brust.",
+   "safety": "Wenn dir die Stange entgleitet, rollt sie zum Hals. Mach die Übung nie ohne Partner. Meide Positionen mit dem Kopf nach unten bei Bluthochdruck oder Glaukom.",
+   "easier": "Nimm Kurzhanteln oder die Brustpresse.",
+   "harder": "Senk die Stange über 3-4 Sekunden ab."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Leg dich auf den Rücken, Füße am Boden, Schulterblätter in die Bank gedrückt.",
+    "Halte leichte Kurzhanteln über der Brust, Handflächen zueinander.",
+    "Beug die Ellbogen leicht und behalte diesen Winkel bei."
+   ],
+   "steps": [
+    "Öffne die Arme in einem weiten Bogen zur Seite.",
+    "Stopp, wenn die Hände auf Brusthöhe sind.",
+    "Führe sie im selben Bogen zurück, als würdest du einen Baum umarmen."
+   ],
+   "good": "Unten sind die Hände auf Höhe von Brust oder Schultern. Geh nicht tiefer.",
+   "safety": "Nimm hier nie schwere Gewichte. Wenn es in der Schulter stark zieht, mach die Bewegung kleiner.",
+   "easier": "Nimm die Butterfly-Maschine oder den Kabelzug.",
+   "harder": "Halte unten 1 Sekunde."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Stell die Rollen auf Schulterhöhe oder etwas höher.",
+    "Mach einen Schritt nach vorn, ein Fuß vorn, und lehn dich leicht vor.",
+    "Halte die Brust oben und die Ellbogen leicht gebeugt."
+   ],
+   "steps": [
+    "Führe die Hände in einem weiten Bogen vor dir zusammen.",
+    "Spann die Brust 1 Sekunde an.",
+    "Öffne langsam, bis die Arme auf Schulterhöhe sind."
+   ],
+   "good": "Vorn treffen sich die Hände; hinten sind die Arme auf Schulterhöhe.",
+   "safety": "Wenn die Kabel dich nach hinten ziehen, ist das Gewicht zu schwer.",
+   "easier": "Nimm weniger Gewicht oder setz dich hin.",
+   "harder": "Halte vorn 2 Sekunden."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Stell die Rollen hoch für die untere Brust, auf Schulterhöhe für die mittlere oder tief für die obere Brust.",
+    "Stell dich in die Mitte, mach einen Schritt nach vorn und lehn dich aus der Hüfte leicht vor.",
+    "Halte die Schultern unten und die Ellbogen leicht gebeugt."
+   ],
+   "steps": [
+    "Führe die Hände vor dem Körper zusammen.",
+    "Wenn es angenehm ist, kreuz die Handgelenke leicht und spann die Brust an.",
+    "Öffne langsam, bis die Arme auf einer Linie mit dem Körper sind."
+   ],
+   "good": "Vorn treffen oder kreuzen sich die Hände leicht.",
+   "safety": "Wenn die vordere Schulter schmerzt, kreuz die Hände nicht.",
+   "easier": "Nimm immer nur einen Arm.",
+   "harder": "Halte die gekreuzte Position 2 Sekunden."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Stell den Sitz so ein, dass die Griffe auf Höhe der Brustmitte sind.",
+    "Drück Rücken und Schulterblätter ans Polster und stell die Füße auf den Boden.",
+    "Halte die Handgelenke in einer Linie mit den Unterarmen."
+   ],
+   "steps": [
+    "Drück die Griffe nach vorn.",
+    "Halte kurz an, wenn die Arme gestreckt sind, ohne die Ellbogen ruckartig durchzudrücken.",
+    "Geh langsam zurück, bis du eine Dehnung in der Brust spürst. Lass die Gewichte nicht aufschlagen."
+   ],
+   "good": "Hinten sind die Griffe nah an der Brust, vorn sind die Arme gestreckt.",
+   "safety": "Wenn die Griffe weit hinter der Brust beginnen, stell die Startposition weiter nach vorn.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Drück mit einem Arm oder geh über 4 Sekunden zurück."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Stell den Sitz so ein, dass die Hände zwischen Brust- und Schulterhöhe sind.",
+    "Drück den Rücken ans Polster.",
+    "Beug die Ellbogen leicht und behalte diesen Winkel bei."
+   ],
+   "steps": [
+    "Führe die Arme der Maschine vor dir zusammen.",
+    "Spann die Brust 1 Sekunde an.",
+    "Öffne langsam, bis du eine angenehme Dehnung in der Brust spürst."
+   ],
+   "good": "Vorn treffen sich die Griffe; hinten gehen die Arme nur leicht hinter den Körper.",
+   "safety": "Wähle eine Startposition, die deine Schultern nicht nach hinten zwingt.",
+   "easier": "Öffne weniger weit.",
+   "harder": "Halte vorn 2 Sekunden."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stell dich hüftbreit hin, die Stange über der Fußmitte.",
+    "Beug dich aus der Hüfte und greif die Stange knapp außerhalb der Beine.",
+    "Berühr die Stange mit den Schienbeinen, heb die Brust und mach den Rücken flach. Die Schultern sind leicht vor der Stange."
+   ],
+   "steps": [
+    "Atme tief ein, spann den Bauch an und zieh die Arme fest gegen die Stange.",
+    "Drück den Boden mit den Füßen weg. Brust und Hüfte steigen gemeinsam, die Stange bleibt nah an den Beinen.",
+    "Steh am Ende aufrecht, schieb dann die Hüfte zurück und senk die Stange auf demselben Weg."
+   ],
+   "good": "Oben stehst du aufrecht, Hüfte und Knie gestreckt, ohne dich zurückzulehnen.",
+   "safety": "Beende den Satz, wenn dein Rücken rund wird. Geh bei Bandscheibenvorfall oder akuten Rückenschmerzen zuerst zu einer Fachperson. Beim gemischten Griff kann die Bizepssehne des Arms mit der Handfläche nach oben belastet werden.",
+   "easier": "Leg die Stange auf Blöcke oder nimm eine Trap-Bar.",
+   "harder": "Steigere das Gewicht in kleinen Schritten."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Greif die Stange etwas weiter als schulterbreit, Handflächen von dir weg.",
+    "Häng mit gestreckten Armen und spann den Bauch an.",
+    "Zieh zuerst die Schultern nach unten, weg von den Ohren."
+   ],
+   "steps": [
+    "Zieh die Ellbogen hinunter zu den Rippen, um dich hochzuziehen.",
+    "Halte kurz an, wenn dein Kinn die Stange erreicht.",
+    "Senk dich 2-3 Sekunden lang ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Oben ist dein Kinn auf Höhe der Stange, unten sind die Arme gestreckt.",
+   "safety": "Spring nicht von der Stange; nimm eine Stufe.",
+   "easier": "Nimm ein Widerstandsband, eine Klimmzugmaschine mit Unterstützung oder mach nur die langsame Abwärtsbewegung.",
+   "harder": "Häng dir ein Gewicht an die Hüfte."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Stell die Unterstützung am Gerät ein. Mehr Gewicht am Stapel bedeutet mehr Hilfe.",
+    "Greif etwas weiter als schulterbreit und setz die Knie nacheinander auf das Polster.",
+    "Häng mit gestreckten Armen und spann den Bauch an."
+   ],
+   "steps": [
+    "Zieh die Ellbogen hinunter zu den Rippen, um dich hochzuziehen.",
+    "Halte kurz an, wenn dein Kinn die Stange erreicht.",
+    "Senk dich 2-3 Sekunden lang ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Oben ist dein Kinn auf Höhe der Stange, unten sind die Arme gestreckt.",
+   "safety": "Nimm ein Knie nach dem anderen herunter und halte dich fest, bis dein Fuß auf der Stufe steht. Das Polster schnellt hoch.",
+   "easier": "Stell mehr Unterstützung ein oder nimm ein dickeres Widerstandsband.",
+   "harder": "Stell alle ein bis zwei Wochen etwas weniger Unterstützung ein."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Stell das Polster so ein, dass es die Oberschenkel fest hält.",
+    "Greif die Stange etwas weiter als schulterbreit.",
+    "Halte die Brust oben und lehn dich höchstens 20-30 Grad zurück."
+   ],
+   "steps": [
+    "Zieh zuerst die Schultern nach unten.",
+    "Zieh die Ellbogen nach unten und zum Körper und bring die Stange zur oberen Brust.",
+    "Stopp, wenn die Ellbogen nach hinten statt nach unten gehen, und lass die Stange langsam hoch."
+   ],
+   "good": "Die Stange kommt nah an die obere Brust und oben sind die Arme gestreckt.",
+   "safety": "Zieh die Stange nicht hinter den Nacken. Das hat keinen belegten Vorteil und belastet Schultern und Nacken.",
+   "easier": "Greif enger oder mit den Handflächen zueinander.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Greif die Stange etwas weiter als schulterbreit.",
+    "Beug die Knie leicht und schieb die Hüfte zurück, bis der Oberkörper zwischen 45 Grad und fast parallel zum Boden ist.",
+    "Halte den Rücken flach und lass die Arme hängen."
+   ],
+   "steps": [
+    "Zieh die Ellbogen zurück und bring die Stange zum Bauchnabel.",
+    "Zieh die Schulterblätter 1 Sekunde zusammen.",
+    "Senk die Stange langsam, ohne den Winkel des Oberkörpers zu ändern."
+   ],
+   "good": "Die Stange kommt nah an den Bauchnabel und unten sind die Arme gestreckt.",
+   "safety": "Wenn der untere Rücken ermüdet, richtet sich der Oberkörper auf. Beende dann den Satz.",
+   "easier": "Nimm Rudern mit Bruststütze oder einarmiges Kurzhantelrudern.",
+   "harder": "Beginn jede Wiederholung mit der Stange am Boden."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Greif eine breite Stange etwas weiter als schulterbreit.",
+    "Sitz aufrecht, die Knie leicht gebeugt.",
+    "Heb die Brust und zieh die Schultern nach unten."
+   ],
+   "steps": [
+    "Zieh die Ellbogen nach außen und hinten und bring die Stange zur unteren Brust.",
+    "Zieh die Schulterblätter 1 Sekunde zusammen.",
+    "Lass langsam nach, bis die Arme gestreckt sind, ohne den Rücken rund zu machen."
+   ],
+   "good": "Die Ellbogen sind auf Höhe des Körpers oder leicht dahinter.",
+   "easier": "Nimm eine Maschine mit Bruststütze.",
+   "harder": "Halte hinten 2 Sekunden."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Stell die Füße auf die Platte und beug die Knie leicht.",
+    "Nimm den Griff und sitz aufrecht.",
+    "Heb die Brust und spann den Bauch an."
+   ],
+   "steps": [
+    "Zieh zuerst die Schulterblätter zurück.",
+    "Zieh den Griff zum Bauchnabel, die Ellbogen nah am Körper.",
+    "Spann 1 Sekunde an und lass langsam nach, bis die Arme gestreckt sind."
+   ],
+   "good": "Die Ellbogen sind leicht hinter dem Körper; vorn sind die Arme gestreckt.",
+   "safety": "Mach den Rücken nicht rund, wenn du das Gewicht aufnimmst oder ablegst.",
+   "easier": "Nimm Rudern mit Bruststütze.",
+   "harder": "Geh über 4 Sekunden zurück."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Stell das Polster so ein, dass die Oberkante auf Höhe der oberen Brust ist.",
+    "Stell die Füße fest auf und lehn die Brust ans Polster.",
+    "Streck die Arme und nimm die Griffe."
+   ],
+   "steps": [
+    "Zieh die Ellbogen zurück und bring das Gewicht zum Körper.",
+    "Zieh die Schulterblätter 1 Sekunde zusammen.",
+    "Senk langsam ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Oben gehen die Ellbogen hinter den Körper, unten sind die Arme gestreckt.",
+   "safety": "Ohne Bruststütze halte den Rücken flach und hör auf, wenn er ermüdet.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Halte oben 2 Sekunden."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Setz eine Hand unter der Schulter und ein Knie unter der Hüfte auf die Bank.",
+    "Mach den Rücken flach und halte den Nacken lang.",
+    "Nimm die Kurzhantel mit der anderen Hand und streck den Arm."
+   ],
+   "steps": [
+    "Zieh den Ellbogen zurück zur Hüfte.",
+    "Halte kurz am höchsten Punkt, den du ohne Körperdrehung erreichst.",
+    "Senk langsam ab, bis der Arm gestreckt ist, ohne die Schulter fallen zu lassen."
+   ],
+   "good": "Oben geht der Ellbogen hinter den Körper, unten ist der Arm gestreckt.",
+   "safety": "Heb die Kurzhantel nicht mit rundem Rücken vom Boden; beug die Knie.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Halte unten die Dehnung 1 Sekunde."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Stell die Rolle ganz nach oben und häng eine gerade Stange oder ein Seil ein.",
+    "Geh ein bis zwei Schritte zurück, lehn dich aus der Hüfte vor und beug die Knie leicht.",
+    "Streck die Arme mit leicht gebeugten Ellbogen und behalte diesen Winkel bei."
+   ],
+   "steps": [
+    "Führe die Stange in einem weiten Bogen zu den Oberschenkeln.",
+    "Spann die seitlichen Rückenmuskeln 1 Sekunde an.",
+    "Lass sie langsam hoch, bis die Arme auf Kopfhöhe sind."
+   ],
+   "good": "Unten sind die Hände an den Oberschenkeln, oben auf Höhe der Ohren.",
+   "easier": "Steh aufrechter und mach die Bewegung kleiner.",
+   "harder": "Halte oben die Dehnung 1 Sekunde."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Leg die Stange auf Höhe der oberen Brust ab und greif sie etwas weiter als schulterbreit.",
+    "Leg die Stange auf die obere Brust, die Ellbogen leicht davor.",
+    "Spann Po und Bauch an."
+   ],
+   "steps": [
+    "Nimm den Kopf leicht zurück und drück die Stange gerade nach oben, nah am Gesicht.",
+    "Wenn die Stange an der Stirn vorbei ist, bring den Kopf zwischen die Arme.",
+    "Halte oben kurz an und senk die Stange auf demselben Weg zur oberen Brust."
+   ],
+   "good": "Oben sind Stange, Schultern, Hüfte und Fußmitte in einer Linie.",
+   "safety": "Wenn du die Arme nicht ohne Hohlkreuz über den Kopf bekommst, beginn im Sitzen oder mit Kurzhanteln.",
+   "easier": "Mach Schulterdrücken im Sitzen mit Kurzhanteln.",
+   "harder": "Halte unten 1 Sekunde."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Stell die Bank auf 75-85 Grad.",
+    "Drück Hüfte und Rücken ans Polster und stell die Füße auf den Boden.",
+    "Bring die Kurzhanteln auf Schulterhöhe, die Ellbogen leicht vor dem Körper."
+   ],
+   "steps": [
+    "Drück die Kurzhanteln nach oben und leicht nach innen.",
+    "Halte kurz, wenn die Arme gestreckt sind, ohne die Kurzhanteln zusammenzuschlagen.",
+    "Senk langsam ab, bis die Kurzhanteln zwischen Ohr- und Schulterhöhe sind."
+   ],
+   "good": "Unten sind die Kurzhanteln zwischen Ohr- und Schulterhöhe, oben sind die Arme gestreckt.",
+   "safety": "Hilf mit den Knien, die Kurzhanteln in die Startposition zu bringen.",
+   "easier": "Nimm immer nur einen Arm oder eine Maschine.",
+   "harder": "Halte unten 1 Sekunde."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Beug dich aus der Hüfte vor, bis der Oberkörper fast parallel zum Boden ist, oder lehn die Brust auf eine Schrägbank.",
+    "Halte leichte Kurzhanteln, Handflächen zueinander.",
+    "Beug die Ellbogen leicht und behalte diesen Winkel bei."
+   ],
+   "steps": [
+    "Öffne die Arme auf Schulterhöhe zur Seite.",
+    "Halte die Hände auf Höhe der Ohren; zieh nicht zur Hüfte.",
+    "Halte kurz an und senk langsam ab."
+   ],
+   "good": "Deine Arme sind auf Höhe des Körpers.",
+   "safety": "Wenn der untere Rücken ermüdet, nimm die Variante mit Bank.",
+   "easier": "Lehn die Brust auf eine Bank mit 45 Grad.",
+   "harder": "Halte oben 2 Sekunden."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Setz dich auf eine Bank mit aufrechter Lehne.",
+    "Halte die Kurzhanteln auf Kinnhöhe, Handflächen zu dir.",
+    "Spann den Bauch an und drück den Rücken ans Polster."
+   ],
+   "steps": [
+    "Öffne die Ellbogen zur Seite und dreh die Handflächen nach vorn.",
+    "Drück nach oben, während du die Drehung beendest.",
+    "Senk auf demselben Weg ab und dreh dabei zurück."
+   ],
+   "good": "Unten zeigen die Handflächen zu dir, oben nach vorn.",
+   "safety": "Wenn die Schultern schmerzen, mach das Drücken ohne Drehung.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Stell die Rolle auf Augenhöhe und häng ein Seil ein.",
+    "Halte die Seilenden, die Daumen zeigen zu dir.",
+    "Geh ein bis zwei Schritte zurück und steh aufrecht."
+   ],
+   "steps": [
+    "Zieh das Seil zum Gesicht, die Ellbogen hoch und weit außen.",
+    "Zieh am Ende die Hände neben den Ohren auseinander und dreh die Daumen nach hinten.",
+    "Halte 1-2 Sekunden und lass langsam nach, bis die Arme gestreckt sind."
+   ],
+   "good": "Die Hände sind neben den Ohren und die Ellbogen auf Schulterhöhe.",
+   "safety": "Das ist keine Übung für schwere Gewichte; es geht um Kontrolle.",
+   "easier": "Nimm ein Widerstandsband.",
+   "harder": "Halte am Ende 3 Sekunden."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Greif die Stange weiter als schulterbreit.",
+    "Steh aufrecht, die Schultern hinten.",
+    "Wenn du schon einmal Schulterprobleme hattest, lass diese Übung aus und mach Seitheben."
+   ],
+   "steps": [
+    "Öffne die Ellbogen zur Seite und heb die Stange nah am Körper.",
+    "Stopp, bevor oder wenn die Ellbogen Schulterhöhe erreichen.",
+    "Senk langsam ab."
+   ],
+   "good": "Die Stange ist auf Höhe der Brustmitte und die Ellbogen sind nicht höher als die Schultern.",
+   "safety": "Diese Bewegung kann die Schulter einklemmen und Fachleute sind sich darüber uneinig. Mach sie nicht bei Schulterschmerzen.",
+   "easier": "Nimm Kurzhanteln oder mach stattdessen Seitheben.",
+   "harder": "Mach mehr Wiederholungen statt mehr Gewicht."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Greif die Stange schulterbreit, Handflächen nach oben.",
+    "Halte die Ellbogen neben dem Körper.",
+    "Spann Bauch und Po an."
+   ],
+   "steps": [
+    "Halte die Ellbogen ruhig und beug die Arme, bis die Stange vor den Schultern ist.",
+    "Spann oben kurz an.",
+    "Senk 2-3 Sekunden lang ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben sind die Unterarme fast senkrecht.",
+   "safety": "Wenn die Handgelenke schmerzen, nimm eine SZ-Stange.",
+   "easier": "Nimm Kurzhanteln oder den Kabelzug.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Stell den Sitz so ein, dass die Achseln auf der Oberkante des Polsters liegen.",
+    "Leg die Oberarme ganz auf das Polster.",
+    "Greif die Stange schulterbreit."
+   ],
+   "steps": [
+    "Beug die Arme und bring das Gewicht zu den Schultern.",
+    "Spann oben kurz an.",
+    "Senk 3 Sekunden lang ab, bis die Arme fast gestreckt sind. Lass das Gewicht unten nicht fallen."
+   ],
+   "good": "Unten sind die Arme gestreckt, aber du kontrollierst das Gewicht weiter.",
+   "safety": "Unten ist die Last auf der Bizepssehne am größten, und in seltenen Fällen wurden Sehnenrisse berichtet. Steigere das Gewicht in kleinen Schritten.",
+   "easier": "Nimm die Maschine oder immer nur eine Kurzhantel.",
+   "harder": "Halte unten kontrolliert 1 Sekunde."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Stell den Sitz so ein, dass die Ellbogen auf Höhe des Drehpunkts der Maschine sind.",
+    "Leg die Oberarme auf das Polster.",
+    "Nimm die Griffe, Handflächen nach oben."
+   ],
+   "steps": [
+    "Beug die Arme und bring die Griffe zu den Schultern.",
+    "Spann 1 Sekunde an.",
+    "Lass 2-3 Sekunden lang nach, bis die Arme gestreckt sind. Lass die Gewichte nicht aufschlagen."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben ganz gebeugt.",
+   "safety": "Hör auf, wenn du vorn am Ellbogen einen stechenden Schmerz spürst.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Nimm immer nur einen Arm."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Stell die Rolle ganz nach unten und häng einen Einzelgriff ein.",
+    "Stell dich mit dem Rücken zum Kabel und mach einen Schritt nach vorn.",
+    "Lass den Arm hinter dem Körper lang werden, die Brust zeigt nach vorn."
+   ],
+   "steps": [
+    "Lass den Ellbogen hinten und bring den Griff zur Schulter.",
+    "Spann kurz an.",
+    "Lass langsam nach, bis der Arm hinter dir ganz gestreckt ist."
+   ],
+   "good": "Unten ist der Arm hinter dem Körper gestreckt.",
+   "safety": "Wenn die vordere Schulter schmerzt, stell dich näher an das Kabel.",
+   "easier": "Mach normale Curls am Kabelzug.",
+   "harder": "Halte unten die Dehnung 1-2 Sekunden."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Stell die Bank auf 45-60 Grad und lehn die Brust darauf.",
+    "Lass die Arme gerade nach unten hängen.",
+    "Drück die Zehen fest in den Boden."
+   ],
+   "steps": [
+    "Beug die Arme, ohne die Oberarme überhaupt zu bewegen.",
+    "Spann oben 1 Sekunde an.",
+    "Senk langsam ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Unten hängen die Arme gerade, oben sind sie ganz gebeugt.",
+   "easier": "Nimm leichtere Kurzhanteln.",
+   "harder": "Halte oben 2 Sekunden."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Stell die Rolle über Kopfhöhe und häng eine Stange oder ein Seil ein.",
+    "Stell dich nah an das Gerät und lehn dich leicht vor.",
+    "Halte die Ellbogen fest neben dem Körper."
+   ],
+   "steps": [
+    "Drück die Stange zu den Oberschenkeln und beweg dabei nur die Unterarme.",
+    "Spann bei gestreckten Armen 1 Sekunde an, ohne die Ellbogen ruckartig durchzudrücken.",
+    "Lass langsam hoch, bis die Unterarme auf Brusthöhe sind."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben sind die Hände auf Brusthöhe.",
+   "safety": "Wenn die Ellbogen schmerzen, nimm ein Seil und weniger Gewicht.",
+   "easier": "Nimm ein Widerstandsband.",
+   "harder": "Zieh unten die Seilenden auseinander."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Halte eine Kurzhantel mit beiden Händen unter der oberen Scheibe.",
+    "Heb sie über den Kopf und stell einen Fuß leicht nach vorn.",
+    "Zieh die Rippen nach unten und richte die Ellbogen nach vorn."
+   ],
+   "steps": [
+    "Halte die Oberarme ruhig und senk die Kurzhantel hinter den Kopf.",
+    "Stopp bei etwa 90 Grad im Ellbogen oder wenn du eine angenehme Dehnung spürst.",
+    "Streck die Arme nach oben."
+   ],
+   "good": "Unten ist die Kurzhantel hinter dem Nacken, oben sind die Arme gestreckt.",
+   "safety": "Prüf, ob die Scheiben der Kurzhantel fest sitzen. Wenn die Schultern über Kopf schmerzen, mach stattdessen Trizepsdrücken am Kabel.",
+   "easier": "Nimm einen Arm mit leichtem Gewicht oder den Kabelzug.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Leg dich auf eine Bank, die Füße am Boden.",
+    "Greif eine SZ-Stange schulterbreit oder etwas enger.",
+    "Streck die Arme und neig die Oberarme leicht Richtung Kopf."
+   ],
+   "steps": [
+    "Halte die Oberarme ruhig und beug nur die Ellbogen.",
+    "Senk die Stange bis knapp hinter die Stirn.",
+    "Streck die Arme und halte die Ellbogen eng."
+   ],
+   "good": "Unten ist die Stange knapp hinter der Stirn, oben sind die Arme gestreckt.",
+   "safety": "Das Gewicht ist über deinem Gesicht, also trainier mit Partner oder nimm Kurzhanteln. Wenn die Ellbogen schmerzen, wechsle zum Trizepsdrücken am Kabel.",
+   "easier": "Nimm Kurzhanteln oder leg dich auf den Boden.",
+   "harder": "Halte unten 1 Sekunde."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Greif die Stange schulterbreit. Die Hände sollen sich nicht berühren.",
+    "Zieh die Schulterblätter zurück und stell die Füße auf den Boden.",
+    "Bring die Stange über die Schultern."
+   ],
+   "steps": [
+    "Senk die Stange zur unteren Brust, die Ellbogen nah an den Rippen.",
+    "Stopp, wenn sie deine Brust leicht berührt.",
+    "Drück, bis die Arme gestreckt sind."
+   ],
+   "good": "Die Stange berührt die Brust und oben sind die Arme gestreckt.",
+   "safety": "Nimm Sicherheitsstangen oder trainier mit Partner. Wenn die Handgelenke schmerzen, greif etwas weiter.",
+   "easier": "Nimm Kurzhanteln oder eine Maschine.",
+   "harder": "Halte 1 Sekunde auf der Brust."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Stütz eine Hand auf eine Bank oder das Knie und beug dich aus der Hüfte vor.",
+    "Halte den Rücken flach.",
+    "Heb den Oberarm auf Höhe des Körpers und beug den Ellbogen auf 90 Grad."
+   ],
+   "steps": [
+    "Halte den Oberarm ruhig und beweg den Unterarm nach hinten.",
+    "Spann bei gestrecktem Arm 1 Sekunde an.",
+    "Geh langsam zurück auf 90 Grad."
+   ],
+   "good": "Hinten ist der Arm ganz gestreckt.",
+   "easier": "Nimm einen Arm und wenig Gewicht.",
+   "harder": "Nimm den Kabelzug."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Halte eine Kurzhantel senkrecht mit beiden Händen nah an der Brust.",
+    "Stell die Füße etwa schulterbreit auf, die Zehen leicht nach außen.",
+    "Ellbogen nach unten, Brust bleibt oben, Bauch fest."
+   ],
+   "steps": [
+    "Beug Hüfte und Knie gemeinsam und setz dich zwischen die Füße. Die Knie folgen der Richtung der Zehen.",
+    "Lass die Ellbogen zwischen den Knien durch und halte die Hantel an der Brust.",
+    "Drück den Boden mit dem ganzen Fuß weg. Brust und Hüfte steigen gemeinsam."
+   ],
+   "good": "Die Oberschenkel sind fast parallel zum Boden oder so tief, wie du ohne abhebende Fersen oder runden unteren Rücken kommst.",
+   "safety": "Lass dich von der Hantel nicht nach vorn ziehen. Wenn es passiert, nimm weniger Gewicht.",
+   "easier": "Mach die Kniebeuge ohne Gewicht oder auf eine Box.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Stell die Stange etwas unter Schulterhöhe ein und leg sie auf den oberen Rücken, nicht auf den Nacken.",
+    "Zieh die Schulterblätter zusammen, halte die Stange fest und geh 2-3 kleine Schritte zurück.",
+    "Stell die Füße etwa schulterbreit auf, die Zehen leicht nach außen."
+   ],
+   "steps": [
+    "Atme ein und spann die ganze Körpermitte an.",
+    "Beug Hüfte und Knie gemeinsam und setz dich zwischen die Füße. Die Knie folgen der Richtung der Zehen.",
+    "Drück den Boden mit dem ganzen Fuß weg. Brust und Hüfte steigen gemeinsam."
+   ],
+   "good": "Die Oberschenkel sind fast parallel zum Boden oder so tief, wie du ohne abhebende Fersen oder runden unteren Rücken kommst.",
+   "safety": "Stell die Sicherheitsstangen auf deinen tiefsten Punkt ein. Es ist normal, dass die Knie leicht über die Zehen gehen; sie zurückzuhalten verlagert die Last auf Hüfte und unteren Rücken.",
+   "easier": "Mach Goblet Squats oder Kniebeugen auf eine Box.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Drück Rücken und Hüfte ganz ans Polster.",
+    "Stell die Füße in die Mitte der Platte, zwischen hüft- und schulterbreit.",
+    "Halte das Gewicht mit den Beinen, bevor du die Sicherung löst."
+   ],
+   "steps": [
+    "Beug die Knie in Richtung der Zehen und senk die Platte.",
+    "Stopp bei etwa 90 Grad in den Knien oder kurz bevor die Hüfte vom Polster abhebt.",
+    "Drück über Fersen und Fußmitte und streck die Knie am Ende nicht ganz durch."
+   ],
+   "good": "Unten haben die Knie etwa 90 Grad und die Hüfte liegt am Polster; oben sind die Knie leicht gebeugt.",
+   "safety": "Streck die Knie nie ruckartig durch. Halte die seitlichen Griffe und nimm die Hände von den Knien.",
+   "easier": "Nimm weniger Gewicht und mach die Bewegung kleiner.",
+   "harder": "Nimm immer nur ein Bein."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Steh aufrecht, Füße hüftbreit.",
+    "Halte Kurzhanteln neben dem Körper oder beginn ohne Gewicht.",
+    "Spann den Bauch an und schau nach vorn."
+   ],
+   "steps": [
+    "Mach einen mittelgroßen Schritt nach vorn.",
+    "Beug beide Knie und senk das hintere Knie bis wenige Zentimeter über den Boden.",
+    "Drück dich über den ganzen vorderen Fuß hoch."
+   ],
+   "good": "Der vordere Oberschenkel ist fast parallel zum Boden und das hintere Knie stoppt kurz davor.",
+   "safety": "Wenn die Knie schmerzen, ist der Schritt nach hinten meist angenehmer.",
+   "easier": "Bleib auf der Stelle, ohne Schritte, oder halte dich fest.",
+   "harder": "Mach Ausfallschritte im Gehen oder nimm mehr Gewicht."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stell dich vor eine stabile Box oder Bank, die höchstens kniehoch ist.",
+    "Stell einen Fuß ganz darauf, auch die Ferse.",
+    "Spann den Bauch an und schau nach vorn."
+   ],
+   "steps": [
+    "Drück dich mit dem Fuß auf der Box hoch und steh ganz aufrecht.",
+    "Stoß dich nicht mit dem Fuß am Boden ab; er kommt nur mit.",
+    "Steig mit demselben Fuß langsam ab. Mach erst eine Seite fertig oder wechsle die Beine."
+   ],
+   "good": "Oben sind Knie und Hüfte gestreckt und du stehst einen Moment still.",
+   "safety": "Achte darauf, dass die Box nicht rutschen oder kippen kann.",
+   "easier": "Nimm eine niedrigere Stufe oder halte dich irgendwo fest.",
+   "harder": "Halte Kurzhanteln oder senk dich in 3 Sekunden ab."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Drück den Rücken ans Polster und bring die Knie auf Höhe des Drehpunkts der Maschine.",
+    "Stell das untere Polster knapp über die Knöchel.",
+    "Halte die seitlichen Griffe."
+   ],
+   "steps": [
+    "Streck die Beine.",
+    "Spann oben 1 Sekunde an. Tritt das Gewicht nicht hoch.",
+    "Senk langsam ab, bis die Knie etwa 90 Grad haben."
+   ],
+   "good": "Oben sind die Beine gestreckt, unten sind die Knie auf mindestens 90 Grad gebeugt.",
+   "safety": "Frag nach einer Kreuzband-OP oder bei Knieschmerzen zuerst eine Fachperson.",
+   "easier": "Nimm wenig Gewicht und bleib im schmerzfreien Bereich.",
+   "harder": "Nimm immer nur ein Bein oder halte oben 2 Sekunden."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Bring die Knie auf Höhe des Drehpunkts der Maschine.",
+    "Stell das Polster etwas über die Fersen, unter die Waden.",
+    "Im Liegen: Drück die Hüfte ins Polster. Im Sitzen: Zieh das Polster über den Oberschenkeln fest."
+   ],
+   "steps": [
+    "Zieh die Fersen zum Po.",
+    "Spann 1 Sekunde an, wenn die Knie über 90 Grad gebeugt sind.",
+    "Lass langsam nach, bis die Beine fast gestreckt sind."
+   ],
+   "good": "Die Knie beugen sich über 90 Grad und auf dem Rückweg werden die Beine lang.",
+   "safety": "Wenn die Rückseite der Oberschenkel krampft, nimm weniger Gewicht.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Nimm immer nur ein Bein. Wenn dein Studio beide Geräte hat, baut das sitzende den Muskel stärker auf."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Halte die Stange schulterbreit vor den Oberschenkeln.",
+    "Stell die Füße hüftbreit auf, beug die Knie leicht und behalte diesen Winkel bei.",
+    "Heb die Brust und halte die Schultern hinten."
+   ],
+   "steps": [
+    "Schieb die Hüfte zurück, als wolltest du die Wand hinter dir berühren.",
+    "Führe die Stange nah an den Beinen nach unten.",
+    "Stopp, wenn die Hüfte nicht weiter zurück kann, schieb sie dann vor und steh auf."
+   ],
+   "good": "Bei den meisten endet die Stange zwischen knapp unter dem Knie und der Mitte des Schienbeins. Deine Beweglichkeit entscheidet, nicht der Boden.",
+   "safety": "Mach den Rücken nicht rund, um tiefer zu kommen. Frag bei Rückenschmerzen zuerst eine Fachperson.",
+   "easier": "Nimm Kurzhanteln und mach die Bewegung kleiner.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Halte die Kurzhanteln vor den Oberschenkeln, Handflächen zu dir.",
+    "Stell die Füße hüftbreit auf, beug die Knie leicht und behalte diesen Winkel bei.",
+    "Heb die Brust und halte die Schultern hinten."
+   ],
+   "steps": [
+    "Schieb die Hüfte zurück, als wolltest du die Wand hinter dir berühren.",
+    "Lass die Hanteln nah an den Beinen nach unten gleiten.",
+    "Stopp, wenn die Hüfte nicht weiter zurück kann, schieb sie dann vor und steh auf."
+   ],
+   "good": "Bei den meisten enden die Hanteln zwischen knapp unter dem Knie und der Mitte des Schienbeins. Deine Beweglichkeit entscheidet, nicht der Boden.",
+   "safety": "Mach den Rücken nicht rund, um tiefer zu kommen. Frag bei Rückenschmerzen zuerst eine Fachperson.",
+   "easier": "Nimm weniger Gewicht und mach die Bewegung kleiner.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Stell die Füße weit auseinander und dreh die Zehen 30-45 Grad nach außen.",
+    "Die Stange ist über der Fußmitte. Greif sie schulterbreit, die Hände zwischen den Beinen.",
+    "Drück die Knie Richtung Zehen, heb die Brust und halte die Schultern leicht vor der Stange."
+   ],
+   "steps": [
+    "Atme ein, spann den Bauch an und zieh die Arme fest gegen die Stange.",
+    "Halte die Knie außen und drück den Boden mit den Füßen auseinander.",
+    "Wenn die Stange an den Knien vorbei ist, schieb die Hüfte vor und steh aufrecht. Senk kontrolliert ab."
+   ],
+   "good": "Oben strecken sich Hüfte und Knie gemeinsam, ohne dich zurückzulehnen.",
+   "safety": "Die Scheiben können sehr nah an den Zehen sein, also schau vorher nach. Wenn die Leiste schmerzt, stell dich enger hin.",
+   "easier": "Mach Sumo-Kreuzheben mit einer Kettlebell.",
+   "harder": "Steigere das Gewicht in kleinen Schritten."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Leg die Unterkante der Schulterblätter auf eine Bank.",
+    "Leg die Stange mit einem Polster in die Hüftbeuge.",
+    "Stell die Füße so, dass die Schienbeine oben senkrecht sind."
+   ],
+   "steps": [
+    "Nimm das Kinn leicht zur Brust und halte die Rippen unten.",
+    "Drück über die Fersen und heb die Hüfte, bis sie auf einer Höhe mit Schultern und Knien ist.",
+    "Spann 1-2 Sekunden an und senk langsam ab."
+   ],
+   "good": "Oben ist der Oberkörper parallel zum Boden und die Schienbeine sind senkrecht.",
+   "safety": "Achte darauf, dass die Bank nicht rutscht. Spann oben den Po an, statt ins Hohlkreuz zu gehen.",
+   "easier": "Mach die Beckenbrücke am Boden.",
+   "harder": "Nimm ein Bein oder halte oben 3 Sekunden."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Stell die Rolle ganz nach unten und befestige die Fußschlaufe.",
+    "Stell dich zum Gerät, halte dich fest und lehn dich leicht vor.",
+    "Beug das Standbein leicht und spann den Bauch an."
+   ],
+   "steps": [
+    "Beweg das Bein aus der Hüfte nach hinten und leicht nach oben.",
+    "Geh nur so weit, wie der untere Rücken ruhig bleibt, und spann dann 1 Sekunde an.",
+    "Geh langsam zurück."
+   ],
+   "good": "Die Bewegung endet, bevor du ins Hohlkreuz gehst. Es ist eine kleine Bewegung.",
+   "easier": "Mach die Übung im Vierfüßlerstand ohne Gewicht.",
+   "harder": "Halte oben 2-3 Sekunden."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Leg die Außenseite der Knie an die Polster.",
+    "Sitz aufrecht oder lehn dich aus der Hüfte leicht vor.",
+    "Halte die Griffe und spann den Bauch an."
+   ],
+   "steps": [
+    "Drück die Knie so weit nach außen, wie es angenehm ist.",
+    "Spann 1 Sekunde an.",
+    "Schließ langsam, ohne die Gewichte aufschlagen zu lassen."
+   ],
+   "good": "Die weiteste Position, die du bei ruhigem Oberkörper erreichst.",
+   "safety": "Hör auf, wenn du seitlich an der Hüfte einen stechenden Schmerz spürst.",
+   "easier": "Nimm ein Widerstandsband.",
+   "harder": "Halte die offene Position 2-3 Sekunden."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stell dich vor eine Bank, die etwa kniehoch ist.",
+    "Leg den Spann des hinteren Fußes auf die Bank.",
+    "Stell den vorderen Fuß so weit vor, dass die Ferse unten am Boden bleibt."
+   ],
+   "steps": [
+    "Halte etwa 80 Prozent des Gewichts auf dem vorderen Fuß.",
+    "Geh gerade nach unten und bring das hintere Knie nah an den Boden.",
+    "Drück dich über den ganzen vorderen Fuß hoch."
+   ],
+   "good": "Der vordere Oberschenkel ist fast parallel zum Boden.",
+   "safety": "Finde zuerst ohne Gewicht dein Gleichgewicht.",
+   "easier": "Lass den hinteren Fuß auf dem Boden.",
+   "harder": "Nimm Kurzhanteln dazu. Für mehr Po-Arbeit lehn dich aus der Hüfte leicht vor."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Stell die vordere Fußhälfte auf eine Stufe und lass die Fersen frei hängen.",
+    "Halte dich fest.",
+    "Halte die Knie gestreckt, aber nicht durchgedrückt."
+   ],
+   "steps": [
+    "Senk die Fersen, bis du eine Dehnung spürst, und halte 1 Sekunde.",
+    "Geh auf den Fußballen so hoch du kannst.",
+    "Spann 1 Sekunde an und senk 2-3 Sekunden lang ab."
+   ],
+   "good": "Unten sind die Fersen tiefer als die Stufe, oben stehst du hoch auf den Zehen.",
+   "safety": "Geh bei Schmerzen an der Achillessehne nicht ganz nach unten.",
+   "easier": "Nimm beide Füße auf dem flachen Boden.",
+   "harder": "Nimm immer nur einen Fuß."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Stell die vordere Fußhälfte auf die Platte.",
+    "Leg das Polster auf die Oberschenkel, knapp über die Knie.",
+    "Lös die Sicherung."
+   ],
+   "steps": [
+    "Senk die Fersen so tief du kannst und halte 1 Sekunde.",
+    "Geh so hoch du kannst und spann an.",
+    "Geh langsam zurück."
+   ],
+   "good": "Unten spürst du die volle Dehnung, oben gehst du ganz hoch.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Halte unten 2 Sekunden."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Stell die Schulterpolster auf deine Größe ein.",
+    "Stell die vordere Fußhälfte auf die Platte.",
+    "Halte die Knie gestreckt, aber nicht durchgedrückt, und spann den Bauch an."
+   ],
+   "steps": [
+    "Senk die Fersen langsam, bis du eine Dehnung spürst, und halte 1 Sekunde.",
+    "Geh auf den Fußballen so hoch du kannst.",
+    "Spann 1 Sekunde an und senk langsam ab."
+   ],
+   "good": "Unten sind die Fersen tiefer als die Platte, oben erreichst du deinen höchsten Punkt.",
+   "safety": "Geh unter schwerem Gewicht nicht ins Hohlkreuz.",
+   "easier": "Mach die Übung auf einer Stufe ohne Gewicht.",
+   "harder": "Nimm immer nur einen Fuß. Für den Wadenaufbau wirkt Stehen besser als Sitzen."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Drück Rücken und Hüfte ans Polster und bring die Schultern unter die Schulterpolster.",
+    "Stell die Füße schulterbreit in die Mitte der Platte, die Zehen leicht nach außen.",
+    "Lös die Sicherung erst, wenn die Beine das Gewicht halten."
+   ],
+   "steps": [
+    "Beug die Knie in Richtung der Zehen und geh langsam nach unten.",
+    "Stopp, wenn die Oberschenkel parallel zur Platte sind oder bevor die Fersen abheben.",
+    "Drück mit dem ganzen Fuß und streck die Knie nicht ganz durch."
+   ],
+   "good": "Die Oberschenkel sind parallel zur Platte oder etwas tiefer und die Fersen sind unten.",
+   "safety": "Stehen die Füße zu hoch auf der Platte, hebt die Hüfte unten vom Polster ab und der untere Rücken trägt die Last.",
+   "easier": "Mach eine kleine Bewegung mit wenig Gewicht.",
+   "harder": "Halte unten 1-2 Sekunden."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Leg dich auf den Rücken, die Knie gebeugt.",
+    "Halte eine Gewichtsscheibe auf der Brust oder mit gestreckten Armen darüber.",
+    "Bring den unteren Rücken näher zum Boden."
+   ],
+   "steps": [
+    "Zieh die Rippen zur Hüfte und heb die Schulterblätter vom Boden.",
+    "Spann 1 Sekunde an.",
+    "Senk langsam ab, ohne den Bauch zu entspannen."
+   ],
+   "good": "Die Schulterblätter lösen sich vom Boden und der untere Rücken bleibt unten.",
+   "safety": "Wenn der Nacken schmerzt, stütz den Kopf mit einer Hand.",
+   "easier": "Mach Crunches ohne Gewicht.",
+   "harder": "Halte oben 2 Sekunden."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Greif die Stange schulterbreit.",
+    "Zieh die Schultern weg von den Ohren und hör auf zu schwingen.",
+    "Kipp das Becken leicht unter den Körper."
+   ],
+   "steps": [
+    "Heb die Beine oder Knie vor dir an.",
+    "Roll oben das Becken zur Brust ein. Dieser Teil trainiert den Bauch wirklich.",
+    "Senk langsam ab, ohne zu schwingen."
+   ],
+   "good": "Die Oberschenkel sind über der Waagerechten und das Becken rollt nach oben.",
+   "safety": "Wenn die Schultern schmerzen, nimm ein Gerät mit Armstützen.",
+   "easier": "Beug die Knie.",
+   "harder": "Halte die Beine gestreckt."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Knie dich zur Rolle und halte das Seil auf beiden Seiten des Kopfes.",
+    "Halte die Hüfte fest über den Knien.",
+    "Beginn mit langem Rücken."
+   ],
+   "steps": [
+    "Roll den Oberkörper ein, als würdest du die Rippen zur Hüfte ziehen.",
+    "Spann 1 Sekunde an, wenn die Ellbogen nah an den Oberschenkeln sind.",
+    "Komm langsam hoch, ohne den Bauch zu entspannen."
+   ],
+   "good": "Die Ellbogen kommen nah an die Mitte der Oberschenkel und die Hüfte bewegt sich nicht.",
+   "safety": "Nimm bei Rückenschmerzen wenig Gewicht und mach eine kleine Bewegung.",
+   "easier": "Mach Crunches am Boden.",
+   "harder": "Halte unten 2 Sekunden."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Leg dich auf eine Flachbank und halte sie hinter dem Kopf gut fest.",
+    "Zieh die Knie an und heb die Hüfte, sodass dein Gewicht auf dem oberen Rücken liegt, nicht auf dem Nacken.",
+    "Streck die Beine nach oben und mach den Körper gerade."
+   ],
+   "steps": [
+    "Halte die gerade Linie von den Schultern bis zu den Füßen und senk langsam ab.",
+    "Stopp, bevor du ins Hohlkreuz gehst.",
+    "Komm in derselben Linie hoch oder zieh für den Rückweg die Knie an."
+   ],
+   "good": "Der tiefste Punkt, an dem du die gerade Linie halten kannst.",
+   "safety": "Leg kein Gewicht auf den Nacken. Mach die Übung nicht bei Rücken- oder Nackenproblemen.",
+   "easier": "Lass die Knie angezogen oder mach nur die Abwärtsbewegung.",
+   "harder": "Erst mit einem gestreckten Bein, dann mit beiden."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Stell die Bank leicht schräg und fixier die Füße.",
+    "Kreuz die Arme vor der Brust.",
+    "Spann den Bauch an und zieh die Rippen nach unten."
+   ],
+   "steps": [
+    "Mach den Rücken rund und roll dich Wirbel für Wirbel ab.",
+    "Stopp, wenn die Schulterblätter das Polster berühren.",
+    "Roll dich mit den Bauchmuskeln wieder hoch."
+   ],
+   "good": "Unten berühren die Schulterblätter leicht das Polster, oben ist der Oberkörper fast senkrecht.",
+   "safety": "Gehst du beim Absenken ins Hohlkreuz, trägt der untere Rücken die Last. Mach bei Rückenschmerzen Crunches.",
+   "easier": "Mach Crunches auf dem flachen Boden.",
+   "harder": "Halte eine Gewichtsscheibe auf der Brust."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Setz dich mit gebeugten Knien auf den Boden.",
+    "Lehn dich nur so weit zurück, wie der Rücken gerade bleibt.",
+    "Halte das Gewicht mit beiden Händen vor der Brust. Lass die Fersen anfangs am Boden."
+   ],
+   "steps": [
+    "Dreh Schultern und Brust zu einer Seite.",
+    "Halte kurz an, wenn das Gewicht neben der Hüfte ist.",
+    "Dreh über die Mitte zur anderen Seite."
+   ],
+   "good": "Deine Brust dreht sich zur Seite, nicht nur die Arme.",
+   "safety": "Drehen unter Last kann den unteren Rücken belasten. Mach die Übung nicht bei einem Bandscheibenvorfall.",
+   "easier": "Mach die Übung ohne Gewicht, Füße am Boden.",
+   "harder": "Heb die Füße an."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Stell das Polster knapp unter die Hüftbeuge, damit du dich frei aus der Hüfte beugen kannst.",
+    "Fixier die Füße auf der Platte.",
+    "Halte eine Gewichtsscheibe auf der Brust und den Rücken flach."
+   ],
+   "steps": [
+    "Halte den Rücken ruhig und beug dich aus der Hüfte vor.",
+    "Stopp, wenn du eine Dehnung an der Rückseite der Oberschenkel spürst.",
+    "Spann den Po an und komm hoch, bis der Körper eine Linie bildet."
+   ],
+   "good": "Oben sind Kopf, Rücken und Beine in einer Linie, ohne dich nach hinten zu beugen.",
+   "safety": "Ist das Polster zu hoch, arbeitet der untere Rücken. Beginn bei Rückenschmerzen ohne Gewicht.",
+   "easier": "Nimm kein Gewicht und mach die Bewegung kleiner.",
+   "harder": "Halte oben 2 Sekunden."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Setz die Ellbogen unter die Schultern.",
+    "Bitte jemanden, dir die Gewichtsscheibe auf den unteren Rücken zu legen, nah an der Hüfte.",
+    "Stell die Füße hüftbreit auf."
+   ],
+   "steps": [
+    "Spann den Po an und zieh die Rippen nach unten.",
+    "Drück den Boden mit den Ellbogen weg und halte den Körper gerade.",
+    "Hör auf, wenn die Haltung nachlässt, und lass dir zuerst die Scheibe abnehmen."
+   ],
+   "good": "Arbeite nach Zeit, am Anfang 20-30 Sekunden. Der Satz endet, wenn du die gerade Linie verlierst.",
+   "safety": "Hör sofort auf, wenn der Rücken zu schmerzen beginnt.",
+   "easier": "Mach den Unterarmstütz ohne Gewicht oder auf den Knien.",
+   "harder": "Steigere das Gewicht in kleinen Schritten statt der Zeit."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Greif die Stange schulterbreit oder etwas weiter.",
+    "Steh aufrecht und lass die Arme gerade hängen.",
+    "Spann den Bauch an und halte das Kinn waagerecht."
+   ],
+   "steps": [
+    "Heb die Schultern gerade nach oben zu den Ohren.",
+    "Spann 1-2 Sekunden an.",
+    "Senk langsam ab, bis die Schultern ganz unten sind."
+   ],
+   "good": "Oben sind die Schultern am höchsten Punkt, unten ganz gedehnt.",
+   "safety": "Roll die Schultern nicht; das bringt nur Reibung ins Gelenk.",
+   "easier": "Nimm Kurzhanteln.",
+   "harder": "Halte oben 3 Sekunden."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Halte die Kurzhanteln neben dem Körper, Handflächen zum Körper.",
+    "Steh aufrecht und lass die Arme gerade hängen.",
+    "Du kannst einen Fuß leicht nach vorn stellen."
+   ],
+   "steps": [
+    "Heb die Schultern gerade nach oben.",
+    "Spann 1-2 Sekunden an.",
+    "Senk langsam ganz ab."
+   ],
+   "good": "Oben sind die Schultern am höchsten Punkt, unten entspannt.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Nimm wenig Gewicht und halte die Arme etwa 30 Grad zur Seite; das kann die obere Rückenmuskulatur stärker fordern."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Stell die Rolle ganz nach unten und häng eine gerade Stange ein.",
+    "Geh einen Schritt zurück und steh aufrecht.",
+    "Greif die Stange schulterbreit mit gestreckten Armen."
+   ],
+   "steps": [
+    "Heb die Schultern. Sie dürfen dem Kabel folgend leicht nach hinten gehen.",
+    "Spann 1-2 Sekunden an.",
+    "Senk langsam ab."
+   ],
+   "good": "Oben sind die Schultern am höchsten Punkt, unten ganz gedehnt.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Halte oben 3 Sekunden."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Stell die Sicherheitsstangen so ein, dass die Stange knapp unter den Knien liegt.",
+    "Stell die Füße hüftbreit auf und greif die Stange außerhalb der Beine.",
+    "Schieb die Hüfte zurück, mach den Rücken flach und zieh die Arme fest."
+   ],
+   "steps": [
+    "Atme ein und spann den Bauch an.",
+    "Schieb die Hüfte vor und steh aufrecht, die Stange nah an den Beinen.",
+    "Schieb die Hüfte zurück und senk die Stange kontrolliert. Lass sie nicht auf die Sicherheitsstangen knallen."
+   ],
+   "good": "Oben ist die Hüfte gestreckt und du stehst aufrecht.",
+   "safety": "Der häufigste Fehler ist zu viel Gewicht, weil die Bewegung kurz ist. Wird der Rücken rund, nimm weniger.",
+   "easier": "Mach rumänisches Kreuzheben.",
+   "harder": "Stell die Stange tiefer ans Schienbein."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stell dich in die Mitte der Trap-Bar und greif die Mitte der Griffe.",
+    "Halte den Rücken flach und heb die Stange mit den Beinen.",
+    "Steh aufrecht und lass die Arme gerade hängen."
+   ],
+   "steps": [
+    "Heb die Schultern nach oben und ganz leicht nach hinten.",
+    "Spann 1-2 Sekunden an.",
+    "Senk langsam ab. Stell die Stange nach dem Satz mit den Beinen ab."
+   ],
+   "good": "Oben sind die Schultern am höchsten Punkt, unten ganz gedehnt.",
+   "safety": "Heb und senk die Stange mit flachem Rücken, wie beim Kreuzheben.",
+   "easier": "Nimm Kurzhanteln.",
+   "harder": "Halte oben 3 Sekunden."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Leg den Unterarm auf eine Bank, das Handgelenk über der Kante.",
+    "Dreh die Handfläche nach oben.",
+    "Halte die Kurzhantel fest."
+   ],
+   "steps": [
+    "Lass das Handgelenk langsam nach unten sinken.",
+    "Halte unten 1 Sekunde.",
+    "Beug das Handgelenk nach oben und spann an."
+   ],
+   "good": "Unten ist das Handgelenk ganz geöffnet, oben gebeugt.",
+   "safety": "Lass die Kurzhantel nicht zu den Fingerspitzen rollen, das belastet das Handgelenk.",
+   "easier": "Nimm weniger Gewicht.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Leg den Unterarm auf eine Bank oder den Oberschenkel, das Handgelenk über der Kante.",
+    "Dreh die Handfläche nach unten.",
+    "Wähle ein leichtes Gewicht."
+   ],
+   "steps": [
+    "Lass das Handgelenk langsam nach unten sinken.",
+    "Halte unten kurz an.",
+    "Heb den Handrücken und spann kurz an."
+   ],
+   "good": "Unten ist das Handgelenk gebeugt, oben ist die Hand auf Höhe des Unterarms oder etwas höher.",
+   "safety": "Frag bei Schmerzen durch einen Tennisarm zuerst eine Fachperson.",
+   "easier": "Nimm ein Widerstandsband.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Greif die Stange schulterbreit, Handflächen nach unten.",
+    "Halte die Ellbogen fest neben dem Körper.",
+    "Halte die Handgelenke in einer Linie mit den Unterarmen."
+   ],
+   "steps": [
+    "Halte die Handgelenke gerade und beug die Arme, bis die Stange vor den Schultern ist.",
+    "Halte kurz an.",
+    "Senk langsam ab, bis die Arme gestreckt sind."
+   ],
+   "good": "Unten sind die Arme gestreckt, oben sind die Unterarme fast senkrecht.",
+   "safety": "Wenn die Handgelenke schmerzen, nimm eine SZ-Stange.",
+   "easier": "Mach Hammercurls.",
+   "harder": "Senk das Gewicht über 4 Sekunden ab."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Räum den Weg frei, den du gehen willst.",
+    "Stell dich zwischen die Gewichte, halte den Rücken flach und heb sie mit den Beinen.",
+    "Halte die Brust oben und die Schultern hinten."
+   ],
+   "steps": [
+    "Spann den Bauch an und geh mit kurzen, gleichmäßigen Schritten.",
+    "Lass die Gewichte nicht schwingen.",
+    "Stopp nach deiner Strecke, beug die Knie und stell die Gewichte ab."
+   ],
+   "good": "Geh nach Strecke oder Zeit: 20-40 Meter oder 20-40 Sekunden.",
+   "safety": "Stell die Gewichte ab, wenn die Haltung nachlässt. Lass sie nicht auf die Füße fallen.",
+   "easier": "Nimm weniger Gewicht oder eine kürzere Strecke.",
+   "harder": "Trag nur in einer Hand ein Gewicht."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Leg zwei Gewichtsscheiben zusammen, die glatten Seiten nach außen.",
+    "Leg vier Finger auf eine Seite und den Daumen auf die andere.",
+    "Halte die Füße nicht unter die Scheiben."
+   ],
+   "steps": [
+    "Drück die Scheiben fest zusammen, heb sie an und halte sie neben dem Körper.",
+    "Steh aufrecht, die Schulter hinten.",
+    "Stell sie ab, bevor dein Griff nachgibt."
+   ],
+   "good": "Halte nach Zeit: 15-30 Sekunden.",
+   "safety": "Die Scheiben können dir auf die Füße fallen, also trag geschlossene Schuhe.",
+   "easier": "Nimm eine einzelne, dickere Scheibe.",
+   "harder": "Halte länger oder nimm mehr Gewicht."
+  }
+ }
+}

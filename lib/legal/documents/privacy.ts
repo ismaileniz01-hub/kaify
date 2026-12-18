@@ -10,7 +10,7 @@ import type { LegalDocument } from "./types";
 
 export const PRIVACY_DOCUMENT: LegalDocument = {
   title: "Privacy Policy",
-  subtitle: `Last updated: December 18, 2026 · Version ${PRIVACY_VERSION} · Global English primary`,
+  subtitle: `Last updated: December 19, 2026 · Version ${PRIVACY_VERSION} · Global English primary`,
   intro: `${LEGAL_ENTITY} ("Kaify Ai", "we", "us") operates ${LEGAL_URL}. This Privacy Policy explains how we process personal data for our global fitness and wellness service. English is the primary text.`,
   sections: [
     {
@@ -114,6 +114,10 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
         {
           type: "p",
           text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Anthropic, the maker of Claude, for coaching chat and for body photos of users under 18, and Google Gemini for other photo analysis and as a backup for chat) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States). Safeguards may include contractual clauses where available.",
+        },
+        {
+          type: "p",
+          text: "Live form check: if you start it, the camera picture is analysed on your own device to find body points such as shoulders and knees, count repetitions and show corrections. The video is not recorded, not stored and not sent to us or to anyone else. The analysis does not identify you. It uses the camera only while the form check is open. When you finish a guided workout, only its figures are saved to your account: exercises, sets, repetitions, weight, the share of clean repetitions and which corrections were needed. A short summary of them is given to your AI coaches so that they can adapt your training.",
         },
         {
           type: "p",

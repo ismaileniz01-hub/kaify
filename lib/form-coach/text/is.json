@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Undirbúningur",
+  "movement": "Hreyfing",
+  "good_rep": "Góð endurtekning",
+  "breathing": "Öndun",
+  "tempo": "Hraði",
+  "main_muscles": "Aðalvöðvar",
+  "helper_muscles": "Hjálparvöðvar",
+  "mistakes": "Algeng mistök",
+  "safety": "Öryggi",
+  "easier": "Auðveldara",
+  "harder": "Erfiðara",
+  "rules": "Reglur fyrir allar æfingar",
+  "not_checked": "Myndavélin getur ekki athugað þetta. Fylgstu með því sjálf(ur).",
+  "cam_start": "Athuga tæknina með myndavélinni",
+  "timer_start": "Ræsa tímamæli",
+  "cam_trial": "Þetta er prufuútgáfa og hún getur haft rangt fyrir sér. Ef eitthvað er sárt skaltu hætta, sama hvað appið segir.",
+  "cam_private": "Myndbandið verður áfram í tækinu þínu. Það er hvorki tekið upp né sent.",
+  "cam_download": "Í fyrsta skipti eru sótt um 15 MB.",
+  "start": "Byrja",
+  "finish": "Ljúka setti",
+  "close": "Loka",
+  "reps": "Endurtekningar",
+  "time": "Tími",
+  "clean_reps": "Hreinar endurtekningar",
+  "sound_on": "Hljóð á",
+  "sound_off": "Hljóð af",
+  "switch_camera": "Skipta um myndavél",
+  "loading": "Verið er að undirbúa myndavélina",
+  "result": "Settið þitt",
+  "again": "Gera annað sett",
+  "use_reps": "Nota þessar endurtekningar",
+  "no_issues": "Engin mistök sáust í því sem myndavélin gat athugað.",
+  "no_permission": "Slökkt er á aðgangi að myndavélinni. Leyfðu hann í stillingum og reyndu aftur.",
+  "no_camera": "Ekki tókst að opna myndavélina. Lokaðu öðrum öppum sem nota hana og reyndu aftur.",
+  "load_failed": "Ekki tókst að ræsa tæknimatið. Athugaðu tenginguna og reyndu aftur.",
+  "cam_red": "Lítil mistök lýsa gul, stór rauð. Þú heyrir líka hvernig á að laga þau.",
+  "rest": "Hvíld",
+  "exact": "Nákvæmari eftirfylgni",
+  "exact_hint": "Fylgir liðunum stöðugar. Sækir 31 MB, svo notaðu Wi-Fi.",
+  "angle_elbow": "Olnbogahorn",
+  "angle_shoulder": "Axlarhorn",
+  "angle_hip": "Mjaðmarhorn",
+  "angle_knee": "Hnéhorn",
+  "set_of": "Sett {n}/{m}",
+  "next_set": "Næsta sett",
+  "next_exercise": "Næsta æfing",
+  "finish_exercise": "Ljúka æfingu",
+  "finish_workout": "Ljúka þjálfun",
+  "finish_anyway": "Það vantar nokkur sett. Ljúka samt",
+  "begin_exercise": "Byrja",
+  "resume": "Halda áfram",
+  "swap": "Skipta út",
+  "instead_of": "Áætlað: {name}",
+  "by_hand": "Gera án myndavélar",
+  "by_camera": "Gera með myndavél",
+  "set_done": "Setti lokið",
+  "start_now": "Byrja núna",
+  "more_rest": "+15 s",
+  "auto_next": "Næsta sett byrjar sjálfkrafa eftir hvíldina.",
+  "weight": "Þyngd (kg)",
+  "more": "Meira",
+  "less": "Minna",
+  "congrats": "Vel gert!",
+  "all_sets": "Þú kláraðir öll settin.",
+  "sets": "Sett",
+  "total_weight": "Heildarþyngd",
+  "best": "Besta æfingin þín",
+  "improve": "Fyrir næsta skipti",
+  "verdict_perfect": "Frábær þjálfun",
+  "verdict_strong": "Kraftmikil þjálfun",
+  "verdict_good": "Góð vinna",
+  "verdict_started": "Það telur líka að byrja",
+  "verdict_perfect_why": "Þú kláraðir öll settin og endurtekningarnar voru hreinar.",
+  "verdict_strong_why": "Þú kláraðir öll settin. Næsta skref er hreinni endurtekningar.",
+  "verdict_good_why": "Þú kláraðir mestan hluta þjálfunarinnar.",
+  "verdict_started_why": "Þetta var stutt í dag. Reyndu við eitt sett í viðbót næst.",
+  "sending": "Verið er að senda Alex samantektina",
+  "sent": "Alex er með samantekt af þjálfuninni þinni.",
+  "send_failed": "Samantektin vistaðist ekki. Athugaðu tenginguna og reyndu aftur.",
+  "retry": "Reyna aftur",
+  "ask_alex": "Tala við Alex",
+  "done": "Lokið",
+  "kept": "Þjálfunin geymist í þessu tæki. Þú getur haldið áfram síðar í dag.",
+  "from_here": "Héðan get ég athugað {n} af {m} atriðum.",
+  "alex_draft": "Ég kláraði þjálfunina. Hvernig gekk og hverju ætti ég að breyta næst?",
+  "cam_summary": "Eftir þjálfunina fær Alex aðeins stutta samantekt: sett, endurtekningar, þyngd og hvað þarf að laga.",
+  "any_place": "Annar staður virkar líka. Ef ég sé þig ekki læt ég þig vita.",
+  "replay_wrong": "Svona gerðir þú þetta.",
+  "replay_best": "Hreinasta endurtekningin þín.",
+  "replay_note": "Teikning, ekki myndband.",
+  "one_side": "Settu hann við hliðina á handleggnum sem vinnur.",
+  "locked": "Ég fylgi bara þér",
+  "gentle": "Lítil leiðrétting",
+  "firm": "Varlega",
+  "auto_translated": "Þessi texti var þýddur sjálfvirkt."
+ },
+ "rules": {
+  "warm_up": "Gerðu fyrst 1-2 upphitunarsett með léttri þyngd.",
+  "weight": "Veldu þyngd þar sem tæknin helst góð fram að síðustu endurtekningu.",
+  "range": "Notaðu eins mikla hreyfivídd og þú ræður við.",
+  "pain": "Hættu strax ef þú finnur fyrir skörpum verk, dofa, svima eða brjóstverk.",
+  "pressure": "Ef þú ert með háan blóðþrýsting eða hjartavandamál skaltu aldrei halda niðri í þér andanum og spyrja lækni fyrst."
+ },
+ "breath": {
+  "push": "Andaðu út þegar þú ýtir og inn á leiðinni til baka.",
+  "pull": "Andaðu út þegar þú togar og inn á leiðinni til baka.",
+  "effort": "Andaðu út í erfiða hlutanum og inn á leiðinni til baka.",
+  "steady": "Andaðu jafnt. Ekki halda niðri í þér andanum.",
+  "brace": "Andaðu inn og spenntu kviðinn fyrir endurtekninguna. Andaðu út eftir erfiðasta punktinn."
+ },
+ "tempo": {
+  "controlled": "1-2 sekúndur fyrir erfiða hlutann, 2-3 sekúndur til baka.",
+  "jump": "Hratt upp, mjúk lending. Finndu jafnvægið fyrir næstu endurtekningu.",
+  "hold": "Haltu kyrru fyrir. Hættu þegar tæknin gefur sig.",
+  "slow": "Hægt og án þess að stoppa, 4-6 sekúndur á endurtekningu.",
+  "rhythm": "Eins hratt og þú getur meðan mjaðmir og bak eru kyrr.",
+  "walk": "Stutt, jöfn skref. Ekki flýta þér.",
+  "climb": "Stoppaðu eftir hvert skref og finndu jafnvægið."
+ },
+ "view": {
+  "side": "Settu símann við hliðina á þér, í mjaðmahæð, 2-3 metra frá.",
+  "front": "Settu símann fyrir framan þig, í brjósthæð, 2-3 metra frá.",
+  "diagonal": "Settu símann á ská fyrir framan þig, í mjaðmahæð, 2-3 metra frá.",
+  "back": "Settu símann fyrir aftan þig, í brjósthæð, 2-3 metra frá.",
+  "head": "Settu símann aftan við höfuðið, aðeins hærra en bekkinn, 2 metra frá.",
+  "above": "Settu símann á eitthvað hátt svo hann horfi niður á þig."
+ },
+ "level": {
+  "full": "Telur endurtekningar og athugar tæknina.",
+  "partial": "Telur endurtekningar og athugar hluta af tækninni.",
+  "count": "Telur endurtekningar og athugar hreyfivídd og hraða. Tækið felur restina af líkamanum.",
+  "timer": "Tekur aðeins tímann. Myndavélin getur ekki metið þessa æfingu."
+ },
+ "status": {
+  "step_back": "Farðu aftar þar til allur líkaminn er á myndinni.",
+  "too_dark": "Það er of dimmt. Kveiktu meira ljós.",
+  "one_person": "Ég fylgi bara þér. Ef ég valdi einhvern annan skaltu snerta þig á skjánum.",
+  "hold_still": "Stattu kyrr í upphafsstöðu.",
+  "begin": "Tilbúið. Þú mátt byrja.",
+  "lost": "Ég sé þig ekki vel. Talningin er í bið.",
+  "fixed": "Einmitt, þetta lagaðist. Haltu svona áfram.",
+  "last_two": "Tvær endurtekningar eftir.",
+  "target": "Markmiðinu er náð. Þú mátt ljúka settinu.",
+  "move": "Ég sé þig ekki vel héðan. Færðu símann eða þig."
+ },
+ "advice": {
+  "stop_and_check": "Stoppaðu hér. Lagaðu tæknina fyrir næsta sett.",
+  "lighten": "Notaðu minni þyngd í næsta setti.",
+  "fix_one_thing": "Haltu þyngdinni og vinndu í þessu eina atriði í næsta setti.",
+  "keep": "Gott sett. Gerðu það næsta eins.",
+  "progress": "Hreint sett. Þú getur gert það næsta aðeins erfiðara.",
+  "not_enough_data": "Myndavélin sá ekki nóg til að meta þetta sett."
+ },
+ "muscle": {
+  "chest": "Brjóst",
+  "upper_chest": "Efra brjóst",
+  "lower_chest": "Neðra brjóst",
+  "front_delts": "Axlir að framan",
+  "side_delts": "Axlir til hliðar",
+  "rear_delts": "Axlir að aftan",
+  "shoulders": "Axlir",
+  "rotator_cuff": "Snúningsvöðvar axla",
+  "triceps": "Þríhöfði",
+  "biceps": "Tvíhöfði",
+  "forearms": "Framhandleggir",
+  "grip": "Grip",
+  "lats": "Breiðu bakvöðvarnir",
+  "mid_back": "Miðbak",
+  "upper_back": "Efra bak",
+  "traps": "Sjalvöðvar",
+  "lower_back": "Mjóbak",
+  "abs": "Kviðvöðvar",
+  "obliques": "Skávöðvar kviðar",
+  "glutes": "Rassvöðvar",
+  "side_glutes": "Utanverðar mjaðmir",
+  "quads": "Framanverð læri",
+  "hamstrings": "Aftanverð læri",
+  "inner_thighs": "Innanverð læri",
+  "hip_flexors": "Mjaðmabeygjuvöðvar",
+  "calves": "Kálfar",
+  "deep_calves": "Djúpi kálfavöðvinn (soleus)",
+  "heart_lungs": "Hjarta og lungu",
+  "stabilizers": "Jafnvægisvöðvar"
+ },
+ "talk": {
+  "good": [
+   "Mjög gott, einmitt svona.",
+   "Hrein endurtekning, haltu áfram.",
+   "Tæknin lítur vel út.",
+   "Frábær taktur.",
+   "Þetta er það."
+  ],
+  "push": [
+   "Koma svo, þú getur þetta.",
+   "Ekki stoppa, alveg að koma.",
+   "Þú hefur kraftinn, haltu áfram.",
+   "Eina enn, koma svo."
+  ],
+  "grind": [
+   "Ég sé að þetta er orðið erfitt. Kláraðu.",
+   "Hægar, en með stjórn. Haltu áfram.",
+   "Nú skiptir það máli. Ekki stoppa."
+  ],
+  "half": [
+   "Hálfnað, haltu svona áfram.",
+   "Helmingurinn búinn."
+  ],
+  "posture": [
+   "Réttu úr þér og spenntu kviðinn.",
+   "Andaðu, ekki halda niðri í þér andanum.",
+   "Slakaðu á öxlunum.",
+   "Ekki flýta þér til baka."
+  ],
+  "extra": [
+   "Þú fórst yfir markmiðið, frábært.",
+   "Þessi er í bónus.",
+   "Haltu áfram meðan tæknin heldur."
+  ],
+  "idle": [
+   "Haltu áfram þegar þú ert til.",
+   "Andaðu inn, svo eina enn."
+  ],
+  "hold": [
+   "Mjög gott, vertu kyrr.",
+   "Haltu út, þetta gengur vel.",
+   "Aðeins lengur, þú getur þetta."
+  ],
+  "rest": [
+   "Gott sett. Hvíldu þig nú.",
+   "Setti lokið. Náðu andanum.",
+   "Flott. Fáðu þér vatn og hvíldu þig."
+  ],
+  "rest_soon": [
+   "Tíu sekúndur eftir, gerðu þig til."
+  ],
+  "set_go": [
+   "Næsta sett. Komdu þér fyrir.",
+   "Hvíldin er búin. Farðu í stöðu."
+  ],
+  "last_set": [
+   "Síðasta settið. Gefðu allt í það.",
+   "Þetta er síðasta settið, koma svo."
+  ],
+  "exercise_done": [
+   "Vel gert, þessari æfingu er lokið.",
+   "Öll sett búin, vel gert."
+  ],
+  "workout_done": [
+   "Vel gert, þjálfuninni er lokið. Frábær vinna."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Þú ferð ekki nógu langt niður",
+   "why": "Hlutann þar sem vöðvinn teygist vantar.",
+   "cue": "Farðu aðeins neðar."
+  },
+  "partial_top": {
+   "what": "Þú stoppar of snemma",
+   "why": "Vöðvinn spennist ekki að fullu.",
+   "cue": "Kláraðu hreyfinguna."
+  },
+  "partial_pull": {
+   "what": "Þú togar ekki nógu langt",
+   "why": "Herðablöðin koma ekki saman.",
+   "cue": "Togaðu aðeins lengra."
+  },
+  "heel_not_low": {
+   "what": "Hælarnir fara ekki nógu langt niður",
+   "why": "Kálfinn teygist ekki og sá hluti skiptir mestu.",
+   "cue": "Láttu hælana síga neðar."
+  },
+  "no_full_stretch": {
+   "what": "Þú ferð ekki alla leið til baka",
+   "why": "Hlutann þar sem vöðvinn teygist vantar.",
+   "cue": "Farðu til baka þar til handleggirnir eru beinir."
+  },
+  "arms_not_straight": {
+   "what": "Handleggirnir réttast ekki",
+   "why": "Erfiðasta hluta hreyfingarinnar vantar.",
+   "cue": "Réttu alveg úr handleggjunum."
+  },
+  "hips_not_open": {
+   "what": "Mjaðmirnar opnast ekki að fullu",
+   "why": "Rassvöðvarnir spennast ekki að fullu.",
+   "cue": "Ýttu mjöðmunum lengra og spenntu rassinn."
+  },
+  "knee_drive_short": {
+   "what": "Hnéð kemur ekki nógu langt fram",
+   "why": "Kviðurinn vinnur aðeins hálfa vinnuna.",
+   "cue": "Dragðu hnéð nær brjóstinu."
+  },
+  "holds_too_high": {
+   "what": "Þú heldur of hátt",
+   "why": "Lærin bera minna álag.",
+   "cue": "Renndu þér aðeins neðar."
+  },
+  "drops_fast": {
+   "what": "Þú ferð of hratt til baka",
+   "why": "Vöðvarnir hvílast og liðirnir bera álagið.",
+   "cue": "Hægðu á þér á leiðinni til baka."
+  },
+  "rushes": {
+   "what": "Þú hreyfir þig of hratt",
+   "why": "Skriðþunginn vinnur í stað vöðvanna.",
+   "cue": "Hægðu á þér og haltu stjórn."
+  },
+  "no_pause": {
+   "what": "Þú stoppar ekki",
+   "why": "Vöðvinn spennist ekki að fullu.",
+   "cue": "Stoppaðu stutt í lokin."
+  },
+  "bounces": {
+   "what": "Þú lætur stöngina skoppa á brjóstinu",
+   "why": "Þú missir stjórn og rifbeinin fá höggið.",
+   "cue": "Stoppaðu stutt á brjóstinu."
+  },
+  "hips_sag": {
+   "what": "Mjaðmirnar síga",
+   "why": "Mjóbakið ber álagið í stað kviðarins.",
+   "cue": "Spenntu kviðinn og lyftu mjöðmunum."
+  },
+  "hips_high": {
+   "what": "Mjaðmirnar eru of hátt",
+   "why": "Kviður og brjóst vinna minna.",
+   "cue": "Láttu mjaðmirnar síga í eina línu."
+  },
+  "hips_drop": {
+   "what": "Mjaðmirnar falla",
+   "why": "Álagið færist af öxlunum á brjóstið.",
+   "cue": "Haltu mjöðmunum hátt."
+  },
+  "body_breaks": {
+   "what": "Líkaminn brotnar um mjaðmirnar",
+   "why": "Mjaðmirnar sveiflast í stað þess að bakið togi.",
+   "cue": "Hreyfðu líkamann sem eina heild."
+  },
+  "torso_swings": {
+   "what": "Þú sveiflar efri hluta líkamans",
+   "why": "Skriðþunginn lyftir þyngdinni og mjóbakið líður fyrir það.",
+   "cue": "Haltu líkamanum kyrrum. Notaðu minni þyngd ef þarf."
+  },
+  "torso_rises": {
+   "what": "Efri hluti líkamans rís",
+   "why": "Fætur og mjóbak taka við.",
+   "cue": "Haltu hallanum á efri hluta líkamans."
+  },
+  "torso_turns": {
+   "what": "Líkaminn snýst",
+   "why": "Snúningurinn kemur í stað vinnu vöðvans.",
+   "cue": "Haltu brjósti og mjöðmum beinum."
+  },
+  "leans_back": {
+   "what": "Þú hallar þér aftur",
+   "why": "Mjóbakið þrýstist saman.",
+   "cue": "Spenntu rass og kvið og réttu úr þér."
+  },
+  "leans_sideways": {
+   "what": "Þú hallar þér til hliðar",
+   "why": "Önnur hlið baksins ber álagið.",
+   "cue": "Haltu öxlunum jafnháum."
+  },
+  "chest_drops": {
+   "what": "Brjóstið fellur fram",
+   "why": "Álagið færist á mjóbakið.",
+   "cue": "Haltu brjóstinu uppi."
+  },
+  "hips_rise_first": {
+   "what": "Mjaðmirnar rísa fyrst",
+   "why": "Bakið þarf að lyfta þyngdinni eitt.",
+   "cue": "Lyftu brjósti og mjöðmum saman."
+  },
+  "overextends_top": {
+   "what": "Þú hallar þér aftur efst",
+   "why": "Mjóbakið þrýstist saman.",
+   "cue": "Réttu bara úr þér. Ekki halla þér aftur."
+  },
+  "lifts_too_high": {
+   "what": "Þú lyftir of hátt",
+   "why": "Mjóbakið þrýstist saman.",
+   "cue": "Lyftu minna og haltu stjórn."
+  },
+  "hips_lift": {
+   "what": "Mjaðmirnar losna frá púðanum",
+   "why": "Mjóbakið fettist og ber álagið.",
+   "cue": "Þrýstu mjöðmunum í púðann."
+  },
+  "hips_move": {
+   "what": "Mjaðmirnar hreyfast",
+   "why": "Mjaðmirnar vinna vinnu kviðarins.",
+   "cue": "Haltu mjöðmunum kyrrum og rúllaðu kviðnum."
+  },
+  "leaves_pad": {
+   "what": "Þú losnar frá púðanum",
+   "why": "Þú missir stuðning og mjóbakið hjálpar til.",
+   "cue": "Haltu þér þétt að púðanum."
+  },
+  "hip_bends": {
+   "what": "Mjaðmirnar beygjast",
+   "why": "Kviðurinn missir álagið.",
+   "cue": "Haltu líkamanum í einni línu."
+  },
+  "back_off_wall": {
+   "what": "Bakið losnar frá veggnum",
+   "why": "Þú missir stuðninginn.",
+   "cue": "Þrýstu bakinu að veggnum."
+  },
+  "back_rounds": {
+   "what": "Bakið verður bogið",
+   "why": "Álagið á hrygginn eykst.",
+   "cue": "Stoppaðu, notaðu minni þyngd og réttu úr bakinu."
+  },
+  "back_arches": {
+   "what": "Mjóbakið fettist",
+   "why": "Mjóbakið ber álagið.",
+   "cue": "Spenntu kviðinn og dragðu rifbeinin niður."
+  },
+  "low_back_lifts": {
+   "what": "Mjóbakið lyftist frá gólfinu",
+   "why": "Mjaðmavöðvarnir toga í hrygginn.",
+   "cue": "Þrýstu mjóbakinu niður og lyftu fótunum hærra."
+  },
+  "pelvis_tucks": {
+   "what": "Mjaðmirnar lyftast af sætinu",
+   "why": "Mjóbakið bognar undir álagi.",
+   "cue": "Ekki fara svona djúpt."
+  },
+  "elbows_flare": {
+   "what": "Olnbogarnir vísa út",
+   "why": "Axlirnar bera meira álag.",
+   "cue": "Færðu olnbogana nær líkamanum."
+  },
+  "elbows_drop": {
+   "what": "Olnbogarnir síga",
+   "why": "Þetta verður venjulegur róður.",
+   "cue": "Haltu olnbogunum í axlarhæð."
+  },
+  "elbow_bends": {
+   "what": "Hornið í olnbogunum breytist",
+   "why": "Handleggirnir taka við vinnunni.",
+   "cue": "Haltu sama horni í olnbogunum."
+  },
+  "elbow_drifts": {
+   "what": "Upphandleggirnir hreyfast",
+   "why": "Axlirnar taka við vinnunni.",
+   "cue": "Haltu upphandleggjunum kyrrum."
+  },
+  "arm_leaves_pad": {
+   "what": "Upphandleggurinn losnar frá púðanum",
+   "why": "Öxl og bak hjálpa til.",
+   "cue": "Þrýstu upphandleggnum í púðann."
+  },
+  "arms_bend": {
+   "what": "Handleggirnir beygjast",
+   "why": "Tvíhöfðinn togar í stað sjalvöðvanna.",
+   "cue": "Haltu handleggjunum beinum."
+  },
+  "shrugs": {
+   "what": "Axlirnar lyftast að eyrunum",
+   "why": "Hálsvöðvarnir taka við.",
+   "cue": "Dragðu axlirnar niður, frá eyrunum."
+  },
+  "above_shoulder": {
+   "what": "Þú lyftir yfir axlarhæð",
+   "why": "Það er minna pláss í axlarliðnum.",
+   "cue": "Stoppaðu í axlarhæð."
+  },
+  "hand_above_elbow": {
+   "what": "Hendurnar eru hærri en olnbogarnir",
+   "why": "Álagið færist framan á axlirnar.",
+   "cue": "Láttu olnbogana leiða."
+  },
+  "shoulder_too_deep": {
+   "what": "Þú ferð of djúpt",
+   "why": "Framhluti axlarinnar teygist of mikið.",
+   "cue": "Ekki fara svona langt niður."
+  },
+  "arms_too_far_back": {
+   "what": "Handleggirnir fara of langt aftur",
+   "why": "Framhluti axlarinnar teygist of mikið.",
+   "cue": "Stoppaðu í axlarhæð."
+  },
+  "uneven_arms": {
+   "what": "Handleggirnir eru ekki jafnir",
+   "why": "Önnur hliðin vinnur meira.",
+   "cue": "Hreyfðu báða handleggi saman."
+  },
+  "support_arm_bends": {
+   "what": "Stuðningshandleggurinn beygist",
+   "why": "Þetta verður venjuleg armbeygja.",
+   "cue": "Réttu úr hinum handleggnum."
+  },
+  "hands_too_far_up": {
+   "what": "Hendurnar eru of framarlega",
+   "why": "Axlir og úlnliðir líða fyrir það.",
+   "cue": "Settu hendurnar undir brjóstið."
+  },
+  "hands_too_narrow": {
+   "what": "Hendurnar eru of þétt saman",
+   "why": "Úlnliðir og olnbogar líða fyrir það.",
+   "cue": "Hafðu axlarbreidd milli handanna."
+  },
+  "shoulders_behind_hands": {
+   "what": "Axlirnar eru ekki yfir höndunum",
+   "why": "Axlirnar missa álagið.",
+   "cue": "Færðu axlirnar yfir hendurnar."
+  },
+  "pulls_too_high": {
+   "what": "Þú togar of hátt",
+   "why": "Háls og handleggir vinna í stað baksins.",
+   "cue": "Togaðu olnbogana að mjöðmunum."
+  },
+  "bar_too_high": {
+   "what": "Stöngin kemur of hátt niður",
+   "why": "Framhluti axlanna líður fyrir það.",
+   "cue": "Láttu stöngina síga að neðra brjósti."
+  },
+  "bar_drifts": {
+   "what": "Þyngdin færist frá líkamanum",
+   "why": "Álagið á bak og axlir eykst.",
+   "cue": "Haltu þyngdinni nálægt líkamanum."
+  },
+  "behind_neck": {
+   "what": "Þú togar aftur fyrir háls",
+   "why": "Axlir og háls eru í hættu.",
+   "cue": "Togaðu að efra brjósti, fyrir framan þig."
+  },
+  "arms_swing": {
+   "what": "Þú sveiflar handleggjunum",
+   "why": "Handleggirnir mynda skriðþunga og kviðurinn hvílist.",
+   "cue": "Haltu handleggjunum kyrrum."
+  },
+  "arms_only": {
+   "what": "Aðeins handleggirnir hreyfast",
+   "why": "Skávöðvar kviðarins vinna ekki.",
+   "cue": "Snúðu öxlunum líka."
+  },
+  "rotation_missing": {
+   "what": "Þú klárar ekki snúninginn",
+   "why": "Hluti axlarinnar vinnur ekki.",
+   "cue": "Snúðu höndunum alla leið."
+  },
+  "rolls_shoulders": {
+   "what": "Þú rúllar öxlunum",
+   "why": "Liðurinn nuddast án nokkurs gagns.",
+   "cue": "Lyftu beint upp."
+  },
+  "shoulders_forward": {
+   "what": "Axlirnar falla fram",
+   "why": "Brjóst og efra bak missa spennu.",
+   "cue": "Lyftu brjóstinu og haltu öxlunum aftur."
+  },
+  "wrist_bends": {
+   "what": "Úlnliðirnir beygjast aftur",
+   "why": "Úlnliðirnir líða fyrir það.",
+   "cue": "Haltu úlnliðunum beinum."
+  },
+  "forearm_tilts": {
+   "what": "Olnbogarnir eru ekki undir úlnliðunum",
+   "why": "Álagið togar olnboga og axlir til hliðar.",
+   "cue": "Haltu olnbogunum undir úlnliðunum."
+  },
+  "forearm_lifts": {
+   "what": "Framhandleggurinn lyftist",
+   "why": "Upphandleggurinn hjálpar til.",
+   "cue": "Haltu framhandleggnum niðri."
+  },
+  "hands_touch_floor": {
+   "what": "Hendurnar snerta gólfið",
+   "why": "Vöðvarnir fá að hvílast.",
+   "cue": "Haltu höndunum frá gólfinu."
+  },
+  "weights_clash": {
+   "what": "Handlóðin rekast saman",
+   "why": "Þú getur misst stjórn á þeim.",
+   "cue": "Stoppaðu rétt áður en þau snertast."
+  },
+  "weak_pinch": {
+   "what": "Þú heldur með lófanum",
+   "why": "Fingur og þumall vinna ekki.",
+   "cue": "Klemmdu með fingurgómunum og notaðu alla fingur."
+  },
+  "neck_off_line": {
+   "what": "Höfuðið er ekki í línu",
+   "why": "Hálsinn líður fyrir það.",
+   "cue": "Haltu hálsinum löngum, í línu við bakið."
+  },
+  "pulls_neck": {
+   "what": "Þú togar í hálsinn",
+   "why": "Hálsinn líður fyrir það.",
+   "cue": "Hafðu bil á milli höku og brjósts."
+  },
+  "knees_cave": {
+   "what": "Hnén falla inn á við",
+   "why": "Hnéliðurinn fær álag frá hlið.",
+   "cue": "Ýttu hnjánum út, í stefnu tánna."
+  },
+  "knee_caves": {
+   "what": "Hnéð fellur inn á við",
+   "why": "Hnéliðurinn fær álag frá hlið.",
+   "cue": "Haltu hnénu í stefnu tánna."
+  },
+  "knees_past_toes": {
+   "what": "Hnén eru of framarlega",
+   "why": "Framhluti hnjánna fær meiri þrýsting.",
+   "cue": "Færðu fæturna aðeins fram."
+  },
+  "knee_locks": {
+   "what": "Þú læsir hnjánum",
+   "why": "Álagið færist af vöðvunum á liðinn.",
+   "cue": "Hafðu hnén aðeins bogin."
+  },
+  "knee_angle_changes": {
+   "what": "Hnén beygjast of mikið",
+   "why": "Þetta verður hnébeygja.",
+   "cue": "Haltu hnjánum kyrrum og ýttu mjöðmunum aftur."
+  },
+  "knees_bend": {
+   "what": "Hnén beygjast",
+   "why": "Lærin taka við vinnunni.",
+   "cue": "Haltu fótleggjunum beinum."
+  },
+  "support_leg_bends": {
+   "what": "Hinn fóturinn beygist",
+   "why": "Þú missir teygjuna og jafnvægið.",
+   "cue": "Haltu hinum fætinum beinum."
+  },
+  "heels_lift": {
+   "what": "Hælarnir lyftast",
+   "why": "Þú hallast fram og hnén bera álagið.",
+   "cue": "Þrýstu hælunum í gólfið."
+  },
+  "stiff_landing": {
+   "what": "Þú lendir með stífa fætur",
+   "why": "Liðirnir fá höggið.",
+   "cue": "Beygðu hnén og lentu mjúklega."
+  },
+  "step_length_off": {
+   "what": "Skreflengdin er ekki rétt",
+   "why": "Stutt skref reynir á hnéð, langt á nárann.",
+   "cue": "Stilltu skrefið."
+  },
+  "stance_too_wide": {
+   "what": "Of langt er á milli fótanna",
+   "why": "Nári og mjaðmir líða fyrir það.",
+   "cue": "Færðu fæturna aðeins nær."
+  },
+  "kicks_too_big": {
+   "what": "Spörkin eru of stór",
+   "why": "Mjóbakið fer að hreyfast.",
+   "cue": "Gerðu minni spörk."
+  },
+  "hips_far_from_bench": {
+   "what": "Mjaðmirnar færast frá bekknum",
+   "why": "Axlirnar þvingast of langt aftur.",
+   "cue": "Haltu þig nálægt bekknum."
+  },
+  "no_hip_curl": {
+   "what": "Aðeins fæturnir hreyfast",
+   "why": "Mjaðmavöðvarnir vinna vinnu kviðarins.",
+   "cue": "Rúllaðu mjöðmunum upp efst."
+  },
+  "step_too_crossed": {
+   "what": "Þú krossar fótinn of langt",
+   "why": "Hné og mjöðm vindast.",
+   "cue": "Krossaðu aðeins minna."
+  },
+  "feet_too_early": {
+   "what": "Fæturnir hreyfast of snemma",
+   "why": "Þyngdin kemur á axlirnar áður en handleggirnir eru tilbúnir.",
+   "cue": "Ýttu fyrst upp og færðu svo fæturna."
+  },
+  "lifts_with_back": {
+   "what": "Þú lyftir með bakinu",
+   "why": "Mjóbakið fær skyndilegt álag.",
+   "cue": "Beygðu hnén og lyftu með fótunum."
+  },
+  "too_heavy": {
+   "what": "Þyngdin er of mikil",
+   "why": "Sinin utan á olnboganum líður fyrir það.",
+   "cue": "Veldu léttari þyngd."
+  }
+ },
+ "exercises": {}
+}

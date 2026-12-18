@@ -48,7 +48,7 @@ reader app, and no reader-app external-link entitlement is claimed.
 | Capability | Approach |
 |------------|----------|
 | Microphone / speech | Declared; Capacitor speech plugin |
-| Camera / photos | Info.plist usage strings; UI uses OS Photo Picker / `<input type="file">`. **No `READ_MEDIA_IMAGES`.** Permissions-Policy `camera=()` denies `getUserMedia` — intentional. |
+| Camera / photos | Info.plist usage strings; UI uses OS Photo Picker / `<input type="file">`. **No `READ_MEDIA_IMAGES`.** Permissions-Policy `camera=(self)`: the live form check uses `getUserMedia`; its video is analysed on the device, never stored or sent. |
 | Push | `POST_NOTIFICATIONS` + `PushToggle` consent + runtime request |
 | HealthKit | **Not shipped** — no HealthKit entitlements/strings until a steps sync feature ships |
 

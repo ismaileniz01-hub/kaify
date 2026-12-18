@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Przygotowanie",
+  "movement": "Ruch",
+  "good_rep": "Dobre powtórzenie",
+  "breathing": "Oddychanie",
+  "tempo": "Tempo",
+  "main_muscles": "Główne mięśnie",
+  "helper_muscles": "Mięśnie pomocnicze",
+  "mistakes": "Częste błędy",
+  "safety": "Bezpieczeństwo",
+  "easier": "Łatwiej",
+  "harder": "Trudniej",
+  "rules": "Zasady do każdego ćwiczenia",
+  "not_checked": "Kamera nie może tego sprawdzić. Pilnuj tego samodzielnie.",
+  "cam_start": "Sprawdź moją technikę kamerą",
+  "timer_start": "Włącz stoper",
+  "cam_trial": "To wersja próbna i może się mylić. Jeśli coś boli, przerwij, cokolwiek mówi aplikacja.",
+  "cam_private": "Obraz zostaje na twoim urządzeniu. Nie jest nagrywany ani wysyłany.",
+  "cam_download": "Za pierwszym razem pobiera się około 15 MB.",
+  "start": "Start",
+  "finish": "Zakończ serię",
+  "close": "Zamknij",
+  "reps": "Powtórzenia",
+  "time": "Czas",
+  "clean_reps": "Czyste powtórzenia",
+  "sound_on": "Dźwięk włączony",
+  "sound_off": "Dźwięk wyłączony",
+  "switch_camera": "Zmień kamerę",
+  "loading": "Przygotowuję kamerę",
+  "result": "Twoja seria",
+  "again": "Zrób kolejną serię",
+  "use_reps": "Użyj tych powtórzeń",
+  "no_issues": "W punktach, które kamera mogła sprawdzić, nie widać błędów.",
+  "no_permission": "Brak dostępu do kamery. Zezwól w ustawieniach i spróbuj ponownie.",
+  "no_camera": "Nie udało się otworzyć kamery. Zamknij inne aplikacje, które jej używają, i spróbuj ponownie.",
+  "load_failed": "Nie udało się uruchomić kontroli techniki. Sprawdź połączenie i spróbuj ponownie.",
+  "cam_red": "Małe błędy świecą na żółto, duże na czerwono. Usłyszysz też, jak je poprawić.",
+  "rest": "Odpoczynek",
+  "exact": "Dokładniejsze śledzenie",
+  "exact_hint": "Stabilniej śledzi stawy. Pobiera 31 MB, więc użyj Wi-Fi.",
+  "angle_elbow": "Kąt łokcia",
+  "angle_shoulder": "Kąt barku",
+  "angle_hip": "Kąt biodra",
+  "angle_knee": "Kąt kolana",
+  "set_of": "Seria {n}/{m}",
+  "next_set": "Następna seria",
+  "next_exercise": "Następne ćwiczenie",
+  "finish_exercise": "Zakończ ćwiczenie",
+  "finish_workout": "Zakończ trening",
+  "finish_anyway": "Brakuje kilku serii. Zakończ mimo to",
+  "begin_exercise": "Start",
+  "resume": "Kontynuuj",
+  "swap": "Zamień",
+  "instead_of": "W planie: {name}",
+  "by_hand": "Zrób to bez kamery",
+  "by_camera": "Zrób to z kamerą",
+  "set_done": "Seria gotowa",
+  "start_now": "Zacznij teraz",
+  "more_rest": "+15 s",
+  "auto_next": "Następna seria zacznie się sama po odpoczynku.",
+  "weight": "Ciężar (kg)",
+  "more": "Więcej",
+  "less": "Mniej",
+  "congrats": "Dobra robota!",
+  "all_sets": "Wszystkie serie zrobione.",
+  "sets": "Serie",
+  "total_weight": "Łączny ciężar",
+  "best": "Twoje najlepsze ćwiczenie",
+  "improve": "Na następny raz",
+  "verdict_perfect": "Świetny trening",
+  "verdict_strong": "Mocny trening",
+  "verdict_good": "Dobra praca",
+  "verdict_started": "Początek też się liczy",
+  "verdict_perfect_why": "Wszystkie serie zrobione, a powtórzenia były czyste.",
+  "verdict_strong_why": "Wszystkie serie zrobione. Następny krok to czystsze powtórzenia.",
+  "verdict_good_why": "Większość treningu za tobą.",
+  "verdict_started_why": "Dziś było krótko. Następnym razem zrób jedną serię więcej.",
+  "sending": "Wysyłam podsumowanie do Alexa",
+  "sent": "Alex ma podsumowanie twojego treningu.",
+  "send_failed": "Podsumowanie się nie zapisało. Sprawdź połączenie i spróbuj ponownie.",
+  "retry": "Spróbuj ponownie",
+  "ask_alex": "Porozmawiaj z Alexem",
+  "done": "Gotowe",
+  "kept": "Trening zostaje na tym urządzeniu. Możesz go dokończyć później dzisiaj.",
+  "from_here": "Stąd mogę sprawdzić {n} z {m} punktów.",
+  "alex_draft": "Trening skończony. Jak poszło i co zmienić następnym razem?",
+  "cam_summary": "Po treningu Alex dostaje tylko krótkie podsumowanie: serie, powtórzenia, ciężar i co poprawić.",
+  "any_place": "Inne miejsce też jest dobre. Powiem, jeśli cię nie widzę.",
+  "replay_wrong": "Tak to wyglądało u ciebie.",
+  "replay_best": "Twoje najczystsze powtórzenie.",
+  "replay_note": "To rysunek, nie wideo.",
+  "one_side": "Ustaw go po stronie pracującej ręki.",
+  "locked": "Śledzę tylko ciebie",
+  "gentle": "Mała poprawka",
+  "firm": "Uwaga",
+  "auto_translated": "Ten tekst przetłumaczono automatycznie."
+ },
+ "rules": {
+  "warm_up": "Najpierw zrób 1-2 serie rozgrzewkowe z małym ciężarem.",
+  "weight": "Wybierz ciężar, przy którym utrzymasz dobrą technikę do ostatniego powtórzenia.",
+  "range": "Ćwicz w największym zakresie ruchu, jaki kontrolujesz.",
+  "pain": "Przerwij od razu przy ostrym bólu, drętwieniu, zawrotach głowy lub bólu w klatce.",
+  "pressure": "Przy nadciśnieniu lub chorobie serca nigdy nie wstrzymuj oddechu i najpierw zapytaj lekarza."
+ },
+ "breath": {
+  "push": "Wydech przy wypychaniu, wdech przy powrocie.",
+  "pull": "Wydech przy ciągnięciu, wdech przy powrocie.",
+  "effort": "Wydech w trudnej części, wdech przy powrocie.",
+  "steady": "Oddychaj równo. Nie wstrzymuj oddechu.",
+  "brace": "Weź wdech i napnij brzuch przed powtórzeniem. Wydech po najtrudniejszym punkcie."
+ },
+ "tempo": {
+  "controlled": "1-2 sekundy trudna część, 2-3 sekundy powrót.",
+  "jump": "Szybko w górę, miękkie lądowanie. Złap równowagę przed kolejnym powtórzeniem.",
+  "hold": "Trzymaj nieruchomo. Przerwij, gdy technika się psuje.",
+  "slow": "Wolno i bez zatrzymania, 4-6 sekund na powtórzenie.",
+  "rhythm": "Tak szybko, jak możesz, gdy biodra i plecy są nieruchome.",
+  "walk": "Krótkie, równe kroki. Nie spiesz się.",
+  "climb": "Zatrzymaj się po każdym kroku i złap równowagę."
+ },
+ "view": {
+  "side": "Ustaw telefon z boku, na wysokości bioder, 2-3 metry od siebie.",
+  "front": "Ustaw telefon przed sobą, na wysokości klatki, 2-3 metry od siebie.",
+  "diagonal": "Ustaw telefon na ukos przed sobą, na wysokości bioder, 2-3 metry od siebie.",
+  "back": "Ustaw telefon za sobą, na wysokości klatki, 2-3 metry od siebie.",
+  "head": "Ustaw telefon za głową, trochę wyżej niż ławka, 2 metry od siebie.",
+  "above": "Postaw telefon wysoko, tak by patrzył na ciebie z góry."
+ },
+ "level": {
+  "full": "Liczy powtórzenia i sprawdza technikę.",
+  "partial": "Liczy powtórzenia i sprawdza część techniki.",
+  "count": "Liczy powtórzenia i sprawdza zakres oraz tempo. Sprzęt zasłania resztę ciała.",
+  "timer": "Mierzy tylko czas. Kamera nie może ocenić tego ćwiczenia."
+ },
+ "status": {
+  "step_back": "Cofnij się, aż całe ciało będzie w kadrze.",
+  "too_dark": "Jest za ciemno. Włącz więcej światła.",
+  "one_person": "Śledzę tylko ciebie. Jeśli wybrałem kogoś innego, dotknij siebie na ekranie.",
+  "hold_still": "Stój nieruchomo w pozycji startowej.",
+  "begin": "Gotowe. Możesz zaczynać.",
+  "lost": "Słabo cię widzę. Liczenie wstrzymane.",
+  "fixed": "Teraz jest dobrze. Tak trzymaj.",
+  "last_two": "Jeszcze dwa powtórzenia.",
+  "target": "Cel osiągnięty. Możesz zakończyć serię.",
+  "move": "Stąd słabo cię widzę. Przesuń telefon lub siebie."
+ },
+ "advice": {
+  "stop_and_check": "Przerwij. Popraw technikę przed kolejną serią.",
+  "lighten": "W kolejnej serii weź mniejszy ciężar.",
+  "fix_one_thing": "Zostaw ciężar i w kolejnej serii popracuj nad tym jednym punktem.",
+  "keep": "Dobra seria. Następną zrób tak samo.",
+  "progress": "Czysta seria. Następna może być trochę trudniejsza.",
+  "not_enough_data": "Kamera widziała za mało, by ocenić tę serię."
+ },
+ "muscle": {
+  "chest": "Klatka piersiowa",
+  "upper_chest": "Góra klatki",
+  "lower_chest": "Dół klatki",
+  "front_delts": "Przód barków",
+  "side_delts": "Bok barków",
+  "rear_delts": "Tył barków",
+  "shoulders": "Barki",
+  "rotator_cuff": "Stożek rotatorów",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Przedramiona",
+  "grip": "Chwyt",
+  "lats": "Najszerszy grzbietu",
+  "mid_back": "Środek pleców",
+  "upper_back": "Góra pleców",
+  "traps": "Czworoboczny",
+  "lower_back": "Dolne plecy",
+  "abs": "Brzuch",
+  "obliques": "Skośne brzucha",
+  "glutes": "Pośladki",
+  "side_glutes": "Boki bioder",
+  "quads": "Przód ud",
+  "hamstrings": "Tył ud",
+  "inner_thighs": "Wewnętrzna strona ud",
+  "hip_flexors": "Zginacze bioder",
+  "calves": "Łydki",
+  "deep_calves": "Głęboki mięsień łydki (płaszczkowaty)",
+  "heart_lungs": "Serce i płuca",
+  "stabilizers": "Mięśnie równowagi"
+ },
+ "talk": {
+  "good": [
+   "Bardzo dobrze, właśnie tak.",
+   "Czyste powtórzenie, dalej.",
+   "Technika wygląda dobrze.",
+   "Świetny rytm.",
+   "O to chodzi."
+  ],
+  "push": [
+   "Dawaj, dasz radę.",
+   "Nie przerywaj, już prawie.",
+   "Masz siłę, dalej.",
+   "Jeszcze jedno, dawaj."
+  ],
+  "grind": [
+   "Widzę, że robi się ciężko. Dokończ.",
+   "Wolniej, ale z kontrolą. Dalej.",
+   "Teraz to się liczy. Nie przerywaj."
+  ],
+  "half": [
+   "Połowa za tobą, tak trzymaj.",
+   "Połowa zrobiona."
+  ],
+  "posture": [
+   "Stój prosto i napnij brzuch.",
+   "Oddychaj, nie wstrzymuj oddechu.",
+   "Rozluźnij barki.",
+   "Nie spiesz się przy powrocie."
+  ],
+  "extra": [
+   "Cel przekroczony, świetnie.",
+   "To już bonus.",
+   "Dalej, dopóki technika jest dobra."
+  ],
+  "idle": [
+   "Kontynuuj, gdy możesz.",
+   "Weź oddech i jeszcze jedno."
+  ],
+  "hold": [
+   "Bardzo dobrze, trzymaj nieruchomo.",
+   "Wytrzymaj, dobrze idzie.",
+   "Jeszcze trochę, dasz radę."
+  ],
+  "rest": [
+   "Dobra seria. Teraz odpocznij.",
+   "Seria gotowa. Złap oddech.",
+   "Ładnie. Napij się wody i odpocznij."
+  ],
+  "rest_soon": [
+   "Zostało dziesięć sekund, przygotuj się."
+  ],
+  "set_go": [
+   "Następna seria. Zajmij miejsce.",
+   "Koniec odpoczynku. Ustaw się."
+  ],
+  "last_set": [
+   "Ostatnia seria. Daj z siebie wszystko.",
+   "To ostatnia seria, dawaj."
+  ],
+  "exercise_done": [
+   "Dobra robota, to ćwiczenie skończone.",
+   "Wszystkie serie zrobione, brawo."
+  ],
+  "workout_done": [
+   "Brawo, trening skończony. Świetna robota."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Schodzisz za płytko",
+   "why": "Brakuje części, w której mięsień się rozciąga.",
+   "cue": "Zejdź trochę niżej."
+  },
+  "partial_top": {
+   "what": "Kończysz za wcześnie",
+   "why": "Mięsień nie napina się do końca.",
+   "cue": "Dokończ ruch."
+  },
+  "partial_pull": {
+   "what": "Za krótko ciągniesz",
+   "why": "Łopatki się nie zbliżają.",
+   "cue": "Pociągnij trochę dalej."
+  },
+  "heel_not_low": {
+   "what": "Pięty schodzą za płytko",
+   "why": "Łydka się nie rozciąga, a to najważniejsza część.",
+   "cue": "Opuść pięty niżej."
+  },
+  "no_full_stretch": {
+   "what": "Nie wracasz do końca",
+   "why": "Brakuje części, w której mięsień się rozciąga.",
+   "cue": "Wracaj do wyprostu ramion."
+  },
+  "arms_not_straight": {
+   "what": "Ramiona się nie prostują",
+   "why": "Brakuje najtrudniejszej części ruchu.",
+   "cue": "Wyprostuj ramiona do końca."
+  },
+  "hips_not_open": {
+   "what": "Biodra nie prostują się do końca",
+   "why": "Pośladki nie napinają się w pełni.",
+   "cue": "Wypchnij biodra dalej i ściśnij pośladki."
+  },
+  "knee_drive_short": {
+   "what": "Kolano idzie za mało do przodu",
+   "why": "Brzuch robi tylko połowę pracy.",
+   "cue": "Przyciągnij kolano bliżej klatki."
+  },
+  "holds_too_high": {
+   "what": "Trzymasz za wysoko",
+   "why": "Uda pracują słabiej.",
+   "cue": "Zsuń się trochę niżej."
+  },
+  "drops_fast": {
+   "what": "Wracasz za szybko",
+   "why": "Mięśnie odpoczywają, a stawy przejmują ciężar.",
+   "cue": "Zwolnij przy powrocie."
+  },
+  "rushes": {
+   "what": "Ruszasz się za szybko",
+   "why": "Pracuje rozpęd, a nie mięśnie.",
+   "cue": "Zwolnij i kontroluj ruch."
+  },
+  "no_pause": {
+   "what": "Nie robisz pauzy",
+   "why": "Mięsień nie napina się do końca.",
+   "cue": "Zatrzymaj się na chwilę na końcu."
+  },
+  "bounces": {
+   "what": "Odbijasz sztangę od klatki",
+   "why": "Tracisz kontrolę, a żebra dostają uderzenie.",
+   "cue": "Zatrzymaj się krótko na klatce."
+  },
+  "hips_sag": {
+   "what": "Biodra opadają",
+   "why": "Dolne plecy niosą ciężar zamiast brzucha.",
+   "cue": "Napnij brzuch i unieś biodra."
+  },
+  "hips_high": {
+   "what": "Biodra są za wysoko",
+   "why": "Brzuch i klatka pracują mniej.",
+   "cue": "Opuść biodra do jednej linii."
+  },
+  "hips_drop": {
+   "what": "Biodra opadają",
+   "why": "Ciężar przechodzi z barków na klatkę.",
+   "cue": "Trzymaj biodra wysoko."
+  },
+  "body_breaks": {
+   "what": "Ciało zgina się w biodrach",
+   "why": "Biodra się bujają, zamiast by plecy ciągnęły.",
+   "cue": "Ruszaj ciałem jak jedną całością."
+  },
+  "torso_swings": {
+   "what": "Bujasz tułowiem",
+   "why": "Ciężar podnosi rozpęd, a dolne plecy cierpią.",
+   "cue": "Trzymaj ciało nieruchomo. W razie potrzeby weź mniej."
+  },
+  "torso_rises": {
+   "what": "Tułów się unosi",
+   "why": "Pracę przejmują nogi i dolne plecy.",
+   "cue": "Utrzymaj kąt tułowia."
+  },
+  "torso_turns": {
+   "what": "Ciało się skręca",
+   "why": "Skręt zastępuje pracę mięśnia.",
+   "cue": "Trzymaj klatkę i biodra prosto."
+  },
+  "leans_back": {
+   "what": "Odchylasz się do tyłu",
+   "why": "Dolne plecy są ściskane.",
+   "cue": "Napnij pośladki i brzuch, stój prosto."
+  },
+  "leans_sideways": {
+   "what": "Przechylasz się na bok",
+   "why": "Ciężar niesie jedna strona pleców.",
+   "cue": "Trzymaj barki równo."
+  },
+  "chest_drops": {
+   "what": "Klatka opada do przodu",
+   "why": "Ciężar przechodzi na dolne plecy.",
+   "cue": "Trzymaj klatkę wysoko."
+  },
+  "hips_rise_first": {
+   "what": "Biodra idą w górę pierwsze",
+   "why": "Plecy muszą same podnieść ciężar.",
+   "cue": "Unoś klatkę i biodra razem."
+  },
+  "overextends_top": {
+   "what": "Odchylasz się na górze",
+   "why": "Dolne plecy są ściskane.",
+   "cue": "Po prostu stań prosto. Nie odchylaj się."
+  },
+  "lifts_too_high": {
+   "what": "Podnosisz za wysoko",
+   "why": "Dolne plecy są ściskane.",
+   "cue": "Podnoś niżej i z kontrolą."
+  },
+  "hips_lift": {
+   "what": "Biodra odrywają się od oparcia",
+   "why": "Dolne plecy wyginają się i niosą ciężar.",
+   "cue": "Dociśnij biodra do oparcia."
+  },
+  "hips_move": {
+   "what": "Biodra się ruszają",
+   "why": "Biodra robią pracę brzucha.",
+   "cue": "Trzymaj biodra nieruchomo i zwijaj brzuch."
+  },
+  "leaves_pad": {
+   "what": "Odrywasz się od oparcia",
+   "why": "Tracisz podparcie i pomagają dolne plecy.",
+   "cue": "Zostań przy oparciu."
+  },
+  "hip_bends": {
+   "what": "Biodra się zginają",
+   "why": "Brzuch traci napięcie.",
+   "cue": "Trzymaj ciało w jednej linii."
+  },
+  "back_off_wall": {
+   "what": "Plecy odrywają się od ściany",
+   "why": "Tracisz podparcie.",
+   "cue": "Dociśnij plecy do ściany."
+  },
+  "back_rounds": {
+   "what": "Plecy się zaokrąglają",
+   "why": "Rośnie obciążenie kręgosłupa.",
+   "cue": "Przerwij, weź mniej i wyprostuj plecy."
+  },
+  "back_arches": {
+   "what": "Dolne plecy się wyginają",
+   "why": "Dolne plecy niosą ciężar.",
+   "cue": "Napnij brzuch i ściągnij żebra w dół."
+  },
+  "low_back_lifts": {
+   "what": "Dolne plecy odrywają się od podłogi",
+   "why": "Mięśnie bioder ciągną kręgosłup.",
+   "cue": "Dociśnij plecy i unieś nogi wyżej."
+  },
+  "pelvis_tucks": {
+   "what": "Biodra podwijają się z oparcia",
+   "why": "Dolne plecy zaokrąglają się pod ciężarem.",
+   "cue": "Nie schodź tak głęboko."
+  },
+  "elbows_flare": {
+   "what": "Łokcie uciekają na boki",
+   "why": "Barki dostają więcej obciążenia.",
+   "cue": "Zbliż łokcie do ciała."
+  },
+  "elbows_drop": {
+   "what": "Łokcie opadają",
+   "why": "Robi się z tego zwykłe wiosłowanie.",
+   "cue": "Trzymaj łokcie na wysokości barków."
+  },
+  "elbow_bends": {
+   "what": "Kąt w łokciach się zmienia",
+   "why": "Pracę przejmują ramiona.",
+   "cue": "Utrzymaj to samo zgięcie łokci."
+  },
+  "elbow_drifts": {
+   "what": "Ramiona się ruszają",
+   "why": "Pracę przejmują barki.",
+   "cue": "Trzymaj ramiona nieruchomo."
+  },
+  "arm_leaves_pad": {
+   "what": "Ramię odrywa się od oparcia",
+   "why": "Pomagają bark i plecy.",
+   "cue": "Dociśnij ramię do oparcia."
+  },
+  "arms_bend": {
+   "what": "Ramiona się zginają",
+   "why": "Ciągnie biceps zamiast czworobocznego.",
+   "cue": "Trzymaj ramiona prosto."
+  },
+  "shrugs": {
+   "what": "Barki idą do uszu",
+   "why": "Pracę przejmuje szyja.",
+   "cue": "Opuść barki, z dala od uszu."
+  },
+  "above_shoulder": {
+   "what": "Podnosisz ponad barki",
+   "why": "W stawie barkowym jest mniej miejsca.",
+   "cue": "Zatrzymaj się na wysokości barków."
+  },
+  "hand_above_elbow": {
+   "what": "Dłonie są wyżej niż łokcie",
+   "why": "Ciężar przechodzi na przód barków.",
+   "cue": "Prowadź łokciami."
+  },
+  "shoulder_too_deep": {
+   "what": "Schodzisz za głęboko",
+   "why": "Przód barku jest zbyt rozciągnięty.",
+   "cue": "Nie schodź tak nisko."
+  },
+  "arms_too_far_back": {
+   "what": "Ramiona idą za daleko w tył",
+   "why": "Przód barku jest zbyt rozciągnięty.",
+   "cue": "Zatrzymaj się na wysokości barków."
+  },
+  "uneven_arms": {
+   "what": "Ramiona nie pracują równo",
+   "why": "Jedna strona robi więcej.",
+   "cue": "Ruszaj obiema rękami razem."
+  },
+  "support_arm_bends": {
+   "what": "Ręka podporowa się zgina",
+   "why": "Robi się z tego zwykła pompka.",
+   "cue": "Wyprostuj drugą rękę."
+  },
+  "hands_too_far_up": {
+   "what": "Dłonie są za daleko z przodu",
+   "why": "Barki i nadgarstki są przeciążone.",
+   "cue": "Ustaw dłonie pod klatką."
+  },
+  "hands_too_narrow": {
+   "what": "Dłonie są za blisko siebie",
+   "why": "Nadgarstki i łokcie są przeciążone.",
+   "cue": "Rozstaw dłonie na szerokość barków."
+  },
+  "shoulders_behind_hands": {
+   "what": "Barki nie są nad dłońmi",
+   "why": "Barki tracą obciążenie.",
+   "cue": "Ustaw barki nad dłońmi."
+  },
+  "pulls_too_high": {
+   "what": "Ciągniesz za wysoko",
+   "why": "Pracuje szyja i ramiona zamiast pleców.",
+   "cue": "Ciągnij łokcie w stronę bioder."
+  },
+  "bar_too_high": {
+   "what": "Sztanga opada za wysoko",
+   "why": "Przód barków jest przeciążony.",
+   "cue": "Opuszczaj sztangę na dół klatki."
+  },
+  "bar_drifts": {
+   "what": "Ciężar oddala się od ciała",
+   "why": "Rośnie obciążenie pleców i barków.",
+   "cue": "Trzymaj ciężar blisko ciała."
+  },
+  "behind_neck": {
+   "what": "Ciągniesz za kark",
+   "why": "Barki i szyja są zagrożone.",
+   "cue": "Ciągnij do góry klatki, przed sobą."
+  },
+  "arms_swing": {
+   "what": "Machasz rękami",
+   "why": "Ręce dają rozpęd, a brzuch odpoczywa.",
+   "cue": "Trzymaj ręce nieruchomo."
+  },
+  "arms_only": {
+   "what": "Ruszają się tylko ręce",
+   "why": "Skośne brzucha nie pracują.",
+   "cue": "Skręcaj też barki."
+  },
+  "rotation_missing": {
+   "what": "Nie kończysz skrętu",
+   "why": "Część barku nie pracuje.",
+   "cue": "Skręć dłonie do końca."
+  },
+  "rolls_shoulders": {
+   "what": "Krążysz barkami",
+   "why": "Staw trze bez żadnej korzyści.",
+   "cue": "Unoś prosto w górę."
+  },
+  "shoulders_forward": {
+   "what": "Barki opadają do przodu",
+   "why": "Klatka i góra pleców tracą napięcie.",
+   "cue": "Unieś klatkę i trzymaj barki z tyłu."
+  },
+  "wrist_bends": {
+   "what": "Nadgarstki wyginają się w tył",
+   "why": "Nadgarstki są przeciążone.",
+   "cue": "Trzymaj nadgarstki prosto."
+  },
+  "forearm_tilts": {
+   "what": "Łokcie nie są pod nadgarstkami",
+   "why": "Ciężar ciągnie łokcie i barki na bok.",
+   "cue": "Trzymaj łokcie pod nadgarstkami."
+  },
+  "forearm_lifts": {
+   "what": "Przedramię się unosi",
+   "why": "Pomaga ramię.",
+   "cue": "Trzymaj przedramię w dole."
+  },
+  "hands_touch_floor": {
+   "what": "Dłonie dotykają podłogi",
+   "why": "Mięśnie odpoczywają.",
+   "cue": "Trzymaj dłonie nad podłogą."
+  },
+  "weights_clash": {
+   "what": "Hantle się zderzają",
+   "why": "Możesz stracić kontrolę.",
+   "cue": "Zatrzymaj się tuż przed zetknięciem."
+  },
+  "weak_pinch": {
+   "what": "Trzymasz całą dłonią",
+   "why": "Palce i kciuk nie pracują.",
+   "cue": "Ściskaj opuszkami i użyj wszystkich palców."
+  },
+  "neck_off_line": {
+   "what": "Głowa nie jest w linii",
+   "why": "Szyja jest przeciążona.",
+   "cue": "Trzymaj szyję długą, w linii z plecami."
+  },
+  "pulls_neck": {
+   "what": "Ciągniesz za szyję",
+   "why": "Szyja jest przeciążona.",
+   "cue": "Zostaw odstęp między brodą a klatką."
+  },
+  "knees_cave": {
+   "what": "Kolana schodzą do środka",
+   "why": "Staw kolanowy jest obciążony z boku.",
+   "cue": "Wypychaj kolana na zewnątrz, w linii palców stóp."
+  },
+  "knee_caves": {
+   "what": "Kolano schodzi do środka",
+   "why": "Staw kolanowy jest obciążony z boku.",
+   "cue": "Trzymaj kolano w linii palców stóp."
+  },
+  "knees_past_toes": {
+   "what": "Kolana są za daleko z przodu",
+   "why": "Rośnie nacisk na przód kolan.",
+   "cue": "Przesuń stopy trochę do przodu."
+  },
+  "knee_locks": {
+   "what": "Blokujesz kolana",
+   "why": "Ciężar przechodzi z mięśni na staw.",
+   "cue": "Trzymaj kolana lekko ugięte."
+  },
+  "knee_angle_changes": {
+   "what": "Kolana zginają się za mocno",
+   "why": "Robi się z tego przysiad.",
+   "cue": "Trzymaj kolana nieruchomo i cofaj biodra."
+  },
+  "knees_bend": {
+   "what": "Kolana się zginają",
+   "why": "Pracę przejmują uda.",
+   "cue": "Trzymaj nogi prosto."
+  },
+  "support_leg_bends": {
+   "what": "Druga noga się zgina",
+   "why": "Tracisz rozciągnięcie i równowagę.",
+   "cue": "Trzymaj drugą nogę prosto."
+  },
+  "heels_lift": {
+   "what": "Pięty się odrywają",
+   "why": "Przechylasz się do przodu i cierpią kolana.",
+   "cue": "Dociśnij pięty do podłogi."
+  },
+  "stiff_landing": {
+   "what": "Lądujesz na sztywnych nogach",
+   "why": "Uderzenie przejmują stawy.",
+   "cue": "Ugnij kolana i ląduj miękko."
+  },
+  "step_length_off": {
+   "what": "Długość kroku jest zła",
+   "why": "Krótki krok obciąża kolano, długi pachwinę.",
+   "cue": "Popraw długość kroku."
+  },
+  "stance_too_wide": {
+   "what": "Stopy są za szeroko",
+   "why": "Pachwiny i biodra są przeciążone.",
+   "cue": "Zbliż trochę stopy."
+  },
+  "kicks_too_big": {
+   "what": "Kopiesz za szeroko",
+   "why": "Dolne plecy zaczynają się ruszać.",
+   "cue": "Rób mniejsze ruchy."
+  },
+  "hips_far_from_bench": {
+   "what": "Biodra oddalają się od ławki",
+   "why": "Barki są spychane do tyłu.",
+   "cue": "Trzymaj się blisko ławki."
+  },
+  "no_hip_curl": {
+   "what": "Ruszają się tylko nogi",
+   "why": "Mięśnie bioder robią pracę brzucha.",
+   "cue": "Na górze podwiń biodra."
+  },
+  "step_too_crossed": {
+   "what": "Za mocno krzyżujesz nogę",
+   "why": "Kolano i biodro się skręcają.",
+   "cue": "Krzyżuj trochę mniej."
+  },
+  "feet_too_early": {
+   "what": "Stopy ruszają za wcześnie",
+   "why": "Ciężar trafia na barki, zanim ramiona są gotowe.",
+   "cue": "Najpierw wypchnij, potem przestaw stopy."
+  },
+  "lifts_with_back": {
+   "what": "Podnosisz plecami",
+   "why": "Dolne plecy dostają nagłe obciążenie.",
+   "cue": "Ugnij kolana i podnoś nogami."
+  },
+  "too_heavy": {
+   "what": "Ciężar jest za duży",
+   "why": "Ścięgno po zewnętrznej stronie łokcia jest przeciążone.",
+   "cue": "Wybierz mniejszy ciężar."
+  }
+ },
+ "exercises": {}
+}

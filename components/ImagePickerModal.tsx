@@ -88,7 +88,7 @@ export function ImagePickerModal({ isOpen, onClose, onImageSelect }: ImagePicker
 
   const handleOpenCamera = () => {
     // Uses OS camera picker via <input capture> — does not need getUserMedia.
-    // Permissions-Policy camera=() remains deny (see docs/operations/store-readiness.md).
+    // Only the live form check opens the camera itself (docs/form-coach.md).
     if (fileInputRef.current) {
       fileInputRef.current.accept = CHAT_PHOTO_ACCEPT;
       fileInputRef.current.capture = "environment";

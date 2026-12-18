@@ -219,6 +219,8 @@ export function ChatBubbles({ contactId, onTypingChange, onUserTyping, onConvers
             focus: t(day.focusKey),
             exercises: day.exercises.map((ex) => ({
               name: ex.name,
+              sets: ex.sets,
+              reps: ex.reps,
               setsLabel: t("workout.sets", { sets: ex.sets, reps: ex.reps }),
               notes: ex.notes,
             })),

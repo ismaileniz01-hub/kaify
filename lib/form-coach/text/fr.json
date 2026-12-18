@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Mise en place",
+  "movement": "Mouvement",
+  "good_rep": "Répétition correcte",
+  "breathing": "Respiration",
+  "tempo": "Tempo",
+  "main_muscles": "Muscles principaux",
+  "helper_muscles": "Muscles secondaires",
+  "mistakes": "Erreurs fréquentes",
+  "safety": "Sécurité",
+  "easier": "Plus facile",
+  "harder": "Plus difficile",
+  "rules": "Règles valables pour chaque exercice",
+  "not_checked": "La caméra ne peut pas vérifier ces points. Surveille-les toi-même.",
+  "cam_start": "Vérifier ma technique avec la caméra",
+  "timer_start": "Lancer le chronomètre",
+  "cam_trial": "C'est une version d'essai, elle peut se tromper. Si tu as mal, arrête, quoi que dise l'application.",
+  "cam_private": "La vidéo reste sur ton appareil. Elle n'est ni enregistrée ni envoyée.",
+  "cam_download": "Environ 15 Mo sont téléchargés la première fois.",
+  "start": "Commencer",
+  "finish": "Terminer la série",
+  "close": "Fermer",
+  "reps": "Répétitions",
+  "time": "Temps",
+  "clean_reps": "Répétitions propres",
+  "sound_on": "Son activé",
+  "sound_off": "Son coupé",
+  "switch_camera": "Changer de caméra",
+  "loading": "Préparation de la caméra",
+  "result": "Ta série",
+  "again": "Faire une autre série",
+  "use_reps": "Utiliser ces répétitions",
+  "no_issues": "Aucune erreur sur les points que la caméra a pu vérifier.",
+  "no_permission": "L'accès à la caméra est désactivé. Autorise-le dans les réglages, puis réessaie.",
+  "no_camera": "Impossible d'ouvrir la caméra. Ferme les autres applications qui l'utilisent, puis réessaie.",
+  "load_failed": "La vérification n'a pas pu démarrer. Vérifie ta connexion, puis réessaie.",
+  "cam_red": "Les petites erreurs s'allument en jaune, les grandes en rouge. Tu entends aussi comment les corriger.",
+  "rest": "Repos",
+  "exact": "Suivi plus précis",
+  "exact_hint": "Suit tes articulations de façon plus stable. Télécharge 31 Mo, utilise le Wi-Fi.",
+  "angle_elbow": "Angle du coude",
+  "angle_shoulder": "Angle de l'épaule",
+  "angle_hip": "Angle de la hanche",
+  "angle_knee": "Angle du genou",
+  "set_of": "Série {n}/{m}",
+  "next_set": "Série suivante",
+  "next_exercise": "Exercice suivant",
+  "finish_exercise": "Finir l'exercice",
+  "finish_workout": "Finir la séance",
+  "finish_anyway": "Il manque des séries. Finir quand même",
+  "begin_exercise": "Démarrer",
+  "resume": "Continuer",
+  "swap": "Changer",
+  "instead_of": "Prévu : {name}",
+  "by_hand": "Faire sans la caméra",
+  "by_camera": "Faire avec la caméra",
+  "set_done": "Série finie",
+  "start_now": "Commencer maintenant",
+  "more_rest": "+15 s",
+  "auto_next": "La série suivante démarre seule après le repos.",
+  "weight": "Poids (kg)",
+  "more": "Plus",
+  "less": "Moins",
+  "congrats": "Bravo !",
+  "all_sets": "Tu as fini toutes les séries.",
+  "sets": "Séries",
+  "total_weight": "Poids total",
+  "best": "Ton meilleur exercice",
+  "improve": "Pour la prochaine fois",
+  "verdict_perfect": "Une superbe séance",
+  "verdict_strong": "Une séance solide",
+  "verdict_good": "Bon travail",
+  "verdict_started": "Commencer, ça compte aussi",
+  "verdict_perfect_why": "Tu as fini toutes les séries avec des répétitions propres.",
+  "verdict_strong_why": "Tu as fini toutes les séries. Prochaine étape : des répétitions plus propres.",
+  "verdict_good_why": "Tu as fait la plus grande partie de ta séance.",
+  "verdict_started_why": "C'était court aujourd'hui. Vise une série de plus la prochaine fois.",
+  "sending": "Envoi du résumé à Alex",
+  "sent": "Alex a le résumé de ta séance.",
+  "send_failed": "Le résumé n'a pas été enregistré. Vérifie ta connexion et réessaie.",
+  "retry": "Réessayer",
+  "ask_alex": "Parler à Alex",
+  "done": "Terminé",
+  "kept": "Ta séance reste sur cet appareil. Tu peux la continuer plus tard aujourd'hui.",
+  "from_here": "D'ici, je peux vérifier {n} points sur {m}.",
+  "alex_draft": "J'ai fini ma séance. Comment ça s'est passé, et que dois-je changer la prochaine fois ?",
+  "cam_summary": "Après la séance, Alex reçoit seulement un court résumé : séries, répétitions, poids et point à corriger.",
+  "any_place": "Un autre endroit convient aussi. Si je ne te vois pas, je te le dirai.",
+  "replay_wrong": "Voilà comment tu l'as fait.",
+  "replay_best": "Ta répétition la plus propre.",
+  "replay_note": "Un dessin, pas une vidéo.",
+  "one_side": "Place-le du côté du bras qui travaille.",
+  "locked": "Je ne suis que toi",
+  "gentle": "Petite correction",
+  "firm": "Attention",
+  "auto_translated": "Ce texte a été traduit automatiquement."
+ },
+ "rules": {
+  "warm_up": "Fais d'abord 1 ou 2 séries d'échauffement avec une charge légère.",
+  "weight": "Choisis une charge qui te permet de garder une bonne technique jusqu'à la dernière répétition.",
+  "range": "Utilise la plus grande amplitude que tu peux contrôler.",
+  "pain": "Arrête tout de suite en cas de douleur vive, d'engourdissement, de vertige ou de douleur à la poitrine.",
+  "pressure": "En cas d'hypertension ou de problème cardiaque, ne bloque jamais ta respiration et demande d'abord l'avis de ton médecin."
+ },
+ "breath": {
+  "push": "Expire en poussant, inspire au retour.",
+  "pull": "Expire en tirant, inspire au retour.",
+  "effort": "Expire pendant l'effort, inspire au retour.",
+  "steady": "Respire régulièrement. Ne bloque pas ta respiration.",
+  "brace": "Inspire et contracte le ventre avant la répétition. Expire après le point le plus dur."
+ },
+ "tempo": {
+  "controlled": "1 à 2 secondes pour l'effort, 2 à 3 secondes pour le retour.",
+  "jump": "Monte vite, atterris en douceur. Retrouve ton équilibre avant la répétition suivante.",
+  "hold": "Reste immobile. Arrête quand ta posture se dégrade.",
+  "slow": "Lent et continu, 4 à 6 secondes par répétition.",
+  "rhythm": "Aussi vite que possible tant que les hanches et le dos restent stables.",
+  "walk": "Des pas courts et réguliers. Ne te précipite pas.",
+  "climb": "Marque une pause après chaque pas et retrouve ton équilibre."
+ },
+ "view": {
+  "side": "Place le téléphone sur ton côté, à hauteur de hanche, à 2 ou 3 mètres.",
+  "front": "Place le téléphone devant toi, à hauteur de poitrine, à 2 ou 3 mètres.",
+  "diagonal": "Place le téléphone en diagonale devant toi, à hauteur de hanche, à 2 ou 3 mètres.",
+  "back": "Place le téléphone derrière toi, à hauteur de poitrine, à 2 ou 3 mètres.",
+  "head": "Place le téléphone derrière ta tête, un peu plus haut que le banc, à 2 mètres.",
+  "above": "Place le téléphone en hauteur pour qu'il te filme d'en haut."
+ },
+ "level": {
+  "full": "Compte tes répétitions et vérifie ta technique.",
+  "partial": "Compte tes répétitions et vérifie une partie de ta technique.",
+  "count": "Compte tes répétitions et vérifie l'amplitude et la vitesse. L'appareil cache le reste de ton corps.",
+  "timer": "Mesure seulement le temps. La caméra ne peut pas évaluer cet exercice."
+ },
+ "status": {
+  "step_back": "Recule jusqu'à ce que tout ton corps soit dans l'image.",
+  "too_dark": "Il fait trop sombre. Allume plus de lumière.",
+  "one_person": "Je ne suis que toi. Si j'ai choisi quelqu'un d'autre, touche-toi à l'écran.",
+  "hold_still": "Reste immobile dans la position de départ.",
+  "begin": "Prêt. Tu peux commencer.",
+  "lost": "Je ne te vois pas bien. Le comptage est en pause.",
+  "fixed": "C'est corrigé. Continue comme ça.",
+  "last_two": "Encore deux répétitions.",
+  "target": "Objectif atteint. Tu peux finir la série.",
+  "move": "Je te vois mal d'ici. Déplace le téléphone ou change de place."
+ },
+ "advice": {
+  "stop_and_check": "Arrête-toi ici. Corrige ta technique avant la prochaine série.",
+  "lighten": "Prends moins lourd à la prochaine série.",
+  "fix_one_thing": "Garde la charge et travaille ce seul point à la prochaine série.",
+  "keep": "Bonne série. Fais la suivante de la même façon.",
+  "progress": "Série propre. Tu peux rendre la suivante un peu plus difficile.",
+  "not_enough_data": "La caméra n'a pas assez vu pour évaluer cette série."
+ },
+ "muscle": {
+  "chest": "Pectoraux",
+  "upper_chest": "Haut des pectoraux",
+  "lower_chest": "Bas des pectoraux",
+  "front_delts": "Avant des épaules",
+  "side_delts": "Côtés des épaules",
+  "rear_delts": "Arrière des épaules",
+  "shoulders": "Épaules",
+  "rotator_cuff": "Coiffe des rotateurs",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Avant-bras",
+  "grip": "Force de prise",
+  "lats": "Grand dorsal",
+  "mid_back": "Milieu du dos",
+  "upper_back": "Haut du dos",
+  "traps": "Trapèzes",
+  "lower_back": "Bas du dos",
+  "abs": "Abdominaux",
+  "obliques": "Obliques",
+  "glutes": "Fessiers",
+  "side_glutes": "Côtés des hanches",
+  "quads": "Avant des cuisses",
+  "hamstrings": "Arrière des cuisses",
+  "inner_thighs": "Intérieur des cuisses",
+  "hip_flexors": "Fléchisseurs des hanches",
+  "calves": "Mollets",
+  "deep_calves": "Muscle profond du mollet (soléaire)",
+  "heart_lungs": "Cœur et poumons",
+  "stabilizers": "Muscles de l'équilibre"
+ },
+ "talk": {
+  "good": [
+   "Très bien, continue comme ça.",
+   "Répétition propre, continue.",
+   "Ta technique est belle.",
+   "Super rythme.",
+   "C'est ça."
+  ],
+  "push": [
+   "Allez, tu peux le faire.",
+   "Ne lâche pas, c'est presque fini.",
+   "Tu as la force, continue.",
+   "Encore une, allez."
+  ],
+  "grind": [
+   "Je vois que ça devient dur. Va au bout.",
+   "Plus lent, mais tu contrôles. Continue.",
+   "C'est maintenant que ça compte. Ne lâche pas."
+  ],
+  "half": [
+   "La moitié est faite, continue.",
+   "Mi-chemin."
+  ],
+  "posture": [
+   "Garde la position et serre les abdos.",
+   "Respire, ne bloque pas ton souffle.",
+   "Garde les épaules relâchées.",
+   "Prends ton temps au retour."
+  ],
+  "extra": [
+   "Objectif dépassé, super.",
+   "Celle-là, c'est du bonus.",
+   "Continue tant que ta technique tient."
+  ],
+  "idle": [
+   "Reprends quand tu veux.",
+   "Respire un coup, puis encore une."
+  ],
+  "hold": [
+   "Très bien, reste comme ça.",
+   "Tiens bon, ça se passe bien.",
+   "Encore un peu, tu peux le faire."
+  ],
+  "rest": [
+   "Bonne série. Repos maintenant.",
+   "Série finie. Reprends ton souffle.",
+   "Bien. Bois un peu et repose-toi."
+  ],
+  "rest_soon": [
+   "Encore dix secondes, prépare-toi."
+  ],
+  "set_go": [
+   "Série suivante. Prends ta place.",
+   "Le repos est fini. Mets-toi en position."
+  ],
+  "last_set": [
+   "Dernière série. Donne tout.",
+   "C'est la dernière série, allez."
+  ],
+  "exercise_done": [
+   "Bravo, cet exercice est fini.",
+   "Toutes les séries sont faites, bravo."
+  ],
+  "workout_done": [
+   "Bravo, la séance est finie. Super travail."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Tu ne descends pas assez",
+   "why": "Il manque la partie où le muscle s'étire.",
+   "cue": "Descends un peu plus."
+  },
+  "partial_top": {
+   "what": "Tu t'arrêtes trop tôt",
+   "why": "Le muscle ne se contracte pas complètement.",
+   "cue": "Termine le mouvement."
+  },
+  "partial_pull": {
+   "what": "Tu ne tires pas assez loin",
+   "why": "Tes omoplates ne se rapprochent pas.",
+   "cue": "Tire un peu plus loin."
+  },
+  "heel_not_low": {
+   "what": "Tes talons ne descendent pas assez",
+   "why": "Le mollet ne s'étire pas, et c'est la partie la plus importante.",
+   "cue": "Descends davantage les talons."
+  },
+  "no_full_stretch": {
+   "what": "Tu ne reviens pas complètement",
+   "why": "Il manque la partie où le muscle s'étire.",
+   "cue": "Reviens jusqu'à avoir les bras tendus."
+  },
+  "arms_not_straight": {
+   "what": "Tes bras ne se tendent pas",
+   "why": "Il manque la partie la plus dure du mouvement.",
+   "cue": "Tends complètement les bras."
+  },
+  "hips_not_open": {
+   "what": "Tes hanches ne s'ouvrent pas complètement",
+   "why": "Tes fessiers ne se contractent pas complètement.",
+   "cue": "Pousse davantage les hanches et contracte les fessiers."
+  },
+  "knee_drive_short": {
+   "what": "Ton genou n'avance pas assez",
+   "why": "Tes abdominaux ne font que la moitié du travail.",
+   "cue": "Ramène le genou plus près de la poitrine."
+  },
+  "holds_too_high": {
+   "what": "Tu restes trop haut",
+   "why": "Tes cuisses portent moins de charge.",
+   "cue": "Glisse un peu plus bas."
+  },
+  "drops_fast": {
+   "what": "Tu reviens trop vite",
+   "why": "Les muscles se reposent et les articulations prennent la charge.",
+   "cue": "Ralentis au retour."
+  },
+  "rushes": {
+   "what": "Tu vas trop vite",
+   "why": "L'élan travaille à la place de tes muscles.",
+   "cue": "Ralentis et garde le contrôle."
+  },
+  "no_pause": {
+   "what": "Tu ne marques pas de pause",
+   "why": "Le muscle ne se contracte pas complètement.",
+   "cue": "Marque une courte pause à la fin."
+  },
+  "bounces": {
+   "what": "Tu fais rebondir la barre sur ta poitrine",
+   "why": "Tu perds le contrôle et tes côtes prennent le choc.",
+   "cue": "Arrête-toi brièvement sur la poitrine."
+  },
+  "hips_sag": {
+   "what": "Tes hanches s'affaissent",
+   "why": "Le bas du dos prend la charge à la place des abdominaux.",
+   "cue": "Contracte le ventre et remonte les hanches."
+  },
+  "hips_high": {
+   "what": "Tes hanches sont trop hautes",
+   "why": "Les abdominaux et les pectoraux travaillent moins.",
+   "cue": "Baisse les hanches pour former une ligne."
+  },
+  "hips_drop": {
+   "what": "Tes hanches descendent",
+   "why": "La charge passe des épaules à la poitrine.",
+   "cue": "Garde les hanches hautes."
+  },
+  "body_breaks": {
+   "what": "Ton corps plie aux hanches",
+   "why": "Les hanches balancent au lieu que le dos tire.",
+   "cue": "Bouge ton corps d'un seul bloc."
+  },
+  "torso_swings": {
+   "what": "Tu balances le buste",
+   "why": "L'élan soulève la charge et fatigue le bas du dos.",
+   "cue": "Garde le corps immobile. Prends moins lourd si besoin."
+  },
+  "torso_rises": {
+   "what": "Ton buste se redresse",
+   "why": "Les jambes et le bas du dos prennent le relais.",
+   "cue": "Garde l'angle de ton buste."
+  },
+  "torso_turns": {
+   "what": "Ton corps tourne",
+   "why": "La rotation remplace le travail du muscle.",
+   "cue": "Garde la poitrine et les hanches droites."
+  },
+  "leans_back": {
+   "what": "Tu te penches en arrière",
+   "why": "Le bas du dos est comprimé.",
+   "cue": "Contracte les fessiers et le ventre, et tiens-toi droit."
+  },
+  "leans_sideways": {
+   "what": "Tu te penches sur le côté",
+   "why": "Un côté du dos prend la charge.",
+   "cue": "Garde les épaules au même niveau."
+  },
+  "chest_drops": {
+   "what": "Ta poitrine tombe vers l'avant",
+   "why": "La charge passe dans le bas du dos.",
+   "cue": "Garde la poitrine haute."
+  },
+  "hips_rise_first": {
+   "what": "Tes hanches montent en premier",
+   "why": "Le dos doit soulever la charge tout seul.",
+   "cue": "Monte la poitrine et les hanches ensemble."
+  },
+  "overextends_top": {
+   "what": "Tu te penches en arrière en haut",
+   "why": "Le bas du dos est comprimé.",
+   "cue": "Tiens-toi simplement droit. Ne te penche pas en arrière."
+  },
+  "lifts_too_high": {
+   "what": "Tu montes trop haut",
+   "why": "Le bas du dos est comprimé.",
+   "cue": "Monte moins haut et garde le contrôle."
+  },
+  "hips_lift": {
+   "what": "Tes hanches décollent du coussin",
+   "why": "Le bas du dos se creuse et prend la charge.",
+   "cue": "Appuie les hanches dans le coussin."
+  },
+  "hips_move": {
+   "what": "Tes hanches bougent",
+   "why": "Les hanches font le travail des abdominaux.",
+   "cue": "Garde les hanches immobiles et enroule le ventre."
+  },
+  "leaves_pad": {
+   "what": "Tu décolles du coussin",
+   "why": "Tu perds l'appui et le bas du dos aide.",
+   "cue": "Reste plaqué contre le coussin."
+  },
+  "hip_bends": {
+   "what": "Tes hanches plient",
+   "why": "Les abdominaux perdent la charge.",
+   "cue": "Garde le corps en une seule ligne."
+  },
+  "back_off_wall": {
+   "what": "Ton dos décolle du mur",
+   "why": "Tu perds ton appui.",
+   "cue": "Plaque le dos contre le mur."
+  },
+  "back_rounds": {
+   "what": "Ton dos s'arrondit",
+   "why": "La charge sur la colonne augmente.",
+   "cue": "Arrête, prends moins lourd et redresse le dos."
+  },
+  "back_arches": {
+   "what": "Le bas de ton dos se creuse",
+   "why": "Le bas du dos prend la charge.",
+   "cue": "Contracte le ventre et abaisse les côtes."
+  },
+  "low_back_lifts": {
+   "what": "Le bas de ton dos décolle du sol",
+   "why": "Les muscles des hanches tirent sur la colonne.",
+   "cue": "Plaque le bas du dos au sol et monte les jambes."
+  },
+  "pelvis_tucks": {
+   "what": "Ton bassin décolle du coussin",
+   "why": "Le bas du dos s'arrondit sous la charge.",
+   "cue": "Ne descends pas aussi bas."
+  },
+  "elbows_flare": {
+   "what": "Tes coudes s'écartent",
+   "why": "Les épaules prennent plus de charge.",
+   "cue": "Rapproche les coudes du corps."
+  },
+  "elbows_drop": {
+   "what": "Tes coudes descendent",
+   "why": "Cela devient un tirage classique.",
+   "cue": "Garde les coudes à hauteur d'épaule."
+  },
+  "elbow_bends": {
+   "what": "L'angle de tes coudes change",
+   "why": "Les bras prennent le relais.",
+   "cue": "Garde la même flexion des coudes."
+  },
+  "elbow_drifts": {
+   "what": "Tes bras bougent au niveau de l'épaule",
+   "why": "Les épaules prennent le relais.",
+   "cue": "Garde le haut des bras immobile."
+  },
+  "arm_leaves_pad": {
+   "what": "Ton bras décolle du coussin",
+   "why": "L'épaule et le dos aident.",
+   "cue": "Appuie le haut du bras dans le coussin."
+  },
+  "arms_bend": {
+   "what": "Tes bras se plient",
+   "why": "Les biceps tirent à la place des trapèzes.",
+   "cue": "Garde les bras tendus."
+  },
+  "shrugs": {
+   "what": "Tes épaules montent vers les oreilles",
+   "why": "Les muscles du cou prennent le relais.",
+   "cue": "Abaisse les épaules, loin des oreilles."
+  },
+  "above_shoulder": {
+   "what": "Tu montes au-dessus des épaules",
+   "why": "L'espace dans l'articulation de l'épaule se réduit.",
+   "cue": "Arrête-toi à hauteur d'épaule."
+  },
+  "hand_above_elbow": {
+   "what": "Tes mains sont plus hautes que tes coudes",
+   "why": "La charge passe sur l'avant des épaules.",
+   "cue": "Guide le mouvement avec les coudes."
+  },
+  "shoulder_too_deep": {
+   "what": "Tu descends trop bas",
+   "why": "L'avant de l'épaule est trop étiré.",
+   "cue": "Ne descends pas aussi bas."
+  },
+  "arms_too_far_back": {
+   "what": "Tes bras vont trop en arrière",
+   "why": "L'avant de l'épaule est trop étiré.",
+   "cue": "Arrête-toi au niveau des épaules."
+  },
+  "uneven_arms": {
+   "what": "Tes bras ne sont pas au même niveau",
+   "why": "Un côté travaille plus.",
+   "cue": "Bouge les deux bras ensemble."
+  },
+  "support_arm_bends": {
+   "what": "Ton bras d'appui se plie",
+   "why": "Cela devient une pompe classique.",
+   "cue": "Tends l'autre bras."
+  },
+  "hands_too_far_up": {
+   "what": "Tes mains sont trop hautes",
+   "why": "Les épaules et les poignets sont sollicités.",
+   "cue": "Place les mains sous la poitrine."
+  },
+  "hands_too_narrow": {
+   "what": "Tes mains sont trop serrées",
+   "why": "Les poignets et les coudes sont sollicités.",
+   "cue": "Écarte les mains à largeur d'épaules."
+  },
+  "shoulders_behind_hands": {
+   "what": "Tes épaules ne sont pas au-dessus des mains",
+   "why": "Les épaules perdent la charge.",
+   "cue": "Amène les épaules au-dessus des mains."
+  },
+  "pulls_too_high": {
+   "what": "Tu tires trop haut",
+   "why": "Le cou et les bras travaillent à la place du dos.",
+   "cue": "Tire les coudes vers les hanches."
+  },
+  "bar_too_high": {
+   "what": "La barre descend trop haut",
+   "why": "L'avant des épaules est sollicité.",
+   "cue": "Descends la barre vers le bas de la poitrine."
+  },
+  "bar_drifts": {
+   "what": "La charge s'éloigne du corps",
+   "why": "La charge sur le dos et les épaules augmente.",
+   "cue": "Garde la charge près du corps."
+  },
+  "behind_neck": {
+   "what": "Tu tires derrière la nuque",
+   "why": "Les épaules et le cou sont en danger.",
+   "cue": "Tire devant toi, vers le haut de la poitrine."
+  },
+  "arms_swing": {
+   "what": "Tu balances les bras",
+   "why": "Les bras donnent de l'élan et les abdominaux se reposent.",
+   "cue": "Garde les bras immobiles."
+  },
+  "arms_only": {
+   "what": "Seuls tes bras bougent",
+   "why": "Les obliques ne travaillent pas.",
+   "cue": "Tourne aussi les épaules."
+  },
+  "rotation_missing": {
+   "what": "Tu ne termines pas la rotation",
+   "why": "Une partie de l'épaule ne travaille pas.",
+   "cue": "Tourne les mains jusqu'au bout."
+  },
+  "rolls_shoulders": {
+   "what": "Tu fais rouler les épaules",
+   "why": "L'articulation frotte sans aucun bénéfice.",
+   "cue": "Monte tout droit."
+  },
+  "shoulders_forward": {
+   "what": "Tes épaules tombent vers l'avant",
+   "why": "La poitrine et le haut du dos perdent leur tension.",
+   "cue": "Sors la poitrine et garde les épaules en arrière."
+  },
+  "wrist_bends": {
+   "what": "Tes poignets se cassent en arrière",
+   "why": "Les poignets sont sollicités.",
+   "cue": "Garde les poignets droits."
+  },
+  "forearm_tilts": {
+   "what": "Tes coudes ne sont pas sous les poignets",
+   "why": "La charge tire les coudes et les épaules sur le côté.",
+   "cue": "Garde les coudes sous les poignets."
+  },
+  "forearm_lifts": {
+   "what": "Ton avant-bras décolle",
+   "why": "Le haut du bras aide.",
+   "cue": "Garde l'avant-bras posé."
+  },
+  "hands_touch_floor": {
+   "what": "Tes mains touchent le sol",
+   "why": "Les muscles se reposent.",
+   "cue": "Garde les mains au-dessus du sol."
+  },
+  "weights_clash": {
+   "what": "Les haltères se cognent",
+   "why": "Tu peux en perdre le contrôle.",
+   "cue": "Arrête-toi juste avant qu'ils se touchent."
+  },
+  "weak_pinch": {
+   "what": "Tu tiens avec la paume",
+   "why": "Les doigts et le pouce ne travaillent pas.",
+   "cue": "Serre du bout des doigts et utilise tous les doigts."
+  },
+  "neck_off_line": {
+   "what": "Ta tête n'est pas alignée",
+   "why": "Le cou est sollicité.",
+   "cue": "Garde la nuque longue, dans l'axe du dos."
+  },
+  "pulls_neck": {
+   "what": "Tu tires sur ta nuque",
+   "why": "Le cou est sollicité.",
+   "cue": "Laisse un espace entre le menton et la poitrine."
+  },
+  "knees_cave": {
+   "what": "Tes genoux rentrent vers l'intérieur",
+   "why": "Le genou est chargé de côté.",
+   "cue": "Pousse les genoux vers l'extérieur, dans l'axe des orteils."
+  },
+  "knee_caves": {
+   "what": "Ton genou rentre vers l'intérieur",
+   "why": "Le genou est chargé de côté.",
+   "cue": "Garde le genou dans l'axe des orteils."
+  },
+  "knees_past_toes": {
+   "what": "Tes genoux sont trop en avant",
+   "why": "L'avant du genou subit plus de pression.",
+   "cue": "Avance un peu les pieds."
+  },
+  "knee_locks": {
+   "what": "Tu verrouilles les genoux",
+   "why": "La charge passe du muscle à l'articulation.",
+   "cue": "Garde les genoux légèrement fléchis."
+  },
+  "knee_angle_changes": {
+   "what": "Tu plies trop les genoux",
+   "why": "Cela devient un squat.",
+   "cue": "Garde les genoux fixes et pousse les hanches en arrière."
+  },
+  "knees_bend": {
+   "what": "Tes genoux plient",
+   "why": "Les cuisses prennent le relais.",
+   "cue": "Garde les jambes tendues."
+  },
+  "support_leg_bends": {
+   "what": "Ton autre jambe plie",
+   "why": "Tu perds l'étirement et l'équilibre.",
+   "cue": "Garde l'autre jambe tendue."
+  },
+  "heels_lift": {
+   "what": "Tes talons décollent",
+   "why": "Tu bascules en avant et les genoux prennent la charge.",
+   "cue": "Appuie les talons dans le sol."
+  },
+  "stiff_landing": {
+   "what": "Tu atterris jambes raides",
+   "why": "Les articulations prennent le choc.",
+   "cue": "Plie les genoux et atterris en douceur."
+  },
+  "step_length_off": {
+   "what": "La longueur de ton pas ne convient pas",
+   "why": "Un pas court sollicite le genou, un pas long l'aine.",
+   "cue": "Ajuste ton pas."
+  },
+  "stance_too_wide": {
+   "what": "Tes pieds sont trop écartés",
+   "why": "L'aine et les hanches sont sollicitées.",
+   "cue": "Rapproche un peu les pieds."
+  },
+  "kicks_too_big": {
+   "what": "Tes battements sont trop grands",
+   "why": "Le bas du dos commence à bouger.",
+   "cue": "Fais des battements plus petits."
+  },
+  "hips_far_from_bench": {
+   "what": "Tes hanches s'éloignent du banc",
+   "why": "Les épaules sont forcées plus en arrière.",
+   "cue": "Reste près du banc."
+  },
+  "no_hip_curl": {
+   "what": "Seules tes jambes bougent",
+   "why": "Les muscles des hanches font le travail des abdominaux.",
+   "cue": "Enroule le bassin vers le haut à la fin."
+  },
+  "step_too_crossed": {
+   "what": "Tu croises trop la jambe",
+   "why": "Le genou et la hanche se tordent.",
+   "cue": "Croise un peu moins."
+  },
+  "feet_too_early": {
+   "what": "Tes pieds bougent trop tôt",
+   "why": "Le poids arrive sur les épaules avant que les bras soient prêts.",
+   "cue": "Pousse d'abord avec les bras, puis déplace les pieds."
+  },
+  "lifts_with_back": {
+   "what": "Tu soulèves avec le dos",
+   "why": "Le bas du dos est chargé d'un coup.",
+   "cue": "Plie les genoux et soulève avec les jambes."
+  },
+  "too_heavy": {
+   "what": "La charge est trop lourde",
+   "why": "Le tendon à l'extérieur du coude est sollicité.",
+   "cue": "Choisis une charge plus légère."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Mets-toi à genoux sur un tapis et place les mains un peu plus larges que les épaules, doigts vers l'avant.",
+    "Avance les mains jusqu'à ce que la tête, le dos, les hanches et les genoux forment une ligne.",
+    "Contracte le ventre et les fessiers. Les hanches restent ouvertes, sans partir en arrière."
+   ],
+   "steps": [
+    "Plie les coudes et descends la poitrine entre les mains, les bras à environ 45-60 degrés du corps.",
+    "Arrête-toi quand ta poitrine est à quelques centimètres du sol.",
+    "Repousse le sol et remonte la poitrine et les hanches ensemble."
+   ],
+   "good": "Ta poitrine arrive tout près du sol et tes bras sont tendus en haut.",
+   "safety": "Appuie-toi sur la partie souple juste au-dessus des rotules, pas sur les rotules.",
+   "easier": "Fais-le debout, les mains contre un mur ou sur un plan de travail.",
+   "harder": "Descends en 3-4 secondes ou commence par quelques pompes normales."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Place les mains un peu plus larges que les épaules, doigts vers l'avant.",
+    "Garde les pieds joints ou à largeur de hanches, sur la pointe des pieds.",
+    "Contracte le ventre et les fessiers pour que la tête, le dos, les hanches et les talons forment une ligne."
+   ],
+   "steps": [
+    "Plie les coudes et descends la poitrine entre les mains, les bras à environ 45-60 degrés du corps.",
+    "Arrête-toi quand ta poitrine est à quelques centimètres du sol.",
+    "Repousse le sol et remonte d'un seul bloc, sans tendre les coudes brusquement."
+   ],
+   "good": "Ta poitrine arrive tout près du sol et tes bras sont tendus en haut.",
+   "safety": "Des coudes pointés droit sur les côtés chargent davantage les épaules.",
+   "easier": "Pose les mains sur un banc ou fais-le sur les genoux.",
+   "harder": "Descends plus lentement ou surélève les pieds."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Place les mains environ une main plus large que les épaules, doigts vers l'avant.",
+    "Garde les pieds joints ou à largeur de hanches, sur la pointe des pieds.",
+    "Contracte le ventre et les fessiers pour que la tête, le dos, les hanches et les talons forment une ligne."
+   ],
+   "steps": [
+    "Plie les coudes et descends la poitrine entre les mains, les bras à environ 45-60 degrés du corps.",
+    "Arrête-toi quand ta poitrine est à quelques centimètres du sol.",
+    "Repousse le sol et remonte d'un seul bloc, sans tendre les coudes brusquement."
+   ],
+   "good": "Ta poitrine arrive tout près du sol et tes bras sont tendus en haut.",
+   "safety": "Des coudes pointés droit sur les côtés chargent davantage les épaules.",
+   "easier": "Pose les mains sur un banc ou fais-le sur les genoux.",
+   "harder": "Descends plus lentement ou surélève les pieds."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Place les mains sous le milieu de la poitrine, pouces et index en contact.",
+    "Garde le corps droit de la tête aux talons.",
+    "Si tes poignets font mal, écarte les mains de quelques centimètres."
+   ],
+   "steps": [
+    "Descends en gardant les coudes près du corps, pointés vers l'arrière.",
+    "Arrête-toi quand ta poitrine est près de tes mains.",
+    "Repousse le sol et tends les bras."
+   ],
+   "good": "Ta poitrine arrive près de tes mains et tes bras sont tendus en haut.",
+   "safety": "Si tes poignets ou tes coudes font mal, passe aux pompes avec les mains sous les épaules.",
+   "easier": "Fais-le sur les genoux ou avec les mains sur un banc.",
+   "harder": "Tiens la position basse 1 à 2 secondes."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Pose les pieds sur un support stable qui ne glisse pas, de 20 à 40 cm de haut pour commencer.",
+    "Place les mains un peu plus larges que les épaules.",
+    "Contracte le ventre et les fessiers et garde la nuque longue."
+   ],
+   "steps": [
+    "Descends avec les bras à environ 45 degrés du corps.",
+    "Arrête-toi quand ta poitrine est près du sol. C'est la poitrine qui descend en premier, pas le visage.",
+    "Garde le corps droit et pousse vers le haut."
+   ],
+   "good": "En bas, ta poitrine est près du sol ; en haut, tes bras sont tendus.",
+   "safety": "Plus les pieds sont hauts, plus les épaules sont chargées. Arrête si la tête te tourne.",
+   "easier": "Fais des pompes au sol, à plat.",
+   "harder": "Surélève davantage les pieds ou porte un sac à dos chargé."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Place les mains environ deux fois plus larges que les épaules.",
+    "Tourne légèrement les doigts vers l'extérieur.",
+    "Commence avec les pieds bien écartés et rapproche-les quand ton équilibre s'améliore."
+   ],
+   "steps": [
+    "Déplace ton poids au-dessus d'une main et plie ce coude pour descendre.",
+    "Garde l'autre bras tendu ; il ne fait que te soutenir.",
+    "Repousse-toi jusqu'au milieu, puis change de côté."
+   ],
+   "good": "Ta poitrine arrive près de la main qui travaille et l'autre bras reste tendu.",
+   "safety": "Garde le bras qui travaille à moins de 80 degrés du corps pour protéger l'épaule.",
+   "easier": "Maîtrise d'abord les pompes larges ou pose les mains sur un banc.",
+   "harder": "Appuie-toi seulement sur le bout des doigts du bras tendu."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Allonge-toi sur le dos, genoux pliés, pieds à plat au sol.",
+    "Amène les haltères à côté de la poitrine en t'aidant des cuisses.",
+    "Tire les omoplates vers l'arrière et vers le bas."
+   ],
+   "steps": [
+    "Pousse les haltères vers le haut, au-dessus de la poitrine.",
+    "Descends-les avec les bras à environ 45 degrés du corps.",
+    "Laisse l'arrière des bras toucher légèrement le sol, attends une demi-seconde et pousse de nouveau."
+   ],
+   "good": "En bas, tes bras touchent le sol ; en haut, ils sont tendus.",
+   "safety": "Ne cogne pas les coudes au sol. Après la série, ramène les haltères sur la poitrine et roule sur le côté pour te relever.",
+   "easier": "Prends moins lourd ou pousse un bras à la fois.",
+   "harder": "Marque une pause de 2 secondes en bas."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Depuis la position de pompe, rapproche les pieds des mains et monte les hanches le plus haut possible.",
+    "Place les mains un peu plus larges que les épaules.",
+    "Mets ton poids sur les mains. Plie un peu les genoux si l'arrière des jambes tire."
+   ],
+   "steps": [
+    "Plie les coudes et descends la tête vers un point situé juste devant les mains.",
+    "Arrête-toi quand ta tête est près du sol.",
+    "Repousse le sol et renvoie les hanches vers le haut."
+   ],
+   "good": "Ta tête est à quelques centimètres du sol et tes hanches restent hautes tout le temps.",
+   "safety": "Ne mets pas de poids sur la nuque. Évite les positions tête en bas en cas de glaucome ou d'hypertension non contrôlée.",
+   "easier": "Pose les mains sur un banc ou éloigne les pieds.",
+   "harder": "Pose les pieds sur une chaise."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Allonge-toi sur le ventre, la plante des pieds contre un mur.",
+    "Place les mains à côté des épaules.",
+    "Laisse de la place devant toi et des deux côtés."
+   ],
+   "steps": [
+    "Pousse pour arriver en position de pompe, puis pose un pied sur le mur.",
+    "Fais de petits pas : les pieds montent et les mains avancent vers le mur.",
+    "Arrête-toi là où ton dos reste encore droit, puis redescends avec les mêmes petits pas."
+   ],
+   "good": "Le point le plus haut que tu atteins sans perdre le contrôle.",
+   "safety": "Cet exercice se fait tête en bas. Ne le fais pas en cas de tension non contrôlée, de glaucome, de vertiges ou de douleur à l'épaule.",
+   "easier": "Arrête-toi quand ton corps forme un angle de 45 degrés.",
+   "harder": "Rapproche-toi jusqu'à avoir la poitrine à 5-10 cm du mur et tiens."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Pose les avant-bras au sol, coudes à largeur d'épaules.",
+    "Monte les hanches pour que ton corps forme un V à l'envers.",
+    "Détends la nuque."
+   ],
+   "steps": [
+    "Avance le corps jusqu'à ce que les épaules dépassent les coudes.",
+    "Arrête-toi quand ton menton est près des mains.",
+    "Appuie les avant-bras dans le sol et renvoie les hanches vers l'arrière et le haut."
+   ],
+   "good": "Devant, tes épaules dépassent les coudes ; derrière, ton corps est long.",
+   "safety": "Si tes épaules font mal, avance moins.",
+   "easier": "Fais de courts glissements avant-arrière en planche sur les avant-bras.",
+   "harder": "Rapproche les pieds des mains."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Tiens-toi droit, genoux légèrement fléchis.",
+    "Tiens les haltères à côté des cuisses, coudes légèrement fléchis.",
+    "Contracte le ventre et garde les épaules loin des oreilles."
+   ],
+   "steps": [
+    "Monte les bras sur les côtés, mais environ 30 degrés en avant du corps.",
+    "Guide avec les coudes ; les mains restent à leur niveau ou un peu plus bas.",
+    "Arrête-toi à hauteur d'épaule et descends lentement."
+   ],
+   "good": "En haut, tes bras sont à peu près parallèles au sol.",
+   "safety": "Ne tourne pas les pouces vers le sol en haut. Si ça fait mal, arrête-toi plus bas.",
+   "easier": "Travaille avec un bras et tiens-toi à quelque chose avec l'autre main.",
+   "harder": "Marque une pause de 1 seconde en haut."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Tiens-toi droit, pieds à largeur de hanches.",
+    "Tiens les haltères devant les cuisses.",
+    "Contracte le ventre et fléchis légèrement les coudes."
+   ],
+   "steps": [
+    "Monte un bras vers l'avant, comme pour toucher le mur devant toi.",
+    "Marque une courte pause à hauteur d'épaule.",
+    "Descends lentement, puis change de bras."
+   ],
+   "good": "En haut, ton bras est parallèle au sol.",
+   "safety": "Si tu sens un pincement dans l'épaule, tourne la paume vers l'intérieur et arrête-toi plus bas.",
+   "easier": "Fléchis un peu plus le coude ou prends moins lourd.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "home.superman": {
+   "setup": [
+    "Allonge-toi sur le ventre, bras tendus vers l'avant, paumes face à face.",
+    "Garde le front près du sol et la nuque longue.",
+    "Contracte légèrement le ventre."
+   ],
+   "steps": [
+    "Décolle les bras et les jambes de quelques centimètres en même temps.",
+    "Contracte les fessiers et tiens 1 à 3 secondes.",
+    "Descends lentement."
+   ],
+   "good": "Le haut de la poitrine et les cuisses décollent légèrement du sol. Le but n'est pas la hauteur.",
+   "safety": "Arrête si ton mal de dos augmente. Ne t'allonge pas sur le ventre pendant la grossesse.",
+   "easier": "Garde les bras le long du corps ou lève un bras et la jambe opposée.",
+   "harder": "Tiens d'abord les bras sur les côtés, puis tendus vers l'avant."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Allonge-toi sur le ventre, le front près du sol.",
+    "Tends les bras vers l'avant.",
+    "Tire doucement les omoplates vers l'arrière et vers le bas."
+   ],
+   "steps": [
+    "Décolle les mains de quelques centimètres du sol.",
+    "Garde les bras tendus et dessine un grand arc jusqu'à ce que les mains arrivent aux hanches.",
+    "Reviens par le même chemin sans toucher le sol."
+   ],
+   "good": "À une extrémité, les mains sont devant la tête ; à l'autre, à côté des hanches.",
+   "safety": "Si ton épaule accroche, réduis l'arc.",
+   "easier": "Pose le front sur une serviette et touche le sol après chaque demi-arc.",
+   "harder": "Tiens une petite bouteille d'eau dans chaque main."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Vérifie que l'encadrement de la porte est solide et sec.",
+    "Tiens les deux côtés de l'encadrement à hauteur de poitrine et place les pieds tout près.",
+    "Penche-toi en arrière jusqu'à avoir les bras tendus, le corps en une ligne."
+   ],
+   "steps": [
+    "Rapproche d'abord les omoplates.",
+    "Tire les coudes en arrière et amène la poitrine vers l'encadrement.",
+    "Marque une pause d'une seconde, puis repars lentement en arrière jusqu'à avoir les bras tendus."
+   ],
+   "good": "Ta poitrine arrive près de l'encadrement ; derrière, tes bras sont tendus.",
+   "safety": "N'utilise pas un encadrement mal fixé, une porte vitrée ou un sol glissant.",
+   "easier": "Tiens-toi plus droit.",
+   "harder": "Avance les pieds ou tire avec un seul bras."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Règle une barre à hauteur de taille et vérifie qu'elle ne peut pas bouger.",
+    "Allonge-toi dessous et tiens-la un peu plus large que les épaules.",
+    "Pose les talons au sol, contracte les fessiers et garde le corps droit."
+   ],
+   "steps": [
+    "Commence par tirer les omoplates en arrière.",
+    "Tire le bas de la poitrine vers la barre, les bras à environ 45 degrés du corps.",
+    "Marque une courte pause en haut, puis descends jusqu'à avoir les bras tendus."
+   ],
+   "good": "Ta poitrine touche la barre ou en arrive tout près.",
+   "safety": "Si tu utilises une table à la maison, vérifie qu'elle ne peut pas basculer.",
+   "easier": "Règle la barre plus haut ou plie les genoux.",
+   "harder": "Pose les pieds sur un banc."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Allonge-toi sur le ventre, bras tendus vers l'avant.",
+    "Rentre légèrement le ventre.",
+    "Garde le front près du sol."
+   ],
+   "steps": [
+    "Décolle la poitrine de quelques centimètres.",
+    "Amène les bras en arc sur les côtés puis jusqu'aux hanches.",
+    "Plie les coudes, garde les mains près du corps et tends de nouveau les bras vers l'avant."
+   ],
+   "good": "Devant, tes bras sont complètement tendus ; derrière, ils arrivent aux hanches.",
+   "safety": "Si tes épaules ou ton dos font mal, laisse la poitrine au sol.",
+   "easier": "Bouge un bras à la fois.",
+   "harder": "Tiens chaque position finale 2 secondes."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Place les pieds à peu près à largeur d'épaules, orteils légèrement vers l'extérieur.",
+    "Tends les bras devant toi pour l'équilibre.",
+    "Contracte le ventre et regarde devant toi."
+   ],
+   "steps": [
+    "Plie les hanches et les genoux ensemble et assieds-toi entre les pieds. Les genoux suivent la direction des orteils.",
+    "Descends tant que tes talons restent au sol et que ton dos reste plat.",
+    "Repousse le sol avec tout le pied. La poitrine et les hanches montent ensemble."
+   ],
+   "good": "Tes cuisses sont presque parallèles au sol, ou aussi bas que possible sans décoller les talons ni arrondir le bas du dos.",
+   "safety": "Si tes genoux font mal, descends moins bas et plus lentement.",
+   "easier": "Assieds-toi sur une chaise et relève-toi.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Adosse-toi à un mur, les pieds à environ un demi-mètre devant.",
+    "Place les pieds à largeur de hanches.",
+    "Garde le dos et la tête contre le mur."
+   ],
+   "steps": [
+    "Glisse vers le bas le long du mur.",
+    "Arrête-toi quand les genoux sont à environ 90 degrés, juste au-dessus des chevilles.",
+    "Garde les talons au sol, les mains hors des cuisses, et tiens."
+   ],
+   "good": "Tes cuisses sont parallèles au sol. Commence par 20 à 30 secondes.",
+   "safety": "Bloquer la respiration fait monter la tension, alors continue de respirer. Si tes genoux font mal, reste plus haut.",
+   "easier": "Tiens une position plus haute, genoux à 110-120 degrés.",
+   "harder": "Tiens plus longtemps ou pose une charge sur les cuisses."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Tiens-toi debout, pieds écartés entre la largeur des hanches et celle des épaules.",
+    "Porte des chaussures et choisis un sol qui ne glisse pas.",
+    "Garde la poitrine haute et le ventre contracté."
+   ],
+   "steps": [
+    "Pousse les hanches en arrière et descends en demi-squat ou un peu plus bas.",
+    "Saute en tendant ensemble les hanches, les genoux et les chevilles.",
+    "Atterris en douceur sur le milieu des pieds, plie les genoux et pousse les hanches en arrière pour amortir."
+   ],
+   "good": "Chaque atterrissage est silencieux et stable, les deux pieds touchent le sol ensemble.",
+   "safety": "Termine la série quand tes atterrissages se dégradent. En cas de douleur au genou ou à la cheville, ou pendant la grossesse, fais des squats sans sauter.",
+   "easier": "Remonte vite, sans sauter.",
+   "harder": "Saute plus haut, mais seulement tant que tes atterrissages restent propres."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Tiens-toi debout, pieds à largeur de hanches.",
+    "Garde la poitrine haute et les hanches face à l'avant.",
+    "Tiens-toi légèrement à quelque chose si besoin."
+   ],
+   "steps": [
+    "Recule un pied en le croisant légèrement derrière toi, sans tourner les hanches.",
+    "Garde la plus grande partie du poids sur le pied avant et descends tout droit.",
+    "Pousse dans le talon avant pour revenir."
+   ],
+   "good": "Ta cuisse avant est presque parallèle au sol et ton genou arrière en est tout près.",
+   "safety": "Si ton genou ou ta hanche fait mal, une fente arrière classique est un meilleur choix.",
+   "easier": "Croise moins et descends moins.",
+   "harder": "Tiens des haltères."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Tiens-toi debout, pieds à largeur de hanches, orteils vers l'avant.",
+    "Garde la poitrine haute.",
+    "Laisse beaucoup de place de chaque côté."
+   ],
+   "steps": [
+    "Fais un grand pas sur le côté.",
+    "Pousse les hanches en arrière et plie ce genou, l'autre jambe reste tendue.",
+    "Pousse sur ce pied et reviens au milieu."
+   ],
+   "good": "Le tibia de la jambe qui travaille est presque vertical et les deux talons sont au sol.",
+   "safety": "Si ça tire à l'intérieur de la cuisse, fais un pas plus petit.",
+   "easier": "Descends moins ou tiens-toi à un support.",
+   "harder": "Tiens une charge devant la poitrine."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Allonge-toi sur le dos, genoux pliés.",
+    "Place les pieds à largeur de hanches, talons près des fessiers.",
+    "Contracte légèrement le ventre et rapproche le bas du dos du sol."
+   ],
+   "steps": [
+    "Pousse dans les talons et monte les hanches.",
+    "Arrête-toi quand les épaules, les hanches et les genoux forment une ligne.",
+    "Contracte les fessiers 1 à 2 secondes et descends lentement."
+   ],
+   "good": "Les épaules, les hanches et les genoux sont alignés. Monter plus haut ne fait que charger le bas du dos.",
+   "safety": "Si l'arrière des cuisses a des crampes, rapproche un peu les talons des fessiers.",
+   "easier": "Réduis l'amplitude du mouvement.",
+   "harder": "Travaille sur une jambe ou pose une charge sur les hanches."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Assieds-toi au bord d'un banc solide qui ne glisse pas, mains à côté des hanches.",
+    "Plie les genoux, pose les pieds à plat et avance les hanches juste devant le banc.",
+    "Garde les épaules loin des oreilles."
+   ],
+   "steps": [
+    "Plie les coudes vers l'arrière et descends le dos près du banc.",
+    "Arrête-toi au plus à 90 degrés aux coudes, avant que les épaules tirent.",
+    "Appuie sur les mains et tends les bras."
+   ],
+   "good": "Tes coudes plient à 90 degrés au maximum. Une sensation d'étirement dans l'épaule est la limite.",
+   "safety": "Cet exercice amène l'épaule en fin d'amplitude. Ne le fais pas si tu as mal à l'épaule ou si elle s'est déjà luxée ; les pompes serrées sont plus sûres.",
+   "easier": "Fais des pompes serrées sur les genoux.",
+   "harder": "Ne descends pas plus bas. Passe aux pompes serrées ou aux dips aux barres parallèles."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Cale une chaise contre un mur pour qu'elle ne glisse pas.",
+    "Pose les mains sur le bord de l'assise, à largeur d'épaules.",
+    "Recule les pieds et garde le corps droit."
+   ],
+   "steps": [
+    "Descends en gardant les coudes près du corps.",
+    "Arrête-toi quand ta poitrine est près de la chaise.",
+    "Repousse et tends les bras."
+   ],
+   "good": "Ta poitrine est tout près de l'assise.",
+   "safety": "N'utilise pas une chaise à roulettes, pliante ou très légère.",
+   "easier": "Utilise un support plus haut, comme un plan de travail ou un mur.",
+   "harder": "Utilise un support plus bas ou le sol."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Tiens-toi droit avec les haltères le long du corps.",
+    "Garde les coudes près du corps.",
+    "Garde les poignets droits et le ventre contracté."
+   ],
+   "steps": [
+    "Garde les coudes immobiles et monte les haltères en tournant les paumes vers le haut.",
+    "Contracte brièvement quand les avant-bras sont presque verticaux.",
+    "Descends lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, les haltères sont devant les épaules.",
+   "safety": "Si tes poignets font mal, garde les paumes face à face.",
+   "easier": "Fais-le assis ou un bras à la fois.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Tiens-toi droit, paumes tournées vers le corps.",
+    "Garde les coudes près du corps.",
+    "Garde les épaules basses et en arrière."
+   ],
+   "steps": [
+    "Monte les haltères devant les épaules sans tourner les paumes.",
+    "Marque une courte pause.",
+    "Descends lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, les haltères sont devant les épaules.",
+   "easier": "Travaille un bras à la fois.",
+   "harder": "Marque une pause de 1 seconde en haut."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Allonge-toi sur le dos et plaque le bas du dos au sol.",
+    "Monte les genoux à 90 degrés.",
+    "Place le bout des doigts à côté de la tête sans tirer dessus."
+   ],
+   "steps": [
+    "Amène un genou vers la poitrine pendant que l'autre jambe se tend.",
+    "Tourne le buste et amène l'épaule opposée vers le genou.",
+    "Marque une pause de 1 seconde et change lentement de côté."
+   ],
+   "good": "Ton omoplate décolle du sol et l'autre jambe est tendue.",
+   "safety": "Si le bas du dos décolle du sol, tends la jambe plus haut.",
+   "easier": "Touche le sol avec les orteils entre les répétitions.",
+   "harder": "Tends la jambe plus près du sol."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Allonge-toi sur le dos, bras le long du corps.",
+    "Plaque le bas du dos au sol.",
+    "Garde les jambes serrées et fléchis légèrement les genoux."
+   ],
+   "steps": [
+    "Monte les jambes jusqu'à ce qu'elles pointent vers le plafond.",
+    "Descends-les lentement, le bas du dos reste au sol.",
+    "Arrête-toi avant que le bas du dos décolle, puis remonte les jambes."
+   ],
+   "good": "Le point le plus bas est juste avant que le bas du dos décolle. Tes jambes n'ont pas besoin de toucher le sol.",
+   "safety": "En cas de mal de dos, fais-le genoux pliés.",
+   "easier": "Plie les genoux à 90 degrés ou travaille une jambe à la fois.",
+   "harder": "Descends plus bas et marque une pause de 1 seconde en bas."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Allonge-toi sur le dos et plaque le bas du dos au sol.",
+    "Place les mains le long du corps.",
+    "Lève les deux jambes à 15-30 cm du sol."
+   ],
+   "steps": [
+    "Garde les jambes tendues et fais de petits battements, une jambe après l'autre.",
+    "Garde le bas du dos au sol à chaque battement.",
+    "S'il commence à décoller, monte les jambes ou termine la série."
+   ],
+   "good": "Travaille au temps ou au nombre de battements. La série s'arrête quand le bas du dos décolle.",
+   "safety": "En cas de mal de dos, garde les jambes plus hautes.",
+   "easier": "Plie les genoux ou monte les jambes à 45 degrés.",
+   "harder": "Garde les jambes plus près du sol."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Mets-toi en position de pompe, épaules au-dessus des poignets.",
+    "Contracte le ventre et garde les hanches à hauteur des épaules.",
+    "Repousse le sol avec les mains."
+   ],
+   "steps": [
+    "Amène un genou vers la poitrine.",
+    "Change de jambe et amène l'autre genou.",
+    "N'accélère que si tes hanches restent immobiles."
+   ],
+   "good": "Ton genou passe sous la poitrine et tes hanches restent à la même hauteur.",
+   "safety": "Si tes poignets font mal, pose les mains sur un banc.",
+   "easier": "Avance lentement ou surélève les mains.",
+   "harder": "Amène le genou vers le coude opposé."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Mets-toi en position de pompe ou en planche sur les avant-bras.",
+    "Garde les épaules au-dessus des mains ou des coudes.",
+    "Joins les pieds et contracte le ventre et les fessiers."
+   ],
+   "steps": [
+    "Saute pour écarter les pieds, un peu plus large que les épaules.",
+    "Saute en douceur pour les rejoindre.",
+    "Garde les hanches et les épaules immobiles."
+   ],
+   "good": "Tes pieds s'ouvrent et se ferment, tes hanches restent immobiles.",
+   "safety": "Pour éviter l'impact du saut, écarte les pieds un par un.",
+   "easier": "Fais des pas vers l'extérieur et l'intérieur au lieu de sauter.",
+   "harder": "Fais-le en planche sur les avant-bras."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Allonge-toi sur le banc, les yeux sous la barre, les pieds bien au sol.",
+    "Tiens la barre un peu plus large que les épaules, pouces autour. En bas, tes avant-bras doivent être verticaux.",
+    "Tire les omoplates vers l'arrière et le bas et garde les hanches sur le banc."
+   ],
+   "steps": [
+    "Sors la barre du support et tiens-la au-dessus des épaules.",
+    "Descends-la vers le bas de la poitrine, les bras à environ 45-70 degrés du corps.",
+    "Touche légèrement la poitrine et pousse vers le haut et un peu en arrière, sans rebond."
+   ],
+   "good": "La barre touche légèrement la poitrine et tes bras sont tendus en haut.",
+   "safety": "Règle les barres de sécurité à hauteur de poitrine ou entraîne-toi avec un partenaire. Si tes épaules font mal, prends une prise plus serrée.",
+   "easier": "Utilise des haltères ou la machine à pectoraux.",
+   "harder": "Marque une pause de 1 seconde sur la poitrine."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Assieds-toi au bout d'un banc plat, les haltères sur les genoux.",
+    "Allonge-toi en aidant les haltères à monter avec les genoux.",
+    "Tire les omoplates vers l'arrière et le bas et garde les hanches sur le banc."
+   ],
+   "steps": [
+    "Pousse les haltères vers le haut, au-dessus de la poitrine.",
+    "Descends-les à côté de la poitrine, bras à environ 45 degrés du corps et avant-bras verticaux.",
+    "Arrête-toi quand tu sens la poitrine s'étirer, puis pousse."
+   ],
+   "good": "En bas, les haltères sont au niveau de la poitrine et en haut, les bras sont tendus.",
+   "safety": "Après la série, ramène les haltères sur les genoux et assieds-toi. Ne les laisse pas tomber sur les côtés.",
+   "easier": "Prends moins lourd ou travaille un bras à la fois.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Règle le banc à 30-45 degrés.",
+    "Tiens la barre un peu plus large que les épaules et appuie les omoplates dans le banc.",
+    "Garde les pieds au sol et les hanches sur le banc."
+   ],
+   "steps": [
+    "Amène la barre au-dessus du haut de la poitrine.",
+    "Descends-la juste sous les clavicules, avant-bras verticaux.",
+    "Pousse-la vers le haut par le même chemin."
+   ],
+   "good": "La barre touche le haut de la poitrine ou en arrive tout près.",
+   "safety": "Utilise des barres de sécurité ou entraîne-toi avec un partenaire.",
+   "easier": "Utilise des haltères ou un banc moins incliné.",
+   "harder": "Marque une pause de 1 seconde en bas."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Règle le banc à 30-45 degrés.",
+    "Pose les haltères sur les genoux et aide-toi des genoux pour les monter en te penchant en arrière.",
+    "Tire les omoplates vers l'arrière et vers le bas."
+   ],
+   "steps": [
+    "Pousse les haltères au-dessus du haut de la poitrine.",
+    "Descends-les à côté de la poitrine, bras à environ 45 degrés du corps et avant-bras verticaux.",
+    "Arrête-toi quand tu sens la poitrine s'étirer, puis pousse."
+   ],
+   "good": "Les haltères sont à hauteur du haut de la poitrine et tu y sens un étirement.",
+   "safety": "Après la série, ramène les haltères sur les genoux et assieds-toi. Ne les laisse pas tomber sur les côtés.",
+   "easier": "Prends moins lourd ou travaille un bras à la fois.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Cale bien les jambes sous les coussins.",
+    "Tiens la barre un peu plus large que les épaules et tire les omoplates en arrière.",
+    "Sors la barre du support avec l'aide d'un partenaire."
+   ],
+   "steps": [
+    "Descends la barre vers le bas de la poitrine en contrôlant.",
+    "Arrête-toi quand elle touche légèrement la poitrine.",
+    "Pousse-la vers le haut jusqu'à ce qu'elle soit au-dessus des épaules."
+   ],
+   "good": "La barre touche le bas de la poitrine.",
+   "safety": "Si tu perds la barre, elle roule vers le cou : ne fais jamais cet exercice sans partenaire. Évite les positions tête en bas en cas d'hypertension ou de glaucome.",
+   "easier": "Utilise des haltères ou la machine à pectoraux.",
+   "harder": "Descends la barre en 3 à 4 secondes."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Allonge-toi sur le dos, pieds au sol, omoplates appuyées dans le banc.",
+    "Tiens des haltères légers au-dessus de la poitrine, paumes face à face.",
+    "Fléchis légèrement les coudes et garde cet angle."
+   ],
+   "steps": [
+    "Ouvre les bras sur les côtés en un grand arc.",
+    "Arrête-toi quand tes mains sont à hauteur de poitrine.",
+    "Ramène-les par le même arc, comme pour serrer un arbre dans tes bras."
+   ],
+   "good": "En bas, tes mains sont à hauteur de poitrine ou d'épaules. Ne descends pas plus bas.",
+   "safety": "N'utilise jamais de charges lourdes ici. Si l'épaule tire fort, réduis le mouvement.",
+   "easier": "Utilise la machine pec deck ou les poulies.",
+   "harder": "Marque une pause de 1 seconde en bas."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Règle les poulies à hauteur d'épaule ou un peu plus haut.",
+    "Fais un pas en avant, un pied devant, et penche-toi légèrement.",
+    "Garde la poitrine haute et les coudes légèrement fléchis."
+   ],
+   "steps": [
+    "Rapproche les mains devant toi en un grand arc.",
+    "Contracte la poitrine 1 seconde.",
+    "Ouvre lentement jusqu'à avoir les bras à hauteur d'épaule."
+   ],
+   "good": "Devant, tes mains se rejoignent ; derrière, tes bras sont à hauteur d'épaule.",
+   "safety": "Si les câbles te tirent en arrière, la charge est trop lourde.",
+   "easier": "Prends moins lourd ou assieds-toi.",
+   "harder": "Tiens 2 secondes devant."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Règle les poulies en haut pour le bas de la poitrine, à hauteur d'épaule pour le milieu ou en bas pour le haut de la poitrine.",
+    "Place-toi au milieu, fais un pas en avant et penche-toi légèrement à partir des hanches.",
+    "Garde les épaules basses et les coudes légèrement fléchis."
+   ],
+   "steps": [
+    "Rapproche les mains devant le corps.",
+    "Si c'est confortable, croise légèrement les poignets et contracte la poitrine.",
+    "Ouvre lentement jusqu'à avoir les bras au niveau du corps."
+   ],
+   "good": "Devant, tes mains se rejoignent ou se croisent légèrement.",
+   "safety": "Si l'avant de l'épaule fait mal, ne croise pas les mains.",
+   "easier": "Travaille un bras à la fois.",
+   "harder": "Tiens la position croisée 2 secondes."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Règle le siège pour que les poignées soient à hauteur du milieu de la poitrine.",
+    "Plaque le dos et les omoplates contre le coussin et pose les pieds au sol.",
+    "Garde les poignets dans l'axe des avant-bras."
+   ],
+   "steps": [
+    "Pousse les poignées vers l'avant.",
+    "Marque une courte pause bras tendus, sans verrouiller brusquement les coudes.",
+    "Reviens lentement jusqu'à sentir la poitrine s'étirer. Ne laisse pas les poids claquer."
+   ],
+   "good": "Derrière, les poignées sont près de la poitrine ; devant, tes bras sont tendus.",
+   "safety": "Si les poignées partent loin derrière la poitrine, avance la position de départ.",
+   "easier": "Prends moins lourd.",
+   "harder": "Pousse avec un bras ou reviens en 4 secondes."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Règle le siège pour que tes mains soient entre la poitrine et les épaules.",
+    "Plaque le dos contre le coussin.",
+    "Fléchis légèrement les coudes et garde cet angle."
+   ],
+   "steps": [
+    "Rapproche les bras de la machine devant toi.",
+    "Contracte la poitrine 1 seconde.",
+    "Ouvre lentement jusqu'à sentir un étirement agréable dans la poitrine."
+   ],
+   "good": "Devant, les poignées se rejoignent ; derrière, tes bras dépassent à peine le corps.",
+   "safety": "Choisis une position de départ qui ne force pas les épaules en arrière.",
+   "easier": "Ouvre moins loin.",
+   "harder": "Tiens 2 secondes devant."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Tiens-toi debout, pieds à largeur de hanches, la barre au-dessus du milieu des pieds.",
+    "Penche-toi à partir des hanches et tiens la barre juste à l'extérieur des jambes.",
+    "Touche la barre avec les tibias, monte la poitrine et garde le dos plat. Tes épaules sont légèrement devant la barre."
+   ],
+   "steps": [
+    "Inspire à fond, contracte le ventre et tends bien les bras contre la barre.",
+    "Repousse le sol avec les pieds. La poitrine et les hanches montent ensemble et la barre reste près des jambes.",
+    "Termine bien droit, puis pousse les hanches en arrière et descends la barre de la même façon."
+   ],
+   "good": "En haut, tu es bien droit, hanches et genoux tendus, sans te pencher en arrière.",
+   "safety": "Termine la série si ton dos commence à s'arrondir. En cas de hernie discale ou de mal de dos, consulte d'abord un professionnel. Avec une paume vers le haut et l'autre vers le bas, le tendon du biceps du bras paume vers le haut peut être sollicité.",
+   "easier": "Pose la barre sur des blocs ou utilise une trap bar.",
+   "harder": "Augmente la charge par petites étapes."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Tiens la barre un peu plus large que les épaules, paumes vers l'avant.",
+    "Suspends-toi bras tendus et contracte le ventre.",
+    "Abaisse d'abord les épaules, loin des oreilles."
+   ],
+   "steps": [
+    "Tire les coudes vers les côtes pour te hisser.",
+    "Marque une courte pause quand ton menton atteint la barre.",
+    "Descends en 2 à 3 secondes jusqu'à avoir les bras tendus."
+   ],
+   "good": "En haut, ton menton est au niveau de la barre ; en bas, tes bras sont tendus.",
+   "safety": "Ne saute pas de la barre ; utilise une marche.",
+   "easier": "Utilise une bande élastique, une machine assistée ou fais seulement la descente lente.",
+   "harder": "Accroche une charge à ta taille."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Choisis l'aide sur la machine. Plus de poids sur la pile signifie plus d'aide.",
+    "Tiens les poignées un peu plus larges que les épaules et pose les genoux sur le coussin, l'un après l'autre.",
+    "Suspends-toi bras tendus et contracte le ventre."
+   ],
+   "steps": [
+    "Tire les coudes vers les côtes pour te hisser.",
+    "Marque une courte pause quand ton menton atteint la barre.",
+    "Descends en 2 à 3 secondes jusqu'à avoir les bras tendus."
+   ],
+   "good": "En haut, ton menton est au niveau de la barre ; en bas, tes bras sont tendus.",
+   "safety": "Descends un genou à la fois et tiens-toi jusqu'à ce que ton pied soit sur la marche. Le coussin remonte d'un coup.",
+   "easier": "Mets plus d'aide ou prends un élastique plus épais.",
+   "harder": "Enlève un peu d'aide toutes les une à deux semaines."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Règle le coussin pour qu'il bloque bien tes cuisses.",
+    "Tiens la barre un peu plus large que les épaules.",
+    "Garde la poitrine haute et penche-toi en arrière de 20-30 degrés au maximum."
+   ],
+   "steps": [
+    "Abaisse d'abord les épaules.",
+    "Tire les coudes vers le bas et vers le corps et amène la barre au haut de la poitrine.",
+    "Arrête-toi quand les coudes partent en arrière au lieu de descendre, puis laisse la barre remonter lentement."
+   ],
+   "good": "La barre arrive près du haut de la poitrine et tes bras sont tendus en haut.",
+   "safety": "Ne tire pas la barre derrière la nuque. Cela n'a aucun avantage prouvé et sollicite les épaules et le cou.",
+   "easier": "Prends une prise plus serrée ou avec les paumes face à face.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Tiens la barre un peu plus large que les épaules.",
+    "Fléchis légèrement les genoux et pousse les hanches en arrière, jusqu'à avoir le buste entre 45 degrés et presque parallèle au sol.",
+    "Garde le dos plat et laisse pendre les bras."
+   ],
+   "steps": [
+    "Tire les coudes en arrière et amène la barre vers le nombril.",
+    "Serre les omoplates 1 seconde.",
+    "Descends la barre lentement sans changer l'angle du buste."
+   ],
+   "good": "La barre arrive près du nombril et tes bras sont tendus en bas.",
+   "safety": "Quand le bas du dos fatigue, le buste commence à se redresser. Termine alors la série.",
+   "easier": "Fais un rowing avec appui poitrine ou un rowing haltère à un bras.",
+   "harder": "Commence chaque répétition avec la barre au sol."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Tiens une barre large un peu plus large que les épaules.",
+    "Assieds-toi droit, genoux légèrement fléchis.",
+    "Monte la poitrine et abaisse les épaules."
+   ],
+   "steps": [
+    "Tire les coudes vers l'extérieur et l'arrière et amène la barre au bas de la poitrine.",
+    "Serre les omoplates 1 seconde.",
+    "Relâche lentement jusqu'à avoir les bras tendus, sans arrondir le dos."
+   ],
+   "good": "Tes coudes sont au niveau du corps ou légèrement derrière.",
+   "easier": "Utilise une machine avec appui poitrine.",
+   "harder": "Tiens 2 secondes à l'arrière."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Pose les pieds sur la plateforme et fléchis légèrement les genoux.",
+    "Prends la poignée et assieds-toi droit.",
+    "Monte la poitrine et contracte le ventre."
+   ],
+   "steps": [
+    "Tire d'abord les omoplates en arrière.",
+    "Tire la poignée vers le nombril, coudes près du corps.",
+    "Contracte 1 seconde et relâche lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "Tes coudes sont légèrement derrière le corps ; devant, tes bras sont tendus.",
+   "safety": "N'arrondis pas le dos quand tu prends ou reposes la charge.",
+   "easier": "Fais un rowing avec appui poitrine.",
+   "harder": "Reviens en 4 secondes."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Règle le coussin pour que son bord supérieur soit au haut de la poitrine.",
+    "Pose fermement les pieds et appuie la poitrine contre le coussin.",
+    "Tends les bras et prends les poignées."
+   ],
+   "steps": [
+    "Tire les coudes en arrière et amène la charge vers le corps.",
+    "Serre les omoplates 1 seconde.",
+    "Descends lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "En haut, tes coudes dépassent le corps ; en bas, tes bras sont tendus.",
+   "safety": "Sans appui poitrine, garde le dos plat et arrête quand il fatigue.",
+   "easier": "Prends moins lourd.",
+   "harder": "Tiens 2 secondes en haut."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Pose une main sur le banc sous l'épaule et un genou sous la hanche.",
+    "Garde le dos plat et la nuque longue.",
+    "Prends l'haltère avec l'autre main et tends le bras."
+   ],
+   "steps": [
+    "Tire le coude en arrière vers la hanche.",
+    "Marque une courte pause au point le plus haut que tu atteins sans tourner le corps.",
+    "Descends lentement jusqu'à avoir le bras tendu, sans laisser tomber l'épaule."
+   ],
+   "good": "En haut, ton coude dépasse le corps ; en bas, ton bras est tendu.",
+   "safety": "Ne ramasse pas l'haltère avec le dos rond ; plie les genoux.",
+   "easier": "Prends moins lourd.",
+   "harder": "Tiens l'étirement 1 seconde en bas."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Règle la poulie en haut et fixe une barre droite ou une corde.",
+    "Recule d'un ou deux pas, penche-toi à partir des hanches et fléchis légèrement les genoux.",
+    "Tends les bras en gardant les coudes légèrement fléchis et conserve cet angle."
+   ],
+   "steps": [
+    "Amène la barre aux cuisses en un grand arc.",
+    "Contracte les muscles des côtés du dos 1 seconde.",
+    "Laisse remonter lentement jusqu'à avoir les bras au niveau de la tête."
+   ],
+   "good": "En bas, tes mains sont aux cuisses ; en haut, au niveau des oreilles.",
+   "easier": "Tiens-toi plus droit et réduis le mouvement.",
+   "harder": "Tiens l'étirement 1 seconde en haut."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Règle la barre à hauteur du haut de la poitrine et tiens-la un peu plus large que les épaules.",
+    "Pose la barre sur le haut de la poitrine, coudes légèrement devant.",
+    "Contracte les fessiers et le ventre."
+   ],
+   "steps": [
+    "Recule légèrement la tête et pousse la barre tout droit vers le haut, près du visage.",
+    "Quand la barre dépasse le front, ramène la tête entre les bras.",
+    "Marque une courte pause en haut et redescends la barre de la même façon au haut de la poitrine."
+   ],
+   "good": "En haut, la barre, les épaules, les hanches et le milieu des pieds sont alignés.",
+   "safety": "Si tu ne peux pas lever les bras sans creuser le dos, commence assis ou avec des haltères.",
+   "easier": "Fais un développé haltères assis.",
+   "harder": "Marque une pause de 1 seconde en bas."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Règle le banc à 75-85 degrés.",
+    "Plaque les hanches et le dos contre le coussin et pose les pieds au sol.",
+    "Amène les haltères à hauteur d'épaule, coudes légèrement devant le corps."
+   ],
+   "steps": [
+    "Pousse les haltères vers le haut et légèrement vers l'intérieur.",
+    "Marque une courte pause bras tendus, sans cogner les haltères.",
+    "Descends lentement jusqu'à ce que les haltères soient entre les oreilles et les épaules."
+   ],
+   "good": "En bas, les haltères sont entre les oreilles et les épaules ; en haut, tes bras sont tendus.",
+   "safety": "Aide-toi des genoux pour amener les haltères en position de départ.",
+   "easier": "Travaille un bras à la fois ou utilise une machine.",
+   "harder": "Marque une pause de 1 seconde en bas."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Penche-toi à partir des hanches jusqu'à avoir le buste presque parallèle au sol, ou appuie la poitrine sur un banc incliné.",
+    "Tiens des haltères légers, paumes face à face.",
+    "Fléchis légèrement les coudes et garde cet angle."
+   ],
+   "steps": [
+    "Ouvre les bras sur les côtés à hauteur d'épaule.",
+    "Garde les mains au niveau des oreilles ; ne tire pas vers les hanches.",
+    "Marque une courte pause et descends lentement."
+   ],
+   "good": "Tes bras sont au niveau du corps.",
+   "safety": "Si le bas du dos fatigue, utilise la version sur banc.",
+   "easier": "Appuie la poitrine sur un banc réglé à 45 degrés.",
+   "harder": "Tiens 2 secondes en haut."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Assieds-toi sur un banc avec dossier droit.",
+    "Tiens les haltères à hauteur du menton, paumes vers toi.",
+    "Contracte le ventre et plaque le dos contre le coussin."
+   ],
+   "steps": [
+    "Ouvre les coudes sur les côtés et tourne les paumes vers l'avant.",
+    "Pousse vers le haut en terminant la rotation.",
+    "Descends de la même façon en tournant dans l'autre sens."
+   ],
+   "good": "En bas, tes paumes sont face à toi ; en haut, elles sont vers l'avant.",
+   "safety": "Si tes épaules font mal, fais le développé haltères sans rotation.",
+   "easier": "Prends moins lourd.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Règle la poulie à hauteur des yeux et fixe une corde.",
+    "Tiens les extrémités de la corde, pouces vers toi.",
+    "Recule d'un ou deux pas et tiens-toi droit."
+   ],
+   "steps": [
+    "Tire la corde vers le visage, coudes hauts et écartés.",
+    "À la fin, écarte les mains à côté des oreilles et tourne les pouces vers l'arrière.",
+    "Marque une pause de 1 à 2 secondes et relâche lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "Tes mains sont à côté des oreilles et tes coudes à hauteur d'épaule.",
+   "safety": "Ce n'est pas un exercice à charge lourde ; le but est le contrôle.",
+   "easier": "Utilise une bande élastique.",
+   "harder": "Tiens 3 secondes à la fin."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Tiens la barre plus large que les épaules.",
+    "Tiens-toi droit, épaules en arrière.",
+    "Si tu as déjà eu des problèmes d'épaule, évite cet exercice et fais des élévations latérales."
+   ],
+   "steps": [
+    "Ouvre les coudes sur les côtés et monte la barre près du corps.",
+    "Arrête-toi avant ou quand les coudes arrivent à hauteur d'épaule.",
+    "Descends lentement."
+   ],
+   "good": "La barre est au milieu de la poitrine et tes coudes ne dépassent pas les épaules.",
+   "safety": "Ce mouvement peut pincer l'épaule et les experts ne sont pas d'accord à son sujet. Ne le fais pas si tes épaules font mal.",
+   "easier": "Utilise des haltères ou fais plutôt des élévations latérales.",
+   "harder": "Fais plus de répétitions au lieu d'ajouter du poids."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Tiens la barre à largeur d'épaules, paumes vers le haut.",
+    "Garde les coudes près du corps.",
+    "Contracte le ventre et les fessiers."
+   ],
+   "steps": [
+    "Garde les coudes immobiles et monte la barre devant les épaules.",
+    "Contracte brièvement en haut.",
+    "Descends en 2 à 3 secondes jusqu'à avoir les bras tendus."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, tes avant-bras sont presque verticaux.",
+   "safety": "Si tes poignets font mal, utilise une barre EZ.",
+   "easier": "Utilise des haltères ou une poulie.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Règle le siège pour que tes aisselles reposent sur le bord supérieur du coussin.",
+    "Pose complètement le haut des bras sur le coussin.",
+    "Tiens la barre à largeur d'épaules."
+   ],
+   "steps": [
+    "Plie les bras et amène la charge vers les épaules.",
+    "Contracte brièvement en haut.",
+    "Descends en 3 secondes jusqu'à avoir les bras presque tendus. Ne laisse pas tomber la charge en bas."
+   ],
+   "good": "En bas, tes bras sont tendus mais tu contrôles toujours la charge.",
+   "safety": "La charge sur le tendon du biceps est maximale en bas, et de rares ruptures ont été rapportées. Augmente la charge par petites étapes.",
+   "easier": "Utilise la machine ou un haltère à la fois.",
+   "harder": "Marque une pause contrôlée de 1 seconde en bas."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Règle le siège pour que tes coudes soient alignés avec l'axe de la machine.",
+    "Pose le haut des bras sur le coussin.",
+    "Prends les poignées, paumes vers le haut."
+   ],
+   "steps": [
+    "Plie les bras et amène les poignées vers les épaules.",
+    "Contracte 1 seconde.",
+    "Relâche en 2 à 3 secondes jusqu'à avoir les bras tendus. Ne laisse pas les poids claquer."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, ils sont complètement pliés.",
+   "safety": "Arrête si tu sens une douleur vive à l'avant du coude.",
+   "easier": "Prends moins lourd.",
+   "harder": "Travaille un bras à la fois."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Règle la poulie en bas et fixe une poignée simple.",
+    "Tourne le dos à la poulie et fais un pas en avant.",
+    "Laisse ton bras s'étirer derrière le corps, poitrine vers l'avant."
+   ],
+   "steps": [
+    "Garde le coude en arrière et amène la poignée vers l'épaule.",
+    "Contracte brièvement.",
+    "Relâche lentement jusqu'à avoir le bras complètement tendu derrière toi."
+   ],
+   "good": "En bas, ton bras est tendu derrière le corps.",
+   "safety": "Si l'avant de l'épaule fait mal, rapproche-toi de la poulie.",
+   "easier": "Fais un curl classique à la poulie.",
+   "harder": "Tiens l'étirement 1 à 2 secondes en bas."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Règle le banc à 45-60 degrés et appuie la poitrine dessus.",
+    "Laisse pendre les bras tout droit.",
+    "Appuie fermement les orteils dans le sol."
+   ],
+   "steps": [
+    "Plie les bras sans bouger du tout le haut des bras.",
+    "Contracte 1 seconde en haut.",
+    "Descends lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "En bas, tes bras pendent droits ; en haut, ils sont complètement pliés.",
+   "easier": "Prends des haltères plus légers.",
+   "harder": "Tiens 2 secondes en haut."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Règle la poulie au-dessus de la tête et fixe une barre ou une corde.",
+    "Place-toi près de la machine et penche-toi légèrement.",
+    "Garde les coudes fixes près du corps."
+   ],
+   "steps": [
+    "Pousse la barre jusqu'aux cuisses en bougeant seulement les avant-bras.",
+    "Bras tendus, contracte 1 seconde sans verrouiller brusquement les coudes.",
+    "Laisse remonter lentement jusqu'à avoir les avant-bras à hauteur de poitrine."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, tes mains sont à hauteur de poitrine.",
+   "safety": "Si tes coudes font mal, utilise une corde et moins de poids.",
+   "easier": "Utilise une bande élastique.",
+   "harder": "Écarte les extrémités de la corde en bas."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Tiens un haltère à deux mains sous le disque supérieur.",
+    "Monte-le au-dessus de la tête et avance légèrement un pied.",
+    "Abaisse les côtes et pointe les coudes vers l'avant."
+   ],
+   "steps": [
+    "Garde le haut des bras immobile et descends l'haltère derrière la tête.",
+    "Arrête-toi quand les coudes sont à environ 90 degrés ou quand tu sens un étirement agréable.",
+    "Tends les bras vers le haut."
+   ],
+   "good": "En bas, l'haltère est derrière la nuque ; en haut, tes bras sont tendus.",
+   "safety": "Vérifie que les disques de l'haltère sont bien fixés. Si tes épaules font mal bras levés, fais plutôt l'extension à la poulie.",
+   "easier": "Travaille un bras avec une charge légère ou utilise une poulie.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Allonge-toi sur un banc, pieds au sol.",
+    "Tiens une barre EZ à largeur d'épaules ou un peu plus serré.",
+    "Tends les bras et incline légèrement le haut des bras vers la tête."
+   ],
+   "steps": [
+    "Garde le haut des bras immobile et plie seulement les coudes.",
+    "Descends la barre juste derrière le front.",
+    "Tends les bras et garde les coudes serrés."
+   ],
+   "good": "En bas, la barre est juste derrière le front ; en haut, tes bras sont tendus.",
+   "safety": "La charge est au-dessus du visage : entraîne-toi avec un partenaire ou utilise des haltères. Si tes coudes font mal, passe à l'extension à la poulie.",
+   "easier": "Utilise des haltères ou allonge-toi au sol.",
+   "harder": "Marque une pause de 1 seconde en bas."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Tiens la barre à largeur d'épaules. Ne rapproche pas les mains au point qu'elles se touchent.",
+    "Tire les omoplates en arrière et pose les pieds au sol.",
+    "Amène la barre au-dessus des épaules."
+   ],
+   "steps": [
+    "Descends la barre vers le bas de la poitrine, coudes près des côtes.",
+    "Arrête-toi quand elle touche légèrement la poitrine.",
+    "Pousse jusqu'à avoir les bras tendus."
+   ],
+   "good": "La barre touche la poitrine et tes bras sont tendus en haut.",
+   "safety": "Utilise des barres de sécurité ou entraîne-toi avec un partenaire. Si tes poignets font mal, prends une prise un peu plus large.",
+   "easier": "Utilise des haltères ou une machine.",
+   "harder": "Marque une pause de 1 seconde sur la poitrine."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Pose une main sur un banc ou sur le genou et penche-toi à partir des hanches.",
+    "Garde le dos plat.",
+    "Monte le haut du bras au niveau du corps et plie le coude à 90 degrés."
+   ],
+   "steps": [
+    "Garde le haut du bras immobile et amène l'avant-bras vers l'arrière.",
+    "Bras tendu, contracte 1 seconde.",
+    "Reviens lentement à 90 degrés."
+   ],
+   "good": "À l'arrière, ton bras est complètement tendu.",
+   "easier": "Travaille un bras avec une charge légère.",
+   "harder": "Utilise une poulie."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Tiens un haltère à la verticale avec les deux mains, près de la poitrine.",
+    "Place les pieds à peu près à largeur d'épaules, orteils légèrement vers l'extérieur.",
+    "Coudes vers le bas, poitrine haute, ventre contracté."
+   ],
+   "steps": [
+    "Plie les hanches et les genoux ensemble et assieds-toi entre les pieds. Les genoux suivent la direction des orteils.",
+    "Laisse les coudes passer entre les genoux et garde l'haltère contre la poitrine.",
+    "Repousse le sol avec tout le pied. La poitrine et les hanches montent ensemble."
+   ],
+   "good": "Tes cuisses sont presque parallèles au sol, ou aussi bas que possible sans décoller les talons ni arrondir le bas du dos.",
+   "safety": "Ne laisse pas l'haltère te tirer vers l'avant. Si c'est le cas, prends moins lourd.",
+   "easier": "Fais le squat sans poids ou jusqu'à une box.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Règle la barre un peu sous la hauteur des épaules et pose-la sur le haut du dos, pas sur la nuque.",
+    "Serre les omoplates, tiens fermement la barre et recule de 2 à 3 petits pas.",
+    "Place les pieds à peu près à largeur d'épaules, orteils légèrement vers l'extérieur."
+   ],
+   "steps": [
+    "Inspire et contracte tout le tour du ventre.",
+    "Plie les hanches et les genoux ensemble et assieds-toi entre les pieds. Les genoux suivent la direction des orteils.",
+    "Repousse le sol avec tout le pied. La poitrine et les hanches montent ensemble."
+   ],
+   "good": "Tes cuisses sont presque parallèles au sol, ou aussi bas que possible sans décoller les talons ni arrondir le bas du dos.",
+   "safety": "Règle les barres de sécurité à ton point le plus bas. Il est normal que les genoux dépassent un peu les orteils ; les retenir déplace la charge vers les hanches et le bas du dos.",
+   "easier": "Fais un goblet squat ou un squat sur une box.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Plaque complètement le dos et les hanches contre le coussin.",
+    "Place les pieds au milieu de la plateforme, entre la largeur des hanches et celle des épaules.",
+    "Tiens la charge avec les jambes avant de libérer la sécurité."
+   ],
+   "steps": [
+    "Plie les genoux dans la direction des orteils et descends la plateforme.",
+    "Arrête-toi quand les genoux sont à environ 90 degrés, ou juste avant que les hanches décollent du coussin.",
+    "Pousse dans les talons et le milieu des pieds, et termine sans verrouiller complètement les genoux."
+   ],
+   "good": "En bas, tes genoux sont à environ 90 degrés et tes hanches sur le coussin ; en haut, tes genoux sont légèrement fléchis.",
+   "safety": "Ne tends jamais brusquement les genoux. Tiens les poignées latérales et ne pose pas les mains sur les genoux.",
+   "easier": "Prends moins lourd et réduis le mouvement.",
+   "harder": "Travaille une jambe à la fois."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Tiens-toi droit, pieds à largeur de hanches.",
+    "Tiens des haltères le long du corps ou commence sans charge.",
+    "Contracte le ventre et regarde devant toi."
+   ],
+   "steps": [
+    "Fais un pas moyen vers l'avant.",
+    "Plie les deux genoux et descends le genou arrière à quelques centimètres du sol.",
+    "Pousse dans tout le pied avant et relève-toi."
+   ],
+   "good": "Ta cuisse avant est presque parallèle au sol et ton genou arrière s'arrête avant de le toucher.",
+   "safety": "Si tes genoux font mal, le pas en arrière est souvent plus confortable.",
+   "easier": "Reste sur place sans faire de pas, ou tiens-toi à quelque chose.",
+   "harder": "Fais des fentes marchées ou prends plus lourd."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Place-toi devant une box ou un banc stable, à hauteur de genou au maximum.",
+    "Pose un pied entier dessus, talon compris.",
+    "Contracte le ventre et regarde devant toi."
+   ],
+   "steps": [
+    "Pousse avec le pied posé sur la box et redresse-toi complètement.",
+    "Ne pousse pas avec le pied au sol ; il ne fait que suivre.",
+    "Redescends lentement du même pied. Termine un côté ou change de jambe."
+   ],
+   "good": "En haut, le genou et la hanche sont tendus et tu restes immobile un instant.",
+   "safety": "Vérifie que la box ne peut ni glisser ni basculer.",
+   "easier": "Prends une marche plus basse ou tiens-toi à quelque chose.",
+   "harder": "Tiens des haltères ou redescends en 3 secondes."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Plaque le dos contre le coussin et aligne les genoux avec l'axe de la machine.",
+    "Règle le coussin du bas juste au-dessus des chevilles.",
+    "Tiens les poignées latérales."
+   ],
+   "steps": [
+    "Tends les jambes.",
+    "Contracte 1 seconde en haut. Ne lance pas la charge.",
+    "Descends lentement jusqu'à avoir les genoux à environ 90 degrés."
+   ],
+   "good": "En haut, tes jambes sont tendues ; en bas, tes genoux sont pliés à au moins 90 degrés.",
+   "safety": "Après une opération des ligaments croisés ou en cas de douleur au genou, demande d'abord l'avis d'un professionnel.",
+   "easier": "Utilise une charge légère dans une amplitude sans douleur.",
+   "harder": "Travaille une jambe à la fois ou tiens 2 secondes en haut."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Aligne les genoux avec l'axe de la machine.",
+    "Règle le coussin un peu au-dessus des talons, sous les mollets.",
+    "Allongé, appuie les hanches dans le coussin. Assis, serre le coussin sur les cuisses."
+   ],
+   "steps": [
+    "Amène les talons vers les fessiers.",
+    "Quand les genoux ont dépassé 90 degrés, contracte 1 seconde.",
+    "Relâche lentement jusqu'à avoir les jambes presque tendues."
+   ],
+   "good": "Tes genoux plient au-delà de 90 degrés et tes jambes s'allongent au retour.",
+   "safety": "Si l'arrière des cuisses a des crampes, prends moins lourd.",
+   "easier": "Prends moins lourd.",
+   "harder": "Travaille une jambe à la fois. Si ta salle a les deux machines, la version assise développe davantage le muscle."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Tiens la barre devant les cuisses, à largeur d'épaules.",
+    "Place les pieds à largeur de hanches, fléchis légèrement les genoux et garde cet angle.",
+    "Monte la poitrine et garde les épaules en arrière."
+   ],
+   "steps": [
+    "Pousse les hanches en arrière, comme pour toucher le mur derrière toi.",
+    "Fais glisser la barre vers le bas près des jambes.",
+    "Arrête-toi quand les hanches ne peuvent plus reculer, puis pousse-les vers l'avant et redresse-toi."
+   ],
+   "good": "Chez la plupart des gens, la barre s'arrête entre le dessous du genou et le milieu du tibia. C'est ta souplesse qui décide, pas le sol.",
+   "safety": "N'arrondis pas le dos pour descendre plus bas. En cas de mal de dos, demande d'abord l'avis d'un professionnel.",
+   "easier": "Utilise des haltères et réduis le mouvement.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Tiens les haltères devant les cuisses, paumes vers toi.",
+    "Place les pieds à largeur de hanches, fléchis légèrement les genoux et garde cet angle.",
+    "Monte la poitrine et garde les épaules en arrière."
+   ],
+   "steps": [
+    "Pousse les hanches en arrière, comme pour toucher le mur derrière toi.",
+    "Laisse descendre les haltères près des jambes.",
+    "Arrête-toi quand les hanches ne peuvent plus reculer, puis pousse-les vers l'avant et redresse-toi."
+   ],
+   "good": "Chez la plupart des gens, les haltères s'arrêtent entre le dessous du genou et le milieu du tibia. C'est ta souplesse qui décide, pas le sol.",
+   "safety": "N'arrondis pas le dos pour descendre plus bas. En cas de mal de dos, demande d'abord l'avis d'un professionnel.",
+   "easier": "Prends moins lourd et réduis le mouvement.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Écarte bien les pieds et tourne les orteils de 30-45 degrés vers l'extérieur.",
+    "La barre est au-dessus du milieu des pieds. Tiens-la à largeur d'épaules, mains entre les jambes.",
+    "Pousse les genoux vers les orteils, monte la poitrine et garde les épaules légèrement devant la barre."
+   ],
+   "steps": [
+    "Inspire, contracte le ventre et tends bien les bras contre la barre.",
+    "Garde les genoux ouverts et écarte le sol avec les pieds.",
+    "Quand la barre passe les genoux, avance les hanches et redresse-toi. Descends en contrôlant."
+   ],
+   "good": "Les hanches et les genoux se tendent ensemble en haut, sans te pencher en arrière.",
+   "safety": "Les disques peuvent être très près des orteils : vérifie avant de soulever. Si l'aine fait mal, resserre les pieds.",
+   "easier": "Fais un soulevé de terre sumo avec une kettlebell.",
+   "harder": "Augmente la charge par petites étapes."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Pose le bord inférieur des omoplates sur un banc.",
+    "Place la barre, avec une protection, dans le pli des hanches.",
+    "Place les pieds pour que tes tibias soient verticaux en haut."
+   ],
+   "steps": [
+    "Rentre légèrement le menton et garde les côtes basses.",
+    "Pousse dans les talons et monte les hanches au niveau des épaules et des genoux.",
+    "Contracte 1 à 2 secondes et descends lentement."
+   ],
+   "good": "En haut, ton buste est parallèle au sol et tes tibias sont verticaux.",
+   "safety": "Vérifie que le banc ne peut pas glisser. En haut, contracte les fessiers au lieu de creuser le dos.",
+   "easier": "Fais le pont fessier au sol.",
+   "harder": "Travaille sur une jambe ou tiens 3 secondes en haut."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Règle la poulie en bas et fixe la sangle de cheville.",
+    "Face à la machine, tiens-toi à elle et penche-toi légèrement.",
+    "Fléchis légèrement le genou d'appui et contracte le ventre."
+   ],
+   "steps": [
+    "Amène la jambe en arrière et légèrement vers le haut à partir de la hanche.",
+    "Va seulement aussi loin que le bas du dos reste immobile, puis contracte 1 seconde.",
+    "Reviens lentement."
+   ],
+   "good": "Le mouvement s'arrête avant que le bas du dos se creuse. C'est un petit mouvement.",
+   "easier": "Fais-le à quatre pattes sans charge.",
+   "harder": "Tiens 2 à 3 secondes en haut."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Place l'extérieur des genoux contre les coussins.",
+    "Assieds-toi droit ou penche-toi légèrement à partir des hanches.",
+    "Tiens les poignées et contracte le ventre."
+   ],
+   "steps": [
+    "Écarte les genoux aussi loin que c'est confortable.",
+    "Contracte 1 seconde.",
+    "Referme lentement sans laisser les poids claquer."
+   ],
+   "good": "La position la plus large que tu atteins avec le buste immobile.",
+   "safety": "Arrête si tu sens une douleur vive sur le côté de la hanche.",
+   "easier": "Utilise une bande élastique.",
+   "harder": "Tiens la position ouverte 2 à 3 secondes."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Place-toi devant un banc à peu près à hauteur de genou.",
+    "Pose le dessus du pied arrière sur le banc.",
+    "Avance assez le pied avant pour que son talon reste au sol en bas."
+   ],
+   "steps": [
+    "Garde environ 80 pour cent du poids sur le pied avant.",
+    "Descends tout droit et amène le genou arrière près du sol.",
+    "Pousse dans tout le pied avant et relève-toi."
+   ],
+   "good": "Ta cuisse avant est presque parallèle au sol.",
+   "safety": "Trouve d'abord ton équilibre sans charge.",
+   "easier": "Garde le pied arrière au sol.",
+   "harder": "Ajoute des haltères. Pour travailler davantage les fessiers, penche-toi légèrement à partir des hanches."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Pose la moitié avant des pieds sur une marche et laisse les talons dans le vide.",
+    "Tiens-toi à quelque chose.",
+    "Garde les genoux tendus sans les verrouiller."
+   ],
+   "steps": [
+    "Descends les talons jusqu'à sentir un étirement et marque une pause de 1 seconde.",
+    "Monte le plus haut possible sur l'avant des pieds.",
+    "Contracte 1 seconde et descends en 2 à 3 secondes."
+   ],
+   "good": "En bas, tes talons sont plus bas que la marche ; en haut, tu es bien haut sur la pointe des pieds.",
+   "safety": "En cas de douleur au tendon d'Achille, ne descends pas complètement.",
+   "easier": "Utilise les deux pieds sur un sol plat.",
+   "harder": "Travaille un pied à la fois."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Pose la moitié avant des pieds sur la plateforme.",
+    "Règle le coussin sur les cuisses, juste au-dessus des genoux.",
+    "Libère la sécurité."
+   ],
+   "steps": [
+    "Descends les talons le plus bas possible et marque une pause de 1 seconde.",
+    "Monte le plus haut possible et contracte.",
+    "Reviens lentement."
+   ],
+   "good": "En bas, tu sens l'étirement complet ; en haut, tu montes jusqu'au bout.",
+   "easier": "Prends moins lourd.",
+   "harder": "Marque une pause de 2 secondes en bas."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Règle les coussins d'épaules à ta taille.",
+    "Pose la moitié avant des pieds sur la plateforme.",
+    "Garde les genoux tendus sans les verrouiller et contracte le ventre."
+   ],
+   "steps": [
+    "Descends lentement les talons jusqu'à sentir un étirement et marque une pause de 1 seconde.",
+    "Monte le plus haut possible sur l'avant des pieds.",
+    "Contracte 1 seconde et descends lentement."
+   ],
+   "good": "En bas, tes talons sont plus bas que la plateforme ; en haut, tu atteins ton point le plus haut.",
+   "safety": "Ne creuse pas le bas du dos sous une charge lourde.",
+   "easier": "Fais-le sur une marche sans charge.",
+   "harder": "Travaille un pied à la fois. Pour développer les mollets, la version debout est plus efficace que la version assise."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Plaque le dos et les hanches contre le coussin et place les épaules sous les coussins d'épaules.",
+    "Place les pieds à largeur d'épaules au milieu de la plateforme, orteils légèrement vers l'extérieur.",
+    "Libère la sécurité seulement quand tes jambes tiennent la charge."
+   ],
+   "steps": [
+    "Plie les genoux dans la direction des orteils et descends lentement.",
+    "Arrête-toi quand les cuisses sont parallèles à la plateforme, ou avant que les talons décollent.",
+    "Pousse avec tout le pied et ne verrouille pas complètement les genoux."
+   ],
+   "good": "Tes cuisses sont parallèles à la plateforme ou un peu plus bas, et tes talons sont posés.",
+   "safety": "Si tes pieds sont trop hauts sur la plateforme, les hanches décollent en bas et le bas du dos prend la charge.",
+   "easier": "Fais un petit mouvement avec peu de poids.",
+   "harder": "Marque une pause de 1 à 2 secondes en bas."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Allonge-toi sur le dos, genoux pliés.",
+    "Tiens un disque sur la poitrine, ou au-dessus, bras tendus.",
+    "Rapproche le bas du dos du sol."
+   ],
+   "steps": [
+    "Tire les côtes vers les hanches et décolle les omoplates du sol.",
+    "Contracte 1 seconde.",
+    "Descends lentement sans relâcher le ventre."
+   ],
+   "good": "Tes omoplates décollent du sol et le bas du dos reste posé.",
+   "safety": "Si ta nuque fait mal, soutiens la tête avec une main.",
+   "easier": "Fais des crunchs sans charge.",
+   "harder": "Tiens 2 secondes en haut."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Tiens la barre à largeur d'épaules.",
+    "Éloigne les épaules des oreilles et arrête tout balancement.",
+    "Bascule légèrement le bassin sous le corps."
+   ],
+   "steps": [
+    "Lève les jambes ou les genoux devant toi.",
+    "En haut, enroule le bassin vers la poitrine. C'est la partie qui travaille vraiment les abdominaux.",
+    "Descends lentement sans te balancer."
+   ],
+   "good": "Tes cuisses sont au-dessus de l'horizontale et ton bassin s'enroule vers le haut.",
+   "safety": "Si tes épaules font mal, utilise une chaise romaine avec appuis pour les bras.",
+   "easier": "Plie les genoux.",
+   "harder": "Garde les jambes tendues."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Mets-toi à genoux face à la poulie et tiens la corde de chaque côté de la tête.",
+    "Garde les hanches fixes au-dessus des genoux.",
+    "Commence avec le dos long."
+   ],
+   "steps": [
+    "Enroule le buste comme pour amener les côtes vers les hanches.",
+    "Quand les coudes arrivent près des cuisses, contracte 1 seconde.",
+    "Remonte lentement sans relâcher le ventre."
+   ],
+   "good": "Tes coudes arrivent près du milieu des cuisses et tes hanches ne bougent pas.",
+   "safety": "En cas de mal de dos, utilise une charge légère et un petit mouvement.",
+   "easier": "Fais des crunchs au sol.",
+   "harder": "Tiens 2 secondes en bas."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Allonge-toi sur un banc plat et tiens-le fermement derrière la tête.",
+    "Ramène les genoux et monte les hanches pour que ton poids soit sur le haut du dos, pas sur la nuque.",
+    "Tends les jambes vers le haut et garde le corps droit."
+   ],
+   "steps": [
+    "Garde la ligne droite des épaules aux pieds et descends lentement.",
+    "Arrête-toi avant que le bas du dos se creuse.",
+    "Remonte dans la même ligne, ou ramène les genoux pour revenir."
+   ],
+   "good": "Le point le plus bas où tu peux garder la ligne droite.",
+   "safety": "Ne mets pas de poids sur la nuque. Ne fais pas cet exercice si tu as des problèmes de dos ou de cou.",
+   "easier": "Garde les genoux ramenés, ou fais seulement la descente.",
+   "harder": "D'abord avec une jambe tendue, puis avec les deux."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Règle le banc avec une faible inclinaison et bloque les pieds.",
+    "Croise les bras sur la poitrine.",
+    "Contracte le ventre et abaisse les côtes."
+   ],
+   "steps": [
+    "Arrondis le dos et descends en déroulant la colonne petit à petit.",
+    "Arrête-toi quand les omoplates touchent le coussin.",
+    "Remonte en t'enroulant avec les abdominaux."
+   ],
+   "good": "En bas, tes omoplates touchent légèrement le coussin ; en haut, ton buste est presque vertical.",
+   "safety": "Si le bas du dos se creuse à la descente, il prend la charge. En cas de mal de dos, fais des crunchs.",
+   "easier": "Fais des crunchs au sol, à plat.",
+   "harder": "Tiens un disque sur la poitrine."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Assieds-toi au sol, genoux pliés.",
+    "Penche-toi en arrière seulement tant que ton dos reste droit.",
+    "Tiens la charge devant la poitrine à deux mains. Garde d'abord les talons au sol."
+   ],
+   "steps": [
+    "Tourne les épaules et la poitrine d'un côté.",
+    "Marque une courte pause quand la charge est à côté de la hanche.",
+    "Repasse par le milieu et tourne de l'autre côté."
+   ],
+   "good": "C'est ta poitrine qui tourne sur le côté, pas seulement les bras.",
+   "safety": "Tourner sous charge peut solliciter le bas du dos. Ne le fais pas en cas de hernie discale.",
+   "easier": "Fais-le sans charge, pieds au sol.",
+   "harder": "Lève les pieds."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Règle le coussin juste sous le pli des hanches pour pouvoir te pencher librement.",
+    "Bloque les pieds sur la plateforme.",
+    "Tiens un disque sur la poitrine et garde le dos plat."
+   ],
+   "steps": [
+    "Garde le dos immobile et penche-toi à partir des hanches.",
+    "Arrête-toi quand tu sens un étirement à l'arrière des cuisses.",
+    "Contracte les fessiers et remonte jusqu'à former une ligne."
+   ],
+   "good": "En haut, la tête, le dos et les jambes sont alignés, sans te cambrer.",
+   "safety": "Si le coussin est trop haut, c'est le bas du dos qui travaille. En cas de mal de dos, commence sans charge.",
+   "easier": "N'utilise pas de charge et réduis le mouvement.",
+   "harder": "Tiens 2 secondes en haut."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Place les coudes sous les épaules.",
+    "Demande à quelqu'un de poser le disque sur le bas de ton dos, près des hanches.",
+    "Place les pieds à largeur de hanches."
+   ],
+   "steps": [
+    "Contracte les fessiers et abaisse les côtes.",
+    "Repousse le sol avec les coudes et garde le corps droit.",
+    "Arrête quand ta posture se dégrade et fais d'abord retirer le disque."
+   ],
+   "good": "Travaille au temps, en commençant par 20 à 30 secondes. La série s'arrête quand tu perds la ligne droite.",
+   "safety": "Arrête tout de suite si ton dos commence à faire mal.",
+   "easier": "Fais une planche sans charge ou sur les genoux.",
+   "harder": "Augmente la charge par petites étapes plutôt que la durée."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Tiens la barre à largeur d'épaules ou un peu plus large.",
+    "Tiens-toi droit et laisse pendre les bras tendus.",
+    "Contracte le ventre et garde le menton à l'horizontale."
+   ],
+   "steps": [
+    "Monte les épaules tout droit vers les oreilles.",
+    "Contracte 1 à 2 secondes.",
+    "Descends lentement jusqu'à ce que les épaules soient tout en bas."
+   ],
+   "good": "En haut, tes épaules sont à leur point le plus haut ; en bas, elles sont bien étirées.",
+   "safety": "Ne fais pas rouler les épaules ; cela ajoute seulement du frottement dans l'articulation.",
+   "easier": "Utilise des haltères.",
+   "harder": "Tiens 3 secondes en haut."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Tiens les haltères le long du corps, paumes vers le corps.",
+    "Tiens-toi droit et laisse pendre les bras tendus.",
+    "Tu peux avancer légèrement un pied."
+   ],
+   "steps": [
+    "Monte les épaules tout droit.",
+    "Contracte 1 à 2 secondes.",
+    "Descends lentement jusqu'en bas."
+   ],
+   "good": "En haut, tes épaules sont à leur point le plus haut ; en bas, elles sont relâchées.",
+   "easier": "Prends moins lourd.",
+   "harder": "Prends une charge légère et écarte les bras d'environ 30 degrés ; cela peut faire travailler davantage le haut du dos."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Règle la poulie en bas et fixe une barre droite.",
+    "Recule d'un pas et tiens-toi droit.",
+    "Tiens la barre à largeur d'épaules, bras tendus."
+   ],
+   "steps": [
+    "Monte les épaules. Elles peuvent reculer légèrement en suivant le câble.",
+    "Contracte 1 à 2 secondes.",
+    "Descends lentement."
+   ],
+   "good": "En haut, tes épaules sont à leur point le plus haut ; en bas, elles sont bien étirées.",
+   "easier": "Prends moins lourd.",
+   "harder": "Tiens 3 secondes en haut."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Règle les barres de sécurité pour que la barre soit juste sous les genoux.",
+    "Place les pieds à largeur de hanches et tiens la barre à l'extérieur des jambes.",
+    "Pousse les hanches en arrière, garde le dos plat et tends bien les bras."
+   ],
+   "steps": [
+    "Inspire et contracte le ventre.",
+    "Pousse les hanches vers l'avant et redresse-toi, la barre près des jambes.",
+    "Pousse les hanches en arrière et descends la barre en contrôlant. Ne la laisse pas claquer sur les barres de sécurité."
+   ],
+   "good": "En haut, tes hanches sont tendues et tu es bien droit.",
+   "safety": "L'erreur la plus fréquente est une charge trop lourde, car le mouvement est court. Si ton dos s'arrondit, prends moins lourd.",
+   "easier": "Fais le soulevé de terre roumain.",
+   "harder": "Règle la barre plus bas sur les tibias."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Place-toi au milieu de la trap bar et tiens le centre des poignées.",
+    "Garde le dos plat et soulève la barre avec les jambes.",
+    "Tiens-toi droit et laisse pendre les bras tendus."
+   ],
+   "steps": [
+    "Monte les épaules vers le haut et très légèrement en arrière.",
+    "Contracte 1 à 2 secondes.",
+    "Descends lentement. Après la série, repose la barre avec les jambes."
+   ],
+   "good": "En haut, tes épaules sont à leur point le plus haut ; en bas, elles sont bien étirées.",
+   "safety": "Soulève et repose la barre avec le dos plat, comme au soulevé de terre.",
+   "easier": "Utilise des haltères.",
+   "harder": "Tiens 3 secondes en haut."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Pose l'avant-bras sur un banc, le poignet au-delà du bord.",
+    "Tourne la paume vers le haut.",
+    "Tiens fermement l'haltère."
+   ],
+   "steps": [
+    "Laisse le poignet descendre lentement.",
+    "Marque une pause de 1 seconde en bas.",
+    "Plie le poignet vers le haut et contracte."
+   ],
+   "good": "En bas, ton poignet est complètement ouvert ; en haut, il est plié.",
+   "safety": "Ne laisse pas l'haltère rouler jusqu'au bout des doigts, cela sollicite le poignet.",
+   "easier": "Prends moins lourd.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Pose l'avant-bras sur un banc ou sur la cuisse, le poignet au-delà du bord.",
+    "Tourne la paume vers le bas.",
+    "Choisis une charge légère."
+   ],
+   "steps": [
+    "Laisse le poignet descendre lentement.",
+    "Marque une courte pause en bas.",
+    "Monte le dos de la main et contracte brièvement."
+   ],
+   "good": "En bas, ton poignet est plié ; en haut, ta main est au niveau de l'avant-bras ou un peu plus haut.",
+   "safety": "En cas de douleur de tennis elbow, demande d'abord l'avis d'un professionnel.",
+   "easier": "Utilise une bande élastique.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Tiens la barre à largeur d'épaules, paumes vers le bas.",
+    "Garde les coudes fixes près du corps.",
+    "Garde les poignets dans l'axe des avant-bras."
+   ],
+   "steps": [
+    "Garde les poignets droits et monte la barre devant les épaules.",
+    "Marque une courte pause.",
+    "Descends lentement jusqu'à avoir les bras tendus."
+   ],
+   "good": "En bas, tes bras sont tendus ; en haut, tes avant-bras sont presque verticaux.",
+   "safety": "Si tes poignets font mal, utilise une barre EZ.",
+   "easier": "Fais des curls marteau.",
+   "harder": "Descends la charge en 4 secondes."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Dégage le chemin que tu vas parcourir.",
+    "Place-toi entre les charges, garde le dos plat et soulève-les avec les jambes.",
+    "Garde la poitrine haute et les épaules en arrière."
+   ],
+   "steps": [
+    "Contracte le ventre et marche à petits pas réguliers.",
+    "Ne laisse pas les charges se balancer.",
+    "Arrête-toi à la distance choisie, plie les genoux et pose les charges."
+   ],
+   "good": "Marche à la distance ou au temps : 20-40 mètres ou 20-40 secondes.",
+   "safety": "Pose les charges quand ta posture se dégrade. Ne les laisse pas tomber sur tes pieds.",
+   "easier": "Prends moins lourd ou une distance plus courte.",
+   "harder": "Porte une charge dans une seule main."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Place deux disques l'un contre l'autre, côtés lisses vers l'extérieur.",
+    "Place quatre doigts d'un côté et le pouce de l'autre.",
+    "Ne laisse pas les pieds sous les disques."
+   ],
+   "steps": [
+    "Pince fermement les disques, soulève-les et tiens-les le long du corps.",
+    "Tiens-toi droit, épaule en arrière.",
+    "Pose-les avant que ta prise commence à glisser."
+   ],
+   "good": "Tiens au temps : 15 à 30 secondes.",
+   "safety": "Les disques peuvent tomber sur tes pieds : porte des chaussures fermées.",
+   "easier": "Utilise un seul disque plus épais.",
+   "harder": "Tiens plus longtemps ou prends plus lourd."
+  }
+ }
+}

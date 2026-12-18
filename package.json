@@ -6,7 +6,10 @@
     "node": "24.x"
   },
   "scripts": {
+    "assets:mediapipe": "node scripts/copy-mediapipe.mjs",
+    "predev": "npm run assets:mediapipe",
     "dev": "next dev",
+    "prebuild": "npm run assets:mediapipe",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
@@ -81,6 +84,7 @@
     "@capgo/capacitor-health": "^8.10.4",
     "@capgo/capacitor-speech-recognition": "^8.1.9",
     "@fontsource-variable/google-sans-flex": "^5.3.5",
+    "@mediapipe/tasks-vision": "0.10.35",
     "@revenuecat/purchases-capacitor": "^15.2.0",
     "@sentry/nextjs": "^10.62.0",
     "@supabase/ssr": "^0.12.0",
