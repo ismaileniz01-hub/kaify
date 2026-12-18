@@ -106,6 +106,7 @@ export function confirmationCardFromPending(
   pendingId: string,
   payload: PendingAnalyticsPayload,
   createdAt?: string,
+  status?: ConfirmationStatus,
 ): ChatConfirmationPayload {
   const waterLiters = positive(
     payload.delta?.waterLiters ??
@@ -137,6 +138,7 @@ export function confirmationCardFromPending(
           ...(caloriesBurned != null ? { caloriesBurned } : {}),
         }),
     ...(createdAt ? { createdAt } : {}),
+    ...(status && status !== "pending" ? { status } : {}),
   };
   card.kind = confirmationKindOf(card);
   return card;
@@ -250,6 +252,15 @@ export function resolvedConfirmationStatus(
     return confirmation.status;
   }
   return null;
+}
+
+/** The pendingId of a chat message's confirmation card, if it carries one. */
+export function cardPendingIdOf(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const card = (payload as { confirmation?: unknown }).confirmation;
+  if (!card || typeof card !== "object") return null;
+  const id = (card as { pendingId?: unknown }).pendingId;
+  return typeof id === "string" && id.length > 0 ? id : null;
 }
 
 export function mergeConfirmationStamp(

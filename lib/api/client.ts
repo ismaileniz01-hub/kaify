@@ -336,6 +336,21 @@ export class ApiClientError extends Error {
   }
 }
 
+function readResolvedConfirmations(
+  raw: unknown,
+): Array<{ pendingId: string; status: "confirmed" | "rejected" }> | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const out: Array<{ pendingId: string; status: "confirmed" | "rejected" }> = [];
+  for (const item of raw) {
+    if (!item || typeof item !== "object") continue;
+    const { pendingId, status } = item as { pendingId?: unknown; status?: unknown };
+    if (typeof pendingId !== "string") continue;
+    if (status !== "confirmed" && status !== "rejected") continue;
+    out.push({ pendingId, status });
+  }
+  return out.length > 0 ? out : undefined;
+}
+
 export type ChatStreamHandlers = {
   onDelta: (content: string) => void;
   onDone: (data: {
@@ -346,6 +361,8 @@ export type ChatStreamHandlers = {
     warning_trigger?: string | null;
     /** Full assistant text; used if rAF-coalesced deltas have not flushed yet. */
     content?: string | null;
+    /** Analytics cards this message answered by text ("evet" / "hayır"). */
+    resolvedConfirmations?: Array<{ pendingId: string; status: "confirmed" | "rejected" }>;
   }) => void;
   /** Optional rich-card patch after `done` (meal plan / score cards). */
   onCard?: (data: {
@@ -436,6 +453,7 @@ export async function streamChatMessage(
           warning_trigger: (parsed.warning_trigger as string | null) ?? null,
           content:
             typeof parsed.content === "string" ? parsed.content : null,
+          resolvedConfirmations: readResolvedConfirmations(parsed.resolvedConfirmations),
         });
       } else if (event === "card") {
         handlers.onCard?.({

@@ -13,15 +13,17 @@
  *   ⟦log:workout kcal=320⟧   kcal optional, this session's estimate
  *   ⟦log:water l=0.5⟧        liters the user said they drank
  *   ⟦log:meal⟧                the user said they ate something just now
+ *   ⟦log:yes⟧ / ⟦log:no⟧      the user answered your offer to add it to analytics
  */
 
 export type CoachLogSignal =
   | { kind: "workout"; caloriesBurned?: number; workouts: number }
   | { kind: "water"; liters: number }
-  | { kind: "meal" };
+  | { kind: "meal" }
+  | { kind: "answer"; yes: boolean };
 
 const MARKER_OPEN = "⟦";
-const MARKER_RE = /⟦\s*log:(workout|water|meal)([^⟧]{0,80})⟧/giu;
+const MARKER_RE = /⟦\s*log:(workout|water|meal|yes|no)([^⟧]{0,80})⟧/giu;
 
 function paramNumber(params: string, name: string): number | undefined {
   const match = params.match(new RegExp(`(?:^|\\s)${name}\\s*=\\s*(\\d+(?:[.,]\\d+)?)`, "i"));
@@ -55,6 +57,7 @@ export function parseCoachLogMarker(text: string): CoachLogSignal | null {
     if (liters == null || liters > 5) return null;
     return { kind: "water", liters: Math.round(liters * 100) / 100 };
   }
+  if (kind === "yes" || kind === "no") return { kind: "answer", yes: kind === "yes" };
   return { kind: "meal" };
 }
 
@@ -76,7 +79,7 @@ export function hideCoachLogMarkers(text: string): string {
 
 /** Prompt line for the coach capsule (static, so it stays in the prompt cache). */
 export const ALEX_LOG_MARKER_RULE =
-  "log_marker: if in THIS message the user says they finished a workout today (any language or wording, e.g. 'bacak günü yaptım', 'done with training', 'Training erledigt'), end your reply with ⟦log:workout kcal=N⟧ where N is your estimate for this session (omit kcal= if you cannot estimate). Never for plans, questions, tomorrow, or a past day. The marker is hidden from the user; never mention it.";
+  "log_marker: if in THIS message the user says they finished a workout today (any language or wording, e.g. 'bacak günü yaptım', 'done with training', 'Training erledigt'), end your reply with ⟦log:workout kcal=N⟧ where N is your estimate for this session (omit kcal= if you cannot estimate). Never for plans, questions, tomorrow, or a past day. If the user is answering your earlier offer to add a workout to analytics, end with ⟦log:yes⟧ or ⟦log:no⟧ instead. The marker is hidden from the user; never mention it.";
 
 export const MAYA_LOG_MARKER_RULE =
-  "log_marker: if in THIS message the user says they drank water just now (any language), end your reply with ⟦log:water l=LITERS⟧ (one glass = 0.25); if they say they ate something just now, end with ⟦log:meal⟧. Never for plans, questions or other drinks. The marker is hidden from the user; never mention it.";
+  "log_marker: if in THIS message the user says they drank water just now (any language), end your reply with ⟦log:water l=LITERS⟧ (one glass = 0.25); if they say they ate something just now, end with ⟦log:meal⟧. Never for plans, questions or other drinks. If the user is answering your earlier offer to add something to analytics, end with ⟦log:yes⟧ or ⟦log:no⟧ instead. The marker is hidden from the user; never mention it.";

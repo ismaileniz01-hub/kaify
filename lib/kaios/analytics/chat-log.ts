@@ -8,7 +8,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { resolveWeightKg } from "@/lib/supabase/profile-compat";
 import { localTodayDate } from "@/lib/date-utils";
 import { parseLocaleNumber } from "@/lib/kaios/nutrition/parse-macros";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
 import {
   previousOffersMealSave,
   type CoachId,
@@ -77,8 +77,28 @@ function glassLiters(message: string): number | null {
   return Math.round(count * GLASS_LITERS * 100) / 100;
 }
 
+/**
+ * A short reply that only says "yes, save it" (in the languages most users
+ * write in). "evet kaydet" or "sí, guárdalo" used to miss, so the card was
+ * never saved and kept asking. The coach's ⟦log:yes⟧ marker covers the rest.
+ */
+const CHAT_YES_WORD =
+  "(?:ok(?:ay)?|tamam(?:dır)?|evet|olur|aynen|tabii?|elbette|kesinlikle|kaydet|kaydedelim|kaydedebilirsin|ekle|ekleyelim|ekleyebilirsin|yes|yep|yeah|yup|sure|please|save(?:\\s+it)?|add(?:\\s+it)?|log(?:\\s+it)?|go\\s+ahead|ja|jawohl|gerne|bitte|speichern|oui|d'accord|vas-y|sí|si|claro|vale|guárdalo|sim|pode|salva|да|давай|сохрани|نعم|أجل|lütfen|lutfen|içtim|ictim|içerim|icerim)";
+const CHAT_YES_RE = new RegExp(
+  `^${CHAT_YES_WORD}(?:[\\s,]+${CHAT_YES_WORD}){0,3}[\\s!.?…👍✅]*$`,
+  "iu",
+);
+const CHAT_NO_RE =
+  /^(?:hayır|hayir|yok|gerek\s+yok|istemiyorum|kaydetme|ekleme|no|nope|nah|no\s+thanks|don'?t|nein|non|не\s+надо|нет|لا)[\s!.?…👎❌]*$/iu;
+
 export function looksLikeChatYes(message: string): boolean {
-  return WATER_YES_RE.test(message.trim());
+  const text = message.trim();
+  return WATER_YES_RE.test(text) || CHAT_YES_RE.test(text);
+}
+
+/** A short reply that only says "no, don't save it". */
+export function looksLikeChatNo(message: string): boolean {
+  return CHAT_NO_RE.test(message.trim());
 }
 
 function looksLikeWaterYes(
@@ -310,22 +330,24 @@ export async function maybeQueueCoachLogConfirmation(input: {
   if (!spec) return { truths: [] };
 
   const pendingPayload = { summary: spec.summary, delta: spec.delta };
-  const pendingId = await createPendingAnalyticsConfirmation({
+  const { pendingId, status } = await createPendingAnalyticsCard({
     userId: input.userId,
     coachId: input.coach,
     source: "chat",
     payload: pendingPayload,
   });
+  // The same workout was already saved a moment ago: say so, never ask again.
+  const alreadySaved = status === "confirmed";
 
   return {
     // Full card for water and workouts alike, so it knows its kind.
-    confirmation: confirmationCardFromPending(pendingId, pendingPayload),
+    confirmation: confirmationCardFromPending(pendingId, pendingPayload, undefined, status),
     truths: [
       {
-        status: "PENDING_CONFIRMATION",
+        status: alreadySaved ? "SUCCEEDED" : "PENDING_CONFIRMATION",
         tool: spec.tool,
-        message: "Awaiting user confirmation",
-        data: { pendingId, saved: false, ...spec.delta },
+        message: alreadySaved ? "Already saved" : "Awaiting user confirmation",
+        data: { pendingId, saved: alreadySaved, ...spec.delta },
       },
     ],
   };

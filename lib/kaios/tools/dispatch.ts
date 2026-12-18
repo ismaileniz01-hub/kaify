@@ -10,7 +10,7 @@ import {
   type Intent,
 } from "@/lib/kaios/routing/intent";
 import { extractMealMacrosFromCoachText, extractMealMacrosFromRecord } from "@/lib/kaios/nutrition/parse-macros";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
 import {
   confirmationCardFromPending,
   normalizeConfirmationCard,
@@ -503,20 +503,22 @@ export async function maybeQueueMayaFoodLogConfirmation(input: {
       meal: macros,
       ...(waterThisTurn != null ? { delta: { waterLiters: waterThisTurn } } : {}),
     };
-    const pendingId = await createPendingAnalyticsConfirmation({
+    const { pendingId, status } = await createPendingAnalyticsCard({
       userId: input.userId,
       coachId: "maya",
       source: "chat",
       payload: pendingPayload,
     });
-    out.confirmation = confirmationCardFromPending(pendingId, pendingPayload);
+    // Same meal already saved: show it as saved, never ask again.
+    const alreadySaved = status === "confirmed";
+    out.confirmation = confirmationCardFromPending(pendingId, pendingPayload, undefined, status);
     out.truths.push({
-      status: "PENDING_CONFIRMATION",
+      status: alreadySaved ? "SUCCEEDED" : "PENDING_CONFIRMATION",
       tool: "saveMealMacros",
-      message: "Awaiting user confirmation",
+      message: alreadySaved ? "Already saved" : "Awaiting user confirmation",
       data: {
         pendingId,
-        saved: false,
+        saved: alreadySaved,
         ...macros,
         ...(waterThisTurn != null ? { waterLiters: waterThisTurn } : {}),
       },

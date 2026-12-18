@@ -52,7 +52,12 @@ import {
   prefetchToolKnowledge,
   resolveEquipmentPreference,
 } from "@/lib/kaios/tools/dispatch";
-import { maybeQueueCoachLogConfirmation, looksLikeChatYes } from "@/lib/kaios/analytics/chat-log";
+import { maybeQueueCoachLogConfirmation } from "@/lib/kaios/analytics/chat-log";
+import {
+  answerOpenCardFromChat,
+  closeReofferedCard,
+  truthsFromChatYes,
+} from "@/lib/kaios/analytics/chat-answer";
 import {
   hideCoachLogMarkers,
   parseCoachLogMarker,
@@ -60,10 +65,7 @@ import {
   type CoachLogSignal,
 } from "@/lib/kaios/analytics/log-marker";
 import { confirmLatestPendingAnalytics } from "@/lib/services/analytics-confirmation.service";
-import type {
-  ChatConfirmationPayload,
-  PendingAnalyticsPayload,
-} from "@/lib/analytics/confirmation-payload";
+import type { ChatConfirmationPayload } from "@/lib/analytics/confirmation-payload";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
 import { ensureAlexDailyCardio } from "@/lib/kaios/alex/daily-cardio";
@@ -87,52 +89,6 @@ import {
 import { logger } from "@/lib/logger";
 import type { SseChunk } from "@/lib/api/sse";
 import type { MessageType } from "@/lib/types/database.types";
-
-function truthsFromChatYes(
-  applied: PendingAnalyticsPayload,
-): ActionTruthRecord[] {
-  const truths: ActionTruthRecord[] = [];
-  if (applied.meal) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "saveMealMacros",
-      message: "Confirmed from chat yes",
-      data: { saved: true, ...applied.meal },
-    });
-  }
-  const waterLiters = Number(
-    applied.delta?.waterLiters ?? applied.patch?.waterLiters ?? applied.patch?.water_liters,
-  );
-  if (Number.isFinite(waterLiters) && waterLiters > 0) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "recordHydration",
-      message: "Confirmed from chat yes",
-      data: { saved: true, waterLiters },
-    });
-  }
-  const workouts = Number(applied.delta?.workoutsCompleted);
-  if (Number.isFinite(workouts) && workouts > 0) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "logWorkout",
-      message: "Confirmed from chat yes",
-      data: { saved: true, ...applied.delta },
-    });
-  } else if (
-    truths.length === 0 &&
-    applied.patch &&
-    Object.keys(applied.patch).length > 0
-  ) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "logWorkout",
-      message: "Confirmed from chat yes",
-      data: { saved: true, ...applied.patch },
-    });
-  }
-  return truths;
-}
 
 export type OrchestrateChatInput = {
   userId: string;
@@ -165,6 +121,8 @@ export type OrchestrateResultMeta = {
   actionTruth?: ActionTruthRecord[];
   /** Pending Maya meal confirmation for chat.service UI wiring. */
   confirmation?: { pendingId: string; summary: string };
+  /** Cards this message answered (typed yes/no), so the open card stops asking. */
+  resolvedConfirmations?: Array<{ pendingId: string; status: "confirmed" | "rejected" }>;
 };
 
 function messageTypeForIntent(
@@ -605,27 +563,39 @@ export async function* orchestrateCoachChat(
     }),
   });
   actionTruth = [...actionTruth, ...post.truths];
-  if (post.confirmation) confirmation = post.confirmation;
 
-  if (
-    !confirmation &&
-    looksLikeChatYes(input.message) &&
-    (input.coachId === "maya" || input.coachId === "alex")
-  ) {
-    try {
-      const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
-      if (applied) {
-        appliedExistingConfirmation = true;
-        actionTruth = [...actionTruth, ...truthsFromChatYes(applied)];
-      }
-    } catch (error) {
-      logger.warn("[orchestrator] chat-yes confirmation failed", {
-        error: error instanceof Error ? error.message : "unknown",
-      });
+  // A typed answer to the coach's open card ("evet", "hayır", or the coach's
+  // own ⟦log:yes⟧ / ⟦log:no⟧) answers THAT card before any new card opens.
+  const answer = await answerOpenCardFromChat({
+    userId: input.userId,
+    coachId: input.coachId,
+    message: input.message,
+    logSignal,
+  });
+  const chatAnswer = answer.chatAnswer;
+  const resolvedConfirmations = answer.resolved;
+  const answeredAlready = answer.answeredAlready;
+  if (answer.applied) appliedExistingConfirmation = true;
+  actionTruth = [...actionTruth, ...answer.truths];
+  if (post.confirmation) {
+    if (resolvedConfirmations.length > 0) {
+      actionTruth = await closeReofferedCard(
+        input.userId,
+        post.confirmation.pendingId,
+        resolvedConfirmations,
+        actionTruth,
+      );
+    } else {
+      confirmation = post.confirmation;
     }
   }
 
-  if (!confirmation && !appliedExistingConfirmation && assistantText.trim().length > 0) {
+  if (
+    !confirmation &&
+    !appliedExistingConfirmation &&
+    !answeredAlready &&
+    assistantText.trim().length > 0
+  ) {
     const foodLog = await maybeQueueMayaFoodLogConfirmation({
       userId: input.userId,
       coach: input.coachId,
@@ -642,7 +612,7 @@ export async function* orchestrateCoachChat(
 
     if (
       confirmation &&
-      looksLikeChatYes(input.message) &&
+      chatAnswer === "yes" &&
       input.coachId === "maya" &&
       previousOffersMealSave(previousAssistant)
     ) {
@@ -650,6 +620,10 @@ export async function* orchestrateCoachChat(
         const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
         if (applied) {
           appliedExistingConfirmation = true;
+          const reconstructedId = confirmation?.pendingId;
+          if (reconstructedId) {
+            resolvedConfirmations.push({ pendingId: reconstructedId, status: "confirmed" });
+          }
           confirmation = undefined;
           actionTruth = [
             ...actionTruth.filter((t) => t.status !== "PENDING_CONFIRMATION"),
@@ -870,5 +844,6 @@ export async function* orchestrateCoachChat(
     finishReason: streamFinishReason,
     actionTruth,
     confirmation,
+    ...(resolvedConfirmations.length > 0 ? { resolvedConfirmations } : {}),
   };
 }

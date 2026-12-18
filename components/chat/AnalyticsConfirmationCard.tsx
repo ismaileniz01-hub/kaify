@@ -46,6 +46,13 @@ export function AnalyticsConfirmationCard({
   const [done, setDone] = useState<"confirmed" | "rejected" | null>(
     resolvedConfirmationStatus(payload),
   );
+  // A typed "evet" / "hayır" in chat can answer this card from outside.
+  const incomingStatus = resolvedConfirmationStatus(payload);
+  const [seenStatus, setSeenStatus] = useState(incomingStatus);
+  if (incomingStatus !== seenStatus) {
+    setSeenStatus(incomingStatus);
+    if (incomingStatus) setDone(incomingStatus);
+  }
   const [errorKey, setErrorKey] = useState<string | null>(null);
   const [dead, setDead] = useState(false);
   const [editing, setEditing] = useState(false);

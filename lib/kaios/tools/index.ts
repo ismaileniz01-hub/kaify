@@ -22,7 +22,10 @@ export type ToolResult =
   | { ok: false; code: string; message: string };
 
 import { searchExercises, assertExerciseIdsExist } from "@/lib/kaios/exercises";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import {
+  createPendingAnalyticsCard,
+  createPendingAnalyticsConfirmation,
+} from "@/lib/services/analytics-confirmation.service";
 import { confirmationCardFromPending } from "@/lib/analytics/confirmation-payload";
 import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
@@ -135,20 +138,21 @@ export async function executeTool(
         }
         const summary = `${Math.round(calories)} kcal · P${Math.round(protein)} C${Math.round(carbs)} F${Math.round(fat)}`;
         const payload = { summary, meal: { calories, protein, carbs, fat } };
-        const pendingId = await createPendingAnalyticsConfirmation({
+        const { pendingId, status } = await createPendingAnalyticsCard({
           userId,
           coachId: "maya",
           source: "chat",
           payload,
         });
+        const alreadySaved = status === "confirmed";
         return {
           ok: true,
           data: {
             pendingId,
-            requiresConfirmation: true,
-            saved: false,
+            requiresConfirmation: !alreadySaved,
+            saved: alreadySaved,
             message: summary,
-            card: confirmationCardFromPending(pendingId, payload),
+            card: confirmationCardFromPending(pendingId, payload, undefined, status),
           },
         };
       }

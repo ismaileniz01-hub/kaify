@@ -1,6 +1,6 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { resolveLocale } from "@/lib/i18n/dictionary";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
 import {
   confirmationCardFromPending,
   type ChatConfirmationPayload,
@@ -128,14 +128,16 @@ export async function requestPhotoAnalyticsConfirmation(params: {
       ? { delta: { waterLiters: params.waterDeltaLiters } }
       : {}),
   };
-  const pendingId = await createPendingAnalyticsConfirmation({
+  // The same photo sent again keeps its one card: a saved meal shows as saved
+  // instead of asking again (and being saved twice).
+  const { pendingId, status } = await createPendingAnalyticsCard({
     userId: params.userId,
     coachId: params.coachId,
     source: "photo",
     payload,
     sourceMessageId: params.attachToMessageId ?? null,
   });
-  const card = confirmationCardFromPending(pendingId, payload);
+  const card = confirmationCardFromPending(pendingId, payload, undefined, status);
 
   const { content, messageId } = await attachConfirmationToMessage({
     userId: params.userId,

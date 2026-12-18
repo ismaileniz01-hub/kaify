@@ -33,14 +33,95 @@ export function pendingAnalyticsIsExpired(
 
 export type { PendingAnalyticsPayload };
 
-export async function createPendingAnalyticsConfirmation(params: {
+/** The same meal or workout offered again this soon is the same one. */
+const DUPLICATE_CARD_WINDOW_MS = 30 * 60 * 1000;
+
+/**
+ * What makes two cards the same thing. Water has none: every glass counts,
+ * so two "I drank a glass" cards are two glasses.
+ */
+export function analyticsCardFingerprint(payload: PendingAnalyticsPayload): string | null {
+  if (payload.meal) {
+    const m = payload.meal;
+    return `meal:${Math.round(m.calories)}:${Math.round(m.protein)}:${Math.round(m.carbs)}:${Math.round(m.fat)}`;
+  }
+  const workouts = payload.delta?.workoutsCompleted;
+  const burned = payload.delta?.caloriesBurned;
+  if (workouts || burned) return `workout:${workouts ?? 0}:${burned ?? 0}`;
+  return null;
+}
+
+export type PendingAnalyticsCard = {
+  pendingId: string;
+  /** confirmed: this was already saved, so the card must not ask again. */
+  status: "pending" | "confirmed";
+  reused: boolean;
+};
+
+type CardParams = {
   userId: string;
   coachId: string;
   source: "chat" | "photo";
   payload: PendingAnalyticsPayload;
   messageId?: string | null;
   sourceMessageId?: string | null;
-}): Promise<string> {
+};
+
+/**
+ * An open or saved card for the same photo, or the same meal or workout from
+ * the last half hour. Best effort: on any read error a new card is made.
+ */
+async function findDuplicateCard(
+  admin: SupabaseClient,
+  params: CardParams,
+  payload: PendingAnalyticsPayload,
+): Promise<PendingAnalyticsCard | null> {
+  const fingerprint = analyticsCardFingerprint(payload);
+  if (!params.sourceMessageId && !fingerprint) return null;
+  try {
+    let query = admin
+      .from("analytics_pending_confirmations")
+      .select("id, status, payload, created_at, source_message_id")
+      .eq("user_id", params.userId)
+      .eq("coach_id", params.coachId)
+      .in("status", ["pending", "applying", "confirmed"]);
+    query = params.sourceMessageId
+      ? query.eq("source_message_id", params.sourceMessageId)
+      : query.gte("created_at", new Date(Date.now() - DUPLICATE_CARD_WINDOW_MS).toISOString());
+    const { data, error } = await query.order("created_at", { ascending: false }).limit(10);
+    if (error || !Array.isArray(data)) return null;
+    const now = Date.now();
+    for (const row of data) {
+      if (!row?.id) continue;
+      const open = row.status === "pending" || row.status === "applying";
+      if (open && pendingAnalyticsIsExpired(String(row.created_at), now)) continue;
+      const samePhoto = Boolean(params.sourceMessageId);
+      const rowPayload =
+        row.payload && typeof row.payload === "object"
+          ? (row.payload as PendingAnalyticsPayload)
+          : null;
+      const sameThing =
+        fingerprint != null && rowPayload != null && analyticsCardFingerprint(rowPayload) === fingerprint;
+      if (!samePhoto && !sameThing) continue;
+      return {
+        pendingId: String(row.id),
+        status: row.status === "confirmed" ? "confirmed" : "pending",
+        reused: true,
+      };
+    }
+  } catch (error) {
+    logger.warn("[analytics-confirmation] duplicate card check failed", {
+      error: error instanceof Error ? error.message : "unknown",
+    });
+  }
+  return null;
+}
+
+/**
+ * Open a yes/no card, unless the same thing already has one: then reuse it,
+ * so it is never saved twice and a saved one never asks again.
+ */
+export async function createPendingAnalyticsCard(params: CardParams): Promise<PendingAnalyticsCard> {
   const admin = createAdminSupabaseClient() as SupabaseClient;
   const payload: PendingAnalyticsPayload = {
     summary: params.payload.summary,
@@ -52,6 +133,21 @@ export async function createPendingAnalyticsConfirmation(params: {
       ? sanitizeMealMacros(params.payload.meal)
       : undefined,
   };
+  const duplicate = await findDuplicateCard(admin, params, payload);
+  if (duplicate) return duplicate;
+  const pendingId = await insertPendingCard(admin, params, payload);
+  return { pendingId, status: "pending", reused: false };
+}
+
+export async function createPendingAnalyticsConfirmation(params: CardParams): Promise<string> {
+  return (await createPendingAnalyticsCard(params)).pendingId;
+}
+
+async function insertPendingCard(
+  admin: SupabaseClient,
+  params: CardParams,
+  payload: PendingAnalyticsPayload,
+): Promise<string> {
   const { data, error } = await admin
     .from("analytics_pending_confirmations")
     .insert({
@@ -86,34 +182,90 @@ export async function createPendingAnalyticsConfirmation(params: {
   return data.id;
 }
 
+/** A chat "yes" this soon after the coach's card was answered is about that card. */
+const RECENT_ANSWER_MS = 10 * 60 * 1000;
+
+export type ChatAnswerOutcome =
+  | { outcome: "confirmed"; pendingId: string; payload: PendingAnalyticsPayload | null }
+  | { outcome: "rejected"; pendingId: string }
+  | { outcome: "already"; pendingId: string; status: "confirmed" | "rejected" | "applying" }
+  | { outcome: "none" };
+
 /**
- * Confirm the newest still-open analytics card of the coach the user is
- * talking to (chat "evet"). K-023: never another coach's card.
+ * Answer the newest analytics card of the coach the user is talking to
+ * (a typed "evet" / "hayır", in any language). K-023: never another coach's
+ * card. When that card was already answered a moment ago (button tapped,
+ * then "evet" typed), report it as handled so nothing is saved twice and no
+ * new card asks again.
  */
-export async function confirmLatestPendingAnalytics(
+export async function answerLatestPendingAnalytics(
   userId: string,
   coachId: string,
-): Promise<PendingAnalyticsPayload | null> {
+  answer: "yes" | "no",
+  now = Date.now(),
+): Promise<ChatAnswerOutcome> {
   const admin = createAdminSupabaseClient() as SupabaseClient;
-  const { data } = await admin
+  const { data: rows, error } = await admin
     .from("analytics_pending_confirmations")
-    .select("id, payload, created_at")
+    .select("id, payload, created_at, resolved_at, status")
     .eq("user_id", userId)
     .eq("coach_id", coachId)
-    .eq("status", "pending")
     .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (!data?.id) return null;
-  if (pendingAnalyticsIsExpired(data.created_at)) return null;
-  await confirmPendingAnalytics(userId, data.id);
+    .limit(5);
+  if (error || !Array.isArray(rows) || rows.length === 0) return { outcome: "none" };
+  const newest = rows[0];
+  // The newest card was just answered (a tap, then a typed "evet"): nothing new to do.
+  if (newest.status !== "pending") {
+    const answeredAt = Date.parse(String(newest.resolved_at ?? newest.created_at));
+    const recent = Number.isFinite(answeredAt) && now - answeredAt <= RECENT_ANSWER_MS;
+    if (
+      recent &&
+      (newest.status === "confirmed" || newest.status === "rejected" || newest.status === "applying")
+    ) {
+      return { outcome: "already", pendingId: String(newest.id), status: newest.status };
+    }
+  }
+  const data = rows.find(
+    (row) => row.status === "pending" && !pendingAnalyticsIsExpired(String(row.created_at), now),
+  );
+  if (!data?.id) return { outcome: "none" };
+  const pendingId = String(data.id);
+  if (answer === "no") {
+    await rejectPendingAnalytics(userId, pendingId);
+    return { outcome: "rejected", pendingId };
+  }
+  await confirmPendingAnalytics(userId, pendingId);
   const payload =
     data.payload && typeof data.payload === "object"
       ? (data.payload as PendingAnalyticsPayload)
       : null;
-  return payload;
+  return { outcome: "confirmed", pendingId, payload };
 }
 
+/** Confirm the newest open card of this coach (chat "evet"); null when none. */
+export async function confirmLatestPendingAnalytics(
+  userId: string,
+  coachId: string,
+): Promise<PendingAnalyticsPayload | null> {
+  const result = await answerLatestPendingAnalytics(userId, coachId, "yes");
+  return result.outcome === "confirmed" ? (result.payload ?? null) : null;
+}
+
+function cardPendingId(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const confirmation = (payload as Record<string, unknown>).confirmation;
+  if (!confirmation || typeof confirmation !== "object" || Array.isArray(confirmation)) {
+    return null;
+  }
+  const id = (confirmation as Record<string, unknown>).pendingId;
+  return typeof id === "string" ? id : null;
+}
+
+/**
+ * Mark the card as answered on every chat message that shows it, so the card
+ * never asks again after the app is reopened. Only messages that carry this
+ * card are touched (not the user's photo message beside it).
+ */
 async function stampConfirmationOnChatMessages(params: {
   admin: SupabaseClient;
   userId: string;
@@ -123,39 +275,42 @@ async function stampConfirmationOnChatMessages(params: {
   sourceMessageId?: string | null;
 }): Promise<void> {
   try {
-    const ids = new Set<string>();
-    if (params.messageId) ids.add(params.messageId);
-    if (params.sourceMessageId) ids.add(params.sourceMessageId);
-
-    const stampRow = async (messageId: string, payload: unknown) => {
-      const next = mergeConfirmationStamp(payload, params.status);
-      await params.admin
-        .from("chat_messages")
-        .update({ payload: next as Json })
-        .eq("id", messageId)
-        .eq("user_id", params.userId);
-    };
-
-    if (ids.size > 0) {
-      const { data: rows } = await params.admin
+    const rows = new Map<string, unknown>();
+    const ids = [params.messageId, params.sourceMessageId].filter(
+      (id): id is string => typeof id === "string" && id.length > 0,
+    );
+    if (ids.length > 0) {
+      const { data: linked, error: linkedError } = await params.admin
         .from("chat_messages")
         .select("id, payload")
         .eq("user_id", params.userId)
-        .in("id", [...ids]);
-      for (const row of rows ?? []) {
-        if (row?.id) await stampRow(String(row.id), row.payload);
+        .in("id", ids);
+      if (linkedError) throw new Error(linkedError.message);
+      for (const row of linked ?? []) {
+        if (row?.id && cardPendingId(row.payload) === params.pendingId) {
+          rows.set(String(row.id), row.payload);
+        }
       }
-      if ((rows?.length ?? 0) > 0) return;
     }
-
-    const { data: matched } = await params.admin
+    const { data: matched, error: matchError } = await params.admin
       .from("chat_messages")
       .select("id, payload")
       .eq("user_id", params.userId)
       .eq("payload->confirmation->>pendingId", params.pendingId)
       .limit(8);
+    if (matchError) throw new Error(matchError.message);
     for (const row of matched ?? []) {
-      if (row?.id) await stampRow(String(row.id), row.payload);
+      if (row?.id) rows.set(String(row.id), row.payload);
+    }
+
+    for (const [messageId, payload] of rows) {
+      const next = mergeConfirmationStamp(payload, params.status);
+      const { error: updateError } = await params.admin
+        .from("chat_messages")
+        .update({ payload: next as Json })
+        .eq("id", messageId)
+        .eq("user_id", params.userId);
+      if (updateError) throw new Error(updateError.message);
     }
   } catch (error) {
     logger.warn("[analytics-confirmation] failed to stamp chat payload", {
@@ -213,7 +368,32 @@ export async function confirmPendingAnalytics(
     return;
   }
 
-  await writeConfirmAnalyticsPending(userId, pendingId);
+  try {
+    await writeConfirmAnalyticsPending(userId, pendingId);
+  } catch (error) {
+    // Two answers at once (button and a typed "evet", or two devices): the
+    // other one saved it first. That is a success, not "not found".
+    if (!(error instanceof ApiError) || error.code !== "NOT_FOUND") throw error;
+    const { data: after } = await admin
+      .from("analytics_pending_confirmations")
+      .select("status")
+      .eq("id", pendingId)
+      .eq("user_id", userId)
+      .maybeSingle();
+    if (after?.status === "rejected") {
+      throw new ApiError("CONFLICT", "This card was skipped.", { reason: "rejected" });
+    }
+    if (after?.status !== "confirmed") throw error;
+    await stampConfirmationOnChatMessages({
+      admin,
+      userId,
+      pendingId,
+      status: "confirmed",
+      messageId: pending.message_id,
+      sourceMessageId: pending.source_message_id,
+    });
+    return;
+  }
   await stampConfirmationOnChatMessages({
     admin,
     userId,
