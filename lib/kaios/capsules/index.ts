@@ -5,6 +5,7 @@
 
 import { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
 import { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
+import { TEXTING_CAPSULE } from "@/lib/kaios/capsules/texting";
 import { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 import {
   LOCALIZATION_CAPSULE,
@@ -23,6 +24,7 @@ import {
 
 export { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
 export { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
+export { TEXTING_CAPSULE } from "@/lib/kaios/capsules/texting";
 export { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 export {
   LOCALIZATION_CAPSULE,
@@ -35,6 +37,7 @@ export {
   ALEX_MOTIVATION,
   ALEX_PROGRESSION,
   ALEX_SAFETY,
+  ALEX_EXAMPLES,
   selectAlexCapsules,
 } from "@/lib/kaios/capsules/alex";
 export {
@@ -45,6 +48,7 @@ export {
   MAYA_HYDRATION,
   MAYA_PROFILE,
   MAYA_SAFETY,
+  MAYA_EXAMPLES,
   selectMayaCapsules,
 } from "@/lib/kaios/capsules/maya";
 export {
@@ -53,6 +57,7 @@ export {
   LEO_SCORING,
   LEO_TREND,
   LEO_POSTURE,
+  LEO_EXAMPLES,
   selectLeoCapsules,
 } from "@/lib/kaios/capsules/leo";
 export {
@@ -64,6 +69,7 @@ export {
   KAI_MODE_CONTINUATION,
   KAI_MODE_RESISTANCE,
   KAI_RITUALS,
+  KAI_EXAMPLES,
   selectKaiCapsules,
 } from "@/lib/kaios/capsules/kai";
 export {
@@ -249,7 +255,13 @@ export function loadCoachCapsules(
   task: string,
   locale?: string,
 ): string[] {
-  const shared = [SAFETY_CAPSULE, CORE_CAPSULE, COACH_RULES_CAPSULE, LOCALIZATION_CAPSULE];
+  const shared = [
+    SAFETY_CAPSULE,
+    CORE_CAPSULE,
+    COACH_RULES_CAPSULE,
+    TEXTING_CAPSULE,
+    LOCALIZATION_CAPSULE,
+  ];
   if (locale) shared.push(getLocalePack(locale));
 
   switch (coach) {

@@ -5,6 +5,12 @@ import {
   ALEX_PROGRESSION,
   MAYA_PROFILE,
   KAI_RITUALS,
+  TEXTING_CAPSULE,
+  ALEX_EXAMPLES,
+  MAYA_EXAMPLES,
+  KAI_EXAMPLES,
+  LEO_EXAMPLES,
+  selectCacheStableCapsules,
   SAFETY_CAPSULE,
   LOCALIZATION_CAPSULE,
   ALEX_CORE,
@@ -47,6 +53,11 @@ const JOINED_CORE_NAMES = new Set([
 const ALL_CAPSULES: Array<[string, string]> = [
   ["CORE_CAPSULE", CORE_CAPSULE],
   ["COACH_RULES_CAPSULE", COACH_RULES_CAPSULE],
+  ["TEXTING_CAPSULE", TEXTING_CAPSULE],
+  ["ALEX_EXAMPLES", ALEX_EXAMPLES],
+  ["MAYA_EXAMPLES", MAYA_EXAMPLES],
+  ["KAI_EXAMPLES", KAI_EXAMPLES],
+  ["LEO_EXAMPLES", LEO_EXAMPLES],
   ["SAFETY_CAPSULE", SAFETY_CAPSULE],
   ["LOCALIZATION_CAPSULE", LOCALIZATION_CAPSULE],
   ["ALEX_CORE", ALEX_CORE],
@@ -170,6 +181,17 @@ describe("KAIOS capsules", () => {
     expect(KAI_RITUALS).toContain("one playful objection");
     expect(KAI_RITUALS).toMatch(/soft_only.*under_18/);
     expect(KAI_RITUALS).toMatch(/never: guilt or abandonment words/);
+    expect(TEXTING_CAPSULE).toContain("react_first");
+    expect(TEXTING_CAPSULE).toContain("Harika soru");
+    for (const [coach, examples] of [
+      ["alex", ALEX_EXAMPLES],
+      ["maya", MAYA_EXAMPLES],
+      ["kai", KAI_EXAMPLES],
+      ["leo", LEO_EXAMPLES],
+    ] as const) {
+      expect(examples).toContain("never copy the wording");
+      expect(selectCacheStableCapsules(coach)).toContain(examples);
+    }
     expect(ALEX_CORE).toContain("teammate_work");
     expect(MAYA_MEAL_PLANNING).toContain("calorie_goal");
     expect(MAYA_MEAL_PLANNING).toContain("alex_last_plan");

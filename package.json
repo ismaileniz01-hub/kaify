@@ -24,6 +24,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:db": "vitest run --config vitest.db.config.ts",
+    "eval:coaches": "vitest run --config vitest.eval.config.ts",
     "db:reset:verify": "node scripts/ops/verify-clean-db-reset.mjs",
     "db:start": "npx supabase start",
     "test:e2e": "playwright test",
