@@ -33,6 +33,7 @@ export {
   ALEX_FORM,
   ALEX_PROGRAMMING,
   ALEX_MOTIVATION,
+  ALEX_PROGRESSION,
   ALEX_SAFETY,
   selectAlexCapsules,
 } from "@/lib/kaios/capsules/alex";

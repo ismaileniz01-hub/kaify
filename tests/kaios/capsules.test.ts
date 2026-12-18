@@ -1,6 +1,9 @@
 ﻿import { describe, expect, it } from "vitest";
 import {
   CORE_CAPSULE,
+  COACH_RULES_CAPSULE,
+  ALEX_PROGRESSION,
+  MAYA_PROFILE,
   SAFETY_CAPSULE,
   LOCALIZATION_CAPSULE,
   ALEX_CORE,
@@ -42,6 +45,7 @@ const JOINED_CORE_NAMES = new Set([
 
 const ALL_CAPSULES: Array<[string, string]> = [
   ["CORE_CAPSULE", CORE_CAPSULE],
+  ["COACH_RULES_CAPSULE", COACH_RULES_CAPSULE],
   ["SAFETY_CAPSULE", SAFETY_CAPSULE],
   ["LOCALIZATION_CAPSULE", LOCALIZATION_CAPSULE],
   ["ALEX_CORE", ALEX_CORE],
@@ -49,12 +53,14 @@ const ALL_CAPSULES: Array<[string, string]> = [
   ["ALEX_PROGRAMMING", ALEX_PROGRAMMING],
   ["ALEX_MOTIVATION", ALEX_MOTIVATION],
   ["ALEX_SAFETY", ALEX_SAFETY],
+  ["ALEX_PROGRESSION", ALEX_PROGRESSION],
   ["MAYA_CORE", MAYA_CORE],
   ["MAYA_FOOD_LOG", MAYA_FOOD_LOG],
   ["MAYA_FOOD_ANALYSIS", MAYA_FOOD_ANALYSIS],
   ["MAYA_MEAL_PLANNING", MAYA_MEAL_PLANNING],
   ["MAYA_HYDRATION", MAYA_HYDRATION],
   ["MAYA_SAFETY", MAYA_SAFETY],
+  ["MAYA_PROFILE", MAYA_PROFILE],
   ["LEO_CORE", LEO_CORE],
   ["LEO_IMAGE_QUALITY", LEO_IMAGE_QUALITY],
   ["LEO_SCORING", LEO_SCORING],
@@ -150,8 +156,15 @@ describe("KAIOS capsules", () => {
     expect(ALEX_PROGRAMMING).toContain("spoken_program");
     expect(ALEX_PROGRAMMING).toContain("leo_lagging");
     expect(ALEX_PROGRAMMING).toContain("maya_fuel");
-    expect(ALEX_PROGRAMMING).toMatch(/30 min Zone 2 cardio/);
-    expect(ALEX_CORE).toMatch(/30 min Zone 2 cardio/);
+    expect(ALEX_PROGRAMMING).toMatch(/2 cardio sessions a week/);
+    expect(ALEX_PROGRAMMING).not.toMatch(/Zone 2/);
+    expect(ALEX_CORE).toContain("no_punishment_training");
+    expect(ALEX_PROGRESSION).toContain(
+      'last_workout_note: alex_last_workout may be compact JSON the app measured (d date, min minutes, sets done/planned, ex "name setsxreps@kg clean% fix:mistake", skip, swap); next time open with its one most useful fact in plain words, cue the fix, add load only where clean is 85+ and sets are complete; never recite the JSON or codes',
+    );
+    expect(COACH_RULES_CAPSULE).toContain("never claim to be human");
+    expect(SAFETY_CAPSULE).toContain("eating_disorder_signs");
+    expect(CORE_CAPSULE).not.toContain("never_claim_ai_bot_model");
     expect(ALEX_CORE).toContain("teammate_work");
     expect(MAYA_MEAL_PLANNING).toContain("calorie_goal");
     expect(MAYA_MEAL_PLANNING).toContain("alex_last_plan");
