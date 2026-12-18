@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  loseWeightDeficitKcal,
   recommendOnboardingNutrition,
   type OnboardingNutritionInput,
 } from "@/lib/nutrition/onboarding-recommendation";
@@ -57,7 +58,7 @@ describe("onboarding nutrition recommendation", () => {
 
   it("derives the goal-adjusted target from returned maintenance", () => {
     expect(calories({ primaryGoal: "lose_weight" })).toBe(
-      Math.round(maintenance() * 0.85),
+      maintenance() - loseWeightDeficitKcal(maintenance()),
     );
     expect(calories({ primaryGoal: "stay_fit" })).toBe(maintenance());
     expect(calories({ primaryGoal: "build_muscle" })).toBe(
@@ -145,5 +146,26 @@ describe("K-031: calorie plan safety and personal macros", () => {
       const kcal = r.proteinGoalG * 4 + r.carbsGoalG * 4 + r.fatGoalG * 9;
       expect(Math.abs(kcal - r.calorieTarget)).toBeLessThan(r.calorieTarget * 0.08);
     }
+  });
+
+  it("weight loss deficit is about 20% of maintenance, kept between 350 and 600 kcal", () => {
+    expect(loseWeightDeficitKcal(1500)).toBe(350);
+    expect(loseWeightDeficitKcal(2250)).toBe(450);
+    expect(loseWeightDeficitKcal(4000)).toBe(600);
+    for (const patch of [
+      { gender: "female" as const, heightCm: 160, weightKg: 70, activityLevel: "sedentary" as const },
+      { weightKg: 110, activityLevel: "very_active" as const },
+      {},
+    ]) {
+      const r = rec({ ...patch, primaryGoal: "lose_weight" });
+      const gap = r.maintenanceCalories - r.calorieTarget;
+      expect(gap).toBeGreaterThan(0);
+      expect(gap).toBeLessThanOrEqual(600);
+    }
+  });
+
+  it("under 18 gets protein at about 1.5 g/kg", () => {
+    const r = rec({ birthDate: "2010-03-01", weightKg: 60, primaryGoal: "build_muscle" });
+    expect(r.proteinGoalG).toBe(90);
   });
 });

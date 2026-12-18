@@ -54,14 +54,34 @@ const LIFESTYLE_MULTIPLIER: Record<ActivityLevel, number> = {
   athlete: 1.52,
 };
 
-/** Goal adjustments are conservative percentages applied after maintenance. */
+/**
+ * Goal adjustments are conservative percentages applied after maintenance.
+ * lose_weight is replaced by the fixed-range deficit below; its multiplier only
+ * marks it as a deficit goal.
+ */
 const GOAL_MULTIPLIER: Record<PrimaryGoal, number> = {
-  lose_weight: 0.85,
+  lose_weight: 0.8,
   build_muscle: 1.1,
   recomposition: 0.95,
   stay_fit: 1,
   endurance: 1.05,
 };
+
+/**
+ * Weight loss: about 20% of maintenance, rounded to 50 kcal and kept between
+ * 350 and 600 kcal a day (product decision, Dec 18 2026). Floors below still apply.
+ */
+export const LOSE_WEIGHT_DEFICIT_SHARE = 0.2;
+export const LOSE_WEIGHT_DEFICIT_MIN_KCAL = 350;
+export const LOSE_WEIGHT_DEFICIT_MAX_KCAL = 600;
+
+export function loseWeightDeficitKcal(maintenanceCalories: number): number {
+  const raw = Math.round((maintenanceCalories * LOSE_WEIGHT_DEFICIT_SHARE) / 50) * 50;
+  return Math.min(
+    LOSE_WEIGHT_DEFICIT_MAX_KCAL,
+    Math.max(LOSE_WEIGHT_DEFICIT_MIN_KCAL, raw),
+  );
+}
 
 export const ONBOARDING_CALORIE_MIN = 800;
 export const ONBOARDING_CALORIE_MAX = 6000;
@@ -87,6 +107,8 @@ const PROTEIN_G_PER_KG: Record<PrimaryGoal, number> = {
   stay_fit: 1.4,
   endurance: 1.4,
 };
+/** Under 18: no deficit, and a moderate protein target for growth. */
+const MINOR_PROTEIN_G_PER_KG = 1.5;
 const FAT_SHARE = 0.27;
 const MIN_FAT_G_PER_KG = 0.6;
 const MIN_CARBS_G = 50;
@@ -95,10 +117,12 @@ export function macroGoalsFor(
   calorieTarget: number,
   weightKg: number,
   goal: PrimaryGoal,
+  options: { minor?: boolean } = {},
 ): { proteinGoalG: number; carbsGoalG: number; fatGoalG: number } {
+  const perKg = options.minor ? MINOR_PROTEIN_G_PER_KG : PROTEIN_G_PER_KG[goal];
   const protein = Math.min(
     220,
-    Math.round(weightKg * PROTEIN_G_PER_KG[goal]),
+    Math.round(weightKg * perKg),
     Math.round((calorieTarget * 0.35) / 4),
   );
   const fat = Math.max(
@@ -156,7 +180,11 @@ export function recommendOnboardingNutrition(
           ? "underweight"
           : null
       : null;
-  let target = Math.round(maintenanceCalories * (deficitBlocked ? 1 : multiplier));
+  let target = deficitBlocked
+    ? maintenanceCalories
+    : input.primaryGoal === "lose_weight"
+      ? maintenanceCalories - loseWeightDeficitKcal(maintenanceCalories)
+      : Math.round(maintenanceCalories * multiplier);
   if (target < maintenanceCalories) {
     const floor = Math.max(DEFICIT_FLOOR_KCAL[input.gender], Math.round(bmr));
     target = Math.max(target, Math.min(floor, maintenanceCalories));
@@ -169,7 +197,9 @@ export function recommendOnboardingNutrition(
   return {
     maintenanceCalories,
     calorieTarget,
-    ...macroGoalsFor(calorieTarget, input.weightKg, input.primaryGoal),
+    ...macroGoalsFor(calorieTarget, input.weightKg, input.primaryGoal, {
+      minor: age < ADULT_AGE,
+    }),
     deficitBlocked,
     // Existing goals API requires at least one; zero training days maps to a
     // sensible weekly movement/check-in target without changing that contract.
