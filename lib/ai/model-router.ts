@@ -148,7 +148,7 @@ function readOnce(
     return generateGeminiJson({
       ...request,
       temperature: 0.2,
-      ...(second ? { thinkingLevel: "LOW" as const } : {}),
+      ...(second ? { thinkingLevel: "MINIMAL" as const } : {}),
     });
   }
   // First look uses the configured effort (high); the second look is quicker.

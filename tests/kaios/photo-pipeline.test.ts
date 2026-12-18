@@ -142,7 +142,7 @@ describe("photo pipeline provider calls", () => {
     expect(result.visionCalls).toBe(2);
     expect(generateClaudeJson).not.toHaveBeenCalled();
     const retry = generateGeminiJson.mock.calls[1][0] as { thinkingLevel?: string };
-    expect(retry.thinkingLevel).toBe("LOW");
+    expect(retry.thinkingLevel).toBe("MINIMAL");
   });
 
   it("picks the photo reader", () => {

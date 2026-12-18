@@ -50,14 +50,15 @@ export function isAllowedGeminiModel(model: string): model is GeminiAllowedModel
 }
 
 /**
- * Thinking depth for vision JSON. MEDIUM is the product contract
- * (quality over min-latency). Gemini 3 maps this to `thinkingLevel`;
+ * Thinking depth for vision JSON. LOW is the product contract: Gemini 3
+ * thinking tokens share maxOutputTokens with the JSON and add latency, and
+ * MEDIUM caused empty candidates in Aug 2026. Gemini 3 maps this to `thinkingLevel`;
  * Gemini 2.5 Flash maps it to `thinkingBudget`. Override only via
  * GEMINI_THINKING_LEVEL if the value is in GEMINI_THINKING_LEVELS.
  */
 export const GEMINI_THINKING_LEVELS = ["MINIMAL", "LOW", "MEDIUM", "HIGH"] as const;
 export type GeminiThinkingLevel = (typeof GEMINI_THINKING_LEVELS)[number];
-export const GEMINI_DEFAULT_THINKING_LEVEL: GeminiThinkingLevel = "MEDIUM";
+export const GEMINI_DEFAULT_THINKING_LEVEL: GeminiThinkingLevel = "LOW";
 
 /**
  * Gemini 2.5 Flash thinks by default (budget 8192). Vision JSON must keep
