@@ -226,7 +226,7 @@ function structuredSystemHint(intent: Intent): string {
       '", "data":{}, "ui":{}, "actions":[] }',
     "Omit unused fields. message is localized natural coach speech.",
     intent === "programming"
-      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. If USER_CONTEXT primary_goal is lose_weight or recomposition, put exactly 2 cardio sessions in the week (HIIT or steady, user's pick; not the day before a leg day) and say the daily step goal.'
+      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. If USER_CONTEXT primary_goal is lose_weight or recomposition, put exactly 2 cardio sessions in the week (HIIT or steady, the user picks; not the day before a leg day) and say the daily step goal.'
       : "The spoken message must still contain the user-facing plan (meals, numbers, days). data/ui is a card extra, never a substitute for the message.",
     "No generic closing. Answer directly.",
     actionTruthHintForPrompt(),

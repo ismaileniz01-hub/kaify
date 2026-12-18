@@ -5,8 +5,9 @@ import {
   weeklyCardioExercise,
   withWeeklyCardio,
 } from "@/lib/kaios/alex/weekly-cardio";
+import type { PlanDay } from "@/lib/kaios/plan-speech";
 
-const FOUR_DAY = [
+const FOUR_DAY: PlanDay[] = [
   {
     dayKey: "Pazartesi",
     focus: "Push",
@@ -32,7 +33,7 @@ const FOUR_DAY = [
   },
 ];
 
-const cardioDays = (days: typeof FOUR_DAY) =>
+const cardioDays = (days: PlanDay[]) =>
   days.filter((day) =>
     (day.exercises ?? []).some((exercise) => /kardiyo|cardio/i.test(exercise.name ?? "")),
   );
