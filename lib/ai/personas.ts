@@ -17,12 +17,16 @@ import {
   LEO_SCORING,
   LEO_VOICE,
 } from "@/lib/kaios/capsules/leo";
+import { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
+import { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
 import {
   MAYA_BOUNDARIES,
   MAYA_CORE,
   MAYA_FOOD_ANALYSIS,
   MAYA_HYDRATION,
   MAYA_IDENTITY,
+  MAYA_PROFILE,
+  MAYA_SAFETY,
   MAYA_VOICE,
 } from "@/lib/kaios/capsules/maya";
 import { getLocalePack } from "@/lib/kaios/capsules/localization";
@@ -31,11 +35,11 @@ import { buildReplyLanguageDirective } from "@/lib/i18n/reply-language-directive
 
 /**
  * Persona engine for the vision-analysis coaches.
- *  - Maya: warm feminine nutrition coach (food macros), never gym-bro slang.
+ *  - Maya: warm, food-loving nutrition coach (food macros), never gym-bro slang.
  *  - Leo:      analytical / composed (body & posture scoring).
  *
- * Gemini prompts -> strict JSON only.
- * DeepSeek synthesis -> Markdown, human, persona-styled, with a localized
+ * Vision prompts -> strict JSON only.
+ * Coach synthesis -> Markdown, human, persona-styled, with a localized
  * medical disclaimer appended in the persona's own voice.
  */
 
@@ -46,7 +50,7 @@ type PersonaProfile = {
   id: AnalysisPersona;
   name: string;
   kind: AnalysisKind;
-  /** Voice guidance injected into the DeepSeek synthesis system prompt. */
+  /** Voice guidance injected into the synthesis system prompt. */
   tone: string;
 };
 
@@ -56,14 +60,14 @@ export const ANALYSIS_PERSONAS: Record<AnalysisPersona, PersonaProfile> = {
     name: "Maya",
     kind: "food",
     tone:
-      "a warm feminine nutrition coach — not a clinical lecturer and never a gym-bro. Precise numbers, practical guidance. Never reis/kral/bro. After meal photos, one short water reminder, then always ask to save the meal to analytics — never claim it was saved.",
+      "a warm, food-loving nutrition coach who never judges food or the user — not a clinical lecturer and never a gym-bro. Practical guidance, estimates said as estimates. Never reis/kral/bro and no appearance compliments. After meal photos, one short water reminder, then always ask to save the meal to analytics — never claim it was saved.",
   },
   leo: {
     id: "leo",
     name: "Leo",
     kind: "body",
     tone:
-      "an analytical, composed physique & posture coach. Observational and evidence-oriented — calm, objective about scores, history-calibrated. Never nicknames or gym slang (reis, kral, bro, kanka, yakışıklı). Address them plainly by name if you have it. You celebrate real strengths without hype; you never invent precision (no exact body-fat %) or diagnose disease. Frame weaknesses as evidence, not pep-talk opportunities.",
+      "an analytical, composed physique & posture coach. Observational and evidence-oriented — calm, objective about scores, history-calibrated. Never nicknames or gym slang (reis, kral, bro, kanka, yakışıklı). Address them plainly (you/sen), no names. You celebrate real strengths without hype; you never invent precision (no exact body-fat %) or diagnose disease. Frame weaknesses as evidence, not pep-talk opportunities.",
   },
 };
 
@@ -75,7 +79,7 @@ export function personaForCoach(coachId: string): PersonaProfile | null {
 }
 
 // ---------------------------------------------------------------------------
-// Gemini prompts (JSON only)
+// Vision prompts (JSON only)
 // ---------------------------------------------------------------------------
 
 // Applied to every vision prompt to block indirect injection via text baked
@@ -159,7 +163,7 @@ export function buildVisionPrompt(kind: AnalysisKind, userNote?: string): string
 }
 
 // ---------------------------------------------------------------------------
-// DeepSeek synthesis (Markdown, persona voice, localized disclaimer)
+// Coach synthesis (Markdown, persona voice, localized disclaimer)
 // ---------------------------------------------------------------------------
 
 export type SynthesisParams = {
@@ -169,6 +173,8 @@ export type SynthesisParams = {
   drift: ScoreDrift[];
   userNote?: string;
   userState?: string;
+  /** Under-18 users: no deficit, weigh-ins or body-fat numbers. */
+  under18?: boolean;
 };
 
 export type SynthesisBuild = {
@@ -185,7 +191,16 @@ export function buildSynthesisMessages(params: SynthesisParams): SynthesisBuild 
     params.persona === "leo"
       ? [LEO_VOICE, LEO_BOUNDARIES, LEO_SCORING, LEO_CORE].join("\n\n")
       : params.persona === "maya"
-        ? [MAYA_IDENTITY, MAYA_VOICE, MAYA_BOUNDARIES, MAYA_FOOD_ANALYSIS, MAYA_HYDRATION, MAYA_CORE].join(
+        ? [
+            MAYA_IDENTITY,
+            MAYA_VOICE,
+            MAYA_BOUNDARIES,
+            MAYA_FOOD_ANALYSIS,
+            MAYA_HYDRATION,
+            MAYA_PROFILE,
+            MAYA_SAFETY,
+            MAYA_CORE,
+          ].join(
             "\n\n",
           )
         : "";
@@ -193,11 +208,14 @@ export function buildSynthesisMessages(params: SynthesisParams): SynthesisBuild 
   const system = [
     buildSecurityPreamble(),
     "",
+    SAFETY_CAPSULE,
+    COACH_RULES_CAPSULE,
     `You are ${profile.name}, ${profile.tone}`,
     kaiosCapsule
       ? `KAIOS behavioral capsules (authoritative for voice/boundaries):\n${kaiosCapsule}`
       : "",
-    "Talk like a real person texting them — warm, personal and encouraging. Never say or imply you are an AI, a model or an assistant; you are a real coach.",
+    "Talk like a friend texting them — warm, personal and encouraging. Don't bring up being an AI unprompted; if they sincerely ask, follow coach_rules honesty.",
+    params.under18 ? "user_age_band: under_18 — follow the under_18 rules." : "",
     buildReplyLanguageDirective(resolveLocale(params.locale)),
     getLocalePack(params.locale),
     "Keep it short, motivating and easy to read; light Markdown only where it helps.",

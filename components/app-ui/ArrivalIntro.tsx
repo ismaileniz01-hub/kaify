@@ -4,7 +4,8 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefO
 import { createPortal } from "react-dom";
 import { canPlaySoundNow, playArrivalLand, playArrivalOpen, prepareSound, sfxEnabled } from "@/lib/sound/ui-sounds";
 
-const STORAGE_KEY = "kaify-arrival-day";
+/** sessionStorage: a fresh launch of the app starts with it empty. */
+const STORAGE_KEY = "kaify-arrival-launch";
 /** The lights land about here; their bells ring with them. */
 const LAND_MS = 520;
 /** Lights circle once they have landed. */
@@ -18,22 +19,17 @@ const DONE_AFTER_OPEN_MS = 1500;
 type Phase = "enter" | "idle" | "open" | "done";
 type Mode = "auto" | "tap";
 
-function todayKey(): string {
-  const now = new Date();
-  return `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
-}
-
 /**
- * True once per calendar day per device, and never under reduced motion.
- * Reading it marks the day as seen, so the intro does not repeat.
+ * True once each time the app is opened, and never under reduced motion.
+ * Reading it marks this launch as seen, so going back to home does not
+ * replay it. (In a browser, each new tab counts as an opening.)
  */
 export function claimArrival(): boolean {
   if (typeof window === "undefined") return false;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
   try {
-    const today = todayKey();
-    if (window.localStorage.getItem(STORAGE_KEY) === today) return false;
-    window.localStorage.setItem(STORAGE_KEY, today);
+    if (window.sessionStorage.getItem(STORAGE_KEY)) return false;
+    window.sessionStorage.setItem(STORAGE_KEY, "1");
     return true;
   } catch {
     return false;
@@ -89,7 +85,7 @@ function irisEnd(): number {
 }
 
 /**
- * The day's first open, as a system coming online. Four coach lights streak
+ * Opening the app, as a system coming online. Four coach lights streak
  * in from the corners and lock on with a target bracket and a digital blip
  * each, a HUD ring draws itself around them and the name decodes. Then the
  * lights spiral into one core, a flare cuts across, and the core opens like

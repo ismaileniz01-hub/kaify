@@ -17,7 +17,7 @@ import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT_TR: LegalDocument = {
   title: "Kullanım Koşulları",
-  subtitle: `Son güncelleme: 28 Kasım 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
+  subtitle: `Son güncelleme: 18 Aralık 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
   intro: `Bu Kullanım Koşulları ("Koşullar"), abonelik tabanlı bir fitness ve wellness teknoloji hizmeti olan Kaify Ai (${LEGAL_URL}) kullanımınız için sizinle ${LEGAL_ENTITY} arasında bağlayıcı bir sözleşme oluşturur. Hesap oluşturarak, kabul ederek veya Kaify Ai'ı kullanarak bu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız Kaify Ai'ı kullanmayın. Bu Türkçe metin kolaylık içindir; zorunlu yerel dil kurallarının geçerli olduğu durumlar dışında İngilizce metin esas alınır.`,
   sections: [
     {
@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (görüntü analizi için Google Gemini ve sohbet koçluğu için DeepSeek gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Google, DeepSeek veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
+          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (sohbet koçluğu için Anthropic ve fotoğraf analizi için Google Gemini gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Anthropic, Google veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
         },
         {
           type: "ul",

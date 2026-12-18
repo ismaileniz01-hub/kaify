@@ -8,7 +8,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { resolveWeightKg } from "@/lib/supabase/profile-compat";
 import { localTodayDate } from "@/lib/date-utils";
 import { parseLocaleNumber } from "@/lib/kaios/nutrition/parse-macros";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
 import {
   previousOffersMealSave,
   type CoachId,
@@ -16,6 +16,7 @@ import {
 import {
   confirmationCardFromPending,
   type AnalyticsDelta,
+  type ChatConfirmationPayload,
 } from "@/lib/analytics/confirmation-payload";
 import type { ActionTruthRecord } from "@/lib/kaios/tools/action-truth";
 import {
@@ -25,12 +26,18 @@ import {
   parseWorkoutCompletion,
   type WorkoutPlanForBurn,
 } from "@/lib/kaios/analytics/workout-log";
+import type { CoachLogSignal } from "@/lib/kaios/analytics/log-marker";
 
 export type ChatLogPatch = {
   summary: string;
   /** K-024: amounts to add on confirm, never a computed daily total. */
   delta: AnalyticsDelta;
   tool: string;
+  /**
+   * A workout that counts once a day: if the "I did this" button or another
+   * card logged today's workout before this card is answered, it adds none.
+   */
+  oncePerDay?: boolean;
 };
 
 export {
@@ -75,8 +82,28 @@ function glassLiters(message: string): number | null {
   return Math.round(count * GLASS_LITERS * 100) / 100;
 }
 
+/**
+ * A short reply that only says "yes, save it" (in the languages most users
+ * write in). "evet kaydet" or "sí, guárdalo" used to miss, so the card was
+ * never saved and kept asking. The coach's ⟦log:yes⟧ marker covers the rest.
+ */
+const CHAT_YES_WORD =
+  "(?:ok(?:ay)?|tamam(?:dır)?|evet|olur|aynen|tabii?|elbette|kesinlikle|kaydet|kaydedelim|kaydedebilirsin|ekle|ekleyelim|ekleyebilirsin|yes|yep|yeah|yup|sure|please|save(?:\\s+it)?|add(?:\\s+it)?|log(?:\\s+it)?|go\\s+ahead|ja|jawohl|gerne|bitte|speichern|oui|d'accord|vas-y|sí|si|claro|vale|guárdalo|sim|pode|salva|да|давай|сохрани|نعم|أجل|lütfen|lutfen|içtim|ictim|içerim|icerim)";
+const CHAT_YES_RE = new RegExp(
+  `^${CHAT_YES_WORD}(?:[\\s,]+${CHAT_YES_WORD}){0,3}[\\s!.?…👍✅]*$`,
+  "iu",
+);
+const CHAT_NO_RE =
+  /^(?:hayır|hayir|yok|gerek\s+yok|istemiyorum|kaydetme|ekleme|no|nope|nah|no\s+thanks|don'?t|nein|non|не\s+надо|нет|لا)[\s!.?…👎❌]*$/iu;
+
 export function looksLikeChatYes(message: string): boolean {
-  return WATER_YES_RE.test(message.trim());
+  const text = message.trim();
+  return WATER_YES_RE.test(text) || CHAT_YES_RE.test(text);
+}
+
+/** A short reply that only says "no, don't save it". */
+export function looksLikeChatNo(message: string): boolean {
+  return CHAT_NO_RE.test(message.trim());
 }
 
 function looksLikeWaterYes(
@@ -157,13 +184,16 @@ export function patchForCoachChatLog(
     sessionKcal?: number | null;
     sessionHint?: string;
     previousAssistant?: string;
+    /** The coach's own log marker; wins over the regex guesses. */
+    modelSignal?: CoachLogSignal | null;
   },
 ): ChatLogPatch | null {
+  const signal = opts?.modelSignal ?? null;
   if (coach === "maya") {
-    const liters = parseHydrationLiters(
-      userMessage,
-      opts?.previousAssistant,
-    );
+    const liters =
+      signal?.kind === "water"
+        ? signal.liters
+        : parseHydrationLiters(userMessage, opts?.previousAssistant);
     if (liters == null) return null;
     return {
       tool: "recordHydration",
@@ -172,15 +202,35 @@ export function patchForCoachChatLog(
     };
   }
   if (coach === "alex") {
-    const workout = parseWorkoutCompletion(userMessage);
+    const workout =
+      signal?.kind === "workout"
+        ? {
+            workoutsCompleted: signal.workouts,
+            caloriesBurned: signal.caloriesBurned,
+            explicitCount: signal.explicitCount,
+          }
+        : parseWorkoutCompletion(userMessage);
     if (!workout) return null;
-    const sessionKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
+    const rawKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
+    const sessionKcal = rawKcal != null && rawKcal >= 50 ? rawKcal : null;
+    // Product decision (Dec 18): one workout a day, whether it came from the
+    // "I did this" button or from Alex, unless they say it is another one.
+    const loggedToday = (opts?.currentWorkouts ?? 0) >= 1 && workout.explicitCount !== true;
+    if (loggedToday) {
+      // Today's workout and its burn are already in: nothing new to ask.
+      if (sessionKcal == null || (opts?.currentBurned ?? 0) > 0) return null;
+      return {
+        tool: "logWorkout",
+        summary: `${sessionKcal} kcal burned (today's workout is already logged)`,
+        delta: { caloriesBurned: sessionKcal },
+      };
+    }
     const delta: AnalyticsDelta = { workoutsCompleted: workout.workoutsCompleted };
-    if (sessionKcal != null && sessionKcal >= 50) {
+    if (sessionKcal != null) {
       delta.caloriesBurned = sessionKcal;
     }
     const summary =
-      sessionKcal != null && sessionKcal >= 50
+      sessionKcal != null
         ? workout.workoutsCompleted > 1
           ? `${workout.workoutsCompleted} workout(s), ${sessionKcal} kcal burned`
           : `1 workout · ${sessionKcal} kcal`
@@ -189,6 +239,7 @@ export function patchForCoachChatLog(
       tool: "logWorkout",
       summary,
       delta,
+      ...(workout.explicitCount === true ? {} : { oncePerDay: true }),
     };
   }
   return null;
@@ -247,14 +298,18 @@ export async function maybeQueueCoachLogConfirmation(input: {
   assistantText?: string;
   previousAssistantMessage?: string;
   alreadyConfirming?: boolean;
+  /** Parsed from the coach's ⟦log:…⟧ marker, if it wrote one. */
+  modelSignal?: CoachLogSignal | null;
 }): Promise<{
-  confirmation?: { pendingId: string; summary: string };
+  confirmation?: ChatConfirmationPayload;
   truths: ActionTruthRecord[];
 }> {
   if (input.alreadyConfirming) return { truths: [] };
   if (input.coach !== "alex" && input.coach !== "maya") return { truths: [] };
+  const modelSignal = input.modelSignal ?? null;
   if (
     input.coach === "alex" &&
+    modelSignal?.kind !== "workout" &&
     !looksLikeWorkoutCompletion(input.userMessage)
   ) {
     return { truths: [] };
@@ -290,45 +345,33 @@ export async function maybeQueueCoachLogConfirmation(input: {
     currentWater,
     sessionKcal,
     previousAssistant: input.previousAssistantMessage,
+    modelSignal,
   });
   if (!spec) return { truths: [] };
 
-  if (spec.tool === "recordHydration") {
-    const pendingPayload = { summary: spec.summary, delta: spec.delta };
-    const pendingId = await createPendingAnalyticsConfirmation({
-      userId: input.userId,
-      coachId: input.coach,
-      source: "chat",
-      payload: pendingPayload,
-    });
-    return {
-      confirmation: confirmationCardFromPending(pendingId, pendingPayload),
-      truths: [
-        {
-          status: "PENDING_CONFIRMATION",
-          tool: spec.tool,
-          message: "Awaiting user confirmation",
-          data: { pendingId, saved: false, ...spec.delta },
-        },
-      ],
-    };
-  }
-
-  const pendingId = await createPendingAnalyticsConfirmation({
+  const pendingPayload = {
+    summary: spec.summary,
+    delta: spec.delta,
+    ...(spec.oncePerDay ? { workoutOncePerDay: true } : {}),
+  };
+  const { pendingId, status } = await createPendingAnalyticsCard({
     userId: input.userId,
     coachId: input.coach,
     source: "chat",
-    payload: { summary: spec.summary, delta: spec.delta },
+    payload: pendingPayload,
   });
+  // The same workout was already saved a moment ago: say so, never ask again.
+  const alreadySaved = status === "confirmed";
 
   return {
-    confirmation: { pendingId, summary: spec.summary },
+    // Full card for water and workouts alike, so it knows its kind.
+    confirmation: confirmationCardFromPending(pendingId, pendingPayload, undefined, status),
     truths: [
       {
-        status: "PENDING_CONFIRMATION",
+        status: alreadySaved ? "SUCCEEDED" : "PENDING_CONFIRMATION",
         tool: spec.tool,
-        message: "Awaiting user confirmation",
-        data: { pendingId, saved: false, ...spec.delta },
+        message: alreadySaved ? "Already saved" : "Awaiting user confirmation",
+        data: { pendingId, saved: alreadySaved, ...spec.delta },
       },
     ],
   };

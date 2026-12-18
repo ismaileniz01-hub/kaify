@@ -48,6 +48,32 @@ All routes use `defineRoute` family ([api-inventory.md](./api-inventory.md)):
 - **admin_get_*** / economy mint RPCs: service_role only (Faz 0 lockdown + JWT guards)
 - **Bootstrap admin**: `20260706150000_bootstrap_first_admin.sql` is a one-shot migration that promotes the earliest profile when no admin exists. Do **not** re-run against production after the first admin exists; never leave a zero-admin state on a multi-tenant DB.
 
+## Field encryption (application layer)
+
+Supabase already encrypts the whole database at rest (AES-256) and in transit (TLS). On top of that,
+the most private text is encrypted by the app before it reaches the database, so a leaked dump or
+backup shows only ciphertext for:
+
+- `chat_messages.content` (every coach chat message)
+- `coaching_memory.summary` and the values of `coaching_memory.key_facts`
+- `user_coaching_state.injury_notes`
+- `profiles.health_conditions`
+
+Details (`lib/security/field-crypto.ts`): AES-256-GCM, a fresh 12-byte IV per value, the field name as
+authenticated data (a value copied into another column does not decrypt), stored as
+`kfe1:<keyId>:<iv>:<tag>:<ciphertext>`. The key is `DATA_ENCRYPTION_KEY` (`k1:` + 32 random bytes in
+base64); old keys go in `DATA_ENCRYPTION_KEYS_PREVIOUS` (decrypt only) when rotating. Without a key,
+text is stored and read as plaintext, so deploy order does not matter. A value that fails to decrypt
+reads as empty and is logged; ciphertext is never shown to a user. Exports (DSAR) are decrypted.
+
+Rows written before the key was set are encrypted by the daily cleanup cron
+(`lib/services/field-encryption-backfill.service.ts`, 15 s per run, idempotent).
+
+**Keep a copy of the key outside the hosting provider.** Text written with a lost key cannot be read again.
+
+Body and meal photos are not stored (only a hash). Profile pictures live in the private `avatars`
+bucket and are served through signed URLs that expire after an hour.
+
 ## Edge / transport
 
 - CSP with per-request nonce; Termly legal embed isolated on `/privacy`, `/terms`, `/cookies`
@@ -66,6 +92,7 @@ All routes use `defineRoute` family ([api-inventory.md](./api-inventory.md)):
 | `ADMIN_HUB_SECRET` | Yes (dedicated HMAC; do not reuse CSRF) |
 | `ADMIN_EMAIL` | Recommended (restricts hub to one operator email) |
 | `CRON_SECRET` | Yes |
+| `DATA_ENCRYPTION_KEY` | Recommended (field encryption; back it up outside hosting) |
 | `SUPABASE_SERVICE_ROLE_KEY` | Yes (server only) |
 | `UPSTASH_REDIS_REST_URL` / `TOKEN` | Yes in production |
 

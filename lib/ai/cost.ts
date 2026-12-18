@@ -2,18 +2,20 @@
  * AI provider pricing — SERVER ONLY.
  *
  * Costs are estimated from env-tunable rates (USD per 1M tokens). Defaults reflect
- * public DeepSeek / Gemini 2.5 Flash list pricing; override in production when
+ * public Claude Haiku 5.5 / Gemini 3.5 Flash-Lite list pricing; override in production when
  * your contract differs.
  */
 
-export type AiProvider = "deepseek" | "gemini";
+export type AiProvider = "anthropic" | "gemini";
 
 export type TokenUsageInput = {
   prompt_tokens?: number;
   completion_tokens?: number;
   total_tokens?: number;
-  /** Prefix-cache hits (DeepSeek) — billed far cheaper than fresh input. */
+  /** Input read from the prompt cache — billed far cheaper than fresh input. */
   prompt_cache_hit_tokens?: number;
+  /** Input written to the prompt cache — billed above fresh input. */
+  prompt_cache_write_tokens?: number;
 };
 
 const MICRO = 1_000_000;
@@ -27,28 +29,32 @@ function envRate(name: string, fallback: number): number {
 
 /** USD per 1M input tokens. */
 export function inputRatePer1M(provider: AiProvider): number {
-  if (provider === "deepseek") {
-    return envRate("AI_COST_DEEPSEEK_INPUT_PER_1M", 0.14);
+  if (provider === "anthropic") {
+    return envRate("AI_COST_CLAUDE_INPUT_PER_1M", 0.1);
   }
   return envRate("AI_COST_GEMINI_INPUT_PER_1M", 0.3);
 }
 
 /** USD per 1M output tokens. */
 export function outputRatePer1M(provider: AiProvider): number {
-  if (provider === "deepseek") {
-    return envRate("AI_COST_DEEPSEEK_OUTPUT_PER_1M", 0.28);
+  if (provider === "anthropic") {
+    return envRate("AI_COST_CLAUDE_OUTPUT_PER_1M", 0.5);
   }
   return envRate("AI_COST_GEMINI_OUTPUT_PER_1M", 2.5);
 }
 
-/**
- * USD per 1M prefix-cache-HIT input tokens. DeepSeek bills cached prefixes at a
- * large discount (~10% of fresh input), so a stable system+history prefix makes
- * repeat turns much cheaper. Other providers fall back to the normal input rate.
- */
+/** USD per 1M input tokens read from the cache (Claude: 10% of fresh input). */
 export function cacheHitRatePer1M(provider: AiProvider): number {
-  if (provider === "deepseek") {
-    return envRate("AI_COST_DEEPSEEK_CACHE_HIT_PER_1M", 0.014);
+  if (provider === "anthropic") {
+    return envRate("AI_COST_CLAUDE_CACHE_HIT_PER_1M", 0.01);
+  }
+  return inputRatePer1M(provider);
+}
+
+/** USD per 1M input tokens written to the cache (Claude: 125% of fresh input). */
+export function cacheWriteRatePer1M(provider: AiProvider): number {
+  if (provider === "anthropic") {
+    return envRate("AI_COST_CLAUDE_CACHE_WRITE_PER_1M", 0.125);
   }
   return inputRatePer1M(provider);
 }
@@ -76,13 +82,18 @@ export function estimateCostMicroUsd(
     completion = total - prompt;
   }
 
-  // Split prompt tokens into cheap cache-hits and full-price fresh tokens.
+  // Split prompt tokens into cache reads, cache writes and fresh input.
   const cacheHit = Math.min(Math.max(usage.prompt_cache_hit_tokens ?? 0, 0), prompt);
-  const freshInput = prompt - cacheHit;
+  const cacheWrite = Math.min(
+    Math.max(usage.prompt_cache_write_tokens ?? 0, 0),
+    prompt - cacheHit,
+  );
+  const freshInput = prompt - cacheHit - cacheWrite;
 
   const inputUsd =
     (freshInput / MICRO) * inputRatePer1M(provider) +
-    (cacheHit / MICRO) * cacheHitRatePer1M(provider);
+    (cacheHit / MICRO) * cacheHitRatePer1M(provider) +
+    (cacheWrite / MICRO) * cacheWriteRatePer1M(provider);
   const outputUsd = (completion / MICRO) * outputRatePer1M(provider);
   const usdMicro = Math.round((inputUsd + outputUsd) * MICRO);
 

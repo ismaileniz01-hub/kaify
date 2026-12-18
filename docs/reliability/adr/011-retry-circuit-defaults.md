@@ -19,6 +19,6 @@ circuit outcome per logical call.
 
 ## Consequences
 
-- AI clients (DeepSeek, Gemini) must not implement separate retry loops
+- AI clients (Claude, Gemini) must not implement separate retry loops
 - New external integrations require a named circuit string (logged in health/admin)
 - Unit tests in `tests/unit/resilience.test.ts` guard defaults

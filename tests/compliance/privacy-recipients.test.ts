@@ -25,7 +25,7 @@ const PROVIDERS: { name: RegExp; usedInCode: () => boolean }[] = [
   { name: /Supabase/, usedInCode: () => "@supabase/supabase-js" in pkg.dependencies },
   { name: /Railway/, usedInCode: () => existsSync(join(ROOT, "railway.json")) },
   { name: /Gemini/, usedInCode: () => existsSync(join(ROOT, "lib/ai/gemini.client.ts")) },
-  { name: /DeepSeek/, usedInCode: () => existsSync(join(ROOT, "lib/ai/deepseek.client.ts")) },
+  { name: /Anthropic/, usedInCode: () => "@anthropic-ai/sdk" in pkg.dependencies },
   { name: /Sentry/, usedInCode: () => "@sentry/nextjs" in pkg.dependencies },
   { name: /Upstash/, usedInCode: () => "@upstash/redis" in pkg.dependencies },
   { name: /Creem/, usedInCode: () => existsSync(join(ROOT, "app/api/webhooks/creem")) },
@@ -54,9 +54,10 @@ describe("privacy policy recipients match the providers in the code (K-064)", ()
     expect(recipients).not.toMatch(/Vercel/);
   });
 
-  it("names China as a transfer destination while DeepSeek is a recipient", () => {
+  it("names DeepSeek and China only as past processing (removed 2026-12)", () => {
+    expect(existsSync(join(ROOT, "lib/ai/deepseek.client.ts"))).toBe(false);
+    expect(recipients).toMatch(/DeepSeek — [^\n]*until December 2026[^\n]*no longer used/);
     const transfers = PRIVACY_DOCUMENT.sections.find((s) => s.id === "transfers");
-    const text = JSON.stringify(transfers);
-    expect(text).toMatch(/China/);
+    expect(JSON.stringify(transfers)).toMatch(/Until December 2026[^.]*China/);
   });
 });

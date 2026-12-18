@@ -1,6 +1,12 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { encryptMessageContent } from "@/lib/security/field-crypto";
 import { resolveLocale } from "@/lib/i18n/dictionary";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
+import {
+  confirmationCardFromPending,
+  type ChatConfirmationPayload,
+  type PendingAnalyticsPayload,
+} from "@/lib/analytics/confirmation-payload";
 import type { Json } from "@/lib/types/database.types";
 
 function buildSummary(patch: Record<string, number>): string {
@@ -18,9 +24,7 @@ function buildSummary(patch: Record<string, number>): string {
 async function attachConfirmationToMessage(params: {
   userId: string;
   coachId: string;
-  pendingId: string;
-  summary: string;
-  patch: Record<string, number>;
+  card: ChatConfirmationPayload;
   attachToMessageId?: string | null;
   sourceMessageId?: string | null;
 }): Promise<{ content: string; messageId: string }> {
@@ -34,22 +38,17 @@ async function attachConfirmationToMessage(params: {
 
   const content =
     locale === "tr"
-      ? `Harika iş! Analiz sayfana şunu eklememi onaylıyor musun? ${params.summary}`
+      ? `Harika iş! Analiz sayfana şunu eklememi onaylıyor musun? ${params.card.summary}`
       : locale === "de"
-        ? `Starke Arbeit! Soll ich das zu deiner Analyse hinzufügen? ${params.summary}`
+        ? `Starke Arbeit! Soll ich das zu deiner Analyse hinzufügen? ${params.card.summary}`
         : locale === "es"
-          ? `¡Buen trabajo! ¿Lo añado a tu analítica? ${params.summary}`
+          ? `¡Buen trabajo! ¿Lo añado a tu analítica? ${params.card.summary}`
           : locale === "ar"
-            ? `عمل رائع! هل أضيف هذا إلى تحليلك؟ ${params.summary}`
-            : `Great work! Should I add this to your analytics? ${params.summary}`;
+            ? `عمل رائع! هل أضيف هذا إلى تحليلك؟ ${params.card.summary}`
+            : `Great work! Should I add this to your analytics? ${params.card.summary}`;
 
-  const confirmationData = {
-    confirmation: {
-      pendingId: params.pendingId,
-      summary: params.summary,
-      patch: params.patch,
-    },
-  };
+  // The whole card, so it opens with its numbers after a reload too.
+  const confirmationData = { confirmation: params.card };
 
   if (params.attachToMessageId) {
     const { data: existing } = await admin
@@ -80,7 +79,7 @@ async function attachConfirmationToMessage(params: {
       thread_type: "direct",
       sender: "coach",
       message_type: "text",
-      content,
+      content: encryptMessageContent(content),
       payload: confirmationData as unknown as Json,
       locale,
     })
@@ -93,6 +92,7 @@ async function attachConfirmationToMessage(params: {
 export type PhotoAnalyticsConfirmation = {
   pendingId: string;
   summary: string;
+  card: ChatConfirmationPayload;
   content: string;
   messageId: string;
 };
@@ -103,7 +103,8 @@ export async function requestPhotoAnalyticsConfirmation(params: {
   meal?: { calories: number; protein: number; carbs: number; fat: number };
   bodyScore?: number;
   attachToMessageId?: string | null;
-  waterLiters?: number;
+  /** Water the user said they drank with the meal; added, never a total. */
+  waterDeltaLiters?: number;
 }): Promise<PhotoAnalyticsConfirmation | null> {
   const summary = params.meal
     ? buildSummary({
@@ -111,7 +112,7 @@ export async function requestPhotoAnalyticsConfirmation(params: {
         proteinG: params.meal.protein,
         carbsG: params.meal.carbs,
         fatG: params.meal.fat,
-        ...(params.waterLiters != null ? { waterLiters: params.waterLiters } : {}),
+        ...(params.waterDeltaLiters != null ? { waterLiters: params.waterDeltaLiters } : {}),
       })
     : params.bodyScore != null
       ? `body score ${params.bodyScore}/100`
@@ -120,37 +121,32 @@ export async function requestPhotoAnalyticsConfirmation(params: {
   if (!summary) return null;
 
   // Meal confirms are additive only — never also send an absolute SET patch
-  // (that double-counted macros: patch then addMeal).
-  const pendingId = await createPendingAnalyticsConfirmation({
+  // (that double-counted macros: patch then addMeal). Water rides as a delta.
+  const payload: PendingAnalyticsPayload = {
+    summary,
+    ...(params.meal ? { meal: params.meal } : {}),
+    ...(params.waterDeltaLiters != null && params.waterDeltaLiters > 0
+      ? { delta: { waterLiters: params.waterDeltaLiters } }
+      : {}),
+  };
+  // The same photo sent again keeps its one card: a saved meal shows as saved
+  // instead of asking again (and being saved twice).
+  const { pendingId, status } = await createPendingAnalyticsCard({
     userId: params.userId,
     coachId: params.coachId,
     source: "photo",
-    payload: {
-      summary,
-      ...(params.meal ? { meal: params.meal } : {}),
-      ...(params.waterLiters != null
-        ? { patch: { waterLiters: params.waterLiters } }
-        : {}),
-    },
+    payload,
     sourceMessageId: params.attachToMessageId ?? null,
   });
+  const card = confirmationCardFromPending(pendingId, payload, undefined, status);
 
   const { content, messageId } = await attachConfirmationToMessage({
     userId: params.userId,
     coachId: params.coachId,
-    pendingId,
-    summary,
-    patch: params.meal
-      ? {
-          caloriesConsumed: params.meal.calories,
-          proteinG: params.meal.protein,
-          carbsG: params.meal.carbs,
-          fatG: params.meal.fat,
-        }
-      : {},
+    card,
     attachToMessageId: params.attachToMessageId,
     sourceMessageId: params.attachToMessageId ?? null,
   });
 
-  return { pendingId, summary, content, messageId };
+  return { pendingId, summary, card, content, messageId };
 }

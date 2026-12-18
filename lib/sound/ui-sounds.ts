@@ -359,6 +359,9 @@ export function claimFirstVisit(page: PageSound): boolean {
 
 const lastPage = new Map<PageSound, number>();
 
+/** Analysis sounds play at about half their original volume (-6 dB). */
+const ANALYTICS_LEVEL = 0.5;
+
 /** Arriving on a page: Messages gets a light two-note chime, Analysis the full one. */
 export function playPageSound(page: PageSound): void {
   const now = Date.now();
@@ -371,15 +374,16 @@ export function playPageSound(page: PageSound): void {
       bell(ctx, out, 1318.51, at + 0.21, 0.06, 1.3);
       return;
     }
-    swell(ctx, out, at, 0.45, 0.06, 300, 5200);
-    [659.25, 830.61, 987.77, 1244.51, 1479.98].forEach((f, i) => bell(ctx, out, f, at + 0.2 + i * 0.07, 0.075, 1.5));
-    pad(ctx, out, E_MAJOR_9, at + 0.3, 0.03, 2.2);
-    bell(ctx, out, 1975.53, at + 0.62, 0.03, 1.4);
+    const k = ANALYTICS_LEVEL;
+    swell(ctx, out, at, 0.45, 0.06 * k, 300, 5200);
+    [659.25, 830.61, 987.77, 1244.51, 1479.98].forEach((f, i) => bell(ctx, out, f, at + 0.2 + i * 0.07, 0.075 * k, 1.5));
+    pad(ctx, out, E_MAJOR_9, at + 0.3, 0.03 * k, 2.2);
+    bell(ctx, out, 1975.53, at + 0.62, 0.03 * k, 1.4);
   });
 }
 
-/** A small glass tick as a card lands; each step of a wave goes a note higher. */
+/** A small glass tick as an Analysis card lands; each step of a wave goes a note higher. */
 export function playCardChime(step: number): void {
   const freq = CARD_STEPS[Math.abs(Math.trunc(step)) % CARD_STEPS.length] ?? CARD_STEPS[0];
-  play((ctx, out, at) => bell(ctx, out, freq, at, 0.035, 0.7));
+  play((ctx, out, at) => bell(ctx, out, freq, at, 0.035 * ANALYTICS_LEVEL, 0.7));
 }

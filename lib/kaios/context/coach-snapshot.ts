@@ -6,6 +6,7 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import { logger } from "@/lib/logger";
+import { decryptMessageRows } from "@/lib/security/field-crypto";
 import {
   extractAlexPlanFocus,
   extractAlexPlanFocusFromSpeech,
@@ -85,7 +86,7 @@ export async function loadCrossCoachSnapshot(userId: string): Promise<string> {
   }
   const physique = compactPhysiqueRows(leoRows.data ?? []);
   if (physique) parts.push(physique);
-  const plan = pickAlexPlanFocus(alexRows.data ?? []);
+  const plan = pickAlexPlanFocus(decryptMessageRows(alexRows.data));
   if (plan) parts.push(plan);
   return parts.join("; ");
 }

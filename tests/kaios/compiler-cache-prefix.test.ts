@@ -2,11 +2,11 @@ import { describe, expect, it } from "vitest";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import {
   compilePrompt,
-  DEEPSEEK_PREFIX_HIT_TARGET,
+  PREFIX_HIT_TARGET,
 } from "@/lib/kaios/compiler/prompt";
 import { selectCacheStableCapsules } from "@/lib/kaios/capsules";
 
-describe("DeepSeek cache-stable prefix", () => {
+describe("cache-stable prefix", () => {
   it("keeps system[0] identical across intent, user state, and the user message", () => {
     const coach = "maya" as const;
     const locale = "tr";
@@ -52,7 +52,7 @@ describe("DeepSeek cache-stable prefix", () => {
       }),
     );
     expect(compiled.cache.hitRatio).toBeGreaterThanOrEqual(
-      DEEPSEEK_PREFIX_HIT_TARGET,
+      PREFIX_HIT_TARGET,
     );
   });
 

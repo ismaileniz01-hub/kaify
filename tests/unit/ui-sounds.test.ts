@@ -2,10 +2,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /** Just enough of Web Audio to count what the sounds schedule. */
 class FakeParam {
+  static peak = 0;
   value = 0;
   setValueAtTime() {}
-  linearRampToValueAtTime() {}
+  linearRampToValueAtTime(_value?: number) {}
   exponentialRampToValueAtTime() {}
+}
+/** A volume control: remembers the loudest level any sound ramps up to. */
+class FakeGain extends FakeParam {
+  override linearRampToValueAtTime(value: number) {
+    FakeParam.peak = Math.max(FakeParam.peak, value);
+  }
 }
 class FakeNode {
   connect<T>(next: T): T {
@@ -38,7 +45,7 @@ class FakeAudioContext {
     return new Promise<void>(() => undefined); // a browser that never lets it start
   }
   createGain() {
-    return Object.assign(new FakeNode(), { gain: new FakeParam() });
+    return Object.assign(new FakeNode(), { gain: new FakeGain() });
   }
   createOscillator() {
     return new FakeSource();
@@ -152,6 +159,21 @@ describe("ui sounds", () => {
     expect(s.claimFirstVisit("messages")).toBe(true);
     session.clear(); // a fresh launch
     expect(s.claimFirstVisit("analytics")).toBe(true);
+  });
+
+  it("keeps Analysis quieter than Messages", async () => {
+    const s = await import("@/lib/sound/ui-sounds");
+    const peakOf = (play: () => void) => {
+      FakeParam.peak = 0;
+      play();
+      return FakeParam.peak;
+    };
+    const messages = peakOf(() => s.playPageSound("messages"));
+    const analytics = peakOf(() => s.playPageSound("analytics"));
+    const card = peakOf(() => s.playCardChime(0));
+    expect(analytics).toBeLessThan(0.05);
+    expect(analytics).toBeLessThan(messages);
+    expect(card).toBeLessThanOrEqual(0.02);
   });
 
   it("plays a page sound once even if the page mounts twice", async () => {

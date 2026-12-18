@@ -8,6 +8,7 @@ import {
 import { cacheGet, cacheSet, cacheDelete } from "@/lib/cache";
 import { createExecutionBudget, runBatchedWithBudget } from "@/lib/cron/execution-budget";
 import { logger } from "@/lib/logger";
+import { runFieldEncryptionBackfill } from "@/lib/services/field-encryption-backfill.service";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -89,6 +90,14 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
       .lt("created_at", stuckCutoff)
       .select("id");
 
+    // Encrypt rows stored before DATA_ENCRYPTION_KEY was set (no-op without a key).
+    const fieldEncryption = await runFieldEncryptionBackfill(admin, 15_000).catch((error) => {
+      logger.warn("cron.cleanup field encryption backfill failed", {
+        error: error instanceof Error ? error.message : "unknown",
+      });
+      return null;
+    });
+
     const payload = {
       ranAt: new Date().toISOString(),
       backup: {
@@ -102,6 +111,7 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
         stuckIdempotencyKeysRecovered: recoveredStuck?.length ?? 0,
         complete: checkpoint.complete,
         resumedFromCursor: Boolean(saved),
+        ...(fieldEncryption?.enabled ? { fieldEncryption } : {}),
       },
     };
 

@@ -1,6 +1,7 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
+import { encryptField } from "@/lib/security/field-crypto";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
@@ -55,7 +56,7 @@ export async function completeOnboarding(
     p_dietary_preference: input.dietaryPreference,
     p_allergies: input.allergies,
     p_disliked_foods: input.dislikedFoods,
-    p_health_conditions: input.healthConditions,
+    p_health_conditions: encryptField(input.healthConditions, "profiles.health_conditions"),
     p_country_code: input.countryCode,
   };
   const persistedTargetArgs = {

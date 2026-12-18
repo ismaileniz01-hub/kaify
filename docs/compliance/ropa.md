@@ -14,8 +14,8 @@ Last updated: 2026-07-05 · Version **2026-07-05** · Compliance Faz 4
 |----|----------|-----------------|---------------|---------|--------------|------------|-----------|----------|
 | P1 | Account & authentication | Email, password hash, session | Users 16+ | Provide service | Contract Art. 6(1)(b) | Supabase Auth, Railway (hosting) | Until deletion | RLS, MFA optional |
 | P2 | Profile & onboarding | Name, gender, height, weight, birth date, locale, bio | Users | Personalization | Contract | Supabase | Until deletion | RLS |
-| P3 | AI coaching chat | Messages, coaching memory, usage metadata | Consenting users | Fitness coaching | **Consent Art. 9** | Google Gemini, DeepSeek, Supabase | 24 months | Consent gate, prompt redaction |
-| P4 | Photo analysis | Body/food images (transient) | Consenting users | AI vision feedback | **Consent Art. 9** | Google Gemini | Not stored as images | Photo consent, no public bucket |
+| P3 | AI coaching chat | Messages, coaching memory, usage metadata | Consenting users | Fitness coaching | **Consent Art. 9** | Anthropic, Google Gemini (backup), Supabase | 24 months | Consent gate, prompt redaction |
+| P4 | Photo analysis | Body/food images (transient) | Consenting users | AI vision feedback | **Consent Art. 9** | Anthropic, Google Gemini (backup) | Not stored as images | Photo consent, no public bucket |
 | P5 | Health metrics | Steps, daily analytics | Users | Progress tracking | Consent / contract | Supabase | 36 months | RLS |
 | P6 | Gamification | Streaks, gems, Kai state, market inventory | Users | Engagement | Contract | Supabase | Until deletion | RLS, ledger append-only |
 | P7 | Push notifications | Device tokens, preferences | Consenting users | Reminders | Consent | FCM, Web Push, Supabase | Until opt-out / deletion | Push consent required |
@@ -50,7 +50,8 @@ DPIA: [dpia-ai-fitness.md](./dpia-ai-fitness.md)
 |-----------|----------|-----------|------------|
 | Supabase | EU (Frankfurt) | EU hosting | No third-country DB transfer |
 | Google Gemini | US | SCC / Google DPA | [transfer-impact-assessment.md](./transfer-impact-assessment.md) |
-| DeepSeek | CN / US API | SCC + supplementary measures | Legal review pending |
+| Anthropic | US | SCC / Anthropic DPA | [transfer-impact-assessment.md](./transfer-impact-assessment.md) |
+| DeepSeek (until 2026-12) | CN / US API | No longer used | — |
 | Railway (hosting), Sentry, Creem, Sender.net | US / global | SCC | Vendor DPAs |
 
 Cross-border signing checklist: [transfer-signing-checklist.md](./transfer-signing-checklist.md)

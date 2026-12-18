@@ -38,7 +38,7 @@ describe("Alex workout completion → analytics patch", () => {
     });
     expect(
       parseWorkoutCompletion("2 antrenman yaptım, 400 kcal yaktım"),
-    ).toEqual({ workoutsCompleted: 2, caloriesBurned: 400 });
+    ).toEqual({ workoutsCompleted: 2, caloriesBurned: 400, explicitCount: true });
   });
 
   it("builds an Alex patch and skips other coaches", () => {
@@ -130,11 +130,33 @@ describe("Maya hydration log → analytics patch", () => {
     });
   });
 
-  it("a second workout adds one, whatever today's count was (K-024)", () => {
+  it("one workout a day: the button and Alex's card count once", () => {
+    // Today's workout and burn are already in: no second card.
     expect(
-      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 3, currentBurned: 900, sessionKcal: 300 })
+      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 1, currentBurned: 300, sessionKcal: 300 }),
+    ).toBeNull();
+    // The button logged the workout without a burn: the card adds only the burn.
+    expect(
+      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 1, currentBurned: 0, sessionKcal: 300 }),
+    ).toMatchObject({ delta: { caloriesBurned: 300 } });
+    expect(
+      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 1, currentBurned: 0, sessionKcal: 300 })
+        ?.delta.workoutsCompleted,
+    ).toBeUndefined();
+    // The first one of the day is checked again when it is confirmed.
+    expect(
+      patchForCoachChatLog("alex", "antrenman bitti", { currentWorkouts: 0 })?.oncePerDay,
+    ).toBe(true);
+  });
+
+  it("a workout they call another one adds one, whatever today's count was (K-024)", () => {
+    expect(
+      patchForCoachChatLog("alex", "bir antrenman daha bitirdim", { currentWorkouts: 3, currentBurned: 900, sessionKcal: 300 })
         ?.delta,
     ).toEqual({ workoutsCompleted: 1, caloriesBurned: 300 });
+    expect(
+      patchForCoachChatLog("alex", "2 antrenman yaptım", { currentWorkouts: 1 })?.delta,
+    ).toEqual({ workoutsCompleted: 2 });
   });
 });
 

@@ -2,8 +2,8 @@
  * KAIOS request orchestrator — single conversational inference for normal turns.
  *
  * Streaming protocol (plan §4):
- * - needs_structure=false → DeepSeek stream → SSE delta* → done envelope
- * - needs_structure=true  → DeepSeek stream (JSON held) → live `message`
+ * - needs_structure=false → model stream → SSE delta* → done envelope
+ * - needs_structure=true  → model stream (JSON held) → live `message`
  *   field deltas → done (+ card from the same envelope)
  *
  * Never calls structured-chat second LLM.
@@ -52,12 +52,23 @@ import {
   prefetchToolKnowledge,
   resolveEquipmentPreference,
 } from "@/lib/kaios/tools/dispatch";
-import { maybeQueueCoachLogConfirmation, looksLikeChatYes } from "@/lib/kaios/analytics/chat-log";
+import { maybeQueueCoachLogConfirmation } from "@/lib/kaios/analytics/chat-log";
+import {
+  answerOpenCardFromChat,
+  closeReofferedCard,
+  truthsFromChatYes,
+} from "@/lib/kaios/analytics/chat-answer";
+import {
+  hideCoachLogMarkers,
+  parseCoachLogMarker,
+  stripCoachLogMarkers,
+  type CoachLogSignal,
+} from "@/lib/kaios/analytics/log-marker";
 import { confirmLatestPendingAnalytics } from "@/lib/services/analytics-confirmation.service";
-import type { PendingAnalyticsPayload } from "@/lib/analytics/confirmation-payload";
+import type { ChatConfirmationPayload } from "@/lib/analytics/confirmation-payload";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
-import { ensureAlexDailyCardio } from "@/lib/kaios/alex/daily-cardio";
+import { ensureAlexWeeklyCardio } from "@/lib/kaios/alex/weekly-cardio";
 import { attachSpokenRichCard } from "@/lib/kaios/cards/spoken-card";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { ensureMayaAlexHandoff } from "@/lib/kaios/maya/alex-handoff";
@@ -78,44 +89,6 @@ import {
 import { logger } from "@/lib/logger";
 import type { SseChunk } from "@/lib/api/sse";
 import type { MessageType } from "@/lib/types/database.types";
-
-function truthsFromChatYes(
-  applied: PendingAnalyticsPayload,
-): ActionTruthRecord[] {
-  const truths: ActionTruthRecord[] = [];
-  if (applied.meal) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "saveMealMacros",
-      message: "Confirmed from chat yes",
-      data: { saved: true, ...applied.meal },
-    });
-  }
-  const waterLiters = Number(
-    applied.patch?.waterLiters ?? applied.patch?.water_liters,
-  );
-  if (Number.isFinite(waterLiters) && waterLiters > 0) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "recordHydration",
-      message: "Confirmed from chat yes",
-      data: { saved: true, waterLiters },
-    });
-  }
-  if (
-    truths.length === 0 &&
-    applied.patch &&
-    Object.keys(applied.patch).length > 0
-  ) {
-    truths.push({
-      status: "SUCCEEDED",
-      tool: "logWorkout",
-      message: "Confirmed from chat yes",
-      data: { saved: true, ...applied.patch },
-    });
-  }
-  return truths;
-}
 
 export type OrchestrateChatInput = {
   userId: string;
@@ -148,6 +121,8 @@ export type OrchestrateResultMeta = {
   actionTruth?: ActionTruthRecord[];
   /** Pending Maya meal confirmation for chat.service UI wiring. */
   confirmation?: { pendingId: string; summary: string };
+  /** Cards this message answered (typed yes/no), so the open card stops asking. */
+  resolvedConfirmations?: Array<{ pendingId: string; status: "confirmed" | "rejected" }>;
 };
 
 function messageTypeForIntent(
@@ -251,7 +226,7 @@ function structuredSystemHint(intent: Intent): string {
       '", "data":{}, "ui":{}, "actions":[] }',
     "Omit unused fields. message is localized natural coach speech.",
     intent === "programming"
-      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. If USER_CONTEXT primary_goal is lose_weight or recomposition, every ui.days item MUST end with 30 min Zone 2 cardio as the last exercise.'
+      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. If USER_CONTEXT primary_goal is lose_weight or recomposition, put exactly 2 cardio sessions in the week (HIIT or steady, the user picks; not the day before a leg day) and say the daily step goal.'
       : "The spoken message must still contain the user-facing plan (meals, numbers, days). data/ui is a card extra, never a substitute for the message.",
     "No generic closing. Answer directly.",
     actionTruthHintForPrompt(),
@@ -337,18 +312,10 @@ export async function* orchestrateCoachChat(
   let envelope: BaseEnvelope;
   let awaitUser = false;
   let actionTruth: ActionTruthRecord[] = [...prefetch.truths];
-  let confirmation:
-    | {
-        pendingId: string;
-        summary: string;
-        calories?: number;
-        protein?: number;
-        carbs?: number;
-        fat?: number;
-        waterLiters?: number;
-      }
-    | undefined;
+  let confirmation: ChatConfirmationPayload | undefined;
   let appliedExistingConfirmation = false;
+  /** Hidden end-of-reply marker: the model saw a finished workout, water or meal. */
+  let logSignal: CoachLogSignal | null = null;
 
   if (!needsStructuredOutput(intent)) {
     modelCallCount = 1;
@@ -409,7 +376,8 @@ export async function* orchestrateCoachChat(
         assistantText = next;
         if (looksLikeJsonStreamPrefix(next)) {
           holdJsonStream = true;
-          const extracted = partialJsonStringField(next, "message");
+          const extractedRaw = partialJsonStringField(next, "message");
+          const extracted = extractedRaw ? hideCoachLogMarkers(extractedRaw) : extractedRaw;
           if (extracted && extracted.length > streamedVisible.length) {
             yield {
               event: "delta",
@@ -419,7 +387,10 @@ export async function* orchestrateCoachChat(
           }
           continue;
         }
-        const visible = visibleStreamDelta(previous, next);
+        const visible = visibleStreamDelta(
+          hideCoachLogMarkers(previous),
+          hideCoachLogMarkers(next),
+        );
         if (visible) {
           yield { event: "delta", data: { content: visible } };
           streamedVisible += visible;
@@ -433,6 +404,8 @@ export async function* orchestrateCoachChat(
     assistantText = coachVisibleMessage(
       scrubModelOutput(assistantText, compiled.canary),
     );
+    logSignal = parseCoachLogMarker(assistantText);
+    assistantText = stripCoachLogMarkers(assistantText);
     if (holdJsonStream && assistantText.length > streamedVisible.length) {
       const rest = assistantText.slice(streamedVisible.length);
       const chunkSize = 48;
@@ -510,7 +483,8 @@ export async function* orchestrateCoachChat(
           break;
         }
         assistantText = next;
-        const extracted = partialJsonStringField(next, "message");
+        const extractedRaw = partialJsonStringField(next, "message");
+        const extracted = extractedRaw ? hideCoachLogMarkers(extractedRaw) : extractedRaw;
         if (extracted && extracted.length > streamedVisible.length) {
           yield {
             event: "delta",
@@ -556,6 +530,12 @@ export async function* orchestrateCoachChat(
       }
     }
 
+    logSignal = parseCoachLogMarker(assistantText);
+    assistantText = stripCoachLogMarkers(assistantText);
+    if (typeof envelope.message === "string") {
+      envelope = { ...envelope, message: stripCoachLogMarkers(envelope.message) };
+    }
+
     if (assistantText.length > streamedVisible.length) {
       const rest = assistantText.slice(streamedVisible.length);
       const chunkSize = 48;
@@ -583,27 +563,39 @@ export async function* orchestrateCoachChat(
     }),
   });
   actionTruth = [...actionTruth, ...post.truths];
-  if (post.confirmation) confirmation = post.confirmation;
 
-  if (
-    !confirmation &&
-    looksLikeChatYes(input.message) &&
-    (input.coachId === "maya" || input.coachId === "alex")
-  ) {
-    try {
-      const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
-      if (applied) {
-        appliedExistingConfirmation = true;
-        actionTruth = [...actionTruth, ...truthsFromChatYes(applied)];
-      }
-    } catch (error) {
-      logger.warn("[orchestrator] chat-yes confirmation failed", {
-        error: error instanceof Error ? error.message : "unknown",
-      });
+  // A typed answer to the coach's open card ("evet", "hayır", or the coach's
+  // own ⟦log:yes⟧ / ⟦log:no⟧) answers THAT card before any new card opens.
+  const answer = await answerOpenCardFromChat({
+    userId: input.userId,
+    coachId: input.coachId,
+    message: input.message,
+    logSignal,
+  });
+  const chatAnswer = answer.chatAnswer;
+  const resolvedConfirmations = answer.resolved;
+  const answeredAlready = answer.answeredAlready;
+  if (answer.applied) appliedExistingConfirmation = true;
+  actionTruth = [...actionTruth, ...answer.truths];
+  if (post.confirmation) {
+    if (resolvedConfirmations.length > 0) {
+      actionTruth = await closeReofferedCard(
+        input.userId,
+        post.confirmation.pendingId,
+        resolvedConfirmations,
+        actionTruth,
+      );
+    } else {
+      confirmation = post.confirmation;
     }
   }
 
-  if (!confirmation && !appliedExistingConfirmation && assistantText.trim().length > 0) {
+  if (
+    !confirmation &&
+    !appliedExistingConfirmation &&
+    !answeredAlready &&
+    assistantText.trim().length > 0
+  ) {
     const foodLog = await maybeQueueMayaFoodLogConfirmation({
       userId: input.userId,
       coach: input.coachId,
@@ -613,13 +605,14 @@ export async function* orchestrateCoachChat(
       envelopeData: envelope.data,
       envelopeUi: envelope.ui,
       previousAssistantText: previousAssistant,
+      modelSaysMeal: logSignal?.kind === "meal",
     });
     actionTruth = [...actionTruth, ...foodLog.truths];
     if (foodLog.confirmation) confirmation = foodLog.confirmation;
 
     if (
       confirmation &&
-      looksLikeChatYes(input.message) &&
+      chatAnswer === "yes" &&
       input.coachId === "maya" &&
       previousOffersMealSave(previousAssistant)
     ) {
@@ -627,6 +620,10 @@ export async function* orchestrateCoachChat(
         const applied = await confirmLatestPendingAnalytics(input.userId, input.coachId);
         if (applied) {
           appliedExistingConfirmation = true;
+          const reconstructedId = confirmation?.pendingId;
+          if (reconstructedId) {
+            resolvedConfirmations.push({ pendingId: reconstructedId, status: "confirmed" });
+          }
           confirmation = undefined;
           actionTruth = [
             ...actionTruth.filter((t) => t.status !== "PENDING_CONFIRMATION"),
@@ -656,6 +653,7 @@ export async function* orchestrateCoachChat(
       assistantText,
       previousAssistantMessage: previousAssistant,
       alreadyConfirming: Boolean(confirmation),
+      modelSignal: logSignal,
     });
     actionTruth = [...actionTruth, ...coachLog.truths];
     if (coachLog.confirmation) confirmation = coachLog.confirmation;
@@ -730,7 +728,7 @@ export async function* orchestrateCoachChat(
     ui: envelope.ui,
     data: envelope.data,
   });
-  envelope = ensureAlexDailyCardio({
+  envelope = ensureAlexWeeklyCardio({
     coachId: input.coachId,
     intent,
     locale: input.locale,
@@ -822,17 +820,10 @@ export async function* orchestrateCoachChat(
   if (confirmation && payload) {
     payload = {
       ...payload,
-      confirmation: {
-        pendingId: confirmation.pendingId,
-        summary: confirmation.summary,
-        ...(confirmation.calories != null ? { calories: confirmation.calories } : {}),
-        ...(confirmation.protein != null ? { protein: confirmation.protein } : {}),
-        ...(confirmation.carbs != null ? { carbs: confirmation.carbs } : {}),
-        ...(confirmation.fat != null ? { fat: confirmation.fat } : {}),
-        ...(confirmation.waterLiters != null
-          ? { waterLiters: confirmation.waterLiters }
-          : {}),
-      },
+      // Whole card: kind and numbers, so the right boxes show after a reload.
+      confirmation: Object.fromEntries(
+        Object.entries(confirmation).filter(([, value]) => value !== undefined),
+      ),
       saved: false,
     };
   }
@@ -853,5 +844,6 @@ export async function* orchestrateCoachChat(
     finishReason: streamFinishReason,
     actionTruth,
     confirmation,
+    ...(resolvedConfirmations.length > 0 ? { resolvedConfirmations } : {}),
   };
 }

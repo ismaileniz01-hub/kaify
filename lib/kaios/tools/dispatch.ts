@@ -10,8 +10,12 @@ import {
   type Intent,
 } from "@/lib/kaios/routing/intent";
 import { extractMealMacrosFromCoachText, extractMealMacrosFromRecord } from "@/lib/kaios/nutrition/parse-macros";
-import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
-import { confirmationCardFromPending } from "@/lib/analytics/confirmation-payload";
+import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
+import {
+  confirmationCardFromPending,
+  normalizeConfirmationCard,
+  type ChatConfirmationPayload,
+} from "@/lib/analytics/confirmation-payload";
 import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
 import {
   executeTool,
@@ -66,15 +70,8 @@ export function equipmentCatalogCandidates(
 export type DispatchResult = {
   truths: ActionTruthRecord[];
   toolResults: Array<{ name: ToolName; result: ToolResult }>;
-  /** Pending meal confirmation for UI card. */
-  confirmation?: {
-    pendingId: string;
-    summary: string;
-    calories?: number;
-    protein?: number;
-    carbs?: number;
-    fat?: number;
-  };
+  /** Pending analytics confirmation for the UI card. */
+  confirmation?: ChatConfirmationPayload;
   /** Knowledge lines to inject before model (prefetch). */
   knowledgeLines: string[];
 };
@@ -419,9 +416,10 @@ export async function dispatchPostModelTools(input: {
     const data = result.data as {
       pendingId?: string;
       message?: string;
+      card?: unknown;
     };
     if (typeof data.pendingId === "string") {
-      out.confirmation = {
+      out.confirmation = normalizeConfirmationCard(data.card) ?? {
         pendingId: data.pendingId,
         summary:
           typeof data.message === "string"
@@ -446,6 +444,8 @@ export function macrosForMayaFoodLogConfirm(input: {
   envelopeData?: unknown;
   envelopeUi?: unknown;
   previousAssistantText?: string;
+  /** The coach wrote ⟦log:meal⟧: it judged the user ate this. */
+  modelSaysMeal?: boolean;
 }): ReturnType<typeof extractMealMacrosFromCoachText> {
   if (input.alreadyConfirming) return null;
   if (input.coach !== "maya") return null;
@@ -453,7 +453,13 @@ export function macrosForMayaFoodLogConfirm(input: {
     input.userMessage,
     input.previousAssistantText,
   );
-  if (!looksLikeFoodConsumption(input.userMessage) && !followUp) return null;
+  if (
+    !input.modelSaysMeal &&
+    !looksLikeFoodConsumption(input.userMessage) &&
+    !followUp
+  ) {
+    return null;
+  }
   return (
     extractMealMacrosFromCoachText(input.assistantText) ??
     extractMealMacrosFromCoachText(input.userMessage) ??
@@ -479,6 +485,7 @@ export async function maybeQueueMayaFoodLogConfirmation(input: {
   envelopeUi?: unknown;
   currentWaterLiters?: number;
   previousAssistantText?: string;
+  modelSaysMeal?: boolean;
 }): Promise<DispatchResult> {
   const out: DispatchResult = { truths: [], toolResults: [], knowledgeLines: [] };
   const macros = macrosForMayaFoodLogConfirm(input);
@@ -496,20 +503,22 @@ export async function maybeQueueMayaFoodLogConfirmation(input: {
       meal: macros,
       ...(waterThisTurn != null ? { delta: { waterLiters: waterThisTurn } } : {}),
     };
-    const pendingId = await createPendingAnalyticsConfirmation({
+    const { pendingId, status } = await createPendingAnalyticsCard({
       userId: input.userId,
       coachId: "maya",
       source: "chat",
       payload: pendingPayload,
     });
-    out.confirmation = confirmationCardFromPending(pendingId, pendingPayload);
+    // Same meal already saved: show it as saved, never ask again.
+    const alreadySaved = status === "confirmed";
+    out.confirmation = confirmationCardFromPending(pendingId, pendingPayload, undefined, status);
     out.truths.push({
-      status: "PENDING_CONFIRMATION",
+      status: alreadySaved ? "SUCCEEDED" : "PENDING_CONFIRMATION",
       tool: "saveMealMacros",
-      message: "Awaiting user confirmation",
+      message: alreadySaved ? "Already saved" : "Awaiting user confirmation",
       data: {
         pendingId,
-        saved: false,
+        saved: alreadySaved,
         ...macros,
         ...(waterThisTurn != null ? { waterLiters: waterThisTurn } : {}),
       },

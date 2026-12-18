@@ -1,9 +1,9 @@
 import { z } from "zod";
 
 /**
- * Technical analysis contract (Gemini output) + image input validation.
+ * Technical analysis contract (vision model output) + image input validation.
  *
- * Gemini returns ONLY JSON matching `technicalAnalysisSchema`. Only VISIBLE
+ * The vision model returns ONLY JSON matching `technicalAnalysisSchema`. Only VISIBLE
  * muscle groups are scored; non-visible groups are omitted entirely.
  */
 
@@ -52,7 +52,7 @@ export const foodAnalysisSchema = z.object({
 
 export type FoodAnalysis = z.infer<typeof foodAnalysisSchema>;
 
-/** Gemini often emits carbs/carbohydrates — normalize before strict parse. */
+/** Models often emit carbs/carbohydrates — normalize before strict parse. */
 function normalizeFoodAnalysisInput(value: unknown): unknown {
   if (!value || typeof value !== "object" || Array.isArray(value)) return value;
   const raw = value as Record<string, unknown>;
@@ -111,7 +111,7 @@ export type TechnicalAnalysis = z.infer<typeof technicalAnalysisSchema>;
 export type MuscleScores = Partial<Record<MuscleGroup, number>>;
 
 // ---------------------------------------------------------------------------
-// Pre-analysis image quality gate (Gemini output)
+// Pre-analysis image quality gate (vision model output)
 // ---------------------------------------------------------------------------
 
 /** Tolerates non-array or mixed-type entries; keeps only non-empty strings. */
@@ -188,7 +188,7 @@ function parseJsonObjectString(value: unknown): unknown {
 }
 
 /**
- * Gemini often drifts from `{ quality, observations }`: macros at the top
+ * Models often drift from `{ quality, observations }`: macros at the top
  * level, observations as a JSON string, or a `{ data: envelope }` wrapper.
  * Lift those shapes before the fail-closed parse so a usable plate read is
  * not thrown away as INVALID_PROVIDER_OUTPUT.
@@ -318,7 +318,7 @@ export type InterpretedVisionEnvelope =
     };
 
 /**
- * Fail-closed interpreter for the combined Gemini quality+observation envelope.
+ * Fail-closed interpreter for the combined quality+observation envelope.
  * Missing/NaN/OOR quality → INVALID_PROVIDER_OUTPUT (never a default passing score).
  * Finite low score → INSUFFICIENT_QUALITY.
  * Valid quality without parseable observations → INVALID_PROVIDER_OUTPUT.

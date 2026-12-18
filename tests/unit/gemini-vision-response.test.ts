@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
+import { parseModelJsonText } from "@/lib/ai/extract-json";
 import {
   extractGeminiAnswerText,
-  parseGeminiJsonText,
   buildGeminiUserParts,
   isGeminiUnknownImageFieldError,
 } from "@/lib/ai/gemini.client";
@@ -33,9 +33,9 @@ describe("extractGeminiAnswerText", () => {
   });
 });
 
-describe("parseGeminiJsonText", () => {
+describe("parseModelJsonText", () => {
   it("salvages JSON wrapped in prose", () => {
-    const parsed = parseGeminiJsonText(
+    const parsed = parseModelJsonText(
       'Here you go\n{"quality":{"score":8,"issues":[],"tips":[]},"observations":{"visible_muscles":[],"scores":{},"overall_score":0,"food_analysis":null}}\nthanks',
     ) as { quality: { score: number } };
     expect(parsed.quality.score).toBe(8);

@@ -67,7 +67,7 @@ describe("distributed circuit breaker", () => {
     const opts = { threshold: 1, cooldownMs: 5_000 };
 
     await expect(
-      withCircuit("deepseek", async () => {
+      withCircuit("anthropic", async () => {
         throw new UpstreamHttpError(503);
       }, opts),
     ).rejects.toBeTruthy();
@@ -77,7 +77,7 @@ describe("distributed circuit breaker", () => {
 
     let calls = 0;
     await expect(
-      withCircuit("deepseek", async () => {
+      withCircuit("anthropic", async () => {
         calls += 1;
         return "live";
       }, opts),

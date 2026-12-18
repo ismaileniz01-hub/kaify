@@ -1,13 +1,14 @@
 # Kaify Ai Subprocessors (Compliance Faz 1)
 
-Last updated: 2026-08-21
+Last updated: 2026-12-18
 
 | Processor | Purpose | Location | Data processed |
 |-----------|---------|----------|----------------|
 | **Supabase** | Database, auth, storage | EU (Frankfurt) | Account, health, chat, analytics |
 | **Railway** | Hosting (Next.js server) | Service region | HTTP logs, deployment |
-| **Google (Gemini)** | AI vision & text | US | Prompts, images (transient) |
-| **DeepSeek** | AI text synthesis | CN/US API | Prompts (no raw image storage) |
+| **Anthropic (Claude API)** | AI coaching chat and photo analysis | US | Prompts, images (transient) |
+| **Google (Gemini)** | Backup for AI chat and photo analysis | US | Prompts, images (transient) |
+| **DeepSeek** (until 2026-12) | Past AI chat text; no longer used | CN/US API | Prompts |
 | **Sentry** | Error monitoring | EU/US | Stack traces, scrubbed context |
 | **Creem** | Payments (MoR) | Vendor regions | Billing email, subscription status |
 | **Paddle** (until 2026-12) | Past payments (MoR); no longer used | US / UK | Billing email and subscription status of earlier purchases |

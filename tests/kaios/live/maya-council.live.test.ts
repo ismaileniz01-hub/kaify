@@ -1,6 +1,6 @@
 ﻿/**
  * LIVE Maya confirm E2E + Council session harness.
- * Skips without Supabase / DeepSeek / entitled user as required.
+ * Skips without Supabase / Claude / entitled user as required.
  */
 import { describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -78,7 +78,7 @@ describe("LIVE Maya confirmation E2E", () => {
       capturedAt: new Date().toISOString(),
       liveDbCalls: true,
       results,
-      note: "Photo→Gemini analysis step requires GEMINI; this covers confirm RPC chain",
+      note: "Photo analysis step requires ANTHROPIC_API_KEY; this covers confirm RPC chain",
     };
     const dir = join(process.cwd(), "kaios/live-evidence");
     mkdirSync(dir, { recursive: true });
@@ -90,9 +90,9 @@ describe("LIVE Council session E2E", () => {
   const creds = liveCredentials();
 
   it("runs entitled council turn with await_user pause semantics when configured", async () => {
-    if (!creds.deepseek || !creds.supabase || !creds.councilEntitledUser) {
+    if (!creds.anthropic || !creds.supabase || !creds.councilEntitledUser) {
       console.warn(
-        skipReason("councilEntitledUser") + " (also needs DeepSeek + Supabase)",
+        skipReason("councilEntitledUser") + " (also needs Claude + Supabase)",
       );
       return;
     }

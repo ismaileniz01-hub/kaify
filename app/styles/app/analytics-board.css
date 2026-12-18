@@ -815,3 +815,14 @@
     transition: none;
   }
 }
+
+/* Cards from Maya and Alex still waiting for a yes or no. */
+.an-pending {
+  --i: 0;
+  display: grid;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid rgb(220 212 245 / 0.08);
+  border-radius: 20px;
+  background: rgb(255 255 255 / 0.03);
+}

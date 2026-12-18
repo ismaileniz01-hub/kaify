@@ -114,7 +114,7 @@ describe("cost admin service", () => {
     });
   });
 
-  it("cache stats fall back to the DeepSeek ledger rows", async () => {
+  it("cache stats fall back to the ledger rows", async () => {
     db.queue("rpc:admin_get_cache_hit_stats", { data: null, error: { message: "missing" } });
     db.queue("ai_usage_ledger:select", {
       data: [
@@ -131,7 +131,6 @@ describe("cost admin service", () => {
       cache_ratio_percent: 40,
       calls_with_cache: 2,
     });
-    expect(filterValue(db.callsTo("ai_usage_ledger")[0], "eq", "provider")).toBe("deepseek");
   });
 
   it("a ledger error during the fallback returns zeros", async () => {

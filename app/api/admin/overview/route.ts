@@ -24,7 +24,7 @@ export const GET = defineRoute(
       errorCounters,
       env: {
         upstash: Boolean(process.env.UPSTASH_REDIS_REST_URL),
-        deepseek: Boolean(process.env.DEEPSEEK_API_KEY),
+        anthropic: Boolean(process.env.ANTHROPIC_API_KEY),
         gemini: Boolean(process.env.GEMINI_API_KEY),
         sentry: Boolean(process.env.SENTRY_DSN ?? process.env.NEXT_PUBLIC_SENTRY_DSN),
         cron: isCronSecretConfigured(),

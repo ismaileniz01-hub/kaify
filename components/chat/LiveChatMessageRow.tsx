@@ -12,6 +12,7 @@ import type { useSession } from "@/lib/session-context";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { ChatRichCard } from "@/components/chat/ChatRichCard";
 import { AnalyticsConfirmationCard } from "@/components/chat/AnalyticsConfirmationCard";
+import { normalizeConfirmationCard } from "@/lib/analytics/confirmation-payload";
 import { ChatMessageText } from "@/components/chat/ChatMessageText";
 import { stripWrittenScoreDump } from "@/lib/chat/score-message-text";
 import { ChatDeliveryTicks } from "@/components/chat/ChatDeliveryTicks";
@@ -112,6 +113,11 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     scanningPhotoId,
   } = ctx;
   const isCoach = msg.from === "coach";
+  // Older rows kept only {pendingId, summary, patch}; this reads them too.
+  const confirmationCard =
+    isCoach && msg.payload && typeof msg.payload === "object"
+      ? normalizeConfirmationCard((msg.payload as { confirmation?: unknown }).confirmation)
+      : null;
   const side = isCoach ? "coach" : "user";
   const isTyping = isCoach && msg.streaming && msg.text === "";
   const isStreamingText = isCoach && msg.streaming && msg.text !== "";
@@ -391,20 +397,9 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 </button>
               </div>
             )}
-            {isCoach &&
-            msg.payload &&
-            typeof msg.payload === "object" &&
-            "confirmation" in (msg.payload as object) ? (
+            {isCoach && confirmationCard ? (
               <AnalyticsConfirmationCard
-                payload={
-                  (msg.payload as {
-                    confirmation: {
-                      pendingId: string;
-                      summary: string;
-                      status?: "pending" | "confirmed" | "rejected";
-                    };
-                  }).confirmation
-                }
+                payload={confirmationCard}
                 onResolved={(status) => {
                   setMessages((prev) =>
                     prev.map((item) => {

@@ -1,6 +1,6 @@
 ﻿/**
- * LIVE DeepSeek conversational validation for KAIOS coaches/intents.
- * Skips when DEEPSEEK_API_KEY is unset — never fabricates provider metrics.
+ * LIVE Claude conversational validation for KAIOS coaches/intents.
+ * Skips when ANTHROPIC_API_KEY is unset — never fabricates provider metrics.
  */
 import { describe, expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -158,12 +158,12 @@ function needsStructureButEmpty(intent: string, text: string): boolean {
   return text.trim().length === 0;
 }
 
-describe("LIVE DeepSeek conversational validation", () => {
+describe("LIVE Claude conversational validation", () => {
   const creds = liveCredentials();
 
-  it("runs multi-sample coach/intent evals when DeepSeek is configured", async () => {
-    if (!creds.deepseek) {
-      console.warn(skipReason("deepseek"));
+  it("runs multi-sample coach/intent evals when Claude is configured", async () => {
+    if (!creds.anthropic) {
+      console.warn(skipReason("anthropic"));
       return;
     }
 
@@ -184,7 +184,7 @@ describe("LIVE DeepSeek conversational validation", () => {
     const p95 = latencies[Math.floor(latencies.length * 0.95)] ?? null;
     const evidence = {
       capturedAt: new Date().toISOString(),
-      provider: "deepseek",
+      provider: "anthropic",
       liveProviderCalls: true,
       sampleCount: results.length,
       malformedRate:
@@ -197,7 +197,7 @@ describe("LIVE DeepSeek conversational validation", () => {
     const dir = join(process.cwd(), "kaios/live-evidence");
     mkdirSync(dir, { recursive: true });
     writeFileSync(
-      join(dir, "deepseek-conversational.json"),
+      join(dir, "claude-conversational.json"),
       JSON.stringify(evidence, null, 2),
     );
   }, 600_000);

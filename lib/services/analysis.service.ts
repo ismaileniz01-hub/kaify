@@ -1,11 +1,17 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
+import {
+  decryptField,
+  decryptMessageRows,
+  encryptMessageContent,
+} from "@/lib/security/field-crypto";
 import { ModelRouter, type ImagePipelineResult } from "@/lib/ai/model-router";
 import { personaForCoach } from "@/lib/ai/personas";
 import { refundQuota, reserveQuota } from "@/lib/ai/quota-guard";
 import { toApiError } from "@/lib/ai/errors";
 import { prepareVisionImage } from "@/lib/security/image";
+import { isUnder18 } from "@/lib/date-utils";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import {
   requestPhotoAnalyticsConfirmation,
@@ -28,7 +34,6 @@ import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
 import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
-import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import { resolvePhotoCoachSummary } from "@/lib/ai/photo-summary-fallback";
 import { parseGenderInput } from "@/lib/profile-mapper";
 import type { ScoreDrift } from "@/lib/ai/consistency";
@@ -67,8 +72,8 @@ export type AnalyzePhotoResult = {
   messageId: string | null;
   userMessageId: string | null;
   confirmation: PhotoAnalyticsConfirmation | null;
-  geminiCalls: number;
-  deepseekCalls: number;
+  visionCalls: number;
+  textCalls: number;
   reused: boolean;
 };
 
@@ -120,14 +125,14 @@ function extractQuality(payload: Json | null): ImageQuality | null {
   };
 }
 
-async function getLocale(
+async function getLocaleAndAge(
   admin: AdminClient,
   userId: string,
   explicitLocale?: string,
-): Promise<string> {
+): Promise<{ locale: string; under18: boolean }> {
   const { data } = await admin
     .from("profiles")
-    .select("locale")
+    .select("locale, birth_date")
     .eq("id", userId)
     .maybeSingle();
   const savedLocale = resolveLocale(data?.locale);
@@ -140,10 +145,13 @@ async function getLocale(
       .update({ locale: requestedLocale })
       .eq("id", userId);
   }
-  return resolveActiveLocale({
-    savedLocale: requestedLocale,
-    fallbackLocale: "en",
-  });
+  return {
+    locale: resolveActiveLocale({
+      savedLocale: requestedLocale,
+      fallbackLocale: "en",
+    }),
+    under18: isUnder18(data?.birth_date),
+  };
 }
 
 async function loadPhotoUserState(
@@ -179,7 +187,10 @@ async function loadPhotoUserState(
       weightKg: profile?.weight_kg ?? null,
       dietaryPreference: profile?.dietary_preference ?? null,
       dislikedFoods: profile?.disliked_foods ?? null,
-      healthConditions: profile?.health_conditions ?? null,
+      healthConditions: decryptField(
+        profile?.health_conditions ?? null,
+        "profiles.health_conditions",
+      ),
     }),
     typeof profile?.allergies === "string" && profile.allergies.trim()
       ? `allergies: ${profile.allergies.trim()}`
@@ -231,7 +242,7 @@ async function loadRecentVisionRows(
     });
     return [];
   }
-  return (data ?? []) as StoredVisionRow[];
+  return decryptMessageRows(data as StoredVisionRow[]);
 }
 
 function foodHasUsableMacros(analysis: TechnicalAnalysis): boolean {
@@ -242,20 +253,15 @@ function foodHasUsableMacros(analysis: TechnicalAnalysis): boolean {
   );
 }
 
-async function waterTotalForMealConfirm(
-  userId: string,
-  note?: string,
-): Promise<number | undefined> {
-  const glass = 0.25;
+/**
+ * Water the user said they drank in the photo note ("bir bardak su içtim").
+ * A meal photo alone never adds water; the old default glass, stored as a
+ * total, overwrote water logged in between.
+ */
+export function waterDeltaForMealConfirm(note?: string): number | undefined {
   const logged = parseHydrationLiters(note ?? "");
-  try {
-    const snap = await getTodayNutritionSnapshot(userId);
-    const current = Math.max(0, snap.waterLiters ?? 0);
-    const add = logged ?? glass;
-    return Math.min(30, Math.round((current + add) * 100) / 100);
-  } catch {
-    return Math.round((logged ?? glass) * 100) / 100;
-  }
+  if (logged == null || logged <= 0) return undefined;
+  return Math.min(10, Math.round(logged * 100) / 100);
 }
 
 async function queueFoodPhotoConfirmation(params: {
@@ -267,7 +273,7 @@ async function queueFoodPhotoConfirmation(params: {
 }): Promise<PhotoAnalyticsConfirmation | null> {
   if (!foodHasUsableMacros(params.analysis)) return null;
   const food = params.analysis.food_analysis!;
-  const waterLiters = await waterTotalForMealConfirm(params.userId, params.note);
+  const waterDeltaLiters = waterDeltaForMealConfirm(params.note);
   return requestPhotoAnalyticsConfirmation({
     userId: params.userId,
     coachId: params.coachId,
@@ -278,15 +284,15 @@ async function queueFoodPhotoConfirmation(params: {
       carbs: food.carb,
       fat: food.fat,
     },
-    waterLiters,
+    waterDeltaLiters,
   });
 }
 
 /**
  * Photo analysis:
  *  1. Normalize image bytes (fingerprint source).
- *  2. Same-user / same-type fingerprint reuse (no Gemini, no extra quota).
- *  3. Else reserve quota → one Gemini envelope → DeepSeek synthesis → persist.
+ *  2. Same-user / same-type fingerprint reuse (no vision call, no extra quota).
+ *  3. Else reserve quota → one vision envelope → coach synthesis → persist.
  */
 export async function analyzePhoto(
   params: AnalyzePhotoParams,
@@ -308,8 +314,8 @@ export async function analyzePhoto(
   const vision = await prepareVisionImage(params.imageBase64);
   const fingerprint = fingerprintVisionImage(vision.base64, vision.mimeType);
 
-  const [locale, previousScores, priorRows, photoUserState] = await Promise.all([
-    getLocale(admin, params.userId, params.explicitLocale),
+  const [{ locale, under18 }, previousScores, priorRows, photoUserState] = await Promise.all([
+    getLocaleAndAge(admin, params.userId, params.explicitLocale),
     persona.kind === "body"
       ? getPreviousScores(admin, params.userId, params.coachId)
       : Promise.resolve(null),
@@ -360,8 +366,8 @@ export async function analyzePhoto(
         messageId: reusedRow.id,
         userMessageId: null,
         confirmation,
-        geminiCalls: 0,
-        deepseekCalls: 0,
+        visionCalls: 0,
+        textCalls: 0,
         reused: true,
       };
     }
@@ -379,6 +385,7 @@ export async function analyzePhoto(
       previousScores,
       userNote: params.note,
       userState: photoUserState || undefined,
+      under18,
       signal: params.signal,
     });
   } catch (error) {
@@ -440,7 +447,9 @@ export async function analyzePhoto(
       thread_type: "direct",
       sender: "user",
       message_type: "photo_analysis",
-      content: params.note && params.note.length > 0 ? params.note : "[photo]",
+      content: encryptMessageContent(
+        params.note && params.note.length > 0 ? params.note : "[photo]",
+      ),
       payload: { mimeType: params.mimeType, image_fingerprint: fingerprint } as unknown as Json,
       locale,
     })
@@ -463,7 +472,7 @@ export async function analyzePhoto(
       thread_type: "direct",
       sender: "coach",
       message_type: messageType,
-      content: result.summary,
+      content: encryptMessageContent(result.summary),
       payload,
       tokens_used: result.usage?.total_tokens ?? 0,
       locale,
@@ -524,8 +533,8 @@ export async function analyzePhoto(
     messageId: inserted?.id ?? null,
     userMessageId: insertedUserPhoto?.id ?? null,
     confirmation,
-    geminiCalls: result.geminiCalls,
-    deepseekCalls: result.deepseekCalls,
+    visionCalls: result.visionCalls,
+    textCalls: result.textCalls,
     reused: false,
   };
 }

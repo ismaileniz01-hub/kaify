@@ -18,7 +18,7 @@ Last updated: 2026-07-05 · Scalability Faz 1
 | `GET /api/analytics` | 400 ms | 4–6 DB reads (cached 120s) |
 | `GET /api/leaderboard` | 200 ms | Redis hit or RPC + avatar sign |
 | `GET /api/market` | 150 ms | Redis catalog hit |
-| `POST /api/chat/*` | TTFB 2s | DeepSeek stream (quota-gated) |
+| `POST /api/chat/*` | TTFB 2s | Claude stream (quota-gated) |
 | `POST /api/check-in` | 300 ms | Single RPC |
 
 ## Database

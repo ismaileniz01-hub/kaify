@@ -71,10 +71,10 @@ export function KvkkDisclosureContent() {
       <section id="aktarim" className="mb-10">
         <h2>5. Aktarım</h2>
         <p className="text-zinc-300">
-          Veriler Supabase, Vercel, Google Gemini, DeepSeek, Sentry, Creem,
+          Veriler Supabase, Vercel, Anthropic, Google Gemini, Sentry, Creem,
           Upstash, Firebase/Web Push ve benzeri alt işleyicilere aktarılabilir.
-          Yurt dışı aktarımda KVKK m.9 ve uygulanabilir güvenceler değerlendirilir;
-          DeepSeek aktarımları özel hukuki inceleme gerektirir.
+          Yurt dışı aktarımda KVKK m.9 ve uygulanabilir güvenceler değerlendirilir.
+          Sohbet metinleri Aralık 2026’ya kadar DeepSeek (Çin) tarafından da işlenmiştir.
         </p>
       </section>
 

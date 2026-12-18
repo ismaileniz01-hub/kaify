@@ -10,7 +10,7 @@ import type { LegalDocument } from "./types";
 
 export const PRIVACY_DOCUMENT: LegalDocument = {
   title: "Privacy Policy",
-  subtitle: `Last updated: August 22, 2026 · Version ${PRIVACY_VERSION} · Global English primary`,
+  subtitle: `Last updated: December 18, 2026 · Version ${PRIVACY_VERSION} · Global English primary`,
   intro: `${LEGAL_ENTITY} ("Kaify Ai", "we", "us") operates ${LEGAL_URL}. This Privacy Policy explains how we process personal data for our global fitness and wellness service. English is the primary text.`,
   sections: [
     {
@@ -113,7 +113,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Google Gemini for vision-related analysis and DeepSeek for conversational coaching) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States and, for DeepSeek, routes that may involve China/US infrastructure). Safeguards may include contractual clauses where available.",
+          text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Anthropic, the maker of Claude, for coaching chat and for body photos of users under 18, and Google Gemini for other photo analysis and as a backup for chat) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States). Safeguards may include contractual clauses where available.",
         },
         {
           type: "p",
@@ -140,8 +140,9 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
           items: [
             "Supabase — database, authentication, file storage (EU, Frankfurt)",
             "Railway — application hosting and server logs",
-            "Google Gemini API — AI photo analysis and text; also answers coaching chat when our primary text provider is unavailable",
-            "DeepSeek — AI coaching chat text (processed in the People's Republic of China); we do not send your name or email",
+            "Anthropic (Claude API) — AI coaching chat, and body photo analysis for users under 18; we do not send your name or email",
+            "Google Gemini API — AI meal and body photo analysis; also answers coaching chat when Anthropic is unavailable",
+            "DeepSeek — processed AI coaching chat text until December 2026 (in the People's Republic of China); no longer used",
             "Sentry — error monitoring (personal data is removed before sending)",
             "Upstash — Redis rate limiting and caching",
             "Creem — payments as Merchant of Record",
@@ -163,7 +164,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Data may be processed in the EEA, UK, US, Türkiye, the People's Republic of China (DeepSeek), and other countries where providers operate. Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers, including DeepSeek, on a regular basis.",
+          text: "Data may be processed in the EEA, UK, US, Türkiye, and other countries where providers operate. Until December 2026, coaching chat text was also processed in the People's Republic of China (DeepSeek). Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers on a regular basis.",
         },
       ],
     },

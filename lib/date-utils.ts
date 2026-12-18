@@ -57,3 +57,16 @@ export function localDayQueryWindow(entryDate: string, timezone: string): {
     };
   }
 }
+
+/**
+ * True when someone born on `birthDate` (YYYY-MM-DD) is not yet 18 on `now`
+ * (UTC). An unknown or unreadable date counts as an adult, matching onboarding,
+ * which requires a birth date.
+ */
+export function isUnder18(birthDate: string | null | undefined, now: Date = new Date()): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(birthDate ?? "");
+  if (!match) return false;
+  const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
+  const eighteenth = Date.UTC(year + 18, month - 1, day);
+  return Number.isFinite(eighteenth) && now.getTime() < eighteenth;
+}

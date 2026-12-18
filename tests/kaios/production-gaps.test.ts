@@ -172,12 +172,12 @@ describe("telemetry readiness", () => {
       completion_tokens: 40,
       total_tokens: 140,
       prompt_cache_hit_tokens: 60,
-      prompt_cache_miss_tokens: 40,
     }, { modelCallCount: 1, latencyMs: 250 });
     expect(live.providerUsage.source).toBe("provider");
     expect(live.providerUsage.inputTokens).toBe(100);
     expect(live.providerUsage.outputTokens).toBe(40);
     expect(live.providerUsage.cacheHitTokens).toBe(60);
+    expect(live.providerUsage.cacheMissTokens).toBe(40);
     expect(live.modelCallCount).toBe(1);
     expect(live.latencyMs).toBe(250);
     expect(providerUsageFromTokenUsage(null).source).toBe("unavailable");

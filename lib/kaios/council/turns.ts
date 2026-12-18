@@ -25,6 +25,11 @@ import { extractJsonObject } from "@/lib/ai/extract-json";
 import type { ChatTurn } from "@/lib/ai/types";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
 import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
+import {
+  decryptField,
+  decryptMessageRows,
+  encryptMessageContent,
+} from "@/lib/security/field-crypto";
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { buildReplyLanguageDirective } from "@/lib/i18n/reply-language-directive";
 import { getAnalyticsBundle } from "@/lib/services/analytics.service";
@@ -36,7 +41,12 @@ import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
 import { resolveActiveLocale } from "@/lib/kaios/localization/resolve";
-import { CORE_CAPSULE, SAFETY_CAPSULE } from "@/lib/kaios/capsules";
+import {
+  COACH_RULES_CAPSULE,
+  CORE_CAPSULE,
+  SAFETY_CAPSULE,
+  TEXTING_CAPSULE,
+} from "@/lib/kaios/capsules";
 import {
   SCHEMA_VERSION,
   parseCouncilTurnResponse,
@@ -113,7 +123,7 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
     throw new ApiError("INTERNAL_ERROR", "Could not load the team chat.");
   }
   // K-028: the newest 80 (ascending returned the oldest 80 forever).
-  return (data ?? []).reverse().map(mapChatMessageRow);
+  return decryptMessageRows(data).reverse().map(mapChatMessageRow);
 }
 
 async function releaseTeamMeetingWeek(userId: string, weekStart: string): Promise<void> {
@@ -356,7 +366,7 @@ async function runCouncilTurnClaimed(params: {
       thread_type: "team",
       sender: "user",
       message_type: "text",
-      content: sanitizeUserText(params.userMessage ?? "", 4000),
+      content: encryptMessageContent(sanitizeUserText(params.userMessage ?? "", 4000)),
       locale,
     });
     const { data: safetyRows, error: safetyError } = userInsertError
@@ -369,7 +379,7 @@ async function runCouncilTurnClaimed(params: {
             thread_type: "team",
             sender: "coach",
             message_type: "team_meeting",
-            content: highRiskSafetyResponse(highRisk, locale),
+            content: encryptMessageContent(highRiskSafetyResponse(highRisk, locale)),
             payload: {
               schema_version: SCHEMA_VERSION,
               coach: "council",
@@ -385,14 +395,14 @@ async function runCouncilTurnClaimed(params: {
       throw new ApiError("INTERNAL_ERROR", "Could not save team messages.");
     }
     return {
-      messages: (safetyRows ?? []).map(mapChatMessageRow),
+      messages: decryptMessageRows(safetyRows).map(mapChatMessageRow),
       awaitUser: true,
       decisionComplete: false,
     };
   }
 
-  // K-066: the user's name is not sent to the model provider (DeepSeek
-  // processes text in China). Coaches address the user as "you".
+  // K-066: the user's name is not sent to the model provider.
+  // Coaches address the user as "you".
   const userGender =
     profile?.gender === "male" || profile?.gender === "female"
       ? profile.gender
@@ -409,7 +419,10 @@ async function runCouncilTurnClaimed(params: {
       weightKg: profile?.weight_kg ?? null,
       dietaryPreference: profile?.dietary_preference ?? null,
       dislikedFoods: profile?.disliked_foods ?? null,
-      healthConditions: profile?.health_conditions ?? null,
+      healthConditions: decryptField(
+        profile?.health_conditions ?? null,
+        "profiles.health_conditions",
+      ),
       equipmentAccess: equipment?.equipment_access ?? null,
     }),
     userGender ? `user_gender: ${userGender}` : "",
@@ -453,6 +466,8 @@ async function runCouncilTurnClaimed(params: {
   const system = [
     CORE_CAPSULE,
     SAFETY_CAPSULE,
+    COACH_RULES_CAPSULE,
+    TEXTING_CAPSULE,
     COUNCIL_CORE,
     COUNCIL_ROLE_DIGESTS,
     KAI_MODE_COUNCIL,
@@ -517,7 +532,7 @@ async function runCouncilTurnClaimed(params: {
       thread_type: "team",
       sender: "user",
       message_type: "text",
-      content: sanitizeUserText(params.userMessage, 4000),
+      content: encryptMessageContent(sanitizeUserText(params.userMessage, 4000)),
       locale,
     });
   }
@@ -542,7 +557,7 @@ async function runCouncilTurnClaimed(params: {
       thread_type: "team" as const,
       sender: "coach" as const,
       message_type: "team_meeting" as const,
-      content: visible,
+      content: encryptMessageContent(visible),
       payload: {
         schema_version: SCHEMA_VERSION,
         coach: "council",
@@ -603,7 +618,7 @@ async function runCouncilTurnClaimed(params: {
   }
 
   return {
-    messages: (inserted ?? []).map(mapChatMessageRow),
+    messages: decryptMessageRows(inserted).map(mapChatMessageRow),
     awaitUser,
     decisionComplete,
   };

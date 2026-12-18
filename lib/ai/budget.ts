@@ -19,14 +19,14 @@ function envInt(name: string, fallback: number): number {
 }
 
 export const TOKEN_BUDGET = {
-  /** Main coach chat reply (DeepSeek stream). */
+  /** Main coach chat reply (stream). */
   chatReply: envInt("AI_MAX_CHAT_TOKENS", 800),
-  /** Image analysis → personalized summary (DeepSeek synthesis). */
+  /** Image analysis → personalized summary (synthesis). */
   synthesis: envInt("AI_MAX_SYNTHESIS_TOKENS", 700),
   /**
-   * Gemini vision JSON (quality + observations). Must leave headroom above
-   * thinking tokens — Gemini counts thoughts against maxOutputTokens and
-   * otherwise returns empty candidates (Maya/Leo photo hard-fail).
+   * Vision JSON (quality + observations). Must leave headroom above thinking
+   * tokens: both providers count them here and would otherwise return nothing
+   * (Maya/Leo photo hard-fail).
    */
   visionJson: envInt("AI_MAX_VISION_TOKENS", 8192),
   /** Structured card JSON (workout / meal / daily summary). */

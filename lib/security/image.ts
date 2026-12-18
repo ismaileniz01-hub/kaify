@@ -44,8 +44,8 @@ function assertAllowedFormat(format: string | undefined): void {
 const STORED_MAX_DIMENSION = 2048;
 
 /**
- * Long-edge cap for images sent to the vision model. Gemini bills by image
- * resolution (tiling), so ~1280px keeps body/food detail while cutting input
+ * Long-edge cap for images sent to the vision model. Providers bill by image
+ * resolution, so ~1280px keeps body/food detail while cutting input
  * tokens dramatically versus a full-res phone photo. Tunable via env.
  */
 const VISION_MAX_DIMENSION = (() => {

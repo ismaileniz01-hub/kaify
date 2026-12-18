@@ -197,7 +197,7 @@ export async function createCostAlert(params: {
 }
 
 export type CacheHitStatsDTO = {
-  /** Sum of prompt_cache_hit_tokens from ledger metadata (DeepSeek). */
+  /** Sum of prompt_cache_hit_tokens from ledger metadata. */
   cache_hit_tokens: number;
   /** Sum of prompt_tokens on the same rows. */
   prompt_tokens: number;
@@ -252,7 +252,6 @@ export async function getCacheHitStats(days = 7): Promise<CacheHitStatsDTO> {
     const { data, error } = await admin
       .from("ai_usage_ledger")
       .select("prompt_tokens, metadata")
-      .eq("provider", "deepseek")
       .gte("created_at", since)
       .range(from, from + pageSize - 1);
 

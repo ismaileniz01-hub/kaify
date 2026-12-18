@@ -7,6 +7,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError } from "@/lib/api/errors";
 import type { ExportTableSpec } from "@/lib/compliance/export-tables";
+import { decryptExportRow } from "@/lib/security/field-crypto";
 
 export const EXPORT_PAGE_SIZE = 200;
 /** Hard cap per table — above this we refuse rather than silently truncate. */
@@ -40,7 +41,9 @@ export async function fetchOwnedRowPage(
     throw new ApiError("INTERNAL_ERROR", "Could not complete the data export.");
   }
 
-  const rows = ((data ?? []) as unknown as Array<Record<string, unknown>>).map((row) => {
+  const rows = ((data ?? []) as unknown as Array<Record<string, unknown>>).map((raw) => {
+    // The export is for the user: encrypted columns go out as readable text.
+    const row = decryptExportRow(table, raw);
     if (!ownerRelation) return row;
     const exported = { ...row };
     delete exported[ownerRelation.table];

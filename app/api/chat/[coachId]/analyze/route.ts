@@ -21,8 +21,8 @@ export const maxDuration = 120;
 
 /**
  * POST /api/chat/[coachId]/analyze — image analysis pipeline (Maya/Leo only).
- * Same-image reuse (no provider calls) or: quota → one Gemini vision envelope
- * (quality + observations) → DeepSeek synthesis. `warning_trigger` is surfaced
+ * Same-image reuse (no provider calls) or: quota → one vision envelope
+ * (quality + observations) → coach synthesis. `warning_trigger` is surfaced
  * through the standard response envelope.
  */
 export const POST = defineDynamicRoute<{ coachId: string }>(
