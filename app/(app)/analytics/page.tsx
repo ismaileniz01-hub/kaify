@@ -15,6 +15,7 @@ import {
   type AnalyticsRange,
 } from "@/lib/analytics/range-view";
 import { CalorieHistorySheet } from "@/components/analytics/CalorieHistorySheet";
+import { PendingAnalyticsTray } from "@/components/analytics/PendingAnalyticsTray";
 import { GoalsEditor } from "@/components/goals/GoalsEditor";
 import { readAnalyticsCache, writeAnalyticsCache, ANALYTICS_UPDATED_EVENT } from "@/lib/analytics-client-cache";
 import { useLang } from "@/lib/lang-context";
@@ -137,6 +138,8 @@ export default function AnalyticsPage() {
             onDismiss={() => setLoadError(null)}
           />
         )}
+
+        <PendingAnalyticsTray />
 
         <Segmented
           className="an-range ink-enter"

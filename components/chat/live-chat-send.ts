@@ -35,6 +35,7 @@ import {
   shouldReuseIdempotencyKeyOnRetry,
 } from "@/lib/chat/message-lifecycle";
 import { enqueueOfflineChat } from "@/lib/chat/offline-queue";
+import { cardPendingIdOf, mergeConfirmationStamp } from "@/lib/analytics/confirmation-payload";
 import {
   formatMessageTime,
   VISION_COACHES,
@@ -212,9 +213,18 @@ export async function sendLiveChatText(
               ? data.content
               : streamTextRef.current || "";
           onUsageChanged();
+          const answered = new Map(
+            (data.resolvedConfirmations ?? []).map((r) => [r.pendingId, r.status] as const),
+          );
           setMessages((prev) =>
             markMessageDelivered(
               prev.map((msg) => {
+                // A typed "evet" / "hayır" answered an earlier card: it stops asking.
+                const earlierCardId = cardPendingIdOf(msg.payload);
+                const earlierStatus = earlierCardId ? answered.get(earlierCardId) : undefined;
+                if (earlierStatus && msg.id !== coachMsgId) {
+                  return { ...msg, payload: mergeConfirmationStamp(msg.payload, earlierStatus) };
+                }
                 if (msg.id === coachMsgId) {
                   return {
                     ...msg,
@@ -429,6 +439,7 @@ export async function uploadLiveChatPhoto(
           confirmation?: {
             pendingId: string;
             summary: string;
+            card?: Record<string, unknown>;
             content: string;
             messageId: string;
           } | null;
@@ -485,7 +496,8 @@ export async function uploadLiveChatPhoto(
                   analysis: analysis.analysis,
                   ...(analysis.confirmation
                     ? {
-                        confirmation: {
+                        // Full card (numbers included) so the boxes are not empty.
+                        confirmation: analysis.confirmation.card ?? {
                           pendingId: analysis.confirmation.pendingId,
                           summary: analysis.confirmation.summary,
                         },

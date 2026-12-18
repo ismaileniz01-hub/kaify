@@ -641,6 +641,10 @@ async function* streamKaiosCoachReply(
         payload: meta.payload,
         await_user: meta.awaitUser ?? false,
         content: assistantText,
+        // Cards this message answered by text, so the open card stops asking.
+        ...(meta.resolvedConfirmations?.length
+          ? { resolvedConfirmations: meta.resolvedConfirmations }
+          : {}),
         warning_trigger: usage.warning_trigger,
         usage: {
           used: usage.used,

@@ -34,7 +34,6 @@ import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
 import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
-import { getTodayNutritionSnapshot } from "@/lib/services/analytics.service";
 import { resolvePhotoCoachSummary } from "@/lib/ai/photo-summary-fallback";
 import { parseGenderInput } from "@/lib/profile-mapper";
 import type { ScoreDrift } from "@/lib/ai/consistency";
@@ -254,20 +253,15 @@ function foodHasUsableMacros(analysis: TechnicalAnalysis): boolean {
   );
 }
 
-async function waterTotalForMealConfirm(
-  userId: string,
-  note?: string,
-): Promise<number | undefined> {
-  const glass = 0.25;
+/**
+ * Water the user said they drank in the photo note ("bir bardak su içtim").
+ * A meal photo alone never adds water; the old default glass, stored as a
+ * total, overwrote water logged in between.
+ */
+export function waterDeltaForMealConfirm(note?: string): number | undefined {
   const logged = parseHydrationLiters(note ?? "");
-  try {
-    const snap = await getTodayNutritionSnapshot(userId);
-    const current = Math.max(0, snap.waterLiters ?? 0);
-    const add = logged ?? glass;
-    return Math.min(30, Math.round((current + add) * 100) / 100);
-  } catch {
-    return Math.round((logged ?? glass) * 100) / 100;
-  }
+  if (logged == null || logged <= 0) return undefined;
+  return Math.min(10, Math.round(logged * 100) / 100);
 }
 
 async function queueFoodPhotoConfirmation(params: {
@@ -279,7 +273,7 @@ async function queueFoodPhotoConfirmation(params: {
 }): Promise<PhotoAnalyticsConfirmation | null> {
   if (!foodHasUsableMacros(params.analysis)) return null;
   const food = params.analysis.food_analysis!;
-  const waterLiters = await waterTotalForMealConfirm(params.userId, params.note);
+  const waterDeltaLiters = waterDeltaForMealConfirm(params.note);
   return requestPhotoAnalyticsConfirmation({
     userId: params.userId,
     coachId: params.coachId,
@@ -290,7 +284,7 @@ async function queueFoodPhotoConfirmation(params: {
       carbs: food.carb,
       fat: food.fat,
     },
-    waterLiters,
+    waterDeltaLiters,
   });
 }
 

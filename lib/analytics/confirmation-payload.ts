@@ -1,8 +1,13 @@
 export type ConfirmationStatus = "pending" | "confirmed" | "rejected";
 
+/** What the card saves; decides which numbers it shows and which edit form opens. */
+export type ConfirmationKind = "meal" | "water" | "workout" | "other";
+
 export type ChatConfirmationPayload = {
   pendingId: string;
+  /** English fallback; the card renders its own localized line from the numbers. */
   summary: string;
+  kind?: ConfirmationKind;
   status?: ConfirmationStatus;
   confidence?: number;
   calories?: number;
@@ -10,6 +15,9 @@ export type ChatConfirmationPayload = {
   carbs?: number;
   fat?: number;
   waterLiters?: number;
+  workoutsCompleted?: number;
+  caloriesBurned?: number;
+  createdAt?: string;
 };
 
 /**
@@ -27,6 +35,8 @@ export type PendingAnalyticsPayload = {
   patch?: Record<string, number>;
   delta?: AnalyticsDelta;
   meal?: { calories: number; protein: number; carbs: number; fat: number };
+  /** One workout a day: adds none if today already has one when confirmed. */
+  workoutOncePerDay?: boolean;
 };
 
 /** Clamp a delta to sane per-card amounts; drops anything non-positive. */
@@ -70,25 +80,170 @@ export function mergeCorrectedAnalyticsPayload(
   };
 }
 
+function positive(value: unknown): number | undefined {
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) && n > 0 ? n : undefined;
+}
+
+function nonNegative(value: unknown): number | undefined {
+  if (value === null || value === undefined || value === "") return undefined;
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) && n >= 0 ? n : undefined;
+}
+
+export function confirmationKindOf(card: {
+  calories?: number;
+  protein?: number;
+  waterLiters?: number;
+  workoutsCompleted?: number;
+  caloriesBurned?: number;
+}): ConfirmationKind {
+  if (card.calories != null || card.protein != null) return "meal";
+  if (card.workoutsCompleted != null || card.caloriesBurned != null) return "workout";
+  if (card.waterLiters != null) return "water";
+  return "other";
+}
+
 export function confirmationCardFromPending(
   pendingId: string,
   payload: PendingAnalyticsPayload,
+  createdAt?: string,
+  status?: ConfirmationStatus,
 ): ChatConfirmationPayload {
-  const waterLiters = Number(
+  const waterLiters = positive(
     payload.delta?.waterLiters ??
       payload.patch?.waterLiters ??
       payload.patch?.water_liters,
   );
-  return {
+  const workoutsCompleted = positive(
+    payload.delta?.workoutsCompleted ??
+      payload.patch?.workoutsCompleted ??
+      payload.patch?.workouts_completed,
+  );
+  const caloriesBurned = positive(
+    payload.delta?.caloriesBurned ??
+      payload.patch?.caloriesBurned ??
+      payload.patch?.calories_burned,
+  );
+  const card: ChatConfirmationPayload = {
     pendingId,
     summary: payload.summary,
     calories: payload.meal?.calories,
     protein: payload.meal?.protein,
     carbs: payload.meal?.carbs,
     fat: payload.meal?.fat,
-    ...(Number.isFinite(waterLiters) && waterLiters > 0
-      ? { waterLiters }
-      : {}),
+    ...(waterLiters != null ? { waterLiters } : {}),
+    ...(payload.meal
+      ? {}
+      : {
+          ...(workoutsCompleted != null ? { workoutsCompleted } : {}),
+          ...(caloriesBurned != null ? { caloriesBurned } : {}),
+        }),
+    ...(createdAt ? { createdAt } : {}),
+    ...(status && status !== "pending" ? { status } : {}),
+  };
+  card.kind = confirmationKindOf(card);
+  return card;
+}
+
+/**
+ * Read a card stored on a chat message. Older rows kept only
+ * {pendingId, summary, patch}; the numbers there seed the card so it never
+ * opens with empty boxes.
+ */
+export function normalizeConfirmationCard(raw: unknown): ChatConfirmationPayload | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  const pendingId = typeof r.pendingId === "string" ? r.pendingId : "";
+  if (!pendingId) return null;
+  const patch =
+    r.patch && typeof r.patch === "object" && !Array.isArray(r.patch)
+      ? (r.patch as Record<string, unknown>)
+      : {};
+  const calories = nonNegative(r.calories ?? patch.caloriesConsumed ?? patch.calories_consumed);
+  const protein = nonNegative(r.protein ?? patch.proteinG ?? patch.protein_g);
+  const carbs = nonNegative(r.carbs ?? patch.carbsG ?? patch.carbs_g);
+  const fat = nonNegative(r.fat ?? patch.fatG ?? patch.fat_g);
+  const waterLiters = positive(r.waterLiters ?? patch.waterLiters ?? patch.water_liters);
+  const workoutsCompleted = positive(
+    r.workoutsCompleted ?? patch.workoutsCompleted ?? patch.workouts_completed,
+  );
+  const caloriesBurned = positive(
+    r.caloriesBurned ?? patch.caloriesBurned ?? patch.calories_burned,
+  );
+  const status =
+    r.status === "pending" || r.status === "confirmed" || r.status === "rejected"
+      ? r.status
+      : undefined;
+  const card: ChatConfirmationPayload = {
+    pendingId,
+    summary: typeof r.summary === "string" ? r.summary : "",
+    ...(status ? { status } : {}),
+    ...(typeof r.confidence === "number" ? { confidence: r.confidence } : {}),
+    ...(calories != null ? { calories } : {}),
+    ...(protein != null ? { protein } : {}),
+    ...(carbs != null ? { carbs } : {}),
+    ...(fat != null ? { fat } : {}),
+    ...(waterLiters != null ? { waterLiters } : {}),
+    ...(workoutsCompleted != null ? { workoutsCompleted } : {}),
+    ...(caloriesBurned != null ? { caloriesBurned } : {}),
+    ...(typeof r.createdAt === "string" ? { createdAt: r.createdAt } : {}),
+  };
+  const kind =
+    r.kind === "meal" || r.kind === "water" || r.kind === "workout" || r.kind === "other"
+      ? r.kind
+      : confirmationKindOf(card);
+  card.kind = kind;
+  return card;
+}
+
+/** Edited numbers from the card's edit sheet, by kind. */
+export type ConfirmationEdit =
+  | { kind: "meal"; calories: number; protein?: number; carbs?: number; fat?: number }
+  | { kind: "water"; waterLiters: number }
+  | { kind: "workout"; workoutsCompleted?: number; caloriesBurned?: number };
+
+/**
+ * Apply an edit to a pending payload. Meal macros the user left blank keep the
+ * estimate (they were stored as 0 before); water and workout edits replace
+ * the amounts the card will add.
+ */
+export function applyConfirmationEdit(
+  current: PendingAnalyticsPayload,
+  edit: ConfirmationEdit,
+): PendingAnalyticsPayload {
+  if (edit.kind === "meal") {
+    const base = current.meal ?? { calories: 0, protein: 0, carbs: 0, fat: 0 };
+    return mergeCorrectedAnalyticsPayload(current, {
+      calories: edit.calories,
+      protein: edit.protein ?? base.protein,
+      carbs: edit.carbs ?? base.carbs,
+      fat: edit.fat ?? base.fat,
+    });
+  }
+  const delta: AnalyticsDelta = { ...(current.delta ?? {}) };
+  const patch = { ...(current.patch ?? {}) };
+  if (edit.kind === "water") {
+    delta.waterLiters = edit.waterLiters;
+    delete patch.waterLiters;
+    delete patch.water_liters;
+  } else {
+    // Only the number the user changed moves; the other stays as it was.
+    if (edit.workoutsCompleted != null) {
+      delta.workoutsCompleted = edit.workoutsCompleted;
+      delete patch.workoutsCompleted;
+      delete patch.workouts_completed;
+    }
+    if (edit.caloriesBurned != null) {
+      delta.caloriesBurned = edit.caloriesBurned;
+      delete patch.caloriesBurned;
+      delete patch.calories_burned;
+    }
+  }
+  return {
+    ...current,
+    delta: sanitizeAnalyticsDelta(delta),
+    patch: Object.keys(patch).length > 0 ? patch : undefined,
   };
 }
 
@@ -99,6 +254,15 @@ export function resolvedConfirmationStatus(
     return confirmation.status;
   }
   return null;
+}
+
+/** The pendingId of a chat message's confirmation card, if it carries one. */
+export function cardPendingIdOf(payload: unknown): string | null {
+  if (!payload || typeof payload !== "object" || Array.isArray(payload)) return null;
+  const card = (payload as { confirmation?: unknown }).confirmation;
+  if (!card || typeof card !== "object") return null;
+  const id = (card as { pendingId?: unknown }).pendingId;
+  return typeof id === "string" && id.length > 0 ? id : null;
 }
 
 export function mergeConfirmationStamp(

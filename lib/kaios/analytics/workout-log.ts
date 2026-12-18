@@ -9,16 +9,23 @@ const WORKOUT_DONE_RE =
 const SESSION_DONE_SHORT_RE =
   /^(?:today(?:['’]s| is)? done|done for today|i(?:['’]m| am) done(?: for today)?|bugün (?:bitti|tamam|bitirdim|oldu)|bitti(?:\s+bugün)?|session done|gym done)[\s!.?…]*$/iu;
 
+/** "Bir antrenman daha", "second session": a new workout on top of today's. */
+const ANOTHER_WORKOUT_RE =
+  /(?:bir|1)\s+(?:antrenman|seans)\s+daha|ikinci\s+(?:antrenman|seans)|(?:another|second|2nd|extra)\s+(?:workout|session)/i;
+
+const DONE_VERB_RE = /bitirdim|tamamlad[ıi]m|yapt[ıi]m|bitti|finished|completed|done/i;
+
 export function looksLikeWorkoutCompletion(message: string): boolean {
   const msg = message.trim();
   if (!msg) return false;
   if (WORKOUT_DONE_RE.test(msg)) return true;
+  if (ANOTHER_WORKOUT_RE.test(msg) && DONE_VERB_RE.test(msg)) return true;
   return msg.length <= 48 && SESSION_DONE_SHORT_RE.test(msg);
 }
 
 export function parseWorkoutCompletion(
   message: string,
-): { workoutsCompleted: number; caloriesBurned?: number } | null {
+): { workoutsCompleted: number; caloriesBurned?: number; explicitCount?: boolean } | null {
   if (!looksLikeWorkoutCompletion(message)) return null;
   const count = message.match(
     /(\d+)\s*(?:antrenman|workouts?|sessions?|seans)/i,
@@ -34,8 +41,10 @@ export function parseWorkoutCompletion(
   const caloriesBurned = burned
     ? Number.parseInt(burned[1] || burned[2] || "", 10)
     : NaN;
+  const explicitCount = Boolean(count?.[1]) || ANOTHER_WORKOUT_RE.test(message);
   return {
     workoutsCompleted,
+    ...(explicitCount ? { explicitCount: true } : {}),
     ...(Number.isFinite(caloriesBurned) && caloriesBurned >= 20
       ? { caloriesBurned }
       : {}),
