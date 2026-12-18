@@ -59,6 +59,7 @@ import type { SseChunk } from "@/lib/api/sse";
 import type { Json } from "@/lib/types/database.types";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
 import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
+import { decryptMessageRow, encryptMessageContent } from "@/lib/security/field-crypto";
 import {
   INJECTION_SOFT_BLOCK_SCORE,
   persistAndDoneCoachRetry,
@@ -108,7 +109,7 @@ export async function getHistory(
   }
 
   return (data ?? []).slice().reverse().map((row) => {
-    const dto = mapChatMessageRow(row);
+    const dto = mapChatMessageRow(decryptMessageRow(row));
     return {
       ...dto,
       content: coachVisibleMessage(
@@ -139,7 +140,7 @@ async function* streamHighRiskSafetyReply(
         thread_type: "direct",
         sender: "user",
         message_type: "text",
-        content: cleanMessage,
+        content: encryptMessageContent(cleanMessage),
         locale,
         client_idempotency_key: params.clientIdempotencyKey ?? null,
       })
@@ -162,7 +163,7 @@ async function* streamHighRiskSafetyReply(
         thread_type: "direct",
         sender: "coach",
         message_type: "text",
-        content,
+        content: encryptMessageContent(content),
         payload: null,
         tokens_used: 0,
         locale,
@@ -342,7 +343,7 @@ async function* streamKaiosCoachReply(
         thread_type: "direct",
         sender: "user",
         message_type: "text",
-        content: cleanMessage,
+        content: encryptMessageContent(cleanMessage),
         locale,
         client_idempotency_key: params.clientIdempotencyKey ?? null,
       })
@@ -589,7 +590,7 @@ async function* streamKaiosCoachReply(
         thread_type: "direct",
         sender: "coach",
         message_type: meta.messageType,
-        content: assistantText,
+        content: encryptMessageContent(assistantText),
         payload: (meta.payload ?? null) as Json | null,
         tokens_used: totalTokens,
         locale,

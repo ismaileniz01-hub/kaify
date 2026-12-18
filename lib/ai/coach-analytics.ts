@@ -1,4 +1,5 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
+import { encryptMessageContent } from "@/lib/security/field-crypto";
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { createPendingAnalyticsConfirmation } from "@/lib/services/analytics-confirmation.service";
 import type { Json } from "@/lib/types/database.types";
@@ -80,7 +81,7 @@ async function attachConfirmationToMessage(params: {
       thread_type: "direct",
       sender: "coach",
       message_type: "text",
-      content,
+      content: encryptMessageContent(content),
       payload: confirmationData as unknown as Json,
       locale,
     })

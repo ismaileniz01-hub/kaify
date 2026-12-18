@@ -28,6 +28,8 @@ type TeamMessage = {
 };
 
 type ChatMessageRow = Database["public"]["Tables"]["chat_messages"]["Row"];
+/** Field-encryption marker (lib/security/field-crypto.ts); server-only to decrypt. */
+const ENCRYPTED_PREFIX = "kfe1:";
 
 function isMeetingThisWeek(messages: ChatMessageDTO[]): boolean {
   const weekStart = new Date();
@@ -118,6 +120,7 @@ export default function TeamChatPage() {
     const supabase = tryCreateBrowserSupabaseClient();
     if (!supabase) return;
 
+    let reloadTimer: ReturnType<typeof setTimeout> | null = null;
     const channel = supabase
       .channel(`team-chat:${profile.id}`)
       .on(
@@ -130,6 +133,13 @@ export default function TeamChatPage() {
         },
         (payload) => {
           const row = payload.new as ChatMessageRow;
+          if (typeof row.content === "string" && row.content.startsWith(ENCRYPTED_PREFIX)) {
+            // Stored encrypted; only the server can read it. Reload through the
+            // API (debounced: one meeting inserts several rows at once).
+            if (reloadTimer) clearTimeout(reloadTimer);
+            reloadTimer = setTimeout(loadTeam, 400);
+            return;
+          }
           const mapped = mapRowToTeamMessage(row, lang);
           if (!mapped) return;
           if (row.message_type === "team_meeting") {
@@ -144,9 +154,10 @@ export default function TeamChatPage() {
       .subscribe();
 
     return () => {
+      if (reloadTimer) clearTimeout(reloadTimer);
       void supabase.removeChannel(channel);
     };
-  }, [isAuthenticated, lang, profile?.id, unlocked]);
+  }, [isAuthenticated, lang, loadTeam, profile?.id, unlocked]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });

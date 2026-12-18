@@ -8,6 +8,7 @@ import {
   exportSchemaReadme,
 } from "@/lib/compliance/export-tables";
 import { fetchOwnedRowPage, fetchOwnedRowsPaged } from "@/lib/compliance/export-stream";
+import { decryptExportRow } from "@/lib/security/field-crypto";
 import { createDomainEvent } from "@/lib/events/types";
 import { emitDomainEvent } from "@/lib/events/emit";
 import { cancelUserSubscriptionsImmediately } from "@/lib/services/billing-portal.service";
@@ -103,7 +104,7 @@ export async function exportUserData(userId: string): Promise<UserDataExport> {
     userId,
     authEmail,
     readme: exportSchemaReadme(),
-    profile,
+    profile: decryptExportRow("profiles", profile as Record<string, unknown>),
     referralsMade: referralsMade ?? [],
     referralsReceived: referralsReceived ?? [],
     data,
@@ -209,7 +210,7 @@ async function exportUserDataHeaderAndStreamTables(
     userId,
     authEmail,
     readme: exportSchemaReadme(),
-    profile,
+    profile: decryptExportRow("profiles", profile as Record<string, unknown>),
     referralsMade,
     referralsReceived,
   };

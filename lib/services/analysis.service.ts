@@ -1,6 +1,11 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
+import {
+  decryptField,
+  decryptMessageRows,
+  encryptMessageContent,
+} from "@/lib/security/field-crypto";
 import { ModelRouter, type ImagePipelineResult } from "@/lib/ai/model-router";
 import { personaForCoach } from "@/lib/ai/personas";
 import { refundQuota, reserveQuota } from "@/lib/ai/quota-guard";
@@ -183,7 +188,10 @@ async function loadPhotoUserState(
       weightKg: profile?.weight_kg ?? null,
       dietaryPreference: profile?.dietary_preference ?? null,
       dislikedFoods: profile?.disliked_foods ?? null,
-      healthConditions: profile?.health_conditions ?? null,
+      healthConditions: decryptField(
+        profile?.health_conditions ?? null,
+        "profiles.health_conditions",
+      ),
     }),
     typeof profile?.allergies === "string" && profile.allergies.trim()
       ? `allergies: ${profile.allergies.trim()}`
@@ -235,7 +243,7 @@ async function loadRecentVisionRows(
     });
     return [];
   }
-  return (data ?? []) as StoredVisionRow[];
+  return decryptMessageRows(data as StoredVisionRow[]);
 }
 
 function foodHasUsableMacros(analysis: TechnicalAnalysis): boolean {
@@ -445,7 +453,9 @@ export async function analyzePhoto(
       thread_type: "direct",
       sender: "user",
       message_type: "photo_analysis",
-      content: params.note && params.note.length > 0 ? params.note : "[photo]",
+      content: encryptMessageContent(
+        params.note && params.note.length > 0 ? params.note : "[photo]",
+      ),
       payload: { mimeType: params.mimeType, image_fingerprint: fingerprint } as unknown as Json,
       locale,
     })
@@ -468,7 +478,7 @@ export async function analyzePhoto(
       thread_type: "direct",
       sender: "coach",
       message_type: messageType,
-      content: result.summary,
+      content: encryptMessageContent(result.summary),
       payload,
       tokens_used: result.usage?.total_tokens ?? 0,
       locale,

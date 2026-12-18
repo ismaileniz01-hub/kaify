@@ -4,6 +4,7 @@
  */
 import type { AdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
+import { decryptField, decryptMessageRow, decryptMessageRows } from "@/lib/security/field-crypto";
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
@@ -145,7 +146,7 @@ export async function getProfileLocaleAndSafety(
       typeof data?.disliked_foods === "string" ? data.disliked_foods : null,
     healthConditions:
       typeof data?.health_conditions === "string"
-        ? data.health_conditions
+        ? decryptField(data.health_conditions, "profiles.health_conditions")
         : null,
     equipmentAccess:
       typeof equipment?.equipment_access === "string"
@@ -167,7 +168,11 @@ export async function getCoachingState(
     .select("*")
     .eq("user_id", userId)
     .maybeSingle();
-  return data ?? null;
+  if (!data) return null;
+  return {
+    ...data,
+    injury_notes: decryptField(data.injury_notes, "user_coaching_state.injury_notes"),
+  };
 }
 
 export function buildStateSummary(
@@ -246,7 +251,7 @@ export async function fetchRecentTurns(
     return [];
   }
 
-  const rows = (data ?? []).slice().reverse();
+  const rows = decryptMessageRows(data).reverse();
   const turns: ChatTurn[] = [];
   for (const row of rows) {
     if (!row.content) continue;
@@ -302,7 +307,7 @@ export async function findCoachReplyTo(
     .order("created_at", { ascending: false })
     .limit(1)
     .maybeSingle();
-  return data ?? null;
+  return data ? decryptMessageRow(data) : null;
 }
 
 export async function lookupExistingUserMessageId(

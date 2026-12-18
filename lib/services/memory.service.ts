@@ -3,6 +3,12 @@ import { ModelRouter } from "@/lib/ai/model-router";
 import { TOKEN_BUDGET } from "@/lib/ai/budget";
 import { logger } from "@/lib/logger";
 import {
+  decryptMemoryRow,
+  decryptMessageRows,
+  encryptField,
+  encryptKeyFacts,
+} from "@/lib/security/field-crypto";
+import {
   sanitizeUserText,
   scrubModelOutput,
   wrapUntrustedInput,
@@ -98,8 +104,7 @@ export async function condenseMemory(params: {
     return;
   }
 
-  const rows = (messages ?? [])
-    .slice()
+  const rows = decryptMessageRows(messages)
     .reverse()
     .filter((row): row is { sender: MessageSender; content: string; created_at: string } =>
       typeof row.content === "string" && row.content.length > 0,
@@ -148,7 +153,7 @@ export async function condenseMemory(params: {
   const { error: insertError } = await admin.from("coaching_memory").insert({
     user_id: params.userId,
     coach_id: params.coachId ?? null,
-    summary,
+    summary: encryptField(summary, "coaching_memory.summary"),
   });
 
   if (insertError) {
@@ -204,7 +209,7 @@ async function upsertOneKeyedFact(input: {
     return;
   }
 
-  const existing = (recent ?? []).find((row) => {
+  const existing = (recent ?? []).map(decryptMemoryRow).find((row) => {
     const map = asStringMap(row.key_facts);
     return (
       Boolean(map?.[input.fact.key]) ||
@@ -213,10 +218,13 @@ async function upsertOneKeyedFact(input: {
     );
   });
 
+  const storedSummary = encryptField(summary, "coaching_memory.summary");
+  const storedKeyFacts = encryptKeyFacts(keyFacts);
+
   if (existing?.id) {
     const changes = {
-      summary,
-      key_facts: keyFacts,
+      summary: storedSummary,
+      key_facts: storedKeyFacts,
       coach_id: input.coachId ?? null,
       source_message_id: input.sourceMessageId ?? null,
       created_at: now,
@@ -240,8 +248,8 @@ async function upsertOneKeyedFact(input: {
     user_id: input.userId,
     coach_id: input.coachId ?? null,
     source_message_id: input.sourceMessageId ?? null,
-    summary,
-    key_facts: keyFacts,
+    summary: storedSummary,
+    key_facts: storedKeyFacts,
   };
   const withKey = await admin.from("coaching_memory").insert({
     ...base,
@@ -357,11 +365,11 @@ export async function getRecentMemories(
 function mapMemoryRows(
   rows: { summary: string; created_at: string; key_facts: unknown }[] | null,
 ): RecentMemory[] {
-  return (rows ?? []).map((row) => {
+  return (rows ?? []).map(decryptMemoryRow).map((row) => {
     const keyFacts = asStringMap(row.key_facts);
     const factKey = keyFacts ? Object.keys(keyFacts)[0] : undefined;
     return {
-      summary: row.summary,
+      summary: row.summary ?? "",
       createdAt: row.created_at,
       factKey: factKey ?? null,
       keyFacts,

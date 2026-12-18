@@ -1,5 +1,6 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { logger } from "@/lib/logger";
+import { decryptMessageRows } from "@/lib/security/field-crypto";
 import { CONTACTS, type ContactId } from "@/lib/contacts";
 
 export type InboxCoachDTO = {
@@ -34,7 +35,7 @@ export async function getInbox(): Promise<InboxCoachDTO[]> {
   }
 
   const latestByCoach = new Map<string, InboxPreviewRow>();
-  for (const row of (data ?? []) as InboxPreviewRow[]) {
+  for (const row of decryptMessageRows((data ?? []) as InboxPreviewRow[])) {
     latestByCoach.set(row.coach_id, row);
   }
 

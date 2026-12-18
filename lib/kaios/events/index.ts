@@ -5,6 +5,7 @@
 
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
+import { encryptField } from "@/lib/security/field-crypto";
 import { keepAliveUntilDone } from "@/lib/runtime/background";
 import type { Database, Json } from "@/lib/types/database.types";
 
@@ -202,7 +203,7 @@ async function persistEventMemoryHints(
     await admin.from("coaching_memory").insert({
       user_id: userId,
       coach_id: null,
-      summary: `KAIOS event facts:\n${summary}`,
+      summary: encryptField(`KAIOS event facts:\n${summary}`, "coaching_memory.summary"),
     });
   } catch (error) {
     logger.warn("kaios.event.memory_persist_failed", {
