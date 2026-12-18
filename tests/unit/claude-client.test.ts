@@ -127,7 +127,7 @@ describe("Claude request", () => {
     expect(body).toMatchObject({
       model: "claude-haiku-5-5",
       thinking: { type: "adaptive" },
-      output_config: { effort: "low" },
+      output_config: { effort: "medium" },
     });
     expect(body.max_tokens as number).toBeGreaterThan(350 + 1000);
     for (const key of ["temperature", "top_p", "top_k", "fallbacks"]) {
@@ -219,7 +219,8 @@ describe("Claude photo reading", () => {
       image: { base64: "abc", mimeType: "image/jpeg" },
     });
     expect(result).toEqual({ quality: { score: 8 } });
-    expect(sent[0].body.output_config).toEqual({ effort: "medium" });
+    // Claude reads only under-18 body scans, which think on high.
+    expect(sent[0].body.output_config).toEqual({ effort: "high" });
     expect(sent[0].body.messages[0].content).toEqual([
       { type: "image", source: { type: "base64", media_type: "image/jpeg", data: "abc" } },
       { type: "text", text: "Read this plate." },

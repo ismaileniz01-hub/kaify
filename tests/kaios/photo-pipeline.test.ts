@@ -18,7 +18,7 @@ vi.mock("@/lib/ai/claude.client", async (original) => ({
   streamChatCompletion: vi.fn(),
 }));
 
-import { ModelRouter } from "@/lib/ai/model-router";
+import { ModelRouter, photoReaderFor } from "@/lib/ai/model-router";
 import { AiError } from "@/lib/ai/errors";
 
 const validEnvelope = {
@@ -85,6 +85,75 @@ describe("photo pipeline provider calls", () => {
     expect(result.textCalls).toBe(1);
   });
 
+  it("Gemini reads meal and adult body photos when it has a key", async () => {
+    geminiConfigured = true;
+    generateGeminiJson.mockResolvedValue(validEnvelope);
+    for (const persona of ["maya", "leo"] as const) {
+      await ModelRouter.analyzeImagePipeline({
+        persona,
+        locale: "en",
+        image: { base64: "abc", mimeType: "image/jpeg" },
+      });
+    }
+    expect(generateGeminiJson).toHaveBeenCalledTimes(2);
+    expect(generateClaudeJson).not.toHaveBeenCalled();
+  });
+
+  it("an under-18 meal photo also goes to Gemini", async () => {
+    geminiConfigured = true;
+    generateGeminiJson.mockResolvedValue(validEnvelope);
+    await ModelRouter.analyzeImagePipeline({
+      persona: "maya",
+      locale: "en",
+      under18: true,
+      image: { base64: "abc", mimeType: "image/jpeg" },
+    });
+    expect(generateGeminiJson).toHaveBeenCalledTimes(1);
+    expect(generateClaudeJson).not.toHaveBeenCalled();
+  });
+
+  it("an under-18 body scan goes to Claude on its configured effort, never Gemini", async () => {
+    geminiConfigured = true;
+    generateClaudeJson
+      .mockRejectedValueOnce(new AiError("AI_TIMEOUT", "Claude request timed out"))
+      .mockResolvedValueOnce(validEnvelope);
+    const result = await ModelRouter.analyzeImagePipeline({
+      persona: "leo",
+      locale: "en",
+      under18: true,
+      image: { base64: "abc", mimeType: "image/jpeg" },
+    });
+    expect(result.visionCalls).toBe(2);
+    expect(generateGeminiJson).not.toHaveBeenCalled();
+    const first = generateClaudeJson.mock.calls[0][0] as { effort?: string };
+    expect(first.effort).toBeUndefined();
+  });
+
+  it("Gemini's second look stays on Gemini", async () => {
+    geminiConfigured = true;
+    generateGeminiJson
+      .mockResolvedValueOnce({ quality: { score: 8 } })
+      .mockResolvedValueOnce(validEnvelope);
+    const result = await ModelRouter.analyzeImagePipeline({
+      persona: "maya",
+      locale: "en",
+      image: { base64: "abc", mimeType: "image/jpeg" },
+    });
+    expect(result.visionCalls).toBe(2);
+    expect(generateClaudeJson).not.toHaveBeenCalled();
+    const retry = generateGeminiJson.mock.calls[1][0] as { thinkingLevel?: string };
+    expect(retry.thinkingLevel).toBe("LOW");
+  });
+
+  it("picks the photo reader", () => {
+    expect(photoReaderFor("food", false, true)).toBe("gemini");
+    expect(photoReaderFor("food", true, true)).toBe("gemini");
+    expect(photoReaderFor("body", false, true)).toBe("gemini");
+    expect(photoReaderFor("body", true, true)).toBe("claude");
+    expect(photoReaderFor("body", true, false)).toBe("claude");
+    expect(photoReaderFor("food", false, false)).toBe("claude");
+  });
+
   it("insufficient quality stops before the synthesis", async () => {
     generateClaudeJson.mockResolvedValue({
       quality: { score: 2, issues: ["dark"], tips: ["light"] },
@@ -115,7 +184,7 @@ describe("photo pipeline provider calls", () => {
     const retryArgs = generateClaudeJson.mock.calls[1][0] as {
       effort?: string;
     };
-    expect(retryArgs.effort).toBe("low");
+    expect(retryArgs.effort).toBe("medium");
   });
 
   it("looks a second time after a vision timeout", async () => {

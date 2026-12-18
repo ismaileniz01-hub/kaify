@@ -19,6 +19,7 @@ import { logger as aiLogger } from "@/lib/logger";
 import {
   ANALYSIS_PERSONAS,
   buildSynthesisMessages,
+  type AnalysisKind,
   buildVisionPrompt,
   type AnalysisPersona,
 } from "@/lib/ai/personas";
@@ -44,8 +45,9 @@ import type {
 import type { UsageContext } from "@/lib/ai/usage-ledger";
 
 /**
- * ModelRouter: Claude writes every coach reply and reads every photo. Gemini
- * takes over a single turn when Claude cannot answer it.
+ * ModelRouter: Claude writes every coach reply; Gemini takes over a single turn
+ * when Claude cannot answer it. Photos go to Gemini, except an under-18 body
+ * scan, which Claude reads on high effort.
  */
 
 export type ImagePipelineParams = {
@@ -56,6 +58,8 @@ export type ImagePipelineParams = {
   previousScores?: MuscleScores | null;
   userNote?: string;
   userState?: string;
+  /** The user is under 18: a body scan is read by Claude, never Gemini. */
+  under18?: boolean;
   signal?: AbortSignal;
 };
 
@@ -119,31 +123,63 @@ type VisionRequest = {
   usageContext: UsageContext;
 };
 
+export type PhotoReader = "claude" | "gemini";
+
 /**
- * One photo reading, plus at most one second look when the first failed or came
- * back unusable. The second look goes to Gemini if it is configured.
+ * Product decision (Dec 18): Gemini reads every photo. Only an under-18 body
+ * scan goes to Claude, and it never goes to Gemini. Claude stands in for an
+ * adult's photo only when Gemini has no key, so photos keep working.
+ */
+export function photoReaderFor(
+  kind: AnalysisKind,
+  under18: boolean,
+  geminiConfigured: boolean,
+): PhotoReader {
+  if (kind === "body" && under18) return "claude";
+  return geminiConfigured ? "gemini" : "claude";
+}
+
+function readOnce(
+  request: VisionRequest,
+  reader: PhotoReader,
+  second: boolean,
+): Promise<unknown> {
+  if (reader === "gemini") {
+    return generateGeminiJson({
+      ...request,
+      temperature: 0.2,
+      ...(second ? { thinkingLevel: "LOW" as const } : {}),
+    });
+  }
+  // First look uses the configured effort (high); the second look is quicker.
+  return generateClaudeJson(second ? { ...request, effort: "medium" } : request);
+}
+
+/**
+ * One photo reading, plus at most one second look, by the same reader, when the
+ * first failed or came back unusable.
  */
 async function readPhoto(
   request: VisionRequest,
-  kind: string,
+  kind: AnalysisKind,
+  reader: PhotoReader,
 ): Promise<{ interpreted: InterpretedVisionEnvelope; visionCalls: number }> {
   try {
-    const raw = await generateClaudeJson(request);
+    const raw = await readOnce(request, reader, false);
     const interpreted = interpretVisionEnvelope(raw, MIN_QUALITY_SCORE);
     if (interpreted.status !== "INVALID_PROVIDER_OUTPUT") {
       return { interpreted, visionCalls: 1 };
     }
-    aiLogger.warn("[model-router] vision envelope invalid; second look", { kind });
+    aiLogger.warn("[model-router] vision envelope invalid; second look", { kind, reader });
   } catch (error) {
     if (isRefusal(error) || request.signal?.aborted) throw error;
     aiLogger.warn("[model-router] photo reading failed; second look", {
       code: errorCode(error),
       kind,
+      reader,
     });
   }
-  const raw = isGeminiConfigured()
-    ? await generateGeminiJson({ ...request, temperature: 0.2, thinkingLevel: "LOW" })
-    : await generateClaudeJson({ ...request, effort: "low" });
+  const raw = await readOnce(request, reader, true);
   return { interpreted: interpretVisionEnvelope(raw, MIN_QUALITY_SCORE), visionCalls: 2 };
 }
 
@@ -209,6 +245,7 @@ export const ModelRouter = {
         usageContext: { userId: params.userId, operation: "vision" },
       },
       profile.kind,
+      photoReaderFor(profile.kind, params.under18 === true, isGeminiConfigured()),
     );
 
     if (interpreted.status === "INVALID_PROVIDER_OUTPUT") {

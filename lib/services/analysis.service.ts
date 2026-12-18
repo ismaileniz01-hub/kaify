@@ -1,6 +1,7 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
+import { isUnder18 } from "@/lib/date-utils";
 import { ModelRouter, type ImagePipelineResult } from "@/lib/ai/model-router";
 import { personaForCoach } from "@/lib/ai/personas";
 import { refundQuota, reserveQuota } from "@/lib/ai/quota-guard";
@@ -120,14 +121,14 @@ function extractQuality(payload: Json | null): ImageQuality | null {
   };
 }
 
-async function getLocale(
+async function getLocaleAndAge(
   admin: AdminClient,
   userId: string,
   explicitLocale?: string,
-): Promise<string> {
+): Promise<{ locale: string; under18: boolean }> {
   const { data } = await admin
     .from("profiles")
-    .select("locale")
+    .select("locale, birth_date")
     .eq("id", userId)
     .maybeSingle();
   const savedLocale = resolveLocale(data?.locale);
@@ -140,10 +141,13 @@ async function getLocale(
       .update({ locale: requestedLocale })
       .eq("id", userId);
   }
-  return resolveActiveLocale({
-    savedLocale: requestedLocale,
-    fallbackLocale: "en",
-  });
+  return {
+    locale: resolveActiveLocale({
+      savedLocale: requestedLocale,
+      fallbackLocale: "en",
+    }),
+    under18: isUnder18(data?.birth_date),
+  };
 }
 
 async function loadPhotoUserState(
@@ -308,8 +312,8 @@ export async function analyzePhoto(
   const vision = await prepareVisionImage(params.imageBase64);
   const fingerprint = fingerprintVisionImage(vision.base64, vision.mimeType);
 
-  const [locale, previousScores, priorRows, photoUserState] = await Promise.all([
-    getLocale(admin, params.userId, params.explicitLocale),
+  const [{ locale, under18 }, previousScores, priorRows, photoUserState] = await Promise.all([
+    getLocaleAndAge(admin, params.userId, params.explicitLocale),
     persona.kind === "body"
       ? getPreviousScores(admin, params.userId, params.coachId)
       : Promise.resolve(null),
@@ -379,6 +383,7 @@ export async function analyzePhoto(
       previousScores,
       userNote: params.note,
       userState: photoUserState || undefined,
+      under18,
       signal: params.signal,
     });
   } catch (error) {

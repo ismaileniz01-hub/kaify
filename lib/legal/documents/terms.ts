@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai uses AI systems (including third-party providers such as Anthropic for coaching chat and photo analysis, with Google Gemini as a backup) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Anthropic, Google, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
+          text: "Kaify Ai uses AI systems (including third-party providers such as Anthropic for coaching chat and Google Gemini for photo analysis) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Anthropic, Google, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
         },
         {
           type: "ul",

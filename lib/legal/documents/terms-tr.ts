@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (sohbet koçluğu ve fotoğraf analizi için Anthropic, yedek olarak Google Gemini gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Anthropic, Google veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
+          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (sohbet koçluğu için Anthropic ve fotoğraf analizi için Google Gemini gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Anthropic, Google veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
         },
         {
           type: "ul",

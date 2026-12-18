@@ -4,7 +4,8 @@
  * Coach logic must not embed vendor model strings. Adapters read these
  * defaults (overridable via env). Unknown IDs fail closed at config load.
  *
- * Claude does the work (chat and photos); Gemini is the backup.
+ * Claude writes the coach replies. Gemini reads the photos; Claude reads a
+ * photo only for an under-18 body scan. Each is the other's backup.
  */
 
 export const CLAUDE_DEFAULT_MODEL = "claude-haiku-5-5";
@@ -15,10 +16,10 @@ export const CLAUDE_ALLOWED_MODELS = ["claude-haiku-5-5"] as const;
 /** How much Claude thinks before it answers. */
 export const CLAUDE_EFFORTS = ["low", "medium", "high"] as const;
 export type ClaudeEffort = (typeof CLAUDE_EFFORTS)[number];
-/** Chat has to start quickly. */
-export const CLAUDE_DEFAULT_CHAT_EFFORT: ClaudeEffort = "low";
-/** Photos: quality over speed. */
-export const CLAUDE_DEFAULT_VISION_EFFORT: ClaudeEffort = "medium";
+/** Product decision (Dec 18): medium for now, low if it feels slow. */
+export const CLAUDE_DEFAULT_CHAT_EFFORT: ClaudeEffort = "medium";
+/** Claude reads only under-18 body scans; those think on high. */
+export const CLAUDE_DEFAULT_VISION_EFFORT: ClaudeEffort = "high";
 
 /**
  * Backup model. Google shut down gemini-2.5-flash on 2026-12-01.

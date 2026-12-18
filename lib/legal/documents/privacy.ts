@@ -113,7 +113,7 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Anthropic, the maker of Claude, for coaching chat and photo analysis, and Google Gemini as a backup) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States). Safeguards may include contractual clauses where available.",
+          text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Anthropic, the maker of Claude, for coaching chat and for body photos of users under 18, and Google Gemini for other photo analysis and as a backup for chat) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States). Safeguards may include contractual clauses where available.",
         },
         {
           type: "p",
@@ -140,8 +140,8 @@ export const PRIVACY_DOCUMENT: LegalDocument = {
           items: [
             "Supabase — database, authentication, file storage (EU, Frankfurt)",
             "Railway — application hosting and server logs",
-            "Anthropic (Claude API) — AI coaching chat and photo analysis; we do not send your name or email",
-            "Google Gemini API — backup for AI coaching chat and photo analysis when Anthropic is unavailable",
+            "Anthropic (Claude API) — AI coaching chat, and body photo analysis for users under 18; we do not send your name or email",
+            "Google Gemini API — AI meal and body photo analysis; also answers coaching chat when Anthropic is unavailable",
             "DeepSeek — processed AI coaching chat text until December 2026 (in the People's Republic of China); no longer used",
             "Sentry — error monitoring (personal data is removed before sending)",
             "Upstash — Redis rate limiting and caching",
