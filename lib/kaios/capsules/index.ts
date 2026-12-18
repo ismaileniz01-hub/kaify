@@ -42,6 +42,7 @@ export {
   MAYA_FOOD_ANALYSIS,
   MAYA_MEAL_PLANNING,
   MAYA_HYDRATION,
+  MAYA_PROFILE,
   MAYA_SAFETY,
   selectMayaCapsules,
 } from "@/lib/kaios/capsules/maya";

@@ -219,23 +219,18 @@ describe("KAIOS personality prompt contracts", () => {
       expect(macros).toMatch(/calories, protein, carbs, fat|primary_fields/);
     });
 
-    it("feminine coach voice + gender-aware address rules", () => {
-      const blob = promptBlob({
-        coach: "maya",
-        message: "What should I eat for lunch?",
-        locale: "tr",
-        userState: "user_gender: male",
-      });
-      expect(blob).toMatch(/feminine_coach|not_kai_bro/i);
-      expect(blob).toMatch(/user_gender|male_user|yakışıklı|terminator/i);
-
-      const femaleBlob = promptBlob({
-        coach: "maya",
-        message: "Protein hedefim ne?",
-        locale: "tr",
-        userState: "user_gender: female",
-      });
-      expect(femaleBlob).toMatch(/female_user|güzelim|queen/i);
+    it("warm voice without appearance nicknames", () => {
+      for (const userState of ["user_gender: male", "user_gender: female"]) {
+        const blob = promptBlob({
+          coach: "maya",
+          message: "What should I eat for lunch?",
+          locale: "tr",
+          userState,
+        });
+        expect(blob).toMatch(/not_kai_bro/i);
+        expect(blob).toMatch(/no appearance or gendered compliments/i);
+        expect(blob).not.toMatch(/yakışıklı|güzelim|terminator|queen/i);
+      }
     });
 
     it("food log slang gets macro headroom + no greeting reset capsule", () => {
@@ -252,7 +247,7 @@ describe("KAIOS personality prompt contracts", () => {
       });
       expect(blob).toMatch(/maya\.mode\.food_log|no greeting reset/i);
       expect(blob).toMatch(/active_task:\s*food_log/i);
-      expect(blob).toMatch(/feminine_coach|male_user/i);
+      expect(blob).toMatch(/not_kai_bro/i);
       expect(blob).toMatch(/four labeled macros|confirmation/i);
       expect(blob).toMatch(/after_every_meal|glass of water|bardak su/i);
       expect(blob).toContain("alex_last_plan: Push | Pull");
