@@ -17,7 +17,7 @@
  */
 
 export type CoachLogSignal =
-  | { kind: "workout"; caloriesBurned?: number; workouts: number }
+  | { kind: "workout"; caloriesBurned?: number; workouts: number; explicitCount?: boolean }
   | { kind: "water"; liters: number }
   | { kind: "meal" }
   | { kind: "answer"; yes: boolean };
@@ -47,6 +47,7 @@ export function parseCoachLogMarker(text: string): CoachLogSignal | null {
     return {
       kind: "workout",
       workouts: count != null ? Math.min(5, Math.max(1, Math.round(count))) : 1,
+      ...(count != null ? { explicitCount: true } : {}),
       ...(kcal != null && kcal >= 50 && kcal <= 3000
         ? { caloriesBurned: Math.round(kcal) }
         : {}),

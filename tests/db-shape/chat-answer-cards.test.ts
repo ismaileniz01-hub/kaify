@@ -3,6 +3,7 @@
  * - typed "hayır" never closed the card, so it asked again after reopening;
  * - tap Yes, then type "evet": saved twice (a second card was confirmed);
  * - the same meal sent again opened a second card for it.
+ * Plus: the "I did this" button and Alex's card count one workout a day.
  */
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import {
@@ -26,9 +27,12 @@ import {
   answerLatestPendingAnalytics,
   createPendingAnalyticsCard,
 } from "@/lib/services/analytics-confirmation.service";
+import { markTodayWorkoutDone } from "@/lib/services/analytics.service";
 
 const USER = "40000000-0000-4000-8000-000000000067";
 const WATER_USER = "40000000-0000-4000-8000-000000000068";
+const GYM_USER = "40000000-0000-4000-8000-000000000069";
+const GYM_FRESH_USER = "40000000-0000-4000-8000-000000000070";
 const MEAL = { calories: 520, protein: 32, carbs: 55, fat: 18 };
 
 describe.each(SHAPES)("chat answers and duplicate cards on the $name shape", ({ legacy }) => {
@@ -46,6 +50,8 @@ describe.each(SHAPES)("chat answers and duplicate cards on the $name shape", ({ 
     s = await bootSupabaseLike({ legacy, legacyBefore: K011_LEGACY_BEFORE });
     await createAuthUser(s.db, USER, "k067@db-shape.test");
     await createAuthUser(s.db, WATER_USER, "k068@db-shape.test");
+    await createAuthUser(s.db, GYM_USER, "k069@db-shape.test");
+    await createAuthUser(s.db, GYM_FRESH_USER, "k070@db-shape.test");
   }, 60_000);
 
   beforeEach(() => {
@@ -54,6 +60,51 @@ describe.each(SHAPES)("chat answers and duplicate cards on the $name shape", ({ 
 
   afterAll(async () => {
     await s?.db.close();
+  });
+
+  const today = async (user: string) =>
+    (
+      await s.db.query<{ workouts: number; burned: number }>(
+        `select workouts_completed as workouts, calories_burned as burned
+           from public.analytics_daily
+          where user_id = $1 and entry_date = (timezone('UTC', now()))::date`,
+        [user],
+      )
+    ).rows[0];
+
+  const alexCard = (userId: string) =>
+    createPendingAnalyticsCard({
+      userId,
+      coachId: "alex",
+      source: "chat",
+      payload: {
+        summary: "1 workout · 300 kcal",
+        delta: { workoutsCompleted: 1, caloriesBurned: 300 },
+        workoutOncePerDay: true,
+      },
+    });
+
+  it("the button, then Alex's card on the same day: one workout, the burn kept", async () => {
+    await alexCard(GYM_USER);
+    // The "I did this" button saves today's workout while the card is open.
+    await s.db.query(
+      "select public.increment_analytics_workouts($1, (timezone('UTC', now()))::date)",
+      [GYM_USER],
+    );
+    expect(await markTodayWorkoutDone(GYM_USER)).toBe(1);
+    const yes = await answerLatestPendingAnalytics(GYM_USER, "alex", "yes");
+    expect(yes.outcome).toBe("confirmed");
+    expect(Number((await today(GYM_USER))!.workouts)).toBe(1);
+    expect((await today(GYM_USER))!.burned).toBe(300);
+  });
+
+  it("Alex's card alone still counts the day's first workout", async () => {
+    await alexCard(GYM_FRESH_USER);
+    await answerLatestPendingAnalytics(GYM_FRESH_USER, "alex", "yes");
+    expect(Number((await today(GYM_FRESH_USER))!.workouts)).toBe(1);
+    // The button afterwards does not add a second one.
+    expect(await markTodayWorkoutDone(GYM_FRESH_USER)).toBe(1);
+    expect(Number((await today(GYM_FRESH_USER))!.workouts)).toBe(1);
   });
 
   it("the same meal again reuses its open card", async () => {

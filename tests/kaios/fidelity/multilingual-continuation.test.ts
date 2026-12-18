@@ -455,7 +455,10 @@ describe("buddy nicknames per locale pack", () => {
   it("compiled TR prompt keeps Kai buddy_address without flattening to Alex", () => {
     const { blob } = promptInspection("tr", "bilmiyorum");
     expect(blob).toMatch(/buddy_address/);
-    expect(blob).toMatch(/3 mesaj|every 3|nickname_cadence/i);
+    expect(blob).toMatch(/nickname_cadence/i);
+    // Kai earns nicknames by familiarity, not on a message count.
+    expect(blob).toMatch(/new_or_unknown: no nickname/);
+    expect(blob).not.toMatch(/every 3 Kai messages/);
     expect(blob).toMatch(/kanka/);
     expect(blob).toMatch(/distinct_coaches|not_alex|sounding like Alex/i);
   });

@@ -3,7 +3,7 @@ import { ApiError } from "@/lib/api/errors";
 import { getOptionalIdempotencyKey } from "@/lib/api/idempotency";
 import { withIdempotency } from "@/lib/api/idempotency-store";
 import { defineRoute } from "@/lib/api/route-handler";
-import { incrementTodayWorkout } from "@/lib/services/analytics.service";
+import { markTodayWorkoutDone } from "@/lib/services/analytics.service";
 import { logWorkoutSession } from "@/lib/services/workout-plan.service";
 import { featureFlags } from "@/lib/feature-flags";
 import {
@@ -22,7 +22,7 @@ const bodySchema = z
   })
   .optional();
 
-/** POST /api/analytics/workout-log — atomic workouts_completed + 1. */
+/** POST /api/analytics/workout-log — marks today as a workout day (one a day). */
 export const POST = defineRoute(
   // K-065: workout logs are health data; store them only after health consent.
   { route: "POST /api/analytics/workout-log", rateLimit: "checkin", requireAiConsent: true },
@@ -55,7 +55,7 @@ export const POST = defineRoute(
             sets: loggedSets,
           });
         }
-        const workoutsCompleted = await incrementTodayWorkout(user.id);
+        const workoutsCompleted = await markTodayWorkoutDone(user.id);
         return { ok: true as const, workoutsCompleted };
       },
     });

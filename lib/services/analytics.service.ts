@@ -583,6 +583,28 @@ export async function addMealToAnalytics(
  * Atomically logs one completed workout for the user's local today.
  * Falls back to a snapshot + patch if the increment RPC is not deployed yet.
  */
+/** Today's workouts, read fresh (no cache): decides whether one more counts. */
+export async function readTodayWorkoutCount(userId: string): Promise<number> {
+  const timezone = await resolveUserTimezone(userId);
+  const row = await readAnalyticsDailyRow(
+    createAnalyticsAdminReadClient(),
+    userId,
+    localTodayDate(timezone),
+  );
+  return Number(row?.workouts_completed) || 0;
+}
+
+/**
+ * The "I did this" button and a finished plan session mark today as a workout
+ * day. Pressing it for a second exercise, or after Alex's card already saved
+ * today's workout, adds none: one workout a day (product decision, Dec 18).
+ */
+export async function markTodayWorkoutDone(userId: string): Promise<number> {
+  const current = await readTodayWorkoutCount(userId);
+  if (current >= 1) return current;
+  return incrementTodayWorkout(userId);
+}
+
 export async function incrementTodayWorkout(userId: string): Promise<number> {
   const timezone = await resolveUserTimezone(userId);
   const date = localTodayDate(timezone);

@@ -3,6 +3,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError } from "@/lib/api/errors";
 import { writeConfirmAnalyticsPending } from "@/lib/repositories/analytics-write.repository";
+import { readTodayWorkoutCount } from "@/lib/services/analytics.service";
 import { invalidateHomeBundleCache, invalidateUserReadCaches } from "@/lib/cache/invalidate";
 import { sanitizeAnalyticsPatch, sanitizeMealMacros } from "@/lib/analytics/bounds";
 import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
@@ -132,6 +133,7 @@ export async function createPendingAnalyticsCard(params: CardParams): Promise<Pe
     meal: params.payload.meal
       ? sanitizeMealMacros(params.payload.meal)
       : undefined,
+    ...(params.payload.workoutOncePerDay === true ? { workoutOncePerDay: true } : {}),
   };
   const duplicate = await findDuplicateCard(admin, params, payload);
   if (duplicate) return duplicate;
@@ -320,6 +322,39 @@ async function stampConfirmationOnChatMessages(params: {
   }
 }
 
+/**
+ * One workout a day: when the "I did this" button (or another card) saved
+ * today's workout after this card was offered, confirming it adds the burn
+ * but not a second workout.
+ */
+async function dropWorkoutIfAlreadyLogged(
+  admin: SupabaseClient,
+  userId: string,
+  pendingId: string,
+  payload: unknown,
+): Promise<void> {
+  const card = payload as PendingAnalyticsPayload | null;
+  if (card?.workoutOncePerDay !== true || !card.delta?.workoutsCompleted) return;
+  try {
+    if ((await readTodayWorkoutCount(userId)) < 1) return;
+  } catch {
+    return; // Unknown: save as offered rather than block the confirm.
+  }
+  const rest = { ...card.delta };
+  delete rest.workoutsCompleted;
+  const { error } = await admin
+    .from("analytics_pending_confirmations")
+    .update({ payload: { ...card, delta: rest } })
+    .eq("id", pendingId)
+    .eq("user_id", userId)
+    .eq("status", "pending");
+  if (error) {
+    logger.warn("[analytics-confirm] could not drop the repeat workout", {
+      error: error.message,
+    });
+  }
+}
+
 export async function confirmPendingAnalytics(
   userId: string,
   pendingId: string,
@@ -367,6 +402,8 @@ export async function confirmPendingAnalytics(
     });
     return;
   }
+
+  await dropWorkoutIfAlreadyLogged(admin, userId, pendingId, pending.payload);
 
   try {
     await writeConfirmAnalyticsPending(userId, pendingId);

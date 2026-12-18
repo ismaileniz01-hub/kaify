@@ -17,7 +17,7 @@ const h = vi.hoisted(() => ({ admin: null as unknown }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminSupabaseClient: () => h.admin }));
 vi.mock("@/lib/feature-flags", () => ({ featureFlags: { workoutPlans: () => true } }));
-vi.mock("@/lib/services/analytics.service", () => ({ incrementTodayWorkout: async () => 1 }));
+vi.mock("@/lib/services/analytics.service", () => ({ markTodayWorkoutDone: async () => 1 }));
 
 import { logWorkoutSession } from "@/lib/services/workout-plan.service";
 

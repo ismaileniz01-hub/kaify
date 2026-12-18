@@ -1,7 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
-import { incrementTodayWorkout } from "@/lib/services/analytics.service";
+import { markTodayWorkoutDone } from "@/lib/services/analytics.service";
 import { featureFlags } from "@/lib/feature-flags";
 import { localTodayDate } from "@/lib/date-utils";
 import {
@@ -256,7 +256,7 @@ export async function logWorkoutSession(input: {
   const sessionDate = localTodayDate(input.timezone ?? "UTC");
   const incrementIfCompleted = async () => {
     if (input.status !== "completed") return { ok: true as const };
-    const workoutsCompleted = await incrementTodayWorkout(input.userId);
+    const workoutsCompleted = await markTodayWorkoutDone(input.userId);
     return { ok: true as const, workoutsCompleted };
   };
 

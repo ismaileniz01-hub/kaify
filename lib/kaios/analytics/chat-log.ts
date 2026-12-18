@@ -33,6 +33,11 @@ export type ChatLogPatch = {
   /** K-024: amounts to add on confirm, never a computed daily total. */
   delta: AnalyticsDelta;
   tool: string;
+  /**
+   * A workout that counts once a day: if the "I did this" button or another
+   * card logged today's workout before this card is answered, it adds none.
+   */
+  oncePerDay?: boolean;
 };
 
 export {
@@ -202,16 +207,30 @@ export function patchForCoachChatLog(
         ? {
             workoutsCompleted: signal.workouts,
             caloriesBurned: signal.caloriesBurned,
+            explicitCount: signal.explicitCount,
           }
         : parseWorkoutCompletion(userMessage);
     if (!workout) return null;
-    const sessionKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
+    const rawKcal = workout.caloriesBurned ?? opts?.sessionKcal ?? null;
+    const sessionKcal = rawKcal != null && rawKcal >= 50 ? rawKcal : null;
+    // Product decision (Dec 18): one workout a day, whether it came from the
+    // "I did this" button or from Alex, unless they say it is another one.
+    const loggedToday = (opts?.currentWorkouts ?? 0) >= 1 && workout.explicitCount !== true;
+    if (loggedToday) {
+      // Today's workout and its burn are already in: nothing new to ask.
+      if (sessionKcal == null || (opts?.currentBurned ?? 0) > 0) return null;
+      return {
+        tool: "logWorkout",
+        summary: `${sessionKcal} kcal burned (today's workout is already logged)`,
+        delta: { caloriesBurned: sessionKcal },
+      };
+    }
     const delta: AnalyticsDelta = { workoutsCompleted: workout.workoutsCompleted };
-    if (sessionKcal != null && sessionKcal >= 50) {
+    if (sessionKcal != null) {
       delta.caloriesBurned = sessionKcal;
     }
     const summary =
-      sessionKcal != null && sessionKcal >= 50
+      sessionKcal != null
         ? workout.workoutsCompleted > 1
           ? `${workout.workoutsCompleted} workout(s), ${sessionKcal} kcal burned`
           : `1 workout · ${sessionKcal} kcal`
@@ -220,6 +239,7 @@ export function patchForCoachChatLog(
       tool: "logWorkout",
       summary,
       delta,
+      ...(workout.explicitCount === true ? {} : { oncePerDay: true }),
     };
   }
   return null;
@@ -329,7 +349,11 @@ export async function maybeQueueCoachLogConfirmation(input: {
   });
   if (!spec) return { truths: [] };
 
-  const pendingPayload = { summary: spec.summary, delta: spec.delta };
+  const pendingPayload = {
+    summary: spec.summary,
+    delta: spec.delta,
+    ...(spec.oncePerDay ? { workoutOncePerDay: true } : {}),
+  };
   const { pendingId, status } = await createPendingAnalyticsCard({
     userId: input.userId,
     coachId: input.coach,

@@ -35,6 +35,8 @@ export type PendingAnalyticsPayload = {
   patch?: Record<string, number>;
   delta?: AnalyticsDelta;
   meal?: { calories: number; protein: number; carbs: number; fat: number };
+  /** One workout a day: adds none if today already has one when confirmed. */
+  workoutOncePerDay?: boolean;
 };
 
 /** Clamp a delta to sane per-card amounts; drops anything non-positive. */
