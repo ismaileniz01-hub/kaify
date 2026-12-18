@@ -125,7 +125,8 @@ describe("field encryption (AES-256-GCM)", () => {
       "eski düz metin",
       null,
     ]);
-    expect(decryptMessageRow({ id: "4" })).toEqual({ id: "4" });
+    const withoutContent: { id: string; content?: string | null } = { id: "4" };
+    expect(decryptMessageRow(withoutContent)).toEqual({ id: "4" });
   });
 
   it("encrypts key_facts values but keeps the keys", () => {
