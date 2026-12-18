@@ -1,12 +1,12 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
-import { isUnder18 } from "@/lib/date-utils";
 import { ModelRouter, type ImagePipelineResult } from "@/lib/ai/model-router";
 import { personaForCoach } from "@/lib/ai/personas";
 import { refundQuota, reserveQuota } from "@/lib/ai/quota-guard";
 import { toApiError } from "@/lib/ai/errors";
 import { prepareVisionImage } from "@/lib/security/image";
+import { isUnder18 } from "@/lib/date-utils";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import {
   requestPhotoAnalyticsConfirmation,
