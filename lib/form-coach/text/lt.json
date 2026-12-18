@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Pasiruošimas",
+  "movement": "Judesys",
+  "good_rep": "Geras pakartojimas",
+  "breathing": "Kvėpavimas",
+  "tempo": "Tempas",
+  "main_muscles": "Pagrindiniai raumenys",
+  "helper_muscles": "Pagalbiniai raumenys",
+  "mistakes": "Dažnos klaidos",
+  "safety": "Saugumas",
+  "easier": "Lengviau",
+  "harder": "Sunkiau",
+  "rules": "Taisyklės visiems pratimams",
+  "not_checked": "Kamera to patikrinti negali. Stebėk pats.",
+  "cam_start": "Tikrinti techniką kamera",
+  "timer_start": "Paleisti laikmatį",
+  "cam_trial": "Tai bandomoji versija, ji gali klysti. Jei ką nors skauda, sustok, kad ir ką sakytų programėlė.",
+  "cam_private": "Vaizdas lieka tavo įrenginyje. Jis neįrašomas ir nesiunčiamas.",
+  "cam_download": "Pirmą kartą atsisiunčiama apie 15 MB.",
+  "start": "Pradėti",
+  "finish": "Baigti seriją",
+  "close": "Uždaryti",
+  "reps": "Pakartojimai",
+  "time": "Laikas",
+  "clean_reps": "Švarūs pakartojimai",
+  "sound_on": "Garsas įjungtas",
+  "sound_off": "Garsas išjungtas",
+  "switch_camera": "Perjungti kamerą",
+  "loading": "Ruošiama kamera",
+  "result": "Tavo serija",
+  "again": "Daryti dar vieną seriją",
+  "use_reps": "Naudoti šiuos pakartojimus",
+  "no_issues": "Tuose taškuose, kuriuos kamera galėjo patikrinti, klaidų nėra.",
+  "no_permission": "Prieiga prie kameros išjungta. Leisk ją nustatymuose ir bandyk dar kartą.",
+  "no_camera": "Nepavyko atidaryti kameros. Uždaryk kitas ją naudojančias programėles ir bandyk dar kartą.",
+  "load_failed": "Nepavyko paleisti technikos tikrinimo. Patikrink ryšį ir bandyk dar kartą.",
+  "cam_red": "Mažos klaidos šviečia geltonai, didelės – raudonai. Taip pat išgirsi, kaip jas pataisyti.",
+  "rest": "Poilsis",
+  "exact": "Tikslesnis sekimas",
+  "exact_hint": "Stabiliau seka sąnarius. Atsisiunčia 31 MB, todėl naudok Wi-Fi.",
+  "angle_elbow": "Alkūnės kampas",
+  "angle_shoulder": "Peties kampas",
+  "angle_hip": "Klubo kampas",
+  "angle_knee": "Kelio kampas",
+  "set_of": "Serija {n}/{m}",
+  "next_set": "Kita serija",
+  "next_exercise": "Kitas pratimas",
+  "finish_exercise": "Baigti pratimą",
+  "finish_workout": "Baigti treniruotę",
+  "finish_anyway": "Trūksta kelių serijų. Vis tiek baigti",
+  "begin_exercise": "Pradėti",
+  "resume": "Tęsti",
+  "swap": "Pakeisti",
+  "instead_of": "Planuota: {name}",
+  "by_hand": "Daryti be kameros",
+  "by_camera": "Daryti su kamera",
+  "set_done": "Serija baigta",
+  "start_now": "Pradėti dabar",
+  "more_rest": "+15 s",
+  "auto_next": "Po poilsio kita serija prasidės pati.",
+  "weight": "Svoris (kg)",
+  "more": "Daugiau",
+  "less": "Mažiau",
+  "congrats": "Šaunu!",
+  "all_sets": "Visos serijos baigtos.",
+  "sets": "Serijos",
+  "total_weight": "Bendras svoris",
+  "best": "Tavo geriausias pratimas",
+  "improve": "Kitam kartui",
+  "verdict_perfect": "Puiki treniruotė",
+  "verdict_strong": "Stipri treniruotė",
+  "verdict_good": "Geras darbas",
+  "verdict_started": "Pradžia irgi svarbi",
+  "verdict_perfect_why": "Visos serijos baigtos, pakartojimai buvo švarūs.",
+  "verdict_strong_why": "Visos serijos baigtos. Kitas žingsnis – švaresni pakartojimai.",
+  "verdict_good_why": "Didžioji treniruotės dalis padaryta.",
+  "verdict_started_why": "Šiandien buvo trumpa. Kitą kartą pabandyk viena serija daugiau.",
+  "sending": "Santrauka siunčiama Alex",
+  "sent": "Alex turi tavo treniruotės santrauką.",
+  "send_failed": "Santrauka neišsaugota. Patikrink ryšį ir bandyk dar kartą.",
+  "retry": "Bandyti dar kartą",
+  "ask_alex": "Kalbėtis su Alex",
+  "done": "Atlikta",
+  "kept": "Treniruotė lieka šiame įrenginyje. Šiandien gali ją tęsti vėliau.",
+  "from_here": "Iš čia galiu patikrinti {n} iš {m} taškų.",
+  "alex_draft": "Baigiau treniruotę. Kaip sekėsi ir ką kitą kartą pakeisti?",
+  "cam_summary": "Po treniruotės Alex gauna tik trumpą santrauką: serijas, pakartojimus, svorį ir ką taisyti.",
+  "any_place": "Tinka ir kita vieta. Jei tavęs nematysiu, pasakysiu.",
+  "replay_wrong": "Štai kaip tai atrodė.",
+  "replay_best": "Tavo švariausias pakartojimas.",
+  "replay_note": "Piešinys, ne vaizdo įrašas.",
+  "one_side": "Padėk jį dirbančios rankos pusėje.",
+  "locked": "Seku tik tave",
+  "gentle": "Maža pataisa",
+  "firm": "Atsargiai",
+  "auto_translated": "Šis tekstas išverstas automatiškai."
+ },
+ "rules": {
+  "warm_up": "Pirma padaryk 1-2 apšilimo serijas su mažu svoriu.",
+  "weight": "Rinkis svorį, su kuriuo technika išlieka gera iki paskutinio pakartojimo.",
+  "range": "Judėk kuo didesne amplitude, kurią gali kontroliuoti.",
+  "pain": "Iškart sustok, jei jauti aštrų skausmą, tirpimą, galvos svaigimą ar skausmą krūtinėje.",
+  "pressure": "Jei tavo kraujospūdis aukštas arba turi širdies problemų, niekada nesulaikyk kvėpavimo ir pirma paklausk gydytojo."
+ },
+ "breath": {
+  "push": "Iškvėpk stumdamas, įkvėpk grįždamas.",
+  "pull": "Iškvėpk traukdamas, įkvėpk grįždamas.",
+  "effort": "Iškvėpk sunkiojoje dalyje, įkvėpk grįždamas.",
+  "steady": "Kvėpuok tolygiai. Nesulaikyk kvėpavimo.",
+  "brace": "Prieš pakartojimą įkvėpk ir įtempk pilvą. Iškvėpk po sunkiausio taško."
+ },
+ "tempo": {
+  "controlled": "1-2 sekundės sunkiajai daliai, 2-3 sekundės grįžimui.",
+  "jump": "Greitai aukštyn, minkštas nusileidimas. Prieš kitą pakartojimą atgauk pusiausvyrą.",
+  "hold": "Laikyk nejudėdamas. Sustok, kai technika suprastėja.",
+  "slow": "Lėtai ir nesustojant, 4-6 sekundės pakartojimui.",
+  "rhythm": "Kuo greičiau, kol klubai ir nugara nejuda.",
+  "walk": "Trumpi, vienodi žingsniai. Neskubėk.",
+  "climb": "Po kiekvieno žingsnio sustok ir atgauk pusiausvyrą."
+ },
+ "view": {
+  "side": "Padėk telefoną iš šono, klubų aukštyje, už 2-3 metrų.",
+  "front": "Padėk telefoną priešais save, krūtinės aukštyje, už 2-3 metrų.",
+  "diagonal": "Padėk telefoną įstrižai priešais save, klubų aukštyje, už 2-3 metrų.",
+  "back": "Padėk telefoną už savęs, krūtinės aukštyje, už 2-3 metrų.",
+  "head": "Padėk telefoną už galvos, šiek tiek aukščiau suolo, už 2 metrų.",
+  "above": "Padėk telefoną ant ko nors aukšto, kad matytų tave iš viršaus."
+ },
+ "level": {
+  "full": "Skaičiuoja pakartojimus ir tikrina techniką.",
+  "partial": "Skaičiuoja pakartojimus ir tikrina dalį technikos.",
+  "count": "Skaičiuoja pakartojimus, tikrina amplitudę ir greitį. Treniruoklis užstoja likusį kūną.",
+  "timer": "Tik matuoja laiką. Šio pratimo kamera įvertinti negali."
+ },
+ "status": {
+  "step_back": "Atsitrauk, kol matysis visas kūnas.",
+  "too_dark": "Per tamsu. Įjunk daugiau šviesos.",
+  "one_person": "Seku tik tave. Jei pasirinkau kitą žmogų, paliesk save ekrane.",
+  "hold_still": "Stovėk ramiai pradinėje padėtyje.",
+  "begin": "Paruošta. Gali pradėti.",
+  "lost": "Blogai tave matau. Skaičiavimas pristabdytas.",
+  "fixed": "Va taip, pataisyta. Tęsk taip pat.",
+  "last_two": "Dar du pakartojimai.",
+  "target": "Tikslas pasiektas. Gali baigti seriją.",
+  "move": "Iš čia blogai tave matau. Paslink telefoną arba pasitrauk pats."
+ },
+ "advice": {
+  "stop_and_check": "Sustok čia. Prieš kitą seriją pataisyk techniką.",
+  "lighten": "Kitoje serijoje imk mažesnį svorį.",
+  "fix_one_thing": "Palik tą patį svorį ir kitoje serijoje dirbk su šiuo vienu dalyku.",
+  "keep": "Gera serija. Kitą daryk taip pat.",
+  "progress": "Švari serija. Kitą gali šiek tiek pasunkinti.",
+  "not_enough_data": "Kamera matė per mažai, kad įvertintų šią seriją."
+ },
+ "muscle": {
+  "chest": "Krūtinė",
+  "upper_chest": "Viršutinė krūtinė",
+  "lower_chest": "Apatinė krūtinė",
+  "front_delts": "Priekiniai pečiai",
+  "side_delts": "Šoniniai pečiai",
+  "rear_delts": "Galiniai pečiai",
+  "shoulders": "Pečiai",
+  "rotator_cuff": "Rotatorių manžetė",
+  "triceps": "Tricepsas",
+  "biceps": "Bicepsas",
+  "forearms": "Dilbiai",
+  "grip": "Sugriebimas",
+  "lats": "Platieji nugaros raumenys",
+  "mid_back": "Nugaros vidurys",
+  "upper_back": "Viršutinė nugara",
+  "traps": "Trapecijos",
+  "lower_back": "Apatinė nugara",
+  "abs": "Pilvo raumenys",
+  "obliques": "Šoniniai pilvo raumenys",
+  "glutes": "Sėdmenys",
+  "side_glutes": "Išoriniai klubai",
+  "quads": "Priekinės šlaunys",
+  "hamstrings": "Užpakalinės šlaunys",
+  "inner_thighs": "Vidinės šlaunys",
+  "hip_flexors": "Klubų lenkiamieji raumenys",
+  "calves": "Blauzdos",
+  "deep_calves": "Gilusis blauzdos raumuo (soleus)",
+  "heart_lungs": "Širdis ir plaučiai",
+  "stabilizers": "Pusiausvyros raumenys"
+ },
+ "talk": {
+  "good": [
+   "Labai gerai, būtent taip.",
+   "Švarus pakartojimas, tęsk.",
+   "Technika atrodo gerai.",
+   "Puikus ritmas.",
+   "Va taip."
+  ],
+  "push": [
+   "Pirmyn, tu gali.",
+   "Nesustok, beveik baigta.",
+   "Esi stiprus, tęsk.",
+   "Dar vieną, pirmyn."
+  ],
+  "grind": [
+   "Matau, kad darosi sunku. Užbaik.",
+   "Lėčiau, bet kontroliuojamai. Tęsk.",
+   "Dabar svarbiausia. Nesustok."
+  ],
+  "half": [
+   "Pusė jau yra, taip ir toliau.",
+   "Pusė padaryta."
+  ],
+  "posture": [
+   "Stovėk tiesiai ir įtempk pilvą.",
+   "Kvėpuok, nesulaikyk kvėpavimo.",
+   "Atpalaiduok pečius.",
+   "Grįždamas neskubėk."
+  ],
+  "extra": [
+   "Tikslas viršytas, puiku.",
+   "Šis jau papildomas.",
+   "Tęsk, kol technika gera."
+  ],
+  "idle": [
+   "Tęsk, kai būsi pasiruošęs.",
+   "Įkvėpk ir dar vieną."
+  ],
+  "hold": [
+   "Labai gerai, nejudėk.",
+   "Laikykis, sekasi gerai.",
+   "Dar truputį, tu gali."
+  ],
+  "rest": [
+   "Gera serija. Dabar pailsėk.",
+   "Serija baigta. Atgauk kvapą.",
+   "Šaunu. Atsigerk vandens ir pailsėk."
+  ],
+  "rest_soon": [
+   "Liko dešimt sekundžių, ruoškis."
+  ],
+  "set_go": [
+   "Kita serija. Užimk vietą.",
+   "Poilsis baigėsi. Užimk padėtį."
+  ],
+  "last_set": [
+   "Paskutinė serija. Atiduok viską.",
+   "Tai paskutinė serija, pirmyn."
+  ],
+  "exercise_done": [
+   "Šaunu, šis pratimas baigtas.",
+   "Visos serijos baigtos, šaunu."
+  ],
+  "workout_done": [
+   "Šaunu, treniruotė baigta. Puikus darbas."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Nusileidi per mažai",
+   "why": "Trūksta dalies, kurioje raumuo tempiasi.",
+   "cue": "Leiskis šiek tiek žemiau."
+  },
+  "partial_top": {
+   "what": "Sustoji per anksti",
+   "why": "Raumuo nesusitraukia iki galo.",
+   "cue": "Užbaik judesį."
+  },
+  "partial_pull": {
+   "what": "Netrauki pakankamai toli",
+   "why": "Mentės nesusiglaudžia.",
+   "cue": "Patrauk šiek tiek toliau."
+  },
+  "heel_not_low": {
+   "what": "Kulnai nusileidžia per mažai",
+   "why": "Blauzda nesitempia, o ši dalis svarbiausia.",
+   "cue": "Nuleisk kulnus žemiau."
+  },
+  "no_full_stretch": {
+   "what": "Negrįžti iki galo",
+   "why": "Trūksta dalies, kurioje raumuo tempiasi.",
+   "cue": "Grįžk, kol rankos bus tiesios."
+  },
+  "arms_not_straight": {
+   "what": "Rankos neišsitiesia",
+   "why": "Trūksta sunkiausios judesio dalies.",
+   "cue": "Ištiesk rankas iki galo."
+  },
+  "hips_not_open": {
+   "what": "Klubai neatsiveria iki galo",
+   "why": "Sėdmenys nesusitraukia iki galo.",
+   "cue": "Stumk klubus toliau ir suspausk sėdmenis."
+  },
+  "knee_drive_short": {
+   "what": "Kelis per mažai ateina į priekį",
+   "why": "Pilvas atlieka tik pusę darbo.",
+   "cue": "Trauk kelį arčiau krūtinės."
+  },
+  "holds_too_high": {
+   "what": "Laikai per aukštai",
+   "why": "Šlaunims tenka mažiau krūvio.",
+   "cue": "Nuslysk šiek tiek žemiau."
+  },
+  "drops_fast": {
+   "what": "Grįžti per greitai",
+   "why": "Raumenys ilsisi, o krūvis tenka sąnariams.",
+   "cue": "Grįždamas sulėtink."
+  },
+  "rushes": {
+   "what": "Judi per greitai",
+   "why": "Vietoj raumenų dirba inercija.",
+   "cue": "Sulėtink ir išlaikyk kontrolę."
+  },
+  "no_pause": {
+   "what": "Nedarai pauzės",
+   "why": "Raumuo nesusitraukia iki galo.",
+   "cue": "Trumpam sustok pabaigoje."
+  },
+  "bounces": {
+   "what": "Atmuši štangą nuo krūtinės",
+   "why": "Prarandi kontrolę, o smūgis tenka šonkauliams.",
+   "cue": "Trumpam sustok ant krūtinės."
+  },
+  "hips_sag": {
+   "what": "Klubai įlinksta",
+   "why": "Krūvis tenka apatinei nugarai, o ne pilvui.",
+   "cue": "Įtempk pilvą ir pakelk klubus."
+  },
+  "hips_high": {
+   "what": "Klubai per aukštai",
+   "why": "Pilvas ir krūtinė dirba mažiau.",
+   "cue": "Nuleisk klubus į vieną liniją."
+  },
+  "hips_drop": {
+   "what": "Klubai leidžiasi",
+   "why": "Krūvis pereina nuo pečių į krūtinę.",
+   "cue": "Laikyk klubus aukštai."
+  },
+  "body_breaks": {
+   "what": "Kūnas lūžta ties klubais",
+   "why": "Klubai siūbuoja, užuot traukusi nugara.",
+   "cue": "Judink kūną kaip vieną visumą."
+  },
+  "torso_swings": {
+   "what": "Siūbuoji liemeniu",
+   "why": "Svorį kelia inercija, o kenčia apatinė nugara.",
+   "cue": "Laikyk kūną ramiai. Jei reikia, imk mažesnį svorį."
+  },
+  "torso_rises": {
+   "what": "Liemuo kyla",
+   "why": "Darbą perima kojos ir apatinė nugara.",
+   "cue": "Išlaikyk liemens pasvirimą."
+  },
+  "torso_turns": {
+   "what": "Kūnas sukasi",
+   "why": "Sukimasis pakeičia raumens darbą.",
+   "cue": "Laikyk krūtinę ir klubus tiesiai."
+  },
+  "leans_back": {
+   "what": "Loštiesi atgal",
+   "why": "Spaudžiama apatinė nugara.",
+   "cue": "Įtempk sėdmenis ir pilvą, stovėk tiesiai."
+  },
+  "leans_sideways": {
+   "what": "Svyri į šoną",
+   "why": "Krūvis tenka vienai nugaros pusei.",
+   "cue": "Laikyk pečius viename lygyje."
+  },
+  "chest_drops": {
+   "what": "Krūtinė krenta į priekį",
+   "why": "Krūvis pereina į apatinę nugarą.",
+   "cue": "Laikyk krūtinę iškeltą."
+  },
+  "hips_rise_first": {
+   "what": "Klubai kyla pirmi",
+   "why": "Nugarai tenka vienai kelti svorį.",
+   "cue": "Kelk krūtinę ir klubus kartu."
+  },
+  "overextends_top": {
+   "what": "Viršuje loštiesi atgal",
+   "why": "Spaudžiama apatinė nugara.",
+   "cue": "Tiesiog stovėk tiesiai. Nesilošk."
+  },
+  "lifts_too_high": {
+   "what": "Keli per aukštai",
+   "why": "Spaudžiama apatinė nugara.",
+   "cue": "Kelk mažiau ir išlaikyk kontrolę."
+  },
+  "hips_lift": {
+   "what": "Klubai atsiplėšia nuo atramos",
+   "why": "Apatinė nugara išlinksta, ir krūvis tenka jai.",
+   "cue": "Prispausk klubus prie atramos."
+  },
+  "hips_move": {
+   "what": "Klubai juda",
+   "why": "Klubai dirba pilvo darbą.",
+   "cue": "Laikyk klubus ramiai ir riesk pilvą."
+  },
+  "leaves_pad": {
+   "what": "Atsitrauki nuo atramos",
+   "why": "Prarandi atramą, padeda apatinė nugara.",
+   "cue": "Lik prisispaudęs prie atramos."
+  },
+  "hip_bends": {
+   "what": "Klubai linksta",
+   "why": "Pilvas netenka krūvio.",
+   "cue": "Laikyk kūną vienoje linijoje."
+  },
+  "back_off_wall": {
+   "what": "Nugara atsitraukia nuo sienos",
+   "why": "Prarandi atramą.",
+   "cue": "Prispausk nugarą prie sienos."
+  },
+  "back_rounds": {
+   "what": "Nugara kuprinasi",
+   "why": "Didėja krūvis stuburui.",
+   "cue": "Sustok, imk mažesnį svorį ir ištiesk nugarą."
+  },
+  "back_arches": {
+   "what": "Apatinė nugara išlinksta",
+   "why": "Krūvis tenka apatinei nugarai.",
+   "cue": "Įtempk pilvą ir nuleisk šonkaulius."
+  },
+  "low_back_lifts": {
+   "what": "Apatinė nugara kyla nuo grindų",
+   "why": "Klubų raumenys traukia stuburą.",
+   "cue": "Prispausk apatinę nugarą ir pakelk kojas."
+  },
+  "pelvis_tucks": {
+   "what": "Klubai kyla nuo sėdynės",
+   "why": "Apatinė nugara kuprinasi su krūviu.",
+   "cue": "Nesileisk taip giliai."
+  },
+  "elbows_flare": {
+   "what": "Alkūnės išsiskleidusios",
+   "why": "Pečiams tenka daugiau krūvio.",
+   "cue": "Priartink alkūnes prie kūno."
+  },
+  "elbows_drop": {
+   "what": "Alkūnės leidžiasi",
+   "why": "Išeina paprastas traukimas.",
+   "cue": "Laikyk alkūnes pečių aukštyje."
+  },
+  "elbow_bends": {
+   "what": "Alkūnių kampas keičiasi",
+   "why": "Darbą perima rankos.",
+   "cue": "Išlaikyk tą patį alkūnių kampą."
+  },
+  "elbow_drifts": {
+   "what": "Žastai juda",
+   "why": "Darbą perima pečiai.",
+   "cue": "Laikyk žastus ramiai."
+  },
+  "arm_leaves_pad": {
+   "what": "Žastas kyla nuo atramos",
+   "why": "Padeda petys ir nugara.",
+   "cue": "Prispausk žastą prie atramos."
+  },
+  "arms_bend": {
+   "what": "Rankos linksta",
+   "why": "Vietoj trapecijų traukia bicepsas.",
+   "cue": "Laikyk rankas tiesias."
+  },
+  "shrugs": {
+   "what": "Pečiai kyla prie ausų",
+   "why": "Darbą perima kaklo raumenys.",
+   "cue": "Nuleisk pečius toliau nuo ausų."
+  },
+  "above_shoulder": {
+   "what": "Keli aukščiau pečių",
+   "why": "Peties sąnaryje lieka mažiau vietos.",
+   "cue": "Sustok pečių aukštyje."
+  },
+  "hand_above_elbow": {
+   "what": "Plaštakos aukščiau alkūnių",
+   "why": "Krūvis pereina į priekinius pečius.",
+   "cue": "Judesį vesk alkūnėmis."
+  },
+  "shoulder_too_deep": {
+   "what": "Leidiesi per giliai",
+   "why": "Peties priekis per daug įtempiamas.",
+   "cue": "Nesileisk taip žemai."
+  },
+  "arms_too_far_back": {
+   "what": "Rankos eina per toli atgal",
+   "why": "Peties priekis per daug įtempiamas.",
+   "cue": "Sustok pečių lygyje."
+  },
+  "uneven_arms": {
+   "what": "Rankos juda nevienodai",
+   "why": "Viena pusė dirba daugiau.",
+   "cue": "Judink abi rankas kartu."
+  },
+  "support_arm_bends": {
+   "what": "Atraminė ranka linksta",
+   "why": "Išeina paprastas atsispaudimas.",
+   "cue": "Ištiesk kitą ranką."
+  },
+  "hands_too_far_up": {
+   "what": "Plaštakos per toli priekyje",
+   "why": "Kenčia pečiai ir riešai.",
+   "cue": "Padėk plaštakas po krūtine."
+  },
+  "hands_too_narrow": {
+   "what": "Plaštakos per arti viena kitos",
+   "why": "Kenčia riešai ir alkūnės.",
+   "cue": "Padėk plaštakas pečių plotyje."
+  },
+  "shoulders_behind_hands": {
+   "what": "Pečiai ne virš plaštakų",
+   "why": "Pečiai netenka krūvio.",
+   "cue": "Perkelk pečius virš plaštakų."
+  },
+  "pulls_too_high": {
+   "what": "Trauki per aukštai",
+   "why": "Vietoj nugaros dirba kaklas ir rankos.",
+   "cue": "Trauk alkūnes link klubų."
+  },
+  "bar_too_high": {
+   "what": "Štanga leidžiasi per aukštai",
+   "why": "Kenčia pečių priekis.",
+   "cue": "Leisk štangą ant apatinės krūtinės."
+  },
+  "bar_drifts": {
+   "what": "Svoris tolsta nuo kūno",
+   "why": "Didėja krūvis nugarai ir pečiams.",
+   "cue": "Laikyk svorį arti kūno."
+  },
+  "behind_neck": {
+   "what": "Trauki už galvos",
+   "why": "Pavojus pečiams ir kaklui.",
+   "cue": "Trauk prie viršutinės krūtinės, priešais save."
+  },
+  "arms_swing": {
+   "what": "Mosuoji rankomis",
+   "why": "Rankos sukuria inerciją, o pilvas ilsisi.",
+   "cue": "Laikyk rankas ramiai."
+  },
+  "arms_only": {
+   "what": "Juda tik rankos",
+   "why": "Šoniniai pilvo raumenys nedirba.",
+   "cue": "Suk ir pečius."
+  },
+  "rotation_missing": {
+   "what": "Neužbaigi sukimo",
+   "why": "Dalis peties nedirba.",
+   "cue": "Pasuk plaštakas iki galo."
+  },
+  "rolls_shoulders": {
+   "what": "Suki pečius ratu",
+   "why": "Sąnarys trinasi be jokios naudos.",
+   "cue": "Kelk tiesiai aukštyn."
+  },
+  "shoulders_forward": {
+   "what": "Pečiai krenta į priekį",
+   "why": "Krūtinė ir viršutinė nugara netenka įtampos.",
+   "cue": "Pakelk krūtinę ir laikyk pečius atgal."
+  },
+  "wrist_bends": {
+   "what": "Riešai linksta atgal",
+   "why": "Kenčia riešai.",
+   "cue": "Laikyk riešus tiesiai."
+  },
+  "forearm_tilts": {
+   "what": "Alkūnės ne po riešais",
+   "why": "Krūvis traukia alkūnes ir pečius į šoną.",
+   "cue": "Laikyk alkūnes po riešais."
+  },
+  "forearm_lifts": {
+   "what": "Dilbis kyla",
+   "why": "Padeda žastas.",
+   "cue": "Laikyk dilbį nuleistą."
+  },
+  "hands_touch_floor": {
+   "what": "Plaštakos liečia grindis",
+   "why": "Raumenys gauna pailsėti.",
+   "cue": "Nedėk plaštakų ant grindų."
+  },
+  "weights_clash": {
+   "what": "Hanteliai susidaužia",
+   "why": "Gali prarasti kontrolę.",
+   "cue": "Sustok prieš pat susilietimą."
+  },
+  "weak_pinch": {
+   "what": "Laikai delnu",
+   "why": "Pirštai ir nykštys nedirba.",
+   "cue": "Spausk pirštų galais ir naudok visus pirštus."
+  },
+  "neck_off_line": {
+   "what": "Galva ne vienoje linijoje",
+   "why": "Kenčia kaklas.",
+   "cue": "Laikyk kaklą ilgą, vienoje linijoje su nugara."
+  },
+  "pulls_neck": {
+   "what": "Trauki kaklą",
+   "why": "Kenčia kaklas.",
+   "cue": "Palik tarpą tarp smakro ir krūtinės."
+  },
+  "knees_cave": {
+   "what": "Keliai krypsta į vidų",
+   "why": "Kelio sąnarys apkraunamas iš šono.",
+   "cue": "Stumk kelius į išorę, pirštų kryptimi."
+  },
+  "knee_caves": {
+   "what": "Kelis krypsta į vidų",
+   "why": "Kelio sąnarys apkraunamas iš šono.",
+   "cue": "Laikyk kelį pirštų kryptimi."
+  },
+  "knees_past_toes": {
+   "what": "Keliai per toli priekyje",
+   "why": "Kelių priekiui tenka daugiau spaudimo.",
+   "cue": "Pastatyk pėdas šiek tiek toliau į priekį."
+  },
+  "knee_locks": {
+   "what": "Užrakini kelius",
+   "why": "Krūvis iš raumenų pereina į sąnarį.",
+   "cue": "Laikyk kelius šiek tiek sulenktus."
+  },
+  "knee_angle_changes": {
+   "what": "Keliai per daug linksta",
+   "why": "Išeina pritūpimas.",
+   "cue": "Laikyk kelius ramiai ir stumk klubus atgal."
+  },
+  "knees_bend": {
+   "what": "Keliai linksta",
+   "why": "Darbą perima šlaunys.",
+   "cue": "Laikyk kojas tiesias."
+  },
+  "support_leg_bends": {
+   "what": "Kita koja linksta",
+   "why": "Prarandi tempimą ir pusiausvyrą.",
+   "cue": "Laikyk kitą koją tiesią."
+  },
+  "heels_lift": {
+   "what": "Kulnai kyla",
+   "why": "Virsti į priekį, o krūvis tenka keliams.",
+   "cue": "Spausk kulnus į grindis."
+  },
+  "stiff_landing": {
+   "what": "Nusileidi tiesiomis kojomis",
+   "why": "Smūgis tenka sąnariams.",
+   "cue": "Sulenk kelius ir nusileisk minkštai."
+  },
+  "step_length_off": {
+   "what": "Netinkamas žingsnio ilgis",
+   "why": "Trumpas žingsnis apkrauna kelį, ilgas – kirkšnį.",
+   "cue": "Pakoreguok žingsnį."
+  },
+  "stance_too_wide": {
+   "what": "Pėdos per plačiai",
+   "why": "Kenčia kirkšnis ir klubai.",
+   "cue": "Pastatyk pėdas šiek tiek arčiau."
+  },
+  "kicks_too_big": {
+   "what": "Mostai per dideli",
+   "why": "Apatinė nugara pradeda judėti.",
+   "cue": "Daryk mažesnius mostus."
+  },
+  "hips_far_from_bench": {
+   "what": "Klubai tolsta nuo suolo",
+   "why": "Pečiai eina per toli atgal.",
+   "cue": "Lik arti suolo."
+  },
+  "no_hip_curl": {
+   "what": "Juda tik kojos",
+   "why": "Klubų raumenys dirba pilvo darbą.",
+   "cue": "Viršuje užriesk klubus aukštyn."
+  },
+  "step_too_crossed": {
+   "what": "Per daug kryžiuoji koją",
+   "why": "Kelis ir klubas persisuka.",
+   "cue": "Kryžiuok šiek tiek mažiau."
+  },
+  "feet_too_early": {
+   "what": "Pėdos pajuda per anksti",
+   "why": "Svoris pasiekia pečius, kol rankos dar nepasiruošusios.",
+   "cue": "Pirma išstumk, tada perkelk pėdas."
+  },
+  "lifts_with_back": {
+   "what": "Keli nugara",
+   "why": "Apatinė nugara staigiai apkraunama.",
+   "cue": "Sulenk kelius ir kelk kojomis."
+  },
+  "too_heavy": {
+   "what": "Svoris per didelis",
+   "why": "Kenčia sausgyslė išorinėje alkūnės pusėje.",
+   "cue": "Rinkis mažesnį svorį."
+  }
+ },
+ "exercises": {}
+}

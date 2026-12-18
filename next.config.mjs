@@ -13,7 +13,7 @@ const securityHeaders = [
   {
     key: "Permissions-Policy",
     value:
-      "camera=(), microphone=(self), geolocation=(), browsing-topics=(), interest-cohort=()",
+      "camera=(self), microphone=(self), geolocation=(), browsing-topics=(), interest-cohort=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "Cross-Origin-Resource-Policy", value: "same-origin" },
@@ -98,6 +98,11 @@ const nextConfig = {
             value: "public, max-age=604800, stale-while-revalidate=86400",
           },
         ],
+      },
+      {
+        // The folder name carries the version; the models never change in place.
+        source: "/mediapipe/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       { source: "/(.*)", headers: securityHeaders },
     ];

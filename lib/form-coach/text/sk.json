@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Príprava",
+  "movement": "Pohyb",
+  "good_rep": "Dobré opakovanie",
+  "breathing": "Dýchanie",
+  "tempo": "Tempo",
+  "main_muscles": "Hlavné svaly",
+  "helper_muscles": "Pomocné svaly",
+  "mistakes": "Časté chyby",
+  "safety": "Bezpečnosť",
+  "easier": "Ľahšie",
+  "harder": "Ťažšie",
+  "rules": "Pravidlá pre každý cvik",
+  "not_checked": "Toto kamera nevie skontrolovať. Dávaj si na to pozor.",
+  "cam_start": "Skontrolovať techniku kamerou",
+  "timer_start": "Spustiť časovač",
+  "cam_trial": "Toto je skúšobná verzia a môže sa mýliť. Ak niečo bolí, prestaň, nech aplikácia hovorí čokoľvek.",
+  "cam_private": "Video ostáva v tvojom zariadení. Nenahráva sa ani neposiela.",
+  "cam_download": "Prvýkrát sa stiahne približne 15 MB.",
+  "start": "Začať",
+  "finish": "Ukončiť sériu",
+  "close": "Zavrieť",
+  "reps": "Opakovania",
+  "time": "Čas",
+  "clean_reps": "Čisté opakovania",
+  "sound_on": "Zvuk zapnutý",
+  "sound_off": "Zvuk vypnutý",
+  "switch_camera": "Prepnúť kameru",
+  "loading": "Kamera sa pripravuje",
+  "result": "Tvoja séria",
+  "again": "Urobiť ďalšiu sériu",
+  "use_reps": "Použiť tieto opakovania",
+  "no_issues": "V bodoch, ktoré kamera mohla skontrolovať, nie sú žiadne chyby.",
+  "no_permission": "Prístup ku kamere je vypnutý. Povoľ ho v nastaveniach a skús to znova.",
+  "no_camera": "Kameru sa nepodarilo otvoriť. Zavri ostatné aplikácie, ktoré ju používajú, a skús to znova.",
+  "load_failed": "Kontrola techniky sa nespustila. Skontroluj pripojenie a skús to znova.",
+  "cam_red": "Malé chyby svietia nažlto, veľké načerveno. Počuješ aj, ako ich opraviť.",
+  "rest": "Oddych",
+  "exact": "Presnejšie sledovanie",
+  "exact_hint": "Sleduje kĺby pokojnejšie. Stiahne 31 MB, preto použi Wi-Fi.",
+  "angle_elbow": "Uhol lakťa",
+  "angle_shoulder": "Uhol ramena",
+  "angle_hip": "Uhol bedra",
+  "angle_knee": "Uhol kolena",
+  "set_of": "Séria {n}/{m}",
+  "next_set": "Ďalšia séria",
+  "next_exercise": "Ďalší cvik",
+  "finish_exercise": "Dokončiť cvik",
+  "finish_workout": "Dokončiť tréning",
+  "finish_anyway": "Niektoré série chýbajú. Aj tak dokončiť",
+  "begin_exercise": "Začať",
+  "resume": "Pokračovať",
+  "swap": "Vymeniť",
+  "instead_of": "Plánované: {name}",
+  "by_hand": "Cvičiť bez kamery",
+  "by_camera": "Cvičiť s kamerou",
+  "set_done": "Séria hotová",
+  "start_now": "Začať teraz",
+  "more_rest": "+15 s",
+  "auto_next": "Ďalšia séria sa po oddychu začne sama.",
+  "weight": "Váha (kg)",
+  "more": "Viac",
+  "less": "Menej",
+  "congrats": "Skvelá práca!",
+  "all_sets": "Všetky série sú hotové.",
+  "sets": "Série",
+  "total_weight": "Celková váha",
+  "best": "Tvoj najlepší cvik",
+  "improve": "Nabudúce",
+  "verdict_perfect": "Úžasný tréning",
+  "verdict_strong": "Silný tréning",
+  "verdict_good": "Dobrá práca",
+  "verdict_started": "Aj začiatok sa počíta",
+  "verdict_perfect_why": "Všetky série sú hotové a opakovania boli čisté.",
+  "verdict_strong_why": "Všetky série sú hotové. Ďalším krokom sú čistejšie opakovania.",
+  "verdict_good_why": "Väčšinu tréningu máš za sebou.",
+  "verdict_started_why": "Dnes to bolo krátke. Nabudúce skús o sériu viac.",
+  "sending": "Súhrn sa posiela Alexovi",
+  "sent": "Alex má súhrn tvojho tréningu.",
+  "send_failed": "Súhrn sa neuložil. Skontroluj pripojenie a skús to znova.",
+  "retry": "Skúsiť znova",
+  "ask_alex": "Porozprávať sa s Alexom",
+  "done": "Hotovo",
+  "kept": "Tréning ostáva v tomto zariadení. Dnes môžeš neskôr pokračovať.",
+  "from_here": "Odtiaľto viem skontrolovať {n} z {m} bodov.",
+  "alex_draft": "Tréning je hotový. Aký bol a čo mám nabudúce zmeniť?",
+  "cam_summary": "Po tréningu dostane Alex len krátky súhrn: série, opakovania, váhu a čo zlepšiť.",
+  "any_place": "Dá sa to aj z iného miesta. Keď ťa neuvidím, poviem ti to.",
+  "replay_wrong": "Takto to vyzeralo.",
+  "replay_best": "Tvoje najčistejšie opakovanie.",
+  "replay_note": "Kresba, nie video.",
+  "one_side": "Polož ho na stranu ruky, ktorá pracuje.",
+  "locked": "Sledujem len teba",
+  "gentle": "Malá oprava",
+  "firm": "Pozor",
+  "auto_translated": "Tento text bol preložený automaticky."
+ },
+ "rules": {
+  "warm_up": "Najprv urob 1-2 zahrievacie série s malou váhou.",
+  "weight": "Vyber si váhu, s ktorou udržíš dobrú techniku až do posledného opakovania.",
+  "range": "Využi najväčší rozsah pohybu, ktorý máš pod kontrolou.",
+  "pain": "Hneď prestaň, ak cítiš ostrú bolesť, tŕpnutie, závrat alebo bolesť na hrudníku.",
+  "pressure": "Ak máš vysoký tlak alebo problém so srdcom, nikdy nezadržiavaj dych a najprv sa poraď s lekárom."
+ },
+ "breath": {
+  "push": "Pri tlačení vydýchni, pri návrate sa nadýchni.",
+  "pull": "Pri ťahaní vydýchni, pri návrate sa nadýchni.",
+  "effort": "Pri ťažkej časti vydýchni, pri návrate sa nadýchni.",
+  "steady": "Dýchaj rovnomerne. Nezadržiavaj dych.",
+  "brace": "Pred opakovaním sa nadýchni a spevni brucho. Vydýchni po najťažšom bode."
+ },
+ "tempo": {
+  "controlled": "1-2 sekundy na ťažkú časť, 2-3 sekundy na návrat.",
+  "jump": "Rýchlo hore, mäkký dopad. Pred ďalším opakovaním nájdi rovnováhu.",
+  "hold": "Drž v pokoji. Prestaň, keď sa technika pokazí.",
+  "slow": "Pomaly a bez zastavenia, 4-6 sekúnd na opakovanie.",
+  "rhythm": "Čo najrýchlejšie, kým boky a chrbát ostávajú v pokoji.",
+  "walk": "Krátke, rovnaké kroky. Neponáhľaj sa.",
+  "climb": "Po každom kroku zastav a nájdi rovnováhu."
+ },
+ "view": {
+  "side": "Polož telefón na bok od seba, vo výške bokov, 2-3 metre ďaleko.",
+  "front": "Polož telefón pred seba, vo výške hrudníka, 2-3 metre ďaleko.",
+  "diagonal": "Polož telefón šikmo pred seba, vo výške bokov, 2-3 metre ďaleko.",
+  "back": "Polož telefón za seba, vo výške hrudníka, 2-3 metre ďaleko.",
+  "head": "Polož telefón za hlavu, trochu vyššie ako lavička, 2 metre ďaleko.",
+  "above": "Polož telefón na niečo vysoké, aby sa na teba pozeral zhora."
+ },
+ "level": {
+  "full": "Počíta opakovania a kontroluje techniku.",
+  "partial": "Počíta opakovania a kontroluje časť techniky.",
+  "count": "Počíta opakovania a kontroluje rozsah a rýchlosť. Stroj zakrýva zvyšok tela.",
+  "timer": "Meria len čas. Tento cvik kamera nevie posúdiť."
+ },
+ "status": {
+  "step_back": "Ustúp, kým nebude vidno celé telo.",
+  "too_dark": "Je príliš tma. Zapni viac svetla.",
+  "one_person": "Sledujem len teba. Ak mám vybraného niekoho iného, ťukni na seba na obrazovke.",
+  "hold_still": "Stoj v pokoji v začiatočnej polohe.",
+  "begin": "Pripravené. Môžeš začať.",
+  "lost": "Nevidím ťa dobre. Počítanie je pozastavené.",
+  "fixed": "To je ono, opravené. Takto pokračuj.",
+  "last_two": "Ešte dve opakovania.",
+  "target": "Cieľ je splnený. Sériu môžeš ukončiť.",
+  "move": "Odtiaľto ťa nevidím dobre. Posuň telefón alebo seba."
+ },
+ "advice": {
+  "stop_and_check": "Tu prestaň. Pred ďalšou sériou oprav techniku.",
+  "lighten": "V ďalšej sérii použi menšiu váhu.",
+  "fix_one_thing": "Nechaj váhu a v ďalšej sérii pracuj na tomto jednom bode.",
+  "keep": "Dobrá séria. Ďalšiu urob rovnako.",
+  "progress": "Čistá séria. Ďalšiu si môžeš trochu sťažiť.",
+  "not_enough_data": "Kamera nevidela dosť, aby túto sériu posúdila."
+ },
+ "muscle": {
+  "chest": "Hrudník",
+  "upper_chest": "Horný hrudník",
+  "lower_chest": "Dolný hrudník",
+  "front_delts": "Predné ramená",
+  "side_delts": "Bočné ramená",
+  "rear_delts": "Zadné ramená",
+  "shoulders": "Ramená",
+  "rotator_cuff": "Rotátorová manžeta",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Predlaktia",
+  "grip": "Úchop",
+  "lats": "Široký sval chrbta",
+  "mid_back": "Stred chrbta",
+  "upper_back": "Horný chrbát",
+  "traps": "Trapézy",
+  "lower_back": "Spodný chrbát",
+  "abs": "Brucho",
+  "obliques": "Šikmé brušné svaly",
+  "glutes": "Zadok",
+  "side_glutes": "Vonkajšie boky",
+  "quads": "Predné stehná",
+  "hamstrings": "Zadné stehná",
+  "inner_thighs": "Vnútorné stehná",
+  "hip_flexors": "Ohýbače bedra",
+  "calves": "Lýtka",
+  "deep_calves": "Hlboký lýtkový sval (soleus)",
+  "heart_lungs": "Srdce a pľúca",
+  "stabilizers": "Svaly pre rovnováhu"
+ },
+ "talk": {
+  "good": [
+   "Veľmi dobre, presne takto.",
+   "Čisté opakovanie, pokračuj.",
+   "Technika vyzerá dobre.",
+   "Pekný rytmus.",
+   "To je ono."
+  ],
+  "push": [
+   "Poď, to dáš.",
+   "Neprestávaj, už si skoro tam.",
+   "Máš silu, pokračuj.",
+   "Ešte jedno, poď."
+  ],
+  "grind": [
+   "Vidím, že to začína byť ťažké. Dokonči to.",
+   "Pomalšie, ale s kontrolou. Pokračuj.",
+   "Teraz sa to počíta. Neprestávaj."
+  ],
+  "half": [
+   "Polovica je za tebou, vydrž.",
+   "Polka hotová."
+  ],
+  "posture": [
+   "Drž sa rovno a spevni brucho.",
+   "Dýchaj, nezadržiavaj dych.",
+   "Uvoľni ramená.",
+   "Pri návrate sa neponáhľaj."
+  ],
+  "extra": [
+   "Cieľ je prekonaný, skvelé.",
+   "Toto je bonus.",
+   "Pokračuj, kým technika drží."
+  ],
+  "idle": [
+   "Pokračuj, keď budeš môcť.",
+   "Nadýchni sa a ešte jedno."
+  ],
+  "hold": [
+   "Veľmi dobre, drž v pokoji.",
+   "Vydrž, ide to dobre.",
+   "Ešte chvíľu, to dáš."
+  ],
+  "rest": [
+   "Dobrá séria. Teraz oddychuj.",
+   "Séria hotová. Vydýchaj sa.",
+   "Pekne. Napi sa vody a oddychuj."
+  ],
+  "rest_soon": [
+   "Ostáva desať sekúnd, priprav sa."
+  ],
+  "set_go": [
+   "Ďalšia séria. Zaujmi miesto.",
+   "Koniec oddychu. Priprav sa."
+  ],
+  "last_set": [
+   "Posledná séria. Daj do toho všetko.",
+   "Toto je posledná séria, poď."
+  ],
+  "exercise_done": [
+   "Skvelá práca, tento cvik je hotový.",
+   "Všetky série hotové, skvelá práca."
+  ],
+  "workout_done": [
+   "Gratulujem, tréning je hotový. Úžasná práca."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Nejdeš dosť nízko",
+   "why": "Chýba časť, v ktorej sa sval naťahuje.",
+   "cue": "Choď trochu nižšie."
+  },
+  "partial_top": {
+   "what": "Končíš príliš skoro",
+   "why": "Sval sa úplne nestiahne.",
+   "cue": "Dokonči pohyb."
+  },
+  "partial_pull": {
+   "what": "Neťaháš dosť ďaleko",
+   "why": "Lopatky sa nespoja.",
+   "cue": "Potiahni trochu ďalej."
+  },
+  "heel_not_low": {
+   "what": "Päty nejdú dosť nízko",
+   "why": "Lýtko sa nenatiahne, a tá časť je najdôležitejšia.",
+   "cue": "Spusti päty nižšie."
+  },
+  "no_full_stretch": {
+   "what": "Nevraciaš sa úplne",
+   "why": "Chýba časť, v ktorej sa sval naťahuje.",
+   "cue": "Vráť sa, kým nebudú ruky vystreté."
+  },
+  "arms_not_straight": {
+   "what": "Ruky sa nevystrú",
+   "why": "Chýba najťažšia časť pohybu.",
+   "cue": "Vystri ruky úplne."
+  },
+  "hips_not_open": {
+   "what": "Boky sa úplne neotvoria",
+   "why": "Zadok sa úplne nestiahne.",
+   "cue": "Zatlač boky ďalej a stiahni zadok."
+  },
+  "knee_drive_short": {
+   "what": "Koleno nejde dosť dopredu",
+   "why": "Brucho robí len polovicu práce.",
+   "cue": "Pritiahni koleno bližšie k hrudníku."
+  },
+  "holds_too_high": {
+   "what": "Držíš príliš vysoko",
+   "why": "Stehná nesú menšiu záťaž.",
+   "cue": "Zosuň sa trochu nižšie."
+  },
+  "drops_fast": {
+   "what": "Vraciaš sa príliš rýchlo",
+   "why": "Svaly odpočívajú a záťaž nesú kĺby.",
+   "cue": "Pri návrate spomaľ."
+  },
+  "rushes": {
+   "what": "Hýbeš sa príliš rýchlo",
+   "why": "Namiesto svalov pracuje švih.",
+   "cue": "Spomaľ a udrž kontrolu."
+  },
+  "no_pause": {
+   "what": "Nezastavuješ",
+   "why": "Sval sa úplne nestiahne.",
+   "cue": "Na konci krátko zastav."
+  },
+  "bounces": {
+   "what": "Odrážaš činku od hrudníka",
+   "why": "Strácaš kontrolu a náraz dostanú rebrá.",
+   "cue": "Na hrudníku krátko zastav."
+  },
+  "hips_sag": {
+   "what": "Boky ti klesajú",
+   "why": "Záťaž nesie spodný chrbát namiesto brucha.",
+   "cue": "Spevni brucho a zdvihni boky."
+  },
+  "hips_high": {
+   "what": "Boky sú príliš vysoko",
+   "why": "Brucho a hrudník pracujú menej.",
+   "cue": "Spusti boky do jednej línie."
+  },
+  "hips_drop": {
+   "what": "Boky ti padajú",
+   "why": "Záťaž prechádza z ramien na hrudník.",
+   "cue": "Drž boky vysoko."
+  },
+  "body_breaks": {
+   "what": "Telo sa láme v bokoch",
+   "why": "Boky sa hojdajú, namiesto toho aby ťahal chrbát.",
+   "cue": "Hýb telom ako jedným celkom."
+  },
+  "torso_swings": {
+   "what": "Hojdáš trupom",
+   "why": "Váhu dvíha švih a trpí spodný chrbát.",
+   "cue": "Drž telo v pokoji. Ak treba, použi menšiu váhu."
+  },
+  "torso_rises": {
+   "what": "Trup sa dvíha",
+   "why": "Prácu preberajú nohy a spodný chrbát.",
+   "cue": "Udrž sklon trupu."
+  },
+  "torso_turns": {
+   "what": "Telo sa ti otáča",
+   "why": "Otáčanie nahrádza prácu svalu.",
+   "cue": "Drž hrudník a boky rovno."
+  },
+  "leans_back": {
+   "what": "Zakláňaš sa",
+   "why": "Spodný chrbát je stlačený.",
+   "cue": "Stiahni zadok a brucho a stoj vzpriamene."
+  },
+  "leans_sideways": {
+   "what": "Nakláňaš sa nabok",
+   "why": "Záťaž nesie jedna strana chrbta.",
+   "cue": "Drž ramená v rovnakej výške."
+  },
+  "chest_drops": {
+   "what": "Hrudník ti padá dopredu",
+   "why": "Záťaž prechádza na spodný chrbát.",
+   "cue": "Drž hrudník hore."
+  },
+  "hips_rise_first": {
+   "what": "Boky sa dvíhajú prvé",
+   "why": "Chrbát musí zdvihnúť váhu sám.",
+   "cue": "Dvíhaj hrudník a boky spolu."
+  },
+  "overextends_top": {
+   "what": "Hore sa zakláňaš",
+   "why": "Spodný chrbát je stlačený.",
+   "cue": "Len stoj vzpriamene. Nezakláňaj sa."
+  },
+  "lifts_too_high": {
+   "what": "Dvíhaš príliš vysoko",
+   "why": "Spodný chrbát je stlačený.",
+   "cue": "Zdvihni menej a udrž kontrolu."
+  },
+  "hips_lift": {
+   "what": "Boky sa dvíhajú z opierky",
+   "why": "Spodný chrbát sa prehýba a nesie záťaž.",
+   "cue": "Pritlač boky k opierke."
+  },
+  "hips_move": {
+   "what": "Boky sa ti hýbu",
+   "why": "Boky robia prácu brucha.",
+   "cue": "Drž boky v pokoji a roluj brucho."
+  },
+  "leaves_pad": {
+   "what": "Odliepaš sa od opierky",
+   "why": "Strácaš oporu a pomáha spodný chrbát.",
+   "cue": "Zostaň pritlačený k opierke."
+  },
+  "hip_bends": {
+   "what": "Boky sa ti ohýbajú",
+   "why": "Brucho stráca záťaž.",
+   "cue": "Drž telo v jednej línii."
+  },
+  "back_off_wall": {
+   "what": "Chrbát sa odliepa od steny",
+   "why": "Strácaš oporu.",
+   "cue": "Pritlač chrbát k stene."
+  },
+  "back_rounds": {
+   "what": "Chrbát sa ti guľatí",
+   "why": "Zaťaženie chrbtice rastie.",
+   "cue": "Prestaň, použi menšiu váhu a vyrovnaj chrbát."
+  },
+  "back_arches": {
+   "what": "Spodný chrbát sa prehýba",
+   "why": "Záťaž nesie spodný chrbát.",
+   "cue": "Spevni brucho a stiahni rebrá dole."
+  },
+  "low_back_lifts": {
+   "what": "Spodný chrbát sa dvíha z podlahy",
+   "why": "Svaly bedier ťahajú chrbticu.",
+   "cue": "Pritlač spodný chrbát a zdvihni nohy vyššie."
+  },
+  "pelvis_tucks": {
+   "what": "Boky sa dvíhajú zo sedadla",
+   "why": "Spodný chrbát sa pod záťažou guľatí.",
+   "cue": "Nechoď tak hlboko."
+  },
+  "elbows_flare": {
+   "what": "Lakte idú do strán",
+   "why": "Ramená nesú väčšiu záťaž.",
+   "cue": "Priblíž lakte k telu."
+  },
+  "elbows_drop": {
+   "what": "Lakte ti klesajú",
+   "why": "Vzniká obyčajné veslovanie.",
+   "cue": "Drž lakte vo výške ramien."
+  },
+  "elbow_bends": {
+   "what": "Uhol lakťov sa mení",
+   "why": "Prácu preberajú ruky.",
+   "cue": "Udrž rovnaké ohnutie lakťov."
+  },
+  "elbow_drifts": {
+   "what": "Nadlaktia sa hýbu",
+   "why": "Prácu preberajú ramená.",
+   "cue": "Drž nadlaktia v pokoji."
+  },
+  "arm_leaves_pad": {
+   "what": "Nadlaktie sa dvíha z opierky",
+   "why": "Pomáha rameno a chrbát.",
+   "cue": "Pritlač nadlaktie k opierke."
+  },
+  "arms_bend": {
+   "what": "Ruky sa ti krčia",
+   "why": "Namiesto trapézov ťahá biceps.",
+   "cue": "Drž ruky vystreté."
+  },
+  "shrugs": {
+   "what": "Ramená idú k ušiam",
+   "why": "Prácu preberajú svaly krku.",
+   "cue": "Stiahni ramená dole, ďalej od uší."
+  },
+  "above_shoulder": {
+   "what": "Dvíhaš nad výšku ramien",
+   "why": "V ramennom kĺbe je menej miesta.",
+   "cue": "Zastav vo výške ramien."
+  },
+  "hand_above_elbow": {
+   "what": "Ruky sú vyššie ako lakte",
+   "why": "Záťaž prechádza na predné ramená.",
+   "cue": "Veď pohyb lakťami."
+  },
+  "shoulder_too_deep": {
+   "what": "Ideš príliš hlboko",
+   "why": "Predná časť ramena sa príliš naťahuje.",
+   "cue": "Nechoď tak nízko."
+  },
+  "arms_too_far_back": {
+   "what": "Ruky idú príliš dozadu",
+   "why": "Predná časť ramena sa príliš naťahuje.",
+   "cue": "Zastav na úrovni ramien."
+  },
+  "uneven_arms": {
+   "what": "Ruky nie sú rovnaké",
+   "why": "Jedna strana pracuje viac.",
+   "cue": "Hýb oboma rukami spolu."
+  },
+  "support_arm_bends": {
+   "what": "Oporná ruka sa krčí",
+   "why": "Vzniká obyčajný klik.",
+   "cue": "Vystri druhú ruku."
+  },
+  "hands_too_far_up": {
+   "what": "Dlane sú príliš vpredu",
+   "why": "Trpia ramená a zápästia.",
+   "cue": "Daj dlane pod hrudník."
+  },
+  "hands_too_narrow": {
+   "what": "Dlane sú príliš blízko seba",
+   "why": "Trpia zápästia a lakte.",
+   "cue": "Daj dlane na šírku ramien."
+  },
+  "shoulders_behind_hands": {
+   "what": "Ramená nie sú nad dlaňami",
+   "why": "Ramená strácajú záťaž.",
+   "cue": "Posuň ramená nad dlane."
+  },
+  "pulls_too_high": {
+   "what": "Ťaháš príliš vysoko",
+   "why": "Namiesto chrbta pracuje krk a ruky.",
+   "cue": "Ťahaj lakte k bokom."
+  },
+  "bar_too_high": {
+   "what": "Činka klesá príliš vysoko",
+   "why": "Trpia predné ramená.",
+   "cue": "Spusti činku na spodný hrudník."
+  },
+  "bar_drifts": {
+   "what": "Váha sa vzďaľuje od tela",
+   "why": "Rastie záťaž na chrbát a ramená.",
+   "cue": "Drž váhu pri tele."
+  },
+  "behind_neck": {
+   "what": "Ťaháš za krk",
+   "why": "Ramená a krk sú v ohrození.",
+   "cue": "Ťahaj k hornému hrudníku, pred sebou."
+  },
+  "arms_swing": {
+   "what": "Hojdáš rukami",
+   "why": "Ruky robia švih a brucho odpočíva.",
+   "cue": "Drž ruky v pokoji."
+  },
+  "arms_only": {
+   "what": "Hýbu sa len ruky",
+   "why": "Šikmé brušné svaly nepracujú.",
+   "cue": "Otáčaj aj ramená."
+  },
+  "rotation_missing": {
+   "what": "Nedokončíš otočenie",
+   "why": "Časť ramena nepracuje.",
+   "cue": "Dotoč ruky do konca."
+  },
+  "rolls_shoulders": {
+   "what": "Krúžiš ramenami",
+   "why": "Kĺb sa trie bez úžitku.",
+   "cue": "Dvíhaj rovno hore."
+  },
+  "shoulders_forward": {
+   "what": "Ramená ti padajú dopredu",
+   "why": "Hrudník a horný chrbát strácajú napätie.",
+   "cue": "Zdvihni hrudník a drž ramená vzadu."
+  },
+  "wrist_bends": {
+   "what": "Zápästia sa ohýbajú dozadu",
+   "why": "Zápästia trpia.",
+   "cue": "Drž zápästia rovno."
+  },
+  "forearm_tilts": {
+   "what": "Lakte nie sú pod zápästiami",
+   "why": "Záťaž ťahá lakte a ramená do strany.",
+   "cue": "Drž lakte pod zápästiami."
+  },
+  "forearm_lifts": {
+   "what": "Predlaktie sa ti dvíha",
+   "why": "Pomáha nadlaktie.",
+   "cue": "Drž predlaktie dole."
+  },
+  "hands_touch_floor": {
+   "what": "Ruky sa dotýkajú podlahy",
+   "why": "Svaly si odpočinú.",
+   "cue": "Nedávaj ruky na podlahu."
+  },
+  "weights_clash": {
+   "what": "Činky do seba narážajú",
+   "why": "Môžeš nad nimi stratiť kontrolu.",
+   "cue": "Zastav tesne pred dotykom."
+  },
+  "weak_pinch": {
+   "what": "Držíš dlaňou",
+   "why": "Prsty a palec nepracujú.",
+   "cue": "Stlač končekmi prstov a použi všetky prsty."
+  },
+  "neck_off_line": {
+   "what": "Hlava nie je v línii",
+   "why": "Krk trpí.",
+   "cue": "Drž krk dlhý, v línii s chrbtom."
+  },
+  "pulls_neck": {
+   "what": "Ťaháš si krk",
+   "why": "Krk trpí.",
+   "cue": "Nechaj medzeru medzi bradou a hrudníkom."
+  },
+  "knees_cave": {
+   "what": "Kolená padajú dovnútra",
+   "why": "Kolenný kĺb je zaťažený zboku.",
+   "cue": "Tlač kolená von, v smere špičiek."
+  },
+  "knee_caves": {
+   "what": "Koleno padá dovnútra",
+   "why": "Kolenný kĺb je zaťažený zboku.",
+   "cue": "Drž koleno v smere špičky."
+  },
+  "knees_past_toes": {
+   "what": "Kolená sú príliš vpredu",
+   "why": "Rastie tlak na prednú časť kolien.",
+   "cue": "Posuň chodidlá trochu dopredu."
+  },
+  "knee_locks": {
+   "what": "Zamykáš kolená",
+   "why": "Záťaž prechádza zo svalov na kĺb.",
+   "cue": "Drž kolená mierne pokrčené."
+  },
+  "knee_angle_changes": {
+   "what": "Kolená sa príliš krčia",
+   "why": "Vzniká drep.",
+   "cue": "Drž kolená v pokoji a tlač boky dozadu."
+  },
+  "knees_bend": {
+   "what": "Kolená sa krčia",
+   "why": "Prácu preberajú stehná.",
+   "cue": "Drž nohy vystreté."
+  },
+  "support_leg_bends": {
+   "what": "Druhá noha sa krčí",
+   "why": "Strácaš natiahnutie a rovnováhu.",
+   "cue": "Drž druhú nohu vystretú."
+  },
+  "heels_lift": {
+   "what": "Päty sa dvíhajú",
+   "why": "Padáš dopredu a záťaž nesú kolená.",
+   "cue": "Tlač päty do podlahy."
+  },
+  "stiff_landing": {
+   "what": "Dopadáš na stuhnuté nohy",
+   "why": "Náraz dostanú kĺby.",
+   "cue": "Pokrč kolená a dopadni mäkko."
+  },
+  "step_length_off": {
+   "what": "Dĺžka kroku nie je správna",
+   "why": "Krátky krok zaťažuje koleno, dlhý slabiny.",
+   "cue": "Uprav krok."
+  },
+  "stance_too_wide": {
+   "what": "Chodidlá sú príliš široko",
+   "why": "Trpia slabiny a boky.",
+   "cue": "Daj chodidlá trochu bližšie."
+  },
+  "kicks_too_big": {
+   "what": "Kopy sú príliš veľké",
+   "why": "Spodný chrbát sa začína hýbať.",
+   "cue": "Rob menšie kopy."
+  },
+  "hips_far_from_bench": {
+   "what": "Boky sa vzďaľujú od lavičky",
+   "why": "Ramená idú príliš dozadu.",
+   "cue": "Zostaň blízko lavičky."
+  },
+  "no_hip_curl": {
+   "what": "Hýbu sa len nohy",
+   "why": "Svaly bedier robia prácu brucha.",
+   "cue": "Hore zroluj boky nahor."
+  },
+  "step_too_crossed": {
+   "what": "Kríž nohy je príliš veľký",
+   "why": "Koleno a bedro sa krútia.",
+   "cue": "Prekríž trochu menej."
+  },
+  "feet_too_early": {
+   "what": "Chodidlá sa hýbu príliš skoro",
+   "why": "Váha príde na ramená skôr, ako sú ruky pripravené.",
+   "cue": "Najprv vytlač, potom pohni chodidlami."
+  },
+  "lifts_with_back": {
+   "what": "Dvíhaš chrbtom",
+   "why": "Spodný chrbát je náhle zaťažený.",
+   "cue": "Pokrč kolená a dvíhaj nohami."
+  },
+  "too_heavy": {
+   "what": "Váha je príliš veľká",
+   "why": "Trpí šľacha na vonkajšej strane lakťa.",
+   "cue": "Vyber si menšiu váhu."
+  }
+ },
+ "exercises": {}
+}

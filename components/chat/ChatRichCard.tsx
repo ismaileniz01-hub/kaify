@@ -256,6 +256,8 @@ export function ChatRichCard({
             focus: displayPlanLabel(day.focus, t),
             exercises: day.exercises.map((ex) => ({
               name: ex.name,
+              sets: ex.sets,
+              reps: ex.reps,
               setsLabel: workoutSetsLabel(ex.sets, ex.reps, t),
               notes: ex.notes,
             })),

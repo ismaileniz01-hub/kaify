@@ -1,0 +1,523 @@
+/* ---------- Live form check ---------- */
+
+.lb-formcheck {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.fc {
+  background: var(--ink-0, #08060f);
+}
+
+.fc__inner {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  padding: max(0.75rem, var(--safe-top)) max(1rem, var(--safe-right)) max(1rem, var(--safe-bottom)) max(1rem, var(--safe-left));
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.fc__inner p,
+.fc__inner h2,
+.fc__inner h3 {
+  margin: 0;
+}
+
+.fc__head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+}
+
+.fc__head h2 {
+  min-width: 0;
+  flex: 1;
+  color: var(--fg-1);
+  overflow-wrap: anywhere;
+}
+
+.fc__body {
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.fc__foot {
+  display: flex;
+  width: 100%;
+  max-width: 28rem;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem auto 0;
+}
+
+.fc__stage {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: #000;
+}
+
+.fc__stage[hidden] {
+  display: none;
+}
+
+.fc__video,
+.fc__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.fc__stage[data-mirrored="true"] .fc__video,
+.fc__stage[data-mirrored="true"] .fc__overlay {
+  transform: scaleX(-1);
+}
+
+.fc__loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+
+/* Read from two or three metres away. The ring fills with the set. */
+.fc__dial {
+  position: absolute;
+  display: grid;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  width: clamp(7rem, min(34vw, 19vh), 12rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, rgb(38 30 66 / 0.78), rgb(8 6 18 / 0.82));
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+.fc__dial svg {
+  position: absolute;
+  inset: 0;
+  fill: none;
+  stroke: rgb(255 255 255 / 0.13);
+  stroke-width: 5.5;
+  transform: rotate(-90deg);
+}
+
+.fc__dial circle + circle {
+  stroke: #5eead4;
+  stroke-dasharray: 1;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 500ms var(--ease-ink);
+}
+
+[dir="rtl"] .fc__dial svg {
+  transform: rotate(-90deg) scaleY(-1);
+}
+
+.fc__count {
+  display: grid;
+  direction: ltr;
+  justify-items: center;
+  color: #fff;
+  font-size: clamp(3.5rem, min(17vw, 9.5vh), 6rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.95;
+}
+
+.fc__count[data-long="true"] {
+  font-size: clamp(2rem, min(10vw, 5.5vh), 3.5rem);
+}
+
+.fc__count small {
+  color: rgb(255 255 255 / 0.72);
+  font-size: max(1rem, 0.28em);
+  font-weight: 600;
+}
+
+.fc__pop {
+  display: inline-block;
+  animation: fc-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes fc-pop {
+  from {
+    transform: scale(1.45);
+  }
+}
+
+/* Who is followed, clean reps in a row, what cannot be seen from here. */
+.fc__chips {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  inset-block-start: 0.75rem;
+  inset-inline-end: 0.75rem;
+  max-width: calc(100% - clamp(7rem, min(34vw, 19vh), 12rem) - 2.25rem);
+}
+
+.fc__chip {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.875rem;
+  border-radius: 1.25rem;
+  background: rgb(8 6 18 / 0.8);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.3;
+  animation: fc-rise 320ms var(--ease-ink);
+}
+
+.fc__chip svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+}
+
+.fc__chip--sure svg {
+  color: #5eead4;
+}
+
+.fc__chip--streak {
+  color: #ffb454;
+  font-size: clamp(1.375rem, 6vw, 2.25rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.fc__chip--streak svg {
+  fill: currentcolor;
+}
+
+.fc__chip--text {
+  padding: 0.75rem 1rem;
+}
+
+.fc__chip--quiet {
+  color: rgb(255 255 255 / 0.8);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+@keyframes fc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+.fc-replay {
+  margin: 0.75rem 0;
+}
+
+.fc-replay canvas {
+  display: block;
+  width: 100%;
+  height: 13rem;
+  border-radius: var(--r-card);
+  background: radial-gradient(ellipse at 50% 40%, #1d1a2b, #0b0913);
+}
+
+.fc-replay figcaption {
+  margin-top: 0.375rem;
+  color: var(--fg-3);
+  font-size: 0.8125rem;
+}
+
+.fc-replay b {
+  color: var(--fg-1);
+}
+
+/* The edges of the picture turn red while a big mistake is seen. */
+.fc__tint {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgb(255 60 60 / 0) 45%, rgb(255 40 40 / 0.5) 100%);
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.fc__tint[data-on="true"] {
+  opacity: 1;
+}
+
+.fc__message {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  inset-inline: 0.75rem;
+  bottom: 0.75rem;
+  padding: 0.875rem 1rem;
+  border-radius: 1.375rem;
+  background: rgb(8 6 18 / 0.84);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+  color: #fff;
+  /* Large, but on a short screen the body must stay visible above it. */
+  font-size: clamp(1.1875rem, min(6.2vw, 3.2vh), 2.25rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Where to put the phone takes many words; the body must stay visible above them. */
+.fc__message[data-long="true"] {
+  font-size: clamp(1rem, min(4.4vw, 2.4vh), 1.625rem);
+}
+
+.fc__message:empty {
+  display: none;
+}
+
+.fc__message > * {
+  animation: fc-rise 280ms var(--ease-ink);
+}
+
+.fc__touch {
+  position: absolute;
+  width: 4rem;
+  aspect-ratio: 1;
+  margin: -2rem;
+  border: 0.1875rem solid rgb(94 234 212);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: fc-touch 600ms ease-out forwards;
+}
+
+@keyframes fc-touch {
+  from {
+    transform: scale(1.6);
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc__pop,
+  .fc__chip,
+  .fc__message > * {
+    animation: none;
+  }
+
+  .fc__touch {
+    transform: none;
+    animation-timing-function: step-end;
+  }
+}
+
+.fc__message p {
+  flex: 1;
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.fc__message svg + p {
+  text-align: start;
+}
+
+.fc__message small {
+  display: block;
+  margin-bottom: 0.125rem;
+  font-size: max(0.875rem, 0.62em);
+  font-weight: 600;
+}
+
+.fc__message svg {
+  width: 2.1em;
+  height: 2.1em;
+  flex: none;
+  padding: 0.45em;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
+}
+
+.fc__message[data-kind="gentle"] small,
+.fc__message[data-kind="gentle"] svg {
+  color: #ffca6b;
+}
+
+.fc__message[data-kind="gentle"] {
+  box-shadow: inset 0 0 0 1.5px rgb(255 190 80 / 0.7), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+.fc__message[data-kind="firm"] {
+  background: #b3202a;
+  font-weight: 700;
+}
+
+.fc__message[data-kind="good"] svg {
+  background: #0d7a5f;
+}
+
+.fc__timer {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--fg-1);
+  font-size: clamp(4.5rem, 24vw, 9rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.fc-intro {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fc-intro > li:first-child {
+  color: var(--fg-1);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.fc-exact {
+  display: flex;
+  max-width: 34rem;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.fc-exact input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  accent-color: #0d9488;
+}
+
+.fc-exact b {
+  display: block;
+  color: var(--fg-1);
+}
+
+.fc-result {
+  display: flex;
+  max-width: 34rem;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.fc-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin: 0;
+}
+
+.fc-figures dd {
+  margin: 0;
+  color: var(--fg-1);
+  font-size: 2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+/* One mark per rep, in order. A rep with a mistake is red and shorter. */
+.fc-marks {
+  display: flex;
+  height: 1.5rem;
+  align-items: flex-end;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fc-marks li {
+  max-width: 1.25rem;
+  height: 100%;
+  flex: 1;
+  border-radius: 0.25rem;
+  background: #2dd4a7;
+}
+
+.fc-marks li[data-clean="false"] {
+  height: 50%;
+  background: #ff4d4f;
+}
+
+.fc-advice {
+  color: var(--fg-1);
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.fc-issue {
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+}
+
+.fc-issue h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.fc-issue h3 span {
+  flex: none;
+}
+
+.fc-issue p {
+  margin-top: 0.25rem;
+}
+
+.fc-issue__cue {
+  color: var(--fg-1);
+}
+
+.fc-unchecked {
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fc-unchecked > li + li {
+  margin-top: 0.75rem;
+}
+
+.fc-unchecked b {
+  display: block;
+  color: var(--fg-1);
+  font-weight: 600;
+}
+
+.fc__set {
+  display: block;
+}
+
+.fc__timer small {
+  color: var(--fg-3);
+  font-size: 0.4em;
+  font-weight: 600;
+}

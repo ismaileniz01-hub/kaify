@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Preparazione",
+  "movement": "Movimento",
+  "good_rep": "Ripetizione corretta",
+  "breathing": "Respirazione",
+  "tempo": "Ritmo",
+  "main_muscles": "Muscoli principali",
+  "helper_muscles": "Muscoli di supporto",
+  "mistakes": "Errori comuni",
+  "safety": "Sicurezza",
+  "easier": "Più facile",
+  "harder": "Più difficile",
+  "rules": "Regole per ogni esercizio",
+  "not_checked": "La fotocamera non può controllare questi punti. Facci attenzione tu.",
+  "cam_start": "Controlla la mia tecnica con la fotocamera",
+  "timer_start": "Avvia il cronometro",
+  "cam_trial": "È una versione di prova e può sbagliare. Se senti dolore, fermati, qualunque cosa dica l'app.",
+  "cam_private": "Il video resta sul tuo dispositivo. Non viene registrato né inviato.",
+  "cam_download": "La prima volta vengono scaricati circa 15 MB.",
+  "start": "Inizia",
+  "finish": "Termina la serie",
+  "close": "Chiudi",
+  "reps": "Ripetizioni",
+  "time": "Tempo",
+  "clean_reps": "Ripetizioni pulite",
+  "sound_on": "Audio attivo",
+  "sound_off": "Audio disattivato",
+  "switch_camera": "Cambia fotocamera",
+  "loading": "Preparazione della fotocamera",
+  "result": "La tua serie",
+  "again": "Fai un'altra serie",
+  "use_reps": "Usa queste ripetizioni",
+  "no_issues": "Nessun errore nei punti che la fotocamera ha potuto controllare.",
+  "no_permission": "L'accesso alla fotocamera è disattivato. Consentilo nelle impostazioni e riprova.",
+  "no_camera": "Impossibile aprire la fotocamera. Chiudi le altre app che la usano e riprova.",
+  "load_failed": "Impossibile avviare il controllo. Verifica la connessione e riprova.",
+  "cam_red": "I piccoli errori si illuminano di giallo, quelli grandi di rosso. Senti anche come correggerli.",
+  "rest": "Riposo",
+  "exact": "Rilevamento più preciso",
+  "exact_hint": "Segue le articolazioni in modo più stabile. Scarica 31 MB, usa il Wi-Fi.",
+  "angle_elbow": "Angolo del gomito",
+  "angle_shoulder": "Angolo della spalla",
+  "angle_hip": "Angolo dell'anca",
+  "angle_knee": "Angolo del ginocchio",
+  "set_of": "Serie {n}/{m}",
+  "next_set": "Serie successiva",
+  "next_exercise": "Prossimo esercizio",
+  "finish_exercise": "Termina esercizio",
+  "finish_workout": "Termina allenamento",
+  "finish_anyway": "Mancano delle serie. Termina comunque",
+  "begin_exercise": "Inizia",
+  "resume": "Continua",
+  "swap": "Cambia",
+  "instead_of": "Previsto: {name}",
+  "by_hand": "Fallo senza fotocamera",
+  "by_camera": "Fallo con la fotocamera",
+  "set_done": "Serie fatta",
+  "start_now": "Inizia ora",
+  "more_rest": "+15 s",
+  "auto_next": "Dopo il recupero la serie successiva parte da sola.",
+  "weight": "Peso (kg)",
+  "more": "Di più",
+  "less": "Di meno",
+  "congrats": "Ottimo lavoro!",
+  "all_sets": "Hai finito tutte le serie.",
+  "sets": "Serie",
+  "total_weight": "Peso totale",
+  "best": "Il tuo esercizio migliore",
+  "improve": "Per la prossima volta",
+  "verdict_perfect": "Un grande allenamento",
+  "verdict_strong": "Un allenamento solido",
+  "verdict_good": "Buon lavoro",
+  "verdict_started": "Anche iniziare conta",
+  "verdict_perfect_why": "Hai finito tutte le serie con ripetizioni pulite.",
+  "verdict_strong_why": "Hai finito tutte le serie. Il prossimo passo sono ripetizioni più pulite.",
+  "verdict_good_why": "Hai fatto la maggior parte dell'allenamento.",
+  "verdict_started_why": "Oggi è stato breve. La prossima volta punta a una serie in più.",
+  "sending": "Invio del riepilogo ad Alex",
+  "sent": "Alex ha il riepilogo del tuo allenamento.",
+  "send_failed": "Il riepilogo non è stato salvato. Controlla la connessione e riprova.",
+  "retry": "Riprova",
+  "ask_alex": "Parla con Alex",
+  "done": "Fatto",
+  "kept": "L'allenamento resta su questo dispositivo. Puoi continuarlo più tardi oggi.",
+  "from_here": "Da qui posso controllare {n} punti su {m}.",
+  "alex_draft": "Ho finito l'allenamento. Com'è andato e cosa dovrei cambiare la prossima volta?",
+  "cam_summary": "A fine allenamento Alex riceve solo un breve riepilogo: serie, ripetizioni, peso e cosa correggere.",
+  "any_place": "Va bene anche un altro posto. Se non ti vedo, te lo dico.",
+  "replay_wrong": "Ecco come l'hai fatto.",
+  "replay_best": "La tua ripetizione più pulita.",
+  "replay_note": "È un disegno, non un video.",
+  "one_side": "Mettilo dal lato del braccio che lavora.",
+  "locked": "Seguo solo te",
+  "gentle": "Piccola correzione",
+  "firm": "Attenzione",
+  "auto_translated": "Questo testo è stato tradotto automaticamente."
+ },
+ "rules": {
+  "warm_up": "Fai prima 1-2 serie di riscaldamento con un peso leggero.",
+  "weight": "Scegli un peso che ti permetta una buona tecnica fino all'ultima ripetizione.",
+  "range": "Usa l'ampiezza di movimento maggiore che riesci a controllare.",
+  "pain": "Fermati subito in caso di dolore acuto, formicolio, vertigini o dolore al petto.",
+  "pressure": "Se hai la pressione alta o un problema al cuore, non trattenere mai il respiro e chiedi prima al tuo medico."
+ },
+ "breath": {
+  "push": "Espira mentre spingi, inspira al ritorno.",
+  "pull": "Espira mentre tiri, inspira al ritorno.",
+  "effort": "Espira nella parte faticosa, inspira al ritorno.",
+  "steady": "Respira con regolarità. Non trattenere il respiro.",
+  "brace": "Inspira e contrai l'addome prima della ripetizione. Espira dopo il punto più duro."
+ },
+ "tempo": {
+  "controlled": "1-2 secondi per la parte faticosa, 2-3 secondi per il ritorno.",
+  "jump": "Veloce in salita, atterraggio morbido. Ritrova l'equilibrio prima della ripetizione successiva.",
+  "hold": "Resta fermo. Smetti quando perdi la postura.",
+  "slow": "Lento e continuo, 4-6 secondi per ripetizione.",
+  "rhythm": "Il più veloce possibile, finché bacino e schiena restano fermi.",
+  "walk": "Passi corti e regolari. Senza fretta.",
+  "climb": "Fai una pausa dopo ogni passo e ritrova l'equilibrio."
+ },
+ "view": {
+  "side": "Metti il telefono di lato, all'altezza dei fianchi, a 2-3 metri.",
+  "front": "Metti il telefono davanti a te, all'altezza del petto, a 2-3 metri.",
+  "diagonal": "Metti il telefono in diagonale davanti a te, all'altezza dei fianchi, a 2-3 metri.",
+  "back": "Metti il telefono dietro di te, all'altezza del petto, a 2-3 metri.",
+  "head": "Metti il telefono dietro la testa, un po' più in alto della panca, a 2 metri.",
+  "above": "Metti il telefono in alto, in modo che ti inquadri dall'alto."
+ },
+ "level": {
+  "full": "Conta le ripetizioni e controlla la tecnica.",
+  "partial": "Conta le ripetizioni e controlla una parte della tecnica.",
+  "count": "Conta le ripetizioni e controlla ampiezza e velocità. L'attrezzo copre il resto del corpo.",
+  "timer": "Misura solo il tempo. La fotocamera non può valutare questo esercizio."
+ },
+ "status": {
+  "step_back": "Allontanati finché tutto il corpo è nell'inquadratura.",
+  "too_dark": "È troppo buio. Accendi più luce.",
+  "one_person": "Seguo solo te. Se ho scelto un altro, tocca te stesso sullo schermo.",
+  "hold_still": "Resta fermo nella posizione iniziale.",
+  "begin": "Pronto. Puoi iniziare.",
+  "lost": "Non ti vedo bene. Il conteggio è in pausa.",
+  "fixed": "Ora è corretto. Continua così.",
+  "last_two": "Ancora due ripetizioni.",
+  "target": "Obiettivo raggiunto. Puoi finire la serie.",
+  "move": "Da qui non ti vedo bene. Sposta il telefono o cambia posto."
+ },
+ "advice": {
+  "stop_and_check": "Fermati qui. Correggi la tecnica prima della prossima serie.",
+  "lighten": "Usa meno peso nella prossima serie.",
+  "fix_one_thing": "Mantieni il peso e lavora solo su questo punto nella prossima serie.",
+  "keep": "Buona serie. Fai la prossima allo stesso modo.",
+  "progress": "Serie pulita. Puoi rendere la prossima un po' più difficile.",
+  "not_enough_data": "La fotocamera non ha visto abbastanza per valutare questa serie."
+ },
+ "muscle": {
+  "chest": "Petto",
+  "upper_chest": "Petto alto",
+  "lower_chest": "Petto basso",
+  "front_delts": "Spalle anteriori",
+  "side_delts": "Spalle laterali",
+  "rear_delts": "Spalle posteriori",
+  "shoulders": "Spalle",
+  "rotator_cuff": "Cuffia dei rotatori",
+  "triceps": "Tricipiti",
+  "biceps": "Bicipiti",
+  "forearms": "Avambracci",
+  "grip": "Presa",
+  "lats": "Gran dorsale",
+  "mid_back": "Schiena centrale",
+  "upper_back": "Schiena alta",
+  "traps": "Trapezio",
+  "lower_back": "Zona lombare",
+  "abs": "Addominali",
+  "obliques": "Obliqui",
+  "glutes": "Glutei",
+  "side_glutes": "Lato dei fianchi",
+  "quads": "Parte anteriore delle cosce",
+  "hamstrings": "Parte posteriore delle cosce",
+  "inner_thighs": "Interno coscia",
+  "hip_flexors": "Flessori dell'anca",
+  "calves": "Polpacci",
+  "deep_calves": "Muscolo profondo del polpaccio (soleo)",
+  "heart_lungs": "Cuore e polmoni",
+  "stabilizers": "Muscoli dell'equilibrio"
+ },
+ "talk": {
+  "good": [
+   "Molto bene, proprio così.",
+   "Ripetizione pulita, continua.",
+   "La tua tecnica è buona.",
+   "Ottimo ritmo.",
+   "Così va bene."
+  ],
+  "push": [
+   "Dai, ce la fai.",
+   "Non fermarti, manca poco.",
+   "Hai la forza, continua.",
+   "Ancora una, dai."
+  ],
+  "grind": [
+   "Vedo che è dura. Portala a termine.",
+   "Più lento, ma hai il controllo. Continua.",
+   "È adesso che conta. Non fermarti."
+  ],
+  "half": [
+   "Sei a metà, continua così.",
+   "Metà fatta."
+  ],
+  "posture": [
+   "Tieni la posizione e contrai l'addome.",
+   "Continua a respirare, non trattenere il fiato.",
+   "Spalle rilassate.",
+   "Torna indietro senza fretta."
+  ],
+  "extra": [
+   "Obiettivo superato, ottimo.",
+   "Questa è in più.",
+   "Continua finché la tecnica regge."
+  ],
+  "idle": [
+   "Riprendi quando vuoi.",
+   "Fai un respiro, poi ancora una."
+  ],
+  "hold": [
+   "Molto bene, resta così.",
+   "Tieni duro, sta andando bene.",
+   "Ancora un po', ce la fai."
+  ],
+  "rest": [
+   "Buona serie. Ora riposa.",
+   "Serie finita. Riprendi fiato.",
+   "Bene. Bevi un po' d'acqua e riposa."
+  ],
+  "rest_soon": [
+   "Ancora dieci secondi, preparati."
+  ],
+  "set_go": [
+   "Prossima serie. Vai al tuo posto.",
+   "Il recupero è finito. Mettiti in posizione."
+  ],
+  "last_set": [
+   "Ultima serie. Dai tutto.",
+   "È l'ultima serie, dai."
+  ],
+  "exercise_done": [
+   "Ben fatto, questo esercizio è finito.",
+   "Tutte le serie fatte, ottimo lavoro."
+  ],
+  "workout_done": [
+   "Ben fatto, l'allenamento è finito. Ottimo lavoro."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Non scendi abbastanza",
+   "why": "Manca la parte in cui il muscolo si allunga.",
+   "cue": "Scendi un po' di più."
+  },
+  "partial_top": {
+   "what": "Ti fermi troppo presto",
+   "why": "Il muscolo non si contrae del tutto.",
+   "cue": "Completa il movimento."
+  },
+  "partial_pull": {
+   "what": "Non tiri abbastanza",
+   "why": "Le scapole non si avvicinano.",
+   "cue": "Tira un po' di più."
+  },
+  "heel_not_low": {
+   "what": "I talloni non scendono abbastanza",
+   "why": "Il polpaccio non si allunga, ed è la parte più importante.",
+   "cue": "Abbassa di più i talloni."
+  },
+  "no_full_stretch": {
+   "what": "Non torni del tutto indietro",
+   "why": "Manca la parte in cui il muscolo si allunga.",
+   "cue": "Torna finché le braccia sono distese."
+  },
+  "arms_not_straight": {
+   "what": "Non distendi le braccia",
+   "why": "Manca la parte più dura del movimento.",
+   "cue": "Distendi completamente le braccia."
+  },
+  "hips_not_open": {
+   "what": "Non estendi del tutto le anche",
+   "why": "I glutei non si contraggono del tutto.",
+   "cue": "Spingi di più il bacino e contrai i glutei."
+  },
+  "knee_drive_short": {
+   "what": "Il ginocchio non avanza abbastanza",
+   "why": "Gli addominali fanno solo metà del lavoro.",
+   "cue": "Porta il ginocchio più vicino al petto."
+  },
+  "holds_too_high": {
+   "what": "Resti troppo in alto",
+   "why": "Le cosce ricevono meno carico.",
+   "cue": "Scivola un po' più in basso."
+  },
+  "drops_fast": {
+   "what": "Torni troppo velocemente",
+   "why": "I muscoli riposano e le articolazioni prendono il carico.",
+   "cue": "Rallenta al ritorno."
+  },
+  "rushes": {
+   "what": "Ti muovi troppo velocemente",
+   "why": "Lo slancio lavora al posto dei muscoli.",
+   "cue": "Rallenta e mantieni il controllo."
+  },
+  "no_pause": {
+   "what": "Non fai la pausa",
+   "why": "Il muscolo non si contrae del tutto.",
+   "cue": "Fermati un attimo alla fine."
+  },
+  "bounces": {
+   "what": "Fai rimbalzare il bilanciere sul petto",
+   "why": "Perdi il controllo e le costole prendono il colpo.",
+   "cue": "Fermati un attimo sul petto."
+  },
+  "hips_sag": {
+   "what": "Il bacino cede verso il basso",
+   "why": "La zona lombare prende il carico al posto degli addominali.",
+   "cue": "Contrai l'addome e solleva il bacino."
+  },
+  "hips_high": {
+   "what": "Il bacino è troppo alto",
+   "why": "Addominali e petto lavorano meno.",
+   "cue": "Abbassa il bacino fino a formare una linea."
+  },
+  "hips_drop": {
+   "what": "Il bacino si abbassa",
+   "why": "Il carico passa dalle spalle al petto.",
+   "cue": "Tieni alto il bacino."
+  },
+  "body_breaks": {
+   "what": "Il corpo si piega alle anche",
+   "why": "Il bacino oscilla e la schiena non tira.",
+   "cue": "Muovi il corpo come un blocco unico."
+  },
+  "torso_swings": {
+   "what": "Fai oscillare il busto",
+   "why": "Lo slancio solleva il peso e affatica la zona lombare.",
+   "cue": "Tieni fermo il corpo. Se serve, usa meno peso."
+  },
+  "torso_rises": {
+   "what": "Il busto si solleva",
+   "why": "Gambe e zona lombare fanno il lavoro.",
+   "cue": "Mantieni l'angolo del busto."
+  },
+  "torso_turns": {
+   "what": "Il corpo ruota",
+   "why": "La rotazione sostituisce il lavoro del muscolo.",
+   "cue": "Tieni dritti petto e bacino."
+  },
+  "leans_back": {
+   "what": "Ti inclini all'indietro",
+   "why": "La zona lombare si comprime.",
+   "cue": "Contrai glutei e addome e stai dritto."
+  },
+  "leans_sideways": {
+   "what": "Ti inclini di lato",
+   "why": "Un lato della schiena prende il carico.",
+   "cue": "Tieni le spalle alla stessa altezza."
+  },
+  "chest_drops": {
+   "what": "Il petto cade in avanti",
+   "why": "Il carico passa alla zona lombare.",
+   "cue": "Tieni alto il petto."
+  },
+  "hips_rise_first": {
+   "what": "Il bacino sale per primo",
+   "why": "La schiena deve sollevare il peso da sola.",
+   "cue": "Solleva petto e bacino insieme."
+  },
+  "overextends_top": {
+   "what": "In alto ti inclini all'indietro",
+   "why": "La zona lombare si comprime.",
+   "cue": "Stai semplicemente dritto. Non inclinarti all'indietro."
+  },
+  "lifts_too_high": {
+   "what": "Sali troppo in alto",
+   "why": "La zona lombare si comprime.",
+   "cue": "Sali di meno e mantieni il controllo."
+  },
+  "hips_lift": {
+   "what": "Il bacino si stacca dal cuscino",
+   "why": "La zona lombare si inarca e prende il carico.",
+   "cue": "Premi il bacino contro il cuscino."
+  },
+  "hips_move": {
+   "what": "Il bacino si muove",
+   "why": "Le anche fanno il lavoro degli addominali.",
+   "cue": "Tieni fermo il bacino e arrotola l'addome."
+  },
+  "leaves_pad": {
+   "what": "Ti stacchi dal cuscino",
+   "why": "Perdi l'appoggio e la zona lombare aiuta.",
+   "cue": "Resta premuto contro il cuscino."
+  },
+  "hip_bends": {
+   "what": "Pieghi le anche",
+   "why": "Gli addominali perdono il carico.",
+   "cue": "Tieni il corpo in un'unica linea."
+  },
+  "back_off_wall": {
+   "what": "La schiena si stacca dal muro",
+   "why": "Perdi l'appoggio.",
+   "cue": "Premi la schiena contro il muro."
+  },
+  "back_rounds": {
+   "what": "La schiena si incurva",
+   "why": "Aumenta il carico sulla colonna.",
+   "cue": "Fermati, usa meno peso e raddrizza la schiena."
+  },
+  "back_arches": {
+   "what": "Inarchi la zona lombare",
+   "why": "La zona lombare prende il carico.",
+   "cue": "Contrai l'addome e abbassa le costole."
+  },
+  "low_back_lifts": {
+   "what": "La zona lombare si stacca da terra",
+   "why": "I muscoli delle anche tirano la colonna.",
+   "cue": "Premi la zona lombare a terra e alza le gambe."
+  },
+  "pelvis_tucks": {
+   "what": "Il bacino si arrotola dal cuscino",
+   "why": "La zona lombare si incurva sotto carico.",
+   "cue": "Non scendere così tanto."
+  },
+  "elbows_flare": {
+   "what": "I gomiti si aprono verso l'esterno",
+   "why": "Le spalle prendono più carico.",
+   "cue": "Avvicina i gomiti al corpo."
+  },
+  "elbows_drop": {
+   "what": "I gomiti si abbassano",
+   "why": "Diventa un rematore normale.",
+   "cue": "Tieni i gomiti all'altezza delle spalle."
+  },
+  "elbow_bends": {
+   "what": "L'angolo dei gomiti cambia",
+   "why": "Le braccia fanno il lavoro.",
+   "cue": "Mantieni la stessa flessione dei gomiti."
+  },
+  "elbow_drifts": {
+   "what": "La parte alta delle braccia si muove",
+   "why": "Le spalle fanno il lavoro.",
+   "cue": "Tieni ferma la parte alta delle braccia."
+  },
+  "arm_leaves_pad": {
+   "what": "Il braccio si stacca dal cuscino",
+   "why": "Spalla e schiena aiutano.",
+   "cue": "Premi il braccio contro il cuscino."
+  },
+  "arms_bend": {
+   "what": "Pieghi le braccia",
+   "why": "I bicipiti tirano al posto del trapezio.",
+   "cue": "Tieni le braccia distese."
+  },
+  "shrugs": {
+   "what": "Le spalle salgono verso le orecchie",
+   "why": "I muscoli del collo fanno il lavoro.",
+   "cue": "Abbassa le spalle, lontano dalle orecchie."
+  },
+  "above_shoulder": {
+   "what": "Sali oltre l'altezza delle spalle",
+   "why": "Lo spazio nell'articolazione della spalla si riduce.",
+   "cue": "Fermati all'altezza delle spalle."
+  },
+  "hand_above_elbow": {
+   "what": "Le mani sono più alte dei gomiti",
+   "why": "Il carico passa alla parte anteriore delle spalle.",
+   "cue": "Guida il movimento con i gomiti."
+  },
+  "shoulder_too_deep": {
+   "what": "Scendi troppo",
+   "why": "La parte anteriore della spalla si allunga troppo.",
+   "cue": "Non scendere così tanto."
+  },
+  "arms_too_far_back": {
+   "what": "Le braccia vanno troppo indietro",
+   "why": "La parte anteriore della spalla si allunga troppo.",
+   "cue": "Fermati all'altezza delle spalle."
+  },
+  "uneven_arms": {
+   "what": "Le braccia non sono allineate",
+   "why": "Un lato lavora di più.",
+   "cue": "Muovi le braccia insieme."
+  },
+  "support_arm_bends": {
+   "what": "Il braccio di appoggio si piega",
+   "why": "Diventa un piegamento normale.",
+   "cue": "Distendi l'altro braccio."
+  },
+  "hands_too_far_up": {
+   "what": "Le mani sono troppo avanti",
+   "why": "Spalle e polsi si affaticano.",
+   "cue": "Metti le mani sotto il petto."
+  },
+  "hands_too_narrow": {
+   "what": "Le mani sono troppo vicine",
+   "why": "Polsi e gomiti si affaticano.",
+   "cue": "Allarga le mani alla larghezza delle spalle."
+  },
+  "shoulders_behind_hands": {
+   "what": "Le spalle non sono sopra le mani",
+   "why": "Le spalle perdono il carico.",
+   "cue": "Porta le spalle sopra le mani."
+  },
+  "pulls_too_high": {
+   "what": "Tiri troppo in alto",
+   "why": "Collo e braccia lavorano al posto della schiena.",
+   "cue": "Tira i gomiti verso i fianchi."
+  },
+  "bar_too_high": {
+   "what": "Il bilanciere scende troppo in alto",
+   "why": "La parte anteriore delle spalle si affatica.",
+   "cue": "Abbassa il bilanciere verso la parte bassa del petto."
+  },
+  "bar_drifts": {
+   "what": "Il peso si allontana dal corpo",
+   "why": "Aumenta il carico su schiena e spalle.",
+   "cue": "Tieni il peso vicino al corpo."
+  },
+  "behind_neck": {
+   "what": "Tiri dietro la nuca",
+   "why": "Spalle e collo sono a rischio.",
+   "cue": "Tira davanti a te, verso la parte alta del petto."
+  },
+  "arms_swing": {
+   "what": "Fai oscillare le braccia",
+   "why": "Le braccia danno slancio e gli addominali riposano.",
+   "cue": "Tieni ferme le braccia."
+  },
+  "arms_only": {
+   "what": "Si muovono solo le braccia",
+   "why": "Gli obliqui non lavorano.",
+   "cue": "Ruota anche le spalle."
+  },
+  "rotation_missing": {
+   "what": "Non completi la rotazione",
+   "why": "Una parte della spalla non lavora.",
+   "cue": "Ruota le mani fino in fondo."
+  },
+  "rolls_shoulders": {
+   "what": "Fai roteare le spalle",
+   "why": "L'articolazione sfrega senza alcun beneficio.",
+   "cue": "Solleva in linea retta."
+  },
+  "shoulders_forward": {
+   "what": "Le spalle cadono in avanti",
+   "why": "Petto e schiena alta perdono tensione.",
+   "cue": "Alza il petto e tieni indietro le spalle."
+  },
+  "wrist_bends": {
+   "what": "I polsi si piegano all'indietro",
+   "why": "I polsi si affaticano.",
+   "cue": "Tieni dritti i polsi."
+  },
+  "forearm_tilts": {
+   "what": "I gomiti non sono sotto i polsi",
+   "why": "Il carico tira gomiti e spalle di lato.",
+   "cue": "Tieni i gomiti sotto i polsi."
+  },
+  "forearm_lifts": {
+   "what": "L'avambraccio si solleva",
+   "why": "La parte alta del braccio aiuta.",
+   "cue": "Tieni appoggiato l'avambraccio."
+  },
+  "hands_touch_floor": {
+   "what": "Le mani toccano terra",
+   "why": "I muscoli riposano.",
+   "cue": "Tieni le mani staccate da terra."
+  },
+  "weights_clash": {
+   "what": "I manubri si scontrano",
+   "why": "Puoi perderne il controllo.",
+   "cue": "Fermati appena prima che si tocchino."
+  },
+  "weak_pinch": {
+   "what": "Tieni con il palmo",
+   "why": "Dita e pollice non lavorano.",
+   "cue": "Stringi con i polpastrelli e usa tutte le dita."
+  },
+  "neck_off_line": {
+   "what": "La testa non è allineata",
+   "why": "Il collo si affatica.",
+   "cue": "Tieni il collo lungo, in linea con la schiena."
+  },
+  "pulls_neck": {
+   "what": "Tiri il collo",
+   "why": "Il collo si affatica.",
+   "cue": "Lascia spazio tra mento e petto."
+  },
+  "knees_cave": {
+   "what": "Le ginocchia cedono verso l'interno",
+   "why": "Il ginocchio riceve un carico laterale.",
+   "cue": "Spingi le ginocchia in fuori, in linea con le punte dei piedi."
+  },
+  "knee_caves": {
+   "what": "Il ginocchio cede verso l'interno",
+   "why": "Il ginocchio riceve un carico laterale.",
+   "cue": "Tieni il ginocchio in linea con la punta del piede."
+  },
+  "knees_past_toes": {
+   "what": "Le ginocchia sono troppo avanti",
+   "why": "Aumenta la pressione sulla parte anteriore del ginocchio.",
+   "cue": "Sposta i piedi un po' più avanti."
+  },
+  "knee_locks": {
+   "what": "Blocchi le ginocchia",
+   "why": "Il carico passa dal muscolo all'articolazione.",
+   "cue": "Tieni le ginocchia leggermente piegate."
+  },
+  "knee_angle_changes": {
+   "what": "Pieghi troppo le ginocchia",
+   "why": "Diventa uno squat.",
+   "cue": "Tieni ferme le ginocchia e spingi indietro il bacino."
+  },
+  "knees_bend": {
+   "what": "Pieghi le ginocchia",
+   "why": "Le cosce fanno il lavoro.",
+   "cue": "Tieni le gambe distese."
+  },
+  "support_leg_bends": {
+   "what": "L'altra gamba si piega",
+   "why": "Perdi l'allungamento e l'equilibrio.",
+   "cue": "Tieni distesa l'altra gamba."
+  },
+  "heels_lift": {
+   "what": "I talloni si sollevano",
+   "why": "Ti sbilanci in avanti e le ginocchia prendono il carico.",
+   "cue": "Premi i talloni a terra."
+  },
+  "stiff_landing": {
+   "what": "Atterri con le gambe rigide",
+   "why": "Le articolazioni prendono l'impatto.",
+   "cue": "Piega le ginocchia e atterra morbido."
+  },
+  "step_length_off": {
+   "what": "La lunghezza del passo non va bene",
+   "why": "Un passo corto affatica il ginocchio, uno lungo l'inguine.",
+   "cue": "Regola il passo."
+  },
+  "stance_too_wide": {
+   "what": "I piedi sono troppo distanti",
+   "why": "Inguine e anche si affaticano.",
+   "cue": "Avvicina un po' i piedi."
+  },
+  "kicks_too_big": {
+   "what": "Le battute sono troppo ampie",
+   "why": "La zona lombare inizia a muoversi.",
+   "cue": "Fai battute più piccole."
+  },
+  "hips_far_from_bench": {
+   "what": "Il bacino si allontana dalla panca",
+   "why": "Le spalle vengono forzate più indietro.",
+   "cue": "Resta vicino alla panca."
+  },
+  "no_hip_curl": {
+   "what": "Si muovono solo le gambe",
+   "why": "I muscoli delle anche fanno il lavoro degli addominali.",
+   "cue": "In alto arrotola il bacino verso l'alto."
+  },
+  "step_too_crossed": {
+   "what": "Incroci troppo la gamba",
+   "why": "Ginocchio e anca si torcono.",
+   "cue": "Incrocia un po' di meno."
+  },
+  "feet_too_early": {
+   "what": "I piedi si muovono troppo presto",
+   "why": "Il peso arriva sulle spalle prima che le braccia siano pronte.",
+   "cue": "Prima spingi con le braccia, poi sposta i piedi."
+  },
+  "lifts_with_back": {
+   "what": "Sollevi con la schiena",
+   "why": "La zona lombare riceve il carico all'improvviso.",
+   "cue": "Piega le ginocchia e solleva con le gambe."
+  },
+  "too_heavy": {
+   "what": "Il peso è eccessivo",
+   "why": "Il tendine esterno del gomito si affatica.",
+   "cue": "Scegli un peso più leggero."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Inginocchiati su un tappetino e metti le mani un po' più larghe delle spalle, dita in avanti.",
+    "Porta avanti le mani finché testa, schiena, fianchi e ginocchia formano una linea.",
+    "Contrai addome e glutei. I fianchi restano aperti, senza andare indietro."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa il petto tra le mani, con le braccia a circa 45-60 gradi dal corpo.",
+    "Fermati quando il petto è a pochi centimetri da terra.",
+    "Spingi via il pavimento e sali con petto e fianchi insieme."
+   ],
+   "good": "Il petto arriva vicinissimo a terra e in alto le braccia sono distese.",
+   "safety": "Appoggiati sulla parte morbida appena sopra le rotule, non sulle rotule.",
+   "easier": "Fallo in piedi, con le mani su un muro o un piano di lavoro.",
+   "harder": "Scendi in 3-4 secondi o inizia con qualche push-up normale."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Metti le mani un po' più larghe delle spalle, dita in avanti.",
+    "Tieni i piedi uniti o alla larghezza dei fianchi, sulle punte.",
+    "Contrai addome e glutei, così testa, schiena, bacino e talloni formano una linea."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa il petto tra le mani, con le braccia a circa 45-60 gradi dal corpo.",
+    "Fermati quando il petto è a pochi centimetri da terra.",
+    "Spingi via il pavimento e risali in un blocco unico, senza distendere i gomiti di scatto."
+   ],
+   "good": "Il petto arriva vicinissimo a terra e in alto le braccia sono distese.",
+   "safety": "Con i gomiti aperti di lato le spalle ricevono più carico.",
+   "easier": "Metti le mani su una panca o fallo sulle ginocchia.",
+   "harder": "Scendi più lentamente o solleva i piedi."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Metti le mani un palmo più larghe delle spalle, con le dita in avanti.",
+    "Tieni i piedi uniti o alla larghezza dei fianchi, sulle punte.",
+    "Contrai addome e glutei, così testa, schiena, bacino e talloni formano una linea."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa il petto tra le mani, con le braccia a circa 45-60 gradi dal corpo.",
+    "Fermati quando il petto è a pochi centimetri da terra.",
+    "Spingi via il pavimento e risali in un blocco unico, senza distendere i gomiti di scatto."
+   ],
+   "good": "Il petto arriva vicinissimo a terra e in alto le braccia sono distese.",
+   "safety": "Con i gomiti aperti di lato le spalle ricevono più carico.",
+   "easier": "Metti le mani su una panca o fallo sulle ginocchia.",
+   "harder": "Scendi più lentamente o solleva i piedi."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Metti le mani sotto il centro del petto, con pollici e indici a contatto.",
+    "Tieni il corpo dritto dalla testa ai talloni.",
+    "Se ti fanno male i polsi, allontana le mani di qualche centimetro."
+   ],
+   "steps": [
+    "Scendi con i gomiti vicini al corpo, rivolti all'indietro.",
+    "Fermati quando il petto è vicino alle mani.",
+    "Spingi via il pavimento e distendi le braccia."
+   ],
+   "good": "Il petto arriva vicino alle mani e in alto le braccia sono distese.",
+   "safety": "Se ti fanno male polsi o gomiti, passa ai piegamenti con le mani sotto le spalle.",
+   "easier": "Fallo sulle ginocchia o con le mani su una panca.",
+   "harder": "Mantieni la posizione bassa per 1-2 secondi."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Metti i piedi su un appoggio stabile che non scivola, all'inizio alto 20-40 cm.",
+    "Metti le mani un po' più larghe delle spalle.",
+    "Contrai addome e glutei e tieni il collo lungo."
+   ],
+   "steps": [
+    "Scendi con le braccia a circa 45 gradi dal corpo.",
+    "Fermati quando il petto è vicino a terra. Scende prima il petto, non il viso.",
+    "Tieni il corpo dritto e spingi verso l'alto."
+   ],
+   "good": "In basso il petto è vicino a terra, in alto le braccia sono distese.",
+   "safety": "Più alti sono i piedi, più carico arriva alle spalle. Fermati se ti gira la testa.",
+   "easier": "Fai i piegamenti a terra, in piano.",
+   "harder": "Alza di più i piedi o indossa uno zaino con del peso."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Metti le mani a circa il doppio della larghezza delle spalle.",
+    "Ruota leggermente le dita verso l'esterno.",
+    "Inizia con i piedi molto larghi e avvicinali quando l'equilibrio migliora."
+   ],
+   "steps": [
+    "Sposta il peso sopra una mano e piega quel gomito per scendere.",
+    "Tieni disteso l'altro braccio; serve solo da appoggio.",
+    "Spingi per tornare al centro, poi cambia lato."
+   ],
+   "good": "Il petto arriva vicino alla mano che lavora e l'altro braccio resta disteso.",
+   "safety": "Tieni il braccio che lavora a meno di 80 gradi dal corpo per proteggere la spalla.",
+   "easier": "Impara prima i piegamenti larghi o metti le mani su una panca.",
+   "harder": "Appoggiati solo sulla punta delle dita del braccio disteso."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Sdraiati sulla schiena, ginocchia piegate e piedi ben appoggiati a terra.",
+    "Porta i manubri accanto al petto aiutandoti con le cosce.",
+    "Porta le scapole indietro e in basso."
+   ],
+   "steps": [
+    "Spingi i manubri in alto, sopra il petto.",
+    "Abbassali con le braccia a circa 45 gradi dal corpo.",
+    "Lascia che il retro delle braccia tocchi leggermente terra, aspetta mezzo secondo e spingi di nuovo."
+   ],
+   "good": "In basso le braccia toccano terra, in alto sono distese.",
+   "safety": "Non sbattere i gomiti a terra. Dopo la serie porta i manubri al petto e girati di lato per alzarti.",
+   "easier": "Usa meno peso o spingi con un braccio alla volta.",
+   "harder": "Fai una pausa di 2 secondi in basso."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Dalla posizione di piegamento avvicina i piedi alle mani e alza il bacino più che puoi.",
+    "Metti le mani un po' più larghe delle spalle.",
+    "Porta il peso sulle mani. Piega un po' le ginocchia se senti tirare dietro le gambe."
+   ],
+   "steps": [
+    "Piega i gomiti e abbassa la testa verso un punto appena davanti alle mani.",
+    "Fermati quando la testa è vicina a terra.",
+    "Spingi via il pavimento e riporta il bacino in alto."
+   ],
+   "good": "La testa è a pochi centimetri da terra e il bacino resta sempre alto.",
+   "safety": "Non caricare il peso sul collo. Evita le posizioni a testa in giù in caso di glaucoma o pressione alta non controllata.",
+   "easier": "Metti le mani su una panca o allontana i piedi.",
+   "harder": "Metti i piedi su una sedia."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Sdraiati a pancia in giù con le piante dei piedi contro un muro.",
+    "Metti le mani accanto alle spalle.",
+    "Lascia spazio libero davanti a te e su entrambi i lati."
+   ],
+   "steps": [
+    "Spingi fino alla posizione di piegamento, poi metti un piede sul muro.",
+    "Fai piccoli passi: i piedi salgono mentre le mani si avvicinano al muro.",
+    "Fermati dove riesci ancora a tenere dritta la schiena, poi scendi con gli stessi piccoli passi."
+   ],
+   "good": "Il punto più alto che raggiungi senza perdere il controllo.",
+   "safety": "Questo esercizio si fa a testa in giù. Non farlo in caso di pressione non controllata, glaucoma, vertigini o dolore alla spalla.",
+   "easier": "Fermati quando il corpo forma un angolo di 45 gradi.",
+   "harder": "Avvicinati finché il petto è a 5-10 cm dal muro e mantieni."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Appoggia gli avambracci a terra, con i gomiti alla larghezza delle spalle.",
+    "Alza il bacino in modo che il corpo formi una V rovesciata.",
+    "Rilassa il collo."
+   ],
+   "steps": [
+    "Porta il corpo in avanti finché le spalle superano i gomiti.",
+    "Fermati quando il mento è vicino alle mani.",
+    "Premi gli avambracci a terra e porta il bacino indietro e in alto."
+   ],
+   "good": "Davanti le spalle superano i gomiti, dietro il corpo è lungo.",
+   "safety": "Se ti fanno male le spalle, avanza di meno.",
+   "easier": "Fai brevi scivolamenti avanti e indietro in plank sugli avambracci.",
+   "harder": "Avvicina i piedi alle mani."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stai dritto con le ginocchia leggermente piegate.",
+    "Tieni i manubri accanto alle cosce, con i gomiti leggermente piegati.",
+    "Contrai l'addome e tieni le spalle lontane dalle orecchie."
+   ],
+   "steps": [
+    "Alza le braccia di lato, ma circa 30 gradi davanti al corpo.",
+    "Guida con i gomiti; le mani restano alla stessa altezza o poco più in basso.",
+    "Fermati all'altezza delle spalle e scendi lentamente."
+   ],
+   "good": "In alto le braccia sono quasi parallele al pavimento.",
+   "safety": "In alto non girare i pollici verso terra. Se fa male, fermati più in basso.",
+   "easier": "Usa un braccio e tieniti a qualcosa con l'altra mano.",
+   "harder": "Fai una pausa di 1 secondo in alto."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stai dritto con i piedi alla larghezza dei fianchi.",
+    "Tieni i manubri davanti alle cosce.",
+    "Contrai l'addome e piega leggermente i gomiti."
+   ],
+   "steps": [
+    "Alza un braccio in avanti, come per toccare il muro davanti a te.",
+    "Fai una breve pausa all'altezza della spalla.",
+    "Scendi lentamente, poi cambia braccio."
+   ],
+   "good": "In alto il braccio è parallelo al pavimento.",
+   "safety": "Se senti pizzicare nella spalla, gira il palmo verso l'interno e fermati più in basso.",
+   "easier": "Piega un po' di più il gomito o usa meno peso.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "home.superman": {
+   "setup": [
+    "Sdraiati a pancia in giù con le braccia distese in avanti e i palmi rivolti l'uno verso l'altro.",
+    "Tieni la fronte vicina a terra e il collo lungo.",
+    "Contrai leggermente l'addome."
+   ],
+   "steps": [
+    "Solleva insieme braccia e gambe di qualche centimetro.",
+    "Contrai i glutei e mantieni per 1-3 secondi.",
+    "Scendi lentamente."
+   ],
+   "good": "La parte alta del petto e le cosce si staccano leggermente da terra. L'altezza non è l'obiettivo.",
+   "safety": "Fermati se il mal di schiena peggiora. Non sdraiarti a pancia in giù in gravidanza.",
+   "easier": "Tieni le braccia lungo i fianchi o solleva un braccio e la gamba opposta.",
+   "harder": "Tieni le braccia prima di lato, poi distese in avanti."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Sdraiati a pancia in giù con la fronte vicina a terra.",
+    "Distendi le braccia in avanti.",
+    "Porta dolcemente le scapole indietro e in basso."
+   ],
+   "steps": [
+    "Solleva le mani di qualche centimetro da terra.",
+    "Con le braccia distese disegna un ampio arco fino a portare le mani ai fianchi.",
+    "Torna per la stessa strada senza toccare terra."
+   ],
+   "good": "A un'estremità le mani sono davanti alla testa, all'altra accanto ai fianchi.",
+   "safety": "Se la spalla si blocca, fai un arco più piccolo.",
+   "easier": "Appoggia la fronte su un asciugamano e tocca terra dopo ogni mezzo arco.",
+   "harder": "Tieni una bottiglietta d'acqua in ogni mano."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Controlla che lo stipite della porta sia solido e asciutto.",
+    "Afferra i due lati dello stipite all'altezza del petto e metti i piedi vicini.",
+    "Inclinati indietro finché le braccia sono distese, con il corpo in linea."
+   ],
+   "steps": [
+    "Prima avvicina le scapole.",
+    "Tira indietro i gomiti e porta il petto verso lo stipite.",
+    "Fai una pausa di un secondo, poi torna lentamente indietro finché le braccia sono distese."
+   ],
+   "good": "Il petto arriva vicino allo stipite; dietro le braccia sono distese.",
+   "safety": "Non usare uno stipite instabile, una porta a vetri o un pavimento scivoloso.",
+   "easier": "Stai più dritto.",
+   "harder": "Porta avanti i piedi o tira con un braccio."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Metti un bilanciere all'altezza della vita e controlla che non possa muoversi.",
+    "Sdraiati sotto e impugnalo un po' più largo delle spalle.",
+    "Appoggia i talloni a terra, contrai i glutei e metti il corpo dritto."
+   ],
+   "steps": [
+    "Inizia portando indietro le scapole.",
+    "Tira la parte bassa del petto verso la sbarra, con le braccia a circa 45 gradi dal corpo.",
+    "Fai una breve pausa in alto, poi scendi finché le braccia sono distese."
+   ],
+   "good": "Il petto tocca la sbarra o ci arriva vicinissimo.",
+   "safety": "Se a casa usi un tavolo, assicurati che non possa ribaltarsi.",
+   "easier": "Metti la sbarra più in alto o piega le ginocchia.",
+   "harder": "Metti i piedi su una panca."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Sdraiati a pancia in giù con le braccia distese in avanti.",
+    "Tira leggermente in dentro la pancia.",
+    "Tieni la fronte vicina a terra."
+   ],
+   "steps": [
+    "Solleva il petto di qualche centimetro.",
+    "Porta le braccia ad arco di lato e poi fino ai fianchi.",
+    "Piega i gomiti, tieni le mani vicine al corpo e allungati di nuovo in avanti."
+   ],
+   "good": "Davanti le braccia sono completamente distese, dietro arrivano ai fianchi.",
+   "safety": "Se ti fanno male spalle o schiena, lascia il petto a terra.",
+   "easier": "Muovi un braccio alla volta.",
+   "harder": "Mantieni ogni posizione finale per 2 secondi."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Metti i piedi circa alla larghezza delle spalle, con le punte leggermente in fuori.",
+    "Allunga le braccia in avanti per l'equilibrio.",
+    "Contrai l'addome e guarda avanti."
+   ],
+   "steps": [
+    "Piega insieme anche e ginocchia e siediti tra i piedi. Le ginocchia seguono la direzione delle punte.",
+    "Scendi finché i talloni restano a terra e la schiena resta dritta.",
+    "Spingi via il pavimento con tutto il piede. Petto e bacino salgono insieme."
+   ],
+   "good": "Le cosce sono quasi parallele al pavimento, o basse quanto riesci senza alzare i talloni o incurvare la zona lombare.",
+   "safety": "Se ti fanno male le ginocchia, scendi meno e muoviti più lentamente.",
+   "easier": "Siediti su una sedia e rialzati.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Appoggia la schiena a un muro, con i piedi a circa mezzo metro davanti.",
+    "Metti i piedi alla larghezza dei fianchi.",
+    "Tieni schiena e testa sul muro."
+   ],
+   "steps": [
+    "Scivola verso il basso lungo il muro.",
+    "Fermati quando le ginocchia sono a circa 90 gradi, proprio sopra le caviglie.",
+    "Tieni i talloni a terra, togli le mani dalle cosce e mantieni."
+   ],
+   "good": "Le cosce sono parallele al pavimento. Inizia con 20-30 secondi.",
+   "safety": "Trattenere il respiro alza la pressione, quindi continua a respirare. Se ti fanno male le ginocchia, resta più in alto.",
+   "easier": "Resta più in alto, con le ginocchia a 110-120 gradi.",
+   "harder": "Mantieni più a lungo o metti un peso sulle cosce."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stai in piedi con i piedi tra la larghezza dei fianchi e quella delle spalle.",
+    "Indossa le scarpe e usa un pavimento che non scivola.",
+    "Tieni alto il petto e contratto l'addome."
+   ],
+   "steps": [
+    "Porta indietro il bacino e scendi in mezzo squat o un po' più in basso.",
+    "Salta distendendo insieme anche, ginocchia e caviglie.",
+    "Atterra morbido sul centro dei piedi, piega le ginocchia e porta indietro il bacino per ammortizzare."
+   ],
+   "good": "Ogni atterraggio è silenzioso e stabile, con i due piedi a terra insieme.",
+   "safety": "Termina la serie quando gli atterraggi peggiorano. Con dolore a ginocchia o caviglie o in gravidanza, fai lo squat senza salto.",
+   "easier": "Risali veloce senza saltare.",
+   "harder": "Salta più in alto, ma solo finché atterri bene."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stai in piedi con i piedi alla larghezza dei fianchi.",
+    "Tieni alto il petto e il bacino rivolto in avanti.",
+    "Se serve, tieniti leggermente a qualcosa."
+   ],
+   "steps": [
+    "Porta un piede indietro e leggermente incrociato, senza ruotare il bacino.",
+    "Tieni quasi tutto il peso sul piede davanti e scendi in verticale.",
+    "Spingi sul tallone davanti per tornare."
+   ],
+   "good": "La coscia davanti è quasi parallela al pavimento e il ginocchio dietro è vicino a terra.",
+   "safety": "Se ti fa male il ginocchio o l'anca, è meglio un normale affondo all'indietro.",
+   "easier": "Incrocia di meno e scendi di meno.",
+   "harder": "Tieni dei manubri."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stai in piedi con i piedi alla larghezza dei fianchi e le punte in avanti.",
+    "Tieni alto il petto.",
+    "Lascia molto spazio ai lati."
+   ],
+   "steps": [
+    "Fai un passo ampio di lato.",
+    "Porta indietro il bacino e piega quel ginocchio, l'altra gamba resta distesa.",
+    "Spingi su quel piede e torna al centro."
+   ],
+   "good": "La tibia della gamba che lavora è quasi verticale e i due talloni sono a terra.",
+   "safety": "Se senti tirare all'interno coscia, fai un passo più piccolo.",
+   "easier": "Scendi di meno o tieniti a un appoggio.",
+   "harder": "Tieni un peso davanti al petto."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Sdraiati sulla schiena con le ginocchia piegate.",
+    "Metti i piedi alla larghezza dei fianchi, con i talloni vicini ai glutei.",
+    "Contrai leggermente l'addome e avvicina la zona lombare a terra."
+   ],
+   "steps": [
+    "Spingi sui talloni e solleva il bacino.",
+    "Fermati quando spalle, bacino e ginocchia formano una linea.",
+    "Contrai i glutei per 1-2 secondi e scendi lentamente."
+   ],
+   "good": "Spalle, bacino e ginocchia sono in linea. Salire di più carica solo la zona lombare.",
+   "safety": "Se hai crampi dietro le cosce, avvicina un po' i talloni ai glutei.",
+   "easier": "Fai un movimento più corto.",
+   "harder": "Usa una gamba o metti un peso sul bacino."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Siediti sul bordo di una panca solida che non scivola, con le mani accanto ai fianchi.",
+    "Piega le ginocchia, appoggia i piedi e porta il bacino appena davanti alla panca.",
+    "Tieni le spalle lontane dalle orecchie."
+   ],
+   "steps": [
+    "Piega i gomiti all'indietro e abbassa la schiena vicino alla panca.",
+    "Fermati al massimo a 90 gradi ai gomiti, prima che le spalle tirino.",
+    "Premi le mani verso il basso e distendi le braccia."
+   ],
+   "good": "I gomiti si piegano al massimo a 90 gradi. Il limite è una sensazione di allungamento nella spalla.",
+   "safety": "Questo esercizio porta la spalla a fine corsa. Non farlo se hai dolore alla spalla o se te la sei già lussata; i piegamenti a diamante sono più sicuri.",
+   "easier": "Fai i piegamenti a diamante sulle ginocchia.",
+   "harder": "Non scendere di più. Passa ai piegamenti a diamante o ai dip alle parallele."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Appoggia una sedia al muro, così non scivola.",
+    "Metti le mani sul bordo della seduta, alla larghezza delle spalle.",
+    "Porta indietro i piedi e metti il corpo dritto."
+   ],
+   "steps": [
+    "Scendi con i gomiti vicini al corpo.",
+    "Fermati quando il petto è vicino alla sedia.",
+    "Spingi e distendi le braccia."
+   ],
+   "good": "Il petto è vicinissimo alla seduta.",
+   "safety": "Non usare una sedia con le ruote, pieghevole o molto leggera.",
+   "easier": "Usa un appoggio più alto, come un piano da cucina o il muro.",
+   "harder": "Usa un appoggio più basso o il pavimento."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stai dritto con i manubri lungo i fianchi.",
+    "Tieni i gomiti accanto al corpo.",
+    "Tieni i polsi dritti e l'addome contratto."
+   ],
+   "steps": [
+    "Con i gomiti fermi solleva i manubri girando i palmi verso l'alto.",
+    "Contrai un attimo quando gli avambracci sono quasi verticali.",
+    "Scendi lentamente finché le braccia sono distese."
+   ],
+   "good": "In basso le braccia sono distese, in alto i manubri sono davanti alle spalle.",
+   "safety": "Se ti fanno male i polsi, tieni i palmi rivolti l'uno verso l'altro.",
+   "easier": "Fallo da seduto o con un braccio alla volta.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stai dritto con i palmi rivolti verso il corpo.",
+    "Tieni i gomiti accanto al corpo.",
+    "Tieni le spalle basse e indietro."
+   ],
+   "steps": [
+    "Solleva i manubri davanti alle spalle senza girare i palmi.",
+    "Fai una breve pausa.",
+    "Scendi lentamente finché le braccia sono distese."
+   ],
+   "good": "In basso le braccia sono distese, in alto i manubri sono davanti alle spalle.",
+   "easier": "Usa un braccio alla volta.",
+   "harder": "Fai una pausa di 1 secondo in alto."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Sdraiati sulla schiena e premi la zona lombare a terra.",
+    "Solleva le ginocchia a 90 gradi.",
+    "Metti la punta delle dita accanto alla testa senza tirarla."
+   ],
+   "steps": [
+    "Porta un ginocchio al petto mentre l'altra gamba si distende.",
+    "Ruota il busto e porta la spalla opposta verso il ginocchio.",
+    "Fai una pausa di 1 secondo e cambia lato lentamente."
+   ],
+   "good": "La scapola si stacca da terra e l'altra gamba è distesa.",
+   "safety": "Se la zona lombare si stacca da terra, distendi la gamba più in alto.",
+   "easier": "Tra le ripetizioni tocca terra con la punta del piede.",
+   "harder": "Distendi la gamba più vicino a terra."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Sdraiati sulla schiena con le braccia lungo i fianchi.",
+    "Premi la zona lombare a terra.",
+    "Tieni le gambe unite e piega leggermente le ginocchia."
+   ],
+   "steps": [
+    "Solleva le gambe finché puntano dritte verso l'alto.",
+    "Abbassale lentamente con la zona lombare a terra.",
+    "Fermati prima che la zona lombare si stacchi, poi risolleva le gambe."
+   ],
+   "good": "Il punto più basso è appena prima che la zona lombare si stacchi. Le gambe non devono toccare terra.",
+   "safety": "Con il mal di schiena, fallo a ginocchia piegate.",
+   "easier": "Piega le ginocchia a 90 gradi o usa una gamba alla volta.",
+   "harder": "Scendi di più e fai una pausa di 1 secondo in basso."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Sdraiati sulla schiena e premi la zona lombare a terra.",
+    "Metti le mani lungo i fianchi.",
+    "Solleva entrambe le gambe a 15-30 cm da terra."
+   ],
+   "steps": [
+    "Con le gambe distese fai piccole battute, una gamba dopo l'altra.",
+    "Tieni la zona lombare a terra a ogni battuta.",
+    "Quando inizia a staccarsi, alza le gambe o termina la serie."
+   ],
+   "good": "Lavora a tempo o a numero di battute. La serie finisce quando la zona lombare si stacca.",
+   "safety": "Con il mal di schiena, tieni le gambe più in alto.",
+   "easier": "Piega le ginocchia o alza le gambe a 45 gradi.",
+   "harder": "Tieni le gambe più vicine a terra."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Mettiti in posizione di piegamento con le spalle sopra i polsi.",
+    "Contrai l'addome e tieni il bacino all'altezza delle spalle.",
+    "Spingi via il pavimento con le mani."
+   ],
+   "steps": [
+    "Porta un ginocchio verso il petto.",
+    "Cambia gamba e porta avanti l'altro ginocchio.",
+    "Vai più veloce solo finché il bacino resta fermo."
+   ],
+   "good": "Il ginocchio arriva sotto il petto e il bacino resta alla stessa altezza.",
+   "safety": "Se ti fanno male i polsi, metti le mani su una panca.",
+   "easier": "Fai passi lenti o alza le mani.",
+   "harder": "Porta il ginocchio verso il gomito opposto."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Mettiti in posizione di piegamento o in plank sugli avambracci.",
+    "Tieni le spalle sopra le mani o i gomiti.",
+    "Unisci i piedi e contrai addome e glutei."
+   ],
+   "steps": [
+    "Salta aprendo i piedi, un po' più larghi delle spalle.",
+    "Salta morbido per riunirli.",
+    "Tieni fermi bacino e spalle."
+   ],
+   "good": "I piedi si aprono e si chiudono mentre il bacino resta fermo.",
+   "safety": "Per evitare l'impatto del salto, apri i piedi uno alla volta.",
+   "easier": "Fai passi in fuori e in dentro invece di saltare.",
+   "harder": "Fallo in plank sugli avambracci."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Sdraiati sulla panca con gli occhi sotto il bilanciere e i piedi ben saldi a terra.",
+    "Impugna il bilanciere un po' più largo delle spalle, con i pollici attorno. In basso gli avambracci devono essere verticali.",
+    "Porta le scapole indietro e in basso e tieni il bacino sulla panca."
+   ],
+   "steps": [
+    "Stacca il bilanciere dal supporto e tienilo sopra le spalle.",
+    "Abbassalo verso la parte bassa del petto, con le braccia a circa 45-70 gradi dal corpo.",
+    "Tocca leggermente il petto e spingi in alto e un po' indietro, senza rimbalzo."
+   ],
+   "good": "Il bilanciere tocca leggermente il petto e in alto le braccia sono distese.",
+   "safety": "Metti le barre di sicurezza all'altezza del petto o allenati con un compagno. Se ti fanno male le spalle, usa una presa più stretta.",
+   "easier": "Usa i manubri o la chest press.",
+   "harder": "Fai una pausa di 1 secondo sul petto."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Siediti all'estremità di una panca piana con i manubri sulle ginocchia.",
+    "Sdraiati e aiuta i manubri a salire con le ginocchia.",
+    "Porta le scapole indietro e in basso e tieni il bacino sulla panca."
+   ],
+   "steps": [
+    "Spingi i manubri in alto, sopra il petto.",
+    "Abbassali accanto al petto, con le braccia a circa 45 gradi dal corpo e gli avambracci verticali.",
+    "Fermati quando senti allungare il petto, poi spingi."
+   ],
+   "good": "In basso i manubri sono all'altezza del petto e in alto le braccia sono distese.",
+   "safety": "Dopo la serie porta i manubri sulle ginocchia e siediti. Non lasciarli cadere di lato.",
+   "easier": "Usa meno peso o un braccio alla volta.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Regola la panca a 30-45 gradi.",
+    "Impugna il bilanciere un po' più largo delle spalle e premi le scapole sulla panca.",
+    "Tieni i piedi a terra e il bacino sulla panca."
+   ],
+   "steps": [
+    "Porta il bilanciere sopra la parte alta del petto.",
+    "Abbassalo fin sotto le clavicole, con gli avambracci verticali.",
+    "Spingilo in alto lungo lo stesso percorso."
+   ],
+   "good": "Il bilanciere tocca la parte alta del petto o ci arriva vicinissimo.",
+   "safety": "Usa le barre di sicurezza o allenati con un compagno.",
+   "easier": "Usa i manubri o una panca meno inclinata.",
+   "harder": "Fai una pausa di 1 secondo in basso."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Regola la panca a 30-45 gradi.",
+    "Appoggia i manubri sulle ginocchia e aiutati con le ginocchia a sollevarli mentre ti sdrai.",
+    "Porta le scapole indietro e in basso."
+   ],
+   "steps": [
+    "Spingi i manubri sopra la parte alta del petto.",
+    "Abbassali accanto al petto, con le braccia a circa 45 gradi dal corpo e gli avambracci verticali.",
+    "Fermati quando senti allungare il petto, poi spingi."
+   ],
+   "good": "I manubri sono all'altezza della parte alta del petto e lì senti l'allungamento.",
+   "safety": "Dopo la serie porta i manubri sulle ginocchia e siediti. Non lasciarli cadere di lato.",
+   "easier": "Usa meno peso o un braccio alla volta.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Blocca bene le gambe sotto i cuscini.",
+    "Impugna il bilanciere un po' più largo delle spalle e porta indietro le scapole.",
+    "Stacca il bilanciere dal supporto con l'aiuto di un compagno."
+   ],
+   "steps": [
+    "Abbassa il bilanciere con controllo verso la parte bassa del petto.",
+    "Fermati quando tocca leggermente il petto.",
+    "Spingilo in alto finché è sopra le spalle."
+   ],
+   "good": "Il bilanciere tocca la parte bassa del petto.",
+   "safety": "Se perdi il bilanciere, rotola verso il collo: non farlo mai senza un compagno. Evita le posizioni a testa in giù in caso di pressione alta o glaucoma.",
+   "easier": "Usa i manubri o la chest press.",
+   "harder": "Abbassa il bilanciere in 3-4 secondi."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Sdraiati sulla schiena, piedi a terra e scapole premute sulla panca.",
+    "Tieni manubri leggeri sopra il petto, con i palmi rivolti l'uno verso l'altro.",
+    "Piega leggermente i gomiti e mantieni quell'angolo."
+   ],
+   "steps": [
+    "Apri le braccia di lato con un ampio arco.",
+    "Fermati quando le mani sono all'altezza del petto.",
+    "Riportale lungo lo stesso arco, come per abbracciare un albero."
+   ],
+   "good": "In basso le mani sono all'altezza del petto o delle spalle. Non scendere di più.",
+   "safety": "Non usare mai pesi pesanti qui. Se senti tirare forte nella spalla, accorcia il movimento.",
+   "easier": "Usa la pectoral machine o i cavi.",
+   "harder": "Fai una pausa di 1 secondo in basso."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Regola le carrucole all'altezza delle spalle o un po' più in alto.",
+    "Fai un passo avanti, con un piede davanti, e inclinati leggermente.",
+    "Tieni alto il petto e i gomiti leggermente piegati."
+   ],
+   "steps": [
+    "Unisci le mani davanti a te con un ampio arco.",
+    "Contrai il petto per 1 secondo.",
+    "Apri lentamente finché le braccia sono all'altezza delle spalle."
+   ],
+   "good": "Davanti le mani si uniscono, dietro le braccia sono all'altezza delle spalle.",
+   "safety": "Se i cavi ti tirano indietro, il peso è eccessivo.",
+   "easier": "Usa meno peso o siediti.",
+   "harder": "Mantieni per 2 secondi davanti."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Metti le carrucole in alto per il petto basso, all'altezza delle spalle per il centro o in basso per il petto alto.",
+    "Mettiti al centro, fai un passo avanti e inclinati leggermente dalle anche.",
+    "Tieni le spalle basse e i gomiti leggermente piegati."
+   ],
+   "steps": [
+    "Unisci le mani davanti al corpo.",
+    "Se è comodo, incrocia leggermente i polsi e contrai il petto.",
+    "Apri lentamente finché le braccia sono in linea con il corpo."
+   ],
+   "good": "Davanti le mani si uniscono o si incrociano leggermente.",
+   "safety": "Se ti fa male la parte anteriore della spalla, non incrociare le mani.",
+   "easier": "Usa un braccio alla volta.",
+   "harder": "Mantieni la posizione incrociata per 2 secondi."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Regola il sedile in modo che le impugnature siano all'altezza del centro del petto.",
+    "Premi schiena e scapole contro lo schienale e metti i piedi a terra.",
+    "Tieni i polsi in linea con gli avambracci."
+   ],
+   "steps": [
+    "Spingi le impugnature in avanti.",
+    "Fai una breve pausa a braccia distese, senza bloccare i gomiti di scatto.",
+    "Torna lentamente finché senti allungare il petto. Non far sbattere i pesi."
+   ],
+   "good": "Dietro le impugnature sono vicine al petto, davanti le braccia sono distese.",
+   "safety": "Se le impugnature partono molto dietro il petto, sposta in avanti la posizione iniziale.",
+   "easier": "Usa meno peso.",
+   "harder": "Spingi con un braccio o torna in 4 secondi."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Regola il sedile in modo che le mani siano tra il petto e le spalle.",
+    "Premi la schiena contro lo schienale.",
+    "Piega leggermente i gomiti e mantieni quell'angolo."
+   ],
+   "steps": [
+    "Unisci i bracci della macchina davanti a te.",
+    "Contrai il petto per 1 secondo.",
+    "Apri lentamente finché senti un allungamento piacevole nel petto."
+   ],
+   "good": "Davanti le impugnature si uniscono, dietro le braccia superano appena il corpo.",
+   "safety": "Scegli una posizione iniziale che non forzi le spalle all'indietro.",
+   "easier": "Apri di meno.",
+   "harder": "Mantieni per 2 secondi davanti."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stai in piedi con i piedi alla larghezza dei fianchi e il bilanciere sopra il centro dei piedi.",
+    "Piegati dalle anche e impugna il bilanciere appena fuori dalle gambe.",
+    "Tocca il bilanciere con le tibie, alza il petto e tieni piatta la schiena. Le spalle sono leggermente davanti al bilanciere."
+   ],
+   "steps": [
+    "Fai un respiro profondo, contrai l'addome e metti in tensione le braccia contro il bilanciere.",
+    "Spingi via il pavimento con i piedi. Petto e bacino salgono insieme e il bilanciere resta vicino alle gambe.",
+    "Termina ben dritto, poi porta indietro il bacino e abbassa il bilanciere allo stesso modo."
+   ],
+   "good": "In alto sei dritto, con anche e ginocchia distese, senza inclinarti indietro.",
+   "safety": "Termina la serie se la schiena inizia a incurvarsi. Con un'ernia del disco o mal di schiena in corso, consulta prima un professionista. Con un palmo in su e uno in giù può affaticarsi il tendine del bicipite del braccio con il palmo in su.",
+   "easier": "Metti il bilanciere su dei rialzi o usa una trap bar.",
+   "harder": "Aumenta il peso a piccoli passi."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Impugna la sbarra un po' più larga delle spalle, con i palmi in avanti.",
+    "Appenditi a braccia distese e contrai l'addome.",
+    "Prima abbassa le spalle, lontano dalle orecchie."
+   ],
+   "steps": [
+    "Tira i gomiti verso le costole per sollevarti.",
+    "Fai una breve pausa quando il mento arriva alla sbarra.",
+    "Scendi in 2-3 secondi finché le braccia sono distese."
+   ],
+   "good": "In alto il mento è all'altezza della sbarra, in basso le braccia sono distese.",
+   "safety": "Non saltare giù dalla sbarra; usa un gradino.",
+   "easier": "Usa un elastico, una macchina assistita o fai solo la discesa lenta.",
+   "harder": "Appendi un peso alla vita."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Scegli l'aiuto sulla macchina. Più peso sul pacco significa più aiuto.",
+    "Afferra le maniglie un po' più larghe delle spalle e appoggia le ginocchia sul cuscino, una dopo l'altra.",
+    "Appenditi a braccia distese e contrai l'addome."
+   ],
+   "steps": [
+    "Tira i gomiti verso le costole per sollevarti.",
+    "Fai una breve pausa quando il mento arriva alla sbarra.",
+    "Scendi in 2-3 secondi finché le braccia sono distese."
+   ],
+   "good": "In alto il mento è all'altezza della sbarra, in basso le braccia sono distese.",
+   "safety": "Scendi un ginocchio alla volta e tieniti finché il piede è sul gradino. Il cuscino risale di scatto.",
+   "easier": "Imposta più aiuto o usa una banda elastica più spessa.",
+   "harder": "Togli un po' di aiuto ogni una o due settimane."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Regola il cuscino in modo che tenga ferme le cosce.",
+    "Impugna la sbarra un po' più larga delle spalle.",
+    "Tieni alto il petto e inclinati indietro di 20-30 gradi al massimo."
+   ],
+   "steps": [
+    "Prima abbassa le spalle.",
+    "Tira i gomiti in basso e verso il corpo e porta la sbarra alla parte alta del petto.",
+    "Fermati quando i gomiti vanno indietro invece che in basso, poi lascia risalire lentamente la sbarra."
+   ],
+   "good": "La sbarra arriva vicino alla parte alta del petto e in alto le braccia sono distese.",
+   "safety": "Non tirare la sbarra dietro la nuca. Non ha vantaggi dimostrati e affatica spalle e collo.",
+   "easier": "Usa una presa più stretta o con i palmi rivolti l'uno verso l'altro.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Impugna la sbarra un po' più larga delle spalle.",
+    "Piega leggermente le ginocchia e porta indietro il bacino, finché il busto è tra 45 gradi e quasi parallelo al pavimento.",
+    "Tieni piatta la schiena e lascia pendere le braccia."
+   ],
+   "steps": [
+    "Tira indietro i gomiti e porta il bilanciere verso l'ombelico.",
+    "Stringi le scapole per 1 secondo.",
+    "Abbassa lentamente il bilanciere senza cambiare l'angolo del busto."
+   ],
+   "good": "Il bilanciere arriva vicino all'ombelico e in basso le braccia sono distese.",
+   "safety": "Quando la zona lombare si stanca, il busto inizia a salire. Termina lì la serie.",
+   "easier": "Fai un rematore con appoggio per il petto o un rematore con manubrio a un braccio.",
+   "harder": "Inizia ogni ripetizione con il bilanciere a terra."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Impugna una sbarra larga un po' più larga delle spalle.",
+    "Siediti dritto con le ginocchia leggermente piegate.",
+    "Alza il petto e abbassa le spalle."
+   ],
+   "steps": [
+    "Tira i gomiti in fuori e indietro e porta la sbarra alla parte bassa del petto.",
+    "Stringi le scapole per 1 secondo.",
+    "Rilascia lentamente finché le braccia sono distese, senza incurvare la schiena."
+   ],
+   "good": "I gomiti sono in linea con il corpo o poco dietro.",
+   "easier": "Usa una macchina con appoggio per il petto.",
+   "harder": "Mantieni per 2 secondi dietro."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Metti i piedi sulla pedana e piega leggermente le ginocchia.",
+    "Prendi l'impugnatura e siediti dritto.",
+    "Alza il petto e contrai l'addome."
+   ],
+   "steps": [
+    "Prima porta indietro le scapole.",
+    "Tira l'impugnatura verso l'ombelico con i gomiti vicini al corpo.",
+    "Contrai per 1 secondo e rilascia lentamente finché le braccia sono distese."
+   ],
+   "good": "I gomiti sono poco dietro il corpo; davanti le braccia sono distese.",
+   "safety": "Non incurvare la schiena quando prendi o riponi il peso.",
+   "easier": "Fai un rematore con appoggio per il petto.",
+   "harder": "Torna in 4 secondi."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Regola il cuscino in modo che il bordo superiore sia alla parte alta del petto.",
+    "Appoggia bene i piedi e premi il petto sul cuscino.",
+    "Distendi le braccia e prendi le impugnature."
+   ],
+   "steps": [
+    "Tira indietro i gomiti e porta il peso verso il corpo.",
+    "Stringi le scapole per 1 secondo.",
+    "Scendi lentamente finché le braccia sono distese."
+   ],
+   "good": "In alto i gomiti superano il corpo, in basso le braccia sono distese.",
+   "safety": "Senza appoggio per il petto, tieni piatta la schiena e fermati quando si stanca.",
+   "easier": "Usa meno peso.",
+   "harder": "Mantieni per 2 secondi in alto."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Metti una mano sulla panca sotto la spalla e un ginocchio sotto l'anca.",
+    "Tieni piatta la schiena e lungo il collo.",
+    "Prendi il manubrio con l'altra mano e distendi il braccio."
+   ],
+   "steps": [
+    "Tira il gomito indietro verso il fianco.",
+    "Fai una breve pausa nel punto più alto che raggiungi senza ruotare il corpo.",
+    "Scendi lentamente finché il braccio è disteso, senza far cadere la spalla."
+   ],
+   "good": "In alto il gomito supera il corpo, in basso il braccio è disteso.",
+   "safety": "Non raccogliere il manubrio con la schiena curva; piega le ginocchia.",
+   "easier": "Usa meno peso.",
+   "harder": "Mantieni l'allungamento per 1 secondo in basso."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Metti la carrucola in alto e aggancia una sbarra dritta o una corda.",
+    "Fai uno o due passi indietro, inclinati dalle anche e piega leggermente le ginocchia.",
+    "Distendi le braccia con i gomiti leggermente piegati e mantieni quell'angolo."
+   ],
+   "steps": [
+    "Porta la sbarra alle cosce con un ampio arco.",
+    "Contrai i muscoli ai lati della schiena per 1 secondo.",
+    "Lascia risalire lentamente finché le braccia sono all'altezza della testa."
+   ],
+   "good": "In basso le mani sono alle cosce, in alto all'altezza delle orecchie.",
+   "easier": "Stai più dritto e fai un movimento più corto.",
+   "harder": "Mantieni l'allungamento per 1 secondo in alto."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Metti il bilanciere sul supporto all'altezza della parte alta del petto e impugnalo un po' più largo delle spalle.",
+    "Appoggia il bilanciere sulla parte alta del petto, con i gomiti leggermente davanti.",
+    "Contrai glutei e addome."
+   ],
+   "steps": [
+    "Porta la testa un po' indietro e spingi il bilanciere dritto in alto, vicino al viso.",
+    "Quando il bilanciere supera la fronte, porta la testa tra le braccia.",
+    "Fai una breve pausa in alto e abbassa il bilanciere allo stesso modo alla parte alta del petto."
+   ],
+   "good": "In alto bilanciere, spalle, bacino e centro dei piedi sono in linea.",
+   "safety": "Se non riesci ad alzare le braccia senza inarcare la schiena, inizia da seduto o con i manubri.",
+   "easier": "Fai le distensioni con manubri da seduto.",
+   "harder": "Fai una pausa di 1 secondo in basso."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Regola la panca a 75-85 gradi.",
+    "Premi bacino e schiena contro lo schienale e metti i piedi a terra.",
+    "Porta i manubri all'altezza delle spalle, con i gomiti leggermente davanti al corpo."
+   ],
+   "steps": [
+    "Spingi i manubri in alto e leggermente verso l'interno.",
+    "Fai una breve pausa a braccia distese, senza far sbattere i manubri.",
+    "Scendi lentamente finché i manubri sono tra le orecchie e le spalle."
+   ],
+   "good": "In basso i manubri sono tra le orecchie e le spalle, in alto le braccia sono distese.",
+   "safety": "Aiutati con le ginocchia a portare i manubri nella posizione iniziale.",
+   "easier": "Usa un braccio alla volta o una macchina.",
+   "harder": "Fai una pausa di 1 secondo in basso."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Piegati dalle anche finché il busto è quasi parallelo al pavimento, o appoggia il petto su una panca inclinata.",
+    "Tieni manubri leggeri con i palmi rivolti l'uno verso l'altro.",
+    "Piega leggermente i gomiti e mantieni quell'angolo."
+   ],
+   "steps": [
+    "Apri le braccia di lato all'altezza delle spalle.",
+    "Tieni le mani in linea con le orecchie; non tirare verso i fianchi.",
+    "Fai una breve pausa e scendi lentamente."
+   ],
+   "good": "Le braccia sono in linea con il corpo.",
+   "safety": "Se la zona lombare si stanca, usa la versione con la panca.",
+   "easier": "Appoggia il petto su una panca a 45 gradi.",
+   "harder": "Mantieni per 2 secondi in alto."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Siediti su una panca con lo schienale dritto.",
+    "Tieni i manubri all'altezza del mento con i palmi verso di te.",
+    "Contrai l'addome e premi la schiena contro lo schienale."
+   ],
+   "steps": [
+    "Apri i gomiti di lato e gira i palmi in avanti.",
+    "Spingi in alto mentre completi la rotazione.",
+    "Scendi allo stesso modo ruotando al contrario."
+   ],
+   "good": "In basso i palmi sono verso di te, in alto sono in avanti.",
+   "safety": "Se ti fanno male le spalle, fai le distensioni con manubri senza rotazione.",
+   "easier": "Usa meno peso.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Metti la carrucola all'altezza degli occhi e aggancia una corda.",
+    "Impugna le estremità della corda con i pollici verso di te.",
+    "Fai uno o due passi indietro e stai dritto."
+   ],
+   "steps": [
+    "Tira la corda verso il viso con i gomiti alti e larghi.",
+    "Alla fine allontana le mani accanto alle orecchie e gira i pollici all'indietro.",
+    "Fai una pausa di 1-2 secondi e rilascia lentamente finché le braccia sono distese."
+   ],
+   "good": "Le mani sono accanto alle orecchie e i gomiti all'altezza delle spalle.",
+   "safety": "Non è un esercizio da carichi pesanti; l'obiettivo è il controllo.",
+   "easier": "Usa un elastico.",
+   "harder": "Mantieni per 3 secondi alla fine."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Impugna il bilanciere più largo delle spalle.",
+    "Stai dritto con le spalle indietro.",
+    "Se hai avuto problemi alle spalle, salta questo esercizio e fai le alzate laterali."
+   ],
+   "steps": [
+    "Apri i gomiti di lato e solleva il bilanciere vicino al corpo.",
+    "Fermati prima o quando i gomiti arrivano all'altezza delle spalle.",
+    "Scendi lentamente."
+   ],
+   "good": "Il bilanciere è al centro del petto e i gomiti non superano le spalle.",
+   "safety": "Questo movimento può pizzicare la spalla e gli esperti non sono d'accordo. Non farlo se ti fanno male le spalle.",
+   "easier": "Usa i manubri o fai le alzate laterali.",
+   "harder": "Fai più ripetizioni invece di aggiungere peso."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Impugna il bilanciere alla larghezza delle spalle, con i palmi in su.",
+    "Tieni i gomiti accanto al corpo.",
+    "Contrai addome e glutei."
+   ],
+   "steps": [
+    "Con i gomiti fermi solleva il bilanciere davanti alle spalle.",
+    "Contrai un attimo in alto.",
+    "Scendi in 2-3 secondi finché le braccia sono distese."
+   ],
+   "good": "In basso le braccia sono distese, in alto gli avambracci sono quasi verticali.",
+   "safety": "Se ti fanno male i polsi, usa un bilanciere EZ.",
+   "easier": "Usa i manubri o un cavo.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Regola il sedile in modo che le ascelle poggino sul bordo superiore del cuscino.",
+    "Appoggia completamente le braccia sul cuscino.",
+    "Impugna il bilanciere alla larghezza delle spalle."
+   ],
+   "steps": [
+    "Piega le braccia e porta il peso verso le spalle.",
+    "Contrai un attimo in alto.",
+    "Scendi in 3 secondi finché le braccia sono quasi distese. Non far cadere il peso in basso."
+   ],
+   "good": "In basso le braccia sono distese, ma controlli ancora il peso.",
+   "safety": "In basso il carico sul tendine del bicipite è massimo e in rari casi sono state segnalate rotture. Aumenta il peso a piccoli passi.",
+   "easier": "Usa la macchina o un manubrio alla volta.",
+   "harder": "Fai una pausa controllata di 1 secondo in basso."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Regola il sedile in modo che i gomiti siano allineati con il perno della macchina.",
+    "Appoggia le braccia sul cuscino.",
+    "Prendi le impugnature con i palmi in su."
+   ],
+   "steps": [
+    "Piega le braccia e porta le impugnature verso le spalle.",
+    "Contrai per 1 secondo.",
+    "Rilascia in 2-3 secondi finché le braccia sono distese. Non far sbattere i pesi."
+   ],
+   "good": "In basso le braccia sono distese, in alto completamente piegate.",
+   "safety": "Fermati se senti un dolore acuto nella parte anteriore del gomito.",
+   "easier": "Usa meno peso.",
+   "harder": "Usa un braccio alla volta."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Metti la carrucola in basso e aggancia una maniglia singola.",
+    "Dai le spalle al cavo e fai un passo avanti.",
+    "Lascia allungare il braccio dietro il corpo, con il petto in avanti."
+   ],
+   "steps": [
+    "Tieni indietro il gomito e porta la maniglia verso la spalla.",
+    "Contrai un attimo.",
+    "Rilascia lentamente finché il braccio è completamente disteso dietro di te."
+   ],
+   "good": "In basso il braccio è disteso dietro il corpo.",
+   "safety": "Se ti fa male la parte anteriore della spalla, avvicinati al cavo.",
+   "easier": "Fai un normale curl al cavo.",
+   "harder": "Mantieni l'allungamento per 1-2 secondi in basso."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Regola la panca a 45-60 gradi e appoggiaci il petto.",
+    "Lascia pendere le braccia dritte.",
+    "Premi bene le punte dei piedi a terra."
+   ],
+   "steps": [
+    "Piega i gomiti senza muovere affatto la parte alta delle braccia.",
+    "Contrai per 1 secondo in alto.",
+    "Scendi lentamente finché le braccia sono distese."
+   ],
+   "good": "In basso le braccia pendono dritte, in alto sono completamente piegate.",
+   "easier": "Usa manubri più leggeri.",
+   "harder": "Mantieni per 2 secondi in alto."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Metti la carrucola sopra la testa e aggancia una sbarra o una corda.",
+    "Mettiti vicino alla macchina e inclinati leggermente in avanti.",
+    "Tieni i gomiti fissi accanto al corpo."
+   ],
+   "steps": [
+    "Spingi la sbarra verso le cosce muovendo solo gli avambracci.",
+    "A braccia distese contrai per 1 secondo senza bloccare i gomiti di scatto.",
+    "Lascia risalire lentamente finché gli avambracci sono all'altezza del petto."
+   ],
+   "good": "In basso le braccia sono distese, in alto le mani sono all'altezza del petto.",
+   "safety": "Se ti fanno male i gomiti, usa una corda e meno peso.",
+   "easier": "Usa un elastico.",
+   "harder": "In basso allarga le estremità della corda."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Tieni un manubrio con due mani sotto il disco superiore.",
+    "Portalo sopra la testa e metti un piede leggermente avanti.",
+    "Abbassa le costole e punta i gomiti in avanti."
+   ],
+   "steps": [
+    "Tieni ferma la parte alta delle braccia e abbassa il manubrio dietro la testa.",
+    "Fermati quando i gomiti sono a circa 90 gradi o senti un allungamento piacevole.",
+    "Distendi le braccia verso l'alto."
+   ],
+   "good": "In basso il manubrio è dietro la nuca, in alto le braccia sono distese.",
+   "safety": "Controlla che i dischi del manubrio siano ben bloccati. Se ti fanno male le spalle con le braccia in alto, fai il pushdown al cavo.",
+   "easier": "Usa un braccio con un peso leggero o un cavo.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Sdraiati su una panca con i piedi a terra.",
+    "Impugna un bilanciere EZ alla larghezza delle spalle o un po' più stretto.",
+    "Distendi le braccia e inclinale leggermente verso la testa."
+   ],
+   "steps": [
+    "Tieni ferma la parte alta delle braccia e piega solo i gomiti.",
+    "Abbassa il bilanciere appena dietro la fronte.",
+    "Distendi le braccia e tieni stretti i gomiti."
+   ],
+   "good": "In basso il bilanciere è appena dietro la fronte, in alto le braccia sono distese.",
+   "safety": "Il peso è sopra il viso: allenati con un compagno o usa i manubri. Se ti fanno male i gomiti, passa al pushdown al cavo.",
+   "easier": "Usa i manubri o sdraiati a terra.",
+   "harder": "Fai una pausa di 1 secondo in basso."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Impugna il bilanciere alla larghezza delle spalle. Non avvicinare le mani fino a toccarsi.",
+    "Porta indietro le scapole e metti i piedi a terra.",
+    "Porta il bilanciere sopra le spalle."
+   ],
+   "steps": [
+    "Abbassa il bilanciere verso la parte bassa del petto con i gomiti vicini alle costole.",
+    "Fermati quando tocca leggermente il petto.",
+    "Spingi finché le braccia sono distese."
+   ],
+   "good": "Il bilanciere tocca il petto e in alto le braccia sono distese.",
+   "safety": "Usa le barre di sicurezza o allenati con un compagno. Se ti fanno male i polsi, impugna un po' più largo.",
+   "easier": "Usa i manubri o una macchina.",
+   "harder": "Fai una pausa di 1 secondo sul petto."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Metti una mano su una panca o sul ginocchio e piegati dalle anche.",
+    "Tieni piatta la schiena.",
+    "Alza il braccio in linea con il corpo e piega il gomito a 90 gradi."
+   ],
+   "steps": [
+    "Tieni fermo il braccio e porta indietro l'avambraccio.",
+    "A braccio disteso contrai per 1 secondo.",
+    "Torna lentamente a 90 gradi."
+   ],
+   "good": "Dietro il braccio è completamente disteso.",
+   "easier": "Usa un braccio e un peso leggero.",
+   "harder": "Usa un cavo."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Tieni un manubrio in verticale con entrambe le mani, vicino al petto.",
+    "Metti i piedi circa alla larghezza delle spalle, con le punte leggermente in fuori.",
+    "Gomiti verso il basso, petto alto, addome contratto."
+   ],
+   "steps": [
+    "Piega insieme anche e ginocchia e siediti tra i piedi. Le ginocchia seguono la direzione delle punte.",
+    "Lascia passare i gomiti tra le ginocchia e tieni il manubrio contro il petto.",
+    "Spingi via il pavimento con tutto il piede. Petto e bacino salgono insieme."
+   ],
+   "good": "Le cosce sono quasi parallele al pavimento, o basse quanto riesci senza alzare i talloni o incurvare la zona lombare.",
+   "safety": "Non lasciare che il manubrio ti tiri in avanti. Se succede, usa meno peso.",
+   "easier": "Fai lo squat senza peso o fino a un box.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Metti il bilanciere un po' sotto l'altezza delle spalle e appoggialo sulla schiena alta, non sul collo.",
+    "Stringi le scapole, tieni forte il bilanciere e fai 2-3 piccoli passi indietro.",
+    "Metti i piedi circa alla larghezza delle spalle, con le punte leggermente in fuori."
+   ],
+   "steps": [
+    "Inspira e contrai tutta la zona addominale.",
+    "Piega insieme anche e ginocchia e siediti tra i piedi. Le ginocchia seguono la direzione delle punte.",
+    "Spingi via il pavimento con tutto il piede. Petto e bacino salgono insieme."
+   ],
+   "good": "Le cosce sono quasi parallele al pavimento, o basse quanto riesci senza alzare i talloni o incurvare la zona lombare.",
+   "safety": "Metti le barre di sicurezza al tuo punto più basso. È normale che le ginocchia superino un po' le punte dei piedi; trattenerle sposta il carico su anche e zona lombare.",
+   "easier": "Fai il goblet squat o lo squat su un box.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Premi bene schiena e bacino contro lo schienale.",
+    "Metti i piedi al centro della pedana, tra la larghezza dei fianchi e quella delle spalle.",
+    "Reggi il peso con le gambe prima di togliere la sicura."
+   ],
+   "steps": [
+    "Piega le ginocchia nella direzione delle punte e abbassa la pedana.",
+    "Fermati quando le ginocchia sono a circa 90 gradi, o appena prima che il bacino si stacchi dallo schienale.",
+    "Spingi con i talloni e il centro dei piedi e termina senza bloccare del tutto le ginocchia."
+   ],
+   "good": "In basso le ginocchia sono a circa 90 gradi e il bacino sullo schienale, in alto le ginocchia sono leggermente piegate.",
+   "safety": "Non distendere mai le ginocchia di scatto. Tieni le maniglie laterali e non mettere le mani sulle ginocchia.",
+   "easier": "Usa meno peso e un movimento più corto.",
+   "harder": "Usa una gamba alla volta."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stai dritto con i piedi alla larghezza dei fianchi.",
+    "Tieni i manubri lungo i fianchi o inizia senza peso.",
+    "Contrai l'addome e guarda avanti."
+   ],
+   "steps": [
+    "Fai un passo medio in avanti.",
+    "Piega entrambe le ginocchia e abbassa quello dietro fino a pochi centimetri da terra.",
+    "Spingi con tutto il piede davanti e alzati."
+   ],
+   "good": "La coscia davanti è quasi parallela al pavimento e il ginocchio dietro si ferma prima di toccarlo.",
+   "safety": "Se ti fanno male le ginocchia, di solito è più comodo fare il passo all'indietro.",
+   "easier": "Resta sul posto senza fare passi, o tieniti a qualcosa.",
+   "harder": "Fai gli affondi camminati o usa più peso."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Mettiti davanti a un box o a una panca stabile, alta al massimo come il ginocchio.",
+    "Appoggia sopra tutto il piede, tallone compreso.",
+    "Contrai l'addome e guarda avanti."
+   ],
+   "steps": [
+    "Spingi con il piede sul box e alzati del tutto.",
+    "Non darti la spinta con il piede a terra; segue soltanto.",
+    "Scendi lentamente con lo stesso piede. Finisci un lato o cambia gamba."
+   ],
+   "good": "In alto ginocchio e anca sono distesi e resti fermo un momento.",
+   "safety": "Assicurati che il box non possa scivolare o ribaltarsi.",
+   "easier": "Usa un gradino più basso o tieniti a qualcosa.",
+   "harder": "Tieni dei manubri o scendi in 3 secondi."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Premi la schiena contro lo schienale e allinea le ginocchia con il perno della macchina.",
+    "Metti il cuscino basso appena sopra le caviglie.",
+    "Tieni le maniglie laterali."
+   ],
+   "steps": [
+    "Distendi le gambe.",
+    "Contrai per 1 secondo in alto. Non calciare il peso.",
+    "Scendi lentamente finché le ginocchia sono a circa 90 gradi."
+   ],
+   "good": "In alto le gambe sono distese, in basso le ginocchia sono piegate ad almeno 90 gradi.",
+   "safety": "Dopo un intervento al legamento crociato o con dolore al ginocchio, chiedi prima a un professionista.",
+   "easier": "Usa un peso leggero e un'ampiezza senza dolore.",
+   "harder": "Usa una gamba alla volta o mantieni per 2 secondi in alto."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Allinea le ginocchia con il perno della macchina.",
+    "Metti il cuscino poco sopra i talloni, sotto i polpacci.",
+    "Da sdraiato, premi il bacino sul cuscino. Da seduto, stringi il cuscino sopra le cosce."
+   ],
+   "steps": [
+    "Porta i talloni verso i glutei.",
+    "Quando le ginocchia superano i 90 gradi, contrai per 1 secondo.",
+    "Rilascia lentamente finché le gambe sono quasi distese."
+   ],
+   "good": "Le ginocchia si piegano oltre i 90 gradi e le gambe si allungano al ritorno.",
+   "safety": "Se hai crampi dietro le cosce, usa meno peso.",
+   "easier": "Usa meno peso.",
+   "harder": "Usa una gamba alla volta. Se la tua palestra ha entrambe le macchine, quella da seduto sviluppa di più il muscolo."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Tieni il bilanciere davanti alle cosce alla larghezza delle spalle.",
+    "Metti i piedi alla larghezza dei fianchi, piega leggermente le ginocchia e mantieni quell'angolo.",
+    "Alza il petto e tieni indietro le spalle."
+   ],
+   "steps": [
+    "Porta indietro il bacino, come per toccare il muro dietro di te.",
+    "Fai scivolare il bilanciere in basso vicino alle gambe.",
+    "Fermati quando il bacino non può andare più indietro, poi spingilo in avanti e alzati."
+   ],
+   "good": "Per la maggior parte delle persone il bilanciere si ferma tra appena sotto il ginocchio e metà tibia. Decide la tua mobilità, non il pavimento.",
+   "safety": "Non incurvare la schiena per scendere di più. Con il mal di schiena, chiedi prima a un professionista.",
+   "easier": "Usa i manubri e un movimento più corto.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Tieni i manubri davanti alle cosce, palmi verso di te.",
+    "Metti i piedi alla larghezza dei fianchi, piega leggermente le ginocchia e mantieni quell'angolo.",
+    "Alza il petto e tieni indietro le spalle."
+   ],
+   "steps": [
+    "Porta indietro il bacino, come per toccare il muro dietro di te.",
+    "Lascia scendere i manubri vicino alle gambe.",
+    "Fermati quando il bacino non può andare più indietro, poi spingilo in avanti e alzati."
+   ],
+   "good": "Per la maggior parte delle persone i manubri arrivano tra appena sotto il ginocchio e metà tibia. Decide la tua flessibilità, non il pavimento.",
+   "safety": "Non incurvare la schiena per scendere di più. Con il mal di schiena, chiedi prima a un professionista.",
+   "easier": "Usa meno peso e un movimento più corto.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Metti i piedi molto larghi e ruota le punte in fuori di 30-45 gradi.",
+    "Il bilanciere è sopra il centro dei piedi. Impugnalo alla larghezza delle spalle, con le mani tra le gambe.",
+    "Spingi le ginocchia verso le punte dei piedi, alza il petto e tieni le spalle leggermente davanti al bilanciere."
+   ],
+   "steps": [
+    "Inspira, contrai l'addome e metti in tensione le braccia contro il bilanciere.",
+    "Tieni le ginocchia in fuori e spingi il pavimento di lato con i piedi.",
+    "Quando il bilanciere supera le ginocchia, porta avanti il bacino e alzati dritto. Scendi con controllo."
+   ],
+   "good": "In alto anche e ginocchia si distendono insieme, senza inclinarti indietro.",
+   "safety": "I dischi possono essere molto vicini alle dita dei piedi: controlla prima di sollevare. Se ti fa male l'inguine, stringi i piedi.",
+   "easier": "Fai uno stacco sumo con un kettlebell.",
+   "harder": "Aumenta il peso a piccoli passi."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Appoggia il bordo inferiore delle scapole su una panca.",
+    "Metti il bilanciere, con una protezione, nella piega delle anche.",
+    "Metti i piedi in modo che in alto le tibie siano verticali."
+   ],
+   "steps": [
+    "Abbassa leggermente il mento e tieni basse le costole.",
+    "Spingi sui talloni e solleva il bacino all'altezza di spalle e ginocchia.",
+    "Contrai per 1-2 secondi e scendi lentamente."
+   ],
+   "good": "In alto il busto è parallelo al pavimento e le tibie sono verticali.",
+   "safety": "Assicurati che la panca non possa scivolare. In alto contrai i glutei invece di inarcare la schiena.",
+   "easier": "Fai il ponte per i glutei a terra.",
+   "harder": "Usa una gamba o mantieni per 3 secondi in alto."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Metti la carrucola in basso e aggancia la cavigliera.",
+    "Mettiti di fronte alla macchina, tieniti e inclinati leggermente in avanti.",
+    "Piega leggermente il ginocchio d'appoggio e contrai l'addome."
+   ],
+   "steps": [
+    "Porta la gamba indietro e leggermente in alto partendo dall'anca.",
+    "Vai solo fin dove la zona lombare resta ferma, poi contrai per 1 secondo.",
+    "Torna lentamente."
+   ],
+   "good": "Il movimento finisce prima che la zona lombare si inarchi. È un movimento piccolo.",
+   "easier": "Fallo a quattro zampe senza peso.",
+   "harder": "Mantieni per 2-3 secondi in alto."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Appoggia l'esterno delle ginocchia ai cuscini.",
+    "Siediti dritto o inclinati leggermente dalle anche.",
+    "Tieni le maniglie e contrai l'addome."
+   ],
+   "steps": [
+    "Spingi le ginocchia in fuori fin dove è comodo.",
+    "Contrai per 1 secondo.",
+    "Chiudi lentamente senza far sbattere i pesi."
+   ],
+   "good": "La posizione più ampia che raggiungi con il busto fermo.",
+   "safety": "Fermati se senti un dolore acuto al lato dell'anca.",
+   "easier": "Usa un elastico.",
+   "harder": "Mantieni la posizione aperta per 2-3 secondi."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Mettiti davanti a una panca alta circa come il ginocchio.",
+    "Appoggia il dorso del piede dietro sulla panca.",
+    "Porta il piede davanti abbastanza avanti da tenere il tallone a terra in basso."
+   ],
+   "steps": [
+    "Tieni circa l'80 per cento del peso sul piede davanti.",
+    "Scendi in verticale e porta il ginocchio dietro vicino a terra.",
+    "Spingi con tutto il piede davanti e alzati."
+   ],
+   "good": "La coscia davanti è quasi parallela al pavimento.",
+   "safety": "Trova prima l'equilibrio senza peso.",
+   "easier": "Tieni a terra il piede dietro.",
+   "harder": "Aggiungi i manubri. Per lavorare di più i glutei, inclinati leggermente dalle anche."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Metti la metà anteriore dei piedi su un gradino e lascia i talloni nel vuoto.",
+    "Tieniti a qualcosa.",
+    "Tieni le ginocchia distese ma non bloccate."
+   ],
+   "steps": [
+    "Abbassa i talloni finché senti l'allungamento e fai una pausa di 1 secondo.",
+    "Sali più che puoi sull'avampiede.",
+    "Contrai per 1 secondo e scendi in 2-3 secondi."
+   ],
+   "good": "In basso i talloni sono sotto il gradino, in alto sei ben alto sulle punte.",
+   "safety": "Con dolore al tendine d'Achille, non scendere del tutto.",
+   "easier": "Usa entrambi i piedi a terra, in piano.",
+   "harder": "Usa un piede alla volta."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Metti la metà anteriore dei piedi sulla pedana.",
+    "Metti il cuscino sulle cosce, appena sopra le ginocchia.",
+    "Togli la sicura."
+   ],
+   "steps": [
+    "Abbassa i talloni più che puoi e fai una pausa di 1 secondo.",
+    "Sali più che puoi e contrai.",
+    "Torna lentamente."
+   ],
+   "good": "In basso senti l'allungamento completo, in alto sali fino in fondo.",
+   "easier": "Usa meno peso.",
+   "harder": "Fai una pausa di 2 secondi in basso."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Regola i cuscini delle spalle alla tua altezza.",
+    "Metti la metà anteriore dei piedi sulla pedana.",
+    "Tieni le ginocchia distese ma non bloccate e contrai l'addome."
+   ],
+   "steps": [
+    "Abbassa lentamente i talloni finché senti l'allungamento e fai una pausa di 1 secondo.",
+    "Sali più che puoi sull'avampiede.",
+    "Contrai per 1 secondo e scendi lentamente."
+   ],
+   "good": "In basso i talloni sono sotto la pedana, in alto raggiungi il punto più alto.",
+   "safety": "Non inarcare la zona lombare con carichi pesanti.",
+   "easier": "Fallo su un gradino senza peso.",
+   "harder": "Usa un piede alla volta. Per sviluppare i polpacci è più efficace in piedi che da seduto."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Premi schiena e bacino contro lo schienale e metti le spalle sotto i cuscini.",
+    "Metti i piedi alla larghezza delle spalle al centro della pedana, con le punte leggermente in fuori.",
+    "Togli la sicura solo quando le gambe reggono il peso."
+   ],
+   "steps": [
+    "Piega le ginocchia nella direzione delle punte e scendi lentamente.",
+    "Fermati quando le cosce sono parallele alla pedana, o prima che i talloni si sollevino.",
+    "Spingi con tutto il piede e non bloccare del tutto le ginocchia."
+   ],
+   "good": "Le cosce sono parallele alla pedana o poco più in basso e i talloni sono appoggiati.",
+   "safety": "Se i piedi sono troppo in alto sulla pedana, in basso il bacino si stacca e la zona lombare prende il carico.",
+   "easier": "Fai un movimento corto con poco peso.",
+   "harder": "Fai una pausa di 1-2 secondi in basso."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Sdraiati sulla schiena con le ginocchia piegate.",
+    "Tieni un disco sul petto, o sopra con le braccia distese.",
+    "Avvicina la zona lombare a terra."
+   ],
+   "steps": [
+    "Porta le costole verso il bacino e stacca le scapole da terra.",
+    "Contrai per 1 secondo.",
+    "Scendi lentamente senza rilassare l'addome."
+   ],
+   "good": "Le scapole si staccano da terra e la zona lombare resta giù.",
+   "safety": "Se ti fa male il collo, sostieni la testa con una mano.",
+   "easier": "Fai i crunch senza peso.",
+   "harder": "Mantieni per 2 secondi in alto."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Impugna la sbarra alla larghezza delle spalle.",
+    "Allontana le spalle dalle orecchie e smetti di oscillare.",
+    "Inclina leggermente il bacino sotto il corpo."
+   ],
+   "steps": [
+    "Solleva le gambe o le ginocchia davanti a te.",
+    "In alto arrotola il bacino verso il petto. È la parte che fa lavorare davvero gli addominali.",
+    "Scendi lentamente senza oscillare."
+   ],
+   "good": "Le cosce sono sopra l'orizzontale e il bacino si arrotola verso l'alto.",
+   "safety": "Se ti fanno male le spalle, usa una captain's chair con appoggi per le braccia.",
+   "easier": "Piega le ginocchia.",
+   "harder": "Tieni le gambe distese."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Inginocchiati di fronte alla carrucola e tieni la corda ai lati della testa.",
+    "Tieni il bacino fermo sopra le ginocchia.",
+    "Inizia con la schiena lunga."
+   ],
+   "steps": [
+    "Arrotola il busto come per portare le costole verso il bacino.",
+    "Quando i gomiti arrivano vicino alle cosce, contrai per 1 secondo.",
+    "Risali lentamente senza rilassare l'addome."
+   ],
+   "good": "I gomiti arrivano vicino a metà coscia e il bacino non si muove.",
+   "safety": "Con il mal di schiena, usa un peso leggero e un movimento corto.",
+   "easier": "Fai i crunch a terra.",
+   "harder": "Mantieni per 2 secondi in basso."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Sdraiati su una panca piana e afferrala bene dietro la testa.",
+    "Raccogli le ginocchia e alza il bacino in modo che il peso sia sulla schiena alta, non sul collo.",
+    "Distendi le gambe verso l'alto e metti il corpo dritto."
+   ],
+   "steps": [
+    "Mantieni la linea dritta dalle spalle ai piedi e scendi lentamente.",
+    "Fermati prima che la zona lombare si inarchi.",
+    "Risali nella stessa linea, o raccogli le ginocchia per tornare."
+   ],
+   "good": "Il punto più basso in cui riesci a mantenere la linea dritta.",
+   "safety": "Non caricare il collo. Non farlo se hai problemi alla schiena o al collo.",
+   "easier": "Tieni raccolte le ginocchia o fai solo la discesa.",
+   "harder": "Prima con una gamba distesa, poi con entrambe."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Metti la panca poco inclinata e blocca i piedi.",
+    "Incrocia le braccia sul petto.",
+    "Contrai l'addome e abbassa le costole."
+   ],
+   "steps": [
+    "Arrotonda la schiena e scendi appoggiando la colonna un tratto alla volta.",
+    "Fermati quando le scapole toccano la panca.",
+    "Risali arrotolandoti con gli addominali."
+   ],
+   "good": "In basso le scapole toccano leggermente la panca, in alto il busto è quasi verticale.",
+   "safety": "Se la zona lombare si inarca in discesa, prende lei il carico. Con il mal di schiena, fai i crunch.",
+   "easier": "Fai i crunch a terra, in piano.",
+   "harder": "Tieni un disco sul petto."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Siediti a terra con le ginocchia piegate.",
+    "Inclinati indietro solo finché la schiena resta dritta.",
+    "Tieni il peso davanti al petto con due mani. All'inizio tieni i talloni a terra."
+   ],
+   "steps": [
+    "Ruota spalle e petto da un lato.",
+    "Fai una breve pausa quando il peso è accanto al fianco.",
+    "Passa dal centro e ruota dall'altro lato."
+   ],
+   "good": "Il petto ruota di lato, non solo le braccia.",
+   "safety": "Ruotare sotto carico può affaticare la zona lombare. Non farlo con un'ernia del disco.",
+   "easier": "Fallo senza peso, con i piedi a terra.",
+   "harder": "Solleva i piedi."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Metti il cuscino appena sotto la piega delle anche, così puoi piegarti liberamente.",
+    "Blocca i piedi sulla pedana.",
+    "Tieni un disco sul petto e la schiena piatta."
+   ],
+   "steps": [
+    "Tieni ferma la schiena e piegati dalle anche.",
+    "Fermati quando senti allungare la parte posteriore delle cosce.",
+    "Contrai i glutei e risali finché il corpo forma una linea."
+   ],
+   "good": "In alto testa, schiena e gambe sono in linea, senza piegarti all'indietro.",
+   "safety": "Se il cuscino è troppo alto, lavora la zona lombare. Con il mal di schiena, inizia senza peso.",
+   "easier": "Non usare peso e fai un movimento più corto.",
+   "harder": "Mantieni per 2 secondi in alto."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Metti i gomiti sotto le spalle.",
+    "Chiedi a qualcuno di mettere il disco sulla zona lombare, vicino al bacino.",
+    "Metti i piedi alla larghezza dei fianchi."
+   ],
+   "steps": [
+    "Contrai i glutei e abbassa le costole.",
+    "Spingi via il pavimento con i gomiti e tieni dritto il corpo.",
+    "Fermati quando perdi la postura e fatti togliere prima il disco."
+   ],
+   "good": "Lavora a tempo, iniziando da 20-30 secondi. La serie finisce quando perdi la linea dritta.",
+   "safety": "Fermati subito se la schiena inizia a farti male.",
+   "easier": "Fai il plank senza peso o sulle ginocchia.",
+   "harder": "Aumenta il peso a piccoli passi invece del tempo."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Impugna il bilanciere alla larghezza delle spalle o poco più largo.",
+    "Stai dritto e lascia pendere le braccia distese.",
+    "Contrai l'addome e tieni il mento orizzontale."
+   ],
+   "steps": [
+    "Solleva le spalle dritte verso le orecchie.",
+    "Contrai per 1-2 secondi.",
+    "Scendi lentamente finché le spalle sono del tutto in basso."
+   ],
+   "good": "In alto le spalle sono al punto più alto, in basso completamente allungate.",
+   "safety": "Non roteare le spalle; aggiunge solo attrito nell'articolazione.",
+   "easier": "Usa i manubri.",
+   "harder": "Mantieni per 3 secondi in alto."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Tieni i manubri lungo i fianchi con i palmi verso il corpo.",
+    "Stai dritto e lascia pendere le braccia distese.",
+    "Puoi mettere un piede leggermente avanti."
+   ],
+   "steps": [
+    "Solleva le spalle in linea retta.",
+    "Contrai per 1-2 secondi.",
+    "Scendi lentamente fino in fondo."
+   ],
+   "good": "In alto le spalle sono al punto più alto, in basso rilassate.",
+   "easier": "Usa meno peso.",
+   "harder": "Usa un peso leggero e allarga le braccia di circa 30 gradi; può far lavorare di più la schiena alta."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Metti la carrucola in basso e aggancia una sbarra dritta.",
+    "Fai un passo indietro e stai dritto.",
+    "Impugna la sbarra alla larghezza delle spalle a braccia distese."
+   ],
+   "steps": [
+    "Solleva le spalle. Possono andare un po' indietro seguendo il cavo.",
+    "Contrai per 1-2 secondi.",
+    "Scendi lentamente."
+   ],
+   "good": "In alto le spalle sono al punto più alto, in basso completamente allungate.",
+   "easier": "Usa meno peso.",
+   "harder": "Mantieni per 3 secondi in alto."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Regola le barre di sicurezza in modo che il bilanciere sia appena sotto le ginocchia.",
+    "Metti i piedi alla larghezza dei fianchi e impugna il bilanciere fuori dalle gambe.",
+    "Porta indietro il bacino, tieni piatta la schiena e metti in tensione le braccia."
+   ],
+   "steps": [
+    "Inspira e contrai l'addome.",
+    "Spingi avanti il bacino e alzati dritto con il bilanciere vicino alle gambe.",
+    "Porta indietro il bacino e abbassa il bilanciere con controllo. Non sbatterlo sulle barre di sicurezza."
+   ],
+   "good": "In alto le anche sono distese e sei ben dritto.",
+   "safety": "L'errore più comune è usare troppo peso perché il movimento è corto. Se la schiena si incurva, usane meno.",
+   "easier": "Fai lo stacco rumeno.",
+   "harder": "Metti il bilanciere più in basso sulle tibie."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Mettiti al centro della trap bar e impugna il centro delle maniglie.",
+    "Tieni piatta la schiena e solleva la barra con le gambe.",
+    "Stai dritto e lascia pendere le braccia distese."
+   ],
+   "steps": [
+    "Solleva le spalle e portale appena indietro.",
+    "Contrai per 1-2 secondi.",
+    "Scendi lentamente. Dopo la serie appoggia la barra usando le gambe."
+   ],
+   "good": "In alto le spalle sono al punto più alto, in basso completamente allungate.",
+   "safety": "Solleva e appoggia la barra con la schiena piatta, come nello stacco.",
+   "easier": "Usa i manubri.",
+   "harder": "Mantieni per 3 secondi in alto."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Appoggia l'avambraccio su una panca con il polso oltre il bordo.",
+    "Gira il palmo in su.",
+    "Tieni saldo il manubrio."
+   ],
+   "steps": [
+    "Lascia scendere lentamente il polso.",
+    "Fai una pausa di 1 secondo in basso.",
+    "Piega il polso verso l'alto e contrai."
+   ],
+   "good": "In basso il polso è completamente aperto, in alto è piegato.",
+   "safety": "Non far rotolare il manubrio fino alla punta delle dita, perché affatica il polso.",
+   "easier": "Usa meno peso.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Appoggia l'avambraccio su una panca o sulla coscia con il polso oltre il bordo.",
+    "Gira il palmo in giù.",
+    "Scegli un peso leggero."
+   ],
+   "steps": [
+    "Lascia scendere lentamente il polso.",
+    "Fai una breve pausa in basso.",
+    "Solleva il dorso della mano e contrai un attimo."
+   ],
+   "good": "In basso il polso è piegato, in alto la mano è in linea con l'avambraccio o poco più alta.",
+   "safety": "Se hai dolore da gomito del tennista, chiedi prima a un professionista.",
+   "easier": "Usa un elastico.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Impugna il bilanciere alla larghezza delle spalle, con i palmi in giù.",
+    "Tieni i gomiti fissi accanto al corpo.",
+    "Tieni i polsi in linea con gli avambracci."
+   ],
+   "steps": [
+    "Tieni dritti i polsi e solleva il bilanciere davanti alle spalle.",
+    "Fai una breve pausa.",
+    "Scendi lentamente finché le braccia sono distese."
+   ],
+   "good": "In basso le braccia sono distese, in alto gli avambracci sono quasi verticali.",
+   "safety": "Se ti fanno male i polsi, usa un bilanciere EZ.",
+   "easier": "Fai i curl a martello.",
+   "harder": "Abbassa il peso in 4 secondi."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Libera il percorso che farai.",
+    "Mettiti tra i pesi, tieni piatta la schiena e sollevali con le gambe.",
+    "Tieni alto il petto e indietro le spalle."
+   ],
+   "steps": [
+    "Contrai l'addome e cammina con passi corti e regolari.",
+    "Non far oscillare i pesi.",
+    "Fermati alla distanza scelta, piega le ginocchia e appoggia i pesi."
+   ],
+   "good": "Cammina a distanza o a tempo: 20-40 metri o 20-40 secondi.",
+   "safety": "Appoggia i pesi quando perdi la postura. Non farli cadere sui piedi.",
+   "easier": "Usa meno peso o una distanza più corta.",
+   "harder": "Porta un peso in una sola mano."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Unisci due dischi con i lati lisci verso l'esterno.",
+    "Metti quattro dita da un lato e il pollice dall'altro.",
+    "Non tenere i piedi sotto i dischi."
+   ],
+   "steps": [
+    "Stringi forte i dischi, sollevali e tienili lungo il fianco.",
+    "Stai dritto con la spalla indietro.",
+    "Appoggiali prima che la presa inizi a scivolare."
+   ],
+   "good": "Mantieni a tempo: 15-30 secondi.",
+   "safety": "I dischi possono caderti sui piedi, quindi indossa scarpe chiuse.",
+   "easier": "Usa un solo disco più spesso.",
+   "harder": "Mantieni più a lungo o usa più peso."
+  }
+ }
+}

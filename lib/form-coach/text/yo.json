@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Ìmúrasílẹ̀",
+  "movement": "Ìṣípòpadà",
+  "good_rep": "Àtúnṣe tó dára",
+  "breathing": "Mímí",
+  "tempo": "Ìyára",
+  "main_muscles": "Iṣan pàtàkì",
+  "helper_muscles": "Iṣan olùrànlọ́wọ́",
+  "mistakes": "Àṣìṣe tó wọ́pọ̀",
+  "safety": "Ààbò",
+  "easier": "Ó rọrùn sí i",
+  "harder": "Ó le sí i",
+  "rules": "Òfin fún gbogbo eré ìdárayá",
+  "not_checked": "Kámẹ́rà kò lè yẹ èyí wò. Kíyè sí i fúnra rẹ.",
+  "cam_start": "Fi kámẹ́rà yẹ ìdúró mi wò",
+  "timer_start": "Bẹ̀rẹ̀ aago",
+  "cam_trial": "Ẹ̀yà ìdánwò ni èyí, ó sì lè ṣe àṣìṣe. Bí ibì kan bá ń dùn ọ́, dúró, ohun yòówù kí áàpù sọ.",
+  "cam_private": "Fídíò náà wà lórí ẹ̀rọ rẹ. A kò gbà á sílẹ̀, a kò sì fi ránṣẹ́.",
+  "cam_download": "Ní ìgbà àkọ́kọ́, nǹkan bí 15 MB ni yóò wọlé.",
+  "start": "Bẹ̀rẹ̀",
+  "finish": "Parí sẹ́ẹ̀tì",
+  "close": "Pa á dé",
+  "reps": "Àtúnṣe",
+  "time": "Àkókò",
+  "clean_reps": "Àtúnṣe tó mọ́",
+  "sound_on": "Ohùn wà ní títàn",
+  "sound_off": "Ohùn wà ní pípa",
+  "switch_camera": "Yí kámẹ́rà padà",
+  "loading": "Kámẹ́rà ń múra sílẹ̀",
+  "result": "Sẹ́ẹ̀tì rẹ",
+  "again": "Ṣe sẹ́ẹ̀tì mìíràn",
+  "use_reps": "Lo àwọn àtúnṣe yìí",
+  "no_issues": "Kò sí àṣìṣe nínú ohun tí kámẹ́rà lè yẹ̀ wò.",
+  "no_permission": "Àyè kámẹ́rà ti wà ní pípa. Gbà á láyè nínú ètò, kí o sì tún gbìyànjú.",
+  "no_camera": "Kámẹ́rà kò ṣí. Ti àwọn áàpù mìíràn tó ń lò ó, kí o sì tún gbìyànjú.",
+  "load_failed": "Àyẹ̀wò ìdúró kò bẹ̀rẹ̀. Yẹ ìsopọ̀ rẹ wò, kí o sì tún gbìyànjú.",
+  "cam_red": "Àṣìṣe kékeré ń tàn ní àwọ̀ ofeefee, ńlá ní pupa. Wàá tún gbọ́ bí o ṣe lè tún wọn ṣe.",
+  "rest": "Ìsinmi",
+  "exact": "Ìtẹ̀lé tó péye sí i",
+  "exact_hint": "Ó ń tẹ̀ lé oríkèé rẹ dáadáa sí i. 31 MB ni yóò wọlé, nítorí náà lo Wi-Fi.",
+  "angle_elbow": "Igun ìgúnpá",
+  "angle_shoulder": "Igun èjìká",
+  "angle_hip": "Igun ìbàdí",
+  "angle_knee": "Igun orúnkún",
+  "set_of": "Sẹ́ẹ̀tì {n}/{m}",
+  "next_set": "Sẹ́ẹ̀tì tó kàn",
+  "next_exercise": "Eré tó kàn",
+  "finish_exercise": "Parí eré yìí",
+  "finish_workout": "Parí ìdárayá",
+  "finish_anyway": "Àwọn sẹ́ẹ̀tì kan kù. Parí rẹ̀ síbẹ̀",
+  "begin_exercise": "Bẹ̀rẹ̀",
+  "resume": "Tẹ̀ síwájú",
+  "swap": "Pààrọ̀",
+  "instead_of": "Ètò: {name}",
+  "by_hand": "Ṣe é láìsí kámẹ́rà",
+  "by_camera": "Ṣe é pẹ̀lú kámẹ́rà",
+  "set_done": "Sẹ́ẹ̀tì ti parí",
+  "start_now": "Bẹ̀rẹ̀ báyìí",
+  "more_rest": "+15 s",
+  "auto_next": "Sẹ́ẹ̀tì tó kàn yóò bẹ̀rẹ̀ fúnra rẹ̀ lẹ́yìn ìsinmi.",
+  "weight": "Ìwúwo (kg)",
+  "more": "Púpọ̀ sí i",
+  "less": "Díẹ̀ sí i",
+  "congrats": "O ṣe dáadáa!",
+  "all_sets": "O ti parí gbogbo sẹ́ẹ̀tì.",
+  "sets": "Sẹ́ẹ̀tì",
+  "total_weight": "Àpapọ̀ ìwúwo",
+  "best": "Eré tí o ṣe dáadáa jù",
+  "improve": "Fún ìgbà tó ń bọ̀",
+  "verdict_perfect": "Ìdárayá tó dára gan-an",
+  "verdict_strong": "Ìdárayá tó lágbára",
+  "verdict_good": "Iṣẹ́ tó dára",
+  "verdict_started": "Bíbẹ̀rẹ̀ náà ṣe pàtàkì",
+  "verdict_perfect_why": "O ti parí gbogbo sẹ́ẹ̀tì, àtúnṣe rẹ sì mọ́.",
+  "verdict_strong_why": "O ti parí gbogbo sẹ́ẹ̀tì. Ohun tó kàn ni àtúnṣe tó mọ́ sí i.",
+  "verdict_good_why": "O ti parí èyí tó pọ̀ jù nínú ìdárayá rẹ.",
+  "verdict_started_why": "Ó kúrú lónìí. Gbìyànjú sẹ́ẹ̀tì kan sí i nígbà tó ń bọ̀.",
+  "sending": "A ń fi àkópọ̀ ránṣẹ́ sí Alex",
+  "sent": "Alex ti ní àkópọ̀ ìdárayá rẹ.",
+  "send_failed": "A kò lè fi àkópọ̀ pamọ́. Yẹ ìsopọ̀ rẹ wò, kí o sì tún gbìyànjú.",
+  "retry": "Tún gbìyànjú",
+  "ask_alex": "Bá Alex sọ̀rọ̀",
+  "done": "Ó parí",
+  "kept": "Ìdárayá rẹ wà lórí ẹ̀rọ yìí. O lè tẹ̀ síwájú nígbà mìíràn lónìí.",
+  "from_here": "Láti ibí, mo lè yẹ ohun {n} wò nínú {m}.",
+  "alex_draft": "Mo ti parí ìdárayá mi. Báwo ló ṣe rí, kí ni kí n yí padà nígbà tó ń bọ̀?",
+  "cam_summary": "Lẹ́yìn ìdárayá, àkópọ̀ kúkúrú nìkan ni Alex ń gbà: sẹ́ẹ̀tì, àtúnṣe, ìwúwo àti ohun tó yẹ kí o tún ṣe.",
+  "any_place": "Ibòmíràn náà dára. Bí mi ò bá rí ọ, màá sọ fún ọ.",
+  "replay_wrong": "Bí o ṣe ṣe é nìyí.",
+  "replay_best": "Àtúnṣe rẹ tó mọ́ jù.",
+  "replay_note": "Àwòrán ni, kì í ṣe fídíò.",
+  "one_side": "Gbé e sí ẹ̀gbẹ́ apá tó ń ṣiṣẹ́.",
+  "locked": "Ìwọ nìkan ni mò ń wò",
+  "gentle": "Àtúnṣe kékeré",
+  "firm": "Ṣọ́ra",
+  "auto_translated": "Ẹ̀rọ ló túmọ̀ ọ̀rọ̀ yìí."
+ },
+ "rules": {
+  "warm_up": "Kọ́kọ́ ṣe sẹ́ẹ̀tì 1-2 pẹ̀lú ìwúwo fẹ́ẹ́rẹ́ láti múra ara.",
+  "weight": "Yan ìwúwo tí wàá fi lè ṣe é dáadáa títí dé àtúnṣe tó kẹ́yìn.",
+  "range": "Lo ìṣípòpadà tó gbòòrò jù tí o lè darí.",
+  "pain": "Dúró lẹ́sẹ̀kẹsẹ̀ bí o bá ní ìrora tó mú, ara kíkú, òòyì tàbí ìrora àyà.",
+  "pressure": "Bí o bá ní ẹ̀jẹ̀ ríru tàbí ìṣòro ọkàn, má ṣe sé èémí rẹ rárá, kí o sì kọ́kọ́ béèrè lọ́wọ́ dókítà."
+ },
+ "breath": {
+  "push": "Mí síta nígbà tí o bá ń tì, mí sínú nígbà tí o bá ń padà.",
+  "pull": "Mí síta nígbà tí o bá ń fà, mí sínú nígbà tí o bá ń padà.",
+  "effort": "Mí síta ní apá tó le, mí sínú nígbà tí o bá ń padà.",
+  "steady": "Máa mí déédéé. Má ṣe sé èémí rẹ.",
+  "brace": "Mí sínú kí o sì mú ikùn le ṣáájú àtúnṣe. Mí síta lẹ́yìn ibi tó le jù."
+ },
+ "tempo": {
+  "controlled": "Ìṣẹ́jú-àáyá 1-2 fún apá tó le, ìṣẹ́jú-àáyá 2-3 láti padà.",
+  "jump": "Yára sókè, balẹ̀ jẹ́jẹ́. Wá ìdúróṣinṣin ṣáájú àtúnṣe tó kàn.",
+  "hold": "Dúró láìmira. Dáwọ́ dúró nígbà tí ìdúró rẹ bá bàjẹ́.",
+  "slow": "Díẹ̀díẹ̀ láìdúró, ìṣẹ́jú-àáyá 4-6 fún àtúnṣe kan.",
+  "rhythm": "Yára tó bí o bá ti lè ṣe nígbà tí ìbàdí àti ẹ̀yìn kò mira.",
+  "walk": "Ìgbésẹ̀ kúkúrú tó dọ́gba. Má ṣe kánjú.",
+  "climb": "Dúró lẹ́yìn ìgbésẹ̀ kọ̀ọ̀kan kí o sì wá ìdúróṣinṣin."
+ },
+ "view": {
+  "side": "Gbé fóònù sí ẹ̀gbẹ́ rẹ, ní gíga ìbàdí, mítà 2-3 sí ọ.",
+  "front": "Gbé fóònù sí iwájú rẹ, ní gíga àyà, mítà 2-3 sí ọ.",
+  "diagonal": "Gbé fóònù sí iwájú rẹ ní ìdàgìrì, ní gíga ìbàdí, mítà 2-3 sí ọ.",
+  "back": "Gbé fóònù sí ẹ̀yìn rẹ, ní gíga àyà, mítà 2-3 sí ọ.",
+  "head": "Gbé fóònù sí ẹ̀yìn orí rẹ, ó ga díẹ̀ ju bẹ́ǹṣì lọ, mítà 2 sí ọ.",
+  "above": "Gbé fóònù sórí nǹkan gíga kí ó lè máa wò ọ́ láti òkè."
+ },
+ "level": {
+  "full": "Ó ń ka àtúnṣe, ó sì ń yẹ ìdúró rẹ wò.",
+  "partial": "Ó ń ka àtúnṣe, ó sì ń yẹ apá kan ìdúró rẹ wò.",
+  "count": "Ó ń ka àtúnṣe, ó sì ń yẹ ìgbòòrò àti ìyára wò. Ẹ̀rọ bo ìyókù ara rẹ.",
+  "timer": "Àkókò nìkan ló ń kà. Kámẹ́rà kò lè ṣèdájọ́ eré yìí."
+ },
+ "status": {
+  "step_back": "Sún sẹ́yìn títí gbogbo ara rẹ á fi hàn.",
+  "too_dark": "Ó ṣókùnkùn jù. Tan iná sí i.",
+  "one_person": "Ìwọ nìkan ni mò ń tẹ̀ lé. Bí mo bá yan ẹlòmíràn, fọwọ́ kan ara rẹ lórí ojú ìwòran.",
+  "hold_still": "Dúró láìmira ní ipò ìbẹ̀rẹ̀.",
+  "begin": "Ó ti ṣetán. O lè bẹ̀rẹ̀.",
+  "lost": "Mi ò rí ọ dáadáa. Mo ti dá kíkà dúró.",
+  "fixed": "Bẹ́ẹ̀ ni, ó ti tọ́. Máa bá a lọ báyìí.",
+  "last_two": "Ó ku àtúnṣe méjì.",
+  "target": "O ti dé ibi àfojúsùn. O lè parí sẹ́ẹ̀tì.",
+  "move": "Mi ò rí ọ dáadáa láti ibí. Sún fóònù tàbí ara rẹ."
+ },
+ "advice": {
+  "stop_and_check": "Dúró níbí. Tún ìdúró rẹ ṣe ṣáájú sẹ́ẹ̀tì tó kàn.",
+  "lighten": "Lo ìwúwo tó kéré sí i nínú sẹ́ẹ̀tì tó kàn.",
+  "fix_one_thing": "Má ṣe yí ìwúwo padà, kí o sì ṣiṣẹ́ lórí ohun kan yìí nínú sẹ́ẹ̀tì tó kàn.",
+  "keep": "Sẹ́ẹ̀tì tó dára. Ṣe èyí tó kàn bákan náà.",
+  "progress": "Sẹ́ẹ̀tì tó mọ́. O lè mú èyí tó kàn le díẹ̀ sí i.",
+  "not_enough_data": "Kámẹ́rà kò rí tó láti ṣèdájọ́ sẹ́ẹ̀tì yìí."
+ },
+ "muscle": {
+  "chest": "Àyà",
+  "upper_chest": "Òkè àyà",
+  "lower_chest": "Ìsàlẹ̀ àyà",
+  "front_delts": "Iwájú èjìká",
+  "side_delts": "Ẹ̀gbẹ́ èjìká",
+  "rear_delts": "Ẹ̀yìn èjìká",
+  "shoulders": "Èjìká",
+  "rotator_cuff": "Iṣan tó ń yí èjìká",
+  "triceps": "Ẹ̀yìn apá òkè",
+  "biceps": "Iwájú apá òkè",
+  "forearms": "Apá ìsàlẹ̀",
+  "grip": "Ìdìmú",
+  "lats": "Iṣan ẹ̀yìn tó gbòòrò",
+  "mid_back": "Àárín ẹ̀yìn",
+  "upper_back": "Òkè ẹ̀yìn",
+  "traps": "Iṣan ọrùn àti èjìká",
+  "lower_back": "Ìsàlẹ̀ ẹ̀yìn",
+  "abs": "Iṣan ikùn",
+  "obliques": "Iṣan ẹ̀gbẹ́ ikùn",
+  "glutes": "Ìdí",
+  "side_glutes": "Ìta ìbàdí",
+  "quads": "Iwájú itan",
+  "hamstrings": "Ẹ̀yìn itan",
+  "inner_thighs": "Inú itan",
+  "hip_flexors": "Iṣan tó ń gbé itan",
+  "calves": "Iṣan ojúgun",
+  "deep_calves": "Iṣan ojúgun tó jìn (soleus)",
+  "heart_lungs": "Ọkàn àti ẹ̀dọ̀fóró",
+  "stabilizers": "Iṣan ìdúróṣinṣin"
+ },
+ "talk": {
+  "good": [
+   "Ó dára gan-an, bẹ́ẹ̀ gẹ́lẹ́.",
+   "Àtúnṣe tó mọ́, máa bá a lọ.",
+   "Ìdúró rẹ dára.",
+   "Ìlù rẹ dára gan-an.",
+   "Bẹ́ẹ̀ ni."
+  ],
+  "push": [
+   "Ó yá, o lè ṣe é.",
+   "Má dúró, ó ti fẹ́rẹ̀ẹ́ parí.",
+   "O lágbára, máa bá a lọ.",
+   "Ọ̀kan sí i, ó yá."
+  ],
+  "grind": [
+   "Mo rí i pé ó ti ń le. Parí rẹ̀.",
+   "Rọra, ṣùgbọ́n máa darí rẹ̀. Máa bá a lọ.",
+   "Ìsinsìnyí ló ṣe pàtàkì. Má dúró."
+  ],
+  "half": [
+   "O ti dé ìdajì, máa bá a lọ.",
+   "Ìdajì ti parí."
+  ],
+  "posture": [
+   "Dúró gbọnrangandan kí o sì mú ikùn le.",
+   "Máa mí, má ṣe sé èémí.",
+   "Jẹ́ kí èjìká rẹ rọ̀.",
+   "Má ṣe kánjú padà."
+  ],
+  "extra": [
+   "O ti kọjá àfojúsùn, ó dára gan-an.",
+   "Àfikún ni èyí.",
+   "Máa bá a lọ bí ìdúró rẹ bá ṣì dára."
+  ],
+  "idle": [
+   "Tẹ̀ síwájú nígbà tí o bá ṣetán.",
+   "Mí díẹ̀, lẹ́yìn náà ọ̀kan sí i."
+  ],
+  "hold": [
+   "Ó dára gan-an, má ṣe mira.",
+   "Fara dà á, ó ń lọ dáadáa.",
+   "Díẹ̀ sí i, o lè ṣe é."
+  ],
+  "rest": [
+   "Sẹ́ẹ̀tì tó dára. Sinmi báyìí.",
+   "Sẹ́ẹ̀tì ti parí. Mí dáadáa.",
+   "Ó dára. Mu omi kí o sì sinmi."
+  ],
+  "rest_soon": [
+   "Ó ku ìṣẹ́jú-àáyá mẹ́wàá, múra sílẹ̀."
+  ],
+  "set_go": [
+   "Sẹ́ẹ̀tì tó kàn. Gba ipò rẹ.",
+   "Ìsinmi ti parí. Wà ní ipò."
+  ],
+  "last_set": [
+   "Sẹ́ẹ̀tì tó kẹ́yìn. Fi gbogbo agbára rẹ sí i.",
+   "Èyí ni sẹ́ẹ̀tì tó kẹ́yìn, ó yá."
+  ],
+  "exercise_done": [
+   "O ṣe dáadáa, eré yìí ti parí.",
+   "Gbogbo sẹ́ẹ̀tì ti parí, o ṣe dáadáa."
+  ],
+  "workout_done": [
+   "O ṣe dáadáa, ìdárayá ti parí. Iṣẹ́ ńlá."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "O kò lọ sílẹ̀ tó",
+   "why": "Apá tí iṣan ti ń nà kò sí.",
+   "cue": "Lọ sílẹ̀ díẹ̀ sí i."
+  },
+  "partial_top": {
+   "what": "O ń dúró kíákíá jù",
+   "why": "Iṣan kò le tán.",
+   "cue": "Parí ìṣípòpadà náà."
+  },
+  "partial_pull": {
+   "what": "O kò fà á tó",
+   "why": "Egungun èjìká kò súnmọ́ ara wọn.",
+   "cue": "Fà á díẹ̀ sí i."
+  },
+  "heel_not_low": {
+   "what": "Gìgísẹ̀ rẹ kò lọ sílẹ̀ tó",
+   "why": "Iṣan ojúgun kò nà, apá yẹn ló sì ṣe pàtàkì jù.",
+   "cue": "Mú gìgísẹ̀ rẹ lọ sílẹ̀ sí i."
+  },
+  "no_full_stretch": {
+   "what": "O kò padà tán",
+   "why": "Apá tí iṣan ti ń nà kò sí.",
+   "cue": "Padà títí apá rẹ á fi tọ́."
+  },
+  "arms_not_straight": {
+   "what": "Apá rẹ kò tọ́",
+   "why": "Apá tó le jù nínú ìṣípòpadà náà kò sí.",
+   "cue": "Na apá rẹ tán."
+  },
+  "hips_not_open": {
+   "what": "Ìbàdí rẹ kò ṣí tán",
+   "why": "Iṣan ìdí rẹ kò le tán.",
+   "cue": "Ti ìbàdí rẹ síwájú kí o sì fún ìdí rẹ pọ̀."
+  },
+  "knee_drive_short": {
+   "what": "Orúnkún rẹ kò wá síwájú tó",
+   "why": "Ìdajì iṣẹ́ ni ikùn rẹ ń ṣe.",
+   "cue": "Fa orúnkún rẹ súnmọ́ àyà."
+  },
+  "holds_too_high": {
+   "what": "O ga jù",
+   "why": "Itan rẹ ń gbé ẹrù tó kéré.",
+   "cue": "Sún sílẹ̀ díẹ̀."
+  },
+  "drops_fast": {
+   "what": "O ń padà kíákíá jù",
+   "why": "Iṣan ń sinmi, oríkèé sì ń gbé ẹrù.",
+   "cue": "Rọra padà."
+  },
+  "rushes": {
+   "what": "O ń yára jù",
+   "why": "Ìfì ló ń ṣiṣẹ́ dípò iṣan.",
+   "cue": "Rọra ṣe é kí o sì máa darí rẹ̀."
+  },
+  "no_pause": {
+   "what": "O kò dánu dúró",
+   "why": "Iṣan kò le tán.",
+   "cue": "Dúró díẹ̀ ní ìparí."
+  },
+  "bounces": {
+   "what": "O ń ta ọ̀pá náà sókè lórí àyà",
+   "why": "O ń pàdánù ìdarí, egungun ìhà sì ń gba ìlù.",
+   "cue": "Dúró díẹ̀ lórí àyà."
+  },
+  "hips_sag": {
+   "what": "Ìbàdí rẹ ń rọ̀ sílẹ̀",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ló ń gbé ẹrù dípò ikùn.",
+   "cue": "Mú ikùn le kí o sì gbé ìbàdí sókè."
+  },
+  "hips_high": {
+   "what": "Ìbàdí rẹ ga jù",
+   "why": "Ikùn àti àyà kò ṣiṣẹ́ tó.",
+   "cue": "Mú ìbàdí wá sí ìlà kan."
+  },
+  "hips_drop": {
+   "what": "Ìbàdí rẹ ń já sílẹ̀",
+   "why": "Ẹrù ń kúrò ní èjìká lọ sí àyà.",
+   "cue": "Jẹ́ kí ìbàdí rẹ ga."
+  },
+  "body_breaks": {
+   "what": "Ara rẹ ń tẹ̀ ní ìbàdí",
+   "why": "Ìbàdí ń mì dípò kí ẹ̀yìn fà.",
+   "cue": "Mú gbogbo ara rìn pọ̀."
+  },
+  "torso_swings": {
+   "what": "O ń mi òkè ara rẹ",
+   "why": "Ìfì ló ń gbé ìwúwo, ìsàlẹ̀ ẹ̀yìn sì ń jìyà.",
+   "cue": "Má ṣe mi ara rẹ. Dín ìwúwo kù bó bá yẹ."
+  },
+  "torso_rises": {
+   "what": "Òkè ara rẹ ń gòkè",
+   "why": "Ẹsẹ̀ àti ìsàlẹ̀ ẹ̀yìn ń gba iṣẹ́ náà.",
+   "cue": "Jẹ́ kí ìtẹ̀síwájú ara rẹ wà bákan náà."
+  },
+  "torso_turns": {
+   "what": "Ara rẹ ń yí",
+   "why": "Yíyí ń gba ipò iṣẹ́ iṣan.",
+   "cue": "Jẹ́ kí àyà àti ìbàdí tọ́."
+  },
+  "leans_back": {
+   "what": "O ń tẹ̀ sẹ́yìn",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń fún pọ̀.",
+   "cue": "Mú ìdí àti ikùn le kí o sì dúró gbọnrangandan."
+  },
+  "leans_sideways": {
+   "what": "O ń tẹ̀ sí ẹ̀gbẹ́",
+   "why": "Ẹ̀gbẹ́ kan ẹ̀yìn ló ń gbé ẹrù.",
+   "cue": "Jẹ́ kí èjìká rẹ dọ́gba."
+  },
+  "chest_drops": {
+   "what": "Àyà rẹ ń ṣubú síwájú",
+   "why": "Ẹrù ń lọ sí ìsàlẹ̀ ẹ̀yìn.",
+   "cue": "Gbé àyà rẹ sókè."
+  },
+  "hips_rise_first": {
+   "what": "Ìbàdí rẹ ló ń kọ́kọ́ gòkè",
+   "why": "Ẹ̀yìn nìkan ló ń gbé ìwúwo.",
+   "cue": "Gbé àyà àti ìbàdí pọ̀."
+  },
+  "overextends_top": {
+   "what": "O ń tẹ̀ sẹ́yìn lókè",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń fún pọ̀.",
+   "cue": "Ṣáà dúró gbọnrangandan. Má ṣe tẹ̀ sẹ́yìn."
+  },
+  "lifts_too_high": {
+   "what": "O ń gbé e ga jù",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń fún pọ̀.",
+   "cue": "Dín gíga kù kí o sì máa darí rẹ̀."
+  },
+  "hips_lift": {
+   "what": "Ìbàdí rẹ ń kúrò lórí ìrọ̀rí",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń tẹ̀, ó sì ń gbé ẹrù.",
+   "cue": "Tẹ ìbàdí rẹ mọ́ ìrọ̀rí."
+  },
+  "hips_move": {
+   "what": "Ìbàdí rẹ ń mira",
+   "why": "Ìbàdí ń ṣe iṣẹ́ ikùn.",
+   "cue": "Má ṣe mi ìbàdí, ká ikùn rẹ."
+  },
+  "leaves_pad": {
+   "what": "O ń kúrò lórí ìrọ̀rí",
+   "why": "O ń pàdánù ìtìlẹ́yìn, ìsàlẹ̀ ẹ̀yìn sì ń ràn án lọ́wọ́.",
+   "cue": "Fara mọ́ ìrọ̀rí."
+  },
+  "hip_bends": {
+   "what": "Ìbàdí rẹ ń tẹ̀",
+   "why": "Ikùn ń pàdánù ẹrù.",
+   "cue": "Jẹ́ kí ara rẹ wà ní ìlà kan."
+  },
+  "back_off_wall": {
+   "what": "Ẹ̀yìn rẹ ń kúrò lára ògiri",
+   "why": "O ń pàdánù ìtìlẹ́yìn.",
+   "cue": "Tẹ ẹ̀yìn rẹ mọ́ ògiri."
+  },
+  "back_rounds": {
+   "what": "Ẹ̀yìn rẹ ń ká",
+   "why": "Ẹrù lórí ọ̀pá ẹ̀yìn ń pọ̀ sí i.",
+   "cue": "Dúró, dín ìwúwo kù, kí o sì na ẹ̀yìn rẹ."
+  },
+  "back_arches": {
+   "what": "Ìsàlẹ̀ ẹ̀yìn rẹ ń tẹ̀ wọlé",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ló ń gbé ẹrù.",
+   "cue": "Mú ikùn le kí o sì fa egungun ìhà sílẹ̀."
+  },
+  "low_back_lifts": {
+   "what": "Ìsàlẹ̀ ẹ̀yìn rẹ ń kúrò nílẹ̀",
+   "why": "Iṣan ìbàdí ń fa ọ̀pá ẹ̀yìn.",
+   "cue": "Tẹ ìsàlẹ̀ ẹ̀yìn mọ́lẹ̀ kí o sì gbé ẹsẹ̀ sókè."
+  },
+  "pelvis_tucks": {
+   "what": "Ìbàdí rẹ ń kúrò lórí ìjókòó",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń ká lábẹ́ ẹrù.",
+   "cue": "Má ṣe lọ jìn tó bẹ́ẹ̀."
+  },
+  "elbows_flare": {
+   "what": "Ìgúnpá rẹ ń lọ síta",
+   "why": "Èjìká ń gbé ẹrù tó pọ̀ jù.",
+   "cue": "Mú ìgúnpá rẹ súnmọ́ ara."
+  },
+  "elbows_drop": {
+   "what": "Ìgúnpá rẹ ń já sílẹ̀",
+   "why": "Ó ń di fífà lásán.",
+   "cue": "Jẹ́ kí ìgúnpá wà ní gíga èjìká."
+  },
+  "elbow_bends": {
+   "what": "Igun ìgúnpá rẹ ń yí padà",
+   "why": "Apá ń gba iṣẹ́ náà.",
+   "cue": "Jẹ́ kí ìgúnpá tẹ̀ bákan náà."
+  },
+  "elbow_drifts": {
+   "what": "Apá òkè rẹ ń mira",
+   "why": "Èjìká ń gba iṣẹ́ náà.",
+   "cue": "Má ṣe mi apá òkè rẹ."
+  },
+  "arm_leaves_pad": {
+   "what": "Apá rẹ ń kúrò lórí ìrọ̀rí",
+   "why": "Èjìká àti ẹ̀yìn ń ràn án lọ́wọ́.",
+   "cue": "Tẹ apá òkè rẹ mọ́ ìrọ̀rí."
+  },
+  "arms_bend": {
+   "what": "Apá rẹ ń tẹ̀",
+   "why": "Iwájú apá ló ń fà dípò iṣan èjìká.",
+   "cue": "Jẹ́ kí apá rẹ tọ́."
+  },
+  "shrugs": {
+   "what": "Èjìká rẹ ń gòkè sí etí",
+   "why": "Iṣan ọrùn ń gba iṣẹ́ náà.",
+   "cue": "Fa èjìká sílẹ̀, jìnnà sí etí."
+  },
+  "above_shoulder": {
+   "what": "O ń gbé e kọjá gíga èjìká",
+   "why": "Àyè kéré nínú oríkèé èjìká.",
+   "cue": "Dúró ní gíga èjìká."
+  },
+  "hand_above_elbow": {
+   "what": "Ọwọ́ rẹ ga ju ìgúnpá lọ",
+   "why": "Ẹrù ń lọ sí iwájú èjìká.",
+   "cue": "Fi ìgúnpá ṣáájú."
+  },
+  "shoulder_too_deep": {
+   "what": "O ń lọ jìn jù",
+   "why": "Iwájú èjìká ń nà jù.",
+   "cue": "Má ṣe lọ sílẹ̀ tó bẹ́ẹ̀."
+  },
+  "arms_too_far_back": {
+   "what": "Apá rẹ ń lọ sẹ́yìn jù",
+   "why": "Iwájú èjìká ń nà jù.",
+   "cue": "Dúró ní ìpele èjìká."
+  },
+  "uneven_arms": {
+   "what": "Apá rẹ kò dọ́gba",
+   "why": "Ẹ̀gbẹ́ kan ń ṣiṣẹ́ jù.",
+   "cue": "Mú apá méjèèjì rìn pọ̀."
+  },
+  "support_arm_bends": {
+   "what": "Apá ìtìlẹ́yìn rẹ ń tẹ̀",
+   "why": "Ó ń di títì sókè lásán.",
+   "cue": "Na apá kejì."
+  },
+  "hands_too_far_up": {
+   "what": "Ọwọ́ rẹ wà níwájú jù",
+   "why": "Èjìká àti ọrùn ọwọ́ ń jìyà.",
+   "cue": "Gbé ọwọ́ sí abẹ́ àyà."
+  },
+  "hands_too_narrow": {
+   "what": "Ọwọ́ rẹ súnmọ́ ara wọn jù",
+   "why": "Ọrùn ọwọ́ àti ìgúnpá ń jìyà.",
+   "cue": "Gbé ọwọ́ sí ìwọ̀n èjìká."
+  },
+  "shoulders_behind_hands": {
+   "what": "Èjìká rẹ kò sí lókè ọwọ́",
+   "why": "Èjìká ń pàdánù ẹrù.",
+   "cue": "Mú èjìká wá sókè ọwọ́."
+  },
+  "pulls_too_high": {
+   "what": "O ń fà á ga jù",
+   "why": "Ọrùn àti apá ń ṣiṣẹ́ dípò ẹ̀yìn.",
+   "cue": "Fa ìgúnpá sí ìbàdí."
+  },
+  "bar_too_high": {
+   "what": "Ọ̀pá náà ń balẹ̀ ga jù",
+   "why": "Iwájú èjìká ń jìyà.",
+   "cue": "Mú ọ̀pá náà wá sí ìsàlẹ̀ àyà."
+  },
+  "bar_drifts": {
+   "what": "Ìwúwo náà ń jìnnà sí ara rẹ",
+   "why": "Ẹrù lórí ẹ̀yìn àti èjìká ń pọ̀ sí i.",
+   "cue": "Jẹ́ kí ìwúwo súnmọ́ ara."
+  },
+  "behind_neck": {
+   "what": "O ń fà á sẹ́yìn ọrùn",
+   "why": "Èjìká àti ọrùn wà nínú ewu.",
+   "cue": "Fà á sí òkè àyà, níwájú rẹ."
+  },
+  "arms_swing": {
+   "what": "O ń mi apá rẹ",
+   "why": "Apá ń fún un ní ìfì, ikùn sì ń sinmi.",
+   "cue": "Má ṣe mi apá rẹ."
+  },
+  "arms_only": {
+   "what": "Apá rẹ nìkan ló ń rìn",
+   "why": "Iṣan ẹ̀gbẹ́ ikùn kò ṣiṣẹ́.",
+   "cue": "Yí èjìká náà pẹ̀lú."
+  },
+  "rotation_missing": {
+   "what": "O kò parí yíyí náà",
+   "why": "Apá kan èjìká kò ṣiṣẹ́.",
+   "cue": "Yí ọwọ́ rẹ tán."
+  },
+  "rolls_shoulders": {
+   "what": "O ń yí èjìká ká",
+   "why": "Oríkèé ń ha ara rẹ̀ láìsí àǹfààní.",
+   "cue": "Gbé e sókè tààrà."
+  },
+  "shoulders_forward": {
+   "what": "Èjìká rẹ ń ṣubú síwájú",
+   "why": "Àyà àti òkè ẹ̀yìn ń rọ̀.",
+   "cue": "Gbé àyà sókè kí o sì fa èjìká sẹ́yìn."
+  },
+  "wrist_bends": {
+   "what": "Ọrùn ọwọ́ rẹ ń tẹ̀ sẹ́yìn",
+   "why": "Ọrùn ọwọ́ ń jìyà.",
+   "cue": "Jẹ́ kí ọrùn ọwọ́ tọ́."
+  },
+  "forearm_tilts": {
+   "what": "Ìgúnpá rẹ kò sí lábẹ́ ọrùn ọwọ́",
+   "why": "Ẹrù ń fa ìgúnpá àti èjìká sí ẹ̀gbẹ́.",
+   "cue": "Jẹ́ kí ìgúnpá wà lábẹ́ ọrùn ọwọ́."
+  },
+  "forearm_lifts": {
+   "what": "Apá ìsàlẹ̀ rẹ ń gòkè",
+   "why": "Apá òkè ń ràn án lọ́wọ́.",
+   "cue": "Jẹ́ kí apá ìsàlẹ̀ wà nílẹ̀."
+  },
+  "hands_touch_floor": {
+   "what": "Ọwọ́ rẹ ń kan ilẹ̀",
+   "why": "Iṣan ń rí ìsinmi.",
+   "cue": "Má ṣe gbé ọwọ́ sílẹ̀."
+  },
+  "weights_clash": {
+   "what": "Dọ́ńbẹ́ẹ̀lì ń kọlu ara wọn",
+   "why": "O lè pàdánù ìdarí.",
+   "cue": "Dúró díẹ̀ kí wọ́n tó kan ara wọn."
+  },
+  "weak_pinch": {
+   "what": "Àtẹ́lẹwọ́ lo fi ń dì í mú",
+   "why": "Ìka ọwọ́ kò ṣiṣẹ́.",
+   "cue": "Fi orí ìka fún un, kí o sì lo gbogbo ìka."
+  },
+  "neck_off_line": {
+   "what": "Orí rẹ kò sí ní ìlà",
+   "why": "Ọrùn ń jìyà.",
+   "cue": "Na ọrùn rẹ, kí ó wà ní ìlà pẹ̀lú ẹ̀yìn."
+  },
+  "pulls_neck": {
+   "what": "O ń fa ọrùn rẹ",
+   "why": "Ọrùn ń jìyà.",
+   "cue": "Fi àyè sílẹ̀ láàárín àgbọ̀n àti àyà."
+  },
+  "knees_cave": {
+   "what": "Orúnkún rẹ ń ṣubú sínú",
+   "why": "Ẹrù ń wá sí oríkèé orúnkún láti ẹ̀gbẹ́.",
+   "cue": "Ti orúnkún síta, sí ọ̀nà ìka ẹsẹ̀."
+  },
+  "knee_caves": {
+   "what": "Orúnkún rẹ ń ṣubú sínú",
+   "why": "Ẹrù ń wá sí oríkèé orúnkún láti ẹ̀gbẹ́.",
+   "cue": "Jẹ́ kí orúnkún wà ní ọ̀nà ìka ẹsẹ̀."
+  },
+  "knees_past_toes": {
+   "what": "Orúnkún rẹ wà níwájú jù",
+   "why": "Iwájú orúnkún ń gba ìtẹ̀ tó pọ̀ sí i.",
+   "cue": "Gbé ẹsẹ̀ síwájú díẹ̀."
+  },
+  "knee_locks": {
+   "what": "O ń ti orúnkún pa",
+   "why": "Ẹrù ń kúrò lórí iṣan lọ sí oríkèé.",
+   "cue": "Jẹ́ kí orúnkún tẹ̀ díẹ̀."
+  },
+  "knee_angle_changes": {
+   "what": "Orúnkún rẹ ń tẹ̀ jù",
+   "why": "Ó ń di ìjókòó-dìde.",
+   "cue": "Má ṣe mi orúnkún, ti ìbàdí sẹ́yìn."
+  },
+  "knees_bend": {
+   "what": "Orúnkún rẹ ń tẹ̀",
+   "why": "Itan ń gba iṣẹ́ náà.",
+   "cue": "Jẹ́ kí ẹsẹ̀ rẹ tọ́."
+  },
+  "support_leg_bends": {
+   "what": "Ẹsẹ̀ kejì rẹ ń tẹ̀",
+   "why": "O ń pàdánù nínà àti ìdúróṣinṣin.",
+   "cue": "Jẹ́ kí ẹsẹ̀ kejì tọ́."
+  },
+  "heels_lift": {
+   "what": "Gìgísẹ̀ rẹ ń gòkè",
+   "why": "O ń tẹ̀ síwájú, orúnkún sì ń gbé ẹrù.",
+   "cue": "Tẹ gìgísẹ̀ mọ́lẹ̀."
+  },
+  "stiff_landing": {
+   "what": "O ń balẹ̀ pẹ̀lú ẹsẹ̀ líle",
+   "why": "Oríkèé ń gba ìlù.",
+   "cue": "Tẹ orúnkún kí o sì balẹ̀ jẹ́jẹ́."
+  },
+  "step_length_off": {
+   "what": "Gígùn ìgbésẹ̀ rẹ kò tọ́",
+   "why": "Ìgbésẹ̀ kúkúrú ń ni orúnkún lára, gígùn ń ni abẹ́ itan lára.",
+   "cue": "Tún ìgbésẹ̀ rẹ ṣe."
+  },
+  "stance_too_wide": {
+   "what": "Ẹsẹ̀ rẹ jìnnà síra jù",
+   "why": "Abẹ́ itan àti ìbàdí ń jìyà.",
+   "cue": "Mú ẹsẹ̀ súnmọ́ra díẹ̀."
+  },
+  "kicks_too_big": {
+   "what": "Ìtapá rẹ tóbi jù",
+   "why": "Ìsàlẹ̀ ẹ̀yìn ń bẹ̀rẹ̀ sí mira.",
+   "cue": "Ta ẹsẹ̀ ní kékeré."
+  },
+  "hips_far_from_bench": {
+   "what": "Ìbàdí rẹ ń jìnnà sí bẹ́ǹṣì",
+   "why": "Èjìká ń lọ sẹ́yìn jù.",
+   "cue": "Súnmọ́ bẹ́ǹṣì."
+  },
+  "no_hip_curl": {
+   "what": "Ẹsẹ̀ rẹ nìkan ló ń rìn",
+   "why": "Iṣan ìbàdí ń ṣe iṣẹ́ ikùn.",
+   "cue": "Ká ìbàdí sókè ní òkè."
+  },
+  "step_too_crossed": {
+   "what": "O ń gbé ẹsẹ̀ kọjá jù",
+   "why": "Orúnkún àti ìbàdí ń lọ́.",
+   "cue": "Dín in kù díẹ̀."
+  },
+  "feet_too_early": {
+   "what": "Ẹsẹ̀ rẹ ń rìn kíákíá jù",
+   "why": "Ìwúwo ń dé èjìká kí apá tó ṣetán.",
+   "cue": "Kọ́kọ́ tì í sókè, lẹ́yìn náà gbé ẹsẹ̀."
+  },
+  "lifts_with_back": {
+   "what": "Ẹ̀yìn lo fi ń gbé e",
+   "why": "Ẹrù ń dé bá ìsàlẹ̀ ẹ̀yìn lójijì.",
+   "cue": "Tẹ orúnkún kí o sì fi ẹsẹ̀ gbé e."
+  },
+  "too_heavy": {
+   "what": "Ìwúwo náà ti pọ̀ jù",
+   "why": "Iṣan ìta ìgúnpá ń jìyà.",
+   "cue": "Yan ìwúwo tó fẹ́ẹ́rẹ́ sí i."
+  }
+ },
+ "exercises": {}
+}

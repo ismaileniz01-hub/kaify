@@ -1,0 +1,2343 @@
+{
+ "ui": {
+  "setup": "Voorbereiding",
+  "movement": "Beweging",
+  "good_rep": "Een goede herhaling",
+  "breathing": "Ademhaling",
+  "tempo": "Tempo",
+  "main_muscles": "Belangrijkste spieren",
+  "helper_muscles": "Helpende spieren",
+  "mistakes": "Veelgemaakte fouten",
+  "safety": "Veiligheid",
+  "easier": "Makkelijker",
+  "harder": "Moeilijker",
+  "rules": "Regels voor elke oefening",
+  "not_checked": "De camera kan dit niet controleren. Let er zelf op.",
+  "cam_start": "Controleer mijn vorm met de camera",
+  "timer_start": "Start de timer",
+  "cam_trial": "Dit is een proefversie en kan het mis hebben. Doet iets pijn, stop dan, wat de app ook zegt.",
+  "cam_private": "De video blijft op je toestel. Er wordt niets opgenomen of verstuurd.",
+  "cam_download": "De eerste keer wordt ongeveer 15 MB gedownload.",
+  "start": "Start",
+  "finish": "Set afronden",
+  "close": "Sluiten",
+  "reps": "Herhalingen",
+  "time": "Tijd",
+  "clean_reps": "Schone herhalingen",
+  "sound_on": "Geluid aan",
+  "sound_off": "Geluid uit",
+  "switch_camera": "Camera wisselen",
+  "loading": "Camera wordt klaargezet",
+  "result": "Jouw set",
+  "again": "Nog een set",
+  "use_reps": "Gebruik deze herhalingen",
+  "no_issues": "Geen fouten gezien in de punten die de camera kon controleren.",
+  "no_permission": "De camera staat uit. Geef toegang in je instellingen en probeer het opnieuw.",
+  "no_camera": "De camera kon niet worden geopend. Sluit andere apps die hem gebruiken en probeer het opnieuw.",
+  "load_failed": "De vormcontrole kon niet starten. Controleer je verbinding en probeer het opnieuw.",
+  "cam_red": "Kleine fouten lichten geel op, grote rood. Je hoort ook hoe je ze verbetert.",
+  "rest": "Rust",
+  "exact": "Nauwkeuriger volgen",
+  "exact_hint": "Volgt je gewrichten rustiger. Het downloadt 31 MB, dus gebruik wifi.",
+  "angle_elbow": "Elleboogshoek",
+  "angle_shoulder": "Schouderhoek",
+  "angle_hip": "Heuphoek",
+  "angle_knee": "Kniehoek",
+  "set_of": "Set {n}/{m}",
+  "next_set": "Volgende set",
+  "next_exercise": "Volgende oefening",
+  "finish_exercise": "Oefening afronden",
+  "finish_workout": "Training afronden",
+  "finish_anyway": "Er ontbreken sets. Toch afronden",
+  "begin_exercise": "Start",
+  "resume": "Verder",
+  "swap": "Wisselen",
+  "instead_of": "Gepland: {name}",
+  "by_hand": "Doe het zonder camera",
+  "by_camera": "Doe het met de camera",
+  "set_done": "Set klaar",
+  "start_now": "Nu beginnen",
+  "more_rest": "+15 s",
+  "auto_next": "De volgende set begint vanzelf na de rust.",
+  "weight": "Gewicht (kg)",
+  "more": "Meer",
+  "less": "Minder",
+  "congrats": "Goed gedaan!",
+  "all_sets": "Je hebt alle sets afgemaakt.",
+  "sets": "Sets",
+  "total_weight": "Totaal gewicht",
+  "best": "Je beste oefening",
+  "improve": "Voor de volgende keer",
+  "verdict_perfect": "Een geweldige training",
+  "verdict_strong": "Een sterke training",
+  "verdict_good": "Goed werk",
+  "verdict_started": "Beginnen telt ook",
+  "verdict_perfect_why": "Je hebt alle sets afgemaakt en je herhalingen waren schoon.",
+  "verdict_strong_why": "Je hebt alle sets afgemaakt. Schonere herhalingen zijn de volgende stap.",
+  "verdict_good_why": "Je hebt het grootste deel van je training gedaan.",
+  "verdict_started_why": "Het was kort vandaag. Probeer de volgende keer één set meer.",
+  "sending": "Samenvatting gaat naar Alex",
+  "sent": "Alex heeft de samenvatting van je training.",
+  "send_failed": "De samenvatting is niet opgeslagen. Controleer je verbinding en probeer het opnieuw.",
+  "retry": "Opnieuw proberen",
+  "ask_alex": "Praat met Alex",
+  "done": "Klaar",
+  "kept": "Je training blijft op dit toestel. Je kunt later vandaag verdergaan.",
+  "from_here": "Vanaf hier kan ik {n} van de {m} punten controleren.",
+  "alex_draft": "Ik heb mijn training afgerond. Hoe ging het en wat moet ik de volgende keer veranderen?",
+  "cam_summary": "Na de training krijgt Alex alleen een korte samenvatting: sets, herhalingen, gewicht en wat je kunt verbeteren.",
+  "any_place": "Een andere plek kan ook. Als ik je niet zie, zeg ik het.",
+  "replay_wrong": "Zo deed je het.",
+  "replay_best": "Je schoonste herhaling.",
+  "replay_note": "Een tekening, geen video.",
+  "one_side": "Zet hem aan de kant van de arm die werkt.",
+  "locked": "Ik volg alleen jou",
+  "gentle": "Kleine correctie",
+  "firm": "Let op",
+  "auto_translated": "Deze tekst is automatisch vertaald."
+ },
+ "rules": {
+  "warm_up": "Doe eerst 1-2 opwarmsets met een licht gewicht.",
+  "weight": "Kies een gewicht waarmee je vorm tot de laatste herhaling goed blijft.",
+  "range": "Gebruik het grootste bereik dat je onder controle hebt.",
+  "pain": "Stop meteen bij scherpe pijn, gevoelloosheid, duizeligheid of pijn op de borst.",
+  "pressure": "Houd bij hoge bloeddruk of hartproblemen nooit je adem in en vraag eerst je arts."
+ },
+ "breath": {
+  "push": "Adem uit als je duwt en in als je teruggaat.",
+  "pull": "Adem uit als je trekt en in als je teruggaat.",
+  "effort": "Adem uit bij het zware deel en in als je teruggaat.",
+  "steady": "Blijf rustig doorademen. Houd je adem niet in.",
+  "brace": "Adem in en span je buik aan voor de herhaling. Adem uit na het zwaarste punt."
+ },
+ "tempo": {
+  "controlled": "1-2 seconden voor het zware deel, 2-3 seconden terug.",
+  "jump": "Snel omhoog, zacht landen. Zoek je evenwicht voor de volgende herhaling.",
+  "hold": "Blijf stil. Stop als je vorm verslechtert.",
+  "slow": "Langzaam en zonder stoppen, 4-6 seconden per herhaling.",
+  "rhythm": "Zo snel als je kunt terwijl heupen en rug stil blijven.",
+  "walk": "Korte, gelijke stappen. Haast je niet.",
+  "climb": "Pauzeer na elke stap en zoek je evenwicht."
+ },
+ "view": {
+  "side": "Zet de telefoon naast je, op heuphoogte, 2-3 meter verderop.",
+  "front": "Zet de telefoon voor je, op borsthoogte, 2-3 meter verderop.",
+  "diagonal": "Zet de telefoon schuin voor je, op heuphoogte, 2-3 meter verderop.",
+  "back": "Zet de telefoon achter je, op borsthoogte, 2-3 meter verderop.",
+  "head": "Zet de telefoon achter je hoofd, iets hoger dan de bank, 2 meter verderop.",
+  "above": "Zet de telefoon hoog neer, zodat hij op je neerkijkt."
+ },
+ "level": {
+  "full": "Telt je herhalingen en controleert je vorm.",
+  "partial": "Telt je herhalingen en controleert een deel van je vorm.",
+  "count": "Telt je herhalingen en controleert bereik en snelheid. Het toestel verbergt de rest van je lichaam.",
+  "timer": "Houdt alleen de tijd bij. De camera kan deze oefening niet beoordelen."
+ },
+ "status": {
+  "step_back": "Ga naar achteren tot je hele lichaam in beeld is.",
+  "too_dark": "Het is te donker. Doe meer licht aan.",
+  "one_person": "Ik volg alleen jou. Heb ik iemand anders gekozen, tik dan op jezelf op het scherm.",
+  "hold_still": "Sta stil in de beginhouding.",
+  "begin": "Klaar. Je kunt beginnen.",
+  "lost": "Ik zie je niet goed. Het tellen staat op pauze.",
+  "fixed": "Dat is beter. Ga zo door.",
+  "last_two": "Nog twee herhalingen.",
+  "target": "Doel bereikt. Je kunt de set afronden.",
+  "move": "Ik zie je hier niet goed. Verplaats de telefoon of jezelf."
+ },
+ "advice": {
+  "stop_and_check": "Stop hier. Verbeter je vorm voor de volgende set.",
+  "lighten": "Neem minder gewicht in de volgende set.",
+  "fix_one_thing": "Houd dit gewicht en werk in de volgende set aan dit ene punt.",
+  "keep": "Goede set. Doe de volgende net zo.",
+  "progress": "Schone set. De volgende mag iets zwaarder.",
+  "not_enough_data": "De camera zag te weinig om deze set te beoordelen."
+ },
+ "muscle": {
+  "chest": "Borst",
+  "upper_chest": "Bovenste borst",
+  "lower_chest": "Onderste borst",
+  "front_delts": "Voorste schouders",
+  "side_delts": "Zijkant schouders",
+  "rear_delts": "Achterste schouders",
+  "shoulders": "Schouders",
+  "rotator_cuff": "Rotatorenmanchet",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Onderarmen",
+  "grip": "Grip",
+  "lats": "Brede rugspier",
+  "mid_back": "Midden van de rug",
+  "upper_back": "Bovenrug",
+  "traps": "Monnikskapspier",
+  "lower_back": "Onderrug",
+  "abs": "Buikspieren",
+  "obliques": "Schuine buikspieren",
+  "glutes": "Billen",
+  "side_glutes": "Buitenkant heupen",
+  "quads": "Voorkant bovenbenen",
+  "hamstrings": "Achterkant bovenbenen",
+  "inner_thighs": "Binnenkant bovenbenen",
+  "hip_flexors": "Heupbuigers",
+  "calves": "Kuiten",
+  "deep_calves": "Diepe kuitspier (soleus)",
+  "heart_lungs": "Hart en longen",
+  "stabilizers": "Balansspieren"
+ },
+ "talk": {
+  "good": [
+   "Heel goed, precies zo.",
+   "Schone herhaling, ga door.",
+   "Je vorm ziet er goed uit.",
+   "Mooi ritme.",
+   "Dat is het."
+  ],
+  "push": [
+   "Kom op, je kunt het.",
+   "Niet stoppen, je bent er bijna.",
+   "Je bent sterk, ga door.",
+   "Nog één, kom op."
+  ],
+  "grind": [
+   "Ik zie dat het zwaar wordt. Maak het af.",
+   "Langzamer, maar je hebt controle. Ga door.",
+   "Hier telt het. Niet stoppen."
+  ],
+  "half": [
+   "Je bent op de helft, houd vol.",
+   "De helft is klaar."
+  ],
+  "posture": [
+   "Blijf rechtop en span je buik aan.",
+   "Blijf ademen, houd je adem niet in.",
+   "Houd je schouders ontspannen.",
+   "Haast je niet op de terugweg."
+  ],
+  "extra": [
+   "Je bent voorbij je doel, geweldig.",
+   "Die is een bonus.",
+   "Ga door zolang je vorm goed blijft."
+  ],
+  "idle": [
+   "Ga verder als je klaar bent.",
+   "Adem even in, en dan nog één."
+  ],
+  "hold": [
+   "Heel goed, blijf stil.",
+   "Houd vol, het gaat goed.",
+   "Nog even, je kunt het."
+  ],
+  "rest": [
+   "Goede set. Rust nu.",
+   "Set klaar. Kom op adem.",
+   "Mooi. Drink wat water en rust."
+  ],
+  "rest_soon": [
+   "Nog tien seconden, maak je klaar."
+  ],
+  "set_go": [
+   "Volgende set. Neem je plek in.",
+   "De rust is voorbij. Ga klaarstaan."
+  ],
+  "last_set": [
+   "Laatste set. Geef alles.",
+   "Dit is de laatste set, kom op."
+  ],
+  "exercise_done": [
+   "Goed gedaan, deze oefening is klaar.",
+   "Alle sets gedaan, goed gedaan."
+  ],
+  "workout_done": [
+   "Goed gedaan, de training is klaar. Geweldig werk."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Je gaat niet laag genoeg",
+   "why": "Het deel waarin de spier rekt ontbreekt.",
+   "cue": "Ga iets lager."
+  },
+  "partial_top": {
+   "what": "Je stopt te vroeg",
+   "why": "De spier spant niet volledig aan.",
+   "cue": "Maak de beweging af."
+  },
+  "partial_pull": {
+   "what": "Je trekt niet ver genoeg",
+   "why": "Je schouderbladen komen niet bij elkaar.",
+   "cue": "Trek iets verder."
+  },
+  "heel_not_low": {
+   "what": "Je hielen gaan niet laag genoeg",
+   "why": "De kuit rekt niet, en dat deel telt het meest.",
+   "cue": "Laat je hielen verder zakken."
+  },
+  "no_full_stretch": {
+   "what": "Je gaat niet helemaal terug",
+   "why": "Het deel waarin de spier rekt ontbreekt.",
+   "cue": "Ga terug tot je armen recht zijn."
+  },
+  "arms_not_straight": {
+   "what": "Je armen strekken niet",
+   "why": "Het zwaarste deel van de beweging ontbreekt.",
+   "cue": "Strek je armen helemaal."
+  },
+  "hips_not_open": {
+   "what": "Je heupen openen niet volledig",
+   "why": "Je billen spannen niet volledig aan.",
+   "cue": "Duw je heupen verder en knijp je billen samen."
+  },
+  "knee_drive_short": {
+   "what": "Je knie komt niet ver genoeg naar voren",
+   "why": "Je buik doet maar de helft van het werk.",
+   "cue": "Trek je knie dichter naar je borst."
+  },
+  "holds_too_high": {
+   "what": "Je zit te hoog",
+   "why": "Je bovenbenen dragen minder.",
+   "cue": "Zak iets lager."
+  },
+  "drops_fast": {
+   "what": "Je gaat te snel terug",
+   "why": "Je spieren rusten en je gewrichten vangen het op.",
+   "cue": "Ga langzamer terug."
+  },
+  "rushes": {
+   "what": "Je beweegt te snel",
+   "why": "De vaart doet het werk in plaats van je spieren.",
+   "cue": "Ga langzamer en houd controle."
+  },
+  "no_pause": {
+   "what": "Je pauzeert niet",
+   "why": "De spier spant niet volledig aan.",
+   "cue": "Pauzeer kort aan het eind."
+  },
+  "bounces": {
+   "what": "Je laat de stang op je borst stuiteren",
+   "why": "Je verliest controle en je ribben vangen de klap.",
+   "cue": "Stop kort op je borst."
+  },
+  "hips_sag": {
+   "what": "Je heupen zakken door",
+   "why": "Je onderrug draagt de last in plaats van je buik.",
+   "cue": "Span je buik aan en til je heupen op."
+  },
+  "hips_high": {
+   "what": "Je heupen zijn te hoog",
+   "why": "Je buik en borst werken minder.",
+   "cue": "Breng je heupen omlaag tot één lijn."
+  },
+  "hips_drop": {
+   "what": "Je heupen zakken",
+   "why": "De last gaat van je schouders naar je borst.",
+   "cue": "Houd je heupen hoog."
+  },
+  "body_breaks": {
+   "what": "Je lichaam knikt bij de heupen",
+   "why": "Je heupen zwaaien in plaats van dat je rug trekt.",
+   "cue": "Beweeg je lichaam als één geheel."
+  },
+  "torso_swings": {
+   "what": "Je zwaait met je bovenlichaam",
+   "why": "De vaart tilt het gewicht en je onderrug wordt belast.",
+   "cue": "Houd je lichaam stil. Neem zo nodig minder gewicht."
+  },
+  "torso_rises": {
+   "what": "Je bovenlichaam komt omhoog",
+   "why": "Je benen en onderrug nemen het over.",
+   "cue": "Houd je bovenlichaam in dezelfde hoek."
+  },
+  "torso_turns": {
+   "what": "Je lichaam draait",
+   "why": "Draaien vervangt het werk van de spier.",
+   "cue": "Houd borst en heupen recht."
+  },
+  "leans_back": {
+   "what": "Je leunt achterover",
+   "why": "Je onderrug wordt samengedrukt.",
+   "cue": "Span billen en buik aan en sta rechtop."
+  },
+  "leans_sideways": {
+   "what": "Je leunt opzij",
+   "why": "Eén kant van je rug draagt de last.",
+   "cue": "Houd je schouders gelijk."
+  },
+  "chest_drops": {
+   "what": "Je borst valt naar voren",
+   "why": "De last gaat naar je onderrug.",
+   "cue": "Houd je borst omhoog."
+  },
+  "hips_rise_first": {
+   "what": "Je heupen komen eerst omhoog",
+   "why": "Je rug moet het gewicht alleen tillen.",
+   "cue": "Til borst en heupen samen op."
+  },
+  "overextends_top": {
+   "what": "Je leunt bovenaan achterover",
+   "why": "Je onderrug wordt samengedrukt.",
+   "cue": "Sta gewoon rechtop. Leun niet achterover."
+  },
+  "lifts_too_high": {
+   "what": "Je tilt te hoog",
+   "why": "Je onderrug wordt samengedrukt.",
+   "cue": "Til minder hoog en houd controle."
+  },
+  "hips_lift": {
+   "what": "Je heupen komen los van het kussen",
+   "why": "Je onderrug wordt hol en draagt de last.",
+   "cue": "Druk je heupen in het kussen."
+  },
+  "hips_move": {
+   "what": "Je heupen bewegen",
+   "why": "Je heupen doen het werk van je buik.",
+   "cue": "Houd je heupen stil en rol je buik op."
+  },
+  "leaves_pad": {
+   "what": "Je komt los van het kussen",
+   "why": "Je verliest steun en je onderrug helpt mee.",
+   "cue": "Blijf tegen het kussen gedrukt."
+  },
+  "hip_bends": {
+   "what": "Je heupen buigen",
+   "why": "Je buik verliest de spanning.",
+   "cue": "Houd je lichaam in één lijn."
+  },
+  "back_off_wall": {
+   "what": "Je rug komt los van de muur",
+   "why": "Je verliest je steun.",
+   "cue": "Druk je rug tegen de muur."
+  },
+  "back_rounds": {
+   "what": "Je rug wordt bol",
+   "why": "De belasting op je wervelkolom stijgt.",
+   "cue": "Stop, neem minder gewicht en maak je rug recht."
+  },
+  "back_arches": {
+   "what": "Je onderrug wordt hol",
+   "why": "Je onderrug draagt de last.",
+   "cue": "Span je buik aan en trek je ribben omlaag."
+  },
+  "low_back_lifts": {
+   "what": "Je onderrug komt van de vloer",
+   "why": "Je heupspieren trekken aan je wervelkolom.",
+   "cue": "Druk je onderrug omlaag en houd je benen hoger."
+  },
+  "pelvis_tucks": {
+   "what": "Je heupen rollen van het kussen",
+   "why": "Je onderrug wordt bol onder belasting.",
+   "cue": "Ga niet zo diep."
+  },
+  "elbows_flare": {
+   "what": "Je ellebogen wijzen naar buiten",
+   "why": "Je schouders dragen meer.",
+   "cue": "Breng je ellebogen dichter bij je lichaam."
+  },
+  "elbows_drop": {
+   "what": "Je ellebogen zakken",
+   "why": "Het wordt een gewone roeibeweging.",
+   "cue": "Houd je ellebogen op schouderhoogte."
+  },
+  "elbow_bends": {
+   "what": "De hoek van je ellebogen verandert",
+   "why": "Je armen nemen het werk over.",
+   "cue": "Houd je ellebogen even ver gebogen."
+  },
+  "elbow_drifts": {
+   "what": "Je bovenarmen bewegen",
+   "why": "Je schouders nemen het werk over.",
+   "cue": "Houd je bovenarmen stil."
+  },
+  "arm_leaves_pad": {
+   "what": "Je bovenarm komt los van het kussen",
+   "why": "Je schouder en rug helpen mee.",
+   "cue": "Druk je bovenarm in het kussen."
+  },
+  "arms_bend": {
+   "what": "Je armen buigen",
+   "why": "Je biceps trekt in plaats van je monnikskapspier.",
+   "cue": "Houd je armen recht."
+  },
+  "shrugs": {
+   "what": "Je trekt je schouders op",
+   "why": "Je nekspieren nemen het over.",
+   "cue": "Trek je schouders omlaag, weg van je oren."
+  },
+  "above_shoulder": {
+   "what": "Je tilt boven schouderhoogte",
+   "why": "Er is minder ruimte in het schoudergewricht.",
+   "cue": "Stop op schouderhoogte."
+  },
+  "hand_above_elbow": {
+   "what": "Je handen zijn hoger dan je ellebogen",
+   "why": "De last gaat naar de voorkant van je schouders.",
+   "cue": "Laat je ellebogen leiden."
+  },
+  "shoulder_too_deep": {
+   "what": "Je gaat te diep",
+   "why": "De voorkant van je schouder rekt te ver.",
+   "cue": "Ga niet zo laag."
+  },
+  "arms_too_far_back": {
+   "what": "Je armen gaan te ver naar achteren",
+   "why": "De voorkant van je schouder rekt te ver.",
+   "cue": "Stop op schouderhoogte."
+  },
+  "uneven_arms": {
+   "what": "Je armen bewegen niet gelijk",
+   "why": "Eén kant doet meer werk.",
+   "cue": "Beweeg beide armen samen."
+  },
+  "support_arm_bends": {
+   "what": "Je steunarm buigt",
+   "why": "Het wordt een gewone push-up.",
+   "cue": "Strek je andere arm."
+  },
+  "hands_too_far_up": {
+   "what": "Je handen staan te ver naar voren",
+   "why": "Je schouders en polsen worden belast.",
+   "cue": "Zet je handen onder je borst."
+  },
+  "hands_too_narrow": {
+   "what": "Je handen staan te dicht bij elkaar",
+   "why": "Je polsen en ellebogen worden belast.",
+   "cue": "Zet je handen op schouderbreedte."
+  },
+  "shoulders_behind_hands": {
+   "what": "Je schouders zijn niet boven je handen",
+   "why": "Je schouders verliezen de last.",
+   "cue": "Breng je schouders boven je handen."
+  },
+  "pulls_too_high": {
+   "what": "Je trekt te hoog",
+   "why": "Je nek en armen werken in plaats van je rug.",
+   "cue": "Trek je ellebogen naar je heupen."
+  },
+  "bar_too_high": {
+   "what": "De stang komt te hoog neer",
+   "why": "De voorkant van je schouders wordt belast.",
+   "cue": "Laat de stang naar je onderste borst zakken."
+  },
+  "bar_drifts": {
+   "what": "Het gewicht gaat van je lichaam weg",
+   "why": "De last op rug en schouders groeit.",
+   "cue": "Houd het gewicht dicht bij je lichaam."
+  },
+  "behind_neck": {
+   "what": "Je trekt achter je nek",
+   "why": "Je schouders en nek lopen risico.",
+   "cue": "Trek naar je bovenste borst, voor je."
+  },
+  "arms_swing": {
+   "what": "Je zwaait met je armen",
+   "why": "Je armen geven vaart en je buik rust.",
+   "cue": "Houd je armen stil."
+  },
+  "arms_only": {
+   "what": "Alleen je armen bewegen",
+   "why": "Je schuine buikspieren werken niet.",
+   "cue": "Draai ook je schouders."
+  },
+  "rotation_missing": {
+   "what": "Je maakt de draai niet af",
+   "why": "Een deel van de schouder werkt niet.",
+   "cue": "Draai je handen helemaal."
+  },
+  "rolls_shoulders": {
+   "what": "Je rolt je schouders",
+   "why": "Het gewricht schuurt zonder nut.",
+   "cue": "Til recht omhoog."
+  },
+  "shoulders_forward": {
+   "what": "Je schouders vallen naar voren",
+   "why": "Borst en bovenrug verliezen spanning.",
+   "cue": "Til je borst op en houd je schouders naar achteren."
+  },
+  "wrist_bends": {
+   "what": "Je polsen knikken naar achteren",
+   "why": "Je polsen worden belast.",
+   "cue": "Houd je polsen recht."
+  },
+  "forearm_tilts": {
+   "what": "Je ellebogen zijn niet onder je polsen",
+   "why": "De last trekt ellebogen en schouders opzij.",
+   "cue": "Houd je ellebogen onder je polsen."
+  },
+  "forearm_lifts": {
+   "what": "Je onderarm komt omhoog",
+   "why": "Je bovenarm helpt mee.",
+   "cue": "Houd je onderarm neer."
+  },
+  "hands_touch_floor": {
+   "what": "Je handen raken de vloer",
+   "why": "De spieren kunnen rusten.",
+   "cue": "Houd je handen van de vloer."
+  },
+  "weights_clash": {
+   "what": "De dumbbells botsen",
+   "why": "Je kunt de controle verliezen.",
+   "cue": "Stop net voor ze elkaar raken."
+  },
+  "weak_pinch": {
+   "what": "Je houdt vast met je handpalm",
+   "why": "Je vingers en duim werken niet.",
+   "cue": "Knijp met je vingertoppen en gebruik alle vingers."
+  },
+  "neck_off_line": {
+   "what": "Je hoofd is niet in lijn",
+   "why": "Je nek wordt belast.",
+   "cue": "Houd je nek lang, in lijn met je rug."
+  },
+  "pulls_neck": {
+   "what": "Je trekt aan je nek",
+   "why": "Je nek wordt belast.",
+   "cue": "Laat ruimte tussen kin en borst."
+  },
+  "knees_cave": {
+   "what": "Je knieën vallen naar binnen",
+   "why": "Het kniegewricht wordt van opzij belast.",
+   "cue": "Duw je knieën naar buiten, in lijn met je tenen."
+  },
+  "knee_caves": {
+   "what": "Je knie valt naar binnen",
+   "why": "Het kniegewricht wordt van opzij belast.",
+   "cue": "Houd je knie in lijn met je tenen."
+  },
+  "knees_past_toes": {
+   "what": "Je knieën zijn te ver naar voren",
+   "why": "De voorkant van je knieën krijgt meer druk.",
+   "cue": "Zet je voeten iets naar voren."
+  },
+  "knee_locks": {
+   "what": "Je zet je knieën op slot",
+   "why": "De last gaat van de spieren naar het gewricht.",
+   "cue": "Houd je knieën licht gebogen."
+  },
+  "knee_angle_changes": {
+   "what": "Je knieën buigen te veel",
+   "why": "Het wordt een squat.",
+   "cue": "Houd je knieën stil en duw je heupen naar achteren."
+  },
+  "knees_bend": {
+   "what": "Je knieën buigen",
+   "why": "Je bovenbenen nemen het werk over.",
+   "cue": "Houd je benen recht."
+  },
+  "support_leg_bends": {
+   "what": "Je andere been buigt",
+   "why": "Je verliest de rek en je evenwicht.",
+   "cue": "Houd je andere been recht."
+  },
+  "heels_lift": {
+   "what": "Je hielen komen omhoog",
+   "why": "Je kantelt naar voren en je knieën dragen de last.",
+   "cue": "Druk je hielen in de vloer."
+  },
+  "stiff_landing": {
+   "what": "Je landt met stijve benen",
+   "why": "Je gewrichten vangen de klap op.",
+   "cue": "Buig je knieën en land zacht."
+  },
+  "step_length_off": {
+   "what": "Je staplengte klopt niet",
+   "why": "Een korte stap belast de knie, een lange de lies.",
+   "cue": "Pas je stap aan."
+  },
+  "stance_too_wide": {
+   "what": "Je voeten staan te ver uit elkaar",
+   "why": "Je liezen en heupen worden belast.",
+   "cue": "Zet je voeten iets dichter bij elkaar."
+  },
+  "kicks_too_big": {
+   "what": "Je trapt te groot",
+   "why": "Je onderrug begint te bewegen.",
+   "cue": "Maak kleinere trappen."
+  },
+  "hips_far_from_bench": {
+   "what": "Je heupen gaan van de bank weg",
+   "why": "Je schouders worden verder naar achteren gedwongen.",
+   "cue": "Blijf dicht bij de bank."
+  },
+  "no_hip_curl": {
+   "what": "Alleen je benen bewegen",
+   "why": "Je heupspieren doen het werk van je buik.",
+   "cue": "Rol je heupen bovenaan op."
+  },
+  "step_too_crossed": {
+   "what": "Je kruist je been te ver",
+   "why": "Je knie en heup verdraaien.",
+   "cue": "Kruis iets minder."
+  },
+  "feet_too_early": {
+   "what": "Je voeten bewegen te vroeg",
+   "why": "Het gewicht komt op je schouders voor je armen klaar zijn.",
+   "cue": "Duw eerst omhoog, verplaats dan je voeten."
+  },
+  "lifts_with_back": {
+   "what": "Je tilt met je rug",
+   "why": "Je onderrug wordt plotseling belast.",
+   "cue": "Buig je knieën en til met je benen."
+  },
+  "too_heavy": {
+   "what": "Het gewicht is te zwaar",
+   "why": "De pees aan de buitenkant van je elleboog wordt belast.",
+   "cue": "Kies een lichter gewicht."
+  }
+ },
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kniel op een mat en zet je handen iets breder dan je schouders neer, vingers naar voren.",
+    "Loop met je handen naar voren tot hoofd, rug, heupen en knieën één lijn vormen.",
+    "Span je buik en billen aan. Je heupen blijven open en gaan niet naar achteren."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw borst tussen uw handen zakken, waarbij uw bovenarmen ongeveer 45-60 graden van uw lichaam verwijderd zijn.",
+    "Stop wanneer je borst een paar centimeter van de vloer verwijderd is.",
+    "Duw de vloer weg en kom met borst en heupen tegelijk omhoog."
+   ],
+   "good": "Je borst komt heel dicht bij de grond en je armen strekken zich bovenaan.",
+   "safety": "Steun op het zachte deel net boven je knieschijven, niet op de knieschijven zelf.",
+   "easier": "Doe het staand met je handen tegen een muur of op een aanrecht.",
+   "harder": "Zak in 3-4 seconden of begin met een paar gewone push-ups."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Zet je handen iets breder dan je schouders neer, vingers naar voren.",
+    "Houd uw voeten bij elkaar of op heupbreedte van elkaar, op uw tenen.",
+    "Span je buik- en bilspieren aan zodat hoofd, rug, heupen en hielen één lijn vormen."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw borst tussen uw handen zakken, waarbij uw bovenarmen ongeveer 45-60 graden van uw lichaam verwijderd zijn.",
+    "Stop wanneer je borst een paar centimeter van de vloer verwijderd is.",
+    "Duw de vloer weg en sta in één stuk op, zonder uw ellebogen recht te klappen."
+   ],
+   "good": "Je borst komt heel dicht bij de grond en je armen strekken zich bovenaan.",
+   "safety": "Ellebogen die recht opzij wijzen, belasten je schouders meer.",
+   "easier": "Leg je handen op een bankje of doe het op je knieën.",
+   "harder": "Laat u langzamer zakken of breng uw voeten omhoog."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Plaats uw handen ongeveer één hand breder dan uw schouders, met de vingers naar voren.",
+    "Houd uw voeten bij elkaar of op heupbreedte van elkaar, op uw tenen.",
+    "Span je buik- en bilspieren aan zodat hoofd, rug, heupen en hielen één lijn vormen."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw borst tussen uw handen zakken, waarbij uw bovenarmen ongeveer 45-60 graden van uw lichaam verwijderd zijn.",
+    "Stop wanneer je borst een paar centimeter van de vloer verwijderd is.",
+    "Duw de vloer weg en sta in één stuk op, zonder uw ellebogen recht te klappen."
+   ],
+   "good": "Je borst komt heel dicht bij de grond en je armen strekken zich bovenaan.",
+   "safety": "Ellebogen die recht opzij wijzen, belasten je schouders meer.",
+   "easier": "Leg je handen op een bankje of doe het op je knieën.",
+   "harder": "Laat u langzamer zakken of breng uw voeten omhoog."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Plaats uw handen onder het midden van uw borst, waarbij duimen en wijsvingers elkaar raken.",
+    "Houd uw lichaam recht van top tot teen.",
+    "Als uw polsen pijn doen, beweeg uw handen dan een paar centimeter uit elkaar."
+   ],
+   "steps": [
+    "Laat jezelf zakken met je ellebogen dicht bij je lichaam en naar achteren gericht.",
+    "Stop wanneer uw borst dichtbij uw handen is.",
+    "Duw de vloer weg en strek je armen."
+   ],
+   "good": "Je borst komt dicht bij je handen en je armen strekken zich bovenaan.",
+   "safety": "Doen je polsen of ellebogen pijn, doe dan een push-up met je handen onder je schouders.",
+   "easier": "Doe het op je knieën of met je handen op een bankje.",
+   "harder": "Houd de onderste positie 1-2 seconden vast."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Zet uw voeten op een stabiele ondergrond die niet kan wegglijden, om te beginnen 20-40 cm hoog.",
+    "Plaats uw handen iets breder dan uw schouders.",
+    "Span je buik- en bilspieren aan en houd je nek lang."
+   ],
+   "steps": [
+    "Laat jezelf zakken met je bovenarmen in een hoek van ongeveer 45 graden van je lichaam.",
+    "Stop wanneer je borst bijna op de grond is. Je borst gaat eerst, niet je gezicht.",
+    "Houd je lichaam recht en duw omhoog."
+   ],
+   "good": "Je borst bevindt zich onderaan dichtbij de vloer en je armen zijn bovenaan recht.",
+   "safety": "Hoe hoger je voeten, hoe meer last op je schouders. Stop als je duizelig wordt.",
+   "easier": "Doe push-ups op de vlakke vloer.",
+   "harder": "Zet uw voeten hoger of draag een beladen rugzak."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Plaats uw handen ongeveer twee keer zo breed als uw schouders.",
+    "Draai uw vingers iets naar buiten.",
+    "Begin met uw voeten wijd uit elkaar en breng ze naar elkaar toe naarmate uw evenwicht verbetert."
+   ],
+   "steps": [
+    "Verplaats uw gewicht over één hand en buig die elleboog om uzelf te laten zakken.",
+    "Houd de andere arm recht; het ondersteunt je alleen.",
+    "Duw terug naar het midden en wissel dan van kant."
+   ],
+   "good": "Je borst komt dicht bij de werkende hand terwijl de andere arm recht blijft.",
+   "safety": "Houd de werkende bovenarm minder dan 80 graden van je lichaam om je schouder te beschermen.",
+   "easier": "Beheers eerst brede push-ups of leg je handen op een bankje.",
+   "harder": "Ondersteun uzelf alleen met de vingertoppen van de gestrekte arm."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Ga op je rug liggen, knieën gebogen, voeten plat op de grond.",
+    "Breng de dumbbells met behulp van je dijen naast je borst.",
+    "Trek uw schouderbladen naar achteren en naar beneden."
+   ],
+   "steps": [
+    "Duw de dumbbells omhoog boven je borst.",
+    "Laat ze met je bovenarmen ongeveer 45 graden van je lichaam zakken.",
+    "Laat de achterkant van je bovenarmen de grond lichtjes raken, pauzeer een halve seconde en duw het gewicht weer omhoog."
+   ],
+   "good": "Je bovenarmen raken onderaan de grond en bovenaan zijn je armen recht.",
+   "safety": "Raak de vloer niet hard met je ellebogen. Breng de dumbbells na de set naar je borst en rol op je zij om op te staan.",
+   "easier": "Gebruik een lichter gewicht of duw met één arm tegelijk.",
+   "harder": "Pauzeer onderaan 2 seconden."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Vanuit een push-uppositie loop je met je voeten richting je handen en til je je heupen zo hoog mogelijk op.",
+    "Plaats uw handen iets breder dan uw schouders.",
+    "Plaats uw gewicht op uw handen. Buig uw knieën een beetje als de achterkant van uw benen strak aanvoelt."
+   ],
+   "steps": [
+    "Buig uw ellebogen en laat uw hoofd zakken tot een punt iets voor uw handen.",
+    "Stop wanneer je hoofd dichtbij de grond is.",
+    "Duw de vloer weg en stuur je heupen weer omhoog."
+   ],
+   "good": "Je hoofd bevindt zich een paar centimeter van de vloer en je heupen blijven de hele tijd hoog.",
+   "safety": "Laat geen gewicht op je nek rusten. Vermijd houdingen met je hoofd omlaag bij glaucoom of hoge bloeddruk die niet onder controle is.",
+   "easier": "Plaats uw handen op een bankje of zet uw voeten verder weg.",
+   "harder": "Zet je voeten op een stoel."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Ga met je gezicht naar beneden liggen met je voetzolen tegen een muur.",
+    "Plaats uw handen naast uw schouders.",
+    "Laat vrije ruimte voor je en aan beide kanten vrij."
+   ],
+   "steps": [
+    "Duw jezelf omhoog in een push-uppositie en plaats vervolgens één voet op de muur.",
+    "Neem kleine stapjes: je voeten gaan omhoog terwijl je handen richting de muur bewegen.",
+    "Stop waar je je rug nog recht kunt houden en kom dan met dezelfde kleine stapjes naar beneden."
+   ],
+   "good": "Het hoogste punt dat je kunt bereiken zonder de controle te verliezen.",
+   "safety": "Dit is een oefening met je hoofd omlaag. Doe haar niet bij bloeddruk die niet onder controle is, glaucoom, duizeligheid of schouderpijn.",
+   "easier": "Stop wanneer uw lichaam zich in een hoek van 45 graden bevindt.",
+   "harder": "Ga dichterbij totdat je borst 5-10 cm van de muur verwijderd is en houd vast."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Leg je onderarmen op de grond, de ellebogen op schouderbreedte uit elkaar.",
+    "Til je heupen op zodat je lichaam een omgekeerde V vormt.",
+    "Ontspan je nek."
+   ],
+   "steps": [
+    "Beweeg je lichaam naar voren totdat je schouders je ellebogen passeren.",
+    "Stop wanneer uw kin dichtbij uw handen is.",
+    "Druk je onderarmen in de vloer en stuur je heupen naar achteren en omhoog."
+   ],
+   "good": "Aan de voorkant passeren je schouders je ellebogen; aan de achterkant is je lichaam lang.",
+   "safety": "Doen je schouders pijn, ga dan minder ver naar voren.",
+   "easier": "Voer korte voorwaartse en achterwaartse slides uit op een onderarmplank.",
+   "harder": "Plaats uw voeten dichter bij uw handen."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Sta rechtop met uw knieën licht gebogen.",
+    "Houd de dumbbells naast je dijen, met de ellebogen licht gebogen.",
+    "Span uw buik aan en houd uw schouders weg van uw oren."
+   ],
+   "steps": [
+    "Hef uw armen zijwaarts, maar ongeveer 30 graden voor uw lichaam.",
+    "Leid met je ellebogen; uw handen blijven op dezelfde hoogte of iets lager.",
+    "Stop op schouderhoogte en laat langzaam zakken."
+   ],
+   "good": "Je armen zijn ongeveer ter hoogte van de vloer bovenaan.",
+   "safety": "Draai je duimen bovenaan niet naar de vloer. Doet het pijn, stop dan lager.",
+   "easier": "Gebruik één arm en houd met de andere hand iets vast.",
+   "harder": "Pauzeer bovenaan 1 seconde."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Ga rechtop staan met uw voeten op heupbreedte uit elkaar.",
+    "Houd de dumbbells voor je dijen.",
+    "Span uw buik aan en buig uw ellebogen lichtjes."
+   ],
+   "steps": [
+    "Hef één arm naar voren alsof u naar de muur voor u reikt.",
+    "Pauzeer kort op schouderhoogte.",
+    "Laat het langzaam zakken en wissel dan van arm."
+   ],
+   "good": "Je arm bevindt zich bovenaan ter hoogte van de vloer.",
+   "safety": "Voel je iets knellen in je schouder, draai je handpalm dan naar binnen en stop lager.",
+   "easier": "Buig uw elleboog iets meer of gebruik een lichter gewicht.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "home.superman": {
+   "setup": [
+    "Ga met je gezicht naar beneden liggen met je armen naar voren gestrekt, de handpalmen naar elkaar gericht.",
+    "Houd uw voorhoofd dicht bij de grond en uw nek lang.",
+    "Span je buik een beetje aan."
+   ],
+   "steps": [
+    "Til je armen en benen een paar centimeter tegelijk op.",
+    "Span je bilspieren aan en houd ze 1-3 seconden vast.",
+    "Laat langzaam zakken."
+   ],
+   "good": "Je bovenborst en dijen komen iets van de vloer af. Hoogte is niet het doel.",
+   "safety": "Stop als je rugpijn erger wordt. Ga tijdens een zwangerschap niet op je buik liggen.",
+   "easier": "Houd uw armen langs uw lichaam of til één arm en het andere been op.",
+   "harder": "Strek uw armen eerst naar de zijkanten en strek ze vervolgens naar voren."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Ga met je gezicht naar beneden liggen met je voorhoofd vlakbij de vloer.",
+    "Strek je armen naar voren.",
+    "Trek uw schouderbladen voorzichtig naar achteren en naar beneden."
+   ],
+   "steps": [
+    "Til je handen een paar centimeter van de vloer.",
+    "Houd je armen gestrekt en maak een brede boog totdat je handen je heupen bereiken.",
+    "Keer terug op dezelfde manier zonder de vloer te raken."
+   ],
+   "good": "Je handen bevinden zich aan de ene kant voor je hoofd en aan de andere kant naast je heupen.",
+   "safety": "Blijft je schouder haken, maak de boog dan kleiner.",
+   "easier": "Laat uw voorhoofd op een handdoek rusten en raak na elke halve boog de vloer aan.",
+   "harder": "Houd in elke hand een klein flesje water."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Controleer of het deurkozijn stevig en droog is.",
+    "Houd beide zijden van het frame op borsthoogte en plaats uw voeten er dichtbij.",
+    "Leun achterover totdat je armen gestrekt zijn, je lichaam op één lijn."
+   ],
+   "steps": [
+    "Trek eerst je schouderbladen naar elkaar toe.",
+    "Trek uw ellebogen naar achteren en breng uw borst naar het frame.",
+    "Pauzeer een seconde en leun dan langzaam achterover totdat je armen gestrekt zijn."
+   ],
+   "good": "Je borst komt dicht bij het frame; aan de achterkant zijn je armen recht.",
+   "safety": "Gebruik geen los kozijn, glazen deur of gladde vloer.",
+   "easier": "Ga rechtop staan.",
+   "harder": "Beweeg uw voeten naar voren of trek met één arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Plaats een stang op heuphoogte en controleer of deze niet kan bewegen.",
+    "Ga eronder liggen en houd hem iets breder dan je schouders.",
+    "Zet je hielen op de grond, span je bilspieren aan en maak je lichaam recht."
+   ],
+   "steps": [
+    "Begin door je schouderbladen naar achteren te trekken.",
+    "Trek je onderborst naar de stang, bovenarmen ongeveer 45 graden van je lichaam.",
+    "Pauzeer even bovenaan en laat dan zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je borst raakt de stang of komt er heel dichtbij.",
+   "safety": "Gebruik je thuis een tafel, controleer dan of die niet kan kantelen.",
+   "easier": "Leg de lat hoger of buig je knieën.",
+   "harder": "Zet je voeten op een bankje."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Ga met je gezicht naar beneden liggen met je armen naar voren gestrekt.",
+    "Trek je buik iets naar binnen.",
+    "Houd uw voorhoofd dicht bij de vloer."
+   ],
+   "steps": [
+    "Til uw borst een paar centimeter op.",
+    "Veeg je armen naar de zijkanten en naar beneden naar je heupen.",
+    "Buig je ellebogen, houd je handen dicht bij je lichaam en reik weer naar voren."
+   ],
+   "good": "Je armen zijn vooraan volledig gestrekt en reiken aan de achterkant tot je heupen.",
+   "safety": "Doen je schouders of rug pijn, laat je borst dan op de vloer.",
+   "easier": "Beweeg één arm tegelijk.",
+   "harder": "Houd elke eindpositie 2 seconden vast."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Plaats uw voeten op schouderbreedte uit elkaar, met uw tenen iets naar buiten gedraaid.",
+    "Strek je armen naar voren voor je evenwicht.",
+    "Span je maag aan en kijk vooruit."
+   ],
+   "steps": [
+    "Buig heupen en knieën naar elkaar toe en ga tussen je voeten zitten. Je knieën volgen de richting van je tenen.",
+    "Zak zo ver als je hielen op de vloer blijven en je rug recht blijft.",
+    "Duw de vloer met uw hele voet weg. Borst en heupen komen samen omhoog."
+   ],
+   "good": "Je dijen zijn bijna gelijk met de vloer, of zo diep als je kunt gaan zonder je hielen op te tillen of je onderrug rond te maken.",
+   "safety": "Als je knieën pijn doen, ga dan minder diep en beweeg langzamer.",
+   "easier": "Ga op een stoel zitten en sta weer op.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Leun met je rug tegen een muur met je voeten ongeveer een halve meter ervoor.",
+    "Plaats uw voeten op heupbreedte uit elkaar.",
+    "Houd je rug en hoofd tegen de muur."
+   ],
+   "steps": [
+    "Schuif langs de muur naar beneden.",
+    "Stop wanneer je knieën ongeveer 90 graden zijn, recht boven je enkels.",
+    "Houd je hielen naar beneden en je handen van je dijen, en houd vast."
+   ],
+   "good": "Je dijen zijn gelijk met de vloer. Begin met 20-30 seconden.",
+   "safety": "Je adem inhouden verhoogt je bloeddruk, dus blijf ademen. Doen je knieën pijn, blijf dan hoger.",
+   "easier": "Houd een hogere positie vast, knieën op 110-120 graden.",
+   "harder": "Houd langer vast of plaats een gewicht op uw dijen."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Ga met je voeten tussen heup- en schouderbreedte staan.",
+    "Draag schoenen en gebruik een vloer die niet glad is.",
+    "Houd uw borst omhoog en uw maag strak."
+   ],
+   "steps": [
+    "Duw je heupen naar achteren en lager tot een halve hurkzit of iets dieper.",
+    "Spring door je heupen, knieën en enkels naar elkaar toe te strekken.",
+    "Land zachtjes op het midden van je voeten, buig je knieën en duw je heupen naar achteren om de landing op te vangen."
+   ],
+   "good": "Elke landing is stil en evenwichtig, waarbij beide voeten samen de vloer raken.",
+   "safety": "Stop de set als je landingen slechter worden. Squat zonder te springen bij knie- of enkelpijn en tijdens een zwangerschap.",
+   "easier": "Sta snel op zonder te springen.",
+   "harder": "Spring hoger, maar alleen zolang je landingen schoon blijven."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Ga met je voeten op heupbreedte uit elkaar staan.",
+    "Houd uw borst omhoog en uw heupen naar voren gericht.",
+    "Houd iets lichtjes vast als dat nodig is."
+   ],
+   "steps": [
+    "Zet een voet naar achteren en iets gekruist achter u, zonder uw heupen te draaien.",
+    "Houd het grootste deel van uw gewicht op de voorste voet en laat deze recht naar beneden zakken.",
+    "Duw door de voorste hiel om terug te keren."
+   ],
+   "good": "Je voorste dij ligt bijna op gelijke hoogte met de vloer en je achterste knie bevindt zich er dichtbij.",
+   "safety": "Doet je knie of heup pijn, dan is een gewone lunge naar achteren een betere keuze.",
+   "easier": "Minder oversteken en minder laten zakken.",
+   "harder": "Houd halters vast."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Ga met je voeten op heupbreedte uit elkaar staan, met de tenen naar voren gericht.",
+    "Houd je borst omhoog.",
+    "Laat voldoende ruimte aan uw zijde vrij."
+   ],
+   "steps": [
+    "Zet een brede stap opzij.",
+    "Duw je heupen naar achteren en buig die knie terwijl het andere been recht blijft.",
+    "Zet de voet waarop u hebt gestapt af en keer terug naar het midden."
+   ],
+   "good": "Het scheenbeen van je werkbeen is bijna verticaal en beide hielen staan op de grond.",
+   "safety": "Voel je trekken aan de binnenkant van je bovenbeen, maak dan een kleinere stap.",
+   "easier": "Laat minder zakken of houd een steun vast.",
+   "harder": "Houd een gewicht voor je borst."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Ga op je rug liggen met je knieën gebogen.",
+    "Plaats uw voeten op heupbreedte uit elkaar, uw hielen dicht bij uw bilspieren.",
+    "Span je buik iets aan en breng je onderrug dicht bij de grond."
+   ],
+   "steps": [
+    "Duw door je hielen en til je heupen op.",
+    "Stop wanneer schouders, heupen en knieën één lijn vormen.",
+    "Span uw bilspieren gedurende 1-2 seconden aan en laat ze langzaam zakken."
+   ],
+   "good": "Schouders, heupen en knieën liggen op één lijn. Hoger gaan belast alleen je onderrug.",
+   "safety": "Krijg je kramp achter in je bovenbenen, zet je hielen dan iets dichter bij je billen.",
+   "easier": "Maak de beweging korter.",
+   "harder": "Gebruik één been of plaats een gewicht op uw heupen."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Ga op de rand van een stevige bank zitten die niet kan wegglijden, met uw handen naast uw heupen.",
+    "Buig je knieën, zet je voeten plat op de grond en beweeg je heupen vlak voor de bank.",
+    "Houd uw schouders weg van uw oren."
+   ],
+   "steps": [
+    "Buig uw ellebogen naar achteren en laat uw rug dicht bij de bank zakken.",
+    "Stop in een ellebooghoek van maximaal 90 graden, voordat uw schouders gestrekt aanvoelen.",
+    "Druk met uw handen naar beneden en strek uw armen."
+   ],
+   "good": "Je ellebogen buigen maximaal 90 graden. Een strekkend gevoel in de schouder is de limiet.",
+   "safety": "Deze oefening brengt je schouder tot het einde van zijn bereik. Doe haar niet als je schouderpijn hebt of je schouder ooit uit de kom was; diamond push-ups zijn de veiligere keuze.",
+   "easier": "Doe diamanten push-ups op je knieën.",
+   "harder": "Ga niet dieper. Ga verder met diamanten push-ups of dips op parallelle staven."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Duw een stoel tegen een muur zodat deze niet kan verschuiven.",
+    "Plaats uw handen op de rand van de stoel, op schouderbreedte uit elkaar.",
+    "Zet je voeten naar achteren en maak je lichaam recht."
+   ],
+   "steps": [
+    "Laat jezelf zakken met je ellebogen dicht bij je lichaam.",
+    "Stop wanneer uw borst dichtbij de stoel is.",
+    "Duw weg en strek uw armen."
+   ],
+   "good": "Je borst is heel dicht bij de stoel.",
+   "safety": "Gebruik geen stoel met wielen, geen klapstoel en geen heel lichte stoel.",
+   "easier": "Gebruik een hoger oppervlak, zoals een aanrecht of een muur.",
+   "harder": "Gebruik een lager oppervlak of de vloer."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Sta rechtop en houd de dumbbells langs uw lichaam.",
+    "Houd uw ellebogen naast uw lichaam.",
+    "Houd uw polsen recht en uw buik strak."
+   ],
+   "steps": [
+    "Houd je ellebogen stil en krul de dumbbells omhoog, waarbij je je handpalmen naar boven draait.",
+    "Span de spier kort aan als uw onderarmen bijna verticaal zijn.",
+    "Laat langzaam zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je armen zijn onderaan recht en de dumbbells zitten bovenaan voor je schouders.",
+   "safety": "Doen je polsen pijn, houd je handpalmen dan naar elkaar toe.",
+   "easier": "Doe het zittend of met één arm tegelijk.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Sta rechtop met je handpalmen naar je lichaam gericht.",
+    "Houd uw ellebogen naast uw lichaam.",
+    "Houd uw schouders naar beneden en naar achteren."
+   ],
+   "steps": [
+    "Til de dumbbells voor je schouders op zonder je handpalmen te draaien.",
+    "Pauzeer kort.",
+    "Laat langzaam zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je armen zijn onderaan recht en de dumbbells zitten bovenaan voor je schouders.",
+   "easier": "Gebruik één arm tegelijk.",
+   "harder": "Pauzeer bovenaan 1 seconde."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Ga op je rug liggen en druk je onderrug in de vloer.",
+    "Til je knieën op tot 90 graden.",
+    "Plaats uw vingertoppen naast uw hoofd zonder eraan te trekken."
+   ],
+   "steps": [
+    "Breng één knie naar je borst terwijl het andere been gestrekt is.",
+    "Draai je bovenlichaam en breng de tegenoverliggende schouder richting de knie.",
+    "Pauzeer 1 seconde en wissel langzaam van kant."
+   ],
+   "good": "Je schouderblad komt los van de vloer en het andere been is recht.",
+   "safety": "Komt je onderrug van de vloer, strek je been dan hoger uit.",
+   "easier": "Tik tussen de herhalingen door met je tenen op de grond.",
+   "harder": "Strek uw been dichter bij de vloer."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Ga op je rug liggen met je armen langs je lichaam.",
+    "Druk je onderrug in de vloer.",
+    "Houd uw benen bij elkaar en buig uw knieën lichtjes."
+   ],
+   "steps": [
+    "Hef je benen totdat ze recht naar boven wijzen.",
+    "Laat ze langzaam zakken terwijl je onderrug op de grond blijft.",
+    "Stop voordat je onderrug begint op te tillen en til vervolgens je benen weer op."
+   ],
+   "good": "Het laagste punt is net voordat je onderrug omhoog komt. Je benen hoeven de grond niet te raken.",
+   "safety": "Doe het bij rugpijn met gebogen knieën.",
+   "easier": "Buig uw knieën tot 90 graden of gebruik één been tegelijk.",
+   "harder": "Laat het verder zakken en pauzeer 1 seconde onderaan."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Ga op je rug liggen en druk je onderrug in de vloer.",
+    "Plaats uw handen langs uw lichaam.",
+    "Til beide benen 15-30 cm van de vloer."
+   ],
+   "steps": [
+    "Houd je benen gestrekt en maak kleine trapjes, het ene been na het andere.",
+    "Houd bij elke trap uw onderrug op de grond.",
+    "Wanneer het begint te stijgen, til je je benen hoger op of beëindig je de set."
+   ],
+   "good": "Werk voor tijd of een aantal kicks. De set eindigt wanneer je onderrug omhoog komt.",
+   "safety": "Houd je benen bij rugpijn hoger.",
+   "easier": "Buig je knieën of til je benen op tot 45 graden.",
+   "harder": "Houd uw benen dichter bij de vloer."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ga in een push-uppositie staan met je schouders boven je polsen.",
+    "Span uw buik aan en houd uw heupen op gelijke hoogte met uw schouders.",
+    "Druk met je handen de vloer weg."
+   ],
+   "steps": [
+    "Trek één knie naar je borst.",
+    "Wissel van been en trek de andere knie naar binnen.",
+    "Ga alleen sneller als je heupen stil blijven."
+   ],
+   "good": "Je knie komt onder je borst en je heupen blijven op dezelfde hoogte.",
+   "safety": "Doen je polsen pijn, zet je handen dan op een bank.",
+   "easier": "Stap langzaam of steek uw handen omhoog.",
+   "harder": "Trek uw knie naar de tegenovergestelde elleboog."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ga in een push-up- of onderarmplankpositie staan.",
+    "Houd uw schouders boven uw handen of ellebogen.",
+    "Breng uw voeten bij elkaar en span uw buik- en bilspieren aan."
+   ],
+   "steps": [
+    "Spring met je voeten uit elkaar, iets breder dan je schouders.",
+    "Laat ze zachtjes weer tegen elkaar springen.",
+    "Houd je heupen en schouders stil."
+   ],
+   "good": "Je voeten gaan open en dicht terwijl je heupen stil blijven.",
+   "safety": "Wil je de klap van het springen vermijden, zet je voeten dan één voor één naar buiten.",
+   "easier": "Stap uit en in in plaats van te springen.",
+   "harder": "Doe het in een onderarmplank."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Ga op de bank liggen met je ogen onder de bar en je voeten stevig op de grond.",
+    "Houd de stang iets breder dan je schouders met je duimen eromheen. Aan de onderkant moeten je onderarmen verticaal zijn.",
+    "Trek je schouderbladen naar achteren en naar beneden en houd je heupen op de bank."
+   ],
+   "steps": [
+    "Haal de stang uit het rek en houd hem boven je schouders.",
+    "Laat het naar je onderborst zakken met je bovenarmen ongeveer 45-70 graden van je lichaam.",
+    "Raak uw borst lichtjes aan en duw de stang omhoog en iets naar achteren, zonder te stuiteren."
+   ],
+   "good": "De stang raakt je borst licht aan en je armen zijn bovenaan recht.",
+   "safety": "Zet de veiligheidsstangen op borsthoogte of train met een partner. Doen je schouders pijn, pak de stang dan smaller vast.",
+   "easier": "Gebruik dumbbells of de borstpersmachine.",
+   "harder": "Pauzeer 1 seconde op je borst."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Ga op het uiteinde van een vlakke bank zitten met de dumbbells op je knieën.",
+    "Ga achterover liggen en help de dumbbells met je knieën omhoog.",
+    "Trek je schouderbladen naar achteren en naar beneden en houd je heupen op de bank."
+   ],
+   "steps": [
+    "Duw de dumbbells omhoog boven je borst.",
+    "Laat ze naast je borst zakken, bovenarmen ongeveer 45 graden van je lichaam en onderarmen verticaal.",
+    "Stop wanneer u een rek in uw borst voelt en duw vervolgens het gewicht omhoog."
+   ],
+   "good": "Onderaan zijn de dumbbells ter hoogte van je borst en bovenaan zijn je armen gestrekt.",
+   "safety": "Breng de dumbbells na de set naar je knieën en kom overeind. Laat ze niet naar de zijkant vallen.",
+   "easier": "Gebruik een lichter gewicht of één arm tegelijk.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Stel de bank in op 30-45 graden.",
+    "Houd de stang iets breder dan je schouders en druk je schouderbladen in de bank.",
+    "Houd uw voeten op de grond en uw heupen op de bank."
+   ],
+   "steps": [
+    "Breng de balk boven je borst.",
+    "Laat het zakken tot net onder je sleutelbeenderen, met de onderarmen verticaal.",
+    "Duw het omhoog langs hetzelfde pad."
+   ],
+   "good": "De balk raakt je bovenborst of komt heel dichtbij.",
+   "safety": "Gebruik veiligheidsstangen of train met een partner.",
+   "easier": "Gebruik dumbbells of maak de bank minder steil.",
+   "harder": "Pauzeer onderaan 1 seconde."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Stel de bank in op 30-45 graden.",
+    "Laat de dumbbells op je knieën rusten en gebruik je knieën om ze omhoog te helpen terwijl je achterover leunt.",
+    "Trek uw schouderbladen naar achteren en naar beneden."
+   ],
+   "steps": [
+    "Duw de dumbbells omhoog boven je borst.",
+    "Laat ze naast je borst zakken, bovenarmen ongeveer 45 graden van je lichaam en onderarmen verticaal.",
+    "Stop wanneer u een rek in uw borst voelt en duw vervolgens het gewicht omhoog."
+   ],
+   "good": "De dumbbells liggen ter hoogte van je bovenborst en je voelt daar rek.",
+   "safety": "Breng de dumbbells na de set naar je knieën en kom overeind. Laat ze niet naar de zijkant vallen.",
+   "easier": "Gebruik een lichter gewicht of één arm tegelijk.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Vergrendel uw benen stevig onder de kussens.",
+    "Houd de stang iets breder dan je schouders en trek je schouderbladen naar achteren.",
+    "Haal de stang met hulp van een partner uit het rek."
+   ],
+   "steps": [
+    "Laat de balk gecontroleerd naar je onderborst zakken.",
+    "Stop wanneer het uw borst licht raakt.",
+    "Duw hem omhoog tot hij boven je schouders is."
+   ],
+   "good": "De balk raakt je onderborst.",
+   "safety": "Als je de stang verliest, rolt hij naar je nek, dus doe dit nooit zonder partner. Vermijd houdingen met je hoofd omlaag bij hoge bloeddruk of glaucoom.",
+   "easier": "Gebruik dumbbells of de borstpersmachine.",
+   "harder": "Neem 3-4 seconden om de lat lager te leggen."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Ga op je rug liggen, voeten op de grond, schouderbladen in de bank gedrukt.",
+    "Houd lichte dumbbells boven je borst, met de handpalmen naar elkaar gericht.",
+    "Buig uw ellebogen lichtjes en behoud deze hoek."
+   ],
+   "steps": [
+    "Open je armen in een wijde boog naar de zijkanten.",
+    "Stop wanneer uw handen ter hoogte van uw borst zijn.",
+    "Breng ze terug langs dezelfde boog, alsof je een boom omhelst."
+   ],
+   "good": "Aan de onderkant zijn je handen ter hoogte van je borst of schouders. Ga niet lager.",
+   "safety": "Gebruik hier nooit zware gewichten. Voel je een scherpe rek in je schouder, maak de beweging dan korter.",
+   "easier": "Gebruik de pec-deckmachine of kabels.",
+   "harder": "Pauzeer onderaan 1 seconde."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Zet de katrollen op schouderhoogte of iets daarboven.",
+    "Doe een stap naar voren, één voet naar voren, en leun iets naar voren.",
+    "Houd uw borst omhoog en uw ellebogen licht gebogen."
+   ],
+   "steps": [
+    "Breng uw handen samen voor u in een wijde boog.",
+    "Span uw borstspieren gedurende 1 seconde aan.",
+    "Open langzaam totdat je armen ter hoogte van je schouders zijn."
+   ],
+   "good": "Je handen ontmoeten elkaar vooraan; aan de achterkant zijn je armen ter hoogte van je schouders.",
+   "safety": "Als de kabels je naar achteren trekken, is het gewicht te zwaar.",
+   "easier": "Gebruik een lichter gewicht of ga zitten.",
+   "harder": "Houd 2 seconden vast aan de voorkant."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Zet de katrollen hoog voor de onderste borstkas, op schouderhoogte voor de middelste borstkas of laag voor de bovenste borstkas.",
+    "Ga in het midden staan, doe een stap naar voren en leun iets naar voren vanuit de heupen.",
+    "Houd uw schouders naar beneden en uw ellebogen licht gebogen."
+   ],
+   "steps": [
+    "Breng uw handen samen voor uw lichaam.",
+    "Als het comfortabel aanvoelt, kruis dan uw polsen een beetje en span uw borst aan.",
+    "Open langzaam totdat je armen ter hoogte van je lichaam zijn."
+   ],
+   "good": "Je handen ontmoeten elkaar of kruisen elkaar lichtjes vooraan.",
+   "safety": "Doet de voorkant van je schouder pijn, kruis je handen dan niet.",
+   "easier": "Gebruik één arm tegelijk.",
+   "harder": "Houd de gekruiste positie gedurende 2 seconden vast."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Stel de stoel zo af dat de handgrepen zich op gelijke hoogte bevinden met het midden van uw borst.",
+    "Druk uw rug- en schouderbladen tegen het kussen en zet uw voeten op de grond.",
+    "Houd uw polsen in lijn met uw onderarmen."
+   ],
+   "steps": [
+    "Duw de handgrepen naar voren.",
+    "Pauzeer even wanneer je armen gestrekt zijn, zonder met je ellebogen te breken.",
+    "Keer langzaam terug totdat u een rek in uw borst voelt. Laat de gewichten niet slaan."
+   ],
+   "good": "Aan de achterkant zitten de handvatten dicht bij je borst; aan de voorkant zijn je armen recht.",
+   "safety": "Beginnen de handgrepen ver achter je borst, zet de beginpositie dan naar voren.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Duw met één arm of neem 4 seconden om terug te keren."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Stel de stoel zo in dat uw handen zich tussen borst- en schouderhoogte bevinden.",
+    "Druk uw rug tegen het kussen.",
+    "Buig uw ellebogen lichtjes en behoud deze hoek."
+   ],
+   "steps": [
+    "Breng de armen van de machine voor u samen.",
+    "Span uw borstspieren gedurende 1 seconde aan.",
+    "Open langzaam totdat u een comfortabele rek in uw borst voelt."
+   ],
+   "good": "De handgrepen ontmoeten elkaar aan de voorkant; aan de achterkant gaan je armen slechts een klein stukje langs je lichaam.",
+   "safety": "Kies een beginpositie die je schouders niet naar achteren dwingt.",
+   "easier": "Minder ver open.",
+   "harder": "Houd 2 seconden vast aan de voorkant."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Ga met je voeten op heupbreedte staan, de stang boven het midden van je voeten.",
+    "Buig op de heupen en houd de stang net buiten je benen.",
+    "Raak de balk aan met je schenen, til je borst op en maak je rug plat. Je schouders bevinden zich iets voor de stang."
+   ],
+   "steps": [
+    "Haal diep adem, span je buik aan en trek je armen strak tegen de stang.",
+    "Duw de vloer weg met je voeten. Borst en heupen komen samen omhoog en de stang blijft dicht bij je benen.",
+    "Eindig door rechtop te staan, duw dan je heupen naar achteren en laat de stang op dezelfde manier zakken."
+   ],
+   "good": "Bovenaan sta je lang met rechte heupen en knieën, zonder achterover te leunen.",
+   "safety": "Stop de set als je rug bol wordt. Ga bij een hernia of rugpijn eerst naar een deskundige. De stang vasthouden met één handpalm omhoog en één omlaag kan de bicepspees van de arm met de handpalm omhoog belasten.",
+   "easier": "Zet de balk op blokken of gebruik een valbeugel.",
+   "harder": "Voeg gewicht toe in kleine stappen."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Houd de stang iets breder dan je schouders, met de handpalmen van je af gericht.",
+    "Hang met gestrekte armen en span uw buik aan.",
+    "Trek eerst uw schouders naar beneden, weg van uw oren."
+   ],
+   "steps": [
+    "Trek uw ellebogen naar uw ribben toe om uzelf op te tillen.",
+    "Pauzeer kort wanneer je kin de stang bereikt.",
+    "Laat jezelf 2-3 seconden zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je kin bevindt zich ter hoogte van de stang bovenaan en je armen zijn recht onderaan.",
+   "safety": "Spring niet van de stang af; gebruik een opstapje.",
+   "easier": "Gebruik een weerstandsband, een ondersteunde machine of alleen de langzame weg naar beneden.",
+   "harder": "Hang een gewicht aan je middel."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Kies de hulp op het apparaat. Meer gewicht betekent meer hulp.",
+    "Pak de handgrepen iets breder dan je schouders vast en zet je knieën één voor één op het kussen.",
+    "Hang met gestrekte armen en span uw buik aan."
+   ],
+   "steps": [
+    "Trek uw ellebogen naar uw ribben toe om uzelf op te tillen.",
+    "Pauzeer kort wanneer je kin de stang bereikt.",
+    "Laat jezelf 2-3 seconden zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je kin bevindt zich ter hoogte van de stang bovenaan en je armen zijn recht onderaan.",
+   "safety": "Haal één knie tegelijk weg en houd vast tot je voet op de trede staat. Het kussen schiet omhoog.",
+   "easier": "Stel meer hulp in of gebruik een dikkere weerstandsband.",
+   "harder": "Stel elke week of twee weken iets minder hulp in."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Pas het kussen zo aan dat het uw dijen stevig vasthoudt.",
+    "Houd de stang iets breder dan je schouders.",
+    "Houd uw borst omhoog en leun maximaal 20-30 graden achterover."
+   ],
+   "steps": [
+    "Trek eerst je schouders naar beneden.",
+    "Trek je ellebogen naar beneden en naar je lichaam toe en breng de stang naar je bovenborst.",
+    "Stop wanneer uw ellebogen naar achteren beginnen te bewegen in plaats van naar beneden, en laat de stang vervolgens langzaam omhoog komen."
+   ],
+   "good": "De stang komt dicht bij je bovenborst en je armen zijn bovenaan recht.",
+   "safety": "Trek de stang niet achter je nek. Het heeft geen bewezen voordeel en belast schouders en nek.",
+   "easier": "Gebruik een smallere greep of één met uw handpalmen naar elkaar gericht.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Houd de stang iets breder dan je schouders.",
+    "Buig uw knieën lichtjes en duw uw heupen naar achteren, totdat uw bovenlichaam zich tussen 45 graden en bijna op gelijke hoogte met de vloer bevindt.",
+    "Houd uw rug plat en laat uw armen hangen."
+   ],
+   "steps": [
+    "Trek je ellebogen naar achteren en breng de stang richting je navel.",
+    "Knijp je schouderbladen samen gedurende 1 seconde.",
+    "Laat de balk langzaam zakken zonder de hoek van uw bovenlichaam te veranderen."
+   ],
+   "good": "De stang komt dicht bij je navel en je armen zijn onderaan recht.",
+   "safety": "Als je onderrug moe wordt, komt je bovenlichaam omhoog. Stop de set daar.",
+   "easier": "Gebruik een rij met borststeun of een eenarmige halterrij.",
+   "harder": "Begin elke herhaling met de balk op de vloer."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Houd een brede stang vast die iets breder is dan je schouders.",
+    "Ga rechtop zitten met je knieën licht gebogen.",
+    "Til je borst op en trek je schouders naar beneden."
+   ],
+   "steps": [
+    "Trek je ellebogen naar buiten en naar achteren en breng de stang naar je onderborst.",
+    "Knijp je schouderbladen samen gedurende 1 seconde.",
+    "Laat langzaam los totdat je armen gestrekt zijn, zonder je rug rond te maken."
+   ],
+   "good": "Je ellebogen bevinden zich ter hoogte van je lichaam of iets daarachter.",
+   "easier": "Gebruik een machine met borstondersteuning.",
+   "harder": "Houd 2 seconden vast aan de achterkant."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Zet uw voeten op het platform en buig uw knieën lichtjes.",
+    "Pak het handvat en ga rechtop zitten.",
+    "Til je borst op en span je buik aan."
+   ],
+   "steps": [
+    "Trek eerst uw schouderbladen naar achteren.",
+    "Trek de hendel naar je navel met je ellebogen dicht bij je lichaam.",
+    "Houd de spier 1 seconde strak en laat hem langzaam los totdat je armen gestrekt zijn."
+   ],
+   "good": "Je ellebogen bevinden zich iets achter je lichaam; aan de voorkant zijn je armen recht.",
+   "safety": "Maak je rug niet bol als je het gewicht oppakt of neerzet.",
+   "easier": "Gebruik een rij met borststeun.",
+   "harder": "Neem 4 seconden om terug te keren."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Pas het kussen zo aan dat de bovenrand zich ter hoogte van uw borst bevindt.",
+    "Zet uw voeten stevig neer en leun met uw borst tegen het kussen.",
+    "Strek uw armen en pak de handvatten vast."
+   ],
+   "steps": [
+    "Trek je ellebogen naar achteren en breng het gewicht naar je lichaam.",
+    "Knijp je schouderbladen samen gedurende 1 seconde.",
+    "Laat langzaam zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je ellebogen passeren je lichaam aan de bovenkant en je armen zijn recht aan de onderkant.",
+   "safety": "Houd zonder borststeun je rug recht en stop als die moe wordt.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Houd bovenaan 2 seconden vast."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Leg een hand op de bank onder je schouder en een knie onder je heup.",
+    "Maak uw rug plat en houd uw nek lang.",
+    "Neem met de andere hand de halter en strek uw arm."
+   ],
+   "steps": [
+    "Trek uw elleboog terug richting uw heup.",
+    "Pauzeer kort op het hoogste punt dat u kunt bereiken zonder uw lichaam te draaien.",
+    "Laat uw arm langzaam zakken tot uw arm gestrekt is, zonder uw schouder te laten zakken."
+   ],
+   "good": "Je elleboog passeert je lichaam aan de bovenkant en je arm is recht aan de onderkant.",
+   "safety": "Pak de dumbbell niet met een bolle rug van de vloer; buig je knieën.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Houd de stretch 1 seconde vast aan de onderkant."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Plaats de katrol bovenaan en bevestig een rechte staaf of een touw.",
+    "Doe een of twee stappen naar achteren, leun vanuit de heupen naar voren en buig je knieën lichtjes.",
+    "Strek uw armen met uw ellebogen licht gebogen en behoud deze hoek."
+   ],
+   "steps": [
+    "Breng de stang in een brede boog naar je dijen.",
+    "Span de spieren aan de zijkanten van uw rug gedurende 1 seconde aan.",
+    "Laat het langzaam omhoog komen totdat je armen ter hoogte van je hoofd zijn."
+   ],
+   "good": "Je handen bevinden zich onderaan ter hoogte van je dijen en ter hoogte van je oren bovenaan.",
+   "easier": "Ga rechtop staan en maak een kortere beweging.",
+   "harder": "Houd het stuk bovenaan 1 seconde vast."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Plaats de stang in het rek op borsthoogte en houd hem iets breder dan uw schouders.",
+    "Laat de stang op je borst rusten met je ellebogen er iets voor.",
+    "Span je bilspieren en buik aan."
+   ],
+   "steps": [
+    "Beweeg uw hoofd iets naar achteren en duw de stang recht omhoog, dicht bij uw gezicht.",
+    "Wanneer de stang je voorhoofd passeert, breng je je hoofd tussen je armen.",
+    "Pauzeer even bovenaan en laat de balk op dezelfde manier naar je bovenborst zakken."
+   ],
+   "good": "Aan de bovenkant liggen stang, schouders, heupen en het midden van je voeten op één lijn.",
+   "safety": "Kun je je armen niet boven je hoofd brengen zonder een holle rug, begin dan zittend of met dumbbells.",
+   "easier": "Doe een zittende dumbbellpress.",
+   "harder": "Pauzeer onderaan 1 seconde."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Stel de bank in op 75-85 graden.",
+    "Druk je heupen en rug tegen het kussen en zet je voeten op de grond.",
+    "Breng de dumbbells op schouderhoogte, de ellebogen iets voor je lichaam."
+   ],
+   "steps": [
+    "Duw de dumbbells omhoog en iets naar binnen.",
+    "Pauzeer kort als je armen gestrekt zijn, zonder de dumbbells tegen elkaar te slaan.",
+    "Laat het langzaam zakken totdat de dumbbells zich tussen oor- en schouderhoogte bevinden."
+   ],
+   "good": "De dumbbells zitten onderaan tussen oor- en schouderhoogte en bovenaan zijn je armen recht.",
+   "safety": "Gebruik je knieën om de dumbbells in de beginpositie te brengen.",
+   "easier": "Gebruik één arm tegelijk of een machine.",
+   "harder": "Pauzeer onderaan 1 seconde."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Buig vanuit de heupen naar voren totdat je bovenlichaam bijna gelijk is met de vloer, of leun met je borst op een schuine bank.",
+    "Houd lichte dumbbells vast met je handpalmen naar elkaar gericht.",
+    "Buig uw ellebogen lichtjes en behoud deze hoek."
+   ],
+   "steps": [
+    "Open je armen naar de zijkanten op schouderhoogte.",
+    "Houd uw handen op één lijn met uw oren; trek niet naar uw heupen.",
+    "Pauzeer kort en laat langzaam zakken."
+   ],
+   "good": "Je armen zijn ter hoogte van je lichaam.",
+   "safety": "Wordt je onderrug moe, doe dan de versie op de bank.",
+   "easier": "Leun met uw borst op een bank die is ingesteld op 45 graden.",
+   "harder": "Houd bovenaan 2 seconden vast."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Ga op een bank zitten met een rechte rug.",
+    "Houd de dumbbells op kinhoogte met je handpalmen naar je toe gericht.",
+    "Span uw buik aan en druk uw rug tegen het kussen."
+   ],
+   "steps": [
+    "Open je ellebogen naar de zijkanten en draai je handpalmen naar voren.",
+    "Als je klaar bent met de bocht, duw je het gewicht omhoog.",
+    "Laat op dezelfde manier zakken terwijl u terugkeert."
+   ],
+   "good": "Je handpalmen zijn onderaan naar je toe gericht en bovenaan naar voren gericht.",
+   "safety": "Doen je schouders pijn, doe de dumbbell press dan zonder te draaien.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Zet de katrol op ooghoogte en bevestig een touw.",
+    "Houd de uiteinden van het touw vast met uw duimen naar u toe gericht.",
+    "Doe een of twee stappen achteruit en sta rechtop."
+   ],
+   "steps": [
+    "Trek het touw naar je gezicht toe met je ellebogen hoog en breed.",
+    "Beweeg op het einde uw handen naast uw oren en draai uw duimen naar achteren.",
+    "Pauzeer 1-2 seconden en laat langzaam los totdat je armen gestrekt zijn."
+   ],
+   "good": "Je handen bevinden zich naast je oren en je ellebogen bevinden zich op schouderhoogte.",
+   "safety": "Dit is geen zware oefening; het gaat om controle.",
+   "easier": "Gebruik een weerstandsband.",
+   "harder": "Houd aan het einde 3 seconden vast."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Houd de stang breder dan je schouders.",
+    "Sta rechtop met je schouders naar achteren.",
+    "Als je ooit schouderproblemen hebt gehad, sla deze oefening dan over en voer laterale verhogingen uit."
+   ],
+   "steps": [
+    "Open uw ellebogen naar de zijkanten en til de stang dicht bij uw lichaam.",
+    "Til uw ellebogen niet hoger op dan uw schouders.",
+    "Laat langzaam zakken."
+   ],
+   "good": "De stang bevindt zich in het midden van je borst en je ellebogen zijn niet hoger dan je schouders.",
+   "safety": "Deze beweging kan je schouder beknellen en deskundigen zijn het er niet over eens. Doe haar niet als je schouders pijn doen.",
+   "easier": "Gebruik dumbbells of doe in plaats daarvan laterale verhogingen.",
+   "harder": "Doe meer herhalingen in plaats van gewicht toe te voegen."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Houd de stang op schouderbreedte uit elkaar, met de handpalmen naar boven.",
+    "Houd uw ellebogen naast uw lichaam.",
+    "Span uw buik- en bilspieren aan."
+   ],
+   "steps": [
+    "Houd je ellebogen stil en krul de stang omhoog voor je schouders.",
+    "Span de spier bovenaan kort aan.",
+    "Laat 2-3 seconden zakken totdat je armen gestrekt zijn."
+   ],
+   "good": "Je armen zijn onderaan recht en je onderarmen zijn bovenaan bijna verticaal.",
+   "safety": "Doen je polsen pijn, gebruik dan een EZ-stang.",
+   "easier": "Gebruik dumbbells of een kabel.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Stel de zitting zo af dat uw oksels op de bovenrand van het kussen rusten.",
+    "Leg uw bovenarmen volledig op het kussen.",
+    "Houd de stang op schouderbreedte uit elkaar."
+   ],
+   "steps": [
+    "Krul het gewicht naar je schouders.",
+    "Span de spier bovenaan kort aan.",
+    "Zak gedurende 3 seconden totdat je armen bijna gestrekt zijn. Laat het gewicht niet naar beneden zakken."
+   ],
+   "good": "Je armen zijn onderaan recht, maar je hebt nog steeds controle over het gewicht.",
+   "safety": "De last op de bicepspees is onderaan het grootst, en in zeldzame gevallen zijn scheuren gemeld. Voeg gewicht toe in kleine stappen.",
+   "easier": "Gebruik de machine of één halter tegelijk.",
+   "harder": "Pauzeer 1 seconde onderaan met bediening."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Stel de stoel zo af dat uw ellebogen op één lijn liggen met het draaipunt van de machine.",
+    "Leg uw bovenarmen op het kussen.",
+    "Neem de handvatten vast met uw handpalmen naar boven."
+   ],
+   "steps": [
+    "Krul de handvatten richting uw schouders.",
+    "Houd de spier gedurende 1 seconde strak.",
+    "Laat 2-3 seconden los totdat je armen gestrekt zijn. Laat de gewichten niet slaan."
+   ],
+   "good": "Je armen zijn onderaan recht en bovenaan volledig gebogen.",
+   "safety": "Stop als je een scherpe pijn aan de voorkant van je elleboog voelt.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Gebruik één arm tegelijk."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Plaats de katrol aan de onderkant en bevestig een enkele handgreep.",
+    "Ga met je rug naar de kabel staan en doe een stap naar voren.",
+    "Laat uw arm achter uw lichaam strekken, met de borst naar voren gericht."
+   ],
+   "steps": [
+    "Houd uw elleboog naar achteren en krul het handvat naar uw schouder.",
+    "Span de spier kort aan.",
+    "Laat langzaam los totdat uw arm volledig recht achter u is."
+   ],
+   "good": "Onderaan ligt je arm recht achter je lichaam.",
+   "safety": "Doet de voorkant van je schouder pijn, ga dan dichter bij de kabel staan.",
+   "easier": "Voer een normale kabelkrul uit.",
+   "harder": "Houd de stretch 1-2 seconden vast aan de onderkant."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Zet de bank op 45-60 graden en leun er met uw borst op.",
+    "Laat je armen recht naar beneden hangen.",
+    "Druk je tenen stevig in de vloer."
+   ],
+   "steps": [
+    "Krul het gewicht zonder uw bovenarmen te bewegen.",
+    "Houd de spier bovenaan 1 seconde strak.",
+    "Laat langzaam zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je armen hangen onderaan recht en zijn bovenaan volledig gebogen.",
+   "easier": "Gebruik lichtere dumbbells.",
+   "harder": "Houd bovenaan 2 seconden vast."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Plaats de katrol boven uw hoofd en bevestig een staaf of touw.",
+    "Ga dicht bij de machine staan en leun iets naar voren.",
+    "Houd uw ellebogen gefixeerd naast uw lichaam."
+   ],
+   "steps": [
+    "Duw de stang naar je dijen door alleen je onderarmen te bewegen.",
+    "Wanneer uw armen gestrekt zijn, houdt u de spier gedurende 1 seconde aangespannen zonder uw ellebogen te breken.",
+    "Laat het langzaam omhoog komen totdat je onderarmen zich op borsthoogte bevinden."
+   ],
+   "good": "Je armen zijn onderaan recht en je handen bovenaan op borsthoogte.",
+   "safety": "Doen je ellebogen pijn, gebruik dan een touw en een lichter gewicht.",
+   "easier": "Gebruik een weerstandsband.",
+   "harder": "Trek de uiteinden van het touw onderaan uit elkaar."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Houd een halter met beide handen onder de bovenste plaat.",
+    "Til hem boven je hoofd en zet een voet iets naar voren.",
+    "Trek je ribben naar beneden en richt je ellebogen naar voren."
+   ],
+   "steps": [
+    "Houd je bovenarmen stil en laat de dumbbell achter je hoofd zakken.",
+    "Stop wanneer uw ellebogen zich in een hoek van ongeveer 90 graden bevinden of wanneer u een comfortabele rek voelt.",
+    "Strek uw armen naar boven."
+   ],
+   "good": "De dumbbell zit onderaan achter je nek en bovenaan zijn je armen gestrekt.",
+   "safety": "Controleer of de dumbbell goed vastzit. Doen je schouders pijn met je armen boven je hoofd, doe dan de pushdown.",
+   "easier": "Gebruik één arm met een licht gewicht of een kabel.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Ga op een bank liggen met je voeten op de grond.",
+    "Houd een EZ-stang op schouderbreedte of iets smaller vast.",
+    "Strek uw armen en kantel uw bovenarmen iets richting uw hoofd."
+   ],
+   "steps": [
+    "Houd uw bovenarmen stil en buig alleen uw ellebogen.",
+    "Laat de balk zakken tot net achter je voorhoofd.",
+    "Strek je armen en houd je ellebogen naar binnen."
+   ],
+   "good": "De stang bevindt zich onderaan net achter je voorhoofd en bovenaan zijn je armen recht.",
+   "safety": "Het gewicht hangt boven je gezicht, dus train met een partner of gebruik dumbbells. Doen je ellebogen pijn, stap dan over op de pushdown.",
+   "easier": "Gebruik dumbbells of ga op de grond liggen.",
+   "harder": "Pauzeer onderaan 1 seconde."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Houd de stang op schouderbreedte vast. Breng uw handen niet zo dichtbij dat ze elkaar raken.",
+    "Trek je schouderbladen naar achteren en zet je voeten op de grond.",
+    "Breng de stang boven je schouders."
+   ],
+   "steps": [
+    "Laat de stang naar je onderborst zakken met je ellebogen dicht bij je ribben.",
+    "Stop wanneer het uw borst licht raakt.",
+    "Duw totdat je armen gestrekt zijn."
+   ],
+   "good": "De stang raakt je borst en je armen zijn bovenaan recht.",
+   "safety": "Gebruik veiligheidsstangen of train met een partner. Doen je polsen pijn, pak de stang dan iets breder vast.",
+   "easier": "Gebruik dumbbells of een machine.",
+   "harder": "Pauzeer 1 seconde op je borst."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Leg een hand op een bankje of op je knie en buig vanuit de heupen naar voren.",
+    "Houd uw rug plat.",
+    "Hef uw bovenarm op tot deze op gelijke hoogte is met uw lichaam en buig uw elleboog tot 90 graden."
+   ],
+   "steps": [
+    "Houd uw bovenarm stil en beweeg uw onderarm naar achteren.",
+    "Wanneer uw arm gestrekt is, houdt u de spier gedurende 1 seconde aangespannen.",
+    "Keer langzaam terug naar 90 graden."
+   ],
+   "good": "Je arm is aan de achterkant volledig recht.",
+   "easier": "Gebruik één arm en een licht gewicht.",
+   "harder": "Gebruik een kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Houd één dumbbell rechtop met beide handen, dicht bij je borst.",
+    "Plaats uw voeten op schouderbreedte uit elkaar, met uw tenen iets naar buiten gedraaid.",
+    "Ellebogen naar beneden, borst omhoog, buik aangespannen."
+   ],
+   "steps": [
+    "Buig heupen en knieën naar elkaar toe en ga tussen je voeten zitten. Je knieën volgen de richting van je tenen.",
+    "Laat je ellebogen tussen je knieën door gaan en houd de dumbbell tegen je borst.",
+    "Duw de vloer met uw hele voet weg. Borst en heupen komen samen omhoog."
+   ],
+   "good": "Je dijen zijn bijna gelijk met de vloer, of zo diep als je kunt gaan zonder je hielen op te tillen of je onderrug rond te maken.",
+   "safety": "Laat de dumbbell je niet naar voren trekken. Gebeurt dat wel, neem dan minder gewicht.",
+   "easier": "Squat zonder gewicht of tot op een box.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Plaats de stang iets onder schouderhoogte en laat hem op uw bovenrug rusten, niet op uw nek.",
+    "Span je schouderbladen aan, houd de stang stevig vast en ga met 2-3 kleine stapjes achteruit.",
+    "Plaats uw voeten op schouderbreedte uit elkaar, met uw tenen iets naar buiten gedraaid."
+   ],
+   "steps": [
+    "Adem in en span je hele buikgebied aan.",
+    "Buig heupen en knieën naar elkaar toe en ga tussen je voeten zitten. Je knieën volgen de richting van je tenen.",
+    "Duw de vloer met uw hele voet weg. Borst en heupen komen samen omhoog."
+   ],
+   "good": "Je dijen zijn bijna gelijk met de vloer, of zo diep als je kunt gaan zonder je hielen op te tillen of je onderrug rond te maken.",
+   "safety": "Zet de veiligheidsstangen op je laagste punt. Het is normaal dat je knieën iets voorbij je tenen komen; ze terugdwingen verplaatst de last naar je heupen en onderrug.",
+   "easier": "Doe een bekerhurk of hurk in een doos.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Druk uw rug en heupen volledig tegen het kussen.",
+    "Plaats uw voeten in het midden van het platform, tussen heup- en schouderbreedte.",
+    "Houd het gewicht met uw benen vast voordat u het veiligheidsslot loslaat."
+   ],
+   "steps": [
+    "Buig uw knieën in de richting van uw tenen en laat het platform zakken.",
+    "Stop wanneer uw knieën zich in een hoek van ongeveer 90 graden bevinden, of net voordat uw heupen van het kussen komen.",
+    "Duw door je hielen en het midden van je voeten en eindig zonder je knieën volledig op slot te doen."
+   ],
+   "good": "Aan de onderkant staan je knieën in een hoek van ongeveer 90 graden met je heupen op het kussen; bovenaan zijn je knieën licht gebogen.",
+   "safety": "Strek je knieën nooit met een ruk. Houd de zijgrepen vast en leg je handen niet op je knieën.",
+   "easier": "Gebruik een lichter gewicht en een kortere beweging.",
+   "harder": "Gebruik één been tegelijk."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Ga rechtop staan met uw voeten op heupbreedte uit elkaar.",
+    "Houd dumbbells langs uw lichaam of begin zonder gewicht.",
+    "Span je maag aan en kijk vooruit."
+   ],
+   "steps": [
+    "Zet een middelgrote stap voorwaarts.",
+    "Buig beide knieën en laat uw achterste knie zakken tot deze zich enkele centimeters van de vloer bevindt.",
+    "Duw je hele voorste voet door en sta op."
+   ],
+   "good": "Je voorste dij is bijna ter hoogte van de vloer en je achterste knie stopt voordat je deze aanraakt.",
+   "safety": "Doen je knieën pijn, dan is een stap naar achteren meestal prettiger.",
+   "easier": "Blijf op één plek zonder te stappen, of houd je ergens aan vast.",
+   "harder": "Doe walking lunges of gebruik meer gewicht."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Ga voor een stevige box of bank staan die hooguit kniehoog is.",
+    "Zet één hele voet erop, ook de hiel.",
+    "Span je maag aan en kijk vooruit."
+   ],
+   "steps": [
+    "Duw met de voet op de box en ga helemaal rechtop staan.",
+    "Zet je niet af met de voet op de vloer; die volgt alleen.",
+    "Stap langzaam terug met dezelfde voet. Maak één kant af of wissel van been."
+   ],
+   "good": "Bovenaan zijn je knie en heup gestrekt en sta je even stil.",
+   "safety": "Zorg dat de box niet kan schuiven of kantelen.",
+   "easier": "Gebruik een lagere trede of houd je ergens aan vast.",
+   "harder": "Houd dumbbells vast of zak in 3 seconden."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Druk uw rug tegen het kussen en lijn uw knieën uit met het draaipunt van de machine.",
+    "Plaats het onderste kussen net boven uw enkels.",
+    "Houd de zijhandgrepen vast."
+   ],
+   "steps": [
+    "Strek je benen.",
+    "Houd de spier bovenaan 1 seconde strak. Trap het gewicht niet omhoog.",
+    "Zak langzaam naar beneden tot je knieën ongeveer 90 graden zijn."
+   ],
+   "good": "Je benen zijn bovenaan recht en je knieën zijn onderaan minimaal 90 graden gebogen.",
+   "safety": "Vraag na een kruisbandoperatie of bij kniepijn eerst een deskundige voordat je dit doet.",
+   "easier": "Gebruik een licht gewicht binnen een pijnvrij bereik.",
+   "harder": "Gebruik één been tegelijk of houd 2 seconden bovenaan vast."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Lijn uw knieën uit met het draaipunt van de machine.",
+    "Plaats het kussen iets boven uw hielen, onder uw kuiten.",
+    "Terwijl u ligt, drukt u uw heupen in het kussen. Terwijl u zit, trekt u het kussen strak over uw dijen."
+   ],
+   "steps": [
+    "Trek je hielen richting je bilspieren.",
+    "Wanneer uw knieën meer dan 90 graden gebogen zijn, houdt u de spier gedurende 1 seconde aangespannen.",
+    "Laat langzaam los totdat je benen bijna gestrekt zijn."
+   ],
+   "good": "Je knieën buigen meer dan 90 graden en je benen worden langer op de terugweg.",
+   "safety": "Krijg je kramp achter in je bovenbenen, neem dan een lichter gewicht.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Gebruik één been tegelijk. Als uw sportschool beide machines heeft, bouwt de zittende machine de spieren meer op."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Houd de stang voor je dijen op schouderbreedte.",
+    "Plaats uw voeten op heupbreedte uit elkaar, buig uw knieën lichtjes en houd deze hoek aan.",
+    "Til je borst op en houd je schouders naar achteren."
+   ],
+   "steps": [
+    "Duw je heupen naar achteren alsof je de muur achter je wilt aanraken.",
+    "Schuif de stang dicht bij je benen naar beneden.",
+    "Stop wanneer je heupen niet verder naar achteren kunnen, duw ze dan naar voren en sta op."
+   ],
+   "good": "Bij de meeste mensen eindigt de stang tussen net onder de knie en het midden van het scheenbeen. Jouw flexibiliteit bepaalt, niet de vloer.",
+   "safety": "Maak je rug niet bol om dieper te komen. Vraag bij rugpijn eerst een deskundige.",
+   "easier": "Gebruik dumbbells en een kortere beweging.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Houd de dumbbells voor je bovenbenen, handpalmen naar je toe.",
+    "Plaats uw voeten op heupbreedte uit elkaar, buig uw knieën lichtjes en houd deze hoek aan.",
+    "Til je borst op en houd je schouders naar achteren."
+   ],
+   "steps": [
+    "Duw je heupen naar achteren alsof je de muur achter je wilt aanraken.",
+    "Laat de dumbbells dicht langs je benen zakken.",
+    "Stop wanneer je heupen niet verder naar achteren kunnen, duw ze dan naar voren en sta op."
+   ],
+   "good": "Bij de meeste mensen eindigen de dumbbells tussen net onder de knie en het midden van het scheenbeen. Je lenigheid beslist, niet de vloer.",
+   "safety": "Maak je rug niet bol om dieper te komen. Vraag bij rugpijn eerst een deskundige.",
+   "easier": "Gebruik een lichter gewicht en een kortere beweging.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Plaats uw voeten wijd uit elkaar en draai uw tenen 30-45 graden naar buiten.",
+    "De balk bevindt zich boven het midden van je voeten. Houd hem op schouderbreedte vast, met je handen tussen je benen.",
+    "Duw je knieën richting je tenen, til je borst op en houd je schouders iets voor de stang."
+   ],
+   "steps": [
+    "Adem in, span je buik aan en trek je armen strak tegen de stang.",
+    "Houd je knieën naar buiten en duw de vloer met je voeten uit elkaar.",
+    "Wanneer de stang je knieën passeert, breng je je heupen naar voren en sta je rechtop. Lager met controle."
+   ],
+   "good": "Heupen en knieën strekken zich aan de bovenkant samen, zonder achterover te leunen.",
+   "safety": "De schijven kunnen heel dicht bij je tenen komen, dus controleer dat voordat je tilt. Doet je lies pijn, zet je voeten dan minder ver uit elkaar.",
+   "easier": "Doe een sumo deadlift met een kettlebell.",
+   "harder": "Voeg gewicht toe in kleine stappen."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Laat de onderkant van uw schouderbladen op een bank rusten.",
+    "Plaats de stang met een kussentje in de plooi van je heupen.",
+    "Plaats uw voeten zo dat uw schenen bovenaan verticaal staan."
+   ],
+   "steps": [
+    "Trek uw kin een beetje in en houd uw ribben naar beneden.",
+    "Duw door je hielen en til je heupen op tot ze op gelijke hoogte zijn met je schouders en knieën.",
+    "Houd de spier 1-2 seconden strak en laat hem langzaam zakken."
+   ],
+   "good": "Bovenaan bevindt je bovenlichaam zich ter hoogte van de vloer en staan je schenen verticaal.",
+   "safety": "Zorg dat de bank niet kan schuiven. Span bovenaan je billen aan in plaats van je rug hol te maken.",
+   "easier": "Doe de glutebridge op de vloer.",
+   "harder": "Gebruik één been of houd 3 seconden bovenaan vast."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Plaats de katrol aan de onderkant en bevestig de enkelband.",
+    "Kijk naar de machine, houd hem vast en leun iets naar voren.",
+    "Buig uw staande knie lichtjes en span uw buik aan."
+   ],
+   "steps": [
+    "Beweeg uw been naar achteren en iets omhoog vanaf de heup.",
+    "Ga slechts zo ver als uw onderrug stil blijft en houd de spier vervolgens gedurende 1 seconde aangespannen.",
+    "Keer langzaam terug."
+   ],
+   "good": "De beweging eindigt voordat je onderrug zich buigt. Het is een kleine beweging.",
+   "easier": "Doe het op handen en knieën, zonder gewicht.",
+   "harder": "Houd bovenaan 2-3 seconden vast."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Plaats de buitenkant van uw knieën tegen de kussens.",
+    "Zit lang of leun iets naar voren vanuit de heupen.",
+    "Houd de handvatten vast en span uw buik aan."
+   ],
+   "steps": [
+    "Duw je knieën zo ver mogelijk naar buiten.",
+    "Houd de spier gedurende 1 seconde strak.",
+    "Sluit langzaam zonder dat de gewichten dichtslaan."
+   ],
+   "good": "De breedste positie die u kunt bereiken terwijl uw bovenlichaam stil blijft.",
+   "safety": "Stop als je een scherpe pijn aan de zijkant van je heup voelt.",
+   "easier": "Gebruik een weerstandsband.",
+   "harder": "Houd de open positie 2-3 seconden vast."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Ga voor een bank staan die ongeveer op kniehoogte ligt.",
+    "Plaats de bovenkant van uw achterste voet op de bank.",
+    "Beweeg uw voorste voet ver genoeg naar voren zodat de hiel onderaan blijft."
+   ],
+   "steps": [
+    "Houd ongeveer 80 procent van uw gewicht op uw voorste voet.",
+    "Zak recht naar beneden en breng uw achterste knie dicht bij de grond.",
+    "Duw je hele voorste voet door en sta op."
+   ],
+   "good": "Je voorste dij is bijna gelijk met de vloer.",
+   "safety": "Zoek eerst je balans zonder gewicht.",
+   "easier": "Houd uw achterste voet op de grond.",
+   "harder": "Voeg halters toe. Om uw bilspieren meer te trainen, leunt u iets naar voren vanuit de heupen."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Zet de voorste helft van uw voeten op een trede en laat uw hielen vrij hangen.",
+    "Houd iets vast.",
+    "Houd uw knieën recht, maar niet op slot."
+   ],
+   "steps": [
+    "Laat uw hielen zakken totdat u rek voelt en pauzeer gedurende 1 seconde.",
+    "Ga zo hoog mogelijk staan op de bal van je voet.",
+    "Houd de spier 1 seconde strak en laat hem 2-3 seconden zakken."
+   ],
+   "good": "Je hielen zijn lager dan de trede onderaan en bovenaan sta je hoog op je tenen.",
+   "safety": "Ga bij pijn aan je achillespees niet helemaal naar beneden.",
+   "easier": "Gebruik beide voeten op de vlakke vloer.",
+   "harder": "Gebruik één voet tegelijk."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Plaats de voorste helft van uw voeten op het platform.",
+    "Plaats het kussen op uw dijen, net boven uw knieën.",
+    "Maak het veiligheidsslot los."
+   ],
+   "steps": [
+    "Laat je hielen zo ver mogelijk zakken en pauzeer 1 seconde.",
+    "Stijg zo hoog als je kunt en knijp.",
+    "Keer langzaam terug."
+   ],
+   "good": "Je voelt een volledige rek aan de onderkant en komt helemaal omhoog aan de bovenkant.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Pauzeer onderaan 2 seconden."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Pas de schoudervullingen aan uw lengte aan.",
+    "Plaats de voorste helft van uw voeten op het platform.",
+    "Houd uw knieën recht maar niet op slot en span uw buik aan."
+   ],
+   "steps": [
+    "Laat uw hielen langzaam zakken totdat u rek voelt en pauzeer gedurende 1 seconde.",
+    "Ga zo hoog mogelijk staan op de bal van je voet.",
+    "Houd de spier 1 seconde strak en laat hem langzaam zakken."
+   ],
+   "good": "Je hakken zijn lager dan het platform onderaan en bovenaan bereik je je hoogste punt.",
+   "safety": "Maak je onderrug niet hol onder zwaar gewicht.",
+   "easier": "Doe het op een trede zonder gewicht.",
+   "harder": "Gebruik één voet tegelijk. Voor de opbouw van de kuiten werkt staan beter dan zitten."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Druk uw rug en heupen tegen het kussen en breng uw schouders onder de schoudervullingen.",
+    "Plaats uw voeten op schouderbreedte uit elkaar in het midden van het platform, met de tenen iets naar buiten gedraaid.",
+    "Laat de veiligheidsvergrendeling alleen los als uw benen het gewicht dragen."
+   ],
+   "steps": [
+    "Buig je knieën in de richting van je tenen en laat langzaam zakken.",
+    "Stop wanneer uw dijen zich op gelijke hoogte bevinden met het platform, of voordat uw hielen omhoog komen.",
+    "Duw met uw hele voet en zet uw knieën niet volledig op slot."
+   ],
+   "good": "Je dijen zijn ter hoogte van het platform of iets lager, en je hielen zijn naar beneden.",
+   "safety": "Staan je voeten te hoog op het platform, dan komen je heupen onderaan van het kussen en krijgt je onderrug de last.",
+   "easier": "Gebruik een korte beweging en weinig gewicht.",
+   "harder": "Pauzeer onderaan 1-2 seconden."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Ga op je rug liggen met je knieën gebogen.",
+    "Houd een gewichtsplaat op uw borst, of erboven met gestrekte armen.",
+    "Breng je onderrug dicht bij de grond."
+   ],
+   "steps": [
+    "Trek je ribben richting je heupen en til je schouderbladen van de vloer.",
+    "Houd de spier gedurende 1 seconde strak.",
+    "Laat het langzaam zakken zonder uw maag te ontspannen."
+   ],
+   "good": "Je schouderbladen verlaten de vloer en je onderrug blijft naar beneden.",
+   "safety": "Doet je nek pijn, ondersteun je hoofd dan met één hand.",
+   "easier": "Doe crunches zonder gewicht.",
+   "harder": "Houd bovenaan 2 seconden vast."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Houd de stang op schouderbreedte vast.",
+    "Trek uw schouders weg van uw oren en stop met slingeren.",
+    "Kantel je heupen iets onder je lichaam."
+   ],
+   "steps": [
+    "Hef uw benen of knieën voor u op.",
+    "Krul bovenaan je heupen naar je borst. Dit is het deel dat je buikspieren echt traint.",
+    "Laat langzaam zakken zonder te zwaaien."
+   ],
+   "good": "Je dijen zijn boven horizontaal en je heupen krullen naar boven.",
+   "safety": "Doen je schouders pijn, gebruik dan een toestel met armsteunen.",
+   "easier": "Buig je knieën.",
+   "harder": "Houd je benen recht."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Kniel met je gezicht naar de katrol en houd het touw aan beide kanten van je hoofd vast.",
+    "Houd uw heupen gefixeerd boven uw knieën.",
+    "Begin met een lange rug."
+   ],
+   "steps": [
+    "Krul uw bovenlichaam alsof u uw ribben naar uw heupen trekt.",
+    "Wanneer uw ellebogen dicht bij uw dijen komen, houdt u de spier gedurende 1 seconde strak.",
+    "Sta langzaam op zonder uw maag te ontspannen."
+   ],
+   "good": "Je ellebogen komen dicht bij het midden van je dijen en je heupen bewegen niet.",
+   "safety": "Gebruik bij rugpijn een licht gewicht en een korte beweging.",
+   "easier": "Doe crunches op de vloer.",
+   "harder": "Houd onderaan 2 seconden vast."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Ga op een vlakke bank liggen en houd deze stevig achter uw hoofd.",
+    "Trek uw knieën naar binnen en til uw heupen op, zodat uw gewicht op uw bovenrug rust en niet op uw nek.",
+    "Strek uw benen omhoog en maak uw lichaam recht."
+   ],
+   "steps": [
+    "Houd de rechte lijn van schouders tot voeten aan en laat langzaam zakken.",
+    "Stop voordat je onderrug zich buigt.",
+    "Ga in dezelfde lijn staan, of trek je knieën in om terug te keren."
+   ],
+   "good": "Het laagste punt waarop je de rechte lijn kunt behouden.",
+   "safety": "Zet geen gewicht op je nek. Doe dit niet als je rug- of nekklachten hebt.",
+   "easier": "Houd je knieën naar binnen getrokken, of doe alleen de weg naar beneden.",
+   "harder": "Eerst met één been gestrekt, daarna met beide."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Zet de bank in een lage hoek en vergrendel uw voeten op hun plaats.",
+    "Kruis je armen op je borst.",
+    "Span je buik aan en trek je ribben naar beneden."
+   ],
+   "steps": [
+    "Rond je rug en laat het ene deel van de wervelkolom na het andere zakken.",
+    "Stop wanneer uw schouderbladen het kussen raken.",
+    "Krul weer omhoog met je buikspieren."
+   ],
+   "good": "Je schouderbladen raken het kussen aan de onderkant lichtjes en je bovenlichaam is aan de bovenkant bijna verticaal.",
+   "safety": "Wordt je onderrug hol op weg naar beneden, dan krijgt die de last. Doe bij rugpijn crunches.",
+   "easier": "Doe crunches op de vlakke vloer.",
+   "harder": "Houd een gewichtsplaat op uw borst."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Ga op de grond zitten met gebogen knieën.",
+    "Leun slechts zover achterover als uw rug recht blijft.",
+    "Houd het gewicht met beide handen voor je borst. Houd eerst uw hielen op de grond."
+   ],
+   "steps": [
+    "Draai uw schouders en borst naar één kant.",
+    "Pauzeer even als het gewicht zich naast je heup bevindt.",
+    "Draai door het midden naar de andere kant."
+   ],
+   "good": "Je borst draait naar de zijkant, niet alleen je armen.",
+   "safety": "Draaien onder last kan je onderrug belasten. Doe dit niet met een hernia.",
+   "easier": "Doe het zonder gewicht, voeten op de grond.",
+   "harder": "Til je voeten op."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Plaats het kussen net onder de heupplooi, zodat u vrij op de heupen kunt buigen.",
+    "Zet uw voeten op het platform vast.",
+    "Houd een gewichtsplaat op uw borst en houd uw rug plat."
+   ],
+   "steps": [
+    "Houd je rug stil en buig je heupen naar voren.",
+    "Stop wanneer u een rek voelt aan de achterkant van uw dijen.",
+    "Span je bilspieren aan en kom omhoog totdat je lichaam één lijn vormt."
+   ],
+   "good": "Aan de bovenkant liggen hoofd, rug en benen in één lijn, zonder achterover te buigen.",
+   "safety": "Zit het kussen te hoog, dan doet je onderrug het werk. Begin bij rugpijn zonder gewicht.",
+   "easier": "Gebruik geen gewicht en een kortere beweging.",
+   "harder": "Houd bovenaan 2 seconden vast."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Plaats je ellebogen onder je schouders.",
+    "Vraag iemand om de halterschijf op uw onderrug te plaatsen, dicht bij uw heupen.",
+    "Plaats uw voeten op heupbreedte uit elkaar."
+   ],
+   "steps": [
+    "Span je bilspieren aan en trek je ribben naar beneden.",
+    "Duw de vloer weg met je ellebogen en houd je lichaam recht.",
+    "Stop wanneer uw oefentechniek kapot gaat en laat eerst de plaat eraf halen."
+   ],
+   "good": "Werk aan de tijd, te beginnen met 20-30 seconden. De set eindigt als je de rechte lijn verliest.",
+   "safety": "Stop meteen als je rug pijn begint te doen.",
+   "easier": "Doe een plank zonder gewicht of op je knieën.",
+   "harder": "Voeg gewicht toe in kleine stappen in plaats van in meer tijd."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Houd de stang op schouderbreedte of iets breder.",
+    "Sta rechtop en laat je armen recht hangen.",
+    "Span uw buik aan en houd uw kin horizontaal."
+   ],
+   "steps": [
+    "Til uw schouders recht omhoog richting uw oren.",
+    "Houd de spier 1-2 seconden strak.",
+    "Laat langzaam zakken totdat je schouders helemaal naar beneden zijn."
+   ],
+   "good": "Je schouders zijn bovenaan op hun hoogste punt en onderaan volledig gestrekt.",
+   "safety": "Draai niet met je schouders; dat geeft alleen extra wrijving in het gewricht.",
+   "easier": "Gebruik halters.",
+   "harder": "Houd bovenaan 3 seconden vast."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Houd de dumbbells naast je vast met je handpalmen naar je lichaam gericht.",
+    "Sta rechtop en laat je armen recht hangen.",
+    "Je kunt één voet iets naar voren zetten."
+   ],
+   "steps": [
+    "Til je schouders recht omhoog.",
+    "Houd de spier 1-2 seconden strak.",
+    "Laat het langzaam helemaal naar beneden zakken."
+   ],
+   "good": "Je schouders zijn bovenaan op hun hoogste punt en onderaan ontspannen.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Gebruik een licht gewicht en houd uw armen ongeveer 30 graden naar de zijkanten; dit kan de bovenrugspieren meer trainen."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Plaats de katrol aan de onderkant en bevestig een rechte staaf.",
+    "Doe een stap achteruit en sta rechtop.",
+    "Houd de stang op schouderbreedte vast met gestrekte armen."
+   ],
+   "steps": [
+    "Til je schouders op. Ze kunnen iets naar achteren bewegen, waarbij ze de kabel volgen.",
+    "Houd de spier 1-2 seconden strak.",
+    "Laat langzaam zakken."
+   ],
+   "good": "Je schouders zijn bovenaan op hun hoogste punt en onderaan volledig gestrekt.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Houd bovenaan 3 seconden vast."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Plaats de veiligheidsstangen zo dat de stang zich net onder uw knieën bevindt.",
+    "Plaats uw voeten op heupbreedte uit elkaar en houd de stang buiten uw benen.",
+    "Duw je heupen naar achteren, maak je rug plat en trek je armen strak."
+   ],
+   "steps": [
+    "Adem in en span je buik aan.",
+    "Duw je heupen naar voren en sta rechtop met de stang dicht bij je benen.",
+    "Duw je heupen naar achteren en laat de stang gecontroleerd zakken. Sla er niet mee op de veiligheidsbeugels."
+   ],
+   "good": "Aan de bovenkant zijn je heupen recht en sta je lang.",
+   "safety": "De meest gemaakte fout is te veel gewicht, omdat de beweging kort is. Wordt je rug bol, neem dan minder.",
+   "easier": "Doe de Roemeense deadlift.",
+   "harder": "Leg de lat lager op je schenen."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Ga in het midden van de valstang staan en houd het midden van de handgrepen vast.",
+    "Houd uw rug plat en gebruik uw benen om de stang op te tillen.",
+    "Sta rechtop en laat je armen recht hangen."
+   ],
+   "steps": [
+    "Til uw schouders omhoog en heel iets naar achteren.",
+    "Houd de spier 1-2 seconden strak.",
+    "Laat langzaam zakken. Na de set leg je de stang met je benen neer."
+   ],
+   "good": "Je schouders zijn bovenaan op hun hoogste punt en onderaan volledig gestrekt.",
+   "safety": "Pak de stang op en zet hem neer met een rechte rug, net als bij de deadlift.",
+   "easier": "Gebruik halters.",
+   "harder": "Houd bovenaan 3 seconden vast."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Laat uw onderarm op een bankje rusten met uw pols over de rand.",
+    "Draai je handpalm naar boven.",
+    "Houd de halter stevig vast."
+   ],
+   "steps": [
+    "Laat uw pols langzaam naar beneden buigen.",
+    "Pauzeer onderaan 1 seconde.",
+    "Krul je pols omhoog en knijp."
+   ],
+   "good": "Je pols is aan de onderkant volledig open en aan de bovenkant gebogen.",
+   "safety": "Laat de dumbbell niet naar je vingertoppen rollen, want dat belast je pols.",
+   "easier": "Gebruik een lichter gewicht.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Laat uw onderarm op een bankje of uw dij rusten met uw pols over de rand.",
+    "Draai je handpalm naar beneden.",
+    "Kies een licht gewicht."
+   ],
+   "steps": [
+    "Laat uw pols langzaam naar beneden buigen.",
+    "Pauzeer even onderaan.",
+    "Til de achterkant van uw hand op en knijp even."
+   ],
+   "good": "Je pols is aan de onderkant gebogen en je hand bevindt zich ter hoogte van je onderarm of iets hoger aan de bovenkant.",
+   "safety": "Vraag bij een tenniselleboog eerst een deskundige.",
+   "easier": "Gebruik een weerstandsband.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Houd de stang op schouderbreedte vast, met de handpalmen naar beneden.",
+    "Houd uw ellebogen gefixeerd naast uw lichaam.",
+    "Houd uw polsen in lijn met uw onderarmen."
+   ],
+   "steps": [
+    "Houd uw polsen recht en krul de stang omhoog voor uw schouders.",
+    "Pauzeer kort.",
+    "Laat langzaam zakken tot je armen gestrekt zijn."
+   ],
+   "good": "Je armen zijn onderaan recht en je onderarmen zijn bovenaan bijna verticaal.",
+   "safety": "Doen je polsen pijn, gebruik dan een EZ-stang.",
+   "easier": "Doe hamerkrullen.",
+   "harder": "Neem 4 seconden om het gewicht te laten zakken."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Maak het pad vrij dat je gaat bewandelen.",
+    "Ga tussen de gewichten staan, houd uw rug plat en gebruik uw benen om ze op te tillen.",
+    "Houd uw borst omhoog en uw schouders naar achteren."
+   ],
+   "steps": [
+    "Span uw buik aan en loop met korte, gelijkmatige stappen.",
+    "Laat de gewichten niet slingeren.",
+    "Stop op de door jou gekozen afstand, buig je knieën en leg de gewichten neer."
+   ],
+   "good": "Loop voor afstand of tijd: 20-40 meter of 20-40 seconden.",
+   "safety": "Zet de gewichten neer als je houding verslapt. Laat ze niet op je voeten vallen.",
+   "easier": "Gebruik minder gewicht of een kortere afstand.",
+   "harder": "Draag een gewicht slechts met één hand."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Zet twee halterschijven op elkaar met de gladde zijden naar buiten gericht.",
+    "Plaats vier vingers aan de ene kant en je duim aan de andere kant.",
+    "Houd uw voeten weg van onder de platen."
+   ],
+   "steps": [
+    "Knijp de platen stevig vast, til ze op en houd ze naast u.",
+    "Sta rechtop met uw schouder naar achteren.",
+    "Leg ze neer voordat je greep begint weg te glijden."
+   ],
+   "good": "Houd tijd vast: 15-30 seconden.",
+   "safety": "De schijven kunnen op je voeten vallen, dus draag dichte schoenen.",
+   "easier": "Gebruik een dikkere plaat.",
+   "harder": "Houd langer vast of gebruik meer gewicht."
+  }
+ }
+}

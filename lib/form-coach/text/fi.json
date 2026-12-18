@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Valmistelu",
+  "movement": "Liike",
+  "good_rep": "Hyvä toisto",
+  "breathing": "Hengitys",
+  "tempo": "Tempo",
+  "main_muscles": "Tärkeimmät lihakset",
+  "helper_muscles": "Avustavat lihakset",
+  "mistakes": "Yleiset virheet",
+  "safety": "Turvallisuus",
+  "easier": "Helpompi",
+  "harder": "Vaikeampi",
+  "rules": "Säännöt jokaiseen liikkeeseen",
+  "not_checked": "Kamera ei pysty tarkistamaan tätä. Seuraa sitä itse.",
+  "cam_start": "Tarkista tekniikkani kameralla",
+  "timer_start": "Käynnistä ajastin",
+  "cam_trial": "Tämä on koeversio ja se voi olla väärässä. Jos jokin sattuu, lopeta, sanoi sovellus mitä tahansa.",
+  "cam_private": "Kuva pysyy laitteellasi. Mitään ei tallenneta eikä lähetetä.",
+  "cam_download": "Ensimmäisellä kerralla ladataan noin 15 Mt.",
+  "start": "Aloita",
+  "finish": "Lopeta sarja",
+  "close": "Sulje",
+  "reps": "Toistot",
+  "time": "Aika",
+  "clean_reps": "Puhtaat toistot",
+  "sound_on": "Ääni päällä",
+  "sound_off": "Ääni pois",
+  "switch_camera": "Vaihda kamera",
+  "loading": "Kameraa valmistellaan",
+  "result": "Sarjasi",
+  "again": "Tee vielä sarja",
+  "use_reps": "Käytä näitä toistoja",
+  "no_issues": "Siinä, minkä kamera pystyi tarkistamaan, ei näkynyt virheitä.",
+  "no_permission": "Kamera ei ole käytössä. Salli se asetuksissa ja yritä uudelleen.",
+  "no_camera": "Kameraa ei voitu avata. Sulje muut sitä käyttävät sovellukset ja yritä uudelleen.",
+  "load_failed": "Tekniikan tarkistus ei käynnistynyt. Tarkista yhteys ja yritä uudelleen.",
+  "cam_red": "Pienet virheet hohtavat keltaisina, suuret punaisina. Kuulet myös, miten korjaat ne.",
+  "rest": "Lepo",
+  "exact": "Tarkempi seuranta",
+  "exact_hint": "Seuraa niveliä vakaammin. Lataa 31 Mt, joten käytä wifiä.",
+  "angle_elbow": "Kyynärpään kulma",
+  "angle_shoulder": "Olkapään kulma",
+  "angle_hip": "Lantion kulma",
+  "angle_knee": "Polven kulma",
+  "set_of": "Sarja {n}/{m}",
+  "next_set": "Seuraava sarja",
+  "next_exercise": "Seuraava liike",
+  "finish_exercise": "Lopeta liike",
+  "finish_workout": "Lopeta treeni",
+  "finish_anyway": "Muutama sarja puuttuu. Lopeta silti",
+  "begin_exercise": "Aloita",
+  "resume": "Jatka",
+  "swap": "Vaihda",
+  "instead_of": "Suunnitelmassa: {name}",
+  "by_hand": "Tee ilman kameraa",
+  "by_camera": "Tee kameran kanssa",
+  "set_done": "Sarja valmis",
+  "start_now": "Aloita nyt",
+  "more_rest": "+15 s",
+  "auto_next": "Seuraava sarja alkaa itsestään levon jälkeen.",
+  "weight": "Paino (kg)",
+  "more": "Enemmän",
+  "less": "Vähemmän",
+  "congrats": "Hienoa työtä!",
+  "all_sets": "Kaikki sarjat tehty.",
+  "sets": "Sarjat",
+  "total_weight": "Kokonaispaino",
+  "best": "Paras liikkeesi",
+  "improve": "Ensi kertaan",
+  "verdict_perfect": "Upea treeni",
+  "verdict_strong": "Vahva treeni",
+  "verdict_good": "Hyvää työtä",
+  "verdict_started": "Aloittaminenkin lasketaan",
+  "verdict_perfect_why": "Kaikki sarjat tehty, ja toistot olivat puhtaita.",
+  "verdict_strong_why": "Kaikki sarjat tehty. Seuraava askel on puhtaammat toistot.",
+  "verdict_good_why": "Teit suurimman osan treenistä.",
+  "verdict_started_why": "Tänään jäi lyhyeksi. Kokeile ensi kerralla yhtä sarjaa enemmän.",
+  "sending": "Yhteenveto lähetetään Alexille",
+  "sent": "Alex on saanut treenisi yhteenvedon.",
+  "send_failed": "Yhteenvetoa ei tallennettu. Tarkista yhteys ja yritä uudelleen.",
+  "retry": "Yritä uudelleen",
+  "ask_alex": "Juttele Alexin kanssa",
+  "done": "Valmis",
+  "kept": "Treeni säilyy tällä laitteella. Voit jatkaa myöhemmin tänään.",
+  "from_here": "Tästä voin tarkistaa {n} kohtaa {m}:stä.",
+  "alex_draft": "Treenini on valmis. Miten se meni, ja mitä muutan ensi kerralla?",
+  "cam_summary": "Treenin jälkeen Alex saa vain lyhyen yhteenvedon: sarjat, toistot, painon ja parannettavat asiat.",
+  "any_place": "Muukin paikka käy. Jos en näe sinua, kerron siitä.",
+  "replay_wrong": "Näin sinä teit sen.",
+  "replay_best": "Puhtain toistosi.",
+  "replay_note": "Piirros, ei video.",
+  "one_side": "Aseta se työtä tekevän käden puolelle.",
+  "locked": "Seuraan vain sinua",
+  "gentle": "Pieni korjaus",
+  "firm": "Varo",
+  "auto_translated": "Tämä teksti on käännetty automaattisesti."
+ },
+ "rules": {
+  "warm_up": "Tee ensin 1-2 lämmittelysarjaa kevyellä painolla.",
+  "weight": "Valitse paino, jolla tekniikka pysyy hyvänä viimeiseen toistoon asti.",
+  "range": "Käytä suurinta liikerataa, jonka hallitset.",
+  "pain": "Lopeta heti, jos tunnet terävää kipua, puutumista, huimausta tai rintakipua.",
+  "pressure": "Jos sinulla on korkea verenpaine tai sydänvaivoja, älä koskaan pidätä hengitystä ja kysy ensin lääkäriltä."
+ },
+ "breath": {
+  "push": "Hengitä ulos työntäessä, sisään palatessa.",
+  "pull": "Hengitä ulos vetäessä, sisään palatessa.",
+  "effort": "Hengitä ulos raskaassa vaiheessa, sisään palatessa.",
+  "steady": "Hengitä tasaisesti. Älä pidätä hengitystä.",
+  "brace": "Hengitä sisään ja jännitä vatsa ennen toistoa. Hengitä ulos raskaimman kohdan jälkeen."
+ },
+ "tempo": {
+  "controlled": "1-2 sekuntia raskaaseen vaiheeseen, 2-3 sekuntia paluuseen.",
+  "jump": "Nopeasti ylös, pehmeästi alas. Hae tasapaino ennen seuraavaa toistoa.",
+  "hold": "Pysy paikallasi. Lopeta, kun tekniikka huononee.",
+  "slow": "Hitaasti ja pysähtymättä, 4-6 sekuntia toistoa kohti.",
+  "rhythm": "Niin nopeasti kuin pystyt, kun lantio ja selkä pysyvät paikallaan.",
+  "walk": "Lyhyitä, tasaisia askelia. Älä kiirehdi.",
+  "climb": "Pysähdy jokaisen askeleen jälkeen ja hae tasapaino."
+ },
+ "view": {
+  "side": "Aseta puhelin sivullesi, lantion korkeudelle, 2-3 metrin päähän.",
+  "front": "Aseta puhelin eteesi, rinnan korkeudelle, 2-3 metrin päähän.",
+  "diagonal": "Aseta puhelin viistosti eteesi, lantion korkeudelle, 2-3 metrin päähän.",
+  "back": "Aseta puhelin taaksesi, rinnan korkeudelle, 2-3 metrin päähän.",
+  "head": "Aseta puhelin pään taakse, hieman penkkiä korkeammalle, 2 metrin päähän.",
+  "above": "Aseta puhelin korkealle niin, että se näkee sinut ylhäältä."
+ },
+ "level": {
+  "full": "Laskee toistot ja tarkistaa tekniikan.",
+  "partial": "Laskee toistot ja tarkistaa osan tekniikasta.",
+  "count": "Laskee toistot ja tarkistaa liikeradan ja tempon. Laite peittää muun kehon.",
+  "timer": "Ottaa vain aikaa. Kamera ei pysty arvioimaan tätä liikettä."
+ },
+ "status": {
+  "step_back": "Siirry taaksepäin, kunnes koko keho näkyy.",
+  "too_dark": "On liian pimeää. Laita lisää valoa.",
+  "one_person": "Seuraan vain sinua. Jos valitsin jonkun muun, napauta itseäsi näytöllä.",
+  "hold_still": "Pysy paikallasi alkuasennossa.",
+  "begin": "Valmis. Voit aloittaa.",
+  "lost": "En näe sinua hyvin. Laskenta on tauolla.",
+  "fixed": "Nyt on parempi. Jatka samaan malliin.",
+  "last_two": "Vielä kaksi toistoa.",
+  "target": "Tavoite täynnä. Voit lopettaa sarjan.",
+  "move": "En näe sinua hyvin tästä. Siirrä puhelinta tai vaihda paikkaa."
+ },
+ "advice": {
+  "stop_and_check": "Lopeta tähän. Korjaa tekniikka ennen seuraavaa sarjaa.",
+  "lighten": "Ota seuraavaan sarjaan vähemmän painoa.",
+  "fix_one_thing": "Pidä sama paino ja keskity seuraavassa sarjassa tähän yhteen asiaan.",
+  "keep": "Hyvä sarja. Tee seuraava samalla tavalla.",
+  "progress": "Puhdas sarja. Seuraava voi olla hieman raskaampi.",
+  "not_enough_data": "Kamera näki liian vähän arvioidakseen tämän sarjan."
+ },
+ "muscle": {
+  "chest": "Rinta",
+  "upper_chest": "Ylärinta",
+  "lower_chest": "Alarinta",
+  "front_delts": "Etuolkapäät",
+  "side_delts": "Sivuolkapäät",
+  "rear_delts": "Takaolkapäät",
+  "shoulders": "Olkapäät",
+  "rotator_cuff": "Kiertäjäkalvosin",
+  "triceps": "Ojentajat",
+  "biceps": "Hauikset",
+  "forearms": "Kyynärvarret",
+  "grip": "Ote",
+  "lats": "Leveä selkälihas",
+  "mid_back": "Keskiselkä",
+  "upper_back": "Yläselkä",
+  "traps": "Epäkäslihas",
+  "lower_back": "Alaselkä",
+  "abs": "Vatsalihakset",
+  "obliques": "Vinot vatsalihakset",
+  "glutes": "Pakarat",
+  "side_glutes": "Lonkan ulkosivu",
+  "quads": "Etureidet",
+  "hamstrings": "Takareidet",
+  "inner_thighs": "Sisäreidet",
+  "hip_flexors": "Lonkankoukistajat",
+  "calves": "Pohkeet",
+  "deep_calves": "Syvä pohjelihas (soleus)",
+  "heart_lungs": "Sydän ja keuhkot",
+  "stabilizers": "Tasapainolihakset"
+ },
+ "talk": {
+  "good": [
+   "Todella hyvä, juuri noin.",
+   "Puhdas toisto, jatka.",
+   "Tekniikka näyttää hyvältä.",
+   "Hyvä rytmi.",
+   "Noin sen pitää mennä."
+  ],
+  "push": [
+   "Hyvä, pystyt siihen.",
+   "Älä lopeta, olet melkein perillä.",
+   "Olet vahva, jatka.",
+   "Vielä yksi, hyvä."
+  ],
+  "grind": [
+   "Näen, että käy raskaaksi. Vie loppuun.",
+   "Hitaammin, mutta hallitusti. Jatka.",
+   "Nyt se ratkaisee. Älä lopeta."
+  ],
+  "half": [
+   "Olet puolivälissä, jaksaa.",
+   "Puolet tehty."
+  ],
+  "posture": [
+   "Pysy suorana ja jännitä vatsa.",
+   "Hengitä, älä pidätä hengitystä.",
+   "Rentouta hartiat.",
+   "Älä kiirehdi paluuta."
+  ],
+  "extra": [
+   "Ylitit tavoitteen, mahtavaa.",
+   "Tämä on bonusta.",
+   "Jatka niin kauan kuin tekniikka pysyy hyvänä."
+  ],
+  "idle": [
+   "Jatka, kun olet valmis.",
+   "Yksi henkäys ja sitten vielä yksi."
+  ],
+  "hold": [
+   "Todella hyvä, pysy paikallasi.",
+   "Jaksa vielä, hyvin menee.",
+   "Vielä vähän, pystyt siihen."
+  ],
+  "rest": [
+   "Hyvä sarja. Lepää nyt.",
+   "Sarja valmis. Tasaa hengitys.",
+   "Hienoa. Juo vettä ja lepää."
+  ],
+  "rest_soon": [
+   "Kymmenen sekuntia jäljellä, valmistaudu."
+  ],
+  "set_go": [
+   "Seuraava sarja. Mene paikallesi.",
+   "Lepo on ohi. Valmistaudu."
+  ],
+  "last_set": [
+   "Viimeinen sarja. Anna kaikkesi.",
+   "Tämä on viimeinen sarja, hyvä."
+  ],
+  "exercise_done": [
+   "Hienoa, tämä liike on valmis.",
+   "Kaikki sarjat tehty, hienoa työtä."
+  ],
+  "workout_done": [
+   "Onnittelut, treeni on valmis. Upeaa työtä."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Et mene tarpeeksi alas",
+   "why": "Vaihe, jossa lihas venyy, jää pois.",
+   "cue": "Mene hieman alemmas."
+  },
+  "partial_top": {
+   "what": "Pysähdyt liian aikaisin",
+   "why": "Lihas ei jännity kokonaan.",
+   "cue": "Vie liike loppuun."
+  },
+  "partial_pull": {
+   "what": "Et vedä tarpeeksi pitkälle",
+   "why": "Lapaluut eivät lähene toisiaan.",
+   "cue": "Vedä hieman pidemmälle."
+  },
+  "heel_not_low": {
+   "what": "Kantapäät eivät laske tarpeeksi",
+   "why": "Pohje ei veny, ja se vaihe on tärkein.",
+   "cue": "Laske kantapäät alemmas."
+  },
+  "no_full_stretch": {
+   "what": "Et palaa kokonaan",
+   "why": "Vaihe, jossa lihas venyy, jää pois.",
+   "cue": "Palaa, kunnes kädet ovat suorina."
+  },
+  "arms_not_straight": {
+   "what": "Käsivarret eivät suoristu",
+   "why": "Liikkeen raskain vaihe jää pois.",
+   "cue": "Suorista käsivarret kokonaan."
+  },
+  "hips_not_open": {
+   "what": "Lantio ei ojennu kokonaan",
+   "why": "Pakarat eivät jännity kokonaan.",
+   "cue": "Työnnä lantiota pidemmälle ja purista pakarat."
+  },
+  "knee_drive_short": {
+   "what": "Polvi ei tule tarpeeksi eteen",
+   "why": "Vatsa tekee vain puolet työstä.",
+   "cue": "Vedä polvi lähemmäs rintaa."
+  },
+  "holds_too_high": {
+   "what": "Olet liian korkealla",
+   "why": "Reidet kantavat vähemmän.",
+   "cue": "Laskeudu hieman."
+  },
+  "drops_fast": {
+   "what": "Palaat liian nopeasti",
+   "why": "Lihakset lepäävät ja nivelet ottavat iskun.",
+   "cue": "Hidasta paluuta."
+  },
+  "rushes": {
+   "what": "Liikut liian nopeasti",
+   "why": "Vauhti tekee työn lihasten puolesta.",
+   "cue": "Hidasta ja hallitse liike."
+  },
+  "no_pause": {
+   "what": "Et pidä taukoa",
+   "why": "Lihas ei jännity kokonaan.",
+   "cue": "Pysähdy hetkeksi lopussa."
+  },
+  "bounces": {
+   "what": "Tanko pomppaa rinnasta",
+   "why": "Menetät hallinnan ja kylkiluut ottavat iskun.",
+   "cue": "Pidä lyhyt tauko rinnalla."
+  },
+  "hips_sag": {
+   "what": "Lantio notkahtaa",
+   "why": "Alaselkä kantaa kuorman vatsan sijaan.",
+   "cue": "Jännitä vatsa ja nosta lantiota."
+  },
+  "hips_high": {
+   "what": "Lantio on liian korkealla",
+   "why": "Vatsa ja rinta tekevät vähemmän työtä.",
+   "cue": "Laske lantio suoraan linjaan."
+  },
+  "hips_drop": {
+   "what": "Lantio laskee",
+   "why": "Kuorma siirtyy olkapäiltä rinnalle.",
+   "cue": "Pidä lantio korkealla."
+  },
+  "body_breaks": {
+   "what": "Keho taittuu lantiosta",
+   "why": "Lantio heiluu, vaikka selän pitäisi vetää.",
+   "cue": "Liikuta kehoa yhtenä kokonaisuutena."
+  },
+  "torso_swings": {
+   "what": "Heilautat ylävartaloa",
+   "why": "Vauhti nostaa painon ja alaselkä kuormittuu.",
+   "cue": "Pidä keho paikallaan. Ota tarvittaessa vähemmän painoa."
+  },
+  "torso_rises": {
+   "what": "Ylävartalo nousee",
+   "why": "Jalat ja alaselkä ottavat työn.",
+   "cue": "Pidä ylävartalon kulma samana."
+  },
+  "torso_turns": {
+   "what": "Keho kiertyy",
+   "why": "Kierto korvaa lihaksen työn.",
+   "cue": "Pidä rinta ja lantio suorassa."
+  },
+  "leans_back": {
+   "what": "Nojaat taaksepäin",
+   "why": "Alaselkä puristuu.",
+   "cue": "Jännitä pakarat ja vatsa ja seiso suorassa."
+  },
+  "leans_sideways": {
+   "what": "Nojaat sivulle",
+   "why": "Selän toinen puoli kantaa kuorman.",
+   "cue": "Pidä olkapäät samalla korkeudella."
+  },
+  "chest_drops": {
+   "what": "Rinta putoaa eteen",
+   "why": "Kuorma siirtyy alaselälle.",
+   "cue": "Pidä rinta ylhäällä."
+  },
+  "hips_rise_first": {
+   "what": "Lantio nousee ensin",
+   "why": "Selkä joutuu nostamaan painon yksin.",
+   "cue": "Nosta rinta ja lantio yhtä aikaa."
+  },
+  "overextends_top": {
+   "what": "Nojaat yläasennossa taakse",
+   "why": "Alaselkä puristuu.",
+   "cue": "Seiso vain suorassa. Älä nojaa taakse."
+  },
+  "lifts_too_high": {
+   "what": "Nostat liian korkealle",
+   "why": "Alaselkä puristuu.",
+   "cue": "Nosta matalammalle ja hallitusti."
+  },
+  "hips_lift": {
+   "what": "Lantio irtoaa pehmusteesta",
+   "why": "Alaselkä menee notkolle ja kantaa kuorman.",
+   "cue": "Paina lantio pehmusteeseen."
+  },
+  "hips_move": {
+   "what": "Lantio liikkuu",
+   "why": "Lantio tekee vatsan työn.",
+   "cue": "Pidä lantio paikallaan ja rullaa vatsaa."
+  },
+  "leaves_pad": {
+   "what": "Irtoat pehmusteesta",
+   "why": "Menetät tuen ja alaselkä auttaa.",
+   "cue": "Pysy kiinni pehmusteessa."
+  },
+  "hip_bends": {
+   "what": "Lantio taipuu",
+   "why": "Vatsa menettää jännityksen.",
+   "cue": "Pidä keho yhdessä linjassa."
+  },
+  "back_off_wall": {
+   "what": "Selkä irtoaa seinästä",
+   "why": "Menetät tuen.",
+   "cue": "Paina selkä seinään."
+  },
+  "back_rounds": {
+   "what": "Selkä pyöristyy",
+   "why": "Selkärangan kuormitus kasvaa.",
+   "cue": "Pysähdy, ota vähemmän painoa ja suorista selkä."
+  },
+  "back_arches": {
+   "what": "Alaselkä menee notkolle",
+   "why": "Alaselkä kantaa kuorman.",
+   "cue": "Jännitä vatsa ja vedä kylkiluut alas."
+  },
+  "low_back_lifts": {
+   "what": "Alaselkä irtoaa lattiasta",
+   "why": "Lonkan lihakset vetävät selkärankaa.",
+   "cue": "Paina alaselkä alas ja pidä jalat korkeammalla."
+  },
+  "pelvis_tucks": {
+   "what": "Lantio kiertyy irti pehmusteesta",
+   "why": "Alaselkä pyöristyy kuorman alla.",
+   "cue": "Älä mene niin syvälle."
+  },
+  "elbows_flare": {
+   "what": "Kyynärpäät osoittavat ulos",
+   "why": "Olkapäät kantavat enemmän.",
+   "cue": "Tuo kyynärpäät lähemmäs kehoa."
+  },
+  "elbows_drop": {
+   "what": "Kyynärpäät laskevat",
+   "why": "Siitä tulee tavallinen soutu.",
+   "cue": "Pidä kyynärpäät olkapäiden korkeudella."
+  },
+  "elbow_bends": {
+   "what": "Kyynärpäiden kulma muuttuu",
+   "why": "Käsivarret ottavat työn.",
+   "cue": "Pidä kyynärpäiden koukistus samana."
+  },
+  "elbow_drifts": {
+   "what": "Olkavarret liikkuvat",
+   "why": "Olkapäät ottavat työn.",
+   "cue": "Pidä olkavarret paikallaan."
+  },
+  "arm_leaves_pad": {
+   "what": "Olkavarsi irtoaa pehmusteesta",
+   "why": "Olkapää ja selkä auttavat.",
+   "cue": "Paina olkavarsi pehmusteeseen."
+  },
+  "arms_bend": {
+   "what": "Käsivarret koukistuvat",
+   "why": "Hauis vetää epäkäslihaksen sijaan.",
+   "cue": "Pidä käsivarret suorina."
+  },
+  "shrugs": {
+   "what": "Nostat hartiat korviin",
+   "why": "Niskan lihakset ottavat työn.",
+   "cue": "Laske hartiat alas, pois korvista."
+  },
+  "above_shoulder": {
+   "what": "Nostat olkapäiden yläpuolelle",
+   "why": "Olkanivelessä on vähemmän tilaa.",
+   "cue": "Pysähdy olkapäiden korkeudelle."
+  },
+  "hand_above_elbow": {
+   "what": "Kädet ovat kyynärpäitä korkeammalla",
+   "why": "Kuorma siirtyy olkapäiden etuosalle.",
+   "cue": "Johda liikettä kyynärpäillä."
+  },
+  "shoulder_too_deep": {
+   "what": "Menet liian syvälle",
+   "why": "Olkapään etuosa venyy liikaa.",
+   "cue": "Älä mene niin alas."
+  },
+  "arms_too_far_back": {
+   "what": "Käsivarret menevät liian taakse",
+   "why": "Olkapään etuosa venyy liikaa.",
+   "cue": "Pysähdy olkapäiden tasolle."
+  },
+  "uneven_arms": {
+   "what": "Käsivarret liikkuvat eri tahtiin",
+   "why": "Toinen puoli tekee enemmän työtä.",
+   "cue": "Liikuta molempia käsiä yhtä aikaa."
+  },
+  "support_arm_bends": {
+   "what": "Tukikäsi koukistuu",
+   "why": "Siitä tulee tavallinen punnerrus.",
+   "cue": "Suorista toinen käsi."
+  },
+  "hands_too_far_up": {
+   "what": "Kädet ovat liian edessä",
+   "why": "Olkapäät ja ranteet kuormittuvat.",
+   "cue": "Aseta kädet rinnan alle."
+  },
+  "hands_too_narrow": {
+   "what": "Kädet ovat liian lähekkäin",
+   "why": "Ranteet ja kyynärpäät kuormittuvat.",
+   "cue": "Aseta kädet hartioiden leveydelle."
+  },
+  "shoulders_behind_hands": {
+   "what": "Olkapäät eivät ole käsien päällä",
+   "why": "Olkapäät menettävät kuorman.",
+   "cue": "Tuo olkapäät käsien päälle."
+  },
+  "pulls_too_high": {
+   "what": "Vedät liian korkealle",
+   "why": "Niska ja kädet tekevät työn selän sijaan.",
+   "cue": "Vedä kyynärpäät kohti lantiota."
+  },
+  "bar_too_high": {
+   "what": "Tanko laskeutuu liian ylös",
+   "why": "Olkapäiden etuosa kuormittuu.",
+   "cue": "Laske tanko alarinnalle."
+  },
+  "bar_drifts": {
+   "what": "Paino karkaa kauas kehosta",
+   "why": "Selän ja olkapäiden kuorma kasvaa.",
+   "cue": "Pidä paino lähellä kehoa."
+  },
+  "behind_neck": {
+   "what": "Vedät niskan taakse",
+   "why": "Olkapäät ja niska ovat vaarassa.",
+   "cue": "Vedä ylärinnalle, edestä."
+  },
+  "arms_swing": {
+   "what": "Heilutat käsiä",
+   "why": "Kädet antavat vauhtia ja vatsa lepää.",
+   "cue": "Pidä kädet paikallaan."
+  },
+  "arms_only": {
+   "what": "Vain kädet liikkuvat",
+   "why": "Vinot vatsalihakset eivät tee työtä.",
+   "cue": "Kierrä myös hartioita."
+  },
+  "rotation_missing": {
+   "what": "Et kierrä loppuun asti",
+   "why": "Osa olkapäästä ei tee työtä.",
+   "cue": "Kierrä kädet kokonaan."
+  },
+  "rolls_shoulders": {
+   "what": "Pyörität hartioita",
+   "why": "Nivel hankaa turhaan.",
+   "cue": "Nosta suoraan ylös."
+  },
+  "shoulders_forward": {
+   "what": "Hartiat putoavat eteen",
+   "why": "Rinta ja yläselkä menettävät jännityksen.",
+   "cue": "Nosta rinta ja pidä hartiat takana."
+  },
+  "wrist_bends": {
+   "what": "Ranteet taipuvat taakse",
+   "why": "Ranteet kuormittuvat.",
+   "cue": "Pidä ranteet suorina."
+  },
+  "forearm_tilts": {
+   "what": "Kyynärpäät eivät ole ranteiden alla",
+   "why": "Kuorma vetää kyynärpäitä ja olkapäitä sivulle.",
+   "cue": "Pidä kyynärpäät ranteiden alla."
+  },
+  "forearm_lifts": {
+   "what": "Kyynärvarsi nousee",
+   "why": "Olkavarsi auttaa.",
+   "cue": "Pidä kyynärvarsi alhaalla."
+  },
+  "hands_touch_floor": {
+   "what": "Kädet koskettavat lattiaa",
+   "why": "Lihakset pääsevät lepäämään.",
+   "cue": "Pidä kädet irti lattiasta."
+  },
+  "weights_clash": {
+   "what": "Käsipainot törmäävät",
+   "why": "Voit menettää hallinnan.",
+   "cue": "Pysähdy juuri ennen kosketusta."
+  },
+  "weak_pinch": {
+   "what": "Pidät kiinni kämmenellä",
+   "why": "Sormet ja peukalo eivät tee työtä.",
+   "cue": "Purista sormenpäillä ja käytä kaikkia sormia."
+  },
+  "neck_off_line": {
+   "what": "Pää ei ole linjassa",
+   "why": "Niska kuormittuu.",
+   "cue": "Pidä niska pitkänä, samassa linjassa selän kanssa."
+  },
+  "pulls_neck": {
+   "what": "Vedät niskasta",
+   "why": "Niska kuormittuu.",
+   "cue": "Jätä tilaa leuan ja rinnan väliin."
+  },
+  "knees_cave": {
+   "what": "Polvet kääntyvät sisään",
+   "why": "Polvinivel kuormittuu sivulta.",
+   "cue": "Työnnä polvia ulos, varpaiden suuntaan."
+  },
+  "knee_caves": {
+   "what": "Polvi kääntyy sisään",
+   "why": "Polvinivel kuormittuu sivulta.",
+   "cue": "Pidä polvi varpaiden linjassa."
+  },
+  "knees_past_toes": {
+   "what": "Polvet ovat liian edessä",
+   "why": "Paine polvien etuosassa kasvaa.",
+   "cue": "Siirrä jalkoja hieman eteen."
+  },
+  "knee_locks": {
+   "what": "Lukitset polvet",
+   "why": "Kuorma siirtyy lihakselta nivelelle.",
+   "cue": "Pidä polvet hieman koukussa."
+  },
+  "knee_angle_changes": {
+   "what": "Polvet koukistuvat liikaa",
+   "why": "Siitä tulee kyykky.",
+   "cue": "Pidä polvet paikallaan ja työnnä lantiota taakse."
+  },
+  "knees_bend": {
+   "what": "Polvet koukistuvat",
+   "why": "Reidet ottavat työn.",
+   "cue": "Pidä jalat suorina."
+  },
+  "support_leg_bends": {
+   "what": "Toinen jalka koukistuu",
+   "why": "Menetät venytyksen ja tasapainon.",
+   "cue": "Pidä toinen jalka suorana."
+  },
+  "heels_lift": {
+   "what": "Kantapäät nousevat",
+   "why": "Kallistut eteen ja polvet kuormittuvat.",
+   "cue": "Paina kantapäät lattiaan."
+  },
+  "stiff_landing": {
+   "what": "Laskeudut jäykille jaloille",
+   "why": "Nivelet ottavat iskun.",
+   "cue": "Koukista polvet ja laskeudu pehmeästi."
+  },
+  "step_length_off": {
+   "what": "Askeleen pituus on väärä",
+   "why": "Lyhyt askel kuormittaa polvea, pitkä nivusia.",
+   "cue": "Säädä askelta."
+  },
+  "stance_too_wide": {
+   "what": "Jalat ovat liian leveällä",
+   "why": "Nivuset ja lantio kuormittuvat.",
+   "cue": "Tuo jalat hieman lähemmäs toisiaan."
+  },
+  "kicks_too_big": {
+   "what": "Potkit liian leveästi",
+   "why": "Alaselkä alkaa liikkua.",
+   "cue": "Tee pienempiä potkuja."
+  },
+  "hips_far_from_bench": {
+   "what": "Lantio karkaa penkistä",
+   "why": "Olkapäät joutuvat taakse.",
+   "cue": "Pysy lähellä penkkiä."
+  },
+  "no_hip_curl": {
+   "what": "Vain jalat liikkuvat",
+   "why": "Lonkan lihakset tekevät vatsan työn.",
+   "cue": "Rullaa lantio ylös yläasennossa."
+  },
+  "step_too_crossed": {
+   "what": "Viet jalan liian ristiin",
+   "why": "Polvi ja lonkka kiertyvät.",
+   "cue": "Vie hieman vähemmän ristiin."
+  },
+  "feet_too_early": {
+   "what": "Jalat liikkuvat liian aikaisin",
+   "why": "Paino putoaa olkapäille ennen kuin kädet ovat valmiit.",
+   "cue": "Työnnä ensin, siirrä sitten jalat."
+  },
+  "lifts_with_back": {
+   "what": "Nostat selällä",
+   "why": "Alaselkä kuormittuu äkisti.",
+   "cue": "Koukista polvet ja nosta jaloilla."
+  },
+  "too_heavy": {
+   "what": "Paino on liian raskas",
+   "why": "Kyynärpään ulkosivun jänne kuormittuu.",
+   "cue": "Valitse kevyempi paino."
+  }
+ },
+ "exercises": {}
+}

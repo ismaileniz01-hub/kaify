@@ -21,6 +21,10 @@
 /out/
 /native-dist/
 
+# copied from node_modules by scripts/copy-mediapipe.mjs
+/public/mediapipe/*/*.js
+/public/mediapipe/*/*.wasm
+
 # production
 /build
 

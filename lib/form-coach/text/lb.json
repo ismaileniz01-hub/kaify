@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Virbereedung",
+  "movement": "Beweegung",
+  "good_rep": "Eng gutt Widderhuelung",
+  "breathing": "Otmung",
+  "tempo": "Tempo",
+  "main_muscles": "Haaptmuskelen",
+  "helper_muscles": "Hëllefsmuskelen",
+  "mistakes": "Heefeg Feeler",
+  "safety": "Sécherheet",
+  "easier": "Méi einfach",
+  "harder": "Méi schwéier",
+  "rules": "Regele fir all Übung",
+  "not_checked": "D'Kamera kann dat net iwwerpréiwen. Pass selwer drop op.",
+  "cam_start": "Technik mat der Kamera nokucken",
+  "timer_start": "Timer starten",
+  "cam_trial": "Dëst ass eng Testversioun a kann falsch leien. Wann eppes wéideet, hal op, egal wat d'App seet.",
+  "cam_private": "De Video bleift op dengem Apparat. E gëtt net opgeholl an net geschéckt.",
+  "cam_download": "Déi éischte Kéier ginn ongeféier 15 MB erofgelueden.",
+  "start": "Ufänken",
+  "finish": "Saz ofschléissen",
+  "close": "Zoumaachen",
+  "reps": "Widderhuelungen",
+  "time": "Zäit",
+  "clean_reps": "Propper Widderhuelungen",
+  "sound_on": "Toun un",
+  "sound_off": "Toun aus",
+  "switch_camera": "Kamera wiesselen",
+  "loading": "D'Kamera gëtt prett gemaach",
+  "result": "Däi Saz",
+  "again": "Nach e Saz maachen",
+  "use_reps": "Dës Widderhuelungen iwwerhuelen",
+  "no_issues": "Keng Feeler an de Punkten, déi d'Kamera nokucke konnt.",
+  "no_permission": "Den Zougang zur Kamera ass aus. Erlaab en an den Astellungen a probéier nach eng Kéier.",
+  "no_camera": "D'Kamera konnt net opgemaach ginn. Maach aner Appen zou, déi se benotzen, a probéier nach eng Kéier.",
+  "load_failed": "D'Technikkontroll konnt net starten. Kuck deng Verbindung no a probéier nach eng Kéier.",
+  "cam_red": "Kleng Feeler liichte giel, grousser rout. Du héiers och, wéi s du se verbessers.",
+  "rest": "Paus",
+  "exact": "Méi genee Verfollegung",
+  "exact_hint": "Verfollegt deng Gelenker méi roueg. Luet 31 MB erof, benotz also Wi-Fi.",
+  "angle_elbow": "Wénkel vum Ieleboun",
+  "angle_shoulder": "Wénkel vun der Schëller",
+  "angle_hip": "Wénkel vun der Hëft",
+  "angle_knee": "Wénkel vum Knéi",
+  "set_of": "Saz {n}/{m}",
+  "next_set": "Nächste Saz",
+  "next_exercise": "Nächst Übung",
+  "finish_exercise": "Übung ofschléissen",
+  "finish_workout": "Training ofschléissen",
+  "finish_anyway": "E puer Sätz feelen. Trotzdeem ofschléissen",
+  "begin_exercise": "Ufänken",
+  "resume": "Weiderfueren",
+  "swap": "Tauschen",
+  "instead_of": "Geplangt: {name}",
+  "by_hand": "Ouni Kamera maachen",
+  "by_camera": "Mat der Kamera maachen",
+  "set_done": "Saz fäerdeg",
+  "start_now": "Elo ufänken",
+  "more_rest": "+15 s",
+  "auto_next": "No der Paus fänkt den nächste Saz vu selwer un.",
+  "weight": "Gewiicht (kg)",
+  "more": "Méi",
+  "less": "Manner",
+  "congrats": "Bravo!",
+  "all_sets": "Du hues all d'Sätz fäerdeg gemaach.",
+  "sets": "Sätz",
+  "total_weight": "Gesamtgewiicht",
+  "best": "Deng bescht Übung",
+  "improve": "Fir d'nächst Kéier",
+  "verdict_perfect": "Super Training",
+  "verdict_strong": "Staarken Training",
+  "verdict_good": "Gutt Aarbecht",
+  "verdict_started": "Ufänken zielt och",
+  "verdict_perfect_why": "Du hues all d'Sätz gemaach an deng Widderhuelunge ware propper.",
+  "verdict_strong_why": "Du hues all d'Sätz gemaach. Méi propper Widderhuelunge sinn deen nächste Schrëtt.",
+  "verdict_good_why": "Du hues de gréissten Deel vun dengem Training gemaach.",
+  "verdict_started_why": "Haut war et kuerz. Probéier d'nächst Kéier ee Saz méi.",
+  "sending": "De Resumé gëtt un Alex geschéckt",
+  "sent": "Alex huet de Resumé vun dengem Training.",
+  "send_failed": "De Resumé gouf net gespäichert. Kuck deng Verbindung no a probéier nach eng Kéier.",
+  "retry": "Nach eng Kéier probéieren",
+  "ask_alex": "Mat Alex schwätzen",
+  "done": "Fäerdeg",
+  "kept": "Däin Training bleift op dësem Apparat. Du kanns haut méi spéit weiderfueren.",
+  "from_here": "Vun hei aus kann ech {n}/{m} Punkten nokucken.",
+  "alex_draft": "Ech hunn mäin Training fäerdeg. Wéi ass et gaangen a wat soll ech d'nächst Kéier änneren?",
+  "cam_summary": "Nom Training kritt Alex nëmmen e kuerze Resumé: Sätz, Widderhuelungen, Gewiicht a wat ze verbesseren ass.",
+  "any_place": "Eng aner Plaz geet och. Wann ech dech net gesinn, soen ech dir et.",
+  "replay_wrong": "Sou hues du et gemaach.",
+  "replay_best": "Deng propperst Widderhuelung.",
+  "replay_note": "Eng Zeechnung, kee Video.",
+  "one_side": "Stell en op d'Säit vum Aarm, dee schafft.",
+  "locked": "Ech kucken nëmmen op dech",
+  "gentle": "Kleng Verbesserung",
+  "firm": "Opgepasst",
+  "auto_translated": "Dësen Text gouf automatesch iwwersat."
+ },
+ "rules": {
+  "warm_up": "Maach fir d'éischt 1-2 Opwiermsätz mat wéineg Gewiicht.",
+  "weight": "Wiel e Gewiicht, mat deem deng Technik bis zur leschter Widderhuelung gutt bleift.",
+  "range": "Notz déi gréisste Beweegung, déi s du kontrolléiere kanns.",
+  "pain": "Hal direkt op, wann s du staarke Péng, Daubheet, Schwindel oder Péng an der Broscht spiers.",
+  "pressure": "Wann s du héije Blutdrock oder e Problem mam Häerz hues, hal ni den Otem un a fro fir d'éischt däin Dokter."
+ },
+ "breath": {
+  "push": "Ootm aus beim Drécken an an beim Zréckgoen.",
+  "pull": "Ootm aus beim Zéien an an beim Zréckgoen.",
+  "effort": "Ootm aus beim schwéieren Deel an an beim Zréckgoen.",
+  "steady": "Ootm gläichméisseg. Hal den Otem net un.",
+  "brace": "Ootm an a span de Bauch virun der Widderhuelung un. Ootm aus nom schwéiersten Punkt."
+ },
+ "tempo": {
+  "controlled": "1-2 Sekonne fir de schwéieren Deel, 2-3 Sekonne fir zréck.",
+  "jump": "Séier erop, mëll landen. Fann däi Gläichgewiicht virun der nächster Widderhuelung.",
+  "hold": "Hal roueg. Hal op, wann d'Technik noléisst.",
+  "slow": "Lues an ouni ze stoppen, 4-6 Sekonne pro Widderhuelung.",
+  "rhythm": "Sou séier wéi s du kanns, soulaang Hëften a Réck roueg bleiwen.",
+  "walk": "Kuerz, gläich Schrëtt. Presséier net.",
+  "climb": "Stopp no all Schrëtt a fann däi Gläichgewiicht."
+ },
+ "view": {
+  "side": "Stell den Telefon niewent dech, op Hëfthéicht, 2-3 Meter ewech.",
+  "front": "Stell den Telefon virun dech, op Broschthéicht, 2-3 Meter ewech.",
+  "diagonal": "Stell den Telefon schief virun dech, op Hëfthéicht, 2-3 Meter ewech.",
+  "back": "Stell den Telefon hannert dech, op Broschthéicht, 2-3 Meter ewech.",
+  "head": "Stell den Telefon hannert däi Kapp, e bësse méi héich wéi d'Bänk, 2 Meter ewech.",
+  "above": "Stell den Telefon op eppes Héiches, sou datt en op dech erofkuckt."
+ },
+ "level": {
+  "full": "Zielt deng Widderhuelungen a kuckt deng Technik no.",
+  "partial": "Zielt deng Widderhuelungen a kuckt en Deel vun denger Technik no.",
+  "count": "Zielt deng Widderhuelungen a kuckt Ëmfang an Tempo no. D'Maschinn verdeckt de Rescht vum Kierper.",
+  "timer": "Moosst nëmmen d'Zäit. D'Kamera kann dës Übung net bewäerten."
+ },
+ "status": {
+  "step_back": "Géi zréck, bis däi ganze Kierper am Bild ass.",
+  "too_dark": "Et ass ze däischter. Maach méi Luucht un.",
+  "one_person": "Ech kucken nëmmen op dech. Wann ech een aneren erausgesicht hunn, tipp op dech selwer um Schierm.",
+  "hold_still": "Bleif roueg an der Startpositioun stoen.",
+  "begin": "Prett. Du kanns ufänken.",
+  "lost": "Ech gesinn dech net gutt. D'Zielen ass gestoppt.",
+  "fixed": "Genee sou, verbessert. Maach sou weider.",
+  "last_two": "Nach zwou Widderhuelungen.",
+  "target": "Zil erreecht. Du kanns de Saz ofschléissen.",
+  "move": "Ech gesinn dech vun hei net gutt. Réck den Telefon oder dech selwer."
+ },
+ "advice": {
+  "stop_and_check": "Hal hei op. Verbesser deng Technik virum nächste Saz.",
+  "lighten": "Huel am nächste Saz manner Gewiicht.",
+  "fix_one_thing": "Behal d'Gewiicht a schaff am nächste Saz un dësem eenzege Punkt.",
+  "keep": "Gudde Saz. Maach deen nächsten d'selwecht.",
+  "progress": "Propperen Saz. Deen nächste kanns du e bësse méi schwéier maachen.",
+  "not_enough_data": "D'Kamera huet net genuch gesinn, fir dëse Saz ze bewäerten."
+ },
+ "muscle": {
+  "chest": "Broscht",
+  "upper_chest": "Iewescht Broscht",
+  "lower_chest": "Ënnescht Broscht",
+  "front_delts": "Viischt Schëlleren",
+  "side_delts": "Säitlech Schëlleren",
+  "rear_delts": "Hënnescht Schëlleren",
+  "shoulders": "Schëlleren",
+  "rotator_cuff": "Rotatorenmanschett",
+  "triceps": "Trizeps",
+  "biceps": "Bizeps",
+  "forearms": "Ënneraarm",
+  "grip": "Grëff",
+  "lats": "Breede Réckmuskel",
+  "mid_back": "Mëttleren Réck",
+  "upper_back": "Ieweschte Réck",
+  "traps": "Trapezmuskel",
+  "lower_back": "Ënneschte Réck",
+  "abs": "Bauchmuskelen",
+  "obliques": "Säitlech Bauchmuskelen",
+  "glutes": "Hënner",
+  "side_glutes": "Baussesäit vun den Hëften",
+  "quads": "Viischt Uewerschenkelen",
+  "hamstrings": "Hënnescht Uewerschenkelen",
+  "inner_thighs": "Bannesäit vun den Uewerschenkelen",
+  "hip_flexors": "Hëftbeuger",
+  "calves": "Woden",
+  "deep_calves": "Déiwe Wuedemuskel (soleus)",
+  "heart_lungs": "Häerz a Longen",
+  "stabilizers": "Muskele fir d'Gläichgewiicht"
+ },
+ "talk": {
+  "good": [
+   "Ganz gutt, genee sou.",
+   "Propper Widderhuelung, weider.",
+   "Deng Technik gesäit gutt aus.",
+   "Super Rhythmus.",
+   "Dat ass et."
+  ],
+  "push": [
+   "Komm, du packs dat.",
+   "Hal net op, bal fäerdeg.",
+   "Du bass staark, weider.",
+   "Nach eng, komm."
+  ],
+  "grind": [
+   "Ech gesinn, et gëtt schwéier. Maach et fäerdeg.",
+   "Méi lues, awer mat Kontroll. Weider.",
+   "Elo zielt et. Hal net op."
+  ],
+  "half": [
+   "D'Halschent ass geschafft, weider sou.",
+   "Hallef fäerdeg."
+  ],
+  "posture": [
+   "Bleif riicht a span de Bauch un.",
+   "Ootm weider, hal den Otem net un.",
+   "Looss d'Schëlleren locker.",
+   "Presséier net beim Zréckgoen."
+  ],
+  "extra": [
+   "Du bass iwwer dengem Zil, super.",
+   "Déi ass e Bonus.",
+   "Maach weider, soulaang d'Technik hält."
+  ],
+  "idle": [
+   "Maach weider, wann s du prett bass.",
+   "Ootm duerch, dann nach eng."
+  ],
+  "hold": [
+   "Ganz gutt, bleif roueg.",
+   "Hal duerch, et geet gutt.",
+   "Nach e bëssen, du packs dat."
+  ],
+  "rest": [
+   "Gudde Saz. Rascht elo.",
+   "Saz fäerdeg. Komm zu Otem.",
+   "Schéin. Drénk Waasser a rascht."
+  ],
+  "rest_soon": [
+   "Nach zéng Sekonnen, maach dech prett."
+  ],
+  "set_go": [
+   "Nächste Saz. Huel deng Plaz an.",
+   "D'Paus ass eriwwer. Géi a Positioun."
+  ],
+  "last_set": [
+   "Leschte Saz. Gëff alles.",
+   "Dat ass de leschte Saz, komm."
+  ],
+  "exercise_done": [
+   "Bravo, dës Übung ass fäerdeg.",
+   "All d'Sätz fäerdeg, bravo."
+  ],
+  "workout_done": [
+   "Bravo, den Training ass fäerdeg. Super Aarbecht."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Du gees net déif genuch",
+   "why": "Den Deel, wou de Muskel sech streckt, feelt.",
+   "cue": "Géi e bësse méi déif."
+  },
+  "partial_top": {
+   "what": "Du häls ze fréi op",
+   "why": "De Muskel spaant sech net ganz un.",
+   "cue": "Maach d'Beweegung fäerdeg."
+  },
+  "partial_pull": {
+   "what": "Du zitts net wäit genuch",
+   "why": "D'Schëllerblieder kommen net zesummen.",
+   "cue": "Zéi e bësse méi wäit."
+  },
+  "heel_not_low": {
+   "what": "Deng Fersen ginn net déif genuch",
+   "why": "De Wued streckt sech net, an deen Deel ass dee wichtegsten.",
+   "cue": "Looss d'Ferse méi déif erof."
+  },
+  "no_full_stretch": {
+   "what": "Du gees net ganz zréck",
+   "why": "Den Deel, wou de Muskel sech streckt, feelt.",
+   "cue": "Géi zréck, bis d'Äerm riicht sinn."
+  },
+  "arms_not_straight": {
+   "what": "Deng Äerm ginn net riicht",
+   "why": "De schwéiersten Deel vun der Beweegung feelt.",
+   "cue": "Streck d'Äerm ganz."
+  },
+  "hips_not_open": {
+   "what": "Deng Hëften ginn net ganz op",
+   "why": "Den Hënner spaant sech net ganz un.",
+   "cue": "Dréck d'Hëfte méi wäit a span den Hënner un."
+  },
+  "knee_drive_short": {
+   "what": "Däi Knéi kënnt net wäit genuch no vir",
+   "why": "De Bauch mécht nëmmen d'Halschent vun der Aarbecht.",
+   "cue": "Zéi de Knéi méi no un d'Broscht."
+  },
+  "holds_too_high": {
+   "what": "Du häls ze héich",
+   "why": "D'Uewerschenkelen droe manner Laascht.",
+   "cue": "Rutsch e bësse méi déif."
+  },
+  "drops_fast": {
+   "what": "Du gees ze séier zréck",
+   "why": "D'Muskele raschten an d'Gelenker droen d'Laascht.",
+   "cue": "Géi méi lues zréck."
+  },
+  "rushes": {
+   "what": "Du beweegs dech ze séier",
+   "why": "De Schwong schafft amplaz vun de Muskelen.",
+   "cue": "Maach méi lues a behal d'Kontroll."
+  },
+  "no_pause": {
+   "what": "Du méchs keng Paus",
+   "why": "De Muskel spaant sech net ganz un.",
+   "cue": "Stopp kuerz um Enn."
+  },
+  "bounces": {
+   "what": "Du léiss d'Staang op der Broscht prellen",
+   "why": "Du verléiers d'Kontroll an d'Rëppe kréien de Schlag.",
+   "cue": "Stopp kuerz op der Broscht."
+  },
+  "hips_sag": {
+   "what": "Deng Hëften hänken duerch",
+   "why": "Den ënneschte Réck dréit d'Laascht amplaz vum Bauch.",
+   "cue": "Span de Bauch un an hief d'Hëften."
+  },
+  "hips_high": {
+   "what": "Deng Hëfte sinn ze héich",
+   "why": "Bauch a Broscht schaffe manner.",
+   "cue": "Looss d'Hëften an eng Linn erof."
+  },
+  "hips_drop": {
+   "what": "Deng Hëften falen",
+   "why": "D'Laascht geet vun de Schëlleren an d'Broscht.",
+   "cue": "Hal d'Hëften héich."
+  },
+  "body_breaks": {
+   "what": "Däi Kierper knéckt an den Hëften",
+   "why": "D'Hëfte schwénken, amplaz datt de Réck zitt.",
+   "cue": "Beweeg de Kierper an engem Stéck."
+  },
+  "torso_swings": {
+   "what": "Du schwénks den Uewerkierper",
+   "why": "De Schwong hieft d'Gewiicht an den ënneschte Réck leit.",
+   "cue": "Hal de Kierper roueg. Huel manner Gewiicht, wann néideg."
+  },
+  "torso_rises": {
+   "what": "Däin Uewerkierper kënnt erop",
+   "why": "Been an ënneschte Réck iwwerhuelen.",
+   "cue": "Behal de Wénkel vum Uewerkierper."
+  },
+  "torso_turns": {
+   "what": "Däi Kierper dréit sech",
+   "why": "D'Dréien ersetzt d'Aarbecht vum Muskel.",
+   "cue": "Hal Broscht an Hëfte riicht."
+  },
+  "leans_back": {
+   "what": "Du lehns dech no hannen",
+   "why": "Den ënneschte Réck gëtt zesummegedréckt.",
+   "cue": "Span Hënner a Bauch un a stéi riicht."
+  },
+  "leans_sideways": {
+   "what": "Du lehns dech op d'Säit",
+   "why": "Eng Säit vum Réck dréit d'Laascht.",
+   "cue": "Hal d'Schëlleren op enger Héicht."
+  },
+  "chest_drops": {
+   "what": "Deng Broscht fält no vir",
+   "why": "D'Laascht geet an den ënneschte Réck.",
+   "cue": "Hal d'Broscht uewen."
+  },
+  "hips_rise_first": {
+   "what": "Deng Hëfte kommen als éischt erop",
+   "why": "De Réck muss d'Gewiicht eleng hiewen.",
+   "cue": "Hief Broscht an Hëften zesummen."
+  },
+  "overextends_top": {
+   "what": "Uewen lehns du dech no hannen",
+   "why": "Den ënneschte Réck gëtt zesummegedréckt.",
+   "cue": "Stéi einfach riicht. Lehn dech net no hannen."
+  },
+  "lifts_too_high": {
+   "what": "Du hiefs ze héich",
+   "why": "Den ënneschte Réck gëtt zesummegedréckt.",
+   "cue": "Hief manner a behal d'Kontroll."
+  },
+  "hips_lift": {
+   "what": "Deng Hëfte ginn vum Polster lass",
+   "why": "Den ënneschte Réck gëtt huel an dréit d'Laascht.",
+   "cue": "Dréck d'Hëften an de Polster."
+  },
+  "hips_move": {
+   "what": "Deng Hëfte beweege sech",
+   "why": "D'Hëfte maachen d'Aarbecht vum Bauch.",
+   "cue": "Hal d'Hëfte roueg a roll de Bauch an."
+  },
+  "leaves_pad": {
+   "what": "Du kënns vum Polster ewech",
+   "why": "Du verléiers Halt an den ënneschte Réck hëlleft.",
+   "cue": "Bleif un de Polster gedréckt."
+  },
+  "hip_bends": {
+   "what": "Deng Hëfte béie sech",
+   "why": "De Bauch verléiert d'Laascht.",
+   "cue": "Hal de Kierper an enger Linn."
+  },
+  "back_off_wall": {
+   "what": "Däi Réck geet vun der Mauer ewech",
+   "why": "Du verléiers den Halt.",
+   "cue": "Dréck de Réck géint d'Mauer."
+  },
+  "back_rounds": {
+   "what": "Däi Réck gëtt ronn",
+   "why": "D'Laascht op der Wierbelsail gëtt méi grouss.",
+   "cue": "Hal op, huel manner Gewiicht a maach de Réck riicht."
+  },
+  "back_arches": {
+   "what": "Den ënneschte Réck gëtt huel",
+   "why": "Den ënneschte Réck dréit d'Laascht.",
+   "cue": "Span de Bauch un an zéi d'Rëppen erof."
+  },
+  "low_back_lifts": {
+   "what": "Den ënneschte Réck hieft sech vum Buedem",
+   "why": "D'Hëftmuskelen zéien un der Wierbelsail.",
+   "cue": "Dréck den ënneschte Réck erof an hief d'Been."
+  },
+  "pelvis_tucks": {
+   "what": "Deng Hëfte ginn vum Sëtz lass",
+   "why": "Den ënneschte Réck gëtt ënner Laascht ronn.",
+   "cue": "Géi net sou déif."
+  },
+  "elbows_flare": {
+   "what": "Deng Ielebou weisen no baussen",
+   "why": "D'Schëlleren droe méi Laascht.",
+   "cue": "Bréng d'Ielebou méi no un de Kierper."
+  },
+  "elbows_drop": {
+   "what": "Deng Ielebou falen",
+   "why": "Et gëtt normaalt Rudderen.",
+   "cue": "Hal d'Ielebou op Schëllerhéicht."
+  },
+  "elbow_bends": {
+   "what": "De Wénkel vun den Ielebou ännert sech",
+   "why": "D'Äerm iwwerhuelen d'Aarbecht.",
+   "cue": "Behal deeselwechte Wénkel an den Ielebou."
+  },
+  "elbow_drifts": {
+   "what": "Deng Uewerärm beweege sech",
+   "why": "D'Schëlleren iwwerhuelen d'Aarbecht.",
+   "cue": "Hal d'Uewerärm roueg."
+  },
+  "arm_leaves_pad": {
+   "what": "Däin Uewerarm geet vum Polster lass",
+   "why": "Schëller a Réck hëllefen.",
+   "cue": "Dréck den Uewerarm an de Polster."
+  },
+  "arms_bend": {
+   "what": "Deng Äerm béie sech",
+   "why": "De Bizeps zitt amplaz vum Trapezmuskel.",
+   "cue": "Hal d'Äerm riicht."
+  },
+  "shrugs": {
+   "what": "Deng Schëllere ginn erop bei d'Oueren",
+   "why": "D'Halsmuskelen iwwerhuelen.",
+   "cue": "Zéi d'Schëlleren erof, ewech vun den Oueren."
+  },
+  "above_shoulder": {
+   "what": "Du hiefs iwwer Schëllerhéicht",
+   "why": "Am Schëllergelenk ass manner Plaz.",
+   "cue": "Stopp op Schëllerhéicht."
+  },
+  "hand_above_elbow": {
+   "what": "Deng Hänn si méi héich wéi d'Ielebou",
+   "why": "D'Laascht geet op d'viischt Schëlleren.",
+   "cue": "Féier mat den Ielebou."
+  },
+  "shoulder_too_deep": {
+   "what": "Du gees ze déif",
+   "why": "De viischten Deel vun der Schëller gëtt iwwerstreckt.",
+   "cue": "Géi net sou déif erof."
+  },
+  "arms_too_far_back": {
+   "what": "Deng Äerm ginn ze wäit no hannen",
+   "why": "De viischten Deel vun der Schëller gëtt iwwerstreckt.",
+   "cue": "Stopp op Schëllerhéicht."
+  },
+  "uneven_arms": {
+   "what": "Deng Äerm sinn net gläich",
+   "why": "Eng Säit schafft méi.",
+   "cue": "Beweeg béid Äerm zesummen."
+  },
+  "support_arm_bends": {
+   "what": "Däi Stëtzarm béit sech",
+   "why": "Et gëtt e normale Liegestütz.",
+   "cue": "Streck deen aneren Aarm."
+  },
+  "hands_too_far_up": {
+   "what": "Deng Hänn sinn ze wäit vir",
+   "why": "Schëlleren an Handgelenker leiden.",
+   "cue": "Setz d'Hänn ënner d'Broscht."
+  },
+  "hands_too_narrow": {
+   "what": "Deng Hänn sinn ze no beieneen",
+   "why": "Handgelenker an Ielebou leiden.",
+   "cue": "Setz d'Hänn op Schëllerbreet."
+  },
+  "shoulders_behind_hands": {
+   "what": "Deng Schëllere sinn net iwwer den Hänn",
+   "why": "D'Schëllere verléieren d'Laascht.",
+   "cue": "Bréng d'Schëlleren iwwer d'Hänn."
+  },
+  "pulls_too_high": {
+   "what": "Du zitts ze héich",
+   "why": "Hals an Äerm schaffen amplaz vum Réck.",
+   "cue": "Zéi d'Ielebou Richtung Hëften."
+  },
+  "bar_too_high": {
+   "what": "D'Staang kënnt ze héich erof",
+   "why": "De viischten Deel vun de Schëllere leit.",
+   "cue": "Looss d'Staang op déi ënnescht Broscht erof."
+  },
+  "bar_drifts": {
+   "what": "D'Gewiicht geet vum Kierper ewech",
+   "why": "D'Laascht op Réck a Schëllere gëtt méi grouss.",
+   "cue": "Hal d'Gewiicht no um Kierper."
+  },
+  "behind_neck": {
+   "what": "Du zitts hannert den Hals",
+   "why": "Schëlleren an Hals sinn a Gefor.",
+   "cue": "Zéi bei déi iewescht Broscht, virun dir."
+  },
+  "arms_swing": {
+   "what": "Du schwénks d'Äerm",
+   "why": "D'Äerm maache Schwong an de Bauch rascht.",
+   "cue": "Hal d'Äerm roueg."
+  },
+  "arms_only": {
+   "what": "Nëmmen d'Äerm beweege sech",
+   "why": "Déi säitlech Bauchmuskele schaffen net.",
+   "cue": "Dréi och d'Schëlleren."
+  },
+  "rotation_missing": {
+   "what": "Du méchs d'Dréiung net fäerdeg",
+   "why": "En Deel vun der Schëller schafft net.",
+   "cue": "Dréi d'Hänn ganz."
+  },
+  "rolls_shoulders": {
+   "what": "Du rolls d'Schëlleren",
+   "why": "D'Gelenk reift ouni Notzen.",
+   "cue": "Hief riicht erop."
+  },
+  "shoulders_forward": {
+   "what": "Deng Schëllere falen no vir",
+   "why": "Broscht an ieweschte Réck verléiere Spannung.",
+   "cue": "Hief d'Broscht an hal d'Schëlleren hannen."
+  },
+  "wrist_bends": {
+   "what": "Deng Handgelenker béie sech no hannen",
+   "why": "D'Handgelenker leiden.",
+   "cue": "Hal d'Handgelenker riicht."
+  },
+  "forearm_tilts": {
+   "what": "Deng Ielebou sinn net ënner den Handgelenker",
+   "why": "D'Laascht zitt Ielebou a Schëlleren op d'Säit.",
+   "cue": "Hal d'Ielebou ënner den Handgelenker."
+  },
+  "forearm_lifts": {
+   "what": "Däin Ënneraarm hieft sech",
+   "why": "Den Uewerarm hëlleft.",
+   "cue": "Hal den Ënneraarm ënnen."
+  },
+  "hands_touch_floor": {
+   "what": "Deng Hänn beréieren de Buedem",
+   "why": "D'Muskele kënne raschten.",
+   "cue": "Hal d'Hänn vum Buedem ewech."
+  },
+  "weights_clash": {
+   "what": "D'Hantele schloen uneneen",
+   "why": "Du kanns d'Kontroll verléieren.",
+   "cue": "Stopp kuerz ier se sech beréieren."
+  },
+  "weak_pinch": {
+   "what": "Du häls mat der Handfläch",
+   "why": "Fanger an Daum schaffen net.",
+   "cue": "Dréck mat de Fangerspëtzen a benotz all Fanger."
+  },
+  "neck_off_line": {
+   "what": "Däi Kapp ass net an der Linn",
+   "why": "Den Hals leit.",
+   "cue": "Hal den Hals laang, an enger Linn mam Réck."
+  },
+  "pulls_neck": {
+   "what": "Du zitts um Hals",
+   "why": "Den Hals leit.",
+   "cue": "Looss Plaz tëscht Kënn a Broscht."
+  },
+  "knees_cave": {
+   "what": "Deng Knéie falen no bannen",
+   "why": "D'Knéigelenk gëtt vun der Säit belaascht.",
+   "cue": "Dréck d'Knéien no baussen, Richtung Zéiwen."
+  },
+  "knee_caves": {
+   "what": "Däi Knéi fält no bannen",
+   "why": "D'Knéigelenk gëtt vun der Säit belaascht.",
+   "cue": "Hal de Knéi an der Richtung vun den Zéiwen."
+  },
+  "knees_past_toes": {
+   "what": "Deng Knéie sinn ze wäit vir",
+   "why": "De viischten Deel vun de Knéie kritt méi Drock.",
+   "cue": "Setz d'Féiss e bësse méi no vir."
+  },
+  "knee_locks": {
+   "what": "Du spärs d'Knéien",
+   "why": "D'Laascht geet vun de Muskelen an d'Gelenk.",
+   "cue": "Hal d'Knéien liicht gebéit."
+  },
+  "knee_angle_changes": {
+   "what": "Deng Knéie béie sech ze vill",
+   "why": "Et gëtt eng Knéibeug.",
+   "cue": "Hal d'Knéie roueg an dréck d'Hëften no hannen."
+  },
+  "knees_bend": {
+   "what": "Deng Knéie béie sech",
+   "why": "D'Uewerschenkelen iwwerhuelen d'Aarbecht.",
+   "cue": "Hal d'Bee riicht."
+  },
+  "support_leg_bends": {
+   "what": "Däin anert Bee béit sech",
+   "why": "Du verléiers d'Streckung an d'Gläichgewiicht.",
+   "cue": "Hal dat anert Bee riicht."
+  },
+  "heels_lift": {
+   "what": "Deng Ferse ginn erop",
+   "why": "Du kipps no vir an d'Knéien droen d'Laascht.",
+   "cue": "Dréck d'Fersen an de Buedem."
+  },
+  "stiff_landing": {
+   "what": "Du lands mat steife Been",
+   "why": "D'Gelenker kréien de Schlag.",
+   "cue": "Béi d'Knéien a land mëll."
+  },
+  "step_length_off": {
+   "what": "Deng Schrëttlängt stëmmt net",
+   "why": "E kuerze Schrëtt belaascht de Knéi, e laangen d'Leescht.",
+   "cue": "Pass de Schrëtt un."
+  },
+  "stance_too_wide": {
+   "what": "Deng Féiss sinn ze wäit auserneen",
+   "why": "Leescht an Hëfte leiden.",
+   "cue": "Setz d'Féiss e bësse méi no beieneen."
+  },
+  "kicks_too_big": {
+   "what": "Deng Kicks sinn ze grouss",
+   "why": "Den ënneschte Réck fänkt un sech ze beweegen.",
+   "cue": "Maach méi kleng Kicks."
+  },
+  "hips_far_from_bench": {
+   "what": "Deng Hëfte ginn vun der Bänk ewech",
+   "why": "D'Schëllere ginn ze wäit no hannen.",
+   "cue": "Bleif no un der Bänk."
+  },
+  "no_hip_curl": {
+   "what": "Nëmmen d'Bee beweege sech",
+   "why": "D'Hëftmuskele maachen d'Aarbecht vum Bauch.",
+   "cue": "Roll d'Hëften uewen an."
+  },
+  "step_too_crossed": {
+   "what": "Du kräizs d'Bee ze wäit",
+   "why": "Knéi an Hëft ginn verdréit.",
+   "cue": "Kräiz e bësse manner."
+  },
+  "feet_too_early": {
+   "what": "Deng Féiss beweege sech ze fréi",
+   "why": "D'Gewiicht kënnt op d'Schëlleren, ier d'Äerm prett sinn.",
+   "cue": "Dréck fir d'éischt erop, da beweeg d'Féiss."
+  },
+  "lifts_with_back": {
+   "what": "Du hiefs mam Réck",
+   "why": "Den ënneschte Réck gëtt op eemol belaascht.",
+   "cue": "Béi d'Knéien an hief mat de Been."
+  },
+  "too_heavy": {
+   "what": "D'Gewiicht ass ze schwéier",
+   "why": "D'Seen baussen um Ieleboun leit.",
+   "cue": "Wiel e méi liicht Gewiicht."
+  }
+ },
+ "exercises": {}
+}

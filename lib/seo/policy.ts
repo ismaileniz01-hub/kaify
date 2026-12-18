@@ -165,7 +165,7 @@ export function isProtectedProductPath(pathname: string): boolean {
 export const SEO_CONTENT_DATES = {
   "/": "2026-08-14",
   "/pricing": "2026-08-21",
-  "/privacy": "2026-12-18",
+  "/privacy": "2026-12-19",
   "/terms": "2026-08-21",
   "/refund": "2026-11-28",
   "/cookies": "2026-08-21",

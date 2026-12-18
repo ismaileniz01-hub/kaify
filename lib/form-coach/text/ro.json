@@ -1,0 +1,687 @@
+{
+ "ui": {
+  "setup": "Pregătire",
+  "movement": "Mișcare",
+  "good_rep": "O repetare bună",
+  "breathing": "Respirație",
+  "tempo": "Ritm",
+  "main_muscles": "Mușchi principali",
+  "helper_muscles": "Mușchi ajutători",
+  "mistakes": "Greșeli frecvente",
+  "safety": "Siguranță",
+  "easier": "Mai ușor",
+  "harder": "Mai greu",
+  "rules": "Reguli pentru orice exercițiu",
+  "not_checked": "Camera nu poate verifica asta. Ai grijă la acest lucru.",
+  "cam_start": "Verifică-mi tehnica cu camera",
+  "timer_start": "Pornește cronometrul",
+  "cam_trial": "Este o versiune de probă și poate greși. Dacă te doare ceva, oprește-te, orice ar spune aplicația.",
+  "cam_private": "Imaginea rămâne pe dispozitivul tău. Nimic nu este înregistrat sau trimis.",
+  "cam_download": "Prima dată se descarcă aproximativ 15 MB.",
+  "start": "Start",
+  "finish": "Termină seria",
+  "close": "Închide",
+  "reps": "Repetări",
+  "time": "Timp",
+  "clean_reps": "Repetări curate",
+  "sound_on": "Sunet pornit",
+  "sound_off": "Sunet oprit",
+  "switch_camera": "Schimbă camera",
+  "loading": "Se pregătește camera",
+  "result": "Seria ta",
+  "again": "Încă o serie",
+  "use_reps": "Folosește aceste repetări",
+  "no_issues": "Nu s-au văzut greșeli în ce a putut verifica camera.",
+  "no_permission": "Camera este oprită. Permite accesul din setări și încearcă din nou.",
+  "no_camera": "Camera nu a putut fi deschisă. Închide alte aplicații care o folosesc și încearcă din nou.",
+  "load_failed": "Verificarea tehnicii nu a pornit. Verifică conexiunea și încearcă din nou.",
+  "cam_red": "Greșelile mici se aprind galben, cele mari roșu. Auzi și cum să le corectezi.",
+  "rest": "Pauză",
+  "exact": "Urmărire mai precisă",
+  "exact_hint": "Urmărește articulațiile mai stabil. Descarcă 31 MB, așa că folosește Wi-Fi.",
+  "angle_elbow": "Unghiul cotului",
+  "angle_shoulder": "Unghiul umărului",
+  "angle_hip": "Unghiul șoldului",
+  "angle_knee": "Unghiul genunchiului",
+  "set_of": "Seria {n}/{m}",
+  "next_set": "Seria următoare",
+  "next_exercise": "Exercițiul următor",
+  "finish_exercise": "Termină exercițiul",
+  "finish_workout": "Termină antrenamentul",
+  "finish_anyway": "Lipsesc câteva serii. Termină oricum",
+  "begin_exercise": "Start",
+  "resume": "Continuă",
+  "swap": "Schimbă",
+  "instead_of": "În plan: {name}",
+  "by_hand": "Fă-l fără cameră",
+  "by_camera": "Fă-l cu camera",
+  "set_done": "Serie terminată",
+  "start_now": "Începe acum",
+  "more_rest": "+15 s",
+  "auto_next": "Seria următoare pornește singură după pauză.",
+  "weight": "Greutate (kg)",
+  "more": "Mai mult",
+  "less": "Mai puțin",
+  "congrats": "Bravo!",
+  "all_sets": "Ai terminat toate seriile.",
+  "sets": "Serii",
+  "total_weight": "Greutate totală",
+  "best": "Cel mai bun exercițiu al tău",
+  "improve": "Pentru data viitoare",
+  "verdict_perfect": "Un antrenament grozav",
+  "verdict_strong": "Un antrenament puternic",
+  "verdict_good": "Treabă bună",
+  "verdict_started": "Și începutul contează",
+  "verdict_perfect_why": "Ai terminat toate seriile, iar repetările au fost curate.",
+  "verdict_strong_why": "Ai terminat toate seriile. Pasul următor: repetări mai curate.",
+  "verdict_good_why": "Ai făcut cea mai mare parte din antrenament.",
+  "verdict_started_why": "Azi a fost scurt. Data viitoare mai încearcă o serie.",
+  "sending": "Rezumatul se trimite lui Alex",
+  "sent": "Alex are rezumatul antrenamentului tău.",
+  "send_failed": "Rezumatul nu a fost salvat. Verifică conexiunea și încearcă din nou.",
+  "retry": "Încearcă din nou",
+  "ask_alex": "Vorbește cu Alex",
+  "done": "Gata",
+  "kept": "Antrenamentul rămâne pe acest dispozitiv. Poți continua mai târziu astăzi.",
+  "from_here": "De aici pot verifica {n} din {m} puncte.",
+  "alex_draft": "Mi-am terminat antrenamentul. Cum a fost și ce să schimb data viitoare?",
+  "cam_summary": "După antrenament, Alex primește doar un rezumat scurt: serii, repetări, greutate și ce poți îmbunătăți.",
+  "any_place": "Merge și din alt loc. Dacă nu te văd, îți spun.",
+  "replay_wrong": "Așa ai făcut.",
+  "replay_best": "Cea mai curată repetare a ta.",
+  "replay_note": "Un desen, nu un video.",
+  "one_side": "Pune-l pe partea brațului care lucrează.",
+  "locked": "Te urmăresc doar pe tine",
+  "gentle": "Mică corectare",
+  "firm": "Atenție",
+  "auto_translated": "Acest text a fost tradus automat."
+ },
+ "rules": {
+  "warm_up": "Fă întâi 1-2 serii de încălzire cu greutate mică.",
+  "weight": "Alege o greutate cu care tehnica rămâne bună până la ultima repetare.",
+  "range": "Folosește cea mai mare amplitudine pe care o controlezi.",
+  "pain": "Oprește-te imediat la durere ascuțită, amorțeală, amețeală sau durere în piept.",
+  "pressure": "Dacă ai tensiune mare sau probleme cu inima, nu îți ține niciodată respirația și întreabă întâi medicul."
+ },
+ "breath": {
+  "push": "Expiră când împingi, inspiră când revii.",
+  "pull": "Expiră când tragi, inspiră când revii.",
+  "effort": "Expiră pe partea grea, inspiră când revii.",
+  "steady": "Respiră constant. Nu îți ține respirația.",
+  "brace": "Inspiră și încordează abdomenul înainte de repetare. Expiră după punctul cel mai greu."
+ },
+ "tempo": {
+  "controlled": "1-2 secunde pentru partea grea, 2-3 secunde la revenire.",
+  "jump": "Sus rapid, aterizare moale. Găsește-ți echilibrul înainte de următoarea repetare.",
+  "hold": "Stai nemișcat. Oprește-te când tehnica se strică.",
+  "slow": "Încet și fără oprire, 4-6 secunde pe repetare.",
+  "rhythm": "Cât de repede poți, cu șoldurile și spatele nemișcate.",
+  "walk": "Pași scurți și egali. Nu te grăbi.",
+  "climb": "Oprește-te după fiecare pas și găsește-ți echilibrul."
+ },
+ "view": {
+  "side": "Pune telefonul în lateral, la înălțimea șoldului, la 2-3 metri.",
+  "front": "Pune telefonul în față, la înălțimea pieptului, la 2-3 metri.",
+  "diagonal": "Pune telefonul în diagonală în față, la înălțimea șoldului, la 2-3 metri.",
+  "back": "Pune telefonul în spate, la înălțimea pieptului, la 2-3 metri.",
+  "head": "Pune telefonul în spatele capului, puțin mai sus decât banca, la 2 metri.",
+  "above": "Pune telefonul sus, ca să te vadă de deasupra."
+ },
+ "level": {
+  "full": "Numără repetările și verifică tehnica.",
+  "partial": "Numără repetările și verifică o parte din tehnică.",
+  "count": "Numără repetările, verifică amplitudinea și ritmul. Aparatul ascunde restul corpului.",
+  "timer": "Doar cronometrează. Camera nu poate evalua acest exercițiu."
+ },
+ "status": {
+  "step_back": "Dă-te înapoi până se vede tot corpul.",
+  "too_dark": "E prea întuneric. Aprinde mai multă lumină.",
+  "one_person": "Te urmăresc doar pe tine. Dacă am ales pe altcineva, atinge-te pe ecran.",
+  "hold_still": "Stai nemișcat în poziția de start.",
+  "begin": "Gata. Poți începe.",
+  "lost": "Nu te văd bine. Numărătoarea e în pauză.",
+  "fixed": "Așa e mai bine. Continuă la fel.",
+  "last_two": "Încă două repetări.",
+  "target": "Țintă atinsă. Poți termina seria.",
+  "move": "Nu te văd bine de aici. Mută telefonul sau schimbă-ți locul."
+ },
+ "advice": {
+  "stop_and_check": "Oprește-te aici. Corectează tehnica înainte de seria următoare.",
+  "lighten": "Ia o greutate mai mică la seria următoare.",
+  "fix_one_thing": "Păstrează greutatea și lucrează la acest singur punct în seria următoare.",
+  "keep": "Serie bună. Fă-o la fel pe următoarea.",
+  "progress": "Serie curată. Următoarea poate fi puțin mai grea.",
+  "not_enough_data": "Camera a văzut prea puțin ca să evalueze seria."
+ },
+ "muscle": {
+  "chest": "Piept",
+  "upper_chest": "Partea de sus a pieptului",
+  "lower_chest": "Partea de jos a pieptului",
+  "front_delts": "Umeri față",
+  "side_delts": "Umeri lateral",
+  "rear_delts": "Umeri spate",
+  "shoulders": "Umeri",
+  "rotator_cuff": "Coafa rotatorilor",
+  "triceps": "Triceps",
+  "biceps": "Biceps",
+  "forearms": "Antebrațe",
+  "grip": "Priză",
+  "lats": "Marele dorsal",
+  "mid_back": "Mijlocul spatelui",
+  "upper_back": "Partea de sus a spatelui",
+  "traps": "Trapez",
+  "lower_back": "Zona lombară",
+  "abs": "Abdomen",
+  "obliques": "Oblici",
+  "glutes": "Fesieri",
+  "side_glutes": "Lateralul șoldurilor",
+  "quads": "Partea din față a coapselor",
+  "hamstrings": "Partea din spate a coapselor",
+  "inner_thighs": "Interiorul coapselor",
+  "hip_flexors": "Flexorii șoldului",
+  "calves": "Gambe",
+  "deep_calves": "Mușchiul adânc al gambei (solear)",
+  "heart_lungs": "Inimă și plămâni",
+  "stabilizers": "Mușchi de echilibru"
+ },
+ "talk": {
+  "good": [
+   "Foarte bine, exact așa.",
+   "Repetare curată, continuă.",
+   "Tehnica arată bine.",
+   "Ritm frumos.",
+   "Asta e."
+  ],
+  "push": [
+   "Hai, poți.",
+   "Nu te opri, aproape ai terminat.",
+   "Ai putere, continuă.",
+   "Încă una, hai."
+  ],
+  "grind": [
+   "Văd că devine greu. Termină.",
+   "Mai încet, dar cu control. Continuă.",
+   "Acum contează. Nu te opri."
+  ],
+  "half": [
+   "Ești la jumătate, ține-o tot așa.",
+   "Jumătate e gata."
+  ],
+  "posture": [
+   "Stai drept și încordează abdomenul.",
+   "Respiră, nu îți ține respirația.",
+   "Relaxează umerii.",
+   "Nu te grăbi la revenire."
+  ],
+  "extra": [
+   "Ai depășit ținta, grozav.",
+   "Asta e bonus.",
+   "Continuă cât timp tehnica rămâne bună."
+  ],
+  "idle": [
+   "Continuă când ești gata.",
+   "Respiră o dată, apoi încă una."
+  ],
+  "hold": [
+   "Foarte bine, stai nemișcat.",
+   "Rezistă, merge bine.",
+   "Încă puțin, poți."
+  ],
+  "rest": [
+   "Serie bună. Acum odihnește-te.",
+   "Serie gata. Trage-ți sufletul.",
+   "Frumos. Bea puțină apă și odihnește-te."
+  ],
+  "rest_soon": [
+   "Mai sunt zece secunde, pregătește-te."
+  ],
+  "set_go": [
+   "Seria următoare. Ia-ți locul.",
+   "Pauza s-a terminat. Pregătește-te."
+  ],
+  "last_set": [
+   "Ultima serie. Dă tot ce ai.",
+   "Asta e ultima serie, hai."
+  ],
+  "exercise_done": [
+   "Bravo, exercițiul e gata.",
+   "Toate seriile sunt gata, bravo."
+  ],
+  "workout_done": [
+   "Felicitări, antrenamentul e gata. Treabă grozavă."
+  ]
+ },
+ "issues": {
+  "partial_depth": {
+   "what": "Nu cobori destul",
+   "why": "Lipsește partea în care mușchiul se întinde.",
+   "cue": "Coboară puțin mai mult."
+  },
+  "partial_top": {
+   "what": "Te oprești prea devreme",
+   "why": "Mușchiul nu se contractă complet.",
+   "cue": "Termină mișcarea."
+  },
+  "partial_pull": {
+   "what": "Nu tragi destul",
+   "why": "Omoplații nu se apropie.",
+   "cue": "Trage puțin mai mult."
+  },
+  "heel_not_low": {
+   "what": "Călcâiele nu coboară destul",
+   "why": "Gamba nu se întinde, iar partea asta contează cel mai mult.",
+   "cue": "Lasă călcâiele mai jos."
+  },
+  "no_full_stretch": {
+   "what": "Nu revii complet",
+   "why": "Lipsește partea în care mușchiul se întinde.",
+   "cue": "Revino până când brațele sunt drepte."
+  },
+  "arms_not_straight": {
+   "what": "Brațele nu se întind",
+   "why": "Lipsește partea cea mai grea a mișcării.",
+   "cue": "Întinde brațele complet."
+  },
+  "hips_not_open": {
+   "what": "Șoldurile nu se deschid complet",
+   "why": "Fesierii nu se contractă complet.",
+   "cue": "Împinge șoldurile mai mult și strânge fesierii."
+  },
+  "knee_drive_short": {
+   "what": "Genunchiul nu vine destul în față",
+   "why": "Abdomenul face doar jumătate din muncă.",
+   "cue": "Adu genunchiul mai aproape de piept."
+  },
+  "holds_too_high": {
+   "what": "Stai prea sus",
+   "why": "Coapsele duc mai puțin.",
+   "cue": "Coboară puțin."
+  },
+  "drops_fast": {
+   "what": "Revii prea repede",
+   "why": "Mușchii se odihnesc, iar articulațiile preiau șocul.",
+   "cue": "Încetinește la revenire."
+  },
+  "rushes": {
+   "what": "Te miști prea repede",
+   "why": "Lucrează avântul, nu mușchii.",
+   "cue": "Încetinește și controlează mișcarea."
+  },
+  "no_pause": {
+   "what": "Nu faci pauză",
+   "why": "Mușchiul nu se contractă complet.",
+   "cue": "Oprește-te o clipă la capăt."
+  },
+  "bounces": {
+   "what": "Bara ricoșează din piept",
+   "why": "Pierzi controlul, iar coastele primesc lovitura.",
+   "cue": "Fă o pauză scurtă pe piept."
+  },
+  "hips_sag": {
+   "what": "Șoldurile se lasă în jos",
+   "why": "Zona lombară duce greul în locul abdomenului.",
+   "cue": "Încordează abdomenul și ridică șoldurile."
+  },
+  "hips_high": {
+   "what": "Șoldurile sunt prea sus",
+   "why": "Abdomenul și pieptul lucrează mai puțin.",
+   "cue": "Coboară șoldurile într-o linie dreaptă."
+  },
+  "hips_drop": {
+   "what": "Șoldurile coboară",
+   "why": "Greul trece de pe umeri pe piept.",
+   "cue": "Ține șoldurile sus."
+  },
+  "body_breaks": {
+   "what": "Corpul se îndoaie din șolduri",
+   "why": "Șoldurile se leagănă, în loc să tragă spatele.",
+   "cue": "Mișcă tot corpul ca un întreg."
+  },
+  "torso_swings": {
+   "what": "Îți legeni trunchiul",
+   "why": "Avântul ridică greutatea, iar zona lombară suferă.",
+   "cue": "Ține corpul nemișcat. Ia mai puțin dacă e nevoie."
+  },
+  "torso_rises": {
+   "what": "Trunchiul se ridică",
+   "why": "Picioarele și zona lombară preiau munca.",
+   "cue": "Păstrează același unghi al trunchiului."
+  },
+  "torso_turns": {
+   "what": "Corpul se răsucește",
+   "why": "Răsucirea înlocuiește munca mușchiului.",
+   "cue": "Ține pieptul și șoldurile drepte."
+  },
+  "leans_back": {
+   "what": "Te lași pe spate",
+   "why": "Zona lombară este comprimată.",
+   "cue": "Strânge fesierii și abdomenul și stai drept."
+  },
+  "leans_sideways": {
+   "what": "Te apleci într-o parte",
+   "why": "O singură parte a spatelui duce greul.",
+   "cue": "Ține umerii la același nivel."
+  },
+  "chest_drops": {
+   "what": "Pieptul cade în față",
+   "why": "Greul trece pe zona lombară.",
+   "cue": "Ține pieptul sus."
+  },
+  "hips_rise_first": {
+   "what": "Șoldurile urcă primele",
+   "why": "Spatele trebuie să ridice singur greutatea.",
+   "cue": "Ridică pieptul și șoldurile împreună."
+  },
+  "overextends_top": {
+   "what": "Te lași pe spate sus",
+   "why": "Zona lombară este comprimată.",
+   "cue": "Doar stai drept. Nu te lăsa pe spate."
+  },
+  "lifts_too_high": {
+   "what": "Ridici prea sus",
+   "why": "Zona lombară este comprimată.",
+   "cue": "Ridică mai puțin și cu control."
+  },
+  "hips_lift": {
+   "what": "Șoldurile se desprind de suport",
+   "why": "Zona lombară se arcuiește și duce greul.",
+   "cue": "Apasă șoldurile pe suport."
+  },
+  "hips_move": {
+   "what": "Șoldurile se mișcă",
+   "why": "Șoldurile fac munca abdomenului.",
+   "cue": "Ține șoldurile nemișcate și rulează abdomenul."
+  },
+  "leaves_pad": {
+   "what": "Te desprinzi de suport",
+   "why": "Pierzi sprijinul și ajută zona lombară.",
+   "cue": "Rămâi cu corpul pe suport."
+  },
+  "hip_bends": {
+   "what": "Șoldurile se îndoaie",
+   "why": "Abdomenul pierde tensiunea.",
+   "cue": "Ține corpul într-o linie."
+  },
+  "back_off_wall": {
+   "what": "Spatele se desprinde de perete",
+   "why": "Pierzi sprijinul.",
+   "cue": "Apasă spatele pe perete."
+  },
+  "back_rounds": {
+   "what": "Spatele se rotunjește",
+   "why": "Crește solicitarea coloanei.",
+   "cue": "Oprește-te, ia mai puțin și îndreaptă spatele."
+  },
+  "back_arches": {
+   "what": "Zona lombară se arcuiește",
+   "why": "Zona lombară duce greul.",
+   "cue": "Încordează abdomenul și trage coastele în jos."
+  },
+  "low_back_lifts": {
+   "what": "Zona lombară se ridică de pe sol",
+   "why": "Mușchii șoldului trag de coloană.",
+   "cue": "Apasă zona lombară și ține picioarele mai sus."
+  },
+  "pelvis_tucks": {
+   "what": "Șoldurile se ridică de pe suport",
+   "why": "Zona lombară se rotunjește sub greutate.",
+   "cue": "Nu coborî atât de mult."
+  },
+  "elbows_flare": {
+   "what": "Coatele se duc în lateral",
+   "why": "Umerii duc mai mult.",
+   "cue": "Adu coatele mai aproape de corp."
+  },
+  "elbows_drop": {
+   "what": "Coatele coboară",
+   "why": "Devine un ramat obișnuit.",
+   "cue": "Ține coatele la înălțimea umerilor."
+  },
+  "elbow_bends": {
+   "what": "Unghiul coatelor se schimbă",
+   "why": "Brațele preiau munca.",
+   "cue": "Păstrează aceeași îndoire a coatelor."
+  },
+  "elbow_drifts": {
+   "what": "Brațele se mișcă de la umăr",
+   "why": "Umerii preiau munca.",
+   "cue": "Ține partea de sus a brațelor nemișcată."
+  },
+  "arm_leaves_pad": {
+   "what": "Brațul se desprinde de suport",
+   "why": "Ajută umărul și spatele.",
+   "cue": "Apasă brațul pe suport."
+  },
+  "arms_bend": {
+   "what": "Brațele se îndoaie",
+   "why": "Trage bicepsul în locul trapezului.",
+   "cue": "Ține brațele drepte."
+  },
+  "shrugs": {
+   "what": "Ridici umerii",
+   "why": "Mușchii gâtului preiau munca.",
+   "cue": "Coboară umerii, departe de urechi."
+  },
+  "above_shoulder": {
+   "what": "Ridici peste nivelul umerilor",
+   "why": "Rămâne mai puțin loc în articulația umărului.",
+   "cue": "Oprește-te la înălțimea umerilor."
+  },
+  "hand_above_elbow": {
+   "what": "Mâinile sunt mai sus decât coatele",
+   "why": "Greul trece pe partea din față a umerilor.",
+   "cue": "Condu mișcarea din coate."
+  },
+  "shoulder_too_deep": {
+   "what": "Cobori prea mult",
+   "why": "Partea din față a umărului se întinde prea tare.",
+   "cue": "Nu coborî atât de jos."
+  },
+  "arms_too_far_back": {
+   "what": "Brațele merg prea mult în spate",
+   "why": "Partea din față a umărului se întinde prea tare.",
+   "cue": "Oprește-te la nivelul umerilor."
+  },
+  "uneven_arms": {
+   "what": "Brațele nu se mișcă egal",
+   "why": "O parte muncește mai mult.",
+   "cue": "Mișcă ambele brațe împreună."
+  },
+  "support_arm_bends": {
+   "what": "Brațul de sprijin se îndoaie",
+   "why": "Devine o flotare obișnuită.",
+   "cue": "Întinde celălalt braț."
+  },
+  "hands_too_far_up": {
+   "what": "Mâinile sunt prea în față",
+   "why": "Umerii și încheieturile sunt solicitate.",
+   "cue": "Pune mâinile sub piept."
+  },
+  "hands_too_narrow": {
+   "what": "Mâinile sunt prea apropiate",
+   "why": "Încheieturile și coatele sunt solicitate.",
+   "cue": "Pune mâinile la lățimea umerilor."
+  },
+  "shoulders_behind_hands": {
+   "what": "Umerii nu sunt deasupra mâinilor",
+   "why": "Umerii pierd încărcarea.",
+   "cue": "Adu umerii deasupra mâinilor."
+  },
+  "pulls_too_high": {
+   "what": "Tragi prea sus",
+   "why": "Lucrează gâtul și brațele în locul spatelui.",
+   "cue": "Trage coatele spre șolduri."
+  },
+  "bar_too_high": {
+   "what": "Bara coboară prea sus pe piept",
+   "why": "Partea din față a umerilor este solicitată.",
+   "cue": "Coboară bara spre partea de jos a pieptului."
+  },
+  "bar_drifts": {
+   "what": "Greutatea se depărtează de corp",
+   "why": "Crește solicitarea spatelui și a umerilor.",
+   "cue": "Ține greutatea aproape de corp."
+  },
+  "behind_neck": {
+   "what": "Tragi la ceafă",
+   "why": "Umerii și gâtul sunt în pericol.",
+   "cue": "Trage spre partea de sus a pieptului, în față."
+  },
+  "arms_swing": {
+   "what": "Îți legeni brațele",
+   "why": "Brațele dau avânt, iar abdomenul se odihnește.",
+   "cue": "Ține brațele nemișcate."
+  },
+  "arms_only": {
+   "what": "Se mișcă doar brațele",
+   "why": "Oblicii nu lucrează.",
+   "cue": "Rotește și umerii."
+  },
+  "rotation_missing": {
+   "what": "Nu termini rotirea",
+   "why": "O parte a umărului nu lucrează.",
+   "cue": "Rotește mâinile complet."
+  },
+  "rolls_shoulders": {
+   "what": "Rotești umerii",
+   "why": "Articulația se freacă fără folos.",
+   "cue": "Ridică drept în sus."
+  },
+  "shoulders_forward": {
+   "what": "Umerii cad în față",
+   "why": "Pieptul și spatele de sus pierd tensiunea.",
+   "cue": "Ridică pieptul și ține umerii în spate."
+  },
+  "wrist_bends": {
+   "what": "Încheieturile se îndoaie în spate",
+   "why": "Încheieturile sunt solicitate.",
+   "cue": "Ține încheieturile drepte."
+  },
+  "forearm_tilts": {
+   "what": "Coatele nu sunt sub încheieturi",
+   "why": "Greutatea trage coatele și umerii în lateral.",
+   "cue": "Ține coatele sub încheieturi."
+  },
+  "forearm_lifts": {
+   "what": "Antebrațul se ridică",
+   "why": "Ajută partea de sus a brațului.",
+   "cue": "Ține antebrațul jos."
+  },
+  "hands_touch_floor": {
+   "what": "Mâinile ating solul",
+   "why": "Mușchii se pot odihni.",
+   "cue": "Ține mâinile deasupra solului."
+  },
+  "weights_clash": {
+   "what": "Ganterele se lovesc",
+   "why": "Poți pierde controlul.",
+   "cue": "Oprește-te chiar înainte să se atingă."
+  },
+  "weak_pinch": {
+   "what": "Ții cu palma",
+   "why": "Degetele nu lucrează.",
+   "cue": "Strânge cu vârfurile și folosește toate degetele."
+  },
+  "neck_off_line": {
+   "what": "Capul nu este aliniat",
+   "why": "Gâtul este solicitat.",
+   "cue": "Ține gâtul lung, în linie cu spatele."
+  },
+  "pulls_neck": {
+   "what": "Tragi de gât",
+   "why": "Gâtul este solicitat.",
+   "cue": "Lasă spațiu între bărbie și piept."
+  },
+  "knees_cave": {
+   "what": "Genunchii cad spre interior",
+   "why": "Articulația genunchiului este solicitată din lateral.",
+   "cue": "Împinge genunchii în afară, pe linia degetelor."
+  },
+  "knee_caves": {
+   "what": "Genunchiul cade spre interior",
+   "why": "Articulația genunchiului este solicitată din lateral.",
+   "cue": "Ține genunchiul pe linia degetelor."
+  },
+  "knees_past_toes": {
+   "what": "Genunchii sunt prea în față",
+   "why": "Crește presiunea pe partea din față a genunchilor.",
+   "cue": "Mută tălpile puțin mai în față."
+  },
+  "knee_locks": {
+   "what": "Blochezi genunchii",
+   "why": "Greul trece de pe mușchi pe articulație.",
+   "cue": "Ține genunchii ușor îndoiți."
+  },
+  "knee_angle_changes": {
+   "what": "Genunchii se îndoaie prea mult",
+   "why": "Devine o genuflexiune.",
+   "cue": "Ține genunchii nemișcați și du șoldurile în spate."
+  },
+  "knees_bend": {
+   "what": "Genunchii se îndoaie",
+   "why": "Coapsele preiau munca.",
+   "cue": "Ține picioarele drepte."
+  },
+  "support_leg_bends": {
+   "what": "Celălalt picior se îndoaie",
+   "why": "Pierzi întinderea și echilibrul.",
+   "cue": "Ține celălalt picior drept."
+  },
+  "heels_lift": {
+   "what": "Călcâiele se ridică",
+   "why": "Te apleci în față și suferă genunchii.",
+   "cue": "Apasă călcâiele pe sol."
+  },
+  "stiff_landing": {
+   "what": "Aterizezi cu picioarele rigide",
+   "why": "Articulațiile preiau șocul.",
+   "cue": "Îndoaie genunchii și aterizează moale."
+  },
+  "step_length_off": {
+   "what": "Lungimea pasului nu e bună",
+   "why": "Pasul scurt solicită genunchiul, cel lung zona inghinală.",
+   "cue": "Ajustează pasul."
+  },
+  "stance_too_wide": {
+   "what": "Tălpile sunt prea depărtate",
+   "why": "Zona inghinală și șoldurile sunt solicitate.",
+   "cue": "Apropie puțin tălpile."
+  },
+  "kicks_too_big": {
+   "what": "Dai din picioare prea larg",
+   "why": "Zona lombară începe să se miște.",
+   "cue": "Fă mișcări mai mici."
+  },
+  "hips_far_from_bench": {
+   "what": "Șoldurile se depărtează de bancă",
+   "why": "Umerii sunt forțați în spate.",
+   "cue": "Rămâi aproape de bancă."
+  },
+  "no_hip_curl": {
+   "what": "Se mișcă doar picioarele",
+   "why": "Mușchii șoldului fac munca abdomenului.",
+   "cue": "Rulează șoldurile în sus la final."
+  },
+  "step_too_crossed": {
+   "what": "Încrucișezi piciorul prea mult",
+   "why": "Genunchiul și șoldul se răsucesc.",
+   "cue": "Încrucișează puțin mai puțin."
+  },
+  "feet_too_early": {
+   "what": "Muți tălpile prea devreme",
+   "why": "Greutatea cade pe umeri înainte ca brațele să fie gata.",
+   "cue": "Împinge întâi, apoi mută tălpile."
+  },
+  "lifts_with_back": {
+   "what": "Ridici cu spatele",
+   "why": "Zona lombară este încărcată brusc.",
+   "cue": "Îndoaie genunchii și ridică din picioare."
+  },
+  "too_heavy": {
+   "what": "Greutatea este prea mare",
+   "why": "Tendonul de pe exteriorul cotului este solicitat.",
+   "cue": "Alege o greutate mai mică."
+  }
+ },
+ "exercises": {}
+}
