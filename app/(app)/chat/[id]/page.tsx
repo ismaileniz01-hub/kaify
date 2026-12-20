@@ -18,6 +18,7 @@ import { CoachHeaderStat } from "@/components/chat/CoachHeaderStat";
 import { coachPoseSrc } from "@/lib/chat/coach-pose";
 import { useKeyboardOffset } from "@/hooks/useKeyboardOffset";
 import { coachAvatarTransitionName } from "@/lib/motion/shared-element";
+import { ChatBubbleSkeleton } from "@/components/chat/ChatBubbleSkeleton";
 
 const LiveChatPanel = dynamic(
   () =>
@@ -31,9 +32,10 @@ const LiveChatPanel = dynamic(
 function ChatLoadingFallback() {
   const { t } = useLang();
   return (
-    <div className="flex flex-1 items-center justify-center text-xs type-muted">
-      {t("chat.loading")}
-    </div>
+    <>
+      <ChatBubbleSkeleton />
+      <p className="sr-only">{t("chat.loading")}</p>
+    </>
   );
 }
 

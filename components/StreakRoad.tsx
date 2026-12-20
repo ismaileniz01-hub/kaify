@@ -314,7 +314,10 @@ export function StreakRoad({
               {t("streak.kai_level_ready", { level })}
             </>
           ) : unlocked && !pendingKaiLevel ? (
-            `✓ ${t("streak.kai_level", { level })}`
+            <>
+              <Check className="h-3.5 w-3.5" />
+              {t("streak.kai_level", { level })}
+            </>
           ) : (
             <>
               <Lock className="h-3.5 w-3.5" />
@@ -497,10 +500,10 @@ export function StreakRoad({
               : "bg-[var(--ink-2)] ring-[var(--ink-line-strong)]"
           }`}>
             <Gem className="mx-auto h-8 w-8" style={GEM_ICON_STYLE} />
-            <p className="mt-1 text-lg font-bold text-purple-200">
-              +{justClaimed.type === "milestone" ? MILESTONE_GEM_REWARD : justClaimed.value === SPECIAL_STATION_DAY ? SPECIAL_STATION_GEM_REWARD : STATION_GEM_REWARD} 💎
+            <p className="ink-figure mt-1 text-lg font-bold text-[var(--fg-1)]">
+              +{justClaimed.type === "milestone" ? MILESTONE_GEM_REWARD : justClaimed.value === SPECIAL_STATION_DAY ? SPECIAL_STATION_GEM_REWARD : STATION_GEM_REWARD}
             </p>
-            <p className="text-xs text-purple-300/70">
+            <p className="text-xs text-[var(--fg-2)]">
               {justClaimed.type === "milestone"
                 ? t("streak.day_streak", { day: justClaimed.value })
                 : justClaimed.value === SPECIAL_STATION_DAY

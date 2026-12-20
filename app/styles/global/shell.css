@@ -16,11 +16,13 @@
   );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  transition: transform 180ms ease;
+  /* Shows again at once; hides only after it has slid away. */
+  transition: transform 220ms var(--ease-ink, ease), visibility 0s;
 }
 
 /* Keyboard open: the dock would sit on top of focused fields and CTAs. */
 html[data-keyboard-open] .bottom-nav {
+  transition: transform 220ms var(--ease-ink, ease), visibility 0s 220ms;
   visibility: hidden;
   pointer-events: none;
   transform: translate(-50%, 100%);

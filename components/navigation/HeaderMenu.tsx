@@ -54,14 +54,14 @@ export function HeaderMenu({ items }: { items: HeaderMenuItem[] }) {
         <div
           id={menuId}
           role="menu"
-          className="absolute end-0 top-[calc(100%+0.35rem)] z-40 min-w-44 overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/95 py-1 shadow-xl shadow-black/40"
+          className="ink-enter absolute end-0 top-[calc(100%+0.35rem)] z-40 min-w-44 origin-top-right overflow-hidden rounded-[var(--r-panel)] border border-[var(--ink-line-strong)] bg-[var(--ink-2)] py-1 shadow-xl shadow-black/50"
         >
           {items.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               role="menuitem"
-              className="flex min-h-11 items-center gap-2 px-3 text-sm font-medium text-zinc-200 hover:bg-white/5"
+              className="flex min-h-11 items-center gap-2 px-3 text-sm font-medium text-[var(--fg-1)] transition-colors active:bg-[var(--ink-3)] [@media(hover:hover)]:hover:bg-[var(--ink-3)]"
               onClick={() => {
                 void hapticSelection();
                 setOpen(false);

@@ -12,6 +12,7 @@ import {
   CoachCard,
   HomeHero,
   WeekCard,
+  WeekCardPlaceholder,
   splitGreeting,
   useDaypart,
   useHomeAnalytics,
@@ -397,14 +398,25 @@ function WelcomeContent() {
           <CalorieCard
             eaten={eaten}
             goal={calorieGoal}
-            macros={{ protein: proteinG, carbs: day?.carbsG ?? 0, fat: day?.fatG ?? 0 }}
-            macroGoals={{ protein: proteinGoalG, carbs: day?.carbsGoalG ?? 0, fat: day?.fatGoalG ?? 0 }}
+            macros={{
+              protein: proteinG,
+              carbs: day?.carbsG ?? home.today?.carbsG ?? 0,
+              fat: day?.fatG ?? home.today?.fatG ?? 0,
+            }}
+            macroGoals={{
+              protein: proteinGoalG,
+              carbs: day?.carbsGoalG ?? home.today?.carbsGoalG ?? 0,
+              fat: day?.fatGoalG ?? home.today?.fatGoalG ?? 0,
+            }}
             ready={!holding}
           />
         ) : null}
 
         {analytics && analytics.calorieHistory.length > 0 ? (
           <WeekCard days={analytics.calorieHistory} todayIso={analytics.today.entryDate} />
+        ) : home && !analytics ? (
+          // Holds the week card's place so the cards below never jump.
+          <WeekCardPlaceholder />
         ) : null}
 
         {home ? (

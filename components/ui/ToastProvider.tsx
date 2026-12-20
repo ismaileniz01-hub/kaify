@@ -34,10 +34,11 @@ type ToastContextValue = {
 };
 
 const ToastContext = createContext<ToastContextValue | null>(null);
+// The app's own status colours and surfaces (tokens.css), not Tailwind's.
 const toneStyles: Record<ToastTone, string> = {
-  success: "border-emerald-400/25 text-emerald-300",
-  error: "border-red-400/25 text-red-300",
-  info: "border-purple-400/25 text-purple-300",
+  success: "border-[color-mix(in_srgb,var(--good)_30%,transparent)] text-[var(--good)]",
+  error: "border-[color-mix(in_srgb,var(--bad)_30%,transparent)] text-[var(--bad)]",
+  info: "border-[color-mix(in_srgb,var(--accent)_30%,transparent)] text-[var(--accent)]",
 };
 
 function ToastIcon({ tone }: { tone: ToastTone }) {
@@ -191,7 +192,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                   scheduleDismiss(item.id);
                 }
               }}
-              className={`premium-toast pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-2xl border bg-zinc-950/92 px-4 py-3.5 shadow-2xl shadow-black/40 backdrop-blur-xl ${toneStyles[tone]} ${
+              className={`premium-toast pointer-events-auto flex w-full max-w-sm items-start gap-3 rounded-[var(--r-panel)] border bg-[color-mix(in_srgb,var(--ink-2)_95%,transparent)] px-4 py-3.5 shadow-2xl shadow-black/40 backdrop-blur-xl ${toneStyles[tone]} ${
                 item.leaving ? "premium-toast--leaving" : ""
               }`}
             >
@@ -199,9 +200,9 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 <ToastIcon tone={tone} />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-sm font-semibold text-white">{item.title}</p>
+                <p className="text-sm font-semibold text-[var(--fg-1)]">{item.title}</p>
                 {item.description ? (
-                  <p className="mt-0.5 text-xs leading-relaxed text-zinc-400">
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--fg-2)]">
                     {item.description}
                   </p>
                 ) : null}

@@ -1,5 +1,6 @@
 "use client";
 
+import { AccountSkeleton } from "@/components/account/AccountSkeleton";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -152,14 +153,14 @@ export function MyAccountPage() {
 
   if (isLoading || !isAuthenticated || !profile || !userProfile) {
     return (
-      <div className="landing-site flex min-h-screen flex-col items-center justify-center gap-4 px-6">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-white/60" />
+      <div className="phone-shell analytics-gradient flex min-h-screen flex-col gap-4 px-4 pb-8 pt-14">
+        {loadStuck ? null : <AccountSkeleton />}
         {loadStuck ? (
           <>
-            <p className="text-center text-sm text-zinc-400">{t("errors.NETWORK")}</p>
+            <p className="mt-24 text-center text-sm text-[var(--fg-2)]">{t("errors.NETWORK")}</p>
             <button
               type="button"
-              className="touch-44 account-btn account-btn--primary w-auto px-5"
+              className="touch-44 account-btn account-btn--primary mx-auto w-auto px-5"
               onClick={() => {
                 setLoadStuck(false);
                 void refreshSession();

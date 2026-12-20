@@ -607,15 +607,15 @@ export default function SettingsPage() {
                           <>
                             <div
                               data-app-overlay="open"
-                              className="fixed inset-0 z-40"
+                              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px]"
                               onClick={() => {
                                 setLangPickerOpen(false);
                                 setLangSearch("");
                               }}
                             />
-                            <div className="fixed start-1/2 top-1/2 z-50 max-h-[min(70dvh,36rem)] w-[min(22rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 animate-in st-picker overflow-hidden">
+                            <div className="fixed inset-x-0 top-1/2 z-50 mx-auto max-h-[min(70dvh,36rem)] w-[min(22rem,calc(100vw-2rem))] -translate-y-1/2 animate-in st-picker overflow-hidden">
                               <div className="relative border-b border-[var(--ink-line)] px-3 py-2.5">
-                                <Search className="absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-3)]" />
+                                <Search className="absolute start-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-3)]" />
                                 <input
                                   type="text"
                                   value={langSearch}
@@ -623,7 +623,7 @@ export default function SettingsPage() {
                                   placeholder={`${t("settings.lang")}...`}
                                   aria-label={t("settings.lang")}
                                   autoFocus
-                                  className="st-input w-full py-1.5 pl-7 pr-2"
+                                  className="st-input w-full py-1.5 ps-7 pe-2"
                                 />
                               </div>
                               <div className="max-h-[min(60dvh,28rem)] overflow-y-auto overscroll-contain py-1">
@@ -644,7 +644,7 @@ export default function SettingsPage() {
                                           setLangPickerOpen(false);
                                           setLangSearch("");
                                         }}
-                                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-xs transition ${
+                                        className={`flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-start text-sm transition ${
                                           isActive
                                             ? "bg-[var(--ink-3)] text-[var(--fg-1)]"
                                             : "text-[var(--fg-2)] hover:bg-[var(--ink-2)] hover:text-[var(--fg-1)]"

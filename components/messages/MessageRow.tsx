@@ -52,7 +52,7 @@ export function MessageRow({
       <div className="ms-card__figure" style={transitionStyle}>
         <PremiumImage
           src={publicAssetUrl(avatarSrc)}
-          alt={name}
+          alt=""
           width={256}
           height={256}
           sizes="180px"

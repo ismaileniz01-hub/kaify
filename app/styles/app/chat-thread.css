@@ -228,7 +228,8 @@
   font-size: 0.8125rem;
   white-space: nowrap;
   transition: scale var(--dur-press, 120ms) var(--ease-ink), background-color 200ms;
-  animation: chat-quick-in 460ms var(--spring) calc(var(--i, 0) * 70ms + 180ms) both;
+  /* backwards, not both: a held end state would override the :active scale. */
+  animation: chat-quick-in 460ms var(--spring) calc(var(--i, 0) * 70ms + 180ms) backwards;
 }
 
 .chat-quick__chip:active {
@@ -334,7 +335,7 @@
   min-width: 15rem;
   overflow: hidden;
   border: 1px solid var(--ink-line);
-  border-radius: 1rem;
+  border-radius: var(--r-panel);
   background: linear-gradient(180deg, color-mix(in srgb, var(--coach-c, var(--accent)) 10%, var(--ink-1)), var(--ink-1));
 }
 
