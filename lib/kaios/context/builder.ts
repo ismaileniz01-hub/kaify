@@ -18,6 +18,7 @@ import {
   continuationHint,
   lastAssistantMessage,
   looksLikeFitnessCoachingProposal,
+  isThanksOnly,
 } from "@/lib/kaios/context/short-turn";
 import type {
   BuildRuntimeContextInput,
@@ -208,15 +209,15 @@ export function buildRuntimeContext(
       ? input.conversationTurns
       : undefined;
 
-  // Short-turn continuation: keep only the minimum recent turns (1–3),
-  // except Maya — she must still see the meal being confirmed.
+  // Short-turn continuation keeps the whole history window: it is read from
+  // the prompt cache, and cutting it to the last few turns would change it on
+  // every short reply. continuationHint points the coach at the last exchange.
   if (
     shortTurn.needsContinuation &&
     input.conversationTurns &&
     input.conversationTurns.length > 0
   ) {
-    const cap = input.coach === "maya" ? 8 : Math.max(1, Math.min(3, shortTurn.recentTurnBudget || 2));
-    conversationTurns = input.conversationTurns.slice(-cap);
+    conversationTurns = input.conversationTurns;
   }
 
   const teamFacts =
@@ -273,11 +274,19 @@ export function buildRuntimeContext(
     userMessage: estimateTextTokens(input.message),
   });
 
+  const lightTurn =
+    intent === "casual" &&
+    !outputSchemaName &&
+    !safetyState &&
+    ((shortTurn.function === "GREETING" && !shortTurn.needsContinuation) ||
+      isThanksOnly(input.message));
+
   return {
     coach: input.coach,
     intent,
     locale,
     tier,
+    lightTurn,
     capsules,
     activeTask,
     continuationHint: contHint || undefined,

@@ -44,6 +44,14 @@ const DISENGAGE_BOOSTERS =
 const GREETING_RE =
   /^(?:hi|hello|hey|yo|sup|selam|merhaba|sa|naber|günaydın|iyi akşamlar|iyi geceler|what's up|whats up|hallo|salut|hola|ciao|مرحبا|أهلا)(?:[\s,!.?]|$)/iu;
 
+const THANKS_ONLY_RE =
+  /^(?:çok\s+|cok\s+)?(?:sa[gğ]ol(?:ar|un)?|teşekkür(?:ler| ederim)?|tesekkur(?:ler| ederim)?|eyvallah|thanks?(?:\s+(?:a lot|so much))?|thank you(?:\s+so much)?|ty|thx|merci(?:\s+beaucoup)?|danke(?:\s+schön)?|gracias|grazie(?:\s+mille)?|obrigad[oa]|شكرا|شكراً)(?:\s+(?:hocam|coach|kanka|abi|abla))?[\s!.…❤️🙏💪😊🙂👍]*$/iu;
+
+/** A bare thank-you: nothing in it needs thinking. */
+export function isThanksOnly(message: string): boolean {
+  return THANKS_ONLY_RE.test(message.trim());
+}
+
 /**
  * Previous assistant turn looks like a proposal, offer, question, or coaching nudge.
  * Language-agnostic structural cues (not a phrase dictionary).

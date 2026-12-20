@@ -118,6 +118,54 @@ describe("Claude request", () => {
     expect(request.messages.map((m) => m.role)).toEqual(["user", "assistant", "user"]);
   });
 
+  it("keeps per-turn system text after the user's message, out of the cached prefix", () => {
+    const request = toClaudeRequest([
+      { role: "system", content: "Stable coach rules." },
+      { role: "user", content: "Hi" },
+      { role: "assistant", content: "Hey!", cacheBreakpoint: true },
+      { role: "user", content: "Leg day?" },
+      { role: "system", content: "Today: 2 L water." },
+      { role: "system", content: "Answer as JSON." },
+    ]);
+    expect(request.system).toEqual([
+      { type: "text", text: "Stable coach rules.", cache_control: { type: "ephemeral" } },
+    ]);
+    expect(request.messages).toEqual([
+      { role: "user", content: "Hi" },
+      { role: "assistant", content: [{ type: "text", text: "Hey!", cache_control: { type: "ephemeral" } }] },
+      { role: "user", content: "Leg day?" },
+      {
+        role: "system",
+        content: [
+          { type: "text", text: "Today: 2 L water." },
+          { type: "text", text: "Answer as JSON." },
+        ],
+      },
+    ]);
+    expect(request.usesTurnEffort).toBe(false);
+  });
+
+  it("a light turn asks for low effort on its system message, with the beta header", async () => {
+    answers = [sse([started, text("Hey!"), ...ended("end_turn")])];
+    await collect(
+      streamChatCompletion([
+        { role: "system", content: "Stable coach rules." },
+        { role: "user", content: "selam" },
+        { role: "system", content: "", effort: "low" },
+      ]),
+    );
+    const [{ headers, body }] = sent;
+    expect(headers.get("anthropic-beta")).toBe("mid-conversation-output-config-2026-07-01");
+    expect(body.messages.at(-1)).toEqual({ role: "system", content: [], output_config: { effort: "low" } });
+    expect(body).toMatchObject({ output_config: { effort: "medium" } });
+  });
+
+  it("no beta header when no turn sets its own effort", async () => {
+    answers = [sse([started, text("Ok."), ...ended("end_turn")])];
+    await collect(streamChatCompletion(messages));
+    expect(sent[0]!.headers.get("anthropic-beta")).toBeNull();
+  });
+
   it("sends the model, effort and room for thinking, and no sampling parameters", async () => {
     answers = [message([thinking, { type: "text", text: "Nice work." }])];
     const reply = await createChatCompletion(messages, { maxTokens: 350, temperature: 0.7 });
@@ -142,6 +190,7 @@ describe("Claude request", () => {
       provider: "anthropic",
       context: { userId: "u", operation: "chat" },
       usage: {
+        provider: "anthropic",
         prompt_tokens: 4150,
         completion_tokens: 60,
         total_tokens: 4210,

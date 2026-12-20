@@ -6,6 +6,8 @@
  * your contract differs.
  */
 
+import type { TokenUsage } from "@/lib/ai/types";
+
 export type AiProvider = "anthropic" | "gemini";
 
 export type TokenUsageInput = {
@@ -103,6 +105,25 @@ export function estimateCostMicroUsd(
     totalTokens: total,
     usdMicro,
   };
+}
+
+/**
+ * Chat allowance. Plan limits are counted in allowance tokens, each worth a
+ * fixed amount of real spend: at $0.70 per million, Essential's 1,000,000 a
+ * month is $0.70, Pro's 2.5M $1.75, Premium Max's 5M $3.50 and the trial's
+ * 200,000 $0.14. A call uses allowance by what it costs, so cache reads
+ * (a tenth of the input price) use a tenth of the allowance.
+ */
+export function allowanceUsdPer1M(): number {
+  const rate = envRate("AI_ALLOWANCE_USD_PER_1M_TOKENS", 0.7);
+  return rate > 0 ? rate : 0.7;
+}
+
+/** Allowance tokens one call uses: its estimated cost at allowanceUsdPer1M. */
+export function allowanceTokensForUsage(usage: TokenUsage | null | undefined): number {
+  if (!usage || !(usage.total_tokens > 0)) return 0;
+  const { usdMicro } = estimateCostMicroUsd(usage.provider ?? "anthropic", usage);
+  return Math.max(1, Math.ceil(usdMicro / allowanceUsdPer1M()));
 }
 
 export function microToUsd(micro: number): number {

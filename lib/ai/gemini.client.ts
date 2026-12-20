@@ -150,6 +150,7 @@ function usageFromGemini(meta: GeminiUsageMetadata | undefined): TokenUsage | nu
   const total = meta.totalTokenCount ?? prompt + completion;
   if (total <= 0) return null;
   return {
+    provider: "gemini",
     prompt_tokens: prompt,
     completion_tokens: completion,
     total_tokens: total,

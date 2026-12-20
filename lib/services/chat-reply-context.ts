@@ -24,6 +24,7 @@ type CoachingStateRow =
   Database["public"]["Tables"]["user_coaching_state"]["Row"];
 
 const CONTEXT_TURNS = CONTEXT_BUDGET.historyTurns;
+const CONTEXT_STEP = CONTEXT_BUDGET.historyStep;
 
 /** Soft-block when multiple injection phrases match (avoids single-keyword false positives). */
 export const INJECTION_SOFT_BLOCK_SCORE = 3;
@@ -237,26 +238,41 @@ export function buildStateSummary(
   return parts.join("; ");
 }
 
+/**
+ * Where the history window starts, counted from the oldest message, given
+ * `total` messages. It moves only in steps, so the same messages open the
+ * window for several exchanges in a row and the prompt cache keeps reading
+ * them. Exported for tests.
+ */
+export function historyWindowStart(total: number, min: number, step: number): number {
+  if (total <= min || step <= 0) return 0;
+  return Math.floor((total - min) / step) * step;
+}
+
 export async function fetchRecentTurns(
   admin: AdminSupabaseClient,
   userId: string,
   coachId: string,
 ): Promise<ChatTurn[]> {
-  const { data, error } = await admin
+  const { data, error, count } = await admin
     .from("chat_messages")
-    .select("sender, content, created_at")
+    .select("sender, content, created_at", { count: "exact" })
     .eq("user_id", userId)
     .eq("coach_id", coachId)
     .eq("thread_type", "direct")
     .order("created_at", { ascending: false })
-    .limit(CONTEXT_TURNS);
+    .limit(CONTEXT_TURNS + CONTEXT_STEP - 1);
 
   if (error) {
     logger.error("[chat.service] history error", { error: error.message });
     return [];
   }
 
-  const rows = decryptMessageRows(data).reverse();
+  // The newest rows, oldest first, starting at the aligned window start.
+  const fetched = decryptMessageRows(data).reverse();
+  const total = typeof count === "number" ? count : fetched.length;
+  const keep = total - historyWindowStart(total, CONTEXT_TURNS, CONTEXT_STEP);
+  const rows = fetched.slice(Math.max(0, fetched.length - keep));
   const turns: ChatTurn[] = [];
   for (const row of rows) {
     if (!row.content) continue;

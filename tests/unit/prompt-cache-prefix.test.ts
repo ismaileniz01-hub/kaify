@@ -11,6 +11,8 @@ import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { compilePrompt } from "@/lib/kaios/compiler/prompt";
 import { buildCouncilSystem } from "@/lib/kaios/council/turns";
 import { estimateTextTokens } from "@/lib/kaios/telemetry/tokens";
+import { historyWindowStart } from "@/lib/services/chat-reply-context";
+import type { ChatTurn } from "@/lib/ai/types";
 
 /** Claude Haiku 5.5 does not cache a shorter prefix. */
 const MIN_CACHEABLE_TOKENS = 512;
@@ -88,5 +90,89 @@ describe("team meeting prefix", () => {
       ]),
     );
     expect(prefix).toBe(openTr);
+  });
+});
+
+describe("coach chat history cache", () => {
+  const conversation: ChatTurn[] = Array.from({ length: 60 }, (_, i) => ({
+    role: i % 2 === 0 ? "user" : "assistant",
+    content: i % 2 === 0 ? `user message number ${i}, about my training` : `coach reply number ${i}`,
+  }));
+
+  /** What fetchRecentTurns hands the compiler once `total` messages exist. */
+  const historyAt = (total: number) =>
+    conversation.slice(historyWindowStart(total, 16, 8), total);
+
+  const requestAt = (total: number) =>
+    toClaudeRequest(
+      compilePrompt(
+        buildRuntimeContext({
+          coach: "maya",
+          locale: "tr",
+          message: "bugun aksam ne yiyeyim, protein lazim",
+          userState: `calorie_goal: 2213; eaten_today: ${total * 10}`,
+          memoryItems: ["likes fish"],
+          conversationTurns: historyAt(total),
+        } as never),
+      ).messages,
+    );
+
+  it("the window start moves only every 8 messages, keeping 16 to 23", () => {
+    const starts = [16, 18, 20, 22, 24, 26, 30, 31, 32].map((t) => historyWindowStart(t, 16, 8));
+    expect(starts).toEqual([0, 0, 0, 0, 8, 8, 8, 8, 16]);
+    for (let total = 0; total <= 60; total += 1) {
+      const kept = total - historyWindowStart(total, 16, 8);
+      expect(kept).toBe(Math.min(total, kept));
+      if (total >= 16) expect(kept).toBeGreaterThanOrEqual(16);
+      expect(kept).toBeLessThanOrEqual(23);
+    }
+  });
+
+  it("the next exchange starts with this request's whole cached history", () => {
+    const now = requestAt(18);
+    const next = requestAt(20);
+    const marked = now.messages.findIndex(
+      (m) => Array.isArray(m.content) && m.content.some((b) => "cache_control" in b && b.cache_control),
+    );
+    expect(marked).toBeGreaterThan(0);
+    // Everything up to and including the breakpoint, minus the marker itself.
+    const strip = (m: (typeof now.messages)[number]) =>
+      Array.isArray(m.content) ? m.content.map((b) => ("text" in b ? b.text : "")).join("") : m.content;
+    for (let i = 0; i <= marked; i += 1) {
+      expect(strip(next.messages[i]!)).toBe(strip(now.messages[i]!));
+      expect(next.messages[i]!.role).toBe(now.messages[i]!.role);
+    }
+    // Per-turn state rides after the user's message, never in the cached part.
+    const last = now.messages.at(-1)!;
+    expect(last.role).toBe("system");
+    expect(JSON.stringify(now.messages.slice(0, marked + 1))).not.toContain("eaten_today");
+    expect(JSON.stringify(last)).toContain("eaten_today");
+    expect(now.system!.map((b) => b.text).join("")).not.toContain("eaten_today");
+  });
+});
+
+describe("light turns", () => {
+  const light = (message: string, extra: Record<string, unknown> = {}) =>
+    buildRuntimeContext({ coach: "kai", locale: "tr", message, ...extra } as never).lightTurn;
+
+  it("bare greetings and thank-yous run at low effort", () => {
+    expect(light("selam")).toBe(true);
+    expect(light("teşekkürler")).toBe(true);
+    expect(light("çok sağol hocam 🙏")).toBe(true);
+    expect(light("thanks a lot!")).toBe(true);
+  });
+
+  it("anything with substance, a yes to a proposal, or safety state keeps the full effort", () => {
+    expect(light("bugun ne yiyeyim?")).toBe(false);
+    expect(light("teşekkürler, yarın için program yapar mısın?")).toBe(false);
+    expect(
+      light("evet", {
+        conversationTurns: [
+          { role: "user", content: "spora gidesim yok" },
+          { role: "assistant", content: "20 dakikalık kısa bir program yapayım mı?" },
+        ],
+      }),
+    ).toBe(false);
+    expect(light("selam", { userState: "allergies: peanuts" })).toBe(false);
   });
 });

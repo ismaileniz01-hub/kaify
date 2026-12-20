@@ -5,6 +5,7 @@
  * Not a one-shot fake group chat.
  */
 
+import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
@@ -511,6 +512,7 @@ async function runCouncilTurnClaimed(params: {
 
   let content: string;
   let usageTokens = 0;
+  let allowanceTokens = tokenReserve;
   try {
     const result = await ModelRouter.completeText(messages, {
       temperature: 0.7,
@@ -519,6 +521,7 @@ async function runCouncilTurnClaimed(params: {
     });
     content = result.content;
     usageTokens = result.usage?.total_tokens ?? tokenReserve;
+    if (result.usage) allowanceTokens = allowanceTokensForUsage(result.usage);
   } catch (error) {
     await refundQuota({
       userId: params.userId,
@@ -615,7 +618,8 @@ async function runCouncilTurnClaimed(params: {
     });
   }
 
-  const extra = usageTokens - tokenReserve;
+  // The allowance is charged by cost; tokens_used above stays the raw count.
+  const extra = allowanceTokens - tokenReserve;
   if (extra > 0) {
     await settleQuota({
       userId: params.userId,

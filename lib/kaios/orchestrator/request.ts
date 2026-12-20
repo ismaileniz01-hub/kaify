@@ -30,6 +30,7 @@ import type { ChatTurn, TokenUsage } from "@/lib/ai/types";
 import { lastAssistantMessage } from "@/lib/kaios/context/short-turn";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { compilePrompt } from "@/lib/kaios/compiler/prompt";
+import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import {
   needsStructuredOutput,
   previousOffersMealSave,
@@ -110,6 +111,8 @@ export type OrchestrateResultMeta = {
   messageType: MessageType;
   payload: Record<string, unknown> | null;
   usageTokens: number;
+  /** Chat allowance this turn used (cost-weighted; see allowanceTokensForUsage). */
+  allowanceTokens?: number;
   modelCallCount: number;
   telemetry: ReturnType<typeof createTokenTelemetryRecord>;
   awaitUser?: boolean;
@@ -419,13 +422,14 @@ export async function* orchestrateCoachChat(
     envelope = casualEnvelope(input.coachId, assistantText, intent);
   } else {
     modelCallCount = 1;
+    // After the user's message, with the per-turn context: the cached prefix
+    // and history stay the same as on a casual turn.
     const messages: ChatTurn[] = [
-      ...compiled.messages.slice(0, -1),
+      ...compiled.messages,
       {
         role: "system",
         content: structuredSystemHint(intent),
       },
-      compiled.messages[compiled.messages.length - 1]!,
     ];
 
     if (input.signal?.aborted) {
@@ -778,6 +782,10 @@ export async function* orchestrateCoachChat(
     );
     usageTokens = Math.ceil((promptChars + assistantText.length) / 4);
   }
+  // No usage reported: charge the estimate as uncached Claude input and output.
+  const allowanceTokens = allowanceTokensForUsage(
+    providerUsage ?? { provider: "anthropic", prompt_tokens: 0, completion_tokens: 0, total_tokens: usageTokens },
+  );
 
   telemetry = withProviderUsage(telemetry, providerUsage, {
     modelCallCount,
@@ -836,6 +844,7 @@ export async function* orchestrateCoachChat(
     messageType,
     payload,
     usageTokens,
+    allowanceTokens,
     modelCallCount,
     telemetry,
     awaitUser,
