@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefO
 import { createPortal } from "react-dom";
 import { canPlaySoundNow, playArrivalLand, playArrivalOpen, prepareSound, sfxEnabled } from "@/lib/sound/ui-sounds";
 import { hapticImpact } from "@/lib/native/haptics";
+import { KaifyEmblem } from "@/components/brand/KaifyMark";
 
 /** sessionStorage: a fresh launch of the app starts with it empty. */
 const STORAGE_KEY = "kaify-arrival-launch";
@@ -12,15 +13,16 @@ const LAND_MS = 520;
 /** Lights circle once they have landed. */
 const IDLE_MS = 950;
 /** Without a tap, the portal opens on its own about here, at the earliest. */
-const AUTO_OPEN_MS = 1600;
+const AUTO_OPEN_MS = 1100;
 /**
  * The intro covers loading: it keeps circling until home has its data, so
  * the portal opens onto a finished screen. This caps the wait on a slow
- * network; home then fills in behind as usual.
+ * network; home then fills in behind as usual. Kept short: the intro must
+ * never feel like a loading screen.
  */
-export const MAX_WAIT_MS = 7000;
+export const MAX_WAIT_MS = 3500;
 /** Where sound needs a tap, the intro waits this long for one once home is ready, then opens quietly. */
-const TAP_GRACE_MS = 1400;
+const TAP_GRACE_MS = 500;
 /** After the portal starts: home is revealed, then the intro unmounts. */
 const REVEAL_AFTER_OPEN_MS = 640;
 const DONE_AFTER_OPEN_MS = 1500;
@@ -246,17 +248,21 @@ export function ArrivalIntro({
         <span className="arrival__grid" />
         <span className="arrival__scan" />
         <span className="arrival__dust" />
-        {/* The brand comes online with the lights: each letter rises out of a
-            blur, then a light sweep keeps crossing it while home loads. */}
+        {/* The site's own wordmark (emblem, KAIFY, AI), brought online with
+            the lights: the dots pop in, each letter rises out of a blur and
+            AI fades in, then a soft light sweep crosses it. */}
         <p className="arrival__brand" aria-hidden>
-          <span className="arrival__word">
-            {BRAND.map((letter, i) => (
-              <span key={i} className="arrival__letter" style={{ "--i": i } as CSSProperties}>
-                {letter}
-              </span>
-            ))}
+          <KaifyEmblem size="1.45em" className="arrival__emblem" />
+          <span className="arrival__name">
+            <b className="arrival__word">
+              {BRAND.map((letter, i) => (
+                <span key={i} className="arrival__letter" style={{ "--i": i } as CSSProperties}>
+                  {letter}
+                </span>
+              ))}
+            </b>
+            <em className="arrival__ai">AI</em>
           </span>
-          <span className="arrival__ai">AI</span>
         </p>
         <div className="arrival__stage">
           <span className="arrival__bloom" />

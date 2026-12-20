@@ -24,6 +24,7 @@ import { useSession } from "@/lib/session-context";
 import { useCallback, useLayoutEffect, useState, useEffect } from "react";
 import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
 import { applyPerfTier } from "@/lib/perf-tier";
+import { homePaintIsFromToday } from "@/lib/session/home-paint-cache";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
 import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -165,9 +166,13 @@ function WelcomeContent() {
   // empty home before the intro mounts. Taken away before the first client
   // paint: the intro (same backdrop) or home replaces it in the same frame.
   const [preVeil, setPreVeil] = useState(true);
+  // The device painted home earlier today: the intro can open onto that at
+  // once while the fresh session loads behind, instead of waiting on it.
+  const [paintedToday, setPaintedToday] = useState(false);
   // Before first paint, so held entrances never flash in early.
   useLayoutEffect(() => {
     applyPerfTier();
+    setPaintedToday(homePaintIsFromToday());
     if (claimArrival()) {
       setArriving(true);
       setHolding(true);
@@ -215,8 +220,11 @@ function WelcomeContent() {
 
   // The intro opens onto a finished home: session settled and, when signed
   // in, home's data and today's figures in (ArrivalIntro caps the wait).
+  // A home painted earlier today counts as ready, so a returning member
+  // never waits on the network behind the intro.
   const homeReady =
-    !isLoading && (!isAuthenticated || Boolean(home));
+    (!isLoading && (!isAuthenticated || Boolean(home))) ||
+    (paintedToday && isAuthenticated && Boolean(home));
 
   // Today's figures: the analysis bundle when it is in, home's own until then.
   const day = analytics?.today ?? null;

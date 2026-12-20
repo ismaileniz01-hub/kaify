@@ -632,8 +632,16 @@ export function NativeLoginScreen(props: NativeLoginScreenProps) {
 export function NativeArrivalFrame() {
   return (
     <div className="native-arrival" data-testid="native-arrival-frame" aria-hidden>
+      {/* Same mark as kaifyai.org's header: the four coach dots, KAIFY, AI. */}
       <p className="native-arrival__brand">
-        KAIFY<span>AI</span>
+        <svg viewBox="0 0 20 20" width="1.45em" height="1.45em" aria-hidden>
+          <circle cx="10" cy="3.4" r="2.7" fill="#ff5c61" />
+          <circle cx="16.6" cy="10" r="2.7" fill="#3ddc97" />
+          <circle cx="10" cy="16.6" r="2.7" fill="#5aa9ff" />
+          <circle cx="3.4" cy="10" r="2.7" fill="#a98bff" />
+        </svg>
+        <b>KAIFY</b>
+        <em>AI</em>
       </p>
       <span className="native-arrival__ring">
         <i data-coach="alex" />
