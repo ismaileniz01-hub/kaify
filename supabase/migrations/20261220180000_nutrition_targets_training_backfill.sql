@@ -1,7 +1,8 @@
 -- Recompute saved calorie and macro targets with the Dec 20 formula
 -- (lib/nutrition/onboarding-recommendation.ts): maintenance now counts planned
--- training (about 4.5 kcal per kg per session, averaged over the week) and
--- recomposition protein is 2.0 g/kg.
+-- training (about 4.5 kcal per kg per session, averaged over the week),
+-- protein is 2.0 g/kg for recomposition and weight loss, and the muscle-gain
+-- surplus follows training age.
 --
 -- Only users whose latest saved calorie target is within 50 kcal of the OLD
 -- formula's output for their current profile and goal are changed; anyone who typed
@@ -18,7 +19,8 @@ create or replace function pg_temp.kaify_targets(
   p_training_days integer,
   p_goal text,
   p_as_of date,
-  p_with_training boolean
+  p_with_training boolean,
+  p_experience text
 )
 returns table (maintenance integer, target integer, protein integer, carbs integer, fat integer)
 language plpgsql
@@ -36,7 +38,9 @@ declare
   end;
   v_mult numeric := case p_goal
     when 'lose_weight' then 0.8
-    when 'build_muscle' then 1.1
+    -- Dec 20: the muscle-gain surplus follows training age (unknown keeps 10%).
+    when 'build_muscle' then case when not p_with_training then 1.1
+      else case p_experience when 'intermediate' then 1.07 when 'advanced' then 1.05 else 1.1 end end
     when 'recomposition' then 0.95
     when 'stay_fit' then 1
     when 'endurance' then 1.05
@@ -82,7 +86,7 @@ begin
 
   v_per_kg := case
     when v_age < 18 then 1.5
-    when p_goal = 'recomposition' and p_with_training then 2.0
+    when p_goal in ('recomposition', 'lose_weight') and p_with_training then 2.0
     when p_goal in ('lose_weight', 'build_muscle', 'recomposition') then 1.8
     else 1.4
   end;
@@ -108,7 +112,7 @@ begin
     select distinct on (a.user_id)
       a.user_id, a.entry_date, a.calorie_goal,
       p.gender, p.birth_date, p.height_cm, p.weight_kg, p.activity_level,
-      p.training_days_per_week, s.primary_goal
+      p.training_days_per_week, p.experience_level, s.primary_goal
     from public.analytics_daily a
     join public.profiles p on p.id = a.user_id
     left join public.user_settings s on s.user_id = a.user_id
@@ -123,7 +127,7 @@ begin
   loop
     select * into v_old from pg_temp.kaify_targets(
       r.gender::text, r.birth_date, r.height_cm, r.weight_kg, r.activity_level::text,
-      r.training_days_per_week, coalesce(r.primary_goal, 'stay_fit'), current_date, false);
+      r.training_days_per_week, coalesce(r.primary_goal, 'stay_fit'), current_date, false, r.experience_level::text);
     -- Within 50 kcal of the old formula counts as the app's own target (a
     -- birthday or a small weight change since sign-up moves it a little);
     -- anything else is a number the user typed, and stays.
@@ -132,7 +136,7 @@ begin
     end if;
     select * into v_new from pg_temp.kaify_targets(
       r.gender::text, r.birth_date, r.height_cm, r.weight_kg, r.activity_level::text,
-      r.training_days_per_week, coalesce(r.primary_goal, 'stay_fit'), current_date, true);
+      r.training_days_per_week, coalesce(r.primary_goal, 'stay_fit'), current_date, true, r.experience_level::text);
     update public.analytics_daily
     set maintenance_calorie_goal = v_new.maintenance,
         calorie_goal = v_new.target,
@@ -145,4 +149,4 @@ begin
   raise notice 'nutrition targets recomputed for % users', v_updated;
 end $$;
 
-drop function pg_temp.kaify_targets(text, date, numeric, numeric, text, integer, text, date, boolean);
+drop function pg_temp.kaify_targets(text, date, numeric, numeric, text, integer, text, date, boolean, text);

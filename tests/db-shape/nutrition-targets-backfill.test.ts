@@ -1,5 +1,5 @@
 /**
- * 20261220165000: the SQL copy of the nutrition formula must give exactly what
+ * 20261220180000: the SQL copy of the nutrition formula must give exactly what
  * lib/nutrition/onboarding-recommendation.ts gives, with and without the
  * training term, and the backfill must change only app-set targets.
  */
@@ -10,7 +10,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const MIGRATION = readFileSync(
-  join(process.cwd(), "supabase/migrations/20261220165000_nutrition_targets_training_backfill.sql"),
+  join(process.cwd(), "supabase/migrations/20261220180000_nutrition_targets_training_backfill.sql"),
   "utf8",
 );
 const FUNCTION_SQL = MIGRATION.slice(MIGRATION.indexOf("create or replace function pg_temp.kaify_targets"), MIGRATION.indexOf("do $$"));
@@ -36,8 +36,8 @@ describe("nutrition target backfill", () => {
   const sql = async (p: Parameters<typeof recommendOnboardingNutrition>[0], withTraining: boolean) =>
     (
       await s.db.query<Row>(
-        "select * from pg_temp.kaify_targets($1, $2::date, $3, $4, $5, $6, $7, $8::date, $9)",
-        [p.gender, p.birthDate, p.heightCm, p.weightKg, p.activityLevel, p.trainingDaysPerWeek, p.primaryGoal, today, withTraining],
+        "select * from pg_temp.kaify_targets($1, $2::date, $3, $4, $5, $6, $7, $8::date, $9, $10)",
+        [p.gender, p.birthDate, p.heightCm, p.weightKg, p.activityLevel, p.trainingDaysPerWeek, p.primaryGoal, today, withTraining, p.experienceLevel ?? null],
       )
     ).rows[0];
 
@@ -54,8 +54,9 @@ describe("nutrition target backfill", () => {
     for (const goal of goals)
       for (const gender of genders)
         for (const person of people)
-          for (const days of [0, 3, 6]) {
-            const input = { ...person, gender, primaryGoal: goal, trainingDaysPerWeek: days };
+          for (const days of [0, 3, 6])
+            for (const experienceLevel of [null, "beginner", "intermediate", "advanced"]) {
+            const input = { ...person, gender, primaryGoal: goal, trainingDaysPerWeek: days, experienceLevel };
             const ts = recommendOnboardingNutrition(input, asOf);
             const db = await sql(input, true);
             expect(db, JSON.stringify(input)).toEqual({
