@@ -118,6 +118,14 @@ function sentences(message: string): string[] {
     .filter((s) => s.length >= 4);
 }
 
+/** Clauses of a folded sentence, split where a denial can start. */
+function clausesOf(folded: string): string[] {
+  return folded
+    .split(/[,;:]|\s(?:ama|fakat|ancak|ve|but|however|and|although|though)\s/)
+    .map((c) => c.trim())
+    .filter((c) => c.length > 0);
+}
+
 /**
  * Safety facts in one user message, one per kind and sentence. Keeps the
  * user's own words (clipped) so a coach sees "I'm allergic to peanuts and
@@ -128,10 +136,14 @@ export function extractSafetyFacts(message: string): SafetyFact[] {
   const facts: SafetyFact[] = [];
   const seen = new Set<string>();
   for (const sentence of sentences(message)) {
-    const folded = foldChatMessage(sentence);
-    if (NEGATION_RE.test(folded)) continue;
+    // A denial counts only for its own clause: "Fıstığa alerjim var,
+    // sakatlığım yok" still keeps the allergy.
+    const clauses = clausesOf(foldChatMessage(sentence)).filter(
+      (clause) => !NEGATION_RE.test(clause),
+    );
+    if (clauses.length === 0) continue;
     for (const kind of SAFETY_FACT_KINDS) {
-      if (!PATTERNS[kind].some((re) => re.test(folded))) continue;
+      if (!clauses.some((clause) => PATTERNS[kind].some((re) => re.test(clause)))) continue;
       const value = clip(sentence);
       const key = `${kind}|${normalizeSafetyValue(value)}`;
       if (seen.has(key)) continue;

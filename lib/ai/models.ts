@@ -38,6 +38,24 @@ export const GEMINI_ALLOWED_MODELS = [
   "gemini-2.0-flash-lite",
 ] as const;
 
+/**
+ * Gemini IDs Google has shut down. An old production setting that still names
+ * one would make every photo call fail, so it is read as the default model
+ * instead (the photo model chosen on Dec 17 is Gemini 3.5 Flash-Lite).
+ */
+export const GEMINI_RETIRED_MODELS: readonly string[] = [
+  "gemini-2.5-flash",
+  "gemini-2.0-flash",
+  "gemini-2.0-flash-lite",
+];
+
+/** The Gemini model to call for a configured ID (retired IDs map to the default). */
+export function resolveGeminiModel(configured: string | undefined | null): string {
+  const id = (configured ?? "").trim();
+  if (!id || GEMINI_RETIRED_MODELS.includes(id)) return GEMINI_DEFAULT_MODEL;
+  return id;
+}
+
 export type ClaudeAllowedModel = (typeof CLAUDE_ALLOWED_MODELS)[number];
 export type GeminiAllowedModel = (typeof GEMINI_ALLOWED_MODELS)[number];
 

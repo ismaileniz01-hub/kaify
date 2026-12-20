@@ -18,7 +18,10 @@ import {
 import {
   applyExtraction,
   buildExtractionPrompt,
+  currentSessionStart,
   extractionSchema,
+  parseExtraction,
+  SESSION_GAP_MS,
 } from "@/lib/services/coach-memory.service";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { compilePrompt } from "@/lib/kaios/compiler/prompt";
@@ -251,6 +254,34 @@ describe("extraction (item 1)", () => {
     const insert = calls.find((c) => c.op === "insert" && c.table === "coach_memories")!;
     expect((insert.payload as Array<Record<string, unknown>>)[0]).toMatchObject({ kind: "event", event_date: "2026-12-27", user_id: "u1" });
     expect(calls.filter((c) => c.op === "delete")).toHaveLength(0);
+  });
+});
+
+describe("extraction robustness", () => {
+  it("one bad card drops only that card", () => {
+    const out = parseExtraction({
+      add: [
+        { kind: "event", text: "User has a match", importance: 2, event_date: "" },
+        { kind: "goal", text: "User wants to run 10 km", importance: 2, told_to: "team" },
+        { kind: "month_summary", text: "x x x", importance: 2 },
+        { kind: "win", text: "x".repeat(300), importance: 2 },
+      ],
+      safety: [{ kind: "allergy", value: "fıstık alerjisi" }],
+    });
+    expect(out?.add).toHaveLength(1);
+    expect(out?.add[0]).toMatchObject({ kind: "event", event_date: null });
+    expect(out?.safety).toHaveLength(1);
+    expect(parseExtraction("not json")).toBeNull();
+  });
+
+  it("a running chat stays out until it ends; an ended one is read whole", () => {
+    const now = new Date("2026-12-20T12:00:00Z");
+    const at = (minAgo: number) => new Date(now.getTime() - minAgo * 60_000).toISOString();
+    // Chatting for an hour with no long pause: the session started 55 min ago.
+    expect(currentSessionStart([at(1), at(10), at(25), at(40), at(55), at(200)], now).toISOString()).toBe(at(55));
+    // Last message 30 min ago: the session is over.
+    expect(currentSessionStart([at(30), at(45)], now).getTime()).toBe(now.getTime() - SESSION_GAP_MS);
+    expect(currentSessionStart([], now).getTime()).toBe(now.getTime() - SESSION_GAP_MS);
   });
 });
 

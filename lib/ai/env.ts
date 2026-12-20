@@ -6,11 +6,11 @@ import {
   CLAUDE_DEFAULT_VISION_EFFORT,
   CLAUDE_EFFORTS,
   GEMINI_ALLOWED_MODELS,
-  GEMINI_DEFAULT_MODEL,
   GEMINI_DEFAULT_THINKING_LEVEL,
   GEMINI_THINKING_LEVELS,
   isAllowedClaudeModel,
   isAllowedGeminiModel,
+  resolveGeminiModel,
   type GeminiThinkingLevel,
 } from "@/lib/ai/models";
 
@@ -117,7 +117,7 @@ export function getGeminiConfig(): GeminiConfig {
 
   const candidate = {
     apiKey: process.env.GEMINI_API_KEY ?? "",
-    model: (process.env.GEMINI_MODEL ?? GEMINI_DEFAULT_MODEL).trim(),
+    model: resolveGeminiModel(process.env.GEMINI_MODEL),
     thinkingLevel: (process.env.GEMINI_THINKING_LEVEL ?? GEMINI_DEFAULT_THINKING_LEVEL)
       .trim()
       .toUpperCase() as GeminiThinkingLevel,
