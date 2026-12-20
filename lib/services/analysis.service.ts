@@ -178,11 +178,40 @@ async function loadPhotoUserState(
     loadCrossCoachSnapshot(userId).catch(() => ""),
     loadSafetyFacts(admin, userId),
   ]);
+  return formatPhotoUserState({
+    profile: profile ?? null,
+    primaryGoal: typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
+    snapshot,
+    safetyFactLines: safetyFactLinesForPrompt(safetyFacts),
+  });
+}
+
+/**
+ * USER_CONTEXT for a photo comment (Maya meal, Leo body). Allergies, health
+ * limits and safety facts told in chat always go in. Exported for tests.
+ */
+export function formatPhotoUserState(input: {
+  profile: {
+    gender?: unknown;
+    experience_level?: string | null;
+    training_days_per_week?: number | null;
+    activity_level?: string | null;
+    height_cm?: number | null;
+    weight_kg?: number | null;
+    dietary_preference?: string | null;
+    disliked_foods?: string | null;
+    health_conditions?: string | null;
+    allergies?: string | null;
+  } | null;
+  primaryGoal: string | null;
+  snapshot: string;
+  safetyFactLines: string[];
+}): string {
+  const profile = input.profile;
   const parsed = profile?.gender ? parseGenderInput(String(profile.gender)) : null;
   const parts = [
     formatTrustedProfileContext({
-      primaryGoal:
-        typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
+      primaryGoal: input.primaryGoal,
       experienceLevel: profile?.experience_level ?? null,
       trainingDaysPerWeek: profile?.training_days_per_week ?? null,
       activityLevel: profile?.activity_level ?? null,
@@ -198,9 +227,9 @@ async function loadPhotoUserState(
     typeof profile?.allergies === "string" && profile.allergies.trim()
       ? `allergies: ${safetyValueForPrompt(profile.allergies.trim())}`
       : "",
-    ...safetyFactLinesForPrompt(safetyFacts),
+    ...input.safetyFactLines,
     parsed === "male" ? "user_gender: male" : parsed === "female" ? "user_gender: female" : "",
-    snapshot,
+    input.snapshot,
   ].filter((part) => part && part.trim());
   return parts.join("; ");
 }

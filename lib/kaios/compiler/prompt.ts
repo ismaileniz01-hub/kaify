@@ -24,7 +24,7 @@ import {
   TEXTING_CAPSULE,
   getLocalePack,
 } from "@/lib/kaios/capsules";
-import { prioritizeTrustedUserState } from "@/lib/kaios/context/safety-state";
+import { sanitizeTrustedUserState } from "@/lib/kaios/context/safety-state";
 import type { RuntimeContext } from "@/lib/kaios/context/types";
 import {
   buildTokenBreakdown,
@@ -66,8 +66,7 @@ const USER_STATE_MAX_CHARS = 2000;
  * them.
  */
 function sanitizedUserState(userState: string): string {
-  const prioritized = prioritizeTrustedUserState(userState, USER_STATE_MAX_CHARS);
-  return sanitizeUserText(prioritized, Math.max(USER_STATE_MAX_CHARS, prioritized.length));
+  return sanitizeTrustedUserState(userState, USER_STATE_MAX_CHARS);
 }
 
 function buildTrustedBlock(ctx: RuntimeContext): string {

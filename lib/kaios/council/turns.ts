@@ -75,7 +75,53 @@ type CouncilSpeaker = {
   text: string;
 };
 
-function weeklySnapshot(input: {
+/**
+ * Profile and safety facts for the team meeting snapshot. Allergies, health
+ * limits and safety facts told in chat always go in: the team plans meals and
+ * training too. Exported for tests.
+ */
+export function councilProfileFacts(input: {
+  primaryGoal: string | null;
+  profile: {
+    experience_level: string | null;
+    training_days_per_week: number | null;
+    activity_level: string | null;
+    height_cm: number | null;
+    weight_kg: number | null;
+    dietary_preference: string | null;
+    disliked_foods: string | null;
+    allergies: string | null;
+  };
+  healthConditions: string | null;
+  equipmentAccess: string | null;
+  userGender: string | null;
+  safetyFactLines: string[];
+}): string {
+  const p = input.profile;
+  return [
+    input.primaryGoal ? `primary_goal: ${input.primaryGoal}` : "",
+    formatTrustedProfileContext({
+      experienceLevel: p.experience_level,
+      trainingDaysPerWeek: p.training_days_per_week,
+      activityLevel: p.activity_level,
+      heightCm: p.height_cm,
+      weightKg: p.weight_kg,
+      dietaryPreference: p.dietary_preference,
+      dislikedFoods: p.disliked_foods,
+      healthConditions: input.healthConditions,
+      equipmentAccess: input.equipmentAccess,
+    }),
+    input.userGender ? `user_gender: ${input.userGender}` : "",
+    typeof p.allergies === "string" && p.allergies.trim()
+      ? `allergies: ${safetyValueForPrompt(p.allergies.trim())}`
+      : "",
+    ...input.safetyFactLines,
+  ]
+    .filter(Boolean)
+    .join("; ");
+}
+
+export function weeklySnapshot(input: {
   streak: number;
   workouts: string;
   water: number;
@@ -453,32 +499,26 @@ async function runCouncilTurnClaimed(params: {
     profile?.gender === "male" || profile?.gender === "female"
       ? profile.gender
       : null;
-  const profileFacts = [
-    typeof settings?.primary_goal === "string" && settings.primary_goal
-      ? `primary_goal: ${settings.primary_goal}`
-      : "",
-    formatTrustedProfileContext({
-      experienceLevel: profile?.experience_level ?? null,
-      trainingDaysPerWeek: profile?.training_days_per_week ?? null,
-      activityLevel: profile?.activity_level ?? null,
-      heightCm: profile?.height_cm ?? null,
-      weightKg: profile?.weight_kg ?? null,
-      dietaryPreference: profile?.dietary_preference ?? null,
-      dislikedFoods: profile?.disliked_foods ?? null,
-      healthConditions: decryptField(
-        profile?.health_conditions ?? null,
-        "profiles.health_conditions",
-      ),
-      equipmentAccess: equipment?.equipment_access ?? null,
-    }),
-    userGender ? `user_gender: ${userGender}` : "",
-    typeof profile?.allergies === "string" && profile.allergies.trim()
-      ? `allergies: ${safetyValueForPrompt(profile.allergies.trim())}`
-      : "",
-    ...safetyFactLinesForPrompt(safetyFacts, params.userMessage ?? undefined),
-  ]
-    .filter(Boolean)
-    .join("; ");
+  const profileFacts = councilProfileFacts({
+    primaryGoal: typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
+    profile: {
+      experience_level: profile?.experience_level ?? null,
+      training_days_per_week: profile?.training_days_per_week ?? null,
+      activity_level: profile?.activity_level ?? null,
+      height_cm: profile?.height_cm ?? null,
+      weight_kg: profile?.weight_kg ?? null,
+      dietary_preference: profile?.dietary_preference ?? null,
+      disliked_foods: profile?.disliked_foods ?? null,
+      allergies: profile?.allergies ?? null,
+    },
+    healthConditions: decryptField(
+      profile?.health_conditions ?? null,
+      "profiles.health_conditions",
+    ),
+    equipmentAccess: equipment?.equipment_access ?? null,
+    userGender,
+    safetyFactLines: safetyFactLinesForPrompt(safetyFacts, params.userMessage ?? undefined),
+  });
   const snapshot = weeklySnapshot({
     streak: streak.currentStreak,
     workouts: `${analytics.today.workoutsCompleted}/${analytics.today.workoutsTarget}`,

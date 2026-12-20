@@ -1,3 +1,5 @@
+import { sanitizeUserText } from "@/lib/ai/prompt-safety";
+
 /**
  * Canonical safety state extraction — must survive casual tier pruning.
  */
@@ -78,4 +80,14 @@ export function prioritizeTrustedUserState(
       ? generalState
       : `${generalState.slice(0, room - 1)}…`;
   return `${essential}; ${general}`;
+}
+
+/**
+ * USER_CONTEXT text for a prompt: prioritized, sanitized and capped at
+ * `maxChars`, except that safety lines are never cut (the cap grows to fit
+ * them). Every prompt builder that sends USER_CONTEXT uses this.
+ */
+export function sanitizeTrustedUserState(userState: string, maxChars: number): string {
+  const prioritized = prioritizeTrustedUserState(userState, maxChars);
+  return sanitizeUserText(prioritized, Math.max(maxChars, prioritized.length));
 }
