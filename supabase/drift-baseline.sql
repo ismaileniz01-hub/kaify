@@ -1,5 +1,6 @@
 -- Known production schema drift (supabase db diff --linked --schema public),
--- recorded 2026-12-20 from the daily DB migrations run. Production predates
+-- recorded 2026-12-20 from the daily DB migrations run, trimmed after
+-- 20261220150000_prod_schema_reconcile. Production predates
 -- the migration chain and keeps a legacy shape the code supports. The drift
 -- job fails only on lines that are not here (scripts/ops/check-schema-drift.mjs).
 -- Remove lines once production no longer differs; never add a line without
@@ -17,16 +18,8 @@ alter table "public"."profiles" drop constraint "profiles_no_self_referral";
 alter table "public"."profiles" drop constraint "profiles_referral_code_format";
 alter table "public"."profiles" drop constraint "profiles_referred_by_code_fkey";
 alter table "public"."profiles" drop constraint "profiles_weight_kg_check";
-alter table "public"."chat_messages" drop constraint "chat_messages_reply_to_message_id_fkey";
-alter table "public"."user_settings" drop constraint "user_settings_primary_goal_check";
 drop view if exists "public"."user_gem_balances";
-drop index if exists "public"."billing_events_created_at_idx";
 drop index if exists "public"."gem_ledger_unique_idempotency";
-drop index if exists "public"."idx_gem_ledger_user_created";
-drop index if exists "public"."idx_profiles_country";
-drop index if exists "public"."idx_profiles_onboarding_status";
-drop index if exists "public"."idx_profiles_referred_by_code";
-drop index if exists "public"."idx_profiles_tier";
 alter table "public"."profiles" alter column "onboarding_status" drop default;
 alter type "public"."gem_transaction_type" rename to "gem_transaction_type__old_version_to_be_dropped";
 create type "public"."gem_transaction_type" as enum ('credit', 'debit', 'welcome_bonus', 'daily_chest', 'market_purchase', 'daily_check_in', 'chat_message', 'workout_complete', 'streak_milestone', 'weekly_goal', 'trophy_unlock', 'referral_bonus', 'admin_adjustment', 'iap_purchase');
@@ -68,45 +61,7 @@ alter table "public"."profiles" add constraint "check_referral_format" CHECK ((r
 alter table "public"."profiles" validate constraint "check_referral_format";
 alter table "public"."profiles" add constraint "check_weight" CHECK (((weight IS NULL) OR ((weight > 20) AND (weight < 300)))) not valid;
 alter table "public"."profiles" validate constraint "check_weight";
-alter table "public"."chat_messages" add constraint "chat_messages_reply_to_message_id_fkey" FOREIGN KEY (reply_to_message_id) REFERENCES public.chat_messages(id) ON DELETE CASCADE not valid;
-alter table "public"."chat_messages" validate constraint "chat_messages_reply_to_message_id_fkey";
-alter table "public"."user_settings" add constraint "user_settings_primary_goal_check" CHECK (((primary_goal IS NULL) OR (primary_goal = ANY (ARRAY['lose_weight'::text, 'build_muscle'::text, 'stay_fit'::text, 'endurance'::text])))) not valid;
-alter table "public"."user_settings" validate constraint "user_settings_primary_goal_check";
 set check_function_bodies = off;
-CREATE OR REPLACE FUNCTION public.purchase_market_item(p_user_id uuid, p_item_id text)
- RETURNS jsonb
- LANGUAGE plpgsql
- SECURITY DEFINER
- SET search_path TO ''
-AS $function$
-declare
-  v_price integer;
-  v_user_gems integer;
-begin
-  -- 1. Ürünün fiyatını ve kullanıcının gem'ini al (transaction içindeyiz)
-  select price into v_price from public.market_items where id = p_item_id;
-  if not found then raise exception 'Ürün bulunamadı'; end if;
-  select gems into v_user_gems from public.profiles where id = p_user_id;
-  -- 2. Yeterli gem var mı?
-  if v_user_gems < v_price then
-    return jsonb_build_object('success', false, 'message', 'Yetersiz gem');
-  end if;
-  -- 3. Gem'i düşür
-  update public.profiles 
-  set gems = gems - v_price 
-  where id = p_user_id;
-  -- 4. Envantere ekle
-  insert into public.user_market_inventory (user_id, item_id)
-  values (p_user_id, p_item_id);
-  -- 5. Başarılı ise onayla
-  return jsonb_build_object('success', true, 'message', 'Satın alma başarılı');
-  -- Eğer buraya kadar bir hata oluşursa, PostgreSQL otomatik olarak 
-  -- her şeyi geri alır (Rollback).
-exception when others then
-  return jsonb_build_object('success', false, 'message', SQLERRM);
-end;
-$function$
-;
 CREATE OR REPLACE FUNCTION public.rls_auto_enable()
  RETURNS event_trigger
  LANGUAGE plpgsql
