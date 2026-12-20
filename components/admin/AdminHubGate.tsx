@@ -2,7 +2,8 @@
 
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { Loader2, Lock } from "lucide-react";
-import { apiPost } from "@/lib/api/client";
+import Link from "next/link";
+import { apiPost, ApiClientError } from "@/lib/api/client";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { useLang } from "@/lib/lang-context";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -14,6 +15,7 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [needsMfa, setNeedsMfa] = useState(false);
   const lockGeneration = useRef(0);
 
   useEffect(() => {
@@ -36,6 +38,7 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
     if (!password.trim() || busy) return;
     setBusy(true);
     setError(null);
+    setNeedsMfa(false);
     try {
       await apiPost<{ unlocked: boolean }>("/api/admin/hub/verify", {
         password: password.trim(),
@@ -43,7 +46,17 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
       setPassword("");
       setUnlocked(true);
     } catch (err) {
-      setError(errorToMessage(err, t) || t("admin.gate.wrong_password"));
+      const details = err instanceof ApiClientError ? (err.details as { reason?: string; missing?: string[] } | undefined) : undefined;
+      if (details?.reason === "wrong_password") {
+        setError(t("admin.gate.wrong_password"));
+      } else if (details?.reason === "hub_not_configured") {
+        setError(t("admin.gate.not_configured", { names: (details.missing ?? []).join(", ") }));
+      } else if (details?.reason === "mfa_required") {
+        setNeedsMfa(true);
+        setError(t("admin.gate.mfa_required"));
+      } else {
+        setError(errorToMessage(err, t) || t("admin.gate.error"));
+      }
     } finally {
       setBusy(false);
     }
@@ -89,6 +102,11 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
           {error && (
             <div className="mt-3">
               <InlineAlert variant="error" message={error} />
+              {needsMfa ? (
+                <Link href="/login/mfa?next=/admin" className="mt-2 inline-block text-sm text-purple-400">
+                  {t("admin.gate.mfa_link")}
+                </Link>
+              ) : null}
             </div>
           )}
 
