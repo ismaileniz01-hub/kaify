@@ -1,6 +1,7 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from "vitest";
 import {
   adminHubPassword,
+  missingAdminHubSettings,
   mintAdminHubToken,
   verifyAdminHubPassword,
   verifyAdminHubSession,
@@ -32,6 +33,16 @@ describe("admin-hub-session", () => {
     else process.env.ADMIN_HUB_SECRET = originalHubSecret;
     vi.useRealTimers();
     vi.clearAllMocks();
+  });
+
+  it("names the hub settings the server is missing, never their values", () => {
+    expect(missingAdminHubSettings()).toEqual([]);
+    delete process.env.ADMIN_HUB_PASSWORD;
+    expect(missingAdminHubSettings()).toEqual(["ADMIN_HUB_PASSWORD"]);
+    vi.stubEnv("NODE_ENV", "production");
+    delete process.env.ADMIN_HUB_SECRET;
+    expect(missingAdminHubSettings()).toEqual(["ADMIN_HUB_PASSWORD", "ADMIN_HUB_SECRET"]);
+    vi.unstubAllEnvs();
   });
 
   it("returns null when ADMIN_HUB_PASSWORD is unset (no hardcoded default)", () => {

@@ -7,9 +7,12 @@ import { getClientIP } from "@/lib/api-security";
 import {
   ADMIN_HUB_COOKIE_NAME,
   adminHubCookieOptions,
+  missingAdminHubSettings,
   mintAdminHubToken,
   verifyAdminHubPassword,
 } from "@/lib/auth/admin-hub-session";
+import { assertAal2IfEnrolled } from "@/lib/auth/mfa-server";
+import { resolveServerAuth } from "@/lib/supabase/server";
 import { recordAdminAction } from "@/lib/services/audit.service";
 
 const schema = z.object({
@@ -33,6 +36,17 @@ export const POST = defineRoute(
 
     await requireAdminRole();
 
+    // Every failure below used to read as "you don't have permission", so a
+    // missing server setting looked like a wrong password (Dec 20). Each now
+    // has its own reason; only a verified admin gets this far.
+    const missing = missingAdminHubSettings();
+    if (missing.length) {
+      throw new ApiError("SERVICE_UNAVAILABLE", "The Admin Hub is not set up on the server.", {
+        reason: "hub_not_configured",
+        missing,
+      });
+    }
+
     if (!verifyAdminHubPassword(parsed.data.password)) {
       // Failed unlocks are audited too (K-094): a run of them is a signal.
       await recordAdminAction({
@@ -42,7 +56,18 @@ export const POST = defineRoute(
         targetId: user.id,
         ip: getClientIP(request),
       });
-      throw new ApiError("FORBIDDEN", "Wrong password.");
+      throw new ApiError("FORBIDDEN", "Wrong password.", { reason: "wrong_password" });
+    }
+
+    // Admin pages need AAL2 when the account has an authenticator app; say so
+    // here instead of letting every tab fail with a permission error.
+    const auth = await resolveServerAuth(request);
+    try {
+      assertAal2IfEnrolled(auth ?? { accessToken: "", verifiedTotp: true });
+    } catch {
+      throw new ApiError("STEP_UP_REQUIRED", "Verify with your authenticator app first.", {
+        reason: "mfa_required",
+      });
     }
 
     const jar = await cookies();

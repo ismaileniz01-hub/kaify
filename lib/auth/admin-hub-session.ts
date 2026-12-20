@@ -71,6 +71,18 @@ async function hmacSha256Base64Url(secret: string, message: string): Promise<str
   return toBase64Url(new Uint8Array(sig));
 }
 
+/**
+ * Server settings the hub needs before anyone can unlock it. Names only, never
+ * values; shown to a verified admin so a missing setting is not mistaken for
+ * a wrong password.
+ */
+export function missingAdminHubSettings(): string[] {
+  const missing: string[] = [];
+  if (!adminHubPassword()) missing.push("ADMIN_HUB_PASSWORD");
+  if (!hubSecret()) missing.push("ADMIN_HUB_SECRET");
+  return missing;
+}
+
 export function verifyAdminHubPassword(password: string): boolean {
   const expected = adminHubPassword();
   if (!expected) return false;
