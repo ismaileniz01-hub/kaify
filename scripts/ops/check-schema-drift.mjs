@@ -52,6 +52,9 @@ function main(argv) {
     console.log(
       `::notice::${resolved.length} known drift line(s) no longer differ; supabase/drift-baseline.sql can be trimmed.`,
     );
+    console.log("::group::Known drift lines that no longer differ");
+    for (const line of resolved) console.log(`  ${line}`);
+    console.log("::endgroup::");
   }
   if (added.length) {
     console.log(`::error::Production schema has ${added.length} new difference(s) from the migrations:`);
