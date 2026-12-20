@@ -1972,5 +1972,13 @@
   "signup.wizard.goal.desc.stay_fit": "Formda kalmak için dengeli beslenme, kuvvet ve kardiyo.",
   "signup.wizard.goal.desc.endurance": "Yakıt için daha çok karbonhidrat, dayanıklılık ve destek kuvvet.",
   "profile.training_section": "Antrenman ve beslenme",
-  "profile.targets_updated": "Kaydedildi. Kalori ve makro hedeflerin buna göre güncellendi."
+  "profile.targets_updated": "Kaydedildi. Kalori ve makro hedeflerin buna göre güncellendi.",
+  "auth.fallback.loading_signin": "Güvenli giriş yükleniyor…",
+  "auth.fallback.loading_signup": "Güvenli hesap oluşturma yükleniyor…",
+  "auth.fallback.slow_signin": "Güvenli giriş beklenenden uzun sürüyor.",
+  "auth.fallback.slow_signup": "Güvenli hesap oluşturma beklenenden uzun sürüyor.",
+  "auth.fallback.wait_hint": "Bu sayfa birkaç saniye içinde açılır.",
+  "auth.fallback.slow_hint": "Yeniledikten sonra da açılmazsa başka bir tarayıcı ya da uygulamayı dene.",
+  "auth.fallback.reload": "Sayfayı yenile",
+  "auth.fallback.no_js": "Devam etmek için JavaScript gerekli. Açtıktan sonra:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Balansert kosthold med styrke og kondisjon for å holde formen.",
   "signup.wizard.goal.desc.endurance": "Mer karbohydrater som drivstoff, utholdenhet pluss støttende styrke.",
   "profile.training_section": "Trening og kosthold",
-  "profile.targets_updated": "Lagret. Kalori- og makromålene dine er oppdatert."
+  "profile.targets_updated": "Lagret. Kalori- og makromålene dine er oppdatert.",
+  "auth.fallback.loading_signin": "Laster inn sikker innlogging…",
+  "auth.fallback.loading_signup": "Laster inn sikker kontoopprettelse…",
+  "auth.fallback.slow_signin": "Den sikre innloggingen tar lengre tid enn ventet.",
+  "auth.fallback.slow_signup": "Den sikre kontoopprettelsen tar lengre tid enn ventet.",
+  "auth.fallback.wait_hint": "Siden skal vises om noen sekunder.",
+  "auth.fallback.slow_hint": "Hvis den fortsatt ikke vises etter ny innlasting, prøv en annen nettleser eller appen.",
+  "auth.fallback.reload": "Last inn siden på nytt",
+  "auth.fallback.no_js": "Du trenger JavaScript for å fortsette. Slå det på, og så:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "تغذیه متعادل با قدرتی و هوازی برای ماندن در فرم.",
   "signup.wizard.goal.desc.endurance": "کربوهیدرات بیشتر به‌عنوان سوخت، استقامت و قدرت کمکی.",
   "profile.training_section": "تمرین و تغذیه",
-  "profile.targets_updated": "ذخیره شد. اهداف کالری و درشت‌مغذی‌ها به‌روز شد."
+  "profile.targets_updated": "ذخیره شد. اهداف کالری و درشت‌مغذی‌ها به‌روز شد.",
+  "auth.fallback.loading_signin": "در حال بارگذاری ورود امن…",
+  "auth.fallback.loading_signup": "در حال بارگذاری ساخت حساب امن…",
+  "auth.fallback.slow_signin": "ورود امن بیشتر از حد انتظار طول می‌کشد.",
+  "auth.fallback.slow_signup": "ساخت حساب امن بیشتر از حد انتظار طول می‌کشد.",
+  "auth.fallback.wait_hint": "این صفحه باید تا چند ثانیه دیگر نمایش داده شود.",
+  "auth.fallback.slow_hint": "اگر بعد از بارگذاری دوباره هم نمایش داده نشد، مرورگر دیگر یا برنامه را امتحان کن.",
+  "auth.fallback.reload": "بارگذاری دوبارهٔ صفحه",
+  "auth.fallback.no_js": "برای ادامه به JavaScript نیاز است. آن را روشن کن، سپس:"
 }

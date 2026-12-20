@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Vyvážená strava, sila a kardio, aby si zostal(a) vo forme.",
   "signup.wizard.goal.desc.endurance": "Viac sacharidov ako palivo, vytrvalosť a podporná sila.",
   "profile.training_section": "Tréning a výživa",
-  "profile.targets_updated": "Uložené. Ciele kalórií a makier boli aktualizované."
+  "profile.targets_updated": "Uložené. Ciele kalórií a makier boli aktualizované.",
+  "auth.fallback.loading_signin": "Načítava sa zabezpečené prihlásenie…",
+  "auth.fallback.loading_signup": "Načítava sa zabezpečené vytvorenie účtu…",
+  "auth.fallback.slow_signin": "Zabezpečené prihlásenie trvá dlhšie, ako sa čakalo.",
+  "auth.fallback.slow_signup": "Zabezpečené vytvorenie účtu trvá dlhšie, ako sa čakalo.",
+  "auth.fallback.wait_hint": "Stránka by sa mala zobraziť o pár sekúnd.",
+  "auth.fallback.slow_hint": "Ak sa nezobrazí ani po obnovení, skús iný prehliadač alebo aplikáciu.",
+  "auth.fallback.reload": "Obnoviť stránku",
+  "auth.fallback.no_js": "Na pokračovanie je potrebný JavaScript. Zapni ho a potom:"
 }

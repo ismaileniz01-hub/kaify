@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Uravnotežena prehrana, moč in kardio za dobro formo.",
   "signup.wizard.goal.desc.endurance": "Več ogljikovih hidratov za gorivo, vzdržljivost in podporna moč.",
   "profile.training_section": "Trening in prehrana",
-  "profile.targets_updated": "Shranjeno. Cilji kalorij in makrohranil so posodobljeni."
+  "profile.targets_updated": "Shranjeno. Cilji kalorij in makrohranil so posodobljeni.",
+  "auth.fallback.loading_signin": "Nalaga se varna prijava…",
+  "auth.fallback.loading_signup": "Nalaga se varno ustvarjanje računa…",
+  "auth.fallback.slow_signin": "Varna prijava traja dlje kot običajno.",
+  "auth.fallback.slow_signup": "Varno ustvarjanje računa traja dlje kot običajno.",
+  "auth.fallback.wait_hint": "Stran bi se morala prikazati v nekaj sekundah.",
+  "auth.fallback.slow_hint": "Če se tudi po osvežitvi ne prikaže, poskusi drug brskalnik ali aplikacijo.",
+  "auth.fallback.reload": "Osveži stran",
+  "auth.fallback.no_js": "Za nadaljevanje potrebuješ JavaScript. Vklopi ga, nato:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Jafnvægi í mataræði, styrkur og þol til að halda sér í formi.",
   "signup.wizard.goal.desc.endurance": "Meiri kolvetni sem eldsneyti, þolæfingar og styðjandi styrkur.",
   "profile.training_section": "Æfingar og næring",
-  "profile.targets_updated": "Vistað. Hitaeininga- og næringarefnamarkmið voru uppfærð."
+  "profile.targets_updated": "Vistað. Hitaeininga- og næringarefnamarkmið voru uppfærð.",
+  "auth.fallback.loading_signin": "Hleð öruggri innskráningu…",
+  "auth.fallback.loading_signup": "Hleð öruggri stofnun aðgangs…",
+  "auth.fallback.slow_signin": "Örugga innskráningin tekur lengri tíma en búist var við.",
+  "auth.fallback.slow_signup": "Örugg stofnun aðgangs tekur lengri tíma en búist var við.",
+  "auth.fallback.wait_hint": "Síðan ætti að birtast eftir nokkrar sekúndur.",
+  "auth.fallback.slow_hint": "Ef hún birtist ekki eftir endurhleðslu, prófaðu annan vafra eða appið.",
+  "auth.fallback.reload": "Endurhlaða síðu",
+  "auth.fallback.no_js": "JavaScript þarf til að halda áfram. Kveiktu á því og svo:"
 }

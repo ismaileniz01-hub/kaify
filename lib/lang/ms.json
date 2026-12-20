@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Pemakanan seimbang dengan latihan kekuatan dan kardio untuk kekal cergas.",
   "signup.wizard.goal.desc.endurance": "Lebih banyak karbohidrat sebagai bahan api, ketahanan dan kekuatan sokongan.",
   "profile.training_section": "Latihan dan pemakanan",
-  "profile.targets_updated": "Disimpan. Sasaran kalori dan makro anda telah dikemas kini."
+  "profile.targets_updated": "Disimpan. Sasaran kalori dan makro anda telah dikemas kini.",
+  "auth.fallback.loading_signin": "Memuatkan log masuk selamat…",
+  "auth.fallback.loading_signup": "Memuatkan pembuatan akaun selamat…",
+  "auth.fallback.slow_signin": "Log masuk selamat mengambil masa lebih lama daripada biasa.",
+  "auth.fallback.slow_signup": "Pembuatan akaun selamat mengambil masa lebih lama daripada biasa.",
+  "auth.fallback.wait_hint": "Halaman ini sepatutnya muncul dalam beberapa saat.",
+  "auth.fallback.slow_hint": "Jika masih tidak muncul selepas dimuat semula, cuba pelayar lain atau aplikasi.",
+  "auth.fallback.reload": "Muat semula halaman",
+  "auth.fallback.no_js": "JavaScript diperlukan untuk teruskan. Hidupkannya, kemudian:"
 }

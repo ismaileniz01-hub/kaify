@@ -1967,5 +1967,13 @@
   "signup.wizard.goal.desc.stay_fit": "Balanced eating with strength and cardio to stay in shape.",
   "signup.wizard.goal.desc.endurance": "More carbs as fuel, endurance work plus supporting strength.",
   "profile.training_section": "Training and nutrition",
-  "profile.targets_updated": "Saved. Your calorie and macro targets were updated to match."
+  "profile.targets_updated": "Saved. Your calorie and macro targets were updated to match.",
+  "auth.fallback.loading_signin": "Loading secure sign-in…",
+  "auth.fallback.loading_signup": "Loading secure account creation…",
+  "auth.fallback.slow_signin": "Secure sign-in is taking longer than expected.",
+  "auth.fallback.slow_signup": "Secure account creation is taking longer than expected.",
+  "auth.fallback.wait_hint": "This page should appear in a few seconds.",
+  "auth.fallback.slow_hint": "If it still does not appear after a reload, try another browser or the app.",
+  "auth.fallback.reload": "Reload this page",
+  "auth.fallback.no_js": "JavaScript is needed to continue. Turn it on, then:"
 }

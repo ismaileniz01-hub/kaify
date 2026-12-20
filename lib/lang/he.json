@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "תזונה מאוזנת עם כוח וקרדיו כדי להישאר בכושר.",
   "signup.wizard.goal.desc.endurance": "יותר פחמימות כדלק, סיבולת וכוח תומך.",
   "profile.training_section": "אימון ותזונה",
-  "profile.targets_updated": "נשמר. יעדי הקלוריות והמאקרו עודכנו."
+  "profile.targets_updated": "נשמר. יעדי הקלוריות והמאקרו עודכנו.",
+  "auth.fallback.loading_signin": "טוען כניסה מאובטחת…",
+  "auth.fallback.loading_signup": "טוען יצירת חשבון מאובטחת…",
+  "auth.fallback.slow_signin": "הכניסה המאובטחת לוקחת יותר זמן מהצפוי.",
+  "auth.fallback.slow_signup": "יצירת החשבון המאובטחת לוקחת יותר זמן מהצפוי.",
+  "auth.fallback.wait_hint": "הדף אמור להופיע בעוד כמה שניות.",
+  "auth.fallback.slow_hint": "אם הוא עדיין לא מופיע אחרי רענון, נסו דפדפן אחר או את האפליקציה.",
+  "auth.fallback.reload": "רענון הדף",
+  "auth.fallback.no_js": "כדי להמשיך צריך JavaScript. הפעילו אותו ואז:"
 }

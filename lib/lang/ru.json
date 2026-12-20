@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Сбалансированное питание, сила и кардио, чтобы оставаться в форме.",
   "signup.wizard.goal.desc.endurance": "Больше углеводов как топлива, выносливость и поддерживающая сила.",
   "profile.training_section": "Тренировки и питание",
-  "profile.targets_updated": "Сохранено. Цели по калориям и БЖУ обновлены."
+  "profile.targets_updated": "Сохранено. Цели по калориям и БЖУ обновлены.",
+  "auth.fallback.loading_signin": "Загружается безопасный вход…",
+  "auth.fallback.loading_signup": "Загружается безопасное создание аккаунта…",
+  "auth.fallback.slow_signin": "Безопасный вход занимает больше времени, чем обычно.",
+  "auth.fallback.slow_signup": "Безопасное создание аккаунта занимает больше времени, чем обычно.",
+  "auth.fallback.wait_hint": "Страница появится через несколько секунд.",
+  "auth.fallback.slow_hint": "Если после перезагрузки она не появится, попробуйте другой браузер или приложение.",
+  "auth.fallback.reload": "Перезагрузить страницу",
+  "auth.fallback.no_js": "Для продолжения нужен JavaScript. Включите его, затем:"
 }

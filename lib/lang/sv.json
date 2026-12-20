@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Balanserad kost med styrka och kondition för att hålla formen.",
   "signup.wizard.goal.desc.endurance": "Mer kolhydrater som bränsle, uthållighet plus stödjande styrka.",
   "profile.training_section": "Träning och kost",
-  "profile.targets_updated": "Sparat. Dina kalori- och makromål har uppdaterats."
+  "profile.targets_updated": "Sparat. Dina kalori- och makromål har uppdaterats.",
+  "auth.fallback.loading_signin": "Laddar säker inloggning…",
+  "auth.fallback.loading_signup": "Laddar säkert kontoskapande…",
+  "auth.fallback.slow_signin": "Den säkra inloggningen tar längre tid än väntat.",
+  "auth.fallback.slow_signup": "Det säkra kontoskapandet tar längre tid än väntat.",
+  "auth.fallback.wait_hint": "Sidan bör visas om några sekunder.",
+  "auth.fallback.slow_hint": "Om den fortfarande inte visas efter omladdning, prova en annan webbläsare eller appen.",
+  "auth.fallback.reload": "Ladda om sidan",
+  "auth.fallback.no_js": "JavaScript behövs för att fortsätta. Slå på det och sedan:"
 }

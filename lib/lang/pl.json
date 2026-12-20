@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Zbilansowana dieta, siła i cardio, by być w formie.",
   "signup.wizard.goal.desc.endurance": "Więcej węglowodanów jako paliwo, wytrzymałość i wspierająca siła.",
   "profile.training_section": "Trening i odżywianie",
-  "profile.targets_updated": "Zapisano. Cele kalorii i makro zostały zaktualizowane."
+  "profile.targets_updated": "Zapisano. Cele kalorii i makro zostały zaktualizowane.",
+  "auth.fallback.loading_signin": "Ładowanie bezpiecznego logowania…",
+  "auth.fallback.loading_signup": "Ładowanie bezpiecznego zakładania konta…",
+  "auth.fallback.slow_signin": "Bezpieczne logowanie trwa dłużej niż zwykle.",
+  "auth.fallback.slow_signup": "Bezpieczne zakładanie konta trwa dłużej niż zwykle.",
+  "auth.fallback.wait_hint": "Ta strona powinna pojawić się za kilka sekund.",
+  "auth.fallback.slow_hint": "Jeśli po odświeżeniu nadal się nie pojawi, spróbuj innej przeglądarki lub aplikacji.",
+  "auth.fallback.reload": "Odśwież stronę",
+  "auth.fallback.no_js": "Do kontynuacji potrzebny jest JavaScript. Włącz go, a potem:"
 }

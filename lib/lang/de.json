@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Ausgewogene Ernährung mit Kraft und Ausdauer, um fit zu bleiben.",
   "signup.wizard.goal.desc.endurance": "Mehr Kohlenhydrate als Treibstoff, Ausdauer plus unterstützendes Krafttraining.",
   "profile.training_section": "Training und Ernährung",
-  "profile.targets_updated": "Gespeichert. Deine Kalorien- und Makroziele wurden angepasst."
+  "profile.targets_updated": "Gespeichert. Deine Kalorien- und Makroziele wurden angepasst.",
+  "auth.fallback.loading_signin": "Sichere Anmeldung wird geladen…",
+  "auth.fallback.loading_signup": "Sichere Kontoerstellung wird geladen…",
+  "auth.fallback.slow_signin": "Die sichere Anmeldung dauert länger als erwartet.",
+  "auth.fallback.slow_signup": "Die sichere Kontoerstellung dauert länger als erwartet.",
+  "auth.fallback.wait_hint": "Diese Seite sollte in wenigen Sekunden erscheinen.",
+  "auth.fallback.slow_hint": "Wenn sie nach dem Neuladen nicht erscheint, versuche einen anderen Browser oder die App.",
+  "auth.fallback.reload": "Seite neu laden",
+  "auth.fallback.no_js": "Zum Fortfahren wird JavaScript benötigt. Aktiviere es, dann:"
 }

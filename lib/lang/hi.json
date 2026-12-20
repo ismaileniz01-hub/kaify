@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "फ़िट रहने के लिए संतुलित खाना, स्ट्रेंथ और कार्डियो।",
   "signup.wizard.goal.desc.endurance": "ईंधन के लिए ज़्यादा कार्ब्स, एंड्योरेंस और सहायक स्ट्रेंथ।",
   "profile.training_section": "ट्रेनिंग और पोषण",
-  "profile.targets_updated": "सेव हो गया। आपके कैलोरी और मैक्रो लक्ष्य अपडेट हो गए।"
+  "profile.targets_updated": "सेव हो गया। आपके कैलोरी और मैक्रो लक्ष्य अपडेट हो गए।",
+  "auth.fallback.loading_signin": "सुरक्षित साइन-इन लोड हो रहा है…",
+  "auth.fallback.loading_signup": "सुरक्षित खाता बनाना लोड हो रहा है…",
+  "auth.fallback.slow_signin": "सुरक्षित साइन-इन में उम्मीद से ज़्यादा समय लग रहा है।",
+  "auth.fallback.slow_signup": "सुरक्षित खाता बनाने में उम्मीद से ज़्यादा समय लग रहा है।",
+  "auth.fallback.wait_hint": "यह पेज कुछ सेकंड में दिखना चाहिए।",
+  "auth.fallback.slow_hint": "रीलोड के बाद भी न दिखे तो कोई दूसरा ब्राउज़र या ऐप आज़माएँ।",
+  "auth.fallback.reload": "पेज रीलोड करें",
+  "auth.fallback.no_js": "आगे बढ़ने के लिए JavaScript ज़रूरी है। इसे चालू करें, फिर:"
 }

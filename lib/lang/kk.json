@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Формада болу үшін теңгерімді тамақтану, күш және кардио.",
   "signup.wizard.goal.desc.endurance": "Отын ретінде көбірек көмірсу, төзімділік және қосымша күш.",
   "profile.training_section": "Жаттығу және тамақтану",
-  "profile.targets_updated": "Сақталды. Калория және макро мақсаттарыңыз жаңартылды."
+  "profile.targets_updated": "Сақталды. Калория және макро мақсаттарыңыз жаңартылды.",
+  "auth.fallback.loading_signin": "Қауіпсіз кіру жүктелуде…",
+  "auth.fallback.loading_signup": "Қауіпсіз тіркелгі жасау жүктелуде…",
+  "auth.fallback.slow_signin": "Қауіпсіз кіру әдеттегіден ұзаққа созылып жатыр.",
+  "auth.fallback.slow_signup": "Қауіпсіз тіркелгі жасау әдеттегіден ұзаққа созылып жатыр.",
+  "auth.fallback.wait_hint": "Бет бірнеше секундта ашылуы керек.",
+  "auth.fallback.slow_hint": "Қайта жүктегеннен кейін де ашылмаса, басқа браузерді немесе қолданбаны қолданып көріңіз.",
+  "auth.fallback.reload": "Бетті қайта жүктеу",
+  "auth.fallback.no_js": "Жалғастыру үшін JavaScript қажет. Оны қосып, содан кейін:"
 }

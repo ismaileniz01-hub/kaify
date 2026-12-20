@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "バランスの良い食事と筋トレ・有酸素で健康維持。",
   "signup.wizard.goal.desc.endurance": "燃料として炭水化物を多めに、持久系と補助の筋トレ。",
   "profile.training_section": "トレーニングと栄養",
-  "profile.targets_updated": "保存しました。カロリーとPFCの目標を更新しました。"
+  "profile.targets_updated": "保存しました。カロリーとPFCの目標を更新しました。",
+  "auth.fallback.loading_signin": "安全なサインインを読み込み中…",
+  "auth.fallback.loading_signup": "安全なアカウント作成を読み込み中…",
+  "auth.fallback.slow_signin": "安全なサインインに予想より時間がかかっています。",
+  "auth.fallback.slow_signup": "安全なアカウント作成に予想より時間がかかっています。",
+  "auth.fallback.wait_hint": "このページは数秒で表示されます。",
+  "auth.fallback.slow_hint": "再読み込みしても表示されない場合は、別のブラウザかアプリをお試しください。",
+  "auth.fallback.reload": "ページを再読み込み",
+  "auth.fallback.no_js": "続行するには JavaScript が必要です。有効にしてから："
 }

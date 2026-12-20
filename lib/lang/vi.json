@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Ăn uống cân bằng với sức mạnh và cardio để giữ dáng.",
   "signup.wizard.goal.desc.endurance": "Nhiều tinh bột hơn làm nhiên liệu, sức bền và sức mạnh hỗ trợ.",
   "profile.training_section": "Tập luyện và dinh dưỡng",
-  "profile.targets_updated": "Đã lưu. Mục tiêu calo và macro của bạn đã được cập nhật."
+  "profile.targets_updated": "Đã lưu. Mục tiêu calo và macro của bạn đã được cập nhật.",
+  "auth.fallback.loading_signin": "Đang tải đăng nhập an toàn…",
+  "auth.fallback.loading_signup": "Đang tải tạo tài khoản an toàn…",
+  "auth.fallback.slow_signin": "Đăng nhập an toàn đang lâu hơn dự kiến.",
+  "auth.fallback.slow_signup": "Tạo tài khoản an toàn đang lâu hơn dự kiến.",
+  "auth.fallback.wait_hint": "Trang này sẽ hiện ra sau vài giây.",
+  "auth.fallback.slow_hint": "Nếu tải lại mà vẫn không hiện, hãy thử trình duyệt khác hoặc ứng dụng.",
+  "auth.fallback.reload": "Tải lại trang",
+  "auth.fallback.no_js": "Cần JavaScript để tiếp tục. Bật lên rồi:"
 }

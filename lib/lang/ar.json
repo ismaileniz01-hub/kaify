@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "تغذية متوازنة مع القوة والكارديو للبقاء بلياقة.",
   "signup.wizard.goal.desc.endurance": "كربوهيدرات أكثر كوقود، وتمارين تحمّل مع قوة داعمة.",
   "profile.training_section": "التمرين والتغذية",
-  "profile.targets_updated": "تم الحفظ. تم تحديث أهداف السعرات والعناصر الغذائية."
+  "profile.targets_updated": "تم الحفظ. تم تحديث أهداف السعرات والعناصر الغذائية.",
+  "auth.fallback.loading_signin": "جارٍ تحميل تسجيل الدخول الآمن…",
+  "auth.fallback.loading_signup": "جارٍ تحميل إنشاء الحساب الآمن…",
+  "auth.fallback.slow_signin": "يستغرق تسجيل الدخول الآمن وقتًا أطول من المتوقع.",
+  "auth.fallback.slow_signup": "يستغرق إنشاء الحساب الآمن وقتًا أطول من المتوقع.",
+  "auth.fallback.wait_hint": "يجب أن تظهر هذه الصفحة خلال ثوانٍ.",
+  "auth.fallback.slow_hint": "إن لم تظهر بعد إعادة التحميل، جرّب متصفحًا آخر أو التطبيق.",
+  "auth.fallback.reload": "إعادة تحميل الصفحة",
+  "auth.fallback.no_js": "يلزم JavaScript للمتابعة. فعّله ثم:"
 }

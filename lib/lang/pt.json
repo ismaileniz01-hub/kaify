@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Alimentação equilibrada com força e cardio para te manteres em forma.",
   "signup.wizard.goal.desc.endurance": "Mais hidratos como combustível, resistência e força de apoio.",
   "profile.training_section": "Treino e nutrição",
-  "profile.targets_updated": "Guardado. As tuas metas de calorias e macros foram atualizadas."
+  "profile.targets_updated": "Guardado. As tuas metas de calorias e macros foram atualizadas.",
+  "auth.fallback.loading_signin": "A carregar o início de sessão seguro…",
+  "auth.fallback.loading_signup": "A carregar a criação de conta segura…",
+  "auth.fallback.slow_signin": "O início de sessão seguro está a demorar mais do que o esperado.",
+  "auth.fallback.slow_signup": "A criação de conta segura está a demorar mais do que o esperado.",
+  "auth.fallback.wait_hint": "Esta página deve aparecer dentro de segundos.",
+  "auth.fallback.slow_hint": "Se continuar sem aparecer depois de recarregar, experimenta outro navegador ou a app.",
+  "auth.fallback.reload": "Recarregar a página",
+  "auth.fallback.no_js": "É preciso JavaScript para continuar. Ativa-o e depois:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Equilibréiert Iessen mat Kraaft a Cardio fir fit ze bleiwen.",
   "signup.wizard.goal.desc.endurance": "Méi Kuelenhydrater als Brennstoff, Ausdauer plus ënnerstëtzend Kraaft.",
   "profile.training_section": "Training an Ernierung",
-  "profile.targets_updated": "Gespäichert. Deng Kalorien- a Makroziler goufen ugepasst."
+  "profile.targets_updated": "Gespäichert. Deng Kalorien- a Makroziler goufen ugepasst.",
+  "auth.fallback.loading_signin": "Séchere Login gëtt gelueden…",
+  "auth.fallback.loading_signup": "Sécher Kontoerstellung gëtt gelueden…",
+  "auth.fallback.slow_signin": "De séchere Login dauert méi laang wéi erwaart.",
+  "auth.fallback.slow_signup": "D'sécher Kontoerstellung dauert méi laang wéi erwaart.",
+  "auth.fallback.wait_hint": "Dës Säit sollt an e puer Sekonnen erschéngen.",
+  "auth.fallback.slow_hint": "Wann se no engem Neilueden nach net erschéngt, probéier en anere Browser oder d'App.",
+  "auth.fallback.reload": "Säit nei lueden",
+  "auth.fallback.no_js": "Fir weiderzefueren brauchs du JavaScript. Maach et un, dann:"
 }

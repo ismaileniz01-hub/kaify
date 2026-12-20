@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Ikel ibbilanċjat, saħħa u kardjo biex tibqa' f'saħħtek.",
   "signup.wizard.goal.desc.endurance": "Aktar karboidrati bħala fjuwil, reżistenza u saħħa ta' appoġġ.",
   "profile.training_section": "Taħriġ u nutrizzjoni",
-  "profile.targets_updated": "Issejvjat. L-għanijiet tal-kaloriji u l-makro ġew aġġornati."
+  "profile.targets_updated": "Issejvjat. L-għanijiet tal-kaloriji u l-makro ġew aġġornati.",
+  "auth.fallback.loading_signin": "Qed jillowdja d-dħul sigur…",
+  "auth.fallback.loading_signup": "Qed jillowdja l-ħolqien sigur tal-kont…",
+  "auth.fallback.slow_signin": "Id-dħul sigur qed jieħu aktar ħin milli mistenni.",
+  "auth.fallback.slow_signup": "Il-ħolqien sigur tal-kont qed jieħu aktar ħin milli mistenni.",
+  "auth.fallback.wait_hint": "Din il-paġna għandha tidher fi ftit sekondi.",
+  "auth.fallback.slow_hint": "Jekk xorta ma tidhirx wara li terġa' tillowdja, ipprova browser ieħor jew l-app.",
+  "auth.fallback.reload": "Erġa' llowdja l-paġna",
+  "auth.fallback.no_js": "Biex tkompli trid JavaScript. Ixgħelu, imbagħad:"
 }

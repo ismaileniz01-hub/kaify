@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Formada qolish uchun muvozanatli ovqatlanish, kuch va kardio.",
   "signup.wizard.goal.desc.endurance": "Yoqilg'i uchun ko'proq uglevod, chidamlilik va yordamchi kuch.",
   "profile.training_section": "Mashg'ulot va ovqatlanish",
-  "profile.targets_updated": "Saqlandi. Kaloriya va makro maqsadlaringiz yangilandi."
+  "profile.targets_updated": "Saqlandi. Kaloriya va makro maqsadlaringiz yangilandi.",
+  "auth.fallback.loading_signin": "Xavfsiz kirish yuklanmoqda…",
+  "auth.fallback.loading_signup": "Xavfsiz hisob yaratish yuklanmoqda…",
+  "auth.fallback.slow_signin": "Xavfsiz kirish odatdagidan uzoqroq davom etmoqda.",
+  "auth.fallback.slow_signup": "Xavfsiz hisob yaratish odatdagidan uzoqroq davom etmoqda.",
+  "auth.fallback.wait_hint": "Bu sahifa bir necha soniyada ochilishi kerak.",
+  "auth.fallback.slow_hint": "Qayta yuklagandan keyin ham ochilmasa, boshqa brauzer yoki ilovani sinab ko'ring.",
+  "auth.fallback.reload": "Sahifani qayta yuklash",
+  "auth.fallback.no_js": "Davom etish uchun JavaScript kerak. Uni yoqing, keyin:"
 }

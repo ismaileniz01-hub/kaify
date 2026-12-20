@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "กินสมดุล ฝึกความแข็งแรงและคาร์ดิโอเพื่อรักษาหุ่น",
   "signup.wizard.goal.desc.endurance": "คาร์บมากขึ้นเป็นพลังงาน ฝึกความอึดเสริมด้วยความแข็งแรง",
   "profile.training_section": "การฝึกและโภชนาการ",
-  "profile.targets_updated": "บันทึกแล้ว เป้าหมายแคลอรีและมาโครของคุณได้รับการอัปเดต"
+  "profile.targets_updated": "บันทึกแล้ว เป้าหมายแคลอรีและมาโครของคุณได้รับการอัปเดต",
+  "auth.fallback.loading_signin": "กำลังโหลดการเข้าสู่ระบบที่ปลอดภัย…",
+  "auth.fallback.loading_signup": "กำลังโหลดการสร้างบัญชีที่ปลอดภัย…",
+  "auth.fallback.slow_signin": "การเข้าสู่ระบบที่ปลอดภัยใช้เวลานานกว่าที่คาด",
+  "auth.fallback.slow_signup": "การสร้างบัญชีที่ปลอดภัยใช้เวลานานกว่าที่คาด",
+  "auth.fallback.wait_hint": "หน้านี้จะแสดงในไม่กี่วินาที",
+  "auth.fallback.slow_hint": "หากโหลดใหม่แล้วยังไม่แสดง ลองใช้เบราว์เซอร์อื่นหรือแอป",
+  "auth.fallback.reload": "โหลดหน้านี้ใหม่",
+  "auth.fallback.no_js": "ต้องใช้ JavaScript เพื่อดำเนินการต่อ เปิดใช้งานแล้ว:"
 }

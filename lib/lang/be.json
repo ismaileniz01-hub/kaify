@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Збалансаванае харчаванне, сіла і кардыё, каб быць у форме.",
   "signup.wizard.goal.desc.endurance": "Больш вугляводаў як паліва, вынослівасць і падтрымліваючая сіла.",
   "profile.training_section": "Трэніроўкі і харчаванне",
-  "profile.targets_updated": "Захавана. Мэты па калорыях і макра абноўлены."
+  "profile.targets_updated": "Захавана. Мэты па калорыях і макра абноўлены.",
+  "auth.fallback.loading_signin": "Загружаецца бяспечны ўваход…",
+  "auth.fallback.loading_signup": "Загружаецца бяспечнае стварэнне акаўнта…",
+  "auth.fallback.slow_signin": "Бяспечны ўваход займае больш часу, чым звычайна.",
+  "auth.fallback.slow_signup": "Бяспечнае стварэнне акаўнта займае больш часу, чым звычайна.",
+  "auth.fallback.wait_hint": "Старонка павінна з'явіцца праз некалькі секунд.",
+  "auth.fallback.slow_hint": "Калі пасля перазагрузкі яна не з'явіцца, паспрабуй іншы браўзер або праграму.",
+  "auth.fallback.reload": "Перазагрузіць старонку",
+  "auth.fallback.no_js": "Каб працягнуць, патрэбны JavaScript. Уключы яго, а потым:"
 }

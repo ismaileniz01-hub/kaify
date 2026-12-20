@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Uravnotežena prehrana, snaga i kardio za dobru formu.",
   "signup.wizard.goal.desc.endurance": "Više ugljikohidrata kao goriva, izdržljivost i potporna snaga.",
   "profile.training_section": "Trening i prehrana",
-  "profile.targets_updated": "Spremljeno. Ciljevi kalorija i makronutrijenata su ažurirani."
+  "profile.targets_updated": "Spremljeno. Ciljevi kalorija i makronutrijenata su ažurirani.",
+  "auth.fallback.loading_signin": "Učitava se sigurna prijava…",
+  "auth.fallback.loading_signup": "Učitava se sigurna izrada računa…",
+  "auth.fallback.slow_signin": "Sigurna prijava traje dulje nego inače.",
+  "auth.fallback.slow_signup": "Sigurna izrada računa traje dulje nego inače.",
+  "auth.fallback.wait_hint": "Stranica bi se trebala pojaviti za nekoliko sekundi.",
+  "auth.fallback.slow_hint": "Ako se ne pojavi ni nakon ponovnog učitavanja, probaj drugi preglednik ili aplikaciju.",
+  "auth.fallback.reload": "Ponovno učitaj stranicu",
+  "auth.fallback.no_js": "Za nastavak je potreban JavaScript. Uključi ga, a zatim:"
 }
