@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Formada qalmaq üçün balanslı qidalanma, güc və kardio.",
   "signup.wizard.goal.desc.endurance": "Yanacaq üçün daha çox karbohidrat, dözümlülük və dəstəkləyici güc.",
   "profile.training_section": "Məşq və qidalanma",
-  "profile.targets_updated": "Yadda saxlanıldı. Kalori və makro hədəfləriniz yeniləndi."
+  "profile.targets_updated": "Yadda saxlanıldı. Kalori və makro hədəfləriniz yeniləndi.",
+  "auth.fallback.loading_signin": "Təhlükəsiz giriş yüklənir…",
+  "auth.fallback.loading_signup": "Təhlükəsiz hesab yaradılması yüklənir…",
+  "auth.fallback.slow_signin": "Təhlükəsiz giriş gözləniləndən uzun çəkir.",
+  "auth.fallback.slow_signup": "Təhlükəsiz hesab yaradılması gözləniləndən uzun çəkir.",
+  "auth.fallback.wait_hint": "Bu səhifə bir neçə saniyəyə açılmalıdır.",
+  "auth.fallback.slow_hint": "Yenilədikdən sonra da açılmasa, başqa brauzer və ya tətbiqi yoxla.",
+  "auth.fallback.reload": "Səhifəni yenilə",
+  "auth.fallback.no_js": "Davam etmək üçün JavaScript lazımdır. Onu aç, sonra:"
 }

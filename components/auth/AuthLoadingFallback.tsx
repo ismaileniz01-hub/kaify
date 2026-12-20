@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useLang } from "@/lib/lang-context";
 
 type AuthLoadingFallbackProps = {
   destination: "login" | "signup";
@@ -11,8 +12,9 @@ const RECOVERY_MS = 8_000;
 export function AuthLoadingFallback({
   destination,
 }: AuthLoadingFallbackProps) {
+  const { t } = useLang();
   const [timedOut, setTimedOut] = useState(false);
-  const label = destination === "login" ? "sign-in" : "account creation";
+  const kind = destination === "login" ? "signin" : "signup";
   const href = `/${destination}`;
 
   useEffect(() => {
@@ -33,31 +35,24 @@ export function AuthLoadingFallback({
             aria-hidden
           />
         )}
-        <p className="text-sm text-zinc-300">
-          {timedOut
-            ? `Secure ${label} is taking longer than expected.`
-            : `Loading secure ${label}…`}
+        <p className="text-sm text-zinc-300 [text-wrap:balance]">
+          {t(timedOut ? `auth.fallback.slow_${kind}` : `auth.fallback.loading_${kind}`)}
         </p>
-        <p className="text-xs leading-5 text-zinc-500">
-          {timedOut
-            ? "Reload this page. If it still does not appear, try another browser or the installed app."
-            : "This page should appear in a few seconds."}{" "}
+        <p className="text-xs leading-5 text-zinc-500 [text-wrap:pretty]">
+          {t(timedOut ? "auth.fallback.slow_hint" : "auth.fallback.wait_hint")}{" "}
           <a
             className="font-semibold text-[#a98bff] underline underline-offset-4"
             href={href}
           >
-            Reload this page
+            {t("auth.fallback.reload")}
           </a>
-          .
         </p>
         <noscript>
           <p className="text-xs leading-5 text-zinc-400">
-            JavaScript is required to sign in. Enable it, then
-            {" "}
+            {t("auth.fallback.no_js")}{" "}
             <a className="font-semibold text-[#a98bff] underline" href={href}>
-              open {label}
+              {t("auth.fallback.reload")}
             </a>
-            .
           </p>
         </noscript>
       </div>

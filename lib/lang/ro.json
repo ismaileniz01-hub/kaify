@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Alimentație echilibrată, forță și cardio ca să rămâi în formă.",
   "signup.wizard.goal.desc.endurance": "Mai mulți carbohidrați drept combustibil, rezistență și forță de susținere.",
   "profile.training_section": "Antrenament și nutriție",
-  "profile.targets_updated": "Salvat. Obiectivele de calorii și macro au fost actualizate."
+  "profile.targets_updated": "Salvat. Obiectivele de calorii și macro au fost actualizate.",
+  "auth.fallback.loading_signin": "Se încarcă autentificarea securizată…",
+  "auth.fallback.loading_signup": "Se încarcă crearea securizată a contului…",
+  "auth.fallback.slow_signin": "Autentificarea securizată durează mai mult decât de obicei.",
+  "auth.fallback.slow_signup": "Crearea securizată a contului durează mai mult decât de obicei.",
+  "auth.fallback.wait_hint": "Pagina ar trebui să apară în câteva secunde.",
+  "auth.fallback.slow_hint": "Dacă nu apare nici după reîncărcare, încearcă alt browser sau aplicația.",
+  "auth.fallback.reload": "Reîncarcă pagina",
+  "auth.fallback.no_js": "Ai nevoie de JavaScript pentru a continua. Activează-l, apoi:"
 }

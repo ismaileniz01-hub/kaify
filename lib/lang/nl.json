@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Gebalanceerd eten met kracht en cardio om fit te blijven.",
   "signup.wizard.goal.desc.endurance": "Meer koolhydraten als brandstof, duurtraining plus ondersteunende kracht.",
   "profile.training_section": "Training en voeding",
-  "profile.targets_updated": "Opgeslagen. Je calorie- en macrodoelen zijn aangepast."
+  "profile.targets_updated": "Opgeslagen. Je calorie- en macrodoelen zijn aangepast.",
+  "auth.fallback.loading_signin": "Veilig inloggen wordt geladen…",
+  "auth.fallback.loading_signup": "Veilig account aanmaken wordt geladen…",
+  "auth.fallback.slow_signin": "Veilig inloggen duurt langer dan verwacht.",
+  "auth.fallback.slow_signup": "Veilig account aanmaken duurt langer dan verwacht.",
+  "auth.fallback.wait_hint": "Deze pagina verschijnt over een paar seconden.",
+  "auth.fallback.slow_hint": "Verschijnt hij na herladen nog niet, probeer dan een andere browser of de app.",
+  "auth.fallback.reload": "Pagina herladen",
+  "auth.fallback.no_js": "JavaScript is nodig om verder te gaan. Zet het aan en dan:"
 }

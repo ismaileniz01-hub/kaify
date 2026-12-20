@@ -97,6 +97,8 @@ describe("middleware security contracts", () => {
   it("gives auth pages a bounded, non-JS-only recovery fallback", () => {
     expect(authFallback).toContain("RECOVERY_MS = 8_000");
     expect(authFallback).toContain("<noscript>");
-    expect(authFallback).toContain("Reload this page");
+    // The reload link is translated; English stays the source copy.
+    expect(authFallback).toContain('t("auth.fallback.reload")');
+    expect(readFileSync("lib/lang/en.json", "utf8")).toContain('"auth.fallback.reload": "Reload this page"');
   });
 });

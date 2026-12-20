@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Subalansuota mityba, jėga ir kardio, kad išliktum formoje.",
   "signup.wizard.goal.desc.endurance": "Daugiau angliavandenių kurui, ištvermė ir palaikomoji jėga.",
   "profile.training_section": "Treniruotės ir mityba",
-  "profile.targets_updated": "Išsaugota. Kalorijų ir makro tikslai atnaujinti."
+  "profile.targets_updated": "Išsaugota. Kalorijų ir makro tikslai atnaujinti.",
+  "auth.fallback.loading_signin": "Įkeliamas saugus prisijungimas…",
+  "auth.fallback.loading_signup": "Įkeliamas saugus paskyros kūrimas…",
+  "auth.fallback.slow_signin": "Saugus prisijungimas užtrunka ilgiau nei tikėtasi.",
+  "auth.fallback.slow_signup": "Saugus paskyros kūrimas užtrunka ilgiau nei tikėtasi.",
+  "auth.fallback.wait_hint": "Puslapis turėtų pasirodyti po kelių sekundžių.",
+  "auth.fallback.slow_hint": "Jei jis nepasirodo ir perkrovus, pabandyk kitą naršyklę ar programėlę.",
+  "auth.fallback.reload": "Perkrauti puslapį",
+  "auth.fallback.no_js": "Norint tęsti, reikia JavaScript. Įjunk jį ir tada:"
 }

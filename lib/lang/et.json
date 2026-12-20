@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Tasakaalustatud toitumine, jõud ja kardio vormis püsimiseks.",
   "signup.wizard.goal.desc.endurance": "Rohkem süsivesikuid kütuseks, vastupidavus ja toetav jõud.",
   "profile.training_section": "Treening ja toitumine",
-  "profile.targets_updated": "Salvestatud. Kalori- ja makroeesmärgid uuendati."
+  "profile.targets_updated": "Salvestatud. Kalori- ja makroeesmärgid uuendati.",
+  "auth.fallback.loading_signin": "Laen turvalist sisselogimist…",
+  "auth.fallback.loading_signup": "Laen turvalist konto loomist…",
+  "auth.fallback.slow_signin": "Turvaline sisselogimine võtab oodatust kauem aega.",
+  "auth.fallback.slow_signup": "Turvaline konto loomine võtab oodatust kauem aega.",
+  "auth.fallback.wait_hint": "Leht peaks ilmuma mõne sekundi pärast.",
+  "auth.fallback.slow_hint": "Kui see ka pärast uuesti laadimist ei ilmu, proovi teist brauserit või rakendust.",
+  "auth.fallback.reload": "Laadi leht uuesti",
+  "auth.fallback.no_js": "Jätkamiseks on vaja JavaScripti. Lülita see sisse ja siis:"
 }

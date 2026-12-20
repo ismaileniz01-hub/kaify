@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "균형 잡힌 식사와 근력·유산소로 건강 유지.",
   "signup.wizard.goal.desc.endurance": "연료로 탄수화물을 더, 지구력 운동과 보조 근력.",
   "profile.training_section": "운동과 영양",
-  "profile.targets_updated": "저장했어요. 칼로리와 매크로 목표가 업데이트됐어요."
+  "profile.targets_updated": "저장했어요. 칼로리와 매크로 목표가 업데이트됐어요.",
+  "auth.fallback.loading_signin": "안전한 로그인을 불러오는 중…",
+  "auth.fallback.loading_signup": "안전한 계정 만들기를 불러오는 중…",
+  "auth.fallback.slow_signin": "안전한 로그인이 예상보다 오래 걸리고 있어요.",
+  "auth.fallback.slow_signup": "안전한 계정 만들기가 예상보다 오래 걸리고 있어요.",
+  "auth.fallback.wait_hint": "이 페이지는 몇 초 안에 나타나요.",
+  "auth.fallback.slow_hint": "새로고침 후에도 나타나지 않으면 다른 브라우저나 앱을 사용해 보세요.",
+  "auth.fallback.reload": "페이지 새로고침",
+  "auth.fallback.no_js": "계속하려면 JavaScript가 필요해요. 켠 다음:"
 }

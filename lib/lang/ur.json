@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "فٹ رہنے کے لیے متوازن غذا، طاقت اور کارڈیو۔",
   "signup.wizard.goal.desc.endurance": "ایندھن کے لیے زیادہ کاربوہائیڈریٹ، برداشت اور معاون طاقت۔",
   "profile.training_section": "ورزش اور غذائیت",
-  "profile.targets_updated": "محفوظ ہو گیا۔ آپ کے کیلوری اور میکرو اہداف اپ ڈیٹ ہو گئے۔"
+  "profile.targets_updated": "محفوظ ہو گیا۔ آپ کے کیلوری اور میکرو اہداف اپ ڈیٹ ہو گئے۔",
+  "auth.fallback.loading_signin": "محفوظ سائن اِن لوڈ ہو رہا ہے…",
+  "auth.fallback.loading_signup": "محفوظ اکاؤنٹ بنانا لوڈ ہو رہا ہے…",
+  "auth.fallback.slow_signin": "محفوظ سائن اِن توقع سے زیادہ وقت لے رہا ہے۔",
+  "auth.fallback.slow_signup": "محفوظ اکاؤنٹ بنانا توقع سے زیادہ وقت لے رہا ہے۔",
+  "auth.fallback.wait_hint": "یہ صفحہ چند سیکنڈ میں ظاہر ہو جانا چاہیے۔",
+  "auth.fallback.slow_hint": "اگر دوبارہ لوڈ کرنے کے بعد بھی نہ آئے تو کوئی اور براؤزر یا ایپ آزمائیں۔",
+  "auth.fallback.reload": "صفحہ دوبارہ لوڈ کریں",
+  "auth.fallback.no_js": "جاری رکھنے کے لیے JavaScript درکار ہے۔ اسے آن کریں، پھر:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "均衡饮食，结合力量和有氧保持状态。",
   "signup.wizard.goal.desc.endurance": "更多碳水作燃料，耐力训练配合辅助力量。",
   "profile.training_section": "训练与营养",
-  "profile.targets_updated": "已保存。你的热量和宏量营养目标已更新。"
+  "profile.targets_updated": "已保存。你的热量和宏量营养目标已更新。",
+  "auth.fallback.loading_signin": "正在加载安全登录…",
+  "auth.fallback.loading_signup": "正在加载安全注册…",
+  "auth.fallback.slow_signin": "安全登录用时比预期更长。",
+  "auth.fallback.slow_signup": "安全注册用时比预期更长。",
+  "auth.fallback.wait_hint": "此页面应在几秒内出现。",
+  "auth.fallback.slow_hint": "如果刷新后仍未出现，请换一个浏览器或使用应用。",
+  "auth.fallback.reload": "刷新此页面",
+  "auth.fallback.no_js": "需要 JavaScript 才能继续。开启后："
 }

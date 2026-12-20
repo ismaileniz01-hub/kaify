@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Oúnjẹ tó dọ́gba pẹ̀lú agbára àti cardio láti wà ní ìlera.",
   "signup.wizard.goal.desc.endurance": "Carbohydrate púpọ̀ sí i fún agbára, ìfaradà àti agbára àtìlẹ́yìn.",
   "profile.training_section": "Ìdárayá àti oúnjẹ",
-  "profile.targets_updated": "A ti fi pamọ́. A ti ṣe àtúnṣe àwọn àfojúsùn kalori àti macro rẹ."
+  "profile.targets_updated": "A ti fi pamọ́. A ti ṣe àtúnṣe àwọn àfojúsùn kalori àti macro rẹ.",
+  "auth.fallback.loading_signin": "Ń gbé ìwọlé tó ní ààbò…",
+  "auth.fallback.loading_signup": "Ń gbé ìdásílẹ̀ àkáǹtì tó ní ààbò…",
+  "auth.fallback.slow_signin": "Ìwọlé tó ní ààbò ń pẹ́ ju bí a ṣe rò lọ.",
+  "auth.fallback.slow_signup": "Ìdásílẹ̀ àkáǹtì tó ní ààbò ń pẹ́ ju bí a ṣe rò lọ.",
+  "auth.fallback.wait_hint": "Ojú-ìwé yìí yẹ kó hàn láàárín ìṣẹ́jú-àáyá díẹ̀.",
+  "auth.fallback.slow_hint": "Tí kò bá hàn lẹ́yìn tí o tún un gbé, gbìyànjú aṣàwákiri míì tàbí app náà.",
+  "auth.fallback.reload": "Tún ojú-ìwé gbé",
+  "auth.fallback.no_js": "A nílò JavaScript láti tẹ̀síwájú. Tàn án, lẹ́yìn náà:"
 }

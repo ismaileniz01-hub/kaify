@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "ফিট থাকতে সুষম খাবার, শক্তি ও কার্ডিও।",
   "signup.wizard.goal.desc.endurance": "জ্বালানি হিসেবে বেশি কার্ব, সহনশীলতা ও সহায়ক শক্তি।",
   "profile.training_section": "ট্রেনিং ও পুষ্টি",
-  "profile.targets_updated": "সংরক্ষিত। আপনার ক্যালোরি ও ম্যাক্রো লক্ষ্য হালনাগাদ হয়েছে।"
+  "profile.targets_updated": "সংরক্ষিত। আপনার ক্যালোরি ও ম্যাক্রো লক্ষ্য হালনাগাদ হয়েছে।",
+  "auth.fallback.loading_signin": "নিরাপদ সাইন-ইন লোড হচ্ছে…",
+  "auth.fallback.loading_signup": "নিরাপদ অ্যাকাউন্ট তৈরি লোড হচ্ছে…",
+  "auth.fallback.slow_signin": "নিরাপদ সাইন-ইনে প্রত্যাশার চেয়ে বেশি সময় লাগছে।",
+  "auth.fallback.slow_signup": "নিরাপদ অ্যাকাউন্ট তৈরিতে প্রত্যাশার চেয়ে বেশি সময় লাগছে।",
+  "auth.fallback.wait_hint": "এই পেজটি কয়েক সেকেন্ডের মধ্যে দেখা যাবে।",
+  "auth.fallback.slow_hint": "রিলোডের পরেও না এলে অন্য ব্রাউজার বা অ্যাপ চেষ্টা করুন।",
+  "auth.fallback.reload": "পেজ রিলোড করুন",
+  "auth.fallback.no_js": "চালিয়ে যেতে JavaScript লাগবে। এটি চালু করুন, তারপর:"
 }

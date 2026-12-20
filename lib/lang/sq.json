@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Ushqim i balancuar, forcë dhe kardio për të qëndruar në formë.",
   "signup.wizard.goal.desc.endurance": "Më shumë karbohidrate si karburant, qëndrueshmëri dhe forcë mbështetëse.",
   "profile.training_section": "Stërvitja dhe ushqyerja",
-  "profile.targets_updated": "U ruajt. Objektivat e kalorive dhe makrove u përditësuan."
+  "profile.targets_updated": "U ruajt. Objektivat e kalorive dhe makrove u përditësuan.",
+  "auth.fallback.loading_signin": "Po ngarkohet hyrja e sigurt…",
+  "auth.fallback.loading_signup": "Po ngarkohet krijimi i sigurt i llogarisë…",
+  "auth.fallback.slow_signin": "Hyrja e sigurt po zgjat më shumë se zakonisht.",
+  "auth.fallback.slow_signup": "Krijimi i sigurt i llogarisë po zgjat më shumë se zakonisht.",
+  "auth.fallback.wait_hint": "Kjo faqe duhet të shfaqet pas pak sekondash.",
+  "auth.fallback.slow_hint": "Nëse nuk shfaqet as pas rifreskimit, provo një shfletues tjetër ose aplikacionin.",
+  "auth.fallback.reload": "Rifresko faqen",
+  "auth.fallback.no_js": "Për të vazhduar duhet JavaScript. Aktivizoje, pastaj:"
 }

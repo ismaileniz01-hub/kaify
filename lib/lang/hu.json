@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Kiegyensúlyozott étrend erővel és kardióval a formában maradáshoz.",
   "signup.wizard.goal.desc.endurance": "Több szénhidrát üzemanyagnak, állóképesség és támogató erő.",
   "profile.training_section": "Edzés és táplálkozás",
-  "profile.targets_updated": "Mentve. A kalória- és makrocéljaid frissültek."
+  "profile.targets_updated": "Mentve. A kalória- és makrocéljaid frissültek.",
+  "auth.fallback.loading_signin": "Biztonságos bejelentkezés betöltése…",
+  "auth.fallback.loading_signup": "Biztonságos fiók létrehozásának betöltése…",
+  "auth.fallback.slow_signin": "A biztonságos bejelentkezés a vártnál tovább tart.",
+  "auth.fallback.slow_signup": "A biztonságos fióklétrehozás a vártnál tovább tart.",
+  "auth.fallback.wait_hint": "Az oldal néhány másodpercen belül megjelenik.",
+  "auth.fallback.slow_hint": "Ha újratöltés után sem jelenik meg, próbálj másik böngészőt vagy az alkalmazást.",
+  "auth.fallback.reload": "Oldal újratöltése",
+  "auth.fallback.no_js": "A folytatáshoz JavaScript kell. Kapcsold be, majd:"
 }

@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Sabalansēts uzturs, spēks un kardio, lai paliktu formā.",
   "signup.wizard.goal.desc.endurance": "Vairāk ogļhidrātu kā degviela, izturība un atbalsta spēks.",
   "profile.training_section": "Treniņi un uzturs",
-  "profile.targets_updated": "Saglabāts. Kaloriju un makro mērķi atjaunināti."
+  "profile.targets_updated": "Saglabāts. Kaloriju un makro mērķi atjaunināti.",
+  "auth.fallback.loading_signin": "Ielādē drošu pieteikšanos…",
+  "auth.fallback.loading_signup": "Ielādē drošu konta izveidi…",
+  "auth.fallback.slow_signin": "Droša pieteikšanās aizņem ilgāku laiku nekā parasti.",
+  "auth.fallback.slow_signup": "Droša konta izveide aizņem ilgāku laiku nekā parasti.",
+  "auth.fallback.wait_hint": "Lapai vajadzētu parādīties pēc dažām sekundēm.",
+  "auth.fallback.slow_hint": "Ja tā neparādās arī pēc pārlādes, izmēģini citu pārlūku vai lietotni.",
+  "auth.fallback.reload": "Pārlādēt lapu",
+  "auth.fallback.no_js": "Lai turpinātu, vajadzīgs JavaScript. Ieslēdz to un tad:"
 }

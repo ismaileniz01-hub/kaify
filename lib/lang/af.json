@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Gebalanseerde eetgewoontes met krag en kardio om fiks te bly.",
   "signup.wizard.goal.desc.endurance": "Meer koolhidrate as brandstof, uithouvermoë plus ondersteunende krag.",
   "profile.training_section": "Oefening en voeding",
-  "profile.targets_updated": "Gestoor. Jou kalorie- en makrodoelwitte is opgedateer."
+  "profile.targets_updated": "Gestoor. Jou kalorie- en makrodoelwitte is opgedateer.",
+  "auth.fallback.loading_signin": "Laai veilige aanmelding…",
+  "auth.fallback.loading_signup": "Laai veilige rekeningskepping…",
+  "auth.fallback.slow_signin": "Veilige aanmelding neem langer as verwag.",
+  "auth.fallback.slow_signup": "Veilige rekeningskepping neem langer as verwag.",
+  "auth.fallback.wait_hint": "Hierdie bladsy behoort binne 'n paar sekondes te verskyn.",
+  "auth.fallback.slow_hint": "As dit steeds nie na herlaai verskyn nie, probeer 'n ander blaaier of die app.",
+  "auth.fallback.reload": "Herlaai die bladsy",
+  "auth.fallback.no_js": "JavaScript is nodig om voort te gaan. Skakel dit aan, dan:"
 }

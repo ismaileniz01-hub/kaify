@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Балансирано хранене, сила и кардио, за да си във форма.",
   "signup.wizard.goal.desc.endurance": "Повече въглехидрати като гориво, издръжливост и поддържаща сила.",
   "profile.training_section": "Тренировки и хранене",
-  "profile.targets_updated": "Запазено. Целите за калории и макроси са обновени."
+  "profile.targets_updated": "Запазено. Целите за калории и макроси са обновени.",
+  "auth.fallback.loading_signin": "Зарежда се защитен вход…",
+  "auth.fallback.loading_signup": "Зарежда се защитено създаване на профил…",
+  "auth.fallback.slow_signin": "Защитеният вход отнема повече време от обичайното.",
+  "auth.fallback.slow_signup": "Защитеното създаване на профил отнема повече време от обичайното.",
+  "auth.fallback.wait_hint": "Страницата трябва да се появи след няколко секунди.",
+  "auth.fallback.slow_hint": "Ако не се появи и след презареждане, опитай друг браузър или приложението.",
+  "auth.fallback.reload": "Презареди страницата",
+  "auth.fallback.no_js": "За да продължиш, е нужен JavaScript. Включи го и след това:"
 }

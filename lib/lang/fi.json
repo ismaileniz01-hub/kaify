@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Tasapainoinen ruokavalio, voima ja kestävyys kunnon ylläpitoon.",
   "signup.wizard.goal.desc.endurance": "Enemmän hiilihydraatteja polttoaineeksi, kestävyys ja tukeva voima.",
   "profile.training_section": "Treeni ja ravinto",
-  "profile.targets_updated": "Tallennettu. Kalori- ja makrotavoitteesi päivitettiin."
+  "profile.targets_updated": "Tallennettu. Kalori- ja makrotavoitteesi päivitettiin.",
+  "auth.fallback.loading_signin": "Ladataan suojattua kirjautumista…",
+  "auth.fallback.loading_signup": "Ladataan suojattua tilin luontia…",
+  "auth.fallback.slow_signin": "Suojattu kirjautuminen kestää odotettua kauemmin.",
+  "auth.fallback.slow_signup": "Suojattu tilin luonti kestää odotettua kauemmin.",
+  "auth.fallback.wait_hint": "Sivun pitäisi näkyä muutamassa sekunnissa.",
+  "auth.fallback.slow_hint": "Jos se ei näy uudelleenlatauksen jälkeenkään, kokeile toista selainta tai sovellusta.",
+  "auth.fallback.reload": "Lataa sivu uudelleen",
+  "auth.fallback.no_js": "Jatkaminen vaatii JavaScriptin. Ota se käyttöön ja sitten:"
 }

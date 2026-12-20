@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Makan seimbang dengan latihan kekuatan dan kardio agar tetap bugar.",
   "signup.wizard.goal.desc.endurance": "Lebih banyak karbo sebagai bahan bakar, latihan daya tahan dan kekuatan pendukung.",
   "profile.training_section": "Latihan dan nutrisi",
-  "profile.targets_updated": "Tersimpan. Target kalori dan makro kamu sudah diperbarui."
+  "profile.targets_updated": "Tersimpan. Target kalori dan makro kamu sudah diperbarui.",
+  "auth.fallback.loading_signin": "Memuat masuk yang aman…",
+  "auth.fallback.loading_signup": "Memuat pembuatan akun yang aman…",
+  "auth.fallback.slow_signin": "Masuk yang aman memakan waktu lebih lama dari biasanya.",
+  "auth.fallback.slow_signup": "Pembuatan akun yang aman memakan waktu lebih lama dari biasanya.",
+  "auth.fallback.wait_hint": "Halaman ini akan muncul dalam beberapa detik.",
+  "auth.fallback.slow_hint": "Jika tetap tidak muncul setelah dimuat ulang, coba browser lain atau aplikasinya.",
+  "auth.fallback.reload": "Muat ulang halaman",
+  "auth.fallback.no_js": "JavaScript diperlukan untuk lanjut. Aktifkan, lalu:"
 }

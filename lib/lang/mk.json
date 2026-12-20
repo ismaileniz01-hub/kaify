@@ -1973,5 +1973,13 @@
   "signup.wizard.goal.desc.stay_fit": "Избалансирана исхрана, сила и кардио за да останеш во форма.",
   "signup.wizard.goal.desc.endurance": "Повеќе јаглехидрати како гориво, издржливост и поддржувачка сила.",
   "profile.training_section": "Тренинг и исхрана",
-  "profile.targets_updated": "Зачувано. Целите за калории и макроа се ажурирани."
+  "profile.targets_updated": "Зачувано. Целите за калории и макроа се ажурирани.",
+  "auth.fallback.loading_signin": "Се вчитува безбедна најава…",
+  "auth.fallback.loading_signup": "Се вчитува безбедно креирање профил…",
+  "auth.fallback.slow_signin": "Безбедната најава трае подолго од вообичаено.",
+  "auth.fallback.slow_signup": "Безбедното креирање профил трае подолго од вообичаено.",
+  "auth.fallback.wait_hint": "Страницата треба да се појави за неколку секунди.",
+  "auth.fallback.slow_hint": "Ако не се појави ни по повторно вчитување, пробај друг прелистувач или апликацијата.",
+  "auth.fallback.reload": "Повторно вчитај ја страницата",
+  "auth.fallback.no_js": "За да продолжиш, потребен е JavaScript. Вклучи го, па:"
 }
