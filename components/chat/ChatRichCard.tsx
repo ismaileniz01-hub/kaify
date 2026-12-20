@@ -1,6 +1,6 @@
 "use client";
 
-import { Activity, Target, TrendingUp } from "lucide-react";
+import { Activity, CheckCircle2, SkipForward, Target, TrendingUp } from "lucide-react";
 import type { ContactId } from "@/lib/contacts";
 import { CONTACTS } from "@/lib/contacts";
 import { useLang } from "@/lib/lang-context";
@@ -30,7 +30,8 @@ type ChatRichCardProps = {
   messageId?: string;
 };
 
-const SCORE_COLORS = ["#ef4444", "#f59e0b", "#3b82f6", "#22c55e", "#a855f7", "#ec4899"];
+/** The app's own colours (coach and status tokens), not the stock palette. */
+const SCORE_COLORS = ["#ff5c61", "#ffc861", "#5aa9ff", "#3ddc97", "#a98bff", "#ff8a3d"];
 
 function scorePayloadToAnalysis(payload: Record<string, unknown>, fallbackText?: string) {
   const physique = resolvePhysiqueCard(payload, fallbackText);
@@ -298,8 +299,14 @@ export function ChatRichCard({
         {ds.workout && (
           <div className="p-3 text-xs text-zinc-300" style={{ borderBottom: "1px solid var(--ink-line)" }}>
             <p className="font-bold text-zinc-400">{t("chat.rich.workout")}</p>
-            <p>✅ {ds.workout.completed}</p>
-            <p>⏭️ {ds.workout.next}</p>
+            <p className="flex items-center gap-1.5">
+              <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-[var(--good)]" aria-hidden />
+              {ds.workout.completed}
+            </p>
+            <p className="flex items-center gap-1.5">
+              <SkipForward className="h-3.5 w-3.5 shrink-0 text-[var(--fg-3)]" aria-hidden />
+              {ds.workout.next}
+            </p>
             <p className="text-green-400">{ds.workout.status}</p>
           </div>
         )}

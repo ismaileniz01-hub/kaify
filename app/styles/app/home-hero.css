@@ -239,6 +239,9 @@
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.025em;
+  /* Long names wrap on a word, never run off the screen. */
+  text-wrap: balance;
+  overflow-wrap: anywhere;
   transform-origin: 0 50%;
   animation: hb-title-in 900ms var(--ease-ink) 80ms both;
 }
@@ -282,6 +285,7 @@
 
 .hb-quote p {
   margin: 0;
+  text-wrap: pretty;
   color: var(--fg-1);
   font-size: 0.9375rem;
   font-weight: 450;

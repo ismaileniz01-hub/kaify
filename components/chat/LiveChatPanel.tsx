@@ -1,5 +1,6 @@
 "use client";
 
+import { ChatBubbleSkeleton } from "@/components/chat/ChatBubbleSkeleton";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiGet, apiPost, createIdempotencyKey } from "@/lib/api/client";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
@@ -604,12 +605,10 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
         data-chat-scroller
       >
         {loadingHistory && (
-          <div className="space-y-3">
-            {[0, 1, 2].map((i) => (
-              <div key={i} className="premium-skeleton h-12 rounded-2xl" aria-hidden />
-            ))}
+          <>
+            <ChatBubbleSkeleton />
             <p className="sr-only">{t("common.loading")}</p>
-          </div>
+          </>
         )}
         {error && (
           <InlineAlert
@@ -686,7 +685,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
       </div>
 
       {selectingDelete ? (
-        <div className="shrink-0 border-t border-white/[0.07] bg-[#0a0812]/95 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
+        <div className="shrink-0 border-t border-white/[0.07] bg-[#07060b]/95 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-3 backdrop-blur-xl">
           <p className="mb-2 text-center text-xs text-zinc-400">
             {t("chat.delete.selectHint")}
           </p>

@@ -45,6 +45,8 @@
   --r-control: 10px;
   --r-card: 12px;
   --r-panel: 16px;
+  /* Hero cards (home, analytics, store). */
+  --r-hero: 22px;
 
   /* Type */
   --font-ui: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
@@ -158,17 +160,19 @@ body:has(.app-ui) :focus-visible {
   transition:
     color var(--dur-press) var(--ease-ink),
     background-color var(--dur-press) var(--ease-ink),
-    transform var(--dur-press) var(--ease-ink);
+    scale var(--dur-press) var(--ease-ink);
 }
 
-.app-ui .app-header__action:hover {
-  border-color: var(--ink-line-strong);
-  background: var(--ink-3);
-  color: var(--fg-1);
+@media (hover: hover) {
+  .app-ui .app-header__action:hover {
+    border-color: var(--ink-line-strong);
+    background: var(--ink-3);
+    color: var(--fg-1);
+  }
 }
 
 .app-ui .app-header__action--streak {
-  color: #ff8a3d;
+  color: var(--ember);
 }
 
 /* Home carries balance + four actions; tighten them so the menu stays on screen. */
@@ -190,7 +194,19 @@ body:has(.app-ui) :focus-visible {
 }
 
 .app-ui .app-header__action:active {
-  transform: scale(0.95);
+  transform: none;
+  scale: 0.95;
+}
+
+/* The small header buttons keep their size but get a 44px tap area. */
+.app-ui .app-header__action {
+  position: relative;
+}
+
+.app-ui .app-header__action::after {
+  position: absolute;
+  inset: -0.25rem;
+  content: "";
 }
 
 .app-ui .app-header__divider {

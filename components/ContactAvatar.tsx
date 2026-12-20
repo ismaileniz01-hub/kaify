@@ -60,7 +60,11 @@ export function ContactAvatar({
     >
       {pulse && (
         <span
-          className="absolute -inset-2 animate-ping rounded-full bg-purple-500/20"
+          className="absolute -inset-2 animate-ping rounded-full"
+          style={{
+            // The coach's own colour, not one purple for everyone.
+            background: `color-mix(in srgb, ${coachId ? `var(--coach-${coachId}, var(--accent))` : "var(--accent)"} 20%, transparent)`,
+          }}
           aria-hidden
         />
       )}

@@ -6,6 +6,11 @@ export type HomeTodayDTO = {
   calorieGoal: number;
   proteinG: number;
   proteinGoalG: number;
+  /** Carbs and fat too, so home's ring is whole on first paint (optional: older cached homes lack them). */
+  carbsG?: number;
+  carbsGoalG?: number;
+  fatG?: number;
+  fatGoalG?: number;
   waterLiters: number;
   waterGoalLiters: number;
   workouts: number;
@@ -19,6 +24,10 @@ export function homeToday(row: AnalyticsDailyDTO | null): HomeTodayDTO | null {
     calorieGoal: row.calorieGoal,
     proteinG: row.proteinG,
     proteinGoalG: row.proteinGoalG,
+    carbsG: row.carbsG,
+    carbsGoalG: row.carbsGoalG,
+    fatG: row.fatG,
+    fatGoalG: row.fatGoalG,
     waterLiters: row.waterLiters,
     waterGoalLiters: row.waterGoalLiters,
     workouts: row.workoutsCompleted,

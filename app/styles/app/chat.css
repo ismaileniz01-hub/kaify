@@ -302,13 +302,13 @@
 
 .app-ui .chat-composer {
   border-top-color: var(--ink-line);
-  background: rgb(8 9 11 / 0.92);
+  background: rgb(7 6 11 / 0.92);
 }
 
 .app-ui .chat-composer__surface,
 .app-ui .glass-input {
   border: 1px solid var(--ink-line);
-  border-radius: 14px;
+  border-radius: var(--r-panel);
   background: var(--ink-1);
   box-shadow: none;
 }
@@ -338,11 +338,11 @@
   background: var(--brand-gradient);
   box-shadow: 0 6px 18px rgb(124 58 237 / 0.35);
   color: #fff;
-  transition: transform var(--dur-press) var(--ease-ink), opacity var(--dur-swap) var(--ease-ink);
+  transition: scale var(--dur-press) var(--ease-ink), opacity var(--dur-swap) var(--ease-ink);
 }
 
 .chat-send:active:not(:disabled) {
-  transform: scale(0.95);
+  scale: 0.92;
 }
 
 .chat-send:disabled {

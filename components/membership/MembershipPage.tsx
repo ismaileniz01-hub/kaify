@@ -1,5 +1,6 @@
 "use client";
 
+import { AccountSkeleton } from "@/components/account/AccountSkeleton";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -72,8 +73,8 @@ export function MembershipPage() {
 
   if (!isAuthenticated || (!plan && !membership.loadFailed)) {
     return (
-      <div className="landing-site flex min-h-screen items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-white/60" />
+      <div className="phone-shell analytics-gradient flex min-h-screen flex-col px-4 pb-8 pt-14">
+        <AccountSkeleton />
         <p className="sr-only">{t("common.loading")}</p>
       </div>
     );

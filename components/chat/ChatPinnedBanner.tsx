@@ -28,7 +28,7 @@ export function ChatPinnedBanner({
 }: ChatPinnedBannerProps) {
   return (
     <div
-      className="shrink-0 border-b bg-[#0a0812]/90 backdrop-blur-xl"
+      className="shrink-0 border-b bg-[#07060b]/90 backdrop-blur-xl"
       style={{ borderColor: ring, boxShadow: expanded ? `0 8px 24px ${ring}` : undefined }}
     >
       <button

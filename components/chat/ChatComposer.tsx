@@ -38,7 +38,7 @@ export function ChatComposer({
   onVoiceError,
   attachmentPreviewUrl = null,
   onRemoveAttachment,
-  accentColor = "#a855f7",
+  accentColor = "#a98bff",
   replyTo = null,
   onCancelReply,
 }: ChatComposerProps) {
@@ -149,7 +149,7 @@ export function ChatComposer({
 
   return (
     <footer
-      className="chat-composer relative shrink-0 border-t border-white/[0.07] bg-[#0a0812]/95 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl"
+      className="chat-composer relative shrink-0 border-t border-white/[0.07] bg-[#07060b]/95 px-3 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-2 backdrop-blur-xl"
       data-keyboard-reveal="off"
       aria-busy={sending}
       style={

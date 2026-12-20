@@ -98,7 +98,7 @@
   isolation: isolate;
   padding: 1.25rem 1.25rem 1.125rem;
   border: 1px solid rgb(180 140 255 / 0.28);
-  border-radius: 1.5rem;
+  border-radius: var(--r-hero);
   background:
     radial-gradient(80% 90% at 92% 10%, rgb(168 85 247 / 0.45), transparent 62%),
     radial-gradient(60% 60% at 0% 100%, rgb(255 122 162 / 0.16), transparent 70%),
@@ -117,7 +117,7 @@
 .mk-wallet__label {
   font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgb(220 205 255 / 0.7);
 }
@@ -198,7 +198,7 @@
   align-items: center;
   padding: 0.75rem 0.4375rem 0.5rem;
   border: 1px solid color-mix(in srgb, var(--tone) 32%, transparent);
-  border-radius: 1.25rem;
+  border-radius: var(--r-hero);
   background:
     radial-gradient(90% 60% at 50% 30%, color-mix(in srgb, var(--tone) 26%, transparent), transparent 70%),
     linear-gradient(180deg, #1a1030, #0e0920);
@@ -264,7 +264,7 @@
   color: #fff;
   font-size: 0.5625rem;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-align: center;
   text-transform: uppercase;
   box-shadow: 0 4px 10px rgb(0 0 0 / 0.35);
@@ -409,7 +409,7 @@
   color: var(--mk-legend);
   font-size: 0.6875rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -476,7 +476,7 @@
   color: rgb(235 228 255 / 0.75);
   font-size: 0.625rem;
   font-weight: 800;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

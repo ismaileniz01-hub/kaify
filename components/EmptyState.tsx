@@ -32,9 +32,9 @@ export function EmptyState({
       <div className="premium-empty-state__icon mb-1">
         {icon ?? <Inbox className="h-5 w-5" aria-hidden />}
       </div>
-      <p className="type-title text-zinc-100">{title}</p>
+      <p className="type-title text-[var(--fg-1)] [text-wrap:balance]">{title}</p>
       {subtitle ? (
-        <p className="type-body max-w-[280px] text-zinc-400">
+        <p className="type-body max-w-[280px] text-[var(--fg-2)] [text-wrap:pretty]">
           {subtitle}
         </p>
       ) : null}

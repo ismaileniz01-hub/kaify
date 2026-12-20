@@ -480,10 +480,12 @@ html:not([data-route-transition="true"]) .contact-avatar {
     transform var(--motion-fast) var(--ease-premium-out);
 }
 
-.app-header__action:hover {
-  border-color: rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+@media (hover: hover) {
+  .app-header__action:hover {
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
 }
 
 .app-header__action:active {

@@ -95,10 +95,17 @@
   transition: color var(--dur-press) var(--ease-ink), background-color var(--dur-press) var(--ease-ink);
 }
 
-.lb-rail__chip:hover,
-.lb-rail__chip:focus-visible {
+.lb-rail__chip:focus-visible,
+.lb-rail__chip:active {
   background: var(--ink-2);
   color: var(--fg-1);
+}
+
+@media (hover: hover) {
+  .lb-rail__chip:hover {
+    background: var(--ink-2);
+    color: var(--fg-1);
+  }
 }
 
 /* ---------- Group index ---------- */

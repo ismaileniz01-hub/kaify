@@ -422,6 +422,20 @@ const H = 150;
 const TOP = 14;
 const BOT = 122;
 
+/** The week card's frame with still blocks, while the analytics bundle loads. */
+export function WeekCardPlaceholder() {
+  const { t } = useLang();
+  return (
+    <section className="hb-card hb-week" aria-hidden>
+      <CardHead icon={<BarChart3 className="h-4 w-4" strokeWidth={2.2} />} title={t("home.weekly_review.label")} />
+      <div className="hb-week__sum">
+        <span className="inline-block h-7 w-20 premium-skeleton rounded-full" />
+      </div>
+      <div className="mt-3 premium-skeleton rounded-[var(--r-panel)]" style={{ height: "9.375rem" }} />
+    </section>
+  );
+}
+
 export function WeekCard({ days, todayIso }: { days: CalorieDayDTO[]; todayIso: string }) {
   const { t, lang } = useLang();
   const [hover, setHover] = useState<number | null>(null);

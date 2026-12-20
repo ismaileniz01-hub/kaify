@@ -60,7 +60,7 @@
 .hb-chart__goal-tag {
   fill: var(--fg-3);
   font: 600 9.5px var(--font-figure);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
