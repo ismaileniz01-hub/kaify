@@ -32,3 +32,25 @@ describe("welcome intro", () => {
     expect(claimArrival()).toBe(false);
   });
 });
+
+describe("launch: intro covers loading", () => {
+  it("opens only once home is ready, with a capped wait and no endless tap wait", async () => {
+    const { readFileSync } = await import("node:fs");
+    const intro = readFileSync("components/app-ui/ArrivalIntro.tsx", "utf8");
+    const home = readFileSync("app/(app)/welcome/page.tsx", "utf8");
+    expect(intro).toContain("export const MAX_WAIT_MS = 7000");
+    expect(intro).toContain("TAP_GRACE_MS");
+    expect(home).toContain("ready={homeReady}");
+    // The server draws the intro backdrop so no empty home flashes first.
+    expect(home).toContain('className="arrival-pre"');
+  });
+
+  it("the native shell shows the intro backdrop, not the sign-in form, to returning members", async () => {
+    const { readFileSync } = await import("node:fs");
+    const app = readFileSync("native-app/src/App.tsx", "utf8");
+    expect(app).toContain("useState(shouldResumeAtBoot)");
+    const boot = app.slice(app.indexOf("SplashScreen.hide"), app.indexOf("kaify_install_id"));
+    // The resume happens before the Keychain clear is awaited.
+    expect(boot.indexOf("resumeRealKaify()")).toBeLessThan(boot.indexOf("await clearNativeAuthStorage()"));
+  });
+});

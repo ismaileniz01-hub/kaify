@@ -37,6 +37,14 @@ function audioContext(): AudioContext | null {
   const Ctor: AudioCtor | undefined =
     window.AudioContext ?? shared.webkitAudioContext;
   if (!Ctor) return null;
+  // iOS 16.4+: "ambient" keeps these sounds under the ring/silent switch and
+  // mixes them with the user's music instead of pausing it.
+  try {
+    const session = (navigator as Navigator & { audioSession?: { type?: string } }).audioSession;
+    if (session && session.type !== "ambient") session.type = "ambient";
+  } catch {
+    // Older WebKit: no audio session API.
+  }
   try {
     const ctx = new Ctor();
     shared[AUDIO_CTX_KEY] = ctx;
@@ -320,20 +328,24 @@ export function playArrivalLand(gap = 0.065): void {
 }
 
 /**
- * The portal opens onto home, in the manner of a console starting up: air
- * rises while the lights gather, then, as the portal breaks open (about
- * 0.6 s in), a warm chord blooms over a soft low swell, a shimmer hangs
- * above it and a run of crystal chimes falls through the reverb.
+ * The welcome sound (original, synthesised here; no recording is used). It
+ * aims for the feel of a games console starting up: while the lights circle,
+ * a low warm hum and soft air rise; as the portal breaks open (about 0.6 s
+ * in), a wide E major add9 chord blooms in two layers over a deep swell, a
+ * shimmer hangs above it and a slow run of crystal chimes falls through the
+ * reverb, fading over about five seconds.
  */
 export function playArrivalOpen(): void {
   play((ctx, out, now) => {
     const hit = now + 0.6;
     swell(ctx, out, now, 0.66, 0.07, 250, 6500);
-    subSwell(ctx, out, 41.2, hit - 0.1, 0.22, 2.8);
-    bloomPad(ctx, out, PORTAL_CHORD, hit, 0.04, 4);
-    shimmer(ctx, out, PORTAL_SHIMMER, hit + 0.1, 0.014, 3.6);
+    subSwell(ctx, out, 41.2, hit - 0.1, 0.24, 3.4);
+    bloomPad(ctx, out, PORTAL_CHORD, hit, 0.04, 4.6);
+    // A softer layer an octave up, slower and longer: the "halo" of the chord.
+    bloomPad(ctx, out, PORTAL_CHORD.slice(2).map((f) => f * 2), hit + 0.25, 0.016, 5.2);
+    shimmer(ctx, out, PORTAL_SHIMMER, hit + 0.1, 0.014, 4.2);
     PORTAL_SPARKLE.forEach((freq, i) =>
-      crystal(ctx, panned(ctx, out, -0.6 + i * 0.3), freq, hit + 0.12 + i * 0.07, 0.035, 1.8),
+      crystal(ctx, panned(ctx, out, -0.6 + i * 0.3), freq, hit + 0.16 + i * 0.11, 0.032, 2.2),
     );
   });
 }

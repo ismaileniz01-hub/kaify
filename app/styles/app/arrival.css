@@ -765,3 +765,28 @@ html[data-perf="lite"] .arrival-warp {
     transform: scale(1.08);
   }
 }
+
+/*
+ * Drawn by the server on home, before the app's code runs, so a cold start
+ * never shows an empty home before the intro: the same backdrop as the
+ * intro's veil. Removed before the first client paint; if the code never
+ * runs it fades on its own so the page is still usable.
+ */
+.arrival-pre {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  pointer-events: none;
+  background:
+    radial-gradient(70vw 45vh at 50% 50%, rgb(124 58 237 / 0.26), transparent 70%),
+    radial-gradient(120vw 80vh at 50% 50%, rgb(30 20 60 / 0.6), transparent 80%),
+    var(--ink-0);
+  animation: arrival-pre-failsafe 400ms ease 10s forwards;
+}
+
+@keyframes arrival-pre-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}

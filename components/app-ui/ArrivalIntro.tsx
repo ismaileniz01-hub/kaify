@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { canPlaySoundNow, playArrivalLand, playArrivalOpen, prepareSound, sfxEnabled } from "@/lib/sound/ui-sounds";
+import { hapticImpact } from "@/lib/native/haptics";
 
 /** sessionStorage: a fresh launch of the app starts with it empty. */
 const STORAGE_KEY = "kaify-arrival-launch";
@@ -10,12 +11,16 @@ const STORAGE_KEY = "kaify-arrival-launch";
 const LAND_MS = 520;
 /** Lights circle once they have landed. */
 const IDLE_MS = 950;
-/** Without a tap, the portal opens on its own about here. */
+/** Without a tap, the portal opens on its own about here, at the earliest. */
 const AUTO_OPEN_MS = 1600;
-/** After the portal starts: home is revealed, then the intro unmounts. */
-const REVEAL_AFTER_OPEN_MS = 640;
-const DONE_AFTER_OPEN_MS = 1500;
-
+/**
+ * The intro covers loading: it keeps circling until home has its data, so
+ * the portal opens onto a finished screen. This caps the wait on a slow
+ * network; home then fills in behind as usual.
+ */
+export const MAX_WAIT_MS = 7000;
+/** Where sound needs a tap, the intro waits this long for one once home is ready, then opens quietly. */
+const TAP_GRACE_MS = 1400;
 type Phase = "enter" | "idle" | "open" | "done";
 type Mode = "auto" | "tap";
 
@@ -91,19 +96,26 @@ function irisEnd(): number {
  * lights spiral into one core, a flare cuts across, and the core opens like
  * a warp portal onto home over a charged riser, a low boom and a wide chord.
  *
+ * It also covers loading: the app fetches home while the lights circle, and
+ * the portal opens only once home is ready (capped at MAX_WAIT_MS), so it
+ * opens onto a finished screen, never a loading one.
+ *
  * It plays on its own, sound and all, wherever sound may start without a tap
  * (the app: Capacitor allows it on iOS and Android). Only where it may not,
- * the lights keep circling and wait for a tap, which then opens the portal
- * with the sound. A tap also skips ahead at any time.
+ * the lights wait briefly for a tap, which opens the portal with the sound;
+ * without one it opens quietly. A tap also skips ahead at any time.
  */
 export function ArrivalIntro({
   greeting,
   tapHint,
   onReveal,
+  ready = true,
 }: {
   greeting: string;
   tapHint: string;
   onReveal: () => void;
+  /** Home has what it needs to show (session, today's figures). */
+  ready?: boolean;
 }) {
   const [phase, setPhase] = useState<Phase>("enter");
   const [mode, setMode] = useState<Mode | null>(null);
@@ -132,10 +144,28 @@ export function ArrivalIntro({
       playArrivalLand(0.045);
     }
     playArrivalOpen();
+    void hapticImpact("medium").catch(() => undefined);
     moveTo("open");
     later(onReveal, REVEAL_AFTER_OPEN_MS);
     later(() => moveTo("done"), DONE_AFTER_OPEN_MS);
   }, [later, moveTo, onReveal]);
+
+  // The portal opens once both hold: the minimum show time has passed and
+  // home is ready (or the wait hit its cap). Refs, so the timers set up once
+  // at mount always see the latest readiness.
+  const readyRef = useRef(ready);
+  const minShownRef = useRef(false);
+  const modeRef = useRef<Mode | null>(null);
+  const tryOpenRef = useRef<() => void>(() => undefined);
+  tryOpenRef.current = () => {
+    if (!minShownRef.current || !readyRef.current) return;
+    if (modeRef.current === "auto") open();
+    else if (modeRef.current === "tap") later(open, TAP_GRACE_MS);
+  };
+  useEffect(() => {
+    readyRef.current = ready;
+    if (ready) tryOpenRef.current();
+  }, [ready]);
 
   useEffect(() => {
     let alive = true;
@@ -143,19 +173,31 @@ export function ArrivalIntro({
     later(() => {
       if (phaseRef.current === "enter") moveTo("idle");
     }, IDLE_MS);
+    // Loading must never hold the user here for long.
+    later(() => {
+      readyRef.current = true;
+      minShownRef.current = true;
+      tryOpenRef.current();
+    }, MAX_WAIT_MS);
     // Sound first and without a tap where the device allows it; a tap only as the fallback.
     const decide = sfxEnabled() ? canPlaySoundNow().then((ok) => (prepareSound(), ok)) : Promise.resolve(true);
     void decide.then((auto) => {
       if (!alive) return;
-      setMode(auto ? "auto" : "tap");
-      if (!auto) return;
+      modeRef.current = auto ? "auto" : "tap";
+      setMode(modeRef.current);
       const elapsed = performance.now() - started;
+      if (auto) {
+        later(() => {
+          if (landedRef.current || phaseRef.current === "open" || phaseRef.current === "done") return;
+          landedRef.current = true;
+          playArrivalLand();
+          void hapticImpact("light").catch(() => undefined);
+        }, Math.max(0, LAND_MS - elapsed));
+      }
       later(() => {
-        if (landedRef.current || phaseRef.current === "open" || phaseRef.current === "done") return;
-        landedRef.current = true;
-        playArrivalLand();
-      }, Math.max(0, LAND_MS - elapsed));
-      later(open, Math.max(0, AUTO_OPEN_MS - elapsed));
+        minShownRef.current = true;
+        tryOpenRef.current();
+      }, Math.max(0, AUTO_OPEN_MS - elapsed));
     });
     const pending = timers.current;
     return () => {
