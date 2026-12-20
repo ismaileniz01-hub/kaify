@@ -58,6 +58,15 @@ export type ProfileDTO = {
   teamChatUnlocked: boolean;
   createdAt: string;
   updatedAt: string;
+  /**
+   * Allergies, health conditions and disliked foods (own profile only, never
+   * on public profiles). Decrypted on the server.
+   */
+  healthNotes?: {
+    allergies: string;
+    healthConditions: string;
+    dislikedFoods: string;
+  };
 };
 
 export function mapProfileRow(row: ProfileRow): ProfileDTO {

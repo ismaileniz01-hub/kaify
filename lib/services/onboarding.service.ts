@@ -54,7 +54,7 @@ export async function completeOnboarding(
     p_activity_level: input.activityLevel,
     p_training_days_per_week: input.trainingDaysPerWeek,
     p_dietary_preference: input.dietaryPreference,
-    p_allergies: input.allergies,
+    p_allergies: encryptField(input.allergies, "profiles.allergies"),
     p_disliked_foods: input.dislikedFoods,
     p_health_conditions: encryptField(input.healthConditions, "profiles.health_conditions"),
     p_country_code: input.countryCode,

@@ -20,7 +20,7 @@ import {
 } from "@/lib/kaios/memory/safety-facts";
 import { isPoisonMemory } from "@/lib/kaios/memory/sanitize";
 import { logger } from "@/lib/logger";
-import { decryptField, encryptField } from "@/lib/security/field-crypto";
+import { decryptSafetyField, encryptField } from "@/lib/security/field-crypto";
 import type { AdminSupabaseClient } from "@/lib/supabase/admin";
 
 const KIND_SET = new Set<string>(SAFETY_FACT_KINDS);
@@ -48,7 +48,7 @@ function rowsToFacts(rows: FactRow[] | null): SafetyFact[] {
   const facts: SafetyFact[] = [];
   for (const row of rows ?? []) {
     if (!KIND_SET.has(row.kind)) continue;
-    const value = decryptField(row.value, "user_safety_facts.value");
+    const value = decryptSafetyField(row.value, "user_safety_facts.value");
     if (!value || !value.trim()) continue;
     facts.push({ kind: row.kind as SafetyFactKind, value, createdAt: row.created_at });
   }

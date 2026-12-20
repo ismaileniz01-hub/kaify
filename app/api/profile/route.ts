@@ -19,7 +19,7 @@ const deleteSchema = z.object({
  */
 export const GET = defineRoute(
   { route: "GET /api/profile" },
-  async ({ user }) => getOwnProfile(user.id),
+  async ({ user }) => getOwnProfile(user.id, { includeHealthNotes: true }),
 );
 
 /**

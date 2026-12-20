@@ -27,7 +27,7 @@ import type { ChatTurn } from "@/lib/ai/types";
 import { mapChatMessageRow, type ChatMessageDTO } from "@/lib/types/domain.types";
 import { CHAT_MESSAGE_LIST_COLUMNS } from "@/lib/services/chat-message-columns";
 import {
-  decryptField,
+  decryptSafetyField,
   decryptMessageRows,
   encryptMessageContent,
 } from "@/lib/security/field-crypto";
@@ -509,9 +509,9 @@ async function runCouncilTurnClaimed(params: {
       weight_kg: profile?.weight_kg ?? null,
       dietary_preference: profile?.dietary_preference ?? null,
       disliked_foods: profile?.disliked_foods ?? null,
-      allergies: profile?.allergies ?? null,
+      allergies: decryptSafetyField(profile?.allergies ?? null, "profiles.allergies"),
     },
-    healthConditions: decryptField(
+    healthConditions: decryptSafetyField(
       profile?.health_conditions ?? null,
       "profiles.health_conditions",
     ),

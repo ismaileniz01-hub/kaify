@@ -33,6 +33,7 @@ export type EncryptedField =
   | "coaching_memory.key_facts"
   | "user_coaching_state.injury_notes"
   | "profiles.health_conditions"
+  | "profiles.allergies"
   | "user_safety_facts.value";
 
 export const FIELD_CIPHER_PREFIX = "kfe1:";
@@ -182,6 +183,25 @@ export function decryptField(
   }
 }
 
+/** Prompt text for a safety value that is stored but cannot be decrypted. */
+export const UNREADABLE_SAFETY_VALUE =
+  "saved but unreadable right now; ask the user before suggesting any food, recipe or exercise";
+
+/**
+ * Like decryptField for safety values (allergies, health conditions, safety
+ * facts). A stored value that cannot be decrypted (lost or wrong key) must not
+ * read as "no allergy": it becomes UNREADABLE_SAFETY_VALUE so the coach asks.
+ */
+export function decryptSafetyField(
+  value: string | null | undefined,
+  field: EncryptedField,
+): string | null {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const plain = decryptField(value, field);
+  if (plain === null || plain === undefined) return UNREADABLE_SAFETY_VALUE;
+  return plain;
+}
+
 /** Decrypts `content` on a chat_messages row (any selected column set). */
 export function decryptMessageRow<T extends { content?: string | null }>(row: T): T {
   if (!isEncryptedValue(row.content)) return row;
@@ -241,7 +261,7 @@ export const ENCRYPTED_COLUMNS: Readonly<Record<string, readonly EncryptedField[
   chat_messages: ["chat_messages.content"],
   coaching_memory: ["coaching_memory.summary", "coaching_memory.key_facts"],
   user_coaching_state: ["user_coaching_state.injury_notes"],
-  profiles: ["profiles.health_conditions"],
+  profiles: ["profiles.health_conditions", "profiles.allergies"],
   user_safety_facts: ["user_safety_facts.value"],
 };
 
