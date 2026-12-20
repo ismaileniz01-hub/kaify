@@ -168,6 +168,29 @@ export async function runFieldEncryptionBackfill(
         .eq("health_conditions", row.health_conditions ?? ""),
   );
 
+  // Sign-up allergies (health data) are encrypted like health conditions.
+  outcomes["profiles.allergies"] = await drain(
+    "profiles",
+    deadline,
+    async () => ({
+      data: await readSafetyProfile("field-encryption-backfill.allergies", () =>
+        admin
+          .from("profiles")
+          .select("id, allergies")
+          .not("allergies", "like", ENCRYPTED_LIKE)
+          .neq("allergies", "")
+          .limit(PAGE_SIZE),
+      ),
+      error: null,
+    }),
+    (row) =>
+      admin
+        .from("profiles")
+        .update({ allergies: encryptField(row.allergies, "profiles.allergies") })
+        .eq("id", row.id)
+        .eq("allergies", row.allergies ?? ""),
+  );
+
   const encrypted: Record<string, number> = {};
   let errors = 0;
   let complete = true;

@@ -1,3 +1,4 @@
+import { decryptSafetyField, encryptField } from "@/lib/security/field-crypto";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
@@ -55,7 +56,7 @@ async function readEndedSubscription(
  */
 export async function getOwnProfile(
   userId: string,
-  options?: { signAvatar?: boolean },
+  options?: { signAvatar?: boolean; includeHealthNotes?: boolean },
 ): Promise<ProfileDTO> {
   const supabase = await createServerSupabaseClient();
 
@@ -69,7 +70,11 @@ export async function getOwnProfile(
     throw new ApiError("NOT_FOUND", "Profile not found.");
   }
 
-  const dto = mapProfileRow(data);
+  // Health notes go only to the screen that edits them, not into the
+  // session payload every page loads.
+  const dto = options?.includeHealthNotes
+    ? withHealthNotes(mapProfileRow(data), data)
+    : mapProfileRow(data);
   if (!dto.tier && dto.tierStartedAt) {
     Object.assign(dto, await readEndedSubscription(supabase, userId));
   }
@@ -81,6 +86,22 @@ export async function getOwnProfile(
     return dto;
   }
   return withSignedProfileAvatar(dto, userId);
+}
+
+/** Own-profile health notes, decrypted for the edit screen. */
+function withHealthNotes(
+  dto: ProfileDTO,
+  row: { allergies?: string | null; health_conditions?: string | null; disliked_foods?: string | null },
+): ProfileDTO {
+  return {
+    ...dto,
+    healthNotes: {
+      allergies: decryptSafetyField(row.allergies, "profiles.allergies") ?? "",
+      healthConditions:
+        decryptSafetyField(row.health_conditions, "profiles.health_conditions") ?? "",
+      dislikedFoods: row.disliked_foods ?? "",
+    },
+  };
 }
 
 const TIMEZONE_CHANGE_COOLDOWN_MS = 24 * 60 * 60 * 1000;
@@ -95,7 +116,12 @@ export async function updateOwnProfile(
   patch: ProfileUpdateInput,
 ): Promise<ProfileDTO> {
   // K-065: body measurements are health data; store them only after consent.
-  if (patch.heightCm !== undefined || patch.weightKg !== undefined) {
+  if (
+    patch.heightCm !== undefined ||
+    patch.weightKg !== undefined ||
+    patch.allergies !== undefined ||
+    patch.healthConditions !== undefined
+  ) {
     await assertConsent(userId, CONSENT_TYPES.AI_HEALTH);
   }
   const supabase = await createServerSupabaseClient();
@@ -167,6 +193,20 @@ export async function updateOwnProfile(
   if (patch.countryCode !== undefined) updates.country_code = patch.countryCode;
   if (patch.cityName !== undefined) updates.city_name = patch.cityName === "" ? null : patch.cityName;
   if (patch.locale !== undefined) updates.locale = patch.locale;
+  // Allergies and health conditions are health data: stored encrypted.
+  if (patch.allergies !== undefined) {
+    updates.allergies = patch.allergies
+      ? encryptField(patch.allergies, "profiles.allergies")
+      : null;
+  }
+  if (patch.healthConditions !== undefined) {
+    updates.health_conditions = patch.healthConditions
+      ? encryptField(patch.healthConditions, "profiles.health_conditions")
+      : null;
+  }
+  if (patch.dislikedFoods !== undefined) {
+    updates.disliked_foods = patch.dislikedFoods || null;
+  }
 
   if (timezonePatch) {
     const admin = createAdminSupabaseClient();
@@ -183,7 +223,7 @@ export async function updateOwnProfile(
   }
 
   if (Object.keys(updates).length === 0) {
-    return getOwnProfile(userId);
+    return getOwnProfile(userId, { includeHealthNotes: true });
   }
 
   // K-011: legacy mirror columns (full_name, height, weight, experience) are
@@ -209,5 +249,5 @@ export async function updateOwnProfile(
   // K-093: a removed avatar is deleted from storage, not only unlinked.
   if (patch.avatarUrl === null) await removeStaleAvatarObjects(userId, null);
 
-  return withSignedProfileAvatar(mapProfileRow(data), userId);
+  return withSignedProfileAvatar(withHealthNotes(mapProfileRow(data), data), userId);
 }

@@ -29,6 +29,7 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { InlineAlert } from "@/components/InlineAlert";
+import { HealthNotesSection } from "@/components/account/HealthNotesSection";
 import { formatTierLabel } from "@/lib/billing/tier-labels";
 import { hasPaidPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import { parseGenderInput } from "@/lib/profile-mapper";
@@ -474,6 +475,8 @@ export function MyAccountPage() {
                     </div>
                   ))}
                 </div>
+
+                <HealthNotesSection />
 
                 {referralCode ? (
                   <div className="border-t border-white/8 px-6 py-5 sm:px-10">

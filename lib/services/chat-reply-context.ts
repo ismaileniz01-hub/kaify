@@ -5,7 +5,11 @@
 import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
 import type { AdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
-import { decryptField, decryptMessageRow, decryptMessageRows } from "@/lib/security/field-crypto";
+import {
+  decryptMessageRow,
+  decryptMessageRows,
+  decryptSafetyField,
+} from "@/lib/security/field-crypto";
 import { resolveLocale } from "@/lib/i18n/dictionary";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
@@ -131,10 +135,7 @@ export async function getProfileLocaleAndSafety(
   return {
     savedLocale: resolveLocale(data?.locale),
     under18: isUnder18(data?.birth_date),
-    allergies:
-      typeof data?.allergies === "string" && data.allergies.trim()
-        ? data.allergies.trim()
-        : null,
+    allergies: decryptSafetyField(data?.allergies, "profiles.allergies")?.trim() || null,
     createdAt:
       typeof data?.created_at === "string" ? data.created_at : null,
     userGender,
@@ -151,7 +152,7 @@ export async function getProfileLocaleAndSafety(
       typeof data?.disliked_foods === "string" ? data.disliked_foods : null,
     healthConditions:
       typeof data?.health_conditions === "string"
-        ? decryptField(data.health_conditions, "profiles.health_conditions")
+        ? decryptSafetyField(data.health_conditions, "profiles.health_conditions")
         : null,
     equipmentAccess:
       typeof equipment?.equipment_access === "string"
@@ -176,7 +177,7 @@ export async function getCoachingState(
   if (!data) return null;
   return {
     ...data,
-    injury_notes: decryptField(data.injury_notes, "user_coaching_state.injury_notes"),
+    injury_notes: decryptSafetyField(data.injury_notes, "user_coaching_state.injury_notes"),
   };
 }
 

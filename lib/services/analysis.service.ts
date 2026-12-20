@@ -2,7 +2,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import {
-  decryptField,
+  decryptSafetyField,
   decryptMessageRows,
   encryptMessageContent,
 } from "@/lib/security/field-crypto";
@@ -190,6 +190,10 @@ async function loadPhotoUserState(
  * USER_CONTEXT for a photo comment (Maya meal, Leo body). Allergies, health
  * limits and safety facts told in chat always go in. Exported for tests.
  */
+function allergiesLine(value: string | null): string {
+  return value && value.trim() ? `allergies: ${safetyValueForPrompt(value.trim())}` : "";
+}
+
 export function formatPhotoUserState(input: {
   profile: {
     gender?: unknown;
@@ -219,14 +223,12 @@ export function formatPhotoUserState(input: {
       weightKg: profile?.weight_kg ?? null,
       dietaryPreference: profile?.dietary_preference ?? null,
       dislikedFoods: profile?.disliked_foods ?? null,
-      healthConditions: decryptField(
+      healthConditions: decryptSafetyField(
         profile?.health_conditions ?? null,
         "profiles.health_conditions",
       ),
     }),
-    typeof profile?.allergies === "string" && profile.allergies.trim()
-      ? `allergies: ${safetyValueForPrompt(profile.allergies.trim())}`
-      : "",
+    allergiesLine(decryptSafetyField(profile?.allergies ?? null, "profiles.allergies")),
     ...input.safetyFactLines,
     parsed === "male" ? "user_gender: male" : parsed === "female" ? "user_gender: female" : "",
     input.snapshot,

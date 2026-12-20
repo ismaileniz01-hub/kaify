@@ -40,6 +40,10 @@ export const profileUpdateSchema = z
     equipmentAccess: z.enum(EQUIPMENT_ACCESS_OPTIONS),
     isNatural: z.boolean(),
     bio: z.string().trim().max(1000, "Bio too long"),
+    // Same limits as onboarding. Empty clears the note.
+    allergies: z.string().trim().max(500, "Too long"),
+    healthConditions: z.string().trim().max(500, "Too long"),
+    dislikedFoods: z.string().trim().max(500, "Too long"),
     countryCode: z
       .string()
       .trim()
