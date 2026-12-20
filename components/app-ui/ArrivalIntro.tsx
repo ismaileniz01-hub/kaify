@@ -21,6 +21,10 @@ const AUTO_OPEN_MS = 1600;
 export const MAX_WAIT_MS = 7000;
 /** Where sound needs a tap, the intro waits this long for one once home is ready, then opens quietly. */
 const TAP_GRACE_MS = 1400;
+/** After the portal starts: home is revealed, then the intro unmounts. */
+const REVEAL_AFTER_OPEN_MS = 640;
+const DONE_AFTER_OPEN_MS = 1500;
+
 type Phase = "enter" | "idle" | "open" | "done";
 type Mode = "auto" | "tap";
 

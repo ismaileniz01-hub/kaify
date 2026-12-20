@@ -93,7 +93,7 @@ export const EVENT_PROPERTY_ALLOWLIST: Record<ProductEventName, readonly string[
   "onboarding.step_viewed": [...SHARED_KEYS, "flow", "step"],
   "onboarding.step_completed": [...SHARED_KEYS, "flow", "step", "elapsed_bucket"],
   "onboarding.step_skipped": [...SHARED_KEYS, "flow", "step"],
-  "onboarding.completed": [...SHARED_KEYS, "flow", "version"],
+  "onboarding.completed": [...SHARED_KEYS, "flow", "version", "goal", "training_history"],
   "onboarding.abandoned": [...SHARED_KEYS, "flow", "step"],
   "activation.action_completed": [...SHARED_KEYS, "action", "first"],
   "activation.first_workout_completed": [...SHARED_KEYS, "action", "first"],

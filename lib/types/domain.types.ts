@@ -67,6 +67,15 @@ export type ProfileDTO = {
     healthConditions: string;
     dislikedFoods: string;
   };
+  /** Sign-up training and eating answers (own profile edit screen only). */
+  trainingSetup?: {
+    trainingHistory: string | null;
+    activityLevel: string | null;
+    trainingDaysPerWeek: number | null;
+    dietaryPreference: string | null;
+  };
+  /** Set on a PATCH response when the change moved the calorie and macro targets. */
+  targetsUpdated?: boolean;
 };
 
 export function mapProfileRow(row: ProfileRow): ProfileDTO {

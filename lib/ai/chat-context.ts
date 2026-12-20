@@ -3,6 +3,7 @@ import { localTodayDate } from "@/lib/date-utils";
 import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { countConsecutiveRestDays, gymSkipFacts } from "@/lib/ai/count-consecutive-rest-days";
 import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
+import { coachPlanLines } from "@/lib/coaching/training-prescription";
 
 export { countConsecutiveRestDays, gymSkipFacts } from "@/lib/ai/count-consecutive-rest-days";
 
@@ -39,6 +40,12 @@ export type TrustedProfileContextInput = {
   healthConditions?: string | null;
   equipmentAccess?: string | null;
   primaryGoal?: string | null;
+  /** How long they have trained (sign-up answer); drives the training plan. */
+  trainingHistory?: string | null;
+  isNatural?: boolean | null;
+  /** ISO country: Maya plans meals from that country's cuisine first. */
+  countryCode?: string | null;
+  under18?: boolean;
 };
 
 export function formatTrustedProfileContext(
@@ -82,6 +89,25 @@ export function formatTrustedProfileContext(
   const equipment = trimNote(input.equipmentAccess, 32);
   if (equipment) parts.push(`equipment_access: ${equipment}`);
 
+  const country = trimNote(input.countryCode, 2);
+  if (country && /^[A-Za-z]{2}$/.test(country)) {
+    parts.push(`user_country: ${country.toUpperCase()} (suggest this country's everyday foods and dishes first)`);
+  }
+
+  // The answers turned into concrete targets, so coaches act on them instead
+  // of only seeing labels.
+  parts.push(
+    ...coachPlanLines({
+      primaryGoal: input.primaryGoal,
+      trainingHistory: input.trainingHistory,
+      experienceLevel: input.experienceLevel,
+      trainingDaysPerWeek: input.trainingDaysPerWeek,
+      equipmentAccess: input.equipmentAccess,
+      isNatural: input.isNatural,
+      under18: input.under18,
+    }),
+  );
+
   return parts.join("; ");
 }
 
@@ -121,7 +147,8 @@ export async function buildFitnessContextSummary(userId: string): Promise<string
   const workoutRows = (rows ?? []) as WorkoutRow[];
   const todayRow = workoutRows.find((r) => r.entry_date === today);
   const todayWorkouts = Number(todayRow?.workouts_completed) || 0;
-  const todayTarget = Number(todayRow?.workouts_target) || 5;
+  // workouts_target holds the planned training days per WEEK.
+  const weeklyTarget = Number(todayRow?.workouts_target) || null;
   const restDays = countConsecutiveRestDays(workoutRows, today);
 
   const parts: string[] = [];
@@ -130,7 +157,7 @@ export async function buildFitnessContextSummary(userId: string): Promise<string
       `app check-in streak: ${streak.currentStreak} days (daily app check-in, not gym attendance)`,
     );
   }
-  parts.push(`today workouts logged: ${todayWorkouts}/${todayTarget}`);
+  parts.push(`today workouts logged: ${todayWorkouts}`);
   if (typeof settings?.primary_goal === "string" && settings.primary_goal) {
     parts.push(`primary_goal: ${settings.primary_goal}`);
   }
@@ -139,6 +166,18 @@ export async function buildFitnessContextSummary(userId: string): Promise<string
     (sum, r) => sum + (Number(r.workouts_completed) >= 1 ? 1 : 0),
     0,
   );
+  const weekStart = (() => {
+    const d = new Date(`${today}T12:00:00.000Z`);
+    d.setUTCDate(d.getUTCDate() - 6);
+    return d.toISOString().slice(0, 10);
+  })();
+  const last7 = workoutRows.reduce(
+    (sum, r) => sum + (r.entry_date >= weekStart && Number(r.workouts_completed) >= 1 ? 1 : 0),
+    0,
+  );
+  if (weeklyTarget) {
+    parts.push(`gym days in last 7 days: ${last7} of ${weeklyTarget} planned per week`);
+  }
   parts.push(`gym days in last 14 calendar days: ${weekWorkouts}`);
   parts.push(...gymSkipFacts(workoutRows, restDays));
 

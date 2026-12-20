@@ -16,7 +16,7 @@ const SAFETY_LINE_RE =
 
 /** Product facts coaches must keep even on casual greetings (tier 0). */
 const STICKY_LINE_RE =
-  /\b(primary_goal|experience_level|training_days_per_week|activity_level|dietary_preference|disliked_foods|user_gender|familiarity_stage|user_age_band|height_cm|weight_kg|calorie_goal|protein_goal_g|carbs_goal_g|fat_goal_g|calories_today|protein_today_g|water_today_l|leo_lagging|leo_overall|leo_priority|leo_scores|alex_last_plan|alex_last_workout|training_focus|equipment_access)\b/i;
+  /\b(primary_goal|experience_level|training_days_per_week|activity_level|dietary_preference|disliked_foods|user_gender|familiarity_stage|user_age_band|height_cm|weight_kg|calorie_goal|protein_goal_g|carbs_goal_g|fat_goal_g|calories_today|protein_today_g|water_today_l|leo_lagging|leo_overall|leo_priority|leo_scores|alex_last_plan|alex_last_workout|training_focus|equipment_access|training_age|training_plan|goal_plan|nutrition_focus|lifter_status|user_country)\b/i;
 
 export function splitSafetyAndGeneralState(userState?: string): {
   safetyState?: string;

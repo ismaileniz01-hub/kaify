@@ -1,5 +1,6 @@
 import type {
   ActivityLevel,
+  ExperienceLevel,
   Gender,
 } from "@/lib/validations/onboarding.schema";
 import type { PrimaryGoal } from "@/lib/validations/goals.schema";
@@ -12,6 +13,11 @@ export type OnboardingNutritionInput = {
   activityLevel: ActivityLevel;
   trainingDaysPerWeek: number;
   primaryGoal: PrimaryGoal;
+  /**
+   * Muscle gain: newer lifters can use a bigger surplus (they gain faster);
+   * trained lifters gain slowly, so a big surplus becomes mostly fat.
+   */
+  experienceLevel?: ExperienceLevel | string | null;
 };
 
 export type OnboardingNutritionRecommendation = {
@@ -24,7 +30,14 @@ export type OnboardingNutritionRecommendation = {
   fatGoalG: number;
   /** Why a requested deficit was not applied, if it was not. */
   deficitBlocked: "minor" | "underweight" | null;
+  /** About 35 ml per kg, a little more for people who train often. */
+  waterGoalLiters: number;
 };
+
+export function waterGoalFor(weightKg: number, trainingDaysPerWeek: number): number {
+  const base = weightKg * 0.035 + (trainingDaysPerWeek >= 4 ? 0.3 : 0);
+  return Math.round(Math.min(4, Math.max(1.5, base)) * 10) / 10;
+}
 
 /**
  * Mifflin-St Jeor constants (kcal/day):
@@ -73,6 +86,20 @@ const GOAL_MULTIPLIER: Record<PrimaryGoal, number> = {
   endurance: 1.05,
 };
 
+/** Surplus for build_muscle by training age (unknown level keeps 10 %). */
+const BUILD_MUSCLE_MULTIPLIER: Record<ExperienceLevel, number> = {
+  beginner: 1.1,
+  intermediate: 1.07,
+  advanced: 1.05,
+};
+
+export function goalMultiplier(goal: PrimaryGoal, experienceLevel?: string | null): number {
+  if (goal === "build_muscle" && experienceLevel && experienceLevel in BUILD_MUSCLE_MULTIPLIER) {
+    return BUILD_MUSCLE_MULTIPLIER[experienceLevel as ExperienceLevel];
+  }
+  return GOAL_MULTIPLIER[goal];
+}
+
 /**
  * Weight loss: about 20% of maintenance, rounded to 50 kcal and kept between
  * 350 and 600 kcal a day (product decision, Dec 18 2026). Floors below still apply.
@@ -107,7 +134,8 @@ export const UNDERWEIGHT_BMI = 18.5;
 
 /** Protein g per kg body weight, by goal. */
 const PROTEIN_G_PER_KG: Record<PrimaryGoal, number> = {
-  lose_weight: 1.8,
+  // Fat loss first: in a deficit, high protein is what keeps the muscle.
+  lose_weight: 2.0,
   build_muscle: 1.8,
   // Losing fat while building muscle needs the top of the 1.6-2.2 range.
   recomposition: 2.0,
@@ -180,7 +208,7 @@ export function recommendOnboardingNutrition(
       ),
     ),
   );
-  const multiplier = GOAL_MULTIPLIER[input.primaryGoal];
+  const multiplier = goalMultiplier(input.primaryGoal, input.experienceLevel);
   const heightM = input.heightCm / 100;
   const bmi = heightM > 0 ? input.weightKg / (heightM * heightM) : 0;
   // K-031: no calorie deficit for minors or underweight adults; they get
@@ -214,6 +242,7 @@ export function recommendOnboardingNutrition(
       minor: age < ADULT_AGE,
     }),
     deficitBlocked,
+    waterGoalLiters: waterGoalFor(input.weightKg, input.trainingDaysPerWeek),
     // Existing goals API requires at least one; zero training days maps to a
     // sensible weekly movement/check-in target without changing that contract.
     workoutsTarget: Math.max(1, input.trainingDaysPerWeek),

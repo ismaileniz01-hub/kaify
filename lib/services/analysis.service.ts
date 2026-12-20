@@ -32,6 +32,7 @@ import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
 import { loadSafetyFacts, safetyFactLinesForPrompt } from "@/lib/services/safety-facts.service";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
+import { readTrainingHistory } from "@/lib/services/chat-reply-context";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { relabelMayaMacroLabels } from "@/lib/kaios/maya/macro-labels";
@@ -165,7 +166,7 @@ async function loadPhotoUserState(
       admin
         .from("profiles")
         .select(
-          "allergies, gender, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+          "allergies, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions, is_natural, country_code",
         )
         .eq("id", userId)
         .maybeSingle(),
@@ -178,8 +179,9 @@ async function loadPhotoUserState(
     loadCrossCoachSnapshot(userId).catch(() => ""),
     loadSafetyFacts(admin, userId),
   ]);
+  const trainingHistory = await readTrainingHistory(admin, userId);
   return formatPhotoUserState({
-    profile: profile ?? null,
+    profile: profile ? { ...profile, training_history: trainingHistory } : null,
     primaryGoal: typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
     snapshot,
     safetyFactLines: safetyFactLinesForPrompt(safetyFacts),
@@ -206,6 +208,10 @@ export function formatPhotoUserState(input: {
     disliked_foods?: string | null;
     health_conditions?: string | null;
     allergies?: string | null;
+    birth_date?: string | null;
+    is_natural?: boolean | null;
+    country_code?: string | null;
+    training_history?: string | null;
   } | null;
   primaryGoal: string | null;
   snapshot: string;
@@ -213,9 +219,14 @@ export function formatPhotoUserState(input: {
 }): string {
   const profile = input.profile;
   const parsed = profile?.gender ? parseGenderInput(String(profile.gender)) : null;
+  const under18 = isUnder18(profile?.birth_date ?? null);
   const parts = [
     formatTrustedProfileContext({
       primaryGoal: input.primaryGoal,
+      trainingHistory: profile?.training_history ?? null,
+      isNatural: typeof profile?.is_natural === "boolean" ? profile.is_natural : null,
+      countryCode: profile?.country_code ?? null,
+      under18,
       experienceLevel: profile?.experience_level ?? null,
       trainingDaysPerWeek: profile?.training_days_per_week ?? null,
       activityLevel: profile?.activity_level ?? null,
@@ -228,6 +239,7 @@ export function formatPhotoUserState(input: {
         "profiles.health_conditions",
       ),
     }),
+    under18 ? "user_age_band: under_18" : "",
     allergiesLine(decryptSafetyField(profile?.allergies ?? null, "profiles.allergies")),
     ...input.safetyFactLines,
     parsed === "male" ? "user_gender: male" : parsed === "female" ? "user_gender: female" : "",

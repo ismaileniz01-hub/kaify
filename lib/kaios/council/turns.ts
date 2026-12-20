@@ -45,6 +45,8 @@ import {
   safetyFactLinesForPrompt,
 } from "@/lib/services/safety-facts.service";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
+import { readTrainingHistory } from "@/lib/services/chat-reply-context";
+import { isUnder18 } from "@/lib/date-utils";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
 import { resolveActiveLocale } from "@/lib/kaios/localization/resolve";
@@ -96,11 +98,20 @@ export function councilProfileFacts(input: {
   equipmentAccess: string | null;
   userGender: string | null;
   safetyFactLines: string[];
+  /** Same under-18 rules as 1:1 chat (the team meeting used to miss it). */
+  under18?: boolean;
+  trainingHistory?: string | null;
+  isNatural?: boolean | null;
+  countryCode?: string | null;
 }): string {
   const p = input.profile;
   return [
-    input.primaryGoal ? `primary_goal: ${input.primaryGoal}` : "",
     formatTrustedProfileContext({
+      primaryGoal: input.primaryGoal,
+      trainingHistory: input.trainingHistory,
+      isNatural: input.isNatural,
+      countryCode: input.countryCode,
+      under18: input.under18,
       experienceLevel: p.experience_level,
       trainingDaysPerWeek: p.training_days_per_week,
       activityLevel: p.activity_level,
@@ -111,6 +122,7 @@ export function councilProfileFacts(input: {
       healthConditions: input.healthConditions,
       equipmentAccess: input.equipmentAccess,
     }),
+    input.under18 ? "user_age_band: under_18" : "",
     input.userGender ? `user_gender: ${input.userGender}` : "",
     typeof p.allergies === "string" && p.allergies.trim()
       ? `allergies: ${safetyValueForPrompt(p.allergies.trim())}`
@@ -403,6 +415,7 @@ async function runCouncilTurnClaimed(params: {
     { data: equipment },
     teammate,
     safetyFacts,
+    trainingHistory,
   ] =
     await Promise.all([
       getAnalyticsBundle(params.userId),
@@ -411,7 +424,7 @@ async function runCouncilTurnClaimed(params: {
         admin
           .from("profiles")
           .select(
-            "locale, gender, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg",
+            "locale, gender, birth_date, experience_level, training_days_per_week, activity_level, dietary_preference, allergies, health_conditions, disliked_foods, height_cm, weight_kg, is_natural, country_code",
           )
           .eq("id", params.userId)
           .maybeSingle(),
@@ -428,6 +441,7 @@ async function runCouncilTurnClaimed(params: {
         .maybeSingle(),
       loadCrossCoachSnapshot(params.userId).catch(() => ""),
       loadSafetyFacts(admin, params.userId),
+      readTrainingHistory(admin, params.userId),
     ]).catch(async (error: unknown) => {
       if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
       throw error;
@@ -518,6 +532,10 @@ async function runCouncilTurnClaimed(params: {
     equipmentAccess: equipment?.equipment_access ?? null,
     userGender,
     safetyFactLines: safetyFactLinesForPrompt(safetyFacts, params.userMessage ?? undefined),
+    under18: isUnder18(profile?.birth_date ?? null),
+    trainingHistory,
+    isNatural: typeof profile?.is_natural === "boolean" ? profile.is_natural : null,
+    countryCode: profile?.country_code ?? null,
   });
   const snapshot = weeklySnapshot({
     streak: streak.currentStreak,
