@@ -1,0 +1,176 @@
+/*
+ * The intro's "KAIFY AI" wordmark and floating sparks (split from
+ * arrival.css, which is at its size limit). Loaded right after it.
+ */
+
+/* ---------- Brand: "KAIFY AI" ---------- */
+
+.arrival__brand {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 11rem);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.55rem;
+  pointer-events: none;
+}
+
+.arrival__word {
+  position: relative;
+  display: inline-flex;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  margin-inline-end: -0.32em;
+  color: var(--fg-1);
+  text-shadow: 0 0 22px rgb(169 139 255 / 0.55);
+}
+
+/* Each letter rises out of a blur, left to right, as the lights land. */
+.arrival__letter {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(14px) scale(1.15);
+  animation: arrival-letter 620ms var(--ease-ink) calc(180ms + var(--i) * 70ms) forwards;
+}
+
+@keyframes arrival-letter {
+  60% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+/* A light sweep crosses the name while home loads behind it. */
+.arrival__word::after {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  background: linear-gradient(100deg, transparent 35%, rgb(255 255 255 / 0.55) 50%, transparent 65%);
+  mix-blend-mode: overlay;
+  transform: translateX(-120%);
+  animation: arrival-sweep 2.4s ease-in-out 900ms infinite;
+  pointer-events: none;
+}
+
+@keyframes arrival-sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  55%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+/* "AI" in the four coach colours, clicking in after the name. */
+.arrival__ai {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  padding: 0.2rem 0.5rem 0.2rem 0.68rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(214 196 255 / 0.4);
+  background: linear-gradient(90deg, var(--coach-alex), var(--coach-maya), var(--coach-leo), var(--coach-kai));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  transform: scale(0.6);
+  animation:
+    arrival-ai-in 420ms cubic-bezier(0.3, 1.6, 0.5, 1) 640ms forwards,
+    arrival-ai-hue 3.2s linear 640ms infinite;
+}
+
+@keyframes arrival-ai-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes arrival-ai-hue {
+  to {
+    background-position: 300% 0;
+  }
+}
+
+.arrival[data-phase="open"] .arrival__brand {
+  animation: arrival-glitch 300ms steps(1, end) forwards;
+}
+
+/* Slow floating sparks fill the backdrop while the lights circle. */
+.arrival__dust {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  /* Two screen-high tiles: moving up by one tile loops without a seam. */
+  height: 200%;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 22%, rgb(214 196 255 / 0.8), transparent 60%),
+    radial-gradient(1px 1px at 28% 68%, rgb(255 255 255 / 0.7), transparent 60%),
+    radial-gradient(2px 2px at 44% 12%, rgb(169 139 255 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 61% 82%, rgb(90 169 255 / 0.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 77% 34%, rgb(61 220 151 / 0.7), transparent 60%),
+    radial-gradient(1px 1px at 88% 58%, rgb(255 92 97 / 0.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 18% 90%, rgb(214 196 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 52% 44%, rgb(255 255 255 / 0.5), transparent 60%),
+    radial-gradient(2px 2px at 92% 10%, rgb(169 139 255 / 0.6), transparent 60%),
+    radial-gradient(1px 1px at 6% 50%, rgb(255 255 255 / 0.6), transparent 60%);
+  background-size: 100% 50%;
+  animation:
+    arrival-dust-in 900ms ease 300ms forwards,
+    arrival-dust-drift 14s linear infinite;
+  will-change: transform;
+}
+
+@keyframes arrival-dust-in {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes arrival-dust-drift {
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.arrival[data-phase="open"] .arrival__dust {
+  animation: arrival-fade-out 300ms ease forwards;
+}
+
+html[data-perf="lite"] .arrival__dust,
+html[data-perf="lite"] .arrival__word::after {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival__letter,
+  .arrival__ai {
+    animation: none;
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+
+@media (max-height: 640px) {
+  .arrival__brand {
+    top: calc(50% - 9.25rem);
+  }
+  .arrival__word {
+    font-size: 2.1rem;
+  }
+}

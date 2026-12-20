@@ -632,6 +632,9 @@ export function NativeLoginScreen(props: NativeLoginScreenProps) {
 export function NativeArrivalFrame() {
   return (
     <div className="native-arrival" data-testid="native-arrival-frame" aria-hidden>
+      <p className="native-arrival__brand">
+        KAIFY<span>AI</span>
+      </p>
       <span className="native-arrival__ring">
         <i data-coach="alex" />
         <i data-coach="maya" />

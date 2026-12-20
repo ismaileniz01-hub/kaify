@@ -682,6 +682,38 @@ ul { padding-left: 20px; color: #d4d4d8; line-height: 1.8; }
     #07060b;
 }
 
+/* Same place and look as the intro's "KAIFY AI" on kaifyai.org. */
+.native-arrival__brand {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(50% - 11rem);
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.55rem;
+  color: #f4f1ff;
+  font-size: 2.6rem;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  text-shadow: 0 0 22px rgb(169 139 255 / 0.55);
+  animation: native-arrival-in 520ms ease-out forwards;
+  opacity: 0;
+}
+
+.native-arrival__brand span {
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  padding: 0.2rem 0.5rem 0.2rem 0.68rem;
+  border-radius: 0.5rem;
+  border: 1px solid rgb(214 196 255 / 0.4);
+  background: linear-gradient(90deg, #ff5c61, #3ddc97, #5aa9ff, #a98bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+}
+
 .native-arrival__ring {
   position: relative;
   width: 64px;

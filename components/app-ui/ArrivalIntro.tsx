@@ -46,6 +46,7 @@ export function claimArrival(): boolean {
 }
 
 const COACHES = ["alex", "maya", "leo", "kai"] as const;
+const BRAND = Array.from("KAIFY");
 const GLYPHS = "ABCDEFGHJKLMNPRSTUVWXYZ0123456789#%&+<>/";
 /** The name decodes from glyphs as the lights lock on. */
 const DECODE_AT_MS = 480;
@@ -244,6 +245,19 @@ export function ArrivalIntro({
         <span className="arrival__iris" />
         <span className="arrival__grid" />
         <span className="arrival__scan" />
+        <span className="arrival__dust" />
+        {/* The brand comes online with the lights: each letter rises out of a
+            blur, then a light sweep keeps crossing it while home loads. */}
+        <p className="arrival__brand" aria-hidden>
+          <span className="arrival__word">
+            {BRAND.map((letter, i) => (
+              <span key={i} className="arrival__letter" style={{ "--i": i } as CSSProperties}>
+                {letter}
+              </span>
+            ))}
+          </span>
+          <span className="arrival__ai">AI</span>
+        </p>
         <div className="arrival__stage">
           <span className="arrival__bloom" />
           {/* Three separate layers so each ring turns on the GPU. */}
