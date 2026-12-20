@@ -107,6 +107,45 @@ afterEach(() => {
 });
 
 describe("K-045: chunked .in() lists", () => {
+  it("notifications cron counts what earlier runs sent today toward the daily cap", async () => {
+    // Sunday 19:00 UTC: a streak-risk hour.
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-06T19:00:00Z"));
+    tables.set("profiles", [{ id: uuid(1), timezone: "UTC" }, { id: uuid(2), timezone: "UTC" }]);
+    tables.set(
+      "user_settings",
+      [uuid(1), uuid(2)].map((user_id) => ({
+        user_id,
+        water_reminder: false,
+        workout_reminders: true,
+        notify_weekly: false,
+        notify_praise: false,
+        quiet_hours_start: null,
+        quiet_hours_end: null,
+        daily_push_cap: 2,
+      })),
+    );
+    tables.set(
+      "user_streaks",
+      [uuid(1), uuid(2)].map((user_id) => ({ user_id, current_streak: 5, last_check_in_date: "2026-12-05" })),
+    );
+    // User 1 already got 2 today; user 2 got 2 yesterday.
+    tables.set("notifications", [
+      { user_id: uuid(1), created_at: "2026-12-06T09:00:00Z" },
+      { user_id: uuid(1), created_at: "2026-12-06T13:00:00Z" },
+      { user_id: uuid(2), created_at: "2026-12-05T09:00:00Z" },
+      { user_id: uuid(2), created_at: "2026-12-05T13:00:00Z" },
+    ]);
+    const res = await GET(
+      new NextRequest("http://localhost/api/cron/notifications", {
+        headers: { authorization: "Bearer cron-test-secret" },
+      }),
+    );
+    expect(res.status).toBe(200);
+    expect(createdJobs.map((j) => j.userId)).not.toContain(uuid(1));
+    expect(createdJobs.map((j) => j.userId)).toContain(uuid(2));
+  });
+
   it("notifications cron honours every user's settings across a full page", async () => {
     // Sunday 19:00 UTC: streak-risk and weekly-summary hours with defaults on.
     vi.useFakeTimers({ toFake: ["Date"] });

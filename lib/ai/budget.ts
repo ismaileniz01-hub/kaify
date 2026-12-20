@@ -46,9 +46,10 @@ export const CONTEXT_BUDGET = {
    * Fewest recent chat messages sent as context on each message. Older facts
    * are carried by condensed memory. History is resent every turn but read
    * from the prompt cache at a tenth of the input price, so 16 (~8 exchanges)
-   * costs less than 8 uncached did.
+   * costs less than 8 uncached did. 16 is also the floor: an older
+   * production setting of 8 (the previous default) must not shrink it.
    */
-  historyTurns: envInt("AI_CONTEXT_TURNS", 16),
+  historyTurns: Math.max(envInt("AI_CONTEXT_TURNS", 16), 16),
   /**
    * The history window starts only at multiples of this many messages, so it
    * stays byte-identical for several exchanges and Claude reads it from the

@@ -120,6 +120,25 @@ describe("KAIOS model config contract", () => {
     }
   });
 
+  it("getGeminiConfig reads a shut-down GEMINI_MODEL as the default model", () => {
+    const prevKey = process.env.GEMINI_API_KEY;
+    const prevModel = process.env.GEMINI_MODEL;
+    process.env.GEMINI_API_KEY = "AIza-valid-test-key-not-placeholder";
+    try {
+      for (const retired of ["gemini-2.5-flash", "gemini-2.0-flash", " gemini-2.0-flash-lite "]) {
+        process.env.GEMINI_MODEL = retired;
+        expect(getGeminiConfig().model).toBe("gemini-3.5-flash-lite");
+      }
+      process.env.GEMINI_MODEL = "gemini-2.5-flash-lite";
+      expect(getGeminiConfig().model).toBe("gemini-2.5-flash-lite");
+    } finally {
+      if (prevKey === undefined) delete process.env.GEMINI_API_KEY;
+      else process.env.GEMINI_API_KEY = prevKey;
+      if (prevModel === undefined) delete process.env.GEMINI_MODEL;
+      else process.env.GEMINI_MODEL = prevModel;
+    }
+  });
+
   it("getGeminiConfig fails loud on an invalid GEMINI_THINKING_LEVEL", () => {
     const prevKey = process.env.GEMINI_API_KEY;
     const prevThink = process.env.GEMINI_THINKING_LEVEL;

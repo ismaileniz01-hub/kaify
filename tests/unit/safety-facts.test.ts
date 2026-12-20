@@ -59,6 +59,16 @@ describe("extractSafetyFacts", () => {
     expect(fact).toEqual({ kind: "allergy", value: "Kiviye ve fıstığa alerjim var" });
   });
 
+  it.each([
+    ["Fıstığa alerjim var, sakatlığım yok.", "allergy", "injury"],
+    ["No allergies but my knee hurts when I squat.", "injury", "allergy"],
+    ["I'm allergic to peanuts and I'm not pregnant.", "allergy", "pregnancy"],
+    ["I have no health issues, but I'm allergic to shellfish", "allergy", "condition"],
+  ])("a denial in %s drops only its own clause", (message, kept, denied) => {
+    expect(kinds(message)).toContain(kept);
+    expect(kinds(message)).not.toContain(denied);
+  });
+
   it("finds several kinds in one message", () => {
     expect(kinds("Fıstığa alerjim var. Ayrıca dizim ağrıyor.")).toEqual(["allergy", "injury"]);
   });

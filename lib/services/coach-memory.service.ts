@@ -98,7 +98,9 @@ export async function loadCoachMemories(
     .select("id, kind, text, importance, visibility, event_date, followed_up_at, created_at, expires_at")
     .eq("user_id", userId)
     .gt("expires_at", new Date().toISOString())
-    .order("created_at", { ascending: true })
+    // Newest first so a user with more than 300 cards keeps the recent ones;
+    // returned oldest first like before.
+    .order("created_at", { ascending: false })
     .limit(300);
   if (error) {
     if (!isMissingRelation(error)) {
@@ -106,7 +108,10 @@ export async function loadCoachMemories(
     }
     return [];
   }
-  return (data ?? []).map((row) => toMemory(row as MemoryRow)).filter((m): m is CoachMemory => m !== null);
+  return (data ?? [])
+    .map((row) => toMemory(row as MemoryRow))
+    .filter((m): m is CoachMemory => m !== null)
+    .reverse();
 }
 
 type SnapshotRow = {
@@ -305,6 +310,57 @@ export const extractionSchema = z.object({
 });
 export type ExtractionResult = z.infer<typeof extractionSchema>;
 
+/**
+ * Like extractionSchema, but one bad card (an empty date, an unknown coach,
+ * a too-long text) drops only that card instead of the whole answer. Returns
+ * null only when the answer is not an object at all.
+ */
+export function parseExtraction(raw: unknown): ExtractionResult | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const obj = raw as Record<string, unknown>;
+  const blankDateToNull = (item: unknown) =>
+    item && typeof item === "object" && (item as Record<string, unknown>).event_date === ""
+      ? { ...(item as Record<string, unknown>), event_date: null }
+      : item;
+  const keep = <T>(key: string, schema: z.ZodType<T>, max: number): T[] => {
+    const list = Array.isArray(obj[key]) ? (obj[key] as unknown[]) : [];
+    const out: T[] = [];
+    for (const item of list) {
+      const parsed = schema.safeParse(blankDateToNull(item));
+      if (parsed.success) out.push(parsed.data);
+      if (out.length >= max) break;
+    }
+    return out;
+  };
+  const shape = extractionSchema.shape;
+  return {
+    add: keep("add", shape.add.unwrap().element, 12),
+    update: keep("update", shape.update.unwrap().element, 12),
+    remove: keep("remove", shape.remove.unwrap().element, 20),
+    safety: keep("safety", shape.safety.unwrap().element, 10),
+  };
+}
+
+/**
+ * Start of the user's current chat session: the oldest message of the newest
+ * run of messages with no gap of SESSION_GAP_MS or more. Messages from that
+ * point on stay out of extraction until the session ends, so a long chat is
+ * read once, whole, and not in 20-minute pieces. When the newest message is
+ * already SESSION_GAP_MS old the session has ended and everything before
+ * `now - SESSION_GAP_MS` may be read.
+ */
+export function currentSessionStart(timesNewestFirst: string[], now: Date): Date {
+  const ended = new Date(now.getTime() - SESSION_GAP_MS);
+  const times = timesNewestFirst.map((t) => Date.parse(t)).filter((t) => Number.isFinite(t));
+  if (times.length === 0 || times[0]! <= ended.getTime()) return ended;
+  let start = times[0]!;
+  for (let i = 1; i < times.length; i += 1) {
+    if (start - times[i]! >= SESSION_GAP_MS) break;
+    start = times[i]!;
+  }
+  return new Date(start);
+}
+
 const EXTRACTION_RULES = `
 You keep the long-term memory of a fitness app's four coaches (Alex: training, Maya: food, Leo: body progress, Kai: friendly companion dragon).
 Read the new chat below and update the user's memory cards. Return ONLY JSON:
@@ -461,10 +517,13 @@ export async function extractCoachMemories(
 ): Promise<ExtractOutcome> {
   const now = options.now ?? new Date();
   const lockKey = `coach-memory:extract:${userId}`;
+  // Only the call that took the lock may release it.
+  let acquired = false;
   try {
     if ((await cacheSetNxStatus(lockKey, 1, LOCK_TTL_SECONDS)) === "taken") {
       return { status: "skipped", reason: "locked" };
     }
+    acquired = true;
     const [{ data: state, error: stateError }, { data: profile }] = await Promise.all([
       admin.from("user_coaching_state").select("memory_extracted_until").eq("user_id", userId).maybeSingle(),
       admin.from("profiles").select("timezone, birth_date").eq("id", userId).maybeSingle(),
@@ -473,7 +532,18 @@ export async function extractCoachMemories(
       return { status: "skipped", reason: isMissingRelation(stateError) ? "not_migrated" : "state_error" };
     }
     const since = state?.memory_extracted_until ?? null;
-    const sessionStart = new Date(now.getTime() - SESSION_GAP_MS).toISOString();
+    const { data: recentTimes } = await admin
+      .from("chat_messages")
+      .select("created_at")
+      .eq("user_id", userId)
+      .in("sender", ["user", "coach"])
+      .order("created_at", { ascending: false })
+      .limit(EXTRACT_MAX_MESSAGES);
+    const sessionStart = currentSessionStart(
+      ((recentTimes ?? []) as Array<{ created_at: string }>).map((r) => r.created_at),
+      now,
+    ).toISOString();
+    if (since && Date.parse(since) >= Date.parse(sessionStart)) return { status: "skipped", reason: "nothing_new" };
     let query = admin
       .from("chat_messages")
       .select("id, sender, coach_id, content, created_at")
@@ -506,15 +576,17 @@ export async function extractCoachMemories(
       effort: "low",
       usageContext: { userId, operation: "memory" },
     });
-    const parsed = extractionSchema.safeParse(raw2);
-    if (!parsed.success) {
-      logger.warn("[coach-memory] extraction JSON invalid", { issues: parsed.error.issues.length });
+    const parsed = parseExtraction(raw2);
+    if (!parsed) {
+      logger.warn("[coach-memory] extraction JSON invalid");
+      // Move on anyway: the same window would fail the same way every time.
+      await saveCursor(admin, userId, messages[messages.length - 1]!.created_at);
       return { status: "skipped", reason: "bad_output" };
     }
     const lastUser = [...messages].reverse().find((m) => m.sender === "user");
     const changed = await applyExtraction(admin, {
       userId,
-      result: parsed.data,
+      result: parsed,
       existing,
       sourceMessageId: lastUser?.id ?? null,
       now,
@@ -527,7 +599,7 @@ export async function extractCoachMemories(
     });
     return { status: "skipped", reason: "error" };
   } finally {
-    await cacheDelete(lockKey).catch(() => {});
+    if (acquired) await cacheDelete(lockKey).catch(() => {});
   }
 }
 
@@ -557,10 +629,28 @@ export async function compactExpiringMemories(
 ): Promise<number> {
   const all = await loadCoachMemories(admin, userId);
   const soon = now.getTime() + COMPACT_WINDOW_DAYS * 24 * 60 * 60 * 1000;
-  const expiring = all.filter(
+  const expiringAll = all.filter(
     (m) => m.kind !== "month_summary" && Date.parse(m.expiresAt) <= soon,
   );
-  if (expiring.length < COMPACT_MIN_CARDS) return 0;
+  // A card one coach was told stays with that coach: summarize each
+  // visibility on its own so a private card never lands in a shared summary.
+  const groups = new Map<CoachMemory["visibility"], CoachMemory[]>();
+  for (const m of expiringAll) groups.set(m.visibility, [...(groups.get(m.visibility) ?? []), m]);
+  let written = 0;
+  for (const [visibility, expiring] of groups) {
+    if (expiring.length < COMPACT_MIN_CARDS) continue;
+    written += await compactGroup(admin, userId, visibility, expiring, now);
+  }
+  return written;
+}
+
+async function compactGroup(
+  admin: AdminSupabaseClient,
+  userId: string,
+  visibility: CoachMemory["visibility"],
+  expiring: CoachMemory[],
+  now: Date,
+): Promise<number> {
   const lines = expiring
     .map((m) => `${m.createdAt.slice(0, 7)} | ${m.kind} | ${m.text}`)
     .join("\n");
@@ -581,7 +671,7 @@ export async function compactExpiringMemories(
         kind: "month_summary",
         text: encryptField(`${m.month}: ${m.text}`.slice(0, 160), "coach_memories.text"),
         importance: 2,
-        visibility: "all",
+        visibility,
         expires_at: memoryExpiry("month_summary", 2, now),
       }));
     if (rows.length) {
@@ -612,6 +702,8 @@ export async function runCoachMemoryMaintenance(
   budgetMs = 20_000,
 ): Promise<{ extracted: number; compacted: number }> {
   const deadline = Date.now() + budgetMs;
+  // Extraction may use at most 60% of the time so compaction always gets a turn.
+  const extractDeadline = Date.now() + Math.floor(budgetMs * 0.6);
   let extracted = 0;
   let compacted = 0;
   const since = new Date(Date.now() - 26 * 60 * 60 * 1000).toISOString();
@@ -624,7 +716,7 @@ export async function runCoachMemoryMaintenance(
     .limit(1000);
   const users = [...new Set((recent ?? []).map((r) => r.user_id as string))];
   for (const userId of users) {
-    if (Date.now() > deadline) break;
+    if (Date.now() > extractDeadline) break;
     const out = await extractCoachMemories(admin, userId);
     if (out.status === "done") extracted += 1;
     if (out.status === "skipped" && out.reason === "not_migrated") break;

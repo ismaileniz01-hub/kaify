@@ -103,7 +103,8 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
       // failed read stops the run instead of falling back to default settings.
       const fromDate = new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString().slice(0, 10);
       const toDate = new Date(now.getTime() + 36 * 60 * 60 * 1000).toISOString().slice(0, 10);
-      const [settings, streaks, waterRows] = await Promise.all([
+      const sentSince = new Date(now.getTime() - 36 * 60 * 60 * 1000).toISOString();
+      const [settings, streaks, waterRows, sentRows] = await Promise.all([
         selectInChunks("notifications.user_settings", ids, (chunk) =>
           admin
             .from("user_settings")
@@ -126,7 +127,21 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
             .gte("entry_date", fromDate)
             .lte("entry_date", toDate),
         ),
+        // The daily cap counts what earlier hourly runs already sent today.
+        selectInChunks("notifications.sent_today", ids, (chunk) =>
+          admin
+            .from("notifications")
+            .select("user_id, created_at")
+            .in("user_id", chunk)
+            .gte("created_at", sentSince),
+        ),
       ]);
+      const sentByUser = new Map<string, string[]>();
+      for (const row of sentRows) {
+        const list = sentByUser.get(row.user_id) ?? [];
+        list.push(row.created_at);
+        sentByUser.set(row.user_id, list);
+      }
 
       const settingsById = new Map(settings.map((s) => [s.user_id, s]));
       const streakById = new Map(streaks.map((s) => [s.user_id, s]));
@@ -156,7 +171,10 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
           setting?.quiet_hours_end ?? null,
         );
         const cap = setting?.daily_push_cap ?? 8;
-        let sentToday = 0;
+        const tz = profile.timezone ?? "UTC";
+        let sentToday = (sentByUser.get(profile.id) ?? []).filter(
+          (at) => localParts(tz, new Date(at)).date === date,
+        ).length;
 
         const canPush = () => !quiet && sentToday < cap;
         const notePush = () => {

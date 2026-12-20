@@ -144,7 +144,11 @@ Dashboard: https://supabase.com/dashboard/project/urnetodzvszmddzdazdj/auth/temp
   deploy the code. Do not apply DDL by hand or through an MCP tool.
 - **Drift:** the same workflow compares production with the repository daily
   (and on demand): production migrations missing from the repository, pending
-  migrations and any `supabase db diff` output fail it. It deliberately has no
+  migrations and any `supabase db diff` line that is not in
+  `supabase/drift-baseline.sql` fail it. Production predates the migration
+  chain and keeps a known legacy shape (see `tests/db-shape`); that file lists
+  those known differences. Trim it when production stops differing; never add
+  a line without knowing why production differs. It deliberately has no
   pull-request trigger, because a pull request runs its own copy of the file.
 - **Secrets** live in two GitHub *environments*, both limited to the `main`
   branch: `db-drift` and `db-production` (add required reviewers to
@@ -175,8 +179,8 @@ All times **UTC**.
 
 | Job | Vercel (backup) | pg_cron (production) | Path | Notes |
 |-----|-----------------|----------------------|------|-------|
-| Retention purge | Sun 02:00 | — | `/api/cron/retention-purge` | GDPR automated purge |
-| **Cleanup + backup manifest** | Daily 03:00 | — | `/api/cron/cleanup` | Idempotency prune + **DR row-count snapshot** |
+| Retention purge | Sun 02:00 | Weekly | `/api/cron/retention-purge` | GDPR automated purge |
+| **Cleanup + backup manifest** | Daily 03:00 | Daily | `/api/cron/cleanup` | Idempotency prune + **DR row-count snapshot** |
 | Cost check | Daily 04:00 | Every 6h | `/api/cron/cost-check` | AI spend anomaly |
 | Self-recovery | Daily 05:00 | Every 15m | `/api/cron/self-recovery` | DB probe, clear degraded mode |
 | Notifications | Daily 06:00 | Hourly (+ legacy 2h) | `/api/cron/notifications` | Timezone-aware fan-out |
