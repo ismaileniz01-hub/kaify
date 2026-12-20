@@ -54,14 +54,14 @@ describe("ai/cost", () => {
 });
 
 describe("chat allowance", () => {
-  it("1,000,000 allowance tokens are $0.70 of Claude spend, cache reads at their own price", () => {
+  it("10M allowance tokens are $0.70 of Claude spend, cache reads at their own price", () => {
     // 5,000 cached + 1,000 fresh input + 500 output at Haiku 5.5 list prices:
     // 0.05 + 0.1 + 0.25 thousandths of a dollar = 400 micro-dollars.
     const warm = { provider: "anthropic" as const, prompt_tokens: 6000, completion_tokens: 500, total_tokens: 6500, prompt_cache_hit_tokens: 5000 };
-    expect(allowanceTokensForUsage(warm)).toBe(Math.ceil(400 / 0.7));
+    expect(allowanceTokensForUsage(warm)).toBe(Math.ceil(400 / 0.07));
     // The same call with nothing cached uses about twice as much.
     const cold = { ...warm, prompt_cache_hit_tokens: 0 };
-    expect(allowanceTokensForUsage(cold)).toBe(Math.ceil(850 / 0.7));
+    expect(allowanceTokensForUsage(cold)).toBe(Math.ceil(850 / 0.07));
   });
 
   it("no usage uses nothing; a tiny call uses at least one token", () => {

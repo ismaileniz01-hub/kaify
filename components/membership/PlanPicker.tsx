@@ -12,9 +12,9 @@ import {
 
 /** Allowances per plan, as in the tier_limits table. */
 const LIMITS: Record<PlanId, { tokens: number; maya: number; leo: number }> = {
-  essential: { tokens: 1_000_000, maya: 1, leo: 1 },
-  pro: { tokens: 2_500_000, maya: 3, leo: 2 },
-  premium: { tokens: 5_000_000, maya: 5, leo: 3 },
+  essential: { tokens: 10_000_000, maya: 1, leo: 1 },
+  pro: { tokens: 25_000_000, maya: 3, leo: 2 },
+  premium: { tokens: 40_000_000, maya: 5, leo: 3 },
 };
 
 export function planPrice(planId: PlanId, interval: BillingInterval): number {
