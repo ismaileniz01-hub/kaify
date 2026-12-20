@@ -45,10 +45,12 @@ describe("compilePrompt (casual kai)", () => {
     expect(compiled.breakdown.total).toBeLessThan(9000);
     expect(compiled.canary).toMatch(/^KFY-/);
 
-    // Message order: system first, then current user (no history at tier 0).
-    expect(compiled.messages.length).toBe(2);
+    // Message order: system first, then current user (no history at tier 0),
+    // then a bare greeting's low-effort system turn.
+    expect(compiled.messages.length).toBe(3);
     expect(compiled.messages[0]?.role).toBe("system");
     expect(compiled.messages[1]?.role).toBe("user");
+    expect(compiled.messages[2]).toEqual({ role: "system", content: "", effort: "low" });
 
     // System prefix order: safety → core → coach capsules → locale…
     const sys = system!.content;

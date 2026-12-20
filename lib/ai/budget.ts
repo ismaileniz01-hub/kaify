@@ -43,13 +43,19 @@ export const TOKEN_BUDGET = {
 
 export const CONTEXT_BUDGET = {
   /**
-   * Recent chat turns sent as context on each message. Older facts are carried
-   * by condensed memory, so a smaller window trims input cost without the coach
-   * "forgetting" the conversation. History is resent every turn, so this is the
-   * dominant per-message input cost — 8 turns (~4 exchanges) + condensed memory
-   * keeps continuity while roughly halving that cost versus 14.
+   * Fewest recent chat messages sent as context on each message. Older facts
+   * are carried by condensed memory. History is resent every turn but read
+   * from the prompt cache at a tenth of the input price, so 16 (~8 exchanges)
+   * costs less than 8 uncached did.
    */
-  historyTurns: envInt("AI_CONTEXT_TURNS", 8),
+  historyTurns: envInt("AI_CONTEXT_TURNS", 16),
+  /**
+   * The history window starts only at multiples of this many messages, so it
+   * stays byte-identical for several exchanges and Claude reads it from the
+   * prompt cache. The coach sees between historyTurns and
+   * historyTurns + historyStep - 1 recent messages.
+   */
+  historyStep: envInt("AI_CONTEXT_TURNS_STEP", 8),
   /** Max characters of condensed memory injected per request. */
   memoryChars: envInt("AI_MEMORY_CHARS", 1200),
   /**

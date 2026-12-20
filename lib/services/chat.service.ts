@@ -13,6 +13,7 @@ import { AiError, toApiError } from "@/lib/ai/errors";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import { getRecentMemories, persistUserMessageMemories } from "@/lib/services/memory.service";
 import { TOKEN_BUDGET } from "@/lib/ai/budget";
+import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import {
   orchestrateCoachChat,
   type OrchestrateResultMeta,
@@ -483,6 +484,7 @@ async function* streamKaiosCoachReply(
     });
     const languageMismatch = isReplyLanguageMismatch(assistantText, locale);
     let totalTokens = meta.usageTokens;
+    let allowanceTokens = meta.allowanceTokens ?? meta.usageTokens;
     let correctionCalls = 0;
     if (suspiciousCompletion || languageMismatch) {
       const originalReply = assistantText;
@@ -528,6 +530,7 @@ async function* streamKaiosCoachReply(
         );
         correctionCalls = 1;
         totalTokens += correction.usage?.total_tokens ?? 0;
+        allowanceTokens += allowanceTokensForUsage(correction.usage);
         assistantText = sanitizeCoachVisibleText(
           correction.content,
           locale,
@@ -626,7 +629,7 @@ async function* streamKaiosCoachReply(
     const usage = await settleChatQuota({
       userId: params.userId,
       tokensReserved: params.tokensReserved ?? 0,
-      totalTokens,
+      totalTokens: allowanceTokens,
       locale,
     });
     quotaSettled = true;

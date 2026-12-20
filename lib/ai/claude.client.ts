@@ -17,7 +17,8 @@ import { resilient, UpstreamHttpError } from "@/lib/resilience";
  * - Thinking stays on and its depth is set with `effort`. Thinking tokens count
  *   toward `max_tokens`, so each request gets headroom above the reply.
  * - The first system turn is identical for a coach + locale, so it carries the
- *   cache breakpoint. Everything that changes per user comes after it.
+ *   cache breakpoint. A second breakpoint can end the chat history. Per-turn
+ *   system text goes after the user's message, so neither cache is broken.
  * - The SDK's own retries are off; `resilient` retries and feeds the breaker.
  */
 
@@ -75,24 +76,91 @@ function createClient(apiKey: string): Anthropic {
   return new Anthropic({ apiKey, authToken: null, maxRetries: 0 });
 }
 
-/** Chat turns → Messages API shape. All system turns go to `system`, in order. */
+/** Per-reply effort on a system message (beta, Claude Haiku 5.5 and later). */
+export const MID_CONVERSATION_EFFORT_BETA = "mid-conversation-output-config-2026-07-01";
+
+/**
+ * A system message inside `messages`. The SDK's stable type has no
+ * `output_config`; the field is sent only with MID_CONVERSATION_EFFORT_BETA.
+ */
+type TurnSystemMessage = {
+  role: "system";
+  content: Anthropic.TextBlockParam[];
+  output_config?: { effort: ClaudeEffort };
+};
+
+/**
+ * Chat turns → Messages API shape.
+ *
+ * - System turns before the conversation go to top-level `system`; the first
+ *   of them is the cached prefix (same for a coach + locale).
+ * - System turns right after the user's message stay in `messages` as
+ *   mid-conversation system messages, after the cached history, so per-turn
+ *   state never invalidates it. Any other system turn joins `system`.
+ * - A turn with `cacheBreakpoint` ends a second cache entry (the history).
+ */
 export function toClaudeRequest(messages: ChatTurn[]): {
   system?: Anthropic.TextBlockParam[];
   messages: Anthropic.MessageParam[];
+  usesTurnEffort: boolean;
 } {
   const system: Anthropic.TextBlockParam[] = [];
-  const turns: Anthropic.MessageParam[] = [];
-  for (const { role, content } of messages) {
-    // The API rejects empty text blocks.
-    if (!content.trim()) continue;
-    if (role === "system") system.push({ type: "text", text: content });
-    else turns.push({ role, content });
-  }
+  const turns: (Anthropic.MessageParam | TurnSystemMessage)[] = [];
+  let usesTurnEffort = false;
+
+  messages.forEach((turn, index) => {
+    const { role, content } = turn;
+    const text = content.trim() ? content : "";
+    if (role === "system") {
+      const previous = turns[turns.length - 1];
+      const next = messages.slice(index + 1).find((t) => t.role !== "system");
+      const afterUser =
+        previous?.role === "user" ||
+        (previous?.role === "system" && turns[turns.length - 2]?.role === "user");
+      const inConversation = turns.length > 0 && afterUser && (!next || next.role === "assistant");
+      if (!inConversation) {
+        // The API rejects empty text blocks.
+        if (text) system.push({ type: "text", text });
+        return;
+      }
+      // Consecutive system turns become one message: it must follow the user's.
+      const target: TurnSystemMessage =
+        previous?.role === "system"
+          ? (previous as TurnSystemMessage)
+          : (turns[turns.push({ role: "system", content: [] }) - 1] as TurnSystemMessage);
+      if (text) target.content.push({ type: "text", text });
+      if (turn.effort) {
+        target.output_config = { effort: turn.effort };
+        usesTurnEffort = true;
+      }
+      return;
+    }
+    if (!text) return;
+    turns.push(
+      turn.cacheBreakpoint
+        ? { role, content: [{ type: "text", text, cache_control: { type: "ephemeral" } }] }
+        : { role, content: text },
+    );
+  });
+
+  // A system message with no text and no effort says nothing; the API rejects it.
+  const kept = turns.filter(
+    (t) => t.role !== "system" || t.content.length > 0 || (t as TurnSystemMessage).output_config,
+  );
   const [prefix] = system;
   if (prefix) prefix.cache_control = { type: "ephemeral" };
   // Trimmed history can start with a coach reply; the first turn must be the user's.
-  if (turns[0]?.role !== "user") turns.unshift({ role: "user", content: "." });
-  return { ...(system.length > 0 ? { system } : {}), messages: turns };
+  if (kept[0]?.role !== "user") kept.unshift({ role: "user", content: "." });
+  return {
+    ...(system.length > 0 ? { system } : {}),
+    messages: kept as Anthropic.MessageParam[],
+    usesTurnEffort,
+  };
+}
+
+/** Request options that a turn-effort message needs. */
+function betaHeaders(usesTurnEffort: boolean): { headers?: Record<string, string> } {
+  return usesTurnEffort ? { headers: { "anthropic-beta": MID_CONVERSATION_EFFORT_BETA } } : {};
 }
 
 function buildTextParams(
@@ -101,12 +169,16 @@ function buildTextParams(
   messages: ChatTurn[],
   maxTokens: number | undefined,
 ) {
+  const { usesTurnEffort, ...request } = toClaudeRequest(messages);
   return {
-    model,
-    max_tokens: (maxTokens ?? DEFAULT_REPLY_TOKENS) + THINKING_HEADROOM_TOKENS,
-    thinking: { type: "adaptive" as const },
-    output_config: { effort },
-    ...toClaudeRequest(messages),
+    params: {
+      model,
+      max_tokens: (maxTokens ?? DEFAULT_REPLY_TOKENS) + THINKING_HEADROOM_TOKENS,
+      thinking: { type: "adaptive" as const },
+      output_config: { effort },
+      ...request,
+    },
+    requestOptions: betaHeaders(usesTurnEffort),
   };
 }
 
@@ -126,6 +198,7 @@ export function usageFromClaude(usage: ClaudeUsage | null | undefined): TokenUsa
   const completion = usage.output_tokens ?? 0;
   if (prompt + completion <= 0) return null;
   return {
+    provider: PROVIDER,
     prompt_tokens: prompt,
     completion_tokens: completion,
     total_tokens: prompt + completion,
@@ -199,6 +272,7 @@ async function createMessage(
   signal: AbortSignal | undefined,
   usageContext: UsageContext | undefined,
   attemptMs: number,
+  requestOptions: { headers?: Record<string, string> } = {},
 ): Promise<{ text: string; stopReason: string | null; usage: TokenUsage | null }> {
   const client = createClient(apiKey);
   const total = AbortSignal.timeout(limits.completeTotalMs);
@@ -210,6 +284,7 @@ async function createMessage(
         const attempt = AbortSignal.timeout(attemptMs);
         try {
           return await client.messages.create(params, {
+            ...requestOptions,
             signal: AbortSignal.any([attempt, total, ...(signal ? [signal] : [])]),
           });
         } catch (error) {
@@ -233,12 +308,19 @@ export async function createChatCompletion(
   options: CompletionOptions = {},
 ): Promise<{ content: string; usage: TokenUsage | null }> {
   const config = getClaudeConfig();
+  const { params, requestOptions } = buildTextParams(
+    config.model,
+    config.chatEffort,
+    messages,
+    options.maxTokens,
+  );
   const { text, usage } = await createMessage(
-    buildTextParams(config.model, config.chatEffort, messages, options.maxTokens),
+    params,
     config.apiKey,
     options.signal,
     options.usageContext,
     limits.completeAttemptMs,
+    requestOptions,
   );
   if (!text) throw new AiError("AI_UPSTREAM", "Claude returned empty content");
   return { content: text, usage };
@@ -271,6 +353,13 @@ export async function* streamChatCompletion(
   let refusalCategory: string | null | undefined;
   const raw: ClaudeUsage = {};
 
+  const { params, requestOptions } = buildTextParams(
+    config.model,
+    config.chatEffort,
+    messages,
+    options.maxTokens,
+  );
+
   try {
     // Only connecting is retried: partial output cannot be replayed.
     const stream = await resilient(
@@ -280,11 +369,8 @@ export async function* streamChatCompletion(
         const attemptTimer = setTimeout(() => attempt.abort(), limits.streamConnectAttemptMs);
         try {
           return await client.messages.create(
-            {
-              ...buildTextParams(config.model, config.chatEffort, messages, options.maxTokens),
-              stream: true,
-            },
-            { signal: AbortSignal.any([attempt.signal, turn.signal]) },
+            { ...params, stream: true },
+            { ...requestOptions, signal: AbortSignal.any([attempt.signal, turn.signal]) },
           );
         } catch (error) {
           throw toRetryable(error);

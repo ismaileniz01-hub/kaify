@@ -49,9 +49,9 @@ describe("F2 product events allowlist", () => {
 
 describe("F2 trust claims", () => {
   it("uses numeric monthly token limits", () => {
-    expect(PRICING_PLANS[0].perks.join(" ")).toMatch(/1M coaching tokens/);
+    expect(PRICING_PLANS[0].perks.join(" ")).toMatch(/10M coaching tokens/);
     expect(PLAN_COMPARISON.find((row) => row.label.includes("capacity"))?.essential).toBe(
-      "1M tokens / month",
+      "10M tokens / month",
     );
   });
 

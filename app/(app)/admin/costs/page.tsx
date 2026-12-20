@@ -6,6 +6,7 @@ import { apiGet, apiPatch } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
 import { formatCurrency, formatDateTime, formatNumber } from "@/lib/i18n/format";
 import type {
+  CacheByOperationRow,
   CacheHitStatsDTO,
   CostAlertRow,
   CostByUserRow,
@@ -19,6 +20,7 @@ type CostsResponse = {
   quotaEvents: QuotaEventRow[];
   alerts: CostAlertRow[];
   cacheStats: CacheHitStatsDTO;
+  cacheByOperation?: CacheByOperationRow[];
 };
 
 export default function AdminCostsPage() {
@@ -99,7 +101,8 @@ export default function AdminCostsPage() {
               />
             </section>
 
-            {data?.cacheStats && data.cacheStats.calls_with_cache > 0 && (
+            {data?.cacheStats &&
+              (data.cacheStats.calls_with_cache > 0 || (data.cacheByOperation ?? []).length > 0) && (
               <section className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-sm">
                 <h2 className="mb-2 font-semibold text-emerald-200">
                   {t("admin.costs.cache.title")}
@@ -113,6 +116,20 @@ export default function AdminCostsPage() {
                     calls: formatNumber(data.cacheStats.calls_with_cache, lang),
                   })}
                 </p>
+                {(data.cacheByOperation ?? []).length > 0 && (
+                  <div className="mt-3 space-y-1 font-mono text-xs text-zinc-400">
+                    {/* Claude only, misses included: read % · calls that hit / calls · tokens written */}
+                    {(data.cacheByOperation ?? []).map((op) => (
+                      <div key={op.operation} className="flex justify-between gap-2">
+                        <span>{op.operation}</span>
+                        <span>
+                          {op.hit_percent}% · {formatNumber(op.calls_with_hit, lang)}/
+                          {formatNumber(op.calls, lang)} · +{formatNumber(op.cache_write_tokens, lang)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </section>
             )}
 

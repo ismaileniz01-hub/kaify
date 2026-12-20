@@ -62,7 +62,8 @@ describe("long-history bounded context", () => {
       conversationTurns: turns,
     });
     expect(ctx.conversationTurns).toBeUndefined();
-    expect(compilePrompt(ctx).messages.length).toBe(2);
+    // System prefix, the greeting, and its low-effort system turn: no history.
+    expect(compilePrompt(ctx).messages.map((m) => m.role)).toEqual(["system", "user", "system"]);
   });
 
   it("keeps recent history for short nasıl/how follow-ups", () => {

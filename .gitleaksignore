@@ -2,13 +2,14 @@
 # fingerprint (file:rule:line, or commit:file:rule:line for history) of a
 # finding that was checked and is NOT a secret:
 # - codemagic.yaml jwt: Supabase anon key (role=anon), public by design; it ships in the app bundle
-# - lib/lang/*.json: translation strings ("token", "tapis")
+# - lib/lang/*.json: translation strings ("token", "tapis"), incl. 2026-12-20 plan token counts
 # - scripts/kaios-registry/*: requirement ids, not keys
 # - android/.idea/planningMode.xml: IDE setting id
 # - tests/unit/logger.test.ts: fake JWT fixture for redaction tests
 # - tests/unit/sentry-scrub.test.ts: fake JWT fixture for the Sentry redaction test (K-061)
 # Add new entries only after the same review; never ignore by path.
 2d171717f8d3620801d4b4413088b739e3df973a:android/.idea/planningMode.xml:generic-api-key:6
+35ed556416eb490ed621a1a75bceed31c10d01a9:lib/lang/tr.json:generic-api-key:1576
 36a53487c9d479c7b5591c8ee9c93d91b4e4320e:codemagic.yaml:jwt:17
 50e580f83a95e3ed5e264bdf11f3944005244918:tests/unit/logger.test.ts:jwt:71
 58c56cfbdffab8edf8ea104a21c38868c4364611:lib/lang/tr.json:generic-api-key:1566

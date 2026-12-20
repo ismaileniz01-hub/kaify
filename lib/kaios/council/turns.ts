@@ -5,6 +5,7 @@
  * Not a one-shot fake group chat.
  */
 
+import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
@@ -239,6 +240,35 @@ function tryParseCouncilJson(content: string): {
 type WeekClaim = { userId: string; weekStart: string; held: boolean; settled: boolean };
 
 /**
+ * Team meeting system turns. The first is the cached prefix and is the same for
+ * every user, locale and phase; the second carries what changes by phase and
+ * locale, after the cache breakpoint.
+ */
+export function buildCouncilSystem(isOpening: boolean, locale: string): [string, string] {
+  const phase = isOpening
+    ? "OPENING: Kai opens briefly, invite the user to check in. Set await_user=true. At most 2 speakers. Do NOT invent the user's reply."
+    : "CONTINUE: Respond to the user's real message. Prefer 1–2 relevant coaches. If ready for a Team Decision, include data.decision and set await_user=false; otherwise await_user=true.";
+
+  const system = [
+    CORE_CAPSULE,
+    SAFETY_CAPSULE,
+    COACH_RULES_CAPSULE,
+    TEXTING_CAPSULE,
+    COUNCIL_CORE,
+    COUNCIL_ROLE_DIGESTS,
+    KAI_MODE_COUNCIL,
+  ].join("\n\n");
+
+  const turnSystem = [
+    phase,
+    buildReplyLanguageDirective(resolveLocale(locale)),
+    `Return ONLY JSON: { "schema_version":"${SCHEMA_VERSION}", "coach":"council", "message":"<short kai transition or summary>", "intent":"council_turn", "data": { "await_user": true|false, "speakers":[{ "coach":"kai"|"alex"|"maya"|"leo", "message":"..." }], "decision": null|object } }`,
+  ].join("\n\n");
+
+  return [system, turnSystem];
+}
+
+/**
  * K-028: once this week's meeting is claimed, any failure before the meeting
  * messages are stored releases the claim, so the user can try again.
  */
@@ -459,22 +489,7 @@ async function runCouncilTurnClaimed(params: {
     throw error;
   }
 
-  const phase = isOpening
-    ? "OPENING: Kai opens briefly, invite the user to check in. Set await_user=true. At most 2 speakers. Do NOT invent the user's reply."
-    : "CONTINUE: Respond to the user's real message. Prefer 1–2 relevant coaches. If ready for a Team Decision, include data.decision and set await_user=false; otherwise await_user=true.";
-
-  const system = [
-    CORE_CAPSULE,
-    SAFETY_CAPSULE,
-    COACH_RULES_CAPSULE,
-    TEXTING_CAPSULE,
-    COUNCIL_CORE,
-    COUNCIL_ROLE_DIGESTS,
-    KAI_MODE_COUNCIL,
-    phase,
-    buildReplyLanguageDirective(resolveLocale(locale)),
-    `Return ONLY JSON: { "schema_version":"${SCHEMA_VERSION}", "coach":"council", "message":"<short kai transition or summary>", "intent":"council_turn", "data": { "await_user": true|false, "speakers":[{ "coach":"kai"|"alex"|"maya"|"leo", "message":"..." }], "decision": null|object } }`,
-  ].join("\n\n");
+  const [system, turnSystem] = buildCouncilSystem(isOpening, locale);
 
   const userContent = [
     "Weekly snapshot (DATA):",
@@ -491,11 +506,13 @@ async function runCouncilTurnClaimed(params: {
 
   const messages: ChatTurn[] = [
     { role: "system", content: system },
+    { role: "system", content: turnSystem },
     { role: "user", content: userContent },
   ];
 
   let content: string;
   let usageTokens = 0;
+  let allowanceTokens = tokenReserve;
   try {
     const result = await ModelRouter.completeText(messages, {
       temperature: 0.7,
@@ -504,6 +521,7 @@ async function runCouncilTurnClaimed(params: {
     });
     content = result.content;
     usageTokens = result.usage?.total_tokens ?? tokenReserve;
+    if (result.usage) allowanceTokens = allowanceTokensForUsage(result.usage);
   } catch (error) {
     await refundQuota({
       userId: params.userId,
@@ -600,7 +618,8 @@ async function runCouncilTurnClaimed(params: {
     });
   }
 
-  const extra = usageTokens - tokenReserve;
+  // The allowance is charged by cost; tokens_used above stays the raw count.
+  const extra = allowanceTokens - tokenReserve;
   if (extra > 0) {
     await settleQuota({
       userId: params.userId,

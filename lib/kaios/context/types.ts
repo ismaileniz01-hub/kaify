@@ -24,6 +24,11 @@ export type RuntimeContext = {
   userMessage: string;
   outputSchemaName?: string;
   maxTokens: number;
+  /**
+   * A bare greeting or thank-you: the reply runs at low reasoning effort.
+   * Never set for structured output or when safety state is present.
+   */
+  lightTurn?: boolean;
   /** Section token estimates (chars/4). */
   breakdown: TokenBreakdown;
 };

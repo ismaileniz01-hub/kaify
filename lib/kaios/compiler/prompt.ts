@@ -168,9 +168,16 @@ function buildStableSystem(ctx: RuntimeContext): string {
     .join("\n\n");
 }
 
+/** History is cached, so it has its own ceiling instead of sharing the volatile budget. */
+export const HISTORY_MAX_TOKENS = 4000;
+
 /**
- * Order: stable cache prefix → volatile turn/context → history → current message.
- * Canary stays on the current user turn.
+ * Order: stable cache prefix → history (second cache entry) → current message
+ * → per-turn context as a system turn after it.
+ *
+ * Both cached parts stay byte-identical from one turn to the next, so a warm
+ * turn pays fresh-input price only for the new exchange, the current message
+ * and the per-turn context. Canary stays on the current user turn.
  */
 export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
   const canary = createCanary();
@@ -194,27 +201,27 @@ export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
   const prefixTokens = estimateTextTokens(stableSystem);
   const userTokens = estimateTextTokens(currentTurn);
   let history = guardHistory(ctx.conversationTurns);
+  let historyTokens = estimateTextTokens(history.map((t) => t.content).join("\n"));
+  if (historyTokens > HISTORY_MAX_TOKENS) {
+    history = trimTurnsToTokenBudget(history, HISTORY_MAX_TOKENS);
+    historyTokens = estimateTextTokens(history.map((t) => t.content).join("\n"));
+  }
 
+  // Per-turn context is paid at full price every turn, so it keeps its budget.
   const budget = Math.max(0, maxVolatileTokens(prefixTokens) - userTokens);
   let volatileCore = [trustedBlock, knowledgeBlock, outputHint]
     .filter((part) => part && part.trim().length > 0)
     .join("\n\n");
   let volatileTokens = estimateTextTokens(volatileCore);
-  let historyTokens = estimateTextTokens(history.map((t) => t.content).join("\n"));
 
-  if (volatileTokens + historyTokens > budget) {
-    const historyBudget = Math.max(0, budget - volatileTokens);
-    history = trimTurnsToTokenBudget(history, historyBudget);
-    historyTokens = estimateTextTokens(history.map((t) => t.content).join("\n"));
-  }
-  if (volatileTokens + historyTokens > budget && knowledgeBlock) {
+  if (volatileTokens > budget && knowledgeBlock) {
     knowledgeBlock = "";
     volatileCore = [trustedBlock, outputHint]
       .filter((part) => part && part.trim().length > 0)
       .join("\n\n");
     volatileTokens = estimateTextTokens(volatileCore);
   }
-  if (volatileTokens + historyTokens > budget && trustedBlock) {
+  if (volatileTokens > budget && trustedBlock) {
     trustedBlock = buildTrustedBlock({
       ...ctx,
       memoryItems: undefined,
@@ -224,22 +231,20 @@ export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
       .filter((part) => part && part.trim().length > 0)
       .join("\n\n");
     volatileTokens = estimateTextTokens(volatileCore);
-    if (volatileTokens + historyTokens > budget) {
-      history = trimTurnsToTokenBudget(
-        history,
-        Math.max(0, budget - volatileTokens),
-      );
-      historyTokens = estimateTextTokens(
-        history.map((t) => t.content).join("\n"),
-      );
-    }
   }
 
   const messages: ChatTurn[] = [{ role: "system", content: stableSystem }];
-  if (volatileCore.trim()) {
-    messages.push({ role: "system", content: volatileCore });
+  if (history.length > 0) {
+    history[history.length - 1] = { ...history[history.length - 1]!, cacheBreakpoint: true };
   }
   messages.push(...history, { role: "user", content: currentTurn });
+  if (volatileCore.trim() || ctx.lightTurn) {
+    messages.push({
+      role: "system",
+      content: volatileCore,
+      ...(ctx.lightTurn ? { effort: "low" as const } : {}),
+    });
+  }
 
   const breakdown = buildTokenBreakdown({
     core: estimateTextTokens(`${CORE_CAPSULE}\n\n${COACH_RULES_CAPSULE}\n\n${TEXTING_CAPSULE}`),

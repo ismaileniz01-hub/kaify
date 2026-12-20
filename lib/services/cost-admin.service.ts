@@ -207,9 +207,14 @@ export type CacheHitStatsDTO = {
   calls_with_cache: number;
 };
 
+/** The two cache views read the same ledger through one service-role call site (K-055). */
+function ledgerClient() {
+  return createAdminSupabaseClient();
+}
+
 /** Aggregates prefix-cache hits from ai_usage_ledger (admin RPC, SQL-side). */
 export async function getCacheHitStats(days = 7): Promise<CacheHitStatsDTO> {
-  const admin = createAdminSupabaseClient();
+  const admin = ledgerClient();
 
   try {
     const { data, error } = await admin.rpc("admin_get_cache_hit_stats", {
@@ -288,6 +293,73 @@ export async function getCacheHitStats(days = 7): Promise<CacheHitStatsDTO> {
       promptTotal > 0 ? Math.round((cacheHit / promptTotal) * 100) : 0,
     calls_with_cache: callsWithCache,
   };
+}
+
+export type CacheByOperationRow = {
+  operation: string;
+  /** Claude calls in the period, misses included. */
+  calls: number;
+  /** Calls that read anything from the cache. */
+  calls_with_hit: number;
+  /** All input tokens (fresh + cache read + cache write). */
+  prompt_tokens: number;
+  cache_hit_tokens: number;
+  cache_write_tokens: number;
+  /** cache_hit / prompt * 100, over every call. */
+  hit_percent: number;
+};
+
+const CACHE_SCAN_MAX_ROWS = 20_000;
+
+/**
+ * Claude prompt cache by operation, misses included, so a path whose prefix
+ * changes on every call shows up as writes with no reads. Reads the newest
+ * rows first and stops at CACHE_SCAN_MAX_ROWS.
+ */
+export async function getCacheStatsByOperation(days = 7): Promise<CacheByOperationRow[]> {
+  const admin = ledgerClient();
+  const since = new Date(Date.now() - days * 86_400_000).toISOString();
+  const pageSize = 1000;
+  const byOp = new Map<string, CacheByOperationRow>();
+
+  for (let from = 0; from < CACHE_SCAN_MAX_ROWS; from += pageSize) {
+    const { data, error } = await admin
+      .from("ai_usage_ledger")
+      .select("operation, prompt_tokens, metadata")
+      .eq("provider", "anthropic")
+      .gte("created_at", since)
+      .order("created_at", { ascending: false })
+      .range(from, from + pageSize - 1);
+    if (error) {
+      logger.error("[cost-admin] cache by operation error", { error: error.message });
+      return [];
+    }
+    if (!data || data.length === 0) break;
+
+    for (const row of data) {
+      const meta = row.metadata as Record<string, unknown> | null;
+      const hit = typeof meta?.prompt_cache_hit_tokens === "number" ? meta.prompt_cache_hit_tokens : 0;
+      const write = typeof meta?.prompt_cache_write_tokens === "number" ? meta.prompt_cache_write_tokens : 0;
+      const op = String(row.operation ?? "unknown");
+      const agg =
+        byOp.get(op) ??
+        { operation: op, calls: 0, calls_with_hit: 0, prompt_tokens: 0, cache_hit_tokens: 0, cache_write_tokens: 0, hit_percent: 0 };
+      agg.calls += 1;
+      if (hit > 0) agg.calls_with_hit += 1;
+      agg.prompt_tokens += row.prompt_tokens ?? 0;
+      agg.cache_hit_tokens += hit;
+      agg.cache_write_tokens += write;
+      byOp.set(op, agg);
+    }
+    if (data.length < pageSize) break;
+  }
+
+  return [...byOp.values()]
+    .map((r) => ({
+      ...r,
+      hit_percent: r.prompt_tokens > 0 ? Math.round((r.cache_hit_tokens / r.prompt_tokens) * 100) : 0,
+    }))
+    .sort((a, b) => b.prompt_tokens - a.prompt_tokens);
 }
 
 export { microToUsd };
