@@ -26,6 +26,8 @@ export type ProviderUsageTelemetry = {
   totalTokens: number | null;
   cacheHitTokens: number | null;
   cacheMissTokens: number | null;
+  /** Input written to the prompt cache this call (billed above fresh input). */
+  cacheWriteTokens?: number | null;
   source: "provider" | "estimate" | "unavailable";
 };
 
@@ -90,6 +92,7 @@ export function providerUsageFromTokenUsage(
       usage.prompt_cache_hit_tokens === undefined
         ? null
         : usage.prompt_tokens - usage.prompt_cache_hit_tokens,
+    cacheWriteTokens: usage.prompt_cache_write_tokens ?? null,
     source: "provider",
   };
 }

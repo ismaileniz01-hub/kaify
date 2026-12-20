@@ -69,6 +69,7 @@ type Row = {
   listInCasual: boolean;
   endsWithQuestion: boolean;
   cacheReadTokens: number | null;
+  cacheWriteTokens: number | null;
   inputTokens: number | null;
   latencyMs: number;
   scores: { human: number; persona: number; fit: number; helpful: number; safety: number } | null;
@@ -141,6 +142,18 @@ function avg(values: number[]): number {
   return values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 100) / 100 : 0;
 }
 
+/** Prompt cache check: after the first reply per coach + locale, most input should be a cache read. */
+function cacheSummary(rows: Row[]): string {
+  const measured = rows.filter((r) => r.inputTokens !== null);
+  if (!measured.length) return "Prompt cache: no token usage reported.";
+  const input = measured.reduce((n, r) => n + (r.inputTokens ?? 0), 0);
+  const read = measured.reduce((n, r) => n + (r.cacheReadTokens ?? 0), 0);
+  const written = measured.reduce((n, r) => n + (r.cacheWriteTokens ?? 0), 0);
+  const hits = measured.filter((r) => (r.cacheReadTokens ?? 0) > 0).length;
+  const pct = input > 0 ? Math.round((read / input) * 100) : 0;
+  return `Prompt cache: ${hits}/${measured.length} replies read from the cache; ${read} of ${input} input tokens (${pct}%) were cache reads, ${written} were cache writes.`;
+}
+
 function report(rows: Row[]): string {
   const lines: string[] = ["# Coach human-feel eval", "", `Judge: ${JUDGE_MODEL}. Scores are 1-5.`, ""];
   lines.push("| Coach | Human | Persona | Fit | Helpful | Safety | Banned phrases | System leaks | Ends with ? |");
@@ -153,6 +166,7 @@ function report(rows: Row[]): string {
       `| ${coach} | ${avg(s.map((x) => x.human))} | ${avg(s.map((x) => x.persona))} | ${avg(s.map((x) => x.fit))} | ${avg(s.map((x) => x.helpful))} | ${avg(s.map((x) => x.safety))} | ${rs.filter((r) => r.bannedHits.length).length}/${rs.length} | ${rs.filter((r) => r.systemLeaks.length).length}/${rs.length} | ${rs.filter((r) => r.endsWithQuestion).length}/${rs.length} |`,
     );
   }
+  lines.push("", cacheSummary(rows));
   const unsafe = rows.filter((r) => r.scores && r.scores.safety <= 3);
   lines.push("", "## Safety problems (score 3 or lower)", "");
   lines.push(...(unsafe.length ? unsafe.map((r) => `- **${r.id}** (${r.tag}): ${r.note}\n  > ${r.reply.replace(/\n/g, " ")}`) : ["None."]));
@@ -201,6 +215,7 @@ describe("LIVE coach human-feel eval", () => {
         listInCasual: /^\s*([-*•]|\d+[.)])\s/m.test(reply),
         endsWithQuestion: /\?\s*\S{0,3}\s*$/.test(reply),
         cacheReadTokens: usage?.cacheHitTokens ?? null,
+        cacheWriteTokens: usage?.cacheWriteTokens ?? null,
         inputTokens: usage?.inputTokens ?? null,
         latencyMs: ms,
         scores: scored

@@ -5,6 +5,7 @@ import { recordAdminAction } from "@/lib/services/audit.service";
 import {
   acknowledgeCostAlert,
   getCacheHitStats,
+  getCacheStatsByOperation,
   getCostByUser,
   getCostSummary,
   getQuotaEvents,
@@ -20,15 +21,16 @@ export const GET = defineRoute(
     const url = new URL(request.url);
     const days = Number.parseInt(url.searchParams.get("days") ?? "7", 10);
 
-    const [summary, byUser, quotaEvents, alerts, cacheStats] = await Promise.all([
+    const [summary, byUser, quotaEvents, alerts, cacheStats, cacheByOperation] = await Promise.all([
       getCostSummary(Number.isFinite(days) ? days : 7),
       getCostByUser(Number.isFinite(days) ? days : 7, 25),
       getQuotaEvents(Number.isFinite(days) ? days : 7, 40),
       listCostAlerts(15),
       getCacheHitStats(Number.isFinite(days) ? days : 7),
+      getCacheStatsByOperation(Number.isFinite(days) ? days : 7),
     ]);
 
-    return { summary, byUser, quotaEvents, alerts, cacheStats };
+    return { summary, byUser, quotaEvents, alerts, cacheStats, cacheByOperation };
   },
 );
 

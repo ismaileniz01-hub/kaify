@@ -19,6 +19,7 @@ import {
   createCostAlert,
   getAdminOverview,
   getCacheHitStats,
+  getCacheStatsByOperation,
   getCostByUser,
   getCostSummary,
   getQuotaEvents,
@@ -144,5 +145,43 @@ describe("cost admin service", () => {
       cache_ratio_percent: 0,
       calls_with_cache: 0,
     });
+  });
+
+  it("cache by operation counts Claude misses too, so a never-hit path shows", async () => {
+    db.queue("ai_usage_ledger:select", {
+      data: [
+        { operation: "kaios_chat_stream", prompt_tokens: 6000, metadata: { prompt_cache_hit_tokens: 5400 } },
+        { operation: "kaios_chat_stream", prompt_tokens: 6000, metadata: { prompt_cache_write_tokens: 5400 } },
+        { operation: "synthesis", prompt_tokens: 4000, metadata: { prompt_cache_write_tokens: 3900 } },
+      ],
+      error: null,
+    });
+    expect(await getCacheStatsByOperation(7)).toEqual([
+      {
+        operation: "kaios_chat_stream",
+        calls: 2,
+        calls_with_hit: 1,
+        prompt_tokens: 12000,
+        cache_hit_tokens: 5400,
+        cache_write_tokens: 5400,
+        hit_percent: 45,
+      },
+      {
+        operation: "synthesis",
+        calls: 1,
+        calls_with_hit: 0,
+        prompt_tokens: 4000,
+        cache_hit_tokens: 0,
+        cache_write_tokens: 3900,
+        hit_percent: 0,
+      },
+    ]);
+    const select = db.calls.find((c) => c.table === "ai_usage_ledger");
+    expect(select).toBeDefined();
+  });
+
+  it("cache by operation is empty on a ledger error", async () => {
+    db.queue("ai_usage_ledger:select", { data: null, error: { message: "denied" } });
+    expect(await getCacheStatsByOperation()).toEqual([]);
   });
 });

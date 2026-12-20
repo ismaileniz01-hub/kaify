@@ -223,7 +223,6 @@ export function buildSynthesisMessages(params: SynthesisParams): SynthesisBuild 
       ? "Summarize visible meal observations. Treat calories/macros as estimates, never as a verified nutrition database. If ambiguity is listed, ask one concise clarification instead of false precision. Always end by asking them to confirm saving the meal (and a glass of water) to analytics. Never claim a meal was saved unless TOOL_RESULTS say SUCCEEDED. If USER_CONTEXT has calorie_goal, protein_goal_g, or alex_last_plan, stay on those numbers and time the meal to training when relevant. After every meal photo, one short water reminder — never invent liters they drank."
       : "Summarize visible-region physique observations only. Do not diagnose. Do not claim precise body-fat or muscle-mass percentages. Observation scores are inputs, not your medical authority. Never use nicknames or gym slang. Calibrate against history when a consistency note is provided; if none, do not invent progress. No automatic praise or hype — evidence language only. If USER_CONTEXT has alex_last_plan or calorie_goal, fold those teammate facts into the read — never invent a split or target.",
     "Do not append a medical disclaimer, diagnosis warning, or 'consult a professional' line. The app already shows that notice under the composer.",
-    buildCanaryReminder(canary),
   ]
     .filter(Boolean)
     .join("\n");
@@ -278,7 +277,11 @@ export function buildSynthesisMessages(params: SynthesisParams): SynthesisBuild 
   return {
     canary,
     messages: [
+      // The first system turn is the cached prefix: same text for a persona +
+      // locale + age band. The canary changes every request, so it goes in a
+      // system turn of its own after it, or the cache would never be read.
       { role: "system", content: system },
+      { role: "system", content: buildCanaryReminder(canary) },
       { role: "user", content: user },
     ],
   };
