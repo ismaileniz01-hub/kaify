@@ -15,13 +15,13 @@ import {
   ACTIVITY_LEVELS,
   DIETARY_PREFERENCES,
   EQUIPMENT_ACCESS_OPTIONS,
-  EXPERIENCE_LEVELS,
   GENDERS,
+  TRAINING_HISTORY,
   type ActivityLevel,
   type DietaryPreference,
   type EquipmentAccess,
-  type ExperienceLevel,
   type Gender,
+  type TrainingHistory,
 } from "@/lib/validations/onboarding.schema";
 
 export const TRAINING_DAY_OPTIONS = [0, 1, 2, 3, 4, 5, 6, 7] as const;
@@ -37,8 +37,9 @@ export type SignupStepProps = {
   goNext: () => Promise<void>;
   error: string | null;
   errorId: string;
-  setGender: Dispatch<SetStateAction<Gender>>;
-  gender: Gender;
+  setGender: Dispatch<SetStateAction<Gender | null>>;
+  /** Null until the user picks one: no answer is filled in for them. */
+  gender: Gender | null;
   genderLabel: (g: Gender) => string;
   birthDate: string;
   setBirthDate: Dispatch<SetStateAction<string>>;
@@ -65,9 +66,9 @@ export type SignupStepProps = {
   setEquipmentAccess: Dispatch<SetStateAction<EquipmentAccess>>;
   equipmentAccess: EquipmentAccess;
   equipmentLabel: (value: EquipmentAccess) => string;
-  setExperienceLevel: Dispatch<SetStateAction<ExperienceLevel>>;
-  experienceLevel: ExperienceLevel;
-  experienceLabel: (level: ExperienceLevel) => string;
+  setTrainingHistory: Dispatch<SetStateAction<TrainingHistory | null>>;
+  trainingHistory: TrainingHistory | null;
+  trainingHistoryLabel: (value: TrainingHistory) => string;
   setIsNatural: Dispatch<SetStateAction<boolean>>;
   isNatural: boolean;
   setDietaryPreference: Dispatch<SetStateAction<DietaryPreference>>;
@@ -430,27 +431,29 @@ export function SignupActivityStep({
 }
 
 export function SignupBackgroundStep({
-  setExperienceLevel,
-  experienceLevel,
-  experienceLabel,
+  setTrainingHistory,
+  trainingHistory,
+  trainingHistoryLabel,
   setIsNatural,
   isNatural,
   t,
 }: SignupStepProps) {
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-2">
-        {EXPERIENCE_LEVELS.map((level) => (
+      {/* How long, not a self-rated level: it sets Alex's volume and progression. */}
+      <p className="signup-field-label">{t("onboarding.training_history")}</p>
+      <div className="flex flex-col gap-2" role="group" aria-label={t("onboarding.training_history")}>
+        {TRAINING_HISTORY.map((value) => (
           <button
-            key={level}
+            key={value}
             type="button"
-            onClick={() => setExperienceLevel(level)}
-            aria-pressed={experienceLevel === level}
+            onClick={() => setTrainingHistory(value)}
+            aria-pressed={trainingHistory === value}
             className={`signup-wizard-option signup-wizard-option--row ${
-              experienceLevel === level ? "signup-wizard-option--active" : ""
+              trainingHistory === value ? "signup-wizard-option--active" : ""
             }`}
           >
-            {experienceLabel(level)}
+            {trainingHistoryLabel(value)}
           </button>
         ))}
       </div>

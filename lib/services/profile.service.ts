@@ -14,6 +14,12 @@ import {
 import { currentSubscription, hasPaymentIssue, isCanceled } from "@/lib/billing/subscription-state";
 import { assertConsent } from "@/lib/services/consent.service";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
+import { experienceFromHistory } from "@/lib/coaching/training-prescription";
+import {
+  patchAnalyticsDaily,
+  readProfileForRetarget,
+  retargetAfterProfileChange,
+} from "@/lib/services/analytics.service";
 
 type ProfileUpdateColumns = Database["public"]["Tables"]["profiles"]["Update"];
 
@@ -91,10 +97,24 @@ export async function getOwnProfile(
 /** Own-profile health notes, decrypted for the edit screen. */
 function withHealthNotes(
   dto: ProfileDTO,
-  row: { allergies?: string | null; health_conditions?: string | null; disliked_foods?: string | null },
+  row: {
+    allergies?: string | null;
+    health_conditions?: string | null;
+    disliked_foods?: string | null;
+    training_history?: string | null;
+    activity_level?: string | null;
+    training_days_per_week?: number | null;
+    dietary_preference?: string | null;
+  },
 ): ProfileDTO {
   return {
     ...dto,
+    trainingSetup: {
+      trainingHistory: row.training_history ?? null,
+      activityLevel: row.activity_level ?? null,
+      trainingDaysPerWeek: row.training_days_per_week ?? null,
+      dietaryPreference: row.dietary_preference ?? null,
+    },
     healthNotes: {
       allergies: decryptSafetyField(row.allergies, "profiles.allergies") ?? "",
       healthConditions:
@@ -185,6 +205,18 @@ export async function updateOwnProfile(
   if (patch.experienceLevel !== undefined) {
     updates.experience_level = patch.experienceLevel;
   }
+  if (patch.trainingHistory !== undefined) {
+    updates.training_history = patch.trainingHistory;
+    // The level coaches and targets read always follows training age.
+    updates.experience_level = experienceFromHistory(patch.trainingHistory);
+  }
+  if (patch.activityLevel !== undefined) updates.activity_level = patch.activityLevel;
+  if (patch.trainingDaysPerWeek !== undefined) {
+    updates.training_days_per_week = patch.trainingDaysPerWeek;
+  }
+  if (patch.dietaryPreference !== undefined) {
+    updates.dietary_preference = patch.dietaryPreference;
+  }
   if (patch.equipmentAccess !== undefined) {
     updates.equipment_access = patch.equipmentAccess;
   }
@@ -226,6 +258,17 @@ export async function updateOwnProfile(
     return getOwnProfile(userId, { includeHealthNotes: true });
   }
 
+  // Answers the calorie and macro targets are built from: when one changes,
+  // the automatic targets follow (a calorie goal the user typed is kept).
+  const affectsTargets =
+    updates.weight_kg !== undefined ||
+    updates.height_cm !== undefined ||
+    updates.gender !== undefined ||
+    updates.activity_level !== undefined ||
+    updates.training_days_per_week !== undefined ||
+    updates.experience_level !== undefined;
+  const before = affectsTargets ? await readProfileForRetarget(userId) : null;
+
   // K-011: legacy mirror columns (full_name, height, weight, experience) are
   // written only where they exist; the canonical update always happens.
   const { data, error } = await writeProfileWithLegacyMirror(
@@ -248,6 +291,26 @@ export async function updateOwnProfile(
 
   // K-093: a removed avatar is deleted from storage, not only unlinked.
   if (patch.avatarUrl === null) await removeStaleAvatarObjects(userId, null);
+
+  if (affectsTargets) {
+    const retarget = await retargetAfterProfileChange(userId, before);
+    // Workouts target is the planned training days per week.
+    if (updates.training_days_per_week !== undefined) {
+      try {
+        await patchAnalyticsDaily(userId, {
+          workoutsTarget: Math.max(1, Number(updates.training_days_per_week)),
+        });
+      } catch {
+        // Best effort: the profile itself is saved.
+      }
+    }
+    if (retarget) {
+      return withSignedProfileAvatar(
+        { ...withHealthNotes(mapProfileRow(data), data), targetsUpdated: true },
+        userId,
+      );
+    }
+  }
 
   return withSignedProfileAvatar(withHealthNotes(mapProfileRow(data), data), userId);
 }

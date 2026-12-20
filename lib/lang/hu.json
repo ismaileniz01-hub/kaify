@@ -1957,5 +1957,18 @@
   "analytics.avg": "Átl.",
   "analytics.vs_last_week": "▲ {percent}% a múlt héthez képest",
   "analytics.vs_last_month": "▲ {percent}% a múlt hónaphoz képest",
-  "analytics.vs_last_quarter": "▲ {percent}% az előző negyedévhez képest"
+  "analytics.vs_last_quarter": "▲ {percent}% az előző negyedévhez képest",
+  "onboarding.training_history": "Mióta edzel?",
+  "onboarding.training_history.none": "Még nem kezdtem el",
+  "onboarding.training_history.under_1y": "Kevesebb mint 1 éve",
+  "onboarding.training_history.1_3y": "1–3 éve",
+  "onboarding.training_history.3_5y": "3–5 éve",
+  "onboarding.training_history.over_5y": "Több mint 5 éve",
+  "signup.wizard.goal.desc.lose_weight": "Először a zsír: egyenletes kalóriadeficit, sok fehérje, nehéz edzés az izmok megtartásáért.",
+  "signup.wizard.goal.desc.build_muscle": "Kis kalóriatöbblet, sok fehérje és progresszív edzés az izmokért.",
+  "signup.wizard.goal.desc.recomposition": "Kis deficit sok fehérjével: zsírt veszítesz, izmot építesz.",
+  "signup.wizard.goal.desc.stay_fit": "Kiegyensúlyozott étrend erővel és kardióval a formában maradáshoz.",
+  "signup.wizard.goal.desc.endurance": "Több szénhidrát üzemanyagnak, állóképesség és támogató erő.",
+  "profile.training_section": "Edzés és táplálkozás",
+  "profile.targets_updated": "Mentve. A kalória- és makrocéljaid frissültek."
 }

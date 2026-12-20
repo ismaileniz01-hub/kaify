@@ -1957,5 +1957,18 @@
   "analytics.avg": "Avg.",
   "analytics.vs_last_week": "▲ {percent}% vs. last week",
   "analytics.vs_last_month": "▲ {percent}% vs. last month",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. last quarter"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. last quarter",
+  "onboarding.training_history": "Kui kaua oled treeninud?",
+  "onboarding.training_history.none": "Ma pole veel alustanud",
+  "onboarding.training_history.under_1y": "Alla 1 aasta",
+  "onboarding.training_history.1_3y": "1–3 aastat",
+  "onboarding.training_history.3_5y": "3–5 aastat",
+  "onboarding.training_history.over_5y": "Üle 5 aasta",
+  "signup.wizard.goal.desc.lose_weight": "Kõigepealt rasv: ühtlane kaloridefitsiit, palju valku, rasked treeningud lihaste hoidmiseks.",
+  "signup.wizard.goal.desc.build_muscle": "Väike kaloriülejääk, palju valku ja järk-järgult raskem treening lihastele.",
+  "signup.wizard.goal.desc.recomposition": "Väike defitsiit ja palju valku: kaota rasva ja kasvata lihast.",
+  "signup.wizard.goal.desc.stay_fit": "Tasakaalustatud toitumine, jõud ja kardio vormis püsimiseks.",
+  "signup.wizard.goal.desc.endurance": "Rohkem süsivesikuid kütuseks, vastupidavus ja toetav jõud.",
+  "profile.training_section": "Treening ja toitumine",
+  "profile.targets_updated": "Salvestatud. Kalori- ja makroeesmärgid uuendati."
 }

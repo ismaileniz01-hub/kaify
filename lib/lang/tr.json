@@ -1956,5 +1956,18 @@
   "analytics.confirm.err_invalid": "Sayıları kontrol edip tekrar dene.",
   "analytics.confirm.err_network": "Şu an bağlantı yok. Cevabın duruyor; Tekrar dene'ye bas.",
   "analytics.pending.title": "Onayını bekleyenler ({count})",
-  "analytics.pending.subtitle": "Koçlarından gelen, henüz analizine eklenmemiş kartlar."
+  "analytics.pending.subtitle": "Koçlarından gelen, henüz analizine eklenmemiş kartlar.",
+  "onboarding.training_history": "Ne kadardır spor yapıyorsun?",
+  "onboarding.training_history.none": "Henüz başlamadım",
+  "onboarding.training_history.under_1y": "1 yıldan az",
+  "onboarding.training_history.1_3y": "1–3 yıl",
+  "onboarding.training_history.3_5y": "3–5 yıl",
+  "onboarding.training_history.over_5y": "5 yıldan fazla",
+  "signup.wizard.goal.desc.lose_weight": "Önce yağ: düzenli kalori açığı, yüksek protein, kası korumak için ağır antrenman.",
+  "signup.wizard.goal.desc.build_muscle": "Hafif kalori fazlası, yüksek protein ve kas için artan yüklenme.",
+  "signup.wizard.goal.desc.recomposition": "Hafif açık ve yüksek protein: yağ yakarken kas yap.",
+  "signup.wizard.goal.desc.stay_fit": "Formda kalmak için dengeli beslenme, kuvvet ve kardiyo.",
+  "signup.wizard.goal.desc.endurance": "Yakıt için daha çok karbonhidrat, dayanıklılık ve destek kuvvet.",
+  "profile.training_section": "Antrenman ve beslenme",
+  "profile.targets_updated": "Kaydedildi. Kalori ve makro hedeflerin buna göre güncellendi."
 }

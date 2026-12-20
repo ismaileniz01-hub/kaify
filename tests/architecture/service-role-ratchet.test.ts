@@ -16,13 +16,17 @@
  * 2026-12-20: +1 file and +1 call for coach-eval-runs.service.ts, which reads
  * and writes admin_eval_runs, a service-role-only table for the admin coach
  * eval page.
+ *
+ * 2026-12-20: +1 call (no new file) in analytics-write.repository.ts: today's
+ * logged weight updates the owner's profiles.weight_kg (filtered by user id),
+ * which also runs from chat confirmations outside a cookie session.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
 const MAX_FILES = 68;
-const MAX_CALLS = 136;
+const MAX_CALLS = 137;
 const ROOT = process.cwd();
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

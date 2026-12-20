@@ -1957,5 +1957,18 @@
   "analytics.avg": "сярэдні",
   "analytics.vs_last_week": "▲ {percent}% у параўнанні з мінулым тыднем",
   "analytics.vs_last_month": "▲ {percent}% у параўнанні з мінулым месяцам",
-  "analytics.vs_last_quarter": "▲ {percent}% у параўнанні з мінулым кварталам"
+  "analytics.vs_last_quarter": "▲ {percent}% у параўнанні з мінулым кварталам",
+  "onboarding.training_history": "Як доўга ты трэніруешся?",
+  "onboarding.training_history.none": "Яшчэ не пачаў(ла)",
+  "onboarding.training_history.under_1y": "Менш за 1 год",
+  "onboarding.training_history.1_3y": "1–3 гады",
+  "onboarding.training_history.3_5y": "3–5 гадоў",
+  "onboarding.training_history.over_5y": "Больш за 5 гадоў",
+  "signup.wizard.goal.desc.lose_weight": "Спачатку тлушч: стабільны дэфіцыт калорый, шмат бялку, цяжкія трэніроўкі, каб захаваць мышцы.",
+  "signup.wizard.goal.desc.build_muscle": "Невялікі прафіцыт калорый, шмат бялку і прагрэсія нагрузак для мышц.",
+  "signup.wizard.goal.desc.recomposition": "Невялікі дэфіцыт і шмат бялку: спальвай тлушч і нарошчвай мышцы.",
+  "signup.wizard.goal.desc.stay_fit": "Збалансаванае харчаванне, сіла і кардыё, каб быць у форме.",
+  "signup.wizard.goal.desc.endurance": "Больш вугляводаў як паліва, вынослівасць і падтрымліваючая сіла.",
+  "profile.training_section": "Трэніроўкі і харчаванне",
+  "profile.targets_updated": "Захавана. Мэты па калорыях і макра абноўлены."
 }

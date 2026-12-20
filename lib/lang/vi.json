@@ -1957,5 +1957,18 @@
   "analytics.avg": "Trung bình",
   "analytics.vs_last_week": "▲ {percent}% so với tuần trước",
   "analytics.vs_last_month": "▲ {percent}% so với tháng trước",
-  "analytics.vs_last_quarter": "▲ {percent}% so với quý trước"
+  "analytics.vs_last_quarter": "▲ {percent}% so với quý trước",
+  "onboarding.training_history": "Bạn tập luyện được bao lâu rồi?",
+  "onboarding.training_history.none": "Tôi chưa bắt đầu",
+  "onboarding.training_history.under_1y": "Dưới 1 năm",
+  "onboarding.training_history.1_3y": "1–3 năm",
+  "onboarding.training_history.3_5y": "3–5 năm",
+  "onboarding.training_history.over_5y": "Hơn 5 năm",
+  "signup.wizard.goal.desc.lose_weight": "Mỡ trước: thâm hụt calo đều đặn, nhiều đạm, tập nặng để giữ cơ.",
+  "signup.wizard.goal.desc.build_muscle": "Dư calo nhẹ, nhiều đạm và tập tăng dần để tăng cơ.",
+  "signup.wizard.goal.desc.recomposition": "Thâm hụt nhẹ với nhiều đạm: giảm mỡ trong khi tăng cơ.",
+  "signup.wizard.goal.desc.stay_fit": "Ăn uống cân bằng với sức mạnh và cardio để giữ dáng.",
+  "signup.wizard.goal.desc.endurance": "Nhiều tinh bột hơn làm nhiên liệu, sức bền và sức mạnh hỗ trợ.",
+  "profile.training_section": "Tập luyện và dinh dưỡng",
+  "profile.targets_updated": "Đã lưu. Mục tiêu calo và macro của bạn đã được cập nhật."
 }

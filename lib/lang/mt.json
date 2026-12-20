@@ -1957,5 +1957,18 @@
   "analytics.avg": "Medja.",
   "analytics.vs_last_week": "▲ {percent}% vs il-ġimgħa li għaddiet",
   "analytics.vs_last_month": "▲ {percent}% vs ix-xahar li għadda",
-  "analytics.vs_last_quarter": "▲ {percent}% vs l-aħħar kwart"
+  "analytics.vs_last_quarter": "▲ {percent}% vs l-aħħar kwart",
+  "onboarding.training_history": "Kemm ilek titħarreġ?",
+  "onboarding.training_history.none": "Għadni ma bdejtx",
+  "onboarding.training_history.under_1y": "Inqas minn sena",
+  "onboarding.training_history.1_3y": "1–3 snin",
+  "onboarding.training_history.3_5y": "3–5 snin",
+  "onboarding.training_history.over_5y": "Aktar minn 5 snin",
+  "signup.wizard.goal.desc.lose_weight": "L-ewwel ix-xaħam: defiċit kaloriku kostanti, ħafna proteina, piżijiet tqal biex iżżomm il-muskoli.",
+  "signup.wizard.goal.desc.build_muscle": "Ftit kaloriji żejda, ħafna proteina u taħriġ progressiv għall-muskoli.",
+  "signup.wizard.goal.desc.recomposition": "Defiċit żgħir b'ħafna proteina: tilef ix-xaħam waqt li tibni l-muskoli.",
+  "signup.wizard.goal.desc.stay_fit": "Ikel ibbilanċjat, saħħa u kardjo biex tibqa' f'saħħtek.",
+  "signup.wizard.goal.desc.endurance": "Aktar karboidrati bħala fjuwil, reżistenza u saħħa ta' appoġġ.",
+  "profile.training_section": "Taħriġ u nutrizzjoni",
+  "profile.targets_updated": "Issejvjat. L-għanijiet tal-kaloriji u l-makro ġew aġġornati."
 }

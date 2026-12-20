@@ -1957,5 +1957,18 @@
   "analytics.avg": "গড়",
   "analytics.vs_last_week": "▲ {percent}% বনাম গত সপ্তাহে",
   "analytics.vs_last_month": "▲ {percent}% বনাম গত মাসে",
-  "analytics.vs_last_quarter": "▲ {percent}% বনাম শেষ ত্রৈমাসিক"
+  "analytics.vs_last_quarter": "▲ {percent}% বনাম শেষ ত্রৈমাসিক",
+  "onboarding.training_history": "আপনি কত দিন ধরে ট্রেনিং করছেন?",
+  "onboarding.training_history.none": "এখনও শুরু করিনি",
+  "onboarding.training_history.under_1y": "১ বছরের কম",
+  "onboarding.training_history.1_3y": "১–৩ বছর",
+  "onboarding.training_history.3_5y": "৩–৫ বছর",
+  "onboarding.training_history.over_5y": "৫ বছরের বেশি",
+  "signup.wizard.goal.desc.lose_weight": "আগে চর্বি: নিয়মিত ক্যালোরি ঘাটতি, বেশি প্রোটিন, পেশি রক্ষায় ভারী ট্রেনিং।",
+  "signup.wizard.goal.desc.build_muscle": "সামান্য বাড়তি ক্যালোরি, বেশি প্রোটিন এবং পেশির জন্য ক্রমবর্ধমান ট্রেনিং।",
+  "signup.wizard.goal.desc.recomposition": "সামান্য ঘাটতি ও বেশি প্রোটিন: চর্বি কমান, পেশি গড়ুন।",
+  "signup.wizard.goal.desc.stay_fit": "ফিট থাকতে সুষম খাবার, শক্তি ও কার্ডিও।",
+  "signup.wizard.goal.desc.endurance": "জ্বালানি হিসেবে বেশি কার্ব, সহনশীলতা ও সহায়ক শক্তি।",
+  "profile.training_section": "ট্রেনিং ও পুষ্টি",
+  "profile.targets_updated": "সংরক্ষিত। আপনার ক্যালোরি ও ম্যাক্রো লক্ষ্য হালনাগাদ হয়েছে।"
 }

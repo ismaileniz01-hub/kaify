@@ -95,13 +95,17 @@ export async function getProfileLocaleAndSafety(
   equipmentAccess: string | null;
   primaryGoal: string | null;
   under18: boolean;
+  trainingHistory: string | null;
+  isNatural: boolean | null;
+  countryCode: string | null;
+  bio: string | null;
 }> {
-  const [data, { data: settings }, { data: equipment }] = await Promise.all([
+  const [data, { data: settings }, { data: equipment }, trainingHistory] = await Promise.all([
     readSafetyProfile("chat.profile", () =>
       admin
         .from("profiles")
         .select(
-          "locale, timezone, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+          "locale, timezone, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions, is_natural, country_code, bio",
         )
         .eq("id", userId)
         .maybeSingle(),
@@ -117,6 +121,7 @@ export async function getProfileLocaleAndSafety(
       .select("equipment_access")
       .eq("id", userId)
       .maybeSingle(),
+    readTrainingHistory(admin, userId),
   ]);
   const parsed = data?.gender ? parseGenderInput(data.gender) : null;
   const userGender =
@@ -166,7 +171,34 @@ export async function getProfileLocaleAndSafety(
       typeof settings?.primary_goal === "string" && settings.primary_goal.trim()
         ? settings.primary_goal.trim()
         : null,
+    trainingHistory,
+    isNatural: typeof data?.is_natural === "boolean" ? data.is_natural : null,
+    countryCode: typeof data?.country_code === "string" ? data.country_code : null,
+    bio: typeof data?.bio === "string" ? data.bio : null,
   };
+}
+
+/**
+ * profiles.training_history (sign-up "how long have you been training").
+ * Its own query and never throws, so chat keeps working while the column's
+ * migration rolls out.
+ */
+export async function readTrainingHistory(
+  admin: AdminSupabaseClient,
+  userId: string,
+): Promise<string | null> {
+  try {
+    const { data, error } = await admin
+      .from("profiles")
+      .select("training_history")
+      .eq("id", userId)
+      .maybeSingle();
+    if (error) return null;
+    const value = (data as { training_history?: unknown } | null)?.training_history;
+    return typeof value === "string" ? value : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function getCoachingState(
@@ -206,10 +238,19 @@ export function buildStateSummary(
     primaryGoal?: string | null;
     crossCoachSnapshot?: string | null;
     under18?: boolean;
+    trainingHistory?: string | null;
+    isNatural?: boolean | null;
+    countryCode?: string | null;
+    bio?: string | null;
   },
 ): string {
   const parts: string[] = [];
   const profileContext = formatTrustedProfileContext({
+    trainingHistory: extras?.trainingHistory,
+    isNatural: extras?.isNatural,
+    countryCode: extras?.countryCode,
+    bio: extras?.bio,
+    under18: extras?.under18,
     primaryGoal: extras?.primaryGoal,
     experienceLevel: extras?.experienceLevel,
     trainingDaysPerWeek: extras?.trainingDaysPerWeek,

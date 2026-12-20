@@ -39,10 +39,11 @@ import {
   type ActivityLevel,
   type DietaryPreference,
   type EquipmentAccess,
-  type ExperienceLevel,
   type Gender,
   type OnboardingInput,
+  type TrainingHistory,
 } from "@/lib/validations/onboarding.schema";
+import { experienceFromHistory } from "@/lib/coaching/training-prescription";
 import {
   PRIMARY_GOALS,
   type PrimaryGoal,
@@ -229,7 +230,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const [email, setEmail] = useState("");
   const [legalAccepted, setLegalAccepted] = useState(false);
   const [displayName, setDisplayName] = useState("");
-  const [gender, setGender] = useState<Gender>("male");
+  // Gender, goal and training age start unanswered: coaches treat these as
+  // trusted answers, so a preset the user just clicked past would be wrong.
+  const [gender, setGender] = useState<Gender | null>(null);
   const [birthDate, setBirthDate] = useState("");
   const [unitSystem, setUnitSystem] = useState<UnitSystem>("metric");
   const [heightCm, setHeightCm] = useState("");
@@ -237,12 +240,12 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const [heightFt, setHeightFt] = useState("");
   const [heightIn, setHeightIn] = useState("");
   const [weightLbs, setWeightLbs] = useState("");
-  const [primaryGoal, setPrimaryGoal] = useState<PrimaryGoal>("build_muscle");
+  const [primaryGoal, setPrimaryGoal] = useState<PrimaryGoal | null>(null);
   const [activityLevel, setActivityLevel] =
     useState<ActivityLevel>("moderately_active");
   const [trainingDaysPerWeek, setTrainingDaysPerWeek] = useState(3);
   const [equipmentAccess, setEquipmentAccess] = useState<EquipmentAccess>("gym");
-  const [experienceLevel, setExperienceLevel] = useState<ExperienceLevel>("beginner");
+  const [trainingHistory, setTrainingHistory] = useState<TrainingHistory | null>(null);
   const [isNatural, setIsNatural] = useState(true);
   const [dietaryPreference, setDietaryPreference] =
     useState<DietaryPreference>("omnivore");
@@ -304,15 +307,16 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const buildPayload = useCallback((): OnboardingInput => {
     return {
       displayName: displayName.trim(),
-      gender,
+      gender: gender ?? "prefer_not_to_say",
       birthDate,
       heightCm: heightNum,
       weightKg: weightNum,
-      experienceLevel,
+      experienceLevel: trainingHistory ? experienceFromHistory(trainingHistory) : "beginner",
+      trainingHistory: trainingHistory ?? undefined,
       isNatural,
       bio: bio.trim(),
       locale: lang,
-      primaryGoal,
+      primaryGoal: primaryGoal ?? "stay_fit",
       activityLevel,
       trainingDaysPerWeek,
       equipmentAccess,
@@ -332,7 +336,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     dislikedFoods,
     displayName,
     equipmentAccess,
-    experienceLevel,
+    trainingHistory,
     gender,
     healthConditions,
     heightNum,
@@ -392,11 +396,13 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
           displayName.trim().length >= 1 &&
           birthDate.length > 0 &&
           meetsMinimumAge(birthDate) &&
-          /^[A-Za-z]{2}$/.test(countryCode)
+          /^[A-Za-z]{2}$/.test(countryCode) &&
+          gender !== null
         );
       case "goal":
+        return primaryGoal !== null;
       case "background":
-        return true;
+        return trainingHistory !== null;
       case "nutrition": {
         if (!healthConsent || !aiConsent) return false;
         const raw = referralCodeInput.trim();
@@ -428,11 +434,14 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     currentStep,
     displayName,
     email,
+    gender,
     healthConsent,
     heightNum,
     legalAccepted,
+    primaryGoal,
     referralCodeInput,
     trainingDaysPerWeek,
+    trainingHistory,
     weightNum,
   ]);
 
@@ -588,8 +597,8 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   }, [flow]);
 
   const genderLabel = (g: Gender) => t(`onboarding.gender.${g}` as "onboarding.gender.male");
-  const experienceLabel = (level: ExperienceLevel) =>
-    t(`onboarding.experience.${level}` as "onboarding.experience.beginner");
+  const trainingHistoryLabel = (value: TrainingHistory) =>
+    t(`onboarding.training_history.${value}` as "onboarding.training_history.none");
   const goalLabel = (goal: PrimaryGoal) =>
     t(`goals.primary.${goal}` as "goals.primary.build_muscle");
   const activityLabel = (level: ActivityLevel) =>
@@ -644,9 +653,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     setEquipmentAccess,
     equipmentAccess,
     equipmentLabel,
-    setExperienceLevel,
-    experienceLevel,
-    experienceLabel,
+    setTrainingHistory,
+    trainingHistory,
+    trainingHistoryLabel,
     setIsNatural,
     isNatural,
     setDietaryPreference,
@@ -776,7 +785,12 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                           primaryGoal === goal ? "signup-wizard-option--active" : ""
                         }`}
                       >
-                        {goalLabel(goal)}
+                        <span className="flex flex-col items-start gap-0.5 text-left">
+                          <span>{goalLabel(goal)}</span>
+                          <span className="text-xs font-normal opacity-70">
+                            {t(`signup.wizard.goal.desc.${goal}` as "signup.wizard.goal.desc.build_muscle")}
+                          </span>
+                        </span>
                       </button>
                     ))}
                   </div>

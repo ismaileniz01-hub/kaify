@@ -20,6 +20,7 @@ import {
 import {
   invalidateAnalyticsUserCache,
   writeAnalyticsDailyPatch,
+  writeProfileWeight,
   writeAnalyticsMealIncrement,
   writeAnalyticsWorkoutIncrement,
   writeHealthStepsBatch,
@@ -47,6 +48,7 @@ import {
   type PrimaryGoal,
 } from "@/lib/validations/goals.schema";
 import { emitFirstActivation } from "@/lib/events/product";
+import { logger } from "@/lib/logger";
 export type AnalyticsDailyDTO = {
   entryDate: string;
   weightKg: number | null;
@@ -540,6 +542,36 @@ export async function patchAnalyticsDaily(
     jsonPatch.water_goal_liters = patch.waterGoalLiters;
 
   await writeAnalyticsDailyPatch(userId, date, jsonPatch);
+
+  if (typeof patch.weightKg === "number" && Number.isFinite(patch.weightKg)) {
+    const today = entryDate ? localTodayDate(await resolveUserTimezone(userId)) : date;
+    if (date === today) await syncProfileWeight(userId, patch.weightKg);
+  }
+}
+
+/** Profile weight follows logged weight once it moves this far (kg). */
+export const PROFILE_WEIGHT_SYNC_KG = 1;
+
+/**
+ * Today's logged weight becomes the profile weight once it has moved at least
+ * PROFILE_WEIGHT_SYNC_KG, so coaches and the calorie maths stop using the
+ * sign-up weight forever. The automatic calorie and macro targets follow
+ * (retargetAfterProfileChange keeps targets the user typed). Best effort.
+ */
+async function syncProfileWeight(userId: string, weightKg: number): Promise<void> {
+  if (weightKg < 20 || weightKg > 500) return;
+  try {
+    const before = await readProfileForRetarget(userId);
+    const current = before?.weightKg == null ? null : Number(before.weightKg);
+    if (current !== null && Math.abs(current - weightKg) < PROFILE_WEIGHT_SYNC_KG) return;
+    const saved = await writeProfileWeight(userId, Math.round(weightKg * 10) / 10);
+    if (!saved) return;
+    await retargetAfterProfileChange(userId, before);
+  } catch (error) {
+    logger.warn("[analytics.service] profile weight sync skipped", {
+      error: error instanceof Error ? error.message : "unknown",
+    });
+  }
 }
 
 /** User-authored daily targets (calorie / workouts / water). */
@@ -604,6 +636,7 @@ export function goalRetarget(
       activityLevel: profile.activityLevel as ActivityLevel,
       trainingDaysPerWeek: Number(profile.trainingDaysPerWeek) || 0,
       primaryGoal: nextGoal,
+      experienceLevel: profile.experienceLevel ?? null,
     },
     asOf,
   );
@@ -613,6 +646,109 @@ export function goalRetarget(
     carbsGoalG: rec.carbsGoalG,
     fatGoalG: rec.fatGoalG,
   };
+}
+
+type NutritionProfile = NonNullable<Awaited<ReturnType<typeof readNutritionRecommendationProfile>>>;
+
+/** The automatic targets for a profile, or null when an answer is missing. */
+function automaticTargets(profile: NutritionProfile, asOf: Date) {
+  const goal = profile.primaryGoal as PrimaryGoal | null;
+  if (
+    !goal ||
+    !PRIMARY_GOALS.includes(goal) ||
+    !profile.birthDate ||
+    profile.heightCm == null ||
+    profile.weightKg == null ||
+    !GENDERS.includes(profile.gender as Gender) ||
+    !ACTIVITY_LEVELS.includes(profile.activityLevel as ActivityLevel)
+  ) {
+    return null;
+  }
+  return recommendOnboardingNutrition(
+    {
+      gender: profile.gender as Gender,
+      birthDate: profile.birthDate,
+      heightCm: Number(profile.heightCm),
+      weightKg: Number(profile.weightKg),
+      activityLevel: profile.activityLevel as ActivityLevel,
+      trainingDaysPerWeek: Number(profile.trainingDaysPerWeek) || 0,
+      primaryGoal: goal,
+      experienceLevel: profile.experienceLevel ?? null,
+    },
+    asOf,
+  );
+}
+
+/**
+ * When body or training answers change (weight, height, activity, training
+ * days, training age), the calorie and macro targets follow, but only while
+ * the user is still on the automatic targets: a calorie goal they typed
+ * themselves (it no longer matches what the old answers produce) is kept.
+ * Pure part, exported for tests.
+ */
+export function profileRetarget(
+  before: NutritionProfile,
+  after: NutritionProfile,
+  currentCalorieGoal: number,
+  asOf: Date,
+): GoalRetarget | null {
+  const previous = automaticTargets(before, asOf);
+  const next = automaticTargets(after, asOf);
+  if (!previous || !next) return null;
+  // Typed by the user, or set by an older formula: leave it alone.
+  if (Math.abs(previous.calorieTarget - currentCalorieGoal) > 10) return null;
+  if (
+    next.calorieTarget === previous.calorieTarget &&
+    next.proteinGoalG === previous.proteinGoalG &&
+    next.carbsGoalG === previous.carbsGoalG &&
+    next.fatGoalG === previous.fatGoalG
+  ) {
+    return null;
+  }
+  return {
+    calorieGoal: next.calorieTarget,
+    proteinGoalG: next.proteinGoalG,
+    carbsGoalG: next.carbsGoalG,
+    fatGoalG: next.fatGoalG,
+  };
+}
+
+/** Reads the answers before a profile change, for retargetAfterProfileChange. */
+export async function readProfileForRetarget(userId: string): Promise<NutritionProfile | null> {
+  try {
+    return await readNutritionRecommendationProfile(createAnalyticsAdminReadClient(), userId);
+  } catch {
+    return null;
+  }
+}
+
+/** Applies profileRetarget to today's targets. Best effort, never throws. */
+export async function retargetAfterProfileChange(
+  userId: string,
+  before: NutritionProfile | null,
+): Promise<GoalRetarget | null> {
+  if (!before) return null;
+  try {
+    const after = await readNutritionRecommendationProfile(createAnalyticsAdminReadClient(), userId);
+    if (!after) return null;
+    const timezone = await resolveUserTimezone(userId);
+    const asOf = new Date(`${localTodayDate(timezone)}T12:00:00.000Z`);
+    const current = await getTodayNutritionSnapshot(userId);
+    const result = profileRetarget(before, after, Number(current.calorieGoal), asOf);
+    if (!result) return null;
+    await patchAnalyticsDaily(userId, {
+      calorieGoal: result.calorieGoal,
+      proteinGoalG: result.proteinGoalG,
+      carbsGoalG: result.carbsGoalG,
+      fatGoalG: result.fatGoalG,
+    });
+    return result;
+  } catch (error) {
+    logger.warn("[analytics.service] profile retarget skipped", {
+      error: error instanceof Error ? error.message : "unknown",
+    });
+    return null;
+  }
 }
 
 export async function saveUserGoals(

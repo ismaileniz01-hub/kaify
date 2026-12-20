@@ -58,7 +58,9 @@ function buildLocaleBlock(locale: string): string {
   return [LOCALIZATION_CAPSULE, getLocalePack(locale)].join("\n\n");
 }
 
-const USER_STATE_MAX_CHARS = 2000;
+// 3000: the training and nutrition plan lines (lib/coaching/training-prescription.ts)
+// are sticky and must not push the teammate snapshot out.
+const USER_STATE_MAX_CHARS = 3000;
 const MEMORY_BLOCK_MAX_CHARS = 6000;
 
 /**
@@ -76,7 +78,7 @@ function buildMemoryBlockTurn(block: string): string {
 }
 
 /**
- * USER_CONTEXT is capped at 2000 characters, except that safety lines
+ * USER_CONTEXT is capped at 3000 characters, except that safety lines
  * (allergies, injuries, health limits...) are never cut: the cap grows to fit
  * them.
  */

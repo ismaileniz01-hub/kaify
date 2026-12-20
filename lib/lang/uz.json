@@ -1957,5 +1957,18 @@
   "analytics.avg": "Oʻrtacha",
   "analytics.vs_last_week": "▲ {percent}% oʻtgan haftaga nisbatan",
   "analytics.vs_last_month": "▲ {percent}% oʻtgan oyga nisbatan",
-  "analytics.vs_last_quarter": "▲ {percent}% oxirgi chorakka nisbatan"
+  "analytics.vs_last_quarter": "▲ {percent}% oxirgi chorakka nisbatan",
+  "onboarding.training_history": "Qancha vaqtdan beri shug'ullanasiz?",
+  "onboarding.training_history.none": "Hali boshlamadim",
+  "onboarding.training_history.under_1y": "1 yildan kam",
+  "onboarding.training_history.1_3y": "1–3 yil",
+  "onboarding.training_history.3_5y": "3–5 yil",
+  "onboarding.training_history.over_5y": "5 yildan ko'p",
+  "signup.wizard.goal.desc.lose_weight": "Avval yog': barqaror kaloriya taqchilligi, ko'p oqsil, mushaklarni saqlash uchun og'ir mashg'ulot.",
+  "signup.wizard.goal.desc.build_muscle": "Kichik kaloriya ortiqchaligi, ko'p oqsil va mushak uchun bosqichma-bosqich mashg'ulot.",
+  "signup.wizard.goal.desc.recomposition": "Kichik taqchillik va ko'p oqsil: yog' yo'qotib, mushak o'stiring.",
+  "signup.wizard.goal.desc.stay_fit": "Formada qolish uchun muvozanatli ovqatlanish, kuch va kardio.",
+  "signup.wizard.goal.desc.endurance": "Yoqilg'i uchun ko'proq uglevod, chidamlilik va yordamchi kuch.",
+  "profile.training_section": "Mashg'ulot va ovqatlanish",
+  "profile.targets_updated": "Saqlandi. Kaloriya va makro maqsadlaringiz yangilandi."
 }

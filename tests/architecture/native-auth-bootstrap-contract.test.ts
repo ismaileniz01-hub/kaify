@@ -67,7 +67,9 @@ describe("native auth bootstrap packaging", () => {
     const capacitor = source("capacitor.config.ts");
     expect(session).toContain("nativeGoTrueFetch");
     expect(app).toContain("enterRealKaify");
-    expect(app).toContain("const [busy, setBusy] = useState(false)");
+    expect(app).toContain("const [busy, setBusy] = useState(shouldResumeAtBoot)");
+    // Resuming members never see the sign-in form flash first.
+    expect(app).toContain("<NativeArrivalFrame />");
     const boot = app.slice(app.indexOf("SplashScreen.hide"), app.indexOf("kaify_install_id"));
     expect(boot).toContain("clearNativeAuthStorage");
     expect(boot).toContain("resumeRealKaify");

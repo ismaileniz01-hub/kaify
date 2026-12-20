@@ -1957,5 +1957,18 @@
   "analytics.avg": "Durchschn.",
   "analytics.vs_last_week": "▲ {percent} % im Vergleich zur letzten Woche",
   "analytics.vs_last_month": "▲ {percent} % im Vergleich zum Vormonat",
-  "analytics.vs_last_quarter": "▲ {percent} % im Vergleich zum letzten Quartal"
+  "analytics.vs_last_quarter": "▲ {percent} % im Vergleich zum letzten Quartal",
+  "onboarding.training_history": "Wie lange trainierst du schon?",
+  "onboarding.training_history.none": "Ich habe noch nicht angefangen",
+  "onboarding.training_history.under_1y": "Weniger als 1 Jahr",
+  "onboarding.training_history.1_3y": "1–3 Jahre",
+  "onboarding.training_history.3_5y": "3–5 Jahre",
+  "onboarding.training_history.over_5y": "Mehr als 5 Jahre",
+  "signup.wizard.goal.desc.lose_weight": "Zuerst Fett: stetiges Kaloriendefizit, viel Protein, schweres Training für die Muskeln.",
+  "signup.wizard.goal.desc.build_muscle": "Leichter Kalorienüberschuss, viel Protein und progressives Training für Muskeln.",
+  "signup.wizard.goal.desc.recomposition": "Kleines Defizit mit viel Protein: Fett verlieren, Muskeln aufbauen.",
+  "signup.wizard.goal.desc.stay_fit": "Ausgewogene Ernährung mit Kraft und Ausdauer, um fit zu bleiben.",
+  "signup.wizard.goal.desc.endurance": "Mehr Kohlenhydrate als Treibstoff, Ausdauer plus unterstützendes Krafttraining.",
+  "profile.training_section": "Training und Ernährung",
+  "profile.targets_updated": "Gespeichert. Deine Kalorien- und Makroziele wurden angepasst."
 }

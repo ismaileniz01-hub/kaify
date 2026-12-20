@@ -1,8 +1,11 @@
 import { z } from "zod";
 import {
+  ACTIVITY_LEVELS,
+  DIETARY_PREFERENCES,
   EQUIPMENT_ACCESS_OPTIONS,
   EXPERIENCE_LEVELS,
   GENDERS,
+  TRAINING_HISTORY,
   localeSchema,
 } from "@/lib/validations/onboarding.schema";
 
@@ -37,6 +40,11 @@ export const profileUpdateSchema = z
     heightCm: z.number().int().min(50).max(280),
     weightKg: z.number().min(20).max(500),
     experienceLevel: z.enum(EXPERIENCE_LEVELS),
+    // Sign-up answers that used to be fixed forever after sign-up.
+    trainingHistory: z.enum(TRAINING_HISTORY),
+    activityLevel: z.enum(ACTIVITY_LEVELS),
+    trainingDaysPerWeek: z.number().int().min(0).max(7),
+    dietaryPreference: z.enum(DIETARY_PREFERENCES),
     equipmentAccess: z.enum(EQUIPMENT_ACCESS_OPTIONS),
     isNatural: z.boolean(),
     bio: z.string().trim().max(1000, "Bio too long"),

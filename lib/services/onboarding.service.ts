@@ -7,6 +7,7 @@ import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
 import type { SignupBasicsInput } from "@/lib/validations/signup-basics.schema";
 import { recommendOnboardingNutrition } from "@/lib/nutrition/onboarding-recommendation";
+import { experienceFromHistory } from "@/lib/coaching/training-prescription";
 import { patchAnalyticsDaily } from "@/lib/services/analytics.service";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
 
@@ -35,9 +36,14 @@ function mapRpcError(
  * Transitions onboarding_status PAID -> FORMS_COMPLETED via SECURITY DEFINER RPC.
  */
 export async function completeOnboarding(
-  input: OnboardingInput,
+  rawInput: OnboardingInput,
 ): Promise<ProfileDTO> {
   const supabase = await createServerSupabaseClient();
+  // "How long have you trained" is the question now; the coarse level the
+  // rest of the app reads is derived from it, never self-rated.
+  const input: OnboardingInput = rawInput.trainingHistory
+    ? { ...rawInput, experienceLevel: experienceFromHistory(rawInput.trainingHistory) }
+    : rawInput;
   const recommendation = recommendOnboardingNutrition(input, new Date());
 
   const legacyArgs = {
@@ -113,17 +119,40 @@ export async function completeOnboarding(
 
   const profile = mapProfileRow(data);
 
-  // K-031: personal macro goals instead of the 150/250/65 table defaults for
-  // everyone. Later days carry them forward (K-006). Best effort: onboarding
-  // already succeeded.
+  if (input.trainingHistory) {
+    // Its own write so sign-up never fails on it (the column is additive).
+    const { error: historyError } = await supabase
+      .from("profiles")
+      .update({ training_history: input.trainingHistory })
+      .eq("id", profile.id);
+    if (historyError) {
+      logger.warn("[onboarding.service:complete] training history not saved", {
+        error: historyError.message,
+      });
+    }
+  }
+
+  // K-031: personal goals instead of the 2100 kcal / 150/250/65 g / 2.5 L
+  // table defaults for everyone. Later days carry them forward (K-006).
+  // Written to the user's own "today" and to the UTC "today" the RPC used:
+  // they differ near midnight, and calories used to land on one day and the
+  // macros on the other (the next day then started from table defaults).
+  // An existing row also kept its default 2100 kcal; the explicit patch wins.
+  // Best effort: onboarding already succeeded.
+  const targets = {
+    calorieGoal: recommendation.calorieTarget,
+    proteinGoalG: recommendation.proteinGoalG,
+    carbsGoalG: recommendation.carbsGoalG,
+    fatGoalG: recommendation.fatGoalG,
+    workoutsTarget: recommendation.workoutsTarget,
+    waterGoalLiters: recommendation.waterGoalLiters,
+  };
   try {
-    await patchAnalyticsDaily(profile.id, {
-      proteinGoalG: recommendation.proteinGoalG,
-      carbsGoalG: recommendation.carbsGoalG,
-      fatGoalG: recommendation.fatGoalG,
-    });
+    await patchAnalyticsDaily(profile.id, targets);
+    const utcToday = new Date().toISOString().slice(0, 10);
+    await patchAnalyticsDaily(profile.id, targets, utcToday);
   } catch (macroError) {
-    logger.warn("[onboarding.service:complete] macro goals not saved", {
+    logger.warn("[onboarding.service:complete] daily goals not saved", {
       error: macroError instanceof Error ? macroError.message : "unknown",
     });
   }
@@ -132,7 +161,12 @@ export async function completeOnboarding(
     name: "onboarding.completed",
     userId: profile.id,
     platform: "web",
-    properties: { flow: "full", version: "v2" },
+    properties: {
+      flow: "full",
+      version: "v2",
+      goal: input.primaryGoal,
+      training_history: input.trainingHistory ?? input.experienceLevel,
+    },
     idempotencyKey: productEventIdempotencyKey(["onboarding.completed", profile.id]),
   });
 
