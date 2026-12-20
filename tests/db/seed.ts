@@ -80,6 +80,23 @@ export async function seedUserOwnedRows(
       }),
       `user_safety_facts ${label}`,
     );
+    await must(
+      admin.from("coach_memories").insert({
+        user_id: uid,
+        kind: "goal",
+        text: `memory-card-${label}`,
+        expires_at: new Date(Date.now() + 86_400_000).toISOString(),
+      }),
+      `coach_memories ${label}`,
+    );
+    await must(
+      admin.from("user_progress_snapshots").upsert({
+        user_id: uid,
+        week_start: today(),
+        workouts: label === "USER_A" ? 1 : 2,
+      }),
+      `user_progress_snapshots ${label}`,
+    );
 
     // analytics / health
     await must(

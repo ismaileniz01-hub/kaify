@@ -439,6 +439,8 @@ type UserCoachingStateRow = {
   weekly_goals: Json | null;
   deepseek_cache_key: string | null;
   message_count_since_condense: number;
+  /** How far the coach-memory extraction has read the chat. */
+  memory_extracted_until?: string | null;
   updated_at: string;
 };
 
@@ -720,6 +722,88 @@ export type Database = {
         Row: CoachingMemoryRow;
         Insert: CoachingMemoryInsert;
         Update: Partial<CoachingMemoryInsert>;
+        Relationships: [];
+      };
+      coach_memories: {
+        Row: {
+          id: string;
+          user_id: string;
+          kind: string;
+          text: string;
+          importance: number;
+          visibility: string;
+          learned_by: string | null;
+          event_date: string | null;
+          followed_up_at: string | null;
+          source_message_id: string | null;
+          expires_at: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          kind: string;
+          text: string;
+          importance?: number;
+          visibility?: string;
+          learned_by?: string | null;
+          event_date?: string | null;
+          followed_up_at?: string | null;
+          source_message_id?: string | null;
+          expires_at: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: Partial<{
+          kind: string;
+          text: string;
+          importance: number;
+          visibility: string;
+          event_date: string | null;
+          followed_up_at: string | null;
+          expires_at: string;
+          updated_at: string;
+        }>;
+        Relationships: [];
+      };
+      user_progress_snapshots: {
+        Row: {
+          user_id: string;
+          week_start: string;
+          days_logged: number;
+          weight_avg_kg: number | null;
+          calories_avg: number | null;
+          protein_avg_g: number | null;
+          workouts: number;
+          steps_avg: number | null;
+          top_lifts: Json;
+          leo_overall: number | null;
+          created_at: string;
+        };
+        Insert: {
+          user_id: string;
+          week_start: string;
+          days_logged?: number;
+          weight_avg_kg?: number | null;
+          calories_avg?: number | null;
+          protein_avg_g?: number | null;
+          workouts?: number;
+          steps_avg?: number | null;
+          top_lifts?: Json;
+          leo_overall?: number | null;
+          created_at?: string;
+        };
+        Update: Partial<{
+          days_logged: number;
+          weight_avg_kg: number | null;
+          calories_avg: number | null;
+          protein_avg_g: number | null;
+          workouts: number;
+          steps_avg: number | null;
+          top_lifts: Json;
+          leo_overall: number | null;
+        }>;
         Relationships: [];
       };
       user_safety_facts: {

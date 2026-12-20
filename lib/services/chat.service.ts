@@ -13,6 +13,19 @@ import { AiError, toApiError } from "@/lib/ai/errors";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import { getRecentMemories, persistUserMessageMemories } from "@/lib/services/memory.service";
 import {
+  ensureProgressSnapshots,
+  extractCoachMemories,
+  loadCoachMemories,
+  loadProgressSnapshots,
+  markFollowedUp,
+} from "@/lib/services/coach-memory.service";
+import {
+  buildMemoryBlock,
+  isMemoryCoach,
+  recallArchive,
+} from "@/lib/kaios/memory/coach-memory";
+import { localTodayDate } from "@/lib/date-utils";
+import {
   loadSafetyFacts,
   persistSafetyFactsFromMessage,
   safetyFactLinesForPrompt,
@@ -255,7 +268,7 @@ async function* streamKaiosCoachReply(
       }
     }
 
-    const [, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow, safetyFacts] =
+    const [, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow, safetyFacts, coachMemories, progressSnapshots] =
       await Promise.all([
         coachLookup,
         getProfileLocaleAndSafety(admin, params.userId),
@@ -271,6 +284,8 @@ async function* streamKaiosCoachReply(
           .eq("coach_id", coachId)
           .eq("thread_type", "direct"),
         loadSafetyFacts(admin, params.userId),
+        loadCoachMemories(admin, params.userId),
+        loadProgressSnapshots(admin, params.userId),
       ]);
 
     const requestedLocale = params.explicitLocale
@@ -313,9 +328,23 @@ async function* streamKaiosCoachReply(
     })
       .map((m) => m.text)
       .filter((text): text is string => typeof text === "string" && text.length > 0);
+    // Long-term memory (cards + weekly progress) for this coach: one stable
+    // block, cached before the history. Older cards that did not fit come
+    // back only when the message is about them.
+    const longTerm = isMemoryCoach(coachId)
+      ? buildMemoryBlock({
+          coach: coachId,
+          today: localTodayDate(profileMeta.timezone),
+          memories: coachMemories,
+          snapshots: progressSnapshots,
+          under18: profileMeta.under18,
+        })
+      : { block: "", archive: [], askedFollowUps: [] as string[] };
+    const recalled = recallArchive(longTerm.archive, cleanMessage);
     const claimedKeys = new Set(extractedFacts.map((f) => f.key));
     const memoryItems = [
       ...extractedFacts.map((f) => `${f.key}: ${f.value}`),
+      ...recalled,
       ...storedMemory.filter((text) => {
         const key = text.split(":")[0]?.trim();
         return !key || !claimedKeys.has(key);
@@ -410,6 +439,14 @@ async function* streamKaiosCoachReply(
         sourceMessageId: insertedUser?.id ?? null,
       }),
     );
+    // Long-term memory: the previous session (20+ minutes old) becomes
+    // cards, last week becomes a progress snapshot, and events Kai was told
+    // to ask about are marked asked.
+    after(async () => {
+      await extractCoachMemories(admin, params.userId);
+      await ensureProgressSnapshots(admin, params.userId, profileMeta.timezone);
+      await markFollowedUp(admin, longTerm.askedFollowUps);
+    });
     // Allergies, injuries and health limits are stored for good (not the
     // 90-day keyed memory above).
     after(() =>
@@ -435,6 +472,7 @@ async function* streamKaiosCoachReply(
         message: cleanMessage,
         locale,
         userState,
+        memoryBlock: longTerm.block || undefined,
         memoryItems,
         teamFacts: compactTeamFacts(crossCoachSnapshot),
         conversationTurns: history,

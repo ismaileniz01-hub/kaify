@@ -12,6 +12,8 @@ const REQUIRED_EXPORT_TABLES = [
   "user_coaching_state",
   "coaching_memory",
   "user_safety_facts",
+  "coach_memories",
+  "user_progress_snapshots",
   "analytics_daily",
   "health_steps",
   "user_market_inventory",

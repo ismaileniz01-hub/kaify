@@ -10,6 +10,7 @@ import { createExecutionBudget, runBatchedWithBudget } from "@/lib/cron/executio
 import { logger } from "@/lib/logger";
 import { runFieldEncryptionBackfill } from "@/lib/services/field-encryption-backfill.service";
 import { runSafetyFactsBackfill } from "@/lib/services/safety-facts-backfill.service";
+import { runCoachMemoryMaintenance } from "@/lib/services/coach-memory.service";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -101,8 +102,17 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
 
     // Move allergies, injuries and health limits told before user_safety_facts
     // existed into it (idempotent; nothing left to do once complete).
-    const safetyFacts = await runSafetyFactsBackfill(admin, 15_000).catch((error) => {
+    const safetyFacts = await runSafetyFactsBackfill(admin, 10_000).catch((error) => {
       logger.warn("cron.cleanup safety facts backfill failed", {
+        error: error instanceof Error ? error.message : "unknown",
+      });
+      return null;
+    });
+
+    // Coach memory: cards for chat sessions nobody came back after, and
+    // month summaries for cards about to expire.
+    const coachMemory = await runCoachMemoryMaintenance(admin, 12_000).catch((error) => {
+      logger.warn("cron.cleanup coach memory failed", {
         error: error instanceof Error ? error.message : "unknown",
       });
       return null;
@@ -124,6 +134,9 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
         ...(fieldEncryption?.enabled ? { fieldEncryption } : {}),
         ...(safetyFacts && (safetyFacts.added > 0 || !safetyFacts.complete)
           ? { safetyFacts }
+          : {}),
+        ...(coachMemory && (coachMemory.extracted > 0 || coachMemory.compacted > 0)
+          ? { coachMemory }
           : {}),
       },
     };

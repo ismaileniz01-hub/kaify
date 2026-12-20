@@ -97,6 +97,8 @@ export type OrchestrateChatInput = {
   message: string;
   locale: string;
   userState?: string;
+  /** Long-term memory block (coach-memory.ts), cached before the history. */
+  memoryBlock?: string;
   memoryItems?: string[];
   teamFacts?: string[];
   knowledge?: string[];
@@ -279,6 +281,7 @@ export async function* orchestrateCoachChat(
     message: input.message,
     locale: input.locale,
     userState: input.userState,
+    memoryBlock: input.memoryBlock,
     memoryItems: input.memoryItems,
     teamFacts: input.teamFacts,
     knowledge: knowledge.length ? knowledge : undefined,

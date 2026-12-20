@@ -59,6 +59,21 @@ function buildLocaleBlock(locale: string): string {
 }
 
 const USER_STATE_MAX_CHARS = 2000;
+const MEMORY_BLOCK_MAX_CHARS = 6000;
+
+/**
+ * The memory block's first lines are our own rules; the cards and numbers
+ * after them come from user chats and app data, so they are fenced as DATA.
+ */
+function buildMemoryBlockTurn(block: string): string {
+  const newline = block.indexOf("\ntoday:");
+  const header = newline > 0 ? block.slice(0, newline) : "LONG_TERM_MEMORY:";
+  const data = newline > 0 ? block.slice(newline + 1) : block;
+  return [
+    header,
+    wrapUntrustedInputStable("LONG_TERM_MEMORY", sanitizeUserText(data, MEMORY_BLOCK_MAX_CHARS)),
+  ].join("\n");
+}
 
 /**
  * USER_CONTEXT is capped at 2000 characters, except that safety lines
@@ -245,6 +260,10 @@ export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
   }
 
   const messages: ChatTurn[] = [{ role: "system", content: stableSystem }];
+  // Long-term memory: per user and coach, stable for hours, so it gets its
+  // own cache entry between the shared coach prefix and the history.
+  const memoryBlock = ctx.memoryBlock?.trim() ? buildMemoryBlockTurn(ctx.memoryBlock) : "";
+  if (memoryBlock) messages.push({ role: "system", content: memoryBlock, cacheBreakpoint: true });
   if (history.length > 0) {
     history[history.length - 1] = { ...history[history.length - 1]!, cacheBreakpoint: true };
   }

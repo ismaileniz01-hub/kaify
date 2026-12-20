@@ -16,6 +16,12 @@ export type RuntimeContext = {
   activeTask: string;
   continuationHint?: string;
   userState?: string;
+  /**
+   * Long-term memory block for this user and coach (cards, due events,
+   * weekly progress). Stable for hours; cached between the coach prefix and
+   * the chat history. Sent at every tier.
+   */
+  memoryBlock?: string;
   memoryItems?: string[];
   /** Compact structured teammate facts — never full other-coach personalities. */
   teamFacts?: string[];
@@ -42,6 +48,7 @@ export type BuildRuntimeContextInput = {
   hasImage?: boolean;
   workflow?: string;
   userState?: string;
+  memoryBlock?: string;
   memoryItems?: string[];
   teamFacts?: string[];
   knowledge?: string[];

@@ -74,7 +74,7 @@ async function deleteBatch(
   if (target.compositeDateColumn) {
     const { data: rows, error: selectError } = await db
       .from(target.table)
-      .select("user_id, entry_date")
+      .select(`user_id, ${target.compositeDateColumn}`)
       .lt(target.column, target.cutoff)
       .order(target.compositeDateColumn, { ascending: true })
       .limit(BATCH_SIZE);
@@ -85,7 +85,7 @@ async function deleteBatch(
     let deleted = 0;
     for (const row of rows) {
       const uid = String((row as unknown as Record<string, unknown>).user_id);
-      const date = String((row as unknown as Record<string, unknown>).entry_date);
+      const date = String((row as unknown as Record<string, unknown>)[target.compositeDateColumn]);
       const { error: deleteError } = await db
         .from(target.table)
         .delete()
@@ -176,6 +176,15 @@ export async function runRetentionPurge(): Promise<RetentionPurgeResult> {
   const targets: PurgeTarget[] = [
     { table: "chat_messages", column: "created_at", cutoff: chatCutoff, idColumn: "id" },
     { table: "coaching_memory", column: "created_at", cutoff: chatCutoff, idColumn: "id" },
+    // Coach memory cards carry their own expiry (by importance).
+    { table: "coach_memories", column: "expires_at", cutoff: new Date().toISOString(), idColumn: "id" },
+    {
+      table: "user_progress_snapshots",
+      column: "week_start",
+      cutoff: monthsAgoDate(RETENTION.analyticsMonths),
+      idColumn: "user_id",
+      compositeDateColumn: "week_start",
+    },
     {
       table: "analytics_daily",
       column: "entry_date",
