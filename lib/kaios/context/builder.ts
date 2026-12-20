@@ -291,6 +291,7 @@ export function buildRuntimeContext(
     activeTask,
     continuationHint: contHint || undefined,
     userState,
+    memoryBlock: input.memoryBlock?.trim() || undefined,
     memoryItems,
     teamFacts,
     knowledge,

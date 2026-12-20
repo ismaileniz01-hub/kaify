@@ -97,7 +97,8 @@ type TurnSystemMessage = {
  * - System turns right after the user's message stay in `messages` as
  *   mid-conversation system messages, after the cached history, so per-turn
  *   state never invalidates it. Any other system turn joins `system`.
- * - A turn with `cacheBreakpoint` ends a second cache entry (the history).
+ * - A turn with `cacheBreakpoint` ends a cache entry: the memory block (a
+ *   leading system turn) or the history (the last history turn).
  */
 export function toClaudeRequest(messages: ChatTurn[]): {
   system?: Anthropic.TextBlockParam[];
@@ -119,8 +120,15 @@ export function toClaudeRequest(messages: ChatTurn[]): {
         (previous?.role === "system" && turns[turns.length - 2]?.role === "user");
       const inConversation = turns.length > 0 && afterUser && (!next || next.role === "assistant");
       if (!inConversation) {
-        // The API rejects empty text blocks.
-        if (text) system.push({ type: "text", text });
+        // The API rejects empty text blocks. A breakpoint here ends its own
+        // cache entry (the per-user memory block after the coach prefix).
+        if (text) {
+          system.push(
+            turn.cacheBreakpoint
+              ? { type: "text", text, cache_control: { type: "ephemeral" } }
+              : { type: "text", text },
+          );
+        }
         return;
       }
       // Consecutive system turns become one message: it must follow the user's.

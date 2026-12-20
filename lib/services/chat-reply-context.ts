@@ -79,6 +79,8 @@ export async function getProfileLocaleAndSafety(
   userId: string,
 ): Promise<{
   savedLocale: string;
+  /** IANA zone for local dates (memory block "today"). */
+  timezone: string;
   allergies: string | null;
   createdAt: string | null;
   userGender: ProfileGenderValue | null;
@@ -99,7 +101,7 @@ export async function getProfileLocaleAndSafety(
       admin
         .from("profiles")
         .select(
-          "locale, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
+          "locale, timezone, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions",
         )
         .eq("id", userId)
         .maybeSingle(),
@@ -134,6 +136,8 @@ export async function getProfileLocaleAndSafety(
       : null;
   return {
     savedLocale: resolveLocale(data?.locale),
+    timezone:
+      typeof data?.timezone === "string" && data.timezone.trim() ? data.timezone : "UTC",
     under18: isUnder18(data?.birth_date),
     allergies: decryptSafetyField(data?.allergies, "profiles.allergies")?.trim() || null,
     createdAt:

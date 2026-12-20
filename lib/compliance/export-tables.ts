@@ -22,6 +22,8 @@ export const USER_EXPORT_TABLES: readonly ExportTableSpec[] = [
   { table: "user_coaching_state", column: "user_id", description: "Per-coach conversation state" },
   { table: "coaching_memory", column: "user_id", description: "Condensed coaching memory summaries" },
   { table: "user_safety_facts", column: "user_id", description: "Allergies, injuries and health limits you told a coach (kept for the life of the account)" },
+  { table: "coach_memories", column: "user_id", description: "What your coaches remember about you (goals, dated events, wins)" },
+  { table: "user_progress_snapshots", column: "user_id", description: "Weekly progress summaries coaches compare against" },
   { table: "analytics_daily", column: "user_id", description: "Daily fitness analytics aggregates" },
   { table: "health_steps", column: "user_id", description: "Step count records" },
   { table: "user_market_inventory", column: "user_id", description: "Purchased market items" },
