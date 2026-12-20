@@ -43,17 +43,25 @@ describe("onboarding nutrition recommendation", () => {
     expect(new Set(targets).size).toBe(targets.length);
   });
 
-  it("keeps maintenance and calorie targets independent of planned training", () => {
+  it("adds planned training to maintenance, about 4.5 kcal per kg per session", () => {
     const recommendations = Array.from({ length: 8 }, (_, trainingDaysPerWeek) =>
       recommendOnboardingNutrition({ ...BASE, trainingDaysPerWeek }, TODAY),
     );
-    expect(new Set(recommendations.map((item) => item.maintenanceCalories))).toEqual(
-      new Set([recommendations[0].maintenanceCalories]),
-    );
-    expect(new Set(recommendations.map((item) => item.calorieTarget))).toEqual(
-      new Set([recommendations[0].calorieTarget]),
-    );
+    for (let d = 1; d < 8; d += 1) {
+      expect(recommendations[d].maintenanceCalories).toBeGreaterThan(recommendations[d - 1].maintenanceCalories);
+    }
+    const perDay = recommendations[7].maintenanceCalories - recommendations[0].maintenanceCalories;
+    expect(perDay).toBeCloseTo(4.5 * BASE.weightKg, -1);
     expect(recommendations[7].workoutsTarget).toBe(7);
+  });
+
+  it("keeps recomposition a small deficit from a maintenance that counts training", () => {
+    const desk4 = recommendOnboardingNutrition(
+      { ...BASE, activityLevel: "sedentary", trainingDaysPerWeek: 4, primaryGoal: "recomposition" },
+      TODAY,
+    );
+    expect(desk4.calorieTarget).toBe(Math.round(desk4.maintenanceCalories * 0.95));
+    expect(desk4.proteinGoalG).toBe(Math.min(220, Math.round(BASE.weightKg * 2)));
   });
 
   it("derives the goal-adjusted target from returned maintenance", () => {

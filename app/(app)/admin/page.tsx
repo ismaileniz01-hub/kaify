@@ -126,9 +126,14 @@ export default function AdminHubPage() {
             <h1 className="text-2xl font-bold">{t("admin.hub.title")}</h1>
             <p className="mt-1 text-sm text-zinc-500">{t("admin.hub.ops_subtitle")}</p>
           </div>
-          <Link href="/settings" className="text-sm text-purple-400 hover:text-purple-300">
-            {t("admin.hub.back")}
-          </Link>
+          <div className="flex flex-col items-end gap-1">
+            <Link href="/settings" className="text-sm text-purple-400 hover:text-purple-300">
+              {t("admin.hub.back")}
+            </Link>
+            <Link href="/admin/coach-eval" className="text-sm text-emerald-400 hover:text-emerald-300">
+              {t("admin.coach_eval.link")}
+            </Link>
+          </div>
         </header>
 
         <div className="mt-6 flex gap-2 rounded-xl border border-white/10 bg-white/[0.03] p-1">

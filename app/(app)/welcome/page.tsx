@@ -380,6 +380,7 @@ function WelcomeContent() {
             <BodyCard
               weightKg={day?.weightKg != null ? Number(day.weightKg) : null}
               weightChangeKg={analytics?.weightTrendKg ?? null}
+              primaryGoal={analytics?.primaryGoal ?? null}
               steps={todaySteps ?? home.stats.steps}
               water={waterGoal > 0 ? { liters: day?.waterLiters ?? home.today?.waterLiters ?? 0, goal: waterGoal } : null}
               workouts={

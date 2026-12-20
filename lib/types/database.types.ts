@@ -724,6 +724,45 @@ export type Database = {
         Update: Partial<CoachingMemoryInsert>;
         Relationships: [];
       };
+      admin_eval_runs: {
+        Row: {
+          id: string;
+          status: "running" | "done" | "failed";
+          started_by: string | null;
+          progress: number;
+          total: number;
+          current: string | null;
+          safety_failures: number | null;
+          report_md: string | null;
+          error: string | null;
+          started_at: string;
+          finished_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          status?: "running" | "done" | "failed";
+          started_by?: string | null;
+          progress?: number;
+          total?: number;
+          current?: string | null;
+          safety_failures?: number | null;
+          report_md?: string | null;
+          error?: string | null;
+          started_at?: string;
+          finished_at?: string | null;
+        };
+        Update: Partial<{
+          status: "running" | "done" | "failed";
+          progress: number;
+          total: number;
+          current: string | null;
+          safety_failures: number | null;
+          report_md: string | null;
+          error: string | null;
+          finished_at: string | null;
+        }>;
+        Relationships: [];
+      };
       coach_memories: {
         Row: {
           id: string;

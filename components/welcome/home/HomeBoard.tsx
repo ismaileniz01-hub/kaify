@@ -1,5 +1,7 @@
 "use client";
 
+import { weightTrendTone } from "@/lib/analytics/weight-trend-tone";
+import type { PrimaryGoal } from "@/lib/validations/goals.schema";
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { BarChart3, ChevronRight, Flame, PersonStanding } from "lucide-react";
@@ -683,12 +685,14 @@ type BodyRow = { key: string; label: string; value: ReactNode; share?: number | 
 export function BodyCard({
   weightKg,
   weightChangeKg,
+  primaryGoal,
   steps,
   water,
   workouts,
 }: {
   weightKg: number | null;
   weightChangeKg: number | null;
+  primaryGoal?: PrimaryGoal | null;
   steps: number | null;
   water: { liters: number; goal: number } | null;
   workouts: { done: number; target: number } | null;
@@ -711,7 +715,10 @@ export function BodyCard({
             <span className="hb-num">{one(weightKg * factor)}</span>
             <small>{unitLabel}</small>
             {change != null ? (
-              <span className="hb-delta" data-tone={change === 0 ? "flat" : change < 0 ? "good" : "warn"}>
+              <span
+                className="hb-delta"
+                data-tone={change === 0 ? "flat" : weightTrendTone(change, primaryGoal).replace("muted", "flat")}
+              >
                 {change === 0 ? "±0" : `${change > 0 ? "+" : "−"}${one(Math.abs(change))}`}
               </span>
             ) : null}

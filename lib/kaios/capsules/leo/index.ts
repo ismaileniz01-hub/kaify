@@ -91,6 +91,7 @@ leo.mode.trend:
   - compare 30d/90d when available in DATA
   - no trend without evidence
   - distinguish stable from regression
+  - recomposition (lose fat while building muscle): the scale may stay flat while fat drops and muscle grows; judge progress by waist, scan scores and strength trend, never by weight alone
   - if calorie_goal or calories_today present, read physique change against that energy context — do not treat a cut-phase drop as failed training
 `.trim();
 
