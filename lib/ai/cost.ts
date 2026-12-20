@@ -109,16 +109,20 @@ export function estimateCostMicroUsd(
 
 /**
  * Chat allowance. Plan limits are counted in allowance tokens, each worth a
- * fixed amount of real spend: $0.07 per million. A coach message reads about
+ * fixed amount of real spend: $0.06 per million. A coach message reads about
  * 8,000 tokens (prompt, history, context, reply) and costs about $0.0004 to
  * $0.0012, cached or not, so on average a token of allowance is about one
- * token the coach really reads. Limits a month: Essential 10M ($0.70),
- * Pro 25M ($1.75), Premium Max 40M ($2.80), trial 2M ($0.14). A call uses
- * allowance by what it costs, so cache reads use a tenth of fresh input.
+ * token the coach really reads. A call uses allowance by what it costs, so
+ * cache reads use a tenth of fresh input.
+ *
+ * Limits a month and the most chat can cost: Essential 10M ($0.60), Pro 25M
+ * ($1.50), Premium Max 40M ($2.40), trial 2M ($0.12). The budget per
+ * Essential user is $0.70; the $0.10 left covers what the allowance does not
+ * count (memory summaries, photo comments, estimate error).
  */
 export function allowanceUsdPer1M(): number {
-  const rate = envRate("AI_ALLOWANCE_USD_PER_1M_TOKENS", 0.07);
-  return rate > 0 ? rate : 0.07;
+  const rate = envRate("AI_ALLOWANCE_USD_PER_1M_TOKENS", 0.06);
+  return rate > 0 ? rate : 0.06;
 }
 
 /** Allowance tokens one call uses: its estimated cost at allowanceUsdPer1M. */
