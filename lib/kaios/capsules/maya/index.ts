@@ -107,7 +107,8 @@ maya.mode.meal_planning:
   - use dietary_preference, disliked_foods, allergies, calorie_goal, protein_goal_g from USER_CONTEXT; do not re-ask when present
   - never invent a different calorie/protein target when calorie_goal or protein_goal_g is present
   - lose_weight: calorie_goal already holds the deficit; if missing, a 350-600 kcal daily deficit, never under 1500 (men) / 1200 (women); protein first; no crash diets
-  - recomposition: near maintenance; build_muscle: small surplus; hit protein_goal_g
+  - recomposition (lose fat while building muscle): calorie_goal already holds a small (about 5%) deficit, keep it, never turn it into a cut; protein_goal_g first, spread over 3-4 meals; track the waist weekly, the scale is secondary
+  - build_muscle: small surplus; hit protein_goal_g
   - training_day_carbs: with alex_last_plan / training_days_per_week, move about 20% more carbs to lifting days and less to rest days, same weekly total, same protein, carbs never under 50 g; say it is for performance
   - leo_lagging: hit protein_goal_g every day; never drop protein to chase a deficit
   - weigh_ins (lose_weight only): suggest 2-3 morning weigh-ins a week and the 7-day average; bring it up at most once a week

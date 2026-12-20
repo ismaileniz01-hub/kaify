@@ -59,6 +59,12 @@ const LIFESTYLE_MULTIPLIER: Record<ActivityLevel, number> = {
  * lose_weight is replaced by the fixed-range deficit below; its multiplier only
  * marks it as a deficit goal.
  */
+/**
+ * Planned training, averaged over the week: about 4.5 kcal per kg of body
+ * weight per session (~360 kcal at 80 kg) on top of the lifestyle estimate.
+ */
+export const TRAINING_KCAL_PER_KG_SESSION = 4.5;
+
 const GOAL_MULTIPLIER: Record<PrimaryGoal, number> = {
   lose_weight: 0.8,
   build_muscle: 1.1,
@@ -103,7 +109,8 @@ export const UNDERWEIGHT_BMI = 18.5;
 const PROTEIN_G_PER_KG: Record<PrimaryGoal, number> = {
   lose_weight: 1.8,
   build_muscle: 1.8,
-  recomposition: 1.8,
+  // Losing fat while building muscle needs the top of the 1.6-2.2 range.
+  recomposition: 2.0,
   stay_fit: 1.4,
   endurance: 1.4,
 };
@@ -136,7 +143,7 @@ export function macroGoalsFor(
   return { proteinGoalG: protein, carbsGoalG: carbs, fatGoalG: fat };
 }
 
-function ageOnDate(birthDate: string, asOfDate: Date): number {
+export function ageOnDate(birthDate: string, asOfDate: Date): number {
   const [year, month, day] = birthDate.split("-").map(Number);
   let age = asOfDate.getUTCFullYear() - year;
   const beforeBirthday =
@@ -164,7 +171,13 @@ export function recommendOnboardingNutrition(
     ONBOARDING_CALORIE_MAX,
     Math.max(
       ONBOARDING_CALORIE_MIN,
-      Math.round(bmr * LIFESTYLE_MULTIPLIER[input.activityLevel]),
+      Math.round(
+        bmr * LIFESTYLE_MULTIPLIER[input.activityLevel] +
+          (Math.max(0, Math.min(7, input.trainingDaysPerWeek)) *
+            TRAINING_KCAL_PER_KG_SESSION *
+            input.weightKg) /
+            7,
+      ),
     ),
   );
   const multiplier = GOAL_MULTIPLIER[input.primaryGoal];

@@ -12,13 +12,17 @@
  * 2026-12-12 (K-120): +1 file for gem-purchase.service.ts, which credits
  * App Store / Google Play gem packs through service-role-only RPCs; the call
  * count stays, as market.service.ts now shares one call site.
+ *
+ * 2026-12-20: +1 file and +1 call for coach-eval-runs.service.ts, which reads
+ * and writes admin_eval_runs, a service-role-only table for the admin coach
+ * eval page.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const MAX_FILES = 67;
-const MAX_CALLS = 135;
+const MAX_FILES = 68;
+const MAX_CALLS = 136;
 const ROOT = process.cwd();
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

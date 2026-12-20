@@ -30,7 +30,12 @@ import {
   localDateKeysEnding,
   sumWeekWorkouts,
 } from "@/lib/analytics/hydrate-today";
-import { recommendOnboardingNutrition } from "@/lib/nutrition/onboarding-recommendation";
+import {
+  ADULT_AGE,
+  ageOnDate,
+  macroGoalsFor,
+  recommendOnboardingNutrition,
+} from "@/lib/nutrition/onboarding-recommendation";
 import {
   ACTIVITY_LEVELS,
   GENDERS,
@@ -102,6 +107,8 @@ export type AnalyticsBundleDTO = {
    */
   monthHistory?: CalorieDayDTO[];
   weightTrendKg: number | null;
+  /** The user's primary goal, so the UI can tell whether a weight change is good news. */
+  primaryGoal?: PrimaryGoal | null;
   weeklyScore: WeeklyFitnessScoreDTO;
   weekWorkoutsCompleted: number;
 };
@@ -494,6 +501,9 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
     calorieHistory,
     monthHistory,
     weightTrendKg,
+    primaryGoal: PRIMARY_GOALS.includes(nutritionProfile?.primaryGoal as PrimaryGoal)
+      ? (nutritionProfile!.primaryGoal as PrimaryGoal)
+      : null,
     weeklyScore,
     weekWorkoutsCompleted,
   };
@@ -533,15 +543,93 @@ export async function patchAnalyticsDaily(
 }
 
 /** User-authored daily targets (calorie / workouts / water). */
+export type GoalRetarget = {
+  calorieGoal: number;
+  proteinGoalG: number;
+  carbsGoalG: number;
+  fatGoalG: number;
+};
+
+/**
+ * When the primary goal changes, the calorie and macro targets must follow it
+ * (a build_muscle surplus must not stay on after a switch to recomposition).
+ * If the user left the calorie field as it was, both are recomputed from the
+ * profile for the new goal; if they typed their own calories, only the macros
+ * follow. Null when the goal is unchanged or the profile is incomplete.
+ */
+export async function retargetForGoalChange(
+  userId: string,
+  nextGoal: PrimaryGoal,
+  submittedCalorieGoal: number | undefined,
+): Promise<GoalRetarget | null> {
+  const profile = await readNutritionRecommendationProfile(createAnalyticsAdminReadClient(), userId);
+  if (!profile || profile.primaryGoal === nextGoal) return null;
+  const timezone = await resolveUserTimezone(userId);
+  const asOf = new Date(`${localTodayDate(timezone)}T12:00:00.000Z`);
+  const current = await getTodayNutritionSnapshot(userId);
+  return goalRetarget(profile, nextGoal, Number(current.calorieGoal), submittedCalorieGoal, asOf);
+}
+
+/** Pure part of retargetForGoalChange. */
+export function goalRetarget(
+  profile: NonNullable<Awaited<ReturnType<typeof readNutritionRecommendationProfile>>>,
+  nextGoal: PrimaryGoal,
+  currentCalorieGoal: number,
+  submittedCalorieGoal: number | undefined,
+  asOf: Date,
+): GoalRetarget | null {
+  if (profile.primaryGoal === nextGoal) return null;
+  if (
+    !profile.birthDate ||
+    profile.heightCm == null ||
+    profile.weightKg == null ||
+    !GENDERS.includes(profile.gender as Gender) ||
+    !ACTIVITY_LEVELS.includes(profile.activityLevel as ActivityLevel)
+  ) {
+    return null;
+  }
+  if (submittedCalorieGoal !== undefined && submittedCalorieGoal !== currentCalorieGoal) {
+    const minor = ageOnDate(profile.birthDate, asOf) < ADULT_AGE;
+    return {
+      calorieGoal: submittedCalorieGoal,
+      ...macroGoalsFor(submittedCalorieGoal, Number(profile.weightKg), nextGoal, { minor }),
+    };
+  }
+  const rec = recommendOnboardingNutrition(
+    {
+      gender: profile.gender as Gender,
+      birthDate: profile.birthDate,
+      heightCm: Number(profile.heightCm),
+      weightKg: Number(profile.weightKg),
+      activityLevel: profile.activityLevel as ActivityLevel,
+      trainingDaysPerWeek: Number(profile.trainingDaysPerWeek) || 0,
+      primaryGoal: nextGoal,
+    },
+    asOf,
+  );
+  return {
+    calorieGoal: rec.calorieTarget,
+    proteinGoalG: rec.proteinGoalG,
+    carbsGoalG: rec.carbsGoalG,
+    fatGoalG: rec.fatGoalG,
+  };
+}
+
 export async function saveUserGoals(
   userId: string,
   goals: {
     calorieGoal?: number;
     workoutsTarget?: number;
     waterGoalLiters?: number;
+    proteinGoalG?: number;
+    carbsGoalG?: number;
+    fatGoalG?: number;
   },
 ): Promise<AnalyticsDailyDTO> {
   await patchAnalyticsDaily(userId, {
+    ...(goals.proteinGoalG !== undefined ? { proteinGoalG: goals.proteinGoalG } : {}),
+    ...(goals.carbsGoalG !== undefined ? { carbsGoalG: goals.carbsGoalG } : {}),
+    ...(goals.fatGoalG !== undefined ? { fatGoalG: goals.fatGoalG } : {}),
     ...(goals.calorieGoal !== undefined
       ? { calorieGoal: goals.calorieGoal }
       : {}),

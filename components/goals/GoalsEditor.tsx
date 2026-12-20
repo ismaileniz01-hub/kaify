@@ -68,10 +68,12 @@ export function GoalsEditor({ initial, onSaved, onCancel }: Props) {
         workoutsTarget: workoutsNum,
         waterGoalLiters: waterNum,
       };
-      await apiPatch("/api/analytics/goals", payload);
+      const res = await apiPatch<{ today?: { calorieGoal?: number | null } }>("/api/analytics/goals", payload);
+      // A changed goal can bring a new calorie target from the server.
+      const savedCalories = Number(res?.today?.calorieGoal);
       onSaved({
         primaryGoal: primaryGoal || null,
-        calorieGoal: calorieNum,
+        calorieGoal: Number.isFinite(savedCalories) && savedCalories > 0 ? savedCalories : calorieNum,
         workoutsTarget: workoutsNum,
         waterGoalLiters: waterNum,
       });

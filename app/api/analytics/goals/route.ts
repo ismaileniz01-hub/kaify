@@ -1,7 +1,7 @@
 import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { logger } from "@/lib/logger";
-import { saveUserGoals } from "@/lib/services/analytics.service";
+import { retargetForGoalChange, saveUserGoals } from "@/lib/services/analytics.service";
 import { upsertUserSettings } from "@/lib/services/settings.service";
 import {
   goalsPatchSchema,
@@ -30,10 +30,23 @@ export const PATCH = defineRoute(
     const { primaryGoal, calorieGoal, workoutsTarget, waterGoalLiters } =
       parsed.data;
 
+    // A new goal brings its own calorie and macro targets (see the service).
+    const retarget = primaryGoal
+      ? await retargetForGoalChange(user.id, primaryGoal, calorieGoal).catch((error) => {
+          logger.warn("[analytics/goals] retarget skipped", {
+            error: error instanceof Error ? error.message : "unknown",
+          });
+          return null;
+        })
+      : null;
+
     const today = await saveUserGoals(user.id, {
-      calorieGoal,
+      calorieGoal: retarget?.calorieGoal ?? calorieGoal,
       workoutsTarget,
       waterGoalLiters,
+      ...(retarget
+        ? { proteinGoalG: retarget.proteinGoalG, carbsGoalG: retarget.carbsGoalG, fatGoalG: retarget.fatGoalG }
+        : {}),
     });
 
     let primary: PrimaryGoal | null = primaryGoal ?? null;

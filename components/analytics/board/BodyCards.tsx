@@ -1,5 +1,6 @@
 "use client";
 
+import { weightTrendTone } from "@/lib/analytics/weight-trend-tone";
 import type { CSSProperties, ReactNode } from "react";
 import { Activity, Utensils } from "lucide-react";
 import { Figure } from "@/components/app-ui/Figure";
@@ -77,7 +78,7 @@ export function BodyCard({ data }: { data: AnalyticsBundleDTO | null }) {
   const trend = data?.weightTrendKg ?? null;
   const change = trend == null ? null : trend * factor;
   const scans = data?.weeklyScore.bodyScansCount ?? 0;
-  const tone = change == null || change === 0 ? "muted" : change < 0 ? "good" : "warn";
+  const tone = weightTrendTone(change, data?.primaryGoal);
 
   return (
     <section
