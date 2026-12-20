@@ -1960,5 +1960,18 @@
   "analytics.avg": "Μέσος όρος",
   "analytics.vs_last_week": "▲ {percent}% έναντι της προηγούμενης εβδομάδας",
   "analytics.vs_last_month": "▲ {percent}% έναντι του προηγούμενου μήνα",
-  "analytics.vs_last_quarter": "▲ {percent}% έναντι του τελευταίου τριμήνου"
+  "analytics.vs_last_quarter": "▲ {percent}% έναντι του τελευταίου τριμήνου",
+  "onboarding.training_history": "Πόσο καιρό προπονείσαι;",
+  "onboarding.training_history.none": "Δεν έχω ξεκινήσει ακόμα",
+  "onboarding.training_history.under_1y": "Λιγότερο από 1 χρόνο",
+  "onboarding.training_history.1_3y": "1–3 χρόνια",
+  "onboarding.training_history.3_5y": "3–5 χρόνια",
+  "onboarding.training_history.over_5y": "Πάνω από 5 χρόνια",
+  "signup.wizard.goal.desc.lose_weight": "Πρώτα το λίπος: σταθερό θερμιδικό έλλειμμα, πολλή πρωτεΐνη, βαριά βάρη για να κρατήσεις μυ.",
+  "signup.wizard.goal.desc.build_muscle": "Μικρό θερμιδικό πλεόνασμα, πολλή πρωτεΐνη και προοδευτική προπόνηση για μυϊκή μάζα.",
+  "signup.wizard.goal.desc.recomposition": "Μικρό έλλειμμα με πολλή πρωτεΐνη: χάνεις λίπος ενώ χτίζεις μυ.",
+  "signup.wizard.goal.desc.stay_fit": "Ισορροπημένη διατροφή, δύναμη και καρδιο για να μένεις σε φόρμα.",
+  "signup.wizard.goal.desc.endurance": "Περισσότεροι υδατάνθρακες για καύσιμο, αντοχή και υποστηρικτική δύναμη.",
+  "profile.training_section": "Προπόνηση και διατροφή",
+  "profile.targets_updated": "Αποθηκεύτηκε. Οι στόχοι θερμίδων και μακροθρεπτικών ενημερώθηκαν."
 }

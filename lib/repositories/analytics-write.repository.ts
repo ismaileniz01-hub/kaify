@@ -3,7 +3,8 @@ import { ApiError } from "@/lib/api/errors";
 import { sanitizeAnalyticsPatch, sanitizeMealMacros } from "@/lib/analytics/bounds";
 import { logger } from "@/lib/logger";
 import { invalidateUserReadCaches } from "@/lib/cache/invalidate";
-import type { Json } from "@/lib/types/database.types";
+import type { Database, Json } from "@/lib/types/database.types";
+import { writeProfileWithLegacyMirror } from "@/lib/services/profile-legacy-write";
 
 export async function writeAnalyticsDailyPatch(
   userId: string,
@@ -127,4 +128,23 @@ export async function writeHealthStepsBatch(
 
 export async function invalidateAnalyticsUserCache(userId: string): Promise<void> {
   await invalidateUserReadCaches(userId);
+}
+
+/**
+ * Sets profiles.weight_kg (and the legacy mirror where it exists) from a
+ * logged weight. Used by the analytics service's weight sync.
+ */
+export async function writeProfileWeight(userId: string, weightKg: number): Promise<boolean> {
+  const admin = createAdminSupabaseClient();
+  const { error } = await writeProfileWithLegacyMirror({ weight_kg: weightKg }, (payload) =>
+    admin
+      .from("profiles")
+      .update(payload as Database["public"]["Tables"]["profiles"]["Update"])
+      .eq("id", userId),
+  );
+  if (error) {
+    logger.warn("[analytics-write] profile weight not synced", { error: error.message ?? "" });
+    return false;
+  }
+  return true;
 }

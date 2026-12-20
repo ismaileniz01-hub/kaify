@@ -669,3 +669,49 @@ ul { padding-left: 20px; color: #d4d4d8; line-height: 1.8; }
 }
 .native-kai-panel .login-otp-panel { margin: 0; max-width: none; gap: 0.8rem; }
 .native-kai-panel .login-otp-heading h2 { font-size: 1.25rem; }
+
+/* Returning member, cold start: the intro's backdrop until kaifyai.org takes over. */
+.native-arrival {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(70vw 45vh at 50% 50%, rgb(124 58 237 / 0.26), transparent 70%),
+    radial-gradient(120vw 80vh at 50% 50%, rgb(30 20 60 / 0.6), transparent 80%),
+    #07060b;
+}
+
+.native-arrival__ring {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  animation: native-arrival-spin 2.4s linear infinite;
+}
+
+.native-arrival__ring i {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  opacity: 0;
+  animation: native-arrival-in 420ms ease-out forwards;
+}
+
+.native-arrival__ring i[data-coach="alex"] { left: 0; top: 0; background: #ff5c61; box-shadow: 0 0 14px #ff5c61; }
+.native-arrival__ring i[data-coach="maya"] { left: 100%; top: 0; background: #3ddc97; box-shadow: 0 0 14px #3ddc97; animation-delay: 60ms; }
+.native-arrival__ring i[data-coach="leo"] { left: 0; top: 100%; background: #5aa9ff; box-shadow: 0 0 14px #5aa9ff; animation-delay: 120ms; }
+.native-arrival__ring i[data-coach="kai"] { left: 100%; top: 100%; background: #a98bff; box-shadow: 0 0 14px #a98bff; animation-delay: 180ms; }
+
+@keyframes native-arrival-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes native-arrival-in {
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .native-arrival__ring { animation: none; }
+}

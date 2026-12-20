@@ -1960,5 +1960,18 @@
   "analytics.avg": "औसत",
   "analytics.vs_last_week": "▲ {percent}% बनाम पिछले सप्ताह",
   "analytics.vs_last_month": "▲ {percent}% बनाम पिछले महीने",
-  "analytics.vs_last_quarter": "▲ {percent}% बनाम पिछली तिमाही"
+  "analytics.vs_last_quarter": "▲ {percent}% बनाम पिछली तिमाही",
+  "onboarding.training_history": "आप कब से ट्रेनिंग कर रहे हैं?",
+  "onboarding.training_history.none": "अभी शुरू नहीं किया",
+  "onboarding.training_history.under_1y": "1 साल से कम",
+  "onboarding.training_history.1_3y": "1–3 साल",
+  "onboarding.training_history.3_5y": "3–5 साल",
+  "onboarding.training_history.over_5y": "5 साल से ज़्यादा",
+  "signup.wizard.goal.desc.lose_weight": "पहले फैट: लगातार कैलोरी की कमी, ज़्यादा प्रोटीन, मसल बचाने के लिए भारी ट्रेनिंग।",
+  "signup.wizard.goal.desc.build_muscle": "थोड़ी ज़्यादा कैलोरी, ज़्यादा प्रोटीन और मसल के लिए बढ़ती ट्रेनिंग।",
+  "signup.wizard.goal.desc.recomposition": "थोड़ी कमी और ज़्यादा प्रोटीन: फैट घटाएँ, मसल बनाएँ।",
+  "signup.wizard.goal.desc.stay_fit": "फ़िट रहने के लिए संतुलित खाना, स्ट्रेंथ और कार्डियो।",
+  "signup.wizard.goal.desc.endurance": "ईंधन के लिए ज़्यादा कार्ब्स, एंड्योरेंस और सहायक स्ट्रेंथ।",
+  "profile.training_section": "ट्रेनिंग और पोषण",
+  "profile.targets_updated": "सेव हो गया। आपके कैलोरी और मैक्रो लक्ष्य अपडेट हो गए।"
 }

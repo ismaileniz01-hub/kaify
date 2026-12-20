@@ -1960,5 +1960,18 @@
   "analytics.avg": "Mesatar",
   "analytics.vs_last_week": "▲ {percent}% kundrejt javës së kaluar",
   "analytics.vs_last_month": "▲ {percent}% kundrejt muajit të kaluar",
-  "analytics.vs_last_quarter": "▲ {percent}% kundrejt tremujorit të fundit"
+  "analytics.vs_last_quarter": "▲ {percent}% kundrejt tremujorit të fundit",
+  "onboarding.training_history": "Sa kohë ke që stërvitesh?",
+  "onboarding.training_history.none": "Ende nuk kam filluar",
+  "onboarding.training_history.under_1y": "Më pak se 1 vit",
+  "onboarding.training_history.1_3y": "1–3 vjet",
+  "onboarding.training_history.3_5y": "3–5 vjet",
+  "onboarding.training_history.over_5y": "Mbi 5 vjet",
+  "signup.wizard.goal.desc.lose_weight": "Fillimisht dhjami: deficit i qëndrueshëm kalorish, shumë proteina, stërvitje e rëndë për të ruajtur muskujt.",
+  "signup.wizard.goal.desc.build_muscle": "Tepricë e vogël kalorish, shumë proteina dhe stërvitje progresive për muskuj.",
+  "signup.wizard.goal.desc.recomposition": "Deficit i vogël me shumë proteina: humb dhjamë ndërsa ndërton muskuj.",
+  "signup.wizard.goal.desc.stay_fit": "Ushqim i balancuar, forcë dhe kardio për të qëndruar në formë.",
+  "signup.wizard.goal.desc.endurance": "Më shumë karbohidrate si karburant, qëndrueshmëri dhe forcë mbështetëse.",
+  "profile.training_section": "Stërvitja dhe ushqyerja",
+  "profile.targets_updated": "U ruajt. Objektivat e kalorive dhe makrove u përditësuan."
 }

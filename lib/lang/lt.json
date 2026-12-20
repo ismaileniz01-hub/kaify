@@ -1960,5 +1960,18 @@
   "analytics.avg": "Vid.",
   "analytics.vs_last_week": "▲ {percent}%, palyginti su praėjusią savaitę",
   "analytics.vs_last_month": "▲ {percent}%, palyginti su praėjusiu mėn",
-  "analytics.vs_last_quarter": "▲ {percent}%, palyginti su praėjusiu ketvirčiu"
+  "analytics.vs_last_quarter": "▲ {percent}%, palyginti su praėjusiu ketvirčiu",
+  "onboarding.training_history": "Kiek laiko sportuoji?",
+  "onboarding.training_history.none": "Dar nepradėjau",
+  "onboarding.training_history.under_1y": "Mažiau nei 1 metai",
+  "onboarding.training_history.1_3y": "1–3 metai",
+  "onboarding.training_history.3_5y": "3–5 metai",
+  "onboarding.training_history.over_5y": "Daugiau nei 5 metai",
+  "signup.wizard.goal.desc.lose_weight": "Pirmiausia riebalai: pastovus kalorijų deficitas, daug baltymų, sunkios treniruotės raumenims išlaikyti.",
+  "signup.wizard.goal.desc.build_muscle": "Nedidelis kalorijų perteklius, daug baltymų ir progresyvios treniruotės raumenims.",
+  "signup.wizard.goal.desc.recomposition": "Nedidelis deficitas ir daug baltymų: degink riebalus ir augink raumenis.",
+  "signup.wizard.goal.desc.stay_fit": "Subalansuota mityba, jėga ir kardio, kad išliktum formoje.",
+  "signup.wizard.goal.desc.endurance": "Daugiau angliavandenių kurui, ištvermė ir palaikomoji jėga.",
+  "profile.training_section": "Treniruotės ir mityba",
+  "profile.targets_updated": "Išsaugota. Kalorijų ir makro tikslai atnaujinti."
 }

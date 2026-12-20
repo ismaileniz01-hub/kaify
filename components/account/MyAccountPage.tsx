@@ -29,6 +29,7 @@ import { LandingNav } from "@/components/landing/LandingNav";
 import { LandingFooter } from "@/components/landing/LandingFooter";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { InlineAlert } from "@/components/InlineAlert";
+import { TrainingSetupSection } from "@/components/account/TrainingSetupSection";
 import { HealthNotesSection } from "@/components/account/HealthNotesSection";
 import { formatTierLabel } from "@/lib/billing/tier-labels";
 import { hasPaidPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
@@ -475,6 +476,8 @@ export function MyAccountPage() {
                     </div>
                   ))}
                 </div>
+
+                <TrainingSetupSection />
 
                 <HealthNotesSection />
 

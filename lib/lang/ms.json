@@ -1960,5 +1960,18 @@
   "analytics.avg": "Purata",
   "analytics.vs_last_week": "▲ {percent}% berbanding minggu lepas",
   "analytics.vs_last_month": "▲ {percent}% berbanding bulan lepas",
-  "analytics.vs_last_quarter": "▲ {percent}% berbanding suku lepas"
+  "analytics.vs_last_quarter": "▲ {percent}% berbanding suku lepas",
+  "onboarding.training_history": "Sudah berapa lama anda berlatih?",
+  "onboarding.training_history.none": "Saya belum bermula",
+  "onboarding.training_history.under_1y": "Kurang daripada 1 tahun",
+  "onboarding.training_history.1_3y": "1–3 tahun",
+  "onboarding.training_history.3_5y": "3–5 tahun",
+  "onboarding.training_history.over_5y": "Lebih daripada 5 tahun",
+  "signup.wizard.goal.desc.lose_weight": "Lemak dahulu: defisit kalori yang stabil, protein tinggi, latihan berat untuk mengekalkan otot.",
+  "signup.wizard.goal.desc.build_muscle": "Lebihan kalori kecil, protein tinggi dan latihan progresif untuk otot.",
+  "signup.wizard.goal.desc.recomposition": "Defisit kecil dengan protein tinggi: bakar lemak sambil membina otot.",
+  "signup.wizard.goal.desc.stay_fit": "Pemakanan seimbang dengan latihan kekuatan dan kardio untuk kekal cergas.",
+  "signup.wizard.goal.desc.endurance": "Lebih banyak karbohidrat sebagai bahan api, ketahanan dan kekuatan sokongan.",
+  "profile.training_section": "Latihan dan pemakanan",
+  "profile.targets_updated": "Disimpan. Sasaran kalori dan makro anda telah dikemas kini."
 }

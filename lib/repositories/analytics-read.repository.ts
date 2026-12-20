@@ -225,13 +225,14 @@ export async function readNutritionRecommendationProfile(
   weightKg: number | null;
   activityLevel: string | null;
   trainingDaysPerWeek: number | null;
+  experienceLevel?: string | null;
   primaryGoal: string | null;
 } | null> {
   const [profile, settings] = await Promise.all([
     client
       .from("profiles")
       .select(
-        "gender, birth_date, height_cm, weight_kg, activity_level, training_days_per_week",
+        "gender, birth_date, height_cm, weight_kg, activity_level, training_days_per_week, experience_level",
       )
       .eq("id", userId)
       .maybeSingle(),
@@ -251,6 +252,7 @@ export async function readNutritionRecommendationProfile(
     weightKg: profile.data.weight_kg,
     activityLevel: profile.data.activity_level,
     trainingDaysPerWeek: profile.data.training_days_per_week,
+    experienceLevel: profile.data.experience_level ?? null,
     primaryGoal: settings.data?.primary_goal ?? null,
   };
 }

@@ -1960,5 +1960,18 @@
   "analytics.avg": "میانگین",
   "analytics.vs_last_week": "▲ {percent}% در مقایسه با هفته گذشته",
   "analytics.vs_last_month": "▲ {percent}% در مقایسه با ماه گذشته",
-  "analytics.vs_last_quarter": "▲ {percent}% در مقایسه با سه ماهه گذشته"
+  "analytics.vs_last_quarter": "▲ {percent}% در مقایسه با سه ماهه گذشته",
+  "onboarding.training_history": "چند وقت است تمرین می‌کنی؟",
+  "onboarding.training_history.none": "هنوز شروع نکرده‌ام",
+  "onboarding.training_history.under_1y": "کمتر از ۱ سال",
+  "onboarding.training_history.1_3y": "۱ تا ۳ سال",
+  "onboarding.training_history.3_5y": "۳ تا ۵ سال",
+  "onboarding.training_history.over_5y": "بیش از ۵ سال",
+  "signup.wizard.goal.desc.lose_weight": "اول چربی: کسری کالری ثابت، پروتئین بالا و تمرین سنگین برای حفظ عضله.",
+  "signup.wizard.goal.desc.build_muscle": "مازاد کالری کم، پروتئین بالا و تمرین پیش‌رونده برای عضله.",
+  "signup.wizard.goal.desc.recomposition": "کسری کم با پروتئین بالا: چربی بسوزان و عضله بساز.",
+  "signup.wizard.goal.desc.stay_fit": "تغذیه متعادل با قدرتی و هوازی برای ماندن در فرم.",
+  "signup.wizard.goal.desc.endurance": "کربوهیدرات بیشتر به‌عنوان سوخت، استقامت و قدرت کمکی.",
+  "profile.training_section": "تمرین و تغذیه",
+  "profile.targets_updated": "ذخیره شد. اهداف کالری و درشت‌مغذی‌ها به‌روز شد."
 }

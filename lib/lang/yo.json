@@ -1960,5 +1960,18 @@
   "analytics.avg": "Apapọ",
   "analytics.vs_last_week": "▲ {percent}% la ọsẹ to kọja",
   "analytics.vs_last_month": "▲ {percent}% la osu to koja",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. mẹẹdogun to koja"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. mẹẹdogun to koja",
+  "onboarding.training_history": "Ìgbà wo ni o ti ń ṣe eré ìdárayá?",
+  "onboarding.training_history.none": "Mi ò tíì bẹ̀rẹ̀",
+  "onboarding.training_history.under_1y": "Kò tó ọdún kan",
+  "onboarding.training_history.1_3y": "Ọdún 1–3",
+  "onboarding.training_history.3_5y": "Ọdún 3–5",
+  "onboarding.training_history.over_5y": "Ju ọdún 5 lọ",
+  "signup.wizard.goal.desc.lose_weight": "Ọ̀rá kọ́kọ́: àìtó kalori déédéé, protein púpọ̀, eré ìdárayá wúwo láti pa iṣan mọ́.",
+  "signup.wizard.goal.desc.build_muscle": "Àfikún kalori díẹ̀, protein púpọ̀ àti ìdárayá tí ń pọ̀ sí i fún iṣan.",
+  "signup.wizard.goal.desc.recomposition": "Àìtó díẹ̀ pẹ̀lú protein púpọ̀: dín ọ̀rá kù, kọ́ iṣan.",
+  "signup.wizard.goal.desc.stay_fit": "Oúnjẹ tó dọ́gba pẹ̀lú agbára àti cardio láti wà ní ìlera.",
+  "signup.wizard.goal.desc.endurance": "Carbohydrate púpọ̀ sí i fún agbára, ìfaradà àti agbára àtìlẹ́yìn.",
+  "profile.training_section": "Ìdárayá àti oúnjẹ",
+  "profile.targets_updated": "A ti fi pamọ́. A ti ṣe àtúnṣe àwọn àfojúsùn kalori àti macro rẹ."
 }

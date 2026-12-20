@@ -1960,5 +1960,18 @@
   "analytics.avg": "Moy.",
   "analytics.vs_last_week": "▲ {percent}% par rapport à la semaine dernière",
   "analytics.vs_last_month": "▲ {percent}% par rapport au mois dernier",
-  "analytics.vs_last_quarter": "▲ {percent}% par rapport au dernier trimestre"
+  "analytics.vs_last_quarter": "▲ {percent}% par rapport au dernier trimestre",
+  "onboarding.training_history": "Depuis combien de temps t'entraînes-tu ?",
+  "onboarding.training_history.none": "Je n'ai pas encore commencé",
+  "onboarding.training_history.under_1y": "Moins d'1 an",
+  "onboarding.training_history.1_3y": "1 à 3 ans",
+  "onboarding.training_history.3_5y": "3 à 5 ans",
+  "onboarding.training_history.over_5y": "Plus de 5 ans",
+  "signup.wizard.goal.desc.lose_weight": "La graisse d'abord : déficit calorique régulier, beaucoup de protéines, charges lourdes pour garder le muscle.",
+  "signup.wizard.goal.desc.build_muscle": "Léger surplus calorique, beaucoup de protéines et progression pour le muscle.",
+  "signup.wizard.goal.desc.recomposition": "Petit déficit, beaucoup de protéines : perdre du gras en gagnant du muscle.",
+  "signup.wizard.goal.desc.stay_fit": "Alimentation équilibrée, force et cardio pour rester en forme.",
+  "signup.wizard.goal.desc.endurance": "Plus de glucides pour l'énergie, endurance et renforcement en soutien.",
+  "profile.training_section": "Entraînement et nutrition",
+  "profile.targets_updated": "Enregistré. Tes objectifs de calories et de macros ont été mis à jour."
 }

@@ -26,7 +26,7 @@ import {
 } from "./session";
 import { isLoginWithinMaxAge } from "@/lib/auth/session-max-age";
 import {
-  NativeLoginBoot,
+  NativeArrivalFrame,
   NativeLoginScreen,
   type NativeAuthStep,
 } from "./login/NativeLoginScreen";
@@ -63,6 +63,21 @@ function postNativeEvent(
   }).catch(() => undefined);
 }
 
+/**
+ * Decided before the first render, from synchronous storage only: a member
+ * who signed in recently goes straight back to kaifyai.org. Waiting on the
+ * Keychain clear first used to paint the full sign-in form for up to 1.5 s on
+ * every cold start (and then a "Preparing sign-in" spinner).
+ */
+function shouldResumeAtBoot(): boolean {
+  try {
+    const signedOut = new URLSearchParams(window.location.search).get("signed_out") === "1";
+    return !signedOut && navigator.onLine && isLoginWithinMaxAge(readNativeLoginAt());
+  } catch {
+    return false;
+  }
+}
+
 /** Thrown auth failures show device-language copy, never raw exception text. */
 function thrownAuthMessage(
   cause: unknown,
@@ -86,7 +101,8 @@ export function App() {
   const [acceptedLegal, setAcceptedLegal] = useState(false);
   const [acceptedAi, setAcceptedAi] = useState(false);
   const [profile, setProfile] = useState<NativeProfile | null>(null);
-  const [busy, setBusy] = useState(false);
+  // Resuming members see the intro's backdrop, never the sign-in form.
+  const [busy, setBusy] = useState(shouldResumeAtBoot);
   const [authBusy, setAuthBusy] = useState(false);
   const [online, setOnline] = useState(navigator.onLine);
   const [error, setError] = useState("");
@@ -152,22 +168,27 @@ export function App() {
     void (async () => {
       try {
         const signedOut = new URLSearchParams(window.location.search).get("signed_out") === "1";
+        // Sign-in is required once per SESSION_MAX_AGE_DAYS; kaifyai.org holds the
+        // live tokens and sends us back with ?signed_out=1 if they are gone.
+        // Resume first: the local token clear is only housekeeping (scope
+        // "local"), so it runs alongside the navigation instead of before it.
+        if (!signedOut && navigator.onLine && isLoginWithinMaxAge(readNativeLoginAt())) {
+          setBusy(true);
+          resumeRealKaify();
+          void clearNativeAuthStorage().catch(() => undefined);
+          return;
+        }
+        setBusy(false);
         await clearNativeAuthStorage();
         if (signedOut) {
           clearNativeLogin();
           window.history.replaceState(null, "", window.location.pathname);
           return;
         }
-        // Sign-in is required once per SESSION_MAX_AGE_DAYS; kaifyai.org holds the
-        // live tokens and sends us back with ?signed_out=1 if they are gone.
-        if (navigator.onLine && isLoginWithinMaxAge(readNativeLoginAt())) {
-          setBusy(true);
-          resumeRealKaify();
-          return;
-        }
         clearNativeLogin();
       } catch {
         // Stay on login. Never keep a boot spinner.
+        setBusy(false);
       }
     })();
 
@@ -376,7 +397,7 @@ export function App() {
   }
 
   if (busy) {
-    return <NativeLoginBoot />;
+    return <NativeArrivalFrame />;
   }
 
   return (

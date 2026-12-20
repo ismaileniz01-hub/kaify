@@ -1960,5 +1960,18 @@
   "analytics.avg": "Gem.",
   "analytics.vs_last_week": "▲ {percent}% versus vorige week",
   "analytics.vs_last_month": "▲ {percent}% versus vorige maand",
-  "analytics.vs_last_quarter": "▲ {percent}% versus vorig kwartaal"
+  "analytics.vs_last_quarter": "▲ {percent}% versus vorig kwartaal",
+  "onboarding.training_history": "Hoe lang train je al?",
+  "onboarding.training_history.none": "Ik ben nog niet begonnen",
+  "onboarding.training_history.under_1y": "Minder dan 1 jaar",
+  "onboarding.training_history.1_3y": "1–3 jaar",
+  "onboarding.training_history.3_5y": "3–5 jaar",
+  "onboarding.training_history.over_5y": "Meer dan 5 jaar",
+  "signup.wizard.goal.desc.lose_weight": "Eerst vet: een vast calorietekort, veel eiwit, zwaar trainen om spieren te behouden.",
+  "signup.wizard.goal.desc.build_muscle": "Klein calorieoverschot, veel eiwit en progressief trainen voor spiermassa.",
+  "signup.wizard.goal.desc.recomposition": "Klein tekort met veel eiwit: vet verliezen en spieren opbouwen.",
+  "signup.wizard.goal.desc.stay_fit": "Gebalanceerd eten met kracht en cardio om fit te blijven.",
+  "signup.wizard.goal.desc.endurance": "Meer koolhydraten als brandstof, duurtraining plus ondersteunende kracht.",
+  "profile.training_section": "Training en voeding",
+  "profile.targets_updated": "Opgeslagen. Je calorie- en macrodoelen zijn aangepast."
 }

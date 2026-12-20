@@ -1954,5 +1954,18 @@
   "analytics.confirm.err_invalid": "Check the numbers and try again.",
   "analytics.confirm.err_network": "No connection right now. Your answer is kept; tap Retry.",
   "analytics.pending.title": "Waiting for your yes ({count})",
-  "analytics.pending.subtitle": "Cards from your coaches that aren't in your analytics yet."
+  "analytics.pending.subtitle": "Cards from your coaches that aren't in your analytics yet.",
+  "onboarding.training_history": "How long have you been training?",
+  "onboarding.training_history.none": "I haven't started yet",
+  "onboarding.training_history.under_1y": "Less than 1 year",
+  "onboarding.training_history.1_3y": "1–3 years",
+  "onboarding.training_history.3_5y": "3–5 years",
+  "onboarding.training_history.over_5y": "More than 5 years",
+  "signup.wizard.goal.desc.lose_weight": "Fat loss first: a steady calorie deficit, high protein, heavy lifting to keep muscle.",
+  "signup.wizard.goal.desc.build_muscle": "A small calorie surplus, high protein and progressive training for muscle.",
+  "signup.wizard.goal.desc.recomposition": "A small deficit with high protein: lose fat while building muscle.",
+  "signup.wizard.goal.desc.stay_fit": "Balanced eating with strength and cardio to stay in shape.",
+  "signup.wizard.goal.desc.endurance": "More carbs as fuel, endurance work plus supporting strength.",
+  "profile.training_section": "Training and nutrition",
+  "profile.targets_updated": "Saved. Your calorie and macro targets were updated to match."
 }

@@ -1,6 +1,9 @@
 import { z } from "zod";
 import { meetsMinimumAge } from "@/lib/compliance/age";
 import { PRIMARY_GOALS } from "@/lib/validations/goals.schema";
+import { TRAINING_HISTORY } from "@/lib/coaching/training-prescription";
+
+export { TRAINING_HISTORY, type TrainingHistory } from "@/lib/coaching/training-prescription";
 
 export const GENDERS = ["male", "female", "other", "prefer_not_to_say"] as const;
 export const EXPERIENCE_LEVELS = ["beginner", "intermediate", "advanced"] as const;
@@ -62,6 +65,8 @@ export const onboardingSchema = z.object({
     .min(20, "Weight too low")
     .max(500, "Weight too high"),
   experienceLevel: z.enum(EXPERIENCE_LEVELS),
+  /** How long they have trained; when given, experienceLevel is derived from it. */
+  trainingHistory: z.enum(TRAINING_HISTORY).optional(),
   isNatural: z.boolean(),
   bio: z.string().trim().max(1000, "Bio too long").optional().default(""),
   locale: localeSchema,

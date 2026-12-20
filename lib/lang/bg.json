@@ -1960,5 +1960,18 @@
   "analytics.avg": "ср.",
   "analytics.vs_last_week": "▲ {percent}% спрямо миналата седмица",
   "analytics.vs_last_month": "▲ {percent}% спрямо миналия месец",
-  "analytics.vs_last_quarter": "▲ {percent}% спрямо последното тримесечие"
+  "analytics.vs_last_quarter": "▲ {percent}% спрямо последното тримесечие",
+  "onboarding.training_history": "От колко време тренираш?",
+  "onboarding.training_history.none": "Още не съм започнал(а)",
+  "onboarding.training_history.under_1y": "По-малко от 1 година",
+  "onboarding.training_history.1_3y": "1–3 години",
+  "onboarding.training_history.3_5y": "3–5 години",
+  "onboarding.training_history.over_5y": "Над 5 години",
+  "signup.wizard.goal.desc.lose_weight": "Първо мазнините: стабилен калориен дефицит, много протеин, тежки тренировки за запазване на мускулите.",
+  "signup.wizard.goal.desc.build_muscle": "Малък калориен излишък, много протеин и прогресивни тренировки за мускули.",
+  "signup.wizard.goal.desc.recomposition": "Малък дефицит с много протеин: губиш мазнини и трупаш мускули.",
+  "signup.wizard.goal.desc.stay_fit": "Балансирано хранене, сила и кардио, за да си във форма.",
+  "signup.wizard.goal.desc.endurance": "Повече въглехидрати като гориво, издръжливост и поддържаща сила.",
+  "profile.training_section": "Тренировки и хранене",
+  "profile.targets_updated": "Запазено. Целите за калории и макроси са обновени."
 }

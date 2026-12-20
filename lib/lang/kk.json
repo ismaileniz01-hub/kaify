@@ -1960,5 +1960,18 @@
   "analytics.avg": "Орт.",
   "analytics.vs_last_week": "▲ {percent}% өткен аптамен салыстырғанда",
   "analytics.vs_last_month": "▲ Өткен аймен салыстырғанда {percent}%",
-  "analytics.vs_last_quarter": "▲ {percent}% өткен тоқсанмен салыстырғанда"
+  "analytics.vs_last_quarter": "▲ {percent}% өткен тоқсанмен салыстырғанда",
+  "onboarding.training_history": "Қанша уақыттан бері жаттығып жүрсіз?",
+  "onboarding.training_history.none": "Әлі бастаған жоқпын",
+  "onboarding.training_history.under_1y": "1 жылдан аз",
+  "onboarding.training_history.1_3y": "1–3 жыл",
+  "onboarding.training_history.3_5y": "3–5 жыл",
+  "onboarding.training_history.over_5y": "5 жылдан көп",
+  "signup.wizard.goal.desc.lose_weight": "Алдымен май: тұрақты калория тапшылығы, көп ақуыз, бұлшықетті сақтау үшін ауыр жаттығу.",
+  "signup.wizard.goal.desc.build_muscle": "Шамалы калория артықшылығы, көп ақуыз және бұлшықетке арналған прогрессивті жаттығу.",
+  "signup.wizard.goal.desc.recomposition": "Шамалы тапшылық пен көп ақуыз: май жағып, бұлшықет жинау.",
+  "signup.wizard.goal.desc.stay_fit": "Формада болу үшін теңгерімді тамақтану, күш және кардио.",
+  "signup.wizard.goal.desc.endurance": "Отын ретінде көбірек көмірсу, төзімділік және қосымша күш.",
+  "profile.training_section": "Жаттығу және тамақтану",
+  "profile.targets_updated": "Сақталды. Калория және макро мақсаттарыңыз жаңартылды."
 }

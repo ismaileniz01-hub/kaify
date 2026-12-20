@@ -1960,5 +1960,18 @@
   "analytics.avg": "平均",
   "analytics.vs_last_week": "▲ {percent}% 対前週",
   "analytics.vs_last_month": "▲ 先月比 {percent}%",
-  "analytics.vs_last_quarter": "▲ 前四半期比 {percent}%"
+  "analytics.vs_last_quarter": "▲ 前四半期比 {percent}%",
+  "onboarding.training_history": "トレーニング歴はどのくらい？",
+  "onboarding.training_history.none": "まだ始めていない",
+  "onboarding.training_history.under_1y": "1年未満",
+  "onboarding.training_history.1_3y": "1〜3年",
+  "onboarding.training_history.3_5y": "3〜5年",
+  "onboarding.training_history.over_5y": "5年以上",
+  "signup.wizard.goal.desc.lose_weight": "まず脂肪：一定のカロリー不足、高タンパク、筋肉を守る高重量トレーニング。",
+  "signup.wizard.goal.desc.build_muscle": "少しのカロリー余剰、高タンパク、漸進的なトレーニングで筋肥大。",
+  "signup.wizard.goal.desc.recomposition": "小さなカロリー不足と高タンパク：脂肪を落としながら筋肉をつける。",
+  "signup.wizard.goal.desc.stay_fit": "バランスの良い食事と筋トレ・有酸素で健康維持。",
+  "signup.wizard.goal.desc.endurance": "燃料として炭水化物を多めに、持久系と補助の筋トレ。",
+  "profile.training_section": "トレーニングと栄養",
+  "profile.targets_updated": "保存しました。カロリーとPFCの目標を更新しました。"
 }

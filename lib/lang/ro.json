@@ -1960,5 +1960,18 @@
   "analytics.avg": "Mediu",
   "analytics.vs_last_week": "▲ {percent}% vs. last week",
   "analytics.vs_last_month": "▲ {percent}% față de luna trecută",
-  "analytics.vs_last_quarter": "▲ {percent}% față de ultimul trimestru"
+  "analytics.vs_last_quarter": "▲ {percent}% față de ultimul trimestru",
+  "onboarding.training_history": "De cât timp te antrenezi?",
+  "onboarding.training_history.none": "Încă nu am început",
+  "onboarding.training_history.under_1y": "Mai puțin de 1 an",
+  "onboarding.training_history.1_3y": "1–3 ani",
+  "onboarding.training_history.3_5y": "3–5 ani",
+  "onboarding.training_history.over_5y": "Peste 5 ani",
+  "signup.wizard.goal.desc.lose_weight": "Întâi grăsimea: deficit caloric constant, multe proteine, greutăți mari ca să păstrezi mușchii.",
+  "signup.wizard.goal.desc.build_muscle": "Surplus caloric mic, multe proteine și antrenament progresiv pentru mușchi.",
+  "signup.wizard.goal.desc.recomposition": "Deficit mic cu multe proteine: pierzi grăsime și construiești mușchi.",
+  "signup.wizard.goal.desc.stay_fit": "Alimentație echilibrată, forță și cardio ca să rămâi în formă.",
+  "signup.wizard.goal.desc.endurance": "Mai mulți carbohidrați drept combustibil, rezistență și forță de susținere.",
+  "profile.training_section": "Antrenament și nutriție",
+  "profile.targets_updated": "Salvat. Obiectivele de calorii și macro au fost actualizate."
 }

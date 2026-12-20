@@ -1960,5 +1960,18 @@
   "analytics.avg": "متوسط",
   "analytics.vs_last_week": "▲ {percent}% مقابل الأسبوع الماضي",
   "analytics.vs_last_month": "▲ {percent}% مقابل الشهر الماضي",
-  "analytics.vs_last_quarter": "▲ {percent}% مقابل الربع الأخير"
+  "analytics.vs_last_quarter": "▲ {percent}% مقابل الربع الأخير",
+  "onboarding.training_history": "منذ متى وأنت تتمرن؟",
+  "onboarding.training_history.none": "لم أبدأ بعد",
+  "onboarding.training_history.under_1y": "أقل من سنة",
+  "onboarding.training_history.1_3y": "1–3 سنوات",
+  "onboarding.training_history.3_5y": "3–5 سنوات",
+  "onboarding.training_history.over_5y": "أكثر من 5 سنوات",
+  "signup.wizard.goal.desc.lose_weight": "الدهون أولاً: عجز ثابت في السعرات، بروتين عالٍ، وتمارين ثقيلة للحفاظ على العضلات.",
+  "signup.wizard.goal.desc.build_muscle": "فائض صغير في السعرات، بروتين عالٍ وتدريب متصاعد لبناء العضلات.",
+  "signup.wizard.goal.desc.recomposition": "عجز صغير مع بروتين عالٍ: تخسر الدهون وتبني العضلات.",
+  "signup.wizard.goal.desc.stay_fit": "تغذية متوازنة مع القوة والكارديو للبقاء بلياقة.",
+  "signup.wizard.goal.desc.endurance": "كربوهيدرات أكثر كوقود، وتمارين تحمّل مع قوة داعمة.",
+  "profile.training_section": "التمرين والتغذية",
+  "profile.targets_updated": "تم الحفظ. تم تحديث أهداف السعرات والعناصر الغذائية."
 }

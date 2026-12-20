@@ -368,6 +368,10 @@ async function* streamKaiosCoachReply(
       primaryGoal: profileMeta.primaryGoal,
       crossCoachSnapshot,
       under18: profileMeta.under18,
+      trainingHistory: profileMeta.trainingHistory,
+      isNatural: profileMeta.isNatural,
+      countryCode: profileMeta.countryCode,
+      bio: profileMeta.bio,
     });
 
     const { data: insertedUserRow, error: userInsertError } = await admin

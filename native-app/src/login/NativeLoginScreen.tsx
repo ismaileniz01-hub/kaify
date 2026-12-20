@@ -623,6 +623,25 @@ export function NativeLoginScreen(props: NativeLoginScreenProps) {
   );
 }
 
+/**
+ * What a returning member sees while the WebView moves to kaifyai.org: the
+ * intro's own dark backdrop and its four coach lights, already circling. The
+ * real intro picks up on the same backdrop, so the launch reads as one
+ * animation instead of sign-in screen, spinner, then intro.
+ */
+export function NativeArrivalFrame() {
+  return (
+    <div className="native-arrival" data-testid="native-arrival-frame" aria-hidden>
+      <span className="native-arrival__ring">
+        <i data-coach="alex" />
+        <i data-coach="maya" />
+        <i data-coach="leo" />
+        <i data-coach="kai" />
+      </span>
+    </div>
+  );
+}
+
 export function NativeLoginBoot() {
   const copy = nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
   return (

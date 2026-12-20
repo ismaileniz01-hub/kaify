@@ -67,6 +67,7 @@ type ProfileRow = {
   height_cm: number | null;
   weight_kg: number | null;
   experience_level: string | null;
+  training_history: string | null;
   is_natural: boolean;
   bio: string | null;
   birth_date: string | null;
@@ -107,6 +108,7 @@ type ProfileInsert = {
   height_cm?: number | null;
   weight_kg?: number | null;
   experience_level?: string | null;
+  training_history?: string | null;
   is_natural?: boolean;
   bio?: string | null;
   birth_date?: string | null;
@@ -144,6 +146,7 @@ type ProfileUpdate = {
   height_cm?: number | null;
   weight_kg?: number | null;
   experience_level?: string | null;
+  training_history?: string | null;
   is_natural?: boolean;
   bio?: string | null;
   birth_date?: string | null;

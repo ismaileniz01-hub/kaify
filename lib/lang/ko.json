@@ -1960,5 +1960,18 @@
   "analytics.avg": "평균",
   "analytics.vs_last_week": "▲ 지난주 대비 {percent}%",
   "analytics.vs_last_month": "▲ 지난달 대비 {percent}%",
-  "analytics.vs_last_quarter": "▲ 지난 분기 대비 {percent}%"
+  "analytics.vs_last_quarter": "▲ 지난 분기 대비 {percent}%",
+  "onboarding.training_history": "운동한 지 얼마나 됐나요?",
+  "onboarding.training_history.none": "아직 시작하지 않았어요",
+  "onboarding.training_history.under_1y": "1년 미만",
+  "onboarding.training_history.1_3y": "1–3년",
+  "onboarding.training_history.3_5y": "3–5년",
+  "onboarding.training_history.over_5y": "5년 이상",
+  "signup.wizard.goal.desc.lose_weight": "지방 먼저: 꾸준한 칼로리 적자, 고단백, 근육을 지키는 고중량 운동.",
+  "signup.wizard.goal.desc.build_muscle": "약간의 칼로리 잉여, 고단백, 근육을 위한 점진적 운동.",
+  "signup.wizard.goal.desc.recomposition": "작은 적자와 고단백: 지방을 빼면서 근육을 키워요.",
+  "signup.wizard.goal.desc.stay_fit": "균형 잡힌 식사와 근력·유산소로 건강 유지.",
+  "signup.wizard.goal.desc.endurance": "연료로 탄수화물을 더, 지구력 운동과 보조 근력.",
+  "profile.training_section": "운동과 영양",
+  "profile.targets_updated": "저장했어요. 칼로리와 매크로 목표가 업데이트됐어요."
 }

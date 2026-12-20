@@ -1960,5 +1960,18 @@
   "analytics.avg": "Povpr.",
   "analytics.vs_last_week": "▲ {percent} % v primerjavi s prejšnjim tednom",
   "analytics.vs_last_month": "▲ {percent} % v primerjavi s prejšnjim mesecem",
-  "analytics.vs_last_quarter": "▲ {percent} % v primerjavi s prejšnjim četrtletjem"
+  "analytics.vs_last_quarter": "▲ {percent} % v primerjavi s prejšnjim četrtletjem",
+  "onboarding.training_history": "Kako dolgo že treniraš?",
+  "onboarding.training_history.none": "Še nisem začel(a)",
+  "onboarding.training_history.under_1y": "Manj kot 1 leto",
+  "onboarding.training_history.1_3y": "1–3 leta",
+  "onboarding.training_history.3_5y": "3–5 let",
+  "onboarding.training_history.over_5y": "Več kot 5 let",
+  "signup.wizard.goal.desc.lose_weight": "Najprej maščoba: stalen kalorični primanjkljaj, veliko beljakovin, težki treningi za ohranitev mišic.",
+  "signup.wizard.goal.desc.build_muscle": "Majhen kalorični presežek, veliko beljakovin in progresivni treningi za mišice.",
+  "signup.wizard.goal.desc.recomposition": "Majhen primanjkljaj z veliko beljakovinami: izgubljaj maščobo in gradi mišice.",
+  "signup.wizard.goal.desc.stay_fit": "Uravnotežena prehrana, moč in kardio za dobro formo.",
+  "signup.wizard.goal.desc.endurance": "Več ogljikovih hidratov za gorivo, vzdržljivost in podporna moč.",
+  "profile.training_section": "Trening in prehrana",
+  "profile.targets_updated": "Shranjeno. Cilji kalorij in makrohranil so posodobljeni."
 }

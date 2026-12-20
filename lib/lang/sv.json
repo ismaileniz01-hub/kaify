@@ -1960,5 +1960,18 @@
   "analytics.avg": "Genomsnittlig",
   "analytics.vs_last_week": "▲ {percent}% jämfört med förra veckan",
   "analytics.vs_last_month": "▲ {percent}% jämfört med förra månaden",
-  "analytics.vs_last_quarter": "▲ {percent}% jämfört med förra kvartalet"
+  "analytics.vs_last_quarter": "▲ {percent}% jämfört med förra kvartalet",
+  "onboarding.training_history": "Hur länge har du tränat?",
+  "onboarding.training_history.none": "Jag har inte börjat än",
+  "onboarding.training_history.under_1y": "Mindre än 1 år",
+  "onboarding.training_history.1_3y": "1–3 år",
+  "onboarding.training_history.3_5y": "3–5 år",
+  "onboarding.training_history.over_5y": "Mer än 5 år",
+  "signup.wizard.goal.desc.lose_weight": "Fett först: jämnt kaloriunderskott, mycket protein, tung träning för att behålla muskler.",
+  "signup.wizard.goal.desc.build_muscle": "Litet kaloriöverskott, mycket protein och progressiv träning för muskler.",
+  "signup.wizard.goal.desc.recomposition": "Litet underskott med mycket protein: tappa fett och bygg muskler.",
+  "signup.wizard.goal.desc.stay_fit": "Balanserad kost med styrka och kondition för att hålla formen.",
+  "signup.wizard.goal.desc.endurance": "Mer kolhydrater som bränsle, uthållighet plus stödjande styrka.",
+  "profile.training_section": "Träning och kost",
+  "profile.targets_updated": "Sparat. Dina kalori- och makromål har uppdaterats."
 }

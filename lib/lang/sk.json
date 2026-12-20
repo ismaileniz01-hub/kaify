@@ -1960,5 +1960,18 @@
   "analytics.avg": "Priem.",
   "analytics.vs_last_week": "▲ {percent}% v porovnaní s minulým týždňom",
   "analytics.vs_last_month": "▲ {percent}% v porovnaní s minulým mesiacom",
-  "analytics.vs_last_quarter": "▲ {percent}% v porovnaní s minulým štvrťrokom"
+  "analytics.vs_last_quarter": "▲ {percent}% v porovnaní s minulým štvrťrokom",
+  "onboarding.training_history": "Ako dlho už trénuješ?",
+  "onboarding.training_history.none": "Ešte som nezačal(a)",
+  "onboarding.training_history.under_1y": "Menej ako 1 rok",
+  "onboarding.training_history.1_3y": "1–3 roky",
+  "onboarding.training_history.3_5y": "3–5 rokov",
+  "onboarding.training_history.over_5y": "Viac ako 5 rokov",
+  "signup.wizard.goal.desc.lose_weight": "Najprv tuk: stály kalorický deficit, veľa bielkovín, ťažký tréning na udržanie svalov.",
+  "signup.wizard.goal.desc.build_muscle": "Mierny kalorický prebytok, veľa bielkovín a progresívny tréning pre svaly.",
+  "signup.wizard.goal.desc.recomposition": "Malý deficit s veľa bielkovinami: chudni a zároveň buduj svaly.",
+  "signup.wizard.goal.desc.stay_fit": "Vyvážená strava, sila a kardio, aby si zostal(a) vo forme.",
+  "signup.wizard.goal.desc.endurance": "Viac sacharidov ako palivo, vytrvalosť a podporná sila.",
+  "profile.training_section": "Tréning a výživa",
+  "profile.targets_updated": "Uložené. Ciele kalórií a makier boli aktualizované."
 }

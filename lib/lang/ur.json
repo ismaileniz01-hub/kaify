@@ -1960,5 +1960,18 @@
   "analytics.avg": "اوسط",
   "analytics.vs_last_week": "▲ {percent}% بمقابلہ گزشتہ ہفتہ",
   "analytics.vs_last_month": "▲ {percent}% بمقابلہ گزشتہ ماہ",
-  "analytics.vs_last_quarter": "▲ {percent}% بمقابلہ آخری سہ ماہی"
+  "analytics.vs_last_quarter": "▲ {percent}% بمقابلہ آخری سہ ماہی",
+  "onboarding.training_history": "آپ کب سے ورزش کر رہے ہیں؟",
+  "onboarding.training_history.none": "ابھی شروع نہیں کیا",
+  "onboarding.training_history.under_1y": "1 سال سے کم",
+  "onboarding.training_history.1_3y": "1–3 سال",
+  "onboarding.training_history.3_5y": "3–5 سال",
+  "onboarding.training_history.over_5y": "5 سال سے زیادہ",
+  "signup.wizard.goal.desc.lose_weight": "پہلے چربی: مستقل کیلوری کی کمی، زیادہ پروٹین، پٹھے بچانے کے لیے بھاری ورزش۔",
+  "signup.wizard.goal.desc.build_muscle": "تھوڑی اضافی کیلوریز، زیادہ پروٹین اور پٹھوں کے لیے بتدریج ورزش۔",
+  "signup.wizard.goal.desc.recomposition": "تھوڑی کمی اور زیادہ پروٹین: چربی گھٹائیں اور پٹھے بنائیں۔",
+  "signup.wizard.goal.desc.stay_fit": "فٹ رہنے کے لیے متوازن غذا، طاقت اور کارڈیو۔",
+  "signup.wizard.goal.desc.endurance": "ایندھن کے لیے زیادہ کاربوہائیڈریٹ، برداشت اور معاون طاقت۔",
+  "profile.training_section": "ورزش اور غذائیت",
+  "profile.targets_updated": "محفوظ ہو گیا۔ آپ کے کیلوری اور میکرو اہداف اپ ڈیٹ ہو گئے۔"
 }

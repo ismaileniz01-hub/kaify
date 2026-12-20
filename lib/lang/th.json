@@ -1960,5 +1960,18 @@
   "analytics.avg": "เฉลี่ย",
   "analytics.vs_last_week": "▲ {percent}% เทียบกับสัปดาห์ที่แล้ว",
   "analytics.vs_last_month": "▲ {percent}% เทียบกับเดือนที่แล้ว",
-  "analytics.vs_last_quarter": "▲ {percent}% เทียบกับไตรมาสที่แล้ว"
+  "analytics.vs_last_quarter": "▲ {percent}% เทียบกับไตรมาสที่แล้ว",
+  "onboarding.training_history": "คุณออกกำลังกายมานานแค่ไหน?",
+  "onboarding.training_history.none": "ยังไม่ได้เริ่ม",
+  "onboarding.training_history.under_1y": "น้อยกว่า 1 ปี",
+  "onboarding.training_history.1_3y": "1–3 ปี",
+  "onboarding.training_history.3_5y": "3–5 ปี",
+  "onboarding.training_history.over_5y": "มากกว่า 5 ปี",
+  "signup.wizard.goal.desc.lose_weight": "ไขมันก่อน: ขาดแคลอรีสม่ำเสมอ โปรตีนสูง ยกหนักเพื่อรักษากล้ามเนื้อ",
+  "signup.wizard.goal.desc.build_muscle": "แคลอรีเกินเล็กน้อย โปรตีนสูง และฝึกแบบเพิ่มน้ำหนักเพื่อสร้างกล้าม",
+  "signup.wizard.goal.desc.recomposition": "ขาดแคลอรีเล็กน้อยกับโปรตีนสูง: ลดไขมันพร้อมสร้างกล้าม",
+  "signup.wizard.goal.desc.stay_fit": "กินสมดุล ฝึกความแข็งแรงและคาร์ดิโอเพื่อรักษาหุ่น",
+  "signup.wizard.goal.desc.endurance": "คาร์บมากขึ้นเป็นพลังงาน ฝึกความอึดเสริมด้วยความแข็งแรง",
+  "profile.training_section": "การฝึกและโภชนาการ",
+  "profile.targets_updated": "บันทึกแล้ว เป้าหมายแคลอรีและมาโครของคุณได้รับการอัปเดต"
 }

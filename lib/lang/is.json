@@ -1960,5 +1960,18 @@
   "analytics.avg": "Meðaltal",
   "analytics.vs_last_week": "▲ {percent}% miðað við síðustu viku",
   "analytics.vs_last_month": "▲ {percent}% miðað við síðasta mánuð",
-  "analytics.vs_last_quarter": "▲ {percent}% miðað við síðasta ársfjórðung"
+  "analytics.vs_last_quarter": "▲ {percent}% miðað við síðasta ársfjórðung",
+  "onboarding.training_history": "Hversu lengi hefur þú æft?",
+  "onboarding.training_history.none": "Ég er ekki byrjuð/byrjaður",
+  "onboarding.training_history.under_1y": "Minna en 1 ár",
+  "onboarding.training_history.1_3y": "1–3 ár",
+  "onboarding.training_history.3_5y": "3–5 ár",
+  "onboarding.training_history.over_5y": "Meira en 5 ár",
+  "signup.wizard.goal.desc.lose_weight": "Fita fyrst: jafn hitaeiningaskortur, mikið prótein, þungar æfingar til að halda vöðvum.",
+  "signup.wizard.goal.desc.build_muscle": "Lítill hitaeiningaafgangur, mikið prótein og stigvaxandi æfingar fyrir vöðva.",
+  "signup.wizard.goal.desc.recomposition": "Lítill skortur með miklu próteini: missa fitu og byggja vöðva.",
+  "signup.wizard.goal.desc.stay_fit": "Jafnvægi í mataræði, styrkur og þol til að halda sér í formi.",
+  "signup.wizard.goal.desc.endurance": "Meiri kolvetni sem eldsneyti, þolæfingar og styðjandi styrkur.",
+  "profile.training_section": "Æfingar og næring",
+  "profile.targets_updated": "Vistað. Hitaeininga- og næringarefnamarkmið voru uppfærð."
 }

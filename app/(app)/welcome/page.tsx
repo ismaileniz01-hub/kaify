@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { Flame, Settings, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
 import { HeaderMenu } from "@/components/navigation/HeaderMenu";
@@ -159,6 +160,10 @@ function WelcomeContent() {
   // `arriving`: the intro is on screen; `holding`: home entrances wait for it.
   const [arriving, setArriving] = useState(false);
   const [holding, setHolding] = useState(false);
+  // The server draws the intro's backdrop, so a cold start never shows an
+  // empty home before the intro mounts. Taken away before the first client
+  // paint: the intro (same backdrop) or home replaces it in the same frame.
+  const [preVeil, setPreVeil] = useState(true);
   // Before first paint, so held entrances never flash in early.
   useLayoutEffect(() => {
     applyPerfTier();
@@ -166,8 +171,24 @@ function WelcomeContent() {
       setArriving(true);
       setHolding(true);
     }
+    setPreVeil(false);
   }, []);
   const endArrival = useCallback(() => setHolding(false), []);
+  // While the intro plays, warm what the first taps open, so the tabs and
+  // the home pop-ups come up ready instead of loading.
+  const router = useRouter();
+  useEffect(() => {
+    if (!arriving || !isAuthenticated) return;
+    for (const href of ["/messages", "/analytics", "/library", "/trophy-road"]) {
+      try {
+        router.prefetch(href);
+      } catch {
+        // Prefetch is a hint only.
+      }
+    }
+    void import("@/components/notifications/NotificationCenter").catch(() => undefined);
+    void import("@/components/ProfileModal").catch(() => undefined);
+  }, [arriving, isAuthenticated, router]);
   useEffect(() => {
     setToday(formatDate(new Date(), lang, { weekday: "long", day: "numeric", month: "long" }));
   }, [lang]);
@@ -190,6 +211,11 @@ function WelcomeContent() {
       : t("welcome.title", { name: "{name}" }),
     daypart ? displayName || "" : "",
   );
+
+  // The intro opens onto a finished home: session settled and, when signed
+  // in, home's data and today's figures in (ArrivalIntro caps the wait).
+  const homeReady =
+    !isLoading && (!isAuthenticated || Boolean(home));
 
   // Today's figures: the analysis bundle when it is in, home's own until then.
   const day = analytics?.today ?? null;
@@ -277,8 +303,14 @@ function WelcomeContent() {
         }
       />
 
+      {preVeil ? <div className="arrival-pre" aria-hidden /> : null}
       {arriving ? (
-        <ArrivalIntro greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")} tapHint={t("arrival.tapToStart")} onReveal={endArrival} />
+        <ArrivalIntro
+          greeting={t("welcome.title", { name: displayName || "" }).replace(/[\s,]+$/, "")}
+          tapHint={t("arrival.tapToStart")}
+          onReveal={endArrival}
+          ready={homeReady}
+        />
       ) : null}
       <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
         <HomeHero greeting={greeting} quote={home?.motivation?.trim() || t("welcome.subtitle")}>

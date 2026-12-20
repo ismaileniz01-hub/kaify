@@ -1960,5 +1960,18 @@
   "analytics.avg": "Avg.",
   "analytics.vs_last_week": "▲ {percent}% vs lescht Woch",
   "analytics.vs_last_month": "▲ {percent}% vs leschte Mount",
-  "analytics.vs_last_quarter": "▲ {percent}% vs leschte Trimester"
+  "analytics.vs_last_quarter": "▲ {percent}% vs leschte Trimester",
+  "onboarding.training_history": "Wéi laang trainéiers du schonn?",
+  "onboarding.training_history.none": "Ech hunn nach net ugefaangen",
+  "onboarding.training_history.under_1y": "Manner wéi 1 Joer",
+  "onboarding.training_history.1_3y": "1–3 Joer",
+  "onboarding.training_history.3_5y": "3–5 Joer",
+  "onboarding.training_history.over_5y": "Méi wéi 5 Joer",
+  "signup.wizard.goal.desc.lose_weight": "Fir d'éischt Fett: stännegt Kaloriendefizit, vill Protein, schwéiert Training fir d'Muskelen ze halen.",
+  "signup.wizard.goal.desc.build_muscle": "Klengen Kalorienüberschoss, vill Protein a progressivt Training fir Muskelen.",
+  "signup.wizard.goal.desc.recomposition": "Klengt Defizit mat vill Protein: Fett verléieren a Muskelen opbauen.",
+  "signup.wizard.goal.desc.stay_fit": "Equilibréiert Iessen mat Kraaft a Cardio fir fit ze bleiwen.",
+  "signup.wizard.goal.desc.endurance": "Méi Kuelenhydrater als Brennstoff, Ausdauer plus ënnerstëtzend Kraaft.",
+  "profile.training_section": "Training an Ernierung",
+  "profile.targets_updated": "Gespäichert. Deng Kalorien- a Makroziler goufen ugepasst."
 }
