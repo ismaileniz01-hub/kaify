@@ -67,6 +67,17 @@ export function readHomePaint(): HomePaintSnapshot | null {
   }
 }
 
+/**
+ * True when the device saved a home screen earlier today (local time).
+ * Then today's figures in it are still today's, and the launch intro can
+ * open onto it at once while the fresh session loads behind.
+ */
+export function homePaintIsFromToday(now: Date = new Date()): boolean {
+  const paint = readHomePaint();
+  if (!paint) return false;
+  return new Date(paint.savedAt).toDateString() === now.toDateString();
+}
+
 export function writeHomePaint(
   snapshot: Omit<HomePaintSnapshot, "v" | "savedAt">,
 ): void {

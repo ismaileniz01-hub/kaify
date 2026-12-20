@@ -38,9 +38,11 @@ describe("launch: intro covers loading", () => {
     const { readFileSync } = await import("node:fs");
     const intro = readFileSync("components/app-ui/ArrivalIntro.tsx", "utf8");
     const home = readFileSync("app/(app)/welcome/page.tsx", "utf8");
-    expect(intro).toContain("export const MAX_WAIT_MS = 7000");
+    expect(intro).toContain("export const MAX_WAIT_MS = 3500");
     expect(intro).toContain("TAP_GRACE_MS");
     expect(home).toContain("ready={homeReady}");
+    // A home painted earlier today opens the intro at once, no network wait.
+    expect(home).toContain("homePaintIsFromToday()");
     // The server draws the intro backdrop so no empty home flashes first.
     expect(home).toContain('className="arrival-pre"');
   });
