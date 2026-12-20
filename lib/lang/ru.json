@@ -1957,5 +1957,18 @@
   "analytics.avg": "Среднее",
   "analytics.vs_last_week": "▲ {percent}% по сравнению с прошлой неделей",
   "analytics.vs_last_month": "▲ {percent}% по сравнению с прошлым месяцем",
-  "analytics.vs_last_quarter": "▲ {percent}% по сравнению с прошлым кварталом"
+  "analytics.vs_last_quarter": "▲ {percent}% по сравнению с прошлым кварталом",
+  "onboarding.training_history": "Как давно вы тренируетесь?",
+  "onboarding.training_history.none": "Ещё не начинал(а)",
+  "onboarding.training_history.under_1y": "Меньше 1 года",
+  "onboarding.training_history.1_3y": "1–3 года",
+  "onboarding.training_history.3_5y": "3–5 лет",
+  "onboarding.training_history.over_5y": "Больше 5 лет",
+  "signup.wizard.goal.desc.lose_weight": "Сначала жир: стабильный дефицит калорий, много белка, тяжёлые тренировки для сохранения мышц.",
+  "signup.wizard.goal.desc.build_muscle": "Небольшой профицит калорий, много белка и прогрессия нагрузок для роста мышц.",
+  "signup.wizard.goal.desc.recomposition": "Небольшой дефицит и много белка: сжигать жир и наращивать мышцы.",
+  "signup.wizard.goal.desc.stay_fit": "Сбалансированное питание, сила и кардио, чтобы оставаться в форме.",
+  "signup.wizard.goal.desc.endurance": "Больше углеводов как топлива, выносливость и поддерживающая сила.",
+  "profile.training_section": "Тренировки и питание",
+  "profile.targets_updated": "Сохранено. Цели по калориям и БЖУ обновлены."
 }

@@ -1,7 +1,7 @@
 import { localTodayDate } from "@/lib/date-utils";
 import { cached } from "@/lib/cache";
 import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
-import type { Database, Json } from "@/lib/types/database.types";
+import type { Json } from "@/lib/types/database.types";
 import {
   createAnalyticsAdminReadClient,
   createAnalyticsReadClient,
@@ -20,6 +20,7 @@ import {
 import {
   invalidateAnalyticsUserCache,
   writeAnalyticsDailyPatch,
+  writeProfileWeight,
   writeAnalyticsMealIncrement,
   writeAnalyticsWorkoutIncrement,
   writeHealthStepsBatch,
@@ -48,8 +49,6 @@ import {
 } from "@/lib/validations/goals.schema";
 import { emitFirstActivation } from "@/lib/events/product";
 import { logger } from "@/lib/logger";
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import { writeProfileWithLegacyMirror } from "@/lib/services/profile-legacy-write";
 export type AnalyticsDailyDTO = {
   entryDate: string;
   weightKg: number | null;
@@ -565,18 +564,8 @@ async function syncProfileWeight(userId: string, weightKg: number): Promise<void
     const before = await readProfileForRetarget(userId);
     const current = before?.weightKg == null ? null : Number(before.weightKg);
     if (current !== null && Math.abs(current - weightKg) < PROFILE_WEIGHT_SYNC_KG) return;
-    const admin = createAdminSupabaseClient();
-    const rounded = Math.round(weightKg * 10) / 10;
-    const { error } = await writeProfileWithLegacyMirror({ weight_kg: rounded }, (payload) =>
-      admin
-        .from("profiles")
-        .update(payload as Database["public"]["Tables"]["profiles"]["Update"])
-        .eq("id", userId),
-    );
-    if (error) {
-      logger.warn("[analytics.service] profile weight not synced", { error: error.message ?? "" });
-      return;
-    }
+    const saved = await writeProfileWeight(userId, Math.round(weightKg * 10) / 10);
+    if (!saved) return;
     await retargetAfterProfileChange(userId, before);
   } catch (error) {
     logger.warn("[analytics.service] profile weight sync skipped", {

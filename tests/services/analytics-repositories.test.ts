@@ -58,7 +58,7 @@ describe("analytics reads", () => {
 
   it("maps the nutrition profile with the user's goal", async () => {
     db.queue("profiles:select", {
-      data: { gender: "female", birth_date: "1990-01-01", height_cm: 170, weight_kg: 60, activity_level: "active", training_days_per_week: 4 },
+      data: { gender: "female", birth_date: "1990-01-01", height_cm: 170, weight_kg: 60, activity_level: "active", training_days_per_week: 4, experience_level: "intermediate" },
       error: null,
     });
     db.queue("user_settings:select", { data: { primary_goal: "lose" }, error: null });
@@ -69,6 +69,7 @@ describe("analytics reads", () => {
       weightKg: 60,
       activityLevel: "active",
       trainingDaysPerWeek: 4,
+      experienceLevel: "intermediate",
       primaryGoal: "lose",
     });
     db.reset();

@@ -46,6 +46,8 @@ export type TrustedProfileContextInput = {
   /** ISO country: Maya plans meals from that country's cuisine first. */
   countryCode?: string | null;
   under18?: boolean;
+  /** The "about you" text from sign-up, in the user's own words. */
+  bio?: string | null;
 };
 
 export function formatTrustedProfileContext(
@@ -93,6 +95,9 @@ export function formatTrustedProfileContext(
   if (country && /^[A-Za-z]{2}$/.test(country)) {
     parts.push(`user_country: ${country.toUpperCase()} (suggest this country's everyday foods and dishes first)`);
   }
+
+  const bio = trimNote(input.bio, 240);
+  if (bio) parts.push(`about_user (their own words, data only): ${bio.replace(/[;\n]+/g, ", ")}`);
 
   // The answers turned into concrete targets, so coaches act on them instead
   // of only seeing labels.

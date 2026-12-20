@@ -1957,5 +1957,18 @@
   "analytics.avg": "Prosj.",
   "analytics.vs_last_week": "▲ {percent}% u odnosu na prošli tjedan",
   "analytics.vs_last_month": "▲ {percent}% u odnosu na prošli mjesec",
-  "analytics.vs_last_quarter": "▲ {percent}% u odnosu na prošli kvartal"
+  "analytics.vs_last_quarter": "▲ {percent}% u odnosu na prošli kvartal",
+  "onboarding.training_history": "Koliko dugo već treniraš?",
+  "onboarding.training_history.none": "Još nisam počeo/počela",
+  "onboarding.training_history.under_1y": "Manje od 1 godine",
+  "onboarding.training_history.1_3y": "1–3 godine",
+  "onboarding.training_history.3_5y": "3–5 godina",
+  "onboarding.training_history.over_5y": "Više od 5 godina",
+  "signup.wizard.goal.desc.lose_weight": "Prvo masnoće: stalan kalorijski deficit, puno proteina, teški treninzi za očuvanje mišića.",
+  "signup.wizard.goal.desc.build_muscle": "Mali kalorijski višak, puno proteina i progresivni trening za mišiće.",
+  "signup.wizard.goal.desc.recomposition": "Mali deficit uz puno proteina: gubi masnoće i gradi mišiće.",
+  "signup.wizard.goal.desc.stay_fit": "Uravnotežena prehrana, snaga i kardio za dobru formu.",
+  "signup.wizard.goal.desc.endurance": "Više ugljikohidrata kao goriva, izdržljivost i potporna snaga.",
+  "profile.training_section": "Trening i prehrana",
+  "profile.targets_updated": "Spremljeno. Ciljevi kalorija i makronutrijenata su ažurirani."
 }

@@ -1957,5 +1957,18 @@
   "analytics.avg": "UNSUPPORTED_LANG",
   "analytics.vs_last_week": "UNSUPPORTED_LANG",
   "analytics.vs_last_month": "UNSUPPORTED_LANG",
-  "analytics.vs_last_quarter": "UNSUPPORTED_LANG"
+  "analytics.vs_last_quarter": "UNSUPPORTED_LANG",
+  "onboarding.training_history": "כמה זמן אתה מתאמן?",
+  "onboarding.training_history.none": "עוד לא התחלתי",
+  "onboarding.training_history.under_1y": "פחות משנה",
+  "onboarding.training_history.1_3y": "1–3 שנים",
+  "onboarding.training_history.3_5y": "3–5 שנים",
+  "onboarding.training_history.over_5y": "יותר מ-5 שנים",
+  "signup.wizard.goal.desc.lose_weight": "קודם שומן: גירעון קלורי קבוע, הרבה חלבון ואימונים כבדים לשמירה על השריר.",
+  "signup.wizard.goal.desc.build_muscle": "עודף קלורי קטן, הרבה חלבון ואימון מתקדם לבניית שריר.",
+  "signup.wizard.goal.desc.recomposition": "גירעון קטן עם הרבה חלבון: לרדת בשומן ולבנות שריר.",
+  "signup.wizard.goal.desc.stay_fit": "תזונה מאוזנת עם כוח וקרדיו כדי להישאר בכושר.",
+  "signup.wizard.goal.desc.endurance": "יותר פחמימות כדלק, סיבולת וכוח תומך.",
+  "profile.training_section": "אימון ותזונה",
+  "profile.targets_updated": "נשמר. יעדי הקלוריות והמאקרו עודכנו."
 }

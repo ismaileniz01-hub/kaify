@@ -1957,5 +1957,18 @@
   "analytics.avg": "Orta",
   "analytics.vs_last_week": "Keçən həftəyə görə",
   "analytics.vs_last_month": "Keçən aya görə",
-  "analytics.vs_last_quarter": "Keçən rübə görə"
+  "analytics.vs_last_quarter": "Keçən rübə görə",
+  "onboarding.training_history": "Nə vaxtdan idman edirsən?",
+  "onboarding.training_history.none": "Hələ başlamamışam",
+  "onboarding.training_history.under_1y": "1 ildən az",
+  "onboarding.training_history.1_3y": "1–3 il",
+  "onboarding.training_history.3_5y": "3–5 il",
+  "onboarding.training_history.over_5y": "5 ildən çox",
+  "signup.wizard.goal.desc.lose_weight": "Əvvəlcə yağ: sabit kalori çatışmazlığı, çox protein, əzələni qorumaq üçün ağır məşq.",
+  "signup.wizard.goal.desc.build_muscle": "Kiçik kalori artığı, çox protein və əzələ üçün mütərəqqi məşq.",
+  "signup.wizard.goal.desc.recomposition": "Kiçik çatışmazlıq və çox protein: yağ yandır, əzələ yığ.",
+  "signup.wizard.goal.desc.stay_fit": "Formada qalmaq üçün balanslı qidalanma, güc və kardio.",
+  "signup.wizard.goal.desc.endurance": "Yanacaq üçün daha çox karbohidrat, dözümlülük və dəstəkləyici güc.",
+  "profile.training_section": "Məşq və qidalanma",
+  "profile.targets_updated": "Yadda saxlanıldı. Kalori və makro hədəfləriniz yeniləndi."
 }

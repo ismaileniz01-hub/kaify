@@ -1957,5 +1957,18 @@
   "analytics.avg": "Gj.sn.",
   "analytics.vs_last_week": "▲ {percent}% vs. forrige uke",
   "analytics.vs_last_month": "▲ {percent}% vs. forrige måned",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. forrige kvartal"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. forrige kvartal",
+  "onboarding.training_history": "Hvor lenge har du trent?",
+  "onboarding.training_history.none": "Jeg har ikke begynt ennå",
+  "onboarding.training_history.under_1y": "Under 1 år",
+  "onboarding.training_history.1_3y": "1–3 år",
+  "onboarding.training_history.3_5y": "3–5 år",
+  "onboarding.training_history.over_5y": "Over 5 år",
+  "signup.wizard.goal.desc.lose_weight": "Fett først: jevnt kaloriunderskudd, mye protein, tung trening for å beholde muskler.",
+  "signup.wizard.goal.desc.build_muscle": "Lite kalorioverskudd, mye protein og progressiv trening for muskler.",
+  "signup.wizard.goal.desc.recomposition": "Lite underskudd med mye protein: mist fett og bygg muskler.",
+  "signup.wizard.goal.desc.stay_fit": "Balansert kosthold med styrke og kondisjon for å holde formen.",
+  "signup.wizard.goal.desc.endurance": "Mer karbohydrater som drivstoff, utholdenhet pluss støttende styrke.",
+  "profile.training_section": "Trening og kosthold",
+  "profile.targets_updated": "Lagret. Kalori- og makromålene dine er oppdatert."
 }

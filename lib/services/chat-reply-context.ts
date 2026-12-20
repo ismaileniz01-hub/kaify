@@ -98,13 +98,14 @@ export async function getProfileLocaleAndSafety(
   trainingHistory: string | null;
   isNatural: boolean | null;
   countryCode: string | null;
+  bio: string | null;
 }> {
   const [data, { data: settings }, { data: equipment }, trainingHistory] = await Promise.all([
     readSafetyProfile("chat.profile", () =>
       admin
         .from("profiles")
         .select(
-          "locale, timezone, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions, is_natural, country_code",
+          "locale, timezone, allergies, created_at, gender, birth_date, experience_level, training_days_per_week, activity_level, height_cm, weight_kg, dietary_preference, disliked_foods, health_conditions, is_natural, country_code, bio",
         )
         .eq("id", userId)
         .maybeSingle(),
@@ -173,6 +174,7 @@ export async function getProfileLocaleAndSafety(
     trainingHistory,
     isNatural: typeof data?.is_natural === "boolean" ? data.is_natural : null,
     countryCode: typeof data?.country_code === "string" ? data.country_code : null,
+    bio: typeof data?.bio === "string" ? data.bio : null,
   };
 }
 
@@ -239,6 +241,7 @@ export function buildStateSummary(
     trainingHistory?: string | null;
     isNatural?: boolean | null;
     countryCode?: string | null;
+    bio?: string | null;
   },
 ): string {
   const parts: string[] = [];
@@ -246,6 +249,7 @@ export function buildStateSummary(
     trainingHistory: extras?.trainingHistory,
     isNatural: extras?.isNatural,
     countryCode: extras?.countryCode,
+    bio: extras?.bio,
     under18: extras?.under18,
     primaryGoal: extras?.primaryGoal,
     experienceLevel: extras?.experienceLevel,

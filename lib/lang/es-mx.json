@@ -1957,5 +1957,18 @@
   "analytics.avg": "Promedio",
   "analytics.vs_last_week": "▲ {percent}% vs. la semana pasada",
   "analytics.vs_last_month": "▲ {percent}% vs. el mes pasado",
-  "analytics.vs_last_quarter": "▲ {percent}% vs. último trimestre"
+  "analytics.vs_last_quarter": "▲ {percent}% vs. último trimestre",
+  "onboarding.training_history": "¿Cuánto tiempo llevas entrenando?",
+  "onboarding.training_history.none": "Todavía no empiezo",
+  "onboarding.training_history.under_1y": "Menos de 1 año",
+  "onboarding.training_history.1_3y": "1–3 años",
+  "onboarding.training_history.3_5y": "3–5 años",
+  "onboarding.training_history.over_5y": "Más de 5 años",
+  "signup.wizard.goal.desc.lose_weight": "Primero la grasa: déficit calórico constante, mucha proteína, pesas pesadas para mantener músculo.",
+  "signup.wizard.goal.desc.build_muscle": "Ligero superávit calórico, mucha proteína y entrenamiento progresivo para músculo.",
+  "signup.wizard.goal.desc.recomposition": "Pequeño déficit con mucha proteína: pierde grasa mientras ganas músculo.",
+  "signup.wizard.goal.desc.stay_fit": "Alimentación balanceada con fuerza y cardio para mantenerte en forma.",
+  "signup.wizard.goal.desc.endurance": "Más carbohidratos como combustible, resistencia y fuerza de apoyo.",
+  "profile.training_section": "Entrenamiento y nutrición",
+  "profile.targets_updated": "Guardado. Tus metas de calorías y macros se actualizaron."
 }
