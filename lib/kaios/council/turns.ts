@@ -38,6 +38,12 @@ import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
+import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
+import {
+  loadSafetyFacts,
+  persistSafetyFactsFromMessage,
+  safetyFactLinesForPrompt,
+} from "@/lib/services/safety-facts.service";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { COUNCIL_CORE, COUNCIL_ROLE_DIGESTS } from "@/lib/kaios/capsules/council";
 import { KAI_MODE_COUNCIL } from "@/lib/kaios/capsules/kai";
@@ -350,6 +356,7 @@ async function runCouncilTurnClaimed(params: {
     { data: settings },
     { data: equipment },
     teammate,
+    safetyFacts,
   ] =
     await Promise.all([
       getAnalyticsBundle(params.userId),
@@ -374,10 +381,19 @@ async function runCouncilTurnClaimed(params: {
         .eq("id", params.userId)
         .maybeSingle(),
       loadCrossCoachSnapshot(params.userId).catch(() => ""),
+      loadSafetyFacts(admin, params.userId),
     ]).catch(async (error: unknown) => {
       if (weekClaimed) await releaseTeamMeetingWeek(params.userId, weekStart);
       throw error;
     });
+
+  // Allergies or injuries told in the team thread are kept for good too.
+  if (params.userMessage?.trim()) {
+    void persistSafetyFactsFromMessage(admin, {
+      userId: params.userId,
+      userMessage: sanitizeUserText(params.userMessage),
+    });
+  }
 
   const savedLocale = resolveLocale(profile?.locale);
   const locale = resolveActiveLocale({
@@ -457,8 +473,9 @@ async function runCouncilTurnClaimed(params: {
     }),
     userGender ? `user_gender: ${userGender}` : "",
     typeof profile?.allergies === "string" && profile.allergies.trim()
-      ? `allergies: ${profile.allergies.trim()}`
+      ? `allergies: ${safetyValueForPrompt(profile.allergies.trim())}`
       : "",
+    ...safetyFactLinesForPrompt(safetyFacts, params.userMessage ?? undefined),
   ]
     .filter(Boolean)
     .join("; ");

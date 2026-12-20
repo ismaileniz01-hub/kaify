@@ -34,6 +34,7 @@ export const SCHEMA_REGISTRY: readonly SchemaRegistryEntry[] = [
   { table: "chat_messages", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "user_coaching_state", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "coaching_memory", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
+  { table: "user_safety_facts", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "analytics_daily", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "health_steps", mode: "user_own", ownerColumn: "user_id", note: "select-only" },
   { table: "user_market_inventory", mode: "user_own", ownerColumn: "user_id", note: "select-only" },

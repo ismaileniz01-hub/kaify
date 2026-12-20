@@ -2,6 +2,7 @@
  * Loads what a coach reply needs (history, profile, safety and coaching
  * state) and settles its token quota. Split out of chat.service.ts (K-110).
  */
+import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
 import type { AdminSupabaseClient } from "@/lib/supabase/admin";
 import { logger } from "@/lib/logger";
 import { decryptField, decryptMessageRow, decryptMessageRows } from "@/lib/security/field-crypto";
@@ -183,6 +184,8 @@ export function buildStateSummary(
   state: CoachingStateRow | null,
   fitnessContext?: string,
   extras?: {
+    /** Permanent safety facts told in chat (safety-facts.service). */
+    safetyFactLines?: string[];
     allergies?: string | null;
     familiarityStage?: string | null;
     userGender?: ProfileGenderValue | null;
@@ -215,10 +218,13 @@ export function buildStateSummary(
   });
   if (profileContext) parts.push(profileContext);
   if (extras?.under18) parts.push("user_age_band: under_18");
-  if (extras?.allergies) parts.push(`allergies: ${extras.allergies}`);
+  if (extras?.allergies) parts.push(`allergies: ${safetyValueForPrompt(extras.allergies)}`);
+  for (const line of extras?.safetyFactLines ?? []) parts.push(line);
   if (extras?.userGender === "male") parts.push("user_gender: male");
   if (extras?.userGender === "female") parts.push("user_gender: female");
-  if (state?.injury_notes) parts.push(`injuries/limitations: ${state.injury_notes}`);
+  if (state?.injury_notes) {
+    parts.push(`injuries/limitations: ${safetyValueForPrompt(state.injury_notes)}`);
+  }
   if (extras?.crossCoachSnapshot && extras.crossCoachSnapshot.trim()) {
     parts.push(extras.crossCoachSnapshot.trim());
   }

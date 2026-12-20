@@ -29,6 +29,8 @@ import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
 import { summarizePhysiqueScores } from "@/lib/kaios/context/physique-summary";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
+import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
+import { loadSafetyFacts, safetyFactLinesForPrompt } from "@/lib/services/safety-facts.service";
 import { formatTrustedProfileContext } from "@/lib/ai/chat-context";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
@@ -158,7 +160,7 @@ async function loadPhotoUserState(
   admin: AdminClient,
   userId: string,
 ): Promise<string> {
-  const [profile, { data: settings }, snapshot] = await Promise.all([
+  const [profile, { data: settings }, snapshot, safetyFacts] = await Promise.all([
     readSafetyProfile("photo.profile", () =>
       admin
         .from("profiles")
@@ -174,6 +176,7 @@ async function loadPhotoUserState(
       .eq("user_id", userId)
       .maybeSingle(),
     loadCrossCoachSnapshot(userId).catch(() => ""),
+    loadSafetyFacts(admin, userId),
   ]);
   const parsed = profile?.gender ? parseGenderInput(String(profile.gender)) : null;
   const parts = [
@@ -193,8 +196,9 @@ async function loadPhotoUserState(
       ),
     }),
     typeof profile?.allergies === "string" && profile.allergies.trim()
-      ? `allergies: ${profile.allergies.trim()}`
+      ? `allergies: ${safetyValueForPrompt(profile.allergies.trim())}`
       : "",
+    ...safetyFactLinesForPrompt(safetyFacts),
     parsed === "male" ? "user_gender: male" : parsed === "female" ? "user_gender: female" : "",
     snapshot,
   ].filter((part) => part && part.trim());

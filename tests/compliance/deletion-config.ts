@@ -24,6 +24,7 @@ export const CASCADE_ON_DELETE_TABLES: readonly DeletionTableSpec[] = [
   { table: "chat_messages", column: "user_id", behavior: "cascade", notes: "" },
   { table: "user_coaching_state", column: "user_id", behavior: "cascade", notes: "" },
   { table: "coaching_memory", column: "user_id", behavior: "cascade", notes: "" },
+  { table: "user_safety_facts", column: "user_id", behavior: "cascade", notes: "" },
   { table: "analytics_daily", column: "user_id", behavior: "cascade", notes: "" },
   { table: "health_steps", column: "user_id", behavior: "cascade", notes: "" },
   { table: "user_market_inventory", column: "user_id", behavior: "cascade", notes: "" },
