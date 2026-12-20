@@ -22,14 +22,14 @@ export function AuthLoadingFallback({
 
   return (
     <div
-      className="landing-site flex min-h-dvh items-center justify-center bg-black px-6 text-center"
+      className="landing-site flex min-h-dvh items-center justify-center bg-[var(--ink-0,#07060b)] px-6 text-center"
       role="status"
       aria-live="polite"
     >
       <div className="flex max-w-sm flex-col items-center gap-4">
         {!timedOut && (
           <div
-            className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-purple-400"
+            className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-[#a98bff]"
             aria-hidden
           />
         )}
@@ -43,7 +43,7 @@ export function AuthLoadingFallback({
             ? "Reload this page. If it still does not appear, try another browser or the installed app."
             : "This page should appear in a few seconds."}{" "}
           <a
-            className="font-semibold text-purple-300 underline underline-offset-4"
+            className="font-semibold text-[#a98bff] underline underline-offset-4"
             href={href}
           >
             Reload this page
@@ -54,7 +54,7 @@ export function AuthLoadingFallback({
           <p className="text-xs leading-5 text-zinc-400">
             JavaScript is required to sign in. Enable it, then
             {" "}
-            <a className="font-semibold text-purple-300 underline" href={href}>
+            <a className="font-semibold text-[#a98bff] underline" href={href}>
               open {label}
             </a>
             .
