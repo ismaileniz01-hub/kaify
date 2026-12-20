@@ -722,6 +722,32 @@ export type Database = {
         Update: Partial<CoachingMemoryInsert>;
         Relationships: [];
       };
+      user_safety_facts: {
+        Row: {
+          id: string;
+          user_id: string;
+          kind: string;
+          value: string;
+          source: string;
+          source_message_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          user_id: string;
+          kind: string;
+          value: string;
+          source?: string;
+          source_message_id?: string | null;
+          created_at?: string;
+        };
+        Update: Partial<{
+          kind: string;
+          value: string;
+          source: string;
+          source_message_id: string | null;
+        }>;
+        Relationships: [];
+      };
       referrals: {
         Row: ReferralRow;
         Insert: { referrer_id: string; referred_id: string; code: string } & Partial<

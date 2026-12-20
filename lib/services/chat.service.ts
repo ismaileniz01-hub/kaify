@@ -12,6 +12,11 @@ import { refundQuota } from "@/lib/ai/quota-guard";
 import { AiError, toApiError } from "@/lib/ai/errors";
 import { getCoachOrThrow } from "@/lib/services/coach.service";
 import { getRecentMemories, persistUserMessageMemories } from "@/lib/services/memory.service";
+import {
+  loadSafetyFacts,
+  persistSafetyFactsFromMessage,
+  safetyFactLinesForPrompt,
+} from "@/lib/services/safety-facts.service";
 import { TOKEN_BUDGET } from "@/lib/ai/budget";
 import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import {
@@ -250,7 +255,7 @@ async function* streamKaiosCoachReply(
       }
     }
 
-    const [, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow] =
+    const [, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow, safetyFacts] =
       await Promise.all([
         coachLookup,
         getProfileLocaleAndSafety(admin, params.userId),
@@ -265,6 +270,7 @@ async function* streamKaiosCoachReply(
           .eq("user_id", params.userId)
           .eq("coach_id", coachId)
           .eq("thread_type", "direct"),
+        loadSafetyFacts(admin, params.userId),
       ]);
 
     const requestedLocale = params.explicitLocale
@@ -317,6 +323,7 @@ async function* streamKaiosCoachReply(
     ].slice(0, 8);
 
     const userState = buildStateSummary(state, fitnessContext, {
+      safetyFactLines: safetyFactLinesForPrompt(safetyFacts, cleanMessage),
       allergies: profileMeta.allergies,
       familiarityStage,
       userGender: profileMeta.userGender,
@@ -399,6 +406,15 @@ async function* streamKaiosCoachReply(
       persistUserMessageMemories({
         userId: params.userId,
         coachId: params.coachId,
+        userMessage: cleanMessage,
+        sourceMessageId: insertedUser?.id ?? null,
+      }),
+    );
+    // Allergies, injuries and health limits are stored for good (not the
+    // 90-day keyed memory above).
+    after(() =>
+      persistSafetyFactsFromMessage(admin, {
+        userId: params.userId,
         userMessage: cleanMessage,
         sourceMessageId: insertedUser?.id ?? null,
       }),

@@ -166,7 +166,13 @@ describe("GET /api/cron/cleanup", () => {
       complete: true,
       resumedFromCursor: true,
     });
-    expect(h.cache.size).toBe(0);
+    expect(h.cache.has("cron:cleanup:streak:cursor:v1")).toBe(false);
+    // The safety-facts backfill found nothing to move and marked itself done.
+    expect(h.cache.get("cron:safety-facts-backfill:cursor:v1")).toEqual({
+      phase: "done",
+      afterId: null,
+    });
+    expect(h.cache.size).toBe(1);
     expect(h.runs).toEqual([["backup-verification", "ok"], ["cleanup", "ok"]]);
   });
 

@@ -2,6 +2,7 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { localTodayDate } from "@/lib/date-utils";
 import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { countConsecutiveRestDays, gymSkipFacts } from "@/lib/ai/count-consecutive-rest-days";
+import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
 
 export { countConsecutiveRestDays, gymSkipFacts } from "@/lib/ai/count-consecutive-rest-days";
 
@@ -10,6 +11,9 @@ type WorkoutRow = {
   workouts_completed: number | null;
   workouts_target?: number | null;
 };
+
+/** Longest free-text note onboarding accepts (onboarding.schema.ts). */
+const ONBOARDING_NOTE_MAX = 500;
 
 function trimNote(value: string | null | undefined, max = 120): string | null {
   if (typeof value !== "string") return null;
@@ -67,11 +71,13 @@ export function formatTrustedProfileContext(
   const diet = trimNote(input.dietaryPreference, 32);
   if (diet) parts.push(`dietary_preference: ${diet}`);
 
-  const disliked = trimNote(input.dislikedFoods);
-  if (disliked) parts.push(`disliked_foods: ${disliked}`);
+  // Onboarding allows 500 characters. Both used to be cut at 120, so the end
+  // of a longer health note never reached a coach.
+  const disliked = trimNote(input.dislikedFoods, ONBOARDING_NOTE_MAX);
+  if (disliked) parts.push(`disliked_foods: ${safetyValueForPrompt(disliked)}`);
 
-  const health = trimNote(input.healthConditions);
-  if (health) parts.push(`health_limitations: ${health}`);
+  const health = trimNote(input.healthConditions, ONBOARDING_NOTE_MAX);
+  if (health) parts.push(`health_limitations: ${safetyValueForPrompt(health)}`);
 
   const equipment = trimNote(input.equipmentAccess, 32);
   if (equipment) parts.push(`equipment_access: ${equipment}`);

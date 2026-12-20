@@ -72,6 +72,14 @@ export async function seedUserOwnedRows(
       }),
       `coaching_memory ${label}`,
     );
+    await must(
+      admin.from("user_safety_facts").insert({
+        user_id: uid,
+        kind: "allergy",
+        value: `safety-${label}`,
+      }),
+      `user_safety_facts ${label}`,
+    );
 
     // analytics / health
     await must(

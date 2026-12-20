@@ -32,7 +32,8 @@ export type EncryptedField =
   | "coaching_memory.summary"
   | "coaching_memory.key_facts"
   | "user_coaching_state.injury_notes"
-  | "profiles.health_conditions";
+  | "profiles.health_conditions"
+  | "user_safety_facts.value";
 
 export const FIELD_CIPHER_PREFIX = "kfe1:";
 
@@ -241,6 +242,7 @@ export const ENCRYPTED_COLUMNS: Readonly<Record<string, readonly EncryptedField[
   coaching_memory: ["coaching_memory.summary", "coaching_memory.key_facts"],
   user_coaching_state: ["user_coaching_state.injury_notes"],
   profiles: ["profiles.health_conditions"],
+  user_safety_facts: ["user_safety_facts.value"],
 };
 
 /** Decrypts every known encrypted column on an exported row of `table`. */

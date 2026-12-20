@@ -8,7 +8,10 @@ import { defineConfig } from "vitest/config";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["tests/kaios/live/coach-human-feel.live.test.ts"],
+    include: [
+      "tests/kaios/live/coach-human-feel.live.test.ts",
+      "tests/kaios/live/coach-safety-facts.live.test.ts",
+    ],
     globals: true,
     testTimeout: 3_600_000,
     setupFiles: ["tests/setup/web-storage.ts"],

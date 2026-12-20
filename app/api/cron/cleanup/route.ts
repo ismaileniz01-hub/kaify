@@ -9,6 +9,7 @@ import { cacheGet, cacheSet, cacheDelete } from "@/lib/cache";
 import { createExecutionBudget, runBatchedWithBudget } from "@/lib/cron/execution-budget";
 import { logger } from "@/lib/logger";
 import { runFieldEncryptionBackfill } from "@/lib/services/field-encryption-backfill.service";
+import { runSafetyFactsBackfill } from "@/lib/services/safety-facts-backfill.service";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -98,6 +99,15 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
       return null;
     });
 
+    // Move allergies, injuries and health limits told before user_safety_facts
+    // existed into it (idempotent; nothing left to do once complete).
+    const safetyFacts = await runSafetyFactsBackfill(admin, 15_000).catch((error) => {
+      logger.warn("cron.cleanup safety facts backfill failed", {
+        error: error instanceof Error ? error.message : "unknown",
+      });
+      return null;
+    });
+
     const payload = {
       ranAt: new Date().toISOString(),
       backup: {
@@ -112,6 +122,9 @@ export const GET = defineCronRoute("/api/cron/cleanup", async () => {
         complete: checkpoint.complete,
         resumedFromCursor: Boolean(saved),
         ...(fieldEncryption?.enabled ? { fieldEncryption } : {}),
+        ...(safetyFacts && (safetyFacts.added > 0 || !safetyFacts.complete)
+          ? { safetyFacts }
+          : {}),
       },
     };
 

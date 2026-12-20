@@ -31,6 +31,7 @@ export const RETENTION_REGISTRY: readonly RetentionRegistryEntry[] = [
   { table: "chat_messages", classification: "PRODUCT_HISTORY", retainMonths: RETENTION.chatMonths, purged: true, rationale: "Coach history; GDPR retention window." },
   { table: "user_coaching_state", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Current coaching preferences." },
   { table: "coaching_memory", classification: "PRODUCT_HISTORY", retainMonths: RETENTION.coachingMemoryMonths, purged: true, rationale: "Derived memory from chat." },
+  { table: "user_safety_facts", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Allergies, injuries and health limits told in chat; kept for the life of the account so coaching stays safe. Account deletion cascades." },
   { table: "analytics_daily", classification: "PRODUCT_HISTORY", retainMonths: RETENTION.analyticsMonths, purged: true, rationale: "User-visible analytics history." },
   { table: "health_steps", classification: "PRODUCT_HISTORY", retainMonths: RETENTION.healthStepsMonths, purged: true, rationale: "Synced step history." },
   { table: "user_market_inventory", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Owned cosmetics; not high-churn events." },

@@ -78,7 +78,7 @@ describe("route guards run in one wave (K-047)", () => {
 
   it("the chat preflight loads the coach in the same wave as its context", () => {
     expect(read("lib/services/chat.service.ts")).toMatch(
-      /const \[, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow\] =\s+await Promise\.all\(\[\s+coachLookup,/,
+      /const \[, profileMeta, state, memories, fitnessContext, crossCoachSnapshot, history, msgCountRow, safetyFacts\] =\s+await Promise\.all\(\[\s+coachLookup,/,
     );
   });
 });

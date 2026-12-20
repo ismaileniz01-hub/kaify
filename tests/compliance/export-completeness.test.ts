@@ -11,6 +11,7 @@ const REQUIRED_EXPORT_TABLES = [
   "chat_messages",
   "user_coaching_state",
   "coaching_memory",
+  "user_safety_facts",
   "analytics_daily",
   "health_steps",
   "user_market_inventory",
