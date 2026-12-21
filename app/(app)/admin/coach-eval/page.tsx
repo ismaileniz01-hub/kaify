@@ -54,7 +54,8 @@ export default function AdminCoachEvalPage() {
       setError(
         err instanceof ApiClientError && err.code === "CONFLICT"
           ? t("admin.coach_eval.already_running")
-          : t("admin.coach_eval.start_error"),
+          : // Show the server's reason too, so a failed start can be fixed.
+            `${t("admin.coach_eval.start_error")}${err instanceof Error && err.message ? ` (${err.message})` : ""}`,
       );
       void load();
     } finally {
