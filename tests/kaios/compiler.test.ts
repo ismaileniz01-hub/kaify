@@ -67,8 +67,9 @@ describe("compilePrompt (casual kai)", () => {
     expect(sys).not.toContain(compiled.canary);
     expect(compiled.messages[1]?.content).toContain(compiled.canary);
     expect(compiled.messages[1]?.content).toContain("<<<BEGIN_USER_MESSAGE_");
-    expect(compiled.messages[1]?.content).toContain("REPLY LANGUAGE");
-    expect(compiled.messages[1]?.content).toContain("Turkish");
+    // Full language rules sit in the cached prefix; the turn keeps a one-line reminder.
+    expect(sys).toContain("REPLY LANGUAGE");
+    expect(compiled.messages[1]?.content).toContain("Reply only in Turkish");
   });
 });
 
