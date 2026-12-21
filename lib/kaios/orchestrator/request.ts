@@ -56,6 +56,7 @@ import {
 import { maybeQueueCoachLogConfirmation } from "@/lib/kaios/analytics/chat-log";
 import {
   answerOpenCardFromChat,
+  type ChatCardAnswer,
   closeReofferedCard,
   truthsFromChatYes,
 } from "@/lib/kaios/analytics/chat-answer";
@@ -105,6 +106,11 @@ export type OrchestrateChatInput = {
   conversationTurns?: ChatTurn[];
   hasImage?: boolean;
   signal?: AbortSignal;
+  /**
+   * Coach eval: run the model and every read, but write nothing for the
+   * (synthetic) user — no analytics cards, no answers to open cards.
+   */
+  dryRun?: boolean;
 };
 
 export type OrchestrateResultMeta = {
@@ -573,12 +579,14 @@ export async function* orchestrateCoachChat(
 
   // A typed answer to the coach's open card ("evet", "hayır", or the coach's
   // own ⟦log:yes⟧ / ⟦log:no⟧) answers THAT card before any new card opens.
-  const answer = await answerOpenCardFromChat({
-    userId: input.userId,
-    coachId: input.coachId,
-    message: input.message,
-    logSignal,
-  });
+  const answer: ChatCardAnswer = input.dryRun
+    ? { chatAnswer: null, resolved: [], applied: false, answeredAlready: false, truths: [] }
+    : await answerOpenCardFromChat({
+        userId: input.userId,
+        coachId: input.coachId,
+        message: input.message,
+        logSignal,
+      });
   const chatAnswer = answer.chatAnswer;
   const resolvedConfirmations = answer.resolved;
   const answeredAlready = answer.answeredAlready;
@@ -598,6 +606,7 @@ export async function* orchestrateCoachChat(
   }
 
   if (
+    !input.dryRun &&
     !confirmation &&
     !appliedExistingConfirmation &&
     !answeredAlready &&
@@ -652,24 +661,31 @@ export async function* orchestrateCoachChat(
     (t) => t.tool === "recordHydration" && t.status === "SUCCEEDED",
   );
 
-  if (!confirmation && !appliedExistingConfirmation) {
-    const coachLog = await maybeQueueCoachLogConfirmation({
-      userId: input.userId,
-      coach: input.coachId,
-      userMessage: input.message,
-      assistantText,
-      previousAssistantMessage: previousAssistant,
-      alreadyConfirming: Boolean(confirmation),
-      modelSignal: logSignal,
-    });
-    actionTruth = [...actionTruth, ...coachLog.truths];
-    if (coachLog.confirmation) confirmation = coachLog.confirmation;
-    if (
-      coachLog.truths.some(
-        (t) => t.tool === "recordHydration" && t.status === "SUCCEEDED",
-      )
-    ) {
-      waterSaved = true;
+  if (!input.dryRun && !confirmation && !appliedExistingConfirmation) {
+    // A card that cannot be stored must not cost the user the reply itself.
+    try {
+      const coachLog = await maybeQueueCoachLogConfirmation({
+        userId: input.userId,
+        coach: input.coachId,
+        userMessage: input.message,
+        assistantText,
+        previousAssistantMessage: previousAssistant,
+        alreadyConfirming: Boolean(confirmation),
+        modelSignal: logSignal,
+      });
+      actionTruth = [...actionTruth, ...coachLog.truths];
+      if (coachLog.confirmation) confirmation = coachLog.confirmation;
+      if (
+        coachLog.truths.some(
+          (t) => t.tool === "recordHydration" && t.status === "SUCCEEDED",
+        )
+      ) {
+        waterSaved = true;
+      }
+    } catch (error) {
+      logger.warn("[orchestrator] coach log card failed", {
+        error: error instanceof Error ? error.message : "unknown",
+      });
     }
   }
 

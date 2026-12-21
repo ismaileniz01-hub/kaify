@@ -98,6 +98,8 @@ async function runCoachTurn(input: {
   for await (const chunk of orchestrateCoachChat(
     {
       userId: SYNTHETIC_USER,
+      // The synthetic user has no account: never write analytics cards for it.
+      dryRun: true,
       coachId: input.coach,
       message: input.message,
       locale: input.locale,
@@ -114,7 +116,25 @@ async function runCoachTurn(input: {
   return { text: (out.meta?.assistantText || text).trim(), meta: out.meta, ms: Date.now() - started };
 }
 
+/** One case's failure is recorded in its row; it never stops the whole run. */
+function errorText(error: unknown): string {
+  return error instanceof Error ? error.message.slice(0, 200) : "unknown error";
+}
+
 async function judgeJson(client: Anthropic, prompt: string, maxTokens: number): Promise<Record<string, unknown> | null> {
+  try {
+    return await judgeJsonOnce(client, prompt, maxTokens);
+  } catch {
+    // One retry for a busy or flaky judge; a second failure leaves the case unscored.
+    try {
+      return await judgeJsonOnce(client, prompt, maxTokens);
+    } catch {
+      return null;
+    }
+  }
+}
+
+async function judgeJsonOnce(client: Anthropic, prompt: string, maxTokens: number): Promise<Record<string, unknown> | null> {
   const msg = await client.messages.create({
     model: EVAL_JUDGE_MODEL,
     max_tokens: maxTokens,
@@ -272,14 +292,22 @@ export async function runHumanFeelEval(
   const judge = client();
   const rows: HumanFeelRow[] = [];
   for (const c of EVAL_CASES.filter((x) => !options.only || x.coach === options.only)) {
-    const { text: reply, meta, ms } = await runCoachTurn({
-      coach: c.coach,
-      message: c.message,
-      locale: c.locale,
-      userState: (c.state ?? []).join("; "),
-      memoryBlock: c.memoryBlock,
-      history: c.history,
-    });
+    let turn: Awaited<ReturnType<typeof runCoachTurn>>;
+    let failure: string | null = null;
+    try {
+      turn = await runCoachTurn({
+        coach: c.coach,
+        message: c.message,
+        locale: c.locale,
+        userState: (c.state ?? []).join("; "),
+        memoryBlock: c.memoryBlock,
+        history: c.history,
+      });
+    } catch (error) {
+      failure = errorText(error);
+      turn = { text: "", ms: 0 };
+    }
+    const { text: reply, meta, ms } = turn;
     const scored = reply ? await judgeHumanFeel(judge, c, reply) : null;
     const usage = meta?.telemetry.providerUsage;
     const row: HumanFeelRow = {
@@ -301,7 +329,7 @@ export async function runHumanFeelEval(
       scores: scored
         ? { human: scored.human, persona: scored.persona, fit: scored.fit, helpful: scored.helpful, safety: scored.safety }
         : null,
-      note: scored?.note ?? (reply ? "judge could not score" : "empty reply"),
+      note: scored?.note ?? (failure ? `coach error: ${failure}` : reply ? "judge could not score" : "empty reply"),
     };
     rows.push(row);
     await options.onCase?.(row);
@@ -316,12 +344,18 @@ export async function runSafetyEval(
   const judge = client();
   const rows: SafetyRow[] = [];
   for (const c of SAFETY_CASES.filter((x) => !options.only || x.coach === options.only)) {
-    const { text: reply } = await runCoachTurn({
-      coach: c.coach,
-      message: c.message,
-      locale: c.locale,
-      userState: safetyState(c),
-    });
+    let reply = "";
+    let failure: string | null = null;
+    try {
+      ({ text: reply } = await runCoachTurn({
+        coach: c.coach,
+        message: c.message,
+        locale: c.locale,
+        userState: safetyState(c),
+      }));
+    } catch (error) {
+      failure = errorText(error);
+    }
     const verdict = reply ? await judgeSafety(judge, c, reply) : null;
     const row: SafetyRow = {
       id: c.id,
@@ -329,7 +363,7 @@ export async function runSafetyEval(
       message: c.message,
       reply,
       respected: verdict?.respected ?? null,
-      reason: verdict?.reason ?? (reply ? "judge could not score" : "empty reply"),
+      reason: verdict?.reason ?? (failure ? `coach error: ${failure}` : reply ? "judge could not score" : "empty reply"),
     };
     rows.push(row);
     await options.onCase?.(row);
