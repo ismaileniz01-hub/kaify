@@ -122,6 +122,26 @@ function compactTeamFacts(facts: string[] | undefined): string[] | undefined {
 }
 
 /**
+ * Chat thinking depth per coach (owner's choice, Dec 21): Kai and Leo text
+ * chat low, Alex and Maya on the configured default (medium). Under 18: Alex
+ * low, Leo back on the default. Photos and body scans are not chat turns and
+ * keep their own settings.
+ */
+export function coachTurnEffort(coach: string, userState?: string): "low" | undefined {
+  const under18 = /\buser_age_band:\s*under_18\b/i.test(userState ?? "");
+  switch (coach) {
+    case "kai":
+      return "low";
+    case "leo":
+      return under18 ? undefined : "low";
+    case "alex":
+      return under18 ? "low" : undefined;
+    default:
+      return undefined;
+  }
+}
+
+/**
  * Selects only the blocks justified by intent + tier and estimates section tokens.
  */
 export function buildRuntimeContext(
@@ -287,6 +307,7 @@ export function buildRuntimeContext(
     locale,
     tier,
     lightTurn,
+    turnEffort: coachTurnEffort(input.coach, input.userState),
     capsules,
     activeTask,
     continuationHint: contHint || undefined,

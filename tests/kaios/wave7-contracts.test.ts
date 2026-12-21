@@ -23,7 +23,7 @@ describe("Wave 7 contracts", () => {
     const blob = compilePrompt(ctx)
       .messages.map((m) => m.content)
       .join("\n");
-    expect(blob).toContain("ASSISTANT_HISTORY");
+    expect(blob).toMatch(/<<<BEGIN_A_[0-9a-f]{8}>>>/);
     expect(blob).toContain("HISTORY TRUST");
     expect(blob).toContain(ALEX_CORE);
     expect(blob).not.toContain(KAI_CORE);

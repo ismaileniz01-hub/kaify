@@ -15,3 +15,17 @@ export function buildReplyLanguageDirective(replyLocale: SupportedLocale): strin
     "Never mention context data, USER_CONTEXT, or that you are reading a profile dump. Speak as a coach.",
   ].join("\n");
 }
+
+/**
+ * Coach chat: the full rules live once in the cached prefix (they depend only
+ * on the locale, like the rest of the prefix)...
+ */
+export function buildReplyLanguagePrefix(replyLocale: SupportedLocale): string {
+  const language = localeDisplayName(replyLocale);
+  return `REPLY LANGUAGE (mandatory — the user's Settings language): write your ENTIRE reply only in ${language} (${replyLocale}). Rewrite any English sentence into ${language}; exercise and food names may stay as they are.`;
+}
+
+/** ...and the current turn carries only this one-line reminder. */
+export function buildReplyLanguageReminder(replyLocale: SupportedLocale): string {
+  return `Reply only in ${localeDisplayName(replyLocale)} (${replyLocale}).`;
+}

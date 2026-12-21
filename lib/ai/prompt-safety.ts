@@ -185,6 +185,18 @@ export function wrapUntrustedInputStable(label: string, text: string): string {
 // 3. Canary + 4. system preamble
 // ---------------------------------------------------------------------------
 
+/**
+ * Chat history fence: same shape as wrapUntrustedInputStable with a one-letter
+ * label (U user, A assistant) and an 8-hex id, because it repeats on every
+ * history turn. sanitizeUserText strips any BEGIN/END scaffolding from the
+ * text first, so the fence cannot be spoofed.
+ */
+export function wrapHistoryTurn(role: "user" | "assistant", text: string): string {
+  const id = createHash("sha256").update(text).digest("hex").slice(0, 8);
+  const tag = `${role === "user" ? "U" : "A"}_${id}`;
+  return `<<<BEGIN_${tag}>>>\n${text}\n<<<END_${tag}>>>`;
+}
+
 /** Creates a secret marker to detect system-prompt leakage in the output. */
 export function createCanary(): string {
   return `KFY-${randomBytes(9).toString("hex")}`;
@@ -225,7 +237,7 @@ export function buildCanaryReminder(canary: string): string {
 
 /** Spotlight / history wrappers the model must never echo. */
 const SPOTLIGHT_BARE_RE =
-  /\b(?:BEGIN|END)_(?:ASSISTANT_HISTORY|USER_MESSAGE|USER_CONTEXT|USER_NOTE|ANALYSIS_JSON)_[a-f0-9]{8,16}\b/gi;
+  /\b(?:BEGIN|END)_(?:ASSISTANT_HISTORY|USER_MESSAGE|USER_CONTEXT|USER_NOTE|ANALYSIS_JSON|U|A)_[a-f0-9]{8,16}\b/gi;
 
 /**
  * Strip leaked BEGIN/END delimiter scaffolding from model or history text.

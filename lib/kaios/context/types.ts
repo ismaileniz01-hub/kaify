@@ -35,6 +35,11 @@ export type RuntimeContext = {
    * Never set for structured output or when safety state is present.
    */
   lightTurn?: boolean;
+  /**
+   * Per-coach thinking depth for this reply (sent as a turn effort message,
+   * so the prompt cache is untouched). Absent = the configured chat effort.
+   */
+  turnEffort?: "low";
   /** Section token estimates (chars/4). */
   breakdown: TokenBreakdown;
 };
