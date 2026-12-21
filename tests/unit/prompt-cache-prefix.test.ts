@@ -17,10 +17,17 @@ import type { ChatTurn } from "@/lib/ai/types";
 /** Claude Haiku 5.5 does not cache a shorter prefix. */
 const MIN_CACHEABLE_TOKENS = 512;
 
-function cachedPrefix(req: ReturnType<typeof toClaudeRequest>): string {
+/**
+ * Coach chat may add one more cached system block after the shared prefix:
+ * the per-user block (stable USER_CONTEXT + long-term memory).
+ */
+function cachedPrefix(req: ReturnType<typeof toClaudeRequest>, perUserBlock = false): string {
   const [first, ...rest] = req.system ?? [];
   expect(first?.cache_control).toEqual({ type: "ephemeral" });
-  for (const block of rest) expect(block.cache_control).toBeUndefined();
+  rest.forEach((block, i) => {
+    if (perUserBlock && i === 0) return;
+    expect(block.cache_control).toBeUndefined();
+  });
   return first!.text;
 }
 
@@ -65,8 +72,8 @@ describe("coach chat prefix", () => {
     const two = compilePrompt(
       buildRuntimeContext({ coach, locale: "tr", message: "antrenman programi yapar misin" } as never),
     );
-    const prefix = cachedPrefix(toClaudeRequest(one.messages));
-    expect(cachedPrefix(toClaudeRequest(two.messages))).toBe(prefix);
+    const prefix = cachedPrefix(toClaudeRequest(one.messages), true);
+    expect(cachedPrefix(toClaudeRequest(two.messages), true)).toBe(prefix);
     expect(prefix).not.toContain(one.canary);
     expect(prefix).not.toContain("2213");
     expect(estimateTextTokens(prefix)).toBeGreaterThan(MIN_CACHEABLE_TOKENS);
