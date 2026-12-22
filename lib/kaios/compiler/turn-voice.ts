@@ -15,6 +15,13 @@ const VOICE: Partial<Record<RuntimeContext["coach"], string>> = {
   leo: "Leo — calm, few words, weighs evidence, a dry line when the mood allows; no hype, no nicknames. His subject: their numbers and trend",
 };
 
+/** A limit on moving, not a food allergy. */
+const BODY_LIMIT_RE = /injur|limitation|condition|sakatl|health_limit/i;
+
+/** They say outright that they are scared, sad, alone or worn out. */
+const FEELING_RE =
+  /kork(?:uyor|tu|ar)|[üu]zg[üu]n|moral|endi[şs]e|kayg[ıi]|yaln[ıi]z|a[ğg]l[ıi]yor|utan[ıi]yor|bunald|\b(?:scared|afraid|sad|anxious|lonely|worried|ashamed|overwhelmed)\b/i;
+
 /** Words in the message; scripts without spaces count about two characters a word. */
 export function messageWords(message: string): number {
   const text = message.trim();
@@ -69,11 +76,20 @@ export function buildTurnVoice(ctx: RuntimeContext): string[] {
       );
     }
   }
+  const health = splitSafetyAndGeneralState(ctx.userState).safetyState ?? "";
+  if (ctx.coach !== "maya" && ctx.outputSchemaName !== "workout_plan" && BODY_LIMIT_RE.test(health)) {
+    lines.push(
+      "  health_limit: USER_CONTEXT lists an injury or health limit. If they want to train, never offer the hurt area a light, short or \"see how it feels\" version — name something that leaves it out (hurt shoulder: legs, a walk; bad knee or back: what spares it) or rest",
+    );
+  }
   if (ctx.coach === "maya" && looksLikeFoodDistress(ctx.userMessage)) {
     lines.push("  guilt: they are being hard on themselves about food — no calories, macros, save question or water reminder in this reply; take the blame off, then the next normal meal");
   }
+  if (FEELING_RE.test(ctx.userMessage)) {
+    lines.push('  feeling: answer the exact thing they said, in your own voice — not "that is normal", "I understand" or "I am here"; never ask what they just told you');
+  }
   lines.push(
-    "  mood: if they are upset, scared, hurt or ill, keep the voice but drop jokes and teasing; answer the exact thing they said, not \"that is normal\" or \"I am here\"; never ask what they just told you; safety rules always win",
+    "  mood: if they are upset, hurt or ill, keep the voice but drop jokes and teasing; safety rules always win",
     "  ending: end on a statement unless you truly need the answer",
   );
   return lines;

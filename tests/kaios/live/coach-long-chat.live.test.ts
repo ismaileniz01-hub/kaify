@@ -1,11 +1,11 @@
 /**
- * LIVE long-chat eval (lib/kaios/eval/long-chat.ts). EVAL_COACH picks one
+ * LIVE long-chat eval (./long-chat.ts). EVAL_COACH picks one
  * coach, EVAL_OUT_DIR the output folder. Skips without ANTHROPIC_API_KEY.
  */
 import { expect, it } from "vitest";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { LONG_CHATS, runLongChat } from "@/lib/kaios/eval/long-chat";
+import { LONG_CHATS, runLongChat } from "./long-chat";
 import { liveCredentials, skipReason } from "./credentials";
 
 const ONLY = process.env.EVAL_COACH?.trim().toLowerCase();

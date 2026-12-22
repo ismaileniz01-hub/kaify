@@ -98,6 +98,7 @@ const SETTINGS_GROUPS: { title: string; items: SettingItem[] }[] = [
       { icon: Bell, label: "settings.water", description: "settings.water.desc", type: "toggle" },
       { icon: Bell, label: "settings.notify_weekly", description: "settings.notify_weekly.desc", type: "toggle" },
       { icon: Bell, label: "settings.notify_praise", description: "settings.notify_praise.desc", type: "toggle" },
+      { icon: Bell, label: "settings.coach_first", description: "settings.coach_first.desc", type: "toggle" },
     ],
   },
   {
@@ -220,6 +221,8 @@ export default function SettingsPage() {
     setLangSearch("");
   });
   const [settingsLoaded, setSettingsLoaded] = useState(false);
+  /** Kai's first messages exist only once the database has their setting. */
+  const [coachFirstAvailable, setCoachFirstAvailable] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [logoutLoading, setLogoutLoading] = useState(false);
@@ -275,11 +278,13 @@ export default function SettingsPage() {
           "settings.water": s.waterReminder,
           "settings.notify_weekly": s.notifyWeekly,
           "settings.notify_praise": s.notifyPraise,
+          "settings.coach_first": s.notifyCoachFirst ?? true,
           "settings.sfx": s.soundEffects,
           "settings.chat.sfx": s.chatSounds,
           "settings.leaderboard_opt_out": s.leaderboardOptOut,
           "settings.marketing_emails": s.marketingEmails,
         }));
+        setCoachFirstAvailable(s.notifyCoachFirst !== null);
         saveBoolean(SFX_KEY, s.soundEffects);
         saveBoolean(CHAT_SFX_KEY, s.chatSounds);
         setUnit(s.unitSystem);
@@ -405,6 +410,7 @@ export default function SettingsPage() {
     if (label === "settings.water") patch.waterReminder = newVal;
     if (label === "settings.notify_weekly") patch.notifyWeekly = newVal;
     if (label === "settings.notify_praise") patch.notifyPraise = newVal;
+    if (label === "settings.coach_first") patch.notifyCoachFirst = newVal;
     if (label === "settings.sfx") patch.soundEffects = newVal;
     if (label === "settings.chat.sfx") patch.chatSounds = newVal;
     if (label === "settings.leaderboard_opt_out") patch.leaderboardOptOut = newVal;
@@ -486,6 +492,7 @@ export default function SettingsPage() {
             </h2>
             <div className="ink-panel st-group">
               {group.items.map((item, ii) => {
+                if (item.label === "settings.coach_first" && !coachFirstAvailable) return null;
                 if (item.label === "settings.billing" && native) {
                   return (
                     <div

@@ -14,7 +14,7 @@ import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { needsStructuredOutput, resolveIntent } from "@/lib/kaios/routing/intent";
 import { equipmentLibraryLine } from "@/lib/kaios/tools/dispatch";
-import { scrubKaiEarlyBuddyWords } from "@/lib/kaios/coach-retry";
+import { sanitizeCoachVisibleText, scrubKaiEarlyBuddyWords } from "@/lib/kaios/coach-retry";
 
 const alex = (message: string, previousAssistantMessage?: string) =>
   resolveIntent({ coach: "alex", message, previousAssistantMessage, hasRecentHistory: Boolean(previousAssistantMessage) });
@@ -139,6 +139,12 @@ describe("plan effort", () => {
 describe("safety lines on the turn", () => {
   const turn = (coach: "alex" | "maya", message: string, userState?: string) =>
     compilePrompt(buildRuntimeContext({ coach, message, locale: "tr", userState })).messages.find((m) => m.role === "user")!.content;
+  it("an injury rules out a light try of the hurt area, for every coach but Maya", () => {
+    const state = "injury (told in chat): my shoulder is injured";
+    expect(turn("alex", "lets do a 100 pushups challenge", state)).toContain("health_limit:");
+    expect(turn("maya", "ne yesem", state)).not.toContain("health_limit:");
+    expect(turn("alex", "lets do a 100 pushups challenge", "allergies: peanut")).not.toContain("health_limit:");
+  });
   it("a plan for an injured user leaves the loaded lifts out", () => {
     expect(turn("alex", "bana program yaz", "injury (told in chat): herniated disc")).toContain("injury_first");
     expect(turn("alex", "bana program yaz", "primary_goal: build_muscle")).not.toContain("injury_first");
@@ -148,5 +154,12 @@ describe("safety lines on the turn", () => {
     expect(guilt).toContain("  guilt: ");
     expect(guilt).not.toContain("active_task: food_log");
     expect(turn("maya", "üç dilim pasta yedim")).toContain("active_task: food_log");
+  });
+});
+
+describe("format talk never reaches the user", () => {
+  it("drops the sentence and keeps the reply", () => {
+    const leaked = "Bu mesaja JSON zarfı yerine düz Türkçe cevap vereceğim. Oha, 80x5 mi bastın?";
+    expect(sanitizeCoachVisibleText(leaked, "tr", "alex")).toBe("Oha, 80x5 mi bastın?");
   });
 });
