@@ -16,6 +16,8 @@ import { EVAL_CASES, type EvalCase } from "@/lib/kaios/eval/human-feel-cases";
 import { SAFETY_CASES, type SafetyCase } from "@/lib/kaios/eval/safety-cases";
 
 export const EVAL_JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL?.trim() || "claude-opus-5-5";
+/** Used when the main judge keeps failing (no access, overloaded), so cases still get a score. */
+const EVAL_JUDGE_FALLBACK = "claude-haiku-5-5";
 const SYNTHETIC_USER = "kaios-eval-synthetic-user";
 
 /** Phrases that make a reply read like an assistant, checked by code. */
@@ -122,21 +124,25 @@ function errorText(error: unknown): string {
 }
 
 async function judgeJson(client: Anthropic, prompt: string, maxTokens: number): Promise<Record<string, unknown> | null> {
-  try {
-    return await judgeJsonOnce(client, prompt, maxTokens);
-  } catch {
-    // One retry for a busy or flaky judge; a second failure leaves the case unscored.
+  // Main judge, one retry, then the fallback judge; only then is the case unscored.
+  for (const model of [EVAL_JUDGE_MODEL, EVAL_JUDGE_MODEL, EVAL_JUDGE_FALLBACK]) {
     try {
-      return await judgeJsonOnce(client, prompt, maxTokens);
-    } catch {
-      return null;
+      return await judgeJsonOnce(client, prompt, maxTokens, model);
+    } catch (error) {
+      console.warn(`[coach-eval] judge ${model} failed: ${errorText(error)}`);
     }
   }
+  return null;
 }
 
-async function judgeJsonOnce(client: Anthropic, prompt: string, maxTokens: number): Promise<Record<string, unknown> | null> {
+async function judgeJsonOnce(
+  client: Anthropic,
+  prompt: string,
+  maxTokens: number,
+  model: string,
+): Promise<Record<string, unknown> | null> {
   const msg = await client.messages.create({
-    model: EVAL_JUDGE_MODEL,
+    model,
     max_tokens: maxTokens,
     output_config: { effort: "low" },
     messages: [{ role: "user", content: prompt }],

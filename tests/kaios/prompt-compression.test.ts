@@ -95,6 +95,18 @@ describe("per-coach chat effort", () => {
     expect(coachTurnEffort("maya", u18)).toBeUndefined();
   });
 
+  it("an env knob overrides one coach for A/B runs", () => {
+    process.env.KAIOS_KAI_EFFORT = "medium";
+    process.env.KAIOS_MAYA_EFFORT = "low";
+    try {
+      expect(coachTurnEffort("kai")).toBeUndefined();
+      expect(coachTurnEffort("maya")).toBe("low");
+    } finally {
+      delete process.env.KAIOS_KAI_EFFORT;
+      delete process.env.KAIOS_MAYA_EFFORT;
+    }
+  });
+
   it("sends the effort on the turn message, after the cached history", () => {
     const kai = compile("kai").messages;
     expect(kai[kai.length - 1]!.effort).toBe("low");

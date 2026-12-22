@@ -16,8 +16,11 @@ export type CoachEvalRun = {
   finishedAt: string | null;
 };
 
-/** A run that has not moved for this long is treated as dead (server restart). */
-const STALE_MS = 90 * 60 * 1000;
+/**
+ * A run older than this is treated as dead (a deploy or restart cut it off).
+ * A full run takes about 15 minutes.
+ */
+const STALE_MS = 40 * 60 * 1000;
 
 type Row = {
   id: string;

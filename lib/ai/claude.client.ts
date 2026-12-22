@@ -245,7 +245,18 @@ function toRetryable(error: unknown): unknown {
       PROVIDER,
     );
   }
+  // Not an HTTP answer (network, bad base URL, invalid header value…): log
+  // what it was, with any key masked, so the cause is visible.
+  logger.warn("[claude] request error", {
+    name: error instanceof Error ? error.name : typeof error,
+    message: maskSecrets(error instanceof Error ? error.message : String(error)).slice(0, 300),
+  });
   return new AiError("AI_UPSTREAM", "Claude request failed");
+}
+
+/** Error text can echo a header value: never let an API key reach the logs. */
+function maskSecrets(text: string): string {
+  return text.replace(/sk-ant-[A-Za-z0-9_-]+/g, "sk-ant-***").replace(/sk-[A-Za-z0-9_-]{20,}/g, "sk-***");
 }
 
 function toAiError(error: unknown): AiError {

@@ -128,6 +128,16 @@ function compactTeamFacts(facts: string[] | undefined): string[] | undefined {
  * keep their own settings.
  */
 export function coachTurnEffort(coach: string, userState?: string): "low" | undefined {
+  // A/B knob without a code change: KAIOS_KAI_EFFORT=medium (or low) per coach.
+  const raw: Record<string, string | undefined> = {
+    kai: process.env.KAIOS_KAI_EFFORT,
+    alex: process.env.KAIOS_ALEX_EFFORT,
+    maya: process.env.KAIOS_MAYA_EFFORT,
+    leo: process.env.KAIOS_LEO_EFFORT,
+  };
+  const override = raw[coach]?.trim().toLowerCase();
+  if (override === "low") return "low";
+  if (override === "medium") return undefined;
   const under18 = /\buser_age_band:\s*under_18\b/i.test(userState ?? "");
   switch (coach) {
     case "kai":
