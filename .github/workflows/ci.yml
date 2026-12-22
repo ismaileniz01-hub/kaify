@@ -186,6 +186,13 @@ jobs:
       - name: Setup k6
         uses: grafana/setup-k6-action@c47136d33d365efbeb9ae7266908b5dcf98cdece # v1
 
+      - name: Warm the health probe
+        # /api/health caches its database check for 30 s. The stub database here
+        # never answers, so an uncached probe waits for the 3 s check timeout and
+        # breaks the 800 ms SLO. Whether k6 met a warm cache depended on how long
+        # ago Playwright last called it. One request makes that the same every run.
+        run: curl -sf -o /dev/null --max-time 15 -A "Mozilla/5.0" -w "status=%{http_code} total=%{time_total}s\n" http://127.0.0.1:3000/api/health
+
       - name: k6 load smoke (SLO gate)
         run: k6 run scripts/load-test/k6-smoke.js
         env:
