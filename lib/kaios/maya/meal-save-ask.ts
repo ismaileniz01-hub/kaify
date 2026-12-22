@@ -6,6 +6,7 @@
 import { isCoachRetryLine } from "@/lib/kaios/coach-retry";
 import {
   looksLikeFoodConsumption,
+  looksLikeFoodDistress,
   type CoachId,
   type Intent,
 } from "@/lib/kaios/routing/intent";
@@ -41,6 +42,7 @@ export function shouldAskMayaMealSave(input: {
   userMessage?: string;
 }): boolean {
   if (input.coachId !== "maya") return false;
+  if (looksLikeFoodDistress(input.userMessage ?? "")) return false;
   if (looksLikeFoodConsumption(input.userMessage ?? "")) return true;
   return input.intent === "meal_analysis";
 }

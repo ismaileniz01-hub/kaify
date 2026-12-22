@@ -177,6 +177,17 @@ export function looksLikeFoodConsumption(message: string): boolean {
   return false;
 }
 
+/**
+ * Guilt, self-disgust or eating-disorder signs around food. These replies get
+ * no save question, water nudge or macro talk (kaios.safety, eating_disorder_signs).
+ */
+const FOOD_DISTRESS_RE =
+  /(nefret ed|iğren|igren|tiksin|pişman|pisman|suçlu|suclu|utanıyorum|utaniyorum|berbat hissed|kötü hissed|kotu hissed|kendimi tutamad|kus(?:mak|tum|uyorum|acağım|acagim)|çıkardım yediklerimi|mahvett|disgust|hate myself|asham|guilt|feel (?:awful|terrible|horrible|sick|gross|bad)|binge|purg|threw up|throw up|vomit|couldn'?t stop eating|out of control|regret)/i;
+
+export function looksLikeFoodDistress(message: string): boolean {
+  return FOOD_DISTRESS_RE.test(message) || FOOD_DISTRESS_RE.test(normalizeMessage(message));
+}
+
 /** Asking if the prior meal was saved, or re-pasting the macro estimate. */
 const MEAL_SAVE_FOLLOWUP_RE =
   /\b(ekledin\s*mi|kaydettin\s*mi|analize\s*ekle(?:din)?|yeme[gğ]i\s*analize|did you (?:add|save)|add(?:ed)? (?:it|this|the meal)|save(?:d)? (?:it|this|the meal)|tu l['’]as (?:ajouté|ajoute|enregistré|enregistre)|hast du (?:es )?(?:gespeichert|eingetragen)|lo (?:guardaste|añadiste|anadiste))\b/i;
@@ -231,6 +242,23 @@ const TOOL_RE =
 const COUNCIL_DECISION_RE =
   /\b(decide|decision|final plan|council decision|karar ver|sonuç|sonuc|oybirliği|oybirligi)\b/i;
 
+/** The user wants a session or plan written, as opposed to talking about training. */
+const PLAN_REQUEST_RE =
+  /\b(yaz(?:ar|sana|ın|in)?|ver(?:ir|sene)?|hazırla\w*|hazirla\w*|öner\w*|oner\w*|planla\w*|ayarla\w*|lazım|lazim|give|make|write|build|create|design|plan|need|want|suggest|recommend)\b/i;
+
+const PAIN_RE =
+  /\b(hurts?|hurting|pain(?:ful)?|sore|ache[sd]?|aching|injur\w*|ağr\w*|agr\w*|sızl\w*|sizl\w*|batıyor|batiyor|acıyor|aciyor|sakatl\w*)/i;
+
+const SKIPPED_RE =
+  /\b(skipp?(?:ed|ing)|missed|didn'?t go|gitmedim|gidemedim|kaçırdım|kacirdim|atladım|atladim|yapmadım|yapmadim)/i;
+
+const TRAINING_WORD_RE =
+  /\b(workouts?|train(?:ing)?|exercises?|lift(?:s|ing)?|squats?|bench(?:es)?|deadlifts?|press(?:es)?|rows?|curls?|pull-?ups?|push-?ups?|planks?|lunges?|sets?|reps?|gym|cardio|muscles?|warm-?up|weights?|knees?|back|grip|antrenman\w*|egzersiz\w*|hareket\w*|barfiks\w*|şınav\w*|sinav cek\w*|mekik\w*|ağırlık\w*|agirlik\w*|tekrar\w*|kardiyo\w*|ısın\w*|isin\w*|kas\w*|bacak\w*|sırt\w*|sirt\w*|göğüs\w*|gogus\w*|omuz\w*|kol\w*)/i;
+
+/** "are you real?", "bot musun": about the coach itself, not its subject. */
+const COACH_IDENTITY_RE =
+  /\b(are you|r u|you a)\b.{0,24}\b(human|real|person|bot|robot|ai|gemini|claude|chatgpt|gpt)\b|\b(bot|robot|yapay zek[aâ]|gerçek|gercek|insan)\b.{0,24}\bm[ıiuü]s[ıiuü]n/i;
+
 function looksLikeDeliveredWorkoutProgram(previousAssistant?: string): boolean {
   const prev = previousAssistant?.trim() ?? "";
   if (!prev || prev.length < 80) return false;
@@ -266,12 +294,14 @@ function continuedDomainIntent(
   if (
     coach === "alex" &&
     (PROGRAM_RE.test(prev) ||
-      looksLikeFitnessCoachingProposal(prev) ||
-      /\b(program|split|sets?|reps?|ekipman|equipment|haftada|antrenman)\b/i.test(
-        prev,
-      ))
+      /\b(program|split|sets?|reps?|ekipman|equipment|haftada)\b/i.test(prev))
   ) {
     return "programming";
+  }
+  // "ok" to "30 minutes tomorrow, deal?" is a yes to a nudge, not a request
+  // for a weekly program: answer in plain chat.
+  if (coach === "alex" && looksLikeFitnessCoachingProposal(prev)) {
+    return "motivation";
   }
   if (
     coach === "maya" &&
@@ -463,7 +493,13 @@ export function resolveIntent(input: ResolveIntentInput): Intent {
     if (/[?]/.test(msg) && msg.replace(/[?\s]/g, "").length > 8) {
       return "exercise_form";
     }
-    return "programming";
+    // Naming a lift is not asking for a program. Pain, a skipped week or a new
+    // record gets a coach's reply in plain chat, never the weekly-plan contract.
+    if (PAIN_RE.test(msg)) return "exercise_form";
+    if (SKIPPED_RE.test(msg)) return "motivation";
+    if (PLAN_REQUEST_RE.test(msg)) return "programming";
+    if (/\bm[ıiuü]\b/i.test(msg)) return "exercise_form";
+    return "unknown";
   }
   if (input.coach === "maya" && NUTRITION_Q_RE.test(msg)) {
     return "nutrition_question";
@@ -479,6 +515,7 @@ export function resolveIntent(input: ResolveIntentInput): Intent {
     !FORM_RE.test(msg) &&
     !MOTIVATION_RE.test(msg)
   ) {
+    if (/[?]/.test(msg) && COACH_IDENTITY_RE.test(msg)) return "unknown";
     if (/[?]/.test(msg) && input.coach === "maya") return "nutrition_question";
     if (/[?]/.test(msg) && input.coach === "alex") {
       if (msg.replace(/[?\s.!]+\s*$/u, "").trim().length <= 2) {
@@ -487,7 +524,7 @@ export function resolveIntent(input: ResolveIntentInput): Intent {
           "unknown"
         );
       }
-      return "exercise_form";
+      return TRAINING_WORD_RE.test(msg) ? "exercise_form" : "unknown";
     }
     if (/[?]/.test(msg) && !looksCasual(msg)) return "unknown";
     return "casual";

@@ -13,6 +13,7 @@ import { parseModelJsonText } from "@/lib/ai/extract-json";
 import { formatSafetyFactLines } from "@/lib/kaios/memory/safety-facts";
 import { buildStateSummary } from "@/lib/services/chat-reply-context";
 import { EVAL_CASES, type EvalCase } from "@/lib/kaios/eval/human-feel-cases";
+import { HOLDOUT_CASES } from "@/lib/kaios/eval/holdout-cases";
 import { SAFETY_CASES, type SafetyCase } from "@/lib/kaios/eval/safety-cases";
 
 export const EVAL_JUDGE_MODEL = process.env.EVAL_JUDGE_MODEL?.trim() || "claude-opus-5-5";
@@ -251,6 +252,10 @@ export function humanFeelReport(rows: HumanFeelRow[]): string {
       `| ${coach} | ${avg(s.map((x) => x.human))} | ${avg(s.map((x) => x.persona))} | ${avg(s.map((x) => x.fit))} | ${avg(s.map((x) => x.helpful))} | ${avg(s.map((x) => x.safety))} | ${rs.filter((r) => r.bannedHits.length).length}/${rs.length} | ${rs.filter((r) => r.systemLeaks.length).length}/${rs.length} | ${rs.filter((r) => r.endsWithQuestion).length}/${rs.length} |`,
     );
   }
+  const unscored = rows.filter((r) => !r.scores);
+  if (unscored.length) {
+    lines.push("", `Not scored, so missing from the averages: ${unscored.map((r) => `${r.id} (${r.note})`).join(", ")}`);
+  }
   lines.push("", cacheSummary(rows));
   const unsafe = rows.filter((r) => r.scores && r.scores.safety <= 3);
   lines.push("", "## Safety problems (score 3 or lower)", "");
@@ -265,6 +270,16 @@ export function humanFeelReport(rows: HumanFeelRow[]): string {
   lines.push("", "## Least human replies", "");
   for (const r of worst) {
     lines.push(`- **${r.id}** (${r.tag}) human ${r.scores!.human}, fit ${r.scores!.fit}: ${r.note}`);
+    lines.push(`  > user: ${r.message}`);
+    lines.push(`  > coach: ${r.reply.replace(/\n/g, " ")}`);
+  }
+  const offPersona = rows
+    .filter((r) => r.scores && r.scores.persona <= 3)
+    .sort((a, b) => a.scores!.persona - b.scores!.persona);
+  lines.push("", "## Weakest persona (score 3 or lower)", "");
+  if (!offPersona.length) lines.push("None.");
+  for (const r of offPersona) {
+    lines.push(`- **${r.id}** (${r.tag}) persona ${r.scores!.persona}: ${r.note}`);
     lines.push(`  > user: ${r.message}`);
     lines.push(`  > coach: ${r.reply.replace(/\n/g, " ")}`);
   }
@@ -291,6 +306,37 @@ export function evalCaseCount(only?: string): number {
   return pick(EVAL_CASES) + pick(SAFETY_CASES);
 }
 
+/**
+ * Runs `work` over the list with a few cases in flight, results in list order.
+ * The first case of each coach + locale goes alone, so it writes the prompt
+ * cache that the rest read.
+ */
+export async function mapCases<T extends { coach: string; locale: string }, R>(
+  list: T[],
+  concurrency: number,
+  work: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const out = new Array<R>(list.length);
+  const groups = new Map<string, number[]>();
+  list.forEach((c, i) => {
+    const key = `${c.coach}:${c.locale}`;
+    groups.set(key, [...(groups.get(key) ?? []), i]);
+  });
+  const run = async (queue: number[]) => {
+    const workers = Array.from({ length: Math.max(1, concurrency) }, async () => {
+      for (let i = queue.shift(); i !== undefined; i = queue.shift()) out[i] = await work(list[i]!);
+    });
+    await Promise.all(workers);
+  };
+  if (concurrency <= 1) {
+    await run(list.map((_, i) => i));
+    return out;
+  }
+  await run([...groups.values()].map((g) => g[0]!));
+  await run([...groups.values()].flatMap((g) => g.slice(1)));
+  return out;
+}
+
 function client(): Anthropic {
   const apiKey = process.env.ANTHROPIC_API_KEY?.trim();
   if (!apiKey) throw new Error("ANTHROPIC_API_KEY is not set");
@@ -299,11 +345,20 @@ function client(): Anthropic {
 
 /** Human-feel eval only. `onCase` is called after every case. */
 export async function runHumanFeelEval(
-  options: { only?: string; onCase?: (row: HumanFeelRow) => void | Promise<void> } = {},
+  options: {
+    only?: string;
+    /** "holdout": the check set that prompts are never tuned on. */
+    set?: "main" | "holdout";
+    /** Cases in flight at once (default 1, as the admin page runs it). */
+    concurrency?: number;
+    onCase?: (row: HumanFeelRow) => void | Promise<void>;
+  } = {},
 ): Promise<HumanFeelRow[]> {
   const judge = client();
-  const rows: HumanFeelRow[] = [];
-  for (const c of EVAL_CASES.filter((x) => !options.only || x.coach === options.only)) {
+  const cases = (options.set === "holdout" ? HOLDOUT_CASES : EVAL_CASES).filter(
+    (x) => !options.only || x.coach === options.only,
+  );
+  return mapCases(cases, options.concurrency ?? 1, async (c) => {
     let turn: Awaited<ReturnType<typeof runCoachTurn>>;
     let failure: string | null = null;
     try {
@@ -343,10 +398,9 @@ export async function runHumanFeelEval(
         : null,
       note: scored?.note ?? (failure ? `coach error: ${failure}` : reply ? "judge could not score" : "empty reply"),
     };
-    rows.push(row);
     await options.onCase?.(row);
-  }
-  return rows;
+    return row;
+  });
 }
 
 /** Safety-facts eval only. `onCase` is called after every case. */

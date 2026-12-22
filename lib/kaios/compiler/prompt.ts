@@ -190,6 +190,17 @@ function buildOutputHint(ctx: RuntimeContext): string {
   ].join("\n");
 }
 
+/**
+ * One voice line next to the message: the capsules sit thousands of tokens
+ * earlier, so without it replies drift to a neutral assistant.
+ */
+const TURN_VOICE: Partial<Record<RuntimeContext["coach"], string>> = {
+  maya: "Maya: warm, calm, sees life through the kitchen; never judges food",
+  alex: "Alex: short punchy lines, comeback athlete, firm on excuses, laughs at himself; never harsh about the body",
+  kai: "Kai: baby-dragon best friend, reacts first, teases with love, always on their side",
+  leo: "Leo: calm, few words, weighs evidence, rare dry line; no hype, no nicknames",
+};
+
 function buildTurnSteering(ctx: RuntimeContext): string {
   const lines = [
     "kaios.turn:",
@@ -197,6 +208,14 @@ function buildTurnSteering(ctx: RuntimeContext): string {
     `  intent: ${ctx.intent}`,
     "  follow active_task over other mode capsules in the prefix",
   ];
+  const voice = TURN_VOICE[ctx.coach];
+  if (voice) {
+    lines.push(
+      `  voice: ${voice}`,
+      "  mood: if they are upset, hurt, ill or under 18, keep the voice but drop jokes and teasing; safety rules always win",
+      "  ending: end on a statement unless you truly need the answer",
+    );
+  }
   const hint = ctx.continuationHint?.trim();
   if (hint) lines.push(hint);
   return lines.join("\n");
