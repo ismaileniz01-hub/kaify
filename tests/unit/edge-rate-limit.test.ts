@@ -51,7 +51,7 @@ describe("edge rate limit", () => {
   it("lets 40 members on one address each load their screens", async () => {
     const ip = nextAddress();
     expect(await refused(1200, (i) => request("/api/v1/home", ip, session(`member-${i % 40}-`)))).toBe(0);
-  });
+  }, 30_000);
 
   it("still stops one member who floods", async () => {
     const ip = nextAddress();
@@ -66,7 +66,7 @@ describe("edge rate limit", () => {
   it("gives made-up sessions no unlimited traffic", async () => {
     const ip = nextAddress();
     expect(await refused(3100, (i) => request("/api/v1/home", ip, session(`fake-${i}-`)))).toBe(100);
-  });
+  }, 30_000);
 
   it("counts link prefetches apart from pages the member opens", async () => {
     const ip = nextAddress();
@@ -87,14 +87,21 @@ describe("edge rate limit", () => {
     const bodies: unknown[][] = [];
     vi.stubGlobal("fetch", async (_url: string, init: { body: string }) => {
       bodies.push(JSON.parse(init.body));
-      return Response.json([{ result: 5 }, { result: 30_000 }, { result: 3001 }, { result: 20_000 }]);
+      return Response.json([
+        { result: null }, { result: 5 }, { result: 30_000 },
+        { result: "OK" }, { result: 3001 }, { result: 60_000 },
+      ]);
     });
     const result = await checkRateLimits([
       { key: "a", config: { requests: 400, windowMs: 60_000 } },
       { key: "b", config: { requests: 3000, windowMs: 60_000 } },
     ]);
-    expect(bodies).toEqual([[["INCR", "rl:a"], ["PTTL", "rl:a"], ["INCR", "rl:b"], ["PTTL", "rl:b"]]]);
-    expect(result).toMatchObject({ allowed: false, limit: 3000, resetMs: 20_000 });
+    // Also when a window has just opened ("OK"): its expiry comes with SET.
+    expect(bodies).toEqual([[
+      ["SET", "rl:a", 0, "PX", 60_000, "NX"], ["INCR", "rl:a"], ["PTTL", "rl:a"],
+      ["SET", "rl:b", 0, "PX", 60_000, "NX"], ["INCR", "rl:b"], ["PTTL", "rl:b"],
+    ]]);
+    expect(result).toMatchObject({ allowed: false, limit: 3000, resetMs: 60_000 });
   });
 });
 

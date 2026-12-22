@@ -6,22 +6,27 @@ const TOKEN_KEY = "kaify_native_push_token";
 
 let pendingResolve: ((token: string) => void) | null = null;
 
+/**
+ * Kept in localStorage: sessionStorage is emptied when the app is closed, so
+ * the settings screen said "off" after every restart and sign-out could not
+ * tell the server which device to forget.
+ */
 export function getStoredNativeToken(): string | null {
-  if (typeof sessionStorage === "undefined") return null;
-  return sessionStorage.getItem(TOKEN_KEY);
+  if (typeof localStorage === "undefined") return null;
+  return localStorage.getItem(TOKEN_KEY);
 }
 
 export function setStoredNativeToken(token: string): void {
-  sessionStorage.setItem(TOKEN_KEY, token);
+  localStorage.setItem(TOKEN_KEY, token);
   pendingResolve?.(token);
   pendingResolve = null;
 }
 
 export function clearStoredNativeToken(): void {
-  sessionStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(TOKEN_KEY);
 }
 
-/** Waits for the next FCM registration event (or returns cached token). */
+/** Waits for the next registration event (or returns the stored token). */
 export function waitForNativeToken(timeoutMs = 8000): Promise<string | null> {
   const cached = getStoredNativeToken();
   if (cached) return Promise.resolve(cached);

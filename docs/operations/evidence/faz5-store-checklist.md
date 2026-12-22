@@ -11,7 +11,7 @@ Date: 2026-08-04 · Owner: Engineering
 | PrivacyInfo.xcprivacy | Done | `ios/App/App/PrivacyInfo.xcprivacy` |
 | Privacy label parity | Operator | Compare Xcode privacy report with App Store Connect + Play Data Safety |
 | Camera / photo Info.plist strings | Done | `ios/App/App/Info.plist` |
-| HealthKit strings | N/A | Feature not shipped |
+| HealthKit strings | Done | Steps sync shipped; `Info.plist` usage strings |
 | google-services pipeline | Done | example + verify script + gitignore |
 | Notification permission UX | Done | PushToggle native copy + consent |
 | `cap:sync:prod` script | Done | `npm run cap:sync:prod` |

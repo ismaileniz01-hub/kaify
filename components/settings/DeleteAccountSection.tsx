@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { apiDelete, ApiClientError } from "@/lib/api/client";
+import { isDeleteConfirmed } from "@/lib/delete-confirmation";
 import { useLang } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { looksLikeNativeWebView } from "@/lib/native/sign-out-native";
@@ -23,7 +24,7 @@ export function DeleteAccountSection() {
   const [needsStepUp, setNeedsStepUp] = useState(false);
 
   const deleteAccount = async () => {
-    if (confirm !== "DELETE" || busy) return;
+    if (!isDeleteConfirmed(confirm) || busy) return;
     setBusy(true);
     setError(null);
     try {
@@ -95,6 +96,9 @@ export function DeleteAccountSection() {
         <input
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
+          autoCapitalize="characters"
+          autoCorrect="off"
+          spellCheck={false}
           className="st-input mt-1 w-full px-3 py-2 font-mono"
           placeholder="DELETE"
         />
@@ -111,7 +115,7 @@ export function DeleteAccountSection() {
         <button
           type="button"
           data-keyboard-cta
-          disabled={confirm !== "DELETE" || busy}
+          disabled={!isDeleteConfirmed(confirm) || busy}
           onClick={() => void deleteAccount()}
           className="ink-button st-button--bad flex-1 disabled:opacity-40"
         >

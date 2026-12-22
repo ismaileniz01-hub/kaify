@@ -9,7 +9,7 @@ Code source: `lib/scalability/slo.ts`
 | Surface | SLO | Error budget (30d) | Measurement |
 |---------|-----|-------------------|-------------|
 | `/api/health` | 99.9% | ~43 min downtime | UptimeRobot + CI k6 smoke |
-| Read APIs (auth) | 99.5% | ~3.6 h | Sentry 5xx rate + Vercel analytics |
+| Read APIs (auth) | 99.5% | ~3.6 h | Sentry 5xx rate + Railway metrics |
 
 ## Latency targets (p95)
 
@@ -35,13 +35,13 @@ Code source: `lib/scalability/slo.ts`
 1. **Budget > 50% remaining** — ship features normally
 2. **Budget 25–50%** — freeze non-critical perf regressions; prefer cache/index fixes
 3. **Budget < 25%** — scale-up week: no new AI features, focus on Redis hit rate + DB advisors
-4. **Budget exhausted** — incident review; enable Supavisor; consider Vercel Pro concurrency bump
+4. **Budget exhausted** — incident review; enable Supavisor; add a Railway replica
 
 ## Monitoring checklist
 
 - [ ] UptimeRobot on `/api/health`
 - [ ] Sentry alert: >10 errors / hour on 5xx
-- [ ] Vercel Speed Insights p75 regression alert
+- [ ] `rum.vital` p75 regression alert (Railway logs)
 - [ ] Supabase dashboard: connection count + slow queries weekly
 
 See [RUNBOOK.md](../RUNBOOK.md) when SLO burn accelerates.

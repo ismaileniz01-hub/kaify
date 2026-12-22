@@ -1,6 +1,6 @@
 # Store readiness (Faz 5)
 
-Last updated: 2026-08-05 · Policy: **ADR 019 (consumption-only native; web-only signup + Paddle)**
+Last updated: 2026-12-22 · Policy: **ADR 019 (consumption-only native; web-only signup + checkout)**
 
 ## Package IDs (single source of truth)
 
@@ -37,7 +37,7 @@ npm run cap:verify-store
 2. Existing paying members sign in with email OTP or password.
 3. Users without an active paid entitlement are rejected and stay on login (plain text: create account / subscribe on kaifyai.org — no tappable checkout).
 4. Native UI contains no signup, pricing, purchase, upgrade, or external-payment button.
-5. Account creation and Paddle checkout exist only on the public website.
+5. Account creation and Creem checkout exist only on the public website.
 6. Successful website checkout may offer `kaify://login` to return to the installed app.
 
 This is a members-only consumption app. Kaify Ai is not submitted as an Apple
@@ -49,8 +49,19 @@ reader app, and no reader-app external-link entitlement is claimed.
 |------------|----------|
 | Microphone / speech | Declared; Capacitor speech plugin |
 | Camera / photos | Info.plist usage strings; UI uses OS Photo Picker / `<input type="file">`. **No `READ_MEDIA_IMAGES`.** Permissions-Policy `camera=(self)`: the live form check uses `getUserMedia`; its video is analysed on the device, never stored or sent. |
-| Push | `POST_NOTIFICATIONS` + `PushToggle` consent + runtime request |
-| HealthKit | **Not shipped** — no HealthKit entitlements/strings until a steps sync feature ships |
+| Push | `POST_NOTIFICATIONS` + `PushToggle` consent + runtime request. Android goes through FCM, iPhone directly to Apple (see below). |
+| HealthKit | Shipped: daily steps, read only, with background delivery (`HealthBackgroundSync.swift`). Declare it in App Privacy and the review notes. |
+
+## iPhone: one-time setup by the account owner
+
+The code is ready; these three steps need the Apple and Codemagic accounts.
+
+1. Apple Developer → Identifiers → `org.kaifyai.app`: switch on **Push Notifications** and **Associated Domains**. Recreate the App Store profile and upload it to Codemagic as `kaify_app_store_healthkit` (the build stops with a clear message until then).
+2. Apple Developer → Keys → create an **APNs** key. In Railway set `APNS_KEY_ID`, `APNS_TEAM_ID` (`APZ7L5F5UZ`) and `APNS_PRIVATE_KEY` (the text of the `.p8` file).
+3. Install the TestFlight build, switch notifications on in Settings and check that one arrives.
+
+Crashes of the iPhone app are read by `CrashReporter.swift` (Apple MetricKit) on the next launch and
+appear in Sentry with the tag `platform: ios`. Android uses the Sentry SDK (`SENTRY_DSN_ANDROID` in Codemagic).
 
 ## Store privacy declarations
 

@@ -105,7 +105,7 @@ bucket and are served through signed URLs that expire after an hour.
 
 Recommended production stack:
 
-1. **Cloudflare** (free) or **Vercel Firewall** in front of `kaifyai.org`
+1. **Cloudflare** (free) in front of `kaifyai.org`
 2. Rate limit `/api/*` at edge (complements Upstash app limits)
 3. Bot fight mode on login/waitlist
 4. See [waf-runbook.md](./waf-runbook.md)

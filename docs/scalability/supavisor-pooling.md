@@ -15,12 +15,12 @@ Last updated: 2026-07-05 · Scalability Faz 3
 1. Project → **Database** → **Connection string**
 2. Copy **Transaction pooler** URI (port `6543`, not `5432`)
 3. Use pooler URL only for **server-side** workloads with short transactions:
-   - Vercel API routes via `DATABASE_URL` (if direct SQL added)
+   - API routes via `DATABASE_URL` (if direct SQL added)
    - Background workers / cron with raw Postgres client
 
 **Do not** point Supabase JS client (`@supabase/supabase-js`) at the pooler for RLS-authenticated user requests — continue using the REST API + anon/service keys as today.
 
-## Vercel + Supabase JS (current architecture)
+## Railway + Supabase JS (current architecture)
 
 Kaify Ai uses **PostgREST over HTTPS**, not persistent Postgres connections from serverless functions. Pooling benefit is mainly for:
 

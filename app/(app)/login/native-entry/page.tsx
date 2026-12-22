@@ -1,14 +1,13 @@
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
 import { NATIVE_ENTRY_COPY } from "@/lib/native/native-entry-copy";
 
 /**
  * Capacitor hands off here after local auth. Hash tokens never hit the server.
+ * No wallpaper: its 100 KB of icons made this the slowest page to arrive.
  * The boot script is in layout.tsx so it runs with a CSP nonce on first HTML.
  */
 export default function NativeEntryPage() {
   return (
     <div className="phone-shell login-page relative flex min-h-dvh flex-col">
-      <FitnessWallpaper />
       <main className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 text-center">
         <p id="native-entry-status" className="text-sm text-zinc-300">
           {NATIVE_ENTRY_COPY.en.opening}

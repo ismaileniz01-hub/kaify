@@ -418,8 +418,9 @@
   }
 }
 
-/* Background icons are placed in percent of the section: wait until the page
-   has fully arrived, or they slide down while the form is still coming in. */
-.landing-site:not(:has(footer)) .signup-hero .fitness-layer-icon {
+/* The decoration behind the form is sized from the section: wait until the page
+   has fully arrived, or it slides down while the form is still coming in. */
+.landing-site:not(:has(footer)) .signup-hero > :not(.landing-container),
+.landing-site:not(:has(footer)) .signup-hero > :not(.landing-container) * {
   visibility: hidden;
 }

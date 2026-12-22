@@ -21,6 +21,7 @@ import {
   StepUpChallenge,
   isStepUpRequiredError,
 } from "@/components/auth/StepUpChallenge";
+import { isDeleteConfirmed } from "@/lib/delete-confirmation";
 import { ApiClientError } from "@/lib/api/client";
 
 type PendingEnrollment = {
@@ -258,7 +259,7 @@ export default function SecuritySettingsPage() {
   };
 
   const deleteAccount = async () => {
-    if (deleteConfirm !== "DELETE") return;
+    if (!isDeleteConfirmed(deleteConfirm)) return;
     setLoading(true);
     setError(null);
     setMessage(null);
@@ -486,13 +487,17 @@ export default function SecuritySettingsPage() {
                 type="text"
                 value={deleteConfirm}
                 onChange={(e) => setDeleteConfirm(e.target.value)}
+                autoCapitalize="characters"
+                autoCorrect="off"
+                spellCheck={false}
+                aria-label={t("settings.delete.confirm_label")}
                 placeholder="DELETE"
                 className="w-full rounded-xl border border-red-500/30 bg-black/30 px-4 py-3 text-center font-mono text-sm tracking-widest"
               />
               <button
                 type="button"
                 onClick={() => void deleteAccount()}
-                disabled={loading || deleteConfirm !== "DELETE"}
+                disabled={loading || !isDeleteConfirmed(deleteConfirm)}
                 className="w-full rounded-xl bg-red-600 py-3 text-sm font-semibold disabled:opacity-50"
               >
                 {t("settings.delete.confirm")}

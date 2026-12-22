@@ -7,6 +7,7 @@
  *   node scripts/cap-sync.mjs http://10.0.2.2:3000
  */
 import { execSync } from "node:child_process";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const argUrl = process.argv[2]?.trim();
 const requestedUrl = argUrl || process.env.CAPACITOR_SERVER_URL?.trim();
@@ -32,6 +33,15 @@ execSync("npx cap sync", {
   stdio: "inherit",
   env: syncEnv,
 });
+
+// On Windows the CLI writes "..\\..\\node_modules" into the Swift package file,
+// which is not a valid Swift string.
+const swiftPackage = "ios/App/CapApp-SPM/Package.swift";
+if (existsSync(swiftPackage)) {
+  const source = readFileSync(swiftPackage, "utf8");
+  const fixed = source.replace(/path: "([^"]+)"/g, (_, path) => `path: "${path.replaceAll("\\", "/")}"`);
+  if (fixed !== source) writeFileSync(swiftPackage, fixed);
+}
 
 if (!requestedUrl) {
   execSync("node scripts/native/verify-native-bundle.mjs", {

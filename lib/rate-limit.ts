@@ -129,28 +129,30 @@ function checkMemoryRateLimit(
 async function checkUpstashRateLimits(
   checks: readonly RateLimitCheck[],
 ): Promise<RateLimitResult[]> {
-  // Fixed-window counters using only basic data commands (INCR/PTTL/PEXPIRE),
+  // Fixed-window counters using only basic data commands (SET/INCR/PTTL/PEXPIRE),
   // which stay compatible with tokens that block EVAL/scripting. All counters
   // of one request share a single round trip.
   const pipe = await upstashPipeline(
-    checks.flatMap(({ key }) => [
+    checks.flatMap(({ key, config }) => [
+      // Opens the window with its expiry, so a new one needs no second trip.
+      ["SET", `rl:${key}`, 0, "PX", config.windowMs, "NX"],
       ["INCR", `rl:${key}`],
       ["PTTL", `rl:${key}`],
     ]),
   );
 
   const windows = checks.map(({ key, config }, i) => {
-    const incr = pipe?.[i * 2];
+    const incr = pipe?.[i * 3 + 1];
     const count = incr?.result;
     if (typeof count !== "number") {
       throw new Error(`Upstash rate-limit command failed: ${incr?.error ?? "no result"}`);
     }
-    const ttl = pipe?.[i * 2 + 1]?.result;
+    const ttl = pipe?.[i * 3 + 2]?.result;
     const ttlMs = typeof ttl === "number" ? ttl : -1;
-    return { key, config, count, ttlMs, isNew: count === 1 || ttlMs < 0 };
+    return { key, config, count, ttlMs, isNew: ttlMs < 0 };
   });
 
-  // Set the window expiry on the first hit (or if a key lost its TTL).
+  // A counter without an expiry would block its owner forever: give it one.
   const fresh = windows.filter((w) => w.isNew);
   if (fresh.length > 0) {
     const expire = await upstashPipeline(

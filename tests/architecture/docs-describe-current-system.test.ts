@@ -27,7 +27,7 @@ describe("docs describe the running system (K-054)", () => {
 
   it("no current doc presents Vercel as the host", () => {
     const offenders = markdown("docs").filter((file) =>
-      /on Vercel\b|Vercel Serverless|\| \*\*Vercel\*\* \| Hosting|Supabase Auth, Vercel/.test(readFileSync(file, "utf8")),
+      /on Vercel\b|Vercel Serverless|\| \*\*Vercel\*\* \| Hosting|Supabase Auth, Vercel|Supabase \+ Vercel|Vercel (?:analytics|cold starts|Edge|production|project)/.test(readFileSync(file, "utf8")),
     );
     expect(offenders).toEqual([]);
   });

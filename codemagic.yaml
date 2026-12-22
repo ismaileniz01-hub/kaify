@@ -74,6 +74,17 @@ workflows:
             echo "KAIFY_PROVISIONING_PROFILE is empty — expected Codemagic profile kaify_app_store_healthkit"
             exit 1
           fi
+          # Push and app links need their capabilities on the App ID, and a
+          # profile made after switching them on.
+          security cms -D -i "$KAIFY_PROVISIONING_PROFILE" > /tmp/kaify-profile.plist
+          for key in aps-environment com.apple.developer.associated-domains; do
+            if ! /usr/libexec/PlistBuddy -c "Print :Entitlements:$key" /tmp/kaify-profile.plist >/dev/null 2>&1; then
+              echo "The profile kaify_app_store_healthkit has no $key."
+              echo "Apple Developer > Identifiers > org.kaifyai.app: switch on Push Notifications and Associated Domains,"
+              echo "then recreate the profile and upload it to Codemagic under the same name."
+              exit 1
+            fi
+          done
           xcode-project use-profiles \
             --project ios/App/App.xcodeproj \
             --profile "$KAIFY_PROVISIONING_PROFILE"

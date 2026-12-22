@@ -26,6 +26,11 @@ export function clearAuthLocalState(): void {
 
 /** Ends the Supabase session and clears local auth state. */
 export async function signOutUser(): Promise<{ ok: true } | { ok: false; message: string }> {
+  if (typeof window !== "undefined") {
+    await import("@/lib/push/native-client")
+      .then(({ releaseNativePush }) => releaseNativePush())
+      .catch(() => undefined);
+  }
   clearAuthLocalState();
 
   let cookieCleared = false;

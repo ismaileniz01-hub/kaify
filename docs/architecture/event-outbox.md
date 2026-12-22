@@ -4,7 +4,7 @@ Last updated: 2026-07-05
 
 ## Phase 1 (current)
 
-Critical operations emit structured domain events via `emitDomainEvent()` → application logs (Sentry/Vercel searchable).
+Critical operations emit structured domain events via `emitDomainEvent()` → application logs (searchable in Railway logs and Sentry).
 
 Events: `account.deleted`, `account.exported`, `market.purchased`, `billing.webhook.received`, `consent.*`
 

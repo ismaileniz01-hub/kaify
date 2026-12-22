@@ -54,7 +54,7 @@ curl -s -H "Authorization: Bearer $CRON_SECRET" https://kaifyai.org/api/health
 | DB `down` in health | P1 — check Supabase status, connection pool, recent migration |
 | Degraded mode active | P2 — inspect Sentry 5xx spike, recent deploy, `ERROR_SPIKE_THRESHOLD` |
 | Single AI circuit open | P3 — fallback provider should serve; reset via self-recovery |
-| Cron job `failed` in `cron_job_runs` | P3 — inspect Vercel cron logs, re-run manually |
+| Cron job `failed` in `cron_job_runs` | P3 — inspect `cron.job_run_details` in Supabase, re-run manually |
 | Personal data exposure suspected | **Also** invoke breach playbook (72 h regulatory clock) |
 
 ---

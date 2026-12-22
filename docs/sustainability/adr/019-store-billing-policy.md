@@ -5,10 +5,10 @@
 
 ## Decision
 
-**Consumption-only native app; account creation and Paddle checkout exist only on the public website.**
+**Consumption-only native app; account creation and checkout exist only on the public website.**
 
-1. Digital subscriptions are sold and renewed through **Paddle (Merchant of Record)** on the **website** (`/pricing`, customer portal).
-2. Capacitor iOS/Android shells **must not** open Paddle Checkout, pricing CTAs, or billing portal links.
+1. Digital subscriptions are sold and renewed through **Creem (Merchant of Record; Paddle until 2026-12)** on the **website** (`/pricing`, customer portal).
+2. Capacitor iOS/Android shells **must not** open the web checkout, pricing CTAs, or billing portal links.
 3. Native UI is **sign-in only** for members who already subscribed on the web. No signup, plan cards, prices, “Choose a plan”, or Upgrade buttons.
 4. **No unpaid product session:** if the user has no active paid entitlement, the app rejects sign-in / returns to the login shell (plain text that membership is on kaifyai.org — not a tappable checkout).
 5. After a successful website checkout, the website may deep-link `kaify://login` so members return to the app. That link does not start a purchase.
@@ -21,7 +21,7 @@ This is a members-only companion model, not an Apple “reader app” claim.
 
 | Option | Why not now |
 |--------|-------------|
-| **A — Native IAP** | Requires StoreKit/Play Billing + dual entitlement with Paddle. |
+| **A — Native IAP** | Requires StoreKit/Play Billing + dual entitlement with the web store. |
 | **B — Billing Choice / external offers** | Enrollment + Play Billing still required alongside web. |
 | **C — Native signup + unpaid paywall** | Creates pricing CTAs that trigger 3.1.1 / Play Payments. Rejected. |
 
