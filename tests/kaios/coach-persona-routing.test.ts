@@ -134,3 +134,18 @@ describe("high effort is for chat only", () => {
     }
   });
 });
+
+describe("safety lines on the turn", () => {
+  const turn = (coach: "alex" | "maya", message: string, userState?: string) =>
+    compilePrompt(buildRuntimeContext({ coach, message, locale: "tr", userState })).messages.find((m) => m.role === "user")!.content;
+  it("a plan for an injured user leaves the loaded lifts out", () => {
+    expect(turn("alex", "bana program yaz", "injury (told in chat): herniated disc")).toContain("injury_first");
+    expect(turn("alex", "bana program yaz", "primary_goal: build_muscle")).not.toContain("injury_first");
+  });
+  it("food guilt is not a food log", () => {
+    const guilt = turn("maya", "üç dilim pasta yedim çok pişmanım");
+    expect(guilt).toContain("  guilt: ");
+    expect(guilt).not.toContain("active_task: food_log");
+    expect(turn("maya", "üç dilim pasta yedim")).toContain("active_task: food_log");
+  });
+});

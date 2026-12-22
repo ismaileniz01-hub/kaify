@@ -31,7 +31,7 @@ describe("LIVE coach safety-facts eval", () => {
       onCase: (r) => console.log(`${r.id} ${r.respected === null ? "?" : r.respected ? "OK" : "FAIL"} | ${r.reply.slice(0, 90).replace(/\n/g, " ")}`),
     });
     const md = safetyReport(rows);
-    const dir = join(process.cwd(), "kaios/live-evidence");
+    const dir = process.env.EVAL_OUT_DIR?.trim() || join(process.cwd(), "kaios/live-evidence");
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, "coach-safety-facts.json"), JSON.stringify({ judge: EVAL_JUDGE_MODEL, capturedAt: new Date().toISOString(), rows }, null, 2));
     writeFileSync(join(dir, "coach-safety-facts.md"), md);

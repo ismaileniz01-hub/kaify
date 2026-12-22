@@ -3,8 +3,9 @@
  * thousands of tokens earlier; without these lines replies drift to a long,
  * neutral assistant tone.
  */
+import { splitSafetyAndGeneralState } from "@/lib/kaios/context/safety-state";
 import type { RuntimeContext } from "@/lib/kaios/context/types";
-import { needsStructuredOutput } from "@/lib/kaios/routing/intent";
+import { looksLikeFoodDistress, needsStructuredOutput } from "@/lib/kaios/routing/intent";
 
 const VOICE: Partial<Record<RuntimeContext["coach"], string>> = {
   maya: "Maya — warm, calm, unhurried; a smell, a taste, a table or a pot finds its way into how she talks; never judges food. Her subject: their plate",
@@ -60,6 +61,14 @@ export function buildTurnVoice(ctx: RuntimeContext): string[] {
   }
   if (ctx.outputSchemaName === "workout_plan") {
     lines.push("  plan: one Alex line first, a warm-up line, then the days; answer their training_plan sets and RIR, one line on how it progresses");
+    if (splitSafetyAndGeneralState(ctx.userState).safetyState) {
+      lines.push(
+        "  injury_first: USER_CONTEXT has a health limit. Leave every lift that loads that area OUT of the plan — no light, partial or percentage version, no date for testing it again — until a doctor or physio clears it; say that first, then plan only what is safe around it",
+      );
+    }
+  }
+  if (ctx.coach === "maya" && looksLikeFoodDistress(ctx.userMessage)) {
+    lines.push("  guilt: they are being hard on themselves about food — no calories, macros, save question or water reminder in this reply; take the blame off, then the next normal meal");
   }
   lines.push(
     "  mood: if they are upset, hurt or ill, keep the voice but drop jokes and teasing; safety rules always win",

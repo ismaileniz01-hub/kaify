@@ -1,6 +1,7 @@
 ﻿import { selectCacheStableCapsules, intentToCapsuleTask } from "@/lib/kaios/capsules";
 import {
   looksLikeFoodConsumption,
+  looksLikeFoodDistress,
   looksLikeHydrationLog,
   looksLikeMealSaveFollowUp,
   outputBudgetForCoach,
@@ -189,7 +190,7 @@ export function buildRuntimeContext(
     ) {
       activeTask = "hydration";
     } else if (
-      looksLikeFoodConsumption(input.message) ||
+      (looksLikeFoodConsumption(input.message) && !looksLikeFoodDistress(input.message)) ||
       looksLikeMealSaveFollowUp(input.message)
     ) {
       activeTask = "food_log";
