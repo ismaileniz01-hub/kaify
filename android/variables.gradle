@@ -14,4 +14,8 @@ ext {
     androidxEspressoCoreVersion = '3.7.0'
     cordovaAndroidVersion = '14.0.1'
     sentryAndroidVersion = '8.67.0'
+    // Same Health Connect client as @capgo/capacitor-health.
+    healthConnectClientVersion = '1.1.0'
+    workManagerVersion = '2.10.1'
+    kotlinCoroutinesVersion = '1.11.0'
 }

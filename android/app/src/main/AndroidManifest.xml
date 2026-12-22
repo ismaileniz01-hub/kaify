@@ -178,10 +178,12 @@
     <!-- Vision / avatar: OS camera and Photo Picker via HTML file input (no READ_MEDIA_*).
          Live form check: getUserMedia in the WebView, analysed on the device only. -->
     <uses-permission android:name="android.permission.CAMERA" />
-    <!-- Health Connect / step count -->
-    <uses-permission android:name="android.permission.ACTIVITY_RECOGNITION" />
+    <!-- Health Connect / step count (read only). Steps come from Health Connect,
+         never from the phone's own sensor, so ACTIVITY_RECOGNITION is not needed.
+         Background reads let StepSyncWorker sync hourly while the app is closed. -->
     <uses-permission android:name="android.permission.health.READ_STEPS" />
     <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_HISTORY" />
+    <uses-permission android:name="android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND" />
 
     <queries>
         <!-- Lets the live form check find the phone's own voice (SpeakPlugin, Android 11+). -->

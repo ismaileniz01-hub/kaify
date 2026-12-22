@@ -36,6 +36,7 @@ export const USER_EXPORT_TABLES: readonly ExportTableSpec[] = [
   { table: "notifications", column: "user_id", description: "In-app notifications" },
   { table: "push_subscriptions", column: "user_id", description: "Web push subscription endpoints" },
   { table: "native_push_tokens", column: "user_id", description: "Mobile push notification tokens" },
+  { table: "health_sync_tokens", column: "user_id", description: "Devices allowed to sync steps in the background" },
   { table: "daily_chest_claims", column: "user_id", description: "Daily reward chest claims" },
   { table: "idempotency_keys", column: "user_id", description: "Server idempotency keys for your requests" },
   { table: "ai_usage_ledger", column: "user_id", description: "AI API usage and cost estimates" },

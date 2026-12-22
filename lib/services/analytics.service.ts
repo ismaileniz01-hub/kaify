@@ -1,4 +1,5 @@
 import { localTodayDate } from "@/lib/date-utils";
+import { maxStepsByDate, type StepSource } from "@/lib/health/step-merge";
 import { cached } from "@/lib/cache";
 import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
 import type { Json } from "@/lib/types/database.types";
@@ -349,7 +350,7 @@ async function loadTodayNutritionSnapshot(userId: string): Promise<AnalyticsDail
         }
       : null,
   });
-  const healthSteps = Number(todaySteps?.[0]?.steps) || 0;
+  const healthSteps = maxStepsByDate(todaySteps ?? []).get(today) ?? 0;
   if (healthSteps > 0) {
     todayDto = { ...todayDto, steps: healthSteps };
   }
@@ -414,9 +415,7 @@ export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBund
       derivedMaintenanceCalories(nutritionProfile, today),
   };
 
-  const stepsByDate = new Map(
-    (weekRows ?? []).map((row) => [row.entry_date, Number(row.steps) || 0]),
-  );
+  const stepsByDate = maxStepsByDate(weekRows ?? []);
   if (stepsByDate.has(today)) {
     todayDto = { ...todayDto, steps: stepsByDate.get(today) ?? 0 };
   }
@@ -856,21 +855,32 @@ export async function incrementTodayWorkout(userId: string): Promise<number> {
 
 export async function syncHealthSteps(
   userId: string,
-  entries: { date: string; steps: number; source: "healthkit" | "google_fit" | "manual" }[],
+  entries: { date: string; steps: number; source: StepSource; timeZone?: string | null }[],
 ): Promise<void> {
   if (entries.length === 0) return;
 
   await writeHealthStepsBatch(userId, entries);
 
-  const latestByDate = new Map<string, number>();
+  // The day's value is the highest across sources, never a sum (3a).
+  const dates = entries.map((entry) => entry.date).sort();
+  // Service-role read scoped to this user: the background upload has no session.
+  const stored = await readHealthStepsRange(
+    createAnalyticsAdminReadClient(),
+    userId,
+    dates[0]!,
+    dates[dates.length - 1]!,
+  );
+  const maxByDate = maxStepsByDate(stored);
   for (const entry of entries) {
-    latestByDate.set(entry.date, entry.steps);
+    const prev = maxByDate.get(entry.date);
+    if (prev === undefined || entry.steps > prev) maxByDate.set(entry.date, entry.steps);
   }
+  const touched = new Set(entries.map((entry) => entry.date));
 
   await Promise.all(
-    [...latestByDate.entries()].map(([date, steps]) =>
-      patchAnalyticsDaily(userId, { steps }, date),
-    ),
+    [...maxByDate.entries()]
+      .filter(([date]) => touched.has(date))
+      .map(([date, steps]) => patchAnalyticsDaily(userId, { steps }, date)),
   );
   await invalidateAnalyticsCache(userId);
 }

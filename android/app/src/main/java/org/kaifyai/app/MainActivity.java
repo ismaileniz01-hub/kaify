@@ -7,11 +7,13 @@ import android.os.Build;
 import android.os.Bundle;
 import android.webkit.WebView;
 import com.getcapacitor.BridgeActivity;
+import org.kaifyai.app.health.HealthSyncPlugin;
 
 public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SpeakPlugin.class);
+        registerPlugin(HealthSyncPlugin.class);
         registerPlugin(AppIconPlugin.class);
         super.onCreate(savedInstanceState);
         createNotificationChannel();

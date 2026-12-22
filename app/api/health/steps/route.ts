@@ -1,30 +1,17 @@
-import { z } from "zod";
 import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
+import { stepEntriesBodySchema } from "@/lib/health/steps-body";
 import { syncHealthSteps } from "@/lib/services/analytics.service";
 
 export const dynamic = "force-dynamic";
 
-const bodySchema = z.object({
-  entries: z
-    .array(
-      z.object({
-        date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-        steps: z.number().int().min(0).max(100_000),
-        source: z.enum(["healthkit", "google_fit", "manual"]).default("manual"),
-      }),
-    )
-    .min(1)
-    .max(31),
-});
-
-/** POST /api/health/steps — HealthKit / Google Fit step sync. */
+/** POST /api/health/steps — Apple Health / Health Connect step sync from the open app. */
 export const POST = defineRoute(
   // K-065: step counts are health data; store them only after health consent.
   { route: "POST /api/health/steps", rateLimit: "steps", requireAiConsent: true },
   async ({ user, request }) => {
     const raw = await request.json().catch(() => null);
-    const parsed = bodySchema.safeParse(raw);
+    const parsed = stepEntriesBodySchema.safeParse(raw);
     if (!parsed.success) {
       throw new ApiError("VALIDATION_ERROR", "Invalid step data.", parsed.error.issues);
     }
