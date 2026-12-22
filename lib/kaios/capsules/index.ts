@@ -5,6 +5,7 @@
 
 import { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
 import { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
+import { MOMENTS_CAPSULE } from "@/lib/kaios/capsules/moments";
 import { TEXTING_CAPSULE } from "@/lib/kaios/capsules/texting";
 import { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 import {
@@ -24,6 +25,7 @@ import {
 
 export { CORE_CAPSULE } from "@/lib/kaios/capsules/core";
 export { COACH_RULES_CAPSULE } from "@/lib/kaios/capsules/coach-rules";
+export { MOMENTS_CAPSULE } from "@/lib/kaios/capsules/moments";
 export { TEXTING_CAPSULE } from "@/lib/kaios/capsules/texting";
 export { SAFETY_CAPSULE } from "@/lib/kaios/capsules/safety";
 export {
@@ -260,6 +262,7 @@ export function loadCoachCapsules(
     CORE_CAPSULE,
     COACH_RULES_CAPSULE,
     TEXTING_CAPSULE,
+    MOMENTS_CAPSULE,
     LOCALIZATION_CAPSULE,
   ];
   if (locale) shared.push(getLocalePack(locale));

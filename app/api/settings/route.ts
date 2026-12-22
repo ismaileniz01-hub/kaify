@@ -26,6 +26,7 @@ const patchSchema = z
     goalsConfigured: z.boolean(),
     notifyWeekly: z.boolean(),
     notifyPraise: z.boolean(),
+    notifyCoachFirst: z.boolean(),
     quietHoursStart: z.number().int().min(0).max(23).nullable(),
     quietHoursEnd: z.number().int().min(0).max(23).nullable(),
     dailyPushCap: z.number().int().min(0).max(48),

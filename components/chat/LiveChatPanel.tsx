@@ -44,6 +44,7 @@ import {
 } from "./live-chat-message";
 import { LiveChatMessageRow, type LiveChatRowContext } from "@/components/chat/LiveChatMessageRow";
 import { useChatReactions } from "@/components/chat/useChatReactions";
+import type { FeedbackReason } from "@/lib/chat/feedback";
 import { useChatThreadExtras } from "@/components/chat/useChatThreadExtras";
 import { buildReplyText } from "@/lib/chat/reply-quote";
 import { useSound } from "@/lib/use-sound";
@@ -63,6 +64,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const { play } = useSound();
   const playReact = useCallback(() => play("react"), [play]);
   const { reactions, react, lastReaction } = useChatReactions(playReact);
+  const [askReasonId, setAskReasonId] = useState<string | null>(null);
   const lastHeardRef = useRef<string | null>(null);
   const { primary, primaryLight, secondary, ring, shadow } = contact.color;
   const coachAvatar = coachId === "kai" ? kaiAvatar : contact.avatar;
@@ -357,6 +359,18 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     }
   };
 
+  const rateCoachMessage = async (messageId: string, rating: 1 | -1, reason?: FeedbackReason) => {
+    // "Could be better" is saved at once; the reason is an optional second tap.
+    setAskReasonId(rating === -1 && !reason ? messageId : null);
+    try {
+      await apiPost("/api/chat/messages/feedback", { messageId, rating, ...(reason ? { reason } : {}) });
+      if (rating === 1 || reason) toast({ title: t("chat.feedback.thanks"), tone: "success" });
+    } catch {
+      setAskReasonId(null);
+      toast({ title: t("chat.feedback.failed"), tone: "error" });
+    }
+  };
+
   const handleRetry = (msg: LiveMessage) => {
     if (sending || msg.from !== "user" || msg.status !== "failed") return;
     if (msg.photoRetry) {
@@ -532,6 +546,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     openMenuRef,
     setOpenMenuId,
     reportCoachMessage,
+    rateCoachMessage: (id, rating, reason) => void rateCoachMessage(id, rating, reason),
+    askReasonId,
     handleRetry,
     sending,
     deleting,

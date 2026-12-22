@@ -14,7 +14,7 @@ const ERROR_CODE_RE =
   /\b(INTERNAL_ERROR|STREAM_ERROR|VALIDATION_ERROR|UNAUTHORIZED|FORBIDDEN|QUOTA_EXCEEDED|NOT_FOUND|CONFLICT|RATE_LIMITED|SERVICE_UNAVAILABLE|STEP_UP_REQUIRED|UPLOAD_TOO_LARGE|UNSUPPORTED_IMAGE|ANALYSIS_UNAVAILABLE|SAVE_FAILED|PROVIDER_UNAVAILABLE|AI_TIMEOUT|AI_UPSTREAM|AI_BAD_OUTPUT|AI_CONFIG|AI_LOW_QUALITY|AI_ENV_INVALID|TOOL_EXECUTION_FAILED)\b/;
 
 const INTERNAL_LEAK_RE =
-  /\b(schema_version|kaios\.envelope|action_truth|TOOL_RESULTS|BEGIN_USER_MESSAGE|END_USER_MESSAGE|KFY-[0-9a-f]{8,}|ZodError|TypeError)\b/i;
+  /\b(JSON|schema_version|kaios\.envelope|action_truth|TOOL_RESULTS|BEGIN_USER_MESSAGE|END_USER_MESSAGE|KFY-[0-9a-f]{8,}|ZodError|TypeError)\b/i;
 
 const HARD_FAIL_CODES = new Set([
   "UNAUTHORIZED",
@@ -157,6 +157,21 @@ export function scrubAlexGenderedAddress(input: {
     .replace(ALEX_MASCULINE_ADDRESS_RE, replacement)
     .replace(/[ \t]{2,}/g, " ")
     .trim();
+}
+
+const KAI_BUDDY_WORD_RE =
+  /[,\s]*(?<![\p{L}\p{N}])(?:kanka(?:m|cım|cim)?|dostum|buddy|pal|bro)(?![\p{L}\p{N}])/giu;
+
+/**
+ * Kai's buddy words are earned (buddy_address): never for someone he just met.
+ * The rule is in the prompt too, but the model breaks it now and then.
+ */
+export function scrubKaiEarlyBuddyWords(text: string, userState?: string | null, locale = "en"): string {
+  const stage = userState?.match(/\bfamiliarity_stage:\s*(\w+)/i)?.[1]?.toLowerCase();
+  if (stage !== "new") return text;
+  const next = text.replace(KAI_BUDDY_WORD_RE, "").replace(/^[\s,!.]+/u, "").trim();
+  if (!next) return text;
+  return next.charAt(0).toLocaleUpperCase(locale) + next.slice(1);
 }
 
 /** Quota / auth / validation stay real errors. Everything else becomes a retry line. */

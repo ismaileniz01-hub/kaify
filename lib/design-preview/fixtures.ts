@@ -224,6 +224,7 @@ export const PREVIEW_GET: Record<string, unknown> = {
     waterReminder: true,
     notifyWeekly: true,
     notifyPraise: true,
+    notifyCoachFirst: true,
     quietHoursStart: 23,
     quietHoursEnd: 8,
     dailyPushCap: 8,

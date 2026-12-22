@@ -7,6 +7,7 @@ import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
 import { isCoachRetryLine } from "@/lib/kaios/coach-retry";
 import {
   looksLikeFoodConsumption,
+  looksLikeFoodDistress,
   type CoachId,
   type Intent,
 } from "@/lib/kaios/routing/intent";
@@ -46,6 +47,7 @@ export function shouldRemindWaterAfterMeal(input: {
   userMessage?: string;
 }): boolean {
   if (input.coachId !== "maya") return false;
+  if (looksLikeFoodDistress(input.userMessage ?? "")) return false;
   const msg = input.userMessage?.trim() ?? "";
   if (parseHydrationLiters(msg) != null) return false;
   if (looksLikeFoodConsumption(msg)) return true;

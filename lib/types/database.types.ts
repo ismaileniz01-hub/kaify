@@ -413,6 +413,8 @@ type ChatMessageRow = {
   locale: string;
   created_at: string;
   client_idempotency_key?: string | null;
+  feedback?: number | null;
+  feedback_reason?: string | null;
 };
 
 type ChatMessageInsert = {
@@ -429,6 +431,8 @@ type ChatMessageInsert = {
   locale?: string;
   created_at?: string;
   client_idempotency_key?: string | null;
+  feedback?: number | null;
+  feedback_reason?: string | null;
 };
 
 type UserCoachingStateRow = {
@@ -1001,6 +1005,7 @@ export type Database = {
           quiet_hours_end: number | null;
           notify_weekly: boolean;
           notify_praise: boolean;
+          notify_coach_first: boolean;
           daily_push_cap: number;
           updated_at: string;
         };
@@ -1794,6 +1799,10 @@ export type Database = {
       };
       is_valid_timezone: {
         Args: { p_tz: string };
+        Returns: boolean;
+      };
+      rate_coach_message: {
+        Args: { p_message_id: string; p_rating: number; p_reason?: string | null };
         Returns: boolean;
       };
       mark_notifications_read: {

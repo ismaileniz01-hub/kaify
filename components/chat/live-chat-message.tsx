@@ -8,7 +8,7 @@ import { createIdempotencyKey } from "@/lib/api/client";
 import type { MessageType } from "@/lib/types/database.types";
 import type { ContactId } from "@/lib/contacts";
 import { formatTime } from "@/lib/i18n/format";
-import { MoreVertical } from "lucide-react";
+import { MoreVertical, ThumbsDown, ThumbsUp } from "lucide-react";
 import { type MessageDeliveryStatus } from "@/lib/chat/message-lifecycle";
 import { isLeoAnalysisMessage } from "@/lib/chat/pinned-card";
 
@@ -83,6 +83,10 @@ export function MessageOverflowMenu({
   onDelete,
   reportLabel,
   onReport,
+  goodLabel,
+  onGood,
+  badLabel,
+  onBad,
   replyLabel,
   onReply,
   copyLabel,
@@ -101,6 +105,10 @@ export function MessageOverflowMenu({
   /** Coach messages can be reported from the same menu. */
   reportLabel?: string;
   onReport?: () => void;
+  goodLabel?: string;
+  onGood?: () => void;
+  badLabel?: string;
+  onBad?: () => void;
   replyLabel?: string;
   onReply?: () => void;
   copyLabel?: string;
@@ -171,6 +179,23 @@ export function MessageOverflowMenu({
               {copyLabel}
             </button>
           ) : null}
+          {[
+            { label: goodLabel, run: onGood, icon: ThumbsUp },
+            { label: badLabel, run: onBad, icon: ThumbsDown },
+          ].map(({ label: text, run, icon: Icon }) =>
+            run && text ? (
+              <button
+                key={text}
+                role="menuitem"
+                type="button"
+                onClick={(event) => pick(event, run)}
+                className="flex w-full items-center gap-2 px-3 py-2 text-start text-sm text-zinc-200 transition-colors hover:bg-white/5"
+              >
+                <Icon className="h-4 w-4" aria-hidden />
+                {text}
+              </button>
+            ) : null,
+          )}
           {onReport && reportLabel ? (
             <button
               role="menuitem"

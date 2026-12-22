@@ -477,6 +477,11 @@ async function* streamKaiosCoachReply(
         locale,
         userState,
         memoryBlock: longTerm.block || undefined,
+        clock: {
+          now: new Date(),
+          timezone: profileMeta.timezone,
+          lastMessageAt: history.at(-1)?.at ?? null,
+        },
         memoryItems,
         teamFacts: compactTeamFacts(crossCoachSnapshot),
         conversationTurns: history,

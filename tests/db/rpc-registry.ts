@@ -26,7 +26,7 @@ export type RpcRegistryEntry = {
 };
 
 /** Live clean-schema SECURITY DEFINER count (pg_proc.prosecdef). */
-export const AUDIT_SECURITY_DEFINER_COUNT = 52;
+export const AUDIT_SECURITY_DEFINER_COUNT = 53;
 
 export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   // ---- client_callable (EXECUTE granted to authenticated and/or anon) ----
@@ -37,6 +37,7 @@ export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   { name: "get_user_rank", mode: "client_callable" },
   { name: "is_admin", mode: "client_callable" },
   { name: "mark_notifications_read", mode: "client_callable" },
+  { name: "rate_coach_message", mode: "client_callable" },
   {
     name: "admin_get_cache_hit_stats",
     mode: "client_callable",

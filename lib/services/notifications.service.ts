@@ -46,6 +46,8 @@ export type CreateNotificationInput = {
   params?: Record<string, unknown> | null;
   /** Prevents duplicate creation (e.g. one streak-risk per user per day). */
   dedupKey?: string | null;
+  /** Page a tap on the push opens; the home page when missing. */
+  url?: string;
 };
 
 const MAX_LIST = 50;

@@ -55,16 +55,24 @@ export function resolveEquipmentPreference(input: {
 export function equipmentCatalogCandidates(
   equipment: ExerciseEquipment,
 ): Array<{ id: string; name: string; muscle: string; equipment: ExerciseEquipment }> {
-  const perMuscle = new Map<string, number>();
   return getExerciseCatalog()
     .filter((exercise) => exercise.equipment === equipment)
-    .filter((exercise) => {
-      const count = perMuscle.get(exercise.muscle) ?? 0;
-      if (count >= 3) return false;
-      perMuscle.set(exercise.muscle, count + 1);
-      return true;
-    })
     .map(({ id, name, muscle }) => ({ id, name, muscle, equipment }));
+}
+
+/**
+ * The whole library for this equipment, one compact line per muscle. Sending
+ * only the first three per muscle left programs without rows, triceps,
+ * hamstring or calf work.
+ */
+export function equipmentLibraryLine(equipment: ExerciseEquipment): string {
+  const prefix = `${equipment}_`;
+  const byMuscle = new Map<string, string[]>();
+  for (const { id, muscle } of equipmentCatalogCandidates(equipment)) {
+    byMuscle.set(muscle, [...(byMuscle.get(muscle) ?? []), id.replace(prefix, "")]);
+  }
+  const groups = [...byMuscle].map(([muscle, ids]) => `${muscle}: ${ids.join(", ")}`).join("; ");
+  return `required_equipment: ${equipment}; exercise_library_candidates (exercise_id = "${prefix}" + name): ${groups}`;
 }
 
 export type DispatchResult = {
@@ -191,11 +199,7 @@ export async function prefetchToolKnowledge(input: {
   }
 
   if (input.coach === "alex" && input.intent === "programming" && equipment) {
-    out.knowledgeLines.push(
-      `required_equipment: ${equipment}; exercise_library_candidates: ${JSON.stringify(
-        equipmentCatalogCandidates(equipment),
-      )}`,
-    );
+    out.knowledgeLines.push(equipmentLibraryLine(equipment));
   }
 
   if (

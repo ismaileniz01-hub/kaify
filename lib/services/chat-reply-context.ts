@@ -332,11 +332,13 @@ export async function fetchRecentTurns(
       turns.push({
         role: "user",
         content: trimHistoryContent(row.content, "user"),
+        at: row.created_at,
       });
     } else if (row.sender === "coach") {
       turns.push({
         role: "assistant",
         content: trimHistoryContent(row.content, "coach"),
+        at: row.created_at,
       });
     }
   }

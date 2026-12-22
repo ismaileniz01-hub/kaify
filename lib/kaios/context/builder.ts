@@ -1,6 +1,7 @@
 ﻿import { selectCacheStableCapsules, intentToCapsuleTask } from "@/lib/kaios/capsules";
 import {
   looksLikeFoodConsumption,
+  looksLikeFoodDistress,
   looksLikeHydrationLog,
   looksLikeMealSaveFollowUp,
   outputBudgetForCoach,
@@ -20,6 +21,7 @@ import {
   looksLikeFitnessCoachingProposal,
   isThanksOnly,
 } from "@/lib/kaios/context/short-turn";
+import { isReturnAfterDays } from "@/lib/kaios/compiler/turn-moment";
 import type {
   BuildRuntimeContextInput,
   ContextTier,
@@ -127,8 +129,8 @@ function compactTeamFacts(facts: string[] | undefined): string[] | undefined {
  * low, Leo back on the default. Photos and body scans are not chat turns and
  * keep their own settings.
  */
-export function coachTurnEffort(coach: string, userState?: string): "low" | undefined {
-  // A/B knob without a code change: KAIOS_KAI_EFFORT=medium (or low) per coach.
+export function coachTurnEffort(coach: string, userState?: string): "low" | "high" | undefined {
+  // A/B knob without a code change: KAIOS_KAI_EFFORT=low, medium or high per coach.
   const raw: Record<string, string | undefined> = {
     kai: process.env.KAIOS_KAI_EFFORT,
     alex: process.env.KAIOS_ALEX_EFFORT,
@@ -138,6 +140,7 @@ export function coachTurnEffort(coach: string, userState?: string): "low" | unde
   const override = raw[coach]?.trim().toLowerCase();
   if (override === "low") return "low";
   if (override === "medium") return undefined;
+  if (override === "high") return "high";
   const under18 = /\buser_age_band:\s*under_18\b/i.test(userState ?? "");
   switch (coach) {
     case "kai":
@@ -188,7 +191,7 @@ export function buildRuntimeContext(
     ) {
       activeTask = "hydration";
     } else if (
-      looksLikeFoodConsumption(input.message) ||
+      (looksLikeFoodConsumption(input.message) && !looksLikeFoodDistress(input.message)) ||
       looksLikeMealSaveFollowUp(input.message)
     ) {
       activeTask = "food_log";
@@ -304,10 +307,17 @@ export function buildRuntimeContext(
     userMessage: estimateTextTokens(input.message),
   });
 
+  // Kai and Leo text at low effort (owner's choice), but at low effort the first
+  // message after days away was answered as if last week were today. That one
+  // message gets the default depth.
+  const returning = isReturnAfterDays(input.clock);
+  const coachEffort = coachTurnEffort(input.coach, input.userState);
+  const turnEffort = returning && coachEffort === "low" ? undefined : coachEffort;
   const lightTurn =
     intent === "casual" &&
     !outputSchemaName &&
     !safetyState &&
+    !returning &&
     ((shortTurn.function === "GREETING" && !shortTurn.needsContinuation) ||
       isThanksOnly(input.message));
 
@@ -317,7 +327,15 @@ export function buildRuntimeContext(
     locale,
     tier,
     lightTurn,
-    turnEffort: coachTurnEffort(input.coach, input.userState),
+    // A weekly plan at low effort starts in 4-6 s instead of 10-13 s and reads
+    // the same; with a health limit it keeps the deeper default.
+    turnEffort: !outputSchemaName
+      ? turnEffort
+      : outputSchemaName === "workout_plan" && !safetyState
+        ? "low"
+        : turnEffort === "high"
+          ? undefined
+          : turnEffort,
     capsules,
     activeTask,
     continuationHint: contHint || undefined,
@@ -326,6 +344,8 @@ export function buildRuntimeContext(
     memoryItems,
     teamFacts,
     knowledge,
+    clock: input.clock,
+    recentTurns: input.conversationTurns,
     conversationTurns,
     userMessage: input.message,
     outputSchemaName,

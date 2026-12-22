@@ -14,6 +14,8 @@ export type UserSettingsDTO = {
   waterReminder: boolean;
   notifyWeekly: boolean;
   notifyPraise: boolean;
+  /** Kai may write first about an event. null = not available yet (column missing). */
+  notifyCoachFirst: boolean | null;
   quietHoursStart: number | null;
   quietHoursEnd: number | null;
   dailyPushCap: number;
@@ -44,6 +46,7 @@ function mapRow(row: {
   goals_configured?: boolean;
   notify_weekly?: boolean;
   notify_praise?: boolean;
+  notify_coach_first?: boolean;
   quiet_hours_start?: number | null;
   quiet_hours_end?: number | null;
   daily_push_cap?: number | null;
@@ -55,6 +58,7 @@ function mapRow(row: {
     waterReminder: row.water_reminder,
     notifyWeekly: row.notify_weekly ?? true,
     notifyPraise: row.notify_praise ?? true,
+    notifyCoachFirst: row.notify_coach_first ?? null,
     quietHoursStart: row.quiet_hours_start ?? null,
     quietHoursEnd: row.quiet_hours_end ?? null,
     dailyPushCap: row.daily_push_cap ?? 8,
@@ -73,6 +77,7 @@ const DEFAULTS: Omit<UserSettingsDTO, "leaderboardOptOut"> = {
   waterReminder: false,
   notifyWeekly: true,
   notifyPraise: true,
+  notifyCoachFirst: null,
   quietHoursStart: null,
   quietHoursEnd: null,
   dailyPushCap: 8,
@@ -176,6 +181,9 @@ export async function upsertUserSettings(
           : {}),
         ...(settingsPatch.notifyPraise !== undefined
           ? { notify_praise: settingsPatch.notifyPraise }
+          : {}),
+        ...(typeof settingsPatch.notifyCoachFirst === "boolean"
+          ? { notify_coach_first: settingsPatch.notifyCoachFirst }
           : {}),
         ...(settingsPatch.quietHoursStart !== undefined
           ? { quiet_hours_start: settingsPatch.quietHoursStart }

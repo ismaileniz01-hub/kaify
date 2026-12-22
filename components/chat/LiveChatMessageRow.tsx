@@ -21,6 +21,10 @@ import { Check, Reply } from "lucide-react";
 import { REACTION_OPTIONS } from "@/components/chat/useChatReactions";
 import { useBubbleGestures } from "@/components/chat/useBubbleGestures";
 import { splitReplyQuote } from "@/lib/chat/reply-quote";
+import { splitCoachBubbles } from "@/lib/chat/split-bubbles";
+import { useSecondBubble } from "@/components/chat/useSecondBubble";
+import { CoachFeedbackReasons } from "@/components/chat/CoachFeedbackReasons";
+import type { FeedbackReason } from "@/lib/chat/feedback";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
 import { chatBubbleRadius, chatGroupPosition } from "@/lib/chat/message-groups";
 import { coachPoseSrc } from "@/lib/chat/coach-pose";
@@ -57,6 +61,9 @@ export type LiveChatRowContext = {
   openMenuRef: RefObject<HTMLDivElement | null>;
   setOpenMenuId: Dispatch<SetStateAction<string | null>>;
   reportCoachMessage: (messageId: string, text: string) => Promise<void>;
+  rateCoachMessage: (messageId: string, rating: 1 | -1, reason?: FeedbackReason) => void;
+  /** The reply just marked "could be better"; its reasons are open. */
+  askReasonId: string | null;
   handleRetry: (msg: LiveMessage) => void;
   sending: boolean;
   deleting: boolean;
@@ -100,6 +107,8 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
     openMenuRef,
     setOpenMenuId,
     reportCoachMessage,
+    rateCoachMessage,
+    askReasonId,
     handleRetry,
     sending,
     deleting,
@@ -119,8 +128,12 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
       ? normalizeConfirmationCard((msg.payload as { confirmation?: unknown }).confirmation)
       : null;
   const side = isCoach ? "coach" : "user";
-  const isTyping = isCoach && msg.streaming && msg.text === "";
-  const isStreamingText = isCoach && msg.streaming && msg.text !== "";
+  // A short reaction, then the rest: shown as two messages (chat replies only).
+  const parts =
+    isCoach && (msg.messageType ?? "text") === "text" ? splitCoachBubbles(msg.text) : null;
+  const restShown = useSecondBubble(parts ? parts.rest : null, Boolean(msg.fresh));
+  const isTyping = isCoach && ((msg.streaming && msg.text === "") || (parts !== null && !restShown));
+  const isStreamingText = isCoach && msg.streaming && msg.text !== "" && !isTyping;
   const isFailed = msg.status === "failed";
   const group = chatGroupPosition(visibleMessages, index);
   const authorLabel = isCoach ? contact.name : youLabel;
@@ -138,7 +151,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
   const canReact = isCoach && settled;
   const reaction = isCoach ? reactions.get(msg.id) : undefined;
   const justReacted = reaction != null && lastReaction?.id === msg.id;
-  const { quote, body } = splitReplyQuote(msg.text);
+  const { quote, body } = splitReplyQuote(parts ? parts.rest : msg.text);
   const canReply = settled && !isFailed && body.trim() !== "";
   const showMenu = settled && (canSelect || canReport || body.trim() !== "");
   const gestures = useBubbleGestures({
@@ -225,6 +238,15 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
           </span>
         ) : null}
           <>
+            {parts ? (
+              <div
+                className="chat-bubble chat-message-bubble relative mb-0.5 px-3.5 py-2"
+                data-side={side}
+                style={{ borderRadius: chatBubbleRadius(side, false, group.first) }}
+              >
+                <ChatMessageText text={parts.lead} typeIn={Boolean(msg.fresh)} />
+              </div>
+            ) : null}
             <div
               className={`chat-bubble ${chatBubbleEnterClass(side, enterMotion)} relative px-3.5 py-2 ${
                 isTyping ? "min-h-[2.75rem]" : ""
@@ -251,7 +273,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               data-tail={group.last && !isTyping && !emojis ? "" : undefined}
               data-emoji={emojis || undefined}
               onDoubleClick={canReact ? () => react(msg.id, "❤️") : undefined}
-              style={{ borderRadius: chatBubbleRadius(side, group.last, group.first) }}
+              style={{ borderRadius: chatBubbleRadius(side, group.last, group.first && !parts) }}
             >
               {isTyping ? (
                 <span className="flex items-center gap-2 py-0.5">
@@ -341,10 +363,14 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                         ? () => void reportCoachMessage(msg.id, msg.text)
                         : undefined
                     }
+                    goodLabel={canReport ? t("chat.feedback.good") : undefined}
+                    onGood={canReport ? () => rateCoachMessage(msg.id, 1) : undefined}
+                    badLabel={canReport ? t("chat.feedback.bad") : undefined}
+                    onBad={canReport ? () => rateCoachMessage(msg.id, -1) : undefined}
                     replyLabel={canReply ? t("chat.message.reply") : undefined}
                     onReply={canReply ? () => startReply(msg) : undefined}
                     copyLabel={body.trim() ? t("settings.user_id.copy") : undefined}
-                    onCopy={body.trim() ? () => copyMessage(body) : undefined}
+                    onCopy={body.trim() ? () => copyMessage(parts ? `${parts.lead}\n\n${body}` : body) : undefined}
                     reactions={
                       canReact
                         ? {
@@ -378,6 +404,9 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
               <p className="sr-only" aria-live="polite">
                 {t("chat.a11y.typing", { name: contact.name })}
               </p>
+            ) : null}
+            {isCoach && askReasonId === msg.id ? (
+              <CoachFeedbackReasons t={t} onPick={(reason) => rateCoachMessage(msg.id, -1, reason)} />
             ) : null}
             {isFailed && (
               <div

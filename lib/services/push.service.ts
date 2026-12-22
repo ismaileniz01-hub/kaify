@@ -270,7 +270,7 @@ export async function pushNotification(
     title: copy.title,
     body: copy.body,
     tag: input.type,
-    url: "/welcome",
+    url: input.url ?? "/welcome",
     icon: visual.avatar,
   };
 

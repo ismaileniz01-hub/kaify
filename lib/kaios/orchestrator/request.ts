@@ -10,6 +10,7 @@
  */
 
 import { ModelRouter } from "@/lib/ai/model-router";
+import { STRUCTURED_THINKING_TOKENS } from "@/lib/ai/claude.client";
 import { extractJsonObject } from "@/lib/ai/extract-json";
 import {
   ensureStructuredPlanVisible,
@@ -30,6 +31,7 @@ import type { ChatTurn, TokenUsage } from "@/lib/ai/types";
 import { lastAssistantMessage } from "@/lib/kaios/context/short-turn";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { compilePrompt } from "@/lib/kaios/compiler/prompt";
+import type { TurnClock } from "@/lib/kaios/compiler/turn-moment";
 import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import {
   needsStructuredOutput,
@@ -80,6 +82,7 @@ import {
   isCoachRetryLine,
   isUsableCoachReply,
   scrubAlexGenderedAddress,
+  scrubKaiEarlyBuddyWords,
   sanitizeCoachVisibleText,
 } from "@/lib/kaios/coach-retry";
 import {
@@ -100,6 +103,8 @@ export type OrchestrateChatInput = {
   userState?: string;
   /** Long-term memory block (coach-memory.ts), cached before the history. */
   memoryBlock?: string;
+  /** Their local time and when this thread last had a message. */
+  clock?: TurnClock;
   memoryItems?: string[];
   teamFacts?: string[];
   knowledge?: string[];
@@ -237,14 +242,14 @@ function structuredSystemHint(intent: Intent): string {
       '", "data":{}, "ui":{}, "actions":[] }',
     "Omit unused fields. message is localized natural coach speech.",
     intent === "programming"
-      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. If USER_CONTEXT primary_goal is lose_weight or recomposition, put exactly 2 cardio sessions in the week (HIIT or steady, the user picks; not the day before a leg day) and say the daily step goal.'
+      ? 'For weekly training plans, ui.cardType MUST be "workout_plan" and ui.days MUST list every training day with lifts, sets, and reps. The spoken message MUST also list those days and lifts (name + sets x reps) so the user can read the program without the card. After the list, add short form cues — never replace the schedule with cues-only. If they ask to write the days, write them. Layout of the list: a heading line per day with the full weekday name and its focus, then one "• lift 3x10" line per lift, a blank line between days; never several days in one paragraph. If USER_CONTEXT primary_goal is lose_weight or recomposition, put exactly 2 cardio sessions in the week (HIIT or steady, the user picks; not the day before a leg day) and say the daily step goal.'
       : "The spoken message must still contain the user-facing plan (meals, numbers, days). data/ui is a card extra, never a substitute for the message.",
     "No generic closing. Answer directly.",
     actionTruthHintForPrompt(),
     intent === "tool_action"
       ? 'For tool requests use actions:[{ "type":"<allowlistedTool>", "payload":{...} }]. Never invent tool success in message.'
       : intent === "programming"
-        ? 'Program changes are PROPOSED only. data.status must be "proposed". Never claim applied. Use only exercise_ids present in DATA/library candidates.'
+        ? 'Program changes are PROPOSED only. data.status must be "proposed". Never claim applied, and never write "proposed", "draft" or any status word in message. Use only exercise_ids present in DATA/library candidates.'
         : "",
   ]
     .filter(Boolean)
@@ -288,6 +293,7 @@ export async function* orchestrateCoachChat(
     locale: input.locale,
     userState: input.userState,
     memoryBlock: input.memoryBlock,
+    clock: input.clock,
     memoryItems: input.memoryItems,
     teamFacts: input.teamFacts,
     knowledge: knowledge.length ? knowledge : undefined,
@@ -463,6 +469,7 @@ export async function* orchestrateCoachChat(
     for await (const event of ModelRouter.streamText(messages, {
       temperature: Math.min(temperature, 0.5),
       maxTokens: ctx.maxTokens,
+      thinkingTokens: STRUCTURED_THINKING_TOKENS,
       signal: input.signal,
       usageContext: {
         // Eval runs have no account: keep their usage out of the ledger.
@@ -770,6 +777,9 @@ export async function* orchestrateCoachChat(
       locale: input.locale,
       userGender,
     });
+  }
+  if (input.coachId === "kai") {
+    assistantText = scrubKaiEarlyBuddyWords(assistantText, input.userState, input.locale);
   }
   assistantText = ensureMayaAnalyticsSavedAck({
     text: assistantText,

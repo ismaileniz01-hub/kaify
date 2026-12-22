@@ -14,6 +14,7 @@ import {
   WATER_HOURS,
   WEEKLY_HOURS,
 } from "./constants";
+import { sendCoachFirstMessages } from "@/lib/services/coach-first.service";
 import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { selectInChunks } from "@/lib/supabase/in-chunks";
 
@@ -267,6 +268,15 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
       await cacheDelete("cron:notifications:cursor:v1");
     }
 
+    // Kai's own messages come last and never fail the run.
+    let coachFirst = 0;
+    if (complete && budget.hasTimeFor(10_000)) {
+      coachFirst = await sendCoachFirstMessages(admin, now).catch((error) => {
+        logger.warn("coach-first pass failed", { error: error instanceof Error ? error.message : "unknown" });
+        return 0;
+      });
+    }
+
     logger.info("cron notifications run", {
       candidates: totalCandidates,
       created: totalCreated,
@@ -278,6 +288,7 @@ export const GET = defineCronRoute("/api/cron/notifications", async () => {
       ranAt: now.toISOString(),
       candidates: totalCandidates,
       created: totalCreated,
+      coachFirst,
       complete,
       resumedFromCursor: Boolean(saved),
     };
