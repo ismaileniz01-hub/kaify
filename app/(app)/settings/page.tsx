@@ -6,14 +6,12 @@ import {
   Bell,
   Globe,
   LogOut,
-  Search,
   Shield,
   LayoutDashboard,
   MessageCircle,
   CreditCard,
   User,
   Volume2,
-  Check,
   Gift,
 } from "lucide-react";
 import { useState, useEffect, useMemo, useCallback, type CSSProperties } from "react";
@@ -21,6 +19,7 @@ import { InlineAlert } from "@/components/InlineAlert";
 import { PushToggle } from "@/components/notifications/PushToggle";
 import { useTheme } from "@/lib/theme-context";
 import { hapticSelection } from "@/lib/native/haptics";
+import { LanguagePicker } from "@/components/settings/LanguagePicker";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { apiGet, apiPatch } from "@/lib/api/client";
@@ -31,7 +30,6 @@ import { HealthStepsSection } from "@/components/settings/HealthStepsSection";
 import { NotificationScheduleSection } from "@/components/settings/NotificationScheduleSection";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
-import { useAndroidBackClose } from "@/hooks/useAndroidBackClose";
 import { DeleteAccountSection } from "@/components/settings/DeleteAccountSection";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
@@ -206,7 +204,7 @@ async function copyTextToClipboard(value: string): Promise<boolean> {
 
 export default function SettingsPage() {
   const { theme, toggleTheme } = useTheme();
-  const { lang, setLang, unit, setUnit, t } = useLang();
+  const { setLang, unit, setUnit, t } = useLang();
   useScrollFocusedInputIntoView();
   const { referralCode: sessionReferralCode, isAuthenticated, profile, isAdmin, signOut } =
     useSession();
@@ -214,12 +212,6 @@ export default function SettingsPage() {
   const [referralCode, setReferralCode] = useState("");
   const [referralCopied, setReferralCopied] = useState(false);
   const [userIdCopied, setUserIdCopied] = useState(false);
-  const [langPickerOpen, setLangPickerOpen] = useState(false);
-  const [langSearch, setLangSearch] = useState("");
-  useAndroidBackClose(langPickerOpen, () => {
-    setLangPickerOpen(false);
-    setLangSearch("");
-  });
   const [settingsLoaded, setSettingsLoaded] = useState(false);
   /** Kai's first messages exist only once the database has their setting. */
   const [coachFirstAvailable, setCoachFirstAvailable] = useState(false);
@@ -377,14 +369,6 @@ export default function SettingsPage() {
     [isAuthenticated, t],
   );
 
-  const filteredLangs = useMemo(() => {
-    if (!langSearch.trim()) return LANG_OPTIONS;
-    const q = langSearch.toLowerCase();
-    return LANG_OPTIONS.filter(
-      (opt) => opt.label.toLowerCase().includes(q) || opt.code.toLowerCase().includes(q),
-    );
-  }, [langSearch]);
-
   useEffect(() => {
     setToggles((prev) => ({ ...prev, "settings.dark_mode": theme === "dark" }));
   }, [theme]);
@@ -429,7 +413,6 @@ export default function SettingsPage() {
     }
   };
 
-  const currentLangLabel = LANG_OPTIONS.find((o) => o.code === lang)?.label ?? lang;
 
   const settingsGroups = useMemo(() => {
     if (isAuthenticated && isAdmin) {
@@ -589,87 +572,7 @@ export default function SettingsPage() {
                       </button>
                     )}
                     {item.type === "select" && item.label === "settings.lang" && (
-                      <div className="relative">
-                        <button
-                          type="button"
-                          onClick={() => setLangPickerOpen(!langPickerOpen)}
-                          aria-expanded={langPickerOpen}
-                          aria-haspopup="listbox"
-                          aria-label={t("settings.language")}
-                          className="touch-44 st-select flex max-w-[9.5rem] items-center gap-2"
-                        >
-                          <span className="truncate">{currentLangLabel}</span>
-                          <svg
-                            className={`h-3.5 w-3.5 text-[var(--fg-3)] transition-transform ${langPickerOpen ? "rotate-180" : ""}`}
-                            fill="none"
-                            viewBox="0 0 24 24"
-                            stroke="currentColor"
-                            strokeWidth={2}
-                          >
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-                          </svg>
-                        </button>
-
-                        {langPickerOpen && (
-                          <>
-                            <div
-                              data-app-overlay="open"
-                              className="fixed inset-0 z-40 bg-black/50 backdrop-blur-[2px]"
-                              onClick={() => {
-                                setLangPickerOpen(false);
-                                setLangSearch("");
-                              }}
-                            />
-                            <div className="fixed inset-x-0 top-1/2 z-50 mx-auto max-h-[min(70dvh,36rem)] w-[min(22rem,calc(100vw-2rem))] -translate-y-1/2 animate-in st-picker overflow-hidden">
-                              <div className="relative border-b border-[var(--ink-line)] px-3 py-2.5">
-                                <Search className="absolute start-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[var(--fg-3)]" />
-                                <input
-                                  type="text"
-                                  value={langSearch}
-                                  onChange={(e) => setLangSearch(e.target.value)}
-                                  placeholder={`${t("settings.lang")}...`}
-                                  aria-label={t("settings.lang")}
-                                  autoFocus
-                                  className="st-input w-full py-1.5 ps-7 pe-2"
-                                />
-                              </div>
-                              <div className="max-h-[min(60dvh,28rem)] overflow-y-auto overscroll-contain py-1">
-                                {filteredLangs.length === 0 ? (
-                                  <div className="ink-meta px-4 py-6 text-center">
-                                    {t("settings.lang_not_found")}
-                                  </div>
-                                ) : (
-                                  filteredLangs.map((opt) => {
-                                    const isActive = lang === opt.code;
-                                    return (
-                                      <button
-                                        key={opt.code}
-                                        type="button"
-                                        onClick={() => {
-                                          setLang(opt.code);
-                                          void persistLocale(opt.code);
-                                          setLangPickerOpen(false);
-                                          setLangSearch("");
-                                        }}
-                                        className={`flex min-h-11 w-full items-center gap-3 px-4 py-2.5 text-start text-sm transition ${
-                                          isActive
-                                            ? "bg-[var(--ink-3)] text-[var(--fg-1)]"
-                                            : "text-[var(--fg-2)] hover:bg-[var(--ink-2)] hover:text-[var(--fg-1)]"
-                                        }`}
-                                      >
-                                        <span className="flex-1 truncate">{opt.label}</span>
-                                        {isActive && (
-                                          <Check className="h-3.5 w-3.5 shrink-0 text-[var(--accent)]" strokeWidth={2.5} />
-                                        )}
-                                      </button>
-                                    );
-                                  })
-                                )}
-                              </div>
-                            </div>
-                          </>
-                        )}
-                      </div>
+                      <LanguagePicker onPick={(code) => void persistLocale(code)} />
                     )}
                     {item.type === "select" && item.label === "settings.unit" && (
                       <select

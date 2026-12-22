@@ -293,8 +293,8 @@ export default function SecuritySettingsPage() {
         )}
 
         <header className="flex items-center gap-3">
-          <Link href="/settings" className="ink-icon-button">
-            <ArrowLeft className="h-5 w-5" />
+          <Link href="/settings" className="ink-icon-button" aria-label={t("nav.back")}>
+            <ArrowLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
           </Link>
           <h1 className="text-xl font-bold">{t("mfa.settings.title")}</h1>
         </header>
@@ -322,7 +322,7 @@ export default function SecuritySettingsPage() {
               type="button"
               onClick={() => void startEnroll()}
               disabled={loading}
-              className="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold disabled:opacity-50"
+              className="mt-4 w-full rounded-xl bg-emerald-700 py-3 text-sm font-semibold disabled:opacity-50"
             >
               {t("mfa.enroll.start")}
             </button>

@@ -1,5 +1,6 @@
 import type { LangCode } from "@/lib/lang-context-types";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
+import { REVIEWED_LANG_CODES } from "@/lib/i18n/reviewed-locales";
 
 export type LocalePickerOption = {
   code: LangCode;
@@ -75,4 +76,14 @@ if (
   SUPPORTED_LOCALES.some((code) => !pickerCodes.includes(code))
 ) {
   throw new Error("Locale picker is missing a shipped dictionary");
+}
+
+export type LocaleGroup = { full: boolean; options: LocalePickerOption[] };
+
+/** Splits a list into fully and partly translated languages; empty groups are left out. */
+export function groupLocaleOptions(options: readonly LocalePickerOption[]): LocaleGroup[] {
+  const reviewed = new Set<LangCode>(REVIEWED_LANG_CODES);
+  return [true, false]
+    .map((full) => ({ full, options: options.filter((option) => reviewed.has(option.code) === full) }))
+    .filter((group) => group.options.length > 0);
 }

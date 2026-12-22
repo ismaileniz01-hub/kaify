@@ -78,7 +78,7 @@ export function PhotoAnalyzeConsentModal({
             type="button"
             disabled={!checked || loading}
             onClick={() => void accept()}
-            className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold disabled:opacity-50"
+            className="flex-1 rounded-xl bg-emerald-700 py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             {loading ? t("common.loading") : t("consent.photo.continue")}
           </button>

@@ -5,7 +5,7 @@ import { Check, Flame, Lock, SwitchCamera, TriangleAlert, Volume2, VolumeX, Wand
 import { InlineAlert } from "@/components/InlineAlert";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
-import { isRtlLang } from "@/lib/lang-context";
+import { isRtlLang } from "@/lib/i18n/rtl";
 import { clock } from "@/lib/training/workout-run";
 import { fill } from "@/lib/form-coach/load-text";
 import type { Known } from "@/lib/form-coach/focus";

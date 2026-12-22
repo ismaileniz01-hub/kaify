@@ -1,6 +1,8 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getClientIP, isLikelyBot, isAllowedOrigin } from "@/lib/api-security";
 import { checkRateLimits } from "@/lib/rate-limit";
+import { publicPathOfMarketingLang } from "@/lib/i18n/marketing-lang";
+import { rateLimitedHtml } from "@/lib/security/rate-limited-page";
 import { edgeRateLimitChecks } from "@/lib/security/edge-rate-limit";
 import {
   buildContentSecurityPolicy,
@@ -177,8 +179,6 @@ function wantsHtml(request: NextRequest, pathname: string): boolean {
   return (request.headers.get("accept") ?? "").includes("text/html");
 }
 
-const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify Ai</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09090b;color:#e4e4e7;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#6ee7b7}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
-
 function jsonDenied(
   request: NextRequest,
   pathname: string,
@@ -255,6 +255,12 @@ export async function middleware(request: NextRequest) {
         response: new NextResponse(null, { status: 204 }),
       },
     );
+  }
+  const publicPath = publicPathOfMarketingLang(pathname);
+  if (publicPath) {
+    const target = request.nextUrl.clone();
+    target.pathname = publicPath;
+    return NextResponse.redirect(target, 308);
   }
   if (isSuspiciousPath(pathname)) {
     logger.warn("middleware blocked suspicious path", { requestId, pathname, ip });
@@ -382,7 +388,7 @@ export async function middleware(request: NextRequest) {
   if (!rateLimit.allowed) {
     logger.warn("middleware rate limit exceeded", { requestId, bucket, ip });
     if (wantsHtml(request, pathname)) {
-      return new NextResponse(RATE_LIMITED_HTML, {
+      return new NextResponse(rateLimitedHtml(request.cookies.get("kaify-lang")?.value, request.headers.get("accept-language")), {
         status: 429,
         headers: {
           "Content-Type": "text/html; charset=utf-8",

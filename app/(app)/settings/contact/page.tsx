@@ -95,6 +95,8 @@ export default function ContactSupportPage() {
 
         <div className="flex gap-2" data-keyboard-scope>
           <input
+            type="text"
+            aria-label={t("support.placeholder")}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => {

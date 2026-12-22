@@ -166,7 +166,7 @@ export function AnalyticsEditSheet({
             data-keyboard-cta
             disabled={busy}
             onClick={submit}
-            className="flex-1 rounded-lg bg-emerald-600/80 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-lg bg-emerald-700 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
           >
             {t("analytics.confirm.save")}
           </button>

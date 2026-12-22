@@ -11,7 +11,7 @@ import { apiGet } from "@/lib/api/client";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import type { UserSettingsDTO } from "@/lib/services/settings.service";
-import { getCountryName } from "@/lib/country-names";
+import { localizedCountryName } from "@/lib/country-names";
 import type { CountryLeaderboardDTO } from "@/lib/types/domain.types";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { FlagImage } from "@/components/FlagImage";
@@ -22,7 +22,6 @@ import { Podium } from "@/components/leaderboard/Podium";
 
 type CountryEntry = {
   countryCode: string;
-  countryName: string;
   flagCode: string;
   totalStreak: number;
   userCount: number;
@@ -49,7 +48,7 @@ function YourCountry({ data, lang }: { data: CountryLeaderboardData; lang: Lang 
         <FlagImage flagCode={entry.flagCode} size={44} className="h-full w-full object-cover" />
       </div>
       <div className="min-w-0 flex-1">
-        <p className="ink-heading truncate">{entry.countryName}</p>
+        <p className="ink-heading truncate">{localizedCountryName(entry.countryCode, lang)}</p>
         <p className="ink-meta mt-0.5">{t("leaderboard.country_users", { count: entry.userCount })}</p>
       </div>
       <div className="lr-you__rank">
@@ -87,7 +86,7 @@ function CountryRow({
       </span>
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-1.5">
-          <span className="lr-row__name">{entry.countryName}</span>
+          <span className="lr-row__name">{localizedCountryName(entry.countryCode, lang)}</span>
           {isUser ? <span className="lr-row__you">{t("leaderboard.you")}</span> : null}
         </span>
         <span className="lr-row__bar" style={{ "--share": share } as CSSProperties} aria-hidden />
@@ -182,7 +181,6 @@ export default function LeaderboardPage() {
         const userCountry = profile?.countryCode?.toLowerCase() ?? null;
         const leaderboard: CountryEntry[] = result.leaderboard.map((row) => ({
           countryCode: row.countryCode,
-          countryName: getCountryName(row.countryCode),
           flagCode: row.flagCode,
           totalStreak: row.totalStreak,
           userCount: row.userCount,
@@ -219,7 +217,7 @@ export default function LeaderboardPage() {
     <div className="phone-shell relative flex flex-col overflow-hidden">
       <AppHeader backHref="/welcome" backLabel={t("nav.back")} title={t("nav.leaderboard")} />
 
-      <main className="lr-board flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <main tabIndex={0} className="lr-board flex min-h-0 flex-1 flex-col overflow-y-auto">
         {leaderboardHidden && isAuthenticated && (
           <InlineAlert
             variant="info"

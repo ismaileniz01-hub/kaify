@@ -1,37 +1,16 @@
-"use client";
-
-import { Suspense, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { LandingNav } from "@/components/landing/LandingNav";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { SignupWizard } from "@/components/auth/SignupWizard";
-import { AuthLoadingFallback } from "@/components/auth/AuthLoadingFallback";
-import { captureReferralFromUrl } from "@/lib/referral";
+import { SignupPageContent } from "./signup-page-content";
 import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
 
-function SignupPageContent() {
-  const searchParams = useSearchParams();
-  const redirectTo = sanitizeAuthRedirect(searchParams.get("next"), "/pricing");
-
-  useEffect(() => {
-    captureReferralFromUrl(searchParams);
-  }, [searchParams]);
-
-  return (
-    <div className="landing-site">
-      <LandingNav />
-      <main>
-        <SignupWizard redirectTo={redirectTo} />
-      </main>
-      <LandingFooter />
-    </div>
-  );
-}
-
-export default function SignupPage() {
-  return (
-    <Suspense fallback={<AuthLoadingFallback destination="signup" />}>
-      <SignupPageContent />
-    </Suspense>
-  );
+/**
+ * Server page without a Suspense boundary (no loading.tsx either). React sends
+ * a boundary larger than 12.8 KB hidden behind its fallback, so visitors saw
+ * "Loading…" first and the form only after more round trips.
+ */
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const { next } = await searchParams;
+  return <SignupPageContent redirectTo={sanitizeAuthRedirect(typeof next === "string" ? next : null, "/pricing")} />;
 }

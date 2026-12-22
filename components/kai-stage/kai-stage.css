@@ -3,7 +3,7 @@
    the rest of the app. Units: --u is one pixel of the 512x350 Kai artwork. */
 .kstage{
   --ink-0:#07060b;--line:rgb(220 212 245 / .08);--line-strong:rgb(220 212 245 / .15);
-  --fg-1:#f4f2fa;--fg-2:#a9a4ba;--fg-3:#6f6a80;
+  --fg-1:#f4f2fa;--fg-2:#a9a4ba;--fg-3:#918ca3;
   --accent:#a98bff;--bad:#ff6b70;--alex:#ff5c61;--maya:#3ddc97;--leo:#5aa9ff;--kai:#a98bff;
   --ease:cubic-bezier(.22,1,.36,1);--soft:cubic-bezier(.45,0,.2,1);
 --spring:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.017,1.077,1.121,1.149 24.3%,1.159,1.163,1.161,1.154 29.9%,1.129 32.8%,1.051 39.6%,1.017 43.1%,.991,.977 51%,.974 53.8%,.975 57.1%,.997 69.8%,1.003 76.9%,1.004 83.8%,1);
@@ -14,6 +14,9 @@
 .kstage :where(h1,h2,p){margin:0}
 .kstage .screen{position:relative;z-index:2;display:flex;flex-direction:column;min-height:100dvh;max-width:440px;margin:0 auto;
   padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+/* The page arrives in pieces: painted half way, the card stood low without its
+   form, then Kai jumped up 280 px. Wait for the last element (.foot). */
+.kstage:not(:has(.foot)) .screen{visibility:hidden}
 .kstage .brand{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:8;min-height:34px;font-size:13px}
 .kstage .card-wrap{margin-top:auto}
 .kstage .foot{margin-top:14px;text-align:center;color:var(--fg-3);font-size:11.5px;line-height:1.55}

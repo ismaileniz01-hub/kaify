@@ -60,6 +60,8 @@
   width: 14px;
   height: 18px;
   transform: translateX(calc(var(--p, 0) * (100vw - 14px)));
+  /* At the very top there is nothing to ride yet: a lone flame looked broken. */
+  opacity: calc(var(--p, 0) * 60);
   border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%;
   background: radial-gradient(ellipse at 50% 72%, #fff 0 16%, #ffc861 30%, #ff8a3d 56%, transparent 74%);
   /* Still on purpose: it only travels with the scroll, it never flickers. */

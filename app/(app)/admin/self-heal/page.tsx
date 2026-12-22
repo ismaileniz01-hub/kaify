@@ -75,7 +75,7 @@ export default function AdminSelfHealPage() {
             type="button"
             onClick={() => void recover()}
             disabled={recovering}
-            className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold disabled:opacity-50"
+            className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold disabled:opacity-50"
           >
             {recovering
               ? t("admin.self_heal.recovering")

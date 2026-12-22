@@ -6,10 +6,6 @@ const middleware = readFileSync(
   join(process.cwd(), "middleware.ts"),
   "utf8",
 );
-const authFallback = readFileSync(
-  join(process.cwd(), "components", "auth", "AuthLoadingFallback.tsx"),
-  "utf8",
-);
 
 describe("middleware security contracts", () => {
   it("forwards the same nonce-bearing CSP through the Next request and response", () => {
@@ -94,11 +90,10 @@ describe("middleware security contracts", () => {
     ).toBe(false);
   });
 
-  it("gives auth pages a bounded, non-JS-only recovery fallback", () => {
-    expect(authFallback).toContain("RECOVERY_MS = 8_000");
-    expect(authFallback).toContain("<noscript>");
-    // The reload link is translated; English stays the source copy.
-    expect(authFallback).toContain('t("auth.fallback.reload")');
-    expect(readFileSync("lib/lang/en.json", "utf8")).toContain('"auth.fallback.reload": "Reload this page"');
+  it("paints the sign-up form in the first HTML, not a loading screen", () => {
+    const page = readFileSync(join(process.cwd(), "app", "(app)", "signup", "page.tsx"), "utf8");
+    expect(page).not.toContain('"use client"');
+    expect(page).not.toContain("<Suspense");
+    expect(existsSync(join(process.cwd(), "app", "(app)", "signup", "loading.tsx"))).toBe(false);
   });
 });

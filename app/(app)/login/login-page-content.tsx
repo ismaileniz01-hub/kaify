@@ -56,7 +56,8 @@ export function LoginPageContent({ mode, redirectTo, expired = false }: LoginPag
 
   const labels = useMemo<KaiStageLabels>(
     () => ({
-      pulse: t("login.kai.hud_pulse"),
+      // Kai's heartbeat; "Pulse" alone read as the visitor's own.
+      pulse: "KAI",
       coaches: t("login.kai.hud_coaches"),
       online: t("login.kai.hud_online"),
       tagline: t("login.kai.intro_tagline"),

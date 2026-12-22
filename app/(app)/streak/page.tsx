@@ -121,7 +121,7 @@ export default function StreakPage() {
         </div>
       )}
 
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
+      <main tabIndex={0} className="flex min-h-0 flex-1 flex-col overflow-y-auto pb-8">
         <StreakRoad
           currentStreak={currentStreak}
           claimTick={claimTick}

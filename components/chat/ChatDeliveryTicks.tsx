@@ -12,7 +12,8 @@ export function ChatDeliveryTicks({ status }: { status?: MessageDeliveryStatus }
     status === "sending" ? t("chat.message.sending") : t("chat.message.delivered");
 
   return (
-    <span className="chat-delivery" aria-label={label} title={label}>
+    <span className="chat-delivery" title={label}>
+      <span className="sr-only">{label}</span>
       <Check
         className={`chat-delivery__tick ${status === "sending" ? "chat-delivery__tick--pending" : ""}`}
         aria-hidden

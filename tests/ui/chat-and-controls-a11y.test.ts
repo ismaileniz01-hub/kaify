@@ -37,7 +37,7 @@ describe("chat delete selection and control names (K-080)", () => {
 
   it("settings language search and unit select have accessible names", () => {
     const settings = read("app/(app)/settings/page.tsx");
-    expect(settings).toMatch(/placeholder=\{`\$\{t\("settings\.lang"\)\}\.\.\.`\}\s+aria-label=\{t\("settings\.lang"\)\}/);
+    expect(read("components/settings/LanguagePicker.tsx")).toMatch(/placeholder=\{`\$\{t\("settings\.lang"\)\}\.\.\.`\}\s+aria-label=\{t\("settings\.lang"\)\}/);
     expect(settings).toMatch(/<select\s+aria-label=\{t\("settings\.unit"\)\}/);
   });
 

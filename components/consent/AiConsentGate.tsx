@@ -189,7 +189,7 @@ export function AiConsentGate() {
           type="button"
           disabled={loading || !canSubmit}
           onClick={() => void submit()}
-          className="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-4 w-full rounded-xl bg-emerald-700 py-3 text-sm font-semibold text-white disabled:opacity-50"
         >
           {loading
             ? t("common.loading")

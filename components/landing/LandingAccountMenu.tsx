@@ -115,6 +115,7 @@ export function LandingAccountMenu({ snapshot }: { snapshot: AccountSnapshot }) 
         className="landing-account-trigger"
         aria-expanded={open}
         aria-haspopup="menu"
+        aria-label={label}
         onClick={() => setOpen((prev) => !prev)}
       >
         {avatarUrl ? (

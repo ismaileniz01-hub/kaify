@@ -37,7 +37,7 @@ export const PRIORITY_QUALITY_LOCALES = [
 ] as const;
 
 /** Minimum share of non-admin keys that must differ from English. */
-export const REVIEWED_LOCALE_MIN_TRANSLATED_RATIO = 0.58;
+export const REVIEWED_LOCALE_MIN_TRANSLATED_RATIO = 0.93;
 
 /**
  * Public HTML is not locale-prefixed. Crawlers index English canonical URLs.
