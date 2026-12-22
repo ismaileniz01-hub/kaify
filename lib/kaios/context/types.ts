@@ -39,7 +39,7 @@ export type RuntimeContext = {
    * Per-coach thinking depth for this reply (sent as a turn effort message,
    * so the prompt cache is untouched). Absent = the configured chat effort.
    */
-  turnEffort?: "low";
+  turnEffort?: "low" | "high";
   /** Section token estimates (chars/4). */
   breakdown: TokenBreakdown;
 };

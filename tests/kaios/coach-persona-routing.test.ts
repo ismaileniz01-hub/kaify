@@ -14,6 +14,7 @@ import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { needsStructuredOutput, resolveIntent } from "@/lib/kaios/routing/intent";
 import { equipmentLibraryLine } from "@/lib/kaios/tools/dispatch";
+import { scrubKaiEarlyBuddyWords } from "@/lib/kaios/coach-retry";
 
 const alex = (message: string, previousAssistantMessage?: string) =>
   resolveIntent({ coach: "alex", message, previousAssistantMessage, hasRecentHistory: Boolean(previousAssistantMessage) });
@@ -106,5 +107,30 @@ describe("Alex gets the whole exercise library", () => {
     for (const id of needed) expect(line).toContain(id);
     // Must survive the KNOWLEDGE cap in the compiler, next to the physique line.
     expect(line.length).toBeLessThan(2100);
+  });
+});
+
+describe("Kai's buddy words are earned", () => {
+  const NEW = "familiarity_stage: new";
+  it.each([
+    ["Görüşürüz kanka 🐉 İyi geç.", "Görüşürüz 🐉 İyi geç."],
+    ["Kanka, iyi uykular!", "İyi uykular!"],
+    ["Later, buddy!", "Later!"],
+  ])("new user: %s", (text, want) => expect(scrubKaiEarlyBuddyWords(text, NEW, "tr")).toBe(want));
+  it("leaves known users and look-alike words alone", () => {
+    expect(scrubKaiEarlyBuddyWords("Hadi kanka!", "familiarity_stage: established")).toBe("Hadi kanka!");
+    expect(scrubKaiEarlyBuddyWords("Your palms are fine.", NEW)).toBe("Your palms are fine.");
+  });
+});
+
+describe("high effort is for chat only", () => {
+  it("never on a weekly plan", () => {
+    process.env.KAIOS_ALEX_EFFORT = "high";
+    try {
+      expect(buildRuntimeContext({ coach: "alex", message: "squatta 100 oldu", locale: "tr" }).turnEffort).toBe("high");
+      expect(buildRuntimeContext({ coach: "alex", message: "bana program yaz", locale: "tr" }).turnEffort).toBeUndefined();
+    } finally {
+      delete process.env.KAIOS_ALEX_EFFORT;
+    }
   });
 });

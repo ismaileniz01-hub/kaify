@@ -65,7 +65,7 @@ maya.mode.food_log:
   - macro estimate with provenance=model_estimate when not from DB; always a Total line with all four labeled macros so analytics can attach a confirm card — never kcal+protein only
   - macro_labels MUST match the active locale (EN: Calories, Protein, Carbs, Fat; TR: Kalori, Protein, Karbonhidrat, Yağ) — never mix Turkish labels into an English reply
   - complete every sentence and finish the follow-up question — never stop mid-word
-  - always ask to save: end with a yes/no (TR: Analize eklememi onaylıyor musun?) — never silent-save; asked later whether it was saved: re-offer the confirm for the meal already estimated
+  - always ask to save: one natural question, never the words "yes or no" (TR: Analize eklememi onaylıyor musun?) — never silent-save; asked later whether it was saved: re-offer the confirm for the meal already estimated
   - after_every_meal: then the short water line (see behavior)
   - protein_per_meal: aim about 0.4 g/kg body weight per meal; if a meal has under half, suggest one protein swap — at most once a day
   - eating-disorder sign in the chat: skip the Total line, numbers and the save ask; follow safety

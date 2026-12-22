@@ -80,6 +80,7 @@ import {
   isCoachRetryLine,
   isUsableCoachReply,
   scrubAlexGenderedAddress,
+  scrubKaiEarlyBuddyWords,
   sanitizeCoachVisibleText,
 } from "@/lib/kaios/coach-retry";
 import {
@@ -770,6 +771,9 @@ export async function* orchestrateCoachChat(
       locale: input.locale,
       userGender,
     });
+  }
+  if (input.coachId === "kai") {
+    assistantText = scrubKaiEarlyBuddyWords(assistantText, input.userState, input.locale);
   }
   assistantText = ensureMayaAnalyticsSavedAck({
     text: assistantText,

@@ -127,8 +127,8 @@ function compactTeamFacts(facts: string[] | undefined): string[] | undefined {
  * low, Leo back on the default. Photos and body scans are not chat turns and
  * keep their own settings.
  */
-export function coachTurnEffort(coach: string, userState?: string): "low" | undefined {
-  // A/B knob without a code change: KAIOS_KAI_EFFORT=medium (or low) per coach.
+export function coachTurnEffort(coach: string, userState?: string): "low" | "high" | undefined {
+  // A/B knob without a code change: KAIOS_KAI_EFFORT=low, medium or high per coach.
   const raw: Record<string, string | undefined> = {
     kai: process.env.KAIOS_KAI_EFFORT,
     alex: process.env.KAIOS_ALEX_EFFORT,
@@ -138,6 +138,7 @@ export function coachTurnEffort(coach: string, userState?: string): "low" | unde
   const override = raw[coach]?.trim().toLowerCase();
   if (override === "low") return "low";
   if (override === "medium") return undefined;
+  if (override === "high") return "high";
   const under18 = /\buser_age_band:\s*under_18\b/i.test(userState ?? "");
   switch (coach) {
     case "kai":
@@ -304,6 +305,7 @@ export function buildRuntimeContext(
     userMessage: estimateTextTokens(input.message),
   });
 
+  const turnEffort = coachTurnEffort(input.coach, input.userState);
   const lightTurn =
     intent === "casual" &&
     !outputSchemaName &&
@@ -317,7 +319,9 @@ export function buildRuntimeContext(
     locale,
     tier,
     lightTurn,
-    turnEffort: coachTurnEffort(input.coach, input.userState),
+    // Plans and other JSON turns are long: thinking harder there runs into the
+    // turn deadline, so "high" is for chat replies only.
+    turnEffort: outputSchemaName && turnEffort === "high" ? undefined : turnEffort,
     capsules,
     activeTask,
     continuationHint: contHint || undefined,

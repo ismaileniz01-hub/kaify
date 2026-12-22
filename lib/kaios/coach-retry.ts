@@ -159,6 +159,21 @@ export function scrubAlexGenderedAddress(input: {
     .trim();
 }
 
+const KAI_BUDDY_WORD_RE =
+  /[,\s]*(?<![\p{L}\p{N}])(?:kanka(?:m|cım|cim)?|dostum|buddy|pal|bro)(?![\p{L}\p{N}])/giu;
+
+/**
+ * Kai's buddy words are earned (buddy_address): never for someone he just met.
+ * The rule is in the prompt too, but the model breaks it now and then.
+ */
+export function scrubKaiEarlyBuddyWords(text: string, userState?: string | null, locale = "en"): string {
+  const stage = userState?.match(/\bfamiliarity_stage:\s*(\w+)/i)?.[1]?.toLowerCase();
+  if (stage !== "new") return text;
+  const next = text.replace(KAI_BUDDY_WORD_RE, "").replace(/^[\s,!.]+/u, "").trim();
+  if (!next) return text;
+  return next.charAt(0).toLocaleUpperCase(locale) + next.slice(1);
+}
+
 /** Quota / auth / validation stay real errors. Everything else becomes a retry line. */
 export function isSoftCoachFailure(code: string, details?: unknown): boolean {
   if (quotaResourceFromError({ code, details })) return false;
