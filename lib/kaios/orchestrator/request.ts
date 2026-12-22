@@ -10,6 +10,7 @@
  */
 
 import { ModelRouter } from "@/lib/ai/model-router";
+import { STRUCTURED_THINKING_TOKENS } from "@/lib/ai/claude.client";
 import { extractJsonObject } from "@/lib/ai/extract-json";
 import {
   ensureStructuredPlanVisible,
@@ -30,6 +31,7 @@ import type { ChatTurn, TokenUsage } from "@/lib/ai/types";
 import { lastAssistantMessage } from "@/lib/kaios/context/short-turn";
 import { buildRuntimeContext } from "@/lib/kaios/context/builder";
 import { compilePrompt } from "@/lib/kaios/compiler/prompt";
+import type { TurnClock } from "@/lib/kaios/compiler/turn-moment";
 import { allowanceTokensForUsage } from "@/lib/ai/cost";
 import {
   needsStructuredOutput,
@@ -101,6 +103,8 @@ export type OrchestrateChatInput = {
   userState?: string;
   /** Long-term memory block (coach-memory.ts), cached before the history. */
   memoryBlock?: string;
+  /** Their local time and when this thread last had a message. */
+  clock?: TurnClock;
   memoryItems?: string[];
   teamFacts?: string[];
   knowledge?: string[];
@@ -289,6 +293,7 @@ export async function* orchestrateCoachChat(
     locale: input.locale,
     userState: input.userState,
     memoryBlock: input.memoryBlock,
+    clock: input.clock,
     memoryItems: input.memoryItems,
     teamFacts: input.teamFacts,
     knowledge: knowledge.length ? knowledge : undefined,
@@ -464,6 +469,7 @@ export async function* orchestrateCoachChat(
     for await (const event of ModelRouter.streamText(messages, {
       temperature: Math.min(temperature, 0.5),
       maxTokens: ctx.maxTokens,
+      thinkingTokens: STRUCTURED_THINKING_TOKENS,
       signal: input.signal,
       usageContext: {
         // Eval runs have no account: keep their usage out of the ledger.

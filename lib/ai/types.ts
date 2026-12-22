@@ -5,6 +5,8 @@ export type ChatRole = "system" | "user" | "assistant";
 export type ChatTurn = {
   role: ChatRole;
   content: string;
+  /** When a history message was sent (ISO). Never sent to the model. */
+  at?: string;
   /**
    * Claude only: end a prompt-cache entry after this turn. Set on the last
    * history turn so the next request reads the whole conversation so far.

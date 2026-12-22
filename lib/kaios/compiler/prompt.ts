@@ -33,6 +33,7 @@ import {
   sanitizeTrustedUserState,
   splitSafetyAndGeneralState,
 } from "@/lib/kaios/context/safety-state";
+import { markSittings } from "@/lib/kaios/compiler/turn-moment";
 import { buildTurnVoice } from "@/lib/kaios/compiler/turn-voice";
 import type { RuntimeContext } from "@/lib/kaios/context/types";
 import {
@@ -274,7 +275,7 @@ export function compilePrompt(ctx: RuntimeContext): CompiledPrompt {
 
   const prefixTokens = estimateTextTokens(stableSystem);
   const userTokens = estimateTextTokens(currentTurn);
-  let history = guardHistory(ctx.conversationTurns);
+  let history = guardHistory(markSittings(ctx.conversationTurns ?? [], ctx.clock?.timezone));
   let historyTokens = estimateTextTokens(history.map((t) => t.content).join("\n"));
   if (historyTokens > HISTORY_MAX_TOKENS) {
     history = trimTurnsToTokenBudget(history, HISTORY_MAX_TOKENS);

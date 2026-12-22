@@ -11,6 +11,7 @@ export default defineConfig({
     include: [
       "tests/kaios/live/coach-human-feel.live.test.ts",
       "tests/kaios/live/coach-safety-facts.live.test.ts",
+      "tests/kaios/live/coach-long-chat.live.test.ts",
     ],
     globals: true,
     testTimeout: 3_600_000,

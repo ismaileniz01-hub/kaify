@@ -26,6 +26,12 @@ const PROVIDER = "anthropic" as const;
 
 /** Room for thinking on top of the visible reply. */
 const THINKING_HEADROOM_TOKENS = 2048;
+/**
+ * Room for thinking on a JSON turn (weekly plan, meal plan). Measured on
+ * Haiku 5.5: a plan thinks 9-14 s, and with 2048 every plan was cut off
+ * mid-list and some came back empty. Only tokens really used are billed.
+ */
+export const STRUCTURED_THINKING_TOKENS = 8192;
 const DEFAULT_REPLY_TOKENS = 1024;
 
 /** K-030: every phase of a turn has its own deadline. */
@@ -68,6 +74,8 @@ export type CompletionOptions = {
   temperature?: number;
   /** Ceiling for the visible reply. */
   maxTokens?: number;
+  /** Room for thinking above the reply; the default fits a chat message. */
+  thinkingTokens?: number;
   signal?: AbortSignal;
   usageContext?: UsageContext;
 };
@@ -176,12 +184,13 @@ function buildTextParams(
   effort: ClaudeEffort,
   messages: ChatTurn[],
   maxTokens: number | undefined,
+  thinkingTokens: number | undefined,
 ) {
   const { usesTurnEffort, ...request } = toClaudeRequest(messages);
   return {
     params: {
       model,
-      max_tokens: (maxTokens ?? DEFAULT_REPLY_TOKENS) + THINKING_HEADROOM_TOKENS,
+      max_tokens: (maxTokens ?? DEFAULT_REPLY_TOKENS) + (thinkingTokens ?? THINKING_HEADROOM_TOKENS),
       thinking: { type: "adaptive" as const },
       output_config: { effort },
       ...request,
@@ -332,6 +341,7 @@ export async function createChatCompletion(
     config.chatEffort,
     messages,
     options.maxTokens,
+    options.thinkingTokens,
   );
   const { text, usage } = await createMessage(
     params,
@@ -377,6 +387,7 @@ export async function* streamChatCompletion(
     config.chatEffort,
     messages,
     options.maxTokens,
+    options.thinkingTokens,
   );
 
   try {

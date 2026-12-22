@@ -123,12 +123,13 @@ describe("Kai's buddy words are earned", () => {
   });
 });
 
-describe("high effort is for chat only", () => {
-  it("never on a weekly plan", () => {
+describe("plan effort", () => {
+  it("a plan is quick, unless a health limit needs the deeper default", () => {
     process.env.KAIOS_ALEX_EFFORT = "high";
     try {
       expect(buildRuntimeContext({ coach: "alex", message: "squatta 100 oldu", locale: "tr" }).turnEffort).toBe("high");
-      expect(buildRuntimeContext({ coach: "alex", message: "bana program yaz", locale: "tr" }).turnEffort).toBeUndefined();
+      expect(buildRuntimeContext({ coach: "alex", message: "bana program yaz", locale: "tr" }).turnEffort).toBe("low");
+      expect(buildRuntimeContext({ coach: "alex", message: "bana program yaz", locale: "tr", userState: "injuries/limitations: herniated disc" }).turnEffort).toBeUndefined();
     } finally {
       delete process.env.KAIOS_ALEX_EFFORT;
     }

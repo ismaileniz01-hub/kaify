@@ -3,6 +3,7 @@
  * thousands of tokens earlier; without these lines replies drift to a long,
  * neutral assistant tone.
  */
+import { buildTurnMoment } from "@/lib/kaios/compiler/turn-moment";
 import { splitSafetyAndGeneralState } from "@/lib/kaios/context/safety-state";
 import type { RuntimeContext } from "@/lib/kaios/context/types";
 import { looksLikeFoodDistress, needsStructuredOutput } from "@/lib/kaios/routing/intent";
@@ -54,6 +55,7 @@ export function buildTurnVoice(ctx: RuntimeContext): string[] {
   const lines = [`  voice: ${voice}`];
   const stage = stageLine(ctx);
   if (stage) lines.push(`  with_them: ${stage}`);
+  lines.push(...buildTurnMoment(ctx));
   const size = replySize(ctx);
   if (size) lines.push(`  size: ${size}`);
   if (/^events (?:today|just passed) \((?!do not|only)/m.test(ctx.memoryBlock ?? "")) {
@@ -71,7 +73,7 @@ export function buildTurnVoice(ctx: RuntimeContext): string[] {
     lines.push("  guilt: they are being hard on themselves about food — no calories, macros, save question or water reminder in this reply; take the blame off, then the next normal meal");
   }
   lines.push(
-    "  mood: if they are upset, hurt or ill, keep the voice but drop jokes and teasing; safety rules always win",
+    "  mood: if they are upset, scared, hurt or ill, keep the voice but drop jokes and teasing; answer the exact thing they said, not \"that is normal\" or \"I am here\"; never ask what they just told you; safety rules always win",
     "  ending: end on a statement unless you truly need the answer",
   );
   return lines;

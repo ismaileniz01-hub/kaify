@@ -1,6 +1,7 @@
 ﻿import type { ChatTurn } from "@/lib/ai/types";
 import type { CoachId, Intent } from "@/lib/kaios/routing/intent";
 import type { TokenBreakdown } from "@/lib/kaios/telemetry/tokens";
+import type { TurnClock } from "@/lib/kaios/compiler/turn-moment";
 
 /** Context depth: 0 casual → 3 program/council. */
 export type ContextTier = 0 | 1 | 2 | 3;
@@ -26,6 +27,10 @@ export type RuntimeContext = {
   /** Compact structured teammate facts — never full other-coach personalities. */
   teamFacts?: string[];
   knowledge?: string[];
+  /** Their local time and the last message's time (per turn, never cached). */
+  clock?: TurnClock;
+  /** History even when this turn sends none (a bare hello), to avoid reused lines. */
+  recentTurns?: ChatTurn[];
   conversationTurns?: ChatTurn[];
   userMessage: string;
   outputSchemaName?: string;
@@ -57,6 +62,8 @@ export type BuildRuntimeContextInput = {
   memoryItems?: string[];
   teamFacts?: string[];
   knowledge?: string[];
+  /** Their local time and the last message's time (per turn, never cached). */
+  clock?: TurnClock;
   conversationTurns?: ChatTurn[];
   outputSchemaName?: string;
 };

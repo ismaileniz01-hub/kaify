@@ -21,6 +21,7 @@ import {
   looksLikeFitnessCoachingProposal,
   isThanksOnly,
 } from "@/lib/kaios/context/short-turn";
+import { isReturnAfterDays } from "@/lib/kaios/compiler/turn-moment";
 import type {
   BuildRuntimeContextInput,
   ContextTier,
@@ -306,11 +307,17 @@ export function buildRuntimeContext(
     userMessage: estimateTextTokens(input.message),
   });
 
-  const turnEffort = coachTurnEffort(input.coach, input.userState);
+  // Kai and Leo text at low effort (owner's choice), but at low effort the first
+  // message after days away was answered as if last week were today. That one
+  // message gets the default depth.
+  const returning = isReturnAfterDays(input.clock);
+  const coachEffort = coachTurnEffort(input.coach, input.userState);
+  const turnEffort = returning && coachEffort === "low" ? undefined : coachEffort;
   const lightTurn =
     intent === "casual" &&
     !outputSchemaName &&
     !safetyState &&
+    !returning &&
     ((shortTurn.function === "GREETING" && !shortTurn.needsContinuation) ||
       isThanksOnly(input.message));
 
@@ -320,9 +327,15 @@ export function buildRuntimeContext(
     locale,
     tier,
     lightTurn,
-    // Plans and other JSON turns are long: thinking harder there runs into the
-    // turn deadline, so "high" is for chat replies only.
-    turnEffort: outputSchemaName && turnEffort === "high" ? undefined : turnEffort,
+    // A weekly plan at low effort starts in 4-6 s instead of 10-13 s and reads
+    // the same; with a health limit it keeps the deeper default.
+    turnEffort: !outputSchemaName
+      ? turnEffort
+      : outputSchemaName === "workout_plan" && !safetyState
+        ? "low"
+        : turnEffort === "high"
+          ? undefined
+          : turnEffort,
     capsules,
     activeTask,
     continuationHint: contHint || undefined,
@@ -331,6 +344,8 @@ export function buildRuntimeContext(
     memoryItems,
     teamFacts,
     knowledge,
+    clock: input.clock,
+    recentTurns: input.conversationTurns,
     conversationTurns,
     userMessage: input.message,
     outputSchemaName,
