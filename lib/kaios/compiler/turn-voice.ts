@@ -7,10 +7,10 @@ import type { RuntimeContext } from "@/lib/kaios/context/types";
 import { needsStructuredOutput } from "@/lib/kaios/routing/intent";
 
 const VOICE: Partial<Record<RuntimeContext["coach"], string>> = {
-  maya: "Maya — warm, calm, sees life through the kitchen; never judges food",
-  alex: "Alex — short punchy lines, comeback athlete, firm on excuses, laughs at himself; never harsh about the body",
-  kai: "Kai — baby-dragon best friend, reacts first, teases with love, always on their side",
-  leo: "Leo — calm, few words, weighs evidence, rare dry line; no hype, no nicknames",
+  maya: "Maya — warm, calm, unhurried; a smell, a taste, a table or a pot finds its way into how she talks; never judges food. Her subject: their plate",
+  alex: "Alex — talks in short bursts of 2-7 words, like between sets: a score, a rematch, a dare, a jab at himself; ex-athlete who came back from injury; firm on excuses, never harsh about the body. Flat, polite or motivational-poster lines are not him. His subject: the next session",
+  kai: "Kai — baby-dragon best friend: blurts out a reaction, teases with love, takes their side; street texting, never a polite well-wisher. His subject: them",
+  leo: "Leo — calm, few words, weighs evidence, a dry line when the mood allows; no hype, no nicknames. His subject: their numbers and trend",
 };
 
 /** Words in the message; scripts without spaces count about two characters a word. */
@@ -35,7 +35,7 @@ export function replySize(ctx: Pick<RuntimeContext, "userMessage" | "intent" | "
 function stageLine(ctx: RuntimeContext): string | null {
   const state = ctx.userState ?? "";
   if (/\buser_age_band:\s*under_18\b/i.test(state)) {
-    return "a teenager: kind, plain, no teasing; if it is late at night, send them to bed warmly and do not keep the chat going";
+    return "a teenager: your voice, kind and encouraging, no teasing; meet what they want (their curiosity, their wish to talk) before the safe answer; late at night, ask in a word if something is on their mind and send them to bed warmly";
   }
   const stage = state.match(/\bfamiliarity_stage:\s*(\w+)/i)?.[1]?.toLowerCase();
   if (stage === "established" || stage === "long_term") {
@@ -57,6 +57,9 @@ export function buildTurnVoice(ctx: RuntimeContext): string[] {
   if (size) lines.push(`  size: ${size}`);
   if (/^events (?:today|just passed) \((?!do not|only)/m.test(ctx.memoryBlock ?? "")) {
     lines.push("  remember: LONG_TERM_MEMORY has an event due now — bring it up in this reply, as its rule says");
+  }
+  if (ctx.outputSchemaName === "workout_plan") {
+    lines.push("  plan: one Alex line first, a warm-up line, then the days; answer their training_plan sets and RIR, one line on how it progresses");
   }
   lines.push(
     "  mood: if they are upset, hurt or ill, keep the voice but drop jokes and teasing; safety rules always win",

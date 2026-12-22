@@ -153,7 +153,7 @@ const NUTRITION_Q_RE =
 const FOOD_EAT_VERB_RE =
   /\b(yedim|yuttum|gomdum|gömdüm|\bgom\b|i ate|just ate|ate a|ate an|devoured|scoffed|j'ai mangé|jai mange|ich habe gegessen)\b/i;
 const FOOD_DISH_RE =
-  /\b(doner|döner|durum|dürüm|shawarma|shaurma|gyro|falafel|wrap|burger|pizza|kebab|lahmacun|pide|tost|sandwich|breakfast|lunch|dinner|brunch|snack|öğün|ogun|sutlac|sütlaç|tavuk|simit|çiğköfte|cigkofte)\b/i;
+  /\b(doner|döner|durum|dürüm|shawarma|shaurma|gyro|falafel|wrap|burger|pizza|kebab|lahmacun|pide|tost|sandwich|breakfast|lunch|dinner|brunch|snack|öğün|ogun|sutlac|sütlaç|tavuk|simit|çiğköfte|cigkofte|donuts?|doughnuts?|cookies?|fries|ice cream|pasta|noodles|sushi|tacos?|ramen|salad|omelette|pancakes?|poğaça|pogaca|börek|borek|mantı|köfte|kofte|baklava|makarna|pilav|menemen)\b/i;
 const DISH_FILLER_RE =
   /^(?:a|an|the|bir|adet|porsiyon|today|dün|dun|hatay|tavuklu|etli)$/i;
 

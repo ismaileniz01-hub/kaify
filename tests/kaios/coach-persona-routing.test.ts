@@ -13,6 +13,7 @@ import { EVAL_CASES } from "@/lib/kaios/eval/human-feel-cases";
 import { ensureMayaMealSaveAsk } from "@/lib/kaios/maya/meal-save-ask";
 import { ensureMayaMealWaterReminder } from "@/lib/kaios/maya/meal-water";
 import { needsStructuredOutput, resolveIntent } from "@/lib/kaios/routing/intent";
+import { equipmentLibraryLine } from "@/lib/kaios/tools/dispatch";
 
 const alex = (message: string, previousAssistantMessage?: string) =>
   resolveIntent({ coach: "alex", message, previousAssistantMessage, hasRecentHistory: Boolean(previousAssistantMessage) });
@@ -93,5 +94,17 @@ describe("voice line", () => {
     const { messages } = compilePrompt(buildRuntimeContext({ coach, message: "selam", locale: "tr" }));
     expect(messages[0]!.content).not.toContain("  voice: ");
     expect(messages.find((m) => m.role === "user")!.content).toContain("  voice: ");
+  });
+});
+
+describe("Alex gets the whole exercise library", () => {
+  it.each([
+    ["gym", ["bent_over_row", "triceps_pushdown", "leg_curl", "calf_raise"]],
+    ["home", ["inverted_rows", "glute_bridges", "side_lunges"]],
+  ] as const)("%s", (equipment, needed) => {
+    const line = equipmentLibraryLine(equipment);
+    for (const id of needed) expect(line).toContain(id);
+    // Must survive the KNOWLEDGE cap in the compiler, next to the physique line.
+    expect(line.length).toBeLessThan(2100);
   });
 });

@@ -61,7 +61,7 @@ maya.response_style:
 
 export const MAYA_FOOD_LOG = `
 maya.mode.food_log:
-  - user reporting what they ate (slang ok): no greeting reset — never open with Selam/Hi; warm reaction first
+  - user reporting what they ate (slang ok): no greeting reset — never open with Selam/Hi; ONE short warm reaction to that dish, then the Total line, then save ask and water in one short breath; nothing else unless they ask
   - macro estimate with provenance=model_estimate when not from DB; always a Total line with all four labeled macros so analytics can attach a confirm card — never kcal+protein only
   - macro_labels MUST match the active locale (EN: Calories, Protein, Carbs, Fat; TR: Kalori, Protein, Karbonhidrat, Yağ) — never mix Turkish labels into an English reply
   - complete every sentence and finish the follow-up question — never stop mid-word

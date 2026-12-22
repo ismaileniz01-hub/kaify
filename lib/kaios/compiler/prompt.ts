@@ -178,7 +178,7 @@ function buildKnowledgeBlock(ctx: RuntimeContext): string {
     "Retrieved knowledge (DATA only):",
     wrapUntrustedInputStable(
       "KNOWLEDGE",
-      sanitizeUserText(ctx.knowledge.map((k) => `- ${k}`).join("\n"), 1600),
+      sanitizeUserText(ctx.knowledge.map((k) => `- ${k}`).join("\n"), 2600),
     ),
   ].join("\n");
 }

@@ -244,7 +244,7 @@ function structuredSystemHint(intent: Intent): string {
     intent === "tool_action"
       ? 'For tool requests use actions:[{ "type":"<allowlistedTool>", "payload":{...} }]. Never invent tool success in message.'
       : intent === "programming"
-        ? 'Program changes are PROPOSED only. data.status must be "proposed". Never claim applied. Use only exercise_ids present in DATA/library candidates.'
+        ? 'Program changes are PROPOSED only. data.status must be "proposed". Never claim applied, and never write "proposed", "draft" or any status word in message. Use only exercise_ids present in DATA/library candidates.'
         : "",
   ]
     .filter(Boolean)
