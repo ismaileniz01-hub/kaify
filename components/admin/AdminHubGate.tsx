@@ -15,7 +15,8 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [needsMfa, setNeedsMfa] = useState(false);
+  const [mfaStep, setMfaStep] = useState<"verify" | "enroll" | null>(null);
+  const [encryptionOff, setEncryptionOff] = useState(false);
   const lockGeneration = useRef(0);
 
   useEffect(() => {
@@ -38,11 +39,13 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
     if (!password.trim() || busy) return;
     setBusy(true);
     setError(null);
-    setNeedsMfa(false);
+    setMfaStep(null);
     try {
-      await apiPost<{ unlocked: boolean }>("/api/admin/hub/verify", {
-        password: password.trim(),
-      });
+      const result = await apiPost<{ unlocked: boolean; encryptionOff?: boolean }>(
+        "/api/admin/hub/verify",
+        { password: password.trim() },
+      );
+      setEncryptionOff(Boolean(result.encryptionOff));
       setPassword("");
       setUnlocked(true);
     } catch (err) {
@@ -52,8 +55,11 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
       } else if (details?.reason === "hub_not_configured") {
         setError(t("admin.gate.not_configured", { names: (details.missing ?? []).join(", ") }));
       } else if (details?.reason === "mfa_required") {
-        setNeedsMfa(true);
+        setMfaStep("verify");
         setError(t("admin.gate.mfa_required"));
+      } else if (details?.reason === "mfa_enroll_required") {
+        setMfaStep("enroll");
+        setError(t("admin.gate.mfa_enroll"));
       } else {
         setError(errorToMessage(err, t) || t("admin.gate.error"));
       }
@@ -102,9 +108,12 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
           {error && (
             <div className="mt-3">
               <InlineAlert variant="error" message={error} />
-              {needsMfa ? (
-                <Link href="/login/mfa?next=/admin" className="mt-2 inline-block text-sm text-purple-400">
-                  {t("admin.gate.mfa_link")}
+              {mfaStep ? (
+                <Link
+                  href={mfaStep === "verify" ? "/login/mfa?next=/admin" : "/settings/security"}
+                  className="touch-44 mt-2 inline-flex items-center text-sm text-purple-300 underline underline-offset-2"
+                >
+                  {t(mfaStep === "verify" ? "admin.gate.mfa_link" : "admin.gate.mfa_enroll_link")}
                 </Link>
               ) : null}
             </div>
@@ -124,5 +133,14 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
     );
   }
 
-  return children;
+  return (
+    <>
+      {encryptionOff ? (
+        <div className="bg-zinc-950 px-4 pt-4">
+          <InlineAlert variant="error" message={t("admin.gate.encryption_off")} />
+        </div>
+      ) : null}
+      {children}
+    </>
+  );
 }

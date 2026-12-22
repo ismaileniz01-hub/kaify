@@ -16,7 +16,7 @@ Last updated: 2026-08-04
 
 1. Email OTP → Supabase session (AAL1)
 2. TOTP enrolled users → `/login/mfa` → AAL2 required for API (`requireMfaIfEnrolled`)
-3. Admin routes → `requireAdmin()` = admin role + **AAL2 (enrolled TOTP)** + hub password session
+3. Admin routes → `requireAdmin()` = admin role + hub password session + **authenticator app (AAL2), always**. An admin without one is refused with `mfa_enroll_required` and sent to Settings → Security. Lost app: set `ADMIN_TOTP_OPTIONAL=1`, enrol again, remove it
 4. Sensitive actions (delete, export, billing portal) → MFA AAL2 when enrolled, else email OTP step-up cookie / fresh login (≤10m) + CSRF
 5. All authenticated mutating APIs → CSRF by default (`defineRoute`)
 
@@ -81,7 +81,8 @@ bucket and are served through signed URLs that expire after an hour.
 - Origin check on mutating API requests (CSRF defense in depth)
 - Double-submit CSRF cookie (`kaify_csrf`) on authenticated mutations (and export GET)
 - Dedicated `CSRF_SECRET` and **required** `ADMIN_HUB_SECRET` in production/preview (no CSRF fallback — see `lib/auth/admin-hub-session.ts`)
-- Middleware IP rate limits are **soft-open** in production when Upstash flaps (memory fallback) so Redis outage does not 429 the whole product; expensive AI handlers still **fail-closed** via `enforceUserRateLimit`
+- Edge limits (`lib/security/edge-rate-limit.ts`): visitors are counted per address, requests with a session per session plus a wide ceiling per address
+- Middleware rate limits are **soft-open** in production when Upstash flaps (memory fallback) so Redis outage does not 429 the whole product; expensive AI handlers still **fail-closed** via `enforceUserRateLimit`
 
 ## Secrets checklist (production / preview)
 

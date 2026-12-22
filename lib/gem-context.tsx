@@ -2,121 +2,46 @@
 
 import {
   createContext,
-  useContext,
-  useState,
   useCallback,
+  useContext,
   useEffect,
   useMemo,
+  useState,
   type ReactNode,
 } from "react";
-import {
-  type GemState,
-  type GemTransaction,
-  type GemTransactionType,
-  earnGems,
-  spendGems,
-  getTodayEarned,
-} from "./gems";
-import { DEMO_GEM_STATE } from "./user";
-import { useSession } from "./session-context";
 import { apiGet } from "./api/client";
 import type { GemBalanceDTO } from "./services/gem-balance.service";
+import { useSession } from "./session-context";
 
 type GemContextValue = {
-  gemState: GemState;
-  /** Belirli bir türden gem kazan */
-  earn: (
-    type: GemTransactionType,
-    customAmount?: number,
-    customDescription?: string,
-  ) => GemTransaction;
-  /** Gem harca (güvenli) */
-  spend: (amount: number, description: string) => boolean;
-  /** Son işlemi (animasyon için) döndürür */
-  lastTransaction: GemTransaction | null;
-  /** Bugün kazanılan toplam */
-  todayEarned: number;
-  /** API'den bakiye yenile */
-  refreshBalance?: () => Promise<void>;
+  /** The member's balance as the server last reported it. */
+  gemState: GemBalanceDTO;
+  refreshBalance: () => Promise<void>;
 };
+
+const NO_GEMS: GemBalanceDTO = { balance: 0, totalEarned: 0, totalSpent: 0 };
 
 const GemContext = createContext<GemContextValue | null>(null);
 
 export function GemProvider({ children }: { children: ReactNode }) {
   const { isAuthenticated, gemBalance } = useSession();
-  const [gemState, setGemState] = useState<GemState>(DEMO_GEM_STATE);
-  const [lastTransaction, setLastTransaction] =
-    useState<GemTransaction | null>(null);
+  const [gemState, setGemState] = useState<GemBalanceDTO>(NO_GEMS);
 
   useEffect(() => {
-    if (isAuthenticated) {
-      setGemState((prev) => ({
-        ...prev,
-        balance: gemBalance.balance,
-        totalEarned: gemBalance.totalEarned,
-        totalSpent: gemBalance.totalSpent,
-      }));
-    }
+    setGemState(isAuthenticated ? gemBalance : NO_GEMS);
   }, [isAuthenticated, gemBalance]);
-
-  const earn = useCallback(
-    (
-      type: GemTransactionType,
-      customAmount?: number,
-      customDescription?: string,
-    ) => {
-      const result = earnGems(gemState, type, customAmount, customDescription);
-      setGemState(result.state);
-      setLastTransaction(result.transaction);
-      return result.transaction;
-    },
-    [gemState],
-  );
-
-  const spend = useCallback(
-    (amount: number, description: string): boolean => {
-      const result = spendGems(gemState, amount, description);
-      if (result.success) {
-        setGemState(result.state);
-        setLastTransaction(
-          result.state.history[0] ?? null,
-        );
-      }
-      return result.success;
-    },
-    [gemState],
-  );
-
-  const todayEarned = getTodayEarned(gemState.history);
 
   const refreshBalance = useCallback(async () => {
     if (!isAuthenticated) return;
-    const balance = await apiGet<GemBalanceDTO>("/api/gems");
-    setGemState((prev) => ({
-      ...prev,
-      balance: balance.balance,
-      totalEarned: balance.totalEarned,
-      totalSpent: balance.totalSpent,
-    }));
+    setGemState(await apiGet<GemBalanceDTO>("/api/gems"));
   }, [isAuthenticated]);
 
   const value = useMemo<GemContextValue>(
-    () => ({
-      gemState,
-      earn,
-      spend,
-      lastTransaction,
-      todayEarned,
-      refreshBalance,
-    }),
-    [gemState, earn, spend, lastTransaction, todayEarned, refreshBalance],
+    () => ({ gemState, refreshBalance }),
+    [gemState, refreshBalance],
   );
 
-  return (
-    <GemContext.Provider value={value}>
-      {children}
-    </GemContext.Provider>
-  );
+  return <GemContext.Provider value={value}>{children}</GemContext.Provider>;
 }
 
 export function useGem(): GemContextValue {

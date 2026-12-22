@@ -246,10 +246,11 @@ describe("iOS native session after OTP", () => {
     expect(welcome).not.toContain("welcome.loading");
     expect(welcome).not.toContain("isLoading && isAuthenticated");
     expect(welcome).toContain("window.location.search");
-    expect(welcome).toContain("returnToNativeLoginShell");
-    expect(welcome).toContain("looksLikeNativeWebView");
     expect(welcome).toContain("nativeHandoff");
-    expect(welcome).toContain("sessionError");
+    // Every signed-in screen: guests go to the shell, failures get a retry.
+    const gate = source("components/SessionGate.tsx");
+    expect(gate).toContain("returnToNativeLoginShell");
+    expect(gate).toContain("sessionError");
     expect(welcome).toContain(
       "Keep ?native_handoff=1 until session authenticates",
     );
@@ -260,7 +261,7 @@ describe("iOS native session after OTP", () => {
       existsSync(join(process.cwd(), "app", "(app)", "welcome", "loading.tsx")),
     ).toBe(false);
     expect(source("lib/session-context.tsx")).toContain(
-      "nativeShell || (hasHydrated && isAuthenticated)",
+      "if (!isAuthenticated || (!nativeShell && !hasHydrated)) {",
     );
     expect(source("lib/session-context.tsx")).toMatch(
       /if \(hasNativeHandoffClient\(\)\) \{\r?\n\s*void refreshSession\(\);/,

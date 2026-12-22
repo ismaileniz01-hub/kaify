@@ -1,7 +1,7 @@
-import { DEMO_USER_PROFILE } from "@/lib/user";
+import { EMPTY_USER_PROFILE } from "@/lib/user";
 
-/** Brand/demo placeholders are not a person's face; never show them in a thread. */
-const PLACEHOLDER_AVATARS = new Set(["/kaify-logo.png", DEMO_USER_PROFILE.avatar]);
+/** Brand placeholders are not a person's face; never show them in a thread. */
+const PLACEHOLDER_AVATARS = new Set(["/kaify-logo.png", EMPTY_USER_PROFILE.avatar]);
 
 export function isChatUserPhoto(src: string | null | undefined): src is string {
   const value = src?.trim() ?? "";

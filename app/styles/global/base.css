@@ -519,6 +519,13 @@ html:not([data-route-transition="true"]) .contact-avatar {
   padding-top: max(0.75rem, var(--safe-top));
 }
 
+/* These float over the header: the alert's tint needs a solid ground. */
+.session-error-banner .premium-inline-alert,
+.offline-banner .premium-inline-alert {
+  background-color: #17131f;
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.75);
+}
+
 html.native-app .session-error-banner,
 html.native-app .offline-banner {
   padding-top: max(0.75rem, var(--safe-top));

@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getClientIP, isLikelyBot, isAllowedOrigin } from "@/lib/api-security";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimits } from "@/lib/rate-limit";
+import { edgeRateLimitChecks } from "@/lib/security/edge-rate-limit";
 import {
   buildContentSecurityPolicy,
   buildCspReportingEndpoints,
@@ -32,14 +33,6 @@ import {
   NATIVE_SESSION_HINT_COOKIE,
 } from "@/lib/native/native-entry-boot";
 import { isSuspiciousPath } from "@/lib/security/suspicious-paths";
-
-const RATE_LIMIT_CONFIG = {
-  api: { requests: 400, windowMs: 60 * 1000 },
-  page: { requests: 300, windowMs: 60 * 1000 },
-  health: { requests: 10, windowMs: 60 * 1000 },
-  /** Anonymous marketing/legal — higher ceiling when rate limit still applied. */
-  marketing: { requests: 600, windowMs: 60 * 1000 },
-};
 
 /** Headers native + web clients may send on credentialed API calls. */
 const CORS_ALLOW_HEADERS =
@@ -87,13 +80,6 @@ function attachNativeSessionHint(response: NextResponse): void {
     httpOnly: false,
   });
   response.headers.set("Cache-Control", "private, no-store");
-}
-
-function getRateLimitBucket(pathname: string): keyof typeof RATE_LIMIT_CONFIG {
-  if (pathname === "/api/health") return "health";
-  if (pathname.startsWith("/api/")) return "api";
-  if (isMarketingPath(pathname)) return "marketing";
-  return "page";
 }
 
 /**
@@ -390,13 +376,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(login);
   }
 
-  const bucket = getRateLimitBucket(pathname);
-  const config = RATE_LIMIT_CONFIG[bucket];
-  const rateLimit = await checkRateLimit(
-    `${bucket}:${ip}`,
-    config,
-    RATE_LIMIT_SOFT,
-  );
+  const { bucket, checks } = await edgeRateLimitChecks(request, ip);
+  const rateLimit = await checkRateLimits(checks, RATE_LIMIT_SOFT);
 
   if (!rateLimit.allowed) {
     logger.warn("middleware rate limit exceeded", { requestId, bucket, ip });

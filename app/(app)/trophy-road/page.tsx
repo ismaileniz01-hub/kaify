@@ -79,11 +79,9 @@ function MarketSectionHeader({
 export default function MarketPage() {
   const { t, lang } = useLang();
   const { toast } = useToast();
-  const { gemState, spend, refreshBalance } = useGem();
+  const { gemState, refreshBalance } = useGem();
   const {
     ownedEffects,
-    purchaseEffect,
-    setAuraColor,
     auraColor,
     syncFromServer,
   } = useKai();
@@ -165,59 +163,36 @@ export default function MarketPage() {
     setError(null);
     void hapticImpact("medium");
 
-    if (isAuthenticated) {
-      try {
-        await apiPost<{ balance: number; itemId: string; activeAura: string }>(
-          "/api/market/purchase",
-          { itemId: effect.id },
-        );
-        await refreshMarketState();
-        await refreshBalance?.();
-        setSuccessEffect(effect);
-        void hapticNotification("success");
-      } catch (err) {
-        setError(errorToMessage(err, t) || t("market.error.purchase"));
-        void hapticNotification("error");
-      } finally {
-        setPurchasing(null);
-      }
-      return;
-    }
-
-    setTimeout(() => {
-      const success = spend(
-        effect.price,
-        t("market.guest_purchase", { name: t(effect.nameKey) }),
+    try {
+      await apiPost<{ balance: number; itemId: string; activeAura: string }>(
+        "/api/market/purchase",
+        { itemId: effect.id },
       );
-      if (success) {
-        purchaseEffect(effect.id);
-        setSuccessEffect(effect);
-        void hapticNotification("success");
-      } else {
-        setError(t("market.insufficient"));
-        void hapticNotification("error");
-      }
+      await refreshMarketState();
+      await refreshBalance();
+      setSuccessEffect(effect);
+      void hapticNotification("success");
+    } catch (err) {
+      setError(errorToMessage(err, t) || t("market.error.purchase"));
+      void hapticNotification("error");
+    } finally {
       setPurchasing(null);
-    }, 800);
+    }
   };
 
   const handleApply = async (effect: EffectColor) => {
     setError(null);
-    if (isAuthenticated) {
-      setApplying(effect.id);
-      try {
-        await apiPatch<{ activeAura: string }>("/api/market/purchase", {
-          itemId: effect.id,
-        });
-        await refreshMarketState();
-      } catch (err) {
-        setError(errorToMessage(err, t) || t("market.error.apply"));
-        setApplying(null);
-        return;
-      }
+    setApplying(effect.id);
+    try {
+      await apiPatch<{ activeAura: string }>("/api/market/purchase", {
+        itemId: effect.id,
+      });
+      await refreshMarketState();
+    } catch (err) {
+      setError(errorToMessage(err, t) || t("market.error.apply"));
+      return;
+    } finally {
       setApplying(null);
-    } else {
-      setAuraColor(effect.id);
     }
     setSuccessEffect(null);
   };
@@ -253,7 +228,7 @@ export default function MarketPage() {
       await apiPost<{ gemBalance: number; freezieBalance: number }>("/api/market/freezies", {
         offer: offerId,
       });
-      await Promise.all([refreshBalance?.(), refreshSession()]);
+      await Promise.all([refreshBalance(), refreshSession()]);
       celebrate(document.querySelector(".mk-freeze"), {
         colors: ["#bfe6ff", "#7cc4ff", "#ffffff", "#a98bff"],
         count: 36,
@@ -288,10 +263,6 @@ export default function MarketPage() {
   };
 
   const handleBuyIcon = async (icon: AppIconOffer) => {
-    if (!isAuthenticated) {
-      toast({ title: t("market.icon.signin"), tone: "info" });
-      return;
-    }
     if (gemState.balance < icon.price) {
       openTab("gems", true);
       return;
@@ -303,7 +274,7 @@ export default function MarketPage() {
         icon: icon.id,
       });
       setOwnedIcons((list) => (list.includes(icon.id) ? list : [...list, icon.id]));
-      await Promise.all([refreshMarketState().catch(() => undefined), refreshBalance?.()]);
+      await Promise.all([refreshMarketState().catch(() => undefined), refreshBalance()]);
       celebrate(document.querySelector(".mk-icons"), {
         colors: [icon.accent, "#ffd27a", "#ffffff"],
         count: 40,
@@ -349,7 +320,7 @@ export default function MarketPage() {
       const result = await buyFreezie(cashUserId);
       if (result.status === "cancelled") return;
       if (result.status === "unavailable") throw new Error("unavailable");
-      await Promise.all([refreshBalance?.(), refreshSession()]);
+      await Promise.all([refreshBalance(), refreshSession()]);
       celebrate(document.querySelector(".mk-freeze"), {
         colors: ["#bfe6ff", "#7cc4ff", "#ffffff", "#a98bff"],
         count: 36,
@@ -384,7 +355,7 @@ export default function MarketPage() {
             }),
       tone: "success",
     });
-    void refreshBalance?.();
+    void refreshBalance();
   };
 
   const auraGrid = (list: EffectColor[]) => (
@@ -469,7 +440,7 @@ export default function MarketPage() {
 
           <DailyChestBanner
             onClaimed={() => {
-              void refreshBalance?.();
+              void refreshBalance();
               void refreshSession();
             }}
           />
@@ -577,7 +548,6 @@ export default function MarketPage() {
             support={iconSupport}
             balance={gemState.balance}
             busy={iconBusy}
-            signedIn={isAuthenticated}
             onBuy={(icon) => void handleBuyIcon(icon)}
             onApply={(icon) => void applyIcon(icon)}
           />

@@ -8,6 +8,7 @@ import {
   enforcePublicRateLimit,
   enforceUserRateLimit,
   type AiRateAction,
+  type PublicRateAction,
 } from "@/lib/api/rate-guard";
 import { requireSensitiveActionAuth } from "@/lib/auth/step-up";
 import { assertPlatformDailyAiBudget } from "@/lib/ai/daily-cost-cap";
@@ -31,18 +32,7 @@ export type DefineRouteOptions = {
   auth?: RouteAuth;
   rateLimit?: AiRateAction;
   /** IP-scoped limit for auth:none routes (waitlist, subscribe, OTP, health). */
-  publicRateLimit?: Extract<
-    AiRateAction,
-    | "waitlist"
-    | "subscribe"
-    | "otp_send"
-    | "otp_verify"
-    | "auth_session"
-    | "health_probe"
-    | "health_sync"
-    | "csp_report"
-    | "public_media"
-  >;
+  publicRateLimit?: PublicRateAction;
   requireAi?: boolean;
   /** MFA step-up for delete/export and similar destructive actions. */
   sensitiveAction?: boolean;

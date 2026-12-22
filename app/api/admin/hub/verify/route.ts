@@ -11,8 +11,9 @@ import {
   mintAdminHubToken,
   verifyAdminHubPassword,
 } from "@/lib/auth/admin-hub-session";
-import { assertAal2IfEnrolled } from "@/lib/auth/mfa-server";
+import { assertAdminMfa } from "@/lib/auth/mfa-server";
 import { resolveServerAuth } from "@/lib/supabase/server";
+import { isFieldEncryptionEnabled } from "@/lib/security/field-crypto";
 import { recordAdminAction } from "@/lib/services/audit.service";
 
 const schema = z.object({
@@ -59,16 +60,9 @@ export const POST = defineRoute(
       throw new ApiError("FORBIDDEN", "Wrong password.", { reason: "wrong_password" });
     }
 
-    // Admin pages need AAL2 when the account has an authenticator app; say so
-    // here instead of letting every tab fail with a permission error.
-    const auth = await resolveServerAuth(request);
-    try {
-      assertAal2IfEnrolled(auth ?? { accessToken: "", verifiedTotp: true });
-    } catch {
-      throw new ApiError("STEP_UP_REQUIRED", "Verify with your authenticator app first.", {
-        reason: "mfa_required",
-      });
-    }
+    // Say here that the authenticator app is missing or not verified yet,
+    // instead of letting every admin tab fail.
+    assertAdminMfa(await resolveServerAuth(request));
 
     const jar = await cookies();
     jar.set(
@@ -85,6 +79,6 @@ export const POST = defineRoute(
       ip: getClientIP(request),
     });
 
-    return { unlocked: true };
+    return { unlocked: true, encryptionOff: !isFieldEncryptionEnabled() };
   },
 );

@@ -37,6 +37,7 @@ const detailed = async () => {
 
 beforeEach(() => {
   vi.stubEnv("CRON_SECRET", "s3cret");
+  vi.stubEnv("DATA_ENCRYPTION_KEY", `k1:${Buffer.alloc(32, 7).toString("base64")}`);
   db.reset();
   h.upstash = { configured: true, ok: true };
   h.circuits = [];
@@ -51,7 +52,15 @@ describe("detailed health", () => {
     const { status, body } = await detailed();
     expect(status).toBe(200);
     expect(body.status).toBe("ok");
-    expect(Object.values(body.checks).map((c) => c.status)).toEqual(["ok", "ok", "ok", "ok", "ok", "ok"]);
+    expect(Object.values(body.checks).map((c) => c.status)).toEqual(Array(7).fill("ok"));
+  });
+
+  it("reports field encryption down in production without a key, and stays up", async () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("DATA_ENCRYPTION_KEY", "");
+    const { status, body } = await detailed();
+    expect(status).toBe(200);
+    expect(body.checks.fieldEncryption.status).toBe("down");
   });
 
   it("reports impaired non-critical checks but stays 200", async () => {

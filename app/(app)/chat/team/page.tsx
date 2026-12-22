@@ -77,12 +77,10 @@ export default function TeamChatPage() {
   const [meetingDone, setMeetingDone] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
-  const unlocked =
-    !isAuthenticated ||
-    canUseTeamChat({
-      tier: profile?.tier,
-      teamChatUnlocked: profile?.teamChatUnlocked,
-    });
+  const unlocked = canUseTeamChat({
+    tier: profile?.tier,
+    teamChatUnlocked: profile?.teamChatUnlocked,
+  });
 
   const loadTeam = useCallback(() => {
     if (!isAuthenticated) {

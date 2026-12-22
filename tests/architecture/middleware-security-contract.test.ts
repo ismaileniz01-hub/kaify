@@ -28,10 +28,10 @@ describe("middleware security contracts", () => {
   });
 
   it("routes health probes through the dedicated limiter", () => {
-    expect(middleware).toContain(
-      'if (pathname === "/api/health") return "health"',
-    );
-    const limiter = middleware.indexOf("checkRateLimit(");
+    expect(
+      readFileSync(join(process.cwd(), "lib", "security", "edge-rate-limit.ts"), "utf8"),
+    ).toContain('if (pathname === "/api/health") return "health"');
+    const limiter = middleware.indexOf("checkRateLimits(");
     expect(limiter).toBeGreaterThan(0);
     expect(middleware).toContain("hasNativeSessionHint");
     expect(middleware).toContain("NATIVE_SESSION_HINT_COOKIE");

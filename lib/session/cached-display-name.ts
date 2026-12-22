@@ -11,7 +11,7 @@ export function readCachedDisplayName(): string {
 
 export function writeCachedDisplayName(name: string): void {
   const trimmed = name.trim();
-  if (!trimmed || trimmed === "Joe") return;
+  if (!trimmed) return;
   if (typeof localStorage === "undefined") return;
   try {
     localStorage.setItem(DISPLAY_NAME_KEY, trimmed);

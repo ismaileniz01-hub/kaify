@@ -3,15 +3,12 @@
 import { notFound, useParams } from "next/navigation";
 
 import { useEffect, useState, useRef } from "react";
-import { ChatBubbles } from "@/components/ChatBubbles";
-import { ChatComposer } from "@/components/chat/ChatComposer";
 import { ContactAvatar } from "@/components/ContactAvatar";
 import dynamic from "next/dynamic";
 import { getContact, type ContactId } from "@/lib/contacts";
 import { resolveAvatarEffect } from "@/lib/aura-effects";
 import { useKai } from "@/lib/kai-context";
 import { useLang } from "@/lib/lang-context";
-import { formatTime } from "@/lib/i18n/format";
 import { useSession } from "@/lib/session-context";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { CoachHeaderStat } from "@/components/chat/CoachHeaderStat";
@@ -39,23 +36,14 @@ function ChatLoadingFallback() {
   );
 }
 
-const ImagePickerModal = dynamic(
-  () =>
-    import("@/components/ImagePickerModal").then((m) => m.ImagePickerModal),
-  { ssr: false },
-);
-
 export default function ChatPage() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const { isAuthenticated, isLoading: sessionLoading } = useSession();
   const params = useParams();
   const id = params.id as string;
   const contact = getContact(id);
 
   const [avatarState, setAvatarState] = useState<"idle" | "typing" | "sent">("idle");
-  const [showImagePicker, setShowImagePicker] = useState(false);
-  const [inputValue, setInputValue] = useState("");
-  const [userMessages, setUserMessages] = useState<{ text: string; time: string }[]>([]);
   const idleTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   useKeyboardOffset();
 
@@ -84,58 +72,13 @@ export default function ChatPage() {
   const contactId = contact.id as ContactId;
   const patternClass = `chat-pattern chat-pattern--${contactId}`;
 
-  const formatGuestTime = () => formatTime(new Date(), lang);
-
   const getAvatarSrc = () =>
     coachPoseSrc(contactId, avatarState, contactId === "kai" ? kaiAvatar : contact.avatar);
-
-  // Contact yazarken -> typing, yazmayı bitirince -> sent
-  const handleTypingChange = (typing: boolean) => {
-    if (typing) {
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      setAvatarState("typing");
-    } else {
-      setAvatarState("sent");
-      // Kai için: sent olduktan 2 saniye sonra idle'a dön (efekt dursun)
-      if (contactId === "kai") {
-        if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-        idleTimerRef.current = setTimeout(() => {
-          setAvatarState("idle");
-        }, 2000);
-      }
-    }
-  };
-
-  // Kullanıcı (ben) yazarken -> alex 2
-  const handleUserTyping = (typing: boolean) => {
-    if (typing) {
-      // Kullanıcı yazmaya başladı -> alex 2
-      if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-      setAvatarState("sent");
-    }
-  };
 
   // Aura rengine göre efekt tipini belirle
   const getEffect = () => {
     if (contactId !== "kai") return "none" as const;
     return resolveAvatarEffect(auraColor);
-  };
-
-  // Konuşma tamamen bittiğinde -> 1 saniye sonra normal avatar (efekt dursun)
-  const handleConversationEnd = () => {
-    if (idleTimerRef.current) clearTimeout(idleTimerRef.current);
-    idleTimerRef.current = setTimeout(() => {
-      setAvatarState("idle");
-    }, 1000);
-  };
-
-  const handleSend = () => {
-    if (!inputValue.trim()) return;
-    setUserMessages((prev) => [
-      ...prev,
-      { text: inputValue.trim(), time: formatGuestTime() },
-    ]);
-    setInputValue("");
   };
 
   return (
@@ -182,7 +125,7 @@ export default function ChatPage() {
             <div className="h-10 w-full max-w-xs animate-pulse rounded-2xl bg-white/5" />
             <p className="text-xs text-zinc-500">{t("common.loading")}</p>
           </div>
-        ) : isAuthenticated ? (
+        ) : (
           <LiveChatPanel
             coachId={contactId}
             onCoachTyping={(typing) => {
@@ -197,46 +140,8 @@ export default function ChatPage() {
               }
             }}
           />
-        ) : (
-          <>
-            <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
-              <ChatBubbles
-                contactId={contactId}
-                onTypingChange={handleTypingChange}
-                onUserTyping={handleUserTyping}
-                onConversationEnd={handleConversationEnd}
-                userMessages={userMessages}
-              />
-            </div>
-            <ChatComposer
-              input={inputValue}
-              onInputChange={setInputValue}
-              onSend={handleSend}
-              showCamera={
-                isAuthenticated && contactId !== "kai" && contactId !== "alex"
-              }
-              onCameraClick={() => setShowImagePicker(true)}
-              accentColor={contact.color.primary}
-            />
-          </>
         )}
       </div>
-
-      <ImagePickerModal
-        isOpen={showImagePicker}
-        onClose={() => setShowImagePicker(false)}
-        onImageSelect={() => {
-          if (!isAuthenticated) return;
-          setUserMessages((prev) => [
-            ...prev,
-            {
-              text: t("chat.photo.sent"),
-              time: formatGuestTime(),
-            },
-          ]);
-          setShowImagePicker(false);
-        }}
-      />
     </div>
   );
 }

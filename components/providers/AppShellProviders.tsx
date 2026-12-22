@@ -8,6 +8,7 @@ import { KaiProvider } from "@/lib/kai-context";
 import { NotificationProvider } from "@/lib/notification-context";
 import { KaiSync } from "@/components/KaiSync";
 import { SessionErrorBanner } from "@/components/SessionErrorBanner";
+import { SessionGate } from "@/components/SessionGate";
 import { OfflineBanner } from "@/components/OfflineBanner";
 import { CapacitorShell } from "@/components/CapacitorShell";
 import { NativeAppEntry } from "@/components/NativeAppEntry";
@@ -38,7 +39,7 @@ export function AppShellProviders({ children }: { children: ReactNode }) {
             <KaiSync />
             <SessionErrorBanner />
             <OfflineBanner />
-            {children}
+            <SessionGate>{children}</SessionGate>
           </NotificationProvider>
         </KaiProvider>
       </GemProvider>

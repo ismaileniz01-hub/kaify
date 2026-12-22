@@ -40,6 +40,7 @@ import { formatNumber, formatDate } from "@/lib/i18n/format";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { useSession } from "@/lib/session-context";
 import { useNativeApp } from "@/lib/native/platform";
+import { nativeShellLoginUrl } from "@/lib/native/sign-out-native";
 import type { UserProfile } from "@/lib/user";
 import { apiPatch } from "@/lib/api/client";
 import {
@@ -532,7 +533,7 @@ export function MyAccountPage() {
                   </Link>
                   <button
                     type="button"
-                    onClick={() => void signOut()}
+                    onClick={() => void signOut().then(() => window.location.replace(nativeShellLoginUrl()))}
                     className="account-btn account-btn--ghost flex-1 justify-center text-red-300 hover:border-red-400/30 hover:text-red-200"
                   >
                     <LogOut className="h-4 w-4" />
