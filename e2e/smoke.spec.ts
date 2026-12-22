@@ -237,12 +237,15 @@ test.describe("public smoke", () => {
     await expect(page).toHaveURL(/\/signup/);
   });
 
-  test("signup wizard exposes sticky progress wayfinding", async ({ page }) => {
+  test("signup wizard shows which step the visitor is on", async ({ page }) => {
     await page.goto("/signup");
     const progress = page.getByRole("progressbar");
     await expect(progress).toBeVisible();
     await expect(progress.locator(".signup-wizard-progress__fill")).toBeVisible();
-    await expect(progress).toHaveClass(/signup-wizard-progress-sticky/);
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(progress).toHaveAttribute("aria-valuemax", /^[2-9]$/);
+    // The bar shows it as a shape; the card says it in words.
+    await expect(page.locator(".signup-wizard-card").getByText(/1 \/ \d/)).toBeVisible();
   });
 
   test("messages list requires sign-in", async ({ page }) => {
