@@ -154,6 +154,5 @@ export async function hasActiveConsentAsService(
   userId: string,
   consentType: ConsentType,
 ): Promise<boolean> {
-  const admin = createAdminSupabaseClient() as unknown as SupabaseClient;
-  return hasActiveConsent(userId, consentType, admin);
+  return hasActiveConsent(userId, consentType, createAdminSupabaseClient() as SupabaseClient);
 }

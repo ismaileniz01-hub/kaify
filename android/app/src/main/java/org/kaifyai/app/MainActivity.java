@@ -13,8 +13,8 @@ public class MainActivity extends BridgeActivity {
     @Override
     public void onCreate(Bundle savedInstanceState) {
         registerPlugin(SpeakPlugin.class);
-        registerPlugin(AppIconPlugin.class);
         registerPlugin(HealthSyncPlugin.class);
+        registerPlugin(AppIconPlugin.class);
         super.onCreate(savedInstanceState);
         createNotificationChannel();
         tuneWebView();

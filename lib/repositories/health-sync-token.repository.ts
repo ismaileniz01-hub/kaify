@@ -9,12 +9,17 @@ import {
 
 export type HealthSyncPlatform = "ios" | "android";
 
+/** health_sync_tokens has no RLS policies: only the service role reads or writes it. */
+function serviceClient() {
+  return createAdminSupabaseClient();
+}
+
 /** New token for this device; the user's older token on the same platform stops working. */
 export async function issueHealthSyncToken(
   userId: string,
   platform: HealthSyncPlatform,
 ): Promise<string> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceClient();
   const now = new Date().toISOString();
   const { error: revokeError } = await admin
     .from("health_sync_tokens")
@@ -41,7 +46,7 @@ export async function issueHealthSyncToken(
 }
 
 export async function revokeHealthSyncTokens(userId: string): Promise<void> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceClient();
   const { error } = await admin
     .from("health_sync_tokens")
     .update({ revoked_at: new Date().toISOString() })
@@ -63,7 +68,7 @@ export type ResolvedHealthSyncToken = {
 export async function resolveHealthSyncToken(
   token: string,
 ): Promise<ResolvedHealthSyncToken | null> {
-  const admin = createAdminSupabaseClient();
+  const admin = serviceClient();
   const tokenHash = hashHealthSyncToken(token);
   const { data, error } = await admin
     .from("health_sync_tokens")

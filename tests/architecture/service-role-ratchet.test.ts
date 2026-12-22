@@ -20,13 +20,19 @@
  * 2026-12-20: +1 call (no new file) in analytics-write.repository.ts: today's
  * logged weight updates the owner's profiles.weight_kg (filtered by user id),
  * which also runs from chat confirmations outside a cookie session.
+ *
+ * 2026-12-22: +1 file and +2 calls for background step sync.
+ * health-sync-token.repository.ts (one call site) reads and writes
+ * health_sync_tokens, a service-role-only table of hashed device tokens, and
+ * consent.service.ts checks health consent for the background upload, which
+ * carries a device token instead of a session.
  */
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
 
-const MAX_FILES = 68;
-const MAX_CALLS = 137;
+const MAX_FILES = 69;
+const MAX_CALLS = 139;
 const ROOT = process.cwd();
 
 function sourceFiles(dir: string, out: string[] = []): string[] {
