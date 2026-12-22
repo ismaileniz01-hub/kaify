@@ -353,7 +353,8 @@ export async function* orchestrateCoachChat(
       maxTokens: ctx.maxTokens,
       signal: input.signal,
       usageContext: {
-        userId: input.userId,
+        // Eval runs have no account: keep their usage out of the ledger.
+        userId: input.dryRun ? null : input.userId,
         operation: "kaios_chat_stream",
       },
     })) {
@@ -464,7 +465,8 @@ export async function* orchestrateCoachChat(
       maxTokens: ctx.maxTokens,
       signal: input.signal,
       usageContext: {
-        userId: input.userId,
+        // Eval runs have no account: keep their usage out of the ledger.
+        userId: input.dryRun ? null : input.userId,
         operation: "kaios_chat_structured",
       },
     })) {
