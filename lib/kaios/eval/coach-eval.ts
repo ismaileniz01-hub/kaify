@@ -351,13 +351,16 @@ export async function runHumanFeelEval(
     set?: "main" | "holdout";
     /** Cases in flight at once (default 1, as the admin page runs it). */
     concurrency?: number;
+    /** Run only every n-th case, so several processes can share one run. */
+    shard?: { index: number; count: number };
     onCase?: (row: HumanFeelRow) => void | Promise<void>;
   } = {},
 ): Promise<HumanFeelRow[]> {
   const judge = client();
-  const cases = (options.set === "holdout" ? HOLDOUT_CASES : EVAL_CASES).filter(
-    (x) => !options.only || x.coach === options.only,
-  );
+  const { index, count } = options.shard ?? { index: 0, count: 1 };
+  const cases = (options.set === "holdout" ? HOLDOUT_CASES : EVAL_CASES)
+    .filter((x) => !options.only || x.coach === options.only)
+    .filter((_, i) => i % count === index);
   return mapCases(cases, options.concurrency ?? 1, async (c) => {
     let turn: Awaited<ReturnType<typeof runCoachTurn>>;
     let failure: string | null = null;
