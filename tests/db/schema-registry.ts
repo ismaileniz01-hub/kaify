@@ -82,6 +82,7 @@ export const SCHEMA_REGISTRY: readonly SchemaRegistryEntry[] = [
   // ---- service_only / deny for normal authenticated ----
   { table: "admin_audit_log", mode: "service_only", note: "admin policy; non-admin denied" },
   { table: "admin_eval_runs", mode: "service_only", note: "admin coach eval page; no policies" },
+  { table: "health_sync_tokens", mode: "service_only", note: "background step-sync credentials (hash only); no policies" },
   { table: "ai_usage_ledger", mode: "service_only" },
   { table: "ai_daily_usage", mode: "service_only" },
   { table: "ai_platform_daily_usage", mode: "service_only" },

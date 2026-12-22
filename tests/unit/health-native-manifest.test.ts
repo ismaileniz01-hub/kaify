@@ -35,7 +35,9 @@ describe("native health manifests", () => {
       "utf8",
     );
     expect(xml).toContain("android.permission.health.READ_STEPS");
-    expect(xml).toContain("android.permission.ACTIVITY_RECOGNITION");
+    expect(xml).toContain("android.permission.health.READ_HEALTH_DATA_IN_BACKGROUND");
+    // Steps come from Health Connect, not the phone's sensor (Play policy: no unused permissions).
+    expect(xml).not.toContain("android.permission.ACTIVITY_RECOGNITION");
     expect(xml).toContain("com.google.android.apps.healthdata");
     expect(xml).toContain("androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE");
     expect(xml).toContain("android.intent.category.HEALTH_PERMISSIONS");
@@ -60,6 +62,10 @@ describe("native health manifests", () => {
     expect(entitlements).toMatch(
       /<key>com\.apple\.developer\.healthkit<\/key>\s*<true\/>/,
     );
+    // Owner's pick 2c: steps reach Kaify in the background too.
+    expect(entitlements).toMatch(
+      /<key>com\.apple\.developer\.healthkit\.background-delivery<\/key>\s*<true\/>/,
+    );
     expect(entitlements).not.toContain("com.apple.developer.healthkit.access");
     expect(entitlements).not.toContain("health-records");
     expect(entitlements).not.toMatch(/clinical/i);
@@ -71,5 +77,25 @@ describe("native health manifests", () => {
     expect(pbx).toContain("CODE_SIGN_ENTITLEMENTS = App/App.entitlements");
     expect(pbx).not.toContain("health-records");
     expect(pbx).not.toContain("com.apple.developer.healthkit.access");
+  });
+
+  it("registers the native step-sync plugin and its background work on both platforms", () => {
+    const read = (path: string) => readFileSync(join(process.cwd(), path), "utf8");
+    expect(read("ios/App/App/MainViewController.swift")).toContain("KaifyHealthSyncPlugin()");
+    expect(read("ios/App/App/AppDelegate.swift")).toContain("HealthBackgroundSync.shared.startIfConfigured()");
+    const pbx = read("ios/App/App.xcodeproj/project.pbxproj");
+    for (const file of ["HealthBackgroundSync.swift", "KaifyHealthSyncPlugin.swift"]) {
+      expect(pbx).toContain(`${file} in Sources`);
+    }
+    expect(read("android/app/src/main/java/org/kaifyai/app/MainActivity.java")).toContain(
+      "registerPlugin(HealthSyncPlugin.class)",
+    );
+    // The device token only ever goes to Kaify's own API.
+    for (const path of [
+      "ios/App/App/HealthBackgroundSync.swift",
+      "android/app/src/main/java/org/kaifyai/app/health/StepUploader.kt",
+    ]) {
+      expect(read(path)).toContain('"https://kaifyai.org/api/health/steps/background"');
+    }
   });
 });

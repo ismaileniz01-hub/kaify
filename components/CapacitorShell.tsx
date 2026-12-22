@@ -29,6 +29,9 @@ function statusBarStyleForTheme(): "DARK" | "LIGHT" {
     : "DARK";
 }
 
+/** Same as FOREGROUND_SYNC_INTERVAL_MS in lib/native/health-steps (kept out of the eager bundle). */
+const FOREGROUND_STEP_SYNC_MS = 15 * 60 * 1000;
+
 /**
  * Capacitor native shell: status bar, splash, keyboard, push, deep links.
  * No-op in the browser — web development is unchanged.
@@ -38,9 +41,22 @@ export function CapacitorShell() {
 
   useEffect(() => {
     const releasePressHaptics = bindPressHaptics();
-    void import("@/lib/native/health-steps").then((mod) =>
-      mod.syncNativeHealthSteps().catch(() => undefined),
-    );
+    // Steps: launch, return to foreground, and every 15 minutes while open (2a).
+    const syncSteps = () =>
+      void import("@/lib/native/health-steps").then((mod) =>
+        mod.syncNativeHealthSteps().catch(() => undefined),
+      );
+    syncSteps();
+    let stepTimer: ReturnType<typeof setInterval> | undefined;
+    const startStepTimer = () => {
+      if (stepTimer) clearInterval(stepTimer);
+      stepTimer = setInterval(syncSteps, FOREGROUND_STEP_SYNC_MS);
+    };
+    const stopStepTimer = () => {
+      if (stepTimer) clearInterval(stepTimer);
+      stepTimer = undefined;
+    };
+    startStepTimer();
     let removeListeners: (() => void) | undefined;
 
     void (async () => {
@@ -156,10 +172,12 @@ export function CapacitorShell() {
         const appStateHandle = await App.addListener(
           "appStateChange",
           (state) => {
-            if (!state.isActive) return;
-            void import("@/lib/native/health-steps").then((mod) =>
-              mod.syncNativeHealthSteps().catch(() => undefined),
-            );
+            if (!state.isActive) {
+              stopStepTimer();
+              return;
+            }
+            syncSteps();
+            startStepTimer();
           },
         );
 
@@ -183,6 +201,7 @@ export function CapacitorShell() {
 
     return () => {
       releasePressHaptics();
+      stopStepTimer();
       removeListeners?.();
     };
   }, []);

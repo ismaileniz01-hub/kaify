@@ -80,9 +80,10 @@ export async function revokeConsent(input: ConsentRecordInput): Promise<void> {
 async function hasActiveConsent(
   userId: string,
   consentType: ConsentType,
+  client?: SupabaseClient,
 ): Promise<boolean> {
   // K-055: runs for the signed-in caller on every gated route; read under RLS.
-  const db = (await createServerSupabaseClient()) as unknown as SupabaseClient;
+  const db = client ?? ((await createServerSupabaseClient()) as unknown as SupabaseClient);
   const expectedVersion = consentPolicyVersion(consentType);
 
   const { data: consent, error: consentError } = await db
@@ -142,4 +143,17 @@ export async function assertConsent(
         : "Acceptance of the Terms and Privacy Policy is required.",
     );
   }
+}
+
+/**
+ * Consent check for calls that carry no user session, such as the background
+ * step upload, which proves the user with a device sync token instead. Reads
+ * with the service role, scoped to that one user.
+ */
+export async function hasActiveConsentAsService(
+  userId: string,
+  consentType: ConsentType,
+): Promise<boolean> {
+  const admin = createAdminSupabaseClient() as unknown as SupabaseClient;
+  return hasActiveConsent(userId, consentType, admin);
 }
