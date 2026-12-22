@@ -39,6 +39,7 @@ export type DefineRouteOptions = {
     | "otp_verify"
     | "auth_session"
     | "health_probe"
+    | "health_sync"
     | "csp_report"
     | "public_media"
   >;

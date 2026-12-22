@@ -5,6 +5,7 @@ import { logger } from "@/lib/logger";
 import { invalidateUserReadCaches } from "@/lib/cache/invalidate";
 import type { Database, Json } from "@/lib/types/database.types";
 import { writeProfileWithLegacyMirror } from "@/lib/services/profile-legacy-write";
+import type { StepSource } from "@/lib/health/step-merge";
 
 export async function writeAnalyticsDailyPatch(
   userId: string,
@@ -99,7 +100,8 @@ export async function writeHealthStepsBatch(
   entries: {
     date: string;
     steps: number;
-    source: "healthkit" | "google_fit" | "manual";
+    source: StepSource;
+    timeZone?: string | null;
   }[],
 ): Promise<void> {
   if (entries.length === 0) return;
@@ -114,6 +116,7 @@ export async function writeHealthStepsBatch(
       steps: entry.steps,
       source: entry.source,
       synced_at: syncedAt,
+      time_zone: entry.timeZone ?? null,
     })),
     { onConflict: "user_id,entry_date,source" },
   );

@@ -42,6 +42,12 @@ export const AI_RATE_LIMITS = {
    */
   auth_session: { requests: 120, windowMs: 15 * 60 * 1000 },
   health_probe: { requests: 30, windowMs: 60 * 1000 },
+  /**
+   * Background step upload (device sync token, no session), per IP. Phones on
+   * carrier NAT share an IP, so the ceiling is wide; each token is also held
+   * to the per-user `steps` limit.
+   */
+  health_sync: { requests: 600, windowMs: 60 * 1000 },
   /** Per-user write caps on cheap-to-call endpoints (K-090). */
   support_message: { requests: 10, windowMs: 60 * 60 * 1000 },
   push_subscribe: { requests: 10, windowMs: 60 * 60 * 1000 },
@@ -90,14 +96,17 @@ export async function enforcePublicRateLimit(
     | "otp_verify"
     | "auth_session"
     | "health_probe"
+    | "health_sync"
     | "csp_report"
     | "public_media"
   >,
 ): Promise<void> {
   const config = AI_RATE_LIMITS[action];
   // Health liveness must remain probeable without Upstash (CI + uptime monitors).
+  // Background step uploads retry next hour anyway; a 256-bit token is no
+  // guessing surface, so an Upstash outage must not drop them.
   const result = await checkRateLimit(`pub:${action}:${ip}`, config, {
-    failClosedInProduction: action !== "health_probe",
+    failClosedInProduction: action !== "health_probe" && action !== "health_sync",
   });
 
   if (!result.allowed) {

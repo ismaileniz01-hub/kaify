@@ -928,6 +928,7 @@ export type Database = {
           steps: number;
           source: string;
           synced_at: string;
+          time_zone: string | null;
         };
         Insert: {
           user_id: string;
@@ -935,8 +936,30 @@ export type Database = {
           steps: number;
           source?: string;
           synced_at?: string;
+          time_zone?: string | null;
         };
         Update: Partial<Database["public"]["Tables"]["health_steps"]["Row"]>;
+        Relationships: [];
+      };
+      health_sync_tokens: {
+        Row: {
+          id: string;
+          user_id: string;
+          platform: string;
+          token_hash: string;
+          created_at: string;
+          last_used_at: string | null;
+          revoked_at: string | null;
+        };
+        Insert: {
+          user_id: string;
+          platform: string;
+          token_hash: string;
+          created_at?: string;
+          last_used_at?: string | null;
+          revoked_at?: string | null;
+        };
+        Update: Partial<Database["public"]["Tables"]["health_sync_tokens"]["Row"]>;
         Relationships: [];
       };
       market_items: {

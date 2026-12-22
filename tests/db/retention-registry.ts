@@ -46,6 +46,7 @@ export const RETENTION_REGISTRY: readonly RetentionRegistryEntry[] = [
   { table: "notifications", classification: "OPERATIONAL_SHORT_LIVED", retainMonths: RETENTION.notificationsMonths, purged: true, rationale: "In-app inbox." },
   { table: "push_subscriptions", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Live device endpoints until user removes." },
   { table: "native_push_tokens", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Live device tokens." },
+  { table: "health_sync_tokens", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Live background step-sync credentials until the user disconnects." },
   { table: "daily_chest_claims", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Idempotent daily claim keys; small." },
   { table: "streak_gem_claims", classification: "INDEFINITE_BY_DESIGN", purged: false, rationale: "Idempotent reward claims." },
   { table: "consent_records", classification: "LEGAL_AUDIT", purged: false, rationale: "Proof of consent; account deletion separate." },

@@ -67,7 +67,7 @@
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Kaify Ai accesses your photo library so you can choose meal or form photos for coach analysis and set a profile avatar.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>Kaify Ai reads your step count from Apple Health so your weekly activity chart stays accurate.</string>
+	<string>Kaify Ai reads your step count from Apple Health, also in the background, so your activity chart and coaches stay up to date. Kaify Ai never writes to Apple Health.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Kaify Ai does not write workouts or body metrics to Apple Health; this permission is required by HealthKit when step access is requested.</string>
 </dict>

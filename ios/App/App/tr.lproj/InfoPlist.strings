@@ -3,3 +3,5 @@
 "NSCameraUsageDescription" = "K.AIFY, koçların görsel analiz yapabilmesi için öğünlerini ve formunu fotoğraflamana ve profil fotoğrafını güncellemene olanak tanımak için kamerayı kullanır.";
 "NSPhotoLibraryUsageDescription" = "K.AIFY, koç analizi için öğün veya form fotoğrafı seçebilmen ve profil görseli ayarlayabilmen için fotoğraf arşivine erişir.";
 "NSPhotoLibraryAddUsageDescription" = "K.AIFY, dışa aktardığın veya indirdiğin görselleri koç ekibinle paylaşmayı seçtiğinde kaydedebilir.";
+"NSHealthShareUsageDescription" = "Kaify Ai, aktivite grafiğin ve koçların güncel kalsın diye adım sayını Apple Health'ten, arka planda da okur. Kaify Ai, Apple Health'e hiçbir şey yazmaz.";
+"NSHealthUpdateUsageDescription" = "Kaify Ai, Apple Health'e antrenman veya vücut ölçüsü yazmaz; bu izin, adım erişimi istendiğinde HealthKit tarafından gerekir.";

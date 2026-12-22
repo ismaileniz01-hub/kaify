@@ -50,6 +50,7 @@ type Handler = (req: NextRequest, ctx: any) => Promise<Response>;
 const ROUTES: Array<{ name: string; load: () => Promise<{ POST: Handler }>; v1?: () => Promise<{ POST: Handler }>; dynamic?: boolean }> = [
   { name: "/api/onboarding", load: () => import("@/app/api/onboarding/route"), v1: () => import("@/app/api/v1/onboarding/route") },
   { name: "/api/health/steps", load: () => import("@/app/api/health/steps/route"), v1: () => import("@/app/api/v1/health/steps/route") },
+  { name: "/api/health/sync-token", load: () => import("@/app/api/health/sync-token/route") },
   { name: "/api/analytics/workout-log", load: () => import("@/app/api/analytics/workout-log/route"), v1: () => import("@/app/api/v1/analytics/workout-log/route") },
   { name: "/api/workout/session", load: () => import("@/app/api/workout/session/route"), v1: () => import("@/app/api/v1/workout/session/route") },
   { name: "/api/analytics/confirm", load: () => import("@/app/api/analytics/confirm/route"), v1: () => import("@/app/api/v1/analytics/confirm/route") },
