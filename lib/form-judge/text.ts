@@ -1,7 +1,7 @@
 import type { FaultId, MoveId } from "./moves";
 
 type Words = {
-  title: string; pick: string; intro: string[]; start: string; again: string; other_move: string; finish: string; close: string;
+  title: string; pick: string; intro: string[]; start: string; again: string; other_move: string; finish: string;
   loading: string; switch_camera: string; sound_on: string; sound_off: string; mine: string; no_permission: string;
   no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
   lost: string; right: string; unseen: string; not_this: string; is_other: string; right_way: string; best: string;
@@ -27,7 +27,6 @@ const tr: Words = {
   again: "Bir set daha yap",
   other_move: "Başka hareket seç",
   finish: "Seti bitir",
-  close: "Kapat",
   loading: "Kamera hazırlanıyor",
   switch_camera: "Kamerayı değiştir",
   sound_on: "Ses açık",
@@ -68,7 +67,7 @@ const tr: Words = {
   place: {
     squat: "Başından ayaklarına kadar görünmelisin.",
     curl: "Başından kalçana kadar görünmelisin.",
-    press: "Kollarını kaldırınca ellerin de görünmeli.",
+    press: "Kalçandan, yukarı kalkan ellerine kadar görünmelisin.",
   },
   faults: {
     partial_depth: { name: "Yeterince inmedin", cue: "Biraz daha in.", why: "Kalçan diz hizasına gelince bacakların tam çalışır." },
@@ -99,7 +98,6 @@ const en: Words = {
   again: "Do another set",
   other_move: "Choose another exercise",
   finish: "Finish set",
-  close: "Close",
   loading: "Getting the camera ready",
   switch_camera: "Switch camera",
   sound_on: "Sound on",
@@ -140,7 +138,7 @@ const en: Words = {
   place: {
     squat: "You need to be visible from head to feet.",
     curl: "You need to be visible from head to hips.",
-    press: "Your hands must stay visible when your arms are up.",
+    press: "You need to be visible from your hips to your raised hands.",
   },
   faults: {
     partial_depth: { name: "Not deep enough", cue: "Go a little deeper.", why: "Your legs do the full work once your hips reach knee height." },

@@ -38,7 +38,7 @@ const WORTH = 0.45;
 const NEEDED: Record<MoveId, readonly number[]> = {
   squat: [L.shoulder, L.hip, L.knee, L.ankle],
   curl: [L.shoulder, L.elbow, L.wrist, L.hip],
-  press: [L.shoulder, L.elbow, L.wrist],
+  press: [L.shoulder, L.elbow, L.wrist, L.hip],
 };
 const SURE = 0.5;
 const EDGE = 0.01;

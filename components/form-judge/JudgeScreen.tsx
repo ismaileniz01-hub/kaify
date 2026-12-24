@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Check, EyeOff, RefreshCw, SwitchCamera, Volume2, VolumeX, Wand2, X } from "lucide-react";
+import { Check, EyeOff, RefreshCw, SwitchCamera, Volume2, VolumeX, Wand2 } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { Replay } from "@/components/form-coach/Replay";
 import { UNTIDY } from "@/components/form-coach/paint-body";
@@ -106,7 +106,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
   const isOn = stage !== "idle";
   return (
-    <div className="phone-shell fj" lang={spoken}>
+    <div className="phone-shell fj" data-live={isOn} lang={spoken}>
       <header className="fc__head">
         <h1 className="ink-title min-w-0 flex-1">{isOn ? name : set ? words.result : words.title}</h1>
         {isOn ? (

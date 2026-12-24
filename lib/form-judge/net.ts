@@ -6,8 +6,7 @@ type LayerId = "a.weight" | "a.bias" | "b.weight" | "b.bias" | "c.weight" | "c.b
 type Packed = { rows: number; scales: number[]; data: string };
 
 function unpack({ rows, scales, data }: Packed): Float32Array {
-  const bytes = Uint8Array.from(atob(data), (char) => char.charCodeAt(0));
-  const whole = new Int16Array(bytes.buffer);
+  const whole = Int8Array.from(atob(data), (char) => char.charCodeAt(0));
   const size = whole.length / rows;
   return Float32Array.from(whole, (value, i) => value * scales[Math.floor(i / size)]);
 }
