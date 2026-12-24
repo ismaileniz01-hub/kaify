@@ -1,0 +1,81 @@
+"use client";
+
+import { useState } from "react";
+import { Check, EyeOff, X } from "lucide-react";
+import { Replay } from "@/components/form-coach/Replay";
+import { CALM, UNTIDY } from "@/components/form-coach/paint-body";
+import { fill } from "@/lib/form-coach/load-text";
+import type { Take } from "@/lib/form-coach/takes";
+import type { Verdict } from "@/lib/form-judge/judge";
+import { linesFor } from "@/lib/form-judge/lines";
+import type { FaultId } from "@/lib/form-judge/moves";
+import { shareRecording } from "@/lib/form-judge/recording";
+import { summarize } from "@/lib/form-judge/session";
+import type { wordsFor } from "@/lib/form-judge/text";
+import type { Finished } from "./useJudgeCamera";
+
+type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
+
+const takeOf = (rep: Verdict): Take => ({
+  issue: null,
+  lines: rep.kind === "fault" ? linesFor(rep.faults[0], rep.limb) : [],
+  frames: rep.frames.map(({ t, points }) => ({ t: t - rep.frames[0].t, points: points.map(({ x, y, v }) => [x, y, v] as const) })),
+});
+
+/** The set rep by rep, the one thing to change, and the best rep next to the one to fix. */
+export function JudgeResult({ set, blind, words }: Props) {
+  const [wrong, setWrong] = useState<ReadonlySet<number>>(new Set());
+  const [drawn] = useState(() => {
+    const summary = summarize(set.reps);
+    return { ...summary, bestTake: summary.best && takeOf(summary.best), worstTake: summary.worst && takeOf(summary.worst) };
+  });
+  const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
+  if (reps === 0) return <p className="fj__advice">{words.nothing}</p>;
+  const [main] = faults;
+  const flip = (i: number) =>
+    setWrong((before) => {
+      const next = new Set(before);
+      if (!next.delete(i)) next.add(i);
+      return next;
+    });
+
+  return (
+    <>
+      <p className="fj__score">
+        <b>{good}<small>/{reps}</small></b> {words.score}
+      </p>
+      {main ? (
+        <section className="fj__advice">
+          <h2 className="ink-label">{words.one_thing}</h2>
+          <p>{words.faults[main.id].cue}</p>
+          <small>{words.faults[main.id].why}</small>
+        </section>
+      ) : good > 0 ? <p className="fj__advice">{words.all_good}</p> : null}
+      {bestTake || worstTake ? (
+        <div className="fj__pair">
+          {worstTake ? <Replay take={worstTake} label={words.worst} note="" color={UNTIDY} /> : null}
+          {bestTake ? <Replay take={bestTake} label={words.best} note="" color={CALM} /> : null}
+        </div>
+      ) : null}
+      {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
+      {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => words.faults[id].name).join(", ") })}</p> : null}
+      <section>
+        <h2 className="ink-label">{words.check}</h2>
+        <p>{words.check_why}</p>
+        <ol className="fj__reps">
+          {set.reps.map((rep, i) => (
+            <li key={rep.t}>
+              <button type="button" className="touch-44" data-kind={rep.kind} aria-pressed={wrong.has(i)} onClick={() => flip(i)}>
+                {rep.kind === "good" ? <Check size={18} aria-hidden /> : rep.kind === "unseen" ? <EyeOff size={18} aria-hidden /> : <X size={18} aria-hidden />}
+                <span>{fill(words.rep, { n: i + 1 })}</span>
+                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? words.right : rep.kind === "unseen" ? words.unseen : words.faults[rep.faults[0]].name}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <button type="button" className="ink-button w-full" onClick={() => void shareRecording(set.recording, wrong)}>{words.share}</button>
+        <p className="ink-meta">{words.shared_note}</p>
+      </section>
+    </>
+  );
+}
