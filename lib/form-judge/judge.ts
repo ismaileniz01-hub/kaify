@@ -66,7 +66,9 @@ export function createJudge(model: Model) {
     const base = { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], worst: 0 };
     if (frames.length < 5 || !wasSeen(move, limb, frames)) return { ...base, kind: "unseen" };
     const results = nets.map((net) => net(features));
-    const [isThis, ...shares] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
+    const isThis = results.reduce((sum, [first]) => sum + first, 0) / results.length;
+    // A mistake is told only when all networks see it: a wrong warning costs more trust than a missed one.
+    const shares = FAULTS[move].map((_, i) => Math.min(...results.map((one) => one[i + 1])));
     if (isThis < model.gate) return { ...base, kind: "other" };
     const blind = model.blind[sideOf(build.sin, build.cos)];
     const found = FAULTS[move]

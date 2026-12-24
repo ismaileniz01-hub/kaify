@@ -18,7 +18,7 @@ const tr: Words = {
   title: "Form kontrolü denemesi",
   pick: "Hangi hareketi yapacaksın?",
   intro: [
-    "Telefonu bir yere daya. Önden, çapraz ya da yandan görebilir.",
+    "Telefonu bel hizasında bir yere daya, 2-3 metre uzaklaş.",
     "Her tekrardan sonra doğru olup olmadığını söylerim. Göremediğimi de söylerim.",
     "Görüntün kaydedilmez ve telefonundan çıkmaz.",
     "Bu bir deneme, yanılabilir. Bir yerin ağrırsa dur.",
@@ -65,9 +65,9 @@ const tr: Words = {
   shared_note: "Sen paylaşmadıkça hiçbir yere gitmez.",
   moves: { squat: "Squat", curl: "Biceps curl", press: "Omuz press" },
   place: {
-    squat: "Başından ayaklarına kadar görünmelisin.",
-    curl: "Başından kalçana kadar görünmelisin.",
-    press: "Kalçandan, yukarı kalkan ellerine kadar görünmelisin.",
+    squat: "Başından ayaklarına kadar görün. En çok hatayı çaprazdan görürüm.",
+    curl: "Başından kalçana kadar görün. Önden, çapraz ya da yandan olur.",
+    press: "Kalçandan, yukarı kalkan ellerine kadar görün. Önünü kameraya dön, yandan çok az hata görürüm.",
   },
   faults: {
     partial_depth: { name: "Yeterince inmedin", cue: "Biraz daha in.", why: "Kalçan diz hizasına gelince bacakların tam çalışır." },
@@ -89,7 +89,7 @@ const en: Words = {
   title: "Form check trial",
   pick: "Which exercise will you do?",
   intro: [
-    "Lean your phone against something. It can see you from the front, at an angle or from the side.",
+    "Lean your phone against something at waist height and step 2 to 3 metres back.",
     "After every rep I say whether it was right. I also say when I could not see it.",
     "No video is saved, and none leaves your phone.",
     "This is a trial and can be wrong. Stop if anything hurts.",
@@ -136,9 +136,9 @@ const en: Words = {
   shared_note: "It goes nowhere unless you share it.",
   moves: { squat: "Squat", curl: "Biceps curl", press: "Shoulder press" },
   place: {
-    squat: "You need to be visible from head to feet.",
-    curl: "You need to be visible from head to hips.",
-    press: "You need to be visible from your hips to your raised hands.",
+    squat: "Be visible from head to feet. I see the most mistakes at an angle.",
+    curl: "Be visible from head to hips. Front, angle or side all work.",
+    press: "Be visible from your hips to your raised hands. Face the camera, from the side I see very few mistakes.",
   },
   faults: {
     partial_depth: { name: "Not deep enough", cue: "Go a little deeper.", why: "Your legs do the full work once your hips reach knee height." },

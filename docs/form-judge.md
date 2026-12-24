@@ -1,0 +1,26 @@
+# Rebuilt form check (trial)
+
+A second form check next to the live one ([form-coach.md](form-coach.md)). It knows three movements: squat, biceps curl and
+shoulder press. The page is `/library/form-trial`; nothing in the app links to it.
+
+## How a rep is judged
+
+1. `lib/form-coach/pose-source.ts` reads the joints from the camera, as before. Pictures never leave the device.
+2. `lib/form-judge/swings.ts` finds the reps from heights in the picture (`moves.ts`), which look the same from every side.
+3. `features.ts` describes a rep as 20 moments of 19 joints, in space (turned to face the camera) and in the picture.
+4. `net.ts` runs three small networks (about 31,000 numbers each). They answer: is this the movement at all, and how large is
+   each mistake. The mean decides. The weights are in `models/<movement>.json`.
+5. `judge.ts` turns this into one verdict: good, a mistake, another movement, or not seen. A rep that was not seen is never
+   called good. Mistakes that cannot be told from where the phone stands are listed under `blind` and named in the result.
+6. `session.ts` is one set: is the person in the picture, which reps were done, when it ends.
+
+## Where the weights come from
+
+They were trained outside this repository on 3D people that do each movement with mistakes of known size, filmed from all
+sides and read by the same pose model. The features come from the code above, so training and app see the same numbers.
+Clips of real people are used only to check. A new movement needs its own films, a new `FAULTS` row and a trained model.
+
+## Recording a set
+
+After a set the person can mark reps that were judged wrong and share a file. It holds joint positions and verdicts, no
+picture, no name and no clock time (`recording.ts`). Nothing is sent without that tap.

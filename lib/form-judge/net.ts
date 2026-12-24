@@ -49,7 +49,15 @@ export function createNet(weights: Weights) {
       const row = Math.floor(i / STEPS);
       return (value - w.mx[row]) / w.sx[row];
     });
-    const first = relu(slide(seen, CHANNELS, w["a.weight"], w["a.bias"], 1));
+    // Next to every place: how far it is from where the rep began and ended. A lifted heel is small, but it is a change.
+    const change = seen.map((value, i) => {
+      const start = i - (i % STEPS);
+      return 2 * value - seen[start] - seen[start + STEPS - 1];
+    });
+    const both = new Float32Array(seen.length * 2);
+    both.set(seen);
+    both.set(change, seen.length);
+    const first = relu(slide(both, CHANNELS * 2, w["a.weight"], w["a.bias"], 1));
     const second = relu(slide(first, width, w["b.weight"], w["b.bias"], 5)).map((value, i) => value + first[i]);
     const third = relu(slide(second, width, w["c.weight"], w["c.bias"], 3));
     const summary = new Float32Array(width * 3 + GLOBALS);
