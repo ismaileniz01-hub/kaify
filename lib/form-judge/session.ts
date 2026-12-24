@@ -14,8 +14,6 @@ export type SessionState = {
   /** The last thing that was judged, and a number that goes up with each. */
   last: Verdict | null;
   told: number;
-  /** Somebody does something else for a while already. */
-  isOther: boolean;
   isLost: boolean;
   /** 0 at the start of a rep, about 1 at its turn. */
   progress: number;
@@ -30,8 +28,6 @@ const GAP_MS = 500;
 /** After a rep, nothing for this long ends the set. */
 const REST_MS = 14_000;
 const GONE_MS = 7_000;
-/** One wrong movement can be a step to the side, several in a row are another exercise. */
-const OTHERS = 2;
 /** Smaller movements than this are not worth a word. */
 const WORTH = 0.45;
 
@@ -71,17 +67,16 @@ export function createSession(model: Model) {
   let seenAt = -Infinity;
   let isGap = true;
   let activeAt = 0;
-  let others = 0;
   let told = 0;
   let last: Verdict | null = null;
   const reps: Verdict[] = [];
+  const refused: Verdict[] = [];
 
   const take = (verdict: Verdict) => {
     if (verdict.kind === "other") {
       if (phase !== "running" || verdict.reach < WORTH) return;
-      others += 1;
+      refused.push(verdict);
     } else {
-      others = 0;
       // Whoever begins at once is not made to wait, but a movement nobody could see begins nothing.
       if (phase === "placing" && (verdict.kind === "unseen" || placement !== "good")) return;
       phase = "running";
@@ -117,7 +112,6 @@ export function createSession(model: Model) {
       const values = Object.values(judge.progress());
       return {
         phase, placement, ready, last, told, reps: [...reps],
-        isOther: others >= OTHERS,
         isLost: phase === "running" && t - seenAt > LOST_MS,
         progress: values.length > 0 ? Math.max(...values) : 0,
         side: judge.side(),
@@ -128,6 +122,8 @@ export function createSession(model: Model) {
       phase = "ended";
       return [...reps];
     },
+    /** What was done during the set but taken for another movement. */
+    refused: (): Verdict[] => [...refused],
     pose: judge.pose,
   };
 }

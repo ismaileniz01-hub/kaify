@@ -11,7 +11,8 @@ import { linesFor } from "@/lib/form-judge/lines";
 import type { FaultId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
 import { summarize } from "@/lib/form-judge/session";
-import type { wordsFor } from "@/lib/form-judge/text";
+import type { Reason } from "@/lib/form-judge/reasons";
+import { reasonWords, type wordsFor } from "@/lib/form-judge/text";
 import type { Finished } from "./useJudgeCamera";
 
 type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
@@ -30,7 +31,37 @@ export function JudgeResult({ set, blind, words }: Props) {
     return { ...summary, bestTake: summary.best && takeOf(summary.best), worstTake: summary.worst && takeOf(summary.worst) };
   });
   const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
-  if (reps === 0) return <p className="fj__advice">{words.nothing}</p>;
+  const { move, refused } = set.recording;
+  const share = (
+    <>
+      <button type="button" className="ink-button w-full" onClick={() => void shareRecording(set.recording, wrong)}>{words.share}</button>
+      <p className="ink-meta">{words.shared_note}</p>
+    </>
+  );
+  const causes = [...new Set(refused.map(({ reason }) => reason))]
+    .filter((reason): reason is Reason => reason !== null)
+    .map((reason) => ({ ...reasonWords(words, move, reason), reason, times: refused.filter((one) => one.reason === reason).length }))
+    .sort((a, b) => b.times - a.times);
+  const notCounted = causes.length > 0 ? (
+    <section>
+      <h2 className="ink-label">{words.refused_title}</h2>
+      <ul className="fj__refused">
+        {causes.map(({ reason, name, cue, times }) => (
+          <li key={reason}><b>{name}</b> ({fill(words.times, { n: times })}). {cue}</li>
+        ))}
+      </ul>
+      <p className="ink-meta">{words.refused_note}</p>
+    </section>
+  ) : null;
+  if (reps === 0) {
+    return (
+      <>
+        <p className="fj__advice">{notCounted ? words.none_counted : words.nothing}</p>
+        {notCounted}
+        {notCounted && share}
+      </>
+    );
+  }
   const [main] = faults;
   const flip = (i: number) =>
     setWrong((before) => {
@@ -57,6 +88,7 @@ export function JudgeResult({ set, blind, words }: Props) {
           {bestTake ? <Replay take={bestTake} label={words.best} note="" color={CALM} /> : null}
         </div>
       ) : null}
+      {notCounted}
       {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
       {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => words.faults[id].name).join(", ") })}</p> : null}
       <section>
@@ -73,8 +105,7 @@ export function JudgeResult({ set, blind, words }: Props) {
             </li>
           ))}
         </ol>
-        <button type="button" className="ink-button w-full" onClick={() => void shareRecording(set.recording, wrong)}>{words.share}</button>
-        <p className="ink-meta">{words.shared_note}</p>
+        {share}
       </section>
     </>
   );
