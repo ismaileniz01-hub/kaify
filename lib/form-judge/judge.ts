@@ -1,17 +1,19 @@
 import type { Frame } from "@/lib/form-coach/frame";
+import { heelRise } from "./features";
 import { FAULTS, LIMBS, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
+import { reasonFor, type Reason } from "./reasons";
 import { createWatcher, type Attempt } from "./watch";
 
 /** From where the phone sees the person. */
 export type Side = "front" | "diagonal" | "side" | "behind";
-/** A trained movement: its networks, and from which value on each mistake is told. */
+/** A trained movement: its networks, and from which value on each mistake is told, for every side of the person. */
 export type Model = {
   move: MoveId;
   nets: Weights[];
   /** Below this it was another movement. */
   gate: number;
-  limits: Partial<Record<FaultId, number>>;
+  limits: Record<Side, Partial<Record<FaultId, number>>>;
   /** Mistakes that the camera cannot tell from a good rep when it stands there. */
   blind: Record<Side, FaultId[]>;
 };
@@ -25,6 +27,8 @@ export type Verdict = {
   kind: "good" | "fault" | "other" | "unseen";
   /** The clearest mistake first. */
   faults: FaultId[];
+  /** Why it was not counted, when it was taken for another movement. */
+  reason: Reason | null;
   /** How far the worst mistake is from its limit: below 0 none was told, the lowest is the best rep. */
   worst: number;
   limb: Limb;
@@ -39,6 +43,9 @@ export const sideOf = (sin: number, cos: number): Side => {
   const degrees = Math.abs((Math.atan2(sin, cos) * 180) / Math.PI);
   return SIDES.find(([most]) => degrees < most)![1];
 };
+
+/** Real feet look different from those of the lab, so a lifted heel must also be measured, not only suspected. */
+const HEEL_RISE = 0.02;
 
 /** Both arms finish a rep within this time of each other. */
 const TOGETHER_MS = 450;
@@ -63,17 +70,16 @@ export function createJudge(model: Model) {
 
   const judge = ({ limb, swing, features, build }: Attempt): Verdict => {
     const frames = watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
-    const base = { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], worst: 0 };
+    const base = { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0 };
     if (frames.length < 5 || !wasSeen(move, limb, frames)) return { ...base, kind: "unseen" };
     const results = nets.map((net) => net(features));
-    const isThis = results.reduce((sum, [first]) => sum + first, 0) / results.length;
-    // A mistake is told only when all networks see it: a wrong warning costs more trust than a missed one.
-    const shares = FAULTS[move].map((_, i) => Math.min(...results.map((one) => one[i + 1])));
-    if (isThis < model.gate) return { ...base, kind: "other" };
-    const blind = model.blind[sideOf(build.sin, build.cos)];
+    const [isThis, ...shares] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
+    if (isThis < model.gate) return { ...base, kind: "other", reason: reasonFor(move, features) };
+    const seenFrom = sideOf(build.sin, build.cos);
+    const [blind, limits] = [model.blind[seenFrom], model.limits[seenFrom]];
     const found = FAULTS[move]
-      .map((id, i) => ({ id, over: shares[i] - (model.limits[id] ?? 1) }))
-      .filter(({ id }) => !blind.includes(id))
+      .map((id, i) => ({ id, over: shares[i] - (limits[id] ?? 1) }))
+      .filter(({ id }) => !blind.includes(id) && (id !== "heels_lift" || heelRise(features) > HEEL_RISE))
       .sort((a, b) => b.over - a.over);
     const faults = found.filter(({ over }) => over > 0).map(({ id }) => id);
     return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, worst: found[0]?.over ?? 0 };

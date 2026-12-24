@@ -15,7 +15,7 @@ export type Recording = {
   frames: Array<{ t: number; points: number[][] } | { t: number; points: null }>;
   reps: Array<{ from: number; to: number; kind: Verdict["kind"]; faults: string[]; limb: string; /** The person says this was judged wrong. */ isWrong: boolean }>;
   /** What was taken for another movement and not counted. */
-  refused: Array<{ from: number; to: number }>;
+  refused: Array<{ from: number; to: number; reason: Verdict["reason"] }>;
 };
 
 /** Five minutes at 25 pictures per second. */
@@ -40,7 +40,7 @@ export function createRecorder(move: MoveId) {
       return {
         version: 1, move, aspect, frames,
         reps: reps.map((rep) => ({ ...span(rep), kind: rep.kind, faults: rep.faults, limb: rep.limb, isWrong: false })),
-        refused: refused.map(span),
+        refused: refused.map((rep) => ({ ...span(rep), reason: rep.reason })),
       };
     },
   };

@@ -1,17 +1,22 @@
 import type { FaultId, MoveId } from "./moves";
+import type { Reason } from "./reasons";
 
 type Words = {
   title: string; pick: string; intro: string[]; start: string; again: string; other_move: string; finish: string;
   loading: string; switch_camera: string; sound_on: string; sound_off: string; mine: string; no_permission: string;
   no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
-  lost: string; right: string; unseen: string; not_this: string; is_other: string; right_way: string; best: string;
-  worst: string; drawing: string; result: string; nothing: string; all_good: string; one_thing: string; score: string;
-  unseen_count: string; refused_count: string; reps: string; rep: string; blind: string; check: string; check_why: string; was_good: string; share: string;
+  lost: string; right: string; unseen: string; not_counted: string; right_way: string; best: string;
+  worst: string; drawing: string; result: string; nothing: string; none_counted: string; all_good: string; one_thing: string; score: string;
+  unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; check: string; check_why: string; was_good: string; share: string;
   shared_note: string;
   moves: Record<MoveId, string>;
   place: Record<MoveId, string>;
   /** `name` for the list, `cue` is said: what to do, not what was wrong. `why` for the result. */
   faults: Record<FaultId, { name: string; cue: string; why: string }>;
+  /** Said when nothing single stands out: how the movement goes. */
+  paths: Record<MoveId, string>;
+  feet_apart: { name: string; cue: string };
+  wrong_path: string;
 };
 
 const tr: Words = {
@@ -43,19 +48,21 @@ const tr: Words = {
   lost: "Seni göremiyorum.",
   right: "Doğru",
   unseen: "Bu tekrarı iyi göremedim.",
-  not_this: "Bu {move} gibi görünmedi, saymadım.",
-  is_other: "Yaptığın hareket {move} değil. Başka bir hareket seç.",
+  not_counted: "Saymadım",
   right_way: "Doğrusu böyle",
   best: "En iyi tekrarın",
   worst: "Düzelteceğin tekrar",
   drawing: "Çizim, görüntü değil",
   result: "Setin",
   nothing: "Bu sette tekrar göremedim.",
+  none_counted: "Bu sette saydığım tekrar yok.",
   all_good: "Gördüğüm tekrarların hepsi doğruydu. Aynen devam et.",
   one_thing: "Sonraki sette tek şeye odaklan",
   score: "doğru tekrar",
   unseen_count: "{n} tekrarı iyi göremedim, bunları doğru saymadım.",
-  refused_count: "{n} hareketi {move} gibi görmedim, saymadım. Yanıldıysam kaydı paylaş.",
+  refused_title: "Saymadıklarım ve nedeni",
+  refused_note: "Sence doğruydularsa kaydı paylaş.",
+  times: "{n} kez",
   reps: "Tekrarlar",
   rep: "{n}. tekrar",
   blind: "Bu açıdan göremediklerim: {list}.",
@@ -70,6 +77,13 @@ const tr: Words = {
     curl: "Başından kalçana kadar görün. Önden, çapraz ya da yandan olur.",
     press: "Kalçandan, yukarı kalkan ellerine kadar görün. Önünü kameraya dön, yandan çok az hata görürüm.",
   },
+  paths: {
+    squat: "Kalçanı sandalyeye oturur gibi indir, sonra doğrul.",
+    curl: "Dirseğini yanında tut, elini omzuna kaldır, sonra indir.",
+    press: "Ellerini omuz hizasından başının üstüne it, sonra indir.",
+  },
+  feet_apart: { name: "Ayakların yan yana değildi", cue: "İki ayağını aynı hizada yere bas." },
+  wrong_path: "Hareketin yolu farklıydı",
   faults: {
     partial_depth: { name: "Yeterince inmedin", cue: "Biraz daha in.", why: "Kalçan diz hizasına gelince bacakların tam çalışır." },
     knees_cave: { name: "Dizlerin içe kaçtı", cue: "Dizlerini dışa it.", why: "Dizlerin ayak uçlarınla aynı yöne bakarsa yük eklemine değil kaslarına biner." },
@@ -115,19 +129,21 @@ const en: Words = {
   lost: "I cannot see you.",
   right: "Right",
   unseen: "I could not see that rep well.",
-  not_this: "That did not look like a {move}, so I did not count it.",
-  is_other: "What you are doing is not a {move}. Choose another exercise.",
+  not_counted: "Not counted",
   right_way: "The right way",
   best: "Your best rep",
   worst: "The rep to fix",
   drawing: "A drawing, not a picture",
   result: "Your set",
   nothing: "I saw no reps in this set.",
+  none_counted: "I counted no reps in this set.",
   all_good: "Every rep I saw was right. Keep doing this.",
   one_thing: "Focus on one thing next set",
   score: "right reps",
   unseen_count: "I could not see {n} reps well and did not count them as right.",
-  refused_count: "{n} movements did not look like a {move} to me, so I did not count them. If I was wrong, share the recording.",
+  refused_title: "What I did not count, and why",
+  refused_note: "If you think they were right, share the recording.",
+  times: "{n} times",
   reps: "Reps",
   rep: "Rep {n}",
   blind: "What I cannot see from this angle: {list}.",
@@ -142,6 +158,13 @@ const en: Words = {
     curl: "Be visible from head to hips. Front, angle or side all work.",
     press: "Be visible from your hips to your raised hands. Face the camera, from the side I see very few mistakes.",
   },
+  paths: {
+    squat: "Lower your hips as if you sit on a chair, then stand up.",
+    curl: "Keep your elbow at your side, lift your hand to your shoulder, then lower it.",
+    press: "Push your hands from your shoulders to above your head, then lower them.",
+  },
+  feet_apart: { name: "Your feet were not level", cue: "Put both feet on the floor side by side." },
+  wrong_path: "The movement took another path",
   faults: {
     partial_depth: { name: "Not deep enough", cue: "Go a little deeper.", why: "Your legs do the full work once your hips reach knee height." },
     knees_cave: { name: "Knees moved inward", cue: "Push your knees out.", why: "Knees that point the same way as your toes put the load on muscles, not joints." },
@@ -161,3 +184,7 @@ const en: Words = {
 /** The trial speaks two languages. The others follow once it has proved itself. */
 export const wordsFor = (lang: string): { words: Words; lang: "tr" | "en" } =>
   lang.toLowerCase().startsWith("tr") ? { words: tr, lang: "tr" } : { words: en, lang: "en" };
+
+/** What was wrong and what to do about it, for a movement that was not counted. */
+export const reasonWords = (words: Words, move: MoveId, reason: Reason): { name: string; cue: string } =>
+  reason === "wrong_path" ? { name: words.wrong_path, cue: words.paths[move] } : reason === "feet_apart" ? words.feet_apart : words.faults[reason];

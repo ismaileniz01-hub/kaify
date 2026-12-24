@@ -6,11 +6,10 @@ import { InlineAlert } from "@/components/InlineAlert";
 import { Replay } from "@/components/form-coach/Replay";
 import { UNTIDY } from "@/components/form-coach/paint-body";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
-import { fill } from "@/lib/form-coach/load-text";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Model } from "@/lib/form-judge/judge";
 import type { MoveId } from "@/lib/form-judge/moves";
-import { wordsFor } from "@/lib/form-judge/text";
+import { reasonWords, wordsFor } from "@/lib/form-judge/text";
 import { JudgeResult } from "./JudgeResult";
 import { useJudgeCamera, type Finished, type Live } from "./useJudgeCamera";
 
@@ -18,6 +17,8 @@ const MOVES: MoveId[] = ["squat", "curl", "press"];
 /** A mistake that stays is said again after this many reps, not every time. */
 const SAY_AGAIN = 3;
 const PLACE_AGAIN_MS = 7_000;
+/** A longer line is written smaller, so the picture stays visible. */
+const LONG = 36;
 
 type Loaded = { model: Model; guide: Take };
 /** The trained judge of a movement and one right rep as a drawing. Loaded when the movement is chosen. */
@@ -49,7 +50,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
     };
   }, [move]);
 
-  const message = live && messageOf(live, words, name);
+  const message = live && messageOf(live, words, move);
 
   // One line per rep: the number when it was right, otherwise the one thing to change.
   const said = useRef({ told: 0, fault: "", times: 0 });
@@ -61,15 +62,20 @@ export function JudgeScreen({ lang }: { lang: string }) {
       const [fault] = last.faults;
       const times = said.current.fault === fault ? said.current.times + 1 : 0;
       said.current = { told: live.told, fault, times };
-      if (times % SAY_AGAIN === 0) voice.current?.correction(words.faults[fault].cue, false);
+      const { name: what, cue } = words.faults[fault];
+      // The first time also what was wrong, later only what to do.
+      if (times % SAY_AGAIN === 0) voice.current?.correction(times === 0 ? `${what}. ${cue}` : cue, false);
       else voice.current?.rep(live.reps);
-    } else if (last.kind === "other") {
-      if (live.isOther) voice.current?.status(fill(words.is_other, { move: name }));
+    } else if (last.kind === "other" && last.reason) {
+      const { name: what, cue } = reasonWords(words, move, last.reason);
+      const isNew = said.current.fault !== last.reason;
+      said.current = { told: live.told, fault: last.reason, times: 0 };
+      voice.current?.correction(isNew ? `${words.not_counted}. ${what}. ${cue}` : `${words.not_counted}. ${cue}`, false);
     } else {
       said.current = { told: live.told, fault: "", times: 0 };
       voice.current?.rep(live.reps);
     }
-  }, [live, voice, words, name]);
+  }, [live, voice, words, move]);
 
   const place = !live ? null : live.phase === "placing" ? live.placement : live.isLost ? "lost" : live.told === 0 ? "begin" : null;
   const placed = useRef({ line: "", t: -Infinity });
@@ -134,11 +140,14 @@ export function JudgeScreen({ lang }: { lang: string }) {
             </div>
             <div className="fc__message fj__message" role="status" data-kind={message?.kind}>
               {message ? (
-                <div key={`${live.told}${message.line}`} className="fj__line">
+                <div key={`${live.told}${message.line}`} className="fj__line" data-long={message.line.length > LONG}>
                   {message.kind === "right" ? <Check aria-hidden /> : null}
                   {message.kind === "fix" ? <Wand2 aria-hidden /> : null}
                   {message.kind === "unseen" ? <EyeOff aria-hidden /> : null}
-                  <p>{message.line}</p>
+                  <p>
+                    {message.what ? <small>{message.what}</small> : null}
+                    {message.line}
+                  </p>
                 </div>
               ) : null}
             </div>
@@ -192,16 +201,20 @@ export function JudgeScreen({ lang }: { lang: string }) {
   );
 }
 
-type Message = { kind: "right" | "fix" | "unseen" | "place"; line: string };
+type Message = { kind: "right" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
 
 /** What stands on the screen: first whether the person can be seen, then the verdict of the last movement. */
-function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move: string): Message {
+function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move: MoveId): Message {
   const { last } = live;
   if (live.phase === "placing") return { kind: "place", line: live.placement === "good" ? words.ready : words[live.placement] };
   if (live.isLost) return { kind: "unseen", line: words.lost };
-  if (live.isOther) return { kind: "unseen", line: fill(words.is_other, { move }) };
   if (!last) return { kind: "place", line: words.begin };
   if (last.kind === "good") return { kind: "right", line: words.right };
-  if (last.kind === "fault") return { kind: "fix", line: words.faults[last.faults[0]].cue };
-  return { kind: "unseen", line: last.kind === "other" ? fill(words.not_this, { move }) : words.unseen };
+  if (last.kind === "fault") {
+    const { name, cue } = words.faults[last.faults[0]];
+    return { kind: "fix", what: name, line: cue };
+  }
+  if (last.kind === "unseen" || !last.reason) return { kind: "unseen", line: words.unseen };
+  const { name, cue } = reasonWords(words, move, last.reason);
+  return { kind: "fix", what: `${words.not_counted}: ${name}`, line: cue };
 }

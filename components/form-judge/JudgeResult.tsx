@@ -11,7 +11,8 @@ import { linesFor } from "@/lib/form-judge/lines";
 import type { FaultId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
 import { summarize } from "@/lib/form-judge/session";
-import type { wordsFor } from "@/lib/form-judge/text";
+import type { Reason } from "@/lib/form-judge/reasons";
+import { reasonWords, type wordsFor } from "@/lib/form-judge/text";
 import type { Finished } from "./useJudgeCamera";
 
 type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
@@ -37,11 +38,25 @@ export function JudgeResult({ set, blind, words }: Props) {
       <p className="ink-meta">{words.shared_note}</p>
     </>
   );
-  const notCounted = refused.length > 0 ? <p>{fill(words.refused_count, { n: refused.length, move: words.moves[move] })}</p> : null;
+  const causes = [...new Set(refused.map(({ reason }) => reason))]
+    .filter((reason): reason is Reason => reason !== null)
+    .map((reason) => ({ ...reasonWords(words, move, reason), reason, times: refused.filter((one) => one.reason === reason).length }))
+    .sort((a, b) => b.times - a.times);
+  const notCounted = causes.length > 0 ? (
+    <section>
+      <h2 className="ink-label">{words.refused_title}</h2>
+      <ul className="fj__refused">
+        {causes.map(({ reason, name, cue, times }) => (
+          <li key={reason}><b>{name}</b> ({fill(words.times, { n: times })}). {cue}</li>
+        ))}
+      </ul>
+      <p className="ink-meta">{words.refused_note}</p>
+    </section>
+  ) : null;
   if (reps === 0) {
     return (
       <>
-        <p className="fj__advice">{words.nothing}</p>
+        <p className="fj__advice">{notCounted ? words.none_counted : words.nothing}</p>
         {notCounted}
         {notCounted && share}
       </>

@@ -8,7 +8,7 @@ import { createNet } from "@/lib/form-judge/net";
 import { createRecorder } from "@/lib/form-judge/recording";
 import { createSession, placementOf, summarize } from "@/lib/form-judge/session";
 import { createSwings } from "@/lib/form-judge/swings";
-import { wordsFor } from "@/lib/form-judge/text";
+import { reasonWords, wordsFor } from "@/lib/form-judge/text";
 
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 const MOVES = Object.keys(FAULTS) as MoveId[];
@@ -80,6 +80,23 @@ describe("form judge: a recorded set", () => {
     expect(session.refused().every(({ kind }) => kind === "other")).toBe(true);
   });
 
+  it("says why it did not count a movement", () => {
+    const session = createSession({ ...model("squat"), gate: 2 });
+    frames.forEach((frame, i) => session.push(frame, film.times[i], film.aspect));
+    session.finish();
+    // The third rep of the film leans far forward.
+    expect(session.refused()[2].reason).toBe("chest_drops");
+    for (const lang of ["tr", "en"]) {
+      const { words } = wordsFor(lang);
+      for (const move of MOVES) {
+        for (const reason of [...FAULTS[move], "feet_apart", "wrong_path"] as const) {
+          const { name, cue } = reasonWords(words, move, reason);
+          expect(name && cue).toBeTruthy();
+        }
+      }
+    }
+  });
+
   it("never calls a rep right that was hidden", () => {
     const hidden = frames.map((frame) => ({ ...frame, points: frame.points.map((point, i) => (i >= 25 && i <= 32 && frame.t > 1_500 ? { ...point, v: 0.1 } : point)) }));
     expect(play("squat", hidden).filter(({ kind }) => kind === "good")).toHaveLength(0);
@@ -112,7 +129,7 @@ describe("form judge: where the person stands", () => {
 });
 
 describe("form judge: result", () => {
-  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, limb: "both", reach: 1, seconds: 2, frames: [] });
+  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
 
   it("does not count unseen reps as right and picks the most frequent mistake", () => {
     const summary = summarize([rep("good", [], -0.4), rep("good", [], -0.1), rep("unseen"), rep("fault", ["heels_lift"], 0.4), rep("fault", ["knees_cave"], 0.1), rep("fault", ["knees_cave"], 0.2)]);
@@ -126,7 +143,7 @@ describe("form judge: result", () => {
       const { limits, nets } = model(move);
       for (const fault of FAULTS[move]) {
         expect(linesFor(fault, "left").length).toBeGreaterThan(0);
-        expect(limits[fault]).toBeGreaterThanOrEqual(0.5);
+        for (const side of ["front", "diagonal", "side", "behind"] as const) expect(limits[side][fault]).toBeGreaterThanOrEqual(0.3);
         for (const lang of ["tr", "en"]) expect(wordsFor(lang).words.faults[fault].cue).toBeTruthy();
       }
       for (const net of nets) expect(net.outputs).toBe(FAULTS[move].length + 1);

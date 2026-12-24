@@ -18,6 +18,21 @@ export const GLOBALS = 6;
 /** What the model sees of one rep: `steps` is CHANNELS rows of STEPS numbers, `globals` belong to the whole rep. */
 export type Features = { steps: Float32Array; globals: Float32Array };
 
+/**
+ * How far the heels came up against the toes between the start and the turn of a rep, in trunk lengths: the smaller of
+ * what the picture and what space say. A real foot on the floor stays near or below 0.
+ */
+export function heelRise({ steps }: Features): number {
+  const first = JOINTS.indexOf(L.heel);
+  const mean = (values: number[]) => values.reduce((sum, value) => sum + value, 0) / values.length;
+  const rise = (channel: number) => {
+    const height = (k: number) =>
+      mean([0, 1].map((side) => steps[((first + side) * 5 + channel) * STEPS + k] - steps[((first + 2 + side) * 5 + channel) * STEPS + k]));
+    return mean([7, 8, 9, 10, 11].map(height)) - mean([0, 1, STEPS - 2, STEPS - 1].map(height));
+  };
+  return Math.min(rise(1), rise(4));
+}
+
 /** The picture between two others. */
 function between(frames: Frame[], t: number, key: "points" | "world"): Point[] {
   let i = frames.findIndex((frame) => frame.t >= t);

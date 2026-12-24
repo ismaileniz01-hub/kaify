@@ -16,7 +16,7 @@ import { createSession, type Session, type SessionState } from "@/lib/form-judge
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
 /** What the screen needs of the moment. The path of a rep changes with every picture and is drawn, not rendered. */
-export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isOther" | "isLost"> & { reps: number; good: number };
+export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number };
 
 const FRAME_MS = 40;
 /** The phone rests for this share of the reading time, so that it does not get hot and slow. */
@@ -166,11 +166,11 @@ export function useJudgeCamera(
         // Whoever does a rep is the person who trains here.
         if (state.reps.length > (before?.reps.length ?? 0)) source.confirm();
         const good = state.reps.filter(({ kind }) => kind === "good").length;
-        const { phase, placement, last, told, isOther, isLost } = state;
-        const key = [phase, placement, told, isOther, isLost, state.reps.length].join();
+        const { phase, placement, last, told, isLost } = state;
+        const key = [phase, placement, told, isLost, state.reps.length].join();
         if (key !== shown) {
           shown = key;
-          setLive({ phase, placement, last, told, isOther, isLost, reps: state.reps.length, good });
+          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good });
         }
         if (phase === "ended") finish();
       };
