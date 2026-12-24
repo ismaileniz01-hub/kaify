@@ -91,7 +91,7 @@ export const RULES: Record<MoveId, Rule> = {
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   upright: { limbs: ["both"], needed: ARM, height: [L.elbow, L.wrist], way: [-0.73, -0.1] },
   situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
-  ohext: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.35] },
+  ohext: { limbs: ["both"], needed: ARM, height: "reach", way: [0.98, 0.6] },
   legraise: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "legs", way: [0, 0.7], flat: 0.5 },
   hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1] },
   sidelunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.55] },
