@@ -75,11 +75,13 @@ export function createSession(model: Model) {
   let told = 0;
   let last: Verdict | null = null;
   const reps: Verdict[] = [];
+  const refused: Verdict[] = [];
 
   const take = (verdict: Verdict) => {
     if (verdict.kind === "other") {
       if (phase !== "running" || verdict.reach < WORTH) return;
       others += 1;
+      refused.push(verdict);
     } else {
       others = 0;
       // Whoever begins at once is not made to wait, but a movement nobody could see begins nothing.
@@ -128,6 +130,8 @@ export function createSession(model: Model) {
       phase = "ended";
       return [...reps];
     },
+    /** What was done during the set but taken for another movement. */
+    refused: (): Verdict[] => [...refused],
     pose: judge.pose,
   };
 }

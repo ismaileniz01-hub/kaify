@@ -70,7 +70,7 @@ export function useJudgeCamera(
     setLive(null);
     if (set) {
       const reps = set.session.finish();
-      deliver.current({ reps, side: set.side, recording: set.recorder.finish(reps) });
+      deliver.current({ reps, side: set.side, recording: set.recorder.finish(reps, set.session.refused()) });
     }
   }, [release]);
 

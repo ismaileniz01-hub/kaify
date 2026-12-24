@@ -6,7 +6,7 @@ type Words = {
   no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
   lost: string; right: string; unseen: string; not_this: string; is_other: string; right_way: string; best: string;
   worst: string; drawing: string; result: string; nothing: string; all_good: string; one_thing: string; score: string;
-  unseen_count: string; reps: string; rep: string; blind: string; check: string; check_why: string; was_good: string; share: string;
+  unseen_count: string; refused_count: string; reps: string; rep: string; blind: string; check: string; check_why: string; was_good: string; share: string;
   shared_note: string;
   moves: Record<MoveId, string>;
   place: Record<MoveId, string>;
@@ -55,6 +55,7 @@ const tr: Words = {
   one_thing: "Sonraki sette tek şeye odaklan",
   score: "doğru tekrar",
   unseen_count: "{n} tekrarı iyi göremedim, bunları doğru saymadım.",
+  refused_count: "{n} hareketi {move} gibi görmedim, saymadım. Yanıldıysam kaydı paylaş.",
   reps: "Tekrarlar",
   rep: "{n}. tekrar",
   blind: "Bu açıdan göremediklerim: {list}.",
@@ -126,6 +127,7 @@ const en: Words = {
   one_thing: "Focus on one thing next set",
   score: "right reps",
   unseen_count: "I could not see {n} reps well and did not count them as right.",
+  refused_count: "{n} movements did not look like a {move} to me, so I did not count them. If I was wrong, share the recording.",
   reps: "Reps",
   rep: "Rep {n}",
   blind: "What I cannot see from this angle: {list}.",

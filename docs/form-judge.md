@@ -18,7 +18,9 @@ shoulder press. The page is `/library/form-trial`; nothing in the app links to i
 
 They were trained outside this repository on 3D people that do each movement with mistakes of known size, filmed from all
 sides and read by the same pose model. The features come from the code above, so training and app see the same numbers.
-Clips of real people are used only to check. A new movement needs its own films, a new `FAULTS` row and a trained model.
+Clips of real people are used only to check.
+The squat model gets no elbows and wrists (their weights are zero): in the lab the hands were always up, so real squats with
+hanging arms were refused as another movement. None of its mistakes needs the arms. A new movement needs its own films, a new `FAULTS` row and a trained model.
 
 ## Recording a set
 

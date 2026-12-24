@@ -30,7 +30,23 @@ export function JudgeResult({ set, blind, words }: Props) {
     return { ...summary, bestTake: summary.best && takeOf(summary.best), worstTake: summary.worst && takeOf(summary.worst) };
   });
   const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
-  if (reps === 0) return <p className="fj__advice">{words.nothing}</p>;
+  const { move, refused } = set.recording;
+  const share = (
+    <>
+      <button type="button" className="ink-button w-full" onClick={() => void shareRecording(set.recording, wrong)}>{words.share}</button>
+      <p className="ink-meta">{words.shared_note}</p>
+    </>
+  );
+  const notCounted = refused.length > 0 ? <p>{fill(words.refused_count, { n: refused.length, move: words.moves[move] })}</p> : null;
+  if (reps === 0) {
+    return (
+      <>
+        <p className="fj__advice">{words.nothing}</p>
+        {notCounted}
+        {notCounted && share}
+      </>
+    );
+  }
   const [main] = faults;
   const flip = (i: number) =>
     setWrong((before) => {
@@ -57,6 +73,7 @@ export function JudgeResult({ set, blind, words }: Props) {
           {bestTake ? <Replay take={bestTake} label={words.best} note="" color={CALM} /> : null}
         </div>
       ) : null}
+      {notCounted}
       {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
       {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => words.faults[id].name).join(", ") })}</p> : null}
       <section>
@@ -73,8 +90,7 @@ export function JudgeResult({ set, blind, words }: Props) {
             </li>
           ))}
         </ol>
-        <button type="button" className="ink-button w-full" onClick={() => void shareRecording(set.recording, wrong)}>{words.share}</button>
-        <p className="ink-meta">{words.shared_note}</p>
+        {share}
       </section>
     </>
   );

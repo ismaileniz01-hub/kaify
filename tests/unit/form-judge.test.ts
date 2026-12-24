@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { toFrame, type Frame } from "@/lib/form-coach/frame";
+import { toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
 import type { Model, Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
 import { FAULTS, type MoveId } from "@/lib/form-judge/moves";
@@ -57,6 +57,27 @@ describe("form judge: a recorded set", () => {
 
   it("does not count squats as another exercise", () => {
     for (const move of ["curl", "press"] as const) expect(play(move).filter(({ kind }) => kind === "good" || kind === "fault")).toHaveLength(0);
+  });
+
+  it("counts squats with hanging arms the same", () => {
+    // Elbows and wrists straight below the shoulders, in the picture and in space.
+    const hang = (points: Point[], arm: number) => points.map((point, i) => {
+      if (i < 13 || i > 22) return point;
+      const shoulder = points[i % 2 ? 11 : 12];
+      return { ...point, x: shoulder.x, y: shoulder.y - (i < 15 ? arm / 2 : arm), z: shoulder.z };
+    });
+    const hanging = frames.map((frame) => ({ ...frame, points: hang(frame.points, 0.2), world: hang(frame.world, 0.5) }));
+    expect(play("squat", hanging).map(({ kind }) => kind)).toEqual(["good", "good", "fault", "good"]);
+  });
+
+  it("keeps what it refused, so the person can show it", () => {
+    const session = createSession({ ...model("squat"), gate: 2 });
+    frames.forEach((frame, i) => session.push(frame, film.times[i], film.aspect));
+    const reps = session.finish();
+    const recording = createRecorder("squat").finish(reps, session.refused());
+    expect(recording.refused).toHaveLength(session.refused().length);
+    expect(session.refused().length).toBeGreaterThan(0);
+    expect(session.refused().every(({ kind }) => kind === "other")).toBe(true);
   });
 
   it("never calls a rep right that was hidden", () => {
