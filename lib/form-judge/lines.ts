@@ -1,5 +1,5 @@
 import type { Line } from "@/lib/form-coach/body-lines";
-import type { FaultId, Limb } from "./moves";
+import type { FaultId, Limb, MoveId } from "./moves";
 
 const both = (...lines: Line[]): Line[] => lines.flatMap(([a, b]): Line[] => [[a, b], [a + 1, b + 1]]);
 const TORSO = both([11, 23]);
@@ -38,10 +38,31 @@ const PARTS: Record<FaultId, Line[]> = {
   hips_first: [...TORSO, ...THIGH],
   too_high: [...UPPER_ARM, ...FOREARM],
   feet_lift: both([25, 27]),
+  too_far_back: UPPER_ARM,
+};
+
+const LEG = [...THIGH, ...both([25, 27])];
+const HIPS = [...TORSO, ...THIGH];
+/** Mistakes that sit elsewhere in some movements: half of a leg curl is no matter of the arms. */
+const ELSEWHERE: Partial<Record<MoveId, Partial<Record<FaultId, Line[]>>>> = {
+  pushup: { partial_depth: PARTS.no_lockout },
+  bench: { partial_depth: PARTS.no_lockout },
+  ohext: { partial_depth: PARTS.no_lockout },
+  skull: { partial_depth: PARTS.no_lockout },
+  dips: { partial_depth: PARTS.no_lockout },
+  bridge: { partial_top: HIPS },
+  thrust: { partial_top: HIPS },
+  situp: { partial_top: TORSO, no_full_stretch: TORSO },
+  legraise: { partial_top: LEG, no_full_stretch: LEG },
+  hangraise: { partial_top: LEG },
+  legext: { partial_top: LEG, no_full_stretch: LEG },
+  legcurl: { partial_top: LEG, no_full_stretch: LEG },
+  legpress: { partial_depth: LEG },
+  abduct: { partial_top: THIGH },
 };
 
 /** Odd point numbers are on the left of the body. */
-export function linesFor(fault: FaultId, limb: Limb): Line[] {
+export function linesFor(move: MoveId, fault: FaultId, limb: Limb): Line[] {
   const isArm = (line: Line) => line.every((i) => i >= 11 && i <= 16);
-  return PARTS[fault].filter((line) => limb === "both" || !isArm(line) || line[0] % 2 === (limb === "left" ? 1 : 0));
+  return (ELSEWHERE[move]?.[fault] ?? PARTS[fault]).filter((line) => limb === "both" || !isArm(line) || line[0] % 2 === (limb === "left" ? 1 : 0));
 }

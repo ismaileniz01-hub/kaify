@@ -20,6 +20,7 @@ type Words = {
   paths: Record<MoveId, string>;
   feet_apart: { name: string; cue: string };
   feet_together: { name: string; cue: string };
+  not_lying: { name: string; cue: string };
   wrong_path: string;
 };
 
@@ -75,7 +76,7 @@ const tr: Words = {
   was_good: "yanlış değerlendirildi",
   share: "Nokta kaydını paylaş",
   shared_note: "Sen paylaşmadıkça hiçbir yere gitmez.",
-  moves: { squat: "Squat", curl: "Biceps curl", press: "Omuz press", pushup: "Şınav", rdl: "Romen deadlift", lunge: "Lunge", row: "Eğilerek çekiş", raise: "Yana açış", lat: "Lat çekiş", bench: "Bench press", bridge: "Yerde kalça köprüsü", thrust: "Hip thrust", pullup: "Barfiks", pushdown: "Triceps itiş", deadlift: "Deadlift", frontraise: "Öne açış", upright: "Dik çekiş", situp: "Mekik", ohext: "Baş üstü triceps", legraise: "Yatarak bacak kaldırma", hangraise: "Asılı bacak kaldırma", sidelunge: "Yana lunge" },
+  moves: { squat: "Squat", curl: "Biceps curl", press: "Omuz press", pushup: "Şınav", rdl: "Romen deadlift", lunge: "Lunge", row: "Eğilerek çekiş", raise: "Yana açış", lat: "Lat çekiş", bench: "Bench press", bridge: "Yerde kalça köprüsü", thrust: "Hip thrust", pullup: "Barfiks", pushdown: "Triceps itiş", deadlift: "Deadlift", frontraise: "Öne açış", upright: "Dik çekiş", situp: "Mekik", ohext: "Baş üstü triceps", legraise: "Yatarak bacak kaldırma", hangraise: "Asılı bacak kaldırma", sidelunge: "Yana lunge", fly: "Kablo göğüs açış", legext: "Bacak uzatma", legcurl: "Oturarak bacak bükme", legpress: "Leg press", abduct: "Bacak dışa açma", seatrow: "Oturarak çekiş", invrow: "Ters çekiş", chestpress: "Makinede göğüs itiş", dips: "Dips", trikick: "Triceps geri itiş", skull: "Yatarak triceps", reardelt: "Eğilerek yana açış", preacher: "Sehpada biceps curl" },
   place: {
     squat: "Başından ayaklarına kadar görün. En çok hatayı çaprazdan görürüm.",
     curl: "Başından kalçana kadar görün. Önden, çapraz ya da yandan olur.",
@@ -99,6 +100,19 @@ const tr: Words = {
     legraise: "Telefonu yere yakın koy, yan yat. Yukarı kalkan ayakların da görünsün.",
     hangraise: "Bardaki ellerinden ayaklarına kadar görün. En iyisi yandan.",
     sidelunge: "Önünü kameraya dön. Yana attığın adım da görünsün.",
+    fly: "Önünü kameraya dön ya da çapraz dur, iki elin de hep görünsün.",
+    legext: "Yan ya da çapraz otur, kalçandan ayaklarına kadar görün.",
+    legcurl: "Yan ya da çapraz otur, kalçandan ayaklarına kadar görün.",
+    legpress: "Telefonu yanına ya da çaprazına koy. Kalçandan ayaklarına kadar görün, makinenin levhası seni kapatmasın.",
+    abduct: "Önünü kameraya dön, kalçan ve dizlerin görünsün.",
+    seatrow: "Yan ya da çapraz otur, başından kalçana kadar görün.",
+    invrow: "Yan ya da çapraz dur, başından ayaklarına kadar görün.",
+    chestpress: "Çapraz ya da yan otur. Tam önden ellerinin ileri gittiğini göremem.",
+    dips: "Yan ya da çapraz dur, başından kalçana kadar görün.",
+    trikick: "Yan ya da çapraz dur, başından kalçana kadar görün.",
+    skull: "Telefonu sehpa yüksekliğinde yanına koy.",
+    reardelt: "Önünü kameraya dön, yana açtığın ellerin de görünsün.",
+    preacher: "Önden ya da çaprazdan, başından kalçana kadar görün.",
   },
   paths: {
     squat: "Kalçanı sandalyeye oturur gibi indir, sonra doğrul.",
@@ -123,9 +137,23 @@ const tr: Words = {
     legraise: "Sırtüstü yat, düz bacaklarını yukarı kaldır, sonra indir.",
     hangraise: "Barda asıl, bacaklarını kalça hizasına kaldır, sonra indir.",
     sidelunge: "Yana büyük bir adım at, o dizini bük, sonra geri dön.",
+    fly: "Kolların yanda ve az bükük, ellerini önünde buluştur, sonra yavaşça aç.",
+    legext: "Otur, dizlerin düz olana kadar ayaklarını kaldır, sonra yavaşça indir.",
+    legcurl: "Otur, topuklarını oturağın altına doğru çek, sonra yavaşça bacaklarını uzat.",
+    legpress: "Dizlerini göğsüne doğru bük, sonra ayaklarınla it.",
+    abduct: "Otur, dizlerini iki yana aç, sonra yavaşça kapat.",
+    seatrow: "Dik otur, ellerini karnına çek, sonra kollarını uzat.",
+    invrow: "Bedenin düz, geriye yaslan, göğsünü ellerine çek, sonra kollarını aç.",
+    chestpress: "Sırtın yaslı, ellerini kolların açılana kadar öne it, sonra geri getir.",
+    dips: "Kolların düz başla, dirseklerin dik açı olana kadar in, sonra kendini it.",
+    trikick: "Öne eğil, dirseklerin gövdene yakın, ellerini geriye doğru uzat.",
+    skull: "Sırtüstü yat, dirseklerin yukarıda, ağırlığı başına doğru indir, sonra kollarını aç.",
+    reardelt: "Öne eğil, kollarını iki yana kanat gibi aç, sonra indir.",
+    preacher: "Kolların sehpada, ellerini omzuna kaldır, sonra kollarını aç.",
   },
   feet_apart: { name: "Ayakların yan yana değildi", cue: "İki ayağını aynı hizada yere bas." },
   feet_together: { name: "Ayakların yan yanaydı", cue: "Bir ayağınla büyük bir adım at." },
+  not_lying: { name: "Gövden dikti", cue: "Bu hareket yatarak yapılır, sırtüstü uzan." },
   wrong_path: "Hareketin yolu farklıydı",
   faults: {
     partial_depth: { name: "Yeterince inmedin", cue: "Biraz daha in.", why: "Kalçan diz hizasına gelince bacakların tam çalışır." },
@@ -157,6 +185,7 @@ const tr: Words = {
     hips_first: { name: "Kalçan göğsünden önce kalktı", cue: "Göğsünle kalçanı birlikte kaldır.", why: "Kalça önce kalkınca bütün yük beline biner." },
     too_high: { name: "Ellerin çok yükseldi", cue: "Göğüs hizasında dur.", why: "Daha yukarı çekmek omzunu sıkıştırabilir." },
     feet_lift: { name: "Ayakların yerden kalktı", cue: "Ayaklarını yerde tut.", why: "Ayakların yerdeyken işi hızın değil karnın yapar." },
+    too_far_back: { name: "Kolların çok geriye gitti", cue: "Dirseklerin omzunun hizasında dursun.", why: "Daha geriye açmak omzunun önünü zorlar." },
   },
   special: {
     press: { no_full_stretch: { name: "Yeterince indirmedin", cue: "Ellerini omuz hizasına kadar indir.", why: "Tam inince omzun bütün yol boyunca çalışır." } },
@@ -225,6 +254,66 @@ const tr: Words = {
       partial_depth: { name: "Yeterince inmedin", cue: "Kalçanı biraz daha geriye ve aşağı indir.", why: "Bacağın altta daha çok çalışır." },
       knees_cave: { name: "Dizin içe kaçtı", cue: "Dizini ayağının üstünde tut.", why: "Dizin ayağınla aynı yöne bakarsa yük eklemine değil kaslarına biner." },
     },
+    fly: {
+      partial_top: { name: "Ellerin buluşmadı", cue: "Ellerini önünde iyice yaklaştır.", why: "Göğsün en çok eller buluşurken sıkışır." },
+      elbow_bends: { name: "Dirseklerin fazla büküldü", cue: "Dirseklerini az bükük tut, açısı değişmesin.", why: "Dirsek çok bükülünce hareket itişe döner, göğsün az gerilir." },
+      torso_swings: { name: "Gövdenle ittin", cue: "Gövdeni sabit tut, yalnızca kollarını kapat.", why: "Öne yüklenince işi göğsün değil gövden yapar." },
+    },
+    legext: {
+      partial_top: { name: "Dizlerini tam açmadın", cue: "Bacaklarını düz olana kadar kaldır.", why: "Ön bacağın en çok son kısımda çalışır." },
+      no_full_stretch: { name: "Tam indirmedin", cue: "Ayaklarını dizinin altına kadar indir.", why: "Tam yol gidince ön bacağın daha çok çalışır." },
+      torso_swings: { name: "Gövdenle savurdun", cue: "Sırtını yaslı tut, yavaş kaldır.", why: "Savurunca ağırlığı bacağın değil hızın kaldırır." },
+    },
+    legcurl: {
+      partial_top: { name: "Yeterince bükmedin", cue: "Topuklarını oturağın altına kadar çek.", why: "Arka bacağın en çok son kısımda sıkışır." },
+      no_full_stretch: { name: "Bacaklarını tam uzatmadın", cue: "Dizlerin neredeyse düz olana kadar bırak.", why: "Arka bacağın gerilince daha çok çalışır." },
+      torso_swings: { name: "Gövdenle savurdun", cue: "Sırtını yaslı tut, yavaş çek.", why: "Savurunca ağırlığı bacağın değil hızın çeker." },
+    },
+    legpress: {
+      partial_depth: { name: "Yeterince bükmedin", cue: "Dizlerini biraz daha göğsüne yaklaştır.", why: "Bacakların en çok altta çalışır." },
+      knees_cave: { name: "Dizlerin içe kaçtı", cue: "Dizlerini ayak uçlarınla aynı yöne it.", why: "Dizlerin düz durursa yük eklemine değil kaslarına biner." },
+    },
+    abduct: {
+      partial_top: { name: "Dizlerini yarım açtın", cue: "Dizlerini biraz daha aç.", why: "Kalçanın yanı en çok son kısımda çalışır." },
+      torso_swings: { name: "Gövdenle ittin", cue: "Sırtını sabit tut, yavaş aç.", why: "Öne savrulunca işi kalçan değil hızın yapar." },
+    },
+    seatrow: {
+      torso_swings: { name: "Gövdenle çektin", cue: "Dik otur, yalnızca kollarınla çek.", why: "Geriye yatınca ağırlığı sırtın değil belin çeker." },
+      partial_pull: { name: "Sonuna kadar çekmedin", cue: "Ellerini karnına kadar çek.", why: "Sırtın en çok hareketin sonunda sıkışır." },
+      no_full_stretch: { name: "Kollarını tam uzatmadın", cue: "Önde kollarını tam aç.", why: "Sırtın tam gerilince daha çok çalışır." },
+    },
+    invrow: {
+      hips_sag: { name: "Kalçan aşağı çöktü", cue: "Karnını sık, bedenini düz tut.", why: "Bedenin düz olunca sırtın bütün ağırlığını çeker." },
+      partial_pull: { name: "Sonuna kadar çekmedin", cue: "Göğsünü ellerine kadar çek.", why: "Sırtın en çok hareketin sonunda sıkışır." },
+      no_full_stretch: { name: "Kollarını tam açmadın", cue: "Aşağıda kollarını tam aç.", why: "Sırtın tam gerilince daha çok çalışır." },
+    },
+    chestpress: {
+      partial_top: { name: "Kollarını tam açmadın", cue: "Ellerini kolların düz olana kadar it.", why: "Göğsün son kısımda da çalışır." },
+      no_full_stretch: { name: "Ellerin geri gelmedi", cue: "Ellerini göğsünün yanına kadar getir.", why: "Göğsün en çok gerilince çalışır." },
+      torso_swings: { name: "Sırtın yastıktan ayrıldı", cue: "Sırtını yaslı tut, yalnızca kollarınla it.", why: "Öne eğilince işi göğsün değil gövden yapar." },
+    },
+    dips: {
+      partial_depth: { name: "Yeterince inmedin", cue: "Dirseklerin dik açı olana kadar in.", why: "Arka kolun ve göğsün altta en çok çalışır." },
+      no_lockout: { name: "Yukarıda kollarını açmadın", cue: "Yukarıda kollarını tam aç.", why: "Arka kolun en çok son kısımda sıkışır." },
+    },
+    trikick: {
+      elbow_drifts: { name: "Dirseklerin düştü", cue: "Dirseklerini gövdenin yanında yukarıda tut.", why: "Dirsek sabit kalınca işi arka kolun yapar." },
+      no_lockout: { name: "Kollarını tam açmadın", cue: "Ellerini kolların düz olana kadar geriye it.", why: "Arka kolun en çok son kısımda sıkışır." },
+    },
+    skull: {
+      elbow_drifts: { name: "Dirseklerin oynadı", cue: "Dirseklerini aynı yerde tut.", why: "Dirsek sabit kalınca işi arka kolun yapar." },
+      partial_depth: { name: "Yeterince indirmedin", cue: "Ağırlığı başına doğru biraz daha indir.", why: "Arka kolun altta gerilince daha çok çalışır." },
+      no_lockout: { name: "Yukarıda kollarını açmadın", cue: "Yukarıda kollarını tam aç.", why: "Arka kolun en çok son kısımda sıkışır." },
+    },
+    reardelt: {
+      partial_top: { name: "Kolların yarım kaldı", cue: "Kollarını gövdenin hizasına kadar aç.", why: "Arka omzun en çok son kısımda çalışır." },
+      elbow_bends: { name: "Dirseklerin fazla büküldü", cue: "Dirseklerini az bükük tut, açısı değişmesin.", why: "Dirsek çok bükülünce hareket çekişe döner." },
+      torso_rises: { name: "Açarken doğruldun", cue: "Gövdeni eğik ve sabit tut.", why: "Doğrulunca ağırlığı arka omzun değil hızın kaldırır." },
+    },
+    preacher: {
+      no_full_stretch: { name: "Kolunu tam açmadın", cue: "Aşağıda kolunu neredeyse tam aç.", why: "Biceps gerilince daha çok çalışır." },
+      elbow_drifts: { name: "Kolun sehpadan kalktı", cue: "Üst kolunu sehpada tut.", why: "Kolun yaslı kalınca işi yalnızca biceps yapar." },
+    },
   },
 };
 
@@ -280,7 +369,7 @@ const en: Words = {
   was_good: "judged wrong",
   share: "Share joint recording",
   shared_note: "It goes nowhere unless you share it.",
-  moves: { squat: "Squat", curl: "Biceps curl", press: "Shoulder press", pushup: "Push-up", rdl: "Romanian deadlift", lunge: "Lunge", row: "Bent-over row", raise: "Lateral raise", lat: "Lat pulldown", bench: "Bench press", bridge: "Glute bridge", thrust: "Hip thrust", pullup: "Pull-up", pushdown: "Triceps pushdown", deadlift: "Deadlift", frontraise: "Front raise", upright: "Upright row", situp: "Sit-up", ohext: "Overhead triceps extension", legraise: "Lying leg raise", hangraise: "Hanging leg raise", sidelunge: "Side lunge" },
+  moves: { squat: "Squat", curl: "Biceps curl", press: "Shoulder press", pushup: "Push-up", rdl: "Romanian deadlift", lunge: "Lunge", row: "Bent-over row", raise: "Lateral raise", lat: "Lat pulldown", bench: "Bench press", bridge: "Glute bridge", thrust: "Hip thrust", pullup: "Pull-up", pushdown: "Triceps pushdown", deadlift: "Deadlift", frontraise: "Front raise", upright: "Upright row", situp: "Sit-up", ohext: "Overhead triceps extension", legraise: "Lying leg raise", hangraise: "Hanging leg raise", sidelunge: "Side lunge", fly: "Cable chest fly", legext: "Leg extension", legcurl: "Seated leg curl", legpress: "Leg press", abduct: "Hip abduction", seatrow: "Seated row", invrow: "Inverted row", chestpress: "Machine chest press", dips: "Dips", trikick: "Triceps kickback", skull: "Lying triceps extension", reardelt: "Bent-over rear raise", preacher: "Preacher curl" },
   place: {
     squat: "Be visible from head to feet. I see the most mistakes at an angle.",
     curl: "Be visible from head to hips. Front, angle or side all work.",
@@ -304,6 +393,19 @@ const en: Words = {
     legraise: "Put the phone near the floor and lie sideways to it. Your raised feet must stay visible.",
     hangraise: "Be visible from your hands on the bar to your feet. Sideways is best.",
     sidelunge: "Face the camera. The step to the side must stay visible.",
+    fly: "Face the camera or stand at an angle. Both hands must stay visible.",
+    legext: "Sit sideways or at an angle, visible from hips to feet.",
+    legcurl: "Sit sideways or at an angle, visible from hips to feet.",
+    legpress: "Put the phone beside you or at an angle. Be visible from hips to feet, not hidden by the plate of the machine.",
+    abduct: "Face the camera, with your hips and knees visible.",
+    seatrow: "Sit sideways or at an angle, visible from head to hips.",
+    invrow: "Be sideways or at an angle, visible from head to feet.",
+    chestpress: "Sit at an angle or sideways. From straight ahead I cannot see your hands move forward.",
+    dips: "Be sideways or at an angle, visible from head to hips.",
+    trikick: "Stand sideways or at an angle, visible from head to hips.",
+    skull: "Put the phone at bench height, beside you.",
+    reardelt: "Face the camera. Your hands must stay visible when they go out to the side.",
+    preacher: "From the front or at an angle, visible from head to hips.",
   },
   paths: {
     squat: "Lower your hips as if you sit on a chair, then stand up.",
@@ -328,9 +430,23 @@ const en: Words = {
     legraise: "Lie on your back, lift your straight legs, then lower them.",
     hangraise: "Hang from the bar, lift your legs to hip height, then lower them.",
     sidelunge: "Take a big step to the side, bend that knee, then come back.",
+    fly: "Arms wide and slightly bent, bring your hands together in front of you, then open slowly.",
+    legext: "Sit down, lift your feet until your knees are straight, then lower them slowly.",
+    legcurl: "Sit down, pull your heels under the seat, then slowly straighten your legs.",
+    legpress: "Bend your knees towards your chest, then push with your feet.",
+    abduct: "Sit down, open your knees to both sides, then close them slowly.",
+    seatrow: "Sit tall, pull your hands to your belly, then straighten your arms.",
+    invrow: "Body straight, lean back, pull your chest to your hands, then straighten your arms.",
+    chestpress: "Back on the pad, push your hands forward until your arms are straight, then bring them back.",
+    dips: "Start with straight arms, lower until your elbows make a right angle, then push up.",
+    trikick: "Bend forward, elbows close to your body, straighten your arms to the back.",
+    skull: "Lie on your back, elbows up, lower the weight towards your head, then straighten your arms.",
+    reardelt: "Bend forward, open your arms to the side like wings, then lower them.",
+    preacher: "Arms on the pad, lift your hands to your shoulders, then straighten your arms.",
   },
   feet_apart: { name: "Your feet were not level", cue: "Put both feet on the floor side by side." },
   feet_together: { name: "Your feet were side by side", cue: "Take a big step with one foot." },
+  not_lying: { name: "Your upper body was upright", cue: "This movement is done lying on your back." },
   wrong_path: "The movement took another path",
   faults: {
     partial_depth: { name: "Not deep enough", cue: "Go a little deeper.", why: "Your legs do the full work once your hips reach knee height." },
@@ -362,6 +478,7 @@ const en: Words = {
     hips_first: { name: "Hips rose before your chest", cue: "Lift your chest and hips together.", why: "When the hips go first, your lower back takes the whole load." },
     too_high: { name: "Hands went too high", cue: "Stop at chest height.", why: "Pulling higher can pinch your shoulders." },
     feet_lift: { name: "Feet left the floor", cue: "Keep your feet on the floor.", why: "With your feet down, your belly does the work instead of speed." },
+    too_far_back: { name: "Arms went too far back", cue: "Stop when your elbows are level with your shoulders.", why: "Going further back strains the front of your shoulder." },
   },
   special: {
     press: { no_full_stretch: { name: "Not low enough", cue: "Lower your hands to your shoulders.", why: "The full way down works your shoulders all along." } },
@@ -430,6 +547,66 @@ const en: Words = {
       partial_depth: { name: "Not deep enough", cue: "Push your hips a little further back and down.", why: "Your leg works more at the bottom." },
       knees_cave: { name: "Knee moved inward", cue: "Keep your knee over your foot.", why: "A knee that points the same way as your foot puts the load on muscles, not joints." },
     },
+    fly: {
+      partial_top: { name: "Hands did not meet", cue: "Bring your hands close together in front of you.", why: "Your chest squeezes the most when the hands meet." },
+      elbow_bends: { name: "Elbows bent too much", cue: "Keep your elbows slightly bent, always at the same angle.", why: "With bent elbows it becomes a press and your chest stretches less." },
+      torso_swings: { name: "Pushed with your body", cue: "Keep your body still and only close your arms.", why: "When you lean in, your body does the work instead of your chest." },
+    },
+    legext: {
+      partial_top: { name: "Knees not straight", cue: "Lift until your legs are straight.", why: "The front of your legs works the most in the last part." },
+      no_full_stretch: { name: "Not low enough", cue: "Lower your feet until they are under your knees.", why: "The full way works the front of your legs more." },
+      torso_swings: { name: "Swung your body", cue: "Keep your back on the seat and lift slowly.", why: "When you swing, speed lifts the weight instead of your legs." },
+    },
+    legcurl: {
+      partial_top: { name: "Not bent enough", cue: "Pull your heels under the seat.", why: "The back of your legs squeezes the most in the last part." },
+      no_full_stretch: { name: "Legs not straightened", cue: "Let go until your knees are almost straight.", why: "The back of your legs works more when it stretches." },
+      torso_swings: { name: "Swung your body", cue: "Keep your back on the seat and pull slowly.", why: "When you swing, speed pulls the weight instead of your legs." },
+    },
+    legpress: {
+      partial_depth: { name: "Not bent enough", cue: "Bring your knees a little closer to your chest.", why: "Your legs work the most at the bottom." },
+      knees_cave: { name: "Knees fell inward", cue: "Push your knees in the direction of your toes.", why: "With straight knees your muscles carry the load, not your joints." },
+    },
+    abduct: {
+      partial_top: { name: "Knees only half open", cue: "Open your knees a little more.", why: "The side of your hips works the most in the last part." },
+      torso_swings: { name: "Pushed with your body", cue: "Keep your back still and open slowly.", why: "When you swing forward, speed does the work instead of your hips." },
+    },
+    seatrow: {
+      torso_swings: { name: "Pulled with your body", cue: "Sit tall and pull only with your arms.", why: "When you lean back, your lower back pulls instead of your upper back." },
+      partial_pull: { name: "Not pulled all the way", cue: "Pull your hands to your belly.", why: "Your back squeezes the most at the end." },
+      no_full_stretch: { name: "Arms not straightened", cue: "Straighten your arms in front.", why: "Your back works more when it stretches fully." },
+    },
+    invrow: {
+      hips_sag: { name: "Hips dropped", cue: "Tighten your belly and keep your body straight.", why: "With a straight body your back pulls your whole weight." },
+      partial_pull: { name: "Not pulled all the way", cue: "Pull your chest to your hands.", why: "Your back squeezes the most at the end." },
+      no_full_stretch: { name: "Arms not straightened", cue: "Straighten your arms at the bottom.", why: "Your back works more when it stretches fully." },
+    },
+    chestpress: {
+      partial_top: { name: "Arms not straightened", cue: "Push until your arms are straight.", why: "Your chest also works in the last part." },
+      no_full_stretch: { name: "Hands did not come back", cue: "Bring your hands back beside your chest.", why: "Your chest works the most when it stretches." },
+      torso_swings: { name: "Back left the pad", cue: "Keep your back on the pad and push only with your arms.", why: "When you lean in, your body does the work instead of your chest." },
+    },
+    dips: {
+      partial_depth: { name: "Not low enough", cue: "Lower until your elbows make a right angle.", why: "Your arms and chest work the most at the bottom." },
+      no_lockout: { name: "Arms not straight at the top", cue: "Straighten your arms at the top.", why: "The back of your arms squeezes the most in the last part." },
+    },
+    trikick: {
+      elbow_drifts: { name: "Elbows dropped", cue: "Keep your elbows up beside your body.", why: "When the elbow stays still, the back of your arm does the work." },
+      no_lockout: { name: "Arms not straightened", cue: "Push your hands back until your arms are straight.", why: "The back of your arms squeezes the most in the last part." },
+    },
+    skull: {
+      elbow_drifts: { name: "Elbows moved", cue: "Keep your elbows in the same place.", why: "When the elbow stays still, the back of your arm does the work." },
+      partial_depth: { name: "Not low enough", cue: "Lower the weight a little more towards your head.", why: "The back of your arms works more when it stretches." },
+      no_lockout: { name: "Arms not straight at the top", cue: "Straighten your arms at the top.", why: "The back of your arms squeezes the most in the last part." },
+    },
+    reardelt: {
+      partial_top: { name: "Arms only half open", cue: "Open your arms until they are level with your body.", why: "The back of your shoulders works the most in the last part." },
+      elbow_bends: { name: "Elbows bent too much", cue: "Keep your elbows slightly bent, always at the same angle.", why: "With bent elbows it becomes a row." },
+      torso_rises: { name: "Stood up while lifting", cue: "Stay bent over and keep your body still.", why: "When you stand up, speed lifts the weight instead of your shoulders." },
+    },
+    preacher: {
+      no_full_stretch: { name: "Arm not straightened", cue: "Straighten your arm almost fully at the bottom.", why: "Your biceps works more when it stretches." },
+      elbow_drifts: { name: "Arm left the pad", cue: "Keep your upper arm on the pad.", why: "With the arm on the pad only your biceps works." },
+    },
   },
 };
 
@@ -442,4 +619,4 @@ export const faultWords = (words: Words, move: MoveId, fault: FaultId): Fault =>
 
 /** What was wrong and what to do about it, for a movement that was not counted. */
 export const reasonWords = (words: Words, move: MoveId, reason: Reason): { name: string; cue: string } =>
-  reason === "wrong_path" ? { name: words.wrong_path, cue: words.paths[move] } : reason === "feet_apart" || reason === "feet_together" ? words[reason] : faultWords(words, move, reason);
+  reason === "wrong_path" ? { name: words.wrong_path, cue: words.paths[move] } : reason === "feet_apart" || reason === "feet_together" || reason === "not_lying" ? words[reason] : faultWords(words, move, reason);

@@ -1,8 +1,8 @@
 import { STEPS, type Features } from "./features";
 import type { FaultId, MoveId } from "./moves";
 
-/** Why a movement was not counted. The last three are no mistake of a rep but keep it from being one. */
-export type Reason = FaultId | "feet_apart" | "feet_together" | "wrong_path";
+/** Why a movement was not counted. The last four are no mistake of a rep but keep it from being one. */
+export type Reason = FaultId | "feet_apart" | "feet_together" | "not_lying" | "wrong_path";
 
 /** Rows of the joints in the features, the left one of each pair. */
 const AT = { shoulder: 3, elbow: 5, wrist: 7, hip: 9, knee: 11, ankle: 13 } as const;
@@ -45,6 +45,19 @@ const USUAL: Record<MoveId, Partial<Record<Reason, readonly [number, number]>>> 
   legraise: { partial_top: [-80, -60], knees_bend: [-165, -140] },
   hangraise: { partial_top: [-90, -70], torso_swings: [6, 16] },
   sidelunge: { feet_together: [-1.8, -1.2], chest_drops: [30, 48] },
+  fly: { partial_top: [0.4, 1], elbow_bends: [-155, -125], torso_swings: [4, 11] },
+  legext: { partial_top: [-165, -145], torso_swings: [4, 11] },
+  legcurl: { partial_top: [90, 115], torso_swings: [4, 11] },
+  legpress: { partial_depth: [90, 115] },
+  abduct: { partial_top: [-1.3, -0.9], torso_swings: [4, 11] },
+  seatrow: { partial_pull: [0.6, 0.8], torso_swings: [6, 16] },
+  invrow: { partial_pull: [0.6, 0.8], hips_sag: [-170, -155] },
+  chestpress: { partial_top: [-155, -135], torso_swings: [4, 11] },
+  dips: { partial_depth: [90, 115], no_lockout: [-155, -135] },
+  trikick: { no_lockout: [-155, -135] },
+  skull: { partial_depth: [80, 105], no_lockout: [-155, -135] },
+  reardelt: { partial_top: [-2.2, -1.7], torso_rises: [4, 12] },
+  preacher: { partial_top: [80, 110], elbow_drifts: [60, 85] },
 };
 
 /** Measured on the body itself, larger is worse. The networks never learned what a refused movement lacks. */
@@ -62,6 +75,7 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
   const straight = (a: number, b: number, c: number, k: number) =>
     both((side) => angle(minus(spot(a + side, k), spot(b + side, k)), minus(spot(c + side, k), spot(b + side, k))));
   const elbow = (k: number) => straight(AT.shoulder, AT.elbow, AT.wrist, k);
+  const reach = (k: number) => both((side) => size(minus(spot(AT.wrist + side, k), spot(AT.shoulder + side, k))));
   const above = (joint: number, side: 0 | 1, k: number) => spot(joint + side, k)[1] - spot(AT.shoulder + side, k)[1];
   const hands = (k: number) => both((side) => above(AT.wrist, side, k));
   const uneven = (k: number) => Math.abs(above(AT.wrist, 0, k) - above(AT.wrist, 1, k));
@@ -138,6 +152,36 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
     case "sidelunge": {
       const feet = minus(spot(AT.ankle, TURN), spot(AT.ankle + 1, TURN));
       return { feet_together: -Math.abs(feet[0]), chest_drops: lean(TURN) };
+    }
+    case "fly":
+      return { partial_top: size(minus(spot(AT.wrist, TURN), spot(AT.wrist + 1, TURN))), elbow_bends: -elbow(START), torso_swings: swing() };
+    case "legext":
+      return { partial_top: -straight(AT.hip, AT.knee, AT.ankle, TURN), torso_swings: swing() };
+    case "legcurl":
+      return { partial_top: straight(AT.hip, AT.knee, AT.ankle, TURN), torso_swings: swing() };
+    case "legpress":
+      return { partial_depth: straight(AT.hip, AT.knee, AT.ankle, TURN) };
+    case "abduct":
+      return { partial_top: -size(minus(spot(AT.knee, TURN), spot(AT.knee + 1, TURN))), torso_swings: swing() };
+    case "seatrow":
+      return { partial_pull: reach(TURN), torso_swings: swing() };
+    case "invrow":
+      return { partial_pull: reach(TURN), hips_sag: -straight(AT.shoulder, AT.hip, AT.ankle, TURN) };
+    case "chestpress":
+      return { partial_top: -elbow(TURN), torso_swings: swing() };
+    case "dips":
+    case "skull":
+      return { partial_depth: elbow(TURN), no_lockout: -elbow(START) };
+    case "trikick":
+      return { no_lockout: -elbow(TURN) };
+    case "reardelt":
+      return { partial_top: -size(minus(spot(AT.wrist, TURN), spot(AT.wrist + 1, TURN))), torso_rises: lean(START) - lean(TURN) };
+    case "preacher": {
+      const bend = spot(AT.elbow, TURN);
+      return {
+        partial_top: angle(minus(spot(AT.shoulder, TURN), bend), minus(spot(AT.wrist, TURN), bend)),
+        elbow_drifts: angle(minus(bend, spot(AT.shoulder, TURN)), DOWN),
+      };
     }
   }
 }

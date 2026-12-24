@@ -8,7 +8,7 @@ import { fill } from "@/lib/form-coach/load-text";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
-import type { FaultId } from "@/lib/form-judge/moves";
+import type { FaultId, MoveId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
 import { summarize } from "@/lib/form-judge/session";
 import type { Reason } from "@/lib/form-judge/reasons";
@@ -17,9 +17,9 @@ import type { Finished } from "./useJudgeCamera";
 
 type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
 
-const takeOf = (rep: Verdict): Take => ({
+const takeOf = (move: MoveId, rep: Verdict): Take => ({
   issue: null,
-  lines: rep.kind === "fault" ? linesFor(rep.faults[0], rep.limb) : [],
+  lines: rep.kind === "fault" ? linesFor(move, rep.faults[0], rep.limb) : [],
   frames: rep.frames.map(({ t, points }) => ({ t: t - rep.frames[0].t, points: points.map(({ x, y, v }) => [x, y, v] as const) })),
 });
 
@@ -28,7 +28,7 @@ export function JudgeResult({ set, blind, words }: Props) {
   const [wrong, setWrong] = useState<ReadonlySet<number>>(new Set());
   const [drawn] = useState(() => {
     const summary = summarize(set.reps);
-    return { ...summary, bestTake: summary.best && takeOf(summary.best), worstTake: summary.worst && takeOf(summary.worst) };
+    return { ...summary, bestTake: summary.best && takeOf(set.recording.move, summary.best), worstTake: summary.worst && takeOf(set.recording.move, summary.worst) };
   });
   const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
   const { move, refused } = set.recording;

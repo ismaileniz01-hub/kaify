@@ -30,6 +30,9 @@ const START: Record<MoveId, string> = {
   bench: "gym.bench_press", bridge: "home.glute_bridges", thrust: "gym.hip_thrust", pullup: "gym.pull_up", pushdown: "gym.triceps_pushdown",
   deadlift: "gym.deadlift", frontraise: "home.front_raise", upright: "gym.upright_row", situp: "gym.decline_sit_up",
   ohext: "gym.overhead_triceps_extension", legraise: "home.leg_raises", hangraise: "gym.hanging_leg_raise", sidelunge: "home.side_lunges",
+  fly: "gym.cable_chest_fly", legext: "gym.leg_extension", legcurl: "gym.leg_curl", legpress: "gym.leg_press",
+  abduct: "gym.hip_abduction_machine", seatrow: "gym.seated_cable_row", invrow: "home.inverted_rows", chestpress: "gym.chest_press_machine",
+  dips: "home.triceps_dips", trikick: "gym.dumbbell_kickbacks", skull: "gym.skull_crusher", reardelt: "gym.rear_delt_fly", preacher: "gym.preacher_curl",
 };
 
 export type Finished = { reps: Verdict[]; side: SessionState["side"]; recording: Recording };
@@ -220,7 +223,7 @@ export function useJudgeCamera(
           isSure,
           reps: state.reps.filter(({ kind }) => kind === "good").length,
           wrong: [],
-          soft: isGlowing ? linesFor(last.faults[0], last.limb) : [],
+          soft: isGlowing ? linesFor(model.move, last.faults[0], last.limb) : [],
           spotlight,
           isMirrored: camera === "user",
           now,

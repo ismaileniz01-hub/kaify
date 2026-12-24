@@ -1,6 +1,6 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { L } from "./body";
-import { heelRise } from "./features";
+import { heelRise, trunkUp } from "./features";
 import { FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
 import { reasonFor, type Reason } from "./reasons";
@@ -73,6 +73,8 @@ export function createJudge(model: Model) {
     const frames = watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
     const base = { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0 };
     if (frames.length < 5 || !wasSeen(RULES[move].needed, limb, frames)) return { ...base, kind: "unseen" };
+    // The networks never saw everybody who sits and presses, but lying down can simply be measured.
+    if (trunkUp(features) > (RULES[move].flat ?? Infinity)) return { ...base, kind: "other", reason: "not_lying" };
     const results = nets.map((net) => net(features));
     const [isThis, ...shares] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
     if (isThis < model.gate) return { ...base, kind: "other", reason: reasonFor(move, features) };

@@ -4,7 +4,9 @@ import { L, midOf, type Build } from "./body";
 export type MoveId =
   | "squat" | "curl" | "press" | "pushup" | "rdl" | "lunge" | "row" | "raise" | "lat"
   | "bench" | "bridge" | "thrust" | "pullup" | "pushdown"
-  | "deadlift" | "frontraise" | "upright" | "situp" | "ohext" | "legraise" | "hangraise" | "sidelunge";
+  | "deadlift" | "frontraise" | "upright" | "situp" | "ohext" | "legraise" | "hangraise" | "sidelunge"
+  | "fly" | "legext"
+  | "legcurl" | "legpress" | "abduct" | "seatrow" | "invrow" | "chestpress" | "dips" | "trikick" | "skull" | "reardelt" | "preacher";
 /** One arm of a curl or a front raise is judged by itself, the other movements as a whole. */
 export type Limb = "both" | "left" | "right";
 
@@ -32,6 +34,19 @@ export const FAULTS = {
   legraise: ["partial_top", "knees_bend", "no_full_stretch"],
   hangraise: ["partial_top", "torso_swings"],
   sidelunge: ["partial_depth", "knees_cave", "chest_drops"],
+  fly: ["partial_top", "elbow_bends", "too_far_back", "torso_swings"],
+  legext: ["partial_top", "no_full_stretch", "torso_swings"],
+  legcurl: ["partial_top", "no_full_stretch", "torso_swings"],
+  legpress: ["partial_depth", "knees_cave"],
+  abduct: ["partial_top", "torso_swings"],
+  seatrow: ["torso_swings", "partial_pull", "no_full_stretch"],
+  invrow: ["hips_sag", "partial_pull", "no_full_stretch"],
+  chestpress: ["partial_top", "no_full_stretch", "torso_swings"],
+  dips: ["partial_depth", "no_lockout"],
+  trikick: ["elbow_drifts", "no_lockout"],
+  skull: ["elbow_drifts", "partial_depth", "no_lockout"],
+  reardelt: ["partial_top", "elbow_bends", "torso_rises"],
+  preacher: ["no_full_stretch", "partial_top", "elbow_drifts"],
 } as const satisfies Record<MoveId, readonly string[]>;
 export type FaultId = (typeof FAULTS)[MoveId][number];
 export const MOVES = Object.keys(FAULTS) as MoveId[];
@@ -43,10 +58,16 @@ type Rule = {
   limbs: readonly Limb[];
   /** Left points that must be seen. One half of the body is enough. */
   needed: readonly number[];
-  /** Hips above the ankles, trunk upright, legs above the hips, or a mean of arm joints above the shoulders, as a share of the full length. */
-  height: "hips" | "trunk" | "legs" | readonly number[];
+  /**
+   * Hips above the ankles, trunk upright, legs above the hips, ankles above the knees, or a mean of arm joints above the
+   * shoulders, as a share of the full length. The last four are no heights but
+   * distances in space: hand from hand and hand from shoulder in arm lengths, foot from hip and knee from knee in leg lengths.
+   */
+  height: "hips" | "trunk" | "legs" | "shins" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
   /** That height at the start and at the turn of a complete rep. The hips are measured against the highest they have been. */
   way: readonly [number, number];
+  /** Done lying down: at the start the shoulders may be this share of the trunk above the hips. Standing or sitting is about 1. */
+  flat?: number;
 };
 
 const ARM = [L.shoulder, L.elbow, L.wrist, L.hip];
@@ -61,30 +82,49 @@ export const RULES: Record<MoveId, Rule> = {
   row: { limbs: ["both"], needed: [...ARM, L.knee], height: [L.elbow, L.wrist], way: [-0.75, -0.36] },
   raise: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   lat: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1] },
-  bench: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [0.97, 0.35] },
-  bridge: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.02, -0.4] },
+  bench: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [0.97, 0.35], flat: 0.8 },
+  bridge: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.02, -0.4], flat: 0.5 },
   thrust: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.72, 0.03] },
   pullup: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1] },
   pushdown: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.45, -0.95] },
   deadlift: { limbs: ["both"], needed: LEG, height: "trunk", way: [0.5, 0.98] },
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   upright: { limbs: ["both"], needed: ARM, height: [L.elbow, L.wrist], way: [-0.73, -0.1] },
-  situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9] },
+  situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
   ohext: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.35] },
-  legraise: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "legs", way: [0, 0.7] },
+  legraise: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "legs", way: [0, 0.7], flat: 0.5 },
   hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1] },
   sidelunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.55] },
+  fly: { limbs: ["both"], needed: ARM, height: "apart", way: [2.4, 0.45] },
+  legext: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "shins", way: [-0.95, -0.25] },
+  legcurl: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "shins", way: [-0.25, -0.95] },
+  legpress: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "stretch", way: [0.96, 0.58] },
+  abduct: { limbs: ["both"], needed: [L.hip, L.knee], height: "knees", way: [0.25, 0.85] },
+  seatrow: { limbs: ["both"], needed: ARM, height: "reach", way: [0.98, 0.5] },
+  invrow: { limbs: ["both"], needed: ARM, height: "reach", way: [0.98, 0.5] },
+  chestpress: { limbs: ["both"], needed: ARM, height: "reach", way: [0.55, 0.97] },
+  dips: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.97, -0.5] },
+  trikick: { limbs: ["both"], needed: ARM, height: "reach", way: [0.68, 0.98] },
+  skull: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [0.95, 0.15], flat: 0.5 },
+  reardelt: { limbs: ["both"], needed: ARM, height: "apart", way: [0.8, 2] },
+  preacher: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.65, -0.1] },
 };
 
 /**
  * Heights look the same from every side, so reps are found wherever the phone stands. For the hips, `most` is the
  * largest stretch seen so far.
  */
-export function heightOf(move: MoveId, limb: Limb, { points }: Frame, build: Build): number {
+export function heightOf(move: MoveId, limb: Limb, { points, world }: Frame, build: Build): number {
   const { height } = RULES[move];
   if (height === "hips") return (midOf(points, L.hip).y - midOf(points, L.ankle).y) / (build.leg * build.scale);
   if (height === "trunk") return (midOf(points, L.shoulder).y - midOf(points, L.hip).y) / (build.torso * build.scale);
   if (height === "legs") return ((midOf(points, L.knee).y + midOf(points, L.ankle).y) / 2 - midOf(points, L.hip).y) / (build.leg * build.scale);
+  if (height === "shins") return (midOf(points, L.ankle).y - midOf(points, L.knee).y) / ((build.leg / 2) * build.scale);
+  const gap = (a: number, b: number) => Math.hypot(world[a].x - world[b].x, world[a].y - world[b].y, world[a].z - world[b].z);
+  if (height === "apart") return gap(L.wrist, L.wrist + 1) / build.arm;
+  if (height === "knees") return gap(L.knee, L.knee + 1) / build.leg;
+  if (height === "reach") return (gap(L.shoulder, L.wrist) + gap(L.shoulder + 1, L.wrist + 1)) / 2 / build.arm;
+  if (height === "stretch") return (gap(L.hip, L.ankle) + gap(L.hip + 1, L.ankle + 1)) / 2 / build.leg;
   const arm = (side: 0 | 1) =>
     height.reduce((sum, joint) => sum + points[joint + side].y - points[L.shoulder + side].y, 0) / height.length / (build.arm * build.scale);
   return limb === "both" ? (arm(0) + arm(1)) / 2 : arm(limb === "left" ? 0 : 1);

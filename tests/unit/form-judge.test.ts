@@ -114,7 +114,7 @@ describe("form judge: a recorded set", () => {
     for (const lang of ["tr", "en"]) {
       const { words } = wordsFor(lang);
       for (const move of MOVES) {
-        for (const reason of [...FAULTS[move], "feet_apart", "feet_together", "wrong_path"] as const) {
+        for (const reason of [...FAULTS[move], "feet_apart", "feet_together", "not_lying", "wrong_path"] as const) {
           const { name, cue } = reasonWords(words, move, reason);
           expect(name && cue).toBeTruthy();
         }
@@ -177,7 +177,7 @@ describe("form judge: result", () => {
     for (const move of READY) {
       const { limits, nets } = model(move);
       for (const fault of FAULTS[move]) {
-        expect(linesFor(fault, "left").length).toBeGreaterThan(0);
+        expect(linesFor(move, fault, "left").length).toBeGreaterThan(0);
         for (const side of ["front", "diagonal", "side", "behind"] as const) expect(limits[side][fault]).toBeGreaterThanOrEqual(0.3);
         for (const lang of ["tr", "en"]) expect(faultWords(wordsFor(lang).words, move, fault).cue).toBeTruthy();
       }

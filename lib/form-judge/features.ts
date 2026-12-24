@@ -33,6 +33,12 @@ export function heelRise({ steps }: Features): number {
   return Math.min(rise(1), rise(4));
 }
 
+/** How much of the trunk stands upright when a rep begins: 1 on a chair or on the feet, about 0 on the floor. */
+export function trunkUp({ steps }: Features): number {
+  const first = JOINTS.indexOf(L.shoulder);
+  return ([0, 1].reduce((sum, side) => sum + steps[((first + side) * 5 + 1) * STEPS], 0)) / 2;
+}
+
 /** The picture between two others. */
 function between(frames: Frame[], t: number, key: "points" | "world"): Point[] {
   let i = frames.findIndex((frame) => frame.t >= t);
