@@ -21,10 +21,21 @@ const PLACE_AGAIN_MS = 7_000;
 const LONG = 36;
 
 type Loaded = { model: Model; guide: Take };
+/** The networks are data, so they are fetched as files and never parsed as script. */
+const MODELS: Record<MoveId, URL> = {
+  squat: new URL("../../lib/form-judge/models/squat.json", import.meta.url),
+  curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
+  press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
+};
+const loadModel = async (move: MoveId): Promise<Model> => {
+  const response = await fetch(MODELS[move]);
+  if (!response.ok) throw new Error(`form-judge: model ${response.status}`);
+  return (await response.json()) as Model;
+};
 /** The trained judge of a movement and one right rep as a drawing. Loaded when the movement is chosen. */
 const loadMove = async (move: MoveId): Promise<Loaded> => {
-  const [model, guide] = await Promise.all([import(`@/lib/form-judge/models/${move}.json`), import(`@/lib/form-judge/guides/${move}.json`)]);
-  return { model: model.default as Model, guide: { issue: null, lines: [], frames: guide.default } as Take };
+  const [model, guide] = await Promise.all([loadModel(move), import(`@/lib/form-judge/guides/${move}.json`)]);
+  return { model, guide: { issue: null, lines: [], frames: guide.default } as Take };
 };
 
 export function JudgeScreen({ lang }: { lang: string }) {
@@ -35,6 +46,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
   const { voice, muted, toggle } = useCoachVoice(spoken);
   const [move, setMove] = useState<MoveId>("squat");
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [isMissing, setIsMissing] = useState(false);
   const [set, setSet] = useState<Finished | null>(null);
   const { stage, error, live, facing, start, finish, pick } = useJudgeCamera(video, overlay, bar, setSet);
   const name = words.moves[move];
@@ -42,9 +54,15 @@ export function JudgeScreen({ lang }: { lang: string }) {
   useEffect(() => {
     let isCurrent = true;
     setLoaded(null);
-    void loadMove(move).then((next) => {
-      if (isCurrent) setLoaded(next);
-    });
+    setIsMissing(false);
+    loadMove(move).then(
+      (next) => {
+        if (isCurrent) setLoaded(next);
+      },
+      () => {
+        if (isCurrent) setIsMissing(true);
+      },
+    );
     return () => {
       isCurrent = false;
     };
@@ -157,7 +175,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
       {isOn ? null : (
         <main className="fj__body">
-          {error ? <InlineAlert variant="error" message={words[error]} /> : null}
+          {error || isMissing ? <InlineAlert variant="error" message={words[error ?? "load_failed"]} /> : null}
           {set ? (
             <JudgeResult key={set.recording.frames.length} set={set} blind={set.side && loaded ? loaded.model.blind[set.side] : []} words={words} />
           ) : (

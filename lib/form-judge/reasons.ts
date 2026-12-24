@@ -30,7 +30,8 @@ const USUAL: Record<MoveId, Partial<Record<Reason, readonly [number, number]>>> 
 
 /** Measured on the body itself, larger is worse. The networks never learned what a refused movement lacks. */
 export function measure(move: MoveId, { steps }: Features): Partial<Record<Reason, number>> {
-  const spot = (joint: number, k: number): Spot => [0, 1, 2].map((c) => steps[(joint * 5 + c) * STEPS + k]) as unknown as Spot;
+  const at = (joint: number, channel: number, k: number) => steps[(joint * 5 + channel) * STEPS + k];
+  const spot = (joint: number, k: number): Spot => [at(joint, 0, k), at(joint, 1, k), at(joint, 2, k)];
   const middle = (left: number, k: number): Spot => {
     const [a, b] = [spot(left, k), spot(left + 1, k)];
     return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
