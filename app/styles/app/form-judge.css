@@ -1,0 +1,252 @@
+/* ---------- Rebuilt form check (trial). The stage and the message come from form-coach.css. ---------- */
+
+.fj {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  padding: max(0.75rem, var(--safe-top)) max(1rem, var(--safe-right)) max(1rem, var(--safe-bottom)) max(1rem, var(--safe-left));
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+/* During a set the bottom navigation would only be hit by accident. */
+.fj[data-live="true"] {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.fj p,
+.fj h2 {
+  margin: 0;
+}
+
+.fj__body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 1.25rem;
+  overflow-y: auto;
+}
+
+.fj__moves {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fj__moves legend {
+  margin-bottom: 0.5rem;
+}
+
+.fj__moves label {
+  position: relative;
+  display: grid;
+  min-height: 3.5rem;
+  place-items: center;
+  padding: 0.5rem;
+  border: 1px solid var(--ink-line-strong);
+  border-radius: var(--r-card);
+  background: var(--ink-2);
+  color: var(--fg-1);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+
+.fj__moves input {
+  position: absolute;
+  opacity: 0;
+}
+
+.fj__moves label:has(input:checked) {
+  border-color: #5eead4;
+  background: rgb(94 234 212 / 0.12);
+}
+
+.fj__moves label:has(input:focus-visible) {
+  outline: 2px solid #5eead4;
+  outline-offset: 2px;
+}
+
+/* Keeps its height while another movement is loaded. */
+.fj__guide {
+  min-height: 15.5rem;
+  flex: none;
+}
+
+.fj__guide .fc-replay {
+  margin: 0;
+}
+
+.fj__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Read from two or three metres away. */
+.fj__count {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 1rem;
+  color: #fff;
+  font-size: clamp(4.5rem, min(24vw, 13vh), 8rem);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0.125rem 1rem rgb(0 0 0 / 0.7);
+}
+
+/* How far the rep is. It turns green where the rep is complete. */
+.fj__bar {
+  --reach: 0;
+  position: absolute;
+  inset-block: 1rem 9rem;
+  inset-inline-end: 0.875rem;
+  width: 0.875rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: rgb(8 6 18 / 0.6);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.18);
+}
+
+.fj__bar i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(to top, #a78bfa, #5eead4 70%, #4ade80 80%);
+  clip-path: inset(calc(100% - min(1, var(--reach)) * 100%) 0 0 round 1rem);
+}
+
+.fj__message {
+  min-height: 7rem;
+  justify-content: center;
+}
+
+.fj__line {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  font-size: clamp(1.5rem, min(7.4vw, 4vh), 2.75rem);
+  font-weight: 700;
+}
+
+.fj__message[data-kind="right"] {
+  background: #0b6b4f;
+}
+
+.fj__message[data-kind="right"] .fj__line {
+  font-size: clamp(2.25rem, min(12vw, 6.5vh), 4rem);
+}
+
+.fj__message[data-kind="fix"] {
+  background: #ffbe50;
+  color: #1c1204;
+}
+
+.fj__message[data-kind="fix"] svg {
+  background: rgb(28 18 4 / 0.14);
+}
+
+.fj__message[data-kind="unseen"] .fj__line,
+.fj__message[data-kind="place"] .fj__line {
+  font-size: clamp(1.25rem, min(6vw, 3.2vh), 2.25rem);
+  font-weight: 600;
+}
+
+.fj__score {
+  color: var(--fg-2);
+  font-size: 1.125rem;
+}
+
+.fj__score b {
+  color: var(--fg-1);
+  font-size: 4rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.fj__score b small {
+  color: var(--fg-3);
+  font-size: 0.5em;
+}
+
+.fj__advice {
+  color: var(--fg-1);
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.fj__advice small {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--fg-2);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.fj__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+}
+
+.fj__pair .fc-replay {
+  margin: 0;
+}
+
+.fj__reps {
+  margin: 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fj__reps li + li {
+  border-top: 1px solid var(--ink-line);
+}
+
+.fj__reps button {
+  display: grid;
+  width: 100%;
+  min-height: 2.75rem;
+  grid-template-columns: 1.5rem 5rem 1fr;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.fj__reps [data-kind="good"] svg {
+  color: #4ade80;
+}
+
+.fj__reps [data-kind="fault"] svg {
+  color: #ffbe50;
+}
+
+.fj__reps button[aria-pressed="true"] span:last-child {
+  color: #ffbe50;
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fj__line {
+    animation: none !important;
+  }
+}

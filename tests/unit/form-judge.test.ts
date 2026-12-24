@@ -1,0 +1,128 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { toFrame, type Frame } from "@/lib/form-coach/frame";
+import type { Model, Verdict } from "@/lib/form-judge/judge";
+import { linesFor } from "@/lib/form-judge/lines";
+import { FAULTS, type MoveId } from "@/lib/form-judge/moves";
+import { createNet } from "@/lib/form-judge/net";
+import { createRecorder } from "@/lib/form-judge/recording";
+import { createSession, placementOf, summarize } from "@/lib/form-judge/session";
+import { createSwings } from "@/lib/form-judge/swings";
+import { wordsFor } from "@/lib/form-judge/text";
+
+const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
+const MOVES = Object.keys(FAULTS) as MoveId[];
+const model = (move: MoveId): Model => read(`lib/form-judge/models/${move}.json`);
+
+const film = read("tests/helpers/form-judge/squat-set.json") as { aspect: number; times: number[]; points: string };
+const numbers = new Int16Array(new Uint8Array(Buffer.from(film.points, "base64")).buffer);
+const frames: Frame[] = film.times.map((t, f) => {
+  const at = (i: number, k: number) => numbers[(f * 33 + i) * 7 + k] / 10_000;
+  const points = (from: number) => Array.from({ length: 33 }, (_, i) => ({ x: at(i, from), y: at(i, from + 1), z: at(i, from + 2), visibility: at(i, 3) }));
+  return toFrame(t, points(0), points(4), film.aspect);
+});
+const play = (move: MoveId, shown: Array<Frame | null> = frames) => {
+  const session = createSession(model(move));
+  shown.forEach((frame, i) => session.push(frame, film.times[i], film.aspect));
+  return session.finish();
+};
+
+describe("form judge: finding reps", () => {
+  const wave = (reps: number, high: number, to = 0) => {
+    const swings = createSwings();
+    const found = [];
+    for (let t = 0; t <= reps * 2000 + 1500; t += 50) {
+      const phase = Math.min(t / 2000, reps);
+      found.push(swings.push(t, to + ((high - to) * (1 - Math.cos(2 * Math.PI * phase))) / 2));
+    }
+    return found.filter((swing) => swing !== null);
+  };
+
+  it("finds every rep once, also half ones", () => {
+    expect(wave(5, 1)).toHaveLength(5);
+    expect(wave(4, 0.45)).toHaveLength(4);
+  });
+
+  it("does not take small movements for reps", () => {
+    expect(wave(5, 0.15)).toHaveLength(0);
+  });
+});
+
+describe("form judge: a recorded set", () => {
+  it("judges each rep and names the mistake", () => {
+    const reps = play("squat");
+    expect(reps.map(({ kind }) => kind)).toEqual(["good", "good", "fault", "good"]);
+    expect(reps[2].faults[0]).toBe("chest_drops");
+  });
+
+  it("does not count squats as another exercise", () => {
+    for (const move of ["curl", "press"] as const) expect(play(move).filter(({ kind }) => kind === "good" || kind === "fault")).toHaveLength(0);
+  });
+
+  it("never calls a rep right that was hidden", () => {
+    const hidden = frames.map((frame) => ({ ...frame, points: frame.points.map((point, i) => (i >= 25 && i <= 32 && frame.t > 1_500 ? { ...point, v: 0.1 } : point)) }));
+    expect(play("squat", hidden).filter(({ kind }) => kind === "good")).toHaveLength(0);
+  });
+
+  it("ends the set when the person is gone, not before the first rep", () => {
+    const session = createSession(model("squat"));
+    frames.forEach((frame, i) => session.push(frame, film.times[i], film.aspect));
+    const end = film.times.at(-1)!;
+    expect(session.push(null, end + 2_000, film.aspect)).toMatchObject({ phase: "running", isLost: true });
+    expect(session.push(null, end + 8_000, film.aspect).phase).toBe("ended");
+    const empty = createSession(model("squat"));
+    expect(empty.push(null, 60_000, film.aspect).phase).toBe("placing");
+  });
+});
+
+describe("form judge: where the person stands", () => {
+  const moved = (by: number): Frame => ({ ...frames[0], points: frames[0].points.map((point) => ({ ...point, y: point.y + by })) });
+
+  it("asks for a step back when the feet are cut off", () => {
+    expect(placementOf("squat", frames[0], film.aspect)).toBe("good");
+    expect(placementOf("squat", moved(-0.4), film.aspect)).toBe("too_close");
+    expect(placementOf("squat", null, film.aspect)).toBe("nobody");
+  });
+
+  it("keeps room for the hands of a press", () => {
+    const top = Math.max(...frames[0].points.map(({ y }) => y));
+    expect(placementOf("press", moved(0.99 - top), film.aspect)).toBe("too_close");
+  });
+});
+
+describe("form judge: result", () => {
+  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, limb: "both", reach: 1, seconds: 2, frames: [] });
+
+  it("does not count unseen reps as right and picks the most frequent mistake", () => {
+    const summary = summarize([rep("good", [], -0.4), rep("good", [], -0.1), rep("unseen"), rep("fault", ["heels_lift"], 0.4), rep("fault", ["knees_cave"], 0.1), rep("fault", ["knees_cave"], 0.2)]);
+    expect(summary).toMatchObject({ reps: 6, good: 2, unseen: 1, faults: [{ id: "knees_cave", reps: 2 }, { id: "heels_lift", reps: 1 }] });
+    expect(summary.best?.worst).toBe(-0.4);
+    expect(summary.worst).toMatchObject({ faults: ["knees_cave"], worst: 0.2 });
+  });
+
+  it("has words, marked parts and a limit for every mistake", () => {
+    for (const move of MOVES) {
+      const { limits, nets } = model(move);
+      for (const fault of FAULTS[move]) {
+        expect(linesFor(fault, "left").length).toBeGreaterThan(0);
+        expect(limits[fault]).toBeGreaterThanOrEqual(0.5);
+        for (const lang of ["tr", "en"]) expect(wordsFor(lang).words.faults[fault].cue).toBeTruthy();
+      }
+      for (const net of nets) expect(net.outputs).toBe(FAULTS[move].length + 1);
+    }
+  });
+
+  it("refuses features of another shape", () => {
+    expect(() => createNet(model("curl").nets[0])({ steps: new Float32Array(3), globals: new Float32Array(6) })).toThrow();
+  });
+
+  it("records joints only, on a clock that starts at zero", () => {
+    const recorder = createRecorder("squat");
+    recorder.push(frames[0], 5_000, 0.75);
+    recorder.push(null, 5_100, 0.75);
+    const recording = recorder.finish([{ ...rep("good"), t: 7_000 }]);
+    expect(recording.frames.map(({ t }) => t)).toEqual([0, 100]);
+    expect(recording.frames[0].points?.[0]).toHaveLength(6);
+    expect(recording.reps[0]).toMatchObject({ from: 0, to: 2_000, kind: "good", isWrong: false });
+  });
+});

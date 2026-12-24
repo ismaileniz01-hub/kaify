@@ -1,0 +1,78 @@
+import type { Frame, Point } from "@/lib/form-coach/frame";
+import { L, midOf, type Build } from "./body";
+import type { Limb } from "./moves";
+import type { Swing } from "./swings";
+
+/** The nose, both ears and every pair that the movements need. */
+const PAIRS = [7, L.shoulder, L.elbow, L.wrist, L.hip, L.knee, L.ankle, L.heel, L.toe];
+const JOINTS = [0, ...PAIRS.flatMap((left) => [left, left + 1])];
+/** The same list with left and right exchanged. */
+const MIRRORED = [0, ...PAIRS.flatMap((left) => [left + 1, left])];
+
+/** Moments per rep: half of them on the way out, half on the way back. */
+export const STEPS = 20;
+/** Per joint three places in space and two in the picture, then the path of the hips in the picture. */
+export const CHANNELS = JOINTS.length * 5 + 2;
+export const GLOBALS = 6;
+
+/** What the model sees of one rep: `steps` is CHANNELS rows of STEPS numbers, `globals` belong to the whole rep. */
+export type Features = { steps: Float32Array; globals: Float32Array };
+
+/** The picture between two others. */
+function between(frames: Frame[], t: number, key: "points" | "world"): Point[] {
+  let i = frames.findIndex((frame) => frame.t >= t);
+  if (i < 0) i = frames.length - 1;
+  const [a, b] = [frames[Math.max(0, i - 1)], frames[i]];
+  const share = b.t > a.t ? Math.min(1, Math.max(0, (t - a.t) / (b.t - a.t))) : 1;
+  return b[key].map((point, k) => ({
+    x: a[key][k].x + (point.x - a[key][k].x) * share,
+    y: a[key][k].y + (point.y - a[key][k].y) * share,
+    z: a[key][k].z + (point.z - a[key][k].z) * share,
+    v: point.v,
+  }));
+}
+
+/**
+ * Describes one rep independent of size, place and speed. In space the person is turned to face the camera, so the
+ * same movement gives the same numbers from every side; the picture itself is added because it is more exact.
+ * The right arm is mirrored, so one model judges both.
+ */
+export function describe(frames: Frame[], swing: Swing, build: Build, limb: Limb): Features {
+  const flip = limb === "right" ? -1 : 1;
+  const joints = limb === "right" ? MIRRORED : JOINTS;
+  const steps = new Float32Array(CHANNELS * STEPS);
+  const half = STEPS / 2;
+  const size = Math.hypot(build.sin, build.cos) || 1;
+  const [sin, cos] = [build.sin / size, build.cos / size];
+  const picture = build.torso * build.scale;
+  const begin = midOf(between(frames, swing.from, "points"), L.hip);
+  for (let k = 0; k < STEPS; k++) {
+    const t = k < half
+      ? swing.from + ((swing.top - swing.from) * k) / (half - 1)
+      : swing.top + ((swing.to - swing.top) * (k - half + 1)) / half;
+    const [points, world] = [between(frames, t, "points"), between(frames, t, "world")];
+    const [hips, centre] = [midOf(points, L.hip), midOf(world, L.hip)];
+    let row = 0;
+    const put = (value: number) => {
+      steps[row * STEPS + k] = value;
+      row += 1;
+    };
+    for (const i of joints) {
+      const [x, z] = [world[i].x - centre.x, world[i].z - centre.z];
+      put((flip * (x * cos + z * sin)) / build.torso);
+      put((world[i].y - centre.y) / build.torso);
+      put((z * cos - x * sin) / build.torso);
+      put((flip * (points[i].x - hips.x)) / picture);
+      put((points[i].y - hips.y) / picture);
+    }
+    put((flip * (hips.x - begin.x)) / picture);
+    put((hips.y - begin.y) / picture);
+  }
+  const seconds = (ms: number) => Math.log(Math.max(0.1, ms / 1000));
+  return {
+    steps,
+    globals: Float32Array.from([
+      flip * sin, cos, seconds(swing.top - swing.from), seconds(swing.to - swing.top), swing.low, swing.high,
+    ]),
+  };
+}

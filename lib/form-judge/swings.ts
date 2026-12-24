@@ -1,0 +1,80 @@
+/** One movement away from the start and back. Times in milliseconds. */
+export type Swing = { from: number; top: number; to: number; low: number; high: number };
+type Sample = { t: number; p: number };
+
+/** A movement from this size on was meant as a rep. Whether it was a good one is judged afterwards. */
+export const ATTEMPT = 0.25;
+/** The way back must cover this share of the way out. */
+const BACK = 0.45;
+/** Back by less than this it may still be going on, so the end is awaited longer. */
+const SURELY_BACK = 0.75;
+/** Within this share of the way the movement counts as "at the start". */
+const NEAR = 0.1;
+const SETTLE_MS = 160;
+const UNSURE_MS = 420;
+/** Rising by this much on the way into the past, the movement before this one has been reached. */
+const EARLIER = 0.12;
+const LONGEST_MS = 15_000;
+const SHORTEST_MS = 350;
+
+/** Cuts a stream of progress values into swings. Knows nothing about bodies. */
+export function createSwings() {
+  let samples: Sample[] = [];
+  let low: Sample | null = null;
+  let high: Sample | null = null;
+  let back: Sample | null = null;
+
+  const finish = (): Swing | null => {
+    const [start, top, end] = [low!, high!, back!];
+    // Back from the top to the nearest low place: the rest before may have been lower still.
+    let least = top;
+    for (const sample of samples.filter((s) => s.t >= start.t && s.t <= top.t).reverse()) {
+      if (sample.p < least.p) least = sample;
+      else if (sample.p > least.p + EARLIER && least.p < (top.p + start.p) / 2) break;
+    }
+    const way = top.p - Math.max(least.p, end.p);
+    const before = samples.filter((s) => s.t >= least.t && s.t <= top.t && s.p <= least.p + NEAR * way).at(-1) ?? least;
+    const after = samples.find((s) => s.t > top.t && s.p <= end.p + NEAR * way) ?? end;
+    samples = samples.filter((s) => s.t >= after.t);
+    low = end;
+    high = back = null;
+    return after.t - before.t < SHORTEST_MS ? null : { from: before.t, top: top.t, to: after.t, low: Math.min(least.p, end.p), high: top.p };
+  };
+
+  return {
+    /** Where the running swing began and how far it went; null between two swings. */
+    current: (): { from: number; high: number; isBack: boolean } | null =>
+      low && high ? { from: low.t, high: high.p, isBack: back !== null } : null,
+    push(t: number, p: number): Swing | null {
+      const now = { t, p };
+      samples.push(now);
+      if (t - samples[0].t > LONGEST_MS) samples = samples.filter((s) => t - s.t <= LONGEST_MS);
+      if (!low) {
+        low = now;
+        return null;
+      }
+      if (!high) {
+        if (p <= low.p) low = now;
+        else if (p - low.p >= ATTEMPT) high = now;
+        return null;
+      }
+      if (p >= high.p) {
+        high = now;
+        back = null;
+        return null;
+      }
+      const way = high.p - low.p;
+      if (high.p - p < BACK * way && !back) return null;
+      if (!back || p < back.p) {
+        // Creeping on at the end of a rep must not delay its result.
+        back = { t: back && back.p - p < 0.012 ? back.t : t, p };
+      }
+      const wait = high.p - back.p >= SURELY_BACK * way ? SETTLE_MS : UNSURE_MS;
+      return t - back.t >= wait || p - back.p >= ATTEMPT / 2 ? finish() : null;
+    },
+    reset() {
+      samples = [];
+      low = high = back = null;
+    },
+  };
+}
