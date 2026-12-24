@@ -20,7 +20,9 @@ They were trained outside this repository on 3D people that do each movement wit
 sides and read by the same pose model. The features come from the code above, so training and app see the same numbers.
 Clips of real people are used only to check.
 The squat model gets no elbows and wrists (their weights are zero): in the lab the hands were always up, so real squats with
-hanging arms were refused as another movement. None of its mistakes needs the arms. A new movement needs its own films, a new `FAULTS` row and a trained model.
+hanging arms were refused as another movement. None of its mistakes needs the arms.
+Curl and shoulder press get no knees and feet for the same reason: sitting or standing must not matter. For a new movement,
+hide every joint that none of its mistakes is about. A new movement needs its own films, a new `FAULTS` row and a trained model.
 
 ## Recording a set
 
