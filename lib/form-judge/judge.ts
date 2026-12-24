@@ -48,8 +48,14 @@ export const sideOf = (sin: number, cos: number): Side => {
 /** Real feet look different from those of the lab, so a lifted heel must also be measured, not only suspected. */
 const HEEL_RISE = 0.02;
 
-/** Both arms finish a rep within this time of each other. */
+/** A finished arm waits this long for the other one, or longer while the other is still on its way. */
 const TOGETHER_MS = 450;
+const LONGEST_WAIT_MS = 1_500;
+/** Two arms that share this much of the shorter swing did one rep. In turns they share almost nothing. */
+const SHARED = 0.5;
+const startOf = ({ t, seconds }: Verdict) => t - seconds * 1000;
+const isOneRep = (a: Verdict, b: Verdict) =>
+  a.limb !== b.limb && Math.min(a.t, b.t) - Math.max(startOf(a), startOf(b)) > SHARED * Math.min(a.seconds, b.seconds) * 1000;
 /** Joints less sure than this in half of the rep were guessed. */
 const SURE = 0.5;
 
@@ -91,7 +97,8 @@ export function createJudge(model: Model) {
 
   /** Two arms that worked at the same time did one rep; the worse one speaks for both. */
   const merge = (a: Verdict, b: Verdict): Verdict => {
-    const order = { fault: 0, good: 1, unseen: 2, other: 3 } as const;
+    // An arm behind the body says nothing: the one that was seen decides.
+    const order = { fault: 0, good: 1, other: 2, unseen: 3 } as const;
     const [main, second] = order[a.kind] <= order[b.kind] ? [a, b] : [b, a];
     return { ...main, limb: "both", faults: [...new Set([...main.faults, ...second.faults])], worst: Math.max(a.worst, b.worst), t: Math.max(a.t, b.t) };
   };
@@ -102,11 +109,13 @@ export function createJudge(model: Model) {
       for (const attempt of watcher.push(raw)) {
         side = sideOf(attempt.build.sin, attempt.build.cos);
         const verdict = judge(attempt);
-        const pair = waiting.findIndex((one) => one.limb !== verdict.limb && verdict.t - one.t < TOGETHER_MS && verdict.t - verdict.seconds * 1000 < one.t);
+        const pair = waiting.findIndex((one) => one.limb !== "both" && isOneRep(one, verdict));
         if (pair >= 0) waiting[pair] = merge(waiting[pair], verdict);
         else waiting.push(verdict);
       }
-      const done = waiting.filter((one) => RULES[move].limbs.length === 1 || one.limb === "both" || raw.t - one.t >= TOGETHER_MS);
+      const isAwaited = (one: Verdict) =>
+        raw.t - one.t < TOGETHER_MS || (raw.t - one.t < LONGEST_WAIT_MS && watcher.since().some((from) => from < one.t - SHARED * one.seconds * 1000));
+      const done = waiting.filter((one) => RULES[move].limbs.length === 1 || one.limb === "both" || !isAwaited(one));
       waiting = waiting.filter((one) => !done.includes(one));
       return done;
     },

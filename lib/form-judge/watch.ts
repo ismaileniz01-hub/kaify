@@ -43,6 +43,8 @@ export function createWatcher(move: MoveId) {
     },
     /** How far each limb is right now. */
     progress: () => progress,
+    /** When each limb began the swing it is in. */
+    since: (): number[] => [...swings.values()].flatMap((counter) => counter.current()?.from ?? []),
     running: () => [...swings.values()].some((counter) => counter.current() !== null),
     frames: () => frames,
     /** The person was lost: what comes next is a new movement. */
