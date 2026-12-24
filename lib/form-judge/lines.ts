@@ -21,6 +21,23 @@ const PARTS: Record<FaultId, Line[]> = {
   forearm_tilts: FOREARM,
   uneven_arms: [...UPPER_ARM, ...FOREARM],
   leans_back: TORSO,
+  hips_sag: [...TORSO, ...THIGH],
+  hips_high: [...TORSO, ...THIGH],
+  no_lockout: [...UPPER_ARM, ...FOREARM],
+  elbows_flare: UPPER_ARM,
+  knees_bend: [...THIGH, ...both([25, 27])],
+  bar_drifts: [...UPPER_ARM, ...FOREARM],
+  hips_not_open: [...TORSO, ...THIGH],
+  torso_rises: TORSO,
+  partial_pull: [...UPPER_ARM, ...FOREARM],
+  too_upright: TORSO,
+  above_shoulder: [...UPPER_ARM, ...FOREARM],
+  elbow_bends: [...UPPER_ARM, ...FOREARM],
+  behind_neck: [...UPPER_ARM, ...FOREARM],
+  feet_far: both([25, 27]),
+  hips_first: [...TORSO, ...THIGH],
+  too_high: [...UPPER_ARM, ...FOREARM],
+  feet_lift: both([25, 27]),
 };
 
 /** Odd point numbers are on the left of the body. */

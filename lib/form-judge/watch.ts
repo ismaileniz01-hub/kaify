@@ -2,7 +2,7 @@ import type { Frame } from "@/lib/form-coach/frame";
 import { createTracker } from "@/lib/form-coach/tracker";
 import { createBuilder, type Build } from "./body";
 import { describe, type Features } from "./features";
-import { heightOf, LIMBS, progressOf, type Limb, type MoveId } from "./moves";
+import { heightOf, progressOf, RULES, type Limb, type MoveId } from "./moves";
 import { createSwings, type Swing } from "./swings";
 
 export type Attempt = { limb: Limb; swing: Swing; features: Features; build: Build };
@@ -17,7 +17,7 @@ const FADE = 0.0004;
 export function createWatcher(move: MoveId) {
   const tracker = createTracker();
   const builder = createBuilder();
-  const swings = new Map(LIMBS[move].map((limb) => [limb, createSwings()]));
+  const swings = new Map(RULES[move].limbs.map((limb) => [limb, createSwings()]));
   let frames: Frame[] = [];
   let most = LEAST;
   let progress: Partial<Record<Limb, number>> = {};
@@ -33,7 +33,7 @@ export function createWatcher(move: MoveId) {
       progress = {};
       for (const [limb, counter] of swings) {
         const height = heightOf(move, limb, frame, build);
-        if (move === "squat") most = Math.min(MOST, Math.max(LEAST, height, most - FADE));
+        if (RULES[move].height === "hips") most = Math.min(MOST, Math.max(LEAST, height, most - FADE));
         const p = progressOf(move, height, most);
         progress[limb] = p;
         const swing = counter.push(frame.t, p);

@@ -14,6 +14,11 @@ const SETTLE_MS = 160;
 const UNSURE_MS = 420;
 /** Rising by this much on the way into the past, the movement before this one has been reached. */
 const EARLIER = 0.12;
+/** Lower than this is before the start: the weights are still being lifted to it, or are already put down. */
+const BEFORE = -0.2;
+/** One end of a rep this much lower than the other means that. The rep then begins or ends at the height of the other end. */
+const LIFTED = 0.35;
+const LEVEL = 0.15;
 const LONGEST_MS = 15_000;
 const SHORTEST_MS = 350;
 
@@ -32,13 +37,17 @@ export function createSwings() {
       if (sample.p < least.p) least = sample;
       else if (sample.p > least.p + EARLIER && least.p < (top.p + start.p) / 2) break;
     }
-    const way = top.p - Math.max(least.p, end.p);
-    const before = samples.filter((s) => s.t >= least.t && s.t <= top.t && s.p <= least.p + NEAR * way).at(-1) ?? least;
-    const after = samples.find((s) => s.t > top.t && s.p <= end.p + NEAR * way) ?? end;
+    const base = Math.max(least.p, end.p);
+    const way = top.p - base;
+    const lowest = Math.min(least.p, end.p);
+    const isLifted = lowest < BEFORE && base - lowest > LIFTED;
+    const [first, last] = isLifted ? [base + LEVEL, base + LEVEL] : [least.p + NEAR * way, end.p + NEAR * way];
+    const before = samples.filter((s) => s.t >= least.t && s.t <= top.t && s.p <= first).at(-1) ?? least;
+    const after = samples.find((s) => s.t > top.t && s.p <= last) ?? end;
     samples = samples.filter((s) => s.t >= after.t);
     low = end;
     high = back = null;
-    return after.t - before.t < SHORTEST_MS ? null : { from: before.t, top: top.t, to: after.t, low: Math.min(least.p, end.p), high: top.p };
+    return after.t - before.t < SHORTEST_MS || top.p < ATTEMPT ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p };
   };
 
   return {
@@ -58,12 +67,19 @@ export function createSwings() {
         else if (p - low.p >= ATTEMPT) high = now;
         return null;
       }
+      if (t - low.t > LONGEST_MS && t - high.t > LONGEST_MS / 2) {
+        // Stopped somewhere on the way: from here on it is a new start.
+        low = now;
+        high = back = null;
+        return null;
+      }
       if (p >= high.p) {
         high = now;
         back = null;
         return null;
       }
-      const way = high.p - low.p;
+      // Weights that hung down before the first rep do not go back there after it.
+      const way = high.p - Math.max(low.p, Math.min(BEFORE, high.p - ATTEMPT));
       if (high.p - p < BACK * way && !back) return null;
       if (!back || p < back.p) {
         // Creeping on at the end of a rep must not delay its result.

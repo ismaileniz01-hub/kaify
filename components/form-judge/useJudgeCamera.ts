@@ -24,7 +24,13 @@ const REST = 1.3;
 const SAME_PICTURE_MS = 120;
 /** The part that was wrong glows this long after the rep. */
 const GLOW_MS = 1_900;
-const START: Record<MoveId, string> = { squat: "gym.barbell_squat", curl: "gym.barbell_curl", press: "gym.dumbbell_shoulder_press" };
+const START: Record<MoveId, string> = {
+  squat: "gym.barbell_squat", curl: "gym.barbell_curl", press: "gym.dumbbell_shoulder_press", pushup: "home.push_ups",
+  rdl: "gym.romanian_deadlift", lunge: "gym.lunge", row: "gym.bent_over_row", raise: "gym.lateral_raise", lat: "gym.lat_pulldown",
+  bench: "gym.bench_press", bridge: "home.glute_bridges", thrust: "gym.hip_thrust", pullup: "gym.pull_up", pushdown: "gym.triceps_pushdown",
+  deadlift: "gym.deadlift", frontraise: "home.front_raise", upright: "gym.upright_row", situp: "gym.decline_sit_up",
+  ohext: "gym.overhead_triceps_extension", legraise: "home.leg_raises", hangraise: "gym.hanging_leg_raise", sidelunge: "home.side_lunges",
+};
 
 export type Finished = { reps: Verdict[]; side: SessionState["side"]; recording: Recording };
 

@@ -1,7 +1,7 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { createJudge, type Model, type Side, type Verdict } from "./judge";
 import { L } from "./body";
-import type { FaultId, MoveId } from "./moves";
+import { RULES, type FaultId, type MoveId } from "./moves";
 
 export type Placement = "nobody" | "too_close" | "too_far" | "good";
 export type SessionState = {
@@ -31,15 +31,12 @@ const GONE_MS = 7_000;
 /** Smaller movements than this are not worth a word. */
 const WORTH = 0.45;
 
-const NEEDED: Record<MoveId, readonly number[]> = {
-  squat: [L.shoulder, L.hip, L.knee, L.ankle],
-  curl: [L.shoulder, L.elbow, L.wrist, L.hip],
-  press: [L.shoulder, L.elbow, L.wrist, L.hip],
-};
 const SURE = 0.5;
 const EDGE = 0.01;
 /** Trunk length in picture heights. */
 const SMALLEST = 0.09;
+/** Trunk length over shoulder width. */
+const WIDE = 1.4;
 /** The hands go up by about this many trunk lengths above the shoulders. */
 const OVERHEAD = 1.05;
 
@@ -48,10 +45,11 @@ export function placementOf(move: MoveId, frame: Frame | null, aspect: number): 
   if (!frame) return "nobody";
   const { points } = frame;
   const isIn = ({ x, y }: Point) => x > EDGE && x < aspect - EDGE && y > EDGE && y < 1 - EDGE;
-  const trunk = Math.max(...[0, 1].map((side) =>
-    Math.hypot(points[L.shoulder + side].x - points[L.hip + side].x, points[L.shoulder + side].y - points[L.hip + side].y)));
+  const length = (a: number, b: number) => Math.hypot(points[a].x - points[b].x, points[a].y - points[b].y);
+  // Bent over towards the camera the trunk looks short, but then the shoulders look wide.
+  const trunk = Math.max(length(L.shoulder, L.hip), length(L.shoulder + 1, L.hip + 1), WIDE * length(L.shoulder, L.shoulder + 1));
   if (trunk < SMALLEST) return "too_far";
-  const halves = [0, 1].map((side) => NEEDED[move].map((i) => points[i + side]));
+  const halves = [0, 1].map((side) => RULES[move].needed.map((i) => points[i + side]));
   if (!halves.some((half) => half.every(isIn))) return "too_close";
   if (move === "press" && Math.max(points[L.shoulder].y, points[L.shoulder + 1].y) + OVERHEAD * trunk > 1) return "too_close";
   return halves.some((half) => half.every(({ v }) => v >= SURE)) ? "good" : "nobody";

@@ -12,7 +12,7 @@ import type { FaultId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
 import { summarize } from "@/lib/form-judge/session";
 import type { Reason } from "@/lib/form-judge/reasons";
-import { reasonWords, type wordsFor } from "@/lib/form-judge/text";
+import { faultWords, reasonWords, type wordsFor } from "@/lib/form-judge/text";
 import type { Finished } from "./useJudgeCamera";
 
 type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
@@ -78,8 +78,8 @@ export function JudgeResult({ set, blind, words }: Props) {
       {main ? (
         <section className="fj__advice">
           <h2 className="ink-label">{words.one_thing}</h2>
-          <p>{words.faults[main.id].cue}</p>
-          <small>{words.faults[main.id].why}</small>
+          <p>{faultWords(words, move, main.id).cue}</p>
+          <small>{faultWords(words, move, main.id).why}</small>
         </section>
       ) : good > 0 ? <p className="fj__advice">{words.all_good}</p> : null}
       {bestTake || worstTake ? (
@@ -90,7 +90,7 @@ export function JudgeResult({ set, blind, words }: Props) {
       ) : null}
       {notCounted}
       {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
-      {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => words.faults[id].name).join(", ") })}</p> : null}
+      {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => faultWords(words, move, id).name).join(", ") })}</p> : null}
       <section>
         <h2 className="ink-label">{words.check}</h2>
         <p>{words.check_why}</p>
@@ -100,7 +100,7 @@ export function JudgeResult({ set, blind, words }: Props) {
               <button type="button" className="touch-44" data-kind={rep.kind} aria-pressed={wrong.has(i)} onClick={() => flip(i)}>
                 {rep.kind === "good" ? <Check size={18} aria-hidden /> : rep.kind === "unseen" ? <EyeOff size={18} aria-hidden /> : <X size={18} aria-hidden />}
                 <span>{fill(words.rep, { n: i + 1 })}</span>
-                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? words.right : rep.kind === "unseen" ? words.unseen : words.faults[rep.faults[0]].name}</span>
+                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? words.right : rep.kind === "unseen" ? words.unseen : faultWords(words, move, rep.faults[0]).name}</span>
               </button>
             </li>
           ))}

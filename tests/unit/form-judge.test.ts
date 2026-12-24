@@ -3,15 +3,14 @@ import { describe, expect, it } from "vitest";
 import { toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
 import type { Model, Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
-import { FAULTS, type MoveId } from "@/lib/form-judge/moves";
+import { FAULTS, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
 import { createNet } from "@/lib/form-judge/net";
 import { createRecorder } from "@/lib/form-judge/recording";
 import { createSession, placementOf, summarize } from "@/lib/form-judge/session";
 import { createSwings } from "@/lib/form-judge/swings";
-import { reasonWords, wordsFor } from "@/lib/form-judge/text";
+import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
 
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
-const MOVES = Object.keys(FAULTS) as MoveId[];
 const model = (move: MoveId): Model => read(`lib/form-judge/models/${move}.json`);
 
 const film = read("tests/helpers/form-judge/squat-set.json") as { aspect: number; times: number[]; points: string };
@@ -43,6 +42,32 @@ describe("form judge: finding reps", () => {
     expect(wave(4, 0.45)).toHaveLength(4);
   });
 
+  it("measures every movement from 0 at its start to 1 at its turn", () => {
+    for (const move of MOVES) {
+      const [start, turn] = RULES[move].way;
+      expect(progressOf(move, start, 1)).toBeCloseTo(0);
+      expect(progressOf(move, turn, 1)).toBeCloseTo(1);
+    }
+  });
+
+  it("starts at the shoulders when the weights were lifted there first and put down at the end", () => {
+    const swings = createSwings();
+    const at = (t: number) => {
+      if (t < 1000) return -1.25;
+      if (t < 1800) return -1.25 + (1.5 * (t - 1000)) / 800;
+      if (t < 3000) return 0.25;
+      if (t < 9000) return 0.15 + (0.8 * (1 - Math.cos((Math.PI * (t - 3000)) / 1000))) / 2;
+      return Math.max(-1.25, 0.15 - (t - 9000) / 500);
+    };
+    const found = [];
+    for (let t = 0; t <= 11_000; t += 50) found.push(swings.push(t, at(t)));
+    const reps = found.filter((swing) => swing !== null);
+    expect(reps).toHaveLength(3);
+    for (const { from, to } of reps) expect(to - from).toBeLessThan(2500);
+    expect(reps[0].from).toBeGreaterThan(2500);
+    expect(reps[2].to).toBeLessThan(9300);
+  });
+
   it("does not take small movements for reps", () => {
     expect(wave(5, 0.15)).toHaveLength(0);
   });
@@ -56,7 +81,7 @@ describe("form judge: a recorded set", () => {
   });
 
   it("does not count squats as another exercise", () => {
-    for (const move of ["curl", "press"] as const) expect(play(move).filter(({ kind }) => kind === "good" || kind === "fault")).toHaveLength(0);
+    for (const move of READY.filter((one) => one !== "squat")) expect(play(move).filter(({ kind }) => kind === "good" || kind === "fault")).toHaveLength(0);
   });
 
   it("counts squats with hanging arms the same", () => {
@@ -89,7 +114,7 @@ describe("form judge: a recorded set", () => {
     for (const lang of ["tr", "en"]) {
       const { words } = wordsFor(lang);
       for (const move of MOVES) {
-        for (const reason of [...FAULTS[move], "feet_apart", "wrong_path"] as const) {
+        for (const reason of [...FAULTS[move], "feet_apart", "feet_together", "wrong_path"] as const) {
           const { name, cue } = reasonWords(words, move, reason);
           expect(name && cue).toBeTruthy();
         }
@@ -122,6 +147,16 @@ describe("form judge: where the person stands", () => {
     expect(placementOf("squat", null, film.aspect)).toBe("nobody");
   });
 
+  it("does not send somebody closer who bends towards the camera", () => {
+    // The hips come up to the shoulders in the picture: the trunk points at the phone.
+    const { points } = frames[0];
+    const by = points[11].y - points[23].y;
+    const middle = (points[11].x + points[12].x) / 2;
+    const width = { 11: 0.09, 12: -0.09 } as Record<number, number>;
+    const bent = { ...frames[0], points: points.map((point, i) => (i >= 23 ? { ...point, y: point.y + by } : i in width ? { ...point, x: middle + width[i] } : point)) };
+    expect(placementOf("rdl", bent, film.aspect)).toBe("good");
+  });
+
   it("keeps room for the hands of a press", () => {
     const top = Math.max(...frames[0].points.map(({ y }) => y));
     expect(placementOf("press", moved(0.99 - top), film.aspect)).toBe("too_close");
@@ -139,15 +174,22 @@ describe("form judge: result", () => {
   });
 
   it("has words, marked parts and a limit for every mistake", () => {
-    for (const move of MOVES) {
+    for (const move of READY) {
       const { limits, nets } = model(move);
       for (const fault of FAULTS[move]) {
         expect(linesFor(fault, "left").length).toBeGreaterThan(0);
         for (const side of ["front", "diagonal", "side", "behind"] as const) expect(limits[side][fault]).toBeGreaterThanOrEqual(0.3);
-        for (const lang of ["tr", "en"]) expect(wordsFor(lang).words.faults[fault].cue).toBeTruthy();
+        for (const lang of ["tr", "en"]) expect(faultWords(wordsFor(lang).words, move, fault).cue).toBeTruthy();
       }
       for (const net of nets) expect(net.outputs).toBe(FAULTS[move].length + 1);
     }
+  });
+
+  it("says what is wrong in the words of the movement", () => {
+    const { words } = wordsFor("en");
+    // In a curl the arm must straighten at the bottom, in a press the hands must come down, in a pulldown reach up.
+    const cues = (["curl", "press", "lat"] as const).map((move) => faultWords(words, move, "no_full_stretch").cue);
+    expect(new Set(cues).size).toBe(3);
   });
 
   it("refuses features of another shape", () => {

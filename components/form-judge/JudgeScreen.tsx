@@ -8,12 +8,11 @@ import { UNTIDY } from "@/components/form-coach/paint-body";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Model } from "@/lib/form-judge/judge";
-import type { MoveId } from "@/lib/form-judge/moves";
-import { reasonWords, wordsFor } from "@/lib/form-judge/text";
+import { READY, type MoveId, type ReadyId } from "@/lib/form-judge/moves";
+import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
 import { JudgeResult } from "./JudgeResult";
 import { useJudgeCamera, type Finished, type Live } from "./useJudgeCamera";
 
-const MOVES: MoveId[] = ["squat", "curl", "press"];
 /** A mistake that stays is said again after this many reps, not every time. */
 const SAY_AGAIN = 3;
 const PLACE_AGAIN_MS = 7_000;
@@ -22,18 +21,23 @@ const LONG = 36;
 
 type Loaded = { model: Model; guide: Take };
 /** The networks are data, so they are fetched as files and never parsed as script. */
-const MODELS: Record<MoveId, URL> = {
+const MODELS: Record<ReadyId, URL> = {
   squat: new URL("../../lib/form-judge/models/squat.json", import.meta.url),
   curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
   press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
+  pushup: new URL("../../lib/form-judge/models/pushup.json", import.meta.url),
+  lunge: new URL("../../lib/form-judge/models/lunge.json", import.meta.url),
+  row: new URL("../../lib/form-judge/models/row.json", import.meta.url),
+  raise: new URL("../../lib/form-judge/models/raise.json", import.meta.url),
+  lat: new URL("../../lib/form-judge/models/lat.json", import.meta.url),
 };
-const loadModel = async (move: MoveId): Promise<Model> => {
+const loadModel = async (move: ReadyId): Promise<Model> => {
   const response = await fetch(MODELS[move]);
   if (!response.ok) throw new Error(`form-judge: model ${response.status}`);
   return (await response.json()) as Model;
 };
 /** The trained judge of a movement and one right rep as a drawing. Loaded when the movement is chosen. */
-const loadMove = async (move: MoveId): Promise<Loaded> => {
+const loadMove = async (move: ReadyId): Promise<Loaded> => {
   const [model, guide] = await Promise.all([loadModel(move), import(`@/lib/form-judge/guides/${move}.json`)]);
   return { model, guide: { issue: null, lines: [], frames: guide.default } as Take };
 };
@@ -44,7 +48,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
   const overlay = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const { voice, muted, toggle } = useCoachVoice(spoken);
-  const [move, setMove] = useState<MoveId>("squat");
+  const [move, setMove] = useState<ReadyId>("squat");
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [isMissing, setIsMissing] = useState(false);
   const [set, setSet] = useState<Finished | null>(null);
@@ -80,7 +84,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
       const [fault] = last.faults;
       const times = said.current.fault === fault ? said.current.times + 1 : 0;
       said.current = { told: live.told, fault, times };
-      const { name: what, cue } = words.faults[fault];
+      const { name: what, cue } = faultWords(words, move, fault);
       // The first time also what was wrong, later only what to do.
       if (times % SAY_AGAIN === 0) voice.current?.correction(times === 0 ? `${what}. ${cue}` : cue, false);
       else voice.current?.rep(live.reps);
@@ -182,7 +186,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
             <>
               <fieldset className="fj__moves">
                 <legend className="ink-label">{words.pick}</legend>
-                {MOVES.map((id) => (
+                {READY.map((id) => (
                   <label key={id} className="touch-44">
                     <input type="radio" name="move" checked={move === id} onChange={() => setMove(id)} />
                     <span>{words.moves[id]}</span>
@@ -229,7 +233,7 @@ function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move
   if (!last) return { kind: "place", line: words.begin };
   if (last.kind === "good") return { kind: "right", line: words.right };
   if (last.kind === "fault") {
-    const { name, cue } = words.faults[last.faults[0]];
+    const { name, cue } = faultWords(words, move, last.faults[0]);
     return { kind: "fix", what: name, line: cue };
   }
   if (last.kind === "unseen" || !last.reason) return { kind: "unseen", line: words.unseen };
