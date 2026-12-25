@@ -33,6 +33,17 @@ export function heelRise({ steps }: Features): number {
   return Math.min(rise(1), rise(4));
 }
 
+/** How far both feet left the floor of the picture during a rep, in trunk lengths. From about 0.1 on they were lifted. */
+export function feetRise({ steps }: Features): number {
+  const first = JOINTS.indexOf(L.ankle);
+  const rise = (side: number) => {
+    const height = (k: number) => steps[((first + side) * 5 + 4) * STEPS + k] + steps[(CHANNELS - 1) * STEPS + k];
+    const rest = [0, 1, STEPS - 2, STEPS - 1].reduce((sum, k) => sum + height(k), 0) / 4;
+    return Math.max(...Array.from({ length: STEPS - 6 }, (_, k) => height(k + 3))) - rest;
+  };
+  return Math.min(rise(0), rise(1));
+}
+
 /** How much of the trunk stands upright when a rep begins: 1 on a chair or on the feet, about 0 on the floor. */
 export function trunkUp({ steps }: Features): number {
   const first = JOINTS.indexOf(L.shoulder);

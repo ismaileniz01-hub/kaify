@@ -1,6 +1,6 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { L } from "./body";
-import { heelRise, trunkUp } from "./features";
+import { feetRise, heelRise, trunkUp } from "./features";
 import { FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
 import { reasonFor, type Reason } from "./reasons";
@@ -47,6 +47,8 @@ export const sideOf = (sin: number, cos: number): Side => {
 
 /** Real feet look different from those of the lab, so a lifted heel must also be measured, not only suspected. */
 const HEEL_RISE = 0.02;
+/** The same for feet that leave the floor in a sit-up: seen from an angle, feet far away look higher. */
+const FEET_RISE = 0.1;
 
 /** A finished arm waits this long for the other one, or longer while the other is still on its way. */
 const TOGETHER_MS = 450;
@@ -89,7 +91,9 @@ export function createJudge(model: Model) {
     const canSeeHeels = wasSeen([L.heel, L.toe], limb, frames);
     const found = FAULTS[move]
       .map((id, i) => ({ id, over: shares[i] - (limits[id] ?? 1) }))
-      .filter(({ id }) => !blind.includes(id) && (id !== "heels_lift" || (canSeeHeels && heelRise(features) > HEEL_RISE)))
+      .filter(({ id }) => !blind.includes(id))
+      .filter(({ id }) => id !== "heels_lift" || (canSeeHeels && heelRise(features) > HEEL_RISE))
+      .filter(({ id }) => id !== "feet_lift" || feetRise(features) > FEET_RISE)
       .sort((a, b) => b.over - a.over);
     const faults = found.filter(({ over }) => over > 0).map(({ id }) => id);
     return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, worst: found[0]?.over ?? 0 };

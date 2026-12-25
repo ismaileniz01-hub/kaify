@@ -63,7 +63,7 @@ type Rule = {
    * shoulders, as a share of the full length. The last four are no heights but
    * distances in space: hand from hand and hand from shoulder in arm lengths, foot from hip and knee from knee in leg lengths.
    */
-  height: "hips" | "trunk" | "legs" | "shins" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
+  height: "hips" | "trunk" | "legs" | "shins" | "overhead" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
   /** That height at the start and at the turn of a complete rep. The hips are measured against the highest they have been. */
   way: readonly [number, number];
   /** Done lying down: at the start the shoulders may be this share of the trunk above the hips. Standing or sitting is about 1. */
@@ -91,7 +91,7 @@ export const RULES: Record<MoveId, Rule> = {
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   upright: { limbs: ["both"], needed: ARM, height: [L.elbow, L.wrist], way: [-0.73, -0.1] },
   situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
-  ohext: { limbs: ["both"], needed: ARM, height: "reach", way: [0.98, 0.6] },
+  ohext: { limbs: ["both"], needed: ARM, height: "overhead", way: [0, 1] },
   legraise: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "legs", way: [0, 0.7], flat: 0.5 },
   hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1] },
   sidelunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.55] },
@@ -122,6 +122,12 @@ export function heightOf(move: MoveId, limb: Limb, { points, world }: Frame, bui
   if (height === "shins") return (midOf(points, L.ankle).y - midOf(points, L.knee).y) / ((build.leg / 2) * build.scale);
   const gap = (a: number, b: number) => Math.hypot(world[a].x - world[b].x, world[a].y - world[b].y, world[a].z - world[b].z);
   if (height === "apart") return gap(L.wrist, L.wrist + 1) / build.arm;
+  // A rope is pulled forward more than up, and hands behind the head are often guessed: neither measure is enough alone.
+  if (height === "overhead") {
+    const high = (midOf(points, L.wrist).y - midOf(points, L.shoulder).y) / (build.arm * build.scale);
+    const reach = (gap(L.shoulder, L.wrist) + gap(L.shoulder + 1, L.wrist + 1)) / 2 / build.arm;
+    return ((2 * (0.95 - high)) / 0.6 + (0.98 - reach) / 0.38) / 3;
+  }
   if (height === "knees") return gap(L.knee, L.knee + 1) / build.leg;
   if (height === "reach") return (gap(L.shoulder, L.wrist) + gap(L.shoulder + 1, L.wrist + 1)) / 2 / build.arm;
   if (height === "stretch") return (gap(L.hip, L.ankle) + gap(L.hip + 1, L.ankle + 1)) / 2 / build.leg;
