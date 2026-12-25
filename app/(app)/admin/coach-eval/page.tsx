@@ -97,7 +97,7 @@ export default function AdminCoachEvalPage() {
           type="button"
           onClick={() => void start()}
           disabled={starting || running || loading}
-          className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold disabled:opacity-50"
+          className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold disabled:opacity-50"
         >
           {running ? t("admin.coach_eval.running") : t("admin.coach_eval.start")}
         </button>

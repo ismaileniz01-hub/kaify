@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import {
-  clearStoredNativeToken,
-  setStoredNativeToken,
-} from "@/lib/push/native-token-store";
+import { clearStoredNativeToken } from "@/lib/push/native-token-store";
+import { onNativeToken, refreshNativePush } from "@/lib/push/native-client";
 import { checkDeviceIntegrity } from "@/lib/native/device-integrity";
 import { navigateAppUrl } from "@/lib/native/deep-links";
 import {
@@ -131,7 +129,7 @@ export function CapacitorShell() {
         const regHandle = await PushNotifications.addListener(
           "registration",
           (ev) => {
-            if (ev.value) setStoredNativeToken(ev.value);
+            if (ev.value) void onNativeToken(ev.value, platform === "ios" ? "ios" : "android");
           },
         );
 
@@ -151,6 +149,8 @@ export function CapacitorShell() {
             navigateAppUrl(url);
           },
         );
+
+        void refreshNativePush().catch(() => {});
 
         const appUrlHandle = await App.addListener("appUrlOpen", (event) => {
           if (event.url) navigateAppUrl(event.url);

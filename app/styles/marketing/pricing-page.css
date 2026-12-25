@@ -686,19 +686,26 @@
   }
 
   /* All three plans fit beside the feature names. */
+  /* Fixed columns: long words in one language must not push Premium off the
+     screen. They break or hyphenate inside their column instead. */
   .pp .pricing-table {
+    table-layout: fixed;
     min-width: 0;
+    hyphens: auto;
+    overflow-wrap: anywhere;
     font-size: 0.78rem;
   }
 
   .pp .pricing-table thead th {
-    padding: 0.9rem 0.35rem;
-    font-size: 0.85rem;
+    padding: 0.9rem 0.15rem;
+    font-size: 0.82rem;
+    letter-spacing: -0.02em;
+    hyphens: none;
   }
 
   .pp .pricing-table thead th:first-child,
   .pp .pricing-table tbody th {
-    width: 36%;
+    width: 34%;
     padding-inline: 0.75rem 0.4rem;
   }
 
@@ -708,11 +715,12 @@
   }
 
   .pp .pricing-table tbody td {
-    padding: 0.75rem 0.3rem;
+    padding: 0.75rem 0.1rem;
   }
 
   .pp-value {
-    font-size: 0.74rem;
+    font-size: 0.7rem;
+    letter-spacing: -0.01em;
   }
 
   .pp .pricing-check,

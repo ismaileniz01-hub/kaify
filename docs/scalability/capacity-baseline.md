@@ -1,10 +1,10 @@
 # Capacity Baseline — Kaify Ai
 
-Last updated: 2026-07-05 · Scalability Faz 1
+Last updated: 2026-12-22
 
 ## Assumptions
 
-- **Region:** eu-central-1 (Supabase + Vercel)
+- **Region:** eu-central-1 (Supabase); app on Railway
 - **Peak DAU:** 10% of registered (1k DAU at 10k users)
 - **Peak concurrent:** ~10% of DAU (~100–500)
 - **AI usage:** ~5 chat turns / active user / day; ~1 vision analysis / week
@@ -55,7 +55,7 @@ Last updated: 2026-07-05 · Scalability Faz 1
 1. **Leaderboard avatar signing** — N signed URLs per request (Faz 2: batch)
 2. **Home AI copy** — mitigated by daily cache in `user_coaching_state`
 3. **Supabase connection count** — use Supavisor pooler at 25k+ (Faz 3)
-4. **Vercel cold starts** — keep handlers warm via traffic; cron every 15m self-recovery
+4. **One Node process** — Railway runs a single always-on instance (no cold starts); add replicas before CPU stays above 70%
 
 ## Load test plan (Faz 3+)
 

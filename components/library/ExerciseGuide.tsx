@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { isRtlLang, useLang } from "@/lib/lang-context";
+import { isRtlLang } from "@/lib/i18n/rtl";
+import { useLang } from "@/lib/lang-context";
 import type { Instruction } from "@/lib/form-coach/instruction";
 import type { LoadedText, RuleId } from "@/lib/form-coach/load-text";
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { GuestReason } from "@/lib/session/session-gate";
 import type { UserProfile } from "@/lib/user";
 import type { ProfileDTO } from "@/lib/types/domain.types";
 import type { CheckInDTO } from "@/lib/types/domain.types";
@@ -12,7 +13,8 @@ import type { KaiStateDTO } from "@/lib/services/kai-state.service";
 export type SessionAuthValue = {
   isLoading: boolean;
   isAuthenticated: boolean;
-  isPreviewMode: boolean;
+  /** Set once it is certain nobody is signed in here; null while unknown. */
+  guestReason: GuestReason | null;
   isAdmin: boolean;
   sessionError: boolean;
   clearSessionError: () => void;

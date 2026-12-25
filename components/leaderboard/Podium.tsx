@@ -4,12 +4,12 @@ import type { CSSProperties } from "react";
 import { Crown, Flame, Users } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { Figure } from "@/components/app-ui/Figure";
+import { localizedCountryName } from "@/lib/country-names";
 import { formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 
 export type PodiumEntry = {
   countryCode: string;
-  countryName: string;
   flagCode: string;
   totalStreak: number;
   userCount: number;
@@ -43,6 +43,7 @@ export function Podium({
           const entry = top[index];
           const rank = index + 1;
           const isUser = entry.countryCode === userCountry;
+          const name = localizedCountryName(entry.countryCode, lang);
           return (
             <li
               key={entry.countryCode}
@@ -50,7 +51,7 @@ export function Podium({
               data-rank={rank}
               data-user={isUser || undefined}
               style={{ "--rise": RISE_ORDER[rank] } as CSSProperties}
-              aria-label={`#${rank} ${entry.countryName}`}
+              aria-label={`#${rank} ${name}`}
             >
               {rank === 1 ? <span className="lr-podium__beam" aria-hidden /> : null}
               <div className="lr-podium__flag" aria-hidden>
@@ -60,7 +61,7 @@ export function Podium({
                 </span>
               </div>
               <p className="lr-podium__name">
-                {entry.countryName}
+                {name}
                 {isUser ? <span className="lr-row__you">{t("leaderboard.you")}</span> : null}
               </p>
               <p className="lr-podium__streak">

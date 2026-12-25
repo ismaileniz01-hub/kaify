@@ -10,6 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // HealthKit background delivery relaunches the app here; the step
         // observer must be registered before this returns.
         HealthBackgroundSync.shared.startIfConfigured()
+        CrashReporter.shared.start()
         return true
     }
 
@@ -28,7 +29,18 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
-        // Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
+        // Every push sets the badge to 1; opening the app clears it.
+        application.applicationIconBadgeNumber = 0
+    }
+
+    // The push plugin listens for these two notifications. Without them it
+    // never learns the device token and "Turn on notifications" times out.
+    func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
+        NotificationCenter.default.post(name: .capacitorDidRegisterForRemoteNotifications, object: deviceToken)
+    }
+
+    func application(_ application: UIApplication, didFailToRegisterForRemoteNotificationsWithError error: Error) {
+        NotificationCenter.default.post(name: .capacitorDidFailToRegisterForRemoteNotifications, object: error)
     }
 
     func applicationWillTerminate(_ application: UIApplication) {

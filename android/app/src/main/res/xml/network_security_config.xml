@@ -27,7 +27,7 @@
 
     <!--
     <domain-config cleartextTrafficPermitted="false">
-        <domain includeSubdomains="true">kaify.org</domain>
+        <domain includeSubdomains="true">kaifyai.org</domain>
         <pin-set expiration="2027-06-01">
             <pin digest="SHA-256">REPLACE_WITH_LEAF_OR_INTERMEDIATE_PIN=</pin>
             <pin digest="SHA-256">REPLACE_WITH_BACKUP_PIN=</pin>

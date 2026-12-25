@@ -14,7 +14,7 @@ Production: **https://kaifyai.org**
 | Database / Auth | Supabase (Postgres, RLS). Sign-in: email code, email + password, Apple, Google; TOTP is optional |
 | Scheduled jobs | Supabase `pg_cron` (Railway has no cron) |
 | Cache / rate limit | Upstash Redis |
-| AI | DeepSeek (chat), Gemini (vision, fallback), with quotas and circuit breakers |
+| AI | Claude Haiku 5.5 (chat), Gemini (photos), with quotas and circuit breakers |
 | Billing | Creem (merchant of record) |
 | Mobile | Capacitor (iOS / Android) |
 | Observability | Sentry, structured logs with request ids |

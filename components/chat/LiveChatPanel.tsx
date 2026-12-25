@@ -15,6 +15,7 @@ import { CoachStarterChips } from "@/components/chat/CoachStarterChips";
 import { PhotoAnalyzeConsentModal } from "@/components/consent/PhotoAnalyzeConsentModal";
 import { ImagePickerModal } from "@/components/ImagePickerModal";
 import { useLang } from "@/lib/lang-context";
+import { useEscapeClose } from "@/hooks/useEscapeClose";
 import { useKai } from "@/lib/kai-context";
 import { useSession } from "@/lib/session-context";
 import { ChatComposer } from "@/components/chat/ChatComposer";
@@ -155,6 +156,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openMenuId]);
+  useEscapeClose(openMenuId !== null, () => setOpenMenuId(null));
 
   useEffect(() => {
     let cancelled = false;

@@ -61,11 +61,7 @@ body:has(.landing-site) {
 }
 
 html[data-cookie-banner="open"] .landing-site {
-  padding-bottom: 7rem;
-}
-
-html[data-cookie-banner="open"] .phone-shell {
-  padding-bottom: 7rem;
+  padding-bottom: var(--cookie-banner-h, 7rem);
 }
 
 html:has(.landing-site) {

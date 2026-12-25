@@ -1,6 +1,8 @@
 import { defineRouteRaw } from "@/lib/api/route-handler";
 import { ApiError } from "@/lib/api/errors";
+import { enforcePasswordTargetRateLimit } from "@/lib/api/rate-guard";
 import { fail, ok } from "@/lib/api/response";
+import { getClientIP, hashEmail } from "@/lib/api-security";
 import { createRouteHandlerSupabase } from "@/lib/supabase/route-handler";
 import { SupabaseEnvError } from "@/lib/supabase/env";
 import { passwordLoginSchema } from "@/lib/validations/auth-otp.schema";
@@ -15,7 +17,7 @@ export const runtime = "nodejs";
  * route is rate-limited and does not use reCAPTCHA so native WebViews work.
  */
 export const POST = defineRouteRaw(
-  { route: "POST /api/auth/password", auth: "none", publicRateLimit: "otp_verify" },
+  { route: "POST /api/auth/password", auth: "none", publicRateLimit: "password_login" },
   async ({ request }) => {
     const body = await request.json().catch(() => null);
     const parsed = passwordLoginSchema.safeParse(body);
@@ -23,6 +25,16 @@ export const POST = defineRouteRaw(
       return fail(
         new ApiError("VALIDATION_ERROR", "Invalid email or password.", parsed.error.issues),
       );
+    }
+
+    try {
+      await enforcePasswordTargetRateLimit(
+        await hashEmail(parsed.data.email),
+        getClientIP(request),
+      );
+    } catch (error) {
+      if (error instanceof ApiError) return fail(error);
+      throw error;
     }
 
     try {

@@ -260,3 +260,22 @@ export function getCountryName(code: string): string {
   const key = code.trim().toLowerCase();
   return COUNTRY_NAMES[key] ?? key.toUpperCase();
 }
+
+const regionNames = new Map<string, Intl.DisplayNames | null>();
+
+/** The country in the reader's language; the English list when unknown there. */
+export function localizedCountryName(code: string, lang: string): string {
+  const region = code.trim().toUpperCase();
+  if (!regionNames.has(lang)) {
+    try {
+      regionNames.set(lang, new Intl.DisplayNames([lang], { type: "region", fallback: "none" }));
+    } catch {
+      regionNames.set(lang, null);
+    }
+  }
+  try {
+    return regionNames.get(lang)?.of(region) ?? getCountryName(code);
+  } catch {
+    return getCountryName(code);
+  }
+}

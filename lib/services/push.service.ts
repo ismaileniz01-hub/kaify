@@ -3,15 +3,16 @@ import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import { logger } from "@/lib/logger";
 import { isPushConfigured, webpush } from "@/lib/push/vapid";
+import { isApnsConfigured, isApnsDeviceToken, sendApnsMessage } from "@/lib/push/apns";
 import { isFcmConfigured, sendFcmMessage } from "@/lib/push/fcm";
 import { renderPushCopy } from "@/lib/push/messages";
 import { visualFor } from "@/lib/notifications/config";
 import type { CreateNotificationInput } from "@/lib/services/notifications.service";
 
 /**
- * Push delivery — Web Push (PWA) + Native (Capacitor / FCM).
+ * Push delivery — Web Push (PWA) + Native (Android: FCM, iPhone: APNs).
  *
- * Web subscriptions live in push_subscriptions; native FCM tokens in
+ * Web subscriptions live in push_subscriptions; native device tokens in
  * native_push_tokens. pushNotification() fans out to both channels.
  */
 
@@ -197,7 +198,7 @@ async function sendNativePushToUser(
   userId: string,
   payload: PushPayload,
 ): Promise<number> {
-  if (!isFcmConfigured()) return 0;
+  if (!isFcmConfigured() && !isApnsConfigured()) return 0;
 
   const admin = createAdminSupabaseClient();
   const { data: tokens, error } = await admin
@@ -212,7 +213,9 @@ async function sendNativePushToUser(
 
   await Promise.all(
     tokens.map(async (row) => {
-      const result = await sendFcmMessage(row.token, payload);
+      const result = isApnsDeviceToken(row.token)
+        ? await sendApnsMessage(row.token, payload)
+        : await sendFcmMessage(row.token, payload);
       if (result.ok) delivered += 1;
       else if (result.invalidToken) stale.push(row.token);
     }),
@@ -274,7 +277,7 @@ export async function pushNotification(
     icon: visual.avatar,
   };
 
-  if (!isPushConfigured() && !isFcmConfigured()) return;
+  if (!isPushConfigured() && !isFcmConfigured() && !isApnsConfigured()) return;
 
   await sendPushToUser(input.userId, payload).catch((err) => {
     logger.warn("pushNotification failed", {

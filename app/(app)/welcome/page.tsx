@@ -26,8 +26,7 @@ import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
 import { applyPerfTier } from "@/lib/perf-tier";
 import { homePaintIsFromToday } from "@/lib/session/home-paint-cache";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
-import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
-import { InlineAlert } from "@/components/InlineAlert";
+import { captureReferralFromUrl } from "@/lib/referral";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { hapticSelection } from "@/lib/native/haptics";
 import { FirstTaskChecklist } from "@/components/welcome/FirstTaskChecklist";
@@ -38,11 +37,6 @@ import {
   HEALTH_STEPS_SYNCED_EVENT,
   syncNativeHealthSteps,
 } from "@/lib/native/health-steps";
-import { hasNativeHandoffClient } from "@/lib/native/native-entry-boot";
-import {
-  looksLikeNativeWebView,
-  returnToNativeLoginShell,
-} from "@/lib/native/sign-out-native";
 
 const ProfileModal = dynamic(
   () =>
@@ -66,7 +60,6 @@ const PendingGiftCard = dynamic(
 function WelcomeContent() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [goalsOpen, setGoalsOpen] = useState(false);
-  const [pendingReferral, setPendingReferral] = useState<string | null>(null);
   const [nativeHandoff, setNativeHandoff] = useState(false);
   const [todaySteps, setTodaySteps] = useState<number | null>(null);
   const { t, setLang, lang } = useLang();
@@ -76,14 +69,10 @@ function WelcomeContent() {
     home,
     gemBalance,
     streak,
-    isPreviewMode,
     updateProfile,
     profile,
     isAuthenticated,
     isLoading,
-    sessionError,
-    clearSessionError,
-    refreshSession,
     refreshHome,
     checkIn,
   } = useSession();
@@ -104,8 +93,7 @@ function WelcomeContent() {
     if (params.get("goals") === "1") {
       setGoalsOpen(true);
     }
-    const code = captureReferralFromUrl(params);
-    setPendingReferral(code ?? getPendingReferral());
+    captureReferralFromUrl(params);
   }, []);
 
   useEffect(() => {
@@ -127,17 +115,6 @@ function WelcomeContent() {
     const match = LANG_OPTIONS.find((opt) => opt.code === base);
     if (match) setLang(match.code);
   }, [isAuthenticated, profile?.locale, setLang]);
-
-  useEffect(() => {
-    if (isLoading) return;
-    if (isAuthenticated) return;
-    // Transient /api/session failures must not kick a fresh OTP handoff to login.
-    if (sessionError) return;
-    if (nativeHandoff || hasNativeHandoffClient()) return;
-    if (looksLikeNativeWebView()) {
-      void returnToNativeLoginShell();
-    }
-  }, [isLoading, isAuthenticated, nativeHandoff, sessionError]);
 
   useEffect(() => {
     // /api/session already returns home. Starting /api/home while that
@@ -323,35 +300,6 @@ function WelcomeContent() {
       ) : null}
       <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
         <HomeHero greeting={greeting} quote={home?.motivation?.trim() || t("welcome.subtitle")}>
-          {isPreviewMode &&
-            !isLoading &&
-            !nativeHandoff &&
-            !hasNativeHandoffClient() && (
-            <div className="hm-intro__notice">
-              <p className="ink-meta">{t("welcome.preview_mode")}</p>
-              <Link href="/login" className="ink-button">
-                {t("welcome.sign_in_cta")}
-              </Link>
-            </div>
-          )}
-          {sessionError && !isAuthenticated && (
-            <InlineAlert
-              variant="error"
-              className="mt-3"
-              message={t("session.error")}
-              onRetry={() => {
-                clearSessionError();
-                void refreshSession();
-              }}
-            />
-          )}
-          {!isAuthenticated && pendingReferral && (
-            <InlineAlert
-              variant="info"
-              className="mt-3"
-              message={t("referral.welcome_banner", { code: pendingReferral })}
-            />
-          )}
         </HomeHero>
 
         {isAuthenticated && <PendingGiftCard />}

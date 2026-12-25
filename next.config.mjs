@@ -1,4 +1,5 @@
 import { withSentryConfig } from "@sentry/nextjs";
+import { marketingRewrites } from "./lib/i18n/marketing-rewrites.mjs";
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
@@ -115,7 +116,10 @@ const nextConfig = {
   },
   // K-134: browsers ask for /favicon.ico on their own; it was a 404.
   async rewrites() {
-    return [{ source: "/favicon.ico", destination: "/favicon-32.png" }];
+    return {
+      beforeFiles: marketingRewrites(),
+      afterFiles: [{ source: "/favicon.ico", destination: "/favicon-32.png" }],
+    };
   },
   serverExternalPackages: ["@upstash/redis", "firebase-admin"],
 };

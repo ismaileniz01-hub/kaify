@@ -5,6 +5,8 @@ export async function register() {
     await import("./sentry.server.config");
     const { validateEnvAtBoot } = await import("./lib/startup/validate-env");
     validateEnvAtBoot();
+    const { alertIfFieldEncryptionOff } = await import("./lib/startup/encryption-alert");
+    await alertIfFieldEncryptionOff();
   }
 
   if (process.env.NEXT_RUNTIME === "edge") {

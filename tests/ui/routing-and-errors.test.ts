@@ -62,7 +62,7 @@ describe("rate-limited pages are readable (K-131)", () => {
   it("answers page loads with an HTML 429 and keeps JSON for the API", () => {
     const middleware = read("middleware.ts");
     expect(middleware).toMatch(/if \(pathname\.startsWith\("\/api\/"\)\) return false;/);
-    expect(middleware).toMatch(/if \(wantsHtml\(request, pathname\)\) \{\s+return new NextResponse\(RATE_LIMITED_HTML, \{\s+status: 429,/);
+    expect(middleware).toMatch(/if \(wantsHtml\(request, pathname\)\) \{\s+return new NextResponse\(rateLimitedHtml\([^{]+\{\s+status: 429,/);
     expect(middleware).toMatch(/"Content-Type": "text\/html; charset=utf-8"/);
   });
 });

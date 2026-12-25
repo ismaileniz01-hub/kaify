@@ -7,7 +7,7 @@ Last updated: 2026-07-05 · Score target track: **65 → 72 → 80 → 88 → 92
 ```mermaid
 flowchart TB
   Client[Web / Capacitor App]
-  Edge[Vercel Edge + middleware]
+  Edge[Railway edge + Next.js middleware]
   API[Next.js API Routes defineRoute]
   SVC[Service Layer lib/services]
   DOM[Domain Facades lib/domains]

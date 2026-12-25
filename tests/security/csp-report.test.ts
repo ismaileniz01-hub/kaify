@@ -13,7 +13,7 @@ describe("CSP report sanitizer", () => {
     const parsed = parseCspReportBody(
       JSON.stringify({
         "csp-report": {
-          "document-uri": "https://kaify.org/welcome?token=supersecret&ok=1",
+          "document-uri": "https://kaifyai.org/welcome?token=supersecret&ok=1",
           "blocked-uri": "https://evil.example/x?email=a@b.com",
           "effective-directive": "script-src",
           disposition: "enforce",
@@ -33,7 +33,7 @@ describe("CSP report sanitizer", () => {
       {
         type: "csp-violation",
         body: {
-          documentURL: "https://kaify.org/",
+          documentURL: "https://kaifyai.org/",
           blockedURL: "inline",
           effectiveDirective: "style-src",
         },
@@ -49,7 +49,7 @@ describe("CSP report sanitizer", () => {
 
   it("rejects oversized bodies", () => {
     const huge = JSON.stringify({
-      "csp-report": { "document-uri": "https://kaify.org/", "effective-directive": "x".repeat(CSP_REPORT_MAX_BYTES) },
+      "csp-report": { "document-uri": "https://kaifyai.org/", "effective-directive": "x".repeat(CSP_REPORT_MAX_BYTES) },
     });
     expect(parseCspReportBody(huge)).toEqual({ ok: false, reason: "oversized" });
   });
@@ -57,7 +57,7 @@ describe("CSP report sanitizer", () => {
   it("does not keep raw document sample / injection payloads", () => {
     const report = sanitizeCspReport({
       "csp-report": {
-        "document-uri": "https://kaify.org/",
+        "document-uri": "https://kaifyai.org/",
         "effective-directive": "script-src",
         sample: "<script>alert(1)</script>",
       },
@@ -66,7 +66,7 @@ describe("CSP report sanitizer", () => {
   });
 
   it("redacts sensitive query keys in URLs", () => {
-    expect(redactReportUrl("https://kaify.org/cb?code=abc&x=1")).toContain("[redacted]");
+    expect(redactReportUrl("https://kaifyai.org/cb?code=abc&x=1")).toContain("[redacted]");
   });
 });
 

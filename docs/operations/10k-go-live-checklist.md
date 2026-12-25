@@ -6,7 +6,7 @@ Do these in order. Code in PR #17 is not enough without the ops steps.
 
 1. [ ] Disconnect or ignore Netlify project `kaifyai` on the GitHub repo (it fails every PR and is not the production host).
 2. [ ] Merge [PR #17](https://github.com/ismaileniz01-hub/kaify/pull/17) (includes security tip from #16 — close #16 after).
-3. [ ] Confirm Vercel project `kaify` / `kaify-main` deploys green on `main`.
+3. [ ] Confirm the Railway production service deploys green from `main`.
 
 ## B. Database
 
@@ -26,7 +26,7 @@ Do these in order. Code in PR #17 is not enough without the ops steps.
 
 ## C. Frequent crons (required on Hobby)
 
-Vercel Hobby cannot run sub-daily crons. Production freshness needs pg_cron:
+Railway runs no cron jobs from this repo. Production schedules live in pg_cron:
 
 1. [ ] Edit and run [`pg-cron-frequent-schedules.sql`](./pg-cron-frequent-schedules.sql)
    - replace `__APP_BASE_URL__` and `__CRON_SECRET__`
@@ -36,7 +36,7 @@ Vercel Hobby cannot run sub-daily crons. Production freshness needs pg_cron:
    ```
 3. [ ] After ~15–30 minutes, confirm `cron_job_runs` shows `leaderboard-snapshot` / `outbox` ok.
 
-## D. Env (Vercel production)
+## D. Env (Railway production)
 
 | Var | Suggested |
 |-----|-----------|

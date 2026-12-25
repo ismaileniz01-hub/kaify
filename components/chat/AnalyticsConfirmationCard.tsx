@@ -161,7 +161,7 @@ export function AnalyticsConfirmationCard({
                 ? act(lastTry.action, lastTry.edit)
                 : act("confirm"))
             }
-            className="flex-1 rounded-lg bg-emerald-600/80 py-2 text-xs font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-lg bg-emerald-700 py-2 text-xs font-semibold text-white disabled:opacity-50"
           >
             {retrying ? t("common.retry") : t("analytics.confirm.yes")}
           </button>

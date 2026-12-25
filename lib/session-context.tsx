@@ -26,8 +26,7 @@ import {
 } from "@/lib/api/client";
 import { profileDtoToUserProfile, userProfileToUpdateInput } from "@/lib/profile-mapper";
 import {
-  DEMO_USER_PROFILE,
-  DEMO_USER_NAME,
+  EMPTY_USER_PROFILE,
   type UserProfile,
 } from "@/lib/user";
 import type { ProfileDTO } from "@/lib/types/domain.types";
@@ -44,6 +43,7 @@ import { hasBrowserAuthCookie } from "@/lib/auth/browser-auth-hint";
 import { alreadyCheckedInOnLocalDay } from "@/lib/check-in-gate";
 import { deviceTimezone, timezoneToSync } from "@/lib/timezone-sync";
 import { returnToNativeLoginShell } from "@/lib/native/sign-out-native";
+import type { GuestReason } from "@/lib/session/session-gate";
 import {
   clearCachedDisplayName,
   nameFromAccessToken,
@@ -102,9 +102,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const [hasHydrated, setHasHydrated] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isPreviewMode, setIsPreviewMode] = useState(false);
+  const [guestReason, setGuestReason] = useState<GuestReason | null>(null);
   const [profile, setProfile] = useState<ProfileDTO | null>(null);
-  const [userProfile, setUserProfile] = useState<UserProfile>(DEMO_USER_PROFILE);
+  const [userProfile, setUserProfile] = useState<UserProfile>(EMPTY_USER_PROFILE);
   const [gemBalance, setGemBalance] = useState<GemBalanceDTO>(DEFAULT_GEMS);
   const [streak, setStreak] = useState<StreakStatusDTO>(DEFAULT_STREAK);
   const [home, setHome] = useState<HomeDTO | null>(null);
@@ -120,12 +120,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 
   const clearSessionError = useCallback(() => setSessionError(false), []);
 
-  const applyGuestState = useCallback(() => {
+  const applyGuestState = useCallback((reason: GuestReason = "no_session") => {
     clearHomePaint();
     setIsAuthenticated(false);
-    setIsPreviewMode(true);
+    setGuestReason(reason);
     setProfile(null);
-    setUserProfile(DEMO_USER_PROFILE);
+    setUserProfile(EMPTY_USER_PROFILE);
     setGemBalance(DEFAULT_GEMS);
     setStreak(DEFAULT_STREAK);
     setHome(null);
@@ -140,10 +140,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     const nativeShell = hasNativeHandoffClient();
     const hasHydrated = hasHydratedRef.current;
     const isAuthenticated = isAuthenticatedRef.current;
-    const isBackgroundRefresh = nativeShell || (hasHydrated && isAuthenticated);
-    if (!isBackgroundRefresh) {
+    // A refresh behind a member's screen stays quiet; without a member on
+    // screen (first load, or retry after a failure) the screens must wait.
+    if (!isAuthenticated || (!nativeShell && !hasHydrated)) {
       setIsLoading(true);
     }
+    setGuestReason(null);
     setSessionError(false);
 
     const loadBundle = async () => apiGet<SessionBundleDTO>("/api/session");
@@ -173,7 +175,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setUserProfile((prev) =>
           prev.name === cachedName ? prev : { ...prev, name: cachedName },
         );
-        setIsPreviewMode(false);
+        setGuestReason(null);
       }
 
       // Cookie establish is a second round trip. The session call already
@@ -192,7 +194,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
           .then((early) => {
             if (!early.displayName) return;
             setIsAuthenticated(true);
-            setIsPreviewMode(false);
+            setGuestReason(null);
             setProfile(early);
             setUserProfile(profileDtoToUserProfile(early));
             writeCachedDisplayName(early.displayName);
@@ -224,7 +226,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         }
       }
       setIsAuthenticated(true);
-      setIsPreviewMode(false);
+      setGuestReason(null);
       setProfile(bundle.profile);
       setIsAdmin(bundle.isAdmin);
       setUserProfile(profileDtoToUserProfile(bundle.profile));
@@ -289,7 +291,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       });
     } catch (error) {
       if (error instanceof ApiClientError && error.code === "UNAUTHORIZED") {
-        // Native WebView goes straight back to the login shell; never render guest "Joe" Home.
+        // Native WebView goes straight back to the login shell; SessionGate sends the web to sign-in.
         clearNativeEntryTokens();
         nativeCookiesEstablishedRef.current = false;
         redirectingToShell = await returnToNativeLoginShell();
@@ -308,7 +310,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const signOut = useCallback(async () => {
     const result = await signOutUser();
     clearCachedDisplayName();
-    applyGuestState();
+    applyGuestState("signed_out");
     setIsLoading(false);
     setHasHydrated(true);
     return result.ok;
@@ -319,7 +321,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       const paint = readHomePaint();
       if (!paint) return;
       setIsAuthenticated(true);
-      setIsPreviewMode(false);
+      setGuestReason(null);
       setProfile(paint.profile);
       setUserProfile(profileDtoToUserProfile(paint.profile));
       setGemBalance(paint.gems);
@@ -399,7 +401,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") {
         clearAuthLocalState();
-        applyGuestState();
+        applyGuestState("signed_out");
         return;
       }
       if (event === "SIGNED_IN") {
@@ -436,7 +438,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         return;
       }
       if (!settled) {
-        // Cookie is httpOnly, or getSession is still locked. Do not paint Joe.
+        // Cookie is httpOnly, or getSession is still locked. Ask the server.
         void refreshSession();
         return;
       }
@@ -528,7 +530,6 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       readCachedDisplayName() || nameFromAccessToken(readNativeEntryAccessToken());
     if (immediate) return immediate;
     if (isLoading || hasNativeHandoffClient()) return "";
-    if (!isAuthenticated) return DEMO_USER_NAME;
     return home?.displayName ?? "";
   }, [isAuthenticated, isLoading, profile, home]);
 
@@ -536,7 +537,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     () => ({
       isLoading,
       isAuthenticated,
-      isPreviewMode,
+      guestReason,
       isAdmin,
       sessionError,
       clearSessionError,
@@ -546,7 +547,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     [
       isLoading,
       isAuthenticated,
-      isPreviewMode,
+      guestReason,
       isAdmin,
       sessionError,
       clearSessionError,

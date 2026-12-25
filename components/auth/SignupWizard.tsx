@@ -705,7 +705,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
 
         <ScrollReveal delay={100} className="mx-auto mt-8 max-w-md">
           <div
-            className="signup-wizard-progress-sticky"
             role="progressbar"
             aria-valuemin={1}
             aria-valuemax={progressTotal}
@@ -721,12 +720,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
                 style={{ width: `${progressPct}%` }}
               />
             </div>
-            <p className="mt-2 text-center text-xs text-zinc-500">
-              {t("signup.wizard.progress", {
-                current: String(stepIndex + 1),
-                total: String(progressTotal),
-              })}
-            </p>
           </div>
         </ScrollReveal>
 
