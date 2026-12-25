@@ -3,15 +3,16 @@ import { describe, expect, it } from "vitest";
 import { toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
 import { createCoach } from "@/lib/form-judge/coach";
 import { createHalves } from "@/lib/form-judge/halves";
-import { bentArms, viewOf, type Model, type Verdict } from "@/lib/form-judge/judge";
-import { CHANNELS, STEPS } from "@/lib/form-judge/features";
+import { bentArms, viewOf, wasLost, type Model, type Verdict } from "@/lib/form-judge/judge";
+import { CHANNELS, hipsLead, STEPS } from "@/lib/form-judge/features";
 import { armsStraight, measure, MEASURES } from "@/lib/form-judge/measures";
 import { linesFor } from "@/lib/form-judge/lines";
-import { FAULTS, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
+import { EXTRAS, FAULTS, faultsOf, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
 import { createNet } from "@/lib/form-judge/net";
 import { createRecorder } from "@/lib/form-judge/recording";
 import { createSession, placementOf, summarize } from "@/lib/form-judge/session";
 import { createSwings } from "@/lib/form-judge/swings";
+import { dropOf } from "@/lib/form-judge/tempo";
 import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
 
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
@@ -179,14 +180,53 @@ describe("form judge: result", () => {
 
   it("has words, marked parts and a limit for every mistake", () => {
     for (const move of READY) {
-      const { limits, nets } = model(move);
-      for (const fault of FAULTS[move]) {
-        expect(linesFor(move, fault, "left").length).toBeGreaterThan(0);
-        for (const side of ["front", "diagonal", "side", "behind"] as const) expect(limits[side][fault]).toBeGreaterThanOrEqual(0.3);
-        for (const lang of ["tr", "en"]) expect(faultWords(wordsFor(lang).words, move, fault).cue).toBeTruthy();
+      const { limits, nets, more, notes, blind } = model(move);
+      for (const fault of faultsOf(move)) {
+        expect(linesFor(move, fault, "left").length, `${move} ${fault}`).toBeGreaterThan(0);
+        for (const lang of ["tr", "en"]) {
+          const { name, cue, why } = faultWords(wordsFor(lang).words, move, fault);
+          for (const text of [name, cue, why]) expect(text, `${move} ${fault}`).toBeTruthy();
+        }
       }
+      for (const fault of FAULTS[move]) {
+        for (const side of ["front", "diagonal", "side", "behind"] as const) expect(limits[side][fault]).toBeGreaterThanOrEqual(0.3);
+      }
+      // Whatever the start screen promises is told from at least one side.
+      for (const fault of EXTRAS[move]) {
+        const sides = (["front", "diagonal", "side", "behind"] as const).filter((side) => !blind[side].includes(fault));
+        expect(sides.some((side) => limits[side][fault] !== undefined || notes[side][fault] !== undefined), `${move} ${fault}`).toBe(true);
+      }
+      const seen = EXTRAS[move].filter((id) => id !== "drops_fast").length;
+      expect(more).toHaveLength(5);
+      for (const net of more!) expect(net.outputs).toBe(seen + 1);
       for (const net of nets) expect(net.outputs).toBe(FAULTS[move].length + 1);
     }
+  });
+
+  it("tells a weight that is dropped from one that is lowered, only on the way down", () => {
+    expect(dropOf("squat", { pace: [150, 600] }, 30)).toBeGreaterThan(0.5);
+    expect(dropOf("squat", { pace: [600, 150] }, 30)).toBeLessThan(0.5);
+    expect(dropOf("curl", { pace: [600, 150] }, 30)).toBeGreaterThan(0.5);
+    // Nobody lowers a deadlift the same way, and few pictures say nothing about speed.
+    expect(dropOf("deadlift", { pace: [100, 100] }, 30)).toBe(0);
+    expect(dropOf("squat", { pace: [150, 600] }, 5)).toBe(0);
+  });
+
+  it("measures hips that come up before the chest", () => {
+    const steps = new Float32Array(CHANNELS * STEPS);
+    const shoulders = [3, 4].map((joint) => (joint * 5 + 4) * STEPS);
+    shoulders.forEach((from) => steps.fill(1, from, from + STEPS));
+    expect(hipsLead({ steps, globals: new Float32Array(6) })).toBeCloseTo(0);
+    shoulders.forEach((from) => steps.fill(0.8, from + 12, from + 15));
+    expect(hipsLead({ steps, globals: new Float32Array(6) })).toBeCloseTo(0.2);
+  });
+
+  it("knows a lost picture from an uneven camera", () => {
+    const at = (...times: number[]) => times.map((t) => ({ t }));
+    expect(wasLost(at(0, 67, 134, 268, 335, 402))).toBe(true);
+    expect(wasLost(at(0, 33, 66, 132, 165, 198))).toBe(false);
+    expect(wasLost(at(0, 100, 200, 350, 450, 550))).toBe(false);
+    expect(wasLost([])).toBe(false);
   });
 
   it("says what is wrong in the words of the movement", () => {
@@ -249,7 +289,7 @@ describe("half reps", () => {
         const at = k * 3_000 + t;
         if (halves.push(at, t < 2_000 ? height * Math.sin((Math.PI * t) / 2_000) ** 2 : 0, false)) found.push(k);
       }
-      if (isRep(height)) halves.rep({ from: k * 3_000 + 200, top: k * 3_000 + 1_000, to: k * 3_000 + 1_800, low: 0, high: height, rest: [k * 3_000, k * 3_000 + 2_000] });
+      if (isRep(height)) halves.rep({ from: k * 3_000 + 200, top: k * 3_000 + 1_000, to: k * 3_000 + 1_800, low: 0, high: height, rest: [k * 3_000, k * 3_000 + 2_000], pace: [400, 400] });
     });
     return found;
   };

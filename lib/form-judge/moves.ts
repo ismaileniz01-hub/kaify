@@ -48,7 +48,28 @@ export const FAULTS = {
   reardelt: ["partial_top", "elbow_bends", "torso_rises"],
   preacher: ["no_full_stretch", "partial_top", "elbow_drifts"],
 } as const satisfies Record<MoveId, readonly string[]>;
-export type FaultId = (typeof FAULTS)[MoveId][number];
+/**
+ * More mistakes, seen by a second small model that was taught later, in the order of its outputs. The first model stays as
+ * it was proven. The last one is measured with the clock, not seen.
+ */
+export const EXTRAS = {
+  squat: ["hips_first", "not_upright", "drops_fast"],
+  sidelunge: ["other_knee_bends", "drops_fast"],
+  deadlift: ["arms_bend", "leans_back", "hips_low"],
+  thrust: ["back_arches", "feet_near", "no_full_stretch", "drops_fast"],
+  bridge: ["back_arches", "feet_near", "no_full_stretch", "drops_fast"],
+  legext: ["uneven_legs", "drops_fast"],
+  pushup: ["hands_far", "head_drops"],
+  pullup: ["legs_kick", "uneven_arms", "drops_fast"],
+  press: ["legs_push", "hands_forward", "drops_fast"],
+  raise: ["arms_forward", "hands_lead", "drops_fast"],
+  curl: ["elbows_flare", "drops_fast"],
+  legraise: ["uneven_legs", "drops_fast"],
+  hangraise: ["no_full_stretch", "drops_fast"],
+} as const satisfies Partial<Record<MoveId, readonly string[]>>;
+export type FaultId = (typeof FAULTS)[MoveId][number] | (typeof EXTRAS)[keyof typeof EXTRAS][number];
+/** Everything that can be said about a rep of this movement. */
+export const faultsOf = (move: MoveId): readonly FaultId[] => [...FAULTS[move], ...((EXTRAS as Partial<Record<MoveId, readonly FaultId[]>>)[move] ?? [])];
 export const MOVES = Object.keys(FAULTS) as MoveId[];
 /** Movements whose judge was proven on people it had never seen. Only these are shown and have a model. */
 export const GROUPS = {

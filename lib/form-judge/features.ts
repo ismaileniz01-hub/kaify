@@ -44,6 +44,25 @@ export function feetRise({ steps }: Features): number {
   return Math.min(rise(0), rise(1));
 }
 
+/** How much the shoulders sink towards the hips on the way up, in trunk lengths of the picture: the hips come up first. */
+export function hipsLead({ steps }: Features): number {
+  const [shoulder, hip] = [L.shoulder, L.hip].map((joint) => JOINTS.indexOf(joint));
+  const height = (joint: number, k: number) => (steps[(joint * 5 + 4) * STEPS + k] + steps[((joint + 1) * 5 + 4) * STEPS + k]) / 2;
+  const tall = (k: number) => height(shoulder, k) - height(hip, k);
+  const turn = STEPS / 2 - 1;
+  return tall(turn) - Math.min(...Array.from({ length: 7 }, (_, k) => tall(turn + 2 + k)));
+}
+
+/** How far the arms point to the front at the turn, in degrees: 0 is exactly to the side. */
+export function armsForward({ steps }: Features): number {
+  const [shoulder, wrist] = [L.shoulder, L.wrist].map((joint) => JOINTS.indexOf(joint));
+  const turn = STEPS / 2 - 1;
+  const at = (joint: number, channel: number) => steps[(joint * 5 + channel) * STEPS + turn];
+  const forward = (side: number) =>
+    Math.atan2(at(wrist + side, 2) - at(shoulder + side, 2), Math.abs(at(wrist + side, 0) - at(shoulder + side, 0)));
+  return (-(forward(0) + forward(1)) * 90) / Math.PI;
+}
+
 /** How much of the trunk stands upright when a rep begins: 1 on a chair or on the feet, about 0 on the floor. */
 export function trunkUp({ steps }: Features): number {
   const first = JOINTS.indexOf(L.shoulder);

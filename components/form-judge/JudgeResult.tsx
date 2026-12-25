@@ -3,10 +3,12 @@
 import { useState } from "react";
 import { Check, EyeOff, X } from "lucide-react";
 import { Replay } from "@/components/form-coach/Replay";
+import { DemoFigure } from "@/components/library/DemoFigure";
 import { CALM, UNTIDY } from "@/components/form-coach/paint-body";
 import { fill } from "@/lib/form-coach/load-text";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Verdict } from "@/lib/form-judge/judge";
+import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
 import { linesFor } from "@/lib/form-judge/lines";
 import type { FaultId, MoveId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
@@ -83,6 +85,7 @@ export function JudgeResult({ set, blind, weak, isAhead, words }: Props) {
           <small>{faultWords(words, move, main.id).why}</small>
         </section>
       ) : good > 0 ? <p className="fj__advice">{words.all_good}</p> : null}
+      {main ? <DemoFigure exerciseKey={LIBRARY_KEYS[move]} label={`${words.moves[move]}: ${words.demo}`}>{words.demo}</DemoFigure> : null}
       {bestTake || worstTake ? (
         <div className="fj__pair">
           {worstTake ? <Replay take={worstTake} label={words.worst} note="" color={UNTIDY} /> : null}

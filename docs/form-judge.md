@@ -32,6 +32,58 @@ A judge that only knows right and wrong keeps quiet about a trunk that leans a l
   person must have been still, or do three alike in a row, so that getting into place is not mistaken for it.
 - **The last rep:** whoever ends the set while the last rep is on its way back did that rep too.
 
+### More kinds of mistakes
+
+`EXTRAS` in `moves.ts` lists mistakes that were added after the first networks had been proven. Those networks stay as they were.
+
+- A second set of five small networks per movement (`more` in the model) names the new ones. It has its own films and learned
+  the older ones as reps without a new mistake. Reps with an old mistake keep their verdict.
+- Dropping the weight is measured with the clock (`tempo.ts`), with a limit per movement between dropped reps of the lab and the speed of real people.
+- Two of them must be measured on the body as well (`MEASURED` in `judge.ts`): hips that come up first in a squat, and arms in
+  front of the body in a lateral raise. On real clips the network alone suspected a fast way up, and arms 30 degrees in front, which is healthy.
+- Most are only worth a word and leave the rep right. `limits` in the model says which ones make it wrong.
+- `faultsOf(move)` is everything that can be said; the start screen shows this list.
+- When a picture was lost inside a rep and the networks do not know the movement (`wasLost` in `judge.ts`), the rep is "not seen well",
+  not a mistake: after a lost picture the body is found anew and may look bent for a moment.
+
+Sealed exam of the new mistakes (26 December 2026, opened once, 72 films per movement of 3 people no network has seen, camera from the
+advised spot). A rep counts for a mistake when that mistake is clear and the only clear one. The rule was written before the films were made:
+70 % or more is known, 50 to 69 % stays and the result says that it is often missed, under 50 % is taken out.
+
+| Movement | Known | Often missed (the result says so) | Right reps called wrong | Right reps with a new word | First word is right |
+| --- | --- | --- | --- | --- | --- |
+| Squat | hips first 73 %, drops fast 95 % | not standing up fully 64 % | 0 of 138 | 0 % | **77 %** |
+| Side lunge | other knee bends 100 %, drops fast 98 % | - | 0 of 162 | 0 % | 99 % |
+| Deadlift | leans back 94 %, arms bend 97 %, hips too low 80 % | - | 0 of 155 | 0 % | 91 % |
+| Hip thrust | - | not low enough 62 %, drops fast 65 %, back arches 64 %, feet too near 57 % | 7 of 148 | 3 % | **66 %** |
+| Glute bridge | not low enough 83 %, drops fast 97 %, feet too near 74 % | back arches 70 % (23 of 33) | 1 of 174 | 1 % | 82 % |
+| Leg extension | drops fast 96 % | uneven legs 57 % | 0 of 177 | 0 % | 86 % |
+| Push-up, side | - | hands too far forward 68 % (13 of 19), head drops 65 % | 4 of 143 | 0 % | **68 %** |
+| Push-up, front | neither can be seen from there (19 % and 6 %), the result says so | - | 4 of 135 | 0 % | - |
+| Pull-up | legs kick 100 %, uneven arms 78 %, drops fast 90 % | - | 0 of 99 | 0 % | 88 % |
+| Shoulder press | legs push 97 %, hands forward 86 %, drops fast 98 % | hands forward is marked so as well (it was weak from the front on the tuning films) | 4 of 167 | 1 % | 93 % |
+| Lateral raise | arms too far forward 79 %, hands lead 92 %, drops fast 97 % | - | 1 of 179 | 0 % | 87 % |
+| Biceps curl | elbows flare 88 %, drops fast 98 % | - | 0 of 181 | 0 % | 94 % |
+| Lying leg raise | uneven legs 91 % | drops fast 64 % | 0 of 176 | 1 % | **72 %** |
+| Hanging leg raise | no full stretch 99 %, drops fast 91 % | - | 0 of 160 | 1 % | 84 % |
+
+- Every movement met the limits for right reps (at most 5 % called wrong, at most 10 % with a new word).
+- The first word should be right in 80 % of the reps with a new mistake. Squat, hip thrust, lying leg raise and push-up did not reach it.
+  Mostly nothing is said; in the squat about half of the misses name a neighbouring mistake instead.
+- Taken out: arms that bend in the hanging leg raise (44 %).
+- The scorer first left out more reps than the written rule says. It was corrected and everything was counted again on the same answers;
+  before that the push-up had hands too far forward at 4 of 9 and the head at 71 %. Nothing else changed its place.
+- The exam was scored on 3D people. Of real people with these mistakes there are only a few clips.
+- Real right reps are found and called right exactly as often as before the new mistakes, in all 13 movements.
+
+## Films of the right way
+
+`public/demos` holds a short film of every exercise of the library (`lib/exercise-demo.ts`): an athlete, lines on the body, the
+path of the weight, and a ring that turns green where the rep is complete. They were rendered in the lab from 3D people of the
+Microsoft Rocketbox library (MIT, see `public/demos/LICENSE.txt`), so nobody real is shown. They run without sound and only when
+the person has not asked for less motion. They are shown in the list and the sheet of the library (a tap fills the screen), on the start
+screen of both form checks, in the corner of the camera picture (`DemoCorner`, small again after every rep), and next to the result.
+
 ## Where the weights come from
 
 They were trained outside this repository on 3D people that do each movement with mistakes of known size, filmed from all

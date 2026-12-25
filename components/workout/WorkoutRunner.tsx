@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, Play, RefreshCw, X } from "lucide-react";
 import { FormCheckDialog } from "@/components/form-coach/FormCheckDialog";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
+import { DemoFigure } from "@/components/library/DemoFigure";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { apiPost } from "@/lib/api/client";
@@ -517,7 +518,12 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
         )
       }
     >
-      {isResting ? after : <SetClock key={done.length} exercise={active} text={text} />}
+      {isResting ? after : (
+        <>
+          {active.key ? <DemoFigure exerciseKey={active.key} label={name} /> : null}
+          <SetClock key={done.length} exercise={active} text={text} />
+        </>
+      )}
     </Screen>
   );
 }

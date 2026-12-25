@@ -2,7 +2,11 @@
  * One movement away from the start and back. Times in milliseconds. `rest` is just before it sets off and when
  * it is farthest back afterwards: between `from` and `to` an arm that comes to be straight is still bent.
  */
-export type Swing = { from: number; top: number; to: number; low: number; high: number; rest: readonly [number, number] };
+export type Swing = {
+  from: number; top: number; to: number; low: number; high: number; rest: readonly [number, number];
+  /** How long the middle of the way took, out and back: rests at either end do not count. */
+  pace: readonly [number, number];
+};
 type Sample = { t: number; p: number };
 
 /** A movement from this size on was meant as a rep. Whether it was a good one is judged afterwards. */
@@ -29,6 +33,23 @@ const REST_MS = 1_200;
 const LONGEST_MS = 15_000;
 const SHORTEST_MS = 350;
 
+/** The middle of the way: between these shares of it. */
+const MIDDLE = [0.2, 0.8] as const;
+/** Milliseconds between the two heights on the way back, or on the way out when the samples are given backwards. */
+function paceOf(samples: Sample[], base: number, top: number): number {
+  const [near, far] = MIDDLE.map((share) => base + share * (top - base));
+  const end = samples.findIndex(({ p }) => p <= near);
+  if (end < 1) return Infinity;
+  const begin = samples.slice(0, end).findLastIndex(({ p }) => p >= far);
+  if (begin < 0) return Infinity;
+  /** Between two pictures, where the height was passed. */
+  const passed = (i: number, level: number) => {
+    const [a, b] = [samples[i], samples[i + 1]];
+    return a.t + ((b.t - a.t) * (a.p - level)) / (a.p - b.p || 1);
+  };
+  return Math.abs(passed(end - 1, near) - passed(begin, far));
+}
+
 /** Cuts a stream of progress values into swings of at least this size. Knows nothing about bodies. */
 export function createSwings(least = ATTEMPT) {
   let samples: Sample[] = [];
@@ -52,10 +73,14 @@ export function createSwings(least = ATTEMPT) {
     const before = samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t && s.p <= first).at(-1) ?? lowBefore;
     const after = samples.find((s) => s.t > top.t && s.p <= last) ?? end;
     const rest = isLifted ? ([before.t, after.t] as const) : ([Math.max(lowBefore.t, before.t - SET_OFF_MS), Math.max(after.t, Math.min(end.t, after.t + REST_MS))] as const);
+    const pace = [
+      paceOf(samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t).reverse(), Math.max(lowBefore.p, base), top.p),
+      paceOf(samples.filter((s) => s.t >= top.t && s.t <= end.t), Math.max(end.p, base), top.p),
+    ] as const;
     samples = samples.filter((s) => s.t >= after.t);
     low = end;
     high = back = null;
-    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p, rest };
+    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p, rest, pace };
   };
 
   return {

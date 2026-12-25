@@ -10,13 +10,13 @@ import { loadPoseSource, type PoseSource } from "@/lib/form-coach/pose-source";
 import { START_POSES } from "@/lib/form-coach/start-poses";
 import type { Model, Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
-import type { MoveId } from "@/lib/form-judge/moves";
+import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
 import { createRecorder, type Recording } from "@/lib/form-judge/recording";
 import { createSession, type Session, type SessionState } from "@/lib/form-judge/session";
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
 /** What the screen needs of the moment. The path of a rep changes with every picture and is drawn, not rendered. */
-export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number };
+export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number; /** How each rep was, in order. */ kinds: Verdict["kind"][] };
 
 const FRAME_MS = 40;
 /** The phone rests for this share of the reading time, so that it does not get hot and slow. */
@@ -24,16 +24,6 @@ const REST = 1.3;
 const SAME_PICTURE_MS = 120;
 /** The part that was wrong glows this long after the rep. */
 const GLOW_MS = 1_900;
-const START: Record<MoveId, string> = {
-  squat: "gym.barbell_squat", curl: "gym.barbell_curl", press: "gym.dumbbell_shoulder_press", pushup: "home.push_ups",
-  rdl: "gym.romanian_deadlift", lunge: "gym.lunge", row: "gym.bent_over_row", raise: "gym.lateral_raise", lat: "gym.lat_pulldown",
-  bench: "gym.bench_press", bridge: "home.glute_bridges", thrust: "gym.hip_thrust", pullup: "gym.pull_up", pushdown: "gym.triceps_pushdown",
-  deadlift: "gym.deadlift", frontraise: "home.front_raise", upright: "gym.upright_row", situp: "gym.decline_sit_up",
-  ohext: "gym.overhead_triceps_extension", legraise: "home.leg_raises", hangraise: "gym.hanging_leg_raise", sidelunge: "home.side_lunges",
-  fly: "gym.cable_chest_fly", legext: "gym.leg_extension", legcurl: "gym.leg_curl", legpress: "gym.leg_press",
-  abduct: "gym.hip_abduction_machine", seatrow: "gym.seated_cable_row", invrow: "home.inverted_rows", chestpress: "gym.chest_press_machine",
-  dips: "home.triceps_dips", trikick: "gym.dumbbell_kickbacks", skull: "gym.skull_crusher", reardelt: "gym.rear_delt_fly", preacher: "gym.preacher_curl",
-};
 
 export type Finished = { reps: Verdict[]; side: SessionState["side"]; recording: Recording };
 
@@ -148,7 +138,7 @@ export function useJudgeCamera(
       }
 
       const source = reader.current;
-      source.reset(START_POSES[START[model.move]] ?? null, known.current);
+      source.reset(START_POSES[LIBRARY_KEYS[model.move]] ?? null, known.current);
       const set = { session: createSession(model), recorder: createRecorder(model.move), side: null as SessionState["side"] };
       current.current = set;
       const paint = createPainter();
@@ -179,7 +169,7 @@ export function useJudgeCamera(
         const key = [phase, placement, told, isLost, state.reps.length].join();
         if (key !== shown) {
           shown = key;
-          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good });
+          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good, kinds: state.reps.map(({ kind }) => kind) });
         }
         if (phase === "ended") finish();
       };

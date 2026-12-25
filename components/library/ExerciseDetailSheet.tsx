@@ -3,12 +3,15 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { Maximize2, X } from "lucide-react";
 import { apiPost } from "@/lib/api/client";
 import { notifyAnalyticsUpdated } from "@/lib/analytics-client-cache";
 import { setAlexDraft } from "@/lib/chat/alex-draft";
 import { useLang } from "@/lib/lang-context";
+import { demoOf } from "@/lib/exercise-demo";
 import type { ExerciseGroupId } from "@/lib/exercise-library";
 import { InlineAlert } from "@/components/InlineAlert";
+import { DemoVideo } from "@/components/library/DemoVideo";
 import { ExerciseGuide, useExerciseGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
@@ -38,6 +41,8 @@ export function ExerciseDetailSheet({
   useScrollFocusedInputIntoView();
   const router = useRouter();
   const guide = useExerciseGuide(exerciseKey);
+  const demo = demoOf(exerciseKey);
+  const [isDemoFull, setIsDemoFull] = useState(false);
   const [checking, setChecking] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -126,6 +131,12 @@ export function ExerciseDetailSheet({
       panelClassName="an-sheet lb-sheet w-full max-w-sm sm:rounded-[18px]"
       footer={<div className="lb-sheet__foot">{footer}</div>}
     >
+        {demo ? (
+          <button type="button" className="lb-demo" aria-label={name} aria-haspopup="dialog" onClick={() => setIsDemoFull(true)}>
+            <DemoVideo exerciseKey={exerciseKey} />
+            <Maximize2 aria-hidden />
+          </button>
+        ) : null}
         <div className="p-5">
         <div className="flex items-start justify-between gap-3">
           <div>
@@ -149,7 +160,7 @@ export function ExerciseDetailSheet({
           </button>
         </div>
 
-        {guide === false ? (
+        {guide === false && !demo ? (
           <p className="ink-label mt-4">
             {t("library.no_video")}
           </p>
@@ -216,6 +227,20 @@ export function ExerciseDetailSheet({
           </>
         ) : null}
         </div>
+    </MotionDialog>
+    <MotionDialog
+      open={isDemoFull}
+      onClose={() => setIsDemoFull(false)}
+      labelledBy="exercise-demo-title"
+      fullBleed
+      className="z-[75]"
+      panelClassName="lb-demo-full"
+    >
+      <DemoVideo exerciseKey={exerciseKey} label={name} />
+      <h2 id="exercise-demo-title" className="ink-title">{name}</h2>
+      <button type="button" className="ink-icon-button touch-44" aria-label={t("common.close")} onClick={() => setIsDemoFull(false)}>
+        <X size={20} aria-hidden />
+      </button>
     </MotionDialog>
     {/* Beside the sheet: touches inside the camera screen must not drag the sheet. */}
     {guide && checking ? (

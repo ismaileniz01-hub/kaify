@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode, type RefObject } from "react";
 import { Check, Flame, Lock, SwitchCamera, TriangleAlert, Volume2, VolumeX, Wand2, X } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
+import { DemoCorner } from "@/components/library/DemoCorner";
+import { DemoFigure } from "@/components/library/DemoFigure";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { isRtlLang } from "@/lib/lang-context";
@@ -325,6 +327,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
                 </p>
               </div>
               <div className="fc__chips">
+                <DemoCorner exerciseKey={instruction.key} label={name} reps={live.reps} />
                 {isSure ? (
                   <p className="fc__chip fc__chip--sure">
                     <Lock aria-hidden />
@@ -377,25 +380,28 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
             {result ? (
               <SetResultView guide={guide} result={result} takes={takes} hasRest={!series} />
             ) : (
-              <ul className="fc-intro">
-                {isTimer ? (
-                  <li>{text.level.timer}</li>
-                ) : (
-                  <>
-                    <li>
-                      {text.view[instruction.view]} {WORKS_ONE_SIDE.has(instruction.key) ? ui.one_side : ui.any_place}
-                    </li>
-                    <li>{text.level[instruction.level]}</li>
-                    {instruction.checks.length > 0 ? <li>{ui.cam_red}</li> : null}
-                    <li>{status.one_person}</li>
-                    <li>
-                      {ui.cam_private} {series ? ui.cam_summary : null}
-                    </li>
-                    <li>{ui.cam_download}</li>
-                    <li>{ui.cam_trial}</li>
-                  </>
-                )}
-              </ul>
+              <>
+                <DemoFigure exerciseKey={instruction.key} label={name} />
+                <ul className="fc-intro">
+                  {isTimer ? (
+                    <li>{text.level.timer}</li>
+                  ) : (
+                    <>
+                      <li>
+                        {text.view[instruction.view]} {WORKS_ONE_SIDE.has(instruction.key) ? ui.one_side : ui.any_place}
+                      </li>
+                      <li>{text.level[instruction.level]}</li>
+                      {instruction.checks.length > 0 ? <li>{ui.cam_red}</li> : null}
+                      <li>{status.one_person}</li>
+                      <li>
+                        {ui.cam_private} {series ? ui.cam_summary : null}
+                      </li>
+                      <li>{ui.cam_download}</li>
+                      <li>{ui.cam_trial}</li>
+                    </>
+                  )}
+                </ul>
+              </>
             )}
             {!result && !isTimer && camera.canBeExact ? (
               <label className="fc-exact touch-44">

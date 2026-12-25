@@ -1,13 +1,14 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { L, midOf } from "./body";
 import type { Notes } from "./coach";
-import { feetRise, heelRise, trunkUp } from "./features";
+import { armsForward, feetRise, heelRise, hipsLead, trunkUp, type Features } from "./features";
 import { createHalves } from "./halves";
 import { armsStraight } from "./measures";
-import { FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
+import { EXTRAS, FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
 import { isShown, reasonFor, type Reason } from "./reasons";
 import type { Swing } from "./swings";
+import { dropOf } from "./tempo";
 import { createWatcher, type Attempt } from "./watch";
 
 /** From where the phone sees the person. */
@@ -19,6 +20,8 @@ export type Views<T> = Record<Side, T> & { ahead?: T };
 export type Model = {
   move: MoveId;
   nets: Weights[];
+  /** The networks that know the mistakes of `EXTRAS`. */
+  more?: Weights[];
   /** Below this it was another movement. */
   gate: number;
   limits: Views<Partial<Record<FaultId, number>>>;
@@ -84,6 +87,18 @@ const HEEL_RISE = 0.02;
 const SLIGHT_HEEL_RISE = 0.006;
 /** The same for feet that leave the floor in a sit-up: seen from an angle, feet far away look higher. */
 const FEET_RISE = 0.1;
+/**
+ * Later mistakes that must be measured as well. A fast way up alone looks to the network as if the hips came first, and
+ * arms a little in front of the body are healthy for the shoulder.
+ */
+const MEASURED: Partial<Record<MoveId, Partial<Record<FaultId, readonly [of: (features: Features) => number, least: number]>>>> = {
+  squat: { hips_first: [hipsLead, 0.036] },
+  raise: { arms_forward: [armsForward, 31] },
+};
+const isMeasured = (move: MoveId, fault: FaultId, features: Features) => {
+  const [of, least] = MEASURED[move]?.[fault] ?? [];
+  return !of || of(features) > least!;
+};
 
 /** A finished arm waits this long for the other one, or longer while the other is still on its way. */
 const TOGETHER_MS = 450;
@@ -107,6 +122,17 @@ function wasSeen(needed: readonly number[], limb: Limb, frames: Frame[], sure = 
   return offsets.some((offset) => needed.every((i) => frames.filter(({ points }) => isSeen(points[i + offset], sure)).length >= frames.length / 2));
 }
 
+/** A gap this long that is also nearly twice the usual time between pictures: one was lost, not just late. */
+const LOST_PICTURE_MS = 120;
+const LOST_PICTURE_TIMES = 1.8;
+
+/** Did the camera lose the person for a moment in this rep? */
+export function wasLost(frames: ReadonlyArray<{ t: number }>): boolean {
+  const gaps = frames.slice(1).map(({ t }, i) => t - frames[i].t).sort((a, b) => a - b);
+  if (gaps.length === 0) return false;
+  return gaps[gaps.length - 1] >= Math.max(LOST_PICTURE_MS, LOST_PICTURE_TIMES * gaps[Math.floor(gaps.length / 2)]);
+}
+
 /** Between hands and feet the trunk rises towards the head by this share of its length. Whoever gets up after the set leaves this range. */
 const PROPPED = [0, 0.75] as const;
 
@@ -123,10 +149,19 @@ function isPropped(frames: Frame[]): boolean {
 const larger = (a: Verdict["sizes"], b: Verdict["sizes"]): Verdict["sizes"] =>
   Object.fromEntries(([...new Set([...Object.keys(a), ...Object.keys(b)])] as FaultId[]).map((id) => [id, Math.max(a[id] ?? 0, b[id] ?? 0)]));
 
+/** What several networks say on average. */
+function agree(nets: Array<ReturnType<typeof createNet>>, features: Features): number[] {
+  const results = nets.map((net) => net(features));
+  return results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
+}
+
 export function createJudge(model: Model) {
   const { move } = model;
   const watcher = createWatcher(move);
   const nets = model.nets.map(createNet);
+  const more = (model.more ?? []).map(createNet);
+  const extras: readonly FaultId[] = more.length > 0 ? (EXTRAS as Partial<Record<MoveId, readonly FaultId[]>>)[move] ?? [] : [];
+  const known = [...FAULTS[move], ...extras];
   // Two arms that take turns rest in between, and the one at rest moves a little.
   const halves = RULES[move].limbs.length === 1 ? createHalves(RULES[move]) : null;
   const tooSmall = FAULTS[move].find((id) => id.startsWith("partial_")) ?? null;
@@ -148,19 +183,26 @@ export function createJudge(model: Model) {
     // The networks never saw everybody who sits and presses, but lying down can simply be measured.
     if (trunkUp(features) > (RULES[move].flat ?? Infinity)) return { ...base, kind: "other", reason: "not_lying" };
     if (trunkUp(features) < (RULES[move].tall ?? -Infinity)) return { ...base, kind: "other", reason: "not_tall" };
-    const results = nets.map((net) => net(features));
-    const [isThis, ...read] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
+    const [isThis, ...read] = agree(nets, features);
+    // After a lost picture the body is found anew and may look bent for a moment: that is no mistake of the person.
+    if (isThis < model.gate && wasLost(frames)) return { ...base, kind: "unseen" };
     if (isThis < model.gate) return { ...base, kind: "other", reason: reasonFor(move, features) };
     const seenFrom = viewOf(model, build.sin, build.cos);
     const [blind, limits] = [model.blind[seenFrom] ?? [], model.limits[seenFrom] ?? {}];
     const shares = read.map((share, i) => (RULES[move].propped && FAULTS[move][i] === "no_lockout" ? bentArms(share, frames.length, armsStraight(features.steps)) : share));
-    const canSeeHeels = wasSeen([L.heel, L.toe], limb, frames);
-    const found = FAULTS[move]
+    // The first output only says that it is this movement, which is known by now.
+    const added = extras.length > 0 ? agree(more, features).slice(1) : [];
+    extras.forEach((id, i) => shares.push(id === "drops_fast" ? dropOf(move, swing, frames.length) : added[i]));
+    // Knees that stay bent at the top bring the heels up a little in the picture: the knees are the reason to name.
+    const staysLow = (shares[known.indexOf("not_upright")] ?? 0) > (model.notes?.[seenFrom]?.not_upright?.once ?? 1);
+    const canSeeHeels = !staysLow && wasSeen([L.heel, L.toe], limb, frames);
+    const found = known
       .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) }))
       .filter(({ id }) => !blind.includes(id))
       .filter(({ id }) => id !== "heels_lift" || (canSeeHeels && heelRise(features) > SLIGHT_HEEL_RISE))
       .map((one) => (one.id === "heels_lift" && heelRise(features) <= HEEL_RISE ? { ...one, over: Math.min(one.over, 0) } : one))
       .filter(({ id }) => id !== "feet_lift" || feetRise(features) > FEET_RISE)
+      .filter(({ id }) => isMeasured(move, id, features))
       .filter(({ id, over }) => over <= 0 || isShown(move, id, features))
       .sort((a, b) => b.over - a.over);
     const faults = found.filter(({ over }) => over > 0).map(({ id }) => id);
