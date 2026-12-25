@@ -1,6 +1,6 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { createCoach } from "./coach";
-import { createJudge, type Model, type Side, type Verdict } from "./judge";
+import { createJudge, type Model, type Verdict, type View } from "./judge";
 import { L } from "./body";
 import { RULES, type FaultId, type MoveId } from "./moves";
 
@@ -18,7 +18,7 @@ export type SessionState = {
   isLost: boolean;
   /** 0 at the start of a rep, about 1 at its turn. */
   progress: number;
-  side: Side | null;
+  side: View | null;
 };
 
 /** Standing in the picture this long is enough; nobody has to hold still. */

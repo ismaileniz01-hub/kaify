@@ -1,8 +1,9 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
-import { L } from "./body";
+import { L, midOf } from "./body";
 import type { Notes } from "./coach";
 import { feetRise, heelRise, trunkUp } from "./features";
 import { createHalves } from "./halves";
+import { armsStraight } from "./measures";
 import { FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
 import { isShown, reasonFor, type Reason } from "./reasons";
@@ -11,17 +12,20 @@ import { createWatcher, type Attempt } from "./watch";
 
 /** From where the phone sees the person. */
 export type Side = "front" | "diagonal" | "side" | "behind";
+/** Exactly in front of somebody some movements look different from a step beside that spot; their models know both. */
+export type View = Side | "ahead";
+export type Views<T> = Record<Side, T> & { ahead?: T };
 /** A trained movement: its networks, and from which value on each mistake is told, for every side of the person. */
 export type Model = {
   move: MoveId;
   nets: Weights[];
   /** Below this it was another movement. */
   gate: number;
-  limits: Record<Side, Partial<Record<FaultId, number>>>;
+  limits: Views<Partial<Record<FaultId, number>>>;
   /** Mistakes that the camera cannot tell from a good rep when it stands there. */
-  blind: Record<Side, FaultId[]>;
+  blind: Views<FaultId[]>;
   /** Mistakes that are told when they are seen, but are missed too often from there to rely on it. */
-  weak: Record<Side, FaultId[]>;
+  weak: Views<FaultId[]>;
   /** From which size on a small mistake gets a word, although the rep stays right. */
   notes: Notes;
 };
@@ -60,6 +64,20 @@ export const sideOf = (sin: number, cos: number): Side => {
   return SIDES.find(([most]) => degrees < most)![1];
 };
 
+/** Up to here the phone stands exactly in front. */
+const AHEAD = 9;
+export const viewOf = (model: Pick<Model, "limits">, sin: number, cos: number): View =>
+  model.limits.ahead && Math.abs((Math.atan2(sin, cos) * 180) / Math.PI) < AHEAD ? "ahead" : sideOf(sin, cos);
+
+/** An arm that was measured to be this straight is hardly bent any more: with every degree the network must be surer. */
+const STRAIGHT = 158;
+const SURER = 0.05;
+/** A slow phone that takes fewer pictures of a rep misses the moment in which the arms are straight: then nothing is said about them. */
+const FEWEST_FRAMES = 10;
+/** What is left of the suspicion that somebody on their hands does not straighten the arms, after looking at the arms themselves. */
+export const bentArms = (share: number, frames: number, degrees: number) =>
+  frames < FEWEST_FRAMES ? 0 : Math.max(0, share - SURER * Math.max(0, degrees - STRAIGHT));
+
 /** Real feet look different from those of the lab, so a lifted heel must also be measured, not only suspected. */
 const HEEL_RISE = 0.02;
 /** Measured this much it may be a slight lift: worth a word, not a mistake. */
@@ -89,6 +107,19 @@ function wasSeen(needed: readonly number[], limb: Limb, frames: Frame[], sure = 
   return offsets.some((offset) => needed.every((i) => frames.filter(({ points }) => isSeen(points[i + offset], sure)).length >= frames.length / 2));
 }
 
+/** Between hands and feet the trunk rises towards the head by this share of its length. Whoever gets up after the set leaves this range. */
+const PROPPED = [0, 0.75] as const;
+
+/** Is the body still between hands and feet? Getting up moves the arms too, but it is no half push-up. */
+function isPropped(frames: Frame[]): boolean {
+  const rises = frames.map(({ world }) => {
+    const [top, end] = [midOf(world, L.shoulder), midOf(world, L.hip)];
+    return (top.y - end.y) / (Math.hypot(top.x - end.x, top.y - end.y, top.z - end.z) || 1);
+  }).sort((a, b) => a - b);
+  const middle = rises[rises.length >> 1] ?? 0;
+  return middle >= PROPPED[0] && middle <= PROPPED[1];
+}
+
 const larger = (a: Verdict["sizes"], b: Verdict["sizes"]): Verdict["sizes"] =>
   Object.fromEntries(([...new Set([...Object.keys(a), ...Object.keys(b)])] as FaultId[]).map((id) => [id, Math.max(a[id] ?? 0, b[id] ?? 0)]));
 
@@ -100,12 +131,14 @@ export function createJudge(model: Model) {
   const halves = RULES[move].limbs.length === 1 ? createHalves(RULES[move]) : null;
   const tooSmall = FAULTS[move].find((id) => id.startsWith("partial_")) ?? null;
   let waiting: Verdict[] = [];
-  let side: Side | null = null;
+  let side: View | null = null;
 
   const blank = (limb: Limb, swing: Swing) => {
-    const frames = watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
+    const frames = during(swing);
     return { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0, sizes: {}, small: null, isFixed: false, isHalf: false };
   };
+  const during = (swing: Swing) => watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
+  const canBeHalf = (swing: Swing) => !RULES[move].propped || isPropped(during(swing));
   const half = (limb: Limb, swing: Swing): Verdict => ({ ...blank(limb, swing), kind: "other", reason: tooSmall, isHalf: true });
 
   const judge = ({ limb, swing, features, build }: Attempt): Verdict => {
@@ -116,10 +149,11 @@ export function createJudge(model: Model) {
     if (trunkUp(features) > (RULES[move].flat ?? Infinity)) return { ...base, kind: "other", reason: "not_lying" };
     if (trunkUp(features) < (RULES[move].tall ?? -Infinity)) return { ...base, kind: "other", reason: "not_tall" };
     const results = nets.map((net) => net(features));
-    const [isThis, ...shares] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
+    const [isThis, ...read] = results[0].map((_, i) => results.reduce((sum, one) => sum + one[i], 0) / results.length);
     if (isThis < model.gate) return { ...base, kind: "other", reason: reasonFor(move, features) };
-    const seenFrom = sideOf(build.sin, build.cos);
-    const [blind, limits] = [model.blind[seenFrom], model.limits[seenFrom]];
+    const seenFrom = viewOf(model, build.sin, build.cos);
+    const [blind, limits] = [model.blind[seenFrom] ?? [], model.limits[seenFrom] ?? {}];
+    const shares = read.map((share, i) => (RULES[move].propped && FAULTS[move][i] === "no_lockout" ? bentArms(share, frames.length, armsStraight(features.steps)) : share));
     const canSeeHeels = wasSeen([L.heel, L.toe], limb, frames);
     const found = FAULTS[move]
       .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) }))
@@ -142,10 +176,10 @@ export function createJudge(model: Model) {
   };
 
   const take = (attempt: Attempt) => {
-    side = sideOf(attempt.build.sin, attempt.build.cos);
+    side = viewOf(model, attempt.build.sin, attempt.build.cos);
     let verdict = judge(attempt);
     if (verdict.kind === "good" || verdict.kind === "fault") halves?.rep(attempt.swing);
-    else if (verdict.kind === "other" && tooSmall && attempt.swing.high < HALF && halves?.fits(attempt.swing)) verdict = half(attempt.limb, attempt.swing);
+    else if (verdict.kind === "other" && tooSmall && attempt.swing.high < HALF && canBeHalf(attempt.swing) && halves?.fits(attempt.swing)) verdict = half(attempt.limb, attempt.swing);
     const pair = waiting.findIndex((one) => one.limb !== "both" && isOneRep(one, verdict));
     if (pair >= 0) waiting[pair] = merge(waiting[pair], verdict);
     else waiting.push(verdict);
@@ -159,7 +193,7 @@ export function createJudge(model: Model) {
       const progress = watcher.progress().both;
       if (halves && tooSmall && now && progress !== undefined) {
         const swing = halves.push(now.t, progress, watcher.isRep());
-        if (swing && !waiting.some(({ t }) => t > swing.from) && wasSeen(RULES[move].needed, "both", watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to))) waiting.push(half("both", swing));
+        if (swing && !waiting.some(({ t }) => t > swing.from) && canBeHalf(swing) && wasSeen(RULES[move].needed, "both", during(swing))) waiting.push(half("both", swing));
       }
       const isAwaited = (one: Verdict) =>
         raw.t - one.t < TOGETHER_MS || (raw.t - one.t < LONGEST_WAIT_MS && watcher.since().some((from) => from < one.t - SHARED * one.seconds * 1000));

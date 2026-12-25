@@ -1,9 +1,9 @@
-import type { Side, Verdict } from "./judge";
+import type { Verdict, View, Views } from "./judge";
 import type { FaultId } from "./moves";
 
 /** From which size on a small mistake is worth a word: in a single rep, or on average when it stays for a few. */
 export type Note = { once: number; again: number };
-export type Notes = Record<Side, Partial<Record<FaultId, Note>>>;
+export type Notes = Views<Partial<Record<FaultId, Note>>>;
 
 /** What is said about a right rep: nothing more, one small thing to change, or that the last thing said was changed. */
 export type Remark = { small: FaultId | null; isFixed: boolean };
@@ -22,7 +22,7 @@ export function createCoach(notes: Notes) {
   let told: FaultId | null = null;
 
   return {
-    push(rep: Verdict, side: Side | null): Remark {
+    push(rep: Verdict, side: View | null): Remark {
       if (rep.kind !== "good" && rep.kind !== "fault") return { small: null, isFixed: false };
       recent = [...recent, rep.sizes].slice(-STAYS);
       const before = told;
@@ -30,7 +30,7 @@ export function createCoach(notes: Notes) {
         told = rep.faults[0];
         return { small: null, isFixed: false };
       }
-      const limits = side ? notes[side] : {};
+      const limits = (side && notes[side]) ?? {};
       const [largest] = (Object.entries(limits) as Array<[FaultId, Note]>)
         .filter(([id]) => rep.sizes[id] !== undefined)
         .map(([id, { once, again }]) => {

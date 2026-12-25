@@ -15,7 +15,7 @@ import type { Reason } from "@/lib/form-judge/reasons";
 import { faultWords, reasonWords, type wordsFor } from "@/lib/form-judge/text";
 import type { Finished } from "./useJudgeCamera";
 
-type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; /** Mistakes that are often missed from there. */ weak: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
+type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; /** Mistakes that are often missed from there. */ weak: FaultId[]; /** The phone stood exactly in front, a step aside it sees more. */ isAhead: boolean; words: ReturnType<typeof wordsFor>["words"] };
 
 const takeOf = (move: MoveId, rep: Verdict): Take => ({
   issue: null,
@@ -24,7 +24,7 @@ const takeOf = (move: MoveId, rep: Verdict): Take => ({
 });
 
 /** The set rep by rep, the one thing to change, and the best rep next to the one to fix. */
-export function JudgeResult({ set, blind, weak, words }: Props) {
+export function JudgeResult({ set, blind, weak, isAhead, words }: Props) {
   const [wrong, setWrong] = useState<ReadonlySet<number>>(new Set());
   const [drawn] = useState(() => {
     const summary = summarize(set.reps);
@@ -93,6 +93,7 @@ export function JudgeResult({ set, blind, weak, words }: Props) {
       {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
       {blind.length > 0 ? <p>{fill(words.blind, { list: namesOf(blind) })}</p> : null}
       {weak.length > 0 ? <p>{fill(words.weak, { list: namesOf(weak) })}</p> : null}
+      {isAhead ? <p>{words.ahead}</p> : null}
       <section>
         <h2 className="ink-label">{words.check}</h2>
         <p>{words.check_why}</p>

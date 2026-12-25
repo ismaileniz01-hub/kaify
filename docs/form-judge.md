@@ -92,7 +92,9 @@ had seen, filmed from the spot that the start screen advises. The limits were wr
 | Leg extension | side | 167 of 171, 98 % | 21 of 21 | 1 of 203 | 1 of 12 | yes | 6 / 5 of 7 |
 | Hip thrust | side | 111 of 119, 93 % (knees not counted) | 6 of 7 | 5 of 170 | 4 of 20 | without the knees | 7 / 7 of 7 |
 | Glute bridge | side | 33 of 33 (knees not counted) | 8 of 8 | 0 of 218 | 2 of 13 | without the knees | 11 / 11 of 11 |
-| Push-up | side | 156 of 176, **89 %** | 6 of 6 | 3 of 169 | 1 of 16 | **no** | 60 / 56 of 60 |
+| Push-up | side | 315 of 332, 95 % | 14 of 15 | 1 of 358 | 3 of 38 | yes | 60 / 56 of 60 |
+| Push-up | front, one step aside | 319 of 334, 96 % | 19 of 21 | 3 of 365 | 9 of 46 | yes | (same clips) |
+| Push-up | exactly in front (not advised) | 197 of 229, **86 %** | 3 of 4 | 3 of 223 | 0 of 7 | **no** | (same clips) |
 | Pull-up | 20 to 45 degrees off the front | 179 of 193, 93 % | 10 of 10 | 0 of 83 | 0 of 16 | yes | 18 / 17 of 20 |
 | Shoulder press | just off the front | 166 of 168, 99 % | 25 of 26 | 0 of 165 | 4 of 24 | yes | 47 / 43 of 56 |
 | Lateral raise | just off the front | 179 of 182, 98 % | 27 of 30 | 3 of 194 | 2 of 10 | yes | 51 / 49 of 54 |
@@ -102,13 +104,22 @@ had seen, filmed from the spot that the start screen advises. The limits were wr
 
 How to read it:
 
-- **It took several exams.** After a failed exam the films became tuning films and new ones were made. This is the fifth sealed
-  exam for squat and push-up, the fourth for curl and raise, the third for press, side lunge and both leg raises, the second
+- **It took several exams.** After a failed exam the films became tuning films and new ones were made. This is the sixth sealed
+  exam for the push-up, the fifth for the squat, the fourth for curl and raise, the third for press, side lunge and both leg raises, the second
   for the pull-up and the first of this round for the others. Whoever repeats an exam passes sooner or later by luck too: the
   numbers are good, not exact.
-- **Push-up failed again**, by a little (92, 83 and 89 % in the last three exams). It is shown because it does better than the first round, and
-  the other three limits hold. Missed are arms that are not straightened, half reps in which the arms hardly bend, and
-  films in which the pose model does not see the arm; then the app says that it cannot see the person.
+- **Push-up, trained again on its own.** It had failed before (92, 83 and 89 % from the side in three exams) and had never been examined
+  from the front. What changed: films from a phone that is near and low, as people really put it, 17 instead of 5 training people,
+  14 measured distances and elbow angles as extra input, and ten networks. The file grew from about 160 to 550 KB (gzip).
+  - The sixth sealed exam passed from the side. From the front it held only 4 sets with a small mistake, 3 of them told, which is too few to
+    judge, so more films were made for the same frozen model and all of them were counted together. That is the row in the table.
+  - Half push-ups in which the elbow moves less than 10 degrees are left out as below; with them it is 91 % from the side and 90 % from the front.
+  - Five films were left out because the app says there that it cannot see the person.
+  - Half reps are the weakest mistake (51 of 62 from the side, 39 of 48 from the front): the pose model reads some of those arms as hardly moving.
+  - Exactly in front the arms point at the camera. The app then asks for one step to the side.
+  - Twelve clips of real people were also played through the page itself as its camera. It read them as the lab does. One run in which the
+    computer was busy said six times that straight arms were bent: too few pictures caught the top. With fewer than 10 pictures of a rep the
+    app now says nothing about the arms. No answer on 3010 reps of the exam films changed. At 2 pictures per second reps are lost.
 - **Hip thrust and bridge:** from the side nobody can see knees that fall inward. With those mistakes counted they notice 67 % and 33 %.
   The start screen says before the set that the knees have to be checked by the person.
 - **Heels in a squat** are the weakest mistake from the front (24 of 32 clear lifts), so they are listed under `weak`.

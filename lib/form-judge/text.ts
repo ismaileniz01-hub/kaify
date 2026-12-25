@@ -8,7 +8,7 @@ type Words = {
   no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
   lost: string; right: string; right_but: string; fixed: string; small_thing: string; small_note: string; unseen: string; not_counted: string; right_way: string; best: string;
   worst: string; drawing: string; result: string; nothing: string; none_counted: string; all_good: string; one_thing: string; score: string;
-  unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; weak: string; check: string; check_why: string; was_good: string; share: string;
+  unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; weak: string; ahead: string; check: string; check_why: string; was_good: string; share: string;
   shared_note: string;
   groups: Record<Group, string>;
   moves: Record<MoveId, string>;
@@ -78,6 +78,7 @@ const tr: Words = {
   rep: "{n}. tekrar",
   blind: "Bu açıdan göremediklerim: {list}.",
   weak: "Bu açıdan kaçırabildiklerim: {list}. Bunları kendin de kontrol et.",
+  ahead: "Telefon tam karşındaydı. Bir adım yana koyarsan kalçanı ve kollarını daha iyi görürüm.",
   check: "Yanıldım mı?",
   check_why: "Yanlış değerlendirdiğim tekrarlara dokun, sonra kaydı paylaş. Kayıtta yalnızca eklem noktaları var, görüntün yok.",
   was_good: "yanlış değerlendirildi",
@@ -89,7 +90,7 @@ const tr: Words = {
     squat: "Önünü kameraya dön, başından ayaklarına kadar görün. En çok hatayı önden görürüm.",
     curl: "Çapraz dur, başından kalçana kadar görün. En çok hatayı oradan görürüm.",
     press: "Önünü kameraya dön, sonra çok hafif yana çevir. Kalçandan, yukarı kalkan ellerine kadar görün.",
-    pushup: "Telefonu yere yakın, tam yanına koy. Başından ayaklarına kadar görün, telefona yakın kolun hep görünsün.",
+    pushup: "Telefonu yere yakın koy: ya tam yanına ya da önüne, bir adım yana kaydırarak. Yandan başından ayaklarına kadar, önden başın, omuzların ve ellerin hep görünsün.",
     rdl: "Yan ya da çapraz dur, başından ayaklarına kadar görün. Sırtının yuvarlandığını göremem, onu sen kontrol et.",
     lunge: "Önünü kameraya dön, başından ayaklarına kadar görün. Yandan dizinin içe kaçtığını göremem.",
     row: "Yan ya da çapraz dur. Sırtının yuvarlandığını göremem, onu sen kontrol et.",
@@ -378,6 +379,7 @@ const en: Words = {
   rep: "Rep {n}",
   blind: "What I cannot see from this angle: {list}.",
   weak: "What I can miss from this angle: {list}. Check these yourself too.",
+  ahead: "The phone was exactly in front of you. One step to the side and I see your hips and arms better.",
   check: "Was I wrong?",
   check_why: "Tap the reps I judged wrong, then share the recording. It holds only joint positions, no pictures.",
   was_good: "judged wrong",
@@ -389,7 +391,7 @@ const en: Words = {
     squat: "Face the camera and be visible from head to feet. From the front I see the most mistakes.",
     curl: "Stand at an angle, visible from head to hips. I see the most mistakes from there.",
     press: "Face the camera, then turn slightly to one side. Be visible from your hips to your raised hands.",
-    pushup: "Put the phone near the floor, right beside you. Be visible from head to feet, and keep the arm near the phone in sight.",
+    pushup: "Put the phone near the floor: right beside you, or in front of you and one step to the side. From the side be visible from head to feet, from the front keep your head, shoulders and hands in sight.",
     rdl: "Stand sideways or at an angle, visible from head to feet. I cannot see a rounded back, so check that yourself.",
     lunge: "Face the camera, visible from head to feet. From the side I cannot see your knee fall in.",
     row: "Stand sideways or at an angle. I cannot see a rounded back, so check that yourself.",

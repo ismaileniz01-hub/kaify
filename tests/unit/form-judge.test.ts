@@ -3,7 +3,9 @@ import { describe, expect, it } from "vitest";
 import { toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
 import { createCoach } from "@/lib/form-judge/coach";
 import { createHalves } from "@/lib/form-judge/halves";
-import type { Model, Verdict } from "@/lib/form-judge/judge";
+import { bentArms, viewOf, type Model, type Verdict } from "@/lib/form-judge/judge";
+import { CHANNELS, STEPS } from "@/lib/form-judge/features";
+import { armsStraight, measure, MEASURES } from "@/lib/form-judge/measures";
 import { linesFor } from "@/lib/form-judge/lines";
 import { FAULTS, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
 import { createNet } from "@/lib/form-judge/net";
@@ -261,5 +263,45 @@ describe("half reps", () => {
   it("needs several alike when no rep came before them", () => {
     expect(watch([0.2, 1], isRep)).toEqual([]);
     expect(watch([0.2, 0.2, 0.2], isRep)).toEqual([2]);
+  });
+});
+
+describe("what is measured about somebody on their hands", () => {
+  /** Shoulders, elbows and wrists seen from the front; `out` is how far the elbows stick out. */
+  const pose = (out: number) => {
+    const steps = new Float32Array(CHANNELS * STEPS);
+    const put = (joint: number, x: number, y: number) => {
+      for (let k = 0; k < STEPS; k++) [x, y, 0, x, y].forEach((value, c) => (steps[(joint * 5 + c) * STEPS + k] = value));
+    };
+    [-1, 1].forEach((side, i) => {
+      put(3 + i, side * 0.35, 1);
+      put(5 + i, side * (0.35 + out), 0.5);
+      put(7 + i, side * 0.35, 0);
+    });
+    return steps;
+  };
+
+  it("tells a straight arm from a bent one", () => {
+    expect(armsStraight(pose(0))).toBeCloseTo(180, 0);
+    expect(armsStraight(pose(0.5))).toBeCloseTo(90, 0);
+  });
+
+  it("says less about bent arms the straighter they are, and nothing when a slow phone took too few pictures", () => {
+    expect(bentArms(0.8, 20, 150)).toBeCloseTo(0.8);
+    expect(bentArms(0.8, 20, 168)).toBeCloseTo(0.3);
+    expect(bentArms(0.8, 20, 178)).toBe(0);
+    expect(bentArms(0.8, 9, 150)).toBe(0);
+  });
+
+  it("measures heights in shoulder widths, and stays finite when the shoulders cover each other", () => {
+    const rows = measure(pose(0));
+    expect(rows).toHaveLength(MEASURES * STEPS);
+    expect(rows[0]).toBeCloseTo(1 / 0.7);
+    expect([...measure(new Float32Array(CHANNELS * STEPS))].every(Number.isFinite)).toBe(true);
+  });
+
+  it("knows exactly in front from a step beside it, only where the model does", () => {
+    const at = (degrees: number, limits: Partial<Model["limits"]>) => viewOf({ limits: { front: {}, diagonal: {}, side: {}, behind: {}, ...limits } }, Math.sin((degrees * Math.PI) / 180), Math.cos((degrees * Math.PI) / 180));
+    expect([at(4, { ahead: {} }), at(-4, { ahead: {} }), at(15, { ahead: {} }), at(4, {}), at(90, { ahead: {} })]).toEqual(["ahead", "ahead", "front", "front", "side"]);
   });
 });

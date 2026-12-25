@@ -197,8 +197,9 @@ export function JudgeScreen({ lang }: { lang: string }) {
             <JudgeResult
               key={set.recording.frames.length}
               set={set}
-              blind={set.side && loaded ? loaded.model.blind[set.side] : []}
-              weak={set.side && loaded ? loaded.model.weak[set.side] : []}
+              blind={(set.side && loaded?.model.blind[set.side]) || []}
+              weak={(set.side && loaded?.model.weak[set.side]) || []}
+              isAhead={set.side === "ahead"}
               words={words}
             />
           ) : (

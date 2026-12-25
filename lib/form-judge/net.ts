@@ -1,4 +1,5 @@
 import { CHANNELS, GLOBALS, STEPS, type Features } from "./features";
+import { MEASURES, measure } from "./measures";
 
 /** Weights of one small network, as small whole numbers with one scale per row. Written by the training script. */
 export type Weights = { width: number; hidden: number; outputs: number; layers: Record<LayerId, Packed> };
@@ -19,21 +20,30 @@ function slide(input: Float32Array, rows: number, weight: Float32Array, bias: Fl
   const out = bias.length;
   const result = new Float32Array(out * STEPS);
   const reach = (size - 1) / 2;
+  const sums = new Float64Array(STEPS);
   for (let o = 0; o < out; o++) {
-    for (let t = 0; t < STEPS; t++) {
-      let sum = bias[o];
-      for (let k = Math.max(0, reach - t); k < Math.min(size, STEPS + reach - t); k++) {
-        const at = t + k - reach;
-        for (let r = 0; r < rows; r++) sum += weight[(o * rows + r) * size + k] * input[r * STEPS + at];
+    sums.fill(bias[o]);
+    for (let r = 0; r < rows; r++) {
+      for (let k = 0; k < size; k++) {
+        const share = weight[(o * rows + r) * size + k];
+        // Joints that a movement does not need have no weight at all.
+        if (share === 0) continue;
+        const shift = r * STEPS + k - reach;
+        const end = Math.min(STEPS, STEPS + reach - k);
+        for (let t = Math.max(0, reach - k); t < end; t++) sums[t] += share * input[shift + t];
       }
-      result[o * STEPS + t] = sum;
     }
+    result.set(sums, o * STEPS);
   }
   return result;
 }
 
 function mix(input: Float32Array, weight: Float32Array, bias: Float32Array): Float32Array {
-  return bias.map((start, o) => input.reduce((sum, value, i) => sum + value * weight[o * input.length + i], start));
+  return bias.map((start, o) => {
+    let sum = start;
+    for (let i = 0; i < input.length; i++) sum += input[i] * weight[o * input.length + i];
+    return sum;
+  });
 }
 
 /** The moment at which the network looks again by itself: the turn of the rep. */
@@ -43,9 +53,15 @@ const TURN = STEPS / 2 - 1;
 export function createNet(weights: Weights) {
   const { width } = weights;
   const w = Object.fromEntries(Object.entries(weights.layers).map(([id, packed]) => [id, unpack(packed)])) as Record<LayerId, Float32Array>;
+  // Some networks were also shown what can be measured directly.
+  const rows = w.mx.length;
+  if (rows !== CHANNELS && rows !== CHANNELS + MEASURES) throw new Error("form-judge: wrong network");
   return ({ steps, globals }: Features): number[] => {
     if (steps.length !== CHANNELS * STEPS || globals.length !== GLOBALS) throw new Error("form-judge: wrong features");
-    const seen = steps.map((value, i) => {
+    const shown = new Float32Array(rows * STEPS);
+    shown.set(steps);
+    if (rows > CHANNELS) shown.set(measure(steps), steps.length);
+    const seen = shown.map((value, i) => {
       const row = Math.floor(i / STEPS);
       return (value - w.mx[row]) / w.sx[row];
     });
@@ -57,7 +73,7 @@ export function createNet(weights: Weights) {
     const both = new Float32Array(seen.length * 2);
     both.set(seen);
     both.set(change, seen.length);
-    const first = relu(slide(both, CHANNELS * 2, w["a.weight"], w["a.bias"], 1));
+    const first = relu(slide(both, rows * 2, w["a.weight"], w["a.bias"], 1));
     const second = relu(slide(first, width, w["b.weight"], w["b.bias"], 5)).map((value, i) => value + first[i]);
     const third = relu(slide(second, width, w["c.weight"], w["c.bias"], 3));
     const summary = new Float32Array(width * 3 + GLOBALS);
