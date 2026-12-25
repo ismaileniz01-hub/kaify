@@ -20,7 +20,8 @@ const DOWN: Spot = [0, -1, 0];
 
 /**
  * The middle and the upper edge (95 %) of right reps, from the lab. Only what separates right from wrong reps is here: a
- * bend at the start of a rep and the tilt of a forearm are read too roughly to give as a reason.
+ * bend at the start of a rep and the tilt of a forearm are read too roughly to give as a reason. Dips and the chest press
+ * have no measured values yet, theirs are guesses.
  */
 const USUAL: Record<MoveId, Partial<Record<Reason, readonly [number, number]>>> = {
   squat: { chest_drops: [30, 47], partial_depth: [0.15, 0.48], feet_apart: [0.13, 0.4] },
@@ -32,32 +33,32 @@ const USUAL: Record<MoveId, Partial<Record<Reason, readonly [number, number]>>> 
   row: { too_upright: [-52, -32], torso_rises: [8, 20] },
   raise: { above_shoulder: [-0.18, 0.01], partial_top: [0.18, 0.39], torso_swings: [4, 11] },
   lat: { partial_pull: [0.05, 0.27], torso_swings: [6, 14] },
-  bench: { partial_depth: [70, 100], no_lockout: [-155, -120] },
-  bridge: { partial_top: [-165, -140] },
-  thrust: { partial_top: [-165, -140] },
-  pullup: { partial_pull: [0.02, 0.27], torso_swings: [6, 14] },
-  pushdown: { no_lockout: [-160, -140], torso_swings: [4, 11] },
-  deadlift: { hips_not_open: [5, 15], too_upright: [-55, -35] },
-  frontraise: { above_shoulder: [-0.1, 0.1], partial_top: [0.1, 0.35], torso_swings: [4, 11] },
-  upright: { partial_pull: [0.2, 0.4], too_high: [-0.2, 0], torso_swings: [4, 11] },
-  situp: { partial_top: [15, 35], no_full_stretch: [-85, -70] },
-  ohext: { partial_depth: [70, 100], no_lockout: [-160, -140] },
-  legraise: { partial_top: [-80, -60], knees_bend: [-165, -140] },
-  hangraise: { partial_top: [-90, -70], torso_swings: [6, 16] },
-  sidelunge: { feet_together: [-1.8, -1.2], chest_drops: [30, 48] },
-  fly: { partial_top: [0.4, 1], elbow_bends: [-155, -125], torso_swings: [4, 11] },
-  legext: { partial_top: [-165, -145], torso_swings: [4, 11] },
-  legcurl: { partial_top: [90, 115], torso_swings: [4, 11] },
-  legpress: { partial_depth: [90, 115] },
-  abduct: { partial_top: [-1.3, -0.9], torso_swings: [4, 11] },
-  seatrow: { partial_pull: [0.6, 0.8], torso_swings: [6, 16] },
-  invrow: { partial_pull: [0.6, 0.8], hips_sag: [-170, -155] },
+  bench: { partial_depth: [108, 144] },
+  bridge: { partial_top: [-161, -115] },
+  thrust: { partial_top: [-159, -105] },
+  pullup: { partial_pull: [0.11, 0.36], torso_swings: [7, 12] },
+  pushdown: { no_lockout: [-154, -146], torso_swings: [4, 17] },
+  deadlift: { hips_not_open: [15, 25], too_upright: [-65, -38] },
+  frontraise: { above_shoulder: [0.01, 0.26], partial_top: [-0.01, 0.21], torso_swings: [5, 13] },
+  upright: { partial_pull: [0.27, 0.42], too_high: [-0.26, -0.01], torso_swings: [6, 16] },
+  situp: { partial_top: [7, 18] },
+  ohext: { partial_depth: [122, 156] },
+  legraise: { partial_top: [-75, -57], knees_bend: [-162, -139] },
+  hangraise: { partial_top: [-91, -74], torso_swings: [5, 12] },
+  sidelunge: { feet_together: [-1.5, -0.52], chest_drops: [29, 49] },
+  fly: { partial_top: [0.53, 0.87], torso_swings: [3, 11] },
+  legext: { partial_top: [-165, -148], torso_swings: [3, 10] },
+  legcurl: { partial_top: [112, 146], torso_swings: [4, 10] },
+  legpress: { partial_depth: [77, 135] },
+  abduct: { partial_top: [-1.15, -0.85], torso_swings: [3, 8] },
+  seatrow: { partial_pull: [0.72, 0.86], torso_swings: [8, 23] },
+  invrow: { partial_pull: [0.46, 0.63], hips_sag: [-168, -159] },
   chestpress: { partial_top: [-155, -135], torso_swings: [4, 11] },
   dips: { partial_depth: [90, 115], no_lockout: [-155, -135] },
-  trikick: { no_lockout: [-155, -135] },
-  skull: { partial_depth: [80, 105], no_lockout: [-155, -135] },
-  reardelt: { partial_top: [-2.2, -1.7], torso_rises: [4, 12] },
-  preacher: { partial_top: [80, 110], elbow_drifts: [60, 85] },
+  trikick: { no_lockout: [-150, -141] },
+  skull: { partial_depth: [100, 151] },
+  reardelt: { partial_top: [-2.55, -1.68], torso_rises: [0, 6] },
+  preacher: { partial_top: [99, 135], elbow_drifts: [67, 89] },
 };
 
 /** Measured on the body itself, larger is worse. The networks never learned what a refused movement lacks. */
@@ -125,7 +126,9 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
     case "pullup":
       return { partial_pull: hands(TURN), torso_swings: swing() };
     case "bench":
-      return { partial_depth: elbow(TURN), no_lockout: -elbow(START) };
+    case "ohext":
+    case "skull":
+      return { partial_depth: elbow(TURN) };
     case "bridge":
     case "thrust":
       return { partial_top: -straight(AT.shoulder, AT.hip, AT.knee, TURN) };
@@ -141,9 +144,7 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
     case "upright":
       return { partial_pull: -hands(TURN), too_high: hands(TURN), torso_swings: swing() };
     case "situp":
-      return { partial_top: lean(TURN), no_full_stretch: -lean(START) };
-    case "ohext":
-      return { partial_depth: elbow(TURN), no_lockout: -elbow(START) };
+      return { partial_top: lean(TURN) };
     case "legraise":
       // Lying down, the thighs start level and end above the hips.
       return { partial_top: -(thighs(TURN) - 90), knees_bend: -straight(AT.hip, AT.knee, AT.ankle, TURN) };
@@ -154,7 +155,7 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
       return { feet_together: -Math.abs(feet[0]), chest_drops: lean(TURN) };
     }
     case "fly":
-      return { partial_top: size(minus(spot(AT.wrist, TURN), spot(AT.wrist + 1, TURN))), elbow_bends: -elbow(START), torso_swings: swing() };
+      return { partial_top: size(minus(spot(AT.wrist, TURN), spot(AT.wrist + 1, TURN))), torso_swings: swing() };
     case "legext":
       return { partial_top: -straight(AT.hip, AT.knee, AT.ankle, TURN), torso_swings: swing() };
     case "legcurl":
@@ -170,7 +171,6 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
     case "chestpress":
       return { partial_top: -elbow(TURN), torso_swings: swing() };
     case "dips":
-    case "skull":
       return { partial_depth: elbow(TURN), no_lockout: -elbow(START) };
     case "trikick":
       return { no_lockout: -elbow(TURN) };
