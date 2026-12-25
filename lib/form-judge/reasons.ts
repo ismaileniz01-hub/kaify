@@ -186,6 +186,17 @@ export function measure(move: MoveId, { steps }: Features): Partial<Record<Reaso
   }
 }
 
+/**
+ * What a clear mistake measures at least: 95 of 100 clear ones in the lab measured more. Where the network names one and
+ * less is measured, it is wrong. Tried for every measure on real clips: only these two made fewer false alarms.
+ */
+const LEAST: Partial<Record<MoveId, Partial<Record<Reason, number>>>> = { pullup: { torso_swings: 7 }, raise: { above_shoulder: 0.15 } };
+/** Whether the body itself shows a named mistake. A mistake that is not measured is left to the networks. */
+export function isShown(move: MoveId, fault: FaultId, features: Features): boolean {
+  const least = LEAST[move]?.[fault];
+  return least === undefined || measure(move, features)[fault]! >= least;
+}
+
 /** What a refused movement is farthest from: the one thing to change so that it counts. */
 export function reasonFor(move: MoveId, features: Features): Reason {
   const values = measure(move, features);

@@ -3,7 +3,7 @@ import { L } from "./body";
 import { feetRise, heelRise, trunkUp } from "./features";
 import { FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
-import { reasonFor, type Reason } from "./reasons";
+import { isShown, reasonFor, type Reason } from "./reasons";
 import { createWatcher, type Attempt } from "./watch";
 
 /** From where the phone sees the person. */
@@ -94,6 +94,7 @@ export function createJudge(model: Model) {
       .filter(({ id }) => !blind.includes(id))
       .filter(({ id }) => id !== "heels_lift" || (canSeeHeels && heelRise(features) > HEEL_RISE))
       .filter(({ id }) => id !== "feet_lift" || feetRise(features) > FEET_RISE)
+      .filter(({ id, over }) => over <= 0 || isShown(move, id, features))
       .sort((a, b) => b.over - a.over);
     const faults = found.filter(({ over }) => over > 0).map(({ id }) => id);
     return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, worst: found[0]?.over ?? 0 };
