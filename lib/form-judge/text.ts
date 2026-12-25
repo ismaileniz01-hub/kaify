@@ -1,4 +1,4 @@
-import type { FaultId, MoveId } from "./moves";
+import type { FaultId, Group, MoveId } from "./moves";
 import type { Reason } from "./reasons";
 
 type Fault = { name: string; cue: string; why: string };
@@ -10,6 +10,7 @@ type Words = {
   worst: string; drawing: string; result: string; nothing: string; none_counted: string; all_good: string; one_thing: string; score: string;
   unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; check: string; check_why: string; was_good: string; share: string;
   shared_note: string;
+  groups: Record<Group, string>;
   moves: Record<MoveId, string>;
   place: Record<MoveId, string>;
   /** `name` for the list, `cue` is said: what to do, not what was wrong. `why` for the result. */
@@ -76,6 +77,7 @@ const tr: Words = {
   was_good: "yanlış değerlendirildi",
   share: "Nokta kaydını paylaş",
   shared_note: "Sen paylaşmadıkça hiçbir yere gitmez.",
+  groups: { legs: "Bacak ve kalça", chest: "Göğüs", back: "Sırt", shoulders: "Omuz", arms: "Kol" },
   moves: { squat: "Squat", curl: "Biceps curl", press: "Omuz press", pushup: "Şınav", rdl: "Romen deadlift", lunge: "Lunge", row: "Eğilerek çekiş", raise: "Yana açış", lat: "Lat çekiş", bench: "Bench press", bridge: "Yerde kalça köprüsü", thrust: "Hip thrust", pullup: "Barfiks", pushdown: "Triceps itiş", deadlift: "Deadlift", frontraise: "Öne açış", upright: "Dik çekiş", situp: "Mekik", ohext: "Baş üstü triceps", legraise: "Yatarak bacak kaldırma", hangraise: "Asılı bacak kaldırma", sidelunge: "Yana lunge", fly: "Kablo göğüs açış", legext: "Bacak uzatma", legcurl: "Oturarak bacak bükme", legpress: "Leg press", abduct: "Bacak dışa açma", seatrow: "Oturarak çekiş", invrow: "Ters çekiş", chestpress: "Makinede göğüs itiş", dips: "Dips", trikick: "Triceps geri itiş", skull: "Yatarak triceps", reardelt: "Eğilerek yana açış", preacher: "Sehpada biceps curl" },
   place: {
     squat: "Başından ayaklarına kadar görün. En çok hatayı çaprazdan görürüm.",
@@ -369,6 +371,7 @@ const en: Words = {
   was_good: "judged wrong",
   share: "Share joint recording",
   shared_note: "It goes nowhere unless you share it.",
+  groups: { legs: "Legs and hips", chest: "Chest", back: "Back", shoulders: "Shoulders", arms: "Arms" },
   moves: { squat: "Squat", curl: "Biceps curl", press: "Shoulder press", pushup: "Push-up", rdl: "Romanian deadlift", lunge: "Lunge", row: "Bent-over row", raise: "Lateral raise", lat: "Lat pulldown", bench: "Bench press", bridge: "Glute bridge", thrust: "Hip thrust", pullup: "Pull-up", pushdown: "Triceps pushdown", deadlift: "Deadlift", frontraise: "Front raise", upright: "Upright row", situp: "Sit-up", ohext: "Overhead triceps extension", legraise: "Lying leg raise", hangraise: "Hanging leg raise", sidelunge: "Side lunge", fly: "Cable chest fly", legext: "Leg extension", legcurl: "Seated leg curl", legpress: "Leg press", abduct: "Hip abduction", seatrow: "Seated row", invrow: "Inverted row", chestpress: "Machine chest press", dips: "Dips", trikick: "Triceps kickback", skull: "Lying triceps extension", reardelt: "Bent-over rear raise", preacher: "Preacher curl" },
   place: {
     squat: "Be visible from head to feet. I see the most mistakes at an angle.",

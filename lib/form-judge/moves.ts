@@ -51,8 +51,16 @@ export const FAULTS = {
 export type FaultId = (typeof FAULTS)[MoveId][number];
 export const MOVES = Object.keys(FAULTS) as MoveId[];
 /** Movements whose judge was proven on people it had never seen. Only these are shown and have a model. */
-export const READY = ["squat", "curl", "press", "pushup", "lunge", "row", "raise", "lat"] as const satisfies readonly MoveId[];
-export type ReadyId = (typeof READY)[number];
+export const GROUPS = {
+  legs: ["squat", "lunge"],
+  chest: ["pushup"],
+  back: ["row", "lat"],
+  shoulders: ["press", "raise"],
+  arms: ["curl"],
+} as const satisfies Record<string, readonly MoveId[]>;
+export type Group = keyof typeof GROUPS;
+export type ReadyId = (typeof GROUPS)[Group][number];
+export const READY: readonly ReadyId[] = Object.values(GROUPS).flat();
 
 type Rule = {
   limbs: readonly Limb[];

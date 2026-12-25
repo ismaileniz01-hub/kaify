@@ -8,7 +8,7 @@ import { UNTIDY } from "@/components/form-coach/paint-body";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Model } from "@/lib/form-judge/judge";
-import { READY, type MoveId, type ReadyId } from "@/lib/form-judge/moves";
+import { GROUPS, type Group, type MoveId, type ReadyId } from "@/lib/form-judge/moves";
 import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
 import { JudgeResult } from "./JudgeResult";
 import { useJudgeCamera, type Finished, type Live } from "./useJudgeCamera";
@@ -49,6 +49,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
   const bar = useRef<HTMLDivElement>(null);
   const { voice, muted, toggle } = useCoachVoice(spoken);
   const [move, setMove] = useState<ReadyId>("squat");
+  const group = (Object.keys(GROUPS) as Group[]).find((id) => (GROUPS[id] as readonly ReadyId[]).includes(move))!;
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [isMissing, setIsMissing] = useState(false);
   const [set, setSet] = useState<Finished | null>(null);
@@ -186,7 +187,12 @@ export function JudgeScreen({ lang }: { lang: string }) {
             <>
               <fieldset className="fj__moves">
                 <legend className="ink-label">{words.pick}</legend>
-                {READY.map((id) => (
+                <div className="fj__groups">
+                  {(Object.keys(GROUPS) as Group[]).map((id) => (
+                    <button key={id} type="button" className="touch-44" aria-pressed={group === id} onClick={() => setMove(GROUPS[id][0])}>{words.groups[id]}</button>
+                  ))}
+                </div>
+                {GROUPS[group].map((id) => (
                   <label key={id} className="touch-44">
                     <input type="radio" name="move" checked={move === id} onChange={() => setMove(id)} />
                     <span>{words.moves[id]}</span>

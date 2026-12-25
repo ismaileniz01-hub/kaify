@@ -40,6 +40,27 @@
   border: 0;
 }
 
+.fj__groups {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+}
+
+.fj__groups button {
+  padding: 0 0.75rem;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--fg-2);
+  font-weight: 600;
+}
+
+.fj__groups button[aria-pressed="true"] {
+  border-bottom-color: #5eead4;
+  color: var(--fg-1);
+}
+
 .fj__moves legend {
   margin-bottom: 0.5rem;
 }
