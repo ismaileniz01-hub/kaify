@@ -3,7 +3,7 @@ import { createTracker } from "@/lib/form-coach/tracker";
 import { createBuilder, type Build } from "./body";
 import { describe, type Features } from "./features";
 import { heightOf, progressOf, RULES, type Limb, type MoveId } from "./moves";
-import { createSwings, type Swing } from "./swings";
+import { ATTEMPT, createSwings, type Swing } from "./swings";
 
 export type Attempt = { limb: Limb; swing: Swing; features: Features; build: Build };
 
@@ -46,6 +46,8 @@ export function createWatcher(move: MoveId) {
     /** When each limb began the swing it is in. */
     since: (): number[] => [...swings.values()].flatMap((counter) => counter.current()?.from ?? []),
     running: () => [...swings.values()].some((counter) => counter.current() !== null),
+    /** The movement that is going on already went far enough to be judged. */
+    isRep: () => [...swings.values()].some((counter) => (counter.current()?.high ?? 0) >= ATTEMPT),
     frames: () => frames,
     /** The person was lost: what comes next is a new movement. */
     lose() {

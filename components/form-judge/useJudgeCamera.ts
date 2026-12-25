@@ -214,7 +214,8 @@ export function useJudgeCamera(
         const share = Math.min(1.15, Math.max(0, state.progress));
         bar.current?.style.setProperty("--reach", share.toFixed(3));
         const { last } = state;
-        const isGlowing = last?.kind === "fault" && now - last.t < GLOW_MS;
+        const told = last?.faults[0] ?? last?.small;
+        const isGlowing = last && told && now - last.t < GLOW_MS;
         paint(overlay.current, element, {
           points: glide.at(now),
           main: null,
@@ -223,7 +224,7 @@ export function useJudgeCamera(
           isSure,
           reps: state.reps.filter(({ kind }) => kind === "good").length,
           wrong: [],
-          soft: isGlowing ? linesFor(model.move, last.faults[0], last.limb) : [],
+          soft: isGlowing ? linesFor(model.move, told, last.limb) : [],
           spotlight,
           isMirrored: camera === "user",
           now,

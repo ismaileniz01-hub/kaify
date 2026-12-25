@@ -6,7 +6,7 @@ type Words = {
   title: string; pick: string; intro: string[]; start: string; again: string; other_move: string; finish: string;
   loading: string; switch_camera: string; sound_on: string; sound_off: string; mine: string; no_permission: string;
   no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
-  lost: string; right: string; unseen: string; not_counted: string; right_way: string; best: string;
+  lost: string; right: string; right_but: string; fixed: string; small_thing: string; small_note: string; unseen: string; not_counted: string; right_way: string; best: string;
   worst: string; drawing: string; result: string; nothing: string; none_counted: string; all_good: string; one_thing: string; score: string;
   unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; weak: string; check: string; check_why: string; was_good: string; share: string;
   shared_note: string;
@@ -22,6 +22,7 @@ type Words = {
   feet_apart: { name: string; cue: string };
   feet_together: { name: string; cue: string };
   not_lying: { name: string; cue: string };
+  not_tall: { name: string; cue: string };
   wrong_path: string;
 };
 
@@ -53,6 +54,10 @@ const tr: Words = {
   begin: "Yerin iyi, başlayabilirsin.",
   lost: "Seni göremiyorum.",
   right: "Doğru",
+  right_but: "Doğru, ufak bir şey",
+  fixed: "İşte böyle, düzelttin.",
+  small_thing: "Tekrarların doğru, bir ufak düzeltme",
+  small_note: "Doğru, ufak düzeltme: {name}",
   unseen: "Bu tekrarı iyi göremedim.",
   not_counted: "Saymadım",
   right_way: "Doğrusu böyle",
@@ -81,7 +86,7 @@ const tr: Words = {
   groups: { legs: "Bacak", chest: "Göğüs", shoulders: "Omuz", arms: "Kol", core: "Karın" },
   moves: { squat: "Squat", curl: "Biceps curl", press: "Omuz press", pushup: "Şınav", rdl: "Romen deadlift", lunge: "Lunge", row: "Eğilerek çekiş", raise: "Yana açış", lat: "Lat çekiş", bench: "Bench press", bridge: "Yerde kalça köprüsü", thrust: "Hip thrust", pullup: "Barfiks", pushdown: "Triceps itiş", deadlift: "Deadlift", frontraise: "Öne açış", upright: "Dik çekiş", situp: "Mekik", ohext: "Baş üstü triceps", legraise: "Yatarak bacak kaldırma", hangraise: "Asılı bacak kaldırma", sidelunge: "Yana lunge", fly: "Kablo göğüs açış", legext: "Bacak uzatma", legcurl: "Oturarak bacak bükme", legpress: "Leg press", abduct: "Bacak dışa açma", seatrow: "Oturarak çekiş", invrow: "Ters çekiş", chestpress: "Makinede göğüs itiş", dips: "Dips", trikick: "Triceps geri itiş", skull: "Yatarak triceps", reardelt: "Eğilerek yana açış", preacher: "Sehpada biceps curl" },
   place: {
-    squat: "Başından ayaklarına kadar görün. En çok hatayı çaprazdan görürüm.",
+    squat: "Önünü kameraya dön, başından ayaklarına kadar görün. En çok hatayı önden görürüm.",
     curl: "Çapraz dur, başından kalçana kadar görün. En çok hatayı oradan görürüm.",
     press: "Kalçandan, yukarı kalkan ellerine kadar görün. Önünü kameraya dön, yandan çok az hata görürüm.",
     pushup: "Telefonu yere yakın koy, yan dur. Başından ayaklarına kadar görün.",
@@ -100,8 +105,8 @@ const tr: Words = {
     upright: "Önünü kameraya dön ya da çapraz dur, başından kalçana kadar görün.",
     situp: "Telefonu yere yakın koy, yan yat. Başından ayaklarına kadar görün.",
     ohext: "Önünü kameraya dön ya da yan dur. Kalçandan, yukarı uzanan ellerine kadar görün.",
-    legraise: "Telefonu yere yakın koy, yan yat. Yukarı kalkan ayakların da görünsün.",
-    hangraise: "Bardaki ellerinden ayaklarına kadar görün. En iyisi yandan.",
+    legraise: "Telefonu yere yakın koy, yanın ile ayak ucunun arasına, yani çapraza. Yukarı kalkan ayakların da görünsün.",
+    hangraise: "Bardaki ellerinden ayaklarına kadar görün. En iyisi çaprazdan.",
     sidelunge: "Önünü kameraya dön. Yana attığın adım da görünsün.",
     fly: "Çapraz dur, iki elin de hep görünsün. Hataları en iyi oradan görürüm.",
     legext: "Yan ya da çapraz otur, kalçandan ayaklarına kadar görün.",
@@ -157,6 +162,7 @@ const tr: Words = {
   feet_apart: { name: "Ayakların yan yana değildi", cue: "İki ayağını aynı hizada yere bas." },
   feet_together: { name: "Ayakların yan yanaydı", cue: "Bir ayağınla büyük bir adım at." },
   not_lying: { name: "Gövden dikti", cue: "Bu hareket yatarak yapılır, sırtüstü uzan." },
+  not_tall: { name: "Gövden dik değildi", cue: "Bu hareket ayakta veya otururken yapılır, gövdeni dik tut." },
   wrong_path: "Hareketin yolu farklıydı",
   faults: {
     partial_depth: { name: "Yeterince inmedin", cue: "Biraz daha in.", why: "Kalçan diz hizasına gelince bacakların tam çalışır." },
@@ -348,6 +354,10 @@ const en: Words = {
   begin: "Good spot, you can begin.",
   lost: "I cannot see you.",
   right: "Right",
+  right_but: "Right, one small thing",
+  fixed: "That is it, you fixed it.",
+  small_thing: "Your reps are right, one small thing to change",
+  small_note: "Right, small thing: {name}",
   unseen: "I could not see that rep well.",
   not_counted: "Not counted",
   right_way: "The right way",
@@ -376,7 +386,7 @@ const en: Words = {
   groups: { legs: "Legs", chest: "Chest", shoulders: "Shoulders", arms: "Arms", core: "Core" },
   moves: { squat: "Squat", curl: "Biceps curl", press: "Shoulder press", pushup: "Push-up", rdl: "Romanian deadlift", lunge: "Lunge", row: "Bent-over row", raise: "Lateral raise", lat: "Lat pulldown", bench: "Bench press", bridge: "Glute bridge", thrust: "Hip thrust", pullup: "Pull-up", pushdown: "Triceps pushdown", deadlift: "Deadlift", frontraise: "Front raise", upright: "Upright row", situp: "Sit-up", ohext: "Overhead triceps extension", legraise: "Lying leg raise", hangraise: "Hanging leg raise", sidelunge: "Side lunge", fly: "Cable chest fly", legext: "Leg extension", legcurl: "Seated leg curl", legpress: "Leg press", abduct: "Hip abduction", seatrow: "Seated row", invrow: "Inverted row", chestpress: "Machine chest press", dips: "Dips", trikick: "Triceps kickback", skull: "Lying triceps extension", reardelt: "Bent-over rear raise", preacher: "Preacher curl" },
   place: {
-    squat: "Be visible from head to feet. I see the most mistakes at an angle.",
+    squat: "Face the camera and be visible from head to feet. From the front I see the most mistakes.",
     curl: "Stand at an angle, visible from head to hips. I see the most mistakes from there.",
     press: "Be visible from your hips to your raised hands. Face the camera, from the side I see very few mistakes.",
     pushup: "Put the phone near the floor and turn your side to it. Be visible from head to feet.",
@@ -395,8 +405,8 @@ const en: Words = {
     upright: "Face the camera or stand at an angle, visible from head to hips.",
     situp: "Put the phone near the floor and lie sideways to it. Be visible from head to feet.",
     ohext: "Face the camera or stand sideways. Be visible from your hips to your raised hands.",
-    legraise: "Put the phone near the floor and lie sideways to it. Your raised feet must stay visible.",
-    hangraise: "Be visible from your hands on the bar to your feet. Sideways is best.",
+    legraise: "Put the phone near the floor, between your side and your feet, so at an angle. Your raised feet must stay visible.",
+    hangraise: "Be visible from your hands on the bar to your feet. At an angle is best.",
     sidelunge: "Face the camera. The step to the side must stay visible.",
     fly: "Stand at an angle. Both hands must stay visible. I see mistakes best from there.",
     legext: "Sit sideways or at an angle, visible from hips to feet.",
@@ -452,6 +462,7 @@ const en: Words = {
   feet_apart: { name: "Your feet were not level", cue: "Put both feet on the floor side by side." },
   feet_together: { name: "Your feet were side by side", cue: "Take a big step with one foot." },
   not_lying: { name: "Your upper body was upright", cue: "This movement is done lying on your back." },
+  not_tall: { name: "Your upper body was not upright", cue: "This movement is done standing or sitting, keep your upper body upright." },
   wrong_path: "The movement took another path",
   faults: {
     partial_depth: { name: "Not deep enough", cue: "Go a little deeper.", why: "Your legs do the full work once your hips reach knee height." },
@@ -624,4 +635,4 @@ export const faultWords = (words: Words, move: MoveId, fault: FaultId): Fault =>
 
 /** What was wrong and what to do about it, for a movement that was not counted. */
 export const reasonWords = (words: Words, move: MoveId, reason: Reason): { name: string; cue: string } =>
-  reason === "wrong_path" ? { name: words.wrong_path, cue: words.paths[move] } : reason === "feet_apart" || reason === "feet_together" || reason === "not_lying" ? words[reason] : faultWords(words, move, reason);
+  reason === "wrong_path" ? { name: words.wrong_path, cue: words.paths[move] } : reason === "feet_apart" || reason === "feet_together" || reason === "not_lying" || reason === "not_tall" ? words[reason] : faultWords(words, move, reason);

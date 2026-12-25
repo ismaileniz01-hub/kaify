@@ -1,8 +1,8 @@
 import { STEPS, type Features } from "./features";
 import type { FaultId, MoveId } from "./moves";
 
-/** Why a movement was not counted. The last four are no mistake of a rep but keep it from being one. */
-export type Reason = FaultId | "feet_apart" | "feet_together" | "not_lying" | "wrong_path";
+/** Why a movement was not counted. The last five are no mistake of a rep but keep it from being one. */
+export type Reason = FaultId | "feet_apart" | "feet_together" | "not_lying" | "not_tall" | "wrong_path";
 
 /** Rows of the joints in the features, the left one of each pair. */
 const AT = { shoulder: 3, elbow: 5, wrist: 7, hip: 9, knee: 11, ankle: 13 } as const;

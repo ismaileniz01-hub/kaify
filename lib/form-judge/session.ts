@@ -1,4 +1,5 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
+import { createCoach } from "./coach";
 import { createJudge, type Model, type Side, type Verdict } from "./judge";
 import { L } from "./body";
 import { RULES, type FaultId, type MoveId } from "./moves";
@@ -35,8 +36,12 @@ const SURE = 0.5;
 const EDGE = 0.01;
 /** Trunk length in picture heights. */
 const SMALLEST = 0.09;
+/** Whoever lies fills the width of a phone, not its height, and is still read well when smaller. */
+const SMALLEST_LYING = 0.06;
 /** Trunk length over shoulder width. */
 const WIDE = 1.4;
+/** From the nose to the ankles it is about this many trunk lengths. */
+const TALL = 3;
 /** The hands go up by about this many trunk lengths above the shoulders. */
 const OVERHEAD = 1.05;
 
@@ -48,7 +53,9 @@ export function placementOf(move: MoveId, frame: Frame | null, aspect: number): 
   const length = (a: number, b: number) => Math.hypot(points[a].x - points[b].x, points[a].y - points[b].y);
   // Bent over towards the camera the trunk looks short, but then the shoulders look wide.
   const trunk = Math.max(length(L.shoulder, L.hip), length(L.shoulder + 1, L.hip + 1), WIDE * length(L.shoulder, L.shoulder + 1));
-  if (trunk < SMALLEST) return "too_far";
+  // Lying at an angle to the camera the trunk looks short from everywhere, but the legs or the whole body do not.
+  const legs = [0, 1].flatMap((side) => [length(L.hip + side, L.knee + side), length(L.knee + side, L.ankle + side), length(0, L.ankle + side) / TALL]);
+  if (Math.max(trunk, ...legs) < (RULES[move].flat === undefined ? SMALLEST : SMALLEST_LYING)) return "too_far";
   const halves = [0, 1].map((side) => RULES[move].needed.map((i) => points[i + side]));
   if (!halves.some((half) => half.every(isIn))) return "too_close";
   if (move === "press" && Math.max(points[L.shoulder].y, points[L.shoulder + 1].y) + OVERHEAD * trunk > 1) return "too_close";
@@ -58,6 +65,7 @@ export function placementOf(move: MoveId, frame: Frame | null, aspect: number): 
 /** One set from the first look to its end. Knows no camera and no screen. */
 export function createSession(model: Model) {
   const judge = createJudge(model);
+  const coach = createCoach(model.notes);
   let phase: SessionState["phase"] = "placing";
   let placement: Placement = "nobody";
   let goodSince: number | null = null;
@@ -70,14 +78,16 @@ export function createSession(model: Model) {
   const reps: Verdict[] = [];
   const refused: Verdict[] = [];
 
-  const take = (verdict: Verdict) => {
+  const take = (judged: Verdict) => {
+    let verdict = judged;
     if (verdict.kind === "other") {
-      if (phase !== "running" || verdict.reach < WORTH) return;
+      if (phase !== "running" || (verdict.reach < WORTH && !verdict.isHalf)) return;
       refused.push(verdict);
     } else {
       // Whoever begins at once is not made to wait, but a movement nobody could see begins nothing.
       if (phase === "placing" && (verdict.kind === "unseen" || placement !== "good")) return;
       phase = "running";
+      verdict = { ...judged, ...coach.push(judged, judge.side()) };
       reps.push(verdict);
     }
     activeAt = verdict.t;
@@ -133,14 +143,19 @@ export type Summary = {
   unseen: number;
   /** How often each mistake was made, the most frequent first. */
   faults: Array<{ id: FaultId; reps: number }>;
+  /** The same for small things in reps that were right. */
+  small: Array<{ id: FaultId; reps: number }>;
   best: Verdict | null;
   worst: Verdict | null;
 };
 
 export function summarize(reps: Verdict[]): Summary {
-  const count = new Map<FaultId, number>();
-  for (const id of reps.flatMap(({ faults }) => faults)) count.set(id, (count.get(id) ?? 0) + 1);
-  const faults = [...count].map(([id, times]) => ({ id, reps: times })).sort((a, b) => b.reps - a.reps);
+  const ranked = (ids: FaultId[]) => {
+    const count = new Map<FaultId, number>();
+    for (const id of ids) count.set(id, (count.get(id) ?? 0) + 1);
+    return [...count].map(([id, times]) => ({ id, reps: times })).sort((a, b) => b.reps - a.reps);
+  };
+  const faults = ranked(reps.flatMap((rep) => rep.faults));
   const of = (kind: Verdict["kind"]) => reps.filter((rep) => rep.kind === kind);
   // The rep that shows the mistake the advice is about.
   const wrong = of("fault").filter((rep) => rep.faults[0] === faults[0]?.id);
@@ -149,6 +164,7 @@ export function summarize(reps: Verdict[]): Summary {
     good: of("good").length,
     unseen: of("unseen").length,
     faults,
+    small: ranked(reps.flatMap((rep) => rep.small ?? [])),
     best: of("good").sort((a, b) => a.worst - b.worst)[0] ?? null,
     worst: (wrong.length > 0 ? wrong : of("fault")).sort((a, b) => b.worst - a.worst)[0] ?? null,
   };

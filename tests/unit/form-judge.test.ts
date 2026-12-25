@@ -1,6 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { toFrame, type Frame, type Point } from "@/lib/form-coach/frame";
+import { createCoach } from "@/lib/form-judge/coach";
+import { createHalves } from "@/lib/form-judge/halves";
 import type { Model, Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
 import { FAULTS, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
@@ -114,7 +116,7 @@ describe("form judge: a recorded set", () => {
     for (const lang of ["tr", "en"]) {
       const { words } = wordsFor(lang);
       for (const move of MOVES) {
-        for (const reason of [...FAULTS[move], "feet_apart", "feet_together", "not_lying", "wrong_path"] as const) {
+        for (const reason of [...FAULTS[move], "feet_apart", "feet_together", "not_lying", "not_tall", "wrong_path"] as const) {
           const { name, cue } = reasonWords(words, move, reason);
           expect(name && cue).toBeTruthy();
         }
@@ -164,7 +166,7 @@ describe("form judge: where the person stands", () => {
 });
 
 describe("form judge: result", () => {
-  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
+  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, sizes: {}, small: null, isFixed: false, isHalf: false, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
 
   it("does not count unseen reps as right and picks the most frequent mistake", () => {
     const summary = summarize([rep("good", [], -0.4), rep("good", [], -0.1), rep("unseen"), rep("fault", ["heels_lift"], 0.4), rep("fault", ["knees_cave"], 0.1), rep("fault", ["knees_cave"], 0.2)]);
@@ -204,5 +206,59 @@ describe("form judge: result", () => {
     expect(recording.frames.map(({ t }) => t)).toEqual([0, 100]);
     expect(recording.frames[0].points?.[0]).toHaveLength(6);
     expect(recording.reps[0]).toMatchObject({ from: 0, to: 2_000, kind: "good", isWrong: false });
+  });
+});
+
+describe("the coach", () => {
+  const rep = (chest: number, faults: Verdict["faults"] = []): Verdict => ({
+    t: 0, kind: faults.length > 0 ? "fault" : "good", faults, worst: 0, sizes: { chest_drops: chest }, small: null, isFixed: false, isHalf: false, limb: "both", reach: 1, seconds: 2, frames: [], reason: null,
+  });
+  const notes = { front: { chest_drops: { once: 0.3, again: 0.15 } }, diagonal: {}, side: {}, behind: {} };
+  const watch = (sizes: number[]) => {
+    const coach = createCoach(notes);
+    return sizes.map((size) => coach.push(rep(size), "front").small);
+  };
+
+  it("says a small mistake at once when it is sure of it", () => {
+    expect(watch([0.05, 0.4])).toEqual([null, "chest_drops"]);
+  });
+
+  it("says a smaller one only when it comes back", () => {
+    expect(watch([0.2, 0.2, 0.2])).toEqual([null, "chest_drops", "chest_drops"]);
+    expect(watch([0.2, 0.02, 0.02, 0.2])).toEqual([null, null, null, null]);
+  });
+
+  it("notices when the mistake is gone, and says nothing where it cannot see", () => {
+    const coach = createCoach(notes);
+    coach.push(rep(0.8, ["chest_drops"]), "front");
+    expect(coach.push(rep(0.01), "front")).toEqual({ small: null, isFixed: true });
+    expect(createCoach(notes).push(rep(0.9), "side")).toEqual({ small: null, isFixed: false });
+  });
+});
+
+describe("half reps", () => {
+  /** Goes to each height and back in two seconds and rests for one second in between. */
+  const watch = (heights: number[], isRep: (height: number) => boolean) => {
+    const halves = createHalves();
+    const found: number[] = [];
+    heights.forEach((height, k) => {
+      for (let t = 0; t < 3_000; t += 50) {
+        const at = k * 3_000 + t;
+        if (halves.push(at, t < 2_000 ? height * Math.sin((Math.PI * t) / 2_000) ** 2 : 0, false)) found.push(k);
+      }
+      if (isRep(height)) halves.rep({ from: k * 3_000 + 200, top: k * 3_000 + 1_000, to: k * 3_000 + 1_800, low: 0, high: height });
+    });
+    return found;
+  };
+  const isRep = (height: number) => height > 0.5;
+
+  it("notices a rep that was given up early, not the swaying between two reps", () => {
+    expect(watch([1, 1, 0.2, 1], isRep)).toEqual([2]);
+    expect(watch([1, 1, 0.08, 1], isRep)).toEqual([]);
+  });
+
+  it("needs several alike when no rep came before them", () => {
+    expect(watch([0.2, 1], isRep)).toEqual([]);
+    expect(watch([0.2, 0.2, 0.2], isRep)).toEqual([2]);
   });
 });

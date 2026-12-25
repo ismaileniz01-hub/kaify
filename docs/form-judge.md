@@ -18,10 +18,24 @@ A second form check next to the live one ([form-coach.md](form-coach.md)). It sh
    farthest from right reps; when nothing stands out it says how the movement goes. It never just asks for another exercise.
 7. `session.ts` is one set: is the person in the picture, which reps were done, when it ends.
 
+### What a coach would say
+
+A judge that only knows right and wrong keeps quiet about a trunk that leans a little too far. A coach does not.
+
+- **Clear mistake:** the rep is wrong and is corrected at once.
+- **Small mistake:** the rep stays right, but the person hears what to change ("Right. Keep your chest up"). When the judge is
+  sure, it says so at once (`once` in the model); when it is less sure, only if the same thing comes back within three reps
+  (`again`). `coach.ts` decides this.
+- **Corrected:** when what was said is gone in the next rep, the person hears that too.
+- **Half a rep:** a movement that covers less than a quarter of the way is never offered to the networks. Between reps and in
+  their rhythm it is not counted, and the person hears that it did not go far enough (`halves.ts`). Before the first rep this
+  takes three alike in a row, so that getting into place is not mistaken for it.
+
 ## Where the weights come from
 
 They were trained outside this repository on 3D people that do each movement with mistakes of known size, filmed from all
-sides and read by the same pose model. The features come from the code above, so training and app see the same numbers.
+sides and read by the same pose model. The networks learn how large a mistake is, not whether there is one: before, small mistakes
+were taught as right reps, which is why they were never told. The features come from the code above, so training and app see the same numbers.
 Each of the five networks never saw one of the five lab people, and the
 limits come from the reps of that person. Clips of real people are used only to check.
 Every model is blind to the joints that none of its mistakes is about (their weights are zero). In the lab the hands were
@@ -32,7 +46,7 @@ reasons (`reasons.ts`, only those that separate right from wrong reps), its own 
 
 ## Proof (25 December 2026)
 
-A movement is shown only when it passes both exams and names mistakes about as well as the squat. The limits were written down before the exam was opened, and the exam was
+First round. A movement is shown only when it passes both exams and names mistakes about as well as the squat. The limits were written down before the exam was opened, and the exam was
 opened once.
 
 - **Lab:** three sealed sets of films (other people, filmed from behind, movement copied from real recordings) that no network
@@ -58,25 +72,42 @@ The `weak` lists were set with the validation people and an earlier sealed exam,
 What this does not prove: the real clips hold right reps only, so naming mistakes is measured in the lab alone. The side lunge
 rests on one or two real people, and its reps could not be judged by eye (10 of 14 were called right).
 
-### As good as the squat
+### Watching like a coach (second round, 25 December 2026)
 
-Nine more movements passed both exams but are held back: a movement is shown only when it names clear mistakes about as well
-as the squat does. Counted over the validation people and the last two exams (the limits were tuned on the first), from the
-better of the usual sides. A rep that was not counted at all is a missed mistake. "Clear" is a size a trainer would correct,
-"small" is between a clean rep and that: for a push-up an elbow that stops at 85 to 96 degrees, for a squat a trunk that leans 50 to 59 degrees.
+The networks were trained again so that small mistakes are told too. The table above belongs to the first round; this one to the
+version in the app. The films are new and sealed, other people, filmed from the side that the start screen advises. "Before" is
+the first round on the same films.
 
-| Movement | Side | Clear mistakes named | Small mistakes named | The first mistake told is really there |
-| --- | --- | --- | --- | --- |
-| Squat | diagonal | 141 of 158 (89 %) | 12 of 45 (27 %) | 153 of 155 (99 %) |
-| Side lunge | front | 85 of 91 (93 %) | 9 of 26 (35 %) | 94 of 98 (96 %) |
-| Push-up | side | 116 of 133 (87 %) | 19 of 45 (42 %) | 135 of 137 (99 %) |
-| Shoulder press | front | 182 of 187 (97 %) | 21 of 72 (29 %) | 203 of 206 (99 %) |
-| Lateral raise | diagonal | 77 of 86 (90 %) | 6 of 13 (46 %) | 83 of 84 (99 %) |
-| Biceps curl | diagonal | 185 of 212 (87 %) | 12 of 41 (29 %) | 197 of 201 (98 %) |
-| Lying leg raise | side | 77 of 86 (90 %) | 20 of 28 (71 %) | 96 of 97 (99 %) |
-| Hanging leg raise | side | 98 of 115 (85 %) | 10 of 32 (31 %) | 108 of 109 (99 %) |
+- **Clear mistakes noticed:** a size a trainer would correct. A rep that was not counted is a miss, unless the person was told why.
+- **Small mistake told:** stays through the whole set (a squat trunk that leans 50 to 59 degrees) and is told at least once.
+- **Clean set with a word:** a set without mistakes in which something was said all the same.
 
-Held back:
+| Movement | Advised side | Clear mistakes noticed (before) | Small mistake told (before) | Right reps called wrong | Clean set with a word | Real: found / called right (before) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Squat | front | 63 of 70, 90 % (83 %) | 15 of 19 (63 %) | 0 of 74 | 2 of 10 | 62 / 62 of 68 (62 / 59) |
+| Side lunge | front | 84 of 85, 99 % (96 %) | 3 of 4 (2 of 4) | 4 of 101 | 1 of 13 | 14 / - of 14 |
+| Push-up | side | 76 of 85, 89 % (86 %) | 6 of 6 (all) | 0 of 86 | 1 of 6 | 59 / 58 of 60 (59 / 52) |
+| Shoulder press | front | 87 of 90, 97 % (94 %) | 13 of 17 (59 %) | 4 of 81 | 1 of 13 | 47 / 43 of 56 (50 / 46) |
+| Lateral raise | front | 83 of 92, 90 % (83 %) | 15 of 16 (62 %) | 1 of 93 | 4 of 9 | 52 / 48 of 54 (52 / 46) |
+| Biceps curl | diagonal | 91 of 99, 92 % (90 %) | 18 of 27 (56 %) | 1 of 80 | 0 of 13 | 37 / 35 of 38 (37 / 32) |
+| Lying leg raise | diagonal | 64 of 73, 88 % (73 %) | 5 of 6 (1 of 6) | 0 of 89 | 0 of 10 | 6 / 6 of 6 (same) |
+| Hanging leg raise | diagonal | 78 of 87, 90 % (76 %) | 11 of 11 (8 of 11) | 1 of 94 | 1 of 11 | 13 / 13 of 15 (same) |
+
+The limits written down before these films were opened were: 90 % of the clear mistakes, 80 % of the small ones, at most 5 % of
+the right reps called wrong, at most 25 % of the clean sets with a word. **No movement met all four.** Squat, curl, press and
+side lunge miss the second, push-up, both leg raises the first (the hanging one with 89.7 %), the lateral raise the last.
+By that rule the older weights would have stayed. This branch departs from it openly, because the new version names more clear mistakes
+than the older one in every movement; merging the branch is the decision to accept that. These films now serve for tuning, so the next round needs new ones.
+
+The press lost three real reps: in one clip the person curls the weights up before each press, which is now said to be no press.
+
+Still missed most: heels that lift a little (hardly seen from the front), a curl that stops short, a small backward lean in the
+press, elbows not straight at the top of a push-up, a swinging trunk in the raise, and half reps while hanging.
+
+### Held back
+
+Nine more movements passed both exams of the first round, but name clear mistakes less often than the squat did (89 % in the
+same count). Counted over the validation people and the last two exams of that round, from the better of the usual sides.
 
 | Movement | Side | Clear mistakes named | Small mistakes named | The first mistake told is really there |
 | --- | --- | --- | --- | --- |
@@ -93,9 +124,6 @@ Held back:
 What they miss: half pull-ups and half leg extensions are often not counted at all, so nothing is said; hips that do not open
 in a deadlift; a knee that falls in seen from the side (lunge, hip thrust, bridge); arms that do not straighten (both triceps extensions);
 elbows too far back in a fly.
-
-Small mistakes are mostly not told, in the squat neither. More sensitive limits do not solve that: they find few more, and real
-people who do it right are then told they are wrong (push-up 52 to 45 of 60, curl 32 to 27 of 38).
 
 ### Not shown, and why
 

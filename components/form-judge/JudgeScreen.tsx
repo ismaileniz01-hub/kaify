@@ -94,9 +94,16 @@ export function JudgeScreen({ lang }: { lang: string }) {
       const isNew = said.current.fault !== last.reason;
       said.current = { told: live.told, fault: last.reason, times: 0 };
       voice.current?.correction(isNew ? `${words.not_counted}. ${what}. ${cue}` : `${words.not_counted}. ${cue}`, false);
+    } else if (last.small) {
+      // A coach says a small thing once, then waits a few reps before saying it again.
+      const times = said.current.fault === last.small ? said.current.times + 1 : 0;
+      said.current = { told: live.told, fault: last.small, times };
+      if (times % SAY_AGAIN === 0) voice.current?.correction(`${words.right}. ${faultWords(words, move, last.small).cue}`, false);
+      else voice.current?.rep(live.reps);
     } else {
       said.current = { told: live.told, fault: "", times: 0 };
-      voice.current?.rep(live.reps);
+      if (last.isFixed) voice.current?.correction(words.fixed, false);
+      else voice.current?.rep(live.reps);
     }
   }, [live, voice, words, move]);
 
@@ -164,7 +171,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
             <div className="fc__message fj__message" role="status" data-kind={message?.kind}>
               {message ? (
                 <div key={`${live.told}${message.line}`} className="fj__line" data-long={message.line.length > LONG}>
-                  {message.kind === "right" ? <Check aria-hidden /> : null}
+                  {message.kind === "right" || message.kind === "small" ? <Check aria-hidden /> : null}
                   {message.kind === "fix" ? <Wand2 aria-hidden /> : null}
                   {message.kind === "unseen" ? <EyeOff aria-hidden /> : null}
                   <p>
@@ -235,7 +242,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
   );
 }
 
-type Message = { kind: "right" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
+type Message = { kind: "right" | "small" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
 
 /** What stands on the screen: first whether the person can be seen, then the verdict of the last movement. */
 function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move: MoveId): Message {
@@ -243,7 +250,8 @@ function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move
   if (live.phase === "placing") return { kind: "place", line: live.placement === "good" ? words.ready : words[live.placement] };
   if (live.isLost) return { kind: "unseen", line: words.lost };
   if (!last) return { kind: "place", line: words.begin };
-  if (last.kind === "good") return { kind: "right", line: words.right };
+  if (last.kind === "good" && last.small) return { kind: "small", what: words.right_but, line: faultWords(words, move, last.small).cue };
+  if (last.kind === "good") return { kind: "right", line: last.isFixed ? words.fixed : words.right };
   if (last.kind === "fault") {
     const { name, cue } = faultWords(words, move, last.faults[0]);
     return { kind: "fix", what: name, line: cue };

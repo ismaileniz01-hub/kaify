@@ -177,7 +177,8 @@
   list-style: none;
 }
 
-.fj__message[data-kind="right"] {
+.fj__message[data-kind="right"],
+.fj__message[data-kind="small"] {
   background: #0b6b4f;
 }
 

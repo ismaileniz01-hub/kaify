@@ -30,7 +30,7 @@ export function JudgeResult({ set, blind, weak, words }: Props) {
     const summary = summarize(set.reps);
     return { ...summary, bestTake: summary.best && takeOf(set.recording.move, summary.best), worstTake: summary.worst && takeOf(set.recording.move, summary.worst) };
   });
-  const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
+  const { reps, good, unseen, faults, small, bestTake, worstTake } = drawn;
   const { move, refused } = set.recording;
   const share = (
     <>
@@ -62,7 +62,7 @@ export function JudgeResult({ set, blind, weak, words }: Props) {
       </>
     );
   }
-  const [main] = faults;
+  const [main] = [...faults, ...small];
   const namesOf = (ids: FaultId[]) => ids.map((id) => faultWords(words, move, id).name).join(", ");
   const flip = (i: number) =>
     setWrong((before) => {
@@ -78,7 +78,7 @@ export function JudgeResult({ set, blind, weak, words }: Props) {
       </p>
       {main ? (
         <section className="fj__advice">
-          <h2 className="ink-label">{words.one_thing}</h2>
+          <h2 className="ink-label">{faults.length > 0 ? words.one_thing : words.small_thing}</h2>
           <p>{faultWords(words, move, main.id).cue}</p>
           <small>{faultWords(words, move, main.id).why}</small>
         </section>
@@ -102,7 +102,7 @@ export function JudgeResult({ set, blind, weak, words }: Props) {
               <button type="button" className="touch-44" data-kind={rep.kind} aria-pressed={wrong.has(i)} onClick={() => flip(i)}>
                 {rep.kind === "good" ? <Check size={18} aria-hidden /> : rep.kind === "unseen" ? <EyeOff size={18} aria-hidden /> : <X size={18} aria-hidden />}
                 <span>{fill(words.rep, { n: i + 1 })}</span>
-                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? words.right : rep.kind === "unseen" ? words.unseen : faultWords(words, move, rep.faults[0]).name}</span>
+                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? (rep.small ? fill(words.small_note, { name: faultWords(words, move, rep.small).name }) : words.right) : rep.kind === "unseen" ? words.unseen : faultWords(words, move, rep.faults[0]).name}</span>
               </button>
             </li>
           ))}

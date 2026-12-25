@@ -22,8 +22,8 @@ const LEVEL = 0.15;
 const LONGEST_MS = 15_000;
 const SHORTEST_MS = 350;
 
-/** Cuts a stream of progress values into swings. Knows nothing about bodies. */
-export function createSwings() {
+/** Cuts a stream of progress values into swings of at least this size. Knows nothing about bodies. */
+export function createSwings(least = ATTEMPT) {
   let samples: Sample[] = [];
   let low: Sample | null = null;
   let high: Sample | null = null;
@@ -32,22 +32,22 @@ export function createSwings() {
   const finish = (): Swing | null => {
     const [start, top, end] = [low!, high!, back!];
     // Back from the top to the nearest low place: the rest before may have been lower still.
-    let least = top;
+    let lowBefore = top;
     for (const sample of samples.filter((s) => s.t >= start.t && s.t <= top.t).reverse()) {
-      if (sample.p < least.p) least = sample;
-      else if (sample.p > least.p + EARLIER && least.p < (top.p + start.p) / 2) break;
+      if (sample.p < lowBefore.p) lowBefore = sample;
+      else if (sample.p > lowBefore.p + EARLIER && lowBefore.p < (top.p + start.p) / 2) break;
     }
-    const base = Math.max(least.p, end.p);
+    const base = Math.max(lowBefore.p, end.p);
     const way = top.p - base;
-    const lowest = Math.min(least.p, end.p);
+    const lowest = Math.min(lowBefore.p, end.p);
     const isLifted = lowest < BEFORE && base - lowest > LIFTED;
-    const [first, last] = isLifted ? [base + LEVEL, base + LEVEL] : [least.p + NEAR * way, end.p + NEAR * way];
-    const before = samples.filter((s) => s.t >= least.t && s.t <= top.t && s.p <= first).at(-1) ?? least;
+    const [first, last] = isLifted ? [base + LEVEL, base + LEVEL] : [lowBefore.p + NEAR * way, end.p + NEAR * way];
+    const before = samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t && s.p <= first).at(-1) ?? lowBefore;
     const after = samples.find((s) => s.t > top.t && s.p <= last) ?? end;
     samples = samples.filter((s) => s.t >= after.t);
     low = end;
     high = back = null;
-    return after.t - before.t < SHORTEST_MS || top.p < ATTEMPT ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p };
+    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p };
   };
 
   return {
@@ -64,7 +64,7 @@ export function createSwings() {
       }
       if (!high) {
         if (p <= low.p) low = now;
-        else if (p - low.p >= ATTEMPT) high = now;
+        else if (p - low.p >= least) high = now;
         return null;
       }
       if (t - low.t > LONGEST_MS && t - high.t > LONGEST_MS / 2) {
@@ -79,14 +79,14 @@ export function createSwings() {
         return null;
       }
       // Weights that hung down before the first rep do not go back there after it.
-      const way = high.p - Math.max(low.p, Math.min(BEFORE, high.p - ATTEMPT));
+      const way = high.p - Math.max(low.p, Math.min(BEFORE, high.p - least));
       if (high.p - p < BACK * way && !back) return null;
       if (!back || p < back.p) {
         // Creeping on at the end of a rep must not delay its result.
         back = { t: back && back.p - p < 0.012 ? back.t : t, p };
       }
       const wait = high.p - back.p >= SURELY_BACK * way ? SETTLE_MS : UNSURE_MS;
-      return t - back.t >= wait || p - back.p >= ATTEMPT / 2 ? finish() : null;
+      return t - back.t >= wait || p - back.p >= least / 2 ? finish() : null;
     },
     reset() {
       samples = [];

@@ -76,14 +76,20 @@ type Rule = {
   way: readonly [number, number];
   /** Done lying down: at the start the shoulders may be this share of the trunk above the hips. Standing or sitting is about 1. */
   flat?: number;
+  /** How sure the joints must be, where it was measured that less than usual is enough. */
+  sure?: number;
+  /** Done hanging from a bar. */
+  hanging?: boolean;
+  /** Done sitting or standing: the shoulders must be at least this share of the trunk above the hips. */
+  tall?: number;
 };
 
 const ARM = [L.shoulder, L.elbow, L.wrist, L.hip];
 const LEG = [L.shoulder, L.hip, L.knee, L.ankle];
 export const RULES: Record<MoveId, Rule> = {
   squat: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.48] },
-  curl: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.97, -0.07] },
-  press: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.2, 1.13] },
+  curl: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.97, -0.07], sure: 0.35 },
+  press: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.2, 1.13], tall: 0.7 },
   pushup: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [-1, -0.4] },
   rdl: { limbs: ["both"], needed: [...LEG, L.wrist], height: "trunk", way: [0.97, 0.3] },
   lunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.5] },
@@ -93,7 +99,7 @@ export const RULES: Record<MoveId, Rule> = {
   bench: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [0.97, 0.35], flat: 0.8 },
   bridge: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.02, -0.4], flat: 0.5 },
   thrust: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.72, 0.03] },
-  pullup: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1] },
+  pullup: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1], hanging: true },
   pushdown: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.45, -0.95] },
   deadlift: { limbs: ["both"], needed: LEG, height: "trunk", way: [0.5, 0.98] },
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
@@ -101,7 +107,7 @@ export const RULES: Record<MoveId, Rule> = {
   situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
   ohext: { limbs: ["both"], needed: ARM, height: "overhead", way: [0, 1] },
   legraise: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "legs", way: [0, 0.7], flat: 0.5 },
-  hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1] },
+  hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1], hanging: true },
   sidelunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.55] },
   fly: { limbs: ["both"], needed: ARM, height: "apart", way: [2.4, 0.45] },
   legext: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "shins", way: [-0.95, -0.25] },
