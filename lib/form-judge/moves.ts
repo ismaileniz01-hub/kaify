@@ -52,11 +52,12 @@ export type FaultId = (typeof FAULTS)[MoveId][number];
 export const MOVES = Object.keys(FAULTS) as MoveId[];
 /** Movements whose judge was proven on people it had never seen. Only these are shown and have a model. */
 export const GROUPS = {
-  legs: ["squat", "lunge"],
-  chest: ["pushup"],
-  back: ["row", "lat"],
+  legs: ["squat", "lunge", "sidelunge", "deadlift", "thrust", "bridge", "legext"],
+  chest: ["pushup", "fly"],
+  back: ["pullup"],
   shoulders: ["press", "raise"],
-  arms: ["curl"],
+  arms: ["curl", "ohext", "skull"],
+  core: ["legraise", "hangraise"],
 } as const satisfies Record<string, readonly MoveId[]>;
 export type Group = keyof typeof GROUPS;
 export type ReadyId = (typeof GROUPS)[Group][number];

@@ -17,6 +17,8 @@ export type Model = {
   limits: Record<Side, Partial<Record<FaultId, number>>>;
   /** Mistakes that the camera cannot tell from a good rep when it stands there. */
   blind: Record<Side, FaultId[]>;
+  /** Mistakes that are told when they are seen, but are missed too often from there to rely on it. */
+  weak: Record<Side, FaultId[]>;
 };
 
 /**

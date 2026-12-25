@@ -23,13 +23,22 @@ type Loaded = { model: Model; guide: Take };
 /** The networks are data, so they are fetched as files and never parsed as script. */
 const MODELS: Record<ReadyId, URL> = {
   squat: new URL("../../lib/form-judge/models/squat.json", import.meta.url),
-  curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
-  press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
-  pushup: new URL("../../lib/form-judge/models/pushup.json", import.meta.url),
   lunge: new URL("../../lib/form-judge/models/lunge.json", import.meta.url),
-  row: new URL("../../lib/form-judge/models/row.json", import.meta.url),
+  sidelunge: new URL("../../lib/form-judge/models/sidelunge.json", import.meta.url),
+  deadlift: new URL("../../lib/form-judge/models/deadlift.json", import.meta.url),
+  thrust: new URL("../../lib/form-judge/models/thrust.json", import.meta.url),
+  bridge: new URL("../../lib/form-judge/models/bridge.json", import.meta.url),
+  legext: new URL("../../lib/form-judge/models/legext.json", import.meta.url),
+  pushup: new URL("../../lib/form-judge/models/pushup.json", import.meta.url),
+  fly: new URL("../../lib/form-judge/models/fly.json", import.meta.url),
+  pullup: new URL("../../lib/form-judge/models/pullup.json", import.meta.url),
+  press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
   raise: new URL("../../lib/form-judge/models/raise.json", import.meta.url),
-  lat: new URL("../../lib/form-judge/models/lat.json", import.meta.url),
+  curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
+  ohext: new URL("../../lib/form-judge/models/ohext.json", import.meta.url),
+  skull: new URL("../../lib/form-judge/models/skull.json", import.meta.url),
+  legraise: new URL("../../lib/form-judge/models/legraise.json", import.meta.url),
+  hangraise: new URL("../../lib/form-judge/models/hangraise.json", import.meta.url),
 };
 const loadModel = async (move: ReadyId): Promise<Model> => {
   const response = await fetch(MODELS[move]);
@@ -182,7 +191,13 @@ export function JudgeScreen({ lang }: { lang: string }) {
         <main className="fj__body">
           {error || isMissing ? <InlineAlert variant="error" message={words[error ?? "load_failed"]} /> : null}
           {set ? (
-            <JudgeResult key={set.recording.frames.length} set={set} blind={set.side && loaded ? loaded.model.blind[set.side] : []} words={words} />
+            <JudgeResult
+              key={set.recording.frames.length}
+              set={set}
+              blind={set.side && loaded ? loaded.model.blind[set.side] : []}
+              weak={set.side && loaded ? loaded.model.weak[set.side] : []}
+              words={words}
+            />
           ) : (
             <>
               <fieldset className="fj__moves">

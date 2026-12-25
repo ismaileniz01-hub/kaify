@@ -1,8 +1,8 @@
 # Rebuilt form check (trial)
 
-A second form check next to the live one ([form-coach.md](form-coach.md)). It shows eight movements: squat, biceps curl,
-shoulder press, push-up, lunge, bent-over row, lateral raise and lat pulldown. The page is `/library/form-trial`; nothing in the app links to it.
-`moves.ts` also holds the rules of fourteen more. They are not in `READY`, so they are not shown until their judge is proven.
+A second form check next to the live one ([form-coach.md](form-coach.md)). It shows seventeen movements, picked by body part
+(`GROUPS` in `moves.ts` is the only list). The page is `/library/form-trial`; nothing in the app links to it.
+`moves.ts` also holds the rules of others. They are not in `GROUPS`, so they are not shown until their judge is proven.
 
 ## How a rep is judged
 
@@ -12,7 +12,7 @@ shoulder press, push-up, lunge, bent-over row, lateral raise and lat pulldown. T
 4. `net.ts` runs five small networks (about 35,000 numbers each). They answer: is this the movement at all, and how large is
    each mistake. The mean decides, with a limit per mistake and side of the person. The weights are in `models/<movement>.json`.
 5. `judge.ts` turns this into one verdict: good, a mistake, another movement, or not seen. A rep that was not seen is never
-   called good. Mistakes that cannot be told from where the phone stands are listed under `blind` and named in the result.
+   called good. Mistakes that cannot be told from where the phone stands are listed under `blind`, those often missed from there under `weak`; the result names both.
    A lifted heel must also be measured (`heelRise`): real feet look different from those of the lab.
 6. `reasons.ts` says why a movement was not counted. It measures the body (trunk, depth, feet, elbow) and names what is
    farthest from right reps; when nothing stands out it says how the movement goes. It never just asks for another exercise.
@@ -32,26 +32,66 @@ reasons (`reasons.ts`, only those that separate right from wrong reps), its own 
 
 ## Proof (25 December 2026)
 
-"Lab" is a sealed set of people that no network and no limit ever saw. "Real" is video of real people, counted by eye. Real
-clips show whether right reps are called right and whether something else is counted; mistakes are only measured in the lab.
+A movement is shown only when it passes both exams. The limits were written down before the exam was opened, and the exam was
+opened once.
 
-| Movement | Lab: right called wrong | Lab: mistakes named | Lab: other movements refused | Real: right called right | Real: something else counted |
-| --- | --- | --- | --- | --- | --- |
-| Squat | 0 of 103 | 122 of 153 | 560 of 560 | 49 of 58 | 1 |
-| Biceps curl | 0 of 150 | 153 of 205 | 4184 of 4200 | 19 of 24 | 14 |
-| Shoulder press | 8 of 141 | 99 of 173 | 3724 of 3724 | 33 of 42 | 3 |
-| Push-up | 5 of 170 | 110 of 192 | 4186 of 4186 | 52 of 60 | 1 |
-| Lunge | 7 of 185 | 75 of 163 | 4172 of 4172 | 29 of 31 | 3 |
-| Bent-over row | 6 of 128 | 120 of 168 | 4161 of 4165 | 15 of 16 | 3 |
-| Lateral raise | 1 of 186 | 137 of 180 | 4188 of 4193 | 29 of 30 | 10 |
-| Lat pulldown | 3 of 154 | 144 of 189 | 3723 of 3724 | 12 of 12 | 1 |
+- **Lab:** three sealed sets of films (other people, filmed from behind, movement copied from real recordings) that no network
+  and no limit ever saw. Right reps called wrong at most 8 %, other movements refused at least 97 %, promised mistakes named
+  at least 60 %, and at least one mistake promised from some side.
+- **Real:** video of real people, counted by eye. At least 5 reps, 80 % found, 60 % of the right ones called right.
 
-The models before these called 48 of 58 squats, 9 of 24 curls and 30 of 42 presses right and counted something else 20,
-44 and 1 times. Known weak spots: the curl still counts some talking with the hands, the raise counts cable flyes, and a
-lunge from the side hides a knee that falls in. The limits of the squat were set again after its first sealed test, so its
-row comes from a second set of films that was made afterwards.
-The Romanian deadlift does well in the lab (148 of 198 mistakes named, 0 of 152 right reps called wrong) but there are only
-two real reps to check it with, so it is not shown.
+A mistake is "promised" from a side when the model names it reliably there. The others are listed per model as `blind`
+(cannot be told from there) or `weak` (told when seen, but often missed). The result screen names both, so silence is never sold as praise.
+The `weak` lists were set with the validation people and an earlier sealed exam, before this one was opened.
+
+| Movement | Lab: right called wrong | Lab: promised mistakes named | Lab: all mistakes named | Lab: other movements refused | Real: found / called right | Real, quality unknown: found | Real: something else counted |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Squat | 0 of 51 | 38 of 50 | 49 of 87 | 6599 of 6686 | 62 / 59 of 68 | 6 of 6 | 7 |
+| Lunge | 2 of 96 | 21 of 27 | 36 of 96 | 6966 of 6972 | 62 / 58 of 64 | 5 of 5 | 4 |
+| Side lunge | 0 of 119 | 52 of 56 | 70 of 101 | 6270 of 6272 | - | 14 of 14 | 7 |
+| Deadlift | 1 of 122 | 44 of 48 | 110 of 148 | 7125 of 7125 | 67 / 54 of 77 | 0 of 1 | 17 |
+| Hip thrust | 3 of 46 | 24 of 27 | 40 of 86 | 5684 of 5684 | 7 / 7 of 7 | - | 1 |
+| Glute bridge | 0 of 93 | 7 of 8 | 16 of 45 | 5684 of 5684 | 11 / 11 of 11 | 2 of 5 | 2 |
+| Leg extension | 1 of 87 | 44 of 50 | 47 of 61 | 5833 of 5852 | 6 / 5 of 7 | - | 6 |
+| Push-up | 0 of 71 | 31 of 32 | 46 of 73 | 5852 of 5852 | 59 / 52 of 60 | 3 of 3 | 1 |
+| Cable chest fly | 0 of 103 | 17 of 25 | 25 of 90 | 6964 of 6972 | 23 / 23 of 23 | - | 5 |
+| Pull-up | 4 of 91 | 20 of 25 | 82 of 149 | 6884 of 6916 | 19 / 15 of 22 | 8 of 26 | 4 |
+| Shoulder press | 0 of 75 | 40 of 45 | 48 of 97 | 6432 of 6496 | 50 / 46 of 56 | 7 of 14 | 8 |
+| Lateral raise | 1 of 104 | 73 of 83 | 87 of 108 | 6940 of 6972 | 52 / 46 of 54 | 2 of 8 | 7 |
+| Biceps curl | 1 of 73 | 50 of 68 | 72 of 116 | 6793 of 6804 | 37 / 32 of 38 | 17 of 19 | 23 |
+| Overhead triceps extension | 7 of 119 | 18 of 18 | 33 of 92 | 6801 of 6804 | 17 / 17 of 17 | 7 of 16 | 1 |
+| Lying triceps extension | 0 of 60 | 6 of 10 | 19 of 84 | 5678 of 5684 | 7 / 7 of 7 | - | 12 |
+| Lying leg raise | 0 of 86 | 45 of 46 | 47 of 51 | 5852 of 5852 | 6 / 6 of 6 | 4 of 4 | 4 |
+| Hanging leg raise | 0 of 112 | 69 of 77 | 70 of 94 | 6972 of 6972 | 13 / 13 of 15 | - | 2 |
+
+What this does not prove: the real clips hold right reps only, so naming mistakes is measured in the lab alone. Side lunge,
+hip thrust, lying triceps extension and most of the glute bridge rest on one or two real people each, and the reps of the side
+lunge could not be judged by eye (10 of 14 were called right).
+
+### Not shown, and why
+
+| Movement | Lab: right called wrong | Lab: promised mistakes named | Lab: all mistakes named | Lab: other movements refused | Real: found / called right | Real, quality unknown: found | Real: something else counted |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Bench press | 0 of 56 | none promised | 6 of 74 | 5516 of 5516 | 16 / 16 of 16 | - | 4 |
+| Leg press | 2 of 62 | none promised | 7 of 84 | 5851 of 5852 | 8 / 8 of 9 | - | 0 |
+| Seated row | 1 of 87 | none promised | 18 of 109 | 6724 of 6734 | 8 / 8 of 8 | 12 of 17 | 13 |
+| Inverted row | 3 of 93 | 7 of 15 | 33 of 110 | 6972 of 6972 | 25 / 25 of 28 | - | 4 |
+| Preacher curl | 0 of 62 | 15 of 30 | 40 of 85 | 5682 of 5684 | 24 / 21 of 31 | - | 39 |
+| Lat pulldown | 20 of 94 | 37 of 39 | 66 of 89 | 6382 of 6496 | 17 / 14 of 17 | 5 of 6 | 5 |
+| Bent-over row | 6 of 68 | 8 of 12 | 39 of 90 | 6667 of 6734 | 27 / 24 of 28 | 4 of 4 | 23 |
+| Triceps kickback | 4 of 84 | 39 of 44 | 65 of 119 | 6802 of 6804 | 14 / 14 of 21 | 4 of 4 | 15 |
+| Triceps pushdown | 1 of 129 | 74 of 79 | 74 of 83 | 5929 of 5936 | 10 / 5 of 10 | 11 of 11 | 17 |
+| Sit-up | 0 of 73 | 40 of 50 | 45 of 65 | 5852 of 5852 | 18 / 11 of 19 | - | 1 |
+| Front raise | 1 of 123 | 63 of 80 | 83 of 108 | 6244 of 6272 | - | 14 of 18 | 17 |
+| Bent-over rear raise | 5 of 95 | 54 of 56 | 85 of 113 | 6968 of 6972 | 11 / 4 of 11 | - | 18 |
+
+- Bench press, leg press, seated row: right reps are recognised, but no mistake is named reliably from any side.
+- Inverted row, preacher curl: fewer than 60 % of the promised mistakes named. Lat pulldown, bent-over row: more than 8 % of the right reps called wrong.
+- Triceps kickback, front raise: fewer than 80 % of the real reps found. Triceps pushdown, sit-up, rear raise: fewer than 60 % of the real right reps called right.
+- Romanian deadlift, seated leg curl, upright row, dips, machine chest press, hip abduction: too few usable real clips, or the camera cannot read them.
+
+Known weak spots: the curl counts other movements where the forearm goes the same way (seated curls, some talking with the
+hands); the overhead extension calls right reps wrong too often from an angle (5 of 10 in the lab), so the start screen asks for front or side.
 
 ## What it cannot see
 
