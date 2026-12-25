@@ -9,7 +9,7 @@ const JOINTS = [0, ...PAIRS.flatMap((left) => [left, left + 1])];
 /** The same list with left and right exchanged. */
 const MIRRORED = [0, ...PAIRS.flatMap((left) => [left + 1, left])];
 
-/** Moments per rep: half of them on the way out, half on the way back. */
+/** Moments per rep: half of them on the way out, half on the way back. The first and the last are the rests around it. */
 export const STEPS = 20;
 /** Per joint three places in space and two in the picture, then the path of the hips in the picture. */
 export const CHANNELS = JOINTS.length * 5 + 2;
@@ -47,7 +47,7 @@ export function feetRise({ steps }: Features): number {
 /** How much of the trunk stands upright when a rep begins: 1 on a chair or on the feet, about 0 on the floor. */
 export function trunkUp({ steps }: Features): number {
   const first = JOINTS.indexOf(L.shoulder);
-  return ([0, 1].reduce((sum, side) => sum + steps[((first + side) * 5 + 1) * STEPS], 0)) / 2;
+  return ([0, 1].reduce((sum, side) => sum + steps[((first + side) * 5 + 1) * STEPS + 1], 0)) / 2;
 }
 
 /** The picture between two others. */
@@ -79,7 +79,7 @@ export function describe(frames: Frame[], swing: Swing, build: Build, limb: Limb
   const picture = build.torso * build.scale;
   const begin = midOf(between(frames, swing.from, "points"), L.hip);
   for (let k = 0; k < STEPS; k++) {
-    const t = k < half
+    const t = k === 0 ? swing.rest[0] : k === STEPS - 1 ? swing.rest[1] : k < half
       ? swing.from + ((swing.top - swing.from) * k) / (half - 1)
       : swing.top + ((swing.to - swing.top) * (k - half + 1)) / half;
     const [points, world] = [between(frames, t, "points"), between(frames, t, "world")];

@@ -21,11 +21,12 @@ export function createWatcher(move: MoveId) {
   let frames: Frame[] = [];
   let most = LEAST;
   let progress: Partial<Record<Limb, number>> = {};
+  let build: Build | null = null;
 
   return {
     push(raw: Frame): Attempt[] {
       const frame = tracker.push(raw);
-      const build = builder.push(frame);
+      build = builder.push(frame);
       frames.push(frame);
       if (frame.t - frames[0].t > KEEP_MS) frames = frames.filter((one) => frame.t - one.t <= KEEP_MS);
       if (!build) return [];
@@ -40,6 +41,15 @@ export function createWatcher(move: MoveId) {
         if (swing) found.push({ limb, swing, features: describe(frames, swing, build, limb), build });
       }
       return found;
+    },
+    /** The set ends: whoever stops right after the last rep did that rep too. */
+    end(): Attempt[] {
+      const known = build;
+      if (!known) return [];
+      return [...swings].flatMap(([limb, counter]) => {
+        const swing = counter.end();
+        return swing ? [{ limb, swing, features: describe(frames, swing, known, limb), build: known }] : [];
+      });
     },
     /** How far each limb is right now. */
     progress: () => progress,

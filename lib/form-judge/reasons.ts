@@ -6,7 +6,7 @@ export type Reason = FaultId | "feet_apart" | "feet_together" | "not_lying" | "n
 
 /** Rows of the joints in the features, the left one of each pair. */
 const AT = { shoulder: 3, elbow: 5, wrist: 7, hip: 9, knee: 11, ankle: 13 } as const;
-const [START, TURN] = [0, STEPS / 2 - 1];
+const [START, TURN] = [1, STEPS / 2 - 1];
 type Spot = readonly [number, number, number];
 
 const minus = (a: Spot, b: Spot): Spot => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];

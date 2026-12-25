@@ -97,7 +97,7 @@ export function createJudge(model: Model) {
   const watcher = createWatcher(move);
   const nets = model.nets.map(createNet);
   // Two arms that take turns rest in between, and the one at rest moves a little.
-  const halves = RULES[move].limbs.length === 1 ? createHalves(RULES[move].hanging) : null;
+  const halves = RULES[move].limbs.length === 1 ? createHalves(RULES[move]) : null;
   const tooSmall = FAULTS[move].find((id) => id.startsWith("partial_")) ?? null;
   let waiting: Verdict[] = [];
   let side: Side | null = null;
@@ -141,18 +141,20 @@ export function createJudge(model: Model) {
     return { ...main, limb: "both", faults: [...new Set([...main.faults, ...second.faults])], sizes: larger(a.sizes, b.sizes), worst: Math.max(a.worst, b.worst), t: Math.max(a.t, b.t) };
   };
 
+  const take = (attempt: Attempt) => {
+    side = sideOf(attempt.build.sin, attempt.build.cos);
+    let verdict = judge(attempt);
+    if (verdict.kind === "good" || verdict.kind === "fault") halves?.rep(attempt.swing);
+    else if (verdict.kind === "other" && tooSmall && attempt.swing.high < HALF && halves?.fits(attempt.swing)) verdict = half(attempt.limb, attempt.swing);
+    const pair = waiting.findIndex((one) => one.limb !== "both" && isOneRep(one, verdict));
+    if (pair >= 0) waiting[pair] = merge(waiting[pair], verdict);
+    else waiting.push(verdict);
+  };
+
   return {
     /** Returns the reps that are over and judged. */
     push(raw: Frame): Verdict[] {
-      for (const attempt of watcher.push(raw)) {
-        side = sideOf(attempt.build.sin, attempt.build.cos);
-        let verdict = judge(attempt);
-        if (verdict.kind === "good" || verdict.kind === "fault") halves?.rep(attempt.swing);
-        else if (verdict.kind === "other" && tooSmall && attempt.swing.high < HALF && halves?.fits(attempt.swing)) verdict = half(attempt.limb, attempt.swing);
-        const pair = waiting.findIndex((one) => one.limb !== "both" && isOneRep(one, verdict));
-        if (pair >= 0) waiting[pair] = merge(waiting[pair], verdict);
-        else waiting.push(verdict);
-      }
+      watcher.push(raw).forEach(take);
       const now = watcher.frames().at(-1);
       const progress = watcher.progress().both;
       if (halves && tooSmall && now && progress !== undefined) {
@@ -166,7 +168,10 @@ export function createJudge(model: Model) {
       return done;
     },
     /** The rest, when the set ends. */
-    flush: (): Verdict[] => waiting.splice(0),
+    flush(): Verdict[] {
+      watcher.end().forEach(take);
+      return waiting.splice(0);
+    },
     progress: watcher.progress,
     isMoving: watcher.running,
     lose() {

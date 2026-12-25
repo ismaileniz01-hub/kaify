@@ -223,9 +223,10 @@ describe("the coach", () => {
     expect(watch([0.05, 0.4])).toEqual([null, "chest_drops"]);
   });
 
-  it("says a smaller one only when it comes back", () => {
-    expect(watch([0.2, 0.2, 0.2])).toEqual([null, "chest_drops", "chest_drops"]);
+  it("says a smaller one only when it stays", () => {
+    expect(watch([0.2, 0.2, 0.2, 0.2])).toEqual([null, null, "chest_drops", "chest_drops"]);
     expect(watch([0.2, 0.02, 0.02, 0.2])).toEqual([null, null, null, null]);
+    expect(watch([0.29, 0.29, 0.02])).toEqual([null, null, null]);
   });
 
   it("notices when the mistake is gone, and says nothing where it cannot see", () => {
@@ -246,7 +247,7 @@ describe("half reps", () => {
         const at = k * 3_000 + t;
         if (halves.push(at, t < 2_000 ? height * Math.sin((Math.PI * t) / 2_000) ** 2 : 0, false)) found.push(k);
       }
-      if (isRep(height)) halves.rep({ from: k * 3_000 + 200, top: k * 3_000 + 1_000, to: k * 3_000 + 1_800, low: 0, high: height });
+      if (isRep(height)) halves.rep({ from: k * 3_000 + 200, top: k * 3_000 + 1_000, to: k * 3_000 + 1_800, low: 0, high: height, rest: [k * 3_000, k * 3_000 + 2_000] });
     });
     return found;
   };

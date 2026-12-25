@@ -52,8 +52,9 @@ export type FaultId = (typeof FAULTS)[MoveId][number];
 export const MOVES = Object.keys(FAULTS) as MoveId[];
 /** Movements whose judge was proven on people it had never seen. Only these are shown and have a model. */
 export const GROUPS = {
-  legs: ["squat", "sidelunge"],
+  legs: ["squat", "sidelunge", "deadlift", "thrust", "bridge", "legext"],
   chest: ["pushup"],
+  back: ["pullup"],
   shoulders: ["press", "raise"],
   arms: ["curl"],
   core: ["legraise", "hangraise"],
@@ -71,7 +72,7 @@ type Rule = {
    * shoulders, as a share of the full length. The last four are no heights but
    * distances in space: hand from hand and hand from shoulder in arm lengths, foot from hip and knee from knee in leg lengths.
    */
-  height: "hips" | "trunk" | "legs" | "shins" | "overhead" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
+  height: "hips" | "trunk" | "legs" | "shins" | "kick" | "overhead" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
   /** That height at the start and at the turn of a complete rep. The hips are measured against the highest they have been. */
   way: readonly [number, number];
   /** Done lying down: at the start the shoulders may be this share of the trunk above the hips. Standing or sitting is about 1. */
@@ -80,6 +81,8 @@ type Rule = {
   sure?: number;
   /** Done hanging from a bar. */
   hanging?: boolean;
+  /** Hands and feet on the floor: the body does not sway. */
+  propped?: boolean;
   /** Done sitting or standing: the shoulders must be at least this share of the trunk above the hips. */
   tall?: number;
 };
@@ -90,7 +93,7 @@ export const RULES: Record<MoveId, Rule> = {
   squat: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.48] },
   curl: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.97, -0.07], sure: 0.35 },
   press: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.2, 1.13], tall: 0.7 },
-  pushup: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [-1, -0.4] },
+  pushup: { limbs: ["both"], needed: [L.shoulder, L.elbow, L.wrist], height: [L.wrist], way: [-1, -0.4], propped: true },
   rdl: { limbs: ["both"], needed: [...LEG, L.wrist], height: "trunk", way: [0.97, 0.3] },
   lunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.5] },
   row: { limbs: ["both"], needed: [...ARM, L.knee], height: [L.elbow, L.wrist], way: [-0.75, -0.36] },
@@ -110,7 +113,7 @@ export const RULES: Record<MoveId, Rule> = {
   hangraise: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "legs", way: [-0.72, -0.1], hanging: true },
   sidelunge: { limbs: ["both"], needed: LEG, height: "hips", way: [1, 0.55] },
   fly: { limbs: ["both"], needed: ARM, height: "apart", way: [2.4, 0.45] },
-  legext: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "shins", way: [-0.95, -0.25] },
+  legext: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "kick", way: [0, 1] },
   legcurl: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "shins", way: [-0.25, -0.95] },
   legpress: { limbs: ["both"], needed: [L.hip, L.knee, L.ankle], height: "stretch", way: [0.96, 0.58] },
   abduct: { limbs: ["both"], needed: [L.hip, L.knee], height: "knees", way: [0.25, 0.85] },
@@ -124,6 +127,14 @@ export const RULES: Record<MoveId, Rule> = {
   preacher: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.65, -0.1] },
 };
 
+/** How far a knee is stretched, 180 is a straight leg. */
+function bendOf(world: Frame["world"], side: 0 | 1): number {
+  const [hip, knee, ankle] = [L.hip, L.knee, L.ankle].map((joint) => world[joint + side]);
+  const [a, b] = [hip, ankle].map((end) => [end.x - knee.x, end.y - knee.y, end.z - knee.z]);
+  const cosine = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b) || 1);
+  return (Math.acos(Math.min(1, Math.max(-1, cosine))) * 180) / Math.PI;
+}
+
 /**
  * Heights look the same from every side, so reps are found wherever the phone stands. For the hips, `most` is the
  * largest stretch seen so far.
@@ -134,6 +145,11 @@ export function heightOf(move: MoveId, limb: Limb, { points, world }: Frame, bui
   if (height === "trunk") return (midOf(points, L.shoulder).y - midOf(points, L.hip).y) / (build.torso * build.scale);
   if (height === "legs") return ((midOf(points, L.knee).y + midOf(points, L.ankle).y) / 2 - midOf(points, L.hip).y) / (build.leg * build.scale);
   if (height === "shins") return (midOf(points, L.ankle).y - midOf(points, L.knee).y) / ((build.leg / 2) * build.scale);
+  // The height of the foot alone loses short leg extensions, the bend of the knee those seen from the front.
+  if (height === "kick") {
+    const shins = (midOf(points, L.ankle).y - midOf(points, L.knee).y) / ((build.leg / 2) * build.scale);
+    return ((shins + 0.95) / 0.7 + (bendOf(world, 0) + bendOf(world, 1) - 190) / 140) / 2;
+  }
   const gap = (a: number, b: number) => Math.hypot(world[a].x - world[b].x, world[a].y - world[b].y, world[a].z - world[b].z);
   if (height === "apart") return gap(L.wrist, L.wrist + 1) / build.arm;
   // A rope is pulled forward more than up, and hands behind the head are often guessed: neither measure is enough alone.

@@ -24,7 +24,12 @@ type Loaded = { model: Model; guide: Take };
 const MODELS: Record<ReadyId, URL> = {
   squat: new URL("../../lib/form-judge/models/squat.json", import.meta.url),
   sidelunge: new URL("../../lib/form-judge/models/sidelunge.json", import.meta.url),
+  deadlift: new URL("../../lib/form-judge/models/deadlift.json", import.meta.url),
+  thrust: new URL("../../lib/form-judge/models/thrust.json", import.meta.url),
+  bridge: new URL("../../lib/form-judge/models/bridge.json", import.meta.url),
+  legext: new URL("../../lib/form-judge/models/legext.json", import.meta.url),
   pushup: new URL("../../lib/form-judge/models/pushup.json", import.meta.url),
+  pullup: new URL("../../lib/form-judge/models/pullup.json", import.meta.url),
   press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
   raise: new URL("../../lib/form-judge/models/raise.json", import.meta.url),
   curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),

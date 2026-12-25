@@ -1,5 +1,8 @@
-/** One movement away from the start and back. Times in milliseconds. */
-export type Swing = { from: number; top: number; to: number; low: number; high: number };
+/**
+ * One movement away from the start and back. Times in milliseconds. `rest` is just before it sets off and when
+ * it is farthest back afterwards: between `from` and `to` an arm that comes to be straight is still bent.
+ */
+export type Swing = { from: number; top: number; to: number; low: number; high: number; rest: readonly [number, number] };
 type Sample = { t: number; p: number };
 
 /** A movement from this size on was meant as a rep. Whether it was a good one is judged afterwards. */
@@ -19,6 +22,10 @@ const BEFORE = -0.2;
 /** One end of a rep this much lower than the other means that. The rep then begins or ends at the height of the other end. */
 const LIFTED = 0.35;
 const LEVEL = 0.15;
+/** So long before a rep has visibly begun it sets off. Earlier than that is the end of the one before. */
+const SET_OFF_MS = 250;
+/** Whoever comes to rest later than this after a rep does something else. */
+const REST_MS = 1_200;
 const LONGEST_MS = 15_000;
 const SHORTEST_MS = 350;
 
@@ -44,10 +51,11 @@ export function createSwings(least = ATTEMPT) {
     const [first, last] = isLifted ? [base + LEVEL, base + LEVEL] : [lowBefore.p + NEAR * way, end.p + NEAR * way];
     const before = samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t && s.p <= first).at(-1) ?? lowBefore;
     const after = samples.find((s) => s.t > top.t && s.p <= last) ?? end;
+    const rest = isLifted ? ([before.t, after.t] as const) : ([Math.max(lowBefore.t, before.t - SET_OFF_MS), Math.max(after.t, Math.min(end.t, after.t + REST_MS))] as const);
     samples = samples.filter((s) => s.t >= after.t);
     low = end;
     high = back = null;
-    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p };
+    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p, rest };
   };
 
   return {
@@ -88,6 +96,8 @@ export function createSwings(least = ATTEMPT) {
       const wait = high.p - back.p >= SURELY_BACK * way ? SETTLE_MS : UNSURE_MS;
       return t - back.t >= wait || p - back.p >= least / 2 ? finish() : null;
     },
+    /** The set ends here: a swing that is already on its way back counts as it is. */
+    end: (): Swing | null => (high && back ? finish() : null),
     reset() {
       samples = [];
       low = high = back = null;
