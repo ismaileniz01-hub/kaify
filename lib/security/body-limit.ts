@@ -2,6 +2,13 @@ import { ApiError } from "@/lib/api/errors";
 
 /** Align with Vercel serverless request body cap (~4.5 MB). */
 export const VERCEL_MAX_BODY_BYTES = 4 * 1024 * 1024;
+/** Message of the ApiError thrown when a body passes its byte cap. */
+export const BODY_TOO_LARGE_MESSAGE = "The request body is too large.";
+
+export function isBodyTooLargeError(error: unknown): boolean {
+  return error instanceof ApiError && error.message === BODY_TOO_LARGE_MESSAGE;
+}
+
 export const MAX_JSON_BODY_CHAT = 512 * 1024; // 512 KB
 export const MAX_JSON_BODY_ANALYZE = VERCEL_MAX_BODY_BYTES;
 export const MAX_JSON_BODY_AVATAR = VERCEL_MAX_BODY_BYTES;
@@ -11,7 +18,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
   if (contentLength) {
     const len = Number.parseInt(contentLength, 10);
     if (!Number.isNaN(len) && len > maxBytes) {
-      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
+      throw new ApiError("VALIDATION_ERROR", BODY_TOO_LARGE_MESSAGE);
     }
   }
 
@@ -19,7 +26,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
   if (!body) {
     const text = await request.text();
     if (new TextEncoder().encode(text).length > maxBytes) {
-      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
+      throw new ApiError("VALIDATION_ERROR", BODY_TOO_LARGE_MESSAGE);
     }
     return text;
   }
@@ -38,7 +45,7 @@ async function readTextWithLimit(request: Request, maxBytes: number): Promise<st
       } catch {
         /* ignore */
       }
-      throw new ApiError("VALIDATION_ERROR", "The request body is too large.");
+      throw new ApiError("VALIDATION_ERROR", BODY_TOO_LARGE_MESSAGE);
     }
     chunks.push(value);
   }

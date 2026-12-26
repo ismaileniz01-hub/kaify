@@ -9,6 +9,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const DEPLOY_CONFIGS = [
   ".github/workflows/ci.yml",
+  ".github/workflows/db-backup.yml",
+  ".github/workflows/ops-watch.yml",
   ".github/workflows/db-migrations.yml",
   ".github/workflows/restore-drill.yml",
   ".github/workflows/security-scan.yml",

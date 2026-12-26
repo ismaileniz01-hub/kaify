@@ -77,7 +77,7 @@ bucket and are served through signed URLs that expire after an hour.
 ## Edge / transport
 
 - CSP with per-request nonce; Termly legal embed isolated on `/privacy`, `/terms`, `/cookies`
-- HSTS, COOP, CORP via `vercel.json`
+- HSTS, COOP, CORP via `next.config.mjs` security headers (the app runs on Railway; `vercel.json` is not read there)
 - Origin check on mutating API requests (CSRF defense in depth)
 - Double-submit CSRF cookie (`kaify_csrf`) on authenticated mutations (and export GET)
 - Dedicated `CSRF_SECRET` and **required** `ADMIN_HUB_SECRET` in production/preview (no CSRF fallback — see `lib/auth/admin-hub-session.ts`)

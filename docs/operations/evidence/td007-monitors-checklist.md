@@ -5,9 +5,11 @@ automatable without API tokens).
 
 ## 1. Uptime on `/api/health`
 
+In the repository (free): [`ops-watch.yml`](../../../.github/workflows/ops-watch.yml) probes readiness every 6 hours and, with the `HEALTH_DETAIL_SECRET` repository secret (= the app's `CRON_SECRET`), fails when a scheduled job is late or failing. A 5-minute external monitor below is still recommended.
+
 | Field | Value |
 |-------|-------|
-| URL | `https://kaifyai.org/api/health` |
+| URL | `https://kaifyai.org/api/health?probe=ready` (503 when the database is down) |
 | Expect | HTTP 200, JSON `status: ok` |
 | Interval | 1–5 min |
 | User-Agent | browser-like |

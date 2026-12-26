@@ -26,6 +26,7 @@ vi.mock("@/lib/api/rate-guard", async () => {
     enforceOtpTargetRateLimit: pass,
     enforceOtpTargetHourlyRateLimit: pass,
     enforceOtpVerifyTargetRateLimit: pass,
+    enforcePasswordLoginRateLimit: pass,
   };
 });
 vi.mock("@/lib/observability/tracing", () => ({

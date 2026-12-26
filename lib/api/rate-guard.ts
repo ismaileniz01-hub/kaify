@@ -277,6 +277,49 @@ export async function enforceOtpResendCooldown(
   }
 }
 
+/**
+ * Password sign-in (store review account, /api/auth/password) per hashed email
+ * from one client IP. The route already has an IP limit; without a per-email
+ * ceiling, many IPs could keep guessing one known address (audit 2026-12-26).
+ */
+export const PASSWORD_LOGIN_TARGET_RATE_LIMIT = {
+  requests: 5,
+  windowMs: 15 * 60 * 1000,
+} as const;
+
+/** Ceiling per hashed email across all IPs for password sign-in. */
+export const PASSWORD_LOGIN_EMAIL_CEILING = {
+  requests: 20,
+  windowMs: 60 * 60 * 1000,
+} as const;
+
+export async function enforcePasswordLoginRateLimit(
+  emailHash: string,
+  ip: string,
+): Promise<void> {
+  const perClient = await checkRateLimit(
+    `pub:password_login:target:${emailHash}:${ip}`,
+    PASSWORD_LOGIN_TARGET_RATE_LIMIT,
+    { failClosedInProduction: true },
+  );
+  const result = perClient.allowed
+    ? await checkRateLimit(`pub:password_login:email:${emailHash}`, PASSWORD_LOGIN_EMAIL_CEILING, {
+        failClosedInProduction: true,
+      })
+    : perClient;
+
+  if (!result.allowed) {
+    logger.warn("password login target rate limit exceeded", {
+      emailHashPrefix: emailHash.slice(0, 8),
+    });
+    throw new ApiError(
+      "RATE_LIMITED",
+      "Too many sign-in attempts. Please try again later.",
+      { retryAfterMs: result.resetMs },
+    );
+  }
+}
+
 export async function enforceOtpVerifyTargetRateLimit(
   emailHash: string,
   ip: string,
