@@ -3,34 +3,36 @@
 import { useState } from "react";
 import { Check, EyeOff, X } from "lucide-react";
 import { Replay } from "@/components/form-coach/Replay";
+import { DemoFigure } from "@/components/library/DemoFigure";
 import { CALM, UNTIDY } from "@/components/form-coach/paint-body";
 import { fill } from "@/lib/form-coach/load-text";
 import type { Take } from "@/lib/form-coach/takes";
 import type { Verdict } from "@/lib/form-judge/judge";
+import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
 import { linesFor } from "@/lib/form-judge/lines";
-import type { FaultId } from "@/lib/form-judge/moves";
+import type { FaultId, MoveId } from "@/lib/form-judge/moves";
 import { shareRecording } from "@/lib/form-judge/recording";
 import { summarize } from "@/lib/form-judge/session";
 import type { Reason } from "@/lib/form-judge/reasons";
-import { reasonWords, type wordsFor } from "@/lib/form-judge/text";
+import { faultWords, reasonWords, type wordsFor } from "@/lib/form-judge/text";
 import type { Finished } from "./useJudgeCamera";
 
-type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; words: ReturnType<typeof wordsFor>["words"] };
+type Props = { set: Finished; /** Mistakes that cannot be told from where the phone stood. */ blind: FaultId[]; /** Mistakes that are often missed from there. */ weak: FaultId[]; /** The phone stood exactly in front, a step aside it sees more. */ isAhead: boolean; words: ReturnType<typeof wordsFor>["words"] };
 
-const takeOf = (rep: Verdict): Take => ({
+const takeOf = (move: MoveId, rep: Verdict): Take => ({
   issue: null,
-  lines: rep.kind === "fault" ? linesFor(rep.faults[0], rep.limb) : [],
+  lines: rep.kind === "fault" ? linesFor(move, rep.faults[0], rep.limb) : [],
   frames: rep.frames.map(({ t, points }) => ({ t: t - rep.frames[0].t, points: points.map(({ x, y, v }) => [x, y, v] as const) })),
 });
 
 /** The set rep by rep, the one thing to change, and the best rep next to the one to fix. */
-export function JudgeResult({ set, blind, words }: Props) {
+export function JudgeResult({ set, blind, weak, isAhead, words }: Props) {
   const [wrong, setWrong] = useState<ReadonlySet<number>>(new Set());
   const [drawn] = useState(() => {
     const summary = summarize(set.reps);
-    return { ...summary, bestTake: summary.best && takeOf(summary.best), worstTake: summary.worst && takeOf(summary.worst) };
+    return { ...summary, bestTake: summary.best && takeOf(set.recording.move, summary.best), worstTake: summary.worst && takeOf(set.recording.move, summary.worst) };
   });
-  const { reps, good, unseen, faults, bestTake, worstTake } = drawn;
+  const { reps, good, unseen, faults, small, bestTake, worstTake } = drawn;
   const { move, refused } = set.recording;
   const share = (
     <>
@@ -62,7 +64,8 @@ export function JudgeResult({ set, blind, words }: Props) {
       </>
     );
   }
-  const [main] = faults;
+  const [main] = [...faults, ...small];
+  const namesOf = (ids: FaultId[]) => ids.map((id) => faultWords(words, move, id).name).join(", ");
   const flip = (i: number) =>
     setWrong((before) => {
       const next = new Set(before);
@@ -77,11 +80,12 @@ export function JudgeResult({ set, blind, words }: Props) {
       </p>
       {main ? (
         <section className="fj__advice">
-          <h2 className="ink-label">{words.one_thing}</h2>
-          <p>{words.faults[main.id].cue}</p>
-          <small>{words.faults[main.id].why}</small>
+          <h2 className="ink-label">{faults.length > 0 ? words.one_thing : words.small_thing}</h2>
+          <p>{faultWords(words, move, main.id).cue}</p>
+          <small>{faultWords(words, move, main.id).why}</small>
         </section>
       ) : good > 0 ? <p className="fj__advice">{words.all_good}</p> : null}
+      {main ? <DemoFigure exerciseKey={LIBRARY_KEYS[move]} label={`${words.moves[move]}: ${words.demo}`}>{words.demo}</DemoFigure> : null}
       {bestTake || worstTake ? (
         <div className="fj__pair">
           {worstTake ? <Replay take={worstTake} label={words.worst} note="" color={UNTIDY} /> : null}
@@ -90,7 +94,9 @@ export function JudgeResult({ set, blind, words }: Props) {
       ) : null}
       {notCounted}
       {unseen > 0 ? <p>{fill(words.unseen_count, { n: unseen })}</p> : null}
-      {blind.length > 0 ? <p>{fill(words.blind, { list: blind.map((id) => words.faults[id].name).join(", ") })}</p> : null}
+      {blind.length > 0 ? <p>{fill(words.blind, { list: namesOf(blind) })}</p> : null}
+      {weak.length > 0 ? <p>{fill(words.weak, { list: namesOf(weak) })}</p> : null}
+      {isAhead ? <p>{words.ahead}</p> : null}
       <section>
         <h2 className="ink-label">{words.check}</h2>
         <p>{words.check_why}</p>
@@ -100,7 +106,7 @@ export function JudgeResult({ set, blind, words }: Props) {
               <button type="button" className="touch-44" data-kind={rep.kind} aria-pressed={wrong.has(i)} onClick={() => flip(i)}>
                 {rep.kind === "good" ? <Check size={18} aria-hidden /> : rep.kind === "unseen" ? <EyeOff size={18} aria-hidden /> : <X size={18} aria-hidden />}
                 <span>{fill(words.rep, { n: i + 1 })}</span>
-                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? words.right : rep.kind === "unseen" ? words.unseen : words.faults[rep.faults[0]].name}</span>
+                <span>{wrong.has(i) ? words.was_good : rep.kind === "good" ? (rep.small ? fill(words.small_note, { name: faultWords(words, move, rep.small).name }) : words.right) : rep.kind === "unseen" ? words.unseen : faultWords(words, move, rep.faults[0]).name}</span>
               </button>
             </li>
           ))}

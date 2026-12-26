@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { ChevronRight } from "lucide-react";
 import { ExerciseDetailSheet } from "@/components/library/ExerciseDetailSheet";
+import { demoOf } from "@/lib/exercise-demo";
 import { useLang } from "@/lib/lang-context";
 import { hapticSelection } from "@/lib/native/haptics";
 import type { ExerciseGroup, ExerciseGroupId } from "@/lib/exercise-library";
@@ -59,21 +61,28 @@ export function ExerciseGroupList({ groups, place }: Props) {
             </span>
           </header>
           <ol className="lb-group__list">
-            {group.exercises.map((exercise, ei) => (
+            {group.exercises.map((exercise, ei) => {
+              const demo = demoOf(exercise.key);
+              return (
               <li key={exercise.key}>
                 <button
                   type="button"
                   onClick={() => setSelected({ key: exercise.key, groupId: group.id })}
                   className="ink-row lb-exercise"
                 >
-                  <span className="lb-exercise__index" aria-hidden>
-                    {String(ei + 1).padStart(2, "0")}
-                  </span>
+                  {demo ? (
+                    <Image className="lb-exercise__picture" src={demo.poster} alt="" width={56} height={56} loading="lazy" unoptimized />
+                  ) : (
+                    <span className="lb-exercise__index" aria-hidden>
+                      {String(ei + 1).padStart(2, "0")}
+                    </span>
+                  )}
                   <span className="lb-exercise__name">{t(exercise.key)}</span>
                   <ChevronRight className="lb-chevron h-4 w-4 rtl:rotate-180" aria-hidden />
                 </button>
               </li>
-            ))}
+              );
+            })}
           </ol>
         </section>
       ))}

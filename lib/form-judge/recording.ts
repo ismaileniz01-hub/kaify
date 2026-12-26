@@ -13,7 +13,7 @@ export type Recording = {
   aspect: number;
   /** Milliseconds since the start, then x, y, sureness and x, y, z in space of every point. Null: nobody was seen. */
   frames: Array<{ t: number; points: number[][] } | { t: number; points: null }>;
-  reps: Array<{ from: number; to: number; kind: Verdict["kind"]; faults: string[]; limb: string; /** The person says this was judged wrong. */ isWrong: boolean }>;
+  reps: Array<{ from: number; to: number; kind: Verdict["kind"]; faults: string[]; small: string | null; limb: string; /** The person says this was judged wrong. */ isWrong: boolean }>;
   /** What was taken for another movement and not counted. */
   refused: Array<{ from: number; to: number; reason: Verdict["reason"] }>;
 };
@@ -39,7 +39,7 @@ export function createRecorder(move: MoveId) {
       const span = ({ t, seconds }: Verdict) => ({ from: at(t - seconds * 1000), to: at(t) });
       return {
         version: 1, move, aspect, frames,
-        reps: reps.map((rep) => ({ ...span(rep), kind: rep.kind, faults: rep.faults, limb: rep.limb, isWrong: false })),
+        reps: reps.map((rep) => ({ ...span(rep), kind: rep.kind, faults: rep.faults, small: rep.small, limb: rep.limb, isWrong: false })),
         refused: refused.map((rep) => ({ ...span(rep), reason: rep.reason })),
       };
     },

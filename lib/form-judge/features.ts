@@ -9,7 +9,7 @@ const JOINTS = [0, ...PAIRS.flatMap((left) => [left, left + 1])];
 /** The same list with left and right exchanged. */
 const MIRRORED = [0, ...PAIRS.flatMap((left) => [left + 1, left])];
 
-/** Moments per rep: half of them on the way out, half on the way back. */
+/** Moments per rep: half of them on the way out, half on the way back. The first and the last are the rests around it. */
 export const STEPS = 20;
 /** Per joint three places in space and two in the picture, then the path of the hips in the picture. */
 export const CHANNELS = JOINTS.length * 5 + 2;
@@ -31,6 +31,42 @@ export function heelRise({ steps }: Features): number {
     return mean([7, 8, 9, 10, 11].map(height)) - mean([0, 1, STEPS - 2, STEPS - 1].map(height));
   };
   return Math.min(rise(1), rise(4));
+}
+
+/** How far both feet left the floor of the picture during a rep, in trunk lengths. From about 0.1 on they were lifted. */
+export function feetRise({ steps }: Features): number {
+  const first = JOINTS.indexOf(L.ankle);
+  const rise = (side: number) => {
+    const height = (k: number) => steps[((first + side) * 5 + 4) * STEPS + k] + steps[(CHANNELS - 1) * STEPS + k];
+    const rest = [0, 1, STEPS - 2, STEPS - 1].reduce((sum, k) => sum + height(k), 0) / 4;
+    return Math.max(...Array.from({ length: STEPS - 6 }, (_, k) => height(k + 3))) - rest;
+  };
+  return Math.min(rise(0), rise(1));
+}
+
+/** How much the shoulders sink towards the hips on the way up, in trunk lengths of the picture: the hips come up first. */
+export function hipsLead({ steps }: Features): number {
+  const [shoulder, hip] = [L.shoulder, L.hip].map((joint) => JOINTS.indexOf(joint));
+  const height = (joint: number, k: number) => (steps[(joint * 5 + 4) * STEPS + k] + steps[((joint + 1) * 5 + 4) * STEPS + k]) / 2;
+  const tall = (k: number) => height(shoulder, k) - height(hip, k);
+  const turn = STEPS / 2 - 1;
+  return tall(turn) - Math.min(...Array.from({ length: 7 }, (_, k) => tall(turn + 2 + k)));
+}
+
+/** How far the arms point to the front at the turn, in degrees: 0 is exactly to the side. */
+export function armsForward({ steps }: Features): number {
+  const [shoulder, wrist] = [L.shoulder, L.wrist].map((joint) => JOINTS.indexOf(joint));
+  const turn = STEPS / 2 - 1;
+  const at = (joint: number, channel: number) => steps[(joint * 5 + channel) * STEPS + turn];
+  const forward = (side: number) =>
+    Math.atan2(at(wrist + side, 2) - at(shoulder + side, 2), Math.abs(at(wrist + side, 0) - at(shoulder + side, 0)));
+  return (-(forward(0) + forward(1)) * 90) / Math.PI;
+}
+
+/** How much of the trunk stands upright when a rep begins: 1 on a chair or on the feet, about 0 on the floor. */
+export function trunkUp({ steps }: Features): number {
+  const first = JOINTS.indexOf(L.shoulder);
+  return ([0, 1].reduce((sum, side) => sum + steps[((first + side) * 5 + 1) * STEPS + 1], 0)) / 2;
 }
 
 /** The picture between two others. */
@@ -62,7 +98,7 @@ export function describe(frames: Frame[], swing: Swing, build: Build, limb: Limb
   const picture = build.torso * build.scale;
   const begin = midOf(between(frames, swing.from, "points"), L.hip);
   for (let k = 0; k < STEPS; k++) {
-    const t = k < half
+    const t = k === 0 ? swing.rest[0] : k === STEPS - 1 ? swing.rest[1] : k < half
       ? swing.from + ((swing.top - swing.from) * k) / (half - 1)
       : swing.top + ((swing.to - swing.top) * (k - half + 1)) / half;
     const [points, world] = [between(frames, t, "points"), between(frames, t, "world")];

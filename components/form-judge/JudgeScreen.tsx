@@ -3,49 +3,53 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Check, EyeOff, RefreshCw, SwitchCamera, Volume2, VolumeX, Wand2 } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
-import { Replay } from "@/components/form-coach/Replay";
-import { UNTIDY } from "@/components/form-coach/paint-body";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
-import type { Take } from "@/lib/form-coach/takes";
 import type { Model } from "@/lib/form-judge/judge";
-import type { MoveId } from "@/lib/form-judge/moves";
-import { reasonWords, wordsFor } from "@/lib/form-judge/text";
+import type { MoveId, ReadyId } from "@/lib/form-judge/moves";
+import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
+import { DemoCorner } from "@/components/library/DemoCorner";
+import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
 import { JudgeResult } from "./JudgeResult";
+import { JudgeSetup } from "./JudgeSetup";
 import { useJudgeCamera, type Finished, type Live } from "./useJudgeCamera";
 
-const MOVES: MoveId[] = ["squat", "curl", "press"];
 /** A mistake that stays is said again after this many reps, not every time. */
 const SAY_AGAIN = 3;
 const PLACE_AGAIN_MS = 7_000;
-/** A longer line is written smaller, so the picture stays visible. */
-const LONG = 36;
+/** A longer line is written smaller, so it fits and the picture stays visible. */
+const sizeOf = ({ length }: string) => (length > 36 ? "long" : length > 8 ? "middle" : "short");
+/** So many of the last reps are shown as dots. */
+const TALLY = 15;
 
-type Loaded = { model: Model; guide: Take };
 /** The networks are data, so they are fetched as files and never parsed as script. */
-const MODELS: Record<MoveId, URL> = {
+const MODELS: Record<ReadyId, URL> = {
   squat: new URL("../../lib/form-judge/models/squat.json", import.meta.url),
-  curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
+  sidelunge: new URL("../../lib/form-judge/models/sidelunge.json", import.meta.url),
+  deadlift: new URL("../../lib/form-judge/models/deadlift.json", import.meta.url),
+  thrust: new URL("../../lib/form-judge/models/thrust.json", import.meta.url),
+  bridge: new URL("../../lib/form-judge/models/bridge.json", import.meta.url),
+  legext: new URL("../../lib/form-judge/models/legext.json", import.meta.url),
+  pushup: new URL("../../lib/form-judge/models/pushup.json", import.meta.url),
+  pullup: new URL("../../lib/form-judge/models/pullup.json", import.meta.url),
   press: new URL("../../lib/form-judge/models/press.json", import.meta.url),
+  raise: new URL("../../lib/form-judge/models/raise.json", import.meta.url),
+  curl: new URL("../../lib/form-judge/models/curl.json", import.meta.url),
+  legraise: new URL("../../lib/form-judge/models/legraise.json", import.meta.url),
+  hangraise: new URL("../../lib/form-judge/models/hangraise.json", import.meta.url),
 };
-const loadModel = async (move: MoveId): Promise<Model> => {
+const loadModel = async (move: ReadyId): Promise<Model> => {
   const response = await fetch(MODELS[move]);
   if (!response.ok) throw new Error(`form-judge: model ${response.status}`);
   return (await response.json()) as Model;
 };
-/** The trained judge of a movement and one right rep as a drawing. Loaded when the movement is chosen. */
-const loadMove = async (move: MoveId): Promise<Loaded> => {
-  const [model, guide] = await Promise.all([loadModel(move), import(`@/lib/form-judge/guides/${move}.json`)]);
-  return { model, guide: { issue: null, lines: [], frames: guide.default } as Take };
-};
-
 export function JudgeScreen({ lang }: { lang: string }) {
   const { words, lang: spoken } = wordsFor(lang);
   const video = useRef<HTMLVideoElement>(null);
   const overlay = useRef<HTMLCanvasElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const { voice, muted, toggle } = useCoachVoice(spoken);
-  const [move, setMove] = useState<MoveId>("squat");
-  const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [move, setMove] = useState<ReadyId>("squat");
+  const [model, setModel] = useState<Model | null>(null);
   const [isMissing, setIsMissing] = useState(false);
   const [set, setSet] = useState<Finished | null>(null);
   const { stage, error, live, facing, start, finish, pick } = useJudgeCamera(video, overlay, bar, setSet);
@@ -53,11 +57,11 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
   useEffect(() => {
     let isCurrent = true;
-    setLoaded(null);
+    setModel(null);
     setIsMissing(false);
-    loadMove(move).then(
+    loadModel(move).then(
       (next) => {
-        if (isCurrent) setLoaded(next);
+        if (isCurrent) setModel(next);
       },
       () => {
         if (isCurrent) setIsMissing(true);
@@ -70,6 +74,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
   const message = live && messageOf(live, words, move);
 
+
   // One line per rep: the number when it was right, otherwise the one thing to change.
   const said = useRef({ told: 0, fault: "", times: 0 });
   useEffect(() => {
@@ -80,7 +85,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
       const [fault] = last.faults;
       const times = said.current.fault === fault ? said.current.times + 1 : 0;
       said.current = { told: live.told, fault, times };
-      const { name: what, cue } = words.faults[fault];
+      const { name: what, cue } = faultWords(words, move, fault);
       // The first time also what was wrong, later only what to do.
       if (times % SAY_AGAIN === 0) voice.current?.correction(times === 0 ? `${what}. ${cue}` : cue, false);
       else voice.current?.rep(live.reps);
@@ -89,9 +94,16 @@ export function JudgeScreen({ lang }: { lang: string }) {
       const isNew = said.current.fault !== last.reason;
       said.current = { told: live.told, fault: last.reason, times: 0 };
       voice.current?.correction(isNew ? `${words.not_counted}. ${what}. ${cue}` : `${words.not_counted}. ${cue}`, false);
+    } else if (last.small) {
+      // A coach says a small thing once, then waits a few reps before saying it again.
+      const times = said.current.fault === last.small ? said.current.times + 1 : 0;
+      said.current = { told: live.told, fault: last.small, times };
+      if (times % SAY_AGAIN === 0) voice.current?.correction(`${words.right}. ${faultWords(words, move, last.small).cue}`, false);
+      else voice.current?.rep(live.reps);
     } else {
       said.current = { told: live.told, fault: "", times: 0 };
-      voice.current?.rep(live.reps);
+      if (last.isFixed) voice.current?.correction(words.fixed, false);
+      else voice.current?.rep(live.reps);
     }
   }, [live, voice, words, move]);
 
@@ -110,11 +122,11 @@ export function JudgeScreen({ lang }: { lang: string }) {
   }, [place, voice, words]);
 
   const begin = (camera = facing) => {
-    if (!loaded) return;
+    if (!model) return;
     setSet(null);
     said.current = { told: 0, fault: "", times: 0 };
     voice.current?.unlock();
-    void start(loaded.model, camera);
+    void start(model, camera);
   };
 
   const tap = (event: MouseEvent<HTMLDivElement>) => {
@@ -150,16 +162,21 @@ export function JudgeScreen({ lang }: { lang: string }) {
         {stage === "loading" ? <p className="fc__loading" role="status">{words.loading}</p> : null}
         {live ? (
           <>
-            <p className="fj__count" aria-label={`${words.reps}: ${live.reps}`}>
+            {/* The ring fills with the rep and turns green where the rep is complete. */}
+            <div ref={bar} className="fj__dial" aria-label={`${words.reps}: ${live.reps}`} role="img">
               <span key={live.reps} className="fc__pop">{live.reps}</span>
-            </p>
-            <div ref={bar} className="fj__bar" aria-hidden>
-              <i />
+              {live.reps > 0 ? <small>{live.good} <Check aria-hidden /></small> : null}
             </div>
+            <DemoCorner exerciseKey={LIBRARY_KEYS[move]} label={`${name}: ${words.demo}`} reps={live.told} />
+            {live.kinds.length > 0 ? (
+              <ol className="fj__tally" aria-hidden>
+                {live.kinds.slice(-TALLY).map((kind, i) => <li key={Math.max(0, live.kinds.length - TALLY) + i} data-kind={kind} />)}
+              </ol>
+            ) : null}
             <div className="fc__message fj__message" role="status" data-kind={message?.kind}>
               {message ? (
-                <div key={`${live.told}${message.line}`} className="fj__line" data-long={message.line.length > LONG}>
-                  {message.kind === "right" ? <Check aria-hidden /> : null}
+                <div key={`${live.told}${message.line}`} className="fj__line" data-size={sizeOf(message.line)}>
+                  {message.kind === "right" || message.kind === "small" ? <Check aria-hidden /> : null}
                   {message.kind === "fix" ? <Wand2 aria-hidden /> : null}
                   {message.kind === "unseen" ? <EyeOff aria-hidden /> : null}
                   <p>
@@ -177,25 +194,16 @@ export function JudgeScreen({ lang }: { lang: string }) {
         <main className="fj__body">
           {error || isMissing ? <InlineAlert variant="error" message={words[error ?? "load_failed"]} /> : null}
           {set ? (
-            <JudgeResult key={set.recording.frames.length} set={set} blind={set.side && loaded ? loaded.model.blind[set.side] : []} words={words} />
+            <JudgeResult
+              key={set.recording.frames.length}
+              set={set}
+              blind={(set.side && model?.blind[set.side]) || []}
+              weak={(set.side && model?.weak[set.side]) || []}
+              isAhead={set.side === "ahead"}
+              words={words}
+            />
           ) : (
-            <>
-              <fieldset className="fj__moves">
-                <legend className="ink-label">{words.pick}</legend>
-                {MOVES.map((id) => (
-                  <label key={id} className="touch-44">
-                    <input type="radio" name="move" checked={move === id} onChange={() => setMove(id)} />
-                    <span>{words.moves[id]}</span>
-                  </label>
-                ))}
-              </fieldset>
-              <div className="fj__guide">
-                <Replay take={loaded?.guide} label={words.right_way} note={words.place[move]} color={UNTIDY} />
-              </div>
-              <ul className="fj__intro">
-                {words.intro.map((line) => <li key={line}>{line}</li>)}
-              </ul>
-            </>
+            <JudgeSetup move={move} onPick={setMove} words={words} />
           )}
         </main>
       )}
@@ -205,7 +213,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
           <button type="button" className="ink-button ink-button--primary w-full" disabled={stage === "loading"} onClick={finish}>{words.finish}</button>
         ) : (
           <>
-            <button type="button" className="ink-button ink-button--primary w-full" disabled={!loaded} onClick={() => begin()}>{set ? words.again : words.start}</button>
+            <button type="button" className="ink-button ink-button--primary w-full" disabled={!model} onClick={() => begin()}>{set ? words.again : words.start}</button>
             {set ? (
               <button type="button" className="ink-button w-full" onClick={() => setSet(null)}>
                 <RefreshCw size={16} aria-hidden />
@@ -219,7 +227,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
   );
 }
 
-type Message = { kind: "right" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
+type Message = { kind: "right" | "small" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
 
 /** What stands on the screen: first whether the person can be seen, then the verdict of the last movement. */
 function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move: MoveId): Message {
@@ -227,9 +235,10 @@ function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move
   if (live.phase === "placing") return { kind: "place", line: live.placement === "good" ? words.ready : words[live.placement] };
   if (live.isLost) return { kind: "unseen", line: words.lost };
   if (!last) return { kind: "place", line: words.begin };
-  if (last.kind === "good") return { kind: "right", line: words.right };
+  if (last.kind === "good" && last.small) return { kind: "small", what: words.right_but, line: faultWords(words, move, last.small).cue };
+  if (last.kind === "good") return { kind: "right", line: last.isFixed ? words.fixed : words.right };
   if (last.kind === "fault") {
-    const { name, cue } = words.faults[last.faults[0]];
+    const { name, cue } = faultWords(words, move, last.faults[0]);
     return { kind: "fix", what: name, line: cue };
   }
   if (last.kind === "unseen" || !last.reason) return { kind: "unseen", line: words.unseen };

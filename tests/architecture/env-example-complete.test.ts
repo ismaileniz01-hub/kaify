@@ -41,7 +41,8 @@ describe(".env.example is complete (K-108)", () => {
   });
 
   it("lists no variable nothing reads", () => {
-    const everywhere = execSync("git grep -h -o -E \"[A-Z][A-Z0-9_]{2,}\" -- lib app components middleware.ts scripts next.config.mjs capacitor.config.ts .github", {
+    // The weights of the form check are megabytes of base64 and hold no names.
+    const everywhere = execSync("git grep -h -o -E \"[A-Z][A-Z0-9_]{2,}\" -- lib app components middleware.ts scripts next.config.mjs capacitor.config.ts .github \":(exclude)lib/form-judge/models\"", {
       encoding: "utf8",
     });
     const used = new Set(everywhere.split("\n"));

@@ -162,6 +162,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+.lb-exercise__picture {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  border-radius: 0.75rem;
+  background: #1b1636;
+  object-fit: cover;
+}
+
 .lb-exercise__name {
   min-width: 0;
   flex: 1;
@@ -361,6 +370,72 @@
 }
 
 /* ---------- Exercise sheet ---------- */
+
+/* The film of the exercise. A tap shows it over the whole screen. */
+.lb-demo {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.lb-demo .demo-video[data-wide="false"] {
+  height: min(30rem, 52dvh);
+}
+
+.lb-demo .demo-video[data-wide="true"] {
+  aspect-ratio: 5 / 4;
+}
+
+.lb-demo svg {
+  position: absolute;
+  inset-block-end: 0.75rem;
+  inset-inline-end: 0.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0.5rem;
+  border-radius: 0.625rem;
+  background: rgb(8 6 18 / 0.65);
+  color: #fff;
+}
+
+.lb-demo:focus-visible {
+  outline: 3px solid #5eead4;
+  outline-offset: -3px;
+}
+
+.lb-demo-full {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  background: linear-gradient(#1b1537 45%, #302a6c 58%, #453b95 78%);
+}
+
+.lb-demo-full .demo-video {
+  height: 100%;
+  background: none;
+  object-fit: contain;
+}
+
+.lb-demo-full .demo-video[data-wide="true"] {
+  height: auto;
+  margin-block: auto;
+}
+
+.lb-demo-full h2 {
+  position: absolute;
+  inset-block-start: max(1rem, var(--safe-top));
+  inset-inline: 1rem 4.5rem;
+  color: #fff;
+}
+
+.lb-demo-full .ink-icon-button {
+  position: absolute;
+  inset-block-start: max(0.75rem, var(--safe-top));
+  inset-inline-end: 0.75rem;
+}
 
 .lb-sheet__title {
   font-size: 1.25rem;

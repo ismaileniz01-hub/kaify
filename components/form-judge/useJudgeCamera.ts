@@ -10,13 +10,13 @@ import { loadPoseSource, type PoseSource } from "@/lib/form-coach/pose-source";
 import { START_POSES } from "@/lib/form-coach/start-poses";
 import type { Model, Verdict } from "@/lib/form-judge/judge";
 import { linesFor } from "@/lib/form-judge/lines";
-import type { MoveId } from "@/lib/form-judge/moves";
+import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
 import { createRecorder, type Recording } from "@/lib/form-judge/recording";
 import { createSession, type Session, type SessionState } from "@/lib/form-judge/session";
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
 /** What the screen needs of the moment. The path of a rep changes with every picture and is drawn, not rendered. */
-export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number };
+export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number; /** How each rep was, in order. */ kinds: Verdict["kind"][] };
 
 const FRAME_MS = 40;
 /** The phone rests for this share of the reading time, so that it does not get hot and slow. */
@@ -24,7 +24,6 @@ const REST = 1.3;
 const SAME_PICTURE_MS = 120;
 /** The part that was wrong glows this long after the rep. */
 const GLOW_MS = 1_900;
-const START: Record<MoveId, string> = { squat: "gym.barbell_squat", curl: "gym.barbell_curl", press: "gym.dumbbell_shoulder_press" };
 
 export type Finished = { reps: Verdict[]; side: SessionState["side"]; recording: Recording };
 
@@ -139,7 +138,7 @@ export function useJudgeCamera(
       }
 
       const source = reader.current;
-      source.reset(START_POSES[START[model.move]] ?? null, known.current);
+      source.reset(START_POSES[LIBRARY_KEYS[model.move]] ?? null, known.current);
       const set = { session: createSession(model), recorder: createRecorder(model.move), side: null as SessionState["side"] };
       current.current = set;
       const paint = createPainter();
@@ -170,7 +169,7 @@ export function useJudgeCamera(
         const key = [phase, placement, told, isLost, state.reps.length].join();
         if (key !== shown) {
           shown = key;
-          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good });
+          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good, kinds: state.reps.map(({ kind }) => kind) });
         }
         if (phase === "ended") finish();
       };
@@ -205,7 +204,8 @@ export function useJudgeCamera(
         const share = Math.min(1.15, Math.max(0, state.progress));
         bar.current?.style.setProperty("--reach", share.toFixed(3));
         const { last } = state;
-        const isGlowing = last?.kind === "fault" && now - last.t < GLOW_MS;
+        const told = last?.faults[0] ?? last?.small;
+        const isGlowing = last && told && now - last.t < GLOW_MS;
         paint(overlay.current, element, {
           points: glide.at(now),
           main: null,
@@ -214,7 +214,7 @@ export function useJudgeCamera(
           isSure,
           reps: state.reps.filter(({ kind }) => kind === "good").length,
           wrong: [],
-          soft: isGlowing ? linesFor(last.faults[0], last.limb) : [],
+          soft: isGlowing ? linesFor(model.move, told, last.limb) : [],
           spotlight,
           isMirrored: camera === "user",
           now,
