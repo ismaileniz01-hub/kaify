@@ -84,7 +84,7 @@ export const sizeOf = (picture: Picture): [number, number] =>
 
 /** A canvas that is never shown. A worker has no document to make one with. */
 export type Sheet = HTMLCanvasElement | OffscreenCanvas;
-const makeSheet = (): Sheet => (typeof document === "undefined" ? new OffscreenCanvas(1, 1) : document.createElement("canvas"));
+export const makeSheet = (): Sheet => (typeof document === "undefined" ? new OffscreenCanvas(1, 1) : document.createElement("canvas"));
 /** Both kinds draw alike, but their types do not fit together. */
 const pencil = (sheet: Sheet, options?: CanvasRenderingContext2DSettings) =>
   sheet.getContext("2d", options) as CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D | null;
@@ -129,7 +129,7 @@ function createLookReader() {
 }
 
 /** Turns pictures into the body points of one person. Nothing is kept of a picture. */
-export function createPoseReader(landmarker: PoseLandmarker, size: ModelSize, needs: PoseNeeds): PoseReader {
+export function createPoseReader(landmarker: PoseLandmarker, size: ModelSize, needs: PoseNeeds, isAlive = () => true): PoseReader {
   const canvas = makeSheet();
   const lookIn = createLookReader();
   const focus = createFocus();
@@ -144,6 +144,7 @@ export function createPoseReader(landmarker: PoseLandmarker, size: ModelSize, ne
   return {
     size,
     read(picture, t) {
+      if (!isAlive()) throw new Error("the graphics chip was taken away");
       // The model refuses a time that does not move forward.
       last = Math.max(last + 1, t);
       const [width, height] = sizeOf(picture);

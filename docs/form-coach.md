@@ -47,7 +47,7 @@ The analyser never guesses the exercise and never looks for a mistake that is no
 | `analyser.ts` | `createSetAnalyser()`: calibration, reps, checks, cues, automatic end | – |
 | `result.ts` | `summarizeSet()`: turns a set into a `SetResult` | – |
 | `takes.ts` | Keeps the joints of the worst and the cleanest rep for the moving drawing in the result. Never a picture | – |
-| `glide.ts` | Draws the body at the speed of the screen between two readings | – |
+| `glue.ts` | Shows a picture once it was read, with the body exactly as it was in that picture; keeps the body over short gaps | – |
 | `body-lines.ts` | Which lines of the body turn red for each signal | – |
 | `voice.ts` | Speaks counts and cues, or plays a tone if the phone has no voice for the language | – |
 
@@ -96,7 +96,7 @@ The model finds one person per picture, so others are found by covering who is a
 
 ## Smooth
 
-- The model runs in a web worker. The page only draws, at the speed of the screen (`glide.ts`).
+- The model runs in a web worker. The page only draws. Picture and body are painted into one canvas (`film-strip.ts`, `glue.ts`), 0.1 to 0.28 s after the camera saw them, so the body cannot run behind the person or have another size than the picture.
 - In the real app with the largest scene of the lab, 99 % of the screen pictures came within 17 ms, also with the
   processor slowed down 4 to 6 times. This was a computer, not a phone.
 - If a phone is too slow, the app changes to the smaller model by itself.

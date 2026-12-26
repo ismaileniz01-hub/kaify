@@ -250,6 +250,8 @@ export function createFocus() {
   /** The set is running: nobody else can become the chosen person. */
   let isLocked = false;
   let isAway = false;
+  /** Somebody alone who only looks a little different: worth a moment before they are taken for somebody else. */
+  let mayBeSame = false;
   let trail: Past[] = [];
   let start: StartPose | null = null;
   /** In lying exercises people are also looked for with the picture turned. */
@@ -402,7 +404,9 @@ export function createFocus() {
         const lost = t - seenAt;
         const cameNearer = lost > COME_NEARER_MS && size < 2 && other < OTHER_LOOK / 2;
         const isInOtherLight = lost > OTHER_LIGHT_MS && place < BACK_WITHIN_M && other < STRANGE;
-        if ((size > SIZE_CHANGE && !cameNearer) || (other > OTHER_LOOK && !isInOtherLight)) continue;
+        // Nobody else is there and the clothes nearly fit: they only stepped aside.
+        const isAlone = found.length === 1 && people <= 1 && other <= STRANGE && size < 2 * SIZE_CHANGE - 1;
+        if (!isAlone && ((size > SIZE_CHANGE && !cameNearer) || (other > OTHER_LOOK && !isInOtherLight))) continue;
         value = 1 / (0.2 + place + other * 3);
       } else if (picked) {
         const off = fromTap(candidate, picked, aspect);
@@ -462,6 +466,19 @@ export function createFocus() {
     const size = Math.max(body.perMetre / usual, usual / body.perMetre);
     const moved = metres(body.centre, before.centre, aspect, before.perMetre);
     const isOtherLook = () => unlike(lookAt(person)) > OTHER_LOOK;
+    // Alone, a quick step or a nearer phone is no other person. Only other clothes make a doubt, and only for a moment.
+    mayBeSame = false;
+    const isAlone = people <= 1 && size < 2 * SIZE_CHANGE - 1;
+    if (isAlone && !isOtherLook()) return true;
+    /** Nearly the same clothes: whoever stays for a moment is believed. */
+    const isBelieved = () => {
+      if (!rival || metres(body.centre, rival.centre, aspect, before.perMetre) > STEP_M) rival = { since: t, centre: body.centre };
+      return t - rival.since >= STAYS_MS;
+    };
+    if (isAlone && (isAway || gone >= 400) && unlike(lookAt(person)) <= STRANGE) {
+      mayBeSame = true;
+      if (isBelieved()) return true;
+    }
     if (!isAway && gone < 400) {
       const old = trail.find((past) => t - past.t < UNDO_MS) ?? before;
       const slid = isSettled ? (Math.abs(body.centre.x - old.centre.x) * aspect) / before.perMetre : 0;
@@ -475,6 +492,10 @@ export function createFocus() {
       // Nobody passes by without moving sideways. Size and colour are hard to tell when somebody lies or bends over.
       const isInPlace = moved < ODD_STEP_M && slid < IN_PLACE_M && size < 2 * SIZE_CHANGE - 1;
       if (isInPlace || (!isImpossible && (!isOdd || !isOtherLook()))) return true;
+      if (isAlone && unlike(lookAt(person)) <= STRANGE) {
+        mayBeSame = true;
+        return isBelieved();
+      }
       // What was followed in the last moments may already have been somebody else.
       isAway = true;
       const sure = trail.filter((past) => t - past.t >= UNDO_MS);
@@ -577,7 +598,7 @@ export function createFocus() {
         if (!isLocked && !isSure && t - chosenAt > (fits ? LOOK_AROUND_MS : DOUBT_AROUND_MS)) beginSearch([{ person, body, look: null, turn: 0 }]);
         return { isChosen: true, turn: null };
       }
-      if (body && chosen && metres(body.centre, chosen.centre, aspect, chosen.perMetre) > BESIDE_M) {
+      if (body && chosen && !mayBeSame && metres(body.centre, chosen.centre, aspect, chosen.perMetre) > BESIDE_M) {
         // Whoever was found instead is covered, so that the model finds the person next to them.
         const core = widen(body.core, 0.04, aspect);
         covered = t - coveredAt < LET_GO_MS ? [...covered, core].slice(-3) : [core];

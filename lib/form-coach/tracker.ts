@@ -94,6 +94,8 @@ export function createTracker() {
       }
       return smoother.push(before);
     },
+    /** The last picture repaired but not smoothed: exactly where the joints were seen. */
+    seen: (): Frame | null => before,
     reset,
   };
 }

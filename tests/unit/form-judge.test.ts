@@ -162,6 +162,18 @@ describe("form judge: where the person stands", () => {
     expect(placementOf("rdl", bent, film.aspect)).toBe("good");
   });
 
+  it("does not believe legs that the model only guesses", () => {
+    // Somebody who holds the phone: the shoulders are seen, everything below is made up.
+    const guessed = { ...frames[0], points: frames[0].points.map((point, i) => ({ ...point, v: i < 23 ? 0.9 : 0.1 })) };
+    expect(placementOf("squat", guessed, film.aspect)).toBe("too_close");
+    expect(placementOf("thrust", guessed, film.aspect)).toBe("too_close");
+    expect(placementOf("squat", { ...guessed, points: guessed.points.map((point) => ({ ...point, v: 0.1 })) }, film.aspect)).toBe("nobody");
+  });
+
+  it("does not begin an exercise on the floor with somebody who still stands", () => {
+    for (const move of ["thrust", "bridge", "pushup", "legraise"] as const) expect(placementOf(move, frames[0], film.aspect), move).toBe("not_ready");
+  });
+
   it("keeps room for the hands of a press", () => {
     const top = Math.max(...frames[0].points.map(({ y }) => y));
     expect(placementOf("press", moved(0.99 - top), film.aspect)).toBe("too_close");
@@ -169,7 +181,7 @@ describe("form judge: where the person stands", () => {
 });
 
 describe("form judge: result", () => {
-  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, sizes: {}, small: null, isFixed: false, isHalf: false, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
+  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
 
   it("does not count unseen reps as right and picks the most frequent mistake", () => {
     const summary = summarize([rep("good", [], -0.4), rep("good", [], -0.1), rep("unseen"), rep("fault", ["heels_lift"], 0.4), rep("fault", ["knees_cave"], 0.1), rep("fault", ["knees_cave"], 0.2)]);
@@ -253,7 +265,7 @@ describe("form judge: result", () => {
 
 describe("the coach", () => {
   const rep = (chest: number, faults: Verdict["faults"] = []): Verdict => ({
-    t: 0, kind: faults.length > 0 ? "fault" : "good", faults, worst: 0, sizes: { chest_drops: chest }, small: null, isFixed: false, isHalf: false, limb: "both", reach: 1, seconds: 2, frames: [], reason: null,
+    t: 0, kind: faults.length > 0 ? "fault" : "good", faults, worst: 0, sizes: { chest_drops: chest }, small: null, joint: null, isFixed: false, isHalf: false, limb: "both", reach: 1, seconds: 2, frames: [], reason: null,
   });
   const notes = { front: { chest_drops: { once: 0.3, again: 0.15 } }, diagonal: {}, side: {}, behind: {} };
   const watch = (sizes: number[]) => {
@@ -269,6 +281,10 @@ describe("the coach", () => {
     expect(watch([0.2, 0.2, 0.2, 0.2])).toEqual([null, null, "chest_drops", "chest_drops"]);
     expect(watch([0.2, 0.02, 0.02, 0.2])).toEqual([null, null, null, null]);
     expect(watch([0.29, 0.29, 0.02])).toEqual([null, null, null]);
+  });
+
+  it("puts a joint outside of its normal range before any suspicion", () => {
+    expect(createCoach(notes).push({ ...rep(0.4), joint: "too_deep" }, "front").small).toBe("too_deep");
   });
 
   it("notices when the mistake is gone, and says nothing where it cannot see", () => {

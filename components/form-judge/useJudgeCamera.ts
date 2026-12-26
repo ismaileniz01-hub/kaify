@@ -1,10 +1,11 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
+import { createFilmStrip, showCamera, type FilmStrip } from "@/components/form-coach/film-strip";
 import { createPainter } from "@/components/form-coach/paint-body";
 import type { Known, Spot } from "@/lib/form-coach/focus";
 import type { Frame } from "@/lib/form-coach/frame";
-import { createGlide } from "@/lib/form-coach/glide";
+import { createGlue } from "@/lib/form-coach/glue";
 import { readModelChoice, wishOf } from "@/lib/form-coach/model-choice";
 import { loadPoseSource, type PoseSource } from "@/lib/form-coach/pose-source";
 import { START_POSES } from "@/lib/form-coach/start-poses";
@@ -16,7 +17,7 @@ import { createSession, type Session, type SessionState } from "@/lib/form-judge
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
 /** What the screen needs of the moment. The path of a rep changes with every picture and is drawn, not rendered. */
-export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost"> & { reps: number; good: number; /** How each rep was, in order. */ kinds: Verdict["kind"][] };
+export type Live = Pick<SessionState, "phase" | "placement" | "last" | "told" | "isLost" | "isOff"> & { reps: number; good: number; /** How each rep was, in order. */ kinds: Verdict["kind"][] };
 
 const FRAME_MS = 40;
 /** The phone rests for this share of the reading time, so that it does not get hot and slow. */
@@ -44,6 +45,7 @@ export function useJudgeCamera(
   const stream = useRef<MediaStream | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   const loop = useRef(0);
+  const film = useRef<FilmStrip | null>(null);
   /** Raised on every start and stop, so a slow start cannot revive a closed camera. */
   const run = useRef(0);
   const current = useRef<{ session: Session; recorder: ReturnType<typeof createRecorder>; side: SessionState["side"] } | null>(null);
@@ -57,6 +59,8 @@ export function useJudgeCamera(
     cancelAnimationFrame(loop.current);
     stream.current?.getTracks().forEach((track) => track.stop());
     stream.current = null;
+    film.current?.clear();
+    film.current = null;
     void wakeLock.current?.release().catch(() => undefined);
     wakeLock.current = null;
   }, []);
@@ -117,6 +121,12 @@ export function useJudgeCamera(
         fail("no_camera");
         return;
       }
+      const preview = () => {
+        if (isOld()) return;
+        showCamera(overlay.current, element);
+        loop.current = requestAnimationFrame(preview);
+      };
+      preview();
       try {
         if (!reader.current) {
           const loaded = await loadPoseSource(wishOf(readModelChoice()), { outline: false, lying: false }, element);
@@ -142,7 +152,8 @@ export function useJudgeCamera(
       const set = { session: createSession(model), recorder: createRecorder(model.move), side: null as SessionState["side"] };
       current.current = set;
       const paint = createPainter();
-      const glide = createGlide();
+      const strip = (film.current = createFilmStrip());
+      const glue = createGlue();
       const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let state: SessionState | null = null;
       let isSure = false;
@@ -150,8 +161,10 @@ export function useJudgeCamera(
       let pace = 0;
       let lastRead = -Infinity;
       let lastPicture = -1;
+      let lastTaken = -Infinity;
       let isBusy = false;
       let shown = "";
+      cancelAnimationFrame(loop.current);
       setStage("live");
 
       const use = (frame: Frame | null, t: number) => {
@@ -160,28 +173,29 @@ export function useJudgeCamera(
         state = set.session.push(frame, t, aspect);
         set.side = state.side;
         set.recorder.push(frame, t, aspect);
-        glide.push(frame && (set.session.pose()?.points ?? null), t);
+        glue.push(frame, t, performance.now());
         if (state.phase === "running" && before?.phase !== "running") source.lock();
         // Whoever does a rep is the person who trains here.
         if (state.reps.length > (before?.reps.length ?? 0)) source.confirm();
         const good = state.reps.filter(({ kind }) => kind === "good").length;
-        const { phase, placement, last, told, isLost } = state;
-        const key = [phase, placement, told, isLost, state.reps.length].join();
+        const { phase, placement, last, told, isLost, isOff } = state;
+        const key = [phase, placement, told, isLost, isOff, state.reps.length].join();
         if (key !== shown) {
           shown = key;
-          setLive({ phase, placement, last, told, isLost, reps: state.reps.length, good, kinds: state.reps.map(({ kind }) => kind) });
+          setLive({ phase, placement, last, told, isLost, isOff, reps: state.reps.length, good, kinds: state.reps.map(({ kind }) => kind) });
         }
         if (phase === "ended") finish();
       };
 
       const readNext = (now: number) => {
         if (isBusy || element.readyState < 2 || !element.videoWidth) return;
-        if (now - lastRead < Math.max(FRAME_MS, pace * REST)) return;
-        if (element.currentTime === lastPicture && now - lastRead < SAME_PICTURE_MS) return;
-        lastPicture = element.currentTime;
-        lastRead = now;
+        const picture = strip.at(now);
+        // Every picture is read once, and it is the very one that is shown later with the body on it.
+        if (!picture || picture.t <= lastRead || now - lastRead < Math.max(FRAME_MS, pace * REST)) return;
+        const { sheet, t } = picture;
+        lastRead = t;
         isBusy = true;
-        source.read(element, now).then(
+        source.read(sheet, t).then(
           (next) => {
             if (isOld()) return;
             isBusy = false;
@@ -189,7 +203,7 @@ export function useJudgeCamera(
             isSure = next.isSure;
             spotlight = next.people > 1 ? next.spotlight : null;
             if (next.known) known.current = next.known;
-            use(next.frame, now);
+            use(next.frame, t);
           },
           () => fail("load_failed"),
         );
@@ -199,15 +213,26 @@ export function useJudgeCamera(
         if (isOld()) return;
         loop.current = requestAnimationFrame(tick);
         const now = performance.now();
+        if (element.currentTime !== lastPicture || now - lastTaken > SAME_PICTURE_MS) {
+          lastPicture = element.currentTime;
+          lastTaken = now;
+          strip.push(element, now);
+        }
         readNext(now);
-        if (!overlay.current || !state) return;
+        const picture = strip.at(glue.time(now));
+        if (!overlay.current || !picture) return;
+        if (!state) {
+          showCamera(overlay.current, element);
+          return;
+        }
         const share = Math.min(1.15, Math.max(0, state.progress));
         bar.current?.style.setProperty("--reach", share.toFixed(3));
         const { last } = state;
         const told = last?.faults[0] ?? last?.small;
         const isGlowing = last && told && now - last.t < GLOW_MS;
         paint(overlay.current, element, {
-          points: glide.at(now),
+          picture: picture.sheet,
+          points: glue.at(picture.t),
           main: null,
           ready: state.phase === "placing" ? state.ready : 0,
           isRunning: state.phase === "running",

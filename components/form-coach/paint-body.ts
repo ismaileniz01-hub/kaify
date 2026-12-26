@@ -30,6 +30,11 @@ const REACHED: Color = [74, 222, 128];
 
 /** Everything that is drawn over one picture. */
 export type Scene = {
+  /**
+   * The picture under the body, drawn into the same canvas. Left to the video element, some phones show it at another
+   * size than the canvas, and the body no longer fits the person.
+   */
+  picture?: CanvasImageSource | null;
   points: Point[] | null;
   main: LivePose["main"];
   /** 0-1: how much of the wait for a still body is over. */
@@ -83,6 +88,7 @@ export function createPainter() {
     const context = canvas.getContext("2d");
     if (!context) return;
     context.clearRect(0, 0, canvas.width, canvas.height);
+    if (scene.picture) context.drawImage(scene.picture, 0, 0, canvas.width, canvas.height);
     // Somebody else was chosen: the set begins anew.
     startedAt = isRunning ? (startedAt ?? now) : null;
     sureAt = scene.isSure && scene.points ? (sureAt ?? now) : scene.isSure ? sureAt : null;

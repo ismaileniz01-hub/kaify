@@ -40,7 +40,7 @@ export function createCoach(notes: Notes) {
         })
         .filter(({ over }) => over > 1)
         .sort((a, b) => b.over - a.over);
-      told = largest?.id ?? null;
+      told = rep.joint ?? largest?.id ?? null;
       return { small: told, isFixed: before !== null && told === null };
     },
   };
