@@ -2,13 +2,15 @@ import { loadPoseReader } from "./pose";
 import {
   LONGEST, readWith, sizeOf, type ModelSize, type ModelWish, type PoseNeeds, type PoseReader, type Reading,
 } from "./pose-reader";
+import type { Known } from "./focus";
 import type { Answer, Order } from "./pose.worker";
+import type { StartPose } from "./start-poses";
 
 /** Reads pictures beside the page, or on the page where a browser cannot do it elsewhere. */
 export type PoseSource = Pick<PoseReader, "lock" | "confirm" | "pick" | "doubt" | "reset" | "close"> & {
   size: ModelSize;
   /** One picture at a time: ask again only after the answer. */
-  read(video: HTMLVideoElement, t: number): Promise<Reading>;
+  read(video: HTMLVideoElement | HTMLCanvasElement, t: number): Promise<Reading>;
 };
 
 const canWork = () =>
@@ -76,8 +78,67 @@ async function onPage(wish: ModelWish, needs: PoseNeeds): Promise<PoseSource> {
   return { ...reader, read: async (video, t) => readWith(reader, video, t) };
 }
 
+/** So often a model that broke off is started again within one set. */
+const MOST_REVIVALS = 3;
+
+/** Starts the model anew when it breaks off in the middle of a set, and goes on with the same person. */
+export function keepAlive(first: PoseSource, load: (picture: HTMLVideoElement | HTMLCanvasElement) => Promise<PoseSource>): PoseSource {
+  let source = first;
+  let start: StartPose | null = null;
+  let known: Known | null = null;
+  let isLocked = false;
+  let isClosed = false;
+  let revivals = 0;
+  const read: PoseSource["read"] = async (picture, t) => {
+    try {
+      const reading = await source.read(picture, t);
+      known = reading.known ?? known;
+      return reading;
+    } catch (error) {
+      if (isClosed || revivals >= MOST_REVIVALS) throw error;
+      revivals += 1;
+      source.close();
+      const next = await load(picture);
+      if (isClosed) {
+        next.close();
+        throw error;
+      }
+      source = next;
+      source.reset(start, known);
+      if (isLocked) source.lock();
+      return read(picture, t);
+    }
+  };
+  return {
+    get size() {
+      return source.size;
+    },
+    read,
+    lock() {
+      isLocked = true;
+      source.lock();
+    },
+    confirm: () => source.confirm(),
+    doubt: () => source.doubt(),
+    pick: (spot, isRunning) => source.pick(spot, isRunning),
+    reset(pose, person = null) {
+      [start, known, isLocked, revivals] = [pose, person, false, 0];
+      source.reset(pose, person);
+    },
+    close() {
+      isClosed = true;
+      source.close();
+    },
+  };
+}
+
 /** Starts the pose model. The first picture is read by the caller: only then it is sure that everything works. */
 export async function loadPoseSource(wish: ModelWish, needs: PoseNeeds, first: HTMLVideoElement): Promise<PoseSource> {
+  const load = (picture: HTMLVideoElement | HTMLCanvasElement) => start(wish, needs, picture);
+  return keepAlive(await load(first), load);
+}
+
+async function start(wish: ModelWish, needs: PoseNeeds, first: HTMLVideoElement | HTMLCanvasElement): Promise<PoseSource> {
   if (canWork()) {
     let source: PoseSource | null = null;
     try {

@@ -54,6 +54,10 @@ const PARTS: Record<FaultId, Line[]> = {
   hands_forward: [...UPPER_ARM, ...FOREARM],
   arms_forward: [...UPPER_ARM, ...FOREARM],
   hands_lead: FOREARM,
+  too_deep: [...THIGH, ...both([25, 27])],
+  feet_wide: both([25, 27]),
+  feet_narrow: both([25, 27]),
+  hands_wide: [...UPPER_ARM, ...FOREARM],
 };
 
 const LEG = [...THIGH, ...both([25, 27])];

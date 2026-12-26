@@ -1,5 +1,5 @@
 import type { PoseLandmarker } from "@mediapipe/tasks-vision";
-import { createPoseReader, type ModelSize, type ModelWish, type PoseNeeds, type PoseReader } from "./pose-reader";
+import { createPoseReader, makeSheet, type ModelSize, type ModelWish, type PoseNeeds, type PoseReader } from "./pose-reader";
 
 /**
  * Keep equal to the exact version in package.json. Versions from 1.0.0 on send
@@ -20,9 +20,14 @@ function isWeakDevice(): boolean {
 export async function loadPoseReader(wish: ModelWish, needs: PoseNeeds): Promise<PoseReader> {
   const { FilesetResolver, PoseLandmarker } = await import("@mediapipe/tasks-vision");
   const files = await FilesetResolver.forVisionTasks(WASM_PATH);
-  const create = async (size: ModelSize, delegate: "GPU" | "CPU"): Promise<{ size: ModelSize; landmarker: PoseLandmarker }> => ({
-    size,
-    landmarker: await PoseLandmarker.createFromOptions(files, {
+  type Made = { size: ModelSize; landmarker: PoseLandmarker; isAlive: () => boolean };
+  const create = async (size: ModelSize, delegate: "GPU" | "CPU"): Promise<Made> => {
+    // A phone short of memory takes the graphics chip away. Then the model answers "nobody" for ever and never says why.
+    const canvas = makeSheet();
+    let isAlive = true;
+    canvas.addEventListener("webglcontextlost", () => (isAlive = false));
+    const landmarker = await PoseLandmarker.createFromOptions(files, {
+      canvas,
       baseOptions: { modelAssetPath: modelPath(size), delegate },
       runningMode: "VIDEO",
       numPoses: 1,
@@ -30,14 +35,15 @@ export async function loadPoseReader(wish: ModelWish, needs: PoseNeeds): Promise
       minPoseDetectionConfidence: 0.6,
       minPosePresenceConfidence: 0.6,
       minTrackingConfidence: 0.6,
-    }),
-  });
+    });
+    return { size, landmarker, isAlive: () => isAlive };
+  };
 
   const normal = () => create(wish === "light" || isWeakDevice() ? "lite" : "full", "GPU");
-  const { size, landmarker } = await (wish === "exact" ? create("heavy", "GPU").catch(normal) : normal()).catch(() =>
+  const { size, landmarker, isAlive } = await (wish === "exact" ? create("heavy", "GPU").catch(normal) : normal()).catch(() =>
     create("lite", "CPU"),
   );
-  return createPoseReader(landmarker, size, needs);
+  return createPoseReader(landmarker, size, needs, isAlive);
 }
 
 export type { ModelSize, ModelWish, PoseNeeds, PoseReader };

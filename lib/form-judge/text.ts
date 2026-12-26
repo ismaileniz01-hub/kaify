@@ -5,7 +5,7 @@ type Fault = { name: string; cue: string; why: string };
 type Words = {
   title: string; pick: string; intro: string[]; place_title: string; knows: string; private: string; demo: string; demo_large: string; demo_small: string; start: string; again: string; other_move: string; finish: string;
   loading: string; switch_camera: string; sound_on: string; sound_off: string; mine: string; no_permission: string;
-  no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; ready: string; begin: string;
+  no_camera: string; load_failed: string; nobody: string; too_close: string; too_far: string; not_ready: string; ready: string; begin: string;
   lost: string; right: string; right_but: string; fixed: string; small_thing: string; small_note: string; unseen: string; not_counted: string; right_way: string; best: string;
   worst: string; drawing: string; result: string; nothing: string; none_counted: string; all_good: string; one_thing: string; score: string;
   unseen_count: string; refused_title: string; refused_note: string; times: string; reps: string; rep: string; blind: string; weak: string; ahead: string; check: string; check_why: string; was_good: string; share: string;
@@ -51,6 +51,7 @@ const tr: Words = {
   nobody: "Kameranın karşısına geç.",
   too_close: "Biraz geri git, tamamın görünmüyor.",
   too_far: "Biraz yaklaş.",
+  not_ready: "Seni görüyorum. Şimdi başlangıç pozisyonunu al.",
   ready: "Yerin iyi",
   begin: "Yerin iyi, başlayabilirsin.",
   lost: "Seni göremiyorum.",
@@ -205,6 +206,10 @@ const tr: Words = {
     back_arches: { name: "Belin fazla kavislendi", cue: "Karnını sık, dizlerinle aynı çizgide dur.", why: "Daha yukarı çıkınca yük kalçandan beline geçer." },
     feet_near: { name: "Ayakların çok yakındı", cue: "Ayaklarını biraz ileri koy.", why: "Yukarıda kaval kemiğin dik olunca kalçan daha çok çalışır." },
     uneven_legs: { name: "Bacakların eşit kalkmadı", cue: "İki bacağını birlikte kaldır.", why: "Bir bacak geride kalınca diğeri işin çoğunu yapar." },
+    too_deep: { name: "Fazla derine indin", cue: "Uylukların yere paralel olunca dur ve kalk.", why: "Daha derine çökünce belin yuvarlanır ve dizlerine binen yük artar." },
+    feet_wide: { name: "Ayakların çok açıktı", cue: "Ayaklarını omuz genişliğine getir.", why: "Çok geniş duruş kalçanı ve dizlerinin içini zorlar." },
+    feet_narrow: { name: "Ayakların birbirine yakındı", cue: "Ayaklarını omuz genişliğinde aç.", why: "Dar duruşta dengen zayıflar ve topukların kalkmak ister." },
+    hands_wide: { name: "Ellerin çok açıktı", cue: "Ellerini omzundan biraz geniş tut.", why: "Eller fazla açılınca omuzların zorlanır ve hareket kısalır." },
     hands_far: { name: "Ellerin çok öndeydi", cue: "Ellerini omuzlarının altına getir.", why: "Eller önde olunca omuzların fazla zorlanır." },
     head_drops: { name: "Başın öne düştü", cue: "Boynunu sırtınla aynı çizgide tut.", why: "Baş düşünce boynun zorlanır, bedenin çizgisi bozulur." },
     legs_kick: { name: "Bacaklarınla itiş aldın", cue: "Bacaklarını sabit tut, sırtınla çek.", why: "Bacak savurunca seni sırtın değil hızın kaldırır." },
@@ -392,6 +397,7 @@ const en: Words = {
   nobody: "Step in front of the camera.",
   too_close: "Step back a little, I cannot see all of you.",
   too_far: "Come a little closer.",
+  not_ready: "I can see you. Now get into the starting position.",
   ready: "Good spot",
   begin: "Good spot, you can begin.",
   lost: "I cannot see you.",
@@ -546,6 +552,10 @@ const en: Words = {
     back_arches: { name: "Lower back arched too much", cue: "Tighten your belly and stop in line with your knees.", why: "Going higher moves the load from your hips to your lower back." },
     feet_near: { name: "Feet too close", cue: "Move your feet a little forward.", why: "With your shins upright at the top, your hips work more." },
     uneven_legs: { name: "Legs not level", cue: "Lift both legs together.", why: "If one leg lags, the other does most of the work." },
+    too_deep: { name: "Went too deep", cue: "Stop when your thighs are level with the floor, then stand up.", why: "Going deeper rounds your lower back and loads your knees more." },
+    feet_wide: { name: "Feet too wide", cue: "Set your feet shoulder-width apart.", why: "A very wide stance strains your hips and the inside of your knees." },
+    feet_narrow: { name: "Feet too close together", cue: "Set your feet shoulder-width apart.", why: "In a narrow stance you lose balance and your heels want to lift." },
+    hands_wide: { name: "Hands too wide", cue: "Keep your hands a little wider than your shoulders.", why: "Hands too far apart strain your shoulders and shorten the movement." },
     hands_far: { name: "Hands too far forward", cue: "Place your hands under your shoulders.", why: "Hands too far in front strain your shoulders." },
     head_drops: { name: "Head dropped", cue: "Keep your neck in line with your back.", why: "A dropped head strains your neck and breaks the line of your body." },
     legs_kick: { name: "Kicked with your legs", cue: "Keep your legs still and pull with your back.", why: "When you kick, speed lifts you, not your back." },

@@ -1,10 +1,10 @@
 import type { Frame, Point } from "@/lib/form-coach/frame";
 import { createCoach } from "./coach";
 import { createJudge, type Model, type Verdict, type View } from "./judge";
-import { L } from "./body";
+import { L, midOf } from "./body";
 import { RULES, type FaultId, type MoveId } from "./moves";
 
-export type Placement = "nobody" | "too_close" | "too_far" | "good";
+export type Placement = "nobody" | "too_close" | "too_far" | "not_ready" | "good";
 export type SessionState = {
   phase: "placing" | "running" | "ended";
   placement: Placement;
@@ -16,6 +16,8 @@ export type SessionState = {
   last: Verdict | null;
   told: number;
   isLost: boolean;
+  /** Seen for a while, but not well enough to judge what comes next: `placement` says why. */
+  isOff: boolean;
   /** 0 at the start of a rep, about 1 at its turn. */
   progress: number;
   side: View | null;
@@ -29,6 +31,8 @@ const GAP_MS = 500;
 /** After a rep, nothing for this long ends the set. */
 const REST_MS = 14_000;
 const GONE_MS = 7_000;
+/** Somebody who trains leaves the picture for a moment now and then. */
+const OFF_MS = 1_500;
 /** Smaller movements than this are not worth a word. */
 const WORTH = 0.45;
 
@@ -56,10 +60,19 @@ export function placementOf(move: MoveId, frame: Frame | null, aspect: number): 
   // Lying at an angle to the camera the trunk looks short from everywhere, but the legs or the whole body do not.
   const legs = [0, 1].flatMap((side) => [length(L.hip + side, L.knee + side), length(L.knee + side, L.ankle + side), length(0, L.ankle + side) / TALL]);
   if (Math.max(trunk, ...legs) < (RULES[move].flat === undefined ? SMALLEST : SMALLEST_LYING)) return "too_far";
-  const halves = [0, 1].map((side) => RULES[move].needed.map((i) => points[i + side]));
+  const { needed, shown = [], ready } = RULES[move];
+  const halves = [0, 1].map((side) => [...needed, ...shown].map((i) => points[i + side]));
   if (!halves.some((half) => half.every(isIn))) return "too_close";
   if (move === "press" && Math.max(points[L.shoulder].y, points[L.shoulder + 1].y) + OVERHEAD * trunk > 1) return "too_close";
-  return halves.some((half) => half.every(({ v }) => v >= SURE)) ? "good" : "nobody";
+  // The model also guesses the legs of somebody who holds the phone. Guessed is not seen.
+  if (!halves.some((half) => half.every(({ v }) => v >= SURE))) return [0, 1].some((side) => points[L.shoulder + side].v >= SURE) ? "too_close" : "nobody";
+  return ready !== undefined && uprightOf(frame) > ready ? "not_ready" : "good";
+}
+
+/** How much of the trunk points up: 1 standing or sitting straight, 0 lying. */
+function uprightOf({ world }: Frame): number {
+  const [top, end] = [midOf(world, L.shoulder), midOf(world, L.hip)];
+  return (top.y - end.y) / (Math.hypot(top.x - end.x, top.y - end.y, top.z - end.z) || 1);
 }
 
 /** One set from the first look to its end. Knows no camera and no screen. */
@@ -69,6 +82,7 @@ export function createSession(model: Model) {
   let phase: SessionState["phase"] = "placing";
   let placement: Placement = "nobody";
   let goodSince: number | null = null;
+  let badSince: number | null = null;
   let ready = 0;
   let seenAt = -Infinity;
   let isGap = true;
@@ -110,6 +124,7 @@ export function createSession(model: Model) {
           isGap = true;
         }
         goodSince = placement === "good" ? (goodSince ?? t) : null;
+        badSince = placement === "good" || judge.isMoving() ? null : (badSince ?? t);
         ready = goodSince === null ? 0 : Math.min(1, (t - goodSince) / READY_MS);
         if (phase === "placing" && ready === 1) {
           phase = "running";
@@ -121,6 +136,7 @@ export function createSession(model: Model) {
       return {
         phase, placement, ready, last, told, reps: [...reps],
         isLost: phase === "running" && t - seenAt > LOST_MS,
+        isOff: phase === "running" && badSince !== null && t - badSince > OFF_MS,
         progress: values.length > 0 ? Math.max(...values) : 0,
         side: judge.side(),
       };

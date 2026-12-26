@@ -80,6 +80,14 @@
   object-fit: contain;
 }
 
+/*
+ * The camera is drawn into the overlay together with the body, so both always have the same size and the same moment. The
+ * element itself only delivers the pictures; hidden with display none, Safari would stop it.
+ */
+.fc__video {
+  opacity: 0;
+}
+
 .fc__stage[data-mirrored="true"] .fc__video,
 .fc__stage[data-mirrored="true"] .fc__overlay {
   transform: scaleX(-1);

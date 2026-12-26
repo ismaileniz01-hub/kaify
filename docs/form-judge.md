@@ -76,6 +76,38 @@ advised spot). A rep counts for a mistake when that mistake is clear and the onl
 - The exam was scored on 3D people. Of real people with these mistakes there are only a few clips.
 - Real right reps are found and called right exactly as often as before the new mistakes, in all 13 movements.
 
+### The joints themselves
+
+The networks learned what right and wrong reps look like. In the lab most right squats went down very far, so they called a squat
+right in which the hips nearly touched the floor, and nobody had shown them feet that stand far apart. `joints.ts` therefore measures angles and widths
+beside them: how far the thighs point below level, how far apart feet and hands are in shoulder widths, how the trunk leans.
+A joint outside of its range is wrong whatever the networks say; a little outside gets a word. Widths point at the camera from the
+side and are listed as "cannot be told from here" (`jointsHidden`).
+
+Sealed exam (26 December 2026, opened once, three people no network has seen, rule written before):
+
+| Movement | Mistake | Told | Right reps called wrong | Right reps with a new word | First word is right |
+| --- | --- | --- | --- | --- | --- |
+| Squat | too deep | 66 of 92, 72 % | 4 of 176 | 9 % | 85 % |
+| Squat | feet too wide | 67 of 69, 97 % | | | |
+| Squat | feet too close | 62 of 71, 87 % | | | |
+| Side lunge | too deep | 89 of 108, 82 % | 4 of 87 | 7 % | 82 % |
+| Shoulder press | hands too wide | 77 of 106, 73 % | 0 of 137 | 1 % | **71 %** (mostly nothing is said) |
+
+- **Not in the app:** hands too wide in the push-up. It failed twice: as a mistake it made 7 % of right reps wrong, as a word it was said
+  without reason in 9 of 77 reps with another mistake. A third of the films of the second exam were useless because a lab process had lost its graphics chip.
+  Legs lowered too far in the leg raise could not be told on the tuning films.
+- "Too deep" is a choice: hips clearly below the knees are wrong here. Lifters who go all the way down on purpose are told as well.
+- Real right reps are found and called right as before in all 13 movements, but for one squat that really is that deep.
+
+### Staying with the person
+
+- Picture and body are painted into the same canvas, the body on the very picture it was read from (`glue.ts`, `film-strip.ts`). Before, some
+  phones showed the video at another size than the body, and the body ran behind quick movements. The picture is 0.1 to 0.28 s late.
+- Somebody who is alone may hop, come nearer or stand in other light without being taken for somebody else (`focus.ts`).
+- A phone short of memory can take the graphics chip away from the model, which then sees nobody for ever. It is started again with the same person (`keepAlive`).
+- "Good spot" needs feet and joints that were really seen, and for exercises on the floor a body that is down (`placementOf`).
+
 ## Films of the right way
 
 `public/demos` holds a short film of every exercise of the library (`lib/exercise-demo.ts`): an athlete, lines on the body, the

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Check, EyeOff, RefreshCw, SwitchCamera, Volume2, VolumeX, Wand2 } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
+import { jointsHidden } from "@/lib/form-judge/joints";
 import type { Model } from "@/lib/form-judge/judge";
 import type { MoveId, ReadyId } from "@/lib/form-judge/moves";
 import { faultWords, reasonWords, wordsFor } from "@/lib/form-judge/text";
@@ -107,7 +108,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
     }
   }, [live, voice, words, move]);
 
-  const place = !live ? null : live.phase === "placing" ? live.placement : live.isLost ? "lost" : live.told === 0 ? "begin" : null;
+  const place = !live ? null : live.phase === "placing" ? live.placement : live.isLost ? "lost" : live.isOff && live.placement !== "good" ? live.placement : live.told === 0 ? "begin" : null;
   const placed = useRef({ line: "", t: -Infinity });
   useEffect(() => {
     if (!place || place === "good") return;
@@ -197,7 +198,7 @@ export function JudgeScreen({ lang }: { lang: string }) {
             <JudgeResult
               key={set.recording.frames.length}
               set={set}
-              blind={(set.side && model?.blind[set.side]) || []}
+              blind={set.side && model ? [...(model.blind[set.side] ?? []), ...jointsHidden(move, set.side)] : []}
               weak={(set.side && model?.weak[set.side]) || []}
               isAhead={set.side === "ahead"}
               words={words}
@@ -234,6 +235,7 @@ function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move
   const { last } = live;
   if (live.phase === "placing") return { kind: "place", line: live.placement === "good" ? words.ready : words[live.placement] };
   if (live.isLost) return { kind: "unseen", line: words.lost };
+  if (live.isOff && live.placement !== "good") return { kind: "unseen", line: words[live.placement] };
   if (!last) return { kind: "place", line: words.begin };
   if (last.kind === "good" && last.small) return { kind: "small", what: words.right_but, line: faultWords(words, move, last.small).cue };
   if (last.kind === "good") return { kind: "right", line: last.isFixed ? words.fixed : words.right };

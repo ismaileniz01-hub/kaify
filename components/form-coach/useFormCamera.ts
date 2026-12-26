@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 import { createSetAnalyser, type LiveState, type SetAnalyser } from "@/lib/form-coach/analyser";
 import type { Known, Spot } from "@/lib/form-coach/focus";
 import type { Frame } from "@/lib/form-coach/frame";
-import { createGlide } from "@/lib/form-coach/glide";
+import { createGlue } from "@/lib/form-coach/glue";
 import type { Instruction } from "@/lib/form-coach/instruction";
 import {
   isTooSlow, learnFrom, readModelChoice, saveModelChoice, wishOf, type ModelChoice,
@@ -15,6 +15,7 @@ import { SIGNALS } from "@/lib/form-coach/signals";
 import { START_POSES } from "@/lib/form-coach/start-poses";
 import type { Take } from "@/lib/form-coach/takes";
 import type { SetResult } from "@/lib/form-coach/types";
+import { createFilmStrip, showCamera, type FilmStrip } from "./film-strip";
 import { createPainter } from "./paint-body";
 
 export type CameraError = "no_permission" | "no_camera" | "load_failed";
@@ -97,6 +98,7 @@ export function useFormCamera(
   const search = useRef<{ from: Place; t: number } | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const loop = useRef(0);
+  const film = useRef<FilmStrip | null>(null);
   const wakeLock = useRef<WakeLockSentinel | null>(null);
   /** Raised on every start and stop, so a slow start cannot revive a closed camera. */
   const session = useRef(0);
@@ -110,6 +112,8 @@ export function useFormCamera(
     cancelAnimationFrame(loop.current);
     stream.current?.getTracks().forEach((track) => track.stop());
     stream.current = null;
+    film.current?.clear();
+    film.current = null;
     void wakeLock.current?.release().catch(() => undefined);
     wakeLock.current = null;
   }, []);
@@ -182,6 +186,12 @@ export function useFormCamera(
         fail("no_camera");
         return;
       }
+      const preview = () => {
+        if (session.current !== mine) return;
+        showCamera(overlay.current, element);
+        loop.current = requestAnimationFrame(preview);
+      };
+      preview();
       const needs = {
         outline: instruction.signals.some((signal) => SIGNALS[signal].kind === "back"),
         lying: instruction.lying,
@@ -220,16 +230,19 @@ export function useFormCamera(
       analyser.current = createSetAnalyser(instruction, plannedReps);
       const isDark = createLightMeter();
       const paint = createPainter();
-      const glide = createGlide();
+      const strip = (film.current = createFilmStrip());
+      const glue = createGlue();
       const isCalm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let shown = "";
       let lastRead = -Infinity;
       let lastPicture = -1;
+      let lastTaken = -Infinity;
       let lastLight = -Infinity;
       let tooDark = false;
       let isBusy = false;
       let state: LiveState | null = null;
       let reading: Reading | null = null;
+      cancelAnimationFrame(loop.current);
       setStage("live");
 
       /** This phone is too slow for the normal model, so the small one takes over before the set begins. */
@@ -268,7 +281,7 @@ export function useFormCamera(
           else if (before === "running") reader.current?.lock();
         }
         state = analyser.current.push(next.frame, t, next.fits);
-        glide.push(analyser.current.pose()?.points ?? null, t);
+        glue.push(next.frame, t, performance.now());
         if (state.phase === "running" && before !== "running") {
           reader.current?.lock();
           runningSince = t;
@@ -306,20 +319,20 @@ export function useFormCamera(
         const source = reader.current;
         if (isBusy || !source || element.readyState < 2 || !element.videoWidth) return;
         const usual = (pace.current ?? Infinity) <= QUICK_MS ? QUICK_FRAME_MS : FRAME_MS;
-        if (now - lastRead < Math.max(usual, (pace.current ?? 0) * REST)) return;
-        if (element.currentTime === lastPicture && now - lastRead < SAME_PICTURE_MS) return;
-        lastPicture = element.currentTime;
-        lastRead = now;
+        const picture = strip.at(now);
+        if (!picture || picture.t <= lastRead || now - lastRead < Math.max(usual, (pace.current ?? 0) * REST)) return;
+        const { sheet, t } = picture;
+        lastRead = t;
         if (now - lastLight > 1_000) {
           lastLight = now;
           tooDark = isDark(element);
         }
         isBusy = true;
-        source.read(element, now).then(
+        source.read(sheet, t).then(
           (next) => {
             if (session.current !== mine || reader.current !== source) return;
             isBusy = false;
-            use(next, now);
+            use(next, t);
           },
           () => {
             if (reader.current === source) fail("load_failed");
@@ -332,11 +345,22 @@ export function useFormCamera(
         if (session.current !== mine || !analyser.current) return;
         loop.current = requestAnimationFrame(tick);
         const now = performance.now();
+        if (element.currentTime !== lastPicture || now - lastTaken > SAME_PICTURE_MS) {
+          lastPicture = element.currentTime;
+          lastTaken = now;
+          strip.push(element, now);
+        }
         readNext(now);
-        if (!overlay.current || !state) return;
+        const picture = strip.at(glue.time(now));
+        if (!overlay.current || !picture) return;
+        if (!state) {
+          showCamera(overlay.current, element);
+          return;
+        }
         const pose = analyser.current?.pose() ?? null;
         paint(overlay.current, element, {
-          points: glide.at(now),
+          picture: picture.sheet,
+          points: glue.at(picture.t),
           main: pose?.main ?? null,
           ready: pose?.ready ?? 0,
           isRunning: state.phase === "running",

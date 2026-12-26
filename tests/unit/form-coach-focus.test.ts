@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { createDespiker } from "@/lib/form-coach/despike";
 import { createFocus, type Box, type Look, type Person, type Spot } from "@/lib/form-coach/focus";
-import { createGlide } from "@/lib/form-coach/glide";
 import type { StartPose } from "@/lib/form-coach/start-poses";
 
 const ASPECT = 4 / 3;
@@ -211,6 +210,17 @@ describe("following one person", () => {
     expect(next.focus.known()).toBeNull();
   });
 
+  it("does not lose somebody who is alone and hops aside, also when the light changes their colours", () => {
+    for (const look of [ME.look, [175, 50, 50] as Look]) {
+      const gym = film(STANDING);
+      gym.show([ME], 1_500);
+      gym.focus.lock();
+      gym.focus.confirm();
+      expect(gym.show([{ ...ME, x: 0.8, look }], look === ME.look ? 50 : 400), String(look)).toBe(0);
+      expect(gym.show([{ ...ME, x: 0.3, size: 0.42, look }], 400), String(look)).toBe(0);
+    }
+  });
+
   it("goes on with the set when a lost person taps on themselves", () => {
     const gym = film(STANDING);
     gym.show([ME], 1_500);
@@ -226,23 +236,6 @@ describe("following one person", () => {
     const lying: Who = { x: 0.8, size: 0.2, look: [30, 30, 200], isLying: true };
     gym.show([ME, lying], 2_500);
     expect(gym.focus.fits()).toBe(false);
-  });
-});
-
-describe("drawing between two pictures", () => {
-  const at = (x: number) => [{ x, y: 0, z: 0, v: 1 }];
-  it("glides to the new place instead of jumping", () => {
-    const glide = createGlide();
-    glide.push(at(0), 0);
-    expect(glide.at(0)![0].x).toBe(0);
-    glide.at(60);
-    glide.push(at(1), 60);
-    const way = [70, 86, 102, 118, 134].map((t) => glide.at(t)![0].x);
-    for (let i = 1; i < way.length; i += 1) expect(way[i]).toBeGreaterThan(way[i - 1]);
-    expect(way[0]).toBeGreaterThan(0);
-    expect(way[0]).toBeLessThan(1);
-    glide.push(null, 200);
-    expect(glide.at(210)).toBeNull();
   });
 });
 

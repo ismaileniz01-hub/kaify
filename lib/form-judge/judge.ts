@@ -6,6 +6,7 @@ import { createHalves } from "./halves";
 import { armsStraight } from "./measures";
 import { EXTRAS, FAULTS, RULES, type FaultId, type Limb, type MoveId } from "./moves";
 import { createNet, type Weights } from "./net";
+import { checkJoints } from "./joints";
 import { isShown, reasonFor, type Reason } from "./reasons";
 import type { Swing } from "./swings";
 import { dropOf } from "./tempo";
@@ -50,6 +51,8 @@ export type Verdict = {
   sizes: Partial<Record<FaultId, number>>;
   /** A small thing to change in a right rep, as a coach would say it. */
   small: FaultId | null;
+  /** A joint a little outside of its normal range: worth a word. */
+  joint: FaultId | null;
   /** What was said before is gone in this rep. */
   isFixed: boolean;
   /** Given up long before the turn: not counted, but the person hears why. */
@@ -110,6 +113,8 @@ const isOneRep = (a: Verdict, b: Verdict) =>
   a.limb !== b.limb && Math.min(a.t, b.t) - Math.max(startOf(a), startOf(b)) > SHARED * Math.min(a.seconds, b.seconds) * 1000;
 /** A refused movement that got less far than this was too small to tell what it was. */
 const HALF = 0.45;
+/** How far over its limit a mistake of the joints counts when the worst rep of a set is looked for. */
+const JOINT_OVER = 0.5;
 /** Joints less sure than this in half of the rep were guessed. */
 const SURE = 0.5;
 
@@ -170,7 +175,7 @@ export function createJudge(model: Model) {
 
   const blank = (limb: Limb, swing: Swing) => {
     const frames = during(swing);
-    return { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0, sizes: {}, small: null, isFixed: false, isHalf: false };
+    return { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false };
   };
   const during = (swing: Swing) => watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
   const canBeHalf = (swing: Swing) => !RULES[move].propped || isPropped(during(swing));
@@ -186,8 +191,9 @@ export function createJudge(model: Model) {
     const [isThis, ...read] = agree(nets, features);
     // After a lost picture the body is found anew and may look bent for a moment: that is no mistake of the person.
     if (isThis < model.gate && wasLost(frames)) return { ...base, kind: "unseen" };
-    if (isThis < model.gate) return { ...base, kind: "other", reason: reasonFor(move, features) };
     const seenFrom = viewOf(model, build.sin, build.cos);
+    const joints = checkJoints(move, features, seenFrom);
+    if (isThis < model.gate) return { ...base, kind: "other", reason: joints.wrong[0] ?? reasonFor(move, features) };
     const [blind, limits] = [model.blind[seenFrom] ?? [], model.limits[seenFrom] ?? {}];
     const shares = read.map((share, i) => (RULES[move].propped && FAULTS[move][i] === "no_lockout" ? bentArms(share, frames.length, armsStraight(features.steps)) : share));
     // The first output only says that it is this movement, which is known by now.
@@ -205,8 +211,9 @@ export function createJudge(model: Model) {
       .filter(({ id }) => isMeasured(move, id, features))
       .filter(({ id, over }) => over <= 0 || isShown(move, id, features))
       .sort((a, b) => b.over - a.over);
-    const faults = found.filter(({ over }) => over > 0).map(({ id }) => id);
-    return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, worst: found[0]?.over ?? 0, sizes: Object.fromEntries(found.map(({ id, share }) => [id, share])) };
+    // A joint that was measured far off is surer than any suspicion.
+    const faults = [...new Set([...joints.wrong, ...found.filter(({ over }) => over > 0).map(({ id }) => id)])];
+    return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, joint: joints.word, worst: Math.max(found[0]?.over ?? 0, joints.wrong.length > 0 ? JOINT_OVER : -1), sizes: Object.fromEntries(found.map(({ id, share }) => [id, share])) };
   };
 
   /** Two arms that worked at the same time did one rep; the worse one speaks for both. */
@@ -214,7 +221,7 @@ export function createJudge(model: Model) {
     // An arm behind the body says nothing: the one that was seen decides.
     const order = { fault: 0, good: 1, other: 2, unseen: 3 } as const;
     const [main, second] = order[a.kind] <= order[b.kind] ? [a, b] : [b, a];
-    return { ...main, limb: "both", faults: [...new Set([...main.faults, ...second.faults])], sizes: larger(a.sizes, b.sizes), worst: Math.max(a.worst, b.worst), t: Math.max(a.t, b.t) };
+    return { ...main, limb: "both", faults: [...new Set([...main.faults, ...second.faults])], joint: main.joint ?? second.joint, sizes: larger(a.sizes, b.sizes), worst: Math.max(a.worst, b.worst), t: Math.max(a.t, b.t) };
   };
 
   const take = (attempt: Attempt) => {
