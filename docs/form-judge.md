@@ -98,6 +98,10 @@ Sealed exam (26 December 2026, opened once, three people no network has seen, ru
   without reason in 9 of 77 reps with another mistake. A third of the films of the second exam were useless because a lab process had lost its graphics chip.
   Legs lowered too far in the leg raise could not be told on the tuning films.
 - "Too deep" is a choice: hips clearly below the knees are wrong here. Lifters who go all the way down on purpose are told as well.
+- The angle of the thighs is only good to about 10 degrees, and reads less deep the higher the phone stands (3 degrees off near the floor, 25 above 1.2 m).
+  A squat measured 12 to 25 degrees below level therefore counts and gets a word; only beyond that it is not counted. At first the limit was 14 degrees,
+  and a phone recording of 26 December had all six squats refused, two of them by 2 and 6 degrees. On the lab films already used, too deep is told as
+  often as before; the limit was not put to a new sealed exam.
 - Real right reps are found and called right as before in all 13 movements, but for one squat that really is that deep.
 
 ### Staying with the person
