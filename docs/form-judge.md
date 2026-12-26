@@ -104,6 +104,26 @@ Sealed exam (26 December 2026, opened once, three people no network has seen, ru
   often as before; the limit was not put to a new sealed exam.
 - Real right reps are found and called right as before in all 13 movements, but for one squat that really is that deep.
 
+### Feet, steps and the end of a deadlift
+
+- **Squat:** feet narrower than 0.6 or wider than 1.75 shoulder widths are not counted (before: 0.5 and 2), from 0.8 and 1.6 on there is a word.
+  Real people who squat right stand between 0.9 and 1.5. While somebody stands, the screen says to move the feet, or that they are right now (`createStance`).
+- **Side lunge:** the step is measured from foot to foot in space, in trunk lengths: below 1.3 or above 2.25 it is not counted.
+- **Deadlift:** a rep used to end when the weight was down again. Whoever began and ended standing heard about each rep on the way into the next one, and the
+  last one was never counted. Now a rep is also over when somebody has stood for 1.5 s (`endsAtTop`). The way up then stands for the way back,
+  so hips that come first must be clearer to be called a mistake: at first ten right reps of real people were called wrong for it.
+- **Key points** are shown before the set and after right reps, for these three movements.
+
+Sealed exam (26 December 2026, 240 films, opened once, rule written before). "Right" are reps without a mistake at a normal width:
+
+| Movement | Right called wrong | Word about the feet | Really wide told | Really narrow told |
+| --- | --- | --- | --- | --- |
+| Squat | 4 of 157 | 9 % | 45 of 46 | 51 of 56 |
+| Side lunge | 2 of 138 | 3 % | **79 of 110, 72 %** (listed as often missed) | 45 of 46 |
+
+Deadlifts that begin and end standing: last rep counted 58 of 60 (before 0), right called wrong 1 of 109, clear mistakes noticed 48 of 51.
+Real people: deadlifts found 70 and called right 58 of 77 (before 68 and 56), squats 60 of 68 as before. "Too deep" was told in only 47 of 77 films here, so it is listed as often missed.
+
 ### Staying with the person
 
 - Picture and body are painted into the same canvas, the body on the very picture it was read from (`glue.ts`, `film-strip.ts`). Before, some

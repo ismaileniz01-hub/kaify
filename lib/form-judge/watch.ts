@@ -17,7 +17,7 @@ const FADE = 0.0004;
 export function createWatcher(move: MoveId) {
   const tracker = createTracker();
   const builder = createBuilder();
-  const swings = new Map(RULES[move].limbs.map((limb) => [limb, createSwings()]));
+  const swings = new Map(RULES[move].limbs.map((limb) => [limb, createSwings(ATTEMPT, RULES[move].endsAtTop)]));
   let frames: Frame[] = [];
   let most = LEAST;
   let progress: Partial<Record<Limb, number>> = {};

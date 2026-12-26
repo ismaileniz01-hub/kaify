@@ -1,8 +1,9 @@
-import type { Frame, Point } from "@/lib/form-coach/frame";
+import { directionOf, type Frame, type Point } from "@/lib/form-coach/frame";
 import { createCoach } from "./coach";
 import { createJudge, type Model, type Verdict, type View } from "./judge";
 import { L, midOf } from "./body";
-import { RULES, type FaultId, type MoveId } from "./moves";
+import { STANCE, stanceOf } from "./joints";
+import { bendOf, RULES, type FaultId, type MoveId } from "./moves";
 
 export type Placement = "nobody" | "too_close" | "too_far" | "not_ready" | "good";
 export type SessionState = {
@@ -21,7 +22,10 @@ export type SessionState = {
   /** 0 at the start of a rep, about 1 at its turn. */
   progress: number;
   side: View | null;
+  /** How the feet stand before a squat: what to change, or that they are right now. Null when there is nothing to say. */
+  stance: Stance | null;
 };
+export type Stance = "feet_wide" | "feet_narrow" | "right";
 
 /** Standing in the picture this long is enough; nobody has to hold still. */
 const READY_MS = 900;
@@ -48,6 +52,47 @@ const WIDE = 1.4;
 const TALL = 3;
 /** The hands go up by about this many trunk lengths above the shoulders. */
 const OVERHEAD = 1.05;
+
+/** Feet that stay like this for so long were put there. */
+const STANCE_MS = 700;
+/** The word on a rep stays at least this long before the feet are spoken of. */
+const VERDICT_MS = 1_800;
+/** With knees as straight as this somebody stands. The height of the hips tells it only once the size of the person is known. */
+const STANDING = 150;
+/** Feet that were right may move by this much, in shoulder widths, before something is said again. */
+const LOOSE = 0.08;
+/** Turned further away than this the width of the feet cannot be told. */
+const TURNED = 50;
+
+/** Tells how the feet stand while somebody stands. Before the first rep it is stricter: then the feet are easily moved. */
+function createStance() {
+  let seen: Array<{ t: number; wide: number }> = [];
+  let said: Stance | null = null;
+  let wasFirst = true;
+  return (frame: Frame, isFirst: boolean): Stance | null => {
+    // What was said before the first rep is over with it.
+    if (wasFirst && !isFirst) said = null;
+    wasFirst = isFirst;
+    const direction = directionOf(frame);
+    const isStanding = Math.min(bendOf(frame.world, 0), bendOf(frame.world, 1)) > STANDING;
+    if (!isStanding || direction === null || Math.abs(direction) > TURNED) {
+      seen = [];
+      // Whoever goes down has heard enough. Before the first rep it stays: nothing else is there to say.
+      if (!isStanding && !(isFirst && said === "right")) said = null;
+      return said;
+    }
+    seen = [...seen.filter(({ t }) => frame.t - t <= STANCE_MS), { t: frame.t, wide: stanceOf(frame) }];
+    if (frame.t - seen[0].t < STANCE_MS * 0.8) return said;
+    const wide = seen.map((one) => one.wide).sort((a, b) => a - b)[seen.length >> 1];
+    const [least, most] = isFirst ? [STANCE.narrow, STANCE.wide] : [STANCE.narrowest, STANCE.widest];
+    const loose = said === "right" ? LOOSE : 0;
+    if (wide > most + loose) said = "feet_wide";
+    else if (wide < least - loose) said = "feet_narrow";
+    // Only feet that are clearly right again are called so.
+    else if ((isFirst || said) && wide >= STANCE.narrow && wide <= STANCE.wide) said = "right";
+    return said;
+  };
+}
 
 /** Is everything in the picture that this movement needs? One half of the body is enough. */
 export function placementOf(move: MoveId, frame: Frame | null, aspect: number): Placement {
@@ -89,6 +134,8 @@ export function createSession(model: Model) {
   let activeAt = 0;
   let told = 0;
   let last: Verdict | null = null;
+  const readStance = model.move === "squat" ? createStance() : null;
+  let stance: Stance | null = null;
   const reps: Verdict[] = [];
   const refused: Verdict[] = [];
 
@@ -118,6 +165,8 @@ export function createSession(model: Model) {
           placement = placementOf(model.move, frame, aspect);
           judge.push(frame).forEach(take);
           if (judge.isMoving()) activeAt = t;
+          const feet = readStance && placement === "good" ? readStance(frame, reps.length === 0) : null;
+          stance = last && t - last.t < VERDICT_MS ? null : feet;
         } else if (t - seenAt > GAP_MS) {
           placement = "nobody";
           if (!isGap) judge.lose();
@@ -139,6 +188,7 @@ export function createSession(model: Model) {
         isOff: phase === "running" && badSince !== null && t - badSince > OFF_MS,
         progress: values.length > 0 ? Math.max(...values) : 0,
         side: judge.side(),
+        stance,
       };
     },
     finish(): Verdict[] {

@@ -115,6 +115,10 @@ const isOneRep = (a: Verdict, b: Verdict) =>
 const HALF = 0.45;
 /** How far over its limit a mistake of the joints counts when the worst rep of a set is looked for. */
 const JOINT_OVER = 0.5;
+/** Real people straighten in so many ways that without the way back the hips must be much clearer ahead. */
+const UNSURE_LEAD = 0.3;
+/** Where the way back was not seen yet, small mistakes look this much larger. */
+const UNSEEN_BACK = 0.15;
 /** Joints less sure than this in half of the rep were guessed. */
 const SURE = 0.5;
 
@@ -203,7 +207,7 @@ export function createJudge(model: Model) {
     const staysLow = (shares[known.indexOf("not_upright")] ?? 0) > (model.notes?.[seenFrom]?.not_upright?.once ?? 1);
     const canSeeHeels = !staysLow && wasSeen([L.heel, L.toe], limb, frames);
     const found = known
-      .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) }))
+      .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) - (swing.isHeld && id === "hips_first" ? UNSURE_LEAD : 0) }))
       .filter(({ id }) => !blind.includes(id))
       .filter(({ id }) => id !== "heels_lift" || (canSeeHeels && heelRise(features) > SLIGHT_HEEL_RISE))
       .map((one) => (one.id === "heels_lift" && heelRise(features) <= HEEL_RISE ? { ...one, over: Math.min(one.over, 0) } : one))
@@ -213,7 +217,7 @@ export function createJudge(model: Model) {
       .sort((a, b) => b.over - a.over);
     // A joint that was measured far off is surer than any suspicion.
     const faults = [...new Set([...joints.wrong, ...found.filter(({ over }) => over > 0).map(({ id }) => id)])];
-    return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, joint: joints.word, worst: Math.max(found[0]?.over ?? 0, joints.wrong.length > 0 ? JOINT_OVER : -1), sizes: Object.fromEntries(found.map(({ id, share }) => [id, share])) };
+    return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, joint: joints.word, worst: Math.max(found[0]?.over ?? 0, joints.wrong.length > 0 ? JOINT_OVER : -1), sizes: Object.fromEntries(found.map(({ id, share }) => [id, swing.isHeld && id !== "hips_not_open" ? Math.max(0, share - UNSEEN_BACK) : share])) };
   };
 
   /** Two arms that worked at the same time did one rep; the worse one speaks for both. */

@@ -47,6 +47,47 @@ describe("form judge: finding reps", () => {
     expect(wave(4, 0.45)).toHaveLength(4);
   });
 
+  it("says how the feet stand before the first squat", () => {
+    /** The first picture of the film turned to the camera, with the ankles so many shoulder widths apart. */
+    const standing = (width: number) => frames.slice(0, 40).map((frame, i) => {
+      const points = frame.points.map((_, k) => ({ ...frames[0].points[k] }));
+      const [middle, shoulders] = [points[27].x, 0.1];
+      [[11, 1], [12, -1], [27, width], [28, -width]].forEach(([k, side]) => {
+        points[k].x = middle + (shoulders * side) / 2;
+      });
+      return { t: i * 50, points, world: frames[0].world.map((point) => ({ ...point, x: -point.z, z: point.x })) };
+    });
+    const last = (move: MoveId, width: number) => {
+      const session = createSession(model(move));
+      return standing(width).map((frame) => session.push(frame, frame.t, film.aspect)).at(-1)!.stance;
+    };
+    expect(last("squat", 0.4)).toBe("feet_narrow");
+    expect(last("squat", 1.1)).toBe("right");
+    expect(last("squat", 2)).toBe("feet_wide");
+    expect(last("deadlift", 2)).toBeNull();
+  });
+
+  it("counts a deadlift when the person stands, also the last one that is never put down", () => {
+    const lifts = (endsAtTop: boolean, rest: number) => {
+      const swings = createSwings(undefined, endsAtTop);
+      const found: Array<{ t: number; isHeld?: boolean }> = [];
+      // Begins standing, goes down and up three times and stays up.
+      for (let t = 0; t <= 3 * (2000 + rest) + 3000; t += 50) {
+        const phase = t % (2000 + rest);
+        const p = t > 3 * (2000 + rest) || phase > 2000 ? 1 : (1 + Math.cos((Math.PI * phase) / 1000)) / 2;
+        const swing = swings.push(t, p);
+        if (swing) found.push({ t, isHeld: swing.isHeld });
+      }
+      return found;
+    };
+    expect(lifts(false, 1500)).toHaveLength(2);
+    const held = lifts(true, 1500);
+    expect(held).toHaveLength(3);
+    expect(held.every(({ isHeld }) => isHeld)).toBe(true);
+    // Without a rest at the top the way down ends the rep, and only the last one is held.
+    expect(lifts(true, 0).map(({ isHeld }) => Boolean(isHeld))).toEqual([false, false, true]);
+  });
+
   it("measures every movement from 0 at its start to 1 at its turn", () => {
     for (const move of MOVES) {
       const [start, turn] = RULES[move].way;

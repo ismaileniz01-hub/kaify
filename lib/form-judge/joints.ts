@@ -1,3 +1,5 @@
+import type { Frame } from "@/lib/form-coach/frame";
+import { L } from "./body";
 import { STEPS, type Features } from "./features";
 import type { FaultId, MoveId } from "./moves";
 
@@ -44,6 +46,8 @@ function bodyOf({ steps }: Features) {
     /** Width between both feet or hands, in shoulder widths: in the picture, and in space. */
     width: (joint: Joint, k: number) => wide(joint, k) / Math.max(NARROWEST, wide("shoulder", k)),
     space: (joint: Joint, k: number) => apart(joint, k) / (apart("shoulder", k) || 1),
+    /** From foot to foot in space, in trunk lengths. */
+    step: (k: number) => apart("ankle", k),
   };
 }
 
@@ -63,18 +67,29 @@ type Limit = {
 };
 const FACING: readonly JointView[] = ["front", "ahead", "diagonal"];
 
+/** Feet of a squat in widths of the shoulder joints. Real people who squat right stand between 0.9 and 1.5. */
+export const STANCE = { narrowest: 0.6, narrow: 0.8, wide: 1.6, widest: 1.75 } as const;
+/** The same width in a single picture of somebody who stands and faces the camera. */
+export function stanceOf({ points }: Frame): number {
+  const wide = (joint: number) => Math.abs(points[joint].x - points[joint + 1].x);
+  return wide(L.ankle) / Math.max(0.01, wide(L.shoulder));
+}
+
 const LIMITS: Partial<Record<MoveId, readonly Limit[]>> = {
   squat: [
     // Two witnesses: how far the thighs point below level in space, and how little is left between hips and ankles in the
     // picture. The angle is only good to about 10 degrees, so a little too deep counts and gets a word.
     { fault: "too_deep", of: (b) => -b.thighs(TURN), wrong: 25, word: 12 },
     { fault: "too_deep", of: (b) => -b.above("hip", "ankle", TURN), wrong: -0.44, word: -0.496 },
-    { fault: "feet_wide", of: stance, wrong: 2, word: 1.85, from: FACING },
-    { fault: "feet_narrow", of: (b) => -stance(b), wrong: -0.5, word: -0.8, from: FACING },
+    { fault: "feet_wide", of: stance, wrong: STANCE.widest, word: STANCE.wide, from: FACING },
+    { fault: "feet_narrow", of: (b) => -stance(b), wrong: -STANCE.narrowest, word: -STANCE.narrow, from: FACING },
     { fault: "chest_drops", of: (b) => b.lean(TURN) - b.lean(START), wrong: 51 },
   ],
   sidelunge: [
     { fault: "too_deep", of: (b) => b.above("hip", "ankle", START) - b.above("hip", "ankle", TURN), wrong: 0.82, word: 0.77 },
+    // The step, in trunk lengths: the shoulders turn away in the lunge and are no measure there.
+    { fault: "feet_wide", of: (b) => b.step(TURN), wrong: 2.25, word: 2.15, from: FACING },
+    { fault: "feet_narrow", of: (b) => -b.step(TURN), wrong: -1.3, word: -1.42, from: FACING },
   ],
   pushup: [
     { fault: "elbows_flare", of: (b) => b.bend("hip", "shoulder", "elbow", TURN), wrong: 99 },

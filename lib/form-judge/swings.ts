@@ -6,6 +6,8 @@ export type Swing = {
   from: number; top: number; to: number; low: number; high: number; rest: readonly [number, number];
   /** How long the middle of the way took, out and back: rests at either end do not count. */
   pace: readonly [number, number];
+  /** Over at the top: the way back is still to come, the way out stands for it. */
+  isHeld?: boolean;
 };
 type Sample = { t: number; p: number };
 
@@ -32,6 +34,15 @@ const SET_OFF_MS = 250;
 const REST_MS = 1_200;
 const LONGEST_MS = 15_000;
 const SHORTEST_MS = 350;
+/** Whoever has not come higher for this long at the end of a complete way has done the rep and wants to hear about it. */
+const HELD_MS = 1_500;
+const HELD_FROM = 0.75;
+/** Rising by less than this is standing. The height sinks slowly while the size of the person is learned anew. */
+const RISING = 0.04;
+const SUNK = 0.35;
+const TOP = 0.005;
+/** A rep of this kind is at least so large. */
+const COMPLETE = 0.5;
 
 /** The middle of the way: between these shares of it. */
 const MIDDLE = [0.2, 0.8] as const;
@@ -50,8 +61,11 @@ function paceOf(samples: Sample[], base: number, top: number): number {
   return Math.abs(passed(end - 1, near) - passed(begin, far));
 }
 
-/** Cuts a stream of progress values into swings of at least this size. Knows nothing about bodies. */
-export function createSwings(least = ATTEMPT) {
+/**
+ * Cuts a stream of progress values into swings of at least this size. Knows nothing about bodies. With `endsAtTop` a rep is
+ * also over when its top is held: somebody who begins and ends standing.
+ */
+export function createSwings(least = ATTEMPT, endsAtTop = false) {
   let samples: Sample[] = [];
   let low: Sample | null = null;
   let high: Sample | null = null;
@@ -77,10 +91,30 @@ export function createSwings(least = ATTEMPT) {
       paceOf(samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t).reverse(), Math.max(lowBefore.p, base), top.p),
       paceOf(samples.filter((s) => s.t >= top.t && s.t <= end.t), Math.max(end.p, base), top.p),
     ] as const;
-    samples = samples.filter((s) => s.t >= after.t);
+    samples = samples.filter((s) => s.t >= top.t);
     low = end;
     high = back = null;
     return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p, rest, pace };
+  };
+
+  /** The rep is complete and the person stands. When the set ends nobody has to stand for a while. */
+  const held = (now: Sample, isEnd = false): Swing | null => {
+    const [start, top] = [low!, high!];
+    const arrived = samples.find((s) => s.t >= start.t && s.p >= top.p - RISING) ?? top;
+    if (top.p < HELD_FROM || top.p - now.p > SUNK || (!isEnd && now.t - arrived.t < HELD_MS)) return null;
+    const way = top.p - start.p;
+    if (way < COMPLETE) return null;
+    const out = samples.filter((s) => s.t >= start.t && s.t <= now.t);
+    const before = out.filter((s) => s.t <= top.t && s.p <= start.p + NEAR * way).at(-1) ?? start;
+    // The top is where the way ends, not the highest moment of standing.
+    const reached = out.find((s) => s.t > before.t && s.p >= top.p - TOP) ?? top;
+    if (reached.t - before.t < SHORTEST_MS / 2) return null;
+    const from = Math.max(start.t, before.t - SET_OFF_MS);
+    const pace = paceOf(out.filter((s) => s.t <= top.t).reverse(), start.p, top.p);
+    samples = samples.filter((s) => s.t >= reached.t);
+    low = now;
+    high = back = null;
+    return { from: before.t, top: reached.t, to: now.t, low: start.p, high: top.p, rest: [from, from], pace: [pace, pace], isHeld: true };
   };
 
   return {
@@ -109,7 +143,11 @@ export function createSwings(least = ATTEMPT) {
       if (p >= high.p) {
         high = now;
         back = null;
-        return null;
+        return endsAtTop ? held(now) : null;
+      }
+      if (endsAtTop && !back) {
+        const swing = held(now);
+        if (swing) return swing;
       }
       // Weights that hung down before the first rep do not go back there after it.
       const way = high.p - Math.max(low.p, Math.min(BEFORE, high.p - least));
@@ -122,7 +160,7 @@ export function createSwings(least = ATTEMPT) {
       return t - back.t >= wait || p - back.p >= least / 2 ? finish() : null;
     },
     /** The set ends here: a swing that is already on its way back counts as it is. */
-    end: (): Swing | null => (high && back ? finish() : null),
+    end: (): Swing | null => (high && back ? finish() : high && endsAtTop ? held(samples[samples.length - 1], true) : null),
     reset() {
       samples = [];
       low = high = back = null;

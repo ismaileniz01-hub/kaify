@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Eye, ShieldCheck, Smartphone } from "lucide-react";
+import { Eye, Lightbulb, ShieldCheck, Smartphone } from "lucide-react";
 import { DemoFigure } from "@/components/library/DemoFigure";
 import { demoOf } from "@/lib/exercise-demo";
 import { LIBRARY_KEYS } from "@/lib/form-judge/library-keys";
@@ -41,6 +41,17 @@ export function JudgeSetup({ move, onPick, words }: Props) {
         {words.demo}
       </DemoFigure>
 
+      {words.tips[move] ? (
+        <section className="fj__info">
+          <Lightbulb aria-hidden />
+          <div>
+            <h2>{words.tips_title}</h2>
+            <ul className="fj__knows">
+              {words.tips[move].map((tip) => <li key={tip}>{tip}</li>)}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       <section className="fj__info">
         <Smartphone aria-hidden />
         <div>
