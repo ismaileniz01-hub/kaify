@@ -51,6 +51,8 @@ export function createWatcher(move: MoveId) {
         return swing ? [{ limb, swing, features: describe(frames, swing, known, limb), build: known }] : [];
       });
     },
+    /** A rep that was over at the top is not over yet: its way back is needed too. */
+    seeWayBack: (limb: Limb) => swings.get(limb)?.seeWayBack(),
     /** How far each limb is right now. */
     progress: () => progress,
     /** When each limb began the swing it is in. */

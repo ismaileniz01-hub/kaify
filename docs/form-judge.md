@@ -110,8 +110,8 @@ Sealed exam (26 December 2026, opened once, three people no network has seen, ru
   Real people who squat right stand between 0.9 and 1.5. While somebody stands, the screen says to move the feet, or that they are right now (`createStance`).
 - **Side lunge:** the step is measured from foot to foot in space, in trunk lengths: below 1.3 or above 2.25 it is not counted.
 - **Deadlift:** a rep used to end when the weight was down again. Whoever began and ended standing heard about each rep on the way into the next one, and the
-  last one was never counted. Now a rep is also over when somebody has stood for 1.5 s (`endsAtTop`). The way up then stands for the way back,
-  so hips that come first must be clearer to be called a mistake: at first ten right reps of real people were called wrong for it.
+  last one was never counted. Now a rep is also over when somebody has stood for 1.5 s (`endsAtTop`). The way up then stands for the way back.
+  See "Deadlifts seen from in front" for how such a rep is told.
 - **Key points** are shown before the set and after right reps, for these three movements.
 
 Sealed exam (26 December 2026, 240 films, opened once, rule written before). "Right" are reps without a mistake at a normal width:
@@ -123,6 +123,34 @@ Sealed exam (26 December 2026, 240 films, opened once, rule written before). "Ri
 
 Deadlifts that begin and end standing: last rep counted 58 of 60 (before 0), right called wrong 1 of 109, clear mistakes noticed 48 of 51.
 Real people: deadlifts found 70 and called right 58 of 77 (before 68 and 56), squats 60 of 68 as before. "Too deep" was told in only 47 of 77 films here, so it is listed as often missed.
+
+### Deadlifts seen from in front
+
+A phone recording of 26 December (phone straight in front, 15 reps, no labels) was called "weight drifts away" in nearly every rep. The reps were found by how long the
+trunk looks. From in front it looks longest while somebody begins to bend, so the top was put seconds too late: standing still became part of the
+way up, and hands resting in front of the thighs looked like a weight far from the legs. The version before counted only 90 % of the reps of lab
+films made like that recording. What changed:
+
+- **Height:** the shoulders above the ankles (`tall` in `moves.ts`), which looks the same from everywhere.
+- **Standing at the top** belongs to neither way (`leave` in `swings.ts`). The top is the highest moment within 0.6 s of arriving.
+- **Networks** trained anew on this cut, also on 460 new films of deadlifts at home and on every rep as it looks when it is over at the top.
+  There are ten of them now; the file grew from 340 to 590 KB before compression.
+- **A rep that is not told for sure at the top** (`SURE_AT_TOP` in `judge.ts`) goes on until the way down was seen, instead of being refused.
+- **Limits** from in front and from the side are higher where real right reps come close to a mistake.
+
+Sealed exam (26 December 2026, 180 films of 3 people no network has seen, opened once, rule written before; "before" is the version that was live, on the same films):
+
+| | Before | Now | Asked for |
+| --- | --- | --- | --- |
+| Reps counted | 1134 of 1260, 90 % | 1243 of 1260, 99 % | 95 % |
+| Right called wrong, phone in front or a little to the side | 23 of 252, 9 % | 6 of 288, 2 % | at most 5 % |
+| Right called wrong, from the advised spot | 2 of 167 | 0 of 167 | at most 5 % |
+| Clear mistakes noticed, from the advised spot | 96 % | 96 % | 90 % |
+| Clear mistakes noticed, straight in front | 60 % | **76 %, failed** | 80 % |
+
+Straight from in front "leans back" (16 of 31) and "hips too low" (24 of 35) are listed as often missed, and hips that do not open fully cannot be told
+(1 of 37). Real people: 71 of 77 right reps found and all 71 called right (before 70 and 58); something else was counted 24 times (before 20).
+The other 12 movements give the same answers on all real clips.
 
 ### Staying with the person
 

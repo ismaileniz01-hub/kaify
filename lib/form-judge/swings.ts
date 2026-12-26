@@ -6,7 +6,9 @@ export type Swing = {
   from: number; top: number; to: number; low: number; high: number; rest: readonly [number, number];
   /** How long the middle of the way took, out and back: rests at either end do not count. */
   pace: readonly [number, number];
-  /** Over at the top: the way back is still to come, the way out stands for it. */
+  /** Stood at the top before going back: the way back begins here, not at `top`. */
+  leave?: number;
+  /** Over at the top: the way back is still to come, the way out stands for it. The rest after it is how the person stands. */
   isHeld?: boolean;
 };
 type Sample = { t: number; p: number };
@@ -39,10 +41,25 @@ const HELD_MS = 1_500;
 const HELD_FROM = 0.75;
 /** Rising by less than this is standing. The height sinks slowly while the size of the person is learned anew. */
 const RISING = 0.04;
+/** Lower than this the way back has begun. When the set ends, whoever walks to the phone may look lower than that. */
+const STANDING = 0.15;
 const SUNK = 0.35;
-const TOP = 0.005;
 /** A rep of this kind is at least so large. */
 const COMPLETE = 0.5;
+
+/** Whoever is this near to the top and comes no higher for this long has arrived. */
+const ALMOST = 0.2;
+const ARRIVED_MS = 600;
+/**
+ * The highest moment just after arriving at the top: the hips open to the very end, but somebody who stands there for long
+ * seems to grow while the size of the person is learned anew. Given backwards, the same just before going back.
+ */
+function standsAt(samples: Sample[], top: Sample): Sample {
+  const soon = (from: Sample) => samples.slice(samples.indexOf(from)).filter(({ t }) => Math.abs(t - from.t) <= ARRIVED_MS);
+  const highest = (of: Sample[]) => of.reduce((a, b) => (b.p > a.p ? b : a));
+  const arrived = samples.find((s) => s.p >= top.p - ALMOST && highest(soon(s)).p <= s.p + RISING);
+  return arrived ? highest(soon(arrived)) : top;
+}
 
 /** The middle of the way: between these shares of it. */
 const MIDDLE = [0.2, 0.8] as const;
@@ -70,9 +87,12 @@ export function createSwings(least = ATTEMPT, endsAtTop = false) {
   let low: Sample | null = null;
   let high: Sample | null = null;
   let back: Sample | null = null;
+  let beforeHeld: { samples: Sample[]; low: Sample; high: Sample } | null = null;
+  let mustGoBack = false;
 
   const finish = (): Swing | null => {
     const [start, top, end] = [low!, high!, back!];
+    mustGoBack = false;
     // Back from the top to the nearest low place: the rest before may have been lower still.
     let lowBefore = top;
     for (const sample of samples.filter((s) => s.t >= start.t && s.t <= top.t).reverse()) {
@@ -91,30 +111,34 @@ export function createSwings(least = ATTEMPT, endsAtTop = false) {
       paceOf(samples.filter((s) => s.t >= lowBefore.t && s.t <= top.t).reverse(), Math.max(lowBefore.p, base), top.p),
       paceOf(samples.filter((s) => s.t >= top.t && s.t <= end.t), Math.max(end.p, base), top.p),
     ] as const;
+    const whole = endsAtTop ? samples.filter((s) => s.t >= before.t && s.t <= after.t) : [];
     samples = samples.filter((s) => s.t >= top.t);
     low = end;
     high = back = null;
-    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, top: top.t, to: after.t, low: isLifted ? base : lowest, high: top.p, rest, pace };
+    const stands = endsAtTop ? { top: standsAt(whole, top).t, leave: standsAt([...whole].reverse(), top).t } : { top: top.t };
+    return after.t - before.t < SHORTEST_MS || top.p - (least < ATTEMPT ? lowest : 0) < least ? null : { from: before.t, ...stands, to: after.t, low: isLifted ? base : lowest, high: top.p, rest, pace };
   };
 
   /** The rep is complete and the person stands. When the set ends nobody has to stand for a while. */
   const held = (now: Sample, isEnd = false): Swing | null => {
+    if (mustGoBack && !isEnd) return null;
     const [start, top] = [low!, high!];
-    const arrived = samples.find((s) => s.t >= start.t && s.p >= top.p - RISING) ?? top;
-    if (top.p < HELD_FROM || top.p - now.p > SUNK || (!isEnd && now.t - arrived.t < HELD_MS)) return null;
+    const arrived = standsAt(samples.filter((s) => s.t >= start.t), top);
+    if (top.p < HELD_FROM || top.p - now.p > (isEnd ? SUNK : STANDING) || (!isEnd && now.t - arrived.t < HELD_MS)) return null;
     const way = top.p - start.p;
     if (way < COMPLETE) return null;
     const out = samples.filter((s) => s.t >= start.t && s.t <= now.t);
     const before = out.filter((s) => s.t <= top.t && s.p <= start.p + NEAR * way).at(-1) ?? start;
     // The top is where the way ends, not the highest moment of standing.
-    const reached = out.find((s) => s.t > before.t && s.p >= top.p - TOP) ?? top;
+    const reached = arrived.t > before.t ? arrived : top;
     if (reached.t - before.t < SHORTEST_MS / 2) return null;
     const from = Math.max(start.t, before.t - SET_OFF_MS);
     const pace = paceOf(out.filter((s) => s.t <= top.t).reverse(), start.p, top.p);
+    beforeHeld = { samples, low: start, high: top };
     samples = samples.filter((s) => s.t >= reached.t);
     low = now;
     high = back = null;
-    return { from: before.t, top: reached.t, to: now.t, low: start.p, high: top.p, rest: [from, from], pace: [pace, pace], isHeld: true };
+    return { from: before.t, top: reached.t, to: now.t, low: start.p, high: top.p, rest: [from, now.t], pace: [pace, pace], isHeld: true };
   };
 
   return {
@@ -138,6 +162,7 @@ export function createSwings(least = ATTEMPT, endsAtTop = false) {
         // Stopped somewhere on the way: from here on it is a new start.
         low = now;
         high = back = null;
+        mustGoBack = false;
         return null;
       }
       if (p >= high.p) {
@@ -161,9 +186,16 @@ export function createSwings(least = ATTEMPT, endsAtTop = false) {
     },
     /** The set ends here: a swing that is already on its way back counts as it is. */
     end: (): Swing | null => (high && back ? finish() : high && endsAtTop ? held(samples[samples.length - 1], true) : null),
+    /** The rep that was over at the top just now could not be told yet: it goes on until its way back was seen. */
+    seeWayBack() {
+      if (!beforeHeld) return;
+      ({ samples, low, high } = beforeHeld);
+      mustGoBack = true;
+    },
     reset() {
       samples = [];
       low = high = back = null;
+      mustGoBack = false;
     },
   };
 }

@@ -7,7 +7,7 @@ import { bentArms, viewOf, wasLost, type Model, type Verdict } from "@/lib/form-
 import { CHANNELS, hipsLead, STEPS } from "@/lib/form-judge/features";
 import { armsStraight, measure, MEASURES } from "@/lib/form-judge/measures";
 import { linesFor } from "@/lib/form-judge/lines";
-import { EXTRAS, FAULTS, faultsOf, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
+import { EXTRAS, FAULTS, faultsOf, heightOf, MOVES, progressOf, READY, RULES, type MoveId } from "@/lib/form-judge/moves";
 import { createNet } from "@/lib/form-judge/net";
 import { createRecorder } from "@/lib/form-judge/recording";
 import { createSession, placementOf, summarize } from "@/lib/form-judge/session";
@@ -86,6 +86,61 @@ describe("form judge: finding reps", () => {
     expect(held.every(({ isHeld }) => isHeld)).toBe(true);
     // Without a rest at the top the way down ends the rep, and only the last one is held.
     expect(lifts(true, 0).map(({ isHeld }) => Boolean(isHeld))).toEqual([false, false, true]);
+  });
+
+  it("leaves standing at the top out of both ways of a deadlift", () => {
+    /** Up in 1 s, stands for a while and seems to grow a little there, as the size of the person is learned anew, then down in 1 s. */
+    const lift = (stands: number) => {
+      const swings = createSwings(undefined, true);
+      const found = [];
+      for (let t = 0; t <= 4000 + stands; t += 50) {
+        const down = t - 2000 - stands;
+        const p = t < 1000 ? 0 : t < 2000 ? (t - 1000) / 1000 : down < 0 ? 0.95 + (0.06 * (t - 2000)) / stands : Math.max(0, 1 - down / 1000);
+        found.push(swings.push(t, p));
+      }
+      return found.filter((swing) => swing !== null)[0];
+    };
+    const rep = lift(1200);
+    expect(rep.isHeld).toBeUndefined();
+    // The highest moment within 0.6 s of arriving, not the highest of all, which is just before going back.
+    expect(rep.top).toBeGreaterThanOrEqual(1900);
+    expect(rep.top).toBeLessThanOrEqual(2600);
+    expect(Math.abs(rep.leave! - 3200)).toBeLessThanOrEqual(100);
+    // After a longer rest it is over while the person still stands.
+    const held = lift(2500);
+    expect(held.isHeld).toBe(true);
+    expect(held.top).toBeLessThanOrEqual(2600);
+  });
+
+  it("goes on with a deadlift that could not be told at its top until the way down was seen", () => {
+    const swings = createSwings(undefined, true);
+    const found = [];
+    // Up in 1 s, stands for 4 s, down in 1 s, twice. Nobody could tell the first one while the person stood.
+    for (let t = 0; t <= 14_000; t += 50) {
+      const phase = t % 7000;
+      const p = phase < 1000 ? 0 : phase < 2000 ? (phase - 1000) / 1000 : phase < 6000 ? 1 : Math.max(0, 1 - (phase - 6000) / 1000);
+      const swing = swings.push(t, p);
+      if (!swing) continue;
+      if (found.length === 0) swings.seeWayBack();
+      found.push(swing);
+    }
+    expect(found.map(({ isHeld }) => Boolean(isHeld))).toEqual([true, false, true]);
+    expect(Math.abs(found[1].from - found[0].from)).toBeLessThanOrEqual(100);
+    expect(found[1].to).toBeGreaterThan(6000);
+  });
+
+  it("finds the top of a deadlift by the shoulders, not by how long the trunk looks", () => {
+    const build = { torso: 0.5, arm: 0.6, leg: 0.8, scale: 0.4, sin: 0, cos: 1 };
+    const at = (shoulder: number, hip: number): Frame => {
+      const points = Array.from({ length: 33 }, () => ({ x: 0, y: 0, z: 0, v: 1 }));
+      [11, 12].forEach((i) => (points[i].y = shoulder));
+      [23, 24].forEach((i) => (points[i].y = hip));
+      return { t: 0, points, world: points };
+    };
+    // A phone in front, recorded on 26 December: standing, then beginning to bend. There the trunk looks longer, not shorter.
+    const [standing, bending] = [at(0.48, 0.31), at(0.46, 0.26)];
+    expect(heightOf("rdl", "both", bending, build)).toBeGreaterThan(heightOf("rdl", "both", standing, build));
+    expect(heightOf("deadlift", "both", bending, build)).toBeLessThan(heightOf("deadlift", "both", standing, build));
   });
 
   it("measures every movement from 0 at its start to 1 at its turn", () => {
@@ -222,7 +277,7 @@ describe("form judge: where the person stands", () => {
 });
 
 describe("form judge: result", () => {
-  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
+  const rep = (kind: Verdict["kind"], faults: Verdict["faults"] = [], worst = 0): Verdict => ({ t: 0, kind, faults, worst, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false, sure: 1, limb: "both", reason: null, reach: 1, seconds: 2, frames: [] });
 
   it("does not count unseen reps as right and picks the most frequent mistake", () => {
     const summary = summarize([rep("good", [], -0.4), rep("good", [], -0.1), rep("unseen"), rep("fault", ["heels_lift"], 0.4), rep("fault", ["knees_cave"], 0.1), rep("fault", ["knees_cave"], 0.2)]);
@@ -306,7 +361,7 @@ describe("form judge: result", () => {
 
 describe("the coach", () => {
   const rep = (chest: number, faults: Verdict["faults"] = []): Verdict => ({
-    t: 0, kind: faults.length > 0 ? "fault" : "good", faults, worst: 0, sizes: { chest_drops: chest }, small: null, joint: null, isFixed: false, isHalf: false, limb: "both", reach: 1, seconds: 2, frames: [], reason: null,
+    t: 0, kind: faults.length > 0 ? "fault" : "good", faults, worst: 0, sizes: { chest_drops: chest }, small: null, joint: null, isFixed: false, isHalf: false, sure: 1, limb: "both", reach: 1, seconds: 2, frames: [], reason: null,
   });
   const notes = { front: { chest_drops: { once: 0.3, again: 0.15 } }, diagonal: {}, side: {}, behind: {} };
   const watch = (sizes: number[]) => {
