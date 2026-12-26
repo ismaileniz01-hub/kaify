@@ -70,7 +70,7 @@ export const EXTRAS = {
 /** Told by the angles of the joints alone (joints.ts): too much of a movement, or a stance that does not fit. */
 export const BEYOND = {
   squat: ["too_deep", "feet_wide", "feet_narrow"],
-  sidelunge: ["too_deep"],
+  sidelunge: ["too_deep", "feet_wide", "feet_narrow"],
   press: ["hands_wide"],
 } as const satisfies Partial<Record<MoveId, readonly string[]>>;
 export type FaultId = (typeof FAULTS)[MoveId][number] | (typeof EXTRAS)[keyof typeof EXTRAS][number] | (typeof BEYOND)[keyof typeof BEYOND][number];
@@ -113,6 +113,8 @@ type Rule = {
   propped?: boolean;
   /** Done sitting or standing: the shoulders must be at least this share of the trunk above the hips. */
   tall?: number;
+  /** Many begin and end standing: a rep is over when they stand, not when the weight is down again. */
+  endsAtTop?: boolean;
   /** Must be in the picture before the set begins, although a rep can be judged without it. */
   shown?: readonly number[];
   /** Nobody begins this movement more upright than this: whoever sits in front of the phone is not ready yet. */
@@ -136,7 +138,7 @@ export const RULES: Record<MoveId, Rule> = {
   thrust: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.72, 0.03], shown: [L.ankle], ready: 0.9 },
   pullup: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1], hanging: true },
   pushdown: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.45, -0.95] },
-  deadlift: { limbs: ["both"], needed: LEG, height: "trunk", way: [0.5, 0.98] },
+  deadlift: { limbs: ["both"], needed: LEG, height: "trunk", way: [0.5, 0.98], endsAtTop: true },
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   upright: { limbs: ["both"], needed: ARM, height: [L.elbow, L.wrist], way: [-0.73, -0.1] },
   situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
@@ -160,7 +162,7 @@ export const RULES: Record<MoveId, Rule> = {
 };
 
 /** How far a knee is stretched, 180 is a straight leg. */
-function bendOf(world: Frame["world"], side: 0 | 1): number {
+export function bendOf(world: Frame["world"], side: 0 | 1): number {
   const [hip, knee, ankle] = [L.hip, L.knee, L.ankle].map((joint) => world[joint + side]);
   const [a, b] = [hip, ankle].map((end) => [end.x - knee.x, end.y - knee.y, end.z - knee.z]);
   const cosine = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b) || 1);

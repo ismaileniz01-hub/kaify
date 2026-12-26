@@ -19,6 +19,11 @@ type Words = {
   special: Partial<Record<MoveId, Partial<Record<FaultId, Fault>>>>;
   /** Said when nothing single stands out: how the movement goes. */
   paths: Record<MoveId, string>;
+  /** The key points of a movement, before the set and after right reps. */
+  tips: Partial<Record<MoveId, readonly string[]>>;
+  tips_title: string;
+  remember: string;
+  stance_right: string;
   feet_apart: { name: string; cue: string };
   feet_together: { name: string; cue: string };
   not_lying: { name: string; cue: string };
@@ -54,6 +59,14 @@ const tr: Words = {
   not_ready: "Seni görüyorum. Şimdi başlangıç pozisyonunu al.",
   ready: "Yerin iyi",
   begin: "Yerin iyi, başlayabilirsin.",
+  tips_title: "Püf noktaları",
+  remember: "Unutma: {tip}",
+  stance_right: "Ayakların omuz genişliğinde, başla.",
+  tips: {
+    squat: ["Ayaklarını omuz genişliğinde aç.", "Göğsünü dik tut.", "Dizlerin ayak uçlarınla aynı yöne baksın.", "Topukların yerden kalkmasın.", "Uylukların yere paralel olunca kalk."],
+    sidelunge: ["Yana büyük ama rahat bir adım at.", "Bükülen dizin ayağının üstünde kalsın.", "Diğer bacağını düz tut.", "Kalçanı geriye it, göğsünü dik tut.", "İki ayağın da öne baksın."],
+    deadlift: ["Ağırlığı bacaklarına yakın tut.", "Göğsün ve kalçan birlikte kalksın.", "Kollarını düz tut.", "Yukarıda dik dur, geriye yaslanma.", "Sırtını düz tut."],
+  },
   lost: "Seni göremiyorum.",
   right: "Doğru",
   right_but: "Doğru, ufak bir şey",
@@ -300,6 +313,8 @@ const tr: Words = {
     sidelunge: {
       partial_depth: { name: "Yeterince inmedin", cue: "Kalçanı biraz daha geriye ve aşağı indir.", why: "Bacağın altta daha çok çalışır." },
       knees_cave: { name: "Dizin içe kaçtı", cue: "Dizini ayağının üstünde tut.", why: "Dizin ayağınla aynı yöne bakarsa yük eklemine değil kaslarına biner." },
+      feet_wide: { name: "Adımın çok genişti", cue: "Yana biraz daha kısa bir adım at.", why: "Çok geniş adım kasığını zorlar ve geri itmeni güçleştirir." },
+      feet_narrow: { name: "Adımın çok kısaydı", cue: "Yana daha büyük bir adım at.", why: "Kısa adımda dizin öne kaçar ve kalçan az çalışır." },
     },
     fly: {
       partial_top: { name: "Ellerin buluşmadı", cue: "Ellerini önünde iyice yaklaştır.", why: "Göğsün en çok eller buluşurken sıkışır." },
@@ -399,6 +414,14 @@ const en: Words = {
   too_far: "Come a little closer.",
   not_ready: "I can see you. Now get into the starting position.",
   ready: "Good spot",
+  tips_title: "Key points",
+  remember: "Remember: {tip}",
+  stance_right: "Your feet are shoulder-width apart, go.",
+  tips: {
+    squat: ["Set your feet shoulder-width apart.", "Keep your chest up.", "Point your knees the same way as your toes.", "Keep your heels on the floor.", "Stand up when your thighs are level with the floor."],
+    sidelunge: ["Take a big but comfortable step to the side.", "Keep the bent knee over your foot.", "Keep the other leg straight.", "Push your hips back and keep your chest up.", "Point both feet forward."],
+    deadlift: ["Keep the weight close to your legs.", "Lift your chest and hips together.", "Keep your arms straight.", "Stand tall at the top, without leaning back.", "Keep your back flat."],
+  },
   begin: "Good spot, you can begin.",
   lost: "I cannot see you.",
   right: "Right",
@@ -646,6 +669,8 @@ const en: Words = {
     sidelunge: {
       partial_depth: { name: "Not deep enough", cue: "Push your hips a little further back and down.", why: "Your leg works more at the bottom." },
       knees_cave: { name: "Knee moved inward", cue: "Keep your knee over your foot.", why: "A knee that points the same way as your foot puts the load on muscles, not joints." },
+      feet_wide: { name: "Step too wide", cue: "Take a slightly shorter step to the side.", why: "A very wide step strains your groin and makes it hard to push back." },
+      feet_narrow: { name: "Step too short", cue: "Take a bigger step to the side.", why: "With a short step your knee moves forward and your hips work less." },
     },
     fly: {
       partial_top: { name: "Hands did not meet", cue: "Bring your hands close together in front of you.", why: "Your chest squeezes the most when the hands meet." },

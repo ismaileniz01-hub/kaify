@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { Check, EyeOff, RefreshCw, SwitchCamera, Volume2, VolumeX, Wand2 } from "lucide-react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
+import { fill } from "@/lib/form-coach/load-text";
 import { jointsHidden } from "@/lib/form-judge/joints";
 import type { Model } from "@/lib/form-judge/judge";
 import type { MoveId, ReadyId } from "@/lib/form-judge/moves";
@@ -15,7 +16,9 @@ import { JudgeSetup } from "./JudgeSetup";
 import { useJudgeCamera, type Finished, type Live } from "./useJudgeCamera";
 
 /** A mistake that stays is said again after this many reps, not every time. */
-const SAY_AGAIN = 3;
+const SAY_AGAIN = 2;
+/** After so many right reps in a row one of the key points is said. */
+const TIP_EVERY = 3;
 const PLACE_AGAIN_MS = 7_000;
 /** A longer line is written smaller, so it fits and the picture stays visible. */
 const sizeOf = ({ length }: string) => (length > 36 ? "long" : length > 8 ? "middle" : "short");
@@ -75,7 +78,6 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
   const message = live && messageOf(live, words, move);
 
-
   // One line per rep: the number when it was right, otherwise the one thing to change.
   const said = useRef({ told: 0, fault: "", times: 0 });
   useEffect(() => {
@@ -103,12 +105,15 @@ export function JudgeScreen({ lang }: { lang: string }) {
       else voice.current?.rep(live.reps);
     } else {
       said.current = { told: live.told, fault: "", times: 0 };
+      const tip = live.good % TIP_EVERY === 0 ? tipOf(live, words, move) : undefined;
       if (last.isFixed) voice.current?.correction(words.fixed, false);
+      else if (tip) voice.current?.correction(`${live.reps}. ${tip}`, false);
       else voice.current?.rep(live.reps);
     }
   }, [live, voice, words, move]);
 
-  const place = !live ? null : live.phase === "placing" ? live.placement : live.isLost ? "lost" : live.isOff && live.placement !== "good" ? live.placement : live.told === 0 ? "begin" : null;
+  const place = !live ? null : live.phase === "placing" ? live.placement : live.isLost ? "lost" : live.isOff && live.placement !== "good" ? live.placement : live.stance ? null : live.told === 0 ? "begin" : null;
+  const stance = live && !place ? live.stance : null;
   const placed = useRef({ line: "", t: -Infinity });
   useEffect(() => {
     if (!place || place === "good") return;
@@ -118,9 +123,13 @@ export function JudgeScreen({ lang }: { lang: string }) {
       if (placed.current.line === line && t - placed.current.t < PLACE_AGAIN_MS) return;
       placed.current = { line, t };
       voice.current?.status(line);
-    }, place === "begin" ? 0 : 900);
+    }, place === "begin" && move !== "squat" ? 0 : 900);
     return () => clearTimeout(id);
-  }, [place, voice, words]);
+  }, [place, voice, words, move]);
+
+  useEffect(() => {
+    if (stance) voice.current?.status(stance === "right" ? words.stance_right : faultWords(words, move, stance).cue);
+  }, [stance, voice, words, move]);
 
   const begin = (camera = facing) => {
     if (!model) return;
@@ -230,15 +239,25 @@ export function JudgeScreen({ lang }: { lang: string }) {
 
 type Message = { kind: "right" | "small" | "fix" | "unseen" | "place"; /** What was wrong. */ what?: string; line: string };
 
+/** After a right rep: one of the key points, the next one each time. */
+function tipOf({ good }: Live, words: ReturnType<typeof wordsFor>["words"], move: MoveId): string | undefined {
+  const tips = words.tips[move];
+  return tips && fill(words.remember, { tip: tips[(good + tips.length - 1) % tips.length] });
+}
+
 /** What stands on the screen: first whether the person can be seen, then the verdict of the last movement. */
 function messageOf(live: Live, words: ReturnType<typeof wordsFor>["words"], move: MoveId): Message {
   const { last } = live;
   if (live.phase === "placing") return { kind: "place", line: live.placement === "good" ? words.ready : words[live.placement] };
   if (live.isLost) return { kind: "unseen", line: words.lost };
   if (live.isOff && live.placement !== "good") return { kind: "unseen", line: words[live.placement] };
+  if (live.stance === "right") return { kind: "right", line: words.stance_right };
+  if (live.stance) {
+    return { kind: "fix", line: faultWords(words, move, live.stance).cue };
+  }
   if (!last) return { kind: "place", line: words.begin };
   if (last.kind === "good" && last.small) return { kind: "small", what: words.right_but, line: faultWords(words, move, last.small).cue };
-  if (last.kind === "good") return { kind: "right", line: last.isFixed ? words.fixed : words.right };
+  if (last.kind === "good") return { kind: "right", what: last.isFixed ? undefined : tipOf(live, words, move), line: last.isFixed ? words.fixed : words.right };
   if (last.kind === "fault") {
     const { name, cue } = faultWords(words, move, last.faults[0]);
     return { kind: "fix", what: name, line: cue };
