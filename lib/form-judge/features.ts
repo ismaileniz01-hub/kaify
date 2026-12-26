@@ -97,14 +97,15 @@ export function describe(frames: Frame[], swing: Swing, build: Build, limb: Limb
   const [sin, cos] = [build.sin / size, build.cos / size];
   const picture = build.torso * build.scale;
   const begin = midOf(between(frames, swing.from, "points"), L.hip);
-  // Over at the top: the person still stands there, and the way out stands for the way back.
-  const out = swing.isHeld ? swing.top - swing.from : 0;
-  const ended = swing.to + out;
-  const onWayBack = (t: number) => (swing.isHeld && t > swing.to ? swing.top - (t - swing.to) : t);
+  // Over at the top the way back is still to come: the way out, played backwards, stands for it.
+  // Otherwise it begins when the person leaves the top, because standing there is no part of either way.
+  const leave = swing.isHeld ? swing.top : (swing.leave ?? swing.top);
+  const ended = swing.isHeld ? 2 * swing.top - swing.from : swing.to;
+  const onWayBack = (t: number) => (swing.isHeld ? 2 * swing.top - t : t);
   for (let k = 0; k < STEPS; k++) {
     const t = k === 0 ? swing.rest[0] : k === STEPS - 1 ? swing.rest[1] : k < half
       ? swing.from + ((swing.top - swing.from) * k) / (half - 1)
-      : onWayBack(swing.top + ((ended - swing.top) * (k - half + 1)) / half);
+      : onWayBack(leave + ((ended - leave) * (k - half + 1)) / half);
     const [points, world] = [between(frames, t, "points"), between(frames, t, "world")];
     const [hips, centre] = [midOf(points, L.hip), midOf(world, L.hip)];
     let row = 0;
@@ -127,7 +128,7 @@ export function describe(frames: Frame[], swing: Swing, build: Build, limb: Limb
   return {
     steps,
     globals: Float32Array.from([
-      flip * sin, cos, seconds(swing.top - swing.from), seconds(ended - swing.top), swing.low, swing.high,
+      flip * sin, cos, seconds(swing.top - swing.from), seconds(ended - leave), swing.low, swing.high,
     ]),
   };
 }

@@ -96,11 +96,11 @@ type Rule = {
   /** Left points that must be seen. One half of the body is enough. */
   needed: readonly number[];
   /**
-   * Hips above the ankles, trunk upright, legs above the hips, ankles above the knees, or a mean of arm joints above the
+   * Hips above the ankles, shoulders above the ankles, trunk upright, legs above the hips, ankles above the knees, or a mean of arm joints above the
    * shoulders, as a share of the full length. The last four are no heights but
    * distances in space: hand from hand and hand from shoulder in arm lengths, foot from hip and knee from knee in leg lengths.
    */
-  height: "hips" | "trunk" | "legs" | "shins" | "kick" | "overhead" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
+  height: "hips" | "tall" | "trunk" | "legs" | "shins" | "kick" | "overhead" | "apart" | "reach" | "stretch" | "knees" | readonly number[];
   /** That height at the start and at the turn of a complete rep. The hips are measured against the highest they have been. */
   way: readonly [number, number];
   /** Done lying down: at the start the shoulders may be this share of the trunk above the hips. Standing or sitting is about 1. */
@@ -138,7 +138,7 @@ export const RULES: Record<MoveId, Rule> = {
   thrust: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.72, 0.03], shown: [L.ankle], ready: 0.9 },
   pullup: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [0.95, 0.1], hanging: true },
   pushdown: { limbs: ["both"], needed: ARM, height: [L.wrist], way: [-0.45, -0.95] },
-  deadlift: { limbs: ["both"], needed: LEG, height: "trunk", way: [0.5, 0.98], endsAtTop: true },
+  deadlift: { limbs: ["both"], needed: LEG, height: "tall", way: [0.55, 0.98], endsAtTop: true },
   frontraise: { limbs: ["left", "right"], needed: ARM, height: [L.wrist], way: [-0.95, 0] },
   upright: { limbs: ["both"], needed: ARM, height: [L.elbow, L.wrist], way: [-0.73, -0.1] },
   situp: { limbs: ["both"], needed: [L.shoulder, L.hip, L.knee], height: "trunk", way: [0.1, 0.9], flat: 0.5 },
@@ -176,6 +176,8 @@ export function bendOf(world: Frame["world"], side: 0 | 1): number {
 export function heightOf(move: MoveId, limb: Limb, { points, world }: Frame, build: Build): number {
   const { height } = RULES[move];
   if (height === "hips") return (midOf(points, L.hip).y - midOf(points, L.ankle).y) / (build.leg * build.scale);
+  // From the front the trunk of somebody who stands looks shorter than when it begins to tilt. The shoulders rise all the way.
+  if (height === "tall") return (midOf(points, L.shoulder).y - midOf(points, L.ankle).y) / ((build.torso + build.leg) * build.scale);
   if (height === "trunk") return (midOf(points, L.shoulder).y - midOf(points, L.hip).y) / (build.torso * build.scale);
   if (height === "legs") return ((midOf(points, L.knee).y + midOf(points, L.ankle).y) / 2 - midOf(points, L.hip).y) / (build.leg * build.scale);
   if (height === "shins") return (midOf(points, L.ankle).y - midOf(points, L.knee).y) / ((build.leg / 2) * build.scale);

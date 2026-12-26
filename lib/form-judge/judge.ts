@@ -57,6 +57,8 @@ export type Verdict = {
   isFixed: boolean;
   /** Given up long before the turn: not counted, but the person hears why. */
   isHalf: boolean;
+  /** How sure it is that this was the movement at all, 1 is certain. */
+  sure: number;
   limb: Limb;
   /** Largest progress of the rep, 1 is a complete one. */
   reach: number;
@@ -115,10 +117,8 @@ const isOneRep = (a: Verdict, b: Verdict) =>
 const HALF = 0.45;
 /** How far over its limit a mistake of the joints counts when the worst rep of a set is looked for. */
 const JOINT_OVER = 0.5;
-/** Real people straighten in so many ways that without the way back the hips must be much clearer ahead. */
-const UNSURE_LEAD = 0.3;
-/** Where the way back was not seen yet, small mistakes look this much larger. */
-const UNSEEN_BACK = 0.15;
+/** Half a movement looks like many others: below this a rep that stands at its top is judged when its way back was seen. */
+const SURE_AT_TOP = 0.9;
 /** Joints less sure than this in half of the rep were guessed. */
 const SURE = 0.5;
 
@@ -175,11 +175,13 @@ export function createJudge(model: Model) {
   const halves = RULES[move].limbs.length === 1 ? createHalves(RULES[move]) : null;
   const tooSmall = FAULTS[move].find((id) => id.startsWith("partial_")) ?? null;
   let waiting: Verdict[] = [];
+  /** Not told for sure while the person still stands at the top: the way back decides. */
+  let doubted: Verdict | null = null;
   let side: View | null = null;
 
   const blank = (limb: Limb, swing: Swing) => {
     const frames = during(swing);
-    return { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false };
+    return { t: swing.to, limb, reach: swing.high, seconds: (swing.to - swing.from) / 1000, frames, faults: [], reason: null, worst: 0, sizes: {}, small: null, joint: null, isFixed: false, isHalf: false, sure: 1 };
   };
   const during = (swing: Swing) => watcher.frames().filter(({ t }) => t >= swing.from && t <= swing.to);
   const canBeHalf = (swing: Swing) => !RULES[move].propped || isPropped(during(swing));
@@ -207,7 +209,7 @@ export function createJudge(model: Model) {
     const staysLow = (shares[known.indexOf("not_upright")] ?? 0) > (model.notes?.[seenFrom]?.not_upright?.once ?? 1);
     const canSeeHeels = !staysLow && wasSeen([L.heel, L.toe], limb, frames);
     const found = known
-      .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) - (swing.isHeld && id === "hips_first" ? UNSURE_LEAD : 0) }))
+      .map((id, i) => ({ id, share: shares[i], over: shares[i] - (limits[id] ?? 1) }))
       .filter(({ id }) => !blind.includes(id))
       .filter(({ id }) => id !== "heels_lift" || (canSeeHeels && heelRise(features) > SLIGHT_HEEL_RISE))
       .map((one) => (one.id === "heels_lift" && heelRise(features) <= HEEL_RISE ? { ...one, over: Math.min(one.over, 0) } : one))
@@ -217,7 +219,7 @@ export function createJudge(model: Model) {
       .sort((a, b) => b.over - a.over);
     // A joint that was measured far off is surer than any suspicion.
     const faults = [...new Set([...joints.wrong, ...found.filter(({ over }) => over > 0).map(({ id }) => id)])];
-    return { ...base, kind: faults.length > 0 ? "fault" : "good", faults, joint: joints.word, worst: Math.max(found[0]?.over ?? 0, joints.wrong.length > 0 ? JOINT_OVER : -1), sizes: Object.fromEntries(found.map(({ id, share }) => [id, swing.isHeld && id !== "hips_not_open" ? Math.max(0, share - UNSEEN_BACK) : share])) };
+    return { ...base, sure: isThis, kind: faults.length > 0 ? "fault" : "good", faults, joint: joints.word, worst: Math.max(found[0]?.over ?? 0, joints.wrong.length > 0 ? JOINT_OVER : -1), sizes: Object.fromEntries(found.map(({ id, share }) => [id, share])) };
   };
 
   /** Two arms that worked at the same time did one rep; the worse one speaks for both. */
@@ -228,9 +230,17 @@ export function createJudge(model: Model) {
     return { ...main, limb: "both", faults: [...new Set([...main.faults, ...second.faults])], joint: main.joint ?? second.joint, sizes: larger(a.sizes, b.sizes), worst: Math.max(a.worst, b.worst), t: Math.max(a.t, b.t) };
   };
 
-  const take = (attempt: Attempt) => {
+  const take = (attempt: Attempt, isEnd = false) => {
     side = viewOf(model, attempt.build.sin, attempt.build.cos);
     let verdict = judge(attempt);
+    // It was this movement up to the top: a strange way down, like letting go of the weight, does not undo the rep.
+    if (doubted && doubted.kind !== "other" && verdict.kind === "other" && startOf(verdict) < doubted.t) verdict = doubted;
+    doubted = null;
+    if (attempt.swing.isHeld && !isEnd && (verdict.kind === "other" || verdict.sure < SURE_AT_TOP)) {
+      doubted = verdict;
+      watcher.seeWayBack(attempt.limb);
+      return;
+    }
     if (verdict.kind === "good" || verdict.kind === "fault") halves?.rep(attempt.swing);
     else if (verdict.kind === "other" && tooSmall && attempt.swing.high < HALF && canBeHalf(attempt.swing) && halves?.fits(attempt.swing)) verdict = half(attempt.limb, attempt.swing);
     const pair = waiting.findIndex((one) => one.limb !== "both" && isOneRep(one, verdict));
@@ -241,7 +251,12 @@ export function createJudge(model: Model) {
   return {
     /** Returns the reps that are over and judged. */
     push(raw: Frame): Verdict[] {
-      watcher.push(raw).forEach(take);
+      watcher.push(raw).forEach((attempt) => take(attempt));
+      if (doubted && !watcher.running()) {
+        // It never went back as a whole: what was seen has to do.
+        waiting.push(doubted);
+        doubted = null;
+      }
       const now = watcher.frames().at(-1);
       const progress = watcher.progress().both;
       if (halves && tooSmall && now && progress !== undefined) {
@@ -256,7 +271,9 @@ export function createJudge(model: Model) {
     },
     /** The rest, when the set ends. */
     flush(): Verdict[] {
-      watcher.end().forEach(take);
+      watcher.end().forEach((attempt) => take(attempt, true));
+      if (doubted) waiting.push(doubted);
+      doubted = null;
       return waiting.splice(0);
     },
     progress: watcher.progress,
