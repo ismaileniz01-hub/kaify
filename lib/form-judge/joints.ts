@@ -65,8 +65,10 @@ const FACING: readonly JointView[] = ["front", "ahead", "diagonal"];
 
 const LIMITS: Partial<Record<MoveId, readonly Limit[]>> = {
   squat: [
-    // Two witnesses: the angle of the thighs in space, and how little is left between hips and ankles in the picture.
-    { fault: "too_deep", of: (b) => Math.max(-b.thighs(TURN) / 14, 1 + (0.44 - b.above("hip", "ankle", TURN)) / 0.4), wrong: 1, word: 0.86 },
+    // Two witnesses: how far the thighs point below level in space, and how little is left between hips and ankles in the
+    // picture. The angle is only good to about 10 degrees, so a little too deep counts and gets a word.
+    { fault: "too_deep", of: (b) => -b.thighs(TURN), wrong: 25, word: 12 },
+    { fault: "too_deep", of: (b) => -b.above("hip", "ankle", TURN), wrong: -0.44, word: -0.496 },
     { fault: "feet_wide", of: stance, wrong: 2, word: 1.85, from: FACING },
     { fault: "feet_narrow", of: (b) => -stance(b), wrong: -0.5, word: -0.8, from: FACING },
     { fault: "chest_drops", of: (b) => b.lean(TURN) - b.lean(START), wrong: 51 },
@@ -100,7 +102,8 @@ export function checkJoints(move: MoveId, features: Features, view: JointView): 
       return { fault, isWrong: value > wrong, isWord: value > word, by: (value - wrong) / Math.abs(wrong) };
     })
     .sort((a, b) => b.by - a.by);
-  return { wrong: found.filter(({ isWrong }) => isWrong).map(({ fault }) => fault), word: found.find(({ isWord, isWrong }) => isWord && !isWrong)?.fault ?? null };
+  const wrong = [...new Set(found.filter(({ isWrong }) => isWrong).map(({ fault }) => fault))];
+  return { wrong, word: found.find(({ fault, isWord }) => isWord && !wrong.includes(fault))?.fault ?? null };
 }
 
 /** What can only be told from further in front. */

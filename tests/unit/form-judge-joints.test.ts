@@ -41,6 +41,10 @@ describe("the angles of the joints", () => {
     for (const degrees of [30, 10, 0, -5]) expect(said("squat", squat(degrees)), String(degrees)).toEqual({ wrong: [], word: null });
   });
 
+  it("counts a squat a little too deep and gives it a word", () => {
+    for (const degrees of [-14, -16, -20, -23]) expect(said("squat", squat(degrees)), String(degrees)).toEqual({ wrong: [], word: "too_deep" });
+  });
+
   it("refuses a squat all the way down, from every side", () => {
     for (const view of ["front", "diagonal", "side", "behind", "ahead"] as const) expect(said("squat", squat(-35), view).wrong, view).toEqual(["too_deep"]);
   });
