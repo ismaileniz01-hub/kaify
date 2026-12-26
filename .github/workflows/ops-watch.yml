@@ -1,0 +1,69 @@
+name: Ops watch
+
+# Free uptime and scheduled-job check (audit 2026-12-26). Every 6 hours it
+# asks the live site's readiness probe; a failed run means the site or its
+# database did not answer, and GitHub emails the owner. With the optional
+# secret HEALTH_DETAIL_SECRET (the same value as the app's CRON_SECRET) it also
+# reads the detailed health report and fails when a scheduled job (backup
+# check, cleanup, retention purge, cost check, ...) is late or failing, which
+# is how a missing Supabase pg_cron schedule shows up.
+#
+# This complements, not replaces, a 5-minute uptime monitor such as the free
+# UptimeRobot plan on https://kaifyai.org/api/health?probe=ready.
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    name: Readiness and scheduled jobs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SITE: ${{ vars.HEALTH_URL_BASE || 'https://kaifyai.org' }}
+    steps:
+      - name: Readiness probe
+        run: |
+          for attempt in 1 2 3; do
+            code=$(curl -s -o /tmp/ready.json -w '%{http_code}' --max-time 20 "$SITE/api/health?probe=ready" || echo 000)
+            if [ "$code" = "200" ]; then
+              echo "ready: ok"
+              exit 0
+            fi
+            echo "attempt $attempt: HTTP $code"
+            sleep 20
+          done
+          echo "::error::$SITE/api/health?probe=ready did not answer 200 three times"
+          exit 1
+
+      - name: Scheduled jobs
+        env:
+          HEALTH_DETAIL_SECRET: ${{ secrets.HEALTH_DETAIL_SECRET }}
+        run: |
+          if [ -z "$HEALTH_DETAIL_SECRET" ]; then
+            echo "::notice::HEALTH_DETAIL_SECRET not set; scheduled-job check skipped."
+            exit 0
+          fi
+          code=$(curl -s -o /tmp/health.json -w '%{http_code}' --max-time 30 \
+            -H "Authorization: Bearer $HEALTH_DETAIL_SECRET" "$SITE/api/health" || echo 000)
+          # A wrong secret gets the short public answer, which has no "checks".
+          if [ "$(jq -r 'has("checks")' /tmp/health.json 2>/dev/null)" != "true" ]; then
+            echo "::error::Detailed health not returned (HTTP $code). HEALTH_DETAIL_SECRET must equal the app's CRON_SECRET."
+            exit 1
+          fi
+          cron=$(jq -r '.checks.cron.status // "missing"' /tmp/health.json)
+          database=$(jq -r '.checks.database.status // "missing"' /tmp/health.json)
+          echo "database: $database, cron: $cron"
+          if [ "$cron" != "ok" ]; then
+            echo "::error::Scheduled jobs: $(jq -r '.checks.cron.detail // "no detail"' /tmp/health.json)"
+            exit 1
+          fi
+          if [ "$database" != "ok" ]; then
+            echo "::error::Database check: $database"
+            exit 1
+          fi

@@ -1,0 +1,86 @@
+name: DB backup
+
+# Free daily backup of the production database (audit 2026-12-26).
+# Supabase keeps daily backups only on paid plans, so this job dumps the
+# database (roles / schema / data, scripts/ops/db-backup.sh), encrypts it with
+# AES-256 and keeps it as a workflow artifact for 30 days. Artifacts of a
+# public repository can be downloaded by any GitHub user, so the job refuses
+# to store anything without BACKUP_ENCRYPTION_PASSPHRASE.
+#
+# Owner setup (once), in the existing "db-drift" environment (main only):
+#   secret BACKUP_ENCRYPTION_PASSPHRASE: 24+ random characters. Keep a copy in
+#   a password manager: without it the backups cannot be opened.
+# It reuses SUPABASE_ACCESS_TOKEN, SUPABASE_DB_PASSWORD and the variable
+# SUPABASE_PROJECT_REF that db-migrations.yml already uses there.
+# Without them the job reports "not configured" and fails, so a missing backup
+# shows up as a failed run (GitHub emails the owner).
+#
+# Restore: docs/operations/disaster-recovery.md ("Free encrypted daily backup").
+# There is deliberately no pull_request trigger (production secrets).
+
+on:
+  schedule:
+    - cron: "30 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: db-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    name: Encrypted production backup
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: db-drift
+    steps:
+      - name: Check configuration
+        env:
+          HAS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN != '' }}
+          HAS_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD != '' }}
+          HAS_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE != '' }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: |
+          missing=""
+          [ "$HAS_TOKEN" = "true" ] || missing="$missing SUPABASE_ACCESS_TOKEN"
+          [ "$HAS_PASSWORD" = "true" ] || missing="$missing SUPABASE_DB_PASSWORD"
+          [ "$HAS_PASSPHRASE" = "true" ] || missing="$missing BACKUP_ENCRYPTION_PASSPHRASE"
+          [ -n "$PROJECT_REF" ] || missing="$missing SUPABASE_PROJECT_REF"
+          if [ -n "$missing" ]; then
+            echo "::error::DB backup not configured in environment db-drift; missing:$missing"
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Setup Supabase CLI
+        uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb # v1.7.3
+        with:
+          version: 2.113.0
+
+      - name: Link project
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        run: supabase link --project-ref "$PROJECT_REF" --password "$SUPABASE_DB_PASSWORD"
+
+      - name: Dump and encrypt
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
+          BACKUP_ENCRYPTION_PASSPHRASE: ${{ secrets.BACKUP_ENCRYPTION_PASSPHRASE }}
+        run: bash scripts/ops/db-backup.sh "$RUNNER_TEMP/backup"
+
+      - name: Keep encrypted backup (30 days)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: kaify-db-backup-${{ github.run_id }}
+          path: ${{ runner.temp }}/backup/*.gpg
+          retention-days: 30
+          if-no-files-found: error
+          compression-level: 0

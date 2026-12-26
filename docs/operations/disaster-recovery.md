@@ -17,9 +17,9 @@ Last updated: 2026-12-04 (Railway hosting, K-041) · Owner: Engineering / Ops
 
 | Layer | Mechanism | Retention |
 |-------|-----------|-----------|
-| **Postgres (Supabase)** | Supabase daily backups (Pro plan) + optional PITR | 7 days (daily); PITR per plan |
-| **Auth users** | Included in Postgres backup | Same |
-| **Storage (avatars)** | Included in Supabase project backup | Same |
+| **Postgres (Supabase)** | Free: encrypted daily dump by [`db-backup.yml`](../../.github/workflows/db-backup.yml) (works on the Free plan). Pro plan only: Supabase daily backups + optional PITR | 30 days (workflow artifacts); Pro: 7 days |
+| **Auth users** | Included in Postgres backup and in the daily dump | Same |
+| **Storage (avatars)** | Pro backup only; the daily dump holds the database, not the avatar files | Same |
 | **DR manifest** | pg_cron `kaify-backup-verification-daily` (01:00 UTC) and `kaify-cleanup-daily` (03:00 UTC), both scheduled by migrations | Rows in `backup_verification_runs` |
 | **Application code** | Git `main` + Railway deployment history (service `resilient-flow`, environment `production`) | Indefinite (Git) |
 | **Redis (Upstash)** | Cache only — **not source of truth** | Rebuild from DB on loss |
@@ -91,6 +91,37 @@ Note: this detects data loss; it does **not** prove a backup can be restored. On
 ### D — Redis (Upstash) loss
 
 No restore required. Rate limits fail-closed until Upstash restored; cache repopulates from DB on read.
+
+---
+
+## Free encrypted daily backup (any Supabase plan)
+
+Supabase keeps restorable daily backups only on paid plans. Workflow
+[`db-backup.yml`](../../.github/workflows/db-backup.yml) runs
+[`scripts/ops/db-backup.sh`](../../scripts/ops/db-backup.sh) every day at 00:30 UTC
+(and on demand): it dumps roles, schema and data with the Supabase CLI, encrypts the
+archive with AES-256 (`gpg --symmetric`) and keeps it as a workflow artifact for 30 days.
+The repository may be public, so nothing is stored without the passphrase.
+
+Setup (owner, once): in GitHub → Settings → Environments → `db-drift`, add the secret
+`BACKUP_ENCRYPTION_PASSPHRASE` (24+ random characters) and keep the same value in a
+password manager. The job fails (and GitHub emails the owner) while it is missing.
+
+Restore from a daily backup:
+
+```bash
+# 1. Actions → DB backup → a run → download the artifact, unzip it
+gpg --decrypt kaify-db-YYYYMMDDTHHMMSSZ.tar.gz.gpg > backup.tar.gz   # asks for the passphrase
+tar -xzf backup.tar.gz   # roles.sql, schema.sql, data.sql
+# 2. Into a new Supabase project (Supabase's documented order):
+psql "$NEW_DB_URL" --single-transaction -v ON_ERROR_STOP=1 \
+  -f roles.sql -f schema.sql \
+  -c 'SET session_replication_role = replica' -f data.sql
+```
+
+Encrypted columns (chat, coaching memory, injury notes, health conditions) stay
+ciphertext in the dump: the app needs the same `DATA_ENCRYPTION_KEY` to read them, so
+keep that key in the password manager too.
 
 ---
 

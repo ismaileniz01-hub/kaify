@@ -1,6 +1,8 @@
 import { defineRouteRaw } from "@/lib/api/route-handler";
 import { ApiError } from "@/lib/api/errors";
 import { fail, ok } from "@/lib/api/response";
+import { getClientIP, hashEmail } from "@/lib/api-security";
+import { enforcePasswordLoginRateLimit } from "@/lib/api/rate-guard";
 import { createRouteHandlerSupabase } from "@/lib/supabase/route-handler";
 import { SupabaseEnvError } from "@/lib/supabase/env";
 import { passwordLoginSchema } from "@/lib/validations/auth-otp.schema";
@@ -12,7 +14,8 @@ export const runtime = "nodejs";
 /**
  * POST /api/auth/password — email+password session for store reviewers.
  * Play Console requires reusable credentials that bypass email OTP; this
- * route is rate-limited and does not use reCAPTCHA so native WebViews work.
+ * route is rate-limited per IP and per email (all IPs) and does not use
+ * reCAPTCHA so native WebViews work.
  */
 export const POST = defineRouteRaw(
   { route: "POST /api/auth/password", auth: "none", publicRateLimit: "otp_verify" },
@@ -23,6 +26,14 @@ export const POST = defineRouteRaw(
       return fail(
         new ApiError("VALIDATION_ERROR", "Invalid email or password.", parsed.error.issues),
       );
+    }
+
+    const emailHash = await hashEmail(parsed.data.email);
+    try {
+      await enforcePasswordLoginRateLimit(emailHash, getClientIP(request));
+    } catch (error) {
+      if (error instanceof ApiError) return fail(error);
+      throw error;
     }
 
     try {

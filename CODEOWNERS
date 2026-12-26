@@ -2,25 +2,25 @@
 # https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default owner for the repo
-* @ismaileniz01
+* @ismaileniz01-hub
 
 # API surface & security
-/app/api/ @ismaileniz01
-/lib/api/ @ismaileniz01
-/middleware.ts @ismaileniz01
+/app/api/ @ismaileniz01-hub
+/lib/api/ @ismaileniz01-hub
+/middleware.ts @ismaileniz01-hub
 
 # Domain & services
-/lib/domains/ @ismaileniz01
-/lib/services/ @ismaileniz01
-/lib/repositories/ @ismaileniz01
+/lib/domains/ @ismaileniz01-hub
+/lib/services/ @ismaileniz01-hub
+/lib/repositories/ @ismaileniz01-hub
 
 # Database migrations
-/supabase/migrations/ @ismaileniz01
+/supabase/migrations/ @ismaileniz01-hub
 
 # Compliance & architecture docs
-/docs/compliance/ @ismaileniz01
-/docs/architecture/ @ismaileniz01
-/docs/SECURITY.md @ismaileniz01
+/docs/compliance/ @ismaileniz01-hub
+/docs/architecture/ @ismaileniz01-hub
+/docs/SECURITY.md @ismaileniz01-hub
 
 # CI / quality gates
-/.github/ @ismaileniz01
+/.github/ @ismaileniz01-hub
