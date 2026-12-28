@@ -6,7 +6,7 @@ import { Flame, TrendingUp, Trophy } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
-import { COUNTRY_NAMES } from "@/lib/country-names";
+import { getCountryName } from "@/lib/country-names";
 import type { CountryLeaderboardDTO } from "@/lib/types/domain.types";
 import { appScreen } from "@/lib/marketing/app-screens";
 
@@ -48,7 +48,7 @@ function CountryRow({ country }: { country: RankedCountry }) {
         <FlagImage flagCode={country.flagCode} size={48} />
       </span>
       <span className="home-rank-text">
-        <span className="home-rank-name">{country.name}</span>
+        <span className="home-rank-name">{getCountryName(country.flagCode, lang)}</span>
         <span className="home-rank-users">
           {t("landing.leaderboard.active_users", {
             count: formatNumber(country.users, lang, { notation: "compact", maximumFractionDigits: 1 }),
@@ -69,7 +69,7 @@ function mapPublicCountries(entries: CountryLeaderboardDTO[]): RankedCountry[] {
     return {
       rank: entry.rank || index + 1,
       flagCode: code,
-      name: COUNTRY_NAMES[code] ?? code.toUpperCase(),
+      name: getCountryName(code),
       users: entry.userCount,
       totalStreaks: entry.totalStreak,
       color: RANK_COLORS[index] ?? RANK_COLORS[4],

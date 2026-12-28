@@ -2,15 +2,17 @@
 
 import * as Sentry from "@sentry/nextjs";
 import { useEffect, useState } from "react";
+import LOCALES from "@/lib/i18n/copy/crash.json";
 
 type CrashCopy = {
-  lang: "tr" | "en";
+  lang: string;
   title: string;
   body: string;
   retry: string;
 };
 
-const COPY: Record<"tr" | "en", Omit<CrashCopy, "lang">> = {
+const COPY: Record<string, Omit<CrashCopy, "lang">> & { en: Omit<CrashCopy, "lang"> } = {
+  ...(LOCALES as Record<string, Omit<CrashCopy, "lang">>),
   en: {
     title: "Something went wrong",
     body: "The error was reported to our team. Please try again.",
@@ -23,19 +25,18 @@ const COPY: Record<"tr" | "en", Omit<CrashCopy, "lang">> = {
   },
 };
 
-function resolveCrashLang(): "tr" | "en" {
+function resolveCrashLang(): string {
   if (typeof document === "undefined") return "en";
+  const known = (value: string | null | undefined) => (value && value in COPY ? value : null);
+  let stored: string | null = null;
   try {
-    const stored = window.localStorage.getItem("kaify-lang");
-    if (stored === "tr" || stored === "en") return stored;
+    stored = window.localStorage.getItem("kaify-lang");
   } catch {
     /* ignore */
   }
   const cookie = document.cookie.match(/(?:^|;\s*)kaify-lang=([^;]+)/)?.[1];
-  if (cookie === "tr" || cookie === "en") return cookie;
-  const htmlLang = document.documentElement.lang?.toLowerCase() ?? "";
-  if (htmlLang.startsWith("tr")) return "tr";
-  return "en";
+  const html = document.documentElement.lang;
+  return known(stored) ?? known(cookie) ?? known(html) ?? known(html?.split("-")[0]) ?? "en";
 }
 
 export default function GlobalError({
@@ -53,7 +54,7 @@ export default function GlobalError({
 
   useEffect(() => {
     const lang = resolveCrashLang();
-    setCopy({ lang, ...COPY[lang] });
+    setCopy({ lang, ...(COPY[lang] ?? COPY.en) });
   }, []);
 
   return (

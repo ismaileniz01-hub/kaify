@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { KaiStage } from "@/components/kai-stage/KaiStage";
-import { detectLangFromNavigator, otpLocaleForLang } from "@/lib/i18n/detect-lang";
+import { detectLangFromNavigator } from "@/lib/i18n/detect-lang";
 import { nativeLoginCopy } from "./native-login-copy";
 
 /**
@@ -8,7 +8,7 @@ import { nativeLoginCopy } from "./native-login-copy";
  * with the dragon art bundled next to the app (./kai) so it works offline.
  */
 export function NativeKaiFrame({ children }: { children: ReactNode }) {
-  const copy = nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+  const copy = nativeLoginCopy(detectLangFromNavigator());
   return (
     <div className="phone-shell native-kai-shell">
       <KaiStage assetBase="./kai" lines={copy.kai.lines} labels={copy.kai.labels}>

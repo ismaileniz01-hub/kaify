@@ -2,6 +2,8 @@
  * After a real analytics write, tell them it landed — one short line.
  */
 
+import { serverCopy } from "@/lib/i18n/server-copy";
+
 const ACK: Record<string, { meal: string; water: string; both: string }> = {
   tr: {
     meal: "Öğünü analize ekledim.",
@@ -15,9 +17,11 @@ const ACK: Record<string, { meal: string; water: string; both: string }> = {
   },
 };
 
-function localePrefix(locale: string): keyof typeof ACK {
+type AckKind = "meal" | "water" | "both";
+
+function ackLine(locale: string, kind: AckKind): string {
   const prefix = locale.trim().toLowerCase().split(/[-_]/)[0] ?? "en";
-  return prefix in ACK ? (prefix as keyof typeof ACK) : "en";
+  return ACK[prefix]?.[kind] ?? serverCopy(locale, `maya.ack_${kind}`) ?? ACK.en![kind];
 }
 
 export function ensureMayaAnalyticsSavedAck(input: {
@@ -34,12 +38,7 @@ export function ensureMayaAnalyticsSavedAck(input: {
   if (/\banaliz(?:e|e)?\b/i.test(text) && /\b(ekledim|işledim|isledim|logged)\b/i.test(text)) {
     return input.text;
   }
-  const copy = ACK[localePrefix(input.locale)] ?? ACK.en;
-  const line =
-    input.mealSaved && input.waterSaved
-      ? copy.both
-      : input.mealSaved
-        ? copy.meal
-        : copy.water;
+  const kind = input.mealSaved && input.waterSaved ? "both" : input.mealSaved ? "meal" : "water";
+  const line = ackLine(input.locale, kind);
   return `${text}\n\n${line}`;
 }

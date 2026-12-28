@@ -3,6 +3,7 @@
  * Capsules teach the voice; this helper guarantees the ask if the model skips it.
  */
 
+import { serverCopy } from "@/lib/i18n/server-copy";
 import { isCoachRetryLine } from "@/lib/kaios/coach-retry";
 import {
   looksLikeFoodConsumption,
@@ -25,11 +26,11 @@ const ASK_BY_LOCALE: Record<string, string> = {
 
 function localePrefix(locale: string): string {
   const prefix = locale.trim().toLowerCase().split(/[-_]/)[0] ?? "en";
-  return prefix in ASK_BY_LOCALE ? prefix : "en";
+  return prefix in ASK_BY_LOCALE ? prefix : "";
 }
 
 export function mealSaveAsk(locale: string): string {
-  return ASK_BY_LOCALE[localePrefix(locale)] ?? ASK_BY_LOCALE.en;
+  return ASK_BY_LOCALE[localePrefix(locale)] ?? serverCopy(locale, "maya.ask") ?? ASK_BY_LOCALE.en!;
 }
 
 export function mentionsSaveAsk(text: string): boolean {

@@ -1,7 +1,8 @@
 import type { LangCode } from "@/lib/lang-context-types";
-import { detectLangFromNavigator, otpLocaleForLang } from "@/lib/i18n/detect-lang";
+import { detectLangFromNavigator } from "@/lib/i18n/detect-lang";
 import type { KaiLines } from "@/components/kai-stage/kai-engine";
 import type { KaiStageLabels } from "@/components/kai-stage/KaiStage";
+import LOCALES from "./native-login-copy.locales.json";
 
 type NativeLoginCopy = {
   checkEmail: string;
@@ -240,12 +241,13 @@ const TR: NativeLoginCopy = {
 };
 
 export function nativeLoginCopy(lang: LangCode | "tr" | "en"): NativeLoginCopy {
-  return lang === "tr" ? TR : EN;
+  if (lang === "tr") return TR;
+  return (LOCALES as unknown as Record<string, NativeLoginCopy>)[lang] ?? EN;
 }
 
 /** Copy in the device language (K-113: errors were hard-coded Turkish). */
 export function deviceLoginCopy(): NativeLoginCopy {
-  return nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+  return nativeLoginCopy(detectLangFromNavigator());
 }
 
 export type NativeAuthPurpose = "send" | "verify" | "password";

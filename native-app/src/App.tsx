@@ -219,7 +219,7 @@ export function App() {
       };
     }).catch(() => undefined);
     async function finishSocialReturn(raw: string) {
-      const copy = nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+      const copy = nativeLoginCopy(detectLangFromNavigator());
       try {
         const browser = await import("@capacitor/browser");
         await browser.Browser.close().catch(() => undefined);
@@ -316,7 +316,7 @@ export function App() {
       await beginNativeSocialSignIn(provider);
     } catch {
       setError(
-        nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator())).socialFailed,
+        nativeLoginCopy(detectLangFromNavigator()).socialFailed,
       );
     } finally {
       setAuthBusy(false);

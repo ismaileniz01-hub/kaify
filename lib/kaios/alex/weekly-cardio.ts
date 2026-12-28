@@ -5,6 +5,7 @@
  * (replaces the old "30 min Zone 2 after every day" rule).
  */
 
+import { serverCopy } from "@/lib/i18n/server-copy";
 import { isCoachRetryLine } from "@/lib/kaios/coach-retry";
 import {
   extractWorkoutDays,
@@ -54,12 +55,14 @@ export function goalNeedsWeeklyCardio(goal?: string | null): boolean {
 export function weeklyCardioExercise(locale: string): PlanExercise {
   const tr = locale.trim().toLowerCase().startsWith("tr");
   return {
-    name: tr ? "Kardiyo (HIIT ya da tempolu)" : "Cardio (HIIT or steady)",
+    name: tr
+      ? "Kardiyo (HIIT ya da tempolu)"
+      : (serverCopy(locale, "alex.cardio_name") ?? "Cardio (HIIT or steady)"),
     sets: 1,
     reps: "15-40min",
     notes: tr
       ? "15 dk HIIT ya da 30-40 dk yokuş yürüyüş/bisiklet, sen seç"
-      : "15 min HIIT or 30-40 min incline walk/bike, your pick",
+      : (serverCopy(locale, "alex.cardio_note") ?? "15 min HIIT or 30-40 min incline walk/bike, your pick"),
   };
 }
 
@@ -71,11 +74,11 @@ export function speechMentionsWeeklyCardio(text: string): boolean {
 
 function localePrefix(locale: string): string {
   const prefix = locale.trim().toLowerCase().split(/[-_]/)[0] ?? "en";
-  return prefix in SPEECH_LINE ? prefix : "en";
+  return prefix in SPEECH_LINE ? prefix : "";
 }
 
 function weeklyCardioSpeechLine(locale: string): string {
-  return SPEECH_LINE[localePrefix(locale)] ?? SPEECH_LINE.en;
+  return SPEECH_LINE[localePrefix(locale)] ?? serverCopy(locale, "alex.cardio") ?? SPEECH_LINE.en!;
 }
 
 function isCardioExercise(exercise: PlanExercise): boolean {

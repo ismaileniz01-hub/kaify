@@ -13,14 +13,24 @@ describe("detectLangFromTags", () => {
     expect(detectLangFromTags(["ar-SA"])).toBe("ar");
   });
 
+  it("knows the tags phones use for Norwegian, Hebrew, Indonesian and Chinese", () => {
+    expect(detectLangFromTags(["nb-NO"])).toBe("no");
+    expect(detectLangFromTags(["nn"])).toBe("no");
+    expect(detectLangFromTags(["iw-IL"])).toBe("he");
+    expect(detectLangFromTags(["in-ID"])).toBe("id");
+    expect(detectLangFromTags(["zh-Hans-CN"])).toBe("zh-CN");
+    expect(detectLangFromTags(["zh-cn"])).toBe("zh-CN");
+    expect(detectLangFromTags(["pt-BR"])).toBe("pt");
+  });
+
   it("falls back to English for unsupported device languages", () => {
-    expect(detectLangFromTags(["he-IL"])).toBe("en");
-    expect(detectLangFromTags(["pt-BR"])).toBe("en");
+    expect(detectLangFromTags(["ga-IE"])).toBe("en");
+    expect(detectLangFromTags(["cy"])).toBe("en");
     expect(detectLangFromTags([])).toBe("en");
   });
 
   it("prefers the first matching tag in the list", () => {
-    expect(detectLangFromTags(["he", "tr-TR", "en"])).toBe("tr");
+    expect(detectLangFromTags(["ga", "tr-TR", "en"])).toBe("tr");
   });
 });
 

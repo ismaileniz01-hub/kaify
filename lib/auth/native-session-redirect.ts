@@ -1,3 +1,4 @@
+import { NATIVE_ENTRY_COPY_JSON } from "@/lib/native/native-entry-copy-all";
 import { NextRequest, NextResponse } from "next/server";
 import { createRouteHandlerSupabase } from "@/lib/supabase/route-handler";
 import {
@@ -76,7 +77,7 @@ export async function redirectNativeSession(
   if (error) {
     return NextResponse.redirect(nativeLoginErrorUrl(request), 303);
   }
-  const html = nativeSessionHandoffHtml(tokens);
+  const html = nativeSessionHandoffHtml(tokens, NATIVE_ENTRY_COPY_JSON);
   const document = new NextResponse(html, {
     status: 200,
     headers: {

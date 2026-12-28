@@ -1,43 +1,18 @@
-import type { LangCode } from "@/lib/lang-context-types";
+import { LOCALE_PICKER_OPTIONS, type LocalePickerOption } from "@/lib/i18n/locale-picker";
 
-export type ReviewedLangOption = {
-  code: LangCode;
-  label: string;
-};
+export type ReviewedLangOption = LocalePickerOption;
 
 /**
- * Locales exposed in the language picker.
- * Only ship locales with substantial non-English coverage on product surfaces.
- * Dictionaries for other codes still ship for parity / future unlock.
- *
- * Wave 1 (UX-001): removed pt/nl/pl/ru/ko/zh-CN (~25% translated) and ja (~55%).
- * Kept TR + EN + DE/FR/ES(+variants)/IT/AR (~70%+ translated).
+ * Languages that Kaify may open in by itself. Since 2026-12-28 that is every
+ * shipped language: each one is translated in full, with a hand-written
+ * glossary for the words people see most (docs/i18n/terminology.md).
  */
-export const REVIEWED_LANG_OPTIONS: ReviewedLangOption[] = [
-  { code: "tr", label: "🇹🇷 Türkçe" },
-  { code: "en", label: "🇬🇧 English" },
-  { code: "de", label: "🇩🇪 Deutsch" },
-  { code: "fr", label: "🇫🇷 Français" },
-  { code: "es", label: "🇪🇸 Español" },
-  { code: "es-mx", label: "🇲🇽 Español (México)" },
-  { code: "es-ar", label: "🇦🇷 Español (Argentina)" },
-  { code: "it", label: "🇮🇹 Italiano" },
-  { code: "ar", label: "🇸🇦 العربية" },
-];
+export const REVIEWED_LANG_OPTIONS: readonly ReviewedLangOption[] = LOCALE_PICKER_OPTIONS;
 
 export const REVIEWED_LANG_CODES = REVIEWED_LANG_OPTIONS.map((o) => o.code);
 
-/** Locales that must pass the corpus-quality gate when listed as reviewed. */
-export const PRIORITY_QUALITY_LOCALES = [
-  "de",
-  "fr",
-  "es",
-  "it",
-  "ar",
-] as const;
-
-/** Minimum share of non-admin keys that must differ from English. */
-export const REVIEWED_LOCALE_MIN_TRANSLATED_RATIO = 0.58;
+/** Smallest share of texts that must be translated in every language. */
+export const LOCALE_MIN_TRANSLATED_RATIO = 0.95;
 
 /**
  * Public HTML is not locale-prefixed. Crawlers index English canonical URLs.

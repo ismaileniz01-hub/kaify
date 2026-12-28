@@ -755,7 +755,7 @@
   "signup.wizard.referral.title": "Got a referral code?",
   "signup.wizard.referral.subtitle": "Optional — enter a friend’s invite code for Thunder rewards.",
   "signup.wizard.referral.placeholder": "Enter code",
-  "signup.wizard.referral.hint": "You can skip this. After signup you’ll claim Thunder with Al.",
+  "signup.wizard.referral.hint": "You can skip this. After signup you’ll claim Thunder with “Claim”.",
   "signup.wizard.referral.invalid": "That referral code doesn’t look valid.",
   "signup.already_account": "Already have an account?",
   "signup.no_account": "Don't have an account?",
@@ -1015,8 +1015,8 @@
   "notif.mark_all_success": "All notifications marked as read.",
   "referral.welcome_banner": "Referral code {code} saved — sign in to apply it.",
   "referral.redeem.title": "Thunder reward unlocked",
-  "referral.redeem.body": "Your friend invited you. Tap Al to add the Thunder Kai skin to your account and equip it.",
-  "referral.redeem.claim": "Al",
+  "referral.redeem.body": "Your friend invited you. Tap Claim to add the Thunder Kai skin to your account and equip it.",
+  "referral.redeem.claim": "Claim",
   "referral.redeem.claiming": "Claiming…",
   "referral.redeem.success_title": "Thunder is yours",
   "referral.redeem.success_body": "Skin saved and equipped — show it off on Kai.",
@@ -1800,5 +1800,9 @@
   "admin.codes.line": "{discount}% off, {commission}% commission",
   "admin.codes.wallet": "Earned",
   "admin.codes.off": "Off",
-  "admin.user.no_plan": "No plan"
+  "admin.user.no_plan": "No plan",
+  "membership.cancel_title": "Cancel your plan?",
+  "chat.loading": "Loading the chat…",
+  "common.copied": "Copied!",
+  "analytics.weekly": "Time range"
 }

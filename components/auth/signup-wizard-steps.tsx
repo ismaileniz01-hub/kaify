@@ -4,12 +4,13 @@
  * The step panels of SignupWizard, split out of it (K-110). The wizard
  * keeps all state and passes it in one SignupStepProps object.
  */
-import type { Dispatch, SetStateAction } from "react";
+import { useMemo, type Dispatch, type SetStateAction } from "react";
 import { Leaf, Mail, Sparkles, User } from "lucide-react";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
 import { HealthConsentChecks } from "@/components/consent/HealthConsentChecks";
 import type { SocialProvider } from "@/lib/auth/social-email";
-import { COUNTRY_OPTIONS } from "@/lib/country-names";
+import { countryOptions } from "@/lib/country-names";
+import { useLang } from "@/lib/lang-context";
 import { maximumBirthDateForMinimumAge, meetsMinimumAge } from "@/lib/compliance/age";
 import {
   ACTIVITY_LEVELS,
@@ -114,6 +115,8 @@ export function SignupAboutStep({
   countryCode,
   setCountryCode,
 }: SignupStepProps) {
+  const { lang } = useLang();
+  const countries = useMemo(() => countryOptions(lang), [lang]);
   return (
     <div className="flex flex-col gap-4">
       <div className="signup-wizard-input-wrap">
@@ -189,7 +192,7 @@ export function SignupAboutStep({
           <option value="" className="bg-zinc-900">
             {t("signup.wizard.country_placeholder")}
           </option>
-          {COUNTRY_OPTIONS.map((country) => (
+          {countries.map((country) => (
             <option key={country.code} value={country.code} className="bg-zinc-900">
               {country.name}
             </option>

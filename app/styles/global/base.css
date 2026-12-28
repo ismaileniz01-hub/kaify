@@ -523,3 +523,8 @@ html.native-app .session-error-banner,
 html.native-app .offline-banner {
   padding-top: max(0.75rem, var(--safe-top));
 }
+
+/* A reader of another language waits for the texts instead of seeing English first (lib/i18n/lang-boot.ts). */
+html.lang-wait body {
+  visibility: hidden;
+}

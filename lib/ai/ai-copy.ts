@@ -3,6 +3,7 @@
  */
 
 import { resolveLocale } from "@/lib/i18n/dictionary";
+import { serverCopy } from "@/lib/i18n/server-copy";
 
 export type AiCopyKey =
   | "quota_text"
@@ -166,6 +167,6 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
 export function aiCopy(locale: string | null | undefined, key: AiCopyKey): string {
   const loc = resolveLocale(locale);
   const base = loc.split("-")[0] ?? loc;
-  const pack = COPY[loc] ?? COPY[base] ?? COPY.en;
-  return pack![key] ?? COPY.en![key]!;
+  const pack = COPY[loc] ?? COPY[base];
+  return pack?.[key] ?? serverCopy(loc, `ai.${key}`) ?? COPY.en![key]!;
 }

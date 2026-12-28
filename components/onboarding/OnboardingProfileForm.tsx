@@ -3,7 +3,7 @@
 import { useMemo, useState, useId } from "react";
 import { Leaf, Sparkles, ArrowRight } from "lucide-react";
 import { apiPost, ApiClientError } from "@/lib/api/client";
-import { COUNTRY_OPTIONS } from "@/lib/country-names";
+import { countryOptions } from "@/lib/country-names";
 import { useLang } from "@/lib/lang-context";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -48,6 +48,7 @@ export function OnboardingProfileForm({
   onSuccess,
 }: Props) {
   const { lang, t } = useLang();
+  const countries = useMemo(() => countryOptions(lang), [lang]);
   const idPrefix = useId();
   const errorId = `${idPrefix}-error`;
   const hintId = `${idPrefix}-hint`;
@@ -506,7 +507,7 @@ export function OnboardingProfileForm({
           <option value="" className="bg-zinc-900">
             {t("signup.wizard.country_placeholder")}
           </option>
-          {COUNTRY_OPTIONS.map((country) => (
+          {countries.map((country) => (
             <option key={country.code} value={country.code} className="bg-zinc-900">
               {country.name}
             </option>

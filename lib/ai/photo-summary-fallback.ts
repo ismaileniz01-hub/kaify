@@ -4,6 +4,7 @@ import {
   sanitizeCoachVisibleText,
 } from "@/lib/kaios/coach-retry";
 import { resolveLocale } from "@/lib/i18n/dictionary";
+import { serverCopy } from "@/lib/i18n/server-copy";
 import type { TechnicalAnalysis } from "@/lib/validations/analysis.schema";
 
 /**
@@ -26,7 +27,10 @@ export function fallbackPhotoSummaryFromAnalysis(
       if (loc === "tr") {
         return `Bu öğünde kabaca ${cal} kcal, ${protein}g protein, ${carb}g karbonhidrat ve ${fat}g yağ görünüyor.`;
       }
-      return `This plate looks like about ${cal} kcal, ${protein}g protein, ${carb}g carbs, and ${fat}g fat.`;
+      return (
+        serverCopy(locale, "photo.food", { cal, protein, carb, fat }) ??
+        `This plate looks like about ${cal} kcal, ${protein}g protein, ${carb}g carbs, and ${fat}g fat.`
+      );
     }
     const hint = analysis.ambiguity.find((item) => item.trim().length > 0);
     if (loc === "tr") {
@@ -35,8 +39,10 @@ export function fallbackPhotoSummaryFromAnalysis(
         : "Tabağı net göremedim. Daha yakın ve aydınlık bir fotoğraf dener misin?";
     }
     return hint
-      ? `I couldn't read that plate clearly (${hint}). Try a closer, brighter photo?`
-      : "I couldn't read that plate clearly. Try a closer, brighter photo?";
+      ? (serverCopy(locale, "photo.unclear_hint", { hint }) ??
+          `I couldn't read that plate clearly (${hint}). Try a closer, brighter photo?`)
+      : (serverCopy(locale, "photo.unclear") ??
+          "I couldn't read that plate clearly. Try a closer, brighter photo?");
   }
 
   const overall = Math.round(analysis.overall_score);
@@ -47,8 +53,10 @@ export function fallbackPhotoSummaryFromAnalysis(
       : `Görünen vücut bölgelerine göre genel skor ${overall}.`;
   }
   return visible
-    ? `Visible regions: ${visible}. Overall score ${overall}.`
-    : `Overall score from the visible regions is ${overall}.`;
+    ? (serverCopy(locale, "photo.body_regions", { regions: visible, overall }) ??
+        `Visible regions: ${visible}. Overall score ${overall}.`)
+    : (serverCopy(locale, "photo.body", { overall }) ??
+        `Overall score from the visible regions is ${overall}.`);
 }
 
 /** Keep a usable synthesis, else a deterministic summary from the photo numbers. */

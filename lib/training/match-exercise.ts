@@ -1,4 +1,5 @@
 import { GYM_EXERCISE_GROUPS, HOME_EXERCISE_GROUPS } from "@/lib/exercise-library";
+import { TURKISH_EXERCISE_NAMES } from "@/lib/training/turkish-names";
 
 /**
  * Alex writes exercise names as text, in the user's language or in English. This finds the entry of the
@@ -159,6 +160,7 @@ export function createExerciseMatcher(nameOf: (key: string) => string) {
       { key, words: wordsOf(nameOf(key)), isAlias: false },
       { key, words: wordsOf(key.split(".").at(-1)!.replace(/_/g, " ")), isAlias: false },
     ]),
+    ...Object.entries(TURKISH_EXERCISE_NAMES).map(([key, name]) => ({ key: `library.ex.${key}`, words: wordsOf(name), isAlias: false })),
     ...ALIASES.map(([words, key]) => ({ key: `library.ex.${key}`, words: wordsOf(words), isAlias: true })),
   ].filter(({ words }) => words.length > 0);
 
