@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "我请求立即访问 Kaify Ai。我了解，一旦服务开始，我将在法律允许的情况下失去撤销权，并且付款是最终的。",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "请先用同一邮箱登录，再选择方案。",
+  "pricing.renew.sign_in": "登录",
+  "pricing.renew.ready": "你已登录。选择方案即可续订。",
+  "pricing.cta.manage_plan": "管理方案",
+  "checkout.consent_needed": "请勾选上面的框以继续。",
+  "checkout.terms_consent": "我已阅读并同意：",
+  "checkout.one_time.title": "终身 Premium",
+  "checkout.one_time.note": "一次付款，终身 Premium。永不续费。",
+  "checkout.one_time.cta": "继续付款",
+  "checkout.trial.title": "{days} 天试用",
+  "checkout.trial.cta": "继续付款",
+  "checkout.trial.used": "试用仅限新会员。请选择一个套餐继续。"
+}

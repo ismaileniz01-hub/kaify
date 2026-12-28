@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Azonnali hozzáférést kérek a Kaify Ai-hez. Tudomásul veszem, hogy a szolgáltatás megkezdése után elveszítem elállási jogomat, ha azt a törvény lehetővé teszi, és a kifizetések egyébként véglegesek.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Először lépj be ugyanazzal az e-maillel, majd válassz csomagot.",
+  "pricing.renew.sign_in": "Belépés",
+  "pricing.renew.ready": "Beléptél. A megújításhoz válassz csomagot.",
+  "pricing.cta.manage_plan": "Csomag kezelése",
+  "checkout.consent_needed": "Kérjük, jelölje be a fenti négyzetet a folytatáshoz.",
+  "checkout.terms_consent": "Elolvastam és elfogadom:",
+  "checkout.one_time.title": "Élethosszig tartó Premium",
+  "checkout.one_time.note": "Egy fizetés, Premium egy életen át. Soha nem újul meg.",
+  "checkout.one_time.cta": "Tovább a fizetéshez",
+  "checkout.trial.title": "{days} napos próba",
+  "checkout.trial.cta": "Tovább a fizetéshez",
+  "checkout.trial.used": "A próba új tagoknak szól. A folytatáshoz válassz csomagot."
+}

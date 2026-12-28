@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "من درخواست دسترسی فوری به Kaify Ai را دارم. می دانم که به محض شروع سرویس، حق انصراف خود را در جایی که قانون اجازه می دهد از دست می دهم و در غیر این صورت پرداخت ها نهایی هستند.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "اول با همان ایمیل وارد شو، بعد پلنت را انتخاب کن.",
+  "pricing.renew.sign_in": "ورود",
+  "pricing.renew.ready": "وارد شدی. برای تمدید یک پلن انتخاب کن.",
+  "pricing.cta.manage_plan": "مدیریت طرح",
+  "checkout.consent_needed": "لطفاً برای ادامه، کادر بالا را علامت بزنید.",
+  "checkout.terms_consent": "خوانده ام و موافقم:",
+  "checkout.one_time.title": "Premium مادام‌العمر",
+  "checkout.one_time.note": "یک پرداخت، Premium برای همیشه. هرگز تمدید نمی‌شود.",
+  "checkout.one_time.cta": "ادامه به پرداخت",
+  "checkout.trial.title": "دوره آزمایشی {days} روزه",
+  "checkout.trial.cta": "ادامه به پرداخت",
+  "checkout.trial.used": "دوره آزمایشی برای اعضای جدید است. برای ادامه یک طرح انتخاب کنید."
+}

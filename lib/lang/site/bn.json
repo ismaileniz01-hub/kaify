@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "আমি কাইফাই আইতে অবিলম্বে অ্যাক্সেসের জন্য জিজ্ঞাসা করি। আমি বুঝি যে একবার পরিষেবা শুরু হলে আমি আমার প্রত্যাহারের অধিকার হারাবো যেখানে আইন অনুমতি দেয়, এবং অর্থপ্রদানগুলি অন্যথায় চূড়ান্ত।",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "আগে একই ইমেলে সাইন ইন করো, তারপর প্ল্যান বেছে নাও।",
+  "pricing.renew.sign_in": "সাইন ইন করো",
+  "pricing.renew.ready": "তুমি সাইন ইন করেছ। রিনিউ করতে একটি প্ল্যান বেছে নাও।",
+  "pricing.cta.manage_plan": "প্ল্যান পরিচালনা করুন",
+  "checkout.consent_needed": "চালিয়ে যেতে উপরের বাক্সে টিক দিন।",
+  "checkout.terms_consent": "আমি পড়েছি এবং এতে সম্মত:",
+  "checkout.one_time.title": "আজীবন Premium",
+  "checkout.one_time.note": "একবার পেমেন্ট, আজীবন Premium। এটি কখনও নবায়ন হয় না।",
+  "checkout.one_time.cta": "পেমেন্টে যান",
+  "checkout.trial.title": "{days} দিনের ট্রায়াল",
+  "checkout.trial.cta": "পেমেন্টে যান",
+  "checkout.trial.used": "ট্রায়াল নতুন সদস্যদের জন্য। চালিয়ে যেতে একটি প্ল্যান বেছে নিন।"
+}

@@ -5,7 +5,11 @@ import { TERMS_DOCUMENT_TR } from "@/lib/legal/documents/terms-tr";
 import { COOKIES_DOCUMENT_TR } from "@/lib/legal/documents/cookies-tr";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import { LOCALE_PICKER_OPTIONS } from "@/lib/i18n/locale-picker";
-import { LOCALE_MIN_TRANSLATED_RATIO, REVIEWED_LANG_CODES } from "@/lib/i18n/reviewed-locales";
+import {
+  LOCALE_MIN_TRANSLATED_RATIO,
+  REVIEWED_LANG_CODES,
+  REVIEWED_LOCALE_MIN_TRANSLATED_RATIO,
+} from "@/lib/i18n/reviewed-locales";
 
 const LANG_DIR = join(process.cwd(), "lib", "lang");
 
@@ -24,7 +28,7 @@ function placeholders(value: string): string[] {
 }
 
 const NAMES =
-  /\b(Kaify Ai|Kaify AI|Kaify|Kai|Alex|Maya|Leo|Thunder|Freezies?|Creem|Google|Apple|Android|iOS|Premium|Essential|Pro)\b/g;
+  /\b(Kaify Ai|Kaify AI|Kaify|Kai|Alex|Maya|Leo|Thunder|Freezies?|Creem|Anthropic|Gemini|Supabase|Railway|Google|Apple|Android|iOS|Premium|Essential|Pro)\b/g;
 
 /** Exercise names, gym words and brand names are English in every language. */
 function staysEnglish(key: string, value: string): boolean {
@@ -74,12 +78,11 @@ describe("EN/TR localization quality", () => {
 
   it("uses the canonical Market label in Turkish navigation", () => {
     expect(tr["nav.market"]).toBe("Market");
-    expect(tr["welcome.market"]).toBe("Market");
     expect(tr["market.title"]).toBe("Market");
   });
 
   it("keeps banned Turkish terminology pairs out of product copy", () => {
-    const navShopKeys = ["nav.market", "welcome.market", "market.title"];
+    const navShopKeys = ["nav.market", "market.title"];
     for (const key of navShopKeys) {
       expect(tr[key]).not.toMatch(/\bpazar\b/i);
     }
@@ -90,7 +93,6 @@ describe("EN/TR localization quality", () => {
     expect(tr["common.retry"]).toBe("Tekrar dene");
     expect(tr["offline.retry"]).toMatch(/dene/i);
     expect(tr["signup.wizard.continue"]).toMatch(/^Devam/);
-    expect(tr["landing.waitlist.join"]).toBe("Katıl");
     expect(tr["login.otp.a11y_group"]).toContain("giriş");
   });
 
@@ -105,29 +107,34 @@ describe("EN/TR localization quality", () => {
     }
   });
 
-  it("has real Turkish copy for critical public surfaces", () => {
-    const keys = Object.keys(en).filter(
-      (key) =>
-        key.startsWith("landing.hero.") ||
-        key.startsWith("landing.about.") ||
-        key.startsWith("landing.features.") ||
-        key.startsWith("landing.streak.") ||
-        key.startsWith("landing.leaderboard.") ||
-        key.startsWith("pricing.hero.") ||
-        key.startsWith("pricing.final."),
+  it.each(["site", "help"])("the public pages (%s) are complete in Turkish", (pack) => {
+    const source = readLocale(`${pack}/en`);
+    const turkish = readLocale(`${pack}/tr`);
+    expect(Object.keys(source).length).toBeGreaterThan(150);
+    expect(Object.keys(turkish).sort()).toEqual(Object.keys(source).sort());
+    expect(untranslatedKeys(source, turkish)).toEqual([]);
+    const broken = Object.keys(source).filter(
+      (key) => placeholders(source[key]!).join() !== placeholders(turkish[key]!).join(),
     );
-    const allowedSame = new Set(["landing.leaderboard.country.turkey"]);
-    const untranslated = keys.filter(
-      (key) => !allowedSame.has(key) && tr[key] === en[key],
-    );
-    expect(untranslated).toEqual([]);
+    expect(broken).toEqual([]);
   });
 
-  it("offers every dictionary in the picker and to the device language", () => {
+  it.each(["site", "help"])("no language has a text of the public pages (%s) that English lacks", (pack) => {
+    const source = readLocale(`${pack}/en`);
+    for (const code of SUPPORTED_LOCALES) {
+      const texts = readLocale(`${pack}/${code}`);
+      expect(Object.keys(texts).filter((key) => !(key in source)), code).toEqual([]);
+      expect(
+        Object.keys(texts).filter((key) => placeholders(source[key]!).join() !== placeholders(texts[key]!).join()),
+        code,
+      ).toEqual([]);
+    }
+  });
+
+  it("offers every dictionary in the picker", () => {
     const source = readFileSync(join(process.cwd(), "lib", "lang-context.tsx"), "utf8");
     expect(source).toContain("LOCALE_PICKER_OPTIONS");
     expect(LOCALE_PICKER_OPTIONS.map((option) => option.code)).toEqual([...SUPPORTED_LOCALES]);
-    expect(REVIEWED_LANG_CODES).toEqual([...SUPPORTED_LOCALES]);
     expect(readdirSync(LANG_DIR).filter((f) => f.endsWith(".json")).sort()).toEqual(
       SUPPORTED_LOCALES.map((code) => `${code}.json`).sort(),
     );
@@ -137,13 +144,33 @@ describe("EN/TR localization quality", () => {
     }
   });
 
-  it.each(SUPPORTED_LOCALES.filter((code) => code !== "en"))("%s is translated in full", (code) => {
-    const dict = readLocale(code);
-    expect(Object.keys(dict).sort()).toEqual(Object.keys(en).sort());
-    const open = untranslatedKeys(en, dict);
-    const share = 1 - open.length / Object.keys(en).length;
-    expect(share, `${code}: ${open.slice(0, 20).join(", ")}`).toBeGreaterThanOrEqual(LOCALE_MIN_TRANSLATED_RATIO);
+  /** Share of translated texts; the admin panel is only read by us. */
+  function translatedShare(code: string): number {
+    const texts = Object.fromEntries(Object.entries(en).filter(([key]) => !key.startsWith("admin.")));
+    return 1 - untranslatedKeys(texts, readLocale(code)).length / Object.keys(texts).length;
+  }
+
+  it("Turkish is translated in full, apart from words both languages share", () => {
+    expect(translatedShare("tr")).toBeGreaterThan(0.98);
   });
+
+  it.each(REVIEWED_LANG_CODES.filter((code) => code !== "en"))("%s may open by itself", (code) => {
+    expect(translatedShare(code)).toBeGreaterThanOrEqual(REVIEWED_LOCALE_MIN_TRANSLATED_RATIO);
+  });
+
+  it("a language that has been translated opens by itself", () => {
+    const done = SUPPORTED_LOCALES.filter(
+      (code) =>
+        translatedShare(code) >= LOCALE_MIN_TRANSLATED_RATIO &&
+        ["site", "help"].every((pack) => Object.keys(readLocale(`${pack}/${code}`)).length > 150),
+    );
+    expect(done).toContain("tr");
+    expect(done.filter((code) => !(REVIEWED_LANG_CODES as readonly string[]).includes(code))).toEqual([]);
+  });
+
+  // The translation step that follows the relaunch of 2026-12-29; the public
+  // site and the help centre say so until then (site.faq.8.a, help.start.5.a).
+  it.todo(`every language reaches ${LOCALE_MIN_TRANSLATED_RATIO * 100} %`);
 
   it("shows exercises by their English names in every language", () => {
     const names = Object.keys(en).filter((key) => key.startsWith("library.ex."));

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import {
   detectLangFromTags,
   isPlaceholderCopy,
@@ -14,13 +15,14 @@ describe("detectLangFromTags", () => {
   });
 
   it("knows the tags phones use for Norwegian, Hebrew, Indonesian and Chinese", () => {
-    expect(detectLangFromTags(["nb-NO"])).toBe("no");
-    expect(detectLangFromTags(["nn"])).toBe("no");
-    expect(detectLangFromTags(["iw-IL"])).toBe("he");
-    expect(detectLangFromTags(["in-ID"])).toBe("id");
-    expect(detectLangFromTags(["zh-Hans-CN"])).toBe("zh-CN");
-    expect(detectLangFromTags(["zh-cn"])).toBe("zh-CN");
-    expect(detectLangFromTags(["pt-BR"])).toBe("pt");
+    const find = (tag: string) => detectLangFromTags([tag], SUPPORTED_LOCALES);
+    expect(find("nb-NO")).toBe("no");
+    expect(find("nn")).toBe("no");
+    expect(find("iw-IL")).toBe("he");
+    expect(find("in-ID")).toBe("id");
+    expect(find("zh-Hans-CN")).toBe("zh-CN");
+    expect(find("zh-cn")).toBe("zh-CN");
+    expect(find("pt-BR")).toBe("pt");
   });
 
   it("falls back to English for unsupported device languages", () => {

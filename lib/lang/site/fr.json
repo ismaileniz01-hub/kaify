@@ -1,0 +1,18 @@
+{
+  "pricing.withdrawal_consent": "Je demande un accès immédiat à Kaify Ai. Je comprends qu'une fois le service démarré, je perds mon droit de rétractation là où la loi le permet, et que par ailleurs les paiements sont définitifs.",
+  "pricing.checkout.activated": "Abonnement activé",
+  "pricing.checkout.return_hint": "Retournez sur Kaify Ai et connectez-vous avec l’adresse e-mail que vous avez utilisée ici.",
+  "pricing.checkout.open_app": "Ouvrez l'application Kaify Ai",
+  "pricing.renew.sign_in_first": "Connecte-toi d'abord avec le même e-mail, puis choisis ta formule.",
+  "pricing.renew.sign_in": "Se connecter",
+  "pricing.renew.ready": "Tu es connecté. Choisis une formule pour renouveler.",
+  "pricing.cta.manage_plan": "Gérer le forfait",
+  "checkout.consent_needed": "Veuillez cocher la case ci-dessus pour continuer.",
+  "checkout.terms_consent": "J'ai lu et j'accepte :",
+  "checkout.one_time.title": "Premium à vie",
+  "checkout.one_time.note": "Un seul paiement, Premium à vie. Jamais renouvelé.",
+  "checkout.one_time.cta": "Continuer vers le paiement",
+  "checkout.trial.title": "Essai de {days} jours",
+  "checkout.trial.cta": "Continuer vers le paiement",
+  "checkout.trial.used": "L'essai est réservé aux nouveaux membres. Choisissez une formule pour continuer."
+}

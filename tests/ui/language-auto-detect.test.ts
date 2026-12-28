@@ -1,7 +1,7 @@
 /**
- * K-076: dictionaries used to be 70-76% English, so the device language could
- * not pick them. Since 2026-12-28 every shipped language is translated in full
- * and the app opens in the language of the device; placeholders must survive.
+ * K-076: most dictionaries are still largely English, yet a matching browser
+ * language selected them automatically. Only the reviewed languages open by
+ * themselves; the others are a choice in the picker. Placeholders must survive.
  */
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -14,13 +14,12 @@ const read = (code: string) =>
   JSON.parse(readFileSync(join(LANG_DIR, `${code}.json`), "utf8")) as Record<string, string>;
 
 describe("automatic language selection (K-076)", () => {
-  it("opens in the first device language that Kaify ships", () => {
-    expect(detectLangFromNavigator(["pl-PL"])).toBe("pl");
-    expect(detectLangFromNavigator(["xx-XX", "he-IL", "de-DE"])).toBe("he");
+  it("opens in the first device language that has been reviewed", () => {
+    expect(detectLangFromNavigator(["pl-PL"])).toBe("en");
+    expect(detectLangFromNavigator(["xx-XX", "he-IL", "de-DE"])).toBe("de");
     expect(detectLangFromNavigator(["tr-TR"])).toBe("tr");
     expect(detectLangFromNavigator(["ga-IE"])).toBe("en");
     for (const code of REVIEWED_LANG_CODES) expect(detectLangFromNavigator([code])).toBe(code);
-    expect(REVIEWED_LANG_CODES).toHaveLength(readdirSync(LANG_DIR).filter((f) => f.endsWith(".json")).length);
   });
 });
 

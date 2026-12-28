@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Prosim za takojšen dostop do Kaify Ai. Razumem, da ko se storitev začne, izgubim pravico do odstopa od pogodbe, kjer to dovoljuje zakon, in da so sicer plačila dokončna.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Najprej se prijavi z istim e-naslovom, nato izberi paket.",
+  "pricing.renew.sign_in": "Prijava",
+  "pricing.renew.ready": "Prijava je uspela. Izberi paket za podaljšanje.",
+  "pricing.cta.manage_plan": "Upravljaj paket",
+  "checkout.consent_needed": "Za nadaljevanje označite zgornje polje.",
+  "checkout.terms_consent": "Prebral sem in se strinjam z:",
+  "checkout.one_time.title": "Doživljenjski Premium",
+  "checkout.one_time.note": "Eno plačilo, Premium za vedno. Nikoli se ne podaljša.",
+  "checkout.one_time.cta": "Nadaljuj na plačilo",
+  "checkout.trial.title": "{days}-dnevni preizkus",
+  "checkout.trial.cta": "Nadaljuj na plačilo",
+  "checkout.trial.used": "Preizkus je za nove člane. Za nadaljevanje izberite paket."
+}

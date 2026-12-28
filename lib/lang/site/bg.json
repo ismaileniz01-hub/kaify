@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Моля за незабавен достъп до Kaify Ai. Разбирам, че след като услугата стартира, губя правото си на отказ, когато законът го позволява, и че иначе плащанията са окончателни.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Първо влез със същия имейл, после избери план.",
+  "pricing.renew.sign_in": "Вход",
+  "pricing.renew.ready": "Влезе в профила си. Избери план, за да подновиш.",
+  "pricing.cta.manage_plan": "Управление на плана",
+  "checkout.consent_needed": "Моля, поставете отметка в квадратчето по-горе, за да продължите.",
+  "checkout.terms_consent": "Прочетох и съм съгласен с:",
+  "checkout.one_time.title": "Доживотен Premium",
+  "checkout.one_time.note": "Едно плащане, Premium завинаги. Никога не се подновява.",
+  "checkout.one_time.cta": "Към плащането",
+  "checkout.trial.title": "Пробен период от {days} дни",
+  "checkout.trial.cta": "Към плащането",
+  "checkout.trial.used": "Пробният период е за нови членове. Изберете план, за да продължите."
+}

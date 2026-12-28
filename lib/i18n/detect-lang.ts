@@ -14,7 +14,7 @@ export function normalizeLangTag(raw: string): string {
 }
 
 /**
- * Map device / Accept-Language tags onto shipped languages.
+ * Map device / Accept-Language tags onto the languages Kaify opens in by itself.
  * Stored user choice is applied separately and always wins.
  */
 export function detectLangFromTags(
@@ -38,9 +38,8 @@ export function detectLangFromTags(
 }
 
 /**
- * The first language of the device that Kaify speaks. Every shipped language
- * is translated in full (tests/compliance/i18n-quality.test.ts), so all of
- * them may be picked without asking.
+ * The first language of the device that is translated well enough to be picked
+ * without asking (K-076). The others stay a choice in the picker.
  */
 export function detectLangFromNavigator(
   languages?: readonly string[],

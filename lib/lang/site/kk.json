@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Мен Kaify Ai-ге дереу қол жеткізуді сұраймын. Мен қызмет басталғаннан кейін мен заң рұқсат еткен жағдайда қайтарып алу құқығымды жоғалтамын және төлемдер басқаша түпкілікті болатынын түсінемін.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Алдымен сол поштамен кір, содан кейін жоспарыңды таңда.",
+  "pricing.renew.sign_in": "Кіру",
+  "pricing.renew.ready": "Аккаунтқа кірдің. Жаңарту үшін жоспар таңда.",
+  "pricing.cta.manage_plan": "Тарифті басқару",
+  "checkout.consent_needed": "Жалғастыру үшін жоғарыдағы құсбелгіні қойыңыз.",
+  "checkout.terms_consent": "Мен оқыдым және келісемін:",
+  "checkout.one_time.title": "Өмірлік Premium",
+  "checkout.one_time.note": "Бір төлем — Premium өмір бойы. Ешқашан ұзартылмайды.",
+  "checkout.one_time.cta": "Төлемге өту",
+  "checkout.trial.title": "{days} күндік сынақ",
+  "checkout.trial.cta": "Төлемге өту",
+  "checkout.trial.used": "Сынақ жаңа мүшелерге арналған. Жалғастыру үшін жоспар таңдаңыз."
+}

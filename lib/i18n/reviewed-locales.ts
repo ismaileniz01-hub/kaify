@@ -3,16 +3,24 @@ import { LOCALE_PICKER_OPTIONS, type LocalePickerOption } from "@/lib/i18n/local
 export type ReviewedLangOption = LocalePickerOption;
 
 /**
- * Languages that Kaify may open in by itself. Since 2026-12-28 that is every
- * shipped language: each one is translated in full, with a hand-written
- * glossary for the words people see most (docs/i18n/terminology.md).
+ * Languages that Kaify opens in by itself. All others can be picked by hand,
+ * and the coaches answer in each of them, but most of their screens are still
+ * in English, so nobody should land there unasked. A language joins this list
+ * once it reaches LOCALE_MIN_TRANSLATED_RATIO (tests/compliance/i18n-quality).
  */
-export const REVIEWED_LANG_OPTIONS: readonly ReviewedLangOption[] = LOCALE_PICKER_OPTIONS;
+const REVIEWED: readonly string[] = ["tr", "en", "de", "fr", "es", "es-mx", "es-ar", "it", "ar"];
+
+export const REVIEWED_LANG_OPTIONS: readonly ReviewedLangOption[] = LOCALE_PICKER_OPTIONS.filter(
+  (option) => REVIEWED.includes(option.code),
+);
 
 export const REVIEWED_LANG_CODES = REVIEWED_LANG_OPTIONS.map((o) => o.code);
 
-/** Smallest share of texts that must be translated in every language. */
+/** The goal for every language: the share of texts that are translated. */
 export const LOCALE_MIN_TRANSLATED_RATIO = 0.95;
+
+/** What the languages above may not fall below on the way there (without the admin panel). */
+export const REVIEWED_LOCALE_MIN_TRANSLATED_RATIO = 0.6;
 
 /**
  * Public HTML is not locale-prefixed. Crawlers index English canonical URLs.

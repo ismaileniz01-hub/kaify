@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Cer acces imediat la Kaify Ai. Înțeleg că, odată cu începerea serviciului, îmi pierd dreptul de retragere acolo unde legea permite acest lucru și că, altfel, plățile sunt definitive.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Conectează-te mai întâi cu același e-mail, apoi alege planul.",
+  "pricing.renew.sign_in": "Conectează-te",
+  "pricing.renew.ready": "Te-ai conectat. Alege un plan pentru reînnoire.",
+  "pricing.cta.manage_plan": "Gestionează abonamentul",
+  "checkout.consent_needed": "Vă rugăm să bifați caseta de mai sus pentru a continua.",
+  "checkout.terms_consent": "Am citit și sunt de acord cu:",
+  "checkout.one_time.title": "Premium pe viață",
+  "checkout.one_time.note": "O singură plată, Premium pe viață. Nu se reînnoiește niciodată.",
+  "checkout.one_time.cta": "Continuă spre plată",
+  "checkout.trial.title": "Probă de {days} zile",
+  "checkout.trial.cta": "Continuă spre plată",
+  "checkout.trial.used": "Proba este pentru membrii noi. Alege un plan pentru a continua."
+}

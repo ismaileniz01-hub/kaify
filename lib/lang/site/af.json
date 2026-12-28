@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "Ek vra vir onmiddellike toegang tot Kaify Ai. Ek verstaan ​​dat sodra die diens begin ek my onttrekkingsreg verloor waar die wet dit toelaat, en dat betalings andersins finaal is.",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "Meld eers met dieselfde e-pos aan. Kies dan jou plan.",
+  "pricing.renew.sign_in": "Meld aan",
+  "pricing.renew.ready": "Jy is aangemeld. Kies 'n plan om te hernu.",
+  "pricing.cta.manage_plan": "Bestuur plan",
+  "checkout.consent_needed": "Merk asseblief die blokkie hierbo om voort te gaan.",
+  "checkout.terms_consent": "Ek het gelees en stem in tot:",
+  "checkout.one_time.title": "Lewenslange Premium",
+  "checkout.one_time.note": "Een betaling, Premium vir die lewe. Dit hernu nooit nie.",
+  "checkout.one_time.cta": "Gaan voort na betaling",
+  "checkout.trial.title": "{days}-dag-proeftydperk",
+  "checkout.trial.cta": "Gaan voort na betaling",
+  "checkout.trial.used": "Die proeftydperk is vir nuwe lede. Kies 'n plan om voort te gaan."
+}

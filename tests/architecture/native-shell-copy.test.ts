@@ -65,7 +65,7 @@ describe("native shell copy follows the device language (K-113)", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("every language has every sentence of the sign-in screen", () => {
+  it("shows every sentence of the sign-in screen in every language, else in English", () => {
     const shape = (value: unknown): unknown =>
       value && typeof value === "object"
         ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]).sort())
@@ -73,7 +73,6 @@ describe("native shell copy follows the device language (K-113)", () => {
     const want = shape(nativeLoginCopy("en"));
     for (const code of SUPPORTED_LOCALES) {
       expect(shape(nativeLoginCopy(code)), code).toEqual(want);
-      if (code !== "en") expect(nativeLoginCopy(code).checkEmail, code).not.toBe(nativeLoginCopy("en").checkEmail);
     }
   });
 
@@ -93,9 +92,10 @@ describe("native shell copy follows the device language (K-113)", () => {
 describe("native handoff page language (K-113)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it("has the words of the handoff page in every language", () => {
+  it("has all words of the handoff page in each language it ships", () => {
     const all = JSON.parse(NATIVE_ENTRY_COPY_JSON) as Record<string, Record<string, string>>;
-    expect(Object.keys(all).sort()).toEqual([...SUPPORTED_LOCALES].sort());
+    expect(Object.keys(all)).toEqual(expect.arrayContaining(["en", "tr"]));
+    expect(Object.keys(all).filter((code) => !(SUPPORTED_LOCALES as readonly string[]).includes(code))).toEqual([]);
     for (const copy of Object.values(all)) {
       expect(Object.keys(copy).sort()).toEqual(["back", "opening", "retry", "sessionMissing"]);
       for (const text of Object.values(copy)) expect(text.trim()).not.toBe("");
@@ -143,5 +143,6 @@ describe("native handoff page language (K-113)", () => {
       retry: "Tekrar dene",
       back: "Girişe dön",
     });
+    expect(runBoot("xx-XX").retry).toBe("Try again");
   });
 });

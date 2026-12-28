@@ -1,0 +1,17 @@
+{
+  "pricing.withdrawal_consent": "मैं कैफी ऐ तक तत्काल पहुंच की मांग करता हूं। मैं समझता हूं कि एक बार सेवा शुरू हो जाने पर मैं निकासी का अपना अधिकार खो देता हूं, जहां कानून इसकी अनुमति देता है, और अन्यथा भुगतान अंतिम होता है।",
+  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
+  "pricing.checkout.open_app": "Open Kaify Ai app",
+  "pricing.renew.sign_in_first": "पहले उसी ईमेल से साइन इन करो, फिर अपना प्लान चुनो।",
+  "pricing.renew.sign_in": "साइन इन करें",
+  "pricing.renew.ready": "तुम साइन इन हो। रिन्यू करने के लिए प्लान चुनो।",
+  "pricing.cta.manage_plan": "प्लान प्रबंधित करें",
+  "checkout.consent_needed": "जारी रखने के लिए कृपया ऊपर दिए गए बॉक्स पर टिक करें।",
+  "checkout.terms_consent": "मैंने पढ़ा है और इससे सहमत हूं:",
+  "checkout.one_time.title": "आजीवन Premium",
+  "checkout.one_time.note": "एक भुगतान, जीवनभर Premium। यह कभी नवीनीकृत नहीं होता।",
+  "checkout.one_time.cta": "भुगतान पर जाएँ",
+  "checkout.trial.title": "{days} दिन का ट्रायल",
+  "checkout.trial.cta": "भुगतान पर जाएँ",
+  "checkout.trial.used": "ट्रायल नए सदस्यों के लिए है। जारी रखने के लिए कोई प्लान चुनें।"
+}
