@@ -328,7 +328,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 }
                 streaming={isStreamingText}
                 typeIn={isCoach && Boolean(msg.fresh)}
-                metaSpace={inlineMeta}
+                metaSpace={inlineMeta ? msg.time : undefined}
               />
               <div
                 className={

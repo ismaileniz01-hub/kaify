@@ -212,6 +212,23 @@ describe("support (admin side)", () => {
     expect(list[0]).toMatchObject({ waiting: true, topic: "app", client: "Android · Kaify" });
   });
 
+  it("answers Premium members first, as the pricing page says", async () => {
+    const row = (id: string, updated_at: string, last_sender = "user") => ({
+      id, user_id: id, user_name: id, subject: "app · Android · Kaify", status: "open", updated_at, last_message: "x", last_sender,
+    });
+    db.queue("rpc:admin_list_support_inbox", {
+      data: [row("p-answered", "2026-12-06", "admin"), row("p-new", "2026-12-05"), row("p-old", "2026-12-04"), row("essential", "2026-12-01")],
+      error: null,
+    });
+    db.queue("profiles:select", (call) => {
+      expect(filterValue(call, "eq", "tier")).toBe("premium_max");
+      return { data: [{ id: "p-new" }, { id: "p-old" }, { id: "p-answered" }], error: null };
+    });
+    const list = await listAdminSupportTickets();
+    expect(list.map((x) => x.id)).toEqual(["p-old", "p-new", "essential", "p-answered"]);
+    expect(list.map((x) => x.premium)).toEqual([true, true, false, true]);
+  });
+
   it("asks who wrote last itself while the database function does not say it", async () => {
     db.queue("rpc:admin_list_support_inbox", {
       data: [{ id: "t1", user_id: "u1", user_name: "A", subject: "S", status: "open", updated_at: "x", last_message: "m" }],

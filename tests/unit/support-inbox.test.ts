@@ -135,6 +135,7 @@ describe("support inbox", () => {
   });
 
   it("uses the inbox RPC when it is available", async () => {
+    from.mockImplementation(() => thenable({ data: [], error: null }));
     rpc.mockResolvedValue({
       data: [
         {
@@ -155,7 +156,8 @@ describe("support inbox", () => {
     expect(tickets).toHaveLength(1);
     expect(tickets[0]?.userName).toBe("Ayşe");
     expect(tickets[0]?.lastMessage).toBe("Uygulama açılmıyor");
-    expect(from).not.toHaveBeenCalled();
+    // Only who is on Premium is asked for on top, never the messages one by one.
+    expect(from.mock.calls.map(([table]) => table)).toEqual(["profiles"]);
   });
 
   it("still lists tickets when last-message lookup fails", async () => {

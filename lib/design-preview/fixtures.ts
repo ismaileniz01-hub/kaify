@@ -5,7 +5,7 @@
  * server.
  */
 import { resolveTodayJob } from "@/lib/activation/today-job";
-import { PREVIEW_CHATS, PREVIEW_INBOX } from "./fixtures-chat";
+import { previewChats, previewInbox, previewTeam, type PreviewLang } from "./fixtures-chat";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import type { ProfileDTO, UsageStatusDTO } from "@/lib/types/domain.types";
 import type { SessionDevicesDTO } from "@/lib/services/session-devices.service";
@@ -52,7 +52,6 @@ export const PREVIEW_PROFILE: ProfileDTO = {
   billingCycle: "monthly",
   referralCode: "DENIZ7",
   referredByCode: null,
-  teamChatUnlocked: true,
   healthNotes: { allergies: "Fıstık", healthConditions: "Sol dizde eski sakatlık", dislikedFoods: "" },
   trainingSetup: {
     trainingHistory: "1_3y",
@@ -224,13 +223,14 @@ const usageNode = (used: number, limit: number, days: number) => ({
   resetsAt: new Date(Date.now() + days * 86_400_000).toISOString(),
 });
 
+/** The Pro plan's allowances: 25M tokens a month, 3 meal photos a day, 2 body photos a week. */
 const PREVIEW_USAGE: UsageStatusDTO = {
   tier: "pro",
-  textWeek: usageNode(84_000, 250_000, 3),
-  textTokens: usageNode(410_000, 1_000_000, 17),
+  textWeek: usageNode(2_100_000, 6_250_000, 3),
+  textTokens: usageNode(9_400_000, 25_000_000, 17),
   textDay: null,
-  mayaPhoto: usageNode(38, 90, 17),
-  leoPhoto: usageNode(3, 10, 17),
+  mayaPhoto: usageNode(1, 3, 1),
+  leoPhoto: usageNode(1, 2, 3),
 };
 
 const PREVIEW_DEVICES: SessionDevicesDTO = {
@@ -252,14 +252,13 @@ const PREVIEW_SUPPORT: SupportTicketDTO = {
   ],
 };
 
-export const PREVIEW_GET: Record<string, unknown> = {
+const PREVIEW_GET: Record<string, unknown> = {
   "/api/session": PREVIEW_SESSION,
   "/api/profile": PREVIEW_PROFILE,
   "/api/home": PREVIEW_HOME,
   "/api/analytics": PREVIEW_ANALYTICS,
   "/api/gems": PREVIEW_SESSION.gems,
   "/api/kai": PREVIEW_SESSION.kai,
-  "/api/messages": PREVIEW_INBOX,
   "/api/market": { items: [], activeAura: "none", ownedIds: ["blue"], ownedIcons: ["alex"] },
   "/api/market/chest": {
     canClaim: false,
@@ -336,5 +335,34 @@ export const PREVIEW_GET: Record<string, unknown> = {
       available: true,
     },
   },
-  ...Object.fromEntries(Object.entries(PREVIEW_CHATS).map(([id, rows]) => [`/api/chat/${id}`, rows])),
 };
+
+/** One plain English line, so the picture of the English home screen has no Turkish in it. */
+const EN_MOTIVATION = "Small steps count when you take them every day.";
+
+/**
+ * The samples in the reader's language. Two switches in localStorage show the
+ * other states: `kaify-preview-tier` (a plan's name) and `kaify-preview-team`
+ * ("empty" or "open").
+ */
+export function previewGet(lang: PreviewLang, tier: string | null, team: string | null): Record<string, unknown> {
+  const profile = {
+    ...PREVIEW_PROFILE,
+    locale: lang,
+    tier: (tier ?? PREVIEW_PROFILE.tier) as ProfileDTO["tier"],
+    healthNotes:
+      lang === "tr"
+        ? PREVIEW_PROFILE.healthNotes
+        : { allergies: "Peanuts", healthConditions: "Old injury, left knee", dislikedFoods: "" },
+  };
+  const home = lang === "tr" ? PREVIEW_HOME : { ...PREVIEW_HOME, motivation: EN_MOTIVATION };
+  return {
+    ...PREVIEW_GET,
+    "/api/profile": profile,
+    "/api/home": home,
+    "/api/session": { ...PREVIEW_SESSION, profile, home },
+    "/api/messages": previewInbox(lang),
+    "/api/chat/team": previewTeam(lang, team),
+    ...Object.fromEntries(Object.entries(previewChats(lang)).map(([id, rows]) => [`/api/chat/${id}`, rows])),
+  };
+}

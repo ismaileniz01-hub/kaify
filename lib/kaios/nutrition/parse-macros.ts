@@ -122,13 +122,28 @@ export function fillMissingCarbsFat(
 }
 
 /**
+ * "You have 555 kcal and 34 g of protein left" is what the day still has room
+ * for, not a meal. Those sentences are left out before the numbers are read;
+ * otherwise the chat drew a meal card and offered to save it.
+ */
+const STILL_LEFT =
+  /\b(?:left|remaining|remains?|still have|to go)\b|kald[ıi]|kalan|kalıyor|hakkın|übrig|te (?:quedan?|restan?)|\breste(?:nt)?\b|restam|restano|rimang|nog over|został|pozosta|остал|остает|залиши|zbýv|zostáv|preosta|残り|남았|남은|剩|متبق|बाकी|bersisa|tersisa|còn lại|เหลือ/i;
+
+function withoutRemaining(text: string): string {
+  return text
+    .split(/(?<=[.!?。！？])\s+|\n+/)
+    .filter((sentence) => !(/\d/.test(sentence) && STILL_LEFT.test(sentence)))
+    .join("\n");
+}
+
+/**
  * Parse calories / protein / carbs / fat from a Maya-style macro breakdown.
  * Requires calories + protein at minimum; carbs/fat may be estimated from remainder.
  */
 export function extractMealMacrosFromCoachText(
   text: string,
 ): ParsedMealMacros | null {
-  const src = text.normalize("NFC");
+  const src = withoutRemaining(text.normalize("NFC"));
   const fromTotal = extractFromTotalsLine(src);
 
   const calories =

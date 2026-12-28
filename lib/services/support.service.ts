@@ -213,6 +213,8 @@ export type AdminSupportTicketSummary = {
   lastMessage: string;
   /** Open and not answered yet; also when it is unknown who wrote last. */
   waiting: boolean;
+  /** On the plan that promises the first answer. */
+  premium: boolean;
 };
 
 type AdminTicketRow = {
@@ -242,12 +244,17 @@ function toAdminSummary(
     updatedAt: row.updated_at,
     lastMessage: last?.body ?? "",
     waiting: status === "open" && last?.sender !== "admin",
+    premium: false,
   };
 }
 
-/** Who waits comes first, the longest wait on top; closed talks come last. */
+/**
+ * Who waits comes first: Premium members, as the pricing page promises, then
+ * everyone else, each with the longest wait on top. Closed talks come last.
+ */
 function byUrgency(a: AdminSupportTicketSummary, b: AdminSupportTicketSummary): number {
-  const rank = (t: AdminSupportTicketSummary) => (t.waiting ? 0 : t.status === "open" ? 1 : 2);
+  const rank = (t: AdminSupportTicketSummary) =>
+    t.waiting ? (t.premium ? 0 : 1) : t.status === "open" ? 2 : 3;
   if (rank(a) !== rank(b)) return rank(a) - rank(b);
   return a.waiting ? a.updatedAt.localeCompare(b.updatedAt) : b.updatedAt.localeCompare(a.updatedAt);
 }
@@ -345,7 +352,25 @@ async function listAdminSupportTicketsViaTables(): Promise<AdminSupportTicketSum
   return source.map((t) => toAdminSummary(t, nameByUser.get(t.user_id), lastByTicket.get(t.id)));
 }
 
+async function markPremium(
+  tickets: AdminSupportTicketSummary[],
+): Promise<AdminSupportTicketSummary[]> {
+  if (tickets.length === 0) return tickets;
+  const { data, error } = await supportDb()
+    .from("profiles")
+    .select("id")
+    .eq("tier", "premium_max")
+    .in("id", [...new Set(tickets.map((ticket) => ticket.userId))]);
+  if (error) logSupportQueryError("list premium members failed", error);
+  const premium = new Set((data ?? []).map((row) => row.id));
+  return tickets.map((ticket) => ({ ...ticket, premium: premium.has(ticket.userId) }));
+}
+
 export async function listAdminSupportTickets(): Promise<AdminSupportTicketSummary[]> {
+  return (await markPremium(await loadInbox())).sort(byUrgency);
+}
+
+async function loadInbox(): Promise<AdminSupportTicketSummary[]> {
   const admin = supportDb();
   const { data, error } = await admin.rpc("admin_list_support_inbox", {
     p_limit: 100,
@@ -359,17 +384,15 @@ export async function listAdminSupportTickets(): Promise<AdminSupportTicketSumma
     const senders = data.every((row) => row.last_sender)
       ? null
       : await loadLastMessages(data.map((row) => row.id));
-    return data
-      .map((row) =>
-        toAdminSummary(row, row.user_name, {
-          body: row.last_message,
-          sender: row.last_sender ?? senders?.get(row.id)?.sender ?? "",
-        }),
-      )
-      .sort(byUrgency);
+    return data.map((row) =>
+      toAdminSummary(row, row.user_name, {
+        body: row.last_message,
+        sender: row.last_sender ?? senders?.get(row.id)?.sender ?? "",
+      }),
+    );
   }
 
-  return (await listAdminSupportTicketsViaTables()).sort(byUrgency);
+  return listAdminSupportTicketsViaTables();
 }
 
 /** For the panel's first screen; null when the inbox cannot be read. */

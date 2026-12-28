@@ -6,7 +6,7 @@
  * include it. Writes are refused, so nothing pretends to be saved.
  */
 import { NATIVE_SESSION_HINT_COOKIE } from "@/lib/native/native-entry-boot";
-import { PREVIEW_GET, PREVIEW_PROFILE } from "./fixtures";
+import { PREVIEW_PROFILE, previewGet } from "./fixtures";
 
 type Json = Record<string, unknown>;
 
@@ -15,6 +15,19 @@ function respond(body: Json, status = 200): Response {
     status,
     headers: { "content-type": "application/json" },
   });
+}
+
+function stored(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function samples(): Record<string, unknown> {
+  const lang = stored("kaify-lang") === "tr" ? "tr" : "en";
+  return previewGet(lang, stored("kaify-preview-tier"), stored("kaify-preview-team"));
 }
 
 function apiPathOf(input: RequestInfo | URL): string | null {
@@ -38,8 +51,9 @@ export function installDesignPreview(): void {
     if (!path) return realFetch(input, init);
     const method = (init?.method ?? (input instanceof Request ? input.method : "GET")).toUpperCase();
 
-    if (method === "GET" && path in PREVIEW_GET) {
-      return respond({ success: true, data: PREVIEW_GET[path] });
+    if (method === "GET") {
+      const data = samples();
+      if (path in data) return respond({ success: true, data: data[path] });
     }
     // The session keeps the device timezone in sync; echo the profile back.
     if (method === "PATCH" && path === "/api/profile") {
