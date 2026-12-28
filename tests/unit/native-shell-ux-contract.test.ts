@@ -122,7 +122,7 @@ describe("wave C+D native UX remaining gaps", () => {
 
   it("refetches list screens on offline retry", () => {
     expect(source("app/(app)/analytics/page.tsx")).toContain("useOfflineRetry");
-    expect(source("app/(app)/chat/team/page.tsx")).toContain("useOfflineRetry");
+    expect(source("components/chat/team/use-team-chat.ts")).toContain("useOfflineRetry");
     expect(source("app/(app)/messages/page.tsx")).toContain("useOfflineRetry");
     expect(source("app/(app)/trophy-road/page.tsx")).toContain("useOfflineRetry");
     expect(source("app/(app)/leaderboard/page.tsx")).toContain("useOfflineRetry");
@@ -189,7 +189,7 @@ describe("signup legal gate (source contract)", () => {
   it("blocks the signup wizard until terms are accepted", () => {
     const wizard = source("components/auth/SignupWizard.tsx");
     expect(wizard).toContain("legalAccepted");
-    expect(wizard).toContain("LegalConsentCheckbox");
+    expect(source("components/auth/signup-wizard-steps.tsx")).toContain("LegalConsentCheckbox");
     expect(wizard).toMatch(/legalAccepted/);
   });
 

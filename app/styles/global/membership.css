@@ -52,19 +52,22 @@
 }
 
 /* ===== Membership page ===== */
-.mb.landing-container {
+.s-wrap.mb {
   display: grid;
   gap: 1.25rem;
   max-width: 56rem;
   min-height: 100svh;
   align-content: start;
-  padding-top: max(7rem, calc(var(--safe-top) + 5.5rem));
+  padding-top: max(3rem, calc(var(--safe-top) + 1.5rem));
   padding-bottom: max(4rem, calc(var(--safe-bottom) + 2rem));
 }
 
 .mb h1 {
   margin-bottom: 0.5rem;
   font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 
 .mb-card {

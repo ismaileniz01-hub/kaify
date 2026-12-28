@@ -25,20 +25,26 @@ describe("reduced motion (K-126)", () => {
     expect(block).toMatch(/\*,\s+\*::before,\s+\*::after \{\s+animation-duration: 0\.01ms !important;\s+animation-iteration-count: 1 !important;\s+transition-duration: 0\.01ms !important;/);
   });
 
-  it("no endless box-shadow animation on the landing page", () => {
+  it("the public site has no endless box-shadow animation and stops moving on request", () => {
     const css = marketingCss();
-    expect(css).not.toMatch(/landing-panel-glow|landing-pillar-breathe/);
+    const endless = [...css.matchAll(/animation:[^;]*\binfinite\b[^;]*;/g)].map((m) => m[0]);
+    const frames = [...css.matchAll(/@keyframes ([\w-]+) \{([\s\S]*?)\n\}/g)];
+    for (const [, name, body] of frames) {
+      if (endless.some((rule) => rule.includes(name!))) expect(body, name).not.toMatch(/box-shadow|filter/);
+    }
+    const reduced = css.slice(css.indexOf(".site *::after {") - 200, css.indexOf(".site *::after {") + 260);
+    expect(reduced).toMatch(/prefers-reduced-motion: reduce/);
+    expect(reduced).toMatch(/animation-iteration-count: 1 !important/);
   });
 });
 
 describe("text contrast on dark buttons (K-127)", () => {
-  it("every stop of the landing CTA gradient passes 4.5:1 with white", () => {
+  it("the button of the public site passes 4.5:1 with white, also under the pointer", () => {
     const css = marketingCss();
-    const rule = css.slice(css.indexOf(".landing-btn--primary {"), css.indexOf(".landing-btn--primary:hover"));
-    const gradient = rule.slice(rule.indexOf("linear-gradient("));
-    const stops = [...gradient.slice(0, gradient.indexOf(";")).matchAll(/#[0-9a-f]{6}/gi)].map((m) => m[0]);
-    expect(stops.length).toBeGreaterThanOrEqual(3);
-    for (const hex of stops) expect(contrastWithWhite(hex)).toBeGreaterThanOrEqual(4.5);
+    const token = (name: string) => css.match(new RegExp(`--${name}: (#[0-9a-f]{6});`))![1]!;
+    expect(css).toMatch(/\.s-btn \{[^}]*background: var\(--violet\);\s+color: #fff;/);
+    expect(contrastWithWhite(token("violet"))).toBeGreaterThanOrEqual(4.5);
+    expect(contrastWithWhite(token("violet-2"))).toBeGreaterThanOrEqual(4.5);
   });
 
   it("cookie Accept and purple buttons use the darker shades", () => {

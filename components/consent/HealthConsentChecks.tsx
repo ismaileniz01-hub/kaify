@@ -18,31 +18,18 @@ type Props = {
 export function HealthConsentChecks({ health, ai, onHealthChange, onAiChange }: Props) {
   const { t } = useLang();
   return (
-    <fieldset className="flex flex-col gap-2" data-testid="health-consent">
-      <legend className="signup-field-label">{t("consent.ai.title")}</legend>
-      <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-        <input
-          type="checkbox"
-          checked={health}
-          onChange={(e) => onHealthChange(e.target.checked)}
-          className="mt-1"
-        />
-        <span className="text-sm text-zinc-300">{t("consent.ai.health")}</span>
+    <fieldset className="consent-checks" data-testid="health-consent">
+      <legend className="form-label">{t("consent.ai.title")}</legend>
+      <label className="consent-check">
+        <input type="checkbox" checked={health} onChange={(e) => onHealthChange(e.target.checked)} />
+        <span>{t("consent.ai.health")}</span>
       </label>
-      <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-        <input
-          type="checkbox"
-          checked={ai}
-          onChange={(e) => onAiChange(e.target.checked)}
-          className="mt-1"
-        />
-        <span className="text-sm text-zinc-300">{t("consent.ai.processing")}</span>
+      <label className="consent-check">
+        <input type="checkbox" checked={ai} onChange={(e) => onAiChange(e.target.checked)} />
+        <span>{t("consent.ai.processing")}</span>
       </label>
-      <p className="text-xs text-zinc-500">
-        {t("consent.ai.footer")}{" "}
-        <Link href={PRIVACY_PATH} className="text-violet-300 underline">
-          {t("login.privacy_link")}
-        </Link>
+      <p className="form-note">
+        {t("consent.ai.footer")} <Link href={PRIVACY_PATH}>{t("login.privacy_link")}</Link>
       </p>
     </fieldset>
   );

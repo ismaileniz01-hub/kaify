@@ -1,5 +1,8 @@
 import { test, expect } from "@playwright/test";
 
+// Its own address: the page rate limit is per IP and the other specs share one.
+test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.13" } });
+
 /**
  * Public smoke — no auth fixtures required.
  * Auth OTP→session path: see `e2e/auth-otp.spec.ts` (E2E_AUTH_ENABLED staging gate).
@@ -197,13 +200,13 @@ test.describe("public smoke", () => {
       `/login?next=${encodeURIComponent("/pricing?renew=1#renew")}`,
     );
     // A plan button also leads to sign-in, never to a second account.
-    await page.locator('[data-plan-column] button', { hasText: "Start with Pro" }).click();
+    await page.getByRole("button", { name: "Get Pro" }).first().click();
     await expect(page).toHaveURL(/\/login\?next=%2Fcheckout%3Fplan%3Dpro/);
 
     signedIn = true;
     await page.goto("/pricing?renew=1#renew");
     await expect(panel).toContainText("You're signed in. Pick a plan to renew.");
-    await page.locator('[data-plan-column] button', { hasText: "Start with Pro" }).click();
+    await page.getByRole("button", { name: "Get Pro" }).first().click();
     await expect(page).toHaveURL(/\/checkout\?plan=pro/);
   });
 
@@ -237,12 +240,12 @@ test.describe("public smoke", () => {
     await expect(page).toHaveURL(/\/signup/);
   });
 
-  test("signup wizard exposes sticky progress wayfinding", async ({ page }) => {
+  test("sign-up shows how far you are", async ({ page }) => {
     await page.goto("/signup");
     const progress = page.getByRole("progressbar");
     await expect(progress).toBeVisible();
-    await expect(progress.locator(".signup-wizard-progress__fill")).toBeVisible();
-    await expect(progress).toHaveClass(/signup-wizard-progress-sticky/);
+    await expect(progress).toHaveAttribute("aria-valuenow", "1");
+    await expect(progress).toHaveAttribute("aria-valuemax", /^[2-9]$/);
   });
 
   test("messages list requires sign-in", async ({ page }) => {

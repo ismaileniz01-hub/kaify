@@ -21,14 +21,29 @@ type SitemapMeta = {
  */
 export const SITEMAP_PAGE_META: Record<SeoIndexablePath, SitemapMeta> = {
   "/": {
-    lastModified: "2026-08-14",
+    lastModified: "2026-12-29",
     changeFrequency: "weekly",
     priority: 1,
   },
   "/pricing": {
-    lastModified: "2026-08-21",
+    lastModified: "2026-12-29",
     changeFrequency: "weekly",
     priority: 0.9,
+  },
+  "/help": {
+    lastModified: "2026-12-29",
+    changeFrequency: "weekly",
+    priority: 0.7,
+  },
+  "/trust": {
+    lastModified: "2026-12-29",
+    changeFrequency: "monthly",
+    priority: 0.6,
+  },
+  "/about": {
+    lastModified: "2026-12-29",
+    changeFrequency: "monthly",
+    priority: 0.5,
   },
   "/privacy": {
     lastModified: PRIVACY_VERSION,

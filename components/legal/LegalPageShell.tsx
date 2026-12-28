@@ -1,9 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
-import { useLang } from "@/lib/lang-context";
 import { KaifyMark } from "@/components/brand/KaifyMark";
+import { LangSelect } from "@/components/site/LangSelect";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { useLang } from "@/lib/lang-context";
+import { useNativeApp } from "@/lib/native/platform";
 
 type LegalPageShellProps = {
   title: string;
@@ -18,6 +22,20 @@ type LegalPageShellProps = {
   children: ReactNode;
 };
 
+const DOCUMENTS = [
+  ["/terms", "legal.terms"],
+  ["/privacy", "legal.privacy_policy"],
+  ["/refund", "legal.refund"],
+  ["/cookies", "legal.cookie_policy"],
+  ["/disclaimer", "legal.medical_disclaimer"],
+  ["/kvkk", "legal.kvkk"],
+  ["/delete-account", "legal.delete_account"],
+] as const;
+
+/**
+ * Frame of the legal pages. The app opens them too, so the header has no
+ * sales link, and the site footer appears only in a browser.
+ */
 export function LegalPageShell({
   title,
   titleKey,
@@ -26,53 +44,40 @@ export function LegalPageShell({
   children,
 }: LegalPageShellProps) {
   const { t } = useLang();
+  const pathname = usePathname();
+  const native = useNativeApp();
   const resolvedTitle = titleKey ? t(titleKey) : title;
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-white/10 bg-zinc-950/90 backdrop-blur">
-        <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-4">
-          <Link href="/" className="text-zinc-300 hover:text-white" aria-label="Kaify AI">
-            <KaifyMark size={12} />
+    <div className="site">
+      <header className="lg-bar">
+        <div className="s-wrap">
+          <Link href="/" className="s-nav__brand" aria-label="Kaify AI">
+            <KaifyMark size={16} />
           </Link>
-          {/* K-084: wraps instead of overflowing 360px screens. */}
-          <nav
-            aria-label={t("legal.nav_label")}
-            className="flex min-w-0 flex-wrap gap-x-4 gap-y-1 text-xs text-zinc-400"
-          >
-            <Link href="/terms" className="hover:text-zinc-300">
-              {t("legal.terms")}
-            </Link>
-            <Link href="/privacy" className="hover:text-zinc-300">
-              {t("legal.privacy")}
-            </Link>
-            <Link href="/refund" className="hover:text-zinc-300">
-              {t("legal.refund")}
-            </Link>
-            <Link href="/cookies" className="hover:text-zinc-300">
-              {t("legal.cookies")}
-            </Link>
-            <Link href="/kvkk" className="hover:text-zinc-300">
-              {t("legal.kvkk")}
-            </Link>
-            <Link href="/disclaimer" className="hover:text-zinc-300">
-              {t("legal.disclaimer")}
-            </Link>
-            <Link href="/delete-account" className="hover:text-zinc-300">
-              {t("legal.delete_account")}
-            </Link>
-          </nav>
+          <LangSelect />
         </div>
       </header>
-      <main lang={contentLang} className="mx-auto max-w-3xl break-words px-4 py-8">
-        <h1 className="text-3xl font-bold tracking-tight">{resolvedTitle}</h1>
-        {subtitle && (
-          <p lang={contentLang ?? "en"} className="mt-2 text-sm text-zinc-400">
-            {subtitle}
-          </p>
-        )}
-        <div className="mt-8">{children}</div>
-      </main>
+      <div className="s-wrap lg">
+        {/* K-084: wraps instead of overflowing 360px screens. */}
+        <nav aria-label={t("legal.nav_label")} className="lg-nav">
+          {DOCUMENTS.map(([href, key]) => (
+            <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}>
+              {t(key)}
+            </Link>
+          ))}
+        </nav>
+        <main id="main-content" tabIndex={-1} lang={contentLang} className="lg-main">
+          <h1 className="s-h2">{resolvedTitle}</h1>
+          {subtitle && (
+            <p lang={contentLang ?? "en"} className="lg-date">
+              {subtitle}
+            </p>
+          )}
+          {children}
+        </main>
+      </div>
+      {native === false ? <SiteFooter /> : null}
     </div>
   );
 }

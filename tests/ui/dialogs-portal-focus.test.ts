@@ -45,9 +45,9 @@ describe("dialogs take focus and trap it (K-078)", () => {
     expect(src).not.toMatch(/role="dialog"/);
   });
 
-  it("the landing mobile menu closes on Escape and returns focus", () => {
-    const src = read("components/landing/LandingNav.tsx");
-    expect(src).toMatch(/event\.key !== "Escape"[\s\S]{0,80}setMenuOpen\(false\);\s*toggleRef\.current\?\.focus\(\)/);
+  it("the mobile menu of the public site closes on Escape and returns focus", () => {
+    const src = read("components/site/SiteNav.tsx");
+    expect(src).toMatch(/event\.key !== "Escape"[\s\S]{0,80}setOpen\(false\);\s*toggleRef\.current\?\.focus\(\)/);
     expect(src).toMatch(/menuRef\.current\?\.querySelector<HTMLElement>\(/);
   });
 });

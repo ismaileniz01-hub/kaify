@@ -37,6 +37,12 @@ const eslintConfig = [
     rules: { "@next/next/no-img-element": "off" },
   },
   {
+    // Pictures of the public site are finished WebP files in the size they are
+    // shown, served from the cache; the image optimizer would only slow them down.
+    files: ["components/site/**"],
+    rules: { "@next/next/no-img-element": "off" },
+  },
+  {
     rules: {
       // Mevcut projede önceden var olan hatalar için geçici tolerans
       "@typescript-eslint/no-explicit-any": "warn",

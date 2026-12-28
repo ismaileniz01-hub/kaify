@@ -1,0 +1,205 @@
+/* ===== Legal pages: the documents beside a list of all of them ===== */
+
+.lg-bar {
+  border-bottom: 1px solid var(--line);
+}
+
+.lg-bar > .s-wrap {
+  display: flex;
+  min-height: var(--nav);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: env(safe-area-inset-top);
+}
+
+.lg {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 46rem);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+  padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) clamp(4rem, 2rem + 6vw, 7rem);
+}
+
+.lg-nav {
+  position: sticky;
+  top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-inline-start: -0.9rem;
+}
+
+.lg-nav a {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  border-radius: 0.75rem;
+  padding: 0.35rem 0.9rem;
+  color: var(--soft);
+  font-size: 0.9688rem;
+  line-height: 1.3;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.lg-nav a:hover {
+  color: var(--text);
+}
+
+.lg-nav a[aria-current="page"] {
+  background: var(--plum-2);
+  color: var(--text);
+}
+
+.lg-main {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.lg-date {
+  margin: 0.9rem 0 0;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.lg-doc > .lg-date:first-child {
+  margin-top: 0.25rem;
+}
+
+.lg-lead,
+.lg-doc .lg-lead {
+  margin: 2rem 0 0;
+  color: var(--text);
+  font-size: 1.1875rem;
+  line-height: 1.55;
+}
+
+.lg-doc p,
+.lg-doc ul,
+.lg-doc ol {
+  margin: 0.85rem 0 0;
+  color: var(--soft);
+  line-height: 1.7;
+}
+
+.lg-doc .lg-date {
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.lg-doc ul,
+.lg-doc ol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.45rem;
+  padding-inline-start: 1.35rem;
+  list-style: disc;
+}
+
+.lg-doc ol {
+  list-style: decimal;
+}
+
+.lg-doc li::marker {
+  color: var(--muted);
+}
+
+.lg-doc section {
+  margin-top: 3rem;
+  scroll-margin-top: 1.5rem;
+}
+
+.lg-doc h2 {
+  color: var(--text);
+  font-size: 1.5rem;
+  font-variation-settings: "ROND" 100;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.lg-main a:not(.s-btn) {
+  color: var(--lilac);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lg-contents {
+  margin-top: 2.25rem;
+  border-radius: 1.25rem;
+  background: var(--plum);
+  padding: 1.35rem 1.5rem 1.5rem;
+}
+
+.lg-contents > p {
+  margin: 0;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.lg-doc .lg-contents ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 0.1rem 1.5rem;
+  margin-top: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.lg-main .lg-contents a {
+  display: block;
+  padding: 0.35rem 0;
+  color: var(--soft);
+  font-size: 0.9688rem;
+  text-decoration: none;
+}
+
+.lg-main .lg-contents a:hover {
+  color: var(--text);
+}
+
+.lg-note {
+  margin: 2rem 0 0;
+  border-radius: 1.1rem;
+  background: var(--plum-2);
+  padding: 1rem 1.25rem;
+  color: var(--soft);
+  font-size: 0.9688rem;
+}
+
+.lg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.lg-main > .s-btn {
+  margin: 1.75rem 0 1rem;
+}
+
+@media (max-width: 860px) {
+  .lg {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .lg-nav {
+    position: static;
+    flex-direction: row;
+    gap: 0.35rem;
+    margin: 0;
+  }
+
+  .lg-nav a {
+    border: 1px solid var(--line);
+    padding-inline: 0.8rem;
+    font-size: 0.9063rem;
+  }
+
+  .lg-doc h2 {
+    font-size: 1.3125rem;
+  }
+}

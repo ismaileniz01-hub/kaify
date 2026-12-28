@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
 import { InlineAlert } from "@/components/InlineAlert";
 import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { LandingNav } from "@/components/landing/LandingNav";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteNav } from "@/components/site/SiteNav";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { SettingsPage } from "@/components/settings/SettingsKit";
 import { UsageBars } from "@/components/usage/UsageBars";
@@ -287,13 +287,13 @@ export function MembershipPage() {
     );
   }
   return (
-    <div className="landing-site">
-      <LandingNav pricingPage accountPage />
-      <main className="mb landing-container">
-        <h1 className="landing-hero-title">{t("membership.title")}</h1>
+    <div className="site">
+      <SiteNav page="account" />
+      <main className="s-wrap mb">
+        <h1>{t("membership.title")}</h1>
         {body}
       </main>
-      <LandingFooter />
+      <SiteFooter />
       {dialogs}
     </div>
   );

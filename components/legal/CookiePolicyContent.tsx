@@ -10,10 +10,10 @@ export function CookiePolicyContent() {
   const { lang } = useLang();
   return (
     <>
-      <CookiePreferencesButton className="mb-6 rounded-full border border-white/15 px-4 py-2 text-sm text-zinc-200 hover:bg-white/5" />
+      <CookiePreferencesButton className="s-btn s-btn--quiet s-btn--small" />
       <LegalDocumentContent
         document={lang === "tr" ? COOKIES_DOCUMENT_TR : COOKIES_DOCUMENT}
-      lang={lang === "tr" ? "tr" : "en"}
+        lang={lang === "tr" ? "tr" : "en"}
       />
     </>
   );

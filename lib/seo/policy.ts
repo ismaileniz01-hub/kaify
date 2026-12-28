@@ -8,6 +8,9 @@
 export const SEO_INDEXABLE_PATHS = [
   "/",
   "/pricing",
+  "/help",
+  "/trust",
+  "/about",
   "/privacy",
   "/terms",
   "/refund",
@@ -83,7 +86,7 @@ export function isAssociationPath(pathname: string): boolean {
 
 export function isMarketingPath(pathname: string): boolean {
   if (pathname === "/") return true;
-  if (pathname === "/pricing") return true;
+  if (["/pricing", "/help", "/trust", "/about"].includes(pathname)) return true;
   if (
     pathname === "/sitemap.xml" ||
     pathname === "/robots.txt" ||
@@ -163,8 +166,11 @@ export function isProtectedProductPath(pathname: string): boolean {
 }
 
 export const SEO_CONTENT_DATES = {
-  "/": "2026-08-14",
-  "/pricing": "2026-08-21",
+  "/": "2026-12-29",
+  "/pricing": "2026-12-29",
+  "/help": "2026-12-29",
+  "/trust": "2026-12-29",
+  "/about": "2026-12-29",
   "/privacy": "2026-12-19",
   "/terms": "2026-08-21",
   "/refund": "2026-11-28",

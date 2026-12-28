@@ -1,0 +1,662 @@
+/* ===== Home ===== */
+
+/* ---------- Hero ---------- */
+
+.s-hero {
+  padding-block: clamp(1.75rem, 1rem + 2vw, 3rem) clamp(3rem, 2rem + 3vw, 5rem);
+}
+.s-hero__grid {
+  display: grid;
+  align-items: center;
+  gap: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+}
+.s-hero__copy {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 38rem;
+}
+.s-hero__copy .s-h1 {
+  font-size: clamp(2.75rem, 1.6rem + 4vw, 4.5rem);
+}
+.s-hero__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.25rem;
+}
+.s-hero__copy .s-small {
+  max-width: 31rem;
+}
+
+@media (max-width: 519px) {
+  .s-hero__go .s-btn,
+  .s-final .s-btn,
+  .s-plans .s-btn {
+    width: 100%;
+  }
+}
+@media (min-width: 1024px) {
+  .s-hero {
+    display: grid;
+    min-height: min(calc(100svh - var(--nav)), 58rem);
+    align-items: center;
+  }
+  .s-hero__grid {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1fr);
+  }
+}
+
+/* The stage: four faces, what you say, and how it travels. */
+.s-demo {
+  display: grid;
+  gap: 1rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  background: var(--plum);
+  font-size: 1rem;
+}
+
+.s-demo__faces {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-demo__faces li {
+  position: relative;
+  display: grid;
+  padding: 0 0.6rem 0.75rem;
+  border-radius: 1.3rem;
+  background: linear-gradient(var(--tint-2), var(--tint));
+  line-height: 1.2;
+}
+.s-demo__faces li::before {
+  height: 0.75rem;
+  content: "";
+}
+.s-demo__faces img {
+  width: calc(100% + 1.2rem);
+  max-width: none;
+  height: auto;
+  margin-inline: -0.6rem;
+  aspect-ratio: 7 / 7.2;
+  object-fit: cover;
+  object-position: top;
+  -webkit-mask-image: linear-gradient(#000 78%, transparent);
+  mask-image: linear-gradient(#000 78%, transparent);
+}
+.s-demo__faces span {
+  font-size: clamp(0.9688rem, 0.85rem + 0.4vw, 1.1875rem);
+  font-weight: 640;
+  font-variation-settings: "ROND" 100;
+  letter-spacing: -0.02em;
+}
+.s-demo__faces small,
+.s-demo__lead small {
+  color: var(--c);
+  font-size: 0.8438rem;
+}
+/* Four columns are too narrow for the job titles on a phone; there the
+   answer carries it instead. */
+@media (max-width: 639px) {
+  .s-demo__faces small {
+    display: none;
+  }
+}
+@media (min-width: 640px) {
+  .s-demo__lead small {
+    display: none;
+  }
+}
+/* The hand-off line: one segment per coach. */
+.s-demo__faces li::after {
+  position: absolute;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--c);
+  content: "";
+  inset: auto 0.6rem 0;
+  transform-origin: left;
+}
+[dir="rtl"] .s-demo__faces li::after {
+  transform-origin: right;
+}
+
+.s-demo__scenes {
+  display: grid;
+  padding-inline: 0.5rem;
+}
+.s-demo__scene {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.s-demo__scene[data-on="true"] {
+  visibility: visible;
+}
+.s-demo__scene p,
+.s-demo__scene h3,
+.s-demo__scene ul,
+.s-demo__scene dl {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.s-demo__you {
+  max-width: 82%;
+  justify-self: end;
+  padding: 0.5rem 1rem !important;
+  border-radius: 1.25rem 1.25rem 0.4rem;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 500;
+  line-height: 1.35;
+}
+[dir="rtl"] .s-demo__you {
+  border-radius: 1.25rem 1.25rem 1.25rem 0.4rem;
+}
+
+.s-demo__lead {
+  display: grid;
+  max-width: 94%;
+  gap: 0.25rem;
+  padding: 0.7rem 0.75rem 0.75rem 1rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.4rem;
+  background: var(--plum-2);
+  line-height: 1.42;
+}
+[dir="rtl"] .s-demo__lead {
+  border-radius: 1.25rem 1.25rem 0.4rem;
+}
+.s-demo__lead strong,
+.s-demo__others strong {
+  color: var(--c);
+  font-size: 0.9375rem;
+  font-weight: 640;
+}
+
+.s-demo__card {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.4rem;
+  padding: 0.6rem 0.85rem 0.7rem;
+  border-radius: 0.875rem;
+  background: rgb(10 6 18 / 0.5);
+}
+.s-demo__card h3 {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.s-demo__rows {
+  display: grid;
+  gap: 0.4rem;
+}
+.s-demo__rows li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9688rem;
+  line-height: 1.35;
+}
+.s-demo__rows b {
+  font-weight: 560;
+}
+.s-demo__rows s {
+  margin-inline-end: 0.5rem;
+  color: var(--muted);
+}
+.s-demo__rows li > span:last-child {
+  flex: none;
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.s-demo__meal {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+.s-demo__meal div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.s-demo__meal dt {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  text-overflow: ellipsis;
+}
+.s-demo__meal dd {
+  margin: 0;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.s-demo__meal div:first-child dd {
+  color: var(--c);
+}
+.s-demo__scores {
+  display: grid;
+  gap: 0.45rem;
+}
+.s-demo__scores li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(3.75rem, 0.55fr) 1.6fr 3.75rem;
+  gap: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.s-demo__scores li > span:last-child {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: end;
+}
+.s-demo__scores small {
+  color: var(--maya);
+  font-size: 0.8125rem;
+}
+.s-demo__bar {
+  position: relative;
+  height: 0.5rem;
+  border-radius: 0.5rem;
+  background: rgb(233 226 255 / 0.1);
+}
+.s-demo__bar i {
+  position: absolute;
+  width: var(--w);
+  border-radius: 0.5rem;
+  background: var(--c);
+  inset-block: 0;
+  inset-inline-start: 0;
+}
+.s-demo__bar i + i {
+  background: color-mix(in srgb, var(--c) 55%, var(--plum-2));
+}
+
+.s-demo__others {
+  display: grid;
+  gap: 0.4rem;
+  padding-block: 0.25rem;
+}
+.s-demo__others h3 {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.s-demo__others p {
+  padding-inline-start: 0.75rem;
+  border-inline-start: 3px solid var(--c);
+  color: var(--soft);
+  font-size: 0.9688rem;
+  line-height: 1.4;
+}
+
+.s-demo__ask {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0 0;
+  border-top: 1px solid var(--line);
+}
+.s-demo__ask > span {
+  padding-inline: 0.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
+.s-demo__ask > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.s-demo__ask button {
+  min-height: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line-2);
+  border-radius: 0.875rem;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-align: start;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  transition:
+    background-color 0.18s var(--ease),
+    border-color 0.18s var(--ease);
+}
+.s-demo__ask button[aria-pressed="true"] {
+  border-color: var(--violet);
+  background: rgb(122 72 238 / 0.24);
+}
+@media (min-width: 640px) {
+  /* One under each coach: it is the coach who will answer. */
+  .s-demo__ask > div {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .s-demo__ask button {
+    padding-inline: 0.7rem;
+    font-size: 0.875rem;
+  }
+}
+@media (hover: hover) {
+  .s-demo__ask button:not([aria-pressed="true"]):hover {
+    background: rgb(233 226 255 / 0.06);
+  }
+}
+
+/* What is said travels: the lead lights up first, then the others hear it.
+   Two names for one animation, so every tap starts it again. */
+@media (prefers-reduced-motion: no-preference) {
+  .s-demo__faces :is(img, span, small) {
+    animation: s-hear-a 0.5s var(--ease) var(--at) both;
+  }
+  .s-demo__faces li::after {
+    animation: s-pass-a 0.45s var(--ease) var(--at) both;
+  }
+  .s-demo[data-beat="1"] .s-demo__faces :is(img, span, small) {
+    animation-name: s-hear-b;
+  }
+  .s-demo[data-beat="1"] .s-demo__faces li::after {
+    animation-name: s-pass-b;
+  }
+  .s-demo__scene[data-on="true"] :is(.s-demo__you, .s-demo__lead, .s-demo__others > *) {
+    animation: s-say 0.42s var(--ease) var(--at) both;
+  }
+}
+@keyframes s-hear-a {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes s-hear-b {
+  from {
+    opacity: 0.35;
+  }
+}
+@keyframes s-pass-a {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes s-pass-b {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes s-say {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+/* ---------- Four facts ---------- */
+
+.s-facts {
+  border-block: 1px solid var(--line);
+}
+.s-facts ul {
+  display: grid;
+  margin-block: 0;
+  padding-block: 0.5rem;
+  list-style: none;
+}
+.s-facts li {
+  padding-block: 0.7rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+@media (max-width: 899px) {
+  .s-facts li + li {
+    border-top: 1px solid var(--line);
+  }
+}
+@media (min-width: 900px) {
+  .s-facts ul {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding-block: 0.9rem;
+  }
+}
+
+/* ---------- The four coaches ---------- */
+
+.s-coaches .s-wrap {
+  display: grid;
+  gap: 1rem;
+}
+.s-coach {
+  position: relative;
+  display: grid;
+  overflow: clip;
+  gap: 1.75rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 3.25rem) clamp(1.25rem, 0.6rem + 2.6vw, 3.25rem) 0;
+  border-radius: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  background: linear-gradient(200deg, var(--tint-2), var(--tint) 62%);
+}
+.s-coach__text {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+.s-coach__text h3 {
+  margin: 0;
+  font-size: clamp(1.7rem, 1.2rem + 1.75vw, 2.65rem);
+  font-variation-settings: "ROND" 100;
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.s-coach__text p {
+  max-width: 36rem;
+  margin: 0;
+  color: rgb(244 240 255 / 0.78);
+  font-size: 1.0938rem;
+  text-wrap: pretty;
+}
+.s-coach__pairs {
+  display: grid;
+  align-content: start;
+  margin: 0;
+}
+.s-coach__pairs > div {
+  display: grid;
+  align-items: center;
+  gap: 0.5rem 1.25rem;
+  padding-block: 0.8rem;
+  border-top: 1px solid rgb(244 240 255 / 0.13);
+}
+.s-coach__pairs dt {
+  width: fit-content;
+  padding: 0.45rem 0.9rem;
+  border-radius: 1.1rem 1.1rem 1.1rem 0.3rem;
+  background: rgb(244 240 255 / 0.1);
+  font-weight: 560;
+  line-height: 1.3;
+}
+[dir="rtl"] .s-coach__pairs dt {
+  border-radius: 1.1rem 1.1rem 0.3rem;
+}
+.s-coach__pairs dd {
+  margin: 0;
+  color: rgb(244 240 255 / 0.78);
+  line-height: 1.4;
+}
+
+/* The coach stands beside the phone and points at it. */
+.s-coach__show {
+  position: relative;
+  display: flex;
+  overflow: clip;
+  height: 21rem;
+  align-items: flex-end;
+  justify-content: center;
+}
+.s-coach__show > img {
+  position: relative;
+  z-index: 1;
+  width: min(56%, 19rem);
+  height: auto;
+  margin-inline-end: -13%;
+}
+/* It runs past the lower edge of the panel, like a phone on a table. */
+.s-coach__show .s-phone {
+  width: min(58%, 19rem);
+  flex: none;
+  align-self: flex-start;
+}
+[dir="rtl"] .s-coach__show > img {
+  transform: scaleX(-1);
+}
+
+@media (min-width: 620px) {
+  .s-coach__pairs > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+}
+@media (min-width: 1024px) {
+  .s-coach {
+    grid-template: auto 1fr / minmax(0, 1.12fr) minmax(0, 1fr);
+    column-gap: 2.5rem;
+    min-height: 44rem;
+  }
+  .s-coach__text,
+  .s-coach__pairs {
+    grid-column: 1;
+  }
+  .s-coach__pairs {
+    padding-bottom: 2.5rem;
+  }
+  .s-coach__show {
+    height: auto;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    margin-inline-end: -1rem;
+  }
+}
+/* On a phone the picture comes before the examples and stands on their line. */
+@media (max-width: 1023px) {
+  .s-coach__show {
+    order: 1;
+  }
+  .s-coach__pairs {
+    order: 2;
+    margin-top: -1.75rem;
+    padding-bottom: 1rem;
+  }
+}
+
+/* Each coach slides over the one before, like four cards on one table. */
+@media (min-width: 1024px) and (min-height: 810px) and (prefers-reduced-motion: no-preference) {
+  .s-coach {
+    position: sticky;
+    top: calc(var(--nav) + 1rem);
+    box-shadow: 0 -1.5rem 3rem -1rem rgb(10 6 18 / 0.55);
+  }
+  @supports (animation-timeline: view()) {
+    .s-coach:not(:last-child) {
+      animation: s-under linear both;
+      animation-range: exit-crossing 0% exit-crossing 100%;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes s-under {
+  to {
+    filter: brightness(0.6);
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- The team meeting ---------- */
+
+.s-team {
+  padding-top: 0;
+}
+.s-team__room {
+  display: grid;
+  overflow: clip;
+  gap: 2.5rem;
+  border-radius: clamp(1.75rem, 1.4rem + 1vw, 2.5rem);
+  background: var(--violet);
+  color: #fff;
+}
+.s-team__text {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  padding: clamp(1.75rem, 1rem + 2.6vw, 3.75rem) clamp(1.25rem, 0.6rem + 2.6vw, 3.75rem) 0;
+}
+.s-team__text .s-lead {
+  color: rgb(255 255 255 / 0.92);
+}
+.s-team__text .s-link {
+  color: #fff;
+  text-decoration-color: rgb(255 255 255 / 0.5);
+}
+/* Shoulder to shoulder; on a phone they look over the top of the screen. */
+.s-team__four {
+  display: grid;
+  align-items: end;
+  grid-template-columns: repeat(4, 1fr);
+  padding-inline: 1.5rem;
+}
+.s-team__four img {
+  width: 134%;
+  max-width: none;
+  height: auto;
+  margin-inline: -17%;
+}
+.s-team__screen {
+  display: grid;
+  height: 23rem;
+  align-items: start;
+  justify-items: center;
+}
+.s-team__screen .s-phone {
+  width: min(76%, 20rem);
+}
+@media (max-width: 1023px) {
+  .s-team__room {
+    gap: 0;
+  }
+  .s-team__four {
+    padding-top: 2rem;
+  }
+}
+@media (min-width: 1024px) {
+  .s-team__room {
+    grid-template: auto 1fr / minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 2.5rem 0;
+  }
+  .s-team__text {
+    max-width: 44rem;
+    padding-inline-end: 0;
+  }
+  .s-team__four {
+    align-self: end;
+    max-width: 44rem;
+    padding-inline: 3rem 1rem;
+  }
+  .s-team__screen {
+    height: 100%;
+    min-height: 40rem;
+    grid-column: 2;
+    grid-row: 1 / 3;
+    padding-top: 3.75rem;
+  }
+  .s-team__screen .s-phone {
+    width: 20rem;
+  }
+}
