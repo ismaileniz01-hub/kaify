@@ -153,20 +153,13 @@ describe("GET /api/cron/cost-check", () => {
 });
 
 describe("GET /api/cron/cleanup", () => {
-  it("unlocks team chat for long streaks and clears expired idempotency keys", async () => {
-    db.queue("user_streaks:select", { data: [{ user_id: "u1" }, { user_id: "u2" }], error: null });
-    db.queue("profiles:update", { data: [{ id: "u1" }], error: null });
+  it("clears expired idempotency keys", async () => {
     db.queue("idempotency_keys:delete", { data: [{ id: 1 }, { id: 2 }], error: null }, { data: [{ id: 3 }], error: null });
-    h.cache.set("cron:cleanup:streak:cursor:v1", { from: 0 });
     const out = await body(await cleanup(req("/api/cron/cleanup")));
     expect(out.results).toEqual({
-      teamChatUnlocked: 1,
       expiredIdempotencyKeysDeleted: 2,
       stuckIdempotencyKeysRecovered: 1,
-      complete: true,
-      resumedFromCursor: true,
     });
-    expect(h.cache.has("cron:cleanup:streak:cursor:v1")).toBe(false);
     // The safety-facts backfill found nothing to move and marked itself done.
     expect(h.cache.get("cron:safety-facts-backfill:cursor:v1")).toEqual({
       phase: "done",

@@ -34,21 +34,8 @@ export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO
 
 export async function assertTeamChatUnlocked(userId: string): Promise<void> {
   const supabase = await createServerSupabaseClient();
-  const { data } = await supabase
-    .from("profiles")
-    .select("team_chat_unlocked, tier")
-    .eq("id", userId)
-    .single();
-
-  if (!canUseTeamChat({ tier: data?.tier, teamChatUnlocked: data?.team_chat_unlocked })) {
-    const isEssential = !data?.tier || data.tier === "essential";
-    throw new ApiError(
-      "FORBIDDEN",
-      isEssential
-        ? aiCopy(undefined, "team_unlock_essential")
-        : aiCopy(undefined, "team_unlock_streak"),
-    );
-  }
+  const { data } = await supabase.from("profiles").select("tier").eq("id", userId).single();
+  if (!canUseTeamChat(data?.tier)) throw new ApiError("FORBIDDEN", aiCopy(undefined, "team_plan"));
 }
 
 export { runCouncilTurn };

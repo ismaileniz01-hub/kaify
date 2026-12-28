@@ -34,8 +34,8 @@ describe("K-055: request-path reads use RLS", () => {
     expect(admin.calls).toEqual([]);
   });
 
-  it("team chat history and unlock check", async () => {
-    rls.queue("profiles:select", { data: { team_chat_unlocked: true, tier: "pro" }, error: null });
+  it("team chat history and plan check", async () => {
+    rls.queue("profiles:select", { data: { tier: "pro" }, error: null });
     await getTeamChatHistory("u1");
     await assertTeamChatUnlocked("u1");
     expect(tables(rls)).toEqual(["chat_messages", "profiles"]);

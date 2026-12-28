@@ -23,8 +23,7 @@ export type AiCopyKey =
   | "ai_timeout"
   | "ai_upstream"
   | "ai_bad_output"
-  | "team_unlock_essential"
-  | "team_unlock_streak"
+  | "team_plan"
   | "team_week_exists"
   | "team_start_first"
   | "team_fallback"
@@ -50,8 +49,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     ai_timeout: "Sorry — that took too long because of a technical error. We'll fix it as soon as we can. Please try again in a moment.",
     ai_upstream: "Sorry — we couldn't reach the coach because of a technical error. We'll fix it as soon as we can. Please try again in a moment.",
     ai_bad_output: "Sorry — the coach's reply failed because of a technical error. We'll fix it as soon as we can. Please try again in a moment.",
-    team_unlock_essential: "Team chat is available on Pro and Premium plans.",
-    team_unlock_streak: "Team chat unlocks after a 7-day streak.",
+    team_plan: "Team chat is available on Pro and Premium plans.",
     team_week_exists: "This week's team meeting already happened.",
     team_start_first: "Start the team meeting first.",
     team_fallback: "Great week — keep going.",
@@ -76,8 +74,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     ai_timeout: "Özür dilerim, bu işlem teknik bir hata yüzünden çok uzun sürdü. En kısa sürede düzelteceğiz. Birazdan tekrar dener misin?",
     ai_upstream: "Özür dilerim, koça teknik bir hata yüzünden ulaşamadık. En kısa sürede düzelteceğiz. Birazdan tekrar dener misin?",
     ai_bad_output: "Özür dilerim, koçun yanıtı teknik bir hata yüzünden oluşmadı. En kısa sürede düzelteceğiz. Birazdan tekrar dener misin?",
-    team_unlock_essential: "Takım sohbeti Pro ve Premium planlarda kullanılabilir.",
-    team_unlock_streak: "Takım sohbeti 7 günlük seriden sonra açılır.",
+    team_plan: "Takım sohbeti Pro ve Premium planlarda kullanılabilir.",
     team_week_exists: "The team meeting already took place this week.",
     team_start_first: "Start the team meeting first.",
     team_fallback: "Harika bir hafta — devam et.",
@@ -102,8 +99,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     ai_timeout: "Entschuldigung — das hat wegen eines technischen Fehlers zu lange gedauert. Wir beheben das so schnell wie möglich. Bitte versuche es gleich noch einmal.",
     ai_upstream: "Entschuldigung — der Coach war wegen eines technischen Fehlers nicht erreichbar. Wir beheben das so schnell wie möglich. Bitte versuche es gleich noch einmal.",
     ai_bad_output: "Entschuldigung — die Antwort ist an einem technischen Fehler gescheitert. Wir beheben das so schnell wie möglich. Bitte versuche es gleich noch einmal.",
-    team_unlock_essential: "Team-Chat ist in den Plänen Pro und Premium verfügbar.",
-    team_unlock_streak: "Team-Chat wird nach einer 7-Tage-Serie freigeschaltet.",
+    team_plan: "Team-Chat ist in den Plänen Pro und Premium verfügbar.",
     team_week_exists: "Das Team-Meeting dieser Woche hat bereits stattgefunden.",
     team_start_first: "Starte zuerst das Team-Meeting.",
     team_fallback: "Tolle Woche — mach weiter.",
@@ -128,8 +124,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     ai_timeout: "Perdón — tardó demasiado por un error técnico. Lo corregiremos lo antes posible. Inténtalo de nuevo en un momento.",
     ai_upstream: "Perdón — no llegamos al coach por un error técnico. Lo corregiremos lo antes posible. Inténtalo de nuevo en un momento.",
     ai_bad_output: "Perdón — la respuesta falló por un error técnico. Lo corregiremos lo antes posible. Inténtalo de nuevo en un momento.",
-    team_unlock_essential: "El chat de equipo está disponible en los planes Pro y Premium.",
-    team_unlock_streak: "El chat de equipo se desbloquea tras una racha de 7 días.",
+    team_plan: "El chat de equipo está disponible en los planes Pro y Premium.",
     team_week_exists: "La reunión de equipo de esta semana ya se hizo.",
     team_start_first: "Primero inicia la reunión de equipo.",
     team_fallback: "Gran semana — sigue así.",
@@ -154,8 +149,7 @@ const COPY: Record<string, Record<AiCopyKey, string>> = {
     ai_timeout: "نعتذر — استغرق الأمر وقتًا طويلًا بسبب خطأ تقني. سنصلحه في أقرب وقت. حاول مرة أخرى بعد قليل.",
     ai_upstream: "نعتذر — تعذر الوصول إلى المدرب بسبب خطأ تقني. سنصلحه في أقرب وقت. حاول مرة أخرى بعد قليل.",
     ai_bad_output: "نعتذر — فشل الرد بسبب خطأ تقني. سنصلحه في أقرب وقت. حاول مرة أخرى بعد قليل.",
-    team_unlock_essential: "دردشة الفريق متاحة في خطط Pro وPremium.",
-    team_unlock_streak: "تُفتح دردشة الفريق بعد سلسلة 7 أيام.",
+    team_plan: "دردشة الفريق متاحة في خطط Pro وPremium.",
     team_week_exists: "اجتماع الفريق لهذا الأسبوع تم بالفعل.",
     team_start_first: "ابدأ اجتماع الفريق أولًا.",
     team_fallback: "أسبوع رائع — تابع.",

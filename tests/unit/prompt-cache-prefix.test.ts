@@ -82,9 +82,12 @@ describe("coach chat prefix", () => {
 
 describe("team meeting prefix", () => {
   it("is the same for every phase and locale; the rest follows it", () => {
-    const [openTr, turnOpenTr] = buildCouncilSystem(true, "tr");
-    const [continueEn, turnContinueEn] = buildCouncilSystem(false, "en");
+    const [openTr, turnOpenTr] = buildCouncilSystem("opening", "tr");
+    const [continueEn, turnContinueEn] = buildCouncilSystem("continue", "en");
+    const [reviewEn, turnReviewEn] = buildCouncilSystem("review", "en");
     expect(openTr).toBe(continueEn);
+    expect(openTr).toBe(reviewEn);
+    expect(turnReviewEn).toContain("REVIEW");
     expect(turnOpenTr).toContain("OPENING");
     expect(turnContinueEn).toContain("CONTINUE");
     expect(turnOpenTr).toContain("Return ONLY JSON");

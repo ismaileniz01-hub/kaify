@@ -13,7 +13,7 @@ import { logger } from "@/lib/logger";
 export const AI_RATE_LIMITS = {
   chat: { requests: 20, windowMs: 60 * 1000 },
   analyze: { requests: 10, windowMs: 60 * 1000 },
-  team_meeting: { requests: 3, windowMs: 60 * 1000 },
+  team_meeting: { requests: 8, windowMs: 60 * 1000 },
   avatar: { requests: 5, windowMs: 60 * 1000 },
   /** App bootstrap / bundle reads — must stay well above auth refresh storms. */
   session: { requests: 90, windowMs: 60 * 1000 },

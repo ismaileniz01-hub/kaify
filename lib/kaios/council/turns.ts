@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Interactive Coach Council turn machine (KAIOS).
  *
  * One conversational model per turn. Supports await_user.
@@ -36,6 +36,9 @@ import { buildReplyLanguageDirective } from "@/lib/i18n/reply-language-directive
 import { getAnalyticsBundle } from "@/lib/services/analytics.service";
 import { getStreakStatus } from "@/lib/services/streak-status.service";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
+import { readTeamDecision, TEAM_DECISION_INTENT, teamDecisionText, type TeamDecision } from "@/lib/team/decision";
+import { aiCopy } from "@/lib/ai/ai-copy";
+import { lastSevenDaysFacts } from "@/lib/kaios/council/week-facts";
 import { loadCrossCoachSnapshot } from "@/lib/kaios/context/coach-snapshot";
 import { readSafetyProfile } from "@/lib/kaios/context/safety-profile";
 import { safetyValueForPrompt } from "@/lib/kaios/memory/safety-facts";
@@ -139,6 +142,7 @@ export function weeklySnapshot(input: {
   water: number;
   calories: string;
   protein: number;
+  week?: string;
   profile?: string;
   teammate?: string;
 }): string {
@@ -148,6 +152,7 @@ export function weeklySnapshot(input: {
     `hydration_l:${input.water}`,
     `calories:${input.calories}`,
     `protein_g:${input.protein}`,
+    input.week,
     input.profile,
     input.teammate,
   ]
@@ -157,21 +162,8 @@ export function weeklySnapshot(input: {
 
 export async function assertTeamChatUnlocked(userId: string): Promise<void> {
   const admin = createAdminSupabaseClient();
-  const { data } = await admin
-    .from("profiles")
-    .select("team_chat_unlocked, tier")
-    .eq("id", userId)
-    .single();
-
-  if (!canUseTeamChat({ tier: data?.tier, teamChatUnlocked: data?.team_chat_unlocked })) {
-    const isEssential = !data?.tier || data.tier === "essential";
-    throw new ApiError(
-      "FORBIDDEN",
-      isEssential
-        ? "Team chat is available on Pro and Premium plans."
-        : "Team chat unlocks after a 7-day streak.",
-    );
-  }
+  const { data } = await admin.from("profiles").select("tier").eq("id", userId).single();
+  if (!canUseTeamChat(data?.tier)) throw new ApiError("FORBIDDEN", aiCopy(undefined, "team_plan"));
 }
 
 export async function getTeamChatHistory(userId: string): Promise<ChatMessageDTO[]> {
@@ -215,7 +207,7 @@ function tryParseCouncilJson(content: string): {
   speakers: CouncilSpeaker[];
   awaitUser: boolean;
   message: string;
-  decision: unknown;
+  decision: TeamDecision | null;
 } | null {
   const extracted = extractJsonObject(content);
   if (!extracted.ok) return null;
@@ -248,7 +240,7 @@ function tryParseCouncilJson(content: string): {
             : [{ coachId: "kai", text: parsed.data.message }],
         awaitUser: Boolean(data?.await_user),
         message: parsed.data.message,
-        decision: data && "decision" in data ? data.decision : null,
+        decision: readTeamDecision(data?.decision),
       };
     }
 
@@ -288,7 +280,7 @@ function tryParseCouncilJson(content: string): {
           : [{ coachId: "kai", text: String(obj.message ?? content) }],
       awaitUser: Boolean(obj.data?.await_user ?? obj.await_user),
       message: String(obj.message ?? ""),
-      decision: obj.data?.decision ?? null,
+      decision: readTeamDecision(obj.data?.decision),
     };
   } catch {
     /* fall through */
@@ -308,11 +300,19 @@ type WeekClaim = { userId: string; weekStart: string; held: boolean; settled: bo
  * every user, locale and phase; the second carries what changes by phase and
  * locale, after the cache breakpoint.
  */
-export function buildCouncilSystem(isOpening: boolean, locale: string): [string, string] {
-  const phase = isOpening
-    ? "OPENING: Kai opens briefly, invite the user to check in. Set await_user=true. At most 2 speakers. Do NOT invent the user's reply."
-    : "CONTINUE: Respond to the user's real message. Prefer 1–2 relevant coaches. If ready for a Team Decision, include data.decision and set await_user=false; otherwise await_user=true.";
+export type CouncilPhase = "opening" | "review" | "continue";
 
+const PHASES: Record<CouncilPhase, string> = {
+  opening:
+    "OPENING: Kai opens briefly, invite the user to check in. Set await_user=true. At most 2 speakers. Do NOT invent the user's reply.",
+  // The user's first answer: everyone looks at the week once, and the meeting has a result.
+  review:
+    "REVIEW: The user just checked in. Alex, Maya and Leo each say in 1-2 short sentences what they see in the week from WEEKLY_SNAPSHOT and the check-in; a coach without any fact to go on asks for the one thing that is missing instead. Then Kai closes. Include data.decision and set await_user=false, unless safety needs an answer first.",
+  continue:
+    "CONTINUE: Respond to the user's real message. Prefer 1–2 relevant coaches. If this changes the Team Decision, include the new data.decision and set await_user=false; otherwise decision=null and await_user=true.",
+};
+
+export function buildCouncilSystem(phase: CouncilPhase, locale: string): [string, string] {
   const system = [
     CORE_CAPSULE,
     SAFETY_CAPSULE,
@@ -324,12 +324,19 @@ export function buildCouncilSystem(isOpening: boolean, locale: string): [string,
   ].join("\n\n");
 
   const turnSystem = [
-    phase,
+    PHASES[phase],
     buildReplyLanguageDirective(resolveLocale(locale)),
-    `Return ONLY JSON: { "schema_version":"${SCHEMA_VERSION}", "coach":"council", "message":"<short kai transition or summary>", "intent":"council_turn", "data": { "await_user": true|false, "speakers":[{ "coach":"kai"|"alex"|"maya"|"leo", "message":"..." }], "decision": null|object } }`,
+    `Return ONLY JSON: { "schema_version":"${SCHEMA_VERSION}", "coach":"council", "message":"<short kai transition or summary>", "intent":"council_turn", "data": { "await_user": true|false, "speakers":[{ "coach":"kai"|"alex"|"maya"|"leo", "message":"..." }], "decision": null|{ "summary":"<what the team decided, one short sentence>", "priorities":["<at most 3, each a few words the user can do this week>"] } } }`,
   ].join("\n\n");
 
   return [system, turnSystem];
+}
+
+/** Same clean-up as every other line a coach says; null when nothing usable is left. */
+function cleanDecision(decision: TeamDecision | null, locale: string): TeamDecision | null {
+  if (!decision) return null;
+  const clean = (text: string) => sanitizeCoachVisibleText(text, locale, "kai").replace(/\s+/g, " ").trim();
+  return readTeamDecision({ summary: clean(decision.summary), priorities: decision.priorities.map(clean) });
 }
 
 /**
@@ -543,6 +550,7 @@ async function runCouncilTurnClaimed(params: {
     water: analytics.today.waterLiters,
     calories: `${analytics.today.caloriesConsumed}/${analytics.today.calorieGoal}`,
     protein: analytics.today.proteinG,
+    week: lastSevenDaysFacts(analytics),
     profile: profileFacts,
     teammate,
   });
@@ -564,7 +572,14 @@ async function runCouncilTurnClaimed(params: {
     throw error;
   }
 
-  const [system, turnSystem] = buildCouncilSystem(isOpening, locale);
+  // The user's first message of this week's meeting gets the whole team.
+  const isFirstAnswer = !history.some(
+    (m) => m.sender === "user" && new Date(m.createdAt).getTime() >= weekStartMs,
+  );
+  const [system, turnSystem] = buildCouncilSystem(
+    isOpening ? "opening" : isFirstAnswer ? "review" : "continue",
+    locale,
+  );
 
   const userContent = [
     "Weekly snapshot (DATA):",
@@ -610,12 +625,15 @@ async function runCouncilTurnClaimed(params: {
 
   const parsed = tryParseCouncilJson(content);
   const speakers: CouncilSpeaker[] = parsed?.speakers?.length
-    ? parsed.speakers.slice(0, 3)
+    ? parsed.speakers.slice(0, 4)
     : [{ coachId: "kai", text: sanitizeUserText(content, 500) }];
   const awaitUser = parsed ? parsed.awaitUser : isOpening;
-  const decisionComplete = Boolean(
-    parsed && !awaitUser && parsed.decision != null && parsed.decision !== false,
-  );
+  const decision = !isOpening && !awaitUser ? cleanDecision(parsed?.decision ?? null, locale) : null;
+  const decisionComplete = decision !== null;
+
+  // One clock for the whole turn, a millisecond apart, so the thread keeps its order.
+  const turnStart = Date.now();
+  const at = (step: number) => new Date(turnStart + step).toISOString();
 
   // Persist user message if any
   if (params.userMessage?.trim()) {
@@ -627,10 +645,10 @@ async function runCouncilTurnClaimed(params: {
       message_type: "text",
       content: encryptMessageContent(sanitizeUserText(params.userMessage, 4000)),
       locale,
+      created_at: at(0),
     });
   }
 
-  const decision = parsed?.decision ?? null;
   const rows = speakers.map((s, i) => {
     const isLast = i === speakers.length - 1;
     let visible = sanitizeCoachVisibleText(s.text, locale, s.coachId);
@@ -654,17 +672,32 @@ async function runCouncilTurnClaimed(params: {
       payload: {
         schema_version: SCHEMA_VERSION,
         coach: "council",
-        intent: decisionComplete ? "council_decision" : "council_turn",
-        data: {
-          await_user: isLast ? awaitUser : false,
-          speaker: s.coachId,
-          ...(isLast && decision != null ? { decision } : {}),
-        },
+        intent: "council_turn",
+        data: { await_user: isLast ? awaitUser : false, speaker: s.coachId },
       } as unknown as Json,
       tokens_used: i === 0 ? usageTokens : 0,
       locale,
+      created_at: at(i + 1),
     };
   });
+
+  // The decision is a message of its own: its text is encrypted like any other,
+  // while a payload would keep "ease off the squat, sore knee" readable.
+  if (decision) {
+    rows.push({
+      ...rows[rows.length - 1]!,
+      coach_id: "kai",
+      content: encryptMessageContent(teamDecisionText(decision)),
+      payload: {
+        schema_version: SCHEMA_VERSION,
+        coach: "council",
+        intent: TEAM_DECISION_INTENT,
+        data: { await_user: false, speaker: "kai" },
+      },
+      tokens_used: 0,
+      created_at: at(rows.length + 1),
+    });
+  }
 
   const { data: inserted, error } = await admin
     .from("chat_messages")
@@ -682,8 +715,7 @@ async function runCouncilTurnClaimed(params: {
   }
   claim.settled = true;
 
-  if (decisionComplete && decision != null) {
-    // Team Decision already persisted on chat_messages payload.
+  if (decision) {
     await emitKaiosEventBestEffort({
       category: "council",
       type: "council_decision",
@@ -712,7 +744,9 @@ async function runCouncilTurnClaimed(params: {
   }
 
   return {
-    messages: decryptMessageRows(inserted).map(mapChatMessageRow),
+    messages: decryptMessageRows(inserted)
+      .map(mapChatMessageRow)
+      .sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt)),
     awaitUser,
     decisionComplete,
   };

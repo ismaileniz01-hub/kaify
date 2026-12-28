@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Lock } from "lucide-react";
 import { useCallback, useEffect, useState, type CSSProperties } from "react";
 import { MessageRow } from "@/components/messages/MessageRow";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -14,7 +14,7 @@ import { useLang } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { apiGet, ApiClientError } from "@/lib/api/client";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
-import { canUseTeamChat, isTeamChatPlan } from "@/lib/billing/team-chat-access";
+import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { formatInboxTime } from "@/lib/i18n/format";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
@@ -120,13 +120,7 @@ export default function MessagesPage() {
   const localizeField = (value: string) =>
     value.startsWith("contact.") ? t(value as "contact.alex.role") : value;
 
-  const planAllowsTeam = !isAuthenticated || isTeamChatPlan(profile?.tier);
-  const teamUnlocked =
-    !isAuthenticated ||
-    canUseTeamChat({
-      tier: profile?.tier,
-      teamChatUnlocked: profile?.teamChatUnlocked,
-    });
+  const teamUnlocked = !isAuthenticated || canUseTeamChat(profile?.tier);
 
   const showInboxSkeleton =
     (sessionLoading || (isAuthenticated && inbox === null && !loadError)) &&
@@ -198,9 +192,9 @@ export default function MessagesPage() {
           </div>
         )}
 
-        {planAllowsTeam && !sessionLoading && (
+        {!sessionLoading && (
           <Link
-            href={teamUnlocked ? "/chat/team" : "/membership"}
+            href="/chat/team"
             className="ms-team ink-enter ink-press"
             style={{ "--i": 4 } as CSSProperties}
             data-locked={teamUnlocked ? undefined : true}
@@ -224,7 +218,11 @@ export default function MessagesPage() {
                 {teamUnlocked ? t("messages.team_sub") : t("messages.team_locked")}
               </p>
             </div>
-            <ChevronRight className="ms-team__chevron h-4 w-4 rtl:rotate-180" aria-hidden />
+            {teamUnlocked ? (
+              <ChevronRight className="ms-team__chevron h-4 w-4 rtl:rotate-180" aria-hidden />
+            ) : (
+              <Lock className="ms-team__chevron h-4 w-4" aria-hidden />
+            )}
           </Link>
         )}
       </main>
