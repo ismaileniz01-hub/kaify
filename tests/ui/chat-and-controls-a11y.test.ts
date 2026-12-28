@@ -36,13 +36,13 @@ describe("chat delete selection and control names (K-080)", () => {
   });
 
   it("settings language search and unit select have accessible names", () => {
-    const settings = read("app/(app)/settings/page.tsx");
-    expect(settings).toMatch(/placeholder=\{`\$\{t\("settings\.lang"\)\}\.\.\.`\}\s+aria-label=\{t\("settings\.lang"\)\}/);
-    expect(settings).toMatch(/<select\s+aria-label=\{t\("settings\.unit"\)\}/);
+    // The rest (every switch and button by its name) is in e2e/settings.spec.ts.
+    expect(read("components/settings/LanguageSheet.tsx")).toMatch(/type="search"[\s\S]*?aria-label=\{t\(/);
+    expect(read("app/(app)/settings/page.tsx")).toMatch(/role="group"\s+aria-label=\{t\("settings\.unit"\)\}/);
   });
 
   it("the profile photo file input is named and out of the tab order", () => {
-    const account = read("components/account/MyAccountPage.tsx");
+    const account = read("app/(app)/settings/profile/page.tsx");
     expect(account).toMatch(/className="sr-only"\s+tabIndex=\{-1\}\s+aria-label=\{t\("profile\.change_photo"\)\}/);
   });
 });

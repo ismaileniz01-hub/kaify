@@ -82,10 +82,13 @@ describe("page titles, one H1, a main landmark (K-130)", () => {
   });
 
   it("pages that had no <main> now have one", () => {
-    for (const page of ["settings/security/page.tsx", "admin/page.tsx"]) {
-      const src = read(`app/(app)/${page}`);
-      expect(src).toMatch(/<main className="min-h-screen/);
-      expect(src.trimEnd()).toMatch(/<\/main>\s+\);\s+\}$/);
+    // Settings screens share one frame, so the landmark is there once for all.
+    expect(read("components/settings/SettingsKit.tsx").match(/<main /g)).toHaveLength(1);
+    for (const page of ["page", "profile/page", "security/page", "notifications/page"]) {
+      expect(read(`app/(app)/settings/${page}.tsx`)).toMatch(/<SettingsPage/);
     }
+    const admin = read("app/(app)/admin/page.tsx");
+    expect(admin).toMatch(/<main className="min-h-screen/);
+    expect(admin.trimEnd()).toMatch(/<\/main>\s+\);\s+\}$/);
   });
 });

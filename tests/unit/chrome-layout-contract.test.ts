@@ -21,7 +21,8 @@ describe("phase 3–4 chrome contract", () => {
     const board = welcome.indexOf('href="/leaderboard"');
     expect(board).toBeGreaterThan(chip);
     expect(welcome).toContain('aria-label={t("nav.leaderboard")}');
-    expect(welcome).toContain("<HeaderMenu");
+    // The avatar opens Settings; there is no second menu for the account.
+    expect(welcome).toContain('href="/settings"');
     expect(welcome).not.toContain('href: "/leaderboard"');
     expect(welcome).not.toContain("<GemBalance");
     expect(welcome).not.toContain("<FreezieBalance");

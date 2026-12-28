@@ -103,7 +103,7 @@ describe("wave C+D native UX remaining gaps", () => {
     expect(source("hooks/useScrollFocusedInputIntoView.ts")).toContain(
       "bindKeyboardReveal",
     );
-    expect(source("app/(app)/settings/page.tsx")).toContain(
+    expect(source("app/(app)/settings/profile/page.tsx")).toContain(
       "useScrollFocusedInputIntoView",
     );
     expect(source("components/auth/SignupWizard.tsx")).toContain(
@@ -135,8 +135,8 @@ describe("wave C+D native UX remaining gaps", () => {
   });
 
   it("does not hang account loading without a retry path", () => {
-    expect(source("components/account/MyAccountPage.tsx")).toContain("loadStuck");
-    expect(source("components/account/MyAccountPage.tsx")).toContain("offline.retry");
+    expect(source("app/(app)/settings/profile/page.tsx")).toContain("onRetry={error?.load ? load");
+    expect(source("components/settings/use-user-settings.ts")).toContain("retry: error?.load ? load");
   });
 
   it("reads saved theme before first paint and keeps chat delete undo", () => {
@@ -167,7 +167,9 @@ describe("wave E UX locks", () => {
     expect(security).not.toContain("enrollError?.message");
     expect(security).not.toContain("unenrollError.message");
     expect(security).not.toContain("signOutError.message");
-    expect(security).toContain('t("mfa.error.enroll")');
+    const twoStep = source("components/settings/TwoStepSheet.tsx");
+    expect(twoStep).toContain('t("mfa.error.enroll")');
+    expect(twoStep).not.toMatch(/rror\??\.message/);
   });
 
   it("pads notification and country sheets for the home indicator", () => {
@@ -204,12 +206,9 @@ describe("signup legal gate (source contract)", () => {
     expect(app).toContain("loginOnly");
     expect(app).not.toContain("Continue to Paddle");
     expect(app).not.toContain("Browser.open");
-    expect(source("components/account/MyAccountPage.tsx")).toContain(
-      "myaccount.members_only",
-    );
-    expect(source("components/account/MyAccountPage.tsx")).not.toContain(
-      "openExternalUrl(WEB_PRICING_URL)",
-    );
+    for (const file of ["app/(app)/settings/page.tsx", "components/settings/AccountHero.tsx"]) {
+      expect(source(file)).not.toMatch(/WEB_PRICING_URL|"\/pricing"/);
+    }
     expect(source("android/app/src/main/AndroidManifest.xml")).not.toContain(
       "READ_MEDIA_IMAGES",
     );

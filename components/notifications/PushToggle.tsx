@@ -1,22 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { BellRing, BellOff, Loader2 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
-import { apiPost, getApiAuthHeaders, resolveApiPath } from "@/lib/api/client";
-import { CONSENT_TYPES } from "@/lib/legal/constants";
-import { hapticSelection } from "@/lib/native/haptics";
-import {
-  ensurePushReady,
-  getPushPermission,
-  hasActiveSubscription,
-  isPushAvailable,
-  subscribeToPush,
-  unsubscribeFromPush,
-} from "@/lib/push/unified";
 import { useNativeApp } from "@/lib/native/platform";
-
-type State = "loading" | "unsupported" | "denied" | "off" | "on" | "busy";
+import { usePushToggle } from "./use-push-toggle";
 
 /**
  * In-panel banner to enable/disable phone push notifications. Hidden entirely on
@@ -25,68 +13,14 @@ type State = "loading" | "unsupported" | "denied" | "off" | "on" | "busy";
 export function PushToggle() {
   const { t } = useLang();
   const native = useNativeApp();
-  const [state, setState] = useState<State>("loading");
+  const { state, hasConsent, enable: turnOn, disable } = usePushToggle();
   const [consentChecked, setConsentChecked] = useState(false);
-  const [hasConsent, setHasConsent] = useState(false);
-
-  useEffect(() => {
-    let active = true;
-    void (async () => {
-      if (!(await isPushAvailable())) {
-        if (active) setState("unsupported");
-        return;
-      }
-      await ensurePushReady();
-      const permission = await getPushPermission();
-      const subscribed = await hasActiveSubscription();
-      try {
-        const status = await fetch(resolveApiPath("/api/consent"), {
-          credentials: "include",
-          headers: await getApiAuthHeaders(),
-        }).then((r) => r.json());
-        if (active && status.success) {
-          setHasConsent(Boolean(status.data?.pushNotifications));
-        }
-      } catch {
-        // ignore
-      }
-      if (!active) return;
-      if (permission === "denied") setState("denied");
-      else setState(subscribed && permission === "granted" ? "on" : "off");
-    })();
-    return () => {
-      active = false;
-    };
-  }, []);
 
   if (state === "loading" || state === "unsupported") return null;
 
-  async function enable() {
-    if (!consentChecked && !hasConsent) return;
-    void hapticSelection();
-    setState("busy");
-    try {
-      if (!hasConsent) {
-        await apiPost("/api/consent", {
-          consentType: CONSENT_TYPES.PUSH_NOTIFICATIONS,
-        });
-        setHasConsent(true);
-      }
-      const result = await subscribeToPush();
-      if (result.ok) setState("on");
-      else if (result.reason === "denied") setState("denied");
-      else setState("off");
-    } catch {
-      setState("off");
-    }
-  }
-
-  async function disable() {
-    void hapticSelection();
-    setState("busy");
-    await unsubscribeFromPush();
-    setState("off");
-  }
+  const enable = async () => {
+    if (consentChecked || hasConsent) await turnOn();
+  };
 
   return (
     <div className="push-wrap">

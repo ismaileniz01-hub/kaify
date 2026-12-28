@@ -21,7 +21,8 @@ const AUTH_ROUTES = [
   "/settings",
   "/leaderboard",
   "/trophy-road",
-  "/myaccount",
+  "/settings/profile",
+  "/settings/security",
   "/library",
   "/streak",
 ] as const;

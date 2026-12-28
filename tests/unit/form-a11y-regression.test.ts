@@ -5,7 +5,6 @@ import { componentSource } from "../helpers/source";
 
 const FORMS = [
   "components/onboarding/OnboardingProfileForm.tsx",
-  "components/ProfileModal.tsx",
   "components/auth/SignupWizard.tsx",
   "components/auth/KaiEmailLogin.tsx",
   "components/auth/StepUpChallenge.tsx",
@@ -16,6 +15,13 @@ describe("auth/onboarding form a11y (A11Y-006)", () => {
     const src = componentSource(rel);
     expect(src.includes("htmlFor") || src.includes("htmlfor")).toBe(true);
     expect(src).toMatch(/aria-invalid|ariaInvalid/);
+  });
+
+  it("personal details in Settings label their fields and mark a wrong one", () => {
+    expect(componentSource("components/settings/SettingsKit.tsx")).toContain("htmlFor={id}");
+    const page = componentSource("app/(app)/settings/profile/page.tsx");
+    expect(page).toContain("aria-invalid");
+    expect(page).toContain("aria-describedby");
   });
 
   it("the sign-in card does not mount a duplicate OTP text input", () => {

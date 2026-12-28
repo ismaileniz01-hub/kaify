@@ -1,10 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { apiDelete, ApiClientError } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
+import { SettingsRow } from "./SettingsKit";
 import { looksLikeNativeWebView } from "@/lib/native/sign-out-native";
 import {
   StepUpChallenge,
@@ -52,19 +54,19 @@ export function DeleteAccountSection() {
 
   if (!open) {
     return (
-      <button
-        type="button"
+      <SettingsRow
+        danger
+        icon={Trash2}
+        label={t("settings.delete.action")}
+        hint={t("settings.delete.hint")}
         onClick={() => setOpen(true)}
-        className="st-action st-action--bad"
-      >
-        {t("settings.delete.action")}
-      </button>
+      />
     );
   }
 
   if (needsStepUp) {
     return (
-      <div className="mt-3">
+      <div className="st-inset">
         <StepUpChallenge
           onCancel={() => setNeedsStepUp(false)}
           onVerified={() => {
@@ -77,11 +79,11 @@ export function DeleteAccountSection() {
   }
 
   return (
-    <div className="mt-3 space-y-3" data-keyboard-scope>
+    <div className="st-inset space-y-3 ink-enter" data-keyboard-scope>
       <p className="st-label">{t("settings.delete.title")}</p>
       <p className="ink-meta">{t("settings.delete.retention")}</p>
       <label className="block">
-        <span className="type-caption type-muted">{t("settings.delete.reason_label")}</span>
+        <span className="ink-meta">{t("settings.delete.reason_label")}</span>
         <textarea
           value={reason}
           onChange={(e) => setReason(e.target.value)}
@@ -91,15 +93,17 @@ export function DeleteAccountSection() {
         />
       </label>
       <label className="block">
-        <span className="type-caption type-muted">{t("settings.delete.confirm_label")}</span>
+        <span className="ink-meta">{t("settings.delete.confirm_label")}</span>
         <input
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
           className="st-input mt-1 w-full px-3 py-2 font-mono"
           placeholder="DELETE"
+          autoCapitalize="characters"
+          autoComplete="off"
         />
       </label>
-      {error && <p className="text-xs text-[var(--bad)]">{error}</p>}
+      {error && <p role="alert" className="text-xs text-[var(--bad)]">{error}</p>}
       <div className="flex gap-2">
         <button
           type="button"
@@ -113,7 +117,7 @@ export function DeleteAccountSection() {
           data-keyboard-cta
           disabled={confirm !== "DELETE" || busy}
           onClick={() => void deleteAccount()}
-          className="ink-button st-button--bad flex-1 disabled:opacity-40"
+          className="ink-button st-button--bad flex-1"
         >
           {busy ? t("common.loading") : t("settings.delete.submit")}
         </button>

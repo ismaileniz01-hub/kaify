@@ -10,6 +10,7 @@
  * K-120 adds credit_gem_purchase and mark_gem_purchase_refunded, K-121 buy_freezies
  * and K-122 buy_app_icon, all service_role only (50).
  * credit_freezie_purchase and mark_freezie_purchase_refunded ($0.99 Freezie), service_role only (52).
+ * list_my_sessions and revoke_my_session for the device list in settings (55).
  * The 4 removed names are NOT prosecdef on live schema:
  *   build_usage_node, is_valid_timezone, set_updated_at, protect_profile_columns.
  */
@@ -26,7 +27,7 @@ export type RpcRegistryEntry = {
 };
 
 /** Live clean-schema SECURITY DEFINER count (pg_proc.prosecdef). */
-export const AUDIT_SECURITY_DEFINER_COUNT = 53;
+export const AUDIT_SECURITY_DEFINER_COUNT = 55;
 
 export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   // ---- client_callable (EXECUTE granted to authenticated and/or anon) ----
@@ -38,6 +39,8 @@ export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   { name: "is_admin", mode: "client_callable" },
   { name: "mark_notifications_read", mode: "client_callable" },
   { name: "rate_coach_message", mode: "client_callable" },
+  { name: "list_my_sessions", mode: "client_callable", note: "Only the caller's own sessions" },
+  { name: "revoke_my_session", mode: "client_callable", note: "Never the session in use" },
   {
     name: "admin_get_cache_hit_stats",
     mode: "client_callable",

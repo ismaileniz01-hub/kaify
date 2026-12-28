@@ -1805,6 +1805,20 @@ export type Database = {
         Args: { p_message_id: string; p_rating: number; p_reason?: string | null };
         Returns: boolean;
       };
+      list_my_sessions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          created_at: string;
+          last_seen_at: string;
+          user_agent: string | null;
+          is_current: boolean;
+        }[];
+      };
+      revoke_my_session: {
+        Args: { p_session_id: string };
+        Returns: boolean;
+      };
       mark_notifications_read: {
         Args: { p_ids?: string[] | null };
         Returns: number;

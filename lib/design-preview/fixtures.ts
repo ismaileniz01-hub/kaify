@@ -7,7 +7,9 @@
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { PREVIEW_CHATS, PREVIEW_INBOX } from "./fixtures-chat";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
-import type { ProfileDTO } from "@/lib/types/domain.types";
+import type { ProfileDTO, UsageStatusDTO } from "@/lib/types/domain.types";
+import type { SessionDevicesDTO } from "@/lib/services/session-devices.service";
+import type { SupportTicketDTO } from "@/lib/services/support.service";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
 import type { HomeDTO } from "@/lib/services/home.service";
 import { homeToday } from "@/lib/home/today";
@@ -51,6 +53,13 @@ export const PREVIEW_PROFILE: ProfileDTO = {
   referralCode: "DENIZ7",
   referredByCode: null,
   teamChatUnlocked: true,
+  healthNotes: { allergies: "Fıstık", healthConditions: "Sol dizde eski sakatlık", dislikedFoods: "" },
+  trainingSetup: {
+    trainingHistory: "1_3y",
+    trainingDaysPerWeek: 4,
+    activityLevel: "moderately_active",
+    dietaryPreference: "omnivore",
+  },
   createdAt: NOW,
   updatedAt: NOW,
 };
@@ -204,6 +213,45 @@ export const PREVIEW_SESSION: SessionBundleDTO = {
 };
 
 /** GET responses by path (query string ignored). Screens add theirs as they are redesigned. */
+const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+
+const usageNode = (used: number, limit: number, days: number) => ({
+  used,
+  limit,
+  remaining: limit - used,
+  percent: (used / limit) * 100,
+  warning: null,
+  resetsAt: new Date(Date.now() + days * 86_400_000).toISOString(),
+});
+
+const PREVIEW_USAGE: UsageStatusDTO = {
+  tier: "pro",
+  textWeek: usageNode(84_000, 250_000, 3),
+  textTokens: usageNode(410_000, 1_000_000, 17),
+  textDay: null,
+  mayaPhoto: usageNode(38, 90, 17),
+  leoPhoto: usageNode(3, 10, 17),
+};
+
+const PREVIEW_DEVICES: SessionDevicesDTO = {
+  available: true,
+  devices: [
+    { id: "00000000-0000-4000-8000-0000000000a1", label: "iPhone · Kaify", kind: "phone", current: true, lastSeenAt: NOW },
+    { id: "00000000-0000-4000-8000-0000000000a2", label: "Windows · Chrome", kind: "computer", current: false, lastSeenAt: hoursAgo(26) },
+  ],
+};
+
+const PREVIEW_SUPPORT: SupportTicketDTO = {
+  id: "00000000-0000-4000-8000-0000000000b1",
+  subject: "Support request",
+  status: "open",
+  updatedAt: hoursAgo(2),
+  messages: [
+    { id: "s1", sender: "user", body: "Merhaba, faturamı nereden indirebilirim?", createdAt: hoursAgo(5) },
+    { id: "s2", sender: "admin", body: "Merhaba Deniz! Ayarlar > Üyelik sayfasının altında tüm faturaların var.", createdAt: hoursAgo(2) },
+  ],
+};
+
 export const PREVIEW_GET: Record<string, unknown> = {
   "/api/session": PREVIEW_SESSION,
   "/api/profile": PREVIEW_PROFILE,
@@ -236,6 +284,10 @@ export const PREVIEW_GET: Record<string, unknown> = {
     primaryGoal: "lose_weight",
     goalsConfigured: true,
   },
+  "/api/usage": PREVIEW_USAGE,
+  "/api/consent": { termsPrivacy: true, aiHealth: true, photoAnalysis: true, pushNotifications: false },
+  "/api/session/devices": PREVIEW_DEVICES,
+  "/api/support": PREVIEW_SUPPORT,
   "/api/leaderboard/country": {
     leaderboard: [
       ["de", 18_420, 612],

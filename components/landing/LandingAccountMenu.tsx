@@ -137,7 +137,7 @@ export function LandingAccountMenu({ snapshot }: { snapshot: AccountSnapshot }) 
       {open ? (
         <div className="landing-account-menu" role="menu">
           <Link
-            href="/myaccount"
+            href="/settings"
             role="menuitem"
             className="landing-account-item"
             onClick={() => setOpen(false)}
