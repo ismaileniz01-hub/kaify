@@ -48,7 +48,7 @@ export function InlineAlert({
       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-current/10">
         <Icon className="h-4 w-4" aria-hidden />
       </span>
-      <p className="type-body min-w-48 flex-1 text-current">{message}</p>
+      <p className={`type-body flex-1 text-current ${message.length > 60 ? "min-w-48" : "min-w-32"}`}>{message}</p>
       <div className="ms-auto flex shrink-0 items-center gap-1">
         {actionHref && actionLabel ? (
           <Link

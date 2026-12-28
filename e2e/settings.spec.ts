@@ -153,4 +153,19 @@ test.describe("settings", () => {
     await page.goto("/myaccount");
     await expect(page).toHaveURL(/\/settings$/);
   });
+
+  test("nothing jumps while the page fills in", async ({ page }) => {
+    await fakeSignedIn(page);
+    await page.addInitScript(() => {
+      const seen = window as unknown as { shift: number };
+      seen.shift = 0;
+      new PerformanceObserver((list) => {
+        for (const entry of list.getEntries() as (PerformanceEntry & { value: number })[]) seen.shift += entry.value;
+      }).observe({ type: "layout-shift", buffered: true });
+    });
+    await page.goto("/settings");
+    await expect(page.locator(".st-hero__usage")).toBeVisible();
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => (window as unknown as { shift: number }).shift)).toBeLessThan(0.05);
+  });
 });

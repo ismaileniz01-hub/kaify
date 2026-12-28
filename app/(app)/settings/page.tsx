@@ -37,7 +37,7 @@ const UNITS: UnitSystem[] = ["metric", "imperial"];
 
 export default function SettingsRoute() {
   const { lang, setLang, unit, setUnit, t } = useLang();
-  const { isAuthenticated, isAdmin, profile, signOut } = useSession();
+  const { isAuthenticated, isLoading, isAdmin, profile, signOut } = useSession();
   const { settings, save, saved, error, dismissError, retry } = useUserSettings();
   const [langOpen, setLangOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
@@ -83,7 +83,7 @@ export default function SettingsRoute() {
       onDismissError={dismissError}
       onRetry={retry}
     >
-      {isAuthenticated ? <AccountHero /> : null}
+      {isAuthenticated || isLoading ? <AccountHero /> : null}
 
       <SettingsGroup title={t("settings.account")} index={1}>
         <SettingsRow
