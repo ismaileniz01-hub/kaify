@@ -249,10 +249,10 @@ export function ArrivalIntro({
         <span className="arrival__scan" />
         <span className="arrival__dust" />
         {/* The site's own wordmark (emblem, KAIFY, AI), brought online with
-            the lights: the dots pop in, each letter rises out of a blur and
+            the lights: the emblem pops in, each letter rises out of a blur and
             AI fades in, then a soft light sweep crosses it. */}
         <p className="arrival__brand" aria-hidden>
-          <KaifyEmblem size="1.45em" className="arrival__emblem" />
+          <KaifyEmblem size="2em" className="arrival__emblem" />
           <span className="arrival__name">
             <b className="arrival__word">
               {BRAND.map((letter, i) => (

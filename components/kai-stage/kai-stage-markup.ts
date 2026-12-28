@@ -3,6 +3,7 @@
  * constant SVG/HTML and translated labels, which are escaped. Element ids are
  * prefixed ks- because one stage lives on a page at a time.
  */
+import { EMBLEM_MARKUP, EMBLEM_VIEW_BOX } from "@/components/brand/emblem-shape";
 
 const esc = (value: string) =>
   value.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -24,5 +25,5 @@ export function kaiStagePaws(a: string): string {
 }
 
 export function kaiStageIntro(l: { tagline: string; tap: string; skip: string }): string {
-  return `    <div class="bloom" id="ks-ibloom"></div><div class="shock" id="ks-ishock"></div><div class="idots" id="ks-idots"><i style="--c:#ff5c61;--wd:0s"><b></b></i><i style="--c:#3ddc97;--wd:.2s"><b></b></i><i style="--c:#5aa9ff;--wd:.4s"><b></b></i><i style="--c:#a98bff;--wd:.6s"><b></b></i></div><div class="iword" id="ks-iword"><span><b>K</b></span><span><b>A</b></span><span><b>I</b></span><span><b>F</b></span><span><b>Y</b></span><span class="sp"><b> </b></span><span><b class="ai">A</b></span><span><b class="ai">I</b></span></div><div class="itag" id="ks-itag" data-label="tagline">${esc(l.tagline)}</div><svg class="iglyph" id="ks-irow" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="3.4" r="2.7" fill="#ff5c61"/><circle cx="16.6" cy="10" r="2.7" fill="#3ddc97"/><circle cx="10" cy="16.6" r="2.7" fill="#5aa9ff"/><circle cx="3.4" cy="10" r="2.7" fill="#a98bff"/></svg><div class="itap" data-label="tap">${esc(l.tap)}</div><div class="flash" id="ks-iflash"></div><button class="iskip" id="ks-iskip" type="button" data-label="skip">${esc(l.skip)}</button>`;
+  return `    <div class="bloom" id="ks-ibloom"></div><div class="shock" id="ks-ishock"></div><div class="idots" id="ks-idots"><i style="--c:#ff5c61;--wd:0s"><b></b></i><i style="--c:#3ddc97;--wd:.2s"><b></b></i><i style="--c:#5aa9ff;--wd:.4s"><b></b></i><i style="--c:#a98bff;--wd:.6s"><b></b></i></div><div class="iword" id="ks-iword"><span><b>K</b></span><span><b>A</b></span><span><b>I</b></span><span><b>F</b></span><span><b>Y</b></span><span class="sp"><b> </b></span><span><b class="ai">A</b></span><span><b class="ai">I</b></span></div><div class="itag" id="ks-itag" data-label="tagline">${esc(l.tagline)}</div><svg class="iglyph" id="ks-irow" viewBox="${EMBLEM_VIEW_BOX}" aria-hidden="true">${EMBLEM_MARKUP}</svg><div class="itap" data-label="tap">${esc(l.tap)}</div><div class="flash" id="ks-iflash"></div><button class="iskip" id="ks-iskip" type="button" data-label="skip">${esc(l.skip)}</button>`;
 }

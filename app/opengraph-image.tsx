@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { EMBLEM_PARTS, EMBLEM_VIEW_BOX } from "@/components/brand/emblem-shape";
 
 export const alt = "Kaify Ai — Your Personal Coach Team";
 export const size = { width: 1200, height: 630 };
@@ -18,8 +19,14 @@ export default function OpenGraphImage() {
           padding: "72px",
           background: "linear-gradient(135deg, #0a0a0a 0%, #1a1028 55%, #0a0a0a 100%)",
           color: "white",
+          position: "relative",
         }}
       >
+        <svg viewBox={EMBLEM_VIEW_BOX} width={300} height={300} style={{ position: "absolute", right: 72, top: 60 }}>
+          {EMBLEM_PARTS.map(({ fill, d }) => (
+            <path key={fill} fill={fill} fillRule="evenodd" d={d} />
+          ))}
+        </svg>
         <div
           style={{
             fontSize: 28,
@@ -36,7 +43,7 @@ export default function OpenGraphImage() {
             fontSize: 64,
             fontWeight: 700,
             lineHeight: 1.1,
-            maxWidth: 900,
+            maxWidth: 780,
           }}
         >
           Your personal coach team

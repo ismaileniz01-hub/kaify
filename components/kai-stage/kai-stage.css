@@ -301,7 +301,7 @@ html[data-kai-intro] .kstage .idots b::after{animation:ks-idle 2.4s var(--soft) 
 .kstage .iword .sp{width:.3em}
 .kstage .iword .ai{background:linear-gradient(100deg,#d9ccff,#a98bff 45%,#7cc0ff);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700}
 .kstage .itag{position:absolute;left:0;right:0;top:46%;margin-top:28px;text-align:center;font-size:13.5px;color:var(--fg-2);letter-spacing:.02em;opacity:0}
-.kstage .iglyph{position:absolute;left:50%;top:46%;width:40px;height:40px;margin:-86px 0 0 -20px;opacity:0;overflow:visible;filter:drop-shadow(0 0 8px rgb(169 139 255 / .6))}
+.kstage .iglyph{position:absolute;left:50%;top:46%;width:84px;height:84px;margin:-128px 0 0 -42px;opacity:0;overflow:visible;filter:drop-shadow(0 0 8px rgb(169 139 255 / .6))}
 .kstage .itap{position:absolute;left:0;right:0;top:46%;margin-top:64px;text-align:center;font-size:13px;font-weight:520;letter-spacing:.16em;color:var(--fg-2);opacity:0;transition:opacity .6s}
 .kstage .intro.wait .itap{opacity:1;animation:ks-tapP 2.4s var(--soft) infinite}
 @keyframes ks-tapP{50%{opacity:.35}}

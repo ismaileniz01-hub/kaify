@@ -1,96 +1,39 @@
 /**
- * Generates PWA / app icons from the brand logo.
+ * Generates the web icons from the brand emblem.
  * Run: node scripts/generate-icons.mjs
  *
  * Outputs to public/icons/:
- *  - icon-192.png, icon-512.png           (transparent, full-bleed)
- *  - maskable-192.png, maskable-512.png   (safe-zone padded on theme bg)
- *  - apple-touch-icon.png (180)           (opaque theme bg — iOS has no alpha)
- *  - badge-72.png                         (small monochrome-ish push badge)
- * Also writes app/icon.png (Next.js favicon) and public/favicon-32.png.
+ *  - icon-192.png, icon-512.png           (rounded tile)
+ *  - maskable-192.png, maskable-512.png   (full tile, emblem in the safe zone)
+ *  - apple-touch-icon.png (180)           (full opaque tile — iOS rounds it)
+ *  - badge-72.png                         (white shape, Android tints it)
+ * Also app/icon.png (Next.js favicon), public/favicon-32.png,
+ * public/kaify-logo.png (placeholder picture), its copy in the native shell,
+ * public/brand/kaify-ai-emblem.png and the market's preview of the usual icon.
  */
 import sharp from "sharp";
 import { mkdir } from "node:fs/promises";
-import path from "node:path";
-
-const SRC = "public/brand/kaify-ai-emblem.png";
-const OUT = "public/icons";
-const THEME_BG = { r: 10, g: 10, b: 10, alpha: 1 }; // #0a0a0a
-
-async function transparent(size, file) {
-  await sharp(SRC)
-    .resize(size, size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toFile(path.join(OUT, file));
-}
-
-async function maskable(size, file) {
-  const inner = Math.round(size * 0.78); // ~11% safe-zone padding each side
-  const logo = await sharp(SRC)
-    .resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toBuffer();
-
-  await sharp({
-    create: { width: size, height: size, channels: 4, background: THEME_BG },
-  })
-    .composite([{ input: logo, gravity: "center" }])
-    .png()
-    .toFile(path.join(OUT, file));
-}
-
-async function appleTouch(size, file) {
-  const inner = Math.round(size * 0.86);
-  const logo = await sharp(SRC)
-    .resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .png()
-    .toBuffer();
-
-  await sharp({
-    create: { width: size, height: size, channels: 4, background: THEME_BG },
-  })
-    .composite([{ input: logo, gravity: "center" }])
-    .png()
-    .toFile(path.join(OUT, file));
-}
-
-async function badge(size, file) {
-  // Push badge: white silhouette of the logo on transparent bg (Android tints it).
-  const inner = Math.round(size * 0.9);
-  const white = await sharp(SRC)
-    .resize(inner, inner, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-    .ensureAlpha()
-    .toColourspace("b-w")
-    .png()
-    .toBuffer();
-
-  await sharp({
-    create: { width: size, height: size, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
-  })
-    .composite([{ input: white, gravity: "center" }])
-    .png()
-    .toFile(path.join(OUT, file));
-}
+import { badgeShape, tile } from "./lib/emblem.mjs";
 
 async function main() {
-  await mkdir(OUT, { recursive: true });
+  await mkdir("public/icons", { recursive: true });
+  const round = { radius: 0.22, emblem: 0.68 };
   await Promise.all([
-    transparent(192, "icon-192.png"),
-    transparent(512, "icon-512.png"),
-    maskable(192, "maskable-192.png"),
-    maskable(512, "maskable-512.png"),
-    appleTouch(180, "apple-touch-icon.png"),
-    badge(72, "badge-72.png"),
-    sharp(SRC)
-      .resize(192, 192, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .png()
-      .toFile("app/icon.png"),
-    sharp(SRC)
-      .resize(32, 32, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
-      .png()
-      .toFile("public/favicon-32.png"),
+    tile(192, round).toFile("public/icons/icon-192.png"),
+    tile(512, round).toFile("public/icons/icon-512.png"),
+    tile(192, { emblem: 0.56 }).toFile("public/icons/maskable-192.png"),
+    tile(512, { emblem: 0.56 }).toFile("public/icons/maskable-512.png"),
+    tile(180, { emblem: 0.66 }).toFile("public/icons/apple-touch-icon.png"),
+    badgeShape(72).toFile("public/icons/badge-72.png"),
+    tile(192, round).toFile("app/icon.png"),
+    // Hardly any room at this size, so the emblem fills the tile.
+    tile(32, { radius: 0.2, emblem: 0.86 }).toFile("public/favicon-32.png"),
+    tile(512, round).toFile("public/kaify-logo.png"),
+    tile(512, round).toFile("native-app/public/kaify-logo.png"),
+    tile(1024, round).toFile("public/brand/kaify-ai-emblem.png"),
+    sharp(await tile(192, round).toBuffer()).webp({ quality: 90 }).toFile("public/app-icons/classic.webp"),
   ]);
-  console.log("Icons generated in", OUT, "+ app/icon.png");
+  console.log("Web icons generated.");
 }
 
 main().catch((err) => {

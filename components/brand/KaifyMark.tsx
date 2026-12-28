@@ -1,18 +1,9 @@
 import type { CSSProperties } from "react";
+import { EMBLEM_PARTS, EMBLEM_VIEW_BOX } from "./emblem-shape";
 
-/** The four coaches, in emblem order: top, right, bottom, left. */
-export const KAIFY_COACH_COLORS = ["#ff5c61", "#3ddc97", "#5aa9ff", "#a98bff"] as const;
-
-const DOTS: ReadonlyArray<readonly [number, number]> = [
-  [10, 3.4],
-  [16.6, 10],
-  [10, 16.6],
-  [3.4, 10],
-];
-
-/** The brand emblem: four coach dots in a diamond. Decorative by default. */
+/** The brand emblem: Kai as a flexed arm, the other three coaches on his back. Decorative by default. */
 export function KaifyEmblem({
-  size = 20,
+  size = 28,
   className,
   title,
 }: {
@@ -23,7 +14,7 @@ export function KaifyEmblem({
 }) {
   return (
     <svg
-      viewBox="0 0 20 20"
+      viewBox={EMBLEM_VIEW_BOX}
       width={size}
       height={size}
       className={className}
@@ -32,8 +23,8 @@ export function KaifyEmblem({
       aria-label={title}
       style={{ overflow: "visible", flex: "none" }}
     >
-      {DOTS.map(([cx, cy], i) => (
-        <circle key={i} cx={cx} cy={cy} r={2.7} fill={KAIFY_COACH_COLORS[i]} />
+      {EMBLEM_PARTS.map(({ fill, d }) => (
+        <path key={fill} fill={fill} fillRule="evenodd" d={d} />
       ))}
     </svg>
   );
@@ -62,7 +53,7 @@ export function KaifyMark({
 }: {
   size?: number;
   className?: string;
-  /** Hide the dots where the emblem already stands next to the word. */
+  /** Hide the emblem where the emblem already stands next to the word. */
   emblem?: boolean;
   style?: CSSProperties;
 }) {
@@ -74,7 +65,7 @@ export function KaifyMark({
       style={{
         display: "inline-flex",
         alignItems: "center",
-        gap: "0.7em",
+        gap: "0.6em",
         lineHeight: 1,
         whiteSpace: "nowrap",
         // The name reads left to right in every language.
@@ -83,7 +74,7 @@ export function KaifyMark({
         ...style,
       }}
     >
-      {emblem && <KaifyEmblem size="1.45em" />}
+      {emblem && <KaifyEmblem size="2em" />}
       <span aria-hidden className="kaify-mark__word" style={{ display: "inline-flex", alignItems: "baseline" }}>
         <b style={{ fontWeight: 640, letterSpacing: "0.3em", marginRight: "-0.3em" }}>KAIFY</b>
         <em style={AI_GRADIENT}>AI</em>

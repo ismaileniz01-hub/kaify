@@ -31,6 +31,7 @@ import {
 } from "../otp-resend-timer";
 import { NativeFitnessWallpaper } from "./NativeFitnessWallpaper";
 import { NativeKaiFrame } from "./NativeKaiFrame";
+import { KaifyEmblem } from "@/components/brand/KaifyMark";
 import { useKai } from "@/components/kai-stage/KaiStage";
 import { NativeOtpDigitInput } from "./NativeOtpDigitInput";
 import { nativeLoginCopy } from "./native-login-copy";
@@ -632,14 +633,9 @@ export function NativeLoginScreen(props: NativeLoginScreenProps) {
 export function NativeArrivalFrame() {
   return (
     <div className="native-arrival" data-testid="native-arrival-frame" aria-hidden>
-      {/* Same mark as kaifyai.org's header: the four coach dots, KAIFY, AI. */}
+      {/* Same mark as kaifyai.org's header: the dragon emblem, KAIFY, AI. */}
       <p className="native-arrival__brand">
-        <svg viewBox="0 0 20 20" width="1.45em" height="1.45em" aria-hidden>
-          <circle cx="10" cy="3.4" r="2.7" fill="#ff5c61" />
-          <circle cx="16.6" cy="10" r="2.7" fill="#3ddc97" />
-          <circle cx="10" cy="16.6" r="2.7" fill="#5aa9ff" />
-          <circle cx="3.4" cy="10" r="2.7" fill="#a98bff" />
-        </svg>
+        <KaifyEmblem size="2em" />
         <b>KAIFY</b>
         <em>AI</em>
       </p>
