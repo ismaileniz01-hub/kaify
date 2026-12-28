@@ -3,15 +3,19 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { Maximize2, X } from "lucide-react";
+import Image from "next/image";
+import { Maximize2, Play, X } from "lucide-react";
 import { apiPost } from "@/lib/api/client";
 import { notifyAnalyticsUpdated } from "@/lib/analytics-client-cache";
 import { setAlexDraft } from "@/lib/chat/alex-draft";
 import { useLang } from "@/lib/lang-context";
 import { demoOf } from "@/lib/exercise-demo";
+import { FILM_CREDITS, filmOf } from "@/lib/exercise-films";
+import { IS_CAMERA_ON } from "@/lib/form-coach/camera";
 import type { ExerciseGroupId } from "@/lib/exercise-library";
 import { InlineAlert } from "@/components/InlineAlert";
 import { DemoVideo } from "@/components/library/DemoVideo";
+import { FilmPlayer } from "@/components/library/FilmPlayer";
 import { ExerciseGuide, useExerciseGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
@@ -37,11 +41,12 @@ export function ExerciseDetailSheet({
   place,
   onClose,
 }: Props) {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   useScrollFocusedInputIntoView();
   const router = useRouter();
   const guide = useExerciseGuide(exerciseKey);
   const demo = demoOf(exerciseKey);
+  const film = filmOf(exerciseKey, lang);
   const [isDemoFull, setIsDemoFull] = useState(false);
   const [checking, setChecking] = useState(false);
   const [confirming, setConfirming] = useState(false);
@@ -133,8 +138,17 @@ export function ExerciseDetailSheet({
     >
         {demo ? (
           <button type="button" className="lb-demo" aria-label={name} aria-haspopup="dialog" onClick={() => setIsDemoFull(true)}>
-            <DemoVideo exerciseKey={exerciseKey} />
-            <Maximize2 aria-hidden />
+            {film ? (
+              <>
+                <Image className="lb-demo__film" src={film.poster} alt="" width={540} height={960} unoptimized />
+                <Play className="lb-demo__play" aria-hidden />
+              </>
+            ) : (
+              <>
+                <DemoVideo exerciseKey={exerciseKey} />
+                <Maximize2 aria-hidden />
+              </>
+            )}
           </button>
         ) : null}
         <div className="p-5">
@@ -220,12 +234,15 @@ export function ExerciseDetailSheet({
 
         {guide ? (
           <>
-            <button type="button" className="ink-button lb-formcheck" lang={guide.lang} onClick={() => setChecking(true)}>
-              {guide.instruction.level === "timer" ? guide.text.ui.timer_start : guide.text.ui.cam_start}
-            </button>
+            {guide.instruction.level === "timer" || IS_CAMERA_ON ? (
+              <button type="button" className="ink-button lb-formcheck" lang={guide.lang} onClick={() => setChecking(true)}>
+                {guide.instruction.level === "timer" ? guide.text.ui.timer_start : guide.text.ui.cam_start}
+              </button>
+            ) : null}
             <ExerciseGuide guide={guide} />
           </>
         ) : null}
+        {film ? <p className="lb-credits" lang="en">{FILM_CREDITS}</p> : null}
         </div>
     </MotionDialog>
     <MotionDialog
@@ -236,7 +253,7 @@ export function ExerciseDetailSheet({
       className="z-[75]"
       panelClassName="lb-demo-full"
     >
-      <DemoVideo exerciseKey={exerciseKey} label={name} />
+      {film ? <FilmPlayer film={film} exerciseKey={exerciseKey} label={name} /> : <DemoVideo exerciseKey={exerciseKey} label={name} />}
       <h2 id="exercise-demo-title" className="ink-title">{name}</h2>
       <button type="button" className="ink-icon-button touch-44" aria-label={t("common.close")} onClick={() => setIsDemoFull(false)}>
         <X size={20} aria-hidden />

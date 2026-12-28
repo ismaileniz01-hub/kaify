@@ -6,6 +6,7 @@ import { Check, Play, RefreshCw, X } from "lucide-react";
 import { FormCheckDialog } from "@/components/form-coach/FormCheckDialog";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
 import { DemoFigure } from "@/components/library/DemoFigure";
+import { IS_CAMERA_ON } from "@/lib/form-coach/camera";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { apiPost } from "@/lib/api/client";
@@ -216,6 +217,7 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const active = run.exercises.find(({ id }) => id === activeId) ?? null;
   const guide = useMemo<LoadedGuide | null>(() => {
     const instruction = active?.key ? getInstruction(active.key) : null;
+    if (instruction && instruction.level !== "timer" && !IS_CAMERA_ON) return null;
     return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, guideLang, isMachineGuide } : null;
   }, [active?.key, guideLang, isMachineGuide, lang, text]);
   const done = active ? doneOf(run, active.id) : [];

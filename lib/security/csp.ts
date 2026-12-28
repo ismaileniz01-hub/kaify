@@ -1,5 +1,6 @@
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH } from "@/lib/security/csp-report";
 import { NATIVE_ENTRY_BOOT_CSP_HASH } from "@/lib/native/native-entry-boot";
+import { filmsOrigin } from "@/lib/storage/films-origin";
 
 /** Builds a per-request Content-Security-Policy with a cryptographic nonce. */
 export function isLegalContentPath(pathname: string): boolean {
@@ -55,7 +56,8 @@ export function buildContentSecurityPolicy(
     styleSrc,
     "img-src 'self' data: blob: https://*.supabase.co https://flagcdn.com",
     "font-src 'self'",
-    "media-src 'self' blob:",
+    // The exercise films are played from their storage bucket.
+    ["media-src", "'self'", "blob:", filmsOrigin()].filter(Boolean).join(" "),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     [
