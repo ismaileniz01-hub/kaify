@@ -1,10 +1,15 @@
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import * as React from "react";
+import { renderToString } from "react-dom/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { detectLangFromTags } from "@/lib/i18n/detect-lang";
-import { LANG_BOOT_CSP_HASH, LANG_BOOT_SCRIPT, LANG_WAIT_MS } from "@/lib/i18n/lang-boot";
+import { formatNumber } from "@/lib/i18n/format";
+import { LANG_BOOT_SCRIPT, LANG_WAIT_MS } from "@/lib/i18n/lang-boot";
+import { LANG_BOOT_CSP_HASH } from "@/lib/i18n/lang-boot-hash";
 import { LANG_WAIT_CLASS } from "@/lib/i18n/lang-wait";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
+import { LangProvider, useLang } from "@/lib/lang-context";
 import { buildContentSecurityPolicy } from "@/lib/security/csp";
 
 /** Runs the script with a small stand-in for the page and reports what it did to <html>. */
@@ -45,6 +50,25 @@ describe("language before the first paint", () => {
   it("picks the same language as the app itself", () => {
     const tags = [...SUPPORTED_LOCALES, "pt-PT", "nb-NO", "zh-Hans-CN", "iw", "in-ID", "es-419", "xx"];
     for (const tag of tags) expect(boot([tag]).result.lang, tag).toBe(detectLangFromTags([tag]));
+  });
+
+  // A phone set to Turkish wrote 2.100 where the prerendered page says 2,100, and
+  // React then threw the page away and drew it a second time.
+  it("starts from the prerendered language in the browser too, numbers included", () => {
+    vi.stubGlobal("React", React);
+    const Sample = () => {
+      const { lang, t } = useLang();
+      return React.createElement("p", null, `${formatNumber(2100, lang)} ${t("nav.home")}`);
+    };
+    const draw = () => renderToString(React.createElement(LangProvider, null, React.createElement(Sample)));
+    const server = draw();
+    vi.stubGlobal("window", {});
+    vi.stubGlobal("localStorage", { getItem: () => "tr" });
+    try {
+      expect(draw()).toBe(server);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   it("is allowed by the policy of the product pages and hidden by the stylesheet", () => {

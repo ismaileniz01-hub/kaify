@@ -13,7 +13,7 @@ export function LegalDocumentContent({ document, lang = "en" }: LegalDocumentCon
   const { t } = useLang();
 
   return (
-    <article lang={lang} className="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-emerald-400">
+    <article lang={lang} className="prose prose-invert max-w-none prose-headings:scroll-mt-24 prose-a:text-violet-300">
       <p className="text-sm text-zinc-400">{document.subtitle}</p>
       {document.intro ? (
         <p className="lead text-zinc-300">{document.intro}</p>
@@ -22,7 +22,7 @@ export function LegalDocumentContent({ document, lang = "en" }: LegalDocumentCon
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">
           {t("legal.contents")}
         </p>
-        <ul className="grid gap-1 text-sm text-emerald-300/90 sm:grid-cols-2">
+        <ul className="grid gap-1 text-sm text-violet-300/90 sm:grid-cols-2">
           {document.sections.map((section) => (
             <li key={section.id}>
               <a href={`#${section.id}`}>{section.title}</a>

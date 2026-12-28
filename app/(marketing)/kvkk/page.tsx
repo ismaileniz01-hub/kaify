@@ -19,7 +19,7 @@ export default function KvkkPage() {
     >
       <p lang="en" className="mb-6 rounded-xl border border-white/10 bg-white/5 p-4 text-sm text-zinc-300">
         This notice is required by Turkish law (KVKK) and is published in Turkish. The
-        English <Link href="/privacy" className="text-emerald-400 underline">Privacy Policy</Link>{" "}
+        English <Link href="/privacy" className="text-violet-300 underline">Privacy Policy</Link>{" "}
         covers the same processing for every user.
       </p>
       <KvkkDisclosureContent />

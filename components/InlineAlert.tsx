@@ -43,13 +43,13 @@ export function InlineAlert({
   return (
     <div
       role={variant === "error" ? "alert" : "status"}
-      className={`premium-inline-alert flex items-start gap-2.5 border px-3.5 py-3 text-xs ${styles} ${className}`}
+      className={`premium-inline-alert flex flex-wrap items-start gap-2.5 border px-3.5 py-3 text-xs ${styles} ${className}`}
     >
       <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-current/10">
         <Icon className="h-4 w-4" aria-hidden />
       </span>
-      <p className="type-body flex-1 text-current">{message}</p>
-      <div className="flex shrink-0 items-center gap-1">
+      <p className="type-body min-w-48 flex-1 text-current">{message}</p>
+      <div className="ms-auto flex shrink-0 items-center gap-1">
         {actionHref && actionLabel ? (
           <Link
             href={actionHref}

@@ -23,6 +23,3 @@ if(!l||l==="en")return;
 d.lang=l;if(/^(ar|he|fa|ur)$/.test(l))d.dir="rtl";
 d.classList.add("${LANG_WAIT_CLASS}");setTimeout(function(){d.classList.remove("${LANG_WAIT_CLASS}")},${LANG_WAIT_MS});
 }catch(e){}})();`;
-
-/** CSP hash of LANG_BOOT_SCRIPT; tests/ui/lang-boot.test.ts keeps it right. */
-export const LANG_BOOT_CSP_HASH = "sha256-yj8OiSiqAlpdr9oCx+2J8qcz7CMU5PiFE7LRu03C1po=";

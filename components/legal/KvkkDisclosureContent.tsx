@@ -18,7 +18,7 @@ export function KvkkDisclosureContent() {
         Verilerin Korunması Kanunu (&quot;KVKK&quot;) kapsamında hazırlanmış{" "}
         <strong>bölgesel bir bilgilendirme modülüdür</strong>. Küresel gizlilik
         çerçevesi İngilizce birincil{" "}
-        <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+        <Link href={PRIVACY_PATH} className="text-violet-300 underline">
           Privacy Policy
         </Link>{" "}
         metnindedir; KVKK bu metnin yerini almaz.
@@ -95,7 +95,7 @@ export function KvkkDisclosureContent() {
         <h2>7. Saklama Süreleri</h2>
         <p className="text-zinc-300">
           Detaylı süreler için{" "}
-          <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+          <Link href={PRIVACY_PATH} className="text-violet-300 underline">
             Privacy Policy
           </Link>{" "}
           ve dahili retention policy dokümanına bakınız.

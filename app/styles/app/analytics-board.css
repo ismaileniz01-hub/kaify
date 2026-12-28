@@ -458,11 +458,11 @@
 }
 
 .an-stats__label {
-  overflow: hidden;
+  margin-bottom: auto;
   color: var(--fg-2);
   font-size: 0.8125rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .an-stats__value {
@@ -603,6 +603,7 @@
    and a glowing mark at today's weight. */
 .an-scale {
   position: relative;
+  overflow: clip visible;
   height: 3.5rem;
   margin-top: 1rem;
   direction: ltr;

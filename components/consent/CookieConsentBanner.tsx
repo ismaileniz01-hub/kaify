@@ -151,7 +151,7 @@ export function CookieConsentBanner() {
                   {t("cookies.prefs.analytics_desc")}
                 </span>
               </label>
-              {gpc ? <p className="text-xs text-emerald-300">{t("cookies.prefs.gpc")}</p> : null}
+              {gpc ? <p className="text-xs text-violet-200">{t("cookies.prefs.gpc")}</p> : null}
             </div>
           ) : null}
           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
@@ -159,14 +159,14 @@ export function CookieConsentBanner() {
             {t("cookies.banner.legal_prefix")}{" "}
             <Link
               href={TERMS_PATH}
-              className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
+              className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
             >
               {t("cookies.banner.terms_link")}
             </Link>{" "}
             {t("cookies.banner.legal_and")}{" "}
             <Link
               href={COOKIES_PATH}
-              className="text-emerald-400 underline underline-offset-2 hover:text-emerald-300"
+              className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
             >
               {t("cookies.banner.cookies_link")}
             </Link>
@@ -178,7 +178,7 @@ export function CookieConsentBanner() {
             <button
               type="button"
               onClick={() => choose(analytics && !gpc ? "accepted" : "rejected")}
-              className="min-h-11 flex-1 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 sm:flex-none"
+              className="min-h-11 flex-1 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 sm:flex-none"
             >
               {t("cookies.prefs.save")}
             </button>
@@ -202,7 +202,7 @@ export function CookieConsentBanner() {
           <button
             type="button"
             onClick={() => choose("accepted")}
-            className="min-h-11 flex-1 rounded-full bg-emerald-700 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-600 sm:flex-none"
+            className="min-h-11 flex-1 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 sm:flex-none"
           >
             {t("cookies.banner.accept")}
           </button>

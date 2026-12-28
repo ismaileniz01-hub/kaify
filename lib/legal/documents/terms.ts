@@ -286,7 +286,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         {
           type: "ul",
           items: [
-            "Cancel via Creem Customer Portal / Manage billing in Settings (or other methods Kaify Ai discloses).",
+            "Cancel via Creem Customer Portal / Membership in Settings (or other methods Kaify Ai discloses).",
             "Cancellation typically stops future renewal; access usually continues until the end of the paid period unless immediate cancellation applies (for example on account deletion).",
             "Failed payments may result in past-due status, retries, grace periods if configured, and loss of paid features.",
             "Upgrades, downgrades, pauses, and proration follow Creem's billing rules and any preview shown before confirmation.",

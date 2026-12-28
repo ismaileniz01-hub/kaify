@@ -37,6 +37,8 @@ import {
   HEALTH_STEPS_SYNCED_EVENT,
   syncNativeHealthSteps,
 } from "@/lib/native/health-steps";
+import { OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { hasNativeHandoffClient } from "@/lib/native/native-entry-boot";
 import {
   looksLikeNativeWebView,
@@ -112,7 +114,7 @@ function WelcomeContent() {
     if (hasStoredLangPreference()) return;
     if (!isAuthenticated || !profile?.locale) return;
     const base = profile.locale.split("-")[0].toLowerCase();
-    const match = LANG_OPTIONS.find((opt) => opt.code === base);
+    const match = LANG_OPTIONS.find((opt) => opt.code === profile.locale || opt.code === base);
     if (match) setLang(match.code);
   }, [isAuthenticated, profile?.locale, setLang]);
 
@@ -127,13 +129,19 @@ function WelcomeContent() {
     }
   }, [isLoading, isAuthenticated, nativeHandoff, sessionError]);
 
+  const [homeFailed, setHomeFailed] = useState(false);
+  const loadHome = useCallback(async () => {
+    setHomeFailed(!(await refreshHome(lang)));
+  }, [lang, refreshHome]);
+  useOfflineRetry(loadHome);
+
   useEffect(() => {
     // /api/session already returns home. Starting /api/home while that
     // bundle is in flight recomputes the same data and keeps the
     // placeholder (0 gems, "—") on screen for seconds.
     if (!isAuthenticated || isLoading) return;
-    void refreshHome(lang);
-  }, [lang, isAuthenticated, isLoading, refreshHome]);
+    void loadHome();
+  }, [isAuthenticated, isLoading, loadHome]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -320,6 +328,18 @@ function WelcomeContent() {
               onRetry={() => {
                 clearSessionError();
                 void refreshSession();
+              }}
+            />
+          )}
+          {isAuthenticated && !home && homeFailed && (
+            <InlineAlert
+              variant="error"
+              className="mt-3"
+              message={t("session.error")}
+              onRetry={() => {
+                setHomeFailed(false);
+                // Home, the week card and whatever else waits for the server.
+                window.dispatchEvent(new Event(OFFLINE_RETRY_EVENT));
               }}
             />
           )}

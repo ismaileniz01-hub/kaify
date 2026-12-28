@@ -197,7 +197,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
             event.stopPropagation();
             toggleDeleteSelect(msg.id);
           }}
-          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
         >
           <span
             aria-hidden

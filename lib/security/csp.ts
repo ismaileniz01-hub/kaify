@@ -1,6 +1,6 @@
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH } from "@/lib/security/csp-report";
 import { NATIVE_ENTRY_BOOT_CSP_HASH } from "@/lib/native/native-entry-boot";
-import { LANG_BOOT_CSP_HASH } from "@/lib/i18n/lang-boot";
+import { LANG_BOOT_CSP_HASH } from "@/lib/i18n/lang-boot-hash";
 import { filmsOrigin } from "@/lib/storage/films-origin";
 
 /** Builds a per-request Content-Security-Policy with a cryptographic nonce. */

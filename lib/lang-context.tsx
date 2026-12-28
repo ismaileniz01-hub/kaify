@@ -1,6 +1,15 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 import enFallback from "@/lib/lang/en.json";
 import { LOCALE_PICKER_OPTIONS, type LocalePickerOption } from "@/lib/i18n/locale-picker";
 import type { LangCode } from "@/lib/lang-context-types";
@@ -8,6 +17,7 @@ import {
   detectLangFromNavigator,
   isPlaceholderCopy,
 } from "@/lib/i18n/detect-lang";
+import { LANG_WAIT_CLASS } from "@/lib/i18n/lang-wait";
 
 export type { LangCode } from "@/lib/lang-context-types";
 
@@ -104,7 +114,7 @@ export function hasStoredLangPreference(): boolean {
 /** Dil JSON'larını dinamik import et */
 const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   tr: () => import("@/lib/lang/tr.json"),
-  en: () => import("@/lib/lang/en.json"),
+  en: () => Promise.resolve({ default: enFallback }),
   de: () => import("@/lib/lang/de.json"),
   fr: () => import("@/lib/lang/fr.json"),
   es: () => import("@/lib/lang/es.json"),
@@ -159,6 +169,26 @@ const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   bn: () => import("@/lib/lang/bn.json"),
 };
 
+const loading = new Map<LangCode, Promise<LangDict>>();
+const loaded = new Map<LangCode, LangDict>([["en", enFallback]]);
+
+/** One request per language; a failed one may be tried again. */
+function loadDictionary(code: LangCode): Promise<LangDict> {
+  const running = loading.get(code);
+  if (running) return running;
+  const load = langModules[code] ?? langModules.en!;
+  const request = load().then((mod) => {
+    loaded.set(code, mod.default);
+    return mod.default;
+  });
+  loading.set(code, request);
+  request.catch(() => loading.delete(code));
+  return request;
+}
+
+// Ask for the reader's texts as soon as this file runs, before React starts.
+if (typeof window !== "undefined") void loadDictionary(resolveClientLang("en")).catch(() => {});
+
 export function LangProvider({
   children,
   initialLang = "en",
@@ -166,18 +196,19 @@ export function LangProvider({
   children: ReactNode;
   initialLang?: LangCode;
 }) {
-  const initialDictionary = enFallback;
-  const [lang, setLangState] = useState<LangCode>(() =>
-    resolveClientLang(initialLang),
-  );
+  // The first render must match the prerendered (English) HTML: texts, and also
+  // numbers, dates and country names, or React throws the whole page away and
+  // draws it again. The reader's language follows before the first paint.
+  const [lang, setLangState] = useState<LangCode>(initialLang);
   const [unit, setUnitState] = useState<UnitSystem>("metric");
-  const [dict, setDict] = useState<LangDict>(initialDictionary);
-  const [enDict, setEnDict] = useState<LangDict>(enFallback);
+  const [dict, setDict] = useState<LangDict>(enFallback);
 
-  // Hydration sonrası cookie / html lang'i cihaz veya kayıtlı tercih ile eşitle.
-  useEffect(() => {
+  // Hydration sonrası dili, cookie'yi ve html lang'i cihaz veya kayıtlı tercih ile eşitle.
+  useLayoutEffect(() => {
     const detected = resolveClientLang(initialLang);
-    if (detected !== lang) setLangState(detected);
+    setLangState(detected);
+    const ready = loaded.get(detected);
+    if (ready) setDict(ready);
     persistLangCookie(detected);
     document.documentElement.lang = detected;
     document.documentElement.dir = isRtlLang(detected) ? "rtl" : "ltr";
@@ -185,26 +216,30 @@ export function LangProvider({
     if (storedUnit === "metric" || storedUnit === "imperial") {
       setUnitState(storedUnit);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- first paint only; lang state is seeded from the same resolver
   }, [initialLang]);
 
 
-  // Her zaman en.json'u da yükle (fallback için)
+  // Load the texts of the current language; a slower, older request never wins.
   useEffect(() => {
-    langModules["en"]().then((m) => {
-      setEnDict(m.default);
-    });
-  }, []);
-
-  // Dil değişince JSON'u yükle
-  useEffect(() => {
-    const mod = langModules[lang];
-    if (mod) {
-      mod().then((m) => {
-        setDict(m.default);
+    let current = true;
+    void loadDictionary(lang)
+      .then((next) => {
+        if (current) setDict(next);
+      })
+      .catch(() => {
+        if (current) document.documentElement.classList.remove(LANG_WAIT_CLASS);
       });
-    }
+    return () => {
+      current = false;
+    };
   }, [lang]);
+
+  // The boot script hid the page for readers of other languages; show it with their texts.
+  useLayoutEffect(() => {
+    if (dict !== enFallback || (lang === "en" && resolveClientLang(initialLang) === "en")) {
+      document.documentElement.classList.remove(LANG_WAIT_CLASS);
+    }
+  }, [dict, lang, initialLang]);
 
   const setLang = useCallback((code: LangCode) => {
     localStorage.setItem(STORAGE_KEY, code);
@@ -234,9 +269,6 @@ export function LangProvider({
       let text = dict[key];
       // 2. Missing or leftover UNSUPPORTED_LANG → English
       if (isPlaceholderCopy(text)) {
-        text = enDict[key];
-      }
-      if (isPlaceholderCopy(text)) {
         text = enFallback[key as keyof typeof enFallback];
       }
       if (isPlaceholderCopy(text)) {
@@ -249,7 +281,7 @@ export function LangProvider({
       }
       return text;
     },
-    [dict, enDict],
+    [dict],
   );
 
   const value = useMemo<LangContextType>(

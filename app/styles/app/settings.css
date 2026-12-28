@@ -763,3 +763,30 @@
   opacity: 1;
   scale: 1;
 }
+
+/* ---------- Membership, inside the app ---------- */
+
+.st-board .mb-card {
+  scroll-margin-top: 1rem;
+  border-color: var(--ink-line);
+  border-radius: var(--r-hero);
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--coach-kai) 9%, transparent), transparent 70%),
+    linear-gradient(180deg, rgb(255 255 255 / 0.04), rgb(255 255 255 / 0.01)),
+    var(--ink-1);
+  box-shadow: 0 18px 40px -22px rgb(0 0 0 / 0.8);
+}
+
+.st-board .mb-summary[data-state="issue"],
+.st-board .mb-summary[data-state="ending"] {
+  border-color: color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+.st-board .mb-plans {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.app-ui .account-btn--primary {
+  background: var(--brand-gradient);
+  color: #fff;
+}

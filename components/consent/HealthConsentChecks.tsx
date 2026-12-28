@@ -40,7 +40,7 @@ export function HealthConsentChecks({ health, ai, onHealthChange, onAiChange }: 
       </label>
       <p className="text-xs text-zinc-500">
         {t("consent.ai.footer")}{" "}
-        <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+        <Link href={PRIVACY_PATH} className="text-violet-300 underline">
           {t("login.privacy_link")}
         </Link>
       </p>

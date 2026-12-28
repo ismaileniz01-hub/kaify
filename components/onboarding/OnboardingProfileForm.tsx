@@ -403,7 +403,7 @@ export function OnboardingProfileForm({
             aria-pressed={isNatural}
             className={`flex flex-1 items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-medium transition ${
               isNatural
-                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-400"
+                ? "border-violet-500/50 bg-violet-500/15 text-violet-300"
                 : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20"
             }`}
           >

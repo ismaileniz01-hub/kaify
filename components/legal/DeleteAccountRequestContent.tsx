@@ -25,7 +25,7 @@ export function DeleteAccountRequestContent() {
           <li>{t("delete_account.how.web")}</li>
           <li>
             {t("delete_account.how.email")}{" "}
-            <a href={MAIL_HREF} className="text-emerald-400 underline">
+            <a href={MAIL_HREF} className="text-violet-300 underline">
               {SUPPORT_EMAIL}
             </a>
           </li>
@@ -64,7 +64,7 @@ export function DeleteAccountRequestContent() {
 
       <p className="mt-8 text-sm text-zinc-500">
         {t("delete_account.privacy_lead")}{" "}
-        <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+        <Link href={PRIVACY_PATH} className="text-violet-300 underline">
           {t("legal.privacy_policy")}
         </Link>
         . {t("delete_account.url_hint", { path: DELETE_ACCOUNT_PATH })}

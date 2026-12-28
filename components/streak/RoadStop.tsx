@@ -17,7 +17,8 @@ const EMBERS = [0, 1, 2, 3, 4, 5, 6, 7];
 
 /** Horizontal place of a stop, in % of the road width: a wide snake. */
 export function stopX(day: number, kind: StopKind): number {
-  const off = Math.sin(day * 0.62) * 31;
+  // Rounded: the last digits differ between the server's and the phone's sine.
+  const off = Math.round(Math.sin(day * 0.62) * 3100) / 100;
   if (kind === "kai" || kind === "trophy") return off >= 0 ? 74 : 26;
   return 50 + off;
 }

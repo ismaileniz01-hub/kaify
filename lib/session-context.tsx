@@ -494,13 +494,14 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   );
 
   const refreshHome = useCallback(async (locale?: string) => {
-    if (!isAuthenticated) return;
+    if (!isAuthenticated) return true;
     try {
       const qs = locale ? `?locale=${encodeURIComponent(locale)}` : "";
       const homeData = await apiGet<HomeDTO>(`/api/home${qs}`);
       setHome(homeData);
+      return true;
     } catch {
-      // non-fatal
+      return false;
     }
   }, [isAuthenticated]);
 

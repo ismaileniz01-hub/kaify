@@ -133,7 +133,7 @@ export const POST = defineRoute(
       .limit(1);
     if (error) throw error;
     if (live && live.length > 0) {
-      throw new ApiError("CONFLICT", "You already have a plan. Use Manage billing to change it.");
+      throw new ApiError("CONFLICT", "You already have a plan. Change it under Settings, Membership.");
     }
 
     // K-133: an influencer code typed at checkout is attributed in the

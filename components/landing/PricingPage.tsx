@@ -131,7 +131,7 @@ function WebCheckoutReturn() {
         <button
           type="button"
           onClick={() => openInstalledAppOrWebsite()}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-emerald-500 px-6 text-sm font-bold text-zinc-950 transition hover:bg-emerald-400"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-violet-600 px-6 text-sm font-bold text-white transition hover:bg-violet-500"
         >
           {t("pricing.checkout.open_app")}
         </button>

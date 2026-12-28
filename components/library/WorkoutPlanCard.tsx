@@ -43,6 +43,9 @@ export function WorkoutPlanCard() {
     void load();
   }, [load]);
 
+  if (!plan && error) {
+    return <InlineAlert className="ink-enter" variant="error" message={error} onRetry={() => void load()} />;
+  }
   if (!plan || !plan.available) return null;
 
   const apply = async (slug: string) => {
