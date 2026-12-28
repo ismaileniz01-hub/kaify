@@ -389,6 +389,15 @@
   aspect-ratio: 5 / 4;
 }
 
+/* The opening picture of the long film: a tap plays it over the whole screen. */
+.lb-demo__film {
+  display: block;
+  width: 100%;
+  height: min(30rem, 52dvh);
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
 .lb-demo svg {
   position: absolute;
   inset-block-end: 0.75rem;
@@ -401,6 +410,15 @@
   color: #fff;
 }
 
+.lb-demo .lb-demo__play {
+  inset: 50% auto auto 50%;
+  width: 4rem;
+  height: 4rem;
+  padding: 1.125rem;
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
 .lb-demo:focus-visible {
   outline: 3px solid #5eead4;
   outline-offset: -3px;
@@ -411,6 +429,11 @@
   width: 100vw;
   height: 100dvh;
   background: linear-gradient(#1b1537 45%, #302a6c 58%, #453b95 78%);
+}
+
+/* The long film was drawn in a dark gym. */
+.lb-demo-full:has(.lb-film) {
+  background: #07060d;
 }
 
 .lb-demo-full .demo-video {
@@ -435,6 +458,14 @@
   position: absolute;
   inset-block-start: max(0.75rem, var(--safe-top));
   inset-inline-end: 0.75rem;
+}
+
+.lb-credits {
+  margin-block-start: 1.25rem;
+  color: var(--fg-3, var(--fg-2));
+  font-size: 0.75rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .lb-sheet__title {

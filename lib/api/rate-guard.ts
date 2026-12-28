@@ -19,6 +19,7 @@ export const AI_RATE_LIMITS = {
   session: { requests: 90, windowMs: 60 * 1000 },
   checkin: { requests: 20, windowMs: 60 * 1000 },
   steps: { requests: 30, windowMs: 60 * 1000 },
+  film: { requests: 60, windowMs: 60 * 1000 },
   chest: { requests: 5, windowMs: 60 * 1000 },
   referral: { requests: 5, windowMs: 60 * 60 * 1000 },
   profile_export: { requests: 3, windowMs: 60 * 60 * 1000 },

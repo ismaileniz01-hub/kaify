@@ -3,6 +3,9 @@
 This page is the single entry point for anyone (person or agent) who works on the live form check:
 the rules it reads before a set, the analysis during it and the result after it.
 
+> **Shelved since 2026-12-26.** The camera button is hidden (`IS_CAMERA_ON` in `lib/form-coach/camera.ts`); the films in
+> [exercise-films.md](exercise-films.md) took its place. The written guides and the timer still use this code.
+
 ## The idea in one minute
 
 1. The user presses "Start" next to an exercise of the plan from Alex, or picks one from the library.
