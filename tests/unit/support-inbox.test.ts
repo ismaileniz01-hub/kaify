@@ -145,6 +145,7 @@ describe("support inbox", () => {
           status: "open",
           updated_at: "2026-08-28T12:00:00.000Z",
           last_message: "Uygulama açılmıyor",
+          last_sender: "user",
         },
       ],
       error: null,
@@ -191,7 +192,8 @@ describe("support inbox", () => {
     const tickets = await listAdminSupportTickets();
     expect(tickets).toHaveLength(1);
     expect(tickets[0]?.userName).toBe("Ayşe");
-    expect(tickets[0]?.lastMessage).toBe("Support request");
+    // Nobody may be overlooked because of it: an unknown last word counts as waiting.
+    expect(tickets[0]?.waiting).toBe(true);
   });
 
   it("throws instead of returning an empty inbox when the list query fails", async () => {

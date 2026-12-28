@@ -1,5 +1,5 @@
-/* Settings, part two: what opens over the screen, the push card, the help
-   thread and the notification panel. The rows are in settings.css. */
+/* Settings, part two: what opens over the screen, the push card and
+   the notification panel. Rows: settings.css. Help and support: help.css. */
 
 /* ---------- Sheets and dialogs ---------- */
 
@@ -194,40 +194,6 @@
 
 .st-board .push-wrap {
   padding: 0;
-}
-
-/* ---------- Support thread ---------- */
-
-.st-bubble {
-  max-width: 85%;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--r-card);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-
-.st-bubble[data-side="user"] {
-  margin-inline-start: auto;
-  border-end-end-radius: 4px;
-  background: var(--fg-1);
-  color: var(--ink-0);
-}
-
-.st-bubble[data-side="team"] {
-  border: 1px solid var(--ink-line);
-  border-end-start-radius: 4px;
-  background: var(--ink-2);
-  color: var(--fg-1);
-}
-
-.st-send {
-  border-color: transparent;
-  background: var(--fg-1);
-  color: var(--ink-0);
-}
-
-.st-send:hover {
-  color: var(--ink-0);
 }
 
 /* ---------- Notification panel ---------- */

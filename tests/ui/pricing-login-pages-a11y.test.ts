@@ -87,8 +87,8 @@ describe("page titles, one H1, a main landmark (K-130)", () => {
     for (const page of ["page", "profile/page", "security/page", "notifications/page"]) {
       expect(read(`app/(app)/settings/${page}.tsx`)).toMatch(/<SettingsPage/);
     }
-    const admin = read("app/(app)/admin/page.tsx");
-    expect(admin).toMatch(/<main className="min-h-screen/);
-    expect(admin.trimEnd()).toMatch(/<\/main>\s+\);\s+\}$/);
+    for (const screen of ["AdminHome", "AdminUsers", "AdminUserPage", "AdminInbox", "AdminTicket"]) {
+      expect(read(`components/admin/${screen}.tsx`)).toMatch(/<SettingsPage/);
+    }
   });
 });

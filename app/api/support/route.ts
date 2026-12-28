@@ -6,6 +6,8 @@ import {
   parseJsonWithLimit,
 } from "@/lib/security/body-limit";
 import { ApiError } from "@/lib/api/errors";
+import { describeDevice } from "@/lib/auth/device-label";
+import { isSupportTopic } from "@/lib/support/subject";
 import {
   getUserSupportTicket,
   sendUserSupportMessage,
@@ -26,6 +28,8 @@ export const POST = defineRoute(
   async ({ user, request }) => {
     const raw = (await parseJsonWithLimit(request, MAX_JSON_BODY_CHAT)) as {
       message?: string;
+      topic?: unknown;
+      appVersion?: unknown;
     } | null;
     const message = typeof raw?.message === "string" ? raw.message : "";
     if (!message.trim()) {
@@ -34,12 +38,19 @@ export const POST = defineRoute(
     if (message.length > MAX_SUPPORT_MESSAGE_CHARS) {
       throw new ApiError("VALIDATION_ERROR", "The message is too long.");
     }
+    const appVersion =
+      typeof raw?.appVersion === "string" && /^[\w.() -]{1,24}$/.test(raw.appVersion) ? raw.appVersion : null;
+    const device = describeDevice(request.headers.get("user-agent")).label;
+    const context = {
+      topic: isSupportTopic(raw?.topic) ? raw.topic : undefined,
+      client: [device, appVersion].filter(Boolean).join(" · ") || null,
+    };
     return withIdempotency({
       userId: user.id,
       endpoint: "POST /api/support",
       key: getOptionalIdempotencyKey(request),
-      requestBody: { message },
-      handler: () => sendUserSupportMessage(user.id, message),
+      requestBody: { message, topic: context.topic },
+      handler: () => sendUserSupportMessage(user.id, message, context),
     });
   },
 );

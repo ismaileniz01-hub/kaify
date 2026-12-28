@@ -43,6 +43,8 @@ import "../styles/app/workout-run.css";
 import "../styles/app/leaderboard.css";
 import "../styles/app/settings.css";
 import "../styles/app/settings-sheets.css";
+import "../styles/app/help.css";
+import "../styles/app/admin.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useNativeApp } from "@/lib/native/platform";
 
 /** The version of the installed app; the website has none to show. */
-export function AppVersion() {
+export function useAppVersion(): string | null {
   const native = useNativeApp();
   const [version, setVersion] = useState<string | null>(null);
 
@@ -22,5 +22,10 @@ export function AppVersion() {
     };
   }, [native]);
 
+  return version;
+}
+
+export function AppVersion() {
+  const version = useAppVersion();
   return <p className="ink-meta">Kaify AI{version ? ` ${version}` : ""}</p>;
 }

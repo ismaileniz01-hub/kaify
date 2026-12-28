@@ -1962,6 +1962,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_search_users: {
+        Args: { p_query: string; p_limit?: number };
+        Returns: { id: string }[];
+      };
       admin_list_support_inbox: {
         Args: { p_limit?: number };
         Returns: {
@@ -1972,6 +1976,7 @@ export type Database = {
           status: string;
           updated_at: string;
           last_message: string;
+          last_sender?: string;
         }[];
       };
     };

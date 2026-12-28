@@ -27,7 +27,7 @@ export type RpcRegistryEntry = {
 };
 
 /** Live clean-schema SECURITY DEFINER count (pg_proc.prosecdef). */
-export const AUDIT_SECURITY_DEFINER_COUNT = 55;
+export const AUDIT_SECURITY_DEFINER_COUNT = 56;
 
 export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   // ---- client_callable (EXECUTE granted to authenticated and/or anon) ----
@@ -66,6 +66,7 @@ export const RPC_REGISTRY: readonly RpcRegistryEntry[] = [
   { name: "buy_freezies", mode: "service_only", note: "K-121: gem spend + freezie grant in one transaction" },
   { name: "buy_app_icon", mode: "service_only", note: "K-122: gem spend + icon grant in one transaction" },
   { name: "admin_list_support_inbox", mode: "service_only" },
+  { name: "admin_search_users", mode: "service_only" },
   { name: "admin_get_ai_cost_by_user", mode: "service_only" },
   { name: "admin_get_ai_cost_summary", mode: "service_only" },
   { name: "admin_get_overview_stats", mode: "service_only" },

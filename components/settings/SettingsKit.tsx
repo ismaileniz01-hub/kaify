@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { ChevronRight, type LucideIcon } from "lucide-react";
+import { ChevronRight, Copy, type LucideIcon } from "lucide-react";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { InlineAlert } from "@/components/InlineAlert";
 import { hapticSelection } from "@/lib/native/haptics";
@@ -91,6 +91,8 @@ type RowProps = {
   danger?: boolean;
   disabled?: boolean;
   saved?: boolean;
+  /** A tap copies the row instead of opening a page. */
+  copies?: boolean;
 };
 
 export function SettingsRow({
@@ -105,6 +107,7 @@ export function SettingsRow({
   danger = false,
   disabled = false,
   saved = false,
+  copies = false,
 }: RowProps) {
   const body = (
     <>
@@ -118,7 +121,8 @@ export function SettingsRow({
       <SavedMark show={saved} />
       {value ? <span className="st-value">{value}</span> : null}
       {control}
-      {!control && (href || onClick) ? (
+      {copies ? <Copy className="st-chevron h-4 w-4" strokeWidth={1.9} aria-hidden /> : null}
+      {!control && !copies && (href || onClick) ? (
         <ChevronRight className="st-chevron h-4 w-4 rtl:rotate-180" strokeWidth={2} aria-hidden />
       ) : null}
     </>
