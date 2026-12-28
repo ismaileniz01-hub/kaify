@@ -11,9 +11,12 @@
 .kstage[data-small][data-small] .brand{margin-bottom:calc(338 * var(--u))}
 .kstage[data-small][data-small] .say{bottom:calc(100% + 78px)}
 .kstage .brand a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none;border-radius:10px}
-.kstage .brand .lang{position:relative;padding:0;overflow:hidden}
+.kstage .brand .lang{position:relative;display:flex;align-items:center;max-width:44vw;min-height:36px;padding-block:0;padding-inline:14px 32px;letter-spacing:0}
 .kstage .brand .lang::after{content:"";position:absolute;inset-inline-end:15px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}
-.kstage .brand .lang select{appearance:none;max-width:44vw;min-height:36px;border:0;padding-block:0;padding-inline:14px 32px;background:none;color:inherit;font:inherit;letter-spacing:0;text-overflow:ellipsis;cursor:pointer}
+.kstage .brand .lang .now{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Unseen over the label, in the system font: measuring its 54 names in the site font fetched 170 KB of alphabets nobody reads. */
+.kstage .brand .lang select{position:absolute;inset:0;width:100%;cursor:pointer;font:16px system-ui,sans-serif;opacity:0}
+.kstage .brand .lang:has(select:focus-visible){outline:2px solid #b9a2ff;outline-offset:2px}
 .kstage .brand .lang option{background:#17131f;color:var(--fg-1)}
 
 /* The four coaches' colours fill up as the steps go by. */

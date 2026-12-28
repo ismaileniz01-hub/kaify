@@ -339,17 +339,38 @@ html:has(.site) {
 .s-lang {
   position: relative;
   display: inline-flex;
-}
-.s-lang select {
-  max-width: 10.5rem;
+  width: 10.5rem;
   min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   padding: 0.5rem 0.75rem;
   border: 1px solid var(--line);
   border-radius: 0.875rem;
-  background: transparent;
   color: var(--soft);
-  font: inherit;
   font-size: 0.9375rem;
+}
+.s-lang__now {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-lang svg {
+  flex: none;
+}
+/* Unseen over the label, in the system font: browsers measure all 54 names,
+   and in the site font that fetched 170 KB of alphabets nobody reads. */
+.s-lang select {
+  position: absolute;
+  width: 100%;
+  cursor: pointer;
+  font: 1rem system-ui, sans-serif;
+  inset: 0;
+  opacity: 0;
+}
+.s-lang:has(select:focus-visible) {
+  outline: 3px solid var(--lilac);
+  outline-offset: 3px;
 }
 .s-lang select option {
   background: var(--plum);
@@ -387,10 +408,8 @@ html:has(.site) {
   gap: 1rem;
   margin-top: 1.5rem;
 }
-.s-menu__foot .s-lang,
-.s-menu__foot select {
+.s-menu__foot .s-lang {
   width: 100%;
-  max-width: none;
 }
 
 .s-account {

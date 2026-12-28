@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SignupWizard } from "@/components/auth/SignupWizard";
+import { CurrentLanguage } from "@/components/i18n/CurrentLanguage";
 import { KaiStage } from "@/components/kai-stage/KaiStage";
 import { useKaiTexts } from "@/components/kai-stage/use-kai-texts";
 import { LANG_OPTIONS, useLang, type LangCode } from "@/lib/lang-context";
@@ -31,6 +32,7 @@ export function SignupPageContent({ redirectTo }: { redirectTo: string }) {
         headerRight={
           <label className="lang">
             <span className="sr">{t("settings.lang")}</span>
+            <CurrentLanguage lang={lang} className="now" />
             <select value={lang} onChange={(event) => setLang(event.target.value as LangCode)}>
               {LANG_OPTIONS.map((option) => (
                 <option key={option.code} value={option.code}>
