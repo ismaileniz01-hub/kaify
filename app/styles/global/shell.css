@@ -98,11 +98,6 @@ html[data-keyboard-open] .chat-composer {
   overflow-y: auto;
 }
 
-/* The cookie question sits over the bottom of the page until it is answered. */
-html[data-cookie-banner="open"] :is(.phone-shell, .kstage) {
-  padding-bottom: 7rem;
-}
-
 /* The six boxes of an e-mailed code */
 .otp-digit-row {
   display: grid;

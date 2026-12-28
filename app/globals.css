@@ -2,6 +2,7 @@
 @import "./styles/global/base.css";
 @import "./styles/global/shell.css";
 @import "./styles/global/motion.css";
+@import "./styles/global/cookies.css";
 @import "./styles/global/chat.css";
 @import "./styles/global/kai-evolution.css";
 @import "./styles/global/auras.css";

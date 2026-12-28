@@ -23,7 +23,6 @@ const LEGAL_KEYS = [
   "consent.revoke.desc",
   "consent.revoke.push.desc",
   "notif.push.consent_checkbox",
-  "cookies.banner.short",
   "cookies.prefs.essential_desc",
   "cookies.prefs.analytics_desc",
   "cookies.prefs.gpc",

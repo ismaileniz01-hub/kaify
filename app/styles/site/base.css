@@ -56,10 +56,6 @@ html:has(.site) {
   }
 }
 
-html[data-cookie-banner="open"] .site {
-  padding-bottom: 7rem;
-}
-
 .site ::selection {
   background: rgb(180 140 255 / 0.35);
   color: #fff;

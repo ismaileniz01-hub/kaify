@@ -36,7 +36,7 @@
   "checkout.cta": "Continue to secure payment",
   "checkout.cta_loading": "Opening secure checkout…",
   "checkout.signin_cta": "Create your account to continue",
-  "checkout.manage_cta": "You already have a plan — manage it",
+  "checkout.manage_cta": "You already have a plan. Manage it",
   "checkout.consent_needed": "Please tick the box above to continue.",
   "checkout.already_subscribed": "You already have an active plan. Manage it in Settings.",
   "checkout.error": "Checkout could not be started. Please try again in a moment.",

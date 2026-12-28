@@ -141,7 +141,6 @@
   visibility: visible;
 }
 .s-demo__scene p,
-.s-demo__scene h3,
 .s-demo__scene ul,
 .s-demo__scene dl {
   margin: 0;
@@ -190,10 +189,11 @@
   border-radius: 0.875rem;
   background: rgb(10 6 18 / 0.5);
 }
-.s-demo__card h3 {
+.s-demo__title {
   color: var(--muted);
   font-size: 0.875rem;
   font-weight: 500;
+  line-height: 1.35;
 }
 .s-demo__rows {
   display: grid;
@@ -286,11 +286,6 @@
   display: grid;
   gap: 0.4rem;
   padding-block: 0.25rem;
-}
-.s-demo__others h3 {
-  color: var(--muted);
-  font-size: 0.875rem;
-  font-weight: 500;
 }
 .s-demo__others p {
   padding-inline-start: 0.75rem;

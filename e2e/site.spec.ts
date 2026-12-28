@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { fakeSignedIn, sent } from "./fake-api";
 
-/** The public site as a visitor uses it: prices, plans, help and the menu. */
+/** The public site as a visitor uses it: prices, plans, paying, help and the menu. */
 
 // Its own address: the page rate limit is per IP and the other specs share one.
 test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.12" } });
@@ -49,6 +50,53 @@ test.describe("pricing", () => {
   });
 });
 
+test.describe("checkout", () => {
+  test("asks for the tick first, then sends exactly the chosen plan to the payment page", async ({ page }) => {
+    const api = await fakeSignedIn(page);
+    api.profile.tier = null;
+    api.answers["POST /api/billing/checkout"] = () => ({ url: "https://checkout.creem.io/ch_test" });
+    await page.route("https://checkout.creem.io/**", (route) =>
+      route.fulfill({ contentType: "text/html", body: "<h1>Creem</h1>" }),
+    );
+    await page.goto("/checkout?plan=premium&interval=yearly");
+    await expect(page.locator(".s-order__amount")).toHaveText("$335.90");
+    await expect(page.getByText("Renews every year for $335.90")).toBeVisible();
+
+    const pay = page.getByRole("button", { name: "Continue to secure payment" });
+    await pay.click();
+    await expect(page.getByText("Please tick the box above to continue.")).toBeVisible();
+    expect(sent(api, "POST /api/billing/checkout")).toEqual([]);
+
+    await page.getByRole("checkbox").check();
+    await pay.click();
+    await expect(page.getByRole("heading", { name: "Creem" })).toBeVisible();
+    expect(sent(api, "POST /api/billing/checkout")).toEqual([
+      { planId: "premium", interval: "yearly", withdrawalConsent: true },
+    ]);
+    expect(sent(api, "POST /api/consent")[0]).toMatchObject({ consentType: "terms_privacy" });
+  });
+
+  test("the trial is one small order, and a second one is refused in plain words", async ({ page }) => {
+    const api = await fakeSignedIn(page);
+    api.profile.tier = null;
+    api.answers["POST /api/billing/checkout"] = () => new Error("CONFLICT");
+    await page.goto("/checkout/trial");
+    await expect(page.locator(".s-order__amount")).toHaveText("$1.99");
+    await page.getByRole("checkbox").check();
+    await page.getByRole("button", { name: "Continue to payment" }).click();
+    await expect(page.getByText("The trial is for new members. Pick a plan to continue.")).toBeVisible();
+    expect(sent(api, "POST /api/billing/checkout")).toEqual([{ planId: "trial", withdrawalConsent: true }]);
+  });
+
+  test("members with a plan are sent to their membership, never into a second subscription", async ({ page }) => {
+    await fakeSignedIn(page);
+    await page.goto("/checkout?plan=premium&interval=yearly");
+    await expect(page.getByRole("checkbox")).toHaveCount(0);
+    await page.getByRole("button", { name: /already have a plan/ }).click();
+    await expect(page).toHaveURL(/\/membership/);
+  });
+});
+
 test.describe("help center", () => {
   test("search finds an answer without exact spelling, and says when there is none", async ({ page }) => {
     await page.goto("/help");
@@ -78,4 +126,19 @@ test("the phone menu opens, closes with Escape and gives the focus back", async 
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();
+});
+
+test("an address that does not exist is a real 404, in the visitor's language, with a way on", async ({ page }) => {
+  const blocked: string[] = [];
+  page.on("console", (message) => {
+    if (message.text().includes("Content Security Policy")) blocked.push(message.text());
+  });
+  await page.addInitScript(() => localStorage.setItem("kaify-lang", "tr"));
+  const answer = await page.goto("/no-such-page/at-all");
+  expect(answer?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Sayfa bulunamadı");
+  await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
+  await page.getByRole("main").getByRole("link", { name: "Yardım merkezi" }).click();
+  await expect(page).toHaveURL(/\/help$/);
+  expect(blocked).toEqual([]);
 });

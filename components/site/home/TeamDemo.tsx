@@ -17,7 +17,7 @@ function SceneCard({ scene }: { scene: DemoScene }) {
   const { t } = useLang();
   return (
     <div className="s-demo__card">
-      <h3>{t(`site.demo.${scene.id}.card`)}</h3>
+      <div className="s-demo__title">{t(`site.demo.${scene.id}.card`)}</div>
 
       {scene.plan ? (
         <ul className="s-demo__rows" lang="en">
@@ -117,7 +117,9 @@ export function TeamDemo() {
               <SceneCard scene={scene} />
             </div>
             <div className="s-demo__others">
-              <h3 style={delay(1.5)}>{t("site.demo.knows")}</h3>
+              <div className="s-demo__title" style={delay(1.5)}>
+                {t("site.demo.knows")}
+              </div>
               {scene.others.map((id, place) => (
                 <p key={id} data-coach={id} style={delay(1.75 + place * 0.28)}>
                   <strong>{coachName(id)}</strong> {t(`site.demo.${scene.id}.${id}`)}

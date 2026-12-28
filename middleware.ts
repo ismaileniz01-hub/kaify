@@ -191,7 +191,7 @@ function wantsHtml(request: NextRequest, pathname: string): boolean {
   return (request.headers.get("accept") ?? "").includes("text/html");
 }
 
-const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify Ai</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09090b;color:#e4e4e7;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#6ee7b7}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
+const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify Ai</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0612;color:#f4f0ff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#b9a2ff}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
 
 function jsonDenied(
   request: NextRequest,

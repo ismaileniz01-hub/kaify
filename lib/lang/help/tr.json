@@ -91,7 +91,7 @@
   "help.account.1.q": "Giriş kodu gelmiyor",
   "help.account.1.a": "Spam klasörüne bak ve adreste yazım hatası olup olmadığını kontrol et. Kod birkaç dakika geçerli, bu yüzden en yenisini kullan. İki denemeden sonra da gelmezse bize yaz.",
   "help.account.2.q": "Hesabımı nasıl daha güvenli yaparım?",
-  "help.account.2.a": "Ayarlar, Gizlilik ve güvenlik sayfasından iki adımlı girişi aç. Sonra her girişi telefonundaki bir uygulama da onaylar. Aynı sayfada cihazlarını görür ve çıkış yaptırabilirsin.",
+  "help.account.2.a": "Ayarlar, Gizlilik ve güvenlik sayfasından iki adımlı girişi aç. Sonra her girişte telefonundaki bir uygulamanın gösterdiği kodu da yazarsın. Aynı sayfada cihazlarını görür ve çıkış yaptırabilirsin.",
   "help.account.3.q": "Kaify'ı birden fazla cihazda kullanabilir miyim?",
   "help.account.3.a": "Evet. Telefonunda, tabletinde ve bilgisayarında aynı adresle gir. Sohbetlerin ve sayıların her yerde aynı.",
   "help.account.4.q": "Gece bildirimlerini nasıl durdururum?",

@@ -13,7 +13,7 @@ import {
   hasGlobalPrivacyControl,
   writeCookieConsent,
 } from "@/lib/legal/cookie-consent";
-import { COOKIES_PATH, TERMS_PATH } from "@/lib/legal/constants";
+import { COOKIES_PATH } from "@/lib/legal/constants";
 import { MOTION_EXIT_MS, usePresence } from "@/lib/motion/use-presence";
 
 const LEGAL_ONLY_PREFIXES = [
@@ -114,99 +114,71 @@ export function CookieConsentBanner() {
 
   if (!mounted || !presence.mounted || isNativeApp !== false) return null;
 
+  const prefs = mode === "prefs";
+
   return createPortal(
     <div
       role="dialog"
       aria-labelledby="cookie-banner-title"
       aria-live="polite"
       data-state={presence.state}
-      className="motion-sheet fixed inset-x-0 bottom-0 z-[9999] border-t border-white/10 bg-zinc-950/98 p-4 pb-[calc(var(--safe-bottom)+1rem)] shadow-[0_-8px_40px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-5 sm:pb-[calc(var(--safe-bottom)+1.25rem)]"
+      className="motion-sheet ck"
     >
-      <div className="mx-auto flex max-w-4xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <div className="min-w-0 flex-1">
-          <p id="cookie-banner-title" className="text-sm font-semibold text-white">
-            {mode === "prefs" ? t("cookies.prefs.title") : t("cookies.banner.title")}
-          </p>
-          {mode === "prefs" ? (
-            <div className="mt-3 flex flex-col gap-2" data-testid="cookie-preferences">
-              <label className="flex gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-                <input type="checkbox" checked disabled className="mt-1" />
-                <span className="text-xs text-zinc-300">
-                  <span className="font-semibold text-white">{t("cookies.prefs.essential")}</span>
-                  {" — "}
-                  {t("cookies.prefs.essential_desc")}
-                </span>
-              </label>
-              <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-                <input
-                  type="checkbox"
-                  checked={analytics && !gpc}
-                  disabled={gpc}
-                  onChange={(e) => setAnalytics(e.target.checked)}
-                  className="mt-1"
-                />
-                <span className="text-xs text-zinc-300">
-                  <span className="font-semibold text-white">{t("cookies.prefs.analytics")}</span>
-                  {" — "}
-                  {t("cookies.prefs.analytics_desc")}
-                </span>
-              </label>
-              {gpc ? <p className="text-xs text-violet-200">{t("cookies.prefs.gpc")}</p> : null}
-            </div>
-          ) : null}
-          <p className="mt-1 text-xs leading-relaxed text-zinc-400">
-            {t("cookies.banner.short")}{" "}
-            {t("cookies.banner.legal_prefix")}{" "}
-            <Link
-              href={TERMS_PATH}
-              className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
-            >
-              {t("cookies.banner.terms_link")}
-            </Link>{" "}
-            {t("cookies.banner.legal_and")}{" "}
-            <Link
-              href={COOKIES_PATH}
-              className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
-            >
-              {t("cookies.banner.cookies_link")}
-            </Link>
-            .
-          </p>
-        </div>
-        {mode === "prefs" ? (
-          <div className="flex shrink-0 flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => choose(analytics && !gpc ? "accepted" : "rejected")}
-              className="min-h-11 flex-1 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 sm:flex-none"
-            >
-              {t("cookies.prefs.save")}
-            </button>
+      <div className="ck__text">
+        <p id="cookie-banner-title" className="ck__title">
+          {prefs ? t("cookies.prefs.title") : t("cookies.banner.title")}
+        </p>
+        {prefs ? (
+          <div className="ck__rows" data-testid="cookie-preferences">
+            <label>
+              <input type="checkbox" checked disabled />
+              <span>
+                <b>{t("cookies.prefs.essential")}:</b> {t("cookies.prefs.essential_desc")}
+              </span>
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                checked={analytics && !gpc}
+                disabled={gpc}
+                onChange={(e) => setAnalytics(e.target.checked)}
+              />
+              <span>
+                <b>{t("cookies.prefs.analytics")}:</b> {t("cookies.prefs.analytics_desc")}
+              </span>
+            </label>
+            {gpc ? <p>{t("cookies.prefs.gpc")}</p> : null}
           </div>
         ) : (
-        <div className="flex shrink-0 flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => choose("rejected")}
-            className="min-h-11 flex-1 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:bg-white/5 sm:flex-none"
-          >
-            {t("cookies.banner.reject")}
-          </button>
-          <button
-            type="button"
-            onClick={openPrefs}
-            className="min-h-11 flex flex-1 items-center justify-center rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:bg-white/5 sm:flex-none"
-          >
-            {t("cookies.banner.manage")}
-          </button>
-          <button
-            type="button"
-            onClick={() => choose("accepted")}
-            className="min-h-11 flex-1 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 sm:flex-none"
-          >
-            {t("cookies.banner.accept")}
-          </button>
+          <p>
+            <b>{t("cookies.prefs.essential")}:</b> {t("cookies.prefs.essential_desc")}{" "}
+            <b>{t("cookies.prefs.analytics")}:</b> {t("cookies.prefs.analytics_desc")}
+          </p>
+        )}
+        <div className="ck__links">
+          {prefs ? null : (
+            <button type="button" onClick={openPrefs}>
+              {t("cookies.banner.manage")}
+            </button>
+          )}
+          <Link href={COOKIES_PATH}>{t("legal.cookie_policy")}</Link>
         </div>
+      </div>
+      {/* Saying no is as easy to see and to press as saying yes. */}
+      <div className="ck__go">
+        {prefs ? (
+          <button type="button" onClick={() => choose(analytics && !gpc ? "accepted" : "rejected")}>
+            {t("cookies.prefs.save")}
+          </button>
+        ) : (
+          <>
+            <button type="button" onClick={() => choose("rejected")}>
+              {t("cookies.banner.reject")}
+            </button>
+            <button type="button" onClick={() => choose("accepted")}>
+              {t("cookies.banner.accept")}
+            </button>
+          </>
         )}
       </div>
     </div>,
