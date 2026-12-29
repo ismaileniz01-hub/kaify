@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Væsentlig",
   "cookies.prefs.essential_desc": "login, sikkerhed og dine indstillinger. Altid tændt.",
   "cookies.prefs.analytics": "Analyse og markedsføring",
-  "cookies.prefs.analytics_desc": "Sender.net site script og valgfri brugsanalyse. Slukket, medmindre du tænder den.",
+  "cookies.prefs.analytics_desc": "Site script og valgfri brugsanalyse. Slukket, medmindre du tænder den.",
   "cookies.prefs.gpc": "Din browser sender et Global Privacy Control-signal, så valgfri cookies forbliver slukket.",
   "cookies.prefs.save": "Gem præferencer",
   "chat.placeholder.chat": "Skriv din besked...",

@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Esminiai",
   "cookies.prefs.essential_desc": "prisijungimas, sauga ir jūsų nustatymai. Visada įjungta.",
   "cookies.prefs.analytics": "Analitika ir rinkodara",
-  "cookies.prefs.analytics_desc": "Sender.net svetainės scenarijus ir pasirenkama naudojimo analizė. Išjungti, nebent jį įjungsite.",
+  "cookies.prefs.analytics_desc": "Svetainės scenarijus ir pasirenkama naudojimo analizė. Išjungti, nebent jį įjungsite.",
   "cookies.prefs.gpc": "Jūsų naršyklė siunčia visuotinio privatumo valdymo signalą, todėl pasirenkami slapukai išjungiami.",
   "cookies.prefs.save": "Išsaugokite nuostatas",
   "chat.placeholder.chat": "Įveskite savo žinutę...",

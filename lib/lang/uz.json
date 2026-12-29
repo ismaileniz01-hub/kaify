@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Muhim",
   "cookies.prefs.essential_desc": "tizimga kirish, xavfsizlik va sozlamalaringiz. Har doim yoqilgan.",
   "cookies.prefs.analytics": "Analitika va marketing",
-  "cookies.prefs.analytics_desc": "Sender.net sayti skripti va ixtiyoriy foydalanish tahlili. Agar siz uni yoqmasangiz, o'chiring.",
+  "cookies.prefs.analytics_desc": "Sayti skripti va ixtiyoriy foydalanish tahlili. Agar siz uni yoqmasangiz, o'chiring.",
   "cookies.prefs.gpc": "Brauzeringiz Global Maxfiylik nazorati signalini yuboradi, shuning uchun ixtiyoriy cookie fayllari oʻchiq qoladi.",
   "cookies.prefs.save": "Afzalliklarni saqlang",
   "chat.placeholder.chat": "Xabaringizni yozing...",

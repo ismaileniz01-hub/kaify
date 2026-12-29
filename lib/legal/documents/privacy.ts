@@ -10,239 +10,242 @@ import type { LegalDocument } from "./types";
 
 export const PRIVACY_DOCUMENT: LegalDocument = {
   title: "Privacy Policy",
-  subtitle: `Last updated: December 19, 2026 · Version ${PRIVACY_VERSION} · Global English primary`,
-  intro: `${LEGAL_ENTITY} ("Kaify Ai", "we", "us") operates ${LEGAL_URL}. This Privacy Policy explains how we process personal data for our global fitness and wellness service. English is the primary text.`,
+  subtitle: `Last updated: December 29, 2026 · Version ${PRIVACY_VERSION}`,
+  intro: `This Privacy Policy explains what personal data ${LEGAL_ENTITY} ("Kaify Ai", "we", "us") uses when you visit ${LEGAL_URL} or use the Kaify Ai app, why we use it, how long we keep it and what you can do about it. In short: we use your data to coach you and to run the service. We do not sell it and we do not show advertising.`,
   sections: [
     {
       id: "controller",
-      title: "1. Who controls personal data",
+      title: "1. Who is responsible",
       blocks: [
         {
           type: "p",
-          text: `Data controller for Kaify Ai product data: ${LEGAL_ENTITY}. Business address: ${LEGAL_OPERATIONAL_ADDRESS}. All privacy and data-protection requests can be sent to the contact below.`,
+          text: `The data controller is ${LEGAL_ENTITY}, ${LEGAL_OPERATIONAL_ADDRESS}. For every question or request about your data write to ${SUPPORT_EMAIL}.`,
         },
         {
           type: "p",
-          text: `Contact: ${SUPPORT_EMAIL}.`,
-        },
-        {
-          type: "p",
-          text: `Creem processes payment transactions as Merchant of Record and publishes its own Privacy Notice (${PAYMENT_PRIVACY_URL}). Kaify Ai and Creem do not have the same privacy role: Creem typically acts as an independent controller for transaction and payment data it collects to sell and bill the product; Kaify Ai receives subscription status, entitlements, and limited billing identifiers needed to provide access.`,
-        },
-      ],
-    },
-    {
-      id: "scope",
-      title: "2. Scope",
-      blocks: [
-        {
-          type: "p",
-          text: "This Policy covers the Kaify Ai website and application, account creation, coaching features, analytics, optional photo analysis, subscriptions, and related communications. It does not cover third-party websites linked from Kaify Ai except as we describe our sharing with service providers.",
+          text: "This Policy covers our website, our apps and the messages we send you. Other websites that we link to have their own policies.",
         },
       ],
     },
     {
       id: "categories",
-      title: "3. Categories of personal data",
+      title: "2. Data we use",
       blocks: [
         {
           type: "ul",
           items: [
-            "Account: email, display name, locale, timezone, country/region, auth identifiers",
-            "Age-related: birth date used to enforce 16+ eligibility; guardian authorization representations where applicable",
-            "Profile and goals: height, weight, sex/gender if provided, fitness goals, experience, activity level, lifestyle notes",
-            "Health and fitness: workout logs, meal/nutrition logs, water intake, steps, streaks, optional injury or condition notes, calorie/protein goals and progress",
-            "Photographs and analysis: meal or physique photos you upload and model-derived observations/scores (images processed for analysis; storage practices follow product design)",
-            "AI: prompts, chat messages, coaching memory summaries, inferred preferences used to personalize coaching",
-            "Device/technical: IP (security/rate limits), browser/device type, session and security cookies/logs",
-            "Analytics and attribution: first-party product analytics; optional Vercel Analytics/Speed Insights if cookie consent given",
-            "Support communications and consent records",
-            "Creem-related: customer/subscription/transaction/entitlement identifiers and billing email as received from Creem — not full card numbers",
+            "Account: email, name, language, time zone, country, sign-in identifiers, and a profile photo if you add one",
+            "Age: your birth date, to make sure that you are at least 16 and to set safe limits",
+            "Body and goals: height, weight, sex or gender if you give it, goal, experience, activity level and equipment",
+            "Health and training: workouts, meals, water, steps, check-ins, allergies, injuries and conditions that you write down",
+            "Conversations: your messages to the coaches, their answers, and the notes the coaches keep to remember you",
+            "Photos: meal and body photos that you send for analysis, and the results",
+            "Device and security: IP address, browser and device type, signed-in devices, security records and error reports",
+            "Purchases: plan, status, order numbers and billing email. We never receive your full card number",
+            "Support messages, and records of the consents you give or withdraw",
           ],
         },
-      ],
-    },
-    {
-      id: "sources",
-      title: "4. Sources",
-      blocks: [
         {
           type: "p",
-          text: "We collect data you provide directly, data generated by your use of Kaify Ai, data from authentication providers you choose, and payment/entitlement data from Creem. We do not buy health dossiers from data brokers for Kaify Ai coaching.",
+          text: "Most of this comes from you or from using Kaify Ai. If you sign in with Apple or Google, we receive the email and the identifier they give us. The payment company tells us whether a purchase is active. We do not buy data about you.",
+        },
+        {
+          type: "p",
+          text: "Steps from Apple Health or Health Connect: only if you connect them, we read your step counts of the last 7 days. We use them to show your activity and to coach you, never for advertising, and we write nothing back. Our use of data received from Health Connect follows the Health Connect Permissions policy, including its Limited Use requirements.",
+        },
+        {
+          type: "p",
+          text: "Voice typing: if you use the microphone button in the chat, your browser or phone turns speech into text with its own service. We receive only the text.",
+        },
+        {
+          type: "p",
+          text: "An email, a name, a birth date and your basic body data are needed to create an account and to coach you. Without them we cannot provide the service. Everything marked optional can be left out.",
         },
       ],
     },
     {
       id: "purposes-bases",
-      title: "5. Purposes and legal bases",
+      title: "3. Why we use it, and on what legal basis",
       blocks: [
         {
           type: "ul",
           items: [
-            "Provide the service and account (contract / equivalent)",
-            "Process subscriptions and entitlements with Creem (contract; legal obligation for tax/accounting where applicable)",
-            "Security, fraud prevention, abuse detection (legitimate interests / legal obligation)",
-            "Health/fitness coaching features, meal and physique analysis, and related AI processing (explicit consent where required for special-category/sensitive data — GDPR Art. 9 and analogous laws)",
-            "Improve features using aggregated or deidentified data where permitted (legitimate interests)",
-            "Comply with law, enforce Terms, handle disputes (legal obligation / legitimate interests)",
+            "To run your account, plans, coaching and purchases: our contract with you",
+            "To process health data, conversations and photos with AI: your explicit consent",
+            "To send push notifications, and to load optional cookies: your consent",
+            "To keep the service secure, prevent abuse, fix errors and see which features are used: our legitimate interest in a safe, working service",
+            "To keep payment records and answer authorities: legal obligation",
+            "To handle claims and disputes: our legitimate interest in defending our rights",
           ],
         },
         {
           type: "p",
-          text: "You may withdraw consent for AI health processing or photo analysis in Settings. Withdrawal may limit or disable those features. Withdrawal does not affect prior lawful processing.",
+          text: "You can withdraw a consent at any time in Settings → Privacy and security. What was done before stays lawful; coaching chat and photo analysis stop until you agree again.",
         },
       ],
     },
     {
       id: "health",
-      title: "6. Health and fitness information",
+      title: "4. Health data",
       blocks: [
         {
           type: "p",
-          text: "Fitness and health-related information is treated as sensitive. Kaify Ai is not a covered entity under HIPAA and does not claim HIPAA compliance. Where US state consumer health data laws (for example Washington My Health My Data Act) apply to you, additional notices or consents may be required.",
+          text: "Health and fitness data is sensitive, so we use it only to provide the coaching you ask for. We do not sell it, do not use it for advertising and do not give it to data brokers, insurers or employers. We do not train AI models of our own with it.",
         },
         {
           type: "p",
-          text: "Kaify Ai does not sell personal health data. Kaify Ai does not use health data for unrelated advertising, data brokerage, or undisclosed model training. If product behavior ever changes, this Policy and consents must be updated before such use.",
+          text: "Kaify Ai is a wellness service, not a healthcare provider, and is not covered by HIPAA. Where a state consumer health data law such as the Washington My Health My Data Act applies to you, you have the rights that law gives you; write to us to use them.",
         },
       ],
     },
     {
       id: "ai",
-      title: "7. AI processing",
+      title: "5. AI coaching and photos",
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai sends prompts and, where relevant, images to AI providers (currently Anthropic, the maker of Claude, for coaching chat and for body photos of users under 18, and Google Gemini for other photo analysis and as a backup for chat) to generate outputs. Providers process data as service providers/subprocessors under their terms and our instructions to the extent contractually available. International transfers may occur (including to the United States). Safeguards may include contractual clauses where available.",
+          text: "The coaches are AI, not people. To answer you, your message, any photo you send and the parts of your profile that matter for the answer are sent to the companies whose AI models we use: Anthropic and Google, in the United States. We do not add your name or email address. This happens only after you have agreed to it.",
         },
         {
           type: "p",
-          text: "Live form check: if you start it, the camera picture is analysed on your own device to find body points such as shoulders and knees, count repetitions and show corrections. The video is not recorded, not stored and not sent to us or to anyone else. The analysis does not identify you. It uses the camera only while the form check is open. When you finish a guided workout, only its figures are saved to your account: exercises, sets, repetitions, weight, the share of clean repetitions and which corrections were needed. A short summary of them is given to your AI coaches so that they can adapt your training.",
+          text: "Meal and body photos are used for the analysis and are not saved on our servers afterwards; we keep the result.",
         },
         {
           type: "p",
-          text: "AI outputs are not medical advice. Automated coaching personalizes recommendations; significant decisions about your health remain yours and your clinicians'.",
+          text: "Live form check: if it is available and you start it, the camera picture is analysed on your own device. The video is not recorded, not stored and not sent to us or to anyone else. When you finish a guided workout, only its figures are saved: exercises, sets, repetitions, weight and which corrections were needed.",
+        },
+        {
+          type: "p",
+          text: "The coaches' suggestions are automated and can be wrong. They are not medical advice, and we make no decision about you by automated means that has legal or similarly significant effects.",
+        },
+      ],
+    },
+    {
+      id: "sharing",
+      title: "6. When data leaves Kaify Ai",
+      blocks: [
+        {
+          type: "p",
+          text: "We share data only as far as the service needs it, and only with:",
+        },
+        {
+          type: "ul",
+          items: [
+            "Hosting, database and file storage companies that run the service for us. The database is in the European Union (Germany)",
+            "The AI companies described in section 5, for messages and photos (United States)",
+            "Security and reliability companies for bot protection, abuse limits and error reports: IP address, browser data and technical records (European Union and United States)",
+            "The notification service of your phone or browser maker, if you turn notifications on: a device token and the notification text",
+            "Email companies: your email address, to deliver sign-in codes and, only if you signed up for it, our newsletter",
+            `Creem, the seller and payment company for our plans. It is itself responsible for the payment data it collects (${PAYMENT_PRIVACY_URL}). Purchases inside the app are handled by the App Store or Google Play and a company that verifies them for us. Purchases before December 2026 were handled by an earlier payment company`,
+            "Authorities and courts, when the law requires it, and a successor if the business is ever transferred, under the same protections",
+          ],
+        },
+        {
+          type: "p",
+          text: "Companies that work for us may use the data only to provide their service to us and must protect it at least as well as this Policy describes. The country ranking shows country totals only, never your name or anything about you.",
+        },
+        {
+          type: "p",
+          text: "Some of these companies are outside your country, mainly in the United States. Where the law requires it, transfers rest on an adequacy decision, standard contractual clauses or another permitted basis. Until December 2026, coaching chat text was also processed by an AI company in the People's Republic of China; this has ended.",
         },
       ],
     },
     {
       id: "cookies",
-      title: "8. Cookies and similar technologies",
+      title: "7. Cookies",
       blocks: [
         {
           type: "p",
-          text: "Browser cookies, local storage, and similar technologies are described in our Cookie Policy. Native mobile SDKs (for example push notification tokens) are not 'cookies' and are covered here and in in-app settings. Non-essential analytics technologies require consent where required by law.",
-        },
-      ],
-    },
-    {
-      id: "recipients",
-      title: "9. Recipients and subprocessors",
-      blocks: [
-        {
-          type: "ul",
-          items: [
-            "Supabase — database, authentication, file storage (EU, Frankfurt)",
-            "Railway — application hosting and server logs",
-            "Anthropic (Claude API) — AI coaching chat, and body photo analysis for users under 18; we do not send your name or email",
-            "Google Gemini API — AI meal and body photo analysis; also answers coaching chat when Anthropic is unavailable",
-            "DeepSeek — processed AI coaching chat text until December 2026 (in the People's Republic of China); no longer used",
-            "Sentry — error monitoring (personal data is removed before sending)",
-            "Upstash — Redis rate limiting and caching",
-            "Creem — payments as Merchant of Record",
-            "Paddle — processed payments made before December 2026 (older subscriptions and the former supporter pack); no longer used for new payments",
-            "Sender.net — waitlist and newsletter email; its website script loads only after you accept optional cookies",
-            "Google reCAPTCHA — bot protection on sign-in, sign-up and public forms (receives IP address, browser data and interaction signals)",
-            "Google Firebase Cloud Messaging and Apple Push Notification service — delivering push notifications you turn on (device token and notification text)",
-          ],
-        },
-        {
-          type: "p",
-          text: "We may disclose data to authorities when legally required, or in connection with a merger, acquisition, or asset transfer subject to appropriate protections.",
-        },
-      ],
-    },
-    {
-      id: "transfers",
-      title: "10. International transfers",
-      blocks: [
-        {
-          type: "p",
-          text: "Data may be processed in the EEA, UK, US, Türkiye, and other countries where providers operate. Until December 2026, coaching chat text was also processed in the People's Republic of China (DeepSeek). Where required, we rely on adequacy decisions, standard contractual clauses, or other lawful transfer mechanisms. We review transfers to AI providers on a regular basis.",
+          text: "Necessary cookies keep you signed in and secure. Everything else loads only if you accept it. Details and your choices are in the Cookie Policy.",
         },
       ],
     },
     {
       id: "retention",
-      title: "11. Retention",
+      title: "8. How long we keep data",
       blocks: [
         {
+          type: "ul",
+          items: [
+            "Account and profile: until you delete your account",
+            "Chats and coach notes: 24 months from the day they were written. We warn you before old chats are removed",
+            "Workouts, meals, steps and other health figures: up to 36 months",
+            "Notifications: 12 months",
+            "Consent records: until you delete your account",
+            "Payment events: up to 7 years for tax and accounting. When you delete your account they are no longer linked to you",
+          ],
+        },
+        {
           type: "p",
-          text: "We retain data while your account is active and thereafter according to our retention schedule, including approximately: chat/coaching memory up to 24 months after last activity; health/analytics metrics up to 36 months; billing events up to 7 years for accounting; consent evidence targeted for multi-year retention where legally required. Account deletion removes primary account data via cascade, while certain billing audit rows may be retained with user identifiers removed.",
+          text: "Copies in backups and in providers' logs disappear a little later, when those are overwritten.",
         },
       ],
     },
     {
       id: "security",
-      title: "12. Security",
+      title: "9. Security",
       blocks: [
         {
           type: "p",
-          text: "We implement technical and organizational measures appropriate to the risk (access controls, transport encryption, secrets management, PII scrubbing in error logs). No method of transmission or storage is perfectly secure. We do not claim specific certifications unless independently verified.",
+          text: "Data travels over encrypted connections, each member can reach only their own records, and our own access is limited and admin actions are logged. You can turn on two-step sign-in and see your signed-in devices in Settings. No system is perfectly secure; if a breach puts you at risk, we will tell you and the authorities as the law requires.",
         },
       ],
     },
     {
       id: "rights",
-      title: "13. Your privacy rights",
+      title: "10. Your rights",
       blocks: [
         {
           type: "p",
-          text: "Depending on your location, you may have rights to access, rectify, erase, restrict, port, object, withdraw consent, and lodge a complaint with a supervisory authority. US state residents may have additional rights (know, delete, correct, opt out of sale/share/targeted advertising where applicable). Kaify Ai's position is that it does not sell personal information as 'sale' is commonly defined; if that changes, we will update this Policy.",
+          text: "Everyone can do this directly in Settings → Privacy and security: download their data, withdraw AI consent and delete the account. Your profile can be corrected at any time.",
         },
         {
           type: "p",
-          text: `Submit requests to ${SUPPORT_EMAIL}. We may verify identity before acting. Authorized agents may submit requests where law requires. Appeals processes will be provided where mandated.`,
+          text: "Depending on where you live, you can also ask for access to your data and to know who has received it, have it corrected or erased, restrict or object to its use, receive it in a portable form, and not be treated worse for using these rights. US residents may also opt out of the sale or sharing of data; we do neither.",
+        },
+        {
+          type: "p",
+          text: `Write to ${SUPPORT_EMAIL}. We may check that the request comes from you, and we answer within 30 days. If you are not satisfied, you can appeal to us or complain to your data protection authority.`,
         },
       ],
     },
     {
       id: "minors",
-      title: "14. Users aged 16 and 17",
+      title: "11. Members aged 16 and 17",
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai is not adults-only; the minimum age is 16. Users aged 16–17 may still be minors. We apply high-privacy defaults where feasible: minimize unnecessary collection, avoid targeted advertising to minors, avoid manipulative consent design, and restrict unnecessary profiling and sharing. Accounts discovered to belong to users under 16 will be deleted.",
+          text: "Kaify Ai is for people aged 16 and over. For members under 18 we apply stricter coaching limits. We delete accounts that turn out to belong to someone under 16; if you know of one, please tell us.",
         },
       ],
     },
     {
       id: "deletion",
-      title: "15. Account deletion",
+      title: "12. Deleting your account",
       blocks: [
         {
           type: "p",
-          text: `You may delete your account in Settings, or request deletion at ${LEGAL_URL}/delete-account (also usable if the app is uninstalled). Deletion cancels live Creem subscriptions immediately when the cancel call succeeds, then deletes account data. Subscription cancellation alone (via Manage billing) stops renewal but keeps your account. Deletion does not automatically create a refund. If you cannot sign in, email ${SUPPORT_EMAIL} from the address on the account.`,
+          text: `Delete your account in Settings → Privacy and security, or ask for it at ${LEGAL_URL}/delete-account if you no longer have the app. A running plan bought on our website is cancelled first, then your data is deleted. Cancelling a plan alone keeps your account. Deletion does not by itself create a refund. If you cannot sign in, write to ${SUPPORT_EMAIL} from the address on the account.`,
         },
       ],
     },
     {
       id: "regional",
-      title: "16. Regional disclosures",
+      title: "13. Regional information",
       blocks: [
         {
           type: "p",
-          text: "EEA/UK/Switzerland: GDPR/UK GDPR rights and Art. 9 conditions for health data as described above. Türkiye: see /kvkk for the regional disclosure module. Brazil/Canada/Australia and US states: rights apply when those laws apply to you. Local-language notices may be mandatory in some jurisdictions even though English is primary.",
+          text: "European Economic Area, United Kingdom and Switzerland: the legal bases are those in section 3; health data is processed with explicit consent under Article 9(2)(a) GDPR. Türkiye: the notice under Law No. 6698 is at /kvkk. In other countries you have the rights that your local law grants.",
         },
       ],
     },
     {
       id: "changes",
-      title: "17. Changes",
+      title: "14. Changes",
       blocks: [
         {
           type: "p",
-          text: `We may update this Policy. Material changes will be notified in-app or by email where required. Version: ${PRIVACY_VERSION}.`,
+          text: `When we change something important, we tell you in the app or by email before it applies and, where needed, ask for your consent again. The English text is the primary version unless your local law says otherwise. Version: ${PRIVACY_VERSION}.`,
         },
       ],
     },

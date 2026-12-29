@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Grundläggande",
   "cookies.prefs.essential_desc": "inloggning, säkerhet och dina inställningar. Alltid på.",
   "cookies.prefs.analytics": "Analys och marknadsföring",
-  "cookies.prefs.analytics_desc": "Sender.net-webbplatsskript och valfri användningsanalys. Av om du inte slår på den.",
+  "cookies.prefs.analytics_desc": "Webbplatsskript och valfri användningsanalys. Av om du inte slår på den.",
   "cookies.prefs.gpc": "Din webbläsare skickar en global integritetskontrollsignal, så valfria cookies förblir avstängda.",
   "cookies.prefs.save": "Spara inställningar",
   "chat.placeholder.chat": "Skriv ditt meddelande...",

@@ -8,6 +8,7 @@ Track material changes to legal documents. Bump versions in `lib/legal/constants
 
 | Date | Document | Version | Change | Re-consent? |
 |------|----------|---------|--------|-------------|
+| 2026-12-29 | All public legal texts | Terms 2.2.0, others 2026-12-29 | Shorter and plainer, recipients as groups, facts corrected (see LEGAL_CHANGELOG) | Yes, terms and cookie choice are asked again |
 | 2026-08-21 | Terms of Service | 2.0.0 | MoR/Paddle clarity, 16+, coaches, AI providers, delete vs cancel, provisional TR law; liability marked for counsel | Yes — existing users should re-accept when prompted |
 | 2026-08-21 | Privacy Policy | 2026-08-21 | Global EN primary; health/AI/transfers; Upstash + FCM/Web Push; Paddle role split | Yes with Terms |
 | 2026-08-21 | Cookie Policy | 2026-08-21 | Categories, Termly non-canonical, Sentry note, GPC intent | Cookie banner (version bump invalidates prior choice) |

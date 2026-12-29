@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "필수적인",
   "cookies.prefs.essential_desc": "로그인, 보안 및 설정. 항상 켜져 있습니다.",
   "cookies.prefs.analytics": "분석 및 마케팅",
-  "cookies.prefs.analytics_desc": "Sender.net 사이트 스크립트 및 선택적 사용 분석. 켜지 않으면 꺼집니다.",
+  "cookies.prefs.analytics_desc": "사이트 스크립트 및 선택적 사용 분석. 켜지 않으면 꺼집니다.",
   "cookies.prefs.gpc": "귀하의 브라우저는 글로벌 개인 정보 보호 제어 신호를 보내므로 선택적 쿠키는 차단됩니다.",
   "cookies.prefs.save": "환경설정 저장",
   "chat.placeholder.chat": "메시지를 입력하세요...",

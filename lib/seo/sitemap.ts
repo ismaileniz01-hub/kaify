@@ -36,12 +36,12 @@ export const SITEMAP_PAGE_META: Record<SeoIndexablePath, SitemapMeta> = {
     priority: 0.5,
   },
   "/terms": {
-    lastModified: "2026-08-21",
+    lastModified: "2026-12-29",
     changeFrequency: "monthly",
     priority: 0.5,
   },
   "/refund": {
-    lastModified: "2026-11-28",
+    lastModified: "2026-12-29",
     changeFrequency: "monthly",
     priority: 0.5,
   },
@@ -51,12 +51,12 @@ export const SITEMAP_PAGE_META: Record<SeoIndexablePath, SitemapMeta> = {
     priority: 0.5,
   },
   "/kvkk": {
-    lastModified: "2026-08-21",
+    lastModified: "2026-12-29",
     changeFrequency: "monthly",
     priority: 0.5,
   },
   "/disclaimer": {
-    lastModified: "2026-08-21",
+    lastModified: "2026-12-29",
     changeFrequency: "monthly",
     priority: 0.5,
   },

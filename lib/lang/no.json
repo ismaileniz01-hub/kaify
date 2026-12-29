@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Viktig",
   "cookies.prefs.essential_desc": "pålogging, sikkerhet og innstillingene dine. Alltid på.",
   "cookies.prefs.analytics": "Analytics og markedsføring",
-  "cookies.prefs.analytics_desc": "Sender.net-sideskript og valgfri bruksanalyse. Av med mindre du slår den på.",
+  "cookies.prefs.analytics_desc": "Sideskript og valgfri bruksanalyse. Av med mindre du slår den på.",
   "cookies.prefs.gpc": "Nettleseren din sender et globalt personvernkontrollsignal, så valgfrie informasjonskapsler forblir av.",
   "cookies.prefs.save": "Lagre preferanser",
   "chat.placeholder.chat": "Skriv inn meldingen din...",

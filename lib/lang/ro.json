@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Esenţial",
   "cookies.prefs.essential_desc": "conectare, securitate și setările dvs. Mereu pornit.",
   "cookies.prefs.analytics": "Analytics și marketing",
-  "cookies.prefs.analytics_desc": "Scriptul site-ului Sender.net și analizele de utilizare opționale. Opriți dacă nu îl porniți.",
+  "cookies.prefs.analytics_desc": "Scriptul site-ului și analizele de utilizare opționale. Opriți dacă nu îl porniți.",
   "cookies.prefs.gpc": "Browserul dvs. trimite un semnal de control global al confidențialității, astfel încât cookie-urile opționale rămân dezactivate.",
   "cookies.prefs.save": "Salvați preferințele",
   "chat.placeholder.chat": "Introduceți mesajul dvs....",

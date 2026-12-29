@@ -7,7 +7,7 @@ import {
 } from "@/lib/legal/constants";
 import type { LegalDocument } from "./types";
 
-export const REFUND_POLICY_UPDATED = "November 28, 2026";
+export const REFUND_POLICY_UPDATED = "December 29, 2026";
 
 export const REFUND_DOCUMENT: LegalDocument = {
   title: "Refund Policy",
@@ -20,7 +20,11 @@ export const REFUND_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Creem acts as Merchant of Record and reseller for every Kaify Ai purchase. Payments, refunds and chargebacks are processed by Creem under the Creem Buyer Terms (${PAYMENT_BUYER_TERMS_URL}); Kaify Ai decides refund eligibility under this policy. If this policy and a mandatory provision of applicable law conflict, the mandatory provision applies. ${LEGAL_ENTITY} provides the service and decides which voluntary refunds it supports; it supports none beyond those listed here.`,
+          text: `Creem acts as Merchant of Record and reseller for every plan bought on our website. Payments, refunds and chargebacks are processed by Creem under the Creem Buyer Terms (${PAYMENT_BUYER_TERMS_URL}); Kaify Ai decides refund eligibility under this policy. If this policy and a mandatory provision of applicable law conflict, the mandatory provision applies. ${LEGAL_ENTITY} provides the service and decides which voluntary refunds it supports; it supports none beyond those listed here.`,
+        },
+        {
+          type: "p",
+          text: "Gem packs and other items bought inside the mobile app are sold by the App Store or Google Play. Ask for a refund there: the store decides under its own rules. Your mandatory statutory rights stay unaffected.",
         },
       ],
     },

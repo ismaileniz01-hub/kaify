@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Thiết yếu",
   "cookies.prefs.essential_desc": "đăng nhập, bảo mật và cài đặt của bạn. Luôn bật.",
   "cookies.prefs.analytics": "Phân tích và tiếp thị",
-  "cookies.prefs.analytics_desc": "Tập lệnh trang Sender.net và phân tích sử dụng tùy chọn. Tắt trừ khi bạn bật nó lên.",
+  "cookies.prefs.analytics_desc": "Tập lệnh trang và phân tích sử dụng tùy chọn. Tắt trừ khi bạn bật nó lên.",
   "cookies.prefs.gpc": "Trình duyệt của bạn gửi tín hiệu Kiểm soát quyền riêng tư toàn cầu, vì vậy các cookie tùy chọn sẽ bị tắt.",
   "cookies.prefs.save": "Lưu tùy chọn",
   "chat.placeholder.chat": "Nhập tin nhắn của bạn...",

@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "অপরিহার্য",
   "cookies.prefs.essential_desc": "সাইন-ইন, নিরাপত্তা এবং আপনার সেটিংস। সর্বদা চালু",
   "cookies.prefs.analytics": "বিশ্লেষণ এবং বিপণন",
-  "cookies.prefs.analytics_desc": "Sender.net সাইট স্ক্রিপ্ট এবং ঐচ্ছিক ব্যবহার বিশ্লেষণ. আপনি এটি চালু না করা পর্যন্ত বন্ধ.",
+  "cookies.prefs.analytics_desc": "সাইট স্ক্রিপ্ট এবং ঐচ্ছিক ব্যবহার বিশ্লেষণ. আপনি এটি চালু না করা পর্যন্ত বন্ধ.",
   "cookies.prefs.gpc": "আপনার ব্রাউজার একটি বিশ্বব্যাপী গোপনীয়তা নিয়ন্ত্রণ সংকেত পাঠায়, তাই ঐচ্ছিক কুকিজ বন্ধ থাকে।",
   "cookies.prefs.save": "পছন্দগুলি সংরক্ষণ করুন",
   "chat.placeholder.chat": "আপনার বার্তা টাইপ করুন...",

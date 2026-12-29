@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "חִיוּנִי",
   "cookies.prefs.essential_desc": "כניסה, אבטחה וההגדרות שלך. תמיד דולק.",
   "cookies.prefs.analytics": "אנליטיקה ושיווק",
-  "cookies.prefs.analytics_desc": "סקריפט אתר Sender.net וניתוח שימוש אופציונלי. כבוי אלא אם כן תפעיל אותו.",
+  "cookies.prefs.analytics_desc": "סקריפט אתר וניתוח שימוש אופציונלי. כבוי אלא אם כן תפעיל אותו.",
   "cookies.prefs.gpc": "הדפדפן שלך שולח אות בקרת פרטיות גלובלית, כך שקובצי Cookie אופציונליים נשארים כבויים.",
   "cookies.prefs.save": "שמור העדפות",
   "chat.placeholder.chat": "UNSUPPORTED_LANG",

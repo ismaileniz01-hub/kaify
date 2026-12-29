@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Alapvető",
   "cookies.prefs.essential_desc": "bejelentkezés, biztonság és beállításai. Mindig bekapcsolva.",
   "cookies.prefs.analytics": "Analitika és marketing",
-  "cookies.prefs.analytics_desc": "Sender.net webhely szkriptje és opcionális használati elemzés. Ki, hacsak nem kapcsolja be.",
+  "cookies.prefs.analytics_desc": "Webhely szkriptje és opcionális használati elemzés. Ki, hacsak nem kapcsolja be.",
   "cookies.prefs.gpc": "Böngészője globális adatvédelmi felügyeleti jelet küld, így az opcionális cookie-k kikapcsolva maradnak.",
   "cookies.prefs.save": "Mentse el a beállításokat",
   "chat.placeholder.chat": "Írja be üzenetét...",

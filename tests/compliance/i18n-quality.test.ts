@@ -173,7 +173,7 @@ describe("EN/TR localization quality", () => {
 
   it("ships complete Turkish legal documents", () => {
     expect(TERMS_DOCUMENT_TR.sections).toHaveLength(22);
-    expect(COOKIES_DOCUMENT_TR.sections).toHaveLength(7);
+    expect(COOKIES_DOCUMENT_TR.sections).toHaveLength(6);
     expect(
       TERMS_DOCUMENT_TR.sections.every((section) => section.blocks.length > 0),
     ).toBe(true);

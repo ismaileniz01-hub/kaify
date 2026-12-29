@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Essentieel",
   "cookies.prefs.essential_desc": "inloggen, beveiliging en uw instellingen. Altijd aan.",
   "cookies.prefs.analytics": "Analyse en marketing",
-  "cookies.prefs.analytics_desc": "Sender.net-sitescript en optionele gebruiksanalyses. Uit, tenzij u het inschakelt.",
+  "cookies.prefs.analytics_desc": "Sitescript en optionele gebruiksanalyses. Uit, tenzij u het inschakelt.",
   "cookies.prefs.gpc": "Uw browser verzendt een Global Privacy Control-signaal, waardoor optionele cookies uitgeschakeld blijven.",
   "cookies.prefs.save": "Bewaar voorkeuren",
   "chat.placeholder.chat": "Typ uw bericht...",

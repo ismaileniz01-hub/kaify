@@ -9,16 +9,19 @@ import {
 import { TERMS_DOCUMENT } from "@/lib/legal/documents/terms";
 import { TERMS_DOCUMENT_TR } from "@/lib/legal/documents/terms-tr";
 import { PRIVACY_DOCUMENT } from "@/lib/legal/documents/privacy";
+import { PRIVACY_DOCUMENT_TR } from "@/lib/legal/documents/privacy-tr";
 import { COOKIES_DOCUMENT } from "@/lib/legal/documents/cookies";
+import { COOKIES_DOCUMENT_TR } from "@/lib/legal/documents/cookies-tr";
 import { MEDICAL_DISCLAIMER_DOCUMENT } from "@/lib/legal/documents/medical-disclaimer";
+import { MEDICAL_DISCLAIMER_DOCUMENT_TR } from "@/lib/legal/documents/medical-disclaimer-tr";
 import { SEO_INDEXABLE_PATHS } from "@/lib/seo/policy";
 import { buildSitemap } from "@/lib/seo/sitemap";
 
 describe("legal document pack v2", () => {
   it("bumps versions for re-consent", () => {
-    expect(TERMS_VERSION).toBe("2.1.1");
-    expect(PRIVACY_VERSION).toBe("2026-12-19");
-    expect(COOKIES_VERSION).toBe("2026-08-21");
+    expect(TERMS_VERSION).toBe("2.2.0");
+    expect(PRIVACY_VERSION).toBe("2026-12-29");
+    expect(COOKIES_VERSION).toBe("2026-12-29");
   });
 
   it("keeps English Terms as controlling with Creem MoR and 16+", () => {
@@ -36,22 +39,16 @@ describe("legal document pack v2", () => {
     expect(trIds).toEqual(enIds);
   });
 
-  it("keeps Privacy global and lists the providers that receive data", () => {
+  it("keeps the Turkish privacy policy and disclaimer section by section like the English", () => {
+    const ids = (doc: { sections: { id: string; blocks: { type: string }[] }[] }) =>
+      doc.sections.map((x) => [x.id, x.blocks.map((b) => b.type)]);
+    expect(ids(PRIVACY_DOCUMENT_TR)).toEqual(ids(PRIVACY_DOCUMENT));
+    expect(ids(MEDICAL_DISCLAIMER_DOCUMENT_TR)).toEqual(ids(MEDICAL_DISCLAIMER_DOCUMENT));
+    expect(ids(COOKIES_DOCUMENT_TR)).toEqual(ids(COOKIES_DOCUMENT));
     const blob = JSON.stringify(PRIVACY_DOCUMENT);
-    expect(blob).toContain("Global English");
-    expect(blob).toContain("independent controller");
-    expect(blob).toContain("Anthropic");
-    expect(blob).toContain("Upstash");
-    expect(blob).toContain("Türkiye");
-    expect(blob).not.toContain("Turkey");
-    expect(blob).not.toContain("veri sorumlusu");
-    // K-064: these receive personal data, so the policy must name them
-    // (full inventory check: tests/compliance/privacy-recipients.test.ts).
-    expect(blob).toContain("Sender.net");
-    expect(blob).toContain("reCAPTCHA");
-    expect(blob).toContain("Firebase");
     expect(blob).toContain("support@kaifyai.org");
     expect(blob).not.toContain("privacy@kaifyai.org");
+    expect(blob).not.toContain("Turkey");
   });
 
   it("says that live form check video stays on the device", () => {

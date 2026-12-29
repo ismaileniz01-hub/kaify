@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Vacibdir",
   "cookies.prefs.essential_desc": "giriş, təhlükəsizlik və parametrləriniz. Həmişə açıq.",
   "cookies.prefs.analytics": "Analitika və marketinq",
-  "cookies.prefs.analytics_desc": "Sender.net saytının skripti və isteğe bağlı istifadə analitikası. Onu yandırmayınca söndürün.",
+  "cookies.prefs.analytics_desc": "Sayt skripti və isteğe bağlı istifadə analitikası. Onu yandırmayınca söndürün.",
   "cookies.prefs.gpc": "Brauzeriniz Qlobal Məxfiliyə Nəzarət siqnalı göndərir, ona görə də isteğe bağlı kukilər söndürülür.",
   "cookies.prefs.save": "Tercihləri yadda saxlayın",
   "chat.placeholder.chat": "Mesaj yaz...",

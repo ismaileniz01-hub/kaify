@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "ضروری است",
   "cookies.prefs.essential_desc": "ورود به سیستم، امنیت و تنظیمات شما. همیشه روشن.",
   "cookies.prefs.analytics": "تجزیه و تحلیل و بازاریابی",
-  "cookies.prefs.analytics_desc": "اسکریپت سایت Sender.net و تجزیه و تحلیل استفاده اختیاری. خاموش است مگر اینکه آن را روشن کنید.",
+  "cookies.prefs.analytics_desc": "اسکریپت سایت و تجزیه و تحلیل استفاده اختیاری. خاموش است مگر اینکه آن را روشن کنید.",
   "cookies.prefs.gpc": "مرورگر شما یک سیگنال کنترل حریم خصوصی جهانی ارسال می کند، بنابراین کوکی های اختیاری خاموش می مانند.",
   "cookies.prefs.save": "ذخیره تنظیمات",
   "chat.placeholder.chat": "پیام خود را تایپ کنید...",

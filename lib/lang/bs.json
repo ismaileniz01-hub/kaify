@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Neophodno",
   "cookies.prefs.essential_desc": "prijavljivanje, sigurnost i vaša podešavanja. Uvek uključen.",
   "cookies.prefs.analytics": "Analitika i marketing",
-  "cookies.prefs.analytics_desc": "Skripta sajta Sender.net i opciona analitika upotrebe. Isključeno osim ako ga ne uključite.",
+  "cookies.prefs.analytics_desc": "Skripta sajta i opciona analitika upotrebe. Isključeno osim ako ga ne uključite.",
   "cookies.prefs.gpc": "Vaš pretraživač šalje signal Globalne kontrole privatnosti, tako da opcionalni kolačići ostaju isključeni.",
   "cookies.prefs.save": "Sačuvaj postavke",
   "chat.placeholder.chat": "Upišite svoju poruku...",

@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "不可欠",
   "cookies.prefs.essential_desc": "サインイン、セキュリティ、設定。常にオン。",
   "cookies.prefs.analytics": "分析とマーケティング",
-  "cookies.prefs.analytics_desc": "Sender.net サイト スクリプトとオプションの使用状況分析。オンにしない限りオフになります。",
+  "cookies.prefs.analytics_desc": "サイト スクリプトとオプションの使用状況分析。オンにしない限りオフになります。",
   "cookies.prefs.gpc": "ブラウザーはグローバル プライバシー コントロール信号を送信するため、オプションの Cookie はオフのままになります。",
   "cookies.prefs.save": "設定を保存する",
   "chat.placeholder.chat": "メッセージを入力してください...",

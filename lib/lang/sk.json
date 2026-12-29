@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Nevyhnutné",
   "cookies.prefs.essential_desc": "prihlásenie, zabezpečenie a vaše nastavenia. Vždy zapnuté.",
   "cookies.prefs.analytics": "Analytika a marketing",
-  "cookies.prefs.analytics_desc": "Skript stránky Sender.net a voliteľná analýza používania. Vypnuté, pokiaľ ho nezapnete.",
+  "cookies.prefs.analytics_desc": "Skript stránky a voliteľná analýza používania. Vypnuté, pokiaľ ho nezapnete.",
   "cookies.prefs.gpc": "Váš prehliadač vysiela signál Global Privacy Control, takže voliteľné súbory cookie zostávajú vypnuté.",
   "cookies.prefs.save": "Uložiť predvoľby",
   "chat.placeholder.chat": "Napíšte svoju správu...",

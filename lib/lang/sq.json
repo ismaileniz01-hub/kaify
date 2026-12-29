@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Thelbësore",
   "cookies.prefs.essential_desc": "identifikimi, siguria dhe cilësimet tuaja. Gjithmonë ndezur.",
   "cookies.prefs.analytics": "Analitika dhe marketingu",
-  "cookies.prefs.analytics_desc": "Skripti i faqes Sender.net dhe analitika opsionale e përdorimit. Fike nëse nuk e ndizni.",
+  "cookies.prefs.analytics_desc": "Skripti i faqes dhe analitika opsionale e përdorimit. Fike nëse nuk e ndizni.",
   "cookies.prefs.gpc": "Shfletuesi juaj dërgon një sinjal të Kontrollit Global të Privatësisë, kështu që cookies opsionale qëndrojnë joaktive.",
   "cookies.prefs.save": "Ruaj preferencat",
   "chat.placeholder.chat": "Shkruani mesazhin tuaj...",

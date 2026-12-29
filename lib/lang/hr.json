@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Bitno",
   "cookies.prefs.essential_desc": "prijava, sigurnost i vaše postavke. Uvijek uključeno.",
   "cookies.prefs.analytics": "Analitika i marketing",
-  "cookies.prefs.analytics_desc": "Skripta stranice Sender.net i dodatna analitika korištenja. Isključeno osim ako ga ne uključite.",
+  "cookies.prefs.analytics_desc": "Skripta stranice i dodatna analitika korištenja. Isključeno osim ako ga ne uključite.",
   "cookies.prefs.gpc": "Vaš preglednik šalje signal globalne kontrole privatnosti, tako da neobavezni kolačići ostaju isključeni.",
   "cookies.prefs.save": "Spremi postavke",
   "chat.placeholder.chat": "Upišite svoju poruku...",

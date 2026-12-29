@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Необхідний",
   "cookies.prefs.essential_desc": "вхід, безпека та ваші налаштування. Завжди ввімкнено.",
   "cookies.prefs.analytics": "Аналітика та маркетинг",
-  "cookies.prefs.analytics_desc": "Сценарій сайту Sender.net і додаткова аналітика використання. Вимкнено, якщо ви не ввімкнете його.",
+  "cookies.prefs.analytics_desc": "Сценарій сайту і додаткова аналітика використання. Вимкнено, якщо ви не ввімкнете його.",
   "cookies.prefs.gpc": "Ваш браузер надсилає сигнал Global Privacy Control, тому необов’язкові файли cookie залишаються вимкненими.",
   "cookies.prefs.save": "Зберегти налаштування",
   "chat.placeholder.chat": "Введіть своє повідомлення...",

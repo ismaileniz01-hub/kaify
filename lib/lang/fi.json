@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Olennaista",
   "cookies.prefs.essential_desc": "sisäänkirjautuminen, suojaus ja asetuksesi. Aina päällä.",
   "cookies.prefs.analytics": "Analytiikka ja markkinointi",
-  "cookies.prefs.analytics_desc": "Sender.net-sivuston komentosarja ja valinnainen käyttöanalytiikka. Pois päältä, ellet kytke sitä päälle.",
+  "cookies.prefs.analytics_desc": "Sivuston komentosarja ja valinnainen käyttöanalytiikka. Pois päältä, ellet kytke sitä päälle.",
   "cookies.prefs.gpc": "Selaimesi lähettää Global Privacy Control -signaalin, joten valinnaiset evästeet pysyvät poissa käytöstä.",
   "cookies.prefs.save": "Tallenna asetukset",
   "chat.placeholder.chat": "Kirjoita viestisi...",

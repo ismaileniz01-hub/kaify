@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Penting",
   "cookies.prefs.essential_desc": "masuk, keamanan dan pengaturan Anda. Selalu aktif.",
   "cookies.prefs.analytics": "Analisis dan pemasaran",
-  "cookies.prefs.analytics_desc": "Skrip situs Sender.net dan analisis penggunaan opsional. Mati kecuali Anda menyalakannya.",
+  "cookies.prefs.analytics_desc": "Skrip situs dan analisis penggunaan opsional. Mati kecuali Anda menyalakannya.",
   "cookies.prefs.gpc": "Browser Anda mengirimkan sinyal Kontrol Privasi Global, sehingga cookie opsional tetap tidak aktif.",
   "cookies.prefs.save": "Simpan preferensi",
   "chat.placeholder.chat": "Ketik pesan Anda...",

@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Būtiski",
   "cookies.prefs.essential_desc": "pierakstīšanās, drošība un iestatījumi. Vienmēr ieslēgts.",
   "cookies.prefs.analytics": "Analīze un mārketings",
-  "cookies.prefs.analytics_desc": "Vietnes Sender.net skripts un izvēles lietojuma analīze. Izslēgts, ja vien to neieslēdzat.",
+  "cookies.prefs.analytics_desc": "Vietnes skripts un izvēles lietojuma analīze. Izslēgts, ja vien to neieslēdzat.",
   "cookies.prefs.gpc": "Jūsu pārlūkprogramma sūta globālās privātuma kontroles signālu, tāpēc neobligātie sīkfaili paliek izslēgti.",
   "cookies.prefs.save": "Saglabājiet preferences",
   "chat.placeholder.chat": "Ierakstiet savu ziņojumu...",

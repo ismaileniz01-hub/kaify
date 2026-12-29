@@ -1,7 +1,5 @@
-import { LegalDocumentContent } from "@/components/legal/LegalDocumentContent";
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
-import { MEDICAL_DISCLAIMER_DOCUMENT } from "@/lib/legal/documents/medical-disclaimer";
-import { MEDICAL_DISCLAIMER_VERSION } from "@/lib/legal/constants";
+import { MedicalDisclaimerContent } from "@/components/legal/MedicalDisclaimerContent";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
@@ -16,9 +14,8 @@ export default function MedicalDisclaimerPage() {
     <LegalPageShell
       title="Medical & Fitness Disclaimer"
       titleKey="legal.medical_disclaimer"
-      subtitle={`Last updated: August 21, 2026 · Version ${MEDICAL_DISCLAIMER_VERSION}`}
     >
-      <LegalDocumentContent document={MEDICAL_DISCLAIMER_DOCUMENT} />
+      <MedicalDisclaimerContent />
     </LegalPageShell>
   );
 }

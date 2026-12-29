@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "आवश्यक",
   "cookies.prefs.essential_desc": "साइन-इन, सुरक्षा और आपकी सेटिंग्स। हमेशा बने रहें।",
   "cookies.prefs.analytics": "विश्लेषिकी और विपणन",
-  "cookies.prefs.analytics_desc": "Sender.net साइट स्क्रिप्ट और वैकल्पिक उपयोग विश्लेषण। जब तक आप इसे चालू नहीं करते, बंद है।",
+  "cookies.prefs.analytics_desc": "साइट स्क्रिप्ट और वैकल्पिक उपयोग विश्लेषण। जब तक आप इसे चालू नहीं करते, बंद है।",
   "cookies.prefs.gpc": "आपका ब्राउज़र एक वैश्विक गोपनीयता नियंत्रण सिग्नल भेजता है, इसलिए वैकल्पिक कुकीज़ बंद रहती हैं।",
   "cookies.prefs.save": "प्राथमिकताएँ सहेजें",
   "chat.placeholder.chat": "अपना संदेश टाइप करें...",

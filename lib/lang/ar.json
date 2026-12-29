@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "ضروري",
   "cookies.prefs.essential_desc": "تسجيل الدخول والأمان والإعدادات الخاصة بك. دائما على.",
   "cookies.prefs.analytics": "التحليلات والتسويق",
-  "cookies.prefs.analytics_desc": "البرنامج النصي لموقع Sender.net وتحليلات الاستخدام الاختيارية. إيقاف إلا إذا قمت بتشغيله.",
+  "cookies.prefs.analytics_desc": "البرنامج النصي للموقع وتحليلات الاستخدام الاختيارية. إيقاف إلا إذا قمت بتشغيله.",
   "cookies.prefs.gpc": "يرسل متصفحك إشارة مراقبة عامة للخصوصية، لذا تظل ملفات تعريف الارتباط الاختيارية متوقفة.",
   "cookies.prefs.save": "حفظ التفضيلات",
   "chat.placeholder.chat": "اكتب رسالتك...",

@@ -1,9 +1,9 @@
 /** Legal document versions — bump when policy text changes (triggers re-consent). */
 
-export const TERMS_VERSION = "2.1.1";
-export const PRIVACY_VERSION = "2026-12-19";
-export const COOKIES_VERSION = "2026-08-21";
-export const MEDICAL_DISCLAIMER_VERSION = "2026-08-21";
+export const TERMS_VERSION = "2.2.0";
+export const PRIVACY_VERSION = "2026-12-29";
+export const COOKIES_VERSION = "2026-12-29";
+export const MEDICAL_DISCLAIMER_VERSION = "2026-12-29";
 
 /**
  * Contracting name used in product copy and legal documents.

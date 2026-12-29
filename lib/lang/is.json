@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Nauðsynlegt",
   "cookies.prefs.essential_desc": "innskráningu, öryggi og stillingar þínar. Alltaf á.",
   "cookies.prefs.analytics": "Greining og markaðssetning",
-  "cookies.prefs.analytics_desc": "Sender.net vefforskrift og valfrjáls notkunargreining. Slökkt nema þú kveikir á því.",
+  "cookies.prefs.analytics_desc": "Vefforskrift og valfrjáls notkunargreining. Slökkt nema þú kveikir á því.",
   "cookies.prefs.gpc": "Vafrinn þinn sendir alþjóðlegt friðhelgiseftirlitsmerki, svo valfrjálsar vafrakökur haldast slökkt.",
   "cookies.prefs.save": "Vistaðu kjörstillingar",
   "chat.placeholder.chat": "Sláðu inn skilaboðin þín...",

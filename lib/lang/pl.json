@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Niezbędny",
   "cookies.prefs.essential_desc": "logowanie, bezpieczeństwo i ustawienia. Zawsze włączone.",
   "cookies.prefs.analytics": "Analityka i marketing",
-  "cookies.prefs.analytics_desc": "Skrypt witryny Sender.net i opcjonalna analiza użytkowania. Wyłączone, chyba że je włączysz.",
+  "cookies.prefs.analytics_desc": "Skrypt witryny i opcjonalna analiza użytkowania. Wyłączone, chyba że je włączysz.",
   "cookies.prefs.gpc": "Twoja przeglądarka wysyła sygnał Globalnej Kontroli Prywatności, więc opcjonalne pliki cookie pozostają wyłączone.",
   "cookies.prefs.save": "Zapisz preferencje",
   "chat.placeholder.chat": "Wpisz wiadomość...",

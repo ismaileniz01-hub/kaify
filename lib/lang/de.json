@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Essentiell",
   "cookies.prefs.essential_desc": "Anmeldung, Sicherheit und Ihre Einstellungen. Immer an.",
   "cookies.prefs.analytics": "Analytik und Marketing",
-  "cookies.prefs.analytics_desc": "Sender.net-Site-Skript und optionale Nutzungsanalyse. Aus, es sei denn, Sie schalten es ein.",
+  "cookies.prefs.analytics_desc": "Site-Skript und optionale Nutzungsanalyse. Aus, es sei denn, Sie schalten es ein.",
   "cookies.prefs.gpc": "Ihr Browser sendet ein Global Privacy Control-Signal, sodass optionale Cookies deaktiviert bleiben.",
   "cookies.prefs.save": "Einstellungen speichern",
   "chat.placeholder.chat": "Geben Sie Ihre Nachricht ein...",

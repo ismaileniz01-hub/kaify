@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Hädavajalik",
   "cookies.prefs.essential_desc": "sisselogimine, turvalisus ja teie seaded. Alati sees.",
   "cookies.prefs.analytics": "Analüütika ja turundus",
-  "cookies.prefs.analytics_desc": "Sender.net saidi skript ja valikuline kasutusanalüüs. Välja, kui te seda sisse ei lülita.",
+  "cookies.prefs.analytics_desc": "Saidi skript ja valikuline kasutusanalüüs. Välja, kui te seda sisse ei lülita.",
   "cookies.prefs.gpc": "Teie brauser saadab globaalse privaatsuskontrolli signaali, nii et valikulised küpsised jäävad välja.",
   "cookies.prefs.save": "Salvestage eelistused",
   "chat.placeholder.chat": "Sisestage oma sõnum...",

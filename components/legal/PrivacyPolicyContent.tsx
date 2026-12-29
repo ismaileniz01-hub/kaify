@@ -2,8 +2,15 @@
 
 import { LegalDocumentContent } from "@/components/legal/LegalDocumentContent";
 import { PRIVACY_DOCUMENT } from "@/lib/legal/documents/privacy";
+import { PRIVACY_DOCUMENT_TR } from "@/lib/legal/documents/privacy-tr";
+import { useLang } from "@/lib/lang-context";
 
-/** Canonical global Privacy Policy (English primary). */
 export function PrivacyPolicyContent() {
-  return <LegalDocumentContent document={PRIVACY_DOCUMENT} />;
+  const { lang } = useLang();
+  return (
+    <LegalDocumentContent
+      document={lang === "tr" ? PRIVACY_DOCUMENT_TR : PRIVACY_DOCUMENT}
+      lang={lang === "tr" ? "tr" : "en"}
+    />
+  );
 }

@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "基本的",
   "cookies.prefs.essential_desc": "登录、安全性和您的设置。始终开启。",
   "cookies.prefs.analytics": "分析和营销",
-  "cookies.prefs.analytics_desc": "Sender.net 站点脚本和可选的使用情况分析。关闭除非您将其打开。",
+  "cookies.prefs.analytics_desc": "站点脚本和可选的使用情况分析。关闭除非您将其打开。",
   "cookies.prefs.gpc": "您的浏览器会发送全球隐私控制信号，因此可选的 cookie 会被关闭。",
   "cookies.prefs.save": "保存首选项",
   "chat.placeholder.chat": "输入你的消息...",

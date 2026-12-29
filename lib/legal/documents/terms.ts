@@ -17,8 +17,8 @@ import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT: LegalDocument = {
   title: "Terms of Service",
-  subtitle: `Last updated: December 18, 2026 · Version ${TERMS_VERSION} · English controlling`,
-  intro: `These Terms of Service ("Terms") form a binding agreement between you and ${LEGAL_ENTITY} for use of Kaify Ai (${LEGAL_URL}), a subscription-based fitness and wellness technology service. By creating an account, clicking accept, or using Kaify Ai, you agree to these Terms and our Privacy Policy. If you do not agree, do not use Kaify Ai.`,
+  subtitle: `Last updated: December 29, 2026 · Version ${TERMS_VERSION} · English controlling`,
+  intro: `These Terms of Service ("Terms") form a binding agreement between you and ${LEGAL_ENTITY} for use of Kaify Ai (${LEGAL_URL}), a subscription-based fitness and wellness technology service. By creating an account, clicking accept, or using Kaify Ai, you agree to these Terms. Our Privacy Policy explains how we use your data. If you do not agree, do not use Kaify Ai.`,
   sections: [
     {
       id: "parties",
@@ -34,7 +34,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: "p",
-          text: "Creem (operated by Armitage Labs OÜ, acting as Merchant of Record) processes payment transactions. Creem is not the provider of Kaify Ai's fitness content, AI coaches, or product functionality.",
+          text: "Creem (operated by Armitage Labs OÜ, acting as Merchant of Record) sells our plans and processes those payments. Gem packs bought inside the mobile app are sold by the App Store or Google Play. None of them is the provider of Kaify Ai's fitness content, AI coaches, or product functionality.",
         },
       ],
     },
@@ -62,7 +62,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "You form a contract with Kaify Ai when you create an account and accept these Terms (including via checkbox or equivalent control). Purchase of a subscription also forms a payment transaction with Creem under Creem's Buyer Terms. Electronic records of acceptance (version, timestamp, and related evidence) may be retained as described in our Privacy Policy.",
+          text: "You form a contract with Kaify Ai when you create an account and accept these Terms (including via checkbox or equivalent control). Buying a plan on our website also forms a payment transaction with Creem under Creem's Buyer Terms. Electronic records of acceptance (version, timestamp, and related evidence) may be retained as described in our Privacy Policy.",
         },
       ],
     },
@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai uses AI systems (including third-party providers such as Anthropic for coaching chat and Google Gemini for photo analysis) to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by Anthropic, Google, or any other AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
+          text: "The coaches are AI, not people. Kaify Ai uses AI models of other companies to generate responses, plans, and analyses. Kaify Ai is an independent product built on these third-party models; it is not affiliated with, endorsed by, or sponsored by any AI model provider. AI outputs may be incomplete, inaccurate, outdated, unsafe, or inappropriate for you. Outputs are not reviewed by a healthcare professional unless the product expressly states otherwise.",
         },
         {
           type: "ul",
@@ -132,7 +132,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: "p",
-          text: "Kaify Ai does not claim that AI providers never retain or train on data. Processing is described in the Privacy Policy and depends on provider contracts and technical controls then in force.",
+          text: "How your messages and photos are processed is described in the Privacy Policy.",
         },
       ],
     },
@@ -252,7 +252,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Two relationships apply: (1) Kaify Ai provides and licenses the product and service; (2) Creem acts as Merchant of Record and authorized reseller for the payment transaction. The purchase is processed by Creem. Creem's Buyer Terms and Privacy Notice apply to payment transactions; refunds follow the Kaify Ai Refund Policy:",
+          text: "Two relationships apply: (1) Kaify Ai provides and licenses the product and service; (2) Creem acts as Merchant of Record and authorized reseller for plans bought on our website. That purchase is processed by Creem. Creem's Buyer Terms and Privacy Notice apply to payment transactions; refunds follow the Kaify Ai Refund Policy:",
         },
         {
           type: "ul",
@@ -281,16 +281,17 @@ export const TERMS_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Paid plans (names, intervals, and prices as displayed at checkout and on the pricing page) renew automatically unless cancelled before renewal. Charges occur at the start of each billing period and when you start a paid plan. Taxes, currency, and local pricing may vary by region and are shown in Creem Checkout.",
+          text: "Monthly and yearly plans (names, intervals, and prices as displayed at checkout and on the pricing page) renew automatically unless cancelled before renewal. The paid trial is a single payment: it ends by itself after the period shown at checkout, never renews and can be used once per account. Charges occur at the start of each billing period and when you start a paid plan. Taxes, currency, and local pricing may vary by region and are shown in Creem Checkout.",
         },
         {
           type: "ul",
           items: [
             "Cancel via Creem Customer Portal / Membership in Settings (or other methods Kaify Ai discloses).",
             "Cancellation typically stops future renewal; access usually continues until the end of the paid period unless immediate cancellation applies (for example on account deletion).",
-            "Failed payments may result in past-due status, retries, grace periods if configured, and loss of paid features.",
+            "Failed payments may result in past-due status, retries, a short grace period, and loss of paid features.",
             "Upgrades, downgrades, pauses, and proration follow Creem's billing rules and any preview shown before confirmation.",
             "Virtual items (gems, cosmetics) are licensed for in-app use only, have no cash value, are non-transferable, and may be forfeited on termination.",
+            "Gem packs and similar items bought inside the mobile app are sold through the App Store or Google Play. The store charges you and decides on refunds under its own terms.",
           ],
         },
         {
@@ -327,7 +328,7 @@ export const TERMS_DOCUMENT: LegalDocument = {
         },
         {
           type: "p",
-          text: "Creating a new catalog price does not automatically change existing subscriptions. Updates must use the proper Creem billing process. Kaify Ai should preview proration before user-initiated plan changes. Terms wording alone is not a substitute for required notices or consent.",
+          text: "A new price on the pricing page does not by itself change a subscription you already have. If you change your plan, you see the amount before you confirm.",
         },
       ],
     },

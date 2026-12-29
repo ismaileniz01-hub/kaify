@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Essentiel",
   "cookies.prefs.essential_desc": "connexion, sécurité et vos paramètres. Toujours allumé.",
   "cookies.prefs.analytics": "Analyse et marketing",
-  "cookies.prefs.analytics_desc": "Script du site Sender.net et analyses d'utilisation facultatives. Éteint sauf si vous l'allumez.",
+  "cookies.prefs.analytics_desc": "Script du site et analyses d'utilisation facultatives. Éteint sauf si vous l'allumez.",
   "cookies.prefs.gpc": "Votre navigateur envoie un signal Global Privacy Control, de sorte que les cookies facultatifs restent désactivés.",
   "cookies.prefs.save": "Enregistrer les préférences",
   "chat.placeholder.chat": "Tapez votre message...",

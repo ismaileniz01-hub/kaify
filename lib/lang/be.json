@@ -384,7 +384,7 @@
   "cookies.prefs.essential": "Істотны",
   "cookies.prefs.essential_desc": "ўваход, бяспека і вашы налады. Заўсёды ўключаны.",
   "cookies.prefs.analytics": "Аналітыка і маркетынг",
-  "cookies.prefs.analytics_desc": "Скрыпт сайта Sender.net і дадатковая аналітыка выкарыстання. Выключаны, калі вы не ўключыце яго.",
+  "cookies.prefs.analytics_desc": "Скрыпт сайта і дадатковая аналітыка выкарыстання. Выключаны, калі вы не ўключыце яго.",
   "cookies.prefs.gpc": "Ваш браўзер пасылае сігнал Global Privacy Control, таму дадатковыя файлы cookie застаюцца выключанымі.",
   "cookies.prefs.save": "Захаваць перавагі",
   "chat.placeholder.chat": "Увядзіце паведамленне...",
