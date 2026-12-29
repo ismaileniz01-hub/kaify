@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Es lūdzu tūlītēju piekļuvi Kaify Ai. Es saprotu, ka, sākot pakalpojumu, es zaudēju atteikuma tiesības, ja to atļauj likums, un citādi maksājumi ir galīgi.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Vispirms piesakies ar to pašu e-pastu, tad izvēlies plānu.",
   "pricing.renew.sign_in": "Pieteikties",
   "pricing.renew.ready": "Tu esi pieteicies. Izvēlies plānu, lai atjaunotu abonementu.",

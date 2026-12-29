@@ -7,8 +7,8 @@ import { KaifyMark } from "@/components/brand/KaifyMark";
 import { useLang } from "@/components/site/texts";
 import { PRIVACY_PATH, REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
 
-/** The payment pages keep one way out, back to the prices, and nothing else. */
-export function CheckoutShell({ children }: { children: ReactNode }) {
+/** The payment pages keep one way out, back to the prices, and nothing else. After paying there is none. */
+export function CheckoutShell({ back = true, children }: { back?: boolean; children: ReactNode }) {
   const { t } = useLang();
   return (
     <div className="site s-checkout">
@@ -16,10 +16,12 @@ export function CheckoutShell({ children }: { children: ReactNode }) {
         <Link href="/" className="s-nav__brand" aria-label="Kaify AI">
           <KaifyMark size={16} />
         </Link>
-        <Link href="/pricing" className="s-link">
-          <ArrowLeft size={18} aria-hidden className="rtl:-scale-x-100" />
-          {t("checkout.back")}
-        </Link>
+        {back ? (
+          <Link href="/pricing" className="s-link">
+            <ArrowLeft size={18} aria-hidden className="rtl:-scale-x-100" />
+            {t("checkout.back")}
+          </Link>
+        ) : null}
       </header>
       <main id="main-content" tabIndex={-1} className="s-wrap">
         {children}

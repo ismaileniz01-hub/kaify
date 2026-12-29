@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Pyydän välitöntä pääsyä Kaify Aiin. Ymmärrän, että palvelun alkaessa menetän peruuttamisoikeuteni, jos laki sen sallii, ja että maksut ovat muutoin lopullisia.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Kirjaudu ensin samalla sähköpostilla ja valitse sitten tilaus.",
   "pricing.renew.sign_in": "Kirjaudu sisään",
   "pricing.renew.ready": "Olet kirjautunut sisään. Uusi valitsemalla tilaus.",

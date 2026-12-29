@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "ฉันขอเข้าถึง Kaiify Ai ทันที ฉันเข้าใจว่าเมื่อบริการเริ่มต้น ฉันจะสูญเสียสิทธิ์ในการถอนตัวตามที่กฎหมายอนุญาต และการชำระเงินถือเป็นที่สิ้นสุด",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "เข้าสู่ระบบด้วยอีเมลเดิมก่อน แล้วเลือกแพ็กเกจของคุณ",
   "pricing.renew.sign_in": "เข้าสู่ระบบ",
   "pricing.renew.ready": "คุณเข้าสู่ระบบแล้ว เลือกแพ็กเกจเพื่อต่ออายุ",

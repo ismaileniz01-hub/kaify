@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Tražim hitan pristup Kaify Ai. Razumijem da kada usluga počne, gubim pravo na odustajanje tamo gdje to zakon dozvoljava, te da su plaćanja u suprotnom konačna.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Prvo se prijavi istim e-mailom, pa odaberi plan.",
   "pricing.renew.sign_in": "Prijavi se",
   "pricing.renew.ready": "Prijava je uspjela. Odaberi plan za obnovu.",

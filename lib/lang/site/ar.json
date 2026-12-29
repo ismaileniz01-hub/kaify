@@ -1,8 +1,5 @@
 {
   "pricing.withdrawal_consent": "أطلب الوصول الفوري إلى Kaify Ai. أدرك أنه بمجرد بدء الخدمة، فإنني أفقد حقي في الانسحاب حيثما يسمح القانون بذلك، وأن المدفوعات نهائية بخلاف ذلك.",
-  "pricing.checkout.activated": "تم تفعيل الاشتراك",
-  "pricing.checkout.return_hint": "ارجع إلى Kaify Ai وقم بتسجيل الدخول باستخدام عنوان البريد الإلكتروني الذي استخدمته هنا.",
-  "pricing.checkout.open_app": "افتح تطبيق Kaify Ai",
   "pricing.renew.sign_in_first": "سجّل الدخول أولًا بالبريد نفسه، ثم اختر خطتك.",
   "pricing.renew.sign_in": "تسجيل الدخول",
   "pricing.renew.ready": "لقد سجّلت الدخول. اختر خطة للتجديد.",

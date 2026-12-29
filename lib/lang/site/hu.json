@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Azonnali hozzáférést kérek a Kaify Ai-hez. Tudomásul veszem, hogy a szolgáltatás megkezdése után elveszítem elállási jogomat, ha azt a törvény lehetővé teszi, és a kifizetések egyébként véglegesek.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Először lépj be ugyanazzal az e-maillel, majd válassz csomagot.",
   "pricing.renew.sign_in": "Belépés",
   "pricing.renew.ready": "Beléptél. A megújításhoz válassz csomagot.",

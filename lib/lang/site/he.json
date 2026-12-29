@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "אני מבקש גישה מיידית ל-Kaify Ai. אני מבין שברגע שהשירות מתחיל אני מאבד את זכות המשיכה שלי במקום שהחוק מאפשר זאת, ושהתשלומים הם סופיים.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "קודם נכנסים עם אותו אימייל, ואז בוחרים תוכנית.",
   "pricing.renew.sign_in": "כניסה",
   "pricing.renew.ready": "נכנסת לחשבון. אפשר לבחור תוכנית ולחדש.",

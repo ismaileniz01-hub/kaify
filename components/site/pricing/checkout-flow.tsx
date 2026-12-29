@@ -1,10 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { hasFullPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
-import { openInstalledAppOrWebsite } from "@/lib/billing/native-web-checkout";
+import { CHECKOUT_DONE_PATH, hasFullPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
 import type { BillingInterval, PlanId } from "@/lib/marketing/pricing-plans";
 import { useNativeApp } from "@/lib/native/platform";
 import { useSessionOptional } from "@/lib/session-contexts";
@@ -48,26 +46,13 @@ export function CheckoutPlanRedirect() {
   return null;
 }
 
-/** Creem sends the buyer back to /pricing?checkout_return=creem after payment. */
+/** Payments started before 29 December 2026 still come back to /pricing?checkout_return=creem. */
 export function WebCheckoutReturn() {
-  const searchParams = useSearchParams();
-  const { t } = useLang();
-  if (searchParams.get("checkout_return") !== "creem") return null;
-
-  return (
-    <div role="status" className="s-paid">
-      <strong>{t("pricing.checkout.activated")}</strong>
-      <p>{t("pricing.checkout.return_hint")}</p>
-      <div>
-        <button type="button" className="s-btn s-btn--small" onClick={() => openInstalledAppOrWebsite()}>
-          {t("pricing.checkout.open_app")}
-        </button>
-        <Link href="/welcome" className="s-link">
-          {t("pricing.checkout.continue_web")}
-        </Link>
-      </div>
-    </div>
-  );
+  const paid = useSearchParams().get("checkout_return") === "creem";
+  useEffect(() => {
+    if (paid) window.location.replace(CHECKOUT_DONE_PATH);
+  }, [paid]);
+  return null;
 }
 
 /**

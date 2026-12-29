@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Ζητώ άμεση πρόσβαση στο Kaify Ai. Κατανοώ ότι μόλις ξεκινήσει η υπηρεσία χάνω το δικαίωμα υπαναχώρησης όπου το επιτρέπει ο νόμος και ότι οι πληρωμές είναι κατά τα άλλα οριστικές.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Συνδέσου πρώτα με το ίδιο email και μετά διάλεξε πλάνο.",
   "pricing.renew.sign_in": "Σύνδεση",
   "pricing.renew.ready": "Συνδέθηκες. Διάλεξε πλάνο για ανανέωση.",

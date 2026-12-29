@@ -39,7 +39,7 @@ const eslintConfig = [
   {
     // Pictures of the public site are finished WebP files in the size they are
     // shown, served from the cache; the image optimizer would only slow them down.
-    files: ["components/site/**"],
+    files: ["components/site/**", "components/checkout/**"],
     rules: { "@next/next/no-img-element": "off" },
   },
   {

@@ -1,8 +1,5 @@
 {
   "pricing.withdrawal_consent": "Je demande un accès immédiat à Kaify Ai. Je comprends qu'une fois le service démarré, je perds mon droit de rétractation là où la loi le permet, et que par ailleurs les paiements sont définitifs.",
-  "pricing.checkout.activated": "Abonnement activé",
-  "pricing.checkout.return_hint": "Retournez sur Kaify Ai et connectez-vous avec l’adresse e-mail que vous avez utilisée ici.",
-  "pricing.checkout.open_app": "Ouvrez l'application Kaify Ai",
   "pricing.renew.sign_in_first": "Connecte-toi d'abord avec le même e-mail, puis choisis ta formule.",
   "pricing.renew.sign_in": "Se connecter",
   "pricing.renew.ready": "Tu es connecté. Choisis une formule pour renouveler.",

@@ -1,8 +1,5 @@
 {
   "pricing.withdrawal_consent": "Ich bitte um sofortigen Zugang zu Kaify Ai. Mir ist bewusst, dass ich mit Beginn der Dienstleistung mein Widerrufsrecht verliere, sofern dies gesetzlich zulässig ist, und dass Zahlungen ansonsten endgültig sind.",
-  "pricing.checkout.activated": "Abonnement aktiviert",
-  "pricing.checkout.return_hint": "Kehren Sie zu Kaify Ai zurück und melden Sie sich mit der E-Mail-Adresse an, die Sie hier verwendet haben.",
-  "pricing.checkout.open_app": "Öffnen Sie die Kaify Ai-App",
   "pricing.renew.sign_in_first": "Melde dich zuerst mit derselben E-Mail an. Wähle dann deinen Plan.",
   "pricing.renew.sign_in": "Anmelden",
   "pricing.renew.ready": "Du bist angemeldet. Wähle einen Plan, um zu verlängern.",

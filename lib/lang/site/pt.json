@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Peço acesso imediato ao Kaify Ai. Compreendo que assim que o serviço for iniciado, perco o meu direito de rescisão sempre que a lei o permitir e que, caso contrário, os pagamentos serão definitivos.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Primeiro entra com o mesmo e-mail e depois escolhe o teu plano.",
   "pricing.renew.sign_in": "Entrar",
   "pricing.renew.ready": "Sessão iniciada. Escolhe um plano para renovar.",

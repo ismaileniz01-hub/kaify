@@ -88,6 +88,51 @@ test.describe("checkout", () => {
     expect(sent(api, "POST /api/billing/checkout")).toEqual([{ planId: "trial", withdrawalConsent: true }]);
   });
 
+  test("back from paying: it waits until the plan is really on, and never shows a price", async ({ page }) => {
+    const api = await fakeSignedIn(page);
+    api.profile.tier = null;
+    await page.goto("/pricing?checkout_return=creem"); // where payments started earlier come back
+    await expect(page).toHaveURL(/\/checkout\/done$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Checking your payment");
+    await expect(page.getByRole("link", { name: "Open Kaify" })).toHaveCount(0);
+
+    api.profile.tier = "pro"; // Creem's message has arrived
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("You're in. Your coaches are ready.");
+    await expect(page.getByRole("link", { name: "Open Kaify" })).toHaveAttribute("href", "/welcome");
+    await expect(page.getByText("$")).toHaveCount(0);
+  });
+
+  test("a trial member who bought a full plan waits for the full plan", async ({ page }) => {
+    const api = await fakeSignedIn(page);
+    api.profile.tier = "trial";
+    // Creem puts its own order numbers behind the address.
+    await page.goto("/checkout/done?plan=premium_max&checkout_id=ch_1&order_id=ord_1");
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).toHaveText("Checking your payment");
+    await page.waitForTimeout(1_700); // it has looked at least twice
+    await expect(title).toHaveText("Checking your payment");
+    api.profile.tier = "premium_max";
+    await expect(title).toHaveText("You're in. Your coaches are ready.");
+  });
+
+  test("a payment that takes long says not to pay again, and can be checked again", async ({ page }) => {
+    const api = await fakeSignedIn(page);
+    api.profile.tier = null;
+    await page.clock.install();
+    await page.goto("/checkout/done");
+    const title = page.getByRole("heading", { level: 1 });
+    await expect(title).toHaveText("Checking your payment");
+    await expect(async () => {
+      await page.clock.runFor(15_000);
+      await expect(title).toHaveText("Your plan isn't on yet", { timeout: 200 });
+    }).toPass();
+    await expect(page.getByText("please don't pay again")).toBeVisible();
+
+    api.profile.tier = "pro";
+    await page.getByRole("button", { name: "Check again" }).click();
+    await expect(title).toHaveText("You're in. Your coaches are ready.");
+  });
+
   test("members with a plan are sent to their membership, never into a second subscription", async ({ page }) => {
     await fakeSignedIn(page);
     await page.goto("/checkout?plan=premium&interval=yearly");

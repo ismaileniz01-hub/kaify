@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Я прошу немедленного доступа к Кайфи Ай. Я понимаю, что после запуска услуги я теряю право на отказ от участия, если это разрешено законом, и что в противном случае платежи являются окончательными.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Сначала войди с той же почтой, потом выбери план.",
   "pricing.renew.sign_in": "Войти",
   "pricing.renew.ready": "Вход выполнен. Выбери план, чтобы продлить подписку.",

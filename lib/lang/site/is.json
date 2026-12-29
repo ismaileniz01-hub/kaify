@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Ég bið um tafarlausan aðgang að Kaify Ai. Mér skilst að þegar þjónustan byrjar missi ég afturköllunarréttinn þar sem lög leyfa það og að greiðslur eru að öðru leyti endanlegar.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Skráðu þig fyrst inn með sama netfangi og veldu svo áskriftarleið.",
   "pricing.renew.sign_in": "Skrá inn",
   "pricing.renew.ready": "Innskráning tókst. Veldu áskriftarleið til að endurnýja.",

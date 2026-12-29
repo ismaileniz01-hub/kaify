@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Jeg beder om øjeblikkelig adgang til Kaify Ai. Jeg forstår, at når tjenesten starter, mister jeg min fortrydelsesret, hvor loven tillader det, og at betalinger ellers er endelige.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Log først ind med samme e-mail, og vælg så din plan.",
   "pricing.renew.sign_in": "Log ind",
   "pricing.renew.ready": "Du er logget ind. Vælg en plan for at forny.",

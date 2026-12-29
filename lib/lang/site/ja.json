@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Kaify Ai への即時アクセスをお願いします。私は、サービスが開始されると、法律で認められている場合には撤回する権利を失い、それ以外の場合は支払いが最終的なものであることを理解しています。",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "まず同じメールアドレスでログインし、次にプランを選んでください。",
   "pricing.renew.sign_in": "ログイン",
   "pricing.renew.ready": "ログインしました。更新するプランを選んでください。",

@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "Tôi yêu cầu quyền truy cập ngay vào Kaify Ai. Tôi hiểu rằng khi dịch vụ bắt đầu, tôi sẽ mất quyền rút tiền nếu luật pháp cho phép và các khoản thanh toán đó là cuối cùng.",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "Trước tiên hãy đăng nhập bằng cùng email, rồi chọn gói của bạn.",
   "pricing.renew.sign_in": "Đăng nhập",
   "pricing.renew.ready": "Bạn đã đăng nhập. Chọn một gói để gia hạn.",

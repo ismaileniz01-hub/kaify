@@ -189,3 +189,85 @@
     top: 1.5rem;
   }
 }
+
+/* ---------- Back from paying ---------- */
+
+.s-done {
+  display: grid;
+  gap: 1.75rem;
+  padding-block: clamp(0.5rem, 4vw, 4rem);
+}
+.s-done img {
+  width: clamp(9rem, 5rem + 17vw, 22rem);
+  height: auto;
+}
+.s-done > div {
+  display: grid;
+  gap: 1.75rem;
+}
+.s-done [role="status"] {
+  display: grid;
+  gap: 1.1rem;
+}
+.s-done .s-h1 {
+  font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.25rem);
+}
+.s-done .s-line {
+  max-width: 20rem;
+}
+.s-done:is([data-state="late"], [data-state="guest"]) .s-line > i {
+  opacity: 0.3;
+}
+.s-done__go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.s-done__go > .s-link {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* The coaches pass it on while the payment is on its way. */
+.s-done[data-state="checking"] .s-line > i {
+  opacity: 0.3;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-done[data-state="checking"] .s-line > i {
+    animation: s-pass 1.6s var(--ease) infinite;
+  }
+  .s-done .s-line > i:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .s-done .s-line > i:nth-child(3) {
+    animation-delay: 0.4s;
+  }
+  .s-done .s-line > i:nth-child(4) {
+    animation-delay: 0.6s;
+  }
+}
+@keyframes s-pass {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+  }
+  20% {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 900px) {
+  .s-done {
+    align-items: center;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4rem;
+  }
+  .s-done img {
+    order: 1;
+  }
+}

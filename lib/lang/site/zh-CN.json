@@ -1,7 +1,5 @@
 {
   "pricing.withdrawal_consent": "我请求立即访问 Kaify Ai。我了解，一旦服务开始，我将在法律允许的情况下失去撤销权，并且付款是最终的。",
-  "pricing.checkout.return_hint": "Return to Kaify Ai and sign in with the email address you used here.",
-  "pricing.checkout.open_app": "Open Kaify Ai app",
   "pricing.renew.sign_in_first": "请先用同一邮箱登录，再选择方案。",
   "pricing.renew.sign_in": "登录",
   "pricing.renew.ready": "你已登录。选择方案即可续订。",
