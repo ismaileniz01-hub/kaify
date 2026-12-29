@@ -38,8 +38,9 @@ function borrow(el: HTMLElement): { copy: HTMLElement; done: () => void } {
   };
 }
 
-function headings(root: HTMLElement, cleanups: Array<() => void>) {
-  const byWord = WORD_ONLY.test(document.documentElement.lang || "");
+function headings(root: HTMLElement, cleanups: Array<() => void>, fine: boolean) {
+  // On phones by word as well: thirty blurred letters at once make the scroll stutter.
+  const byWord = !fine || WORD_ONLY.test(document.documentElement.lang || "");
   gsap.utils.toArray<HTMLElement>(".home-h2, .home-final-title", root).forEach((heading) => {
     ScrollTrigger.create({
       trigger: heading,
@@ -90,7 +91,10 @@ function eyebrows(root: HTMLElement, cleanups: Array<() => void>) {
         onEnter: () => {
           const text = label.textContent ?? "";
           if (!text.trim()) return;
+          const height = label.offsetHeight;
           const { copy, done } = borrow(label);
+          // The copy starts empty: without this the page below would jump up.
+          copy.style.minHeight = `${height}px`;
           const tween = gsap.fromTo(
             copy,
             { scrambleText: { text: " ", chars: "◆◇✦+×▪", speed: 1 } },
@@ -110,9 +114,9 @@ function eyebrows(root: HTMLElement, cleanups: Array<() => void>) {
     });
 }
 
-export function startText(root: HTMLElement): () => void {
+export function startText(root: HTMLElement, { fine }: { fine: boolean }): () => void {
   const cleanups: Array<() => void> = [];
-  headings(root, cleanups);
+  headings(root, cleanups, fine);
   eyebrows(root, cleanups);
   return () => cleanups.forEach((fn) => fn());
 }

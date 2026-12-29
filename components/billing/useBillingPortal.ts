@@ -1,8 +1,6 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import { apiPost, ApiClientError } from "@/lib/api/client";
-import { isStepUpRequiredError } from "@/components/auth/StepUpChallenge";
 import { useLang } from "@/lib/lang-context";
 
 export function useBillingPortal() {
@@ -15,6 +13,8 @@ export function useBillingPortal() {
     if (portalLoading) return;
     setPortalLoading(true);
     setPortalError(null);
+    // On demand: the pricing page uses this too, and most of its visitors have no account.
+    const { apiPost, ApiClientError } = await import("@/lib/api/client");
     try {
       const { url } = await apiPost<{ url: string }>("/api/billing/portal", {});
       const { isNativePlatform } = await import("@/lib/native/platform");
@@ -25,6 +25,7 @@ export function useBillingPortal() {
       }
       window.location.assign(url);
     } catch (err) {
+      const { isStepUpRequiredError } = await import("@/components/auth/StepUpChallenge");
       if (isStepUpRequiredError(err)) {
         setNeedsStepUp(true);
       } else if (err instanceof ApiClientError && err.code === "NOT_FOUND") {

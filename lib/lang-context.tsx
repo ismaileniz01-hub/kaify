@@ -16,6 +16,7 @@ import type { LangCode } from "@/lib/lang-context-types";
 import { detectLangFromNavigator } from "@/lib/i18n/detect-lang";
 import { LANG_WAIT_CLASS } from "@/lib/i18n/lang-wait";
 import { isRtlLang } from "@/lib/i18n/text-direction";
+import { whenPageIsUp } from "@/lib/page-is-up";
 import {
   findText,
   hasTexts,
@@ -67,6 +68,8 @@ interface LangContextType {
   setUnit: (unit: UnitSystem) => void;
   /** Bir anahtarın çevirisini döndürür. {name} gibi placeholder'ları params ile değiştirir. */
   t: (key: string, params?: Record<string, string | number>) => string;
+  /** The texts on the page are in `lang`; false while they are still on their way. */
+  textsReady: boolean;
 }
 
 
@@ -74,6 +77,8 @@ const LangContext = createContext<LangContextType | null>(null);
 
 const STORAGE_KEY = "kaify-lang";
 const UNIT_STORAGE_KEY = "kaify-unit";
+/** Marks texts that came with the page, before any dictionary was loaded. */
+const SENT = -1;
 const LANG_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 const SUPPORTED_LANGS = new Set<LangCode>(LANG_OPTIONS.map(({ code }) => code));
 
@@ -167,24 +172,32 @@ registerTexts("app", en, (code) => (langModules[code] ?? langModules.en!)().then
 // Ask for the reader's texts as soon as this file runs, before React starts.
 if (typeof window !== "undefined") {
   const ask = () => void loadTexts(resolveClientLang("en")).catch(() => {});
-  ask();
+  // A page the server wrote in this language shows them already: first things first.
+  if (document.documentElement.dataset.written === resolveClientLang("en")) whenPageIsUp(ask);
+  else ask();
   onTextsAdded(ask);
 }
 
 export function LangProvider({
   children,
   initialLang = "en",
+  texts,
 }: {
   children: ReactNode;
   initialLang?: LangCode;
+  /** The first texts in `initialLang`, sent by the server (components/i18n/PageLanguage.tsx). */
+  texts?: LangDict;
 }) {
+  // Inside a page written in another language the outer provider is the root's.
+  const outer = useContext(LangContext);
   // The first render must match the prerendered (English) HTML: texts, and also
   // numbers, dates and country names, or React throws the whole page away and
   // draws it again. The reader's language follows before the first paint.
   const [lang, setLangState] = useState<LangCode>(initialLang);
   const [unit, setUnitState] = useState<UnitSystem>("metric");
   // The language whose texts are on the page. It changes only once they are here.
-  const [shown, setShown] = useState({ code: initialLang, sources: sourceCount() });
+  const [shown, setShown] = useState({ code: initialLang, sources: texts ? SENT : sourceCount() });
+  const [failed, setFailed] = useState<LangCode | null>(null);
   const show = useCallback((code: LangCode) => {
     const next = { code, sources: sourceCount() };
     setShown((now) => (now.code === next.code && now.sources === next.sources ? now : next));
@@ -195,13 +208,15 @@ export function LangProvider({
     const detected = resolveClientLang(initialLang);
     setLangState(detected);
     if (hasTexts(detected)) show(detected);
-    persistLangCookie(detected);
+    if (!outer) persistLangCookie(detected);
     document.documentElement.lang = detected;
     document.documentElement.dir = isRtlLang(detected) ? "rtl" : "ltr";
     const storedUnit = localStorage.getItem(UNIT_STORAGE_KEY) as UnitSystem | null;
     if (storedUnit === "metric" || storedUnit === "imperial") {
       setUnitState(storedUnit);
     }
+    // The outer provider does not change under a page.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialLang, show]);
 
   // Load the texts of the current language; a slower, older request never wins.
@@ -213,9 +228,12 @@ export function LangProvider({
           if (current) show(lang);
         })
         .catch(() => {
-          if (current) document.documentElement.classList.remove(LANG_WAIT_CLASS);
+          if (!current) return;
+          setFailed(lang);
+          document.documentElement.classList.remove(LANG_WAIT_CLASS);
         });
-    load();
+    if (document.documentElement.dataset.written === lang && !hasTexts(lang)) whenPageIsUp(load);
+    else load();
     const stop = onTextsAdded(load);
     return () => {
       current = false;
@@ -230,7 +248,14 @@ export function LangProvider({
     }
   }, [shown, initialLang]);
 
+  const outerSetLang = outer?.setLang;
   const setLang = useCallback((code: LangCode) => {
+    delete document.documentElement.dataset.written;
+    if (outerSetLang) {
+      outerSetLang(code);
+      setLangState(code);
+      return;
+    }
     localStorage.setItem(STORAGE_KEY, code);
     persistLangCookie(code);
     setLangState(code);
@@ -239,12 +264,14 @@ export function LangProvider({
     document.documentElement.dir = isRtlLang(code) ? "rtl" : "ltr";
     // Dili backend profiline yaz (push/AI aynı dili konuşsun)
     persistLocaleToProfile(code);
-  }, []);
+  }, [outerSetLang]);
 
+  const outerSetUnit = outer?.setUnit;
   const setUnit = useCallback((newUnit: UnitSystem) => {
     localStorage.setItem(UNIT_STORAGE_KEY, newUnit);
     setUnitState(newUnit);
-  }, []);
+    outerSetUnit?.(newUnit);
+  }, [outerSetUnit]);
 
   // Dil değiştiğinde doküman semantiğini de eşitle.
   useEffect(() => {
@@ -254,7 +281,7 @@ export function LangProvider({
 
   const t = useCallback(
     (key: string, params?: Record<string, string | number>): string => {
-      let text = findText(shown.code, key);
+      let text = shown.sources === SENT ? (texts?.[key] ?? findText("en", key)) : findText(shown.code, key);
       if (text === undefined) return key;
       if (params) {
         for (const [k, v] of Object.entries(params)) {
@@ -263,12 +290,12 @@ export function LangProvider({
       }
       return text;
     },
-    [shown],
+    [shown, texts],
   );
 
   const value = useMemo<LangContextType>(
-    () => ({ lang, setLang, unit, setUnit, t }),
-    [lang, setLang, unit, setUnit, t],
+    () => ({ lang, setLang, unit, setUnit, t, textsReady: shown.code === lang || failed === lang }),
+    [lang, setLang, unit, setUnit, t, shown.code, failed],
   );
 
   return (

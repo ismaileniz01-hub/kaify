@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RequestLanguage } from "@/components/i18n/RequestLanguage";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
@@ -9,5 +10,5 @@ export const metadata = publicPageMetadata({
 });
 
 export default function LoginLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <RequestLanguage>{children}</RequestLanguage>;
 }

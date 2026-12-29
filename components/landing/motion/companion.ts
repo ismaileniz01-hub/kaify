@@ -16,7 +16,9 @@ import { buzz, GEM_COLORS, type Fx } from "./fx";
  * never fight over the same transform.
  */
 
-const AVATAR = (level: number) => `/avatars/kai-level-${level}.webp`;
+/** 70px on screen: the small copy (10 KB), not the full picture (47 KB). */
+const AVATAR = (level: number) =>
+  `/_next/image?url=${encodeURIComponent(`/avatars/kai-level-${level}.webp`)}&w=256&q=75`;
 export const STREAK_LEVEL_EVENT = "kaify:streak-level";
 
 type Mood = { color: string; level?: number };

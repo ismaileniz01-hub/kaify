@@ -70,6 +70,7 @@
 }
 
 .home-stat-tabs button {
+  position: relative;
   min-height: 2.25rem;
   padding: 0 1rem;
   border: 0;
@@ -84,6 +85,13 @@
     background-color 0.2s ease-out;
 }
 
+/* The finger gets 48px; the switch keeps its slim look. */
+.home-stat-tabs button::after {
+  position: absolute;
+  inset: -0.4rem 0;
+  content: "";
+}
+
 .home-stat-tabs button[aria-pressed="true"] {
   color: #fff;
   background: #7a48ee;
@@ -92,6 +100,16 @@
 .home-stat-tabs button:focus-visible {
   outline: 2px solid #fff;
   outline-offset: 2px;
+}
+
+.home-count {
+  display: inline-grid;
+}
+
+.home-count::after {
+  height: 0;
+  visibility: hidden;
+  content: attr(data-full) / "";
 }
 
 .home-stat-figure {
@@ -161,6 +179,11 @@
 }
 
 .home-stat-chips li[data-good],
+/* The site font has no arrows; asking a second font for two of them cost 25 KB. */
+.home-stat-chips .home-stat-arrow {
+  font-family: system-ui, sans-serif;
+}
+
 .home-stat-chips li[data-good] b {
   color: #9af3ca;
 }
@@ -527,6 +550,12 @@
 .home-radar-mark text {
   font-size: 10px;
   fill: var(--k-mist);
+}
+
+@media (max-width: 767px) {
+  .home-radar-mark text {
+    font-size: 11.5px;
+  }
 }
 
 .home-radar-mark tspan {

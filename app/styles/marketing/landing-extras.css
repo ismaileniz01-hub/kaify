@@ -42,3 +42,13 @@
     filter: none;
   }
 }
+
+/* Loops rest while their section is far off screen (motion/LandingMotion.tsx). */
+.landing-site [data-away],
+.landing-site [data-away] *,
+.landing-site [data-away]::before,
+.landing-site [data-away]::after,
+.landing-site [data-away] *::before,
+.landing-site [data-away] *::after {
+  animation-play-state: paused !important;
+}

@@ -155,6 +155,7 @@
 }
 
 .home-moves-foot summary {
+  padding-block: 0.8rem;
   cursor: pointer;
 }
 

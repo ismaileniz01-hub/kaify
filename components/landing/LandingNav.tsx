@@ -1,11 +1,13 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { hasBrowserAuthCookie } from "@/lib/auth/browser-auth-hint";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { useLang } from "@/lib/lang-context";
+import { whenPageIsUp } from "@/lib/page-is-up";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { LandingAccountMenu, useAccountSnapshot } from "./LandingAccountMenu";
 import { LandingLangSelect } from "./LandingLangSelect";
@@ -52,6 +54,7 @@ export function LandingNav({
   accountPage?: boolean;
 }) {
   const { t } = useLang();
+  const router = useRouter();
   const session = useSessionOptional();
   const cookieAuthed = hasBrowserAuthCookie();
   const isAuthenticated = session?.isAuthenticated ?? cookieAuthed;
@@ -69,6 +72,19 @@ export function LandingNav({
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Sign-up opens at once when it is tapped, but its code (130 KB) never
+  // competes with the page being read: it is fetched when that one is done.
+  useEffect(() => {
+    if (isAuthenticated) return;
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saving) return;
+    let timer: number | undefined;
+    whenPageIsUp(() => {
+      timer = window.setTimeout(() => router.prefetch("/signup"), 2500);
+    });
+    return () => window.clearTimeout(timer);
+  }, [isAuthenticated, router]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -161,13 +177,14 @@ export function LandingNav({
             {!isLoading && isAuthenticated ? (
               <LandingAccountMenu snapshot={snapshot} />
             ) : !isLoading && !isAuthenticated ? (
-              <Link href="/login?mode=signin" className="landing-nav-signin">
+              <Link href="/login?mode=signin" prefetch={false} className="landing-nav-signin">
                 {t("landing.nav.login")}
               </Link>
             ) : null}
             <span className="landing-magnet" data-magnetic>
               <Link
                 href={primaryCtaHref}
+                prefetch={false}
                 aria-disabled={isLoading}
                 className={`landing-btn landing-btn--primary landing-nav-cta shrink-0 text-sm ${
                   isLoading ? "pointer-events-none opacity-60" : ""
@@ -213,6 +230,7 @@ export function LandingNav({
             {!isAuthenticated ? (
               <Link
                 href="/login?mode=signin"
+                prefetch={false}
                 className="landing-mobile-link"
                 onClick={() => setMenuOpen(false)}
               >

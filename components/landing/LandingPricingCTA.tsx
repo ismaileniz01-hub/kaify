@@ -28,7 +28,7 @@ export function LandingPricingCTA() {
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
                 </Link>
               </span>
-              <Link href="/signup" className="landing-btn landing-btn--ghost landing-btn--lg">
+              <Link href="/signup" prefetch={false} className="landing-btn landing-btn--ghost landing-btn--lg">
                 {t("landing.nav.signup")}
               </Link>
             </div>

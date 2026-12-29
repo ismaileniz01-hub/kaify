@@ -127,7 +127,8 @@ function footerLetters(root: HTMLElement): Off {
 /**
  * The hero title breathes: the accent line softens and sharpens its corners
  * (Google Sans Flex's roundness axis) on a slow loop, and the whole title gains
- * weight and roundness as you scroll away.
+ * weight and roundness as you scroll away. Only with a mouse: every step sets
+ * the letters anew, which costs a phone frames and battery.
  */
 function breathingTitle(root: HTMLElement) {
   const title = root.querySelector<HTMLElement>("[data-hero-title]");
@@ -236,8 +237,8 @@ function pillarRow(root: HTMLElement, wide: boolean) {
   });
 }
 
-export function buildExtras(root: HTMLElement, { wide, fx }: { wide: boolean; fx: Fx }): Off {
-  breathingTitle(root);
+export function buildExtras(root: HTMLElement, { wide, fine, fx }: { wide: boolean; fine: boolean; fx: Fx }): Off {
+  if (fine) breathingTitle(root);
   explodedPhone(root, wide);
   pillarRow(root, wide);
   const offs: Off[] = [

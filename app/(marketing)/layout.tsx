@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { CookieConsentBanner } from "@/components/consent/CookieConsentBanner";
-import { OptionalAnalytics } from "@/components/consent/OptionalAnalytics";
+import { MarketingConsent } from "@/components/consent/MarketingConsent";
 import { marketingFontClass } from "@/components/landing/fonts";
-import "@fontsource-variable/google-sans-flex/rond.css";
+import "../styles/fonts.css";
 import "lenis/dist/lenis.css";
 import "../styles/marketing/landing.css";
 import "../styles/marketing/landing-sections.css";
@@ -39,8 +38,7 @@ export default function MarketingLayout({
       <div id="main-content" tabIndex={-1} className={marketingFontClass}>
         {children}
       </div>
-      <CookieConsentBanner />
-      <OptionalAnalytics />
+      <MarketingConsent />
     </>
   );
 }

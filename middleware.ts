@@ -31,6 +31,8 @@ import {
   NATIVE_HANDOFF_QUERY,
   NATIVE_SESSION_HINT_COOKIE,
 } from "@/lib/native/native-entry-boot";
+import { LANG_COOKIE, langFromRequest } from "@/lib/i18n/request-lang";
+import { WRITTEN_HEADER, publicPath, writtenPath } from "@/lib/i18n/written-pages";
 import { isSuspiciousPath } from "@/lib/security/suspicious-paths";
 
 const RATE_LIMIT_CONFIG = {
@@ -232,6 +234,16 @@ export async function middleware(request: NextRequest) {
     return attachCorsHeaders(request, new NextResponse(null, { status: 204 }));
   }
 
+  const publicAddress = publicPath(pathname);
+  if (publicAddress) {
+    // Our own rewrite, sent round through the proxy (server bound to another
+    // host name): answer it, or the reader would be redirected in a circle.
+    if (request.headers.has(WRITTEN_HEADER)) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = publicAddress;
+    return NextResponse.redirect(url, 308);
+  }
+
   const ip = getClientIP(request);
   // Marketing/legal pages are statically prerendered (served from cache, no
   // per-request render), so they get a nonce-less policy. Product pages stay
@@ -359,6 +371,21 @@ export async function middleware(request: NextRequest) {
   // K-119: and no CSRF Set-Cookie, so the prerendered HTML stays cacheable.
   // Anonymous routes need no CSRF token; sign-in pages set it.
   if (isMarketingPath(pathname) && !hasSupabaseAuthCookie(request)) {
+    // The page comes in the reader's language, so nobody waits for its texts.
+    const written = writtenPath(
+      pathname,
+      langFromRequest(request.cookies.get(LANG_COOKIE)?.value, request.headers.get("accept-language")),
+    );
+    if (written) forwardedRequest.headers.set(WRITTEN_HEADER, "1");
+    const response = written
+      ? NextResponse.rewrite(new URL(written + request.nextUrl.search, request.url), {
+          request: { headers: forwardedRequest.headers },
+        })
+      : NextResponse.next({ request: { headers: forwardedRequest.headers } });
+    response.headers.append("Vary", "Accept-Language, Cookie");
+    // One address, many languages, and Next writes its own Vary over ours: no
+    // shared cache may keep a copy. The server still answers from its own.
+    response.headers.set("Cache-Control", "private, no-cache");
     return finalizeResponse(
       forwardedRequest,
       nonce,
@@ -368,6 +395,7 @@ export async function middleware(request: NextRequest) {
       undefined,
       {
         skipSessionRefresh: true,
+        response,
         skipCsrfCookie: true,
       },
     );

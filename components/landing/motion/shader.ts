@@ -175,7 +175,10 @@ export function startShader(root: HTMLElement): () => void {
   const pointer = { x: 0.7, y: 0.6, on: 0 };
   const smooth = { x: 0.7, y: 0.6, on: 0 };
   let fade = 1;
-  let quality = window.matchMedia("(pointer: coarse)").matches ? 0.5 : 0.75;
+  // A phone paints the sky at half the pixels and half the frames: the clouds
+  // drift so slowly that nobody sees it, and the battery lasts longer.
+  const phone = window.matchMedia("(pointer: coarse)").matches;
+  let quality = phone ? 0.4 : 0.75;
   let visible = true;
   let lost = false;
   const t0 = performance.now();
@@ -252,10 +255,11 @@ export function startShader(root: HTMLElement): () => void {
   const render = () => {
     if (!visible || lost || document.hidden) return;
     const now = performance.now();
+    if (phone && now - lastFrame < 30) return;
     // Adapt resolution: sustained slow frames step the canvas down.
     if (lastFrame) {
       const dt = now - lastFrame;
-      slowFrames = dt > 24 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+      slowFrames = dt > (phone ? 50 : 24) ? slowFrames + 1 : Math.max(0, slowFrames - 1);
       if (slowFrames > 40 && quality > 0.3) {
         quality = Math.max(0.3, quality - 0.12);
         slowFrames = 0;

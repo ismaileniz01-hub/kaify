@@ -26,6 +26,9 @@
 }
 
 .pp-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   color: var(--k-mist);
   text-underline-offset: 2px;
 }

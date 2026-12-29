@@ -403,7 +403,7 @@
 }
 
 .home-satellite-role {
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   font-weight: 600;
   color: var(--coach);
 }
@@ -595,6 +595,27 @@
     margin-top: 0.8rem;
     font-size: 0.8rem;
   }
+}
+
+/* On a phone Kai is there with the first picture and only rises into place;
+   fading him in kept him unseen for another second. */
+@media (max-width: 767px) {
+  .home-stage-kai-in {
+    animation: home-kai-rise 1s var(--ease-out) both;
+  }
+
+  .home-enter {
+    animation: home-fade-up 0.6s var(--ease-out) calc(var(--d, 0ms) * 0.4) both;
+  }
+
+  /* The largest text of the pricing page: readable with the first picture. */
+  .pp-hero-desc.home-enter {
+    animation-name: home-kai-rise;
+  }
+}
+
+@keyframes home-kai-rise {
+  from { transform: translate3d(0, 22px, 0) scale(0.94); }
 }
 
 @media (prefers-reduced-motion: reduce) {

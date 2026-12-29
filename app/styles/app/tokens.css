@@ -49,8 +49,8 @@
   --r-hero: 22px;
 
   /* Type */
-  --font-ui: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
-  --font-figure: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Google Sans Flex Variable", "Flex Stand-in", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
+  --font-figure: "Google Sans Flex Variable", "Flex Stand-in", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
 
   /* Motion: one curve for most things, one real spring for arrivals */
   --ease-ink: cubic-bezier(0.22, 1, 0.36, 1);

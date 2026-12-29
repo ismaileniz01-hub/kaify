@@ -11,7 +11,7 @@ import "../styles/marketing/landing.css";
 import "../styles/marketing/landing-sections.css";
 import "../styles/marketing/landing-extras.css";
 import "../styles/marketing/pricing-signup.css";
-import "@fontsource-variable/google-sans-flex/rond.css";
+import "../styles/fonts.css";
 import "../styles/app/tokens.css";
 import "../styles/app/components.css";
 import "../styles/app/motion.css";

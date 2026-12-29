@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { RequestLanguage } from "@/components/i18n/RequestLanguage";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 import "../../styles/marketing/signup.css";
 import "../../styles/marketing/signup-kai.css";
@@ -12,5 +13,5 @@ export const metadata = publicPageMetadata({
 });
 
 export default function SignupLayout({ children }: { children: ReactNode }) {
-  return children;
+  return <RequestLanguage>{children}</RequestLanguage>;
 }

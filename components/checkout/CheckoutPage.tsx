@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
+import { ArrowRight, Check, Lock } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
@@ -21,7 +21,7 @@ import {
 import { COACH_ROSTER } from "@/components/landing/coach-roster";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import styles from "./checkout.module.css";
-import { KaifyMark } from "@/components/brand/KaifyMark";
+import { CHECKOUT_GRID, CheckoutHeader, CheckoutIntro } from "./CheckoutTop";
 
 const KAI_BY_PLAN: Record<PlanId, string> = {
   essential: "/avatars/kai-level-2.webp",
@@ -129,55 +129,30 @@ export function CheckoutPage() {
 
   return (
     <div className={styles.page}>
-      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-8">
-        <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="Kaify AI">
-          <KaifyMark size={15} />
-        </Link>
-        <Link
-          href="/pricing"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-purple-400/40 hover:text-white"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          {t("checkout.back")}
-        </Link>
-      </header>
+      <CheckoutHeader />
 
-      <main className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-14">
+      <main className={CHECKOUT_GRID}>
         {/* ---------- Left: Kai and the team ---------- */}
-        <section className="flex flex-col lg:sticky lg:top-8 lg:self-start">
-          <h1
-            className={`${styles.fadeUp} text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl`}
-            style={{ animationDelay: "80ms" }}
-          >
-            {t("checkout.headline")}
-          </h1>
-          <p className={`${styles.fadeUp} mt-4 max-w-md text-base leading-relaxed text-zinc-300`} style={{ animationDelay: "160ms" }}>
-            {t("checkout.subhead")}
-          </p>
-
-          <div className={`${styles.stage} mt-8`}>
-            <div className={styles.ring} aria-hidden />
-            <div className={styles.halo} aria-hidden />
-            <div key={planId} className={`${styles.kai} ${styles.kaiSwap}`}>
-              <Image
-                src={KAI_BY_PLAN[planId]}
-                alt={t("checkout.kai_alt")}
-                fill
-                sizes="(max-width: 1024px) 80vw, 440px"
-                className="object-contain"
-                priority
-              />
-            </div>
-            {COACHES.map((coach) => (
-              <div key={coach.id} className={`${styles.coach} ${styles[coach.id]}`}>
-                <span className="home-face" style={{ "--coach": coach.color } as React.CSSProperties}>
-                  <Image src={publicAssetUrl(coach.face)} alt="" width={96} height={96} style={{ objectPosition: coach.facePosition }} />
-                </span>
-                <span><b>{coach.name}</b> {t(`checkout.coach.${coach.id}`)}</span>
-              </div>
-            ))}
+        <CheckoutIntro>
+          <div key={planId} className={`${styles.kai} ${styles.kaiSwap}`}>
+            <Image
+              src={KAI_BY_PLAN[planId]}
+              alt={t("checkout.kai_alt")}
+              fill
+              sizes="(max-width: 1024px) 80vw, 440px"
+              className="object-contain"
+              priority
+            />
           </div>
-        </section>
+          {COACHES.map((coach) => (
+            <div key={coach.id} className={`${styles.coach} ${styles[coach.id]}`}>
+              <span className="home-face" style={{ "--coach": coach.color } as React.CSSProperties}>
+                <Image src={publicAssetUrl(coach.face)} alt="" width={96} height={96} style={{ objectPosition: coach.facePosition }} />
+              </span>
+              <span><b>{coach.name}</b> {t(`checkout.coach.${coach.id}`)}</span>
+            </div>
+          ))}
+        </CheckoutIntro>
 
         {/* ---------- Right: order ---------- */}
         <section className="flex items-start">
@@ -222,7 +197,7 @@ export function CheckoutPage() {
                       </span>
                       <span className="text-right text-sm font-semibold tabular-nums">
                         {formatPrice(shown)}
-                        <span className="block text-[11px] font-normal text-zinc-500">
+                        <span className="block text-xs font-normal text-zinc-500">
                           {interval === "monthly" ? t("checkout.per_month") : t("checkout.per_year")}
                         </span>
                       </span>
@@ -240,7 +215,7 @@ export function CheckoutPage() {
                     role="radio"
                     aria-checked={interval === value}
                     onClick={() => setBillingInterval(value)}
-                    className={`relative z-10 rounded-full py-2 text-sm font-semibold transition-colors ${
+                    className={`relative z-10 min-h-11 rounded-full py-2 text-sm font-semibold transition-colors ${
                       interval === value ? "text-white" : "text-zinc-400 hover:text-zinc-200"
                     }`}
                   >
@@ -271,7 +246,7 @@ export function CheckoutPage() {
                     </span>
                   ) : null}
                 </div>
-                <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{t("checkout.tax_note")}</p>
+                <p className="mt-2 text-xs leading-relaxed text-zinc-500">{t("checkout.tax_note")}</p>
 
                 <ul className="mt-4 grid gap-2 border-t border-white/8 pt-4">
                   {[`pricing.usage.${planId}`, ...plan.perks.map((_, i) => `pricing.plan.${planId}.perk.${i}`)].map((perkKey, i) => (
@@ -301,7 +276,7 @@ export function CheckoutPage() {
                 <button
                   type="button"
                   onClick={() => setShowDiscount(true)}
-                  className="mt-3 text-xs font-medium text-purple-300 underline-offset-4 hover:underline"
+                  className="mt-1 min-h-11 text-xs font-medium text-purple-300 underline-offset-4 hover:underline"
                 >
                   {t("checkout.discount_toggle")}
                 </button>
@@ -361,7 +336,7 @@ export function CheckoutPage() {
                 <span>{t("checkout.trust.cancel")}</span>
               </p>
 
-              <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-500">
+              <p className="mt-5 text-center text-xs leading-relaxed text-zinc-500">
                 {t("checkout.mor_note")}
               </p>
             </div>

@@ -3,7 +3,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MotionPathPlugin } from "gsap/MotionPathPlugin";
 import { CustomEase } from "gsap/CustomEase";
 import { CustomBounce } from "gsap/CustomBounce";
-import Lenis from "lenis";
 import { attachPointerEffects } from "./pointer";
 import { buildScenes, pinStreak } from "./scenes";
 import { buildExtras } from "./extras";
@@ -19,41 +18,24 @@ const MOTION_OK = "(prefers-reduced-motion: no-preference)";
 const WIDE = "(min-width: 1024px)";
 const FINE_POINTER = "(hover: hover) and (pointer: fine)";
 
-/** Smooth wheel scrolling, driven by GSAP's ticker so both share one frame. */
-function startLenis(): () => void {
-  const lenis = new Lenis({ autoRaf: false, autoToggle: true, stopInertiaOnNavigate: true });
-  lenis.on("scroll", ScrollTrigger.update);
-  const tick = (time: number) => lenis.raf(time * 1000);
-  gsap.ticker.add(tick);
-  gsap.ticker.lagSmoothing(0);
-
-  // In-page anchors glide too (fine pointers only; touch keeps native jumps
-  // and the mobile menu keeps its own click handling).
-  const onClick = (event: MouseEvent) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    const link = (event.target as Element | null)?.closest?.("a[href]");
-    if (!(link instanceof HTMLAnchorElement) || link.closest("#landing-mobile-menu")) return;
-    const url = new URL(link.href, window.location.href);
-    if (url.pathname !== window.location.pathname || !url.hash) return;
-    const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
-    if (!target) return;
-    event.preventDefault();
-    event.stopPropagation();
-    lenis.scrollTo(target, { offset: -72, duration: 1.2 });
-    history.pushState(null, "", url.hash);
-  };
-  const anchorsEnabled = window.matchMedia(FINE_POINTER).matches;
-  if (anchorsEnabled) document.addEventListener("click", onClick, true);
-
+/** A wheel needs smoothing; a finger scrolls by itself, so phones do not load this. */
+function smoothWheel(): () => void {
+  if (!window.matchMedia(FINE_POINTER).matches) return () => {};
+  let stop: (() => void) | undefined;
+  let gone = false;
+  void import("./smooth-wheel").then(({ startLenis }) => {
+    if (!gone) stop = startLenis();
+  });
   return () => {
-    if (anchorsEnabled) document.removeEventListener("click", onClick, true);
-    gsap.ticker.remove(tick);
-    lenis.destroy();
+    gone = true;
+    stop?.();
   };
 }
 
 export function mountLandingMotion(root: HTMLElement): () => void {
-  const stopLenis = startLenis();
+  const stopLenis = smoothWheel();
+  // Phones show and hide their address bar while scrolling; that is no new layout.
+  ScrollTrigger.config({ ignoreMobileResize: true });
   const mm = gsap.matchMedia(root);
 
   mm.add(
@@ -69,10 +51,10 @@ export function mountLandingMotion(root: HTMLElement): () => void {
         // below measures against the final layout.
         undo.push(pinStreak(root, fx));
         buildScenes(root, { wide });
-        undo.push(buildExtras(root, { wide, fx }));
+        undo.push(buildExtras(root, { wide, fine, fx }));
         undo.push(startShader(root));
         undo.push(startCompanion(root, fx, { fine }));
-        undo.push(startText(root));
+        undo.push(startText(root, { fine }));
         if (!fine) undo.push(startGyro(root));
       }
       if (fine) undo.push(attachPointerEffects(root));

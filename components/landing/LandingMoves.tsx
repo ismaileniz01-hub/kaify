@@ -23,6 +23,23 @@ export function LandingMoves() {
   const { t } = useLang();
   const wall = useRef<HTMLUListElement>(null);
   const [playing, setPlaying] = useState(true);
+  // Browsers fetch every poster at once, even far below: six pictures would
+  // travel before the first screen is ready. They come one screen ahead.
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    if (!wall.current) return;
+    const coming = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        setNear(true);
+        coming.disconnect();
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    coming.observe(wall.current);
+    return () => coming.disconnect();
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
@@ -67,7 +84,7 @@ export function LandingMoves() {
             <li key={id} className="home-move">
               <video
                 src={`/marketing/moves/${id}.mp4`}
-                poster={`/marketing/moves/${id}.webp`}
+                poster={near ? `/marketing/moves/${id}.webp` : undefined}
                 width={540}
                 height={720}
                 muted

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Check, Crown, MegaphoneOff, Sparkles, X, Zap } from "lucide-react";
@@ -15,7 +16,6 @@ import { RenewPanel, signInFor } from "./pricing/RenewPanel";
 import { usePlanCarousel } from "./pricing/use-plan-carousel";
 import { LandingMotion } from "./motion/LandingMotion";
 import { InlineAlert } from "@/components/InlineAlert";
-import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
 import { useBillingPortal } from "@/components/billing/useBillingPortal";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { useNativeApp } from "@/lib/native/platform";
@@ -246,6 +246,11 @@ function TrialOfferCard({ hidden }: { hidden: boolean }) {
     </div>
   );
 }
+
+const StepUpChallenge = dynamic(
+  () => import("@/components/auth/StepUpChallenge").then((m) => m.StepUpChallenge),
+  { ssr: false },
+);
 
 export function PricingPage() {
   const [billingInterval, setBillingInterval] = useState<BillingInterval>("yearly");

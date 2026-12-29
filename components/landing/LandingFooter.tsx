@@ -25,14 +25,14 @@ export function LandingFooter() {
             <Link href="/#features">{t("landing.nav.features")}</Link>
             <Link href="/#faq">{t("landing.nav.faq")}</Link>
             <Link href="/pricing">{t("landing.nav.pricing")}</Link>
-            <Link href="/privacy">{t("legal.privacy")}</Link>
-            <Link href="/refund">{t("legal.refund")}</Link>
-            <Link href="/terms">{t("legal.terms")}</Link>
-            <Link href="/cookies">{t("legal.cookies")}</Link>
+            <Link href="/privacy" prefetch={false}>{t("legal.privacy")}</Link>
+            <Link href="/refund" prefetch={false}>{t("legal.refund")}</Link>
+            <Link href="/terms" prefetch={false}>{t("legal.terms")}</Link>
+            <Link href="/cookies" prefetch={false}>{t("legal.cookies")}</Link>
             <CookiePreferencesButton />
-            <Link href="/disclaimer">{t("legal.disclaimer")}</Link>
-            <Link href="/kvkk">{t("legal.kvkk")}</Link>
-            <Link href="/delete-account">{t("legal.delete_account")}</Link>
+            <Link href="/disclaimer" prefetch={false}>{t("legal.disclaimer")}</Link>
+            <Link href="/kvkk" prefetch={false}>{t("legal.kvkk")}</Link>
+            <Link href="/delete-account" prefetch={false}>{t("legal.delete_account")}</Link>
           </nav>
         </div>
       </div>

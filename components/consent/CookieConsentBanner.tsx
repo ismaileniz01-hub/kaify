@@ -37,7 +37,7 @@ const LEGAL_ONLY_PREFIXES = [
  * optional cookies off.
  */
 export function CookieConsentBanner() {
-  const { t } = useLang();
+  const { t, textsReady } = useLang();
   const pathname = usePathname();
   const isNativeApp = useNativeApp();
   const [mounted, setMounted] = useState(false);
@@ -112,7 +112,7 @@ export function CookieConsentBanner() {
     }, MOTION_EXIT_MS);
   };
 
-  if (!mounted || !presence.mounted || isNativeApp !== false) return null;
+  if (!mounted || !textsReady || !presence.mounted || isNativeApp !== false) return null;
 
   return createPortal(
     <div

@@ -147,7 +147,7 @@
 }
 
 .home-sticky-from {
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   color: var(--k-dim);
 }
 
@@ -176,8 +176,8 @@
   right: max(0.9rem, env(safe-area-inset-right));
   bottom: calc(0.9rem + env(safe-area-inset-bottom));
   z-index: 90;
-  width: 4.4rem;
-  height: 4.4rem;
+  width: 3.5rem;
+  height: 3.5rem;
   visibility: hidden;
   cursor: pointer;
   touch-action: manipulation;

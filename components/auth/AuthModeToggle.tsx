@@ -84,15 +84,15 @@ export function LegalConsentCheckbox({ checked, onChange }: LegalConsentProps) {
         />
         <span className="auth-legal-consent__text">
           {t("login.legal_prefix")}{" "}
-          <Link href="/terms" className="auth-legal-consent__link">
+          <Link href="/terms" prefetch={false} className="auth-legal-consent__link">
             {t("login.terms_link")}
           </Link>
           {", "}
-          <Link href="/privacy" className="auth-legal-consent__link">
+          <Link href="/privacy" prefetch={false} className="auth-legal-consent__link">
             {t("login.privacy_link")}
           </Link>
           {", "}
-          <Link href="/disclaimer" className="auth-legal-consent__link">
+          <Link href="/disclaimer" prefetch={false} className="auth-legal-consent__link">
             {t("login.disclaimer_link")}
           </Link>
           {". "}

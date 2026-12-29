@@ -16,10 +16,15 @@ const ENTER = "expo.out";
 
 /** Headings and closing panels rise once as they arrive. */
 function reveals(root: HTMLElement) {
-  const items = gsap.utils.toArray<HTMLElement>("[data-reveal]", root);
+  // What the reader already sees when this file arrives stays as it is, a card
+  // that only peeks in included: on a phone that is the first plan's price.
+  const items = gsap.utils
+    .toArray<HTMLElement>("[data-reveal]", root)
+    .filter((item) => item.getBoundingClientRect().top > window.innerHeight);
   gsap.set(items, { autoAlpha: 0, y: 48 });
   ScrollTrigger.batch(items, {
-    start: "top 86%",
+    // Thumbs scroll fast; a late start leaves them looking at an empty screen.
+    start: window.innerWidth < 768 ? "top 96%" : "top 86%",
     once: true,
     onEnter: (batch) =>
       gsap.to(batch, { autoAlpha: 1, y: 0, duration: 1.1, ease: ENTER, stagger: 0.12, overwrite: true }),

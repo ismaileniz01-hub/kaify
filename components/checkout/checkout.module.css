@@ -4,7 +4,7 @@
   position: relative;
   min-height: 100dvh;
   overflow: hidden;
-  font-family: "Google Sans Flex Variable", var(--font-text, system-ui), sans-serif;
+  font-family: "Google Sans Flex Variable", "Flex Stand-in", var(--font-text, system-ui), sans-serif;
   background:
     radial-gradient(1200px 700px at 15% -10%, rgba(124, 58, 237, 0.32), transparent 65%),
     #07050d;
@@ -97,10 +97,6 @@
 @keyframes pop-in {
   0% { opacity: 0; transform: scale(0.6) translateY(12px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.fadeUp {
-  animation: fade-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes fade-up {
@@ -262,16 +258,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .halo, .kai, .kaiSwap, .coach, .fadeUp, .perk, .card, .price, .consentNudge {
+  .halo, .kai, .kaiSwap, .coach, .perk, .card, .price, .consentNudge {
     animation: none !important;
   }
-  .coach, .card, .perk, .fadeUp { opacity: 1; }
+  .coach, .card, .perk { opacity: 1; }
   .toggleThumb, .cta, .planOption { transition: none; }
 }
 
 @media (max-width: 640px) {
   .stage { width: min(100%, 320px); }
-  .coach { font-size: 0.7rem; padding: 0.3rem 0.7rem 0.3rem 0.3rem; }
+  .coach { font-size: 0.75rem; padding: 0.3rem 0.7rem 0.3rem 0.3rem; }
   .alex { left: -2%; }
   .maya { right: -2%; }
   .leo { left: 0; }

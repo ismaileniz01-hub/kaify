@@ -76,7 +76,12 @@ function useNumbers() {
 
 function Count({ value, state, format }: { value: number; state: ScreenState; format: (n: number) => string }) {
   const shown = useTweenedNumber(state === "wait" ? null : value);
-  return <>{format(shown ?? 0)}</>;
+  // The final number holds the place, so nothing beside it moves while it counts.
+  return (
+    <span className="home-count" data-full={format(value)}>
+      {format(shown ?? 0)}
+    </span>
+  );
 }
 
 function Card({
@@ -198,7 +203,7 @@ function CaloriesCard({ state, range, onRange }: { state: ScreenState; range: Ra
             {t("analytics.avg_steps")} <b>{whole(average(days))} kcal</b>
           </li>
           <li>
-            <b>{change < 0 ? "↓" : "↑"}</b> {stripTrendArrow(t(compare, { percent: Math.abs(change) }))}
+            <b className="home-stat-arrow">{change < 0 ? "↓" : "↑"}</b> {stripTrendArrow(t(compare, { percent: Math.abs(change) }))}
           </li>
           <li>{t("analytics.weekly_energy.logged_days", { logged: days.length, elapsed: days.length })}</li>
         </ul>
@@ -390,7 +395,7 @@ function StepsCard({ state }: { state: ScreenState }) {
           {t("analytics.avg_steps")} <b>{whole(average(STEPS))}</b>
         </li>
         <li data-good>
-          <b>↑</b> {stripTrendArrow(t("analytics.vs_week", { percent: 12 }))}
+          <b className="home-stat-arrow">↑</b> {stripTrendArrow(t("analytics.vs_week", { percent: 12 }))}
         </li>
       </ul>
       <div className="home-bars" aria-hidden>

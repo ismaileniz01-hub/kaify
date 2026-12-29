@@ -1,4 +1,3 @@
-import { apiGet } from "@/lib/api/client";
 import type { ProfileDTO } from "@/lib/types/domain.types";
 
 /**
@@ -7,6 +6,8 @@ import type { ProfileDTO } from "@/lib/types/domain.types";
  */
 export async function fetchWebCheckoutProfile(): Promise<ProfileDTO | null> {
   try {
+    // On demand: visitors without an account never need the API client (100 KB).
+    const { apiGet } = await import("@/lib/api/client");
     return await apiGet<ProfileDTO>("/api/profile");
   } catch {
     return null;

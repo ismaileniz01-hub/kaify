@@ -22,10 +22,10 @@ export function LegalDocumentContent({ document, lang = "en" }: LegalDocumentCon
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-zinc-400">
           {t("legal.contents")}
         </p>
-        <ul className="grid gap-1 text-sm text-violet-300/90 sm:grid-cols-2">
+        <ul className="grid text-sm sm:gap-1 text-violet-300/90 sm:grid-cols-2">
           {document.sections.map((section) => (
             <li key={section.id}>
-              <a href={`#${section.id}`}>{section.title}</a>
+              <a href={`#${section.id}`} className="flex min-h-11 items-center sm:min-h-0">{section.title}</a>
             </li>
           ))}
         </ul>

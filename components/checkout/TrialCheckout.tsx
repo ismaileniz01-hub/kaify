@@ -112,7 +112,7 @@ export function TrialCheckout() {
         </p>
       ) : null}
 
-      <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-500">{t("checkout.mor_note")}</p>
+      <p className="mt-5 text-center text-xs leading-relaxed text-zinc-500">{t("checkout.mor_note")}</p>
     </SingleOrderFrame>
   );
 }
