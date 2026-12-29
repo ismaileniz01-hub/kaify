@@ -2,31 +2,31 @@
 
 import {
   BarChart3,
-  Brain,
   Camera,
   Check,
   Dumbbell,
   Flame,
   Gem,
+  Headset,
   PieChart,
-  Salad,
   ScanLine,
   ShieldCheck,
+  Users,
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import {
   ELSEWHERE_PRICE,
+  ELSEWHERE_TOTAL,
   PRICING_PLANS,
   formatPrice,
-  formatSavings,
   getDailyPrice,
-  getPlanSavings,
+  getMonthlySaving,
   getYearlyTotal,
 } from "@/lib/marketing/pricing-plans";
 import { SplitWords } from "./SplitWords";
 
 const PILLARS = [
-  { icon: Brain, key: "coaching", color: "#b48cff" },
+  { icon: Users, key: "team", color: "#b48cff" },
   { icon: Dumbbell, key: "workouts", color: "#ff5c61" },
   { icon: Camera, key: "meals", color: "#3ddc97" },
   { icon: ScanLine, key: "body", color: "#5aa9ff" },
@@ -36,17 +36,18 @@ const PILLARS = [
   { icon: ShieldCheck, key: "privacy", color: "#3ddc97" },
 ] as const;
 
-/** The lowest usual US prices; the sources are named under the list. */
+/** The same kinds of help bought one by one, and the coach who does it here. */
 const ELSEWHERE = [
-  { key: "trainer", price: ELSEWHERE_PRICE.trainer, icon: Dumbbell },
-  { key: "nutrition", price: ELSEWHERE_PRICE.nutritionist, icon: Salad },
-  { key: "calories", price: ELSEWHERE_PRICE.app, icon: PieChart },
+  { key: "calories", icon: PieChart },
+  { key: "workout", icon: Dumbbell },
+  { key: "body", icon: ScanLine },
+  { key: "habit", icon: Flame },
+  { key: "coach", icon: Headset },
 ] as const;
 
 export function LandingAbout() {
   const { t } = useLang();
   const plan = PRICING_PLANS[0];
-  const savings = getPlanSavings(plan);
 
   return (
     <section id="about" className="home-section home-about" aria-labelledby="home-about-title">
@@ -93,7 +94,7 @@ export function LandingAbout() {
               {t("landing.value.eyebrow")}
             </p>
             <h3 className="landing-display home-h3">
-              {t("landing.value.title")} {t("landing.value.title_accent")}
+              {t("landing.value.title")}
             </h3>
 
             <ul className="home-receipt">
@@ -102,9 +103,14 @@ export function LandingAbout() {
                   <item.icon className="home-receipt-icon h-4 w-4" aria-hidden />
                   <span className="home-receipt-label">{t(`landing.value.item.${item.key}`)}</span>
                   <span className="home-receipt-dots" aria-hidden />
-                  <s className="home-receipt-price">{`$${item.price}+`}</s>
+                  <s className="home-receipt-price">{formatPrice(ELSEWHERE_PRICE[item.key])}</s>
                 </li>
               ))}
+              <li className="home-receipt-total">
+                <span className="home-receipt-label">{t("landing.value.total")}</span>
+                <span className="home-receipt-dots" aria-hidden />
+                <strong>{formatPrice(ELSEWHERE_TOTAL)}</strong>
+              </li>
             </ul>
             <p className="home-value-note">{t("landing.value.source")}</p>
           </div>
@@ -132,16 +138,7 @@ export function LandingAbout() {
               {t("pricing.day.charged_year", { amount: formatPrice(getYearlyTotal(plan)) })}
             </p>
             <p className="home-value-save">
-              {t("landing.value.save_up_to")}{" "}
-              <strong>
-                {formatSavings(savings.monthlyVsElsewhere)}/{t("pricing.unit.month")}
-              </strong>
-              <span className="max-sm:hidden">
-                {" · "}
-                <strong>
-                  {formatSavings(savings.yearlyVsElsewhere)}/{t("pricing.unit.year")}
-                </strong>
-              </span>
+              {t("landing.value.save_line", { amount: getMonthlySaving(plan, "yearly") })}
             </p>
             <p className="home-value-note">{t("landing.value.comparison_note")}</p>
           </div>

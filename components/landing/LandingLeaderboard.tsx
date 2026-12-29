@@ -1,23 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Flame, TrendingUp, Trophy } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
 import { getCountryName } from "@/lib/country-names";
-import type { CountryLeaderboardDTO } from "@/lib/types/domain.types";
-
-const RANK_COLORS = ["#ffc861", "#d4d4e8", "#e0995e", "#b48cff", "#5aa9ff"] as const;
 
 type RankedCountry = {
   rank: number;
   flagCode: string;
-  name: string;
-  users: number;
   totalStreaks: number;
   color: string;
 };
+
+/** A fixed example, labelled as one on the page. The real ranking is in the app. */
+const EXAMPLE: readonly RankedCountry[] = [
+  { rank: 1, flagCode: "us", totalStreaks: 4820, color: "#ffc861" },
+  { rank: 2, flagCode: "tr", totalStreaks: 4310, color: "#d4d4e8" },
+  { rank: 3, flagCode: "de", totalStreaks: 3260, color: "#e0995e" },
+  { rank: 4, flagCode: "pl", totalStreaks: 2140, color: "#b48cff" },
+  { rank: 5, flagCode: "gb", totalStreaks: 1790, color: "#5aa9ff" },
+];
 
 /** Flags drift on an orbit around the board (decoration, wide screens only). */
 const ORBIT_FLAGS = [
@@ -30,7 +33,7 @@ const ORBIT_FLAGS = [
 ];
 
 function CountryRow({ country }: { country: RankedCountry }) {
-  const { lang, t } = useLang();
+  const { lang } = useLang();
   const isTop = country.rank <= 3;
 
   return (
@@ -47,11 +50,6 @@ function CountryRow({ country }: { country: RankedCountry }) {
       </span>
       <span className="home-rank-text">
         <span className="home-rank-name">{getCountryName(country.flagCode, lang)}</span>
-        <span className="home-rank-users">
-          {t("landing.leaderboard.active_users", {
-            count: formatNumber(country.users, lang, { notation: "compact", maximumFractionDigits: 1 }),
-          })}
-        </span>
       </span>
       <span className="home-rank-streak">
         <Flame className="h-3.5 w-3.5" aria-hidden />
@@ -61,44 +59,8 @@ function CountryRow({ country }: { country: RankedCountry }) {
   );
 }
 
-function mapPublicCountries(entries: CountryLeaderboardDTO[]): RankedCountry[] {
-  return entries.slice(0, 5).map((entry, index) => {
-    const code = (entry.flagCode || entry.countryCode || "xx").toLowerCase();
-    return {
-      rank: entry.rank || index + 1,
-      flagCode: code,
-      name: getCountryName(code),
-      users: entry.userCount,
-      totalStreaks: entry.totalStreak,
-      color: RANK_COLORS[index] ?? RANK_COLORS[4],
-    };
-  });
-}
-
 export function LandingLeaderboard() {
   const { t } = useLang();
-  const [countries, setCountries] = useState<RankedCountry[]>([]);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    void fetch("/api/public/leaderboard/country")
-      .then((res) => (res.ok ? res.json() : null))
-      .then((body) => {
-        if (cancelled) return;
-        const rows = Array.isArray(body?.data?.leaderboard)
-          ? (body.data.leaderboard as CountryLeaderboardDTO[])
-          : [];
-        setCountries(mapPublicCountries(rows));
-        setLoaded(true);
-      })
-      .catch(() => {
-        if (!cancelled) setLoaded(true);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   return (
     <section id="leaderboard" className="home-section home-leaderboard" aria-labelledby="home-leaderboard-title">
@@ -142,19 +104,16 @@ export function LandingLeaderboard() {
               <span className="home-rank-head-title">
                 <TrendingUp className="h-4 w-4" aria-hidden />
                 {t("landing.leaderboard.top_countries")}
+                <span className="home-rank-example">{t("landing.leaderboard.example")}</span>
               </span>
               <span>{t("landing.leaderboard.total_streaks")}</span>
             </div>
 
-            {loaded && countries.length === 0 ? (
-              <p className="home-rank-empty">{t("landing.leaderboard.empty")}</p>
-            ) : (
-              <ol className="home-rank-list">
-                {countries.map((country) => (
-                  <CountryRow key={`${country.flagCode}-${country.rank}`} country={country} />
-                ))}
-              </ol>
-            )}
+            <ol className="home-rank-list">
+              {EXAMPLE.map((country) => (
+                <CountryRow key={country.flagCode} country={country} />
+              ))}
+            </ol>
           </div>
         </div>
       </div>

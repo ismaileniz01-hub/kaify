@@ -18,6 +18,7 @@ import "../styles/marketing/home-demos.css";
 /* Details first: pricing-page.css ends with the phone overrides for both. */
 import "../styles/marketing/pricing-details.css";
 import "../styles/marketing/pricing-page.css";
+import "../styles/marketing/pricing-ladder.css";
 
 /**
  * Public marketing / legal routes — statically prerendered and served from

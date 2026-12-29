@@ -10,7 +10,7 @@ import { useAdminData } from "./use-admin-data";
 
 const REFRESH_MS = 60_000;
 
-/** Support inbox: who waits comes first, Premium members before the others. */
+/** Support inbox: who waits comes first, Deluxe members before the others. */
 export function AdminInbox() {
   const { t, lang } = useLang();
   const { data, error, setError, reload } = useAdminData<{ tickets: AdminSupportTicketSummary[] }>(
@@ -58,7 +58,7 @@ export function AdminInbox() {
                 <span className="st-label">{ticket.userName}</span>
                 <span className="ink-meta ad-one-line">{ticket.lastMessage}</span>
                 <span className="ink-meta">
-                  {ticket.premium ? "Premium · " : null}
+                  {ticket.premium ? "Deluxe · " : null}
                   {t(`support.topic.${ticket.topic}`)} · {formatRelativeShort(ticket.updatedAt, lang, t)}
                 </span>
               </span>

@@ -12,13 +12,7 @@ const MOVES = [
   ["incline-dumbbell-press", "Incline Dumbbell Press"],
   ["overhead-press", "Overhead Press"],
   ["deadlift", "Deadlift"],
-  ["hanging-leg-raise", "Hanging Leg Raise"],
-  ["lunge", "Lunge"],
-  ["barbell-curl", "Barbell Curl"],
   ["lat-pulldown", "Lat Pulldown"],
-  ["cable-crossover", "Cable Crossover"],
-  ["dips", "Dips"],
-  ["push-up", "Push-ups"],
 ] as const;
 
 /**

@@ -11,7 +11,7 @@ const INDEXABLE = [
   {
     path: "/pricing",
     title: /Pricing/i,
-    description: /Essential|Pro|Premium|14\.99/i,
+    description: /Essential|Pro|Deluxe|14\.99/i,
     canonical: "https://kaifyai.org/pricing",
     jsonLd: false,
   },

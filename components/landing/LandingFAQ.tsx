@@ -6,6 +6,7 @@ import {
   CalendarClock,
   Camera,
   Flame,
+  Gauge,
   Globe,
   House,
   Plus,
@@ -29,6 +30,7 @@ const FAQ_ITEMS = [
   { qKey: "landing.faq.q8", aKey: "landing.faq.a8", accent: "#3ddc97", Icon: Utensils },
   { qKey: "landing.faq.q9", aKey: "landing.faq.a9", accent: "#7cc4ff", Icon: ShieldCheck },
   { qKey: "landing.faq.q10", aKey: "landing.faq.a10", accent: "#ffc861", Icon: CalendarClock },
+  { qKey: "landing.faq.q13", aKey: "landing.faq.a13", accent: "#b48cff", Icon: Gauge },
   { qKey: "landing.faq.q11", aKey: "landing.faq.a11", accent: "#ff8a3d", Icon: Undo2 },
   { qKey: "landing.faq.q12", aKey: "landing.faq.a12", accent: "#5aa9ff", Icon: Globe },
 ] as const;

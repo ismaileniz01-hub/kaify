@@ -16,6 +16,8 @@ export type CoachArt = {
   face: string;
   /** Where the face sits inside `face`, as an object-position. */
   facePosition: string;
+  /** Set when `face` is already cropped to the head, so it is not enlarged again. */
+  faceIsCropped?: boolean;
 };
 
 export const COACH_ROSTER: readonly CoachArt[] = [
@@ -48,7 +50,8 @@ export const COACH_ROSTER: readonly CoachArt[] = [
     name: "Kai",
     color: "#b48cff",
     figure: "/avatars/kai-level-3.webp",
-    face: "/avatars/kai-level-1.webp",
-    facePosition: "50% 20%",
+    face: "/marketing/kai-face.webp",
+    facePosition: "50% 50%",
+    faceIsCropped: true,
   },
 ] as const;

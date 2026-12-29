@@ -1,12 +1,12 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Crown, Gift, Minus, RefreshCcw, Shield, Sparkles, Zap } from "lucide-react";
+import { Check, Crown, Gift, Minus, RefreshCcw, Shield, Sparkles, X, Zap } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
-import { PlanSavingsCard } from "./PlanSavingsCard";
 import { PricingBillingToggle } from "./PricingBillingToggle";
 import { PricingHero } from "./pricing/PricingHero";
 import { PricingFinale } from "./pricing/PricingFinale";
@@ -29,6 +29,8 @@ import {
   REFUND_PATH,
 } from "@/lib/legal/constants";
 import {
+  ELSEWHERE_PRICE,
+  ELSEWHERE_TOTAL,
   ONE_TIME_PRICE_EUR,
   PLAN_COMPARISON,
   PRICING_PLANS,
@@ -36,6 +38,7 @@ import {
   formatPrice,
   getChargedAmount,
   getDailyPrice,
+  getMonthlySaving,
   getYearlyMonthlyEquivalent,
   getYearlySaving,
   type BillingInterval,
@@ -45,6 +48,9 @@ import {
 
 /** Phones open the plan row on the recommended plan. */
 const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular));
+
+/** The longest usage bar. */
+const TOP_USAGE = Math.max(...PRICING_PLANS.map((plan) => plan.usage));
 
 function FeatureValue({
   value,
@@ -276,7 +282,7 @@ function OneTimeOfferLink() {
  * Hidden for members who already have a plan or the trial.
  */
 function TrialOfferCard({ hidden }: { hidden: boolean }) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const [web, setWeb] = useState(false);
   useEffect(() => {
     let cancelled = false;
@@ -289,16 +295,26 @@ function TrialOfferCard({ hidden }: { hidden: boolean }) {
     };
   }, []);
   if (!web || hidden) return null;
-  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" }).format(TRIAL_PRICE_USD);
+  const price = formatPrice(TRIAL_PRICE_USD);
   return (
-    <div className="mx-auto mt-8 flex max-w-2xl flex-col items-center gap-3 rounded-3xl border border-white/10 bg-white/[0.04] px-5 py-5 text-center sm:flex-row sm:text-left">
-      <div className="flex-1">
-        <p className="text-base font-bold text-white">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</p>
-        <p className="mt-1 text-sm text-zinc-400">{t("pricing.trial.body", { days: TRIAL_DAYS })}</p>
+    <div className="pp-trial">
+      <div className="pp-trial-copy">
+        <span className="pp-trial-badge">{t("pricing.trial.badge")}</span>
+        <h3 className="landing-display pp-trial-title">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</h3>
+        <p className="pp-trial-body">{t("pricing.trial.body")}</p>
+        <ul className="pp-trial-points">
+          {(["point1", "point2", "point3", "point4"] as const).map((point) => (
+            <li key={point}>
+              <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+              {t(`pricing.trial.${point}`)}
+            </li>
+          ))}
+        </ul>
+        <Link href="/checkout/trial" className="landing-btn landing-btn--primary landing-btn--lg">
+          {t("pricing.trial.cta", { price })}
+        </Link>
       </div>
-      <Link href="/checkout/trial" className="landing-btn landing-btn--ghost shrink-0">
-        {t("pricing.trial.cta", { price })}
-      </Link>
+      <Image src="/avatars/kai-level-1.webp" alt="" width={503} height={512} sizes="16rem" className="pp-trial-kai" />
     </div>
   );
 }
@@ -453,6 +469,11 @@ export function PricingPage() {
                             })}
                       </p>
 
+                      <div className="pp-save">
+                        <strong>{t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}</strong>
+                        <span>{t("pricing.save.note", { total: formatPrice(ELSEWHERE_TOTAL) })}</span>
+                      </div>
+
                       <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
 
                       <span className="landing-magnet pp-plan-cta" data-magnetic>
@@ -471,6 +492,14 @@ export function PricingPage() {
                         </PlanCheckoutButton>
                       </span>
 
+                      <div className="pp-usage">
+                        <span className="pp-usage-name">{t(`pricing.usage.${plan.id}`)}</span>
+                        <span className="pp-usage-bar" aria-hidden>
+                          <span style={{ width: `${(plan.usage / TOP_USAGE) * 100}%` }} />
+                        </span>
+                        <span className="pp-usage-note">{t(`pricing.usage_note.${plan.id}`)}</span>
+                      </div>
+
                       <ul className="pp-perks">
                         {plan.perks.map((_, perkIndex) => (
                           <li key={`${plan.id}-${perkIndex}`} data-lead={perkIndex === 0 && plan.id !== "essential"}>
@@ -480,16 +509,31 @@ export function PricingPage() {
                             <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
                           </li>
                         ))}
+                        {plan.missing.map((_, index) => (
+                          <li key={`${plan.id}-missing-${index}`} className="pp-missing">
+                            <span className="pp-missing-mark" role="img" aria-label={t("pricing.not_included")}>
+                              <X className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                            </span>
+                            <span>{t(`pricing.plan.${plan.id}.missing.${index}`)}</span>
+                          </li>
+                        ))}
                       </ul>
                     </article>
-
-                    <PlanSavingsCard plan={plan} interval={billingInterval} />
                   </div>
                 );
               })}
             </div>
 
             <p className="pp-region pp-region--center">{t("pricing.day.explain")}</p>
+            <p className="pp-region pp-region--center">
+              {t("pricing.save.explain", {
+                calories: formatPrice(ELSEWHERE_PRICE.calories),
+                workout: formatPrice(ELSEWHERE_PRICE.workout),
+                body: formatPrice(ELSEWHERE_PRICE.body),
+                habit: formatPrice(ELSEWHERE_PRICE.habit),
+                coach: formatPrice(ELSEWHERE_PRICE.coach),
+              })}
+            </p>
 
             <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
 

@@ -127,7 +127,8 @@ export function LandingHero() {
                       alt=""
                       width={96}
                       height={96}
-                      style={{ objectPosition: coach.facePosition }}
+                      data-cropped={coach.faceIsCropped}
+                          style={{ objectPosition: coach.facePosition }}
                     />
                   </span>
                   <span className="home-satellite-text" aria-hidden>

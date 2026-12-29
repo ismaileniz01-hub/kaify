@@ -6,12 +6,12 @@ import { APP_SCREEN_SIZE, appScreenSrc, type AppScreenId } from "@/lib/marketing
 
 /** One real app screen in the phone frame. */
 export function AppPhone({ screen, main = false }: { screen: AppScreenId; main?: boolean }) {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   return (
     <div className={`home-phone${main ? "" : " home-phone--side"}`} data-phone={main ? true : undefined}>
       <span className="home-phone-glare" aria-hidden />
       <Image
-        src={appScreenSrc(screen, lang)}
+        src={appScreenSrc(screen)}
         alt={t(screen === "team" ? "landing.team.alt" : `landing.screens.${screen}_alt`)}
         width={APP_SCREEN_SIZE.width}
         height={APP_SCREEN_SIZE.height}

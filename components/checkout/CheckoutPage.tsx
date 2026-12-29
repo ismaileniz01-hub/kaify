@@ -300,7 +300,7 @@ export function CheckoutPage() {
                 <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{t("checkout.tax_note")}</p>
 
                 <ul className="mt-4 grid gap-2 border-t border-white/8 pt-4">
-                  {plan.perks.map((_, i) => (
+                  {[`pricing.usage.${planId}`, ...plan.perks.map((_, i) => `pricing.plan.${planId}.perk.${i}`)].map((perkKey, i) => (
                     <li
                       key={`${planId}-${i}`}
                       className={`${styles.perk} flex items-center gap-2.5 text-sm text-zinc-200`}
@@ -309,7 +309,7 @@ export function CheckoutPage() {
                       <span className={styles.perkIcon}>
                         <Check className="h-3 w-3" strokeWidth={3} />
                       </span>
-                      {t(`pricing.plan.${planId}.perk.${i}`)}
+                      {t(perkKey)}
                     </li>
                   ))}
                 </ul>

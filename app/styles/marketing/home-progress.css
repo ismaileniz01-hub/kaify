@@ -437,6 +437,8 @@
 
 .home-leaderboard-grid {
   display: grid;
+  /* Long country names must not push the card past the screen. */
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(2.5rem, 2rem + 3vw, 5rem);
   align-items: center;
 }
@@ -520,6 +522,7 @@
 
 .home-rank-head {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.9rem 1rem;
@@ -591,11 +594,10 @@
 }
 
 .home-rank-name {
-  overflow: hidden;
   font-weight: 700;
+  line-height: 1.25;
   color: #fff;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 
 .home-rank-users {
@@ -605,6 +607,7 @@
 
 .home-rank-streak {
   display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   gap: 0.35rem;
   padding: 0.3rem 0.7rem;
@@ -625,15 +628,6 @@
   text-align: center;
   font-size: 0.92rem;
   color: var(--k-mist);
-}
-
-/* The leaderboard card shows a real app screenshot while the live board is empty. */
-.home-rank-shot {
-  display: block;
-  width: min(100%, 18rem);
-  height: auto;
-  margin: 0.5rem auto 0;
-  border-radius: 1.5rem;
 }
 
 /* App Store / Google Play badges under the hero (only once the apps are listed). */

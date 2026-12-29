@@ -4,7 +4,7 @@ const TIER_LABELS: Record<SubscriptionTier, string> = {
   trial: "Trial",
   essential: "Essential",
   pro: "Pro",
-  premium_max: "Premium",
+  premium_max: "Deluxe",
 };
 
 export function formatTierLabel(tier: string | null | undefined): string {

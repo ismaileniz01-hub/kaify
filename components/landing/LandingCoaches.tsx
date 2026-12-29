@@ -241,6 +241,7 @@ export function LandingCoaches() {
                           alt=""
                           width={96}
                           height={96}
+                          data-cropped={coach.faceIsCropped}
                           style={{ objectPosition: coach.facePosition }}
                         />
                       </span>

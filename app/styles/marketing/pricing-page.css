@@ -755,8 +755,7 @@
   .pp .pricing-popular-badge,
   .pp .pp-amount,
   .pp-price-was,
-  .pp .pricing-year-free-badge,
-  .pricing-savings-card__body {
+  .pp .pricing-year-free-badge {
     animation: none;
   }
 

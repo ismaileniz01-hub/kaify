@@ -5,7 +5,7 @@ import { publicPageMetadata } from "@/lib/seo/metadata";
 export const dynamic = "force-dynamic";
 
 export const metadata = publicPageMetadata({
-  title: "Lifetime Premium — Kaify Ai",
+  title: "Lifetime Deluxe — Kaify Ai",
   description: "Continue to secure one-time payment.",
   path: "/checkout/one-time",
   index: false,

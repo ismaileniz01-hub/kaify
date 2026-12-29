@@ -30,7 +30,7 @@ Adults (16+) who want guided training, nutrition and motivation in a single app 
 
 ## Plans
 
-- Three plans: Essential, Pro and Premium, billed monthly or yearly through Creem (Merchant of Record).
+- Three plans: Essential, Pro and Deluxe, billed monthly or yearly through Creem (Merchant of Record).
 - Every plan includes all four coaches, Kai, analytics and streak rewards.
 - Cancel or switch anytime in Settings → Membership.
 - Pricing: ${url("/pricing")}

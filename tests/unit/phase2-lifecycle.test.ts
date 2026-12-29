@@ -8,7 +8,13 @@ import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { COACH_STARTERS } from "@/lib/chat/starters";
-import { PLAN_COMPARISON, PRICING_PLANS, getDailyPrice } from "@/lib/marketing/pricing-plans";
+import {
+  ELSEWHERE_TOTAL,
+  PLAN_COMPARISON,
+  PRICING_PLANS,
+  getDailyPrice,
+  getMonthlySaving,
+} from "@/lib/marketing/pricing-plans";
 import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -48,16 +54,46 @@ describe("F2 product events allowlist", () => {
 });
 
 describe("F2 trust claims", () => {
-  it("names the limits of each plan in numbers, and Team Chat only where it exists", () => {
+  it("each step of the ladder is backed by the real limits", () => {
     const row = (word: string) => PLAN_COMPARISON.find((entry) => entry.label.includes(word));
-    expect(PRICING_PLANS.map((plan) => plan.perks.find((perk) => /messages a month/.test(perk)))).toEqual([
-      "About 500 messages a month",
-      "About 1,250 messages a month",
-      "About 2,000 messages a month",
+    const limits = readFileSync(
+      join(process.cwd(), "supabase/migrations/20261220120000_chat_allowance_by_cost.sql"),
+      "utf8",
+    );
+    const tokens = (tier: string) =>
+      Number(limits.match(new RegExp(`monthly_text_tokens = (\\d+) where tier = '${tier}'`))?.[1]);
+    expect(PRICING_PLANS.map((plan) => plan.usage)).toEqual([
+      1,
+      tokens("pro") / tokens("essential"),
+      tokens("premium_max") / tokens("essential"),
     ]);
-    expect(row("Messages")).toMatchObject({ essential: "500", pro: "1,250", premium: "2,000" });
+    expect(row("Usage")).toMatchObject({ essential: "Great", pro: "2.5x", premium: "4x" });
     expect(row("Team Chat")).toMatchObject({ essential: false, pro: true, premium: true });
-    expect(PRICING_PLANS[0].perks.join(" ")).not.toMatch(/team chat/i);
+    const [essential, pro, deluxe] = PRICING_PLANS;
+    expect(essential.perks.join(" ")).not.toMatch(/team chat/i);
+    expect(essential.missing.join(" ")).toMatch(/Team Chat/);
+    expect(pro.perks.join(" ")).toMatch(/Team Chat/);
+    expect(deluxe.perks.join(" ")).toMatch(/Team Chat/);
+    expect(deluxe).toMatchObject({ name: "Deluxe", missing: [] });
+  });
+
+  it("has a text for every perk and every missing point", () => {
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    for (const plan of PRICING_PLANS) {
+      plan.perks.forEach((text, i) => expect(en[`pricing.plan.${plan.id}.perk.${i}`]).toBe(text));
+      plan.missing.forEach((text, i) => expect(en[`pricing.plan.${plan.id}.missing.${i}`]).toBe(text));
+    }
+  });
+
+  it("compares with the listed prices only, and says who the coaches are", () => {
+    expect(ELSEWHERE_TOTAL).toBe(195.96);
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "yearly"))).toEqual(["$183", "$175", "$167"]);
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "monthly"))).toEqual(["$180", "$170", "$160"]);
+    const perUse = (plan: (typeof PRICING_PLANS)[number]) => 1 - plan.priceMonthly / plan.usage / PRICING_PLANS[0].priceMonthly;
+    expect(PRICING_PLANS.map((plan) => Math.floor(perUse(plan) * 100))).toEqual([0, 33, 41]);
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    expect(en["pricing.save.explain"]).toMatch(/coaches in Kaify are AI/);
+    expect(en["landing.value.comparison_note"]).toMatch(/coaches in Kaify are AI/);
   });
 
   it("does not promise what no plan has", () => {
