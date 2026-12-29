@@ -683,5 +683,1661 @@
    "cue": "Daha yüngül çəki seçin."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Döşəkçənin üstündə diz çök, əllərini çiyin enindən bir az geniş qoy, barmaqlar irəli baxsın.",
+    "Baş, kürək, çanaq və dizlər bir xətt olana qədər əllərini irəli apar.",
+    "Qarnını və sağrını sıx. Çanaq açıq qalsın, geri çəkilməsin."
+   ],
+   "steps": [
+    "Dirsəklərini bük və sinəni əllərinin arasına endir, yuxarı qollar bədəndən təxminən 45-60 dərəcə aralı olsun.",
+    "Sinən döşəməyə bir neçə santimetr qalanda dayan.",
+    "Döşəməni itələ, sinən və çanağın birlikdə qalxsın."
+   ],
+   "good": "Sinən döşəməyə çox yaxınlaşır, yuxarıda isə qollar düz olur.",
+   "safety": "Diz qapaqlarının özünə yox, onların bir az yuxarısındakı yumşaq hissəyə söykən.",
+   "easier": "Ayaq üstə, əllərin divarda və ya mətbəx dəzgahında et.",
+   "harder": "3-4 saniyəyə en və ya bir neçə adi şınavla başla."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Əllərini çiyin enindən bir az geniş qoy, barmaqlar irəli baxsın.",
+    "Ayaqlarını bitişik və ya çanaq enində saxla, barmaq ucunda dur.",
+    "Baş, kürək, çanaq və dabanlar bir xətt olsun deyə qarnını və sağrını sıx."
+   ],
+   "steps": [
+    "Dirsəklərini bük və sinəni əllərinin arasına endir, yuxarı qollar bədəndən təxminən 45-60 dərəcə aralı olsun.",
+    "Sinən döşəməyə bir neçə santimetr qalanda dayan.",
+    "Döşəməni itələ və bütün bədəninlə birlikdə qalx, dirsəklərini qəfil düzəltmə."
+   ],
+   "good": "Sinən döşəməyə çox yaxınlaşır, yuxarıda isə qollar düz olur.",
+   "safety": "Dirsəklər düz yanlara baxanda çiyinlərə daha çox yük düşür.",
+   "easier": "Əllərini skamyaya qoy və ya diz üstə et.",
+   "harder": "Daha yavaş en və ya ayaqlarını yuxarı qoy."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Əllərini çiyin enindən təxminən bir ovuc geniş qoy, barmaqlar irəli baxsın.",
+    "Ayaqlarını bitişik və ya çanaq enində saxla, barmaq ucunda dur.",
+    "Baş, kürək, çanaq və dabanlar bir xətt olsun deyə qarnını və sağrını sıx."
+   ],
+   "steps": [
+    "Dirsəklərini bük və sinəni əllərinin arasına endir, yuxarı qollar bədəndən təxminən 45-60 dərəcə aralı olsun.",
+    "Sinən döşəməyə bir neçə santimetr qalanda dayan.",
+    "Döşəməni itələ və bütün bədəninlə birlikdə qalx, dirsəklərini qəfil düzəltmə."
+   ],
+   "good": "Sinən döşəməyə çox yaxınlaşır, yuxarıda isə qollar düz olur.",
+   "safety": "Dirsəklər düz yanlara baxanda çiyinlərə daha çox yük düşür.",
+   "easier": "Əllərini skamyaya qoy və ya diz üstə et.",
+   "harder": "Daha yavaş en və ya ayaqlarını yuxarı qoy."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Əllərini sinənin ortasının altına qoy, baş və şəhadət barmaqları bir-birinə toxunsun.",
+    "Bədənini başdan dabana qədər düz saxla.",
+    "Biləklərin ağrıyırsa, əllərini bir-birindən bir neçə santimetr aralaşdır."
+   ],
+   "steps": [
+    "Dirsəklərin bədənə yaxın və geriyə baxaraq en.",
+    "Sinən əllərinə yaxınlaşanda dayan.",
+    "Döşəməni itələ və qollarını düzəlt."
+   ],
+   "good": "Sinən əllərinə yaxınlaşır, yuxarıda isə qollar düz olur.",
+   "safety": "Biləklərin və ya dirsəklərin ağrıyırsa, əlləri çiyinlərin altında olan şınava keç.",
+   "easier": "Diz üstə və ya əllərin skamyada et.",
+   "harder": "Aşağıda 1-2 saniyə dayan."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Ayaqlarını sürüşməyən möhkəm bir səthə qoy, başlanğıc üçün 20-40 sm hündürlükdə.",
+    "Əllərini çiyin enindən bir az geniş qoy.",
+    "Qarnını və sağrını sıx, boynunu uzun saxla."
+   ],
+   "steps": [
+    "Yuxarı qolların bədəndən təxminən 45 dərəcə aralı en.",
+    "Sinən döşəməyə yaxınlaşanda dayan. Əvvəl üz yox, sinə enir.",
+    "Bədənini düz saxla və yuxarı itələ."
+   ],
+   "good": "Aşağıda sinən döşəməyə yaxındır, yuxarıda qolların düzdür.",
+   "safety": "Ayaqlar nə qədər yuxarıda olsa, çiyinlərə o qədər çox yük düşür. Başın gicəllənsə, dayan.",
+   "easier": "Düz döşəmədə şınav et.",
+   "harder": "Ayaqlarını daha yuxarı qoy və ya yüklü bel çantası tax."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Əllərini çiyin enindən təxminən iki dəfə geniş qoy.",
+    "Barmaqlarını bir az bayıra çevir.",
+    "Ayaqlarını geniş açıb başla, tarazlığın yaxşılaşdıqca yaxınlaşdır."
+   ],
+   "steps": [
+    "Çəkini bir əlinin üstünə keçir və enmək üçün həmin dirsəyi bük.",
+    "O biri qolunu düz saxla; o yalnız dayaqdır.",
+    "Geri, ortaya itələ, sonra tərəfi dəyiş."
+   ],
+   "good": "Sinən işləyən ələ yaxınlaşır, o biri qol düz qalır.",
+   "safety": "Çiyni qorumaq üçün işləyən yuxarı qolu bədəndən 80 dərəcədən az aralı saxla.",
+   "easier": "Əvvəl geniş şınavı yaxşı öyrən və ya əllərini skamyaya qoy.",
+   "harder": "Düz qolun yalnız barmaq uclarına söykən."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Arxan üstə uzan, dizlərini bük, ayaqlarını döşəməyə tam bas.",
+    "Hantelləri budlarının köməyi ilə sinənin yanına gətir.",
+    "Kürək sümüklərini geri və aşağı çək."
+   ],
+   "steps": [
+    "Hantelləri sinənin üstünə itələ.",
+    "Yuxarı qolların bədəndən təxminən 45 dərəcə aralı olmaqla endir.",
+    "Yuxarı qolların arxası döşəməyə yüngülcə toxunsun, yarım saniyə gözlə və yenidən itələ."
+   ],
+   "good": "Aşağıda yuxarı qollar döşəməyə toxunur, yuxarıda qollar düzdür.",
+   "safety": "Dirsəklərini döşəməyə vurma. Setdən sonra hantelləri sinənə gətir və qalxmaq üçün yanın üstə çevril.",
+   "easier": "Daha yüngül çəki götür və ya hər dəfə bir qolla itələ.",
+   "harder": "Aşağıda 2 saniyə gözlə."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Şınav vəziyyətindən ayaqlarını əllərinə tərəf apar və çanağını bacardığın qədər yuxarı qaldır.",
+    "Əllərini çiyin enindən bir az geniş qoy.",
+    "Çəkini əllərinə ver. Ayaqlarının arxası dartılırsa, dizlərini bir az bük."
+   ],
+   "steps": [
+    "Dirsəklərini bük və başını əllərinin bir az qabağındakı nöqtəyə endir.",
+    "Başın döşəməyə yaxınlaşanda dayan.",
+    "Döşəməni itələ və çanağını yenidən yuxarı qaldır."
+   ],
+   "good": "Başın döşəmədən bir neçə santimetr aralıdır, çanağın isə həmişə yuxarıda qalır.",
+   "safety": "Boynuna yük vermə. Qlaukoman və ya nəzarətsiz yüksək təzyiqin varsa, başı aşağı vəziyyətlərdən qaç.",
+   "easier": "Əllərini skamyaya qoy və ya ayaqlarını uzaqlaşdır.",
+   "harder": "Ayaqlarını stula qoy."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Üzün üstə uzan, ayaqlarının altı divara dəysin.",
+    "Əllərini çiyinlərinin yanına qoy.",
+    "Qabağında və hər iki yanında boş yer saxla."
+   ],
+   "steps": [
+    "Şınav vəziyyətinə qalx, sonra bir ayağını divara qoy.",
+    "Kiçik addımlar at: ayaqlar yuxarı qalxır, əllər divara yaxınlaşır.",
+    "Kürəyini hələ düz saxlaya bildiyin yerdə dayan, sonra eyni kiçik addımlarla en."
+   ],
+   "good": "Nəzarəti itirmədən çata bildiyin ən yüksək nöqtə.",
+   "safety": "Bu, başı aşağı edilən hərəkətdir. Nəzarətsiz təzyiq, qlaukoma, başgicəllənmə və ya çiyin ağrın varsa, etmə.",
+   "easier": "Bədənin 45 dərəcə bucaqda olanda dayan.",
+   "harder": "Sinən divardan 5-10 sm aralı olana qədər yaxınlaş və dayan."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Saidlərini döşəməyə qoy, dirsəklər çiyin enində olsun.",
+    "Bədənin tərs V şəklini alsın deyə çanağını qaldır.",
+    "Boynunu boşalt."
+   ],
+   "steps": [
+    "Çiyinlərin dirsəklərini keçənə qədər bədənini irəli apar.",
+    "Çənən əllərinə yaxınlaşanda dayan.",
+    "Saidlərini döşəməyə bas, çanağını geri və yuxarı qaytar."
+   ],
+   "good": "Qabaqda çiyinlər dirsəkləri keçir; arxada bədən uzanır.",
+   "safety": "Çiyinlərin ağrıyırsa, irəli daha az get.",
+   "easier": "Said üstə plankda irəli-geri qısa sürüşmələr et.",
+   "harder": "Ayaqlarını əllərinə yaxınlaşdır."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Dizlərini bir az büküb dik dur.",
+    "Hantelləri budlarının yanında tut, dirsəklər bir az bükülü olsun.",
+    "Qarnını sıx və çiyinlərini qulaqlarından uzaq saxla."
+   ],
+   "steps": [
+    "Qollarını yanlara qaldır, amma bədəndən təxminən 30 dərəcə qabaqda.",
+    "Hərəkəti dirsəklər aparır; əllər onlarla bir səviyyədə və ya bir az aşağıda qalır.",
+    "Çiyin hündürlüyündə dayan və yavaş endir."
+   ],
+   "good": "Yuxarıda qolların təxminən döşəməyə paraleldir.",
+   "safety": "Yuxarıda baş barmaqlarını döşəməyə çevirmə. Ağrıyırsa, daha aşağıda dayan.",
+   "easier": "Bir qolla işlə, o biri əlinlə bir şeydən tut.",
+   "harder": "Yuxarıda 1 saniyə gözlə."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Ayaqların çanaq enində dik dur.",
+    "Hantelləri budlarının qabağında tut.",
+    "Qarnını sıx və dirsəklərini bir az bük."
+   ],
+   "steps": [
+    "Qabağındakı divara uzanırmış kimi bir qolunu irəli qaldır.",
+    "Çiyin hündürlüyündə bir an gözlə.",
+    "Yavaş endir, sonra qolu dəyiş."
+   ],
+   "good": "Yuxarıda qolun döşəməyə paraleldir.",
+   "safety": "Çiynində sıxılma hiss etsən, ovcunu içəri çevir və daha aşağıda dayan.",
+   "easier": "Dirsəyini bir az çox bük və ya daha yüngül çəki götür.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "home.superman": {
+   "setup": [
+    "Üzün üstə uzan, qollarını irəli uzat, ovuclar bir-birinə baxsın.",
+    "Alnını döşəməyə yaxın, boynunu uzun saxla.",
+    "Qarnını bir az sıx."
+   ],
+   "steps": [
+    "Qollarını və ayaqlarını eyni anda bir neçə santimetr qaldır.",
+    "Sağrını sıx və 1-3 saniyə saxla.",
+    "Yavaş endir."
+   ],
+   "good": "Sinənin yuxarısı və budlar döşəmədən bir az aralanır. Məqsəd hündürlük deyil.",
+   "safety": "Bel ağrın güclənsə, dayan. Hamiləlikdə üzün üstə uzanma.",
+   "easier": "Qollarını yanında saxla və ya bir qolunu və əks ayağını qaldır.",
+   "harder": "Əvvəl qollarını yanlara açıq, sonra irəli uzadılmış saxla."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Üzün üstə uzan, alnın döşəməyə yaxın olsun.",
+    "Qollarını irəli uzat.",
+    "Kürək sümüklərini yumşaq şəkildə geri və aşağı çək."
+   ],
+   "steps": [
+    "Əllərini döşəmədən bir neçə santimetr qaldır.",
+    "Qollarını düz saxla və əllərin çanağına çatana qədər geniş qövs çək.",
+    "Döşəməyə toxunmadan eyni yolla qayıt."
+   ],
+   "good": "Bir tərəfdə əllər başın qabağında, o biri tərəfdə çanağın yanındadır.",
+   "safety": "Çiynin ilişirsə, qövsü kiçilt.",
+   "easier": "Alnını dəsmala qoy və hər yarım qövsdən sonra döşəməyə toxun.",
+   "harder": "Hər əlində kiçik bir su şüşəsi tut."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Qapı çərçivəsinin möhkəm və quru olduğunu yoxla.",
+    "Çərçivənin iki tərəfindən sinə hündürlüyündə tut və ayaqlarını ona yaxın qoy.",
+    "Qolların düz olana qədər geri əyil, bədənin bir xəttdə olsun."
+   ],
+   "steps": [
+    "Əvvəl kürək sümüklərini bir-birinə yaxınlaşdır.",
+    "Dirsəklərini geri çək və sinəni çərçivəyə gətir.",
+    "Bir saniyə gözlə, sonra qolların düz olana qədər yavaş geri əyil."
+   ],
+   "good": "Sinən çərçivəyə yaxınlaşır; arxada qolların düzdür.",
+   "safety": "Laxlayan çərçivədən, şüşə qapıdan və ya sürüşkən döşəmədən istifadə etmə.",
+   "easier": "Daha dik dur.",
+   "harder": "Ayaqlarını irəli apar və ya bir qolla çək."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Ştanqı bel hündürlüyündə qur və tərpənmədiyini yoxla.",
+    "Onun altına uzan və çiyin enindən bir az geniş tut.",
+    "Dabanlarını döşəməyə qoy, sağrını sıx və bədənini düzəlt."
+   ],
+   "steps": [
+    "Kürək sümüklərini geri çəkməklə başla.",
+    "Sinənin aşağısını ştanqa çək, yuxarı qollar bədəndən təxminən 45 dərəcə aralı olsun.",
+    "Yuxarıda bir an gözlə, sonra qolların düz olana qədər en."
+   ],
+   "good": "Sinən ştanqa toxunur və ya ona çox yaxınlaşır.",
+   "safety": "Evdə stoldan istifadə edirsənsə, onun aşmayacağına əmin ol.",
+   "easier": "Ştanqı daha yuxarı qur və ya dizlərini bük.",
+   "harder": "Ayaqlarını skamyaya qoy."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Üzün üstə uzan, qollarını irəli uzat.",
+    "Qarnını bir az içəri çək.",
+    "Alnını döşəməyə yaxın saxla."
+   ],
+   "steps": [
+    "Sinəni bir neçə santimetr qaldır.",
+    "Qollarını qövs üzrə yanlara və aşağı, çanağına tərəf apar.",
+    "Dirsəklərini bük, əllərini bədənə yaxın saxla və yenidən irəli uzat."
+   ],
+   "good": "Qabaqda qollar tam uzanıb, arxada isə çanağa çatır.",
+   "safety": "Çiyinlərin və ya kürəyin ağrıyırsa, sinəni döşəmədə saxla.",
+   "easier": "Hər dəfə bir qolunu hərəkət etdir.",
+   "harder": "Hər son vəziyyətdə 2 saniyə dayan."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Ayaqlarını təxminən çiyin enində qoy, barmaqlar bir az bayıra baxsın.",
+    "Tarazlıq üçün qollarını qabağına uzat.",
+    "Qarnını sıx və irəli bax."
+   ],
+   "steps": [
+    "Çanağını və dizlərini birlikdə bük, ayaqlarının arasına otur. Dizlər ayaq barmaqlarının istiqamətində gedir.",
+    "Dabanların döşəmədə, kürəyin düz qaldıqca en.",
+    "Döşəməni bütün ayağınla itələ. Sinə və çanaq birlikdə qalxır."
+   ],
+   "good": "Budların döşəməyə demək olar ki paraleldir və ya dabanlarını qaldırmadan, belini yumrulamadan enə bildiyin dərinlikdədir.",
+   "safety": "Dizlərin ağrıyırsa, daha az en və daha yavaş hərəkət et.",
+   "easier": "Stula otur və yenidən qalx.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Kürəyini divara söykə, ayaqların divardan təxminən yarım metr qabaqda olsun.",
+    "Ayaqlarını çanaq enində qoy.",
+    "Kürəyini və başını divarda saxla."
+   ],
+   "steps": [
+    "Divar boyu aşağı sürüş.",
+    "Dizlərin təxminən 90 dərəcədə, düz topuqlarının üstündə olanda dayan.",
+    "Dabanlarını aşağıda, əllərini budlarından uzaq saxla və belə dur."
+   ],
+   "good": "Budların döşəməyə paraleldir. 20-30 saniyə ilə başla.",
+   "safety": "Nəfəsi saxlamaq təzyiqi qaldırır, ona görə nəfəs almağa davam et. Dizlərin ağrıyırsa, daha yuxarıda qal.",
+   "easier": "Daha yuxarı vəziyyətdə dur, dizlər 110-120 dərəcə olsun.",
+   "harder": "Daha uzun dur və ya budlarına çəki qoy."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Ayaqların çanaq və çiyin eni arasında dur.",
+    "Ayaqqabı gey və sürüşkən olmayan döşəmədə məşq et.",
+    "Sinəni yuxarıda, qarnını sıxılmış saxla."
+   ],
+   "steps": [
+    "Çanağını geri ver, yarım çömbəlməyə və ya bir az dərinə en.",
+    "Çanağını, dizlərini və topuqlarını birlikdə düzəldərək tullan.",
+    "Ayağının ortasına yumşaq düş, enişi yumşaltmaq üçün dizlərini bük və çanağını geri ver."
+   ],
+   "good": "Hər eniş səssiz və tarazlıdır, iki ayaq döşəməyə eyni anda dəyir.",
+   "safety": "Enişlərin pisləşəndə seti bitir. Diz və ya topuq ağrısında, yaxud hamiləlikdə tullanmadan çömbəl.",
+   "easier": "Tullanmadan sürətlə qalx.",
+   "harder": "Daha yuxarı tullan, amma yalnız enişlərin təmiz qaldıqca."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Ayaqların çanaq enində dur.",
+    "Sinəni yuxarıda, çanağını irəliyə baxan saxla.",
+    "Lazımdırsa, bir şeydən yüngülcə tut."
+   ],
+   "steps": [
+    "Çanağını çevirmədən bir ayağını geri və bir az arxadan çarpaz qoy.",
+    "Çəkinin çoxunu qabaq ayağında saxla və düz aşağı en.",
+    "Qayıtmaq üçün qabaq dabanınla itələ."
+   ],
+   "good": "Qabaq budun döşəməyə demək olar ki paraleldir, arxa dizin isə ona yaxındır.",
+   "safety": "Dizin və ya çanağın ağrıyırsa, adi geri addımlama daha yaxşı seçimdir.",
+   "easier": "Daha az çarpazla və daha az en.",
+   "harder": "Hantel tut."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Ayaqların çanaq enində dur, barmaqlar irəli baxsın.",
+    "Sinəni yuxarıda saxla.",
+    "Yanlarında kifayət qədər yer saxla."
+   ],
+   "steps": [
+    "Bir tərəfə geniş addım at.",
+    "Çanağını geri ver və həmin dizi bük, o biri ayaq düz qalsın.",
+    "Addım atdığın ayaqla itələ və ortaya qayıt."
+   ],
+   "good": "İşləyən ayağın baldırı demək olar ki şaqulidir, hər iki daban döşəmədədir.",
+   "safety": "Budunun içində dartılma hiss etsən, daha kiçik addım at.",
+   "easier": "Daha az en və ya dayaqdan tut.",
+   "harder": "Sinənin qabağında çəki tut."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Dizlərini büküb arxan üstə uzan.",
+    "Ayaqlarını çanaq enində, dabanlarını sağrına yaxın qoy.",
+    "Qarnını bir az sıx və belini döşəməyə yaxınlaşdır."
+   ],
+   "steps": [
+    "Dabanlarınla itələ və çanağını qaldır.",
+    "Çiyinlər, çanaq və dizlər bir xətt olanda dayan.",
+    "Sağrını 1-2 saniyə sıx və yavaş endir."
+   ],
+   "good": "Çiyinlər, çanaq və dizlər bir xəttdədir. Daha yuxarı qalxmaq yalnız belə yük verir.",
+   "safety": "Budunun arxası qıc olursa, dabanlarını sağrına bir az yaxınlaşdır.",
+   "easier": "Hərəkəti qısalt.",
+   "harder": "Bir ayaqla et və ya çanağına çəki qoy."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sürüşməyən möhkəm skamyanın qırağında otur, əllərin çanağının yanında olsun.",
+    "Dizlərini bük, ayaqlarını döşəməyə tam bas və çanağını skamyanın düz qabağına gətir.",
+    "Çiyinlərini qulaqlarından uzaq saxla."
+   ],
+   "steps": [
+    "Dirsəklərini geriyə bük və kürəyini skamyaya yaxın endir.",
+    "Çiyinlərin dartılmadan, dirsək bucağı ən çox 90 dərəcə olanda dayan.",
+    "Əllərinlə aşağı bas və qollarını düzəlt."
+   ],
+   "good": "Dirsəklər ən çox 90 dərəcəyə qədər bükülür. Çiyində dartılma hissi sərhəddir.",
+   "safety": "Bu hərəkət çiyni hərəkətinin sonuna aparır. Çiynin ağrıyırsa və ya nə vaxtsa çıxıbsa, etmə; almaz şınav daha təhlükəsiz seçimdir.",
+   "easier": "Almaz şınavı diz üstə et.",
+   "harder": "Daha dərinə enmə. Almaz şınava və ya paralel qollarda enib-qalxmağa keç."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Sürüşməsin deyə stulu divara söykə.",
+    "Əllərini oturacağın qırağına, çiyin enində qoy.",
+    "Ayaqlarını geri apar və bədənini düzəlt."
+   ],
+   "steps": [
+    "Dirsəklərin bədənə yaxın olmaqla en.",
+    "Sinən stula yaxınlaşanda dayan.",
+    "İtələ və qollarını düzəlt."
+   ],
+   "good": "Sinən oturacağa çox yaxındır.",
+   "safety": "Təkərli, qatlanan və ya çox yüngül stuldan istifadə etmə.",
+   "easier": "Mətbəx dəzgahı və ya divar kimi daha hündür səthdən istifadə et.",
+   "harder": "Daha alçaq səthdən və ya döşəmədən istifadə et."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Dik dur və hantelləri yanlarında tut.",
+    "Dirsəklərini bədəninin yanında saxla.",
+    "Biləklərini düz, qarnını sıxılmış saxla."
+   ],
+   "steps": [
+    "Dirsəklərini tərpətmə, ovuclarını yuxarı çevirərək hantelləri bükərək qaldır.",
+    "Saidlərin demək olar ki şaquli olanda bir an sıx.",
+    "Qolların düz olana qədər yavaş endir."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda hantellər çiyinlərinin qabağındadır.",
+   "safety": "Biləklərin ağrıyırsa, ovuclarını bir-birinə baxan saxla.",
+   "easier": "Oturaraq və ya hər dəfə bir qolla et.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Ovucların bədəninə baxmaqla dik dur.",
+    "Dirsəklərini bədəninin yanında saxla.",
+    "Çiyinlərini aşağıda və geridə saxla."
+   ],
+   "steps": [
+    "Ovuclarını çevirmədən hantelləri çiyinlərinin qabağına qaldır.",
+    "Bir an gözlə.",
+    "Qolların düz olana qədər yavaş endir."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda hantellər çiyinlərinin qabağındadır.",
+   "easier": "Hər dəfə bir qolla işlə.",
+   "harder": "Yuxarıda 1 saniyə gözlə."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Arxan üstə uzan və belini döşəməyə bas.",
+    "Dizlərini 90 dərəcəyə qaldır.",
+    "Barmaq uclarını başının yanına qoy, amma başını çəkmə."
+   ],
+   "steps": [
+    "Bir dizini sinənə gətir, o biri ayaq düzəlsin.",
+    "Gövdəni çevir və əks çiynini dizə yaxınlaşdır.",
+    "1 saniyə gözlə və tərəfi yavaş dəyiş."
+   ],
+   "good": "Kürək sümüyün döşəmədən qalxır, o biri ayaq düzdür.",
+   "safety": "Belin döşəmədən qalxırsa, ayağını daha yuxarıda düzəlt.",
+   "easier": "Təkrarlar arasında ayaq uclarını döşəməyə toxundur.",
+   "harder": "Ayağını döşəməyə daha yaxın düzəlt."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Qolların yanında, arxan üstə uzan.",
+    "Belini döşəməyə bas.",
+    "Ayaqlarını bitişik saxla və dizlərini bir az bük."
+   ],
+   "steps": [
+    "Ayaqların düz yuxarı baxana qədər qaldır.",
+    "Belin döşəmədə qalmaqla onları yavaş endir.",
+    "Belin qalxmağa başlamazdan əvvəl dayan, sonra ayaqlarını yenidən qaldır."
+   ],
+   "good": "Ən aşağı nöqtə belin qalxmasından bir az əvvəldir. Ayaqlar döşəməyə toxunmaya bilər.",
+   "safety": "Bel ağrın varsa, dizlərini büküb et.",
+   "easier": "Dizlərini 90 dərəcə bük və ya hər dəfə bir ayaqla işlə.",
+   "harder": "Daha aşağı endir və aşağıda 1 saniyə gözlə."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Arxan üstə uzan və belini döşəməyə bas.",
+    "Əllərini yanına qoy.",
+    "Hər iki ayağını döşəmədən 15-30 sm qaldır."
+   ],
+   "steps": [
+    "Ayaqlarını düz saxla və növbə ilə kiçik təpiklər at.",
+    "Hər təpikdə belini döşəmədə saxla.",
+    "Bel qalxmağa başlayanda ayaqlarını yuxarı qaldır və ya seti bitir."
+   ],
+   "good": "Vaxtla və ya təpik sayı ilə işlə. Belin qalxanda set bitir.",
+   "safety": "Bel ağrın varsa, ayaqlarını daha yuxarıda saxla.",
+   "easier": "Dizlərini bük və ya ayaqlarını 45 dərəcəyə qaldır.",
+   "harder": "Ayaqlarını döşəməyə daha yaxın saxla."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Şınav vəziyyətinə keç, çiyinlər biləklərin üstündə olsun.",
+    "Qarnını sıx və çanağını çiyin səviyyəsində saxla.",
+    "Döşəməni əllərinlə itələ."
+   ],
+   "steps": [
+    "Bir dizini sinənə tərəf çək.",
+    "Ayağı dəyiş və o biri dizini çək.",
+    "Yalnız çanağın tərpənmədikcə sürətlən."
+   ],
+   "good": "Dizin sinənin altına gəlir, çanağın isə eyni hündürlükdə qalır.",
+   "safety": "Biləklərin ağrıyırsa, əllərini skamyaya qoy.",
+   "easier": "Yavaş addımla və ya əllərini yuxarı qoy.",
+   "harder": "Dizini əks dirsəyinə tərəf çək."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Şınav və ya said üstə plank vəziyyətinə keç.",
+    "Çiyinlərini əllərinin və ya dirsəklərinin üstündə saxla.",
+    "Ayaqlarını birləşdir, qarnını və sağrını sıx."
+   ],
+   "steps": [
+    "Tullanaraq ayaqlarını çiyin enindən bir az geniş aç.",
+    "Yumşaq tullanaraq yenidən birləşdir.",
+    "Çanağını və çiyinlərini tərpətmə."
+   ],
+   "good": "Ayaqların açılıb-bağlanır, çanağın isə tərpənmir.",
+   "safety": "Tullanmanın zərbəsindən qaçmaq üçün ayaqlarını bir-bir yana qoy.",
+   "easier": "Tullanmaq əvəzinə ayaqlarını bayıra və içəri addımla.",
+   "harder": "Said üstə plankda et."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Gözlərin ştanqın altında olmaqla skamyaya uzan, ayaqların döşəmədə möhkəm dursun.",
+    "Ştanqı çiyin enindən bir az geniş tut, baş barmaqlar onu əhatə etsin. Aşağıda saidlər şaquli olmalıdır.",
+    "Kürək sümüklərini geri və aşağı çək, çanağını skamyada saxla."
+   ],
+   "steps": [
+    "Ştanqı dayaqdan götür və çiyinlərinin üstündə saxla.",
+    "Onu sinənin aşağısına endir, yuxarı qollar bədəndən təxminən 45-70 dərəcə aralı olsun.",
+    "Sinənə yüngülcə toxundur, sıçratmadan yuxarı və bir az geri itələ."
+   ],
+   "good": "Ştanq sinənə yüngülcə toxunur, yuxarıda qolların düzdür.",
+   "safety": "Təhlükəsizlik dayaqlarını sinə hündürlüyündə qur və ya partnyorla məşq et. Çiyinlərin ağrıyırsa, daha dar tut.",
+   "easier": "Hanteldən və ya sinə presi aparatından istifadə et.",
+   "harder": "Sinəndə 1 saniyə gözlə."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Hantelləri dizlərinə qoyub düz skamyanın ucunda otur.",
+    "Arxaya uzan və hantelləri dizlərinin köməyi ilə qaldır.",
+    "Kürək sümüklərini geri və aşağı çək, çanağını skamyada saxla."
+   ],
+   "steps": [
+    "Hantelləri sinənin üstünə itələ.",
+    "Onları sinənin yanına endir, yuxarı qollar bədəndən təxminən 45 dərəcə aralı, saidlər şaquli olsun.",
+    "Sinəndə dartılma hiss edəndə dayan, sonra itələ."
+   ],
+   "good": "Aşağıda hantellər sinə səviyyəsindədir, yuxarıda qolların düzdür.",
+   "safety": "Setdən sonra hantelləri dizlərinə gətir və otur. Onları yanlara atma.",
+   "easier": "Daha yüngül çəki götür və ya hər dəfə bir qolla işlə.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Skamyanı 30-45 dərəcəyə qur.",
+    "Ştanqı çiyin enindən bir az geniş tut və kürək sümüklərini skamyaya bas.",
+    "Ayaqlarını döşəmədə, çanağını skamyada saxla."
+   ],
+   "steps": [
+    "Ştanqı sinənin yuxarısının üstünə gətir.",
+    "Onu körpücük sümüklərinin bir az altına endir, saidlər şaquli olsun.",
+    "Eyni yolla yuxarı itələ."
+   ],
+   "good": "Ştanq sinənin yuxarısına toxunur və ya çox yaxınlaşır.",
+   "safety": "Təhlükəsizlik dayaqlarından istifadə et və ya partnyorla məşq et.",
+   "easier": "Hanteldən və ya skamyanın daha az maili vəziyyətindən istifadə et.",
+   "harder": "Aşağıda 1 saniyə gözlə."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Skamyanı 30-45 dərəcəyə qur.",
+    "Hantelləri dizlərinə qoy və geri uzananda dizlərinlə qaldırmağa kömək et.",
+    "Kürək sümüklərini geri və aşağı çək."
+   ],
+   "steps": [
+    "Hantelləri sinənin yuxarısının üstünə itələ.",
+    "Onları sinənin yanına endir, yuxarı qollar bədəndən təxminən 45 dərəcə aralı, saidlər şaquli olsun.",
+    "Sinəndə dartılma hiss edəndə dayan, sonra itələ."
+   ],
+   "good": "Hantellər sinənin yuxarısı ilə bir səviyyədədir və orada dartılma hiss edirsən.",
+   "safety": "Setdən sonra hantelləri dizlərinə gətir və otur. Onları yanlara atma.",
+   "easier": "Daha yüngül çəki götür və ya hər dəfə bir qolla işlə.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Ayaqlarını yastıqcıqların altında möhkəm bərkit.",
+    "Ştanqı çiyin enindən bir az geniş tut və kürək sümüklərini geri çək.",
+    "Ştanqı partnyorun köməyi ilə dayaqdan götür."
+   ],
+   "steps": [
+    "Ştanqı nəzarətlə sinənin aşağısına endir.",
+    "Sinənə yüngülcə toxunanda dayan.",
+    "Çiyinlərinin üstünə çatana qədər yuxarı itələ."
+   ],
+   "good": "Ştanq sinənin aşağısına toxunur.",
+   "safety": "Ştanq əlindən çıxsa, boynuna tərəf yuvarlanır, ona görə bunu heç vaxt partnyorsuz etmə. Yüksək təzyiq və ya qlaukoma varsa, başı aşağı vəziyyətlərdən qaç.",
+   "easier": "Hanteldən və ya sinə presi aparatından istifadə et.",
+   "harder": "Ştanqı 3-4 saniyəyə endir."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Arxan üstə uzan, ayaqların döşəmədə, kürək sümüklərin skamyaya sıxılmış olsun.",
+    "Yüngül hantelləri sinənin üstündə tut, ovuclar bir-birinə baxsın.",
+    "Dirsəklərini bir az bük və bu bucağı saxla."
+   ],
+   "steps": [
+    "Qollarını geniş qövslə yanlara aç.",
+    "Əllərin sinə səviyyəsində olanda dayan.",
+    "Ağac qucaqlayırmış kimi eyni qövslə geri gətir."
+   ],
+   "good": "Aşağıda əllərin sinə və ya çiyin səviyyəsindədir. Daha aşağı enmə.",
+   "safety": "Burada heç vaxt ağır çəki götürmə. Çiynində kəskin dartılma hiss etsən, hərəkəti qısalt.",
+   "easier": "Pec deck aparatından və ya trosdan istifadə et.",
+   "harder": "Aşağıda 1 saniyə gözlə."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Blokları çiyin hündürlüyündə və ya bir az yuxarıda qur.",
+    "Bir ayağın qabaqda olmaqla irəli addım at və bir az irəli əyil.",
+    "Sinəni yuxarıda, dirsəklərini bir az bükülü saxla."
+   ],
+   "steps": [
+    "Əllərini geniş qövslə qabağında birləşdir.",
+    "Sinəni 1 saniyə sıx.",
+    "Qolların çiyin səviyyəsinə çatana qədər yavaş aç."
+   ],
+   "good": "Qabaqda əllərin görüşür; arxada qolların çiyin səviyyəsindədir.",
+   "safety": "Troslar səni geri çəkirsə, çəki çox ağırdır.",
+   "easier": "Daha yüngül çəki götür və ya otur.",
+   "harder": "Qabaqda 2 saniyə saxla."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Blokları sinənin aşağısı üçün yuxarıda, ortası üçün çiyin hündürlüyündə, yuxarısı üçün aşağıda qur.",
+    "Ortada dur, irəli addım at və çanaqdan bir az irəli əyil.",
+    "Çiyinlərini aşağıda, dirsəklərini bir az bükülü saxla."
+   ],
+   "steps": [
+    "Əllərini bədəninin qabağında birləşdir.",
+    "Rahatdırsa, biləklərini bir az çarpazla və sinəni sıx.",
+    "Qolların bədən səviyyəsinə çatana qədər yavaş aç."
+   ],
+   "good": "Əllərin qabaqda görüşür və ya bir az çarpazlaşır.",
+   "safety": "Çiyninin qabağı ağrıyırsa, əllərini çarpazlama.",
+   "easier": "Hər dəfə bir qolla işlə.",
+   "harder": "Çarpaz vəziyyətdə 2 saniyə dayan."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Oturacağı elə qur ki, tutacaqlar sinənin ortası ilə bir səviyyədə olsun.",
+    "Kürəyini və kürək sümüklərini söykənəcəyə bas, ayaqlarını döşəməyə qoy.",
+    "Biləklərini saidlərinlə bir xəttdə saxla."
+   ],
+   "steps": [
+    "Tutacaqları irəli itələ.",
+    "Qolların düz olanda bir an gözlə, dirsəklərini qəfil düzəltmə.",
+    "Sinəndə dartılma hiss edənə qədər yavaş qayıt. Çəkiləri çırpma."
+   ],
+   "good": "Arxada tutacaqlar sinənə yaxındır; qabaqda qolların düzdür.",
+   "safety": "Tutacaqlar sinənin çox arxasından başlayırsa, başlanğıc vəziyyətini irəli çək.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Bir qolla itələ və ya 4 saniyəyə qayıt."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Oturacağı elə qur ki, əllərin sinə və çiyin hündürlüyü arasında olsun.",
+    "Kürəyini söykənəcəyə bas.",
+    "Dirsəklərini bir az bük və bu bucağı saxla."
+   ],
+   "steps": [
+    "Aparatın qollarını qabağında birləşdir.",
+    "Sinəni 1 saniyə sıx.",
+    "Sinəndə rahat dartılma hiss edənə qədər yavaş aç."
+   ],
+   "good": "Qabaqda tutacaqlar görüşür; arxada qolların bədəni yalnız bir az keçir.",
+   "safety": "Çiyinlərini zorla geri aparmayan başlanğıc vəziyyəti seç.",
+   "easier": "Daha az aç.",
+   "harder": "Qabaqda 2 saniyə saxla."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Ayaqların çanaq enində dur, ştanq ayaqlarının ortasının üstündə olsun.",
+    "Çanaqdan əyil və ştanqı ayaqlarının düz bayırından tut.",
+    "Baldırlarını ştanqa toxundur, sinəni qaldır və kürəyini düzəlt. Çiyinlərin ştanqdan bir az qabaqdadır."
+   ],
+   "steps": [
+    "Dərin nəfəs al, qarnını sıx və qollarını ştanqa qarşı tarım çək.",
+    "Döşəməni ayaqlarınla itələ. Sinə və çanaq birlikdə qalxır, ştanq ayaqlarına yaxın qalır.",
+    "Dik duraraq bitir, sonra çanağını geri ver və ştanqı eyni yolla endir."
+   ],
+   "good": "Yuxarıda çanağın və dizlərin düz, geri əyilmədən dik durursan.",
+   "safety": "Kürəyin yumrulanmağa başlasa, seti bitir. Disk yırtığı və ya bel ağrın varsa, əvvəl mütəxəssisə göstər. Ştanqı bir ovuc yuxarı, biri aşağı tutmaq ovcu yuxarı olan qolun biseps vətərini zədələyə bilər.",
+   "easier": "Ştanqı altlıqların üstünə qoy və ya trap bardan istifadə et.",
+   "harder": "Çəkini kiçik addımlarla artır."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Turniki çiyin enindən bir az geniş tut, ovuclar bayıra baxsın.",
+    "Qolların düz halda asıl və qarnını sıx.",
+    "Əvvəl çiyinlərini aşağı, qulaqlarından uzağa çək."
+   ],
+   "steps": [
+    "Qalxmaq üçün dirsəklərini qabırğalarına tərəf aşağı çək.",
+    "Çənən turnikə çatanda bir an gözlə.",
+    "Qolların düz olana qədər 2-3 saniyəyə en."
+   ],
+   "good": "Yuxarıda çənən turniklə bir səviyyədədir, aşağıda qolların düzdür.",
+   "safety": "Turnikdən tullanma; pilləkəndən istifadə et.",
+   "easier": "Rezin lentdən, köməkli aparatdan istifadə et və ya yalnız yavaş enişi et.",
+   "harder": "Belindən çəki as."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Aparatda köməyi seç. Daha çox çəki daha çox kömək deməkdir.",
+    "Tutacaqları çiyin enindən bir az geniş tut və dizlərini yastığa bir-bir qoy.",
+    "Qolların düz halda asıl və qarnını sıx."
+   ],
+   "steps": [
+    "Qalxmaq üçün dirsəklərini qabırğalarına tərəf aşağı çək.",
+    "Çənən turnikə çatanda bir an gözlə.",
+    "Qolların düz olana qədər 2-3 saniyəyə en."
+   ],
+   "good": "Yuxarıda çənən turniklə bir səviyyədədir, aşağıda qolların düzdür.",
+   "safety": "Dizlərini bir-bir endir və ayağın pilləyə dəyənə qədər tutun. Yastıq yuxarı sıçrayır.",
+   "easier": "Daha çox kömək seç və ya daha qalın rezin lent götür.",
+   "harder": "Hər bir-iki həftədən bir köməyi bir az azalt."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Yastığı budlarını möhkəm tutacaq şəkildə qur.",
+    "Tutacağı çiyin enindən bir az geniş tut.",
+    "Sinəni yuxarıda saxla və ən çox 20-30 dərəcə geri əyil."
+   ],
+   "steps": [
+    "Əvvəl çiyinlərini aşağı çək.",
+    "Dirsəklərini aşağı və bədəninə tərəf çək, tutacağı sinənin yuxarısına gətir.",
+    "Dirsəklərin aşağı yox, geri getməyə başlayanda dayan, sonra tutacağı yavaş yuxarı burax."
+   ],
+   "good": "Tutacaq sinənin yuxarısına yaxınlaşır, yuxarıda qolların düzdür.",
+   "safety": "Tutacağı boynunun arxasına çəkmə. Sübut olunmuş faydası yoxdur, çiyinləri və boynu yükləyir.",
+   "easier": "Daha dar tut və ya ovucların bir-birinə baxan tutuşdan istifadə et.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Tutacağı çiyin enindən bir az geniş tut.",
+    "Dizlərini bir az bük və gövdən 45 dərəcə ilə döşəməyə demək olar ki paralel arasında olana qədər çanağını geri ver.",
+    "Kürəyini düz saxla, qolların sallansın."
+   ],
+   "steps": [
+    "Dirsəklərini geri çək və ştanqı göbəyinə tərəf gətir.",
+    "Kürək sümüklərini 1 saniyə bir-birinə sıx.",
+    "Gövdənin bucağını dəyişmədən ştanqı yavaş endir."
+   ],
+   "good": "Ştanq göbəyinə yaxınlaşır, aşağıda qolların düzdür.",
+   "safety": "Belin yorulanda gövdən qalxmağa başlayır. Seti orada bitir.",
+   "easier": "Sinə dayaqlı çəkmə və ya bir qolla hantel çəkməsi et.",
+   "harder": "Hər təkrara ştanq döşəmədə olanda başla."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Enli tutacağı çiyin enindən bir az geniş tut.",
+    "Dizlərini bir az büküb dik otur.",
+    "Sinəni qaldır və çiyinlərini aşağı çək."
+   ],
+   "steps": [
+    "Dirsəklərini bayıra və geri çək, tutacağı sinənin aşağısına gətir.",
+    "Kürək sümüklərini 1 saniyə bir-birinə sıx.",
+    "Kürəyini yumrulamadan, qolların düz olana qədər yavaş burax."
+   ],
+   "good": "Dirsəklərin bədən səviyyəsində və ya bir az arxadadır.",
+   "easier": "Sinə dayaqlı aparatdan istifadə et.",
+   "harder": "Arxada 2 saniyə saxla."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Ayaqlarını platformaya qoy və dizlərini bir az bük.",
+    "Tutacağı götür və dik otur.",
+    "Sinəni qaldır və qarnını sıx."
+   ],
+   "steps": [
+    "Əvvəl kürək sümüklərini geri çək.",
+    "Dirsəklərin bədənə yaxın olmaqla tutacağı göbəyinə çək.",
+    "1 saniyə sıx və qolların düz olana qədər yavaş burax."
+   ],
+   "good": "Dirsəklərin bədəndən bir az arxadadır; qabaqda qolların düzdür.",
+   "safety": "Çəkini götürəndə və ya qoyanda kürəyini yumrulama.",
+   "easier": "Sinə dayaqlı çəkmə et.",
+   "harder": "4 saniyəyə qayıt."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Yastığı elə qur ki, yuxarı qırağı sinənin yuxarısında olsun.",
+    "Ayaqlarını möhkəm qoy və sinəni yastığa söykə.",
+    "Qollarını düzəlt və tutacaqları götür."
+   ],
+   "steps": [
+    "Dirsəklərini geri çək və çəkini bədəninə tərəf gətir.",
+    "Kürək sümüklərini 1 saniyə bir-birinə sıx.",
+    "Qolların düz olana qədər yavaş endir."
+   ],
+   "good": "Yuxarıda dirsəklərin bədəni keçir, aşağıda qolların düzdür.",
+   "safety": "Sinə dayağı yoxdursa, kürəyini düz saxla və yorulanda dayan.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Yuxarıda 2 saniyə saxla."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Bir əlini çiyninin altında, bir dizini çanağının altında skamyaya qoy.",
+    "Kürəyini düzəlt və boynunu uzun saxla.",
+    "Hanteli o biri əlinlə götür və qolunu düzəlt."
+   ],
+   "steps": [
+    "Dirsəyini çanağına tərəf geri çək.",
+    "Bədənini çevirmədən çata bildiyin ən yüksək nöqtədə bir an gözlə.",
+    "Çiynini sallamadan, qolun düz olana qədər yavaş endir."
+   ],
+   "good": "Yuxarıda dirsəyin bədəni keçir, aşağıda qolun düzdür.",
+   "safety": "Hanteli döşəmədən yumru kürəklə götürmə; dizlərini bük.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Aşağıda dartılmanı 1 saniyə saxla."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Bloku yuxarıda qur və düz tutacaq və ya kəndir tax.",
+    "Bir-iki addım geri at, çanaqdan irəli əyil və dizlərini bir az bük.",
+    "Dirsəklərin bir az bükülü olmaqla qollarını düzəlt və bu bucağı saxla."
+   ],
+   "steps": [
+    "Tutacağı geniş qövslə budlarına endir.",
+    "Kürəyinin yan əzələlərini 1 saniyə sıx.",
+    "Qolların baş səviyyəsinə çatana qədər yavaş qalxsın."
+   ],
+   "good": "Aşağıda əllərin budlarında, yuxarıda qulaq səviyyəsindədir.",
+   "easier": "Daha dik dur və hərəkəti qısalt.",
+   "harder": "Yuxarıda dartılmanı 1 saniyə saxla."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Ştanqı dayaqda sinənin yuxarısı hündürlüyündə qur və çiyin enindən bir az geniş tut.",
+    "Ştanqı sinənin yuxarısına qoy, dirsəklərin ondan bir az qabaqda olsun.",
+    "Sağrını və qarnını sıx."
+   ],
+   "steps": [
+    "Başını bir az geri çək və ştanqı üzünə yaxın, düz yuxarı itələ.",
+    "Ştanq alnını keçəndə başını qollarının arasına gətir.",
+    "Yuxarıda bir an gözlə və ştanqı eyni yolla sinənin yuxarısına endir."
+   ],
+   "good": "Yuxarıda ştanq, çiyinlər, çanaq və ayaqların ortası bir xəttdədir.",
+   "safety": "Kürəyini əymədən qollarını başının üstünə qaldıra bilmirsənsə, oturaraq və ya hantellə başla.",
+   "easier": "Oturaraq hantel presi et.",
+   "harder": "Aşağıda 1 saniyə gözlə."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Skamyanı 75-85 dərəcəyə qur.",
+    "Çanağını və kürəyini söykənəcəyə bas, ayaqlarını döşəməyə qoy.",
+    "Hantelləri çiyin hündürlüyünə gətir, dirsəklərin bədəndən bir az qabaqda olsun."
+   ],
+   "steps": [
+    "Hantelləri yuxarı və bir az içəri itələ.",
+    "Qolların düz olanda bir an gözlə, hantelləri bir-birinə vurma.",
+    "Hantellər qulaq və çiyin hündürlüyü arasında olana qədər yavaş endir."
+   ],
+   "good": "Aşağıda hantellər qulaq və çiyin hündürlüyü arasındadır, yuxarıda qolların düzdür.",
+   "safety": "Hantelləri başlanğıc vəziyyətinə qaldırmaq üçün dizlərinlə kömək et.",
+   "easier": "Hər dəfə bir qolla və ya aparatda işlə.",
+   "harder": "Aşağıda 1 saniyə gözlə."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Gövdən döşəməyə demək olar ki paralel olana qədər çanaqdan irəli əyil və ya sinəni maili skamyaya söykə.",
+    "Yüngül hantelləri ovuclar bir-birinə baxan şəkildə tut.",
+    "Dirsəklərini bir az bük və bu bucağı saxla."
+   ],
+   "steps": [
+    "Qollarını çiyin səviyyəsində yanlara aç.",
+    "Əllərini qulaqlarınla bir xəttdə saxla; çanağına tərəf çəkmə.",
+    "Bir an gözlə və yavaş endir."
+   ],
+   "good": "Qolların bədən səviyyəsindədir.",
+   "safety": "Belin yorulursa, skamyalı variantı et.",
+   "easier": "Sinəni 45 dərəcəyə qurulmuş skamyaya söykə.",
+   "harder": "Yuxarıda 2 saniyə saxla."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Söykənəcəyi dik olan skamyada otur.",
+    "Hantelləri çənə hündürlüyündə tut, ovuclar sənə baxsın.",
+    "Qarnını sıx və kürəyini söykənəcəyə bas."
+   ],
+   "steps": [
+    "Dirsəklərini yanlara aç və ovuclarını irəli çevir.",
+    "Çevirməni bitirərkən yuxarı itələ.",
+    "Geri çevirərək eyni yolla endir."
+   ],
+   "good": "Aşağıda ovuclar sənə, yuxarıda irəli baxır.",
+   "safety": "Çiyinlərin ağrıyırsa, hantel presini çevirmədən et.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Bloku göz hündürlüyündə qur və kəndir tax.",
+    "Kəndirin uclarını baş barmaqların sənə baxan şəkildə tut.",
+    "Bir-iki addım geri at və dik dur."
+   ],
+   "steps": [
+    "Dirsəklərin yuxarıda və geniş olmaqla kəndiri üzünə tərəf çək.",
+    "Sonda əllərini qulaqlarının yanında arala və baş barmaqlarını geri çevir.",
+    "1-2 saniyə gözlə və qolların düz olana qədər yavaş burax."
+   ],
+   "good": "Əllərin qulaqlarının yanında, dirsəklərin çiyin hündürlüyündədir.",
+   "safety": "Bu, ağır çəki hərəkəti deyil; məqsəd nəzarətdir.",
+   "easier": "Rezin lentdən istifadə et.",
+   "harder": "Sonda 3 saniyə saxla."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Ştanqı çiyin enindən geniş tut.",
+    "Çiyinlərin geridə olmaqla dik dur.",
+    "Nə vaxtsa çiyin problemin olubsa, bu hərəkəti burax və yana qaldırma et."
+   ],
+   "steps": [
+    "Dirsəklərini yanlara aç və ştanqı bədənə yaxın qaldır.",
+    "Dirsəklərin çiyin hündürlüyünə çatanda və ya ondan əvvəl dayan.",
+    "Yavaş endir."
+   ],
+   "good": "Ştanq sinənin ortasındadır, dirsəklərin çiyinlərindən yuxarı deyil.",
+   "safety": "Bu hərəkət çiyni sıxa bilər və mütəxəssislər bu barədə eyni fikirdə deyil. Çiyinlərin ağrıyırsa, etmə.",
+   "easier": "Hanteldən istifadə et və ya bunun yerinə yana qaldırma et.",
+   "harder": "Çəki artırmaq əvəzinə daha çox təkrar et."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Ştanqı çiyin enində, ovuclar yuxarı tut.",
+    "Dirsəklərini bədəninin yanında saxla.",
+    "Qarnını və sağrını sıx."
+   ],
+   "steps": [
+    "Dirsəklərini tərpətmə, ştanqı çiyinlərinin qabağına bükərək qaldır.",
+    "Yuxarıda bir an sıx.",
+    "Qolların düz olana qədər 2-3 saniyəyə endir."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda saidlərin demək olar ki şaqulidir.",
+   "safety": "Biləklərin ağrıyırsa, EZ ştanqından istifadə et.",
+   "easier": "Hanteldən və ya trosdan istifadə et.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Oturacağı elə qur ki, qoltuqların yastığın yuxarı qırağına söykənsin.",
+    "Yuxarı qollarını yastığa tam qoy.",
+    "Ştanqı çiyin enində tut."
+   ],
+   "steps": [
+    "Çəkini çiyinlərinə tərəf bük.",
+    "Yuxarıda bir an sıx.",
+    "Qolların demək olar ki düz olana qədər 3 saniyəyə endir. Aşağıda çəkini buraxma."
+   ],
+   "good": "Aşağıda qolların düzdür, amma çəki hələ nəzarətindədir.",
+   "safety": "Biseps vətərinə düşən yük aşağıda ən çoxdur və nadir hallarda vətər qırılmaları qeydə alınıb. Çəkini kiçik addımlarla artır.",
+   "easier": "Aparatdan və ya hər dəfə bir hanteldən istifadə et.",
+   "harder": "Aşağıda nəzarətlə 1 saniyə gözlə."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Oturacağı elə qur ki, dirsəklərin aparatın dönmə nöqtəsi ilə bir xəttdə olsun.",
+    "Yuxarı qollarını yastığa qoy.",
+    "Tutacaqları ovucların yuxarı olmaqla tut."
+   ],
+   "steps": [
+    "Tutacaqları çiyinlərinə tərəf bük.",
+    "1 saniyə sıx.",
+    "Qolların düz olana qədər 2-3 saniyəyə burax. Çəkiləri çırpma."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda tam bükülüdür.",
+   "safety": "Dirsəyinin qabağında kəskin ağrı hiss etsən, dayan.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Hər dəfə bir qolla işlə."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Bloku aşağıda qur və bir tutacaq tax.",
+    "Arxanı bloka çevir və irəli bir addım at.",
+    "Qolun bədəninin arxasına uzansın, sinən irəli baxsın."
+   ],
+   "steps": [
+    "Dirsəyini geridə saxla və tutacağı çiyninə tərəf bük.",
+    "Bir an sıx.",
+    "Qolun arxanda tam düz olana qədər yavaş burax."
+   ],
+   "good": "Aşağıda qolun bədəninin arxasında düzdür.",
+   "safety": "Çiyninin qabağı ağrıyırsa, bloka daha yaxın dur.",
+   "easier": "Trosda adi biseps bükməsi et.",
+   "harder": "Aşağıda dartılmanı 1-2 saniyə saxla."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Skamyanı 45-60 dərəcəyə qur və sinəni ona söykə.",
+    "Qolların düz aşağı sallansın.",
+    "Ayaq uclarını döşəməyə möhkəm bas."
+   ],
+   "steps": [
+    "Yuxarı qollarını heç tərpətmədən çəkini bük.",
+    "Yuxarıda 1 saniyə sıx.",
+    "Qolların düz olana qədər yavaş endir."
+   ],
+   "good": "Aşağıda qolların düz sallanır, yuxarıda tam bükülüdür.",
+   "easier": "Daha yüngül hantel götür.",
+   "harder": "Yuxarıda 2 saniyə saxla."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Bloku başından yuxarıda qur və tutacaq və ya kəndir tax.",
+    "Aparata yaxın dur və bir az irəli əyil.",
+    "Dirsəklərini bədəninin yanında sabit saxla."
+   ],
+   "steps": [
+    "Yalnız saidlərini tərpədərək tutacağı budlarına qədər bas.",
+    "Qolların düz olanda 1 saniyə sıx, dirsəklərini qəfil düzəltmə.",
+    "Saidlərin sinə hündürlüyünə çatana qədər yavaş qalxsın."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda əllərin sinə hündürlüyündədir.",
+   "safety": "Dirsəklərin ağrıyırsa, kəndir və daha yüngül çəki götür.",
+   "easier": "Rezin lentdən istifadə et.",
+   "harder": "Aşağıda kəndirin uclarını bir-birindən arala."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Bir hanteli iki əlinlə yuxarı diskinin altından tut.",
+    "Onu başının üstünə qaldır və bir ayağını bir az qabağa qoy.",
+    "Qabırğalarını aşağı çək və dirsəklərini irəli yönəlt."
+   ],
+   "steps": [
+    "Yuxarı qollarını tərpətmə, hanteli başının arxasına endir.",
+    "Dirsəklərin təxminən 90 dərəcə olanda və ya rahat dartılma hiss edəndə dayan.",
+    "Qollarını yuxarı düzəlt."
+   ],
+   "good": "Aşağıda hantel boynunun arxasındadır, yuxarıda qolların düzdür.",
+   "safety": "Hantelin yaxşı bərkidildiyini yoxla. Qolların başının üstündə olanda çiyinlərin ağrıyırsa, bunun yerinə trosda triseps basması et.",
+   "easier": "Bir qolla, yüngül çəki ilə və ya trosla et.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Ayaqların döşəmədə olmaqla skamyaya uzan.",
+    "EZ ştanqını çiyin enində və ya bir az dar tut.",
+    "Qollarını düzəlt və yuxarı qollarını bir az başına tərəf əy."
+   ],
+   "steps": [
+    "Yuxarı qollarını tərpətmə, yalnız dirsəklərini bük.",
+    "Ştanqı alnının bir az arxasına endir.",
+    "Qollarını düzəlt, dirsəklərin yanlara açılmasın."
+   ],
+   "good": "Aşağıda ştanq alnının bir az arxasındadır, yuxarıda qolların düzdür.",
+   "safety": "Çəki üzünün üstündədir, ona görə partnyorla məşq et və ya hantel götür. Dirsəklərin ağrıyırsa, trosda basmaya keç.",
+   "easier": "Hanteldən istifadə et və ya döşəməyə uzan.",
+   "harder": "Aşağıda 1 saniyə gözlə."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Ştanqı çiyin enində tut. Əllərini bir-birinə toxunacaq qədər yaxınlaşdırma.",
+    "Kürək sümüklərini geri çək və ayaqlarını döşəməyə qoy.",
+    "Ştanqı çiyinlərinin üstünə gətir."
+   ],
+   "steps": [
+    "Dirsəklərin qabırğalarına yaxın olmaqla ştanqı sinənin aşağısına endir.",
+    "Sinənə yüngülcə toxunanda dayan.",
+    "Qolların düz olana qədər itələ."
+   ],
+   "good": "Ştanq sinənə toxunur, yuxarıda qolların düzdür.",
+   "safety": "Təhlükəsizlik dayaqlarından istifadə et və ya partnyorla məşq et. Biləklərin ağrıyırsa, ştanqı bir az geniş tut.",
+   "easier": "Hanteldən və ya aparatdan istifadə et.",
+   "harder": "Sinəndə 1 saniyə gözlə."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Bir əlini skamyaya və ya dizinə qoy və çanaqdan irəli əyil.",
+    "Kürəyini düz saxla.",
+    "Yuxarı qolunu bədən səviyyəsinə qaldır və dirsəyini 90 dərəcə bük."
+   ],
+   "steps": [
+    "Yuxarı qolunu tərpətmə, saidini geri apar.",
+    "Qolun düz olanda 1 saniyə sıx.",
+    "Yavaş 90 dərəcəyə qayıt."
+   ],
+   "good": "Arxada qolun tam düzdür.",
+   "easier": "Bir qolla və yüngül çəki ilə et.",
+   "harder": "Trosdan istifadə et."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Bir hanteli iki əlinlə dik, sinənə yaxın tut.",
+    "Ayaqlarını təxminən çiyin enində qoy, barmaqlar bir az bayıra baxsın.",
+    "Dirsəklər aşağı baxır, sinə yuxarıdadır, qarın sıxılıb."
+   ],
+   "steps": [
+    "Çanağını və dizlərini birlikdə bük, ayaqlarının arasına otur. Dizlər ayaq barmaqlarının istiqamətində gedir.",
+    "Dirsəklərin dizlərinin arasından keçsin, hantel sinəndə qalsın.",
+    "Döşəməni bütün ayağınla itələ. Sinə və çanaq birlikdə qalxır."
+   ],
+   "good": "Budların döşəməyə demək olar ki paraleldir və ya dabanlarını qaldırmadan, belini yumrulamadan enə bildiyin dərinlikdədir.",
+   "safety": "Hantel səni irəli çəkməsin. Çəkirsə, daha az çəki götür.",
+   "easier": "Çəkisiz və ya qutuya qədər çömbəl.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Ştanqı çiyin hündürlüyündən bir az aşağıda qur və onu boynuna yox, kürəyinin yuxarısına qoy.",
+    "Kürək sümüklərini sıx, ştanqı möhkəm tut və 2-3 kiçik addımla geri çəkil.",
+    "Ayaqlarını təxminən çiyin enində qoy, barmaqlar bir az bayıra baxsın."
+   ],
+   "steps": [
+    "Nəfəs al və bütün qarnını sıx.",
+    "Çanağını və dizlərini birlikdə bük, ayaqlarının arasına otur. Dizlər ayaq barmaqlarının istiqamətində gedir.",
+    "Döşəməni bütün ayağınla itələ. Sinə və çanaq birlikdə qalxır."
+   ],
+   "good": "Budların döşəməyə demək olar ki paraleldir və ya dabanlarını qaldırmadan, belini yumrulamadan enə bildiyin dərinlikdədir.",
+   "safety": "Təhlükəsizlik dayaqlarını ən aşağı nöqtənə qur. Dizlərin ayaq barmaqlarını bir az keçməsi normaldır; onları zorla geridə saxlamaq yükü çanağa və belə keçirir.",
+   "easier": "Qoblet çömbəlməsi və ya qutuya qədər çömbəlmə et.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Kürəyini və çanağını söykənəcəyə tam bas.",
+    "Ayaqlarını platformanın ortasına, çanaq və çiyin eni arasında qoy.",
+    "Təhlükəsizlik kilidini açmazdan əvvəl çəkini ayaqlarınla tut."
+   ],
+   "steps": [
+    "Dizlərini ayaq barmaqlarının istiqamətində bük və platformanı endir.",
+    "Dizlərin təxminən 90 dərəcə olanda və ya çanağın söykənəcəkdən qalxmazdan bir az əvvəl dayan.",
+    "Dabanların və ayaqlarının ortası ilə itələ, sonda dizlərini tam kilidləmə."
+   ],
+   "good": "Aşağıda dizlərin təxminən 90 dərəcədir, çanağın söykənəcəkdədir; yuxarıda dizlərin bir az bükülüdür.",
+   "safety": "Dizlərini heç vaxt qəfil düzəltmə. Yan tutacaqlardan tut, əllərini dizlərinə qoyma.",
+   "easier": "Daha yüngül çəki götür və hərəkəti qısalt.",
+   "harder": "Hər dəfə bir ayaqla işlə."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Ayaqların çanaq enində dik dur.",
+    "Hantelləri yanlarında tut və ya çəkisiz başla.",
+    "Qarnını sıx və irəli bax."
+   ],
+   "steps": [
+    "İrəli orta addım at.",
+    "Hər iki dizini bük və arxa dizini döşəməyə bir neçə santimetr qalana qədər endir.",
+    "Bütün qabaq ayağınla itələ və qalx."
+   ],
+   "good": "Qabaq budun döşəməyə demək olar ki paraleldir, arxa dizin ona toxunmadan dayanır.",
+   "safety": "Dizlərin ağrıyırsa, geri addım atmaq adətən daha rahatdır.",
+   "easier": "Addım atmadan yerində qal və ya bir şeydən tut.",
+   "harder": "Yeriyərək addımlama et və ya daha çox çəki götür."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Ən çoxu diz hündürlüyündə olan möhkəm qutunun və ya skamyanın qabağında dur.",
+    "Bir ayağını dabanı ilə birlikdə tam onun üstünə qoy.",
+    "Qarnını sıx və irəli bax."
+   ],
+   "steps": [
+    "Qutudakı ayağınla itələ və dik qalx.",
+    "Döşəmədəki ayağınla itələmə; o yalnız arxadan gəlir.",
+    "Eyni ayaqla yavaş en. Bir tərəfi bitir və ya ayaqları növbələ."
+   ],
+   "good": "Yuxarıda dizin və çanağın düzdür, bir an tərpənmədən durursan.",
+   "safety": "Qutunun sürüşməyəcəyinə və aşmayacağına əmin ol.",
+   "easier": "Daha alçaq pillədən istifadə et və ya bir şeydən tut.",
+   "harder": "Hantel tut və ya 3 saniyəyə en."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Kürəyini söykənəcəyə bas və dizlərini aparatın dönmə nöqtəsi ilə bir xəttə gətir.",
+    "Aşağı yastığı topuqlarının bir az üstünə qoy.",
+    "Yan tutacaqlardan tut."
+   ],
+   "steps": [
+    "Ayaqlarını düzəlt.",
+    "Yuxarıda 1 saniyə sıx. Çəkini təpiklə qaldırma.",
+    "Dizlərin təxminən 90 dərəcə olana qədər yavaş endir."
+   ],
+   "good": "Yuxarıda ayaqların düzdür, aşağıda dizlərin ən azı 90 dərəcə bükülüb.",
+   "safety": "Çarpaz bağ əməliyyatından sonra və ya diz ağrısı varsa, bunu etməzdən əvvəl mütəxəssisdən soruş.",
+   "easier": "Ağrısız aralıqda yüngül çəki ilə işlə.",
+   "harder": "Hər dəfə bir ayaqla işlə və ya yuxarıda 2 saniyə saxla."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Dizlərini aparatın dönmə nöqtəsi ilə bir xəttə gətir.",
+    "Yastığı dabanlarının bir az üstünə, baldırlarının altına qoy.",
+    "Uzanırsansa, çanağını yastığa bas. Oturursansa, yastığı budlarının üstündə sıx."
+   ],
+   "steps": [
+    "Dabanlarını sağrına tərəf çək.",
+    "Dizlərin 90 dərəcədən çox büküləndə 1 saniyə sıx.",
+    "Ayaqların demək olar ki düz olana qədər yavaş burax."
+   ],
+   "good": "Dizlərin 90 dərəcədən çox bükülür, qayıdanda ayaqların uzanır.",
+   "safety": "Budunun arxası qıc olursa, daha yüngül çəki götür.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Hər dəfə bir ayaqla işlə. Zalda hər iki aparat varsa, oturaq olan əzələni daha çox böyüdür."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Ştanqı budlarının qabağında çiyin enində tut.",
+    "Ayaqlarını çanaq enində qoy, dizlərini bir az bük və bu bucağı saxla.",
+    "Sinəni qaldır və çiyinlərini geridə saxla."
+   ],
+   "steps": [
+    "Arxandakı divara toxunmaq istəyirmiş kimi çanağını geri ver.",
+    "Ştanqı ayaqlarına yaxın aşağı sürüşdür.",
+    "Çanağın daha geri getməyəndə dayan, sonra onu irəli ver və qalx."
+   ],
+   "good": "Çox adamda ştanq dizin bir az altı ilə baldırın ortası arasında dayanır. Buna döşəmə yox, sənin elastikliyin qərar verir.",
+   "safety": "Daha dərinə enmək üçün kürəyini yumrulama. Bel ağrın varsa, əvvəl mütəxəssisdən soruş.",
+   "easier": "Hantel götür və hərəkəti qısalt.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hantelləri budlarının qabağında tut, ovuclar sənə baxsın.",
+    "Ayaqlarını çanaq enində qoy, dizlərini bir az bük və bu bucağı saxla.",
+    "Sinəni qaldır və çiyinlərini geridə saxla."
+   ],
+   "steps": [
+    "Arxandakı divara toxunmaq istəyirmiş kimi çanağını geri ver.",
+    "Hantellər ayaqlarına yaxın aşağı sürüşsün.",
+    "Çanağın daha geri getməyəndə dayan, sonra onu irəli ver və qalx."
+   ],
+   "good": "Çox adamda hantellər dizin bir az altı ilə baldırın ortası arasında dayanır. Buna döşəmə yox, sənin elastikliyin qərar verir.",
+   "safety": "Daha dərinə enmək üçün kürəyini yumrulama. Bel ağrın varsa, əvvəl mütəxəssisdən soruş.",
+   "easier": "Daha yüngül çəki götür və hərəkəti qısalt.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Ayaqlarını geniş aç və barmaqlarını 30-45 dərəcə bayıra çevir.",
+    "Ştanq ayaqlarının ortasının üstündədir. Onu çiyin enində, əllərin ayaqlarının arasında olmaqla tut.",
+    "Dizlərini ayaq barmaqlarına tərəf itələ, sinəni qaldır və çiyinlərini ştanqdan bir az qabaqda saxla."
+   ],
+   "steps": [
+    "Nəfəs al, qarnını sıx və qollarını ştanqa qarşı tarım çək.",
+    "Dizlərini bayırda saxla və döşəməni ayaqlarınla iki yana itələ.",
+    "Ştanq dizlərini keçəndə çanağını irəli gətir və dik dur. Nəzarətlə endir."
+   ],
+   "good": "Yuxarıda çanaq və dizlər birlikdə, geri əyilmədən düzəlir.",
+   "safety": "Disklər ayaq barmaqlarına çox yaxın ola bilər, ona görə qaldırmazdan əvvəl yoxla. Qasığın ağrıyırsa, daha dar dur.",
+   "easier": "Girya ilə sumo çəkişi et.",
+   "harder": "Çəkini kiçik addımlarla artır."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Kürək sümüklərinin aşağı qırağını skamyaya söykə.",
+    "Yastıqlı ştanqı çanağının büküldüyü yerə qoy.",
+    "Ayaqlarını elə qoy ki, yuxarıda baldırların şaquli olsun."
+   ],
+   "steps": [
+    "Çənəni bir az içəri çək və qabırğalarını aşağıda saxla.",
+    "Dabanlarınla itələ və çanağını çiyinlərin və dizlərinlə bir səviyyəyə qədər qaldır.",
+    "1-2 saniyə sıx və yavaş endir."
+   ],
+   "good": "Yuxarıda gövdən döşəməyə paralel, baldırların şaqulidir.",
+   "safety": "Skamyanın sürüşməyəcəyinə əmin ol. Yuxarıda belini əymək əvəzinə sağrını sıx.",
+   "easier": "Döşəmədə sağrı körpüsü et.",
+   "harder": "Bir ayaqla et və ya yuxarıda 3 saniyə saxla."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Bloku aşağıda qur və topuq kəmərini tax.",
+    "Üzünü aparata çevir, ondan tut və bir az irəli əyil.",
+    "Dayaq ayağının dizini bir az bük və qarnını sıx."
+   ],
+   "steps": [
+    "Ayağını çanaqdan geri və bir az yuxarı apar.",
+    "Yalnız belin tərpənmədiyi yerə qədər get, sonra 1 saniyə sıx.",
+    "Yavaş qayıt."
+   ],
+   "good": "Hərəkət belin əyilməsindən əvvəl bitir. Bu, kiçik hərəkətdir.",
+   "easier": "Əl və diz üstə, çəkisiz et.",
+   "harder": "Yuxarıda 2-3 saniyə saxla."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Dizlərinin bayır tərəfini yastıqlara söykə.",
+    "Dik otur və ya çanaqdan bir az irəli əyil.",
+    "Tutacaqlardan tut və qarnını sıx."
+   ],
+   "steps": [
+    "Dizlərini rahat olduğu qədər bayıra itələ.",
+    "1 saniyə sıx.",
+    "Çəkiləri çırpmadan yavaş bağla."
+   ],
+   "good": "Gövdən tərpənmədən çata bildiyin ən geniş vəziyyət.",
+   "safety": "Çanağının yanında kəskin ağrı hiss etsən, dayan.",
+   "easier": "Rezin lentdən istifadə et.",
+   "harder": "Açıq vəziyyətdə 2-3 saniyə dayan."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Təxminən diz hündürlüyündə olan skamyanın qabağında dur.",
+    "Arxa ayağının üstünü skamyaya qoy.",
+    "Qabaq ayağını o qədər irəli qoy ki, aşağıda dabanı döşəmədə qalsın."
+   ],
+   "steps": [
+    "Çəkinin təxminən 80 faizini qabaq ayağında saxla.",
+    "Düz aşağı en və arxa dizini döşəməyə yaxınlaşdır.",
+    "Bütün qabaq ayağınla itələ və qalx."
+   ],
+   "good": "Qabaq budun döşəməyə demək olar ki paraleldir.",
+   "safety": "Əvvəl çəkisiz tarazlığını tap.",
+   "easier": "Arxa ayağını döşəmədə saxla.",
+   "harder": "Hantel əlavə et. Sağrını daha çox işlətmək üçün çanaqdan bir az irəli əyil."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Ayaqlarının qabaq yarısını pilləyə qoy, dabanların boşluqda qalsın.",
+    "Bir şeydən tut.",
+    "Dizlərini düz saxla, amma kilidləmə."
+   ],
+   "steps": [
+    "Dartılma hiss edənə qədər dabanlarını endir və 1 saniyə gözlə.",
+    "Ayaq ucunda bacardığın qədər yuxarı qalx.",
+    "1 saniyə sıx və 2-3 saniyəyə en."
+   ],
+   "good": "Aşağıda dabanların pillədən aşağıdadır, yuxarıda ayaq ucunda hündür durursan.",
+   "safety": "Axilles vətəri ağrıyırsa, tam aşağı enmə.",
+   "easier": "Düz döşəmədə iki ayaqla et.",
+   "harder": "Hər dəfə bir ayaqla et."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Ayaqlarının qabaq yarısını platformaya qoy.",
+    "Yastığı budlarına, dizlərinin bir az üstünə qoy.",
+    "Təhlükəsizlik kilidini aç."
+   ],
+   "steps": [
+    "Dabanlarını bacardığın qədər endir və 1 saniyə gözlə.",
+    "Bacardığın qədər yuxarı qalx və sıx.",
+    "Yavaş qayıt."
+   ],
+   "good": "Aşağıda tam dartılma hiss edirsən, yuxarıda sona qədər qalxırsan.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Aşağıda 2 saniyə gözlə."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Çiyin yastıqlarını boyuna görə qur.",
+    "Ayaqlarının qabaq yarısını platformaya qoy.",
+    "Dizlərini düz saxla, amma kilidləmə, qarnını sıx."
+   ],
+   "steps": [
+    "Dartılma hiss edənə qədər dabanlarını yavaş endir və 1 saniyə gözlə.",
+    "Ayaq ucunda bacardığın qədər yuxarı qalx.",
+    "1 saniyə sıx və yavaş endir."
+   ],
+   "good": "Aşağıda dabanların platformadan aşağıdadır, yuxarıda ən yüksək nöqtənə çatırsan.",
+   "safety": "Ağır çəki altında belini əymə.",
+   "easier": "Pillədə çəkisiz et.",
+   "harder": "Hər dəfə bir ayaqla et. Baldırı böyütmək üçün ayaq üstə etmək oturaraq etməkdən daha yaxşıdır."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Kürəyini və çanağını söykənəcəyə bas, çiyinlərini çiyin yastıqlarının altına gətir.",
+    "Ayaqlarını platformanın ortasına çiyin enində qoy, barmaqlar bir az bayıra baxsın.",
+    "Təhlükəsizlik kilidini yalnız ayaqların çəkini tutanda aç."
+   ],
+   "steps": [
+    "Dizlərini ayaq barmaqlarının istiqamətində bük və yavaş en.",
+    "Budların platformaya paralel olanda və ya dabanların qalxmazdan əvvəl dayan.",
+    "Bütün ayağınla itələ və dizlərini tam kilidləmə."
+   ],
+   "good": "Budların platformaya paralel və ya bir az aşağıdadır, dabanların yerindədir.",
+   "safety": "Ayaqların platformada çox yuxarıdadırsa, aşağıda çanağın söykənəcəkdən qalxır və yük belə düşür.",
+   "easier": "Az çəki ilə qısa hərəkət et.",
+   "harder": "Aşağıda 1-2 saniyə gözlə."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Dizlərini büküb arxan üstə uzan.",
+    "Diski sinəndə və ya düz qollarla onun üstündə tut.",
+    "Belini döşəməyə yaxınlaşdır."
+   ],
+   "steps": [
+    "Qabırğalarını çanağına tərəf çək və kürək sümüklərini döşəmədən qaldır.",
+    "1 saniyə sıx.",
+    "Qarnını boşaltmadan yavaş endir."
+   ],
+   "good": "Kürək sümüklərin döşəmədən qalxır, belin aşağıda qalır.",
+   "safety": "Boynun ağrıyırsa, başını bir əlinlə tut.",
+   "easier": "Çəkisiz qarın sıxması et.",
+   "harder": "Yuxarıda 2 saniyə saxla."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Turniki çiyin enində tut.",
+    "Çiyinlərini qulaqlarından uzaqlaşdır və yellənməni dayandır.",
+    "Çanağını bir az altına yığ."
+   ],
+   "steps": [
+    "Ayaqlarını və ya dizlərini qabağına qaldır.",
+    "Yuxarıda çanağını sinənə tərəf yığ. Qarın əzələlərini həqiqətən işlədən hissə budur.",
+    "Yellənmədən yavaş endir."
+   ],
+   "good": "Budların üfüqi xəttdən yuxarıdadır, çanağın yuxarı yığılır.",
+   "safety": "Çiyinlərin ağrıyırsa, said dayaqlı aparatdan istifadə et.",
+   "easier": "Dizlərini bük.",
+   "harder": "Ayaqlarını düz saxla."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Üzün bloka tərəf diz çök və kəndiri başının iki yanında tut.",
+    "Çanağını dizlərinin üstündə sabit saxla.",
+    "Kürəyin uzun halda başla."
+   ],
+   "steps": [
+    "Qabırğalarını çanağına tərəf çəkirmiş kimi gövdəni yığ.",
+    "Dirsəklərin budlarına yaxınlaşanda 1 saniyə sıx.",
+    "Qarnını boşaltmadan yavaş qalx."
+   ],
+   "good": "Dirsəklərin budlarının ortasına yaxınlaşır, çanağın tərpənmir.",
+   "safety": "Bel ağrın varsa, yüngül çəki və qısa hərəkət seç.",
+   "easier": "Döşəmədə qarın sıxması et.",
+   "harder": "Aşağıda 2 saniyə saxla."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Düz skamyaya uzan və başının arxasından ondan möhkəm tut.",
+    "Dizlərini yığ və çanağını elə qaldır ki, çəkin boynunda yox, kürəyinin yuxarısında olsun.",
+    "Ayaqlarını yuxarı uzat və bədənini düzəlt."
+   ],
+   "steps": [
+    "Çiyindən ayağa qədər düz xətti saxla və yavaş en.",
+    "Belin əyilməzdən əvvəl dayan.",
+    "Eyni xəttdə qalx və ya qayıtmaq üçün dizlərini yığ."
+   ],
+   "good": "Düz xətti saxlaya bildiyin ən aşağı nöqtə.",
+   "safety": "Boynuna yük vermə. Kürək və ya boyun problemin varsa, bunu etmə.",
+   "easier": "Dizlərini yığılı saxla və ya yalnız enişi et.",
+   "harder": "Əvvəl bir ayağın, sonra hər ikisi düz olsun."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Skamyanı az maili qur və ayaqlarını bərkit.",
+    "Qollarını sinəndə çarpazla.",
+    "Qarnını sıx və qabırğalarını aşağı çək."
+   ],
+   "steps": [
+    "Kürəyini yumrula və onurğanı fəqərə-fəqərə endir.",
+    "Kürək sümüklərin yastığa toxunanda dayan.",
+    "Qarın əzələlərinlə yenidən yuxarı yığıl."
+   ],
+   "good": "Aşağıda kürək sümüklərin yastığa yüngülcə toxunur, yuxarıda gövdən demək olar ki şaqulidir.",
+   "safety": "Enərkən belin əyilirsə, yükü o götürür. Bel ağrın varsa, qarın sıxması et.",
+   "easier": "Düz döşəmədə qarın sıxması et.",
+   "harder": "Diski sinəndə tut."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Dizlərini büküb döşəmədə otur.",
+    "Yalnız kürəyin düz qaldığı qədər geri əyil.",
+    "Çəkini iki əlinlə sinənin qabağında tut. Əvvəlcə dabanlarını döşəmədə saxla."
+   ],
+   "steps": [
+    "Çiyinlərini və sinəni bir tərəfə çevir.",
+    "Çəki çanağının yanında olanda bir an gözlə.",
+    "Ortadan keçərək o biri tərəfə çevril."
+   ],
+   "good": "Yalnız qolların yox, sinən yana çevrilir.",
+   "safety": "Yük altında çevrilmək beli zədələyə bilər. Disk yırtığın varsa, etmə.",
+   "easier": "Çəkisiz, ayaqların döşəmədə et.",
+   "harder": "Ayaqlarını qaldır."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Yastığı çanağının büküldüyü yerin bir az altına qoy ki, çanaqdan sərbəst əyilə biləsən.",
+    "Ayaqlarını platformada bərkit.",
+    "Diski sinəndə tut və kürəyini düz saxla."
+   ],
+   "steps": [
+    "Kürəyini tərpətmə və çanaqdan irəli əyil.",
+    "Budlarının arxasında dartılma hiss edəndə dayan.",
+    "Sağrını sıx və bədənin bir xətt olana qədər qalx."
+   ],
+   "good": "Yuxarıda baş, kürək və ayaqlar bir xəttdədir, geri əyilmə yoxdur.",
+   "safety": "Yastıq çox yuxarıdadırsa, işi belin görür. Bel ağrın varsa, çəkisiz başla.",
+   "easier": "Çəkisiz və daha qısa hərəkətlə et.",
+   "harder": "Yuxarıda 2 saniyə saxla."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Dirsəklərini çiyinlərinin altına qoy.",
+    "Kimdənsə diski belinə, çanağına yaxın qoymasını xahiş et.",
+    "Ayaqlarını çanaq enində qoy."
+   ],
+   "steps": [
+    "Sağrını sıx və qabırğalarını aşağı çək.",
+    "Döşəməni dirsəklərinlə itələ və bədənini düz saxla.",
+    "Duruşun pozulanda dayan və əvvəlcə diski götürtdür."
+   ],
+   "good": "Vaxtla işlə, 20-30 saniyədən başla. Düz xətti itirəndə set bitir.",
+   "safety": "Belin ağrımağa başlasa, dərhal dayan.",
+   "easier": "Plankı çəkisiz və ya diz üstə et.",
+   "harder": "Vaxtı uzatmaq əvəzinə çəkini kiçik addımlarla artır."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Ştanqı çiyin enində və ya bir az geniş tut.",
+    "Dik dur, qolların düz sallansın.",
+    "Qarnını sıx və çənəni düz saxla."
+   ],
+   "steps": [
+    "Çiyinlərini düz yuxarı, qulaqlarına tərəf qaldır.",
+    "1-2 saniyə sıx.",
+    "Çiyinlərin tam enənə qədər yavaş endir."
+   ],
+   "good": "Yuxarıda çiyinlərin ən yüksək nöqtədədir, aşağıda tam uzanıb.",
+   "safety": "Çiyinlərini fırlatma; bu yalnız oynaqda sürtünməni artırır.",
+   "easier": "Hanteldən istifadə et.",
+   "harder": "Yuxarıda 3 saniyə saxla."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hantelləri yanlarında tut, ovuclar bədəninə baxsın.",
+    "Dik dur, qolların düz sallansın.",
+    "Bir ayağını bir az qabağa qoya bilərsən."
+   ],
+   "steps": [
+    "Çiyinlərini düz yuxarı qaldır.",
+    "1-2 saniyə sıx.",
+    "Sona qədər yavaş endir."
+   ],
+   "good": "Yuxarıda çiyinlərin ən yüksək nöqtədədir, aşağıda boşdur.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Yüngül çəki götür və qollarını təxminən 30 dərəcə yanlara tut; bu, kürəyin yuxarı əzələlərini daha çox işlədə bilər."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Bloku aşağıda qur və düz tutacaq tax.",
+    "Bir addım geri at və dik dur.",
+    "Tutacağı düz qollarla çiyin enində tut."
+   ],
+   "steps": [
+    "Çiyinlərini qaldır. Onlar trosun ardınca bir az geri gedə bilər.",
+    "1-2 saniyə sıx.",
+    "Yavaş endir."
+   ],
+   "good": "Yuxarıda çiyinlərin ən yüksək nöqtədədir, aşağıda tam uzanıb.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Yuxarıda 3 saniyə saxla."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Təhlükəsizlik dayaqlarını elə qur ki, ştanq dizlərinin bir az altında olsun.",
+    "Ayaqlarını çanaq enində qoy və ştanqı ayaqlarının bayırından tut.",
+    "Çanağını geri ver, kürəyini düzəlt və qollarını tarım çək."
+   ],
+   "steps": [
+    "Nəfəs al və qarnını sıx.",
+    "Çanağını irəli ver və ştanq ayaqlarına yaxın olmaqla dik dur.",
+    "Çanağını geri ver və ştanqı nəzarətlə endir. Onu təhlükəsizlik dayaqlarına çırpma."
+   ],
+   "good": "Yuxarıda çanağın düzdür və dik durursan.",
+   "safety": "Ən çox edilən səhv çox ağır çəkidir, çünki hərəkət qısadır. Kürəyin yumrulanırsa, azalt.",
+   "easier": "Rumın çəkişi et.",
+   "harder": "Ştanqı baldırlarında daha aşağıda qur."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Trap barın ortasında dur və tutacaqların mərkəzindən tut.",
+    "Kürəyini düz saxla və ştanqı ayaqlarınla qaldır.",
+    "Dik dur, qolların düz sallansın."
+   ],
+   "steps": [
+    "Çiyinlərini yuxarı və çox az geri qaldır.",
+    "1-2 saniyə sıx.",
+    "Yavaş endir. Setdən sonra ştanqı ayaqlarının gücü ilə yerə qoy."
+   ],
+   "good": "Yuxarıda çiyinlərin ən yüksək nöqtədədir, aşağıda tam uzanıb.",
+   "safety": "Ştanqı ölü çəkişdəki kimi düz kürəklə qaldır və yerə qoy.",
+   "easier": "Hanteldən istifadə et.",
+   "harder": "Yuxarıda 3 saniyə saxla."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Saidini skamyaya qoy, biləyin qıraqdan kənarda olsun.",
+    "Ovcunu yuxarı çevir.",
+    "Hanteli möhkəm tut."
+   ],
+   "steps": [
+    "Biləyin yavaş aşağı əyilsin.",
+    "Aşağıda 1 saniyə gözlə.",
+    "Biləyini yuxarı bük və sıx."
+   ],
+   "good": "Aşağıda biləyin tam açıqdır, yuxarıda bükülüdür.",
+   "safety": "Hantelin barmaq uclarına yuvarlanmasına yol vermə, çünki bu, biləyi yükləyir.",
+   "easier": "Daha yüngül çəki götür.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Saidini skamyaya və ya buduna qoy, biləyin qıraqdan kənarda olsun.",
+    "Ovcunu aşağı çevir.",
+    "Yüngül çəki seç."
+   ],
+   "steps": [
+    "Biləyin yavaş aşağı əyilsin.",
+    "Aşağıda bir an gözlə.",
+    "Əlinin üstünü yuxarı qaldır və bir an sıx."
+   ],
+   "good": "Aşağıda biləyin bükülüdür, yuxarıda əlin saidinlə bir səviyyədə və ya bir az yuxarıdadır.",
+   "safety": "Tennisçi dirsəyi ağrın varsa, əvvəl mütəxəssisdən soruş.",
+   "easier": "Rezin lentdən istifadə et.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Ştanqı çiyin enində, ovuclar aşağı tut.",
+    "Dirsəklərini bədəninin yanında sabit saxla.",
+    "Biləklərini saidlərinlə bir xəttdə saxla."
+   ],
+   "steps": [
+    "Biləklərini düz saxla və ştanqı çiyinlərinin qabağına bükərək qaldır.",
+    "Bir an gözlə.",
+    "Qolların düz olana qədər yavaş endir."
+   ],
+   "good": "Aşağıda qolların düzdür, yuxarıda saidlərin demək olar ki şaqulidir.",
+   "safety": "Biləklərin ağrıyırsa, EZ ştanqından istifadə et.",
+   "easier": "Çəkic bükməsi et.",
+   "harder": "Çəkini 4 saniyəyə endir."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Yeriyəcəyin yolu boşalt.",
+    "Çəkilərin arasında dur, kürəyini düz saxla və onları ayaqlarınla qaldır.",
+    "Sinəni yuxarıda, çiyinlərini geridə saxla."
+   ],
+   "steps": [
+    "Qarnını sıx və qısa, bərabər addımlarla yeri.",
+    "Çəkilərin yellənməsinə yol vermə.",
+    "Seçdiyin məsafədə dayan, dizlərini bük və çəkiləri yerə qoy."
+   ],
+   "good": "Məsafə və ya vaxtla yeri: 20-40 metr və ya 20-40 saniyə.",
+   "safety": "Duruşun pozulanda çəkiləri yerə qoy. Onları ayağına salma.",
+   "easier": "Daha az çəki və ya daha qısa məsafə seç.",
+   "harder": "Çəkini yalnız bir əlində daşı."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "İki diski hamar tərəfləri bayıra baxmaqla birləşdir.",
+    "Dörd barmağını bir tərəfə, baş barmağını o biri tərəfə qoy.",
+    "Ayaqlarını disklərin altından uzaq saxla."
+   ],
+   "steps": [
+    "Diskləri möhkəm sıx, qaldır və yanında tut.",
+    "Çiynin geridə olmaqla dik dur.",
+    "Əlin sürüşməyə başlamazdan əvvəl onları yerə qoy."
+   ],
+   "good": "Vaxtla tut: 15-30 saniyə.",
+   "safety": "Disklər ayağına düşə bilər, ona görə qapalı ayaqqabı gey.",
+   "easier": "Daha qalın bir disk götür.",
+   "harder": "Daha uzun tut və ya daha çox çəki götür."
+  }
+ }
 }

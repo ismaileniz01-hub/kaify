@@ -60,12 +60,12 @@ type Loader = () => Promise<{ default: FormText }>;
 export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
 /** The live coach is written by hand, the guides were translated by a machine and say so. */
 export const MACHINE_GUIDES = [
-  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl", "pl", "uk", "ro", "fa", "ur", "vi", "sv", "da", "no", "fi", "hr", "bs", "sr", "sl", "cs", "sk", "hu", "el", "bg", "mk",
+  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl", "pl", "uk", "ro", "fa", "ur", "vi", "sv", "da", "no", "fi", "hr", "bs", "sr", "sl", "cs", "sk", "hu", "el", "bg", "mk", "be", "kk", "az", "uz",
 ] as const;
 /** Every screen and voice line of the live coach; the written exercise guides stay English. */
 export const LIVE_TEXT = [
-  "az", "th", "ms", "he", 
-  "lt", "lv", "et", "sq", "be", "is", "af", "mt", "lb", "kk", "uz", "bn", "yo",
+  "th", "ms", "he", 
+  "lt", "lv", "et", "sq", "is", "af", "mt", "lb", "bn", "yo",
 ] as const;
 
 const LOADERS: Partial<Record<LangCode, Loader>> = {

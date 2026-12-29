@@ -683,5 +683,1661 @@
    "cue": "Yengilroq vazn tanlang."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Gilamchada tiz cho‘kib, qo‘llaringizni yelkadan biroz kengroq qo‘ying, barmoqlar oldinga qarasin.",
+    "Bosh, orqa, tos va tizzalar bir chiziq bo‘lguncha qo‘llaringizni oldinga suring.",
+    "Qorin va dumbangizni taranglang. Tos ochiq qolsin, orqaga surilmasin."
+   ],
+   "steps": [
+    "Tirsaklaringizni bukib, ko‘krakni qo‘llar orasiga tushiring, yuqori qo‘llar tanadan taxminan 45-60 daraja ochiq bo‘lsin.",
+    "Ko‘krak polga bir necha santimetr qolganda to‘xtang.",
+    "Polni itarib, ko‘krak va tosni birga ko‘taring."
+   ],
+   "good": "Ko‘krak polga juda yaqin keladi, yuqorida esa qo‘llar to‘g‘rilanadi.",
+   "safety": "Tizza qopqog‘ining o‘ziga emas, undan biroz yuqoridagi yumshoq joyga tayaning.",
+   "easier": "Tik turib, qo‘llaringizni devorga yoki oshxona stoliga qo‘yib bajaring.",
+   "harder": "3-4 soniyada tushing yoki bir nechta oddiy otjimaniyedan boshlang."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Qo‘llaringizni yelkadan biroz kengroq qo‘ying, barmoqlar oldinga qarasin.",
+    "Oyoqlaringizni birga yoki tos kengligida tutib, oyoq uchida turing.",
+    "Bosh, orqa, tos va tovonlar bir chiziq bo‘lishi uchun qorin va dumbangizni taranglang."
+   ],
+   "steps": [
+    "Tirsaklaringizni bukib, ko‘krakni qo‘llar orasiga tushiring, yuqori qo‘llar tanadan taxminan 45-60 daraja ochiq bo‘lsin.",
+    "Ko‘krak polga bir necha santimetr qolganda to‘xtang.",
+    "Polni itarib, butun tana bilan birga ko‘tariling, tirsaklarni keskin to‘g‘rilamang."
+   ],
+   "good": "Ko‘krak polga juda yaqin keladi, yuqorida esa qo‘llar to‘g‘rilanadi.",
+   "safety": "Tirsaklar to‘g‘ri yon tomonga qarasa, yelkalarga ko‘proq yuk tushadi.",
+   "easier": "Qo‘llaringizni skameykaga qo‘ying yoki tizzada bajaring.",
+   "harder": "Sekinroq tushing yoki oyoqlaringizni balandroq qo‘ying."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Qo‘llaringizni yelkadan taxminan bir kaft kengroq qo‘ying, barmoqlar oldinga qarasin.",
+    "Oyoqlaringizni birga yoki tos kengligida tutib, oyoq uchida turing.",
+    "Bosh, orqa, tos va tovonlar bir chiziq bo‘lishi uchun qorin va dumbangizni taranglang."
+   ],
+   "steps": [
+    "Tirsaklaringizni bukib, ko‘krakni qo‘llar orasiga tushiring, yuqori qo‘llar tanadan taxminan 45-60 daraja ochiq bo‘lsin.",
+    "Ko‘krak polga bir necha santimetr qolganda to‘xtang.",
+    "Polni itarib, butun tana bilan birga ko‘tariling, tirsaklarni keskin to‘g‘rilamang."
+   ],
+   "good": "Ko‘krak polga juda yaqin keladi, yuqorida esa qo‘llar to‘g‘rilanadi.",
+   "safety": "Tirsaklar to‘g‘ri yon tomonga qarasa, yelkalarga ko‘proq yuk tushadi.",
+   "easier": "Qo‘llaringizni skameykaga qo‘ying yoki tizzada bajaring.",
+   "harder": "Sekinroq tushing yoki oyoqlaringizni balandroq qo‘ying."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Qo‘llaringizni ko‘krak o‘rtasining ostiga qo‘ying, bosh va ko‘rsatkich barmoqlar bir-biriga tegsin.",
+    "Tanangizni boshdan tovongacha to‘g‘ri tuting.",
+    "Qo‘l bo‘g‘imlaringiz og‘risa, qo‘llaringizni bir necha santimetr uzoqlashtiring."
+   ],
+   "steps": [
+    "Tirsaklarni tanaga yaqin va orqaga qaratib tushing.",
+    "Ko‘krak qo‘llaringizga yaqinlashganda to‘xtang.",
+    "Polni itarib, qo‘llaringizni to‘g‘rilang."
+   ],
+   "good": "Ko‘krak qo‘llarga yaqin keladi, yuqorida esa qo‘llar to‘g‘rilanadi.",
+   "safety": "Qo‘l bo‘g‘imlari yoki tirsaklar og‘risa, qo‘llar yelka ostida turadigan otjimaniyega o‘ting.",
+   "easier": "Tizzada yoki qo‘llaringizni skameykaga qo‘yib bajaring.",
+   "harder": "Pastki holatda 1-2 soniya turing."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Oyoqlaringizni sirg‘almaydigan mustahkam joyga qo‘ying, boshida balandligi 20-40 sm bo‘lsin.",
+    "Qo‘llaringizni yelkadan biroz kengroq qo‘ying.",
+    "Qorin va dumbangizni taranglang, bo‘yningizni uzun tuting."
+   ],
+   "steps": [
+    "Yuqori qo‘llarni tanadan taxminan 45 daraja ochiq tutib tushing.",
+    "Ko‘krak polga yaqinlashganda to‘xtang. Avval yuz emas, ko‘krak tushadi.",
+    "Tanangizni to‘g‘ri tutib, yuqoriga itaring."
+   ],
+   "good": "Pastda ko‘krak polga yaqin, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Oyoqlar qancha baland bo‘lsa, yelkalarga shuncha ko‘p yuk tushadi. Boshingiz aylansa, to‘xtang.",
+   "easier": "Tekis polda otjimaniye qiling.",
+   "harder": "Oyoqlaringizni balandroq qo‘ying yoki yuk solingan ryukzak taqing."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Qo‘llaringizni yelkadan taxminan ikki baravar keng qo‘ying.",
+    "Barmoqlaringizni biroz tashqariga buring.",
+    "Oyoqlarni keng ochib boshlang, muvozanat yaxshilangan sari yaqinlashtiring."
+   ],
+   "steps": [
+    "Og‘irlikni bir qo‘lingizga o‘tkazib, tushish uchun o‘sha tirsakni buking.",
+    "Ikkinchi qo‘lni to‘g‘ri tuting; u faqat tayanch bo‘ladi.",
+    "O‘rtaga qaytib itaring, keyin tomonni almashtiring."
+   ],
+   "good": "Ko‘krak ishlayotgan qo‘lga yaqin keladi, ikkinchi qo‘l to‘g‘ri qoladi.",
+   "safety": "Yelkani asrash uchun ishlayotgan yuqori qo‘lni tanadan 80 darajadan kamroq oching.",
+   "easier": "Avval keng otjimaniyeni o‘zlashtiring yoki qo‘llaringizni skameykaga qo‘ying.",
+   "harder": "To‘g‘ri qo‘lning faqat barmoq uchlariga tayaning."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Chalqancha yoting, tizzalarni buking, oyoq kaftlarini polga to‘liq qo‘ying.",
+    "Gantellarni sonlaringiz yordamida ko‘krak yoniga keltiring.",
+    "Kuraklaringizni orqaga va pastga torting."
+   ],
+   "steps": [
+    "Gantellarni ko‘krak ustiga itaring.",
+    "Yuqori qo‘llarni tanadan taxminan 45 daraja ochiq tutib, ularni tushiring.",
+    "Yuqori qo‘llarning orqasi polga yengil tegsin, yarim soniya kuting va yana itaring."
+   ],
+   "good": "Pastda yuqori qo‘llar polga tegadi, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Tirsaklaringizni polga urmang. Setdan keyin gantellarni ko‘krakka qo‘yib, turish uchun yonboshga ag‘dariling.",
+   "easier": "Yengilroq vazn oling yoki har safar bitta qo‘l bilan itaring.",
+   "harder": "Pastda 2 soniya to‘xtang."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Otjimaniye holatidan oyoqlaringizni qo‘llaringiz tomon yuriting va tosni imkon qadar baland ko‘taring.",
+    "Qo‘llaringizni yelkadan biroz kengroq qo‘ying.",
+    "Og‘irlikni qo‘llaringizga bering. Oyoqlarning orqasi tortilsa, tizzalarni biroz buking."
+   ],
+   "steps": [
+    "Tirsaklarni bukib, boshingizni qo‘llardan biroz oldindagi nuqtaga tushiring.",
+    "Boshingiz polga yaqinlashganda to‘xtang.",
+    "Polni itarib, tosni yana yuqoriga qaytaring."
+   ],
+   "good": "Bosh poldan bir necha santimetr balandda, tos esa doim yuqorida qoladi.",
+   "safety": "Bo‘yningizga og‘irlik bermang. Glaukoma yoki nazoratsiz yuqori qon bosimi bo‘lsa, bosh pastga qaraydigan holatlardan saqlaning.",
+   "easier": "Qo‘llaringizni skameykaga qo‘ying yoki oyoqlaringizni uzoqlashtiring.",
+   "harder": "Oyoqlaringizni stulga qo‘ying."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Qorin bilan yoting, oyoq kaftlari devorga tegib tursin.",
+    "Qo‘llaringizni yelkalaringiz yoniga qo‘ying.",
+    "Oldingizda va ikki yoningizda bo‘sh joy qoldiring."
+   ],
+   "steps": [
+    "Otjimaniye holatiga ko‘tariling, keyin bitta oyog‘ingizni devorga qo‘ying.",
+    "Kichik qadam tashlang: oyoqlar yuqoriga chiqadi, qo‘llar esa devorga yaqinlashadi.",
+    "Orqangizni hali to‘g‘ri tuta oladigan joyda to‘xtang, keyin xuddi shunday kichik qadamlar bilan tushing."
+   ],
+   "good": "Nazoratni yo‘qotmasdan yeta oladigan eng baland nuqta.",
+   "safety": "Bu bosh pastga qaraydigan mashq. Qon bosimi nazoratsiz bo‘lsa, glaukoma, bosh aylanishi yoki yelka og‘rig‘i bo‘lsa, bajarmang.",
+   "easier": "Tanangiz 45 daraja burchakka yetganda to‘xtang.",
+   "harder": "Ko‘krak devordan 5-10 sm qolguncha yaqinlashing va turing."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Bilaklaringizni polga qo‘ying, tirsaklar yelka kengligida bo‘lsin.",
+    "Tana teskari V shaklini hosil qilishi uchun tosni ko‘taring.",
+    "Bo‘yningizni bo‘shashtiring."
+   ],
+   "steps": [
+    "Yelkalar tirsaklardan o‘tguncha tanangizni oldinga suring.",
+    "Iyagingiz qo‘llaringizga yaqinlashganda to‘xtang.",
+    "Bilaklarni polga bosib, tosni orqaga va yuqoriga qaytaring."
+   ],
+   "good": "Oldinda yelkalar tirsaklardan o‘tadi; orqada tana uzun bo‘ladi.",
+   "safety": "Yelkangiz og‘risa, oldinga kamroq suriling.",
+   "easier": "Bilakdagi plankada oldinga-orqaga qisqa siljishlar qiling.",
+   "harder": "Oyoqlaringizni qo‘llaringizga yaqinlashtiring."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Tizzalarni biroz bukib, tik turing.",
+    "Gantellarni sonlaringiz yonida, tirsaklarni biroz bukib tuting.",
+    "Qorningizni taranglang va yelkalarni quloqlardan uzoq tuting."
+   ],
+   "steps": [
+    "Qo‘llaringizni yon tomonga ko‘taring, lekin tanadan taxminan 30 daraja oldinda.",
+    "Harakatni tirsaklar boshlaydi; qo‘llar ular bilan bir balandlikda yoki biroz pastroq bo‘ladi.",
+    "Yelka balandligida to‘xtab, sekin tushiring."
+   ],
+   "good": "Yuqorida qo‘llaringiz taxminan polga parallel.",
+   "safety": "Yuqorida bosh barmoqlarni polga qaratmang. Og‘risa, pastroqda to‘xtang.",
+   "easier": "Bitta qo‘l bilan ishlang, ikkinchisi bilan biror narsani ushlang.",
+   "harder": "Yuqorida 1 soniya to‘xtang."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Oyoqlarni tos kengligida qo‘yib, tik turing.",
+    "Gantellarni sonlaringiz oldida tuting.",
+    "Qorningizni taranglang va tirsaklarni biroz buking."
+   ],
+   "steps": [
+    "Oldingizdagi devorga cho‘zilgandek bitta qo‘lingizni oldinga ko‘taring.",
+    "Yelka balandligida qisqa to‘xtang.",
+    "Sekin tushiring, keyin qo‘lni almashtiring."
+   ],
+   "good": "Yuqorida qo‘lingiz polga parallel.",
+   "safety": "Yelkangizda qisilish sezsangiz, kaftni ichkariga burib, pastroqda to‘xtang.",
+   "easier": "Tirsakni biroz ko‘proq buking yoki yengilroq vazn oling.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "home.superman": {
+   "setup": [
+    "Qorin bilan yoting, qo‘llarni oldinga cho‘zing, kaftlar bir-biriga qarasin.",
+    "Peshonangizni polga yaqin, bo‘yningizni uzun tuting.",
+    "Qorningizni biroz taranglang."
+   ],
+   "steps": [
+    "Qo‘l va oyoqlarni bir vaqtda bir necha santimetr ko‘taring.",
+    "Dumbangizni qisib, 1-3 soniya turing.",
+    "Sekin tushiring."
+   ],
+   "good": "Ko‘krakning yuqori qismi va sonlar poldan biroz ko‘tariladi. Maqsad balandlik emas.",
+   "safety": "Bel og‘rig‘i kuchaysa, to‘xtang. Homiladorlikda qorin bilan yotmang.",
+   "easier": "Qo‘llarni yoningizda tuting yoki bitta qo‘l va qarama-qarshi oyoqni ko‘taring.",
+   "harder": "Qo‘llarni avval yon tomonga, keyin oldinga cho‘zib tuting."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Qorin bilan yoting, peshonangiz polga yaqin bo‘lsin.",
+    "Qo‘llaringizni oldinga cho‘zing.",
+    "Kuraklaringizni yumshoq orqaga va pastga torting."
+   ],
+   "steps": [
+    "Qo‘llaringizni poldan bir necha santimetr ko‘taring.",
+    "Qo‘llarni to‘g‘ri tutib, ular tosga yetguncha keng yoy chizing.",
+    "Polga tegmasdan, xuddi shu yo‘l bilan qayting."
+   ],
+   "good": "Bir chetda qo‘llar bosh oldida, ikkinchi chetda tos yonida bo‘ladi.",
+   "safety": "Yelka ilinib qolsa, yoyni kichraytiring.",
+   "easier": "Peshonangizni sochiqqa qo‘yib, har yarim yoydan keyin polga teging.",
+   "harder": "Har qo‘lingizda kichik suv idishini tuting."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Eshik romi mustahkam va quruq ekanini tekshiring.",
+    "Romning ikki tomonidan ko‘krak balandligida ushlab, oyoqlarni unga yaqin qo‘ying.",
+    "Qo‘llar to‘g‘rilanguncha orqaga og‘ing, tana bir chiziqda bo‘lsin."
+   ],
+   "steps": [
+    "Avval kuraklarni bir-biriga yaqinlashtiring.",
+    "Tirsaklarni orqaga tortib, ko‘krakni romga keltiring.",
+    "Bir soniya to‘xtang, keyin qo‘llar to‘g‘rilanguncha sekin orqaga og‘ing."
+   ],
+   "good": "Ko‘krak romga yaqin keladi; orqada qo‘llar to‘g‘ri.",
+   "safety": "Bo‘shab qolgan rom, shisha eshik yoki sirpanchiq poldan foydalanmang.",
+   "easier": "Tikroq turing.",
+   "harder": "Oyoqlarni oldinga suring yoki bitta qo‘l bilan torting."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Shtangani bel balandligiga o‘rnating va qimirlamasligini tekshiring.",
+    "Uning ostiga yotib, yelkadan biroz kengroq ushlang.",
+    "Tovonlarni polga qo‘ying, dumbani qisib, tanani to‘g‘rilang."
+   ],
+   "steps": [
+    "Kuraklarni orqaga tortishdan boshlang.",
+    "Ko‘krakning pastki qismini shtangaga torting, yuqori qo‘llar tanadan taxminan 45 daraja ochiq bo‘lsin.",
+    "Yuqorida qisqa to‘xtang, keyin qo‘llar to‘g‘rilanguncha tushing."
+   ],
+   "good": "Ko‘krak shtangaga tegadi yoki unga juda yaqin keladi.",
+   "safety": "Uyda stoldan foydalansangiz, u ag‘darilmasligiga ishonch hosil qiling.",
+   "easier": "Shtangani balandroq o‘rnating yoki tizzalarni buking.",
+   "harder": "Oyoqlaringizni skameykaga qo‘ying."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Qorin bilan yoting, qo‘llarni oldinga cho‘zing.",
+    "Qorningizni biroz ichga torting.",
+    "Peshonangizni polga yaqin tuting."
+   ],
+   "steps": [
+    "Ko‘krakni bir necha santimetr ko‘taring.",
+    "Qo‘llarni yoy bo‘ylab yon tomonga va pastga, tosgacha olib boring.",
+    "Tirsaklarni bukib, qo‘llarni tanaga yaqin tuting va yana oldinga cho‘zing."
+   ],
+   "good": "Oldinda qo‘llar to‘liq cho‘zilgan, orqada tosga yetadi.",
+   "safety": "Yelka yoki orqangiz og‘risa, ko‘krakni polda qoldiring.",
+   "easier": "Har safar bitta qo‘lni harakatlantiring.",
+   "harder": "Har bir chekka holatda 2 soniya turing."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Oyoqlarni taxminan yelka kengligida qo‘ying, uchlari biroz tashqariga qarasin.",
+    "Muvozanat uchun qo‘llaringizni oldinga cho‘zing.",
+    "Qorningizni taranglang va oldinga qarang."
+   ],
+   "steps": [
+    "Tos va tizzalarni birga bukib, oyoqlaringiz orasiga o‘tiring. Tizzalar oyoq uchlari yo‘nalishida yuradi.",
+    "Tovonlar polda, orqa to‘g‘ri qolguncha tushing.",
+    "Polni butun oyoq kafti bilan itaring. Ko‘krak va tos birga ko‘tariladi."
+   ],
+   "good": "Sonlar polga deyarli parallel yoki tovonni ko‘tarmasdan, belni bukmasdan tusha oladigan chuqurlikda.",
+   "safety": "Tizzalar og‘risa, kamroq tushing va sekinroq harakat qiling.",
+   "easier": "Stulga o‘tirib, yana turing.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Orqangizni devorga tirang, oyoqlar devordan taxminan yarim metr oldinda bo‘lsin.",
+    "Oyoqlarni tos kengligida qo‘ying.",
+    "Orqa va boshingizni devorda tuting."
+   ],
+   "steps": [
+    "Devor bo‘ylab pastga sirpaning.",
+    "Tizzalar taxminan 90 darajada, to‘piqlarning aynan ustida bo‘lganda to‘xtang.",
+    "Tovonlarni pastda, qo‘llarni sonlardan uzoq tuting va shu holatda turing."
+   ],
+   "good": "Sonlar polga parallel. 20-30 soniyadan boshlang.",
+   "safety": "Nafasni ushlash qon bosimini oshiradi, shuning uchun nafas olishda davom eting. Tizzalar og‘risa, balandroq turing.",
+   "easier": "Balandroq holatda turing, tizzalar 110-120 daraja bo‘lsin.",
+   "harder": "Uzoqroq turing yoki sonlarga yuk qo‘ying."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Oyoqlarni tos va yelka kengligi orasida qo‘yib turing.",
+    "Poyabzal kiying va sirpanchiq bo‘lmagan polda mashq qiling.",
+    "Ko‘krakni baland, qorinni tarang tuting."
+   ],
+   "steps": [
+    "Tosni orqaga surib, yarim o‘tirishgacha yoki biroz chuqurroq tushing.",
+    "Tos, tizza va to‘piqlarni birga to‘g‘rilab sakrang.",
+    "Oyoq kaftining o‘rtasiga yumshoq tushing, zarbani yutish uchun tizzalarni bukib, tosni orqaga suring."
+   ],
+   "good": "Har bir qo‘nish sokin va muvozanatli, ikki oyoq polga birga tegadi.",
+   "safety": "Qo‘nish yomonlashsa, setni tugating. Tizza yoki to‘piq og‘risa yoxud homiladorlikda sakramasdan o‘tirib turing.",
+   "easier": "Sakramasdan tez ko‘tariling.",
+   "harder": "Balandroq sakrang, lekin faqat qo‘nish toza bo‘lguncha."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Oyoqlarni tos kengligida qo‘yib turing.",
+    "Ko‘krakni baland, tosni oldinga qaratib tuting.",
+    "Kerak bo‘lsa, biror narsani yengil ushlang."
+   ],
+   "steps": [
+    "Tosni burmasdan, bitta oyoqni orqaga va biroz chalishtirib qo‘ying.",
+    "Og‘irlikning ko‘p qismini oldingi oyoqda tutib, to‘g‘ri pastga tushing.",
+    "Qaytish uchun oldingi tovon bilan itaring."
+   ],
+   "good": "Oldingi son polga deyarli parallel, orqadagi tizza esa polga yaqin.",
+   "safety": "Tizza yoki tos og‘risa, oddiy orqaga qadam tashlash yaxshiroq tanlov.",
+   "easier": "Kamroq chalishtiring va kamroq tushing.",
+   "harder": "Gantel tuting."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Oyoqlarni tos kengligida qo‘yib turing, uchlari oldinga qarasin.",
+    "Ko‘krakni baland tuting.",
+    "Yon tomonlaringizda yetarli joy qoldiring."
+   ],
+   "steps": [
+    "Bir tomonga keng qadam tashlang.",
+    "Tosni orqaga surib, o‘sha tizzani buking, ikkinchi oyoq to‘g‘ri qolsin.",
+    "Qadam tashlagan oyoq bilan itarib, o‘rtaga qayting."
+   ],
+   "good": "Ishlayotgan oyoqning boldiri deyarli tik, ikkala tovon ham polda.",
+   "safety": "Sonning ichki tomoni tortilsa, kichikroq qadam tashlang.",
+   "easier": "Kamroq tushing yoki tayanchni ushlang.",
+   "harder": "Ko‘krak oldida yuk tuting."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Tizzalarni bukib, chalqancha yoting.",
+    "Oyoqlarni tos kengligida, tovonlarni dumbaga yaqin qo‘ying.",
+    "Qorinni biroz taranglab, belni polga yaqinlashtiring."
+   ],
+   "steps": [
+    "Tovonlar bilan itarib, tosni ko‘taring.",
+    "Yelka, tos va tizzalar bir chiziq bo‘lganda to‘xtang.",
+    "Dumbani 1-2 soniya qisib, sekin tushiring."
+   ],
+   "good": "Yelka, tos va tizzalar bir chiziqda. Balandroq ko‘tarilish faqat belga yuk beradi.",
+   "safety": "Sonning orqasi tortishsa, tovonlarni dumbaga biroz yaqinlashtiring.",
+   "easier": "Harakatni qisqartiring.",
+   "harder": "Bitta oyoq bilan bajaring yoki tosga yuk qo‘ying."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sirg‘almaydigan mustahkam skameyka chetiga o‘tiring, qo‘llar tos yonida bo‘lsin.",
+    "Tizzalarni bukib, oyoqlarni polga to‘liq qo‘ying va tosni skameykaning aynan oldiga olib chiqing.",
+    "Yelkalarni quloqlardan uzoq tuting."
+   ],
+   "steps": [
+    "Tirsaklarni orqaga bukib, orqani skameykaga yaqin tushiring.",
+    "Yelkalar cho‘zilishidan oldin, tirsak burchagi ko‘pi bilan 90 daraja bo‘lganda to‘xtang.",
+    "Qo‘llaringiz bilan pastga bosib, ularni to‘g‘rilang."
+   ],
+   "good": "Tirsaklar ko‘pi bilan 90 darajagacha bukiladi. Yelkadagi cho‘zilish hissi chegaradir.",
+   "safety": "Bu mashq yelkani harakatining oxirigacha olib boradi. Yelkangiz og‘risa yoki avval chiqqan bo‘lsa, bajarmang; olmos otjimaniye xavfsizroq.",
+   "easier": "Olmos otjimaniyeni tizzada bajaring.",
+   "harder": "Chuqurroq tushmang. Olmos otjimaniyega yoki qo‘shpoyadagi otjimaniyega o‘ting."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Sirg‘alib ketmasligi uchun stulni devorga tirab qo‘ying.",
+    "Qo‘llaringizni o‘rindiq chetiga yelka kengligida qo‘ying.",
+    "Oyoqlarni orqaga olib, tanani to‘g‘rilang."
+   ],
+   "steps": [
+    "Tirsaklarni tanaga yaqin tutib tushing.",
+    "Ko‘krak stulga yaqinlashganda to‘xtang.",
+    "Itarib, qo‘llarni to‘g‘rilang."
+   ],
+   "good": "Ko‘krak o‘rindiqqa juda yaqin.",
+   "safety": "G‘ildirakli, yig‘iladigan yoki juda yengil stuldan foydalanmang.",
+   "easier": "Oshxona stoli yoki devor kabi balandroq joydan foydalaning.",
+   "harder": "Pastroq joydan yoki poldan foydalaning."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Tik turib, gantellarni ikki yoningizda tuting.",
+    "Tirsaklarni tana yonida tuting.",
+    "Qo‘l bo‘g‘imlarini to‘g‘ri, qorinni tarang tuting."
+   ],
+   "steps": [
+    "Tirsaklarni qimirlatmasdan, kaftlarni yuqoriga burib, gantellarni bukib ko‘taring.",
+    "Bilaklar deyarli tik bo‘lganda qisqa qising.",
+    "Qo‘llar to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida gantellar yelkalar oldida.",
+   "safety": "Qo‘l bo‘g‘imlari og‘risa, kaftlarni bir-biriga qaratib tuting.",
+   "easier": "O‘tirib yoki har safar bitta qo‘l bilan bajaring.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Kaftlarni tanaga qaratib, tik turing.",
+    "Tirsaklarni tana yonida tuting.",
+    "Yelkalarni past va orqada tuting."
+   ],
+   "steps": [
+    "Kaftlarni burmasdan, gantellarni yelkalar oldiga ko‘taring.",
+    "Qisqa to‘xtang.",
+    "Qo‘llar to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida gantellar yelkalar oldida.",
+   "easier": "Har safar bitta qo‘l bilan ishlang.",
+   "harder": "Yuqorida 1 soniya to‘xtang."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Chalqancha yotib, belni polga bosing.",
+    "Tizzalarni 90 darajaga ko‘taring.",
+    "Barmoq uchlarini bosh yoniga qo‘ying, lekin boshni tortmang."
+   ],
+   "steps": [
+    "Bitta tizzani ko‘krakka torting, ikkinchi oyoq to‘g‘rilansin.",
+    "Yuqori tanani burib, qarama-qarshi yelkani tizzaga yaqinlashtiring.",
+    "1 soniya to‘xtang va tomonni sekin almashtiring."
+   ],
+   "good": "Kurak poldan ko‘tariladi, ikkinchi oyoq to‘g‘ri.",
+   "safety": "Bel poldan ko‘tarilsa, oyoqni balandroq to‘g‘rilang.",
+   "easier": "Takrorlar orasida oyoq uchlarini polga tekkizing.",
+   "harder": "Oyoqni polga yaqinroq to‘g‘rilang."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Qo‘llarni yoningizga qo‘yib, chalqancha yoting.",
+    "Belni polga bosing.",
+    "Oyoqlarni birga tutib, tizzalarni biroz buking."
+   ],
+   "steps": [
+    "Oyoqlarni to‘g‘ri yuqoriga qaraguncha ko‘taring.",
+    "Belni polda tutib, oyoqlarni sekin tushiring.",
+    "Bel ko‘tarila boshlashidan oldin to‘xtang, keyin oyoqlarni yana ko‘taring."
+   ],
+   "good": "Eng past nuqta bel ko‘tarilishidan sal oldin. Oyoqlar polga tegishi shart emas.",
+   "safety": "Bel og‘rig‘i bo‘lsa, tizzalarni bukib bajaring.",
+   "easier": "Tizzalarni 90 darajaga buking yoki har safar bitta oyoq bilan ishlang.",
+   "harder": "Pastroq tushirib, pastda 1 soniya to‘xtang."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Chalqancha yotib, belni polga bosing.",
+    "Qo‘llaringizni yoningizga qo‘ying.",
+    "Ikkala oyoqni poldan 15-30 sm ko‘taring."
+   ],
+   "steps": [
+    "Oyoqlarni to‘g‘ri tutib, navbat bilan kichik zarbalar bering.",
+    "Har bir zarbada belni polda tuting.",
+    "Bel ko‘tarila boshlasa, oyoqlarni balandroq ko‘taring yoki setni tugating."
+   ],
+   "good": "Vaqt yoki zarbalar soni bo‘yicha ishlang. Bel ko‘tarilganda set tugaydi.",
+   "safety": "Bel og‘rig‘i bo‘lsa, oyoqlarni balandroq tuting.",
+   "easier": "Tizzalarni buking yoki oyoqlarni 45 darajaga ko‘taring.",
+   "harder": "Oyoqlarni polga yaqinroq tuting."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Otjimaniye holatini oling, yelkalar qo‘l bo‘g‘imlari ustida bo‘lsin.",
+    "Qorinni taranglab, tosni yelka balandligida tuting.",
+    "Polni qo‘llaringiz bilan itaring."
+   ],
+   "steps": [
+    "Bitta tizzani ko‘krakka torting.",
+    "Oyoqni almashtirib, ikkinchi tizzani torting.",
+    "Faqat tos qimirlamay turgandagina tezlashing."
+   ],
+   "good": "Tizza ko‘krak ostiga keladi, tos esa bir xil balandlikda qoladi.",
+   "safety": "Qo‘l bo‘g‘imlari og‘risa, qo‘llarni skameykaga qo‘ying.",
+   "easier": "Sekin qadam tashlang yoki qo‘llarni balandroq qo‘ying.",
+   "harder": "Tizzani qarama-qarshi tirsakka torting."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Otjimaniye yoki bilakdagi planka holatini oling.",
+    "Yelkalarni qo‘llar yoki tirsaklar ustida tuting.",
+    "Oyoqlarni birlashtirib, qorin va dumbani taranglang."
+   ],
+   "steps": [
+    "Sakrab oyoqlarni yelkadan biroz kengroq oching.",
+    "Yumshoq sakrab, yana birlashtiring.",
+    "Tos va yelkalarni qimirlatmang."
+   ],
+   "good": "Oyoqlar ochilib-yopiladi, tos esa qimirlamaydi.",
+   "safety": "Sakrash zarbasidan saqlanish uchun oyoqlarni bittadan chetga qo‘ying.",
+   "easier": "Sakrash o‘rniga oyoqlarni tashqariga va ichkariga qadamlab qo‘ying.",
+   "harder": "Bilakdagi plankada bajaring."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Ko‘zlaringiz shtanga ostida bo‘ladigan qilib skameykaga yoting, oyoqlar polda mustahkam tursin.",
+    "Shtangani yelkadan biroz kengroq ushlang, bosh barmoqlar uni o‘rab tursin. Pastda bilaklar tik bo‘lishi kerak.",
+    "Kuraklarni orqaga va pastga tortib, tosni skameykada tuting."
+   ],
+   "steps": [
+    "Shtangani ustundan olib, yelkalar ustida tuting.",
+    "Uni ko‘krakning pastki qismiga tushiring, yuqori qo‘llar tanadan taxminan 45-70 daraja ochiq bo‘lsin.",
+    "Ko‘krakka yengil tekkizib, sakratmasdan yuqoriga va biroz orqaga itaring."
+   ],
+   "good": "Shtanga ko‘krakka yengil tegadi, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Xavfsizlik tayanchlarini ko‘krak balandligiga o‘rnating yoki sherik bilan mashq qiling. Yelkalar og‘risa, torroq ushlang.",
+   "easier": "Gantellar yoki ko‘krak pressi trenajyoridan foydalaning.",
+   "harder": "Ko‘krakda 1 soniya to‘xtang."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Gantellarni tizzalarga qo‘yib, tekis skameyka chetiga o‘tiring.",
+    "Orqaga yotib, gantellarni tizzalar yordamida ko‘taring.",
+    "Kuraklarni orqaga va pastga tortib, tosni skameykada tuting."
+   ],
+   "steps": [
+    "Gantellarni ko‘krak ustiga itaring.",
+    "Ularni ko‘krak yoniga tushiring, yuqori qo‘llar tanadan taxminan 45 daraja ochiq, bilaklar tik bo‘lsin.",
+    "Ko‘krakda cho‘zilish sezganda to‘xtang, keyin itaring."
+   ],
+   "good": "Pastda gantellar ko‘krak balandligida, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Setdan keyin gantellarni tizzalarga qo‘yib, o‘tiring. Ularni yon tomonga tashlamang.",
+   "easier": "Yengilroq vazn oling yoki har safar bitta qo‘l bilan ishlang.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Skameykani 30-45 darajaga o‘rnating.",
+    "Shtangani yelkadan biroz kengroq ushlab, kuraklarni skameykaga bosing.",
+    "Oyoqlar polda, tos skameykada qolsin."
+   ],
+   "steps": [
+    "Shtangani ko‘krakning yuqori qismi ustiga keltiring.",
+    "Uni o‘mrov suyaklaridan sal pastga tushiring, bilaklar tik bo‘lsin.",
+    "Xuddi shu yo‘l bilan yuqoriga itaring."
+   ],
+   "good": "Shtanga ko‘krakning yuqori qismiga tegadi yoki juda yaqin keladi.",
+   "safety": "Xavfsizlik tayanchlaridan foydalaning yoki sherik bilan mashq qiling.",
+   "easier": "Gantellardan yoki skameykaning pastroq burchagidan foydalaning.",
+   "harder": "Pastda 1 soniya to‘xtang."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Skameykani 30-45 darajaga o‘rnating.",
+    "Gantellarni tizzalarga qo‘ying va orqaga yotayotganda tizzalar bilan ko‘tarishga yordam bering.",
+    "Kuraklaringizni orqaga va pastga torting."
+   ],
+   "steps": [
+    "Gantellarni ko‘krakning yuqori qismi ustiga itaring.",
+    "Ularni ko‘krak yoniga tushiring, yuqori qo‘llar tanadan taxminan 45 daraja ochiq, bilaklar tik bo‘lsin.",
+    "Ko‘krakda cho‘zilish sezganda to‘xtang, keyin itaring."
+   ],
+   "good": "Gantellar ko‘krakning yuqori qismi balandligida, o‘sha yerda cho‘zilish seziladi.",
+   "safety": "Setdan keyin gantellarni tizzalarga qo‘yib, o‘tiring. Ularni yon tomonga tashlamang.",
+   "easier": "Yengilroq vazn oling yoki har safar bitta qo‘l bilan ishlang.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Oyoqlarni yostiqchalar ostiga mahkam o‘rnashtiring.",
+    "Shtangani yelkadan biroz kengroq ushlab, kuraklarni orqaga torting.",
+    "Shtangani sherik yordamida ustundan oling."
+   ],
+   "steps": [
+    "Shtangani nazorat bilan ko‘krakning pastki qismiga tushiring.",
+    "Ko‘krakka yengil tekkanda to‘xtang.",
+    "Yelkalar ustiga yetguncha yuqoriga itaring."
+   ],
+   "good": "Shtanga ko‘krakning pastki qismiga tegadi.",
+   "safety": "Shtanga qo‘ldan chiqsa, bo‘yin tomon dumalaydi, shuning uchun buni hech qachon sheriksiz qilmang. Qon bosimi yuqori bo‘lsa yoki glaukoma bo‘lsa, bosh pastga qaraydigan holatlardan saqlaning.",
+   "easier": "Gantellar yoki ko‘krak pressi trenajyoridan foydalaning.",
+   "harder": "Shtangani 3-4 soniyada tushiring."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Chalqancha yoting, oyoqlar polda, kuraklar skameykaga bosilgan bo‘lsin.",
+    "Yengil gantellarni ko‘krak ustida tuting, kaftlar bir-biriga qarasin.",
+    "Tirsaklarni biroz bukib, shu burchakni saqlang."
+   ],
+   "steps": [
+    "Qo‘llarni keng yoy bilan yon tomonga oching.",
+    "Qo‘llar ko‘krak balandligiga yetganda to‘xtang.",
+    "Daraxtni quchoqlagandek, xuddi shu yoy bilan qaytaring."
+   ],
+   "good": "Pastda qo‘llar ko‘krak yoki yelka balandligida bo‘ladi. Undan pastga tushmang.",
+   "safety": "Bu yerda hech qachon og‘ir vazn olmang. Yelkada keskin tortilish sezsangiz, harakatni qisqartiring.",
+   "easier": "Pek-dek trenajyoridan yoki blokdan foydalaning.",
+   "harder": "Pastda 1 soniya to‘xtang."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Bloklarni yelka balandligiga yoki biroz yuqoriga o‘rnating.",
+    "Bitta oyoqni oldinga qo‘yib qadam tashlang va biroz oldinga egiling.",
+    "Ko‘krakni baland, tirsaklarni biroz bukilgan holda tuting."
+   ],
+   "steps": [
+    "Qo‘llarni keng yoy bilan oldingizda birlashtiring.",
+    "Ko‘krakni 1 soniya qising.",
+    "Qo‘llar yelka balandligiga yetguncha sekin oching."
+   ],
+   "good": "Oldinda qo‘llar uchrashadi; orqada qo‘llar yelka balandligida.",
+   "safety": "Troslar sizni orqaga tortsa, vazn juda og‘ir.",
+   "easier": "Yengilroq vazn oling yoki o‘tiring.",
+   "harder": "Oldinda 2 soniya turing."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Bloklarni ko‘krakning pasti uchun balandga, o‘rtasi uchun yelka balandligiga, yuqorisi uchun pastga o‘rnating.",
+    "O‘rtada turib, oldinga qadam tashlang va tosdan biroz egiling.",
+    "Yelkalarni pastda, tirsaklarni biroz bukilgan holda tuting."
+   ],
+   "steps": [
+    "Qo‘llarni tana oldida birlashtiring.",
+    "Qulay bo‘lsa, qo‘l bo‘g‘imlarini biroz chalishtirib, ko‘krakni qising.",
+    "Qo‘llar tana chizig‘iga yetguncha sekin oching."
+   ],
+   "good": "Qo‘llar oldinda uchrashadi yoki biroz chalishadi.",
+   "safety": "Yelkaning oldi og‘risa, qo‘llarni chalishtirmang.",
+   "easier": "Har safar bitta qo‘l bilan ishlang.",
+   "harder": "Chalishgan holatda 2 soniya turing."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "O‘rindiqni tutqichlar ko‘krak o‘rtasi balandligida bo‘ladigan qilib sozlang.",
+    "Orqa va kuraklarni suyanchiqqa bosib, oyoqlarni polga qo‘ying.",
+    "Qo‘l bo‘g‘imlarini bilaklar bilan bir chiziqda tuting."
+   ],
+   "steps": [
+    "Tutqichlarni oldinga itaring.",
+    "Qo‘llar to‘g‘ri bo‘lganda qisqa to‘xtang, tirsaklarni keskin to‘g‘rilamang.",
+    "Ko‘krakda cho‘zilish sezguncha sekin qayting. Yuklarni taqillatmang."
+   ],
+   "good": "Orqada tutqichlar ko‘krakka yaqin; oldinda qo‘llar to‘g‘ri.",
+   "safety": "Tutqichlar ko‘krakdan ancha orqadan boshlansa, boshlang‘ich holatni oldinga suring.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Bitta qo‘l bilan itaring yoki 4 soniyada qayting."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "O‘rindiqni qo‘llar ko‘krak va yelka balandligi orasida bo‘ladigan qilib sozlang.",
+    "Orqani suyanchiqqa bosing.",
+    "Tirsaklarni biroz bukib, shu burchakni saqlang."
+   ],
+   "steps": [
+    "Trenajyor richaglarini oldingizda birlashtiring.",
+    "Ko‘krakni 1 soniya qising.",
+    "Ko‘krakda yoqimli cho‘zilish sezguncha sekin oching."
+   ],
+   "good": "Oldinda tutqichlar uchrashadi; orqada qo‘llar tanadan salgina o‘tadi.",
+   "safety": "Yelkalarni majburan orqaga tortmaydigan boshlang‘ich holatni tanlang.",
+   "easier": "Kamroq oching.",
+   "harder": "Oldinda 2 soniya turing."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Oyoqlarni tos kengligida qo‘yib turing, shtanga oyoq kaftlari o‘rtasining ustida bo‘lsin.",
+    "Tosdan egilib, shtangani oyoqlarning aynan tashqarisidan ushlang.",
+    "Boldirlaringizni shtangaga tekkizib, ko‘krakni ko‘taring va orqani to‘g‘rilang. Yelkalar shtangadan biroz oldinda."
+   ],
+   "steps": [
+    "Chuqur nafas oling, qorinni taranglang va qo‘llarni shtangaga tarang torting.",
+    "Polni oyoqlaringiz bilan itaring. Ko‘krak va tos birga ko‘tariladi, shtanga oyoqlarga yaqin qoladi.",
+    "Oxirida tik turing, keyin tosni orqaga surib, shtangani xuddi shu yo‘l bilan tushiring."
+   ],
+   "good": "Yuqorida tos va tizzalar to‘g‘ri, orqaga og‘masdan tik turasiz.",
+   "safety": "Orqa bukila boshlasa, setni tugating. Disk churrasi yoki bel og‘rig‘i bo‘lsa, avval mutaxassisga boring. Shtangani bir kaft yuqoriga, biri pastga qaragan holda ushlash kafti yuqoriga qaragan qo‘lning biseps payini zo‘riqtirishi mumkin.",
+   "easier": "Shtangani tagliklarga qo‘ying yoki trep-shtangadan foydalaning.",
+   "harder": "Vaznni kichik qadamlar bilan oshiring."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Turnikni yelkadan biroz kengroq ushlang, kaftlar tashqariga qarasin.",
+    "Qo‘llarni to‘g‘ri tutib osiling va qorinni taranglang.",
+    "Avval yelkalarni pastga, quloqlardan uzoqqa torting."
+   ],
+   "steps": [
+    "Ko‘tarilish uchun tirsaklarni qovurg‘alar tomon pastga torting.",
+    "Iyak turnikka yetganda qisqa to‘xtang.",
+    "Qo‘llar to‘g‘rilanguncha 2-3 soniyada tushing."
+   ],
+   "good": "Yuqorida iyak turnik balandligida, pastda qo‘llar to‘g‘ri.",
+   "safety": "Turnikdan sakramang; zinapoyadan foydalaning.",
+   "easier": "Rezina lenta, yordamchi trenajyordan foydalaning yoki faqat sekin tushishni bajaring.",
+   "harder": "Belingizga yuk osing."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Trenajyorda yordamni tanlang. Ko‘proq vazn ko‘proq yordam degani.",
+    "Tutqichlarni yelkadan biroz kengroq ushlab, tizzalarni yostiqchaga birin-ketin qo‘ying.",
+    "Qo‘llarni to‘g‘ri tutib osiling va qorinni taranglang."
+   ],
+   "steps": [
+    "Ko‘tarilish uchun tirsaklarni qovurg‘alar tomon pastga torting.",
+    "Iyak turnikka yetganda qisqa to‘xtang.",
+    "Qo‘llar to‘g‘rilanguncha 2-3 soniyada tushing."
+   ],
+   "good": "Yuqorida iyak turnik balandligida, pastda qo‘llar to‘g‘ri.",
+   "safety": "Tizzalarni bittadan tushiring va oyog‘ingiz zinaga tekkuncha ushlab turing. Yostiqcha yuqoriga otilib chiqadi.",
+   "easier": "Ko‘proq yordam qo‘ying yoki qalinroq rezina lenta oling.",
+   "harder": "Har bir-ikki haftada yordamni biroz kamaytiring."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Yostiqchani sonlarni mahkam ushlab turadigan qilib sozlang.",
+    "Tutqichni yelkadan biroz kengroq ushlang.",
+    "Ko‘krakni baland tutib, ko‘pi bilan 20-30 daraja orqaga og‘ing."
+   ],
+   "steps": [
+    "Avval yelkalarni pastga torting.",
+    "Tirsaklarni pastga va tanaga torting, tutqichni ko‘krakning yuqori qismiga keltiring.",
+    "Tirsaklar pastga emas, orqaga keta boshlaganda to‘xtang, keyin tutqichni sekin yuqoriga qo‘yib yuboring."
+   ],
+   "good": "Tutqich ko‘krakning yuqori qismiga yaqin keladi, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Tutqichni bo‘yin orqasiga tortmang. Buning isbotlangan foydasi yo‘q, yelka va bo‘yinni zo‘riqtiradi.",
+   "easier": "Torroq ushlang yoki kaftlarni bir-biriga qaratib ushlang.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Tutqichni yelkadan biroz kengroq ushlang.",
+    "Tizzalarni biroz bukib, yuqori tana 45 daraja bilan polga deyarli parallel oralig‘ida bo‘lguncha tosni orqaga suring.",
+    "Orqani to‘g‘ri tutib, qo‘llarni osiltirib qo‘ying."
+   ],
+   "steps": [
+    "Tirsaklarni orqaga tortib, shtangani kindik tomon keltiring.",
+    "Kuraklarni 1 soniya bir-biriga qising.",
+    "Yuqori tana burchagini o‘zgartirmasdan, shtangani sekin tushiring."
+   ],
+   "good": "Shtanga kindikka yaqin keladi, pastda qo‘llar to‘g‘ri.",
+   "safety": "Bel charchaganda yuqori tana ko‘tarila boshlaydi. Setni shu yerda tugating.",
+   "easier": "Ko‘krak tayanchli tortish yoki bitta qo‘lda gantel tortishni bajaring.",
+   "harder": "Har bir takrorni shtanga polda turganda boshlang."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Keng tutqichni yelkadan biroz kengroq ushlang.",
+    "Tizzalarni biroz bukib, tik o‘tiring.",
+    "Ko‘krakni ko‘tarib, yelkalarni pastga torting."
+   ],
+   "steps": [
+    "Tirsaklarni tashqariga va orqaga tortib, tutqichni ko‘krakning pastki qismiga keltiring.",
+    "Kuraklarni 1 soniya bir-biriga qising.",
+    "Orqani bukmasdan, qo‘llar to‘g‘rilanguncha sekin qo‘yib yuboring."
+   ],
+   "good": "Tirsaklar tana chizig‘ida yoki biroz orqada.",
+   "easier": "Ko‘krak tayanchli trenajyordan foydalaning.",
+   "harder": "Orqada 2 soniya turing."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Oyoqlarni platformaga qo‘yib, tizzalarni biroz buking.",
+    "Tutqichni olib, tik o‘tiring.",
+    "Ko‘krakni ko‘tarib, qorinni taranglang."
+   ],
+   "steps": [
+    "Avval kuraklarni orqaga torting.",
+    "Tirsaklarni tanaga yaqin tutib, tutqichni kindikka torting.",
+    "1 soniya qisib, qo‘llar to‘g‘rilanguncha sekin qo‘yib yuboring."
+   ],
+   "good": "Tirsaklar tanadan biroz orqada; oldinda qo‘llar to‘g‘ri.",
+   "safety": "Vaznni olayotganda yoki qo‘yayotganda orqani bukmang.",
+   "easier": "Ko‘krak tayanchli tortishni bajaring.",
+   "harder": "4 soniyada qayting."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Yostiqchani yuqori cheti ko‘krakning yuqori qismida bo‘ladigan qilib sozlang.",
+    "Oyoqlarni mahkam qo‘yib, ko‘krakni yostiqchaga tirang.",
+    "Qo‘llarni to‘g‘rilab, tutqichlarni ushlang."
+   ],
+   "steps": [
+    "Tirsaklarni orqaga tortib, vaznni tanaga keltiring.",
+    "Kuraklarni 1 soniya bir-biriga qising.",
+    "Qo‘llar to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Yuqorida tirsaklar tanadan o‘tadi, pastda qo‘llar to‘g‘ri.",
+   "safety": "Ko‘krak tayanchi bo‘lmasa, orqani to‘g‘ri tuting va u charchaganda to‘xtang.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Yuqorida 2 soniya turing."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Bitta qo‘lni yelka ostiga, bitta tizzani tos ostiga skameykaga qo‘ying.",
+    "Orqani to‘g‘rilab, bo‘yinni uzun tuting.",
+    "Gantelni ikkinchi qo‘lga olib, qo‘lni to‘g‘rilang."
+   ],
+   "steps": [
+    "Tirsakni tos tomon orqaga torting.",
+    "Tanani burmasdan yeta oladigan eng baland nuqtada qisqa to‘xtang.",
+    "Yelkani tushirib yubormasdan, qo‘l to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Yuqorida tirsak tanadan o‘tadi, pastda qo‘l to‘g‘ri.",
+   "safety": "Gantelni poldan bukilgan orqa bilan olmang; tizzalarni buking.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Pastda cho‘zilgan holatda 1 soniya turing."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Blokni tepaga o‘rnatib, to‘g‘ri tutqich yoki arqon ulang.",
+    "Bir-ikki qadam orqaga chekinib, tosdan oldinga egiling va tizzalarni biroz buking.",
+    "Tirsaklarni biroz bukib, qo‘llarni to‘g‘rilang va shu burchakni saqlang."
+   ],
+   "steps": [
+    "Tutqichni keng yoy bilan sonlargacha tushiring.",
+    "Orqaning yon mushaklarini 1 soniya qising.",
+    "Qo‘llar bosh balandligiga yetguncha sekin ko‘tarilsin."
+   ],
+   "good": "Pastda qo‘llar sonlarda, yuqorida quloq balandligida.",
+   "easier": "Tikroq turib, qisqaroq harakat qiling.",
+   "harder": "Yuqorida cho‘zilgan holatda 1 soniya turing."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Shtangani ustunda ko‘krakning yuqori qismi balandligiga o‘rnatib, yelkadan biroz kengroq ushlang.",
+    "Shtangani ko‘krakning yuqori qismiga qo‘ying, tirsaklar undan biroz oldinda bo‘lsin.",
+    "Dumba va qorinni taranglang."
+   ],
+   "steps": [
+    "Boshni biroz orqaga olib, shtangani yuzga yaqin, to‘g‘ri yuqoriga itaring.",
+    "Shtanga peshonadan o‘tganda boshni qo‘llar orasiga qaytaring.",
+    "Yuqorida qisqa to‘xtab, shtangani xuddi shu yo‘l bilan ko‘krakning yuqori qismiga tushiring."
+   ],
+   "good": "Yuqorida shtanga, yelkalar, tos va oyoq kaftlarining o‘rtasi bir chiziqda.",
+   "safety": "Belni egmasdan qo‘llarni bosh ustiga ko‘tara olmasangiz, o‘tirib yoki gantellar bilan boshlang.",
+   "easier": "O‘tirib gantel pressini bajaring.",
+   "harder": "Pastda 1 soniya to‘xtang."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Skameykani 75-85 darajaga o‘rnating.",
+    "Tos va orqani suyanchiqqa bosib, oyoqlarni polga qo‘ying.",
+    "Gantellarni yelka balandligiga ko‘taring, tirsaklar tanadan biroz oldinda bo‘lsin."
+   ],
+   "steps": [
+    "Gantellarni yuqoriga va biroz ichkariga itaring.",
+    "Qo‘llar to‘g‘ri bo‘lganda qisqa to‘xtang, gantellarni bir-biriga urmang.",
+    "Gantellar quloq va yelka balandligi orasiga yetguncha sekin tushiring."
+   ],
+   "good": "Pastda gantellar quloq va yelka balandligi orasida, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Gantellarni boshlang‘ich holatga ko‘tarishda tizzalar bilan yordam bering.",
+   "easier": "Har safar bitta qo‘l bilan yoki trenajyorda ishlang.",
+   "harder": "Pastda 1 soniya to‘xtang."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Yuqori tana polga deyarli parallel bo‘lguncha tosdan oldinga egiling yoki ko‘krakni qiya skameykaga tirang.",
+    "Yengil gantellarni kaftlarni bir-biriga qaratib tuting.",
+    "Tirsaklarni biroz bukib, shu burchakni saqlang."
+   ],
+   "steps": [
+    "Qo‘llarni yelka balandligida yon tomonga oching.",
+    "Qo‘llarni quloq chizig‘ida tuting; tos tomon tortmang.",
+    "Qisqa to‘xtab, sekin tushiring."
+   ],
+   "good": "Qo‘llar tana chizig‘ida.",
+   "safety": "Bel charchasa, skameykali usulini bajaring.",
+   "easier": "Ko‘krakni 45 darajaga o‘rnatilgan skameykaga tirang.",
+   "harder": "Yuqorida 2 soniya turing."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Suyanchig‘i tik skameykaga o‘tiring.",
+    "Gantellarni iyak balandligida, kaftlarni o‘zingizga qaratib tuting.",
+    "Qorinni taranglab, orqani suyanchiqqa bosing."
+   ],
+   "steps": [
+    "Tirsaklarni yon tomonga ochib, kaftlarni oldinga buring.",
+    "Burishni tugatayotib, yuqoriga itaring.",
+    "Orqaga burib, xuddi shu yo‘l bilan tushiring."
+   ],
+   "good": "Pastda kaftlar sizga, yuqorida oldinga qaraydi.",
+   "safety": "Yelkalar og‘risa, gantel pressini burmasdan bajaring.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Blokni ko‘z balandligiga o‘rnatib, arqon ulang.",
+    "Arqon uchlarini bosh barmoqlar o‘zingizga qaragan holda ushlang.",
+    "Bir-ikki qadam orqaga chekinib, tik turing."
+   ],
+   "steps": [
+    "Tirsaklarni baland va keng tutib, arqonni yuzingizga torting.",
+    "Oxirida qo‘llarni quloqlar yonida ajratib, bosh barmoqlarni orqaga buring.",
+    "1-2 soniya to‘xtab, qo‘llar to‘g‘rilanguncha sekin qo‘yib yuboring."
+   ],
+   "good": "Qo‘llar quloqlar yonida, tirsaklar yelka balandligida.",
+   "safety": "Bu og‘ir vazn mashqi emas; maqsad nazorat.",
+   "easier": "Rezina lentadan foydalaning.",
+   "harder": "Oxirida 3 soniya turing."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Shtangani yelkadan kengroq ushlang.",
+    "Yelkalarni orqada tutib, tik turing.",
+    "Yelkangizda qachondir muammo bo‘lgan bo‘lsa, bu mashqni o‘tkazib yuboring va qo‘llarni yon tomonga ko‘tarishni bajaring."
+   ],
+   "steps": [
+    "Tirsaklarni yon tomonga ochib, shtangani tanaga yaqin ko‘taring.",
+    "Tirsaklar yelka balandligiga yetganda yoki undan oldin to‘xtang.",
+    "Sekin tushiring."
+   ],
+   "good": "Shtanga ko‘krak o‘rtasida, tirsaklar yelkadan baland emas.",
+   "safety": "Bu harakat yelkani qisib qo‘yishi mumkin, mutaxassislar ham bu haqda bir fikrda emas. Yelkalar og‘risa, bajarmang.",
+   "easier": "Gantellardan foydalaning yoki o‘rniga qo‘llarni yon tomonga ko‘taring.",
+   "harder": "Vazn qo‘shish o‘rniga ko‘proq takror bajaring."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Shtangani yelka kengligida, kaftlarni yuqoriga qaratib ushlang.",
+    "Tirsaklarni tana yonida tuting.",
+    "Qorin va dumbani taranglang."
+   ],
+   "steps": [
+    "Tirsaklarni qimirlatmasdan, shtangani yelkalar oldiga bukib ko‘taring.",
+    "Yuqorida qisqa qising.",
+    "Qo‘llar to‘g‘rilanguncha 2-3 soniyada tushiring."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida bilaklar deyarli tik.",
+   "safety": "Qo‘l bo‘g‘imlari og‘risa, EZ shtangadan foydalaning.",
+   "easier": "Gantellar yoki blokdan foydalaning.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "O‘rindiqni qo‘ltiqlar yostiqchaning yuqori chetiga tiraladigan qilib sozlang.",
+    "Yuqori qo‘llarni yostiqchaga to‘liq qo‘ying.",
+    "Shtangani yelka kengligida ushlang."
+   ],
+   "steps": [
+    "Vaznni yelkalar tomon bukib ko‘taring.",
+    "Yuqorida qisqa qising.",
+    "Qo‘llar deyarli to‘g‘rilanguncha 3 soniyada tushiring. Pastda vaznni tashlab yubormang."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, lekin vazn hali ham nazoratda.",
+   "safety": "Biseps payiga tushadigan yuk pastda eng katta bo‘ladi, kamdan-kam hollarda pay uzilishi ham qayd etilgan. Vaznni kichik qadamlar bilan oshiring.",
+   "easier": "Trenajyordan yoki har safar bitta ganteldan foydalaning.",
+   "harder": "Pastda nazorat bilan 1 soniya to‘xtang."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "O‘rindiqni tirsaklar trenajyorning aylanish nuqtasi bilan bir chiziqda bo‘ladigan qilib sozlang.",
+    "Yuqori qo‘llarni yostiqchaga qo‘ying.",
+    "Tutqichlarni kaftlarni yuqoriga qaratib ushlang."
+   ],
+   "steps": [
+    "Tutqichlarni yelkalar tomon buking.",
+    "1 soniya qising.",
+    "Qo‘llar to‘g‘rilanguncha 2-3 soniyada qo‘yib yuboring. Yuklarni taqillatmang."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida to‘liq bukilgan.",
+   "safety": "Tirsakning old tomonida o‘tkir og‘riq sezsangiz, to‘xtang.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Har safar bitta qo‘l bilan ishlang."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Blokni pastga o‘rnatib, bitta tutqich ulang.",
+    "Blokka orqa o‘girib turing va oldinga bir qadam tashlang.",
+    "Qo‘lingiz tana orqasiga cho‘zilsin, ko‘krak oldinga qarasin."
+   ],
+   "steps": [
+    "Tirsakni orqada tutib, tutqichni yelka tomon buking.",
+    "Qisqa qising.",
+    "Qo‘l orqangizda to‘liq to‘g‘rilanguncha sekin qo‘yib yuboring."
+   ],
+   "good": "Pastda qo‘l tana orqasida to‘g‘ri.",
+   "safety": "Yelkaning oldi og‘risa, blokka yaqinroq turing.",
+   "easier": "Blokda oddiy biseps bukishni bajaring.",
+   "harder": "Pastda cho‘zilgan holatda 1-2 soniya turing."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Skameykani 45-60 darajaga o‘rnatib, ko‘krakni unga tirang.",
+    "Qo‘llarni to‘g‘ri pastga osiltiring.",
+    "Oyoq uchlarini polga mahkam bosing."
+   ],
+   "steps": [
+    "Yuqori qo‘llarni umuman qimirlatmasdan, vaznni buking.",
+    "Yuqorida 1 soniya qising.",
+    "Qo‘llar to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri osilib turadi, yuqorida to‘liq bukilgan.",
+   "easier": "Yengilroq gantellar oling.",
+   "harder": "Yuqorida 2 soniya turing."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Blokni boshdan yuqoriga o‘rnatib, tutqich yoki arqon ulang.",
+    "Trenajyorga yaqin turib, biroz oldinga egiling.",
+    "Tirsaklarni tana yonida qimirlatmay tuting."
+   ],
+   "steps": [
+    "Faqat bilaklarni harakatlantirib, tutqichni sonlargacha bosing.",
+    "Qo‘llar to‘g‘ri bo‘lganda 1 soniya qising, tirsaklarni keskin to‘g‘rilamang.",
+    "Bilaklar ko‘krak balandligiga yetguncha sekin ko‘tarilsin."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida kaftlar ko‘krak balandligida.",
+   "safety": "Tirsaklar og‘risa, arqon va yengilroq vazn oling.",
+   "easier": "Rezina lentadan foydalaning.",
+   "harder": "Pastda arqon uchlarini ikki tomonga ajrating."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Bitta gantelni yuqori diski ostidan ikki qo‘l bilan ushlang.",
+    "Uni bosh ustiga ko‘tarib, bitta oyoqni biroz oldinga qo‘ying.",
+    "Qovurg‘alarni pastga tortib, tirsaklarni oldinga qarating."
+   ],
+   "steps": [
+    "Yuqori qo‘llarni qimirlatmasdan, gantelni bosh orqasiga tushiring.",
+    "Tirsaklar taxminan 90 daraja bo‘lganda yoki yoqimli cho‘zilish sezganda to‘xtang.",
+    "Qo‘llarni yuqoriga to‘g‘rilang."
+   ],
+   "good": "Pastda gantel bo‘yin orqasida, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Gantel yaxshi mahkamlanganini tekshiring. Qo‘llar bosh ustida bo‘lganda yelkalar og‘risa, o‘rniga blokda triseps bosishni bajaring.",
+   "easier": "Bitta qo‘l bilan, yengil vaznda yoki blokda bajaring.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Oyoqlarni polga qo‘yib, skameykaga yoting.",
+    "EZ shtangani yelka kengligida yoki biroz torroq ushlang.",
+    "Qo‘llarni to‘g‘rilab, yuqori qo‘llarni biroz bosh tomon qiyalating."
+   ],
+   "steps": [
+    "Yuqori qo‘llarni qimirlatmasdan, faqat tirsaklarni buking.",
+    "Shtangani peshonaning sal orqasiga tushiring.",
+    "Qo‘llarni to‘g‘rilang, tirsaklar yon tomonga ochilmasin."
+   ],
+   "good": "Pastda shtanga peshonaning sal orqasida, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Vazn yuzingiz ustida, shuning uchun sherik bilan mashq qiling yoki gantellardan foydalaning. Tirsaklar og‘risa, blokda bosishga o‘ting.",
+   "easier": "Gantellardan foydalaning yoki polga yoting.",
+   "harder": "Pastda 1 soniya to‘xtang."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Shtangani yelka kengligida ushlang. Qo‘llarni bir-biriga tegadigan darajada yaqinlashtirmang.",
+    "Kuraklarni orqaga tortib, oyoqlarni polga qo‘ying.",
+    "Shtangani yelkalar ustiga keltiring."
+   ],
+   "steps": [
+    "Tirsaklarni qovurg‘alarga yaqin tutib, shtangani ko‘krakning pastki qismiga tushiring.",
+    "Ko‘krakka yengil tekkanda to‘xtang.",
+    "Qo‘llar to‘g‘rilanguncha itaring."
+   ],
+   "good": "Shtanga ko‘krakka tegadi, yuqorida qo‘llar to‘g‘ri.",
+   "safety": "Xavfsizlik tayanchlaridan foydalaning yoki sherik bilan mashq qiling. Qo‘l bo‘g‘imlari og‘risa, shtangani biroz kengroq ushlang.",
+   "easier": "Gantellar yoki trenajyordan foydalaning.",
+   "harder": "Ko‘krakda 1 soniya to‘xtang."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Bitta qo‘lni skameykaga yoki tizzaga qo‘yib, tosdan oldinga egiling.",
+    "Orqani to‘g‘ri tuting.",
+    "Yuqori qo‘lni tana chizig‘igacha ko‘tarib, tirsakni 90 darajaga buking."
+   ],
+   "steps": [
+    "Yuqori qo‘lni qimirlatmasdan, bilakni orqaga olib boring.",
+    "Qo‘l to‘g‘ri bo‘lganda 1 soniya qising.",
+    "Sekin 90 darajaga qayting."
+   ],
+   "good": "Orqada qo‘l to‘liq to‘g‘ri.",
+   "easier": "Bitta qo‘l bilan, yengil vaznda bajaring.",
+   "harder": "Blokdan foydalaning."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Bitta gantelni ikki qo‘l bilan tik, ko‘krakka yaqin tuting.",
+    "Oyoqlarni taxminan yelka kengligida qo‘ying, uchlari biroz tashqariga qarasin.",
+    "Tirsaklar pastga qaraydi, ko‘krak baland, qorin tarang."
+   ],
+   "steps": [
+    "Tos va tizzalarni birga bukib, oyoqlaringiz orasiga o‘tiring. Tizzalar oyoq uchlari yo‘nalishida yuradi.",
+    "Tirsaklar tizzalar orasidan o‘tsin, gantel ko‘krakda qolsin.",
+    "Polni butun oyoq kafti bilan itaring. Ko‘krak va tos birga ko‘tariladi."
+   ],
+   "good": "Sonlar polga deyarli parallel yoki tovonni ko‘tarmasdan, belni bukmasdan tusha oladigan chuqurlikda.",
+   "safety": "Gantel sizni oldinga tortmasin. Tortsa, vaznni kamaytiring.",
+   "easier": "Vaznsiz yoki qutigacha o‘tirib turing.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Shtangani yelka balandligidan biroz pastga o‘rnating va uni bo‘yinga emas, orqaning yuqori qismiga qo‘ying.",
+    "Kuraklarni qisib, shtangani mahkam ushlang va 2-3 kichik qadam bilan orqaga chekining.",
+    "Oyoqlarni taxminan yelka kengligida qo‘ying, uchlari biroz tashqariga qarasin."
+   ],
+   "steps": [
+    "Nafas olib, butun qorinni taranglang.",
+    "Tos va tizzalarni birga bukib, oyoqlaringiz orasiga o‘tiring. Tizzalar oyoq uchlari yo‘nalishida yuradi.",
+    "Polni butun oyoq kafti bilan itaring. Ko‘krak va tos birga ko‘tariladi."
+   ],
+   "good": "Sonlar polga deyarli parallel yoki tovonni ko‘tarmasdan, belni bukmasdan tusha oladigan chuqurlikda.",
+   "safety": "Xavfsizlik tayanchlarini eng past nuqtangizga o‘rnating. Tizzalarning oyoq uchidan biroz o‘tishi normal; ularni majburan orqada tutish yukni tos va belga o‘tkazadi.",
+   "easier": "Goblet o‘tirib turishni yoki qutigacha o‘tirib turishni bajaring.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Orqa va tosni suyanchiqqa to‘liq bosing.",
+    "Oyoqlarni platforma o‘rtasiga, tos va yelka kengligi orasida qo‘ying.",
+    "Xavfsizlik qulfini ochishdan oldin vaznni oyoqlar bilan ushlab turing."
+   ],
+   "steps": [
+    "Tizzalarni oyoq uchlari yo‘nalishida bukib, platformani tushiring.",
+    "Tizzalar taxminan 90 daraja bo‘lganda yoki tos suyanchiqdan ko‘tarilishidan sal oldin to‘xtang.",
+    "Tovonlar va oyoq kaftining o‘rtasi bilan itaring, oxirida tizzalarni to‘liq qulflamang."
+   ],
+   "good": "Pastda tizzalar taxminan 90 daraja, tos suyanchiqda; yuqorida tizzalar biroz bukilgan.",
+   "safety": "Tizzalarni hech qachon keskin to‘g‘rilamang. Yon tutqichlarni ushlang, qo‘llarni tizzaga qo‘ymang.",
+   "easier": "Yengilroq vazn va qisqaroq harakat tanlang.",
+   "harder": "Har safar bitta oyoq bilan ishlang."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Oyoqlarni tos kengligida qo‘yib, tik turing.",
+    "Gantellarni ikki yoningizda tuting yoki vaznsiz boshlang.",
+    "Qorningizni taranglang va oldinga qarang."
+   ],
+   "steps": [
+    "Oldinga o‘rtacha qadam tashlang.",
+    "Ikkala tizzani bukib, orqadagi tizzani polga bir necha santimetr qolguncha tushiring.",
+    "Oldingi oyoq kafti bilan to‘liq itarib, turing."
+   ],
+   "good": "Oldingi son polga deyarli parallel, orqadagi tizza polga tegmasdan to‘xtaydi.",
+   "safety": "Tizzalar og‘risa, orqaga qadam tashlash odatda qulayroq.",
+   "easier": "Qadam tashlamasdan joyida turing yoki biror narsani ushlang.",
+   "harder": "Yurib qadam tashlashni bajaring yoki ko‘proq vazn oling."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Ko‘pi bilan tizza balandligidagi mustahkam quti yoki skameyka oldida turing.",
+    "Bitta oyoq kaftini tovoni bilan birga uning ustiga to‘liq qo‘ying.",
+    "Qorningizni taranglang va oldinga qarang."
+   ],
+   "steps": [
+    "Qutidagi oyoq bilan itarib, tik turing.",
+    "Poldagi oyoq bilan itarmang; u faqat ergashadi.",
+    "Xuddi shu oyoq bilan sekin tushing. Bir tomonni tugating yoki oyoqlarni almashtirib turing."
+   ],
+   "good": "Yuqorida tizza va tos to‘g‘ri, bir lahza qimirlamay turasiz.",
+   "safety": "Quti sirg‘almasligi va ag‘darilmasligiga ishonch hosil qiling.",
+   "easier": "Pastroq zinadan foydalaning yoki biror narsani ushlang.",
+   "harder": "Gantellar tuting yoki 3 soniyada tushing."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Orqani suyanchiqqa bosib, tizzalarni trenajyorning aylanish nuqtasi bilan to‘g‘rilang.",
+    "Pastki yostiqchani to‘piqlardan sal yuqoriga qo‘ying.",
+    "Yon tutqichlarni ushlang."
+   ],
+   "steps": [
+    "Oyoqlaringizni to‘g‘rilang.",
+    "Yuqorida 1 soniya qising. Vaznni tepib ko‘tarmang.",
+    "Tizzalar taxminan 90 daraja bo‘lguncha sekin tushiring."
+   ],
+   "good": "Yuqorida oyoqlar to‘g‘ri, pastda tizzalar kamida 90 daraja bukilgan.",
+   "safety": "Xochsimon boylam operatsiyasidan keyin yoki tizza og‘risa, buni bajarishdan oldin mutaxassisdan so‘rang.",
+   "easier": "Og‘riqsiz oraliqda yengil vazn bilan ishlang.",
+   "harder": "Har safar bitta oyoq bilan ishlang yoki yuqorida 2 soniya turing."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Tizzalarni trenajyorning aylanish nuqtasi bilan to‘g‘rilang.",
+    "Yostiqchani tovonlardan biroz yuqoriga, boldirlar ostiga qo‘ying.",
+    "Yotib bajarsangiz, tosni yostiqchaga bosing. O‘tirib bajarsangiz, yostiqchani sonlar ustida mahkamlang."
+   ],
+   "steps": [
+    "Tovonlarni dumba tomon torting.",
+    "Tizzalar 90 darajadan ko‘proq bukilganda 1 soniya qising.",
+    "Oyoqlar deyarli to‘g‘rilanguncha sekin qo‘yib yuboring."
+   ],
+   "good": "Tizzalar 90 darajadan ko‘proq bukiladi, qaytishda oyoqlar uzayadi.",
+   "safety": "Sonning orqasi tortishsa, yengilroq vazn oling.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Har safar bitta oyoq bilan ishlang. Zalda ikkala trenajyor ham bo‘lsa, o‘tirib bajariladigani mushakni ko‘proq o‘stiradi."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Shtangani sonlar oldida yelka kengligida tuting.",
+    "Oyoqlarni tos kengligida qo‘ying, tizzalarni biroz buking va shu burchakni saqlang.",
+    "Ko‘krakni ko‘tarib, yelkalarni orqada tuting."
+   ],
+   "steps": [
+    "Orqangizdagi devorga tegmoqchi bo‘lgandek tosni orqaga suring.",
+    "Shtangani oyoqlarga yaqin pastga sirg‘antiring.",
+    "Tos boshqa orqaga ketmaganda to‘xtang, keyin uni oldinga surib, turing."
+   ],
+   "good": "Ko‘pchilikda shtanga tizzaning sal osti bilan boldirning o‘rtasi orasida to‘xtaydi. Buni pol emas, egiluvchanligingiz hal qiladi.",
+   "safety": "Chuqurroq tushish uchun orqani bukmang. Bel og‘rig‘i bo‘lsa, avval mutaxassisdan so‘rang.",
+   "easier": "Gantellar va qisqaroq harakatdan foydalaning.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Gantellarni sonlar oldida, kaftlarni o‘zingizga qaratib tuting.",
+    "Oyoqlarni tos kengligida qo‘ying, tizzalarni biroz buking va shu burchakni saqlang.",
+    "Ko‘krakni ko‘tarib, yelkalarni orqada tuting."
+   ],
+   "steps": [
+    "Orqangizdagi devorga tegmoqchi bo‘lgandek tosni orqaga suring.",
+    "Gantellar oyoqlarga yaqin pastga sirg‘alsin.",
+    "Tos boshqa orqaga ketmaganda to‘xtang, keyin uni oldinga surib, turing."
+   ],
+   "good": "Ko‘pchilikda gantellar tizzaning sal osti bilan boldirning o‘rtasi orasida to‘xtaydi. Buni pol emas, egiluvchanligingiz hal qiladi.",
+   "safety": "Chuqurroq tushish uchun orqani bukmang. Bel og‘rig‘i bo‘lsa, avval mutaxassisdan so‘rang.",
+   "easier": "Yengilroq vazn va qisqaroq harakat tanlang.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Oyoqlarni keng qo‘yib, uchlarini 30-45 daraja tashqariga buring.",
+    "Shtanga oyoq kaftlari o‘rtasining ustida. Uni yelka kengligida, qo‘llar oyoqlar orasida bo‘ladigan qilib ushlang.",
+    "Tizzalarni oyoq uchlari tomon itaring, ko‘krakni ko‘taring va yelkalarni shtangadan biroz oldinda tuting."
+   ],
+   "steps": [
+    "Nafas oling, qorinni taranglang va qo‘llarni shtangaga tarang torting.",
+    "Tizzalarni tashqarida tutib, polni oyoqlar bilan ikki tomonga itaring.",
+    "Shtanga tizzalardan o‘tganda tosni oldinga olib, tik turing. Nazorat bilan tushiring."
+   ],
+   "good": "Yuqorida tos va tizzalar birga to‘g‘rilanadi, orqaga og‘masdan.",
+   "safety": "Disklar oyoq barmoqlariga juda yaqin bo‘lishi mumkin, shuning uchun ko‘tarishdan oldin tekshiring. Chov og‘risa, oyoqlarni torroq qo‘ying.",
+   "easier": "Girya bilan sumo tortishni bajaring.",
+   "harder": "Vaznni kichik qadamlar bilan oshiring."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Kuraklarning pastki chetini skameykaga tirang.",
+    "Yostiqchali shtangani tos bukiladigan joyga qo‘ying.",
+    "Oyoqlarni yuqorida boldirlar tik bo‘ladigan qilib qo‘ying."
+   ],
+   "steps": [
+    "Iyakni biroz ichga tortib, qovurg‘alarni pastda tuting.",
+    "Tovonlar bilan itarib, tosni yelka va tizza balandligigacha ko‘taring.",
+    "1-2 soniya qisib, sekin tushiring."
+   ],
+   "good": "Yuqorida tana polga parallel, boldirlar tik.",
+   "safety": "Skameyka sirg‘almasligiga ishonch hosil qiling. Yuqorida belni egish o‘rniga dumbani qising.",
+   "easier": "Polda dumba ko‘prigini bajaring.",
+   "harder": "Bitta oyoq bilan bajaring yoki yuqorida 3 soniya turing."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Blokni pastga o‘rnatib, to‘piq kamarini taqing.",
+    "Trenajyorga qarab turing, uni ushlang va biroz oldinga egiling.",
+    "Tayanch oyoq tizzasini biroz bukib, qorinni taranglang."
+   ],
+   "steps": [
+    "Oyoqni tosdan orqaga va biroz yuqoriga harakatlantiring.",
+    "Faqat bel qimirlamay turadigan joygacha boring, keyin 1 soniya qising.",
+    "Sekin qayting."
+   ],
+   "good": "Harakat bel egilishidan oldin tugaydi. Bu kichik harakat.",
+   "easier": "To‘rt oyoqlab, vaznsiz bajaring.",
+   "harder": "Yuqorida 2-3 soniya turing."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Tizzalarning tashqi tomonini yostiqchalarga tirang.",
+    "Tik o‘tiring yoki tosdan biroz oldinga egiling.",
+    "Tutqichlarni ushlab, qorinni taranglang."
+   ],
+   "steps": [
+    "Tizzalarni qulay bo‘lguncha tashqariga itaring.",
+    "1 soniya qising.",
+    "Yuklarni taqillatmasdan, sekin yoping."
+   ],
+   "good": "Yuqori tana qimirlamay turganda yeta oladigan eng keng holat.",
+   "safety": "Tosning yon tomonida o‘tkir og‘riq sezsangiz, to‘xtang.",
+   "easier": "Rezina lentadan foydalaning.",
+   "harder": "Ochiq holatda 2-3 soniya turing."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Taxminan tizza balandligidagi skameyka oldida turing.",
+    "Orqadagi oyoqning ustki qismini skameykaga qo‘ying.",
+    "Oldingi oyoqni pastda tovoni polda qoladigan darajada oldinga suring."
+   ],
+   "steps": [
+    "Og‘irlikning taxminan 80 foizini oldingi oyoqda tuting.",
+    "To‘g‘ri pastga tushib, orqadagi tizzani polga yaqinlashtiring.",
+    "Oldingi oyoq kafti bilan to‘liq itarib, turing."
+   ],
+   "good": "Oldingi son polga deyarli parallel.",
+   "safety": "Avval vaznsiz muvozanatni toping.",
+   "easier": "Orqadagi oyoqni polda qoldiring.",
+   "harder": "Gantellar qo‘shing. Dumba ko‘proq ishlashi uchun tosdan biroz oldinga egiling."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Oyoq kaftlarining old yarmini zinaga qo‘yib, tovonlarni bo‘sh qoldiring.",
+    "Biror narsani ushlang.",
+    "Tizzalarni to‘g‘ri tuting, lekin qulflamang."
+   ],
+   "steps": [
+    "Cho‘zilish sezguncha tovonlarni tushirib, 1 soniya to‘xtang.",
+    "Oyoq uchida imkon qadar baland ko‘tariling.",
+    "1 soniya qisib, 2-3 soniyada tushing."
+   ],
+   "good": "Pastda tovonlar zinadan pastda, yuqorida oyoq uchida baland turasiz.",
+   "safety": "Axill payi og‘risa, oxirigacha tushmang.",
+   "easier": "Tekis polda ikki oyoq bilan bajaring.",
+   "harder": "Har safar bitta oyoq bilan bajaring."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Oyoq kaftlarining old yarmini platformaga qo‘ying.",
+    "Yostiqchani sonlarga, tizzalardan sal yuqoriga qo‘ying.",
+    "Xavfsizlik qulfini oching."
+   ],
+   "steps": [
+    "Tovonlarni imkon qadar tushirib, 1 soniya to‘xtang.",
+    "Imkon qadar baland ko‘tarilib, qising.",
+    "Sekin qayting."
+   ],
+   "good": "Pastda to‘liq cho‘zilish seziladi, yuqorida oxirigacha ko‘tarilasiz.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Pastda 2 soniya to‘xtang."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Yelka yostiqchalarini bo‘yingizga moslang.",
+    "Oyoq kaftlarining old yarmini platformaga qo‘ying.",
+    "Tizzalarni to‘g‘ri tuting, lekin qulflamang, qorinni taranglang."
+   ],
+   "steps": [
+    "Cho‘zilish sezguncha tovonlarni sekin tushirib, 1 soniya to‘xtang.",
+    "Oyoq uchida imkon qadar baland ko‘tariling.",
+    "1 soniya qisib, sekin tushiring."
+   ],
+   "good": "Pastda tovonlar platformadan pastda, yuqorida eng baland nuqtangizga yetasiz.",
+   "safety": "Og‘ir vazn ostida belni egmang.",
+   "easier": "Zinada vaznsiz bajaring.",
+   "harder": "Har safar bitta oyoq bilan bajaring. Boldirni o‘stirish uchun tik turib bajarish o‘tirib bajarishdan yaxshiroq."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Orqa va tosni suyanchiqqa bosib, yelkalarni yelka yostiqchalari ostiga keltiring.",
+    "Oyoqlarni platforma o‘rtasiga yelka kengligida qo‘ying, uchlari biroz tashqariga qarasin.",
+    "Xavfsizlik qulfini faqat oyoqlar vaznni ushlab turganda oching."
+   ],
+   "steps": [
+    "Tizzalarni oyoq uchlari yo‘nalishida bukib, sekin tushing.",
+    "Sonlar platformaga parallel bo‘lganda yoki tovonlar ko‘tarilishidan oldin to‘xtang.",
+    "Butun oyoq kafti bilan itaring va tizzalarni to‘liq qulflamang."
+   ],
+   "good": "Sonlar platformaga parallel yoki biroz pastroq, tovonlar joyida.",
+   "safety": "Oyoqlar platformada juda baland bo‘lsa, pastda tos suyanchiqdan ko‘tariladi va yuk belga tushadi.",
+   "easier": "Kam vazn bilan qisqa harakat qiling.",
+   "harder": "Pastda 1-2 soniya to‘xtang."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Tizzalarni bukib, chalqancha yoting.",
+    "Diskni ko‘krakda yoki uning ustida to‘g‘ri qo‘llar bilan tuting.",
+    "Belni polga yaqinlashtiring."
+   ],
+   "steps": [
+    "Qovurg‘alarni tos tomon tortib, kuraklarni poldan ko‘taring.",
+    "1 soniya qising.",
+    "Qorinni bo‘shashtirmasdan, sekin tushiring."
+   ],
+   "good": "Kuraklar poldan ko‘tariladi, bel pastda qoladi.",
+   "safety": "Bo‘yin og‘risa, boshni bitta qo‘l bilan ushlab turing.",
+   "easier": "Vaznsiz qorin bukishni bajaring.",
+   "harder": "Yuqorida 2 soniya turing."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Turnikni yelka kengligida ushlang.",
+    "Yelkalarni quloqlardan uzoqlashtirib, tebranishni to‘xtating.",
+    "Tosni biroz ostingizga buring."
+   ],
+   "steps": [
+    "Oyoq yoki tizzalarni oldingizga ko‘taring.",
+    "Yuqorida tosni ko‘krak tomon o‘rang. Qorin mushaklarini haqiqatan ishlatadigan qism shu.",
+    "Tebranmasdan sekin tushiring."
+   ],
+   "good": "Sonlar gorizontaldan baland, tos yuqoriga o‘raladi.",
+   "safety": "Yelkalar og‘risa, bilak tayanchli moslamadan foydalaning.",
+   "easier": "Tizzalarni buking.",
+   "harder": "Oyoqlarni to‘g‘ri tuting."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Blokka qarab tiz cho‘king va arqonni boshning ikki yonida ushlang.",
+    "Tosni tizzalar ustida qimirlatmay tuting.",
+    "Orqani uzun tutib boshlang."
+   ],
+   "steps": [
+    "Qovurg‘alarni tos tomon tortgandek yuqori tanani o‘rang.",
+    "Tirsaklar sonlarga yaqinlashganda 1 soniya qising.",
+    "Qorinni bo‘shashtirmasdan, sekin ko‘tariling."
+   ],
+   "good": "Tirsaklar sonlarning o‘rtasiga yaqin keladi, tos qimirlamaydi.",
+   "safety": "Bel og‘rig‘i bo‘lsa, yengil vazn va qisqa harakat tanlang.",
+   "easier": "Polda qorin bukishni bajaring.",
+   "harder": "Pastda 2 soniya turing."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Tekis skameykaga yotib, uni bosh orqasidan mahkam ushlang.",
+    "Tizzalarni tortib, og‘irlik bo‘yinda emas, orqaning yuqori qismida bo‘ladigan qilib tosni ko‘taring.",
+    "Oyoqlarni yuqoriga cho‘zib, tanani to‘g‘rilang."
+   ],
+   "steps": [
+    "Yelkadan oyoqqacha to‘g‘ri chiziqni saqlab, sekin tushiring.",
+    "Bel egilishidan oldin to‘xtang.",
+    "Xuddi shu chiziqda ko‘tariling yoki qaytish uchun tizzalarni torting."
+   ],
+   "good": "To‘g‘ri chiziqni saqlay oladigan eng past nuqta.",
+   "safety": "Bo‘yinga og‘irlik bermang. Orqa yoki bo‘yin muammolari bo‘lsa, buni qilmang.",
+   "easier": "Tizzalarni tortilgan holda tuting yoki faqat tushishni bajaring.",
+   "harder": "Avval bitta oyoqni, keyin ikkalasini to‘g‘rilab bajaring."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Skameykani kichik burchakka o‘rnatib, oyoqlarni mahkamlang.",
+    "Qo‘llarni ko‘krakda chalishtiring.",
+    "Qorinni taranglab, qovurg‘alarni pastga torting."
+   ],
+   "steps": [
+    "Orqani yumaloqlab, umurtqalarni birma-bir tushiring.",
+    "Kuraklar yostiqchaga tekkanda to‘xtang.",
+    "Qorin mushaklari bilan yana yuqoriga o‘ralib ko‘tariling."
+   ],
+   "good": "Pastda kuraklar yostiqchaga yengil tegadi, yuqorida tana deyarli tik.",
+   "safety": "Tushayotganda bel egilsa, yukni u oladi. Bel og‘rig‘i bo‘lsa, qorin bukishni bajaring.",
+   "easier": "Tekis polda qorin bukishni bajaring.",
+   "harder": "Diskni ko‘krakda tuting."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Tizzalarni bukib, polga o‘tiring.",
+    "Faqat orqa to‘g‘ri qolguncha orqaga og‘ing.",
+    "Vaznni ikki qo‘l bilan ko‘krak oldida tuting. Boshida tovonlarni polda qoldiring."
+   ],
+   "steps": [
+    "Yelka va ko‘krakni bir tomonga buring.",
+    "Vazn tos yoniga kelganda qisqa to‘xtang.",
+    "O‘rtadan o‘tib, ikkinchi tomonga buriling."
+   ],
+   "good": "Faqat qo‘llar emas, ko‘krak yon tomonga buriladi.",
+   "safety": "Yuk bilan burilish belni zo‘riqtirishi mumkin. Disk churrasi bo‘lsa, bajarmang.",
+   "easier": "Vaznsiz, oyoqlarni polga qo‘yib bajaring.",
+   "harder": "Oyoqlaringizni ko‘taring."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Tosdan erkin egilish uchun yostiqchani tos bukiladigan joydan sal pastga qo‘ying.",
+    "Oyoqlarni platformaga mahkamlang.",
+    "Diskni ko‘krakda, orqani to‘g‘ri tuting."
+   ],
+   "steps": [
+    "Orqani qimirlatmasdan, tosdan oldinga egiling.",
+    "Sonlar orqasida cho‘zilish sezganda to‘xtang.",
+    "Dumbani qisib, tana bir chiziq bo‘lguncha ko‘tariling."
+   ],
+   "good": "Yuqorida bosh, orqa va oyoqlar bir chiziqda, orqaga egilmasdan.",
+   "safety": "Yostiqcha juda baland bo‘lsa, ishni bel bajaradi. Bel og‘rig‘i bo‘lsa, vaznsiz boshlang.",
+   "easier": "Vaznsiz va qisqaroq harakat bilan bajaring.",
+   "harder": "Yuqorida 2 soniya turing."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Tirsaklarni yelkalar ostiga qo‘ying.",
+    "Biror kishidan diskni belingizga, tosga yaqin qo‘yib berishini so‘rang.",
+    "Oyoqlarni tos kengligida qo‘ying."
+   ],
+   "steps": [
+    "Dumbani qisib, qovurg‘alarni pastga torting.",
+    "Polni tirsaklar bilan itarib, tanani to‘g‘ri tuting.",
+    "Texnika buzilsa, to‘xtang va avval diskni oldirib tashlang."
+   ],
+   "good": "Vaqt bo‘yicha ishlang, 20-30 soniyadan boshlang. To‘g‘ri chiziq yo‘qolganda set tugaydi.",
+   "safety": "Belingiz og‘riy boshlasa, darhol to‘xtang.",
+   "easier": "Plankani vaznsiz yoki tizzada bajaring.",
+   "harder": "Vaqtni uzaytirish o‘rniga vaznni kichik qadamlar bilan oshiring."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Shtangani yelka kengligida yoki biroz kengroq ushlang.",
+    "Tik turib, qo‘llarni to‘g‘ri osiltiring.",
+    "Qorinni taranglab, iyakni tekis tuting."
+   ],
+   "steps": [
+    "Yelkalarni to‘g‘ri yuqoriga, quloqlar tomon ko‘taring.",
+    "1-2 soniya qising.",
+    "Yelkalar to‘liq pastga tushguncha sekin tushiring."
+   ],
+   "good": "Yuqorida yelkalar eng baland nuqtada, pastda to‘liq cho‘zilgan.",
+   "safety": "Yelkalarni aylantirmang; bu faqat bo‘g‘imdagi ishqalanishni oshiradi.",
+   "easier": "Gantellardan foydalaning.",
+   "harder": "Yuqorida 3 soniya turing."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Gantellarni ikki yoningizda, kaftlarni tanaga qaratib tuting.",
+    "Tik turib, qo‘llarni to‘g‘ri osiltiring.",
+    "Bitta oyoqni biroz oldinga qo‘yishingiz mumkin."
+   ],
+   "steps": [
+    "Yelkalarni to‘g‘ri yuqoriga ko‘taring.",
+    "1-2 soniya qising.",
+    "Oxirigacha sekin tushiring."
+   ],
+   "good": "Yuqorida yelkalar eng baland nuqtada, pastda bo‘shashgan.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Yengil vazn oling va qo‘llarni taxminan 30 daraja yon tomonga tuting; bu orqaning yuqori mushaklarini ko‘proq ishlatishi mumkin."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Blokni pastga o‘rnatib, to‘g‘ri tutqich ulang.",
+    "Bir qadam orqaga chekinib, tik turing.",
+    "Tutqichni to‘g‘ri qo‘llar bilan yelka kengligida ushlang."
+   ],
+   "steps": [
+    "Yelkalarni ko‘taring. Ular tros ortidan biroz orqaga siljishi mumkin.",
+    "1-2 soniya qising.",
+    "Sekin tushiring."
+   ],
+   "good": "Yuqorida yelkalar eng baland nuqtada, pastda to‘liq cho‘zilgan.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Yuqorida 3 soniya turing."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Xavfsizlik tayanchlarini shtanga tizzalardan sal pastda bo‘ladigan qilib o‘rnating.",
+    "Oyoqlarni tos kengligida qo‘yib, shtangani oyoqlarning tashqarisidan ushlang.",
+    "Tosni orqaga suring, orqani to‘g‘rilang va qo‘llarni tarang torting."
+   ],
+   "steps": [
+    "Nafas olib, qorinni taranglang.",
+    "Tosni oldinga surib, shtangani oyoqlarga yaqin tutib, tik turing.",
+    "Tosni orqaga surib, shtangani nazorat bilan tushiring. Uni xavfsizlik tayanchlariga urmang."
+   ],
+   "good": "Yuqorida tos to‘g‘ri va siz tik turasiz.",
+   "safety": "Eng ko‘p uchraydigan xato juda og‘ir vazn, chunki harakat qisqa. Orqa bukilsa, kamaytiring.",
+   "easier": "Rumin tortishini bajaring.",
+   "harder": "Shtangani boldirlarda pastroqqa o‘rnating."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Trep-shtanga o‘rtasida turib, tutqichlarning markazidan ushlang.",
+    "Orqani to‘g‘ri tutib, shtangani oyoqlar bilan ko‘taring.",
+    "Tik turib, qo‘llarni to‘g‘ri osiltiring."
+   ],
+   "steps": [
+    "Yelkalarni yuqoriga va juda oz orqaga ko‘taring.",
+    "1-2 soniya qising.",
+    "Sekin tushiring. Setdan keyin shtangani oyoqlar kuchi bilan qo‘ying."
+   ],
+   "good": "Yuqorida yelkalar eng baland nuqtada, pastda to‘liq cho‘zilgan.",
+   "safety": "Shtangani o‘lik tortishdagidek to‘g‘ri orqa bilan ko‘taring va qo‘ying.",
+   "easier": "Gantellardan foydalaning.",
+   "harder": "Yuqorida 3 soniya turing."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Bilakni skameykaga qo‘ying, qo‘l bo‘g‘imi chetidan chiqib tursin.",
+    "Kaftingizni yuqoriga qarating.",
+    "Gantelni mahkam ushlang."
+   ],
+   "steps": [
+    "Qo‘l bo‘g‘imi sekin pastga egilsin.",
+    "Pastda 1 soniya to‘xtang.",
+    "Qo‘l bo‘g‘imini yuqoriga bukib, qising."
+   ],
+   "good": "Pastda qo‘l bo‘g‘imi to‘liq ochiq, yuqorida bukilgan.",
+   "safety": "Gantel barmoq uchlariga dumalab ketmasin, chunki bu qo‘l bo‘g‘imini zo‘riqtiradi.",
+   "easier": "Yengilroq vazn oling.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Bilakni skameykaga yoki songa qo‘ying, qo‘l bo‘g‘imi chetidan chiqib tursin.",
+    "Kaftingizni pastga qarating.",
+    "Yengil vazn tanlang."
+   ],
+   "steps": [
+    "Qo‘l bo‘g‘imi sekin pastga egilsin.",
+    "Pastda qisqa to‘xtang.",
+    "Qo‘lning ustini yuqoriga ko‘tarib, qisqa qising."
+   ],
+   "good": "Pastda qo‘l bo‘g‘imi bukilgan, yuqorida qo‘l bilak bilan bir chiziqda yoki biroz baland.",
+   "safety": "Tennischi tirsagi og‘rig‘i bo‘lsa, avval mutaxassisdan so‘rang.",
+   "easier": "Rezina lentadan foydalaning.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Shtangani yelka kengligida, kaftlarni pastga qaratib ushlang.",
+    "Tirsaklarni tana yonida qimirlatmay tuting.",
+    "Qo‘l bo‘g‘imlarini bilaklar bilan bir chiziqda tuting."
+   ],
+   "steps": [
+    "Qo‘l bo‘g‘imlarini to‘g‘ri tutib, shtangani yelkalar oldiga bukib ko‘taring.",
+    "Qisqa to‘xtang.",
+    "Qo‘llar to‘g‘rilanguncha sekin tushiring."
+   ],
+   "good": "Pastda qo‘llar to‘g‘ri, yuqorida bilaklar deyarli tik.",
+   "safety": "Qo‘l bo‘g‘imlari og‘risa, EZ shtangadan foydalaning.",
+   "easier": "Bolg‘a bukishini bajaring.",
+   "harder": "Vaznni 4 soniyada tushiring."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Yuradigan yo‘lingizni bo‘shating.",
+    "Yuklar orasida turing, orqani to‘g‘ri tuting va ularni oyoqlar bilan ko‘taring.",
+    "Ko‘krakni baland, yelkalarni orqada tuting."
+   ],
+   "steps": [
+    "Qorinni taranglab, qisqa, bir tekis qadamlar bilan yuring.",
+    "Yuklar tebranmasin.",
+    "Tanlagan masofada to‘xtab, tizzalarni buking va yuklarni qo‘ying."
+   ],
+   "good": "Masofa yoki vaqt bo‘yicha yuring: 20-40 metr yoki 20-40 soniya.",
+   "safety": "Qomatingiz buzilsa, yuklarni qo‘ying. Ularni oyog‘ingizga tushirib yubormang.",
+   "easier": "Kamroq vazn yoki qisqaroq masofa tanlang.",
+   "harder": "Yukni faqat bitta qo‘lda ko‘taring."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Ikkita diskni silliq tomonlarini tashqariga qaratib birlashtiring.",
+    "To‘rt barmoqni bir tomonga, bosh barmoqni ikkinchi tomonga qo‘ying.",
+    "Oyoqlarni disklar ostidan uzoq tuting."
+   ],
+   "steps": [
+    "Disklarni mahkam qisib, ko‘taring va yoningizda tuting.",
+    "Yelkani orqada tutib, tik turing.",
+    "Qo‘lingiz sirg‘ala boshlashidan oldin ularni qo‘ying."
+   ],
+   "good": "Vaqt bo‘yicha ushlang: 15-30 soniya.",
+   "safety": "Disklar oyog‘ingizga tushishi mumkin, shuning uchun yopiq poyabzal kiying.",
+   "easier": "Bitta qalinroq diskdan foydalaning.",
+   "harder": "Uzoqroq ushlang yoki ko‘proq vazn oling."
+  }
+ }
 }
