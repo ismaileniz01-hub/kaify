@@ -1,4 +1,10 @@
 {
+  "ar": {
+    "back": "العودة إلى تسجيل الدخول",
+    "opening": "جارٍ فتح Kaify…",
+    "retry": "حاول مرة أخرى",
+    "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
+  },
   "de": {
     "back": "Zurück zur Anmeldung",
     "opening": "Kaify wird geöffnet…",
@@ -29,16 +35,70 @@
     "retry": "Réessayer",
     "sessionMissing": "Les informations de ta session manquent. Ferme l'app et rouvre-la."
   },
+  "id": {
+    "back": "Kembali ke halaman masuk",
+    "opening": "Membuka Kaify…",
+    "retry": "Coba sekali lagi",
+    "sessionMissing": "Detail sesimu hilang. Tutup aplikasi lalu buka lagi."
+  },
   "it": {
     "back": "Torna all'accesso",
     "opening": "Apertura di Kaify…",
     "retry": "Riprova",
     "sessionMissing": "Mancano i dati della sessione. Chiudi l'app e riaprila."
   },
+  "ja": {
+    "back": "ログインに戻る",
+    "opening": "Kaifyを開いています…",
+    "retry": "もう一度試す",
+    "sessionMissing": "セッション情報が見つかりません。アプリを閉じて、もう一度開いてください。"
+  },
+  "ko": {
+    "back": "로그인으로 돌아가기",
+    "opening": "Kaify를 여는 중…",
+    "retry": "다시 해 보기",
+    "sessionMissing": "세션 정보가 없어요. 앱을 닫고 다시 열어 주세요."
+  },
+  "nl": {
+    "back": "Terug naar inloggen",
+    "opening": "Kaify wordt geopend…",
+    "retry": "Nog eens proberen",
+    "sessionMissing": "Je sessiegegevens ontbreken. Sluit de app en open hem opnieuw."
+  },
+  "pl": {
+    "back": "Wróć do logowania",
+    "opening": "Otwieranie Kaify…",
+    "retry": "Jeszcze raz",
+    "sessionMissing": "Brakuje danych sesji. Zamknij aplikację i otwórz ją ponownie."
+  },
   "pt": {
     "back": "Voltar para o acesso",
     "opening": "Abrindo o Kaify…",
     "retry": "Tentar de novo",
     "sessionMissing": "Faltam os dados da sua sessão. Feche o app e abra de novo."
+  },
+  "ru": {
+    "back": "Назад ко входу",
+    "opening": "Открываем Kaify…",
+    "retry": "Попробовать снова",
+    "sessionMissing": "Нет данных сеанса. Закрой приложение и открой его снова."
+  },
+  "sv": {
+    "back": "Tillbaka till inloggningen",
+    "opening": "Öppnar Kaify…",
+    "retry": "Ett försök till",
+    "sessionMissing": "Dina sessionsuppgifter saknas. Stäng appen och öppna den igen."
+  },
+  "uk": {
+    "back": "Назад до входу",
+    "opening": "Відкриваю Kaify…",
+    "retry": "Ще одна спроба",
+    "sessionMissing": "Бракує даних сеансу. Закрий застосунок і відкрий його знову."
+  },
+  "zh-CN": {
+    "back": "返回登录",
+    "opening": "正在打开 Kaify…",
+    "retry": "再试一次",
+    "sessionMissing": "缺少会话信息。请关闭应用后重新打开。"
   }
 }

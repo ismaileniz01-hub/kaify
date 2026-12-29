@@ -1,4 +1,9 @@
 {
+  "ar": {
+    "body": "أُبلغ فريقنا بالخطأ. حاول مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "title": "حدث خطأ ما"
+  },
   "de": {
     "body": "Der Fehler wurde unserem Team gemeldet. Bitte versuche es noch einmal.",
     "retry": "Noch einmal versuchen",
@@ -24,14 +29,59 @@
     "retry": "Réessayer",
     "title": "Un problème est survenu"
   },
+  "id": {
+    "body": "Kesalahan sudah dilaporkan ke tim kami. Coba lagi.",
+    "retry": "Coba sekali lagi",
+    "title": "Ada yang salah"
+  },
   "it": {
     "body": "L'errore è stato segnalato al nostro team. Riprova.",
     "retry": "Riprova",
     "title": "Qualcosa è andato storto"
   },
+  "ja": {
+    "body": "エラーはチームに報告されました。もう一度お試しください。",
+    "retry": "もう一度試す",
+    "title": "問題が発生しました"
+  },
+  "ko": {
+    "body": "오류가 저희 팀에 전달됐어요. 다시 시도해 주세요.",
+    "retry": "다시 해 보기",
+    "title": "문제가 생겼어요"
+  },
+  "nl": {
+    "body": "De fout is aan ons team gemeld. Probeer het opnieuw.",
+    "retry": "Nog eens proberen",
+    "title": "Er ging iets mis"
+  },
+  "pl": {
+    "body": "Błąd został zgłoszony naszemu zespołowi. Spróbuj ponownie.",
+    "retry": "Jeszcze raz",
+    "title": "Coś poszło nie tak"
+  },
   "pt": {
     "body": "O erro foi enviado à nossa equipe. Tente de novo.",
     "retry": "Tentar de novo",
     "title": "Algo deu errado"
+  },
+  "ru": {
+    "body": "Мы передали ошибку нашей команде. Попробуй ещё раз.",
+    "retry": "Попробовать снова",
+    "title": "Что-то пошло не так"
+  },
+  "sv": {
+    "body": "Felet har rapporterats till vårt team. Försök igen.",
+    "retry": "Ett försök till",
+    "title": "Något gick fel"
+  },
+  "uk": {
+    "body": "Про помилку повідомлено нашій команді. Спробуй ще раз.",
+    "retry": "Ще одна спроба",
+    "title": "Щось пішло не так"
+  },
+  "zh-CN": {
+    "body": "错误已报告给我们的团队。请重试。",
+    "retry": "再试一次",
+    "title": "出了点问题"
   }
 }
