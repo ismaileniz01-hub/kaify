@@ -683,5 +683,1661 @@
    "cue": "Válassz kisebb súlyt."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Térdelj egy matracra, és tedd a kezed a vállnál kicsit szélesebbre, ujjak előre.",
+    "Lépkedj a kezeddel előre, amíg a fej, a hát, a csípő és a térd egy vonalba kerül.",
+    "Feszítsd meg a hasad és a farizmod. A csípő nyitva marad, nem tolod hátra."
+   ],
+   "steps": [
+    "Hajlítsd be a könyököd, és engedd a mellkasod a két kezed közé, a felkarod kb. 45-60 fokra legyen a testedtől.",
+    "Állj meg, amikor a mellkasod néhány centire van a padlótól.",
+    "Told el magadtól a padlót, és a mellkasod meg a csípőd együtt emelkedjen."
+   ],
+   "good": "A mellkasod nagyon közel ér a padlóhoz, fent pedig kinyúlik a karod.",
+   "safety": "A térdkalács fölötti puha részen támaszkodj, ne magán a térdkalácson.",
+   "easier": "Csináld állva, a kezed a falon vagy a konyhapulton.",
+   "harder": "Ereszkedj 3-4 másodpercig, vagy kezdd néhány rendes fekvőtámasszal."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Tedd a kezed a vállnál kicsit szélesebbre, ujjak előre.",
+    "A lábfejed legyen zárva vagy csípőszélességben, lábujjhegyen.",
+    "Feszítsd meg a hasad és a farizmod, hogy a fej, a hát, a csípő és a sarok egy vonalban legyen."
+   ],
+   "steps": [
+    "Hajlítsd be a könyököd, és engedd a mellkasod a két kezed közé, a felkarod kb. 45-60 fokra legyen a testedtől.",
+    "Állj meg, amikor a mellkasod néhány centire van a padlótól.",
+    "Told el magadtól a padlót, és egyben emelkedj fel, a könyököd hirtelen kiakasztása nélkül."
+   ],
+   "good": "A mellkasod nagyon közel ér a padlóhoz, fent pedig kinyúlik a karod.",
+   "safety": "Az egyenesen oldalra álló könyök jobban terheli a vállat.",
+   "easier": "Tedd a kezed padra, vagy csináld térden.",
+   "harder": "Ereszkedj lassabban, vagy emeld meg a lábad."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Tedd a kezed kb. egy tenyérrel szélesebbre a vállnál, ujjak előre.",
+    "A lábfejed legyen zárva vagy csípőszélességben, lábujjhegyen.",
+    "Feszítsd meg a hasad és a farizmod, hogy a fej, a hát, a csípő és a sarok egy vonalban legyen."
+   ],
+   "steps": [
+    "Hajlítsd be a könyököd, és engedd a mellkasod a két kezed közé, a felkarod kb. 45-60 fokra legyen a testedtől.",
+    "Állj meg, amikor a mellkasod néhány centire van a padlótól.",
+    "Told el magadtól a padlót, és egyben emelkedj fel, a könyököd hirtelen kiakasztása nélkül."
+   ],
+   "good": "A mellkasod nagyon közel ér a padlóhoz, fent pedig kinyúlik a karod.",
+   "safety": "Az egyenesen oldalra álló könyök jobban terheli a vállat.",
+   "easier": "Tedd a kezed padra, vagy csináld térden.",
+   "harder": "Ereszkedj lassabban, vagy emeld meg a lábad."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Tedd a kezed a mellkasod közepe alá, a hüvelyk- és mutatóujjak érjenek össze.",
+    "Tartsd a tested egyenesen a fejtől a sarokig.",
+    "Ha fáj a csuklód, vidd a két kezed néhány centivel távolabb egymástól."
+   ],
+   "steps": [
+    "Ereszkedj úgy, hogy a könyököd a tested mellett marad és hátrafelé mutat.",
+    "Állj meg, amikor a mellkasod közel van a kezedhez.",
+    "Told el magadtól a padlót, és nyújtsd ki a karod."
+   ],
+   "good": "A mellkasod közel ér a kezedhez, fent pedig kinyúlik a karod.",
+   "safety": "Ha fáj a csuklód vagy a könyököd, válts olyan fekvőtámaszra, ahol a kezed a vállad alatt van.",
+   "easier": "Csináld térden, vagy a kezed padon.",
+   "harder": "Tartsd meg az alsó helyzetet 1-2 másodpercig."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Tedd a lábad stabil felületre, amely nem csúszhat el, kezdetnek 20-40 cm magasra.",
+    "Tedd a kezed a vállnál kicsit szélesebbre.",
+    "Feszítsd meg a hasad és a farizmod, a nyakad maradjon hosszú."
+   ],
+   "steps": [
+    "Ereszkedj úgy, hogy a felkarod kb. 45 fokra van a testedtől.",
+    "Állj meg, amikor a mellkasod közel van a padlóhoz. A mellkasod megy elöl, nem az arcod.",
+    "Tartsd egyenesen a tested, és nyomd fel magad."
+   ],
+   "good": "Lent a mellkasod a padló közelében van, fent a karod nyújtott.",
+   "safety": "Minél magasabban van a lábad, annál nagyobb a váll terhelése. Hagyd abba, ha szédülsz.",
+   "easier": "Csinálj fekvőtámaszt sima padlón.",
+   "harder": "Emeld magasabbra a lábad, vagy vegyél fel egy megrakott hátizsákot."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Tedd a kezed kb. kétszer olyan szélesre, mint a vállad.",
+    "Fordítsd az ujjaidat kissé kifelé.",
+    "Kezdd széles terpeszben, és ahogy javul az egyensúlyod, vidd közelebb a lábad."
+   ],
+   "steps": [
+    "Vidd a súlyod az egyik kezed fölé, és azt a könyököt hajlítva ereszkedj le.",
+    "A másik karod maradjon nyújtva; az csak támaszt.",
+    "Nyomd vissza magad középre, aztán válts oldalt."
+   ],
+   "good": "A mellkasod közel ér a dolgozó kezedhez, közben a másik karod nyújtva marad.",
+   "safety": "A dolgozó felkarod legyen 80 foknál közelebb a testedhez, ez védi a vállat.",
+   "easier": "Előbb menjen jól a széles fekvőtámasz, vagy tedd a kezed padra.",
+   "harder": "A nyújtott karodnak csak az ujjbegyein támaszkodj."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Feküdj a hátadra, hajlított térddel, teljes talppal a padlón.",
+    "Hozd a kézi súlyzókat a mellkasod mellé a combod segítségével.",
+    "Húzd a lapockáidat hátra és le."
+   ],
+   "steps": [
+    "Nyomd a kézi súlyzókat a mellkasod fölé.",
+    "Engedd le úgy, hogy a felkarod kb. 45 fokra van a testedtől.",
+    "A felkarod hátulja finoman érjen a padlóhoz, várj fél másodpercet, és nyomd újra."
+   ],
+   "good": "Lent a felkarod a padlóhoz ér, fent a karod nyújtott.",
+   "safety": "Ne csapd a könyököd a padlóhoz. A sorozat után hozd a súlyzókat a mellkasodra, és az oldaladra gördülve állj fel.",
+   "easier": "Használj kisebb súlyt, vagy nyomj egyszerre egy karral.",
+   "harder": "Várj lent 2 másodpercet."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Fekvőtámasz helyzetből lépkedj a lábaddal a kezed felé, és emeld a csípőd olyan magasra, amennyire tudod.",
+    "Tedd a kezed a vállnál kicsit szélesebbre.",
+    "Vidd a súlyod a kezedre. Hajlítsd kicsit a térded, ha a lábad hátul feszül."
+   ],
+   "steps": [
+    "Hajlítsd be a könyököd, és engedd a fejed a kezed elé, kicsit előrébb.",
+    "Állj meg, amikor a fejed közel van a padlóhoz.",
+    "Told el magadtól a padlót, és vidd vissza a csípőd felfelé."
+   ],
+   "good": "A fejed néhány centire van a padlótól, a csípőd pedig végig magasan marad.",
+   "safety": "Ne terheld a nyakad. Kerüld a fejjel lefelé helyzeteket, ha zöldhályogod vagy kezeletlen magas vérnyomásod van.",
+   "easier": "Tedd a kezed padra, vagy vidd távolabb a lábad.",
+   "harder": "Tedd a lábad egy székre."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Feküdj hasra úgy, hogy a talpad a falhoz ér.",
+    "Tedd a kezed a vállad mellé.",
+    "Hagyj szabad helyet magad előtt és mindkét oldalon."
+   ],
+   "steps": [
+    "Nyomd fel magad fekvőtámaszba, aztán tedd az egyik lábad a falra.",
+    "Lépj kicsiket: a lábad felfelé megy, a kezed a fal felé halad.",
+    "Állj meg ott, ahol még egyenesen tudod tartani a hátad, aztán ugyanilyen kis lépésekkel gyere le."
+   ],
+   "good": "A legmagasabb pont, amelyet az irányítás elvesztése nélkül elérsz.",
+   "safety": "Ez fejjel lefelé végzett gyakorlat. Ne csináld, ha kezeletlen a vérnyomásod, zöldhályogod van, szédülsz vagy fáj a vállad.",
+   "easier": "Állj meg, amikor a tested 45 fokos szögben van.",
+   "harder": "Menj közelebb, amíg a mellkasod 5-10 cm-re van a faltól, és tartsd meg."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Tedd az alkarod a padlóra, a könyökök vállszélességben.",
+    "Emeld meg a csípőd, hogy a tested fordított V alakot formáljon.",
+    "Lazítsd el a nyakad."
+   ],
+   "steps": [
+    "Vidd előre a tested, amíg a vállad túljut a könyöködön.",
+    "Állj meg, amikor az állad közel van a kezedhez.",
+    "Nyomd az alkarod a padlóba, és vidd a csípőd hátra és fel."
+   ],
+   "good": "Elöl a vállad túljut a könyöködön; hátul a tested hosszú.",
+   "safety": "Ha fáj a vállad, kevésbé menj előre.",
+   "easier": "Csinálj rövid csúszásokat előre-hátra alkartámaszban.",
+   "harder": "Vidd közelebb a lábad a kezedhez."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Állj egyenesen, kissé hajlított térddel.",
+    "Tartsd a kézi súlyzókat a combod mellett, kissé hajlított könyökkel.",
+    "Feszítsd meg a hasad, és tartsd távol a vállad a fületől."
+   ],
+   "steps": [
+    "Emeld a karod oldalra, de kb. 30 fokkal a tested elé.",
+    "A könyököd vezesse a mozgást; a kezed vele egy magasságban vagy kicsit lejjebb van.",
+    "Állj meg vállmagasságban, és engedd le lassan."
+   ],
+   "good": "Fent a karod nagyjából vízszintes.",
+   "safety": "Fent ne fordítsd a hüvelykujjad a padló felé. Ha fáj, állj meg lejjebb.",
+   "easier": "Dolgozz egy karral, a másik kezeddel kapaszkodj meg valamiben.",
+   "harder": "Várj fent 1 másodpercet."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Állj egyenesen, a lábad csípőszélességben.",
+    "Tartsd a kézi súlyzókat a combod előtt.",
+    "Feszítsd meg a hasad, és kicsit hajlítsd be a könyököd."
+   ],
+   "steps": [
+    "Emeld az egyik karod előre, mintha az előtted lévő falért nyúlnál.",
+    "Vállmagasságban várj egy pillanatot.",
+    "Engedd le lassan, aztán válts kart."
+   ],
+   "good": "Fent a karod vízszintes.",
+   "safety": "Ha csípést érzel a válladban, fordítsd befelé a tenyered, és állj meg lejjebb.",
+   "easier": "Hajlítsd kicsit jobban a könyököd, vagy használj kisebb súlyt.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "home.superman": {
+   "setup": [
+    "Feküdj hasra előre nyújtott karral, a tenyerek egymás felé néznek.",
+    "Tartsd a homlokod a padló közelében, a nyakad legyen hosszú.",
+    "Kissé feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Emeld a karod és a lábad egyszerre néhány centire.",
+    "Szorítsd össze a farizmod, és tartsd 1-3 másodpercig.",
+    "Engedd le lassan."
+   ],
+   "good": "A mellkasod felső része és a combod kicsit elemelkedik a padlótól. Nem a magasság a cél.",
+   "safety": "Hagyd abba, ha erősödik a hátfájásod. Várandósan ne feküdj hasra.",
+   "easier": "Tartsd a karod a tested mellett, vagy emeld az egyik karod és az ellentétes lábad.",
+   "harder": "Előbb oldalra tartsd a karod, később előre nyújtva."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Feküdj hasra, a homlokod a padló közelében.",
+    "Nyújtsd előre a karod.",
+    "Finoman húzd a lapockáidat hátra és le."
+   ],
+   "steps": [
+    "Emeld a kezed néhány centire a padlótól.",
+    "Tartsd nyújtva a karod, és rajzolj széles ívet, amíg a kezed a csípődhöz ér.",
+    "Ugyanazon az úton térj vissza, a padló érintése nélkül."
+   ],
+   "good": "A kezed az egyik végponton a fejed előtt, a másikon a csípőd mellett van.",
+   "safety": "Ha megakad a vállad, legyen kisebb az ív.",
+   "easier": "Támaszd a homlokod egy törölközőre, és minden fél ív után érintsd meg a padlót.",
+   "harder": "Tarts mindkét kezedben egy kis vizespalackot."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Ellenőrizd, hogy az ajtókeret erős és száraz.",
+    "Fogd meg a keret két oldalát mellmagasságban, és tedd közel hozzá a lábad.",
+    "Dőlj hátra, amíg kinyúlik a karod, a tested egy vonalban."
+   ],
+   "steps": [
+    "Először húzd össze a lapockáidat.",
+    "Húzd hátra a könyököd, és vidd a mellkasod a kerethez.",
+    "Várj egy másodpercet, aztán dőlj lassan hátra, amíg kinyúlik a karod."
+   ],
+   "good": "A mellkasod közel ér a kerethez; hátul a karod nyújtott.",
+   "safety": "Ne használj laza keretet, üvegajtót vagy csúszós padlót.",
+   "easier": "Állj egyenesebben.",
+   "harder": "Vidd előrébb a lábad, vagy húzd magad egy karral."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Állíts be egy rudat derékmagasságba, és ellenőrizd, hogy nem mozdulhat el.",
+    "Feküdj alá, és fogd meg a vállnál kicsit szélesebben.",
+    "Tedd a sarkad a padlóra, feszítsd meg a farizmod, és egyenesítsd ki a tested."
+   ],
+   "steps": [
+    "Kezdd azzal, hogy hátrahúzod a lapockáidat.",
+    "Húzd a mellkasod alsó részét a rúdhoz, a felkarod kb. 45 fokra a testedtől.",
+    "Várj fent egy pillanatot, aztán ereszkedj, amíg kinyúlik a karod."
+   ],
+   "good": "A mellkasod a rúdhoz ér, vagy nagyon közel jut hozzá.",
+   "safety": "Ha otthon asztalt használsz, győződj meg róla, hogy nem borulhat fel.",
+   "easier": "Állítsd magasabbra a rudat, vagy hajlítsd be a térded.",
+   "harder": "Tedd a lábad egy padra."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Feküdj hasra előre nyújtott karral.",
+    "Kissé húzd be a hasad.",
+    "Tartsd a homlokod a padló közelében."
+   ],
+   "steps": [
+    "Emeld meg a mellkasod néhány centire.",
+    "Vidd a karod ívben oldalra és le a csípődhöz.",
+    "Hajlítsd be a könyököd, tartsd a kezed a testedhez közel, és nyúlj újra előre."
+   ],
+   "good": "Elöl a karod teljesen nyújtott, hátul a csípődig ér.",
+   "safety": "Ha fáj a vállad vagy a hátad, hagyd a mellkasod a padlón.",
+   "easier": "Egyszerre csak egy karod mozogjon.",
+   "harder": "Minden végponton tartsd meg 2 másodpercig."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Tedd a lábad kb. vállszélességbe, a lábujjak kissé kifelé.",
+    "Nyújtsd magad elé a karod az egyensúlyhoz.",
+    "Feszítsd meg a hasad, és nézz előre."
+   ],
+   "steps": [
+    "Hajlítsd együtt a csípőd és a térded, és ülj le a két lábad közé. A térded a lábujjak irányát követi.",
+    "Menj le addig, amíg a sarkad a padlón marad, a hátad pedig egyenes.",
+    "Told el magadtól a padlót teljes talppal. A mellkas és a csípő együtt emelkedik."
+   ],
+   "good": "A combod majdnem vízszintes, vagy olyan mélyen van, amennyire a sarkad felemelése és a derekad görbítése nélkül megy.",
+   "safety": "Ha fáj a térded, menj kevésbé mélyre, és mozogj lassabban.",
+   "easier": "Ülj le egy székre, és állj fel újra.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Támaszd a hátad a falnak, a lábad kb. fél méterrel előtte.",
+    "Tedd a lábad csípőszélességbe.",
+    "Tartsd a hátad és a fejed a falon."
+   ],
+   "steps": [
+    "Csússz le a fal mentén.",
+    "Állj meg, amikor a térded kb. 90 fokos, pontosan a bokád fölött.",
+    "A sarkad maradjon lent, a kezed ne legyen a combodon, és tartsd meg."
+   ],
+   "good": "A combod vízszintes. Kezdd 20-30 másodperccel.",
+   "safety": "A visszatartott lélegzet emeli a vérnyomást, ezért lélegezz folyamatosan. Ha fáj a térded, maradj magasabban.",
+   "easier": "Maradj magasabban, a térded 110-120 fokos.",
+   "harder": "Tartsd tovább, vagy tegyél súlyt a combodra."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Állj csípő- és vállszélesség közötti terpeszbe.",
+    "Viselj cipőt, és ne csúszós padlón dolgozz.",
+    "Tartsd fent a mellkasod, és feszesen a hasad."
+   ],
+   "steps": [
+    "Told hátra a csípőd, és ereszkedj félguggolásba vagy kicsit mélyebbre.",
+    "Ugorj úgy, hogy egyszerre nyújtod ki a csípőd, a térded és a bokád.",
+    "Érkezz puhán a talpad közepére, hajlítsd be a térded, és told hátra a csípőd, hogy tompítsd az érkezést."
+   ],
+   "good": "Minden érkezés halk és egyensúlyban van, a két láb egyszerre ér a padlóhoz.",
+   "safety": "Fejezd be a sorozatot, ha romlik az érkezés. Térd- vagy bokafájás esetén és várandósan guggolj ugrás nélkül.",
+   "easier": "Emelkedj fel gyorsan, ugrás nélkül.",
+   "harder": "Ugorj magasabbra, de csak amíg tiszta az érkezés."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Állj csípőszélességű terpeszbe.",
+    "Tartsd fent a mellkasod, a csípőd nézzen előre.",
+    "Ha kell, finoman kapaszkodj meg valamiben."
+   ],
+   "steps": [
+    "Lépj az egyik lábaddal hátra és kicsit keresztbe magad mögött, a csípőd elfordítása nélkül.",
+    "A súlyod nagy része maradjon az elülső lábadon, és egyenesen ereszkedj le.",
+    "Az elülső sarkadon át nyomva térj vissza."
+   ],
+   "good": "Az elülső combod majdnem vízszintes, a hátsó térded közel van a padlóhoz.",
+   "safety": "Ha fáj a térded vagy a csípőd, a sima hátralépő kitörés jobb választás.",
+   "easier": "Lépj kevésbé keresztbe, és ereszkedj kevésbé mélyre.",
+   "harder": "Tarts kézi súlyzókat."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Állj csípőszélességű terpeszbe, a lábujjak előre néznek.",
+    "Tartsd fent a mellkasod.",
+    "Hagyj bőven helyet magad mellett."
+   ],
+   "steps": [
+    "Lépj nagyot az egyik oldalra.",
+    "Told hátra a csípőd, és hajlítsd be azt a térded, a másik lábad nyújtva marad.",
+    "Lökd el magad azzal a lábbal, amelyikre léptél, és térj vissza középre."
+   ],
+   "good": "A dolgozó lábad sípcsontja majdnem függőleges, és mindkét sarkad a padlón van.",
+   "safety": "Ha húzódást érzel a belső combodban, lépj kisebbet.",
+   "easier": "Ereszkedj kevésbé mélyre, vagy kapaszkodj meg valamiben.",
+   "harder": "Tarts egy súlyt a mellkasod előtt."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Feküdj a hátadra hajlított térddel.",
+    "Tedd a lábad csípőszélességbe, a sarkad közel a fenekedhez.",
+    "Kissé feszítsd meg a hasad, és közelítsd a derekad a padlóhoz."
+   ],
+   "steps": [
+    "Nyomd a sarkad a padlóba, és emeld fel a csípőd.",
+    "Állj meg, amikor a váll, a csípő és a térd egy vonalban van.",
+    "Szorítsd össze a farizmod 1-2 másodpercre, és engedd le lassan."
+   ],
+   "good": "A váll, a csípő és a térd egy vonalban van. Ha feljebb mész, csak a derekad terheled.",
+   "safety": "Ha görcsöl a combod hátulja, vidd kicsit közelebb a sarkad a fenekedhez.",
+   "easier": "Legyen rövidebb a mozgás.",
+   "harder": "Dolgozz egy lábbal, vagy tegyél súlyt a csípődre."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Ülj egy erős pad szélére, amely nem csúszhat el, a kezed a csípőd mellett.",
+    "Hajlítsd be a térded, tedd a teljes talpad a padlóra, és vidd a csípőd közvetlenül a pad elé.",
+    "Tartsd távol a vállad a fületől."
+   ],
+   "steps": [
+    "Hajlítsd hátrafelé a könyököd, és engedd le a hátad közel a padhoz.",
+    "Legfeljebb 90 fokos könyökszögnél állj meg, mielőtt a vállad feszülne.",
+    "Nyomd lefelé a kezed, és nyújtsd ki a karod."
+   ],
+   "good": "A könyököd legfeljebb 90 fokig hajlik. A vállban érzett feszülés a határ.",
+   "safety": "Ez a gyakorlat a váll mozgásának végpontjáig megy. Ne csináld, ha fáj a vállad, vagy valaha kificamodott; a gyémánt fekvőtámasz biztonságosabb választás.",
+   "easier": "Csinálj gyémánt fekvőtámaszt térden.",
+   "harder": "Ne menj mélyebbre. Válts gyémánt fekvőtámaszra vagy tolódzkodásra párhuzamos korláton."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Told a széket a falnak, hogy ne csúszhasson el.",
+    "Tedd a kezed az ülés szélére, vállszélességben.",
+    "Lépj hátra a lábaddal, és egyenesítsd ki a tested."
+   ],
+   "steps": [
+    "Ereszkedj úgy, hogy a könyököd a tested mellett marad.",
+    "Állj meg, amikor a mellkasod közel van a székhez.",
+    "Told el magad, és nyújtsd ki a karod."
+   ],
+   "good": "A mellkasod nagyon közel van az üléshez.",
+   "safety": "Ne használj olyan széket, amelynek kereke van, összecsukható vagy nagyon könnyű.",
+   "easier": "Használj magasabb felületet, például konyhapultot vagy falat.",
+   "harder": "Használj alacsonyabb felületet vagy a padlót."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Állj egyenesen, és tartsd a kézi súlyzókat a tested mellett.",
+    "Tartsd a könyököd a tested mellett.",
+    "Tartsd egyenesen a csuklód, és feszesen a hasad."
+   ],
+   "steps": [
+    "A könyököd ne mozduljon; hajlítsd fel a kézi súlyzókat, közben fordítsd felfelé a tenyered.",
+    "Feszíts rá egy pillanatra, amikor az alkarod majdnem függőleges.",
+    "Engedd le lassan, amíg kinyúlik a karod."
+   ],
+   "good": "Lent a karod nyújtott, fent a súlyzók a vállad előtt vannak.",
+   "safety": "Ha fáj a csuklód, a tenyereid nézzenek egymás felé.",
+   "easier": "Csináld ülve, vagy egyszerre egy karral.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Állj egyenesen, a tenyered a tested felé néz.",
+    "Tartsd a könyököd a tested mellett.",
+    "Tartsd a vállad lent és hátul."
+   ],
+   "steps": [
+    "Emeld a kézi súlyzókat a vállad elé a tenyered elfordítása nélkül.",
+    "Várj egy pillanatot.",
+    "Engedd le lassan, amíg kinyúlik a karod."
+   ],
+   "good": "Lent a karod nyújtott, fent a súlyzók a vállad előtt vannak.",
+   "easier": "Dolgozz egyszerre egy karral.",
+   "harder": "Várj fent 1 másodpercet."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Feküdj a hátadra, és nyomd a derekad a padlóhoz.",
+    "Emeld a térded 90 fokba.",
+    "Tedd az ujjbegyeidet a fejed mellé, de ne húzd vele a fejed."
+   ],
+   "steps": [
+    "Húzd az egyik térded a mellkasodhoz, közben a másik lábad kinyúlik.",
+    "Fordítsd el a felsőtested, és közelítsd az ellentétes vállad a térdedhez.",
+    "Várj 1 másodpercet, és lassan válts oldalt."
+   ],
+   "good": "A lapockád elemelkedik a padlótól, a másik lábad pedig nyújtott.",
+   "safety": "Ha elemelkedik a derekad a padlótól, feljebb nyújtsd ki a lábad.",
+   "easier": "Az ismétlések között érintsd meg lábujjheggyel a padlót.",
+   "harder": "A padlóhoz közelebb nyújtsd ki a lábad."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Feküdj a hátadra, a karod a tested mellett.",
+    "Nyomd a derekad a padlóhoz.",
+    "Tartsd együtt a lábad, és kicsit hajlítsd be a térded."
+   ],
+   "steps": [
+    "Emeld a lábad, amíg egyenesen felfelé mutat.",
+    "Engedd le lassan, közben a derekad a padlón marad.",
+    "Állj meg, mielőtt a derekad emelkedni kezd, aztán emeld fel újra a lábad."
+   ],
+   "good": "A legalsó pont közvetlenül az előtt van, hogy a derekad elemelkedik. A lábadnak nem kell a padlóhoz érnie.",
+   "safety": "Hátfájás esetén csináld hajlított térddel.",
+   "easier": "Hajlítsd be a térded 90 fokig, vagy dolgozz egyszerre egy lábbal.",
+   "harder": "Engedd lejjebb, és várj lent 1 másodpercet."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Feküdj a hátadra, és nyomd a derekad a padlóhoz.",
+    "Tedd a kezed a tested mellé.",
+    "Emeld mindkét lábad 15-30 cm-re a padlótól."
+   ],
+   "steps": [
+    "Tartsd nyújtva a lábad, és tegyél kis rúgásokat, felváltva a két lábaddal.",
+    "Minden rúgásnál maradjon a derekad a padlón.",
+    "Amikor emelkedni kezd, emeld magasabbra a lábad, vagy fejezd be a sorozatot."
+   ],
+   "good": "Időre vagy a rúgások számára dolgozz. A sorozat akkor ér véget, amikor a derekad elemelkedik.",
+   "safety": "Hátfájás esetén tartsd magasabban a lábad.",
+   "easier": "Hajlítsd be a térded, vagy emeld a lábad 45 fokig.",
+   "harder": "Tartsd a lábad közelebb a padlóhoz."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Vedd fel a fekvőtámasz helyzetet, a vállad a csuklód fölött.",
+    "Feszítsd meg a hasad, és tartsd a csípőd vállmagasságban.",
+    "Told el magadtól a padlót a kezeddel."
+   ],
+   "steps": [
+    "Húzd az egyik térded a mellkasod felé.",
+    "Válts lábat, és húzd be a másik térded.",
+    "Csak addig gyorsíts, amíg a csípőd nyugodt marad."
+   ],
+   "good": "A térded a mellkasod alá ér, a csípőd pedig ugyanolyan magasan marad.",
+   "safety": "Ha fáj a csuklód, tedd a kezed padra.",
+   "easier": "Lépj lassan, vagy tedd magasabbra a kezed.",
+   "harder": "Húzd a térded az ellentétes könyököd felé."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Vedd fel a fekvőtámasz vagy az alkartámasz helyzetet.",
+    "Tartsd a vállad a kezed vagy a könyököd fölött.",
+    "Zárd össze a lábad, és feszítsd meg a hasad és a farizmod."
+   ],
+   "steps": [
+    "Ugorj szét a lábaddal, a vállnál kicsit szélesebbre.",
+    "Puhán ugorj vissza zárt lábbal.",
+    "A csípőd és a vállad ne mozduljon."
+   ],
+   "good": "A lábad nyílik és zárul, közben a csípőd nyugodt marad.",
+   "safety": "Ha kerülnéd az ugrás ütését, egyenként lépj ki a lábaddal.",
+   "easier": "Ugrás helyett lépj ki és vissza.",
+   "harder": "Csináld alkartámaszban."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Feküdj a padra, a szemed a rúd alatt, a lábad szilárdan a padlón.",
+    "Fogd a rudat a vállnál kicsit szélesebben, a hüvelykujjad körbefogja. Lent az alkarod legyen függőleges.",
+    "Húzd a lapockáidat hátra és le, a csípőd maradjon a padon."
+   ],
+   "steps": [
+    "Vedd ki a rudat az állványból, és tartsd a vállad fölött.",
+    "Engedd a mellkasod alsó részéhez, a felkarod kb. 45-70 fokra a testedtől.",
+    "Finoman érintsd meg a mellkasod, és nyomd fel, kicsit hátra, pattintás nélkül."
+   ],
+   "good": "A rúd finoman a mellkasodhoz ér, fent a karod nyújtott.",
+   "safety": "Állítsd a biztonsági rudakat mellmagasságba, vagy eddz társsal. Ha fáj a vállad, fogd szűkebben.",
+   "easier": "Használj kézi súlyzókat vagy mellnyomó gépet.",
+   "harder": "Várj 1 másodpercet a mellkasodon."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Ülj egy vízszintes pad végére, a kézi súlyzók a térdeden.",
+    "Dőlj hátra, és a térdeddel segítsd fel a súlyzókat.",
+    "Húzd a lapockáidat hátra és le, a csípőd maradjon a padon."
+   ],
+   "steps": [
+    "Nyomd a kézi súlyzókat a mellkasod fölé.",
+    "Engedd a mellkasod mellé, a felkarod kb. 45 fokra a testedtől, az alkarod függőleges.",
+    "Állj meg, amikor nyúlást érzel a melledben, aztán nyomd fel."
+   ],
+   "good": "Lent a súlyzók a mellkasoddal egy magasságban vannak, fent a karod nyújtott.",
+   "safety": "A sorozat után hozd a súlyzókat a térdedre, és ülj fel. Ne ejtsd le őket oldalra.",
+   "easier": "Használj kisebb súlyt, vagy dolgozz egyszerre egy karral.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Állítsd a padot 30-45 fokra.",
+    "Fogd a rudat a vállnál kicsit szélesebben, és nyomd a lapockáidat a padba.",
+    "A lábad maradjon a padlón, a csípőd a padon."
+   ],
+   "steps": [
+    "Vidd a rudat a mellkasod felső része fölé.",
+    "Engedd közvetlenül a kulcscsontod alá, függőleges alkarral.",
+    "Nyomd fel ugyanazon az íven."
+   ],
+   "good": "A rúd a mellkasod felső részéhez ér, vagy nagyon közel jut hozzá.",
+   "safety": "Használj biztonsági rudakat, vagy eddz társsal.",
+   "easier": "Használj kézi súlyzókat vagy kisebb dőlésszögű padot.",
+   "harder": "Várj lent 1 másodpercet."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Állítsd a padot 30-45 fokra.",
+    "Tedd a kézi súlyzókat a térdedre, és hátradőlés közben a térdeddel segítsd fel őket.",
+    "Húzd a lapockáidat hátra és le."
+   ],
+   "steps": [
+    "Nyomd a kézi súlyzókat a mellkasod felső része fölé.",
+    "Engedd a mellkasod mellé, a felkarod kb. 45 fokra a testedtől, az alkarod függőleges.",
+    "Állj meg, amikor nyúlást érzel a melledben, aztán nyomd fel."
+   ],
+   "good": "A súlyzók a mellkasod felső részével egy magasságban vannak, és ott nyúlást érzel.",
+   "safety": "A sorozat után hozd a súlyzókat a térdedre, és ülj fel. Ne ejtsd le őket oldalra.",
+   "easier": "Használj kisebb súlyt, vagy dolgozz egyszerre egy karral.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Rögzítsd erősen a lábad a párnák alatt.",
+    "Fogd a rudat a vállnál kicsit szélesebben, és húzd hátra a lapockáidat.",
+    "Vedd ki a rudat az állványból egy társ segítségével."
+   ],
+   "steps": [
+    "Irányítva engedd a rudat a mellkasod alsó részéhez.",
+    "Állj meg, amikor finoman a mellkasodhoz ér.",
+    "Nyomd fel, amíg a vállad fölé kerül."
+   ],
+   "good": "A rúd a mellkasod alsó részéhez ér.",
+   "safety": "Ha kicsúszik a kezedből a rúd, a nyakad felé gurul, ezért soha ne csináld társ nélkül. Magas vérnyomás vagy zöldhályog esetén kerüld a fejjel lefelé helyzeteket.",
+   "easier": "Használj kézi súlyzókat vagy mellnyomó gépet.",
+   "harder": "3-4 másodperc alatt engedd le a rudat."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Feküdj a hátadra, a lábad a padlón, a lapockáid a padba nyomva.",
+    "Tarts könnyű kézi súlyzókat a mellkasod fölött, a tenyerek egymás felé néznek.",
+    "Kicsit hajlítsd be a könyököd, és tartsd ezt a szöget."
+   ],
+   "steps": [
+    "Nyisd a karod oldalra széles ívben.",
+    "Állj meg, amikor a kezed a mellkasoddal egy magasságban van.",
+    "Ugyanazon az íven hozd vissza, mintha egy fát ölelnél át."
+   ],
+   "good": "Lent a kezed a mellkasoddal vagy a válladdal egy magasságban van. Ne menj lejjebb.",
+   "safety": "Itt soha ne használj nehéz súlyt. Ha éles húzódást érzel a válladban, legyen rövidebb a mozgás.",
+   "easier": "Használd a pec deck gépet vagy a csigát.",
+   "harder": "Várj lent 1 másodpercet."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Állítsd a csigákat vállmagasságba vagy kicsit feljebb.",
+    "Lépj egyet előre, az egyik láb elöl, és dőlj kissé előre.",
+    "Tartsd fent a mellkasod, a könyököd legyen kissé hajlítva."
+   ],
+   "steps": [
+    "Széles ívben hozd össze a kezed magad előtt.",
+    "Feszítsd meg a melled 1 másodpercre.",
+    "Nyisd lassan, amíg a karod vállmagasságba ér."
+   ],
+   "good": "Elöl a kezed összeér; hátul a karod vállmagasságban van.",
+   "safety": "Ha a kábelek hátrahúznak, túl nagy a súly.",
+   "easier": "Használj kisebb súlyt, vagy ülj le.",
+   "harder": "Tartsd meg elöl 2 másodpercig."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Állítsd a csigákat magasra az alsó mellhez, vállmagasságba a középső mellhez vagy alacsonyra a felső mellhez.",
+    "Állj középre, lépj egyet előre, és csípőből dőlj kissé előre.",
+    "Tartsd lent a vállad, a könyököd legyen kissé hajlítva."
+   ],
+   "steps": [
+    "Hozd össze a kezed a tested előtt.",
+    "Ha kényelmes, kicsit keresztezd a csuklódat, és feszítsd meg a melled.",
+    "Nyisd lassan, amíg a karod a tested vonalába ér."
+   ],
+   "good": "A kezed elöl összeér vagy kissé keresztezi egymást.",
+   "safety": "Ha fáj a vállad eleje, ne keresztezd a kezed.",
+   "easier": "Dolgozz egyszerre egy karral.",
+   "harder": "Tartsd meg a keresztezett helyzetet 2 másodpercig."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Állítsd be az ülést úgy, hogy a fogantyúk a mellkasod közepével egy magasságban legyenek.",
+    "Nyomd a hátad és a lapockáidat a támlának, a lábad legyen a padlón.",
+    "Tartsd a csuklód az alkarod vonalában."
+   ],
+   "steps": [
+    "Told előre a fogantyúkat.",
+    "Várj egy pillanatot, amikor kinyúlt a karod, a könyököd hirtelen kiakasztása nélkül.",
+    "Lassan engedd vissza, amíg nyúlást érzel a melledben. Ne hagyd, hogy a súlyok csattanjanak."
+   ],
+   "good": "Hátul a fogantyúk közel vannak a mellkasodhoz; elöl a karod nyújtott.",
+   "safety": "Ha a fogantyúk messze a mellkasod mögül indulnak, állítsd előrébb a kiinduló helyzetet.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Nyomj egy karral, vagy 4 másodperc alatt engedd vissza."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Állítsd be az ülést úgy, hogy a kezed mell- és vállmagasság között legyen.",
+    "Nyomd a hátad a támlának.",
+    "Kicsit hajlítsd be a könyököd, és tartsd ezt a szöget."
+   ],
+   "steps": [
+    "Hozd össze a gép karjait magad előtt.",
+    "Feszítsd meg a melled 1 másodpercre.",
+    "Nyisd lassan, amíg kellemes nyúlást érzel a melledben."
+   ],
+   "good": "A fogantyúk elöl összeérnek; hátul a karod csak kicsit kerül a tested mögé.",
+   "safety": "Olyan kiinduló helyzetet válassz, amely nem feszíti hátra a vállad.",
+   "easier": "Nyisd kevésbé szélesre.",
+   "harder": "Tartsd meg elöl 2 másodpercig."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Állj csípőszélességű terpeszbe, a rúd a talpad közepe fölött.",
+    "Hajolj előre csípőből, és fogd meg a rudat közvetlenül a lábad mellett.",
+    "Érintsd a sípcsontod a rúdhoz, emeld meg a mellkasod, és egyenesítsd ki a hátad. A vállad kicsit a rúd előtt van."
+   ],
+   "steps": [
+    "Vegyél mély levegőt, feszítsd meg a hasad, és feszítsd meg a karod a rúdon.",
+    "Told el a padlót a lábaddal. A mellkas és a csípő együtt emelkedik, a rúd a lábad közelében marad.",
+    "A végén állj egyenesen, aztán told hátra a csípőd, és ugyanazon az úton engedd le a rudat."
+   ],
+   "good": "Fent egyenesen állsz, nyújtott csípővel és térddel, hátradőlés nélkül.",
+   "safety": "Fejezd be a sorozatot, ha görbülni kezd a hátad. Porckorongsérv vagy friss hátfájás esetén előbb fordulj szakemberhez. Ha az egyik tenyered felfelé, a másik lefelé fogja a rudat, a felfelé fordított kar bicepszína túlterhelődhet.",
+   "easier": "Tedd a rudat emelvényre, vagy használj trap bart.",
+   "harder": "Kis lépésekben növeld a súlyt."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Fogd a rudat a vállnál kicsit szélesebben, a tenyered előre néz.",
+    "Lógj nyújtott karral, és feszítsd meg a hasad.",
+    "Először húzd le a vállad, távol a fületől."
+   ],
+   "steps": [
+    "Húzd a könyököd le a bordáid felé, így emeld fel magad.",
+    "Várj egy pillanatot, amikor az állad eléri a rudat.",
+    "Ereszkedj 2-3 másodpercig, amíg kinyúlik a karod."
+   ],
+   "good": "Fent az állad a rúddal egy magasságban van, lent a karod nyújtott.",
+   "safety": "Ne ugorj le a rúdról; használj fellépőt.",
+   "easier": "Használj gumiszalagot, rásegítő gépet, vagy csak a lassú ereszkedést csináld.",
+   "harder": "Akassz súlyt a derekadra."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Válaszd ki a rásegítést a gépen. A nagyobb súly nagyobb segítséget jelent.",
+    "Fogd a fogantyúkat a vállnál kicsit szélesebben, és egymás után tedd a térdeidet a párnára.",
+    "Lógj nyújtott karral, és feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Húzd a könyököd le a bordáid felé, így emeld fel magad.",
+    "Várj egy pillanatot, amikor az állad eléri a rudat.",
+    "Ereszkedj 2-3 másodpercig, amíg kinyúlik a karod."
+   ],
+   "good": "Fent az állad a rúddal egy magasságban van, lent a karod nyújtott.",
+   "safety": "Egyszerre egy térddel szállj le, és kapaszkodj, amíg a lábad a fellépőn van. A párna felugrik.",
+   "easier": "Állíts be több segítséget, vagy használj vastagabb gumiszalagot.",
+   "harder": "Egy-két hetente állíts be kicsit kevesebb segítséget."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Állítsd be a párnát úgy, hogy szorosan tartsa a combod.",
+    "Fogd a rudat a vállnál kicsit szélesebben.",
+    "Tartsd fent a mellkasod, és legfeljebb 20-30 fokkal dőlj hátra."
+   ],
+   "steps": [
+    "Először húzd le a vállad.",
+    "Húzd a könyököd le és a tested felé, a rudat pedig vidd a mellkasod felső részéhez.",
+    "Állj meg, amikor a könyököd lefelé helyett hátrafelé indulna, aztán lassan engedd fel a rudat."
+   ],
+   "good": "A rúd közel ér a mellkasod felső részéhez, fent a karod nyújtott.",
+   "safety": "Ne húzd a rudat a nyakad mögé. Nincs bizonyított előnye, és terheli a vállat meg a nyakat.",
+   "easier": "Fogd szűkebben, vagy úgy, hogy a tenyereid egymás felé néznek.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Fogd a rudat a vállnál kicsit szélesebben.",
+    "Kicsit hajlítsd be a térded, és told hátra a csípőd, amíg a felsőtested 45 fok és a majdnem vízszintes között van.",
+    "Tartsd egyenesen a hátad, és hagyd lógni a karod."
+   ],
+   "steps": [
+    "Húzd hátra a könyököd, és vidd a rudat a köldököd felé.",
+    "Szorítsd össze a lapockáidat 1 másodpercre.",
+    "Lassan engedd le a rudat, a felsőtested szöge ne változzon."
+   ],
+   "good": "A rúd közel ér a köldöködhöz, lent a karod nyújtott.",
+   "safety": "Amikor elfárad a derekad, a felsőtested emelkedni kezd. Ott fejezd be a sorozatot.",
+   "easier": "Csinálj mellkastámaszos evezést vagy egykaros evezést kézi súlyzóval.",
+   "harder": "Minden ismétlést a padlón lévő rúddal kezdj."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Fogj egy széles rudat a vállnál kicsit szélesebben.",
+    "Ülj egyenesen, kissé hajlított térddel.",
+    "Emeld meg a mellkasod, és húzd le a vállad."
+   ],
+   "steps": [
+    "Húzd a könyököd kifelé és hátra, a rudat pedig vidd a mellkasod alsó részéhez.",
+    "Szorítsd össze a lapockáidat 1 másodpercre.",
+    "Lassan engedd vissza, amíg kinyúlik a karod, a hátad görbítése nélkül."
+   ],
+   "good": "A könyököd a tested vonalában vagy kicsit mögötte van.",
+   "easier": "Használj mellkastámaszos gépet.",
+   "harder": "Tartsd meg hátul 2 másodpercig."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Tedd a lábad a talplemezre, és kicsit hajlítsd be a térded.",
+    "Fogd meg a fogantyút, és ülj egyenesen.",
+    "Emeld meg a mellkasod, és feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Először húzd hátra a lapockáidat.",
+    "Húzd a fogantyút a köldöködhöz, a könyököd a tested mellett.",
+    "Feszítsd meg 1 másodpercre, és lassan engedd vissza, amíg kinyúlik a karod."
+   ],
+   "good": "A könyököd kicsit a tested mögött van; elöl a karod nyújtott.",
+   "safety": "Ne görbítsd a hátad, amikor felveszed vagy leteszed a súlyt.",
+   "easier": "Csinálj mellkastámaszos evezést.",
+   "harder": "4 másodperc alatt engedd vissza."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Állítsd be a párnát úgy, hogy a felső széle a mellkasod felső részénél legyen.",
+    "Tedd le szilárdan a lábad, és támaszd a mellkasod a párnának.",
+    "Nyújtsd ki a karod, és fogd meg a fogantyúkat."
+   ],
+   "steps": [
+    "Húzd hátra a könyököd, és vidd a súlyt a tested felé.",
+    "Szorítsd össze a lapockáidat 1 másodpercre.",
+    "Engedd le lassan, amíg kinyúlik a karod."
+   ],
+   "good": "Fent a könyököd túljut a testeden, lent a karod nyújtott.",
+   "safety": "Mellkastámasz nélkül tartsd egyenesen a hátad, és hagyd abba, amikor elfárad.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Tartsd meg fent 2 másodpercig."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Tedd az egyik kezed a padra a vállad alá, az egyik térded pedig a csípőd alá.",
+    "Egyenesítsd ki a hátad, a nyakad legyen hosszú.",
+    "Fogd a kézi súlyzót a másik kezedbe, és nyújtsd ki a karod."
+   ],
+   "steps": [
+    "Húzd hátra a könyököd a csípőd felé.",
+    "Várj egy pillanatot a legmagasabb ponton, amelyet a tested elfordítása nélkül elérsz.",
+    "Lassan engedd le, amíg kinyúlik a karod, de a vállad ne ejtsd le."
+   ],
+   "good": "Fent a könyököd túljut a testeden, lent a karod nyújtott.",
+   "safety": "Ne görbe háttal vedd fel a súlyzót a padlóról; hajlítsd be a térded.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Lent tartsd meg a nyúlást 1 másodpercig."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Állítsd a csigát felülre, és akassz rá egy egyenes rudat vagy kötelet.",
+    "Lépj egyet-kettőt hátra, csípőből dőlj előre, és kicsit hajlítsd be a térded.",
+    "Nyújtsd ki a karod kissé hajlított könyökkel, és tartsd ezt a szöget."
+   ],
+   "steps": [
+    "Széles ívben húzd le a rudat a combodhoz.",
+    "Feszítsd meg a hátad oldalsó izmait 1 másodpercre.",
+    "Lassan engedd fel, amíg a karod fejmagasságba ér."
+   ],
+   "good": "Lent a kezed a combodnál van, fent a füleddel egy magasságban.",
+   "easier": "Állj egyenesebben, és legyen rövidebb a mozgás.",
+   "harder": "Fent tartsd meg a nyúlást 1 másodpercig."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Állítsd a rudat az állványban a mellkasod felső részének magasságába, és fogd a vállnál kicsit szélesebben.",
+    "Támaszd a rudat a mellkasod felső részére, a könyököd kicsit előtte legyen.",
+    "Feszítsd meg a farizmod és a hasad."
+   ],
+   "steps": [
+    "Vidd kicsit hátra a fejed, és nyomd a rudat egyenesen fel, az arcodhoz közel.",
+    "Amikor a rúd elhagyja a homlokod, vidd a fejed a két karod közé.",
+    "Várj fent egy pillanatot, és ugyanazon az úton engedd a rudat a mellkasod felső részéhez."
+   ],
+   "good": "Fent a rúd, a váll, a csípő és a talp közepe egy vonalban van.",
+   "safety": "Ha nem tudod a hátad homorítása nélkül a fejed fölé emelni a karod, kezdd ülve vagy kézi súlyzókkal.",
+   "easier": "Csinálj ülő vállnyomást kézi súlyzóval.",
+   "harder": "Várj lent 1 másodpercet."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Állítsd a padot 75-85 fokra.",
+    "Nyomd a csípőd és a hátad a támlának, a lábad legyen a padlón.",
+    "Vidd a kézi súlyzókat vállmagasságba, a könyököd kicsit a tested előtt."
+   ],
+   "steps": [
+    "Nyomd a kézi súlyzókat felfelé és kissé befelé.",
+    "Várj egy pillanatot, amikor kinyúlt a karod, de ne koccintsd össze a súlyzókat.",
+    "Lassan engedd le, amíg a súlyzók fül- és vállmagasság közé érnek."
+   ],
+   "good": "Lent a súlyzók fül- és vállmagasság között vannak, fent a karod nyújtott.",
+   "safety": "A térdeddel segítsd a súlyzókat a kiinduló helyzetbe.",
+   "easier": "Dolgozz egyszerre egy karral, vagy használj gépet.",
+   "harder": "Várj lent 1 másodpercet."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Csípőből dőlj előre, amíg a felsőtested majdnem vízszintes, vagy támaszd a mellkasod egy döntött padra.",
+    "Tarts könnyű kézi súlyzókat, a tenyerek egymás felé néznek.",
+    "Kicsit hajlítsd be a könyököd, és tartsd ezt a szöget."
+   ],
+   "steps": [
+    "Nyisd a karod oldalra vállmagasságban.",
+    "Tartsd a kezed a füled vonalában; ne a csípőd felé húzd.",
+    "Várj egy pillanatot, és engedd le lassan."
+   ],
+   "good": "A karod a tested vonalában van.",
+   "safety": "Ha elfárad a derekad, válaszd a pados változatot.",
+   "easier": "Támaszd a mellkasod egy 45 fokra állított padra.",
+   "harder": "Tartsd meg fent 2 másodpercig."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Ülj egy padra, amelynek függőleges a támlája.",
+    "Tartsd a kézi súlyzókat állmagasságban, a tenyered feléd néz.",
+    "Feszítsd meg a hasad, és nyomd a hátad a támlának."
+   ],
+   "steps": [
+    "Nyisd a könyököd oldalra, és fordítsd előre a tenyered.",
+    "A fordítás végén nyomd fel.",
+    "Ugyanígy engedd le, közben fordítsd vissza."
+   ],
+   "good": "Lent a tenyered feléd néz, fent előre.",
+   "safety": "Ha fáj a vállad, csináld a vállnyomást kézi súlyzóval, fordítás nélkül.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Állítsd a csigát szemmagasságba, és akassz rá kötelet.",
+    "Fogd meg a kötél két végét úgy, hogy a hüvelykujjad feléd mutasson.",
+    "Lépj egyet-kettőt hátra, és állj egyenesen."
+   ],
+   "steps": [
+    "Húzd a kötelet az arcod felé, a könyököd magasan és szélesen.",
+    "A végén vidd szét a kezed a füled mellé, és fordítsd hátra a hüvelykujjad.",
+    "Várj 1-2 másodpercet, és lassan engedd vissza, amíg kinyúlik a karod."
+   ],
+   "good": "A kezed a füled mellett van, a könyököd vállmagasságban.",
+   "safety": "Ez nem nehéz súllyal végzett gyakorlat; a cél az irányítás.",
+   "easier": "Használj gumiszalagot.",
+   "harder": "Tartsd meg a végén 3 másodpercig."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Fogd a rudat a vállnál szélesebben.",
+    "Állj egyenesen, hátrahúzott vállal.",
+    "Ha valaha volt gondod a válladdal, hagyd ki ezt a gyakorlatot, és csinálj oldalemelést."
+   ],
+   "steps": [
+    "Nyisd a könyököd oldalra, és emeld a rudat a testedhez közel.",
+    "Állj meg, mielőtt vagy amikor a könyököd eléri a vállmagasságot.",
+    "Engedd le lassan."
+   ],
+   "good": "A rúd a mellkasod közepénél van, a könyököd nem magasabb a válladnál.",
+   "safety": "Ez a mozgás becsípheti a vállat, és a szakértők sem értenek egyet róla. Ne csináld, ha fáj a vállad.",
+   "easier": "Használj kézi súlyzókat, vagy csinálj inkább oldalemelést.",
+   "harder": "Súlynövelés helyett csinálj több ismétlést."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Fogd a rudat vállszélességben, tenyérrel felfelé.",
+    "Tartsd a könyököd a tested mellett.",
+    "Feszítsd meg a hasad és a farizmod."
+   ],
+   "steps": [
+    "A könyököd ne mozduljon; hajlítsd fel a rudat a vállad elé.",
+    "Fent feszíts rá egy pillanatra.",
+    "2-3 másodperc alatt engedd le, amíg kinyúlik a karod."
+   ],
+   "good": "Lent a karod nyújtott, fent az alkarod majdnem függőleges.",
+   "safety": "Ha fáj a csuklód, használj EZ rudat.",
+   "easier": "Használj kézi súlyzókat vagy csigát.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Állítsd be az ülést úgy, hogy a hónaljad a párna felső szélén nyugodjon.",
+    "Fektesd a teljes felkarod a párnára.",
+    "Fogd a rudat vállszélességben."
+   ],
+   "steps": [
+    "Hajlítsd a súlyt a vállad felé.",
+    "Fent feszíts rá egy pillanatra.",
+    "3 másodperc alatt engedd le, amíg a karod majdnem nyújtott. Ne ejtsd le lent a súlyt."
+   ],
+   "good": "Lent a karod nyújtott, de még irányítod a súlyt.",
+   "safety": "A bicepszín terhelése lent a legnagyobb, és ritka esetekben ínszakadást is leírtak. Kis lépésekben növeld a súlyt.",
+   "easier": "Használd a gépet, vagy egyszerre egy kézi súlyzót.",
+   "harder": "Várj lent 1 másodpercet, irányítva."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Állítsd be az ülést úgy, hogy a könyököd a gép forgáspontjával egy vonalban legyen.",
+    "Fektesd a felkarod a párnára.",
+    "Fogd meg a fogantyúkat tenyérrel felfelé."
+   ],
+   "steps": [
+    "Hajlítsd a fogantyúkat a vállad felé.",
+    "Feszítsd meg 1 másodpercre.",
+    "2-3 másodperc alatt engedd vissza, amíg kinyúlik a karod. Ne hagyd, hogy a súlyok csattanjanak."
+   ],
+   "good": "Lent a karod nyújtott, fent teljesen hajlított.",
+   "safety": "Hagyd abba, ha éles fájdalmat érzel a könyököd elülső részén.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Dolgozz egyszerre egy karral."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Állítsd a csigát alulra, és akassz rá egy fogantyút.",
+    "Állj háttal a csigának, és lépj egyet előre.",
+    "Hagyd, hogy a karod a tested mögé nyúljon, a mellkasod előre néz."
+   ],
+   "steps": [
+    "Tartsd hátul a könyököd, és hajlítsd a fogantyút a vállad felé.",
+    "Feszíts rá egy pillanatra.",
+    "Lassan engedd vissza, amíg a karod teljesen kinyúlik mögötted."
+   ],
+   "good": "Lent a karod nyújtva van a tested mögött.",
+   "safety": "Ha fáj a vállad eleje, állj közelebb a csigához.",
+   "easier": "Csinálj sima csigás bicepszhajlítást.",
+   "harder": "Lent tartsd meg a nyúlást 1-2 másodpercig."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Állítsd a padot 45-60 fokra, és támaszd rá a mellkasod.",
+    "Hagyd a karod egyenesen lelógni.",
+    "Nyomd erősen a lábujjaidat a padlóba."
+   ],
+   "steps": [
+    "Hajlítsd fel a súlyt úgy, hogy a felkarod egyáltalán nem mozdul.",
+    "Fent feszítsd meg 1 másodpercre.",
+    "Engedd le lassan, amíg kinyúlik a karod."
+   ],
+   "good": "Lent a karod nyújtva lóg, fent teljesen hajlított.",
+   "easier": "Használj könnyebb kézi súlyzókat.",
+   "harder": "Tartsd meg fent 2 másodpercig."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Állítsd a csigát a fejed fölé, és akassz rá egy rudat vagy kötelet.",
+    "Állj közel a géphez, és dőlj kissé előre.",
+    "Tartsd a könyököd rögzítve a tested mellett."
+   ],
+   "steps": [
+    "Nyomd le a rudat a combodhoz, csak az alkarod mozogjon.",
+    "Amikor kinyúlt a karod, feszítsd meg 1 másodpercre, a könyököd hirtelen kiakasztása nélkül.",
+    "Lassan engedd fel, amíg az alkarod mellmagasságba ér."
+   ],
+   "good": "Lent a karod nyújtott, fent a kezed mellmagasságban van.",
+   "safety": "Ha fáj a könyököd, használj kötelet és kisebb súlyt.",
+   "easier": "Használj gumiszalagot.",
+   "harder": "Lent húzd szét a kötél két végét."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Tarts egy kézi súlyzót két kézzel a felső tárcsája alatt.",
+    "Emeld a fejed fölé, és tedd az egyik lábad kicsit előre.",
+    "Húzd le a bordáidat, a könyököd mutasson előre."
+   ],
+   "steps": [
+    "A felkarod ne mozduljon; engedd a súlyzót a fejed mögé.",
+    "Állj meg, amikor a könyököd kb. 90 fokos, vagy kellemes nyúlást érzel.",
+    "Nyújtsd ki felfelé a karod."
+   ],
+   "good": "Lent a súlyzó a nyakad mögött van, fent a karod nyújtott.",
+   "safety": "Ellenőrizd, hogy a súlyzó jól rögzül. Ha fej fölé emelt karral fáj a vállad, csinálj inkább tricepsz letolást.",
+   "easier": "Dolgozz egy karral, kis súllyal, vagy használj csigát.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Feküdj egy padra, a lábad a padlón.",
+    "Fogj egy EZ rudat vállszélességben vagy kicsit szűkebben.",
+    "Nyújtsd ki a karod, és kissé döntsd a felkarod a fejed felé."
+   ],
+   "steps": [
+    "A felkarod ne mozduljon, csak a könyököd hajlítsd.",
+    "Engedd a rudat közvetlenül a homlokod mögé.",
+    "Nyújtsd ki a karod, a könyököd ne nyíljon szét."
+   ],
+   "good": "Lent a rúd közvetlenül a homlokod mögött van, fent a karod nyújtott.",
+   "safety": "A súly az arcod fölött van, ezért eddz társsal, vagy használj kézi súlyzókat. Ha fáj a könyököd, válts letolásra.",
+   "easier": "Használj kézi súlyzókat, vagy feküdj a padlóra.",
+   "harder": "Várj lent 1 másodpercet."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Fogd a rudat vállszélességben. Ne vidd olyan közel a kezed, hogy összeérjen.",
+    "Húzd hátra a lapockáidat, és tedd a lábad a padlóra.",
+    "Vidd a rudat a vállad fölé."
+   ],
+   "steps": [
+    "Engedd a rudat a mellkasod alsó részéhez, a könyököd a bordáid mellett.",
+    "Állj meg, amikor finoman a mellkasodhoz ér.",
+    "Nyomd fel, amíg kinyúlik a karod."
+   ],
+   "good": "A rúd a mellkasodhoz ér, fent a karod nyújtott.",
+   "safety": "Használj biztonsági rudakat, vagy eddz társsal. Ha fáj a csuklód, fogd kicsit szélesebben a rudat.",
+   "easier": "Használj kézi súlyzókat vagy gépet.",
+   "harder": "Várj 1 másodpercet a mellkasodon."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Tedd az egyik kezed egy padra vagy a térdedre, és csípőből dőlj előre.",
+    "Tartsd egyenesen a hátad.",
+    "Emeld a felkarod a tested vonalába, és hajlítsd a könyököd 90 fokba."
+   ],
+   "steps": [
+    "A felkarod ne mozduljon, az alkarod vidd hátra.",
+    "Amikor kinyúlt a karod, feszítsd meg 1 másodpercre.",
+    "Lassan térj vissza 90 fokba."
+   ],
+   "good": "Hátul a karod teljesen nyújtott.",
+   "easier": "Dolgozz egy karral és kis súllyal.",
+   "harder": "Használj csigát."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Tarts egy kézi súlyzót függőlegesen két kézzel, közel a mellkasodhoz.",
+    "Tedd a lábad kb. vállszélességbe, a lábujjak kissé kifelé.",
+    "A könyök lefelé mutat, a mellkas fent marad, a has feszes."
+   ],
+   "steps": [
+    "Hajlítsd együtt a csípőd és a térded, és ülj le a két lábad közé. A térded a lábujjak irányát követi.",
+    "A könyököd kerüljön a két térded közé, a súlyzó maradjon a mellkasodnál.",
+    "Told el magadtól a padlót teljes talppal. A mellkas és a csípő együtt emelkedik."
+   ],
+   "good": "A combod majdnem vízszintes, vagy olyan mélyen van, amennyire a sarkad felemelése és a derekad görbítése nélkül megy.",
+   "safety": "Ne hagyd, hogy a súlyzó előrehúzzon. Ha mégis, vegyél kisebb súlyt.",
+   "easier": "Guggolj súly nélkül, vagy ülj le egy dobozra.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Állítsd a rudat kicsit vállmagasság alá, és a felső hátadon támaszd meg, ne a nyakadon.",
+    "Szorítsd össze a lapockáidat, fogd erősen a rudat, és lépj hátra 2-3 kis lépéssel.",
+    "Tedd a lábad kb. vállszélességbe, a lábujjak kissé kifelé."
+   ],
+   "steps": [
+    "Lélegezz be, és feszítsd meg a teljes hasad.",
+    "Hajlítsd együtt a csípőd és a térded, és ülj le a két lábad közé. A térded a lábujjak irányát követi.",
+    "Told el magadtól a padlót teljes talppal. A mellkas és a csípő együtt emelkedik."
+   ],
+   "good": "A combod majdnem vízszintes, vagy olyan mélyen van, amennyire a sarkad felemelése és a derekad görbítése nélkül megy.",
+   "safety": "Állítsd a biztonsági rudakat a legalsó pontodhoz. Természetes, ha a térded kicsit túljut a lábujjaidon; ha erőből hátul tartod, a terhelés a csípődre és a derekadra kerül.",
+   "easier": "Csinálj goblet guggolást, vagy guggolj le egy dobozig.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Nyomd a hátad és a csípőd teljesen a támlának.",
+    "Tedd a lábad a talplemez közepére, csípő- és vállszélesség között.",
+    "Tartsd meg a súlyt a lábaddal, mielőtt kioldod a biztonsági zárat."
+   ],
+   "steps": [
+    "Hajlítsd be a térded a lábujjak irányába, és engedd le a talplemezt.",
+    "Állj meg, amikor a térded kb. 90 fokos, vagy mielőtt a csípőd elemelkedne a támláról.",
+    "A sarkadon és a talpad közepén át nyomj, és a végén ne akaszd ki teljesen a térded."
+   ],
+   "good": "Lent a térded kb. 90 fokos, a csípőd a támlán van; fent a térded kissé hajlított.",
+   "safety": "Soha ne akaszd ki hirtelen a térded. Fogd az oldalsó fogantyúkat, a kezed ne legyen a térdeden.",
+   "easier": "Használj kisebb súlyt és rövidebb mozgást.",
+   "harder": "Dolgozz egyszerre egy lábbal."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Állj egyenesen, a lábad csípőszélességben.",
+    "Tarts kézi súlyzókat a tested mellett, vagy kezdd súly nélkül.",
+    "Feszítsd meg a hasad, és nézz előre."
+   ],
+   "steps": [
+    "Lépj egy közepeset előre.",
+    "Hajlítsd be mindkét térded, és engedd a hátsó térded néhány centire a padlótól.",
+    "Nyomd a padlót a teljes elülső talpaddal, és állj fel."
+   ],
+   "good": "Az elülső combod majdnem vízszintes, a hátsó térded pedig megáll, mielőtt a padlóhoz érne.",
+   "safety": "Ha fáj a térded, a hátralépés általában kényelmesebb.",
+   "easier": "Maradj egy helyben, lépés nélkül, vagy kapaszkodj meg valamiben.",
+   "harder": "Csinálj sétáló kitörést, vagy használj nagyobb súlyt."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Állj egy erős doboz vagy pad elé, amely legfeljebb térdmagas.",
+    "Tedd rá az egyik teljes talpad, a sarkaddal együtt.",
+    "Feszítsd meg a hasad, és nézz előre."
+   ],
+   "steps": [
+    "Nyomd a dobozt a rajta lévő lábaddal, és állj fel egyenesen.",
+    "Ne lökd el magad a padlón lévő lábaddal; az csak követ.",
+    "Ugyanazzal a lábbal lassan lépj le. Fejezd be az egyik oldalt, vagy váltogasd a lábad."
+   ],
+   "good": "Fent a térded és a csípőd nyújtott, és egy pillanatra nyugodtan állsz.",
+   "safety": "Győződj meg róla, hogy a doboz nem csúszhat el és nem borulhat fel.",
+   "easier": "Használj alacsonyabb fellépőt, vagy kapaszkodj meg valamiben.",
+   "harder": "Tarts kézi súlyzókat, vagy 3 másodperc alatt ereszkedj le."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Nyomd a hátad a támlának, és igazítsd a térded a gép forgáspontjához.",
+    "Állítsd az alsó párnát közvetlenül a bokád fölé.",
+    "Fogd meg az oldalsó fogantyúkat."
+   ],
+   "steps": [
+    "Nyújtsd ki a lábad.",
+    "Fent feszítsd meg 1 másodpercre. Ne lökd fel a súlyt.",
+    "Lassan engedd le, amíg a térded kb. 90 fokos."
+   ],
+   "good": "Fent a lábad nyújtott, lent a térded legalább 90 fokig hajlik.",
+   "safety": "Keresztszalagműtét után vagy térdfájás esetén kérdezz meg egy szakembert, mielőtt ezt csinálod.",
+   "easier": "Használj kis súlyt a fájdalommentes tartományban.",
+   "harder": "Dolgozz egyszerre egy lábbal, vagy tartsd meg fent 2 másodpercig."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Igazítsd a térded a gép forgáspontjához.",
+    "Állítsd a párnát kicsit a sarkad fölé, a vádlid alá.",
+    "Fekve nyomd a csípőd a párnába. Ülve szorítsd a párnát a combodra."
+   ],
+   "steps": [
+    "Húzd a sarkad a feneked felé.",
+    "Amikor a térded 90 foknál jobban behajlott, feszítsd meg 1 másodpercre.",
+    "Lassan engedd vissza, amíg a lábad majdnem nyújtott."
+   ],
+   "good": "A térded 90 foknál jobban behajlik, visszafelé pedig megnyúlik a lábad.",
+   "safety": "Ha görcsöl a combod hátulja, használj kisebb súlyt.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Dolgozz egyszerre egy lábbal. Ha a termedben mindkét gép megvan, az ülő jobban építi az izmot."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Tartsd a rudat a combod előtt vállszélességben.",
+    "Tedd a lábad csípőszélességbe, kicsit hajlítsd be a térded, és tartsd ezt a szöget.",
+    "Emeld meg a mellkasod, és tartsd hátul a vállad."
+   ],
+   "steps": [
+    "Told hátra a csípőd, mintha a mögötted lévő falat akarnád megérinteni.",
+    "Csúsztasd le a rudat a lábad közelében.",
+    "Állj meg, amikor a csípőd már nem megy hátrébb, aztán told előre, és állj fel."
+   ],
+   "good": "A legtöbb embernél a rúd közvetlenül a térd alatt és a sípcsont közepe között áll meg. A hajlékonyságod dönt, nem a padló.",
+   "safety": "Ne görbítsd a hátad azért, hogy mélyebbre juss. Hátfájás esetén előbb kérdezz meg egy szakembert.",
+   "easier": "Használj kézi súlyzókat és rövidebb mozgást.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Tartsd a kézi súlyzókat a combod előtt, a tenyered feléd néz.",
+    "Tedd a lábad csípőszélességbe, kicsit hajlítsd be a térded, és tartsd ezt a szöget.",
+    "Emeld meg a mellkasod, és tartsd hátul a vállad."
+   ],
+   "steps": [
+    "Told hátra a csípőd, mintha a mögötted lévő falat akarnád megérinteni.",
+    "Engedd a súlyzókat a lábadhoz közel lecsúszni.",
+    "Állj meg, amikor a csípőd már nem megy hátrébb, aztán told előre, és állj fel."
+   ],
+   "good": "A legtöbb embernél a súlyzók közvetlenül a térd alatt és a sípcsont közepe között állnak meg. A hajlékonyságod dönt, nem a padló.",
+   "safety": "Ne görbítsd a hátad azért, hogy mélyebbre juss. Hátfájás esetén előbb kérdezz meg egy szakembert.",
+   "easier": "Használj kisebb súlyt és rövidebb mozgást.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Állj széles terpeszbe, és fordítsd ki a lábujjaidat 30-45 fokkal.",
+    "A rúd a talpad közepe fölött van. Fogd vállszélességben, a kezed a két lábad között.",
+    "Told a térded a lábujjaid felé, emeld meg a mellkasod, a vállad legyen kicsit a rúd előtt."
+   ],
+   "steps": [
+    "Lélegezz be, feszítsd meg a hasad, és feszítsd meg a karod a rúdon.",
+    "Tartsd kint a térded, és a lábaddal told szét a padlót.",
+    "Amikor a rúd elhagyja a térded, hozd előre a csípőd, és állj egyenesen. Irányítva engedd le."
+   ],
+   "good": "Fent a csípő és a térd együtt nyúlik ki, hátradőlés nélkül.",
+   "safety": "A tárcsák nagyon közel lehetnek a lábujjaidhoz, ezért emelés előtt nézd meg. Ha fáj az ágyékod, állj szűkebb terpeszbe.",
+   "easier": "Csinálj szumó felhúzást kettlebell-lel.",
+   "harder": "Kis lépésekben növeld a súlyt."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Támaszd a lapockáid alsó szélét egy padra.",
+    "Tedd a rudat párnával a csípőhajlatodba.",
+    "Úgy tedd le a lábad, hogy fent a sípcsontod függőleges legyen."
+   ],
+   "steps": [
+    "Kissé húzd be az állad, a bordáid maradjanak lent.",
+    "Nyomd a sarkad a padlóba, és emeld a csípőd, amíg a válladdal és a térdeddel egy vonalba kerül.",
+    "Feszítsd meg 1-2 másodpercre, és engedd le lassan."
+   ],
+   "good": "Fent a felsőtested vízszintes, a sípcsontod függőleges.",
+   "safety": "Győződj meg róla, hogy a pad nem csúszhat el. Fent a farizmod szorítsd össze, ne a hátad homorítsd.",
+   "easier": "Csinálj csípőemelést a padlón.",
+   "harder": "Dolgozz egy lábbal, vagy tartsd meg fent 3 másodpercig."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Állítsd a csigát alulra, és csatold fel a bokapántot.",
+    "Állj szembe a géppel, kapaszkodj meg benne, és dőlj kissé előre.",
+    "Kicsit hajlítsd be a támaszkodó lábad térdét, és feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Csípőből vidd a lábad hátra és kissé felfelé.",
+    "Csak addig menj, amíg a derekad nyugodt marad, aztán feszítsd meg 1 másodpercre.",
+    "Lassan térj vissza."
+   ],
+   "good": "A mozgás véget ér, mielőtt a derekad homorodna. Ez egy kis mozgás.",
+   "easier": "Csináld négykézláb, súly nélkül.",
+   "harder": "Tartsd meg fent 2-3 másodpercig."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Tedd a térded külső oldalát a párnákhoz.",
+    "Ülj egyenesen, vagy csípőből dőlj kissé előre.",
+    "Fogd a fogantyúkat, és feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Told kifelé a térded, ameddig kényelmes.",
+    "Feszítsd meg 1 másodpercre.",
+    "Lassan zárd, ne hagyd, hogy a súlyok csattanjanak."
+   ],
+   "good": "A legszélesebb helyzet, amelyet elérsz úgy, hogy a felsőtested nyugodt marad.",
+   "safety": "Hagyd abba, ha éles fájdalmat érzel a csípőd oldalán.",
+   "easier": "Használj gumiszalagot.",
+   "harder": "Tartsd meg a nyitott helyzetet 2-3 másodpercig."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Állj egy kb. térdmagas pad elé.",
+    "Tedd a hátsó lábfejed tetejét a padra.",
+    "Vidd az elülső lábad annyira előre, hogy lent is a padlón maradjon a sarka."
+   ],
+   "steps": [
+    "A súlyod kb. 80 százaléka legyen az elülső lábadon.",
+    "Egyenesen ereszkedj le, és közelítsd a hátsó térded a padlóhoz.",
+    "Nyomd a padlót a teljes elülső talpaddal, és állj fel."
+   ],
+   "good": "Az elülső combod majdnem vízszintes.",
+   "safety": "Előbb súly nélkül találd meg az egyensúlyod.",
+   "easier": "Hagyd a hátsó lábad a padlón.",
+   "harder": "Vegyél kézi súlyzókat. Ha jobban dolgoztatnád a farizmod, csípőből dőlj kissé előre."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Tedd a talpad elülső felét egy lépcsőre, a sarkad lógjon szabadon.",
+    "Kapaszkodj meg valamiben.",
+    "A térded legyen egyenes, de ne kiakasztva."
+   ],
+   "steps": [
+    "Engedd le a sarkad, amíg nyúlást érzel, és várj 1 másodpercet.",
+    "Emelkedj lábujjhegyre olyan magasra, amennyire tudsz.",
+    "Feszítsd meg 1 másodpercre, és 2-3 másodperc alatt engedd le."
+   ],
+   "good": "Lent a sarkad mélyebben van a lépcsőnél, fent magasan állsz lábujjhegyen.",
+   "safety": "Achilles-ín fájdalom esetén ne menj le teljesen.",
+   "easier": "Dolgozz két lábbal, sima padlón.",
+   "harder": "Dolgozz egyszerre egy lábbal."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Tedd a talpad elülső felét a talplemezre.",
+    "Állítsd a párnát a combodra, közvetlenül a térded fölé.",
+    "Oldd ki a biztonsági zárat."
+   ],
+   "steps": [
+    "Engedd le a sarkad, amennyire tudod, és várj 1 másodpercet.",
+    "Emelkedj olyan magasra, amennyire tudsz, és feszítsd meg.",
+    "Lassan térj vissza."
+   ],
+   "good": "Lent teljes nyúlást érzel, fent pedig egészen felemelkedsz.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Várj lent 2 másodpercet."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Állítsd a vállpárnákat a magasságodhoz.",
+    "Tedd a talpad elülső felét a talplemezre.",
+    "A térded legyen egyenes, de ne kiakasztva, és feszítsd meg a hasad."
+   ],
+   "steps": [
+    "Lassan engedd le a sarkad, amíg nyúlást érzel, és várj 1 másodpercet.",
+    "Emelkedj lábujjhegyre olyan magasra, amennyire tudsz.",
+    "Feszítsd meg 1 másodpercre, és engedd le lassan."
+   ],
+   "good": "Lent a sarkad mélyebben van a talplemeznél, fent eléred a legmagasabb pontod.",
+   "safety": "Nagy súly alatt ne homorítsd a derekad.",
+   "easier": "Csináld lépcsőn, súly nélkül.",
+   "harder": "Dolgozz egyszerre egy lábbal. A vádli építésére az álló változat jobb, mint az ülő."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Nyomd a hátad és a csípőd a támlának, a vállad pedig vidd a vállpárnák alá.",
+    "Tedd a lábad vállszélességben a talplemez közepére, a lábujjak kissé kifelé.",
+    "Csak akkor oldd ki a biztonsági zárat, amikor a lábad már tartja a súlyt."
+   ],
+   "steps": [
+    "Hajlítsd be a térded a lábujjak irányába, és lassan ereszkedj le.",
+    "Állj meg, amikor a combod párhuzamos a talplemezzel, vagy mielőtt a sarkad felemelkedne.",
+    "Teljes talppal nyomj, és ne akaszd ki teljesen a térded."
+   ],
+   "good": "A combod párhuzamos a talplemezzel vagy kicsit mélyebben van, a sarkad lent marad.",
+   "safety": "Ha túl magasan van a lábad a talplemezen, lent a csípőd elemelkedik a támláról, és a derekad kapja a terhelést.",
+   "easier": "Rövid mozgást végezz, kis súllyal.",
+   "harder": "Várj lent 1-2 másodpercet."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Feküdj a hátadra hajlított térddel.",
+    "Tarts egy tárcsát a mellkasodon vagy fölötte, nyújtott karral.",
+    "Közelítsd a derekad a padlóhoz."
+   ],
+   "steps": [
+    "Húzd a bordáidat a csípőd felé, és emeld el a lapockáidat a padlótól.",
+    "Feszítsd meg 1 másodpercre.",
+    "Lassan engedd le, a hasad maradjon feszes."
+   ],
+   "good": "A lapockáid elemelkednek a padlótól, a derekad lent marad.",
+   "safety": "Ha fáj a nyakad, egyik kezeddel támaszd meg a fejed.",
+   "easier": "Csinálj hasprést súly nélkül.",
+   "harder": "Tartsd meg fent 2 másodpercig."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Fogd a rudat vállszélességben.",
+    "Húzd távol a vállad a fületől, és állítsd meg a lengést.",
+    "Kissé billentsd a medencéd magad alá."
+   ],
+   "steps": [
+    "Emeld a lábad vagy a térded magad elé.",
+    "Fent gördítsd a medencéd a mellkasod felé. Ez a rész dolgoztatja meg igazán a hasad.",
+    "Lassan engedd le, lengés nélkül."
+   ],
+   "good": "A combod a vízszintes fölött van, a medencéd felfelé gördül.",
+   "safety": "Ha fáj a vállad, használj kartámaszos lábemelő állványt.",
+   "easier": "Hajlítsd be a térded.",
+   "harder": "Tartsd nyújtva a lábad."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Térdelj szembe a csigával, és tartsd a kötelet a fejed két oldalán.",
+    "Tartsd a csípőd rögzítve a térded fölött.",
+    "Hosszú háttal indulj."
+   ],
+   "steps": [
+    "Gördítsd le a felsőtested, mintha a bordáidat a csípőd felé húznád.",
+    "Amikor a könyököd közel ér a combodhoz, feszítsd meg 1 másodpercre.",
+    "Lassan emelkedj fel, a hasad maradjon feszes."
+   ],
+   "good": "A könyököd közel ér a combod közepéhez, a csípőd nem mozdul.",
+   "safety": "Hátfájás esetén használj kis súlyt és rövid mozgást.",
+   "easier": "Csinálj hasprést a padlón.",
+   "harder": "Tartsd meg lent 2 másodpercig."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Feküdj egy vízszintes padra, és fogd meg erősen a fejed mögött.",
+    "Húzd be a térded, és emeld meg a csípőd úgy, hogy a súlyod a felső hátadon legyen, ne a nyakadon.",
+    "Nyújtsd fel a lábad, és egyenesítsd ki a tested."
+   ],
+   "steps": [
+    "Tartsd az egyenes vonalat a válltól a lábfejig, és lassan ereszkedj.",
+    "Állj meg, mielőtt a derekad homorodna.",
+    "Ugyanabban a vonalban emelkedj fel, vagy behúzott térddel térj vissza."
+   ],
+   "good": "A legalsó pont, ahol még meg tudod tartani az egyenes vonalat.",
+   "safety": "Ne terheld a nyakad. Ne csináld, ha gondod van a hátaddal vagy a nyakaddal.",
+   "easier": "Hagyd behúzva a térded, vagy csak az ereszkedést csináld.",
+   "harder": "Előbb egy nyújtott lábbal, aztán kettővel."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Állítsd a padot kis dőlésszögre, és rögzítsd a lábad.",
+    "Tedd keresztbe a karod a mellkasodon.",
+    "Feszítsd meg a hasad, és húzd le a bordáidat."
+   ],
+   "steps": [
+    "Domborítsd a hátad, és csigolyáról csigolyára ereszkedj le.",
+    "Állj meg, amikor a lapockáid a párnához érnek.",
+    "A hasizmoddal gördülj vissza felfelé."
+   ],
+   "good": "Lent a lapockáid finoman a párnához érnek, fent a felsőtested majdnem függőleges.",
+   "safety": "Ha ereszkedés közben homorodik a derekad, átveszi a terhelést. Hátfájás esetén csinálj hasprést.",
+   "easier": "Csinálj hasprést sima padlón.",
+   "harder": "Tarts egy tárcsát a mellkasodon."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Ülj a padlóra hajlított térddel.",
+    "Csak addig dőlj hátra, amíg egyenes marad a hátad.",
+    "Tartsd a súlyt két kézzel a mellkasod előtt. Kezdetben a sarkad maradjon a padlón."
+   ],
+   "steps": [
+    "Fordítsd a vállad és a mellkasod az egyik oldalra.",
+    "Várj egy pillanatot, amikor a súly a csípőd mellett van.",
+    "Középen át fordulj a másik oldalra."
+   ],
+   "good": "A mellkasod fordul oldalra, nem csak a karod.",
+   "safety": "A terhelés alatti csavarás megterhelheti a derekat. Porckorongsérvvel ne csináld.",
+   "easier": "Csináld súly nélkül, a lábad a padlón.",
+   "harder": "Emeld fel a lábad."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Állítsd a párnát közvetlenül a csípőhajlatod alá, hogy csípőből szabadon tudj hajolni.",
+    "Rögzítsd a lábad a talplemezen.",
+    "Tarts egy tárcsát a mellkasodon, a hátad legyen egyenes."
+   ],
+   "steps": [
+    "A hátad ne mozduljon, csípőből hajolj előre.",
+    "Állj meg, amikor nyúlást érzel a combod hátulján.",
+    "Feszítsd meg a farizmod, és emelkedj, amíg a tested egy vonalba kerül."
+   ],
+   "good": "Fent a fej, a hát és a láb egy vonalban van, hátrahajlás nélkül.",
+   "safety": "Ha túl magasan van a párna, a derekad végzi a munkát. Hátfájás esetén kezdd súly nélkül.",
+   "easier": "Ne használj súlyt, és legyen rövidebb a mozgás.",
+   "harder": "Tartsd meg fent 2 másodpercig."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Tedd a könyököd a vállad alá.",
+    "Kérj meg valakit, hogy tegye a tárcsát a derekadra, közel a csípődhöz.",
+    "Tedd a lábad csípőszélességbe."
+   ],
+   "steps": [
+    "Feszítsd meg a farizmod, és húzd le a bordáidat.",
+    "Told el a padlót a könyököddel, és tartsd egyenesen a tested.",
+    "Hagyd abba, amikor romlik a tartásod, és előbb vetesd le a tárcsát."
+   ],
+   "good": "Időre dolgozz, 20-30 másodperccel kezdve. A sorozat akkor ér véget, amikor elveszted az egyenes vonalat.",
+   "safety": "Azonnal hagyd abba, ha fájni kezd a hátad.",
+   "easier": "Csinálj plankot súly nélkül vagy térden.",
+   "harder": "Több idő helyett kis lépésekben növeld a súlyt."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Fogd a rudat vállszélességben vagy kicsit szélesebben.",
+    "Állj egyenesen, és hagyd nyújtva lógni a karod.",
+    "Feszítsd meg a hasad, az állad legyen vízszintes."
+   ],
+   "steps": [
+    "Emeld a vállad egyenesen fel a füled felé.",
+    "Feszítsd meg 1-2 másodpercre.",
+    "Lassan engedd le, amíg a vállad teljesen lent van."
+   ],
+   "good": "Fent a vállad a legmagasabb ponton van, lent teljesen megnyúlik.",
+   "safety": "Ne körözz a válladdal; csak a súrlódást növeli az ízületben.",
+   "easier": "Használj kézi súlyzókat.",
+   "harder": "Tartsd meg fent 3 másodpercig."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Tartsd a kézi súlyzókat a tested mellett, a tenyered a tested felé néz.",
+    "Állj egyenesen, és hagyd nyújtva lógni a karod.",
+    "Az egyik lábad kicsit előrébb is teheted."
+   ],
+   "steps": [
+    "Emeld a vállad egyenesen fel.",
+    "Feszítsd meg 1-2 másodpercre.",
+    "Lassan engedd le egészen."
+   ],
+   "good": "Fent a vállad a legmagasabb ponton van, lent laza.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Használj kis súlyt, és tartsd a karod kb. 30 fokkal oldalra; ez jobban megdolgoztathatja a felső hát izmait."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Állítsd a csigát alulra, és akassz rá egy egyenes rudat.",
+    "Lépj egyet hátra, és állj egyenesen.",
+    "Fogd a rudat vállszélességben, nyújtott karral."
+   ],
+   "steps": [
+    "Emeld fel a vállad. A kábelt követve kicsit hátra is mozdulhat.",
+    "Feszítsd meg 1-2 másodpercre.",
+    "Engedd le lassan."
+   ],
+   "good": "Fent a vállad a legmagasabb ponton van, lent teljesen megnyúlik.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "Tartsd meg fent 3 másodpercig."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Állítsd be a biztonsági rudakat úgy, hogy a rúd közvetlenül a térded alatt legyen.",
+    "Tedd a lábad csípőszélességbe, és fogd meg a rudat a lábadon kívül.",
+    "Told hátra a csípőd, egyenesítsd ki a hátad, és feszítsd meg a karod."
+   ],
+   "steps": [
+    "Lélegezz be, és feszítsd meg a hasad.",
+    "Told előre a csípőd, és állj egyenesen, a rúd a lábad közelében.",
+    "Told hátra a csípőd, és irányítva engedd le a rudat. Ne csapd a biztonsági rudakra."
+   ],
+   "good": "Fent a csípőd nyújtott, és egyenesen állsz.",
+   "safety": "A leggyakoribb hiba a túl nagy súly, mert rövid a mozgás. Ha görbül a hátad, vegyél kevesebbet.",
+   "easier": "Csinálj román felhúzást.",
+   "harder": "Állítsd lejjebb a rudat a sípcsontodon."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Állj a trap bar közepére, és fogd meg a fogantyúk közepét.",
+    "Tartsd egyenesen a hátad, és a lábaddal emeld fel a rudat.",
+    "Állj egyenesen, és hagyd nyújtva lógni a karod."
+   ],
+   "steps": [
+    "Emeld a vállad felfelé és nagyon kicsit hátra.",
+    "Feszítsd meg 1-2 másodpercre.",
+    "Lassan engedd le. A sorozat után a lábaddal tedd le a rudat."
+   ],
+   "good": "Fent a vállad a legmagasabb ponton van, lent teljesen megnyúlik.",
+   "safety": "Egyenes háttal vedd fel és tedd le a rudat, mint a felhúzásnál.",
+   "easier": "Használj kézi súlyzókat.",
+   "harder": "Tartsd meg fent 3 másodpercig."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Támaszd az alkarod egy padra, a csuklód lógjon túl a szélén.",
+    "Fordítsd felfelé a tenyered.",
+    "Fogd erősen a kézi súlyzót."
+   ],
+   "steps": [
+    "Hagyd, hogy a csuklód lassan lefelé hajoljon.",
+    "Várj lent 1 másodpercet.",
+    "Hajlítsd felfelé a csuklód, és feszítsd meg."
+   ],
+   "good": "Lent a csuklód teljesen nyitott, fent hajlított.",
+   "safety": "Ne hagyd, hogy a súlyzó az ujjbegyeidre guruljon, mert ez terheli a csuklód.",
+   "easier": "Használj kisebb súlyt.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Támaszd az alkarod egy padra vagy a combodra, a csuklód lógjon túl a szélén.",
+    "Fordítsd lefelé a tenyered.",
+    "Válassz kis súlyt."
+   ],
+   "steps": [
+    "Hagyd, hogy a csuklód lassan lefelé hajoljon.",
+    "Várj lent egy pillanatot.",
+    "Emeld fel a kézfejed, és feszíts rá egy pillanatra."
+   ],
+   "good": "Lent a csuklód hajlított, fent a kezed az alkarod vonalában vagy kicsit feljebb van.",
+   "safety": "Ha teniszkönyököd van, előbb kérdezz meg egy szakembert.",
+   "easier": "Használj gumiszalagot.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Fogd a rudat vállszélességben, tenyérrel lefelé.",
+    "Tartsd a könyököd rögzítve a tested mellett.",
+    "Tartsd a csuklód az alkarod vonalában."
+   ],
+   "steps": [
+    "Tartsd egyenesen a csuklód, és hajlítsd fel a rudat a vállad elé.",
+    "Várj egy pillanatot.",
+    "Engedd le lassan, amíg kinyúlik a karod."
+   ],
+   "good": "Lent a karod nyújtott, fent az alkarod majdnem függőleges.",
+   "safety": "Ha fáj a csuklód, használj EZ rudat.",
+   "easier": "Csinálj kalapács bicepszhajlítást.",
+   "harder": "4 másodperc alatt engedd le a súlyt."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Szabadítsd fel az utat, amelyen menni fogsz.",
+    "Állj a súlyok közé, tartsd egyenesen a hátad, és a lábaddal emeld fel őket.",
+    "Tartsd fent a mellkasod, a vállad legyen hátul."
+   ],
+   "steps": [
+    "Feszítsd meg a hasad, és rövid, egyenletes lépésekkel járj.",
+    "Ne hagyd lengeni a súlyokat.",
+    "Állj meg a kiválasztott távnál, hajlítsd be a térded, és tedd le a súlyokat."
+   ],
+   "good": "Távra vagy időre járj: 20-40 méter vagy 20-40 másodperc.",
+   "safety": "Tedd le a súlyokat, amikor romlik a tartásod. Ne ejtsd a lábadra.",
+   "easier": "Használj kisebb súlyt vagy rövidebb távot.",
+   "harder": "Csak az egyik kezedben vigyél súlyt."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Illessz össze két tárcsát, a sima oldaluk kifelé nézzen.",
+    "Tedd négy ujjad az egyik oldalra, a hüvelykujjad a másikra.",
+    "A lábad ne legyen a tárcsák alatt."
+   ],
+   "steps": [
+    "Csípd össze erősen a tárcsákat, emeld fel, és tartsd a tested mellett.",
+    "Állj egyenesen, hátrahúzott vállal.",
+    "Tedd le őket, mielőtt csúszni kezdene a fogásod."
+   ],
+   "good": "Időre tartsd: 15-30 másodperc.",
+   "safety": "A tárcsák a lábadra eshetnek, ezért viselj zárt cipőt.",
+   "easier": "Használj egy vastagabb tárcsát.",
+   "harder": "Tartsd tovább, vagy használj nagyobb súlyt."
+  }
+ }
 }
