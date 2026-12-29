@@ -43,6 +43,8 @@ describe("middleware", () => {
     expect(new URL(response.headers.get("x-middleware-rewrite")!).pathname).toBe("/l/tr/pricing");
     expect(new URL(response.headers.get("x-middleware-rewrite")!).search).toBe("?renew=1");
     expect(response.headers.get("vary")).toMatch(/Accept-Language, Cookie/);
+    expect(response.headers.get("set-cookie")).toBeNull();
+    expect(response.headers.get("content-security-policy")).toContain("frame-ancestors 'none'");
   });
 
   it("leaves English readers on the prerendered page", async () => {

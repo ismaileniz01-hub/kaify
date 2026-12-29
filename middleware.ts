@@ -395,8 +395,8 @@ export async function middleware(request: NextRequest) {
       undefined,
       {
         skipSessionRefresh: true,
-        response,
         skipCsrfCookie: true,
+        response,
       },
     );
   }
