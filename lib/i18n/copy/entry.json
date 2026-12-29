@@ -5,6 +5,18 @@
     "retry": "حاول مرة أخرى",
     "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
   },
+  "bs": {
+    "back": "Nazad na prijavu",
+    "opening": "Otvaram Kaify…",
+    "retry": "Pokušaj ponovo",
+    "sessionMissing": "Nedostaju podaci o tvojoj prijavi. Zatvori aplikaciju i ponovo je otvori."
+  },
+  "cs": {
+    "back": "Zpět k přihlášení",
+    "opening": "Otevírám Kaify…",
+    "retry": "Zkusit znovu",
+    "sessionMissing": "Chybí údaje o tvém přihlášení. Zavři aplikaci a otevři ji znovu."
+  },
   "da": {
     "back": "Tilbage til login",
     "opening": "Åbner Kaify…",
@@ -40,6 +52,12 @@
     "opening": "Ouverture de Kaify…",
     "retry": "Réessayer",
     "sessionMissing": "Les informations de ta session manquent. Ferme l'app et rouvre-la."
+  },
+  "hr": {
+    "back": "Natrag na prijavu",
+    "opening": "Otvaram Kaify…",
+    "retry": "Pokušaj ponovno",
+    "sessionMissing": "Nedostaju podaci o tvojoj prijavi. Zatvori aplikaciju i ponovno je otvori."
   },
   "id": {
     "back": "Kembali ke halaman masuk",
@@ -89,11 +107,35 @@
     "retry": "Tentar de novo",
     "sessionMissing": "Faltam os dados da sua sessão. Feche o app e abra de novo."
   },
+  "ro": {
+    "back": "Înapoi la conectare",
+    "opening": "Se deschide Kaify…",
+    "retry": "Încearcă din nou",
+    "sessionMissing": "Lipsesc datele sesiunii tale. Închide aplicația și deschide-o din nou."
+  },
   "ru": {
     "back": "Назад ко входу",
     "opening": "Открываем Kaify…",
     "retry": "Попробовать снова",
     "sessionMissing": "Нет данных сеанса. Закрой приложение и открой его снова."
+  },
+  "sk": {
+    "back": "Späť na prihlásenie",
+    "opening": "Otváram Kaify…",
+    "retry": "Skúsiť znova",
+    "sessionMissing": "Chýbajú údaje o tvojom prihlásení. Zavri aplikáciu a otvor ju znova."
+  },
+  "sl": {
+    "back": "Nazaj na prijavo",
+    "opening": "Odpiram Kaify…",
+    "retry": "Poskusi znova",
+    "sessionMissing": "Manjkajo podatki o tvoji prijavi. Zapri aplikacijo in jo znova odpri."
+  },
+  "sr": {
+    "back": "Назад на пријаву",
+    "opening": "Отварам Kaify…",
+    "retry": "Покушај поново",
+    "sessionMissing": "Недостају подаци о твојој пријави. Затвори апликацију и поново је отвори."
   },
   "sv": {
     "back": "Tillbaka till inloggningen",

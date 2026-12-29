@@ -2,4 +2,4 @@
  * CSP hash of LANG_BOOT_SCRIPT, kept right by tests/ui/lang-boot.test.ts. In a
  * file of its own: the middleware needs it and must not carry the dictionaries.
  */
-export const LANG_BOOT_CSP_HASH = "sha256-2jL0cc2i3TFKIzVbm76uf4h3fgse09cWctcfa1iGYqM=";
+export const LANG_BOOT_CSP_HASH = "sha256-aAYkNKtGZLwZ0x9IjUs4SfRoNef8dK5bsRXtR8VP7RU=";

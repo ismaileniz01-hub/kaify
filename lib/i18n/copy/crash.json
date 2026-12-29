@@ -4,6 +4,16 @@
     "retry": "حاول مرة أخرى",
     "title": "حدث خطأ ما"
   },
+  "bs": {
+    "body": "Greška je prijavljena našem timu. Pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "title": "Nešto je pošlo po zlu"
+  },
+  "cs": {
+    "body": "Chybu jsme nahlásili našemu týmu. Zkus to znovu.",
+    "retry": "Zkusit znovu",
+    "title": "Něco se pokazilo"
+  },
   "da": {
     "body": "Fejlen er rapporteret til vores team. Prøv igen.",
     "retry": "Prøv én gang til",
@@ -33,6 +43,11 @@
     "body": "L'erreur a été signalée à notre équipe. Réessaie.",
     "retry": "Réessayer",
     "title": "Un problème est survenu"
+  },
+  "hr": {
+    "body": "Pogreška je prijavljena našem timu. Pokušaj ponovno.",
+    "retry": "Pokušaj ponovno",
+    "title": "Nešto je pošlo po zlu"
   },
   "id": {
     "body": "Kesalahan sudah dilaporkan ke tim kami. Coba lagi.",
@@ -74,10 +89,30 @@
     "retry": "Tentar de novo",
     "title": "Algo deu errado"
   },
+  "ro": {
+    "body": "Eroarea a fost raportată echipei noastre. Încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "title": "Ceva nu a mers bine"
+  },
   "ru": {
     "body": "Мы передали ошибку нашей команде. Попробуй ещё раз.",
     "retry": "Попробовать снова",
     "title": "Что-то пошло не так"
+  },
+  "sk": {
+    "body": "Chybu sme nahlásili nášmu tímu. Skús to znova.",
+    "retry": "Skúsiť znova",
+    "title": "Niečo sa pokazilo"
+  },
+  "sl": {
+    "body": "Napako smo sporočili naši ekipi. Poskusi znova.",
+    "retry": "Poskusi znova",
+    "title": "Nekaj je šlo narobe"
+  },
+  "sr": {
+    "body": "Грешка је пријављена нашем тиму. Покушај поново.",
+    "retry": "Покушај поново",
+    "title": "Нешто је пошло по злу"
   },
   "sv": {
     "body": "Felet har rapporterats till vårt team. Försök igen.",
