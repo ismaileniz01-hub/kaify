@@ -683,5 +683,1661 @@
    "cue": "Alege o greutate mai mică."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Așază-te în genunchi pe o saltea și pune palmele puțin mai larg decât umerii, cu degetele în față.",
+    "Mută palmele în față până când capul, spatele, șoldurile și genunchii formează o linie.",
+    "Încordează abdomenul și fesierii. Șoldurile rămân întinse, nu împinse înapoi."
+   ],
+   "steps": [
+    "Îndoaie coatele și coboară pieptul între palme, cu brațele la circa 45-60 de grade față de corp.",
+    "Oprește-te când pieptul e la câțiva centimetri de podea.",
+    "Împinge podeaua și ridică pieptul odată cu șoldurile."
+   ],
+   "good": "Pieptul ajunge foarte aproape de podea, iar sus brațele se întind.",
+   "safety": "Sprijină-te pe partea moale de deasupra rotulelor, nu chiar pe rotule.",
+   "easier": "Fă-le în picioare, cu palmele pe un perete sau pe un blat.",
+   "harder": "Coboară în 3-4 secunde sau începe cu câteva flotări normale."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Pune palmele puțin mai larg decât umerii, cu degetele în față.",
+    "Ține tălpile lipite sau la lățimea șoldurilor, pe vârfuri.",
+    "Încordează abdomenul și fesierii, ca să fie capul, spatele, șoldurile și călcâiele pe o linie."
+   ],
+   "steps": [
+    "Îndoaie coatele și coboară pieptul între palme, cu brațele la circa 45-60 de grade față de corp.",
+    "Oprește-te când pieptul e la câțiva centimetri de podea.",
+    "Împinge podeaua și ridică-te dintr-o bucată, fără să întinzi brusc coatele."
+   ],
+   "good": "Pieptul ajunge foarte aproape de podea, iar sus brațele se întind.",
+   "safety": "Coatele îndreptate drept în lateral încarcă mai mult umerii.",
+   "easier": "Pune palmele pe o bancă sau fă-le din genunchi.",
+   "harder": "Coboară mai lent sau ridică picioarele."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Pune palmele cu circa o palmă mai larg decât umerii, cu degetele în față.",
+    "Ține tălpile lipite sau la lățimea șoldurilor, pe vârfuri.",
+    "Încordează abdomenul și fesierii, ca să fie capul, spatele, șoldurile și călcâiele pe o linie."
+   ],
+   "steps": [
+    "Îndoaie coatele și coboară pieptul între palme, cu brațele la circa 45-60 de grade față de corp.",
+    "Oprește-te când pieptul e la câțiva centimetri de podea.",
+    "Împinge podeaua și ridică-te dintr-o bucată, fără să întinzi brusc coatele."
+   ],
+   "good": "Pieptul ajunge foarte aproape de podea, iar sus brațele se întind.",
+   "safety": "Coatele îndreptate drept în lateral încarcă mai mult umerii.",
+   "easier": "Pune palmele pe o bancă sau fă-le din genunchi.",
+   "harder": "Coboară mai lent sau ridică picioarele."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Pune palmele sub mijlocul pieptului, cu degetele mari și arătătoarele lipite.",
+    "Ține corpul drept din cap până în călcâie.",
+    "Dacă te dor încheieturile, depărtează palmele cu câțiva centimetri."
+   ],
+   "steps": [
+    "Coboară cu coatele aproape de corp, îndreptate în spate.",
+    "Oprește-te când pieptul e aproape de palme.",
+    "Împinge podeaua și întinde brațele."
+   ],
+   "good": "Pieptul se apropie de palme, iar sus brațele se întind.",
+   "safety": "Dacă te dor încheieturile sau coatele, treci la flotări cu palmele sub umeri.",
+   "easier": "Fă-le din genunchi sau cu palmele pe o bancă.",
+   "harder": "Rămâi 1-2 secunde în poziția de jos."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Pune picioarele pe un suport stabil care nu alunecă, la început de 20-40 cm.",
+    "Pune palmele puțin mai larg decât umerii.",
+    "Încordează abdomenul și fesierii și ține gâtul lung."
+   ],
+   "steps": [
+    "Coboară cu brațele la circa 45 de grade față de corp.",
+    "Oprește-te când pieptul e aproape de podea. Pieptul coboară primul, nu fața.",
+    "Ține corpul drept și împinge în sus."
+   ],
+   "good": "Jos, pieptul e aproape de podea, iar sus brațele sunt întinse.",
+   "safety": "Cu cât sunt picioarele mai sus, cu atât se încarcă mai mult umerii. Oprește-te dacă amețești.",
+   "easier": "Fă flotări pe podea.",
+   "harder": "Ridică picioarele mai sus sau poartă un rucsac cu greutate."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Pune palmele de circa două ori mai larg decât umerii.",
+    "Întoarce puțin degetele în afară.",
+    "Începe cu picioarele depărtate și apropie-le pe măsură ce îți îmbunătățești echilibrul."
+   ],
+   "steps": [
+    "Mută greutatea peste o palmă și îndoaie cotul acela ca să cobori.",
+    "Ține celălalt braț întins; el doar te sprijină.",
+    "Împinge înapoi la mijloc, apoi schimbă partea."
+   ],
+   "good": "Pieptul se apropie de palma care lucrează, iar celălalt braț rămâne întins.",
+   "safety": "Ține brațul care lucrează la mai puțin de 80 de grade față de corp, ca să protejezi umărul.",
+   "easier": "Stăpânește întâi flotările largi sau pune palmele pe o bancă.",
+   "harder": "Sprijină-te doar cu vârfurile degetelor de la brațul întins."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Întinde-te pe spate, cu genunchii îndoiți și tălpile pe podea.",
+    "Adu ganterele lângă piept, ajutându-te cu coapsele.",
+    "Trage omoplații înapoi și în jos."
+   ],
+   "steps": [
+    "Împinge ganterele deasupra pieptului.",
+    "Coboară-le cu brațele la circa 45 de grade față de corp.",
+    "Atinge ușor podeaua cu spatele brațelor, oprește-te o jumătate de secundă și împinge din nou."
+   ],
+   "good": "Jos, brațele ating podeaua, iar sus sunt întinse.",
+   "safety": "Nu lovi podeaua cu coatele. După serie, adu ganterele la piept și rostogolește-te pe o parte ca să te ridici.",
+   "easier": "Folosește o greutate mai mică sau împinge cu câte un braț.",
+   "harder": "Oprește-te 2 secunde jos."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Din poziția de flotare, apropie picioarele de palme și ridică șoldurile cât poți de sus.",
+    "Pune palmele puțin mai larg decât umerii.",
+    "Lasă greutatea pe palme. Îndoaie puțin genunchii dacă te trage spatele picioarelor."
+   ],
+   "steps": [
+    "Îndoaie coatele și coboară capul într-un punct puțin în fața palmelor.",
+    "Oprește-te când capul e aproape de podea.",
+    "Împinge podeaua și du șoldurile înapoi sus."
+   ],
+   "good": "Capul e la câțiva centimetri de podea, iar șoldurile rămân sus tot timpul.",
+   "safety": "Nu lăsa greutatea pe gât. Evită pozițiile cu capul în jos dacă ai glaucom sau tensiune mare necontrolată.",
+   "easier": "Pune palmele pe o bancă sau depărtează mai mult picioarele de ele.",
+   "harder": "Pune picioarele pe un scaun."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Întinde-te cu fața în jos, cu tălpile la perete.",
+    "Pune palmele lângă umeri.",
+    "Lasă loc liber în fața ta și de ambele părți."
+   ],
+   "steps": [
+    "Ridică-te în poziția de flotare, apoi pune un picior pe perete.",
+    "Fă pași mici: picioarele urcă, iar palmele se apropie de perete.",
+    "Oprește-te unde mai poți ține spatele drept, apoi coboară cu aceiași pași mici."
+   ],
+   "good": "Cel mai înalt punct la care ajungi fără să pierzi controlul.",
+   "safety": "E un exercițiu cu capul în jos. Nu-l face dacă ai tensiune necontrolată, glaucom, amețeli sau dureri de umăr.",
+   "easier": "Oprește-te când corpul e la un unghi de 45 de grade.",
+   "harder": "Apropie-te până când pieptul e la 5-10 cm de perete și menține."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Pune antebrațele pe podea, cu coatele la lățimea umerilor.",
+    "Ridică șoldurile, astfel încât corpul să formeze un V întors.",
+    "Relaxează gâtul."
+   ],
+   "steps": [
+    "Mută corpul în față până când umerii trec de coate.",
+    "Oprește-te când bărbia e aproape de palme.",
+    "Apasă antebrațele în podea și du șoldurile înapoi și în sus."
+   ],
+   "good": "În față, umerii trec de coate; în spate, corpul e lung.",
+   "safety": "Dacă te dor umerii, mută-te mai puțin în față.",
+   "easier": "Fă alunecări scurte înainte și înapoi în planșa pe antebrațe.",
+   "harder": "Apropie picioarele de palme."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stai drept, cu genunchii puțin îndoiți.",
+    "Ține ganterele lângă coapse, cu coatele puțin îndoite.",
+    "Încordează abdomenul și ține umerii departe de urechi."
+   ],
+   "steps": [
+    "Ridică brațele în lateral, dar cu circa 30 de grade în fața corpului.",
+    "Condu mișcarea din coate; palmele rămân la nivelul lor sau puțin mai jos.",
+    "Oprește-te la înălțimea umerilor și coboară lent."
+   ],
+   "good": "Sus, brațele sunt aproximativ paralele cu podeaua.",
+   "safety": "Nu întoarce sus degetele mari spre podea. Dacă doare, oprește-te mai jos.",
+   "easier": "Lucrează cu un braț și ține-te de ceva cu cealaltă mână.",
+   "harder": "Oprește-te 1 secundă sus."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stai drept, cu picioarele la lățimea șoldurilor.",
+    "Ține ganterele în fața coapselor.",
+    "Încordează abdomenul și îndoaie puțin coatele."
+   ],
+   "steps": [
+    "Ridică un braț în față, ca și cum ai vrea să atingi peretele din fața ta.",
+    "Oprește-te scurt la înălțimea umărului.",
+    "Coboară lent, apoi schimbă brațul."
+   ],
+   "good": "Sus, brațul e paralel cu podeaua.",
+   "safety": "Dacă simți o ciupitură în umăr, întoarce palma spre interior și oprește-te mai jos.",
+   "easier": "Îndoaie cotul puțin mai mult sau folosește o greutate mai mică.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "home.superman": {
+   "setup": [
+    "Întinde-te cu fața în jos, cu brațele întinse în față și palmele față în față.",
+    "Ține fruntea aproape de podea și gâtul lung.",
+    "Încordează ușor abdomenul."
+   ],
+   "steps": [
+    "Ridică brațele și picioarele câțiva centimetri, în același timp.",
+    "Încordează fesierii și menține 1-3 secunde.",
+    "Coboară lent."
+   ],
+   "good": "Partea de sus a pieptului și coapsele se desprind puțin de podea. Înălțimea nu e scopul.",
+   "safety": "Oprește-te dacă durerea de spate se agravează. Nu sta cu fața în jos în timpul sarcinii.",
+   "easier": "Ține brațele pe lângă corp sau ridică un braț și piciorul opus.",
+   "harder": "Ține brațele întâi în lateral, apoi întinse în față."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Întinde-te cu fața în jos, cu fruntea aproape de podea.",
+    "Întinde brațele în față.",
+    "Trage ușor omoplații înapoi și în jos."
+   ],
+   "steps": [
+    "Ridică palmele la câțiva centimetri de podea.",
+    "Ține brațele întinse și desenează un arc larg până ajung palmele la șolduri.",
+    "Revino pe același drum, fără să atingi podeaua."
+   ],
+   "good": "La un capăt palmele sunt în fața capului, la celălalt lângă șolduri.",
+   "safety": "Dacă se agață umărul, fă arcul mai mic.",
+   "easier": "Sprijină fruntea pe un prosop și atinge podeaua după fiecare jumătate de arc.",
+   "harder": "Ține câte o sticlă mică de apă în fiecare mână."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Verifică dacă tocul ușii e solid și uscat.",
+    "Apucă ambele părți ale tocului la înălțimea pieptului și pune picioarele aproape de el.",
+    "Lasă-te pe spate până se întind brațele, cu corpul pe o linie."
+   ],
+   "steps": [
+    "Întâi apropie omoplații.",
+    "Trage coatele înapoi și adu pieptul la toc.",
+    "Oprește-te o secundă, apoi lasă-te lent pe spate până se întind brațele."
+   ],
+   "good": "Pieptul se apropie de toc; în spate, brațele sunt întinse.",
+   "safety": "Nu folosi un toc slăbit, o ușă de sticlă sau o podea alunecoasă.",
+   "easier": "Stai mai drept.",
+   "harder": "Mută picioarele mai în față sau trage cu un singur braț."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Pune bara la înălțimea taliei și verifică să nu se miște.",
+    "Întinde-te sub ea și apuc-o puțin mai larg decât umerii.",
+    "Pune călcâiele pe podea, încordează fesierii și întinde corpul."
+   ],
+   "steps": [
+    "Începe prin a trage omoplații înapoi.",
+    "Trage partea de jos a pieptului la bară, cu brațele la circa 45 de grade față de corp.",
+    "Oprește-te scurt sus, apoi coboară până se întind brațele."
+   ],
+   "good": "Pieptul atinge bara sau ajunge foarte aproape de ea.",
+   "safety": "Dacă folosești acasă o masă, asigură-te că nu se poate răsturna.",
+   "easier": "Pune bara mai sus sau îndoaie genunchii.",
+   "harder": "Pune picioarele pe o bancă."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Întinde-te cu fața în jos, cu brațele întinse în față.",
+    "Trage puțin burta înăuntru.",
+    "Ține fruntea aproape de podea."
+   ],
+   "steps": [
+    "Ridică pieptul câțiva centimetri.",
+    "Du brațele în lateral și în jos, spre șolduri.",
+    "Îndoaie coatele, ține palmele aproape de corp și întinde-te din nou în față."
+   ],
+   "good": "În față brațele sunt complet întinse, iar în spate ajung la șolduri.",
+   "safety": "Dacă te dor umerii sau spatele, lasă pieptul pe podea.",
+   "easier": "Mișcă pe rând câte un braț.",
+   "harder": "Menține fiecare poziție de capăt 2 secunde."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Pune picioarele cam la lățimea umerilor, cu vârfurile puțin în afară.",
+    "Întinde brațele în față pentru echilibru.",
+    "Încordează abdomenul și privește înainte."
+   ],
+   "steps": [
+    "Îndoaie șoldurile și genunchii împreună și așază-te între picioare. Genunchii merg în direcția vârfurilor.",
+    "Coboară cât timp călcâiele rămân pe podea și spatele rămâne drept.",
+    "Împinge podeaua cu toată talpa. Pieptul și șoldurile urcă împreună."
+   ],
+   "good": "Coapsele sunt aproape paralele cu podeaua sau atât de jos cât poți fără să ridici călcâiele ori să rotunjești zona lombară.",
+   "safety": "Dacă te dor genunchii, coboară mai puțin și mișcă-te mai lent.",
+   "easier": "Așază-te pe un scaun și ridică-te la loc.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Sprijină spatele de un perete, cu picioarele la circa jumătate de metru în față.",
+    "Pune picioarele la lățimea șoldurilor.",
+    "Ține spatele și capul lipite de perete."
+   ],
+   "steps": [
+    "Alunecă în jos pe perete.",
+    "Oprește-te când genunchii sunt la circa 90 de grade, exact deasupra gleznelor.",
+    "Ține călcâiele pe podea și mâinile departe de coapse și menține."
+   ],
+   "good": "Coapsele sunt paralele cu podeaua. Începe cu 20-30 de secunde.",
+   "safety": "Ținerea respirației crește tensiunea, așa că respiră tot timpul. Dacă te dor genunchii, stai mai sus.",
+   "easier": "Menține o poziție mai înaltă, cu genunchii la 110-120 de grade.",
+   "harder": "Menține mai mult sau pune o greutate pe coapse."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stai cu picioarele între lățimea șoldurilor și a umerilor.",
+    "Poartă încălțăminte și alege o podea care nu alunecă.",
+    "Ține pieptul sus și abdomenul încordat."
+   ],
+   "steps": [
+    "Împinge șoldurile înapoi și coboară până la o jumătate de genuflexiune sau puțin mai jos.",
+    "Sari întinzând împreună șoldurile, genunchii și gleznele.",
+    "Aterizează moale pe mijlocul tălpilor, îndoaie genunchii și împinge șoldurile înapoi ca să amortizezi."
+   ],
+   "good": "Fiecare aterizare e silențioasă și echilibrată, cu ambele tălpi pe podea deodată.",
+   "safety": "Încheie seria când aterizările se strică. Dacă te dor genunchii sau gleznele ori în timpul sarcinii, fă genuflexiuni fără săritură.",
+   "easier": "Ridică-te repede, fără să sari.",
+   "harder": "Sari mai sus, dar numai cât timp aterizările rămân curate."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stai cu picioarele la lățimea șoldurilor.",
+    "Ține pieptul sus și șoldurile orientate în față.",
+    "Ține-te ușor de ceva dacă ai nevoie."
+   ],
+   "steps": [
+    "Du un picior în spate și puțin în cruce, fără să rotești șoldurile.",
+    "Ține cea mai mare parte a greutății pe piciorul din față și coboară drept în jos.",
+    "Împinge în călcâiul din față ca să revii."
+   ],
+   "good": "Coapsa din față e aproape paralelă cu podeaua, iar genunchiul din spate e aproape de ea.",
+   "safety": "Dacă te doare genunchiul sau șoldul, o fandare normală în spate e mai potrivită.",
+   "easier": "Încrucișează mai puțin și coboară mai puțin.",
+   "harder": "Ține gantere în mâini."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stai cu picioarele la lățimea șoldurilor, cu vârfurile în față.",
+    "Ține pieptul sus.",
+    "Lasă mult loc în lateral."
+   ],
+   "steps": [
+    "Fă un pas larg într-o parte.",
+    "Împinge șoldurile înapoi și îndoaie genunchiul acela, iar celălalt picior rămâne întins.",
+    "Împinge în piciorul cu care ai pășit și revino la mijloc."
+   ],
+   "good": "Gamba piciorului care lucrează e aproape verticală și ambele călcâie sunt pe podea.",
+   "safety": "Dacă simți că te trage interiorul coapsei, fă un pas mai mic.",
+   "easier": "Coboară mai puțin sau ține-te de un sprijin.",
+   "harder": "Ține o greutate în fața pieptului."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Întinde-te pe spate, cu genunchii îndoiți.",
+    "Pune picioarele la lățimea șoldurilor, cu călcâiele aproape de fesieri.",
+    "Încordează ușor abdomenul și apropie zona lombară de podea."
+   ],
+   "steps": [
+    "Împinge în călcâie și ridică șoldurile.",
+    "Oprește-te când umerii, șoldurile și genunchii formează o linie.",
+    "Încordează fesierii 1-2 secunde și coboară lent."
+   ],
+   "good": "Umerii, șoldurile și genunchii sunt pe o linie. Dacă urci mai mult, încarci doar zona lombară.",
+   "safety": "Dacă ai crampe în spatele coapselor, apropie puțin călcâiele de fesieri.",
+   "easier": "Fă mișcarea mai scurtă.",
+   "harder": "Lucrează cu un singur picior sau pune o greutate pe șolduri."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Așază-te pe marginea unei bănci solide care nu alunecă, cu palmele lângă șolduri.",
+    "Îndoaie genunchii, pune tălpile pe podea și mută șoldurile chiar în fața băncii.",
+    "Ține umerii departe de urechi."
+   ],
+   "steps": [
+    "Îndoaie coatele în spate și coboară cu spatele aproape de bancă.",
+    "Oprește-te la cel mult 90 de grade în coate, înainte să simți umerii întinși.",
+    "Apasă în jos cu palmele și întinde brațele."
+   ],
+   "good": "Coatele se îndoaie cel mult la 90 de grade. Senzația de întindere în umăr e limita.",
+   "safety": "Exercițiul acesta duce umărul la capătul mișcării. Nu-l face dacă te doare umărul sau dacă ți l-ai luxat vreodată; flotările diamant sunt mai sigure.",
+   "easier": "Fă flotări diamant din genunchi.",
+   "harder": "Nu coborî mai jos. Treci la flotări diamant sau la flotări la paralele."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Sprijină un scaun de perete, ca să nu alunece.",
+    "Pune palmele pe marginea șezutului, la lățimea umerilor.",
+    "Du picioarele în spate și întinde corpul."
+   ],
+   "steps": [
+    "Coboară cu coatele aproape de corp.",
+    "Oprește-te când pieptul e aproape de scaun.",
+    "Împinge și întinde brațele."
+   ],
+   "good": "Pieptul e foarte aproape de șezut.",
+   "safety": "Nu folosi un scaun cu roți, pliant sau foarte ușor.",
+   "easier": "Folosește un suport mai înalt, de exemplu un blat sau un perete.",
+   "harder": "Folosește un suport mai jos sau podeaua."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stai drept și ține ganterele pe lângă corp.",
+    "Ține coatele lângă corp.",
+    "Ține încheieturile drepte și abdomenul încordat."
+   ],
+   "steps": [
+    "Ține coatele nemișcate și ridică ganterele, întorcând palmele în sus.",
+    "Încordează scurt când antebrațele sunt aproape verticale.",
+    "Coboară lent până se întind brațele."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus ganterele sunt în fața umerilor.",
+   "safety": "Dacă te dor încheieturile, ține palmele față în față.",
+   "easier": "Fă-l așezat sau cu câte un braț.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stai drept, cu palmele spre corp.",
+    "Ține coatele lângă corp.",
+    "Ține umerii jos și în spate."
+   ],
+   "steps": [
+    "Ridică ganterele în fața umerilor, fără să întorci palmele.",
+    "Oprește-te scurt.",
+    "Coboară lent până se întind brațele."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus ganterele sunt în fața umerilor.",
+   "easier": "Lucrează cu câte un braț.",
+   "harder": "Oprește-te 1 secundă sus."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Întinde-te pe spate și apasă zona lombară în podea.",
+    "Ridică genunchii la 90 de grade.",
+    "Pune vârfurile degetelor lângă cap, fără să tragi de el."
+   ],
+   "steps": [
+    "Adu un genunchi la piept în timp ce celălalt picior se întinde.",
+    "Rotește trunchiul și adu umărul opus spre genunchi.",
+    "Oprește-te 1 secundă și schimbă lent partea."
+   ],
+   "good": "Omoplatul se desprinde de podea, iar celălalt picior e întins.",
+   "safety": "Dacă zona lombară se ridică de pe podea, întinde piciorul mai sus.",
+   "easier": "Atinge podeaua cu vârfurile între repetări.",
+   "harder": "Întinde piciorul mai aproape de podea."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Întinde-te pe spate, cu brațele pe lângă corp.",
+    "Apasă zona lombară în podea.",
+    "Ține picioarele lipite și îndoaie puțin genunchii."
+   ],
+   "steps": [
+    "Ridică picioarele până sunt îndreptate drept în sus.",
+    "Coboară-le lent, cu zona lombară pe podea.",
+    "Oprește-te înainte să se ridice zona lombară, apoi ridică din nou picioarele."
+   ],
+   "good": "Cel mai jos punct e chiar înainte să se ridice zona lombară. Picioarele nu trebuie să atingă podeaua.",
+   "safety": "Dacă ai dureri de spate, fă-l cu genunchii îndoiți.",
+   "easier": "Îndoaie genunchii la 90 de grade sau lucrează cu câte un picior.",
+   "harder": "Coboară mai mult și oprește-te 1 secundă jos."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Întinde-te pe spate și apasă zona lombară în podea.",
+    "Pune palmele pe lângă corp.",
+    "Ridică ambele picioare la 15-30 cm de podea."
+   ],
+   "steps": [
+    "Ține picioarele întinse și fă bătăi mici, pe rând cu fiecare picior.",
+    "Ține zona lombară pe podea la fiecare bătaie.",
+    "Când începe să se ridice, urcă picioarele sau încheie seria."
+   ],
+   "good": "Lucrează pe timp sau pe număr de bătăi. Seria se termină când se ridică zona lombară.",
+   "safety": "Dacă ai dureri de spate, ține picioarele mai sus.",
+   "easier": "Îndoaie genunchii sau ridică picioarele la 45 de grade.",
+   "harder": "Ține picioarele mai aproape de podea."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ia poziția de flotare, cu umerii deasupra încheieturilor.",
+    "Încordează abdomenul și ține șoldurile la nivelul umerilor.",
+    "Împinge podeaua cu palmele."
+   ],
+   "steps": [
+    "Trage un genunchi spre piept.",
+    "Schimbă picioarele și trage celălalt genunchi.",
+    "Mergi mai repede doar cât timp șoldurile rămân nemișcate."
+   ],
+   "good": "Genunchiul ajunge sub piept, iar șoldurile rămân la aceeași înălțime.",
+   "safety": "Dacă te dor încheieturile, pune palmele pe o bancă.",
+   "easier": "Pășește lent sau ridică palmele pe un suport.",
+   "harder": "Trage genunchiul spre cotul opus."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ia poziția de flotare sau de planșă pe antebrațe.",
+    "Ține umerii deasupra palmelor sau a coatelor.",
+    "Lipește picioarele și încordează abdomenul și fesierii."
+   ],
+   "steps": [
+    "Depărtează picioarele dintr-o săritură, puțin mai larg decât umerii.",
+    "Adu-le moale la loc dintr-o săritură.",
+    "Ține șoldurile și umerii nemișcați."
+   ],
+   "good": "Picioarele se deschid și se închid, iar șoldurile rămân nemișcate.",
+   "safety": "Ca să eviți impactul săriturilor, du picioarele în lateral pe rând.",
+   "easier": "Pășește în afară și înapoi în loc să sari.",
+   "harder": "Fă-l în planșa pe antebrațe."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Întinde-te pe bancă, cu ochii sub bară și tălpile ferm pe podea.",
+    "Apucă bara puțin mai larg decât umerii, cu degetele mari în jurul ei. Jos, antebrațele trebuie să fie verticale.",
+    "Trage omoplații înapoi și în jos și ține șoldurile pe bancă."
+   ],
+   "steps": [
+    "Scoate bara din suport și ține-o deasupra umerilor.",
+    "Coboar-o la partea de jos a pieptului, cu brațele la circa 45-70 de grade față de corp.",
+    "Atinge ușor pieptul și împinge în sus și puțin în spate, fără să o ricoșezi."
+   ],
+   "good": "Bara atinge ușor pieptul, iar sus brațele sunt întinse.",
+   "safety": "Pune barele de siguranță la înălțimea pieptului sau antrenează-te cu un partener. Dacă te dor umerii, folosește o priză mai îngustă.",
+   "easier": "Folosește gantere sau aparatul de împins la piept.",
+   "harder": "Oprește-te 1 secundă pe piept."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Așază-te la capătul unei bănci orizontale, cu ganterele pe genunchi.",
+    "Lasă-te pe spate și ajută ganterele să urce cu genunchii.",
+    "Trage omoplații înapoi și în jos și ține șoldurile pe bancă."
+   ],
+   "steps": [
+    "Împinge ganterele deasupra pieptului.",
+    "Coboară-le lângă piept, cu brațele la circa 45 de grade față de corp și antebrațele verticale.",
+    "Oprește-te când simți o întindere în piept, apoi împinge."
+   ],
+   "good": "Jos ganterele sunt la nivelul pieptului, iar sus brațele sunt întinse.",
+   "safety": "După serie, adu ganterele pe genunchi și ridică-te în șezut. Nu le lăsa să cadă în lateral.",
+   "easier": "Folosește o greutate mai mică sau câte un braț.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Pune banca la 30-45 de grade.",
+    "Apucă bara puțin mai larg decât umerii și apasă omoplații în bancă.",
+    "Ține tălpile pe podea și șoldurile pe bancă."
+   ],
+   "steps": [
+    "Adu bara deasupra părții de sus a pieptului.",
+    "Coboar-o chiar sub clavicule, cu antebrațele verticale.",
+    "Împinge-o în sus pe același drum."
+   ],
+   "good": "Bara atinge partea de sus a pieptului sau ajunge foarte aproape.",
+   "safety": "Folosește bare de siguranță sau antrenează-te cu un partener.",
+   "easier": "Folosește gantere sau un unghi mai mic al băncii.",
+   "harder": "Oprește-te 1 secundă jos."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Pune banca la 30-45 de grade.",
+    "Sprijină ganterele pe genunchi și ajută-te de ei ca să le urci în timp ce te lași pe spate.",
+    "Trage omoplații înapoi și în jos."
+   ],
+   "steps": [
+    "Împinge ganterele deasupra părții de sus a pieptului.",
+    "Coboară-le lângă piept, cu brațele la circa 45 de grade față de corp și antebrațele verticale.",
+    "Oprește-te când simți o întindere în piept, apoi împinge."
+   ],
+   "good": "Ganterele sunt la nivelul părții de sus a pieptului și simți acolo o întindere.",
+   "safety": "După serie, adu ganterele pe genunchi și ridică-te în șezut. Nu le lăsa să cadă în lateral.",
+   "easier": "Folosește o greutate mai mică sau câte un braț.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Fixează bine picioarele sub suporturi.",
+    "Apucă bara puțin mai larg decât umerii și trage omoplații înapoi.",
+    "Scoate bara din suport cu ajutorul unui partener."
+   ],
+   "steps": [
+    "Coboară bara controlat la partea de jos a pieptului.",
+    "Oprește-te când atinge ușor pieptul.",
+    "Împinge-o până ajunge deasupra umerilor."
+   ],
+   "good": "Bara atinge partea de jos a pieptului.",
+   "safety": "Dacă scapi bara, se rostogolește spre gât, așa că nu face niciodată exercițiul fără partener. Evită pozițiile cu capul în jos dacă ai tensiune mare sau glaucom.",
+   "easier": "Folosește gantere sau aparatul de împins la piept.",
+   "harder": "Coboară bara în 3-4 secunde."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Întinde-te pe spate, cu tălpile pe podea și omoplații apăsați în bancă.",
+    "Ține gantere ușoare deasupra pieptului, cu palmele față în față.",
+    "Îndoaie puțin coatele și păstrează unghiul."
+   ],
+   "steps": [
+    "Deschide brațele în lateral într-un arc larg.",
+    "Oprește-te când palmele sunt la nivelul pieptului.",
+    "Adu-le înapoi pe același arc, ca și cum ai îmbrățișa un copac."
+   ],
+   "good": "Jos, palmele sunt la nivelul pieptului sau al umerilor. Nu coborî mai mult.",
+   "safety": "Nu folosi niciodată greutăți mari aici. Dacă simți o întindere ascuțită în umăr, scurtează mișcarea.",
+   "easier": "Folosește aparatul pec deck sau cablurile.",
+   "harder": "Oprește-te 1 secundă jos."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Pune scripeții la înălțimea umerilor sau puțin mai sus.",
+    "Fă un pas în față, cu un picior înainte, și apleacă-te puțin.",
+    "Ține pieptul sus și coatele puțin îndoite."
+   ],
+   "steps": [
+    "Adu palmele una lângă alta în fața ta, într-un arc larg.",
+    "Încordează pieptul 1 secundă.",
+    "Deschide lent până ajung brațele la nivelul umerilor."
+   ],
+   "good": "Palmele se întâlnesc în față; în spate, brațele sunt la nivelul umerilor.",
+   "safety": "Dacă te trag cablurile în spate, greutatea e prea mare.",
+   "easier": "Folosește o greutate mai mică sau stai așezat.",
+   "harder": "Menține 2 secunde în față."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Pune scripeții sus pentru partea de jos a pieptului, la nivelul umerilor pentru mijloc sau jos pentru partea de sus.",
+    "Stai la mijloc, fă un pas în față și apleacă-te puțin din șolduri.",
+    "Ține umerii jos și coatele puțin îndoite."
+   ],
+   "steps": [
+    "Adu palmele una lângă alta în fața corpului.",
+    "Dacă ți-e comod, încrucișează puțin încheieturile și încordează pieptul.",
+    "Deschide lent până ajung brațele în linie cu corpul."
+   ],
+   "good": "Palmele se întâlnesc sau se încrucișează puțin în față.",
+   "safety": "Dacă te doare partea din față a umărului, nu încrucișa palmele.",
+   "easier": "Lucrează cu câte un braț.",
+   "harder": "Menține poziția încrucișată 2 secunde."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Reglează scaunul astfel încât mânerele să fie la nivelul mijlocului pieptului.",
+    "Lipește spatele și omoplații de spătar și pune tălpile pe podea.",
+    "Ține încheieturile în linie cu antebrațele."
+   ],
+   "steps": [
+    "Împinge mânerele în față.",
+    "Oprește-te scurt când brațele sunt întinse, fără să întinzi brusc coatele.",
+    "Revino lent până simți o întindere în piept. Nu lăsa greutățile să se izbească."
+   ],
+   "good": "În spate mânerele sunt aproape de piept; în față, brațele sunt întinse.",
+   "safety": "Dacă mânerele pornesc mult din spatele pieptului, mută poziția de start mai în față.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Împinge cu un braț sau revino în 4 secunde."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Reglează scaunul astfel încât palmele să fie între nivelul pieptului și al umerilor.",
+    "Lipește spatele de spătar.",
+    "Îndoaie puțin coatele și păstrează unghiul."
+   ],
+   "steps": [
+    "Adu brațele aparatului împreună în fața ta.",
+    "Încordează pieptul 1 secundă.",
+    "Deschide lent până simți o întindere plăcută în piept."
+   ],
+   "good": "Mânerele se întâlnesc în față; în spate, brațele trec doar puțin de corp.",
+   "safety": "Alege o poziție de start care nu îți forțează umerii în spate.",
+   "easier": "Deschide mai puțin.",
+   "harder": "Menține 2 secunde în față."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stai cu picioarele la lățimea șoldurilor, cu bara deasupra mijlocului tălpilor.",
+    "Apleacă-te din șolduri și apucă bara chiar în afara picioarelor.",
+    "Atinge bara cu tibiile, ridică pieptul și îndreaptă spatele. Umerii sunt puțin în fața barei."
+   ],
+   "steps": [
+    "Inspiră adânc, încordează abdomenul și întinde bine brațele de bară.",
+    "Împinge podeaua cu picioarele. Pieptul și șoldurile urcă împreună, iar bara rămâne aproape de picioare.",
+    "Termină stând drept, apoi împinge șoldurile înapoi și coboară bara la fel."
+   ],
+   "good": "Sus stai drept, cu șoldurile și genunchii întinși, fără să te lași pe spate.",
+   "safety": "Încheie seria dacă spatele începe să se rotunjească. Dacă ai hernie de disc sau te doare spatele, mergi întâi la un specialist. Priza cu o palmă în sus și una în jos poate suprasolicita tendonul bicepsului de la brațul cu palma în sus.",
+   "easier": "Pune bara pe suporturi sau folosește o bară hexagonală.",
+   "harder": "Adaugă greutate în pași mici."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Apucă bara puțin mai larg decât umerii, cu palmele spre exterior.",
+    "Atârnă cu brațele întinse și încordează abdomenul.",
+    "Întâi trage umerii în jos, departe de urechi."
+   ],
+   "steps": [
+    "Trage coatele în jos, spre coaste, ca să te ridici.",
+    "Oprește-te scurt când bărbia ajunge la bară.",
+    "Coboară în 2-3 secunde până se întind brațele."
+   ],
+   "good": "Sus bărbia e la nivelul barei, iar jos brațele sunt întinse.",
+   "safety": "Nu sări de pe bară; folosește o treaptă.",
+   "easier": "Folosește o bandă elastică, un aparat asistat sau doar coborârea lentă.",
+   "harder": "Atârnă o greutate de talie."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Alege ajutorul la aparat. Mai multă greutate pe stivă înseamnă mai mult ajutor.",
+    "Apucă mânerele puțin mai larg decât umerii și pune genunchii pe suport, unul după altul.",
+    "Atârnă cu brațele întinse și încordează abdomenul."
+   ],
+   "steps": [
+    "Trage coatele în jos, spre coaste, ca să te ridici.",
+    "Oprește-te scurt când bărbia ajunge la bară.",
+    "Coboară în 2-3 secunde până se întind brațele."
+   ],
+   "good": "Sus bărbia e la nivelul barei, iar jos brațele sunt întinse.",
+   "safety": "Coboară câte un genunchi și ține-te până ajunge piciorul pe treaptă. Suportul sare în sus.",
+   "easier": "Pune mai mult ajutor sau folosește o bandă mai groasă.",
+   "harder": "Pune puțin mai puțin ajutor la fiecare una-două săptămâni."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Reglează suportul astfel încât să țină bine coapsele.",
+    "Apucă bara puțin mai larg decât umerii.",
+    "Ține pieptul sus și lasă-te pe spate cel mult 20-30 de grade."
+   ],
+   "steps": [
+    "Întâi trage umerii în jos.",
+    "Trage coatele în jos și spre corp și adu bara la partea de sus a pieptului.",
+    "Oprește-te când coatele încep să meargă în spate în loc de jos, apoi lasă bara să urce lent."
+   ],
+   "good": "Bara ajunge aproape de partea de sus a pieptului, iar sus brațele sunt întinse.",
+   "safety": "Nu trage bara la ceafă. Nu are un beneficiu dovedit și solicită umerii și gâtul.",
+   "easier": "Folosește o priză mai îngustă sau una cu palmele față în față.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Apucă bara puțin mai larg decât umerii.",
+    "Îndoaie puțin genunchii și împinge șoldurile înapoi până ajunge trunchiul între 45 de grade și aproape paralel cu podeaua.",
+    "Ține spatele drept și lasă brațele să atârne."
+   ],
+   "steps": [
+    "Trage coatele înapoi și adu bara spre buric.",
+    "Apropie omoplații 1 secundă.",
+    "Coboară bara lent, fără să schimbi unghiul trunchiului."
+   ],
+   "good": "Bara ajunge aproape de buric, iar jos brațele sunt întinse.",
+   "safety": "Când obosește zona lombară, trunchiul începe să se ridice. Atunci încheie seria.",
+   "easier": "Fă un ramat cu sprijin la piept sau ramat cu o ganteră, cu un braț.",
+   "harder": "Începe fiecare repetare cu bara pe podea."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Apucă o bară lată puțin mai larg decât umerii.",
+    "Stai drept, cu genunchii puțin îndoiți.",
+    "Ridică pieptul și trage umerii în jos."
+   ],
+   "steps": [
+    "Trage coatele în lateral și în spate și adu bara la partea de jos a pieptului.",
+    "Apropie omoplații 1 secundă.",
+    "Eliberează lent până se întind brațele, fără să rotunjești spatele."
+   ],
+   "good": "Coatele sunt la nivelul corpului sau puțin în spatele lui.",
+   "easier": "Folosește un aparat cu sprijin la piept.",
+   "harder": "Menține 2 secunde în spate."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Pune picioarele pe platformă și îndoaie puțin genunchii.",
+    "Apucă mânerul și stai drept.",
+    "Ridică pieptul și încordează abdomenul."
+   ],
+   "steps": [
+    "Întâi trage omoplații înapoi.",
+    "Trage mânerul spre buric, cu coatele aproape de corp.",
+    "Încordează 1 secundă și eliberează lent până se întind brațele."
+   ],
+   "good": "Coatele sunt puțin în spatele corpului; în față, brațele sunt întinse.",
+   "safety": "Nu rotunji spatele când ridici sau lași greutatea.",
+   "easier": "Fă un ramat cu sprijin la piept.",
+   "harder": "Revino în 4 secunde."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Reglează suportul astfel încât marginea lui de sus să fie la partea de sus a pieptului.",
+    "Așază bine tălpile și sprijină pieptul pe suport.",
+    "Întinde brațele și apucă mânerele."
+   ],
+   "steps": [
+    "Trage coatele înapoi și adu greutatea spre corp.",
+    "Apropie omoplații 1 secundă.",
+    "Coboară lent până se întind brațele."
+   ],
+   "good": "Sus coatele trec de corp, iar jos brațele sunt întinse.",
+   "safety": "Fără sprijin la piept, ține spatele drept și oprește-te când obosește.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Menține 2 secunde sus."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Pune o palmă pe bancă sub umăr și un genunchi sub șold.",
+    "Îndreaptă spatele și ține gâtul lung.",
+    "Ia gantera cu cealaltă mână și întinde brațul."
+   ],
+   "steps": [
+    "Trage cotul înapoi, spre șold.",
+    "Oprește-te scurt în cel mai înalt punct la care ajungi fără să rotești corpul.",
+    "Coboară lent până se întinde brațul, fără să lași umărul să cadă."
+   ],
+   "good": "Sus cotul trece de corp, iar jos brațul e întins.",
+   "safety": "Nu ridica gantera de pe podea cu spatele rotund; îndoaie genunchii.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Menține întinderea 1 secundă jos."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Pune scripetele sus și prinde o bară dreaptă sau o frânghie.",
+    "Fă unul sau doi pași în spate, apleacă-te din șolduri și îndoaie puțin genunchii.",
+    "Întinde brațele cu coatele puțin îndoite și păstrează unghiul."
+   ],
+   "steps": [
+    "Adu bara la coapse într-un arc larg.",
+    "Încordează 1 secundă mușchii de pe laturile spatelui.",
+    "Las-o să urce lent până ajung brațele la nivelul capului."
+   ],
+   "good": "Jos palmele sunt la coapse, iar sus la nivelul urechilor.",
+   "easier": "Stai mai drept și fă o mișcare mai scurtă.",
+   "harder": "Menține întinderea 1 secundă sus."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Pune bara în suport la înălțimea părții de sus a pieptului și apuc-o puțin mai larg decât umerii.",
+    "Sprijină bara pe partea de sus a pieptului, cu coatele puțin în fața ei.",
+    "Încordează fesierii și abdomenul."
+   ],
+   "steps": [
+    "Trage puțin capul înapoi și împinge bara drept în sus, aproape de față.",
+    "Când bara trece de frunte, adu capul între brațe.",
+    "Oprește-te scurt sus și coboară bara la fel, la partea de sus a pieptului."
+   ],
+   "good": "Sus, bara, umerii, șoldurile și mijlocul tălpilor sunt pe o linie.",
+   "safety": "Dacă nu poți ridica brațele deasupra capului fără să arcuiești spatele, începe așezat sau cu gantere.",
+   "easier": "Fă împins cu gantere din așezat.",
+   "harder": "Oprește-te 1 secundă jos."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Pune spătarul băncii la 75-85 de grade.",
+    "Lipește șoldurile și spatele de spătar și pune tălpile pe podea.",
+    "Adu ganterele la înălțimea umerilor, cu coatele puțin în fața corpului."
+   ],
+   "steps": [
+    "Împinge ganterele în sus și puțin spre interior.",
+    "Oprește-te scurt când brațele sunt întinse, fără să lovești ganterele între ele.",
+    "Coboară lent până ajung ganterele între înălțimea urechilor și a umerilor."
+   ],
+   "good": "Jos ganterele sunt între înălțimea urechilor și a umerilor, iar sus brațele sunt întinse.",
+   "safety": "Ajută-te de genunchi ca să ridici ganterele în poziția de start.",
+   "easier": "Lucrează cu câte un braț sau la aparat.",
+   "harder": "Oprește-te 1 secundă jos."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Apleacă-te din șolduri până ajunge trunchiul aproape paralel cu podeaua sau sprijină pieptul pe o bancă înclinată.",
+    "Ține gantere ușoare, cu palmele față în față.",
+    "Îndoaie puțin coatele și păstrează unghiul."
+   ],
+   "steps": [
+    "Deschide brațele în lateral la nivelul umerilor.",
+    "Ține palmele în linie cu urechile; nu trage spre șolduri.",
+    "Oprește-te scurt și coboară lent."
+   ],
+   "good": "Brațele sunt la nivelul corpului.",
+   "safety": "Dacă obosește zona lombară, folosește varianta pe bancă.",
+   "easier": "Sprijină pieptul pe o bancă pusă la 45 de grade.",
+   "harder": "Menține 2 secunde sus."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Așază-te pe o bancă cu spătarul drept.",
+    "Ține ganterele la înălțimea bărbiei, cu palmele spre tine.",
+    "Încordează abdomenul și lipește spatele de spătar."
+   ],
+   "steps": [
+    "Deschide coatele în lateral și întoarce palmele în față.",
+    "Când termini rotirea, împinge în sus.",
+    "Coboară la fel, întorcând palmele înapoi."
+   ],
+   "good": "Jos palmele sunt spre tine, iar sus sunt în față.",
+   "safety": "Dacă te dor umerii, fă împinsul cu gantere fără rotire.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Pune scripetele la înălțimea ochilor și prinde o frânghie.",
+    "Ține capetele frânghiei cu degetele mari spre tine.",
+    "Fă unul sau doi pași în spate și stai drept."
+   ],
+   "steps": [
+    "Trage frânghia spre față, cu coatele sus și depărtate.",
+    "La final, depărtează palmele lângă urechi și întoarce degetele mari în spate.",
+    "Oprește-te 1-2 secunde și eliberează lent până se întind brațele."
+   ],
+   "good": "Palmele sunt lângă urechi, iar coatele la înălțimea umerilor.",
+   "safety": "Nu e un exercițiu cu greutate mare; scopul e controlul.",
+   "easier": "Folosește o bandă elastică.",
+   "harder": "Menține 3 secunde la final."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Apucă bara mai larg decât umerii.",
+    "Stai drept, cu umerii în spate.",
+    "Dacă ai avut vreodată probleme cu umerii, sari peste exercițiu și fă ridicări laterale."
+   ],
+   "steps": [
+    "Deschide coatele în lateral și ridică bara aproape de corp.",
+    "Oprește-te înainte sau când coatele ajung la înălțimea umerilor.",
+    "Coboară lent."
+   ],
+   "good": "Bara e la mijlocul pieptului, iar coatele nu sunt mai sus decât umerii.",
+   "safety": "Mișcarea asta poate ciupi umărul, iar specialiștii nu sunt de acord în privința ei. Nu o face dacă te dor umerii.",
+   "easier": "Folosește gantere sau fă în schimb ridicări laterale.",
+   "harder": "Fă mai multe repetări în loc să adaugi greutate."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Apucă bara la lățimea umerilor, cu palmele în sus.",
+    "Ține coatele lângă corp.",
+    "Încordează abdomenul și fesierii."
+   ],
+   "steps": [
+    "Ține coatele nemișcate și ridică bara în fața umerilor.",
+    "Încordează scurt sus.",
+    "Coboară în 2-3 secunde până se întind brațele."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus antebrațele sunt aproape verticale.",
+   "safety": "Dacă te dor încheieturile, folosește o bară EZ.",
+   "easier": "Folosește gantere sau un cablu.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Reglează scaunul astfel încât subsuorile să stea pe marginea de sus a suportului.",
+    "Așază brațele complet pe suport.",
+    "Apucă bara la lățimea umerilor."
+   ],
+   "steps": [
+    "Ridică greutatea spre umeri.",
+    "Încordează scurt sus.",
+    "Coboară în 3 secunde până sunt brațele aproape întinse. Nu lăsa greutatea să cadă jos."
+   ],
+   "good": "Jos brațele sunt întinse, dar încă controlezi greutatea.",
+   "safety": "Tendonul bicepsului e cel mai încărcat jos și s-au raportat, rar, rupturi. Adaugă greutate în pași mici.",
+   "easier": "Folosește aparatul sau câte o ganteră.",
+   "harder": "Oprește-te 1 secundă jos, controlat."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Reglează scaunul astfel încât coatele să fie în linie cu axul aparatului.",
+    "Așază brațele pe suport.",
+    "Apucă mânerele cu palmele în sus."
+   ],
+   "steps": [
+    "Ridică mânerele spre umeri.",
+    "Încordează 1 secundă.",
+    "Eliberează în 2-3 secunde până se întind brațele. Nu lăsa greutățile să se izbească."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus sunt complet îndoite.",
+   "safety": "Oprește-te dacă simți o durere ascuțită în fața cotului.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Lucrează cu câte un braț."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Pune scripetele jos și prinde un mâner simplu.",
+    "Stai cu spatele la cablu și fă un pas în față.",
+    "Lasă brațul să se întindă în spatele corpului, cu pieptul în față."
+   ],
+   "steps": [
+    "Ține cotul în spate și ridică mânerul spre umăr.",
+    "Încordează scurt.",
+    "Eliberează lent până când brațul e complet întins în spatele tău."
+   ],
+   "good": "Jos, brațul e întins în spatele corpului.",
+   "safety": "Dacă te doare partea din față a umărului, stai mai aproape de cablu.",
+   "easier": "Fă o flexie normală la cablu.",
+   "harder": "Menține întinderea 1-2 secunde jos."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Pune banca la 45-60 de grade și sprijină pieptul pe ea.",
+    "Lasă brațele să atârne drept în jos.",
+    "Apasă ferm vârfurile picioarelor în podea."
+   ],
+   "steps": [
+    "Ridică greutatea fără să miști deloc brațele.",
+    "Încordează 1 secundă sus.",
+    "Coboară lent până se întind brațele."
+   ],
+   "good": "Jos brațele atârnă drept, iar sus sunt complet îndoite.",
+   "easier": "Folosește gantere mai ușoare.",
+   "harder": "Menține 2 secunde sus."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Pune scripetele deasupra capului și prinde o bară sau o frânghie.",
+    "Stai aproape de aparat și apleacă-te puțin.",
+    "Ține coatele fixe lângă corp."
+   ],
+   "steps": [
+    "Apasă bara până la coapse, mișcând doar antebrațele.",
+    "Când brațele sunt întinse, încordează 1 secundă, fără să întinzi brusc coatele.",
+    "Las-o să urce lent până ajung antebrațele la înălțimea pieptului."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus palmele sunt la înălțimea pieptului.",
+   "safety": "Dacă te dor coatele, folosește o frânghie și o greutate mai mică.",
+   "easier": "Folosește o bandă elastică.",
+   "harder": "Depărtează capetele frânghiei jos."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Ține o ganteră cu ambele mâini, sub discul de sus.",
+    "Ridic-o deasupra capului și pune un picior puțin în față.",
+    "Trage coastele în jos și îndreaptă coatele în față."
+   ],
+   "steps": [
+    "Ține brațele nemișcate și coboară gantera după cap.",
+    "Oprește-te când coatele sunt la circa 90 de grade sau când simți o întindere plăcută.",
+    "Întinde brațele în sus."
+   ],
+   "good": "Jos gantera e după ceafă, iar sus brațele sunt întinse.",
+   "safety": "Verifică dacă gantera e bine strânsă. Dacă te dor umerii cu brațele sus, fă în schimb extensii la scripete.",
+   "easier": "Lucrează cu un braț și o greutate mică sau la cablu.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Întinde-te pe o bancă, cu tălpile pe podea.",
+    "Apucă o bară EZ la lățimea umerilor sau puțin mai îngust.",
+    "Întinde brațele și înclină-le puțin spre cap."
+   ],
+   "steps": [
+    "Ține brațele nemișcate și îndoaie doar coatele.",
+    "Coboară bara chiar în spatele frunții.",
+    "Întinde brațele și nu lăsa coatele să se depărteze."
+   ],
+   "good": "Jos bara e chiar în spatele frunții, iar sus brațele sunt întinse.",
+   "safety": "Greutatea e deasupra feței, așa că antrenează-te cu un partener sau folosește gantere. Dacă te dor coatele, treci la extensii la scripete.",
+   "easier": "Folosește gantere sau întinde-te pe podea.",
+   "harder": "Oprește-te 1 secundă jos."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Apucă bara la lățimea umerilor. Nu apropia mâinile până se ating.",
+    "Trage omoplații înapoi și pune tălpile pe podea.",
+    "Adu bara deasupra umerilor."
+   ],
+   "steps": [
+    "Coboară bara la partea de jos a pieptului, cu coatele aproape de coaste.",
+    "Oprește-te când atinge ușor pieptul.",
+    "Împinge până se întind brațele."
+   ],
+   "good": "Bara atinge pieptul, iar sus brațele sunt întinse.",
+   "safety": "Folosește bare de siguranță sau antrenează-te cu un partener. Dacă te dor încheieturile, apucă bara puțin mai larg.",
+   "easier": "Folosește gantere sau un aparat.",
+   "harder": "Oprește-te 1 secundă pe piept."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Pune o palmă pe o bancă sau pe genunchi și apleacă-te din șolduri.",
+    "Ține spatele drept.",
+    "Ridică brațul la nivelul corpului și îndoaie cotul la 90 de grade."
+   ],
+   "steps": [
+    "Ține brațul nemișcat și du antebrațul în spate.",
+    "Când brațul e întins, încordează 1 secundă.",
+    "Revino lent la 90 de grade."
+   ],
+   "good": "În spate, brațul e complet întins.",
+   "easier": "Lucrează cu un braț și o greutate mică.",
+   "harder": "Folosește un cablu."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Ține o ganteră vertical cu ambele mâini, aproape de piept.",
+    "Pune picioarele cam la lățimea umerilor, cu vârfurile puțin în afară.",
+    "Coatele în jos, pieptul sus, abdomenul încordat."
+   ],
+   "steps": [
+    "Îndoaie șoldurile și genunchii împreună și așază-te între picioare. Genunchii merg în direcția vârfurilor.",
+    "Lasă coatele să treacă printre genunchi și ține gantera lipită de piept.",
+    "Împinge podeaua cu toată talpa. Pieptul și șoldurile urcă împreună."
+   ],
+   "good": "Coapsele sunt aproape paralele cu podeaua sau atât de jos cât poți fără să ridici călcâiele ori să rotunjești zona lombară.",
+   "safety": "Nu lăsa gantera să te tragă în față. Dacă o face, folosește mai puțină greutate.",
+   "easier": "Fă genuflexiuni fără greutate sau până la o cutie.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Pune bara puțin sub înălțimea umerilor și sprijin-o pe partea de sus a spatelui, nu pe gât.",
+    "Apropie omoplații, ține bara strâns și fă 2-3 pași mici în spate.",
+    "Pune picioarele cam la lățimea umerilor, cu vârfurile puțin în afară."
+   ],
+   "steps": [
+    "Inspiră și încordează toată zona abdomenului.",
+    "Îndoaie șoldurile și genunchii împreună și așază-te între picioare. Genunchii merg în direcția vârfurilor.",
+    "Împinge podeaua cu toată talpa. Pieptul și șoldurile urcă împreună."
+   ],
+   "good": "Coapsele sunt aproape paralele cu podeaua sau atât de jos cât poți fără să ridici călcâiele ori să rotunjești zona lombară.",
+   "safety": "Pune barele de siguranță la punctul tău cel mai de jos. E normal ca genunchii să treacă puțin de vârfuri; dacă îi forțezi înapoi, încărcarea trece pe șolduri și pe zona lombară.",
+   "easier": "Fă genuflexiuni goblet sau genuflexiuni până la o cutie.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Lipește complet spatele și șoldurile de spătar.",
+    "Pune picioarele la mijlocul platformei, între lățimea șoldurilor și a umerilor.",
+    "Preia greutatea cu picioarele înainte să eliberezi siguranța."
+   ],
+   "steps": [
+    "Îndoaie genunchii în direcția vârfurilor și coboară platforma.",
+    "Oprește-te când genunchii sunt la circa 90 de grade sau chiar înainte să se ridice șoldurile de pe spătar.",
+    "Împinge în călcâie și în mijlocul tălpilor și termină fără să blochezi complet genunchii."
+   ],
+   "good": "Jos genunchii sunt la circa 90 de grade, cu șoldurile pe spătar; sus genunchii sunt puțin îndoiți.",
+   "safety": "Nu întinde niciodată brusc genunchii. Ține-te de mânerele laterale și nu pune mâinile pe genunchi.",
+   "easier": "Folosește o greutate mai mică și o mișcare mai scurtă.",
+   "harder": "Lucrează cu câte un picior."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stai drept, cu picioarele la lățimea șoldurilor.",
+    "Ține ganterele pe lângă corp sau începe fără greutate.",
+    "Încordează abdomenul și privește înainte."
+   ],
+   "steps": [
+    "Fă un pas mediu în față.",
+    "Îndoaie ambii genunchi și coboară genunchiul din spate până la câțiva centimetri de podea.",
+    "Împinge în toată talpa din față și ridică-te."
+   ],
+   "good": "Coapsa din față e aproape paralelă cu podeaua, iar genunchiul din spate se oprește înainte să o atingă.",
+   "safety": "Dacă te dor genunchii, pasul în spate e de obicei mai comod.",
+   "easier": "Rămâi pe loc, fără să pășești, sau ține-te de ceva.",
+   "harder": "Fă fandări din mers sau folosește mai multă greutate."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stai în fața unei cutii sau bănci solide, cel mult la înălțimea genunchiului.",
+    "Pune o talpă întreagă pe ea, cu tot cu călcâi.",
+    "Încordează abdomenul și privește înainte."
+   ],
+   "steps": [
+    "Împinge în piciorul de pe cutie și ridică-te drept.",
+    "Nu te împinge cu piciorul de pe podea; el doar urmează.",
+    "Coboară lent cu același picior. Termină o parte sau alternează picioarele."
+   ],
+   "good": "Sus genunchiul și șoldul sunt întinse și stai nemișcat o clipă.",
+   "safety": "Asigură-te că nu alunecă și nu se răstoarnă cutia.",
+   "easier": "Folosește o treaptă mai joasă sau ține-te de ceva.",
+   "harder": "Ține gantere sau coboară în 3 secunde."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Lipește spatele de spătar și pune genunchii în linie cu axul aparatului.",
+    "Pune suportul de jos chiar deasupra gleznelor.",
+    "Ține-te de mânerele laterale."
+   ],
+   "steps": [
+    "Întinde picioarele.",
+    "Încordează 1 secundă sus. Nu arunca greutatea în sus.",
+    "Coboară lent până ajung genunchii la circa 90 de grade."
+   ],
+   "good": "Sus picioarele sunt întinse, iar jos genunchii sunt îndoiți la cel puțin 90 de grade.",
+   "safety": "După o operație la ligamentul încrucișat sau dacă te doare genunchiul, întreabă întâi un specialist.",
+   "easier": "Folosește o greutate mică, într-o amplitudine fără durere.",
+   "harder": "Lucrează cu câte un picior sau menține 2 secunde sus."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Pune genunchii în linie cu axul aparatului.",
+    "Pune suportul puțin deasupra călcâielor, sub gambe.",
+    "Întins, apasă șoldurile în suport. Așezat, strânge suportul peste coapse."
+   ],
+   "steps": [
+    "Trage călcâiele spre fesieri.",
+    "Când genunchii au trecut de 90 de grade, încordează 1 secundă.",
+    "Eliberează lent până sunt picioarele aproape întinse."
+   ],
+   "good": "Genunchii se îndoaie peste 90 de grade, iar la întoarcere picioarele se întind.",
+   "safety": "Dacă ai crampe în spatele coapselor, folosește o greutate mai mică.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Lucrează cu câte un picior. Dacă sala are ambele aparate, cel din așezat dezvoltă mai mult mușchiul."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Ține bara în fața coapselor, la lățimea umerilor.",
+    "Pune picioarele la lățimea șoldurilor, îndoaie puțin genunchii și păstrează unghiul.",
+    "Ridică pieptul și ține umerii în spate."
+   ],
+   "steps": [
+    "Împinge șoldurile înapoi, ca și cum ai vrea să atingi peretele din spate.",
+    "Lasă bara să alunece în jos, aproape de picioare.",
+    "Oprește-te când șoldurile nu mai pot merge înapoi, apoi împinge-le în față și ridică-te."
+   ],
+   "good": "La cei mai mulți oameni bara ajunge între chiar sub genunchi și mijlocul tibiei. Flexibilitatea ta decide, nu podeaua.",
+   "safety": "Nu rotunji spatele ca să cobori mai mult. Dacă ai dureri de spate, întreabă întâi un specialist.",
+   "easier": "Folosește gantere și o mișcare mai scurtă.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Ține ganterele în fața coapselor, cu palmele spre tine.",
+    "Pune picioarele la lățimea șoldurilor, îndoaie puțin genunchii și păstrează unghiul.",
+    "Ridică pieptul și ține umerii în spate."
+   ],
+   "steps": [
+    "Împinge șoldurile înapoi, ca și cum ai vrea să atingi peretele din spate.",
+    "Lasă ganterele să alunece în jos, aproape de picioare.",
+    "Oprește-te când șoldurile nu mai pot merge înapoi, apoi împinge-le în față și ridică-te."
+   ],
+   "good": "La cei mai mulți oameni ganterele ajung între chiar sub genunchi și mijlocul tibiei. Flexibilitatea ta decide, nu podeaua.",
+   "safety": "Nu rotunji spatele ca să cobori mai mult. Dacă ai dureri de spate, întreabă întâi un specialist.",
+   "easier": "Folosește o greutate mai mică și o mișcare mai scurtă.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Depărtează mult picioarele și întoarce vârfurile în afară cu 30-45 de grade.",
+    "Bara e deasupra mijlocului tălpilor. Apuc-o la lățimea umerilor, cu mâinile între picioare.",
+    "Împinge genunchii spre vârfuri, ridică pieptul și ține umerii puțin în fața barei."
+   ],
+   "steps": [
+    "Inspiră, încordează abdomenul și întinde bine brațele de bară.",
+    "Ține genunchii în afară și împinge podeaua în lateral cu picioarele.",
+    "Când bara trece de genunchi, adu șoldurile în față și stai drept. Coboară controlat."
+   ],
+   "good": "Sus șoldurile și genunchii se întind împreună, fără să te lași pe spate.",
+   "safety": "Discurile pot fi foarte aproape de vârfuri, așa că verifică înainte să ridici. Dacă te doare zona inghinală, stai mai îngust.",
+   "easier": "Fă îndreptări sumo cu un kettlebell.",
+   "harder": "Adaugă greutate în pași mici."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Sprijină marginea de jos a omoplaților pe o bancă.",
+    "Pune bara cu o protecție moale în pliul șoldurilor.",
+    "Pune picioarele astfel încât sus tibiile să fie verticale."
+   ],
+   "steps": [
+    "Trage puțin bărbia și ține coastele jos.",
+    "Împinge în călcâie și ridică șoldurile până la nivelul umerilor și al genunchilor.",
+    "Încordează 1-2 secunde și coboară lent."
+   ],
+   "good": "Sus trunchiul e paralel cu podeaua, iar tibiile sunt verticale.",
+   "safety": "Asigură-te că nu alunecă banca. Sus, încordează fesierii în loc să arcuiești spatele.",
+   "easier": "Fă podul pentru fesieri pe podea.",
+   "harder": "Lucrează cu un picior sau menține 3 secunde sus."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Pune scripetele jos și prinde cureaua de gleznă.",
+    "Stai cu fața la aparat, ține-te de el și apleacă-te puțin.",
+    "Îndoaie puțin genunchiul de sprijin și încordează abdomenul."
+   ],
+   "steps": [
+    "Du piciorul în spate și puțin în sus, din șold.",
+    "Mergi doar cât rămâne zona lombară nemișcată, apoi încordează 1 secundă.",
+    "Revino lent."
+   ],
+   "good": "Mișcarea se termină înainte să se arcuiască zona lombară. E o mișcare mică.",
+   "easier": "Fă-l sprijinit pe mâini și genunchi, fără greutate.",
+   "harder": "Menține 2-3 secunde sus."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Pune exteriorul genunchilor pe suporturi.",
+    "Stai drept sau apleacă-te puțin din șolduri.",
+    "Ține-te de mânere și încordează abdomenul."
+   ],
+   "steps": [
+    "Împinge genunchii în afară cât ți-e comod.",
+    "Încordează 1 secundă.",
+    "Închide lent, fără să lași greutățile să se izbească."
+   ],
+   "good": "Cea mai largă poziție la care ajungi cu trunchiul nemișcat.",
+   "safety": "Oprește-te dacă simți o durere ascuțită în lateralul șoldului.",
+   "easier": "Folosește o bandă elastică.",
+   "harder": "Menține poziția deschisă 2-3 secunde."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stai în fața unei bănci cam la înălțimea genunchiului.",
+    "Pune partea de sus a labei din spate pe bancă.",
+    "Mută piciorul din față destul de înainte, ca să rămână călcâiul jos."
+   ],
+   "steps": [
+    "Ține cam 80 la sută din greutate pe piciorul din față.",
+    "Coboară drept în jos și apropie genunchiul din spate de podea.",
+    "Împinge în toată talpa din față și ridică-te."
+   ],
+   "good": "Coapsa din față e aproape paralelă cu podeaua.",
+   "safety": "Găsește-ți întâi echilibrul fără greutate.",
+   "easier": "Ține piciorul din spate pe podea.",
+   "harder": "Adaugă gantere. Ca să lucrezi mai mult fesierii, apleacă-te puțin din șolduri."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Pune jumătatea din față a tălpilor pe o treaptă și lasă călcâiele libere.",
+    "Ține-te de ceva.",
+    "Ține genunchii întinși, dar nu blocați."
+   ],
+   "steps": [
+    "Coboară călcâiele până simți o întindere și oprește-te 1 secundă.",
+    "Ridică-te cât poți de sus pe pernițele tălpilor.",
+    "Încordează 1 secundă și coboară în 2-3 secunde."
+   ],
+   "good": "Jos călcâiele sunt sub nivelul treptei, iar sus stai înalt pe vârfuri.",
+   "safety": "Dacă ai dureri la tendonul lui Ahile, nu coborî până jos.",
+   "easier": "Lucrează cu ambele picioare pe podea.",
+   "harder": "Lucrează cu câte un picior."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Pune jumătatea din față a tălpilor pe platformă.",
+    "Pune suportul pe coapse, chiar deasupra genunchilor.",
+    "Eliberează siguranța."
+   ],
+   "steps": [
+    "Coboară călcâiele cât poți și oprește-te 1 secundă.",
+    "Ridică-te cât poți de sus și încordează.",
+    "Revino lent."
+   ],
+   "good": "Simți o întindere completă jos și urci complet sus.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Oprește-te 2 secunde jos."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Reglează suporturile pentru umeri după înălțimea ta.",
+    "Pune jumătatea din față a tălpilor pe platformă.",
+    "Ține genunchii întinși, dar nu blocați, și încordează abdomenul."
+   ],
+   "steps": [
+    "Coboară lent călcâiele până simți o întindere și oprește-te 1 secundă.",
+    "Ridică-te cât poți de sus pe pernițele tălpilor.",
+    "Încordează 1 secundă și coboară lent."
+   ],
+   "good": "Jos călcâiele sunt sub nivelul platformei, iar sus ajungi la cel mai înalt punct.",
+   "safety": "Nu arcui zona lombară sub greutate mare.",
+   "easier": "Fă-l pe o treaptă, fără greutate.",
+   "harder": "Lucrează cu câte un picior. Pentru gambe, varianta în picioare funcționează mai bine decât cea așezat."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Lipește spatele și șoldurile de spătar și bagă umerii sub suporturi.",
+    "Pune picioarele la lățimea umerilor, la mijlocul platformei, cu vârfurile puțin în afară.",
+    "Eliberează siguranța doar când picioarele țin greutatea."
+   ],
+   "steps": [
+    "Îndoaie genunchii în direcția vârfurilor și coboară lent.",
+    "Oprește-te când coapsele sunt paralele cu platforma sau înainte să se ridice călcâiele.",
+    "Împinge cu toată talpa și nu bloca complet genunchii."
+   ],
+   "good": "Coapsele sunt paralele cu platforma sau puțin mai jos, iar călcâiele sunt jos.",
+   "safety": "Dacă picioarele sunt prea sus pe platformă, jos șoldurile se ridică de pe spătar și încărcarea trece pe zona lombară.",
+   "easier": "Fă o mișcare scurtă cu greutate mică.",
+   "harder": "Oprește-te 1-2 secunde jos."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Întinde-te pe spate, cu genunchii îndoiți.",
+    "Ține un disc pe piept sau deasupra lui, cu brațele întinse.",
+    "Apropie zona lombară de podea."
+   ],
+   "steps": [
+    "Trage coastele spre șolduri și ridică omoplații de pe podea.",
+    "Încordează 1 secundă.",
+    "Coboară lent, fără să relaxezi abdomenul."
+   ],
+   "good": "Omoplații se desprind de podea, iar zona lombară rămâne jos.",
+   "safety": "Dacă te doare gâtul, sprijină capul cu o mână.",
+   "easier": "Fă abdomene fără greutate.",
+   "harder": "Menține 2 secunde sus."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Apucă bara la lățimea umerilor.",
+    "Trage umerii departe de urechi și oprește balansul.",
+    "Înclină puțin bazinul sub tine."
+   ],
+   "steps": [
+    "Ridică picioarele sau genunchii în fața ta.",
+    "Sus, rulează șoldurile spre piept. Partea asta îți lucrează cu adevărat abdomenul.",
+    "Coboară lent, fără balans."
+   ],
+   "good": "Coapsele sunt peste orizontală, iar șoldurile rulează în sus.",
+   "safety": "Dacă te dor umerii, folosește un scaun roman cu sprijin pentru brațe.",
+   "easier": "Îndoaie genunchii.",
+   "harder": "Ține picioarele întinse."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Stai în genunchi cu fața la scripete și ține frânghia de ambele părți ale capului.",
+    "Ține șoldurile fixe deasupra genunchilor.",
+    "Începe cu spatele lung."
+   ],
+   "steps": [
+    "Rulează trunchiul ca și cum ai trage coastele spre șolduri.",
+    "Când coatele se apropie de coapse, încordează 1 secundă.",
+    "Ridică-te lent, fără să relaxezi abdomenul."
+   ],
+   "good": "Coatele se apropie de mijlocul coapselor, iar șoldurile nu se mișcă.",
+   "safety": "Dacă ai dureri de spate, folosește o greutate mică și o mișcare scurtă.",
+   "easier": "Fă abdomene pe podea.",
+   "harder": "Menține 2 secunde jos."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Întinde-te pe o bancă orizontală și ține-te ferm de ea în spatele capului.",
+    "Trage genunchii și ridică șoldurile, ca să fie greutatea pe partea de sus a spatelui, nu pe gât.",
+    "Întinde picioarele în sus și îndreaptă corpul."
+   ],
+   "steps": [
+    "Păstrează linia dreaptă de la umeri la picioare și coboară lent.",
+    "Oprește-te înainte să se arcuiască zona lombară.",
+    "Urcă pe aceeași linie sau trage genunchii ca să revii."
+   ],
+   "good": "Cel mai jos punct în care poți păstra linia dreaptă.",
+   "safety": "Nu lăsa greutatea pe gât. Nu-l face dacă ai probleme cu spatele sau cu gâtul.",
+   "easier": "Ține genunchii trași sau fă doar coborârea.",
+   "harder": "Întâi cu un picior întins, apoi cu ambele."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Pune banca la un unghi mic și fixează picioarele.",
+    "Încrucișează brațele pe piept.",
+    "Încordează abdomenul și trage coastele în jos."
+   ],
+   "steps": [
+    "Rotunjește spatele și coboară vertebră cu vertebră.",
+    "Oprește-te când omoplații ating suportul.",
+    "Rulează înapoi în sus cu mușchii abdominali."
+   ],
+   "good": "Jos omoplații ating ușor suportul, iar sus trunchiul e aproape vertical.",
+   "safety": "Dacă zona lombară se arcuiește la coborâre, ea preia încărcarea. Dacă ai dureri de spate, fă abdomene.",
+   "easier": "Fă abdomene pe podea.",
+   "harder": "Ține un disc pe piept."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Așază-te pe podea, cu genunchii îndoiți.",
+    "Lasă-te pe spate doar cât rămâne spatele drept.",
+    "Ține greutatea în fața pieptului cu ambele mâini. La început, ține călcâiele pe podea."
+   ],
+   "steps": [
+    "Rotește umerii și pieptul într-o parte.",
+    "Oprește-te scurt când greutatea e lângă șold.",
+    "Rotește prin mijloc în cealaltă parte."
+   ],
+   "good": "Pieptul se rotește în lateral, nu doar brațele.",
+   "safety": "Răsucirea cu greutate poate solicita zona lombară. Nu o face dacă ai hernie de disc.",
+   "easier": "Fă-l fără greutate, cu picioarele pe podea.",
+   "harder": "Ridică picioarele."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Pune suportul chiar sub pliul șoldurilor, ca să te poți apleca liber din șolduri.",
+    "Fixează picioarele pe platformă.",
+    "Ține un disc pe piept și spatele drept."
+   ],
+   "steps": [
+    "Ține spatele nemișcat și apleacă-te din șolduri.",
+    "Oprește-te când simți o întindere în spatele coapselor.",
+    "Încordează fesierii și ridică-te până formează corpul o linie."
+   ],
+   "good": "Sus capul, spatele și picioarele sunt pe o linie, fără să te arcuiești în spate.",
+   "safety": "Dacă suportul e prea sus, lucrează zona lombară. Dacă ai dureri de spate, începe fără greutate.",
+   "easier": "Lucrează fără greutate și fă o mișcare mai scurtă.",
+   "harder": "Menține 2 secunde sus."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Pune coatele sub umeri.",
+    "Roagă pe cineva să pună discul pe zona lombară, aproape de șolduri.",
+    "Pune picioarele la lățimea șoldurilor."
+   ],
+   "steps": [
+    "Încordează fesierii și trage coastele în jos.",
+    "Împinge podeaua cu coatele și ține corpul drept.",
+    "Oprește-te când se strică poziția și roagă întâi să ți se ia discul."
+   ],
+   "good": "Lucrează pe timp, începând cu 20-30 de secunde. Seria se termină când pierzi linia dreaptă.",
+   "safety": "Oprește-te imediat dacă începe să te doară spatele.",
+   "easier": "Fă planșa fără greutate sau din genunchi.",
+   "harder": "Adaugă greutate în pași mici, nu mai mult timp."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Apucă bara la lățimea umerilor sau puțin mai larg.",
+    "Stai drept și lasă brațele să atârne.",
+    "Încordează abdomenul și ține bărbia dreaptă."
+   ],
+   "steps": [
+    "Ridică umerii drept în sus, spre urechi.",
+    "Încordează 1-2 secunde.",
+    "Coboară lent până sunt umerii complet jos."
+   ],
+   "good": "Sus umerii sunt în cel mai înalt punct, iar jos complet întinși.",
+   "safety": "Nu roti umerii; doar crești frecarea în articulație.",
+   "easier": "Folosește gantere.",
+   "harder": "Menține 3 secunde sus."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Ține ganterele pe lângă corp, cu palmele spre corp.",
+    "Stai drept și lasă brațele să atârne.",
+    "Poți pune un picior puțin în față."
+   ],
+   "steps": [
+    "Ridică umerii drept în sus.",
+    "Încordează 1-2 secunde.",
+    "Coboară lent până jos."
+   ],
+   "good": "Sus umerii sunt în cel mai înalt punct, iar jos sunt relaxați.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Folosește o greutate mică și ține brațele la circa 30 de grade în lateral; așa pot lucra mai mult mușchii din partea de sus a spatelui."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Pune scripetele jos și prinde o bară dreaptă.",
+    "Fă un pas în spate și stai drept.",
+    "Ține bara la lățimea umerilor, cu brațele întinse."
+   ],
+   "steps": [
+    "Ridică umerii. Pot merge puțin în spate, urmând cablul.",
+    "Încordează 1-2 secunde.",
+    "Coboară lent."
+   ],
+   "good": "Sus umerii sunt în cel mai înalt punct, iar jos complet întinși.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Menține 3 secunde sus."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Pune barele de siguranță astfel încât bara să fie chiar sub genunchi.",
+    "Pune picioarele la lățimea șoldurilor și apucă bara în afara picioarelor.",
+    "Împinge șoldurile înapoi, îndreaptă spatele și întinde bine brațele."
+   ],
+   "steps": [
+    "Inspiră și încordează abdomenul.",
+    "Împinge șoldurile în față și stai drept, cu bara aproape de picioare.",
+    "Împinge șoldurile înapoi și coboară bara controlat. Nu o trânti pe barele de siguranță."
+   ],
+   "good": "Sus șoldurile sunt întinse și stai drept.",
+   "safety": "Cea mai frecventă greșeală e greutatea prea mare, fiindcă mișcarea e scurtă. Dacă se rotunjește spatele, folosește mai puțin.",
+   "easier": "Fă îndreptarea românească.",
+   "harder": "Pune bara mai jos pe tibii."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stai la mijlocul barei hexagonale și apucă mânerele de centru.",
+    "Ține spatele drept și ridică bara cu picioarele.",
+    "Stai drept și lasă brațele să atârne."
+   ],
+   "steps": [
+    "Ridică umerii în sus și foarte puțin în spate.",
+    "Încordează 1-2 secunde.",
+    "Coboară lent. După serie, lasă bara jos folosind picioarele."
+   ],
+   "good": "Sus umerii sunt în cel mai înalt punct, iar jos complet întinși.",
+   "safety": "Ridică și lasă bara cu spatele drept, ca la îndreptări.",
+   "easier": "Folosește gantere.",
+   "harder": "Menține 3 secunde sus."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Sprijină antebrațul pe o bancă, cu încheietura peste margine.",
+    "Întoarce palma în sus.",
+    "Ține gantera ferm."
+   ],
+   "steps": [
+    "Lasă încheietura să se îndoaie lent în jos.",
+    "Oprește-te 1 secundă jos.",
+    "Ridică încheietura și încordează."
+   ],
+   "good": "Jos încheietura e complet deschisă, iar sus e îndoită.",
+   "safety": "Nu lăsa gantera să se rostogolească spre vârfurile degetelor, fiindcă îți solicită încheietura.",
+   "easier": "Folosește o greutate mai mică.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Sprijină antebrațul pe o bancă sau pe coapsă, cu încheietura peste margine.",
+    "Întoarce palma în jos.",
+    "Alege o greutate mică."
+   ],
+   "steps": [
+    "Lasă încheietura să se îndoaie lent în jos.",
+    "Oprește-te scurt jos.",
+    "Ridică dosul palmei și încordează scurt."
+   ],
+   "good": "Jos încheietura e îndoită, iar sus palma e în linie cu antebrațul sau puțin mai sus.",
+   "safety": "Dacă ai cotul tenismenului, întreabă întâi un specialist.",
+   "easier": "Folosește o bandă elastică.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Apucă bara la lățimea umerilor, cu palmele în jos.",
+    "Ține coatele fixe lângă corp.",
+    "Ține încheieturile în linie cu antebrațele."
+   ],
+   "steps": [
+    "Ține încheieturile drepte și ridică bara în fața umerilor.",
+    "Oprește-te scurt.",
+    "Coboară lent până se întind brațele."
+   ],
+   "good": "Jos brațele sunt întinse, iar sus antebrațele sunt aproape verticale.",
+   "safety": "Dacă te dor încheieturile, folosește o bară EZ.",
+   "easier": "Fă flexii ciocan.",
+   "harder": "Coboară greutatea în 4 secunde."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Eliberează drumul pe care vei merge.",
+    "Stai între greutăți, ține spatele drept și ridică-le cu picioarele.",
+    "Ține pieptul sus și umerii în spate."
+   ],
+   "steps": [
+    "Încordează abdomenul și mergi cu pași scurți și egali.",
+    "Nu lăsa greutățile să se balanseze.",
+    "Oprește-te la distanța aleasă, îndoaie genunchii și lasă greutățile jos."
+   ],
+   "good": "Mergi pe distanță sau pe timp: 20-40 de metri sau 20-40 de secunde.",
+   "safety": "Lasă greutățile jos când îți pierzi postura. Nu le scăpa pe picioare.",
+   "easier": "Folosește mai puțină greutate sau o distanță mai scurtă.",
+   "harder": "Cară greutatea într-o singură mână."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Pune două discuri lipite, cu părțile netede în afară.",
+    "Pune patru degete pe o parte și degetul mare pe cealaltă.",
+    "Nu ține picioarele sub discuri."
+   ],
+   "steps": [
+    "Strânge ferm discurile, ridică-le și ține-le lângă corp.",
+    "Stai drept, cu umărul în spate.",
+    "Lasă-le jos înainte să înceapă să-ți alunece priza."
+   ],
+   "good": "Menține pe timp: 15-30 de secunde.",
+   "safety": "Discurile îți pot cădea pe picioare, așa că poartă încălțăminte închisă.",
+   "easier": "Folosește un singur disc mai gros.",
+   "harder": "Menține mai mult sau folosește mai multă greutate."
+  }
+ }
 }

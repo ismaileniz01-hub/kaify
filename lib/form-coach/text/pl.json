@@ -683,5 +683,1661 @@
    "cue": "Wybierz mniejszy ciężar."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Uklęknij na macie i ustaw dłonie nieco szerzej niż barki, palcami do przodu.",
+    "Przesuwaj dłonie do przodu, aż głowa, plecy, biodra i kolana utworzą jedną linię.",
+    "Napnij brzuch i pośladki. Biodra zostają wyprostowane, nie cofnięte."
+   ],
+   "steps": [
+    "Zegnij łokcie i opuść klatkę między dłonie, ramiona pod kątem około 45-60 stopni do tułowia.",
+    "Zatrzymaj się, gdy klatka jest kilka centymetrów nad podłogą.",
+    "Odepchnij podłogę i unieś klatkę razem z biodrami."
+   ],
+   "good": "Klatka jest bardzo blisko podłogi, a u góry ręce się prostują.",
+   "safety": "Opieraj się na miękkim miejscu tuż nad rzepkami, nie na samych rzepkach.",
+   "easier": "Rób to na stojąco, z dłońmi na ścianie lub blacie.",
+   "harder": "Opuszczaj się przez 3-4 sekundy albo zacznij od kilku zwykłych pompek."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Ustaw dłonie nieco szerzej niż barki, palcami do przodu.",
+    "Trzymaj stopy razem lub na szerokość bioder, na palcach.",
+    "Napnij brzuch i pośladki, żeby głowa, plecy, biodra i pięty tworzyły jedną linię."
+   ],
+   "steps": [
+    "Zegnij łokcie i opuść klatkę między dłonie, ramiona pod kątem około 45-60 stopni do tułowia.",
+    "Zatrzymaj się, gdy klatka jest kilka centymetrów nad podłogą.",
+    "Odepchnij podłogę i unieś się w całości, nie blokując gwałtownie łokci."
+   ],
+   "good": "Klatka jest bardzo blisko podłogi, a u góry ręce się prostują.",
+   "safety": "Łokcie skierowane prosto na boki bardziej obciążają barki.",
+   "easier": "Oprzyj dłonie na ławce albo rób to na kolanach.",
+   "harder": "Opuszczaj się wolniej albo unieś stopy."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Ustaw dłonie mniej więcej o jedną dłoń szerzej niż barki, palcami do przodu.",
+    "Trzymaj stopy razem lub na szerokość bioder, na palcach.",
+    "Napnij brzuch i pośladki, żeby głowa, plecy, biodra i pięty tworzyły jedną linię."
+   ],
+   "steps": [
+    "Zegnij łokcie i opuść klatkę między dłonie, ramiona pod kątem około 45-60 stopni do tułowia.",
+    "Zatrzymaj się, gdy klatka jest kilka centymetrów nad podłogą.",
+    "Odepchnij podłogę i unieś się w całości, nie blokując gwałtownie łokci."
+   ],
+   "good": "Klatka jest bardzo blisko podłogi, a u góry ręce się prostują.",
+   "safety": "Łokcie skierowane prosto na boki bardziej obciążają barki.",
+   "easier": "Oprzyj dłonie na ławce albo rób to na kolanach.",
+   "harder": "Opuszczaj się wolniej albo unieś stopy."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Ustaw dłonie pod środkiem klatki, tak by kciuki i palce wskazujące się stykały.",
+    "Trzymaj ciało prosto od głowy do pięt.",
+    "Jeśli bolą cię nadgarstki, rozsuń dłonie o kilka centymetrów."
+   ],
+   "steps": [
+    "Opuszczaj się z łokciami blisko tułowia, skierowanymi do tyłu.",
+    "Zatrzymaj się, gdy klatka jest blisko dłoni.",
+    "Odepchnij podłogę i wyprostuj ręce."
+   ],
+   "good": "Klatka zbliża się do dłoni, a u góry ręce się prostują.",
+   "safety": "Jeśli bolą cię nadgarstki lub łokcie, rób pompki z dłońmi pod barkami.",
+   "easier": "Rób to na kolanach albo z dłońmi na ławce.",
+   "harder": "Zostań w dolnej pozycji przez 1-2 sekundy."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Oprzyj stopy na stabilnym podwyższeniu, które się nie ślizga, na początek 20-40 cm.",
+    "Ustaw dłonie nieco szerzej niż barki.",
+    "Napnij brzuch i pośladki, szyja długa."
+   ],
+   "steps": [
+    "Opuszczaj się z ramionami pod kątem około 45 stopni do tułowia.",
+    "Zatrzymaj się, gdy klatka jest blisko podłogi. Pierwsza schodzi klatka, nie twarz.",
+    "Trzymaj ciało prosto i wypchnij się w górę."
+   ],
+   "good": "Na dole klatka jest blisko podłogi, a u góry ręce są proste.",
+   "safety": "Im wyżej stopy, tym większe obciążenie barków. Przerwij, jeśli kręci ci się w głowie.",
+   "easier": "Rób pompki na płaskiej podłodze.",
+   "harder": "Unieś stopy wyżej albo załóż obciążony plecak."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Ustaw dłonie mniej więcej dwa razy szerzej niż barki.",
+    "Skieruj palce lekko na zewnątrz.",
+    "Zacznij ze stopami szeroko i zbliżaj je, gdy równowaga się poprawi."
+   ],
+   "steps": [
+    "Przenieś ciężar nad jedną dłoń i zegnij ten łokieć, żeby się opuścić.",
+    "Drugą rękę trzymaj prosto, tylko cię podpiera.",
+    "Wróć na środek i zmień stronę."
+   ],
+   "good": "Klatka zbliża się do pracującej dłoni, a druga ręka zostaje prosta.",
+   "safety": "Trzymaj pracujące ramię pod kątem mniejszym niż 80 stopni do tułowia, żeby chronić bark.",
+   "easier": "Najpierw opanuj szerokie pompki albo oprzyj dłonie na ławce.",
+   "harder": "Podpieraj się tylko opuszkami palców prostej ręki."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Połóż się na plecach, ugnij kolana, stopy płasko na podłodze.",
+    "Przenieś hantle obok klatki, pomagając sobie udami.",
+    "Ściągnij łopatki do tyłu i w dół."
+   ],
+   "steps": [
+    "Wyciśnij hantle nad klatkę.",
+    "Opuść je z ramionami pod kątem około 45 stopni do tułowia.",
+    "Lekko dotknij podłogi tylną częścią ramion, zatrzymaj się na pół sekundy i wyciśnij znowu."
+   ],
+   "good": "Na dole ramiona dotykają podłogi, a u góry ręce są proste.",
+   "safety": "Nie uderzaj łokciami o podłogę. Po serii przenieś hantle na klatkę i obróć się na bok, żeby wstać.",
+   "easier": "Weź lżejszy ciężar albo wyciskaj jedną ręką.",
+   "harder": "Zatrzymaj się na 2 sekundy na dole."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Z pozycji pompki podejdź stopami do dłoni i unieś biodra jak najwyżej.",
+    "Ustaw dłonie nieco szerzej niż barki.",
+    "Przenieś ciężar na dłonie. Jeśli czujesz ciągnięcie z tyłu nóg, ugnij trochę kolana."
+   ],
+   "steps": [
+    "Zegnij łokcie i opuść głowę w punkt nieco przed dłońmi.",
+    "Zatrzymaj się, gdy głowa jest blisko podłogi.",
+    "Odepchnij podłogę i wróć biodrami w górę."
+   ],
+   "good": "Głowa jest kilka centymetrów nad podłogą, a biodra cały czas zostają wysoko.",
+   "safety": "Nie opieraj ciężaru na karku. Unikaj pozycji głową w dół przy jaskrze lub niekontrolowanym nadciśnieniu.",
+   "easier": "Oprzyj dłonie na ławce albo odsuń stopy dalej.",
+   "harder": "Oprzyj stopy na krześle."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Połóż się na brzuchu, podeszwami stóp przy ścianie.",
+    "Ustaw dłonie obok barków.",
+    "Zostaw wolne miejsce przed sobą i po obu stronach."
+   ],
+   "steps": [
+    "Wypchnij się do pozycji pompki, a potem postaw jedną stopę na ścianie.",
+    "Rób małe kroki: stopy idą w górę, a dłonie w stronę ściany.",
+    "Zatrzymaj się tam, gdzie jeszcze utrzymasz proste plecy, i zejdź takimi samymi małymi krokami."
+   ],
+   "good": "Najwyższy punkt, do którego dojdziesz bez utraty kontroli.",
+   "safety": "To ćwiczenie głową w dół. Nie rób go przy niekontrolowanym ciśnieniu, jaskrze, zawrotach głowy ani bólu barku.",
+   "easier": "Zatrzymaj się, gdy ciało jest pod kątem 45 stopni.",
+   "harder": "Podejdź bliżej, aż klatka będzie 5-10 cm od ściany, i wytrzymaj."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Oprzyj przedramiona na podłodze, łokcie na szerokość barków.",
+    "Unieś biodra, żeby ciało tworzyło odwróconą literę V.",
+    "Rozluźnij szyję."
+   ],
+   "steps": [
+    "Przesuwaj ciało do przodu, aż barki miną łokcie.",
+    "Zatrzymaj się, gdy broda jest blisko dłoni.",
+    "Dociśnij przedramiona do podłogi i cofnij biodra w górę."
+   ],
+   "good": "Z przodu barki mijają łokcie, z tyłu ciało jest wydłużone.",
+   "safety": "Jeśli bolą cię barki, przesuwaj się mniej do przodu.",
+   "easier": "Rób krótkie przesunięcia w przód i w tył w podporze na przedramionach.",
+   "harder": "Przysuń stopy bliżej dłoni."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stań prosto, kolana lekko ugięte.",
+    "Trzymaj hantle przy udach, łokcie lekko zgięte.",
+    "Napnij brzuch i trzymaj barki z dala od uszu."
+   ],
+   "steps": [
+    "Unieś ręce na boki, ale około 30 stopni przed linią ciała.",
+    "Prowadź ruch łokciami, dłonie są na ich wysokości albo trochę niżej.",
+    "Zatrzymaj się na wysokości barków i opuszczaj powoli."
+   ],
+   "good": "U góry ręce są mniej więcej równolegle do podłogi.",
+   "safety": "Nie kieruj u góry kciuków w stronę podłogi. Jeśli boli, zatrzymaj się niżej.",
+   "easier": "Ćwicz jedną ręką, a drugą się czegoś przytrzymaj.",
+   "harder": "Zatrzymaj się na 1 sekundę u góry."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stań prosto, stopy na szerokość bioder.",
+    "Trzymaj hantle przed udami.",
+    "Napnij brzuch i lekko zegnij łokcie."
+   ],
+   "steps": [
+    "Unieś jedną rękę do przodu, jakby sięgała do ściany przed tobą.",
+    "Zatrzymaj się na chwilę na wysokości barku.",
+    "Opuść powoli i zmień rękę."
+   ],
+   "good": "U góry ręka jest równolegle do podłogi.",
+   "safety": "Jeśli czujesz ukłucie w barku, obróć dłoń do środka i zatrzymaj się niżej.",
+   "easier": "Zegnij łokieć trochę bardziej albo weź lżejszy ciężar.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "home.superman": {
+   "setup": [
+    "Połóż się na brzuchu z rękami wyciągniętymi do przodu, dłonie skierowane do siebie.",
+    "Trzymaj czoło blisko podłogi, szyja długa.",
+    "Lekko napnij brzuch."
+   ],
+   "steps": [
+    "Unieś jednocześnie ręce i nogi o kilka centymetrów.",
+    "Napnij pośladki i wytrzymaj 1-3 sekundy.",
+    "Opuszczaj powoli."
+   ],
+   "good": "Górna część klatki i uda lekko odrywają się od podłogi. Wysokość nie jest celem.",
+   "safety": "Przerwij, jeśli ból pleców się nasila. Nie leż na brzuchu w ciąży.",
+   "easier": "Trzymaj ręce wzdłuż ciała albo unoś jedną rękę i przeciwną nogę.",
+   "harder": "Najpierw trzymaj ręce rozłożone na boki, potem wyciągnięte do przodu."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Połóż się na brzuchu, czoło blisko podłogi.",
+    "Wyciągnij ręce do przodu.",
+    "Delikatnie ściągnij łopatki do tyłu i w dół."
+   ],
+   "steps": [
+    "Unieś dłonie kilka centymetrów nad podłogę.",
+    "Prowadź proste ręce szerokim łukiem, aż dłonie dotrą do bioder.",
+    "Wróć tą samą drogą, nie dotykając podłogi."
+   ],
+   "good": "W jednym końcu dłonie są przed głową, w drugim obok bioder.",
+   "safety": "Jeśli bark przeskakuje, zmniejsz łuk.",
+   "easier": "Oprzyj czoło na ręczniku i dotykaj podłogi po każdym półłuku.",
+   "harder": "Trzymaj w każdej dłoni małą butelkę wody."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Sprawdź, czy futryna jest mocna i sucha.",
+    "Chwyć futrynę z obu stron na wysokości klatki i postaw stopy blisko niej.",
+    "Odchyl się, aż ręce będą proste, ciało w jednej linii."
+   ],
+   "steps": [
+    "Najpierw ściągnij łopatki.",
+    "Pociągnij łokcie do tyłu i przysuń klatkę do futryny.",
+    "Zatrzymaj się na sekundę, a potem powoli odchyl się, aż ręce będą proste."
+   ],
+   "good": "Klatka zbliża się do futryny, z tyłu ręce są proste.",
+   "safety": "Nie używaj luźnej futryny, szklanych drzwi ani śliskiej podłogi.",
+   "easier": "Stań bardziej pionowo.",
+   "harder": "Przesuń stopy do przodu albo ciągnij jedną ręką."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Ustaw drążek na wysokości pasa i sprawdź, czy się nie rusza.",
+    "Połóż się pod nim i chwyć go nieco szerzej niż barki.",
+    "Oprzyj pięty na podłodze, napnij pośladki i wyprostuj ciało."
+   ],
+   "steps": [
+    "Zacznij od ściągnięcia łopatek.",
+    "Przyciągnij dolną część klatki do drążka, ramiona pod kątem około 45 stopni do tułowia.",
+    "Zatrzymaj się na chwilę u góry, a potem opuszczaj się, aż ręce będą proste."
+   ],
+   "good": "Klatka dotyka drążka albo jest bardzo blisko niego.",
+   "safety": "Jeśli w domu używasz stołu, upewnij się, że się nie przewróci.",
+   "easier": "Ustaw drążek wyżej albo ugnij kolana.",
+   "harder": "Oprzyj stopy na ławce."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Połóż się na brzuchu z rękami wyciągniętymi do przodu.",
+    "Lekko wciągnij brzuch.",
+    "Trzymaj czoło blisko podłogi."
+   ],
+   "steps": [
+    "Unieś klatkę o kilka centymetrów.",
+    "Poprowadź ręce na boki i w dół do bioder.",
+    "Zegnij łokcie, trzymaj dłonie blisko ciała i znowu sięgnij do przodu."
+   ],
+   "good": "Z przodu ręce są w pełni wyciągnięte, z tyłu sięgają bioder.",
+   "safety": "Jeśli bolą cię barki lub plecy, zostaw klatkę na podłodze.",
+   "easier": "Ruszaj jedną ręką naraz.",
+   "harder": "Zatrzymaj się na 2 sekundy w każdej końcowej pozycji."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Stań ze stopami mniej więcej na szerokość barków, palce lekko na zewnątrz.",
+    "Wyciągnij ręce przed siebie dla równowagi.",
+    "Napnij brzuch i patrz przed siebie."
+   ],
+   "steps": [
+    "Zegnij razem biodra i kolana i usiądź między stopami. Kolana idą w kierunku palców stóp.",
+    "Schodź tak nisko, jak pięty zostają na podłodze, a plecy proste.",
+    "Odepchnij podłogę całą stopą. Klatka i biodra unoszą się razem."
+   ],
+   "good": "Uda są prawie równolegle do podłogi albo tak nisko, jak dasz radę bez odrywania pięt i zaokrąglania dolnych pleców.",
+   "safety": "Jeśli bolą cię kolana, schodź płycej i poruszaj się wolniej.",
+   "easier": "Usiądź na krześle i wstań.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Oprzyj plecy o ścianę, stopy około pół metra przed nią.",
+    "Ustaw stopy na szerokość bioder.",
+    "Trzymaj plecy i głowę na ścianie."
+   ],
+   "steps": [
+    "Zsuń się po ścianie.",
+    "Zatrzymaj się, gdy kolana są pod kątem około 90 stopni, tuż nad kostkami.",
+    "Pięty na podłodze, dłonie z dala od ud, i wytrzymaj."
+   ],
+   "good": "Uda są równolegle do podłogi. Zacznij od 20-30 sekund.",
+   "safety": "Wstrzymywanie oddechu podnosi ciśnienie, więc cały czas oddychaj. Jeśli bolą cię kolana, zostań wyżej.",
+   "easier": "Trzymaj wyższą pozycję, kolana pod kątem 110-120 stopni.",
+   "harder": "Wytrzymaj dłużej albo połóż ciężar na udach."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stań ze stopami między szerokością bioder a barków.",
+    "Załóż buty i ćwicz na podłodze, która się nie ślizga.",
+    "Klatka w górze, brzuch napięty."
+   ],
+   "steps": [
+    "Cofnij biodra i zejdź do półprzysiadu albo trochę niżej.",
+    "Wyskocz, prostując razem biodra, kolana i kostki.",
+    "Ląduj miękko na środku stóp, ugnij kolana i cofnij biodra, żeby zamortyzować."
+   ],
+   "good": "Każde lądowanie jest ciche i stabilne, obie stopy dotykają podłogi razem.",
+   "safety": "Zakończ serię, gdy lądowania się pogarszają. Przy bólu kolan lub kostek albo w ciąży rób przysiady bez wyskoku.",
+   "easier": "Wstawaj szybko, ale bez wyskoku.",
+   "harder": "Skacz wyżej, ale tylko dopóki lądujesz czysto."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stań ze stopami na szerokość bioder.",
+    "Klatka w górze, biodra skierowane do przodu.",
+    "W razie potrzeby lekko się czegoś przytrzymaj."
+   ],
+   "steps": [
+    "Cofnij jedną stopę lekko na skos za siebie, nie obracając bioder.",
+    "Trzymaj większość ciężaru na przedniej nodze i schodź prosto w dół.",
+    "Odepchnij się przednią piętą, żeby wrócić."
+   ],
+   "good": "Przednie udo jest prawie równolegle do podłogi, a tylne kolano blisko niej.",
+   "safety": "Jeśli boli cię kolano lub biodro, lepszy będzie zwykły wykrok w tył.",
+   "easier": "Krzyżuj nogi mniej i schodź płycej.",
+   "harder": "Trzymaj hantle."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stań ze stopami na szerokość bioder, palce do przodu.",
+    "Trzymaj klatkę w górze.",
+    "Zostaw dużo miejsca po bokach."
+   ],
+   "steps": [
+    "Zrób szeroki krok w bok.",
+    "Cofnij biodra i ugnij to kolano, druga noga zostaje prosta.",
+    "Odepchnij się nogą, którą robisz krok, i wróć na środek."
+   ],
+   "good": "Goleń pracującej nogi jest prawie pionowo, a obie pięty są na podłodze.",
+   "safety": "Jeśli czujesz ciągnięcie po wewnętrznej stronie uda, rób mniejszy krok.",
+   "easier": "Schodź płycej albo przytrzymaj się czegoś.",
+   "harder": "Trzymaj ciężar przed klatką."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Połóż się na plecach z ugiętymi kolanami.",
+    "Ustaw stopy na szerokość bioder, pięty blisko pośladków.",
+    "Lekko napnij brzuch i zbliż dolne plecy do podłogi."
+   ],
+   "steps": [
+    "Odepchnij się piętami i unieś biodra.",
+    "Zatrzymaj się, gdy barki, biodra i kolana tworzą jedną linię.",
+    "Napnij pośladki na 1-2 sekundy i opuść powoli."
+   ],
+   "good": "Barki, biodra i kolana są w jednej linii. Wyższe unoszenie obciąża tylko dolne plecy.",
+   "safety": "Jeśli łapie cię skurcz z tyłu ud, przysuń pięty trochę bliżej pośladków.",
+   "easier": "Skróć ruch.",
+   "harder": "Ćwicz jedną nogą albo połóż ciężar na biodrach."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Usiądź na brzegu mocnej ławki, która się nie ślizga, dłonie obok bioder.",
+    "Ugnij kolana, stopy płasko na podłodze, i wysuń biodra tuż przed ławkę.",
+    "Trzymaj barki z dala od uszu."
+   ],
+   "steps": [
+    "Zegnij łokcie do tyłu i opuszczaj plecy blisko ławki.",
+    "Zatrzymaj się najwyżej przy kącie 90 stopni w łokciach, zanim poczujesz rozciąganie w barkach.",
+    "Naciśnij dłońmi w dół i wyprostuj ręce."
+   ],
+   "good": "Łokcie zginają się najwyżej do 90 stopni. Granicą jest uczucie rozciągania w barku.",
+   "safety": "To ćwiczenie prowadzi bark do końca zakresu. Nie rób go, jeśli boli cię bark lub był kiedyś zwichnięty; bezpieczniejsze są pompki diamentowe.",
+   "easier": "Rób pompki diamentowe na kolanach.",
+   "harder": "Nie schodź niżej. Przejdź do pompek diamentowych albo pompek na poręczach."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Oprzyj krzesło o ścianę, żeby się nie przesuwało.",
+    "Połóż dłonie na brzegu siedziska, na szerokość barków.",
+    "Cofnij stopy i wyprostuj ciało."
+   ],
+   "steps": [
+    "Opuszczaj się z łokciami blisko tułowia.",
+    "Zatrzymaj się, gdy klatka jest blisko krzesła.",
+    "Odepchnij się i wyprostuj ręce."
+   ],
+   "good": "Klatka jest bardzo blisko siedziska.",
+   "safety": "Nie używaj krzesła na kółkach, składanego ani bardzo lekkiego.",
+   "easier": "Użyj wyższego podparcia, na przykład blatu lub ściany.",
+   "harder": "Użyj niższego podparcia albo podłogi."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stań prosto i trzymaj hantle po bokach.",
+    "Trzymaj łokcie przy tułowiu.",
+    "Trzymaj nadgarstki prosto, brzuch napięty."
+   ],
+   "steps": [
+    "Łokcie nieruchomo, unieś hantle, obracając dłonie ku górze.",
+    "Napnij na chwilę, gdy przedramiona są prawie pionowo.",
+    "Opuszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Na dole ręce są proste, a u góry hantle są przed barkami.",
+   "safety": "Jeśli bolą cię nadgarstki, trzymaj dłonie skierowane do siebie.",
+   "easier": "Rób to na siedząco albo jedną ręką naraz.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stań prosto, dłonie skierowane do tułowia.",
+    "Trzymaj łokcie przy tułowiu.",
+    "Trzymaj barki w dole i z tyłu."
+   ],
+   "steps": [
+    "Unieś hantle przed barki, nie obracając dłoni.",
+    "Zatrzymaj się na chwilę.",
+    "Opuszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Na dole ręce są proste, a u góry hantle są przed barkami.",
+   "easier": "Ćwicz jedną ręką naraz.",
+   "harder": "Zatrzymaj się na 1 sekundę u góry."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Połóż się na plecach i dociśnij dolne plecy do podłogi.",
+    "Unieś kolana do 90 stopni.",
+    "Przyłóż opuszki palców obok głowy, nie ciągnąc za nią."
+   ],
+   "steps": [
+    "Przyciągnij jedno kolano do klatki, a drugą nogę wyprostuj.",
+    "Skręć tułów i zbliż przeciwny bark do kolana.",
+    "Zatrzymaj się na 1 sekundę i powoli zmień stronę."
+   ],
+   "good": "Łopatka odrywa się od podłogi, a druga noga jest prosta.",
+   "safety": "Jeśli dolne plecy odrywają się od podłogi, prostuj nogę wyżej.",
+   "easier": "Dotykaj podłogi palcami stóp między powtórzeniami.",
+   "harder": "Prostuj nogę bliżej podłogi."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Połóż się na plecach, ręce wzdłuż ciała.",
+    "Dociśnij dolne plecy do podłogi.",
+    "Trzymaj nogi razem i lekko ugnij kolana."
+   ],
+   "steps": [
+    "Unieś nogi, aż będą skierowane prosto w górę.",
+    "Opuszczaj je powoli, dolne plecy zostają na podłodze.",
+    "Zatrzymaj się, zanim dolne plecy zaczną się odrywać, i znowu unieś nogi."
+   ],
+   "good": "Najniższy punkt jest tuż przed oderwaniem dolnych pleców. Nogi nie muszą dotykać podłogi.",
+   "safety": "Przy bólu pleców ćwicz z ugiętymi kolanami.",
+   "easier": "Ugnij kolana do 90 stopni albo ćwicz jedną nogą naraz.",
+   "harder": "Schodź niżej i zatrzymaj się na 1 sekundę na dole."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Połóż się na plecach i dociśnij dolne plecy do podłogi.",
+    "Połóż dłonie po bokach.",
+    "Unieś obie nogi 15-30 cm nad podłogę."
+   ],
+   "steps": [
+    "Trzymaj nogi prosto i rób małe kopnięcia, raz jedną, raz drugą nogą.",
+    "Dolne plecy zostają na podłodze przy każdym kopnięciu.",
+    "Gdy zaczynają się odrywać, unieś nogi wyżej albo zakończ serię."
+   ],
+   "good": "Ćwicz na czas albo na liczbę kopnięć. Seria się kończy, gdy dolne plecy się odrywają.",
+   "safety": "Przy bólu pleców trzymaj nogi wyżej.",
+   "easier": "Ugnij kolana albo unieś nogi do 45 stopni.",
+   "harder": "Trzymaj nogi bliżej podłogi."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Przyjmij pozycję pompki, barki nad nadgarstkami.",
+    "Napnij brzuch i trzymaj biodra na wysokości barków.",
+    "Odpychaj podłogę dłońmi."
+   ],
+   "steps": [
+    "Przyciągnij jedno kolano w stronę klatki.",
+    "Zmień nogi i przyciągnij drugie kolano.",
+    "Przyspieszaj tylko wtedy, gdy biodra zostają nieruchome."
+   ],
+   "good": "Kolano dochodzi pod klatkę, a biodra zostają na tej samej wysokości.",
+   "safety": "Jeśli bolą cię nadgarstki, oprzyj dłonie na ławce.",
+   "easier": "Rób powolne kroki albo oprzyj dłonie wyżej.",
+   "harder": "Przyciągaj kolano do przeciwnego łokcia."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Przyjmij pozycję pompki albo podporu na przedramionach.",
+    "Trzymaj barki nad dłońmi lub łokciami.",
+    "Złącz stopy, napnij brzuch i pośladki."
+   ],
+   "steps": [
+    "Rozstaw stopy podskokiem, nieco szerzej niż barki.",
+    "Miękko doskocz nimi z powrotem do siebie.",
+    "Biodra i barki zostają nieruchome."
+   ],
+   "good": "Stopy rozchodzą się i schodzą, a biodra zostają nieruchome.",
+   "safety": "Żeby uniknąć podskoków, odstawiaj stopy po jednej.",
+   "easier": "Zamiast skakać, odstawiaj i dostawiaj stopy.",
+   "harder": "Rób to w podporze na przedramionach."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Połóż się na ławce, oczy pod sztangą, stopy mocno na podłodze.",
+    "Chwyć sztangę nieco szerzej niż barki, kciuki wokół niej. Na dole przedramiona powinny być pionowo.",
+    "Ściągnij łopatki do tyłu i w dół, biodra zostają na ławce."
+   ],
+   "steps": [
+    "Zdejmij sztangę ze stojaka i trzymaj ją nad barkami.",
+    "Opuść ją na dolną część klatki, ramiona pod kątem około 45-70 stopni do tułowia.",
+    "Lekko dotknij klatki i wyciśnij w górę i nieco do tyłu, bez odbijania."
+   ],
+   "good": "Sztanga lekko dotyka klatki, a u góry ręce są proste.",
+   "safety": "Ustaw zabezpieczenia na wysokości klatki albo ćwicz z partnerem. Jeśli bolą cię barki, chwyć węziej.",
+   "easier": "Użyj hantli albo maszyny do wyciskania na klatkę.",
+   "harder": "Zatrzymaj się na 1 sekundę na klatce."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Usiądź na końcu płaskiej ławki z hantlami na kolanach.",
+    "Połóż się i pomóż sobie kolanami unieść hantle.",
+    "Ściągnij łopatki do tyłu i w dół, biodra zostają na ławce."
+   ],
+   "steps": [
+    "Wyciśnij hantle nad klatkę.",
+    "Opuść je obok klatki, ramiona pod kątem około 45 stopni do tułowia, przedramiona pionowo.",
+    "Zatrzymaj się, gdy poczujesz rozciąganie w klatce, i wyciśnij."
+   ],
+   "good": "Na dole hantle są na wysokości klatki, a u góry ręce są proste.",
+   "safety": "Po serii przenieś hantle na kolana i usiądź. Nie upuszczaj ich na boki.",
+   "easier": "Weź lżejszy ciężar albo ćwicz jedną ręką naraz.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Ustaw ławkę pod kątem 30-45 stopni.",
+    "Chwyć sztangę nieco szerzej niż barki i dociśnij łopatki do ławki.",
+    "Stopy zostają na podłodze, a biodra na ławce."
+   ],
+   "steps": [
+    "Przenieś sztangę nad górną część klatki.",
+    "Opuść ją tuż pod obojczyki, przedramiona pionowo.",
+    "Wyciśnij ją tą samą drogą."
+   ],
+   "good": "Sztanga dotyka górnej części klatki albo jest bardzo blisko.",
+   "safety": "Użyj zabezpieczeń albo ćwicz z partnerem.",
+   "easier": "Użyj hantli albo mniejszego kąta ławki.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Ustaw ławkę pod kątem 30-45 stopni.",
+    "Oprzyj hantle na kolanach i pomóż sobie nimi, odchylając się do tyłu.",
+    "Ściągnij łopatki do tyłu i w dół."
+   ],
+   "steps": [
+    "Wyciśnij hantle nad górną część klatki.",
+    "Opuść je obok klatki, ramiona pod kątem około 45 stopni do tułowia, przedramiona pionowo.",
+    "Zatrzymaj się, gdy poczujesz rozciąganie w klatce, i wyciśnij."
+   ],
+   "good": "Hantle są na wysokości górnej części klatki i czujesz tam rozciąganie.",
+   "safety": "Po serii przenieś hantle na kolana i usiądź. Nie upuszczaj ich na boki.",
+   "easier": "Weź lżejszy ciężar albo ćwicz jedną ręką naraz.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Mocno zablokuj nogi pod wałkami.",
+    "Chwyć sztangę nieco szerzej niż barki i ściągnij łopatki.",
+    "Zdejmij sztangę ze stojaka z pomocą partnera."
+   ],
+   "steps": [
+    "Opuść sztangę z kontrolą na dolną część klatki.",
+    "Zatrzymaj się, gdy lekko dotknie klatki.",
+    "Wyciśnij ją, aż będzie nad barkami."
+   ],
+   "good": "Sztanga dotyka dolnej części klatki.",
+   "safety": "Jeśli stracisz kontrolę, sztanga toczy się w stronę szyi, więc nigdy nie rób tego bez partnera. Unikaj pozycji głową w dół przy nadciśnieniu lub jaskrze.",
+   "easier": "Użyj hantli albo maszyny do wyciskania na klatkę.",
+   "harder": "Opuszczaj sztangę przez 3-4 sekundy."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Połóż się na plecach, stopy na podłodze, łopatki dociśnięte do ławki.",
+    "Trzymaj lekkie hantle nad klatką, dłonie skierowane do siebie.",
+    "Lekko zegnij łokcie i utrzymaj ten kąt."
+   ],
+   "steps": [
+    "Rozłóż ręce na boki szerokim łukiem.",
+    "Zatrzymaj się, gdy dłonie są na wysokości klatki.",
+    "Wróć tym samym łukiem, jakby ręce obejmowały drzewo."
+   ],
+   "good": "Na dole dłonie są na wysokości klatki lub barków. Nie schodź niżej.",
+   "safety": "Nigdy nie używaj tu dużych ciężarów. Jeśli czujesz ostre ciągnięcie w barku, skróć ruch.",
+   "easier": "Użyj maszyny do rozpiętek albo wyciągu.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Ustaw bloczki na wysokości barków albo nieco wyżej.",
+    "Zrób krok do przodu, jedna stopa z przodu, i lekko się pochyl.",
+    "Klatka w górze, łokcie lekko zgięte."
+   ],
+   "steps": [
+    "Złącz dłonie przed sobą szerokim łukiem.",
+    "Napnij klatkę na 1 sekundę.",
+    "Otwieraj powoli, aż ręce będą na wysokości barków."
+   ],
+   "good": "Dłonie spotykają się z przodu, a z tyłu ręce są na wysokości barków.",
+   "safety": "Jeśli linki ciągną cię do tyłu, ciężar jest za duży.",
+   "easier": "Weź lżejszy ciężar albo usiądź.",
+   "harder": "Zatrzymaj się na 2 sekundy z przodu."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Ustaw bloczki wysoko na dolną część klatki, na wysokości barków na środkową albo nisko na górną.",
+    "Stań na środku, zrób krok do przodu i lekko pochyl się w biodrach.",
+    "Trzymaj barki w dole, łokcie lekko zgięte."
+   ],
+   "steps": [
+    "Złącz dłonie przed ciałem.",
+    "Jeśli to wygodne, lekko skrzyżuj nadgarstki i napnij klatkę.",
+    "Otwieraj powoli, aż ręce będą w linii z ciałem."
+   ],
+   "good": "Dłonie spotykają się albo lekko krzyżują z przodu.",
+   "safety": "Jeśli boli cię przód barku, nie krzyżuj dłoni.",
+   "easier": "Ćwicz jedną ręką naraz.",
+   "harder": "Zatrzymaj się na 2 sekundy ze skrzyżowanymi dłońmi."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Ustaw siedzisko tak, by uchwyty były na wysokości środka klatki.",
+    "Dociśnij plecy i łopatki do oparcia, stopy postaw na podłodze.",
+    "Trzymaj nadgarstki w linii z przedramionami."
+   ],
+   "steps": [
+    "Wypchnij uchwyty do przodu.",
+    "Zatrzymaj się na chwilę, gdy ręce są proste, bez gwałtownego blokowania łokci.",
+    "Wracaj powoli, aż poczujesz rozciąganie w klatce. Nie pozwól, by ciężarki uderzały."
+   ],
+   "good": "Z tyłu uchwyty są blisko klatki, a z przodu ręce są proste.",
+   "safety": "Jeśli uchwyty zaczynają daleko za klatką, przesuń pozycję startową do przodu.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Pchaj jedną ręką albo wracaj przez 4 sekundy."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Ustaw siedzisko tak, by dłonie były między wysokością klatki a barków.",
+    "Dociśnij plecy do oparcia.",
+    "Lekko zegnij łokcie i utrzymaj ten kąt."
+   ],
+   "steps": [
+    "Złącz ramiona maszyny przed sobą.",
+    "Napnij klatkę na 1 sekundę.",
+    "Otwieraj powoli, aż poczujesz przyjemne rozciąganie w klatce."
+   ],
+   "good": "Uchwyty spotykają się z przodu, a z tyłu ręce cofają się tylko trochę za linię ciała.",
+   "safety": "Wybierz pozycję startową, która nie cofa barków na siłę.",
+   "easier": "Otwieraj mniej.",
+   "harder": "Zatrzymaj się na 2 sekundy z przodu."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stań ze stopami na szerokość bioder, sztanga nad środkiem stóp.",
+    "Zegnij się w biodrach i chwyć sztangę tuż na zewnątrz nóg.",
+    "Dotknij sztangi piszczelami, unieś klatkę i wyprostuj plecy. Barki są nieco przed sztangą."
+   ],
+   "steps": [
+    "Weź głęboki wdech, napnij brzuch i naciągnij ręce na sztandze.",
+    "Odepchnij podłogę stopami. Klatka i biodra unoszą się razem, a sztanga zostaje blisko nóg.",
+    "Zakończ w pełnym wyproście, a potem cofnij biodra i opuść sztangę tą samą drogą."
+   ],
+   "good": "U góry stoisz prosto, biodra i kolana wyprostowane, bez odchylania się do tyłu.",
+   "safety": "Zakończ serię, gdy plecy zaczynają się zaokrąglać. Przy przepuklinie dysku lub bólu pleców najpierw idź do specjalisty. Chwyt jedną dłonią w górę, a drugą w dół może obciążyć ścięgno bicepsa ręki skierowanej dłonią w górę.",
+   "easier": "Ustaw sztangę na podwyższeniu albo użyj sztangi trap bar.",
+   "harder": "Dokładaj ciężar małymi krokami."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Chwyć drążek nieco szerzej niż barki, dłonie skierowane od siebie.",
+    "Zawiśnij na prostych rękach i napnij brzuch.",
+    "Najpierw ściągnij barki w dół, z dala od uszu."
+   ],
+   "steps": [
+    "Pociągnij łokcie w dół w stronę żeber, żeby się unieść.",
+    "Zatrzymaj się na chwilę, gdy broda dochodzi do drążka.",
+    "Opuszczaj się przez 2-3 sekundy, aż ręce będą proste."
+   ],
+   "good": "U góry broda jest na wysokości drążka, a na dole ręce są proste.",
+   "safety": "Nie zeskakuj z drążka, użyj stopnia.",
+   "easier": "Użyj gumy oporowej, maszyny ze wspomaganiem albo rób tylko powolną drogę w dół.",
+   "harder": "Zawieś ciężar u pasa."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Ustaw wspomaganie w maszynie. Większy ciężar na stosie to większa pomoc.",
+    "Chwyć uchwyty nieco szerzej niż barki i połóż kolana na podpórce, jedno po drugim.",
+    "Zawiśnij na prostych rękach i napnij brzuch."
+   ],
+   "steps": [
+    "Pociągnij łokcie w dół w stronę żeber, żeby się unieść.",
+    "Zatrzymaj się na chwilę, gdy broda dochodzi do drążka.",
+    "Opuszczaj się przez 2-3 sekundy, aż ręce będą proste."
+   ],
+   "good": "U góry broda jest na wysokości drążka, a na dole ręce są proste.",
+   "safety": "Schodź po jednym kolanie i trzymaj się, aż stopa będzie na stopniu. Podpórka odskakuje w górę.",
+   "easier": "Ustaw większą pomoc albo użyj grubszej gumy.",
+   "harder": "Co tydzień lub dwa ustawiaj trochę mniejszą pomoc."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Ustaw wałek tak, by mocno trzymał uda.",
+    "Chwyć drążek nieco szerzej niż barki.",
+    "Klatka w górze, odchyl się najwyżej o 20-30 stopni."
+   ],
+   "steps": [
+    "Najpierw ściągnij barki w dół.",
+    "Pociągnij łokcie w dół i do tułowia, a drążek do górnej części klatki.",
+    "Zatrzymaj się, gdy łokcie zaczynają iść do tyłu zamiast w dół, i pozwól drążkowi powoli wrócić."
+   ],
+   "good": "Drążek jest blisko górnej części klatki, a u góry ręce są proste.",
+   "safety": "Nie ściągaj drążka za kark. Nie ma z tego udowodnionych korzyści, a obciąża barki i szyję.",
+   "easier": "Użyj węższego chwytu albo takiego z dłońmi skierowanymi do siebie.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Chwyć drążek nieco szerzej niż barki.",
+    "Lekko ugnij kolana i cofnij biodra, aż tułów będzie między 45 stopni a prawie równolegle do podłogi.",
+    "Trzymaj plecy prosto, ręce swobodnie zwisają."
+   ],
+   "steps": [
+    "Pociągnij łokcie do tyłu i przyciągnij sztangę w stronę pępka.",
+    "Ściągnij łopatki na 1 sekundę.",
+    "Opuszczaj sztangę powoli, nie zmieniając kąta tułowia."
+   ],
+   "good": "Sztanga jest blisko pępka, a na dole ręce są proste.",
+   "safety": "Gdy dolne plecy się męczą, tułów zaczyna się podnosić. Wtedy zakończ serię.",
+   "easier": "Wybierz wiosłowanie z podparciem klatki albo wiosłowanie hantlem jedną ręką.",
+   "harder": "Zaczynaj każde powtórzenie ze sztangą na podłodze."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Chwyć szeroki drążek nieco szerzej niż barki.",
+    "Usiądź prosto, kolana lekko ugięte.",
+    "Unieś klatkę i ściągnij barki w dół."
+   ],
+   "steps": [
+    "Pociągnij łokcie na boki i do tyłu, przyciągnij drążek do dolnej części klatki.",
+    "Ściągnij łopatki na 1 sekundę.",
+    "Puszczaj powoli, aż ręce będą proste, nie zaokrąglając pleców."
+   ],
+   "good": "Łokcie są w linii z tułowiem albo nieco za nim.",
+   "easier": "Użyj maszyny z podparciem klatki.",
+   "harder": "Zatrzymaj się na 2 sekundy z tyłu."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Oprzyj stopy na platformie i lekko ugnij kolana.",
+    "Chwyć uchwyt i usiądź prosto.",
+    "Unieś klatkę i napnij brzuch."
+   ],
+   "steps": [
+    "Najpierw ściągnij łopatki do tyłu.",
+    "Przyciągnij uchwyt do pępka, łokcie blisko tułowia.",
+    "Napnij na 1 sekundę i puszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Łokcie są nieco za tułowiem, a z przodu ręce są proste.",
+   "safety": "Nie zaokrąglaj pleców, gdy podnosisz lub odkładasz ciężar.",
+   "easier": "Wybierz wiosłowanie z podparciem klatki.",
+   "harder": "Wracaj przez 4 sekundy."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Ustaw oparcie tak, by jego górna krawędź była na górnej części klatki.",
+    "Postaw stopy pewnie i oprzyj klatkę.",
+    "Wyprostuj ręce i chwyć uchwyty."
+   ],
+   "steps": [
+    "Pociągnij łokcie do tyłu i przyciągnij ciężar do siebie.",
+    "Ściągnij łopatki na 1 sekundę.",
+    "Opuszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "U góry łokcie mijają tułów, a na dole ręce są proste.",
+   "safety": "Bez podparcia klatki trzymaj plecy prosto i przerwij, gdy się zmęczą.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Oprzyj jedną dłoń na ławce pod barkiem, a jedno kolano pod biodrem.",
+    "Wyprostuj plecy, szyja długa.",
+    "Drugą ręką chwyć hantel i wyprostuj rękę."
+   ],
+   "steps": [
+    "Pociągnij łokieć do tyłu w stronę biodra.",
+    "Zatrzymaj się na chwilę w najwyższym punkcie, do którego dojdziesz bez skręcania tułowia.",
+    "Opuszczaj powoli, aż ręka będzie prosta, nie pozwalając barkowi opaść."
+   ],
+   "good": "U góry łokieć mija tułów, a na dole ręka jest prosta.",
+   "safety": "Nie podnoś hantla z podłogi z zaokrąglonymi plecami, ugnij kolana.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Przytrzymaj rozciągnięcie przez 1 sekundę na dole."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Ustaw bloczek na górze i zaczep prosty drążek albo linę.",
+    "Zrób jeden lub dwa kroki w tył, pochyl się w biodrach i lekko ugnij kolana.",
+    "Wyprostuj ręce z lekko zgiętymi łokciami i utrzymaj ten kąt."
+   ],
+   "steps": [
+    "Ściągnij drążek szerokim łukiem do ud.",
+    "Napnij mięśnie po bokach pleców na 1 sekundę.",
+    "Pozwól mu powoli wrócić, aż ręce będą na wysokości głowy."
+   ],
+   "good": "Na dole dłonie są przy udach, a u góry na wysokości uszu.",
+   "easier": "Stań bardziej pionowo i skróć ruch.",
+   "harder": "Przytrzymaj rozciągnięcie przez 1 sekundę u góry."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Ustaw sztangę w stojaku na wysokości górnej części klatki i chwyć ją nieco szerzej niż barki.",
+    "Oprzyj sztangę na górnej części klatki, łokcie nieco przed nią.",
+    "Napnij pośladki i brzuch."
+   ],
+   "steps": [
+    "Lekko cofnij głowę i wyciśnij sztangę prosto w górę, blisko twarzy.",
+    "Gdy sztanga minie czoło, wsuń głowę między ręce.",
+    "Zatrzymaj się na chwilę u góry i opuść sztangę tą samą drogą na górną część klatki."
+   ],
+   "good": "U góry sztanga, barki, biodra i środek stóp są w jednej linii.",
+   "safety": "Jeśli nie możesz unieść rąk nad głowę bez wyginania pleców, zacznij na siedząco albo z hantlami.",
+   "easier": "Rób wyciskanie hantli na siedząco.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Ustaw oparcie ławki pod kątem 75-85 stopni.",
+    "Dociśnij biodra i plecy do oparcia, stopy postaw na podłodze.",
+    "Unieś hantle na wysokość barków, łokcie nieco przed ciałem."
+   ],
+   "steps": [
+    "Wyciśnij hantle w górę i lekko do środka.",
+    "Zatrzymaj się na chwilę, gdy ręce są proste, nie uderzając hantlami o siebie.",
+    "Opuszczaj powoli, aż hantle będą między wysokością uszu a barków."
+   ],
+   "good": "Na dole hantle są między wysokością uszu a barków, a u góry ręce są proste.",
+   "safety": "Pomóż sobie kolanami unieść hantle do pozycji startowej.",
+   "easier": "Ćwicz jedną ręką naraz albo na maszynie.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Pochyl się w biodrach, aż tułów będzie prawie równolegle do podłogi, albo oprzyj klatkę na skośnej ławce.",
+    "Trzymaj lekkie hantle, dłonie skierowane do siebie.",
+    "Lekko zegnij łokcie i utrzymaj ten kąt."
+   ],
+   "steps": [
+    "Rozłóż ręce na boki na wysokości barków.",
+    "Trzymaj dłonie w linii z uszami, nie ciągnij w stronę bioder.",
+    "Zatrzymaj się na chwilę i opuść powoli."
+   ],
+   "good": "Ręce są na wysokości tułowia.",
+   "safety": "Jeśli męczą się dolne plecy, ćwicz w wersji na ławce.",
+   "easier": "Oprzyj klatkę na ławce ustawionej pod kątem 45 stopni.",
+   "harder": "Zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Usiądź na ławce z pionowym oparciem.",
+    "Trzymaj hantle na wysokości brody, dłonie skierowane do siebie.",
+    "Napnij brzuch i dociśnij plecy do oparcia."
+   ],
+   "steps": [
+    "Rozłóż łokcie na boki i obróć dłonie do przodu.",
+    "Kończąc obrót, wyciśnij w górę.",
+    "Opuść tą samą drogą, obracając dłonie z powrotem."
+   ],
+   "good": "Na dole dłonie są skierowane do ciebie, a u góry do przodu.",
+   "safety": "Jeśli bolą cię barki, wyciskaj hantle bez obrotu.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Ustaw bloczek na wysokości oczu i zaczep linę.",
+    "Chwyć końce liny, kciuki skierowane do siebie.",
+    "Zrób jeden lub dwa kroki w tył i stań prosto."
+   ],
+   "steps": [
+    "Przyciągnij linę do twarzy, łokcie wysoko i szeroko.",
+    "Na końcu rozsuń dłonie obok uszu i skieruj kciuki do tyłu.",
+    "Zatrzymaj się na 1-2 sekundy i puszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Dłonie są obok uszu, a łokcie na wysokości barków.",
+   "safety": "To nie jest ćwiczenie z dużym ciężarem, liczy się kontrola.",
+   "easier": "Użyj gumy oporowej.",
+   "harder": "Zatrzymaj się na 3 sekundy na końcu ruchu."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Chwyć sztangę szerzej niż barki.",
+    "Stań prosto, barki z tyłu.",
+    "Jeśli kiedykolwiek były problemy z barkami, pomiń to ćwiczenie i rób unoszenie na boki."
+   ],
+   "steps": [
+    "Prowadź łokcie na boki i unoś sztangę blisko ciała.",
+    "Zatrzymaj się, zanim łokcie dojdą do wysokości barków albo gdy tam będą.",
+    "Opuszczaj powoli."
+   ],
+   "good": "Sztanga jest na środku klatki, a łokcie nie wyżej niż barki.",
+   "safety": "Ten ruch może uciskać bark i eksperci nie są co do niego zgodni. Nie rób go, jeśli bolą cię barki.",
+   "easier": "Użyj hantli albo zamiast tego rób unoszenie na boki.",
+   "harder": "Zamiast dokładać ciężar, rób więcej powtórzeń."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Chwyć sztangę na szerokość barków, dłonie ku górze.",
+    "Trzymaj łokcie przy tułowiu.",
+    "Napnij brzuch i pośladki."
+   ],
+   "steps": [
+    "Łokcie nieruchomo, unieś sztangę przed barki.",
+    "Napnij na chwilę u góry.",
+    "Opuszczaj przez 2-3 sekundy, aż ręce będą proste."
+   ],
+   "good": "Na dole ręce są proste, a u góry przedramiona są prawie pionowo.",
+   "safety": "Jeśli bolą cię nadgarstki, użyj sztangi łamanej.",
+   "easier": "Użyj hantli albo wyciągu.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Ustaw siedzisko tak, by pachy opierały się o górną krawędź modlitewnika.",
+    "Połóż całe ramiona na podpórce.",
+    "Chwyć sztangę na szerokość barków."
+   ],
+   "steps": [
+    "Unieś ciężar w stronę barków.",
+    "Napnij na chwilę u góry.",
+    "Opuszczaj przez 3 sekundy, aż ręce będą prawie proste. Nie pozwól, by ciężar opadł na dole."
+   ],
+   "good": "Na dole ręce są proste, ale nadal kontrolujesz ciężar.",
+   "safety": "Obciążenie ścięgna bicepsa jest największe na dole i w rzadkich przypadkach opisano jego zerwania. Dokładaj ciężar małymi krokami.",
+   "easier": "Użyj maszyny albo jednego hantla naraz.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole, z kontrolą."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Ustaw siedzisko tak, by łokcie były w linii z osią obrotu maszyny.",
+    "Połóż ramiona na podpórce.",
+    "Chwyć uchwyty dłońmi ku górze."
+   ],
+   "steps": [
+    "Unieś uchwyty w stronę barków.",
+    "Napnij na 1 sekundę.",
+    "Puszczaj przez 2-3 sekundy, aż ręce będą proste. Nie pozwól, by ciężarki uderzały."
+   ],
+   "good": "Na dole ręce są proste, a u góry w pełni zgięte.",
+   "safety": "Przerwij, jeśli czujesz ostry ból z przodu łokcia.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Ćwicz jedną ręką naraz."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Ustaw bloczek na dole i zaczep pojedynczy uchwyt.",
+    "Stań tyłem do wyciągu i zrób krok do przodu.",
+    "Pozwól ręce wyciągnąć się za ciało, klatka skierowana do przodu."
+   ],
+   "steps": [
+    "Trzymaj łokieć z tyłu i unieś uchwyt w stronę barku.",
+    "Napnij na chwilę.",
+    "Puszczaj powoli, aż ręka będzie całkiem prosta za tobą."
+   ],
+   "good": "Na dole ręka jest prosta za ciałem.",
+   "safety": "Jeśli boli cię przód barku, stań bliżej wyciągu.",
+   "easier": "Rób zwykłe uginanie na wyciągu.",
+   "harder": "Przytrzymaj rozciągnięcie przez 1-2 sekundy na dole."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Ustaw ławkę pod kątem 45-60 stopni i oprzyj na niej klatkę.",
+    "Pozwól rękom zwisać prosto w dół.",
+    "Mocno dociśnij palce stóp do podłogi."
+   ],
+   "steps": [
+    "Unieś ciężar, w ogóle nie ruszając ramionami.",
+    "Napnij na 1 sekundę u góry.",
+    "Opuszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Na dole ręce zwisają prosto, a u góry są w pełni zgięte.",
+   "easier": "Weź lżejsze hantle.",
+   "harder": "Zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Ustaw bloczek nad głową i zaczep drążek albo linę.",
+    "Stań blisko maszyny i lekko się pochyl.",
+    "Trzymaj łokcie nieruchomo przy tułowiu."
+   ],
+   "steps": [
+    "Ściągnij drążek do ud, ruszając tylko przedramionami.",
+    "Gdy ręce są proste, napnij na 1 sekundę, nie blokując gwałtownie łokci.",
+    "Pozwól mu powoli wrócić, aż przedramiona będą na wysokości klatki."
+   ],
+   "good": "Na dole ręce są proste, a u góry dłonie są na wysokości klatki.",
+   "safety": "Jeśli bolą cię łokcie, użyj liny i lżejszego ciężaru.",
+   "easier": "Użyj gumy oporowej.",
+   "harder": "Na dole rozsuń końce liny."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Chwyć jeden hantel obiema dłońmi pod górnym talerzem.",
+    "Unieś go nad głowę i wysuń jedną stopę lekko do przodu.",
+    "Ściągnij żebra w dół i skieruj łokcie do przodu."
+   ],
+   "steps": [
+    "Ramiona nieruchomo, opuść hantel za głowę.",
+    "Zatrzymaj się, gdy łokcie są pod kątem około 90 stopni albo poczujesz przyjemne rozciąganie.",
+    "Wyprostuj ręce w górę."
+   ],
+   "good": "Na dole hantel jest za karkiem, a u góry ręce są proste.",
+   "safety": "Sprawdź, czy hantel jest dobrze skręcony. Jeśli bolą cię barki przy rękach nad głową, rób prostowanie na wyciągu.",
+   "easier": "Ćwicz jedną ręką z lekkim ciężarem albo na wyciągu.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Połóż się na ławce, stopy na podłodze.",
+    "Chwyć sztangę łamaną na szerokość barków albo nieco węziej.",
+    "Wyprostuj ręce i lekko odchyl ramiona w stronę głowy."
+   ],
+   "steps": [
+    "Ramiona nieruchomo, zginaj tylko łokcie.",
+    "Opuść sztangę tuż za czoło.",
+    "Wyprostuj ręce, nie rozkładając łokci na boki."
+   ],
+   "good": "Na dole sztanga jest tuż za czołem, a u góry ręce są proste.",
+   "safety": "Ciężar jest nad twarzą, więc ćwicz z partnerem albo użyj hantli. Jeśli bolą cię łokcie, przejdź na prostowanie na wyciągu.",
+   "easier": "Użyj hantli albo połóż się na podłodze.",
+   "harder": "Zatrzymaj się na 1 sekundę na dole."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Chwyć sztangę na szerokość barków. Nie zbliżaj dłoni tak, żeby się stykały.",
+    "Ściągnij łopatki, stopy postaw na podłodze.",
+    "Przenieś sztangę nad barki."
+   ],
+   "steps": [
+    "Opuść sztangę na dolną część klatki, łokcie blisko żeber.",
+    "Zatrzymaj się, gdy lekko dotknie klatki.",
+    "Wyciskaj, aż ręce będą proste."
+   ],
+   "good": "Sztanga dotyka klatki, a u góry ręce są proste.",
+   "safety": "Użyj zabezpieczeń albo ćwicz z partnerem. Jeśli bolą cię nadgarstki, chwyć sztangę nieco szerzej.",
+   "easier": "Użyj hantli albo maszyny.",
+   "harder": "Zatrzymaj się na 1 sekundę na klatce."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Oprzyj jedną dłoń na ławce lub kolanie i pochyl się w biodrach.",
+    "Trzymaj plecy prosto.",
+    "Unieś ramię na wysokość tułowia i zegnij łokieć do 90 stopni."
+   ],
+   "steps": [
+    "Ramię nieruchomo, przesuń przedramię do tyłu.",
+    "Gdy ręka jest prosta, napnij na 1 sekundę.",
+    "Wróć powoli do 90 stopni."
+   ],
+   "good": "Z tyłu ręka jest całkiem prosta.",
+   "easier": "Ćwicz jedną ręką z lekkim ciężarem.",
+   "harder": "Użyj wyciągu."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Trzymaj jeden hantel pionowo obiema dłońmi, blisko klatki.",
+    "Stań ze stopami mniej więcej na szerokość barków, palce lekko na zewnątrz.",
+    "Łokcie w dół, klatka w górze, brzuch napięty."
+   ],
+   "steps": [
+    "Zegnij razem biodra i kolana i usiądź między stopami. Kolana idą w kierunku palców stóp.",
+    "Pozwól łokciom przejść między kolanami i trzymaj hantel przy klatce.",
+    "Odepchnij podłogę całą stopą. Klatka i biodra unoszą się razem."
+   ],
+   "good": "Uda są prawie równolegle do podłogi albo tak nisko, jak dasz radę bez odrywania pięt i zaokrąglania dolnych pleców.",
+   "safety": "Nie pozwól, by hantel ciągnął cię do przodu. Jeśli tak jest, weź mniejszy ciężar.",
+   "easier": "Rób przysiady bez ciężaru albo do skrzyni.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Ustaw sztangę nieco poniżej barków i oprzyj ją na górnej części pleców, nie na karku.",
+    "Ściągnij łopatki, mocno trzymaj sztangę i odejdź 2-3 małymi krokami do tyłu.",
+    "Stań ze stopami mniej więcej na szerokość barków, palce lekko na zewnątrz."
+   ],
+   "steps": [
+    "Weź wdech i napnij cały pas.",
+    "Zegnij razem biodra i kolana i usiądź między stopami. Kolana idą w kierunku palców stóp.",
+    "Odepchnij podłogę całą stopą. Klatka i biodra unoszą się razem."
+   ],
+   "good": "Uda są prawie równolegle do podłogi albo tak nisko, jak dasz radę bez odrywania pięt i zaokrąglania dolnych pleców.",
+   "safety": "Ustaw zabezpieczenia na wysokości najniższego punktu. To normalne, że kolana wychodzą trochę przed palce stóp; cofanie ich na siłę przenosi obciążenie na biodra i dolne plecy.",
+   "easier": "Rób przysiad goblet albo przysiad do skrzyni.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Dociśnij całe plecy i biodra do oparcia.",
+    "Postaw stopy na środku platformy, między szerokością bioder a barków.",
+    "Przejmij ciężar nogami, zanim zwolnisz blokadę."
+   ],
+   "steps": [
+    "Zginaj kolana w kierunku palców stóp i opuszczaj platformę.",
+    "Zatrzymaj się, gdy kolana są pod kątem około 90 stopni albo tuż przed oderwaniem bioder od oparcia.",
+    "Pchaj piętami i środkiem stóp i zakończ, nie blokując całkiem kolan."
+   ],
+   "good": "Na dole kolana są pod kątem około 90 stopni, a biodra na oparciu; u góry kolana są lekko ugięte.",
+   "safety": "Nigdy nie prostuj kolan gwałtownie. Trzymaj uchwyty po bokach i nie kładź dłoni na kolanach.",
+   "easier": "Weź lżejszy ciężar i skróć ruch.",
+   "harder": "Ćwicz jedną nogą naraz."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stań prosto, stopy na szerokość bioder.",
+    "Trzymaj hantle po bokach albo zacznij bez ciężaru.",
+    "Napnij brzuch i patrz przed siebie."
+   ],
+   "steps": [
+    "Zrób średni krok do przodu.",
+    "Zegnij oba kolana i opuść tylne kolano kilka centymetrów nad podłogę.",
+    "Odepchnij się całą przednią stopą i wstań."
+   ],
+   "good": "Przednie udo jest prawie równolegle do podłogi, a tylne kolano zatrzymuje się tuż przed nią.",
+   "safety": "Jeśli bolą cię kolana, krok w tył jest zwykle wygodniejszy.",
+   "easier": "Zostań w miejscu bez kroku albo przytrzymaj się czegoś.",
+   "harder": "Rób wykroki w marszu albo weź większy ciężar."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stań przed stabilną skrzynią lub ławką, najwyżej na wysokość kolan.",
+    "Postaw na niej całą stopę, razem z piętą.",
+    "Napnij brzuch i patrz przed siebie."
+   ],
+   "steps": [
+    "Odepchnij się stopą na skrzyni i stań prosto.",
+    "Nie odbijaj się stopą z podłogi, ona tylko podąża.",
+    "Zejdź powoli tą samą stopą. Skończ jedną stronę albo zmieniaj nogi."
+   ],
+   "good": "U góry kolano i biodro są wyprostowane i przez chwilę stoisz nieruchomo.",
+   "safety": "Upewnij się, że skrzynia się nie przesunie ani nie przewróci.",
+   "easier": "Użyj niższego stopnia albo przytrzymaj się czegoś.",
+   "harder": "Trzymaj hantle albo opuszczaj się przez 3 sekundy."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Dociśnij plecy do oparcia i ustaw kolana w linii z osią obrotu maszyny.",
+    "Ustaw dolny wałek tuż nad kostkami.",
+    "Trzymaj uchwyty po bokach."
+   ],
+   "steps": [
+    "Wyprostuj nogi.",
+    "Napnij na 1 sekundę u góry. Nie wyrzucaj ciężaru w górę.",
+    "Opuszczaj powoli, aż kolana będą pod kątem około 90 stopni."
+   ],
+   "good": "U góry nogi są proste, a na dole kolana są zgięte co najmniej do 90 stopni.",
+   "safety": "Po operacji więzadła krzyżowego albo przy bólu kolana najpierw zapytaj specjalistę.",
+   "easier": "Weź lekki ciężar i ćwicz w zakresie bez bólu.",
+   "harder": "Ćwicz jedną nogą naraz albo zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Ustaw kolana w linii z osią obrotu maszyny.",
+    "Ustaw wałek nieco nad piętami, pod łydkami.",
+    "Na leżąco dociśnij biodra do ławki. Na siedząco dociśnij wałek do ud."
+   ],
+   "steps": [
+    "Przyciągnij pięty w stronę pośladków.",
+    "Gdy kolana zegną się powyżej 90 stopni, napnij na 1 sekundę.",
+    "Puszczaj powoli, aż nogi będą prawie proste."
+   ],
+   "good": "Kolana zginają się powyżej 90 stopni, a w drodze powrotnej nogi się wydłużają.",
+   "safety": "Jeśli łapie cię skurcz z tyłu ud, weź lżejszy ciężar.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Ćwicz jedną nogą naraz. Jeśli siłownia ma obie maszyny, ta na siedząco lepiej buduje mięsień."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Trzymaj sztangę przed udami na szerokość barków.",
+    "Stopy na szerokość bioder, lekko ugnij kolana i utrzymaj ten kąt.",
+    "Unieś klatkę i trzymaj barki z tyłu."
+   ],
+   "steps": [
+    "Cofnij biodra, jakby miały dotknąć ściany za tobą.",
+    "Przesuwaj sztangę w dół blisko nóg.",
+    "Zatrzymaj się, gdy biodra nie mogą cofnąć się dalej, a potem wypchnij je do przodu i wstań."
+   ],
+   "good": "U większości osób sztanga kończy między miejscem tuż pod kolanem a połową goleni. Decyduje twoja gibkość, nie podłoga.",
+   "safety": "Nie zaokrąglaj pleców, żeby zejść niżej. Przy bólu pleców najpierw zapytaj specjalistę.",
+   "easier": "Użyj hantli i skróć ruch.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Trzymaj hantle przed udami, dłonie skierowane do siebie.",
+    "Stopy na szerokość bioder, lekko ugnij kolana i utrzymaj ten kąt.",
+    "Unieś klatkę i trzymaj barki z tyłu."
+   ],
+   "steps": [
+    "Cofnij biodra, jakby miały dotknąć ściany za tobą.",
+    "Przesuwaj hantle w dół blisko nóg.",
+    "Zatrzymaj się, gdy biodra nie mogą cofnąć się dalej, a potem wypchnij je do przodu i wstań."
+   ],
+   "good": "U większości osób hantle kończą między miejscem tuż pod kolanem a połową goleni. Decyduje twoja gibkość, nie podłoga.",
+   "safety": "Nie zaokrąglaj pleców, żeby zejść niżej. Przy bólu pleców najpierw zapytaj specjalistę.",
+   "easier": "Weź lżejszy ciężar i skróć ruch.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Postaw stopy szeroko i obróć palce na zewnątrz o 30-45 stopni.",
+    "Sztanga jest nad środkiem stóp. Chwyć ją na szerokość barków, dłonie między nogami.",
+    "Wypchnij kolana w stronę palców stóp, unieś klatkę i trzymaj barki nieco przed sztangą."
+   ],
+   "steps": [
+    "Weź wdech, napnij brzuch i naciągnij ręce na sztandze.",
+    "Trzymaj kolana na zewnątrz i rozpychaj podłogę stopami.",
+    "Gdy sztanga minie kolana, wypchnij biodra do przodu i stań prosto. Opuszczaj z kontrolą."
+   ],
+   "good": "U góry biodra i kolana prostują się razem, bez odchylania się do tyłu.",
+   "safety": "Talerze mogą być bardzo blisko palców stóp, więc sprawdź to przed podniesieniem. Jeśli boli cię pachwina, stań węziej.",
+   "easier": "Rób martwy ciąg sumo z kettlebellem.",
+   "harder": "Dokładaj ciężar małymi krokami."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Oprzyj dolną krawędź łopatek o ławkę.",
+    "Połóż sztangę z podkładką w zgięciu bioder.",
+    "Ustaw stopy tak, by u góry golenie były pionowo."
+   ],
+   "steps": [
+    "Lekko przyciągnij brodę i trzymaj żebra w dole.",
+    "Odepchnij się piętami i unieś biodra na wysokość barków i kolan.",
+    "Napnij na 1-2 sekundy i opuść powoli."
+   ],
+   "good": "U góry tułów jest równolegle do podłogi, a golenie pionowo.",
+   "safety": "Upewnij się, że ławka się nie przesunie. U góry napnij pośladki, zamiast wyginać plecy.",
+   "easier": "Rób mostek biodrowy na podłodze.",
+   "harder": "Ćwicz jedną nogą albo zatrzymaj się na 3 sekundy u góry."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Ustaw bloczek na dole i zapnij opaskę na kostkę.",
+    "Stań przodem do maszyny, przytrzymaj się jej i lekko się pochyl.",
+    "Lekko ugnij kolano nogi, na której stoisz, i napnij brzuch."
+   ],
+   "steps": [
+    "Przesuń nogę z biodra do tyłu i lekko w górę.",
+    "Idź tylko tak daleko, jak dolne plecy zostają nieruchome, i napnij na 1 sekundę.",
+    "Wróć powoli."
+   ],
+   "good": "Ruch kończy się, zanim dolne plecy się wygną. To mały ruch.",
+   "easier": "Rób to w klęku podpartym, bez ciężaru.",
+   "harder": "Zatrzymaj się na 2-3 sekundy u góry."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Oprzyj zewnętrzną stronę kolan o poduszki.",
+    "Usiądź prosto albo lekko pochyl się w biodrach.",
+    "Trzymaj uchwyty i napnij brzuch."
+   ],
+   "steps": [
+    "Rozchylaj kolana tak daleko, jak ci wygodnie.",
+    "Napnij na 1 sekundę.",
+    "Zamykaj powoli, nie pozwalając ciężarkom uderzać."
+   ],
+   "good": "Najszersza pozycja, do której dojdziesz z nieruchomym tułowiem.",
+   "safety": "Przerwij, jeśli czujesz ostry ból z boku biodra.",
+   "easier": "Użyj gumy oporowej.",
+   "harder": "Zatrzymaj się na 2-3 sekundy w otwartej pozycji."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stań przed ławką mniej więcej na wysokość kolan.",
+    "Połóż wierzch tylnej stopy na ławce.",
+    "Wysuń przednią stopę tak daleko, żeby na dole pięta została na podłodze."
+   ],
+   "steps": [
+    "Trzymaj około 80 procent ciężaru na przedniej stopie.",
+    "Schodź prosto w dół i zbliż tylne kolano do podłogi.",
+    "Odepchnij się całą przednią stopą i wstań."
+   ],
+   "good": "Przednie udo jest prawie równolegle do podłogi.",
+   "safety": "Najpierw znajdź równowagę bez ciężaru.",
+   "easier": "Zostaw tylną stopę na podłodze.",
+   "harder": "Dodaj hantle. Żeby mocniej pracowały pośladki, lekko pochyl się w biodrach."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Postaw przednią połowę stóp na stopniu, pięty zostaw w powietrzu.",
+    "Przytrzymaj się czegoś.",
+    "Trzymaj kolana prosto, ale nie zablokowane."
+   ],
+   "steps": [
+    "Opuść pięty, aż poczujesz rozciąganie, i zatrzymaj się na 1 sekundę.",
+    "Wspnij się na przodostopiu jak najwyżej.",
+    "Napnij na 1 sekundę i opuszczaj przez 2-3 sekundy."
+   ],
+   "good": "Na dole pięty są niżej niż stopień, a u góry stoisz wysoko na palcach.",
+   "safety": "Przy bólu ścięgna Achillesa nie schodź do samego dołu.",
+   "easier": "Ćwicz na obu stopach na płaskiej podłodze.",
+   "harder": "Ćwicz jedną stopą naraz."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Postaw przednią połowę stóp na platformie.",
+    "Ustaw poduszkę na udach, tuż nad kolanami.",
+    "Zwolnij blokadę."
+   ],
+   "steps": [
+    "Opuść pięty jak najniżej i zatrzymaj się na 1 sekundę.",
+    "Wspnij się jak najwyżej i napnij.",
+    "Wróć powoli."
+   ],
+   "good": "Na dole czujesz pełne rozciągnięcie, a u góry wspinasz się do końca.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Zatrzymaj się na 2 sekundy na dole."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Dopasuj poduszki na barki do swojego wzrostu.",
+    "Postaw przednią połowę stóp na platformie.",
+    "Trzymaj kolana prosto, ale nie zablokowane, i napnij brzuch."
+   ],
+   "steps": [
+    "Powoli opuszczaj pięty, aż poczujesz rozciąganie, i zatrzymaj się na 1 sekundę.",
+    "Wspnij się na przodostopiu jak najwyżej.",
+    "Napnij na 1 sekundę i opuść powoli."
+   ],
+   "good": "Na dole pięty są niżej niż platforma, a u góry dochodzisz do najwyższego punktu.",
+   "safety": "Nie wyginaj dolnych pleców pod dużym ciężarem.",
+   "easier": "Rób to na stopniu bez ciężaru.",
+   "harder": "Ćwicz jedną stopą naraz. Na rozwój łydek lepiej działa wersja na stojąco niż na siedząco."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Dociśnij plecy i biodra do oparcia i wsuń barki pod poduszki.",
+    "Postaw stopy na szerokość barków na środku platformy, palce lekko na zewnątrz.",
+    "Zwolnij blokadę dopiero wtedy, gdy nogi trzymają ciężar."
+   ],
+   "steps": [
+    "Zginaj kolana w kierunku palców stóp i schodź powoli.",
+    "Zatrzymaj się, gdy uda są równolegle do platformy albo zanim pięty się oderwą.",
+    "Pchaj całą stopą i nie blokuj całkiem kolan."
+   ],
+   "good": "Uda są równolegle do platformy albo nieco niżej, a pięty na dole.",
+   "safety": "Jeśli stopy są za wysoko na platformie, na dole biodra odrywają się od oparcia i obciążenie przejmują dolne plecy.",
+   "easier": "Rób krótki ruch z małym ciężarem.",
+   "harder": "Zatrzymaj się na 1-2 sekundy na dole."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Połóż się na plecach z ugiętymi kolanami.",
+    "Trzymaj talerz na klatce albo nad nią na prostych rękach.",
+    "Zbliż dolne plecy do podłogi."
+   ],
+   "steps": [
+    "Przyciągnij żebra do bioder i oderwij łopatki od podłogi.",
+    "Napnij na 1 sekundę.",
+    "Opuszczaj powoli, nie rozluźniając brzucha."
+   ],
+   "good": "Łopatki odrywają się od podłogi, a dolne plecy na niej zostają.",
+   "safety": "Jeśli boli cię szyja, podtrzymaj głowę jedną dłonią.",
+   "easier": "Rób brzuszki bez ciężaru.",
+   "harder": "Zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Chwyć drążek na szerokość barków.",
+    "Odsuń barki od uszu i przestań się kołysać.",
+    "Lekko podwiń biodra pod siebie."
+   ],
+   "steps": [
+    "Unieś nogi lub kolana przed siebie.",
+    "U góry zawiń biodra w stronę klatki. To ta część naprawdę ćwiczy brzuch.",
+    "Opuszczaj powoli, bez kołysania."
+   ],
+   "good": "Uda są powyżej poziomu, a biodra zawijają się w górę.",
+   "safety": "Jeśli bolą cię barki, użyj poręczy z podparciem przedramion.",
+   "easier": "Ugnij kolana.",
+   "harder": "Trzymaj nogi prosto."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Uklęknij przodem do wyciągu i trzymaj linę po obu stronach głowy.",
+    "Trzymaj biodra nieruchomo nad kolanami.",
+    "Zacznij z długimi plecami."
+   ],
+   "steps": [
+    "Zawijaj tułów, jakby żebra szły w stronę bioder.",
+    "Gdy łokcie zbliżą się do ud, napnij na 1 sekundę.",
+    "Wracaj powoli, nie rozluźniając brzucha."
+   ],
+   "good": "Łokcie zbliżają się do środka ud, a biodra się nie ruszają.",
+   "safety": "Przy bólu pleców weź lekki ciężar i skróć ruch.",
+   "easier": "Rób brzuszki na podłodze.",
+   "harder": "Zatrzymaj się na 2 sekundy na dole."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Połóż się na płaskiej ławce i mocno chwyć ją za głową.",
+    "Przyciągnij kolana i unieś biodra, żeby ciężar był na górnej części pleców, nie na karku.",
+    "Wyciągnij nogi w górę i wyprostuj ciało."
+   ],
+   "steps": [
+    "Utrzymaj prostą linię od barków do stóp i opuszczaj powoli.",
+    "Zatrzymaj się, zanim dolne plecy się wygną.",
+    "Wróć w tej samej linii albo przyciągnij kolana."
+   ],
+   "good": "Najniższy punkt, w którym utrzymasz prostą linię.",
+   "safety": "Nie opieraj ciężaru na karku. Nie rób tego przy problemach z plecami lub szyją.",
+   "easier": "Trzymaj kolana przyciągnięte albo rób tylko drogę w dół.",
+   "harder": "Najpierw z jedną nogą prostą, potem z obiema."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Ustaw ławkę pod małym kątem i zablokuj stopy.",
+    "Skrzyżuj ręce na klatce.",
+    "Napnij brzuch i ściągnij żebra w dół."
+   ],
+   "steps": [
+    "Zaokrąglij plecy i opuszczaj się kręg po kręgu.",
+    "Zatrzymaj się, gdy łopatki dotkną oparcia.",
+    "Wróć w górę siłą mięśni brzucha."
+   ],
+   "good": "Na dole łopatki lekko dotykają oparcia, a u góry tułów jest prawie pionowo.",
+   "safety": "Jeśli dolne plecy wyginają się w drodze w dół, to one przejmują obciążenie. Przy bólu pleców rób brzuszki.",
+   "easier": "Rób brzuszki na płaskiej podłodze.",
+   "harder": "Trzymaj talerz na klatce."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Usiądź na podłodze z ugiętymi kolanami.",
+    "Odchyl się tylko tak daleko, jak plecy zostają proste.",
+    "Trzymaj ciężar przed klatką obiema dłońmi. Na początku zostaw pięty na podłodze."
+   ],
+   "steps": [
+    "Obróć barki i klatkę w jedną stronę.",
+    "Zatrzymaj się na chwilę, gdy ciężar jest obok biodra.",
+    "Przejdź przez środek na drugą stronę."
+   ],
+   "good": "Klatka obraca się w bok, nie tylko ręce.",
+   "safety": "Skręcanie pod obciążeniem może przeciążyć dolne plecy. Nie rób tego przy przepuklinie dysku.",
+   "easier": "Rób to bez ciężaru, stopy na podłodze.",
+   "harder": "Unieś stopy."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Ustaw poduszkę tuż pod zgięciem bioder, żeby biodra mogły się swobodnie zginać.",
+    "Zablokuj stopy na platformie.",
+    "Trzymaj talerz na klatce, plecy prosto."
+   ],
+   "steps": [
+    "Plecy nieruchomo, pochyl się w biodrach.",
+    "Zatrzymaj się, gdy poczujesz rozciąganie z tyłu ud.",
+    "Napnij pośladki i unieś się, aż ciało utworzy jedną linię."
+   ],
+   "good": "U góry głowa, plecy i nogi są w jednej linii, bez wyginania się do tyłu.",
+   "safety": "Jeśli poduszka jest za wysoko, pracują dolne plecy. Przy bólu pleców zacznij bez ciężaru.",
+   "easier": "Ćwicz bez ciężaru i skróć ruch.",
+   "harder": "Zatrzymaj się na 2 sekundy u góry."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Ustaw łokcie pod barkami.",
+    "Poproś kogoś o położenie talerza na twoich dolnych plecach, blisko bioder.",
+    "Ustaw stopy na szerokość bioder."
+   ],
+   "steps": [
+    "Napnij pośladki i ściągnij żebra w dół.",
+    "Odpychaj podłogę łokciami i trzymaj ciało prosto.",
+    "Przerwij, gdy tracisz dobrą pozycję, a najpierw poproś o zdjęcie talerza."
+   ],
+   "good": "Ćwicz na czas, na początek 20-30 sekund. Seria się kończy, gdy tracisz prostą linię.",
+   "safety": "Przerwij od razu, jeśli zaczną boleć cię plecy.",
+   "easier": "Rób deskę bez ciężaru albo na kolanach.",
+   "harder": "Zamiast wydłużać czas, dokładaj ciężar małymi krokami."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Chwyć sztangę na szerokość barków albo nieco szerzej.",
+    "Stań prosto, ręce swobodnie zwisają.",
+    "Napnij brzuch i trzymaj brodę poziomo."
+   ],
+   "steps": [
+    "Unieś barki prosto w górę, w stronę uszu.",
+    "Napnij na 1-2 sekundy.",
+    "Opuszczaj powoli, aż barki będą całkiem na dole."
+   ],
+   "good": "U góry barki są w najwyższym punkcie, a na dole w pełni rozciągnięte.",
+   "safety": "Nie krąż barkami, to tylko zwiększa tarcie w stawie.",
+   "easier": "Użyj hantli.",
+   "harder": "Zatrzymaj się na 3 sekundy u góry."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Trzymaj hantle po bokach, dłonie skierowane do tułowia.",
+    "Stań prosto, ręce swobodnie zwisają.",
+    "Możesz wysunąć jedną stopę lekko do przodu."
+   ],
+   "steps": [
+    "Unieś barki prosto w górę.",
+    "Napnij na 1-2 sekundy.",
+    "Opuść powoli do samego dołu."
+   ],
+   "good": "U góry barki są w najwyższym punkcie, a na dole rozluźnione.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Weź lekki ciężar i trzymaj ręce około 30 stopni od tułowia; może to mocniej angażować górne plecy."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Ustaw bloczek na dole i zaczep prosty drążek.",
+    "Zrób krok w tył i stań prosto.",
+    "Trzymaj drążek na szerokość barków, ręce proste."
+   ],
+   "steps": [
+    "Unieś barki. Mogą pójść lekko do tyłu, za linką.",
+    "Napnij na 1-2 sekundy.",
+    "Opuszczaj powoli."
+   ],
+   "good": "U góry barki są w najwyższym punkcie, a na dole w pełni rozciągnięte.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Zatrzymaj się na 3 sekundy u góry."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Ustaw zabezpieczenia tak, by sztanga była tuż pod kolanami.",
+    "Stopy na szerokość bioder, chwyć sztangę na zewnątrz nóg.",
+    "Cofnij biodra, wyprostuj plecy i naciągnij ręce."
+   ],
+   "steps": [
+    "Weź wdech i napnij brzuch.",
+    "Wypchnij biodra do przodu i stań prosto, sztanga blisko nóg.",
+    "Cofnij biodra i opuść sztangę z kontrolą. Nie rzucaj jej na zabezpieczenia."
+   ],
+   "good": "U góry biodra są wyprostowane i stoisz prosto.",
+   "safety": "Najczęstszy błąd to za duży ciężar, bo ruch jest krótki. Jeśli plecy się zaokrąglają, weź mniejszy.",
+   "easier": "Rób rumuński martwy ciąg.",
+   "harder": "Ustaw sztangę niżej na goleniach."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stań w środku sztangi trap bar i chwyć uchwyty na środku.",
+    "Trzymaj plecy prosto i podnieś sztangę nogami.",
+    "Stań prosto, ręce swobodnie zwisają."
+   ],
+   "steps": [
+    "Unieś barki w górę i odrobinę do tyłu.",
+    "Napnij na 1-2 sekundy.",
+    "Opuść powoli. Po serii odłóż sztangę, pracując nogami."
+   ],
+   "good": "U góry barki są w najwyższym punkcie, a na dole w pełni rozciągnięte.",
+   "safety": "Podnoś i odkładaj sztangę z prostymi plecami, jak w martwym ciągu.",
+   "easier": "Użyj hantli.",
+   "harder": "Zatrzymaj się na 3 sekundy u góry."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Oprzyj przedramię na ławce, nadgarstek za krawędzią.",
+    "Obróć dłoń ku górze.",
+    "Mocno trzymaj hantel."
+   ],
+   "steps": [
+    "Pozwól nadgarstkowi powoli zgiąć się w dół.",
+    "Zatrzymaj się na 1 sekundę na dole.",
+    "Zegnij nadgarstek w górę i napnij."
+   ],
+   "good": "Na dole nadgarstek jest w pełni otwarty, a u góry zgięty.",
+   "safety": "Nie pozwól, by hantel stoczył się na opuszki palców, bo to obciąża nadgarstek.",
+   "easier": "Weź lżejszy ciężar.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Oprzyj przedramię na ławce lub udzie, nadgarstek za krawędzią.",
+    "Obróć dłoń w dół.",
+    "Wybierz lekki ciężar."
+   ],
+   "steps": [
+    "Pozwól nadgarstkowi powoli zgiąć się w dół.",
+    "Zatrzymaj się na chwilę na dole.",
+    "Unieś grzbiet dłoni i napnij na chwilę."
+   ],
+   "good": "Na dole nadgarstek jest zgięty, a u góry dłoń jest w linii z przedramieniem albo nieco wyżej.",
+   "safety": "Przy łokciu tenisisty najpierw zapytaj specjalistę.",
+   "easier": "Użyj gumy oporowej.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Chwyć sztangę na szerokość barków, dłonie w dół.",
+    "Trzymaj łokcie nieruchomo przy tułowiu.",
+    "Trzymaj nadgarstki w linii z przedramionami."
+   ],
+   "steps": [
+    "Trzymaj nadgarstki prosto i unieś sztangę przed barki.",
+    "Zatrzymaj się na chwilę.",
+    "Opuszczaj powoli, aż ręce będą proste."
+   ],
+   "good": "Na dole ręce są proste, a u góry przedramiona są prawie pionowo.",
+   "safety": "Jeśli bolą cię nadgarstki, użyj sztangi łamanej.",
+   "easier": "Rób uginanie młotkowe.",
+   "harder": "Opuszczaj ciężar przez 4 sekundy."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Zrób sobie wolną drogę do przejścia.",
+    "Stań między ciężarami, trzymaj plecy prosto i podnieś je nogami.",
+    "Klatka w górze, barki z tyłu."
+   ],
+   "steps": [
+    "Napnij brzuch i idź krótkimi, równymi krokami.",
+    "Nie pozwól ciężarom się kołysać.",
+    "Zatrzymaj się po wybranym dystansie, ugnij kolana i odłóż ciężary."
+   ],
+   "good": "Idź na dystans albo na czas: 20-40 metrów lub 20-40 sekund.",
+   "safety": "Odłóż ciężary, gdy tracisz postawę. Nie upuszczaj ich na stopy.",
+   "easier": "Weź mniejszy ciężar albo skróć dystans.",
+   "harder": "Nieś ciężar tylko w jednej ręce."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Złóż dwa talerze razem, gładkimi stronami na zewnątrz.",
+    "Połóż cztery palce z jednej strony, a kciuk z drugiej.",
+    "Trzymaj stopy z dala od miejsca pod talerzami."
+   ],
+   "steps": [
+    "Mocno ściśnij talerze, podnieś je i trzymaj z boku.",
+    "Stań prosto, bark z tyłu.",
+    "Odłóż je, zanim chwyt zacznie się ślizgać."
+   ],
+   "good": "Trzymaj na czas: 15-30 sekund.",
+   "safety": "Talerze mogą spaść na stopy, więc noś zakryte buty.",
+   "easier": "Użyj jednego grubszego talerza.",
+   "harder": "Trzymaj dłużej albo weź większy ciężar."
+  }
+ }
 }
