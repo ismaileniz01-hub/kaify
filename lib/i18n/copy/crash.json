@@ -34,6 +34,11 @@
     "retry": "Noch einmal versuchen",
     "title": "Etwas ist schiefgelaufen"
   },
+  "el": {
+    "body": "Το σφάλμα αναφέρθηκε στην ομάδα μας. Δοκίμασε ξανά.",
+    "retry": "Δοκίμασε ξανά",
+    "title": "Κάτι πήγε στραβά"
+  },
   "es": {
     "body": "El error se comunicó a nuestro equipo. Inténtalo de nuevo.",
     "retry": "Intentar de nuevo",
@@ -78,6 +83,11 @@
     "body": "Kesalahan sudah dilaporkan ke tim kami. Coba lagi.",
     "retry": "Coba sekali lagi",
     "title": "Ada yang salah"
+  },
+  "is": {
+    "body": "Villan var tilkynnt teyminu okkar. Reyndu aftur.",
+    "retry": "Reyna aftur",
+    "title": "Eitthvað fór úrskeiðis"
   },
   "it": {
     "body": "L'errore è stato segnalato al nostro team. Riprova.",
@@ -148,6 +158,11 @@
     "body": "Napako smo sporočili naši ekipi. Poskusi znova.",
     "retry": "Poskusi znova",
     "title": "Nekaj je šlo narobe"
+  },
+  "sq": {
+    "body": "Gabimi iu raportua ekipit tonë. Provo përsëri.",
+    "retry": "Provo përsëri",
+    "title": "Diçka shkoi keq"
   },
   "sr": {
     "body": "Грешка је пријављена нашем тиму. Покушај поново.",

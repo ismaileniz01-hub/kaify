@@ -41,6 +41,12 @@
     "retry": "Noch einmal versuchen",
     "sessionMissing": "Deine Sitzungsdaten fehlen. Schließe die App und öffne sie wieder."
   },
+  "el": {
+    "back": "Πίσω στη σύνδεση",
+    "opening": "Ανοίγει το Kaify…",
+    "retry": "Δοκίμασε ξανά",
+    "sessionMissing": "Λείπουν τα στοιχεία της σύνδεσής σου. Κλείσε την εφαρμογή και άνοιξέ την ξανά."
+  },
   "es": {
     "back": "Volver al inicio de sesión",
     "opening": "Abriendo Kaify…",
@@ -94,6 +100,12 @@
     "opening": "Membuka Kaify…",
     "retry": "Coba sekali lagi",
     "sessionMissing": "Detail sesimu hilang. Tutup aplikasi lalu buka lagi."
+  },
+  "is": {
+    "back": "Til baka í innskráningu",
+    "opening": "Opna Kaify…",
+    "retry": "Reyna aftur",
+    "sessionMissing": "Upplýsingar um innskráninguna vantar. Lokaðu appinu og opnaðu það aftur."
   },
   "it": {
     "back": "Torna all'accesso",
@@ -178,6 +190,12 @@
     "opening": "Odpiram Kaify…",
     "retry": "Poskusi znova",
     "sessionMissing": "Manjkajo podatki o tvoji prijavi. Zapri aplikacijo in jo znova odpri."
+  },
+  "sq": {
+    "back": "Kthehu te kyçja",
+    "opening": "Po hapet Kaify…",
+    "retry": "Provo përsëri",
+    "sessionMissing": "Mungojnë të dhënat e sesionit. Mbylle aplikacionin dhe hape përsëri."
   },
   "sr": {
     "back": "Назад на пријаву",
