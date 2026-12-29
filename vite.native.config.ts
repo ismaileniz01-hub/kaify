@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { defineConfig, loadEnv } from "vite";
 import react from "@vitejs/plugin-react";
+import { blaVitePlugin } from "bla-agents/bundler";
 
 const PLACEHOLDER_HOST_RE =
   /xyzcompany|placeholder|example\.supabase|your[_-]?project|changeme|replace[_-]?me/i;
@@ -73,7 +74,18 @@ export default defineConfig(({ mode }) => {
   return {
     root: "native-app",
     base: "./",
-    plugins: [react()],
+    plugins: [
+      react(),
+      // BLA (Blind LLM Agents): harden the shipped native JS bundle against
+      // AI reverse-engineering and replace real source maps with honey maps.
+      // "stealth" is the lightest preset so required UI/config string literals
+      // (checked by scripts/native/verify-native-bundle.mjs) survive.
+      blaVitePlugin({
+        intensity: "stealth",
+        honeySourceMap: true,
+        failBuildOnError: false,
+      }),
+    ],
     resolve: {
       alias: {
         "@": resolve(process.cwd()),
