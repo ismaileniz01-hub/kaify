@@ -5,6 +5,12 @@
     "retry": "حاول مرة أخرى",
     "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
   },
+  "da": {
+    "back": "Tilbage til login",
+    "opening": "Åbner Kaify…",
+    "retry": "Prøv én gang til",
+    "sessionMissing": "Dine sessionsoplysninger mangler. Luk appen, og åbn den igen."
+  },
   "de": {
     "back": "Zurück zur Anmeldung",
     "opening": "Kaify wird geöffnet…",
@@ -64,6 +70,12 @@
     "opening": "Kaify wordt geopend…",
     "retry": "Nog eens proberen",
     "sessionMissing": "Je sessiegegevens ontbreken. Sluit de app en open hem opnieuw."
+  },
+  "no": {
+    "back": "Tilbake til innloggingen",
+    "opening": "Åpner Kaify…",
+    "retry": "Prøv en gang til",
+    "sessionMissing": "Øktopplysningene dine mangler. Lukk appen og åpne den på nytt."
   },
   "pl": {
     "back": "Wróć do logowania",

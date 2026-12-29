@@ -4,6 +4,11 @@
     "retry": "حاول مرة أخرى",
     "title": "حدث خطأ ما"
   },
+  "da": {
+    "body": "Fejlen er rapporteret til vores team. Prøv igen.",
+    "retry": "Prøv én gang til",
+    "title": "Noget gik galt"
+  },
   "de": {
     "body": "Der Fehler wurde unserem Team gemeldet. Bitte versuche es noch einmal.",
     "retry": "Noch einmal versuchen",
@@ -53,6 +58,11 @@
     "body": "De fout is aan ons team gemeld. Probeer het opnieuw.",
     "retry": "Nog eens proberen",
     "title": "Er ging iets mis"
+  },
+  "no": {
+    "body": "Feilen er rapportert til teamet vårt. Prøv igjen.",
+    "retry": "Prøv en gang til",
+    "title": "Noe gikk galt"
   },
   "pl": {
     "body": "Błąd został zgłoszony naszemu zespołowi. Spróbuj ponownie.",
