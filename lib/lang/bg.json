@@ -1824,5 +1824,10 @@
   "landing.coaches.pick": "Tap a coach to see what they do for you",
   "landing.coaches.all": "Whole team",
   "chat.score.last_scan": "Last scan",
-  "chat.score.this_scan": "This scan"
+  "chat.score.this_scan": "This scan",
+  "signup.kai.day": "Day {day}",
+  "signup.kai.grow": "I start small. Show up every day and I grow with you.",
+  "signup.kai.happy": "Your email looks right. Tick the box below and we can start.",
+  "signup.kai.ready": "All set. Continue, and I'll send your code.",
+  "signup.kai.ask": "One thing first: please tick the box below."
 }

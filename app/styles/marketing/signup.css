@@ -72,6 +72,7 @@
 }
 
 .join-bubble {
+  text-wrap: pretty;
   position: relative;
   max-width: 26rem;
   padding: 0.75rem 1rem 0.85rem;
@@ -471,6 +472,43 @@
 }
 
 @media (max-width: 1023px) {
+  /* First screen of a phone: Kai himself, in the room his round picture had. */
+  .join-stage[data-kai="true"] {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+  }
+
+  .join-stage[data-kai="true"] .join-title {
+    grid-column: 1 / -1;
+  }
+
+  .join-stage[data-kai="true"] .join-says {
+    grid-area: 2 / 2;
+    min-height: 7.7rem;
+    margin-top: 0.8rem;
+  }
+
+  .join-stage[data-kai="true"] .join-says .join-face,
+  .join-stage[data-kai="true"] .join-figure:not(.join-figure--kai),
+  .join-stage[data-kai="true"] .join-figure-name {
+    display: none;
+  }
+
+  .join-stage[data-kai="true"] .join-bubble {
+    padding: 0.6rem 0.85rem 0.7rem;
+    font-size: 0.9rem;
+    line-height: 1.45;
+  }
+
+  .join-stage[data-kai="true"] .join-figures {
+    position: relative;
+    display: block;
+    grid-area: 2 / 1;
+    height: 6.4rem;
+    margin-top: 0.8rem;
+  }
+
   /* On a phone the title is only needed once; the coach and the question stay. */
   .join-stage[data-started="true"] .join-title {
     position: absolute;
@@ -487,6 +525,12 @@
   .join-grid {
     gap: 1rem;
     max-width: 34rem;
+  }
+}
+
+@media (max-width: 359px) {
+  .join-stage[data-kai="true"] .join-says {
+    min-height: 8.1rem;
   }
 }
 
@@ -526,7 +570,9 @@
     display: none;
   }
 
+  /* Two lines of room, so Kai keeps his size when he says something short. */
   .join-says {
+    min-height: 6.4rem;
     margin-top: 1.4rem;
   }
 
@@ -557,7 +603,7 @@
     visibility: visible;
   }
 
-  .join-figure img {
+  .join-figure > img {
     position: absolute;
     bottom: 0;
     left: 0;
@@ -567,10 +613,6 @@
     object-fit: contain;
     object-position: 0 100%;
     mask-image: linear-gradient(#000 82%, transparent);
-  }
-
-  .join-figure--kai img {
-    mask-image: none;
   }
 
   .join-figure-name {
@@ -603,12 +645,26 @@
     transition-delay: 0.1s, 0.1s, 0s;
   }
 
+  .join-legal[data-missing="true"] .auth-legal-consent {
+    animation: join-nudge 0.45s ease-in-out;
+  }
+
   .join-stop .join-face {
     transition: scale 0.35s var(--ease-out);
   }
 
   .join input[type="checkbox"]::after {
     transition: scale 0.18s var(--ease-out);
+  }
+}
+
+@keyframes join-nudge {
+  25% {
+    transform: translateX(-6px);
+  }
+
+  75% {
+    transform: translateX(6px);
   }
 }
 

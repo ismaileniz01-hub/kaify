@@ -7,6 +7,7 @@ import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
 import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { recordHealthConsent } from "@/lib/legal/record-health-consent";
+import { moodAtEmail } from "@/components/auth/SignupKai";
 import { SignupProgress, SignupStage, coachForStep } from "@/components/auth/SignupStage";
 import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
@@ -614,6 +615,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         ? t("login.otp.subtitle")
         : t(`signup.wizard.${currentStep}.subtitle` as "signup.wizard.body.subtitle");
 
+  const needsTerms = error === t("signup.social.need_terms");
+  const kaiMood = moodAtEmail(currentStep === "email", email, legalAccepted, needsTerms);
+
   const stepProps: SignupStepProps = {
     fid,
     t,
@@ -688,7 +692,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     >
       <div className="join-sky" aria-hidden />
       <div className="landing-container join-grid">
-        <SignupStage step={currentStep} started={stepIndex > 0} says={stepSubtitle} saysId={saysId} />
+        <SignupStage step={currentStep} started={stepIndex > 0} mood={kaiMood} says={stepSubtitle} saysId={saysId} />
         <div className="join-panel">
           <SignupProgress flow={flow} index={stepIndex} total={progressTotal} />
           <div className="signup-wizard-card">

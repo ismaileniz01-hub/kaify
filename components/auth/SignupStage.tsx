@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
+import { SignupKai, useKaiGrowth, type KaiMood } from "@/components/auth/SignupKai";
 import { COACH_ROSTER, type CoachArt, type CoachId } from "@/components/landing/coach-roster";
 import { useLang } from "@/lib/lang-context";
 import { publicAssetUrl } from "@/lib/public-asset-url";
@@ -24,9 +25,6 @@ export function coachForStep(step: string): CoachArt {
   return COACH_ROSTER.find((coach) => coach.id === id)!;
 }
 
-/** Kai welcomes people sitting, the way he does on the home page. */
-const figureOf = (coach: CoachArt) => (coach.id === "kai" ? "/avatars/kai-level-2.webp" : coach.figure);
-
 function Face({ coach }: { coach: CoachArt }) {
   return (
     <span className="join-face" style={{ "--c": coach.color } as CSSProperties} aria-hidden>
@@ -46,29 +44,34 @@ function Face({ coach }: { coach: CoachArt }) {
 export function SignupStage({
   step,
   started,
+  mood,
   says,
   saysId,
 }: {
   step: string;
   started: boolean;
+  mood: KaiMood;
   says: string;
   saysId: string;
 }) {
   const { t } = useLang();
   const coach = coachForStep(step);
+  const { level, touring, pick } = useKaiGrowth(mood);
+  const calm = mood === "idle" || mood === "typing";
+  const line = coach.id !== "kai" || (calm && !touring) ? says : t(`signup.kai.${calm ? "grow" : mood}`);
   return (
-    <div className="join-stage" data-started={started}>
+    <div className="join-stage" data-started={started} data-kai={step === "email"}>
       <h1 className="landing-display join-title">{t("signup.page.title")}</h1>
       <div className="join-says">
         <Face coach={coach} />
-        <p key={step} className="join-bubble">
+        <p key={line} className="join-bubble">
           <span className="join-bubble-name">
             <b>{coach.name}</b> {t(`landing.coaches.${coach.id}.role`)}
           </span>
-          <span id={saysId}>{says}</span>
+          <span id={saysId}>{line}</span>
         </p>
       </div>
-      <div className="join-figures" aria-hidden>
+      <div className="join-figures">
         {COACH_ROSTER.map((entry) => (
           <div
             key={entry.id}
@@ -76,15 +79,12 @@ export function SignupStage({
             data-on={entry.id === coach.id}
             style={{ "--c": entry.color } as CSSProperties}
           >
-            <span className="join-figure-name">{entry.name}</span>
-            <Image
-              src={publicAssetUrl(figureOf(entry))}
-              alt=""
-              width={512}
-              height={512}
-              sizes="26rem"
-              priority={entry.id === "kai"}
-            />
+            <span className="join-figure-name" aria-hidden>{entry.name}</span>
+            {entry.id === "kai" ? (
+              <SignupKai mood={mood} level={level} onPick={pick} />
+            ) : (
+              <Image src={publicAssetUrl(entry.figure)} alt="" width={512} height={512} sizes="26rem" />
+            )}
           </div>
         ))}
       </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 import "../../styles/marketing/signup.css";
+import "../../styles/marketing/signup-kai.css";
 
 export const metadata = publicPageMetadata({
   title: "Create account — Kaify Ai",
