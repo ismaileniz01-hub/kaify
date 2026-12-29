@@ -17,7 +17,11 @@ void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
 const FRAG = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uPointer;
@@ -26,7 +30,13 @@ uniform vec2 uTilt;
 uniform float uFade;
 uniform vec4 uRipples[4];
 
-float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+// Without sin(): neighbouring cells must agree on a corner to the last bit, or
+// the clouds break into visible blocks on some graphics chips.
+float hash(vec2 p) {
+  vec3 q = fract(vec3(p.xyx) * 0.1031);
+  q += dot(q, q.yzx + 33.33);
+  return fract((q.x + q.y) * q.z);
+}
 
 float noise(vec2 p) {
   vec2 i = floor(p);
@@ -89,9 +99,9 @@ void main() {
   vec3 ember = vec3(1.0, 0.36, 0.38);
 
   vec3 col = mix(abyss, night, uv.y);
-  vec3 tint = mix(violet, blue, smoothstep(0.3, 0.8, w.x));
+  vec3 tint = mix(violet, blue, smoothstep(0.45, 1.0, w.x) * 0.6);
   tint = mix(tint, ember, smoothstep(0.62, 0.9, w.y) * 0.45);
-  col += tint * curtain * 0.85;
+  col += tint * curtain * 0.42;
 
   // Lens of light under the pointer.
   float lens = exp(-dot(pointer - p, pointer - p) * 18.0) * uPointerOn;

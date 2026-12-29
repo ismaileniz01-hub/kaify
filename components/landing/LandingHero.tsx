@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Smartphone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
 import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
@@ -143,11 +143,6 @@ export function LandingHero() {
             ))}
           </ul>
 
-          {/* Shown by the motion layer only where tilt needs a permission tap (iOS). */}
-          <button type="button" className="home-motion-toggle" data-motion-toggle hidden>
-            <Smartphone className="h-4 w-4" aria-hidden />
-            {t("landing.hero.motion_toggle")}
-          </button>
         </div>
       </div>
 

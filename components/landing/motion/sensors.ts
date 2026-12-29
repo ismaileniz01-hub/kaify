@@ -3,8 +3,7 @@ import { gsap } from "gsap";
 /**
  * The phone's tilt, smoothed to -1…1 on both axes. The hero sky (shader), the
  * hero stage layers, [data-tilt] cards and [data-gyro] figures lean with it.
- * iOS asks for permission, so a "Tilt to play" button appears in the hero only
- * there. Used where there is no mouse.
+ * Used where there is no mouse, except on iOS, which asks for permission.
  */
 
 export const tilt = { x: 0, y: 0 };
@@ -79,34 +78,12 @@ export function startGyro(root: HTMLElement): Off {
   const Ctor = (typeof DeviceOrientationEvent !== "undefined" ? DeviceOrientationEvent : undefined) as
     | OrientationCtor
     | undefined;
-  const toggle = root.querySelector<HTMLButtonElement>("[data-motion-toggle]");
-  let onToggle: (() => void) | undefined;
-
-  if (Ctor && typeof Ctor.requestPermission === "function") {
-    // iOS: permission must come from a tap, so offer the button.
-    if (toggle) {
-      toggle.hidden = false;
-      onToggle = () => {
-        void Ctor.requestPermission?.()
-          .then((state) => {
-            if (state === "granted") listen();
-          })
-          .catch(() => {})
-          .finally(() => {
-            toggle.hidden = true;
-          });
-      };
-      toggle.addEventListener("click", onToggle);
-    }
-  } else if (Ctor) {
-    listen();
-  }
+  // iOS only gives the tilt after asking with a dialog; there the page stays still.
+  if (Ctor && typeof Ctor.requestPermission !== "function") listen();
 
   return () => {
     gsap.ticker.remove(tick);
     window.removeEventListener("deviceorientation", onOrientation);
-    if (toggle && onToggle) toggle.removeEventListener("click", onToggle);
-    if (toggle) toggle.hidden = true;
     delete root.dataset.gyro;
     tilt.x = 0;
     tilt.y = 0;
