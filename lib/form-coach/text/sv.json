@@ -683,5 +683,1661 @@
    "cue": "Välj en lättare vikt."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Stå på knä på en matta och sätt händerna lite bredare än axlarna, fingrarna framåt.",
+    "Gå fram med händerna tills huvud, rygg, höfter och knän bildar en linje.",
+    "Spänn magen och rumpan. Höfterna är raka, inte skjutna bakåt."
+   ],
+   "steps": [
+    "Böj armbågarna och sänk bröstet mellan händerna, överarmarna ungefär 45-60 grader från kroppen.",
+    "Stanna när bröstet är några centimeter från golvet.",
+    "Tryck ifrån mot golvet och res bröst och höfter samtidigt."
+   ],
+   "good": "Bröstet kommer mycket nära golvet och armarna är raka högst upp.",
+   "safety": "Vila på den mjuka delen precis ovanför knäskålarna, inte på själva knäskålarna.",
+   "easier": "Gör övningen stående med händerna mot en vägg eller bänkskiva.",
+   "harder": "Sänk på 3-4 sekunder, eller börja med några vanliga armhävningar."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Sätt händerna lite bredare än axlarna, fingrarna framåt.",
+    "Håll fötterna ihop eller höftbrett isär, stå på tårna.",
+    "Spänn magen och rumpan så att huvud, rygg, höfter och hälar bildar en linje."
+   ],
+   "steps": [
+    "Böj armbågarna och sänk bröstet mellan händerna, överarmarna ungefär 45-60 grader från kroppen.",
+    "Stanna när bröstet är några centimeter från golvet.",
+    "Tryck ifrån mot golvet och res hela kroppen i ett stycke, utan att låsa armbågarna med ett ryck."
+   ],
+   "good": "Bröstet kommer mycket nära golvet och armarna är raka högst upp.",
+   "safety": "Armbågar som pekar rakt ut åt sidorna belastar axlarna mer.",
+   "easier": "Sätt händerna på en bänk eller gör övningen på knä.",
+   "harder": "Sänk långsammare eller höj fötterna."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Sätt händerna ungefär en handsbredd utanför axlarna, fingrarna framåt.",
+    "Håll fötterna ihop eller höftbrett isär, stå på tårna.",
+    "Spänn magen och rumpan så att huvud, rygg, höfter och hälar bildar en linje."
+   ],
+   "steps": [
+    "Böj armbågarna och sänk bröstet mellan händerna, överarmarna ungefär 45-60 grader från kroppen.",
+    "Stanna när bröstet är några centimeter från golvet.",
+    "Tryck ifrån mot golvet och res hela kroppen i ett stycke, utan att låsa armbågarna med ett ryck."
+   ],
+   "good": "Bröstet kommer mycket nära golvet och armarna är raka högst upp.",
+   "safety": "Armbågar som pekar rakt ut åt sidorna belastar axlarna mer.",
+   "easier": "Sätt händerna på en bänk eller gör övningen på knä.",
+   "harder": "Sänk långsammare eller höj fötterna."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Sätt händerna under mitten av bröstet, med tummar och pekfingrar mot varandra.",
+    "Håll kroppen rak från huvud till hälar.",
+    "Om handlederna gör ont, flytta isär händerna några centimeter."
+   ],
+   "steps": [
+    "Sänk dig med armbågarna nära kroppen, pekande bakåt.",
+    "Stanna när bröstet är nära händerna.",
+    "Tryck ifrån mot golvet och sträck armarna."
+   ],
+   "good": "Bröstet kommer nära händerna och armarna är raka högst upp.",
+   "safety": "Om handleder eller armbågar gör ont, byt till en armhävning med händerna under axlarna.",
+   "easier": "Gör övningen på knä eller med händerna på en bänk.",
+   "harder": "Håll kvar i bottenläget i 1-2 sekunder."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Sätt fötterna på en stabil yta som inte kan glida, till att börja med 20-40 cm hög.",
+    "Sätt händerna lite bredare än axlarna.",
+    "Spänn magen och rumpan och håll nacken lång."
+   ],
+   "steps": [
+    "Sänk dig med överarmarna ungefär 45 grader från kroppen.",
+    "Stanna när bröstet är nära golvet. Bröstet går först, inte ansiktet.",
+    "Håll kroppen rak och tryck upp."
+   ],
+   "good": "Bröstet är nära golvet längst ner och armarna är raka högst upp.",
+   "safety": "Ju högre fötterna är, desto mer belastas axlarna. Sluta om du blir yr.",
+   "easier": "Gör armhävningar på plant golv.",
+   "harder": "Höj fötterna mer eller bär en packad ryggsäck."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Sätt händerna ungefär dubbelt så brett som axlarna.",
+    "Vrid fingrarna lite utåt.",
+    "Börja med fötterna brett isär och för ihop dem när balansen blir bättre."
+   ],
+   "steps": [
+    "Flytta vikten över den ena handen och böj den armbågen för att sänka dig.",
+    "Håll den andra armen rak; den är bara till stöd.",
+    "Tryck dig tillbaka till mitten och byt sedan sida."
+   ],
+   "good": "Bröstet kommer nära den arbetande handen medan den andra armen hålls rak.",
+   "safety": "Håll den arbetande överarmen mindre än 80 grader från kroppen för att skydda axeln.",
+   "easier": "Lär dig breda armhävningar först eller sätt händerna på en bänk.",
+   "harder": "Stöd dig bara med fingertopparna på den raka armen."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Ligg på rygg med böjda knän och fotsulorna i golvet.",
+    "Ta upp hantlarna bredvid bröstet med hjälp av låren.",
+    "Dra skulderbladen bakåt och nedåt."
+   ],
+   "steps": [
+    "Pressa upp hantlarna ovanför bröstet.",
+    "Sänk dem med överarmarna ungefär 45 grader från kroppen.",
+    "Låt baksidan av överarmarna nudda golvet lätt, vänta en halv sekund och pressa igen."
+   ],
+   "good": "Överarmarna nuddar golvet längst ner och armarna är raka högst upp.",
+   "safety": "Slå inte armbågarna i golvet. Efter setet tar du hantlarna till bröstet och rullar över på sidan för att resa dig.",
+   "easier": "Använd lättare vikt eller pressa en arm i taget.",
+   "harder": "Vänta 2 sekunder längst ner."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Från armhävningsläget går du med fötterna mot händerna och lyfter höfterna så högt du kan.",
+    "Sätt händerna lite bredare än axlarna.",
+    "Lägg vikten på händerna. Böj knäna lite om baksidan av benen känns stram."
+   ],
+   "steps": [
+    "Böj armbågarna och sänk huvudet mot en punkt strax framför händerna.",
+    "Stanna när huvudet är nära golvet.",
+    "Tryck ifrån mot golvet och för höfterna uppåt igen."
+   ],
+   "good": "Huvudet är några centimeter från golvet och höfterna är högt hela tiden.",
+   "safety": "Lägg ingen vikt på nacken. Undvik lägen med huvudet nedåt om du har glaukom eller okontrollerat högt blodtryck.",
+   "easier": "Sätt händerna på en bänk eller flytta fötterna längre bort.",
+   "harder": "Sätt fötterna på en stol."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Ligg på mage med fotsulorna mot en vägg.",
+    "Sätt händerna bredvid axlarna.",
+    "Se till att det är fritt framför dig och på båda sidor."
+   ],
+   "steps": [
+    "Tryck upp dig till armhävningsläge och sätt sedan en fot på väggen.",
+    "Ta små steg: fötterna går uppåt medan händerna går mot väggen.",
+    "Stanna där du fortfarande kan hålla ryggen rak och gå sedan ner med lika små steg."
+   ],
+   "good": "Den högsta punkten du når utan att tappa kontrollen.",
+   "safety": "Det här är en övning med huvudet nedåt. Gör den inte om du har okontrollerat blodtryck, glaukom, yrsel eller ont i axlarna.",
+   "easier": "Stanna när kroppen är i 45 graders vinkel.",
+   "harder": "Gå närmare tills bröstet är 5-10 cm från väggen och håll kvar."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Sätt underarmarna på golvet med armbågarna axelbrett isär.",
+    "Lyft höfterna så att kroppen bildar ett uppochnedvänt V.",
+    "Slappna av i nacken."
+   ],
+   "steps": [
+    "För kroppen framåt tills axlarna passerar armbågarna.",
+    "Stanna när hakan är nära händerna.",
+    "Tryck underarmarna i golvet och för höfterna bakåt och uppåt."
+   ],
+   "good": "Längst fram passerar axlarna armbågarna; längst bak är kroppen lång.",
+   "safety": "Om axlarna gör ont, gå inte så långt fram.",
+   "easier": "Gör korta glidningar framåt och bakåt i underarmsplanka.",
+   "harder": "Flytta fötterna närmare händerna."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stå rakt med lätt böjda knän.",
+    "Håll hantlarna bredvid låren med lätt böjda armbågar.",
+    "Spänn magen och håll axlarna borta från öronen."
+   ],
+   "steps": [
+    "Lyft armarna åt sidorna, men ungefär 30 grader framför kroppen.",
+    "Led med armbågarna; händerna är i samma höjd eller lite lägre.",
+    "Stanna i axelhöjd och sänk långsamt."
+   ],
+   "good": "Armarna är ungefär parallella med golvet högst upp.",
+   "safety": "Vrid inte tummarna mot golvet högst upp. Om det gör ont, stanna lägre.",
+   "easier": "Använd en arm och håll i något med den andra handen.",
+   "harder": "Vänta 1 sekund högst upp."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stå rakt med fötterna höftbrett isär.",
+    "Håll hantlarna framför låren.",
+    "Spänn magen och böj armbågarna lätt."
+   ],
+   "steps": [
+    "Lyft en arm framåt som om du sträckte dig mot väggen framför dig.",
+    "Vänta kort i axelhöjd.",
+    "Sänk långsamt och byt sedan arm."
+   ],
+   "good": "Armen är parallell med golvet högst upp.",
+   "safety": "Om det nyper i axeln, vrid handflatan inåt och stanna lägre.",
+   "easier": "Böj armbågen lite mer eller använd lättare vikt.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "home.superman": {
+   "setup": [
+    "Ligg på mage med armarna sträckta framåt, handflatorna mot varandra.",
+    "Håll pannan nära golvet och nacken lång.",
+    "Spänn magen lätt."
+   ],
+   "steps": [
+    "Lyft armar och ben några centimeter samtidigt.",
+    "Knip ihop rumpan och håll i 1-3 sekunder.",
+    "Sänk långsamt."
+   ],
+   "good": "Övre delen av bröstet och låren lyfter lite från golvet. Höjden är inte målet.",
+   "safety": "Sluta om ryggsmärtan blir värre. Ligg inte på mage under graviditet.",
+   "easier": "Håll armarna längs sidorna eller lyft en arm och motsatt ben.",
+   "harder": "Håll först armarna ut åt sidorna, sedan sträckta framåt."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Ligg på mage med pannan nära golvet.",
+    "Sträck armarna framåt.",
+    "Dra skulderbladen lätt bakåt och nedåt."
+   ],
+   "steps": [
+    "Lyft händerna några centimeter från golvet.",
+    "Håll armarna raka och rita en vid båge tills händerna når höfterna.",
+    "Gå tillbaka samma väg utan att nudda golvet."
+   ],
+   "good": "Händerna är framför huvudet i ena änden och bredvid höfterna i den andra.",
+   "safety": "Om det tar emot i axeln, gör bågen mindre.",
+   "easier": "Vila pannan på en handduk och nudda golvet efter varje halv båge.",
+   "harder": "Håll en liten vattenflaska i varje hand."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kontrollera att dörrkarmen är stadig och torr.",
+    "Håll i båda sidorna av karmen i brösthöjd och sätt fötterna nära den.",
+    "Luta dig bakåt tills armarna är raka, kroppen i en linje."
+   ],
+   "steps": [
+    "Dra först ihop skulderbladen.",
+    "Dra armbågarna bakåt och för bröstet mot karmen.",
+    "Vänta en sekund och luta dig sedan långsamt bakåt tills armarna är raka."
+   ],
+   "good": "Bröstet kommer nära karmen; längst bak är armarna raka.",
+   "safety": "Använd inte en lös karm, en glasdörr eller ett halt golv.",
+   "easier": "Stå mer upprätt.",
+   "harder": "Flytta fötterna framåt eller dra med en arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Ställ in en stång i midjehöjd och kontrollera att den inte kan röra sig.",
+    "Ligg under den och greppa den lite bredare än axlarna.",
+    "Sätt hälarna i golvet, knip ihop rumpan och gör kroppen rak."
+   ],
+   "steps": [
+    "Börja med att dra skulderbladen bakåt.",
+    "Dra nedre delen av bröstet mot stången, överarmarna ungefär 45 grader från kroppen.",
+    "Vänta kort högst upp och sänk sedan tills armarna är raka."
+   ],
+   "good": "Bröstet nuddar stången eller kommer mycket nära den.",
+   "safety": "Om du använder ett bord hemma, se till att det inte kan välta.",
+   "easier": "Ställ stången högre eller böj knäna.",
+   "harder": "Sätt fötterna på en bänk."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Ligg på mage med armarna sträckta framåt.",
+    "Dra in magen lätt.",
+    "Håll pannan nära golvet."
+   ],
+   "steps": [
+    "Lyft bröstet några centimeter.",
+    "Svep armarna ut åt sidorna och ner till höfterna.",
+    "Böj armbågarna, håll händerna nära kroppen och sträck dig framåt igen."
+   ],
+   "good": "Armarna är helt sträckta framtill och når höfterna baktill.",
+   "safety": "Om axlar eller rygg gör ont, låt bröstet ligga kvar på golvet.",
+   "easier": "Rör en arm i taget.",
+   "harder": "Håll varje ytterläge i 2 sekunder."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Sätt fötterna ungefär axelbrett isär med tårna lite utåt.",
+    "Sträck armarna framför dig för balansen.",
+    "Spänn magen och titta framåt."
+   ],
+   "steps": [
+    "Böj höfter och knän samtidigt och sätt dig ner mellan fötterna. Knäna följer tårnas riktning.",
+    "Gå så djupt som hälarna stannar i golvet och ryggen är rak.",
+    "Tryck ifrån mot golvet med hela foten. Bröst och höfter reser sig samtidigt."
+   ],
+   "good": "Låren är nästan parallella med golvet, eller så djupt du kan utan att lyfta hälarna eller runda ländryggen.",
+   "safety": "Om knäna gör ont, gå inte lika djupt och rör dig långsammare.",
+   "easier": "Sätt dig på en stol och res dig igen.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Luta ryggen mot en vägg med fötterna ungefär en halvmeter framför den.",
+    "Sätt fötterna höftbrett isär.",
+    "Håll rygg och huvud mot väggen."
+   ],
+   "steps": [
+    "Glid ner längs väggen.",
+    "Stanna när knäna är i ungefär 90 grader, rakt ovanför fotlederna.",
+    "Håll hälarna i golvet och händerna borta från låren, och håll kvar."
+   ],
+   "good": "Låren är parallella med golvet. Börja med 20-30 sekunder.",
+   "safety": "Att hålla andan höjer blodtrycket, så fortsätt andas. Om knäna gör ont, stanna högre upp.",
+   "easier": "Håll ett högre läge, med knäna i 110-120 grader.",
+   "harder": "Håll längre eller lägg en vikt på låren."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stå med fötterna mellan höftbrett och axelbrett isär.",
+    "Ha skor på dig och ett golv som inte är halt.",
+    "Håll bröstet uppe och magen spänd."
+   ],
+   "steps": [
+    "För höfterna bakåt och sänk till en halv knäböj eller lite djupare.",
+    "Hoppa genom att sträcka höfter, knän och fotleder samtidigt.",
+    "Landa mjukt på mitten av fötterna, böj knäna och för höfterna bakåt för att dämpa landningen."
+   ],
+   "good": "Varje landning är tyst och i balans, med båda fötterna i golvet samtidigt.",
+   "safety": "Avsluta setet när landningarna blir sämre. Vid ont i knä eller fotled eller under graviditet gör du knäböj utan hopp.",
+   "easier": "Res dig snabbt utan att hoppa.",
+   "harder": "Hoppa högre, men bara så länge landningarna är rena."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stå med fötterna höftbrett isär.",
+    "Håll bröstet uppe och höfterna framåt.",
+    "Håll lätt i något om du behöver."
+   ],
+   "steps": [
+    "Ta ett steg bakåt med ena foten, lite i kors bakom dig, utan att vrida höfterna.",
+    "Håll det mesta av vikten på främre foten och sänk rakt ner.",
+    "Tryck ifrån med främre hälen för att komma tillbaka."
+   ],
+   "good": "Det främre låret är nästan parallellt med golvet och det bakre knäet är nära golvet.",
+   "safety": "Om knä eller höft gör ont är ett vanligt utfall bakåt ett bättre val.",
+   "easier": "Korsa mindre och gå inte lika djupt.",
+   "harder": "Håll hantlar."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stå med fötterna höftbrett isär, tårna framåt.",
+    "Håll bröstet uppe.",
+    "Ha gott om plats på sidorna."
+   ],
+   "steps": [
+    "Ta ett brett steg åt ena sidan.",
+    "För höfterna bakåt och böj det knäet medan det andra benet hålls rakt.",
+    "Tryck ifrån med foten du klev ut med och gå tillbaka till mitten."
+   ],
+   "good": "Skenbenet på det arbetande benet är nästan lodrätt och båda hälarna är i golvet.",
+   "safety": "Om det stramar på insidan av låret, ta ett kortare steg.",
+   "easier": "Gå inte lika djupt eller håll i ett stöd.",
+   "harder": "Håll en vikt framför bröstet."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Ligg på rygg med böjda knän.",
+    "Sätt fötterna höftbrett isär med hälarna nära rumpan.",
+    "Spänn magen lätt och för ländryggen nära golvet."
+   ],
+   "steps": [
+    "Tryck genom hälarna och lyft höfterna.",
+    "Stanna när axlar, höfter och knän bildar en linje.",
+    "Knip ihop rumpan i 1-2 sekunder och sänk långsamt."
+   ],
+   "good": "Axlar, höfter och knän är i en linje. Att gå högre belastar bara ländryggen.",
+   "safety": "Om du får kramp på baksidan av låren, flytta hälarna lite närmare rumpan.",
+   "easier": "Gör rörelsen kortare.",
+   "harder": "Använd ett ben eller lägg en vikt på höfterna."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sitt på kanten av en stadig bänk som inte kan glida, med händerna bredvid höfterna.",
+    "Böj knäna, sätt fotsulorna i golvet och för höfterna precis framför bänken.",
+    "Håll axlarna borta från öronen."
+   ],
+   "steps": [
+    "Böj armbågarna bakåt och sänk ryggen nära bänken.",
+    "Stanna vid högst 90 graders vinkel i armbågen, innan det stramar i axlarna.",
+    "Tryck ner med händerna och sträck armarna."
+   ],
+   "good": "Armbågarna böjs högst till 90 grader. En sträckande känsla i axeln är gränsen.",
+   "safety": "Den här övningen tar axeln till slutet av rörelseomfånget. Gör den inte om du har ont i axeln eller någon gång har haft axeln ur led; diamantarmhävningar är ett säkrare val.",
+   "easier": "Gör diamantarmhävningar på knä.",
+   "harder": "Gå inte djupare. Gå vidare till diamantarmhävningar eller dips i barr."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Skjut en stol mot en vägg så att den inte kan glida.",
+    "Sätt händerna på sitsens kant, axelbrett isär.",
+    "Kliv bakåt med fötterna och gör kroppen rak."
+   ],
+   "steps": [
+    "Sänk dig med armbågarna nära kroppen.",
+    "Stanna när bröstet är nära stolen.",
+    "Tryck ifrån och sträck armarna."
+   ],
+   "good": "Bröstet är mycket nära sitsen.",
+   "safety": "Använd inte en stol som har hjul, går att fälla ihop eller är mycket lätt.",
+   "easier": "Använd en högre yta, till exempel en bänkskiva eller en vägg.",
+   "harder": "Använd en lägre yta eller golvet."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stå rakt och håll hantlarna längs sidorna.",
+    "Håll armbågarna intill kroppen.",
+    "Håll handlederna raka och magen spänd."
+   ],
+   "steps": [
+    "Håll armbågarna stilla och curla upp hantlarna medan du vrider handflatorna uppåt.",
+    "Knip kort när underarmarna är nästan lodräta.",
+    "Sänk långsamt tills armarna är raka."
+   ],
+   "good": "Armarna är raka längst ner och hantlarna är framför axlarna högst upp.",
+   "safety": "Om handlederna gör ont, håll handflatorna mot varandra.",
+   "easier": "Gör övningen sittande eller med en arm i taget.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stå rakt med handflatorna mot kroppen.",
+    "Håll armbågarna intill kroppen.",
+    "Håll axlarna nere och bakåt."
+   ],
+   "steps": [
+    "Lyft hantlarna framför axlarna utan att vrida handflatorna.",
+    "Vänta kort.",
+    "Sänk långsamt tills armarna är raka."
+   ],
+   "good": "Armarna är raka längst ner och hantlarna är framför axlarna högst upp.",
+   "easier": "Använd en arm i taget.",
+   "harder": "Vänta 1 sekund högst upp."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Ligg på rygg och tryck ländryggen mot golvet.",
+    "Lyft knäna till 90 grader.",
+    "Lägg fingertopparna bredvid huvudet utan att dra i det."
+   ],
+   "steps": [
+    "För ett knä mot bröstet medan det andra benet sträcks.",
+    "Vrid överkroppen och för motsatt axel mot knäet.",
+    "Vänta 1 sekund och byt sida långsamt."
+   ],
+   "good": "Skulderbladet lyfter från golvet och det andra benet är rakt.",
+   "safety": "Om ländryggen lyfter från golvet, sträck benet högre upp.",
+   "easier": "Nudda golvet med tårna mellan repetitionerna.",
+   "harder": "Sträck benet närmare golvet."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Ligg på rygg med armarna längs sidorna.",
+    "Tryck ländryggen mot golvet.",
+    "Håll ihop benen och böj knäna lätt."
+   ],
+   "steps": [
+    "Lyft benen tills de pekar rakt upp.",
+    "Sänk dem långsamt medan ländryggen ligger kvar mot golvet.",
+    "Stanna innan ländryggen börjar lyfta och lyft sedan benen igen."
+   ],
+   "good": "Den lägsta punkten är precis innan ländryggen lyfter. Benen behöver inte nudda golvet.",
+   "safety": "Vid ont i ryggen gör du övningen med böjda knän.",
+   "easier": "Böj knäna till 90 grader eller använd ett ben i taget.",
+   "harder": "Sänk längre och vänta 1 sekund längst ner."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Ligg på rygg och tryck ländryggen mot golvet.",
+    "Lägg händerna längs sidorna.",
+    "Lyft båda benen 15-30 cm från golvet."
+   ],
+   "steps": [
+    "Håll benen raka och gör små sparkar, ett ben i taget.",
+    "Håll ländryggen mot golvet vid varje spark.",
+    "När den börjar lyfta höjer du benen eller avslutar setet."
+   ],
+   "good": "Arbeta på tid eller ett antal sparkar. Setet är slut när ländryggen lyfter.",
+   "safety": "Vid ont i ryggen håller du benen högre.",
+   "easier": "Böj knäna eller höj benen till 45 grader.",
+   "harder": "Håll benen närmare golvet."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ställ dig i armhävningsläge med axlarna ovanför handlederna.",
+    "Spänn magen och håll höfterna i nivå med axlarna.",
+    "Tryck ifrån mot golvet med händerna."
+   ],
+   "steps": [
+    "Dra ett knä mot bröstet.",
+    "Byt ben och dra in det andra knäet.",
+    "Öka farten bara så länge höfterna är stilla."
+   ],
+   "good": "Knäet kommer in under bröstet och höfterna är kvar på samma höjd.",
+   "safety": "Om handlederna gör ont, sätt händerna på en bänk.",
+   "easier": "Kliv långsamt eller höj händerna.",
+   "harder": "Dra knäet mot motsatt armbåge."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ställ dig i armhävningsläge eller underarmsplanka.",
+    "Håll axlarna ovanför händerna eller armbågarna.",
+    "För ihop fötterna och spänn magen och rumpan."
+   ],
+   "steps": [
+    "Hoppa isär med fötterna, lite bredare än axlarna.",
+    "Hoppa mjukt ihop dem igen.",
+    "Håll höfter och axlar stilla."
+   ],
+   "good": "Fötterna går isär och ihop medan höfterna är stilla.",
+   "safety": "För att slippa stöten från hoppen kliver du ut med en fot i taget.",
+   "easier": "Kliv ut och in i stället för att hoppa.",
+   "harder": "Gör övningen i underarmsplanka."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Ligg på bänken med ögonen under stången och fötterna stadigt i golvet.",
+    "Greppa stången lite bredare än axlarna med tummarna runt den. Längst ner ska underarmarna vara lodräta.",
+    "Dra skulderbladen bakåt och nedåt och håll höfterna kvar på bänken."
+   ],
+   "steps": [
+    "Lyft stången ur ställningen och håll den ovanför axlarna.",
+    "Sänk den till nedre delen av bröstet med överarmarna ungefär 45-70 grader från kroppen.",
+    "Nudda bröstet lätt och pressa upp och lite bakåt, utan att studsa."
+   ],
+   "good": "Stången nuddar bröstet lätt och armarna är raka högst upp.",
+   "safety": "Ställ säkerhetsstängerna i brösthöjd eller träna med en partner. Om axlarna gör ont, ta ett smalare grepp.",
+   "easier": "Använd hantlar eller bröstpressmaskinen.",
+   "harder": "Vänta 1 sekund mot bröstet."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sitt längst ut på en plan bänk med hantlarna på knäna.",
+    "Luta dig bakåt och använd knäna för att hjälpa upp hantlarna.",
+    "Dra skulderbladen bakåt och nedåt och håll höfterna kvar på bänken."
+   ],
+   "steps": [
+    "Pressa upp hantlarna ovanför bröstet.",
+    "Sänk dem bredvid bröstet, överarmarna ungefär 45 grader från kroppen och underarmarna lodräta.",
+    "Stanna när det sträcker i bröstet och pressa sedan."
+   ],
+   "good": "Hantlarna är i nivå med bröstet längst ner och armarna är raka högst upp.",
+   "safety": "Efter setet tar du hantlarna till knäna och sätter dig upp. Släpp dem inte åt sidorna.",
+   "easier": "Använd lättare vikt eller en arm i taget.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Ställ bänken i 30-45 grader.",
+    "Greppa stången lite bredare än axlarna och tryck skulderbladen mot bänken.",
+    "Håll fötterna i golvet och höfterna på bänken."
+   ],
+   "steps": [
+    "För stången till ovanför övre delen av bröstet.",
+    "Sänk den till strax under nyckelbenen, med underarmarna lodräta.",
+    "Pressa upp den längs samma bana."
+   ],
+   "good": "Stången nuddar övre delen av bröstet eller kommer mycket nära.",
+   "safety": "Använd säkerhetsstänger eller träna med en partner.",
+   "easier": "Använd hantlar eller en lägre bänkvinkel.",
+   "harder": "Vänta 1 sekund längst ner."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Ställ bänken i 30-45 grader.",
+    "Vila hantlarna på knäna och använd knäna för att hjälpa upp dem när du lutar dig bakåt.",
+    "Dra skulderbladen bakåt och nedåt."
+   ],
+   "steps": [
+    "Pressa upp hantlarna ovanför övre delen av bröstet.",
+    "Sänk dem bredvid bröstet, överarmarna ungefär 45 grader från kroppen och underarmarna lodräta.",
+    "Stanna när det sträcker i bröstet och pressa sedan."
+   ],
+   "good": "Hantlarna är i nivå med övre delen av bröstet och du känner att det sträcker där.",
+   "safety": "Efter setet tar du hantlarna till knäna och sätter dig upp. Släpp dem inte åt sidorna.",
+   "easier": "Använd lättare vikt eller en arm i taget.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Lås benen ordentligt under kuddarna.",
+    "Greppa stången lite bredare än axlarna och dra skulderbladen bakåt.",
+    "Lyft stången ur ställningen med hjälp av en partner."
+   ],
+   "steps": [
+    "Sänk stången kontrollerat till nedre delen av bröstet.",
+    "Stanna när den nuddar bröstet lätt.",
+    "Pressa upp den tills den är ovanför axlarna."
+   ],
+   "good": "Stången nuddar nedre delen av bröstet.",
+   "safety": "Om du tappar stången rullar den mot halsen, så gör aldrig det här utan en partner. Undvik lägen med huvudet nedåt vid högt blodtryck eller glaukom.",
+   "easier": "Använd hantlar eller bröstpressmaskinen.",
+   "harder": "Sänk stången på 3-4 sekunder."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Ligg på rygg med fötterna i golvet och skulderbladen tryckta mot bänken.",
+    "Håll lätta hantlar ovanför bröstet, handflatorna mot varandra.",
+    "Böj armbågarna lätt och behåll den vinkeln."
+   ],
+   "steps": [
+    "Öppna armarna åt sidorna i en vid båge.",
+    "Stanna när händerna är i nivå med bröstet.",
+    "För tillbaka dem längs samma båge, som om du kramade ett träd."
+   ],
+   "good": "Längst ner är händerna i nivå med bröstet eller axlarna. Gå inte lägre.",
+   "safety": "Använd aldrig tunga vikter här. Om det sträcker skarpt i axeln, gör rörelsen kortare.",
+   "easier": "Använd pec deck-maskinen eller kablar.",
+   "harder": "Vänta 1 sekund längst ner."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Ställ blocken i axelhöjd eller lite högre.",
+    "Ta ett steg framåt med en fot främst och luta dig lite framåt.",
+    "Håll bröstet uppe och armbågarna lätt böjda."
+   ],
+   "steps": [
+    "För ihop händerna framför dig i en vid båge.",
+    "Knip ihop bröstet i 1 sekund.",
+    "Öppna långsamt tills armarna är i nivå med axlarna."
+   ],
+   "good": "Händerna möts framtill; baktill är armarna i nivå med axlarna.",
+   "safety": "Om kablarna drar dig bakåt är vikten för tung.",
+   "easier": "Använd lättare vikt eller sätt dig ner.",
+   "harder": "Håll i 2 sekunder framtill."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Ställ blocken högt för nedre bröstet, i axelhöjd för mellersta bröstet eller lågt för övre bröstet.",
+    "Stå i mitten, ta ett steg framåt och luta dig lite framåt från höfterna.",
+    "Håll axlarna nere och armbågarna lätt böjda."
+   ],
+   "steps": [
+    "För ihop händerna framför kroppen.",
+    "Om det känns bekvämt, korsa handlederna lite och knip ihop bröstet.",
+    "Öppna långsamt tills armarna är i nivå med kroppen."
+   ],
+   "good": "Händerna möts eller korsas lite framtill.",
+   "safety": "Om framsidan av axeln gör ont, korsa inte händerna.",
+   "easier": "Använd en arm i taget.",
+   "harder": "Håll det korsade läget i 2 sekunder."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Ställ in sitsen så att handtagen är i höjd med mitten av bröstet.",
+    "Tryck rygg och skulderblad mot dynan och sätt fötterna i golvet.",
+    "Håll handlederna i linje med underarmarna."
+   ],
+   "steps": [
+    "Tryck handtagen framåt.",
+    "Vänta kort när armarna är raka, utan att låsa armbågarna med ett ryck.",
+    "Gå långsamt tillbaka tills det sträcker i bröstet. Låt inte vikterna slå i."
+   ],
+   "good": "Baktill är handtagen nära bröstet; framtill är armarna raka.",
+   "safety": "Om handtagen börjar långt bakom bröstet, flytta startläget framåt.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Tryck med en arm eller gå tillbaka på 4 sekunder."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Ställ in sitsen så att händerna är mellan bröst- och axelhöjd.",
+    "Tryck ryggen mot dynan.",
+    "Böj armbågarna lätt och behåll den vinkeln."
+   ],
+   "steps": [
+    "För ihop maskinens armar framför dig.",
+    "Knip ihop bröstet i 1 sekund.",
+    "Öppna långsamt tills det sträcker behagligt i bröstet."
+   ],
+   "good": "Handtagen möts framtill; baktill går armarna bara lite förbi kroppen.",
+   "safety": "Välj ett startläge som inte tvingar axlarna bakåt.",
+   "easier": "Öppna inte lika långt.",
+   "harder": "Håll i 2 sekunder framtill."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stå med fötterna höftbrett isär och stången ovanför mitten av fötterna.",
+    "Böj i höfterna och greppa stången precis utanför benen.",
+    "Låt skenbenen nudda stången, lyft bröstet och gör ryggen rak. Axlarna är lite framför stången."
+   ],
+   "steps": [
+    "Ta ett djupt andetag, spänn magen och sträck armarna mot stången.",
+    "Tryck ifrån mot golvet med fötterna. Bröst och höfter reser sig samtidigt och stången är nära benen.",
+    "Avsluta med att stå helt rakt, för sedan höfterna bakåt och sänk stången samma väg."
+   ],
+   "good": "Högst upp står du rakt med sträckta höfter och knän, utan att luta dig bakåt.",
+   "safety": "Avsluta setet om ryggen börjar rundas. Vid diskbråck eller pågående ryggont ska du träffa en fackperson först. Att greppa stången med en handflata upp och en ner kan belasta bicepssenan i armen med handflatan uppåt.",
+   "easier": "Ställ stången på klossar eller använd en trap bar.",
+   "harder": "Öka vikten i små steg."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Greppa stången lite bredare än axlarna, handflatorna bort från dig.",
+    "Häng med raka armar och spänn magen.",
+    "Dra först ner axlarna, bort från öronen."
+   ],
+   "steps": [
+    "Dra armbågarna ner mot revbenen för att lyfta dig.",
+    "Vänta kort när hakan når stången.",
+    "Sänk dig på 2-3 sekunder tills armarna är raka."
+   ],
+   "good": "Hakan är i höjd med stången högst upp och armarna är raka längst ner.",
+   "safety": "Hoppa inte ner från stången; använd ett steg.",
+   "easier": "Använd ett gummiband, en maskin med hjälp eller bara den långsamma vägen ner.",
+   "harder": "Häng en vikt i midjan."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Välj hjälpen på maskinen. Mer vikt på stapeln betyder mer hjälp.",
+    "Greppa handtagen lite bredare än axlarna och sätt knäna på dynan, ett i taget.",
+    "Häng med raka armar och spänn magen."
+   ],
+   "steps": [
+    "Dra armbågarna ner mot revbenen för att lyfta dig.",
+    "Vänta kort när hakan når stången.",
+    "Sänk dig på 2-3 sekunder tills armarna är raka."
+   ],
+   "good": "Hakan är i höjd med stången högst upp och armarna är raka längst ner.",
+   "safety": "Kliv av med ett knä i taget och håll i dig tills foten är på steget. Dynan fjädrar upp.",
+   "easier": "Ställ in mer hjälp eller använd ett tjockare gummiband.",
+   "harder": "Ställ in lite mindre hjälp varje eller varannan vecka."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Ställ in dynan så att den håller låren stadigt.",
+    "Greppa stången lite bredare än axlarna.",
+    "Håll bröstet uppe och luta dig högst 20-30 grader bakåt."
+   ],
+   "steps": [
+    "Dra först ner axlarna.",
+    "Dra armbågarna nedåt och mot kroppen och för stången till övre delen av bröstet.",
+    "Stanna när armbågarna börjar gå bakåt i stället för nedåt och låt sedan stången stiga långsamt."
+   ],
+   "good": "Stången kommer nära övre delen av bröstet och armarna är raka högst upp.",
+   "safety": "Dra inte stången bakom nacken. Det har ingen bevisad fördel och belastar axlar och nacke.",
+   "easier": "Använd ett smalare grepp eller ett med handflatorna mot varandra.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Greppa stången lite bredare än axlarna.",
+    "Böj knäna lätt och för höfterna bakåt tills överkroppen är mellan 45 grader och nästan parallell med golvet.",
+    "Håll ryggen rak och låt armarna hänga."
+   ],
+   "steps": [
+    "Dra armbågarna bakåt och för stången mot naveln.",
+    "Knip ihop skulderbladen i 1 sekund.",
+    "Sänk stången långsamt utan att ändra överkroppens vinkel."
+   ],
+   "good": "Stången kommer nära naveln och armarna är raka längst ner.",
+   "safety": "När ländryggen blir trött börjar överkroppen resa sig. Avsluta setet där.",
+   "easier": "Gör rodd med bröststöd eller enarmsrodd med hantel.",
+   "harder": "Börja varje repetition med stången på golvet."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Greppa en bred stång lite bredare än axlarna.",
+    "Sitt rakt med lätt böjda knän.",
+    "Lyft bröstet och dra ner axlarna."
+   ],
+   "steps": [
+    "Dra armbågarna utåt och bakåt och för stången till nedre delen av bröstet.",
+    "Knip ihop skulderbladen i 1 sekund.",
+    "Släpp fram långsamt tills armarna är raka, utan att runda ryggen."
+   ],
+   "good": "Armbågarna är i nivå med kroppen eller lite bakom den.",
+   "easier": "Använd en maskin med bröststöd.",
+   "harder": "Håll i 2 sekunder längst bak."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Sätt fötterna på plattan och böj knäna lätt.",
+    "Ta handtaget och sitt rakt.",
+    "Lyft bröstet och spänn magen."
+   ],
+   "steps": [
+    "Dra först skulderbladen bakåt.",
+    "Dra handtaget till naveln med armbågarna nära kroppen.",
+    "Knip i 1 sekund och släpp fram långsamt tills armarna är raka."
+   ],
+   "good": "Armbågarna är lite bakom kroppen; framtill är armarna raka.",
+   "safety": "Runda inte ryggen när du tar upp eller lägger ner vikten.",
+   "easier": "Gör rodd med bröststöd.",
+   "harder": "Gå tillbaka på 4 sekunder."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Ställ in dynan så att överkanten är vid övre delen av bröstet.",
+    "Sätt ner fötterna stadigt och luta bröstet mot dynan.",
+    "Sträck armarna och ta handtagen."
+   ],
+   "steps": [
+    "Dra armbågarna bakåt och för vikten mot kroppen.",
+    "Knip ihop skulderbladen i 1 sekund.",
+    "Sänk långsamt tills armarna är raka."
+   ],
+   "good": "Armbågarna passerar kroppen högst upp och armarna är raka längst ner.",
+   "safety": "Utan bröststöd håller du ryggen rak och slutar när den blir trött.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Håll i 2 sekunder högst upp."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Sätt ena handen på bänken under axeln och ett knä under höften.",
+    "Gör ryggen rak och håll nacken lång.",
+    "Ta hanteln med andra handen och sträck armen."
+   ],
+   "steps": [
+    "Dra armbågen bakåt mot höften.",
+    "Vänta kort vid den högsta punkten du når utan att vrida kroppen.",
+    "Sänk långsamt tills armen är rak, utan att låta axeln falla ner."
+   ],
+   "good": "Armbågen passerar kroppen högst upp och armen är rak längst ner.",
+   "safety": "Ta inte hanteln från golvet med rundad rygg; böj knäna.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Håll sträckningen i 1 sekund längst ner."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Ställ blocket högst upp och fäst en rak stång eller ett rep.",
+    "Ta ett eller två steg bakåt, luta dig framåt från höfterna och böj knäna lätt.",
+    "Sträck armarna med lätt böjda armbågar och behåll den vinkeln."
+   ],
+   "steps": [
+    "För ner stången till låren i en vid båge.",
+    "Knip musklerna på sidorna av ryggen i 1 sekund.",
+    "Låt den stiga långsamt tills armarna är i höjd med huvudet."
+   ],
+   "good": "Händerna är vid låren längst ner och i höjd med öronen högst upp.",
+   "easier": "Stå mer upprätt och gör en kortare rörelse.",
+   "harder": "Håll sträckningen i 1 sekund högst upp."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Ställ stången i ställningen i höjd med övre bröstet och greppa den lite bredare än axlarna.",
+    "Vila stången mot övre bröstet med armbågarna lite framför den.",
+    "Spänn rumpan och magen."
+   ],
+   "steps": [
+    "För huvudet lite bakåt och pressa stången rakt upp, nära ansiktet.",
+    "När stången passerar pannan för du fram huvudet mellan armarna.",
+    "Vänta kort högst upp och sänk stången samma väg till övre bröstet."
+   ],
+   "good": "Högst upp är stång, axlar, höfter och mitten av fötterna i en linje.",
+   "safety": "Om du inte kan lyfta armarna över huvudet utan att svanka, börja sittande eller med hantlar.",
+   "easier": "Gör sittande hantelpress.",
+   "harder": "Vänta 1 sekund längst ner."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Ställ bänken i 75-85 grader.",
+    "Tryck höfter och rygg mot dynan och sätt fötterna i golvet.",
+    "Ta upp hantlarna till axelhöjd, armbågarna lite framför kroppen."
+   ],
+   "steps": [
+    "Pressa hantlarna uppåt och lite inåt.",
+    "Vänta kort när armarna är raka, utan att slå ihop hantlarna.",
+    "Sänk långsamt tills hantlarna är mellan öron- och axelhöjd."
+   ],
+   "good": "Hantlarna är mellan öron- och axelhöjd längst ner och armarna är raka högst upp.",
+   "safety": "Använd knäna för att hjälpa upp hantlarna till startläget.",
+   "easier": "Använd en arm i taget eller en maskin.",
+   "harder": "Vänta 1 sekund längst ner."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Luta dig framåt från höfterna tills överkroppen är nästan parallell med golvet, eller luta bröstet mot en lutande bänk.",
+    "Håll lätta hantlar med handflatorna mot varandra.",
+    "Böj armbågarna lätt och behåll den vinkeln."
+   ],
+   "steps": [
+    "Öppna armarna åt sidorna i axelhöjd.",
+    "Håll händerna i linje med öronen; dra inte mot höfterna.",
+    "Vänta kort och sänk långsamt."
+   ],
+   "good": "Armarna är i nivå med kroppen.",
+   "safety": "Om ländryggen blir trött, använd bänkvarianten.",
+   "easier": "Luta bröstet mot en bänk i 45 grader.",
+   "harder": "Håll i 2 sekunder högst upp."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sitt på en bänk med upprätt ryggstöd.",
+    "Håll hantlarna i hakhöjd med handflatorna mot dig.",
+    "Spänn magen och tryck ryggen mot dynan."
+   ],
+   "steps": [
+    "Öppna armbågarna åt sidorna och vrid handflatorna framåt.",
+    "Pressa upp när du avslutar vridningen.",
+    "Sänk samma väg medan du vrider tillbaka."
+   ],
+   "good": "Handflatorna är mot dig längst ner och framåt högst upp.",
+   "safety": "Om axlarna gör ont, gör hantelpress utan vridning.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Ställ blocket i ögonhöjd och fäst ett rep.",
+    "Håll i repets ändar med tummarna mot dig.",
+    "Ta ett eller två steg bakåt och stå rakt."
+   ],
+   "steps": [
+    "Dra repet mot ansiktet med armbågarna högt och brett.",
+    "För isär händerna bredvid öronen på slutet och vrid tummarna bakåt.",
+    "Vänta 1-2 sekunder och släpp fram långsamt tills armarna är raka."
+   ],
+   "good": "Händerna är bredvid öronen och armbågarna är i axelhöjd.",
+   "safety": "Det här är ingen tung övning; målet är kontroll.",
+   "easier": "Använd ett gummiband.",
+   "harder": "Håll i 3 sekunder på slutet."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Greppa stången bredare än axlarna.",
+    "Stå rakt med axlarna bakåt.",
+    "Om du någon gång har haft problem med axlarna, hoppa över den här övningen och gör sidolyft."
+   ],
+   "steps": [
+    "Öppna armbågarna åt sidorna och lyft stången nära kroppen.",
+    "Stanna innan eller när armbågarna når axelhöjd.",
+    "Sänk långsamt."
+   ],
+   "good": "Stången är vid mitten av bröstet och armbågarna är inte högre än axlarna.",
+   "safety": "Den här rörelsen kan klämma i axeln, och experter är oense om den. Gör den inte om axlarna gör ont.",
+   "easier": "Använd hantlar eller gör sidolyft i stället.",
+   "harder": "Gör fler repetitioner i stället för att öka vikten."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Greppa stången axelbrett, handflatorna uppåt.",
+    "Håll armbågarna intill kroppen.",
+    "Spänn magen och rumpan."
+   ],
+   "steps": [
+    "Håll armbågarna stilla och curla upp stången framför axlarna.",
+    "Knip kort högst upp.",
+    "Sänk på 2-3 sekunder tills armarna är raka."
+   ],
+   "good": "Armarna är raka längst ner och underarmarna är nästan lodräta högst upp.",
+   "safety": "Om handlederna gör ont, använd en EZ-stång.",
+   "easier": "Använd hantlar eller en kabel.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Ställ in sitsen så att armhålorna vilar mot dynans överkant.",
+    "Lägg hela överarmarna på dynan.",
+    "Greppa stången axelbrett."
+   ],
+   "steps": [
+    "Curla vikten mot axlarna.",
+    "Knip kort högst upp.",
+    "Sänk på 3 sekunder tills armarna är nästan raka. Låt inte vikten falla längst ner."
+   ],
+   "good": "Armarna är raka längst ner, men du har fortfarande kontroll över vikten.",
+   "safety": "Bicepssenan belastas mest längst ner, och i sällsynta fall har senan gått av. Öka vikten i små steg.",
+   "easier": "Använd maskinen eller en hantel i taget.",
+   "harder": "Vänta kontrollerat 1 sekund längst ner."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Ställ in sitsen så att armbågarna är i linje med maskinens vridpunkt.",
+    "Lägg överarmarna på dynan.",
+    "Ta handtagen med handflatorna uppåt."
+   ],
+   "steps": [
+    "Curla handtagen mot axlarna.",
+    "Knip i 1 sekund.",
+    "Släpp tillbaka på 2-3 sekunder tills armarna är raka. Låt inte vikterna slå i."
+   ],
+   "good": "Armarna är raka längst ner och helt böjda högst upp.",
+   "safety": "Sluta om du känner en skarp smärta på framsidan av armbågen.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Använd en arm i taget."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Ställ blocket längst ner och fäst ett enkelt handtag.",
+    "Stå med ryggen mot kabeln och ta ett steg framåt.",
+    "Låt armen sträckas bakom kroppen, bröstet framåt."
+   ],
+   "steps": [
+    "Håll armbågen bakåt och curla handtaget mot axeln.",
+    "Knip kort.",
+    "Släpp tillbaka långsamt tills armen är helt rak bakom dig."
+   ],
+   "good": "Längst ner är armen rak bakom kroppen.",
+   "safety": "Om framsidan av axeln gör ont, stå närmare kabeln.",
+   "easier": "Gör en vanlig kabelcurl.",
+   "harder": "Håll sträckningen i 1-2 sekunder längst ner."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Ställ bänken i 45-60 grader och luta bröstet mot den.",
+    "Låt armarna hänga rakt ner.",
+    "Tryck tårna stadigt i golvet."
+   ],
+   "steps": [
+    "Curla vikten utan att röra överarmarna alls.",
+    "Knip i 1 sekund högst upp.",
+    "Sänk långsamt tills armarna är raka."
+   ],
+   "good": "Armarna hänger raka längst ner och är helt böjda högst upp.",
+   "easier": "Använd lättare hantlar.",
+   "harder": "Håll i 2 sekunder högst upp."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Ställ blocket ovanför huvudet och fäst en stång eller ett rep.",
+    "Stå nära maskinen och luta dig lite framåt.",
+    "Håll armbågarna stilla intill kroppen."
+   ],
+   "steps": [
+    "Tryck ner stången till låren genom att bara röra underarmarna.",
+    "När armarna är raka kniper du i 1 sekund utan att låsa armbågarna med ett ryck.",
+    "Låt den stiga långsamt tills underarmarna är i brösthöjd."
+   ],
+   "good": "Armarna är raka längst ner och händerna är i brösthöjd högst upp.",
+   "safety": "Om armbågarna gör ont, använd ett rep och lättare vikt.",
+   "easier": "Använd ett gummiband.",
+   "harder": "Dra isär repets ändar längst ner."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Håll en hantel med båda händerna under den övre viktskivan.",
+    "Lyft den över huvudet och sätt ena foten lite framför den andra.",
+    "Dra ner revbenen och peka armbågarna framåt."
+   ],
+   "steps": [
+    "Håll överarmarna stilla och sänk hanteln bakom huvudet.",
+    "Stanna när armbågarna är i ungefär 90 grader eller när det sträcker behagligt.",
+    "Sträck armarna uppåt."
+   ],
+   "good": "Hanteln är bakom nacken längst ner och armarna är raka högst upp.",
+   "safety": "Kontrollera att hanteln är ordentligt låst. Om axlarna gör ont med armarna över huvudet, gör triceps pushdown i stället.",
+   "easier": "Använd en arm med lätt vikt, eller en kabel.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Ligg på en bänk med fötterna i golvet.",
+    "Greppa en EZ-stång axelbrett eller lite smalare.",
+    "Sträck armarna och luta överarmarna lite mot huvudet."
+   ],
+   "steps": [
+    "Håll överarmarna stilla och böj bara armbågarna.",
+    "Sänk stången till strax bakom pannan.",
+    "Sträck armarna och håll in armbågarna."
+   ],
+   "good": "Stången är strax bakom pannan längst ner och armarna är raka högst upp.",
+   "safety": "Vikten är ovanför ansiktet, så träna med en partner eller använd hantlar. Om armbågarna gör ont, byt till triceps pushdown.",
+   "easier": "Använd hantlar eller ligg på golvet.",
+   "harder": "Vänta 1 sekund längst ner."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Greppa stången axelbrett. Ha inte händerna så nära att de nuddar varandra.",
+    "Dra skulderbladen bakåt och sätt fötterna i golvet.",
+    "För stången till ovanför axlarna."
+   ],
+   "steps": [
+    "Sänk stången till nedre delen av bröstet med armbågarna nära revbenen.",
+    "Stanna när den nuddar bröstet lätt.",
+    "Pressa tills armarna är raka."
+   ],
+   "good": "Stången nuddar bröstet och armarna är raka högst upp.",
+   "safety": "Använd säkerhetsstänger eller träna med en partner. Om handlederna gör ont, greppa stången lite bredare.",
+   "easier": "Använd hantlar eller en maskin.",
+   "harder": "Vänta 1 sekund mot bröstet."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Sätt ena handen på en bänk eller på knäet och luta dig framåt från höfterna.",
+    "Håll ryggen rak.",
+    "Lyft överarmen tills den är i nivå med kroppen och böj armbågen till 90 grader."
+   ],
+   "steps": [
+    "Håll överarmen stilla och för underarmen bakåt.",
+    "När armen är rak kniper du i 1 sekund.",
+    "Gå långsamt tillbaka till 90 grader."
+   ],
+   "good": "Armen är helt rak längst bak.",
+   "easier": "Använd en arm och lätt vikt.",
+   "harder": "Använd en kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Håll en hantel upprätt med båda händerna, nära bröstet.",
+    "Sätt fötterna ungefär axelbrett isär med tårna lite utåt.",
+    "Armbågarna pekar nedåt, bröstet är uppe, magen spänd."
+   ],
+   "steps": [
+    "Böj höfter och knän samtidigt och sätt dig ner mellan fötterna. Knäna följer tårnas riktning.",
+    "Låt armbågarna gå in mellan knäna och håll hanteln mot bröstet.",
+    "Tryck ifrån mot golvet med hela foten. Bröst och höfter reser sig samtidigt."
+   ],
+   "good": "Låren är nästan parallella med golvet, eller så djupt du kan utan att lyfta hälarna eller runda ländryggen.",
+   "safety": "Låt inte hanteln dra dig framåt. Om den gör det, ta mindre vikt.",
+   "easier": "Gör knäböj utan vikt eller ner till en låda.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Ställ stången strax under axelhöjd och vila den mot övre ryggen, inte mot nacken.",
+    "Knip ihop skulderbladen, håll hårt i stången och gå bakåt med 2-3 små steg.",
+    "Sätt fötterna ungefär axelbrett isär med tårna lite utåt."
+   ],
+   "steps": [
+    "Andas in och spänn hela magområdet.",
+    "Böj höfter och knän samtidigt och sätt dig ner mellan fötterna. Knäna följer tårnas riktning.",
+    "Tryck ifrån mot golvet med hela foten. Bröst och höfter reser sig samtidigt."
+   ],
+   "good": "Låren är nästan parallella med golvet, eller så djupt du kan utan att lyfta hälarna eller runda ländryggen.",
+   "safety": "Ställ säkerhetsstängerna vid din lägsta punkt. Det är normalt att knäna går lite förbi tårna; att tvinga dem bakåt flyttar belastningen till höfter och ländrygg.",
+   "easier": "Gör goblet squat eller knäböj ner till en låda.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Tryck hela ryggen och höfterna mot dynan.",
+    "Sätt fötterna mitt på plattan, mellan höftbrett och axelbrett isär.",
+    "Håll vikten med benen innan du lossar säkerhetsspärren."
+   ],
+   "steps": [
+    "Böj knäna i tårnas riktning och sänk plattan.",
+    "Stanna när knäna är i ungefär 90 grader, eller precis innan höfterna lyfter från dynan.",
+    "Tryck genom hälarna och mitten av fötterna och avsluta utan att låsa knäna helt."
+   ],
+   "good": "Längst ner är knäna i ungefär 90 grader med höfterna mot dynan; högst upp är knäna lätt böjda.",
+   "safety": "Sträck aldrig knäna med ett ryck. Håll i sidohandtagen och ha händerna borta från knäna.",
+   "easier": "Använd lättare vikt och kortare rörelse.",
+   "harder": "Använd ett ben i taget."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stå rakt med fötterna höftbrett isär.",
+    "Håll hantlar längs sidorna eller börja utan vikt.",
+    "Spänn magen och titta framåt."
+   ],
+   "steps": [
+    "Ta ett medellångt steg framåt.",
+    "Böj båda knäna och sänk det bakre knäet tills det är några centimeter från golvet.",
+    "Tryck genom hela främre foten och res dig."
+   ],
+   "good": "Det främre låret är nästan parallellt med golvet och det bakre knäet stannar innan det nuddar golvet.",
+   "safety": "Om knäna gör ont brukar det vara skönare att kliva bakåt.",
+   "easier": "Stå kvar på stället utan att kliva, eller håll i något.",
+   "harder": "Gör gående utfall eller använd mer vikt."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stå framför en stadig låda eller bänk som är högst knähög.",
+    "Sätt hela foten på den, även hälen.",
+    "Spänn magen och titta framåt."
+   ],
+   "steps": [
+    "Tryck genom foten på lådan och res dig helt rakt.",
+    "Ta inte sats med foten på golvet; den följer bara med.",
+    "Kliv ner långsamt med samma fot. Gör klart en sida eller byt ben."
+   ],
+   "good": "Högst upp är knä och höft raka och du står still ett ögonblick.",
+   "safety": "Se till att lådan inte kan glida eller välta.",
+   "easier": "Använd ett lägre steg eller håll i något.",
+   "harder": "Håll hantlar eller sänk dig på 3 sekunder."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Tryck ryggen mot dynan och ha knäna i linje med maskinens vridpunkt.",
+    "Ställ den nedre dynan precis ovanför fotlederna.",
+    "Håll i sidohandtagen."
+   ],
+   "steps": [
+    "Sträck benen.",
+    "Knip i 1 sekund högst upp. Sparka inte upp vikten.",
+    "Sänk långsamt tills knäna är i ungefär 90 grader."
+   ],
+   "good": "Benen är raka högst upp och knäna är böjda till minst 90 grader längst ner.",
+   "safety": "Efter en korsbandsoperation eller vid ont i knäna ska du fråga en fackperson innan du gör det här.",
+   "easier": "Använd lätt vikt inom ett smärtfritt område.",
+   "harder": "Använd ett ben i taget eller håll i 2 sekunder högst upp."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Ha knäna i linje med maskinens vridpunkt.",
+    "Ställ dynan strax ovanför hälarna, under vaderna.",
+    "Liggande trycker du höfterna mot dynan. Sittande drar du åt dynan över låren."
+   ],
+   "steps": [
+    "Dra hälarna mot rumpan.",
+    "När knäna har böjts förbi 90 grader kniper du i 1 sekund.",
+    "Släpp tillbaka långsamt tills benen är nästan raka."
+   ],
+   "good": "Knäna böjs förbi 90 grader och benen blir långa på vägen tillbaka.",
+   "safety": "Om du får kramp på baksidan av låren, använd lättare vikt.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Använd ett ben i taget. Om ditt gym har båda maskinerna bygger den sittande mer muskler."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Håll stången framför låren med axelbrett grepp.",
+    "Sätt fötterna höftbrett isär, böj knäna lätt och behåll den vinkeln.",
+    "Lyft bröstet och håll axlarna bakåt."
+   ],
+   "steps": [
+    "För höfterna bakåt som om du ville nudda väggen bakom dig.",
+    "Låt stången glida ner nära benen.",
+    "Stanna när höfterna inte kommer längre bak, för dem sedan framåt och res dig."
+   ],
+   "good": "För de flesta stannar stången mellan strax under knäet och mitten av skenbenet. Din rörlighet avgör, inte golvet.",
+   "safety": "Runda inte ryggen för att komma djupare. Vid ont i ryggen ska du fråga en fackperson först.",
+   "easier": "Använd hantlar och kortare rörelse.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Håll hantlarna framför låren, handflatorna mot dig.",
+    "Sätt fötterna höftbrett isär, böj knäna lätt och behåll den vinkeln.",
+    "Lyft bröstet och håll axlarna bakåt."
+   ],
+   "steps": [
+    "För höfterna bakåt som om du ville nudda väggen bakom dig.",
+    "Låt hantlarna glida ner nära benen.",
+    "Stanna när höfterna inte kommer längre bak, för dem sedan framåt och res dig."
+   ],
+   "good": "För de flesta stannar hantlarna mellan strax under knäet och mitten av skenbenet. Din rörlighet avgör, inte golvet.",
+   "safety": "Runda inte ryggen för att komma djupare. Vid ont i ryggen ska du fråga en fackperson först.",
+   "easier": "Använd lättare vikt och kortare rörelse.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Sätt fötterna brett isär och vrid ut tårna 30-45 grader.",
+    "Stången är ovanför mitten av fötterna. Greppa den axelbrett, med händerna mellan benen.",
+    "Tryck knäna mot tårna, lyft bröstet och håll axlarna lite framför stången."
+   ],
+   "steps": [
+    "Andas in, spänn magen och sträck armarna mot stången.",
+    "Håll ut knäna och tryck isär golvet med fötterna.",
+    "När stången passerar knäna för du fram höfterna och står rakt. Sänk kontrollerat."
+   ],
+   "good": "Höfter och knän sträcks samtidigt högst upp, utan att du lutar dig bakåt.",
+   "safety": "Viktskivorna kan vara mycket nära tårna, så kontrollera innan du lyfter. Om ljumsken gör ont, stå smalare.",
+   "easier": "Gör sumomarklyft med en kettlebell.",
+   "harder": "Öka vikten i små steg."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Vila skulderbladens nederkant mot en bänk.",
+    "Lägg stången med en kudde i höftvecket.",
+    "Sätt fötterna så att skenbenen är lodräta högst upp."
+   ],
+   "steps": [
+    "Dra in hakan lite och håll revbenen nere.",
+    "Tryck genom hälarna och lyft höfterna tills de är i nivå med axlar och knän.",
+    "Knip i 1-2 sekunder och sänk långsamt."
+   ],
+   "good": "Högst upp är överkroppen parallell med golvet och skenbenen är lodräta.",
+   "safety": "Se till att bänken inte kan glida. Högst upp kniper du ihop rumpan i stället för att svanka.",
+   "easier": "Gör glute bridge på golvet.",
+   "harder": "Använd ett ben eller håll i 3 sekunder högst upp."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Ställ blocket längst ner och fäst fotledsremmen.",
+    "Stå vänd mot maskinen, håll i den och luta dig lite framåt.",
+    "Böj ståbenets knä lätt och spänn magen."
+   ],
+   "steps": [
+    "För benet bakåt och lite uppåt från höften.",
+    "Gå bara så långt som ländryggen är stilla och knip sedan i 1 sekund.",
+    "Gå långsamt tillbaka."
+   ],
+   "good": "Rörelsen slutar innan ländryggen svankar. Det är en liten rörelse.",
+   "easier": "Gör övningen på händer och knän utan vikt.",
+   "harder": "Håll i 2-3 sekunder högst upp."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Ha utsidan av knäna mot dynorna.",
+    "Sitt rakt eller luta dig lite framåt från höfterna.",
+    "Håll i handtagen och spänn magen."
+   ],
+   "steps": [
+    "Tryck ut knäna så långt det är bekvämt.",
+    "Knip i 1 sekund.",
+    "Gå ihop långsamt utan att låta vikterna slå i."
+   ],
+   "good": "Det bredaste läget du når medan överkroppen är stilla.",
+   "safety": "Sluta om du känner en skarp smärta på sidan av höften.",
+   "easier": "Använd ett gummiband.",
+   "harder": "Håll det öppna läget i 2-3 sekunder."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stå framför en bänk som är ungefär knähög.",
+    "Lägg ovansidan av den bakre foten på bänken.",
+    "Flytta fram den främre foten så långt att hälen är kvar i golvet längst ner."
+   ],
+   "steps": [
+    "Håll ungefär 80 procent av vikten på främre foten.",
+    "Sänk rakt ner och för det bakre knäet nära golvet.",
+    "Tryck genom hela främre foten och res dig."
+   ],
+   "good": "Det främre låret är nästan parallellt med golvet.",
+   "safety": "Hitta balansen utan vikt först.",
+   "easier": "Ha den bakre foten kvar på golvet.",
+   "harder": "Lägg till hantlar. För att träna rumpan mer lutar du dig lite framåt från höfterna."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Sätt främre halvan av fötterna på ett steg och låt hälarna hänga fritt.",
+    "Håll i något.",
+    "Håll knäna raka men inte låsta."
+   ],
+   "steps": [
+    "Sänk hälarna tills det sträcker och vänta 1 sekund.",
+    "Gå upp så högt du kan på trampdynorna.",
+    "Knip i 1 sekund och sänk på 2-3 sekunder."
+   ],
+   "good": "Hälarna är lägre än steget längst ner, och du står högt på tå högst upp.",
+   "safety": "Vid ont i hälsenan ska du inte gå hela vägen ner.",
+   "easier": "Använd båda fötterna på plant golv.",
+   "harder": "Använd en fot i taget."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Sätt främre halvan av fötterna på plattan.",
+    "Ställ dynan på låren, precis ovanför knäna.",
+    "Lossa säkerhetsspärren."
+   ],
+   "steps": [
+    "Sänk hälarna så långt du kan och vänta 1 sekund.",
+    "Gå upp så högt du kan och knip.",
+    "Gå långsamt tillbaka."
+   ],
+   "good": "Du känner full sträckning längst ner och går hela vägen upp högst upp.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Vänta 2 sekunder längst ner."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Ställ in axeldynorna efter din längd.",
+    "Sätt främre halvan av fötterna på plattan.",
+    "Håll knäna raka men inte låsta och spänn magen."
+   ],
+   "steps": [
+    "Sänk hälarna långsamt tills det sträcker och vänta 1 sekund.",
+    "Gå upp så högt du kan på trampdynorna.",
+    "Knip i 1 sekund och sänk långsamt."
+   ],
+   "good": "Hälarna är lägre än plattan längst ner, och du når din högsta punkt högst upp.",
+   "safety": "Svanka inte under tung vikt.",
+   "easier": "Gör övningen på ett steg utan vikt.",
+   "harder": "Använd en fot i taget. För att bygga vaderna fungerar stående bättre än sittande."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Tryck rygg och höfter mot dynan och ställ axlarna under axeldynorna.",
+    "Sätt fötterna axelbrett isär mitt på plattan, tårna lite utåt.",
+    "Lossa säkerhetsspärren först när benen håller vikten."
+   ],
+   "steps": [
+    "Böj knäna i tårnas riktning och sänk långsamt.",
+    "Stanna när låren är parallella med plattan, eller innan hälarna lyfter.",
+    "Tryck med hela foten och lås inte knäna helt."
+   ],
+   "good": "Låren är parallella med plattan eller lite lägre, och hälarna är nere.",
+   "safety": "Om fötterna är för högt på plattan lyfter höfterna från dynan längst ner och ländryggen tar belastningen.",
+   "easier": "Gör en kort rörelse med lite vikt.",
+   "harder": "Vänta 1-2 sekunder längst ner."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Ligg på rygg med böjda knän.",
+    "Håll en viktskiva på bröstet, eller ovanför det med raka armar.",
+    "För ländryggen nära golvet."
+   ],
+   "steps": [
+    "Dra revbenen mot höfterna och lyft skulderbladen från golvet.",
+    "Knip i 1 sekund.",
+    "Sänk långsamt utan att slappna av i magen."
+   ],
+   "good": "Skulderbladen lyfter från golvet och ländryggen ligger kvar.",
+   "safety": "Om nacken gör ont, stöd huvudet med ena handen.",
+   "easier": "Gör crunches utan vikt.",
+   "harder": "Håll i 2 sekunder högst upp."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Greppa stången axelbrett.",
+    "Dra axlarna bort från öronen och sluta gunga.",
+    "Tippa höfterna lite in under kroppen."
+   ],
+   "steps": [
+    "Lyft benen eller knäna framför dig.",
+    "Högst upp rullar du höfterna mot bröstet. Det är den delen som verkligen tränar magen.",
+    "Sänk långsamt utan att gunga."
+   ],
+   "good": "Låren är över vågrätt och höfterna rullar uppåt.",
+   "safety": "Om axlarna gör ont, använd en ställning med armstöd.",
+   "easier": "Böj knäna.",
+   "harder": "Håll benen raka."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Stå på knä vänd mot blocket och håll repet på båda sidor om huvudet.",
+    "Håll höfterna stilla ovanför knäna.",
+    "Börja med lång rygg."
+   ],
+   "steps": [
+    "Rulla ner överkroppen som om du drog revbenen mot höfterna.",
+    "När armbågarna kommer nära låren kniper du i 1 sekund.",
+    "Gå upp långsamt utan att slappna av i magen."
+   ],
+   "good": "Armbågarna kommer nära mitten av låren och höfterna rör sig inte.",
+   "safety": "Vid ont i ryggen använder du lätt vikt och kort rörelse.",
+   "easier": "Gör crunches på golvet.",
+   "harder": "Håll i 2 sekunder längst ner."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Ligg på en plan bänk och håll fast i den bakom huvudet.",
+    "Dra in knäna och lyft höfterna så att vikten ligger på övre ryggen, inte på nacken.",
+    "Sträck benen uppåt och gör kroppen rak."
+   ],
+   "steps": [
+    "Behåll den raka linjen från axlar till fötter och sänk långsamt.",
+    "Stanna innan ländryggen svankar.",
+    "Gå upp i samma linje, eller dra in knäna för att komma tillbaka."
+   ],
+   "good": "Den lägsta punkten där du kan behålla den raka linjen.",
+   "safety": "Lägg ingen vikt på nacken. Gör inte det här om du har problem med rygg eller nacke.",
+   "easier": "Håll knäna indragna, eller gör bara vägen ner.",
+   "harder": "Först med ett ben rakt, sedan med båda."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Ställ bänken i låg vinkel och lås fast fötterna.",
+    "Lägg armarna i kors på bröstet.",
+    "Spänn magen och dra ner revbenen."
+   ],
+   "steps": [
+    "Runda ryggen och sänk dig en kota i taget.",
+    "Stanna när skulderbladen nuddar dynan.",
+    "Rulla upp igen med magmusklerna."
+   ],
+   "good": "Skulderbladen nuddar dynan lätt längst ner och överkroppen är nästan lodrät högst upp.",
+   "safety": "Om ländryggen svankar på vägen ner tar den belastningen. Vid ont i ryggen gör du crunches.",
+   "easier": "Gör crunches på plant golv.",
+   "harder": "Håll en viktskiva mot bröstet."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sitt på golvet med böjda knän.",
+    "Luta dig bakåt bara så långt som ryggen är rak.",
+    "Håll vikten framför bröstet med båda händerna. Ha hälarna i golvet till att börja med."
+   ],
+   "steps": [
+    "Vrid axlar och bröst åt ena sidan.",
+    "Vänta kort när vikten är bredvid höften.",
+    "Vrid genom mitten till andra sidan."
+   ],
+   "good": "Bröstet vrids åt sidan, inte bara armarna.",
+   "safety": "Att vrida med belastning kan anstränga ländryggen. Gör det inte vid diskbråck.",
+   "easier": "Gör övningen utan vikt med fötterna i golvet.",
+   "harder": "Lyft fötterna."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Ställ dynan strax under höftvecket så att du kan böja fritt i höfterna.",
+    "Lås fast fötterna på plattan.",
+    "Håll en viktskiva mot bröstet och håll ryggen rak."
+   ],
+   "steps": [
+    "Håll ryggen stilla och böj dig framåt i höfterna.",
+    "Stanna när det sträcker på baksidan av låren.",
+    "Knip ihop rumpan och res dig tills kroppen bildar en linje."
+   ],
+   "good": "Högst upp är huvud, rygg och ben i en linje, utan att du böjer dig bakåt.",
+   "safety": "Om dynan är för hög gör ländryggen jobbet. Vid ont i ryggen börjar du utan vikt.",
+   "easier": "Träna utan vikt och med kortare rörelse.",
+   "harder": "Håll i 2 sekunder högst upp."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Sätt armbågarna under axlarna.",
+    "Be någon lägga viktskivan på ländryggen, nära höfterna.",
+    "Sätt fötterna höftbrett isär."
+   ],
+   "steps": [
+    "Knip ihop rumpan och dra ner revbenen.",
+    "Tryck ifrån mot golvet med armbågarna och håll kroppen rak.",
+    "Sluta när hållningen brister och låt någon ta bort skivan först."
+   ],
+   "good": "Arbeta på tid och börja med 20-30 sekunder. Setet är slut när du tappar den raka linjen.",
+   "safety": "Sluta genast om ryggen börjar göra ont.",
+   "easier": "Gör en planka utan vikt eller på knä.",
+   "harder": "Öka vikten i små steg i stället för tiden."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Greppa stången axelbrett eller lite bredare.",
+    "Stå rakt och låt armarna hänga raka.",
+    "Spänn magen och håll hakan rak."
+   ],
+   "steps": [
+    "Lyft axlarna rakt upp mot öronen.",
+    "Knip i 1-2 sekunder.",
+    "Sänk långsamt tills axlarna är helt nere."
+   ],
+   "good": "Axlarna är på sin högsta punkt högst upp och helt sträckta längst ner.",
+   "safety": "Rulla inte axlarna; det ger bara mer friktion i leden.",
+   "easier": "Använd hantlar.",
+   "harder": "Håll i 3 sekunder högst upp."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Håll hantlarna längs sidorna med handflatorna mot kroppen.",
+    "Stå rakt och låt armarna hänga raka.",
+    "Du kan sätta ena foten lite framför den andra."
+   ],
+   "steps": [
+    "Lyft axlarna rakt upp.",
+    "Knip i 1-2 sekunder.",
+    "Sänk långsamt hela vägen ner."
+   ],
+   "good": "Axlarna är på sin högsta punkt högst upp och avslappnade längst ner.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Använd lätt vikt och håll armarna ungefär 30 grader ut åt sidorna; det kan aktivera övre ryggen mer."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Ställ blocket längst ner och fäst en rak stång.",
+    "Ta ett steg bakåt och stå rakt.",
+    "Greppa stången axelbrett med raka armar."
+   ],
+   "steps": [
+    "Lyft axlarna. De får röra sig lite bakåt när de följer kabeln.",
+    "Knip i 1-2 sekunder.",
+    "Sänk långsamt."
+   ],
+   "good": "Axlarna är på sin högsta punkt högst upp och helt sträckta längst ner.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Håll i 3 sekunder högst upp."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Ställ säkerhetsstängerna så att stången är strax under knäna.",
+    "Sätt fötterna höftbrett isär och greppa stången utanför benen.",
+    "För höfterna bakåt, gör ryggen rak och sträck armarna."
+   ],
+   "steps": [
+    "Andas in och spänn magen.",
+    "För höfterna framåt och res dig rakt med stången nära benen.",
+    "För höfterna bakåt och sänk stången kontrollerat. Slå inte ner den i säkerhetsstängerna."
+   ],
+   "good": "Högst upp är höfterna raka och du står rakt.",
+   "safety": "Det vanligaste felet är för mycket vikt, eftersom rörelsen är kort. Om ryggen rundas, ta mindre.",
+   "easier": "Gör rumänskt marklyft.",
+   "harder": "Ställ stången lägre på skenbenen."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stå mitt i trap bar-stången och greppa mitt på handtagen.",
+    "Håll ryggen rak och lyft stången med benen.",
+    "Stå rakt och låt armarna hänga raka."
+   ],
+   "steps": [
+    "Lyft axlarna uppåt och ytterst lite bakåt.",
+    "Knip i 1-2 sekunder.",
+    "Sänk långsamt. Efter setet ställer du ner stången med hjälp av benen."
+   ],
+   "good": "Axlarna är på sin högsta punkt högst upp och helt sträckta längst ner.",
+   "safety": "Lyft och ställ ner stången med rak rygg, som i marklyft.",
+   "easier": "Använd hantlar.",
+   "harder": "Håll i 3 sekunder högst upp."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Vila underarmen på en bänk med handleden utanför kanten.",
+    "Vänd handflatan uppåt.",
+    "Håll hanteln stadigt."
+   ],
+   "steps": [
+    "Låt handleden böjas nedåt långsamt.",
+    "Vänta 1 sekund längst ner.",
+    "Curla upp handleden och knip."
+   ],
+   "good": "Handleden är helt öppen längst ner och böjd högst upp.",
+   "safety": "Låt inte hanteln rulla ut till fingertopparna, för det anstränger handleden.",
+   "easier": "Använd lättare vikt.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Vila underarmen på en bänk eller låret med handleden utanför kanten.",
+    "Vänd handflatan nedåt.",
+    "Välj en lätt vikt."
+   ],
+   "steps": [
+    "Låt handleden böjas nedåt långsamt.",
+    "Vänta kort längst ner.",
+    "Lyft handryggen och knip kort."
+   ],
+   "good": "Handleden är böjd längst ner, och handen är i nivå med underarmen eller lite högre högst upp.",
+   "safety": "Om du har ont av tennisarmbåge ska du fråga en fackperson först.",
+   "easier": "Använd ett gummiband.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Greppa stången axelbrett, handflatorna nedåt.",
+    "Håll armbågarna stilla intill kroppen.",
+    "Håll handlederna i linje med underarmarna."
+   ],
+   "steps": [
+    "Håll handlederna raka och curla upp stången framför axlarna.",
+    "Vänta kort.",
+    "Sänk långsamt tills armarna är raka."
+   ],
+   "good": "Armarna är raka längst ner och underarmarna är nästan lodräta högst upp.",
+   "safety": "Om handlederna gör ont, använd en EZ-stång.",
+   "easier": "Gör hammer curls.",
+   "harder": "Sänk vikten på 4 sekunder."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Se till att vägen du ska gå är fri.",
+    "Stå mellan vikterna, håll ryggen rak och lyft dem med benen.",
+    "Håll bröstet uppe och axlarna bakåt."
+   ],
+   "steps": [
+    "Spänn magen och gå med korta, jämna steg.",
+    "Låt inte vikterna gunga.",
+    "Stanna vid din valda sträcka, böj knäna och ställ ner vikterna."
+   ],
+   "good": "Gå på sträcka eller tid: 20-40 meter eller 20-40 sekunder.",
+   "safety": "Ställ ner vikterna när hållningen brister. Tappa dem inte på fötterna.",
+   "easier": "Använd mindre vikt eller kortare sträcka.",
+   "harder": "Bär en vikt i bara ena handen."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Lägg ihop två viktskivor med de släta sidorna utåt.",
+    "Sätt fyra fingrar på ena sidan och tummen på den andra.",
+    "Håll fötterna borta från området under skivorna."
+   ],
+   "steps": [
+    "Nyp ihop skivorna hårt, lyft dem och håll dem vid sidan.",
+    "Stå rakt med axeln bakåt.",
+    "Ställ ner dem innan greppet börjar glida."
+   ],
+   "good": "Håll på tid: 15-30 sekunder.",
+   "safety": "Skivorna kan falla på fötterna, så ha täckta skor.",
+   "easier": "Använd en tjockare skiva.",
+   "harder": "Håll längre eller använd mer vikt."
+  }
+ }
 }

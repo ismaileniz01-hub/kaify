@@ -683,5 +683,1661 @@
    "cue": "Vælg en lettere vægt."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Stil dig på knæ på en måtte og sæt hænderne lidt bredere end skuldrene med fingrene fremad.",
+    "Gå frem med hænderne, til hoved, ryg, hofter og knæ danner én linje.",
+    "Spænd maven og ballerne. Hofterne er strakte, ikke skubbet tilbage."
+   ],
+   "steps": [
+    "Bøj albuerne og sænk brystet mellem hænderne med overarmene cirka 45-60 grader fra kroppen.",
+    "Stop, når brystet er et par centimeter fra gulvet.",
+    "Skub fra mod gulvet og løft bryst og hofter samtidig."
+   ],
+   "good": "Brystet kommer meget tæt på gulvet, og armene er strakte øverst.",
+   "safety": "Hvil på det bløde lige over knæskallerne, ikke på selve knæskallerne.",
+   "easier": "Lav øvelsen stående med hænderne på en væg eller et køkkenbord.",
+   "harder": "Sænk på 3-4 sekunder, eller start med et par almindelige armbøjninger."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Sæt hænderne lidt bredere end skuldrene med fingrene fremad.",
+    "Hold fødderne samlet eller i hoftebredde, og stå på tæerne.",
+    "Spænd maven og ballerne, så hoved, ryg, hofter og hæle danner én linje."
+   ],
+   "steps": [
+    "Bøj albuerne og sænk brystet mellem hænderne med overarmene cirka 45-60 grader fra kroppen.",
+    "Stop, når brystet er et par centimeter fra gulvet.",
+    "Skub fra mod gulvet og løft hele kroppen i ét stykke uden at låse albuerne med et ryk."
+   ],
+   "good": "Brystet kommer meget tæt på gulvet, og armene er strakte øverst.",
+   "safety": "Albuer, der peger lige ud til siderne, belaster skuldrene mere.",
+   "easier": "Sæt hænderne på en bænk, eller lav øvelsen på knæ.",
+   "harder": "Sænk langsommere, eller hæv fødderne."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Sæt hænderne cirka en håndsbredde uden for skuldrene med fingrene fremad.",
+    "Hold fødderne samlet eller i hoftebredde, og stå på tæerne.",
+    "Spænd maven og ballerne, så hoved, ryg, hofter og hæle danner én linje."
+   ],
+   "steps": [
+    "Bøj albuerne og sænk brystet mellem hænderne med overarmene cirka 45-60 grader fra kroppen.",
+    "Stop, når brystet er et par centimeter fra gulvet.",
+    "Skub fra mod gulvet og løft hele kroppen i ét stykke uden at låse albuerne med et ryk."
+   ],
+   "good": "Brystet kommer meget tæt på gulvet, og armene er strakte øverst.",
+   "safety": "Albuer, der peger lige ud til siderne, belaster skuldrene mere.",
+   "easier": "Sæt hænderne på en bænk, eller lav øvelsen på knæ.",
+   "harder": "Sænk langsommere, eller hæv fødderne."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Sæt hænderne under midten af brystet, så tommel- og pegefingre rører hinanden.",
+    "Hold kroppen lige fra hoved til hæle.",
+    "Hvis håndleddene gør ondt, så flyt hænderne et par centimeter fra hinanden."
+   ],
+   "steps": [
+    "Sænk dig med albuerne tæt på kroppen, pegende bagud.",
+    "Stop, når brystet er tæt på hænderne.",
+    "Skub fra mod gulvet og stræk armene."
+   ],
+   "good": "Brystet kommer tæt på hænderne, og armene er strakte øverst.",
+   "safety": "Hvis håndled eller albuer gør ondt, så skift til en armbøjning med hænderne under skuldrene.",
+   "easier": "Lav øvelsen på knæ eller med hænderne på en bænk.",
+   "harder": "Hold bundpositionen i 1-2 sekunder."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Sæt fødderne på en stabil flade, der ikke kan glide, til at begynde med 20-40 cm høj.",
+    "Sæt hænderne lidt bredere end skuldrene.",
+    "Spænd maven og ballerne, og hold nakken lang."
+   ],
+   "steps": [
+    "Sænk dig med overarmene cirka 45 grader fra kroppen.",
+    "Stop, når brystet er tæt på gulvet. Brystet går først, ikke ansigtet.",
+    "Hold kroppen lige og pres op."
+   ],
+   "good": "Brystet er tæt på gulvet nederst, og armene er strakte øverst.",
+   "safety": "Jo højere fødderne er, jo mere belastes skuldrene. Stop, hvis du bliver svimmel.",
+   "easier": "Lav armbøjninger på fladt gulv.",
+   "harder": "Hæv fødderne mere, eller tag en pakket rygsæk på."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Sæt hænderne cirka dobbelt så bredt som skuldrene.",
+    "Drej fingrene lidt udad.",
+    "Start med fødderne bredt fra hinanden, og saml dem, når balancen bliver bedre."
+   ],
+   "steps": [
+    "Flyt vægten over den ene hånd, og bøj den albue for at sænke dig.",
+    "Hold den anden arm strakt; den støtter kun.",
+    "Pres tilbage til midten, og skift så side."
+   ],
+   "good": "Brystet kommer tæt på den arbejdende hånd, mens den anden arm er strakt.",
+   "safety": "Hold den arbejdende overarm mindre end 80 grader fra kroppen for at beskytte skulderen.",
+   "easier": "Lær brede armbøjninger først, eller sæt hænderne på en bænk.",
+   "harder": "Støt kun med fingerspidserne på den strakte arm."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lig på ryggen med bøjede knæ og fødderne fladt på gulvet.",
+    "Få håndvægtene op ved siden af brystet ved hjælp af lårene.",
+    "Træk skulderbladene tilbage og ned."
+   ],
+   "steps": [
+    "Pres håndvægtene op over brystet.",
+    "Sænk dem med overarmene cirka 45 grader fra kroppen.",
+    "Lad bagsiden af overarmene røre gulvet let, vent et halvt sekund, og pres igen."
+   ],
+   "good": "Overarmene rører gulvet nederst, og armene er strakte øverst.",
+   "safety": "Slå ikke albuerne i gulvet. Efter sættet tager du håndvægtene til brystet og ruller om på siden for at komme op.",
+   "easier": "Brug lettere vægt, eller pres med én arm ad gangen.",
+   "harder": "Vent 2 sekunder nederst."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Fra armbøjningsstillingen går du med fødderne mod hænderne og løfter hofterne så højt, du kan.",
+    "Sæt hænderne lidt bredere end skuldrene.",
+    "Læg vægten på hænderne. Bøj knæene lidt, hvis bagsiden af benene føles stram."
+   ],
+   "steps": [
+    "Bøj albuerne og sænk hovedet til et punkt lidt foran hænderne.",
+    "Stop, når hovedet er tæt på gulvet.",
+    "Skub fra mod gulvet, og før hofterne op igen."
+   ],
+   "good": "Hovedet er et par centimeter fra gulvet, og hofterne er højt hele tiden.",
+   "safety": "Læg ikke vægt på nakken. Undgå stillinger med hovedet nedad, hvis du har grøn stær eller ukontrolleret højt blodtryk.",
+   "easier": "Sæt hænderne på en bænk, eller flyt fødderne længere væk.",
+   "harder": "Sæt fødderne på en stol."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lig på maven med fodsålerne mod en væg.",
+    "Sæt hænderne ved siden af skuldrene.",
+    "Sørg for fri plads foran dig og til begge sider."
+   ],
+   "steps": [
+    "Pres op i armbøjningsstilling, og sæt så den ene fod på væggen.",
+    "Tag små skridt: Fødderne går op, mens hænderne går mod væggen.",
+    "Stop dér, hvor du stadig kan holde ryggen lige, og gå så ned med de samme små skridt."
+   ],
+   "good": "Det højeste punkt, du kan nå uden at miste kontrollen.",
+   "safety": "Dette er en øvelse med hovedet nedad. Lav den ikke, hvis du har ukontrolleret blodtryk, grøn stær, svimmelhed eller ondt i skuldrene.",
+   "easier": "Stop, når kroppen er i en vinkel på 45 grader.",
+   "harder": "Gå tættere på, til brystet er 5-10 cm fra væggen, og hold stillingen."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Sæt underarmene på gulvet med albuerne i skulderbredde.",
+    "Løft hofterne, så kroppen danner et omvendt V.",
+    "Slap af i nakken."
+   ],
+   "steps": [
+    "Før kroppen frem, til skuldrene kommer forbi albuerne.",
+    "Stop, når hagen er tæt på hænderne.",
+    "Pres underarmene ned i gulvet, og før hofterne tilbage og op."
+   ],
+   "good": "Forrest er skuldrene forbi albuerne; bagest er kroppen lang.",
+   "safety": "Hvis skuldrene gør ondt, så gå ikke så langt frem.",
+   "easier": "Lav korte glid frem og tilbage i planke på underarmene.",
+   "harder": "Flyt fødderne tættere på hænderne."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stå rank med let bøjede knæ.",
+    "Hold håndvægtene ved siden af lårene med let bøjede albuer.",
+    "Spænd maven, og hold skuldrene væk fra ørerne."
+   ],
+   "steps": [
+    "Løft armene ud til siderne, men cirka 30 grader foran kroppen.",
+    "Lad albuerne føre; hænderne er i samme højde eller lidt lavere.",
+    "Stop i skulderhøjde, og sænk langsomt."
+   ],
+   "good": "Armene er omtrent vandrette øverst.",
+   "safety": "Drej ikke tommelfingrene mod gulvet øverst. Hvis det gør ondt, så stop lavere.",
+   "easier": "Brug én arm, og hold fast i noget med den anden hånd.",
+   "harder": "Vent 1 sekund øverst."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stå rank med fødderne i hoftebredde.",
+    "Hold håndvægtene foran lårene.",
+    "Spænd maven, og bøj albuerne let."
+   ],
+   "steps": [
+    "Løft den ene arm frem, som om du rækker ud efter væggen foran dig.",
+    "Vent kort i skulderhøjde.",
+    "Sænk langsomt, og skift så arm."
+   ],
+   "good": "Armen er vandret øverst.",
+   "safety": "Hvis det kniber i skulderen, så drej håndfladen indad og stop lavere.",
+   "easier": "Bøj albuen lidt mere, eller brug lettere vægt.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "home.superman": {
+   "setup": [
+    "Lig på maven med armene strakt frem og håndfladerne mod hinanden.",
+    "Hold panden tæt på gulvet og nakken lang.",
+    "Spænd maven let."
+   ],
+   "steps": [
+    "Løft arme og ben et par centimeter samtidig.",
+    "Spænd ballerne, og hold i 1-3 sekunder.",
+    "Sænk langsomt."
+   ],
+   "good": "Den øverste del af brystet og lårene løfter sig lidt fra gulvet. Højden er ikke målet.",
+   "safety": "Stop, hvis rygsmerterne bliver værre. Lig ikke på maven under graviditet.",
+   "easier": "Hold armene langs siden, eller løft den ene arm og det modsatte ben.",
+   "harder": "Hold først armene ud til siderne og senere strakt frem."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lig på maven med panden tæt på gulvet.",
+    "Stræk armene frem.",
+    "Træk skulderbladene let tilbage og ned."
+   ],
+   "steps": [
+    "Løft hænderne et par centimeter fra gulvet.",
+    "Hold armene strakte, og tegn en stor bue, til hænderne når hofterne.",
+    "Gå samme vej tilbage uden at røre gulvet."
+   ],
+   "good": "Hænderne er foran hovedet i den ene ende og ved siden af hofterne i den anden.",
+   "safety": "Hvis det driller i skulderen, så gør buen mindre.",
+   "easier": "Hvil panden på et håndklæde, og rør gulvet efter hver halve bue.",
+   "harder": "Hold en lille vandflaske i hver hånd."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Tjek, at dørkarmen er solid og tør.",
+    "Hold fast i begge sider af karmen i brysthøjde, og sæt fødderne tæt på den.",
+    "Læn dig tilbage, til armene er strakte og kroppen i én linje."
+   ],
+   "steps": [
+    "Træk først skulderbladene sammen.",
+    "Træk albuerne tilbage, og før brystet hen til karmen.",
+    "Vent et sekund, og læn dig så langsomt tilbage, til armene er strakte."
+   ],
+   "good": "Brystet kommer tæt på karmen; bagest er armene strakte.",
+   "safety": "Brug ikke en løs karm, en glasdør eller et glat gulv.",
+   "easier": "Stå mere oprejst.",
+   "harder": "Flyt fødderne frem, eller træk med én arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Sæt en stang i taljehøjde, og tjek, at den ikke kan flytte sig.",
+    "Lig under den, og tag fat lidt bredere end skuldrene.",
+    "Sæt hælene i gulvet, spænd ballerne, og gør kroppen lige."
+   ],
+   "steps": [
+    "Start med at trække skulderbladene tilbage.",
+    "Træk den nederste del af brystet op til stangen med overarmene cirka 45 grader fra kroppen.",
+    "Vent kort øverst, og sænk så, til armene er strakte."
+   ],
+   "good": "Brystet rører stangen eller kommer meget tæt på den.",
+   "safety": "Hvis du bruger et bord derhjemme, så sørg for, at det ikke kan vælte.",
+   "easier": "Sæt stangen højere, eller bøj knæene.",
+   "harder": "Sæt fødderne på en bænk."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lig på maven med armene strakt frem.",
+    "Træk maven let ind.",
+    "Hold panden tæt på gulvet."
+   ],
+   "steps": [
+    "Løft brystet et par centimeter.",
+    "Før armene ud til siderne og ned til hofterne.",
+    "Bøj albuerne, hold hænderne tæt på kroppen, og ræk frem igen."
+   ],
+   "good": "Armene er helt strakte foran og når hofterne bagtil.",
+   "safety": "Hvis skuldre eller ryg gør ondt, så lad brystet blive på gulvet.",
+   "easier": "Bevæg én arm ad gangen.",
+   "harder": "Hold hver yderstilling i 2 sekunder."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Sæt fødderne cirka i skulderbredde med tæerne let udad.",
+    "Stræk armene frem foran dig for balancens skyld.",
+    "Spænd maven, og kig fremad."
+   ],
+   "steps": [
+    "Bøj hofter og knæ samtidig, og sæt dig ned mellem fødderne. Knæene følger tæernes retning.",
+    "Gå så langt ned, som hælene bliver på gulvet og ryggen er lige.",
+    "Skub fra mod gulvet med hele foden. Bryst og hofter løfter sig samtidig."
+   ],
+   "good": "Lårene er næsten vandrette, eller så dybt du kan uden at løfte hælene eller runde lænden.",
+   "safety": "Hvis knæene gør ondt, så gå ikke så dybt, og bevæg dig langsommere.",
+   "easier": "Sæt dig ned på en stol, og rejs dig igen.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Læn ryggen mod en væg med fødderne cirka en halv meter foran den.",
+    "Sæt fødderne i hoftebredde.",
+    "Hold ryg og hoved mod væggen."
+   ],
+   "steps": [
+    "Glid ned ad væggen.",
+    "Stop, når knæene er i cirka 90 grader, lige over anklerne.",
+    "Hold hælene nede og hænderne væk fra lårene, og hold stillingen."
+   ],
+   "good": "Lårene er vandrette. Start med 20-30 sekunder.",
+   "safety": "Når du holder vejret, stiger blodtrykket, så bliv ved med at trække vejret. Hvis knæene gør ondt, så bliv højere oppe.",
+   "easier": "Hold en højere stilling med knæene i 110-120 grader.",
+   "harder": "Hold længere, eller læg en vægt på lårene."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stå med fødderne mellem hofte- og skulderbredde.",
+    "Hav sko på, og brug et gulv, der ikke er glat.",
+    "Hold brystet oppe og maven spændt."
+   ],
+   "steps": [
+    "Skub hofterne tilbage, og gå ned i en halv squat eller lidt dybere.",
+    "Hop ved at strække hofter, knæ og ankler samtidig.",
+    "Land blødt på midten af fødderne, bøj knæene, og skub hofterne tilbage for at dæmpe landingen."
+   ],
+   "good": "Hver landing er stille og i balance, og begge fødder rammer gulvet samtidig.",
+   "safety": "Stop sættet, når landingerne bliver dårligere. Ved ondt i knæ eller ankler eller under graviditet laver du squat uden hop.",
+   "easier": "Kom hurtigt op uden at hoppe.",
+   "harder": "Hop højere, men kun så længe landingerne er rene."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stå med fødderne i hoftebredde.",
+    "Hold brystet oppe og hofterne fremad.",
+    "Hold let fast i noget, hvis du har brug for det."
+   ],
+   "steps": [
+    "Træd et skridt tilbage med den ene fod, let på kryds bag dig, uden at dreje hofterne.",
+    "Hold det meste af vægten på den forreste fod, og sænk dig lige ned.",
+    "Pres fra med den forreste hæl for at komme tilbage."
+   ],
+   "good": "Det forreste lår er næsten vandret, og det bageste knæ er tæt på gulvet.",
+   "safety": "Hvis knæ eller hofte gør ondt, er en almindelig lunge bagud et bedre valg.",
+   "easier": "Kryds mindre, og gå ikke så langt ned.",
+   "harder": "Hold håndvægte."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stå med fødderne i hoftebredde og tæerne lige frem.",
+    "Hold brystet oppe.",
+    "Hav god plads til siderne."
+   ],
+   "steps": [
+    "Tag et bredt skridt til den ene side.",
+    "Skub hofterne tilbage, og bøj det knæ, mens det andet ben er strakt.",
+    "Skub fra med den fod, du trådte ud på, og gå tilbage til midten."
+   ],
+   "good": "Skinnebenet på det arbejdende ben er næsten lodret, og begge hæle er på gulvet.",
+   "safety": "Hvis det trækker på indersiden af låret, så tag et mindre skridt.",
+   "easier": "Gå ikke så langt ned, eller hold fast i noget.",
+   "harder": "Hold en vægt foran brystet."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lig på ryggen med bøjede knæ.",
+    "Sæt fødderne i hoftebredde med hælene tæt på ballerne.",
+    "Spænd maven let, og før lænden tæt på gulvet."
+   ],
+   "steps": [
+    "Pres gennem hælene, og løft hofterne.",
+    "Stop, når skuldre, hofter og knæ danner én linje.",
+    "Spænd ballerne i 1-2 sekunder, og sænk langsomt."
+   ],
+   "good": "Skuldre, hofter og knæ er i én linje. Går du højere, belaster du kun lænden.",
+   "safety": "Hvis du får krampe på bagsiden af lårene, så flyt hælene lidt tættere på ballerne.",
+   "easier": "Gør bevægelsen kortere.",
+   "harder": "Brug ét ben, eller læg en vægt på hofterne."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sæt dig på kanten af en solid bænk, der ikke kan glide, med hænderne ved siden af hofterne.",
+    "Bøj knæene, sæt fødderne fladt på gulvet, og før hofterne lige foran bænken.",
+    "Hold skuldrene væk fra ørerne."
+   ],
+   "steps": [
+    "Bøj albuerne bagud, og sænk ryggen tæt på bænken.",
+    "Stop ved en albuevinkel på højst 90 grader, før det strækker i skuldrene.",
+    "Pres ned med hænderne, og stræk armene."
+   ],
+   "good": "Albuerne bøjer højst til 90 grader. En strækkende følelse i skulderen er grænsen.",
+   "safety": "Denne øvelse fører skulderen helt ud i yderstillingen. Lav den ikke, hvis du har ondt i skulderen eller nogensinde har haft den af led; diamantarmbøjninger er det mere sikre valg.",
+   "easier": "Lav diamantarmbøjninger på knæ.",
+   "harder": "Gå ikke dybere. Gå videre til diamantarmbøjninger eller dips i barre."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Skub en stol op mod en væg, så den ikke kan glide.",
+    "Sæt hænderne på sædets kant i skulderbredde.",
+    "Træd tilbage med fødderne, og gør kroppen lige."
+   ],
+   "steps": [
+    "Sænk dig med albuerne tæt på kroppen.",
+    "Stop, når brystet er tæt på stolen.",
+    "Skub fra, og stræk armene."
+   ],
+   "good": "Brystet er meget tæt på sædet.",
+   "safety": "Brug ikke en stol, der har hjul, kan klappes sammen eller er meget let.",
+   "easier": "Brug en højere flade, for eksempel et køkkenbord eller en væg.",
+   "harder": "Brug en lavere flade eller gulvet."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stå rank, og hold håndvægtene langs siden.",
+    "Hold albuerne ind til kroppen.",
+    "Hold håndleddene lige og maven spændt."
+   ],
+   "steps": [
+    "Hold albuerne i ro, og curl håndvægtene op, mens du drejer håndfladerne opad.",
+    "Spænd kort, når underarmene er næsten lodrette.",
+    "Sænk langsomt, til armene er strakte."
+   ],
+   "good": "Armene er strakte nederst, og håndvægtene er foran skuldrene øverst.",
+   "safety": "Hvis håndleddene gør ondt, så hold håndfladerne mod hinanden.",
+   "easier": "Lav øvelsen siddende eller med én arm ad gangen.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stå rank med håndfladerne mod kroppen.",
+    "Hold albuerne ind til kroppen.",
+    "Hold skuldrene nede og tilbage."
+   ],
+   "steps": [
+    "Løft håndvægtene op foran skuldrene uden at dreje håndfladerne.",
+    "Vent kort.",
+    "Sænk langsomt, til armene er strakte."
+   ],
+   "good": "Armene er strakte nederst, og håndvægtene er foran skuldrene øverst.",
+   "easier": "Brug én arm ad gangen.",
+   "harder": "Vent 1 sekund øverst."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lig på ryggen, og pres lænden ned i gulvet.",
+    "Løft knæene til 90 grader.",
+    "Sæt fingerspidserne ved siden af hovedet uden at trække i det."
+   ],
+   "steps": [
+    "Før det ene knæ mod brystet, mens det andet ben strækkes.",
+    "Drej overkroppen, og før den modsatte skulder mod knæet.",
+    "Vent 1 sekund, og skift side langsomt."
+   ],
+   "good": "Skulderbladet løfter sig fra gulvet, og det andet ben er strakt.",
+   "safety": "Hvis lænden løfter sig fra gulvet, så stræk benet højere oppe.",
+   "easier": "Rør gulvet med tæerne mellem gentagelserne.",
+   "harder": "Stræk benet tættere på gulvet."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lig på ryggen med armene langs siden.",
+    "Pres lænden ned i gulvet.",
+    "Hold benene samlet, og bøj knæene let."
+   ],
+   "steps": [
+    "Løft benene, til de peger lige op.",
+    "Sænk dem langsomt, mens lænden bliver på gulvet.",
+    "Stop, før lænden begynder at løfte sig, og løft så benene igen."
+   ],
+   "good": "Det laveste punkt er lige før, lænden løfter sig. Benene behøver ikke røre gulvet.",
+   "safety": "Ved ondt i ryggen laver du øvelsen med bøjede knæ.",
+   "easier": "Bøj knæene til 90 grader, eller brug ét ben ad gangen.",
+   "harder": "Sænk længere, og vent 1 sekund nederst."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lig på ryggen, og pres lænden ned i gulvet.",
+    "Læg hænderne langs siden.",
+    "Løft begge ben 15-30 cm fra gulvet."
+   ],
+   "steps": [
+    "Hold benene strakte, og lav små spark, ét ben ad gangen.",
+    "Hold lænden på gulvet under hvert spark.",
+    "Når den begynder at løfte sig, så hæv benene eller stop sættet."
+   ],
+   "good": "Arbejd på tid eller et antal spark. Sættet slutter, når lænden løfter sig.",
+   "safety": "Ved ondt i ryggen holder du benene højere.",
+   "easier": "Bøj knæene, eller hæv benene til 45 grader.",
+   "harder": "Hold benene tættere på gulvet."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Gå i armbøjningsstilling med skuldrene over håndleddene.",
+    "Spænd maven, og hold hofterne på højde med skuldrene.",
+    "Pres gulvet væk med hænderne."
+   ],
+   "steps": [
+    "Træk det ene knæ mod brystet.",
+    "Skift ben, og træk det andet knæ ind.",
+    "Sæt kun farten op, så længe hofterne er i ro."
+   ],
+   "good": "Knæet kommer ind under brystet, og hofterne bliver i samme højde.",
+   "safety": "Hvis håndleddene gør ondt, så sæt hænderne på en bænk.",
+   "easier": "Tag langsomme skridt, eller hæv hænderne.",
+   "harder": "Træk knæet mod den modsatte albue."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Gå i armbøjningsstilling eller planke på underarmene.",
+    "Hold skuldrene over hænderne eller albuerne.",
+    "Saml fødderne, og spænd maven og ballerne."
+   ],
+   "steps": [
+    "Hop fødderne fra hinanden, lidt bredere end skuldrene.",
+    "Hop dem blødt sammen igen.",
+    "Hold hofter og skuldre i ro."
+   ],
+   "good": "Fødderne åbner og lukker, mens hofterne er i ro.",
+   "safety": "For at undgå stødet fra hoppene træder du ud med én fod ad gangen.",
+   "easier": "Træd ud og ind i stedet for at hoppe.",
+   "harder": "Lav øvelsen i planke på underarmene."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lig på bænken med øjnene under stangen og fødderne solidt på gulvet.",
+    "Hold stangen lidt bredere end skuldrene med tommelfingrene rundt om den. Nederst skal underarmene være lodrette.",
+    "Træk skulderbladene tilbage og ned, og hold hofterne på bænken."
+   ],
+   "steps": [
+    "Løft stangen ud af stativet, og hold den over skuldrene.",
+    "Sænk den til den nederste del af brystet med overarmene cirka 45-70 grader fra kroppen.",
+    "Rør brystet let, og pres op og lidt tilbage uden at lade stangen hoppe."
+   ],
+   "good": "Stangen rører brystet let, og armene er strakte øverst.",
+   "safety": "Sæt sikkerhedsstængerne i brysthøjde, eller træn med en makker. Hvis skuldrene gør ondt, så brug et smallere greb.",
+   "easier": "Brug håndvægte eller brystpresmaskinen.",
+   "harder": "Vent 1 sekund på brystet."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sæt dig for enden af en flad bænk med håndvægtene på knæene.",
+    "Læg dig tilbage, og brug knæene til at hjælpe håndvægtene op.",
+    "Træk skulderbladene tilbage og ned, og hold hofterne på bænken."
+   ],
+   "steps": [
+    "Pres håndvægtene op over brystet.",
+    "Sænk dem ved siden af brystet med overarmene cirka 45 grader fra kroppen og underarmene lodrette.",
+    "Stop, når du mærker et stræk i brystet, og pres så."
+   ],
+   "good": "Håndvægtene er på højde med brystet nederst, og armene er strakte øverst.",
+   "safety": "Efter sættet tager du håndvægtene til knæene og sætter dig op. Slip dem ikke ud til siderne.",
+   "easier": "Brug lettere vægt eller én arm ad gangen.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Indstil bænken til 30-45 grader.",
+    "Hold stangen lidt bredere end skuldrene, og pres skulderbladene mod bænken.",
+    "Hold fødderne på gulvet og hofterne på bænken."
+   ],
+   "steps": [
+    "Før stangen op over den øverste del af brystet.",
+    "Sænk den til lige under kravebenene med lodrette underarme.",
+    "Pres den op ad samme bane."
+   ],
+   "good": "Stangen rører den øverste del af brystet eller kommer meget tæt på.",
+   "safety": "Brug sikkerhedsstænger, eller træn med en makker.",
+   "easier": "Brug håndvægte eller en lavere bænkvinkel.",
+   "harder": "Vent 1 sekund nederst."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Indstil bænken til 30-45 grader.",
+    "Hvil håndvægtene på knæene, og brug knæene til at hjælpe dem op, når du læner dig tilbage.",
+    "Træk skulderbladene tilbage og ned."
+   ],
+   "steps": [
+    "Pres håndvægtene op over den øverste del af brystet.",
+    "Sænk dem ved siden af brystet med overarmene cirka 45 grader fra kroppen og underarmene lodrette.",
+    "Stop, når du mærker et stræk i brystet, og pres så."
+   ],
+   "good": "Håndvægtene er på højde med den øverste del af brystet, og du mærker et stræk dér.",
+   "safety": "Efter sættet tager du håndvægtene til knæene og sætter dig op. Slip dem ikke ud til siderne.",
+   "easier": "Brug lettere vægt eller én arm ad gangen.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Lås benene godt fast under puderne.",
+    "Hold stangen lidt bredere end skuldrene, og træk skulderbladene tilbage.",
+    "Tag stangen ud af stativet med hjælp fra en makker."
+   ],
+   "steps": [
+    "Sænk stangen kontrolleret til den nederste del af brystet.",
+    "Stop, når den rører brystet let.",
+    "Pres den op, til den er over skuldrene."
+   ],
+   "good": "Stangen rører den nederste del af brystet.",
+   "safety": "Hvis du taber stangen, ruller den mod halsen, så lav aldrig denne øvelse uden en makker. Undgå stillinger med hovedet nedad ved højt blodtryk eller grøn stær.",
+   "easier": "Brug håndvægte eller brystpresmaskinen.",
+   "harder": "Sænk stangen på 3-4 sekunder."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lig på ryggen med fødderne på gulvet og skulderbladene presset mod bænken.",
+    "Hold lette håndvægte over brystet med håndfladerne mod hinanden.",
+    "Bøj albuerne let, og behold den vinkel."
+   ],
+   "steps": [
+    "Åbn armene ud til siderne i en stor bue.",
+    "Stop, når hænderne er på højde med brystet.",
+    "Før dem tilbage ad samme bue, som om du krammer et træ."
+   ],
+   "good": "Nederst er hænderne på højde med brystet eller skuldrene. Gå ikke længere ned.",
+   "safety": "Brug aldrig tung vægt her. Hvis du mærker et skarpt stræk i skulderen, så gør bevægelsen kortere.",
+   "easier": "Brug pec deck-maskinen eller kabler.",
+   "harder": "Vent 1 sekund nederst."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Sæt trisserne i skulderhøjde eller lidt over.",
+    "Tag et skridt frem med den ene fod forrest, og læn dig let fremad.",
+    "Hold brystet oppe og albuerne let bøjede."
+   ],
+   "steps": [
+    "Før hænderne sammen foran dig i en stor bue.",
+    "Spænd brystet i 1 sekund.",
+    "Åbn langsomt, til armene er på højde med skuldrene."
+   ],
+   "good": "Hænderne mødes foran; bagtil er armene på højde med skuldrene.",
+   "safety": "Hvis kablerne trækker dig bagud, er vægten for tung.",
+   "easier": "Brug lettere vægt, eller sæt dig ned.",
+   "harder": "Hold i 2 sekunder forrest."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Sæt trisserne højt til det nederste bryst, i skulderhøjde til det midterste bryst eller lavt til det øverste bryst.",
+    "Stå i midten, tag et skridt frem, og læn dig let frem fra hofterne.",
+    "Hold skuldrene nede og albuerne let bøjede."
+   ],
+   "steps": [
+    "Før hænderne sammen foran kroppen.",
+    "Hvis det føles behageligt, så kryds håndleddene lidt, og spænd brystet.",
+    "Åbn langsomt, til armene er på højde med kroppen."
+   ],
+   "good": "Hænderne mødes eller krydser let foran.",
+   "safety": "Hvis forsiden af skulderen gør ondt, så kryds ikke hænderne.",
+   "easier": "Brug én arm ad gangen.",
+   "harder": "Hold den krydsede stilling i 2 sekunder."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Indstil sædet, så håndtagene er på højde med midten af brystet.",
+    "Pres ryg og skulderblade mod puden, og sæt fødderne på gulvet.",
+    "Hold håndleddene på linje med underarmene."
+   ],
+   "steps": [
+    "Pres håndtagene fremad.",
+    "Vent kort, når armene er strakte, uden at låse albuerne med et ryk.",
+    "Gå langsomt tilbage, til du mærker et stræk i brystet. Lad ikke vægtene hamre ned."
+   ],
+   "good": "Bagtil er håndtagene tæt på brystet; foran er armene strakte.",
+   "safety": "Hvis håndtagene starter langt bag brystet, så flyt startpositionen frem.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Pres med én arm, eller gå tilbage på 4 sekunder."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Indstil sædet, så hænderne er mellem bryst- og skulderhøjde.",
+    "Pres ryggen mod puden.",
+    "Bøj albuerne let, og behold den vinkel."
+   ],
+   "steps": [
+    "Før maskinens arme sammen foran dig.",
+    "Spænd brystet i 1 sekund.",
+    "Åbn langsomt, til du mærker et behageligt stræk i brystet."
+   ],
+   "good": "Håndtagene mødes foran; bagtil går armene kun lidt forbi kroppen.",
+   "safety": "Vælg en startposition, der ikke tvinger skuldrene tilbage.",
+   "easier": "Åbn ikke så langt.",
+   "harder": "Hold i 2 sekunder forrest."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stå med fødderne i hoftebredde og stangen over midten af fødderne.",
+    "Bøj i hofterne, og tag fat i stangen lige uden for benene.",
+    "Lad skinnebenene røre stangen, løft brystet, og gør ryggen lige. Skuldrene er lidt foran stangen."
+   ],
+   "steps": [
+    "Tag en dyb indånding, spænd maven, og stram armene op mod stangen.",
+    "Pres gulvet væk med fødderne. Bryst og hofter løfter sig samtidig, og stangen er tæt på benene.",
+    "Slut med at stå helt rank, skub så hofterne tilbage, og sænk stangen samme vej."
+   ],
+   "good": "Øverst står du rank med strakte hofter og knæ uden at læne dig tilbage.",
+   "safety": "Stop sættet, hvis ryggen begynder at runde. Ved diskusprolaps eller aktuelle rygsmerter skal du tale med en fagperson først. Hvis du holder stangen med den ene håndflade opad og den anden nedad, kan det belaste bicepssenen i armen med håndfladen opad.",
+   "easier": "Sæt stangen på klodser, eller brug en trap bar.",
+   "harder": "Øg vægten i små skridt."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Hold stangen lidt bredere end skuldrene med håndfladerne væk fra dig.",
+    "Hæng med strakte arme, og spænd maven.",
+    "Træk først skuldrene ned, væk fra ørerne."
+   ],
+   "steps": [
+    "Træk albuerne ned mod ribbenene for at løfte dig.",
+    "Vent kort, når hagen når stangen.",
+    "Sænk dig på 2-3 sekunder, til armene er strakte."
+   ],
+   "good": "Hagen er på højde med stangen øverst, og armene er strakte nederst.",
+   "safety": "Hop ikke ned fra stangen; brug et trin.",
+   "easier": "Brug en træningselastik, en maskine med hjælp eller kun den langsomme vej ned.",
+   "harder": "Hæng en vægt i taljen."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Vælg hjælpen på maskinen. Mere vægt på stakken betyder mere hjælp.",
+    "Hold håndtagene lidt bredere end skuldrene, og sæt knæene på puden, ét ad gangen.",
+    "Hæng med strakte arme, og spænd maven."
+   ],
+   "steps": [
+    "Træk albuerne ned mod ribbenene for at løfte dig.",
+    "Vent kort, når hagen når stangen.",
+    "Sænk dig på 2-3 sekunder, til armene er strakte."
+   ],
+   "good": "Hagen er på højde med stangen øverst, og armene er strakte nederst.",
+   "safety": "Træd af med ét knæ ad gangen, og hold fast, til foden er på trinnet. Puden springer op.",
+   "easier": "Indstil mere hjælp, eller brug en tykkere træningselastik.",
+   "harder": "Indstil lidt mindre hjælp hver eller hver anden uge."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Indstil puden, så den holder lårene godt fast.",
+    "Hold stangen lidt bredere end skuldrene.",
+    "Hold brystet oppe, og læn dig højst 20-30 grader tilbage."
+   ],
+   "steps": [
+    "Træk først skuldrene ned.",
+    "Træk albuerne ned og ind mod kroppen, og før stangen til den øverste del af brystet.",
+    "Stop, når albuerne begynder at gå bagud i stedet for ned, og lad så stangen gå langsomt op."
+   ],
+   "good": "Stangen kommer tæt på den øverste del af brystet, og armene er strakte øverst.",
+   "safety": "Træk ikke stangen om bag nakken. Det har ingen dokumenteret fordel og belaster skuldre og nakke.",
+   "easier": "Brug et smallere greb eller et med håndfladerne mod hinanden.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Hold stangen lidt bredere end skuldrene.",
+    "Bøj knæene let, og skub hofterne tilbage, til overkroppen er mellem 45 grader og næsten vandret.",
+    "Hold ryggen lige, og lad armene hænge."
+   ],
+   "steps": [
+    "Træk albuerne tilbage, og før stangen mod navlen.",
+    "Klem skulderbladene sammen i 1 sekund.",
+    "Sænk stangen langsomt uden at ændre overkroppens vinkel."
+   ],
+   "good": "Stangen kommer tæt på navlen, og armene er strakte nederst.",
+   "safety": "Når lænden bliver træt, begynder overkroppen at rejse sig. Stop sættet dér.",
+   "easier": "Lav roning med bryststøtte eller enarmsroning med håndvægt.",
+   "harder": "Start hver gentagelse med stangen på gulvet."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Hold en bred stang lidt bredere end skuldrene.",
+    "Sid rank med let bøjede knæ.",
+    "Løft brystet, og træk skuldrene ned."
+   ],
+   "steps": [
+    "Træk albuerne ud og tilbage, og før stangen til den nederste del af brystet.",
+    "Klem skulderbladene sammen i 1 sekund.",
+    "Slip langsomt frem, til armene er strakte, uden at runde ryggen."
+   ],
+   "good": "Albuerne er på højde med kroppen eller lidt bag den.",
+   "easier": "Brug en maskine med bryststøtte.",
+   "harder": "Hold i 2 sekunder bagest."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Sæt fødderne på pladen, og bøj knæene let.",
+    "Tag håndtaget, og sid rank.",
+    "Løft brystet, og spænd maven."
+   ],
+   "steps": [
+    "Træk først skulderbladene tilbage.",
+    "Træk håndtaget til navlen med albuerne tæt på kroppen.",
+    "Spænd i 1 sekund, og slip langsomt frem, til armene er strakte."
+   ],
+   "good": "Albuerne er lidt bag kroppen; foran er armene strakte.",
+   "safety": "Rund ikke ryggen, når du tager vægten op eller sætter den ned.",
+   "easier": "Lav roning med bryststøtte.",
+   "harder": "Gå tilbage på 4 sekunder."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Indstil puden, så overkanten er ved den øverste del af brystet.",
+    "Sæt fødderne solidt i gulvet, og læn brystet mod puden.",
+    "Stræk armene, og tag håndtagene."
+   ],
+   "steps": [
+    "Træk albuerne tilbage, og før vægten mod kroppen.",
+    "Klem skulderbladene sammen i 1 sekund.",
+    "Sænk langsomt, til armene er strakte."
+   ],
+   "good": "Albuerne kommer forbi kroppen øverst, og armene er strakte nederst.",
+   "safety": "Uden bryststøtte holder du ryggen lige og stopper, når den bliver træt.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Hold i 2 sekunder øverst."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Sæt den ene hånd på bænken under skulderen og det ene knæ under hoften.",
+    "Gør ryggen lige, og hold nakken lang.",
+    "Tag håndvægten med den anden hånd, og stræk armen."
+   ],
+   "steps": [
+    "Træk albuen tilbage mod hoften.",
+    "Vent kort på det højeste punkt, du kan nå uden at dreje kroppen.",
+    "Sænk langsomt, til armen er strakt, uden at lade skulderen falde ned."
+   ],
+   "good": "Albuen kommer forbi kroppen øverst, og armen er strakt nederst.",
+   "safety": "Tag ikke håndvægten op fra gulvet med rund ryg; bøj knæene.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Hold strækket i 1 sekund nederst."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Sæt trissen øverst, og fastgør en lige stang eller et reb.",
+    "Tag et eller to skridt tilbage, læn dig frem fra hofterne, og bøj knæene let.",
+    "Stræk armene med let bøjede albuer, og behold den vinkel."
+   ],
+   "steps": [
+    "Før stangen ned til lårene i en stor bue.",
+    "Spænd musklerne i siden af ryggen i 1 sekund.",
+    "Lad den gå langsomt op, til armene er på højde med hovedet."
+   ],
+   "good": "Hænderne er ved lårene nederst og på højde med ørerne øverst.",
+   "easier": "Stå mere oprejst, og lav en kortere bevægelse.",
+   "harder": "Hold strækket i 1 sekund øverst."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Sæt stangen i stativet på højde med det øverste bryst, og hold den lidt bredere end skuldrene.",
+    "Hvil stangen på det øverste bryst med albuerne lidt foran den.",
+    "Spænd ballerne og maven."
+   ],
+   "steps": [
+    "Før hovedet lidt tilbage, og pres stangen lige op, tæt på ansigtet.",
+    "Når stangen er forbi panden, fører du hovedet frem mellem armene.",
+    "Vent kort øverst, og sænk stangen samme vej til det øverste bryst."
+   ],
+   "good": "Øverst er stang, skuldre, hofter og midten af fødderne på én linje.",
+   "safety": "Hvis du ikke kan løfte armene over hovedet uden at svaje i ryggen, så start siddende eller med håndvægte.",
+   "easier": "Lav siddende skulderpres med håndvægte.",
+   "harder": "Vent 1 sekund nederst."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Indstil bænken til 75-85 grader.",
+    "Pres hofter og ryg mod puden, og sæt fødderne på gulvet.",
+    "Få håndvægtene op i skulderhøjde med albuerne lidt foran kroppen."
+   ],
+   "steps": [
+    "Pres håndvægtene op og lidt indad.",
+    "Vent kort, når armene er strakte, uden at slå håndvægtene sammen.",
+    "Sænk langsomt, til håndvægtene er mellem øre- og skulderhøjde."
+   ],
+   "good": "Håndvægtene er mellem øre- og skulderhøjde nederst, og armene er strakte øverst.",
+   "safety": "Brug knæene til at hjælpe håndvægtene op i startpositionen.",
+   "easier": "Brug én arm ad gangen eller en maskine.",
+   "harder": "Vent 1 sekund nederst."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Læn dig frem fra hofterne, til overkroppen er næsten vandret, eller læn brystet mod en skråbænk.",
+    "Hold lette håndvægte med håndfladerne mod hinanden.",
+    "Bøj albuerne let, og behold den vinkel."
+   ],
+   "steps": [
+    "Åbn armene ud til siderne i skulderhøjde.",
+    "Hold hænderne på linje med ørerne; træk ikke mod hofterne.",
+    "Vent kort, og sænk langsomt."
+   ],
+   "good": "Armene er på højde med kroppen.",
+   "safety": "Hvis lænden bliver træt, så brug varianten med bænk.",
+   "easier": "Læn brystet mod en bænk indstillet til 45 grader.",
+   "harder": "Hold i 2 sekunder øverst."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sæt dig på en bænk med lodret ryglæn.",
+    "Hold håndvægtene i hagehøjde med håndfladerne mod dig.",
+    "Spænd maven, og pres ryggen mod puden."
+   ],
+   "steps": [
+    "Åbn albuerne ud til siderne, og drej håndfladerne fremad.",
+    "Pres op, mens du gør drejningen færdig.",
+    "Sænk samme vej, mens du drejer tilbage."
+   ],
+   "good": "Håndfladerne vender mod dig nederst og fremad øverst.",
+   "safety": "Hvis skuldrene gør ondt, så lav skulderpres med håndvægte uden at dreje.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Sæt trissen i øjenhøjde, og fastgør et reb.",
+    "Hold i rebets ender med tommelfingrene mod dig.",
+    "Tag et eller to skridt tilbage, og stå rank."
+   ],
+   "steps": [
+    "Træk rebet mod ansigtet med albuerne højt og bredt.",
+    "Før til sidst hænderne fra hinanden ved siden af ørerne, og drej tommelfingrene bagud.",
+    "Vent 1-2 sekunder, og slip langsomt, til armene er strakte."
+   ],
+   "good": "Hænderne er ved siden af ørerne, og albuerne er i skulderhøjde.",
+   "safety": "Det er ikke en tung øvelse; målet er kontrol.",
+   "easier": "Brug en træningselastik.",
+   "harder": "Hold i 3 sekunder til sidst."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Hold stangen bredere end skuldrene.",
+    "Stå rank med skuldrene tilbage.",
+    "Hvis du nogensinde har haft problemer med skuldrene, så spring øvelsen over og lav sideløft."
+   ],
+   "steps": [
+    "Åbn albuerne ud til siderne, og løft stangen tæt på kroppen.",
+    "Stop før eller når albuerne når skulderhøjde.",
+    "Sænk langsomt."
+   ],
+   "good": "Stangen er ved midten af brystet, og albuerne er ikke højere end skuldrene.",
+   "safety": "Bevægelsen kan klemme i skulderen, og eksperter er uenige om den. Lav den ikke, hvis skuldrene gør ondt.",
+   "easier": "Brug håndvægte, eller lav sideløft i stedet.",
+   "harder": "Lav flere gentagelser i stedet for at øge vægten."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Hold stangen i skulderbredde med håndfladerne opad.",
+    "Hold albuerne ind til kroppen.",
+    "Spænd maven og ballerne."
+   ],
+   "steps": [
+    "Hold albuerne i ro, og curl stangen op foran skuldrene.",
+    "Spænd kort øverst.",
+    "Sænk på 2-3 sekunder, til armene er strakte."
+   ],
+   "good": "Armene er strakte nederst, og underarmene er næsten lodrette øverst.",
+   "safety": "Hvis håndleddene gør ondt, så brug en EZ-stang.",
+   "easier": "Brug håndvægte eller et kabel.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Indstil sædet, så armhulerne hviler på pudens overkant.",
+    "Læg hele overarmene på puden.",
+    "Hold stangen i skulderbredde."
+   ],
+   "steps": [
+    "Curl vægten mod skuldrene.",
+    "Spænd kort øverst.",
+    "Sænk på 3 sekunder, til armene er næsten strakte. Lad ikke vægten falde nederst."
+   ],
+   "good": "Armene er strakte nederst, men du har stadig kontrol over vægten.",
+   "safety": "Bicepssenen belastes mest nederst, og i sjældne tilfælde er senen revet over. Øg vægten i små skridt.",
+   "easier": "Brug maskinen eller én håndvægt ad gangen.",
+   "harder": "Vent kontrolleret 1 sekund nederst."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Indstil sædet, så albuerne er på linje med maskinens omdrejningspunkt.",
+    "Læg overarmene på puden.",
+    "Tag håndtagene med håndfladerne opad."
+   ],
+   "steps": [
+    "Curl håndtagene mod skuldrene.",
+    "Spænd i 1 sekund.",
+    "Slip på 2-3 sekunder, til armene er strakte. Lad ikke vægtene hamre ned."
+   ],
+   "good": "Armene er strakte nederst og helt bøjede øverst.",
+   "safety": "Stop, hvis du mærker en skarp smerte på forsiden af albuen.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Brug én arm ad gangen."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Sæt trissen nederst, og fastgør et enkelt håndtag.",
+    "Stå med ryggen mod kablet, og tag et skridt frem.",
+    "Lad armen blive strakt bag kroppen med brystet fremad."
+   ],
+   "steps": [
+    "Hold albuen bagud, og curl håndtaget mod skulderen.",
+    "Spænd kort.",
+    "Slip langsomt, til armen er helt strakt bag dig."
+   ],
+   "good": "Nederst er armen strakt bag kroppen.",
+   "safety": "Hvis forsiden af skulderen gør ondt, så stå tættere på kablet.",
+   "easier": "Lav en almindelig kabelcurl.",
+   "harder": "Hold strækket i 1-2 sekunder nederst."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Indstil bænken til 45-60 grader, og læn brystet mod den.",
+    "Lad armene hænge lige ned.",
+    "Pres tæerne solidt i gulvet."
+   ],
+   "steps": [
+    "Curl vægten helt uden at bevæge overarmene.",
+    "Spænd i 1 sekund øverst.",
+    "Sænk langsomt, til armene er strakte."
+   ],
+   "good": "Armene hænger strakte nederst og er helt bøjede øverst.",
+   "easier": "Brug lettere håndvægte.",
+   "harder": "Hold i 2 sekunder øverst."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Sæt trissen over hovedet, og fastgør en stang eller et reb.",
+    "Stå tæt på maskinen, og læn dig let fremad.",
+    "Hold albuerne i ro ind til kroppen."
+   ],
+   "steps": [
+    "Pres stangen ned til lårene ved kun at bevæge underarmene.",
+    "Når armene er strakte, spænder du i 1 sekund uden at låse albuerne med et ryk.",
+    "Lad den gå langsomt op, til underarmene er i brysthøjde."
+   ],
+   "good": "Armene er strakte nederst, og hænderne er i brysthøjde øverst.",
+   "safety": "Hvis albuerne gør ondt, så brug et reb og lettere vægt.",
+   "easier": "Brug en træningselastik.",
+   "harder": "Træk rebets ender fra hinanden nederst."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Hold én håndvægt med begge hænder under den øverste vægtskive.",
+    "Løft den over hovedet, og sæt den ene fod lidt foran den anden.",
+    "Træk ribbenene ned, og lad albuerne pege fremad."
+   ],
+   "steps": [
+    "Hold overarmene i ro, og sænk håndvægten bag hovedet.",
+    "Stop, når albuerne er i cirka 90 grader, eller når du mærker et behageligt stræk.",
+    "Stræk armene opad."
+   ],
+   "good": "Håndvægten er bag nakken nederst, og armene er strakte øverst.",
+   "safety": "Tjek, at håndvægten er låst ordentligt. Hvis skuldrene gør ondt med armene over hovedet, så lav triceps pushdown i stedet.",
+   "easier": "Brug én arm med let vægt eller et kabel.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lig på en bænk med fødderne på gulvet.",
+    "Hold en EZ-stang i skulderbredde eller lidt smallere.",
+    "Stræk armene, og lad overarmene hælde lidt mod hovedet."
+   ],
+   "steps": [
+    "Hold overarmene i ro, og bøj kun albuerne.",
+    "Sænk stangen til lige bag panden.",
+    "Stræk armene, og hold albuerne inde."
+   ],
+   "good": "Stangen er lige bag panden nederst, og armene er strakte øverst.",
+   "safety": "Vægten er over ansigtet, så træn med en makker, eller brug håndvægte. Hvis albuerne gør ondt, så skift til triceps pushdown.",
+   "easier": "Brug håndvægte, eller lig på gulvet.",
+   "harder": "Vent 1 sekund nederst."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Hold stangen i skulderbredde. Hold ikke hænderne så tæt, at de rører hinanden.",
+    "Træk skulderbladene tilbage, og sæt fødderne på gulvet.",
+    "Før stangen op over skuldrene."
+   ],
+   "steps": [
+    "Sænk stangen til den nederste del af brystet med albuerne tæt på ribbenene.",
+    "Stop, når den rører brystet let.",
+    "Pres, til armene er strakte."
+   ],
+   "good": "Stangen rører brystet, og armene er strakte øverst.",
+   "safety": "Brug sikkerhedsstænger, eller træn med en makker. Hvis håndleddene gør ondt, så hold lidt bredere på stangen.",
+   "easier": "Brug håndvægte eller en maskine.",
+   "harder": "Vent 1 sekund på brystet."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Sæt den ene hånd på en bænk eller på knæet, og læn dig frem fra hofterne.",
+    "Hold ryggen lige.",
+    "Løft overarmen, til den er på højde med kroppen, og bøj albuen til 90 grader."
+   ],
+   "steps": [
+    "Hold overarmen i ro, og før underarmen tilbage.",
+    "Når armen er strakt, spænder du i 1 sekund.",
+    "Gå langsomt tilbage til 90 grader."
+   ],
+   "good": "Armen er helt strakt bagest.",
+   "easier": "Brug én arm og let vægt.",
+   "harder": "Brug et kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hold én håndvægt lodret med begge hænder tæt på brystet.",
+    "Sæt fødderne cirka i skulderbredde med tæerne let udad.",
+    "Albuerne peger ned, brystet er oppe, maven spændt."
+   ],
+   "steps": [
+    "Bøj hofter og knæ samtidig, og sæt dig ned mellem fødderne. Knæene følger tæernes retning.",
+    "Lad albuerne gå ned mellem knæene, og hold håndvægten ind til brystet.",
+    "Skub fra mod gulvet med hele foden. Bryst og hofter løfter sig samtidig."
+   ],
+   "good": "Lårene er næsten vandrette, eller så dybt du kan uden at løfte hælene eller runde lænden.",
+   "safety": "Lad ikke håndvægten trække dig fremad. Gør den det, så brug mindre vægt.",
+   "easier": "Lav squat uden vægt eller ned til en kasse.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Sæt stangen lidt under skulderhøjde, og hvil den på den øverste del af ryggen, ikke på nakken.",
+    "Klem skulderbladene sammen, hold godt fast i stangen, og gå 2-3 små skridt tilbage.",
+    "Sæt fødderne cirka i skulderbredde med tæerne let udad."
+   ],
+   "steps": [
+    "Træk vejret ind, og spænd hele maveområdet.",
+    "Bøj hofter og knæ samtidig, og sæt dig ned mellem fødderne. Knæene følger tæernes retning.",
+    "Skub fra mod gulvet med hele foden. Bryst og hofter løfter sig samtidig."
+   ],
+   "good": "Lårene er næsten vandrette, eller så dybt du kan uden at løfte hælene eller runde lænden.",
+   "safety": "Sæt sikkerhedsstængerne ved dit laveste punkt. Det er normalt, at knæene kommer lidt forbi tæerne; tvinger du dem tilbage, flyttes belastningen til hofter og lænd.",
+   "easier": "Lav goblet squat eller squat ned til en kasse.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Pres hele ryggen og hofterne mod puden.",
+    "Sæt fødderne midt på pladen, mellem hofte- og skulderbredde.",
+    "Hold vægten med benene, før du løsner sikkerhedslåsen."
+   ],
+   "steps": [
+    "Bøj knæene i tæernes retning, og sænk pladen.",
+    "Stop, når knæene er i cirka 90 grader, eller lige før hofterne løfter sig fra puden.",
+    "Pres gennem hælene og midten af fødderne, og slut uden at låse knæene helt."
+   ],
+   "good": "Nederst er knæene i cirka 90 grader med hofterne på puden; øverst er knæene let bøjede.",
+   "safety": "Stræk aldrig knæene med et ryk. Hold i sidehåndtagene, og hold hænderne væk fra knæene.",
+   "easier": "Brug lettere vægt og en kortere bevægelse.",
+   "harder": "Brug ét ben ad gangen."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stå rank med fødderne i hoftebredde.",
+    "Hold håndvægte langs siden, eller start uden vægt.",
+    "Spænd maven, og kig fremad."
+   ],
+   "steps": [
+    "Tag et mellemlangt skridt frem.",
+    "Bøj begge knæ, og sænk det bageste knæ, til det er et par centimeter fra gulvet.",
+    "Pres gennem hele den forreste fod, og rejs dig."
+   ],
+   "good": "Det forreste lår er næsten vandret, og det bageste knæ stopper, før det rører gulvet.",
+   "safety": "Hvis knæene gør ondt, er det som regel mere behageligt at træde bagud.",
+   "easier": "Bliv på stedet uden at træde, eller hold fast i noget.",
+   "harder": "Lav gående lunges, eller brug mere vægt."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stå foran en solid kasse eller bænk, der højst er i knæhøjde.",
+    "Sæt hele den ene fod på den, også hælen.",
+    "Spænd maven, og kig fremad."
+   ],
+   "steps": [
+    "Pres gennem foden på kassen, og rejs dig helt op.",
+    "Sæt ikke af med foden på gulvet; den følger bare med.",
+    "Træd langsomt ned med samme fod. Gør den ene side færdig, eller skift ben."
+   ],
+   "good": "Øverst er knæ og hofte strakte, og du står stille et øjeblik.",
+   "safety": "Sørg for, at kassen ikke kan glide eller vælte.",
+   "easier": "Brug et lavere trin, eller hold fast i noget.",
+   "harder": "Hold håndvægte, eller sænk dig på 3 sekunder."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Pres ryggen mod puden, og hav knæene på linje med maskinens omdrejningspunkt.",
+    "Sæt den nederste pude lige over anklerne.",
+    "Hold i sidehåndtagene."
+   ],
+   "steps": [
+    "Stræk benene.",
+    "Spænd i 1 sekund øverst. Spark ikke vægten op.",
+    "Sænk langsomt, til knæene er i cirka 90 grader."
+   ],
+   "good": "Benene er strakte øverst, og knæene er bøjet mindst 90 grader nederst.",
+   "safety": "Efter en korsbåndsoperation eller ved ondt i knæene skal du spørge en fagperson, før du laver øvelsen.",
+   "easier": "Brug let vægt i et smertefrit område.",
+   "harder": "Brug ét ben ad gangen, eller hold i 2 sekunder øverst."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Hav knæene på linje med maskinens omdrejningspunkt.",
+    "Sæt puden lidt over hælene, under læggene.",
+    "Liggende presser du hofterne ned i puden. Siddende spænder du puden fast over lårene."
+   ],
+   "steps": [
+    "Træk hælene mod ballerne.",
+    "Når knæene er bøjet mere end 90 grader, spænder du i 1 sekund.",
+    "Slip langsomt, til benene er næsten strakte."
+   ],
+   "good": "Knæene bøjer mere end 90 grader, og benene bliver lange på vejen tilbage.",
+   "safety": "Hvis du får krampe på bagsiden af lårene, så brug lettere vægt.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Brug ét ben ad gangen. Har dit center begge maskiner, bygger den siddende mere muskel."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Hold stangen foran lårene i skulderbredde.",
+    "Sæt fødderne i hoftebredde, bøj knæene let, og behold den vinkel.",
+    "Løft brystet, og hold skuldrene tilbage."
+   ],
+   "steps": [
+    "Skub hofterne tilbage, som om du vil røre væggen bag dig.",
+    "Lad stangen glide ned tæt på benene.",
+    "Stop, når hofterne ikke kan komme længere tilbage, skub dem så frem, og rejs dig."
+   ],
+   "good": "For de fleste ender stangen mellem lige under knæet og midten af skinnebenet. Det er din smidighed, der afgør det, ikke gulvet.",
+   "safety": "Rund ikke ryggen for at komme dybere. Ved ondt i ryggen skal du spørge en fagperson først.",
+   "easier": "Brug håndvægte og en kortere bevægelse.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hold håndvægtene foran lårene med håndfladerne mod dig.",
+    "Sæt fødderne i hoftebredde, bøj knæene let, og behold den vinkel.",
+    "Løft brystet, og hold skuldrene tilbage."
+   ],
+   "steps": [
+    "Skub hofterne tilbage, som om du vil røre væggen bag dig.",
+    "Lad håndvægtene glide ned tæt på benene.",
+    "Stop, når hofterne ikke kan komme længere tilbage, skub dem så frem, og rejs dig."
+   ],
+   "good": "For de fleste ender håndvægtene mellem lige under knæet og midten af skinnebenet. Det er din smidighed, der afgør det, ikke gulvet.",
+   "safety": "Rund ikke ryggen for at komme dybere. Ved ondt i ryggen skal du spørge en fagperson først.",
+   "easier": "Brug lettere vægt og en kortere bevægelse.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Sæt fødderne bredt, og drej tæerne 30-45 grader udad.",
+    "Stangen er over midten af fødderne. Hold den i skulderbredde med hænderne mellem benene.",
+    "Pres knæene mod tæerne, løft brystet, og hold skuldrene lidt foran stangen."
+   ],
+   "steps": [
+    "Træk vejret ind, spænd maven, og stram armene op mod stangen.",
+    "Hold knæene ude, og pres gulvet fra hinanden med fødderne.",
+    "Når stangen er forbi knæene, fører du hofterne frem og står rank. Sænk kontrolleret."
+   ],
+   "good": "Hofter og knæ strækkes samtidig øverst, uden at du læner dig tilbage.",
+   "safety": "Vægtskiverne kan være meget tæt på tæerne, så tjek, før du løfter. Hvis lysken gør ondt, så stå smallere.",
+   "easier": "Lav sumo-dødløft med en kettlebell.",
+   "harder": "Øg vægten i små skridt."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Hvil skulderbladenes nederste kant på en bænk.",
+    "Læg stangen med en pude i hoftefolden.",
+    "Sæt fødderne, så skinnebenene er lodrette øverst."
+   ],
+   "steps": [
+    "Træk hagen lidt ind, og hold ribbenene nede.",
+    "Pres gennem hælene, og løft hofterne, til de er på højde med skuldre og knæ.",
+    "Spænd i 1-2 sekunder, og sænk langsomt."
+   ],
+   "good": "Øverst er overkroppen vandret, og skinnebenene er lodrette.",
+   "safety": "Sørg for, at bænken ikke kan glide. Øverst spænder du ballerne i stedet for at svaje i ryggen.",
+   "easier": "Lav glute bridge på gulvet.",
+   "harder": "Brug ét ben, eller hold i 3 sekunder øverst."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Sæt trissen nederst, og fastgør ankelremmen.",
+    "Stå med front mod maskinen, hold fast i den, og læn dig let fremad.",
+    "Bøj standbenets knæ let, og spænd maven."
+   ],
+   "steps": [
+    "Før benet tilbage og lidt op fra hoften.",
+    "Gå kun så langt, som lænden er i ro, og spænd så i 1 sekund.",
+    "Gå langsomt tilbage."
+   ],
+   "good": "Bevægelsen slutter, før lænden svajer. Det er en lille bevægelse.",
+   "easier": "Lav øvelsen på hænder og knæ uden vægt.",
+   "harder": "Hold i 2-3 sekunder øverst."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Sæt ydersiden af knæene mod puderne.",
+    "Sid rank, eller læn dig let frem fra hofterne.",
+    "Hold i håndtagene, og spænd maven."
+   ],
+   "steps": [
+    "Pres knæene så langt ud, som det er behageligt.",
+    "Spænd i 1 sekund.",
+    "Luk langsomt uden at lade vægtene hamre ned."
+   ],
+   "good": "Den bredeste stilling, du kan nå, mens overkroppen er i ro.",
+   "safety": "Stop, hvis du mærker en skarp smerte på siden af hoften.",
+   "easier": "Brug en træningselastik.",
+   "harder": "Hold den åbne stilling i 2-3 sekunder."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stå foran en bænk, der er cirka i knæhøjde.",
+    "Læg oversiden af den bageste fod på bænken.",
+    "Flyt den forreste fod så langt frem, at hælen bliver nede i bunden."
+   ],
+   "steps": [
+    "Hold cirka 80 procent af vægten på den forreste fod.",
+    "Sænk dig lige ned, og før det bageste knæ tæt på gulvet.",
+    "Pres gennem hele den forreste fod, og rejs dig."
+   ],
+   "good": "Det forreste lår er næsten vandret.",
+   "safety": "Find balancen uden vægt først.",
+   "easier": "Hold den bageste fod på gulvet.",
+   "harder": "Tilføj håndvægte. For at bruge ballerne mere læner du dig let frem fra hofterne."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Sæt den forreste halvdel af fødderne på et trin, og lad hælene hænge frit.",
+    "Hold fast i noget.",
+    "Hold knæene strakte, men ikke låste."
+   ],
+   "steps": [
+    "Sænk hælene, til du mærker et stræk, og vent 1 sekund.",
+    "Kom så højt op på forfoden, du kan.",
+    "Spænd i 1 sekund, og sænk på 2-3 sekunder."
+   ],
+   "good": "Hælene er lavere end trinnet nederst, og du står højt på tæer øverst.",
+   "safety": "Ved ondt i akillessenen skal du ikke gå helt ned.",
+   "easier": "Brug begge fødder på fladt gulv.",
+   "harder": "Brug én fod ad gangen."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Sæt den forreste halvdel af fødderne på pladen.",
+    "Sæt puden på lårene lige over knæene.",
+    "Løsn sikkerhedslåsen."
+   ],
+   "steps": [
+    "Sænk hælene så langt, du kan, og vent 1 sekund.",
+    "Kom så højt op, du kan, og spænd.",
+    "Gå langsomt tilbage."
+   ],
+   "good": "Du mærker et fuldt stræk nederst og kommer helt op øverst.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Vent 2 sekunder nederst."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Indstil skulderpuderne til din højde.",
+    "Sæt den forreste halvdel af fødderne på pladen.",
+    "Hold knæene strakte, men ikke låste, og spænd maven."
+   ],
+   "steps": [
+    "Sænk hælene langsomt, til du mærker et stræk, og vent 1 sekund.",
+    "Kom så højt op på forfoden, du kan.",
+    "Spænd i 1 sekund, og sænk langsomt."
+   ],
+   "good": "Hælene er lavere end pladen nederst, og du når dit højeste punkt øverst.",
+   "safety": "Svaj ikke i lænden under tung vægt.",
+   "easier": "Lav øvelsen på et trin uden vægt.",
+   "harder": "Brug én fod ad gangen. Til at bygge læggene virker stående bedre end siddende."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Pres ryg og hofter mod puden, og sæt skuldrene under skulderpuderne.",
+    "Sæt fødderne i skulderbredde midt på pladen med tæerne let udad.",
+    "Løsn først sikkerhedslåsen, når benene holder vægten."
+   ],
+   "steps": [
+    "Bøj knæene i tæernes retning, og sænk langsomt.",
+    "Stop, når lårene er parallelle med pladen, eller før hælene løfter sig.",
+    "Pres med hele foden, og lås ikke knæene helt."
+   ],
+   "good": "Lårene er parallelle med pladen eller lidt lavere, og hælene er nede.",
+   "safety": "Står fødderne for højt på pladen, løfter hofterne sig fra puden nederst, og lænden tager belastningen.",
+   "easier": "Lav en kort bevægelse med lidt vægt.",
+   "harder": "Vent 1-2 sekunder nederst."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lig på ryggen med bøjede knæ.",
+    "Hold en vægtskive på brystet eller over det med strakte arme.",
+    "Før lænden tæt på gulvet."
+   ],
+   "steps": [
+    "Træk ribbenene mod hofterne, og løft skulderbladene fra gulvet.",
+    "Spænd i 1 sekund.",
+    "Sænk langsomt uden at slappe af i maven."
+   ],
+   "good": "Skulderbladene løfter sig fra gulvet, og lænden bliver nede.",
+   "safety": "Hvis nakken gør ondt, så støt hovedet med den ene hånd.",
+   "easier": "Lav crunches uden vægt.",
+   "harder": "Hold i 2 sekunder øverst."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Hold stangen i skulderbredde.",
+    "Træk skuldrene væk fra ørerne, og stop svingningerne.",
+    "Vip hofterne lidt ind under kroppen."
+   ],
+   "steps": [
+    "Løft benene eller knæene foran dig.",
+    "Øverst ruller du hofterne mod brystet. Det er den del, der for alvor træner maven.",
+    "Sænk langsomt uden at svinge."
+   ],
+   "good": "Lårene er over vandret, og hofterne ruller opad.",
+   "safety": "Hvis skuldrene gør ondt, så brug et stativ med armstøtte.",
+   "easier": "Bøj knæene.",
+   "harder": "Hold benene strakte."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Stå på knæ med front mod trissen, og hold rebet på begge sider af hovedet.",
+    "Hold hofterne i ro over knæene.",
+    "Start med lang ryg."
+   ],
+   "steps": [
+    "Rul overkroppen ned, som om du trækker ribbenene mod hofterne.",
+    "Når albuerne kommer tæt på lårene, spænder du i 1 sekund.",
+    "Kom langsomt op uden at slappe af i maven."
+   ],
+   "good": "Albuerne kommer tæt på midten af lårene, og hofterne bevæger sig ikke.",
+   "safety": "Ved ondt i ryggen bruger du let vægt og en kort bevægelse.",
+   "easier": "Lav crunches på gulvet.",
+   "harder": "Hold i 2 sekunder nederst."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lig på en flad bænk, og hold godt fast i den bag hovedet.",
+    "Træk knæene ind, og løft hofterne, så vægten ligger på den øverste del af ryggen, ikke på nakken.",
+    "Stræk benene op, og gør kroppen lige."
+   ],
+   "steps": [
+    "Hold den lige linje fra skuldre til fødder, og sænk langsomt.",
+    "Stop, før lænden svajer.",
+    "Kom op i samme linje, eller træk knæene ind for at komme tilbage."
+   ],
+   "good": "Det laveste punkt, hvor du kan holde den lige linje.",
+   "safety": "Læg ikke vægt på nakken. Lav ikke øvelsen, hvis du har problemer med ryg eller nakke.",
+   "easier": "Hold knæene trukket ind, eller lav kun vejen ned.",
+   "harder": "Først med ét ben strakt, så med begge."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Indstil bænken til en lav vinkel, og lås fødderne fast.",
+    "Læg armene over kryds på brystet.",
+    "Spænd maven, og træk ribbenene ned."
+   ],
+   "steps": [
+    "Rund ryggen, og sænk dig én ryghvirvel ad gangen.",
+    "Stop, når skulderbladene rører puden.",
+    "Rul op igen med mavemusklerne."
+   ],
+   "good": "Skulderbladene rører puden let nederst, og overkroppen er næsten lodret øverst.",
+   "safety": "Hvis lænden svajer på vej ned, tager den belastningen. Ved ondt i ryggen laver du crunches.",
+   "easier": "Lav crunches på fladt gulv.",
+   "harder": "Hold en vægtskive på brystet."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sæt dig på gulvet med bøjede knæ.",
+    "Læn dig kun så langt tilbage, som ryggen er lige.",
+    "Hold vægten foran brystet med begge hænder. Lad hælene blive på gulvet i starten."
+   ],
+   "steps": [
+    "Drej skuldre og bryst til den ene side.",
+    "Vent kort, når vægten er ved siden af hoften.",
+    "Drej gennem midten til den anden side."
+   ],
+   "good": "Brystet drejer til siden, ikke kun armene.",
+   "safety": "At dreje med belastning kan anstrenge lænden. Lav det ikke ved diskusprolaps.",
+   "easier": "Lav øvelsen uden vægt med fødderne på gulvet.",
+   "harder": "Løft fødderne."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Sæt puden lige under hoftefolden, så du kan bøje frit i hofterne.",
+    "Lås fødderne fast på pladen.",
+    "Hold en vægtskive på brystet, og hold ryggen lige."
+   ],
+   "steps": [
+    "Hold ryggen i ro, og bøj dig frem i hofterne.",
+    "Stop, når du mærker et stræk på bagsiden af lårene.",
+    "Spænd ballerne, og kom op, til kroppen danner én linje."
+   ],
+   "good": "Øverst er hoved, ryg og ben på én linje, uden at du bøjer dig bagover.",
+   "safety": "Hvis puden er for høj, laver lænden arbejdet. Ved ondt i ryggen starter du uden vægt.",
+   "easier": "Træn uden vægt og med en kortere bevægelse.",
+   "harder": "Hold i 2 sekunder øverst."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Sæt albuerne under skuldrene.",
+    "Bed nogen om at lægge vægtskiven på lænden, tæt på hofterne.",
+    "Sæt fødderne i hoftebredde."
+   ],
+   "steps": [
+    "Spænd ballerne, og træk ribbenene ned.",
+    "Pres gulvet væk med albuerne, og hold kroppen lige.",
+    "Stop, når din form bryder sammen, og få skiven taget af først."
+   ],
+   "good": "Arbejd på tid, og start med 20-30 sekunder. Sættet slutter, når du mister den lige linje.",
+   "safety": "Stop med det samme, hvis ryggen begynder at gøre ondt.",
+   "easier": "Lav en planke uden vægt eller på knæ.",
+   "harder": "Øg vægten i små skridt i stedet for tiden."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Hold stangen i skulderbredde eller lidt bredere.",
+    "Stå rank, og lad armene hænge strakt.",
+    "Spænd maven, og hold hagen vandret."
+   ],
+   "steps": [
+    "Løft skuldrene lige op mod ørerne.",
+    "Spænd i 1-2 sekunder.",
+    "Sænk langsomt, til skuldrene er helt nede."
+   ],
+   "good": "Skuldrene er på deres højeste punkt øverst og helt strakt nederst.",
+   "safety": "Rul ikke med skuldrene; det giver kun mere friktion i leddet.",
+   "easier": "Brug håndvægte.",
+   "harder": "Hold i 3 sekunder øverst."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hold håndvægtene langs siden med håndfladerne mod kroppen.",
+    "Stå rank, og lad armene hænge strakt.",
+    "Du kan sætte den ene fod lidt foran den anden."
+   ],
+   "steps": [
+    "Løft skuldrene lige op.",
+    "Spænd i 1-2 sekunder.",
+    "Sænk langsomt helt ned."
+   ],
+   "good": "Skuldrene er på deres højeste punkt øverst og afslappede nederst.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Brug let vægt, og hold armene cirka 30 grader ud til siderne; det kan aktivere den øverste del af ryggen mere."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Sæt trissen nederst, og fastgør en lige stang.",
+    "Tag et skridt tilbage, og stå rank.",
+    "Hold stangen i skulderbredde med strakte arme."
+   ],
+   "steps": [
+    "Løft skuldrene. De må gerne gå lidt tilbage, når de følger kablet.",
+    "Spænd i 1-2 sekunder.",
+    "Sænk langsomt."
+   ],
+   "good": "Skuldrene er på deres højeste punkt øverst og helt strakt nederst.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Hold i 3 sekunder øverst."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Sæt sikkerhedsstængerne, så stangen er lige under knæene.",
+    "Sæt fødderne i hoftebredde, og hold stangen uden for benene.",
+    "Skub hofterne tilbage, gør ryggen lige, og stram armene op."
+   ],
+   "steps": [
+    "Træk vejret ind, og spænd maven.",
+    "Skub hofterne frem, og stå rank med stangen tæt på benene.",
+    "Skub hofterne tilbage, og sænk stangen kontrolleret. Hamr den ikke ned på sikkerhedsstængerne."
+   ],
+   "good": "Øverst er hofterne strakte, og du står rank.",
+   "safety": "Den mest almindelige fejl er for meget vægt, fordi bevægelsen er kort. Hvis ryggen runder, så brug mindre.",
+   "easier": "Lav rumænsk dødløft.",
+   "harder": "Sæt stangen lavere på skinnebenene."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stå midt i trap bar-stangen, og hold midt på håndtagene.",
+    "Hold ryggen lige, og løft stangen med benene.",
+    "Stå rank, og lad armene hænge strakt."
+   ],
+   "steps": [
+    "Løft skuldrene op og ganske lidt tilbage.",
+    "Spænd i 1-2 sekunder.",
+    "Sænk langsomt. Efter sættet sætter du stangen ned ved hjælp af benene."
+   ],
+   "good": "Skuldrene er på deres højeste punkt øverst og helt strakt nederst.",
+   "safety": "Løft stangen, og sæt den ned med lige ryg som i dødløft.",
+   "easier": "Brug håndvægte.",
+   "harder": "Hold i 3 sekunder øverst."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Hvil underarmen på en bænk med håndleddet ud over kanten.",
+    "Vend håndfladen opad.",
+    "Hold godt fast i håndvægten."
+   ],
+   "steps": [
+    "Lad håndleddet bøje langsomt ned.",
+    "Vent 1 sekund nederst.",
+    "Curl håndleddet op, og spænd."
+   ],
+   "good": "Håndleddet er helt åbent nederst og bøjet øverst.",
+   "safety": "Lad ikke håndvægten rulle ud til fingerspidserne, for det belaster håndleddet.",
+   "easier": "Brug lettere vægt.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Hvil underarmen på en bænk eller låret med håndleddet ud over kanten.",
+    "Vend håndfladen nedad.",
+    "Vælg en let vægt."
+   ],
+   "steps": [
+    "Lad håndleddet bøje langsomt ned.",
+    "Vent kort nederst.",
+    "Løft håndryggen, og spænd kort."
+   ],
+   "good": "Håndleddet er bøjet nederst, og hånden er på højde med underarmen eller lidt højere øverst.",
+   "safety": "Hvis du har ondt af en tennisalbue, så spørg en fagperson først.",
+   "easier": "Brug en træningselastik.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Hold stangen i skulderbredde med håndfladerne nedad.",
+    "Hold albuerne i ro ind til kroppen.",
+    "Hold håndleddene på linje med underarmene."
+   ],
+   "steps": [
+    "Hold håndleddene lige, og curl stangen op foran skuldrene.",
+    "Vent kort.",
+    "Sænk langsomt, til armene er strakte."
+   ],
+   "good": "Armene er strakte nederst, og underarmene er næsten lodrette øverst.",
+   "safety": "Hvis håndleddene gør ondt, så brug en EZ-stang.",
+   "easier": "Lav hammer curls.",
+   "harder": "Sænk vægten på 4 sekunder."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Ryd den vej, du skal gå.",
+    "Stå mellem vægtene, hold ryggen lige, og løft dem med benene.",
+    "Hold brystet oppe og skuldrene tilbage."
+   ],
+   "steps": [
+    "Spænd maven, og gå med korte, jævne skridt.",
+    "Lad ikke vægtene svinge.",
+    "Stop ved din valgte afstand, bøj knæene, og sæt vægtene ned."
+   ],
+   "good": "Gå efter afstand eller tid: 20-40 meter eller 20-40 sekunder.",
+   "safety": "Sæt vægtene ned, når holdningen bryder sammen. Tab dem ikke på fødderne.",
+   "easier": "Brug mindre vægt eller en kortere afstand.",
+   "harder": "Bær kun en vægt i den ene hånd."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Læg to vægtskiver sammen med de glatte sider udad.",
+    "Sæt fire fingre på den ene side og tommelfingeren på den anden.",
+    "Hold fødderne væk fra området under skiverne."
+   ],
+   "steps": [
+    "Klem godt om skiverne, løft dem, og hold dem ved siden.",
+    "Stå rank med skulderen tilbage.",
+    "Sæt dem ned, før grebet begynder at glide."
+   ],
+   "good": "Hold på tid: 15-30 sekunder.",
+   "safety": "Skiverne kan falde ned på fødderne, så hav lukkede sko på.",
+   "easier": "Brug én tykkere skive.",
+   "harder": "Hold længere, eller brug mere vægt."
+  }
+ }
 }

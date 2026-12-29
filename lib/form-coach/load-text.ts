@@ -60,11 +60,11 @@ type Loader = () => Promise<{ default: FormText }>;
 export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
 /** The live coach is written by hand, the guides were translated by a machine and say so. */
 export const MACHINE_GUIDES = [
-  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl", "pl", "uk", "ro", "fa", "ur", "vi",
+  "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl", "pl", "uk", "ro", "fa", "ur", "vi", "sv", "da", "no", "fi",
 ] as const;
 /** Every screen and voice line of the live coach; the written exercise guides stay English. */
 export const LIVE_TEXT = [
-  "sv", "cs", "da", "no", "hu", "fi", "el", "bg", "az", "th", "ms", "he", "hr", "sk",
+  "cs", "hu", "el", "bg", "az", "th", "ms", "he", "hr", "sk",
   "sr", "sl", "lt", "lv", "et", "sq", "mk", "be", "bs", "is", "af", "mt", "lb", "kk", "uz", "bn", "yo",
 ] as const;
 
