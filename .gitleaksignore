@@ -33,3 +33,6 @@ scripts/kaios-registry/requirements-06-10.mjs:generic-api-key:26
 tests/unit/logger.test.ts:jwt:71
 674e22fca1d41d83fb5ce782a8d25db5eb526bff:tests/unit/sentry-scrub.test.ts:jwt:53
 tests/unit/sentry-scrub.test.ts:jwt:53
+b97df32118ecd734de6200c3694ad24ef14a9d20:lib/lang/fr.json:generic-api-key:1718
+b97df32118ecd734de6200c3694ad24ef14a9d20:lib/lang/tr.json:generic-api-key:1722
+b97df32118ecd734de6200c3694ad24ef14a9d20:lib/lang/tr.json:generic-api-key:1723
