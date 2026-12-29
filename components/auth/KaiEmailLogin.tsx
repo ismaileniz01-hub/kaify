@@ -4,7 +4,10 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { OtpDigitInput } from "@/components/auth/OtpDigitInput";
-import { useKai, useKaiReady } from "@/components/kai-stage/KaiStage";
+import { ArrowIcon, BackIcon, OutIcon, ValidIcon } from "@/components/kai-stage/icons";
+import { useKai } from "@/components/kai-stage/KaiStage";
+import { calmCard, shakeCard } from "@/components/kai-stage/shake";
+import { useLateCaptcha } from "@/components/kai-stage/use-late-captcha";
 import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 import {
   executeInvisibleRecaptcha,
@@ -40,20 +43,9 @@ import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import { otpSendSchema } from "@/lib/validations/auth-otp.schema";
 
 const RESEND_COOLDOWN_SEC = 60;
-export const KAIFY_SIGNUP_URL = "/signup";
+const SIGNUP_PATH = "/signup";
 
 type Step = "email" | "code" | "noAccount" | "expired";
-
-const Arrow = () => (
-  <svg className="arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
-);
-const Ext = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-    <path d="M7 17 17 7M8 7h9v9" />
-  </svg>
-);
 
 const validEmail = (v: string) => otpSendSchema.safeParse({ email: v.trim() }).success;
 
@@ -76,6 +68,10 @@ export function KaiEmailLogin({
   const { refreshSession, signOut } = useSession();
   const uid = useId();
   const safeRedirect = sanitizeAuthRedirect(redirectTo);
+  // A plan picked before coming here is kept for the new account.
+  const signupHref = isPurchasePath(safeRedirect)
+    ? `${SIGNUP_PATH}?next=${encodeURIComponent(safeRedirect)}`
+    : SIGNUP_PATH;
   const captchaRef = useInvisibleRecaptchaRef();
   useScrollFocusedInputIntoView();
 
@@ -92,22 +88,7 @@ export function KaiEmailLogin({
   const wasValid = useRef(false);
   const cardRef = useRef<HTMLDivElement>(null);
 
-  // Google's script keeps a slow phone busy for most of a second. It loads
-  // when the visitor touches the card, or once Kai has settled in.
-  const kaiReady = useKaiReady();
-  const [captchaOn, setCaptchaOn] = useState(false);
-  useEffect(() => {
-    if (captchaOn) return;
-    const on = () => setCaptchaOn(true);
-    const card = cardRef.current?.closest(".card");
-    const events = ["focusin", "pointerdown", "keydown"] as const;
-    events.forEach((ev) => card?.addEventListener(ev, on));
-    const timer = kaiReady ? setTimeout(on, 3500) : undefined;
-    return () => {
-      events.forEach((ev) => card?.removeEventListener(ev, on));
-      clearTimeout(timer);
-    };
-  }, [captchaOn, kaiReady]);
+  const captchaOn = useLateCaptcha(cardRef);
 
   useEffect(() => {
     if (error) errorRef.current?.focus();
@@ -134,12 +115,7 @@ export function KaiEmailLogin({
   const fail = useCallback(
     (message: string, wrong = true) => {
       setError(message);
-      const el = cardRef.current?.closest<HTMLElement>(".card");
-      if (el) {
-        el.classList.remove("shake");
-        void el.offsetWidth;
-        el.classList.add("shake");
-      }
+      shakeCard(cardRef.current);
       if (wrong) kai.react("wrong");
     },
     [kai],
@@ -169,6 +145,7 @@ export function KaiEmailLogin({
       setCode("");
       sessionStorage.setItem(PENDING_OTP_EMAIL_KEY, trimmed);
       kai.react("codeSent");
+      calmCard(cardRef.current);
       setStep("code");
       setResendIn((!result.ok && result.retryAfterSeconds) || RESEND_COOLDOWN_SEC);
     } catch {
@@ -295,11 +272,11 @@ export function KaiEmailLogin({
         </p>
         {expired ? (
           <Link className="cta" href={RENEW_PATH}>
-            {t("login.kai.renew")} <Arrow />
+            {t("login.kai.renew")} <ArrowIcon />
           </Link>
         ) : (
-          <a className="cta" href={KAIFY_SIGNUP_URL} onClick={() => kai.react("signup")}>
-            {t("login.mode.signup")} <Ext />
+          <a className="cta" href={signupHref} onClick={() => kai.react("signup")}>
+            {t("login.mode.signup")} <OutIcon />
           </a>
         )}
         <div className="alt">
@@ -323,9 +300,7 @@ export function KaiEmailLogin({
     return (
       <div ref={cardRef} className="step">
         <button type="button" className="backbtn" onClick={backToEmail}>
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="rtl:rotate-180">
-            <path d="M15 6l-6 6 6 6" />
-          </svg>
+          <BackIcon />
           {t("login.otp.change_email")}
         </button>
         <div className="title">
@@ -362,7 +337,7 @@ export function KaiEmailLogin({
           <button type="submit" className="cta" disabled={busy !== null || !isCompleteOtp(code)}>
             {busy === "verify" ? <span className="spin" aria-hidden /> : null}
             {busy === "verify" ? t("login.otp.verifying") : t("login.otp.verify")}
-            {busy !== "verify" && <Arrow />}
+            {busy !== "verify" && <ArrowIcon />}
           </button>
         </form>
         <div className="resend">
@@ -416,10 +391,7 @@ export function KaiEmailLogin({
             }}
           />
           <label htmlFor={`${uid}-email`}>{t("login.email_placeholder")}</label>
-          <svg className="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-            <circle cx="12" cy="12" r="10" strokeWidth="1.6" opacity=".35" />
-            <path d="m7.5 12.5 3 3 6-7" />
-          </svg>
+          <ValidIcon />
         </div>
         {usePassword && (
           <div className={`f${error ? " err" : ""}`} style={{ marginTop: 10 }}>
@@ -471,7 +443,7 @@ export function KaiEmailLogin({
               : usePassword
                 ? t("login.password.submit")
                 : t("login.otp.submit")}
-          {!busy && <Arrow />}
+          {!busy && <ArrowIcon />}
         </button>
       </form>
       <div className="alt">
@@ -488,8 +460,8 @@ export function KaiEmailLogin({
       </div>
       <div className="join">
         <span>{t("login.kai.no_account_q")}</span>
-        <a href={KAIFY_SIGNUP_URL} onClick={() => kai.react("signup")}>
-          {t("login.mode.signup")} <Ext />
+        <a href={signupHref} onClick={() => kai.react("signup")}>
+          {t("login.mode.signup")} <OutIcon />
         </a>
       </div>
       <InvisibleRecaptcha captchaRef={captchaRef} defer={!captchaOn} />

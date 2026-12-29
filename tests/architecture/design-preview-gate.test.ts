@@ -24,7 +24,8 @@ const DEPLOY_CONFIGS = [
 describe("design preview gate", () => {
   it("boot only loads the shim behind the explicit flag", () => {
     const boot = readFileSync("lib/design-preview/boot.ts", "utf8");
-    expect(boot).toMatch(/process\.env\.NEXT_PUBLIC_DESIGN_PREVIEW === "1"/);
+    // Only NODE_ENV is a constant in every build; it is what removes the sample data.
+    expect(boot).toMatch(/process\.env\.NODE_ENV !== "production" &&\s+process\.env\.NEXT_PUBLIC_DESIGN_PREVIEW === "1"/);
     expect(boot).not.toMatch(/^import .*install/m);
   });
 

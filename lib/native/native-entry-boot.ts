@@ -7,6 +7,8 @@ export const NATIVE_ENTRY_SUCCESS_PATH = "/welcome";
 export const NATIVE_HANDOFF_QUERY = "native_handoff";
 export const NATIVE_ENTRY_TIMEOUT_MS = 12_000;
 export const NATIVE_ENTRY_STATUS_ID = "native-entry-status";
+/** Hidden element with the page's words in every language; the boot script picks one. */
+export const NATIVE_ENTRY_COPY_ID = "native-entry-copy";
 
 export function parseNativeEntryHash(
   hash: string,
@@ -54,7 +56,7 @@ export const NATIVE_WELCOME_HANDOFF_PATH = `${NATIVE_ENTRY_SUCCESS_PATH}?${NATIV
 
 /** CSP hash of NATIVE_ENTRY_BOOT_SCRIPT so WKWebView can run it without a nonce race. */
 export const NATIVE_ENTRY_BOOT_CSP_HASH =
-  "sha256-5vZ8KsYFwo8O8E7LLv/07THkk4QoCl+KCJSBNbFMPs4=";
+  "sha256-oMH0cvLPSHzckA9VlAQno8wKBtzuHx11rjMRDc/h3vU=";
 
 type NativeEntryTokens = { accessToken: string; refreshToken: string };
 
@@ -320,9 +322,12 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
   var HANDOFF_KEY = "${NATIVE_ENTRY_HANDOFF_KEY}";
   var HINT = "${NATIVE_SESSION_HINT_COOKIE}";
   var BEARER = "${NATIVE_BEARER_COOKIE}";
-  var COPY = (navigator.language || "").toLowerCase().indexOf("tr") === 0
-    ? ${JSON.stringify(NATIVE_ENTRY_COPY.tr)}
-    : ${JSON.stringify(NATIVE_ENTRY_COPY.en)};
+  var ALL = {};
+  try {
+    ALL = JSON.parse(document.getElementById("${NATIVE_ENTRY_COPY_ID}").textContent) || {};
+  } catch (e) {}
+  var LANG = (navigator.language || "en").toLowerCase();
+  var COPY = ALL[LANG] || ALL[LANG.split("-")[0]] || ${JSON.stringify(NATIVE_ENTRY_COPY.en)};
   if (status) status.textContent = COPY.opening;
   var retryButton = document.getElementById("native-entry-retry");
   if (retryButton) retryButton.textContent = COPY.retry;
@@ -443,7 +448,7 @@ export const NATIVE_ENTRY_BOOT_SCRIPT = `(function () {
  * First-party HTML after native OTP. iOS WKWebView stores this document body
  * even when it drops Set-Cookie and Location fragments on a 303.
  */
-export function nativeSessionHandoffHtml(tokens: NativeEntryTokens): string {
+export function nativeSessionHandoffHtml(tokens: NativeEntryTokens, copyJson = "{}"): string {
   const payload = encodeNativeHandoffPayload(tokens);
   return `<!DOCTYPE html>
 <html lang="en">
@@ -459,6 +464,7 @@ export function nativeSessionHandoffHtml(tokens: NativeEntryTokens): string {
 <button type="button" id="native-entry-retry">${NATIVE_ENTRY_COPY.en.retry}</button>
 <button type="button" id="native-entry-back">${NATIVE_ENTRY_COPY.en.back}</button>
 </div>
+<div id="${NATIVE_ENTRY_COPY_ID}" hidden>${copyJson}</div>
 <div id="${NATIVE_HANDOFF_PAYLOAD_ID}" hidden>${payload}</div>
 <script>${NATIVE_ENTRY_BOOT_SCRIPT}</script>
 </body>

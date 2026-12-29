@@ -4,6 +4,8 @@
  * still streamed Turkish labels — this rewrites list labels after the model.
  */
 
+import { serverCopy } from "@/lib/i18n/server-copy";
+
 type MacroLabels = {
   calories: string;
   carbs: string;
@@ -28,7 +30,14 @@ const TOTAL_ALIASES = "Toplam(?:\\s+tahmini)?|Estimated\\s+total|Total(?:\\s+est
 
 function localePrefix(locale: string): string {
   const prefix = locale.trim().toLowerCase().split(/[-_]/)[0] ?? "en";
-  return prefix in LABELS ? prefix : "en";
+  return prefix;
+}
+
+function labelsFor(locale: string): MacroLabels {
+  const own = LABELS[localePrefix(locale)];
+  if (own) return own;
+  const read = (key: keyof MacroLabels) => serverCopy(locale, `maya.${key}`) ?? LABELS.en![key];
+  return { calories: read("calories"), carbs: read("carbs"), fat: read("fat"), total: read("total") };
 }
 
 function replaceLabeled(
@@ -48,7 +57,7 @@ export function relabelMayaMacroLabels(input: {
   if (input.coachId && input.coachId !== "maya") return input.text;
   const text = input.text;
   if (!text.trim()) return input.text;
-  const labels = LABELS[localePrefix(input.locale)] ?? LABELS.en;
+  const labels = labelsFor(input.locale);
   let out = replaceLabeled(text, CALORIE_ALIASES, labels.calories);
   out = replaceLabeled(out, CARB_ALIASES, labels.carbs);
   out = replaceLabeled(out, FAT_ALIASES, labels.fat);

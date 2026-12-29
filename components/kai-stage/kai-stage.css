@@ -207,12 +207,12 @@
 @keyframes ks-fadeIn{from{opacity:0}}
 .kstage .title h2{font-size:27px;line-height:1.08;font-weight:620;letter-spacing:-.04em}
 .kstage .title p{margin-top:7px;color:var(--fg-2);font-size:14.5px;line-height:1.45}
-.kstage .f{position:relative;margin-top:16px;height:58px;border-radius:15px;background:rgb(255 255 255 / .035);box-shadow:inset 0 0 0 1px var(--line-strong);transition:box-shadow .25s,background .25s}
+.kstage .f{--lift:-24px;position:relative;margin-top:16px;height:58px;border-radius:15px;background:rgb(255 255 255 / .035);box-shadow:inset 0 0 0 1px var(--line-strong);transition:box-shadow .25s,background .25s}
 .kstage .f:focus-within{background:rgb(255 255 255 / .055);box-shadow:inset 0 0 0 1.5px rgb(169 139 255 / .9),0 0 0 4px rgb(169 139 255 / .12)}
 .kstage .f.err{box-shadow:inset 0 0 0 1.5px var(--bad),0 0 0 4px rgb(255 107 112 / .1)}
 .kstage .f label{position:absolute;inset-inline-start:16px;top:50%;transform:translateY(-50%);color:var(--fg-3);font-size:15.5px;pointer-events:none;transform-origin:0 50%;transition:transform .35s var(--ease),color .2s}
 .kstage .f input{position:absolute;inset:0;width:100%;padding-block:21px 5px;padding-inline:16px 48px;border:0;background:none;outline:none;color:var(--fg-1);border-radius:15px;font:450 16px var(--font);letter-spacing:-.01em;caret-color:var(--accent)}
-.kstage .f input:focus + label,.kstage .f input:not(:placeholder-shown) + label{transform:translateY(-18px) scale(.76);color:var(--fg-2)}
+.kstage .f input:focus + label,.kstage .f input:not(:placeholder-shown) + label{transform:translateY(var(--lift)) scale(.76);color:var(--fg-2)}
 .kstage .f .ok{position:absolute;inset-inline-end:16px;top:50%;width:20px;height:20px;margin-top:-10px;color:var(--maya);opacity:0;transform:scale(.6);transition:transform .5s var(--spring),opacity .2s}
 .kstage .f.valid .ok{opacity:1;transform:none}
 .kstage .f .eye{position:absolute;inset-inline-end:6px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:var(--fg-2);cursor:pointer;border-radius:12px}
@@ -342,4 +342,4 @@ html[data-kai-intro] .kstage .idots b::after{animation:ks-idle 2.4s var(--soft) 
 .kstage .hud{gap:8px}
 @media (max-width:374px){.kstage .chip{gap:7px;padding-inline:7px 9px}.kstage .chip small{letter-spacing:.08em}.kstage .say{left:calc(50% + 48px);right:-8px;font-size:12.5px;line-height:1.3;padding:8px 10px 9px}}
 @media (max-width:339px){.kstage .say{left:calc(50% + 40px);right:-12px;font-size:12px}}
-[dir="rtl"] .kstage .f input:focus + label,[dir="rtl"] .kstage .f input:not(:placeholder-shown) + label{transform:translateY(-22px) scale(.72)}
+[dir="rtl"] .kstage .f input:focus + label,[dir="rtl"] .kstage .f input:not(:placeholder-shown) + label{transform:translateY(var(--lift)) scale(.72)}

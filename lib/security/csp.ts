@@ -1,5 +1,6 @@
 import { CSP_REPORT_GROUP, CSP_REPORT_PATH } from "@/lib/security/csp-report";
 import { NATIVE_ENTRY_BOOT_CSP_HASH } from "@/lib/native/native-entry-boot";
+import { LANG_BOOT_CSP_HASH } from "@/lib/i18n/lang-boot-hash";
 import { filmsOrigin } from "@/lib/storage/films-origin";
 
 /** Builds a per-request Content-Security-Policy with a cryptographic nonce. */
@@ -35,7 +36,7 @@ export function buildContentSecurityPolicy(
     // Static pages: no nonce and no hash — browsers ignore 'unsafe-inline'
     // whenever a nonce or hash source is present in the same directive.
     ...(nonce
-      ? [`'nonce-${nonce}'`, `'${NATIVE_ENTRY_BOOT_CSP_HASH}'`, "'strict-dynamic'"]
+      ? [`'nonce-${nonce}'`, `'${NATIVE_ENTRY_BOOT_CSP_HASH}'`, `'${LANG_BOOT_CSP_HASH}'`, "'strict-dynamic'"]
       : ["'unsafe-inline'"]),
     // Product pages start the pose model (WebAssembly) for the live form check.
     ...(nonce ? ["'wasm-unsafe-eval'"] : []),

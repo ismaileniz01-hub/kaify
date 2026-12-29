@@ -443,15 +443,19 @@
 
 .hb-macros {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, auto));
   margin-top: 1.125rem;
   padding-top: 1rem;
   border-top: 1px solid var(--ink-line);
 }
 
+/* A long word ("Kohlenhydrate") may take a second line; the numbers stay level. */
 .hb-macro {
+  display: flex;
   min-width: 0;
-  padding: 0 0.75rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0.625rem;
 }
 
 .hb-macro + .hb-macro {
@@ -475,12 +479,12 @@
   align-items: center;
   gap: 0.375rem;
   margin: 0;
-  overflow: hidden;
   color: var(--fg-3);
   font-size: 0.75rem;
   font-weight: 500;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
 }
 
 .hb-macro__label::before {

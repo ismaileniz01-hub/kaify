@@ -23,9 +23,9 @@ export function PrivacyLocaleRedirect() {
   if (!showKvkkHint) return null;
 
   return (
-    <p className="mb-6 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-4 py-3 text-sm text-zinc-200">
+    <p className="lg-note">
       Türkçe KVKK özeti için{" "}
-      <Link href="/kvkk" className="font-medium text-emerald-300 underline">
+      <Link href="/kvkk">
         /kvkk
       </Link>{" "}
       sayfasına bakın. Birincil gizlilik metni İngilizcedir (aşağıda).

@@ -34,7 +34,7 @@ const PRODUCT_ENV: Record<PlanId, Record<BillingInterval, string>> = {
   premium: { monthly: "CREEM_PRODUCT_PREMIUM_MAX", yearly: "CREEM_PRODUCT_PREMIUM_MAX_YEARLY" },
 };
 
-const PLAN_TIER: Record<PlanId, SubscriptionTier> = {
+export const PLAN_TIER: Record<PlanId, SubscriptionTier> = {
   essential: "essential",
   pro: "pro",
   premium: "premium_max",

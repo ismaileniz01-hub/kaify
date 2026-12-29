@@ -3,7 +3,7 @@
 import { useMemo, useState, useId } from "react";
 import { Leaf, Sparkles, ArrowRight } from "lucide-react";
 import { apiPost, ApiClientError } from "@/lib/api/client";
-import { COUNTRY_OPTIONS } from "@/lib/country-names";
+import { countryOptions } from "@/lib/country-names";
 import { useLang } from "@/lib/lang-context";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -48,6 +48,7 @@ export function OnboardingProfileForm({
   onSuccess,
 }: Props) {
   const { lang, t } = useLang();
+  const countries = useMemo(() => countryOptions(lang), [lang]);
   const idPrefix = useId();
   const errorId = `${idPrefix}-error`;
   const hintId = `${idPrefix}-hint`;
@@ -181,7 +182,7 @@ export function OnboardingProfileForm({
   return (
     <div className={`flex flex-col gap-4 ${className}`}>
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("name")} className="signup-field-label">
+        <label htmlFor={fid("name")} className="form-label">
           {t("onboarding.name")}
         </label>
         <input
@@ -190,7 +191,7 @@ export function OnboardingProfileForm({
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           maxLength={80}
-          className="signup-field-input"
+          className="form-input"
           placeholder={t("onboarding.name_placeholder")}
           aria-invalid={attempted && fieldInvalid.displayName ? true : undefined}
           aria-describedby={describe(
@@ -201,14 +202,14 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("gender")} className="signup-field-label">
+        <label htmlFor={fid("gender")} className="form-label">
           {t("onboarding.gender")}
         </label>
         <select
           id={fid("gender")}
           value={gender}
           onChange={(e) => setGender(e.target.value as Gender)}
-          className="signup-field-input"
+          className="form-input"
           aria-describedby={describe(error && errorId)}
         >
           {GENDERS.map((g) => (
@@ -220,7 +221,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("birth")} className="signup-field-label">
+        <label htmlFor={fid("birth")} className="form-label">
           {t("onboarding.birth_date")}
         </label>
         <input
@@ -229,7 +230,7 @@ export function OnboardingProfileForm({
           value={birthDate}
           max={maximumBirthDateForMinimumAge()}
           onChange={(e) => setBirthDate(e.target.value)}
-          className="signup-field-input"
+          className="form-input"
           aria-invalid={attempted && fieldInvalid.birthDate ? true : undefined}
           aria-describedby={describe(
             birthHintId,
@@ -244,7 +245,7 @@ export function OnboardingProfileForm({
 
       <div className="grid grid-cols-2 gap-3">
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={fid("height")} className="signup-field-label">
+          <label htmlFor={fid("height")} className="form-label">
             {t("onboarding.height")}
           </label>
           <input
@@ -253,7 +254,7 @@ export function OnboardingProfileForm({
             inputMode="numeric"
             value={heightCm}
             onChange={(e) => setHeightCm(e.target.value)}
-            className="signup-field-input"
+            className="form-input"
             placeholder={t("onboarding.height_placeholder")}
             aria-invalid={attempted && fieldInvalid.heightCm ? true : undefined}
             aria-describedby={describe(
@@ -263,7 +264,7 @@ export function OnboardingProfileForm({
           />
         </div>
         <div className="flex flex-col gap-1.5">
-          <label htmlFor={fid("weight")} className="signup-field-label">
+          <label htmlFor={fid("weight")} className="form-label">
             {t("onboarding.weight")}
           </label>
           <input
@@ -272,7 +273,7 @@ export function OnboardingProfileForm({
             inputMode="decimal"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
-            className="signup-field-input"
+            className="form-input"
             placeholder={t("onboarding.weight_placeholder")}
             aria-invalid={attempted && fieldInvalid.weightKg ? true : undefined}
             aria-describedby={describe(
@@ -284,14 +285,14 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("goal")} className="signup-field-label">
+        <label htmlFor={fid("goal")} className="form-label">
           {t("onboarding.primary_goal")}
         </label>
         <select
           id={fid("goal")}
           value={primaryGoal}
           onChange={(e) => setPrimaryGoal(e.target.value as PrimaryGoal)}
-          className="signup-field-input"
+          className="form-input"
         >
           {PRIMARY_GOALS.map((goal) => (
             <option key={goal} value={goal} className="bg-zinc-900">
@@ -302,14 +303,14 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("activity")} className="signup-field-label">
+        <label htmlFor={fid("activity")} className="form-label">
           {t("onboarding.activity")}
         </label>
         <select
           id={fid("activity")}
           value={activityLevel}
           onChange={(e) => setActivityLevel(e.target.value as ActivityLevel)}
-          className="signup-field-input"
+          className="form-input"
         >
           {ACTIVITY_LEVELS.map((level) => (
             <option key={level} value={level} className="bg-zinc-900">
@@ -320,7 +321,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label id={fid("training-label")} className="signup-field-label">
+        <label id={fid("training-label")} className="form-label">
           {t("onboarding.training_days")}
         </label>
         <div
@@ -347,7 +348,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label id={fid("experience-label")} className="signup-field-label">
+        <label id={fid("experience-label")} className="form-label">
           {t("onboarding.experience")}
         </label>
         <div
@@ -374,14 +375,14 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("equipment")} className="signup-field-label">
+        <label htmlFor={fid("equipment")} className="form-label">
           {t("onboarding.equipment")}
         </label>
         <select
           id={fid("equipment")}
           value={equipmentAccess}
           onChange={(e) => setEquipmentAccess(e.target.value as EquipmentAccess)}
-          className="signup-field-input"
+          className="form-input"
         >
           {EQUIPMENT_ACCESS_OPTIONS.map((value) => (
             <option key={value} value={value} className="bg-zinc-900">
@@ -392,7 +393,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label id={fid("status-label")} className="signup-field-label">
+        <label id={fid("status-label")} className="form-label">
           {t("onboarding.status")}
         </label>
         <div className="flex gap-2" role="group" aria-labelledby={fid("status-label")}>
@@ -402,7 +403,7 @@ export function OnboardingProfileForm({
             aria-pressed={isNatural}
             className={`flex flex-1 items-center justify-center gap-2 rounded-xl border py-2.5 text-sm font-medium transition ${
               isNatural
-                ? "border-emerald-500/50 bg-emerald-500/15 text-emerald-400"
+                ? "border-violet-500/50 bg-violet-500/15 text-violet-300"
                 : "border-white/10 bg-white/5 text-zinc-400 hover:border-white/20"
             }`}
           >
@@ -426,14 +427,14 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("diet")} className="signup-field-label">
+        <label htmlFor={fid("diet")} className="form-label">
           {t("onboarding.diet")}
         </label>
         <select
           id={fid("diet")}
           value={dietaryPreference}
           onChange={(e) => setDietaryPreference(e.target.value as DietaryPreference)}
-          className="signup-field-input"
+          className="form-input"
         >
           {DIETARY_PREFERENCES.map((pref) => (
             <option key={pref} value={pref} className="bg-zinc-900">
@@ -444,7 +445,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("allergies")} className="signup-field-label">
+        <label htmlFor={fid("allergies")} className="form-label">
           {t("onboarding.allergies")}
         </label>
         <textarea
@@ -453,13 +454,13 @@ export function OnboardingProfileForm({
           onChange={(e) => setAllergies(e.target.value)}
           rows={2}
           maxLength={500}
-          className="signup-field-input resize-none"
+          className="form-input resize-none"
           placeholder={t("signup.wizard.allergies_placeholder")}
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("disliked")} className="signup-field-label">
+        <label htmlFor={fid("disliked")} className="form-label">
           {t("onboarding.disliked_foods")}
         </label>
         <textarea
@@ -468,13 +469,13 @@ export function OnboardingProfileForm({
           onChange={(e) => setDislikedFoods(e.target.value)}
           rows={2}
           maxLength={500}
-          className="signup-field-input resize-none"
+          className="form-input resize-none"
           placeholder={t("signup.wizard.disliked_foods_placeholder")}
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("health")} className="signup-field-label">
+        <label htmlFor={fid("health")} className="form-label">
           {t("onboarding.health_conditions")}
         </label>
         <textarea
@@ -483,20 +484,20 @@ export function OnboardingProfileForm({
           onChange={(e) => setHealthConditions(e.target.value)}
           rows={2}
           maxLength={500}
-          className="signup-field-input resize-none"
+          className="form-input resize-none"
           placeholder={t("signup.wizard.health_conditions_placeholder")}
         />
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("country")} className="signup-field-label">
+        <label htmlFor={fid("country")} className="form-label">
           {t("onboarding.country")}
         </label>
         <select
           id={fid("country")}
           value={countryCode}
           onChange={(e) => setCountryCode(e.target.value)}
-          className="signup-field-input"
+          className="form-input"
           aria-invalid={attempted && fieldInvalid.countryCode ? true : undefined}
           aria-describedby={describe(
             attempted && fieldInvalid.countryCode && hintId,
@@ -506,7 +507,7 @@ export function OnboardingProfileForm({
           <option value="" className="bg-zinc-900">
             {t("signup.wizard.country_placeholder")}
           </option>
-          {COUNTRY_OPTIONS.map((country) => (
+          {countries.map((country) => (
             <option key={country.code} value={country.code} className="bg-zinc-900">
               {country.name}
             </option>
@@ -515,7 +516,7 @@ export function OnboardingProfileForm({
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor={fid("bio")} className="signup-field-label">
+        <label htmlFor={fid("bio")} className="form-label">
           {t("onboarding.bio")}
         </label>
         <textarea
@@ -524,7 +525,7 @@ export function OnboardingProfileForm({
           onChange={(e) => setBio(e.target.value)}
           rows={2}
           maxLength={1000}
-          className="signup-field-input resize-none"
+          className="form-input resize-none"
           placeholder={t("onboarding.bio_placeholder")}
         />
       </div>
@@ -557,7 +558,7 @@ export function OnboardingProfileForm({
         data-keyboard-cta
         onClick={() => void handleSubmit()}
         disabled={!valid || submitting}
-        className="landing-btn landing-btn--primary mt-1 flex w-full items-center justify-center gap-2 disabled:opacity-40"
+        className="form-cta"
       >
         {submitting ? t("onboarding.submitting") : (submitLabel ?? t("onboarding.submit"))}
         <ArrowRight className="h-4 w-4" />

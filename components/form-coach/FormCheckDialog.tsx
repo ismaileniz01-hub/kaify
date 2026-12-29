@@ -7,7 +7,7 @@ import { DemoCorner } from "@/components/library/DemoCorner";
 import { DemoFigure } from "@/components/library/DemoFigure";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
 import { MotionDialog } from "@/components/ui/MotionDialog";
-import { isRtlLang } from "@/lib/lang-context";
+import { isRtlLang } from "@/lib/i18n/text-direction";
 import { clock } from "@/lib/training/workout-run";
 import { fill } from "@/lib/form-coach/load-text";
 import type { Known } from "@/lib/form-coach/focus";

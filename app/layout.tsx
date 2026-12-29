@@ -2,6 +2,7 @@ import type { Viewport } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/lib/theme-context";
 import { LangProvider } from "@/lib/lang-context";
+import { LANG_BOOT_SCRIPT } from "@/lib/i18n/lang-boot";
 import { rootMetadata } from "@/lib/seo/metadata";
 import { SkipToContent } from "@/components/a11y/SkipToContent";
 import { WebVitalsBeacon } from "@/components/observability/WebVitalsBeacon";
@@ -24,6 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" dir="ltr" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased">
         <ThemeProvider>
           <LangProvider initialLang="en">

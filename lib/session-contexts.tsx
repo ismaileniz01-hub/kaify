@@ -29,7 +29,8 @@ export type SessionDataValue = {
   home: HomeDTO | null;
   kai: KaiStateDTO | null;
   referralCode: string;
-  refreshHome: (locale?: string) => Promise<void>;
+  /** False when home could not be loaded; what is on screen stays. */
+  refreshHome: (locale?: string) => Promise<boolean>;
   applyGemBalance: (balance: number) => void;
   applyChestClaim: (balances: { gemBalance: number; freezieBalance: number }) => void;
   updateProfile: (form: UserProfile) => Promise<void>;

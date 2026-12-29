@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Ég bið um tafarlausan aðgang að Kaify Ai. Mér skilst að þegar þjónustan byrjar missi ég afturköllunarréttinn þar sem lög leyfa það og að greiðslur eru að öðru leyti endanlegar.",
+  "pricing.renew.sign_in_first": "Skráðu þig fyrst inn með sama netfangi og veldu svo áskriftarleið.",
+  "pricing.renew.sign_in": "Skrá inn",
+  "pricing.renew.ready": "Innskráning tókst. Veldu áskriftarleið til að endurnýja.",
+  "pricing.cta.manage_plan": "Stjórna áskrift",
+  "checkout.consent_needed": "Vinsamlega merktu við reitinn hér að ofan til að halda áfram.",
+  "checkout.terms_consent": "Ég hef lesið og samþykki:",
+  "checkout.one_time.title": "Ævilangt Premium",
+  "checkout.one_time.note": "Ein greiðsla, Premium alla ævi. Endurnýjast aldrei.",
+  "checkout.one_time.cta": "Halda áfram í greiðslu",
+  "checkout.trial.title": "{days} daga prufa",
+  "checkout.trial.cta": "Halda áfram í greiðslu",
+  "checkout.trial.used": "Prufan er fyrir nýja meðlimi. Veldu áskrift til að halda áfram."
+}

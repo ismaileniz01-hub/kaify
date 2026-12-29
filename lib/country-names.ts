@@ -252,11 +252,34 @@ export const COUNTRY_NAMES: Record<string, string> = {
   zw: "Zimbabwe",
 };
 
-export const COUNTRY_OPTIONS = Object.entries(COUNTRY_NAMES)
-  .map(([code, name]) => ({ code: code.toUpperCase(), name }))
-  .sort((a, b) => a.name.localeCompare(b.name, "en"));
-
-export function getCountryName(code: string): string {
+/** Country names in the reader's language, from the browser itself; English when it has none. */
+export function getCountryName(code: string, lang = "en"): string {
   const key = code.trim().toLowerCase();
-  return COUNTRY_NAMES[key] ?? key.toUpperCase();
+  const english = COUNTRY_NAMES[key] ?? key.toUpperCase();
+  if (lang === "en" || !/^[a-z]{2}$/.test(key)) return english;
+  return regionNames(lang)?.of(key.toUpperCase()) ?? english;
+}
+
+const regionCache = new Map<string, Intl.DisplayNames | null>();
+
+function regionNames(lang: string): Intl.DisplayNames | null {
+  const cached = regionCache.get(lang);
+  if (cached !== undefined) return cached;
+  let names: Intl.DisplayNames | null = null;
+  try {
+    const locale = lang === "no" ? "nb" : lang;
+    if (Intl.DisplayNames.supportedLocalesOf([locale]).length > 0) {
+      names = new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
+    }
+  } catch {
+    names = null;
+  }
+  regionCache.set(lang, names);
+  return names;
+}
+
+export function countryOptions(lang = "en"): { code: string; name: string }[] {
+  return Object.keys(COUNTRY_NAMES)
+    .map((code) => ({ code: code.toUpperCase(), name: getCountryName(code, lang) }))
+    .sort((a, b) => a.name.localeCompare(b.name, lang));
 }

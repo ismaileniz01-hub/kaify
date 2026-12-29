@@ -3,9 +3,9 @@ import { seoAbsoluteUrl, seoCanonicalOrigin } from "@/lib/seo/origin";
 
 const SITE_NAME = "Kaify Ai";
 
-export const DEFAULT_SEO_TITLE = "Kaify Ai — Your Personal Coach Team";
+export const DEFAULT_SEO_TITLE = "Kaify Ai — AI Coaches for Training, Food and Motivation";
 export const DEFAULT_SEO_DESCRIPTION =
-  "Four expert coaches, smart analytics, and Kai your dragon companion. Plans from $14.99/month.";
+  "Four AI coaches for training, food, body progress and motivation. Tell one and the whole team knows. From $14.99 a month, or try it 3 days for $1.99.";
 
 export function publicPageMetadata(input: {
   title: string;

@@ -78,23 +78,36 @@
   inset-inline-end: 0.75rem;
 }
 
-/* Coach: the time; user: time and ticks; plus the menu dots when shown. */
+/* As wide as the time itself ("18:54" or "06:54 PM") plus what stands beside
+   it. Coach: the time; user: time and ticks; plus the menu dots when shown. */
 .chat-meta-space {
   display: inline-block;
-  width: 2.75rem;
   height: 1px;
+  padding-inline-start: 1rem;
+}
+
+.chat-meta-space::before {
+  display: inline-block;
+  height: 1px;
+  overflow: hidden;
+  font-family: var(--font-figure);
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  content: attr(data-time);
+  visibility: hidden;
 }
 
 .chat-bubble[data-side="user"] .chat-meta-space {
-  width: 4rem;
+  padding-inline-start: 2.35rem;
 }
 
 .chat-bubble:has(.chat-meta button[aria-haspopup]) .chat-meta-space {
-  width: 4.5rem;
+  padding-inline-start: 2.85rem;
 }
 
 .chat-bubble[data-side="user"]:has(.chat-meta button[aria-haspopup]) .chat-meta-space {
-  width: 5.75rem;
+  padding-inline-start: 4.1rem;
 }
 
 /* Under an emoji the meta sits together at the end. */
@@ -175,14 +188,11 @@
 
 /* ---------- Day dividers ---------- */
 
+/* In the flow, not sticky: a floating label sat on top of the words below it. */
 .chat-day {
-  position: sticky;
-  z-index: 5;
-  top: 0.25rem;
   display: flex;
   justify-content: center;
   margin: 0.75rem 0 0.5rem;
-  pointer-events: none;
 }
 
 .chat-day:first-child {
@@ -198,8 +208,6 @@
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.01em;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
 }
 
 /* ---------- Quick replies ---------- */

@@ -12,6 +12,11 @@ const h = vi.hoisted(() => ({
   admin: null as unknown,
   modelCalls: 0,
   modelFails: false,
+  prompts: [] as string[],
+  answer: {
+    speakers: [{ coach: "kai", message: "Bu haftanın toplantısına hoş geldin!" }],
+    await_user: true,
+  } as Record<string, unknown>,
 }));
 vi.mock("server-only", () => ({}));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminSupabaseClient: () => h.admin }));
@@ -33,16 +38,12 @@ vi.mock("@/lib/services/streak-status.service", () => ({ getStreakStatus: async 
 vi.mock("@/lib/kaios/context/coach-snapshot", () => ({ loadCrossCoachSnapshot: async () => "" }));
 vi.mock("@/lib/ai/model-router", () => ({
   ModelRouter: {
-    completeText: async () => {
+    completeText: async (messages: { content: string }[]) => {
       h.modelCalls += 1;
+      h.prompts.push(messages.map((m) => m.content).join("\n"));
       if (h.modelFails) throw new Error("provider down");
       return {
-        content: JSON.stringify({
-          data: {
-            speakers: [{ coach: "kai", message: "Bu haftanın toplantısına hoş geldin!" }],
-            await_user: true,
-          },
-        }),
+        content: JSON.stringify({ data: h.answer }),
         usage: { total_tokens: 100 },
       };
     },
@@ -120,5 +121,39 @@ describe("team meeting week lifecycle (K-028)", () => {
   it("opening again in the same week resumes instead of a second meeting", async () => {
     await runCouncilTurn({ userId: USER });
     expect(h.modelCalls).toBe(0);
+  });
+
+  it("the member answers, the whole team speaks and the meeting ends with a decision", async () => {
+    h.prompts = [];
+    h.answer = {
+      speakers: [
+        { coach: "alex", message: "İki antrenman tamam, üçüncüyü cumaya koyalım." },
+        { coach: "maya", message: "Protein ortalaman hedefin altında, kahvaltıya yoğurt ekle." },
+        { coach: "leo", message: "Tek hafta erken, iki hafta sonra fotoğrafla bakalım." },
+        { coach: "kai", message: "Tamamdır, anlaştık." },
+      ],
+      await_user: false,
+      decision: { summary: "Bu hafta uyku ve üç antrenman.", priorities: ["Cuma antrenman", "Kahvaltıda yoğurt", "23:00 uyku", "fazlası"] },
+    };
+    const result = await runCouncilTurn({ userId: USER, userMessage: "Hafta yorucuydu, az uyudum." });
+    expect(h.prompts[0]).toContain("REVIEW");
+    expect(result.decisionComplete).toBe(true);
+    expect(result.messages.map((m) => m.coachId)).toEqual(["alex", "maya", "leo", "kai", "kai"]);
+
+    // It comes back in the same order, after the member's own message, and the
+    // decision is only in the encrypted text, never in the payload.
+    const thread = (await getTeamChatHistory(USER)).slice(-6);
+    expect(thread.map((m) => m.sender)).toEqual(["user", "coach", "coach", "coach", "coach", "coach"]);
+    const last = thread.at(-1)!;
+    expect((last.payload as { intent?: string }).intent).toBe("council_decision");
+    expect(JSON.stringify(last.payload)).not.toContain("uyku");
+    expect(last.content).toBe("Bu hafta uyku ve üç antrenman.\n• Cuma antrenman\n• Kahvaltıda yoğurt\n• 23:00 uyku");
+
+    // After that the thread stays open for questions.
+    h.answer = { speakers: [{ coach: "alex", message: "Cumartesi de olur." }], await_user: true, decision: null };
+    const more = await runCouncilTurn({ userId: USER, userMessage: "Cuma olmazsa?" });
+    expect(h.prompts[1]).toContain("CONTINUE");
+    expect(more.decisionComplete).toBe(false);
+    expect(more.messages).toHaveLength(1);
   });
 });

@@ -52,19 +52,22 @@
 }
 
 /* ===== Membership page ===== */
-.mb.landing-container {
+.s-wrap.mb {
   display: grid;
   gap: 1.25rem;
   max-width: 56rem;
   min-height: 100svh;
   align-content: start;
-  padding-top: max(7rem, calc(var(--safe-top) + 5.5rem));
+  padding-top: max(3rem, calc(var(--safe-top) + 1.5rem));
   padding-bottom: max(4rem, calc(var(--safe-bottom) + 2rem));
 }
 
 .mb h1 {
   margin-bottom: 0.5rem;
   font-size: clamp(2rem, 1.4rem + 2.6vw, 3.2rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
 }
 
 .mb-card {
@@ -329,4 +332,80 @@
   .mb-plans {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* The identity check before billing, export and deletion. Shown on the website
+   and in the app, so the app's tokens come with fallbacks. */
+.step-up {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid var(--ink-line-strong, rgb(220 212 245 / 0.18));
+  border-radius: var(--r-panel, 16px);
+  background: var(--ink-1, #100e16);
+}
+
+.step-up > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.step-up__title {
+  color: var(--fg-1, #f4f2fa);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.step-up__text,
+.step-up__label {
+  color: var(--fg-2, #b3aec4);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.step-up__code {
+  width: 100%;
+  min-height: 3rem;
+  margin-top: 0.25rem;
+  border: 1px solid var(--ink-line-strong, rgb(220 212 245 / 0.18));
+  border-radius: var(--r-control, 10px);
+  background: var(--ink-2, #17151f);
+  color: var(--fg-1, #f4f2fa);
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.3em;
+  text-align: center;
+}
+
+.step-up__button,
+.step-up__link {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--r-control, 10px);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: scale 140ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms;
+}
+
+.step-up__button {
+  width: 100%;
+  background: linear-gradient(135deg, #5b21b6, #7c3aed 55%, #9a76ff);
+  color: #fff;
+}
+
+.step-up__link {
+  background: none;
+  color: var(--fg-2, #b3aec4);
+}
+
+.step-up__button:active:not(:disabled),
+.step-up__link:active:not(:disabled) {
+  scale: 0.97;
+}
+
+.step-up__button:disabled,
+.step-up__link:disabled {
+  opacity: 0.45;
+  cursor: default;
 }

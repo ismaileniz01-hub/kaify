@@ -37,7 +37,6 @@ import { NativeOtpDigitInput } from "./NativeOtpDigitInput";
 import { nativeLoginCopy } from "./native-login-copy";
 import {
   detectLangFromNavigator,
-  otpLocaleForLang,
 } from "@/lib/i18n/detect-lang";
 import { hapticSelection } from "@/lib/native/haptics";
 
@@ -101,7 +100,7 @@ function NativeLoginForm({
   onSocialSignIn,
 }: NativeLoginScreenProps) {
   const idPrefix = useId();
-  const copy = nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+  const copy = nativeLoginCopy(detectLangFromNavigator());
   const emailId = `${idPrefix}-email`;
   const passwordId = `${idPrefix}-password`;
   const errorId = `${idPrefix}-error`;
@@ -650,7 +649,7 @@ export function NativeArrivalFrame() {
 }
 
 export function NativeLoginBoot() {
-  const copy = nativeLoginCopy(otpLocaleForLang(detectLangFromNavigator()));
+  const copy = nativeLoginCopy(detectLangFromNavigator());
   return (
     <div className="phone-shell login-page login-boot" data-testid="native-login-boot">
       <NativeFitnessWallpaper />

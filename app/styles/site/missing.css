@@ -1,0 +1,37 @@
+/* ===== An address that does not exist ===== */
+
+.s-missing {
+  display: grid;
+  min-height: calc(100dvh - var(--nav));
+  align-items: center;
+  padding-block: 1.5rem 5rem;
+}
+.s-missing > .s-wrap {
+  display: grid;
+  gap: 1.5rem;
+}
+.s-missing img {
+  width: clamp(9rem, 5rem + 17vw, 22rem);
+  height: auto;
+}
+.s-missing__text {
+  display: grid;
+  gap: 1.25rem;
+}
+.s-missing__go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+@media (min-width: 900px) {
+  .s-missing > .s-wrap {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4rem;
+  }
+  .s-missing img {
+    order: 1;
+  }
+}

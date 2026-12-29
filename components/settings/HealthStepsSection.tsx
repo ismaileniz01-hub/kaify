@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Activity, CheckCircle2 } from "lucide-react";
+import { Footprints, RefreshCw } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { useNativeApp } from "@/lib/native/platform";
 import {
@@ -19,13 +19,14 @@ import {
   type HealthStepsStatus,
 } from "@/lib/native/health-steps";
 import { InlineAlert } from "@/components/InlineAlert";
+import { SettingsGroup, SettingsRow, SettingsSwitch } from "./SettingsKit";
 
 type Notice = { variant: "error" | "success" | "info"; key: string } | null;
 
 /** The button is released after this even if the native side never answers. */
 const CONNECT_GUARD_MS = PERMISSION_SHEET_MS + 5_000;
 
-export function HealthStepsSection() {
+export function HealthStepsSection({ index = 0 }: { index?: number }) {
   const { t } = useLang();
   const native = useNativeApp();
   const [status, setStatus] = useState<HealthStepsStatus>("disconnected");
@@ -135,98 +136,60 @@ export function HealthStepsSection() {
 
   const connected = status === "connected";
 
+  const button = connected ? null : status === "needs_install" ? (
+    <>
+      <button type="button" className="ink-button ink-button--primary" disabled={busy !== null} onClick={() => void openHealthConnectInstall()}>
+        {t("health.steps.install")}
+      </button>
+      <button type="button" className="ink-button" disabled={busy !== null} onClick={() => void handleConnect()}>
+        {t("health.steps.connect")}
+      </button>
+    </>
+  ) : status === "denied" && isAndroid ? (
+    <button type="button" className="ink-button" disabled={busy !== null} onClick={() => void openHealthSettings()}>
+      {t("health.steps.openSettings")}
+    </button>
+  ) : null;
+
   return (
-    <section className="st-section">
-      <h2 className="ink-label st-group-title">{t("health.steps.title")}</h2>
-      <div className="ink-panel st-card">
-        <div className="flex items-start gap-3">
-          <div className="st-icon">
-            <Activity className="h-4 w-4" strokeWidth={1.75} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="st-label">{t("health.steps.title")}</p>
-            <p className="ink-meta">{t("health.steps.desc")}</p>
-            {connected ? (
-              <p
-                className="mt-2 inline-flex items-center gap-1.5 text-sm text-emerald-300"
-                data-testid="health-steps-connected"
-              >
-                <CheckCircle2 className="h-4 w-4" strokeWidth={2} aria-hidden />
-                {t("health.steps.connected")}
-              </p>
-            ) : null}
-            {notice && !(connected && notice.key === "health.steps.connected") ? (
-              <InlineAlert className="mt-2" variant={notice.variant} message={t(notice.key)} />
-            ) : null}
-            <div className="mt-3 flex flex-wrap gap-2">
-              {connected ? (
-                <>
-                  <button
-                    type="button"
-                    disabled={busy !== null}
-                    onClick={() => void handleSync()}
-                    className="ink-button ink-button--primary disabled:opacity-50"
-                  >
-                    {t("analytics.refresh")}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={busy !== null}
-                    onClick={() => void handleDisconnect()}
-                    className="ink-button"
-                  >
-                    {t("health.steps.disconnect")}
-                  </button>
-                </>
-              ) : status === "unavailable" ? null : (
-                <>
-                  <button
-                    type="button"
-                    disabled={busy !== null}
-                    aria-busy={busy === "connect"}
-                    onClick={() => {
-                      if (status === "needs_install") {
-                        void openHealthConnectInstall();
-                        return;
-                      }
-                      // Before any await, so iOS still shows the Health sheet.
-                      requestStepAccessNow();
-                      void handleConnect();
-                    }}
-                    className="ink-button ink-button--primary disabled:opacity-50"
-                  >
-                    {busy === "connect"
-                      ? t("health.steps.connecting")
-                      : status === "needs_install"
-                        ? t("health.steps.install")
-                        : t("health.steps.connect")}
-                  </button>
-                  {status === "needs_install" ? (
-                    <button
-                      type="button"
-                      disabled={busy !== null}
-                      onClick={() => void handleConnect()}
-                      className="ink-button"
-                    >
-                      {t("health.steps.connect")}
-                    </button>
-                  ) : null}
-                  {status === "denied" && isAndroid ? (
-                    <button
-                      type="button"
-                      disabled={busy !== null}
-                      onClick={() => void openHealthSettings()}
-                      className="ink-button"
-                    >
-                      {t("health.steps.openSettings")}
-                    </button>
-                  ) : null}
-                </>
-              )}
-            </div>
-          </div>
+    <SettingsGroup title={t("health.steps.title")} index={index} tone="maya">
+      <SettingsRow
+        icon={Footprints}
+        tone="maya"
+        label={t("health.steps.title")}
+        hint={connected ? t("health.steps.connected") : busy === "connect" ? t("health.steps.connecting") : t("health.steps.desc")}
+        control={
+          <SettingsSwitch
+            label={t("health.steps.title")}
+            checked={connected}
+            disabled={busy !== null || status === "unavailable" || status === "needs_install"}
+            onChange={(next) => {
+              if (!next) {
+                void handleDisconnect();
+                return;
+              }
+              // Before any await, so iOS still shows the Health sheet.
+              requestStepAccessNow();
+              void handleConnect();
+            }}
+          />
+        }
+      />
+      {connected ? (
+        <SettingsRow
+          icon={RefreshCw}
+          tone="leo"
+          label={t("settings.steps.refresh")}
+          disabled={busy !== null}
+          onClick={() => void handleSync()}
+        />
+      ) : null}
+      {notice && !(connected && notice.key === "health.steps.connected") ? (
+        <div className="st-inset">
+          <InlineAlert variant={notice.variant} message={t(notice.key)} />
         </div>
-      </div>
-    </section>
+      ) : null}
+      {button ? <div className="st-inset flex flex-wrap gap-2">{button}</div> : null}
+    </SettingsGroup>
   );
 }

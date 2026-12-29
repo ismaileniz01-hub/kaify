@@ -1,0 +1,510 @@
+/* ===== Pricing ===== */
+
+.s-pricing {
+  padding-block: clamp(2rem, 1.4rem + 2vw, 3.5rem) clamp(3.5rem, 2rem + 4vw, 6rem);
+}
+.s-pricing__head {
+  display: grid;
+  max-width: 56rem;
+  gap: 1rem;
+  margin-bottom: clamp(1.75rem, 1.4rem + 1.2vw, 2.5rem);
+}
+.s-pricing__head .s-h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3.2vw, 4rem);
+}
+
+/* ---------- Yearly or monthly ---------- */
+
+.s-toggle {
+  position: relative;
+  display: inline-grid;
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: auto auto;
+  padding: 0.3rem;
+  border: 1px solid var(--line-2);
+  border-radius: 1.1rem;
+}
+.s-toggle button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1.15rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: none;
+  color: var(--soft);
+  font: inherit;
+  font-weight: 560;
+  line-height: 1.25;
+  cursor: pointer;
+  transition:
+    background-color 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.s-toggle button[aria-pressed="true"] {
+  background: var(--text);
+  color: #1a1030;
+}
+.s-toggle small {
+  margin-inline-start: 0.35rem;
+  color: var(--maya);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.s-toggle [aria-pressed="true"] small {
+  color: #0b6b45;
+}
+
+/* ---------- The three plans ---------- */
+
+.s-cards {
+  display: grid;
+  gap: 1.5rem;
+}
+.s-cards__row {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-card {
+  display: grid;
+  align-content: start;
+  padding: 1.5rem clamp(1.25rem, 1rem + 0.8vw, 1.85rem) 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  background: var(--plum);
+}
+.s-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  min-height: 1.9rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+.s-card__tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: 0.7rem;
+  background: #fff;
+  color: #4c1fc0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.s-card__for {
+  margin: 0.15rem 0 0;
+  color: var(--soft);
+  font-size: 1rem;
+}
+.s-card .s-btn {
+  width: 100%;
+  margin-block: 1.35rem 1.25rem;
+}
+.s-card > ul {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-card > ul li {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.125rem 1fr;
+  gap: 0.7rem;
+  line-height: 1.4;
+}
+.s-card > ul svg {
+  margin-top: 0.2rem;
+  color: var(--lilac);
+}
+.s-card > ul [data-off] {
+  color: var(--muted);
+}
+.s-card > ul [data-off] svg {
+  color: var(--muted);
+}
+
+/* The recommended plan is the one bright thing on the page. */
+.s-card[data-recommended] {
+  --soft: #f1ebff;
+  --muted: #e5daff;
+  --text: #fff;
+  --lilac: #fff;
+
+  border-color: transparent;
+  background: #6f3fe0;
+}
+.s-card[data-recommended] .s-btn {
+  background: #fff;
+  color: #4c1fc0;
+}
+.s-card[data-recommended] s {
+  text-decoration-color: #ffb0b2;
+}
+@media (hover: hover) {
+  .s-card[data-recommended] .s-btn:hover {
+    background: #efe9ff;
+  }
+}
+@media (min-width: 900px) {
+  .s-cards__row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  /* Names, prices and buttons of the three cards stand on the same lines. */
+  .s-card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+}
+
+/* ---------- Trial and trust ---------- */
+
+.s-trial {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 0.5rem;
+  padding: 1.4rem clamp(1.25rem, 1rem + 0.8vw, 1.85rem);
+  border: 1px solid var(--line-2);
+  border-radius: 1.75rem;
+}
+.s-trial > div {
+  flex: 1 1 22rem;
+}
+.s-trial p {
+  margin: 0.25rem 0 0;
+  color: var(--soft);
+}
+@media (max-width: 639px) {
+  .s-trial .s-btn {
+    width: 100%;
+  }
+}
+
+.s-trust {
+  display: grid;
+  gap: 0.75rem 2rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  color: var(--soft);
+  list-style: none;
+}
+.s-trust li {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.75rem;
+  line-height: 1.4;
+}
+.s-trust svg {
+  margin-top: 0.1rem;
+  color: var(--lilac);
+}
+@media (min-width: 640px) {
+  .s-trust {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .s-trust {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.s-renew {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--maya);
+  border-radius: 1.5rem;
+  background: #08241a;
+}
+.s-renew p {
+  margin: 0.25rem 0 0;
+  color: var(--soft);
+}
+/* ---------- In every plan ---------- */
+
+.s-every {
+  padding-block: clamp(3.5rem, 2rem + 4vw, 6rem);
+  background: var(--plum);
+}
+.s-every ul {
+  display: grid;
+  gap: 0 clamp(2rem, 5vw, 5rem);
+  margin: clamp(1.5rem, 1rem + 1.6vw, 2.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.s-every li {
+  display: grid;
+  align-items: start;
+  grid-template-columns: 1.25rem 1fr;
+  gap: 0.9rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.s-every svg {
+  margin-top: 0.15rem;
+  color: var(--lilac);
+}
+@media (min-width: 760px) {
+  .s-every ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- What an hour of help costs ---------- */
+
+.s-cost__grid {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+}
+.s-cost__text {
+  display: grid;
+  gap: 1rem;
+}
+.s-cost figure {
+  margin: 0;
+}
+.s-cost dl {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0 0 1.5rem;
+}
+.s-cost dt {
+  margin-bottom: 0.4rem;
+  color: var(--soft);
+}
+.s-cost dd {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) 8.5rem;
+  gap: 1rem;
+  margin: 0;
+}
+.s-cost__track {
+  position: relative;
+  height: 1.25rem;
+}
+/* The baseline all three bars start from. */
+.s-cost__track::before {
+  position: absolute;
+  width: 1px;
+  background: var(--line-2);
+  content: "";
+  inset-block: -0.45rem;
+  inset-inline-start: 0;
+}
+.s-cost__track > * {
+  position: absolute;
+  width: var(--to);
+  border-start-end-radius: 4px;
+  border-end-end-radius: 4px;
+  background: #85799f;
+  inset-block: 0;
+  inset-inline-start: 0;
+}
+.s-cost__track > i {
+  background: #463c5c;
+}
+@media (max-width: 639px) {
+  .s-cost dd {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+  .s-cost strong {
+    order: -1;
+  }
+}
+.s-cost [data-kaify] .s-cost__track > b {
+  background: var(--violet-2);
+}
+.s-cost [data-kaify] dt {
+  color: var(--text);
+  font-weight: 600;
+}
+.s-cost strong {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.s-cost figcaption a {
+  margin-inline-end: 0.75rem;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 1024px) {
+  .s-cost__grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: 5rem;
+  }
+}
+
+/* ---------- Table of the plans ---------- */
+
+.s-planTable__title {
+  margin-bottom: clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
+}
+.s-table--plans {
+  margin-bottom: 1.25rem;
+}
+.s-table--plans tbody th {
+  width: 34%;
+}
+.s-table--plans .s-table__group th {
+  padding-top: 2rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.s-table--plans svg {
+  display: block;
+}
+.s-table--plans thead + tbody .s-table__group th {
+  padding-top: 1.1rem;
+}
+.s-table--plans tbody:last-child tr:last-child [data-us] {
+  border-end-end-radius: 1.25rem;
+  border-end-start-radius: 1.25rem;
+}
+.s-table--plans tbody:not(:last-child) tr:last-child [data-us] {
+  border-radius: 0;
+}
+/* On a phone the names of the plans stay under the menu while the rows pass. */
+@media (max-width: 899px) {
+  .s-table--plans thead {
+    position: sticky;
+    z-index: 2;
+    top: var(--nav);
+    display: block;
+    background: #efe9fb;
+  }
+  .s-table--plans thead td {
+    display: none;
+  }
+  .s-table--plans :is(thead th, tbody td) {
+    padding: 0.6rem 0.75rem;
+  }
+  .s-table--plans thead th:first-of-type {
+    padding-inline-start: 0;
+  }
+  .s-table--plans thead [data-us] {
+    border-radius: 0.875rem 0.875rem 0 0;
+  }
+  .s-table--plans tbody {
+    gap: 0;
+  }
+  .s-table--plans tbody tr {
+    border-bottom: 1px solid var(--line);
+  }
+  .s-table--plans tbody th {
+    width: auto;
+    padding-block: 0.9rem 0.1rem;
+    color: var(--soft);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+  .s-table--plans tbody td {
+    padding-inline-start: 0;
+    color: var(--text);
+    font-weight: 560;
+    line-height: 1.3;
+  }
+  .s-table--plans tbody [data-us] {
+    padding-inline-start: 0.75rem;
+    background: none;
+    color: #5b2fd0;
+  }
+  .s-table--plans tbody td:last-child {
+    padding-inline-start: 0.75rem;
+  }
+  .s-table--plans .s-table__group {
+    border-bottom-color: var(--line-2);
+  }
+  .s-table--plans .s-table__group td {
+    display: none;
+  }
+  .s-table--plans tbody .s-table__group th {
+    padding-block: 1.75rem 0.6rem;
+    color: var(--text);
+    font-size: 1.1875rem;
+    font-weight: 640;
+  }
+}
+
+/* ---------- Last word ---------- */
+
+.s-ask {
+  padding-top: 0;
+}
+.s-ask__grid {
+  display: grid;
+  gap: 2.5rem;
+}
+.s-ask__grid > div:first-child {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  justify-items: start;
+}
+.s-lifetime {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+  justify-items: start;
+  padding: 1.75rem;
+  border: 1px solid var(--line-2);
+  border-radius: 1.75rem;
+}
+.s-lifetime p {
+  margin: 0;
+  color: var(--soft);
+}
+.s-lifetime strong {
+  margin-top: 0.35rem;
+  font-size: 1.75rem;
+  font-variation-settings: "ROND" 100;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+}
+.s-terms {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 3.5rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+.s-terms p {
+  max-width: 54rem;
+  margin: 0;
+}
+.s-terms__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+.s-terms__links a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--soft);
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 1024px) {
+  .s-ask__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 5rem;
+  }
+}

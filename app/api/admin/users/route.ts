@@ -20,15 +20,17 @@ export const GET = defineRoute(
       throw new ApiError("VALIDATION_ERROR", "Invalid query.", query.error.issues);
     }
 
+    const search = (url.searchParams.get("q") ?? "").trim().slice(0, 120);
     const page = await listUsers({
       limit: query.data.limit,
       offset: query.data.offset,
+      query: search,
     });
 
     await recordAdminAction({
       adminId: user.id,
-      action: "users.list",
-      metadata: { limit: query.data.limit, offset: query.data.offset },
+      action: search ? "users.search" : "users.list",
+      metadata: { limit: query.data.limit, offset: query.data.offset, found: page.items.length },
       ip: getClientIP(request),
     });
 

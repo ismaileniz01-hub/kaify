@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { test, expect } from "@playwright/test";
 
 /**
@@ -12,7 +13,7 @@ const otpEmail = process.env.E2E_OTP_EMAIL?.trim();
 const otpCode = process.env.E2E_OTP_CODE?.trim();
 
 test.describe("auth critical path", () => {
-  test("login response nonces every Next script allowed by strict CSP", async ({
+  test("every script of the login page is allowed by the strict CSP, by nonce or by its hash", async ({
     request,
   }) => {
     const response = await request.get("/login?audit=csp-contract");
@@ -24,15 +25,12 @@ test.describe("auth critical path", () => {
     expect(csp).toContain("'strict-dynamic'");
 
     const html = await response.text();
-    const scripts = [...html.matchAll(/<script\b([^>]*)>/gi)].map(
-      (match) => match[1],
-    );
+    const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     expect(scripts.length).toBeGreaterThan(0);
-    expect(
-      scripts.every((attributes) =>
-        attributes.includes(`nonce="${nonce}"`),
-      ),
-    ).toBe(true);
+    for (const [tag, attributes, code] of scripts) {
+      const hash = createHash("sha256").update(code!).digest("base64");
+      expect(attributes!.includes(`nonce="${nonce}"`) || csp!.includes(`'sha256-${hash}'`), tag.slice(0, 120)).toBe(true);
+    }
   });
 
   test("login page exposes email OTP entry without CSP violations", async ({

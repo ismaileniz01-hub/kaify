@@ -16,6 +16,7 @@ import { daypartFor, type Daypart } from "@/lib/home/home-day";
 import { hapticSelection } from "@/lib/native/haptics";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
+import { OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import type { AnalyticsBundleDTO, CalorieDayDTO } from "@/lib/services/analytics.service";
 import { PremiumImage } from "@/components/ui/PremiumImage";
@@ -70,9 +71,11 @@ export function useHomeAnalytics(enabled: boolean): AnalyticsBundleDTO | null {
     };
     load();
     window.addEventListener(ANALYTICS_UPDATED_EVENT, load);
+    window.addEventListener(OFFLINE_RETRY_EVENT, load);
     return () => {
       alive = false;
       window.removeEventListener(ANALYTICS_UPDATED_EVENT, load);
+      window.removeEventListener(OFFLINE_RETRY_EVENT, load);
     };
   }, [enabled]);
   return data;

@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Proszę o natychmiastowy dostęp do Kaify Ai. Rozumiem, że po rozpoczęciu świadczenia usługi tracę prawo do odstąpienia od umowy, jeśli prawo na to pozwala, a poza tym płatności są ostateczne.",
+  "pricing.renew.sign_in_first": "Najpierw zaloguj się tym samym e-mailem, potem wybierz plan.",
+  "pricing.renew.sign_in": "Zaloguj się",
+  "pricing.renew.ready": "Logowanie się udało. Wybierz plan, aby odnowić subskrypcję.",
+  "pricing.cta.manage_plan": "Zarządzaj planem",
+  "checkout.consent_needed": "Aby kontynuować, zaznacz pole powyżej.",
+  "checkout.terms_consent": "Przeczytałem i zgadzam się z:",
+  "checkout.one_time.title": "Dożywotni Premium",
+  "checkout.one_time.note": "Jedna płatność, Premium na zawsze. Nigdy się nie odnawia.",
+  "checkout.one_time.cta": "Przejdź do płatności",
+  "checkout.trial.title": "Okres próbny: {days} dni",
+  "checkout.trial.cta": "Przejdź do płatności",
+  "checkout.trial.used": "Okres próbny jest dla nowych członków. Wybierz plan, aby kontynuować."
+}

@@ -20,7 +20,7 @@ export const LOCALE_PICKER_OPTIONS: readonly LocalePickerOption[] = [
   { code: "es-mx", label: "🇲🇽 Español (México)" },
   { code: "es-ar", label: "🇦🇷 Español (Argentina)" },
   { code: "it", label: "🇮🇹 Italiano" },
-  { code: "pt", label: "🇵🇹 Português" },
+  { code: "pt", label: "🇧🇷 Português" },
   { code: "nl", label: "🇳🇱 Nederlands" },
   { code: "ru", label: "🇷🇺 Русский" },
   { code: "pl", label: "🇵🇱 Polski" },

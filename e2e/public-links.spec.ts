@@ -1,6 +1,22 @@
 import { test, expect } from "@playwright/test";
 
-const SEEDS = ["/", "/pricing", "/privacy", "/terms", "/cookies", "/kvkk", "/delete-account"];
+// Its own address: the page rate limit is per IP and the other specs share one.
+test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.18" } });
+
+const SEEDS = [
+  "/",
+  "/pricing",
+  "/help",
+  "/trust",
+  "/about",
+  "/privacy",
+  "/terms",
+  "/refund",
+  "/cookies",
+  "/kvkk",
+  "/disclaimer",
+  "/delete-account",
+];
 
 test("public indexable pages have no broken internal links or redirect chains", async ({
   page,
@@ -9,6 +25,7 @@ test("public indexable pages have no broken internal links or redirect chains", 
   const seen = new Set<string>();
   const broken: string[] = [];
   const chains: string[] = [];
+  const anchors = new Map<string, Set<string>>();
 
   for (const seed of SEEDS) {
     await page.goto(seed);
@@ -18,6 +35,9 @@ test("public indexable pages have no broken internal links or redirect chains", 
         .filter(Boolean),
     );
     for (const href of hrefs) {
+      const [target, id] = href.split("#");
+      const owner = target || seed;
+      if (id && SEEDS.includes(owner)) anchors.set(owner, (anchors.get(owner) ?? new Set()).add(id));
       if (href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
         continue;
       }
@@ -52,6 +72,13 @@ test("public indexable pages have no broken internal links or redirect chains", 
         broken.push(`${seed} -> ${path} (${status})`);
       }
     }
+  }
+
+  // A link to a part of a page must find that part.
+  for (const [path, ids] of anchors) {
+    await page.goto(path);
+    const missing = await page.evaluate((all) => all.filter((id) => !document.getElementById(id)), [...ids]);
+    broken.push(...missing.map((id) => `${path}#${id} has no target`));
   }
 
   expect(broken, broken.join("\n")).toEqual([]);

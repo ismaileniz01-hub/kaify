@@ -14,6 +14,7 @@ vi.mock("@/lib/events/emit", () => ({ emitDomainEvent: (e: { type: string }) => 
 vi.mock("@/lib/cache/invalidate", () => ({
   invalidateSessionSliceCaches: async (id: string) => void h.invalidated.push(id),
 }));
+vi.mock("@/lib/auth/admin-access", () => ({ resolveIsHubAdmin: async (id: string) => id !== "left-the-team" }));
 vi.mock("@/lib/services/notifications.service", () => ({
   createNotification: async (n: unknown) => void h.notifications.push(n),
 }));
@@ -26,6 +27,7 @@ import {
   listAdminSupportTickets,
   sendAdminSupportReply,
   sendUserSupportMessage,
+  setSupportTicketStatus,
 } from "@/lib/services/support.service";
 
 const fail = { data: null, error: { message: "boom", code: "XX000" } };
@@ -132,10 +134,43 @@ describe("support (user side)", () => {
     db.queue("support_tickets:select", { data: [], error: null }, { data: [ticket], error: null });
     db.queue("support_tickets:insert", { data: ticket, error: null });
     db.queue("support_messages:select", { data: [message], error: null });
-    const t = await sendUserSupportMessage("u1", "  hi  ");
+    const t = await sendUserSupportMessage("u1", "  hi  ", { topic: "payment", client: "iPhone · Kaify · 1.0.4" });
+    expect(db.callsTo("support_tickets", "insert")[0]!.payload).toEqual({
+      user_id: "u1",
+      subject: "payment · iPhone · Kaify · 1.0.4",
+    });
     expect(db.callsTo("support_messages", "insert")[0]!.payload).toEqual({ ticket_id: "t1", sender: "user", body: "hi" });
     expect(db.callsTo("support_tickets", "update")).toHaveLength(1);
     expect(t.messages).toHaveLength(1);
+  });
+
+  it("shows a closed conversation and opens it again when the member writes", async () => {
+    db.queue("support_tickets:select", { data: [{ ...ticket, status: "closed" }], error: null });
+    db.queue("support_messages:select", { data: [message], error: null });
+    expect((await getUserSupportTicket("u1")).status).toBe("closed");
+    db.reset();
+    db.queue("support_tickets:select", { data: [{ ...ticket, status: "closed" }], error: null }, { data: [ticket], error: null });
+    db.queue("support_messages:select", { data: [message], error: null }, { data: [message], error: null });
+    await sendUserSupportMessage("u1", "again");
+    expect(db.callsTo("support_tickets", "insert")).toHaveLength(0);
+    expect(db.callsTo("support_tickets", "update")[0]!.payload).toMatchObject({ status: "open" });
+  });
+
+  it("rings the support team without the message itself", async () => {
+    db.queue("support_tickets:select", { data: [ticket], error: null }, { data: [ticket], error: null });
+    db.queue("profiles:select", (call) =>
+      filterValue(call, "eq", "role") === "admin"
+        ? { data: [{ id: "boss" }, { id: "left-the-team" }], error: null }
+        : { data: { display_name: "Ada" }, error: null },
+      (call) =>
+        filterValue(call, "eq", "role") === "admin"
+          ? { data: [{ id: "boss" }, { id: "left-the-team" }], error: null }
+          : { data: { display_name: "Ada" }, error: null });
+    await sendUserSupportMessage("u1", "my knee hurts");
+    expect(h.notifications).toEqual([
+      expect.objectContaining({ userId: "boss", params: { name: "Ada" }, url: "/admin/support" }),
+    ]);
+    expect(JSON.stringify(h.notifications)).not.toContain("knee");
   });
 
   it("rejects empty messages and reports write failures", async () => {
@@ -156,7 +191,60 @@ describe("support (admin side)", () => {
       error: null,
     });
     const list = await listAdminSupportTickets();
-    expect(list[0]).toMatchObject({ userName: "User", lastMessage: "S", userEmail: null });
+    expect(list[0]).toMatchObject({ userName: "User", topic: "other", userEmail: null, waiting: true });
+  });
+
+  it("puts who waits first, the longest wait on top, and closed talks last", async () => {
+    const row = (id: string, updated_at: string, last_sender: string, status = "open") => ({
+      id, user_id: id, user_name: id, subject: "app · Android · Kaify", status, updated_at, last_message: "x", last_sender,
+    });
+    db.queue("rpc:admin_list_support_inbox", {
+      data: [
+        row("closed", "2026-12-05", "user", "closed"),
+        row("answered", "2026-12-04", "admin"),
+        row("new", "2026-12-03", "user"),
+        row("old", "2026-12-01", "user"),
+      ],
+      error: null,
+    });
+    const list = await listAdminSupportTickets();
+    expect(list.map((x) => x.id)).toEqual(["old", "new", "answered", "closed"]);
+    expect(list[0]).toMatchObject({ waiting: true, topic: "app", client: "Android · Kaify" });
+  });
+
+  it("answers Premium members first, as the pricing page says", async () => {
+    const row = (id: string, updated_at: string, last_sender = "user") => ({
+      id, user_id: id, user_name: id, subject: "app · Android · Kaify", status: "open", updated_at, last_message: "x", last_sender,
+    });
+    db.queue("rpc:admin_list_support_inbox", {
+      data: [row("p-answered", "2026-12-06", "admin"), row("p-new", "2026-12-05"), row("p-old", "2026-12-04"), row("essential", "2026-12-01")],
+      error: null,
+    });
+    db.queue("profiles:select", (call) => {
+      expect(filterValue(call, "eq", "tier")).toBe("premium_max");
+      return { data: [{ id: "p-new" }, { id: "p-old" }, { id: "p-answered" }], error: null };
+    });
+    const list = await listAdminSupportTickets();
+    expect(list.map((x) => x.id)).toEqual(["p-old", "p-new", "essential", "p-answered"]);
+    expect(list.map((x) => x.premium)).toEqual([true, true, false, true]);
+  });
+
+  it("asks who wrote last itself while the database function does not say it", async () => {
+    db.queue("rpc:admin_list_support_inbox", {
+      data: [{ id: "t1", user_id: "u1", user_name: "A", subject: "S", status: "open", updated_at: "x", last_message: "m" }],
+      error: null,
+    });
+    db.queue("support_messages:select", { data: { ticket_id: "t1", body: "m", sender: "user" }, error: null });
+    expect((await listAdminSupportTickets())[0]!.waiting).toBe(true);
+  });
+
+  it("closes and reopens a conversation", async () => {
+    db.queue("support_tickets:update", { data: { id: "t1" }, error: null });
+    await setSupportTicketStatus("t1", "closed");
+    expect(db.callsTo("support_tickets", "update")[0]!.payload).toEqual({ status: "closed" });
+    db.reset();
+    db.queue("support_tickets:update", { data: null, error: null });
+    await expect(setSupportTicketStatus("nope", "open")).rejects.toMatchObject({ code: "NOT_FOUND" });
   });
 
   it("falls back to the tables, preferring tickets with messages", async () => {
@@ -183,7 +271,7 @@ describe("support (admin side)", () => {
   it("lists tickets without messages, and fails if tickets cannot be read", async () => {
     db.queue("support_tickets:select", { data: [{ id: "t3", user_id: "u3", subject: "C", status: "open", updated_at: "3" }], error: null });
     db.queue("profiles:select", fail);
-    expect(await listAdminSupportTickets()).toEqual([expect.objectContaining({ id: "t3", userName: "User", lastMessage: "C" })]);
+    expect(await listAdminSupportTickets()).toEqual([expect.objectContaining({ id: "t3", userName: "User", lastMessage: "" })]);
     db.reset();
     expect(await listAdminSupportTickets()).toEqual([]);
     db.queue("support_tickets:select", fail);
@@ -197,7 +285,11 @@ describe("support (admin side)", () => {
     db.queue("support_messages:select", { data: [{ id: "m1", sender: "user", body: "last", created_at: "1" }], error: null });
     const out = await getAdminSupportTicket("t1");
     expect(out.ticket).toMatchObject({ userEmail: "ada@example.com", userName: "User", lastMessage: "last" });
-    expect(out.profile).toBeNull();
+    expect(out.member).toBeNull();
+    expect(out.quickReplies.checking).toContain("User");
+    const read = db.callsTo("profiles", "select").at(-1)!;
+    // The person answering never sees health notes, weight or age.
+    expect(read.columns).not.toMatch(/\*|health|allerg|weight|birth/);
   });
 
   it("replies, reopens the ticket and notifies the user with a short preview", async () => {

@@ -1,120 +1,127 @@
 "use client";
 
-import { Send } from "lucide-react";
-import { useCallback, useEffect, useState } from "react";
+import { IdCard } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { HelpAnswers } from "@/components/support/HelpAnswers";
+import { SupportThread } from "@/components/support/SupportThread";
+import { AppVersion, useAppVersion } from "@/components/settings/AppVersion";
+import { SettingsGroup, SettingsPage, SettingsRow } from "@/components/settings/SettingsKit";
+import { useSavedMark } from "@/components/settings/use-saved-mark";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
+import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
 import { apiGet, apiPost } from "@/lib/api/client";
+import { errorToMessage } from "@/lib/i18n/api-error";
 import { useLang } from "@/lib/lang-context";
 import type { SupportTicketDTO } from "@/lib/services/support.service";
-import { EmptyState } from "@/components/EmptyState";
-import { InlineAlert } from "@/components/InlineAlert";
-import { AppHeader } from "@/components/navigation/AppHeader";
-import { useOfflineRetry } from "@/hooks/useOfflineRetry";
-import { errorToMessage } from "@/lib/i18n/api-error";
-import { useScrollFocusedInputIntoView } from "@/hooks/useScrollFocusedInputIntoView";
+import { useSession } from "@/lib/session-context";
+import type { SupportTopic } from "@/lib/support/subject";
+import { copyText } from "@/lib/ui/copy-text";
 
+/** An open screen looks for an answer this often. */
+const REFRESH_MS = 20_000;
+
+/** Help: answers to the common questions first, then a talk with the team. */
 export default function ContactSupportPage() {
   const { t } = useLang();
+  const { profile } = useSession();
+  const appVersion = useAppVersion();
+  const { saved, markSaved } = useSavedMark();
   useScrollFocusedInputIntoView();
   const [ticket, setTicket] = useState<SupportTicketDTO | null>(null);
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<{ text: string; load: boolean } | null>(null);
+  const sending = useRef(false);
 
-  const load = useCallback(() => {
-    void apiGet<SupportTicketDTO>("/api/support")
-      .then(setTicket)
-      .catch((err) => setError(errorToMessage(err, t) || t("support.error.load")));
-  }, [t]);
+  const load = useCallback(
+    (quiet = false) => {
+      void apiGet<SupportTicketDTO>("/api/support")
+        .then((next) => {
+          // An older answer must not wipe the message that is being sent.
+          if (sending.current) return;
+          setTicket(next);
+          setError((current) => (current?.load ? null : current));
+        })
+        .catch((err) => {
+          if (!quiet) setError({ text: errorToMessage(err, t) || t("support.error.load"), load: true });
+        });
+    },
+    [t],
+  );
 
   useOfflineRetry(load);
+  useEffect(() => load(), [load]);
 
+  const talking = Boolean(ticket?.messages.length);
   useEffect(() => {
-    load();
-  }, [load]);
+    if (!talking) return;
+    const refresh = () => {
+      if (document.visibilityState === "visible") load(true);
+    };
+    const timer = window.setInterval(refresh, REFRESH_MS);
+    document.addEventListener("visibilitychange", refresh);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", refresh);
+    };
+  }, [load, talking]);
 
-  const send = async () => {
-    if (!message.trim() || busy) return;
-    setBusy(true);
+  const send = async (message: string, topic: SupportTopic | null): Promise<boolean> => {
+    if (sending.current) return false;
+    sending.current = true;
     setError(null);
     try {
-      const updated = await apiPost<SupportTicketDTO>("/api/support", {
-        message: message.trim(),
+      const next = await apiPost<SupportTicketDTO>("/api/support", {
+        message,
+        ...(topic ? { topic } : {}),
+        ...(appVersion ? { appVersion } : {}),
       });
-      setTicket(updated);
-      setMessage("");
+      setTicket(next);
+      return true;
     } catch (err) {
-      setError(errorToMessage(err, t) || t("support.error.send"));
+      setError({ text: errorToMessage(err, t) || t("support.error.send"), load: false });
+      return false;
     } finally {
-      setBusy(false);
+      sending.current = false;
     }
   };
 
-  const retry = () => {
-    setError(null);
-    if (message.trim()) {
-      void send();
-      return;
-    }
-    load();
-  };
+  const thread = (
+    <SupportThread
+      key="thread"
+      ticket={ticket}
+      index={talking ? 0 : 2}
+      onSend={send}
+    />
+  );
+  const answers = <HelpAnswers key="answers" index={1} />;
 
   return (
-    <div className="phone-shell relative flex flex-col">
-      <AppHeader
-        backHref="/settings"
-        backLabel={t("nav.back")}
-        title={t("settings.contact")}
-      />
+    <SettingsPage
+      title={t("settings.help")}
+      error={error?.text}
+      onDismissError={() => setError(null)}
+      onRetry={error?.load ? () => load() : undefined}
+    >
+      {talking ? [thread, answers] : [answers, thread]}
 
-      <main className="flex flex-1 flex-col gap-3 overflow-y-auto px-4 pb-6 pt-1">
-        <p className="ink-label px-1">{t("support.intro")}</p>
-
-        <div className="ink-panel flex-1 space-y-2 p-3">
-          {(ticket?.messages ?? []).map((m) => (
-            <div
-              key={m.id}
-              className="st-bubble"
-              data-side={m.sender === "user" ? "user" : "team"}
-            >
-              {m.body}
-            </div>
-          ))}
-          {!ticket?.messages.length && !error && (
-            <EmptyState title={t("support.empty")} className="py-6" />
-          )}
-        </div>
-
-        {error && (
-          <InlineAlert
-            variant="error"
-            message={error}
-            onRetry={retry}
-            onDismiss={() => setError(null)}
-          />
-        )}
-
-        <div className="flex gap-2" data-keyboard-scope>
-          <input
-            value={message}
-            onChange={(e) => setMessage(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") void send();
+      {profile?.id ? (
+        <SettingsGroup index={3}>
+          <SettingsRow
+            icon={IdCard}
+            tone="plain"
+            label={t("support.user_id")}
+            hint={saved === "id" ? t("support.copied") : <span className="hc-id">{profile.id}</span>}
+            saved={saved === "id"}
+            copies
+            onClick={() => {
+              void copyText(profile.id).then((ok) => ok && markSaved("id"));
             }}
-            placeholder={t("support.placeholder")}
-            className="st-input min-w-0 flex-1 px-3 py-3 text-sm"
           />
-          <button
-            type="button"
-            data-keyboard-cta
-            disabled={busy || !message.trim()}
-            onClick={() => void send()}
-            aria-label={t("support.send")}
-            className="ink-icon-button st-send h-11 w-11 shrink-0 disabled:opacity-40"
-          >
-            <Send className="h-4 w-4" />
-          </button>
-        </div>
-      </main>
-    </div>
+        </SettingsGroup>
+      ) : null}
+
+      <div className="st-footer">
+        <AppVersion />
+      </div>
+    </SettingsPage>
   );
 }

@@ -81,7 +81,7 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
   if (!isCreemServerConfigured()) {
     throw new ApiError(
       "SERVICE_UNAVAILABLE",
-      "Cannot stop billing before deleting this account. Open Manage billing, or try again later.",
+      "Cannot stop billing before deleting this account. Open Membership, or try again later.",
     );
   }
 
@@ -109,7 +109,7 @@ async function cancelCreemSubscriptionsImmediately(userId: string): Promise<void
   if (failures.length > 0) {
     throw new ApiError(
       "CONFLICT",
-      "Could not stop billing. Cancel your plan in Manage billing, then delete the account.",
+      "Could not stop billing. Cancel your plan under Membership, then delete the account.",
     );
   }
 }

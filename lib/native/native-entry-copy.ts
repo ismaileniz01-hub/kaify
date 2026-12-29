@@ -1,7 +1,7 @@
 /**
  * K-113: the native handoff page used to greet every user in Turkish. The
- * markup ships English; the boot script swaps in Turkish when the device
- * language is Turkish (the two languages the native shell supports).
+ * markup ships English; the boot script swaps in the device language. The
+ * other languages are in lib/i18n/copy/entry.json (native-entry-copy-all.ts).
  */
 export type NativeEntryCopy = {
   opening: string;

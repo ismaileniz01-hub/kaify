@@ -10,8 +10,11 @@ import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   NATIVE_ENTRY_BOOT_SCRIPT,
+  NATIVE_ENTRY_COPY_ID,
   nativeSessionHandoffHtml,
 } from "@/lib/native/native-entry-boot";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
+import { NATIVE_ENTRY_COPY_JSON } from "@/lib/native/native-entry-copy-all";
 import {
   nativeAuthErrorMessage,
   nativeLoginCopy,
@@ -62,8 +65,15 @@ describe("native shell copy follows the device language (K-113)", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("English and Turkish copy have the same keys", () => {
-    expect(Object.keys(nativeLoginCopy("tr")).sort()).toEqual(Object.keys(nativeLoginCopy("en")).sort());
+  it("shows every sentence of the sign-in screen in every language, else in English", () => {
+    const shape = (value: unknown): unknown =>
+      value && typeof value === "object"
+        ? Object.fromEntries(Object.entries(value).map(([key, inner]) => [key, shape(inner)]).sort())
+        : typeof value === "string" && value.trim() !== "";
+    const want = shape(nativeLoginCopy("en"));
+    for (const code of SUPPORTED_LOCALES) {
+      expect(shape(nativeLoginCopy(code)), code).toEqual(want);
+    }
   });
 
   it("maps API error codes to the right language and purpose", () => {
@@ -82,11 +92,22 @@ describe("native shell copy follows the device language (K-113)", () => {
 describe("native handoff page language (K-113)", () => {
   afterEach(() => vi.unstubAllGlobals());
 
+  it("has all words of the handoff page in each language it ships", () => {
+    const all = JSON.parse(NATIVE_ENTRY_COPY_JSON) as Record<string, Record<string, string>>;
+    expect(Object.keys(all)).toEqual(expect.arrayContaining(["en", "tr"]));
+    expect(Object.keys(all).filter((code) => !(SUPPORTED_LOCALES as readonly string[]).includes(code))).toEqual([]);
+    for (const copy of Object.values(all)) {
+      expect(Object.keys(copy).sort()).toEqual(["back", "opening", "retry", "sessionMissing"]);
+      for (const text of Object.values(copy)) expect(text.trim()).not.toBe("");
+    }
+  });
+
   function runBoot(language: string): { status: string; retry: string; back: string } {
     const nodes: Record<string, { textContent: string; hidden?: boolean; setAttribute: () => void; className?: string; addEventListener: () => void }> = {};
     for (const id of ["native-entry-status", "native-entry-actions", "native-entry-retry", "native-entry-back"]) {
       nodes[id] = { textContent: "", setAttribute: () => undefined, addEventListener: () => undefined };
     }
+    nodes[NATIVE_ENTRY_COPY_ID] = { textContent: NATIVE_ENTRY_COPY_JSON, setAttribute: () => undefined, addEventListener: () => undefined };
     const memory = { getItem: () => null, setItem: () => undefined };
     const env = {
       document: { getElementById: (id: string) => nodes[id] ?? null, cookie: "" },
@@ -122,5 +143,6 @@ describe("native handoff page language (K-113)", () => {
       retry: "Tekrar dene",
       back: "Girişe dön",
     });
+    expect(runBoot("xx-XX").retry).toBe("Try again");
   });
 });

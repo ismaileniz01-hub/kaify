@@ -19,7 +19,7 @@ export function CoachFeedbackReasons({
           key={reason}
           type="button"
           onClick={() => onPick(reason)}
-          className="min-h-9 rounded-full border border-white/15 bg-white/5 px-3 text-xs text-zinc-100 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-400"
+          className="min-h-9 rounded-full border border-white/15 bg-white/5 px-3 text-xs text-zinc-100 transition-colors hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400"
         >
           {t(`chat.feedback.${reason}`)}
         </button>

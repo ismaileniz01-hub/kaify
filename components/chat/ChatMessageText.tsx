@@ -30,14 +30,14 @@ export function ChatMessageText({
   className = "",
   streaming = false,
   typeIn = false,
-  metaSpace = false,
+  metaSpace,
 }: {
   text: string;
   className?: string;
   streaming?: boolean;
   typeIn?: boolean;
-  /** Keep room at the end of the last line for the time and ticks. */
-  metaSpace?: boolean;
+  /** The time shown at the end of the last line: the text keeps that much room free. */
+  metaSpace?: string;
 }) {
   const visible = stripMedicalDisclaimer(coachVisibleMessage(text));
   const revealed = useTypedReveal(visible, typeIn);
@@ -60,7 +60,7 @@ export function ChatMessageText({
       {streaming || catchingUp ? (
         <span className="chat-stream-caret" aria-hidden />
       ) : null}
-      {metaSpace ? <span className="chat-meta-space" aria-hidden /> : null}
+      {metaSpace ? <span className="chat-meta-space" data-time={metaSpace} aria-hidden /> : null}
     </p>
   );
 }

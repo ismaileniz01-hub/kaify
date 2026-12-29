@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Jeg beder om øjeblikkelig adgang til Kaify Ai. Jeg forstår, at når tjenesten starter, mister jeg min fortrydelsesret, hvor loven tillader det, og at betalinger ellers er endelige.",
+  "pricing.renew.sign_in_first": "Log først ind med samme e-mail, og vælg så din plan.",
+  "pricing.renew.sign_in": "Log ind",
+  "pricing.renew.ready": "Du er logget ind. Vælg en plan for at forny.",
+  "pricing.cta.manage_plan": "Administrer abonnement",
+  "checkout.consent_needed": "Sæt kryds i boksen ovenfor for at fortsætte.",
+  "checkout.terms_consent": "Jeg har læst og accepterer:",
+  "checkout.one_time.title": "Livstids-Premium",
+  "checkout.one_time.note": "Én betaling, Premium for livet. Den fornyes aldrig.",
+  "checkout.one_time.cta": "Fortsæt til betaling",
+  "checkout.trial.title": "Prøveperiode på {days} dage",
+  "checkout.trial.cta": "Fortsæt til betaling",
+  "checkout.trial.used": "Prøveperioden er for nye medlemmer. Vælg en plan for at fortsætte."
+}

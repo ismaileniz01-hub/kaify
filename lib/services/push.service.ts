@@ -6,6 +6,7 @@ import { isPushConfigured, webpush } from "@/lib/push/vapid";
 import { isFcmConfigured, sendFcmMessage } from "@/lib/push/fcm";
 import { renderPushCopy } from "@/lib/push/messages";
 import { visualFor } from "@/lib/notifications/config";
+import { notificationPath } from "@/lib/notifications/path";
 import type { CreateNotificationInput } from "@/lib/services/notifications.service";
 
 /**
@@ -270,7 +271,7 @@ export async function pushNotification(
     title: copy.title,
     body: copy.body,
     tag: input.type,
-    url: input.url ?? "/welcome",
+    url: input.url ?? notificationPath(input.titleKey),
     icon: visual.avatar,
   };
 

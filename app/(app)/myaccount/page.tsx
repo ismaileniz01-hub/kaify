@@ -1,11 +1,6 @@
-import type { Metadata } from "next";
-import { MyAccountPage } from "@/components/account/MyAccountPage";
+import { permanentRedirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "My Account — Kaify Ai",
-  description: "Manage your Kaify Ai profile, photo, and account details.",
-};
-
+/** My Account became part of Settings; old links and bookmarks still work. */
 export default function MyAccountRoute() {
-  return <MyAccountPage />;
+  permanentRedirect("/settings");
 }

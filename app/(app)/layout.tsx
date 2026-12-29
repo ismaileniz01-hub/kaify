@@ -7,13 +7,11 @@ import { NavigationExperience } from "@/components/navigation/NavigationExperien
 import { AppChrome } from "@/components/navigation/AppChrome";
 // K-120: light-theme.css is not loaded while LIGHT_THEME_ENABLED is false
 // (lib/theme-context.tsx); import it here again when the light theme returns.
-import "../styles/marketing/landing.css";
-import "../styles/marketing/landing-sections.css";
-import "../styles/marketing/landing-extras.css";
-import "../styles/marketing/pricing-signup.css";
+import "../styles/site/base.css";
 import "@fontsource-variable/google-sans-flex/rond.css";
 import "../styles/app/tokens.css";
 import "../styles/app/components.css";
+import "../styles/app/forms.css";
 import "../styles/app/motion.css";
 import "../styles/app/arrival.css";
 import "../styles/app/arrival-brand.css";
@@ -30,6 +28,7 @@ import "../styles/app/messages-effects.css";
 import "../styles/app/chat-thread.css";
 import "../styles/app/chat-message-motion.css";
 import "../styles/app/chat-extras.css";
+import "../styles/app/team-chat.css";
 import "../styles/app/streak-share.css";
 import "../styles/app/streak.css";
 import "../styles/app/streak-road.css";
@@ -42,6 +41,9 @@ import "../styles/app/form-judge.css";
 import "../styles/app/workout-run.css";
 import "../styles/app/leaderboard.css";
 import "../styles/app/settings.css";
+import "../styles/app/settings-sheets.css";
+import "../styles/app/help.css";
+import "../styles/app/admin.css";
 
 /** Default: product chrome is not indexed. Pricing overrides to INDEX. */
 export const metadata: Metadata = {

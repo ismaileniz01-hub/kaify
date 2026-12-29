@@ -138,11 +138,11 @@ export function AiConsentGate() {
             />
             <span className="text-sm text-zinc-300">
               {t("consent.terms.accept_box")}{" "}
-              <Link href={TERMS_PATH} className="text-emerald-400 underline">
+              <Link href={TERMS_PATH} className="text-violet-300 underline">
                 {t("login.terms_link")}
               </Link>{" "}
               {t("common.and")}{" "}
-              <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+              <Link href={PRIVACY_PATH} className="text-violet-300 underline">
                 {t("login.privacy_link")}
               </Link>
               .
@@ -178,7 +178,7 @@ export function AiConsentGate() {
 
         <p className="mt-3 text-xs text-zinc-500">
           {t("consent.ai.footer")}{" "}
-          <Link href={PRIVACY_PATH} className="text-emerald-400 underline">
+          <Link href={PRIVACY_PATH} className="text-violet-300 underline">
             {t("login.privacy_link")}
           </Link>
         </p>
@@ -189,7 +189,7 @@ export function AiConsentGate() {
           type="button"
           disabled={loading || !canSubmit}
           onClick={() => void submit()}
-          className="mt-4 w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="mt-4 w-full rounded-xl bg-violet-600 py-3 text-sm font-semibold text-white disabled:opacity-50"
         >
           {loading
             ? t("common.loading")

@@ -61,7 +61,7 @@ create table auth.users (
   is_anonymous boolean default false, created_at timestamptz default now(), updated_at timestamptz default now()
 );
 create table auth.identities (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users on delete cascade, provider text, identity_data jsonb, created_at timestamptz default now());
-create table auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users on delete cascade, created_at timestamptz default now());
+create table auth.sessions (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users on delete cascade, created_at timestamptz default now(), updated_at timestamptz default now(), not_after timestamptz, refreshed_at timestamp, user_agent text, ip inet);
 create table auth.mfa_factors (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users on delete cascade, status text);
 grant all on all tables in schema auth to supabase_auth_admin, service_role;
 create function auth.jwt() returns jsonb language sql stable as $$

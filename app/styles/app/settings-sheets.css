@@ -1,0 +1,225 @@
+/* Settings, part two: what opens over the screen, the push card and
+   the notification panel. Rows: settings.css. Help and support: help.css. */
+
+/* ---------- Sheets and dialogs ---------- */
+
+.st-dialog,
+.st-sheet {
+  border: 1px solid var(--ink-line-strong);
+  background: var(--ink-1);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 0.55);
+}
+
+.st-dialog {
+  border-radius: var(--r-hero);
+}
+
+.st-sheet {
+  border-radius: var(--r-hero) var(--r-hero) 0 0;
+}
+
+@media (min-width: 640px) {
+  .st-sheet {
+    border-radius: var(--r-hero);
+  }
+}
+
+.st-dialog__title {
+  font-size: 1.125rem;
+}
+
+.st-ask {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem 1.25rem;
+  text-align: center;
+}
+
+.st-ask > .st-input,
+.st-ask > .premium-inline-alert {
+  width: 100%;
+}
+
+.st-qr {
+  width: 11rem;
+  height: 11rem;
+  padding: 0.5rem;
+  border-radius: var(--r-card);
+  background: #fff;
+}
+
+.st-sheet__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--ink-1);
+}
+
+.st-search {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-3);
+}
+
+.st-search:focus-within {
+  border-color: var(--accent);
+}
+
+.st-search input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  background: none;
+  color: var(--fg-1);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+
+.st-langs {
+  min-height: 50dvh;
+  padding: 0 0.5rem max(0.75rem, var(--safe-bottom));
+}
+
+.st-lang {
+  display: flex;
+  width: 100%;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: var(--r-control);
+  background: none;
+  color: var(--fg-2);
+  font: inherit;
+  font-size: 0.9375rem;
+  text-align: start;
+  cursor: pointer;
+}
+
+.st-lang[aria-selected="true"] {
+  background: var(--accent-soft);
+  color: var(--fg-1);
+}
+
+.st-lang svg {
+  color: var(--accent);
+}
+
+@media (hover: hover) {
+  .st-lang:hover {
+    color: var(--fg-1);
+  }
+}
+
+/* ---------- Footer ---------- */
+
+.st-footer {
+  display: grid;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0 0.5rem;
+  text-align: center;
+}
+
+.st-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1.125rem;
+}
+
+.st-footer a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  color: var(--fg-3);
+  font-size: 0.75rem;
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .st-footer a:hover {
+    color: var(--fg-1);
+  }
+}
+
+/* ---------- Push permission card ---------- */
+
+.push-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-1);
+}
+
+.push-card__icon {
+  display: inline-flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--r-control);
+  background: var(--ink-2);
+  color: var(--fg-2);
+}
+
+.push-card[data-state="on"] .push-card__icon {
+  color: var(--good);
+}
+
+.push-card[data-state="denied"] .push-card__icon {
+  color: var(--warn);
+}
+
+.push-wrap {
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+.st-board .push-wrap {
+  padding: 0;
+}
+
+/* ---------- Notification panel ---------- */
+
+body:has(.app-ui) .notif-panel {
+  background: var(--ink-1);
+  border-inline: 1px solid var(--ink-line);
+}
+
+.nc-item {
+  padding: 0.875rem;
+  border: 1px solid var(--ink-line);
+  border-radius: var(--r-card);
+  background: var(--ink-1);
+  transition: background-color var(--dur-press) var(--ease-ink), transform var(--dur-press) var(--ease-ink);
+}
+
+.nc-item:hover {
+  background: var(--ink-2);
+}
+
+.nc-item:active {
+  transform: scale(0.99);
+}
+
+.nc-item--unread {
+  border-color: var(--ink-line-strong);
+  background: var(--ink-2);
+}

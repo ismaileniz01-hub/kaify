@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "أطلب الوصول الفوري إلى Kaify Ai. أدرك أنه بمجرد بدء الخدمة، فإنني أفقد حقي في الانسحاب حيثما يسمح القانون بذلك، وأن المدفوعات نهائية بخلاف ذلك.",
+  "pricing.renew.sign_in_first": "سجّل الدخول أولًا بالبريد نفسه، ثم اختر خطتك.",
+  "pricing.renew.sign_in": "تسجيل الدخول",
+  "pricing.renew.ready": "لقد سجّلت الدخول. اختر خطة للتجديد.",
+  "pricing.cta.manage_plan": "إدارة الخطة",
+  "checkout.consent_needed": "يرجى وضع علامة في المربع أعلاه للمتابعة.",
+  "checkout.terms_consent": "لقد قرأت ووافقت على:",
+  "checkout.one_time.title": "بريميوم مدى الحياة",
+  "checkout.one_time.note": "دفعة واحدة، وبريميوم مدى الحياة. لا يتجدد أبدًا.",
+  "checkout.one_time.cta": "المتابعة إلى الدفع",
+  "checkout.trial.title": "تجربة لمدة {days} أيام",
+  "checkout.trial.cta": "المتابعة إلى الدفع",
+  "checkout.trial.used": "التجربة مخصصة للأعضاء الجدد. اختر خطة للمتابعة."
+}

@@ -5,9 +5,11 @@
  * server.
  */
 import { resolveTodayJob } from "@/lib/activation/today-job";
-import { PREVIEW_CHATS, PREVIEW_INBOX } from "./fixtures-chat";
+import { previewChats, previewInbox, previewTeam, type PreviewLang } from "./fixtures-chat";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
-import type { ProfileDTO } from "@/lib/types/domain.types";
+import type { ProfileDTO, UsageStatusDTO } from "@/lib/types/domain.types";
+import type { SessionDevicesDTO } from "@/lib/services/session-devices.service";
+import type { SupportTicketDTO } from "@/lib/services/support.service";
 import type { SessionBundleDTO } from "@/lib/services/session.service";
 import type { HomeDTO } from "@/lib/services/home.service";
 import { homeToday } from "@/lib/home/today";
@@ -50,7 +52,13 @@ export const PREVIEW_PROFILE: ProfileDTO = {
   billingCycle: "monthly",
   referralCode: "DENIZ7",
   referredByCode: null,
-  teamChatUnlocked: true,
+  healthNotes: { allergies: "Fıstık", healthConditions: "Sol dizde eski sakatlık", dislikedFoods: "" },
+  trainingSetup: {
+    trainingHistory: "1_3y",
+    trainingDaysPerWeek: 4,
+    activityLevel: "moderately_active",
+    dietaryPreference: "omnivore",
+  },
   createdAt: NOW,
   updatedAt: NOW,
 };
@@ -204,14 +212,53 @@ export const PREVIEW_SESSION: SessionBundleDTO = {
 };
 
 /** GET responses by path (query string ignored). Screens add theirs as they are redesigned. */
-export const PREVIEW_GET: Record<string, unknown> = {
+const hoursAgo = (hours: number) => new Date(Date.now() - hours * 3_600_000).toISOString();
+
+const usageNode = (used: number, limit: number, days: number) => ({
+  used,
+  limit,
+  remaining: limit - used,
+  percent: (used / limit) * 100,
+  warning: null,
+  resetsAt: new Date(Date.now() + days * 86_400_000).toISOString(),
+});
+
+/** The Pro plan's allowances: 25M tokens a month, 3 meal photos a day, 2 body photos a week. */
+const PREVIEW_USAGE: UsageStatusDTO = {
+  tier: "pro",
+  textWeek: usageNode(2_100_000, 6_250_000, 3),
+  textTokens: usageNode(9_400_000, 25_000_000, 17),
+  textDay: null,
+  mayaPhoto: usageNode(1, 3, 1),
+  leoPhoto: usageNode(1, 2, 3),
+};
+
+const PREVIEW_DEVICES: SessionDevicesDTO = {
+  available: true,
+  devices: [
+    { id: "00000000-0000-4000-8000-0000000000a1", label: "iPhone · Kaify", kind: "phone", current: true, lastSeenAt: NOW },
+    { id: "00000000-0000-4000-8000-0000000000a2", label: "Windows · Chrome", kind: "computer", current: false, lastSeenAt: hoursAgo(26) },
+  ],
+};
+
+const PREVIEW_SUPPORT: SupportTicketDTO = {
+  id: "00000000-0000-4000-8000-0000000000b1",
+  subject: "Support request",
+  status: "open",
+  updatedAt: hoursAgo(2),
+  messages: [
+    { id: "s1", sender: "user", body: "Merhaba, faturamı nereden indirebilirim?", createdAt: hoursAgo(5) },
+    { id: "s2", sender: "admin", body: "Merhaba Deniz! Ayarlar > Üyelik sayfasının altında tüm faturaların var.", createdAt: hoursAgo(2) },
+  ],
+};
+
+const PREVIEW_GET: Record<string, unknown> = {
   "/api/session": PREVIEW_SESSION,
   "/api/profile": PREVIEW_PROFILE,
   "/api/home": PREVIEW_HOME,
   "/api/analytics": PREVIEW_ANALYTICS,
   "/api/gems": PREVIEW_SESSION.gems,
   "/api/kai": PREVIEW_SESSION.kai,
-  "/api/messages": PREVIEW_INBOX,
   "/api/market": { items: [], activeAura: "none", ownedIds: ["blue"], ownedIcons: ["alex"] },
   "/api/market/chest": {
     canClaim: false,
@@ -236,6 +283,10 @@ export const PREVIEW_GET: Record<string, unknown> = {
     primaryGoal: "lose_weight",
     goalsConfigured: true,
   },
+  "/api/usage": PREVIEW_USAGE,
+  "/api/consent": { termsPrivacy: true, aiHealth: true, photoAnalysis: true, pushNotifications: false },
+  "/api/session/devices": PREVIEW_DEVICES,
+  "/api/support": PREVIEW_SUPPORT,
   "/api/leaderboard/country": {
     leaderboard: [
       ["de", 18_420, 612],
@@ -284,5 +335,34 @@ export const PREVIEW_GET: Record<string, unknown> = {
       available: true,
     },
   },
-  ...Object.fromEntries(Object.entries(PREVIEW_CHATS).map(([id, rows]) => [`/api/chat/${id}`, rows])),
 };
+
+/** One plain English line, so the picture of the English home screen has no Turkish in it. */
+const EN_MOTIVATION = "Small steps count when you take them every day.";
+
+/**
+ * The samples in the reader's language. Two switches in localStorage show the
+ * other states: `kaify-preview-tier` (a plan's name) and `kaify-preview-team`
+ * ("empty" or "open").
+ */
+export function previewGet(lang: PreviewLang, tier: string | null, team: string | null): Record<string, unknown> {
+  const profile = {
+    ...PREVIEW_PROFILE,
+    locale: lang,
+    tier: (tier ?? PREVIEW_PROFILE.tier) as ProfileDTO["tier"],
+    healthNotes:
+      lang === "tr"
+        ? PREVIEW_PROFILE.healthNotes
+        : { allergies: "Peanuts", healthConditions: "Old injury, left knee", dislikedFoods: "" },
+  };
+  const home = lang === "tr" ? PREVIEW_HOME : { ...PREVIEW_HOME, motivation: EN_MOTIVATION };
+  return {
+    ...PREVIEW_GET,
+    "/api/profile": profile,
+    "/api/home": home,
+    "/api/session": { ...PREVIEW_SESSION, profile, home },
+    "/api/messages": previewInbox(lang),
+    "/api/chat/team": previewTeam(lang, team),
+    ...Object.fromEntries(Object.entries(previewChats(lang)).map(([id, rows]) => [`/api/chat/${id}`, rows])),
+  };
+}

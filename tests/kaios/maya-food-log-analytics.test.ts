@@ -76,6 +76,27 @@ Toplam tahmini: ~1400-1600 kcal, 55-65g protein`;
   });
 });
 
+describe("what is left of the day is not a meal", () => {
+  it.each([
+    "You have about 555 kcal and 34 g of protein left. Grilled chicken, bulgur and yoghurt gets you there.",
+    "Bugün yaklaşık 555 kcal ve 34 g protein hakkın kaldı. Izgara tavuk, bulgur ve yoğurt tam oturur.",
+    "Kalan: 555 kcal, 34 g protein.",
+    "Du hast heute noch 555 kcal und 34 g Protein übrig.",
+    "Te quedan 555 kcal y 34 g de proteína (34 g protein).",
+  ])("%s", (text) => {
+    expect(extractMealMacrosFromCoachText(text)).toBeNull();
+    expect(macrosForMayaFoodLogConfirm({ coach: "maya", userMessage: "I ate pizza", assistantText: text })).toBeNull();
+  });
+
+  it("still reads the meal when the same answer also says what is left", () => {
+    expect(
+      extractMealMacrosFromCoachText(
+        "Two slices: about 570 kcal, protein 24 g, carbs 72 g, fat 20 g. You have 1,380 kcal left today.",
+      ),
+    ).toEqual({ calories: 570, protein: 24, carbs: 72, fat: 20 });
+  });
+});
+
 describe("macrosForMayaFoodLogConfirm", () => {
   it("queues confirmation when the user logged food and Maya listed macros", () => {
     expect(

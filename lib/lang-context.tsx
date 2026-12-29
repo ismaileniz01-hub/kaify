@@ -1,13 +1,30 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback, useMemo, type ReactNode } from "react";
-import enFallback from "@/lib/lang/en.json";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import en from "@/lib/lang/en.json";
 import { LOCALE_PICKER_OPTIONS, type LocalePickerOption } from "@/lib/i18n/locale-picker";
 import type { LangCode } from "@/lib/lang-context-types";
+import { detectLangFromNavigator } from "@/lib/i18n/detect-lang";
+import { LANG_WAIT_CLASS } from "@/lib/i18n/lang-wait";
+import { isRtlLang } from "@/lib/i18n/text-direction";
 import {
-  detectLangFromNavigator,
-  isPlaceholderCopy,
-} from "@/lib/i18n/detect-lang";
+  findText,
+  hasTexts,
+  loadTexts,
+  onTextsAdded,
+  registerTexts,
+  sourceCount,
+  type LangDict,
+} from "@/lib/i18n/text-sources";
 
 export type { LangCode } from "@/lib/lang-context-types";
 
@@ -17,20 +34,6 @@ export type LangOption = LocalePickerOption;
 export const LANG_OPTIONS: LangOption[] = [...LOCALE_PICKER_OPTIONS];
 
 export type UnitSystem = "metric" | "imperial";
-
-type LangDict = Record<string, string>;
-
-/** Right-to-left languages — the document direction must flip for these. */
-const RTL_LANGS: ReadonlySet<LangCode> = new Set<LangCode>([
-  "ar",
-  "he",
-  "fa",
-  "ur",
-]);
-
-export function isRtlLang(code: LangCode): boolean {
-  return RTL_LANGS.has(code);
-}
 
 /**
  * Persists the chosen language to the user's profile so the BACKEND
@@ -104,7 +107,7 @@ export function hasStoredLangPreference(): boolean {
 /** Dil JSON'larını dinamik import et */
 const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   tr: () => import("@/lib/lang/tr.json"),
-  en: () => import("@/lib/lang/en.json"),
+  en: () => Promise.resolve({ default: en }),
   de: () => import("@/lib/lang/de.json"),
   fr: () => import("@/lib/lang/fr.json"),
   es: () => import("@/lib/lang/es.json"),
@@ -159,6 +162,15 @@ const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   bn: () => import("@/lib/lang/bn.json"),
 };
 
+registerTexts("app", en, (code) => (langModules[code] ?? langModules.en!)().then((mod) => mod.default));
+
+// Ask for the reader's texts as soon as this file runs, before React starts.
+if (typeof window !== "undefined") {
+  const ask = () => void loadTexts(resolveClientLang("en")).catch(() => {});
+  ask();
+  onTextsAdded(ask);
+}
+
 export function LangProvider({
   children,
   initialLang = "en",
@@ -166,18 +178,23 @@ export function LangProvider({
   children: ReactNode;
   initialLang?: LangCode;
 }) {
-  const initialDictionary = enFallback;
-  const [lang, setLangState] = useState<LangCode>(() =>
-    resolveClientLang(initialLang),
-  );
+  // The first render must match the prerendered (English) HTML: texts, and also
+  // numbers, dates and country names, or React throws the whole page away and
+  // draws it again. The reader's language follows before the first paint.
+  const [lang, setLangState] = useState<LangCode>(initialLang);
   const [unit, setUnitState] = useState<UnitSystem>("metric");
-  const [dict, setDict] = useState<LangDict>(initialDictionary);
-  const [enDict, setEnDict] = useState<LangDict>(enFallback);
+  // The language whose texts are on the page. It changes only once they are here.
+  const [shown, setShown] = useState({ code: initialLang, sources: sourceCount() });
+  const show = useCallback((code: LangCode) => {
+    const next = { code, sources: sourceCount() };
+    setShown((now) => (now.code === next.code && now.sources === next.sources ? now : next));
+  }, []);
 
-  // Hydration sonrası cookie / html lang'i cihaz veya kayıtlı tercih ile eşitle.
-  useEffect(() => {
+  // Hydration sonrası dili, cookie'yi ve html lang'i cihaz veya kayıtlı tercih ile eşitle.
+  useLayoutEffect(() => {
     const detected = resolveClientLang(initialLang);
-    if (detected !== lang) setLangState(detected);
+    setLangState(detected);
+    if (hasTexts(detected)) show(detected);
     persistLangCookie(detected);
     document.documentElement.lang = detected;
     document.documentElement.dir = isRtlLang(detected) ? "rtl" : "ltr";
@@ -185,26 +202,33 @@ export function LangProvider({
     if (storedUnit === "metric" || storedUnit === "imperial") {
       setUnitState(storedUnit);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- first paint only; lang state is seeded from the same resolver
-  }, [initialLang]);
+  }, [initialLang, show]);
 
-
-  // Her zaman en.json'u da yükle (fallback için)
+  // Load the texts of the current language; a slower, older request never wins.
   useEffect(() => {
-    langModules["en"]().then((m) => {
-      setEnDict(m.default);
-    });
-  }, []);
+    let current = true;
+    const load = () =>
+      void loadTexts(lang)
+        .then(() => {
+          if (current) show(lang);
+        })
+        .catch(() => {
+          if (current) document.documentElement.classList.remove(LANG_WAIT_CLASS);
+        });
+    load();
+    const stop = onTextsAdded(load);
+    return () => {
+      current = false;
+      stop();
+    };
+  }, [lang, show]);
 
-  // Dil değişince JSON'u yükle
-  useEffect(() => {
-    const mod = langModules[lang];
-    if (mod) {
-      mod().then((m) => {
-        setDict(m.default);
-      });
+  // The boot script hid the page for readers of other languages; show it with their texts.
+  useLayoutEffect(() => {
+    if (shown.code === resolveClientLang(initialLang) && hasTexts(shown.code)) {
+      document.documentElement.classList.remove(LANG_WAIT_CLASS);
     }
-  }, [lang]);
+  }, [shown, initialLang]);
 
   const setLang = useCallback((code: LangCode) => {
     localStorage.setItem(STORAGE_KEY, code);
@@ -230,18 +254,8 @@ export function LangProvider({
 
   const t = useCallback(
     (key: string, params?: Record<string, string | number>): string => {
-      // 1. Önce mevcut dilin JSON'una bak
-      let text = dict[key];
-      // 2. Missing or leftover UNSUPPORTED_LANG → English
-      if (isPlaceholderCopy(text)) {
-        text = enDict[key];
-      }
-      if (isPlaceholderCopy(text)) {
-        text = enFallback[key as keyof typeof enFallback];
-      }
-      if (isPlaceholderCopy(text)) {
-        return key;
-      }
+      let text = findText(shown.code, key);
+      if (text === undefined) return key;
       if (params) {
         for (const [k, v] of Object.entries(params)) {
           text = text.replace(`{${k}}`, String(v));
@@ -249,7 +263,7 @@ export function LangProvider({
       }
       return text;
     },
-    [dict, enDict],
+    [shown],
   );
 
   const value = useMemo<LangContextType>(

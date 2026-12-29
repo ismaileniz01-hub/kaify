@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
+import { useRouter } from "next/navigation";
 import {
   Award,
   BarChart3,
@@ -24,6 +25,7 @@ import { PushToggle } from "@/components/notifications/PushToggle";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import { useToast } from "@/components/ui/ToastProvider";
 import { visualFor } from "@/lib/notifications/config";
+import { NOTIFICATION_HOME, notificationPath } from "@/lib/notifications/path";
 import type { NotificationDTO } from "@/lib/services/notifications.service";
 import type { NotificationType } from "@/lib/types/database.types";
 import { PremiumImage } from "@/components/ui/PremiumImage";
@@ -121,6 +123,7 @@ function NotificationPanel({
   const { notifications, unreadCount, loading, markAllRead, markRead, refresh } =
     useNotifications();
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     if (open) void refresh();
@@ -221,7 +224,13 @@ function NotificationPanel({
                   key={item.id}
                   item={item}
                   index={index}
-                  onClick={() => void markRead(item.id)}
+                  onClick={() => {
+                    void markRead(item.id);
+                    const path = notificationPath(item.titleKey);
+                    if (path === NOTIFICATION_HOME) return;
+                    onClose();
+                    router.push(path);
+                  }}
                 />
               ))}
             </div>

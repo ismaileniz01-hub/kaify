@@ -135,6 +135,7 @@ describe("support inbox", () => {
   });
 
   it("uses the inbox RPC when it is available", async () => {
+    from.mockImplementation(() => thenable({ data: [], error: null }));
     rpc.mockResolvedValue({
       data: [
         {
@@ -145,6 +146,7 @@ describe("support inbox", () => {
           status: "open",
           updated_at: "2026-08-28T12:00:00.000Z",
           last_message: "Uygulama açılmıyor",
+          last_sender: "user",
         },
       ],
       error: null,
@@ -154,7 +156,8 @@ describe("support inbox", () => {
     expect(tickets).toHaveLength(1);
     expect(tickets[0]?.userName).toBe("Ayşe");
     expect(tickets[0]?.lastMessage).toBe("Uygulama açılmıyor");
-    expect(from).not.toHaveBeenCalled();
+    // Only who is on Premium is asked for on top, never the messages one by one.
+    expect(from.mock.calls.map(([table]) => table)).toEqual(["profiles"]);
   });
 
   it("still lists tickets when last-message lookup fails", async () => {
@@ -191,7 +194,8 @@ describe("support inbox", () => {
     const tickets = await listAdminSupportTickets();
     expect(tickets).toHaveLength(1);
     expect(tickets[0]?.userName).toBe("Ayşe");
-    expect(tickets[0]?.lastMessage).toBe("Support request");
+    // Nobody may be overlooked because of it: an unknown last word counts as waiting.
+    expect(tickets[0]?.waiting).toBe(true);
   });
 
   it("throws instead of returning an empty inbox when the list query fails", async () => {

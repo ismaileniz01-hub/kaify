@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Tražim trenutni pristup Kaify Aiju. Razumijem da nakon što usluga počne gubim pravo na odustajanje tamo gdje to zakon dopušta te da su plaćanja inače konačna.",
+  "pricing.renew.sign_in_first": "Najprije se prijavi istim e-mailom, a zatim odaberi plan.",
+  "pricing.renew.sign_in": "Prijavi se",
+  "pricing.renew.ready": "Prijava je uspjela. Odaberi plan za obnovu.",
+  "pricing.cta.manage_plan": "Upravljaj paketom",
+  "checkout.consent_needed": "Označite gornji okvir za nastavak.",
+  "checkout.terms_consent": "Pročitao sam i slažem se sa:",
+  "checkout.one_time.title": "Doživotni Premium",
+  "checkout.one_time.note": "Jedna uplata, Premium zauvijek. Nikad se ne obnavlja.",
+  "checkout.one_time.cta": "Nastavi na plaćanje",
+  "checkout.trial.title": "Probno razdoblje od {days} dana",
+  "checkout.trial.cta": "Nastavi na plaćanje",
+  "checkout.trial.used": "Probno razdoblje je za nove članove. Odaberite plan za nastavak."
+}

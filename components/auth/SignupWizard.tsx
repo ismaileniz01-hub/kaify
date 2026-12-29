@@ -1,15 +1,23 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
 import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { recordHealthConsent } from "@/lib/legal/record-health-consent";
-import { ScrollReveal } from "@/components/landing/ScrollReveal";
-import { FloatingOrbs } from "@/components/landing/FloatingOrbs";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
+import { ArrowIcon, BackIcon, OutIcon } from "@/components/kai-stage/icons";
+import { useKai } from "@/components/kai-stage/KaiStage";
+import { calmCard, shakeCard } from "@/components/kai-stage/shake";
+import { useLateCaptcha } from "@/components/kai-stage/use-late-captcha";
 import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
@@ -64,9 +72,11 @@ import {
   SignupBodyStep,
   SignupEmailStep,
   SignupNutritionStep,
+  SocialButtons,
   type SignupStepProps,
   type UnitSystem,
 } from "./signup-wizard-steps";
+import "./signup.css";
 
 type WizardStepId =
   | "email"
@@ -117,7 +127,10 @@ function lbsToKg(lbs: number): number {
 }
 
 type Props = {
+  /** Where to go after the profile: usually the checkout of the plan picked before. */
   redirectTo?: string;
+  /** Told when the longer profile steps start, so the stage can make room. */
+  onProfileSteps?: (on: boolean) => void;
 };
 
 function storePendingLegalConsent(): void {
@@ -131,9 +144,11 @@ function storePendingLegalConsent(): void {
   );
 }
 
-export function SignupWizard({ redirectTo = "/pricing" }: Props) {
-  void redirectTo;
+export function SignupWizard({ redirectTo = "/pricing", onProfileSteps }: Props) {
   const { lang, t } = useLang();
+  const kai = useKai();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const captchaOn = useLateCaptcha(rootRef);
   useScrollFocusedInputIntoView();
   useKeyboardOffset();
   const { isAuthenticated, isLoading, profile, refreshSession } = useSession();
@@ -209,6 +224,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       firstStepRenderRef.current = false;
       return;
     }
+    calmCard(rootRef.current);
     stepTitleRef.current?.focus({ preventScroll: false });
   }, [stepIndex]);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
@@ -265,7 +281,21 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   }, []);
 
   const currentStep = flow[stepIndex] ?? "email";
-  const progressPct = Math.round(((stepIndex + 1) / progressTotal) * 100);
+
+  const inProfile = currentStep !== "email" && currentStep !== "verify";
+  useEffect(() => {
+    onProfileSteps?.(inProfile);
+  }, [inProfile, onProfileSteps]);
+
+  /** Say what is wrong on the card and through Kai. */
+  const fail = useCallback(
+    (message: string) => {
+      setError(message);
+      shakeCard(rootRef.current);
+      kai.react("emailInvalid");
+    },
+    [kai],
+  );
 
   const heightNum = useMemo(() => {
     if (unitSystem === "metric") {
@@ -295,13 +325,14 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       if (hasPaidPlan(profile)) {
         return;
       }
-      void redirectToWebCheckoutAfterSignup();
+      void redirectToWebCheckoutAfterSignup(redirectTo);
     }
   }, [
     alreadyAuthedNeedsProfile,
     isAuthenticated,
     isLoading,
     profile,
+    redirectTo,
   ]);
 
   const buildPayload = useCallback((): OnboardingInput => {
@@ -364,14 +395,15 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       // K-065: consent is stored before any health data is.
       await recordHealthConsent("signup_wizard");
       await apiPost<ProfileDTO>("/api/onboarding", data);
+      kai.react("success");
       await refreshSession();
       if (flowKind === "paid" || hasPaidPlan(profile)) {
         window.location.assign("/welcome");
         return;
       }
-      await redirectToWebCheckoutAfterSignup();
+      await redirectToWebCheckoutAfterSignup(redirectTo);
     },
-    [flowKind, isAuthenticated, profile, refreshSession],
+    [flowKind, isAuthenticated, kai, profile, redirectTo, refreshSession],
   );
 
   const rememberReferral = useCallback((): boolean => {
@@ -382,12 +414,12 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     }
     const parsed = referralCodeSchema.safeParse(raw);
     if (!parsed.success) {
-      setError(t("signup.wizard.referral.invalid"));
+      fail(t("signup.wizard.referral.invalid"));
       return false;
     }
     setPendingReferral(parsed.data);
     return true;
-  }, [referralCodeInput, t]);
+  }, [fail, referralCodeInput, t]);
 
   const canContinue = useMemo(() => {
     switch (currentStep) {
@@ -456,6 +488,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const sendAccountCode = useCallback(async () => {
     const trimmedEmail = email.trim().toLowerCase();
     setBusy(true);
+    kai.react("checking");
     try {
       storePendingLegalConsent();
       const recaptchaToken = await executeInvisibleRecaptcha(captchaRef);
@@ -466,14 +499,15 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       );
       // A cooldown means a code was sent moments ago: continue to the code step.
       if (!result.ok && !isOtpResendCooldown(result)) {
-        setError(apiErrorMessage(result.code, t));
+        fail(apiErrorMessage(result.code, t));
         return false;
       }
+      kai.react("codeSent");
       return true;
     } finally {
       setBusy(false);
     }
-  }, [captchaRef, email, lang, t]);
+  }, [captchaRef, email, fail, kai, lang, t]);
 
   /**
    * The address is proven (code or Apple/Google) and the session is live.
@@ -487,22 +521,25 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       const me = await fetchWebCheckoutProfile();
       if (me && me.onboardingStatus !== "PAID") {
         const native = await isNativePlatform();
-        window.location.assign(resolvePostAuthRedirect(me, null, { native }));
+        const wanted = hasPaidPlan(me) ? null : redirectTo;
+        window.location.assign(resolvePostAuthRedirect(me, wanted, { native }));
         return;
       }
+      kai.react("secretBlur");
+      kai.react("emailValid");
       setDirection("forward");
       setStepIndex(FIRST_PROFILE_STEP);
     } catch {
-      setError(t("onboarding.error"));
+      fail(t("onboarding.error"));
     } finally {
       setBusy(false);
     }
-  }, [refreshSession, t]);
+  }, [fail, kai, redirectTo, refreshSession, t]);
 
   const continueWithProvider = useCallback(
     async (provider: SocialProvider) => {
       if (!legalAccepted) {
-        setError(t("signup.social.need_terms"));
+        fail(t("signup.social.need_terms"));
         return;
       }
       void hapticSelection();
@@ -512,7 +549,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         storePendingLegalConsent();
         const nextEmail = await requestProviderEmail(provider);
         if (!otpSendSchema.safeParse({ email: nextEmail }).success) {
-          setError(t("signup.social.failed"));
+          fail(t("signup.social.failed"));
           return;
         }
         setEmail(nextEmail);
@@ -521,15 +558,15 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       } catch (error) {
         if (error instanceof SocialEmailError && error.code === "cancelled") return;
         if (error instanceof SocialEmailError && error.code === "unavailable") {
-          setError(t("signup.social.unavailable"));
+          fail(t("signup.social.unavailable"));
           return;
         }
-        setError(t("signup.social.failed"));
+        fail(t("signup.social.failed"));
       } finally {
         setBusy(false);
       }
     },
-    [afterSignIn, legalAccepted, t],
+    [afterSignIn, fail, legalAccepted, t],
   );
 
   const goNext = useCallback(async () => {
@@ -560,7 +597,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       try {
         await finishProfile(buildPayload());
       } catch {
-        setError(t("onboarding.error"));
+        fail(t("onboarding.error"));
         setBusy(false);
       }
       return;
@@ -574,6 +611,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     birthDate,
     buildPayload,
     currentStep,
+    fail,
     finishProfile,
     flow.length,
     heightNum,
@@ -616,13 +654,14 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         ? t("login.otp.subtitle")
         : t(`signup.wizard.${currentStep}.subtitle` as "signup.wizard.body.subtitle");
 
+  const signInHref =
+    redirectTo === "/pricing" ? "/login" : `/login?next=${encodeURIComponent(redirectTo)}`;
+
   const stepProps: SignupStepProps = {
     fid,
     t,
     displayName,
     setDisplayName,
-    canContinue,
-    goNext,
     error,
     errorId,
     setGender,
@@ -683,214 +722,173 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     setLegalAccepted,
   };
 
+  /** The button never sits there dead without a reason on the first step. */
+  const submit = () => {
+    if (busy) return;
+    if (currentStep === "email" && !canContinue) {
+      const typed = otpSendSchema.safeParse({ email: email.trim() }).success;
+      fail(typed ? t("signup.social.need_terms") : t("errors.VALIDATION_ERROR"));
+      return;
+    }
+    if (canContinue) void goNext();
+  };
+
+  const skipNotes = () => {
+    setAllergies("");
+    setDislikedFoods("");
+    setHealthConditions("");
+    setBio("");
+    setError(null);
+    setBusy(true);
+    void finishProfile({
+      ...buildPayload(),
+      allergies: "",
+      dislikedFoods: "",
+      healthConditions: "",
+      bio: "",
+    }).catch(() => {
+      fail(t("onboarding.error"));
+      setBusy(false);
+    });
+  };
+
+  const canGoBack = stepIndex > 0 && !(isAuthenticated && stepIndex <= flow.indexOf("about"));
+  const progress = t("signup.wizard.progress", {
+    current: String(stepIndex + 1),
+    total: String(progressTotal),
+  });
+
   return (
-    <section className="signup-hero relative overflow-hidden pb-20 pt-28 sm:pt-32">
-      <div className="absolute inset-0">
-        <FitnessWallpaper softVignette />
+    <div ref={rootRef}>
+      <div
+        className="su-progress"
+        role="progressbar"
+        aria-valuemin={1}
+        aria-valuemax={progressTotal}
+        aria-valuenow={stepIndex + 1}
+        aria-label={progress}
+        style={{ "--p": `${((stepIndex + 1) / progressTotal) * 100}%` } as CSSProperties}
+      >
+        <span />
       </div>
-      <FloatingOrbs />
-      <div className="landing-hero-glow" aria-hidden />
+      <div className="su-top">
+        {canGoBack && (
+          <button type="button" className="backbtn" onClick={goBack}>
+            <BackIcon />
+            {t("signup.wizard.back")}
+          </button>
+        )}
+        <span className="su-count" aria-hidden>
+          {progress}
+        </span>
+      </div>
 
-      <div className="landing-container relative z-10">
-        <ScrollReveal>
-          <div className="mx-auto max-w-xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-purple-300/80">
-              {t("signup.page.eyebrow")}
-            </p>
-            <h1 className="text-3xl font-bold text-white sm:text-4xl">
-              {t("signup.page.title")}
-            </h1>
-          </div>
-        </ScrollReveal>
+      <div
+        key={`${currentStep}-${stepIndex}`}
+        className={`su-panel${direction === "back" ? " su-panel--back" : ""}`}
+      >
+        <div className="title">
+          <h2 ref={stepTitleRef} tabIndex={-1}>
+            {stepTitle}
+          </h2>
+          <p>{stepSubtitle}</p>
+        </div>
 
-        <ScrollReveal delay={100} className="mx-auto mt-8 max-w-md">
-          <div
-            className="signup-wizard-progress-sticky"
-            role="progressbar"
-            aria-valuemin={1}
-            aria-valuemax={progressTotal}
-            aria-valuenow={stepIndex + 1}
-            aria-label={t("signup.wizard.progress", {
-              current: String(stepIndex + 1),
-              total: String(progressTotal),
-            })}
+        {currentStep === "verify" ? (
+          <SignupVerifyStep
+            email={email.trim().toLowerCase()}
+            onVerified={afterSignIn}
+            onChangeEmail={changeEmail}
+          />
+        ) : bmiFlash !== null ? (
+          <BmiFlash bmi={bmiFlash} onDone={finishBmiFlash} />
+        ) : (
+          <form
+            noValidate
+            onSubmit={(event) => {
+              event.preventDefault();
+              submit();
+            }}
           >
-            <div className="signup-wizard-progress" aria-hidden>
-              <div
-                className="signup-wizard-progress__fill"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-            <p className="mt-2 text-center text-xs text-zinc-500">
-              {t("signup.wizard.progress", {
-                current: String(stepIndex + 1),
-                total: String(progressTotal),
-              })}
+            {currentStep === "email" && <SignupEmailStep {...stepProps} />}
+            {currentStep === "about" && <SignupAboutStep {...stepProps} />}
+            {currentStep === "body" && <SignupBodyStep {...stepProps} />}
+            {currentStep === "goal" && (
+              <div className="su-stack su-opts">
+                {PRIMARY_GOALS.map((goal) => (
+                  <button
+                    key={goal}
+                    type="button"
+                    onClick={() => setPrimaryGoal(goal)}
+                    aria-pressed={primaryGoal === goal}
+                    className="su-opt su-opt--row"
+                  >
+                    <span>
+                      {goalLabel(goal)}
+                      <small>
+                        {t(`signup.wizard.goal.desc.${goal}` as "signup.wizard.goal.desc.build_muscle")}
+                      </small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {currentStep === "activity" && <SignupActivityStep {...stepProps} />}
+            {currentStep === "background" && <SignupBackgroundStep {...stepProps} />}
+            {currentStep === "nutrition" && <SignupNutritionStep {...stepProps} />}
+
+            <p id={errorId} role="alert" className={error ? "su-error" : "sr"}>
+              {error}
             </p>
-          </div>
-        </ScrollReveal>
 
-        <ScrollReveal delay={160} className="mt-8">
-          <div className="signup-wizard-card mx-auto max-w-md">
-            {stepIndex > 0 && !(isAuthenticated && stepIndex <= flow.indexOf("about")) && (
-              <button
-                type="button"
-                onClick={goBack}
-                className="signup-wizard-back mb-4 flex min-h-11 items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-white"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                {t("signup.wizard.back")}
-              </button>
-            )}
+            <button
+              type="submit"
+              className="cta"
+              disabled={busy || (currentStep !== "email" && !canContinue)}
+              data-keyboard-cta
+            >
+              {busy && <span className="spin" aria-hidden />}
+              {busy
+                ? currentStep === "email"
+                  ? t("login.otp.loading")
+                  : t("onboarding.submitting")
+                : currentStep === "nutrition"
+                  ? t("signup.profile.submit")
+                  : t("signup.wizard.continue")}
+              {!busy && <ArrowIcon />}
+            </button>
 
-            <div className="signup-wizard-header">
-                <p className="signup-wizard-step-label">
-                  {t("signup.wizard.step_label", {
-                    current: String(stepIndex + 1),
-                    total: String(progressTotal),
-                  })}
-                </p>
-                <h2 ref={stepTitleRef} tabIndex={-1} className="signup-wizard-title outline-none">{stepTitle}</h2>
-                <p className="signup-wizard-subtitle">{stepSubtitle}</p>
-              </div>
-
-            <div className="signup-wizard-track">
-              <div
-                key={`${currentStep}-${stepIndex}`}
-                className={`signup-wizard-panel ${
-                  direction === "back" ? "signup-wizard-panel--back" : ""
-                }`}
-              >
-                {currentStep === "about" && (
-                  <SignupAboutStep {...stepProps} />
-                )}
-
-                {currentStep === "body" && bmiFlash !== null && (
-                  <BmiFlash bmi={bmiFlash} onDone={finishBmiFlash} />
-                )}
-
-                {currentStep === "body" && bmiFlash === null && (
-                  <SignupBodyStep {...stepProps} />
-                )}
-
-                {currentStep === "goal" && (
-                  <div className="flex flex-col gap-2">
-                    {PRIMARY_GOALS.map((goal) => (
-                      <button
-                        key={goal}
-                        type="button"
-                        onClick={() => setPrimaryGoal(goal)}
-                        aria-pressed={primaryGoal === goal}
-                        className={`signup-wizard-option signup-wizard-option--row ${
-                          primaryGoal === goal ? "signup-wizard-option--active" : ""
-                        }`}
-                      >
-                        <span className="flex flex-col items-start gap-0.5 text-left">
-                          <span>{goalLabel(goal)}</span>
-                          <span className="text-xs font-normal opacity-70">
-                            {t(`signup.wizard.goal.desc.${goal}` as "signup.wizard.goal.desc.build_muscle")}
-                          </span>
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-
-                {currentStep === "activity" && (
-                  <SignupActivityStep {...stepProps} />
-                )}
-
-                {currentStep === "background" && (
-                  <SignupBackgroundStep {...stepProps} />
-                )}
-
-                {currentStep === "nutrition" && (
-                  <SignupNutritionStep {...stepProps} />
-                )}
-
-                {currentStep === "email" && (
-                  <SignupEmailStep {...stepProps} />
-                )}
-
-                {currentStep === "verify" && (
-                  <SignupVerifyStep
-                    email={email.trim().toLowerCase()}
-                    onVerified={afterSignIn}
-                    onChangeEmail={changeEmail}
-                  />
-                )}
-              </div>
-            </div>
-
-            {error && (
-              <p
-                id={errorId}
-                role="alert"
-                className="mt-4 rounded-xl border border-red-500/25 bg-red-500/10 px-3 py-2 text-center text-xs text-red-200"
-              >
-                {error}
-              </p>
-            )}
-
-            {currentStep !== "verify" && bmiFlash === null && (
-              <div className="mt-6 flex flex-col gap-3">
+            {currentStep === "nutrition" && (
+              <div className="alt">
                 <button
                   type="button"
-                  onClick={() => void goNext()}
-                  disabled={!canContinue || busy}
-                  className="landing-btn landing-btn--primary flex w-full items-center justify-center gap-2 disabled:opacity-40"
-                  data-keyboard-cta
+                  className="link"
+                  onClick={skipNotes}
+                  disabled={busy || !healthConsent || !aiConsent}
                 >
-                  {busy
-                    ? t("login.otp.loading")
-                    : currentStep === "nutrition"
-                      ? t("signup.profile.submit")
-                      : t("signup.wizard.continue")}
-                  <ArrowRight className="h-4 w-4 rtl:rotate-180" />
+                  {t("signup.wizard.skip_lifestyle")}
                 </button>
-
-                {currentStep === "nutrition" && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setAllergies("");
-                      setDislikedFoods("");
-                      setHealthConditions("");
-                      setBio("");
-                      setError(null);
-                      setBusy(true);
-                      void finishProfile({
-                        ...buildPayload(),
-                        allergies: "",
-                        dislikedFoods: "",
-                        healthConditions: "",
-                        bio: "",
-                      }).catch(() => {
-                        setError(t("onboarding.error"));
-                        setBusy(false);
-                      });
-                    }}
-                    disabled={busy || !healthConsent || !aiConsent}
-                    className="min-h-11 text-center text-sm text-zinc-500 transition hover:text-zinc-300 disabled:opacity-40"
-                  >
-                    {t("signup.wizard.skip_lifestyle")}
-                  </button>
-                )}
               </div>
             )}
 
-            {stepIndex === 0 && !alreadyAuthedNeedsProfile && (
-              <p className="signup-card__footer mt-4 !border-t-0 !px-0 !pb-0">
-                {t("signup.already_account")}{" "}
-                <Link href="/login?mode=signin" className="signup-card__link">
-                  {t("login.mode.signin")}
-                </Link>
-              </p>
+            {currentStep === "email" && (
+              <>
+                <SocialButtons {...stepProps} />
+                <InvisibleRecaptcha captchaRef={captchaRef} defer={!captchaOn} />
+              </>
             )}
-          </div>
-        </ScrollReveal>
-        <InvisibleRecaptcha captchaRef={captchaRef} />
+          </form>
+        )}
       </div>
-    </section>
+
+      {stepIndex === 0 && !alreadyAuthedNeedsProfile && (
+        <div className="join">
+          <span>{t("signup.already_account")}</span>
+          <Link href={signInHref}>
+            {t("login.mode.signin")} <OutIcon />
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }

@@ -117,7 +117,7 @@ export const REFUND_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "You can cancel at any time in Settings → Manage billing or through the Creem customer portal. Cancelling stops future renewals; access continues until the end of the period already paid and no refund is given for it. Deleting your account cancels the subscription immediately and does not create a refund.",
+          text: "You can cancel at any time in Settings → Membership or through the Creem customer portal. Cancelling stops future renewals; access continues until the end of the period already paid and no refund is given for it. Deleting your account cancels the subscription immediately and does not create a refund.",
         },
       ],
     },

@@ -40,7 +40,7 @@ export const POST = defineRoute(
       throw new ApiError("NOT_FOUND", "User not found.");
     }
 
-    const reason = parsed.data.reason?.trim() || "Admin hediyesi";
+    const reason = parsed.data.reason?.trim() || "Kaify";
     const gift = await createPendingGift({
       userId,
       rewardKind: parsed.data.rewardKind,

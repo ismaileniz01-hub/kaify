@@ -1,21 +1,20 @@
-import { LandingPage } from "@/components/landing/LandingPage";
+import { HomePage } from "@/components/site/home/HomePage";
 import { MarketingJsonLd } from "@/components/seo/MarketingJsonLd";
-import { publicPageMetadata } from "@/lib/seo/metadata";
+import { DEFAULT_SEO_DESCRIPTION, DEFAULT_SEO_TITLE, publicPageMetadata } from "@/lib/seo/metadata";
 import { NativeEntryRedirect } from "@/components/native/NativeEntryRedirect";
 
 export const metadata = publicPageMetadata({
-  title: "Kaify Ai — Your Personal Coach Team",
-  description:
-    "Four expert coaches, smart analytics, and Kai your dragon companion. Plans from $14.99/month.",
+  title: DEFAULT_SEO_TITLE,
+  description: DEFAULT_SEO_DESCRIPTION,
   path: "/",
 });
 
-export default function HomePage() {
+export default function Page() {
   return (
     <>
       <NativeEntryRedirect />
       <MarketingJsonLd />
-      <LandingPage />
+      <HomePage />
     </>
   );
 }

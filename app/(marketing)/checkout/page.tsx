@@ -11,7 +11,7 @@ export const metadata = publicPageMetadata({
 
 export default function CheckoutRoute() {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-[#07050d]" />}>
+    <Suspense fallback={<div className="min-h-dvh bg-[#0a0612]" />}>
       <CheckoutPage />
     </Suspense>
   );

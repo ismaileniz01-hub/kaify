@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Ζητώ άμεση πρόσβαση στο Kaify Ai. Κατανοώ ότι μόλις ξεκινήσει η υπηρεσία χάνω το δικαίωμα υπαναχώρησης όπου το επιτρέπει ο νόμος και ότι οι πληρωμές είναι κατά τα άλλα οριστικές.",
+  "pricing.renew.sign_in_first": "Συνδέσου πρώτα με το ίδιο email και μετά διάλεξε πλάνο.",
+  "pricing.renew.sign_in": "Σύνδεση",
+  "pricing.renew.ready": "Συνδέθηκες. Διάλεξε πλάνο για ανανέωση.",
+  "pricing.cta.manage_plan": "Διαχείριση προγράμματος",
+  "checkout.consent_needed": "Επιλέξτε το παραπάνω πλαίσιο για να συνεχίσετε.",
+  "checkout.terms_consent": "Έχω διαβάσει και συμφωνώ με:",
+  "checkout.one_time.title": "Premium εφ' όρου ζωής",
+  "checkout.one_time.note": "Μία πληρωμή, Premium για πάντα. Δεν ανανεώνεται ποτέ.",
+  "checkout.one_time.cta": "Συνέχεια στην πληρωμή",
+  "checkout.trial.title": "Δοκιμή {days} ημερών",
+  "checkout.trial.cta": "Συνέχεια στην πληρωμή",
+  "checkout.trial.used": "Η δοκιμή είναι για νέα μέλη. Επίλεξε ένα πρόγραμμα για να συνεχίσεις."
+}

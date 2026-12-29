@@ -1,37 +1,16 @@
-"use client";
-
-import { Suspense, useEffect } from "react";
-import { useSearchParams } from "next/navigation";
-import { LandingNav } from "@/components/landing/LandingNav";
-import { LandingFooter } from "@/components/landing/LandingFooter";
-import { SignupWizard } from "@/components/auth/SignupWizard";
-import { AuthLoadingFallback } from "@/components/auth/AuthLoadingFallback";
-import { captureReferralFromUrl } from "@/lib/referral";
 import { sanitizeAuthRedirect } from "@/lib/auth/safe-redirect";
+import { SignupPageContent } from "./signup-page-content";
 
-function SignupPageContent() {
-  const searchParams = useSearchParams();
-  const redirectTo = sanitizeAuthRedirect(searchParams.get("next"), "/pricing");
-
-  useEffect(() => {
-    captureReferralFromUrl(searchParams);
-  }, [searchParams]);
-
+/** `next` is where a new member goes after the profile, usually the checkout of the picked plan. */
+export default async function SignupPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string | string[] }>;
+}) {
+  const { next } = await searchParams;
   return (
-    <div className="landing-site">
-      <LandingNav />
-      <main>
-        <SignupWizard redirectTo={redirectTo} />
-      </main>
-      <LandingFooter />
-    </div>
-  );
-}
-
-export default function SignupPage() {
-  return (
-    <Suspense fallback={<AuthLoadingFallback destination="signup" />}>
-      <SignupPageContent />
-    </Suspense>
+    <SignupPageContent
+      redirectTo={sanitizeAuthRedirect(typeof next === "string" ? next : null, "/pricing")}
+    />
   );
 }

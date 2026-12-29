@@ -4,11 +4,13 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
+import { checkoutDonePath } from "@/lib/auth/post-auth-redirect";
 import {
   getCreemOneTimeProductId,
   getCreemProductId,
   getCreemTrialProductId,
   isCreemServerConfigured,
+  PLAN_TIER,
 } from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
 import { retryWindowStart } from "@/lib/billing/subscription-state";
@@ -70,7 +72,7 @@ export const POST = defineRoute(
       const order = await createCreemCheckout({
         product_id: oneTimeProduct,
         request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+        success_url: `${resolveAppUrl()}${checkoutDonePath("premium_max")}`,
         ...(user.email ? { customer: { email: user.email } } : {}),
         metadata: {
           user_id: user.id,
@@ -99,7 +101,7 @@ export const POST = defineRoute(
       const order = await createCreemCheckout({
         product_id: trialProduct,
         request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+        success_url: `${resolveAppUrl()}${checkoutDonePath("trial")}`,
         ...(user.email ? { customer: { email: user.email } } : {}),
         metadata: {
           user_id: user.id,
@@ -133,7 +135,7 @@ export const POST = defineRoute(
       .limit(1);
     if (error) throw error;
     if (live && live.length > 0) {
-      throw new ApiError("CONFLICT", "You already have a plan. Use Manage billing to change it.");
+      throw new ApiError("CONFLICT", "You already have a plan. Change it under Settings, Membership.");
     }
 
     // K-133: an influencer code typed at checkout is attributed in the
@@ -154,7 +156,7 @@ export const POST = defineRoute(
     const checkout = await createCreemCheckout({
       product_id: productId,
       request_id: randomUUID(),
-      success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+      success_url: `${resolveAppUrl()}${checkoutDonePath(PLAN_TIER[planId])}`,
       ...(user.email ? { customer: { email: user.email } } : {}),
       ...(discountCode ? { discount_code: discountCode } : {}),
       metadata: {

@@ -1,5 +1,5 @@
-import { redirect } from "next/navigation";
+import { AdminBroadcast } from "@/components/admin/AdminBroadcast";
 
-export default function AdminNotificationsRedirect() {
-  redirect("/admin");
+export default function AdminNotificationsRoute() {
+  return <AdminBroadcast />;
 }

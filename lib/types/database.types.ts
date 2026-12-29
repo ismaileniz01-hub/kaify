@@ -1805,6 +1805,20 @@ export type Database = {
         Args: { p_message_id: string; p_rating: number; p_reason?: string | null };
         Returns: boolean;
       };
+      list_my_sessions: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          id: string;
+          created_at: string;
+          last_seen_at: string;
+          user_agent: string | null;
+          is_current: boolean;
+        }[];
+      };
+      revoke_my_session: {
+        Args: { p_session_id: string };
+        Returns: boolean;
+      };
       mark_notifications_read: {
         Args: { p_ids?: string[] | null };
         Returns: number;
@@ -1948,6 +1962,10 @@ export type Database = {
         };
         Returns: Json;
       };
+      admin_search_users: {
+        Args: { p_query: string; p_limit?: number };
+        Returns: { id: string }[];
+      };
       admin_list_support_inbox: {
         Args: { p_limit?: number };
         Returns: {
@@ -1958,6 +1976,7 @@ export type Database = {
           status: string;
           updated_at: string;
           last_message: string;
+          last_sender?: string;
         }[];
       };
     };

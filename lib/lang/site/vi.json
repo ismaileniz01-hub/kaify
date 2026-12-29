@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Tôi yêu cầu quyền truy cập ngay vào Kaify Ai. Tôi hiểu rằng khi dịch vụ bắt đầu, tôi sẽ mất quyền rút tiền nếu luật pháp cho phép và các khoản thanh toán đó là cuối cùng.",
+  "pricing.renew.sign_in_first": "Trước tiên hãy đăng nhập bằng cùng email, rồi chọn gói của bạn.",
+  "pricing.renew.sign_in": "Đăng nhập",
+  "pricing.renew.ready": "Bạn đã đăng nhập. Chọn một gói để gia hạn.",
+  "pricing.cta.manage_plan": "Quản lý gói",
+  "checkout.consent_needed": "Vui lòng đánh dấu vào ô bên trên để tiếp tục.",
+  "checkout.terms_consent": "Tôi đã đọc và đồng ý:",
+  "checkout.one_time.title": "Premium trọn đời",
+  "checkout.one_time.note": "Thanh toán một lần, Premium trọn đời. Không bao giờ gia hạn.",
+  "checkout.one_time.cta": "Tiếp tục thanh toán",
+  "checkout.trial.title": "Dùng thử {days} ngày",
+  "checkout.trial.cta": "Tiếp tục thanh toán",
+  "checkout.trial.used": "Bản dùng thử dành cho thành viên mới. Hãy chọn một gói để tiếp tục."
+}

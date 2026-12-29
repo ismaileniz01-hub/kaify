@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Saya meminta akses segera kepada Kaify Ai. Saya faham bahawa sebaik sahaja perkhidmatan dimulakan, saya kehilangan hak pengeluaran saya di mana undang-undang membenarkannya, dan pembayaran adalah muktamad.",
+  "pricing.renew.sign_in_first": "Log masuk dahulu dengan e-mel yang sama, kemudian pilih pelan anda.",
+  "pricing.renew.sign_in": "Log masuk",
+  "pricing.renew.ready": "Anda telah log masuk. Pilih pelan untuk memperbaharui.",
+  "pricing.cta.manage_plan": "Urus pelan",
+  "checkout.consent_needed": "Sila tandakan kotak di atas untuk meneruskan.",
+  "checkout.terms_consent": "Saya telah membaca dan bersetuju untuk:",
+  "checkout.one_time.title": "Premium seumur hidup",
+  "checkout.one_time.note": "Satu bayaran, Premium seumur hidup. Tidak pernah diperbaharui.",
+  "checkout.one_time.cta": "Teruskan ke pembayaran",
+  "checkout.trial.title": "Percubaan {days} hari",
+  "checkout.trial.cta": "Teruskan ke pembayaran",
+  "checkout.trial.used": "Percubaan adalah untuk ahli baharu. Pilih pelan untuk meneruskan."
+}

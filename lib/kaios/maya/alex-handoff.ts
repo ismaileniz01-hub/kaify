@@ -2,6 +2,8 @@
  * Maya must not park training for "later" — send them to Alex.
  */
 
+import { serverCopy } from "@/lib/i18n/server-copy";
+
 const SPORT_RE =
   /\b(spor(?:u|a|da)?|antrenman(?:dan|ı|i|lar[ıi]?)?|egzersiz(?:i|e)?|workout|gym|salon|idman|cardio|kardiyo)\b/i;
 const DEFER_RE =
@@ -16,7 +18,7 @@ const HANDOFF: Record<string, string> = {
 
 function localePrefix(locale: string): string {
   const prefix = locale.trim().toLowerCase().split(/[-_]/)[0] ?? "en";
-  return prefix in HANDOFF ? prefix : "en";
+  return prefix in HANDOFF ? prefix : "";
 }
 
 export function mentionsTrainingAsk(message: string): boolean {
@@ -39,5 +41,5 @@ export function ensureMayaAlexHandoff(input: {
   const userAsked = mentionsTrainingAsk(input.userMessage ?? "");
   if (!userAsked && !defersTraining(text)) return input.text;
   if (ALEX_PATH_RE.test(text)) return input.text;
-  return `${text}\n\n${HANDOFF[localePrefix(input.locale)] ?? HANDOFF.en}`;
+  return `${text}\n\n${HANDOFF[localePrefix(input.locale)] ?? serverCopy(input.locale, "maya.handoff") ?? HANDOFF.en}`;
 }

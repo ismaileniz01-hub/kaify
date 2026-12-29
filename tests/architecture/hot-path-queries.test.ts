@@ -39,7 +39,7 @@ describe("hot-path query shape", () => {
 
   it("marketing nav does not import the SessionProvider module", () => {
     const src = readFileSync(
-      join(process.cwd(), "components/landing/LandingNav.tsx"),
+      join(process.cwd(), "components/site/SiteNav.tsx"),
       "utf8",
     );
     expect(src).not.toMatch(/from ["']@\/lib\/session-context["']/);

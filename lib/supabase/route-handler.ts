@@ -32,8 +32,12 @@ export function createRouteHandlerSupabase(
 ): RouteHandlerSupabase {
   const { url, anonKey } = getSupabasePublicEnv();
   let pendingCookies: AuthCookie[] = [];
+  // Auth stores the user agent of the request that signs in. Without this every
+  // session is called "node" and the member cannot tell their devices apart.
+  const userAgent = request.headers.get("user-agent")?.slice(0, 400);
 
   const supabase = createServerClient<Database>(url, anonKey, {
+    ...(userAgent ? { global: { headers: { "User-Agent": userAgent } } } : {}),
     cookieOptions: supabaseCookieOptions(),
     cookies: {
       getAll() {

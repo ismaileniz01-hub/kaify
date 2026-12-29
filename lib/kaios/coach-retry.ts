@@ -3,6 +3,7 @@
  * "didn't catch that" line — never error codes, schema names, or stack labels.
  */
 
+import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import { aiCopy } from "@/lib/ai/ai-copy";
 import { quotaResourceFromError } from "@/lib/i18n/api-error";
 import {
@@ -36,14 +37,7 @@ export function coachRetryLine(locale?: string | null): string {
 export function isCoachRetryLine(text: string): boolean {
   const trimmed = text.trim();
   if (!trimmed) return false;
-  return (
-    trimmed === aiCopy("en", "coach_retry") ||
-    trimmed === aiCopy("tr", "coach_retry") ||
-    trimmed === aiCopy("de", "coach_retry") ||
-    trimmed === aiCopy("es", "coach_retry") ||
-    trimmed === aiCopy("fr", "coach_retry") ||
-    trimmed === aiCopy("ar", "coach_retry")
-  );
+  return SUPPORTED_LOCALES.some((locale) => trimmed === aiCopy(locale, "coach_retry"));
 }
 
 export function isUsableCoachReply(text: string): boolean {

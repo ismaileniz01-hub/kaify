@@ -58,9 +58,9 @@ export function StepUpChallenge({ onVerified, onCancel }: StepUpChallengeProps) 
   };
 
   return (
-    <div className="space-y-3 rounded-xl border border-amber-400/25 bg-amber-500/5 p-4" data-keyboard-scope>
-      <p className="text-sm font-semibold text-amber-100">{t("settings.step_up.title")}</p>
-      <p className="text-xs leading-relaxed text-zinc-400">{t("settings.step_up.body")}</p>
+    <div className="step-up" data-keyboard-scope>
+      <p className="step-up__title">{t("settings.step_up.title")}</p>
+      <p className="step-up__text">{t("settings.step_up.body")}</p>
       {error && (
         <div id={errorId}>
           <InlineAlert
@@ -75,21 +75,21 @@ export function StepUpChallenge({ onVerified, onCancel }: StepUpChallengeProps) 
           type="button"
           disabled={busy}
           onClick={() => void sendCode()}
-          className="touch-44 w-full rounded-xl bg-amber-500/20 px-3 py-2.5 text-sm font-semibold text-amber-100 disabled:opacity-50"
+          className="step-up__button"
         >
           {busy ? t("common.loading") : t("settings.step_up.send")}
         </button>
       ) : (
         <div className="space-y-2">
           <label htmlFor={codeId} className="block">
-            <span className="type-caption type-muted">{t("settings.step_up.code_label")}</span>
+            <span className="step-up__label">{t("settings.step_up.code_label")}</span>
             <input
               id={codeId}
               value={code}
               onChange={(e) => setCode(e.target.value)}
               inputMode="numeric"
               autoComplete="one-time-code"
-              className="mt-1 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 font-mono text-sm text-white outline-none focus:border-amber-400/40"
+              className="step-up__code"
               placeholder="123456"
               aria-invalid={error ? true : undefined}
               aria-describedby={error ? errorId : undefined}
@@ -100,7 +100,7 @@ export function StepUpChallenge({ onVerified, onCancel }: StepUpChallengeProps) 
             data-keyboard-cta
             disabled={busy || code.trim().length < 4}
             onClick={() => void verify()}
-            className="touch-44 w-full rounded-xl bg-amber-500/25 px-3 py-2.5 text-sm font-semibold text-amber-50 disabled:opacity-50"
+            className="step-up__button"
           >
             {busy ? t("common.loading") : t("settings.step_up.verify")}
           </button>
@@ -108,7 +108,7 @@ export function StepUpChallenge({ onVerified, onCancel }: StepUpChallengeProps) 
             type="button"
             disabled={busy}
             onClick={() => void sendCode()}
-            className="w-full text-center text-xs text-zinc-400 underline-offset-2 hover:underline"
+            className="step-up__link"
           >
             {t("settings.step_up.resend")}
           </button>
@@ -118,7 +118,7 @@ export function StepUpChallenge({ onVerified, onCancel }: StepUpChallengeProps) 
         <button
           type="button"
           onClick={onCancel}
-          className="w-full text-center text-xs text-zinc-500"
+          className="step-up__link"
         >
           {t("common.cancel")}
         </button>

@@ -62,7 +62,7 @@ export function PhotoAnalyzeConsentModal({
           {t("consent.photo.checkbox")}
         </label>
         <p className="mt-2 text-xs text-zinc-500">
-          <Link href="/privacy" className="text-emerald-400 underline">
+          <Link href="/privacy" className="text-violet-300 underline">
             {t("login.privacy_link")}
           </Link>
         </p>
@@ -78,7 +78,7 @@ export function PhotoAnalyzeConsentModal({
             type="button"
             disabled={!checked || loading}
             onClick={() => void accept()}
-            className="flex-1 rounded-xl bg-emerald-600 py-2.5 text-sm font-semibold disabled:opacity-50"
+            className="flex-1 rounded-xl bg-violet-600 py-2.5 text-sm font-semibold disabled:opacity-50"
           >
             {loading ? t("common.loading") : t("consent.photo.continue")}
           </button>

@@ -6,32 +6,36 @@
  * K-130: every product page had the same title, two H1s on library pages,
  *        and some pages had no <main>.
  */
-import { globalCss } from "../helpers/css";
+import { globalCss, marketingCss } from "../helpers/css";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import en from "@/lib/lang/en.json";
-import tr from "@/lib/lang/tr.json";
+import siteEn from "@/lib/lang/site/en.json";
+import siteTr from "@/lib/lang/site/tr.json";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 describe("/pricing accessibility (K-128)", () => {
-  const page = read("components/landing/PricingPage.tsx");
+  const table = read("components/site/pricing/PlanTable.tsx");
 
   it("check / dash icons are images with names", () => {
-    expect(page).toMatch(/className="pricing-check" role="img" aria-label=\{includedLabel\}/);
-    expect(page).toMatch(/className="pricing-dash" role="img" aria-label=\{excludedLabel\}/);
+    expect(table).toMatch(
+      /<span role="img" aria-label=\{t\(value \? "pricing\.included" : "pricing\.not_included"\)\}>/,
+    );
   });
 
   it("the comparison table is a focusable, named region", () => {
-    expect(page).toMatch(/className="pricing-table-wrap"\s+role="region"\s+aria-label=\{t\("pricing\.comparison\.title"\)\}\s+tabIndex=\{0\}/);
-    expect(globalCss()).toMatch(/\.pricing-table-wrap:focus-visible \{/);
+    for (const source of [table, read("components/site/home/Compare.tsx")]) {
+      expect(source).toMatch(/role="region" aria-labelledby="[a-z]+-title" tabIndex=\{0\}/);
+    }
+    expect(marketingCss()).toMatch(/\.site :is\([^)]*\[tabindex="0"\]\):focus-visible \{[^}]*outline: 3px solid/);
   });
 
   it("header and footer navs have distinct names", () => {
-    expect(read("components/landing/LandingNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
-    expect(read("components/landing/LandingFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
-    for (const dict of [en, tr] as Record<string, string>[]) {
+    // The bar and the phone menu hold the same links; only one of them is shown.
+    expect(read("components/site/SiteNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
+    expect(read("components/site/SiteFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
+    for (const dict of [siteEn, siteTr] as Record<string, string>[]) {
       expect(dict["landing.nav.label"]).toBeTruthy();
       expect(dict["landing.footer.nav_label"]).not.toBe(dict["landing.nav.label"]);
     }
@@ -82,10 +86,13 @@ describe("page titles, one H1, a main landmark (K-130)", () => {
   });
 
   it("pages that had no <main> now have one", () => {
-    for (const page of ["settings/security/page.tsx", "admin/page.tsx"]) {
-      const src = read(`app/(app)/${page}`);
-      expect(src).toMatch(/<main className="min-h-screen/);
-      expect(src.trimEnd()).toMatch(/<\/main>\s+\);\s+\}$/);
+    // Settings screens share one frame, so the landmark is there once for all.
+    expect(read("components/settings/SettingsKit.tsx").match(/<main /g)).toHaveLength(1);
+    for (const page of ["page", "profile/page", "security/page", "notifications/page"]) {
+      expect(read(`app/(app)/settings/${page}.tsx`)).toMatch(/<SettingsPage/);
+    }
+    for (const screen of ["AdminHome", "AdminUsers", "AdminUserPage", "AdminInbox", "AdminTicket"]) {
+      expect(read(`components/admin/${screen}.tsx`)).toMatch(/<SettingsPage/);
     }
   });
 });

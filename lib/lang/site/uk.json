@@ -1,0 +1,15 @@
+{
+  "pricing.withdrawal_consent": "Я прошу негайного доступу до Kaify Ai. Я розумію, що після запуску послуги я втрачаю право на відмову, якщо це дозволено законом, і що в інших випадках платежі є остаточними.",
+  "pricing.renew.sign_in_first": "Спочатку увійди з тією ж поштою, потім вибери план.",
+  "pricing.renew.sign_in": "Увійти",
+  "pricing.renew.ready": "Вхід виконано. Вибери план, щоб поновити підписку.",
+  "pricing.cta.manage_plan": "Керувати тарифом",
+  "checkout.consent_needed": "Будь ласка, поставте прапорець вище, щоб продовжити.",
+  "checkout.terms_consent": "Я прочитав і погоджуюся з:",
+  "checkout.one_time.title": "Довічний Premium",
+  "checkout.one_time.note": "Один платіж — Premium назавжди. Ніколи не поновлюється.",
+  "checkout.one_time.cta": "Перейти до оплати",
+  "checkout.trial.title": "Пробний період: {days} днів",
+  "checkout.trial.cta": "Перейти до оплати",
+  "checkout.trial.used": "Пробний період — для нових учасників. Оберіть план, щоб продовжити."
+}

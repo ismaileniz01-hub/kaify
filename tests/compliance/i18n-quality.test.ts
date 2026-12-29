@@ -6,10 +6,9 @@ import { COOKIES_DOCUMENT_TR } from "@/lib/legal/documents/cookies-tr";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import { LOCALE_PICKER_OPTIONS } from "@/lib/i18n/locale-picker";
 import {
+  LOCALE_MIN_TRANSLATED_RATIO,
   REVIEWED_LANG_CODES,
-  REVIEWED_LANG_OPTIONS,
   REVIEWED_LOCALE_MIN_TRANSLATED_RATIO,
-  PRIORITY_QUALITY_LOCALES,
 } from "@/lib/i18n/reviewed-locales";
 
 const LANG_DIR = join(process.cwd(), "lib", "lang");
@@ -28,26 +27,22 @@ function placeholders(value: string): string[] {
     .toSorted();
 }
 
-function translationRatio(en: Record<string, string>, locale: Record<string, string>): number {
-  const keys = Object.keys(en).filter((k) => !k.startsWith("admin."));
-  let translated = 0;
-  for (const key of keys) {
-    const enVal = (en[key] ?? "").trim();
-    const locVal = (locale[key] ?? "").trim();
-    if (!enVal) continue;
-    if (locVal && locVal !== enVal) {
-      translated += 1;
-      continue;
-    }
-    // Brand / short tokens may legitimately match English.
-    if (
-      ["Kaify Ai", "Kai", "Market", "Freezie", "Coaching"].includes(enVal) ||
-      /^[A-Z0-9+._\-/]{1,12}$/.test(enVal)
-    ) {
-      translated += 1;
-    }
-  }
-  return translated / keys.length;
+const NAMES =
+  /\b(Kaify Ai|Kaify AI|Kaify|Kai|Alex|Maya|Leo|Thunder|Freezies?|Creem|Anthropic|Gemini|Supabase|Railway|Google|Apple|Android|iOS|Premium|Essential|Pro)\b/g;
+
+/** Exercise names, gym words and brand names are English in every language. */
+function staysEnglish(key: string, value: string): boolean {
+  if (key.startsWith("library.ex.")) return true;
+  if (["workout.day.push", "workout.day.pull", "workout.deload"].includes(key)) return true;
+  if (/^(KVKK|VIP|FAQ|kg|\{sets\}x\{reps\})$/.test(value)) return true;
+  const rest = value.replace(/\{[^}]*\}|https?:\/\/\S+|\S+@\S+/g, "").replace(NAMES, "");
+  return !/[A-Za-z]{2}/.test(rest);
+}
+
+function untranslatedKeys(en: Record<string, string>, locale: Record<string, string>): string[] {
+  return Object.keys(en).filter(
+    (key) => !staysEnglish(key, en[key]!) && (!locale[key]?.trim() || locale[key] === en[key]),
+  );
 }
 
 describe("EN/TR localization quality", () => {
@@ -83,12 +78,11 @@ describe("EN/TR localization quality", () => {
 
   it("uses the canonical Market label in Turkish navigation", () => {
     expect(tr["nav.market"]).toBe("Market");
-    expect(tr["welcome.market"]).toBe("Market");
     expect(tr["market.title"]).toBe("Market");
   });
 
   it("keeps banned Turkish terminology pairs out of product copy", () => {
-    const navShopKeys = ["nav.market", "welcome.market", "market.title"];
+    const navShopKeys = ["nav.market", "market.title"];
     for (const key of navShopKeys) {
       expect(tr[key]).not.toMatch(/\bpazar\b/i);
     }
@@ -99,7 +93,6 @@ describe("EN/TR localization quality", () => {
     expect(tr["common.retry"]).toBe("Tekrar dene");
     expect(tr["offline.retry"]).toMatch(/dene/i);
     expect(tr["signup.wizard.continue"]).toMatch(/^Devam/);
-    expect(tr["landing.waitlist.join"]).toBe("Katıl");
     expect(tr["login.otp.a11y_group"]).toContain("giriş");
   });
 
@@ -114,106 +107,86 @@ describe("EN/TR localization quality", () => {
     }
   });
 
-  it("has real Turkish copy for critical public surfaces", () => {
-    const keys = Object.keys(en).filter(
-      (key) =>
-        key.startsWith("landing.hero.") ||
-        key.startsWith("landing.about.") ||
-        key.startsWith("landing.features.") ||
-        key.startsWith("landing.streak.") ||
-        key.startsWith("landing.leaderboard.") ||
-        key.startsWith("pricing.hero.") ||
-        key.startsWith("pricing.final."),
+  it.each(["site", "help"])("the public pages (%s) are complete in Turkish", (pack) => {
+    const source = readLocale(`${pack}/en`);
+    const turkish = readLocale(`${pack}/tr`);
+    expect(Object.keys(source).length).toBeGreaterThan(150);
+    expect(Object.keys(turkish).sort()).toEqual(Object.keys(source).sort());
+    expect(untranslatedKeys(source, turkish)).toEqual([]);
+    const broken = Object.keys(source).filter(
+      (key) => placeholders(source[key]!).join() !== placeholders(turkish[key]!).join(),
     );
-    const allowedSame = new Set(["landing.leaderboard.country.turkey"]);
-    const untranslated = keys.filter(
-      (key) => !allowedSame.has(key) && tr[key] === en[key],
-    );
-    expect(untranslated).toEqual([]);
+    expect(broken).toEqual([]);
   });
 
-  it("keeps the quality gate on reviewed locales and lists every dictionary in the picker", () => {
-    expect(REVIEWED_LANG_CODES).toEqual([
-      "tr",
-      "en",
-      "de",
-      "fr",
-      "es",
-      "es-mx",
-      "es-ar",
-      "it",
-      "ar",
-    ]);
-    const source = readFileSync(
-      join(process.cwd(), "lib", "lang-context.tsx"),
-      "utf8",
-    );
+  it.each(["site", "help"])("no language has a text of the public pages (%s) that English lacks", (pack) => {
+    const source = readLocale(`${pack}/en`);
+    for (const code of SUPPORTED_LOCALES) {
+      const texts = readLocale(`${pack}/${code}`);
+      expect(Object.keys(texts).filter((key) => !(key in source)), code).toEqual([]);
+      expect(
+        Object.keys(texts).filter((key) => placeholders(source[key]!).join() !== placeholders(texts[key]!).join()),
+        code,
+      ).toEqual([]);
+    }
+  });
+
+  it("offers every dictionary in the picker", () => {
+    const source = readFileSync(join(process.cwd(), "lib", "lang-context.tsx"), "utf8");
     expect(source).toContain("LOCALE_PICKER_OPTIONS");
-    expect(LOCALE_PICKER_OPTIONS.map((option) => option.code)).toEqual([
-      ...SUPPORTED_LOCALES,
-    ]);
+    expect(LOCALE_PICKER_OPTIONS.map((option) => option.code)).toEqual([...SUPPORTED_LOCALES]);
+    expect(readdirSync(LANG_DIR).filter((f) => f.endsWith(".json")).sort()).toEqual(
+      SUPPORTED_LOCALES.map((code) => `${code}.json`).sort(),
+    );
     expect(LOCALE_PICKER_OPTIONS.length).toBeGreaterThan(50);
     for (const option of LOCALE_PICKER_OPTIONS) {
       expect(option.label).toMatch(/\p{Regional_Indicator}{2}/u);
     }
   });
 
-  it("requires every reviewed non-English locale to pass corpus completeness", () => {
-    for (const code of REVIEWED_LANG_CODES) {
-      if (code === "en") continue;
+  /** Share of translated texts; the admin panel is only read by us. */
+  function translatedShare(code: string): number {
+    const texts = Object.fromEntries(Object.entries(en).filter(([key]) => !key.startsWith("admin.")));
+    return 1 - untranslatedKeys(texts, readLocale(code)).length / Object.keys(texts).length;
+  }
+
+  it("Turkish is translated in full, apart from words both languages share", () => {
+    expect(translatedShare("tr")).toBeGreaterThan(0.98);
+  });
+
+  it.each(REVIEWED_LANG_CODES.filter((code) => code !== "en"))("%s may open by itself", (code) => {
+    expect(translatedShare(code)).toBeGreaterThanOrEqual(REVIEWED_LOCALE_MIN_TRANSLATED_RATIO);
+  });
+
+  it("a language that has been translated opens by itself", () => {
+    const done = SUPPORTED_LOCALES.filter(
+      (code) =>
+        translatedShare(code) >= LOCALE_MIN_TRANSLATED_RATIO &&
+        ["site", "help"].every((pack) => Object.keys(readLocale(`${pack}/${code}`)).length > 150),
+    );
+    expect(done).toContain("tr");
+    expect(done.filter((code) => !(REVIEWED_LANG_CODES as readonly string[]).includes(code))).toEqual([]);
+  });
+
+  // The translation step that follows the relaunch of 2026-12-29; the public
+  // site and the help centre say so until then (site.faq.8.a, help.start.5.a).
+  it.todo(`every language reaches ${LOCALE_MIN_TRANSLATED_RATIO * 100} %`);
+
+  it("shows exercises by their English names in every language", () => {
+    const names = Object.keys(en).filter((key) => key.startsWith("library.ex."));
+    expect(names.length).toBeGreaterThan(100);
+    for (const code of SUPPORTED_LOCALES) {
       const dict = readLocale(code);
-      const ratio = translationRatio(en, dict);
-      expect(
-        ratio,
-        `${code} translated ratio ${ratio.toFixed(3)} below ${REVIEWED_LOCALE_MIN_TRANSLATED_RATIO}`,
-      ).toBeGreaterThanOrEqual(REVIEWED_LOCALE_MIN_TRANSLATED_RATIO);
+      expect(names.filter((key) => dict[key] !== en[key]), code).toEqual([]);
     }
   });
 
-  it("keeps priority reviewed locales from being English clones on public surfaces", () => {
-    const criticalPrefixes = [
-      "landing.hero.",
-      "landing.about.",
-      "pricing.hero.",
-      "pricing.final.",
-      "a11y.",
-      "error.global.",
-      "nav.",
-      "common.",
-      "offline.",
-    ];
-    const allowExact = new Set([
-      "nav.market",
-      "nav.messages",
-      "landing.leaderboard.country.turkey",
-      "landing.hero.kai_alt",
-      "common.relative.minutes",
-      "common.relative.hours",
-      "common.relative.days",
-    ]);
-    for (const code of PRIORITY_QUALITY_LOCALES) {
-      expect(REVIEWED_LANG_CODES).toContain(code);
+  it("asks for the word DELETE wherever an account is deleted", () => {
+    const keys = Object.keys(en).filter((key) => /\bDELETE\b/.test(en[key]!));
+    expect(keys.length).toBeGreaterThan(1);
+    for (const code of SUPPORTED_LOCALES) {
       const dict = readLocale(code);
-      const keys = Object.keys(en).filter((key) =>
-        criticalPrefixes.some((prefix) => key.startsWith(prefix)),
-      );
-      const identical = keys.filter((key) => {
-        if (allowExact.has(key)) return false;
-        const enVal = (en[key] ?? "").trim();
-        if (dict[key] !== en[key]) return false;
-        if (
-          ["Kaify Ai", "Kai", "Market", "Freezie", "Coaching"].includes(
-            enVal,
-          )
-        ) {
-          return false;
-        }
-        if (/^[A-Z0-9+._\-/]{1,12}$/.test(enVal)) return false;
-        return true;
-      });
-      expect(identical, `${code} still EN-identical on product surfaces`).toEqual(
-        [],
-      );
+      expect(keys.filter((key) => !dict[key]?.includes("DELETE")), code).toEqual([]);
     }
   });
 
@@ -246,13 +219,5 @@ describe("EN/TR localization quality", () => {
       "utf8",
     );
     expect(runbook).toContain("npm run auth:otp-template");
-  });
-
-  it("keeps REVIEWED_LANG_OPTIONS labels aligned with codes", () => {
-    expect(REVIEWED_LANG_OPTIONS.map((o) => o.code)).toEqual(REVIEWED_LANG_CODES);
-    const files = readdirSync(LANG_DIR).filter((f) => f.endsWith(".json"));
-    for (const code of REVIEWED_LANG_CODES) {
-      expect(files).toContain(`${code}.json`);
-    }
   });
 });

@@ -1,0 +1,109 @@
+/* Form parts shared by sign-up, the profile form and the consent boxes. */
+.form-label {
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: #c2b8d8;
+}
+
+.form-input {
+  width: 100%;
+  min-height: 3rem;
+  border: 0;
+  border-radius: 0.9rem;
+  background: rgb(255 255 255 / 0.04);
+  box-shadow: inset 0 0 0 1px rgb(220 212 245 / 0.15);
+  padding: 0.65rem 1rem;
+  font-size: 1rem;
+  color: #f4f0ff;
+  color-scheme: dark;
+  outline: none;
+  transition:
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #998db1;
+}
+
+.form-input:focus {
+  background: rgb(255 255 255 / 0.06);
+  box-shadow:
+    inset 0 0 0 1.5px rgb(169 139 255 / 0.9),
+    0 0 0 4px rgb(169 139 255 / 0.12);
+}
+
+.form-cta {
+  display: flex;
+  width: 100%;
+  min-height: 3.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  border-radius: 0.95rem;
+  background: #7a48ee;
+  font-size: 0.975rem;
+  font-weight: 600;
+  color: #fff;
+  transition:
+    background-color 0.2s ease,
+    transform 0.16s ease;
+}
+
+.form-cta:hover {
+  background: #8455f2;
+}
+
+.form-cta:disabled {
+  opacity: 0.45;
+}
+
+.form-note {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #a9a4ba;
+}
+
+.consent-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.consent-checks > legend {
+  margin-bottom: 0.5rem;
+}
+
+.consent-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 0.95rem;
+  background: rgb(255 255 255 / 0.035);
+  box-shadow: inset 0 0 0 1px rgb(220 212 245 / 0.12);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: #b6b0c6;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease;
+}
+
+.consent-check:has(input:checked) {
+  box-shadow: inset 0 0 0 1px rgb(169 139 255 / 0.55);
+}
+
+.consent-check input {
+  width: 1.375rem;
+  height: 1.375rem;
+  flex: none;
+  accent-color: #7a48ee;
+}
+
+.consent-check a,
+.form-note a {
+  color: #d9ccff;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

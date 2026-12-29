@@ -55,7 +55,6 @@ export type ProfileDTO = {
   billingCycle: BillingCycle;
   referralCode: string;
   referredByCode: string | null;
-  teamChatUnlocked: boolean;
   createdAt: string;
   updatedAt: string;
   /**
@@ -101,7 +100,6 @@ export function mapProfileRow(row: ProfileRow): ProfileDTO {
     billingCycle: row.billing_cycle,
     referralCode: row.referral_code,
     referredByCode: row.referred_by_code ?? null,
-    teamChatUnlocked: row.team_chat_unlocked,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   };

@@ -3,8 +3,7 @@ Contact: mailto:privacy@kaifyai.org
 Expires: 2027-07-05T00:00:00.000Z
 Preferred-Languages: tr, en
 Canonical: https://kaifyai.org/.well-known/security.txt
-Policy: https://kaifyai.org/privacy
-Acknowledgments: https://kaifyai.org/security
+Policy: https://kaifyai.org/trust#security
 
 If you discover a security vulnerability, please email support@kaifyai.org with
 reproduction steps and impact. Do not test against production user accounts.

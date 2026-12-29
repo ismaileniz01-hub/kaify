@@ -3,9 +3,8 @@
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { Flame, Settings, Trophy, User } from "lucide-react";
+import { Flame, Trophy, User } from "lucide-react";
 import { BalanceChip } from "@/components/navigation/BalanceChip";
-import { HeaderMenu } from "@/components/navigation/HeaderMenu";
 import {
   BodyCard,
   CalorieCard,
@@ -38,17 +37,14 @@ import {
   HEALTH_STEPS_SYNCED_EVENT,
   syncNativeHealthSteps,
 } from "@/lib/native/health-steps";
+import { OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { hasNativeHandoffClient } from "@/lib/native/native-entry-boot";
 import {
   looksLikeNativeWebView,
   returnToNativeLoginShell,
 } from "@/lib/native/sign-out-native";
 
-const ProfileModal = dynamic(
-  () =>
-    import("@/components/ProfileModal").then((m) => ({ default: m.ProfileModal })),
-  { ssr: false },
-);
 const NotificationCenter = dynamic(
   () =>
     import("@/components/notifications/NotificationCenter").then((m) => ({
@@ -64,7 +60,6 @@ const PendingGiftCard = dynamic(
   { ssr: false },
 );
 function WelcomeContent() {
-  const [profileOpen, setProfileOpen] = useState(false);
   const [goalsOpen, setGoalsOpen] = useState(false);
   const [pendingReferral, setPendingReferral] = useState<string | null>(null);
   const [nativeHandoff, setNativeHandoff] = useState(false);
@@ -72,12 +67,10 @@ function WelcomeContent() {
   const { t, setLang, lang } = useLang();
   const {
     displayName,
-    userProfile,
     home,
     gemBalance,
     streak,
     isPreviewMode,
-    updateProfile,
     profile,
     isAuthenticated,
     isLoading,
@@ -97,9 +90,6 @@ function WelcomeContent() {
       setNativeHandoff(true);
       // Keep ?native_handoff=1 until session authenticates — SessionProvider
       // and middleware both need it; stripping early races child effects.
-    }
-    if (params.get("profile") === "1") {
-      setProfileOpen(true);
     }
     if (params.get("goals") === "1") {
       setGoalsOpen(true);
@@ -124,7 +114,7 @@ function WelcomeContent() {
     if (hasStoredLangPreference()) return;
     if (!isAuthenticated || !profile?.locale) return;
     const base = profile.locale.split("-")[0].toLowerCase();
-    const match = LANG_OPTIONS.find((opt) => opt.code === base);
+    const match = LANG_OPTIONS.find((opt) => opt.code === profile.locale || opt.code === base);
     if (match) setLang(match.code);
   }, [isAuthenticated, profile?.locale, setLang]);
 
@@ -139,13 +129,19 @@ function WelcomeContent() {
     }
   }, [isLoading, isAuthenticated, nativeHandoff, sessionError]);
 
+  const [homeFailed, setHomeFailed] = useState(false);
+  const loadHome = useCallback(async () => {
+    setHomeFailed(!(await refreshHome(lang)));
+  }, [lang, refreshHome]);
+  useOfflineRetry(loadHome);
+
   useEffect(() => {
     // /api/session already returns home. Starting /api/home while that
     // bundle is in flight recomputes the same data and keeps the
     // placeholder (0 gems, "—") on screen for seconds.
     if (!isAuthenticated || isLoading) return;
-    void refreshHome(lang);
-  }, [lang, isAuthenticated, isLoading, refreshHome]);
+    void loadHome();
+  }, [isAuthenticated, isLoading, loadHome]);
 
   useEffect(() => {
     if (!isAuthenticated) return;
@@ -193,7 +189,6 @@ function WelcomeContent() {
       }
     }
     void import("@/components/notifications/NotificationCenter").catch(() => undefined);
-    void import("@/components/ProfileModal").catch(() => undefined);
   }, [arriving, isAuthenticated, router]);
   useEffect(() => {
     setToday(formatDate(new Date(), lang, { weekday: "long", day: "numeric", month: "long" }));
@@ -261,17 +256,17 @@ function WelcomeContent() {
     >
       <AppHeader
         leading={
-          <button
-            type="button"
+          <Link
+            href="/settings"
+            prefetch
             onClick={() => {
               void hapticSelection();
-              setProfileOpen(true);
             }}
             className="app-header__action hm-avatar"
-            aria-label={t("profile.title")}
+            aria-label={t("settings.title")}
           >
             {initial && today ? <span aria-hidden>{initial}</span> : <User className="h-4 w-4" strokeWidth={2} />}
-          </button>
+          </Link>
         }
         trailing={
           <>
@@ -299,15 +294,6 @@ function WelcomeContent() {
               <Trophy className="h-4 w-4" />
             </Link>
             <NotificationCenter />
-            <HeaderMenu
-              items={[
-                {
-                  href: "/settings",
-                  label: t("nav.settings"),
-                  icon: <Settings className="h-4 w-4" />,
-                },
-              ]}
-            />
           </>
         }
       />
@@ -342,6 +328,18 @@ function WelcomeContent() {
               onRetry={() => {
                 clearSessionError();
                 void refreshSession();
+              }}
+            />
+          )}
+          {isAuthenticated && !home && homeFailed && (
+            <InlineAlert
+              variant="error"
+              className="mt-3"
+              message={t("session.error")}
+              onRetry={() => {
+                setHomeFailed(false);
+                // Home, the week card and whatever else waits for the server.
+                window.dispatchEvent(new Event(OFFLINE_RETRY_EVENT));
               }}
             />
           )}
@@ -447,13 +445,6 @@ function WelcomeContent() {
         <div className="hb-end" aria-hidden />
       </main>
 
-      {/* Profil Modal */}
-      <ProfileModal
-        isOpen={profileOpen}
-        onClose={() => setProfileOpen(false)}
-        profile={userProfile}
-        onSave={updateProfile}
-      />
     </div>
   );
 }

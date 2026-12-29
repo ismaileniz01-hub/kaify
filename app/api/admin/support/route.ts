@@ -1,10 +1,12 @@
 import { defineRoute } from "@/lib/api/route-handler";
 import { getClientIP } from "@/lib/api-security";
+import { ApiError } from "@/lib/api/errors";
 import { recordAdminAction } from "@/lib/services/audit.service";
 import {
   getAdminSupportTicket,
   listAdminSupportTickets,
   sendAdminSupportReply,
+  setSupportTicketStatus,
 } from "@/lib/services/support.service";
 
 export const runtime = "nodejs";
@@ -51,6 +53,31 @@ export const POST = defineRoute(
     await recordAdminAction({
       adminId: user.id,
       action: "support.reply",
+      targetType: "support_ticket",
+      targetId: ticketId,
+      ip: getClientIP(request),
+    });
+    return getAdminSupportTicket(ticketId);
+  },
+);
+
+/** Close a finished conversation, or open it again. */
+export const PATCH = defineRoute(
+  { route: "PATCH /api/admin/support", auth: "admin" },
+  async ({ user, request }) => {
+    const raw = (await request.json().catch(() => null)) as {
+      ticketId?: unknown;
+      status?: unknown;
+    } | null;
+    const ticketId = typeof raw?.ticketId === "string" ? raw.ticketId : "";
+    const status = raw?.status;
+    if (!ticketId || (status !== "open" && status !== "closed")) {
+      throw new ApiError("VALIDATION_ERROR", "Choose a conversation and a status.");
+    }
+    await setSupportTicketStatus(ticketId, status);
+    await recordAdminAction({
+      adminId: user.id,
+      action: status === "closed" ? "support.close" : "support.reopen",
       targetType: "support_ticket",
       targetId: ticketId,
       ip: getClientIP(request),
