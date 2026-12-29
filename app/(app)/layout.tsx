@@ -5,8 +5,6 @@ import { AppShellProviders } from "@/components/providers/AppShellProviders";
 import { CookieConsentBanner } from "@/components/consent/CookieConsentBanner";
 import { NavigationExperience } from "@/components/navigation/NavigationExperience";
 import { AppChrome } from "@/components/navigation/AppChrome";
-// K-120: light-theme.css is not loaded while LIGHT_THEME_ENABLED is false
-// (lib/theme-context.tsx); import it here again when the light theme returns.
 import "../styles/marketing/landing.css";
 import "../styles/marketing/landing-sections.css";
 import "../styles/marketing/landing-extras.css";

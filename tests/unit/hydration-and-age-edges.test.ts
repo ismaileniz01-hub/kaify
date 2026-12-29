@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { meetsMinimumAge } from "@/lib/compliance/age";
 import { parseHydrationLiters } from "@/lib/kaios/analytics/chat-log";
-import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
+import { onboardingSchema } from "@/lib/validations/onboarding.schema";
 
 describe("birth date sanity (K-100)", () => {
   it("rejects impossible ages and calendar days", () => {
@@ -16,9 +16,9 @@ describe("birth date sanity (K-100)", () => {
   });
 
   it("the signup schema refuses year 0001", () => {
-    const base = { displayName: "A", countryCode: "TR", locale: "tr" };
-    expect(signupBasicsSchema.safeParse({ ...base, birthDate: "0001-01-01" }).success).toBe(false);
-    expect(signupBasicsSchema.safeParse({ ...base, birthDate: "1995-05-05" }).success).toBe(true);
+    const birthDate = onboardingSchema.shape.birthDate;
+    expect(birthDate.safeParse("0001-01-01").success).toBe(false);
+    expect(birthDate.safeParse("1995-05-05").success).toBe(true);
   });
 });
 

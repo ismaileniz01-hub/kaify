@@ -24,7 +24,6 @@ describe("resolveApiPath", () => {
     expect(resolveApiPath("/api/v1/home")).toBe("/api/v1/home");
     expect(resolveApiPath("/api/health")).toBe("/api/health");
     expect(resolveApiPath("/api/admin/costs")).toBe("/api/admin/costs");
-    expect(resolveApiPath("/api/waitlist")).toBe("/api/waitlist");
     expect(resolveApiPath("/api/gifts/claim")).toBe("/api/gifts/claim");
     expect(resolveApiPath("/api/support")).toBe("/api/v1/support");
   });

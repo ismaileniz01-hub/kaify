@@ -18,14 +18,6 @@
   font-weight: 600;
 }
 
-.hm-intro__notice {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
-}
-
 .hm-setup {
   display: flex;
   flex-direction: column;

@@ -1,68 +1,8 @@
 /* ===== PRICING PAGE ===== */
 
-.pricing-hero {
-  min-height: auto;
-}
-
 
 .signup-hero {
   min-height: calc(100dvh - 5rem);
-}
-
-.signup-steps {
-  display: flex;
-  justify-content: center;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.signup-steps__item {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.03);
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: rgb(113 113 122);
-}
-
-.signup-steps__item--active {
-  border-color: rgba(168, 85, 247, 0.35);
-  color: rgb(228 228 231);
-  background: rgba(124, 58, 237, 0.12);
-}
-
-.signup-steps__item--done {
-  border-color: rgba(16, 185, 129, 0.3);
-  color: rgb(110 231 183);
-}
-
-.signup-steps__dot {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 9999px;
-  font-size: 0.65rem;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.08);
-}
-
-.signup-steps__item--active .signup-steps__dot {
-  background: rgba(168, 85, 247, 0.35);
-  color: white;
-}
-
-.signup-steps__item--done .signup-steps__dot {
-  background: rgba(16, 185, 129, 0.25);
-  color: rgb(110 231 183);
 }
 
 .signup-card {
@@ -75,14 +15,6 @@
   );
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
   overflow: hidden;
-}
-
-.signup-card__header {
-  padding: 1.5rem 1.5rem 0;
-}
-
-.signup-card__body {
-  padding: 1.25rem 1.5rem 1.5rem;
 }
 
 .signup-card__footer {
@@ -185,27 +117,12 @@
   text-align: center;
 }
 
-.signup-wizard-step-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
-  color: rgba(192, 132, 252, 0.75);
-}
-
 .signup-wizard-title {
   margin-top: 0.5rem;
   font-size: 1.5rem;
   font-weight: 800;
   line-height: 1.2;
   color: white;
-}
-
-.signup-wizard-subtitle {
-  margin-top: 0.5rem;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: rgb(161 161 170);
 }
 
 .signup-wizard-track {

@@ -52,6 +52,8 @@ export type HomeDTO = {
     workoutsTarget: number;
     waterGoalLiters: number;
   };
+  /** Sent with the app-open bundle, so that every device shows the chosen unit. */
+  unitSystem?: "metric" | "imperial";
 };
 
 /**
@@ -341,5 +343,5 @@ export async function getFastHomeData(
     profileLocale: profile.locale,
   };
 
-  return localizeHomeData(core, profile.locale);
+  return { ...(await localizeHomeData(core, profile.locale)), unitSystem: settings?.unitSystem };
 }

@@ -66,6 +66,7 @@ import {
   type SignupStepProps,
   type UnitSystem,
 } from "./signup-wizard-steps";
+import { KG_PER_LB } from "@/lib/units";
 
 type WizardStepId =
   | "email"
@@ -105,7 +106,6 @@ const PROFILE_FLOW: WizardStepId[] = [
 ];
 
 const CM_PER_IN = 2.54;
-const KG_PER_LB = 0.453592;
 
 function inchesToCm(feet: number, inches: number): number {
   return Math.round((feet * 12 + inches) * CM_PER_IN);
@@ -317,6 +317,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       isNatural,
       bio: bio.trim(),
       locale: lang,
+      unitSystem,
       primaryGoal: primaryGoal ?? "stay_fit",
       activityLevel,
       trainingDaysPerWeek,
@@ -345,6 +346,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     lang,
     primaryGoal,
     trainingDaysPerWeek,
+    unitSystem,
     weightNum,
   ]);
 

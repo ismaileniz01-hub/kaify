@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getDisposableRisk } from "./disposable-domains";
 import { logger } from "@/lib/logger";
 import { validateRecaptcha as verifyRecaptchaToken } from "@/lib/security/recaptcha";
 import { isNativeShellOrigin, isNativeWebViewRequest } from "@/lib/native/webview-request";
@@ -8,52 +7,6 @@ import { isNativeShellOrigin, isNativeWebViewRequest } from "@/lib/native/webvie
 // ──────────────────────────────────────────────
 // 1. Zod Schemas — Tüm API route'ları için
 // ──────────────────────────────────────────────
-
-export const waitlistSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, "Email is required")
-    .max(254, "Email too long")
-    .email("Invalid email format"),
-  firstName: z
-    .string()
-    .trim()
-    .max(100, "First name too long")
-    .optional()
-    .default("Unknown"),
-  lastName: z
-    .string()
-    .trim()
-    .max(100, "Last name too long")
-    .optional(),
-  recaptchaToken: z.string().min(1, "reCAPTCHA token is required"),
-  honeypot: z.string().max(0, "Bot detected").optional(),
-});
-
-export const subscribeSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .toLowerCase()
-    .min(1, "Email is required")
-    .max(254, "Email too long")
-    .email("Invalid email format"),
-  firstName: z
-    .string()
-    .trim()
-    .max(100, "First name too long")
-    .optional()
-    .default("Unknown"),
-  lastName: z
-    .string()
-    .trim()
-    .max(100, "Last name too long")
-    .optional(),
-  recaptchaToken: z.string().min(1, "reCAPTCHA token is required"),
-  honeypot: z.string().max(0, "Bot detected").optional(),
-});
 
 export const leaderboardQuerySchema = z.object({
   userId: z.string().max(50).optional(),
@@ -81,23 +34,7 @@ export async function hashEmail(email: string): Promise<string> {
 }
 
 // ──────────────────────────────────────────────
-// 4. Disposable Email Check (Risk-tabanlı)
-// ──────────────────────────────────────────────
-
-export function checkDisposableEmail(email: string): {
-  isDisposable: boolean;
-  risk: "high" | "medium" | "none";
-} {
-  const domain = email.split("@")[1]?.toLowerCase().trim() || "";
-  const risk = getDisposableRisk(domain);
-  return {
-    isDisposable: risk !== "none",
-    risk,
-  };
-}
-
-// ──────────────────────────────────────────────
-// 5. Client IP Extraction (Cloudflare-aware)
+// 4. Client IP Extraction (Cloudflare-aware)
 // ──────────────────────────────────────────────
 
 /**
@@ -127,7 +64,7 @@ export function getClientIP(request: NextRequest): string {
 }
 
 // ──────────────────────────────────────────────
-// 6. Body Size Limit (10KB)
+// 5. Body Size Limit (10KB)
 // ──────────────────────────────────────────────
 
 export const MAX_BODY_SIZE = 10 * 1024; // 10KB
@@ -151,7 +88,7 @@ export async function parseBodyWithLimit(
 }
 
 // ──────────────────────────────────────────────
-// 7. Origin/Referer Validation (Whitelist)
+// 6. Origin/Referer Validation (Whitelist)
 // ──────────────────────────────────────────────
 
 export function isAllowedOrigin(request: NextRequest): boolean {
@@ -223,7 +160,7 @@ export function isAllowedOrigin(request: NextRequest): boolean {
 }
 
 // ──────────────────────────────────────────────
-// 8. Bot Detection (User-Agent Heuristics)
+// 7. Bot Detection (User-Agent Heuristics)
 // ──────────────────────────────────────────────
 
 const BOT_USER_AGENTS = [
@@ -244,7 +181,7 @@ export function isLikelyBot(request: NextRequest): boolean {
 }
 
 // ──────────────────────────────────────────────
-// 9. Method Check
+// 8. Method Check
 // ──────────────────────────────────────────────
 
 export function allowMethods(
@@ -261,7 +198,7 @@ export function allowMethods(
 }
 
 // ──────────────────────────────────────────────
-// 10. Standard API Error Response
+// 9. Standard API Error Response
 // ──────────────────────────────────────────────
 
 export function apiError(
@@ -278,7 +215,7 @@ export function apiError(
 }
 
 // ──────────────────────────────────────────────
-// 11. CSP Nonce Generator (Web Crypto API)
+// 10. CSP Nonce Generator (Web Crypto API)
 // ──────────────────────────────────────────────
 
 export async function generateNonce(): Promise<string> {

@@ -70,6 +70,8 @@ export const onboardingSchema = z.object({
   isNatural: z.boolean(),
   bio: z.string().trim().max(1000, "Bio too long").optional().default(""),
   locale: localeSchema,
+  /** What height and weight were typed in; kept as the member's unit setting. */
+  unitSystem: z.enum(["metric", "imperial"]).optional(),
   primaryGoal: z.enum(PRIMARY_GOALS),
   activityLevel: z.enum(ACTIVITY_LEVELS),
   trainingDaysPerWeek: z.number().int().min(0).max(7),

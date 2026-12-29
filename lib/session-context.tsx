@@ -17,6 +17,7 @@ import {
   type SessionContextValue,
   type SessionDataValue,
 } from "@/lib/session-contexts";
+import { useLang } from "@/lib/lang-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import {
   apiGet,
@@ -99,6 +100,7 @@ const DEFAULT_STREAK: StreakStatusDTO = {
 };
 
 export function SessionProvider({ children }: { children: ReactNode }) {
+  const { setUnit } = useLang();
   const [isLoading, setIsLoading] = useState(true);
   const [hasHydrated, setHasHydrated] = useState(false);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -236,6 +238,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       syncFreezieBalanceFromServer(bundle.streak.freezieBalance);
       setReferralCode(bundle.referral.referralCode);
       setHome(bundle.home);
+      if (bundle.home?.unitSystem) setUnit(bundle.home.unitSystem);
       setKai(bundle.kai);
       writeHomePaint({
         profile: bundle.profile,
@@ -305,7 +308,7 @@ export function SessionProvider({ children }: { children: ReactNode }) {
         setHasHydrated(true);
       }
     }
-  }, [applyGuestState]);
+  }, [applyGuestState, setUnit]);
 
   const signOut = useCallback(async () => {
     const result = await signOutUser();

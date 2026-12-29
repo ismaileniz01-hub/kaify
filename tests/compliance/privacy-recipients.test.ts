@@ -29,7 +29,7 @@ const PROVIDERS: { name: RegExp; usedInCode: () => boolean }[] = [
   { name: /Sentry/, usedInCode: () => "@sentry/nextjs" in pkg.dependencies },
   { name: /Upstash/, usedInCode: () => "@upstash/redis" in pkg.dependencies },
   { name: /Creem/, usedInCode: () => existsSync(join(ROOT, "app/api/webhooks/creem")) },
-  { name: /Sender\.net/, usedInCode: () => read("lib/marketing/sender.ts").includes("sender.net") },
+  { name: /Sender\.net/, usedInCode: () => read("lib/services/account-erasure.service.ts").includes("sender.net") },
   { name: /reCAPTCHA/, usedInCode: () => read("app/api/auth/otp/send/route.ts").includes("ecaptcha") },
   {
     name: /Firebase Cloud Messaging/,

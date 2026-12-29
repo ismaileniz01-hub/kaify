@@ -11,57 +11,7 @@
   }
 }
 
-.landing-section-title {
-  font-family: var(--font-display-stack, inherit);
-  font-size: clamp(1.9rem, 4.2vw, 3.25rem);
-  font-weight: 600;
-  line-height: 1.04;
-  letter-spacing: -0.03em;
-  color: white;
-  text-wrap: balance;
-}
-
-.landing-section-glow {
-  position: absolute;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  filter: blur(120px);
-  pointer-events: none;
-  opacity: 0.35;
-}
-
-@media (max-width: 767px) {
-  .landing-section-glow {
-    filter: blur(60px);
-    opacity: 0.15;
-    width: 300px;
-    height: 300px;
-  }
-}
-
-.landing-section-glow--purple {
-  top: 10%;
-  right: -10%;
-  background: rgba(168, 85, 247, 0.3);
-}
-
 /* CTA panel (pricing page) */
-.landing-cta-panel {
-  position: relative;
-  padding: 4rem 2rem;
-  border-radius: 2rem;
-  border: 1px solid rgba(180, 140, 255, 0.22);
-  background: linear-gradient(160deg, rgba(34, 16, 70, 0.55) 0%, rgba(8, 4, 16, 0.95) 100%);
-  overflow: hidden;
-}
-
-.landing-cta-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(168, 85, 247, 0.15), transparent);
-  pointer-events: none;
-}
 
 /* ===== Footer ===== */
 .landing-footer {

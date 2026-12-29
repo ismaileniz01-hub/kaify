@@ -20,7 +20,6 @@ const patchSchema = z
     soundEffects: z.boolean(),
     chatSounds: z.boolean(),
     unitSystem: z.enum(["metric", "imperial"]),
-    marketingEmails: z.boolean(),
     primaryGoal: z.enum(PRIMARY_GOALS).nullable(),
     goalsConfigured: z.boolean(),
     notifyWeekly: z.boolean(),

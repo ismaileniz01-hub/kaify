@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NextRequest } from "next/server";
 import {
-  checkDisposableEmail,
   getClientIP,
   hashEmail,
   isAllowedOrigin,
@@ -132,20 +131,6 @@ describe("isAllowedOrigin", () => {
       "POST",
     );
     expect(isAllowedOrigin(req)).toBe(false);
-  });
-});
-
-describe("checkDisposableEmail", () => {
-  it("flags a known disposable domain", () => {
-    const result = checkDisposableEmail("spammer@mailinator.com");
-    expect(result.isDisposable).toBe(true);
-    expect(result.risk).not.toBe("none");
-  });
-
-  it("allows a normal domain", () => {
-    const result = checkDisposableEmail("real.user@gmail.com");
-    expect(result.isDisposable).toBe(false);
-    expect(result.risk).toBe("none");
   });
 });
 

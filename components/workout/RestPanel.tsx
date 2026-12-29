@@ -39,12 +39,16 @@ type StepperProps = {
   value: number;
   step: number;
   max: number;
+  /** Go to the next round step (44 lb -> 45), instead of 44 -> 49. */
+  snap?: boolean;
   text: FormText["ui"];
   onChange: (value: number) => void;
 };
 
-export function Stepper({ label, value, step, max, text, onChange }: StepperProps) {
+export function Stepper({ label, value, step, max, snap = false, text, onChange }: StepperProps) {
   const set = (next: number) => onChange(Math.min(max, Math.max(0, next)));
+  const less = snap ? (Math.ceil(value / step) - 1) * step : value - step;
+  const more = snap ? (Math.floor(value / step) + 1) * step : value + step;
   return (
     <div className="wr-stepper" role="group" aria-label={label}>
       <span className="ink-meta">{label}</span>
@@ -53,16 +57,16 @@ export function Stepper({ label, value, step, max, text, onChange }: StepperProp
           type="button"
           className="ink-icon-button touch-44"
           aria-label={`${label}: ${text.less}`}
-          onClick={() => set(value - step)}
+          onClick={() => set(less)}
         >
           <Minus size={18} aria-hidden />
         </button>
-        <output className="wr-stepper__value">{value}</output>
+        <output className="wr-stepper__value" data-chars={Math.min(5, String(value).length)}>{value}</output>
         <button
           type="button"
           className="ink-icon-button touch-44"
           aria-label={`${label}: ${text.more}`}
-          onClick={() => set(value + step)}
+          onClick={() => set(more)}
         >
           <Plus size={18} aria-hidden />
         </button>

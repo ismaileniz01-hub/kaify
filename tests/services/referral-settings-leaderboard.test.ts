@@ -131,6 +131,11 @@ describe("user settings", () => {
     expect(await getUserSettings("u1")).toMatchObject({ workoutReminders: true, unitSystem: "metric", dailyPushCap: 8 });
   });
 
+  it("a failed read is an error, not a silent switch to kilograms", async () => {
+    db.queue("user_settings:select", { data: null, error: { message: "timeout" } });
+    await expect(getUserSettings("u1")).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
+  });
+
   it("maps a stored row", async () => {
     db.queue("user_settings:select", { data: { ...settingsRow, primary_goal: "not-a-goal" }, error: null });
     expect(await getUserSettings("u1")).toMatchObject({

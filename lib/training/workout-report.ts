@@ -71,7 +71,7 @@ export function coachNote(report: WorkoutReport, day: string): string {
   const lines = done.map((item) => {
     const reps = sameReps(item.reps) ? `${item.reps.length}x${item.reps[0]}` : item.reps.join(",");
     const parts = [
-      `${short(item.exerciseKey)} ${reps}${isTimed(item.exerciseKey) ? "s" : ""}${item.loadKg > 0 ? `@${item.loadKg}` : ""}`,
+      `${short(item.exerciseKey)} ${reps}${isTimed(item.exerciseKey) ? "s" : ""}${item.loadKg > 0 ? `@${Math.round(item.loadKg * 10) / 10}` : ""}`,
       ...(item.reps.length < item.planned ? [`of${item.planned}`] : []),
       ...(item.clean === null ? [] : [`clean${item.clean}`]),
       ...(item.fix.length > 0 ? [`fix:${item.fix.join("+")}`] : []),

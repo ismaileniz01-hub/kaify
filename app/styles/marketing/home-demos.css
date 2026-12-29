@@ -1,8 +1,7 @@
 /* ===== HOME · APP SCREENS · TEAM CHAT · EXERCISE CLIPS · DAILY PRICE ===== */
 
 /* ---- The app board: five real screens, the home screen in the middle ---- */
-.home-board--five .home-phone,
-.home-team-phone .home-phone {
+.home-board--five .home-phone {
   aspect-ratio: 780 / 1688;
 }
 

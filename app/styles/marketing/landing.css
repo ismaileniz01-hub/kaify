@@ -207,13 +207,6 @@ html:has(.landing-site) {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 26px rgba(124, 58, 237, 0.45);
 }
 
-.landing-brand-word {
-  font-family: var(--font-display-stack);
-  font-size: 1.02rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-
 .landing-brand {
   min-height: 2.75rem;
 }
@@ -618,14 +611,6 @@ html:has(.landing-site) {
 }
 
 /* ===== Shared hero bits (pricing, account, signup) ===== */
-.landing-hero-glow {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 0%, rgba(168, 85, 247, 0.2), transparent),
-    radial-gradient(ellipse 40% 30% at 80% 60%, rgba(90, 169, 255, 0.08), transparent);
-  pointer-events: none;
-}
 
 .landing-hero-title {
   font-family: var(--font-display-stack, inherit);
@@ -637,16 +622,8 @@ html:has(.landing-site) {
   text-wrap: balance;
 }
 
-.landing-gradient-text {
-  background: linear-gradient(120deg, #f3e8ff 0%, #c4a6ff 45%, #9f7aea 75%, #7cc4ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
 /* Laptop widths: the link row needs the room, so the wordmark steps aside. */
 @media (min-width: 1024px) and (max-width: 1279px) {
-  .landing-nav .landing-brand-word,
   .landing-nav .kaify-mark__word {
     display: none !important;
   }
@@ -657,7 +634,6 @@ html:has(.landing-site) {
 }
 
 @media (max-width: 380px) {
-  .landing-nav .landing-brand-word,
   .landing-nav .kaify-mark__word {
     display: none !important;
   }

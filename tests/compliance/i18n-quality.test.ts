@@ -87,7 +87,6 @@ describe("EN/TR localization quality", () => {
       expect(tr[key]).not.toMatch(/\bpazar\b/i);
     }
     expect(tr["a11y.loading_page"]).toBe("Sayfa yükleniyor");
-    expect(tr["error.global.retry"]).toBe("Yeniden dene");
     expect(en["admin.costs.title"]).toContain("Cost");
     expect(tr["admin.costs.title"]).toContain("Maliyet");
     expect(tr["common.retry"]).toBe("Tekrar dene");

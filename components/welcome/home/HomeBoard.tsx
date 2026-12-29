@@ -21,8 +21,8 @@ import { publicAssetUrl } from "@/lib/public-asset-url";
 import type { AnalyticsBundleDTO, CalorieDayDTO } from "@/lib/services/analytics.service";
 import { InlineAlert } from "@/components/InlineAlert";
 import { PremiumImage } from "@/components/ui/PremiumImage";
+import { LB_PER_KG } from "@/lib/units";
 
-const LB_PER_KG = 2.205;
 const RING_R = 45;
 const RING_C = 2 * Math.PI * RING_R;
 /** A day within this share of the goal counts as "on goal". */

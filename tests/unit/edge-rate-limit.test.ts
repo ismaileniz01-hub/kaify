@@ -106,13 +106,13 @@ describe("edge rate limit", () => {
 });
 
 describe("public endpoints", () => {
-  it("do not share one allowance between avatars, beacons and the leaderboard", async () => {
+  it("do not share one allowance between avatars, beacons and browser reports", async () => {
     const { enforcePublicRateLimit, AI_RATE_LIMITS } = await import("@/lib/api/rate-guard");
     const ip = nextAddress();
-    // A leaderboard page asks for 50 avatars; ten people open it together.
+    // A page can ask for 50 avatars; ten people open it together.
     for (let i = 0; i < 500; i++) await enforcePublicRateLimit(ip, "public_media");
     await expect(enforcePublicRateLimit(ip, "client_beacon")).resolves.toBeUndefined();
-    await expect(enforcePublicRateLimit(ip, "public_leaderboard")).resolves.toBeUndefined();
+    await expect(enforcePublicRateLimit(ip, "csp_report")).resolves.toBeUndefined();
     expect(AI_RATE_LIMITS.public_media.requests).toBeGreaterThanOrEqual(500);
   });
 

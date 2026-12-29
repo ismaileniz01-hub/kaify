@@ -99,6 +99,7 @@ export async function getProfileLocaleAndSafety(
   isNatural: boolean | null;
   countryCode: string | null;
   bio: string | null;
+  unitSystem: string | null;
 }> {
   const [data, { data: settings }, { data: equipment }, trainingHistory] = await Promise.all([
     readSafetyProfile("chat.profile", () =>
@@ -112,7 +113,7 @@ export async function getProfileLocaleAndSafety(
     ),
     admin
       .from("user_settings")
-      .select("primary_goal")
+      .select("primary_goal, unit_system")
       .eq("user_id", userId)
       .maybeSingle(),
     // Separate query keeps chat compatible while the additive migration rolls out.
@@ -175,6 +176,7 @@ export async function getProfileLocaleAndSafety(
     isNatural: typeof data?.is_natural === "boolean" ? data.is_natural : null,
     countryCode: typeof data?.country_code === "string" ? data.country_code : null,
     bio: typeof data?.bio === "string" ? data.bio : null,
+    unitSystem: typeof settings?.unit_system === "string" ? settings.unit_system : null,
   };
 }
 
@@ -242,6 +244,7 @@ export function buildStateSummary(
     isNatural?: boolean | null;
     countryCode?: string | null;
     bio?: string | null;
+    unitSystem?: string | null;
   },
 ): string {
   const parts: string[] = [];
@@ -257,6 +260,7 @@ export function buildStateSummary(
     activityLevel: extras?.activityLevel,
     heightCm: extras?.heightCm,
     weightKg: extras?.weightKg,
+    unitSystem: extras?.unitSystem,
     dietaryPreference: extras?.dietaryPreference,
     dislikedFoods: extras?.dislikedFoods,
     healthConditions: extras?.healthConditions,

@@ -1,9 +1,9 @@
 import type { UnitSystem } from "@/lib/lang-context";
+import { KG_PER_LB } from "@/lib/units";
 
 /** Same limits as profileUpdateSchema. */
 const HEIGHT_CM = { min: 50, max: 280 };
 const WEIGHT_KG = { min: 20, max: 500 };
-const KG_PER_LB = 0.45359237;
 const CM_PER_INCH = 2.54;
 
 const within = (value: number, { min, max }: { min: number; max: number }) =>

@@ -1,7 +1,7 @@
 import type { ContactId } from "@/lib/contacts";
 import type { HomeDTO } from "@/lib/services/home.service";
+import { LB_PER_KG } from "@/lib/units";
 
-const LB_PER_KG = 2.205;
 
 /** The one figure each coach keeps in the chat header. */
 export type CoachHeaderStat =

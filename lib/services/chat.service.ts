@@ -372,6 +372,7 @@ async function* streamKaiosCoachReply(
       isNatural: profileMeta.isNatural,
       countryCode: profileMeta.countryCode,
       bio: profileMeta.bio,
+      unitSystem: profileMeta.unitSystem,
     });
 
     const { data: insertedUserRow, error: userInsertError } = await admin

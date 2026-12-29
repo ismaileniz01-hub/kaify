@@ -18,7 +18,6 @@ import {
   getMonthlySaving,
 } from "@/lib/marketing/pricing-plans";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
-import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -150,17 +149,6 @@ describe("F2 trust claims", () => {
 });
 
 describe("F2 progressive signup", () => {
-  it("requires only name, birth date, and country before checkout", () => {
-    expect(
-      signupBasicsSchema.safeParse({
-        displayName: "Ada",
-        birthDate: "1999-01-01",
-        countryCode: "tr",
-        locale: "en",
-      }).success,
-    ).toBe(true);
-  });
-
   it("asks coaching questions before account, with payment after the wizard", () => {
     const src = readFileSync(
       join(process.cwd(), "components/auth/SignupWizard.tsx"),

@@ -26,8 +26,7 @@ describe("keyboard CSS contract", () => {
   });
 
   it("ends overlays at the keyboard top and lets their panel scroll", () => {
-    expect(css).toContain("html[data-keyboard-open] .motion-overlay,");
-    expect(css).toContain("html[data-keyboard-open] .keyboard-overlay {");
-    expect(css).toContain("html[data-keyboard-open] .keyboard-overlay > [role=\"dialog\"]");
+    expect(css).toContain("html[data-keyboard-open] .motion-overlay {");
+    expect(css).toContain("html[data-keyboard-open] .motion-overlay > .motion-panel,");
   });
 });

@@ -173,7 +173,7 @@ async function loadPhotoUserState(
     ),
     admin
       .from("user_settings")
-      .select("primary_goal")
+      .select("primary_goal, unit_system")
       .eq("user_id", userId)
       .maybeSingle(),
     loadCrossCoachSnapshot(userId).catch(() => ""),
@@ -183,6 +183,7 @@ async function loadPhotoUserState(
   return formatPhotoUserState({
     profile: profile ? { ...profile, training_history: trainingHistory } : null,
     primaryGoal: typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
+    unitSystem: settings?.unit_system ?? null,
     snapshot,
     safetyFactLines: safetyFactLinesForPrompt(safetyFacts),
   });
@@ -214,6 +215,7 @@ export function formatPhotoUserState(input: {
     training_history?: string | null;
   } | null;
   primaryGoal: string | null;
+  unitSystem?: string | null;
   snapshot: string;
   safetyFactLines: string[];
 }): string {
@@ -232,6 +234,7 @@ export function formatPhotoUserState(input: {
       activityLevel: profile?.activity_level ?? null,
       heightCm: profile?.height_cm ?? null,
       weightKg: profile?.weight_kg ?? null,
+      unitSystem: input.unitSystem,
       dietaryPreference: profile?.dietary_preference ?? null,
       dislikedFoods: profile?.disliked_foods ?? null,
       healthConditions: decryptSafetyField(

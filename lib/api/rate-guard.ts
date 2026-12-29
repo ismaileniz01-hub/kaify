@@ -26,16 +26,12 @@ export const AI_RATE_LIMITS = {
   profile_delete: { requests: 2, windowMs: 24 * 60 * 60 * 1000 },
   /** Creem checkout session creation (each call creates a provider checkout). */
   billing_checkout: { requests: 10, windowMs: 10 * 60 * 1000 },
-  waitlist: { requests: 5, windowMs: 60 * 60 * 1000 },
-  subscribe: { requests: 5, windowMs: 60 * 60 * 1000 },
   /** Browser CSP reports — public, fail-open would invite log floods. */
   csp_report: { requests: 40, windowMs: 60 * 1000 },
-  /** Same-origin avatar proxy: one leaderboard asks for dozens at once. */
+  /** Same-origin avatar proxy: a list of members asks for dozens at once. */
   public_media: { requests: 600, windowMs: 60 * 1000 },
   /** Usage events and web-vitals beacons, sent in the background. */
   client_beacon: { requests: 240, windowMs: 60 * 1000 },
-  /** Country leaderboard read. */
-  public_leaderboard: { requests: 120, windowMs: 60 * 1000 },
   /**
    * Email OTP send, per address. Wide enough for a gym or carrier network
    * signing up together; one mailbox is held to OTP_TARGET_* below.
@@ -71,8 +67,6 @@ export type AiRateAction = keyof typeof AI_RATE_LIMITS;
 /** Limits counted per address, for routes without a signed-in user. */
 export type PublicRateAction = Extract<
   AiRateAction,
-  | "waitlist"
-  | "subscribe"
   | "otp_send"
   | "otp_verify"
   | "password_login"
@@ -82,7 +76,6 @@ export type PublicRateAction = Extract<
   | "csp_report"
   | "public_media"
   | "client_beacon"
-  | "public_leaderboard"
 >;
 
 /** Soft reads / bootstrap: if Upstash is down, prefer memory fallback over blanking the app. */

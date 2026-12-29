@@ -6,8 +6,8 @@ import { useLang } from "@/lib/lang-context";
 import { summarizeWeeklyEnergy } from "@/lib/analytics/weekly-energy";
 import type { CalorieDayDTO } from "@/lib/services/analytics.service";
 import { useSeen } from "./use-seen";
+import { LB_PER_KG } from "@/lib/units";
 
-const LB_PER_KG = 2.205;
 
 /**
  * The week's energy balance, as a short ledger: eaten, burned and the net.

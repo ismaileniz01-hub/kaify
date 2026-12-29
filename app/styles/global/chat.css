@@ -45,37 +45,6 @@
 }
 
 /* Mesaj listesi sayfası — genel desen (eski hali) */
-.messages-pattern {
-  position: relative;
-}
-
-.messages-pattern::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.08;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='20' y='50' font-size='32' fill='%23a855f7' opacity='0.5'%3E🏋️%3C/text%3E%3Ctext x='85' y='100' font-size='26' fill='%23c084fc' opacity='0.4'%3E🔥%3C/text%3E%3Ctext x='50' y='135' font-size='22' fill='%23a855f7' opacity='0.3'%3E💪%3C/text%3E%3C/svg%3E"),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Ctext x='70' y='45' font-size='28' fill='%23c084fc' opacity='0.4'%3E⚡%3C/text%3E%3Ctext x='10' y='95' font-size='24' fill='%23a855f7' opacity='0.35'%3E🎯%3C/text%3E%3Ctext x='95' y='130' font-size='26' fill='%23c084fc' opacity='0.3'%3E💎%3C/text%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 140px 140px, 140px 140px;
-  background-position: 0 0, 70px 70px;
-}
-
-.message-card {
-  border-radius: 1rem;
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  background: linear-gradient(
-    to top,
-    rgba(55, 20, 90, 0.35) 0%,
-    rgba(18, 10, 30, 0.85) 50%,
-    rgba(10, 8, 16, 0.95) 100%
-  );
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
 
 /* Glass input bar */
 .glass-input {
@@ -195,37 +164,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-.message-row {
-  position: relative;
-  border: 1px solid color-mix(in srgb, var(--message-accent) 34%, transparent);
-  background:
-    linear-gradient(120deg, color-mix(in srgb, var(--message-accent) 8%, transparent), transparent 58%),
-    rgba(255, 255, 255, 0.028);
-  box-shadow:
-    0 10px 26px rgba(0, 0, 0, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.045);
-  transition:
-    transform var(--motion-fast) var(--ease-premium-out),
-    border-color var(--motion-fast) var(--ease-standard),
-    background-color var(--motion-fast) var(--ease-standard),
-    box-shadow var(--motion-base) var(--ease-premium-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .message-row:hover {
-    border-color: color-mix(in srgb, var(--message-accent) 52%, transparent);
-    box-shadow:
-      0 14px 34px rgba(0, 0, 0, 0.24),
-      0 0 18px color-mix(in srgb, var(--message-accent) 12%, transparent),
-      inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    transform: translateY(-1px);
-  }
-}
-
-.message-row:active {
-  transform: scale(0.985);
-}
-
 .market-section {
   display: flex;
   flex-direction: column;
@@ -271,13 +209,6 @@
 }
 
 /* Welcome, Alex — büyük ve gösterişli */
-.welcome-title {
-  background: linear-gradient(135deg, #fafafa 0%, #e9d5ff 50%, #c084fc 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: -0.02em;
-}
 
 /* Full-screen notification panel (portaled to body) */
 .notif-panel {
@@ -285,87 +216,8 @@
 }
 
 /* Opak ve 3D gölgeli kartlar — welcome-card */
-.welcome-card {
-  position: relative;
-  border-radius: 1rem;
-  overflow: hidden;
-  box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.6),
-    0 2px 4px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
-  transform: translateY(0);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.welcome-card:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.7),
-    0 4px 8px rgba(0, 0, 0, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 -2px 6px rgba(0, 0, 0, 0.3);
-}
-
-.welcome-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-}
 
 /* Opak arka planlar — her kart için */
-.welcome-card--purple {
-  border: 1px solid rgba(168, 85, 247, 0.35);
-  background: linear-gradient(
-    160deg,
-    rgba(88, 28, 135, 0.85) 0%,
-    rgba(30, 12, 50, 0.95) 60%,
-    rgba(15, 8, 25, 0.98) 100%
-  );
-}
-
-.welcome-card--blue {
-  border: 1px solid rgba(59, 130, 246, 0.35);
-  background: linear-gradient(
-    160deg,
-    rgba(30, 58, 138, 0.85) 0%,
-    rgba(15, 20, 40, 0.95) 60%,
-    rgba(10, 12, 22, 0.98) 100%
-  );
-}
-
-.welcome-card--orange {
-  border: 1px solid rgba(249, 115, 22, 0.35);
-  background: linear-gradient(
-    160deg,
-    rgba(154, 52, 18, 0.85) 0%,
-    rgba(35, 18, 10, 0.95) 60%,
-    rgba(18, 10, 8, 0.98) 100%
-  );
-}
-
-.welcome-card--green {
-  border: 1px solid rgba(34, 197, 94, 0.35);
-  background: linear-gradient(
-    160deg,
-    rgba(22, 101, 52, 0.85) 0%,
-    rgba(14, 28, 18, 0.95) 60%,
-    rgba(8, 14, 10, 0.98) 100%
-  );
-}
-
-.welcome-card--gold {
-  border: 1px solid rgba(251, 191, 36, 0.35);
-  background: linear-gradient(
-    160deg,
-    rgba(180, 120, 20, 0.85) 0%,
-    rgba(40, 28, 10, 0.95) 60%,
-    rgba(18, 14, 6, 0.98) 100%
-  );
-}
 
 /* ── Gem puan sistemi stilleri ── */
 
@@ -384,9 +236,6 @@
 }
 
 /* Nabız animasyonu — yeni gem kazanıldığında */
-.gem-pulse {
-  animation: gem-pulse 2s ease-in-out infinite;
-}
 
 @keyframes gem-pulse {
   0%, 100% {
@@ -419,10 +268,6 @@
 }
 
 /* Gem bildirim animasyonu — sayfa içi +N bildirimi */
-.gem-notification {
-  animation: gem-notification 2.5s ease-out forwards;
-  pointer-events: none;
-}
 
 @keyframes gem-notification {
   0% {
@@ -440,36 +285,3 @@
 }
 
 /* Gem kartı — mağaza/geçmiş sayfası için */
-.gem-card {
-  border-radius: 0.875rem;
-  border: 1px solid rgba(251, 191, 36, 0.2);
-  background: linear-gradient(
-    to top,
-    rgba(120, 80, 20, 0.25) 0%,
-    rgba(24, 18, 8, 0.85) 50%,
-    rgba(12, 10, 6, 0.95) 100%
-  );
-  box-shadow:
-    0 4px 14px rgba(0, 0, 0, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-}
-
-.gem-card--earn {
-  border-color: rgba(34, 197, 94, 0.3);
-  background: linear-gradient(
-    to top,
-    rgba(22, 101, 52, 0.25) 0%,
-    rgba(14, 22, 14, 0.85) 50%,
-    rgba(8, 12, 10, 0.95) 100%
-  );
-}
-
-.gem-card--spend {
-  border-color: rgba(239, 68, 68, 0.3);
-  background: linear-gradient(
-    to top,
-    rgba(127, 29, 29, 0.25) 0%,
-    rgba(22, 12, 12, 0.85) 50%,
-    rgba(12, 8, 8, 0.95) 100%
-  );
-}

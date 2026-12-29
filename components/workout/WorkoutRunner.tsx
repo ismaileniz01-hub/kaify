@@ -44,6 +44,7 @@ import {
   type RunSummary,
   type WorkoutRun,
 } from "@/lib/training/workout-run";
+import { formatLoad, LOAD_MAX, LOAD_STEP, loadIn, loadLabel, loadToKg } from "@/lib/units";
 import { RestClock, Stepper, useCountdown } from "./RestPanel";
 import { WorkoutResult, type SendState } from "./WorkoutResult";
 
@@ -130,6 +131,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
   onStart: () => void;
   onSwap: () => void;
 }) {
+  const { unit } = useLang();
   const sets = doneOf(run, exercise.id);
   const dose = exercise.reps || (exercise.seconds ? clock(exercise.seconds) : "");
   const start = sets.length > 0 ? text.resume : text.begin_exercise;
@@ -142,7 +144,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
             {exercise.sets}
             {dose ? `×${dose}` : ""}
           </bdi>
-          {exercise.loadKg > 0 ? ` · ${exercise.loadKg} kg` : ""}
+          {exercise.loadKg > 0 ? ` · ${formatLoad(exercise.loadKg, unit)}` : ""}
         </p>
         {exercise.planned && exercise.planned !== exercise.key ? (
           <p className="ink-meta">{fill(text.instead_of, { name: exercise.name })}</p>
@@ -177,7 +179,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
 }
 
 function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, guideLang, isMachineGuide }: Props & Texts) {
-  const { t } = useLang();
+  const { t, unit } = useLang();
   const router = useRouter();
   const sound = useCoachVoice(lang);
   const person = useRef<Known | null>(null);
@@ -413,7 +415,15 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const last = done.at(-1);
   const upcoming = nextOpen(run, active.id);
   const load = (
-    <Stepper label={ui.weight} value={active.loadKg} step={2.5} max={500} text={ui} onChange={setLoad} />
+    <Stepper
+      label={loadLabel(ui.weight, unit)}
+      value={loadIn(active.loadKg, unit)}
+      step={LOAD_STEP[unit]}
+      max={LOAD_MAX[unit]}
+      snap={unit === "imperial"}
+      text={ui}
+      onChange={(value) => setLoad(loadToKg(value, unit))}
+    />
   );
   const after = (
     <div className="wr-after">

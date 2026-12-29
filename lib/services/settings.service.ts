@@ -21,7 +21,6 @@ export type UserSettingsDTO = {
   soundEffects: boolean;
   chatSounds: boolean;
   unitSystem: "metric" | "imperial";
-  marketingEmails: boolean;
   primaryGoal: PrimaryGoal | null;
   goalsConfigured: boolean;
 };
@@ -39,7 +38,6 @@ function mapRow(row: {
   sound_effects: boolean;
   chat_sounds: boolean;
   unit_system: string;
-  marketing_emails?: boolean;
   primary_goal?: string | null;
   goals_configured?: boolean;
   notify_weekly?: boolean;
@@ -63,7 +61,6 @@ function mapRow(row: {
     soundEffects: row.sound_effects,
     chatSounds: row.chat_sounds,
     unitSystem: row.unit_system === "imperial" ? "imperial" : "metric",
-    marketingEmails: row.marketing_emails ?? true,
     primaryGoal: parsePrimaryGoal(row.primary_goal),
     goalsConfigured: Boolean(row.goals_configured),
   };
@@ -82,18 +79,19 @@ const DEFAULTS: UserSettingsDTO = {
   soundEffects: true,
   chatSounds: true,
   unitSystem: "metric",
-  marketingEmails: true,
   primaryGoal: null,
   goalsConfigured: false,
 };
 
 export async function getUserSettings(userId: string): Promise<UserSettingsDTO> {
   const supabase = await createServerSupabaseClient();
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("user_settings")
     .select("*")
     .eq("user_id", userId)
     .maybeSingle();
+  // A failed read is not "everything on default": it would turn pounds into kilograms.
+  if (error) throw new ApiError("INTERNAL_ERROR", "Could not load the settings.");
 
   return data ? mapRow(data) : { ...DEFAULTS };
 }
@@ -140,9 +138,6 @@ export async function upsertUserSettings(
           : {}),
         ...(settingsPatch.unitSystem !== undefined
           ? { unit_system: settingsPatch.unitSystem }
-          : {}),
-        ...(settingsPatch.marketingEmails !== undefined
-          ? { marketing_emails: settingsPatch.marketingEmails }
           : {}),
         ...(patch.primaryGoal !== undefined
           ? { primary_goal: patch.primaryGoal }

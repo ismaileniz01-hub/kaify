@@ -15,8 +15,6 @@ export const API_LEGACY_EXCLUDED_PREFIXES = [
   "/api/webhooks/",
   "/api/auth/",
   "/api/health", // liveness probe (exact + /steps handled via v1)
-  "/api/waitlist",
-  "/api/subscribe",
   "/api/events",
   "/api/public/",
 ] as const;
@@ -52,7 +50,6 @@ export const API_V1_ROUTES = [
   "/api/v1/analytics/workout-log",
   "/api/v1/settings",
   "/api/v1/onboarding",
-  "/api/v1/onboarding/basics",
   "/api/v1/events",
   "/api/v1/billing/status",
   "/api/v1/usage",

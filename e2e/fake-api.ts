@@ -78,7 +78,6 @@ export async function fakeSignedIn(page: Page, options: { lang?: string; admin?:
       soundEffects: true,
       chatSounds: true,
       unitSystem: "metric",
-      marketingEmails: false,
       primaryGoal: "lose_weight",
       goalsConfigured: true,
     },

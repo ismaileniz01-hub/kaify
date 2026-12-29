@@ -8,7 +8,7 @@ Kaify Ai is your personal coaching team: Alex for training, Maya for nutrition, 
 
 Sign in with the email you used on kaifyai.org. Create your account and manage your subscription on the website. The app is for paying members to chat with coaches, log meals and workouts, track streaks, and follow progress.
 
-No in-app purchases. Billing is only on the website.
+Plans are sold on the website only. The in-app market also has optional gem packs, bought through Google Play. Gems unlock looks and streak protection; no coaching feature needs them.
 
 Kaify Ai is not a medical device and does not diagnose, treat, cure, or prevent any medical condition. Always consult a healthcare professional before making medical decisions.
 
@@ -17,7 +17,7 @@ Terms: https://kaifyai.org/terms
 Support: https://kaifyai.org
 
 Reviewer notes (Play Console → App content / notes):
-This is a members-only consumption app. There are no Google Play in-app purchases. Account creation and billing are only on the website (Creem). The installed app has no pricing, checkout, or external payment buttons.
+This is a members-only app. Plans are sold only on the website (Creem); the installed app shows no plan prices, checkout or external payment buttons. The only purchases inside the app are optional gem packs (consumables), sold through Google Play Billing in Market.
 
 Restricted access: use the App access email and password.
 1. Open the app and stay on Sign in.
@@ -26,4 +26,4 @@ Restricted access: use the App access email and password.
 4. The account must already have an Essential (or higher) plan active from the website.
 5. The account lands on Home / Welcome in English.
 6. Coaches, streak, market, analytics, and meal photo are available.
-7. Account deletion: Settings → Delete account (type DELETE).
+7. Account deletion: Settings → Privacy and security → Delete account (type DELETE).

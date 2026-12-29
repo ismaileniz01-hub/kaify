@@ -34,10 +34,6 @@
 }
 
 /* Only the home screen so far: the phone stands alone in the middle. */
-.home-board.home-board--single {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-}
 
 .home-board-col--side {
   align-items: center;

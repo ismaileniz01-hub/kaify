@@ -3,7 +3,7 @@
  *        large drop-shadow); the fixed reCAPTCHA badge covered consent text.
  * K-120: product pages loaded the unused light-theme stylesheet.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
@@ -31,8 +31,11 @@ describe("hero image and reCAPTCHA badge (K-136)", () => {
 });
 
 describe("no dead stylesheet on product pages (K-120)", () => {
-  it("does not import light-theme.css while the light theme is off", () => {
+  it("has no light-theme rules while the light theme is off", () => {
     expect(read("lib/theme-context.tsx")).toMatch(/export const LIGHT_THEME_ENABLED = false;/);
-    expect(read("app/(app)/layout.tsx")).not.toMatch(/import "\.\.\/light-theme\.css";/);
+    expect(existsSync(join(process.cwd(), "app/light-theme.css"))).toBe(false);
+    for (const file of ["base", "leaderboard-focus"]) {
+      expect(read(`app/styles/global/${file}.css`)).not.toMatch(/^\[data-theme="light"\]/m);
+    }
   });
 });

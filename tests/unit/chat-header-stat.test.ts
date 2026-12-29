@@ -18,7 +18,7 @@ describe("coach header stat", () => {
   });
 
   it("converts weight for imperial readers", () => {
-    expect(coachHeaderStat("leo", { ...base, imperial: true })).toEqual({ kind: "weight", value: 172.9, unit: "lb" });
+    expect(coachHeaderStat("leo", { ...base, imperial: true })).toEqual({ kind: "weight", value: 172.8, unit: "lb" });
   });
 
   it("shows nothing when the figure is missing", () => {

@@ -9,8 +9,8 @@ import { useLang } from "@/lib/lang-context";
 import { RANGE_SPAN, type AnalyticsRange, type RangeView } from "@/lib/analytics/range-view";
 import type { AnalyticsBundleDTO } from "@/lib/services/analytics.service";
 import { useSeen } from "./use-seen";
+import { LB_PER_KG } from "@/lib/units";
 
-const LB_PER_KG = 2.205;
 
 function ratio(value: number, goal: number): number {
   return goal > 0 ? Math.min(1, Math.max(0, value / goal)) : 0;

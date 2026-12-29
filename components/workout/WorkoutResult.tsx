@@ -7,6 +7,8 @@ import { Figure } from "@/components/app-ui/Figure";
 import { Ring } from "@/components/app-ui/Ring";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { FormText } from "@/lib/form-coach/load-text";
+import { useLang } from "@/lib/lang-context";
+import { weightIn, weightUnit } from "@/lib/units";
 import { clock, doneOf, type RunExercise, type RunSummary, type WorkoutRun } from "@/lib/training/workout-run";
 
 export type SendState = "sending" | "sent" | { error: string };
@@ -28,6 +30,7 @@ const PARTY_MS = 900;
 /** Arrives in order: the ring, the verdict, the figures, the two notes, then every exercise. */
 export function WorkoutResult({ run, summary, text, send, nameOf, lang, onRetry }: Props) {
   const { ui, issues } = text;
+  const { unit: units } = useLang();
   const ring = useRef<HTMLDivElement>(null);
   const isComplete = summary.sets >= summary.plannedSets;
   useEffect(() => {
@@ -42,7 +45,7 @@ export function WorkoutResult({ run, summary, text, send, nameOf, lang, onRetry 
   const figures: Array<[label: string, value: number, format: (n: number) => string, unit?: string]> = [
     ...(summary.reps > 0 ? [[ui.reps, summary.reps, whole] as [string, number, typeof whole]] : []),
     ...(summary.clean !== null ? [[ui.clean_reps, summary.clean, whole, "%"] as [string, number, typeof whole, string]] : []),
-    ...(summary.loadKg > 0 ? [[ui.total_weight, summary.loadKg, whole, "kg"] as [string, number, typeof whole, string]] : []),
+    ...(summary.loadKg > 0 ? [[ui.total_weight, weightIn(summary.loadKg, units), whole, weightUnit(units)] as [string, number, typeof whole, string]] : []),
     [ui.time, summary.minutes, (n) => inMinutes.format(n)],
   ];
   return (

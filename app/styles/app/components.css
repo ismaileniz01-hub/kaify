@@ -10,26 +10,8 @@
   box-shadow: var(--edge-light), 0 18px 40px -28px rgb(0 0 0 / 0.9);
 }
 
-.ink-panel--raised {
-  background: var(--ink-2);
-}
-
 .ink-panel--pad {
   padding: 1rem;
-}
-
-.ink-card {
-  border: 1px solid var(--ink-line);
-  border-radius: var(--r-card);
-  background: var(--glass), var(--ink-1);
-  box-shadow: var(--edge-light);
-  padding: 0.875rem;
-}
-
-.ink-divider {
-  height: 1px;
-  border: 0;
-  background: var(--ink-line);
 }
 
 /* ---------- Text ---------- */
@@ -124,25 +106,6 @@
 .ink-figure--sm .ink-unit,
 .ink-figure--md .ink-unit {
   font-size: 0.7em;
-}
-
-.ink-delta {
-  font-family: var(--font-figure);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-  font-weight: 500;
-}
-
-.ink-delta[data-tone="good"] {
-  color: var(--good);
-}
-
-.ink-delta[data-tone="bad"] {
-  color: var(--bad);
-}
-
-.ink-delta[data-tone="flat"] {
-  color: var(--fg-3);
 }
 
 /* ---------- Coach dot (signature) ---------- */

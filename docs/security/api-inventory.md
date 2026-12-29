@@ -19,8 +19,6 @@ All routes under `app/api/**` use the `defineRoute` family from `lib/api/route-h
 | `/api/leaderboard/country` | GET | user | — | Country totals only, no personal data |
 | `/api/health` | GET | none | health_probe | Liveness vs cron detail |
 | `/api/health/steps` | POST | user | steps | max 100k steps/entry |
-| `/api/waitlist` | POST | none | waitlist | |
-| `/api/subscribe` | POST | none | subscribe | |
 | `/api/referral` | GET/POST | user | referral (POST) | |
 | `/api/cron/*` | GET | cron secret | — | defineCronRoute |
 | `/api/admin/*` | varies | admin | — | MFA AAL2 via requireAdmin |

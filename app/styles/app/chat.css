@@ -218,8 +218,7 @@
 
 /* ---------- Chat ---------- */
 
-.app-ui .chat-pattern::before,
-.app-ui .messages-pattern::before {
+.app-ui .chat-pattern::before {
   display: none;
 }
 
