@@ -2,18 +2,22 @@
 
 import { useEffect, useRef, type CSSProperties } from "react";
 import { celebrate } from "@/components/app-ui/celebrate";
+import { ScoreRadar } from "@/components/chat/ScoreRadar";
+import type { MuscleRadar } from "@/lib/chat/muscle-radar";
 import { useLang } from "@/lib/lang-context";
 
 export type ScoreCategory = { key: string; score: number; maxScore: number; color: string };
 
 /**
- * Leo's physique score: the ring fills, the bars grow, and when the score is
- * up on the last scan a chip says by how much — with confetti if this reply
- * just arrived.
+ * Leo's physique score: the ring fills and the muscles open as a shape over the
+ * last scan (bars when the photo shows too few for a shape). When the score is
+ * up on the last scan a chip says by how much, with confetti if this reply just
+ * arrived.
  */
 export function ChatScoreCard({
   overallScore,
   categories,
+  radar,
   previousScore,
   fresh = false,
   primary,
@@ -21,6 +25,7 @@ export function ChatScoreCard({
 }: {
   overallScore: number;
   categories: ScoreCategory[];
+  radar: MuscleRadar | null;
   previousScore: number | null;
   fresh?: boolean;
   primary: string;
@@ -68,7 +73,7 @@ export function ChatScoreCard({
           </span>
         ) : null}
       </div>
-      <div className="flex flex-col gap-2 p-3">
+      {radar ? <ScoreRadar radar={radar} /> : <div className="flex flex-col gap-2 p-3">
         {categories.map((cat, i) => (
           <div key={cat.key} className="flex items-center gap-2">
             <span className="w-24 truncate text-[11px] text-zinc-400">{t(cat.key)}</span>
@@ -89,7 +94,7 @@ export function ChatScoreCard({
             </span>
           </div>
         ))}
-      </div>
+      </div>}
     </div>
   );
 }

@@ -6,10 +6,8 @@ import { OtpDigitInput } from "@/components/auth/OtpDigitInput";
 import {
   sendEmailLoginCode,
   verifyEmailLoginCode,
-  normalizeOtpInput,
   isCompleteOtp,
 } from "@/lib/auth/email-otp";
-import { OTP_LENGTH } from "@/lib/auth/otp";
 import { maskEmail } from "@/lib/auth/mask-email";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
 import { useLang } from "@/lib/lang-context";
@@ -122,7 +120,7 @@ export function SignupVerifyStep({ email, onVerified, onBack, onChangeEmail }: P
           <button
             type="button"
             onClick={onChangeEmail}
-            className="mt-2 text-[11px] font-medium text-purple-200/90 underline-offset-2 transition hover:text-white hover:underline"
+            className="mx-auto mt-3 block text-[13px] font-medium text-purple-200/90 underline-offset-2 transition hover:text-white hover:underline"
           >
             {t("signup.verify.change_email")}
           </button>
@@ -139,21 +137,6 @@ export function SignupVerifyStep({ email, onVerified, onBack, onChangeEmail }: P
           onComplete={(value) => void verify(value)}
           disabled={loading}
           autoFocus
-        />
-        <input
-          type="text"
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={OTP_LENGTH}
-          value={code}
-          onChange={(e) => {
-            const next = normalizeOtpInput(e.target.value);
-            setCode(next);
-            if (isCompleteOtp(next)) void verify(next);
-          }}
-          placeholder={t("login.otp.code_placeholder")}
-          aria-label={t("login.otp.code_placeholder")}
-          className="w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-lg font-semibold tracking-[0.35em] text-white placeholder:tracking-normal placeholder:text-zinc-500 focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20"
         />
       </div>
 

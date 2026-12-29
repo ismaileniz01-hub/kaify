@@ -1,14 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState, type CSSProperties } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
 import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { recordHealthConsent } from "@/lib/legal/record-health-consent";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
-import { ScrollReveal } from "@/components/landing/ScrollReveal";
+import { SignupProgress, SignupStage, coachForStep } from "@/components/auth/SignupStage";
 import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
@@ -138,6 +137,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   const { isAuthenticated, isLoading, profile, refreshSession } = useSession();
   const idPrefix = useId();
   const errorId = `${idPrefix}-error`;
+  const saysId = `${idPrefix}-says`;
   const fid = (name: string) => `${idPrefix}-${name}`;
 
   const alreadyAuthedNeedsProfile =
@@ -264,7 +264,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   }, []);
 
   const currentStep = flow[stepIndex] ?? "email";
-  const progressPct = Math.round(((stepIndex + 1) / progressTotal) * 100);
 
   const heightNum = useMemo(() => {
     if (unitSystem === "metric") {
@@ -683,65 +682,32 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
   };
 
   return (
-    <section className="signup-hero relative overflow-hidden pb-20 pt-28 sm:pt-32">
-      <div className="absolute inset-0 opacity-30">
-        <FitnessWallpaper softVignette />
-      </div>
-      <div className="landing-hero-glow" aria-hidden />
-
-      <div className="landing-container relative z-10">
-        <ScrollReveal>
-          <div className="mx-auto max-w-xl text-center">
-            <h1 className="text-3xl font-bold text-white sm:text-4xl">
-              {t("signup.page.title")}
-            </h1>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={100} className="mx-auto mt-8 max-w-md">
-          <div
-            className="signup-wizard-progress-sticky"
-            role="progressbar"
-            aria-valuemin={1}
-            aria-valuemax={progressTotal}
-            aria-valuenow={stepIndex + 1}
-            aria-label={t("signup.wizard.progress", {
-              current: String(stepIndex + 1),
-              total: String(progressTotal),
-            })}
-          >
-            <div className="signup-wizard-progress" aria-hidden>
-              <div
-                className="signup-wizard-progress__fill"
-                style={{ width: `${progressPct}%` }}
-              />
-            </div>
-            <p className="mt-2 text-center text-xs text-zinc-500">
-              {t("signup.wizard.progress", {
-                current: String(stepIndex + 1),
-                total: String(progressTotal),
-              })}
-            </p>
-          </div>
-        </ScrollReveal>
-
-        <ScrollReveal delay={160} className="mt-8">
-          <div className="signup-wizard-card mx-auto max-w-md">
+    <section
+      className="signup-hero join"
+      style={{ "--coach": coachForStep(currentStep).color } as CSSProperties}
+    >
+      <div className="join-sky" aria-hidden />
+      <div className="landing-container join-grid">
+        <SignupStage step={currentStep} started={stepIndex > 0} says={stepSubtitle} saysId={saysId} />
+        <div className="join-panel">
+          <SignupProgress flow={flow} index={stepIndex} total={progressTotal} />
+          <div className="signup-wizard-card">
             {stepIndex > 0 && !(isAuthenticated && stepIndex <= flow.indexOf("about")) && (
               <button
                 type="button"
                 onClick={goBack}
                 className="signup-wizard-back mb-4 flex min-h-11 items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-white"
               >
-                <ArrowLeft className="h-3.5 w-3.5" />
+                <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
                 {t("signup.wizard.back")}
               </button>
             )}
 
             <div className="signup-wizard-header">
-                <h2 ref={stepTitleRef} tabIndex={-1} className="signup-wizard-title outline-none">{stepTitle}</h2>
-                <p className="signup-wizard-subtitle">{stepSubtitle}</p>
-              </div>
+              <h2 ref={stepTitleRef} tabIndex={-1} aria-describedby={saysId} className="signup-wizard-title outline-none">
+                {stepTitle}
+              </h2>
+            </div>
 
             <div className="signup-wizard-track">
               <div
@@ -877,7 +843,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
               </p>
             )}
           </div>
-        </ScrollReveal>
+        </div>
         <InvisibleRecaptcha captchaRef={captchaRef} />
       </div>
     </section>

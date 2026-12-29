@@ -1,0 +1,620 @@
+/* ===== SIGN-UP =====
+ * Every question is asked by the coach who will use the answer. The coach
+ * stands beside the form and shows the way to it; --coach colours the step. */
+
+.join {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: calc(var(--nav-h) + 1.25rem) 0 3.5rem;
+}
+
+.join-sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 22%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 68%, #e9ddff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 46% 14%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 63% 9%, #cfe4ff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 38%, #e9ddff 50%, transparent 51%),
+    radial-gradient(ellipse 60% 55% at 26% 62%, color-mix(in srgb, var(--coach) 17%, transparent), transparent 72%),
+    radial-gradient(ellipse 80% 60% at 75% 0%, rgba(88, 40, 180, 0.3), transparent 62%),
+    linear-gradient(180deg, #0a0518 0%, var(--k-abyss) 85%);
+}
+
+.join-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.join-title {
+  font-size: clamp(1.75rem, 1.2rem + 2.6vw, 3.4rem);
+  line-height: 1.08;
+  color: var(--k-ink);
+  text-wrap: balance;
+}
+
+/* ---- The coach and the reason for the question ---- */
+.join-face {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c) 18%, #120a26);
+  box-shadow: 0 0 0 2px var(--c);
+}
+
+.join-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.2);
+  transform-origin: 50% 10%;
+}
+
+.join-face img[data-cropped="true"] {
+  transform: none;
+}
+
+.join-says {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  margin-top: 1.1rem;
+}
+
+.join-bubble {
+  position: relative;
+  max-width: 26rem;
+  padding: 0.75rem 1rem 0.85rem;
+  border: 1px solid color-mix(in srgb, var(--coach) 34%, transparent);
+  border-radius: 1.2rem;
+  border-start-start-radius: 0.35rem;
+  background: color-mix(in srgb, var(--coach) 10%, #120a26);
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--k-ink);
+}
+
+.join-bubble-name {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--k-mist);
+}
+
+.join-bubble-name b {
+  color: color-mix(in srgb, var(--coach) 82%, #fff);
+}
+
+.join-figures {
+  display: none;
+}
+
+/* ---- The way: each coach waits where their questions begin ---- */
+.join .join-progress {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0 0 1rem;
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--k-line);
+  border-radius: 1.4rem;
+  background: rgba(14, 8, 32, 0.9);
+}
+
+.join-track {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 2rem;
+}
+
+.join .signup-wizard-progress {
+  width: 100%;
+  height: 0.4rem;
+}
+
+.join .signup-wizard-progress__fill {
+  background: linear-gradient(90deg, #7a48ee, var(--coach));
+  box-shadow: none;
+}
+
+[dir="rtl"] .join .signup-wizard-progress__fill {
+  background: linear-gradient(270deg, #7a48ee, var(--coach));
+}
+
+.join-stop {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+}
+
+.join-stop .join-face {
+  width: 1.9rem;
+  height: 1.9rem;
+  box-shadow: 0 0 0 2px #0e0820, 0 0 0 3px color-mix(in srgb, var(--c) 45%, #0e0820);
+}
+
+.join-stop[data-state="later"] img {
+  opacity: 0.55;
+}
+
+.join-stop[data-state="now"] .join-face {
+  scale: 1.18;
+  box-shadow: 0 0 0 2px #0e0820, 0 0 0 4px var(--c);
+}
+
+.join-stop-check {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.2rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  padding: 0.15rem;
+  border-radius: 50%;
+  background: #3ddc97;
+  color: #062014;
+}
+
+.join-progress-text {
+  white-space: nowrap;
+  font-size: 0.8rem;
+  color: var(--k-mist);
+}
+
+/* ---- The form ---- */
+.join .signup-wizard-card {
+  padding: 1.5rem 1.25rem 1.25rem;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 1.75rem;
+  background:
+    radial-gradient(ellipse 90% 45% at 0% 0%, color-mix(in srgb, var(--coach) 13%, transparent), transparent 70%),
+    #110a24;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  backdrop-filter: none;
+}
+
+.join .signup-wizard-header {
+  margin-bottom: 1.25rem;
+  text-align: start;
+}
+
+.join .signup-wizard-title {
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.1rem);
+  font-weight: 650;
+  text-wrap: balance;
+}
+
+.join .signup-wizard-track {
+  min-height: 0;
+  /* Room for the focus rings, which the sliding panel would cut off. */
+  margin: -4px;
+  padding: 4px;
+}
+
+.join-provider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  transition: background-color 0.18s ease;
+}
+
+.join-provider:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.join-provider--apple,
+.join-provider--apple:hover {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+}
+
+.join-provider--apple:hover {
+  background: #e9e5f5;
+}
+
+.join-provider:active,
+.join .signup-wizard-option:active {
+  transform: scale(0.985);
+}
+
+.join-provider:disabled {
+  opacity: 0.45;
+}
+
+.join-provider:focus-visible,
+.join .signup-wizard-option:focus-visible,
+.join .signup-unit-toggle__btn:focus-visible {
+  outline: 2px solid var(--coach);
+  outline-offset: 2px;
+}
+
+.join-or {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--k-mist);
+}
+
+.join-or::before,
+.join-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--k-line-strong);
+}
+
+.join .signup-field-label {
+  font-size: 0.88rem;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: start;
+  color: var(--k-mist);
+}
+
+.join .signup-wizard-input-wrap,
+.join .signup-wizard-field {
+  border-color: var(--k-line-strong);
+  border-radius: 1rem;
+  background: rgba(4, 2, 12, 0.5);
+}
+
+.join .signup-wizard-field {
+  color-scheme: dark;
+}
+
+.join .signup-wizard-field:focus {
+  border-color: var(--coach);
+  background: rgba(4, 2, 12, 0.5);
+  box-shadow: none;
+}
+
+.join .signup-wizard-input-wrap:focus-within {
+  border-color: var(--coach);
+  background: rgba(4, 2, 12, 0.5);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--coach) 24%, transparent);
+}
+
+/* The global ring is !important. The box around this input shows the focus
+   instead, and the heading only gets focus from the script, for screen readers. */
+.join .signup-wizard-input:focus-visible,
+.join .signup-wizard-title:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.join .signup-wizard-input {
+  padding-block: 1rem;
+}
+
+.join .signup-wizard-input-icon {
+  color: var(--coach);
+}
+
+[dir="rtl"] .join .signup-wizard-input-icon {
+  right: 1rem;
+  left: auto;
+}
+
+[dir="rtl"] .join .signup-wizard-input {
+  padding-inline: 2.75rem 1rem;
+}
+
+.join .signup-wizard-input::placeholder,
+.join .signup-wizard-field::placeholder {
+  color: var(--k-dim);
+}
+
+.join .signup-unit-toggle {
+  border-color: var(--k-line-strong);
+  border-radius: 1rem;
+}
+
+.join .signup-unit-toggle__btn {
+  min-height: 2.75rem;
+  border-radius: 0.8rem;
+  font-size: 0.92rem;
+}
+
+.join .signup-unit-toggle__btn--active {
+  background: color-mix(in srgb, var(--coach) 26%, #120a26);
+  box-shadow: none;
+}
+
+.join .signup-wizard-option {
+  min-height: 3rem;
+  border-color: var(--k-line-strong);
+  border-radius: 1rem;
+  font-size: 0.95rem;
+  color: var(--k-ink);
+}
+
+.join .signup-wizard-option:hover {
+  border-color: color-mix(in srgb, var(--coach) 45%, transparent);
+}
+
+.join .signup-wizard-option--active,
+.join .signup-wizard-option--active:hover {
+  border-color: var(--coach);
+  background: color-mix(in srgb, var(--coach) 18%, #120a26);
+  box-shadow: none;
+}
+
+.join .signup-wizard-option--row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: start;
+}
+
+.join .signup-wizard-option--row > span {
+  text-align: start;
+}
+
+/* One of many: the dot fills when this one is picked. */
+.join .signup-wizard-option--row::after {
+  content: "";
+  flex-shrink: 0;
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 2px solid var(--k-line-strong);
+  border-radius: 50%;
+}
+
+.join .signup-wizard-option--row.signup-wizard-option--active::after {
+  border: 0.35rem solid var(--coach);
+  background: #fff;
+}
+
+.join .signup-wizard-back {
+  margin: -0.5rem 0 0.25rem;
+  font-size: 0.9rem;
+  color: var(--k-mist);
+}
+
+/* ---- Agreements ---- */
+.join .auth-legal-consent {
+  gap: 0.8rem;
+  padding: 0.9rem;
+  border-color: var(--k-line);
+  border-radius: 1rem;
+}
+
+.join .auth-legal-consent__text {
+  color: var(--k-mist);
+}
+
+.join .auth-legal-consent__link {
+  color: #cdb8ff;
+}
+
+.join input[type="checkbox"] {
+  appearance: none;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  margin-top: 0;
+  border: 2px solid rgba(196, 181, 253, 0.5);
+  border-radius: 0.45rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.join input[type="checkbox"]::after {
+  content: "";
+  width: 0.38rem;
+  height: 0.7rem;
+  margin-top: -0.15rem;
+  border: solid #fff;
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 45deg;
+  scale: 0;
+}
+
+.join input[type="checkbox"]:checked {
+  border-color: #7a48ee;
+  background: #7a48ee;
+}
+
+.join input[type="checkbox"]:checked::after {
+  scale: 1;
+}
+
+.join input[type="checkbox"]:focus-visible {
+  outline: 2px solid #cdb8ff;
+  outline-offset: 2px;
+}
+
+.join-legal[data-missing="true"] .auth-legal-consent {
+  border-color: #ff8a8d;
+  background: rgba(255, 92, 97, 0.1);
+}
+
+.join-legal[data-missing="true"] input[type="checkbox"] {
+  border-color: #ff8a8d;
+}
+
+.join .signup-card__footer {
+  font-size: 0.92rem;
+  color: var(--k-mist);
+}
+
+.join .signup-card__link {
+  color: #cdb8ff;
+}
+
+@media (max-width: 1023px) {
+  /* On a phone the title is only needed once; the coach and the question stay. */
+  .join-stage[data-started="true"] .join-title {
+    position: absolute;
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+  }
+
+  .join-stage[data-started="true"] .join-says {
+    margin-top: 0;
+  }
+
+  .join-grid {
+    gap: 1rem;
+    max-width: 34rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .join .signup-wizard-card {
+    padding: 2rem;
+  }
+}
+
+/* ---- Room for the whole coach ---- */
+@media (min-width: 1024px) {
+  .join {
+    padding-top: calc(var(--nav-h) + 2rem);
+  }
+
+  .join-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
+    gap: 4rem;
+    align-items: start;
+    /* The coaches point to the right, so the form stays there in every language. */
+    direction: ltr;
+  }
+
+  [dir="rtl"] .join-grid > * {
+    direction: rtl;
+  }
+
+  .join-stage {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    display: flex;
+    flex-direction: column;
+    height: min(calc(100svh - var(--nav-h) - 2rem), 46rem);
+  }
+
+  .join-says .join-face {
+    display: none;
+  }
+
+  .join-says {
+    margin-top: 1.4rem;
+  }
+
+  .join-bubble {
+    z-index: 2;
+    border-radius: 1.4rem;
+    border-end-start-radius: 0.35rem;
+    font-size: 1.05rem;
+  }
+
+  .join-figures {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-height: 0;
+    direction: ltr;
+  }
+
+  .join-figure {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .join-figure[data-on="true"] {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .join-figure img {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: 0 100%;
+    mask-image: linear-gradient(#000 82%, transparent);
+  }
+
+  .join-figure--kai img {
+    mask-image: none;
+  }
+
+  .join-figure-name {
+    position: absolute;
+    right: 0;
+    bottom: 4%;
+    font-family: var(--font-display-stack);
+    font-size: clamp(5rem, 11vw, 10.5rem);
+    font-weight: 750;
+    line-height: 0.8;
+    color: color-mix(in srgb, var(--c) 24%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .join-bubble {
+    animation: join-bubble 0.45s var(--ease-out) backwards;
+  }
+
+  .join-figure {
+    translate: -2.5rem 0;
+    transition:
+      opacity 0.35s ease,
+      translate 0.6s var(--ease-out),
+      visibility 0s 0.35s;
+  }
+
+  .join-figure[data-on="true"] {
+    translate: none;
+    transition-delay: 0.1s, 0.1s, 0s;
+  }
+
+  .join-stop .join-face {
+    transition: scale 0.35s var(--ease-out);
+  }
+
+  .join input[type="checkbox"]::after {
+    transition: scale 0.18s var(--ease-out);
+  }
+}
+
+@keyframes join-bubble {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}

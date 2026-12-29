@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type CSSProperties, type PointerEvent, ty
 import { Droplet, Flame, Footprints, Scale, ScanLine, Utensils } from "lucide-react";
 import { stripTrendArrow } from "@/components/analytics/board/trend";
 import { useTweenedNumber } from "@/components/app-ui/Figure";
+import { RADAR_RINGS, radarPoint, radarShape } from "@/lib/analytics/radar";
 import { smoothPath } from "@/lib/analytics/smooth-path";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
@@ -314,15 +315,8 @@ function FoodCard({ state, range }: { state: ScreenState; range: Range }) {
   );
 }
 
-const CENTER = { x: 150, y: 112 };
-const RADIUS = 80;
-function radarPoint(index: number, value: number) {
-  const angle = (index / MUSCLES.length) * Math.PI * 2 - Math.PI / 2;
-  const r = (value / 100) * RADIUS;
-  return { x: +(CENTER.x + Math.cos(angle) * r).toFixed(2), y: +(CENTER.y + Math.sin(angle) * r).toFixed(2) };
-}
-const radarShape = (values: readonly number[]) =>
-  values.map((value, i) => radarPoint(i, value)).map(({ x, y }) => `${x},${y}`).join(" ");
+const RADAR = { cx: 150, cy: 112, radius: 80 };
+const spoke = (index: number, value: number) => radarPoint(RADAR, index, MUSCLES.length, value);
 const BEST = MUSCLES.reduce((best, muscle) => (muscle.now - muscle.before > best.now - best.before ? muscle : best));
 
 function MusclesCard({ state }: { state: ScreenState }) {
@@ -353,19 +347,19 @@ function MusclesCard({ state }: { state: ScreenState }) {
         role="img"
         aria-label={MUSCLES.map((muscle) => `${t(`analysis.${muscle.key}`)} ${muscle.now}`).join(", ")}
       >
-        {[25, 50, 75, 100].map((ring) => (
-          <polygon key={ring} className="home-radar-ring" points={radarShape(MUSCLES.map(() => ring))} />
+        {RADAR_RINGS.map((ring) => (
+          <polygon key={ring} className="home-radar-ring" points={radarShape(RADAR, MUSCLES.map(() => ring))} />
         ))}
         {MUSCLES.map((muscle, i) => {
-          const end = radarPoint(i, 100);
-          return <line key={muscle.key} className="home-radar-ring" x1={CENTER.x} y1={CENTER.y} x2={end.x} y2={end.y} />;
+          const end = spoke(i, 100);
+          return <line key={muscle.key} className="home-radar-ring" x1={RADAR.cx} y1={RADAR.cy} x2={end.x} y2={end.y} />;
         })}
-        <polygon className="home-radar-shape home-radar-shape--before" points={radarShape(MUSCLES.map((m) => m.before))} />
-        <polygon className="home-radar-shape home-radar-shape--now" points={radarShape(MUSCLES.map((m) => m.now))} />
+        <polygon className="home-radar-shape home-radar-shape--before" points={radarShape(RADAR, MUSCLES.map((m) => m.before))} />
+        <polygon className="home-radar-shape home-radar-shape--now" points={radarShape(RADAR, MUSCLES.map((m) => m.now))} />
         {MUSCLES.map((muscle, i) => {
-          const dot = radarPoint(i, muscle.now);
-          const label = radarPoint(i, 117);
-          const side = label.x - CENTER.x;
+          const dot = spoke(i, muscle.now);
+          const label = spoke(i, 117);
+          const side = label.x - RADAR.cx;
           return (
             <g key={muscle.key} className="home-radar-mark" data-best={muscle === BEST} style={{ "--n": i } as CSSProperties}>
               <circle cx={dot.x} cy={dot.y} r={muscle === BEST ? 4.5 : 3} />

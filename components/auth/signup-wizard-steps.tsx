@@ -7,6 +7,7 @@
 import { useMemo, type Dispatch, type SetStateAction } from "react";
 import { Leaf, Mail, Sparkles, User } from "lucide-react";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
+import { AppleMark, GoogleMark } from "@/components/auth/provider-marks";
 import { HealthConsentChecks } from "@/components/consent/HealthConsentChecks";
 import type { SocialProvider } from "@/lib/auth/social-email";
 import { countryOptions } from "@/lib/country-names";
@@ -641,6 +642,7 @@ export function SignupEmailStep({
   errorId,
   legalAccepted,
   setLegalAccepted,
+  setError,
 }: SignupStepProps) {
   return (
     <div className="flex flex-col gap-4">
@@ -649,20 +651,22 @@ export function SignupEmailStep({
           type="button"
           onClick={() => void continueWithProvider("apple")}
           disabled={busy}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-white px-4 text-sm font-semibold text-black disabled:opacity-40"
+          className="join-provider join-provider--apple"
         >
+          <AppleMark />
           {t("signup.social.apple")}
         </button>
         <button
           type="button"
           onClick={() => void continueWithProvider("google")}
           disabled={busy}
-          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 px-4 text-sm font-semibold text-white disabled:opacity-40"
+          className="join-provider"
         >
+          <GoogleMark />
           {t("signup.social.google")}
         </button>
       </div>
-      <p className="text-center text-xs text-zinc-500">{t("signup.social.or")}</p>
+      <p className="join-or">{t("signup.social.or")}</p>
       <div className="signup-wizard-input-wrap">
         <label htmlFor={fid("email")} className="sr-only">
           {t("login.email_placeholder")}
@@ -682,7 +686,15 @@ export function SignupEmailStep({
           aria-describedby={error ? errorId : undefined}
         />
       </div>
-      <LegalConsentCheckbox checked={legalAccepted} onChange={setLegalAccepted} />
+      <div className="join-legal" data-missing={error === t("signup.social.need_terms")}>
+        <LegalConsentCheckbox
+          checked={legalAccepted}
+          onChange={(accepted) => {
+            setLegalAccepted(accepted);
+            if (accepted) setError(null);
+          }}
+        />
+      </div>
     </div>
   );
 }

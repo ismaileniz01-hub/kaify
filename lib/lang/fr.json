@@ -609,7 +609,7 @@
   "login.error.failed": "Couldn't send the sign-in link. Please try again.",
   "login.error.otp_invalid": "Code invalide ou expiré. Veuillez réessayer.",
   "login.error.password_invalid": "Invalid email or password.",
-  "signup.page.title": "Créez votre compte Kaify Ai",
+  "signup.page.title": "Créez votre compte Kaify AI",
   "signup.profile.submit": "Terminer et commencer la formation",
   "signup.verify.submit": "Créer un compte",
   "signup.verify.apple_relay_hint": "This is Apple's Hide My Email address. Apple forwards the code to your real inbox, which can take a minute. Not there? Use a different email.",
@@ -1822,5 +1822,7 @@
   "pricing.plan.premium.perk.8": "Kai: 4 levels, the last on day 120",
   "pricing.plan.premium.perk.9": "0 ads",
   "landing.coaches.pick": "Tap a coach to see what they do for you",
-  "landing.coaches.all": "Whole team"
+  "landing.coaches.all": "Whole team",
+  "chat.score.last_scan": "Last scan",
+  "chat.score.this_scan": "This scan"
 }

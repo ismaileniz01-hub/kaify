@@ -609,7 +609,7 @@
   "login.error.failed": "Giriş kodu gönderilemedi. Lütfen tekrar dene.",
   "login.error.otp_invalid": "Kod geçersiz veya süresi dolmuş. Tekrar dene.",
   "login.error.password_invalid": "E-posta veya şifre hatalı.",
-  "signup.page.title": "Kaify Ai hesabını oluştur",
+  "signup.page.title": "Kaify AI hesabını oluştur",
   "signup.profile.submit": "Bitir ve antrenmana başla",
   "signup.verify.submit": "Hesabı oluştur",
   "signup.verify.apple_relay_hint": "Bu, Apple'ın \"E-postamı Gizle\" adresi. Apple kodu gerçek e-posta kutuna iletir; bir dakika sürebilir. Gelmezse farklı bir e-posta kullan.",
@@ -1822,5 +1822,7 @@
   "pricing.plan.premium.perk.8": "Kai: 4 seviye, sonuncusu 120. günde",
   "pricing.plan.premium.perk.9": "0 reklam",
   "landing.coaches.pick": "Ne yaptığını görmek için bir koça bas",
-  "landing.coaches.all": "Bütün takım"
+  "landing.coaches.all": "Bütün takım",
+  "chat.score.last_scan": "Önceki tarama",
+  "chat.score.this_scan": "Bu tarama"
 }
