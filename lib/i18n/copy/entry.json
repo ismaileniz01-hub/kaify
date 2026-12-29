@@ -29,6 +29,12 @@
     "retry": "Опитай пак",
     "sessionMissing": "Липсват данни за сесията ти. Затвори приложението и го отвори пак."
   },
+  "bn": {
+    "back": "লগ ইনে ফিরুন",
+    "opening": "Kaify খুলছে…",
+    "retry": "আরেকবার চেষ্টা করুন",
+    "sessionMissing": "সেশনের তথ্য নেই। অ্যাপ বন্ধ করে আবার খুলুন।"
+  },
   "bs": {
     "back": "Nazad na prijavu",
     "opening": "Otvaram Kaify…",
@@ -106,6 +112,12 @@
     "opening": "Kaify נפתחת…",
     "retry": "לנסות שוב",
     "sessionMissing": "חסרים פרטי ההתחברות. כדאי לסגור את האפליקציה ולפתוח שוב."
+  },
+  "hi": {
+    "back": "लॉग इन पर लौटें",
+    "opening": "Kaify खुल रहा है…",
+    "retry": "फिर कोशिश करें",
+    "sessionMissing": "सेशन की जानकारी नहीं मिली। ऐप बंद करके फिर खोलें।"
   },
   "hr": {
     "back": "Natrag na prijavu",
@@ -286,6 +298,12 @@
     "opening": "Đang mở Kaify…",
     "retry": "Thử lại",
     "sessionMissing": "Thiếu thông tin phiên đăng nhập. Hãy đóng ứng dụng rồi mở lại."
+  },
+  "yo": {
+    "back": "Padà sí ìwọlé",
+    "opening": "Kaify ń ṣí…",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "sessionMissing": "A kò rí ìsọfúnni ìwọlé rẹ. Pa áàpù náà dé, kí o sì tún un ṣí."
   },
   "zh-CN": {
     "back": "返回登录",

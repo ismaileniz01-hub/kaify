@@ -24,6 +24,11 @@
     "retry": "Опитай пак",
     "title": "Нещо се обърка"
   },
+  "bn": {
+    "body": "ত্রুটিটি আমাদের টিমকে জানানো হয়েছে। আরেকবার চেষ্টা করুন।",
+    "retry": "আরেকবার চেষ্টা করুন",
+    "title": "কিছু একটা ভুল হয়েছে"
+  },
   "bs": {
     "body": "Greška je prijavljena našem timu. Pokušaj ponovo.",
     "retry": "Pokušaj ponovo",
@@ -88,6 +93,11 @@
     "body": "השגיאה דווחה לצוות שלנו. כדאי לנסות שוב.",
     "retry": "לנסות שוב",
     "title": "משהו השתבש"
+  },
+  "hi": {
+    "body": "गड़बड़ी की जानकारी हमारी टीम को भेज दी गई है। कृपया फिर कोशिश करें।",
+    "retry": "फिर कोशिश करें",
+    "title": "कुछ गड़बड़ हो गई"
   },
   "hr": {
     "body": "Pogreška je prijavljena našem timu. Pokušaj ponovno.",
@@ -238,6 +248,11 @@
     "body": "Lỗi đã được báo cho đội ngũ Kaify. Vui lòng thử lại.",
     "retry": "Thử lại",
     "title": "Đã có lỗi xảy ra"
+  },
+  "yo": {
+    "body": "A ti sọ àṣìṣe náà fún ẹgbẹ́ wa. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "title": "Nǹkan kan kò lọ dáadáa"
   },
   "zh-CN": {
     "body": "错误已报告给我们的团队。请重试。",
