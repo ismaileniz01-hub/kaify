@@ -83,6 +83,12 @@
     "retry": "Proovi uuesti",
     "sessionMissing": "Sinu seansi andmed puuduvad. Sulge rakendus ja ava uuesti."
   },
+  "fa": {
+    "back": "بازگشت به ورود",
+    "opening": "Kaify باز می‌شود…",
+    "retry": "دوباره تلاش کنید",
+    "sessionMissing": "اطلاعات نشست شما نیست. برنامه را ببندید و دوباره باز کنید."
+  },
   "fi": {
     "back": "Takaisin kirjautumiseen",
     "opening": "Avataan Kaifya…",
@@ -94,6 +100,12 @@
     "opening": "Ouverture de Kaify…",
     "retry": "Réessayer",
     "sessionMissing": "Les informations de ta session manquent. Ferme l'app et rouvre-la."
+  },
+  "he": {
+    "back": "חזרה לכניסה",
+    "opening": "Kaify נפתחת…",
+    "retry": "לנסות שוב",
+    "sessionMissing": "חסרים פרטי ההתחברות. כדאי לסגור את האפליקציה ולפתוח שוב."
   },
   "hr": {
     "back": "Natrag na prijavu",
@@ -256,6 +268,12 @@
     "opening": "Відкриваю Kaify…",
     "retry": "Ще одна спроба",
     "sessionMissing": "Бракує даних сеансу. Закрий застосунок і відкрий його знову."
+  },
+  "ur": {
+    "back": "لاگ ان پر واپس",
+    "opening": "Kaify کھل رہی ہے…",
+    "retry": "پھر کوشش کریں",
+    "sessionMissing": "سیشن کی معلومات نہیں ملیں۔ ایپ بند کر کے دوبارہ کھولیں۔"
   },
   "uz": {
     "back": "Kirishga qaytish",

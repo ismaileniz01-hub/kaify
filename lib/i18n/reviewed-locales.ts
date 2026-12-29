@@ -8,7 +8,7 @@ export type ReviewedLangOption = LocalePickerOption;
  * in English, so nobody should land there unasked. A language joins this list
  * once it reaches LOCALE_MIN_TRANSLATED_RATIO (tests/compliance/i18n-quality).
  */
-const REVIEWED: readonly string[] = ["tr", "en", "de", "fr", "es", "es-mx", "es-ar", "it", "pt", "ar", "ja", "ru", "zh-CN", "ko", "pl", "nl", "id", "uk", "sv", "no", "da", "ro", "cs", "sk", "sl", "hr", "bs", "sr", "bg", "mk", "be", "hu", "fi", "et", "lt", "lv", "el", "sq", "is", "lb", "mt", "af", "az", "kk", "uz", "vi", "th", "ms"];
+const REVIEWED: readonly string[] = ["tr", "en", "de", "fr", "es", "es-mx", "es-ar", "it", "pt", "ar", "ja", "ru", "zh-CN", "ko", "pl", "nl", "id", "uk", "sv", "no", "da", "ro", "cs", "sk", "sl", "hr", "bs", "sr", "bg", "mk", "be", "hu", "fi", "et", "lt", "lv", "el", "sq", "is", "lb", "mt", "af", "az", "kk", "uz", "vi", "th", "ms", "fa", "he", "ur"];
 
 export const REVIEWED_LANG_OPTIONS: readonly ReviewedLangOption[] = LOCALE_PICKER_OPTIONS.filter(
   (option) => REVIEWED.includes(option.code),

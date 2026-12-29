@@ -69,6 +69,11 @@
     "retry": "Proovi uuesti",
     "title": "Midagi läks valesti"
   },
+  "fa": {
+    "body": "خطا به تیم ما گزارش شد. لطفاً دوباره تلاش کنید.",
+    "retry": "دوباره تلاش کنید",
+    "title": "مشکلی پیش آمد"
+  },
   "fi": {
     "body": "Virheestä ilmoitettiin tiimillemme. Yritä uudelleen.",
     "retry": "Yritä uudelleen",
@@ -78,6 +83,11 @@
     "body": "L'erreur a été signalée à notre équipe. Réessaie.",
     "retry": "Réessayer",
     "title": "Un problème est survenu"
+  },
+  "he": {
+    "body": "השגיאה דווחה לצוות שלנו. כדאי לנסות שוב.",
+    "retry": "לנסות שוב",
+    "title": "משהו השתבש"
   },
   "hr": {
     "body": "Pogreška je prijavljena našem timu. Pokušaj ponovno.",
@@ -213,6 +223,11 @@
     "body": "Про помилку повідомлено нашій команді. Спробуй ще раз.",
     "retry": "Ще одна спроба",
     "title": "Щось пішло не так"
+  },
+  "ur": {
+    "body": "خرابی ہماری ٹیم کو بھیج دی گئی ہے۔ براہِ کرم پھر کوشش کریں۔",
+    "retry": "پھر کوشش کریں",
+    "title": "کچھ غلط ہو گیا"
   },
   "uz": {
     "body": "Xato haqida jamoamizga xabar berildi. Qayta urinib koʻring.",
