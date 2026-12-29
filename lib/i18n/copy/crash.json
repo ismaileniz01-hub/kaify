@@ -1,1 +1,37 @@
-{}
+{
+  "de": {
+    "body": "Der Fehler wurde unserem Team gemeldet. Bitte versuche es noch einmal.",
+    "retry": "Noch einmal versuchen",
+    "title": "Etwas ist schiefgelaufen"
+  },
+  "es": {
+    "body": "El error se comunicó a nuestro equipo. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "es-ar": {
+    "body": "El error se comunicó a nuestro equipo. Intentalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "es-mx": {
+    "body": "El error se comunicó a nuestro equipo. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "fr": {
+    "body": "L'erreur a été signalée à notre équipe. Réessaie.",
+    "retry": "Réessayer",
+    "title": "Un problème est survenu"
+  },
+  "it": {
+    "body": "L'errore è stato segnalato al nostro team. Riprova.",
+    "retry": "Riprova",
+    "title": "Qualcosa è andato storto"
+  },
+  "pt": {
+    "body": "O erro foi enviado à nossa equipe. Tente de novo.",
+    "retry": "Tentar de novo",
+    "title": "Algo deu errado"
+  }
+}

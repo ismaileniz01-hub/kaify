@@ -1,1 +1,44 @@
-{}
+{
+  "de": {
+    "back": "Zurück zur Anmeldung",
+    "opening": "Kaify wird geöffnet…",
+    "retry": "Noch einmal versuchen",
+    "sessionMissing": "Deine Sitzungsdaten fehlen. Schließe die App und öffne sie wieder."
+  },
+  "es": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
+  },
+  "es-ar": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cerrá la app y abrila de nuevo."
+  },
+  "es-mx": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
+  },
+  "fr": {
+    "back": "Retour à la connexion",
+    "opening": "Ouverture de Kaify…",
+    "retry": "Réessayer",
+    "sessionMissing": "Les informations de ta session manquent. Ferme l'app et rouvre-la."
+  },
+  "it": {
+    "back": "Torna all'accesso",
+    "opening": "Apertura di Kaify…",
+    "retry": "Riprova",
+    "sessionMissing": "Mancano i dati della sessione. Chiudi l'app e riaprila."
+  },
+  "pt": {
+    "back": "Voltar para o acesso",
+    "opening": "Abrindo o Kaify…",
+    "retry": "Tentar de novo",
+    "sessionMissing": "Faltam os dados da sua sessão. Feche o app e abra de novo."
+  }
+}
