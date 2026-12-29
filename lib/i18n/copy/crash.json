@@ -1,4 +1,9 @@
 {
+  "af": {
+    "body": "Die fout is aan ons span gerapporteer. Probeer weer.",
+    "retry": "Probeer weer",
+    "title": "Iets het verkeerd geloop"
+  },
   "ar": {
     "body": "أُبلغ فريقنا بالخطأ. حاول مرة أخرى.",
     "retry": "حاول مرة أخرى",
@@ -104,6 +109,11 @@
     "retry": "다시 해 보기",
     "title": "문제가 생겼어요"
   },
+  "lb": {
+    "body": "De Feeler gouf eisem Team gemellt. Probéier nach eng Kéier.",
+    "retry": "Nach eng Kéier probéieren",
+    "title": "Eppes ass schifgaangen"
+  },
   "lt": {
     "body": "Apie klaidą pranešta mūsų komandai. Bandyk dar kartą.",
     "retry": "Bandyti dar kartą",
@@ -118,6 +128,11 @@
     "body": "Грешката му е пријавена на нашиот тим. Обиди се пак.",
     "retry": "Обиди се пак",
     "title": "Нешто тргна наопаку"
+  },
+  "mt": {
+    "body": "L-iżball ġie rrappurtat lit-tim tagħna. Erġa' pprova.",
+    "retry": "Erġa' pprova",
+    "title": "Xi ħaġa marret ħażin"
   },
   "nl": {
     "body": "De fout is aan ons team gemeld. Probeer het opnieuw.",

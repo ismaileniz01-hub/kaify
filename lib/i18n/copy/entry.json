@@ -1,4 +1,10 @@
 {
+  "af": {
+    "back": "Terug na aanmelding",
+    "opening": "Maak Kaify oop…",
+    "retry": "Probeer weer",
+    "sessionMissing": "Jou sessiebesonderhede ontbreek. Maak die toep toe en weer oop."
+  },
   "ar": {
     "back": "العودة إلى تسجيل الدخول",
     "opening": "جارٍ فتح Kaify…",
@@ -125,6 +131,12 @@
     "retry": "다시 해 보기",
     "sessionMissing": "세션 정보가 없어요. 앱을 닫고 다시 열어 주세요."
   },
+  "lb": {
+    "back": "Zréck bei d'Umeldung",
+    "opening": "Kaify geet op…",
+    "retry": "Nach eng Kéier probéieren",
+    "sessionMissing": "D'Detailer vun denger Sëtzung feelen. Maach d'App zou an erëm op."
+  },
   "lt": {
     "back": "Atgal į prisijungimą",
     "opening": "Atidaroma Kaify…",
@@ -142,6 +154,12 @@
     "opening": "Го отворам Kaify…",
     "retry": "Обиди се пак",
     "sessionMissing": "Недостигаат податоци за твојата сесија. Затвори ја апликацијата и отвори ја пак."
+  },
+  "mt": {
+    "back": "Lura għad-dħul",
+    "opening": "Qed jinfetaħ Kaify…",
+    "retry": "Erġa' pprova",
+    "sessionMissing": "Id-dettalji tas-sessjoni nieqsa. Agħlaq l-app u erġa' iftaħha."
   },
   "nl": {
     "back": "Terug naar inloggen",
