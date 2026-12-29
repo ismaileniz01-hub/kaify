@@ -1,16 +1,10 @@
 import { gsap } from "gsap";
-import { buzz, type Fx } from "./fx";
 
 /**
- * Phone-first senses: tilt (gyroscope), taps and the finger's path.
- *
- *   tilt      The phone's tilt, smoothed to -1…1 on both axes. The hero sky
- *             (shader), the hero stage layers, [data-tilt] cards and
- *             [data-gyro] figures lean with it. iOS asks for permission, so
- *             a "Tilt to play" button appears in the hero only there.
- *   taps      Every tap throws a small burst of gems from the finger, with a
- *             haptic tick on Android.
- *   trail     The finger leaves a short ribbon of light while it moves.
+ * The phone's tilt, smoothed to -1…1 on both axes. The hero sky (shader), the
+ * hero stage layers, [data-tilt] cards and [data-gyro] figures lean with it.
+ * iOS asks for permission, so a "Tilt to play" button appears in the hero only
+ * there. Used where there is no mouse.
  */
 
 export const tilt = { x: 0, y: 0 };
@@ -21,7 +15,7 @@ type OrientationCtor = typeof DeviceOrientationEvent & {
 
 type Off = () => void;
 
-function startGyro(root: HTMLElement): Off {
+export function startGyro(root: HTMLElement): Off {
   const target = { x: 0, y: 0 };
   let baseBeta: number | null = null;
   let listening = false;
@@ -117,62 +111,4 @@ function startGyro(root: HTMLElement): Off {
     tilt.x = 0;
     tilt.y = 0;
   };
-}
-
-/** Accent of whatever was tapped, so a burst on a coach card takes its colour. */
-function accentAt(target: EventTarget | null): string[] | undefined {
-  const el = target instanceof Element ? target.closest<HTMLElement>("[style*='--c'], [style*='--accent'], [style*='--coach']") : null;
-  if (!el) return undefined;
-  const style = getComputedStyle(el);
-  const color = (style.getPropertyValue("--c") || style.getPropertyValue("--accent") || style.getPropertyValue("--coach")).trim();
-  return color ? [color, "#ffffff", color] : undefined;
-}
-
-function startTouch(root: HTMLElement, fx: Fx): Off {
-  let down: { x: number; y: number; t: number } | null = null;
-
-  const onDown = (event: PointerEvent) => {
-    down = { x: event.clientX, y: event.clientY, t: performance.now() };
-  };
-  const onUp = (event: PointerEvent) => {
-    if (!down) return;
-    const moved = Math.hypot(event.clientX - down.x, event.clientY - down.y);
-    const quick = performance.now() - down.t < 450;
-    down = null;
-    if (moved > 12 || !quick) return;
-    const target = event.target instanceof Element ? event.target : null;
-    if (target?.closest("input, textarea, select, [data-no-burst]")) return;
-    const touch = event.pointerType !== "mouse";
-    const onControl = Boolean(target?.closest("a, button"));
-    fx.burst(event.clientX, event.clientY, {
-      count: touch ? (onControl ? 16 : 12) : 8,
-      speed: touch ? 360 : 260,
-      size: touch ? 7 : 5,
-      colors: accentAt(target),
-      life: 0.9,
-    });
-    if (touch) buzz(onControl ? 12 : 6);
-  };
-  const onTouchMove = (event: TouchEvent) => {
-    const t = event.touches[0];
-    if (t) fx.trail(t.clientX, t.clientY);
-  };
-
-  root.addEventListener("pointerdown", onDown, { passive: true });
-  root.addEventListener("pointerup", onUp, { passive: true });
-  const coarse = window.matchMedia("(pointer: coarse)").matches;
-  if (coarse) root.addEventListener("touchmove", onTouchMove, { passive: true });
-
-  return () => {
-    root.removeEventListener("pointerdown", onDown);
-    root.removeEventListener("pointerup", onUp);
-    root.removeEventListener("touchmove", onTouchMove);
-  };
-}
-
-export function startSensors(root: HTMLElement, fx: Fx, { fine }: { fine: boolean }): Off {
-  const offs: Off[] = [startTouch(root, fx)];
-  // Gyro only where there is no mouse: desktops with sensors (some laptops) keep the cursor in charge.
-  if (!fine) offs.push(startGyro(root));
-  return () => offs.forEach((off) => off());
 }

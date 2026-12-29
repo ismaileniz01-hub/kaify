@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Crown, Gift, RefreshCcw, Shield, Sparkles, X, Zap } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
 import { PricingBillingToggle } from "./PricingBillingToggle";
@@ -34,16 +34,11 @@ import {
   ELSEWHERE_PRICE,
   ONE_TIME_PRICE_EUR,
   PRICING_PLANS,
-  YEARLY_DISCOUNT_PERCENT,
   formatPrice,
   getChargedAmount,
   getDailyPrice,
-  getElsewhereTotal,
   getMonthlySaving,
-  getYearlyMonthlyEquivalent,
-  getYearlySaving,
   type BillingInterval,
-  type PlanId,
   type PricingPlan,
 } from "@/lib/marketing/pricing-plans";
 
@@ -52,12 +47,6 @@ const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular
 
 /** The longest usage bar. */
 const TOP_USAGE = Math.max(...PRICING_PLANS.map((plan) => plan.usage));
-
-function PlanIcon({ id }: { id: PlanId }) {
-  if (id === "premium") return <Crown className="h-5 w-5" />;
-  if (id === "pro") return <Zap className="h-5 w-5" />;
-  return <Sparkles className="h-5 w-5" />;
-}
 
 /** `/pricing?checkout=<plan>` (app hand-off) continues on the Creem checkout page. */
 function CheckoutPlanRedirect() {
@@ -234,11 +223,8 @@ function OneTimeOfferLink() {
     ONE_TIME_PRICE_EUR,
   );
   return (
-    <p className="mt-6 text-center">
-      <Link
-        href="/checkout/one-time"
-        className="inline-flex items-center rounded-full border border-white/15 px-3.5 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/30 hover:text-white"
-      >
+    <p className="pp-once">
+      <Link href="/checkout/one-time">
         {t("pricing.one_time.button", { price })}
       </Link>
     </p>
@@ -268,11 +254,10 @@ function TrialOfferCard({ hidden }: { hidden: boolean }) {
   return (
     <div className="pp-trial">
       <div className="pp-trial-copy">
-        <span className="pp-trial-badge">{t("pricing.trial.badge")}</span>
         <h3 className="landing-display pp-trial-title">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</h3>
         <p className="pp-trial-body">{t("pricing.trial.body")}</p>
         <ul className="pp-trial-points">
-          {(["point1", "point2", "point3", "point4"] as const).map((point) => (
+          {(["point2", "point3"] as const).map((point) => (
             <li key={point}>
               <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
               {t(`pricing.trial.${point}`)}
@@ -391,37 +376,24 @@ export function PricingPage() {
                     >
                       <span className="pp-plan-shine" aria-hidden />
                       {plan.popular && (
-                        <div className="pricing-popular-badge">
-                          <Zap className="h-3.5 w-3.5" aria-hidden />
-                          {t("landing.pricing.most_popular")}
-                        </div>
+                        <div className="pricing-popular-badge">{t("landing.pricing.most_popular")}</div>
                       )}
 
-                      <header className="pp-plan-head">
-                        <span className="pp-plan-icon" aria-hidden>
-                          <PlanIcon id={plan.id} />
-                        </span>
-                        <div>
-                          <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
-                            {planName}
-                          </h3>
-                          <p className="pp-plan-tagline">{t(`pricing.plan.${plan.id}.tagline`)}</p>
-                        </div>
-                        {billingInterval === "yearly" && (
-                          <span className="pricing-year-free-badge">{t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}</span>
-                        )}
-                      </header>
+                      <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
+                        {planName}
+                      </h3>
+                      <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
 
                       <div className="pp-price">
+                        <span key={billingInterval} className="pricing-amount pp-amount">
+                          {formatPrice(getDailyPrice(plan, billingInterval))}
+                        </span>
+                        <span className="pp-price-unit">/ {t("pricing.unit.day")}</span>
                         {billingInterval === "yearly" && (
                           <s className="pp-price-was" aria-hidden>
                             {formatPrice(getDailyPrice(plan, "monthly"))}
                           </s>
                         )}
-                        <span key={billingInterval} className="pricing-amount pp-amount">
-                          {formatPrice(getDailyPrice(plan, billingInterval))}
-                        </span>
-                        <span className="pp-price-unit">/ {t("pricing.unit.day")}</span>
                       </div>
                       {/* The daily price never stands alone: this is what the card is charged. */}
                       <p className="pp-charged">
@@ -429,21 +401,6 @@ export function PricingPage() {
                           amount: formatPrice(getChargedAmount(plan, billingInterval)),
                         })}
                       </p>
-                      <p className="pp-billed">
-                        {billingInterval === "monthly"
-                          ? t("pricing.day.note_month", { day: formatPrice(getDailyPrice(plan, "yearly")) })
-                          : t("pricing.day.note_year", {
-                              month: formatPrice(getYearlyMonthlyEquivalent(plan)),
-                              save: formatPrice(getYearlySaving(plan)),
-                            })}
-                      </p>
-
-                      <div className="pp-save">
-                        <strong>{t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}</strong>
-                        <span>{t(`pricing.save.note.${plan.id}`, { total: formatPrice(getElsewhereTotal(plan)) })}</span>
-                      </div>
-
-                      <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
 
                       <span className="landing-magnet pp-plan-cta" data-magnetic>
                         <PlanCheckoutButton
@@ -452,7 +409,7 @@ export function PricingPage() {
                           hasPlan={hasPlan}
                           onManagePlan={() => void openPortal()}
                           className={`landing-btn landing-btn--lg w-full ${
-                            plan.popular ? "landing-btn--primary" : "landing-btn--ghost pp-btn-plan"
+                            plan.popular ? "landing-btn--primary" : "landing-btn--ghost"
                           } ${portalLoading && hasPlan ? "opacity-70" : ""}`}
                         >
                           {plan.popular
@@ -460,28 +417,28 @@ export function PricingPage() {
                             : t("pricing.cta.get_plan", { plan: planName })}
                         </PlanCheckoutButton>
                       </span>
+                      <p className="pp-save">
+                        {t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}
+                      </p>
 
                       <div className="pp-usage">
                         <span className="pp-usage-name">{t(`pricing.usage.${plan.id}`)}</span>
                         <span className="pp-usage-bar" aria-hidden>
                           <span style={{ width: `${(plan.usage / TOP_USAGE) * 100}%` }} />
                         </span>
-                        <span className="pp-usage-note">{t(`pricing.usage_note.${plan.id}`)}</span>
                       </div>
 
                       <ul className="pp-perks">
                         {plan.perks.map((_, perkIndex) => (
-                          <li key={`${plan.id}-${perkIndex}`} data-lead={perkIndex === 0 && plan.id !== "essential"}>
-                            <span className="pp-perk-check" aria-hidden>
-                              <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                            </span>
+                          <li key={`${plan.id}-${perkIndex}`}>
+                            <Check className="pp-perk-check" strokeWidth={2.5} aria-hidden />
                             <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
                           </li>
                         ))}
                         {plan.missing.map((_, index) => (
                           <li key={`${plan.id}-missing-${index}`} className="pp-missing">
                             <span className="pp-missing-mark" role="img" aria-label={t("pricing.not_included")}>
-                              <X className="h-3.5 w-3.5" strokeWidth={3} aria-hidden />
+                              <X strokeWidth={2.5} aria-hidden />
                             </span>
                             <span>{t(`pricing.plan.${plan.id}.missing.${index}`)}</span>
                           </li>
@@ -493,42 +450,30 @@ export function PricingPage() {
               })}
             </div>
 
-            <p className="pp-region pp-region--center">{t("pricing.day.explain")}</p>
-            <p className="pp-region pp-region--center">{t("limit.week_rule")}</p>
-            <p className="pp-region pp-region--center">
-              {t("pricing.save.explain", {
-                calories: formatPrice(ELSEWHERE_PRICE.calories),
-                workout: formatPrice(ELSEWHERE_PRICE.workout),
-                body: formatPrice(ELSEWHERE_PRICE.body),
-                habit: formatPrice(ELSEWHERE_PRICE.habit),
-                coach: formatPrice(ELSEWHERE_COACH.essential),
-                weekly: formatPrice(ELSEWHERE_COACH.pro),
-                daily: formatPrice(ELSEWHERE_COACH.premium),
-              })}
-            </p>
+            <p className="pp-every">{t("pricing.every_plan")}</p>
+            <div className="pp-region">
+              <p>{t("pricing.save.basis")}</p>
+              <details>
+                <summary>{t("pricing.save.how")}</summary>
+                <p>{t("pricing.day.explain")}</p>
+                <p>{t("limit.week_rule")}</p>
+                <p>
+                  {t("pricing.save.explain", {
+                    calories: formatPrice(ELSEWHERE_PRICE.calories),
+                    workout: formatPrice(ELSEWHERE_PRICE.workout),
+                    body: formatPrice(ELSEWHERE_PRICE.body),
+                    habit: formatPrice(ELSEWHERE_PRICE.habit),
+                    coach: formatPrice(ELSEWHERE_COACH.essential),
+                    weekly: formatPrice(ELSEWHERE_COACH.pro),
+                    daily: formatPrice(ELSEWHERE_COACH.premium),
+                  })}
+                </p>
+              </details>
+            </div>
 
             <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
 
             <OneTimeOfferLink />
-
-            <ul className="pp-trust pp-trust--row" data-reveal>
-              <li>
-                <Shield className="h-4 w-4" aria-hidden />
-                {t("pricing.hero.secure_checkout")}
-              </li>
-              <li>
-                <RefreshCcw className="h-4 w-4" aria-hidden />
-                {t("pricing.trust.cancel")}
-              </li>
-              <li>
-                <Gift className="h-4 w-4" aria-hidden />
-                {t("pricing.yearly")} · {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
-              </li>
-              <li>
-                <Sparkles className="h-4 w-4" aria-hidden />
-                {t("pricing.hero.includes_kai")}
-              </li>
-            </ul>
 
             <div className="pp-legal" data-reveal>
               <p>{t("pricing.legal_disclosure")}</p>

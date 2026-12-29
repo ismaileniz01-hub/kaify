@@ -2,8 +2,7 @@ import { gsap } from "gsap";
 
 /**
  * One full-screen canvas above the page (pointer-events: none) that draws
- * every particle effect: tap bursts, the finger light trail, Kai's level-up
- * sparks and the closing gem shower. It only runs while something is alive,
+ * Kai's particles: his level-up sparks and the closing gem shower. It only runs while something is alive,
  * so an idle page costs nothing.
  */
 
@@ -25,8 +24,6 @@ type Particle = {
   drag: number;
 };
 
-type TrailPoint = { x: number; y: number; t: number };
-
 export type BurstOptions = {
   count?: number;
   colors?: readonly string[];
@@ -42,12 +39,10 @@ export type BurstOptions = {
 
 export type Fx = {
   burst: (x: number, y: number, options?: BurstOptions) => void;
-  trail: (x: number, y: number) => void;
   destroy: () => void;
 };
 
 export const GEM_COLORS = ["#b48cff", "#7cc4ff", "#ffc861", "#ff8a3d", "#3ddc97", "#ffffff"] as const;
-const TRAIL_MS = 420;
 const MAX_PARTICLES = 420;
 
 export function createFx(host: HTMLElement): Fx {
@@ -57,7 +52,6 @@ export function createFx(host: HTMLElement): Fx {
   host.appendChild(canvas);
   const ctx = canvas.getContext("2d");
   const particles: Particle[] = [];
-  const trail: TrailPoint[] = [];
   let width = 0;
   let height = 0;
   let dpr = 1;
@@ -110,27 +104,6 @@ export function createFx(host: HTMLElement): Fx {
     ctx.clearRect(0, 0, width, height);
     ctx.globalCompositeOperation = "lighter";
 
-    // Finger trail: a tapered ribbon of light that fades out behind the touch.
-    while (trail.length && now - trail[0].t > TRAIL_MS) trail.shift();
-    if (trail.length > 1) {
-      ctx.lineCap = "round";
-      ctx.lineJoin = "round";
-      for (let i = 1; i < trail.length; i++) {
-        const a = trail[i - 1];
-        const b = trail[i];
-        const k = 1 - (now - b.t) / TRAIL_MS;
-        ctx.strokeStyle = `rgba(196, 166, 255, ${0.55 * k})`;
-        ctx.lineWidth = 2 + 12 * k;
-        ctx.shadowColor = "rgba(140, 82, 255, 0.9)";
-        ctx.shadowBlur = 18 * k;
-        ctx.beginPath();
-        ctx.moveTo(a.x, a.y);
-        ctx.lineTo(b.x, b.y);
-        ctx.stroke();
-      }
-      ctx.shadowBlur = 0;
-    }
-
     for (let i = particles.length - 1; i >= 0; i--) {
       const p = particles[i];
       p.life += dt;
@@ -166,7 +139,7 @@ export function createFx(host: HTMLElement): Fx {
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
 
-    if (particles.length === 0 && trail.length === 0) stop();
+    if (particles.length === 0) stop();
   };
 
   function start() {
@@ -218,15 +191,8 @@ export function createFx(host: HTMLElement): Fx {
     start();
   };
 
-  const trailFn: Fx["trail"] = (x, y) => {
-    trail.push({ x, y, t: performance.now() });
-    if (trail.length > 40) trail.shift();
-    start();
-  };
-
   return {
     burst,
-    trail: trailFn,
     destroy: () => {
       stop();
       window.removeEventListener("resize", resize);

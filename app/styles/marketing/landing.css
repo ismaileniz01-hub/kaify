@@ -50,7 +50,7 @@
   --fs-lead: clamp(1.05rem, 0.98rem + 0.32vw, 1.28rem);
 
   --gutter: clamp(1.1rem, 0.6rem + 2.4vw, 3rem);
-  --section-y: clamp(3.75rem, 2rem + 8vw, 11rem);
+  --section-y: clamp(3.75rem, 2.5rem + 5vw, 8rem);
   --nav-h: 4.75rem;
 }
 
@@ -405,18 +405,6 @@ html:has(.landing-site) {
   .landing-nav-cta {
     max-width: none;
   }
-}
-
-.landing-value-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.25rem 0.7rem;
-  border-radius: 9999px;
-  background: linear-gradient(90deg, #047857, #15803d);
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.04em;
-  color: white;
 }
 
 .landing-section[id] {

@@ -261,13 +261,6 @@
   color: #fff;
 }
 
-.home-evo-name {
-  margin-top: 0.15rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #ffae73;
-}
-
 .home-evo-day {
   margin-top: 0.15rem;
   font-size: 0.78rem;
@@ -401,10 +394,6 @@
     margin: 0.4rem 0 0.6rem;
   }
 
-  .home-evo-name {
-    font-size: 0.72rem;
-  }
-
   .home-evo-day {
     font-size: 0.7rem;
   }
@@ -456,11 +445,6 @@
   color: transparent;
 }
 
-.home-leaderboard-note {
-  font-size: 0.85rem;
-  color: var(--k-dim);
-}
-
 .home-board-orbit {
   position: relative;
   max-width: 36rem;
@@ -469,54 +453,13 @@
   perspective: 1200px;
 }
 
-.home-orbit-flags {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-@media (max-width: 767px) {
-  .home-orbit-flags {
-    display: none;
-  }
-
-  .home-orbit-flag {
-    scale: 0.8;
-  }
-}
-
-.home-orbit-flag {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(18, 10, 36, 0.8);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  animation: home-bob 7s ease-in-out infinite;
-}
-
-.home-orbit-flag-inner {
-  width: 1.25rem;
-  height: 1.25rem;
-  overflow: hidden;
-  border-radius: 50%;
-}
-
-@keyframes home-bob {
-  0%, 100% { transform: translate3d(0, 0, 0); }
-  50% { transform: translate3d(0, -12px, 0); }
-}
-
 .home-rank-card {
   position: relative;
   z-index: 1;
   padding: 0.6rem;
   border-radius: 1.75rem;
-  border: 1px solid rgba(255, 200, 97, 0.16);
-  background: linear-gradient(165deg, rgba(40, 26, 64, 0.75), rgba(12, 7, 26, 0.92));
-  box-shadow: 0 40px 90px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07);
-  backdrop-filter: blur(12px);
+  border: 1px solid rgba(196, 166, 255, 0.16);
+  background: #0f0820;
   transform-style: preserve-3d;
 }
 
@@ -535,7 +478,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #ffd98f;
+  color: var(--k-ink);
 }
 
 .home-rank-list {
@@ -548,38 +491,29 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin: 0.35rem 0;
-  padding: 0.65rem 0.85rem;
-  border-radius: 1.1rem;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(255, 255, 255, 0.02);
+  padding: 0.8rem 1rem;
+  border-top: 1px solid var(--k-line);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .home-rank-row:hover {
-    border-color: color-mix(in srgb, var(--row-color) 40%, transparent);
-    background: color-mix(in srgb, var(--row-color) 7%, transparent);
-  }
+.home-rank-row[data-first="true"] .home-rank-badge {
+  color: var(--k-gold);
 }
 
 .home-rank-badge {
   display: grid;
   place-items: center;
-  width: 2.1rem;
-  height: 2.1rem;
+  width: 1.5rem;
   flex-shrink: 0;
-  border-radius: 50%;
-  font-weight: 800;
-  font-size: 0.85rem;
-  color: var(--row-color);
-  background: color-mix(in srgb, var(--row-color) 14%, transparent);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--k-dim);
 }
 
 .home-rank-flag {
   display: grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.25rem;
+  height: 2.25rem;
   flex-shrink: 0;
   overflow: hidden;
   border-radius: 50%;
@@ -600,34 +534,18 @@
   overflow-wrap: anywhere;
 }
 
-.home-rank-users {
-  font-size: 0.78rem;
-  color: var(--k-dim);
-}
-
 .home-rank-streak {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(255, 138, 61, 0.12);
   color: #fff;
-  font-size: 0.85rem;
-  font-weight: 800;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
 }
 
 .home-rank-streak svg {
   color: var(--k-ember);
-}
-
-.home-rank-empty {
-  padding: 2.5rem 1rem;
-  text-align: center;
-  font-size: 0.92rem;
-  color: var(--k-mist);
 }
 
 /* App Store / Google Play badges under the hero (only once the apps are listed). */

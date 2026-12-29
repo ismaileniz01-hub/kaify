@@ -9,10 +9,9 @@ import { buildScenes, pinStreak } from "./scenes";
 import { buildExtras } from "./extras";
 import { createFx } from "./fx";
 import { startShader } from "./shader";
-import { startSensors } from "./sensors";
+import { startGyro } from "./sensors";
 import { startCompanion } from "./companion";
 import { startText } from "./text";
-import { startCursor } from "./cursor";
 
 gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, CustomEase, CustomBounce);
 
@@ -70,12 +69,11 @@ export function mountLandingMotion(root: HTMLElement): () => void {
         // below measures against the final layout.
         undo.push(pinStreak(root, fx));
         buildScenes(root, { wide });
-        undo.push(buildExtras(root, { wide, fine, fx }));
+        undo.push(buildExtras(root, { wide, fx }));
         undo.push(startShader(root));
         undo.push(startCompanion(root, fx, { fine }));
         undo.push(startText(root));
-        undo.push(startSensors(root, fx, { fine }));
-        if (fine) undo.push(startCursor(root));
+        if (!fine) undo.push(startGyro(root));
       }
       if (fine) undo.push(attachPointerEffects(root));
       ScrollTrigger.refresh();

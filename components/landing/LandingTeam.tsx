@@ -18,12 +18,10 @@ export function LandingTeam() {
             <span className="home-h2-soft">{t("landing.team.headline_accent")}</span>
           </h2>
           <p className="landing-lead">{t("landing.team.description")}</p>
-          <ul className="home-final-list">
+          <ul className="home-team-list">
             {(["point1", "point2", "point3"] as const).map((point) => (
               <li key={point}>
-                <span className="home-final-check" aria-hidden>
-                  <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                </span>
+                <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden />
                 {t(`landing.team.${point}`)}
               </li>
             ))}

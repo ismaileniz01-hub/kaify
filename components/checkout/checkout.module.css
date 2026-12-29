@@ -1,85 +1,14 @@
-/* Kaify Ai checkout — dark, purple, alive. All motion stops under reduced motion. */
+/* Kaify Ai checkout: dark, purple, calm. All motion stops under reduced motion. */
 
 .page {
   position: relative;
   min-height: 100dvh;
   overflow: hidden;
+  font-family: "Google Sans Flex Variable", var(--font-text, system-ui), sans-serif;
   background:
-    radial-gradient(1200px 600px at 15% -10%, rgba(124, 58, 237, 0.35), transparent 60%),
-    radial-gradient(900px 500px at 110% 110%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(1200px 700px at 15% -10%, rgba(124, 58, 237, 0.32), transparent 65%),
     #07050d;
   color: #fff;
-}
-
-.grid {
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at 40% 30%, #000 20%, transparent 75%);
-}
-
-.blob {
-  pointer-events: none;
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(60px);
-  opacity: 0.55;
-  animation: blob-drift 18s ease-in-out infinite alternate;
-}
-
-.blobA {
-  top: 8%;
-  left: -6%;
-  width: 380px;
-  height: 380px;
-  background: #7c3aed;
-}
-
-.blobB {
-  bottom: -10%;
-  left: 35%;
-  width: 420px;
-  height: 420px;
-  background: #4c1d95;
-  animation-delay: -6s;
-}
-
-.blobC {
-  top: 30%;
-  right: -8%;
-  width: 300px;
-  height: 300px;
-  background: #0e7490;
-  opacity: 0.3;
-  animation-delay: -12s;
-}
-
-@keyframes blob-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.12); }
-  100% { transform: translate(-30px, 25px) scale(0.95); }
-}
-
-.spark {
-  pointer-events: none;
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 9999px;
-  background: #c4b5fd;
-  box-shadow: 0 0 12px 2px rgba(196, 181, 253, 0.8);
-  animation: spark-rise 7s linear infinite;
-  opacity: 0;
-}
-
-@keyframes spark-rise {
-  0% { transform: translateY(0) scale(0.6); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translateY(-260px) scale(1.2); opacity: 0; }
 }
 
 /* ---------- Hero (left) ---------- */
@@ -95,11 +24,7 @@
   position: absolute;
   inset: 8%;
   border-radius: 9999px;
-  background: conic-gradient(from 0deg, #7c3aed, #22d3ee, #a855f7, #f472b6, #7c3aed);
-  filter: blur(2px);
-  opacity: 0.55;
-  animation: spin 14s linear infinite;
-  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  border: 1px solid rgba(180, 140, 255, 0.28);
 }
 
 .halo {
@@ -154,28 +79,22 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
   font-size: 0.78rem;
   white-space: nowrap;
-  animation:
-    pop-in 700ms cubic-bezier(0.2, 0.9, 0.2, 1.25) both,
-    bob 6s ease-in-out infinite;
+  animation: pop-in 700ms cubic-bezier(0.2, 0.9, 0.2, 1.25) both;
 }
 
-.coach img {
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #312e81, #581c87);
+.coach > :first-child {
+  width: 2.25rem;
+  height: 2.25rem;
+  box-shadow: 0 0 0 1.5px var(--coach);
 }
 
-.coachAlex { top: 6%; left: -4%; animation-delay: 150ms, 0s; }
-.coachMaya { top: 42%; right: -8%; animation-delay: 300ms, -2s; }
-.coachLeo { bottom: 4%; left: 2%; animation-delay: 450ms, -4s; }
+.alex { top: 6%; left: -4%; animation-delay: 150ms; }
+.maya { top: 42%; right: -8%; animation-delay: 300ms; }
+.leo { bottom: 4%; left: 2%; animation-delay: 450ms; }
 
 @keyframes pop-in {
   0% { opacity: 0; transform: scale(0.6) translateY(12px); }
   100% { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-@keyframes bob {
-  0%, 100% { translate: 0 0; }
-  50% { translate: 0 -6px; }
 }
 
 .fadeUp {
@@ -187,33 +106,8 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-.gradientText {
-  background: linear-gradient(90deg, #fff 0%, #e9d5ff 40%, #a78bfa 70%, #67e8f9 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: text-shine 6s linear infinite;
-}
-
-@keyframes text-shine {
-  to { background-position: 200% center; }
-}
-
 .perk {
   animation: fade-up 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-.perkIcon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 1.35rem;
-  height: 1.35rem;
-  border-radius: 9999px;
-  background: linear-gradient(135deg, #8b5cf6, #22d3ee);
-  box-shadow: 0 0 14px rgba(139, 92, 246, 0.6);
 }
 
 /* ---------- Order card (right) ---------- */
@@ -222,15 +116,9 @@
   position: relative;
   border-radius: 1.75rem;
   padding: 1px;
-  background: linear-gradient(140deg, rgba(167, 139, 250, 0.65), rgba(255, 255, 255, 0.06) 40%, rgba(34, 211, 238, 0.5));
-  background-size: 200% 200%;
-  animation: border-flow 8s ease infinite, fade-up 700ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(124, 58, 237, 0.18);
-}
-
-@keyframes border-flow {
-  0%, 100% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
+  background: linear-gradient(160deg, rgba(167, 139, 250, 0.4), rgba(255, 255, 255, 0.07) 45%);
+  animation: fade-up 700ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
 }
 
 .cardInner {
@@ -253,8 +141,7 @@
 
 .planActive {
   border-color: rgba(167, 139, 250, 0.9);
-  background: linear-gradient(135deg, rgba(124, 58, 237, 0.22), rgba(34, 211, 238, 0.08));
-  box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15), 0 12px 30px rgba(76, 29, 149, 0.35);
+  background: rgba(124, 58, 237, 0.16);
 }
 
 .toggle {
@@ -274,8 +161,7 @@
   left: 4px;
   width: calc(50% - 4px);
   border-radius: 9999px;
-  background: linear-gradient(135deg, #7c3aed, #6d28d9);
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.45);
+  background: #7a48ee;
   transition: transform 320ms cubic-bezier(0.3, 1.3, 0.5, 1);
 }
 
@@ -303,35 +189,9 @@
   transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease;
 }
 
-.cta::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-120%);
-  animation: shimmer 3.2s ease-in-out infinite;
-}
-
-.cta::after {
-  content: "";
-  position: absolute;
-  inset: -2px;
-  z-index: -2;
-  border-radius: inherit;
-  background: conic-gradient(from 0deg, #a78bfa, #22d3ee, #f472b6, #a78bfa);
-  filter: blur(14px);
-  opacity: 0;
-  transition: opacity 220ms ease;
-}
-
 .cta:hover:not(:disabled) {
   transform: translateY(-2px) scale(1.01);
   box-shadow: 0 20px 50px rgba(124, 58, 237, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.cta:hover:not(:disabled)::after {
-  opacity: 0.6;
 }
 
 .cta:active:not(:disabled) {
@@ -343,17 +203,22 @@
   filter: saturate(0.4) brightness(0.8);
 }
 
-@keyframes shimmer {
-  0% { transform: translateX(-120%); }
-  55%, 100% { transform: translateX(120%); }
-}
-
 .ctaArrow {
   transition: transform 200ms ease;
 }
 
 .cta:hover:not(:disabled) .ctaArrow {
   transform: translateX(4px);
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1.25rem;
+  margin-top: 1.25rem;
+  font-size: 0.8rem;
+  color: rgb(161 161 170);
 }
 
 .consent {
@@ -383,18 +248,8 @@
   animation: spin 700ms linear infinite;
 }
 
-.badge {
-  animation: badge-glow 2.6s ease-in-out infinite;
-}
-
-@keyframes badge-glow {
-  0%, 100% { box-shadow: 0 0 0 rgba(52, 211, 153, 0); }
-  50% { box-shadow: 0 0 18px rgba(52, 211, 153, 0.45); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .blob, .spark, .ring, .halo, .kai, .kaiSwap, .coach, .fadeUp, .gradientText,
-  .perk, .card, .price, .cta::before, .consentNudge, .badge {
+  .halo, .kai, .kaiSwap, .coach, .fadeUp, .perk, .card, .price, .consentNudge {
     animation: none !important;
   }
   .coach, .card, .perk, .fadeUp { opacity: 1; }
@@ -404,7 +259,7 @@
 @media (max-width: 640px) {
   .stage { width: min(100%, 320px); }
   .coach { font-size: 0.7rem; padding: 0.3rem 0.7rem 0.3rem 0.3rem; }
-  .coachAlex { left: -2%; }
-  .coachMaya { right: -2%; }
-  .coachLeo { left: 0; }
+  .alex { left: -2%; }
+  .maya { right: -2%; }
+  .leo { left: 0; }
 }

@@ -7,7 +7,7 @@ import { buzz, GEM_COLORS, type Fx } from "./fx";
 /**
  * Kai keeps you company down the page. As the hero scrolls away he flies out
  * of it into a corner dock; from there he reacts to each section (the active
- * coach's colour, a flame in the streak, a trophy at the leaderboard), grows
+ * coach's colour, ember in the streak), grows
  * with the streak counter, bounces when tapped, and at the closing panel he
  * flies along a curve into the big Kai and disappears into him.
  *
@@ -19,15 +19,15 @@ import { buzz, GEM_COLORS, type Fx } from "./fx";
 const AVATAR = (level: number) => `/avatars/kai-level-${level}.webp`;
 export const STREAK_LEVEL_EVENT = "kaify:streak-level";
 
-type Mood = { color: string; badge: string; level?: number };
+type Mood = { color: string; level?: number };
 
 const MOODS: Record<string, Mood> = {
-  about: { color: "#b48cff", badge: "", level: 2 },
-  coaches: { color: "#b48cff", badge: "💬", level: 2 },
-  features: { color: "#7cc4ff", badge: "📈", level: 2 },
-  streak: { color: "#ff8a3d", badge: "🔥" },
-  leaderboard: { color: "#ffc861", badge: "🏆", level: 4 },
-  faq: { color: "#b48cff", badge: "💡", level: 4 },
+  about: { color: "#b48cff", level: 2 },
+  coaches: { color: "#b48cff", level: 2 },
+  features: { color: "#7cc4ff", level: 2 },
+  streak: { color: "#ff8a3d" },
+  leaderboard: { color: "#ffc861", level: 4 },
+  faq: { color: "#b48cff", level: 4 },
 };
 
 export function startCompanion(root: HTMLElement, fx: Fx, { fine }: { fine: boolean }): () => void {
@@ -39,12 +39,11 @@ export function startCompanion(root: HTMLElement, fx: Fx, { fine }: { fine: bool
   const outer = document.createElement("div");
   outer.className = "home-companion";
   outer.setAttribute("aria-hidden", "true");
-  outer.innerHTML = `<div class="home-companion-body"><span class="home-companion-glow"></span><span class="home-companion-face"><img class="home-companion-img" src="${AVATAR(2)}" alt="" width="96" height="98" decoding="async" draggable="false"></span><span class="home-companion-badge"></span></div>`;
+  outer.innerHTML = `<div class="home-companion-body"><span class="home-companion-glow"></span><span class="home-companion-face"><img class="home-companion-img" src="${AVATAR(2)}" alt="" width="96" height="98" decoding="async" draggable="false"></span></div>`;
   root.appendChild(outer);
   const body = outer.querySelector<HTMLElement>(".home-companion-body")!;
   const face = outer.querySelector<HTMLElement>(".home-companion-face")!;
   const img = outer.querySelector<HTMLImageElement>(".home-companion-img")!;
-  const badge = outer.querySelector<HTMLElement>(".home-companion-badge")!;
   const triggers: ScrollTrigger[] = [];
   const offs: Array<() => void> = [];
 
@@ -117,8 +116,6 @@ export function startCompanion(root: HTMLElement, fx: Fx, { fine }: { fine: bool
     if (!m) return;
     outer.dataset.mood = id;
     outer.style.setProperty("--mood", id === "coaches" ? coachColor : m.color);
-    badge.textContent = m.badge;
-    gsap.fromTo(badge, { scale: 0, rotate: -30 }, { scale: 1, rotate: 0, duration: 0.6, ease: "back.out(2.4)" });
     setLevel(m.level ?? streakLevel, false);
   };
 

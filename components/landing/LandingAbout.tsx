@@ -3,12 +3,9 @@
 import {
   BarChart3,
   Camera,
-  Check,
   Dumbbell,
   Flame,
   Gem,
-  Headset,
-  PieChart,
   ScanLine,
   ShieldCheck,
   Users,
@@ -37,13 +34,13 @@ const PILLARS = [
   { icon: ShieldCheck, key: "privacy", color: "#3ddc97" },
 ] as const;
 
-/** The same kinds of help bought one by one, and the coach who does it here. */
+/** The same kinds of help bought one by one. */
 const ELSEWHERE = [
-  { key: "calories", icon: PieChart },
-  { key: "workout", icon: Dumbbell },
-  { key: "body", icon: ScanLine },
-  { key: "habit", icon: Flame },
-  { key: "coach", icon: Headset },
+  "calories",
+  "workout",
+  "body",
+  "habit",
+  "coach",
 ] as const;
 
 export function LandingAbout() {
@@ -78,14 +75,12 @@ export function LandingAbout() {
               data-glow
               style={{ "--accent": pillar.color } as React.CSSProperties}
             >
-              <span className="home-pillar-rule" aria-hidden />
               <span className="home-pillar-icon" aria-hidden>
-                <pillar.icon className="h-5 w-5" strokeWidth={2} />
+                <pillar.icon className="h-6 w-6" strokeWidth={1.75} />
               </span>
               <h3 className="home-pillar-title">
                 {t(`landing.about.pillar.${pillar.key}.title`)}
               </h3>
-              <p className="home-pillar-sub">{t(`landing.about.pillar.${pillar.key}.subtitle`)}</p>
               <p className="home-pillar-desc">
                 {t(`landing.about.pillar.${pillar.key}.description`)}
               </p>
@@ -103,12 +98,11 @@ export function LandingAbout() {
             </h3>
 
             <ul className="home-receipt">
-              {ELSEWHERE.map((item) => (
-                <li key={item.key} className="home-receipt-row">
-                  <item.icon className="home-receipt-icon h-4 w-4" aria-hidden />
-                  <span className="home-receipt-label">{t(`landing.value.item.${item.key}`)}</span>
+              {ELSEWHERE.map((key) => (
+                <li key={key} className="home-receipt-row">
+                  <span className="home-receipt-label">{t(`landing.value.item.${key}`)}</span>
                   <span className="home-receipt-dots" aria-hidden />
-                  <s className="home-receipt-price">{formatPrice(ELSEWHERE_PRICE[item.key])}</s>
+                  <s className="home-receipt-price">{formatPrice(ELSEWHERE_PRICE[key])}</s>
                 </li>
               ))}
               <li className="home-receipt-total">
@@ -122,16 +116,8 @@ export function LandingAbout() {
 
           <div className="home-value-card" data-tilt>
             <span className="home-value-card-glow" aria-hidden />
-            <span className="landing-value-badge">{t("landing.value.best_value")}</span>
-            <div className="home-value-brand">
-              <span className="home-value-check" aria-hidden>
-                <Check className="h-5 w-5" strokeWidth={2.5} />
-              </span>
-              <div>
-                <p className="home-value-name">Kaify Ai</p>
-                <p className="home-value-sub">{t("landing.value.all_in_one")}</p>
-              </div>
-            </div>
+            <p className="home-value-name">Kaify Ai</p>
+            <p className="home-value-sub">{t("landing.value.all_in_one")}</p>
             <p className="home-value-price">
               <span className="home-value-from">{t("landing.value.starting_from")}</span>
               <span className="landing-display home-value-amount">

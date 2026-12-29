@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
 
@@ -21,24 +21,6 @@ export function LandingPricingCTA() {
             </h2>
             <p className="landing-lead">{t("landing.pricing.cta_subtitle")}</p>
 
-            <ul className="home-final-list">
-              {[
-                t("landing.pricing.bullet1", {
-                  day: formatPrice(getDailyPrice(PRICING_PLANS[0], "yearly")),
-                  total: formatPrice(getYearlyTotal(PRICING_PLANS[0])),
-                }),
-                t("landing.pricing.bullet2"),
-                t("landing.pricing.bullet3"),
-              ].map((item) => (
-                <li key={item}>
-                  <span className="home-final-check" aria-hidden>
-                    <Check className="h-3.5 w-3.5" strokeWidth={3} />
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-
             <div className="home-final-ctas">
               <span className="landing-magnet" data-magnetic>
                 <Link href="/pricing" className="landing-btn landing-btn--primary landing-btn--lg">
@@ -50,6 +32,12 @@ export function LandingPricingCTA() {
                 {t("landing.nav.signup")}
               </Link>
             </div>
+            <p className="home-final-hint">
+              {t("landing.hero.price_hint", {
+                day: formatPrice(getDailyPrice(PRICING_PLANS[0], "yearly")),
+                total: formatPrice(getYearlyTotal(PRICING_PLANS[0])),
+              })}
+            </p>
           </div>
 
           <div className="home-final-kai" data-depth-scroll data-gyro="1.4">

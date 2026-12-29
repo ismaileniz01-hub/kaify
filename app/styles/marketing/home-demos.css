@@ -106,15 +106,31 @@
   background: radial-gradient(ellipse 50% 50% at 60% 50%, rgba(180, 140, 255, 0.16), transparent 70%);
 }
 
+.home-team-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--k-ink);
+}
+
+.home-team-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.home-team-list svg {
+  flex-shrink: 0;
+  color: #cdb8ff;
+}
+
 .home-team-plans {
   display: inline-block;
   margin-top: 1.5rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 9999px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #d9c8ff;
-  background: rgba(180, 140, 255, 0.13);
+  font-size: 0.95rem;
+  color: #cdb8ff;
 }
 
 .home-team-phone {
@@ -246,15 +262,12 @@
   font-family: var(--font-display-stack);
   font-size: 1.7rem;
   font-weight: 700;
-  color: #ff9a9e;
+  color: #fff;
 }
 
 .home-rank-example {
-  margin-inline-start: 0.5rem;
-  padding: 0.15rem 0.55rem;
-  border-radius: 9999px;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: #06030d;
-  background: var(--k-gold);
+  padding: 0.9rem 1rem;
+  border-top: 1px solid var(--k-line);
+  font-size: 0.82rem;
+  color: var(--k-dim);
 }

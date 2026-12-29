@@ -102,7 +102,7 @@
   padding: clamp(1.4rem, 1rem + 1.5vw, 2.2rem);
   border: 1px solid color-mix(in srgb, var(--a) 45%, transparent);
   border-radius: 1.75rem;
-  background: linear-gradient(170deg, color-mix(in srgb, var(--a) 16%, #120a26), #0a0518 70%);
+  background: #0f0820;
   transition: border-color 0.3s ease-out;
 }
 
@@ -174,7 +174,7 @@
 .pp-finder-bars {
   margin: 1.4rem 0;
   padding-top: 1.2rem;
-  border-top: 1px dashed var(--k-line-strong);
+  border-top: 1px solid var(--k-line);
   font-size: 0.86rem;
   color: var(--k-mist);
 }
@@ -194,7 +194,7 @@
 
 .pp-finder-bar {
   display: block;
-  height: 0.6rem;
+  height: 0.4rem;
   margin: 0.4rem 0 0.9rem;
   overflow: hidden;
   border-radius: 9999px;
@@ -202,20 +202,20 @@
 }
 
 .pp-finder-bar--other {
-  background: #ff7d83;
+  background: rgba(196, 181, 253, 0.4);
 }
 
 .pp-finder-bar > span {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, var(--a2), var(--a));
+  background: var(--a);
 }
 
 .pp-finder-bars .pp-finder-keep {
   justify-content: flex-start;
-  font-size: 1.05rem;
-  font-weight: 750;
+  font-size: 0.95rem;
+  font-weight: 600;
   color: #8ff0c2;
 }
 

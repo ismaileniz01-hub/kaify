@@ -145,7 +145,7 @@ describe("F2 trust claims", () => {
     const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
     expect(en["landing.coaches.intro"].toLowerCase()).toContain("ai");
     expect(en["landing.coaches.intro"].toLowerCase()).not.toContain("real coaches");
-    expect(en["landing.leaderboard.live_note"].toLowerCase()).not.toContain("live rankings update daily");
+    expect(en["landing.leaderboard.example"].toLowerCase()).not.toContain("live rankings update daily");
   });
 });
 

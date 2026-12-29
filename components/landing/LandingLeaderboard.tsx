@@ -1,6 +1,6 @@
 "use client";
 
-import { Flame, TrendingUp, Trophy } from "lucide-react";
+import { Flame } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
@@ -10,39 +10,24 @@ type RankedCountry = {
   rank: number;
   flagCode: string;
   totalStreaks: number;
-  color: string;
 };
 
 /** A fixed example, labelled as one on the page. The real ranking is in the app. */
 const EXAMPLE: readonly RankedCountry[] = [
-  { rank: 1, flagCode: "us", totalStreaks: 4820, color: "#ffc861" },
-  { rank: 2, flagCode: "tr", totalStreaks: 4310, color: "#d4d4e8" },
-  { rank: 3, flagCode: "de", totalStreaks: 3260, color: "#e0995e" },
-  { rank: 4, flagCode: "pl", totalStreaks: 2140, color: "#b48cff" },
-  { rank: 5, flagCode: "gb", totalStreaks: 1790, color: "#5aa9ff" },
-];
-
-/** Flags drift on an orbit around the board (decoration, wide screens only). */
-const ORBIT_FLAGS = [
-  { flagCode: "tr", x: "-7%", y: "8%", size: 54, delay: 0, duration: 7 },
-  { flagCode: "es", x: "101%", y: "4%", size: 48, delay: 0.8, duration: 8 },
-  { flagCode: "br", x: "-10%", y: "44%", size: 44, delay: 1.6, duration: 6.5 },
-  { flagCode: "ca", x: "104%", y: "40%", size: 50, delay: 2.4, duration: 7.5 },
-  { flagCode: "jp", x: "-5%", y: "82%", size: 42, delay: 0.4, duration: 8.5 },
-  { flagCode: "in", x: "100%", y: "84%", size: 40, delay: 2, duration: 6.8 },
+  { rank: 1, flagCode: "us", totalStreaks: 4820 },
+  { rank: 2, flagCode: "tr", totalStreaks: 4310 },
+  { rank: 3, flagCode: "de", totalStreaks: 3260 },
+  { rank: 4, flagCode: "pl", totalStreaks: 2140 },
+  { rank: 5, flagCode: "gb", totalStreaks: 1790 },
 ];
 
 function CountryRow({ country }: { country: RankedCountry }) {
   const { lang } = useLang();
-  const isTop = country.rank <= 3;
 
   return (
-    <li
-      className="home-rank-row"
-      style={{ "--row-color": country.color } as React.CSSProperties}
-    >
+    <li className="home-rank-row" data-first={country.rank === 1}>
       <span className="home-rank-badge" aria-hidden>
-        {isTop ? <Trophy className="h-4 w-4" fill="currentColor" aria-hidden /> : country.rank}
+        {country.rank}
       </span>
       <span className="sr-only">#{country.rank}</span>
       <span className="home-rank-flag">
@@ -74,37 +59,13 @@ export function LandingLeaderboard() {
             <span className="home-h2-gold">{t("landing.leaderboard.headline_accent")}</span>
           </h2>
           <p className="landing-lead">{t("landing.leaderboard.description")}</p>
-          <p className="home-leaderboard-note">{t("landing.leaderboard.live_note")}</p>
         </header>
 
         <div className="home-board-orbit">
-          <div className="home-orbit-flags" aria-hidden>
-            {ORBIT_FLAGS.map((flag) => (
-              <span
-                key={flag.flagCode}
-                className="home-orbit-flag"
-                style={{
-                  left: flag.x,
-                  top: flag.y,
-                  width: flag.size,
-                  height: flag.size,
-                  animationDelay: `${flag.delay}s`,
-                  animationDuration: `${flag.duration}s`,
-                }}
-              >
-                <span className="home-orbit-flag-inner">
-                  <FlagImage flagCode={flag.flagCode} size={20} />
-                </span>
-              </span>
-            ))}
-          </div>
-
           <div className="home-rank-card" data-tilt>
             <div className="home-rank-head">
               <span className="home-rank-head-title">
-                <TrendingUp className="h-4 w-4" aria-hidden />
                 {t("landing.leaderboard.top_countries")}
-                <span className="home-rank-example">{t("landing.leaderboard.example")}</span>
               </span>
               <span>{t("landing.leaderboard.total_streaks")}</span>
             </div>
@@ -114,6 +75,7 @@ export function LandingLeaderboard() {
                 <CountryRow key={country.flagCode} country={country} />
               ))}
             </ol>
+            <p className="home-rank-example">{t("landing.leaderboard.example")}</p>
           </div>
         </div>
       </div>

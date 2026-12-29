@@ -6,9 +6,8 @@ import { COACH_ROSTER } from "./coach-roster";
 type CoachKey = "landing.coaches.alex.role";
 
 /**
- * A band of the team's names and roles between the hero and the story. It
- * drifts on its own (CSS); with motion on, the motion layer takes it over so
- * scrolling speeds it up, flips its direction and leans it into the motion.
+ * A band of the team's names and roles between the hero and the story,
+ * drifting slowly on its own (CSS).
  * Decorative: the same names and roles are read in full in the sections.
  */
 export function LandingMarquee() {
@@ -23,13 +22,13 @@ export function LandingMarquee() {
   const run = [...items, ...items, ...items, ...items];
 
   return (
-    <div className="home-marquee" aria-hidden data-marquee>
-      <div className="home-marquee-track" data-marquee-track>
+    <div className="home-marquee" aria-hidden>
+      <div className="home-marquee-track">
         {run.map((item, i) => (
           <span key={`${item.id}-${i}`} className="home-marquee-item" style={{ "--c": item.color } as React.CSSProperties}>
+            <span className="home-marquee-dot" />
             <span className="home-marquee-name">{item.name}</span>
             <span className="home-marquee-role">{item.role}</span>
-            <span className="home-marquee-star">✦</span>
           </span>
         ))}
       </div>

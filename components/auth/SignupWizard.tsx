@@ -8,8 +8,6 @@ import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { recordHealthConsent } from "@/lib/legal/record-health-consent";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
-import { FloatingOrbs } from "@/components/landing/FloatingOrbs";
-import { FitnessWallpaper } from "@/components/FitnessWallpaper";
 import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
 import { apiErrorMessage } from "@/lib/i18n/api-error";
@@ -685,18 +683,11 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
 
   return (
     <section className="signup-hero relative overflow-hidden pb-20 pt-28 sm:pt-32">
-      <div className="absolute inset-0">
-        <FitnessWallpaper softVignette />
-      </div>
-      <FloatingOrbs />
       <div className="landing-hero-glow" aria-hidden />
 
       <div className="landing-container relative z-10">
         <ScrollReveal>
           <div className="mx-auto max-w-xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.28em] text-purple-300/80">
-              {t("signup.page.eyebrow")}
-            </p>
             <h1 className="text-3xl font-bold text-white sm:text-4xl">
               {t("signup.page.title")}
             </h1>
@@ -744,12 +735,6 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
             )}
 
             <div className="signup-wizard-header">
-                <p className="signup-wizard-step-label">
-                  {t("signup.wizard.step_label", {
-                    current: String(stepIndex + 1),
-                    total: String(progressTotal),
-                  })}
-                </p>
                 <h2 ref={stepTitleRef} tabIndex={-1} className="signup-wizard-title outline-none">{stepTitle}</h2>
                 <p className="signup-wizard-subtitle">{stepSubtitle}</p>
               </div>

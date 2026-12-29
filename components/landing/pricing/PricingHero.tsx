@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowDown, Shield } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
 import { COACH_ROSTER } from "../coach-roster";
@@ -59,7 +58,7 @@ export function PricingHero() {
                   width={96}
                   height={96}
                   data-cropped={coach.faceIsCropped}
-                          style={{ objectPosition: coach.facePosition }}
+                  style={{ objectPosition: coach.facePosition }}
                 />
               </span>
             ))}
@@ -67,17 +66,6 @@ export function PricingHero() {
           <span className="pp-team-text">{t("landing.pricing.bullet3")}</span>
         </div>
 
-        <ul className="pp-trust home-enter" style={{ "--d": "580ms" } as React.CSSProperties}>
-          <li>
-            <Shield className="h-4 w-4" aria-hidden />
-            {t("pricing.hero.secure_checkout")}
-          </li>
-        </ul>
-
-        <a href="#plans" className="pp-hero-jump home-enter" style={{ "--d": "680ms" } as React.CSSProperties}>
-          {t("pricing.plans.pick")}
-          <ArrowDown className="h-4 w-4" aria-hidden />
-        </a>
       </div>
     </section>
   );

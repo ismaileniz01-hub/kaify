@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check, Lock, RefreshCcw, ShieldCheck, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
@@ -18,6 +18,8 @@ import {
   type BillingInterval,
   type PlanId,
 } from "@/lib/marketing/pricing-plans";
+import { COACH_ROSTER } from "@/components/landing/coach-roster";
+import { publicAssetUrl } from "@/lib/public-asset-url";
 import styles from "./checkout.module.css";
 import { KaifyMark } from "@/components/brand/KaifyMark";
 
@@ -27,14 +29,8 @@ const KAI_BY_PLAN: Record<PlanId, string> = {
   premium: "/avatars/kai-level-4.webp",
 };
 
-const SPARKS = [
-  { left: "12%", bottom: "8%", delay: "0s" },
-  { left: "28%", bottom: "2%", delay: "1.4s" },
-  { left: "46%", bottom: "12%", delay: "2.8s" },
-  { left: "63%", bottom: "4%", delay: "0.7s" },
-  { left: "79%", bottom: "10%", delay: "3.6s" },
-  { left: "90%", bottom: "6%", delay: "2.1s" },
-];
+/** Kai stands in the middle, the other three around him. */
+const COACHES = COACH_ROSTER.filter((coach) => coach.id !== "kai");
 
 function isPlanId(value: string | null): value is PlanId {
   return value === "essential" || value === "pro" || value === "premium";
@@ -133,19 +129,6 @@ export function CheckoutPage() {
 
   return (
     <div className={styles.page}>
-      <div className={styles.grid} aria-hidden />
-      <div className={`${styles.blob} ${styles.blobA}`} aria-hidden />
-      <div className={`${styles.blob} ${styles.blobB}`} aria-hidden />
-      <div className={`${styles.blob} ${styles.blobC}`} aria-hidden />
-      {SPARKS.map((s, i) => (
-        <span
-          key={i}
-          className={styles.spark}
-          style={{ left: s.left, bottom: s.bottom, animationDelay: s.delay }}
-          aria-hidden
-        />
-      ))}
-
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 text-white" aria-label="Kaify AI">
           <KaifyMark size={15} />
@@ -162,12 +145,8 @@ export function CheckoutPage() {
       <main className="relative z-10 mx-auto grid w-full max-w-6xl gap-10 px-4 pb-16 pt-8 sm:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-14">
         {/* ---------- Left: Kai and the team ---------- */}
         <section className="flex flex-col lg:sticky lg:top-8 lg:self-start">
-          <p className={`${styles.fadeUp} inline-flex w-fit items-center gap-2 rounded-full border border-emerald-400/25 bg-emerald-400/10 px-3 py-1 text-xs font-semibold text-emerald-300`}>
-            <Lock className="h-3.5 w-3.5" />
-            {t("checkout.eyebrow")}
-          </p>
           <h1
-            className={`${styles.fadeUp} ${styles.gradientText} mt-4 text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl`}
+            className={`${styles.fadeUp} text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl`}
             style={{ animationDelay: "80ms" }}
           >
             {t("checkout.headline")}
@@ -189,27 +168,22 @@ export function CheckoutPage() {
                 priority
               />
             </div>
-            <div className={`${styles.coach} ${styles.coachAlex}`}>
-              <Image src="/avatars/alex.webp" alt="" width={34} height={34} />
-              <span><b>Alex</b> · {t("checkout.coach.alex")}</span>
-            </div>
-            <div className={`${styles.coach} ${styles.coachMaya}`}>
-              <Image src="/avatars/dr maya 1.webp" alt="" width={34} height={34} />
-              <span><b>Maya</b> · {t("checkout.coach.maya")}</span>
-            </div>
-            <div className={`${styles.coach} ${styles.coachLeo}`}>
-              <Image src="/avatars/leo.webp" alt="" width={34} height={34} />
-              <span><b>Leo</b> · {t("checkout.coach.leo")}</span>
-            </div>
+            {COACHES.map((coach) => (
+              <div key={coach.id} className={`${styles.coach} ${styles[coach.id]}`}>
+                <span className="home-face" style={{ "--coach": coach.color } as React.CSSProperties}>
+                  <Image src={publicAssetUrl(coach.face)} alt="" width={96} height={96} style={{ objectPosition: coach.facePosition }} />
+                </span>
+                <span><b>{coach.name}</b> {t(`checkout.coach.${coach.id}`)}</span>
+              </div>
+            ))}
           </div>
-          <p className="mt-2 text-center text-xs text-purple-200/70">{t(`checkout.kai_level.${planId}`)}</p>
         </section>
 
         {/* ---------- Right: order ---------- */}
         <section className="flex items-start">
           <div className={`${styles.card} w-full`}>
             <div className={`${styles.cardInner} p-5 sm:p-7`}>
-              <h2 className="text-sm font-semibold uppercase tracking-[0.16em] text-zinc-400">
+              <h2 className="text-lg font-semibold text-white">
                 {t("checkout.choose_plan")}
               </h2>
 
@@ -238,7 +212,7 @@ export function CheckoutPage() {
                           <span className="flex items-center gap-2 text-sm font-bold">
                             {t(`pricing.plan.${p.id}.name`)}
                             {p.popular ? (
-                              <span className="rounded-full bg-purple-500/25 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-purple-200">
+                              <span className="text-xs font-semibold text-purple-300">
                                 {t("checkout.popular")}
                               </span>
                             ) : null}
@@ -272,7 +246,7 @@ export function CheckoutPage() {
                   >
                     {t(value === "monthly" ? "pricing.monthly" : "pricing.yearly")}
                     {value === "yearly" ? (
-                      <span className={`${styles.badge} ml-1.5 rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300`}>
+                      <span className={`ml-1.5 text-xs font-semibold text-[#e3fff1]`}>
                         {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
                       </span>
                     ) : null}
@@ -281,10 +255,10 @@ export function CheckoutPage() {
               </div>
 
               <div className="mt-6 rounded-2xl border border-white/8 bg-white/[0.025] p-4">
-                <div className="flex items-end justify-between gap-3">
+                <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-1">
                   <div>
                     <p className="text-xs text-zinc-400">{t(`pricing.plan.${planId}.name`)} · {t(interval === "monthly" ? "pricing.monthly" : "pricing.yearly")}</p>
-                    <p key={`${planId}-${interval}`} className={`${styles.price} mt-1 text-4xl font-extrabold tabular-nums`}>
+                    <p key={`${planId}-${interval}`} className={`${styles.price} mt-1 whitespace-nowrap text-4xl font-bold tabular-nums`}>
                       {formatPrice(amount)}
                       <span className="ml-1 text-base font-medium text-zinc-400">
                         {interval === "monthly" ? t("checkout.per_month") : t("checkout.per_year")}
@@ -292,7 +266,7 @@ export function CheckoutPage() {
                     </p>
                   </div>
                   {interval === "yearly" ? (
-                    <span className="rounded-xl bg-emerald-400/10 px-2.5 py-1.5 text-xs font-semibold text-emerald-300">
+                    <span className="pb-1 text-sm font-semibold text-emerald-300">
                       {t("checkout.you_save").replace("{amount}", formatPrice(saving))}
                     </span>
                   ) : null}
@@ -306,9 +280,7 @@ export function CheckoutPage() {
                       className={`${styles.perk} flex items-center gap-2.5 text-sm text-zinc-200`}
                       style={{ animationDelay: `${i * 55}ms` }}
                     >
-                      <span className={styles.perkIcon}>
-                        <Check className="h-3 w-3" strokeWidth={3} />
-                      </span>
+                      <Check className="h-4 w-4 flex-none text-purple-300" strokeWidth={2.5} aria-hidden />
                       {t(perkKey)}
                     </li>
                   ))}
@@ -381,26 +353,14 @@ export function CheckoutPage() {
                 </p>
               ) : null}
 
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center text-[11px] text-zinc-400">
-                <span className="flex flex-col items-center gap-1">
-                  <ShieldCheck className="h-4 w-4 text-emerald-300" />
-                  {t("checkout.trust.secure")}
-                </span>
-                <span className="flex flex-col items-center gap-1">
-                  <Zap className="h-4 w-4 text-amber-300" />
-                  {t("checkout.trust.instant")}
-                </span>
-                <span className="flex flex-col items-center gap-1">
-                  <RefreshCcw className="h-4 w-4 text-cyan-300" />
-                  {t("checkout.trust.cancel")}
-                </span>
-              </div>
+              <p className={styles.trust}>
+                <span>{t("checkout.trust.secure")}</span>
+                <span>{t("checkout.trust.instant")}</span>
+                <span>{t("checkout.trust.cancel")}</span>
+              </p>
 
               <p className="mt-5 text-center text-[11px] leading-relaxed text-zinc-500">
-                {t("checkout.mor_note")}{" "}
-                <Link href={TERMS_PATH} className="underline-offset-2 hover:underline">{t("legal.terms")}</Link>
-                {" · "}
-                <Link href={PRIVACY_PATH} className="underline-offset-2 hover:underline">{t("legal.privacy")}</Link>
+                {t("checkout.mor_note")}
               </p>
             </div>
           </div>

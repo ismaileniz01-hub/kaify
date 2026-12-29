@@ -12,46 +12,12 @@ import { buzz, GEM_COLORS, type Fx } from "./fx";
 
 type Off = () => void;
 
-/** The name band drifts; scroll speed spins it up, scroll direction steers it, and it leans. */
-function marquee(root: HTMLElement): Off {
-  const band = root.querySelector<HTMLElement>("[data-marquee]");
-  const track = band?.querySelector<HTMLElement>("[data-marquee-track]");
-  if (!band || !track) return () => {};
-  band.dataset.driven = "true";
-  const loop = gsap.to(track, { xPercent: -50, duration: 38, ease: "none", repeat: -1 });
-  const skew = gsap.quickTo(track, "skewX", { duration: 0.4, ease: "power3.out" });
-  let direction = 1;
-  const trigger = ScrollTrigger.create({
-    start: 0,
-    end: "max",
-    onUpdate: (self) => {
-      const velocity = self.getVelocity();
-      direction = self.direction;
-      const boost = 1 + Math.min(Math.abs(velocity) / 220, 9);
-      gsap.to(loop, { timeScale: direction * boost, duration: 0.15, overwrite: true });
-      gsap.to(loop, { timeScale: direction, duration: 1.4, delay: 0.15, ease: "power2.out", overwrite: false });
-      skew(gsap.utils.clamp(-14, 14, velocity / -180));
-    },
-  });
-  const settle = gsap.delayedCall(0.2, () => skew(0));
-  const onScrollEnd = () => settle.restart(true);
-  window.addEventListener("scrollend", onScrollEnd);
-  return () => {
-    trigger.kill();
-    loop.kill();
-    settle.kill();
-    window.removeEventListener("scrollend", onScrollEnd);
-    delete band.dataset.driven;
-    gsap.set(track, { clearProps: "transform" });
-  };
-}
-
-/** A thin line of fire along the top edge measures the page; a flame rides its tip. */
-function progressFlame(root: HTMLElement): Off {
+/** A thin line along the top edge measures the page. */
+function progressLine(root: HTMLElement): Off {
   const bar = document.createElement("div");
   bar.className = "home-progress";
   bar.setAttribute("aria-hidden", "true");
-  bar.innerHTML = '<span class="home-progress-line"></span><span class="home-progress-flame"></span>';
+  bar.innerHTML = '<span class="home-progress-line"></span>';
   root.appendChild(bar);
   const trigger = ScrollTrigger.create({
     start: 0,
@@ -155,83 +121,6 @@ function footerLetters(root: HTMLElement): Off {
     word.removeEventListener("pointerover", onPointer);
     word.removeEventListener("pointerdown", onPointer);
     word.removeEventListener("touchmove", onTouch);
-  };
-}
-
-/** Leaderboard flags orbit the card in 3D; scrolling (and dragging, with a mouse) spins the orbit. */
-function flagOrbit(root: HTMLElement, fine: boolean): Off {
-  const orbit = root.querySelector<HTMLElement>(".home-board-orbit");
-  const flags = orbit ? Array.from(orbit.querySelectorAll<HTMLElement>(".home-orbit-flag")) : [];
-  if (!orbit || flags.length === 0) return () => {};
-  orbit.dataset.orbit = "on";
-  let angle = 0;
-  let spin = 0.25; // radians per second
-  let visible = false;
-  const io = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-  });
-  io.observe(orbit);
-
-  const place = (dt: number) => {
-    if (!visible) return;
-    spin += (0.25 * Math.sign(spin || 1) - spin) * Math.min(1, dt * 1.2);
-    angle += spin * dt;
-    const w = orbit.clientWidth;
-    const h = orbit.clientHeight;
-    flags.forEach((flag, i) => {
-      const a = angle + (i / flags.length) * Math.PI * 2;
-      const depth = Math.sin(a);
-      const x = Math.cos(a) * w * 0.56;
-      const y = depth * h * 0.18 + Math.sin(a * 2 + i) * h * 0.06;
-      const s = 0.7 + (depth + 1) * 0.25;
-      flag.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${s.toFixed(3)})`;
-      flag.style.zIndex = depth > 0 ? "2" : "0";
-      flag.style.opacity = (0.45 + (depth + 1) * 0.275).toFixed(3);
-    });
-  };
-  const tick = (_time: number, deltaMs: number) => place(Math.min(0.05, deltaMs / 1000));
-  gsap.ticker.add(tick);
-
-  const trigger = ScrollTrigger.create({
-    trigger: orbit,
-    start: "top bottom",
-    end: "bottom top",
-    onUpdate: (self) => {
-      spin += gsap.utils.clamp(-3, 3, self.getVelocity() / 900);
-    },
-  });
-
-  let dragX: number | null = null;
-  const onDown = (event: PointerEvent) => {
-    if (event.pointerType === "mouse") dragX = event.clientX;
-  };
-  const onMove = (event: PointerEvent) => {
-    if (dragX === null) return;
-    spin = gsap.utils.clamp(-8, 8, (event.clientX - dragX) * 0.08);
-    dragX = event.clientX;
-  };
-  const onUp = () => {
-    dragX = null;
-  };
-  if (fine) {
-    orbit.addEventListener("pointerdown", onDown);
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("pointerup", onUp);
-  }
-
-  return () => {
-    gsap.ticker.remove(tick);
-    io.disconnect();
-    trigger.kill();
-    orbit.removeEventListener("pointerdown", onDown);
-    window.removeEventListener("pointermove", onMove);
-    window.removeEventListener("pointerup", onUp);
-    delete orbit.dataset.orbit;
-    flags.forEach((flag) => {
-      flag.style.removeProperty("transform");
-      flag.style.removeProperty("z-index");
-      flag.style.removeProperty("opacity");
-    });
   };
 }
 
@@ -347,16 +236,14 @@ function pillarRow(root: HTMLElement, wide: boolean) {
   });
 }
 
-export function buildExtras(root: HTMLElement, { wide, fine, fx }: { wide: boolean; fine: boolean; fx: Fx }): Off {
+export function buildExtras(root: HTMLElement, { wide, fx }: { wide: boolean; fx: Fx }): Off {
   breathingTitle(root);
   explodedPhone(root, wide);
   pillarRow(root, wide);
   const offs: Off[] = [
-    marquee(root),
-    progressFlame(root),
+    progressLine(root),
     colorFlow(root),
     footerLetters(root),
-    flagOrbit(root, fine),
     finaleGems(root, fx),
   ];
   return () => offs.forEach((off) => off());

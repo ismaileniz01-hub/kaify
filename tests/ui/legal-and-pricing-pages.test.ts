@@ -72,7 +72,7 @@ describe("no dead store buttons or 'free' promise (K-085)", () => {
 
   it("signup and store copy do not promise a free product", () => {
     for (const dict of [en, tr] as Record<string, string>[]) {
-      expect(dict["signup.page.eyebrow"]).not.toMatch(/free|ücretsiz/i);
+      expect(dict["signup.page.title"]).not.toMatch(/free|ücretsiz/i);
       expect(dict["landing.store.download_free"]).not.toMatch(/free|ücretsiz/i);
     }
   });

@@ -49,16 +49,13 @@ function pillars(root: HTMLElement) {
   const list = root.querySelector<HTMLElement>(".home-pillars");
   if (!list) return;
   const tl = gsap.timeline({ scrollTrigger: { trigger: list, start: "top 80%", once: true } });
-  tl.from(list.querySelectorAll(".home-pillar-rule"), {
-    scaleX: 0,
-    duration: 1.1,
-    ease: "power3.inOut",
-    stagger: 0.12,
-  }).from(
-    list.querySelectorAll(".home-pillar-icon, .home-pillar-title, .home-pillar-sub, .home-pillar-desc"),
-    { autoAlpha: 0, y: 18, duration: 0.9, ease: ENTER, stagger: { each: 0.035, from: "start" } },
-    0.25,
-  );
+  tl.from(list.querySelectorAll(".home-pillar-icon, .home-pillar-title, .home-pillar-desc"), {
+    autoAlpha: 0,
+    y: 18,
+    duration: 0.9,
+    ease: ENTER,
+    stagger: { each: 0.035, from: "start" },
+  });
 }
 
 /** The receipt's prices are struck through one by one, then the answer arrives. */

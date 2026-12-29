@@ -80,7 +80,6 @@ export function LandingStreak() {
                       <span className="home-evo-node" />
                     </span>
                     <p className="home-evo-level">{t("landing.streak.level", { level: step.level })}</p>
-                    <p className="home-evo-name">{t(step.labelKey)}</p>
                     <p className="home-evo-day">
                       {step.day === 1 ? `1 ${t("streak.day")}` : t("landing.streak.days", { count: step.day })}
                     </p>
