@@ -5,11 +5,15 @@
 
 /* ---- What stays in your pocket ---- */
 .pp-save {
-  margin-top: 0.9rem;
+  margin-top: 1.25rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.9rem;
   text-align: center;
-  font-size: 0.88rem;
-  line-height: 1.45;
-  color: #8ff0c2;
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.4;
+  color: #9af3ca;
+  background: rgba(61, 220, 151, 0.11);
 }
 
 /* ---- Usage: the bar grows from step to step ---- */
@@ -21,14 +25,15 @@
 
 .pp-usage-name {
   display: block;
-  font-size: 1rem;
-  font-weight: 650;
-  color: var(--k-ink);
+  font-family: var(--font-display-stack);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--a) 60%, #fff);
 }
 
 .pp-usage-bar {
   display: block;
-  height: 0.3rem;
+  height: 0.45rem;
   margin-top: 0.7rem;
   overflow: hidden;
   border-radius: 9999px;
@@ -39,7 +44,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--a);
+  background: linear-gradient(90deg, var(--a2), var(--a));
 }
 
 /* Both button kinds are equally tall, so the lines of the three cards meet. */
@@ -53,14 +58,14 @@
 }
 
 .pp-missing-mark {
+  display: grid;
   flex-shrink: 0;
-  color: var(--k-dim);
-}
-
-.pp-missing-mark svg {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin-top: 0.15rem;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  color: #ff9a9e;
+  background: rgba(255, 92, 97, 0.13);
 }
 
 /* ---- Three-day trial ---- */
@@ -77,8 +82,20 @@
   border: 1px solid rgba(196, 166, 255, 0.2);
   border-radius: 2rem;
   background:
-    radial-gradient(ellipse 60% 100% at 88% 40%, rgba(124, 58, 237, 0.4), transparent 72%),
+    radial-gradient(ellipse 55% 90% at 90% 45%, rgba(255, 138, 61, 0.24), transparent 72%),
+    radial-gradient(ellipse 70% 100% at 0% 0%, rgba(124, 58, 237, 0.42), transparent 70%),
     #0f0820;
+}
+
+.pp-trial-badge {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #1b0b05;
+  background: linear-gradient(100deg, #ff9d5c, #ffc861);
 }
 
 .pp-trial-title {
@@ -114,7 +131,7 @@
 }
 
 .pp-trial-points svg {
-  color: var(--k-kai);
+  color: var(--k-gold);
 }
 
 .pp-trial-kai {

@@ -6,6 +6,8 @@ import {
   Dumbbell,
   Flame,
   Gem,
+  Headset,
+  PieChart,
   ScanLine,
   ShieldCheck,
   Users,
@@ -36,11 +38,11 @@ const PILLARS = [
 
 /** The same kinds of help bought one by one. */
 const ELSEWHERE = [
-  "calories",
-  "workout",
-  "body",
-  "habit",
-  "coach",
+  { key: "calories", icon: PieChart },
+  { key: "workout", icon: Dumbbell },
+  { key: "body", icon: ScanLine },
+  { key: "habit", icon: Flame },
+  { key: "coach", icon: Headset },
 ] as const;
 
 export function LandingAbout() {
@@ -75,8 +77,9 @@ export function LandingAbout() {
               data-glow
               style={{ "--accent": pillar.color } as React.CSSProperties}
             >
+              <span className="home-pillar-rule" aria-hidden />
               <span className="home-pillar-icon" aria-hidden>
-                <pillar.icon className="h-6 w-6" strokeWidth={1.75} />
+                <pillar.icon className="h-5 w-5" strokeWidth={2} />
               </span>
               <h3 className="home-pillar-title">
                 {t(`landing.about.pillar.${pillar.key}.title`)}
@@ -98,8 +101,9 @@ export function LandingAbout() {
             </h3>
 
             <ul className="home-receipt">
-              {ELSEWHERE.map((key) => (
+              {ELSEWHERE.map(({ key, icon: Icon }) => (
                 <li key={key} className="home-receipt-row">
+                  <Icon className="home-receipt-icon h-4 w-4" aria-hidden />
                   <span className="home-receipt-label">{t(`landing.value.item.${key}`)}</span>
                   <span className="home-receipt-dots" aria-hidden />
                   <s className="home-receipt-price">{formatPrice(ELSEWHERE_PRICE[key])}</s>

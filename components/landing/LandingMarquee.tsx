@@ -26,7 +26,6 @@ export function LandingMarquee() {
       <div className="home-marquee-track">
         {run.map((item, i) => (
           <span key={`${item.id}-${i}`} className="home-marquee-item" style={{ "--c": item.color } as React.CSSProperties}>
-            <span className="home-marquee-dot" />
             <span className="home-marquee-name">{item.name}</span>
             <span className="home-marquee-role">{item.role}</span>
           </span>

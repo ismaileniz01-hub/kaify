@@ -83,8 +83,9 @@ export const PRICING_PLANS: PricingPlan[] = [
       "Maya: calories from 2 photos a day",
       "Leo: 1 body analysis a week",
       "Kai: the dragon who keeps you going",
+      "110 exercises with moving demos",
     ],
-    missing: ["Team Chat with all four coaches"],
+    missing: ["Team Chat with all four coaches", "Photos for all three main meals"],
   },
   {
     id: "pro",
@@ -98,10 +99,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     perks: [
       "Everything in Essential, and:",
       "Weekly Team Chat with four coaches",
+      "Training, food and progress in one meeting",
       "Maya: calories from 3 photos a day",
       "Leo: 2 body analyses a week",
     ],
-    missing: ["Photos for snacks too"],
+    missing: ["Photos for snacks too", "3 body analyses a week"],
   },
   {
     id: "premium",
@@ -114,9 +116,11 @@ export const PRICING_PLANS: PricingPlan[] = [
     perks: [
       "Everything in Pro included:",
       "Weekly Team Chat with four coaches",
+      "Training, food and progress in one meeting",
       "Alex: workouts that fit your day",
       "Maya: calories from 5 photos a day",
       "Leo: 3 body analyses a week",
+      "Kai: the dragon who keeps you going",
     ],
     missing: [],
   },

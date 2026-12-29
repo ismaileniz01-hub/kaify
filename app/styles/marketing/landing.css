@@ -649,6 +649,13 @@ html:has(.landing-site) {
   .landing-nav .kaify-mark__word {
     display: none !important;
   }
+
+  /* Long labels ("Benutzerkonto erstellen") take two lines instead of being cut. */
+  .landing-nav .landing-nav-cta {
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
 }
 
 /* Signed in, the account button takes the wordmark's room on phones. */

@@ -1,14 +1,40 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Plus } from "lucide-react";
+import {
+  Bot,
+  CalendarClock,
+  Camera,
+  Flame,
+  Gauge,
+  Globe,
+  House,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Undo2,
+  UserRound,
+  Users,
+  Utensils,
+} from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 
 /** Question numbers in reading order; the first ones are open to view, the rest behind a button. */
-const FAQ_ITEMS = [1, 6, 10, 11, 9, 7, 2, 3, 4, 5, 8, 13, 12].map((n) => ({
-  qKey: `landing.faq.q${n}`,
-  aKey: `landing.faq.a${n}`,
-}));
+const FAQ_ITEMS = [
+  { n: 1, accent: "#b48cff", Icon: Sparkles },
+  { n: 6, accent: "#7cc4ff", Icon: Bot },
+  { n: 10, accent: "#ffc861", Icon: CalendarClock },
+  { n: 11, accent: "#ff8a3d", Icon: Undo2 },
+  { n: 9, accent: "#3ddc97", Icon: ShieldCheck },
+  { n: 7, accent: "#ff7a80", Icon: House },
+  { n: 2, accent: "#7cc4ff", Icon: UserRound },
+  { n: 3, accent: "#3ddc97", Icon: Camera },
+  { n: 4, accent: "#5aa9ff", Icon: Users },
+  { n: 5, accent: "#ff8a3d", Icon: Flame },
+  { n: 8, accent: "#3ddc97", Icon: Utensils },
+  { n: 13, accent: "#b48cff", Icon: Gauge },
+  { n: 12, accent: "#5aa9ff", Icon: Globe },
+].map((item) => ({ ...item, qKey: `landing.faq.q${item.n}`, aKey: `landing.faq.a${item.n}` }));
 const FIRST_SHOWN = 6;
 
 export function LandingFAQ() {
@@ -60,6 +86,7 @@ export function LandingFAQ() {
                 className="home-faq-item"
                 data-open={open}
                 hidden={!showAll && i >= FIRST_SHOWN}
+                style={{ "--accent": item.accent } as React.CSSProperties}
               >
                 <h3 className="home-faq-heading">
                   <button
@@ -70,6 +97,9 @@ export function LandingFAQ() {
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(open ? -1 : i)}
                   >
+                    <span className="home-faq-icon" aria-hidden>
+                      <item.Icon className="h-4 w-4" strokeWidth={2.2} />
+                    </span>
                     <span className="home-faq-question">{t(item.qKey)}</span>
                     <Plus className="home-faq-toggle" aria-hidden />
                   </button>

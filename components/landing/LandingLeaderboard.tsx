@@ -1,6 +1,6 @@
 "use client";
 
-import { Flame } from "lucide-react";
+import { Flame, Trophy } from "lucide-react";
 import { FlagImage } from "@/components/FlagImage";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
@@ -25,9 +25,9 @@ function CountryRow({ country }: { country: RankedCountry }) {
   const { lang } = useLang();
 
   return (
-    <li className="home-rank-row" data-first={country.rank === 1}>
+    <li className="home-rank-row" data-rank={country.rank}>
       <span className="home-rank-badge" aria-hidden>
-        {country.rank}
+        {country.rank <= 3 ? <Trophy className="h-4 w-4" fill="currentColor" /> : country.rank}
       </span>
       <span className="sr-only">#{country.rank}</span>
       <span className="home-rank-flag">

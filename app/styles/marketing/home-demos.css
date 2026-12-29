@@ -123,7 +123,12 @@
 
 .home-team-list svg {
   flex-shrink: 0;
-  color: #cdb8ff;
+  width: 1.5rem;
+  height: 1.5rem;
+  padding: 0.3rem;
+  border-radius: 50%;
+  color: #9af3ca;
+  background: rgba(61, 220, 151, 0.15);
 }
 
 .home-team-plans {
@@ -262,7 +267,7 @@
   font-family: var(--font-display-stack);
   font-size: 1.7rem;
   font-weight: 700;
-  color: #fff;
+  color: #ff9a9e;
 }
 
 .home-rank-example {

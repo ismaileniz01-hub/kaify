@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, X } from "lucide-react";
+import { Check, Crown, Sparkles, X, Zap } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
 import { PricingBillingToggle } from "./PricingBillingToggle";
@@ -39,6 +39,7 @@ import {
   getDailyPrice,
   getMonthlySaving,
   type BillingInterval,
+  type PlanId,
   type PricingPlan,
 } from "@/lib/marketing/pricing-plans";
 
@@ -47,6 +48,8 @@ const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular
 
 /** The longest usage bar. */
 const TOP_USAGE = Math.max(...PRICING_PLANS.map((plan) => plan.usage));
+
+const PLAN_ICON: Record<PlanId, typeof Zap> = { essential: Sparkles, pro: Zap, premium: Crown };
 
 /** `/pricing?checkout=<plan>` (app hand-off) continues on the Creem checkout page. */
 function CheckoutPlanRedirect() {
@@ -254,6 +257,7 @@ function TrialOfferCard({ hidden }: { hidden: boolean }) {
   return (
     <div className="pp-trial">
       <div className="pp-trial-copy">
+        <span className="pp-trial-badge">{t("pricing.trial.badge")}</span>
         <h3 className="landing-display pp-trial-title">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</h3>
         <p className="pp-trial-body">{t("pricing.trial.body")}</p>
         <ul className="pp-trial-points">
@@ -360,6 +364,7 @@ export function PricingPage() {
             <div className="pricing-cards pp-cards" ref={trackRef}>
               {PRICING_PLANS.map((plan, index) => {
                 const planName = t(`pricing.plan.${plan.id}.name`);
+                const Icon = PLAN_ICON[plan.id];
                 return (
                   <div
                     key={plan.id}
@@ -379,9 +384,14 @@ export function PricingPage() {
                         <div className="pricing-popular-badge">{t("landing.pricing.most_popular")}</div>
                       )}
 
-                      <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
-                        {planName}
-                      </h3>
+                      <div className="pp-plan-head">
+                        <span className="pp-plan-icon" aria-hidden>
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
+                          {planName}
+                        </h3>
+                      </div>
                       <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
 
                       <div className="pp-price">
@@ -402,6 +412,10 @@ export function PricingPage() {
                         })}
                       </p>
 
+                      <p className="pp-save">
+                        {t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}
+                      </p>
+
                       <span className="landing-magnet pp-plan-cta" data-magnetic>
                         <PlanCheckoutButton
                           plan={plan}
@@ -417,9 +431,6 @@ export function PricingPage() {
                             : t("pricing.cta.get_plan", { plan: planName })}
                         </PlanCheckoutButton>
                       </span>
-                      <p className="pp-save">
-                        {t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}
-                      </p>
 
                       <div className="pp-usage">
                         <span className="pp-usage-name">{t(`pricing.usage.${plan.id}`)}</span>
@@ -431,7 +442,9 @@ export function PricingPage() {
                       <ul className="pp-perks">
                         {plan.perks.map((_, perkIndex) => (
                           <li key={`${plan.id}-${perkIndex}`}>
-                            <Check className="pp-perk-check" strokeWidth={2.5} aria-hidden />
+                            <span className="pp-perk-check" aria-hidden>
+                              <Check strokeWidth={3} />
+                            </span>
                             <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
                           </li>
                         ))}

@@ -24,7 +24,9 @@
   position: absolute;
   inset: 8%;
   border-radius: 9999px;
-  border: 1px solid rgba(180, 140, 255, 0.28);
+  background: conic-gradient(from 40deg, #ff5c61, #8c52ff, #5aa9ff, #3ddc97, #8c52ff, #ff5c61);
+  opacity: 0.6;
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 1.5px));
 }
 
 .halo {
@@ -108,6 +110,17 @@
 
 .perk {
   animation: fade-up 500ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.perkIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  color: #d9c8ff;
+  background: rgba(140, 82, 255, 0.28);
 }
 
 /* ---------- Order card (right) ---------- */

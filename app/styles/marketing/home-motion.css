@@ -27,8 +27,8 @@
   z-index: 1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 65% 45% at 0% 100%, color-mix(in srgb, var(--flow) 11%, transparent), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 100% 0%, color-mix(in srgb, var(--flow) 9%, transparent), transparent 70%);
+    radial-gradient(ellipse 65% 45% at 0% 100%, color-mix(in srgb, var(--flow) 16%, transparent), transparent 70%),
+    radial-gradient(ellipse 55% 40% at 100% 0%, color-mix(in srgb, var(--flow) 13%, transparent), transparent 70%);
   mix-blend-mode: screen;
 }
 
@@ -83,17 +83,13 @@
   white-space: nowrap;
 }
 
-.home-marquee-dot {
-  width: 0.4rem;
-  height: 0.4rem;
-  border-radius: 50%;
-  background: var(--c);
-}
-
 .home-marquee-name {
-  font-size: 1rem;
-  font-weight: 650;
-  color: var(--k-ink);
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  color: var(--c);
 }
 
 .home-marquee-role {

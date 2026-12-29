@@ -7,6 +7,7 @@ import { SignupVerifyStep } from "@/components/auth/SignupVerifyStep";
 import { BmiFlash } from "@/components/auth/BmiFlash";
 import { computeBmi } from "@/lib/health/bmi";
 import { recordHealthConsent } from "@/lib/legal/record-health-consent";
+import { FitnessWallpaper } from "@/components/FitnessWallpaper";
 import { ScrollReveal } from "@/components/landing/ScrollReveal";
 import { isOtpResendCooldown, sendEmailLoginCode } from "@/lib/auth/email-otp";
 import { requestProviderEmail, SocialEmailError, type SocialProvider } from "@/lib/auth/social-email";
@@ -683,6 +684,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
 
   return (
     <section className="signup-hero relative overflow-hidden pb-20 pt-28 sm:pt-32">
+      <div className="absolute inset-0 opacity-30">
+        <FitnessWallpaper softVignette />
+      </div>
       <div className="landing-hero-glow" aria-hidden />
 
       <div className="landing-container relative z-10">

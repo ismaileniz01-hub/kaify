@@ -458,8 +458,8 @@
   z-index: 1;
   padding: 0.6rem;
   border-radius: 1.75rem;
-  border: 1px solid rgba(196, 166, 255, 0.16);
-  background: #0f0820;
+  border: 1px solid rgba(255, 200, 97, 0.18);
+  background: linear-gradient(165deg, #21153d, #0f0820 70%);
   transform-style: preserve-3d;
 }
 
@@ -495,18 +495,28 @@
   border-top: 1px solid var(--k-line);
 }
 
-.home-rank-row[data-first="true"] .home-rank-badge {
-  color: var(--k-gold);
-}
-
 .home-rank-badge {
   display: grid;
   place-items: center;
-  width: 1.5rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
-  font-weight: 650;
-  font-variant-numeric: tabular-nums;
-  color: var(--k-dim);
+  border-radius: 50%;
+  font-weight: 700;
+  color: var(--medal, #b9a8e6);
+  background: color-mix(in srgb, var(--medal, #b48cff) 14%, transparent);
+}
+
+.home-rank-row[data-rank="1"] {
+  --medal: #ffc861;
+}
+
+.home-rank-row[data-rank="2"] {
+  --medal: #d4d4e8;
+}
+
+.home-rank-row[data-rank="3"] {
+  --medal: #e0995e;
 }
 
 .home-rank-flag {
@@ -539,13 +549,32 @@
   flex-shrink: 0;
   align-items: center;
   gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 9999px;
   color: #fff;
-  font-weight: 650;
+  background: rgba(255, 138, 61, 0.13);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .home-rank-streak svg {
   color: var(--k-ember);
+}
+
+@media (max-width: 480px) {
+  .home-rank-row {
+    gap: 0.6rem;
+    padding-inline: 0.5rem;
+  }
+
+  .home-rank-flag {
+    width: 1.9rem;
+    height: 1.9rem;
+  }
+
+  .home-rank-name {
+    font-size: 0.95rem;
+  }
 }
 
 /* App Store / Google Play badges under the hero (only once the apps are listed). */

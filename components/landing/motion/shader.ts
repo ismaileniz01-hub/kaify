@@ -99,9 +99,9 @@ void main() {
   vec3 ember = vec3(1.0, 0.36, 0.38);
 
   vec3 col = mix(abyss, night, uv.y);
-  vec3 tint = mix(violet, blue, smoothstep(0.45, 1.0, w.x) * 0.6);
+  vec3 tint = mix(violet, blue, smoothstep(0.45, 1.0, w.x) * 0.8);
   tint = mix(tint, ember, smoothstep(0.62, 0.9, w.y) * 0.45);
-  col += tint * curtain * 0.42;
+  col += tint * curtain * 0.58;
 
   // Lens of light under the pointer.
   float lens = exp(-dot(pointer - p, pointer - p) * 18.0) * uPointerOn;

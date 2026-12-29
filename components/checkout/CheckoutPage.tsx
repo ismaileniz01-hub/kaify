@@ -246,7 +246,7 @@ export function CheckoutPage() {
                   >
                     {t(value === "monthly" ? "pricing.monthly" : "pricing.yearly")}
                     {value === "yearly" ? (
-                      <span className={`ml-1.5 text-xs font-semibold text-[#e3fff1]`}>
+                      <span className={`ml-1.5 rounded-full bg-[#7ee9b8] px-2 py-0.5 text-xs font-bold text-[#05230f]`}>
                         {t("pricing.yearly_save", { percent: YEARLY_DISCOUNT_PERCENT })}
                       </span>
                     ) : null}
@@ -280,7 +280,9 @@ export function CheckoutPage() {
                       className={`${styles.perk} flex items-center gap-2.5 text-sm text-zinc-200`}
                       style={{ animationDelay: `${i * 55}ms` }}
                     >
-                      <Check className="h-4 w-4 flex-none text-purple-300" strokeWidth={2.5} aria-hidden />
+                      <span className={styles.perkIcon} aria-hidden>
+                        <Check className="h-3 w-3" strokeWidth={3} />
+                      </span>
                       {t(perkKey)}
                     </li>
                   ))}
