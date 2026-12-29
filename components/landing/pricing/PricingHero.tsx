@@ -4,6 +4,7 @@ import Image from "next/image";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
 import { COACH_ROSTER } from "../coach-roster";
+import { NoAdsBadge } from "../NoAds";
 
 /**
  * Pricing hero: the homepage sky (and its live WebGL aurora), a short promise
@@ -65,6 +66,8 @@ export function PricingHero() {
           </span>
           <span className="pp-team-text">{t("landing.pricing.bullet3")}</span>
         </div>
+
+        <NoAdsBadge className="home-enter" style={{ "--d": "560ms" } as React.CSSProperties} />
 
       </div>
     </section>

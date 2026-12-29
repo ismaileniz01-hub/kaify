@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Crown, Sparkles, X, Zap } from "lucide-react";
+import { Check, Crown, MegaphoneOff, Sparkles, X, Zap } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
 import { PricingBillingToggle } from "./PricingBillingToggle";
@@ -32,6 +32,7 @@ import {
 import {
   ELSEWHERE_COACH,
   ELSEWHERE_PRICE,
+  NO_ADS_PERK,
   PRICING_PLANS,
   formatPrice,
   getChargedAmount,
@@ -409,14 +410,17 @@ export function PricingPage() {
                       </div>
 
                       <ul className="pp-perks">
-                        {plan.perks.map((_, perkIndex) => (
-                          <li key={`${plan.id}-${perkIndex}`}>
-                            <span className="pp-perk-check" aria-hidden>
-                              <Check strokeWidth={3} />
-                            </span>
-                            <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
-                          </li>
-                        ))}
+                        {plan.perks.map((perk, perkIndex) => {
+                          const noAds = perk === NO_ADS_PERK;
+                          return (
+                            <li key={`${plan.id}-${perkIndex}`} className={noAds ? "pp-no-ads" : undefined}>
+                              <span className="pp-perk-check" aria-hidden>
+                                {noAds ? <MegaphoneOff strokeWidth={2.5} /> : <Check strokeWidth={3} />}
+                              </span>
+                              <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
+                            </li>
+                          );
+                        })}
                         {plan.missing.map((_, index) => (
                           <li key={`${plan.id}-missing-${index}`} className="pp-missing">
                             <span className="pp-missing-mark" role="img" aria-label={t("pricing.not_included")}>

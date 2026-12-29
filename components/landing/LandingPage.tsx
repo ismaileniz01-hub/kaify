@@ -19,6 +19,10 @@ const LandingAnalytics = dynamic(
   () => import("./LandingAnalytics").then((m) => m.LandingAnalytics),
   { ssr: true },
 );
+const LandingNoAds = dynamic(
+  () => import("./NoAds").then((m) => m.LandingNoAds),
+  { ssr: true },
+);
 const LandingMoves = dynamic(
   () => import("./LandingMoves").then((m) => m.LandingMoves),
   { ssr: true },
@@ -57,6 +61,7 @@ export function LandingPage() {
         <LandingCoaches />
         <LandingAnalytics />
         <LandingFeatures />
+        <LandingNoAds />
         <LandingMoves />
         <LandingStreak />
         <LandingLeaderboard />

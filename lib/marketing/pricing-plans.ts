@@ -63,6 +63,9 @@ export type PricingPlan = {
   missing: string[];
 };
 
+/** Drawn in green on every card, so it reads as a promise and not as one more row. */
+export const NO_ADS_PERK = "0 ads";
+
 export const PRICING_PLANS: PricingPlan[] = [
   {
     id: "essential",
@@ -73,13 +76,16 @@ export const PRICING_PLANS: PricingPlan[] = [
     accent: "zinc",
     usage: 1,
     perks: [
-      "Alex: workouts that fit your day",
-      "Maya: calories from 2 photos a day",
-      "Leo: 1 body analysis a week",
-      "Kai: the dragon who keeps you going",
-      "110 exercises with moving demos",
+      "Alex: plans with sets, reps and kilos",
+      "110 exercises: 78 gym, 32 home",
+      "Maya: 2 meal photos a day (60 a month)",
+      "4 values a meal: kcal, protein, carbs, fat",
+      "Leo: 1 body analysis a week (52 a year)",
+      "8 muscle groups, scored out of 100",
+      "Kai: 4 levels, the last on day 120",
+      NO_ADS_PERK,
     ],
-    missing: ["Team Chat with all four coaches", "Photos for all three main meals"],
+    missing: ["Weekly Team Chat with four coaches", "3 meal photos a day"],
   },
   {
     id: "pro",
@@ -92,29 +98,35 @@ export const PRICING_PLANS: PricingPlan[] = [
     usage: 2.5,
     perks: [
       "Everything in Essential, and:",
-      "Weekly Team Chat with four coaches",
-      "Training, food and progress in one meeting",
-      "Maya: calories from 3 photos a day",
-      "Leo: 2 body analyses a week",
+      "1 Team Chat a week (52 a year)",
+      "4 coaches look at your week together",
+      "Maya: 3 meal photos a day (90 a month)",
+      "50% more meal photos than Essential",
+      "Leo: 2 body analyses a week (104 a year)",
+      "2x the body analyses of Essential",
+      NO_ADS_PERK,
     ],
-    missing: ["Photos for snacks too", "3 body analyses a week"],
+    missing: ["5 meal photos a day, snacks too", "3 body analyses a week"],
   },
   {
     id: "premium",
     name: "Deluxe",
     priceMonthly: 34.99,
     tagline: "Nothing left out",
-    description: "For people who ask everything and log every bite.",
+    description: "For people who log every single bite.",
     accent: "amber",
     usage: 4,
     perks: [
       "Everything in Pro included:",
-      "Weekly Team Chat with four coaches",
-      "Training, food and progress in one meeting",
-      "Alex: workouts that fit your day",
-      "Maya: calories from 5 photos a day",
-      "Leo: 3 body analyses a week",
-      "Kai: the dragon who keeps you going",
+      "1 Team Chat a week (52 a year)",
+      "4 coaches look at your week together",
+      "Maya: 5 meal photos a day (150 a month)",
+      "2.5x the meal photos of Essential",
+      "Leo: 3 body analyses a week (156 a year)",
+      "3x the body analyses of Essential",
+      "Alex: 110 exercises, 78 gym and 32 home",
+      "Kai: 4 levels, the last on day 120",
+      NO_ADS_PERK,
     ],
     missing: [],
   },

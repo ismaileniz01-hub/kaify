@@ -8,6 +8,7 @@ import { useLang } from "@/lib/lang-context";
 import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
 import { COACH_ROSTER } from "./coach-roster";
 import { requestCoach } from "./coach-events";
+import { NoAdsBadge } from "./NoAds";
 import { StoreBadges } from "./StoreBadges";
 
 /** Alex, Maya and Leo orbit Kai in the hero; Kai holds the centre. */
@@ -67,6 +68,8 @@ export function LandingHero() {
               {t("landing.nav.signup")}
             </Link>
           </div>
+
+          <NoAdsBadge className="home-enter" style={{ "--d": "560ms" } as React.CSSProperties} />
 
           <p className="home-hero-hint home-enter" style={{ "--d": "600ms" } as React.CSSProperties}>
             {t("landing.hero.price_hint", { day, total })}
