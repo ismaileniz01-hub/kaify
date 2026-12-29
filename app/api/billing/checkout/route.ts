@@ -4,13 +4,11 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
-import { checkoutDonePath } from "@/lib/auth/post-auth-redirect";
 import {
   getCreemOneTimeProductId,
   getCreemProductId,
   getCreemTrialProductId,
   isCreemServerConfigured,
-  PLAN_TIER,
 } from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
 import { retryWindowStart } from "@/lib/billing/subscription-state";
@@ -72,7 +70,7 @@ export const POST = defineRoute(
       const order = await createCreemCheckout({
         product_id: oneTimeProduct,
         request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}${checkoutDonePath("premium_max")}`,
+        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
         ...(user.email ? { customer: { email: user.email } } : {}),
         metadata: {
           user_id: user.id,
@@ -101,7 +99,7 @@ export const POST = defineRoute(
       const order = await createCreemCheckout({
         product_id: trialProduct,
         request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}${checkoutDonePath("trial")}`,
+        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
         ...(user.email ? { customer: { email: user.email } } : {}),
         metadata: {
           user_id: user.id,
@@ -156,7 +154,7 @@ export const POST = defineRoute(
     const checkout = await createCreemCheckout({
       product_id: productId,
       request_id: randomUUID(),
-      success_url: `${resolveAppUrl()}${checkoutDonePath(PLAN_TIER[planId])}`,
+      success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
       ...(user.email ? { customer: { email: user.email } } : {}),
       ...(discountCode ? { discount_code: discountCode } : {}),
       metadata: {

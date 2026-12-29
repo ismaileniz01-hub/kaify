@@ -1,20 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-// Its own address: the page rate limit is per IP and the other specs share one.
-test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.15" } });
-
-const PAGES = [
-  "/",
-  "/pricing",
-  "/checkout?plan=pro",
-  "/help",
-  "/trust",
-  "/about",
-  "/privacy",
-  "/terms",
-  "/login",
-  "/signup",
-] as const;
+const PAGES = ["/", "/pricing", "/privacy", "/terms", "/login", "/signup"] as const;
 
 test.describe("public accessibility (no extra axe dependency)", () => {
   for (const path of PAGES) {

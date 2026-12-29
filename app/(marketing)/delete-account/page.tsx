@@ -12,7 +12,11 @@ export const metadata = publicPageMetadata({
 
 export default function DeleteAccountPage() {
   return (
-    <LegalPageShell title="Delete your account" titleKey="legal.delete_account_title">
+    <LegalPageShell
+      title="Delete your account"
+      titleKey="legal.delete_account_title"
+      subtitle="Last updated: August 22, 2026"
+    >
       <DeleteAccountRequestContent />
     </LegalPageShell>
   );

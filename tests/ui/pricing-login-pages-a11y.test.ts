@@ -6,36 +6,32 @@
  * K-130: every product page had the same title, two H1s on library pages,
  *        and some pages had no <main>.
  */
-import { globalCss, marketingCss } from "../helpers/css";
+import { globalCss } from "../helpers/css";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import siteEn from "@/lib/lang/site/en.json";
-import siteTr from "@/lib/lang/site/tr.json";
+import en from "@/lib/lang/en.json";
+import tr from "@/lib/lang/tr.json";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 describe("/pricing accessibility (K-128)", () => {
-  const table = read("components/site/pricing/PlanTable.tsx");
+  const page = read("components/landing/PricingPage.tsx");
 
   it("check / dash icons are images with names", () => {
-    expect(table).toMatch(
-      /<span role="img" aria-label=\{t\(value \? "pricing\.included" : "pricing\.not_included"\)\}>/,
-    );
+    expect(page).toMatch(/className="pricing-check" role="img" aria-label=\{includedLabel\}/);
+    expect(page).toMatch(/className="pricing-dash" role="img" aria-label=\{excludedLabel\}/);
   });
 
   it("the comparison table is a focusable, named region", () => {
-    for (const source of [table, read("components/site/home/Compare.tsx")]) {
-      expect(source).toMatch(/role="region" aria-labelledby="[a-z]+-title" tabIndex=\{0\}/);
-    }
-    expect(marketingCss()).toMatch(/\.site :is\([^)]*\[tabindex="0"\]\):focus-visible \{[^}]*outline: 3px solid/);
+    expect(page).toMatch(/className="pricing-table-wrap"\s+role="region"\s+aria-label=\{t\("pricing\.comparison\.title"\)\}\s+tabIndex=\{0\}/);
+    expect(globalCss()).toMatch(/\.pricing-table-wrap:focus-visible \{/);
   });
 
   it("header and footer navs have distinct names", () => {
-    // The bar and the phone menu hold the same links; only one of them is shown.
-    expect(read("components/site/SiteNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
-    expect(read("components/site/SiteFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
-    for (const dict of [siteEn, siteTr] as Record<string, string>[]) {
+    expect(read("components/landing/LandingNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
+    expect(read("components/landing/LandingFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
+    for (const dict of [en, tr] as Record<string, string>[]) {
       expect(dict["landing.nav.label"]).toBeTruthy();
       expect(dict["landing.footer.nav_label"]).not.toBe(dict["landing.nav.label"]);
     }

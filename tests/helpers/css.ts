@@ -22,10 +22,10 @@ export function globalCss(): string {
   return readCssWithImports("app/globals.css");
 }
 
-/** The stylesheets of the public site, in the order its layout imports them. */
+/** The marketing stylesheets, in the order the marketing layout imports them. */
 export function marketingCss(): string {
   const layout = readFileSync(join(ROOT, "app/(marketing)/layout.tsx"), "utf8");
-  const files = [...layout.matchAll(/^import\s+"\.\.\/(styles\/site\/[^"]+\.css)";/gm)].map((m) => `app/${m[1]}`);
-  if (files.length === 0) throw new Error("the marketing layout imports none of the site stylesheets");
+  const files = [...layout.matchAll(/^import\s+"\.\.\/(styles\/marketing\/[^"]+\.css)";/gm)].map((m) => `app/${m[1]}`);
+  if (files.length === 0) throw new Error("marketing layout imports no marketing stylesheets");
   return files.map((file) => readFileSync(join(ROOT, file), "utf8")).join("\n");
 }

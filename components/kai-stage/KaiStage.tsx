@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import {
   createContext,
   useContext,
@@ -71,10 +70,6 @@ type KaiStageProps = {
   intro?: boolean;
   /** What Kai does once the stage is ready (default: say hello). */
   greeting?: KaiEvent;
-  /** A smaller Kai and no gauges, for a card that needs the height. */
-  small?: boolean;
-  /** The brand mark leads back to the website. */
-  homeLink?: boolean;
   children: ReactNode;
 };
 
@@ -104,8 +99,6 @@ export function KaiStage({
   footer,
   intro = true,
   greeting = "hello",
-  small = false,
-  homeLink = false,
   children,
 }: KaiStageProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -215,17 +208,11 @@ export function KaiStage({
 
   return (
     <KaiContext.Provider value={controls}>
-      <div ref={rootRef} className="kstage" data-small={small || undefined}>
+      <div ref={rootRef} className="kstage">
         <div className="sky" aria-hidden dangerouslySetInnerHTML={html.sky} />
         <div ref={screenRef} className="screen">
           <div className="brand">
-            {homeLink ? (
-              <Link href="/" aria-label="Kaify Ai">
-                <KaifyMark size={13} />
-              </Link>
-            ) : (
-              <KaifyMark size={13} />
-            )}
+            <KaifyMark size={13} />
             {headerRight}
           </div>
           <div className="hud" aria-hidden dangerouslySetInnerHTML={html.hud} />

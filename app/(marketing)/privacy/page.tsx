@@ -1,6 +1,7 @@
 import { LegalPageShell } from "@/components/legal/LegalPageShell";
 import { PrivacyPolicyContent } from "@/components/legal/PrivacyPolicyContent";
 import { PrivacyLocaleRedirect } from "@/components/legal/PrivacyLocaleRedirect";
+import { PRIVACY_VERSION } from "@/lib/legal/constants";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
@@ -14,6 +15,7 @@ export default function PrivacyPage() {
     <LegalPageShell
       title="Privacy Policy"
       titleKey="legal.privacy_policy"
+      subtitle={`Last updated: December 19, 2026 · Version ${PRIVACY_VERSION}`}
     >
       <PrivacyLocaleRedirect />
       <PrivacyPolicyContent />

@@ -24,7 +24,7 @@ export function AuthLoadingFallback({
 
   return (
     <div
-      className="flex min-h-dvh items-center justify-center bg-[#07060b] px-6 text-center"
+      className="landing-site flex min-h-dvh items-center justify-center bg-[var(--ink-0,#07060b)] px-6 text-center"
       role="status"
       aria-live="polite"
     >

@@ -76,7 +76,7 @@ describe("cookie preferences UI (K-081)", () => {
     expect(banner).toMatch(/addEventListener\(OPEN_COOKIE_PREFERENCES_EVENT/);
   });
 
-  it.each(["components/site/SiteFooter.tsx", "components/legal/CookiePolicyContent.tsx"])(
+  it.each(["components/landing/LandingFooter.tsx", "components/legal/CookiePolicyContent.tsx"])(
     "%s offers the preferences button",
     (file) => {
       expect(read(file)).toContain("<CookiePreferencesButton");

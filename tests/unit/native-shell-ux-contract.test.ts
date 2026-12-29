@@ -189,7 +189,7 @@ describe("signup legal gate (source contract)", () => {
   it("blocks the signup wizard until terms are accepted", () => {
     const wizard = source("components/auth/SignupWizard.tsx");
     expect(wizard).toContain("legalAccepted");
-    expect(source("components/auth/signup-wizard-steps.tsx")).toContain("LegalConsentCheckbox");
+    expect(wizard).toContain("LegalConsentCheckbox");
     expect(wizard).toMatch(/legalAccepted/);
   });
 

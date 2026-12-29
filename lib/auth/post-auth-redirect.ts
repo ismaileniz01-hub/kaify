@@ -61,16 +61,6 @@ export const RENEW_PATH = "/pricing?renew=1#renew";
 /** Plan, usage, payments. Open to members whose plan has stopped. */
 export const MEMBERSHIP_PATH = "/membership";
 
-export const CHECKOUT_DONE_PATH = "/checkout/done";
-
-/**
- * Where Creem sends the buyer after paying. The page waits for exactly this
- * plan: a trial member who buys a full plan already has a live one.
- */
-export function checkoutDonePath(tier: SubscriptionTier): string {
-  return `${CHECKOUT_DONE_PATH}?plan=${tier}`;
-}
-
 /** Pages where an unpaid member can pay, so sign-in may lead back there. */
 export function isPurchasePath(path: string): boolean {
   return /^\/(pricing|checkout|membership)(?=$|[/?#])/.test(path);

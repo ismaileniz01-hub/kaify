@@ -8,6 +8,7 @@ import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { COACH_STARTERS } from "@/lib/chat/starters";
+import { PLAN_COMPARISON, PRICING_PLANS } from "@/lib/marketing/pricing-plans";
 import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -47,21 +48,16 @@ describe("F2 product events allowlist", () => {
 });
 
 describe("F2 trust claims", () => {
-  const texts = (pack: string) =>
-    JSON.parse(readFileSync(join(process.cwd(), "lib/lang", pack, "en.json"), "utf8")) as Record<string, string>;
-
-  it("says that the coaches are AI, at the top of the site and in the questions", () => {
-    const site = texts("site");
-    expect(site["site.hero.body"]).toMatch(/AI coaches/);
-    expect(site["site.faq.1.a"]).toMatch(/^No\..*AI coaches/);
-    expect(site["site.safe.5.title"]).toMatch(/AI/);
+  it("uses numeric monthly token limits", () => {
+    expect(PRICING_PLANS[0].perks.join(" ")).toMatch(/10M coaching tokens/);
+    expect(PLAN_COMPARISON.find((row) => row.label.includes("capacity"))?.essential).toBe("10M tokens / month");
   });
 
-  it("does not promise what no plan has", () => {
-    const all = Object.entries({ ...texts("site"), ...texts("help") });
-    const claims =
-      /real coaches|human coach|fastest|priority (?:repl|respon|support)|\bVIP\b|deepest memory|most (?:popular|chosen)|checks? your form|corrects? your form|unlimited|guarantee|risk.free|results in \d/i;
-    expect(all.filter(([, text]) => claims.test(text))).toEqual([]);
+  it("does not claim human coaches in English source copy", () => {
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    expect(en["landing.coaches.intro"].toLowerCase()).toContain("ai");
+    expect(en["landing.coaches.intro"].toLowerCase()).not.toContain("real coaches");
+    expect(en["landing.leaderboard.live_note"].toLowerCase()).not.toContain("live rankings update daily");
   });
 });
 

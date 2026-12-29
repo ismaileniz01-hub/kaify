@@ -1,8 +1,5 @@
 import { test, expect } from "@playwright/test";
 
-// Its own address: the page rate limit is per IP and the other specs share one.
-test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.14" } });
-
 const INDEXABLE = [
   {
     path: "/",
@@ -16,27 +13,6 @@ const INDEXABLE = [
     title: /Pricing/i,
     description: /Essential|Pro|Premium|14\.99/i,
     canonical: "https://kaifyai.org/pricing",
-    jsonLd: false,
-  },
-  {
-    path: "/help",
-    title: /Help/i,
-    description: /coach|plan|account/i,
-    canonical: "https://kaifyai.org/help",
-    jsonLd: false,
-  },
-  {
-    path: "/trust",
-    title: /Safety/i,
-    description: /data/i,
-    canonical: "https://kaifyai.org/trust",
-    jsonLd: false,
-  },
-  {
-    path: "/about",
-    title: /About/i,
-    description: /Kaify/i,
-    canonical: "https://kaifyai.org/about",
     jsonLd: false,
   },
   {
@@ -163,9 +139,6 @@ test.describe("rendered public SEO", () => {
     expect(locs).toEqual([
       "https://kaifyai.org",
       "https://kaifyai.org/pricing",
-      "https://kaifyai.org/help",
-      "https://kaifyai.org/trust",
-      "https://kaifyai.org/about",
       "https://kaifyai.org/privacy",
       "https://kaifyai.org/terms",
       "https://kaifyai.org/refund",

@@ -1,0 +1,436 @@
+/* ===== PRICING PAGE ===== */
+
+.pricing-hero {
+  min-height: auto;
+}
+
+
+.signup-hero {
+  min-height: calc(100dvh - 5rem);
+}
+
+.signup-steps {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.signup-steps__item {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: rgb(113 113 122);
+}
+
+.signup-steps__item--active {
+  border-color: rgba(168, 85, 247, 0.35);
+  color: rgb(228 228 231);
+  background: rgba(124, 58, 237, 0.12);
+}
+
+.signup-steps__item--done {
+  border-color: rgba(16, 185, 129, 0.3);
+  color: rgb(110 231 183);
+}
+
+.signup-steps__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.signup-steps__item--active .signup-steps__dot {
+  background: rgba(168, 85, 247, 0.35);
+  color: white;
+}
+
+.signup-steps__item--done .signup-steps__dot {
+  background: rgba(16, 185, 129, 0.25);
+  color: rgb(110 231 183);
+}
+
+.signup-card {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(8, 4, 16, 0.85) 100%
+  );
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.signup-card__header {
+  padding: 1.5rem 1.5rem 0;
+}
+
+.signup-card__body {
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+
+.signup-card__footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1rem 1.5rem;
+  text-align: center;
+  font-size: 0.8rem;
+  color: rgb(113 113 122);
+}
+
+.signup-card__link {
+  font-weight: 600;
+  color: rgb(192 132 252);
+}
+
+.signup-card__link:hover {
+  color: white;
+}
+
+.signup-field-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgb(113 113 122);
+}
+
+.signup-field-input {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  color: white;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.signup-field-input::placeholder {
+  color: rgb(82 82 91);
+}
+
+.signup-field-input:focus {
+  border-color: rgba(168, 85, 247, 0.45);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+/* Signup wizard — step-by-step flow */
+.signup-wizard-progress-sticky {
+  position: sticky;
+  top: max(4.5rem, env(safe-area-inset-top, 0px) + 3.25rem);
+  z-index: 30;
+  margin-inline: -0.25rem;
+  padding: 0.65rem 0.25rem 0.5rem;
+  border-radius: 1rem;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 4, 16, 0.92) 0%,
+    rgba(8, 4, 16, 0.78) 70%,
+    rgba(8, 4, 16, 0) 100%
+  );
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.signup-wizard-progress {
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.signup-wizard-progress__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #7c3aed, #a855f7, #c084fc);
+  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+}
+
+.signup-wizard-card {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(12, 6, 24, 0.92) 55%,
+    rgba(8, 4, 16, 0.98) 100%
+  );
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  padding: 1.75rem 1.5rem 1.5rem;
+  backdrop-filter: blur(12px);
+}
+
+.signup-wizard-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.signup-wizard-step-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: rgba(192, 132, 252, 0.75);
+}
+
+.signup-wizard-title {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: white;
+}
+
+.signup-wizard-subtitle {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgb(161 161 170);
+}
+
+.signup-wizard-track {
+  position: relative;
+  min-height: 11rem;
+  overflow: hidden;
+}
+
+.signup-wizard-panel {
+  animation: signup-wizard-in 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.signup-wizard-panel--back {
+  animation-name: signup-wizard-in-back;
+}
+
+@keyframes signup-wizard-in {
+  from {
+    opacity: 0;
+    transform: translateX(32px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes signup-wizard-in-back {
+  from {
+    opacity: 0;
+    transform: translateX(-32px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.signup-wizard-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.signup-wizard-input-wrap:focus-within {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(124, 58, 237, 0.1);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.signup-wizard-input-icon {
+  position: absolute;
+  left: 1rem;
+  height: 1.15rem;
+  width: 1.15rem;
+  color: rgba(192, 132, 252, 0.8);
+  pointer-events: none;
+}
+
+.signup-wizard-input {
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.9rem 1rem 0.9rem 2.75rem;
+  font-size: 1rem;
+  color: white;
+  outline: none;
+}
+
+.signup-wizard-input--lg {
+  font-size: 1.15rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.signup-wizard-input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.signup-wizard-input::placeholder {
+  color: rgb(113 113 122);
+}
+
+.signup-wizard-field {
+  width: 100%;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.9rem 1rem;
+  font-size: 1rem;
+  color: white;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.signup-wizard-field--center {
+  text-align: center;
+}
+
+.signup-wizard-field:focus {
+  border-color: rgba(168, 85, 247, 0.5);
+  background: rgba(124, 58, 237, 0.1);
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+}
+
+.signup-wizard-field::placeholder {
+  color: rgb(113 113 122);
+}
+
+.signup-unit-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  padding: 0.25rem;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.signup-unit-toggle__btn {
+  border-radius: 0.65rem;
+  border: none;
+  background: transparent;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgb(161 161 170);
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.signup-unit-toggle__btn--active {
+  background: rgba(124, 58, 237, 0.22);
+  color: white;
+  box-shadow: 0 0 16px rgba(124, 58, 237, 0.2);
+}
+
+.signup-wizard-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+}
+
+.signup-wizard-option {
+  border-radius: 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.75rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgb(212 212 216);
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease,
+    transform 0.15s ease,
+    color 0.2s ease;
+}
+
+.signup-wizard-option:hover {
+  border-color: rgba(168, 85, 247, 0.3);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.signup-wizard-option--active {
+  border-color: rgba(168, 85, 247, 0.55);
+  background: rgba(124, 58, 237, 0.18);
+  color: white;
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.2);
+}
+
+.signup-wizard-option--row {
+  grid-column: 1 / -1;
+  text-align: left;
+  padding: 0.85rem 1rem;
+}
+
+.signup-wizard-option--tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 6.5rem;
+  padding: 1rem;
+}
+
+.signup-wizard-option--natural.signup-wizard-option--active {
+  border-color: rgba(16, 185, 129, 0.5);
+  background: rgba(16, 185, 129, 0.12);
+  color: rgb(110 231 183);
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.15);
+}
+
+.signup-wizard-option--enhanced.signup-wizard-option--active {
+  border-color: rgba(245, 158, 11, 0.5);
+  background: rgba(245, 158, 11, 0.12);
+  color: rgb(252 211 77);
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.15);
+}
+
+.signup-wizard-back {
+  width: fit-content;
+}
+
+@media (min-width: 640px) {
+  .signup-wizard-card {
+    padding: 2rem 2rem 1.75rem;
+  }
+
+  .signup-wizard-title {
+    font-size: 1.65rem;
+  }
+}

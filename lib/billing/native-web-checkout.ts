@@ -1,5 +1,4 @@
 import { CANONICAL_APP_URL, NATIVE_URL_SCHEME } from "@/lib/app-url";
-import { isPurchasePath } from "@/lib/auth/post-auth-redirect";
 import { isNativePlatform } from "@/lib/native/platform";
 import type { PlanId } from "@/lib/marketing/pricing-plans";
 
@@ -36,17 +35,13 @@ export function parseCheckoutPlanParam(
   return null;
 }
 
-/**
- * Full navigation so httpOnly auth cookies are sent on the pricing document.
- * `next`: the checkout of a plan picked before signing up, so nobody has to
- * choose twice. Anything that is not a purchase page is ignored.
- */
-export async function redirectToWebCheckoutAfterSignup(next?: string): Promise<void> {
+/** Full navigation so httpOnly auth cookies are sent on the pricing document. */
+export async function redirectToWebCheckoutAfterSignup(): Promise<void> {
   if (typeof window === "undefined") return;
   if (await isNativePlatform()) {
     // Store builds must not open website checkout from the installed app.
     window.location.assign("/login");
     return;
   }
-  window.location.assign(next && isPurchasePath(next) ? next : POST_SIGNUP_CHECKOUT_PATH);
+  window.location.assign(POST_SIGNUP_CHECKOUT_PATH);
 }

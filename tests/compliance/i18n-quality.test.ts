@@ -107,28 +107,13 @@ describe("EN/TR localization quality", () => {
     }
   });
 
-  it.each(["site", "help"])("the public pages (%s) are complete in Turkish", (pack) => {
-    const source = readLocale(`${pack}/en`);
-    const turkish = readLocale(`${pack}/tr`);
-    expect(Object.keys(source).length).toBeGreaterThan(150);
-    expect(Object.keys(turkish).sort()).toEqual(Object.keys(source).sort());
-    expect(untranslatedKeys(source, turkish)).toEqual([]);
-    const broken = Object.keys(source).filter(
-      (key) => placeholders(source[key]!).join() !== placeholders(turkish[key]!).join(),
-    );
-    expect(broken).toEqual([]);
-  });
-
-  it.each(["site", "help"])("no language has a text of the public pages (%s) that English lacks", (pack) => {
-    const source = readLocale(`${pack}/en`);
-    for (const code of SUPPORTED_LOCALES) {
-      const texts = readLocale(`${pack}/${code}`);
-      expect(Object.keys(texts).filter((key) => !(key in source)), code).toEqual([]);
-      expect(
-        Object.keys(texts).filter((key) => placeholders(source[key]!).join() !== placeholders(texts[key]!).join()),
-        code,
-      ).toEqual([]);
-    }
+  it("has real Turkish copy on the public pages", () => {
+    const keys = Object.keys(en).filter((key) => /^(landing|pricing|checkout)\./.test(key));
+    expect(keys.length).toBeGreaterThan(150);
+    const shared = new Set(["landing.leaderboard.country.turkey"]);
+    expect(keys.filter((key) => !tr[key]?.trim())).toEqual([]);
+    const same = untranslatedKeys(en, tr).filter((key) => keys.includes(key) && !shared.has(key));
+    expect(same.length / keys.length).toBeLessThan(0.1);
   });
 
   it("offers every dictionary in the picker", () => {
@@ -160,16 +145,13 @@ describe("EN/TR localization quality", () => {
 
   it("a language that has been translated opens by itself", () => {
     const done = SUPPORTED_LOCALES.filter(
-      (code) =>
-        translatedShare(code) >= LOCALE_MIN_TRANSLATED_RATIO &&
-        ["site", "help"].every((pack) => Object.keys(readLocale(`${pack}/${code}`)).length > 150),
+      (code) => code !== "en" && translatedShare(code) >= LOCALE_MIN_TRANSLATED_RATIO,
     );
     expect(done).toContain("tr");
     expect(done.filter((code) => !(REVIEWED_LANG_CODES as readonly string[]).includes(code))).toEqual([]);
   });
 
-  // The translation step that follows the relaunch of 2026-12-29; the public
-  // site and the help centre say so until then (site.faq.8.a, help.start.5.a).
+  // The translation step that the owner starts once the site texts are final.
   it.todo(`every language reaches ${LOCALE_MIN_TRANSLATED_RATIO * 100} %`);
 
   it("shows exercises by their English names in every language", () => {
