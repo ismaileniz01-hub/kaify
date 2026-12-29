@@ -6,7 +6,7 @@
  * Portrait, 780 × 1688 px, .webp, in public/marketing/app/. English in every
  * language (owner, 2026-12-29).
  */
-export type AppScreenId = "home" | "maya" | "leo" | "alex" | "week" | "team";
+export type AppScreenId = "home" | "maya" | "leo" | "alex" | "week";
 
 export const APP_SCREEN_SIZE = { width: 780, height: 1688 } as const;
 

@@ -523,24 +523,6 @@
   margin-bottom: 0.75rem;
 }
 
-.pp-once {
-  margin-top: 1.5rem;
-  text-align: center;
-  font-size: 0.9rem;
-}
-
-.pp-once a {
-  display: inline-block;
-  padding: 0.6rem 0;
-  color: var(--k-mist);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-
-.pp-once a:hover {
-  color: #fff;
-}
-
 /* ---- Finale ---- */
 .pp-final-stores {
   margin-top: 1.5rem;

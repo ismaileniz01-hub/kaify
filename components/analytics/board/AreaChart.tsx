@@ -5,6 +5,7 @@ import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { hapticSelection } from "@/lib/native/haptics";
 import type { RangePoint } from "@/lib/analytics/range-view";
+import { smoothPath } from "@/lib/analytics/smooth-path";
 
 const W = 340;
 const H = 232;
@@ -12,25 +13,6 @@ const LEFT = 34;
 const RIGHT = 14;
 const TOP = 40;
 const BASE = H - 30;
-
-/** A smooth line through the points (Catmull-Rom turned into cubic Béziers). */
-function smoothPath(pts: { x: number; y: number }[]): string {
-  if (pts.length === 0) return "";
-  if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
-  let d = `M ${pts[0].x} ${pts[0].y}`;
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i];
-    const p1 = pts[i];
-    const p2 = pts[i + 1];
-    const p3 = pts[i + 2] ?? p2;
-    const c1x = p1.x + (p2.x - p0.x) / 6;
-    const c1y = p1.y + (p2.y - p0.y) / 6;
-    const c2x = p2.x - (p3.x - p1.x) / 6;
-    const c2y = p2.y - (p3.y - p1.y) / 6;
-    d += ` C ${c1x} ${c1y} ${c2x} ${c2y} ${p2.x} ${p2.y}`;
-  }
-  return d;
-}
 
 /** The scale's step and top: 500s up to 3,000, then 1,000s. */
 function scale(max: number): { step: number; ceiling: number } {

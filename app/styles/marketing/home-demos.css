@@ -85,69 +85,6 @@
   }
 }
 
-/* ---- Team Chat ---- */
-.home-team-grid {
-  display: grid;
-  gap: clamp(2.5rem, 2rem + 3vw, 5rem);
-  align-items: center;
-}
-
-@media (min-width: 960px) {
-  .home-team-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  }
-}
-
-.home-team::before {
-  content: "";
-  position: absolute;
-  inset: 10% 0 0 40%;
-  pointer-events: none;
-  background: radial-gradient(ellipse 50% 50% at 60% 50%, rgba(180, 140, 255, 0.16), transparent 70%);
-}
-
-.home-team-list {
-  display: grid;
-  gap: 0.8rem;
-  margin: 1.75rem 0 0;
-  padding: 0;
-  list-style: none;
-  color: var(--k-ink);
-}
-
-.home-team-list li {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.home-team-list svg {
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  padding: 0.3rem;
-  border-radius: 50%;
-  color: #9af3ca;
-  background: rgba(61, 220, 151, 0.15);
-}
-
-.home-team-plans {
-  display: inline-block;
-  margin-top: 1.5rem;
-  font-size: 0.95rem;
-  color: #cdb8ff;
-}
-
-.home-team-phone {
-  display: flex;
-  justify-content: center;
-}
-
-.home-team-phone .home-phone {
-  width: min(70vw, 17.5rem);
-  opacity: 1;
-}
-
 /* ---- Exercise clips ---- */
 .home-moves-wall {
   display: grid;

@@ -53,7 +53,10 @@ export function getCreemTrialProductId(): string | undefined {
   return process.env.CREEM_PRODUCT_TRIAL?.trim() || undefined;
 }
 
-/** The lifetime Premium product (one order, never renews), if configured. */
+/**
+ * The lifetime product. Not sold any more (2026-12-29); the webhook still needs
+ * its id to honour and refund orders that were already paid.
+ */
 export function getCreemOneTimeProductId(): string | undefined {
   return process.env.CREEM_PRODUCT_ONE_TIME?.trim() || undefined;
 }

@@ -1,11 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
+import { Pause, Play } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
 import { COACH_ROSTER } from "./coach-roster";
 import { announceCoach, onCoachRequest } from "./coach-events";
+import { useOnScreen } from "./use-on-screen";
 
 type CoachKey = "landing.coaches.alex.role";
 const key = (id: string, field: string) => `landing.coaches.${id}.${field}` as CoachKey;
@@ -19,9 +21,8 @@ const LETTERS = [
   { text: "Y", coach: 3 },
 ] as const;
 
-/** One look along the line when the section arrives: each coach lights up in turn. */
-const SWEEP_START_MS = 500;
-const SWEEP_STEP_MS = 650;
+/** The whole team is seen first, then the coaches take turns. */
+const LINE_UP_MS = 1500;
 
 /** Where a coach stands: in the line, picked, beside the picked one, or away. */
 function placeOf(index: number, picked: number | null, count: number) {
@@ -33,63 +34,37 @@ function placeOf(index: number, picked: number | null, count: number) {
 }
 
 /**
- * The four coaches stand in a line. A tap sends one to the left, with the name
- * behind it, and opens what that coach does on the right.
+ * The four coaches stand in a line. Then each takes a turn by itself: the coach
+ * goes to the left, with the name behind it, and what that coach does opens on
+ * the right. The turn lasts as long as the ring around the coach's face takes
+ * to close (CSS), so it waits while the section is off screen or paused.
  */
 export function LandingCoaches() {
   const { t } = useLang();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const touched = useRef(false);
+  const { ref: stageRef, state } = useOnScreen<HTMLDivElement>(0.45);
   const [picked, setPicked] = useState<number | null>(null);
-  const [lit, setLit] = useState<number | null>(null);
-  const shown = picked ?? lit;
-  const color = shown === null ? "#b48cff" : COACH_ROSTER[shown].color;
-
-  const pick = useCallback((index: number | null) => {
-    touched.current = true;
-    setLit(null);
-    setPicked(index);
-  }, []);
+  const [paused, setPaused] = useState(false);
+  const color = picked === null ? "#b48cff" : COACH_ROSTER[picked].color;
+  const next = useCallback(() => setPicked((now) => ((now ?? -1) + 1) % COACH_ROSTER.length), []);
 
   useEffect(() => {
-    if (shown !== null) announceCoach(shown, COACH_ROSTER[shown].color);
-  }, [shown]);
+    if (picked !== null) announceCoach(picked, COACH_ROSTER[picked].color);
+  }, [picked]);
 
   // A tap on a hero chip opens that coach here.
-  useEffect(() => onCoachRequest(pick), [pick]);
+  useEffect(() => onCoachRequest(setPicked), []);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-    const timers: number[] = [];
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        observer.disconnect();
-        for (let i = 0; i <= COACH_ROSTER.length; i += 1) {
-          timers.push(
-            window.setTimeout(
-              () => {
-                if (!touched.current) setLit(i < COACH_ROSTER.length ? i : null);
-              },
-              SWEEP_START_MS + i * SWEEP_STEP_MS,
-            ),
-          );
-        }
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(stage);
-    return () => {
-      observer.disconnect();
-      timers.forEach((timer) => window.clearTimeout(timer));
-    };
-  }, []);
-
-  const light = (index: number | null) => {
-    touched.current = true;
-    setLit(index);
-  };
+    if (picked !== null) return;
+    // Without motion nobody takes turns: the first coach is open, the faces change it.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPicked(0);
+      return;
+    }
+    if (state !== "play") return;
+    const timer = window.setTimeout(next, LINE_UP_MS);
+    return () => window.clearTimeout(timer);
+  }, [state, picked, next]);
 
   return (
     <section
@@ -97,9 +72,6 @@ export function LandingCoaches() {
       className="home-section home-coaches"
       aria-labelledby="home-coaches-title"
       style={{ "--coach": color } as React.CSSProperties}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") pick(null);
-      }}
     >
       <div className="home-coaches-ambient" aria-hidden />
       <div className="landing-container">
@@ -113,12 +85,11 @@ export function LandingCoaches() {
         </header>
 
         <div className="home-cast" data-open={picked !== null}>
-          <div ref={stageRef} className="home-cast-stage" data-lit={lit !== null}>
+          <div ref={stageRef} className="home-cast-stage">
             <p className="home-cast-word home-cast-word--team" aria-hidden>
               {LETTERS.map((letter) => (
                 <span
                   key={letter.text}
-                  data-on={lit === letter.coach}
                   style={{ "--c": COACH_ROSTER[letter.coach].color } as React.CSSProperties}
                 >
                   {letter.text}
@@ -143,17 +114,10 @@ export function LandingCoaches() {
                 type="button"
                 className="home-cast-coach"
                 data-place={placeOf(i, picked, COACH_ROSTER.length)}
-                data-on={i === lit}
                 aria-pressed={i === picked}
                 aria-controls={`home-cast-${coach.id}`}
                 style={{ "--c": coach.color, "--slot": i } as React.CSSProperties}
-                onPointerEnter={(event) => {
-                  if (event.pointerType === "mouse" && picked === null) light(i);
-                }}
-                onPointerLeave={(event) => {
-                  if (event.pointerType === "mouse") light(null);
-                }}
-                onClick={() => pick(i === picked ? null : i)}
+                onClick={() => setPicked(i)}
               >
                 <Image
                   src={publicAssetUrl(coach.figure)}
@@ -173,15 +137,14 @@ export function LandingCoaches() {
             ))}
           </div>
 
-          {picked === null ? <p className="home-cast-hint">{t("landing.coaches.pick")}</p> : null}
-
           <div className="home-cast-info">
+            <div className="home-cast-panels">
             {COACH_ROSTER.map((coach, i) => (
               <div
                 key={coach.id}
                 id={`home-cast-${coach.id}`}
                 className="home-cast-panel"
-                hidden={i !== picked}
+                data-on={i === picked}
                 style={{ "--c": coach.color } as React.CSSProperties}
               >
                 <div className="home-cast-head">
@@ -200,9 +163,9 @@ export function LandingCoaches() {
                 </div>
               </div>
             ))}
+            </div>
 
-            {picked !== null ? (
-              <div className="home-cast-switch">
+            <div className="home-cast-switch" data-running={state === "play" && !paused}>
                 {COACH_ROSTER.map((coach, i) => (
                   <button
                     key={coach.id}
@@ -211,7 +174,7 @@ export function LandingCoaches() {
                     aria-label={coach.name}
                     aria-pressed={i === picked}
                     style={{ "--coach": coach.color } as React.CSSProperties}
-                    onClick={() => pick(i)}
+                    onClick={() => setPicked(i)}
                   >
                     <span className="home-face">
                       <Image
@@ -223,13 +186,24 @@ export function LandingCoaches() {
                         style={{ objectPosition: coach.facePosition }}
                       />
                     </span>
+                    {i === picked ? (
+                      <svg className="home-cast-ring" viewBox="0 0 40 40" aria-hidden>
+                        <circle cx="20" cy="20" r="18.5" pathLength={1} onAnimationEnd={next} />
+                      </svg>
+                    ) : null}
                   </button>
                 ))}
-                <button type="button" className="home-cast-all" onClick={() => pick(null)}>
-                  {t("landing.coaches.all")}
-                </button>
+                {state === "still" ? null : (
+                  <button
+                    type="button"
+                    className="home-cast-pause"
+                    aria-label={t(paused ? "landing.coaches.play" : "landing.coaches.pause")}
+                    onClick={() => setPaused(!paused)}
+                  >
+                    {paused ? <Play className="h-4 w-4" aria-hidden /> : <Pause className="h-4 w-4" aria-hidden />}
+                  </button>
+                )}
               </div>
-            ) : null}
           </div>
         </div>
       </div>

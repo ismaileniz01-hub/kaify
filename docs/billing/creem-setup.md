@@ -54,6 +54,8 @@ deployed (deploy the code first, then run the migrations).
 | `CREEM_PRODUCT_PRO_YEARLY` | Kaify Ai Pro (Yearly, 20% off) | $239.90 / year | `prod_4xqyEIcFmP9iDQbke0goS3` |
 | `CREEM_PRODUCT_PREMIUM_MAX_YEARLY` | Kaify Ai Premium (Yearly, 20% off) | $335.90 / year | `prod_6cm8c8AcwC9fjwWGQPqOVx` |
 
-The monthly products and the lifetime product are unchanged. Once the new
+The monthly products are unchanged. The lifetime product is no longer sold
+(2026-12-29): archive it in Creem, but keep `CREEM_PRODUCT_ONE_TIME` set so
+earlier orders keep their access and can be refunded. Once the new
 ids are live, the old yearly products (12 months for the price of 11) can be
 archived in Creem.

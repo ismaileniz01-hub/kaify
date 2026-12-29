@@ -54,17 +54,6 @@ export async function startCreemCheckout(input: {
   window.location.assign(url);
 }
 
-/** The same, for the one-time order offered beside the plans. */
-export async function startCreemOneTimeCheckout(): Promise<void> {
-  await recordCheckoutTermsConsent();
-  const { url } = await apiPost<{ url: string }>("/api/billing/checkout", {
-    planId: "one_time",
-    withdrawalConsent: true,
-  });
-  if (!url.startsWith("https://")) throw new Error("invalid_checkout_url");
-  window.location.assign(url);
-}
-
 /** The paid 3-day trial: one $1.99 card order, once per account. */
 export async function startCreemTrialCheckout(): Promise<void> {
   await recordCheckoutTermsConsent();

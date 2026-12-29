@@ -488,11 +488,90 @@
 }
 
 .home-rank-row {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.8rem 1rem;
-  border-top: 1px solid var(--k-line);
+  /* Rows trade places, so they are all the same height. */
+  height: 4.5rem;
+  padding: 0 1rem;
+  border-radius: 1rem;
+  transform: translateY(calc(var(--move) * 100%));
+}
+
+.home-rank-row[data-gain="true"] {
+  z-index: 1;
+}
+
+.home-rank-bar {
+  display: block;
+  height: 0.35rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.home-rank-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #ff8a3d, var(--medal, #b48cff));
+  transform: scaleX(var(--share));
+  transform-origin: 0 50%;
+}
+
+[dir="rtl"] .home-rank-bar span {
+  transform-origin: 100% 50%;
+}
+
+.home-rank-gain {
+  position: absolute;
+  bottom: 100%;
+  inset-inline-end: 0.7rem;
+  font-size: 0.85rem;
+  color: #7ee9b8;
+}
+
+/* ---- The race: rows arrive one by one, then overtake each other ---- */
+.home-rank-list[data-state="wait"] .home-rank-row {
+  opacity: 0;
+  translate: 0 24px;
+}
+
+.home-rank-list[data-state="play"] .home-rank-row {
+  transition:
+    transform 0.8s cubic-bezier(0.3, 1.25, 0.4, 1),
+    opacity 0.5s ease-out calc(var(--i) * 0.12s),
+    translate 0.6s var(--ease-out) calc(var(--i) * 0.12s),
+    background-color 0.5s ease-out;
+}
+
+.home-rank-list[data-state="play"] .home-rank-row[data-gain="true"] {
+  background-color: #2b1c4d;
+}
+
+.home-rank-list[data-state="play"] .home-rank-bar span {
+  transition: transform 0.8s var(--ease-out);
+}
+
+.home-rank-list[data-state="play"] .home-rank-gain {
+  animation: home-rank-gain 1.3s ease-out both;
+}
+
+@keyframes home-rank-gain {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  25%,
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
 }
 
 .home-rank-badge {
@@ -545,6 +624,7 @@
 }
 
 .home-rank-streak {
+  position: relative;
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;

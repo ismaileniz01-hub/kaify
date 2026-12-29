@@ -49,11 +49,6 @@ export function LandingHero() {
               <span className="home-line-inner" style={{ "--d": "170ms" } as React.CSSProperties}>
                 {t("landing.hero.title_accent")}
               </span>
-            </span>{" "}
-            <span className="home-line">
-              <span className="home-line-inner" style={{ "--d": "240ms" } as React.CSSProperties}>
-                {t("landing.hero.title_line3")}
-              </span>
             </span>
           </h1>
 

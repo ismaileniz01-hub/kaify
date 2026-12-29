@@ -32,7 +32,6 @@ import {
 import {
   ELSEWHERE_COACH,
   ELSEWHERE_PRICE,
-  ONE_TIME_PRICE_EUR,
   PRICING_PLANS,
   formatPrice,
   getChargedAmount,
@@ -205,38 +204,8 @@ function PlanCheckoutButton({
 }
 
 /**
- * A small link to the one-time payment, on the web only: payments inside the
- * phone app go through the stores.
- */
-function OneTimeOfferLink() {
-  const { t, lang } = useLang();
-  const [web, setWeb] = useState(false);
-  useEffect(() => {
-    let cancelled = false;
-    void import("@/lib/billing/native-web-checkout").then(async ({ isWebCheckoutContext }) => {
-      const ok = await isWebCheckoutContext();
-      if (!cancelled) setWeb(ok);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-  if (!web) return null;
-  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(
-    ONE_TIME_PRICE_EUR,
-  );
-  return (
-    <p className="pp-once">
-      <Link href="/checkout/one-time">
-        {t("pricing.one_time.button", { price })}
-      </Link>
-    </p>
-  );
-}
-
-/**
  * The paid 3-day trial ($1.99 by card, lower limits, never renews). Web only,
- * like the lifetime order: the store apps sell through in-app purchase.
+ * because the store apps sell through in-app purchase.
  * Hidden for members who already have a plan or the trial.
  */
 function TrialOfferCard({ hidden }: { hidden: boolean }) {
@@ -485,8 +454,6 @@ export function PricingPage() {
             </div>
 
             <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
-
-            <OneTimeOfferLink />
 
             <div className="pp-legal" data-reveal>
               <p>{t("pricing.legal_disclosure")}</p>

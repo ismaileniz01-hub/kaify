@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const apiPost = vi.fn();
 vi.mock("@/lib/api/client", () => ({ apiPost: (...args: unknown[]) => apiPost(...args) }));
 
-import { startCreemCheckout, startCreemOneTimeCheckout } from "@/lib/billing/creem-checkout-client";
+import { startCreemCheckout, startCreemTrialCheckout } from "@/lib/billing/creem-checkout-client";
 import { CONSENT_TYPES, PRIVACY_VERSION, TERMS_VERSION } from "@/lib/legal/constants";
 
 describe("startCreemCheckout", () => {
@@ -49,7 +49,7 @@ describe("startCreemCheckout", () => {
   });
 });
 
-describe("startCreemOneTimeCheckout", () => {
+describe("startCreemTrialCheckout", () => {
   const assign = vi.fn();
 
   beforeEach(() => {
@@ -63,15 +63,15 @@ describe("startCreemOneTimeCheckout", () => {
     vi.unstubAllGlobals();
   });
 
-  it("records consent, then asks for the one-time order with the withdrawal acknowledgement", async () => {
+  it("records consent, then asks for the trial with the withdrawal acknowledgement", async () => {
     apiPost.mockImplementation(async (path: string) =>
-      path === "/api/billing/checkout" ? { url: "https://checkout.creem.io/once" } : { recorded: true },
+      path === "/api/billing/checkout" ? { url: "https://checkout.creem.io/trial" } : { recorded: true },
     );
 
-    await startCreemOneTimeCheckout();
+    await startCreemTrialCheckout();
 
     expect(apiPost.mock.calls.map((c) => c[0])).toEqual(["/api/consent", "/api/billing/checkout"]);
-    expect(apiPost.mock.calls[1][1]).toEqual({ planId: "one_time", withdrawalConsent: true });
-    expect(assign).toHaveBeenCalledWith("https://checkout.creem.io/once");
+    expect(apiPost.mock.calls[1][1]).toEqual({ planId: "trial", withdrawalConsent: true });
+    expect(assign).toHaveBeenCalledWith("https://checkout.creem.io/trial");
   });
 });

@@ -12,7 +12,7 @@ export function AppPhone({ screen, main = false }: { screen: AppScreenId; main?:
       <span className="home-phone-glare" aria-hidden />
       <Image
         src={appScreenSrc(screen)}
-        alt={t(screen === "team" ? "landing.team.alt" : `landing.screens.${screen}_alt`)}
+        alt={t(`landing.screens.${screen}_alt`)}
         width={APP_SCREEN_SIZE.width}
         height={APP_SCREEN_SIZE.height}
         sizes="(min-width: 1024px) 18rem, 60vw"

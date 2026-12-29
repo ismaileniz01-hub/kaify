@@ -8,7 +8,7 @@ import { KaifyMark } from "@/components/brand/KaifyMark";
 import { useLang } from "@/lib/lang-context";
 import styles from "./checkout.module.css";
 
-/** The checkout page's look around a single order (the trial, the lifetime plan). */
+/** The checkout page's look around a single order (the trial). */
 export function SingleOrderFrame({ kai, children }: { kai: string; children: ReactNode }) {
   const { t } = useLang();
   return (

@@ -24,6 +24,7 @@ type Mood = { color: string; level?: number };
 const MOODS: Record<string, Mood> = {
   about: { color: "#b48cff", level: 2 },
   coaches: { color: "#b48cff", level: 2 },
+  analytics: { color: "#9d7bff", level: 2 },
   features: { color: "#7cc4ff", level: 2 },
   streak: { color: "#ff8a3d" },
   leaderboard: { color: "#ffc861", level: 4 },

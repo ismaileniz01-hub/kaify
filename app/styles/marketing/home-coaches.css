@@ -1,6 +1,6 @@
 /* ===== HOME · COACHES =====
- * The four coaches stand in a line in front of the name. A tap sends one to
- * the left, its own name appears behind it and what it does opens beside it.
+ * The four coaches stand in a line in front of the name. Then they take turns:
+ * one goes to the left, its own name appears behind it and what it does opens beside it.
  * The room's light takes the colour of the coach.
  */
 
@@ -60,15 +60,6 @@
 .home-cast-word--team span {
   color: var(--c);
   opacity: 0.42;
-  transition: opacity 0.3s ease-out;
-}
-
-.home-cast-stage[data-lit="true"] .home-cast-word--team span {
-  opacity: 0.14;
-}
-
-.home-cast-stage[data-lit="true"] .home-cast-word--team span[data-on="true"] {
-  opacity: 1;
 }
 
 .home-cast[data-open="true"] .home-cast-word--team {
@@ -80,7 +71,7 @@
   bottom: calc(var(--w) * 0.78);
   left: 27cqw;
   color: var(--c);
-  font-size: 22cqw;
+  font-size: 19cqw;
   opacity: 0;
   transform: translateX(-50%) translateY(14%);
 }
@@ -124,16 +115,6 @@
   height: auto;
   /* The drawings end at the hip, so they fade out there. */
   mask-image: linear-gradient(180deg, #000 66%, transparent 97%);
-}
-
-.home-cast-stage[data-lit="true"] .home-cast-coach[data-place="line"] {
-  opacity: 0.35;
-}
-
-.home-cast-stage[data-lit="true"] .home-cast-coach[data-on="true"] {
-  --s: 1.06;
-  z-index: 3;
-  opacity: 1;
 }
 
 .home-cast-coach[data-place="picked"] {
@@ -209,16 +190,25 @@
   opacity: 0;
 }
 
-.home-cast-hint {
-  margin-top: 1.25rem;
-  text-align: center;
-  font-size: 0.95rem;
-  color: var(--k-mist);
+/* ---- What the picked coach does ---- */
+/* All four share one cell, so the page never changes height when the turn changes. */
+.home-cast-panels {
+  display: grid;
+  align-items: start;
 }
 
-/* ---- What the picked coach does ---- */
 .home-cast-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.home-cast-panel[data-on="true"] {
+  visibility: visible;
   animation: home-cast-in 0.55s var(--ease-out) 0.18s both;
+}
+
+.home-cast[data-open="false"] .home-cast-info {
+  visibility: hidden;
 }
 
 @keyframes home-cast-in {
@@ -260,39 +250,77 @@
   box-shadow: 0 0 0 1px var(--k-line-strong);
 }
 
-.home-cast-all {
-  min-height: 2.75rem;
-  margin-inline-start: auto;
-  padding: 0 1.1rem;
+.home-cast-face {
+  position: relative;
+}
+
+/* The ring closes while the coach's turn lasts; when it is full, the next one comes. */
+.home-cast-ring {
+  position: absolute;
+  inset: -0.12rem;
+  width: calc(100% + 0.24rem);
+  height: calc(100% + 0.24rem);
+  transform: rotate(-90deg);
+}
+
+.home-cast-ring circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-cast-ring circle {
+    animation: home-cast-turn 7s linear both;
+  }
+
+  .home-cast-switch[data-running="false"] .home-cast-ring circle {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes home-cast-turn {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.home-cast-pause {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: 0.4rem;
   border: 1px solid var(--k-line-strong);
-  border-radius: 9999px;
+  border-radius: 50%;
   background: rgba(255, 255, 255, 0.03);
-  font-size: 0.88rem;
-  font-weight: 600;
   color: var(--k-ink);
   cursor: pointer;
 }
 
-.home-cast-all:hover {
+.home-cast-pause:hover {
   border-color: var(--coach);
 }
 
 .home-cast-face:focus-visible,
-.home-cast-all:focus-visible {
+.home-cast-pause:focus-visible {
   outline: 2px solid var(--coach);
-  outline-offset: 2px;
+  outline-offset: 4px;
 }
 
 /* Phones: the coach on the left, role and headline beside it, the rest below. */
 @media (max-width: 1023px) {
-  .home-cast[data-open="true"] .home-cast-info {
+  .home-cast-info {
     position: relative;
     z-index: 5;
     margin-top: calc(var(--stage-h) * -1);
     pointer-events: none;
   }
 
-  .home-cast-info > * > *,
+  .home-cast-panel[data-on="true"] > *,
   .home-cast-info .home-cast-switch {
     pointer-events: auto;
   }
@@ -324,16 +352,8 @@
     bottom: auto;
   }
 
-  .home-cast-hint {
-    margin-top: 3.5rem;
-  }
-
   .home-cast-switch {
     gap: 0.25rem;
-  }
-
-  .home-cast-all {
-    padding: 0 0.9rem;
   }
 
   .home-cast-coach[data-place="picked"] {
@@ -353,7 +373,7 @@
   }
 
   .home-cast-word--name {
-    font-size: 20cqw;
+    font-size: 18.5cqw;
   }
 
   .home-cast-tag {
@@ -389,7 +409,7 @@
     transition: none;
   }
 
-  .home-cast-panel {
+  .home-cast-panel[data-on="true"] {
     animation: none;
   }
 }
@@ -497,15 +517,15 @@
     transform-origin: bottom right;
   }
 
-  .home-cast-panel .home-typing {
+  .home-cast-panel[data-on="true"] .home-typing {
     animation: home-typing-show 1s linear both;
   }
 
-  .home-cast-panel .home-bubble {
+  .home-cast-panel[data-on="true"] .home-bubble {
     animation: home-bubble-in 0.5s var(--ease-out) 0.95s both;
   }
 
-  .home-cast-panel .home-bubble--you {
+  .home-cast-panel[data-on="true"] .home-bubble--you {
     animation-delay: 1.55s;
   }
 }

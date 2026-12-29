@@ -15,8 +15,8 @@ const LandingFeatures = dynamic(
   () => import("./LandingFeatures").then((m) => m.LandingFeatures),
   { ssr: true },
 );
-const LandingTeam = dynamic(
-  () => import("./LandingTeam").then((m) => m.LandingTeam),
+const LandingAnalytics = dynamic(
+  () => import("./LandingAnalytics").then((m) => m.LandingAnalytics),
   { ssr: true },
 );
 const LandingMoves = dynamic(
@@ -55,7 +55,7 @@ export function LandingPage() {
         <LandingMarquee />
         <LandingAbout />
         <LandingCoaches />
-        <LandingTeam />
+        <LandingAnalytics />
         <LandingFeatures />
         <LandingMoves />
         <LandingStreak />

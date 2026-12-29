@@ -113,6 +113,8 @@ const nextConfig = {
       { source: "/index.html", destination: "/", permanent: true },
       // Pages that were live for a few hours on 2026-12-29. A buyer may still be on the way back from Creem.
       { source: "/checkout/done", destination: "/pricing?checkout_return=creem", permanent: false },
+      // The lifetime plan is no longer sold.
+      { source: "/checkout/one-time", destination: "/pricing", permanent: false },
       { source: "/:page(help|trust|about)", destination: "/", permanent: false },
     ];
   },

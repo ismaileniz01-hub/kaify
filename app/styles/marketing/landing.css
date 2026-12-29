@@ -407,6 +407,16 @@ html:has(.landing-site) {
   }
 }
 
+/* Long labels ("Benutzerkonto erstellen") take two lines and leave room for the menu. */
+@media (max-width: 479px) {
+  .landing-nav .landing-nav-cta {
+    max-width: 8.75rem;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+  }
+}
+
 .landing-section[id] {
   scroll-margin-top: 5.25rem;
 }
@@ -648,13 +658,6 @@ html:has(.landing-site) {
   .landing-nav .landing-brand-word,
   .landing-nav .kaify-mark__word {
     display: none !important;
-  }
-
-  /* Long labels ("Benutzerkonto erstellen") take two lines instead of being cut. */
-  .landing-nav .landing-nav-cta {
-    white-space: normal;
-    line-height: 1.15;
-    text-align: center;
   }
 }
 

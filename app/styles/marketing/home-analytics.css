@@ -1,0 +1,429 @@
+/* ===== HOME · analytics: the app's charts, drawn when they come on screen ===== */
+
+.home-analytics::before {
+  content: "";
+  position: absolute;
+  inset: 20% 0 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 50% at 35% 45%, rgba(122, 72, 238, 0.2), transparent 70%);
+}
+
+.home-stats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+
+.home-stat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 1.15rem;
+  border: 1px solid color-mix(in srgb, var(--c) 22%, transparent);
+  border-radius: 1.5rem;
+  background: linear-gradient(165deg, color-mix(in srgb, var(--c) 11%, #140b2b), #0c0619 65%);
+}
+
+.home-stat--main,
+.home-stat--steps {
+  grid-column: 1 / -1;
+}
+
+.home-stat-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.home-stat-title {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--k-mist);
+}
+
+.home-stat-title svg {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--c);
+}
+
+.home-stat-tabs {
+  display: flex;
+  gap: 0.2rem;
+  padding: 0.2rem;
+  border: 1px solid var(--k-line);
+  border-radius: 9999px;
+}
+
+.home-stat-tabs button {
+  min-height: 2.25rem;
+  padding: 0 1rem;
+  border: 0;
+  border-radius: 9999px;
+  background: none;
+  font-size: 0.85rem;
+  font-weight: 650;
+  color: var(--k-mist);
+  cursor: pointer;
+  transition:
+    color 0.2s ease-out,
+    background-color 0.2s ease-out;
+}
+
+.home-stat-tabs button[aria-pressed="true"] {
+  color: #fff;
+  background: #7a48ee;
+}
+
+.home-stat-tabs button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.home-stat-figure {
+  position: relative;
+  margin: 0.6rem 0 0;
+  font-family: var(--font-display-stack);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2.1rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-stat-figure--xl {
+  font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.6rem);
+}
+
+.home-stat-figure small {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--k-mist);
+}
+
+.home-stat-goal {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--k-mist);
+}
+
+.home-stat-goal::before {
+  content: "";
+  width: 1.6rem;
+  border-top: 2px dashed rgba(255, 255, 255, 0.45);
+}
+
+/* ---- Calories. The drawing runs left to right in every language. ---- */
+.home-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-top: 2.6rem;
+  direction: ltr;
+}
+
+.home-area-plot {
+  position: relative;
+  flex: 1;
+  min-height: 11.5rem;
+  margin-left: 2.9rem;
+  margin-right: 0.6rem;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.home-area-plot svg,
+.home-trend svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.home-area-line {
+  fill: none;
+  stroke: var(--c);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.home-area-grid {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 1px solid rgba(196, 181, 253, 0.1);
+}
+
+.home-area-grid i {
+  position: absolute;
+  right: calc(100% + 0.6rem);
+  font-size: 0.75rem;
+  font-style: normal;
+  color: var(--k-dim);
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-area-goal {
+  position: absolute;
+  inset-inline: 0;
+  border-top: 2px dashed rgba(255, 255, 255, 0.28);
+}
+
+.home-area-pin {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.home-area-pin::before {
+  content: "";
+  position: absolute;
+  width: 0.95rem;
+  height: 0.95rem;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--c) 28%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.home-area-pin b {
+  position: absolute;
+  bottom: 1.1rem;
+  left: 0;
+  padding: 0.35rem 0.7rem;
+  border-radius: 0.7rem;
+  background: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #1a0f33;
+  transform: translateX(-50%);
+  transition: transform 0.25s var(--ease-out);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-area-pin b[data-edge="start"] {
+  transform: translateX(-1rem);
+}
+
+.home-area-pin b[data-edge="end"] {
+  transform: translateX(calc(-100% + 1rem));
+}
+
+.home-area-days {
+  position: relative;
+  height: 1.2rem;
+  margin: 0.7rem 0.6rem 0 2.9rem;
+  font-size: 0.78rem;
+  color: var(--k-dim);
+}
+
+.home-area-days span {
+  position: absolute;
+  transform: translateX(-50%);
+  transition: color 0.2s ease-out;
+}
+
+.home-area-days span[data-on="true"] {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* ---- Steps ---- */
+.home-bars {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: clamp(0.5rem, 1.4vw, 1rem);
+  min-height: 6.5rem;
+  margin-top: 1rem;
+  direction: ltr;
+}
+
+.home-bar {
+  flex: 1;
+  border-radius: 0.35rem 0.35rem 0 0;
+  background: color-mix(in srgb, var(--c) 38%, #140b2b);
+  transform-origin: 50% 100%;
+}
+
+.home-bar[data-now="true"] {
+  background: var(--c);
+}
+
+.home-bars-goal {
+  position: absolute;
+  inset-inline: 0;
+  z-index: 1;
+  border-top: 2px dashed rgba(255, 255, 255, 0.28);
+}
+
+/* ---- Water: the card itself fills up ---- */
+.home-stat--water {
+  justify-content: flex-end;
+  min-height: 11.5rem;
+}
+
+.home-water {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(90, 169, 255, 0.5), rgba(43, 96, 190, 0.28));
+  transform: translateY(calc((1 - var(--fill)) * 100%));
+}
+
+.home-water svg {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: 0;
+  width: 200%;
+  height: 0.9rem;
+  fill: rgba(90, 169, 255, 0.5);
+}
+
+.home-stat--water .home-stat-title,
+.home-stat--water .home-stat-title svg,
+.home-stat--water small {
+  color: #eaf4ff;
+}
+
+/* ---- Weight ---- */
+.home-trend {
+  position: relative;
+  flex: 1;
+  min-height: 4.5rem;
+  margin: 1.1rem 0.5rem 0.5rem 0;
+  direction: ltr;
+}
+
+.home-trend-dot {
+  position: absolute;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+  translate: -50% -50%;
+}
+
+@media (min-width: 960px) {
+  .home-stats {
+    grid-template-columns: minmax(0, 1.9fr) repeat(2, minmax(0, 0.8fr));
+    grid-template-rows: auto auto;
+    gap: 1.1rem;
+  }
+
+  .home-stat {
+    padding: 1.6rem;
+  }
+
+  .home-stat--main {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .home-stat--steps {
+    grid-column: 2 / -1;
+  }
+
+  .home-area-plot {
+    min-height: 15rem;
+  }
+}
+
+/* ---- Motion: only once the script says "wait" or "play" ---- */
+.home-stats[data-state="wait"] .home-stat {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+}
+
+.home-stats[data-state="play"] .home-stat {
+  transition:
+    opacity 0.6s ease-out,
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--i) * 0.12s);
+}
+
+.home-stats[data-state="play"] :is(.home-area-plot, .home-trend) svg {
+  animation: home-chart-draw 1.7s linear both;
+}
+
+.home-stats[data-state="play"] .home-trend svg {
+  animation-delay: 0.5s;
+}
+
+@keyframes home-chart-draw {
+  from {
+    clip-path: inset(-20% 100% -20% -5%);
+  }
+  to {
+    clip-path: inset(-20% -1% -20% -5%);
+  }
+}
+
+.home-stats[data-state="play"] .home-area-pin {
+  transition:
+    left var(--step) linear,
+    top var(--step) linear;
+}
+
+.home-stats[data-state="play"] .home-bar {
+  animation: home-bar-grow 0.8s cubic-bezier(0.2, 0.9, 0.25, 1.15) calc(0.3s + var(--n) * 0.09s) both;
+}
+
+@keyframes home-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.home-stats[data-state="play"] .home-water {
+  animation: home-water-rise 2.2s cubic-bezier(0.3, 0.7, 0.3, 1) 0.3s both;
+}
+
+.home-stats[data-state="play"] .home-water svg {
+  animation: home-water-wave 3.2s linear infinite;
+}
+
+@keyframes home-water-rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+@keyframes home-water-wave {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.home-stats[data-state="play"] .home-trend-dot {
+  animation: home-dot-pop 0.5s var(--ease-out) 2.1s both;
+}
+
+@keyframes home-dot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
