@@ -14,6 +14,7 @@ type Texts = Record<string, string>;
 export const PAGE_TEXTS = {
   marketing: /^(analytics|landing|pricing|legal|cookies|nav|checkout|delete_account)\.|^(analysis|goals|streak|home|limit|login|membership|myaccount|common|errors)\.(?=\w+$)|^login\.kai\.renew$/,
   auth: /^(signup|login|auth|onboarding|goals|consent|cookies|legal|nav|common)\.|^landing\.(nav|footer|hero|coaches)\.|^(membership\.title|myaccount\.sign_out)$/,
+  missing: /^error\.not_found\.|^a11y\./,
 } as const;
 
 /** Server only. English needs none: it is part of the page's own code. */
