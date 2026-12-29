@@ -59,6 +59,12 @@
     "retry": "Intentar de nuevo",
     "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
   },
+  "et": {
+    "back": "Tagasi sisselogimise juurde",
+    "opening": "Avan Kaifyt…",
+    "retry": "Proovi uuesti",
+    "sessionMissing": "Sinu seansi andmed puuduvad. Sulge rakendus ja ava uuesti."
+  },
   "fi": {
     "back": "Takaisin kirjautumiseen",
     "opening": "Avataan Kaifya…",
@@ -106,6 +112,18 @@
     "opening": "Kaify를 여는 중…",
     "retry": "다시 해 보기",
     "sessionMissing": "세션 정보가 없어요. 앱을 닫고 다시 열어 주세요."
+  },
+  "lt": {
+    "back": "Atgal į prisijungimą",
+    "opening": "Atidaroma Kaify…",
+    "retry": "Bandyti dar kartą",
+    "sessionMissing": "Trūksta tavo sesijos duomenų. Uždaryk programėlę ir atidaryk iš naujo."
+  },
+  "lv": {
+    "back": "Atpakaļ uz pierakstīšanos",
+    "opening": "Atveru Kaify…",
+    "retry": "Mēģināt vēlreiz",
+    "sessionMissing": "Trūkst tavas sesijas datu. Aizver lietotni un atver vēlreiz."
   },
   "mk": {
     "back": "Назад кон најавата",

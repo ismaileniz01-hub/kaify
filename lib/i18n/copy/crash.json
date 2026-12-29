@@ -49,6 +49,11 @@
     "retry": "Intentar de nuevo",
     "title": "Algo salió mal"
   },
+  "et": {
+    "body": "Veast teatati meie meeskonnale. Proovi uuesti.",
+    "retry": "Proovi uuesti",
+    "title": "Midagi läks valesti"
+  },
   "fi": {
     "body": "Virheestä ilmoitettiin tiimillemme. Yritä uudelleen.",
     "retry": "Yritä uudelleen",
@@ -88,6 +93,16 @@
     "body": "오류가 저희 팀에 전달됐어요. 다시 시도해 주세요.",
     "retry": "다시 해 보기",
     "title": "문제가 생겼어요"
+  },
+  "lt": {
+    "body": "Apie klaidą pranešta mūsų komandai. Bandyk dar kartą.",
+    "retry": "Bandyti dar kartą",
+    "title": "Kažkas nepavyko"
+  },
+  "lv": {
+    "body": "Par kļūdu ziņots mūsu komandai. Mēģini vēlreiz.",
+    "retry": "Mēģināt vēlreiz",
+    "title": "Kaut kas nogāja greizi"
   },
   "mk": {
     "body": "Грешката му е пријавена на нашиот тим. Обиди се пак.",
