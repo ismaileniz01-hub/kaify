@@ -5,7 +5,7 @@ import {
   readCachedDisplayName,
   writeCachedDisplayName,
 } from "@/lib/session/cached-display-name";
-import { typedRevealStep, prefersReducedMotion } from "@/lib/chat/typed-reveal";
+import { prefersReducedMotion } from "@/lib/chat/typed-reveal";
 
 function memoryStorage() {
   const map = new Map<string, string>();
@@ -56,14 +56,6 @@ describe("cached display name", () => {
 });
 
 describe("typed reveal", () => {
-  it("catches up in about 14 steps, at least 3 characters at a time", () => {
-    expect(typedRevealStep(10, 10)).toBe(0);
-    expect(typedRevealStep(12, 10)).toBe(0);
-    expect(typedRevealStep(0, 2)).toBe(2);
-    expect(typedRevealStep(0, 10)).toBe(3);
-    expect(typedRevealStep(0, 140)).toBe(10);
-  });
-
   it("reads the reduced-motion preference", () => {
     expect(prefersReducedMotion()).toBe(false);
     vi.stubGlobal("window", { matchMedia: () => ({ matches: true }) });

@@ -5,7 +5,7 @@ import { MEDICAL_DISCLAIMER_VERSION } from "@/lib/legal/constants";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Medical & Fitness Disclaimer — Kaify Ai",
+  title: "Medical & Fitness Disclaimer — Kaify AI",
   description:
     "Kaify is not a healthcare provider. Read the medical and fitness disclaimer before training.",
   path: "/disclaimer",

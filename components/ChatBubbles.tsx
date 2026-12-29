@@ -350,7 +350,7 @@ export function ChatBubbles({ contactId, onTypingChange, onUserTyping, onConvers
                   <div className="flex max-w-[90%] items-end gap-2">
                     <ChatAvatarSlot><CoachChatAvatar src={contactAvatar} /></ChatAvatarSlot>
                     <div className="flex flex-col gap-1">
-                      <div className="chat-message-bubble animate-message--coach px-4 py-2.5 text-sm leading-relaxed text-white" style={{ backgroundColor: `${primary}18`, borderRadius: "18px 18px 18px 4px", boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`, border: `1px solid ${ring}` }}><ChatMessageText text={msg.text} typeIn /></div>
+                      <div className="chat-message-bubble animate-message--coach px-4 py-2.5 text-sm leading-relaxed text-white" style={{ backgroundColor: `${primary}18`, borderRadius: "18px 18px 18px 4px", boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`, border: `1px solid ${ring}` }}><ChatMessageText text={msg.text} writer={contactId} /></div>
                       {pinnedDemo?.id !== msg.id ? renderCard(msg) : null}
                       <span className="chat-message-time ps-1 text-zinc-600">{msg.time}</span>
                     </div>
@@ -359,7 +359,7 @@ export function ChatBubbles({ contactId, onTypingChange, onUserTyping, onConvers
                   <div className="flex max-w-[82%] items-end gap-2">
                     <ChatAvatarSlot><CoachChatAvatar src={contactAvatar} /></ChatAvatarSlot>
                     <div className="flex flex-col gap-1">
-                      <div className="chat-message-bubble animate-message--coach px-4 py-2.5 text-sm leading-relaxed text-white" style={{ backgroundColor: `${primary}18`, borderRadius: "18px 18px 18px 4px", boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`, border: `1px solid ${ring}` }}><ChatMessageText text={msg.text} typeIn /></div>
+                      <div className="chat-message-bubble animate-message--coach px-4 py-2.5 text-sm leading-relaxed text-white" style={{ backgroundColor: `${primary}18`, borderRadius: "18px 18px 18px 4px", boxShadow: `0 8px 22px rgba(0,0,0,0.18), 0 0 10px ${ring}`, border: `1px solid ${ring}` }}><ChatMessageText text={msg.text} writer={contactId} /></div>
                       <span className="chat-message-time ps-1 text-zinc-600">{msg.time}</span>
                     </div>
                   </div>

@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const INDEXABLE = [
   {
     path: "/",
-    title: /Kaify Ai/i,
+    title: /Kaify AI/i,
     description: /coach/i,
     canonical: /https:\/\/kaifyai\.org\/?$/,
     jsonLd: true,
@@ -45,7 +45,7 @@ const INDEXABLE = [
   },
   {
     path: "/delete-account",
-    title: /Delete your Kaify Ai account/i,
+    title: /Delete your Kaify AI account/i,
     description: /deletion|account/i,
     canonical: "https://kaifyai.org/delete-account",
     jsonLd: false,
@@ -106,7 +106,7 @@ test.describe("rendered public SEO", () => {
         const json = await page.locator('script[type="application/ld+json"]').first().textContent();
         const data = JSON.parse(json!) as { "@graph": Array<Record<string, unknown>> };
         expect(data["@graph"].some((n) => n["@type"] === "Organization")).toBe(true);
-        expect(json).toContain("Kaify Ai");
+        expect(json).toContain("Kaify AI");
         expect(json).not.toMatch(/aggregateRating|reviewCount|ratingValue|userCount/);
       }
     });

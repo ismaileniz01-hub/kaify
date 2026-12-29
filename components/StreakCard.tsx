@@ -187,7 +187,7 @@ export function StreakCard({
         const blob = dataUrlToBlob(dataUrl);
         const file = new File([blob], fileName, { type: "image/png" });
         if (navigator.canShare?.({ files: [file] })) {
-          await navigator.share({ title: `Kaify Ai · ${streak}`, files: [file] });
+          await navigator.share({ title: `Kaify AI · ${streak}`, files: [file] });
         } else {
           await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
           setCopied(true);

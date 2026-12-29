@@ -28,7 +28,7 @@ function placeholders(value: string): string[] {
 }
 
 const NAMES =
-  /\b(Kaify Ai|Kaify AI|Kaify|Kai|Alex|Maya|Leo|Thunder|Freezies?|Creem|Anthropic|Gemini|Supabase|Railway|Google|Apple|Android|iOS|Premium|Essential|Pro)\b/g;
+  /\b(Kaify AI|Kaify AI|Kaify|Kai|Alex|Maya|Leo|Thunder|Freezies?|Creem|Anthropic|Gemini|Supabase|Railway|Google|Apple|Android|iOS|Premium|Essential|Pro)\b/g;
 
 /** Exercise names, gym words and brand names are English in every language. */
 function staysEnglish(key: string, value: string): boolean {

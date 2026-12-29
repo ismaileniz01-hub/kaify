@@ -9,6 +9,7 @@ import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import { parseTeamDecisionText, TEAM_DECISION_INTENT, type TeamDecision } from "@/lib/team/decision";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
+import { prefersReducedMotion, writingTimeMs } from "@/lib/chat/typed-reveal";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
 
 export type TeamMessage = {
@@ -123,6 +124,13 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
         const answers = rows.map(toTeamMessage).filter((m) => !known.current.has(m.id));
         for (const [i, answer] of answers.entries()) {
           if (i > 0) {
+            // The coach before has to finish writing first.
+            const before = answers[i - 1]!;
+            const writing =
+              before.from === "user" || prefersReducedMotion() ? 0 : writingTimeMs(before.text, before.from);
+            setTyping(null);
+            await new Promise((done) => setTimeout(done, writing));
+            if (!alive.current) return;
             setTyping(answer.from === "user" ? null : answer.from);
             await new Promise((done) => setTimeout(done, NEXT_COACH_MS));
           }

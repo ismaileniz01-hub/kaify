@@ -15,5 +15,5 @@ export function splitCoachBubbles(text: string): { lead: string; rest: string } 
 
 /** How long the coach "types" the second message: longer text, longer pause. */
 export function secondBubbleDelayMs(rest: string): number {
-  return Math.min(1500, 650 + rest.length * 6);
+  return Math.min(900, 450 + rest.length * 4);
 }

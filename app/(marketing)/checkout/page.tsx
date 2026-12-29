@@ -4,8 +4,8 @@ import { CheckoutWaiting } from "@/components/checkout/CheckoutTop";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Checkout — Kaify Ai",
-  description: "Choose your Kaify Ai plan and continue to secure payment.",
+  title: "Checkout — Kaify AI",
+  description: "Choose your Kaify AI plan and continue to secure payment.",
   path: "/checkout",
   index: false,
 });

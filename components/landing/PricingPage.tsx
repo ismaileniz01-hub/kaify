@@ -20,8 +20,7 @@ import { useBillingPortal } from "@/components/billing/useBillingPortal";
 import { useSessionOptional } from "@/lib/session-contexts";
 import { useNativeApp } from "@/lib/native/platform";
 import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
-import { openInstalledAppOrWebsite } from "@/lib/billing/native-web-checkout";
-import { hasFullPlan } from "@/lib/auth/post-auth-redirect";
+import { CHECKOUT_DONE_PATH, hasFullPlan } from "@/lib/auth/post-auth-redirect";
 import { useLang } from "@/lib/lang-context";
 import { TRIAL_DAYS, TRIAL_PRICE_USD } from "@/lib/billing/trial";
 import {
@@ -74,40 +73,14 @@ function CheckoutPlanRedirect() {
   return null;
 }
 
+/** Payments started before 2026-12-30 come back to `/pricing?checkout_return=creem`. */
 function WebCheckoutReturn() {
-  const searchParams = useSearchParams();
-  const { t } = useLang();
-  // Creem redirects back to /pricing?checkout_return=creem after payment.
-  if (searchParams.get("checkout_return") !== "creem") return null;
-
-  return (
-    <div
-      role="status"
-      className="fixed inset-x-4 top-6 z-[10000] mx-auto max-w-md rounded-2xl border border-emerald-400/30 bg-zinc-950/95 p-5 text-center backdrop-blur-xl"
-    >
-      <p className="text-base font-semibold text-white">
-        {t("pricing.checkout.activated")}
-      </p>
-      <p className="mt-1 text-sm leading-relaxed text-zinc-300">
-        {t("pricing.checkout.return_hint")}
-      </p>
-      <div className="mt-4 flex flex-col items-center gap-2">
-        <button
-          type="button"
-          onClick={() => openInstalledAppOrWebsite()}
-          className="inline-flex min-h-11 items-center justify-center rounded-full bg-violet-600 px-6 text-sm font-bold text-white transition hover:bg-violet-500"
-        >
-          {t("pricing.checkout.open_app")}
-        </button>
-        <Link
-          href="/welcome"
-          className="text-xs font-medium text-zinc-400 underline-offset-2 hover:text-white hover:underline"
-        >
-          {t("pricing.checkout.continue_web")}
-        </Link>
-      </div>
-    </div>
-  );
+  const router = useRouter();
+  const returned = useSearchParams().get("checkout_return") === "creem";
+  useEffect(() => {
+    if (returned) router.replace(CHECKOUT_DONE_PATH);
+  }, [returned, router]);
+  return null;
 }
 
 function PlanCheckoutButton({
@@ -157,7 +130,7 @@ function PlanCheckoutButton({
           router.push(
             renew
               ? signInFor(`/checkout?plan=${plan.id}&interval=${interval}`)
-              : "/signup?next=/pricing",
+              : `/signup?next=${encodeURIComponent(`/checkout?plan=${plan.id}&interval=${interval}`)}`,
           );
           return;
         }

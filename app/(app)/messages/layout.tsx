@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** K-130: every product page had the same document title. */
 export const metadata: Metadata = {
-  title: "Messages — Kaify Ai",
+  title: "Messages — Kaify AI",
 };
 
 export default function MessagesLayout({ children }: { children: ReactNode }) {

@@ -10,11 +10,11 @@ export const dynamic = "force-static";
 
 export function GET() {
   const url = (path: string) => seoAbsoluteUrl(path);
-  const body = `# Kaify Ai
+  const body = `# Kaify AI
 
-> Kaify Ai is an AI fitness coaching app (web, iOS, Android). One subscription gives you a team of four AI coaches — Alex (training), Maya (nutrition), Leo (body and posture analysis) and Kai (a dragon companion for motivation and consistency) — plus progress analytics, streaks and rewards. Plans start from $14.99/month; exact prices depend on region.
+> Kaify AI is an AI fitness coaching app (web, iOS, Android). One subscription gives you a team of four AI coaches — Alex (training), Maya (nutrition), Leo (body and posture analysis) and Kai (a dragon companion for motivation and consistency) — plus progress analytics, streaks and rewards. Plans start from $14.99/month; exact prices depend on region.
 
-## What Kaify Ai does
+## What Kaify AI does
 
 - **Alex — Fitness coach:** builds personalised workouts, tracks sets and progress, adapts training to your goals and history.
 - **Maya — Nutritionist:** creates meal plans for your goals, adjusts macros on training days, estimates nutrition from a meal photo.
@@ -37,7 +37,7 @@ Adults (16+) who want guided training, nutrition and motivation in a single app 
 
 ## Important
 
-Kaify Ai is not medical advice and does not replace a doctor, dietitian or physiotherapist.
+Kaify AI is not medical advice and does not replace a doctor, dietitian or physiotherapist.
 
 ## Key pages
 

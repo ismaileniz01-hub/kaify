@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { Fragment, useEffect, useRef } from "react";
+import type { ContactId } from "@/lib/contacts";
 import { splitChatInlineBold } from "@/lib/chat/inline-bold";
 import { coachVisibleMessage } from "@/lib/kaios/envelope-text";
 import { stripMedicalDisclaimer } from "@/lib/kaios/coach-retry";
-import { useTypedReveal } from "@/lib/chat/typed-reveal";
+import { useWriting } from "@/lib/chat/typed-reveal";
 import { isNearBottom } from "@/lib/chat/scroll-anchor";
 
 export { splitChatInlineBold };
@@ -29,19 +30,23 @@ export function ChatMessageText({
   text,
   className = "",
   streaming = false,
-  typeIn = false,
+  writer,
+  onWritten,
   metaSpace,
 }: {
   text: string;
   className?: string;
   streaming?: boolean;
-  typeIn?: boolean;
+  /** The coach who writes this now, in their own rhythm. Missing: the text is simply there. */
+  writer?: ContactId;
+  /** The last word is on the page. */
+  onWritten?: () => void;
   /** The time shown at the end of the last line: the text keeps that much room free. */
   metaSpace?: string;
 }) {
   const visible = stripMedicalDisclaimer(coachVisibleMessage(text));
-  const revealed = useTypedReveal(visible, typeIn);
-  const catchingUp = typeIn && revealed !== visible;
+  const { words, count } = useWriting(visible, writer ?? "kai", Boolean(writer));
+  const catchingUp = count < words.length;
   const pRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
@@ -51,12 +56,30 @@ export function ChatMessageText({
     if (root instanceof HTMLElement && isNearBottom(root, 160)) {
       root.scrollTop = root.scrollHeight;
     }
-  }, [revealed, catchingUp]);
+  }, [count, catchingUp]);
+
+  const written = Boolean(writer) && !streaming && !catchingUp;
+  const onWrittenRef = useRef(onWritten);
+  onWrittenRef.current = onWritten;
+  useEffect(() => {
+    if (written) onWrittenRef.current?.();
+  }, [written]);
 
   if (!visible.trim() && !streaming) return null;
   return (
     <p ref={pRef} className={`${BASE_TEXT_CLASS} ${className}`.trim()}>
-      {revealed.trim() ? parseChatInlineBold(revealed) : null}
+      {writer ? (
+        words.slice(0, count).map((word, i) => (
+          <Fragment key={i}>
+            {word.space}
+            <span className="coach-word" data-writer={writer} data-block={word.block || undefined}>
+              {word.bold ? <strong className="font-bold">{word.text}</strong> : word.text}
+            </span>
+          </Fragment>
+        ))
+      ) : visible.trim() ? (
+        parseChatInlineBold(visible)
+      ) : null}
       {streaming || catchingUp ? (
         <span className="chat-stream-caret" aria-hidden />
       ) : null}

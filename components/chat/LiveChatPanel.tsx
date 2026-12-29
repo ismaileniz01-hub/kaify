@@ -32,7 +32,7 @@ import { consumeChatDraft } from "@/lib/chat/alex-draft";
 import { flushOfflineChats, peekOfflineChats, offlineQueueCount } from "@/lib/chat/offline-queue";
 import { findLatestPinnableMessage, pinnedCardMetric } from "@/lib/chat/pinned-card";
 import { chatDayLabel, shouldOfferQuickReplies, startsNewDay } from "@/lib/chat/day-divider";
-import { isCoachWriting, latestCoachMessageId } from "@/lib/chat/coach-pose";
+import { isBeingWritten, isCoachWriting, latestCoachMessageId } from "@/lib/chat/coach-pose";
 import { CoachPresence, useCoachPresence } from "@/components/chat/CoachPresence";
 import {
   MESSAGE_RENDER_WINDOW,
@@ -517,7 +517,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   // A soft ding when a fresh coach reply has finished arriving.
   useEffect(() => {
     const last = messages[messages.length - 1];
-    if (!last || last.from !== "coach" || last.streaming || !last.fresh) return;
+    if (!last || last.from !== "coach" || !last.fresh || isBeingWritten(last)) return;
     if (lastHeardRef.current === last.id) return;
     lastHeardRef.current = last.id;
     play("receive");
@@ -665,7 +665,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             className={`flex flex-col ${threadSettled ? "" : "chat-thread--opening"}`}
           >
             {visibleMessages.map((msg, index) => (
-              <Fragment key={msg.id}>
+              <Fragment key={msg.rowKey ?? msg.id}>
                 {startsNewDay(visibleMessages, index) ? (
                   <div role="listitem" className="chat-day">
                     <span>{chatDayLabel(msg.at, lang, t)}</span>

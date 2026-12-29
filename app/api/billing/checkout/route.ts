@@ -4,7 +4,9 @@ import { ApiError } from "@/lib/api/errors";
 import { defineRoute } from "@/lib/api/route-handler";
 import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
+import { checkoutDonePath } from "@/lib/auth/post-auth-redirect";
 import {
+  PLAN_TIER,
   getCreemProductId,
   getCreemTrialProductId,
   isCreemServerConfigured,
@@ -69,7 +71,7 @@ export const POST = defineRoute(
       const order = await createCreemCheckout({
         product_id: trialProduct,
         request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+        success_url: `${resolveAppUrl()}${checkoutDonePath("trial")}`,
         ...(user.email ? { customer: { email: user.email } } : {}),
         metadata: {
           user_id: user.id,
@@ -124,7 +126,7 @@ export const POST = defineRoute(
     const checkout = await createCreemCheckout({
       product_id: productId,
       request_id: randomUUID(),
-      success_url: `${resolveAppUrl()}/pricing?checkout_return=creem`,
+      success_url: `${resolveAppUrl()}${checkoutDonePath(PLAN_TIER[planId])}`,
       ...(user.email ? { customer: { email: user.email } } : {}),
       ...(discountCode ? { discount_code: discountCode } : {}),
       metadata: {

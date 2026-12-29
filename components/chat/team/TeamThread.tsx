@@ -99,7 +99,11 @@ export function TeamThread({
                     style={{ borderRadius: chatBubbleRadius(side, group.last, group.first) }}
                   >
                     {coach && group.first ? <p className="team-name">{coach.name}</p> : null}
-                    <ChatMessageText text={msg.text} metaSpace={formatTime(new Date(msg.at), lang)} />
+                    <ChatMessageText
+                      text={msg.text}
+                      writer={msg.fresh && !mine ? (msg.from as ContactId) : undefined}
+                      metaSpace={formatTime(new Date(msg.at), lang)}
+                    />
                     <p className="chat-meta chat-message-time">{formatTime(new Date(msg.at), lang)}</p>
                   </div>
                   {msg.failed ? (

@@ -106,7 +106,7 @@ export function PlanFinder({
           </p>
           <span className="pp-finder-bar pp-finder-bar--other" aria-hidden />
           <p>
-            <span>Kaify Ai {t(`pricing.plan.${plan.id}.name`)}</span>
+            <span>Kaify AI {t(`pricing.plan.${plan.id}.name`)}</span>
             <b>{t("pricing.finder.per_month", { amount: formatPrice(month) })}</b>
           </p>
           <span className="pp-finder-bar" aria-hidden>

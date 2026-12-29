@@ -76,6 +76,9 @@ export function KaiEmailLogin({
   const { refreshSession, signOut } = useSession();
   const uid = useId();
   const safeRedirect = sanitizeAuthRedirect(redirectTo);
+  const signupUrl = isPurchasePath(safeRedirect)
+    ? `${KAIFY_SIGNUP_URL}?next=${encodeURIComponent(safeRedirect)}`
+    : KAIFY_SIGNUP_URL;
   const captchaRef = useInvisibleRecaptchaRef();
   useScrollFocusedInputIntoView();
 
@@ -298,7 +301,7 @@ export function KaiEmailLogin({
             {t("login.kai.renew")} <Arrow />
           </Link>
         ) : (
-          <a className="cta" href={KAIFY_SIGNUP_URL} onClick={() => kai.react("signup")}>
+          <a className="cta" href={signupUrl} onClick={() => kai.react("signup")}>
             {t("login.mode.signup")} <Ext />
           </a>
         )}
@@ -488,7 +491,7 @@ export function KaiEmailLogin({
       </div>
       <div className="join">
         <span>{t("login.kai.no_account_q")}</span>
-        <a href={KAIFY_SIGNUP_URL} onClick={() => kai.react("signup")}>
+        <a href={signupUrl} onClick={() => kai.react("signup")}>
           {t("login.mode.signup")} <Ext />
         </a>
       </div>

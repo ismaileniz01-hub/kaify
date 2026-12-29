@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { SOCIAL_EMAIL_MESSAGE } from "@/lib/auth/social-email";
+import { SOCIAL_EMAIL_MESSAGE, signupReturnPath } from "@/lib/auth/social-email";
 import { useLang } from "@/lib/lang-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
@@ -52,7 +52,7 @@ export default function SocialCompletePage() {
           setStatus("close_window");
           return;
         }
-        window.location.replace("/signup");
+        window.location.replace(signupReturnPath());
       }, 0);
     };
 

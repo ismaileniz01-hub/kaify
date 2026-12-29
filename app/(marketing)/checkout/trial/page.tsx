@@ -6,8 +6,8 @@ import { publicPageMetadata } from "@/lib/seo/metadata";
 export const dynamic = "force-dynamic";
 
 export const metadata = publicPageMetadata({
-  title: `${TRIAL_DAYS}-day trial — Kaify Ai`,
-  description: `Try Kaify Ai for ${TRIAL_DAYS} days.`,
+  title: `${TRIAL_DAYS}-day trial — Kaify AI`,
+  description: `Try Kaify AI for ${TRIAL_DAYS} days.`,
   path: "/checkout/trial",
   index: false,
 });

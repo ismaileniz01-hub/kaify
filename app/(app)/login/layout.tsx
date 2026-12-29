@@ -3,8 +3,8 @@ import { RequestLanguage } from "@/components/i18n/RequestLanguage";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Sign in — Kaify Ai",
-  description: "Sign in to Kaify Ai with an email code. Your coaching team is waiting.",
+  title: "Sign in — Kaify AI",
+  description: "Sign in to Kaify AI with an email code. Your coaching team is waiting.",
   path: "/login",
   index: false,
 });

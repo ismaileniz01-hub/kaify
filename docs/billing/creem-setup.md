@@ -9,7 +9,7 @@ are required in production; boot fails without them.
 - **Checkout:** `POST /api/billing/checkout` (signed-in user, Terms consent,
   withdrawal acknowledgement) creates a Creem checkout server-side and returns
   `checkout_url`. Metadata: `user_id`, `plan`, `interval`, `withdrawal_waiver_at`.
-  Creem returns the buyer to `/pricing?checkout_return=creem`.
+  Creem returns the buyer to `/checkout/done?plan=<tier>`, which waits until the webhook has switched the plan on.
 - **Webhook:** `POST /api/webhooks/creem`, verified with the `creem-signature`
   header (hex HMAC-SHA256 of the raw body). Events are claimed once in
   `billing_events`; failures return 503 so Creem retries with the same id.

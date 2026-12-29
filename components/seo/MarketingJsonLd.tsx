@@ -6,24 +6,24 @@ export function MarketingJsonLd() {
   const orgId = `${origin}/#organization`;
   const appId = `${origin}/#app`;
   // Rich, explicit entity data helps Google and AI assistants (ChatGPT, Gemini,
-  // Perplexity) understand and cite what Kaify Ai is. Keep in sync with /llms.txt.
+  // Perplexity) understand and cite what Kaify AI is. Keep in sync with /llms.txt.
   const data = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "Organization",
         "@id": orgId,
-        name: "Kaify Ai",
-        legalName: "Kaify Ai",
+        name: "Kaify AI",
+        legalName: "Kaify AI",
         url: origin,
         logo: `${origin}/icons/icon-512.png`,
         description:
-          "Kaify Ai builds an AI fitness coaching app with four specialised AI coaches for training, nutrition, posture and motivation.",
+          "Kaify AI builds an AI fitness coaching app with four specialised AI coaches for training, nutrition, posture and motivation.",
       },
       {
         "@type": "WebSite",
         "@id": `${origin}/#website`,
-        name: "Kaify Ai",
+        name: "Kaify AI",
         url: origin,
         inLanguage: "en",
         publisher: { "@id": orgId },
@@ -31,7 +31,7 @@ export function MarketingJsonLd() {
       {
         "@type": "SoftwareApplication",
         "@id": appId,
-        name: "Kaify Ai",
+        name: "Kaify AI",
         alternateName: "Kaify",
         url: origin,
         image: `${origin}/icons/icon-512.png`,

@@ -29,6 +29,7 @@ import "../styles/app/chat.css";
 import "../styles/app/messages-effects.css";
 import "../styles/app/chat-thread.css";
 import "../styles/app/chat-message-motion.css";
+import "../styles/app/coach-writing.css";
 import "../styles/app/chat-extras.css";
 import "../styles/app/team-chat.css";
 import "../styles/app/streak-share.css";

@@ -72,7 +72,7 @@ describe("page titles, one H1, a main landmark (K-130)", () => {
     for (const route of ["analytics", "chat", "leaderboard", "library", "messages", "settings", "streak", "trophy-road", "welcome"]) {
       const layout = `app/(app)/${route}/layout.tsx`;
       expect(existsSync(join(process.cwd(), layout))).toBe(true);
-      expect(read(layout)).toMatch(/title: ".+ — Kaify Ai"/);
+      expect(read(layout)).toMatch(/title: ".+ — Kaify AI"/);
     }
   });
 

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { EMBLEM_PARTS, EMBLEM_VIEW_BOX } from "@/components/brand/emblem-shape";
 
-export const alt = "Kaify Ai — Your Personal Coach Team";
+export const alt = "Kaify AI — Your Personal Coach Team";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export const dynamic = "force-static";
@@ -35,7 +35,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          Kaify Ai
+          Kaify AI
         </div>
         <div
           style={{

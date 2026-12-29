@@ -61,6 +61,13 @@ export function nextPresence(state: PresenceState, event: PresenceEvent): Presen
   }
 }
 
-export function isCoachWriting(messages: readonly { from: string; streaming?: boolean }[]): boolean {
-  return messages.some((m) => m.from === "coach" && Boolean(m.streaming));
+type Writing = { from: string; streaming?: boolean; fresh?: boolean; written?: boolean };
+
+/** Waiting for the reply, or still putting its words on the page. */
+export function isBeingWritten(m: Writing): boolean {
+  return m.from === "coach" && Boolean(m.streaming || (m.fresh && !m.written));
+}
+
+export function isCoachWriting(messages: readonly Writing[]): boolean {
+  return messages.some(isBeingWritten);
 }

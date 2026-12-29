@@ -120,7 +120,7 @@ export function LandingAbout() {
 
           <div className="home-value-card" data-tilt>
             <span className="home-value-card-glow" aria-hidden />
-            <p className="home-value-name">Kaify Ai</p>
+            <p className="home-value-name">Kaify AI</p>
             <p className="home-value-sub">{t("landing.value.all_in_one")}</p>
             <p className="home-value-price">
               <span className="home-value-from">{t("landing.value.starting_from")}</span>

@@ -2,7 +2,7 @@ import { PricingPage } from "@/components/landing/PricingPage";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Pricing — Kaify Ai",
+  title: "Pricing — Kaify AI",
   description:
     "Choose Essential, Pro, or Deluxe. Four AI coaches and Kai from $14.99/month.",
   path: "/pricing",

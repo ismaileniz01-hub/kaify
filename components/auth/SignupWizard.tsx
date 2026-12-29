@@ -131,7 +131,6 @@ function storePendingLegalConsent(): void {
 }
 
 export function SignupWizard({ redirectTo = "/pricing" }: Props) {
-  void redirectTo;
   const { lang, t } = useLang();
   useScrollFocusedInputIntoView();
   useKeyboardOffset();
@@ -296,13 +295,14 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       if (hasPaidPlan(profile)) {
         return;
       }
-      void redirectToWebCheckoutAfterSignup();
+      void redirectToWebCheckoutAfterSignup(redirectTo);
     }
   }, [
     alreadyAuthedNeedsProfile,
     isAuthenticated,
     isLoading,
     profile,
+    redirectTo,
   ]);
 
   const buildPayload = useCallback((): OnboardingInput => {
@@ -370,9 +370,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
         window.location.assign("/welcome");
         return;
       }
-      await redirectToWebCheckoutAfterSignup();
+      await redirectToWebCheckoutAfterSignup(redirectTo);
     },
-    [flowKind, isAuthenticated, profile, refreshSession],
+    [flowKind, isAuthenticated, profile, redirectTo, refreshSession],
   );
 
   const rememberReferral = useCallback((): boolean => {
@@ -488,7 +488,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       const me = await fetchWebCheckoutProfile();
       if (me && me.onboardingStatus !== "PAID") {
         const native = await isNativePlatform();
-        window.location.assign(resolvePostAuthRedirect(me, null, { native }));
+        window.location.assign(resolvePostAuthRedirect(me, hasPaidPlan(me) ? null : redirectTo, { native }));
         return;
       }
       setDirection("forward");
@@ -498,7 +498,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
     } finally {
       setBusy(false);
     }
-  }, [refreshSession, t]);
+  }, [redirectTo, refreshSession, t]);
 
   const continueWithProvider = useCallback(
     async (provider: SocialProvider) => {
@@ -850,7 +850,10 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
             {stepIndex === 0 && !alreadyAuthedNeedsProfile && (
               <p className="signup-card__footer mt-4 !border-t-0 !px-0 !pb-0">
                 {t("signup.already_account")}{" "}
-                <Link href="/login?mode=signin" className="signup-card__link">
+                <Link
+                  href={`/login?mode=signin${redirectTo === "/pricing" ? "" : `&next=${encodeURIComponent(redirectTo)}`}`}
+                  className="signup-card__link"
+                >
                   {t("login.mode.signin")}
                 </Link>
               </p>
