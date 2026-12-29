@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 import { ApiError } from "@/lib/api/errors";
+import { CONSENT_REQUIRED_REASON } from "@/lib/legal/consent-prompt";
 import {
   type ConsentType,
   CONSENT_TYPES,
@@ -141,6 +142,7 @@ export async function assertConsent(
       consentType === CONSENT_TYPES.AI_HEALTH || consentType === CONSENT_TYPES.PHOTO_ANALYSIS
         ? "Consent to AI processing of health data is required."
         : "Acceptance of the Terms and Privacy Policy is required.",
+      { reason: CONSENT_REQUIRED_REASON, consentType },
     );
   }
 }

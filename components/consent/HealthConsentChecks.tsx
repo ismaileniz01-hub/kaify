@@ -1,7 +1,6 @@
 "use client";
 
-import Link from "next/link";
-import { PRIVACY_PATH } from "@/lib/legal/constants";
+import { LegalNoticeLinks } from "@/components/consent/LegalNoticeLinks";
 import { useLang } from "@/lib/lang-context";
 
 type Props = {
@@ -20,6 +19,7 @@ export function HealthConsentChecks({ health, ai, onHealthChange, onAiChange }: 
   return (
     <fieldset className="flex flex-col gap-2" data-testid="health-consent">
       <legend className="signup-field-label">{t("consent.ai.title")}</legend>
+      <p className="text-xs leading-relaxed text-zinc-400">{t("consent.ai.desc")}</p>
       <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
         <input
           type="checkbox"
@@ -39,10 +39,7 @@ export function HealthConsentChecks({ health, ai, onHealthChange, onAiChange }: 
         <span className="text-sm text-zinc-300">{t("consent.ai.processing")}</span>
       </label>
       <p className="text-xs text-zinc-500">
-        {t("consent.ai.footer")}{" "}
-        <Link href={PRIVACY_PATH} className="text-violet-300 underline">
-          {t("login.privacy_link")}
-        </Link>
+        {t("consent.ai.footer")} <LegalNoticeLinks className="text-violet-300 underline" />
       </p>
     </fieldset>
   );

@@ -13,7 +13,7 @@ type Texts = Record<string, string>;
  */
 export const PAGE_TEXTS = {
   marketing: /^(analytics|landing|pricing|legal|cookies|nav|checkout|delete_account)\.|^(analysis|goals|streak|home|limit|login|membership|myaccount|common|errors)\.(?=\w+$)|^login\.kai\.renew$/,
-  auth: /^(signup|login|auth|onboarding|goals|consent|cookies|legal|nav|common)\.|^landing\.(nav|footer|hero|coaches)\.|^(membership\.title|myaccount\.sign_out)$/,
+  auth: /^(signup|login|auth|onboarding|goals|consent|cookies|legal|nav|common)\.|^landing\.(nav|footer|hero|coaches)\.|^(membership\.title|myaccount\.sign_out|checkout\.terms_consent)$/,
   missing: /^error\.not_found\.|^a11y\./,
 } as const;
 

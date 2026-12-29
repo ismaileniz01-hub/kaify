@@ -20,6 +20,7 @@ import { apiDelete, apiGet } from "@/lib/api/client";
 import { listVerifiedTotpFactors } from "@/lib/auth/mfa";
 import { useLang } from "@/lib/lang-context";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
+import { rememberAiConsentLater } from "@/lib/legal/consent-prompt";
 import { useSession } from "@/lib/session-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
@@ -76,6 +77,7 @@ export default function SecuritySettingsPage() {
     try {
       if (what === "ai") {
         await apiDelete("/api/consent", { consentType: CONSENT_TYPES.AI_HEALTH });
+        rememberAiConsentLater();
         setAiConsent(false);
       } else {
         await push.withdraw();

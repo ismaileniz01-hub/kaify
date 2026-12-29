@@ -13,7 +13,7 @@ import {
   hasGlobalPrivacyControl,
   writeCookieConsent,
 } from "@/lib/legal/cookie-consent";
-import { COOKIES_PATH, TERMS_PATH } from "@/lib/legal/constants";
+import { COOKIES_PATH } from "@/lib/legal/constants";
 import { MOTION_EXIT_MS, usePresence } from "@/lib/motion/use-presence";
 
 const LEGAL_ONLY_PREFIXES = [
@@ -156,21 +156,12 @@ export function CookieConsentBanner() {
           ) : null}
           <p className="mt-1 text-xs leading-relaxed text-zinc-400">
             {t("cookies.banner.short")}{" "}
-            {t("cookies.banner.legal_prefix")}{" "}
-            <Link
-              href={TERMS_PATH}
-              className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
-            >
-              {t("cookies.banner.terms_link")}
-            </Link>{" "}
-            {t("cookies.banner.legal_and")}{" "}
             <Link
               href={COOKIES_PATH}
               className="text-violet-300 underline underline-offset-2 hover:text-violet-200"
             >
               {t("cookies.banner.cookies_link")}
             </Link>
-            .
           </p>
         </div>
         {mode === "prefs" ? (
@@ -184,11 +175,12 @@ export function CookieConsentBanner() {
             </button>
           </div>
         ) : (
+        // Refusing must be as easy and as visible as accepting.
         <div className="flex shrink-0 flex-wrap gap-2">
           <button
             type="button"
             onClick={() => choose("rejected")}
-            className="min-h-11 flex-1 rounded-full border border-white/15 px-4 py-2.5 text-xs font-medium text-zinc-300 hover:bg-white/5 sm:flex-none"
+            className="min-h-11 flex-1 rounded-full bg-violet-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-violet-500 sm:flex-none"
           >
             {t("cookies.banner.reject")}
           </button>

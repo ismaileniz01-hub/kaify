@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { LegalNoticeLinks } from "@/components/consent/LegalNoticeLinks";
 import { useEffect, useMemo } from "react";
 import { KaiEmailLogin } from "@/components/auth/KaiEmailLogin";
 import { KaiStage, type KaiStageLabels } from "@/components/kai-stage/KaiStage";
@@ -76,8 +77,9 @@ export function LoginPageContent({ mode, redirectTo, expired = false }: LoginPag
         greeting={expired ? "expired" : "hello"}
         footer={
           <>
-            {t("login.terms")} <Link href="/terms">{t("login.terms_link")}</Link> {t("login.legal_and")}{" "}
-            <Link href="/privacy">{t("login.privacy_link")}</Link>
+            {t("login.terms")} <Link href="/terms">{t("login.terms_link")}</Link>
+            <br />
+            <LegalNoticeLinks />
           </>
         }
       >

@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { LegalNoticeLinks } from "@/components/consent/LegalNoticeLinks";
 import type { AuthMode } from "@/lib/auth/safe-redirect";
 import { useLang } from "@/lib/lang-context";
 import { useNativeApp } from "@/lib/native/platform";
@@ -70,26 +72,31 @@ type LegalConsentProps = {
   onChange: (checked: boolean) => void;
 };
 
+/**
+ * Two boxes on purpose: the Terms are accepted, the privacy notice is only
+ * read. Putting both behind one tick makes neither of them valid.
+ */
 export function LegalConsentCheckbox({ checked, onChange }: LegalConsentProps) {
   const { t } = useLang();
+  const [accepted, setAccepted] = useState(checked);
+  const [noticeRead, setNoticeRead] = useState(checked);
 
   return (
     <div className="flex flex-col gap-2">
       <label className="auth-legal-consent">
         <input
           type="checkbox"
-          checked={checked}
-          onChange={(e) => onChange(e.target.checked)}
+          checked={accepted}
+          onChange={(e) => {
+            setAccepted(e.target.checked);
+            onChange(e.target.checked && noticeRead);
+          }}
           className="auth-legal-consent__input"
         />
         <span className="auth-legal-consent__text">
-          {t("login.legal_prefix")}{" "}
+          {t("checkout.terms_consent")}{" "}
           <Link href="/terms" prefetch={false} className="auth-legal-consent__link">
             {t("login.terms_link")}
-          </Link>
-          {", "}
-          <Link href="/privacy" prefetch={false} className="auth-legal-consent__link">
-            {t("login.privacy_link")}
           </Link>
           {", "}
           <Link href="/disclaimer" prefetch={false} className="auth-legal-consent__link">
@@ -97,6 +104,20 @@ export function LegalConsentCheckbox({ checked, onChange }: LegalConsentProps) {
           </Link>
           {". "}
           {t("login.legal_age_guardian")}
+        </span>
+      </label>
+      <label className="auth-legal-consent">
+        <input
+          type="checkbox"
+          checked={noticeRead}
+          onChange={(e) => {
+            setNoticeRead(e.target.checked);
+            onChange(e.target.checked && accepted);
+          }}
+          className="auth-legal-consent__input"
+        />
+        <span className="auth-legal-consent__text">
+          {t("consent.notice_read")} <LegalNoticeLinks className="auth-legal-consent__link" />
         </span>
       </label>
     </div>

@@ -14,6 +14,9 @@ const read = (code: string) =>
 
 const LEGAL_KEYS = [
   "consent.terms.desc",
+  "consent.notice_read",
+  "consent.later",
+  "checkout.terms_consent",
   "consent.ai.desc",
   "consent.ai.health",
   "consent.ai.processing",

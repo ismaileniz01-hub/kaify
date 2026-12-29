@@ -3,6 +3,7 @@ import { CSRF_HEADER_NAME, readCsrfCookieFromDocument } from "@/lib/security/csr
 export { resolveApiPath } from "@/lib/api/resolve-api-path";
 import { resolveApiPath } from "@/lib/api/resolve-api-path";
 import { withRetry } from "@/lib/resilience/retry";
+import { announceMissingConsent } from "@/lib/legal/consent-prompt";
 import { UpstreamHttpError } from "@/lib/resilience/error-taxonomy";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import {
@@ -190,6 +191,7 @@ export async function apiFetch<T>(
       idempotent,
       options?.retry !== false,
     );
+    if (!body.success) announceMissingConsent(path, method, body.error);
     if (!nativeBearer || body.success || body.error.code !== "UNAUTHORIZED") {
       return body;
     }

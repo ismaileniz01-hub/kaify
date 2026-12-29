@@ -85,7 +85,7 @@ describe.each(SHAPES)("profile + billing services on the $name shape", ({ legacy
     h.user = makeFakeSupabaseClient(s.db, { role: "authenticated", uid: EDITOR });
     // K-065: body measurements need AI_HEALTH consent (real consent service).
     await s.db.query(
-      "insert into public.consent_records (user_id, consent_type, policy_version) values ($1, 'ai_health', 'ai_health_v2')",
+      "insert into public.consent_records (user_id, consent_type, policy_version) values ($1, 'ai_health', 'ai_health_v3')",
       [EDITOR],
     );
     const dto = await updateOwnProfile(EDITOR, {

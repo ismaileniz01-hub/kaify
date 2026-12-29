@@ -1,22 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { apiGet, apiPost } from "@/lib/api/client";
 import {
   CONSENT_TYPES,
-  PRIVACY_PATH,
+  MEDICAL_DISCLAIMER_PATH,
   PRIVACY_VERSION,
   TERMS_PATH,
   TERMS_VERSION,
 } from "@/lib/legal/constants";
+import {
+  CONSENT_REQUIRED_EVENT,
+  aiConsentPostponed,
+  rememberAiConsentLater,
+} from "@/lib/legal/consent-prompt";
 import { useLang } from "@/lib/lang-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import { hasNativeHandoffClient } from "@/lib/native/native-entry-boot";
 import { MotionDialog } from "@/components/ui/MotionDialog";
+import { LegalNoticeLinks } from "@/components/consent/LegalNoticeLinks";
 
-const SKIP_PREFIXES = ["/login", "/signup", "/privacy", "/terms", "/cookies", "/kvkk", "/disclaimer", "/delete-account", "/api/"];
+/** Settings stay reachable: exporting data and deleting the account need no consent. */
+const SKIP_PREFIXES = ["/login", "/signup", "/privacy", "/terms", "/cookies", "/kvkk", "/disclaimer", "/delete-account", "/settings", "/api/"];
 
 type ConsentStatus = {
   termsPrivacy: boolean;
@@ -24,30 +31,63 @@ type ConsentStatus = {
   photoAnalysis: boolean;
 };
 
+const LINK = "text-violet-300 underline";
+
+function Box({
+  checked,
+  onChange,
+  children,
+}: {
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  children: ReactNode;
+}) {
+  return (
+    <label className="flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
+      <input
+        type="checkbox"
+        checked={checked}
+        onChange={(e) => onChange(e.target.checked)}
+        className="mt-1"
+      />
+      <span className="text-sm text-zinc-300">{children}</span>
+    </label>
+  );
+}
+
 /**
- * Blocks AI features until Terms/Privacy (current policy version) and
- * health+AI consent are recorded. Version bumps after a legal pack require
- * re-accept — without this gate chat returns 403 FORBIDDEN.
+ * Two separate questions, asked one after the other:
+ * 1. Terms accepted + privacy notice read (current version). Needed to go on.
+ * 2. Health data and AI consent. Free choice: "Not now" closes it and the rest
+ *    of the app keeps working. The coaches ask again, because the server
+ *    refuses AI requests without this consent.
  */
 export function AiConsentGate() {
   const { t } = useLang();
   const pathname = usePathname();
   const [status, setStatus] = useState<ConsentStatus | null>(null);
   const [termsChecked, setTermsChecked] = useState(false);
+  const [noticeChecked, setNoticeChecked] = useState(false);
   const [healthChecked, setHealthChecked] = useState(false);
   const [aiChecked, setAiChecked] = useState(false);
+  const [postponed, setPostponed] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const needsTerms = status !== null && !status.termsPrivacy;
   const needsAi = status !== null && !status.aiHealth;
-  const open = needsTerms || needsAi;
+  const open = needsTerms || (needsAi && !postponed);
+  // Keeps the text of the question on screen while the dialog closes.
+  const [askingTerms, setAskingTerms] = useState(false);
+  if (open && askingTerms !== needsTerms) setAskingTerms(needsTerms);
 
   useEffect(() => {
     if (SKIP_PREFIXES.some((p) => pathname.startsWith(p))) {
       setStatus(null);
       return;
     }
+    // The coaches cannot answer without the consent, so the chat asks again.
+    setPostponed(!pathname.startsWith("/chat") && aiConsentPostponed());
 
     void (async () => {
       if (!hasNativeHandoffClient()) {
@@ -69,37 +109,47 @@ export function AiConsentGate() {
     })();
   }, [pathname]);
 
+  useEffect(() => {
+    const ask = (event: Event) => {
+      const type = (event as CustomEvent<{ consentType?: string }>).detail?.consentType;
+      const missingTerms = type === CONSENT_TYPES.TERMS_PRIVACY;
+      if (!missingTerms && type !== CONSENT_TYPES.AI_HEALTH) return;
+      setPostponed(false);
+      setStatus((prev) => {
+        const base = prev ?? { termsPrivacy: true, aiHealth: true, photoAnalysis: false };
+        return missingTerms ? { ...base, termsPrivacy: false } : { ...base, aiHealth: false };
+      });
+    };
+    window.addEventListener(CONSENT_REQUIRED_EVENT, ask);
+    return () => window.removeEventListener(CONSENT_REQUIRED_EVENT, ask);
+  }, []);
+
+  const canSubmit = askingTerms ? termsChecked && noticeChecked : healthChecked && aiChecked;
+
   const submit = async () => {
-    if (needsTerms && !termsChecked) return;
-    if (needsAi && (!healthChecked || !aiChecked)) return;
+    if (!canSubmit) return;
     setLoading(true);
     setError(null);
     try {
-      if (needsTerms) {
+      if (askingTerms) {
         await apiPost("/api/consent", {
           consentType: CONSENT_TYPES.TERMS_PRIVACY,
           metadata: {
             termsVersion: TERMS_VERSION,
             privacyVersion: PRIVACY_VERSION,
+            termsAccepted: true,
+            privacyNoticeRead: true,
             source: "app_reconsent_gate",
           },
         });
-      }
-      if (needsAi) {
+        setStatus((prev) => (prev ? { ...prev, termsPrivacy: true } : prev));
+      } else {
         await apiPost("/api/consent", {
           consentType: CONSENT_TYPES.AI_HEALTH,
           metadata: { healthData: true, aiProcessing: true },
         });
+        setStatus((prev) => (prev ? { ...prev, aiHealth: true } : prev));
       }
-      setStatus((prev) =>
-        prev
-          ? {
-              ...prev,
-              termsPrivacy: prev.termsPrivacy || needsTerms,
-              aiHealth: prev.aiHealth || needsAi,
-            }
-          : prev,
-      );
     } catch {
       setError(t("consent.error"));
     } finally {
@@ -107,13 +157,16 @@ export function AiConsentGate() {
     }
   };
 
-  const canSubmit = needsTerms
-    ? termsChecked && (!needsAi || (healthChecked && aiChecked))
-    : healthChecked && aiChecked;
+  const later = () => {
+    rememberAiConsentLater();
+    setPostponed(true);
+    setError(null);
+  };
 
   return (
     <MotionDialog
       open={open}
+      onClose={askingTerms ? undefined : later}
       labelledBy="ai-consent-title"
       variant="sheet"
       closeOnBackdrop={false}
@@ -122,66 +175,46 @@ export function AiConsentGate() {
     >
       <div data-sheet-scroll>
         <h2 id="ai-consent-title" className="text-lg font-bold text-white">
-          {needsTerms ? t("consent.terms.title") : t("consent.ai.title")}
+          {askingTerms ? t("consent.terms.title") : t("consent.ai.title")}
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-          {needsTerms ? t("consent.terms.desc") : t("consent.ai.desc")}
+          {askingTerms ? t("consent.terms.desc") : t("consent.ai.desc")}
         </p>
 
-        {needsTerms ? (
-          <label className="mt-4 flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-            <input
-              type="checkbox"
-              checked={termsChecked}
-              onChange={(e) => setTermsChecked(e.target.checked)}
-              className="mt-1"
-            />
-            <span className="text-sm text-zinc-300">
-              {t("consent.terms.accept_box")}{" "}
-              <Link href={TERMS_PATH} className="text-violet-300 underline">
-                {t("login.terms_link")}
-              </Link>{" "}
-              {t("common.and")}{" "}
-              <Link href={PRIVACY_PATH} className="text-violet-300 underline">
-                {t("login.privacy_link")}
-              </Link>
-              .
-            </span>
-          </label>
-        ) : null}
-
-        {needsAi ? (
-          <>
-            <label className="mt-4 flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-              <input
-                type="checkbox"
-                checked={healthChecked}
-                onChange={(e) => setHealthChecked(e.target.checked)}
-                className="mt-1"
-              />
-              <span className="text-sm text-zinc-300">{t("consent.ai.health")}</span>
-            </label>
-
-            <label className="mt-2 flex cursor-pointer gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-              <input
-                type="checkbox"
-                checked={aiChecked}
-                onChange={(e) => setAiChecked(e.target.checked)}
-                className="mt-1"
-              />
-              <span className="text-sm text-zinc-300">
+        <div className="mt-4 flex flex-col gap-2">
+          {askingTerms ? (
+            <>
+              <Box checked={termsChecked} onChange={setTermsChecked}>
+                {t("checkout.terms_consent")}{" "}
+                <Link href={TERMS_PATH} className={LINK}>
+                  {t("login.terms_link")}
+                </Link>
+                {" · "}
+                <Link href={MEDICAL_DISCLAIMER_PATH} className={LINK}>
+                  {t("login.disclaimer_link")}
+                </Link>
+              </Box>
+              <Box checked={noticeChecked} onChange={setNoticeChecked}>
+                {t("consent.notice_read")} <LegalNoticeLinks className={LINK} />
+              </Box>
+            </>
+          ) : (
+            <>
+              <Box checked={healthChecked} onChange={setHealthChecked}>
+                {t("consent.ai.health")}
+              </Box>
+              <Box checked={aiChecked} onChange={setAiChecked}>
                 {t("consent.ai.processing")}
-              </span>
-            </label>
-          </>
-        ) : null}
+              </Box>
+            </>
+          )}
+        </div>
 
-        <p className="mt-3 text-xs text-zinc-500">
-          {t("consent.ai.footer")}{" "}
-          <Link href={PRIVACY_PATH} className="text-violet-300 underline">
-            {t("login.privacy_link")}
-          </Link>
-        </p>
+        {askingTerms ? null : (
+          <p className="mt-3 text-xs text-zinc-500">
+            {t("consent.ai.footer")} <LegalNoticeLinks className={LINK} />
+          </p>
+        )}
 
         {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
 
@@ -193,10 +226,20 @@ export function AiConsentGate() {
         >
           {loading
             ? t("common.loading")
-            : needsTerms
+            : askingTerms
               ? t("consent.terms.accept")
               : t("consent.ai.accept")}
         </button>
+        {askingTerms ? null : (
+          <button
+            type="button"
+            disabled={loading}
+            onClick={later}
+            className="mt-2 min-h-11 w-full rounded-xl border border-white/15 py-3 text-sm font-semibold text-zinc-200"
+          >
+            {t("consent.later")}
+          </button>
+        )}
       </div>
     </MotionDialog>
   );

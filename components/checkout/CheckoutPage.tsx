@@ -9,7 +9,8 @@ import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
 import { hasFullPlan, MEMBERSHIP_PATH } from "@/lib/auth/post-auth-redirect";
-import { PRIVACY_PATH, REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
+import { REFUND_PATH, TERMS_PATH } from "@/lib/legal/constants";
+import { LegalNoticeLinks } from "@/components/consent/LegalNoticeLinks";
 import {
   PRICING_PLANS,
   YEARLY_DISCOUNT_PERCENT,
@@ -300,10 +301,6 @@ export function CheckoutPage() {
                     <Link href={TERMS_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
                       {t("legal.terms")}
                     </Link>
-                    {" · "}
-                    <Link href={PRIVACY_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
-                      {t("legal.privacy")}
-                    </Link>
                     <br />
                     {t("pricing.withdrawal_consent")}{" "}
                     <Link href={REFUND_PATH} className="text-purple-300 underline-offset-2 hover:underline" target="_blank">
@@ -312,6 +309,9 @@ export function CheckoutPage() {
                   </span>
                 </label>
               ) : null}
+              <p className="mt-2 px-1 text-xs text-zinc-400">
+                <LegalNoticeLinks newTab className="underline underline-offset-2 hover:text-zinc-200" />
+              </p>
 
               <button
                 type="button"

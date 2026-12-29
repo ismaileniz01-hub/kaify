@@ -5,6 +5,15 @@
 
 ---
 
+## 2026-12-29 - separate consents
+
+- Signup and re-consent: the Terms are accepted in one box, the privacy notice is confirmed as read in another. Login and checkout accept only the Terms and link the privacy documents as information.
+- Health/AI consent is asked on its own, says that data goes to AI companies in the United States, and can be refused ("Not now"). Settings stay reachable without any consent.
+- KVKK notice link: Turkish language or a device in Türkiye.
+- Consent versions `ai_health_v3`, `photo_analysis_v3`: members are asked again.
+- Cookie banner: no Terms wording; refusing looks the same as accepting.
+- Health numbers (weight, calories, water, steps) are no longer copied to the shared cache (`tests/compliance/no-health-data-in-cache.test.ts`).
+
 ## 2026-12-29 — Shorter, clearer legal texts (engineering)
 
 - Privacy Policy, Cookie Policy, KVKK notice **2026-12-29**, Terms **v2.2.0**, Refund Policy and Disclaimer. Privacy and Disclaimer now also in Turkish.
