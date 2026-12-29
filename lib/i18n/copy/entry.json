@@ -11,6 +11,12 @@
     "retry": "حاول مرة أخرى",
     "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
   },
+  "az": {
+    "back": "Girişə qayıt",
+    "opening": "Kaify açılır…",
+    "retry": "Yenidən cəhd et",
+    "sessionMissing": "Sessiya məlumatların yoxdur. Tətbiqi bağla və yenidən aç."
+  },
   "be": {
     "back": "Назад да ўваходу",
     "opening": "Адкрываю Kaify…",
@@ -125,6 +131,12 @@
     "retry": "もう一度試す",
     "sessionMissing": "セッション情報が見つかりません。アプリを閉じて、もう一度開いてください。"
   },
+  "kk": {
+    "back": "Кіру бетіне оралу",
+    "opening": "Kaify ашылуда…",
+    "retry": "Қайтадан көру",
+    "sessionMissing": "Сеанс мәліметтерің жоқ. Қолданбаны жауып, қайта аш."
+  },
   "ko": {
     "back": "로그인으로 돌아가기",
     "opening": "Kaify를 여는 중…",
@@ -232,6 +244,12 @@
     "opening": "Відкриваю Kaify…",
     "retry": "Ще одна спроба",
     "sessionMissing": "Бракує даних сеансу. Закрий застосунок і відкрий його знову."
+  },
+  "uz": {
+    "back": "Kirishga qaytish",
+    "opening": "Kaify ochilmoqda…",
+    "retry": "Qayta urinish",
+    "sessionMissing": "Seans maʼlumotlaringiz yoʻq. Ilovani yopib, qayta oching."
   },
   "zh-CN": {
     "back": "返回登录",

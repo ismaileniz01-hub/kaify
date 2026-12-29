@@ -9,6 +9,11 @@
     "retry": "حاول مرة أخرى",
     "title": "حدث خطأ ما"
   },
+  "az": {
+    "body": "Xəta komandamıza bildirildi. Yenidən cəhd et.",
+    "retry": "Yenidən cəhd et",
+    "title": "Nəsə düz getmədi"
+  },
   "be": {
     "body": "Пра памылку ўжо паведамлена нашай камандзе. Паспрабуй яшчэ раз.",
     "retry": "Паспрабаваць яшчэ раз",
@@ -104,6 +109,11 @@
     "retry": "もう一度試す",
     "title": "問題が発生しました"
   },
+  "kk": {
+    "body": "Қате туралы командамызға хабар берілді. Қайтадан көр.",
+    "retry": "Қайтадан көру",
+    "title": "Бірдеңе дұрыс болмады"
+  },
   "ko": {
     "body": "오류가 저희 팀에 전달됐어요. 다시 시도해 주세요.",
     "retry": "다시 해 보기",
@@ -193,6 +203,11 @@
     "body": "Про помилку повідомлено нашій команді. Спробуй ще раз.",
     "retry": "Ще одна спроба",
     "title": "Щось пішло не так"
+  },
+  "uz": {
+    "body": "Xato haqida jamoamizga xabar berildi. Qayta urinib koʻring.",
+    "retry": "Qayta urinish",
+    "title": "Nimadir xato ketdi"
   },
   "zh-CN": {
     "body": "错误已报告给我们的团队。请重试。",
