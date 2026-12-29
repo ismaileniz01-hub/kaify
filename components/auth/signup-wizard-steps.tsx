@@ -7,6 +7,7 @@
 import { useMemo, type Dispatch, type SetStateAction } from "react";
 import { Leaf, Mail, Sparkles, User } from "lucide-react";
 import { LegalConsentCheckbox } from "@/components/auth/AuthModeToggle";
+import { isEmail } from "@/components/auth/SignupOpening";
 import { AppleMark, GoogleMark } from "@/components/auth/provider-marks";
 import { HealthConsentChecks } from "@/components/consent/HealthConsentChecks";
 import type { SocialProvider } from "@/lib/auth/social-email";
@@ -685,6 +686,9 @@ export function SignupEmailStep({
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? errorId : undefined}
         />
+        <svg className="join-okay" data-on={isEmail(email)} viewBox="0 0 24 24" aria-hidden>
+          <path d="M5 12.5l4.6 4.6L19 7.5" pathLength={1} />
+        </svg>
       </div>
       <div className="join-legal" data-missing={error === t("signup.social.need_terms")}>
         <LegalConsentCheckbox

@@ -1826,8 +1826,5 @@
   "chat.score.last_scan": "Önceki tarama",
   "chat.score.this_scan": "Bu tarama",
   "signup.kai.day": "{day}. gün",
-  "signup.kai.grow": "Ben küçük başlıyorum. Her gün gelirsen seninle birlikte büyürüm.",
-  "signup.kai.happy": "E-postan tamam. Alttaki kutuyu da işaretle, başlayalım.",
-  "signup.kai.ready": "Her şey hazır. Devam et, kodunu göndereyim.",
-  "signup.kai.ask": "Önce alttaki kutuyu işaretlemen gerekiyor."
+  "signup.kai.grow": "Ben küçük başlıyorum. Her gün gelirsen seninle birlikte büyürüm."
 }

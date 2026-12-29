@@ -20,7 +20,7 @@
     radial-gradient(1.5px 1.5px at 46% 14%, #fff 50%, transparent 51%),
     radial-gradient(1px 1px at 63% 9%, #cfe4ff 50%, transparent 51%),
     radial-gradient(1.5px 1.5px at 92% 38%, #e9ddff 50%, transparent 51%),
-    radial-gradient(ellipse 60% 55% at 26% 62%, color-mix(in srgb, var(--coach) 17%, transparent), transparent 72%),
+    radial-gradient(ellipse 60% 55% at var(--glow-x, 26%) 62%, color-mix(in srgb, var(--coach) 17%, transparent), transparent 72%),
     radial-gradient(ellipse 80% 60% at 75% 0%, rgba(88, 40, 180, 0.3), transparent 62%),
     linear-gradient(180deg, #0a0518 0%, var(--k-abyss) 85%);
 }
@@ -472,43 +472,6 @@
 }
 
 @media (max-width: 1023px) {
-  /* First screen of a phone: Kai himself, in the room his round picture had. */
-  .join-stage[data-kai="true"] {
-    display: grid;
-    grid-template-columns: 6.25rem minmax(0, 1fr);
-    column-gap: 0.75rem;
-  }
-
-  .join-stage[data-kai="true"] .join-title {
-    grid-column: 1 / -1;
-  }
-
-  .join-stage[data-kai="true"] .join-says {
-    grid-area: 2 / 2;
-    min-height: 7.7rem;
-    margin-top: 0.8rem;
-  }
-
-  .join-stage[data-kai="true"] .join-says .join-face,
-  .join-stage[data-kai="true"] .join-figure:not(.join-figure--kai),
-  .join-stage[data-kai="true"] .join-figure-name {
-    display: none;
-  }
-
-  .join-stage[data-kai="true"] .join-bubble {
-    padding: 0.6rem 0.85rem 0.7rem;
-    font-size: 0.9rem;
-    line-height: 1.45;
-  }
-
-  .join-stage[data-kai="true"] .join-figures {
-    position: relative;
-    display: block;
-    grid-area: 2 / 1;
-    height: 6.4rem;
-    margin-top: 0.8rem;
-  }
-
   /* On a phone the title is only needed once; the coach and the question stay. */
   .join-stage[data-started="true"] .join-title {
     position: absolute;
@@ -525,12 +488,6 @@
   .join-grid {
     gap: 1rem;
     max-width: 34rem;
-  }
-}
-
-@media (max-width: 359px) {
-  .join-stage[data-kai="true"] .join-says {
-    min-height: 8.1rem;
   }
 }
 

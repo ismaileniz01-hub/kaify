@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
 import { Check } from "lucide-react";
-import { SignupKai, useKaiGrowth, type KaiMood } from "@/components/auth/SignupKai";
+import { SignupKai, useKaiGrowth } from "@/components/auth/SignupKai";
 import { COACH_ROSTER, type CoachArt, type CoachId } from "@/components/landing/coach-roster";
 import { useLang } from "@/lib/lang-context";
 import { publicAssetUrl } from "@/lib/public-asset-url";
@@ -44,23 +44,20 @@ function Face({ coach }: { coach: CoachArt }) {
 export function SignupStage({
   step,
   started,
-  mood,
   says,
   saysId,
 }: {
   step: string;
   started: boolean;
-  mood: KaiMood;
   says: string;
   saysId: string;
 }) {
   const { t } = useLang();
   const coach = coachForStep(step);
-  const { level, touring, pick } = useKaiGrowth(mood);
-  const calm = mood === "idle" || mood === "typing";
-  const line = coach.id !== "kai" || (calm && !touring) ? says : t(`signup.kai.${calm ? "grow" : mood}`);
+  const { level, touring, pick } = useKaiGrowth(step === "about");
+  const line = touring ? t("signup.kai.grow") : says;
   return (
-    <div className="join-stage" data-started={started} data-kai={step === "email"}>
+    <div className="join-stage" data-started={started}>
       <h1 className="landing-display join-title">{t("signup.page.title")}</h1>
       <div className="join-says">
         <Face coach={coach} />
@@ -81,7 +78,7 @@ export function SignupStage({
           >
             <span className="join-figure-name" aria-hidden>{entry.name}</span>
             {entry.id === "kai" ? (
-              <SignupKai mood={mood} level={level} onPick={pick} />
+              <SignupKai level={level} onPick={pick} />
             ) : (
               <Image src={publicAssetUrl(entry.figure)} alt="" width={512} height={512} sizes="26rem" />
             )}

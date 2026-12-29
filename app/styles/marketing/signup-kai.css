@@ -1,6 +1,6 @@
 /* ===== SIGN-UP · KAI =====
- * He grows once through his four forms, then he is the baby again. He breathes,
- * blinks, and reacts to the form (data-mood). */
+ * He grows once through his four forms, then he is the baby again. He breathes
+ * and blinks. */
 .join-kai {
   --days: 0rem;
   position: absolute;
@@ -18,7 +18,7 @@
   position: absolute;
   bottom: 0;
   --w: calc(min(100cqw - var(--days), 96cqh) * var(--size));
-  left: calc(var(--centred, 0) * (100cqw - var(--w)) / 2);
+  left: 0;
   width: var(--w);
   aspect-ratio: 503 / 512;
   transform-origin: 45% 100%;
@@ -56,22 +56,6 @@
   stroke-linecap: round;
 }
 
-.join-kai-lash--happy,
-.join-kai[data-mood="happy"] .join-kai-lash--blink,
-.join-kai[data-mood="ready"] .join-kai-lash--blink {
-  visibility: hidden;
-}
-
-.join-kai[data-mood="happy"] .join-kai-lids,
-.join-kai[data-mood="ready"] .join-kai-lids {
-  opacity: 1;
-}
-
-.join-kai[data-mood="happy"] .join-kai-lash--happy,
-.join-kai[data-mood="ready"] .join-kai-lash--happy {
-  visibility: visible;
-}
-
 .join-kai-light {
   position: absolute;
   bottom: 0;
@@ -83,33 +67,13 @@
   opacity: 0;
 }
 
-.join-kai-day {
-  position: absolute;
-  inset-inline: 0;
-  top: calc(100% + 0.15rem);
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-align: center;
-  color: #cdb8ff;
-}
-
 .join-days {
   display: none;
-}
-
-@media (max-width: 1023px) {
-  .join-kai {
-    --centred: 1;
-  }
 }
 
 @media (min-width: 1024px) {
   .join-kai {
     --days: 5.5rem;
-  }
-
-  .join-kai-day {
-    display: none;
   }
 
   /* The days he grows on, from the ground up. */
@@ -222,31 +186,6 @@
     animation: join-kai-blink 4.4s step-end infinite;
   }
 
-  .join-kai[data-mood="happy"] .join-kai-lids,
-  .join-kai[data-mood="ready"] .join-kai-lids {
-    animation: none;
-  }
-
-  .join-kai-body {
-    transition: transform 0.5s var(--ease-out);
-  }
-
-  .join-kai[data-mood="typing"] .join-kai-body {
-    transform: translateX(2.5%) rotate(5deg);
-  }
-
-  .join-kai[data-mood="happy"] .join-kai-body {
-    animation: join-kai-hop 0.62s ease-in-out 2;
-  }
-
-  .join-kai[data-mood="ready"] .join-kai-body {
-    animation: join-kai-hop 0.62s ease-in-out 1;
-  }
-
-  .join-kai[data-mood="ask"] .join-kai-body {
-    transform: translateX(2.5%) rotate(5deg);
-    animation: join-kai-nudge 0.55s ease-in-out 2;
-  }
 }
 
 @keyframes join-kai-light {
@@ -278,30 +217,5 @@
   54%,
   60% {
     opacity: 1;
-  }
-}
-
-@keyframes join-kai-hop {
-  0%,
-  100% {
-    transform: none;
-  }
-
-  18% {
-    transform: scale(1.06, 0.92);
-  }
-
-  50% {
-    transform: translateY(-9%) scale(0.97, 1.04);
-  }
-
-  84% {
-    transform: scale(1.04, 0.95);
-  }
-}
-
-@keyframes join-kai-nudge {
-  50% {
-    transform: translateX(6%) rotate(9deg);
   }
 }
