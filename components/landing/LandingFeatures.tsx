@@ -1,34 +1,21 @@
 "use client";
 
-import Image from "next/image";
 import { useLang } from "@/lib/lang-context";
-import { boardScreens, type AppScreen } from "@/lib/marketing/app-screens";
+import type { AppScreenId } from "@/lib/marketing/app-screens";
+import { AppPhone } from "./AppPhone";
 
-function Phone({ screen, side = false, alt }: { screen: AppScreen; side?: boolean; alt: string }) {
-  return (
-    <div className={`home-phone${side ? " home-phone--side" : ""}`} data-phone={side ? undefined : true}>
-      <span className="home-phone-glare" aria-hidden />
-      <Image
-        src={screen.src}
-        alt={alt}
-        width={screen.width}
-        height={screen.height}
-        sizes={side ? "(min-width: 1024px) 16vw, 45vw" : "(min-width: 1024px) 20vw, 60vw"}
-        className="home-phone-screen"
-      />
-    </div>
-  );
-}
+/** Left to right on wide screens; phones swipe through them, the home screen first. */
+const BOARD: readonly { id: AppScreenId; depth: string }[] = [
+  { id: "alex", depth: "-1.4" },
+  { id: "maya", depth: "-0.6" },
+  { id: "home", depth: "0.6" },
+  { id: "leo", depth: "-0.6" },
+  { id: "week", depth: "-1.4" },
+];
 
-/**
- * The app story, told only with real screenshots of the app
- * (lib/marketing/app-screens.ts): the home screen in the middle, and up to
- * two more real screens beside it once they are added. No sample numbers.
- */
+/** The app story, told only with real screenshots of the app (lib/marketing/app-screens.ts). */
 export function LandingFeatures() {
   const { t } = useLang();
-  const [home, ...sides] = boardScreens();
-  const [left, right] = sides;
 
   return (
     <section id="features" className="home-section home-features" aria-labelledby="home-features-title">
@@ -42,27 +29,22 @@ export function LandingFeatures() {
           <p className="landing-lead">{t("landing.features.description")}</p>
         </header>
 
-        {home ? (
-          <div className="home-board-scene" data-scene="board">
-            <div className={`home-board${sides.length === 0 ? " home-board--single" : ""}`} data-board>
-              {left ? (
-                <div className="home-board-col home-board-col--side" data-layer="-1">
-                  <Phone screen={left} side alt={t(left.altKey)} />
-                </div>
-              ) : null}
-
-              <div className="home-board-col home-board-col--phone" data-layer="0.6">
-                <Phone screen={home} alt={t(home.altKey)} />
+        <div className="home-board-scene" data-scene="board">
+          <div
+            className="home-board home-board--five"
+            data-board
+            role="group"
+            aria-label={t("landing.screens.example")}
+            tabIndex={0}
+          >
+            {BOARD.map(({ id, depth }) => (
+              <div key={id} className={`home-board-col home-board-col--${id === "home" ? "phone" : "side"}`} data-layer={depth}>
+                <AppPhone screen={id} main={id === "home"} />
               </div>
-
-              {right ? (
-                <div className="home-board-col home-board-col--side" data-layer="-1.4">
-                  <Phone screen={right} side alt={t(right.altKey)} />
-                </div>
-              ) : null}
-            </div>
+            ))}
           </div>
-        ) : null}
+        </div>
+        <p className="home-demo-note">{t("landing.screens.example")}</p>
       </div>
     </section>
   );

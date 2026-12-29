@@ -1,7 +1,21 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Camera, Flame, Plus, Sparkles, UserRound, Users } from "lucide-react";
+import {
+  Bot,
+  CalendarClock,
+  Camera,
+  Flame,
+  Globe,
+  House,
+  Plus,
+  ShieldCheck,
+  Sparkles,
+  Undo2,
+  UserRound,
+  Users,
+  Utensils,
+} from "lucide-react";
 import { useLang } from "@/lib/lang-context";
 
 const FAQ_ITEMS = [
@@ -10,6 +24,13 @@ const FAQ_ITEMS = [
   { qKey: "landing.faq.q3", aKey: "landing.faq.a3", accent: "#3ddc97", Icon: Camera },
   { qKey: "landing.faq.q4", aKey: "landing.faq.a4", accent: "#5aa9ff", Icon: Users },
   { qKey: "landing.faq.q5", aKey: "landing.faq.a5", accent: "#ff8a3d", Icon: Flame },
+  { qKey: "landing.faq.q6", aKey: "landing.faq.a6", accent: "#b48cff", Icon: Bot },
+  { qKey: "landing.faq.q7", aKey: "landing.faq.a7", accent: "#ff5c61", Icon: House },
+  { qKey: "landing.faq.q8", aKey: "landing.faq.a8", accent: "#3ddc97", Icon: Utensils },
+  { qKey: "landing.faq.q9", aKey: "landing.faq.a9", accent: "#7cc4ff", Icon: ShieldCheck },
+  { qKey: "landing.faq.q10", aKey: "landing.faq.a10", accent: "#ffc861", Icon: CalendarClock },
+  { qKey: "landing.faq.q11", aKey: "landing.faq.a11", accent: "#ff8a3d", Icon: Undo2 },
+  { qKey: "landing.faq.q12", aKey: "landing.faq.a12", accent: "#5aa9ff", Icon: Globe },
 ] as const;
 
 export function LandingFAQ() {

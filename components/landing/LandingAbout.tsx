@@ -2,37 +2,51 @@
 
 import {
   BarChart3,
+  Brain,
+  Camera,
   Check,
   Dumbbell,
   Flame,
   Gem,
-  MessageCircle,
-  PersonStanding,
   PieChart,
   Salad,
+  ScanLine,
+  ShieldCheck,
 } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
-import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
+import {
+  ELSEWHERE_PRICE,
+  PRICING_PLANS,
+  formatPrice,
+  formatSavings,
+  getDailyPrice,
+  getPlanSavings,
+  getYearlyTotal,
+} from "@/lib/marketing/pricing-plans";
 import { SplitWords } from "./SplitWords";
 
 const PILLARS = [
-  { icon: BarChart3, key: "analytics", color: "#3ddc97" },
-  { icon: MessageCircle, key: "coaching", color: "#5aa9ff" },
+  { icon: Brain, key: "coaching", color: "#b48cff" },
+  { icon: Dumbbell, key: "workouts", color: "#ff5c61" },
+  { icon: Camera, key: "meals", color: "#3ddc97" },
+  { icon: ScanLine, key: "body", color: "#5aa9ff" },
+  { icon: BarChart3, key: "analytics", color: "#7cc4ff" },
   { icon: Flame, key: "streaks", color: "#ff8a3d" },
   { icon: Gem, key: "rewards", color: "#ffc861" },
+  { icon: ShieldCheck, key: "privacy", color: "#3ddc97" },
 ] as const;
 
-/** What hiring each piece separately typically costs (same figures as before the redesign). */
+/** The lowest usual US prices; the sources are named under the list. */
 const ELSEWHERE = [
-  { key: "trainer", price: "$50+", icon: Dumbbell },
-  { key: "nutrition", price: "$40+", icon: Salad },
-  { key: "calories", price: "$10+", icon: PieChart },
-  { key: "posture", price: "$40+", icon: PersonStanding },
+  { key: "trainer", price: ELSEWHERE_PRICE.trainer, icon: Dumbbell },
+  { key: "nutrition", price: ELSEWHERE_PRICE.nutritionist, icon: Salad },
+  { key: "calories", price: ELSEWHERE_PRICE.app, icon: PieChart },
 ] as const;
 
 export function LandingAbout() {
   const { t } = useLang();
-  const startingPrice = formatPrice(PRICING_PLANS[0].priceMonthly);
+  const plan = PRICING_PLANS[0];
+  const savings = getPlanSavings(plan);
 
   return (
     <section id="about" className="home-section home-about" aria-labelledby="home-about-title">
@@ -88,10 +102,11 @@ export function LandingAbout() {
                   <item.icon className="home-receipt-icon h-4 w-4" aria-hidden />
                   <span className="home-receipt-label">{t(`landing.value.item.${item.key}`)}</span>
                   <span className="home-receipt-dots" aria-hidden />
-                  <s className="home-receipt-price">{item.price}</s>
+                  <s className="home-receipt-price">{`$${item.price}+`}</s>
                 </li>
               ))}
             </ul>
+            <p className="home-value-note">{t("landing.value.source")}</p>
           </div>
 
           <div className="home-value-card" data-tilt>
@@ -108,15 +123,24 @@ export function LandingAbout() {
             </div>
             <p className="home-value-price">
               <span className="home-value-from">{t("landing.value.starting_from")}</span>
-              <span className="landing-display home-value-amount">{startingPrice}</span>
+              <span className="landing-display home-value-amount">
+                {formatPrice(getDailyPrice(plan, "yearly"))}
+                <span className="home-value-unit">/{t("pricing.unit.day")}</span>
+              </span>
             </p>
-            <p className="home-value-note">{t("pricing.depends_on_region")}</p>
+            <p className="home-value-charged">
+              {t("pricing.day.charged_year", { amount: formatPrice(getYearlyTotal(plan)) })}
+            </p>
             <p className="home-value-save">
               {t("landing.value.save_up_to")}{" "}
-              <strong>$125+/{t("pricing.unit.month")}</strong>
+              <strong>
+                {formatSavings(savings.monthlyVsElsewhere)}/{t("pricing.unit.month")}
+              </strong>
               <span className="max-sm:hidden">
                 {" · "}
-                <strong>$1,500+/{t("pricing.unit.year")}</strong>
+                <strong>
+                  {formatSavings(savings.yearlyVsElsewhere)}/{t("pricing.unit.year")}
+                </strong>
               </span>
             </p>
             <p className="home-value-note">{t("landing.value.comparison_note")}</p>

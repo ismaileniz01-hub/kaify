@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
-import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
+import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
 
 /**
  * Phones and tablets: once the hero's buttons have scrolled away, a slim bar
@@ -14,7 +14,8 @@ import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
 export function LandingStickyBar() {
   const { t } = useLang();
   const [show, setShow] = useState(false);
-  const startingPrice = formatPrice(PRICING_PLANS[0].priceMonthly);
+  const day = formatPrice(getDailyPrice(PRICING_PLANS[0], "yearly"));
+  const total = formatPrice(getYearlyTotal(PRICING_PLANS[0]));
 
   useEffect(() => {
     if (typeof IntersectionObserver === "undefined") return;
@@ -48,11 +49,11 @@ export function LandingStickyBar() {
   return (
     <div className="home-sticky" data-show={show} inert={!show}>
       <p className="home-sticky-price">
-        <span className="home-sticky-from">{t("landing.value.starting_from")}</span>
         <span className="home-sticky-amount">
-          {startingPrice}
-          <span className="home-sticky-unit">/{t("pricing.unit.month")}</span>
+          {day}
+          <span className="home-sticky-unit">/{t("pricing.unit.day")}</span>
         </span>
+        <span className="home-sticky-from">{t("pricing.day.charged_year", { amount: total })}</span>
       </p>
       <Link href="/pricing" className="landing-btn landing-btn--primary home-sticky-cta">
         {t("landing.pricing.explore_plans")}

@@ -10,40 +10,24 @@ export const ONE_TIME_PRICE_EUR = 3400;
 export type BillingInterval = "monthly" | "yearly";
 
 export type ElsewhereStackItem = {
-  label: string;
-  priceLabel: string;
+  key: "trainer" | "nutritionist" | "app";
+  /** How many of them in a month. */
+  count: number;
+  amount: number;
   icon: string;
 };
 
-/** What users typically pay when hiring separate coaches/tools — scales by plan tier. */
-export const ELSEWHERE_STACK_BY_PLAN: Record<PlanId, ElsewhereStackItem[]> = {
-  essential: [
-    { label: "Personal Trainer", priceLabel: "$50+", icon: "🏋️" },
-    { label: "Nutrition Coach", priceLabel: "$40+", icon: "🥗" },
-    { label: "Calorie Tracking", priceLabel: "$10+", icon: "📊" },
-    { label: "Posture Coach", priceLabel: "$40+", icon: "🧍" },
-  ],
-  pro: [
-    { label: "Personal Trainer (2× sessions)", priceLabel: "$80+", icon: "🏋️" },
-    { label: "Nutrition Coach (weekly check-ins)", priceLabel: "$60+", icon: "🥗" },
-    { label: "Calorie & macro tracking", priceLabel: "$15+", icon: "📊" },
-    { label: "Posture & mobility coach", priceLabel: "$50+", icon: "🧍" },
-  ],
-  premium: [
-    { label: "VIP Personal Trainer", priceLabel: "$110+", icon: "🏋️" },
-    { label: "Dedicated Nutrition Coach", priceLabel: "$85+", icon: "🥗" },
-    { label: "Advanced macro analytics", priceLabel: "$20+", icon: "📊" },
-    { label: "Physique & posture specialist", priceLabel: "$65+", icon: "🧍" },
-    { label: "Priority team + fastest replies", priceLabel: "$60+", icon: "💬" },
-  ],
-};
+/**
+ * The lowest usual US price of the same kind of help. Only figures with a
+ * public source may be shown on the site:
+ * trainer $50-90 a session: https://www.trainerize.com/blog/how-much-to-charge-for-personal-training/
+ * nutritionist $70-100 a visit: https://www.noom.com/blog/how-much-does-it-cost-to-see-a-nutritionist/
+ * calorie app $10+ a month: MyFitnessPal Premium is reported at $19.99 a month (December 2026)
+ */
+export const ELSEWHERE_PRICE = { trainer: 50, nutritionist: 70, app: 10 } as const;
 
-/** Monthly stack total used for savings math — higher tiers = more you'd spend elsewhere. */
-export const ELSEWHERE_MONTHLY_BY_PLAN: Record<PlanId, number> = {
-  essential: 140,
-  pro: 205,
-  premium: 340,
-};
+/** Trainer sessions set beside each plan: one, two, or one a week. */
+const SESSIONS_BY_PLAN: Record<PlanId, number> = { essential: 1, pro: 2, premium: 4 };
 
 /** Annual billing = 12 months at 20% off the monthly price. */
 export const YEARLY_DISCOUNT = 0.2;
@@ -83,13 +67,14 @@ export const PRICING_PLANS: PricingPlan[] = [
     priceMonthly: 14.99,
     tagline: "Start strong",
     description:
-      "Build the habit with your full coaching team, real analytics, and Kai by your side.",
+      "For a question or two a day. The whole team, your analytics and Kai by your side.",
     accent: "zinc",
     perks: [
-      "All 4 AI coaches unlocked",
-      "10M coaching tokens / month",
-      "2 Maya meal scans / day",
-      "1 Leo physique scan / week",
+      "All 4 AI coaches, one memory",
+      "About 500 messages a month",
+      "2 meal photos a day",
+      "1 body photo a week",
+      "110 exercises with moving demos",
       "Streaks, gems & Kai",
     ],
   },
@@ -97,38 +82,33 @@ export const PRICING_PLANS: PricingPlan[] = [
     id: "pro",
     name: "Pro",
     priceMonthly: 24.99,
-    tagline: "Most chosen",
+    tagline: "The full team, every week",
     description:
-      "Train with more depth — higher capacity, more scans, priority replies, and team chat.",
+      "For people who train most of the week. More room to talk, more photos and the weekly Team Chat.",
     popular: true,
     accent: "purple",
     perks: [
       "Everything in Essential",
-      "25M coaching tokens / month",
-      "3 Maya meal scans / day",
-      "2 Leo physique scans / week",
-      "Priority AI responses",
-      "Team chat with coaches",
-      "Advanced coach memory",
+      "Weekly Team Chat with all four coaches",
+      "About 1,250 messages a month",
+      "3 meal photos a day",
+      "2 body photos a week",
     ],
   },
   {
     id: "premium",
     name: "Premium",
     priceMonthly: 34.99,
-    tagline: "No limits mindset",
+    tagline: "Ask them everything",
     description:
-      "Maximum coaching power for athletes and ambitious builders who want every advantage.",
+      "For people who ask their coaches everything. The highest limits we offer.",
     accent: "amber",
     perks: [
       "Everything in Pro",
-      "40M coaching tokens / month",
-      "5 Maya meal scans / day",
-      "3 Leo physique scans / week",
-      "Deepest coach memory",
-      "Fastest priority responses",
-      "VIP support priority",
-      "Full Kaify Ai experience",
+      "About 2,000 messages a month",
+      "5 meal photos a day",
+      "3 body photos a week",
+      "Your support request is answered first",
     ],
   },
 ];
@@ -163,6 +143,30 @@ export function getDisplayPrice(
   };
 }
 
+/**
+ * The plan divided by the days of a year, to the cent. Always show it with the
+ * amount that is really charged (getChargedAmount) next to it.
+ */
+export function getDailyPrice(
+  plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">,
+  interval: BillingInterval,
+): number {
+  return roundMoney((interval === "monthly" ? plan.priceMonthly * 12 : getYearlyTotal(plan)) / 365);
+}
+
+/** What leaves the card: once a month or once a year. */
+export function getChargedAmount(
+  plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">,
+  interval: BillingInterval,
+): number {
+  return interval === "monthly" ? plan.priceMonthly : getYearlyTotal(plan);
+}
+
+/** What a year costs less when it is paid at once. */
+export function getYearlySaving(plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">): number {
+  return roundMoney(plan.priceMonthly * 12 - getYearlyTotal(plan));
+}
+
 export type PlanSavings = {
   monthlyVsElsewhere: number;
   yearlyVsElsewhere: number;
@@ -173,11 +177,16 @@ export type PlanSavings = {
 };
 
 export function getElsewhereStackItems(planId: PlanId): ElsewhereStackItem[] {
-  return ELSEWHERE_STACK_BY_PLAN[planId];
+  const sessions = SESSIONS_BY_PLAN[planId];
+  return [
+    { key: "trainer", count: sessions, amount: sessions * ELSEWHERE_PRICE.trainer, icon: "🏋️" },
+    { key: "nutritionist", count: 1, amount: ELSEWHERE_PRICE.nutritionist, icon: "🥗" },
+    { key: "app", count: 1, amount: ELSEWHERE_PRICE.app, icon: "📊" },
+  ];
 }
 
 export function getElsewhereMonthlyBase(planId: PlanId): number {
-  return ELSEWHERE_MONTHLY_BY_PLAN[planId];
+  return getElsewhereStackItems(planId).reduce((sum, item) => sum + item.amount, 0);
 }
 
 export function getPlanSavings(
@@ -206,9 +215,9 @@ export function formatSavings(amount: number): string {
 export const PLAN_COMPARISON: PlanFeature[] = [
   {
     label: "Best for",
-    essential: "Getting consistent",
-    pro: "Training seriously",
-    premium: "Going all-in",
+    essential: "A question or two a day",
+    pro: "Training most of the week",
+    premium: "Asking everything",
     highlight: true,
   },
   {
@@ -218,34 +227,34 @@ export const PLAN_COMPARISON: PlanFeature[] = [
     premium: true,
   },
   {
-    label: "Monthly coaching capacity",
-    essential: "10M tokens / month",
-    pro: "25M tokens / month",
-    premium: "40M tokens / month",
+    label: "Messages a month, estimated",
+    essential: "500",
+    pro: "1,250",
+    premium: "2,000",
     highlight: true,
   },
   {
-    label: "Maya meal photo scans",
+    label: "Meal photos for Maya",
     essential: "2 / day",
     pro: "3 / day",
     premium: "5 / day",
     highlight: true,
   },
   {
-    label: "Leo physique progress scans",
+    label: "Body photos for Leo",
     essential: "1 / week",
     pro: "2 / week",
     premium: "3 / week",
     highlight: true,
   },
   {
-    label: "Smart analytics dashboard",
+    label: "Progress by day, week and month",
     essential: true,
     pro: true,
     premium: true,
   },
   {
-    label: "Meal logging with coach approval",
+    label: "Meals saved only after your yes",
     essential: true,
     pro: true,
     premium: true,
@@ -275,38 +284,29 @@ export const PLAN_COMPARISON: PlanFeature[] = [
     premium: true,
   },
   {
-    label: "Team chat with coaches",
+    label: "Weekly Team Chat with all four coaches",
     essential: false,
     pro: true,
     premium: true,
     highlight: true,
   },
   {
-    label: "Priority AI response speed",
-    essential: false,
-    pro: "Priority",
-    premium: "Fastest",
-    highlight: true,
+    label: "110 exercises with moving demos",
+    essential: true,
+    pro: true,
+    premium: true,
   },
   {
-    label: "Coach memory & conversation depth",
-    essential: "Standard",
-    pro: "Advanced",
-    premium: "Deepest",
-    highlight: true,
+    label: "One memory for all coaches",
+    essential: true,
+    pro: true,
+    premium: true,
   },
   {
-    label: "Support",
-    essential: "Standard",
-    pro: "Priority",
-    premium: "VIP",
-    highlight: true,
-  },
-  {
-    label: "Why upgrade",
-    essential: "Solid start",
-    pro: "Best value",
-    premium: "Maximum power",
+    label: "Support from a person",
+    essential: "Within 24 hours, usually",
+    pro: "Within 24 hours, usually",
+    premium: "First in line",
     highlight: true,
   },
 ];

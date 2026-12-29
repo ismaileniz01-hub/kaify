@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Smartphone } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
-import { PRICING_PLANS, formatPrice } from "@/lib/marketing/pricing-plans";
+import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
 import { COACH_ROSTER } from "./coach-roster";
 import { requestCoach } from "./coach-events";
 import { StoreBadges } from "./StoreBadges";
@@ -18,7 +18,8 @@ const coachKey = (id: string, field: string) => `landing.coaches.${id}.${field}`
 
 export function LandingHero() {
   const { t } = useLang();
-  const startingPrice = formatPrice(PRICING_PLANS[0].priceMonthly);
+  const day = formatPrice(getDailyPrice(PRICING_PLANS[0], "yearly"));
+  const total = formatPrice(getYearlyTotal(PRICING_PLANS[0]));
 
   return (
     <section className="home-hero" aria-labelledby="home-hero-title" data-scene="hero">
@@ -73,7 +74,7 @@ export function LandingHero() {
           </div>
 
           <p className="home-hero-hint home-enter" style={{ "--d": "600ms" } as React.CSSProperties}>
-            {t("landing.hero.price_hint", { price: startingPrice })}
+            {t("landing.hero.price_hint", { day, total })}
           </p>
 
           <StoreBadges className="home-enter" />

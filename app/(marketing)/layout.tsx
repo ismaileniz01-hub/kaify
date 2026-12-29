@@ -14,6 +14,7 @@ import "../styles/marketing/home-coaches.css";
 import "../styles/marketing/home-progress.css";
 import "../styles/marketing/home-close.css";
 import "../styles/marketing/home-motion.css";
+import "../styles/marketing/home-demos.css";
 /* Details first: pricing-page.css ends with the phone overrides for both. */
 import "../styles/marketing/pricing-details.css";
 import "../styles/marketing/pricing-page.css";

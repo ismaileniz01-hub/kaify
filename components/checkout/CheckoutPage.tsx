@@ -27,8 +27,6 @@ const KAI_BY_PLAN: Record<PlanId, string> = {
   premium: "/avatars/kai-level-4.webp",
 };
 
-const PERK_COUNT: Record<PlanId, number> = { essential: 5, pro: 7, premium: 8 };
-
 const SPARKS = [
   { left: "12%", bottom: "8%", delay: "0s" },
   { left: "28%", bottom: "2%", delay: "1.4s" },
@@ -302,7 +300,7 @@ export function CheckoutPage() {
                 <p className="mt-2 text-[11px] leading-relaxed text-zinc-500">{t("checkout.tax_note")}</p>
 
                 <ul className="mt-4 grid gap-2 border-t border-white/8 pt-4">
-                  {Array.from({ length: PERK_COUNT[planId] }, (_, i) => (
+                  {plan.perks.map((_, i) => (
                     <li
                       key={`${planId}-${i}`}
                       className={`${styles.perk} flex items-center gap-2.5 text-sm text-zinc-200`}

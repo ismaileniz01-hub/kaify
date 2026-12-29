@@ -8,7 +8,7 @@ import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { COACH_STARTERS } from "@/lib/chat/starters";
-import { PLAN_COMPARISON, PRICING_PLANS } from "@/lib/marketing/pricing-plans";
+import { PLAN_COMPARISON, PRICING_PLANS, getDailyPrice } from "@/lib/marketing/pricing-plans";
 import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -48,9 +48,39 @@ describe("F2 product events allowlist", () => {
 });
 
 describe("F2 trust claims", () => {
-  it("uses numeric monthly token limits", () => {
-    expect(PRICING_PLANS[0].perks.join(" ")).toMatch(/10M coaching tokens/);
-    expect(PLAN_COMPARISON.find((row) => row.label.includes("capacity"))?.essential).toBe("10M tokens / month");
+  it("names the limits of each plan in numbers, and Team Chat only where it exists", () => {
+    const row = (word: string) => PLAN_COMPARISON.find((entry) => entry.label.includes(word));
+    expect(PRICING_PLANS.map((plan) => plan.perks.find((perk) => /messages a month/.test(perk)))).toEqual([
+      "About 500 messages a month",
+      "About 1,250 messages a month",
+      "About 2,000 messages a month",
+    ]);
+    expect(row("Messages")).toMatchObject({ essential: "500", pro: "1,250", premium: "2,000" });
+    expect(row("Team Chat")).toMatchObject({ essential: false, pro: true, premium: true });
+    expect(PRICING_PLANS[0].perks.join(" ")).not.toMatch(/team chat/i);
+  });
+
+  it("does not promise what no plan has", () => {
+    for (const code of ["en", "tr"]) {
+      const texts = JSON.parse(readFileSync(join(process.cwd(), `lib/lang/${code}.json`), "utf8")) as Record<string, string>;
+      const site = Object.entries(texts).filter(([key]) => /^(landing|pricing|checkout)\./.test(key));
+      const claims =
+        /real coaches|human coach|fastest|priority|\bVIP\b|deepest|most (?:popular|chosen)|checks? your form|unlimited|guarantee|risk.free|en hızlı|öncelikli|en çok seçilen|en popüler|formunu kontrol|sınırsız|garanti/i;
+      expect(site.filter(([, text]) => claims.test(text)), code).toEqual([]);
+    }
+  });
+
+  it("shows the charged amount beside every daily price", () => {
+    expect(PRICING_PLANS.map((plan) => [getDailyPrice(plan, "monthly"), getDailyPrice(plan, "yearly")])).toEqual([
+      [0.49, 0.39],
+      [0.82, 0.66],
+      [1.15, 0.92],
+    ]);
+    for (const file of ["PricingPage", "LandingHero", "LandingAbout", "LandingStickyBar", "LandingPricingCTA"]) {
+      const source = readFileSync(join(process.cwd(), `components/landing/${file}.tsx`), "utf8");
+      expect(source, file).toContain("getDailyPrice(");
+      expect(source, file).toMatch(/getChargedAmount\(|getYearlyTotal\(/);
+    }
   });
 
   it("does not claim human coaches in English source copy", () => {

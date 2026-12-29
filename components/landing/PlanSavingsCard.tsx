@@ -8,8 +8,6 @@ import {
   getDisplayPrice,
   getElsewhereStackItems,
   getPlanSavings,
-  getYearlyTotal,
-  YEARLY_DISCOUNT_PERCENT,
   type BillingInterval,
   type PricingPlan,
 } from "@/lib/marketing/pricing-plans";
@@ -33,7 +31,6 @@ export function PlanSavingsCard({ plan, interval }: Props) {
   const savings = getPlanSavings(plan);
   const display = getDisplayPrice(plan, interval);
   const stackItems = getElsewhereStackItems(plan.id);
-  const showYearlySavings = interval === "yearly";
 
   useEffect(() => {
     if (window.matchMedia("(min-width: 1024px)").matches) setOpen(true);
@@ -63,19 +60,21 @@ export function PlanSavingsCard({ plan, interval }: Props) {
       <div id={bodyId} className="pricing-savings-card__body" hidden={!open}>
         <p className="pricing-savings-card__eyebrow">{t("landing.value.eyebrow")}</p>
         <p className="pricing-savings-card__title">
-          {t("pricing.savings.title", {
-            plan: t(`pricing.plan.${plan.id}.name`),
-          })}
+          {t("pricing.savings.title")}
         </p>
 
         <div className="pricing-savings-card__stack">
-          {stackItems.map((item, index) => (
-            <div key={`${plan.id}-${index}`} className="pricing-savings-card__stack-row">
+          {stackItems.map((item) => (
+            <div key={item.key} className="pricing-savings-card__stack-row">
               <div className="pricing-savings-card__stack-label">
                 <span aria-hidden>{item.icon}</span>
-                <span>{t(`pricing.elsewhere.${plan.id}.${index}`)}</span>
+                <span>
+                  {item.key === "trainer" && item.count === 1
+                    ? t("pricing.elsewhere.trainer_one")
+                    : t(`pricing.elsewhere.${item.key}`, { n: item.count })}
+                </span>
               </div>
-              <span className="pricing-savings-card__stack-price">{item.priceLabel}</span>
+              <span className="pricing-savings-card__stack-price">{`$${item.amount}+`}</span>
             </div>
           ))}
         </div>
@@ -93,15 +92,7 @@ export function PlanSavingsCard({ plan, interval }: Props) {
           </p>
         </div>
 
-        <p className="pricing-savings-card__billed">{t("pricing.depends_on_region")}</p>
-        {showYearlySavings && (
-          <p className="pricing-savings-card__billed">
-            {t("pricing.billed_yearly_note", {
-              amount: formatPrice(getYearlyTotal(plan)),
-              percent: YEARLY_DISCOUNT_PERCENT,
-            })}
-          </p>
-        )}
+        <p className="pricing-savings-card__billed">{t("pricing.savings.note")}</p>
       </div>
     </div>
   );

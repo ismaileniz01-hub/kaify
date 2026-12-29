@@ -15,6 +15,14 @@ const LandingFeatures = dynamic(
   () => import("./LandingFeatures").then((m) => m.LandingFeatures),
   { ssr: true },
 );
+const LandingTeam = dynamic(
+  () => import("./LandingTeam").then((m) => m.LandingTeam),
+  { ssr: true },
+);
+const LandingMoves = dynamic(
+  () => import("./LandingMoves").then((m) => m.LandingMoves),
+  { ssr: true },
+);
 const LandingStreak = dynamic(
   () => import("./LandingStreak").then((m) => m.LandingStreak),
   { ssr: true },
@@ -47,7 +55,9 @@ export function LandingPage() {
         <LandingMarquee />
         <LandingAbout />
         <LandingCoaches />
+        <LandingTeam />
         <LandingFeatures />
+        <LandingMoves />
         <LandingStreak />
         <LandingLeaderboard />
         <LandingFAQ />

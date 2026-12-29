@@ -4,6 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Check } from "lucide-react";
 import { useLang } from "@/lib/lang-context";
+import { PRICING_PLANS, formatPrice, getDailyPrice, getYearlyTotal } from "@/lib/marketing/pricing-plans";
 
 /** Closing scene: Kai at full strength, one decision, two doors. */
 export function LandingPricingCTA() {
@@ -22,7 +23,10 @@ export function LandingPricingCTA() {
 
             <ul className="home-final-list">
               {[
-                t("landing.pricing.bullet1"),
+                t("landing.pricing.bullet1", {
+                  day: formatPrice(getDailyPrice(PRICING_PLANS[0], "yearly")),
+                  total: formatPrice(getYearlyTotal(PRICING_PLANS[0])),
+                }),
                 t("landing.pricing.bullet2"),
                 t("landing.pricing.bullet3"),
               ].map((item) => (

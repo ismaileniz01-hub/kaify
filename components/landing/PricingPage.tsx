@@ -34,8 +34,10 @@ import {
   PRICING_PLANS,
   YEARLY_DISCOUNT_PERCENT,
   formatPrice,
-  getDisplayPrice,
-  getYearlyTotal,
+  getChargedAmount,
+  getDailyPrice,
+  getYearlyMonthlyEquivalent,
+  getYearlySaving,
   type BillingInterval,
   type PlanId,
   type PricingPlan,
@@ -43,11 +45,6 @@ import {
 
 /** Phones open the plan row on the recommended plan. */
 const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular));
-
-/** The same price as a daily amount (a year of months over 365 days). */
-function perDay(monthly: number) {
-  return Math.round(((monthly * 12) / 365) * 100) / 100;
-}
 
 function FeatureValue({
   value,
@@ -307,7 +304,7 @@ function TrialOfferCard({ hidden }: { hidden: boolean }) {
 }
 
 export function PricingPage() {
-  const [billingInterval, setBillingInterval] = useState<BillingInterval>("monthly");
+  const [billingInterval, setBillingInterval] = useState<BillingInterval>("yearly");
   const native = useNativeApp();
   const { lang, t } = useLang();
   const session = useSessionOptional();
@@ -392,7 +389,6 @@ export function PricingPage() {
 
             <div className="pricing-cards pp-cards" ref={trackRef}>
               {PRICING_PLANS.map((plan, index) => {
-                const display = getDisplayPrice(plan, billingInterval);
                 const planName = t(`pricing.plan.${plan.id}.name`);
                 return (
                   <div
@@ -434,23 +430,26 @@ export function PricingPage() {
                       <div className="pp-price">
                         {billingInterval === "yearly" && (
                           <s className="pp-price-was" aria-hidden>
-                            {formatPrice(plan.priceMonthly)}
+                            {formatPrice(getDailyPrice(plan, "monthly"))}
                           </s>
                         )}
                         <span key={billingInterval} className="pricing-amount pp-amount">
-                          {formatPrice(display.amount)}
+                          {formatPrice(getDailyPrice(plan, billingInterval))}
                         </span>
-                        <span className="pp-price-unit">/ {t("pricing.unit.month")}</span>
+                        <span className="pp-price-unit">/ {t("pricing.unit.day")}</span>
                       </div>
-                      <p className="pp-per-day">
-                        {t("pricing.per_day", { amount: formatPrice(perDay(display.amount)) })}
+                      {/* The daily price never stands alone: this is what the card is charged. */}
+                      <p className="pp-charged">
+                        {t(billingInterval === "monthly" ? "pricing.day.charged_month" : "pricing.day.charged_year", {
+                          amount: formatPrice(getChargedAmount(plan, billingInterval)),
+                        })}
                       </p>
                       <p className="pp-billed">
                         {billingInterval === "monthly"
-                          ? t("pricing.billed_monthly")
-                          : t("pricing.billed_yearly_note", {
-                              amount: formatPrice(getYearlyTotal(plan)),
-                              percent: YEARLY_DISCOUNT_PERCENT,
+                          ? t("pricing.day.note_month", { day: formatPrice(getDailyPrice(plan, "yearly")) })
+                          : t("pricing.day.note_year", {
+                              month: formatPrice(getYearlyMonthlyEquivalent(plan)),
+                              save: formatPrice(getYearlySaving(plan)),
                             })}
                       </p>
 
@@ -482,7 +481,6 @@ export function PricingPage() {
                           </li>
                         ))}
                       </ul>
-                      <p className="pp-region">{t("pricing.depends_on_region")}</p>
                     </article>
 
                     <PlanSavingsCard plan={plan} interval={billingInterval} />
@@ -490,6 +488,8 @@ export function PricingPage() {
                 );
               })}
             </div>
+
+            <p className="pp-region pp-region--center">{t("pricing.day.explain")}</p>
 
             <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
 
