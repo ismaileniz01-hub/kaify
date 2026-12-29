@@ -683,5 +683,1661 @@
    "cue": "Vyber si menšiu váhu."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kľakni si na podložku a polož ruky o niečo širšie než ramená, prsty dopredu.",
+    "Posúvaj ruky dopredu, kým hlava, chrbát, boky a kolená netvoria jednu priamku.",
+    "Spevni brucho a zadok. Boky sú vystreté, nie vysunuté dozadu."
+   ],
+   "steps": [
+    "Pokrč lakte a spusti hrudník medzi ruky, ramená paží asi 45-60 stupňov od tela.",
+    "Zastav, keď je hrudník pár centimetrov od podlahy.",
+    "Odtlač sa od podlahy a zdvihni hrudník aj boky naraz."
+   ],
+   "good": "Hrudník sa dostane veľmi blízko k podlahe a hore sa ruky vystrú.",
+   "safety": "Opieraj sa o mäkkú časť tesne nad jabĺčkami, nie o samotné jabĺčka.",
+   "easier": "Cvič postojačky s rukami na stene alebo na kuchynskej linke.",
+   "harder": "Spúšťaj sa 3-4 sekundy alebo začni niekoľkými bežnými klikmi."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Polož ruky o niečo širšie než ramená, prsty dopredu.",
+    "Drž chodidlá pri sebe alebo na šírku bokov, na špičkách.",
+    "Spevni brucho a zadok, aby hlava, chrbát, boky a päty tvorili jednu priamku."
+   ],
+   "steps": [
+    "Pokrč lakte a spusti hrudník medzi ruky, ramená paží asi 45-60 stupňov od tela.",
+    "Zastav, keď je hrudník pár centimetrov od podlahy.",
+    "Odtlač sa od podlahy a zdvihni sa vcelku, bez prudkého prepnutia lakťov."
+   ],
+   "good": "Hrudník sa dostane veľmi blízko k podlahe a hore sa ruky vystrú.",
+   "safety": "Lakte smerujúce priamo do strán viac zaťažujú ramená.",
+   "easier": "Polož ruky na lavicu alebo cvič na kolenách.",
+   "harder": "Spúšťaj sa pomalšie alebo zdvihni nohy."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Polož ruky asi o jednu dlaň širšie než ramená, prsty dopredu.",
+    "Drž chodidlá pri sebe alebo na šírku bokov, na špičkách.",
+    "Spevni brucho a zadok, aby hlava, chrbát, boky a päty tvorili jednu priamku."
+   ],
+   "steps": [
+    "Pokrč lakte a spusti hrudník medzi ruky, ramená paží asi 45-60 stupňov od tela.",
+    "Zastav, keď je hrudník pár centimetrov od podlahy.",
+    "Odtlač sa od podlahy a zdvihni sa vcelku, bez prudkého prepnutia lakťov."
+   ],
+   "good": "Hrudník sa dostane veľmi blízko k podlahe a hore sa ruky vystrú.",
+   "safety": "Lakte smerujúce priamo do strán viac zaťažujú ramená.",
+   "easier": "Polož ruky na lavicu alebo cvič na kolenách.",
+   "harder": "Spúšťaj sa pomalšie alebo zdvihni nohy."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Polož ruky pod stred hrudníka tak, aby sa palce a ukazováky dotýkali.",
+    "Drž telo rovné od hlavy po päty.",
+    "Ak ťa bolia zápästia, daj ruky o pár centimetrov ďalej od seba."
+   ],
+   "steps": [
+    "Spúšťaj sa s lakťami pri tele, smerujúcimi dozadu.",
+    "Zastav, keď je hrudník blízko rúk.",
+    "Odtlač sa od podlahy a vystri ruky."
+   ],
+   "good": "Hrudník sa dostane blízko k rukám a hore sa ruky vystrú.",
+   "safety": "Ak ťa bolia zápästia alebo lakte, prejdi na klik s rukami pod ramenami.",
+   "easier": "Cvič na kolenách alebo s rukami na lavici.",
+   "harder": "Vydrž dole 1-2 sekundy."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Daj chodidlá na stabilnú plochu, ktorá sa nemôže pošmyknúť, na začiatok vysokú 20-40 cm.",
+    "Polož ruky o niečo širšie než ramená.",
+    "Spevni brucho a zadok a drž krk dlhý."
+   ],
+   "steps": [
+    "Spúšťaj sa s ramenami paží asi 45 stupňov od tela.",
+    "Zastav, keď je hrudník blízko podlahy. Prvý ide hrudník, nie tvár.",
+    "Drž telo rovné a vytlač sa hore."
+   ],
+   "good": "Dole je hrudník blízko podlahy a hore sú ruky vystreté.",
+   "safety": "Čím vyššie sú chodidlá, tým viac sú zaťažené ramená. Prestaň, ak sa ti zakrúti hlava.",
+   "easier": "Rob kliky na rovnej podlahe.",
+   "harder": "Zdvihni nohy vyššie alebo si daj naložený ruksak."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Polož ruky asi dvakrát širšie než ramená.",
+    "Vytoč prsty mierne von.",
+    "Začni s chodidlami ďaleko od seba a približuj ich, ako sa ti zlepšuje rovnováha."
+   ],
+   "steps": [
+    "Prenes váhu nad jednu ruku a pokrč tento lakeť, tým ideš dole.",
+    "Druhú ruku drž vystretú; len ťa podopiera.",
+    "Odtlač sa späť do stredu a potom vymeň stranu."
+   ],
+   "good": "Hrudník sa dostane blízko k pracujúcej ruke, kým druhá ruka ostáva vystretá.",
+   "safety": "Drž rameno pracujúcej paže menej než 80 stupňov od tela, chráni to ramenný kĺb.",
+   "easier": "Najprv zvládni široké kliky alebo polož ruky na lavicu.",
+   "harder": "Opieraj sa len o končeky prstov vystretej ruky."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Ľahni si na chrbát, pokrč kolená a polož chodidlá celou plochou na podlahu.",
+    "Pomocou stehien dostaň jednoručky vedľa hrudníka.",
+    "Stiahni lopatky dozadu a dole."
+   ],
+   "steps": [
+    "Vytlač jednoručky nad hrudník.",
+    "Spúšťaj ich s ramenami paží asi 45 stupňov od tela.",
+    "Nech sa zadná strana paží zľahka dotkne podlahy, počkaj pol sekundy a znova tlač."
+   ],
+   "good": "Dole sa paže dotýkajú podlahy a hore sú ruky vystreté.",
+   "safety": "Nenarážaj lakťami do podlahy. Po sérii daj jednoručky na hrudník a vstaň pretočením na bok.",
+   "easier": "Použi menšiu váhu alebo tlač jednou rukou.",
+   "harder": "Dole počkaj 2 sekundy."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Z pozície kliku kráčaj chodidlami k rukám a zdvihni boky čo najvyššie.",
+    "Polož ruky o niečo širšie než ramená.",
+    "Prenes váhu na ruky. Trochu pokrč kolená, ak ťa vzadu na nohách ťahá."
+   ],
+   "steps": [
+    "Pokrč lakte a spusti hlavu do bodu kúsok pred rukami.",
+    "Zastav, keď je hlava blízko podlahy.",
+    "Odtlač sa od podlahy a vráť boky hore."
+   ],
+   "good": "Hlava je pár centimetrov od podlahy a boky ostávajú celý čas vysoko.",
+   "safety": "Neprenášaj váhu na krk. Vyhni sa polohám hlavou dole, ak máš zelený zákal alebo neliečený vysoký tlak.",
+   "easier": "Polož ruky na lavicu alebo posuň chodidlá ďalej.",
+   "harder": "Daj chodidlá na stoličku."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Ľahni si na brucho, chodidlá opri o stenu.",
+    "Polož ruky vedľa ramien.",
+    "Nechaj si voľné miesto pred sebou aj po oboch stranách."
+   ],
+   "steps": [
+    "Vytlač sa do pozície kliku a potom daj jednu nohu na stenu.",
+    "Rob malé kroky: nohy idú hore, ruky sa posúvajú k stene.",
+    "Zastav tam, kde ešte udržíš rovný chrbát, a potom sa vráť rovnako malými krokmi."
+   ],
+   "good": "Najvyšší bod, kam sa dostaneš bez straty kontroly.",
+   "safety": "Toto je cvik hlavou dole. Nerob ho, ak máš neliečený tlak, zelený zákal, závraty alebo bolesť ramena.",
+   "easier": "Zastav, keď je telo v uhle 45 stupňov.",
+   "harder": "Približuj sa, kým nie je hrudník 5-10 cm od steny, a vydrž."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Polož predlaktia na podlahu, lakte na šírku ramien.",
+    "Zdvihni boky, aby telo tvorilo obrátené V.",
+    "Uvoľni krk."
+   ],
+   "steps": [
+    "Posúvaj telo dopredu, kým ramená neprejdú cez lakte.",
+    "Zastav, keď je brada blízko rúk.",
+    "Zatlač predlaktia do podlahy a vráť boky dozadu a hore."
+   ],
+   "good": "Vpredu idú ramená cez lakte; vzadu je telo dlhé.",
+   "safety": "Ak ťa bolia ramená, choď dopredu menej.",
+   "easier": "Rob krátke posuny dopredu a dozadu v planku na predlaktiach.",
+   "harder": "Posuň chodidlá bližšie k rukám."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stoj vzpriamene s mierne pokrčenými kolenami.",
+    "Drž jednoručky vedľa stehien, lakte mierne pokrčené.",
+    "Spevni brucho a drž ramená ďalej od uší."
+   ],
+   "steps": [
+    "Zdvíhaj ruky do strán, ale asi 30 stupňov pred telom.",
+    "Pohyb vedú lakte; ruky sú v rovnakej výške alebo o niečo nižšie.",
+    "Zastav vo výške ramien a pomaly spusti."
+   ],
+   "good": "Hore sú ruky približne vodorovne.",
+   "safety": "Hore nevytáčaj palce k podlahe. Ak to bolí, zastav nižšie.",
+   "easier": "Cvič jednou rukou a druhou sa niečoho drž.",
+   "harder": "Hore počkaj 1 sekundu."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stoj vzpriamene s chodidlami na šírku bokov.",
+    "Drž jednoručky pred stehnami.",
+    "Spevni brucho a mierne pokrč lakte."
+   ],
+   "steps": [
+    "Zdvihni jednu ruku dopredu, smerom k stene pred sebou.",
+    "Vo výške ramien krátko počkaj.",
+    "Pomaly spusti a potom vymeň ruku."
+   ],
+   "good": "Hore je ruka vodorovne.",
+   "safety": "Ak ťa v ramene pichne, otoč dlaň dovnútra a zastav nižšie.",
+   "easier": "Pokrč lakeť trochu viac alebo použi menšiu váhu.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "home.superman": {
+   "setup": [
+    "Ľahni si na brucho s rukami vystretými dopredu, dlane oproti sebe.",
+    "Drž čelo blízko podlahy a krk dlhý.",
+    "Zľahka spevni brucho."
+   ],
+   "steps": [
+    "Zdvihni ruky aj nohy naraz o pár centimetrov.",
+    "Stiahni zadok a vydrž 1-3 sekundy.",
+    "Pomaly spusti."
+   ],
+   "good": "Horná časť hrudníka a stehná sa mierne zdvihnú z podlahy. Výška nie je cieľ.",
+   "safety": "Prestaň, ak sa bolesť chrbta zhorší. V tehotenstve nelíhaj na brucho.",
+   "easier": "Nechaj ruky pozdĺž tela alebo zdvihni jednu ruku a opačnú nohu.",
+   "harder": "Najprv drž ruky do strán, neskôr vystreté dopredu."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Ľahni si na brucho s čelom blízko podlahy.",
+    "Vystri ruky dopredu.",
+    "Jemne stiahni lopatky dozadu a dole."
+   ],
+   "steps": [
+    "Zdvihni ruky pár centimetrov z podlahy.",
+    "Drž ruky vystreté a opíš široký oblúk, kým sa nedostanú k bokom.",
+    "Vráť sa rovnakou cestou bez dotyku podlahy."
+   ],
+   "good": "Ruky sú na jednom konci pred hlavou a na druhom vedľa bokov.",
+   "safety": "Ak sa rameno zadrháva, zmenši oblúk.",
+   "easier": "Opri čelo o uterák a po každom poloblúku sa dotkni podlahy.",
+   "harder": "Drž v každej ruke malú fľašu s vodou."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Skontroluj, že je zárubňa dverí pevná a suchá.",
+    "Chyť obe strany zárubne vo výške hrudníka a daj chodidlá blízko k nej.",
+    "Zakloň sa, kým nie sú ruky vystreté, telo v jednej priamke."
+   ],
+   "steps": [
+    "Najprv stiahni lopatky k sebe.",
+    "Ťahaj lakte dozadu a pritiahni hrudník k zárubni.",
+    "Sekundu počkaj a potom sa pomaly zakloň, kým nie sú ruky vystreté."
+   ],
+   "good": "Hrudník sa dostane blízko k zárubni; vzadu sú ruky vystreté.",
+   "safety": "Nepoužívaj uvoľnenú zárubňu, sklenené dvere ani šmykľavú podlahu.",
+   "easier": "Stoj viac vzpriamene.",
+   "harder": "Posuň chodidlá dopredu alebo ťahaj jednou rukou."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Nastav tyč do výšky pása a skontroluj, že sa nemôže pohnúť.",
+    "Ľahni si pod ňu a chyť ju o niečo širšie než ramená.",
+    "Opri päty o podlahu, stiahni zadok a vyrovnaj telo."
+   ],
+   "steps": [
+    "Začni stiahnutím lopatiek dozadu.",
+    "Pritiahni spodnú časť hrudníka k tyči, ramená paží asi 45 stupňov od tela.",
+    "Hore krátko počkaj a potom sa spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Hrudník sa dotkne tyče alebo sa k nej dostane veľmi blízko.",
+   "safety": "Ak doma používaš stôl, uisti sa, že sa nemôže prevrátiť.",
+   "easier": "Nastav tyč vyššie alebo pokrč kolená.",
+   "harder": "Daj chodidlá na lavicu."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Ľahni si na brucho s rukami vystretými dopredu.",
+    "Zľahka vtiahni brucho.",
+    "Drž čelo blízko podlahy."
+   ],
+   "steps": [
+    "Zdvihni hrudník o pár centimetrov.",
+    "Veď ruky oblúkom do strán a dole k bokom.",
+    "Pokrč lakte, drž ruky pri tele a znova sa natiahni dopredu."
+   ],
+   "good": "Vpredu sú ruky úplne vystreté a vzadu dosiahnu k bokom.",
+   "safety": "Ak ťa bolia ramená alebo chrbát, nechaj hrudník na podlahe.",
+   "easier": "Hýb jednou rukou po druhej.",
+   "harder": "V každej krajnej polohe vydrž 2 sekundy."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Daj chodidlá približne na šírku ramien, špičky mierne von.",
+    "Vystri ruky pred seba kvôli rovnováhe.",
+    "Spevni brucho a pozeraj sa dopredu."
+   ],
+   "steps": [
+    "Pokrč naraz boky aj kolená a sadni si medzi chodidlá. Kolená idú v smere špičiek.",
+    "Choď dole, kým päty ostávajú na podlahe a chrbát rovný.",
+    "Odtlač sa od podlahy celým chodidlom. Hrudník a boky sa zdvíhajú naraz."
+   ],
+   "good": "Stehná sú takmer vodorovne alebo tak nízko, ako to ide bez zdvihnutia piat a guľatenia spodného chrbta.",
+   "safety": "Ak ťa bolia kolená, choď menej hlboko a hýb sa pomalšie.",
+   "easier": "Sadni si na stoličku a znova vstaň.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Opri chrbát o stenu, chodidlá asi pol metra pred ňou.",
+    "Daj chodidlá na šírku bokov.",
+    "Drž chrbát aj hlavu na stene."
+   ],
+   "steps": [
+    "Zosuň sa po stene dole.",
+    "Zastav, keď sú kolená asi v 90 stupňoch, priamo nad členkami.",
+    "Drž päty na zemi, ruky mimo stehien a vydrž."
+   ],
+   "good": "Stehná sú vodorovne. Začni na 20-30 sekundách.",
+   "safety": "Zadržiavanie dychu zvyšuje tlak, preto stále dýchaj. Ak ťa bolia kolená, ostaň vyššie.",
+   "easier": "Drž vyššiu polohu, kolená v 110-120 stupňoch.",
+   "harder": "Vydrž dlhšie alebo si daj závažie na stehná."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stoj s chodidlami medzi šírkou bokov a ramien.",
+    "Maj obuté topánky a cvič na podlahe, ktorá sa nešmýka.",
+    "Drž hrudník hore a brucho spevnené."
+   ],
+   "steps": [
+    "Vysuň boky dozadu a choď do polovičného drepu alebo o niečo hlbšie.",
+    "Vyskoč tak, že naraz vystrieš boky, kolená a členky.",
+    "Dopadni mäkko na stred chodidiel, pokrč kolená a vysuň boky dozadu, tým dopad stlmíš."
+   ],
+   "good": "Každý dopad je tichý a v rovnováhe, obe chodidlá sa dotknú podlahy naraz.",
+   "safety": "Ukonči sériu, keď sa dopady zhoršia. Pri bolesti kolena alebo členka alebo v tehotenstve drepuj bez výskoku.",
+   "easier": "Zdvihni sa rýchlo bez výskoku.",
+   "harder": "Skáč vyššie, ale len kým sú dopady čisté."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stoj s chodidlami na šírku bokov.",
+    "Drž hrudník hore a boky smerom dopredu.",
+    "Ak potrebuješ, zľahka sa niečoho drž."
+   ],
+   "steps": [
+    "Vykroč jednou nohou dozadu a mierne krížom za seba, bez otáčania bokov.",
+    "Väčšinu váhy drž na prednej nohe a choď rovno dole.",
+    "Vráť sa zatlačením cez prednú pätu."
+   ],
+   "good": "Predné stehno je takmer vodorovne a zadné koleno je blízko podlahy.",
+   "safety": "Ak ťa bolí koleno alebo bedro, bežný výpad dozadu je lepšia voľba.",
+   "easier": "Kríž nohy menej a choď menej hlboko.",
+   "harder": "Drž jednoručky."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stoj s chodidlami na šírku bokov, špičky dopredu.",
+    "Drž hrudník hore.",
+    "Nechaj si po stranách dosť miesta."
+   ],
+   "steps": [
+    "Urob široký krok do jednej strany.",
+    "Vysuň boky dozadu a pokrč toto koleno, druhá noha ostáva vystretá.",
+    "Odraz sa touto nohou a vráť sa do stredu."
+   ],
+   "good": "Predkolenie pracujúcej nohy je takmer zvislo a obe päty sú na podlahe.",
+   "safety": "Ak ťa ťahá vnútorná strana stehna, urob menší krok.",
+   "easier": "Choď menej hlboko alebo sa drž opory.",
+   "harder": "Drž závažie pred hrudníkom."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Ľahni si na chrbát s pokrčenými kolenami.",
+    "Daj chodidlá na šírku bokov, päty blízko zadku.",
+    "Zľahka spevni brucho a priblíž spodný chrbát k podlahe."
+   ],
+   "steps": [
+    "Zatlač cez päty a zdvihni boky.",
+    "Zastav, keď ramená, boky a kolená tvoria jednu priamku.",
+    "Stiahni zadok na 1-2 sekundy a pomaly spusti."
+   ],
+   "good": "Ramená, boky a kolená sú v jednej priamke. Keď ideš vyššie, len zaťažuješ spodný chrbát.",
+   "safety": "Ak ťa chytí kŕč do zadnej strany stehien, daj päty trochu bližšie k zadku.",
+   "easier": "Skráť pohyb.",
+   "harder": "Cvič jednou nohou alebo si daj závažie na boky."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sadni si na okraj pevnej lavice, ktorá sa nemôže pošmyknúť, ruky vedľa bokov.",
+    "Pokrč kolená, daj chodidlá celou plochou na podlahu a posuň boky tesne pred lavicu.",
+    "Drž ramená ďalej od uší."
+   ],
+   "steps": [
+    "Krč lakte dozadu a spúšťaj chrbát tesne pri lavici.",
+    "Zastav najviac na 90 stupňoch v lakti, skôr než ucítiš ťah v ramenách.",
+    "Zatlač rukami dole a vystri ruky."
+   ],
+   "good": "Lakte sa pokrčia najviac na 90 stupňov. Pocit ťahu v ramene je hranica.",
+   "safety": "Tento cvik dostáva rameno na koniec rozsahu pohybu. Nerob ho, ak ťa bolí rameno alebo bolo niekedy vykĺbené; diamantové kliky sú bezpečnejšia voľba.",
+   "easier": "Rob diamantové kliky na kolenách.",
+   "harder": "Nechoď hlbšie. Prejdi na diamantové kliky alebo kliky na bradlách."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Opri stoličku o stenu, aby sa nemohla pošmyknúť.",
+    "Polož ruky na okraj sedadla, na šírku ramien.",
+    "Ustúp chodidlami dozadu a vyrovnaj telo."
+   ],
+   "steps": [
+    "Spúšťaj sa s lakťami pri tele.",
+    "Zastav, keď je hrudník blízko stoličky.",
+    "Odtlač sa a vystri ruky."
+   ],
+   "good": "Hrudník je veľmi blízko sedadla.",
+   "safety": "Nepoužívaj stoličku, ktorá má kolieska, skladá sa alebo je veľmi ľahká.",
+   "easier": "Použi vyššiu plochu, napríklad kuchynskú linku alebo stenu.",
+   "harder": "Použi nižšiu plochu alebo podlahu."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stoj vzpriamene a drž jednoručky pozdĺž tela.",
+    "Drž lakte pri tele.",
+    "Drž zápästia rovné a brucho spevnené."
+   ],
+   "steps": [
+    "Drž lakte v pokoji a zdvíhaj jednoručky ohýbaním rúk, dlane pritom otáčaj nahor.",
+    "Krátko stiahni, keď sú predlaktia takmer zvislo.",
+    "Pomaly spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Dole sú ruky vystreté a hore sú jednoručky pred ramenami.",
+   "safety": "Ak ťa bolia zápästia, drž dlane oproti sebe.",
+   "easier": "Cvič posediačky alebo jednou rukou po druhej.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stoj vzpriamene, dlane k telu.",
+    "Drž lakte pri tele.",
+    "Drž ramená dole a vzadu."
+   ],
+   "steps": [
+    "Zdvihni jednoručky pred ramená bez otáčania dlaní.",
+    "Krátko počkaj.",
+    "Pomaly spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Dole sú ruky vystreté a hore sú jednoručky pred ramenami.",
+   "easier": "Cvič jednou rukou po druhej.",
+   "harder": "Hore počkaj 1 sekundu."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Ľahni si na chrbát a pritlač spodný chrbát k podlahe.",
+    "Zdvihni kolená do 90 stupňov.",
+    "Daj končeky prstov vedľa hlavy, ale neťahaj za ňu."
+   ],
+   "steps": [
+    "Pritiahni jedno koleno k hrudníku, kým sa druhá noha vystiera.",
+    "Otoč hornú časť tela a priblíž opačné rameno ku kolenu.",
+    "Počkaj 1 sekundu a pomaly vymeň strany."
+   ],
+   "good": "Lopatka sa zdvihne z podlahy a druhá noha je vystretá.",
+   "safety": "Ak sa spodný chrbát zdvíha z podlahy, vystieraj nohu vyššie.",
+   "easier": "Medzi opakovaniami sa dotkni špičkami podlahy.",
+   "harder": "Vystieraj nohu bližšie k podlahe."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Ľahni si na chrbát s rukami pozdĺž tela.",
+    "Pritlač spodný chrbát k podlahe.",
+    "Drž nohy pri sebe a mierne pokrč kolená."
+   ],
+   "steps": [
+    "Zdvihni nohy, kým nesmerujú priamo hore.",
+    "Pomaly ich spúšťaj, spodný chrbát ostáva na podlahe.",
+    "Zastav, skôr než sa spodný chrbát začne zdvíhať, a potom znova zdvihni nohy."
+   ],
+   "good": "Najnižší bod je tesne predtým, než sa spodný chrbát zdvihne. Nohy sa nemusia dotknúť podlahy.",
+   "safety": "Pri bolesti chrbta cvič s pokrčenými kolenami.",
+   "easier": "Pokrč kolená do 90 stupňov alebo cvič jednou nohou po druhej.",
+   "harder": "Spusti nižšie a dole počkaj 1 sekundu."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Ľahni si na chrbát a pritlač spodný chrbát k podlahe.",
+    "Daj ruky pozdĺž tela.",
+    "Zdvihni obe nohy 15-30 cm nad podlahu."
+   ],
+   "steps": [
+    "Drž nohy vystreté a rob malé kopy, jednou nohou po druhej.",
+    "Pri každom kope drž spodný chrbát na podlahe.",
+    "Keď sa začne zdvíhať, zdvihni nohy vyššie alebo ukonči sériu."
+   ],
+   "good": "Cvič na čas alebo na počet kopov. Séria sa končí, keď sa spodný chrbát zdvihne.",
+   "safety": "Pri bolesti chrbta drž nohy vyššie.",
+   "easier": "Pokrč kolená alebo zdvihni nohy do 45 stupňov.",
+   "harder": "Drž nohy bližšie k podlahe."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Zaujmi pozíciu kliku s ramenami nad zápästiami.",
+    "Spevni brucho a drž boky vo výške ramien.",
+    "Odtláčaj rukami podlahu od seba."
+   ],
+   "steps": [
+    "Pritiahni jedno koleno k hrudníku.",
+    "Vymeň nohy a pritiahni druhé koleno.",
+    "Zrýchľuj, len kým boky ostávajú v pokoji."
+   ],
+   "good": "Koleno sa dostane pod hrudník a boky ostávajú v rovnakej výške.",
+   "safety": "Ak ťa bolia zápästia, polož ruky na lavicu.",
+   "easier": "Krokuj pomaly alebo daj ruky vyššie.",
+   "harder": "Priťahuj koleno k opačnému lakťu."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Zaujmi pozíciu kliku alebo planku na predlaktiach.",
+    "Drž ramená nad rukami alebo lakťami.",
+    "Daj chodidlá k sebe a spevni brucho a zadok."
+   ],
+   "steps": [
+    "Výskokom daj chodidlá od seba, o niečo širšie než ramená.",
+    "Mäkkým výskokom ich vráť k sebe.",
+    "Drž boky a ramená v pokoji."
+   ],
+   "good": "Chodidlá sa otvárajú a zatvárajú, kým boky ostávajú v pokoji.",
+   "safety": "Ak sa chceš vyhnúť nárazom, vykračuj do strany jednou nohou po druhej.",
+   "easier": "Namiesto skákania vykračuj von a späť.",
+   "harder": "Cvič v planku na predlaktiach."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Ľahni si na lavicu, oči pod osou, chodidlá pevne na podlahe.",
+    "Chyť os o niečo širšie než ramená, palce okolo nej. Dole majú byť predlaktia zvislo.",
+    "Stiahni lopatky dozadu a dole a nechaj boky na lavici."
+   ],
+   "steps": [
+    "Zlož os zo stojana a drž ju nad ramenami.",
+    "Spúšťaj ju na spodnú časť hrudníka, ramená paží asi 45-70 stupňov od tela.",
+    "Zľahka sa dotkni hrudníka a tlač hore a mierne dozadu, bez odrážania."
+   ],
+   "good": "Os sa zľahka dotkne hrudníka a hore sú ruky vystreté.",
+   "safety": "Nastav bezpečnostné tyče do výšky hrudníka alebo cvič s parťákom. Ak ťa bolia ramená, použi užší úchop.",
+   "easier": "Použi jednoručky alebo stroj na tlak na hrudník.",
+   "harder": "Na hrudníku počkaj 1 sekundu."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sadni si na koniec rovnej lavice s jednoručkami na kolenách.",
+    "Ľahni si dozadu a pomôž si kolenami dostať jednoručky hore.",
+    "Stiahni lopatky dozadu a dole a nechaj boky na lavici."
+   ],
+   "steps": [
+    "Vytlač jednoručky nad hrudník.",
+    "Spusti ich vedľa hrudníka, ramená paží asi 45 stupňov od tela a predlaktia zvislo.",
+    "Zastav, keď ucítiš natiahnutie v hrudníku, a potom tlač."
+   ],
+   "good": "Dole sú jednoručky vo výške hrudníka a hore sú ruky vystreté.",
+   "safety": "Po sérii daj jednoručky na kolená a posaď sa. Nepúšťaj ich do strán.",
+   "easier": "Použi menšiu váhu alebo cvič jednou rukou po druhej.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Nastav lavicu na 30-45 stupňov.",
+    "Chyť os o niečo širšie než ramená a zatlač lopatky do lavice.",
+    "Nechaj chodidlá na podlahe a boky na lavici."
+   ],
+   "steps": [
+    "Dostaň os nad hornú časť hrudníka.",
+    "Spusti ju tesne pod kľúčne kosti, predlaktia zvislo.",
+    "Vytlač ju hore rovnakou dráhou."
+   ],
+   "good": "Os sa dotkne hornej časti hrudníka alebo sa dostane veľmi blízko.",
+   "safety": "Použi bezpečnostné tyče alebo cvič s parťákom.",
+   "easier": "Použi jednoručky alebo menší sklon lavice.",
+   "harder": "Dole počkaj 1 sekundu."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Nastav lavicu na 30-45 stupňov.",
+    "Opri jednoručky o kolená a pri záklone im kolenami pomôž hore.",
+    "Stiahni lopatky dozadu a dole."
+   ],
+   "steps": [
+    "Vytlač jednoručky nad hornú časť hrudníka.",
+    "Spusti ich vedľa hrudníka, ramená paží asi 45 stupňov od tela a predlaktia zvislo.",
+    "Zastav, keď ucítiš natiahnutie v hrudníku, a potom tlač."
+   ],
+   "good": "Jednoručky sú vo výške hornej časti hrudníka a cítiš tam natiahnutie.",
+   "safety": "Po sérii daj jednoručky na kolená a posaď sa. Nepúšťaj ich do strán.",
+   "easier": "Použi menšiu váhu alebo cvič jednou rukou po druhej.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Pevne zaisti nohy pod vankúšmi.",
+    "Chyť os o niečo širšie než ramená a stiahni lopatky dozadu.",
+    "Zlož os zo stojana s pomocou parťáka."
+   ],
+   "steps": [
+    "S kontrolou spusti os na spodnú časť hrudníka.",
+    "Zastav, keď sa zľahka dotkne hrudníka.",
+    "Vytlač ju hore, kým nie je nad ramenami."
+   ],
+   "good": "Os sa dotkne spodnej časti hrudníka.",
+   "safety": "Ak os neudržíš, skotúľa sa ku krku, preto toto nikdy nerob bez parťáka. Pri vysokom tlaku alebo zelenom zákale sa vyhni polohám hlavou dole.",
+   "easier": "Použi jednoručky alebo stroj na tlak na hrudník.",
+   "harder": "Spúšťaj os 3-4 sekundy."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Ľahni si na chrbát, chodidlá na podlahe, lopatky zatlačené do lavice.",
+    "Drž ľahké jednoručky nad hrudníkom, dlane oproti sebe.",
+    "Mierne pokrč lakte a drž tento uhol."
+   ],
+   "steps": [
+    "Otváraj ruky do strán širokým oblúkom.",
+    "Zastav, keď sú ruky vo výške hrudníka.",
+    "Vráť ich rovnakým oblúkom, ako pri objímaní stromu."
+   ],
+   "good": "Dole sú ruky vo výške hrudníka alebo ramien. Nechoď nižšie.",
+   "safety": "Nikdy tu nepoužívaj ťažké váhy. Ak ucítiš v ramene ostrý ťah, skráť pohyb.",
+   "easier": "Použi stroj pec deck alebo kladky.",
+   "harder": "Dole počkaj 1 sekundu."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Nastav kladky do výšky ramien alebo o niečo vyššie.",
+    "Urob krok dopredu, jedna noha vpredu, a mierne sa predkloň.",
+    "Drž hrudník hore a lakte mierne pokrčené."
+   ],
+   "steps": [
+    "Spoj ruky pred sebou širokým oblúkom.",
+    "Stiahni hrudník na 1 sekundu.",
+    "Pomaly otváraj, kým nie sú ruky vo výške ramien."
+   ],
+   "good": "Vpredu sa ruky stretnú; vzadu sú vo výške ramien.",
+   "safety": "Ak ťa kladky ťahajú dozadu, je váha príliš veľká.",
+   "easier": "Použi menšiu váhu alebo si sadni.",
+   "harder": "Vpredu vydrž 2 sekundy."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Nastav kladky vysoko pre spodnú časť hrudníka, do výšky ramien pre strednú alebo nízko pre hornú časť.",
+    "Stoj v strede, urob krok dopredu a mierne sa predkloň v bokoch.",
+    "Drž ramená dole a lakte mierne pokrčené."
+   ],
+   "steps": [
+    "Spoj ruky pred telom.",
+    "Ak ti je to príjemné, mierne prekríž zápästia a stiahni hrudník.",
+    "Pomaly otváraj, kým nie sú ruky v rovine tela."
+   ],
+   "good": "Ruky sa vpredu stretnú alebo mierne prekrížia.",
+   "safety": "Ak ťa bolí predná strana ramena, ruky nekríž.",
+   "easier": "Cvič jednou rukou po druhej.",
+   "harder": "Vydrž v prekríženej polohe 2 sekundy."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Nastav sedadlo tak, aby rukoväti boli vo výške stredu hrudníka.",
+    "Opri chrbát a lopatky o opierku a daj chodidlá na podlahu.",
+    "Drž zápästia v jednej línii s predlaktiami."
+   ],
+   "steps": [
+    "Tlač rukoväti dopredu.",
+    "Krátko počkaj, keď sú ruky vystreté, bez prudkého prepnutia lakťov.",
+    "Pomaly sa vracaj, kým neucítiš natiahnutie v hrudníku. Nenechaj závažia buchnúť."
+   ],
+   "good": "Vzadu sú rukoväti blízko hrudníka; vpredu sú ruky vystreté.",
+   "safety": "Ak rukoväti začínajú ďaleko za hrudníkom, posuň východiskovú polohu dopredu.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Tlač jednou rukou alebo sa vracaj 4 sekundy."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Nastav sedadlo tak, aby ruky boli medzi výškou hrudníka a ramien.",
+    "Opri chrbát o opierku.",
+    "Mierne pokrč lakte a drž tento uhol."
+   ],
+   "steps": [
+    "Spoj ramená stroja pred sebou.",
+    "Stiahni hrudník na 1 sekundu.",
+    "Pomaly otváraj, kým neucítiš príjemné natiahnutie v hrudníku."
+   ],
+   "good": "Rukoväti sa vpredu stretnú; vzadu idú ruky len kúsok za telo.",
+   "safety": "Zvoľ východiskovú polohu, ktorá ti netlačí ramená dozadu.",
+   "easier": "Otváraj menej.",
+   "harder": "Vpredu vydrž 2 sekundy."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stoj s chodidlami na šírku bokov, os nad stredom chodidiel.",
+    "Predkloň sa v bokoch a chyť os tesne vedľa nôh.",
+    "Dotkni sa osi predkoleniami, zdvihni hrudník a vyrovnaj chrbát. Ramená sú kúsok pred osou."
+   ],
+   "steps": [
+    "Zhlboka sa nadýchni, spevni brucho a napni ruky proti osi.",
+    "Odtlač nohami podlahu. Hrudník a boky sa zdvíhajú naraz a os ostáva blízko nôh.",
+    "Skonči vo vzpriamenom stoji, potom vysuň boky dozadu a spusti os rovnakou cestou."
+   ],
+   "good": "Hore stojíš vzpriamene s vystretými bokmi a kolenami, bez záklonu.",
+   "safety": "Ukonči sériu, ak sa ti začne guľatiť chrbát. Pri vysunutej platničke alebo aktuálnej bolesti chrbta najprv navštív odborníka. Držanie osi jednou dlaňou hore a druhou dole môže preťažiť šľachu bicepsu ruky s dlaňou hore.",
+   "easier": "Polož os na podložky alebo použi trap bar.",
+   "harder": "Pridávaj váhu po malých krokoch."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Chyť hrazdu o niečo širšie než ramená, dlane od seba.",
+    "Vis s vystretými rukami a spevni brucho.",
+    "Najprv stiahni ramená dole, ďalej od uší."
+   ],
+   "steps": [
+    "Ťahaj lakte dole k rebrám a tým sa zdvihni.",
+    "Krátko počkaj, keď brada dosiahne k hrazde.",
+    "Spúšťaj sa 2-3 sekundy, kým nie sú ruky vystreté."
+   ],
+   "good": "Hore je brada vo výške hrazdy a dole sú ruky vystreté.",
+   "safety": "Z hrazdy nezoskakuj; použi schodík.",
+   "easier": "Použi odporovú gumu, stroj s dopomocou alebo len pomalé spúšťanie.",
+   "harder": "Zaves si závažie okolo pása."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Nastav na stroji dopomoc. Väčšia váha na stroji znamená väčšiu pomoc.",
+    "Chyť rukoväti o niečo širšie než ramená a daj kolená na vankúš, jedno po druhom.",
+    "Vis s vystretými rukami a spevni brucho."
+   ],
+   "steps": [
+    "Ťahaj lakte dole k rebrám a tým sa zdvihni.",
+    "Krátko počkaj, keď brada dosiahne k hrazde.",
+    "Spúšťaj sa 2-3 sekundy, kým nie sú ruky vystreté."
+   ],
+   "good": "Hore je brada vo výške hrazdy a dole sú ruky vystreté.",
+   "safety": "Zostupuj jedným kolenom po druhom a drž sa, kým nemáš nohu na schodíku. Vankúš vyskočí hore.",
+   "easier": "Nastav väčšiu dopomoc alebo použi hrubšiu odporovú gumu.",
+   "harder": "Každý týždeň alebo dva nastav o niečo menšiu dopomoc."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Nastav vankúš tak, aby pevne držal stehná.",
+    "Chyť tyč o niečo širšie než ramená.",
+    "Drž hrudník hore a zakloň sa najviac o 20-30 stupňov."
+   ],
+   "steps": [
+    "Najprv stiahni ramená dole.",
+    "Ťahaj lakte dole a k telu a pritiahni tyč k hornej časti hrudníka.",
+    "Zastav, keď lakte začnú ísť dozadu namiesto dole, a potom nechaj tyč pomaly stúpať."
+   ],
+   "good": "Tyč sa dostane blízko k hornej časti hrudníka a hore sú ruky vystreté.",
+   "safety": "Nesťahuj tyč za krk. Nemá to dokázaný prínos a zaťažuje to ramená a krk.",
+   "easier": "Použi užší úchop alebo úchop s dlaňami oproti sebe.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Chyť tyč o niečo širšie než ramená.",
+    "Mierne pokrč kolená a vysuň boky dozadu, kým nie je horná časť tela medzi 45 stupňami a takmer vodorovnou polohou.",
+    "Drž chrbát rovný a nechaj ruky visieť."
+   ],
+   "steps": [
+    "Ťahaj lakte dozadu a pritiahni os k pupku.",
+    "Stiahni lopatky k sebe na 1 sekundu.",
+    "Pomaly spúšťaj os, uhol hornej časti tela sa nemení."
+   ],
+   "good": "Os sa dostane blízko k pupku a dole sú ruky vystreté.",
+   "safety": "Keď sa spodný chrbát unaví, horná časť tela sa začne zdvíhať. Vtedy ukonči sériu.",
+   "easier": "Rob príťahy s oporou hrudníka alebo príťahy jednoručky jednou rukou.",
+   "harder": "Každé opakovanie začni s osou na podlahe."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Chyť širokú tyč o niečo širšie než ramená.",
+    "Seď vzpriamene s mierne pokrčenými kolenami.",
+    "Zdvihni hrudník a stiahni ramená dole."
+   ],
+   "steps": [
+    "Ťahaj lakte von a dozadu a pritiahni tyč k spodnej časti hrudníka.",
+    "Stiahni lopatky k sebe na 1 sekundu.",
+    "Pomaly povoľuj, kým nie sú ruky vystreté, bez guľatenia chrbta."
+   ],
+   "good": "Lakte sú v rovine tela alebo kúsok za ním.",
+   "easier": "Použi stroj s oporou hrudníka.",
+   "harder": "Vzadu vydrž 2 sekundy."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Daj chodidlá na plošinu a mierne pokrč kolená.",
+    "Chyť rukoväť a seď vzpriamene.",
+    "Zdvihni hrudník a spevni brucho."
+   ],
+   "steps": [
+    "Najprv stiahni lopatky dozadu.",
+    "Pritiahni rukoväť k pupku s lakťami pri tele.",
+    "Stiahni na 1 sekundu a pomaly povoľuj, kým nie sú ruky vystreté."
+   ],
+   "good": "Lakte sú kúsok za telom; vpredu sú ruky vystreté.",
+   "safety": "Neguľať chrbát, keď váhu berieš alebo odkladáš.",
+   "easier": "Rob príťahy s oporou hrudníka.",
+   "harder": "Vracaj sa 4 sekundy."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Nastav opierku tak, aby jej horný okraj bol pri hornej časti hrudníka.",
+    "Postav chodidlá pevne a opri hrudník o opierku.",
+    "Vystri ruky a chyť rukoväti."
+   ],
+   "steps": [
+    "Ťahaj lakte dozadu a pritiahni váhu k telu.",
+    "Stiahni lopatky k sebe na 1 sekundu.",
+    "Pomaly spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Hore idú lakte za telo a dole sú ruky vystreté.",
+   "safety": "Bez opory hrudníka drž chrbát rovný a prestaň, keď sa unaví.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Hore vydrž 2 sekundy."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Opri jednu ruku o lavicu pod ramenom a jedno koleno pod bokom.",
+    "Vyrovnaj chrbát a drž krk dlhý.",
+    "Vezmi jednoručku do druhej ruky a vystri ju."
+   ],
+   "steps": [
+    "Ťahaj lakeť dozadu k boku.",
+    "Krátko počkaj v najvyššom bode, kam sa dostaneš bez otáčania tela.",
+    "Pomaly spúšťaj, kým nie je ruka vystretá, a nenechaj rameno klesnúť."
+   ],
+   "good": "Hore ide lakeť za telo a dole je ruka vystretá.",
+   "safety": "Nezdvíhaj jednoručku z podlahy s guľatým chrbtom; pokrč kolená.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Dole vydrž v natiahnutí 1 sekundu."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Nastav kladku hore a pripni rovnú tyč alebo lano.",
+    "Urob jeden alebo dva kroky dozadu, predkloň sa v bokoch a mierne pokrč kolená.",
+    "Vystri ruky s mierne pokrčenými lakťami a drž tento uhol."
+   ],
+   "steps": [
+    "Stiahni tyč širokým oblúkom k stehnám.",
+    "Stiahni svaly po stranách chrbta na 1 sekundu.",
+    "Nechaj ju pomaly stúpať, kým nie sú ruky vo výške hlavy."
+   ],
+   "good": "Dole sú ruky pri stehnách a hore vo výške uší.",
+   "easier": "Stoj viac vzpriamene a skráť pohyb.",
+   "harder": "Hore vydrž v natiahnutí 1 sekundu."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Nastav os v stojane do výšky hornej časti hrudníka a chyť ju o niečo širšie než ramená.",
+    "Opri os o hornú časť hrudníka, lakte kúsok pred ňou.",
+    "Spevni zadok a brucho."
+   ],
+   "steps": [
+    "Uhni hlavou mierne dozadu a tlač os rovno hore, blízko tváre.",
+    "Keď os prejde cez čelo, vráť hlavu medzi ruky.",
+    "Hore krátko počkaj a spusti os rovnakou cestou na hornú časť hrudníka."
+   ],
+   "good": "Hore sú os, ramená, boky a stred chodidiel v jednej priamke.",
+   "safety": "Ak nezvládneš dať ruky nad hlavu bez prehnutia chrbta, začni posediačky alebo s jednoručkami.",
+   "easier": "Rob tlaky s jednoručkami posediačky.",
+   "harder": "Dole počkaj 1 sekundu."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Nastav lavicu na 75-85 stupňov.",
+    "Opri boky a chrbát o opierku a daj chodidlá na podlahu.",
+    "Dostaň jednoručky do výšky ramien, lakte kúsok pred telom."
+   ],
+   "steps": [
+    "Tlač jednoručky hore a mierne k sebe.",
+    "Krátko počkaj, keď sú ruky vystreté, a neťukni jednoručkami o seba.",
+    "Pomaly spúšťaj, kým nie sú jednoručky medzi výškou uší a ramien."
+   ],
+   "good": "Dole sú jednoručky medzi výškou uší a ramien a hore sú ruky vystreté.",
+   "safety": "Pomôž si kolenami dostať jednoručky do východiskovej polohy.",
+   "easier": "Cvič jednou rukou po druhej alebo na stroji.",
+   "harder": "Dole počkaj 1 sekundu."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Predkloň sa v bokoch, kým nie je horná časť tela takmer vodorovne, alebo sa opri hrudníkom o šikmú lavicu.",
+    "Drž ľahké jednoručky, dlane oproti sebe.",
+    "Mierne pokrč lakte a drž tento uhol."
+   ],
+   "steps": [
+    "Otváraj ruky do strán vo výške ramien.",
+    "Drž ruky v línii s ušami; neťahaj k bokom.",
+    "Krátko počkaj a pomaly spusti."
+   ],
+   "good": "Ruky sú v rovine tela.",
+   "safety": "Ak sa ti unaví spodný chrbát, použi verziu na lavici.",
+   "easier": "Opri sa hrudníkom o lavicu nastavenú na 45 stupňov.",
+   "harder": "Hore vydrž 2 sekundy."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sadni si na lavicu so zvislou opierkou.",
+    "Drž jednoručky vo výške brady, dlane k sebe.",
+    "Spevni brucho a opri chrbát o opierku."
+   ],
+   "steps": [
+    "Otvor lakte do strán a otoč dlane dopredu.",
+    "Pri dokončovaní otočenia tlač hore.",
+    "Spúšťaj rovnakou cestou a otáčaj späť."
+   ],
+   "good": "Dole dlane smerujú k tebe a hore dopredu.",
+   "safety": "Ak ťa bolia ramená, rob tlaky s jednoručkami bez otáčania.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Nastav kladku do výšky očí a pripni lano.",
+    "Chyť konce lana, palce smerujú k tebe.",
+    "Urob jeden alebo dva kroky dozadu a stoj vzpriamene."
+   ],
+   "steps": [
+    "Priťahuj lano k tvári, lakte vysoko a široko.",
+    "Na konci daj ruky od seba vedľa uší a otoč palce dozadu.",
+    "Počkaj 1-2 sekundy a pomaly povoľuj, kým nie sú ruky vystreté."
+   ],
+   "good": "Ruky sú vedľa uší a lakte vo výške ramien.",
+   "safety": "Toto nie je ťažký cvik; cieľom je kontrola.",
+   "easier": "Použi odporovú gumu.",
+   "harder": "Na konci vydrž 3 sekundy."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Chyť os širšie než ramená.",
+    "Stoj vzpriamene s ramenami vzadu.",
+    "Ak ti ramená niekedy robili problémy, tento cvik vynechaj a rob upažovanie."
+   ],
+   "steps": [
+    "Otvor lakte do strán a zdvíhaj os blízko tela.",
+    "Zastav skôr, než lakte dosiahnu výšku ramien, alebo práve v nej.",
+    "Pomaly spusti."
+   ],
+   "good": "Os je pri strede hrudníka a lakte nie sú vyššie než ramená.",
+   "safety": "Tento pohyb môže v ramene pricviknúť a odborníci sa na ňom nezhodnú. Nerob ho, ak ťa bolia ramená.",
+   "easier": "Použi jednoručky alebo namiesto toho rob upažovanie.",
+   "harder": "Namiesto pridávania váhy urob viac opakovaní."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Chyť os na šírku ramien, dlane hore.",
+    "Drž lakte pri tele.",
+    "Spevni brucho a zadok."
+   ],
+   "steps": [
+    "Drž lakte v pokoji a ohýbaním rúk zdvihni os pred ramená.",
+    "Hore krátko stiahni.",
+    "Spúšťaj 2-3 sekundy, kým nie sú ruky vystreté."
+   ],
+   "good": "Dole sú ruky vystreté a hore sú predlaktia takmer zvislo.",
+   "safety": "Ak ťa bolia zápästia, použi EZ os.",
+   "easier": "Použi jednoručky alebo kladku.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Nastav sedadlo tak, aby podpazušie ležalo na hornom okraji opierky.",
+    "Polož celé ramená paží na opierku.",
+    "Chyť os na šírku ramien."
+   ],
+   "steps": [
+    "Zdvíhaj váhu k ramenám ohýbaním rúk.",
+    "Hore krátko stiahni.",
+    "Spúšťaj 3 sekundy, kým nie sú ruky takmer vystreté. Nenechaj váhu dole spadnúť."
+   ],
+   "good": "Dole sú ruky vystreté, ale váhu máš stále pod kontrolou.",
+   "safety": "Šľacha bicepsu je najviac zaťažená dole a v zriedkavých prípadoch došlo k jej pretrhnutiu. Pridávaj váhu po malých krokoch.",
+   "easier": "Použi stroj alebo jednu jednoručku po druhej.",
+   "harder": "Dole s kontrolou počkaj 1 sekundu."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Nastav sedadlo tak, aby lakte boli v osi otáčania stroja.",
+    "Polož ramená paží na opierku.",
+    "Chyť rukoväti dlaňami hore."
+   ],
+   "steps": [
+    "Priťahuj rukoväti k ramenám ohýbaním rúk.",
+    "Stiahni na 1 sekundu.",
+    "Povoľuj 2-3 sekundy, kým nie sú ruky vystreté. Nenechaj závažia buchnúť."
+   ],
+   "good": "Dole sú ruky vystreté a hore úplne pokrčené.",
+   "safety": "Prestaň, ak ucítiš ostrú bolesť na prednej strane lakťa.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Cvič jednou rukou po druhej."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Nastav kladku dole a pripni jednu rukoväť.",
+    "Stoj chrbtom ku kladke a urob krok dopredu.",
+    "Nechaj ruku natiahnuť za telom, hrudník smeruje dopredu."
+   ],
+   "steps": [
+    "Drž lakeť vzadu a ohýbaním ruky priťahuj rukoväť k ramenu.",
+    "Krátko stiahni.",
+    "Pomaly povoľuj, kým nie je ruka za tebou úplne vystretá."
+   ],
+   "good": "Dole je ruka vystretá za telom.",
+   "safety": "Ak ťa bolí predná strana ramena, stoj bližšie ku kladke.",
+   "easier": "Rob bežný bicepsový zdvih na kladke.",
+   "harder": "Dole vydrž v natiahnutí 1-2 sekundy."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Nastav lavicu na 45-60 stupňov a opri sa o ňu hrudníkom.",
+    "Nechaj ruky visieť priamo dole.",
+    "Zatlač špičky pevne do podlahy."
+   ],
+   "steps": [
+    "Zdvíhaj váhu a ruky nad lakťom nechaj úplne v pokoji.",
+    "Hore stiahni na 1 sekundu.",
+    "Pomaly spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Dole ruky visia vystreté a hore sú úplne pokrčené.",
+   "easier": "Použi ľahšie jednoručky.",
+   "harder": "Hore vydrž 2 sekundy."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Nastav kladku nad hlavu a pripni tyč alebo lano.",
+    "Stoj blízko stroja a mierne sa predkloň.",
+    "Drž lakte pevne pri tele."
+   ],
+   "steps": [
+    "Stlač tyč k stehnám, hýbu sa len predlaktia.",
+    "Keď sú ruky vystreté, stiahni na 1 sekundu bez prudkého prepnutia lakťov.",
+    "Nechaj ju pomaly stúpať, kým nie sú predlaktia vo výške hrudníka."
+   ],
+   "good": "Dole sú ruky vystreté a hore sú vo výške hrudníka.",
+   "safety": "Ak ťa bolia lakte, použi lano a menšiu váhu.",
+   "easier": "Použi odporovú gumu.",
+   "harder": "Dole roztiahni konce lana od seba."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Drž jednu jednoručku oboma rukami pod horným kotúčom.",
+    "Zdvihni ju nad hlavu a daj jednu nohu trochu dopredu.",
+    "Stiahni rebrá dole a mier lakťami dopredu."
+   ],
+   "steps": [
+    "Drž ramená paží v pokoji a spusti jednoručku za hlavu.",
+    "Zastav, keď sú lakte asi v 90 stupňoch alebo ucítiš príjemné natiahnutie.",
+    "Vystri ruky nahor."
+   ],
+   "good": "Dole je jednoručka za krkom a hore sú ruky vystreté.",
+   "safety": "Skontroluj, že je jednoručka dobre zaistená. Ak ťa s rukami nad hlavou bolia ramená, rob namiesto toho sťahovanie kladky na triceps.",
+   "easier": "Cvič jednou rukou s malou váhou alebo na kladke.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Ľahni si na lavicu s chodidlami na podlahe.",
+    "Chyť EZ os na šírku ramien alebo o niečo užšie.",
+    "Vystri ruky a nakloň ich mierne k hlave."
+   ],
+   "steps": [
+    "Drž ramená paží v pokoji a ohýbaj len lakte.",
+    "Spusti os tesne za čelo.",
+    "Vystri ruky a drž lakte pri sebe."
+   ],
+   "good": "Dole je os tesne za čelom a hore sú ruky vystreté.",
+   "safety": "Váha je nad tvárou, preto cvič s parťákom alebo použi jednoručky. Ak ťa bolia lakte, prejdi na sťahovanie kladky.",
+   "easier": "Použi jednoručky alebo si ľahni na podlahu.",
+   "harder": "Dole počkaj 1 sekundu."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Chyť os na šírku ramien. Nedávaj ruky tak blízko, aby sa dotýkali.",
+    "Stiahni lopatky dozadu a daj chodidlá na podlahu.",
+    "Dostaň os nad ramená."
+   ],
+   "steps": [
+    "Spusti os na spodnú časť hrudníka s lakťami pri rebrách.",
+    "Zastav, keď sa zľahka dotkne hrudníka.",
+    "Tlač, kým nie sú ruky vystreté."
+   ],
+   "good": "Os sa dotkne hrudníka a hore sú ruky vystreté.",
+   "safety": "Použi bezpečnostné tyče alebo cvič s parťákom. Ak ťa bolia zápästia, chyť os o niečo širšie.",
+   "easier": "Použi jednoručky alebo stroj.",
+   "harder": "Na hrudníku počkaj 1 sekundu."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Opri jednu ruku o lavicu alebo o koleno a predkloň sa v bokoch.",
+    "Drž chrbát rovný.",
+    "Zdvihni rameno paže do roviny tela a pokrč lakeť do 90 stupňov."
+   ],
+   "steps": [
+    "Drž rameno paže v pokoji a hýb predlaktím dozadu.",
+    "Keď je ruka vystretá, stiahni na 1 sekundu.",
+    "Pomaly sa vráť do 90 stupňov."
+   ],
+   "good": "Vzadu je ruka úplne vystretá.",
+   "easier": "Cvič jednou rukou a s malou váhou.",
+   "harder": "Použi kladku."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Drž jednu jednoručku zvislo oboma rukami, blízko hrudníka.",
+    "Daj chodidlá približne na šírku ramien, špičky mierne von.",
+    "Lakte smerujú dole, hrudník je hore, brucho spevnené."
+   ],
+   "steps": [
+    "Pokrč naraz boky aj kolená a sadni si medzi chodidlá. Kolená idú v smere špičiek.",
+    "Nechaj lakte prejsť medzi kolenami a drž jednoručku pri hrudníku.",
+    "Odtlač sa od podlahy celým chodidlom. Hrudník a boky sa zdvíhajú naraz."
+   ],
+   "good": "Stehná sú takmer vodorovne alebo tak nízko, ako to ide bez zdvihnutia piat a guľatenia spodného chrbta.",
+   "safety": "Nenechaj jednoručku, aby ťa ťahala dopredu. Ak sa to deje, uber váhu.",
+   "easier": "Drepuj bez váhy alebo dole na debnu.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Nastav os kúsok pod výšku ramien a opri ju o hornú časť chrbta, nie o krk.",
+    "Stiahni lopatky, drž os pevne a ustúp 2-3 malými krokmi dozadu.",
+    "Daj chodidlá približne na šírku ramien, špičky mierne von."
+   ],
+   "steps": [
+    "Nadýchni sa a spevni celé brucho.",
+    "Pokrč naraz boky aj kolená a sadni si medzi chodidlá. Kolená idú v smere špičiek.",
+    "Odtlač sa od podlahy celým chodidlom. Hrudník a boky sa zdvíhajú naraz."
+   ],
+   "good": "Stehná sú takmer vodorovne alebo tak nízko, ako to ide bez zdvihnutia piat a guľatenia spodného chrbta.",
+   "safety": "Nastav bezpečnostné tyče do svojho najnižšieho bodu. Je normálne, že kolená idú mierne cez špičky; keď ich nasilu držíš vzadu, záťaž sa presunie na boky a spodný chrbát.",
+   "easier": "Rob goblet drep alebo drep dole na debnu.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Opri chrbát a boky celou plochou o opierku.",
+    "Daj chodidlá do stredu plošiny, medzi šírku bokov a ramien.",
+    "Preber váhu nohami, skôr než uvoľníš bezpečnostnú poistku."
+   ],
+   "steps": [
+    "Pokrč kolená v smere špičiek a spusti plošinu.",
+    "Zastav, keď sú kolená asi v 90 stupňoch, alebo tesne predtým, než sa boky zdvihnú z opierky.",
+    "Tlač cez päty a stred chodidiel a skonči bez úplného prepnutia kolien."
+   ],
+   "good": "Dole sú kolená asi v 90 stupňoch a boky na opierke; hore sú kolená mierne pokrčené.",
+   "safety": "Nikdy neprepínaj kolená prudko. Drž sa bočných rukovätí a nedávaj ruky na kolená.",
+   "easier": "Použi menšiu váhu a skráť pohyb.",
+   "harder": "Cvič jednou nohou po druhej."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stoj vzpriamene s chodidlami na šírku bokov.",
+    "Drž jednoručky pozdĺž tela alebo začni bez váhy.",
+    "Spevni brucho a pozeraj sa dopredu."
+   ],
+   "steps": [
+    "Urob stredne dlhý krok dopredu.",
+    "Pokrč obe kolená a spusti zadné koleno pár centimetrov nad podlahu.",
+    "Zatlač celým predným chodidlom a zdvihni sa."
+   ],
+   "good": "Predné stehno je takmer vodorovne a zadné koleno zastaví skôr, než sa dotkne podlahy.",
+   "safety": "Ak ťa bolia kolená, krok dozadu býva príjemnejší.",
+   "easier": "Ostaň na mieste bez kroku alebo sa niečoho drž.",
+   "harder": "Rob výpady v chôdzi alebo použi väčšiu váhu."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stoj pred pevnou debnou alebo lavicou, ktorá je najviac po kolená.",
+    "Polož na ňu celé chodidlo vrátane päty.",
+    "Spevni brucho a pozeraj sa dopredu."
+   ],
+   "steps": [
+    "Zatlač nohou na debne a vystri sa.",
+    "Neodrážaj sa nohou na podlahe; tá len nasleduje.",
+    "Pomaly zostúp rovnakou nohou. Dokonči jednu stranu alebo striedaj nohy."
+   ],
+   "good": "Hore sú koleno a bedro vystreté a chvíľu stojíš v pokoji.",
+   "safety": "Uisti sa, že debna sa nemôže pošmyknúť ani prevrátiť.",
+   "easier": "Použi nižší schod alebo sa niečoho drž.",
+   "harder": "Drž jednoručky alebo sa spúšťaj 3 sekundy."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Opri chrbát o opierku a zarovnaj kolená s osou otáčania stroja.",
+    "Nastav spodný vankúš tesne nad členky.",
+    "Drž sa bočných rukovätí."
+   ],
+   "steps": [
+    "Vystri nohy.",
+    "Hore stiahni na 1 sekundu. Nevykopávaj váhu hore.",
+    "Pomaly spúšťaj, kým nie sú kolená asi v 90 stupňoch."
+   ],
+   "good": "Hore sú nohy vystreté a dole sú kolená pokrčené aspoň na 90 stupňov.",
+   "safety": "Po operácii skríženého väzu alebo pri bolesti kolena sa pred týmto cvikom opýtaj odborníka.",
+   "easier": "Použi malú váhu v rozsahu bez bolesti.",
+   "harder": "Cvič jednou nohou po druhej alebo hore vydrž 2 sekundy."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Zarovnaj kolená s osou otáčania stroja.",
+    "Nastav vankúš kúsok nad päty, pod lýtka.",
+    "Poležiačky zatlač boky do vankúša. Posediačky utiahni vankúš cez stehná."
+   ],
+   "steps": [
+    "Priťahuj päty k zadku.",
+    "Keď sa kolená pokrčia cez 90 stupňov, stiahni na 1 sekundu.",
+    "Pomaly povoľuj, kým nie sú nohy takmer vystreté."
+   ],
+   "good": "Kolená sa pokrčia cez 90 stupňov a pri návrate sa nohy natiahnu.",
+   "safety": "Ak ťa chytí kŕč do zadnej strany stehien, použi menšiu váhu.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Cvič jednou nohou po druhej. Ak má posilňovňa oba stroje, ten posediačky buduje sval viac."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Drž os pred stehnami na šírku ramien.",
+    "Daj chodidlá na šírku bokov, mierne pokrč kolená a drž tento uhol.",
+    "Zdvihni hrudník a drž ramená vzadu."
+   ],
+   "steps": [
+    "Vysuň boky dozadu, ako k stene za sebou.",
+    "Posúvaj os dole blízko nôh.",
+    "Zastav, keď boky ďalej dozadu nemôžu, potom ich vysuň dopredu a vystri sa."
+   ],
+   "good": "U väčšiny ľudí os končí medzi miestom tesne pod kolenom a stredom predkolenia. Rozhoduje tvoja pohyblivosť, nie podlaha.",
+   "safety": "Neguľať chrbát len kvôli väčšej hĺbke. Pri bolesti chrbta sa najprv opýtaj odborníka.",
+   "easier": "Použi jednoručky a skráť pohyb.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Drž jednoručky pred stehnami, dlane k sebe.",
+    "Daj chodidlá na šírku bokov, mierne pokrč kolená a drž tento uhol.",
+    "Zdvihni hrudník a drž ramená vzadu."
+   ],
+   "steps": [
+    "Vysuň boky dozadu, ako k stene za sebou.",
+    "Nechaj jednoručky kĺzať dole blízko nôh.",
+    "Zastav, keď boky ďalej dozadu nemôžu, potom ich vysuň dopredu a vystri sa."
+   ],
+   "good": "U väčšiny ľudí jednoručky končia medzi miestom tesne pod kolenom a stredom predkolenia. Rozhoduje tvoja pohyblivosť, nie podlaha.",
+   "safety": "Neguľať chrbát len kvôli väčšej hĺbke. Pri bolesti chrbta sa najprv opýtaj odborníka.",
+   "easier": "Použi menšiu váhu a skráť pohyb.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Daj chodidlá ďaleko od seba a vytoč špičky o 30-45 stupňov von.",
+    "Os je nad stredom chodidiel. Chyť ju na šírku ramien, ruky medzi nohami.",
+    "Tlač kolená k špičkám, zdvihni hrudník a drž ramená kúsok pred osou."
+   ],
+   "steps": [
+    "Nadýchni sa, spevni brucho a napni ruky proti osi.",
+    "Drž kolená vonku a tlač nohami podlahu od seba.",
+    "Keď os prejde cez kolená, pritiahni boky dopredu a vystri sa. Spúšťaj s kontrolou."
+   ],
+   "good": "Hore sa boky a kolená vystrú naraz, bez záklonu.",
+   "safety": "Kotúče môžu byť veľmi blízko prstov na nohách, preto sa pred zdvihnutím pozri. Ak ťa bolia slabiny, použi užší postoj.",
+   "easier": "Rob sumo mŕtvy ťah s kettlebellom.",
+   "harder": "Pridávaj váhu po malých krokoch."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Opri spodný okraj lopatiek o lavicu.",
+    "Daj os s vankúšom do ohybu bokov.",
+    "Postav chodidlá tak, aby predkolenia boli hore zvislo."
+   ],
+   "steps": [
+    "Mierne pritiahni bradu a drž rebrá dole.",
+    "Zatlač cez päty a zdvihni boky do výšky ramien a kolien.",
+    "Stiahni na 1-2 sekundy a pomaly spusti."
+   ],
+   "good": "Hore je horná časť tela vodorovne a predkolenia zvislo.",
+   "safety": "Uisti sa, že lavica sa nemôže pošmyknúť. Hore stiahni zadok a neprehýbaj chrbát.",
+   "easier": "Rob most na zadok na podlahe.",
+   "harder": "Cvič jednou nohou alebo hore vydrž 3 sekundy."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Nastav kladku dole a pripni pás na členok.",
+    "Postav sa čelom k stroju, drž sa ho a mierne sa predkloň.",
+    "Mierne pokrč koleno stojnej nohy a spevni brucho."
+   ],
+   "steps": [
+    "Posúvaj nohu z bedra dozadu a mierne hore.",
+    "Choď len tak ďaleko, kým spodný chrbát ostáva v pokoji, a potom stiahni na 1 sekundu.",
+    "Pomaly sa vráť."
+   ],
+   "good": "Pohyb sa končí skôr, než sa spodný chrbát prehne. Je to malý pohyb.",
+   "easier": "Cvič na štyroch bez váhy.",
+   "harder": "Hore vydrž 2-3 sekundy."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Opri vonkajšiu stranu kolien o vankúše.",
+    "Seď vzpriamene alebo sa mierne predkloň v bokoch.",
+    "Drž sa rukovätí a spevni brucho."
+   ],
+   "steps": [
+    "Tlač kolená von, ako ďaleko ti je to príjemné.",
+    "Stiahni na 1 sekundu.",
+    "Pomaly zatváraj a nenechaj závažia buchnúť."
+   ],
+   "good": "Najširšia poloha, kam sa dostaneš, keď horná časť tela ostáva v pokoji.",
+   "safety": "Prestaň, ak ucítiš ostrú bolesť na boku bedra.",
+   "easier": "Použi odporovú gumu.",
+   "harder": "Vydrž v otvorenej polohe 2-3 sekundy."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stoj pred lavicou vysokou približne po kolená.",
+    "Daj priehlavok zadnej nohy na lavicu.",
+    "Posuň prednú nohu tak ďaleko dopredu, aby jej päta dole ostala na zemi."
+   ],
+   "steps": [
+    "Drž asi 80 percent váhy na prednej nohe.",
+    "Choď rovno dole a priblíž zadné koleno k podlahe.",
+    "Zatlač celým predným chodidlom a zdvihni sa."
+   ],
+   "good": "Predné stehno je takmer vodorovne.",
+   "safety": "Najprv nájdi rovnováhu bez váhy.",
+   "easier": "Nechaj zadnú nohu na podlahe.",
+   "harder": "Pridaj jednoručky. Aby viac pracoval zadok, mierne sa predkloň v bokoch."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Daj prednú polovicu chodidiel na schod a nechaj päty voľne visieť.",
+    "Niečoho sa drž.",
+    "Drž kolená vystreté, ale nie prepnuté na doraz."
+   ],
+   "steps": [
+    "Spúšťaj päty, kým neucítiš natiahnutie, a počkaj 1 sekundu.",
+    "Zdvihni sa na špičky čo najvyššie.",
+    "Stiahni na 1 sekundu a spúšťaj 2-3 sekundy."
+   ],
+   "good": "Dole sú päty nižšie než schod a hore stojíš vysoko na špičkách.",
+   "safety": "Pri bolesti Achillovej šľachy nechoď úplne dole.",
+   "easier": "Cvič oboma nohami na rovnej podlahe.",
+   "harder": "Cvič jednou nohou po druhej."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Daj prednú polovicu chodidiel na plošinu.",
+    "Nastav vankúš na stehná, tesne nad kolená.",
+    "Uvoľni bezpečnostnú poistku."
+   ],
+   "steps": [
+    "Spusti päty čo najnižšie a počkaj 1 sekundu.",
+    "Zdvihni sa čo najvyššie a stiahni.",
+    "Pomaly sa vráť."
+   ],
+   "good": "Dole cítiš plné natiahnutie a hore sa zdvihneš až na doraz.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Dole počkaj 2 sekundy."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Nastav ramenné vankúše podľa svojej výšky.",
+    "Daj prednú polovicu chodidiel na plošinu.",
+    "Drž kolená vystreté, ale nie prepnuté na doraz, a spevni brucho."
+   ],
+   "steps": [
+    "Pomaly spúšťaj päty, kým neucítiš natiahnutie, a počkaj 1 sekundu.",
+    "Zdvihni sa na špičky čo najvyššie.",
+    "Stiahni na 1 sekundu a pomaly spusti."
+   ],
+   "good": "Dole sú päty nižšie než plošina a hore sa dostaneš do svojho najvyššieho bodu.",
+   "safety": "Pod veľkou váhou neprehýbaj spodný chrbát.",
+   "easier": "Cvič na schode bez váhy.",
+   "harder": "Cvič jednou nohou po druhej. Na rast lýtok funguje verzia postojačky lepšie než posediačky."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Opri chrbát a boky o opierku a daj ramená pod ramenné vankúše.",
+    "Daj chodidlá na šírku ramien do stredu plošiny, špičky mierne von.",
+    "Bezpečnostnú poistku uvoľni, až keď váhu držia nohy."
+   ],
+   "steps": [
+    "Pokrč kolená v smere špičiek a pomaly klesaj.",
+    "Zastav, keď sú stehná rovnobežne s plošinou, alebo skôr, než sa zdvihnú päty.",
+    "Tlač celým chodidlom a kolená úplne neprepínaj."
+   ],
+   "good": "Stehná sú rovnobežne s plošinou alebo o niečo nižšie a päty sú dole.",
+   "safety": "Ak sú chodidlá na plošine príliš vysoko, boky sa dole zdvihnú z opierky a záťaž prevezme spodný chrbát.",
+   "easier": "Rob krátky pohyb s malou váhou.",
+   "harder": "Dole počkaj 1-2 sekundy."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Ľahni si na chrbát s pokrčenými kolenami.",
+    "Drž kotúč na hrudníku alebo nad ním s vystretými rukami.",
+    "Priblíž spodný chrbát k podlahe."
+   ],
+   "steps": [
+    "Pritiahni rebrá k bokom a zdvihni lopatky z podlahy.",
+    "Stiahni na 1 sekundu.",
+    "Pomaly spúšťaj a brucho nechaj spevnené."
+   ],
+   "good": "Lopatky sa zdvihnú z podlahy a spodný chrbát ostane dole.",
+   "safety": "Ak ťa bolí krk, podopri si hlavu jednou rukou.",
+   "easier": "Rob skracovačky bez váhy.",
+   "harder": "Hore vydrž 2 sekundy."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Chyť hrazdu na šírku ramien.",
+    "Stiahni ramená ďalej od uší a prestaň sa hojdať.",
+    "Mierne podsaď panvu."
+   ],
+   "steps": [
+    "Zdvihni nohy alebo kolená pred seba.",
+    "Hore zroluj panvu k hrudníku. Práve táto časť naozaj precvičí brucho.",
+    "Pomaly spúšťaj bez hojdania."
+   ],
+   "good": "Stehná sú nad vodorovnou polohou a panva sa roluje hore.",
+   "safety": "Ak ťa bolia ramená, použi stojan s oporou predlaktí.",
+   "easier": "Pokrč kolená.",
+   "harder": "Drž nohy vystreté."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Kľakni si čelom ku kladke a drž lano po oboch stranách hlavy.",
+    "Drž boky v pokoji nad kolenami.",
+    "Začni s dlhým chrbtom."
+   ],
+   "steps": [
+    "Zroluj hornú časť tela, ako pri priťahovaní rebier k bokom.",
+    "Keď sa lakte dostanú blízko k stehnám, stiahni na 1 sekundu.",
+    "Pomaly sa zdvíhaj a brucho nechaj spevnené."
+   ],
+   "good": "Lakte sa dostanú blízko k stredu stehien a boky sa nehýbu.",
+   "safety": "Pri bolesti chrbta použi malú váhu a krátky pohyb.",
+   "easier": "Rob skracovačky na podlahe.",
+   "harder": "Dole vydrž 2 sekundy."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Ľahni si na rovnú lavicu a pevne sa jej drž za hlavou.",
+    "Pritiahni kolená a zdvihni boky tak, aby váha bola na hornej časti chrbta, nie na krku.",
+    "Vystri nohy hore a vyrovnaj telo."
+   ],
+   "steps": [
+    "Drž rovnú líniu od ramien po chodidlá a pomaly spúšťaj.",
+    "Zastav skôr, než sa spodný chrbát prehne.",
+    "Zdvihni sa v rovnakej línii alebo sa vráť s pritiahnutými kolenami."
+   ],
+   "good": "Najnižší bod, v ktorom udržíš rovnú líniu.",
+   "safety": "Nedávaj váhu na krk. Nerob to, ak máš problémy s chrbtom alebo krkom.",
+   "easier": "Nechaj kolená pritiahnuté alebo rob len spúšťanie.",
+   "harder": "Najprv s jednou vystretou nohou, potom s oboma."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Nastav lavicu na malý sklon a zaisti chodidlá.",
+    "Prekríž ruky na hrudníku.",
+    "Spevni brucho a stiahni rebrá dole."
+   ],
+   "steps": [
+    "Zaguľať chrbát a spúšťaj sa stavec po stavci.",
+    "Zastav, keď sa lopatky dotknú opierky.",
+    "Brušnými svalmi sa zase zdvihni hore."
+   ],
+   "good": "Dole sa lopatky zľahka dotknú opierky a hore je horná časť tela takmer zvislo.",
+   "safety": "Ak sa spodný chrbát cestou dole prehne, preberie záťaž. Pri bolesti chrbta rob skracovačky.",
+   "easier": "Rob skracovačky na rovnej podlahe.",
+   "harder": "Drž kotúč na hrudníku."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sadni si na podlahu s pokrčenými kolenami.",
+    "Zakloň sa len tak, aby chrbát ostal rovný.",
+    "Drž závažie pred hrudníkom oboma rukami. Zo začiatku nechaj päty na podlahe."
+   ],
+   "steps": [
+    "Otoč ramená a hrudník na jednu stranu.",
+    "Krátko počkaj, keď je závažie vedľa boku.",
+    "Otoč sa cez stred na druhú stranu."
+   ],
+   "good": "Do strany sa otáča hrudník, nielen ruky.",
+   "safety": "Otáčanie so záťažou môže preťažiť spodný chrbát. Nerob ho pri vysunutej platničke.",
+   "easier": "Cvič bez váhy, chodidlá na podlahe.",
+   "harder": "Zdvihni chodidlá."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Nastav vankúš tesne pod ohyb bokov, aby pohyb v bokoch bol voľný.",
+    "Zaisti chodidlá na plošine.",
+    "Drž kotúč na hrudníku a chrbát rovný."
+   ],
+   "steps": [
+    "Drž chrbát v pokoji a predkloň sa v bokoch.",
+    "Zastav, keď ucítiš natiahnutie na zadnej strane stehien.",
+    "Stiahni zadok a zdvíhaj sa, kým telo netvorí jednu priamku."
+   ],
+   "good": "Hore sú hlava, chrbát a nohy v jednej priamke, bez záklonu.",
+   "safety": "Ak je vankúš príliš vysoko, prácu robí spodný chrbát. Pri bolesti chrbta začni bez váhy.",
+   "easier": "Cvič bez váhy a skráť pohyb.",
+   "harder": "Hore vydrž 2 sekundy."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Daj lakte pod ramená.",
+    "Popros niekoho, nech ti dá kotúč na spodný chrbát, blízko bokov.",
+    "Daj chodidlá na šírku bokov."
+   ],
+   "steps": [
+    "Stiahni zadok a rebrá dole.",
+    "Odtláčaj podlahu lakťami a drž telo rovné.",
+    "Prestaň, keď sa držanie zhorší, a nechaj si najprv zložiť kotúč."
+   ],
+   "good": "Cvič na čas, začni na 20-30 sekundách. Séria sa končí, keď stratíš rovnú líniu.",
+   "safety": "Okamžite prestaň, ak ťa začne bolieť chrbát.",
+   "easier": "Rob plank bez váhy alebo na kolenách.",
+   "harder": "Namiesto dlhšieho času pridávaj po malých krokoch váhu."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Chyť os na šírku ramien alebo o niečo širšie.",
+    "Stoj vzpriamene a nechaj ruky visieť vystreté.",
+    "Spevni brucho a drž bradu vodorovne."
+   ],
+   "steps": [
+    "Zdvihni ramená priamo hore k ušiam.",
+    "Stiahni na 1-2 sekundy.",
+    "Pomaly spúšťaj, kým nie sú ramená úplne dole."
+   ],
+   "good": "Hore sú ramená v najvyššom bode a dole úplne natiahnuté.",
+   "safety": "Nekrúž ramenami; len to zvyšuje trenie v kĺbe.",
+   "easier": "Použi jednoručky.",
+   "harder": "Hore vydrž 3 sekundy."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Drž jednoručky pozdĺž tela, dlane k telu.",
+    "Stoj vzpriamene a nechaj ruky visieť vystreté.",
+    "Môžeš dať jednu nohu trochu dopredu."
+   ],
+   "steps": [
+    "Zdvihni ramená priamo hore.",
+    "Stiahni na 1-2 sekundy.",
+    "Pomaly spusti až dole."
+   ],
+   "good": "Hore sú ramená v najvyššom bode a dole uvoľnené.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Použi malú váhu a drž ruky asi 30 stupňov do strán; môže to viac zapojiť svaly hornej časti chrbta."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Nastav kladku dole a pripni rovnú tyč.",
+    "Urob krok dozadu a stoj vzpriamene.",
+    "Chyť tyč na šírku ramien s vystretými rukami."
+   ],
+   "steps": [
+    "Zdvihni ramená. Môžu ísť mierne dozadu v smere lanka.",
+    "Stiahni na 1-2 sekundy.",
+    "Pomaly spusti."
+   ],
+   "good": "Hore sú ramená v najvyššom bode a dole úplne natiahnuté.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Hore vydrž 3 sekundy."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Nastav bezpečnostné tyče tak, aby os bola tesne pod kolenami.",
+    "Daj chodidlá na šírku bokov a chyť os zvonka nôh.",
+    "Vysuň boky dozadu, vyrovnaj chrbát a napni ruky."
+   ],
+   "steps": [
+    "Nadýchni sa a spevni brucho.",
+    "Vysuň boky dopredu a vystri sa s osou blízko nôh.",
+    "Vysuň boky dozadu a spusti os s kontrolou. Nepúšťaj ju prudko na bezpečnostné tyče."
+   ],
+   "good": "Hore sú boky vystreté a stojíš vzpriamene.",
+   "safety": "Najčastejšia chyba je príliš veľká váha, pretože pohyb je krátky. Ak sa ti guľatí chrbát, uber.",
+   "easier": "Rob rumunský mŕtvy ťah.",
+   "harder": "Nastav os nižšie na predkolenia."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stoj v strede trap baru a chyť stred rukovätí.",
+    "Drž chrbát rovný a zdvihni os nohami.",
+    "Stoj vzpriamene a nechaj ruky visieť vystreté."
+   ],
+   "steps": [
+    "Zdvihni ramená hore a len veľmi mierne dozadu.",
+    "Stiahni na 1-2 sekundy.",
+    "Pomaly spusti. Po sérii polož os pomocou nôh."
+   ],
+   "good": "Hore sú ramená v najvyššom bode a dole úplne natiahnuté.",
+   "safety": "Os zdvíhaj aj pokladaj s rovným chrbtom, ako pri mŕtvom ťahu.",
+   "easier": "Použi jednoručky.",
+   "harder": "Hore vydrž 3 sekundy."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Opri predlaktie o lavicu, zápästie cez okraj.",
+    "Otoč dlaň hore.",
+    "Drž jednoručku pevne."
+   ],
+   "steps": [
+    "Nechaj zápästie pomaly ohnúť dole.",
+    "Dole počkaj 1 sekundu.",
+    "Ohni zápästie hore a stiahni."
+   ],
+   "good": "Dole je zápästie úplne otvorené a hore ohnuté.",
+   "safety": "Nenechaj jednoručku skĺznuť na končeky prstov, pretože to zaťažuje zápästie.",
+   "easier": "Použi menšiu váhu.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Opri predlaktie o lavicu alebo o stehno, zápästie cez okraj.",
+    "Otoč dlaň dole.",
+    "Zvoľ malú váhu."
+   ],
+   "steps": [
+    "Nechaj zápästie pomaly ohnúť dole.",
+    "Dole krátko počkaj.",
+    "Zdvihni chrbát ruky a krátko stiahni."
+   ],
+   "good": "Dole je zápästie ohnuté a hore je ruka v rovine predlaktia alebo o niečo vyššie.",
+   "safety": "Ak ťa trápi tenisový lakeť, opýtaj sa najprv odborníka.",
+   "easier": "Použi odporovú gumu.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Chyť os na šírku ramien, dlane dole.",
+    "Drž lakte pevne pri tele.",
+    "Drž zápästia v jednej línii s predlaktiami."
+   ],
+   "steps": [
+    "Drž zápästia rovné a ohýbaním rúk zdvihni os pred ramená.",
+    "Krátko počkaj.",
+    "Pomaly spúšťaj, kým nie sú ruky vystreté."
+   ],
+   "good": "Dole sú ruky vystreté a hore sú predlaktia takmer zvislo.",
+   "safety": "Ak ťa bolia zápästia, použi EZ os.",
+   "easier": "Rob hammer curl.",
+   "harder": "Spúšťaj váhu 4 sekundy."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Uvoľni si cestu, ktorou pôjdeš.",
+    "Stoj medzi závažiami, drž chrbát rovný a zdvihni ich nohami.",
+    "Drž hrudník hore a ramená vzadu."
+   ],
+   "steps": [
+    "Spevni brucho a kráčaj krátkymi, rovnomernými krokmi.",
+    "Nenechaj závažia hojdať.",
+    "Zastav na zvolenej vzdialenosti, pokrč kolená a polož závažia."
+   ],
+   "good": "Kráčaj na vzdialenosť alebo na čas: 20-40 metrov alebo 20-40 sekúnd.",
+   "safety": "Polož závažia, keď sa držanie tela zhorší. Nepúšťaj ich na nohy.",
+   "easier": "Použi menšiu váhu alebo kratšiu vzdialenosť.",
+   "harder": "Nes závažie len v jednej ruke."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Daj dva kotúče k sebe hladkými stranami von.",
+    "Daj štyri prsty na jednu stranu a palec na druhú.",
+    "Nedávaj nohy pod kotúče."
+   ],
+   "steps": [
+    "Pevne kotúče stlač, zdvihni ich a drž pri tele.",
+    "Stoj vzpriamene s ramenom vzadu.",
+    "Polož ich, skôr než začne úchop povoľovať."
+   ],
+   "good": "Drž na čas: 15-30 sekúnd.",
+   "safety": "Kotúče ti môžu spadnúť na nohy, preto nos uzavretú obuv.",
+   "easier": "Použi jeden hrubší kotúč.",
+   "harder": "Drž dlhšie alebo použi väčšiu váhu."
+  }
+ }
 }
