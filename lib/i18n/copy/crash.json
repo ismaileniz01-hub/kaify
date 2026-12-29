@@ -4,6 +4,16 @@
     "retry": "حاول مرة أخرى",
     "title": "حدث خطأ ما"
   },
+  "be": {
+    "body": "Пра памылку ўжо паведамлена нашай камандзе. Паспрабуй яшчэ раз.",
+    "retry": "Паспрабаваць яшчэ раз",
+    "title": "Нешта пайшло не так"
+  },
+  "bg": {
+    "body": "Грешката е съобщена на екипа ни. Опитай пак.",
+    "retry": "Опитай пак",
+    "title": "Нещо се обърка"
+  },
   "bs": {
     "body": "Greška je prijavljena našem timu. Pokušaj ponovo.",
     "retry": "Pokušaj ponovo",
@@ -39,6 +49,11 @@
     "retry": "Intentar de nuevo",
     "title": "Algo salió mal"
   },
+  "fi": {
+    "body": "Virheestä ilmoitettiin tiimillemme. Yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "title": "Jokin meni pieleen"
+  },
   "fr": {
     "body": "L'erreur a été signalée à notre équipe. Réessaie.",
     "retry": "Réessayer",
@@ -48,6 +63,11 @@
     "body": "Pogreška je prijavljena našem timu. Pokušaj ponovno.",
     "retry": "Pokušaj ponovno",
     "title": "Nešto je pošlo po zlu"
+  },
+  "hu": {
+    "body": "A hibát jelentettük a csapatunknak. Próbáld újra.",
+    "retry": "Próbáld újra",
+    "title": "Valami hiba történt"
   },
   "id": {
     "body": "Kesalahan sudah dilaporkan ke tim kami. Coba lagi.",
@@ -68,6 +88,11 @@
     "body": "오류가 저희 팀에 전달됐어요. 다시 시도해 주세요.",
     "retry": "다시 해 보기",
     "title": "문제가 생겼어요"
+  },
+  "mk": {
+    "body": "Грешката му е пријавена на нашиот тим. Обиди се пак.",
+    "retry": "Обиди се пак",
+    "title": "Нешто тргна наопаку"
   },
   "nl": {
     "body": "De fout is aan ons team gemeld. Probeer het opnieuw.",

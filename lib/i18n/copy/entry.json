@@ -5,6 +5,18 @@
     "retry": "حاول مرة أخرى",
     "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
   },
+  "be": {
+    "back": "Назад да ўваходу",
+    "opening": "Адкрываю Kaify…",
+    "retry": "Паспрабаваць яшчэ раз",
+    "sessionMissing": "Не хапае звестак пра твой сеанс. Закрый праграму і адкрый зноў."
+  },
+  "bg": {
+    "back": "Обратно към входа",
+    "opening": "Отварям Kaify…",
+    "retry": "Опитай пак",
+    "sessionMissing": "Липсват данни за сесията ти. Затвори приложението и го отвори пак."
+  },
   "bs": {
     "back": "Nazad na prijavu",
     "opening": "Otvaram Kaify…",
@@ -47,6 +59,12 @@
     "retry": "Intentar de nuevo",
     "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
   },
+  "fi": {
+    "back": "Takaisin kirjautumiseen",
+    "opening": "Avataan Kaifya…",
+    "retry": "Yritä uudelleen",
+    "sessionMissing": "Istuntosi tiedot puuttuvat. Sulje sovellus ja avaa se uudelleen."
+  },
   "fr": {
     "back": "Retour à la connexion",
     "opening": "Ouverture de Kaify…",
@@ -58,6 +76,12 @@
     "opening": "Otvaram Kaify…",
     "retry": "Pokušaj ponovno",
     "sessionMissing": "Nedostaju podaci o tvojoj prijavi. Zatvori aplikaciju i ponovno je otvori."
+  },
+  "hu": {
+    "back": "Vissza a belépéshez",
+    "opening": "Kaify megnyitása…",
+    "retry": "Próbáld újra",
+    "sessionMissing": "Hiányoznak a munkameneted adatai. Zárd be az appot, és nyisd meg újra."
   },
   "id": {
     "back": "Kembali ke halaman masuk",
@@ -82,6 +106,12 @@
     "opening": "Kaify를 여는 중…",
     "retry": "다시 해 보기",
     "sessionMissing": "세션 정보가 없어요. 앱을 닫고 다시 열어 주세요."
+  },
+  "mk": {
+    "back": "Назад кон најавата",
+    "opening": "Го отворам Kaify…",
+    "retry": "Обиди се пак",
+    "sessionMissing": "Недостигаат податоци за твојата сесија. Затвори ја апликацијата и отвори ја пак."
   },
   "nl": {
     "back": "Terug naar inloggen",
