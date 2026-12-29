@@ -625,6 +625,11 @@
     line-height: 0.8;
     color: color-mix(in srgb, var(--c) 24%, transparent);
   }
+
+  /* Her name is the widest: smaller, so that she does not stand on its M. */
+  .join-figure--maya .join-figure-name {
+    font-size: clamp(3.6rem, 7.8vw, 7.4rem);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

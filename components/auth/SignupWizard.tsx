@@ -209,7 +209,9 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       firstStepRenderRef.current = false;
       return;
     }
-    stepTitleRef.current?.focus({ preventScroll: false });
+    // From the top of the page, or the menu bar covers the coach on a phone.
+    window.scrollTo({ top: 0, behavior: "instant" });
+    stepTitleRef.current?.focus({ preventScroll: true });
   }, [stepIndex]);
   const [direction, setDirection] = useState<"forward" | "back">("forward");
 
