@@ -1,8 +1,7 @@
 /* ===== HOME · COACHES =====
- * Desktop: a sticky stage on the left holds one character at a time while
- * the four coach panels scroll past on the right. The panel in the middle of
- * the viewport is the active coach; the stage wipes to that coach and the
- * room's light takes their colour. Phones: each panel carries its own figure.
+ * The four coaches stand in a line in front of the name. A tap sends one to
+ * the left, its own name appears behind it and what it does opens beside it.
+ * The room's light takes the colour of the coach.
  */
 
 @property --coach {
@@ -26,328 +25,373 @@
     linear-gradient(180deg, var(--k-abyss), #0b0619 40%, #0b0619 60%, var(--k-abyss));
 }
 
-.home-coach-layout {
-  display: grid;
-  gap: 3rem;
-  margin-top: clamp(3rem, 2rem + 4vw, 6rem);
+/* ---- The line-up. Places are physical (left, right): the drawings point right. ---- */
+.home-cast {
+  position: relative;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --stage-h: 64vw;
+  /* Width (and height) of one drawing; the word behind stands on it. */
+  --w: 47cqw;
 }
 
-@media (min-width: 1024px) {
-  .home-coach-layout {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: clamp(3rem, 2rem + 3vw, 6rem);
-  }
+.home-cast-stage {
+  position: relative;
+  container-type: inline-size;
+  height: var(--stage-h);
 }
 
-/* ---- Stage ---- */
-.home-coach-stage {
-  display: none;
-}
-
-@media (min-width: 1024px) {
-  .home-coach-stage {
-    display: block;
-  }
-}
-
-.home-coach-stage-inner {
-  position: sticky;
-  top: calc(50svh - min(36vw, 34rem) / 2 + 1.5rem);
-  aspect-ratio: 1;
-  width: 100%;
-  max-width: 34rem;
-}
-
-.home-coach-figure {
+.home-cast-word {
   position: absolute;
-  inset: 0;
-  margin: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  /* Negative insets leave room for the halo blur and drop shadow, which a
-     tight inset would cut into a visible rounded box. */
-  clip-path: inset(-20% -20% 120% -20% round 2rem);
-  transition:
-    clip-path 0.85s var(--ease-in-out),
-    opacity 0.5s var(--ease-out);
-}
-
-.home-coach-figure[data-active="true"] {
-  opacity: 1;
-  clip-path: inset(-20% -20% -20% -20% round 2rem);
-}
-
-.home-coach-word {
-  position: absolute;
-  top: 2%;
+  bottom: calc(var(--w) * 0.66);
   left: 50%;
+  margin: 0;
   font-family: var(--font-display-stack);
-  font-size: clamp(5rem, 2rem + 7vw, 9.5rem);
-  font-weight: 700;
-  letter-spacing: -0.06em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, var(--c) 55%, transparent);
-  transform: translateX(-50%);
+  font-size: 33cqw;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
   white-space: nowrap;
-}
-
-.home-coach-halo {
-  position: absolute;
-  inset: 16% 12% 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 55%, color-mix(in srgb, var(--c) 55%, transparent), transparent 62%);
-  filter: blur(36px);
-}
-
-.home-coach-img {
-  position: relative;
-  width: 82%;
-  height: auto;
-  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.55));
-  transform: translate3d(0, 28px, 0) scale(0.96);
-  transition: transform 1s var(--ease-out);
-}
-
-.home-coach-figure[data-active="true"] .home-coach-img {
-  transform: none;
-}
-
-.home-coach-progress {
-  position: absolute;
-  bottom: -2.25rem;
-  left: 50%;
-  display: flex;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
   transform: translateX(-50%);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.7s var(--ease-out);
 }
 
-.home-coach-progress li {
-  width: 1.75rem;
-  height: 3px;
-  border-radius: 3px;
-  background: rgba(255, 255, 255, 0.14);
-  transition: background-color 0.4s var(--ease-out), transform 0.4s var(--ease-out);
-  transform-origin: left;
+.home-cast-word--team span {
+  color: var(--c);
+  opacity: 0.42;
+  transition: opacity 0.3s ease-out;
 }
 
-.home-coach-progress li[data-active="true"] {
-  background: var(--c);
-  transform: scaleX(1.6);
+.home-cast-stage[data-lit="true"] .home-cast-word--team span {
+  opacity: 0.14;
 }
 
-/* ---- Panels ---- */
-.home-coach-stories {
-  min-width: 0;
+.home-cast-stage[data-lit="true"] .home-cast-word--team span[data-on="true"] {
+  opacity: 1;
 }
 
-.home-coach-panels {
-  margin: 0;
+.home-cast[data-open="true"] .home-cast-word--team {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.home-cast-word--name {
+  bottom: calc(var(--w) * 0.78);
+  left: 27cqw;
+  color: var(--c);
+  font-size: 22cqw;
+  opacity: 0;
+  transform: translateX(-50%) translateY(14%);
+}
+
+.home-cast-word--name[data-on="true"] {
+  opacity: 0.95;
+  transform: translateX(-50%);
+  transition-delay: 0.12s;
+}
+
+.home-cast-coach {
+  --x: calc(14 + var(--slot) * 24);
+  --s: 1;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--w);
   padding: 0;
-  list-style: none;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--x) * 1cqw - 50%)) scale(var(--s));
+  transition:
+    transform 0.75s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.4s ease-out;
+  pointer-events: none;
 }
 
-.home-coach-panel {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+/* The empty corners of a drawing must not catch the taps meant for the next coach. */
+.home-cast-hit {
+  position: absolute;
+  inset: 0 26% 0 22%;
+  pointer-events: auto;
 }
 
-.home-coach-body {
-  display: flex;
-  flex-direction: column;
-}
-
-/* Phones and tablets: the panels are a story track, one coach per swipe. */
-.home-story-bars,
-.home-story-nav {
-  display: none;
-}
-
-@media (max-width: 1023px) {
-  .home-coach-layout {
-    margin-top: 1.75rem;
-  }
-
-  .home-story-bars {
-    display: flex;
-    gap: 0.35rem;
-    margin-bottom: 1rem;
-  }
-
-  .home-story-bar {
-    position: relative;
-    flex: 1;
-    height: 3px;
-    overflow: hidden;
-    border-radius: 3px;
-    background: rgba(255, 255, 255, 0.14);
-  }
-
-  .home-story-bar::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--c);
-    transform: scaleX(0);
-    transform-origin: left;
-  }
-
-  [dir="rtl"] .home-story-bar::after {
-    transform-origin: right;
-  }
-
-  .home-story-bar:is([data-state="done"], [data-state="on"])::after {
-    transform: scaleX(1);
-  }
-
-  .home-story-bars[data-autoplay="true"] .home-story-bar[data-state="on"]::after {
-    animation: home-story-fill var(--story-ms, 6500ms) linear both;
-  }
-
-  .home-coach-panels {
-    display: flex;
-    margin-inline: calc(var(--gutter) * -1);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-
-  .home-coach-panels::-webkit-scrollbar {
-    display: none;
-  }
-
-  .home-coach-panel {
-    flex: 0 0 100%;
-    justify-content: flex-start;
-    padding-inline: var(--gutter);
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
-
-  .home-story-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-top: 1.5rem;
-  }
-
-  .home-story-hint {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--k-dim);
-    text-align: center;
-  }
-
-  .home-story-btn {
-    display: grid;
-    place-items: center;
-    width: 2.9rem;
-    height: 2.9rem;
-    flex-shrink: 0;
-    border: 1px solid color-mix(in srgb, var(--coach) 40%, transparent);
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--coach) 10%, rgba(12, 6, 26, 0.8));
-    color: #fff;
-    cursor: pointer;
-    transition: transform 0.15s var(--ease-out), border-color 0.6s ease;
-  }
-
-  .home-story-btn:active {
-    transform: scale(0.92);
-  }
-
-  .home-story-btn:focus-visible {
-    outline: 2px solid var(--k-kai);
-    outline-offset: 2px;
-  }
-}
-
-@keyframes home-story-fill {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@media (min-width: 1024px) {
-  .home-coach-panel {
-    padding-block: 2.5rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .home-coach-panel {
-    min-height: 78svh;
-    padding-block: 4rem;
-    opacity: 0.32;
-    transition: opacity 0.6s var(--ease-out);
-  }
-
-  .home-coach-panel + .home-coach-panel {
-    border-top: 0;
-  }
-
-  .home-coach-panel[data-active="true"] {
-    opacity: 1;
-  }
-}
-
-.home-coach-mobile-figure {
-  position: relative;
-  display: grid;
-  place-items: center;
-  width: min(58vw, 16rem, 30svh);
-  margin: 0 auto 0.5rem;
-  aspect-ratio: 1;
-}
-
-.home-coach-word--mobile {
-  top: 0;
-  font-size: clamp(3.5rem, 2rem + 9vw, 6rem);
-}
-
-.home-coach-panel[data-active="true"] .home-coach-mobile-figure .home-coach-img {
-  transform: none;
-}
-
-@media (min-width: 1024px) {
-  .home-coach-mobile-figure {
-    display: none;
-  }
-}
-
-.home-coach-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.8rem;
-  align-self: flex-start;
-  padding: 0.4rem 1.1rem 0.4rem 0.4rem;
-  border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--c) 35%, transparent);
-  background: color-mix(in srgb, var(--c) 8%, rgba(12, 6, 26, 0.7));
-}
-
-.home-coach-chip .home-face {
-  --coach: var(--c);
-}
-
-.home-coach-name {
+.home-cast-img {
   display: block;
+  width: 100%;
+  height: auto;
+  /* The drawings end at the hip, so they fade out there. */
+  mask-image: linear-gradient(180deg, #000 66%, transparent 97%);
+}
+
+.home-cast-stage[data-lit="true"] .home-cast-coach[data-place="line"] {
+  opacity: 0.35;
+}
+
+.home-cast-stage[data-lit="true"] .home-cast-coach[data-on="true"] {
+  --s: 1.06;
+  z-index: 3;
+  opacity: 1;
+}
+
+.home-cast-coach[data-place="picked"] {
+  --x: 27;
+  --s: 1.2;
+  z-index: 3;
+}
+
+.home-cast-coach:is([data-place="prev"], [data-place="next"]) {
+  --s: 0.78;
+  z-index: 1;
+  opacity: 0.2;
+  filter: blur(5px);
+}
+
+.home-cast-coach[data-place="prev"] {
+  --x: 4;
+}
+
+.home-cast-coach[data-place="next"] {
+  --x: 47;
+}
+
+.home-cast-coach[data-place="away"] {
+  --x: 27;
+  --s: 0.6;
+  z-index: 0;
+  opacity: 0;
+}
+
+.home-cast-coach[data-place="away"] .home-cast-hit {
+  pointer-events: none;
+}
+
+.home-cast-coach:focus-visible {
+  outline: none;
+}
+
+.home-cast-coach:focus-visible .home-cast-tag b {
+  outline: 2px solid var(--c);
+  outline-offset: 4px;
+  border-radius: 0.3rem;
+}
+
+.home-cast-tag {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  z-index: 5;
+  display: block;
+  width: 24cqw;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 0.25s ease-out;
+}
+
+.home-cast-tag b {
   font-family: var(--font-display-stack);
-  font-weight: 600;
+  font-size: 1.05rem;
+  font-weight: 700;
   color: #fff;
 }
 
-.home-coach-role {
+.home-cast-tag span {
   display: block;
-  font-size: 0.82rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c);
+}
+
+.home-cast[data-open="true"] .home-cast-tag {
+  opacity: 0;
+}
+
+.home-cast-hint {
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--k-mist);
+}
+
+/* ---- What the picked coach does ---- */
+.home-cast-panel {
+  animation: home-cast-in 0.55s var(--ease-out) 0.18s both;
+}
+
+@keyframes home-cast-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.home-cast-role {
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--c);
+}
+
+.home-cast-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.home-cast-face {
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease-out;
+}
+
+.home-cast-face:is(:hover, [aria-pressed="true"]) {
+  opacity: 1;
+}
+
+.home-cast-face:not([aria-pressed="true"]) .home-face {
+  box-shadow: 0 0 0 1px var(--k-line-strong);
+}
+
+.home-cast-all {
+  min-height: 2.75rem;
+  margin-inline-start: auto;
+  padding: 0 1.1rem;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--k-ink);
+  cursor: pointer;
+}
+
+.home-cast-all:hover {
+  border-color: var(--coach);
+}
+
+.home-cast-face:focus-visible,
+.home-cast-all:focus-visible {
+  outline: 2px solid var(--coach);
+  outline-offset: 2px;
+}
+
+/* Phones: the coach on the left, role and headline beside it, the rest below. */
+@media (max-width: 1023px) {
+  .home-cast[data-open="true"] .home-cast-info {
+    position: relative;
+    z-index: 5;
+    margin-top: calc(var(--stage-h) * -1);
+    pointer-events: none;
+  }
+
+  .home-cast-info > * > *,
+  .home-cast-info .home-cast-switch {
+    pointer-events: auto;
+  }
+
+  .home-cast-head {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--stage-h);
+    margin-left: 57%;
+    pointer-events: none;
+  }
+
+  .home-cast-head .home-coach-heading {
+    margin-top: 0.4rem;
+    font-size: clamp(1.25rem, 0.7rem + 2.6vw, 2.2rem);
+    line-height: 1.12;
+  }
+
+  .home-cast-panel .home-coach-desc {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Names on one line under the drawings, however long the role is. */
+  .home-cast-tag {
+    top: calc(100% - 1.5rem);
+    bottom: auto;
+  }
+
+  .home-cast-hint {
+    margin-top: 3.5rem;
+  }
+
+  .home-cast-switch {
+    gap: 0.25rem;
+  }
+
+  .home-cast-all {
+    padding: 0 0.9rem;
+  }
+
+  .home-cast-coach[data-place="picked"] {
+    --x: 23;
+    --s: 1.14;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-cast {
+    --stage-h: clamp(33rem, 74svh, 40rem);
+    --w: min(38cqw, 32rem);
+  }
+
+  .home-cast-word {
+    font-size: min(28cqw, 23rem);
+  }
+
+  .home-cast-word--name {
+    font-size: 20cqw;
+  }
+
+  .home-cast-tag {
+    bottom: 1.2rem;
+  }
+
+  .home-cast-tag b {
+    font-size: 1.5rem;
+  }
+
+  .home-cast-tag span {
+    font-size: 0.95rem;
+  }
+
+  .home-cast-info {
+    position: absolute;
+    inset: 0 0 0 55%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .home-cast[data-open="true"] .home-cast-info {
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cast-word,
+  .home-cast-coach {
+    transition: none;
+  }
+
+  .home-cast-panel {
+    animation: none;
+  }
 }
 
 .home-coach-heading {
@@ -453,15 +497,15 @@
     transform-origin: bottom right;
   }
 
-  .home-coach-panel[data-active="true"] .home-typing {
+  .home-cast-panel .home-typing {
     animation: home-typing-show 1s linear both;
   }
 
-  .home-coach-panel[data-active="true"] .home-bubble {
+  .home-cast-panel .home-bubble {
     animation: home-bubble-in 0.5s var(--ease-out) 0.95s both;
   }
 
-  .home-coach-panel[data-active="true"] .home-bubble--you {
+  .home-cast-panel .home-bubble--you {
     animation-delay: 1.55s;
   }
 }

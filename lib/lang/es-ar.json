@@ -1503,9 +1503,6 @@
   "landing.coaches.headline": "Cuatro expertos.",
   "landing.coaches.headline_accent": "Siempre a un toque.",
   "landing.coaches.intro": "Four AI coaches who remember your name, your goals, your injuries and your last workout.",
-  "landing.coaches.prev": "Coach anterior",
-  "landing.coaches.next": "Siguiente coach",
-  "landing.coaches.swipe": "Deslizá para conocer al equipo",
   "landing.coaches.alex.role": "Entrenador físico",
   "landing.coaches.alex.heading": "Entrena de forma más inteligente con Alex",
   "landing.coaches.alex.desc": "He sets your exercises, sets and reps, adds weight when you are ready and rewrites the week when life gets in the way.",
@@ -1846,5 +1843,7 @@
   "pricing.finder.fit.coaches": "Alex, Maya, Leo y Kai",
   "pricing.finder.separate": "La misma ayuda por separado",
   "pricing.finder.per_month": "{amount} al mes",
-  "pricing.finder.trial": "¿No lo tienes claro? Prueba {days} días por {price}"
+  "pricing.finder.trial": "¿No lo tienes claro? Prueba {days} días por {price}",
+  "landing.coaches.pick": "Toca un coach para ver qué hace por ti",
+  "landing.coaches.all": "Todo el equipo"
 }

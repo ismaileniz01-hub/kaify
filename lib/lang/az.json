@@ -1503,9 +1503,6 @@
   "landing.coaches.headline": "Four experts.",
   "landing.coaches.headline_accent": "Always one tap away.",
   "landing.coaches.intro": "Four AI coaches who remember your name, your goals, your injuries and your last workout.",
-  "landing.coaches.prev": "Əvvəlki məşqçi",
-  "landing.coaches.next": "Növbəti məşqçi",
-  "landing.coaches.swipe": "Komanda ilə tanış olmaq üçün sürüşdür",
   "landing.coaches.alex.role": "Fitness Coach",
   "landing.coaches.alex.heading": "Train smarter with Alex",
   "landing.coaches.alex.desc": "He sets your exercises, sets and reps, adds weight when you are ready and rewrites the week when life gets in the way.",
@@ -1846,5 +1843,7 @@
   "pricing.finder.fit.coaches": "Alex, Maya, Leo and Kai",
   "pricing.finder.separate": "Buying the same help separately",
   "pricing.finder.per_month": "{amount} a month",
-  "pricing.finder.trial": "Not sure? Try {days} days for {price}"
+  "pricing.finder.trial": "Not sure? Try {days} days for {price}",
+  "landing.coaches.pick": "Tap a coach to see what they do for you",
+  "landing.coaches.all": "Whole team"
 }

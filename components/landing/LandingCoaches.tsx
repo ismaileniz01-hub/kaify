@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useLang } from "@/lib/lang-context";
 import { COACH_ROSTER } from "./coach-roster";
@@ -11,146 +10,96 @@ import { announceCoach, onCoachRequest } from "./coach-events";
 type CoachKey = "landing.coaches.alex.role";
 const key = (id: string, field: string) => `landing.coaches.${id}.${field}` as CoachKey;
 
-const WIDE = "(min-width: 1024px)";
-const MOTION_OK = "(prefers-reduced-motion: no-preference)";
-/** How long a story stays up before the next coach slides in (phones). */
-const STORY_MS = 6500;
-/** After the visitor swipes or taps, autoplay waits this long. */
-const RESUME_MS = 12000;
+/** The word behind the team; each coach lights up a part of it. */
+const LETTERS = [
+  { text: "K", coach: 0 },
+  { text: "A", coach: 1 },
+  { text: "I", coach: 2 },
+  { text: "F", coach: 3 },
+  { text: "Y", coach: 3 },
+] as const;
 
-function matches(query: string) {
-  return typeof window !== "undefined" && window.matchMedia(query).matches;
+/** One look along the line when the section arrives: each coach lights up in turn. */
+const SWEEP_START_MS = 500;
+const SWEEP_STEP_MS = 650;
+
+/** Where a coach stands: in the line, picked, beside the picked one, or away. */
+function placeOf(index: number, picked: number | null, count: number) {
+  if (picked === null) return "line";
+  if (index === picked) return "picked";
+  if (index === (picked + 1) % count) return "next";
+  if (index === (picked + count - 1) % count) return "prev";
+  return "away";
 }
 
 /**
- * Wide screens: the panel nearest the middle of the viewport is the active
- * coach (vertical scroll). Phones: the panels are a horizontal story track and
- * the snapped card is the active coach; it advances on its own while the
- * section is on screen, like stories.
+ * The four coaches stand in a line. A tap sends one to the left, with the name
+ * behind it, and opens what that coach does on the right.
  */
-function useCoachStories(count: number) {
-  const sectionRef = useRef<HTMLElement>(null);
-  const listRef = useRef<HTMLOListElement>(null);
-  const [active, setActive] = useState(0);
-  const [inView, setInView] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const resumeTimer = useRef<number | undefined>(undefined);
-
-  // Wide: vertical scroll picks the coach.
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || typeof IntersectionObserver === "undefined" || !matches(WIDE)) return;
-    const panels = Array.from(list.querySelectorAll<HTMLElement>("[data-coach-panel]"));
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const index = Number((entry.target as HTMLElement).dataset.coachPanel);
-          if (Number.isInteger(index) && index >= 0 && index < count) setActive(index);
-        }
-      },
-      { rootMargin: "-48% 0px -48% 0px" },
-    );
-    panels.forEach((panel) => observer.observe(panel));
-    return () => observer.disconnect();
-  }, [count]);
-
-  // Phones: the snapped card picks the coach.
-  useEffect(() => {
-    const list = listRef.current;
-    if (!list || matches(WIDE)) return;
-    let frame = 0;
-    const onScroll = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const width = list.clientWidth || 1;
-        const index = Math.round(Math.abs(list.scrollLeft) / width);
-        setActive(Math.max(0, Math.min(count - 1, index)));
-      });
-    };
-    list.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      list.removeEventListener("scroll", onScroll);
-    };
-  }, [count]);
-
-  // Autoplay only runs while the section is actually on screen.
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section || typeof IntersectionObserver === "undefined") return;
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.45 });
-    observer.observe(section);
-    return () => observer.disconnect();
-  }, []);
-
-  const goTo = useCallback(
-    (index: number, smooth = true) => {
-      const list = listRef.current;
-      const next = ((index % count) + count) % count;
-      if (!list || matches(WIDE)) {
-        setActive(next);
-        return;
-      }
-      const rtl = getComputedStyle(list).direction === "rtl";
-      list.scrollTo({
-        left: (rtl ? -1 : 1) * next * list.clientWidth,
-        behavior: smooth && matches(MOTION_OK) ? "smooth" : "auto",
-      });
-    },
-    [count],
-  );
-
-  const holdAutoplay = useCallback(() => {
-    setPaused(true);
-    window.clearTimeout(resumeTimer.current);
-    resumeTimer.current = window.setTimeout(() => setPaused(false), RESUME_MS);
-  }, []);
-
-  useEffect(() => () => window.clearTimeout(resumeTimer.current), []);
-
-  const autoplay = inView && !paused && !matches(WIDE) && matches(MOTION_OK);
-  useEffect(() => {
-    if (!autoplay) return;
-    const timer = window.setTimeout(() => goTo(active + 1), STORY_MS);
-    return () => window.clearTimeout(timer);
-  }, [autoplay, active, goTo]);
-
-  // A tap on a hero chip opens that coach's story.
-  useEffect(
-    () =>
-      onCoachRequest((index) => {
-        holdAutoplay();
-        // Wait for the anchor jump to land before sliding.
-        window.setTimeout(() => goTo(index, false), 60);
-      }),
-    [goTo, holdAutoplay],
-  );
-
-  return { sectionRef, listRef, active, autoplay, goTo, holdAutoplay };
-}
-
 export function LandingCoaches() {
   const { t } = useLang();
-  const { sectionRef, listRef, active, autoplay, goTo, holdAutoplay } = useCoachStories(COACH_ROSTER.length);
-  const activeCoach = COACH_ROSTER[active];
+  const stageRef = useRef<HTMLDivElement>(null);
+  const touched = useRef(false);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [lit, setLit] = useState<number | null>(null);
+  const shown = picked ?? lit;
+  const color = shown === null ? "#b48cff" : COACH_ROSTER[shown].color;
+
+  const pick = useCallback((index: number | null) => {
+    touched.current = true;
+    setLit(null);
+    setPicked(index);
+  }, []);
 
   useEffect(() => {
-    announceCoach(active, activeCoach.color);
-  }, [active, activeCoach.color]);
+    if (shown !== null) announceCoach(shown, COACH_ROSTER[shown].color);
+  }, [shown]);
 
-  const step = (delta: number) => {
-    holdAutoplay();
-    goTo(active + delta);
+  // A tap on a hero chip opens that coach here.
+  useEffect(() => onCoachRequest(pick), [pick]);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    const timers: number[] = [];
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        observer.disconnect();
+        for (let i = 0; i <= COACH_ROSTER.length; i += 1) {
+          timers.push(
+            window.setTimeout(
+              () => {
+                if (!touched.current) setLit(i < COACH_ROSTER.length ? i : null);
+              },
+              SWEEP_START_MS + i * SWEEP_STEP_MS,
+            ),
+          );
+        }
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(stage);
+    return () => {
+      observer.disconnect();
+      timers.forEach((timer) => window.clearTimeout(timer));
+    };
+  }, []);
+
+  const light = (index: number | null) => {
+    touched.current = true;
+    setLit(index);
   };
 
   return (
     <section
-      ref={sectionRef}
       id="coaches"
       className="home-section home-coaches"
       aria-labelledby="home-coaches-title"
-      style={{ "--coach": activeCoach.color } as React.CSSProperties}
+      style={{ "--coach": color } as React.CSSProperties}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") pick(null);
+      }}
     >
       <div className="home-coaches-ambient" aria-hidden />
       <div className="landing-container">
@@ -163,120 +112,124 @@ export function LandingCoaches() {
           <p className="landing-lead">{t("landing.coaches.intro")}</p>
         </header>
 
-        <div className="home-coach-layout">
-          <div className="home-coach-stage" aria-hidden>
-            <div className="home-coach-stage-inner">
-              {COACH_ROSTER.map((coach, i) => (
-                <figure
-                  key={coach.id}
-                  className="home-coach-figure"
-                  data-active={i === active}
-                  style={{ "--c": coach.color } as React.CSSProperties}
+        <div className="home-cast" data-open={picked !== null}>
+          <div ref={stageRef} className="home-cast-stage" data-lit={lit !== null}>
+            <p className="home-cast-word home-cast-word--team" aria-hidden>
+              {LETTERS.map((letter) => (
+                <span
+                  key={letter.text}
+                  data-on={lit === letter.coach}
+                  style={{ "--c": COACH_ROSTER[letter.coach].color } as React.CSSProperties}
                 >
-                  <span className="home-coach-word">{coach.name}</span>
-                  <span className="home-coach-halo" />
-                  <Image
-                    src={publicAssetUrl(coach.figure)}
-                    alt=""
-                    width={512}
-                    height={512}
-                    sizes="40vw"
-                    className="home-coach-img"
-                  />
-                </figure>
+                  {letter.text}
+                </span>
               ))}
-              <ol className="home-coach-progress">
-                {COACH_ROSTER.map((coach, i) => (
-                  <li key={coach.id} data-active={i === active} style={{ "--c": coach.color } as React.CSSProperties} />
-                ))}
-              </ol>
-            </div>
+            </p>
+            {COACH_ROSTER.map((coach, i) => (
+              <p
+                key={coach.id}
+                className="home-cast-word home-cast-word--name"
+                data-on={i === picked}
+                style={{ "--c": coach.color } as React.CSSProperties}
+                aria-hidden
+              >
+                {coach.name}
+              </p>
+            ))}
+
+            {COACH_ROSTER.map((coach, i) => (
+              <button
+                key={coach.id}
+                type="button"
+                className="home-cast-coach"
+                data-place={placeOf(i, picked, COACH_ROSTER.length)}
+                data-on={i === lit}
+                aria-pressed={i === picked}
+                aria-controls={`home-cast-${coach.id}`}
+                style={{ "--c": coach.color, "--slot": i } as React.CSSProperties}
+                onPointerEnter={(event) => {
+                  if (event.pointerType === "mouse" && picked === null) light(i);
+                }}
+                onPointerLeave={(event) => {
+                  if (event.pointerType === "mouse") light(null);
+                }}
+                onClick={() => pick(i === picked ? null : i)}
+              >
+                <Image
+                  src={publicAssetUrl(coach.figure)}
+                  alt=""
+                  width={512}
+                  height={512}
+                  sizes="(min-width: 1024px) 34rem, 60vw"
+                  className="home-cast-img"
+                  draggable={false}
+                />
+                <span className="home-cast-hit" />
+                <span className="home-cast-tag">
+                  <b>{coach.name}</b>
+                  <span>{t(key(coach.id, "role"))}</span>
+                </span>
+              </button>
+            ))}
           </div>
 
-          <div className="home-coach-stories">
-            {/* Story bars (phones): done, running, waiting. */}
-            <div className="home-story-bars" aria-hidden data-autoplay={autoplay}>
-              {COACH_ROSTER.map((coach, i) => (
-                <span
-                  key={i === active ? `${coach.id}-on` : coach.id}
-                  className="home-story-bar"
-                  data-state={i < active ? "done" : i === active ? "on" : "off"}
-                  style={{ "--c": coach.color, "--story-ms": `${STORY_MS}ms` } as React.CSSProperties}
-                />
-              ))}
-            </div>
+          {picked === null ? <p className="home-cast-hint">{t("landing.coaches.pick")}</p> : null}
 
-            <ol
-              className="home-coach-panels"
-              ref={listRef}
-              onPointerDown={holdAutoplay}
-              onTouchStart={holdAutoplay}
-            >
-              {COACH_ROSTER.map((coach, i) => (
-                <li
-                  key={coach.id}
-                  className="home-coach-panel"
-                  data-coach-panel={i}
-                  data-active={i === active}
-                  style={{ "--c": coach.color } as React.CSSProperties}
-                >
-                  <figure className="home-coach-mobile-figure" aria-hidden data-gyro="1">
-                    <span className="home-coach-halo" />
-                    <span className="home-coach-word home-coach-word--mobile">{coach.name}</span>
-                    <Image
-                      src={publicAssetUrl(coach.figure)}
-                      alt=""
-                      width={512}
-                      height={512}
-                      sizes="60vw"
-                      className="home-coach-img"
-                    />
-                  </figure>
+          <div className="home-cast-info">
+            {COACH_ROSTER.map((coach, i) => (
+              <div
+                key={coach.id}
+                id={`home-cast-${coach.id}`}
+                className="home-cast-panel"
+                hidden={i !== picked}
+                style={{ "--c": coach.color } as React.CSSProperties}
+              >
+                <div className="home-cast-head">
+                  <p className="home-cast-role">{t(key(coach.id, "role"))}</p>
+                  <h3 className="landing-display home-coach-heading">{t(key(coach.id, "heading"))}</h3>
+                </div>
+                <p className="home-coach-desc">{t(key(coach.id, "desc"))}</p>
+                <div className="home-chat" role="group" aria-label={coach.name}>
+                  <span className="home-typing" aria-hidden>
+                    <span />
+                    <span />
+                    <span />
+                  </span>
+                  <p className="home-bubble home-bubble--coach">{t(key(coach.id, "quote"))}</p>
+                  <p className="home-bubble home-bubble--you">{t(key(coach.id, "reply"))}</p>
+                </div>
+              </div>
+            ))}
 
-                  <div className="home-coach-body">
-                    <div className="home-coach-chip">
-                      <span className="home-face" style={{ "--coach": coach.color } as React.CSSProperties}>
-                        <Image
-                          src={publicAssetUrl(coach.face)}
-                          alt=""
-                          width={96}
-                          height={96}
-                          data-cropped={coach.faceIsCropped}
-                          style={{ objectPosition: coach.facePosition }}
-                        />
-                      </span>
-                      <span>
-                        <span className="home-coach-name">{coach.name}</span>
-                        <span className="home-coach-role">{t(key(coach.id, "role"))}</span>
-                      </span>
-                    </div>
-
-                    <h3 className="landing-display home-coach-heading">{t(key(coach.id, "heading"))}</h3>
-                    <p className="home-coach-desc">{t(key(coach.id, "desc"))}</p>
-
-                    <div className="home-chat" role="group" aria-label={coach.name}>
-                      <span className="home-typing" aria-hidden>
-                        <span />
-                        <span />
-                        <span />
-                      </span>
-                      <p className="home-bubble home-bubble--coach">{t(key(coach.id, "quote"))}</p>
-                      <p className="home-bubble home-bubble--you">{t(key(coach.id, "reply"))}</p>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <div className="home-story-nav">
-              <button type="button" className="home-story-btn" aria-label={t("landing.coaches.prev")} onClick={() => step(-1)}>
-                <ChevronLeft className="h-5 w-5 rtl:rotate-180" aria-hidden />
-              </button>
-              <p className="home-story-hint">{t("landing.coaches.swipe")}</p>
-              <button type="button" className="home-story-btn" aria-label={t("landing.coaches.next")} onClick={() => step(1)}>
-                <ChevronRight className="h-5 w-5 rtl:rotate-180" aria-hidden />
-              </button>
-            </div>
+            {picked !== null ? (
+              <div className="home-cast-switch">
+                {COACH_ROSTER.map((coach, i) => (
+                  <button
+                    key={coach.id}
+                    type="button"
+                    className="home-cast-face"
+                    aria-label={coach.name}
+                    aria-pressed={i === picked}
+                    style={{ "--coach": coach.color } as React.CSSProperties}
+                    onClick={() => pick(i)}
+                  >
+                    <span className="home-face">
+                      <Image
+                        src={publicAssetUrl(coach.face)}
+                        alt=""
+                        width={96}
+                        height={96}
+                        data-cropped={coach.faceIsCropped}
+                        style={{ objectPosition: coach.facePosition }}
+                      />
+                    </span>
+                  </button>
+                ))}
+                <button type="button" className="home-cast-all" onClick={() => pick(null)}>
+                  {t("landing.coaches.all")}
+                </button>
+              </div>
+            ) : null}
           </div>
         </div>
       </div>

@@ -1503,9 +1503,6 @@
   "landing.coaches.headline": "Dört uzman.",
   "landing.coaches.headline_accent": "Hep bir dokunuş uzağında.",
   "landing.coaches.intro": "Adını, hedeflerini, sakatlığını ve son antrenmanını hatırlayan dört yapay zekâ koçu.",
-  "landing.coaches.prev": "Önceki koç",
-  "landing.coaches.next": "Sonraki koç",
-  "landing.coaches.swipe": "Ekiple tanışmak için kaydır",
   "landing.coaches.alex.role": "Fitness Koçu",
   "landing.coaches.alex.heading": "Alex ile daha akıllı antrenman",
   "landing.coaches.alex.desc": "Egzersizlerini, setlerini ve tekrarlarını belirler, hazır olunca ağırlığı artırır, araya hayat girince haftanı yeniden yazar.",
@@ -1846,5 +1843,7 @@
   "pricing.finder.fit.coaches": "Alex, Maya, Leo ve Kai",
   "pricing.finder.separate": "Aynı desteği ayrı ayrı almak",
   "pricing.finder.per_month": "ayda {amount}",
-  "pricing.finder.trial": "Emin değil misin? {price} ile {days} gün dene"
+  "pricing.finder.trial": "Emin değil misin? {price} ile {days} gün dene",
+  "landing.coaches.pick": "Ne yaptığını görmek için bir koça bas",
+  "landing.coaches.all": "Bütün takım"
 }

@@ -1503,9 +1503,6 @@
   "landing.coaches.headline": "أربعة خبراء.",
   "landing.coaches.headline_accent": "دائماً على بُعد لمسة.",
   "landing.coaches.intro": "Four AI coaches who remember your name, your goals, your injuries and your last workout.",
-  "landing.coaches.prev": "المدرب السابق",
-  "landing.coaches.next": "المدرب التالي",
-  "landing.coaches.swipe": "اسحب للتعرّف على الفريق",
   "landing.coaches.alex.role": "مدرب اللياقة البدنية",
   "landing.coaches.alex.heading": "تدرب بشكل أكثر ذكاءً مع Alex",
   "landing.coaches.alex.desc": "He sets your exercises, sets and reps, adds weight when you are ready and rewrites the week when life gets in the way.",
@@ -1846,5 +1843,7 @@
   "pricing.finder.fit.coaches": "Alex وMaya وLeo وKai",
   "pricing.finder.separate": "المساعدة نفسها عند شرائها منفصلة",
   "pricing.finder.per_month": "{amount} في الشهر",
-  "pricing.finder.trial": "غير متأكد؟ جرّب {days} أيام مقابل {price}"
+  "pricing.finder.trial": "غير متأكد؟ جرّب {days} أيام مقابل {price}",
+  "landing.coaches.pick": "اضغط على مدرب لترى ما يفعله لك",
+  "landing.coaches.all": "الفريق كله"
 }
