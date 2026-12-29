@@ -4,7 +4,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { ApiError } from "@/lib/api/errors";
 import { writeConfirmAnalyticsPending } from "@/lib/repositories/analytics-write.repository";
 import { readTodayWorkoutCount } from "@/lib/services/analytics.service";
-import { invalidateHomeBundleCache, invalidateUserReadCaches } from "@/lib/cache/invalidate";
+import { invalidateUserReadCaches } from "@/lib/cache/invalidate";
 import { sanitizeAnalyticsPatch, sanitizeMealMacros } from "@/lib/analytics/bounds";
 import { emitKaiosEventBestEffort } from "@/lib/kaios/events";
 import {
@@ -451,10 +451,7 @@ export async function confirmPendingAnalytics(
       : null;
   // The confirm RPC already applied any water in the card (delta or older
   // patch); a second write here overwrote water logged in between.
-  await Promise.all([
-    invalidateUserReadCaches(userId),
-    invalidateHomeBundleCache(userId),
-  ]).catch((error) => {
+  await invalidateUserReadCaches(userId).catch((error) => {
     logger.warn("[analytics-confirmation] cache invalidation failed", {
       pendingId,
       error: error instanceof Error ? error.message : "unknown",

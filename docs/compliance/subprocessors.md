@@ -16,7 +16,7 @@ Last updated: 2026-12-29
 | **Paddle** (until 2026-12) | Past payments (MoR); no longer used | US / UK | Billing email and subscription status of earlier purchases |
 | **Google reCAPTCHA** | Bot protection | US | IP, interaction signals |
 | **Sender.net** | Email marketing (waitlist) | US | Email, preferences |
-| **Upstash** | Redis rate limiting / caching | Vendor regions | IP / rate-limit keys, short-lived cache |
+| **Upstash** | Redis rate limiting / caching | Vendor regions | IP / rate-limit keys, short-lived cache without health data |
 | **Firebase (FCM) / Web Push** | Push notification delivery (when enabled) | US / global | Device push tokens, delivery metadata |
 | **Apple Push Notification service** | Push delivery on iPhone | US / global | Device push tokens, notification text |
 | **RevenueCat** | Verifies in-app purchases (when enabled) | US | App user id, purchase receipts |

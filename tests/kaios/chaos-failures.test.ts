@@ -126,7 +126,6 @@ vi.mock("@/lib/repositories/analytics-write.repository", () => ({
 }));
 
 vi.mock("@/lib/cache/invalidate", () => ({
-  invalidateHomeBundleCache: vi.fn().mockResolvedValue(undefined),
   invalidateUserReadCaches: vi.fn().mockResolvedValue(undefined),
 }));
 

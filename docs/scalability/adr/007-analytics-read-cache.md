@@ -28,3 +28,11 @@ Fail-open: cache miss or Redis error falls through to live DB (same as market/le
 
 - Materialized view for weekly score — deferred to Faz 3 (leaderboard snapshot pattern)
 - CDN edge cache — rejected (user-specific, auth-required)
+
+## Withdrawn on 2026-12-29
+
+These read models hold weight, meals, water and steps: health data. Upstash's data processing addendum
+(12.4) forbids special category data, and copying it there is one more transfer abroad under KVKK Art. 9.
+`/api/analytics` and `/api/home` now read our own database every time; both only run a handful of indexed
+reads in parallel. If the load ever matters, use a store inside our own database or hosting, not Redis.
+`tests/compliance/no-health-data-in-cache.test.ts` keeps it that way.

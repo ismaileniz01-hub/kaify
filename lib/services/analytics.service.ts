@@ -1,7 +1,5 @@
 import { localTodayDate } from "@/lib/date-utils";
 import { maxStepsByDate, type StepSource } from "@/lib/health/step-merge";
-import { cached } from "@/lib/cache";
-import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
 import type { Json } from "@/lib/types/database.types";
 import {
   createAnalyticsAdminReadClient,
@@ -313,14 +311,6 @@ async function computeWeeklyScore(
 
 /** Lightweight today snapshot for the home screen (no weekly score). */
 export async function getTodayNutritionSnapshot(userId: string): Promise<AnalyticsDailyDTO> {
-  return cached(
-    CacheKeys.analyticsToday(userId),
-    CacheTTL.analyticsUser,
-    () => loadTodayNutritionSnapshot(userId),
-  );
-}
-
-async function loadTodayNutritionSnapshot(userId: string): Promise<AnalyticsDailyDTO> {
   const readClient = await createAnalyticsReadClient();
   const timezone = await resolveUserTimezone(userId);
   const today = localTodayDate(timezone);
@@ -358,15 +348,6 @@ async function loadTodayNutritionSnapshot(userId: string): Promise<AnalyticsDail
 }
 
 export async function getAnalyticsBundle(userId: string): Promise<AnalyticsBundleDTO> {
-  return cached(
-    CacheKeys.analyticsBundle(userId),
-    CacheTTL.analyticsUser,
-    () => loadAnalyticsBundle(userId),
-  );
-}
-
-/** Uncached loader — use from HTTP routes wrapped in cachedWithStale. */
-export async function loadAnalyticsBundle(userId: string): Promise<AnalyticsBundleDTO> {
   const readClient = await createAnalyticsReadClient();
   const timezone = await resolveUserTimezone(userId);
   const today = localTodayDate(timezone);
