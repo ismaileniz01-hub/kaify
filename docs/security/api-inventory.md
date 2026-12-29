@@ -16,7 +16,7 @@ All routes under `app/api/**` use the `defineRoute` family from `lib/api/route-h
 | `/api/streak/rewards` | POST | user | checkin | Server milestone gems |
 | `/api/gems` | GET | user | — | |
 | `/api/market/*` | varies | user | chest/purchase | |
-| `/api/leaderboard/*` | GET | user/none | — | Public legacy masked IDs |
+| `/api/leaderboard/country` | GET | user | — | Country totals only, no personal data |
 | `/api/health` | GET | none | health_probe | Liveness vs cron detail |
 | `/api/health/steps` | POST | user | steps | max 100k steps/entry |
 | `/api/waitlist` | POST | none | waitlist | |

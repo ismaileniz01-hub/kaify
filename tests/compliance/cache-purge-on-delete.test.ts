@@ -32,7 +32,7 @@ describe("account deletion cache purge (PRIV-001)", () => {
     expect(purge).toBeGreaterThan(authDelete);
   });
 
-  it("purgeUserCaches covers home, analytics, session, rank, avatar namespaces", () => {
+  it("purgeUserCaches covers home, analytics, session, avatar namespaces", () => {
     const src = readFileSync(
       join(process.cwd(), "lib/cache/invalidate.ts"),
       "utf8",
@@ -40,7 +40,6 @@ describe("account deletion cache purge (PRIV-001)", () => {
     expect(src).toContain("CachePatterns.homeBundleAll");
     expect(src).toContain("CachePatterns.analyticsUser");
     expect(src).toContain("CachePatterns.sessionSlices");
-    expect(src).toContain("CachePatterns.leaderboardRank");
     expect(src).toContain("CachePatterns.avatarSigned");
   });
 

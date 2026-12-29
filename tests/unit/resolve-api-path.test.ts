@@ -14,11 +14,7 @@ describe("resolveApiPath", () => {
     );
   });
 
-  it("maps legacy leaderboard aliases", () => {
-    expect(resolveApiPath("/api/leaderboard")).toBe("/api/v1/leaderboard/global");
-    expect(resolveApiPath("/api/leaderboard?limit=10")).toBe(
-      "/api/v1/leaderboard/global?limit=10",
-    );
+  it("maps the legacy country board alias", () => {
     expect(resolveApiPath("/api/country-leaderboard")).toBe(
       "/api/v1/leaderboard/country",
     );

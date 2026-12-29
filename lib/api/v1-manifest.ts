@@ -65,7 +65,6 @@ export const API_V1_ROUTES = [
   "/api/v1/support",
   "/api/v1/health/steps",
   "/api/v1/consent",
-  "/api/v1/leaderboard/global",
   "/api/v1/leaderboard/country",
   "/api/v1/push/subscribe",
   "/api/v1/push/native",

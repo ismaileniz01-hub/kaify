@@ -13,8 +13,6 @@ export const CacheTTL = {
    */
   leaderboardWarm: 840,
   leaderboardStale: 3600,
-  /** Per-user rank — O(n) RPC; cache aggressively relative to list TTL. */
-  leaderboardRank: 120,
   analyticsUser: 120,
   analyticsUserStale: 1200,
   avatarSigned: 1800,
@@ -48,12 +46,8 @@ export const CacheKeys = {
   sessionKai: (userId: string) => `session:kai:v1:${userId}`,
   coachesCatalog: () => "coaches:catalog:v1",
   coachById: (coachId: string) => `coaches:item:v1:${coachId}`,
-  leaderboardGlobal: (limit: number, offset: number) =>
-    `lb:global:v1:${limit}:${offset}`,
   leaderboardCountry: (limit: number) => `lb:country:v1:${limit}`,
-  leaderboardRank: (userId: string) => `lb:rank:v1:${userId}`,
-  leaderboardSnapshotKey: (kind: "global" | "country", limit: number, offset = 0) =>
-    kind === "global" ? `global:${limit}:${offset}` : `country:${limit}`,
+  leaderboardSnapshotKey: (limit: number) => `country:${limit}`,
   avatarSigned: (storagePath: string) => `avatar:signed:v1:${storagePath}`,
 } as const;
 
@@ -63,7 +57,6 @@ export const CachePatterns = {
   homeBundleAll: (userId: string) => `home:bundle:*:${userId}:*`,
   analyticsUser: (userId: string) => `analytics:*:${userId}`,
   sessionSlices: (userId: string) => `session:*:${userId}`,
-  leaderboardRank: (userId: string) => `lb:rank:v1:${userId}`,
   /** Signed avatar URLs live under the user's storage prefix. */
   avatarSigned: (userId: string) => `avatar:signed:v1:${userId}*`,
   /** Catch-all user-derived keys that embed the UUID. */
@@ -88,7 +81,6 @@ export const CacheInvalidation = {
     CacheKeys.homeBundle(userId),
     CacheKeys.homeBundle(userId, utcDayKey(1)),
   ],
-  leaderboardRank: (userId: string) => [CacheKeys.leaderboardRank(userId)],
   sessionSlices: (userId: string) => [
     CacheKeys.sessionGems(userId),
     CacheKeys.sessionStreak(userId),

@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createFakeSupabase, filterValue } from "../helpers/fake-supabase";
 
 const db = createFakeSupabase();
-const h = vi.hoisted(() => ({ auras: [] as string[], events: [] as string[], snapshot: null as unknown, countrySnapshot: null as unknown }));
+const h = vi.hoisted(() => ({ auras: [] as string[], events: [] as string[], countrySnapshot: null as unknown }));
 vi.mock("@/lib/supabase/admin", () => ({ createAdminSupabaseClient: () => db.client }));
 vi.mock("@/lib/supabase/server", () => ({ createServerSupabaseClient: async () => db.client }));
 vi.mock("@/lib/logger", () => ({ logger: { info: vi.fn(), warn: vi.fn(), error: vi.fn(), debug: vi.fn() } }));
@@ -23,12 +23,7 @@ vi.mock("@/lib/cache", () => ({
   cachedWithStale: async (_k: string, _t: number, _s: number, load: () => Promise<unknown>) => load(),
 }));
 vi.mock("@/lib/services/leaderboard-snapshot.service", () => ({
-  readGlobalSnapshotEntries: async () => h.snapshot,
   readCountrySnapshotEntries: async () => h.countrySnapshot,
-}));
-vi.mock("@/lib/security/avatar-access-token", () => ({ publicAvatarSrc: (id: string) => `/api/avatar/${id}` }));
-vi.mock("@/lib/privacy/mask-user-id", () => ({
-  resolveLeaderboardUserId: (id: string, viewer?: string) => (id === viewer ? id : `masked-${id}`),
 }));
 
 import {
@@ -39,18 +34,12 @@ import {
   trackReferral,
 } from "@/lib/services/referral.service";
 import { getUserSettings, upsertUserSettings } from "@/lib/services/settings.service";
-import {
-  getCountryLeaderboard,
-  getGlobalLeaderboard,
-  getPublicCountryLeaderboard,
-  getPublicGlobalLeaderboard,
-} from "@/lib/services/leaderboard.service";
+import { getCountryLeaderboard, getPublicCountryLeaderboard } from "@/lib/services/leaderboard.service";
 
 beforeEach(() => {
   db.reset();
   h.auras = [];
   h.events = [];
-  h.snapshot = null;
   h.countrySnapshot = null;
 });
 
@@ -139,8 +128,7 @@ const settingsRow = {
 
 describe("user settings", () => {
   it("defaults when the user has no settings row", async () => {
-    db.queue("profiles:select", { data: { leaderboard_opt_out: true }, error: null });
-    expect(await getUserSettings("u1")).toMatchObject({ workoutReminders: true, unitSystem: "metric", dailyPushCap: 8, leaderboardOptOut: true });
+    expect(await getUserSettings("u1")).toMatchObject({ workoutReminders: true, unitSystem: "metric", dailyPushCap: 8 });
   });
 
   it("maps a stored row", async () => {
@@ -153,7 +141,6 @@ describe("user settings", () => {
       primaryGoal: null,
       goalsConfigured: true,
       dailyPushCap: 3,
-      leaderboardOptOut: false,
     });
   });
 
@@ -170,60 +157,20 @@ describe("user settings", () => {
     expect(h.events).toEqual(["notification.preference_changed"]);
   });
 
-  it("only the leaderboard flag updates the profile and re-reads settings", async () => {
-    await upsertUserSettings("u1", { leaderboardOptOut: true });
-    expect(db.callsTo("profiles", "update")[0].payload).toEqual({ leaderboard_opt_out: true });
+  it("an empty change writes nothing, and settings never touch the hidden-member column", async () => {
+    await upsertUserSettings("u1", {});
     expect(db.callsTo("user_settings", "upsert")).toHaveLength(0);
+    db.queue("user_settings:upsert", { data: settingsRow, error: null });
+    await upsertUserSettings("u1", { waterReminder: true });
+    expect(db.callsTo("profiles", "update")).toHaveLength(0);
   });
 
   it("write errors become INTERNAL_ERROR", async () => {
-    db.queue("profiles:update", { data: null, error: { message: "x" } });
-    await expect(upsertUserSettings("u1", { leaderboardOptOut: true })).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
     await expect(upsertUserSettings("u1", { waterReminder: true })).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
   });
 });
 
-const entryRow = (rank: number, userId: string, avatar: string | null) => ({
-  rank,
-  user_id: userId,
-  display_name: `n${rank}`,
-  country_code: "TR",
-  avatar_url: avatar,
-  current_streak: 10 - rank,
-  longest_streak: 20,
-});
-
 describe("leaderboard", () => {
-  it("masks other users' ids and serves avatars through the proxy", async () => {
-    db.queue("rpc:get_global_leaderboard", {
-      data: [entryRow(1, "a", "https://storage/a.png"), entryRow(2, "me", null), entryRow(3, "c", "/avatars/kai.png")],
-      error: null,
-    });
-    db.queue("rpc:get_user_rank", { data: { rank: 2, current_streak: 8, total_ranked: 30 }, error: null });
-    const board = await getGlobalLeaderboard({ limit: 3, offset: 0, viewerId: "me" });
-    expect(board.leaderboard.map((e) => [e.userId, e.avatar, e.flagCode])).toEqual([
-      ["masked-a", "/api/avatar/a", "tr"],
-      ["me", "", "tr"],
-      ["masked-c", "/avatars/kai.png", "tr"],
-    ]);
-    expect(board).toMatchObject({ myRank: 2, myStreak: 8, totalRanked: 30 });
-  });
-
-  it("a rank error leaves the viewer unranked; a list error fails", async () => {
-    db.queue("rpc:get_user_rank", { data: null, error: { message: "x" } });
-    h.snapshot = [];
-    expect(await getGlobalLeaderboard({ limit: 3, offset: 0, viewerId: "me" })).toEqual({ leaderboard: [], myRank: null, myStreak: 0, totalRanked: 0 });
-    h.snapshot = null;
-    db.queue("rpc:get_global_leaderboard", { data: null, error: { message: "x" } });
-    await expect(getPublicGlobalLeaderboard({ limit: 5 })).rejects.toMatchObject({ code: "INTERNAL_ERROR" });
-  });
-
-  it("the public board masks every id", async () => {
-    db.queue("rpc:get_global_leaderboard", { data: [entryRow(1, "a", null)], error: null });
-    const board = await getPublicGlobalLeaderboard({ limit: 5 });
-    expect(board).toMatchObject({ totalUsers: 1, leaderboard: [{ userId: "masked-a" }] });
-  });
-
   it("country ranking comes from the snapshot or the RPC", async () => {
     h.countrySnapshot = [{ rank: 1, countryCode: "de" }];
     expect(await getCountryLeaderboard({ limit: 5 })).toEqual({ leaderboard: [{ rank: 1, countryCode: "de" }] });

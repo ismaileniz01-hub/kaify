@@ -5,16 +5,13 @@ import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
 import { logger } from "@/lib/logger";
 import {
   mapCountryLeaderboardEntry,
-  mapLeaderboardEntry,
   type CountryLeaderboardDTO,
-  type LeaderboardEntryDTO,
 } from "@/lib/types/domain.types";
 
 /** Snapshots older than this are ignored (cron should refresh every 15m). */
 export const LEADERBOARD_SNAPSHOT_MAX_AGE_MS = 15 * 60 * 1000;
 
 export const LEADERBOARD_SNAPSHOT_TARGETS = {
-  global: { limit: 50, offset: 0 },
   country: { limit: 100 },
 } as const;
 
@@ -27,11 +24,6 @@ type SnapshotRow = {
 export function isFresh(refreshedAt: string): boolean {
   const age = Date.now() - new Date(refreshedAt).getTime();
   return age >= 0 && age <= LEADERBOARD_SNAPSHOT_MAX_AGE_MS;
-}
-
-function parseGlobalPayload(payload: unknown): LeaderboardEntryDTO[] | null {
-  if (!Array.isArray(payload)) return null;
-  return payload as LeaderboardEntryDTO[];
 }
 
 function parseCountryPayload(payload: unknown): CountryLeaderboardDTO[] | null {
@@ -55,32 +47,16 @@ async function readSnapshotRow(key: string): Promise<SnapshotRow | null> {
 }
 
 /**
- * K-042: the cron stores one window (global 50 from 0, country 100). Reads
- * used their own limit as the key (e.g. 10), so they never matched and every
- * request fell through to the RPC. Any window inside the stored one is now
- * served from it.
+ * K-042: the cron stores one window (the first 100 countries). Reads used
+ * their own limit as the key (e.g. 5), so they never matched and every request
+ * fell through to the RPC. Any window inside the stored one is served from it.
  */
-export async function readGlobalSnapshotEntries(
-  limit: number,
-  offset: number,
-): Promise<LeaderboardEntryDTO[] | null> {
-  const target = LEADERBOARD_SNAPSHOT_TARGETS.global;
-  if (offset < target.offset || offset + limit > target.offset + target.limit) return null;
-  const key = CacheKeys.leaderboardSnapshotKey("global", target.limit, target.offset);
-  const row = await readSnapshotRow(key);
-  if (!row || !isFresh(row.refreshed_at)) return null;
-  const entries = parseGlobalPayload(row.payload);
-  if (!entries) return null;
-  const start = offset - target.offset;
-  return entries.slice(start, start + limit);
-}
-
 export async function readCountrySnapshotEntries(
   limit: number,
 ): Promise<CountryLeaderboardDTO[] | null> {
   const target = LEADERBOARD_SNAPSHOT_TARGETS.country;
   if (limit > target.limit) return null;
-  const key = CacheKeys.leaderboardSnapshotKey("country", target.limit);
+  const key = CacheKeys.leaderboardSnapshotKey(target.limit);
   const row = await readSnapshotRow(key);
   if (!row || !isFresh(row.refreshed_at)) return null;
   const entries = parseCountryPayload(row.payload);
@@ -108,36 +84,26 @@ async function upsertSnapshot(key: string, payload: unknown): Promise<void> {
 
 /** Refreshes DB snapshots and warms Redis leaderboard keys. */
 export async function refreshLeaderboardSnapshots(): Promise<{
-  globalCount: number;
   countryCount: number;
 }> {
   const admin = createAdminSupabaseClient();
-  const { limit, offset } = LEADERBOARD_SNAPSHOT_TARGETS.global;
   const countryLimit = LEADERBOARD_SNAPSHOT_TARGETS.country.limit;
 
-  const [{ data: globalRows, error: globalError }, { data: countryRows, error: countryError }] =
-    await Promise.all([
-      admin.rpc("get_global_leaderboard", { p_limit: limit, p_offset: offset }),
-      admin.rpc("get_country_leaderboard", { p_limit: countryLimit }),
-    ]);
-
-  if (globalError) throw globalError;
+  const { data: countryRows, error: countryError } = await admin.rpc("get_country_leaderboard", {
+    p_limit: countryLimit,
+  });
   if (countryError) throw countryError;
 
-  const globalEntries = (globalRows ?? []).map(mapLeaderboardEntry);
   const countryEntries = (countryRows ?? [])
     .filter((row) => Boolean(row?.country_code))
     .map(mapCountryLeaderboardEntry);
 
-  const globalKey = CacheKeys.leaderboardSnapshotKey("global", limit, offset);
-  const countryKey = CacheKeys.leaderboardSnapshotKey("country", countryLimit);
+  const countryKey = CacheKeys.leaderboardSnapshotKey(countryLimit);
 
   await Promise.all([
-    upsertSnapshot(globalKey, globalEntries),
     upsertSnapshot(countryKey, countryEntries),
-    cacheSet(CacheKeys.leaderboardGlobal(limit, offset), globalEntries, CacheTTL.leaderboardWarm),
     cacheSet(CacheKeys.leaderboardCountry(countryLimit), countryEntries, CacheTTL.leaderboardWarm),
   ]);
 
-  return { globalCount: globalEntries.length, countryCount: countryEntries.length };
+  return { countryCount: countryEntries.length };
 }

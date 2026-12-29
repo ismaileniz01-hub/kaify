@@ -53,7 +53,7 @@ describe("fitness writes invalidate without SCAN (K-048)", () => {
 
   it("account erasure still scans every user namespace", async () => {
     await purgeUserCaches("u1");
-    expect(scanned.length).toBeGreaterThanOrEqual(5);
+    expect(scanned.length).toBeGreaterThanOrEqual(4);
     expect(scanned.every((pattern) => pattern.includes("u1"))).toBe(true);
   });
 });

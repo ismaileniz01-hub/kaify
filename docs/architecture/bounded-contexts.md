@@ -10,7 +10,7 @@ Last updated: 2026-07-05
 | **Market** | `lib/domains/market` | market_items, user_market_inventory | Catalog from DB |
 | **Billing** | `lib/domains/billing` | billing_events, profiles.tier | Creem webhook |
 | **Analytics** | `lib/services/analytics.service` | analytics_daily, health_steps | Cached read models |
-| **Social** | `lib/services/leaderboard.service` | RPC leaderboards | Public masked IDs |
+| **Social** | `lib/services/leaderboard.service` | Country leaderboard | Country totals only |
 | **Compliance** | `lib/domains/compliance` | consent_*, data_export_logs | Export / delete |
 | **Notifications** | `lib/services/push.service` | push_subscriptions | Web + native FCM |
 | **Platform** | `lib/domains/platform` | cache, flags, events | Shared kernel |

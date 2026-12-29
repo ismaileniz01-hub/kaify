@@ -1,5 +1,4 @@
 import { createServerSupabaseClient } from "@/lib/supabase/server";
-import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { ApiError } from "@/lib/api/errors";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PrimaryGoal } from "@/lib/validations/goals.schema";
@@ -22,7 +21,6 @@ export type UserSettingsDTO = {
   soundEffects: boolean;
   chatSounds: boolean;
   unitSystem: "metric" | "imperial";
-  leaderboardOptOut: boolean;
   marketingEmails: boolean;
   primaryGoal: PrimaryGoal | null;
   goalsConfigured: boolean;
@@ -50,7 +48,7 @@ function mapRow(row: {
   quiet_hours_start?: number | null;
   quiet_hours_end?: number | null;
   daily_push_cap?: number | null;
-}): Omit<UserSettingsDTO, "leaderboardOptOut"> {
+}): UserSettingsDTO {
   const workoutReminders = row.workout_reminders;
   return {
     workoutReminders,
@@ -71,7 +69,7 @@ function mapRow(row: {
   };
 }
 
-const DEFAULTS: Omit<UserSettingsDTO, "leaderboardOptOut"> = {
+const DEFAULTS: UserSettingsDTO = {
   workoutReminders: true,
   streakRiskReminders: true,
   waterReminder: false,
@@ -91,24 +89,13 @@ const DEFAULTS: Omit<UserSettingsDTO, "leaderboardOptOut"> = {
 
 export async function getUserSettings(userId: string): Promise<UserSettingsDTO> {
   const supabase = await createServerSupabaseClient();
-  const admin = createAdminSupabaseClient();
+  const { data } = await supabase
+    .from("user_settings")
+    .select("*")
+    .eq("user_id", userId)
+    .maybeSingle();
 
-  const [{ data }, { data: profile }] = await Promise.all([
-    supabase.from("user_settings").select("*").eq("user_id", userId).maybeSingle(),
-    admin
-      .from("profiles")
-      .select("leaderboard_opt_out")
-      .eq("id", userId)
-      .maybeSingle(),
-  ]);
-
-  const leaderboardOptOut = profile?.leaderboard_opt_out ?? false;
-
-  if (!data) {
-    return { ...DEFAULTS, leaderboardOptOut };
-  }
-
-  return { ...mapRow(data), leaderboardOptOut };
+  return data ? mapRow(data) : { ...DEFAULTS };
 }
 
 export async function upsertUserSettings(
@@ -116,21 +103,8 @@ export async function upsertUserSettings(
   patch: Partial<UserSettingsDTO>,
 ): Promise<UserSettingsDTO> {
   const supabase = await createServerSupabaseClient();
-  const admin = createAdminSupabaseClient();
-
-  if (patch.leaderboardOptOut !== undefined) {
-    const { error: profileError } = await admin
-      .from("profiles")
-      .update({ leaderboard_opt_out: patch.leaderboardOptOut })
-      .eq("id", userId);
-
-    if (profileError) {
-      throw new ApiError("INTERNAL_ERROR", "Could not save the leaderboard setting.");
-    }
-  }
 
   const settingsPatch = { ...patch };
-  delete settingsPatch.leaderboardOptOut;
   delete settingsPatch.streakRiskReminders;
 
   const streakToggle =
@@ -241,14 +215,5 @@ export async function upsertUserSettings(
     });
   }
 
-  const { data: profile } = await admin
-    .from("profiles")
-    .select("leaderboard_opt_out")
-    .eq("id", userId)
-    .maybeSingle();
-
-  return {
-    ...mapRow(data),
-    leaderboardOptOut: profile?.leaderboard_opt_out ?? false,
-  };
+  return mapRow(data);
 }

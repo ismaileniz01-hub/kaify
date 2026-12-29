@@ -23,9 +23,6 @@ export function resolveApiPath(path: string): string {
   if (pathname === "/api/country-leaderboard") {
     return withApiBase(`/api/v1/leaderboard/country${q}`);
   }
-  if (pathname === "/api/leaderboard") {
-    return withApiBase(`/api/v1/leaderboard/global${q}`);
-  }
   if (pathname === "/api/analytics/confirm") {
     return withApiBase(`/api/v1/analytics/confirm${q}`);
   }

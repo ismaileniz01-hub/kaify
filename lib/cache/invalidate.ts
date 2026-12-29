@@ -15,13 +15,6 @@ export async function invalidateHomeBundleCache(userId: string): Promise<void> {
   );
 }
 
-/** Clears per-user leaderboard rank after streak changes. */
-export async function invalidateLeaderboardRankCache(userId: string): Promise<void> {
-  await Promise.all(
-    CacheInvalidation.leaderboardRank(userId).map((key) => cacheDelete(key)),
-  );
-}
-
 /** Clears short-lived session slices (gems/streak/kai). */
 export async function invalidateSessionSliceCaches(userId: string): Promise<void> {
   await Promise.all(
@@ -50,7 +43,6 @@ export async function purgeUserCaches(userId: string): Promise<void> {
     cacheDeleteByPattern(CachePatterns.homeBundleAll(userId)),
     cacheDeleteByPattern(CachePatterns.analyticsUser(userId)),
     cacheDeleteByPattern(CachePatterns.sessionSlices(userId)),
-    cacheDeleteByPattern(CachePatterns.leaderboardRank(userId)),
     cacheDeleteByPattern(CachePatterns.avatarSigned(userId)),
     // Exact known keys (in case SCAN misses edge encodings).
     ...CacheInvalidation.analyticsUser(userId).flatMap((key) => [
@@ -58,6 +50,5 @@ export async function purgeUserCaches(userId: string): Promise<void> {
       cacheDelete(staleCompanionKey(key)),
     ]),
     ...CacheInvalidation.sessionSlices(userId).map((key) => cacheDelete(key)),
-    ...CacheInvalidation.leaderboardRank(userId).map((key) => cacheDelete(key)),
   ]);
 }

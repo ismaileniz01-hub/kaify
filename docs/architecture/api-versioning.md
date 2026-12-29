@@ -38,7 +38,6 @@ Manifest: `lib/api/v1-manifest.ts`
 | `/api/v1/referral` | GET, POST |
 | `/api/v1/health/steps` | POST |
 | `/api/v1/consent` | GET, POST, DELETE |
-| `/api/v1/leaderboard/global` | GET |
 | `/api/v1/leaderboard/country` | GET |
 | `/api/v1/push/subscribe` | POST, DELETE |
 | `/api/v1/push/native` | POST, DELETE |

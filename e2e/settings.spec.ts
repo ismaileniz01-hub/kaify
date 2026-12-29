@@ -93,7 +93,7 @@ test.describe("settings", () => {
     await expect.poll(() => sent(api, "PATCH /api/profile").at(-1)).toEqual({ trainingDaysPerWeek: 5 });
   });
 
-  test("privacy: devices, leaderboard, consent and the data file", async ({ page }) => {
+  test("privacy: devices, consent and the data file", async ({ page }) => {
     const api = await fakeSignedIn(page);
     const other = { id: "00000000-0000-4000-8000-0000000000a2", label: "Windows · Chrome", kind: "computer", current: false };
     const here = { id: "00000000-0000-4000-8000-0000000000a1", label: "iPhone · Kaify", kind: "phone", current: true };
@@ -120,8 +120,8 @@ test.describe("settings", () => {
     await expect(page.getByText("Windows · Chrome")).toBeHidden();
     expect(sent(api, "DELETE /api/session/devices")).toEqual([{ id: other.id }]);
 
-    await page.getByRole("switch", { name: /leaderboards/i }).click();
-    await expect.poll(() => api.settings.leaderboardOptOut).toBe(true);
+    // The old "hide me on the leaderboards" switch: the board names countries, not people.
+    await expect(page.getByText(/leaderboards/i)).toHaveCount(0);
 
     await page.getByRole("button", { name: "Withdraw" }).click();
     await page.getByRole("dialog").getByRole("button", { name: "Withdraw" }).click();

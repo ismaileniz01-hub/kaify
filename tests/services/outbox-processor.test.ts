@@ -18,7 +18,6 @@ vi.mock("@/lib/cache/invalidate", () => {
   };
   return {
     invalidateHomeBundleCache: record("home"),
-    invalidateLeaderboardRankCache: record("rank"),
     invalidateUserReadCaches: record("reads"),
     purgeUserCaches: record("purge"),
   };
@@ -62,7 +61,7 @@ describe("domain event outbox", () => {
     );
     const result = await processDomainEventOutbox();
     expect(result).toEqual({ processed: 5, failed: 0, deadLettered: 0, complete: true });
-    expect(cache.calls).toEqual(["home:u1", "rank:u1", "reads:u1", "reads:u1", "purge:gone-user"]);
+    expect(cache.calls).toEqual(["home:u1", "reads:u1", "reads:u1", "purge:gone-user"]);
     const marks = db.callsTo("domain_events", "update");
     expect(marks).toHaveLength(5);
     expect(marks[0].payload).toMatchObject({ last_error: null });

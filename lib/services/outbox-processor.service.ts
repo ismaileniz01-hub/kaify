@@ -1,7 +1,6 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import {
   invalidateHomeBundleCache,
-  invalidateLeaderboardRankCache,
   invalidateUserReadCaches,
 } from "@/lib/cache/invalidate";
 import { logger } from "@/lib/logger";
@@ -40,7 +39,6 @@ async function handleOutboxEvent(row: OutboxRow): Promise<void> {
       if (!userId) break;
       await Promise.all([
         invalidateHomeBundleCache(userId),
-        invalidateLeaderboardRankCache(userId),
         invalidateUserReadCaches(userId),
       ]);
       break;
