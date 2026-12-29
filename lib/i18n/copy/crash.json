@@ -139,6 +139,11 @@
     "retry": "Обиди се пак",
     "title": "Нешто тргна наопаку"
   },
+  "ms": {
+    "body": "Ralat ini sudah dilaporkan kepada pasukan kami. Sila cuba lagi.",
+    "retry": "Cuba semula",
+    "title": "Ada masalah berlaku"
+  },
   "mt": {
     "body": "L-iżball ġie rrappurtat lit-tim tagħna. Erġa' pprova.",
     "retry": "Erġa' pprova",
@@ -199,6 +204,11 @@
     "retry": "Ett försök till",
     "title": "Något gick fel"
   },
+  "th": {
+    "body": "แจ้งข้อผิดพลาดให้ทีมของเราแล้ว กรุณาลองอีกครั้ง",
+    "retry": "ลองอีกครั้ง",
+    "title": "เกิดข้อผิดพลาด"
+  },
   "uk": {
     "body": "Про помилку повідомлено нашій команді. Спробуй ще раз.",
     "retry": "Ще одна спроба",
@@ -208,6 +218,11 @@
     "body": "Xato haqida jamoamizga xabar berildi. Qayta urinib koʻring.",
     "retry": "Qayta urinish",
     "title": "Nimadir xato ketdi"
+  },
+  "vi": {
+    "body": "Lỗi đã được báo cho đội ngũ Kaify. Vui lòng thử lại.",
+    "retry": "Thử lại",
+    "title": "Đã có lỗi xảy ra"
   },
   "zh-CN": {
     "body": "错误已报告给我们的团队。请重试。",

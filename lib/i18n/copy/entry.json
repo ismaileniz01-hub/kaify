@@ -167,6 +167,12 @@
     "retry": "Обиди се пак",
     "sessionMissing": "Недостигаат податоци за твојата сесија. Затвори ја апликацијата и отвори ја пак."
   },
+  "ms": {
+    "back": "Kembali ke log masuk",
+    "opening": "Kaify sedang dibuka…",
+    "retry": "Cuba semula",
+    "sessionMissing": "Butiran sesi anda tiada. Tutup aplikasi dan buka semula."
+  },
   "mt": {
     "back": "Lura għad-dħul",
     "opening": "Qed jinfetaħ Kaify…",
@@ -239,6 +245,12 @@
     "retry": "Ett försök till",
     "sessionMissing": "Dina sessionsuppgifter saknas. Stäng appen och öppna den igen."
   },
+  "th": {
+    "back": "กลับไปหน้าเข้าสู่ระบบ",
+    "opening": "กำลังเปิด Kaify…",
+    "retry": "ลองอีกครั้ง",
+    "sessionMissing": "ไม่พบข้อมูลเซสชันของคุณ ปิดแอปแล้วเปิดใหม่"
+  },
   "uk": {
     "back": "Назад до входу",
     "opening": "Відкриваю Kaify…",
@@ -250,6 +262,12 @@
     "opening": "Kaify ochilmoqda…",
     "retry": "Qayta urinish",
     "sessionMissing": "Seans maʼlumotlaringiz yoʻq. Ilovani yopib, qayta oching."
+  },
+  "vi": {
+    "back": "Quay lại đăng nhập",
+    "opening": "Đang mở Kaify…",
+    "retry": "Thử lại",
+    "sessionMissing": "Thiếu thông tin phiên đăng nhập. Hãy đóng ứng dụng rồi mở lại."
   },
   "zh-CN": {
     "back": "返回登录",
