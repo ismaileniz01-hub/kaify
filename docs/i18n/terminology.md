@@ -22,22 +22,20 @@ Canonical product terms. Do not invent synonyms in UI copy.
 
 ## All other languages
 
-- English is the source. The texts live in three packs: the app (`lib/lang/`), the
-  public site (`lib/lang/site/`) and the help pages (`lib/lang/help/`). The app files
-  all have the same keys; a text that is missing or unusable shows in English, never
-  as a key.
-- The goal is 95 % of the texts in each language (`LOCALE_MIN_TRANSLATED_RATIO`).
-  Today only English and Turkish are there. The other languages can be chosen in the
-  list, but only the ones in `REVIEWED_LOCALES` open by themselves, and those need at
-  least 60 % (`REVIEWED_LOCALE_MIN_TRANSLATED_RATIO`). `i18n-quality.test.ts` checks
-  both, and fails when a language reaches 95 % but does not open by itself yet.
-- The public site and the help pages are written in English and Turkish. The other
-  languages show them in English, so nobody reads a page in two languages.
+- English is the source. The app, the public site and the help pages share one file per
+  language in `lib/lang/`. All files have the same keys; a text that is missing or
+  unusable shows in English, never as a key.
+- Every language has at least 95 % of the texts (`LOCALE_MIN_TRANSLATED_RATIO`); the rest
+  are words that are the same in both languages. `i18n-quality.test.ts` fails when one
+  falls below that. The admin panel is not counted.
+- The sentences the server writes itself (chat errors, safety answers, meal cards) are in
+  `lib/i18n/copy/server.json`, the login mails in `supabase/email-templates/texts.json`,
+  the written exercise guides in `lib/form-coach/text/`.
 - **Stay in English everywhere:** exercise names, Push / Pull / Deload, plan names,
   the coaches' names, Freezie, Thunder, and the word DELETE that a member types to
   delete the account.
 - Texts address the reader informally where the language has such a form.
-- Sources: product words come from a hand-written glossary, the sentences from a
-  machine translation model that runs locally. No native speaker has checked them,
-  so a correction from one always wins.
+- Sources: the texts were written by an AI model (Claude), language by language. No
+  native speaker has checked them, so a correction from one always wins. The smaller
+  languages (Yoruba, Maltese, Luxembourgish, Icelandic) need such a check the most.
 - Legal documents exist only in English and Turkish on purpose.

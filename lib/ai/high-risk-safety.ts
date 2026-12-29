@@ -1,3 +1,5 @@
+import { serverCopy } from "@/lib/i18n/server-copy";
+
 export type HighRiskCategory =
   | "self_harm_imminent"
   | "medical_emergency"
@@ -245,5 +247,9 @@ export function highRiskSafetyResponse(
   locale: string,
 ): string {
   const lang = locale.toLowerCase().split(/[-_]/)[0] ?? "en";
-  return (SAFETY_COPY[lang] ?? SAFETY_COPY.en)[category];
+  return (
+    SAFETY_COPY[lang]?.[category] ??
+    serverCopy(locale, `safety.${category}`) ??
+    SAFETY_COPY.en[category]
+  );
 }

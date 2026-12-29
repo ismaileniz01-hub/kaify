@@ -1,14 +1,17 @@
 import { describe, expect, it } from "vitest";
+import { execFileSync } from "node:child_process";
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { TERMS_DOCUMENT_TR } from "@/lib/legal/documents/terms-tr";
 import { COOKIES_DOCUMENT_TR } from "@/lib/legal/documents/cookies-tr";
+import { aiCopy } from "@/lib/ai/ai-copy";
+import { highRiskSafetyResponse } from "@/lib/ai/high-risk-safety";
+import serverTexts from "@/lib/i18n/copy/server.json";
 import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
 import { LOCALE_PICKER_OPTIONS } from "@/lib/i18n/locale-picker";
 import {
   LOCALE_MIN_TRANSLATED_RATIO,
   REVIEWED_LANG_CODES,
-  REVIEWED_LOCALE_MIN_TRANSLATED_RATIO,
 } from "@/lib/i18n/reviewed-locales";
 
 const LANG_DIR = join(process.cwd(), "lib", "lang");
@@ -138,20 +141,27 @@ describe("EN/TR localization quality", () => {
     expect(translatedShare("tr")).toBeGreaterThan(0.98);
   });
 
-  it.each(REVIEWED_LANG_CODES.filter((code) => code !== "en"))("%s may open by itself", (code) => {
-    expect(translatedShare(code)).toBeGreaterThanOrEqual(REVIEWED_LOCALE_MIN_TRANSLATED_RATIO);
+  it.each(SUPPORTED_LOCALES.filter((code) => code !== "en"))("%s is translated and opens by itself", (code) => {
+    expect(translatedShare(code)).toBeGreaterThanOrEqual(LOCALE_MIN_TRANSLATED_RATIO);
+    expect(REVIEWED_LANG_CODES as readonly string[]).toContain(code);
   });
 
-  it("a language that has been translated opens by itself", () => {
-    const done = SUPPORTED_LOCALES.filter(
-      (code) => code !== "en" && translatedShare(code) >= LOCALE_MIN_TRANSLATED_RATIO,
-    );
-    expect(done).toContain("tr");
-    expect(done.filter((code) => !(REVIEWED_LANG_CODES as readonly string[]).includes(code))).toEqual([]);
+  it("the server writes its own chat sentences in every language", () => {
+    const keys = Object.keys(serverTexts.nl);
+    expect(keys.length).toBeGreaterThan(45);
+    for (const code of SUPPORTED_LOCALES.filter((c) => c !== "en" && c !== "tr")) {
+      const texts = (serverTexts as Record<string, Record<string, string>>)[code] ?? {};
+      // "maya.total" is left out where the word is the same as in English.
+      expect(keys.filter((key) => key !== "maya.total" && !texts[key]?.trim()), code).toEqual([]);
+    }
+    expect(aiCopy("nl", "invalid_coach")).toBe(serverTexts.nl["ai.invalid_coach"]);
+    expect(aiCopy("tr", "team_start_first")).not.toBe(aiCopy("en", "team_start_first"));
+    for (const code of SUPPORTED_LOCALES.filter((c) => c !== "en")) {
+      expect(highRiskSafetyResponse("self_harm_imminent", code), code).not.toBe(
+        highRiskSafetyResponse("self_harm_imminent", "en"),
+      );
+    }
   });
-
-  // The translation step that the owner starts once the site texts are final.
-  it.todo(`every language reaches ${LOCALE_MIN_TRANSLATED_RATIO * 100} %`);
 
   it("shows exercises by their English names in every language", () => {
     const names = Object.keys(en).filter((key) => key.startsWith("library.ex."));
@@ -194,7 +204,12 @@ describe("EN/TR localization quality", () => {
       expect(template).toContain('{{ if eq (printf "%v" .Data.language) "tr" }}');
       expect(template).toContain("{{ .Token }}");
       expect(template).toContain("{{ else }}");
+      for (const code of SUPPORTED_LOCALES.filter((c) => c !== "en")) {
+        expect(template, code).toContain(`eq (printf "%v" .Data.language) "${code}"`);
+      }
     }
+    // The files must match texts.json (exits with an error when they do not).
+    execFileSync(process.execPath, ["scripts/build-auth-email-templates.mjs", "--check"]);
     const runbook = readFileSync(
       join(process.cwd(), "supabase", "email-templates", "RUNBOOK.md"),
       "utf8",

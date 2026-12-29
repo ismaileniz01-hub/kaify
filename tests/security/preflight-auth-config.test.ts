@@ -2,6 +2,7 @@ import { spawnSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const SCRIPT = join(process.cwd(), "scripts/ops/preflight-auth-config.mjs");
@@ -31,10 +32,12 @@ const SAFE = {
 /** Runs the real script with fetch answered locally; nothing leaves the process. */
 function run(body: unknown, env: Record<string, string> = {}) {
   const stub = `globalThis.fetch = async () => new Response(${JSON.stringify(JSON.stringify(body))}, { status: 200 });`;
-  return spawnSync(
-    process.execPath,
-    ["--import", `data:text/javascript,${encodeURIComponent(stub)}`, SCRIPT],
-    {
+  // A file, not a data: URL: the mails in 54 languages do not fit on a command line.
+  const dir = mkdtempSync(join(tmpdir(), "preflight-stub-"));
+  const file = join(dir, "stub.mjs");
+  writeFileSync(file, stub);
+  try {
+    return spawnSync(process.execPath, ["--import", pathToFileURL(file).href, SCRIPT], {
       encoding: "utf8",
       env: {
         NODE_ENV: "test",
@@ -43,8 +46,10 @@ function run(body: unknown, env: Record<string, string> = {}) {
         SUPABASE_ACCESS_TOKEN: "test-token",
         ...env,
       },
-    },
-  );
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 describe("scripts/ops/preflight-auth-config.mjs", () => {
@@ -88,14 +93,14 @@ describe("scripts/apply-supabase-otp-email-template.mjs", () => {
   ].flatMap((name) => [`${name}.html`, `${name}.subject.txt`]);
 
   /** Copies the real templates to a temp project, optionally breaking one. */
-  function apply(mutate?: (name: string, body: string) => string) {
+  function apply(mutate?: (name: string, body: string) => string, answer = "init.body") {
     const dir = mkdtempSync(join(tmpdir(), "kaify-tpl-"));
     mkdirSync(join(dir, "supabase/email-templates"), { recursive: true });
     for (const name of files) {
       const body = template(name);
       writeFileSync(join(dir, "supabase/email-templates", name), mutate ? mutate(name, body) : body);
     }
-    const stub = `globalThis.fetch = async (_u, init) => { console.log("PATCHED", Object.keys(JSON.parse(init.body)).sort().join(",")); return new Response("{}", { status: 200 }); };`;
+    const stub = `globalThis.fetch = async (_u, init) => { console.log("PATCHED", Object.keys(JSON.parse(init.body)).sort().join(",")); return new Response(${answer}, { status: 200 }); };`;
     const result = spawnSync(
       process.execPath,
       ["--import", `data:text/javascript,${encodeURIComponent(stub)}`, APPLY],
@@ -114,6 +119,15 @@ describe("scripts/apply-supabase-otp-email-template.mjs", () => {
     expect(result.status).toBe(0);
     expect(result.stdout).toContain("mailer_templates_email_change_content");
     expect(result.stdout).toContain("mailer_templates_confirmation_content");
+  });
+
+  it("fails when Supabase stored a mail cut off", () => {
+    const result = apply(
+      undefined,
+      `JSON.stringify({ ...JSON.parse(init.body), mailer_templates_magic_link_content: "{{ if eq" })`,
+    );
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain("mailer_templates_magic_link_content");
   });
 
   it("refuses to upload a template with a link, before any request", () => {

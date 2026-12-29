@@ -6,15 +6,17 @@ Templates live under `supabase/email-templates/`:
 - `magic-link-otp.en.html` + `.subject.txt`
 - `email-change-otp.en.html` + `.subject.txt`
 
-Both branch on Go template language:
+All of them speak the 54 app languages. **Do not edit the html or subject files**: change
+`texts.json`, then run `node scripts/build-auth-email-templates.mjs`. It writes the three
+mails, their subjects and the subjects in `supabase/config.toml`; a test fails when they
+do not match. The mails branch on the language of the request, English is the fallback:
 
 ```
-{{ if eq (printf "%v" .Data.language) "tr" }}
-…Turkish…
-{{ else }}
-…English…
-{{ end }}
+{{ if eq (printf "%v" .Data.language) "tr" }}…Turkish…{{ else if eq (printf "%v" .Data.language) "de" }}…German…{{ else }}…English…{{ end }}
 ```
+
+The subjects are about 4,000 characters long because of that. Supabase does not document a
+limit; if it refuses them, `npm run auth:otp-template` prints the error and changes nothing.
 
 ## Apply to hosted Supabase
 
@@ -26,7 +28,7 @@ Both branch on Go template language:
 npm run auth:otp-template
 ```
 
-4. Smoke: request OTP with `kaify-lang=tr` (or locale on the send-otp request) and confirm the email body is Turkish; English otherwise.
+4. Smoke: request OTP with `kaify-lang=tr` (or locale on the send-otp request) and confirm the email is Turkish; try one more language, and English.
 
 ## Manual Dashboard path (fallback)
 

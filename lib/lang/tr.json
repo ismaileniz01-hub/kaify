@@ -1712,7 +1712,7 @@
   "landing.faq.q11": "İptal edebilir miyim, param geri gelir mi?",
   "landing.faq.a11": "İstediğin zaman ayarlardan iptal eder, ödediğin dönemin sonuna kadar kullanırsın. Yapılmış ödemeler, yasal bir hakkın olmadıkça iade edilmez. 3 günlük deneme bunun için var.",
   "landing.faq.q12": "Hangi telefonlarda ve dillerde çalışır?",
-  "landing.faq.a12": "Kaify telefonunun, tabletinin ve bilgisayarının tarayıcısında çalışır, ana ekranına ekleyebilirsin. Koçlar 54 dilde cevap verir. Türkçe ve İngilizce tamam, diğer dillerde bazı ekranlar henüz İngilizce.",
+  "landing.faq.a12": "Kaify telefonunun, tabletinin ve bilgisayarının tarayıcısında çalışır, ana ekranına ekleyebilirsin. Uygulama da koçlar da 54 dil konuşuyor. Hareket isimleri İngilizce kalır, yasal metinler İngilizce ve Türkçedir.",
   "pricing.unit.day": "gün",
   "pricing.day.charged_month": "Ayda {amount}",
   "pricing.day.charged_year": "Yılda bir kez {amount}",
