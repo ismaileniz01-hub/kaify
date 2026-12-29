@@ -53,6 +53,7 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
   /** Whose dots are showing while an answer is on its way. */
   const [typing, setTyping] = useState<ContactId | "team" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const busy = useRef(false);
   const alive = useRef(true);
   const known = useRef(new Set<string>());
@@ -74,8 +75,11 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
       if (!alive.current || busy.current) return;
       setMessages(rows.map(toTeamMessage));
       setError(null);
+      setLoadFailed(false);
     } catch (err) {
-      if (alive.current) setError(errorToMessage(err, t) || t("team.error.load"));
+      if (!alive.current) return;
+      setError(errorToMessage(err, t) || t("team.error.load"));
+      setLoadFailed(true);
     } finally {
       if (alive.current) setLoading(false);
     }
@@ -151,5 +155,5 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
   );
 
   const open = useMemo(() => meetingIsOpen(messages), [messages]);
-  return { messages, loading, typing, error, open, say, clearError: () => setError(null) };
+  return { messages, loading, typing, error, loadFailed, open, say, reload: load, clearError: () => setError(null) };
 }

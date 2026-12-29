@@ -16,9 +16,10 @@ import { daypartFor, type Daypart } from "@/lib/home/home-day";
 import { hapticSelection } from "@/lib/native/haptics";
 import { formatDate, formatNumber } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
-import { OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
+import { dispatchOfflineRetry, OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import type { AnalyticsBundleDTO, CalorieDayDTO } from "@/lib/services/analytics.service";
+import { InlineAlert } from "@/components/InlineAlert";
 import { PremiumImage } from "@/components/ui/PremiumImage";
 
 const LB_PER_KG = 2.205;
@@ -52,13 +53,15 @@ function reducedMotion(): boolean {
  * cache: shown at once from the cache, refreshed in the background, and
  * refetched when a chat confirmation changes the day.
  */
-export function useHomeAnalytics(enabled: boolean): AnalyticsBundleDTO | null {
+export function useHomeAnalytics(enabled: boolean): { data: AnalyticsBundleDTO | null; failed: boolean } {
   const [data, setData] = useState<AnalyticsBundleDTO | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     if (!enabled) return;
     let alive = true;
     setData((current) => current ?? readAnalyticsCache());
     const load = () => {
+      setFailed(false);
       void apiGet<AnalyticsBundleDTO>("/api/analytics")
         .then((bundle) => {
           if (!alive) return;
@@ -67,6 +70,7 @@ export function useHomeAnalytics(enabled: boolean): AnalyticsBundleDTO | null {
         })
         .catch(() => {
           // The cards keep what they have; home's own figures still show.
+          if (alive) setFailed(true);
         });
     };
     load();
@@ -78,7 +82,7 @@ export function useHomeAnalytics(enabled: boolean): AnalyticsBundleDTO | null {
       window.removeEventListener(OFFLINE_RETRY_EVENT, load);
     };
   }, [enabled]);
-  return data;
+  return { data, failed };
 }
 
 const COUNT_MS = 1400;
@@ -426,8 +430,16 @@ const TOP = 14;
 const BOT = 122;
 
 /** The week card's frame with still blocks, while the analytics bundle loads. */
-export function WeekCardPlaceholder() {
+export function WeekCardPlaceholder({ failed }: { failed: boolean }) {
   const { t } = useLang();
+  if (failed) {
+    return (
+      <section className="hb-card hb-week">
+        <CardHead icon={<BarChart3 className="h-4 w-4" strokeWidth={2.2} />} title={t("home.weekly_review.label")} />
+        <InlineAlert className="mt-3" message={t("analytics.error.load")} onRetry={dispatchOfflineRetry} />
+      </section>
+    );
+  }
   return (
     <section className="hb-card hb-week" aria-hidden>
       <CardHead icon={<BarChart3 className="h-4 w-4" strokeWidth={2.2} />} title={t("home.weekly_review.label")} />

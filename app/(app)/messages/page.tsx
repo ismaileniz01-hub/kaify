@@ -24,6 +24,17 @@ import { usePageSound } from "@/lib/sound/use-page-sound";
 
 const INBOX_LOAD_TIMEOUT_MS = 10_000;
 
+const COACHES_WITHOUT_PREVIEW: InboxCoachDTO[] = Object.values(CONTACTS).map((coach) => ({
+  coachId: coach.id,
+  name: coach.name,
+  role: coach.roleKey,
+  avatarUrl: coach.avatar,
+  preview: coach.previewKey,
+  time: "",
+  createdAt: null,
+  unreadCount: 0,
+}));
+
 function todayLabel(lang: string): string {
   const options = { weekday: "short", day: "numeric", month: "short" } as const;
   try {
@@ -41,6 +52,7 @@ export default function MessagesPage() {
   const [inbox, setInbox] = useState<InboxCoachDTO[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   // Set after mount: the server renders in the default language, so a label
   // built during render kept the server's English date.
   const [today, setToday] = useState("");
@@ -54,8 +66,8 @@ export default function MessagesPage() {
     const timer = window.setTimeout(() => {
       if (settled) return;
       settled = true;
-      setInbox(null);
       setLoadError(t("messages.error.load"));
+      setLoadFailed(true);
       setLoading(false);
     }, INBOX_LOAD_TIMEOUT_MS);
 
@@ -65,12 +77,13 @@ export default function MessagesPage() {
         settled = true;
         window.clearTimeout(timer);
         setInbox(res.inbox);
+        setLoadFailed(false);
       })
       .catch((err) => {
         if (settled) return;
         settled = true;
         window.clearTimeout(timer);
-        setInbox(null);
+        setLoadFailed(true);
         const message =
           err instanceof ApiClientError && err.code === "UNAUTHORIZED"
             ? t("messages.error.load")
@@ -99,14 +112,15 @@ export default function MessagesPage() {
     loadInbox();
   }, [isAuthenticated, sessionLoading, loadInbox]);
 
-  const rows = inbox ?? [];
+  // The coaches are there even when the list of last messages is not.
+  const rows = inbox ?? (loadFailed ? COACHES_WITHOUT_PREVIEW : []);
 
   const localizeField = (value: string) =>
     value.startsWith("contact.") ? t(value as "contact.alex.role") : value;
 
   const teamUnlocked = canUseTeamChat(profile?.tier);
 
-  const showInboxSkeleton = inbox === null && !loadError;
+  const showInboxSkeleton = inbox === null && !loadFailed;
 
   return (
     <div className="phone-shell relative flex flex-col">
@@ -146,7 +160,7 @@ export default function MessagesPage() {
           />
         )}
 
-        {!loading && rows.length > 0 && (
+        {(!loading || loadFailed) && rows.length > 0 && (
           <div className="ms-grid">
           {rows.map((row, i) => {
             const id = row.coachId as ContactId;
@@ -157,7 +171,7 @@ export default function MessagesPage() {
                 index={i}
                 name={row.name}
                 role={localizeField(row.role)}
-                preview={row.preview || t("chat.empty.subtitle")}
+                preview={localizeField(row.preview) || t("chat.empty.subtitle")}
                 time={
                   row.createdAt ? formatInboxTime(row.createdAt, lang, t) : ""
                 }

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, Play, RefreshCw, X } from "lucide-react";
 import { FormCheckDialog } from "@/components/form-coach/FormCheckDialog";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { DemoFigure } from "@/components/library/DemoFigure";
 import { IS_CAMERA_ON } from "@/lib/form-coach/camera";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
@@ -306,6 +307,11 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
     },
     [source, t, ui.send_failed],
   );
+
+  // The connection is back while the result is still on screen.
+  useOfflineRetry(() => {
+    if (summary && typeof send === "object") void deliver(run, summary);
+  });
 
   const finish = () => {
     if (Object.keys(run.done).length === 0) return onClose();

@@ -72,7 +72,7 @@ function WelcomeContent() {
   } = useSession();
   const { toast } = useToast();
   const daypart = useDaypart();
-  const analytics = useHomeAnalytics(isAuthenticated);
+  const { data: analytics, failed: analyticsFailed } = useHomeAnalytics(isAuthenticated);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -371,7 +371,7 @@ function WelcomeContent() {
           <WeekCard days={analytics.calorieHistory} todayIso={analytics.today.entryDate} />
         ) : home && !analytics ? (
           // Holds the week card's place so the cards below never jump.
-          <WeekCardPlaceholder />
+          <WeekCardPlaceholder failed={analyticsFailed} />
         ) : null}
 
         {home ? (

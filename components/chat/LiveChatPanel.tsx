@@ -47,6 +47,7 @@ import { useChatReactions } from "@/components/chat/useChatReactions";
 import type { FeedbackReason } from "@/lib/chat/feedback";
 import { useChatThreadExtras } from "@/components/chat/useChatThreadExtras";
 import { buildReplyText } from "@/lib/chat/reply-quote";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { useSound } from "@/lib/use-sound";
 import {
   sendLiveChatText,
@@ -76,6 +77,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorUpgrade, setErrorUpgrade] = useState(false);
+  const [historyFailed, setHistoryFailed] = useState(false);
+  const [historyRequest, setHistoryRequest] = useState(0);
   const { limit, topPlan, refresh: refreshUsage, dismiss: dismissLimit } = useChatLimit();
   // Photos have their own allowance, so Maya and Leo stay reachable when only
   // the chat tokens are used up.
@@ -156,9 +159,18 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [openMenuId]);
 
+  const retryHistory = useCallback(() => {
+    setError(null);
+    setHistoryRequest((n) => n + 1);
+  }, []);
+  useOfflineRetry(() => {
+    if (historyFailed && messages.length === 0) retryHistory();
+  });
+
   useEffect(() => {
     let cancelled = false;
     setLoadingHistory(true);
+    setHistoryFailed(false);
     apiGet<ChatMessageDTO[]>(`/api/chat/${coachId}?limit=30`)
       .then((history) => {
         if (cancelled) return;
@@ -175,7 +187,9 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
         setMessages(mapped);
       })
       .catch(() => {
-        if (!cancelled) setError(t("chat.error.history"));
+        if (cancelled) return;
+        setError(t("chat.error.history"));
+        setHistoryFailed(true);
       })
       .finally(() => {
         if (!cancelled) setLoadingHistory(false);
@@ -183,7 +197,7 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
     return () => {
       cancelled = true;
     };
-  }, [coachId, t, lang]);
+  }, [coachId, t, lang, historyRequest]);
 
   useEffect(() => {
     if (loadingHistory || threadSettled) return;
@@ -631,6 +645,8 @@ export function LiveChatPanel({ coachId, onCoachTyping }: LiveChatPanelProps) {
             variant={errorUpgrade ? "info" : "error"}
             message={error}
             dismissLabel={t("common.dismiss")}
+            // Only while the thread is still empty: a reload replaces what is on screen.
+            onRetry={historyFailed && messages.length === 0 ? retryHistory : undefined}
             actionHref={errorUpgrade ? MEMBERSHIP_PATH : undefined}
             actionLabel={errorUpgrade ? t("usage.upgrade") : undefined}
             onDismiss={() => {
