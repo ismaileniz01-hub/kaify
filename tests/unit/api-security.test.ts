@@ -88,7 +88,7 @@ describe("isLikelyBot", () => {
 
 describe("isAllowedOrigin", () => {
   it("allows a whitelisted origin", () => {
-    const req = fakeRequest({ origin: "https://kaify.org" }, "POST");
+    const req = fakeRequest({ origin: "https://kaifyai.org" }, "POST");
     expect(isAllowedOrigin(req)).toBe(true);
   });
 
@@ -99,7 +99,7 @@ describe("isAllowedOrigin", () => {
   });
 
   it("accepts a whitelisted referer when origin is absent", () => {
-    const req = fakeRequest({ referer: "https://www.kaify.org/welcome" }, "POST");
+    const req = fakeRequest({ referer: "https://www.kaifyai.org/welcome" }, "POST");
     expect(isAllowedOrigin(req)).toBe(true);
   });
 

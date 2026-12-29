@@ -16,6 +16,7 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [needsMfa, setNeedsMfa] = useState(false);
+  const [encryptionOff, setEncryptionOff] = useState(false);
   const lockGeneration = useRef(0);
 
   useEffect(() => {
@@ -40,9 +41,10 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
     setError(null);
     setNeedsMfa(false);
     try {
-      await apiPost<{ unlocked: boolean }>("/api/admin/hub/verify", {
+      const result = await apiPost<{ unlocked: boolean; encryptionOff?: boolean }>("/api/admin/hub/verify", {
         password: password.trim(),
       });
+      setEncryptionOff(Boolean(result.encryptionOff));
       setPassword("");
       setUnlocked(true);
     } catch (err) {
@@ -117,5 +119,10 @@ export function AdminHubGate({ children }: { children: ReactNode }) {
     );
   }
 
-  return children;
+  return (
+    <>
+      {encryptionOff ? <InlineAlert variant="error" message={t("admin.gate.encryption_off")} /> : null}
+      {children}
+    </>
+  );
 }

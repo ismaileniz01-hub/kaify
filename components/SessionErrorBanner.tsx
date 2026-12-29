@@ -4,12 +4,12 @@ import { InlineAlert } from "@/components/InlineAlert";
 import { useLang } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 
-/** Shown when session bootstrap fails (non-401). */
+/** A refresh failed behind a cached screen; without one, SessionGate takes over. */
 export function SessionErrorBanner() {
   const { t } = useLang();
-  const { sessionError, refreshSession, clearSessionError } = useSession();
+  const { sessionError, isAuthenticated, refreshSession, clearSessionError } = useSession();
 
-  if (!sessionError) return null;
+  if (!sessionError || !isAuthenticated) return null;
 
   return (
     <div className="session-error-banner fixed left-0 right-0 top-0 z-[90] px-4 pt-3">

@@ -54,7 +54,7 @@ export const POST = defineRoute(
   {
     route: "POST /api/events",
     auth: "none",
-    publicRateLimit: "public_media",
+    publicRateLimit: "client_beacon",
     requireCsrf: false,
   },
   async ({ request, user }) => {

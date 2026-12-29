@@ -22,11 +22,10 @@ const b64url = (o: unknown) =>
 afterEach(() => vi.unstubAllGlobals());
 
 describe("cached display name", () => {
-  it("stores a trimmed name, skips placeholders, clears it", () => {
+  it("stores a trimmed name, skips blanks, clears it", () => {
     vi.stubGlobal("localStorage", memoryStorage());
     writeCachedDisplayName("  Deniz ");
     expect(readCachedDisplayName()).toBe("Deniz");
-    writeCachedDisplayName("Joe");
     writeCachedDisplayName("   ");
     expect(readCachedDisplayName()).toBe("Deniz");
     clearCachedDisplayName();

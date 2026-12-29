@@ -18,7 +18,7 @@ import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { formatInboxTime } from "@/lib/i18n/format";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
-import { CONTACTS, CONTACT_LIST } from "@/lib/contacts";
+import { CONTACTS } from "@/lib/contacts";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { usePageSound } from "@/lib/sound/use-page-sound";
 
@@ -99,32 +99,14 @@ export default function MessagesPage() {
     loadInbox();
   }, [isAuthenticated, sessionLoading, loadInbox]);
 
-  const rows =
-    inbox ??
-    (!isAuthenticated && !sessionLoading
-      ? CONTACT_LIST.map((id) => {
-          const c = CONTACTS[id];
-          return {
-            coachId: id,
-            name: c.name,
-            role: c.roleKey,
-            avatarUrl: c.avatar,
-            preview: c.previewKey,
-            time: c.time,
-            createdAt: null,
-            unreadCount: c.badge ?? 0,
-          };
-        })
-      : []);
+  const rows = inbox ?? [];
 
   const localizeField = (value: string) =>
     value.startsWith("contact.") ? t(value as "contact.alex.role") : value;
 
-  const teamUnlocked = !isAuthenticated || canUseTeamChat(profile?.tier);
+  const teamUnlocked = canUseTeamChat(profile?.tier);
 
-  const showInboxSkeleton =
-    (sessionLoading || (isAuthenticated && inbox === null && !loadError)) &&
-    !(!isAuthenticated && !sessionLoading);
+  const showInboxSkeleton = inbox === null && !loadError;
 
   return (
     <div className="phone-shell relative flex flex-col">
@@ -155,7 +137,7 @@ export default function MessagesPage() {
           </div>
         )}
 
-        {isAuthenticated && inbox !== null && rows.length === 0 && !loadError && (
+        {inbox !== null && rows.length === 0 && !loadError && (
           <EmptyState
             title={t("messages.empty.title")}
             subtitle={t("messages.empty.subtitle")}
@@ -164,7 +146,7 @@ export default function MessagesPage() {
           />
         )}
 
-        {(!isAuthenticated || inbox !== null) && !sessionLoading && !loading && rows.length > 0 && (
+        {!loading && rows.length > 0 && (
           <div className="ms-grid">
           {rows.map((row, i) => {
             const id = row.coachId as ContactId;
@@ -175,11 +157,9 @@ export default function MessagesPage() {
                 index={i}
                 name={row.name}
                 role={localizeField(row.role)}
-                preview={localizeField(row.preview)}
+                preview={row.preview || t("chat.empty.subtitle")}
                 time={
-                  row.createdAt
-                    ? formatInboxTime(row.createdAt, lang, t)
-                    : row.time
+                  row.createdAt ? formatInboxTime(row.createdAt, lang, t) : ""
                 }
                 href={`/chat/${id}`}
                 coachId={id}

@@ -8,7 +8,7 @@ export const GET = defineRoute(
   {
     route: "GET /api/public/leaderboard/country",
     auth: "none",
-    publicRateLimit: "public_media",
+    publicRateLimit: "public_leaderboard",
   },
   async () => getCountryLeaderboard({ limit: 5 }),
 );
