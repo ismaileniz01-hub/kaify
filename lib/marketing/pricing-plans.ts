@@ -21,21 +21,32 @@ export type BillingInterval = "monthly" | "yearly";
  */
 export const ELSEWHERE_PRICE = { calories: 9.99, workout: 15.99, body: 12.99, habit: 7.99, coach: 149 } as const;
 
-export const ELSEWHERE_TOTAL = roundMoney(Object.values(ELSEWHERE_PRICE).reduce((sum, price) => sum + price, 0));
+/**
+ * Those apps cost the same however much they are used; coaching costs more the
+ * closer it gets. Each plan is therefore set against the coaching of its own
+ * step, at the lowest price of that step:
+ * essential: as above
+ * pro: weekly check-ins, from $199 (gymkee.com/blog/online-fitness-coaching-packages)
+ * premium: full service with same-day answers, from $299 (same guide). For
+ *   comparison, Future lists $179 and $379 for its two steps (future.co/pricing).
+ */
+export const ELSEWHERE_COACH: Record<PlanId, number> = {
+  essential: ELSEWHERE_PRICE.coach,
+  pro: 199,
+  premium: 299,
+};
+
+/** The four apps and the coaching of the same step, bought one by one for a month. */
+export function getElsewhereTotal(plan: Pick<PricingPlan, "id">): number {
+  const { calories, workout, body, habit } = ELSEWHERE_PRICE;
+  return roundMoney(calories + workout + body + habit + ELSEWHERE_COACH[plan.id]);
+}
 
 /** Annual billing = 12 months at 20% off the monthly price. */
 export const YEARLY_DISCOUNT = 0.2;
 
 /** Yearly discount as a whole percent, for badges ("-20%"). */
 export const YEARLY_DISCOUNT_PERCENT = Math.round(YEARLY_DISCOUNT * 100);
-
-export type PlanFeature = {
-  label: string;
-  essential: string | boolean;
-  pro: string | boolean;
-  premium: string | boolean;
-  highlight?: boolean;
-};
 
 export type PricingPlan = {
   id: PlanId;
@@ -181,112 +192,21 @@ export function getYearlySaving(plan: Pick<PricingPlan, "priceMonthly" | "priceY
   return roundMoney(plan.priceMonthly * 12 - getYearlyTotal(plan));
 }
 
-/** What stays in the pocket each month against ELSEWHERE_TOTAL, in whole dollars, rounded down. */
+/** What stays in the pocket each month against getElsewhereTotal, in whole dollars, rounded down. */
 export function getMonthlySaving(
-  plan: Pick<PricingPlan, "priceMonthly" | "priceYearlyTotal">,
+  plan: Pick<PricingPlan, "id" | "priceMonthly" | "priceYearlyTotal">,
   interval: BillingInterval,
 ): string {
   const price = interval === "monthly" ? plan.priceMonthly : getYearlyMonthlyEquivalent(plan);
-  return `$${Math.floor(ELSEWHERE_TOTAL - price)}`;
+  return `$${Math.floor(getElsewhereTotal(plan) - price)}`;
 }
 
-export const PLAN_COMPARISON: PlanFeature[] = [
-  {
-    label: "Best for",
-    essential: "A question or two a day",
-    pro: "Training most of the week",
-    premium: "Asking everything",
-    highlight: true,
-  },
-  {
-    label: "AI coaching team (Alex, Maya, Leo & Kai)",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Usage",
-    essential: "Great",
-    pro: "2.5x",
-    premium: "4x",
-    highlight: true,
-  },
-  {
-    label: "Meal photos for Maya",
-    essential: "2 / day",
-    pro: "3 / day",
-    premium: "5 / day",
-    highlight: true,
-  },
-  {
-    label: "Body photos for Leo",
-    essential: "1 / week",
-    pro: "2 / week",
-    premium: "3 / week",
-    highlight: true,
-  },
-  {
-    label: "Progress by day, week and month",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Meals saved only after your yes",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Daily streak, gems & Freezies",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Kai dragon companion & evolutions",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Global & country leaderboards",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Push notifications & reminders",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Weekly Team Chat with all four coaches",
-    essential: false,
-    pro: true,
-    premium: true,
-    highlight: true,
-  },
-  {
-    label: "110 exercises with moving demos",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Workout plan that changes with your day",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-  {
-    label: "Support answered by a person",
-    essential: true,
-    pro: true,
-    premium: true,
-  },
-];
+/** What each plan allows, as in the tier_limits table (photos a day, analyses a week). */
+export const PLAN_LIMITS: Record<PlanId, { tokens: number; meals: number; body: number; team: boolean }> = {
+  essential: { tokens: 10_000_000, meals: 2, body: 1, team: false },
+  pro: { tokens: 25_000_000, meals: 3, body: 2, team: true },
+  premium: { tokens: 40_000_000, meals: 5, body: 3, team: true },
+};
 
 export function formatPrice(amount: number): string {
   return `$${amount.toFixed(2)}`;

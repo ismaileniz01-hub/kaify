@@ -8,13 +8,16 @@ import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { COACH_STARTERS } from "@/lib/chat/starters";
+import { matchPlan } from "@/lib/marketing/plan-match";
 import {
-  ELSEWHERE_TOTAL,
-  PLAN_COMPARISON,
+  ELSEWHERE_COACH,
+  PLAN_LIMITS,
   PRICING_PLANS,
   getDailyPrice,
+  getElsewhereTotal,
   getMonthlySaving,
 } from "@/lib/marketing/pricing-plans";
+import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -55,7 +58,6 @@ describe("F2 product events allowlist", () => {
 
 describe("F2 trust claims", () => {
   it("each step of the ladder is backed by the real limits", () => {
-    const row = (word: string) => PLAN_COMPARISON.find((entry) => entry.label.includes(word));
     const limits = readFileSync(
       join(process.cwd(), "supabase/migrations/20261220120000_chat_allowance_by_cost.sql"),
       "utf8",
@@ -67,8 +69,16 @@ describe("F2 trust claims", () => {
       tokens("pro") / tokens("essential"),
       tokens("premium_max") / tokens("essential"),
     ]);
-    expect(row("Usage")).toMatchObject({ essential: "Great", pro: "2.5x", premium: "4x" });
-    expect(row("Team Chat")).toMatchObject({ essential: false, pro: true, premium: true });
+    expect(Object.values(PLAN_LIMITS).map((plan) => plan.tokens)).toEqual([
+      tokens("essential"),
+      tokens("pro"),
+      tokens("premium_max"),
+    ]);
+    expect(Object.values(PLAN_LIMITS).map((plan) => plan.team)).toEqual([
+      canUseTeamChat("essential"),
+      canUseTeamChat("pro"),
+      canUseTeamChat("premium_max"),
+    ]);
     const [essential, pro, deluxe] = PRICING_PLANS;
     expect(essential.perks.join(" ")).not.toMatch(/team chat/i);
     expect(essential.missing.join(" ")).toMatch(/Team Chat/);
@@ -86,14 +96,26 @@ describe("F2 trust claims", () => {
   });
 
   it("compares with the listed prices only, and says who the coaches are", () => {
-    expect(ELSEWHERE_TOTAL).toBe(195.96);
-    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "yearly"))).toEqual(["$183", "$175", "$167"]);
-    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "monthly"))).toEqual(["$180", "$170", "$160"]);
+    expect(PRICING_PLANS.map(getElsewhereTotal)).toEqual([195.96, 245.96, 345.96]);
+    // More help costs more elsewhere too, so a higher plan keeps more in the pocket.
+    expect(ELSEWHERE_COACH).toEqual({ essential: 149, pro: 199, premium: 299 });
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "yearly"))).toEqual(["$183", "$225", "$317"]);
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "monthly"))).toEqual(["$180", "$220", "$310"]);
     const perUse = (plan: (typeof PRICING_PLANS)[number]) => 1 - plan.priceMonthly / plan.usage / PRICING_PLANS[0].priceMonthly;
     expect(PRICING_PLANS.map((plan) => Math.floor(perUse(plan) * 100))).toEqual([0, 33, 41]);
     const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
     expect(en["pricing.save.explain"]).toMatch(/coaches in Kaify are AI/);
     expect(en["landing.value.comparison_note"]).toMatch(/coaches in Kaify are AI/);
+  });
+
+  it("the plan finder names the lowest plan that is enough", () => {
+    const needs = { meals: 2, body: 1, usage: 1, team: false };
+    expect(matchPlan(needs).id).toBe("essential");
+    expect(matchPlan({ ...needs, team: true }).id).toBe("pro");
+    expect(matchPlan({ ...needs, meals: 3 }).id).toBe("pro");
+    expect(matchPlan({ ...needs, usage: 2.5 }).id).toBe("pro");
+    expect(matchPlan({ ...needs, body: 3 }).id).toBe("premium");
+    expect(matchPlan({ meals: 5, body: 3, usage: 4, team: true }).id).toBe("premium");
   });
 
   it("does not promise what no plan has", () => {

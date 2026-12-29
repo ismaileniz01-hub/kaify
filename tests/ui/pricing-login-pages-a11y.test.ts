@@ -1,6 +1,6 @@
 /**
  * K-128: /pricing had aria-label on plain spans (aria-prohibited-attr), a
- *        table that scrolled only with a mouse, and unnamed duplicate navs.
+ *        table that scrolled only with a mouse (now the plan finder), and unnamed duplicate navs.
  * K-129: the login had no <form>, lost focus on errors, used 14 px inputs
  *        (iOS zoom), small targets and 13x13 checkboxes.
  * K-130: every product page had the same title, two H1s on library pages,
@@ -18,14 +18,16 @@ const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 describe("/pricing accessibility (K-128)", () => {
   const page = read("components/landing/PricingPage.tsx");
 
-  it("check / dash icons are images with names", () => {
-    expect(page).toMatch(/className="pricing-check" role="img" aria-label=\{includedLabel\}/);
-    expect(page).toMatch(/className="pricing-dash" role="img" aria-label=\{excludedLabel\}/);
+  it("what a plan does not have is read out, not only drawn", () => {
+    expect(page).toMatch(/className="pp-missing-mark" role="img" aria-label=\{t\("pricing\.not_included"\)\}/);
   });
 
-  it("the comparison table is a focusable, named region", () => {
-    expect(page).toMatch(/className="pricing-table-wrap"\s+role="region"\s+aria-label=\{t\("pricing\.comparison\.title"\)\}\s+tabIndex=\{0\}/);
-    expect(globalCss()).toMatch(/\.pricing-table-wrap:focus-visible \{/);
+  it("the plan finder is made of real radio groups and says its answer", () => {
+    const finder = read("components/landing/pricing/PlanFinder.tsx");
+    expect(finder).toMatch(/<fieldset[^>]*>\s*<legend>/);
+    expect(finder).toMatch(/type="radio"/);
+    expect(finder).toMatch(/aria-live="polite"/);
+    expect(read("app/styles/marketing/pricing-finder.css")).toMatch(/input:focus-visible \+ span \{/);
   });
 
   it("header and footer navs have distinct names", () => {

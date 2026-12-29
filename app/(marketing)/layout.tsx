@@ -19,6 +19,8 @@ import "../styles/marketing/home-demos.css";
 import "../styles/marketing/pricing-details.css";
 import "../styles/marketing/pricing-page.css";
 import "../styles/marketing/pricing-ladder.css";
+import "../styles/marketing/pricing-finder.css";
+import "../styles/marketing/home-climb.css";
 
 /**
  * Public marketing / legal routes — statically prerendered and served from

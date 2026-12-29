@@ -1,0 +1,236 @@
+/* ===== PRICING · "Which plan fits you": four answers, one plan ===== */
+
+.pp-find {
+  scroll-margin-top: var(--nav-h);
+}
+
+.pp-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 66rem;
+  margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) auto 0;
+}
+
+@media (min-width: 900px) {
+  .pp-finder {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3rem;
+    align-items: center;
+  }
+}
+
+.pp-finder-questions {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.pp-finder-question {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pp-finder-question legend {
+  margin-bottom: 0.75rem;
+  padding: 0;
+  font-size: 1.05rem;
+  font-weight: 650;
+  color: var(--k-ink);
+}
+
+.pp-finder-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.pp-finder-option {
+  position: relative;
+  cursor: pointer;
+}
+
+.pp-finder-option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.pp-finder-option span {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 9999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--k-mist);
+  background: rgba(255, 255, 255, 0.03);
+  transition:
+    color 0.18s ease-out,
+    background-color 0.18s ease-out,
+    border-color 0.18s ease-out;
+}
+
+.pp-finder-option input:checked + span {
+  border-color: #9b74ff;
+  color: #fff;
+  background: rgba(122, 72, 238, 0.38);
+}
+
+.pp-finder-option input:focus-visible + span {
+  outline: 2px solid #c4b5fd;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pp-finder-option:hover span {
+    border-color: #9b74ff;
+    color: #fff;
+  }
+}
+
+.pp-finder-result {
+  --a: #b48cff;
+  --a2: #7a48ee;
+  padding: clamp(1.4rem, 1rem + 1.5vw, 2.2rem);
+  border: 1px solid color-mix(in srgb, var(--a) 45%, transparent);
+  border-radius: 1.75rem;
+  background: linear-gradient(170deg, color-mix(in srgb, var(--a) 16%, #120a26), #0a0518 70%);
+  transition: border-color 0.3s ease-out;
+}
+
+.pp-finder-result[data-plan="pro"] {
+  --a: #ff8a3d;
+  --a2: #ff5c61;
+}
+
+.pp-finder-result[data-plan="premium"] {
+  --a: #ffc861;
+  --a2: #ff9f3d;
+}
+
+.pp-finder-label {
+  font-size: 0.9rem;
+  color: var(--k-mist);
+}
+
+.pp-finder-name {
+  margin-top: 0.2rem;
+  font-family: var(--font-display-stack);
+  font-size: 2.1rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--a) 60%, #fff);
+}
+
+.pp-finder-price {
+  margin-top: 0.7rem;
+  color: var(--k-mist);
+}
+
+.pp-finder-price strong {
+  font-family: var(--font-display-stack);
+  font-size: 2.6rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #fff;
+}
+
+.pp-finder-charged {
+  margin-top: 0.35rem;
+  font-weight: 650;
+  color: var(--k-ink);
+}
+
+.pp-finder-fit {
+  display: grid;
+  gap: 0.55rem;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.92rem;
+  color: var(--k-ink);
+}
+
+.pp-finder-fit li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.pp-finder-fit svg {
+  flex-shrink: 0;
+  color: var(--a);
+}
+
+.pp-finder-bars {
+  margin: 1.4rem 0;
+  padding-top: 1.2rem;
+  border-top: 1px dashed var(--k-line-strong);
+  font-size: 0.86rem;
+  color: var(--k-mist);
+}
+
+.pp-finder-bars p {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.pp-finder-bars b {
+  flex-shrink: 0;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+
+.pp-finder-bar {
+  display: block;
+  height: 0.6rem;
+  margin: 0.4rem 0 0.9rem;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.pp-finder-bar--other {
+  background: #ff7d83;
+}
+
+.pp-finder-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--a2), var(--a));
+}
+
+.pp-finder-bars .pp-finder-keep {
+  justify-content: flex-start;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: #8ff0c2;
+}
+
+.pp-finder-trial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--k-mist);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.pp-finder-trial:hover {
+  color: #fff;
+}

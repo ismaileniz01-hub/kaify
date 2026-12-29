@@ -4,11 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Check, Crown, Gift, Minus, RefreshCcw, Shield, Sparkles, X, Zap } from "lucide-react";
+import { Check, Crown, Gift, RefreshCcw, Shield, Sparkles, X, Zap } from "lucide-react";
 import { LandingNav } from "./LandingNav";
 import { LandingFooter } from "./LandingFooter";
 import { PricingBillingToggle } from "./PricingBillingToggle";
 import { PricingHero } from "./pricing/PricingHero";
+import { PlanFinder } from "./pricing/PlanFinder";
 import { PricingFinale } from "./pricing/PricingFinale";
 import { RenewPanel, signInFor } from "./pricing/RenewPanel";
 import { usePlanCarousel } from "./pricing/use-plan-carousel";
@@ -29,15 +30,15 @@ import {
   REFUND_PATH,
 } from "@/lib/legal/constants";
 import {
+  ELSEWHERE_COACH,
   ELSEWHERE_PRICE,
-  ELSEWHERE_TOTAL,
   ONE_TIME_PRICE_EUR,
-  PLAN_COMPARISON,
   PRICING_PLANS,
   YEARLY_DISCOUNT_PERCENT,
   formatPrice,
   getChargedAmount,
   getDailyPrice,
+  getElsewhereTotal,
   getMonthlySaving,
   getYearlyMonthlyEquivalent,
   getYearlySaving,
@@ -51,38 +52,6 @@ const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular
 
 /** The longest usage bar. */
 const TOP_USAGE = Math.max(...PRICING_PLANS.map((plan) => plan.usage));
-
-function FeatureValue({
-  value,
-  emphasize,
-  includedLabel,
-  excludedLabel,
-}: {
-  value: string | boolean;
-  emphasize?: boolean;
-  includedLabel: string;
-  excludedLabel: string;
-}) {
-  if (value === true) {
-    return (
-      <span className="pricing-check" role="img" aria-label={includedLabel}>
-        <Check className="h-4 w-4" strokeWidth={2.5} />
-      </span>
-    );
-  }
-  if (value === false) {
-    return (
-      <span className="pricing-dash" role="img" aria-label={excludedLabel}>
-        <Minus className="h-4 w-4" />
-      </span>
-    );
-  }
-  return (
-    <span className={`pp-value ${emphasize ? "pp-value--strong" : ""}`}>
-      {value}
-    </span>
-  );
-}
 
 function PlanIcon({ id }: { id: PlanId }) {
   if (id === "premium") return <Crown className="h-5 w-5" />;
@@ -471,7 +440,7 @@ export function PricingPage() {
 
                       <div className="pp-save">
                         <strong>{t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}</strong>
-                        <span>{t("pricing.save.note", { total: formatPrice(ELSEWHERE_TOTAL) })}</span>
+                        <span>{t(`pricing.save.note.${plan.id}`, { total: formatPrice(getElsewhereTotal(plan)) })}</span>
                       </div>
 
                       <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
@@ -525,13 +494,16 @@ export function PricingPage() {
             </div>
 
             <p className="pp-region pp-region--center">{t("pricing.day.explain")}</p>
+            <p className="pp-region pp-region--center">{t("limit.week_rule")}</p>
             <p className="pp-region pp-region--center">
               {t("pricing.save.explain", {
                 calories: formatPrice(ELSEWHERE_PRICE.calories),
                 workout: formatPrice(ELSEWHERE_PRICE.workout),
                 body: formatPrice(ELSEWHERE_PRICE.body),
                 habit: formatPrice(ELSEWHERE_PRICE.habit),
-                coach: formatPrice(ELSEWHERE_PRICE.coach),
+                coach: formatPrice(ELSEWHERE_COACH.essential),
+                weekly: formatPrice(ELSEWHERE_COACH.pro),
+                daily: formatPrice(ELSEWHERE_COACH.premium),
               })}
             </p>
 
@@ -578,90 +550,29 @@ export function PricingPage() {
           </div>
         </section>
 
-        <section id="compare" className="home-section pp-compare" aria-labelledby="pp-compare-title">
+        <section id="find" className="home-section pp-find" aria-labelledby="pp-find-title">
           <div className="landing-container">
             <header className="home-head home-head--center" data-reveal>
-              <h2 id="pp-compare-title" className="landing-display home-h2">
-                {t("pricing.comparison.title")}
+              <h2 id="pp-find-title" className="landing-display home-h2">
+                {t("pricing.finder.title")}
               </h2>
-              <p className="landing-lead">{t("pricing.comparison.description")}</p>
+              <p className="landing-lead">{t("pricing.finder.lead")}</p>
             </header>
-
-            <div data-reveal>
-              {/* K-128: a scrollable region keyboard users can focus and scroll. */}
-              <div
-                className="pricing-table-wrap"
-                role="region"
-                aria-label={t("pricing.comparison.title")}
-                tabIndex={0}
-              >
-                <table className="pricing-table">
-                  <thead>
-                    <tr>
-                      <th scope="col">{t("pricing.comparison.feature")}</th>
-                      <th scope="col">{t("pricing.plan.essential.name")}</th>
-                      <th scope="col" className="pricing-th-popular">
-                        {t("pricing.plan.pro.name")}
-                        <span className="pricing-th-badge">
-                          {t("pricing.comparison.popular")}
-                        </span>
-                      </th>
-                      <th scope="col">{t("pricing.plan.premium.name")}</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {PLAN_COMPARISON.map((row, rowIndex) => (
-                      <tr
-                        key={row.label}
-                        className={row.highlight ? "pricing-row--highlight" : undefined}
-                        data-row
-                      >
-                        <th scope="row">
-                          {t(`pricing.comparison.row.${rowIndex}.label`)}
-                        </th>
-                        <td>
-                          <FeatureValue
-                            value={
-                              typeof row.essential === "string"
-                                ? t(`pricing.comparison.row.${rowIndex}.essential`)
-                                : row.essential
-                            }
-                            includedLabel={t("pricing.included")}
-                            excludedLabel={t("pricing.not_included")}
-                          />
-                        </td>
-                        <td className="pricing-td-popular">
-                          <FeatureValue
-                            value={
-                              typeof row.pro === "string"
-                                ? t(`pricing.comparison.row.${rowIndex}.pro`)
-                                : row.pro
-                            }
-                            emphasize
-                            includedLabel={t("pricing.included")}
-                            excludedLabel={t("pricing.not_included")}
-                          />
-                        </td>
-                        <td>
-                          <FeatureValue
-                            value={
-                              typeof row.premium === "string"
-                                ? t(`pricing.comparison.row.${rowIndex}.premium`)
-                                : row.premium
-                            }
-                            emphasize
-                            includedLabel={t("pricing.included")}
-                            excludedLabel={t("pricing.not_included")}
-                          />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className="pp-region pp-region--center">{t("limit.week_rule")}</p>
-              <p className="pp-region pp-region--center">{t("pricing.depends_on_region")}</p>
-            </div>
+            <PlanFinder
+              interval={billingInterval}
+              showTrial={!hasPlan && session?.profile?.tier !== "trial"}
+              action={(plan) => (
+                <PlanCheckoutButton
+                  plan={plan}
+                  interval={billingInterval}
+                  hasPlan={hasPlan}
+                  onManagePlan={() => void openPortal()}
+                  className="landing-btn landing-btn--primary landing-btn--lg w-full"
+                >
+                  {t("pricing.cta.get_plan", { plan: t(`pricing.plan.${plan.id}.name`) })}
+                </PlanCheckoutButton>
+              )}
+            />
           </div>
         </section>
 

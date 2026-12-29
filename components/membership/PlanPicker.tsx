@@ -5,17 +5,11 @@ import { useLang } from "@/lib/lang-context";
 import { formatCurrency, formatNumber } from "@/lib/i18n/format";
 import {
   getYearlyTotal,
+  PLAN_LIMITS,
   PRICING_PLANS,
   type BillingInterval,
   type PlanId,
 } from "@/lib/marketing/pricing-plans";
-
-/** Allowances per plan, as in the tier_limits table. */
-const LIMITS: Record<PlanId, { tokens: number; maya: number; leo: number }> = {
-  essential: { tokens: 10_000_000, maya: 2, leo: 1 },
-  pro: { tokens: 25_000_000, maya: 3, leo: 2 },
-  premium: { tokens: 40_000_000, maya: 5, leo: 3 },
-};
 
 export function planPrice(planId: PlanId, interval: BillingInterval): number {
   const plan = PRICING_PLANS.find((p) => p.id === planId)!;
@@ -38,13 +32,13 @@ export function PlanPicker({
     <ul className="mb-plans">
       {PRICING_PLANS.map((plan) => {
         const isCurrent = plan.id === current;
-        const limits = LIMITS[plan.id];
+        const limits = PLAN_LIMITS[plan.id];
         const perks = [
           t("limit.tokens_month", {
             count: formatNumber(limits.tokens, lang, { notation: "compact", maximumFractionDigits: 1 }),
           }),
-          `${t("usage.maya_photo")}: ${formatNumber(limits.maya, lang)}`,
-          `${t("usage.leo_photo")}: ${formatNumber(limits.leo, lang)}`,
+          `${t("usage.maya_photo")}: ${formatNumber(limits.meals, lang)}`,
+          `${t("usage.leo_photo")}: ${formatNumber(limits.body, lang)}`,
         ];
         return (
           <li key={plan.id} className="mb-plan" data-current={isCurrent || undefined}>

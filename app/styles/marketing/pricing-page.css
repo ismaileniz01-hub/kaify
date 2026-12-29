@@ -685,46 +685,6 @@
     font-size: 0.9rem;
   }
 
-  /* All three plans fit beside the feature names. */
-  .pp .pricing-table {
-    min-width: 0;
-    font-size: 0.78rem;
-  }
-
-  .pp .pricing-table thead th {
-    padding: 0.9rem 0.35rem;
-    font-size: 0.85rem;
-  }
-
-  .pp .pricing-table thead th:first-child,
-  .pp .pricing-table tbody th {
-    width: 36%;
-    padding-inline: 0.75rem 0.4rem;
-  }
-
-  .pp .pricing-table tbody th {
-    padding-block: 0.75rem;
-    font-size: 0.78rem;
-  }
-
-  .pp .pricing-table tbody td {
-    padding: 0.75rem 0.3rem;
-  }
-
-  .pp-value {
-    font-size: 0.74rem;
-  }
-
-  .pp .pricing-check,
-  .pp .pricing-dash {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
-
-  .pp .pricing-th-badge {
-    font-size: 0.55rem;
-  }
-
   .pp .pp-hero-title {
     font-size: clamp(2.1rem, 1rem + 6.4vw, 3rem);
   }

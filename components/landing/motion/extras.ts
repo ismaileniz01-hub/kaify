@@ -81,7 +81,7 @@ function colorFlow(root: HTMLElement): Off {
     ["#faq", "#b48cff"],
     ["#pricing", "#ff8a3d"],
     ["#plans", "#ff8a3d"],
-    ["#compare", "#5aa9ff"],
+    ["#find", "#5aa9ff"],
     ["#pricing-final", "#ffc861"],
   ];
   let inCoaches = false;

@@ -16,13 +16,14 @@ import {
 import { useLang } from "@/lib/lang-context";
 import {
   ELSEWHERE_PRICE,
-  ELSEWHERE_TOTAL,
   PRICING_PLANS,
   formatPrice,
   getDailyPrice,
+  getElsewhereTotal,
   getMonthlySaving,
   getYearlyTotal,
 } from "@/lib/marketing/pricing-plans";
+import { AboutChart } from "./AboutChart";
 import { SplitWords } from "./SplitWords";
 
 const PILLARS = [
@@ -52,18 +53,22 @@ export function LandingAbout() {
   return (
     <section id="about" className="home-section home-about" aria-labelledby="home-about-title">
       <div className="landing-container">
-        <header className="home-head" data-reveal>
-          <p className="landing-label">{t("landing.about.eyebrow")}</p>
-          <h2 id="home-about-title" className="landing-display home-h2">
-            {t("landing.about.title_line1")}{" "}
-            <span className="home-h2-soft">{t("landing.about.title_accent")}</span>{" "}
-            {t("landing.about.title_line3")}
-          </h2>
-        </header>
+        <div className="home-about-intro">
+          <header className="home-head" data-reveal>
+            <p className="landing-label">{t("landing.about.eyebrow")}</p>
+            <h2 id="home-about-title" className="landing-display home-h2">
+              {t("landing.about.title_line1")}{" "}
+              <span className="home-h2-soft">{t("landing.about.title_accent")}</span>{" "}
+              {t("landing.about.title_line3")}
+            </h2>
+          </header>
 
-        <p className="home-statement" data-words>
-          <SplitWords text={t("landing.about.description")} />
-        </p>
+          <AboutChart />
+
+          <p className="home-statement" data-words>
+            <SplitWords text={t("landing.about.description")} />
+          </p>
+        </div>
 
         <ul className="home-pillars">
           {PILLARS.map((pillar) => (
@@ -109,7 +114,7 @@ export function LandingAbout() {
               <li className="home-receipt-total">
                 <span className="home-receipt-label">{t("landing.value.total")}</span>
                 <span className="home-receipt-dots" aria-hidden />
-                <strong>{formatPrice(ELSEWHERE_TOTAL)}</strong>
+                <strong>{formatPrice(getElsewhereTotal(plan))}</strong>
               </li>
             </ul>
             <p className="home-value-note">{t("landing.value.source")}</p>
