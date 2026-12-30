@@ -321,7 +321,7 @@ export function CheckoutPage() {
               >
                 {submitting ? <span className={styles.spinner} aria-hidden /> : <Lock className="h-4 w-4" />}
                 {ctaLabel}
-                {!submitting ? <ArrowRight className={`${styles.ctaArrow} h-4 w-4`} /> : null}
+                {!submitting ? <ArrowRight className={`${styles.ctaArrow} h-4 w-4 rtl:rotate-180`} /> : null}
               </button>
 
               {error ? (

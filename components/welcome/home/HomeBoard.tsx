@@ -553,7 +553,7 @@ export function WeekCard({ days, todayIso }: { days: CalorieDayDTO[]; todayIso: 
         aside={
           <Link href="/analytics" className="hb-head__link" onClick={tapFeedback}>
             {t("home.v2.details")}
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+            <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
           </Link>
         }
       />
@@ -795,7 +795,7 @@ export function BodyCard({
         tint="var(--coach-leo)"
         aside={
           <Link href="/analytics" className="hb-head__link" onClick={tapFeedback} aria-label={t("home.v2.details")}>
-            <ChevronRight className="h-3.5 w-3.5" aria-hidden />
+            <ChevronRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
           </Link>
         }
       />
@@ -837,7 +837,7 @@ export function CoachCard({ text }: { text: string }) {
       <p className="hb-coach__text">{text}</p>
       <Link href="/chat/maya" className="hb-coach__cta ink-press" onClick={tapFeedback}>
         {t("home.v2.message")}
-        <ChevronRight className="h-4 w-4" aria-hidden />
+        <ChevronRight className="h-4 w-4 rtl:rotate-180" aria-hidden />
       </Link>
     </section>
   );

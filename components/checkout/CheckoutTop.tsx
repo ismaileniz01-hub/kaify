@@ -18,7 +18,7 @@ export function CheckoutHeader() {
         href="/pricing"
         className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 text-xs font-medium text-zinc-300 transition hover:border-purple-400/40 hover:text-white"
       >
-        <ArrowLeft className="h-3.5 w-3.5" />
+        <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
         {t("checkout.back")}
       </Link>
     </header>

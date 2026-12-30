@@ -563,7 +563,7 @@ export function OnboardingProfileForm({
         className="landing-btn landing-btn--primary mt-1 flex w-full items-center justify-center gap-2 disabled:opacity-40"
       >
         {submitting ? t("onboarding.submitting") : (submitLabel ?? t("onboarding.submit"))}
-        <ArrowRight className="h-4 w-4" />
+        <ArrowRight className="h-4 w-4 rtl:rotate-180" />
       </button>
     </div>
   );

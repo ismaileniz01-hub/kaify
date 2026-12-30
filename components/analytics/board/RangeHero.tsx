@@ -343,7 +343,7 @@ export function GoalInsight({ score, onOpen }: { score: WeeklyFitnessScoreDTO | 
           {t("analytics.weekly_score.body_scans", { count: score.bodyScansCount })}
         </span>
       </span>
-      {onOpen ? <ChevronRight className="h-4 w-4 shrink-0 text-[var(--fg-3)]" aria-hidden /> : null}
+      {onOpen ? <ChevronRight className="h-4 w-4 shrink-0 rtl:rotate-180 text-[var(--fg-3)]" aria-hidden /> : null}
     </>
   );
   return onOpen ? (

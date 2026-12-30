@@ -260,7 +260,7 @@ export function WorkoutPlanCard() {
                 </span>
                 <span className="lb-tpl__cta">
                   {t("workout.apply")}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
                 </span>
               </button>
             );
