@@ -92,7 +92,10 @@ function CountryRow({
         <FlagImage flagCode={flagCode} size={48} />
       </span>
       <span className="home-rank-text">
-        <span className="home-rank-name">{getCountryName(flagCode, lang)}</span>
+        {/* The server knows country names that some browsers do not. */}
+        <span className="home-rank-name" suppressHydrationWarning>
+          {getCountryName(flagCode, lang)}
+        </span>
         <span className="home-rank-bar" aria-hidden>
           <span style={{ "--share": share } as CSSProperties} />
         </span>

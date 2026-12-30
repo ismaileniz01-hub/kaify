@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Download, Flame, Share2, X } from "lucide-react";
 import { toPng } from "html-to-image";
 import { KAI_LEVEL_AVATARS, type KaiLevel } from "@/lib/kai-level";
+import { formatDate } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { MotionDialog } from "@/components/ui/MotionDialog";
 import {
@@ -134,13 +135,10 @@ export function StreakCard({
   const best = Math.max(longestStreak, streak);
   const goalText = goalPercent == null ? "–" : String(Math.round(goalPercent));
   const unit = t("streak.days");
-  const date = useMemo(() => {
-    try {
-      return new Date().toLocaleDateString(lang, { day: "numeric", month: "short", year: "numeric" });
-    } catch {
-      return new Date().toISOString().slice(0, 10);
-    }
-  }, [lang]);
+  const date = useMemo(
+    () => formatDate(new Date(), lang, { day: "numeric", month: "short", year: "numeric" }),
+    [lang],
+  );
 
   // The export clones the card, and a cloned animation starts over from its
   // first frame; capturing switches them off so the PNG shows the end state.

@@ -7,7 +7,8 @@ import { Figure } from "@/components/app-ui/Figure";
 import { Ring } from "@/components/app-ui/Ring";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { FormText } from "@/lib/form-coach/load-text";
-import { useLang } from "@/lib/lang-context";
+import { localeFor } from "@/lib/i18n/format";
+import { useLang, type LangCode } from "@/lib/lang-context";
 import { weightIn, weightUnit } from "@/lib/units";
 import { clock, doneOf, type RunExercise, type RunSummary, type WorkoutRun } from "@/lib/training/workout-run";
 
@@ -19,7 +20,7 @@ type Props = {
   text: FormText;
   send: SendState;
   nameOf: (exercise: RunExercise) => string;
-  lang: string;
+  lang: LangCode;
   onRetry: () => void;
 };
 
@@ -40,7 +41,7 @@ export function WorkoutResult({ run, summary, text, send, nameOf, lang, onRetry 
   }, [isComplete]);
 
   const at = (i: number) => ({ "--i": i }) as CSSProperties;
-  const inMinutes = new Intl.NumberFormat(lang, { style: "unit", unit: "minute", maximumFractionDigits: 0 });
+  const inMinutes = new Intl.NumberFormat(localeFor(lang), { style: "unit", unit: "minute", maximumFractionDigits: 0 });
   const clean: [string, string] = ["#2dd4a7", "#3ddc97"];
   const figures: Array<[label: string, value: number, format: (n: number) => string, unit?: string]> = [
     ...(summary.reps > 0 ? [[ui.reps, summary.reps, whole] as [string, number, typeof whole]] : []),

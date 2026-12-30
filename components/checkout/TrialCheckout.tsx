@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Lock } from "lucide-react";
+import { formatCurrency } from "@/lib/i18n/format";
 import { useLang } from "@/lib/lang-context";
 import { ApiClientError } from "@/lib/api/client";
 import { fetchWebCheckoutProfile } from "@/lib/billing/web-checkout-profile";
@@ -28,7 +29,7 @@ export function TrialCheckout() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const price = new Intl.NumberFormat(lang, { style: "currency", currency: "USD" }).format(TRIAL_PRICE_USD);
+  const price = formatCurrency(TRIAL_PRICE_USD, lang);
 
   useEffect(() => {
     let cancelled = false;

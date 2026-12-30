@@ -11,6 +11,7 @@ import {
   type ReactNode,
 } from "react";
 import en from "@/lib/lang/en.json";
+import { registerCountryNames } from "@/lib/i18n/own-countries";
 import { LOCALE_PICKER_OPTIONS, type LocalePickerOption } from "@/lib/i18n/locale-picker";
 import type { LangCode } from "@/lib/lang-context-types";
 import { detectLangFromNavigator } from "@/lib/i18n/detect-lang";
@@ -109,6 +110,17 @@ export function hasStoredLangPreference(): boolean {
   return localStorage.getItem(STORAGE_KEY) != null;
 }
 
+/** The texts of a language that the browser has no country names for, together with those names. */
+async function withCountries(
+  code: string,
+  texts: Promise<{ default: LangDict }>,
+  countries: Promise<{ default: Record<string, string> }>,
+): Promise<{ default: LangDict }> {
+  const names = await countries.catch(() => null);
+  if (names) registerCountryNames(code, names.default);
+  return texts;
+}
+
 /** Dil JSON'larını dinamik import et */
 const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   tr: () => import("@/lib/lang/tr.json"),
@@ -140,12 +152,12 @@ const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   hr: () => import("@/lib/lang/hr.json"),
   bg: () => import("@/lib/lang/bg.json"),
   sr: () => import("@/lib/lang/sr.json"),
-  is: () => import("@/lib/lang/is.json"),
-  mt: () => import("@/lib/lang/mt.json"),
+  is: () => withCountries("is", import("@/lib/lang/is.json"), import("@/lib/i18n/countries/is.json")),
+  mt: () => withCountries("mt", import("@/lib/lang/mt.json"), import("@/lib/i18n/countries/mt.json")),
   sq: () => import("@/lib/lang/sq.json"),
   bs: () => import("@/lib/lang/bs.json"),
-  mk: () => import("@/lib/lang/mk.json"),
-  be: () => import("@/lib/lang/be.json"),
+  mk: () => withCountries("mk", import("@/lib/lang/mk.json"), import("@/lib/i18n/countries/mk.json")),
+  be: () => withCountries("be", import("@/lib/lang/be.json"), import("@/lib/i18n/countries/be.json")),
   lb: () => import("@/lib/lang/lb.json"),
   kk: () => import("@/lib/lang/kk.json"),
   uz: () => import("@/lib/lang/uz.json"),
@@ -155,7 +167,7 @@ const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   ur: () => import("@/lib/lang/ur.json"),
   az: () => import("@/lib/lang/az.json"),
   af: () => import("@/lib/lang/af.json"),
-  yo: () => import("@/lib/lang/yo.json"),
+  yo: () => withCountries("yo", import("@/lib/lang/yo.json"), import("@/lib/i18n/countries/yo.json")),
   hi: () => import("@/lib/lang/hi.json"),
   "zh-CN": () => import("@/lib/lang/zh-CN.json"),
   ja: () => import("@/lib/lang/ja.json"),

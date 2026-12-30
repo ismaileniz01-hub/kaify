@@ -117,8 +117,10 @@ export function SignupAboutStep({
   countryCode,
   setCountryCode,
 }: SignupStepProps) {
-  const { lang } = useLang();
-  const countries = useMemo(() => countryOptions(lang), [lang]);
+  const { lang, textsReady } = useLang();
+  // Some languages bring their country names together with their texts.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const countries = useMemo(() => countryOptions(lang), [lang, textsReady]);
   return (
     <div className="flex flex-col gap-4">
       <div className="signup-wizard-input-wrap">

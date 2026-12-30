@@ -10,13 +10,13 @@ import { EmptyState } from "@/components/EmptyState";
 import { type ContactId } from "@/lib/contacts";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useKai } from "@/lib/kai-context";
-import { useLang } from "@/lib/lang-context";
+import { useLang, type LangCode } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { apiGet, ApiClientError } from "@/lib/api/client";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { errorToMessage } from "@/lib/i18n/api-error";
-import { formatInboxTime } from "@/lib/i18n/format";
+import { formatDate, formatInboxTime } from "@/lib/i18n/format";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
 import { CONTACTS } from "@/lib/contacts";
 import { AppHeader } from "@/components/navigation/AppHeader";
@@ -35,13 +35,8 @@ const COACHES_WITHOUT_PREVIEW: InboxCoachDTO[] = Object.values(CONTACTS).map((co
   unreadCount: 0,
 }));
 
-function todayLabel(lang: string): string {
-  const options = { weekday: "short", day: "numeric", month: "short" } as const;
-  try {
-    return new Intl.DateTimeFormat(lang, options).format(new Date());
-  } catch {
-    return new Intl.DateTimeFormat("en", options).format(new Date());
-  }
+function todayLabel(lang: LangCode): string {
+  return formatDate(new Date(), lang, { weekday: "short", day: "numeric", month: "short" });
 }
 
 export default function MessagesPage() {

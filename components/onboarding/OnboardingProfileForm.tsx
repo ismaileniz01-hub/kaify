@@ -47,8 +47,10 @@ export function OnboardingProfileForm({
   onSubmitData,
   onSuccess,
 }: Props) {
-  const { lang, t } = useLang();
-  const countries = useMemo(() => countryOptions(lang), [lang]);
+  const { lang, t, textsReady } = useLang();
+  // Some languages bring their country names together with their texts.
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const countries = useMemo(() => countryOptions(lang), [lang, textsReady]);
   const idPrefix = useId();
   const errorId = `${idPrefix}-error`;
   const hintId = `${idPrefix}-hint`;

@@ -1,13 +1,19 @@
 import type { LangCode } from "@/lib/lang-context-types";
+import { ownDate } from "@/lib/i18n/own-dates";
 
 export type LocaleTranslator = (
   key: string,
   params?: Record<string, string | number>,
 ) => string;
 
+/** Chrome does not know these languages; the neighbour writes numbers the same way. */
+const NUMBERS_LIKE: Partial<Record<LangCode, string>> = { be: "uk", is: "da", mk: "sr", mt: "en", yo: "en" };
+/** ... and times: 24 hours with a colon. */
+const TIMES_LIKE: Partial<Record<LangCode, string>> = { be: "uk", is: "sv", mk: "sr", mt: "en-GB", yo: "en-GB" };
+
+/** The locale to give to Intl for numbers. Dates go through formatDate. */
 export function localeFor(lang: LangCode): string {
-  if (lang === "zh-CN") return "zh-CN";
-  return lang;
+  return NUMBERS_LIKE[lang] ?? lang;
 }
 
 export function formatNumber(
@@ -36,7 +42,8 @@ export function formatDate(
   lang: LangCode,
   options?: Intl.DateTimeFormatOptions,
 ): string {
-  return new Date(value).toLocaleDateString(localeFor(lang), options);
+  const date = new Date(value);
+  return ownDate(date, lang, options) ?? date.toLocaleDateString(TIMES_LIKE[lang] ?? lang, options);
 }
 
 /** Dates like "8. 1. 2027." already end a sentence; keep one full stop. */
@@ -52,7 +59,7 @@ export function formatTime(
     minute: "2-digit",
   },
 ): string {
-  return new Date(value).toLocaleTimeString(localeFor(lang), options);
+  return new Date(value).toLocaleTimeString(TIMES_LIKE[lang] ?? lang, options);
 }
 
 export function formatDateTime(
@@ -60,7 +67,7 @@ export function formatDateTime(
   lang: LangCode,
   options?: Intl.DateTimeFormatOptions,
 ): string {
-  return new Date(value).toLocaleString(localeFor(lang), options);
+  return new Date(value).toLocaleString(TIMES_LIKE[lang] ?? lang, options);
 }
 
 export function formatInboxTime(
