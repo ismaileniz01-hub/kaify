@@ -683,5 +683,1661 @@
    "cue": "Zgjidh një peshë më të lehtë."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Gjunjëzohu mbi një dyshek dhe vendosi duart pak më gjerë se supet, me gishtat përpara.",
+    "Ec me duar përpara derisa koka, shpina, ijet dhe gjunjët të formojnë një vijë.",
+    "Shtrëngo barkun dhe vithet. Ijet mbeten të hapura, jo të shtyra prapa."
+   ],
+   "steps": [
+    "Përkul bërrylat dhe ule gjoksin mes duarve, me pjesën e sipërme të krahëve rreth 45-60 gradë larg trupit.",
+    "Ndalo kur gjoksi është disa centimetra nga dyshemeja.",
+    "Shtyje dyshemenë dhe ngrihu me gjoksin dhe ijet bashkë."
+   ],
+   "good": "Gjoksi afrohet shumë me dyshemenë dhe krahët drejtohen lart.",
+   "safety": "Mbështetu te pjesa e butë pak mbi kapakët e gjunjëve, jo te vetë kapakët.",
+   "easier": "Bëje në këmbë, me duart në mur ose në banak.",
+   "harder": "Zbrit për 3-4 sekonda, ose fillo me disa pompa të zakonshme."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Vendosi duart pak më gjerë se supet, me gishtat përpara.",
+    "Mbaji këmbët bashkë ose në gjerësinë e ijeve, mbi majat e gishtave.",
+    "Shtrëngo barkun dhe vithet që koka, shpina, ijet dhe thembrat të formojnë një vijë."
+   ],
+   "steps": [
+    "Përkul bërrylat dhe ule gjoksin mes duarve, me pjesën e sipërme të krahëve rreth 45-60 gradë larg trupit.",
+    "Ndalo kur gjoksi është disa centimetra nga dyshemeja.",
+    "Shtyje dyshemenë dhe ngrihu si një e tërë, pa i drejtuar bërrylat me forcë."
+   ],
+   "good": "Gjoksi afrohet shumë me dyshemenë dhe krahët drejtohen lart.",
+   "safety": "Bërrylat e drejtuar plotësisht anash u japin më shumë ngarkesë supeve.",
+   "easier": "Vendosi duart mbi një stol ose bëje në gjunjë.",
+   "harder": "Zbrit më ngadalë ose vendosi këmbët më lart."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Vendosi duart rreth një pëllëmbë më gjerë se supet, me gishtat përpara.",
+    "Mbaji këmbët bashkë ose në gjerësinë e ijeve, mbi majat e gishtave.",
+    "Shtrëngo barkun dhe vithet që koka, shpina, ijet dhe thembrat të formojnë një vijë."
+   ],
+   "steps": [
+    "Përkul bërrylat dhe ule gjoksin mes duarve, me pjesën e sipërme të krahëve rreth 45-60 gradë larg trupit.",
+    "Ndalo kur gjoksi është disa centimetra nga dyshemeja.",
+    "Shtyje dyshemenë dhe ngrihu si një e tërë, pa i drejtuar bërrylat me forcë."
+   ],
+   "good": "Gjoksi afrohet shumë me dyshemenë dhe krahët drejtohen lart.",
+   "safety": "Bërrylat e drejtuar plotësisht anash u japin më shumë ngarkesë supeve.",
+   "easier": "Vendosi duart mbi një stol ose bëje në gjunjë.",
+   "harder": "Zbrit më ngadalë ose vendosi këmbët më lart."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Vendosi duart nën mesin e gjoksit, me gishtat e mëdhenj dhe gishtat tregues që preken.",
+    "Mbaje trupin drejt nga koka te thembrat.",
+    "Nëse të dhembin kyçet e duarve, largoji duart disa centimetra nga njëra-tjetra."
+   ],
+   "steps": [
+    "Zbrit me bërrylat afër trupit dhe të drejtuar prapa.",
+    "Ndalo kur gjoksi është afër duarve.",
+    "Shtyje dyshemenë dhe drejtoji krahët."
+   ],
+   "good": "Gjoksi afrohet te duart dhe krahët drejtohen lart.",
+   "safety": "Nëse të dhembin kyçet e duarve ose bërrylat, kalo te pompat me duart nën supe.",
+   "easier": "Bëje në gjunjë ose me duart mbi një stol.",
+   "harder": "Mbaje pozicionin e poshtëm për 1-2 sekonda."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Vendosi këmbët mbi diçka të qëndrueshme që nuk rrëshqet, në fillim 20-40 cm të lartë.",
+    "Vendosi duart pak më gjerë se supet.",
+    "Shtrëngo barkun dhe vithet dhe mbaje qafën të gjatë."
+   ],
+   "steps": [
+    "Zbrit me pjesën e sipërme të krahëve rreth 45 gradë larg trupit.",
+    "Ndalo kur gjoksi është afër dyshemesë. I pari shkon gjoksi, jo fytyra.",
+    "Mbaje trupin drejt dhe shtyhu lart."
+   ],
+   "good": "Poshtë gjoksi është afër dyshemesë, lart krahët janë drejt.",
+   "safety": "Sa më lart këmbët, aq më shumë ngarkesë te supet. Ndalo nëse të merren mendtë.",
+   "easier": "Bëj pompa në dysheme të sheshtë.",
+   "harder": "Vendosi këmbët edhe më lart ose mbaj një çantë shpine me peshë."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Vendosi duart rreth dy herë më gjerë se supet.",
+    "Ktheji gishtat pak nga jashtë.",
+    "Fillo me këmbët shumë të hapura dhe afroji kur ekuilibri të përmirësohet."
+   ],
+   "steps": [
+    "Kaloje peshën mbi njërën dorë dhe përkul atë bërryl për të zbritur.",
+    "Mbaje krahun tjetër drejt; ai vetëm të mbështet.",
+    "Shtyhu prapë në mes, pastaj ndërro anën."
+   ],
+   "good": "Gjoksi afrohet te dora që punon, ndërsa krahu tjetër mbetet drejt.",
+   "safety": "Mbaje pjesën e sipërme të krahut që punon më pak se 80 gradë larg trupit për të mbrojtur supin.",
+   "easier": "Mësoji mirë më parë pompat e gjera ose vendosi duart mbi një stol.",
+   "harder": "Mbështetu vetëm me majat e gishtave të krahut të drejtë."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Shtrihu në shpinë, me gjunjët e përkulur dhe shputat në dysheme.",
+    "Afroji ganterat pranë gjoksit me ndihmën e kofshëve.",
+    "Tërhiqi shpatullat prapa dhe poshtë."
+   ],
+   "steps": [
+    "Shtyji ganterat lart mbi gjoks.",
+    "Uli me pjesën e sipërme të krahëve rreth 45 gradë larg trupit.",
+    "Lëre pjesën e pasme të krahëve të prekë lehtë dyshemenë, prit gjysmë sekonde dhe shtyj përsëri."
+   ],
+   "good": "Poshtë pjesa e sipërme e krahëve prek dyshemenë, lart krahët janë drejt.",
+   "safety": "Mos e godit dyshemenë me bërryla. Pas serisë, silli ganterat te gjoksi dhe kthehu në brinjë për t'u ngritur.",
+   "easier": "Përdor një peshë më të lehtë ose shtyj me një krah në çdo herë.",
+   "harder": "Ndalo 2 sekonda poshtë."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Nga pozicioni i pompës, ec me këmbë drejt duarve dhe ngriji ijet sa më lart të mundesh.",
+    "Vendosi duart pak më gjerë se supet.",
+    "Vendose peshën te duart. Përkuli pak gjunjët nëse pjesa e pasme e këmbëve është e tendosur."
+   ],
+   "steps": [
+    "Përkul bërrylat dhe ule kokën te një pikë pak përpara duarve.",
+    "Ndalo kur koka është afër dyshemesë.",
+    "Shtyje dyshemenë dhe ktheji ijet lart."
+   ],
+   "good": "Koka është disa centimetra nga dyshemeja, dhe ijet mbeten lart gjatë gjithë kohës.",
+   "safety": "Mos e mbështet peshën te qafa. Shmangi pozicionet me kokën poshtë nëse ke glaukomë ose tension të lartë të pakontrolluar.",
+   "easier": "Vendosi duart mbi një stol ose largoji këmbët.",
+   "harder": "Vendosi këmbët mbi një karrige."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Shtrihu përmbys me shputat te muri.",
+    "Vendosi duart pranë supeve.",
+    "Lër hapësirë të lirë përpara dhe në të dy anët."
+   ],
+   "steps": [
+    "Ngrihu në pozicionin e pompës, pastaj vendos njërën këmbë te muri.",
+    "Bëj hapa të vegjël: këmbët ngjiten ndërsa duart afrohen te muri.",
+    "Ndalo aty ku ende mund ta mbash shpinën drejt, pastaj zbrit me të njëjtët hapa të vegjël."
+   ],
+   "good": "Pika më e lartë që arrin pa e humbur kontrollin.",
+   "safety": "Ky është ushtrim me kokën poshtë. Mos e bëj nëse ke tension të pakontrolluar, glaukomë, marrje mendsh ose dhimbje supi.",
+   "easier": "Ndalo kur trupi është në kënd 45 gradë.",
+   "harder": "Afrohu derisa gjoksi të jetë 5-10 cm nga muri dhe qëndro."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Vendosi parakrahët në dysheme, me bërrylat në gjerësinë e supeve.",
+    "Ngriji ijet që trupi të formojë një V të përmbysur.",
+    "Lëshoje qafën."
+   ],
+   "steps": [
+    "Lëvize trupin përpara derisa supet t'i kalojnë bërrylat.",
+    "Ndalo kur mjekra është afër duarve.",
+    "Shtypi parakrahët në dysheme dhe ktheji ijet prapa dhe lart."
+   ],
+   "good": "Përpara supet i kalojnë bërrylat; prapa trupi është i zgjatur.",
+   "safety": "Nëse të dhembin supet, shko më pak përpara.",
+   "easier": "Bëj rrëshqitje të shkurtra përpara dhe prapa në plank mbi parakrahë.",
+   "harder": "Afroji këmbët te duart."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Qëndro drejt me gjunjët pak të përkulur.",
+    "Mbaji ganterat pranë kofshëve, me bërrylat pak të përkulur.",
+    "Shtrëngo barkun dhe mbaji supet larg veshëve."
+   ],
+   "steps": [
+    "Ngriji krahët anash, por rreth 30 gradë përpara trupit.",
+    "Drejtoje lëvizjen me bërryla; duart mbeten në një lartësi me ta ose pak më poshtë.",
+    "Ndalo në lartësinë e supeve dhe uli ngadalë."
+   ],
+   "good": "Lart krahët janë pothuajse paralel me dyshemenë.",
+   "safety": "Mos i kthe gishtat e mëdhenj drejt dyshemesë lart. Nëse dhemb, ndalo më poshtë.",
+   "easier": "Përdor një krah dhe mbahu diku me dorën tjetër.",
+   "harder": "Ndalo 1 sekondë lart."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Qëndro drejt me këmbët në gjerësinë e ijeve.",
+    "Mbaji ganterat përpara kofshëve.",
+    "Shtrëngo barkun dhe përkuli pak bërrylat."
+   ],
+   "steps": [
+    "Ngri njërin krah përpara sikur do të prekësh murin përballë.",
+    "Ndalo shkurt në lartësinë e supeve.",
+    "Ule ngadalë, pastaj ndërro krahun."
+   ],
+   "good": "Lart krahu është paralel me dyshemenë.",
+   "safety": "Nëse ndien shtypje në sup, ktheje pëllëmbën nga brenda dhe ndalo më poshtë.",
+   "easier": "Përkule bërrylin edhe pak ose përdor një peshë më të lehtë.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "home.superman": {
+   "setup": [
+    "Shtrihu përmbys me krahët e shtrirë përpara, pëllëmbët përballë njëra-tjetrës.",
+    "Mbaje ballin afër dyshemesë dhe qafën të gjatë.",
+    "Shtrëngoje pak barkun."
+   ],
+   "steps": [
+    "Ngriji krahët dhe këmbët disa centimetra njëkohësisht.",
+    "Shtrëngo vithet dhe qëndro 1-3 sekonda.",
+    "Uli ngadalë."
+   ],
+   "good": "Gjoksi i sipërm dhe kofshët shkëputen pak nga dyshemeja. Lartësia nuk është qëllimi.",
+   "safety": "Ndalo nëse dhimbja e shpinës shtohet. Mos u shtri përmbys gjatë shtatzënisë.",
+   "easier": "Mbaji krahët pranë trupit ose ngri një krah dhe këmbën e kundërt.",
+   "harder": "Në fillim mbaji krahët anash, më vonë të shtrirë përpara."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Shtrihu përmbys me ballin afër dyshemesë.",
+    "Shtriji krahët përpara.",
+    "Tërhiqi shpatullat butësisht prapa dhe poshtë."
+   ],
+   "steps": [
+    "Ngriji duart disa centimetra nga dyshemeja.",
+    "Mbaji krahët drejt dhe vizato një hark të gjerë derisa duart të arrijnë te ijet.",
+    "Kthehu nga e njëjta rrugë pa e prekur dyshemenë."
+   ],
+   "good": "Në një skaj duart janë përpara kokës, në skajin tjetër pranë ijeve.",
+   "safety": "Nëse supi të ngec, bëje harkun më të vogël.",
+   "easier": "Mbështete ballin mbi një peshqir dhe preke dyshemenë pas çdo gjysmë harku.",
+   "harder": "Mbaj një shishe të vogël uji në secilën dorë."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kontrollo që korniza e derës të jetë e fortë dhe e thatë.",
+    "Kapi të dy anët e kornizës në lartësinë e gjoksit dhe vendosi këmbët afër saj.",
+    "Përkulu prapa derisa krahët të jenë drejt, me trupin në një vijë."
+   ],
+   "steps": [
+    "Së pari bashkoji shpatullat.",
+    "Tërhiqi bërrylat prapa dhe afroje gjoksin te korniza.",
+    "Ndalo një sekondë, pastaj përkulu prapa ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Gjoksi afrohet te korniza; prapa krahët janë drejt.",
+   "safety": "Mos përdor kornizë të lirshme, derë xhami ose dysheme të rrëshqitshme.",
+   "easier": "Qëndro më drejt.",
+   "harder": "Çoji këmbët përpara ose tërhiq me një krah."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Vendos një shufër në lartësinë e belit dhe kontrollo që të mos lëvizë.",
+    "Shtrihu nën të dhe kape pak më gjerë se supet.",
+    "Vendosi thembrat në dysheme, shtrëngo vithet dhe drejtoje trupin."
+   ],
+   "steps": [
+    "Fillo duke i tërhequr shpatullat prapa.",
+    "Tërhiqe gjoksin e poshtëm te shufra, me pjesën e sipërme të krahëve rreth 45 gradë larg trupit.",
+    "Ndalo shkurt lart, pastaj zbrit derisa krahët të jenë drejt."
+   ],
+   "good": "Gjoksi e prek shufrën ose i afrohet shumë.",
+   "safety": "Nëse përdor tavolinë në shtëpi, sigurohu që të mos përmbyset.",
+   "easier": "Vendose shufrën më lart ose përkuli gjunjët.",
+   "harder": "Vendosi këmbët mbi një stol."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Shtrihu përmbys me krahët e shtrirë përpara.",
+    "Tërhiqe pak barkun brenda.",
+    "Mbaje ballin afër dyshemesë."
+   ],
+   "steps": [
+    "Ngrije gjoksin disa centimetra.",
+    "Lëvizi krahët anash dhe poshtë deri te ijet.",
+    "Përkuli bërrylat, mbaji duart afër trupit dhe shtriji përsëri përpara."
+   ],
+   "good": "Përpara krahët janë plotësisht të shtrirë, prapa arrijnë te ijet.",
+   "safety": "Nëse të dhembin supet ose shpina, lëre gjoksin në dysheme.",
+   "easier": "Lëviz një krah në çdo herë.",
+   "harder": "Mbaje çdo pozicion fundor për 2 sekonda."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Vendosi këmbët rreth gjerësisë së supeve, me majat pak nga jashtë.",
+    "Shtriji krahët përpara për ekuilibër.",
+    "Shtrëngo barkun dhe shiko përpara."
+   ],
+   "steps": [
+    "Përkuli ijet dhe gjunjët bashkë dhe ulu mes këmbëve. Gjunjët ndjekin drejtimin e majave të këmbëve.",
+    "Zbrit për aq kohë sa thembrat mbeten në dysheme dhe shpina mbetet e drejtë.",
+    "Shtyje dyshemenë me gjithë shputën. Gjoksi dhe ijet ngrihen bashkë."
+   ],
+   "good": "Kofshët janë pothuajse paralel me dyshemenë, ose aq thellë sa mundesh pa i ngritur thembrat dhe pa e përkulur shpinën e poshtme.",
+   "safety": "Nëse të dhembin gjunjët, zbrit më pak dhe lëviz më ngadalë.",
+   "easier": "Ulu në një karrige dhe ngrihu përsëri.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Mbështete shpinën te muri, me këmbët rreth gjysmë metri përpara tij.",
+    "Vendosi këmbët në gjerësinë e ijeve.",
+    "Mbaji shpinën dhe kokën te muri."
+   ],
+   "steps": [
+    "Rrëshqit poshtë përgjatë murit.",
+    "Ndalo kur gjunjët janë rreth 90 gradë, pikërisht mbi kyçet e këmbëve.",
+    "Mbaji thembrat poshtë dhe duart larg kofshëve, dhe qëndro."
+   ],
+   "good": "Kofshët janë paralel me dyshemenë. Fillo me 20-30 sekonda.",
+   "safety": "Mbajtja e frymës e rrit tensionin, prandaj vazhdo të marrësh frymë. Nëse të dhembin gjunjët, qëndro më lart.",
+   "easier": "Mbaj një pozicion më të lartë, me gjunjët në 110-120 gradë.",
+   "harder": "Qëndro më gjatë ose vendos një peshë mbi kofshë."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Qëndro me këmbët mes gjerësisë së ijeve dhe të supeve.",
+    "Vish atlete dhe zgjidh një dysheme që nuk rrëshqet.",
+    "Mbaje gjoksin lart dhe barkun të shtrënguar."
+   ],
+   "steps": [
+    "Shtyji ijet prapa dhe zbrit në gjysmë uljeje ose pak më thellë.",
+    "Kërce duke i drejtuar ijet, gjunjët dhe kyçet e këmbëve bashkë.",
+    "Bjer butë mbi mesin e shputave, përkuli gjunjët dhe shtyji ijet prapa për ta zbutur rënien."
+   ],
+   "good": "Çdo rënie është e qetë dhe në ekuilibër, me të dy këmbët që prekin dyshemenë njëkohësisht.",
+   "safety": "Mbaroje serinë kur rëniet bëhen më të dobëta. Me dhimbje gjuri ose kyçi të këmbës, ose gjatë shtatzënisë, bëj ulje pa kërcyer.",
+   "easier": "Ngrihu shpejt pa kërcyer.",
+   "harder": "Kërce më lart, por vetëm sa kohë rëniet mbeten të pastra."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Qëndro me këmbët në gjerësinë e ijeve.",
+    "Mbaje gjoksin lart dhe ijet të drejtuara përpara.",
+    "Mbahu lehtë diku nëse ke nevojë."
+   ],
+   "steps": [
+    "Çoje njërën këmbë prapa dhe pak tërthor, pa i kthyer ijet.",
+    "Mbaje shumicën e peshës te këmba e përparme dhe zbrit drejt poshtë.",
+    "Shtyj me thembrën e përparme për t'u kthyer."
+   ],
+   "good": "Kofsha e përparme është pothuajse paralel me dyshemenë dhe gjuri i pasmë është afër saj.",
+   "safety": "Nëse të dhemb gjuri ose ija, një hap i zakonshëm prapa është zgjedhje më e mirë.",
+   "easier": "Kryqëzo më pak dhe zbrit më pak.",
+   "harder": "Mbaj gantera."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Qëndro me këmbët në gjerësinë e ijeve, me majat përpara.",
+    "Mbaje gjoksin lart.",
+    "Lër mjaft hapësirë anash."
+   ],
+   "steps": [
+    "Bëj një hap të gjerë në njërën anë.",
+    "Shtyji ijet prapa dhe përkule atë gju, ndërsa këmba tjetër mbetet drejt.",
+    "Shtyhu me këmbën që bëri hapin dhe kthehu në mes."
+   ],
+   "good": "Kërciri i këmbës që punon është pothuajse vertikal dhe të dyja thembrat janë në dysheme.",
+   "safety": "Nëse ndien tërheqje në anën e brendshme të kofshës, bëj hap më të vogël.",
+   "easier": "Zbrit më pak ose mbahu te një mbështetje.",
+   "harder": "Mbaj një peshë përpara gjoksit."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Shtrihu në shpinë me gjunjët e përkulur.",
+    "Vendosi këmbët në gjerësinë e ijeve, me thembrat afër vitheve.",
+    "Shtrëngoje pak barkun dhe afroje shpinën e poshtme te dyshemeja."
+   ],
+   "steps": [
+    "Shtyj me thembra dhe ngriji ijet.",
+    "Ndalo kur supet, ijet dhe gjunjët formojnë një vijë.",
+    "Shtrëngo vithet 1-2 sekonda dhe uli ngadalë."
+   ],
+   "good": "Supet, ijet dhe gjunjët janë në një vijë. Ngritja më lart vetëm e ngarkon shpinën e poshtme.",
+   "safety": "Nëse të kap ngërçi prapa kofshëve, afroji pak thembrat te vithet.",
+   "easier": "Bëje lëvizjen më të shkurtër.",
+   "harder": "Përdor një këmbë ose vendos një peshë mbi ije."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Ulu në buzë të një stoli të fortë që nuk rrëshqet, me duart pranë ijeve.",
+    "Përkuli gjunjët, vendosi shputat në dysheme dhe nxirri ijet pak përpara stolit.",
+    "Mbaji supet larg veshëve."
+   ],
+   "steps": [
+    "Përkuli bërrylat prapa dhe ule shpinën afër stolit.",
+    "Ndalo kur bërrylat janë më së shumti 90 gradë, para se të ndiesh tendosje në supe.",
+    "Shtyj poshtë me duar dhe drejtoji krahët."
+   ],
+   "good": "Bërrylat përkulen më së shumti deri në 90 gradë. Ndjesia e tendosjes në sup është kufiri.",
+   "safety": "Ky ushtrim e çon supin në fund të lëvizjes së tij. Mos e bëj nëse ke dhimbje supi ose nëse supi të ka dalë ndonjëherë nga vendi; pompat diamant janë zgjedhja më e sigurt.",
+   "easier": "Bëj pompa diamant në gjunjë.",
+   "harder": "Mos zbrit më thellë. Kalo te pompat diamant ose te paralelet."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Mbështete një karrige te muri që të mos rrëshqasë.",
+    "Vendosi duart në buzë të ndenjëses, në gjerësinë e supeve.",
+    "Çoji këmbët prapa dhe drejtoje trupin."
+   ],
+   "steps": [
+    "Zbrit me bërrylat afër trupit.",
+    "Ndalo kur gjoksi është afër karriges.",
+    "Shtyhu dhe drejtoji krahët."
+   ],
+   "good": "Gjoksi është shumë afër ndenjëses.",
+   "safety": "Mos përdor karrige me rrota, që paloset ose shumë të lehtë.",
+   "easier": "Përdor diçka më të lartë, si banak ose mur.",
+   "harder": "Përdor diçka më të ulët ose dyshemenë."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Qëndro drejt dhe mbaji ganterat pranë trupit.",
+    "Mbaji bërrylat pranë trupit.",
+    "Mbaji kyçet e duarve drejt dhe barkun të shtrënguar."
+   ],
+   "steps": [
+    "Mbaji bërrylat pa lëvizur dhe përkuli krahët për t'i ngritur ganterat, duke i kthyer pëllëmbët lart.",
+    "Shtrëngo shkurt kur parakrahët janë pothuajse vertikalë.",
+    "Uli ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Poshtë krahët janë drejt, lart ganterat janë përpara supeve.",
+   "safety": "Nëse të dhembin kyçet e duarve, mbaji pëllëmbët përballë njëra-tjetrës.",
+   "easier": "Bëje ulur ose me një krah në çdo herë.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Qëndro drejt me pëllëmbët nga trupi.",
+    "Mbaji bërrylat pranë trupit.",
+    "Mbaji supet poshtë dhe prapa."
+   ],
+   "steps": [
+    "Ngriji ganterat përpara supeve pa i kthyer pëllëmbët.",
+    "Ndalo shkurt.",
+    "Uli ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Poshtë krahët janë drejt, lart ganterat janë përpara supeve.",
+   "easier": "Përdor një krah në çdo herë.",
+   "harder": "Ndalo 1 sekondë lart."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Shtrihu në shpinë dhe shtype shpinën e poshtme në dysheme.",
+    "Ngriji gjunjët në 90 gradë.",
+    "Vendosi majat e gishtave pranë kokës pa e tërhequr."
+   ],
+   "steps": [
+    "Afroje njërin gju te gjoksi ndërsa këmba tjetër drejtohet.",
+    "Ktheje pjesën e sipërme të trupit dhe afroje supin e kundërt te gjuri.",
+    "Ndalo 1 sekondë dhe ndërro anën ngadalë."
+   ],
+   "good": "Shpatulla shkëputet nga dyshemeja dhe këmba tjetër është drejt.",
+   "safety": "Nëse shpina e poshtme shkëputet nga dyshemeja, drejtoje këmbën më lart.",
+   "easier": "Preke dyshemenë me majat e këmbës mes përsëritjeve.",
+   "harder": "Drejtoje këmbën më afër dyshemesë."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Shtrihu në shpinë me krahët pranë trupit.",
+    "Shtype shpinën e poshtme në dysheme.",
+    "Mbaji këmbët bashkë dhe përkuli pak gjunjët."
+   ],
+   "steps": [
+    "Ngriji këmbët derisa të drejtohen lart.",
+    "Uli ngadalë ndërsa shpina e poshtme mbetet në dysheme.",
+    "Ndalo para se shpina e poshtme të fillojë të ngrihet, pastaj ngriji këmbët përsëri."
+   ],
+   "good": "Pika më e ulët është pak para se të ngrihet shpina e poshtme. Këmbët nuk duhet ta prekin dyshemenë.",
+   "safety": "Me dhimbje shpine, bëje me gjunjët e përkulur.",
+   "easier": "Përkuli gjunjët në 90 gradë ose përdor një këmbë në çdo herë.",
+   "harder": "Uli më poshtë dhe ndalo 1 sekondë poshtë."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Shtrihu në shpinë dhe shtype shpinën e poshtme në dysheme.",
+    "Vendosi duart pranë trupit.",
+    "Ngriji të dyja këmbët 15-30 cm nga dyshemeja."
+   ],
+   "steps": [
+    "Mbaji këmbët drejt dhe bëj goditje të vogla, njëra këmbë pas tjetrës.",
+    "Mbaje shpinën e poshtme në dysheme gjatë çdo goditjeje.",
+    "Kur fillon të ngrihet, ngriji këmbët më lart ose mbaroje serinë."
+   ],
+   "good": "Puno me kohë ose me numër goditjesh. Seria mbaron kur ngrihet shpina e poshtme.",
+   "safety": "Me dhimbje shpine, mbaji këmbët më lart.",
+   "easier": "Përkuli gjunjët ose ngriji këmbët në 45 gradë.",
+   "harder": "Mbaji këmbët më afër dyshemesë."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Merr pozicionin e pompës, me supet mbi kyçet e duarve.",
+    "Shtrëngo barkun dhe mbaji ijet në një lartësi me supet.",
+    "Shtyje dyshemenë me duar."
+   ],
+   "steps": [
+    "Tërhiqe njërin gju drejt gjoksit.",
+    "Ndërro këmbët dhe afroje gjurin tjetër.",
+    "Shpejto vetëm sa kohë ijet qëndrojnë pa lëvizur."
+   ],
+   "good": "Gjuri vjen nën gjoks dhe ijet mbeten në të njëjtën lartësi.",
+   "safety": "Nëse të dhembin kyçet e duarve, vendosi duart mbi një stol.",
+   "easier": "Bëj hapa të ngadaltë ose vendosi duart më lart.",
+   "harder": "Tërhiqe gjurin drejt bërrylit të kundërt."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Merr pozicionin e pompës ose plank mbi parakrahë.",
+    "Mbaji supet mbi duar ose mbi bërryla.",
+    "Bashkoji këmbët dhe shtrëngo barkun dhe vithet."
+   ],
+   "steps": [
+    "Hapi këmbët me kërcim, pak më gjerë se supet.",
+    "Mbylli përsëri me një kërcim të butë.",
+    "Mbaji ijet dhe supet pa lëvizur."
+   ],
+   "good": "Këmbët hapen dhe mbyllen, ndërsa ijet nuk lëvizin.",
+   "safety": "Për ta shmangur goditjen e kërcimit, nxirri këmbët anash një nga një.",
+   "easier": "Bëj hap jashtë dhe brenda në vend që të kërcesh.",
+   "harder": "Bëje në plank mbi parakrahë."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Shtrihu në stol me sytë nën shufër dhe këmbët të qëndrueshme në dysheme.",
+    "Kape shufrën pak më gjerë se supet, me gishtat e mëdhenj rreth saj. Poshtë, parakrahët duhet të jenë vertikalë.",
+    "Tërhiqi shpatullat prapa dhe poshtë dhe mbaji ijet në stol."
+   ],
+   "steps": [
+    "Nxirre shufrën nga mbajtësja dhe mbaje mbi supe.",
+    "Ule te gjoksi i poshtëm, me pjesën e sipërme të krahëve rreth 45-70 gradë larg trupit.",
+    "Preke lehtë gjoksin dhe shtyj lart dhe pak prapa, pa e kërcyer shufrën."
+   ],
+   "good": "Shufra e prek lehtë gjoksin dhe lart krahët janë drejt.",
+   "safety": "Vendosi shufrat e sigurisë në lartësinë e gjoksit ose stërvitu me një partner. Nëse të dhembin supet, kape më ngushtë.",
+   "easier": "Përdor gantera ose makinën e shtytjes për gjoks.",
+   "harder": "Ndalo 1 sekondë mbi gjoks."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Ulu në fund të një stoli të sheshtë me ganterat mbi gjunjë.",
+    "Shtrihu prapa dhe përdori gjunjët për t'i ngritur ganterat.",
+    "Tërhiqi shpatullat prapa dhe poshtë dhe mbaji ijet në stol."
+   ],
+   "steps": [
+    "Shtyji ganterat lart mbi gjoks.",
+    "Uli pranë gjoksit, me pjesën e sipërme të krahëve rreth 45 gradë larg trupit dhe parakrahët vertikalë.",
+    "Ndalo kur ndien tendosje në gjoks, pastaj shtyj."
+   ],
+   "good": "Poshtë ganterat janë në lartësinë e gjoksit, lart krahët janë drejt.",
+   "safety": "Pas serisë, silli ganterat te gjunjët dhe ngrihu ulur. Mos i lësho anash.",
+   "easier": "Përdor një peshë më të lehtë ose një krah në çdo herë.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Vendose stolin në 30-45 gradë.",
+    "Kape shufrën pak më gjerë se supet dhe shtypi shpatullat te stoli.",
+    "Mbaji këmbët në dysheme dhe ijet në stol."
+   ],
+   "steps": [
+    "Sille shufrën mbi gjoksin e sipërm.",
+    "Ule pak nën klavikulat, me parakrahët vertikalë.",
+    "Shtyje lart nga e njëjta rrugë."
+   ],
+   "good": "Shufra e prek gjoksin e sipërm ose i afrohet shumë.",
+   "safety": "Përdor shufrat e sigurisë ose stërvitu me një partner.",
+   "easier": "Përdor gantera ose një kënd më të ulët të stolit.",
+   "harder": "Ndalo 1 sekondë poshtë."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Vendose stolin në 30-45 gradë.",
+    "Mbështeti ganterat mbi gjunjë dhe përdori gjunjët për t'i ngritur ndërsa shtrihesh.",
+    "Tërhiqi shpatullat prapa dhe poshtë."
+   ],
+   "steps": [
+    "Shtyji ganterat lart mbi gjoksin e sipërm.",
+    "Uli pranë gjoksit, me pjesën e sipërme të krahëve rreth 45 gradë larg trupit dhe parakrahët vertikalë.",
+    "Ndalo kur ndien tendosje në gjoks, pastaj shtyj."
+   ],
+   "good": "Ganterat janë në lartësinë e gjoksit të sipërm dhe aty ndien tendosje.",
+   "safety": "Pas serisë, silli ganterat te gjunjët dhe ngrihu ulur. Mos i lësho anash.",
+   "easier": "Përdor një peshë më të lehtë ose një krah në çdo herë.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Fiksoji mirë këmbët nën mbështetëse.",
+    "Kape shufrën pak më gjerë se supet dhe tërhiqi shpatullat prapa.",
+    "Nxirre shufrën nga mbajtësja me ndihmën e një partneri."
+   ],
+   "steps": [
+    "Ule shufrën te gjoksi i poshtëm me kontroll.",
+    "Ndalo kur e prek lehtë gjoksin.",
+    "Shtyje lart derisa të jetë mbi supe."
+   ],
+   "good": "Shufra e prek gjoksin e poshtëm.",
+   "safety": "Nëse të shpëton shufra, ajo rrokulliset drejt qafës, prandaj mos e bëj kurrë pa partner. Shmangi pozicionet me kokën poshtë nëse ke tension të lartë ose glaukomë.",
+   "easier": "Përdor gantera ose makinën e shtytjes për gjoks.",
+   "harder": "Ule shufrën për 3-4 sekonda."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Shtrihu në shpinë, me këmbët në dysheme dhe shpatullat të shtypura te stoli.",
+    "Mbaj gantera të lehta mbi gjoks, me pëllëmbët përballë njëra-tjetrës.",
+    "Përkuli pak bërrylat dhe ruaje atë kënd."
+   ],
+   "steps": [
+    "Hapi krahët anash në një hark të gjerë.",
+    "Ndalo kur duart janë në lartësinë e gjoksit.",
+    "Ktheji nga i njëjti hark, sikur po përqafon një pemë."
+   ],
+   "good": "Poshtë duart janë në lartësinë e gjoksit ose të supeve. Mos shko më poshtë.",
+   "safety": "Mos përdor kurrë pesha të rënda këtu. Nëse ndien tendosje të mprehtë në sup, bëje lëvizjen më të shkurtër.",
+   "easier": "Përdor makinën pec deck ose kabllot.",
+   "harder": "Ndalo 1 sekondë poshtë."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Vendosi rrotullat në lartësinë e supeve ose pak më lart.",
+    "Bëj një hap përpara, me njërën këmbë para, dhe përkulu pak përpara.",
+    "Mbaje gjoksin lart dhe bërrylat pak të përkulur."
+   ],
+   "steps": [
+    "Bashkoji duart përpara në një hark të gjerë.",
+    "Shtrëngo gjoksin për 1 sekondë.",
+    "Hapi ngadalë derisa krahët të jenë në lartësinë e supeve."
+   ],
+   "good": "Përpara duart takohen; prapa krahët janë në lartësinë e supeve.",
+   "safety": "Nëse kabllot të tërheqin prapa, pesha është tepër e madhe.",
+   "easier": "Përdor një peshë më të lehtë ose ulu.",
+   "harder": "Qëndro 2 sekonda përpara."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Vendosi rrotullat lart për gjoksin e poshtëm, në lartësinë e supeve për mesin e gjoksit ose poshtë për gjoksin e sipërm.",
+    "Qëndro në mes, bëj një hap përpara dhe përkulu pak përpara nga ijet.",
+    "Mbaji supet poshtë dhe bërrylat pak të përkulur."
+   ],
+   "steps": [
+    "Bashkoji duart përpara trupit.",
+    "Nëse të duket e rehatshme, kryqëzoji pak kyçet e duarve dhe shtrëngo gjoksin.",
+    "Hapi ngadalë derisa krahët të jenë në vijë me trupin."
+   ],
+   "good": "Përpara duart takohen ose kryqëzohen pak.",
+   "safety": "Nëse të dhemb pjesa e përparme e supit, mos i kryqëzo duart.",
+   "easier": "Përdor një krah në çdo herë.",
+   "harder": "Mbaje pozicionin e kryqëzuar për 2 sekonda."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Rregulloje ndenjësen që dorezat të jenë në lartësinë e mesit të gjoksit.",
+    "Shtypi shpinën dhe shpatullat te mbështetësja dhe vendosi këmbët në dysheme.",
+    "Mbaji kyçet e duarve në vijë me parakrahët."
+   ],
+   "steps": [
+    "Shtyji dorezat përpara.",
+    "Ndalo shkurt kur krahët janë drejt, pa i drejtuar bërrylat me forcë.",
+    "Kthehu ngadalë derisa të ndiesh tendosje në gjoks. Mos i lër peshat të përplasen."
+   ],
+   "good": "Prapa dorezat janë afër gjoksit; përpara krahët janë drejt.",
+   "safety": "Nëse dorezat nisin shumë prapa gjoksit, çoje pozicionin fillestar përpara.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Shtyj me një krah ose kthehu për 4 sekonda."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Rregulloje ndenjësen që duart të jenë mes lartësisë së gjoksit dhe të supeve.",
+    "Shtype shpinën te mbështetësja.",
+    "Përkuli pak bërrylat dhe ruaje atë kënd."
+   ],
+   "steps": [
+    "Bashkoji krahët e makinës përpara.",
+    "Shtrëngo gjoksin për 1 sekondë.",
+    "Hapi ngadalë derisa të ndiesh një tendosje të rehatshme në gjoks."
+   ],
+   "good": "Përpara dorezat takohen; prapa krahët e kalojnë trupin vetëm pak.",
+   "safety": "Zgjidh një pozicion fillestar që nuk i detyron supet prapa.",
+   "easier": "Hapi më pak.",
+   "harder": "Qëndro 2 sekonda përpara."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Qëndro me këmbët në gjerësinë e ijeve, me shufrën mbi mesin e shputave.",
+    "Përkulu nga ijet dhe kape shufrën pak jashtë këmbëve.",
+    "Preke shufrën me kërcinjtë, ngrije gjoksin dhe drejtoje shpinën. Supet janë pak përpara shufrës."
+   ],
+   "steps": [
+    "Merr frymë thellë, shtrëngo barkun dhe tendosi krahët te shufra.",
+    "Shtyje dyshemenë me këmbë. Gjoksi dhe ijet ngrihen bashkë dhe shufra mbetet afër këmbëve.",
+    "Përfundo duke qëndruar drejt, pastaj shtyji ijet prapa dhe ule shufrën njësoj."
+   ],
+   "good": "Lart qëndron drejt, me ijet dhe gjunjët të drejtuar, pa u përkulur prapa.",
+   "safety": "Mbaroje serinë nëse shpina fillon të përkulet. Me hernie diskale ose dhimbje shpine tani, shko më parë te një specialist. Kapja e shufrës me një pëllëmbë lart dhe një poshtë mund ta lodhë tendinën e bicepsit të krahut me pëllëmbën lart.",
+   "easier": "Vendose shufrën mbi blloqe ose përdor një trap bar.",
+   "harder": "Shto peshë me hapa të vegjël."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Kape shufrën pak më gjerë se supet, me pëllëmbët larg teje.",
+    "Varu me krahët drejt dhe shtrëngo barkun.",
+    "Së pari tërhiqi supet poshtë, larg veshëve."
+   ],
+   "steps": [
+    "Tërhiqi bërrylat poshtë drejt brinjëve për t'u ngritur.",
+    "Ndalo shkurt kur mjekra arrin te shufra.",
+    "Zbrit për 2-3 sekonda derisa krahët të jenë drejt."
+   ],
+   "good": "Lart mjekra është në lartësinë e shufrës, poshtë krahët janë drejt.",
+   "safety": "Mos kërce nga shufra; përdor një shkallë.",
+   "easier": "Përdor një llastik rezistence, një makinë ndihmëse ose bëj vetëm zbritjen e ngadaltë.",
+   "harder": "Var një peshë në bel."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Zgjidhe ndihmën në makinë. Më shumë peshë në makinë do të thotë më shumë ndihmë.",
+    "Kapi dorezat pak më gjerë se supet dhe vendosi gjunjët te mbështetësja, njërin pas tjetrit.",
+    "Varu me krahët drejt dhe shtrëngo barkun."
+   ],
+   "steps": [
+    "Tërhiqi bërrylat poshtë drejt brinjëve për t'u ngritur.",
+    "Ndalo shkurt kur mjekra arrin te shufra.",
+    "Zbrit për 2-3 sekonda derisa krahët të jenë drejt."
+   ],
+   "good": "Lart mjekra është në lartësinë e shufrës, poshtë krahët janë drejt.",
+   "safety": "Zbrit një gju në çdo herë dhe mbahu derisa këmba të jetë te shkalla. Mbështetësja kërcen lart.",
+   "easier": "Vendos më shumë ndihmë ose përdor një llastik më të trashë.",
+   "harder": "Ule pak ndihmën çdo një ose dy javë."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Rregulloje mbështetësen që t'i mbajë fort kofshët.",
+    "Kape shufrën pak më gjerë se supet.",
+    "Mbaje gjoksin lart dhe përkulu prapa më së shumti 20-30 gradë."
+   ],
+   "steps": [
+    "Së pari tërhiqi supet poshtë.",
+    "Tërhiqi bërrylat poshtë dhe drejt trupit dhe sille shufrën te gjoksi i sipërm.",
+    "Ndalo kur bërrylat fillojnë të shkojnë prapa në vend që poshtë, pastaj lëre shufrën të ngjitet ngadalë."
+   ],
+   "good": "Shufra afrohet te gjoksi i sipërm dhe lart krahët janë drejt.",
+   "safety": "Mos e tërhiq shufrën prapa qafës. Nuk ka dobi të provuar dhe i lodh supet dhe qafën.",
+   "easier": "Kape më ngushtë ose me pëllëmbët përballë njëra-tjetrës.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Kape shufrën pak më gjerë se supet.",
+    "Përkuli pak gjunjët dhe shtyji ijet prapa, derisa pjesa e sipërme e trupit të jetë mes 45 gradëve dhe pothuajse paralel me dyshemenë.",
+    "Mbaje shpinën drejt dhe lëri krahët të varen."
+   ],
+   "steps": [
+    "Tërhiqi bërrylat prapa dhe sille shufrën drejt kërthizës.",
+    "Bashkoji shpatullat për 1 sekondë.",
+    "Ule shufrën ngadalë pa e ndryshuar këndin e trupit."
+   ],
+   "good": "Shufra afrohet te kërthiza dhe poshtë krahët janë drejt.",
+   "safety": "Kur lodhet shpina e poshtme, pjesa e sipërme e trupit fillon të ngrihet. Mbaroje serinë aty.",
+   "easier": "Bëj tërheqje me mbështetje gjoksi ose tërheqje me një ganterë.",
+   "harder": "Filloje çdo përsëritje me shufrën në dysheme."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Kape një shufër të gjerë pak më gjerë se supet.",
+    "Ulu drejt me gjunjët pak të përkulur.",
+    "Ngrije gjoksin dhe tërhiqi supet poshtë."
+   ],
+   "steps": [
+    "Tërhiqi bërrylat jashtë dhe prapa dhe sille shufrën te gjoksi i poshtëm.",
+    "Bashkoji shpatullat për 1 sekondë.",
+    "Lëshoje ngadalë derisa krahët të jenë drejt, pa e përkulur shpinën."
+   ],
+   "good": "Bërrylat janë në vijë me trupin ose pak prapa tij.",
+   "easier": "Përdor një makinë me mbështetje gjoksi.",
+   "harder": "Qëndro 2 sekonda prapa."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Vendosi këmbët te platforma dhe përkuli pak gjunjët.",
+    "Merre dorezën dhe ulu drejt.",
+    "Ngrije gjoksin dhe shtrëngo barkun."
+   ],
+   "steps": [
+    "Së pari tërhiqi shpatullat prapa.",
+    "Tërhiqe dorezën te kërthiza me bërrylat afër trupit.",
+    "Shtrëngo 1 sekondë dhe lëshoje ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Bërrylat janë pak prapa trupit; përpara krahët janë drejt.",
+   "safety": "Mos e përkul shpinën kur e merr ose e lë peshën.",
+   "easier": "Bëj tërheqje me mbështetje gjoksi.",
+   "harder": "Kthehu për 4 sekonda."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Rregulloje mbështetësen që buza e sipërme të jetë te gjoksi i sipërm.",
+    "Vendosi këmbët fort dhe mbështete gjoksin te mbështetësja.",
+    "Drejtoji krahët dhe merri dorezat."
+   ],
+   "steps": [
+    "Tërhiqi bërrylat prapa dhe sille peshën drejt trupit.",
+    "Bashkoji shpatullat për 1 sekondë.",
+    "Uli ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Lart bërrylat e kalojnë trupin, poshtë krahët janë drejt.",
+   "safety": "Pa mbështetje gjoksi, mbaje shpinën drejt dhe ndalo kur ajo lodhet.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Qëndro 2 sekonda lart."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Vendos njërën dorë në stol nën sup dhe njërin gju nën ije.",
+    "Drejtoje shpinën dhe mbaje qafën të gjatë.",
+    "Merre ganterën me dorën tjetër dhe drejtoje krahun."
+   ],
+   "steps": [
+    "Tërhiqe bërrylin prapa drejt ijes.",
+    "Ndalo shkurt në pikën më të lartë që arrin pa e kthyer trupin.",
+    "Ule ngadalë derisa krahu të jetë drejt, pa e lënë supin të bjerë."
+   ],
+   "good": "Lart bërryli e kalon trupin, poshtë krahu është drejt.",
+   "safety": "Mos e merr ganterën nga dyshemeja me shpinë të përkulur; përkuli gjunjët.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Mbaje tendosjen 1 sekondë poshtë."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Vendose rrotullën lart dhe lidh një shufër të drejtë ose një litar.",
+    "Bëj një ose dy hapa prapa, përkulu përpara nga ijet dhe përkuli pak gjunjët.",
+    "Drejtoji krahët me bërrylat pak të përkulur dhe ruaje atë kënd."
+   ],
+   "steps": [
+    "Sille shufrën poshtë te kofshët në një hark të gjerë.",
+    "Shtrëngoji muskujt anash shpinës për 1 sekondë.",
+    "Lëre të ngjitet ngadalë derisa krahët të jenë në lartësinë e kokës."
+   ],
+   "good": "Poshtë duart janë te kofshët, lart janë në lartësinë e veshëve.",
+   "easier": "Qëndro më drejt dhe bëj lëvizje më të shkurtër.",
+   "harder": "Mbaje tendosjen 1 sekondë lart."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Vendose shufrën në mbajtëse në lartësinë e gjoksit të sipërm dhe kape pak më gjerë se supet.",
+    "Mbështete shufrën te gjoksi i sipërm, me bërrylat pak përpara saj.",
+    "Shtrëngo vithet dhe barkun."
+   ],
+   "steps": [
+    "Lëvize kokën pak prapa dhe shtyje shufrën drejt lart, afër fytyrës.",
+    "Kur shufra kalon ballin, sille kokën mes krahëve.",
+    "Ndalo shkurt lart dhe ule shufrën njësoj te gjoksi i sipërm."
+   ],
+   "good": "Lart, shufra, supet, ijet dhe mesi i shputave janë në një vijë.",
+   "safety": "Nëse nuk i ngre dot krahët mbi kokë pa e lakuar shpinën, fillo ulur ose me gantera.",
+   "easier": "Bëj shtytje supesh ulur me gantera.",
+   "harder": "Ndalo 1 sekondë poshtë."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Vendose stolin në 75-85 gradë.",
+    "Shtypi ijet dhe shpinën te mbështetësja dhe vendosi këmbët në dysheme.",
+    "Silli ganterat në lartësinë e supeve, me bërrylat pak përpara trupit."
+   ],
+   "steps": [
+    "Shtyji ganterat lart dhe pak nga brenda.",
+    "Ndalo shkurt kur krahët janë drejt, pa i përplasur ganterat.",
+    "Uli ngadalë derisa ganterat të jenë mes lartësisë së veshëve dhe të supeve."
+   ],
+   "good": "Poshtë ganterat janë mes lartësisë së veshëve dhe të supeve, lart krahët janë drejt.",
+   "safety": "Përdori gjunjët për t'i ngritur ganterat në pozicionin fillestar.",
+   "easier": "Përdor një krah në çdo herë ose një makinë.",
+   "harder": "Ndalo 1 sekondë poshtë."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Përkulu përpara nga ijet derisa pjesa e sipërme e trupit të jetë pothuajse paralel me dyshemenë, ose mbështete gjoksin te një stol i pjerrët.",
+    "Mbaj gantera të lehta me pëllëmbët përballë njëra-tjetrës.",
+    "Përkuli pak bërrylat dhe ruaje atë kënd."
+   ],
+   "steps": [
+    "Hapi krahët anash në lartësinë e supeve.",
+    "Mbaji duart në vijë me veshët; mos tërhiq drejt ijeve.",
+    "Ndalo shkurt dhe uli ngadalë."
+   ],
+   "good": "Krahët janë në vijë me trupin.",
+   "safety": "Nëse të lodhet shpina e poshtme, përdor variantin me stol.",
+   "easier": "Mbështete gjoksin te një stol i vendosur në 45 gradë.",
+   "harder": "Qëndro 2 sekonda lart."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Ulu në një stol me mbështetëse të drejtë.",
+    "Mbaji ganterat në lartësinë e mjekrës, me pëllëmbët nga vetja.",
+    "Shtrëngo barkun dhe shtype shpinën te mbështetësja."
+   ],
+   "steps": [
+    "Hapi bërrylat anash dhe ktheji pëllëmbët përpara.",
+    "Ndërsa e mbaron kthimin, shtyj lart.",
+    "Uli njësoj duke i kthyer prapë."
+   ],
+   "good": "Poshtë pëllëmbët shohin nga ti, lart shohin përpara.",
+   "safety": "Nëse të dhembin supet, bëj shtytjen me gantera pa kthim.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Vendose rrotullën në lartësinë e syve dhe lidh një litar.",
+    "Kapi skajet e litarit me gishtat e mëdhenj nga vetja.",
+    "Bëj një ose dy hapa prapa dhe qëndro drejt."
+   ],
+   "steps": [
+    "Tërhiqe litarin drejt fytyrës me bërrylat lart dhe gjerë.",
+    "Në fund, ndaji duart pranë veshëve dhe ktheji gishtat e mëdhenj prapa.",
+    "Ndalo 1-2 sekonda dhe lëshoje ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Duart janë pranë veshëve dhe bërrylat në lartësinë e supeve.",
+   "safety": "Ky nuk është ushtrim i rëndë; qëllimi është kontrolli.",
+   "easier": "Përdor një llastik rezistence.",
+   "harder": "Qëndro 3 sekonda në fund."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Kape shufrën më gjerë se supet.",
+    "Qëndro drejt me supet prapa.",
+    "Nëse ke pasur ndonjëherë probleme me supet, kapërceje këtë ushtrim dhe bëj ngritje anash."
+   ],
+   "steps": [
+    "Hapi bërrylat anash dhe ngrije shufrën afër trupit.",
+    "Ndalo para ose kur bërrylat arrijnë lartësinë e supeve.",
+    "Uli ngadalë."
+   ],
+   "good": "Shufra është te mesi i gjoksit dhe bërrylat nuk janë më lart se supet.",
+   "safety": "Kjo lëvizje mund ta shtypë supin, dhe ekspertët nuk janë të një mendjeje për të. Mos e bëj nëse të dhembin supet.",
+   "easier": "Përdor gantera ose bëj ngritje anash në vend të saj.",
+   "harder": "Bëj më shumë përsëritje në vend që të shtosh peshë."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Kape shufrën në gjerësinë e supeve, me pëllëmbët lart.",
+    "Mbaji bërrylat pranë trupit.",
+    "Shtrëngo barkun dhe vithet."
+   ],
+   "steps": [
+    "Mbaji bërrylat pa lëvizur dhe përkuli krahët për ta ngritur shufrën përpara supeve.",
+    "Shtrëngo shkurt lart.",
+    "Uli për 2-3 sekonda derisa krahët të jenë drejt."
+   ],
+   "good": "Poshtë krahët janë drejt, lart parakrahët janë pothuajse vertikalë.",
+   "safety": "Nëse të dhembin kyçet e duarve, përdor një shufër EZ.",
+   "easier": "Përdor gantera ose kabllo.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Rregulloje ndenjësen që sqetullat të mbështeten te buza e sipërme e mbështetëses.",
+    "Vendose pjesën e sipërme të krahëve plotësisht te mbështetësja.",
+    "Kape shufrën në gjerësinë e supeve."
+   ],
+   "steps": [
+    "Përkuli krahët dhe sille peshën drejt supeve.",
+    "Shtrëngo shkurt lart.",
+    "Uli për 3 sekonda derisa krahët të jenë pothuajse drejt. Mos e lër peshën të bjerë poshtë."
+   ],
+   "good": "Poshtë krahët janë drejt, por peshën e kontrollon ende.",
+   "safety": "Ngarkesa te tendina e bicepsit është më e madhe poshtë, dhe në raste të rralla janë raportuar këputje të tendinës. Shto peshë me hapa të vegjël.",
+   "easier": "Përdor makinën ose një ganterë në çdo herë.",
+   "harder": "Ndalo 1 sekondë poshtë me kontroll."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Rregulloje ndenjësen që bërrylat të jenë në vijë me pikën e rrotullimit të makinës.",
+    "Vendose pjesën e sipërme të krahëve te mbështetësja.",
+    "Merri dorezat me pëllëmbët lart."
+   ],
+   "steps": [
+    "Përkuli krahët dhe silli dorezat drejt supeve.",
+    "Shtrëngo 1 sekondë.",
+    "Lëshoji për 2-3 sekonda derisa krahët të jenë drejt. Mos i lër peshat të përplasen."
+   ],
+   "good": "Poshtë krahët janë drejt, lart janë plotësisht të përkulur.",
+   "safety": "Ndalo nëse ndien dhimbje të mprehtë përpara bërrylit.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Përdor një krah në çdo herë."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Vendose rrotullën poshtë dhe lidh një dorezë të vetme.",
+    "Qëndro me shpinën nga kablloja dhe bëj një hap përpara.",
+    "Lëre krahun të shtrihet prapa trupit, me gjoksin përpara."
+   ],
+   "steps": [
+    "Mbaje bërrylin prapa dhe sille dorezën drejt supit.",
+    "Shtrëngo shkurt.",
+    "Lëshoje ngadalë derisa krahu të jetë plotësisht drejt prapa teje."
+   ],
+   "good": "Poshtë krahu është drejt prapa trupit.",
+   "safety": "Nëse të dhemb pjesa e përparme e supit, qëndro më afër kabllos.",
+   "easier": "Bëj përkulje të zakonshme bicepsi me kabllo.",
+   "harder": "Mbaje tendosjen 1-2 sekonda poshtë."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Vendose stolin në 45-60 gradë dhe mbështete gjoksin në të.",
+    "Lëri krahët të varen drejt poshtë.",
+    "Shtypi fort majat e këmbëve në dysheme."
+   ],
+   "steps": [
+    "Ngrije peshën duke përkulur bërrylat, pa e lëvizur fare pjesën e sipërme të krahëve.",
+    "Shtrëngo 1 sekondë lart.",
+    "Uli ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Poshtë krahët varen drejt, lart janë plotësisht të përkulur.",
+   "easier": "Përdor gantera më të lehta.",
+   "harder": "Qëndro 2 sekonda lart."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Vendose rrotullën mbi kokë dhe lidh një shufër ose një litar.",
+    "Qëndro afër makinës dhe përkulu pak përpara.",
+    "Mbaji bërrylat të palëvizur pranë trupit."
+   ],
+   "steps": [
+    "Shtype shufrën poshtë te kofshët duke lëvizur vetëm parakrahët.",
+    "Kur krahët janë drejt, shtrëngo 1 sekondë pa i drejtuar bërrylat me forcë.",
+    "Lëre të ngjitet ngadalë derisa parakrahët të jenë në lartësinë e gjoksit."
+   ],
+   "good": "Poshtë krahët janë drejt, lart duart janë në lartësinë e gjoksit.",
+   "safety": "Nëse të dhembin bërrylat, përdor një litar dhe një peshë më të lehtë.",
+   "easier": "Përdor një llastik rezistence.",
+   "harder": "Ndaji skajet e litarit poshtë."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Mbaj një ganterë me të dyja duart nën diskun e sipërm.",
+    "Ngrije mbi kokë dhe vendose njërën këmbë pak përpara.",
+    "Uli brinjët dhe drejtoji bërrylat përpara."
+   ],
+   "steps": [
+    "Mbaje pjesën e sipërme të krahëve pa lëvizur dhe ule ganterën prapa kokës.",
+    "Ndalo kur bërrylat janë rreth 90 gradë ose kur ndien një tendosje të rehatshme.",
+    "Drejtoji krahët lart."
+   ],
+   "good": "Poshtë gantera është prapa qafës, lart krahët janë drejt.",
+   "safety": "Kontrollo që gantera të jetë e mbyllur mirë. Nëse të dhembin supet me krahët mbi kokë, bëj shtytjen poshtë me kabllo.",
+   "easier": "Përdor një krah me peshë të lehtë, ose një kabllo.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Shtrihu në stol me këmbët në dysheme.",
+    "Kape një shufër EZ në gjerësinë e supeve ose pak më ngushtë.",
+    "Drejtoji krahët dhe anoje pak pjesën e tyre të sipërme drejt kokës."
+   ],
+   "steps": [
+    "Mbaje pjesën e sipërme të krahëve pa lëvizur dhe përkul vetëm bërrylat.",
+    "Ule shufrën pak prapa ballit.",
+    "Drejtoji krahët dhe mos i lër bërrylat të hapen."
+   ],
+   "good": "Poshtë shufra është pak prapa ballit, lart krahët janë drejt.",
+   "safety": "Pesha është mbi fytyrë, prandaj stërvitu me një partner ose përdor gantera. Nëse të dhembin bërrylat, kalo te shtytja poshtë me kabllo.",
+   "easier": "Përdor gantera ose shtrihu në dysheme.",
+   "harder": "Ndalo 1 sekondë poshtë."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Kape shufrën në gjerësinë e supeve. Mos i afro duart aq sa të preken.",
+    "Tërhiqi shpatullat prapa dhe vendosi këmbët në dysheme.",
+    "Sille shufrën mbi supe."
+   ],
+   "steps": [
+    "Ule shufrën te gjoksi i poshtëm me bërrylat afër brinjëve.",
+    "Ndalo kur e prek lehtë gjoksin.",
+    "Shtyj derisa krahët të jenë drejt."
+   ],
+   "good": "Shufra e prek gjoksin dhe lart krahët janë drejt.",
+   "safety": "Përdor shufrat e sigurisë ose stërvitu me një partner. Nëse të dhembin kyçet e duarve, kape shufrën pak më gjerë.",
+   "easier": "Përdor gantera ose një makinë.",
+   "harder": "Ndalo 1 sekondë mbi gjoks."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Vendos njërën dorë në stol ose në gju dhe përkulu përpara nga ijet.",
+    "Mbaje shpinën drejt.",
+    "Ngrije pjesën e sipërme të krahut derisa të jetë në vijë me trupin dhe përkule bërrylin në 90 gradë."
+   ],
+   "steps": [
+    "Mbaje pjesën e sipërme të krahut pa lëvizur dhe çoje parakrahun prapa.",
+    "Kur krahu është drejt, shtrëngo 1 sekondë.",
+    "Kthehu ngadalë në 90 gradë."
+   ],
+   "good": "Prapa krahu është plotësisht drejt.",
+   "easier": "Përdor një krah dhe peshë të lehtë.",
+   "harder": "Përdor një kabllo."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Mbaj një ganterë vertikalisht me të dyja duart, afër gjoksit.",
+    "Vendosi këmbët rreth gjerësisë së supeve, me majat pak nga jashtë.",
+    "Bërrylat shohin poshtë, gjoksi lart, barku i shtrënguar."
+   ],
+   "steps": [
+    "Përkuli ijet dhe gjunjët bashkë dhe ulu mes këmbëve. Gjunjët ndjekin drejtimin e majave të këmbëve.",
+    "Lëri bërrylat të kalojnë mes gjunjëve dhe mbaje ganterën te gjoksi.",
+    "Shtyje dyshemenë me gjithë shputën. Gjoksi dhe ijet ngrihen bashkë."
+   ],
+   "good": "Kofshët janë pothuajse paralel me dyshemenë, ose aq thellë sa mundesh pa i ngritur thembrat dhe pa e përkulur shpinën e poshtme.",
+   "safety": "Mos e lër ganterën të të tërheqë përpara. Nëse ndodh, merr më pak peshë.",
+   "easier": "Bëj ulje pa peshë ose deri te një kuti.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Vendose shufrën pak nën lartësinë e supeve dhe mbështete te shpina e sipërme, jo te qafa.",
+    "Bashkoji shpatullat, kape fort shufrën dhe bëj 2-3 hapa të vegjël prapa.",
+    "Vendosi këmbët rreth gjerësisë së supeve, me majat pak nga jashtë."
+   ],
+   "steps": [
+    "Merr frymë dhe shtrëngo gjithë zonën e barkut.",
+    "Përkuli ijet dhe gjunjët bashkë dhe ulu mes këmbëve. Gjunjët ndjekin drejtimin e majave të këmbëve.",
+    "Shtyje dyshemenë me gjithë shputën. Gjoksi dhe ijet ngrihen bashkë."
+   ],
+   "good": "Kofshët janë pothuajse paralel me dyshemenë, ose aq thellë sa mundesh pa i ngritur thembrat dhe pa e përkulur shpinën e poshtme.",
+   "safety": "Vendosi shufrat e sigurisë në pikën tënde më të ulët. Është normale që gjunjët t'i kalojnë pak majat e këmbëve; nëse i mban me detyrim prapa, ngarkesa kalon te ijet dhe shpina e poshtme.",
+   "easier": "Bëj ulje goblet ose ulje deri te një kuti.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Shtypi shpinën dhe ijet plotësisht te mbështetësja.",
+    "Vendosi këmbët në mes të platformës, mes gjerësisë së ijeve dhe të supeve.",
+    "Mbaje peshën me këmbë para se ta hapësh bllokuesin e sigurisë."
+   ],
+   "steps": [
+    "Përkuli gjunjët në drejtim të majave të këmbëve dhe ule platformën.",
+    "Ndalo kur gjunjët janë rreth 90 gradë, ose pak para se ijet të shkëputen nga mbështetësja.",
+    "Shtyj me thembrat dhe mesin e shputave, dhe përfundo pa i bllokuar plotësisht gjunjët."
+   ],
+   "good": "Poshtë gjunjët janë rreth 90 gradë me ijet te mbështetësja; lart gjunjët janë pak të përkulur.",
+   "safety": "Mos i drejto kurrë gjunjët me forcë. Kapi dorezat anash dhe mos i vendos duart te gjunjët.",
+   "easier": "Përdor një peshë më të lehtë dhe një lëvizje më të shkurtër.",
+   "harder": "Përdor një këmbë në çdo herë."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Qëndro drejt me këmbët në gjerësinë e ijeve.",
+    "Mbaji ganterat pranë trupit ose fillo pa peshë.",
+    "Shtrëngo barkun dhe shiko përpara."
+   ],
+   "steps": [
+    "Bëj një hap mesatar përpara.",
+    "Përkuli të dy gjunjët dhe ule gjurin e pasmë derisa të jetë disa centimetra nga dyshemeja.",
+    "Shtyj me gjithë shputën e përparme dhe ngrihu."
+   ],
+   "good": "Kofsha e përparme është pothuajse paralel me dyshemenë dhe gjuri i pasmë ndalon para se ta prekë.",
+   "safety": "Nëse të dhembin gjunjët, hapi prapa zakonisht është më i rehatshëm.",
+   "easier": "Qëndro në vend pa bërë hapa, ose mbahu diku.",
+   "harder": "Bëj hapa të gjatë duke ecur ose përdor më shumë peshë."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Qëndro përpara një kutie ose stoli të fortë, më së shumti në lartësinë e gjurit.",
+    "Vendose gjithë shputën mbi të, bashkë me thembrën.",
+    "Shtrëngo barkun dhe shiko përpara."
+   ],
+   "steps": [
+    "Shtyj me këmbën mbi kuti dhe ngrihu drejt.",
+    "Mos u shty me këmbën në dysheme; ajo vetëm e ndjek.",
+    "Zbrit ngadalë me të njëjtën këmbë. Mbaroje njërën anë ose ndërroji këmbët."
+   ],
+   "good": "Lart gjuri dhe ija janë drejt dhe qëndron një çast pa lëvizur.",
+   "safety": "Sigurohu që kutia të mos rrëshqasë ose të përmbyset.",
+   "easier": "Përdor një shkallë më të ulët, ose mbahu diku.",
+   "harder": "Mbaj gantera ose zbrit për 3 sekonda."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Shtype shpinën te mbështetësja dhe vendosi gjunjët në vijë me pikën e rrotullimit të makinës.",
+    "Vendose mbështetësen e poshtme pak mbi kyçet e këmbëve.",
+    "Kapi dorezat anash."
+   ],
+   "steps": [
+    "Drejtoji këmbët.",
+    "Shtrëngo 1 sekondë lart. Mos e hidh peshën me goditje.",
+    "Uli ngadalë derisa gjunjët të jenë rreth 90 gradë."
+   ],
+   "good": "Lart këmbët janë drejt, poshtë gjunjët janë përkulur të paktën 90 gradë.",
+   "safety": "Pas një operacioni të ligamentit të kryqëzuar ose me dhimbje gjuri, pyet një specialist para se ta bësh.",
+   "easier": "Përdor një peshë të lehtë brenda kufijve pa dhimbje.",
+   "harder": "Përdor një këmbë në çdo herë ose qëndro 2 sekonda lart."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Vendosi gjunjët në vijë me pikën e rrotullimit të makinës.",
+    "Vendose mbështetësen pak mbi thembra, nën pulpat.",
+    "Shtrirë, shtypi ijet te mbështetësja. Ulur, shtrëngoje mbështetësen mbi kofshë."
+   ],
+   "steps": [
+    "Tërhiqi thembrat drejt vitheve.",
+    "Kur gjunjët janë përkulur më shumë se 90 gradë, shtrëngo 1 sekondë.",
+    "Lëshoje ngadalë derisa këmbët të jenë pothuajse drejt."
+   ],
+   "good": "Gjunjët përkulen më shumë se 90 gradë dhe këmbët zgjaten në kthim.",
+   "safety": "Nëse të kap ngërçi prapa kofshëve, përdor një peshë më të lehtë.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Përdor një këmbë në çdo herë. Nëse palestra i ka të dyja makinat, ajo ulur e zhvillon më shumë muskulin."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Mbaje shufrën përpara kofshëve në gjerësinë e supeve.",
+    "Vendosi këmbët në gjerësinë e ijeve, përkuli pak gjunjët dhe ruaje atë kënd.",
+    "Ngrije gjoksin dhe mbaji supet prapa."
+   ],
+   "steps": [
+    "Shtyji ijet prapa sikur do të prekësh murin prapa teje.",
+    "Rrëshqite shufrën poshtë afër këmbëve.",
+    "Ndalo kur ijet nuk shkojnë dot më prapa, pastaj shtyji përpara dhe ngrihu."
+   ],
+   "good": "Te shumica e njerëzve, shufra mbaron mes pikës pak nën gju dhe mesit të kërcirit. Vendos elasticiteti yt, jo dyshemeja.",
+   "safety": "Mos e përkul shpinën për të zbritur më thellë. Me dhimbje shpine, pyet më parë një specialist.",
+   "easier": "Përdor gantera dhe një lëvizje më të shkurtër.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Mbaji ganterat përpara kofshëve, me pëllëmbët nga vetja.",
+    "Vendosi këmbët në gjerësinë e ijeve, përkuli pak gjunjët dhe ruaje atë kënd.",
+    "Ngrije gjoksin dhe mbaji supet prapa."
+   ],
+   "steps": [
+    "Shtyji ijet prapa sikur do të prekësh murin prapa teje.",
+    "Lëri ganterat të rrëshqasin poshtë afër këmbëve.",
+    "Ndalo kur ijet nuk shkojnë dot më prapa, pastaj shtyji përpara dhe ngrihu."
+   ],
+   "good": "Te shumica e njerëzve, ganterat mbarojnë mes pikës pak nën gju dhe mesit të kërcirit. Vendos elasticiteti yt, jo dyshemeja.",
+   "safety": "Mos e përkul shpinën për të zbritur më thellë. Me dhimbje shpine, pyet më parë një specialist.",
+   "easier": "Përdor një peshë më të lehtë dhe një lëvizje më të shkurtër.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Hapi këmbët gjerë dhe ktheji majat nga jashtë 30-45 gradë.",
+    "Shufra është mbi mesin e shputave. Kape në gjerësinë e supeve, me duart mes këmbëve.",
+    "Shtyji gjunjët drejt majave të këmbëve, ngrije gjoksin dhe mbaji supet pak përpara shufrës."
+   ],
+   "steps": [
+    "Merr frymë, shtrëngo barkun dhe tendosi krahët te shufra.",
+    "Mbaji gjunjët jashtë dhe shtyje dyshemenë anash me këmbë.",
+    "Kur shufra kalon gjunjët, silli ijet përpara dhe qëndro drejt. Ule me kontroll."
+   ],
+   "good": "Lart ijet dhe gjunjët drejtohen bashkë, pa u përkulur prapa.",
+   "safety": "Disqet e peshave mund të jenë shumë afër gishtave të këmbëve, prandaj kontrollo para ngritjes. Nëse të dhemb ijëza, qëndro më ngushtë.",
+   "easier": "Bëj sumo deadlift me kettlebell.",
+   "harder": "Shto peshë me hapa të vegjël."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Mbështete buzën e poshtme të shpatullave te një stol.",
+    "Vendose shufrën me një jastëk te palosja e ijeve.",
+    "Vendosi këmbët që lart kërcinjtë të jenë vertikalë."
+   ],
+   "steps": [
+    "Tërhiqe pak mjekrën brenda dhe mbaji brinjët poshtë.",
+    "Shtyj me thembra dhe ngriji ijet derisa të jenë në lartësinë e supeve dhe gjunjëve.",
+    "Shtrëngo 1-2 sekonda dhe uli ngadalë."
+   ],
+   "good": "Lart pjesa e sipërme e trupit është paralel me dyshemenë dhe kërcinjtë janë vertikalë.",
+   "safety": "Sigurohu që stoli të mos rrëshqasë. Lart shtrëngo vithet në vend që ta lakosh shpinën.",
+   "easier": "Bëj urën e vitheve në dysheme.",
+   "harder": "Përdor një këmbë ose qëndro 3 sekonda lart."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Vendose rrotullën poshtë dhe lidh rripin e kyçit të këmbës.",
+    "Kthehu nga makina, mbahu te ajo dhe përkulu pak përpara.",
+    "Përkule pak gjurin e këmbës mbështetëse dhe shtrëngo barkun."
+   ],
+   "steps": [
+    "Lëvize këmbën prapa dhe pak lart nga ija.",
+    "Shko vetëm aq sa shpina e poshtme të mbetet pa lëvizur, pastaj shtrëngo 1 sekondë.",
+    "Kthehu ngadalë."
+   ],
+   "good": "Lëvizja mbaron para se të lakohet shpina e poshtme. Është lëvizje e vogël.",
+   "easier": "Bëje në duar dhe gjunjë pa peshë.",
+   "harder": "Qëndro 2-3 sekonda lart."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Vendose anën e jashtme të gjunjëve te mbështetëset.",
+    "Ulu drejt ose përkulu pak përpara nga ijet.",
+    "Kapi dorezat dhe shtrëngo barkun."
+   ],
+   "steps": [
+    "Shtyji gjunjët jashtë aq sa të jetë rehat.",
+    "Shtrëngo 1 sekondë.",
+    "Mbylli ngadalë pa i lënë peshat të përplasen."
+   ],
+   "good": "Pozicioni më i gjerë që arrin ndërsa pjesa e sipërme e trupit nuk lëviz.",
+   "safety": "Ndalo nëse ndien dhimbje të mprehtë anash ijes.",
+   "easier": "Përdor një llastik rezistence.",
+   "harder": "Mbaje pozicionin e hapur për 2-3 sekonda."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Qëndro përpara një stoli rreth lartësisë së gjurit.",
+    "Vendose pjesën e sipërme të shputës së pasme në stol.",
+    "Çoje këmbën e përparme mjaft përpara që thembra e saj të mbetet poshtë në pikën më të ulët."
+   ],
+   "steps": [
+    "Mbaje rreth 80 për qind të peshës te këmba e përparme.",
+    "Zbrit drejt poshtë dhe afroje gjurin e pasmë te dyshemeja.",
+    "Shtyj me gjithë shputën e përparme dhe ngrihu."
+   ],
+   "good": "Kofsha e përparme është pothuajse paralel me dyshemenë.",
+   "safety": "Gjeje më parë ekuilibrin pa peshë.",
+   "easier": "Mbaje këmbën e pasme në dysheme.",
+   "harder": "Shto gantera. Për t'i punuar më shumë vithet, përkulu pak përpara nga ijet."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Vendose gjysmën e përparme të shputave mbi një shkallë dhe lëri thembrat të lira.",
+    "Mbahu diku.",
+    "Mbaji gjunjët drejt, por jo të bllokuar."
+   ],
+   "steps": [
+    "Uli thembrat derisa të ndiesh tendosje dhe ndalo 1 sekondë.",
+    "Ngrihu sa më lart të mundesh mbi pjesën e përparme të shputave.",
+    "Shtrëngo 1 sekondë dhe zbrit për 2-3 sekonda."
+   ],
+   "good": "Poshtë thembrat janë më ulët se shkalla, lart qëndron lartë mbi majat e gishtave.",
+   "safety": "Me dhimbje të tendinës së Akilit, mos zbrit deri në fund.",
+   "easier": "Përdori të dyja këmbët në dysheme të sheshtë.",
+   "harder": "Përdor një shputë në çdo herë."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Vendose gjysmën e përparme të shputave te platforma.",
+    "Vendose mbështetësen mbi kofshë, pak mbi gjunjë.",
+    "Hape bllokuesin e sigurisë."
+   ],
+   "steps": [
+    "Uli thembrat sa më poshtë të mundesh dhe ndalo 1 sekondë.",
+    "Ngrihu sa më lart të mundesh dhe shtrëngo.",
+    "Kthehu ngadalë."
+   ],
+   "good": "Poshtë ndien tendosje të plotë, lart ngrihesh deri në fund.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Ndalo 2 sekonda poshtë."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Rregulloji mbështetëset e supeve sipas gjatësisë sate.",
+    "Vendose gjysmën e përparme të shputave te platforma.",
+    "Mbaji gjunjët drejt, por jo të bllokuar, dhe shtrëngo barkun."
+   ],
+   "steps": [
+    "Uli thembrat ngadalë derisa të ndiesh tendosje dhe ndalo 1 sekondë.",
+    "Ngrihu sa më lart të mundesh mbi pjesën e përparme të shputave.",
+    "Shtrëngo 1 sekondë dhe uli ngadalë."
+   ],
+   "good": "Poshtë thembrat janë më ulët se platforma, lart arrin pikën tënde më të lartë.",
+   "safety": "Mos e lako shpinën e poshtme nën peshë të rëndë.",
+   "easier": "Bëje mbi një shkallë pa peshë.",
+   "harder": "Përdor një shputë në çdo herë. Për zhvillimin e pulpave, në këmbë funksionon më mirë se ulur."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Shtypi shpinën dhe ijet te mbështetësja dhe vendosi supet nën mbështetëset e supeve.",
+    "Vendosi këmbët në gjerësinë e supeve në mes të platformës, me majat pak nga jashtë.",
+    "Hape bllokuesin e sigurisë vetëm kur këmbët e mbajnë peshën."
+   ],
+   "steps": [
+    "Përkuli gjunjët në drejtim të majave të këmbëve dhe zbrit ngadalë.",
+    "Ndalo kur kofshët janë paralel me platformën, ose para se të ngrihen thembrat.",
+    "Shtyj me gjithë shputën dhe mos i blloko plotësisht gjunjët."
+   ],
+   "good": "Kofshët janë paralel me platformën ose pak më poshtë, dhe thembrat nuk ngrihen.",
+   "safety": "Nëse këmbët janë shumë lart në platformë, poshtë ijet shkëputen nga mbështetësja dhe ngarkesën e merr shpina e poshtme.",
+   "easier": "Bëj lëvizje të shkurtër me pak peshë.",
+   "harder": "Ndalo 1-2 sekonda poshtë."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Shtrihu në shpinë me gjunjët e përkulur.",
+    "Mbaj një disk peshe mbi gjoks, ose më lart me krahët drejt.",
+    "Afroje shpinën e poshtme te dyshemeja."
+   ],
+   "steps": [
+    "Tërhiqi brinjët drejt ijeve dhe ngriji shpatullat nga dyshemeja.",
+    "Shtrëngo 1 sekondë.",
+    "Uli ngadalë pa e lëshuar barkun."
+   ],
+   "good": "Shpatullat shkëputen nga dyshemeja dhe shpina e poshtme mbetet poshtë.",
+   "safety": "Nëse të dhemb qafa, mbështete kokën me njërën dorë.",
+   "easier": "Bëj ngritje barku pa peshë.",
+   "harder": "Qëndro 2 sekonda lart."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Kape shufrën në gjerësinë e supeve.",
+    "Largoji supet nga veshët dhe ndaloje lëkundjen.",
+    "Ktheji ijet pak nën trup."
+   ],
+   "steps": [
+    "Ngriji këmbët ose gjunjët përpara.",
+    "Lart, përkuli ijet drejt gjoksit. Kjo është pjesa që i punon vërtet muskujt e barkut.",
+    "Uli ngadalë pa u lëkundur."
+   ],
+   "good": "Kofshët janë mbi vijën horizontale dhe ijet përkulen lart.",
+   "safety": "Nëse të dhembin supet, përdor një pajisje me mbështetëse krahësh.",
+   "easier": "Përkuli gjunjët.",
+   "harder": "Mbaji këmbët drejt."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Gjunjëzohu përballë rrotullës dhe mbaje litarin në të dy anët e kokës.",
+    "Mbaji ijet të palëvizura mbi gjunjë.",
+    "Fillo me shpinën të zgjatur."
+   ],
+   "steps": [
+    "Përkule pjesën e sipërme të trupit sikur po i tërheq brinjët drejt ijeve.",
+    "Kur bërrylat afrohen te kofshët, shtrëngo 1 sekondë.",
+    "Ngrihu ngadalë pa e lëshuar barkun."
+   ],
+   "good": "Bërrylat afrohen te mesi i kofshëve dhe ijet nuk lëvizin.",
+   "safety": "Me dhimbje shpine, përdor peshë të lehtë dhe lëvizje të shkurtër.",
+   "easier": "Bëj ngritje barku në dysheme.",
+   "harder": "Qëndro 2 sekonda poshtë."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Shtrihu në një stol të sheshtë dhe mbahu fort pas tij prapa kokës.",
+    "Afroji gjunjët dhe ngriji ijet që pesha të jetë te shpina e sipërme, jo te qafa.",
+    "Shtriji këmbët lart dhe drejtoje trupin."
+   ],
+   "steps": [
+    "Ruaje vijën e drejtë nga supet te këmbët dhe zbrit ngadalë.",
+    "Ndalo para se të lakohet shpina e poshtme.",
+    "Ngrihu në të njëjtën vijë, ose afroji gjunjët për t'u kthyer."
+   ],
+   "good": "Pika më e ulët ku e ruan dot vijën e drejtë.",
+   "safety": "Mos vendos peshë te qafa. Mos e bëj nëse ke probleme me shpinën ose qafën.",
+   "easier": "Mbaji gjunjët të afruar, ose bëj vetëm zbritjen.",
+   "harder": "Në fillim me një këmbë drejt, pastaj me të dyja."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Vendose stolin në një kënd të vogël dhe fiksoji këmbët.",
+    "Kryqëzoji krahët mbi gjoks.",
+    "Shtrëngo barkun dhe uli brinjët."
+   ],
+   "steps": [
+    "Rrumbullakoje shpinën dhe zbrit rruazë pas rruaze.",
+    "Ndalo kur shpatullat e prekin mbështetësen.",
+    "Përkulu përsëri lart me muskujt e barkut."
+   ],
+   "good": "Poshtë shpatullat e prekin lehtë mbështetësen, lart pjesa e sipërme e trupit është pothuajse vertikale.",
+   "safety": "Nëse shpina e poshtme lakohet gjatë zbritjes, ngarkesën e merr ajo. Me dhimbje shpine, bëj ngritje të shkurtra barku.",
+   "easier": "Bëj ngritje të shkurtra barku në dysheme të sheshtë.",
+   "harder": "Mbaj një disk peshe mbi gjoks."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Ulu në dysheme me gjunjët e përkulur.",
+    "Përkulu prapa vetëm aq sa shpina të mbetet drejt.",
+    "Mbaje peshën përpara gjoksit me të dyja duart. Në fillim mbaji thembrat në dysheme."
+   ],
+   "steps": [
+    "Ktheji supet dhe gjoksin në njërën anë.",
+    "Ndalo shkurt kur pesha është pranë ijes.",
+    "Kalo nga mesi në anën tjetër."
+   ],
+   "good": "Gjoksi kthehet anash, jo vetëm krahët.",
+   "safety": "Rrotullimi me ngarkesë mund ta lodhë shpinën e poshtme. Mos e bëj me hernie diskale.",
+   "easier": "Bëje pa peshë, me këmbët në dysheme.",
+   "harder": "Ngriji këmbët."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Vendose mbështetësen pak nën palosjen e ijeve, që të përkulesh lirshëm nga ijet.",
+    "Fiksoji këmbët te platforma.",
+    "Mbaj një disk peshe mbi gjoks dhe mbaje shpinën drejt."
+   ],
+   "steps": [
+    "Mbaje shpinën pa lëvizur dhe përkulu përpara nga ijet.",
+    "Ndalo kur ndien tendosje prapa kofshëve.",
+    "Shtrëngo vithet dhe ngrihu derisa trupi të formojë një vijë."
+   ],
+   "good": "Lart, koka, shpina dhe këmbët janë në një vijë, pa u përkulur prapa.",
+   "safety": "Nëse mbështetësja është shumë lart, punën e bën shpina e poshtme. Me dhimbje shpine, fillo pa peshë.",
+   "easier": "Mos përdor peshë dhe bëj lëvizje më të shkurtër.",
+   "harder": "Qëndro 2 sekonda lart."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Vendosi bërrylat nën supe.",
+    "Kërkoji dikujt të vendosë diskun e peshës te shpina jote e poshtme, afër ijeve.",
+    "Vendosi këmbët në gjerësinë e ijeve."
+   ],
+   "steps": [
+    "Shtrëngo vithet dhe uli brinjët.",
+    "Shtyje dyshemenë me bërryla dhe mbaje trupin drejt.",
+    "Ndalo kur prishet teknika, dhe kërko që më parë të hiqet disku."
+   ],
+   "good": "Puno me kohë, duke filluar me 20-30 sekonda. Seria mbaron kur humbet vija e drejtë.",
+   "safety": "Ndalo menjëherë nëse të fillon dhimbja e shpinës.",
+   "easier": "Bëj plank pa peshë ose në gjunjë.",
+   "harder": "Shto peshë me hapa të vegjël në vend të kohës."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Kape shufrën në gjerësinë e supeve ose pak më gjerë.",
+    "Qëndro drejt dhe lëri krahët të varen drejt.",
+    "Shtrëngo barkun dhe mbaje mjekrën në nivel."
+   ],
+   "steps": [
+    "Ngriji supet drejt lart, nga veshët.",
+    "Shtrëngo 1-2 sekonda.",
+    "Uli ngadalë derisa supet të jenë krejt poshtë."
+   ],
+   "good": "Lart supet janë në pikën më të lartë, poshtë janë plotësisht të shtrira.",
+   "safety": "Mos i rrotullo supet; kjo vetëm shton fërkimin në kyç.",
+   "easier": "Përdor gantera.",
+   "harder": "Qëndro 3 sekonda lart."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Mbaji ganterat pranë trupit, me pëllëmbët nga trupi.",
+    "Qëndro drejt dhe lëri krahët të varen drejt.",
+    "Mund ta vendosësh njërën këmbë pak përpara."
+   ],
+   "steps": [
+    "Ngriji supet drejt lart.",
+    "Shtrëngo 1-2 sekonda.",
+    "Uli ngadalë deri në fund."
+   ],
+   "good": "Lart supet janë në pikën më të lartë, poshtë janë të lëshuara.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Përdor peshë të lehtë dhe mbaji krahët rreth 30 gradë anash; kjo mund t'i punojë më shumë muskujt e shpinës së sipërme."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Vendose rrotullën poshtë dhe lidh një shufër të drejtë.",
+    "Bëj një hap prapa dhe qëndro drejt.",
+    "Kape shufrën në gjerësinë e supeve me krahët drejt."
+   ],
+   "steps": [
+    "Ngriji supet lart. Mund të lëvizin pak prapa, duke ndjekur kabllon.",
+    "Shtrëngo 1-2 sekonda.",
+    "Uli ngadalë."
+   ],
+   "good": "Lart supet janë në pikën më të lartë, poshtë janë plotësisht të shtrira.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Qëndro 3 sekonda lart."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Vendosi shufrat e sigurisë që shufra të jetë pak nën gjunjë.",
+    "Vendosi këmbët në gjerësinë e ijeve dhe kape shufrën jashtë këmbëve.",
+    "Shtyji ijet prapa, drejtoje shpinën dhe tendosi krahët."
+   ],
+   "steps": [
+    "Merr frymë dhe shtrëngo barkun.",
+    "Shtyji ijet përpara dhe qëndro drejt me shufrën afër këmbëve.",
+    "Shtyji ijet prapa dhe ule shufrën me kontroll. Mos e përplas te shufrat e sigurisë."
+   ],
+   "good": "Lart ijet janë drejt dhe ti qëndron drejt.",
+   "safety": "Gabimi më i shpeshtë është pesha e tepërt, sepse lëvizja është e shkurtër. Nëse shpina përkulet, merr më pak.",
+   "easier": "Bëj Romanian deadlift.",
+   "harder": "Vendose shufrën më poshtë te kërcinjtë."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Qëndro në mes të trap bar dhe kapi dorezat në qendër.",
+    "Mbaje shpinën drejt dhe ngrije shufrën me këmbë.",
+    "Qëndro drejt dhe lëri krahët të varen drejt."
+   ],
+   "steps": [
+    "Ngriji supet lart dhe fare pak prapa.",
+    "Shtrëngo 1-2 sekonda.",
+    "Uli ngadalë. Pas serisë, ule shufrën në dysheme duke përdorur këmbët."
+   ],
+   "good": "Lart supet janë në pikën më të lartë, poshtë janë plotësisht të shtrira.",
+   "safety": "Ngrije dhe ule shufrën me shpinë të drejtë, si te deadlift.",
+   "easier": "Përdor gantera.",
+   "harder": "Qëndro 3 sekonda lart."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Mbështete parakrahun në stol, me kyçin jashtë buzës.",
+    "Ktheje pëllëmbën lart.",
+    "Mbaje fort ganterën."
+   ],
+   "steps": [
+    "Lëre kyçin të përkulet ngadalë poshtë.",
+    "Ndalo 1 sekondë poshtë.",
+    "Përkule kyçin lart dhe shtrëngo."
+   ],
+   "good": "Poshtë kyçi është plotësisht i hapur, lart është i përkulur.",
+   "safety": "Mos e lër ganterën të rrokulliset te majat e gishtave, sepse kjo e lodh kyçin.",
+   "easier": "Përdor një peshë më të lehtë.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Mbështete parakrahun në stol ose në kofshë, me kyçin jashtë buzës.",
+    "Ktheje pëllëmbën poshtë.",
+    "Zgjidh një peshë të lehtë."
+   ],
+   "steps": [
+    "Lëre kyçin të përkulet ngadalë poshtë.",
+    "Ndalo shkurt poshtë.",
+    "Ngrije shpinën e dorës dhe shtrëngo shkurt."
+   ],
+   "good": "Poshtë kyçi është i përkulur, lart dora është në vijë me parakrahun ose pak më lart.",
+   "safety": "Nëse ke dhimbje nga bërryli i tenistit, pyet më parë një specialist.",
+   "easier": "Përdor një llastik rezistence.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Kape shufrën në gjerësinë e supeve, me pëllëmbët poshtë.",
+    "Mbaji bërrylat të palëvizur pranë trupit.",
+    "Mbaji kyçet e duarve në vijë me parakrahët."
+   ],
+   "steps": [
+    "Mbaji kyçet drejt dhe përkuli krahët për ta ngritur shufrën përpara supeve.",
+    "Ndalo shkurt.",
+    "Uli ngadalë derisa krahët të jenë drejt."
+   ],
+   "good": "Poshtë krahët janë drejt, lart parakrahët janë pothuajse vertikalë.",
+   "safety": "Nëse të dhembin kyçet e duarve, përdor një shufër EZ.",
+   "easier": "Bëj përkulje çekan.",
+   "harder": "Ule peshën për 4 sekonda."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Liroje rrugën ku do të ecësh.",
+    "Qëndro mes peshave, mbaje shpinën drejt dhe ngriji me këmbë.",
+    "Mbaje gjoksin lart dhe supet prapa."
+   ],
+   "steps": [
+    "Shtrëngo barkun dhe ec me hapa të shkurtër e të barabartë.",
+    "Mos i lër peshat të lëkunden.",
+    "Ndalo te distanca që ke zgjedhur, përkuli gjunjët dhe uli peshat."
+   ],
+   "good": "Ec me distancë ose me kohë: 20-40 metra ose 20-40 sekonda.",
+   "safety": "Uli peshat kur prishet qëndrimi. Mos i lësho mbi këmbë.",
+   "easier": "Përdor më pak peshë ose një distancë më të shkurtër.",
+   "harder": "Mbaj peshë vetëm në njërën dorë."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Bashko dy disqe peshe me anët e lëmuara nga jashtë.",
+    "Vendos katër gishta në njërën anë dhe gishtin e madh në tjetrën.",
+    "Mbaji këmbët larg nga poshtë disqeve."
+   ],
+   "steps": [
+    "Shtrëngoji fort disqet me gishta, ngriji dhe mbaji anash trupit.",
+    "Qëndro drejt me supin prapa.",
+    "Uli para se të fillojë të të rrëshqasë kapja."
+   ],
+   "good": "Mbaji me kohë: 15-30 sekonda.",
+   "safety": "Disqet mund të bien mbi këmbë, prandaj vish këpucë të mbyllura.",
+   "easier": "Përdor një disk më të trashë.",
+   "harder": "Mbaji më gjatë ose përdor më shumë peshë."
+  }
+ }
 }

@@ -683,5 +683,1661 @@
    "cue": "Kies 'n ligter gewig."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kniel op 'n mat en sit jou hande effens wyer as jou skouers, vingers vorentoe.",
+    "Loop met jou hande vorentoe totdat jou kop, rug, heupe en knieë een lyn vorm.",
+    "Span jou maag en boude. Jou heupe bly oop en word nie agtertoe gestoot nie."
+   ],
+   "steps": [
+    "Buig jou elmboë en laat sak jou bors tussen jou hande, boarms omtrent 45-60 grade van jou lyf af.",
+    "Stop wanneer jou bors 'n paar sentimeter van die vloer af is.",
+    "Stoot die vloer weg en kom op met jou bors en heupe saam."
+   ],
+   "good": "Jou bors kom baie naby aan die vloer en jou arms is bo reguit.",
+   "safety": "Rus op die sagte deel net bo jou knieskywe, nie op die knieskywe self nie.",
+   "easier": "Doen dit staande met jou hande teen 'n muur of op 'n toonbank.",
+   "harder": "Sak in 3-4 sekondes, of begin met 'n paar gewone opstote."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Sit jou hande effens wyer as jou skouers, vingers vorentoe.",
+    "Hou jou voete bymekaar of heupwydte uitmekaar, op jou tone.",
+    "Span jou maag en boude sodat jou kop, rug, heupe en hakke een lyn vorm."
+   ],
+   "steps": [
+    "Buig jou elmboë en laat sak jou bors tussen jou hande, boarms omtrent 45-60 grade van jou lyf af.",
+    "Stop wanneer jou bors 'n paar sentimeter van die vloer af is.",
+    "Stoot die vloer weg en kom op as een geheel, sonder om jou elmboë met 'n ruk reguit te maak."
+   ],
+   "good": "Jou bors kom baie naby aan die vloer en jou arms is bo reguit.",
+   "safety": "Elmboë wat reguit na die kante wys, sit meer las op die skouers.",
+   "easier": "Sit jou hande op 'n bank of doen dit op jou knieë.",
+   "harder": "Sak stadiger of sit jou voete hoër."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Sit jou hande omtrent een handbreedte wyer as jou skouers, vingers vorentoe.",
+    "Hou jou voete bymekaar of heupwydte uitmekaar, op jou tone.",
+    "Span jou maag en boude sodat jou kop, rug, heupe en hakke een lyn vorm."
+   ],
+   "steps": [
+    "Buig jou elmboë en laat sak jou bors tussen jou hande, boarms omtrent 45-60 grade van jou lyf af.",
+    "Stop wanneer jou bors 'n paar sentimeter van die vloer af is.",
+    "Stoot die vloer weg en kom op as een geheel, sonder om jou elmboë met 'n ruk reguit te maak."
+   ],
+   "good": "Jou bors kom baie naby aan die vloer en jou arms is bo reguit.",
+   "safety": "Elmboë wat reguit na die kante wys, sit meer las op die skouers.",
+   "easier": "Sit jou hande op 'n bank of doen dit op jou knieë.",
+   "harder": "Sak stadiger of sit jou voete hoër."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Sit jou hande onder die middel van jou bors, met jou duime en wysvingers teen mekaar.",
+    "Hou jou lyf reguit van kop tot hakke.",
+    "As jou polse seer is, skuif jou hande 'n paar sentimeter uitmekaar."
+   ],
+   "steps": [
+    "Sak met jou elmboë naby aan jou lyf en na agter gerig.",
+    "Stop wanneer jou bors naby jou hande is.",
+    "Stoot die vloer weg en strek jou arms."
+   ],
+   "good": "Jou bors kom naby aan jou hande en jou arms is bo reguit.",
+   "safety": "As jou polse of elmboë seer is, doen eerder 'n opstoot met jou hande onder jou skouers.",
+   "easier": "Doen dit op jou knieë of met jou hande op 'n bank.",
+   "harder": "Hou die onderste posisie vir 1-2 sekondes."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Sit jou voete op 'n stewige oppervlak wat nie kan gly nie, om mee te begin 20-40 cm hoog.",
+    "Sit jou hande effens wyer as jou skouers.",
+    "Span jou maag en boude en hou jou nek lank."
+   ],
+   "steps": [
+    "Sak met jou boarms omtrent 45 grade van jou lyf af.",
+    "Stop wanneer jou bors naby die vloer is. Jou bors gaan eerste, nie jou gesig nie.",
+    "Hou jou lyf reguit en stoot op."
+   ],
+   "good": "Jou bors is onder naby die vloer en jou arms is bo reguit.",
+   "safety": "Hoe hoër jou voete, hoe meer las op jou skouers. Stop as jy duiselig voel.",
+   "easier": "Doen opstote op die plat vloer.",
+   "harder": "Sit jou voete hoër of dra 'n rugsak met gewig in."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Sit jou hande omtrent twee keer so wyd as jou skouers.",
+    "Draai jou vingers effens na buite.",
+    "Begin met jou voete wyd uitmekaar en bring hulle nader soos jou balans verbeter."
+   ],
+   "steps": [
+    "Skuif jou gewig oor een hand en buig daardie elmboog om te sak.",
+    "Hou die ander arm reguit; dit ondersteun jou net.",
+    "Stoot terug na die middel en ruil dan kante."
+   ],
+   "good": "Jou bors kom naby aan die hand wat werk terwyl die ander arm reguit bly.",
+   "safety": "Hou die boarm wat werk minder as 80 grade van jou lyf af om die skouer te beskerm.",
+   "easier": "Bemeester eers wye opstote of sit jou hande op 'n bank.",
+   "harder": "Ondersteun jouself met net die vingerpunte van die reguit arm."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lê op jou rug, knieë gebuig, voete plat op die vloer.",
+    "Bring die handgewigte met die hulp van jou dye tot langs jou bors.",
+    "Trek jou skouerblaaie agtertoe en af."
+   ],
+   "steps": [
+    "Stoot die handgewigte op tot bo jou bors.",
+    "Laat sak hulle met jou boarms omtrent 45 grade van jou lyf af.",
+    "Laat die agterkant van jou boarms saggies aan die vloer raak, wag 'n halwe sekonde en stoot weer."
+   ],
+   "good": "Jou boarms raak onder aan die vloer en jou arms is bo reguit.",
+   "safety": "Moenie die vloer met jou elmboë stamp nie. Bring die handgewigte ná die stel na jou bors en rol op jou sy om op te staan.",
+   "easier": "Gebruik 'n ligter gewig of stoot een arm op 'n slag.",
+   "harder": "Wag 2 sekondes onder."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Loop uit 'n opstootposisie met jou voete na jou hande toe en lig jou heupe so hoog as jy kan.",
+    "Sit jou hande effens wyer as jou skouers.",
+    "Sit jou gewig op jou hande. Buig jou knieë 'n bietjie as die agterkant van jou bene styf voel."
+   ],
+   "steps": [
+    "Buig jou elmboë en laat sak jou kop tot by 'n punt effens voor jou hande.",
+    "Stop wanneer jou kop naby die vloer is.",
+    "Stoot die vloer weg en stuur jou heupe weer op."
+   ],
+   "good": "Jou kop is 'n paar sentimeter van die vloer af, en jou heupe bly die hele tyd hoog.",
+   "safety": "Moenie gewig op jou nek laat rus nie. Vermy posisies met jou kop na onder as jy gloukoom of onbeheerde hoë bloeddruk het.",
+   "easier": "Sit jou hande op 'n bank of skuif jou voete verder weg.",
+   "harder": "Sit jou voete op 'n stoel."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lê op jou maag met jou voetsole teen 'n muur.",
+    "Sit jou hande langs jou skouers.",
+    "Los oop ruimte voor jou en aan albei kante."
+   ],
+   "steps": [
+    "Stoot op tot in 'n opstootposisie en sit dan een voet teen die muur.",
+    "Gee klein treetjies: jou voete gaan op terwyl jou hande na die muur toe beweeg.",
+    "Stop waar jy jou rug nog reguit kan hou, en kom dan met dieselfde klein treetjies af."
+   ],
+   "good": "Die hoogste punt wat jy kan bereik sonder om beheer te verloor.",
+   "safety": "Hierdie is 'n oefening met jou kop na onder. Moenie dit doen as jy onbeheerde bloeddruk, gloukoom, duiseligheid of skouerpyn het nie.",
+   "easier": "Stop wanneer jou lyf teen 'n hoek van 45 grade is.",
+   "harder": "Beweeg nader totdat jou bors 5-10 cm van die muur af is, en hou."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Sit jou voorarms op die vloer, elmboë skouerwydte uitmekaar.",
+    "Lig jou heupe sodat jou lyf 'n onderstebo V vorm.",
+    "Ontspan jou nek."
+   ],
+   "steps": [
+    "Beweeg jou lyf vorentoe totdat jou skouers verby jou elmboë is.",
+    "Stop wanneer jou ken naby jou hande is.",
+    "Druk jou voorarms in die vloer en stuur jou heupe agtertoe en op."
+   ],
+   "good": "Voor gaan jou skouers verby jou elmboë; agter is jou lyf lank.",
+   "safety": "As jou skouers seer is, beweeg minder vorentoe.",
+   "easier": "Gly in 'n voorarmplank kort entjies vorentoe en agtertoe.",
+   "harder": "Skuif jou voete nader aan jou hande."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Staan regop met jou knieë effens gebuig.",
+    "Hou die handgewigte langs jou dye, elmboë effens gebuig.",
+    "Span jou maag en hou jou skouers weg van jou ore."
+   ],
+   "steps": [
+    "Lig jou arms na die kante, maar omtrent 30 grade voor jou lyf.",
+    "Lei met jou elmboë; jou hande bly gelyk met hulle of effens laer.",
+    "Stop op skouerhoogte en laat sak stadig."
+   ],
+   "good": "Jou arms is bo omtrent gelyk met die vloer.",
+   "safety": "Moenie jou duime bo na die vloer draai nie. As dit seer is, stop laer.",
+   "easier": "Gebruik een arm en hou met die ander hand aan iets vas.",
+   "harder": "Wag 1 sekonde bo."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Staan regop met jou voete heupwydte uitmekaar.",
+    "Hou die handgewigte voor jou dye.",
+    "Span jou maag en buig jou elmboë effens."
+   ],
+   "steps": [
+    "Lig een arm vorentoe asof jy na die muur voor jou reik.",
+    "Wag kort op skouerhoogte.",
+    "Laat sak stadig en ruil dan arms."
+   ],
+   "good": "Jou arm is bo gelyk met die vloer.",
+   "safety": "As dit in jou skouer knyp, draai jou handpalm na binne en stop laer.",
+   "easier": "Buig jou elmboog 'n bietjie meer of gebruik 'n ligter gewig.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "home.superman": {
+   "setup": [
+    "Lê op jou maag met jou arms vorentoe gestrek, handpalms na mekaar toe.",
+    "Hou jou voorkop naby die vloer en jou nek lank.",
+    "Span jou maag effens."
+   ],
+   "steps": [
+    "Lig jou arms en bene gelyktydig 'n paar sentimeter op.",
+    "Knyp jou boude en hou vir 1-3 sekondes.",
+    "Laat sak stadig."
+   ],
+   "good": "Jou boonste bors en dye kom effens van die vloer af. Hoogte is nie die doel nie.",
+   "safety": "Stop as jou rugpyn erger word. Moenie tydens swangerskap op jou maag lê nie.",
+   "easier": "Hou jou arms langs jou sye of lig een arm en die teenoorgestelde been.",
+   "harder": "Hou jou arms eers na die kante uit en later vorentoe gestrek."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lê op jou maag met jou voorkop naby die vloer.",
+    "Strek jou arms vorentoe.",
+    "Trek jou skouerblaaie saggies agtertoe en af."
+   ],
+   "steps": [
+    "Lig jou hande 'n paar sentimeter van die vloer af.",
+    "Hou jou arms reguit en trek 'n wye boog totdat jou hande by jou heupe is.",
+    "Kom met dieselfde pad terug sonder om aan die vloer te raak."
+   ],
+   "good": "Jou hande is aan die een kant voor jou kop en aan die ander kant langs jou heupe.",
+   "safety": "As jou skouer vashaak, maak die boog kleiner.",
+   "easier": "Laat rus jou voorkop op 'n handdoek en raak ná elke halwe boog aan die vloer.",
+   "harder": "Hou 'n klein waterbottel in elke hand."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Maak seker dat die deurkosyn stewig en droog is.",
+    "Hou albei kante van die kosyn op borshoogte vas en sit jou voete naby dit.",
+    "Leun agteroor totdat jou arms reguit is, lyf in een lyn."
+   ],
+   "steps": [
+    "Trek eers jou skouerblaaie bymekaar.",
+    "Trek jou elmboë agtertoe en bring jou bors na die kosyn.",
+    "Wag een sekonde en leun dan stadig agteroor totdat jou arms reguit is."
+   ],
+   "good": "Jou bors kom naby aan die kosyn; agter is jou arms reguit.",
+   "safety": "Moenie 'n los kosyn, 'n glasdeur of 'n gladde vloer gebruik nie.",
+   "easier": "Staan meer regop.",
+   "harder": "Skuif jou voete vorentoe of trek met een arm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Stel 'n stang op middelhoogte en maak seker dat dit nie kan beweeg nie.",
+    "Lê daaronder en hou dit effens wyer as jou skouers vas.",
+    "Sit jou hakke op die vloer, knyp jou boude en maak jou lyf reguit."
+   ],
+   "steps": [
+    "Begin deur jou skouerblaaie agtertoe te trek.",
+    "Trek jou onderste bors na die stang, boarms omtrent 45 grade van jou lyf af.",
+    "Wag kort bo en sak dan totdat jou arms reguit is."
+   ],
+   "good": "Jou bors raak aan die stang of kom baie naby daaraan.",
+   "safety": "As jy tuis 'n tafel gebruik, maak seker dat dit nie kan omval nie.",
+   "easier": "Stel die stang hoër of buig jou knieë.",
+   "harder": "Sit jou voete op 'n bank."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lê op jou maag met jou arms vorentoe gestrek.",
+    "Trek jou maag effens in.",
+    "Hou jou voorkop naby die vloer."
+   ],
+   "steps": [
+    "Lig jou bors 'n paar sentimeter op.",
+    "Swaai jou arms na die kante uit en af tot by jou heupe.",
+    "Buig jou elmboë, hou jou hande naby jou lyf en reik weer vorentoe."
+   ],
+   "good": "Jou arms is voor heeltemal gestrek en kom agter tot by jou heupe.",
+   "safety": "As jou skouers of rug seer is, los jou bors op die vloer.",
+   "easier": "Beweeg een arm op 'n slag.",
+   "harder": "Hou elke eindposisie vir 2 sekondes."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Sit jou voete omtrent skouerwydte uitmekaar met jou tone effens na buite.",
+    "Strek jou arms voor jou uit vir balans.",
+    "Span jou maag en kyk vorentoe."
+   ],
+   "steps": [
+    "Buig jou heupe en knieë saam en sit af tussen jou voete. Jou knieë volg die rigting van jou tone.",
+    "Gaan af solank jou hakke op die vloer en jou rug plat bly.",
+    "Stoot die vloer met jou hele voet weg. Bors en heupe kom saam op."
+   ],
+   "good": "Jou dye is amper gelyk met die vloer, of so diep as jy kan sonder om jou hakke te lig of jou onderrug krom te maak.",
+   "safety": "As jou knieë seer is, gaan minder diep en beweeg stadiger.",
+   "easier": "Sit af op 'n stoel en staan weer op.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Leun met jou rug teen 'n muur, voete omtrent 'n halwe meter voor die muur.",
+    "Sit jou voete heupwydte uitmekaar.",
+    "Hou jou rug en kop teen die muur."
+   ],
+   "steps": [
+    "Gly teen die muur af.",
+    "Stop wanneer jou knieë omtrent 90 grade is, reg bo jou enkels.",
+    "Hou jou hakke op die vloer en jou hande van jou dye af, en hou."
+   ],
+   "good": "Jou dye is gelyk met die vloer. Begin met 20-30 sekondes.",
+   "safety": "As jy jou asem ophou, styg jou bloeddruk, so hou aan asemhaal. As jou knieë seer is, bly hoër.",
+   "easier": "Hou 'n hoër posisie, knieë teen 110-120 grade.",
+   "harder": "Hou langer of sit 'n gewig op jou dye."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Staan met jou voete tussen heup- en skouerwydte uitmekaar.",
+    "Dra skoene en gebruik 'n vloer wat nie glad is nie.",
+    "Hou jou bors op en jou maag gespan."
+   ],
+   "steps": [
+    "Stoot jou heupe agtertoe en sak tot in 'n halwe hurk of effens dieper.",
+    "Spring deur jou heupe, knieë en enkels saam te strek.",
+    "Land sag op die middel van jou voete, buig jou knieë en stoot jou heupe agtertoe om die landing te demp."
+   ],
+   "good": "Elke landing is stil en in balans, met albei voete gelyk op die vloer.",
+   "safety": "Eindig die stel wanneer jou landings slegter word. Met knie- of enkelpyn of tydens swangerskap, hurk sonder om te spring.",
+   "easier": "Kom vinnig op sonder om te spring.",
+   "harder": "Spring hoër, maar net solank jou landings netjies bly."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Staan met jou voete heupwydte uitmekaar.",
+    "Hou jou bors op en jou heupe vorentoe gerig.",
+    "Hou liggies aan iets vas as dit nodig is."
+   ],
+   "steps": [
+    "Tree met een voet agtertoe en effens oorkruis agter jou sonder om jou heupe te draai.",
+    "Hou die meeste van jou gewig op die voorste voet en sak reguit af.",
+    "Stoot deur die voorste hak om terug te kom."
+   ],
+   "good": "Jou voorste dy is amper gelyk met die vloer en jou agterste knie is naby die vloer.",
+   "safety": "As jou knie of heup seer is, is 'n gewone uitvaltree agtertoe 'n beter keuse.",
+   "easier": "Kruis minder en sak minder.",
+   "harder": "Hou handgewigte vas."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Staan met jou voete heupwydte uitmekaar, tone vorentoe.",
+    "Hou jou bors op.",
+    "Los genoeg ruimte aan jou kante."
+   ],
+   "steps": [
+    "Gee 'n wye tree na een kant.",
+    "Stoot jou heupe agtertoe en buig daardie knie terwyl die ander been reguit bly.",
+    "Stoot af met die voet waarmee jy getree het en kom terug na die middel."
+   ],
+   "good": "Die skeen van die been wat werk, is amper vertikaal en albei hakke is op die vloer.",
+   "safety": "As jou binnedy trek, gee 'n kleiner tree.",
+   "easier": "Sak minder of hou aan 'n steun vas.",
+   "harder": "Hou 'n gewig voor jou bors."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lê op jou rug met jou knieë gebuig.",
+    "Sit jou voete heupwydte uitmekaar, hakke naby jou boude.",
+    "Span jou maag effens en bring jou onderrug naby die vloer."
+   ],
+   "steps": [
+    "Stoot deur jou hakke en lig jou heupe.",
+    "Stop wanneer jou skouers, heupe en knieë een lyn vorm.",
+    "Knyp jou boude vir 1-2 sekondes en laat sak stadig."
+   ],
+   "good": "Skouers, heupe en knieë is in een lyn. Hoër gaan belas net jou onderrug.",
+   "safety": "As die agterkant van jou dye kramp, skuif jou hakke 'n bietjie nader aan jou boude.",
+   "easier": "Maak die beweging korter.",
+   "harder": "Gebruik een been of sit 'n gewig op jou heupe."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sit op die rand van 'n stewige bank wat nie kan gly nie, hande langs jou heupe.",
+    "Buig jou knieë, sit jou voete plat op die vloer en skuif jou heupe tot net voor die bank.",
+    "Hou jou skouers weg van jou ore."
+   ],
+   "steps": [
+    "Buig jou elmboë agtertoe en laat sak jou rug naby die bank.",
+    "Stop by 'n elmbooghoek van hoogstens 90 grade, voordat jou skouers trek.",
+    "Druk af met jou hande en strek jou arms."
+   ],
+   "good": "Jou elmboë buig tot hoogstens 90 grade. 'n Trekgevoel in die skouer is die grens.",
+   "safety": "Hierdie oefening neem die skouer tot aan die einde van sy bereik. Moenie dit doen as jy skouerpyn het of ooit jou skouer ontwrig het nie; diamantopstote is die veiliger keuse.",
+   "easier": "Doen diamantopstote op jou knieë.",
+   "harder": "Moenie dieper gaan nie. Gaan oor na diamantopstote of na dips op parallelle stawe."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Stoot 'n stoel teen 'n muur sodat dit nie kan gly nie.",
+    "Sit jou hande op die rand van die sitplek, skouerwydte uitmekaar.",
+    "Tree met jou voete agtertoe en maak jou lyf reguit."
+   ],
+   "steps": [
+    "Sak met jou elmboë naby aan jou lyf.",
+    "Stop wanneer jou bors naby die stoel is.",
+    "Stoot weg en strek jou arms."
+   ],
+   "good": "Jou bors is baie naby aan die sitplek.",
+   "safety": "Moenie 'n stoel gebruik wat wiele het, kan opvou of baie lig is nie.",
+   "easier": "Gebruik 'n hoër oppervlak soos 'n toonbank of 'n muur.",
+   "harder": "Gebruik 'n laer oppervlak of die vloer."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Staan regop en hou die handgewigte langs jou sye.",
+    "Hou jou elmboë langs jou lyf.",
+    "Hou jou polse reguit en jou maag gespan."
+   ],
+   "steps": [
+    "Hou jou elmboë stil en krul die handgewigte op terwyl jy jou handpalms na bo draai.",
+    "Knyp kort wanneer jou voorarms amper vertikaal is.",
+    "Laat sak stadig totdat jou arms reguit is."
+   ],
+   "good": "Jou arms is onder reguit en die handgewigte is bo voor jou skouers.",
+   "safety": "As jou polse seer is, hou jou handpalms na mekaar toe.",
+   "easier": "Doen dit sittend of met een arm op 'n slag.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Staan regop met jou handpalms na jou lyf toe.",
+    "Hou jou elmboë langs jou lyf.",
+    "Hou jou skouers af en agtertoe."
+   ],
+   "steps": [
+    "Lig die handgewigte tot voor jou skouers sonder om jou handpalms te draai.",
+    "Wag kort.",
+    "Laat sak stadig totdat jou arms reguit is."
+   ],
+   "good": "Jou arms is onder reguit en die handgewigte is bo voor jou skouers.",
+   "easier": "Gebruik een arm op 'n slag.",
+   "harder": "Wag 1 sekonde bo."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lê op jou rug en druk jou onderrug in die vloer.",
+    "Lig jou knieë tot 90 grade.",
+    "Sit jou vingerpunte langs jou kop sonder om daaraan te trek."
+   ],
+   "steps": [
+    "Bring een knie na jou bors terwyl die ander been strek.",
+    "Draai jou bolyf en bring die teenoorgestelde skouer na die knie toe.",
+    "Wag 1 sekonde en ruil stadig kante."
+   ],
+   "good": "Jou skouerblad kom van die vloer af en die ander been is reguit.",
+   "safety": "As jou onderrug van die vloer af lig, strek jou been hoër op.",
+   "easier": "Tik tussen herhalings met jou tone aan die vloer.",
+   "harder": "Strek jou been nader aan die vloer."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lê op jou rug met jou arms langs jou sye.",
+    "Druk jou onderrug in die vloer.",
+    "Hou jou bene bymekaar en buig jou knieë effens."
+   ],
+   "steps": [
+    "Lig jou bene totdat hulle reguit op wys.",
+    "Laat sak hulle stadig terwyl jou onderrug op die vloer bly.",
+    "Stop voordat jou onderrug begin lig, en lig dan weer jou bene."
+   ],
+   "good": "Die laagste punt is net voordat jou onderrug lig. Jou bene hoef nie aan die vloer te raak nie.",
+   "safety": "Met rugpyn, doen dit met gebuigde knieë.",
+   "easier": "Buig jou knieë tot 90 grade of gebruik een been op 'n slag.",
+   "harder": "Sak verder en wag 1 sekonde onder."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lê op jou rug en druk jou onderrug in die vloer.",
+    "Sit jou hande langs jou sye.",
+    "Lig albei bene 15-30 cm van die vloer af."
+   ],
+   "steps": [
+    "Hou jou bene reguit en gee klein skoppies, een been ná die ander.",
+    "Hou jou onderrug met elke skop op die vloer.",
+    "Wanneer dit begin lig, lig jou bene hoër of eindig die stel."
+   ],
+   "good": "Werk volgens tyd of 'n aantal skoppe. Die stel eindig wanneer jou onderrug lig.",
+   "safety": "Met rugpyn, hou jou bene hoër.",
+   "easier": "Buig jou knieë of lig jou bene tot 45 grade.",
+   "harder": "Hou jou bene nader aan die vloer."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Kom in 'n opstootposisie met jou skouers bo jou polse.",
+    "Span jou maag en hou jou heupe gelyk met jou skouers.",
+    "Druk die vloer met jou hande weg."
+   ],
+   "steps": [
+    "Trek een knie na jou bors toe.",
+    "Ruil bene en trek die ander knie in.",
+    "Gaan net vinniger solank jou heupe stil bly."
+   ],
+   "good": "Jou knie kom onder jou bors en jou heupe bly op dieselfde hoogte.",
+   "safety": "As jou polse seer is, sit jou hande op 'n bank.",
+   "easier": "Tree stadig of sit jou hande hoër.",
+   "harder": "Trek jou knie na die teenoorgestelde elmboog toe."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Kom in 'n opstootposisie of 'n voorarmplank.",
+    "Hou jou skouers bo jou hande of elmboë.",
+    "Bring jou voete bymekaar en span jou maag en boude."
+   ],
+   "steps": [
+    "Spring jou voete uitmekaar, effens wyer as jou skouers.",
+    "Spring hulle sag weer bymekaar.",
+    "Hou jou heupe en skouers stil."
+   ],
+   "good": "Jou voete gaan oop en toe terwyl jou heupe stil bly.",
+   "safety": "Om die skok van die spring te vermy, tree met een voet op 'n slag uit.",
+   "easier": "Tree uit en in pleks van spring.",
+   "harder": "Doen dit in 'n voorarmplank."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lê op die bank met jou oë onder die stang en jou voete stewig op die vloer.",
+    "Hou die stang effens wyer as jou skouers vas met jou duime daarom. Onder moet jou voorarms vertikaal wees.",
+    "Trek jou skouerblaaie agtertoe en af en hou jou heupe op die bank."
+   ],
+   "steps": [
+    "Haal die stang uit die rak en hou dit bo jou skouers.",
+    "Laat sak dit na jou onderste bors met jou boarms omtrent 45-70 grade van jou lyf af.",
+    "Raak liggies aan jou bors en stoot op en effens agtertoe, sonder om te bons."
+   ],
+   "good": "Die stang raak liggies aan jou bors en jou arms is bo reguit.",
+   "safety": "Stel die veiligheidstawe op borshoogte of oefen saam met 'n maat. As jou skouers seer is, gebruik 'n nouer greep.",
+   "easier": "Gebruik handgewigte of die borsstootmasjien.",
+   "harder": "Wag 1 sekonde op jou bors."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sit op die punt van 'n plat bank met die handgewigte op jou knieë.",
+    "Lê agteroor en gebruik jou knieë om die handgewigte op te help.",
+    "Trek jou skouerblaaie agtertoe en af en hou jou heupe op die bank."
+   ],
+   "steps": [
+    "Stoot die handgewigte op tot bo jou bors.",
+    "Laat sak hulle langs jou bors, boarms omtrent 45 grade van jou lyf af en voorarms vertikaal.",
+    "Stop wanneer jy 'n rek in jou bors voel, en stoot dan."
+   ],
+   "good": "Die handgewigte is onder gelyk met jou bors en jou arms is bo reguit.",
+   "safety": "Bring die handgewigte ná die stel na jou knieë en sit op. Moenie hulle na die kante laat val nie.",
+   "easier": "Gebruik 'n ligter gewig of een arm op 'n slag.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Stel die bank op 30-45 grade.",
+    "Hou die stang effens wyer as jou skouers vas en druk jou skouerblaaie in die bank.",
+    "Hou jou voete op die vloer en jou heupe op die bank."
+   ],
+   "steps": [
+    "Bring die stang bo jou boonste bors.",
+    "Laat sak dit tot net onder jou sleutelbene, voorarms vertikaal.",
+    "Stoot dit met dieselfde pad op."
+   ],
+   "good": "Die stang raak aan jou boonste bors of kom baie naby.",
+   "safety": "Gebruik veiligheidstawe of oefen saam met 'n maat.",
+   "easier": "Gebruik handgewigte of 'n laer bankhoek.",
+   "harder": "Wag 1 sekonde onder."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Stel die bank op 30-45 grade.",
+    "Laat rus die handgewigte op jou knieë en gebruik jou knieë om hulle op te help terwyl jy agteroor lê.",
+    "Trek jou skouerblaaie agtertoe en af."
+   ],
+   "steps": [
+    "Stoot die handgewigte op tot bo jou boonste bors.",
+    "Laat sak hulle langs jou bors, boarms omtrent 45 grade van jou lyf af en voorarms vertikaal.",
+    "Stop wanneer jy 'n rek in jou bors voel, en stoot dan."
+   ],
+   "good": "Die handgewigte is gelyk met jou boonste bors en jy voel daar 'n rek.",
+   "safety": "Bring die handgewigte ná die stel na jou knieë en sit op. Moenie hulle na die kante laat val nie.",
+   "easier": "Gebruik 'n ligter gewig of een arm op 'n slag.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Haak jou bene stewig onder die kussings vas.",
+    "Hou die stang effens wyer as jou skouers vas en trek jou skouerblaaie agtertoe.",
+    "Haal die stang met die hulp van 'n maat uit die rak."
+   ],
+   "steps": [
+    "Laat sak die stang met beheer na jou onderste bors.",
+    "Stop wanneer dit liggies aan jou bors raak.",
+    "Stoot dit op totdat dit bo jou skouers is."
+   ],
+   "good": "Die stang raak aan jou onderste bors.",
+   "safety": "As jy die stang verloor, rol dit na jou nek toe, so moet dit nooit sonder 'n maat doen nie. Vermy posisies met jou kop na onder as jy hoë bloeddruk of gloukoom het.",
+   "easier": "Gebruik handgewigte of die borsstootmasjien.",
+   "harder": "Neem 3-4 sekondes om die stang te laat sak."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lê op jou rug, voete op die vloer, skouerblaaie in die bank gedruk.",
+    "Hou ligte handgewigte bo jou bors, handpalms na mekaar toe.",
+    "Buig jou elmboë effens en behou daardie hoek."
+   ],
+   "steps": [
+    "Maak jou arms in 'n wye boog na die kante oop.",
+    "Stop wanneer jou hande gelyk met jou bors is.",
+    "Bring hulle met dieselfde boog terug, asof jy 'n boom omhels."
+   ],
+   "good": "Onder is jou hande gelyk met jou bors of skouers. Moenie laer gaan nie.",
+   "safety": "Moet nooit hier swaar gewigte gebruik nie. As jy 'n skerp rek in jou skouer voel, maak die beweging korter.",
+   "easier": "Gebruik die pec deck-masjien of kabels.",
+   "harder": "Wag 1 sekonde onder."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Stel die katrolle op skouerhoogte of effens hoër.",
+    "Gee 'n tree vorentoe, een voet voor, en leun effens vorentoe.",
+    "Hou jou bors op en jou elmboë effens gebuig."
+   ],
+   "steps": [
+    "Bring jou hande in 'n wye boog voor jou bymekaar.",
+    "Knyp jou bors vir 1 sekonde.",
+    "Maak stadig oop totdat jou arms gelyk met jou skouers is."
+   ],
+   "good": "Jou hande kom voor bymekaar; agter is jou arms gelyk met jou skouers.",
+   "safety": "As die kabels jou agteroor trek, is die gewig te swaar.",
+   "easier": "Gebruik 'n ligter gewig of gaan sit.",
+   "harder": "Hou 2 sekondes voor."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Stel die katrolle hoog vir die onderste bors, op skouerhoogte vir die middel van die bors of laag vir die boonste bors.",
+    "Staan in die middel, gee 'n tree vorentoe en leun effens uit die heupe vorentoe.",
+    "Hou jou skouers af en jou elmboë effens gebuig."
+   ],
+   "steps": [
+    "Bring jou hande voor jou lyf bymekaar.",
+    "As dit gemaklik voel, kruis jou polse effens en knyp jou bors.",
+    "Maak stadig oop totdat jou arms gelyk met jou lyf is."
+   ],
+   "good": "Jou hande kom voor bymekaar of kruis effens.",
+   "safety": "As die voorkant van jou skouer seer is, moenie jou hande kruis nie.",
+   "easier": "Gebruik een arm op 'n slag.",
+   "harder": "Hou die gekruisde posisie vir 2 sekondes."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Stel die sitplek sodat die handvatsels gelyk met die middel van jou bors is.",
+    "Druk jou rug en skouerblaaie teen die kussing en sit jou voete op die vloer.",
+    "Hou jou polse in lyn met jou voorarms."
+   ],
+   "steps": [
+    "Stoot die handvatsels vorentoe.",
+    "Wag kort wanneer jou arms reguit is, sonder om jou elmboë te ruk.",
+    "Kom stadig terug totdat jy 'n rek in jou bors voel. Moenie die gewigte laat klap nie."
+   ],
+   "good": "Agter is die handvatsels naby jou bors; voor is jou arms reguit.",
+   "safety": "As die handvatsels ver agter jou bors begin, skuif die beginposisie vorentoe.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Stoot met een arm of neem 4 sekondes om terug te kom."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Stel die sitplek sodat jou hande tussen bors- en skouerhoogte is.",
+    "Druk jou rug teen die kussing.",
+    "Buig jou elmboë effens en behou daardie hoek."
+   ],
+   "steps": [
+    "Bring die arms van die masjien voor jou bymekaar.",
+    "Knyp jou bors vir 1 sekonde.",
+    "Maak stadig oop totdat jy 'n gemaklike rek in jou bors voel."
+   ],
+   "good": "Die handvatsels kom voor bymekaar; agter gaan jou arms net effens verby jou lyf.",
+   "safety": "Kies 'n beginposisie wat nie jou skouers agtertoe dwing nie.",
+   "easier": "Maak minder ver oop.",
+   "harder": "Hou 2 sekondes voor."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Staan met jou voete heupwydte uitmekaar, die stang bo die middel van jou voete.",
+    "Buig by jou heupe en hou die stang net buite jou bene vas.",
+    "Raak met jou skene aan die stang, lig jou bors en maak jou rug plat. Jou skouers is effens voor die stang."
+   ],
+   "steps": [
+    "Haal diep asem, span jou maag en trek jou arms styf teen die stang.",
+    "Stoot die vloer met jou voete weg. Bors en heupe kom saam op en die stang bly naby jou bene.",
+    "Eindig regop, stoot dan jou heupe agtertoe en laat sak die stang op dieselfde manier."
+   ],
+   "good": "Bo staan jy regop met reguit heupe en knieë, sonder om agteroor te leun.",
+   "safety": "Eindig die stel as jou rug begin krom trek. As jy 'n skyfletsel of tans rugpyn het, sien eers 'n professionele persoon. As jy die stang met een handpalm na bo en een na onder hou, kan dit die bisepspees van die arm met die handpalm na bo oorlaai.",
+   "easier": "Sit die stang op blokke of gebruik 'n trap bar.",
+   "harder": "Voeg gewig in klein stappe by."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Hou die stang effens wyer as jou skouers vas, handpalms weg van jou af.",
+    "Hang met reguit arms en span jou maag.",
+    "Trek eers jou skouers af, weg van jou ore."
+   ],
+   "steps": [
+    "Trek jou elmboë af na jou ribbes toe om jouself op te lig.",
+    "Wag kort wanneer jou ken by die stang is.",
+    "Sak 2-3 sekondes lank totdat jou arms reguit is."
+   ],
+   "good": "Jou ken is bo gelyk met die stang en jou arms is onder reguit.",
+   "safety": "Moenie van die stang af spring nie; gebruik 'n trappie.",
+   "easier": "Gebruik 'n weerstandsband, 'n hulpmasjien of doen net die stadige pad af.",
+   "harder": "Hang 'n gewig aan jou middel."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Kies die hulp op die masjien. Meer gewig op die stapel beteken meer hulp.",
+    "Hou die handvatsels effens wyer as jou skouers vas en sit jou knieë een ná die ander op die kussing.",
+    "Hang met reguit arms en span jou maag."
+   ],
+   "steps": [
+    "Trek jou elmboë af na jou ribbes toe om jouself op te lig.",
+    "Wag kort wanneer jou ken by die stang is.",
+    "Sak 2-3 sekondes lank totdat jou arms reguit is."
+   ],
+   "good": "Jou ken is bo gelyk met die stang en jou arms is onder reguit.",
+   "safety": "Klim een knie op 'n slag af en hou vas totdat jou voet op die trappie is. Die kussing skiet op.",
+   "easier": "Stel meer hulp of gebruik 'n dikker weerstandsband.",
+   "harder": "Stel elke week of twee 'n bietjie minder hulp."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Stel die kussing sodat dit jou dye stewig vashou.",
+    "Hou die stang effens wyer as jou skouers vas.",
+    "Hou jou bors op en leun hoogstens 20-30 grade agteroor."
+   ],
+   "steps": [
+    "Trek eers jou skouers af.",
+    "Trek jou elmboë af en na jou lyf toe en bring die stang na jou boonste bors.",
+    "Stop wanneer jou elmboë agtertoe pleks van af begin beweeg, en laat die stang dan stadig opgaan."
+   ],
+   "good": "Die stang kom naby aan jou boonste bors en jou arms is bo reguit.",
+   "safety": "Moenie die stang agter jou nek aftrek nie. Dit het geen bewese voordeel nie en belas die skouers en nek.",
+   "easier": "Gebruik 'n nouer greep of een met jou handpalms na mekaar toe.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Hou die stang effens wyer as jou skouers vas.",
+    "Buig jou knieë effens en stoot jou heupe agtertoe, totdat jou bolyf tussen 45 grade en amper gelyk met die vloer is.",
+    "Hou jou rug plat en laat jou arms hang."
+   ],
+   "steps": [
+    "Trek jou elmboë agtertoe en bring die stang na jou naeltjie toe.",
+    "Knyp jou skouerblaaie vir 1 sekonde bymekaar.",
+    "Laat sak die stang stadig sonder om die hoek van jou bolyf te verander."
+   ],
+   "good": "Die stang kom naby aan jou naeltjie en jou arms is onder reguit.",
+   "safety": "Wanneer jou onderrug moeg word, begin jou bolyf opkom. Eindig die stel daar.",
+   "easier": "Doen 'n roei met borssteun of 'n eenarmroei met 'n handgewig.",
+   "harder": "Begin elke herhaling met die stang op die vloer."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Hou 'n breë stang effens wyer as jou skouers vas.",
+    "Sit regop met jou knieë effens gebuig.",
+    "Lig jou bors en trek jou skouers af."
+   ],
+   "steps": [
+    "Trek jou elmboë uit en agtertoe en bring die stang na jou onderste bors.",
+    "Knyp jou skouerblaaie vir 1 sekonde bymekaar.",
+    "Laat stadig los totdat jou arms reguit is, sonder om jou rug krom te maak."
+   ],
+   "good": "Jou elmboë is gelyk met jou lyf of effens daaragter.",
+   "easier": "Gebruik 'n masjien met borssteun.",
+   "harder": "Hou 2 sekondes agter."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Sit jou voete op die platform en buig jou knieë effens.",
+    "Neem die handvatsel en sit regop.",
+    "Lig jou bors en span jou maag."
+   ],
+   "steps": [
+    "Trek eers jou skouerblaaie agtertoe.",
+    "Trek die handvatsel na jou naeltjie met jou elmboë naby aan jou lyf.",
+    "Knyp 1 sekonde en laat stadig los totdat jou arms reguit is."
+   ],
+   "good": "Jou elmboë is effens agter jou lyf; voor is jou arms reguit.",
+   "safety": "Moenie jou rug krom maak wanneer jy die gewig optel of neersit nie.",
+   "easier": "Doen 'n roei met borssteun.",
+   "harder": "Neem 4 sekondes om terug te kom."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Stel die kussing sodat die boonste rand by jou boonste bors is.",
+    "Sit jou voete stewig neer en leun met jou bors teen die kussing.",
+    "Strek jou arms en neem die handvatsels."
+   ],
+   "steps": [
+    "Trek jou elmboë agtertoe en bring die gewig na jou lyf toe.",
+    "Knyp jou skouerblaaie vir 1 sekonde bymekaar.",
+    "Laat sak stadig totdat jou arms reguit is."
+   ],
+   "good": "Jou elmboë gaan bo verby jou lyf en jou arms is onder reguit.",
+   "safety": "Sonder borssteun, hou jou rug plat en stop wanneer dit moeg word.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Hou 2 sekondes bo."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Sit een hand op die bank onder jou skouer en een knie onder jou heup.",
+    "Maak jou rug plat en hou jou nek lank.",
+    "Neem die handgewig met die ander hand en strek jou arm."
+   ],
+   "steps": [
+    "Trek jou elmboog agtertoe na jou heup toe.",
+    "Wag kort by die hoogste punt wat jy kan bereik sonder om jou lyf te draai.",
+    "Laat sak stadig totdat jou arm reguit is, sonder om jou skouer te laat val."
+   ],
+   "good": "Jou elmboog gaan bo verby jou lyf en jou arm is onder reguit.",
+   "safety": "Moenie die handgewig met 'n krom rug van die vloer af gryp nie; buig jou knieë.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Hou die rek vir 1 sekonde onder."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Stel die katrol heel bo en haak 'n reguit stang of 'n tou aan.",
+    "Gee een of twee treë agtertoe, leun uit die heupe vorentoe en buig jou knieë effens.",
+    "Strek jou arms met jou elmboë effens gebuig en behou daardie hoek."
+   ],
+   "steps": [
+    "Bring die stang in 'n wye boog af na jou dye.",
+    "Knyp die spiere aan die kante van jou rug vir 1 sekonde.",
+    "Laat dit stadig opgaan totdat jou arms gelyk met jou kop is."
+   ],
+   "good": "Jou hande is onder by jou dye en bo gelyk met jou ore.",
+   "easier": "Staan meer regop en maak die beweging korter.",
+   "harder": "Hou die rek vir 1 sekonde bo."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Stel die stang in die rak op die hoogte van jou boonste bors en hou dit effens wyer as jou skouers vas.",
+    "Laat rus die stang op jou boonste bors met jou elmboë effens daarvoor.",
+    "Span jou boude en maag."
+   ],
+   "steps": [
+    "Beweeg jou kop effens agtertoe en stoot die stang reguit op, naby jou gesig.",
+    "Wanneer die stang verby jou voorkop is, bring jou kop tussen jou arms.",
+    "Wag kort bo en laat sak die stang op dieselfde manier na jou boonste bors."
+   ],
+   "good": "Bo is die stang, skouers, heupe en die middel van jou voete in een lyn.",
+   "safety": "As jy nie jou arms bo jou kop kan lig sonder om jou rug hol te trek nie, begin sittend of met handgewigte.",
+   "easier": "Doen 'n sittende skouerstoot met handgewigte.",
+   "harder": "Wag 1 sekonde onder."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Stel die bank op 75-85 grade.",
+    "Druk jou heupe en rug teen die kussing en sit jou voete op die vloer.",
+    "Bring die handgewigte tot skouerhoogte, elmboë effens voor jou lyf."
+   ],
+   "steps": [
+    "Stoot die handgewigte op en effens na binne.",
+    "Wag kort wanneer jou arms reguit is, sonder om die handgewigte teen mekaar te stamp.",
+    "Laat sak stadig totdat die handgewigte tussen oor- en skouerhoogte is."
+   ],
+   "good": "Die handgewigte is onder tussen oor- en skouerhoogte en jou arms is bo reguit.",
+   "safety": "Gebruik jou knieë om die handgewigte na die beginposisie te help lig.",
+   "easier": "Gebruik een arm op 'n slag of 'n masjien.",
+   "harder": "Wag 1 sekonde onder."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Buig uit die heupe vorentoe totdat jou bolyf amper gelyk met die vloer is, of leun met jou bors op 'n skuins bank.",
+    "Hou ligte handgewigte met jou handpalms na mekaar toe.",
+    "Buig jou elmboë effens en behou daardie hoek."
+   ],
+   "steps": [
+    "Maak jou arms op skouervlak na die kante oop.",
+    "Hou jou hande in lyn met jou ore; moenie na jou heupe toe trek nie.",
+    "Wag kort en laat sak stadig."
+   ],
+   "good": "Jou arms is gelyk met jou lyf.",
+   "safety": "As jou onderrug moeg word, doen die weergawe op die bank.",
+   "easier": "Leun met jou bors op 'n bank wat op 45 grade gestel is.",
+   "harder": "Hou 2 sekondes bo."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sit op 'n bank met 'n regop rugleuning.",
+    "Hou die handgewigte op kenhoogte met jou handpalms na jou toe.",
+    "Span jou maag en druk jou rug teen die kussing."
+   ],
+   "steps": [
+    "Maak jou elmboë na die kante oop en draai jou handpalms vorentoe.",
+    "Stoot op terwyl jy die draai voltooi.",
+    "Laat sak op dieselfde manier terwyl jy terugdraai."
+   ],
+   "good": "Jou handpalms wys onder na jou toe en bo vorentoe.",
+   "safety": "As jou skouers seer is, doen die skouerstoot met handgewigte sonder om te draai.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Stel die katrol op ooghoogte en haak 'n tou aan.",
+    "Hou die punte van die tou met jou duime na jou toe.",
+    "Gee een of twee treë agtertoe en staan regop."
+   ],
+   "steps": [
+    "Trek die tou na jou gesig toe met jou elmboë hoog en wyd.",
+    "Beweeg jou hande aan die einde langs jou ore uitmekaar en draai jou duime agtertoe.",
+    "Wag 1-2 sekondes en laat stadig los totdat jou arms reguit is."
+   ],
+   "good": "Jou hande is langs jou ore en jou elmboë is op skouerhoogte.",
+   "safety": "Hierdie is nie 'n swaar oefening nie; die doel is beheer.",
+   "easier": "Gebruik 'n weerstandsband.",
+   "harder": "Hou 3 sekondes aan die einde."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Hou die stang wyer as jou skouers vas.",
+    "Staan regop met jou skouers agtertoe.",
+    "As jy al ooit skouerprobleme gehad het, slaan hierdie oefening oor en doen sywaartse ligte."
+   ],
+   "steps": [
+    "Maak jou elmboë na die kante oop en lig die stang naby aan jou lyf.",
+    "Stop voor of wanneer jou elmboë skouerhoogte bereik.",
+    "Laat sak stadig."
+   ],
+   "good": "Die stang is by die middel van jou bors en jou elmboë is nie hoër as jou skouers nie.",
+   "safety": "Hierdie beweging kan die skouer knyp, en kenners verskil daaroor. Moenie dit doen as jou skouers seer is nie.",
+   "easier": "Gebruik handgewigte of doen eerder sywaartse ligte.",
+   "harder": "Doen meer herhalings pleks van gewig by te voeg."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Hou die stang skouerwydte vas, handpalms na bo.",
+    "Hou jou elmboë langs jou lyf.",
+    "Span jou maag en boude."
+   ],
+   "steps": [
+    "Hou jou elmboë stil en krul die stang op tot voor jou skouers.",
+    "Knyp kort bo.",
+    "Laat sak 2-3 sekondes lank totdat jou arms reguit is."
+   ],
+   "good": "Jou arms is onder reguit en jou voorarms is bo amper vertikaal.",
+   "safety": "As jou polse seer is, gebruik 'n EZ-stang.",
+   "easier": "Gebruik handgewigte of 'n kabel.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Stel die sitplek sodat jou oksels op die boonste rand van die kussing rus.",
+    "Lê jou boarms heeltemal op die kussing neer.",
+    "Hou die stang skouerwydte vas."
+   ],
+   "steps": [
+    "Krul die gewig na jou skouers toe.",
+    "Knyp kort bo.",
+    "Laat sak 3 sekondes lank totdat jou arms amper reguit is. Moenie die gewig onder laat val nie."
+   ],
+   "good": "Jou arms is onder reguit, maar jy beheer steeds die gewig.",
+   "safety": "Die las op die bisepspees is onder die grootste, en peesskeure is in seldsame gevalle aangemeld. Voeg gewig in klein stappe by.",
+   "easier": "Gebruik die masjien of een handgewig op 'n slag.",
+   "harder": "Wag 1 sekonde onder met beheer."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Stel die sitplek sodat jou elmboë in lyn met die draaipunt van die masjien is.",
+    "Lê jou boarms op die kussing neer.",
+    "Neem die handvatsels met jou handpalms na bo."
+   ],
+   "steps": [
+    "Krul die handvatsels na jou skouers toe.",
+    "Knyp 1 sekonde.",
+    "Laat 2-3 sekondes lank los totdat jou arms reguit is. Moenie die gewigte laat klap nie."
+   ],
+   "good": "Jou arms is onder reguit en bo heeltemal gebuig.",
+   "safety": "Stop as jy 'n skerp pyn aan die voorkant van jou elmboog voel.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Gebruik een arm op 'n slag."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Stel die katrol heel onder en haak een handvatsel aan.",
+    "Staan met jou rug na die kabel en gee 'n tree vorentoe.",
+    "Laat jou arm agter jou lyf strek, bors vorentoe."
+   ],
+   "steps": [
+    "Hou jou elmboog agter en krul die handvatsel na jou skouer toe.",
+    "Knyp kort.",
+    "Laat stadig los totdat jou arm heeltemal reguit agter jou is."
+   ],
+   "good": "Onder is jou arm reguit agter jou lyf.",
+   "safety": "As die voorkant van jou skouer seer is, staan nader aan die kabel.",
+   "easier": "Doen 'n gewone kabelkrul.",
+   "harder": "Hou die rek vir 1-2 sekondes onder."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Stel die bank op 45-60 grade en leun met jou bors daarop.",
+    "Laat jou arms reguit af hang.",
+    "Druk jou tone stewig in die vloer."
+   ],
+   "steps": [
+    "Krul die gewig sonder om jou boarms enigsins te beweeg.",
+    "Knyp 1 sekonde bo.",
+    "Laat sak stadig totdat jou arms reguit is."
+   ],
+   "good": "Jou arms hang onder reguit en is bo heeltemal gebuig.",
+   "easier": "Gebruik ligter handgewigte.",
+   "harder": "Hou 2 sekondes bo."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Stel die katrol bo jou kop en haak 'n stang of 'n tou aan.",
+    "Staan naby die masjien en leun effens vorentoe.",
+    "Hou jou elmboë vas langs jou lyf."
+   ],
+   "steps": [
+    "Druk die stang af na jou dye deur net jou voorarms te beweeg.",
+    "Wanneer jou arms reguit is, knyp 1 sekonde sonder om jou elmboë te ruk.",
+    "Laat dit stadig opgaan totdat jou voorarms op borshoogte is."
+   ],
+   "good": "Jou arms is onder reguit en jou hande is bo op borshoogte.",
+   "safety": "As jou elmboë seer is, gebruik 'n tou en 'n ligter gewig.",
+   "easier": "Gebruik 'n weerstandsband.",
+   "harder": "Trek die punte van die tou onder uitmekaar."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Hou een handgewig met albei hande onder die boonste plaat vas.",
+    "Lig dit bo jou kop en sit een voet effens voor.",
+    "Trek jou ribbes af en rig jou elmboë vorentoe."
+   ],
+   "steps": [
+    "Hou jou boarms stil en laat sak die handgewig agter jou kop.",
+    "Stop wanneer jou elmboë omtrent 90 grade is of jy 'n gemaklike rek voel.",
+    "Strek jou arms na bo."
+   ],
+   "good": "Die handgewig is onder agter jou nek en jou arms is bo reguit.",
+   "safety": "Maak seker dat die handgewig behoorlik gesluit is. As jou skouers seer is met jou arms bo jou kop, doen eerder die triseps-afdruk.",
+   "easier": "Gebruik een arm met 'n ligte gewig, of 'n kabel.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lê op 'n bank met jou voete op die vloer.",
+    "Hou 'n EZ-stang skouerwydte of effens nouer vas.",
+    "Strek jou arms en kantel jou boarms effens na jou kop toe."
+   ],
+   "steps": [
+    "Hou jou boarms stil en buig net jou elmboë.",
+    "Laat sak die stang tot net agter jou voorkop.",
+    "Strek jou arms en hou jou elmboë in."
+   ],
+   "good": "Die stang is onder net agter jou voorkop en jou arms is bo reguit.",
+   "safety": "Die gewig is bo jou gesig, so oefen saam met 'n maat of gebruik handgewigte. As jou elmboë seer is, gaan oor na die triseps-afdruk.",
+   "easier": "Gebruik handgewigte of lê op die vloer.",
+   "harder": "Wag 1 sekonde onder."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Hou die stang skouerwydte vas. Moenie jou hande so naby bring dat hulle raak nie.",
+    "Trek jou skouerblaaie agtertoe en sit jou voete op die vloer.",
+    "Bring die stang bo jou skouers."
+   ],
+   "steps": [
+    "Laat sak die stang na jou onderste bors met jou elmboë naby aan jou ribbes.",
+    "Stop wanneer dit liggies aan jou bors raak.",
+    "Stoot totdat jou arms reguit is."
+   ],
+   "good": "Die stang raak aan jou bors en jou arms is bo reguit.",
+   "safety": "Gebruik veiligheidstawe of oefen saam met 'n maat. As jou polse seer is, hou die stang effens wyer vas.",
+   "easier": "Gebruik handgewigte of 'n masjien.",
+   "harder": "Wag 1 sekonde op jou bors."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Sit een hand op 'n bank of op jou knie en buig uit die heupe vorentoe.",
+    "Hou jou rug plat.",
+    "Lig jou boarm totdat dit gelyk met jou lyf is en buig jou elmboog tot 90 grade."
+   ],
+   "steps": [
+    "Hou jou boarm stil en beweeg jou voorarm agtertoe.",
+    "Wanneer jou arm reguit is, knyp 1 sekonde.",
+    "Kom stadig terug na 90 grade."
+   ],
+   "good": "Jou arm is agter heeltemal reguit.",
+   "easier": "Gebruik een arm en 'n ligte gewig.",
+   "harder": "Gebruik 'n kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hou een handgewig regop met albei hande, naby aan jou bors.",
+    "Sit jou voete omtrent skouerwydte uitmekaar met jou tone effens na buite.",
+    "Elmboë wys af, bors bly op, maag gespan."
+   ],
+   "steps": [
+    "Buig jou heupe en knieë saam en sit af tussen jou voete. Jou knieë volg die rigting van jou tone.",
+    "Laat jou elmboë tussen jou knieë deurgaan en hou die handgewig teen jou bors.",
+    "Stoot die vloer met jou hele voet weg. Bors en heupe kom saam op."
+   ],
+   "good": "Jou dye is amper gelyk met die vloer, of so diep as jy kan sonder om jou hakke te lig of jou onderrug krom te maak.",
+   "safety": "Moenie dat die handgewig jou vorentoe trek nie. As dit gebeur, gebruik minder gewig.",
+   "easier": "Hurk sonder gewig of tot op 'n kis.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Stel die stang effens laer as skouerhoogte en laat rus dit op jou boonste rug, nie op jou nek nie.",
+    "Knyp jou skouerblaaie, hou die stang styf vas en gee 2-3 klein treetjies agtertoe.",
+    "Sit jou voete omtrent skouerwydte uitmekaar met jou tone effens na buite."
+   ],
+   "steps": [
+    "Asem in en span jou hele maaggebied.",
+    "Buig jou heupe en knieë saam en sit af tussen jou voete. Jou knieë volg die rigting van jou tone.",
+    "Stoot die vloer met jou hele voet weg. Bors en heupe kom saam op."
+   ],
+   "good": "Jou dye is amper gelyk met die vloer, of so diep as jy kan sonder om jou hakke te lig of jou onderrug krom te maak.",
+   "safety": "Stel die veiligheidstawe op jou laagste punt. Dit is normaal dat jou knieë effens verby jou tone beweeg; as jy hulle agtertoe dwing, skuif die las na jou heupe en onderrug.",
+   "easier": "Doen 'n goblet squat of hurk tot op 'n kis.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Druk jou rug en heupe heeltemal teen die kussing.",
+    "Sit jou voete in die middel van die platform, tussen heup- en skouerwydte.",
+    "Hou die gewig met jou bene voordat jy die veiligheidslot losmaak."
+   ],
+   "steps": [
+    "Buig jou knieë in die rigting van jou tone en laat sak die platform.",
+    "Stop wanneer jou knieë omtrent 90 grade is, of net voordat jou heupe van die kussing af lig.",
+    "Stoot deur jou hakke en die middel van jou voete, en eindig sonder om jou knieë heeltemal te sluit."
+   ],
+   "good": "Onder is jou knieë omtrent 90 grade met jou heupe op die kussing; bo is jou knieë effens gebuig.",
+   "safety": "Moet nooit jou knieë met 'n ruk reguit maak nie. Hou die syhandvatsels vas en hou jou hande van jou knieë af.",
+   "easier": "Gebruik 'n ligter gewig en 'n korter beweging.",
+   "harder": "Gebruik een been op 'n slag."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Staan regop met jou voete heupwydte uitmekaar.",
+    "Hou handgewigte langs jou sye of begin sonder gewig.",
+    "Span jou maag en kyk vorentoe."
+   ],
+   "steps": [
+    "Gee 'n medium tree vorentoe.",
+    "Buig albei knieë en laat sak jou agterste knie totdat dit 'n paar sentimeter van die vloer af is.",
+    "Stoot deur jou hele voorste voet en staan op."
+   ],
+   "good": "Jou voorste dy is amper gelyk met die vloer en jou agterste knie stop voordat dit aan die vloer raak.",
+   "safety": "As jou knieë seer is, is dit gewoonlik gemakliker om agtertoe te tree.",
+   "easier": "Bly op een plek sonder om te tree, of hou aan iets vas.",
+   "harder": "Doen lopende uitvaltreë of gebruik meer gewig."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Staan voor 'n stewige kis of bank wat hoogstens kniehoogte is.",
+    "Sit een hele voet daarop, hak ingesluit.",
+    "Span jou maag en kyk vorentoe."
+   ],
+   "steps": [
+    "Stoot deur die voet op die kis en staan regop.",
+    "Moenie met die voet op die vloer afstoot nie; dit volg net.",
+    "Tree stadig met dieselfde voet af. Voltooi een kant of ruil bene om die beurt."
+   ],
+   "good": "Bo is jou knie en heup reguit en jy staan 'n oomblik stil.",
+   "safety": "Maak seker dat die kis nie kan gly of omval nie.",
+   "easier": "Gebruik 'n laer trappie, of hou aan iets vas.",
+   "harder": "Hou handgewigte vas of sak in 3 sekondes."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Druk jou rug teen die kussing en bring jou knieë in lyn met die draaipunt van die masjien.",
+    "Stel die onderste kussing net bo jou enkels.",
+    "Hou die syhandvatsels vas."
+   ],
+   "steps": [
+    "Strek jou bene.",
+    "Knyp 1 sekonde bo. Moenie die gewig op skop nie.",
+    "Laat sak stadig totdat jou knieë omtrent 90 grade is."
+   ],
+   "good": "Jou bene is bo reguit en jou knieë is onder minstens 90 grade gebuig.",
+   "safety": "Ná 'n kruisligamentoperasie of met kniepyn, vra 'n professionele persoon voordat jy dit doen.",
+   "easier": "Gebruik 'n ligte gewig binne 'n pynvrye bereik.",
+   "harder": "Gebruik een been op 'n slag of hou 2 sekondes bo."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Bring jou knieë in lyn met die draaipunt van die masjien.",
+    "Stel die kussing effens bo jou hakke, onder jou kuite.",
+    "As jy lê, druk jou heupe in die kussing. As jy sit, trek die kussing oor jou dye styf vas."
+   ],
+   "steps": [
+    "Trek jou hakke na jou boude toe.",
+    "Wanneer jou knieë verby 90 grade gebuig is, knyp 1 sekonde.",
+    "Laat stadig los totdat jou bene amper reguit is."
+   ],
+   "good": "Jou knieë buig verby 90 grade en jou bene strek weer op pad terug.",
+   "safety": "As die agterkant van jou dye kramp, gebruik 'n ligter gewig.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Gebruik een been op 'n slag. As jou gimnasium albei masjiene het, bou die sittende een die spier meer."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Hou die stang op skouerwydte voor jou dye.",
+    "Sit jou voete heupwydte uitmekaar, buig jou knieë effens en behou daardie hoek.",
+    "Lig jou bors en hou jou skouers agtertoe."
+   ],
+   "steps": [
+    "Stoot jou heupe agtertoe asof jy aan die muur agter jou wil raak.",
+    "Laat gly die stang naby aan jou bene af.",
+    "Stop wanneer jou heupe nie verder agtertoe kan gaan nie, stoot hulle dan vorentoe en staan op."
+   ],
+   "good": "Vir die meeste mense eindig die stang tussen net onder die knie en die middel van die skeen. Jou soepelheid besluit, nie die vloer nie.",
+   "safety": "Moenie jou rug krom maak om dieper te gaan nie. Met rugpyn, vra eers 'n professionele persoon.",
+   "easier": "Gebruik handgewigte en 'n korter beweging.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hou die handgewigte voor jou dye, handpalms na jou toe.",
+    "Sit jou voete heupwydte uitmekaar, buig jou knieë effens en behou daardie hoek.",
+    "Lig jou bors en hou jou skouers agtertoe."
+   ],
+   "steps": [
+    "Stoot jou heupe agtertoe asof jy aan die muur agter jou wil raak.",
+    "Laat gly die handgewigte naby aan jou bene af.",
+    "Stop wanneer jou heupe nie verder agtertoe kan gaan nie, stoot hulle dan vorentoe en staan op."
+   ],
+   "good": "Vir die meeste mense eindig die handgewigte tussen net onder die knie en die middel van die skeen. Jou soepelheid besluit, nie die vloer nie.",
+   "safety": "Moenie jou rug krom maak om dieper te gaan nie. Met rugpyn, vra eers 'n professionele persoon.",
+   "easier": "Gebruik 'n ligter gewig en 'n korter beweging.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Sit jou voete wyd uitmekaar en draai jou tone 30-45 grade na buite.",
+    "Die stang is bo die middel van jou voete. Hou dit skouerwydte vas, met jou hande tussen jou bene.",
+    "Stoot jou knieë na jou tone toe, lig jou bors en hou jou skouers effens voor die stang."
+   ],
+   "steps": [
+    "Asem in, span jou maag en trek jou arms styf teen die stang.",
+    "Hou jou knieë uit en stoot die vloer met jou voete uitmekaar.",
+    "Wanneer die stang verby jou knieë is, bring jou heupe vorentoe en staan regop. Laat sak met beheer."
+   ],
+   "good": "Heupe en knieë strek bo saam, sonder om agteroor te leun.",
+   "safety": "Die gewigplate kan baie naby aan jou tone wees, so kyk voordat jy lig. As jou lies seer is, staan nouer.",
+   "easier": "Doen 'n sumo deadlift met 'n kettlebell.",
+   "harder": "Voeg gewig in klein stappe by."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Laat rus die onderste rand van jou skouerblaaie op 'n bank.",
+    "Sit die stang met 'n kussing in die vou van jou heupe.",
+    "Sit jou voete so neer dat jou skene bo vertikaal is."
+   ],
+   "steps": [
+    "Trek jou ken effens in en hou jou ribbes af.",
+    "Stoot deur jou hakke en lig jou heupe totdat hulle gelyk met jou skouers en knieë is.",
+    "Knyp 1-2 sekondes en laat sak stadig."
+   ],
+   "good": "Bo is jou bolyf gelyk met die vloer en jou skene is vertikaal.",
+   "safety": "Maak seker dat die bank nie kan gly nie. Knyp bo jou boude pleks van jou rug hol te trek.",
+   "easier": "Doen die glute bridge op die vloer.",
+   "harder": "Gebruik een been of hou 3 sekondes bo."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Stel die katrol heel onder en haak die enkelband aan.",
+    "Staan met jou gesig na die masjien, hou daaraan vas en leun effens vorentoe.",
+    "Buig die knie van jou staanbeen effens en span jou maag."
+   ],
+   "steps": [
+    "Beweeg jou been uit die heup agtertoe en effens op.",
+    "Gaan net so ver as wat jou onderrug stil bly, en knyp dan 1 sekonde.",
+    "Kom stadig terug."
+   ],
+   "good": "Die beweging eindig voordat jou onderrug hol trek. Dit is 'n klein beweging.",
+   "easier": "Doen dit op jou hande en knieë sonder gewig.",
+   "harder": "Hou 2-3 sekondes bo."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Sit die buitekant van jou knieë teen die kussings.",
+    "Sit regop of leun effens uit die heupe vorentoe.",
+    "Hou die handvatsels vas en span jou maag."
+   ],
+   "steps": [
+    "Stoot jou knieë uit so ver as wat gemaklik is.",
+    "Knyp 1 sekonde.",
+    "Maak stadig toe sonder om die gewigte te laat klap."
+   ],
+   "good": "Die wydste posisie wat jy kan bereik terwyl jou bolyf stil bly.",
+   "safety": "Stop as jy 'n skerp pyn aan die kant van jou heup voel.",
+   "easier": "Gebruik 'n weerstandsband.",
+   "harder": "Hou die oop posisie vir 2-3 sekondes."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Staan voor 'n bank wat omtrent kniehoogte is.",
+    "Sit die bokant van jou agterste voet op die bank.",
+    "Skuif jou voorste voet ver genoeg vorentoe dat die hak onder op die vloer bly."
+   ],
+   "steps": [
+    "Hou omtrent 80 persent van jou gewig op jou voorste voet.",
+    "Sak reguit af en bring jou agterste knie naby die vloer.",
+    "Stoot deur jou hele voorste voet en staan op."
+   ],
+   "good": "Jou voorste dy is amper gelyk met die vloer.",
+   "safety": "Vind eers jou balans sonder gewig.",
+   "easier": "Hou jou agterste voet op die vloer.",
+   "harder": "Voeg handgewigte by. Om jou boude meer te laat werk, leun effens uit die heupe vorentoe."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Sit die voorste helfte van jou voete op 'n trappie en laat jou hakke vry hang.",
+    "Hou aan iets vas.",
+    "Hou jou knieë reguit, maar nie gesluit nie."
+   ],
+   "steps": [
+    "Laat sak jou hakke totdat jy 'n rek voel en wag 1 sekonde.",
+    "Lig jouself so hoog as jy kan op die balle van jou voete.",
+    "Knyp 1 sekonde en laat sak 2-3 sekondes lank."
+   ],
+   "good": "Jou hakke is onder laer as die trappie, en jy staan bo hoog op jou tone.",
+   "safety": "Met Achillespeespyn, moenie heeltemal af gaan nie.",
+   "easier": "Gebruik albei voete op die plat vloer.",
+   "harder": "Gebruik een voet op 'n slag."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Sit die voorste helfte van jou voete op die platform.",
+    "Stel die kussing op jou dye, net bo jou knieë.",
+    "Maak die veiligheidslot los."
+   ],
+   "steps": [
+    "Laat sak jou hakke so ver as jy kan en wag 1 sekonde.",
+    "Lig jouself so hoog as jy kan en knyp.",
+    "Kom stadig terug."
+   ],
+   "good": "Jy voel onder 'n volle rek en kom bo heeltemal op.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Wag 2 sekondes onder."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Stel die skouerkussings op jou lengte.",
+    "Sit die voorste helfte van jou voete op die platform.",
+    "Hou jou knieë reguit, maar nie gesluit nie, en span jou maag."
+   ],
+   "steps": [
+    "Laat sak jou hakke stadig totdat jy 'n rek voel en wag 1 sekonde.",
+    "Lig jouself so hoog as jy kan op die balle van jou voete.",
+    "Knyp 1 sekonde en laat sak stadig."
+   ],
+   "good": "Jou hakke is onder laer as die platform, en bo bereik jy jou hoogste punt.",
+   "safety": "Moenie jou onderrug onder swaar gewig hol trek nie.",
+   "easier": "Doen dit op 'n trappie sonder gewig.",
+   "harder": "Gebruik een voet op 'n slag. Om die kuite te bou, werk staan beter as sit."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Druk jou rug en heupe teen die kussing en bring jou skouers onder die skouerkussings.",
+    "Sit jou voete skouerwydte uitmekaar in die middel van die platform, tone effens na buite.",
+    "Maak die veiligheidslot net los wanneer jou bene die gewig hou."
+   ],
+   "steps": [
+    "Buig jou knieë in die rigting van jou tone en sak stadig.",
+    "Stop wanneer jou dye gelyk met die platform is, of voordat jou hakke lig.",
+    "Stoot met jou hele voet en moenie jou knieë heeltemal sluit nie."
+   ],
+   "good": "Jou dye is gelyk met die platform of effens laer, en jou hakke bly plat.",
+   "safety": "As jou voete te hoog op die platform is, lig jou heupe onder van die kussing af en dra jou onderrug die las.",
+   "easier": "Gebruik 'n kort beweging en min gewig.",
+   "harder": "Wag 1-2 sekondes onder."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lê op jou rug met jou knieë gebuig.",
+    "Hou 'n gewigplaat op jou bors, of met reguit arms daarbo.",
+    "Bring jou onderrug naby die vloer."
+   ],
+   "steps": [
+    "Trek jou ribbes na jou heupe toe en lig jou skouerblaaie van die vloer af.",
+    "Knyp 1 sekonde.",
+    "Laat sak stadig sonder om jou maag te ontspan."
+   ],
+   "good": "Jou skouerblaaie kom van die vloer af en jou onderrug bly onder.",
+   "safety": "As jou nek seer is, ondersteun jou kop met een hand.",
+   "easier": "Doen crunches sonder gewig.",
+   "harder": "Hou 2 sekondes bo."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Hou die stang skouerwydte vas.",
+    "Trek jou skouers weg van jou ore en hou op swaai.",
+    "Kantel jou heupe effens onder jou lyf in."
+   ],
+   "steps": [
+    "Lig jou bene of knieë voor jou op.",
+    "Krul bo jou heupe na jou bors toe. Dit is die deel wat jou maagspiere regtig laat werk.",
+    "Laat sak stadig sonder om te swaai."
+   ],
+   "good": "Jou dye is bo horisontaal en jou heupe krul na bo.",
+   "safety": "As jou skouers seer is, gebruik 'n toestel met armsteun.",
+   "easier": "Buig jou knieë.",
+   "harder": "Hou jou bene reguit."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Kniel met jou gesig na die katrol en hou die tou aan albei kante van jou kop vas.",
+    "Hou jou heupe vas bo jou knieë.",
+    "Begin met jou rug lank."
+   ],
+   "steps": [
+    "Krul jou bolyf asof jy jou ribbes na jou heupe toe trek.",
+    "Wanneer jou elmboë naby jou dye kom, knyp 1 sekonde.",
+    "Kom stadig op sonder om jou maag te ontspan."
+   ],
+   "good": "Jou elmboë kom naby aan die middel van jou dye en jou heupe beweeg nie.",
+   "safety": "Met rugpyn, gebruik 'n ligte gewig en 'n kort beweging.",
+   "easier": "Doen crunches op die vloer.",
+   "harder": "Hou 2 sekondes onder."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lê op 'n plat bank en hou dit stewig agter jou kop vas.",
+    "Trek jou knieë in en lig jou heupe sodat jou gewig op jou boonste rug is, nie op jou nek nie.",
+    "Strek jou bene op en maak jou lyf reguit."
+   ],
+   "steps": [
+    "Hou die reguit lyn van skouers tot voete en laat sak stadig.",
+    "Stop voordat jou onderrug hol trek.",
+    "Kom in dieselfde lyn op, of trek jou knieë in om terug te kom."
+   ],
+   "good": "Die laagste punt waar jy die reguit lyn kan hou.",
+   "safety": "Moenie gewig op jou nek sit nie. Moenie dit doen as jy rug- of nekprobleme het nie.",
+   "easier": "Hou jou knieë ingetrek, of doen net die pad af.",
+   "harder": "Eers met een been reguit, dan met albei."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Stel die bank op 'n klein hoek en haak jou voete vas.",
+    "Kruis jou arms op jou bors.",
+    "Span jou maag en trek jou ribbes af."
+   ],
+   "steps": [
+    "Maak jou rug rond en sak werwel vir werwel af.",
+    "Stop wanneer jou skouerblaaie aan die kussing raak.",
+    "Krul met jou maagspiere weer op."
+   ],
+   "good": "Jou skouerblaaie raak onder liggies aan die kussing en jou bolyf is bo amper vertikaal.",
+   "safety": "As jou onderrug op pad af hol trek, dra dit die las. Met rugpyn, doen crunches.",
+   "easier": "Doen crunches op die plat vloer.",
+   "harder": "Hou 'n gewigplaat op jou bors."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sit op die vloer met jou knieë gebuig.",
+    "Leun net so ver agteroor as wat jou rug reguit bly.",
+    "Hou die gewig met albei hande voor jou bors. Hou jou hakke eers op die vloer."
+   ],
+   "steps": [
+    "Draai jou skouers en bors na een kant.",
+    "Wag kort wanneer die gewig langs jou heup is.",
+    "Draai deur die middel na die ander kant."
+   ],
+   "good": "Jou bors draai sywaarts, nie net jou arms nie.",
+   "safety": "Draai onder las kan die onderrug oorlaai. Moenie dit met 'n skyfletsel doen nie.",
+   "easier": "Doen dit sonder gewig, voete op die vloer.",
+   "harder": "Lig jou voete."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Stel die kussing net onder die vou van jou heupe, sodat jy vry by die heupe kan buig.",
+    "Haak jou voete op die platform vas.",
+    "Hou 'n gewigplaat op jou bors en hou jou rug plat."
+   ],
+   "steps": [
+    "Hou jou rug stil en buig by die heupe vorentoe.",
+    "Stop wanneer jy 'n rek aan die agterkant van jou dye voel.",
+    "Knyp jou boude en kom op totdat jou lyf een lyn vorm."
+   ],
+   "good": "Bo is jou kop, rug en bene in een lyn, sonder om agteroor te buig.",
+   "safety": "As die kussing te hoog is, doen jou onderrug die werk. Met rugpyn, begin sonder gewig.",
+   "easier": "Gebruik geen gewig nie en maak die beweging korter.",
+   "harder": "Hou 2 sekondes bo."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Sit jou elmboë onder jou skouers.",
+    "Vra iemand om die gewigplaat op jou onderrug te sit, naby jou heupe.",
+    "Sit jou voete heupwydte uitmekaar."
+   ],
+   "steps": [
+    "Knyp jou boude en trek jou ribbes af.",
+    "Stoot die vloer met jou elmboë weg en hou jou lyf reguit.",
+    "Stop wanneer jou vorm breek, en laat die plaat eers afhaal."
+   ],
+   "good": "Werk volgens tyd en begin met 20-30 sekondes. Die stel eindig wanneer jy die reguit lyn verloor.",
+   "safety": "Stop dadelik as jou rug begin seer word.",
+   "easier": "Doen 'n plank sonder gewig of op jou knieë.",
+   "harder": "Voeg gewig in klein stappe by pleks van meer tyd."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Hou die stang skouerwydte of effens wyer vas.",
+    "Staan regop en laat jou arms reguit hang.",
+    "Span jou maag en hou jou ken gelyk."
+   ],
+   "steps": [
+    "Lig jou skouers reguit op na jou ore toe.",
+    "Knyp 1-2 sekondes.",
+    "Laat sak stadig totdat jou skouers heeltemal af is."
+   ],
+   "good": "Jou skouers is bo op hul hoogste punt en onder heeltemal gerek.",
+   "safety": "Moenie jou skouers rol nie; dit veroorsaak net meer wrywing in die gewrig.",
+   "easier": "Gebruik handgewigte.",
+   "harder": "Hou 3 sekondes bo."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hou die handgewigte langs jou sye met jou handpalms na jou lyf toe.",
+    "Staan regop en laat jou arms reguit hang.",
+    "Jy kan een voet effens voor sit."
+   ],
+   "steps": [
+    "Lig jou skouers reguit op.",
+    "Knyp 1-2 sekondes.",
+    "Laat sak stadig heeltemal af."
+   ],
+   "good": "Jou skouers is bo op hul hoogste punt en onder ontspanne.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Gebruik 'n ligte gewig en hou jou arms omtrent 30 grade na die kante uit; dit kan die boonste rugspiere meer laat werk."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Stel die katrol heel onder en haak 'n reguit stang aan.",
+    "Gee 'n tree agtertoe en staan regop.",
+    "Hou die stang skouerwydte met reguit arms vas."
+   ],
+   "steps": [
+    "Lig jou skouers op. Hulle mag effens agtertoe beweeg, saam met die kabel.",
+    "Knyp 1-2 sekondes.",
+    "Laat sak stadig."
+   ],
+   "good": "Jou skouers is bo op hul hoogste punt en onder heeltemal gerek.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Hou 3 sekondes bo."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Stel die veiligheidstawe sodat die stang net onder jou knieë is.",
+    "Sit jou voete heupwydte uitmekaar en hou die stang buite jou bene vas.",
+    "Stoot jou heupe agtertoe, maak jou rug plat en trek jou arms styf."
+   ],
+   "steps": [
+    "Asem in en span jou maag.",
+    "Stoot jou heupe vorentoe en staan regop met die stang naby jou bene.",
+    "Stoot jou heupe agtertoe en laat sak die stang met beheer. Moenie dit op die veiligheidstawe neersmyt nie."
+   ],
+   "good": "Bo is jou heupe reguit en jy staan regop.",
+   "safety": "Die algemeenste fout is te veel gewig omdat die beweging kort is. As jou rug krom trek, gebruik minder.",
+   "easier": "Doen die Romanian deadlift.",
+   "harder": "Stel die stang laer teen jou skene."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Staan in die middel van die trap bar en hou die middel van die handvatsels vas.",
+    "Hou jou rug plat en lig die stang met jou bene.",
+    "Staan regop en laat jou arms reguit hang."
+   ],
+   "steps": [
+    "Lig jou skouers op en baie effens agtertoe.",
+    "Knyp 1-2 sekondes.",
+    "Laat sak stadig. Sit die stang ná die stel met jou bene neer."
+   ],
+   "good": "Jou skouers is bo op hul hoogste punt en onder heeltemal gerek.",
+   "safety": "Tel die stang met 'n plat rug op en sit dit so neer, soos in die deadlift.",
+   "easier": "Gebruik handgewigte.",
+   "harder": "Hou 3 sekondes bo."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Laat rus jou voorarm op 'n bank met jou pols oor die rand.",
+    "Draai jou handpalm na bo.",
+    "Hou die handgewig stewig vas."
+   ],
+   "steps": [
+    "Laat jou pols stadig af buig.",
+    "Wag 1 sekonde onder.",
+    "Krul jou pols op en knyp."
+   ],
+   "good": "Jou pols is onder heeltemal oop en bo gebuig.",
+   "safety": "Moenie die handgewig na jou vingerpunte laat rol nie, want dit belas jou pols.",
+   "easier": "Gebruik 'n ligter gewig.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Laat rus jou voorarm op 'n bank of op jou dy met jou pols oor die rand.",
+    "Draai jou handpalm na onder.",
+    "Kies 'n ligte gewig."
+   ],
+   "steps": [
+    "Laat jou pols stadig af buig.",
+    "Wag kort onder.",
+    "Lig die rugkant van jou hand op en knyp kort."
+   ],
+   "good": "Jou pols is onder gebuig, en jou hand is bo gelyk met jou voorarm of effens hoër.",
+   "safety": "As jy tenniselmboogpyn het, vra eers 'n professionele persoon.",
+   "easier": "Gebruik 'n weerstandsband.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Hou die stang skouerwydte vas, handpalms na onder.",
+    "Hou jou elmboë vas langs jou lyf.",
+    "Hou jou polse in lyn met jou voorarms."
+   ],
+   "steps": [
+    "Hou jou polse reguit en krul die stang op tot voor jou skouers.",
+    "Wag kort.",
+    "Laat sak stadig totdat jou arms reguit is."
+   ],
+   "good": "Jou arms is onder reguit en jou voorarms is bo amper vertikaal.",
+   "safety": "As jou polse seer is, gebruik 'n EZ-stang.",
+   "easier": "Doen hamerkrulle.",
+   "harder": "Neem 4 sekondes om die gewig te laat sak."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Maak die pad oop waar jy gaan loop.",
+    "Staan tussen die gewigte, hou jou rug plat en lig hulle met jou bene.",
+    "Hou jou bors op en jou skouers agtertoe."
+   ],
+   "steps": [
+    "Span jou maag en loop met kort, egalige treë.",
+    "Moenie die gewigte laat swaai nie.",
+    "Stop by die afstand wat jy gekies het, buig jou knieë en sit die gewigte neer."
+   ],
+   "good": "Loop volgens afstand of tyd: 20-40 meter of 20-40 sekondes.",
+   "safety": "Sit die gewigte neer wanneer jou houding breek. Moenie hulle op jou voete laat val nie.",
+   "easier": "Gebruik minder gewig of 'n korter afstand.",
+   "harder": "Dra 'n gewig in net een hand."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Sit twee gewigplate teen mekaar met die gladde kante na buite.",
+    "Sit vier vingers aan die een kant en jou duim aan die ander kant.",
+    "Hou jou voete onder die plate uit."
+   ],
+   "steps": [
+    "Knyp die plate stewig vas, lig hulle en hou hulle langs jou sy.",
+    "Staan regop met jou skouer agtertoe.",
+    "Sit hulle neer voordat jou greep begin gly."
+   ],
+   "good": "Hou volgens tyd: 15-30 sekondes.",
+   "safety": "Die plate kan op jou voete val, so dra toe skoene.",
+   "easier": "Gebruik een dikker plaat.",
+   "harder": "Hou langer of gebruik meer gewig."
+  }
+ }
 }

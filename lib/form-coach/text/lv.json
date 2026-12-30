@@ -683,5 +683,1661 @@
    "cue": "Izvēlies mazāku svaru."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Nometies ceļos uz paklājiņa un novieto rokas mazliet platāk par pleciem, pirksti uz priekšu.",
+    "Ej ar rokām uz priekšu, līdz galva, mugura, gurni un ceļi ir vienā līnijā.",
+    "Sasprindzini vēderu un sēžamvietu. Gurni paliek iztaisnoti, nevis atbīdīti atpakaļ."
+   ],
+   "steps": [
+    "Saliec elkoņus un nolaid krūtis starp rokām, augšdelmi apmēram 45-60 grādu leņķī no ķermeņa.",
+    "Apstājies, kad krūtis ir dažus centimetrus no grīdas.",
+    "Atgrūdies no grīdas un celies ar krūtīm un gurniem kopā."
+   ],
+   "good": "Krūtis nonāk ļoti tuvu grīdai, un augšā rokas ir taisnas.",
+   "safety": "Balsties uz mīkstās vietas virs ceļa kauliņiem, nevis uz pašiem kauliņiem.",
+   "easier": "Dari to stāvus, ar rokām pret sienu vai uz letes.",
+   "harder": "Nolaidies 3-4 sekundēs vai sāc ar dažiem parastiem atspiedieniem."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Novieto rokas mazliet platāk par pleciem, pirksti uz priekšu.",
+    "Turi pēdas kopā vai gurnu platumā, balsties uz pirkstgaliem.",
+    "Sasprindzini vēderu un sēžamvietu, lai galva, mugura, gurni un papēži būtu vienā līnijā."
+   ],
+   "steps": [
+    "Saliec elkoņus un nolaid krūtis starp rokām, augšdelmi apmēram 45-60 grādu leņķī no ķermeņa.",
+    "Apstājies, kad krūtis ir dažus centimetrus no grīdas.",
+    "Atgrūdies no grīdas un celies ar visu ķermeni reizē, strauji neiztaisnojot elkoņus."
+   ],
+   "good": "Krūtis nonāk ļoti tuvu grīdai, un augšā rokas ir taisnas.",
+   "safety": "Ja elkoņi ir vērsti taisni uz sāniem, pleciem ir lielāka slodze.",
+   "easier": "Novieto rokas uz soliņa vai dari to uz ceļiem.",
+   "harder": "Laidies lēnāk vai novieto pēdas augstāk."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Novieto rokas apmēram plaukstas tiesu platāk par pleciem, pirksti uz priekšu.",
+    "Turi pēdas kopā vai gurnu platumā, balsties uz pirkstgaliem.",
+    "Sasprindzini vēderu un sēžamvietu, lai galva, mugura, gurni un papēži būtu vienā līnijā."
+   ],
+   "steps": [
+    "Saliec elkoņus un nolaid krūtis starp rokām, augšdelmi apmēram 45-60 grādu leņķī no ķermeņa.",
+    "Apstājies, kad krūtis ir dažus centimetrus no grīdas.",
+    "Atgrūdies no grīdas un celies ar visu ķermeni reizē, strauji neiztaisnojot elkoņus."
+   ],
+   "good": "Krūtis nonāk ļoti tuvu grīdai, un augšā rokas ir taisnas.",
+   "safety": "Ja elkoņi ir vērsti taisni uz sāniem, pleciem ir lielāka slodze.",
+   "easier": "Novieto rokas uz soliņa vai dari to uz ceļiem.",
+   "harder": "Laidies lēnāk vai novieto pēdas augstāk."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Novieto rokas zem krūšu vidus, īkšķi un rādītājpirksti saskaras.",
+    "Turi ķermeni taisnu no galvas līdz papēžiem.",
+    "Ja sāp plaukstu locītavas, attālini rokas par dažiem centimetriem."
+   ],
+   "steps": [
+    "Laidies ar elkoņiem tuvu ķermenim un vērstiem atpakaļ.",
+    "Apstājies, kad krūtis ir tuvu rokām.",
+    "Atgrūdies no grīdas un iztaisno rokas."
+   ],
+   "good": "Krūtis nonāk tuvu rokām, un augšā rokas ir taisnas.",
+   "safety": "Ja sāp plaukstu locītavas vai elkoņi, pārej uz atspiedieniem ar rokām zem pleciem.",
+   "easier": "Dari to uz ceļiem vai ar rokām uz soliņa.",
+   "harder": "Noturi apakšējo pozīciju 1-2 sekundes."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Novieto pēdas uz stabilas virsmas, kas neslīd, sākumā 20-40 cm augstumā.",
+    "Novieto rokas mazliet platāk par pleciem.",
+    "Sasprindzini vēderu un sēžamvietu un turi kaklu garu."
+   ],
+   "steps": [
+    "Laidies ar augšdelmiem apmēram 45 grādu leņķī no ķermeņa.",
+    "Apstājies, kad krūtis ir tuvu grīdai. Pirmās laižas krūtis, nevis seja.",
+    "Turi ķermeni taisnu un spiedies augšup."
+   ],
+   "good": "Apakšā krūtis ir tuvu grīdai, augšā rokas ir taisnas.",
+   "safety": "Jo augstāk pēdas, jo lielāka slodze pleciem. Apstājies, ja reibst galva.",
+   "easier": "Dari atspiedienus uz līdzenas grīdas.",
+   "harder": "Novieto pēdas vēl augstāk vai uzliec mugursomu ar svaru."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Novieto rokas apmēram divreiz platāk par pleciem.",
+    "Pagriez pirkstus mazliet uz āru.",
+    "Sāc ar plati novietotām kājām un tuvini tās, kad līdzsvars uzlabojas."
+   ],
+   "steps": [
+    "Pārnes svaru uz vienu roku un saliec šo elkoni, lai nolaistos.",
+    "Otru roku turi taisnu; tā tevi tikai atbalsta.",
+    "Atspiedies atpakaļ uz vidu, tad maini pusi."
+   ],
+   "good": "Krūtis nonāk tuvu strādājošajai rokai, otra roka paliek taisna.",
+   "safety": "Lai pasargātu plecu, strādājošo augšdelmu turi mazāk nekā 80 grādu leņķī no ķermeņa.",
+   "easier": "Vispirms labi iemācies platos atspiedienus vai novieto rokas uz soliņa.",
+   "harder": "Ar taisno roku balsties tikai uz pirkstgaliem."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Apgulies uz muguras, ceļi saliekti, pēdas uz grīdas.",
+    "Ar augšstilbu palīdzību pacel hanteles pie krūtīm.",
+    "Velc lāpstiņas atpakaļ un uz leju."
+   ],
+   "steps": [
+    "Spied hanteles augšup virs krūtīm.",
+    "Laid tās lejā ar augšdelmiem apmēram 45 grādu leņķī no ķermeņa.",
+    "Ļauj augšdelmu aizmugurei viegli pieskarties grīdai, pagaidi pussekundi un spied atkal."
+   ],
+   "good": "Apakšā augšdelmi pieskaras grīdai, augšā rokas ir taisnas.",
+   "safety": "Nesit elkoņus pret grīdu. Pēc sērijas pievelc hanteles pie krūtīm un pagriezies uz sāna, lai pieceltos.",
+   "easier": "Ņem mazāku svaru vai spied ar vienu roku.",
+   "harder": "Apakšā pagaidi 2 sekundes."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "No atspiedienu pozīcijas ej ar pēdām roku virzienā un pacel gurnus, cik augstu vari.",
+    "Novieto rokas mazliet platāk par pleciem.",
+    "Pārnes svaru uz rokām. Ja kāju aizmugure velk, mazliet saliec ceļus."
+   ],
+   "steps": [
+    "Saliec elkoņus un nolaid galvu punktā mazliet priekšā rokām.",
+    "Apstājies, kad galva ir tuvu grīdai.",
+    "Atgrūdies no grīdas un virzi gurnus atkal augšup."
+   ],
+   "good": "Galva ir dažus centimetrus no grīdas, un gurni visu laiku paliek augstu.",
+   "safety": "Nebalsti svaru uz kakla. Izvairies no pozīcijām ar galvu uz leju, ja tev ir glaukoma vai nekontrolēts augsts asinsspiediens.",
+   "easier": "Novieto rokas uz soliņa vai pavirzi pēdas tālāk.",
+   "harder": "Novieto pēdas uz krēsla."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Apgulies uz vēdera, pēdas pret sienu.",
+    "Novieto rokas blakus pleciem.",
+    "Atstāj brīvu vietu priekšā un abās pusēs."
+   ],
+   "steps": [
+    "Pacelies atspiedienu pozīcijā, tad novieto vienu pēdu uz sienas.",
+    "Sper mazus soļus: pēdas kāpj augšup, bet rokas tuvojas sienai.",
+    "Apstājies tur, kur vēl vari noturēt muguru taisnu, tad nāc lejā ar tādiem pašiem maziem soļiem."
+   ],
+   "good": "Augstākais punkts, ko vari sasniegt, nezaudējot kontroli.",
+   "safety": "Šis ir vingrinājums ar galvu uz leju. Nedari to, ja tev ir nekontrolēts asinsspiediens, glaukoma, reiboņi vai sāp plecs.",
+   "easier": "Apstājies, kad ķermenis ir 45 grādu leņķī.",
+   "harder": "Tuvojies, līdz krūtis ir 5-10 cm no sienas, un noturi."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Novieto apakšdelmus uz grīdas, elkoņi plecu platumā.",
+    "Pacel gurnus, lai ķermenis veidotu apgrieztu V.",
+    "Atslābini kaklu."
+   ],
+   "steps": [
+    "Virzi ķermeni uz priekšu, līdz pleci ir priekšā elkoņiem.",
+    "Apstājies, kad zods ir tuvu rokām.",
+    "Spied apakšdelmus grīdā un virzi gurnus atpakaļ un augšup."
+   ],
+   "good": "Priekšā pleci pāriet pāri elkoņiem, aizmugurē ķermenis ir izstiepts.",
+   "safety": "Ja sāp pleci, mazāk virzies uz priekšu.",
+   "easier": "Dari īsas slīdošas kustības uz priekšu un atpakaļ plankā uz apakšdelmiem.",
+   "harder": "Pavirzi pēdas tuvāk rokām."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stāvi taisni, ceļi mazliet saliekti.",
+    "Turi hanteles pie augšstilbiem, elkoņi mazliet saliekti.",
+    "Sasprindzini vēderu un turi plecus prom no ausīm."
+   ],
+   "steps": [
+    "Cel rokas uz sāniem, bet apmēram 30 grādus ķermeņa priekšā.",
+    "Vadi kustību ar elkoņiem; plaukstas paliek to augstumā vai mazliet zemāk.",
+    "Apstājies plecu augstumā un lēni laid lejā."
+   ],
+   "good": "Augšā rokas ir gandrīz paralēli grīdai.",
+   "safety": "Augšā negriez īkšķus pret grīdu. Ja sāp, apstājies zemāk.",
+   "easier": "Strādā ar vienu roku un ar otru pie kaut kā pieturies.",
+   "harder": "Augšā pagaidi 1 sekundi."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stāvi taisni, pēdas gurnu platumā.",
+    "Turi hanteles augšstilbu priekšā.",
+    "Sasprindzini vēderu un mazliet saliec elkoņus."
+   ],
+   "steps": [
+    "Cel vienu roku uz priekšu, it kā sniegtos pēc sienas sev priekšā.",
+    "Uz brīdi apstājies plecu augstumā.",
+    "Lēni laid lejā, tad maini roku."
+   ],
+   "good": "Augšā roka ir paralēli grīdai.",
+   "safety": "Ja plecā spiež, pagriez plaukstu uz iekšu un apstājies zemāk.",
+   "easier": "Mazliet vairāk saliec elkoni vai ņem mazāku svaru.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "home.superman": {
+   "setup": [
+    "Apgulies uz vēdera, rokas izstieptas uz priekšu, plaukstas viena pret otru.",
+    "Turi pieri tuvu grīdai un kaklu garu.",
+    "Mazliet sasprindzini vēderu."
+   ],
+   "steps": [
+    "Vienlaikus pacel rokas un kājas par dažiem centimetriem.",
+    "Saspied sēžamvietu un noturi 1-3 sekundes.",
+    "Lēni nolaid."
+   ],
+   "good": "Krūšu augšdaļa un augšstilbi mazliet paceļas no grīdas. Augstums nav mērķis.",
+   "safety": "Apstājies, ja muguras sāpes pastiprinās. Grūtniecības laikā neguli uz vēdera.",
+   "easier": "Turi rokas gar sāniem vai pacel vienu roku un pretējo kāju.",
+   "harder": "Sākumā turi rokas uz sāniem, vēlāk izstieptas uz priekšu."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Apgulies uz vēdera, piere tuvu grīdai.",
+    "Izstiep rokas uz priekšu.",
+    "Maigi velc lāpstiņas atpakaļ un uz leju."
+   ],
+   "steps": [
+    "Pacel plaukstas dažus centimetrus no grīdas.",
+    "Turi rokas taisnas un velc platu loku, līdz plaukstas sasniedz gurnus.",
+    "Atgriezies pa to pašu ceļu, nepieskaroties grīdai."
+   ],
+   "good": "Vienā galā plaukstas ir galvas priekšā, otrā galā pie gurniem.",
+   "safety": "Ja plecs aizķeras, samazini loku.",
+   "easier": "Atbalsti pieri uz dvieļa un pēc katra pusloka pieskaries grīdai.",
+   "harder": "Turi katrā rokā mazu ūdens pudeli."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Pārbaudi, vai durvju aile ir izturīga un sausa.",
+    "Satver abas ailes malas krūšu augstumā un novieto pēdas tuvu tai.",
+    "Atliecies, līdz rokas ir taisnas, ķermenis vienā līnijā."
+   ],
+   "steps": [
+    "Vispirms savelc lāpstiņas kopā.",
+    "Velc elkoņus atpakaļ un tuvini krūtis ailei.",
+    "Apstājies uz vienu sekundi, tad lēni atliecies, līdz rokas ir taisnas."
+   ],
+   "good": "Krūtis nonāk tuvu ailei; aizmugurē rokas ir taisnas.",
+   "safety": "Neizmanto vaļīgu aili, stikla durvis vai slidenu grīdu.",
+   "easier": "Stāvi taisnāk.",
+   "harder": "Pavirzi pēdas uz priekšu vai velc ar vienu roku."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Novieto stieni vidukļa augstumā un pārbaudi, vai tas nekustas.",
+    "Apgulies zem tā un satver mazliet platāk par pleciem.",
+    "Novieto papēžus uz grīdas, saspied sēžamvietu un iztaisno ķermeni."
+   ],
+   "steps": [
+    "Sāc, velkot lāpstiņas atpakaļ.",
+    "Velc krūšu apakšdaļu pie stieņa, augšdelmi apmēram 45 grādu leņķī no ķermeņa.",
+    "Augšā uz brīdi apstājies, tad laidies, līdz rokas ir taisnas."
+   ],
+   "good": "Krūtis pieskaras stienim vai nonāk tam ļoti tuvu.",
+   "safety": "Ja mājās izmanto galdu, pārliecinies, ka tas nevar apgāzties.",
+   "easier": "Novieto stieni augstāk vai saliec ceļus.",
+   "harder": "Novieto pēdas uz soliņa."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Apgulies uz vēdera, rokas izstieptas uz priekšu.",
+    "Mazliet ievelc vēderu.",
+    "Turi pieri tuvu grīdai."
+   ],
+   "steps": [
+    "Pacel krūtis par dažiem centimetriem.",
+    "Virzi rokas pa sāniem lejup līdz gurniem.",
+    "Saliec elkoņus, turi plaukstas tuvu ķermenim un atkal stiepies uz priekšu."
+   ],
+   "good": "Priekšā rokas ir pilnībā izstieptas, aizmugurē tās sasniedz gurnus.",
+   "safety": "Ja sāp pleci vai mugura, atstāj krūtis uz grīdas.",
+   "easier": "Kustini pa vienai rokai.",
+   "harder": "Katru gala pozīciju noturi 2 sekundes."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Novieto pēdas apmēram plecu platumā, pirkstgali mazliet uz āru.",
+    "Līdzsvaram izstiep rokas uz priekšu.",
+    "Sasprindzini vēderu un skaties uz priekšu."
+   ],
+   "steps": [
+    "Reizē saliec gurnus un ceļus un sēdies starp pēdām. Ceļi seko pirkstgalu virzienam.",
+    "Laidies tik, kamēr papēži paliek uz grīdas un mugura taisna.",
+    "Atgrūdies no grīdas ar visu pēdu. Krūtis un gurni ceļas kopā."
+   ],
+   "good": "Augšstilbi ir gandrīz paralēli grīdai vai tik dziļi, cik vari, neceļot papēžus un nenoapaļojot muguras lejasdaļu.",
+   "safety": "Ja sāp ceļi, laidies mazāk un kusties lēnāk.",
+   "easier": "Apsēdies uz krēsla un atkal piecelies.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Atbalsti muguru pret sienu, pēdas apmēram pusmetru no tās.",
+    "Novieto pēdas gurnu platumā.",
+    "Turi muguru un galvu pie sienas."
+   ],
+   "steps": [
+    "Slīdi lejup gar sienu.",
+    "Apstājies, kad ceļi ir apmēram 90 grādu leņķī, tieši virs potītēm.",
+    "Turi papēžus uz grīdas, neliec rokas uz augšstilbiem, un noturi."
+   ],
+   "good": "Augšstilbi ir paralēli grīdai. Sāc ar 20-30 sekundēm.",
+   "safety": "Elpas aizturēšana paaugstina asinsspiedienu, tāpēc turpini elpot. Ja sāp ceļi, paliec augstāk.",
+   "easier": "Noturi augstāku pozīciju, ceļi 110-120 grādu leņķī.",
+   "harder": "Noturi ilgāk vai uzliec svaru uz augšstilbiem."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stāvi ar pēdām starp gurnu un plecu platumu.",
+    "Valkā apavus un izvēlies grīdu, kas nav slidena.",
+    "Turi krūtis augšā un vēderu sasprindzinātu."
+   ],
+   "steps": [
+    "Spied gurnus atpakaļ un nolaidies pustupienā vai mazliet dziļāk.",
+    "Lec, reizē iztaisnojot gurnus, ceļus un potītes.",
+    "Piezemējies mīksti uz pēdas vidus, saliec ceļus un spied gurnus atpakaļ, lai mīkstinātu triecienu."
+   ],
+   "good": "Katra piezemēšanās ir klusa un stabila, abas pēdas skar grīdu reizē.",
+   "safety": "Beidz sēriju, kad piezemēšanās kļūst sliktāka. Ja sāp celis vai potīte, kā arī grūtniecības laikā dari pietupienus bez lēciena.",
+   "easier": "Celies ātri, bet nelec.",
+   "harder": "Lec augstāk, bet tikai kamēr piezemēšanās ir tīra."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stāvi ar pēdām gurnu platumā.",
+    "Turi krūtis augšā un gurnus vērstus uz priekšu.",
+    "Ja vajag, viegli pie kaut kā pieturies."
+   ],
+   "steps": [
+    "Sper vienu kāju atpakaļ un mazliet krusteniski aiz sevis, negriežot gurnus.",
+    "Lielāko daļu svara turi uz priekšējās kājas un laidies taisni lejup.",
+    "Atgriezies, spiežoties ar priekšējo papēdi."
+   ],
+   "good": "Priekšējais augšstilbs ir gandrīz paralēli grīdai, aizmugurējais celis ir tuvu tai.",
+   "safety": "Ja sāp celis vai gurns, labāk izvēlies parastu izklupienu atpakaļ.",
+   "easier": "Mazāk krusto un mazāk laidies.",
+   "harder": "Turi hanteles."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stāvi ar pēdām gurnu platumā, pirkstgali uz priekšu.",
+    "Turi krūtis augšā.",
+    "Atstāj pietiekami daudz vietas sānos."
+   ],
+   "steps": [
+    "Sper platu soli uz vienu pusi.",
+    "Spied gurnus atpakaļ un saliec šo celi, otra kāja paliek taisna.",
+    "Atgrūdies ar kāju, ar kuru spēri soli, un atgriezies vidū."
+   ],
+   "good": "Strādājošās kājas apakšstilbs ir gandrīz vertikāls, abi papēži uz grīdas.",
+   "safety": "Ja velk augšstilba iekšpusi, sper mazāku soli.",
+   "easier": "Laidies mazāk vai pieturies pie balsta.",
+   "harder": "Turi svaru krūšu priekšā."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Apgulies uz muguras, ceļi saliekti.",
+    "Novieto pēdas gurnu platumā, papēži tuvu sēžamvietai.",
+    "Mazliet sasprindzini vēderu un tuvini muguras lejasdaļu grīdai."
+   ],
+   "steps": [
+    "Spiedies ar papēžiem un cel gurnus.",
+    "Apstājies, kad pleci, gurni un ceļi ir vienā līnijā.",
+    "Saspied sēžamvietu 1-2 sekundes un lēni nolaid."
+   ],
+   "good": "Pleci, gurni un ceļi ir vienā līnijā. Ceļot augstāk, tikai noslogo muguras lejasdaļu.",
+   "safety": "Ja augšstilbu aizmuguri rauj krampji, pavirzi papēžus mazliet tuvāk sēžamvietai.",
+   "easier": "Saīsini kustību.",
+   "harder": "Strādā ar vienu kāju vai uzliec svaru uz gurniem."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Apsēdies uz stingra soliņa malas, kas nevar slīdēt, rokas blakus gurniem.",
+    "Saliec ceļus, novieto pēdas uz grīdas un pavirzi gurnus tieši priekšā soliņam.",
+    "Turi plecus prom no ausīm."
+   ],
+   "steps": [
+    "Saliec elkoņus atpakaļ un laid muguru tuvu soliņam.",
+    "Apstājies, kad elkoņi ir saliekti ne vairāk kā 90 grādos, pirms pleci sāk stiepties.",
+    "Spied ar rokām uz leju un iztaisno tās."
+   ],
+   "good": "Elkoņi saliecas ne vairāk kā līdz 90 grādiem. Stiepšanās sajūta plecā ir robeža.",
+   "safety": "Šis vingrinājums aizved plecu līdz kustības galējai robežai. Nedari to, ja sāp plecs vai tas kādreiz ir bijis izmežģīts; dimanta atspiedieni ir drošāka izvēle.",
+   "easier": "Dari dimanta atspiedienus uz ceļiem.",
+   "harder": "Nelaidies dziļāk. Pārej uz dimanta atspiedieniem vai atspiedieniem uz līdztekām."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Piebīdi krēslu pie sienas, lai tas neslīdētu.",
+    "Novieto rokas uz sēdekļa malas plecu platumā.",
+    "Atvirzi pēdas atpakaļ un iztaisno ķermeni."
+   ],
+   "steps": [
+    "Laidies ar elkoņiem tuvu ķermenim.",
+    "Apstājies, kad krūtis ir tuvu krēslam.",
+    "Atgrūdies un iztaisno rokas."
+   ],
+   "good": "Krūtis ir ļoti tuvu sēdeklim.",
+   "safety": "Neizmanto krēslu ar riteņiem, saliekamu vai ļoti vieglu krēslu.",
+   "easier": "Izmanto augstāku virsmu, piemēram, leti vai sienu.",
+   "harder": "Izmanto zemāku virsmu vai grīdu."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stāvi taisni un turi hanteles gar sāniem.",
+    "Turi elkoņus pie ķermeņa.",
+    "Turi plaukstu locītavas taisnas un vēderu sasprindzinātu."
+   ],
+   "steps": [
+    "Nekustini elkoņus un saliec rokas, ceļot hanteles un griežot plaukstas uz augšu.",
+    "Uz brīdi saspied, kad apakšdelmi ir gandrīz vertikāli.",
+    "Lēni laid lejā, līdz rokas ir taisnas."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā hanteles ir plecu priekšā.",
+   "safety": "Ja sāp plaukstu locītavas, turi plaukstas vienu pret otru.",
+   "easier": "Dari to sēdus vai ar vienu roku.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stāvi taisni, plaukstas pret ķermeni.",
+    "Turi elkoņus pie ķermeņa.",
+    "Turi plecus zemu un atpakaļ."
+   ],
+   "steps": [
+    "Cel hanteles plecu priekšā, negriežot plaukstas.",
+    "Uz brīdi apstājies.",
+    "Lēni laid lejā, līdz rokas ir taisnas."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā hanteles ir plecu priekšā.",
+   "easier": "Strādā ar vienu roku pēc otras.",
+   "harder": "Augšā pagaidi 1 sekundi."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Apgulies uz muguras un piespied muguras lejasdaļu grīdai.",
+    "Pacel ceļus līdz 90 grādiem.",
+    "Novieto pirkstgalus blakus galvai, bet nevelc to."
+   ],
+   "steps": [
+    "Velc vienu celi pie krūtīm, kamēr otra kāja iztaisnojas.",
+    "Pagriez ķermeņa augšdaļu un tuvini pretējo plecu celim.",
+    "Apstājies uz 1 sekundi un lēni maini pusi."
+   ],
+   "good": "Lāpstiņa paceļas no grīdas, otra kāja ir taisna.",
+   "safety": "Ja muguras lejasdaļa ceļas no grīdas, iztaisno kāju augstāk.",
+   "easier": "Starp atkārtojumiem pieskaries grīdai ar pirkstgaliem.",
+   "harder": "Iztaisno kāju tuvāk grīdai."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Apgulies uz muguras, rokas gar sāniem.",
+    "Piespied muguras lejasdaļu grīdai.",
+    "Turi kājas kopā un mazliet saliec ceļus."
+   ],
+   "steps": [
+    "Cel kājas, līdz tās ir vērstas taisni augšup.",
+    "Lēni laid tās lejā, muguras lejasdaļa paliek uz grīdas.",
+    "Apstājies, pirms muguras lejasdaļa sāk celties, tad atkal cel kājas."
+   ],
+   "good": "Zemākais punkts ir tieši pirms muguras lejasdaļa paceļas. Kājām nav jāskar grīda.",
+   "safety": "Ja sāp mugura, dari to ar saliektiem ceļiem.",
+   "easier": "Saliec ceļus līdz 90 grādiem vai strādā ar vienu kāju pēc otras.",
+   "harder": "Laid zemāk un apakšā pagaidi 1 sekundi."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Apgulies uz muguras un piespied muguras lejasdaļu grīdai.",
+    "Novieto rokas gar sāniem.",
+    "Pacel abas kājas 15-30 cm no grīdas."
+   ],
+   "steps": [
+    "Turi kājas taisnas un dari mazus vēzienus, vienu kāju pēc otras.",
+    "Katrā vēzienā turi muguras lejasdaļu uz grīdas.",
+    "Kad tā sāk celties, pacel kājas augstāk vai beidz sēriju."
+   ],
+   "good": "Strādā uz laiku vai vēzienu skaitu. Sērija beidzas, kad muguras lejasdaļa paceļas.",
+   "safety": "Ja sāp mugura, turi kājas augstāk.",
+   "easier": "Saliec ceļus vai pacel kājas līdz 45 grādiem.",
+   "harder": "Turi kājas tuvāk grīdai."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ieņem atspiedienu pozīciju, pleci virs plaukstu locītavām.",
+    "Sasprindzini vēderu un turi gurnus plecu augstumā.",
+    "Ar rokām spied grīdu prom."
+   ],
+   "steps": [
+    "Velc vienu celi pie krūtīm.",
+    "Maini kājas un pievelc otru celi.",
+    "Paātrini tikai tad, ja gurni paliek mierā."
+   ],
+   "good": "Celis nonāk zem krūtīm, un gurni paliek vienā augstumā.",
+   "safety": "Ja sāp plaukstu locītavas, novieto rokas uz soliņa.",
+   "easier": "Sper lēnus soļus vai novieto rokas augstāk.",
+   "harder": "Velc celi pretējā elkoņa virzienā."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ieņem atspiedienu pozīciju vai planku uz apakšdelmiem.",
+    "Turi plecus virs plaukstām vai elkoņiem.",
+    "Saliec pēdas kopā un sasprindzini vēderu un sēžamvietu."
+   ],
+   "steps": [
+    "Ar lēcienu atver kājas mazliet platāk par pleciem.",
+    "Ar mīkstu lēcienu saliec tās atkal kopā.",
+    "Turi gurnus un plecus mierā."
+   ],
+   "good": "Pēdas atveras un aizveras, bet gurni paliek mierā.",
+   "safety": "Lai izvairītos no lēciena trieciena, liec pēdas uz sāniem pa vienai.",
+   "easier": "Lēcienu vietā sper soļus uz āru un atpakaļ.",
+   "harder": "Dari to plankā uz apakšdelmiem."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Apgulies uz soliņa, acis zem stieņa, pēdas stingri uz grīdas.",
+    "Satver stieni mazliet platāk par pleciem, īkšķi ap to. Apakšā apakšdelmiem jābūt vertikāliem.",
+    "Velc lāpstiņas atpakaļ un uz leju un turi gurnus uz soliņa."
+   ],
+   "steps": [
+    "Izņem stieni no statīva un turi to virs pleciem.",
+    "Laid to pie krūšu apakšdaļas, augšdelmi apmēram 45-70 grādu leņķī no ķermeņa.",
+    "Viegli pieskaries krūtīm un spied augšup un mazliet atpakaļ, bez atsitiena."
+   ],
+   "good": "Stienis viegli pieskaras krūtīm, augšā rokas ir taisnas.",
+   "safety": "Novieto drošības stieņus krūšu augstumā vai trenējies ar partneri. Ja sāp pleci, satver šaurāk.",
+   "easier": "Izmanto hanteles vai krūšu spiešanas trenažieri.",
+   "harder": "Uz krūtīm apstājies 1 sekundi."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Apsēdies uz horizontāla soliņa gala, hanteles uz ceļiem.",
+    "Atgulies un ar ceļiem palīdzi pacelt hanteles.",
+    "Velc lāpstiņas atpakaļ un uz leju un turi gurnus uz soliņa."
+   ],
+   "steps": [
+    "Spied hanteles augšup virs krūtīm.",
+    "Laid tās pie krūtīm, augšdelmi apmēram 45 grādu leņķī no ķermeņa, apakšdelmi vertikāli.",
+    "Apstājies, kad jūti stiepšanos krūtīs, tad spied."
+   ],
+   "good": "Apakšā hanteles ir krūšu augstumā, augšā rokas ir taisnas.",
+   "safety": "Pēc sērijas noliec hanteles uz ceļiem un apsēdies. Nemet tās uz sāniem.",
+   "easier": "Ņem mazāku svaru vai strādā ar vienu roku.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Iestati soliņu 30-45 grādu leņķī.",
+    "Satver stieni mazliet platāk par pleciem un piespied lāpstiņas soliņam.",
+    "Turi pēdas uz grīdas un gurnus uz soliņa."
+   ],
+   "steps": [
+    "Novieto stieni virs krūšu augšdaļas.",
+    "Laid to tieši zem atslēgas kauliem, apakšdelmi vertikāli.",
+    "Spied to augšup pa to pašu ceļu."
+   ],
+   "good": "Stienis pieskaras krūšu augšdaļai vai nonāk ļoti tuvu.",
+   "safety": "Izmanto drošības stieņus vai trenējies ar partneri.",
+   "easier": "Izmanto hanteles vai mazāku soliņa leņķi.",
+   "harder": "Apakšā pagaidi 1 sekundi."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Iestati soliņu 30-45 grādu leņķī.",
+    "Novieto hanteles uz ceļiem un, atgulstoties, ar ceļiem palīdzi tās pacelt.",
+    "Velc lāpstiņas atpakaļ un uz leju."
+   ],
+   "steps": [
+    "Spied hanteles augšup virs krūšu augšdaļas.",
+    "Laid tās pie krūtīm, augšdelmi apmēram 45 grādu leņķī no ķermeņa, apakšdelmi vertikāli.",
+    "Apstājies, kad jūti stiepšanos krūtīs, tad spied."
+   ],
+   "good": "Hanteles ir krūšu augšdaļas augstumā, un tur jūti stiepšanos.",
+   "safety": "Pēc sērijas noliec hanteles uz ceļiem un apsēdies. Nemet tās uz sāniem.",
+   "easier": "Ņem mazāku svaru vai strādā ar vienu roku.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Stingri nostiprini kājas zem balstiem.",
+    "Satver stieni mazliet platāk par pleciem un velc lāpstiņas atpakaļ.",
+    "Izņem stieni no statīva ar partnera palīdzību."
+   ],
+   "steps": [
+    "Kontrolēti laid stieni pie krūšu apakšdaļas.",
+    "Apstājies, kad tas viegli pieskaras krūtīm.",
+    "Spied to augšup, līdz tas ir virs pleciem."
+   ],
+   "good": "Stienis pieskaras krūšu apakšdaļai.",
+   "safety": "Ja stienis izslīd, tas ripo kakla virzienā, tāpēc nekad nedari to bez partnera. Izvairies no pozīcijām ar galvu uz leju, ja tev ir augsts asinsspiediens vai glaukoma.",
+   "easier": "Izmanto hanteles vai krūšu spiešanas trenažieri.",
+   "harder": "Laid stieni lejā 3-4 sekundes."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Apgulies uz muguras, pēdas uz grīdas, lāpstiņas piespiestas soliņam.",
+    "Turi vieglas hanteles virs krūtīm, plaukstas viena pret otru.",
+    "Mazliet saliec elkoņus un saglabā šo leņķi."
+   ],
+   "steps": [
+    "Platā lokā atver rokas uz sāniem.",
+    "Apstājies, kad plaukstas ir krūšu augstumā.",
+    "Atgriez tās pa to pašu loku, it kā apskautu koku."
+   ],
+   "good": "Apakšā plaukstas ir krūšu vai plecu augstumā. Zemāk nelaidies.",
+   "safety": "Nekad šeit neizmanto lielu svaru. Ja plecā jūti asu stiepšanos, saīsini kustību.",
+   "easier": "Izmanto „pec deck” trenažieri vai troses.",
+   "harder": "Apakšā pagaidi 1 sekundi."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Novieto trīšus plecu augstumā vai mazliet augstāk.",
+    "Sper soli uz priekšu, viena pēda priekšā, un mazliet noliecies.",
+    "Turi krūtis augšā un elkoņus mazliet saliektus."
+   ],
+   "steps": [
+    "Platā lokā saved plaukstas kopā sev priekšā.",
+    "Saspied krūtis 1 sekundi.",
+    "Lēni atver, līdz rokas ir plecu augstumā."
+   ],
+   "good": "Priekšā plaukstas satiekas, aizmugurē rokas ir plecu augstumā.",
+   "safety": "Ja troses tevi velk atpakaļ, svars ir par lielu.",
+   "easier": "Ņem mazāku svaru vai apsēdies.",
+   "harder": "Priekšā noturi 2 sekundes."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Novieto trīšus augstu krūšu apakšdaļai, plecu augstumā krūšu vidum vai zemu krūšu augšdaļai.",
+    "Stāvi vidū, sper soli uz priekšu un mazliet noliecies no gurniem.",
+    "Turi plecus zemu un elkoņus mazliet saliektus."
+   ],
+   "steps": [
+    "Saved plaukstas kopā ķermeņa priekšā.",
+    "Ja ir ērti, mazliet sakrusto plaukstu locītavas un saspied krūtis.",
+    "Lēni atver, līdz rokas ir ķermeņa līmenī."
+   ],
+   "good": "Priekšā plaukstas satiekas vai mazliet sakrustojas.",
+   "safety": "Ja sāp pleca priekšpuse, nekrusto rokas.",
+   "easier": "Strādā ar vienu roku pēc otras.",
+   "harder": "Sakrustoto pozīciju noturi 2 sekundes."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Iestati sēdekli tā, lai rokturi būtu krūšu vidus augstumā.",
+    "Piespied muguru un lāpstiņas balstam un novieto pēdas uz grīdas.",
+    "Turi plaukstu locītavas vienā līnijā ar apakšdelmiem."
+   ],
+   "steps": [
+    "Spied rokturus uz priekšu.",
+    "Uz brīdi apstājies, kad rokas ir taisnas, strauji neiztaisnojot elkoņus.",
+    "Lēni atgriezies, līdz jūti stiepšanos krūtīs. Neļauj svariem sasisties."
+   ],
+   "good": "Aizmugurē rokturi ir tuvu krūtīm, priekšā rokas ir taisnas.",
+   "safety": "Ja rokturi sākas tālu aiz krūtīm, pavirzi sākuma pozīciju uz priekšu.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Spied ar vienu roku vai atgriezies 4 sekundes."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Iestati sēdekli tā, lai plaukstas būtu starp krūšu un plecu augstumu.",
+    "Piespied muguru balstam.",
+    "Mazliet saliec elkoņus un saglabā šo leņķi."
+   ],
+   "steps": [
+    "Saved trenažiera sviras kopā sev priekšā.",
+    "Saspied krūtis 1 sekundi.",
+    "Lēni atver, līdz jūti patīkamu stiepšanos krūtīs."
+   ],
+   "good": "Priekšā rokturi satiekas, aizmugurē rokas tikai mazliet pāriet aiz ķermeņa.",
+   "safety": "Izvēlies sākuma pozīciju, kas nespiež plecus atpakaļ.",
+   "easier": "Atver mazāk.",
+   "harder": "Priekšā noturi 2 sekundes."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stāvi ar pēdām gurnu platumā, stienis virs pēdu vidus.",
+    "Noliecies no gurniem un satver stieni tieši kāju ārpusē.",
+    "Pieskaries stienim ar apakšstilbiem, pacel krūtis un iztaisno muguru. Pleci ir mazliet priekšā stienim."
+   ],
+   "steps": [
+    "Dziļi ieelpo, sasprindzini vēderu un ar rokām nospriego stieni.",
+    "Spied grīdu ar pēdām. Krūtis un gurni ceļas kopā, stienis paliek tuvu kājām.",
+    "Beigās stāvi taisni, tad spied gurnus atpakaļ un tāpat laid stieni lejā."
+   ],
+   "good": "Augšā stāvi taisni ar iztaisnotiem gurniem un ceļiem, neatliecoties.",
+   "safety": "Beidz sēriju, ja mugura sāk noapaļoties. Ja tev ir diska trūce vai pašlaik sāp mugura, vispirms ej pie speciālista. Turot stieni ar vienu plaukstu uz augšu un otru uz leju, var pārslogot bicepsa cīpslu rokai, kuras plauksta ir uz augšu.",
+   "easier": "Novieto stieni uz paliktņiem vai izmanto „trap bar” stieni.",
+   "harder": "Palielini svaru pa mazam."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Satver stieni mazliet platāk par pleciem, plaukstas prom no sevis.",
+    "Karājies ar taisnām rokām un sasprindzini vēderu.",
+    "Vispirms velc plecus uz leju, prom no ausīm."
+   ],
+   "steps": [
+    "Velc elkoņus lejup ribu virzienā, lai paceltos.",
+    "Uz brīdi apstājies, kad zods sasniedz stieni.",
+    "Laidies 2-3 sekundes, līdz rokas ir taisnas."
+   ],
+   "good": "Augšā zods ir stieņa augstumā, apakšā rokas ir taisnas.",
+   "safety": "Nelec no stieņa; izmanto pakāpienu.",
+   "easier": "Izmanto pretestības gumiju, trenažieri ar atbalstu vai dari tikai lēno nolaišanos.",
+   "harder": "Piekar svaru pie vidukļa."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Izvēlies trenažiera palīdzību. Lielāks svars nozīmē lielāku palīdzību.",
+    "Satver rokturus mazliet platāk par pleciem un vienu pēc otra novieto ceļus uz balsta.",
+    "Karājies ar taisnām rokām un sasprindzini vēderu."
+   ],
+   "steps": [
+    "Velc elkoņus lejup ribu virzienā, lai paceltos.",
+    "Uz brīdi apstājies, kad zods sasniedz stieni.",
+    "Laidies 2-3 sekundes, līdz rokas ir taisnas."
+   ],
+   "good": "Augšā zods ir stieņa augstumā, apakšā rokas ir taisnas.",
+   "safety": "Kāp nost pa vienam celim un turies, līdz pēda ir uz pakāpiena. Balsts strauji paceļas.",
+   "easier": "Iestati lielāku palīdzību vai izmanto biezāku gumiju.",
+   "harder": "Ik pēc nedēļas vai divām mazliet samazini palīdzību."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Iestati balstu tā, lai tas stingri turētu augšstilbus.",
+    "Satver rokturi mazliet platāk par pleciem.",
+    "Turi krūtis augšā un atliecies ne vairāk kā 20-30 grādus."
+   ],
+   "steps": [
+    "Vispirms velc plecus uz leju.",
+    "Velc elkoņus lejup un pie ķermeņa un virzi rokturi pie krūšu augšdaļas.",
+    "Apstājies, kad elkoņi sāk virzīties atpakaļ, nevis lejup, tad ļauj rokturim lēni celties."
+   ],
+   "good": "Rokturis nonāk tuvu krūšu augšdaļai, augšā rokas ir taisnas.",
+   "safety": "Nevelc rokturi aiz kakla. Pierādīta labuma nav, un tas pārslogo plecus un kaklu.",
+   "easier": "Satver šaurāk vai tā, lai plaukstas būtu viena pret otru.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Satver rokturi mazliet platāk par pleciem.",
+    "Mazliet saliec ceļus un spied gurnus atpakaļ, līdz ķermeņa augšdaļa ir starp 45 grādiem un gandrīz paralēli grīdai.",
+    "Turi muguru taisnu un ļauj rokām karāties."
+   ],
+   "steps": [
+    "Velc elkoņus atpakaļ un virzi stieni nabas virzienā.",
+    "Saspied lāpstiņas kopā 1 sekundi.",
+    "Lēni laid stieni, nemainot ķermeņa augšdaļas leņķi."
+   ],
+   "good": "Stienis nonāk tuvu nabai, apakšā rokas ir taisnas.",
+   "safety": "Kad muguras lejasdaļa nogurst, ķermeņa augšdaļa sāk celties. Tad beidz sēriju.",
+   "easier": "Dari vilkšanu ar krūšu atbalstu vai hanteles vilkšanu ar vienu roku.",
+   "harder": "Katru atkārtojumu sāc ar stieni uz grīdas."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Satver platu rokturi mazliet platāk par pleciem.",
+    "Sēdi taisni, ceļi mazliet saliekti.",
+    "Pacel krūtis un velc plecus uz leju."
+   ],
+   "steps": [
+    "Velc elkoņus uz āru un atpakaļ un virzi rokturi pie krūšu apakšdaļas.",
+    "Saspied lāpstiņas kopā 1 sekundi.",
+    "Lēni atlaid, līdz rokas ir taisnas, nenoapaļojot muguru."
+   ],
+   "good": "Elkoņi ir ķermeņa līmenī vai mazliet aiz tā.",
+   "easier": "Izmanto trenažieri ar krūšu atbalstu.",
+   "harder": "Aizmugurē noturi 2 sekundes."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Novieto pēdas uz platformas un mazliet saliec ceļus.",
+    "Satver rokturi un sēdi taisni.",
+    "Pacel krūtis un sasprindzini vēderu."
+   ],
+   "steps": [
+    "Vispirms velc lāpstiņas atpakaļ.",
+    "Velc rokturi pie nabas, elkoņi tuvu ķermenim.",
+    "Saspied 1 sekundi un lēni atlaid, līdz rokas ir taisnas."
+   ],
+   "good": "Elkoņi ir mazliet aiz ķermeņa, priekšā rokas ir taisnas.",
+   "safety": "Nenoapaļo muguru, kad paņem vai noliec svaru.",
+   "easier": "Dari vilkšanu ar krūšu atbalstu.",
+   "harder": "Atgriezies 4 sekundes."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Iestati balstu tā, lai tā augšmala būtu pie krūšu augšdaļas.",
+    "Stingri novieto pēdas un atbalsti krūtis pret balstu.",
+    "Iztaisno rokas un satver rokturus."
+   ],
+   "steps": [
+    "Velc elkoņus atpakaļ un virzi svaru pie ķermeņa.",
+    "Saspied lāpstiņas kopā 1 sekundi.",
+    "Lēni laid lejā, līdz rokas ir taisnas."
+   ],
+   "good": "Augšā elkoņi pāriet aiz ķermeņa, apakšā rokas ir taisnas.",
+   "safety": "Bez krūšu atbalsta turi muguru taisnu un apstājies, kad tā nogurst.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Augšā noturi 2 sekundes."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Novieto vienu roku uz soliņa zem pleca un vienu celi zem gurna.",
+    "Iztaisno muguru un turi kaklu garu.",
+    "Ar otru roku paņem hanteli un iztaisno roku."
+   ],
+   "steps": [
+    "Velc elkoni atpakaļ gurna virzienā.",
+    "Uz brīdi apstājies augstākajā punktā, ko vari sasniegt, negriežot ķermeni.",
+    "Lēni laid lejā, līdz roka ir taisna, neļaujot plecam nokrist."
+   ],
+   "good": "Augšā elkonis pāriet aiz ķermeņa, apakšā roka ir taisna.",
+   "safety": "Necel hanteli no grīdas ar apaļu muguru; saliec ceļus.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Apakšā 1 sekundi noturi stiepšanos."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Novieto trīsi augšā un piestiprini taisnu rokturi vai virvi.",
+    "Sper vienu vai divus soļus atpakaļ, noliecies no gurniem un mazliet saliec ceļus.",
+    "Iztaisno rokas, elkoņi mazliet saliekti, un saglabā šo leņķi."
+   ],
+   "steps": [
+    "Platā lokā virzi rokturi lejup līdz augšstilbiem.",
+    "Saspied muguras sānu muskuļus 1 sekundi.",
+    "Ļauj tam lēni celties, līdz rokas ir galvas augstumā."
+   ],
+   "good": "Apakšā plaukstas ir pie augšstilbiem, augšā ausu augstumā.",
+   "easier": "Stāvi taisnāk un saīsini kustību.",
+   "harder": "Augšā 1 sekundi noturi stiepšanos."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Novieto stieni statīvā krūšu augšdaļas augstumā un satver mazliet platāk par pleciem.",
+    "Atbalsti stieni uz krūšu augšdaļas, elkoņi mazliet tā priekšā.",
+    "Sasprindzini sēžamvietu un vēderu."
+   ],
+   "steps": [
+    "Mazliet atvirzi galvu atpakaļ un spied stieni taisni augšup, tuvu sejai.",
+    "Kad stienis pāriet pierei, virzi galvu starp rokām.",
+    "Augšā uz brīdi apstājies un tāpat laid stieni pie krūšu augšdaļas."
+   ],
+   "good": "Augšā stienis, pleci, gurni un pēdu vidus ir vienā līnijā.",
+   "safety": "Ja nevari pacelt rokas virs galvas, neizliecot muguru, sāc sēdus vai ar hantelēm.",
+   "easier": "Dari hanteļu spiešanu sēdus.",
+   "harder": "Apakšā pagaidi 1 sekundi."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Iestati soliņu 75-85 grādu leņķī.",
+    "Piespied gurnus un muguru balstam un novieto pēdas uz grīdas.",
+    "Pacel hanteles plecu augstumā, elkoņi mazliet ķermeņa priekšā."
+   ],
+   "steps": [
+    "Spied hanteles augšup un mazliet uz iekšu.",
+    "Uz brīdi apstājies, kad rokas ir taisnas, nesasitot hanteles kopā.",
+    "Lēni laid lejā, līdz hanteles ir starp ausu un plecu augstumu."
+   ],
+   "good": "Apakšā hanteles ir starp ausu un plecu augstumu, augšā rokas ir taisnas.",
+   "safety": "Ar ceļiem palīdzi pacelt hanteles sākuma pozīcijā.",
+   "easier": "Strādā ar vienu roku vai izmanto trenažieri.",
+   "harder": "Apakšā pagaidi 1 sekundi."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Noliecies no gurniem, līdz ķermeņa augšdaļa ir gandrīz paralēli grīdai, vai atbalsti krūtis pret slīpu soliņu.",
+    "Turi vieglas hanteles, plaukstas viena pret otru.",
+    "Mazliet saliec elkoņus un saglabā šo leņķi."
+   ],
+   "steps": [
+    "Atver rokas uz sāniem plecu līmenī.",
+    "Turi plaukstas vienā līnijā ar ausīm; nevelc gurnu virzienā.",
+    "Uz brīdi apstājies un lēni laid lejā."
+   ],
+   "good": "Rokas ir ķermeņa līmenī.",
+   "safety": "Ja nogurst muguras lejasdaļa, dari variantu ar soliņu.",
+   "easier": "Atbalsti krūtis pret soliņu, kas iestatīts 45 grādu leņķī.",
+   "harder": "Augšā noturi 2 sekundes."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Apsēdies uz soliņa ar vertikālu atzveltni.",
+    "Turi hanteles zoda augstumā, plaukstas pret sevi.",
+    "Sasprindzini vēderu un piespied muguru balstam."
+   ],
+   "steps": [
+    "Atver elkoņus uz sāniem un pagriez plaukstas uz priekšu.",
+    "Pabeidzot pagriezienu, spied augšup.",
+    "Tāpat laid lejā, griežot atpakaļ."
+   ],
+   "good": "Apakšā plaukstas ir pret tevi, augšā uz priekšu.",
+   "safety": "Ja sāp pleci, dari hanteļu spiešanu bez pagrieziena.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Novieto trīsi acu augstumā un piestiprini virvi.",
+    "Satver virves galus, īkšķi pret sevi.",
+    "Sper vienu vai divus soļus atpakaļ un stāvi taisni."
+   ],
+   "steps": [
+    "Velc virvi pie sejas, elkoņi augstu un plati.",
+    "Beigās atvirzi plaukstas vienu no otras pie ausīm un pagriez īkšķus atpakaļ.",
+    "Apstājies 1-2 sekundes un lēni atlaid, līdz rokas ir taisnas."
+   ],
+   "good": "Plaukstas ir pie ausīm, elkoņi plecu augstumā.",
+   "safety": "Šis nav vingrinājums lielam svaram; mērķis ir kontrole.",
+   "easier": "Izmanto pretestības gumiju.",
+   "harder": "Beigās noturi 3 sekundes."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Satver stieni platāk par pleciem.",
+    "Stāvi taisni, pleci atpakaļ.",
+    "Ja tev jebkad ir bijušas plecu problēmas, izlaid šo vingrinājumu un cel rokas uz sāniem."
+   ],
+   "steps": [
+    "Atver elkoņus uz sāniem un cel stieni tuvu ķermenim.",
+    "Apstājies, kad elkoņi sasniedz plecu augstumu, vai pirms tam.",
+    "Lēni nolaid."
+   ],
+   "good": "Stienis ir krūšu vidū, un elkoņi nav augstāk par pleciem.",
+   "safety": "Šī kustība var iespiest plecu, un speciālisti par to nav vienisprātis. Nedari to, ja sāp pleci.",
+   "easier": "Izmanto hanteles vai tā vietā cel rokas uz sāniem.",
+   "harder": "Svara vietā palielini atkārtojumu skaitu."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Satver stieni plecu platumā, plaukstas uz augšu.",
+    "Turi elkoņus pie ķermeņa.",
+    "Sasprindzini vēderu un sēžamvietu."
+   ],
+   "steps": [
+    "Nekustini elkoņus un saliec rokas, ceļot stieni plecu priekšā.",
+    "Augšā uz brīdi saspied.",
+    "Laid lejā 2-3 sekundes, līdz rokas ir taisnas."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā apakšdelmi ir gandrīz vertikāli.",
+   "safety": "Ja sāp plaukstu locītavas, izmanto EZ stieni.",
+   "easier": "Izmanto hanteles vai trosi.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Iestati sēdekli tā, lai paduses balstītos uz balsta augšmalas.",
+    "Pilnībā novieto augšdelmus uz balsta.",
+    "Satver stieni plecu platumā."
+   ],
+   "steps": [
+    "Saliec rokas un cel svaru plecu virzienā.",
+    "Augšā uz brīdi saspied.",
+    "Laid lejā 3 sekundes, līdz rokas ir gandrīz taisnas. Neļauj svaram apakšā krist."
+   ],
+   "good": "Apakšā rokas ir taisnas, bet tu joprojām kontrolē svaru.",
+   "safety": "Slodze bicepsa cīpslai ir vislielākā apakšā, un retos gadījumos ir ziņots par cīpslas plīsumiem. Palielini svaru pa mazam.",
+   "easier": "Izmanto trenažieri vai pa vienai hantelei.",
+   "harder": "Apakšā kontrolēti pagaidi 1 sekundi."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Iestati sēdekli tā, lai elkoņi būtu vienā līnijā ar trenažiera griešanās asi.",
+    "Novieto augšdelmus uz balsta.",
+    "Satver rokturus ar plaukstām uz augšu."
+   ],
+   "steps": [
+    "Saliec rokas un velc rokturus plecu virzienā.",
+    "Saspied 1 sekundi.",
+    "Atlaid 2-3 sekundes, līdz rokas ir taisnas. Neļauj svariem sasisties."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā pilnībā saliektas.",
+   "safety": "Apstājies, ja elkoņa priekšpusē jūti asas sāpes.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Strādā ar vienu roku pēc otras."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Novieto trīsi apakšā un piestiprini vienu rokturi.",
+    "Nostājies ar muguru pret trosi un sper soli uz priekšu.",
+    "Ļauj rokai izstiepties aiz ķermeņa, krūtis uz priekšu."
+   ],
+   "steps": [
+    "Turi elkoni aizmugurē un velc rokturi pleca virzienā.",
+    "Uz brīdi saspied.",
+    "Lēni atlaid, līdz roka ir pilnīgi taisna aiz tevis."
+   ],
+   "good": "Apakšā roka ir taisna aiz ķermeņa.",
+   "safety": "Ja sāp pleca priekšpuse, stāvi tuvāk trosei.",
+   "easier": "Dari parasto bicepsa saliekšanu ar trosi.",
+   "harder": "Apakšā 1-2 sekundes noturi stiepšanos."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Iestati soliņu 45-60 grādu leņķī un atbalsti pret to krūtis.",
+    "Ļauj rokām karāties taisni lejup.",
+    "Stingri spied pirkstgalus grīdā."
+   ],
+   "steps": [
+    "Cel svaru, saliecot elkoņus, augšdelmus nemaz nekustinot.",
+    "Augšā saspied 1 sekundi.",
+    "Lēni laid lejā, līdz rokas ir taisnas."
+   ],
+   "good": "Apakšā rokas karājas taisnas, augšā ir pilnībā saliektas.",
+   "easier": "Izmanto vieglākas hanteles.",
+   "harder": "Augšā noturi 2 sekundes."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Novieto trīsi virs galvas un piestiprini rokturi vai virvi.",
+    "Stāvi tuvu trenažierim un mazliet noliecies uz priekšu.",
+    "Turi elkoņus nekustīgi pie ķermeņa."
+   ],
+   "steps": [
+    "Spied rokturi lejup līdz augšstilbiem, kustinot tikai apakšdelmus.",
+    "Kad rokas ir taisnas, saspied 1 sekundi, strauji neiztaisnojot elkoņus.",
+    "Ļauj tam lēni celties, līdz apakšdelmi ir krūšu augstumā."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā plaukstas ir krūšu augstumā.",
+   "safety": "Ja sāp elkoņi, izmanto virvi un mazāku svaru.",
+   "easier": "Izmanto pretestības gumiju.",
+   "harder": "Apakšā atvirzi virves galus vienu no otra."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Ar abām rokām turi vienu hanteli zem tās augšējā diska.",
+    "Pacel to virs galvas un vienu pēdu novieto mazliet priekšā.",
+    "Velc ribas uz leju un vērs elkoņus uz priekšu."
+   ],
+   "steps": [
+    "Nekustini augšdelmus un laid hanteli aiz galvas.",
+    "Apstājies, kad elkoņi ir apmēram 90 grādu leņķī vai jūti patīkamu stiepšanos.",
+    "Iztaisno rokas augšup."
+   ],
+   "good": "Apakšā hantele ir aiz kakla, augšā rokas ir taisnas.",
+   "safety": "Pārbaudi, vai hantele ir kārtīgi nostiprināta. Ja ar rokām virs galvas sāp pleci, tā vietā spied trosi lejup.",
+   "easier": "Strādā ar vienu roku un mazu svaru vai ar trosi.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Apgulies uz soliņa, pēdas uz grīdas.",
+    "Satver EZ stieni plecu platumā vai mazliet šaurāk.",
+    "Iztaisno rokas un mazliet noliec augšdelmus galvas virzienā."
+   ],
+   "steps": [
+    "Nekustini augšdelmus un saliec tikai elkoņus.",
+    "Laid stieni tieši aiz pieres.",
+    "Iztaisno rokas un neļauj elkoņiem atvērties."
+   ],
+   "good": "Apakšā stienis ir tieši aiz pieres, augšā rokas ir taisnas.",
+   "safety": "Svars ir virs sejas, tāpēc trenējies ar partneri vai izmanto hanteles. Ja sāp elkoņi, pārej uz troses spiešanu lejup.",
+   "easier": "Izmanto hanteles vai guli uz grīdas.",
+   "harder": "Apakšā pagaidi 1 sekundi."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Satver stieni plecu platumā. Netuvini rokas tik ļoti, ka tās saskaras.",
+    "Velc lāpstiņas atpakaļ un novieto pēdas uz grīdas.",
+    "Novieto stieni virs pleciem."
+   ],
+   "steps": [
+    "Laid stieni pie krūšu apakšdaļas, elkoņi tuvu ribām.",
+    "Apstājies, kad tas viegli pieskaras krūtīm.",
+    "Spied, līdz rokas ir taisnas."
+   ],
+   "good": "Stienis pieskaras krūtīm, augšā rokas ir taisnas.",
+   "safety": "Izmanto drošības stieņus vai trenējies ar partneri. Ja sāp plaukstu locītavas, satver stieni mazliet platāk.",
+   "easier": "Izmanto hanteles vai trenažieri.",
+   "harder": "Uz krūtīm apstājies 1 sekundi."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Novieto vienu roku uz soliņa vai ceļa un noliecies no gurniem.",
+    "Turi muguru taisnu.",
+    "Pacel augšdelmu līdz ķermeņa līmenim un saliec elkoni 90 grādu leņķī."
+   ],
+   "steps": [
+    "Nekustini augšdelmu un virzi apakšdelmu atpakaļ.",
+    "Kad roka ir taisna, saspied 1 sekundi.",
+    "Lēni atgriezies līdz 90 grādiem."
+   ],
+   "good": "Aizmugurē roka ir pilnīgi taisna.",
+   "easier": "Strādā ar vienu roku un mazu svaru.",
+   "harder": "Izmanto trosi."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Ar abām rokām vertikāli turi vienu hanteli tuvu krūtīm.",
+    "Novieto pēdas apmēram plecu platumā, pirkstgali mazliet uz āru.",
+    "Elkoņi uz leju, krūtis augšā, vēders sasprindzināts."
+   ],
+   "steps": [
+    "Reizē saliec gurnus un ceļus un sēdies starp pēdām. Ceļi seko pirkstgalu virzienam.",
+    "Ļauj elkoņiem iet starp ceļiem un turi hanteli pie krūtīm.",
+    "Atgrūdies no grīdas ar visu pēdu. Krūtis un gurni ceļas kopā."
+   ],
+   "good": "Augšstilbi ir gandrīz paralēli grīdai vai tik dziļi, cik vari, neceļot papēžus un nenoapaļojot muguras lejasdaļu.",
+   "safety": "Neļauj hantelei vilkt tevi uz priekšu. Ja tā notiek, ņem mazāku svaru.",
+   "easier": "Dari pietupienus bez svara vai līdz kastei.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Novieto stieni mazliet zemāk par pleciem un atbalsti to uz muguras augšdaļas, nevis uz kakla.",
+    "Saspied lāpstiņas, stingri satver stieni un sper 2-3 mazus soļus atpakaļ.",
+    "Novieto pēdas apmēram plecu platumā, pirkstgali mazliet uz āru."
+   ],
+   "steps": [
+    "Ieelpo un sasprindzini visu vēdera daļu.",
+    "Reizē saliec gurnus un ceļus un sēdies starp pēdām. Ceļi seko pirkstgalu virzienam.",
+    "Atgrūdies no grīdas ar visu pēdu. Krūtis un gurni ceļas kopā."
+   ],
+   "good": "Augšstilbi ir gandrīz paralēli grīdai vai tik dziļi, cik vari, neceļot papēžus un nenoapaļojot muguras lejasdaļu.",
+   "safety": "Novieto drošības stieņus savā zemākajā punktā. Ir normāli, ka ceļi mazliet pāriet pāri pirkstgaliem; ja tos ar varu notur aizmugurē, slodze pāriet uz gurniem un muguras lejasdaļu.",
+   "easier": "Dari „goblet” pietupienu vai pietupienu līdz kastei.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Pilnībā piespied muguru un gurnus balstam.",
+    "Novieto pēdas platformas vidū, starp gurnu un plecu platumu.",
+    "Pirms atlaid drošības slēdzi, noturi svaru ar kājām."
+   ],
+   "steps": [
+    "Saliec ceļus pirkstgalu virzienā un laid platformu lejā.",
+    "Apstājies, kad ceļi ir apmēram 90 grādu leņķī vai tieši pirms gurni paceļas no balsta.",
+    "Spied ar papēžiem un pēdu vidu un beigās pilnībā nenofiksē ceļus."
+   ],
+   "good": "Apakšā ceļi ir apmēram 90 grādu leņķī un gurni pie balsta; augšā ceļi ir mazliet saliekti.",
+   "safety": "Nekad strauji neiztaisno ceļus. Turies pie sānu rokturiem un neliec rokas uz ceļiem.",
+   "easier": "Ņem mazāku svaru un saīsini kustību.",
+   "harder": "Strādā ar vienu kāju pēc otras."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stāvi taisni, pēdas gurnu platumā.",
+    "Turi hanteles gar sāniem vai sāc bez svara.",
+    "Sasprindzini vēderu un skaties uz priekšu."
+   ],
+   "steps": [
+    "Sper vidēju soli uz priekšu.",
+    "Saliec abus ceļus un laid aizmugurējo celi, līdz tas ir dažus centimetrus no grīdas.",
+    "Spiedies ar visu priekšējo pēdu un piecelies."
+   ],
+   "good": "Priekšējais augšstilbs ir gandrīz paralēli grīdai, un aizmugurējais celis apstājas, nepieskaroties tai.",
+   "safety": "Ja sāp ceļi, solis atpakaļ parasti ir ērtāks.",
+   "easier": "Paliec uz vietas bez soļiem vai pie kaut kā pieturies.",
+   "harder": "Dari izklupienus ejot vai ņem lielāku svaru."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stāvi priekšā stingrai kastei vai soliņam, kas nav augstāks par celi.",
+    "Novieto uz tā visu pēdu, arī papēdi.",
+    "Sasprindzini vēderu un skaties uz priekšu."
+   ],
+   "steps": [
+    "Spiedies ar pēdu uz kastes un piecelies taisni.",
+    "Neatsperies ar pēdu uz grīdas; tā tikai seko.",
+    "Lēni kāp lejā ar to pašu kāju. Pabeidz vienu pusi vai maini kājas."
+   ],
+   "good": "Augšā celis un gurns ir taisni, un tu mirkli stāvi mierīgi.",
+   "safety": "Pārliecinies, ka kaste nevar slīdēt vai apgāzties.",
+   "easier": "Izmanto zemāku pakāpienu vai pie kaut kā pieturies.",
+   "harder": "Turi hanteles vai laidies 3 sekundēs."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Piespied muguru balstam un novieto ceļus vienā līnijā ar trenažiera griešanās asi.",
+    "Iestati apakšējo balstu tieši virs potītēm.",
+    "Turies pie sānu rokturiem."
+   ],
+   "steps": [
+    "Iztaisno kājas.",
+    "Augšā saspied 1 sekundi. Necel svaru ar spērienu.",
+    "Lēni laid lejā, līdz ceļi ir apmēram 90 grādu leņķī."
+   ],
+   "good": "Augšā kājas ir taisnas, apakšā ceļi ir saliekti vismaz 90 grādos.",
+   "safety": "Pēc krusteniskās saites operācijas vai ja sāp celis, pirms šī vingrinājuma jautā speciālistam.",
+   "easier": "Izmanto mazu svaru robežās, kur nesāp.",
+   "harder": "Strādā ar vienu kāju pēc otras vai augšā noturi 2 sekundes."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Novieto ceļus vienā līnijā ar trenažiera griešanās asi.",
+    "Iestati balstu mazliet virs papēžiem, zem ikriem.",
+    "Guļus spied gurnus balstā. Sēdus cieši pievelc balstu virs augšstilbiem."
+   ],
+   "steps": [
+    "Velc papēžus sēžamvietas virzienā.",
+    "Kad ceļi ir saliekti vairāk par 90 grādiem, saspied 1 sekundi.",
+    "Lēni atlaid, līdz kājas ir gandrīz taisnas."
+   ],
+   "good": "Ceļi saliecas vairāk par 90 grādiem, un atceļā kājas izstiepjas.",
+   "safety": "Ja augšstilbu aizmuguri rauj krampji, ņem mazāku svaru.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Strādā ar vienu kāju pēc otras. Ja zālē ir abi trenažieri, sēdus variants muskuli audzē vairāk."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Turi stieni augšstilbu priekšā plecu platumā.",
+    "Novieto pēdas gurnu platumā, mazliet saliec ceļus un saglabā šo leņķi.",
+    "Pacel krūtis un turi plecus atpakaļ."
+   ],
+   "steps": [
+    "Spied gurnus atpakaļ, it kā gribētu pieskarties sienai aiz sevis.",
+    "Slidini stieni lejup tuvu kājām.",
+    "Apstājies, kad gurni vairs nevar virzīties atpakaļ, tad spied tos uz priekšu un piecelies."
+   ],
+   "good": "Lielākajai daļai cilvēku stienis apstājas starp vietu tieši zem ceļa un apakšstilba vidu. To nosaka tavs lokanums, nevis grīda.",
+   "safety": "Nenoapaļo muguru, lai nolaistos dziļāk. Ja sāp mugura, vispirms jautā speciālistam.",
+   "easier": "Izmanto hanteles un saīsini kustību.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Turi hanteles augšstilbu priekšā, plaukstas pret sevi.",
+    "Novieto pēdas gurnu platumā, mazliet saliec ceļus un saglabā šo leņķi.",
+    "Pacel krūtis un turi plecus atpakaļ."
+   ],
+   "steps": [
+    "Spied gurnus atpakaļ, it kā gribētu pieskarties sienai aiz sevis.",
+    "Ļauj hantelēm slīdēt lejup tuvu kājām.",
+    "Apstājies, kad gurni vairs nevar virzīties atpakaļ, tad spied tos uz priekšu un piecelies."
+   ],
+   "good": "Lielākajai daļai cilvēku hanteles apstājas starp vietu tieši zem ceļa un apakšstilba vidu. To nosaka tavs lokanums, nevis grīda.",
+   "safety": "Nenoapaļo muguru, lai nolaistos dziļāk. Ja sāp mugura, vispirms jautā speciālistam.",
+   "easier": "Ņem mazāku svaru un saīsini kustību.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Novieto pēdas plati un pagriez pirkstgalus 30-45 grādus uz āru.",
+    "Stienis ir virs pēdu vidus. Satver to plecu platumā, rokas starp kājām.",
+    "Spied ceļus pirkstgalu virzienā, pacel krūtis un turi plecus mazliet priekšā stienim."
+   ],
+   "steps": [
+    "Ieelpo, sasprindzini vēderu un ar rokām nospriego stieni.",
+    "Turi ceļus uz āru un ar pēdām spied grīdu uz sāniem.",
+    "Kad stienis pāriet ceļiem, virzi gurnus uz priekšu un piecelies taisni. Laid lejā kontrolēti."
+   ],
+   "good": "Augšā gurni un ceļi iztaisnojas kopā, neatliecoties.",
+   "safety": "Svaru diski var būt ļoti tuvu kāju pirkstiem, tāpēc pirms celšanas pārbaudi. Ja sāp cirksnis, stāvi šaurāk.",
+   "easier": "Dari sumo vilkmi ar svarbumbu.",
+   "harder": "Palielini svaru pa mazam."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Atbalsti lāpstiņu apakšmalu pret soliņu.",
+    "Novieto stieni ar polsteri gurnu krokā.",
+    "Novieto pēdas tā, lai augšā apakšstilbi būtu vertikāli."
+   ],
+   "steps": [
+    "Mazliet pievelc zodu un turi ribas zemu.",
+    "Spiedies ar papēžiem un cel gurnus, līdz tie ir plecu un ceļu augstumā.",
+    "Saspied 1-2 sekundes un lēni laid lejā."
+   ],
+   "good": "Augšā ķermeņa augšdaļa ir paralēli grīdai un apakšstilbi vertikāli.",
+   "safety": "Pārliecinies, ka soliņš nevar slīdēt. Augšā saspied sēžamvietu, nevis izliec muguru.",
+   "easier": "Dari sēžamvietas tiltiņu uz grīdas.",
+   "harder": "Strādā ar vienu kāju vai augšā noturi 3 sekundes."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Novieto trīsi apakšā un piestiprini potītes siksnu.",
+    "Stāvi ar seju pret trenažieri, pieturies pie tā un mazliet noliecies uz priekšu.",
+    "Mazliet saliec balsta kājas celi un sasprindzini vēderu."
+   ],
+   "steps": [
+    "Virzi kāju atpakaļ un mazliet augšup no gurna.",
+    "Ej tikai tik tālu, kamēr muguras lejasdaļa nekustas, tad saspied 1 sekundi.",
+    "Lēni atgriezies."
+   ],
+   "good": "Kustība beidzas, pirms izliecas muguras lejasdaļa. Tā ir maza kustība.",
+   "easier": "Dari to četrrāpus bez svara.",
+   "harder": "Augšā noturi 2-3 sekundes."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Novieto ceļu ārpusi pret balstiem.",
+    "Sēdi taisni vai mazliet noliecies no gurniem uz priekšu.",
+    "Satver rokturus un sasprindzini vēderu."
+   ],
+   "steps": [
+    "Spied ceļus uz āru tik tālu, cik ir ērti.",
+    "Saspied 1 sekundi.",
+    "Lēni aizver, neļaujot svariem sasisties."
+   ],
+   "good": "Platākā pozīcija, ko vari sasniegt, nekustinot ķermeņa augšdaļu.",
+   "safety": "Apstājies, ja gurna sānos jūti asas sāpes.",
+   "easier": "Izmanto pretestības gumiju.",
+   "harder": "Atvērto pozīciju noturi 2-3 sekundes."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stāvi priekšā soliņam, kas ir apmēram ceļa augstumā.",
+    "Novieto aizmugurējās pēdas virspusi uz soliņa.",
+    "Priekšējo pēdu pavirzi pietiekami tālu uz priekšu, lai apakšā tās papēdis paliktu uz grīdas."
+   ],
+   "steps": [
+    "Apmēram 80 procentus svara turi uz priekšējās pēdas.",
+    "Laidies taisni lejup un tuvini aizmugurējo celi grīdai.",
+    "Spiedies ar visu priekšējo pēdu un piecelies."
+   ],
+   "good": "Priekšējais augšstilbs ir gandrīz paralēli grīdai.",
+   "safety": "Vispirms atrodi līdzsvaru bez svara.",
+   "easier": "Turi aizmugurējo pēdu uz grīdas.",
+   "harder": "Pievieno hanteles. Lai vairāk strādātu sēžamvieta, mazliet noliecies no gurniem uz priekšu."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Novieto pēdu priekšējo pusi uz pakāpiena un ļauj papēžiem brīvi karāties.",
+    "Pie kaut kā pieturies.",
+    "Turi ceļus taisnus, bet ne nofiksētus."
+   ],
+   "steps": [
+    "Laid papēžus, līdz jūti stiepšanos, un pagaidi 1 sekundi.",
+    "Celies, cik augstu vari, uz pēdu spilventiņiem.",
+    "Saspied 1 sekundi un laidies 2-3 sekundes."
+   ],
+   "good": "Apakšā papēži ir zemāk par pakāpienu, augšā tu stāvi augstu uz pirkstgaliem.",
+   "safety": "Ja sāp Ahilleja cīpsla, nelaidies līdz galam.",
+   "easier": "Dari ar abām kājām uz līdzenas grīdas.",
+   "harder": "Strādā ar vienu pēdu pēc otras."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Novieto pēdu priekšējo pusi uz platformas.",
+    "Iestati balstu uz augšstilbiem, tieši virs ceļiem.",
+    "Atlaid drošības slēdzi."
+   ],
+   "steps": [
+    "Laid papēžus, cik zemu vari, un pagaidi 1 sekundi.",
+    "Celies, cik augstu vari, un saspied.",
+    "Lēni atgriezies."
+   ],
+   "good": "Apakšā jūti pilnu stiepšanos, augšā pacelies līdz galam.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Apakšā pagaidi 2 sekundes."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Iestati plecu balstus savam augumam.",
+    "Novieto pēdu priekšējo pusi uz platformas.",
+    "Turi ceļus taisnus, bet ne nofiksētus, un sasprindzini vēderu."
+   ],
+   "steps": [
+    "Lēni laid papēžus, līdz jūti stiepšanos, un pagaidi 1 sekundi.",
+    "Celies, cik augstu vari, uz pēdu spilventiņiem.",
+    "Saspied 1 sekundi un lēni laid lejā."
+   ],
+   "good": "Apakšā papēži ir zemāk par platformu, augšā sasniedz savu augstāko punktu.",
+   "safety": "Ar lielu svaru neizliec muguras lejasdaļu.",
+   "easier": "Dari to uz pakāpiena bez svara.",
+   "harder": "Strādā ar vienu pēdu pēc otras. Ikru audzēšanai stāvus variants ir labāks nekā sēdus."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Piespied muguru un gurnus balstam un novieto plecus zem plecu balstiem.",
+    "Novieto pēdas plecu platumā platformas vidū, pirkstgali mazliet uz āru.",
+    "Atlaid drošības slēdzi tikai tad, kad svaru tur kājas."
+   ],
+   "steps": [
+    "Saliec ceļus pirkstgalu virzienā un lēni laidies.",
+    "Apstājies, kad augšstilbi ir paralēli platformai vai pirms paceļas papēži.",
+    "Spied ar visu pēdu un pilnībā nenofiksē ceļus."
+   ],
+   "good": "Augšstilbi ir paralēli platformai vai mazliet zemāk, un papēži nepaceļas.",
+   "safety": "Ja pēdas uz platformas ir par augstu, apakšā gurni paceļas no balsta un slodzi uzņem muguras lejasdaļa.",
+   "easier": "Dari īsu kustību ar mazu svaru.",
+   "harder": "Apakšā pagaidi 1-2 sekundes."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Apgulies uz muguras, ceļi saliekti.",
+    "Turi svara disku uz krūtīm vai virs tām ar taisnām rokām.",
+    "Tuvini muguras lejasdaļu grīdai."
+   ],
+   "steps": [
+    "Velc ribas gurnu virzienā un pacel lāpstiņas no grīdas.",
+    "Saspied 1 sekundi.",
+    "Lēni laidies, neatslābinot vēderu."
+   ],
+   "good": "Lāpstiņas paceļas no grīdas, bet muguras lejasdaļa paliek lejā.",
+   "safety": "Ja sāp kakls, ar vienu roku atbalsti galvu.",
+   "easier": "Dari vēdera preses vingrinājumu bez svara.",
+   "harder": "Augšā noturi 2 sekundes."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Satver stieni plecu platumā.",
+    "Velc plecus prom no ausīm un pārtrauc šūpoties.",
+    "Mazliet pagriez gurnus zem ķermeņa."
+   ],
+   "steps": [
+    "Cel kājas vai ceļus sev priekšā.",
+    "Augšā rullē gurnus krūšu virzienā. Tieši šī daļa patiešām nodarbina vēdera muskuļus.",
+    "Lēni laid lejā bez šūpošanās."
+   ],
+   "good": "Augšstilbi ir virs horizontāles, un gurni rullējas augšup.",
+   "safety": "Ja sāp pleci, izmanto statīvu ar roku balstiem.",
+   "easier": "Saliec ceļus.",
+   "harder": "Turi kājas taisnas."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Nometies ceļos ar seju pret trīsi un turi virvi abās galvas pusēs.",
+    "Turi gurnus nekustīgi virs ceļiem.",
+    "Sāc ar garu muguru."
+   ],
+   "steps": [
+    "Rullē ķermeņa augšdaļu, it kā vilktu ribas gurnu virzienā.",
+    "Kad elkoņi tuvojas augšstilbiem, saspied 1 sekundi.",
+    "Lēni celies, neatslābinot vēderu."
+   ],
+   "good": "Elkoņi nonāk tuvu augšstilbu vidum, un gurni nekustas.",
+   "safety": "Ja sāp mugura, izmanto mazu svaru un īsu kustību.",
+   "easier": "Dari vēdera preses vingrinājumu uz grīdas.",
+   "harder": "Apakšā noturi 2 sekundes."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Apgulies uz horizontāla soliņa un stingri turies pie tā aiz galvas.",
+    "Pievelc ceļus un pacel gurnus, lai svars būtu uz muguras augšdaļas, nevis uz kakla.",
+    "Izstiep kājas augšup un iztaisno ķermeni."
+   ],
+   "steps": [
+    "Saglabā taisnu līniju no pleciem līdz pēdām un lēni laidies.",
+    "Apstājies, pirms izliecas muguras lejasdaļa.",
+    "Celies tajā pašā līnijā vai pievelc ceļus, lai atgrieztos."
+   ],
+   "good": "Zemākais punkts, kurā vari saglabāt taisnu līniju.",
+   "safety": "Neliec svaru uz kakla. Nedari to, ja tev ir muguras vai kakla problēmas.",
+   "easier": "Turi ceļus pievilktus vai dari tikai nolaišanos.",
+   "harder": "Vispirms ar vienu taisnu kāju, tad ar abām."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Iestati soliņu nelielā leņķī un nostiprini pēdas.",
+    "Sakrusto rokas uz krūtīm.",
+    "Sasprindzini vēderu un velc ribas uz leju."
+   ],
+   "steps": [
+    "Noapaļo muguru un laidies skriemeli pēc skriemeļa.",
+    "Apstājies, kad lāpstiņas pieskaras balstam.",
+    "Ar vēdera muskuļiem atkal rullējies augšup."
+   ],
+   "good": "Apakšā lāpstiņas viegli pieskaras balstam, augšā ķermeņa augšdaļa ir gandrīz vertikāla.",
+   "safety": "Ja, laižoties lejā, muguras lejasdaļa izliecas, slodzi uzņem tā. Ja sāp mugura, dari vēdera preses vingrinājumu uz grīdas.",
+   "easier": "Dari vēdera preses vingrinājumu uz līdzenas grīdas.",
+   "harder": "Turi svara disku uz krūtīm."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Apsēdies uz grīdas, ceļi saliekti.",
+    "Atliecies tikai tik daudz, kamēr mugura paliek taisna.",
+    "Ar abām rokām turi svaru krūšu priekšā. Sākumā turi papēžus uz grīdas."
+   ],
+   "steps": [
+    "Pagriez plecus un krūtis uz vienu pusi.",
+    "Uz brīdi apstājies, kad svars ir blakus gurnam.",
+    "Griezies caur vidu uz otru pusi."
+   ],
+   "good": "Uz sāniem griežas krūtis, ne tikai rokas.",
+   "safety": "Griešanās ar slodzi var pārslogot muguras lejasdaļu. Nedari to, ja tev ir diska trūce.",
+   "easier": "Dari to bez svara, pēdas uz grīdas.",
+   "harder": "Pacel pēdas."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Iestati balstu tieši zem gurnu krokas, lai vari brīvi saliekties gurnos.",
+    "Nostiprini pēdas uz platformas.",
+    "Turi svara disku uz krūtīm un muguru taisnu."
+   ],
+   "steps": [
+    "Nekustini muguru un noliecies uz priekšu no gurniem.",
+    "Apstājies, kad jūti stiepšanos augšstilbu aizmugurē.",
+    "Saspied sēžamvietu un celies, līdz ķermenis ir vienā līnijā."
+   ],
+   "good": "Augšā galva, mugura un kājas ir vienā līnijā, neliecoties atpakaļ.",
+   "safety": "Ja balsts ir par augstu, darbu dara muguras lejasdaļa. Ja sāp mugura, sāc bez svara.",
+   "easier": "Neizmanto svaru un saīsini kustību.",
+   "harder": "Augšā noturi 2 sekundes."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Novieto elkoņus zem pleciem.",
+    "Palūdz kādam uzlikt svara disku uz muguras lejasdaļas, tuvu gurniem.",
+    "Novieto pēdas gurnu platumā."
+   ],
+   "steps": [
+    "Saspied sēžamvietu un velc ribas uz leju.",
+    "Ar elkoņiem spied grīdu un turi ķermeni taisnu.",
+    "Apstājies, kad tehnika sabojājas, un palūdz vispirms noņemt disku."
+   ],
+   "good": "Strādā uz laiku, sāc ar 20-30 sekundēm. Sērija beidzas, kad zūd taisnā līnija.",
+   "safety": "Uzreiz apstājies, ja sāk sāpēt mugura.",
+   "easier": "Dari planku bez svara vai uz ceļiem.",
+   "harder": "Laika vietā pa mazam palielini svaru."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Satver stieni plecu platumā vai mazliet platāk.",
+    "Stāvi taisni un ļauj rokām karāties taisnām.",
+    "Sasprindzini vēderu un turi zodu līmenī."
+   ],
+   "steps": [
+    "Cel plecus taisni augšup ausu virzienā.",
+    "Saspied 1-2 sekundes.",
+    "Lēni laid lejā, līdz pleci ir pavisam zemu."
+   ],
+   "good": "Augšā pleci ir augstākajā punktā, apakšā pilnībā izstiepti.",
+   "safety": "Negriez plecus riņķī; tas tikai palielina berzi locītavā.",
+   "easier": "Izmanto hanteles.",
+   "harder": "Augšā noturi 3 sekundes."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Turi hanteles gar sāniem, plaukstas pret ķermeni.",
+    "Stāvi taisni un ļauj rokām karāties taisnām.",
+    "Vienu pēdu vari novietot mazliet priekšā."
+   ],
+   "steps": [
+    "Cel plecus taisni augšup.",
+    "Saspied 1-2 sekundes.",
+    "Lēni laid līdz galam lejā."
+   ],
+   "good": "Augšā pleci ir augstākajā punktā, apakšā atslābināti.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Izmanto mazu svaru un turi rokas apmēram 30 grādus uz sāniem; tā var vairāk nodarbināt muguras augšdaļas muskuļus."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Novieto trīsi apakšā un piestiprini taisnu rokturi.",
+    "Sper soli atpakaļ un stāvi taisni.",
+    "Satver rokturi plecu platumā ar taisnām rokām."
+   ],
+   "steps": [
+    "Cel plecus augšup. Tie var mazliet virzīties atpakaļ līdzi trosei.",
+    "Saspied 1-2 sekundes.",
+    "Lēni nolaid."
+   ],
+   "good": "Augšā pleci ir augstākajā punktā, apakšā pilnībā izstiepti.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Augšā noturi 3 sekundes."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Novieto drošības stieņus tā, lai stienis būtu tieši zem ceļiem.",
+    "Novieto pēdas gurnu platumā un satver stieni kāju ārpusē.",
+    "Spied gurnus atpakaļ, iztaisno muguru un nospriego rokas."
+   ],
+   "steps": [
+    "Ieelpo un sasprindzini vēderu.",
+    "Spied gurnus uz priekšu un piecelies taisni, stienis tuvu kājām.",
+    "Spied gurnus atpakaļ un kontrolēti laid stieni. Nesit to pret drošības stieņiem."
+   ],
+   "good": "Augšā gurni ir taisni, un tu stāvi taisni.",
+   "safety": "Biežākā kļūda ir pārāk liels svars, jo kustība ir īsa. Ja mugura noapaļojas, ņem mazāk.",
+   "easier": "Dari rumāņu vilkmi.",
+   "harder": "Novieto stieni zemāk pie apakšstilbiem."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stāvi „trap bar” stieņa vidū un satver rokturus pa vidu.",
+    "Turi muguru taisnu un pacel stieni ar kājām.",
+    "Stāvi taisni un ļauj rokām karāties taisnām."
+   ],
+   "steps": [
+    "Cel plecus augšup un pavisam mazliet atpakaļ.",
+    "Saspied 1-2 sekundes.",
+    "Lēni laid lejā. Pēc sērijas noliec stieni ar kāju spēku."
+   ],
+   "good": "Augšā pleci ir augstākajā punktā, apakšā pilnībā izstiepti.",
+   "safety": "Cel un noliec stieni ar taisnu muguru, kā vilkmē.",
+   "easier": "Izmanto hanteles.",
+   "harder": "Augšā noturi 3 sekundes."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Atbalsti apakšdelmu uz soliņa, plaukstas locītava pāri malai.",
+    "Pagriez plaukstu uz augšu.",
+    "Stingri turi hanteli."
+   ],
+   "steps": [
+    "Ļauj plaukstas locītavai lēni noliekties lejup.",
+    "Apakšā pagaidi 1 sekundi.",
+    "Saliec plaukstas locītavu augšup un saspied."
+   ],
+   "good": "Apakšā plaukstas locītava ir pilnībā atvērta, augšā saliekta.",
+   "safety": "Neļauj hantelei ripot uz pirkstgaliem, jo tas pārslogo plaukstas locītavu.",
+   "easier": "Ņem mazāku svaru.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Atbalsti apakšdelmu uz soliņa vai augšstilba, plaukstas locītava pāri malai.",
+    "Pagriez plaukstu uz leju.",
+    "Izvēlies mazu svaru."
+   ],
+   "steps": [
+    "Ļauj plaukstas locītavai lēni noliekties lejup.",
+    "Apakšā uz brīdi apstājies.",
+    "Cel plaukstas virspusi augšup un uz brīdi saspied."
+   ],
+   "good": "Apakšā plaukstas locītava ir saliekta, augšā plauksta ir apakšdelma līmenī vai mazliet augstāk.",
+   "safety": "Ja tev ir tenisa elkoņa sāpes, vispirms jautā speciālistam.",
+   "easier": "Izmanto pretestības gumiju.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Satver stieni plecu platumā, plaukstas uz leju.",
+    "Turi elkoņus nekustīgi pie ķermeņa.",
+    "Turi plaukstu locītavas vienā līnijā ar apakšdelmiem."
+   ],
+   "steps": [
+    "Turi plaukstu locītavas taisnas un saliec rokas, ceļot stieni plecu priekšā.",
+    "Uz brīdi apstājies.",
+    "Lēni laid lejā, līdz rokas ir taisnas."
+   ],
+   "good": "Apakšā rokas ir taisnas, augšā apakšdelmi ir gandrīz vertikāli.",
+   "safety": "Ja sāp plaukstu locītavas, izmanto EZ stieni.",
+   "easier": "Dari āmura saliekšanu.",
+   "harder": "Laid svaru lejā 4 sekundes."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Atbrīvo ceļu, pa kuru iesi.",
+    "Nostājies starp svariem, turi muguru taisnu un cel tos ar kājām.",
+    "Turi krūtis augšā un plecus atpakaļ."
+   ],
+   "steps": [
+    "Sasprindzini vēderu un ej īsiem, vienmērīgiem soļiem.",
+    "Neļauj svariem šūpoties.",
+    "Apstājies izvēlētajā attālumā, saliec ceļus un noliec svarus."
+   ],
+   "good": "Ej uz attālumu vai laiku: 20-40 metrus vai 20-40 sekundes.",
+   "safety": "Noliec svarus, kad stāja sabojājas. Nemet tos uz pēdām.",
+   "easier": "Ņem mazāku svaru vai īsāku attālumu.",
+   "harder": "Nes svaru tikai vienā rokā."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Saliec divus svara diskus kopā ar gludajām pusēm uz āru.",
+    "Četrus pirkstus novieto vienā pusē un īkšķi otrā.",
+    "Neturi pēdas zem diskiem."
+   ],
+   "steps": [
+    "Stingri saspied diskus ar pirkstiem, pacel un turi pie sāna.",
+    "Stāvi taisni, plecs atpakaļ.",
+    "Noliec tos, pirms tvēriens sāk slīdēt."
+   ],
+   "good": "Noturi uz laiku: 15-30 sekundes.",
+   "safety": "Diski var uzkrist uz pēdām, tāpēc valkā slēgtus apavus.",
+   "easier": "Izmanto vienu biezāku disku.",
+   "harder": "Turi ilgāk vai ņem lielāku svaru."
+  }
+ }
 }
