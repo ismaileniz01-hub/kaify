@@ -5,7 +5,7 @@ import { GYM_EXERCISE_GROUPS, HOME_EXERCISE_GROUPS } from "@/lib/exercise-librar
 import { EXERCISES } from "@/lib/form-coach/exercises";
 import { getInstruction, toFormKey, type Instruction } from "@/lib/form-coach/instruction";
 import { ISSUES } from "@/lib/form-coach/issues";
-import { formTextLang, FULL_TEXT, LIVE_TEXT, loadFormText, MACHINE_GUIDES, type FormText } from "@/lib/form-coach/load-text";
+import { formTextLang, FULL_TEXT, loadFormText, MACHINE_GUIDES, type FormText } from "@/lib/form-coach/load-text";
 import { canCountFrom } from "@/lib/form-coach/places";
 import { PATTERNS } from "@/lib/form-coach/patterns";
 import { SIGNALS } from "@/lib/form-coach/signals";
@@ -104,8 +104,7 @@ describe("form coach texts", () => {
   it.each(textLangs)("%s is complete", (lang) => {
     const text = textOf(lang);
     expect(shape({ ...text, exercises: {} })).toEqual(shape({ ...english, exercises: {} }));
-    const guides = (LIVE_TEXT as readonly string[]).includes(lang) ? [] : Object.keys(english.exercises).sort();
-    expect(Object.keys(text.exercises).sort()).toEqual(guides);
+    expect(Object.keys(text.exercises).sort()).toEqual(Object.keys(english.exercises).sort());
     for (const [key, exercise] of Object.entries(text.exercises)) {
       expect(exercise.setup.length, key).toBeGreaterThan(1);
       expect(exercise.steps.length, key).toBeGreaterThan(1);
@@ -122,12 +121,9 @@ describe("form coach texts", () => {
       const loaded = await loadFormText(code);
       expect(loaded.lang).toBe(formTextLang(code));
       expect(loaded.text.ui.setup).toBeTruthy();
-      // Without its own guides a language shows the English ones, and says so.
-      expect(Object.keys(loaded.text.exercises)).toEqual(Object.keys(english.exercises));
       expect(loaded.isMachineGuide).toBe((MACHINE_GUIDES as readonly string[]).includes(loaded.lang));
-      expect(loaded.guideLang).toBe((LIVE_TEXT as readonly string[]).includes(loaded.lang) ? "en" : loaded.lang);
     }
-    expect([...FULL_TEXT, ...MACHINE_GUIDES, ...LIVE_TEXT].sort()).toEqual([...textLangs].sort());
+    expect([...FULL_TEXT, ...MACHINE_GUIDES].sort()).toEqual([...textLangs].sort());
     expect(textLangs.filter((lang) => formTextLang(lang as "en") !== lang)).toEqual([]);
     // Nobody has to read the coach in another language than their own.
     for (const { code } of LANG_OPTIONS) expect(formTextLang(code), code).toBe(code.split("-")[0] === "es" ? "es" : code);

@@ -50,7 +50,6 @@ export type FormText = {
   /** Encouragement; several lines each, so it does not repeat itself. */
   talk: TalkText;
   issues: Record<IssueId, IssueText>;
-  /** Empty where only the live coach is translated; `loadFormText` then fills in the English guides. */
   exercises: Record<string, ExerciseText>;
 };
 
@@ -61,11 +60,6 @@ export const FULL_TEXT = ["tr", "en", "de", "fr", "es", "it", "ar"] as const;
 /** The live coach is written by hand, the guides were translated by a machine and say so. */
 export const MACHINE_GUIDES = [
   "pt", "ru", "zh-CN", "hi", "ja", "ko", "id", "nl", "pl", "uk", "ro", "fa", "ur", "vi", "sv", "da", "no", "fi", "hr", "bs", "sr", "sl", "cs", "sk", "hu", "el", "bg", "mk", "be", "kk", "az", "uz", "ms", "th", "bn", "he", "af", "sq", "lt", "lv", "et", "is", "lb", "mt", "yo",
-] as const;
-/** Every screen and voice line of the live coach; the written exercise guides stay English. */
-export const LIVE_TEXT = [
-  
-  
 ] as const;
 
 const LOADERS: Partial<Record<LangCode, Loader>> = {
@@ -137,8 +131,6 @@ export const fill = (line: string, values: Record<string, string | number>): str
 
 export type LoadedText = {
   lang: LangCode;
-  /** Language of the written guides in `text.exercises`. */
-  guideLang: LangCode;
   /** The guides were translated by a machine and nobody has read them yet. */
   isMachineGuide: boolean;
   text: FormText;
@@ -146,11 +138,6 @@ export type LoadedText = {
 
 export async function loadFormText(lang: LangCode): Promise<LoadedText> {
   const found = formTextLang(lang);
-  const load = async (code: LangCode) => (await (LOADERS[code] as Loader)()).default;
-  const text = await load(found);
-  if (Object.keys(text.exercises).length > 0) {
-    return { lang: found, guideLang: found, isMachineGuide: (MACHINE_GUIDES as readonly string[]).includes(found), text };
-  }
-  const { exercises } = await load("en");
-  return { lang: found, guideLang: "en", isMachineGuide: false, text: { ...text, exercises } };
+  const { default: text } = await (LOADERS[found] as Loader)();
+  return { lang: found, isMachineGuide: (MACHINE_GUIDES as readonly string[]).includes(found), text };
 }

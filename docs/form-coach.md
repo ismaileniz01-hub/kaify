@@ -223,11 +223,9 @@ Camera frames stay on the device. Only figures may be stored.
 - `bounces` is not checked by the camera: the points are not steady enough for such a short moment.
 - **No trainer has approved the written guides.**
 - **Languages:** all 54 app languages have every screen and voice line of the live coach and all mistakes. The lists are
-  in `load-text.ts`. The written guide of each exercise exists in 15 of them:
+  in `load-text.ts`. So does the written guide of each exercise:
   - `FULL_TEXT`: Turkish, English, German, French, Spanish, Italian, Arabic.
-  - `MACHINE_GUIDES`: Portuguese, Russian, Chinese, Hindi, Japanese, Korean, Indonesian, Dutch. Translated by a machine, and
-    the app says so above the guide. Their safety warnings were written by hand.
-  - `LIVE_TEXT`: the other 37 show the guide in English.
+  - `MACHINE_GUIDES`: the other 45. Translated by an AI model, and the app says so above the guide.
 
   Nothing was checked by native speakers.
 

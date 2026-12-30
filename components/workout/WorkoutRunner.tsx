@@ -178,7 +178,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
   );
 }
 
-function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, guideLang, isMachineGuide }: Props & Texts) {
+function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, isMachineGuide }: Props & Texts) {
   const { t, unit } = useLang();
   const router = useRouter();
   const sound = useCoachVoice(lang);
@@ -222,8 +222,8 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const guide = useMemo<LoadedGuide | null>(() => {
     const instruction = active?.key ? getInstruction(active.key) : null;
     if (instruction && instruction.level !== "timer" && !IS_CAMERA_ON) return null;
-    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, guideLang, isMachineGuide } : null;
-  }, [active?.key, guideLang, isMachineGuide, lang, text]);
+    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, isMachineGuide } : null;
+  }, [active?.key, isMachineGuide, lang, text]);
   const done = active ? doneOf(run, active.id) : [];
   const isOver = active !== null && done.length >= active.sets;
   const isResting = rest !== null || isOver;
