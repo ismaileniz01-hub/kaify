@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { DemoVideo } from "@/components/library/DemoVideo";
+import { FilmWords } from "@/components/library/FilmWords";
 import type { ExerciseFilm } from "@/lib/exercise-films";
 
 type Props = { film: ExerciseFilm; exerciseKey: string; label: string };
@@ -19,6 +20,7 @@ export function FilmPlayer({ film, exerciseKey, label }: Props) {
 
   if (isMissing) return <DemoVideo exerciseKey={exerciseKey} label={label} />;
   return (
+    <>
     <video
       ref={video}
       className="demo-video lb-film"
@@ -26,11 +28,16 @@ export function FilmPlayer({ film, exerciseKey, label }: Props) {
       src={film.video}
       poster={film.poster}
       controls
+      // Over the whole screen the browser shows the film alone, without the words of this page.
+      controlsList={film.words ? "nofullscreen nodownload" : undefined}
+      disablePictureInPicture={Boolean(film.words)}
       loop
       playsInline
       preload="metadata"
       aria-label={label}
       onError={() => setIsMissing(true)}
     />
+    {film.words ? <FilmWords id={film.words} name={label} video={video} /> : null}
+    </>
   );
 }

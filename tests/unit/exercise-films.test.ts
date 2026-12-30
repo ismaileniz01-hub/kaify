@@ -24,17 +24,21 @@ describe("long films of the exercises", () => {
     for (const id of Object.values(films)) expect(existsSync(`public/films/${id}.webp`), id).toBe(true);
   });
 
-  it("shows them only when they are switched on, and only in the language of their words", () => {
+  it("shows them only when they are switched on, with the words of the reader in every language", () => {
     expect(filmOf("library.ex.gym.bench_press", "tr")).toBeNull();
     vi.stubEnv("NEXT_PUBLIC_EXERCISE_FILMS", "1");
-    expect(filmOf("library.ex.gym.bench_press", "tr")).toEqual({ video: "/api/media/film/bench", poster: "/films/bench.webp" });
+    const poster = "/films/bench.webp";
+    expect(filmOf("library.ex.gym.bench_press", "tr")).toEqual({ video: "/api/media/film/bench", poster, words: null });
+    expect(filmOf("library.ex.gym.bench_press", "en")).toEqual({ video: "/api/media/film/bench-clean", poster, words: "bench" });
     expect(filmOf("gym.bench_press", "tr")).not.toBeNull();
-    expect(filmOf("library.ex.gym.bench_press", "en")).toBeNull();
     expect(filmOf("gym.nothing", "tr")).toBeNull();
   });
 
   it("knows only its own films", () => {
     expect(isFilmId("bench")).toBe(true);
+    expect(isFilmId("bench-clean")).toBe(true);
+    expect(isFilmId("-clean")).toBe(false);
+    expect(isFilmId("bench-clean-clean")).toBe(false);
     expect(isFilmId("../secret")).toBe(false);
   });
 });
@@ -63,6 +67,7 @@ describe("links to the bucket", () => {
     const link = filmLink("bench")!;
     expect(link).toMatch(/^https:\/\/films-test\.t3\.storageapi\.dev\/films\/bench\.mp4\?/);
     expect(link).not.toContain("secret");
+    expect(filmLink("bench-clean")).toContain("/films/bench-clean.mp4?");
   });
 
   it("lets the page play from the bucket only when there is one", () => {

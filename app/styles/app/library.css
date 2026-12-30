@@ -442,6 +442,15 @@
   object-fit: contain;
 }
 
+/* The words over a film without any. Taps go through to the film. */
+.lb-film-words {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .lb-demo-full .demo-video[data-wide="true"] {
   height: auto;
   margin-block: auto;
