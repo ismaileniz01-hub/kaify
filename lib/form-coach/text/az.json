@@ -12,11 +12,11 @@
   "easier": "Daha asan",
   "harder": "Daha çətin",
   "rules": "Hər məşq üçün qaydalar",
-  "not_checked": "Kamera bunu yoxlaya bilmir. Özünüz nəzarət edin.",
+  "not_checked": "Kamera bunu yoxlaya bilmir. Özün nəzarət et.",
   "cam_start": "Formamı kamera ilə yoxla",
   "timer_start": "Taymeri başlat",
-  "cam_trial": "Bu, sınaq versiyasıdır və səhv edə bilər. Bir yeriniz ağrıyırsa, tətbiq nə desə də, dayanın.",
-  "cam_private": "Görüntü cihazınızda qalır. Heç nə yazılmır və göndərilmir.",
+  "cam_trial": "Bu, sınaq versiyasıdır və səhv edə bilər. Bir yerin ağrıyırsa, tətbiq nə desə də, dayan.",
+  "cam_private": "Görüntü cihazında qalır. Heç nə yazılmır və göndərilmir.",
   "cam_download": "İlk dəfə təxminən 15 MB yüklənir.",
   "start": "Başla",
   "finish": "Dəsti bitir",
@@ -28,17 +28,17 @@
   "sound_off": "Səs bağlıdır",
   "switch_camera": "Kameranı dəyiş",
   "loading": "Kamera hazırlanır",
-  "result": "Dəstiniz",
+  "result": "Dəstin",
   "again": "Bir dəst də et",
   "use_reps": "Bu təkrarları istifadə et",
   "no_issues": "Kameranın yoxlaya bildiyi məqamlarda səhv görünmədi.",
-  "no_permission": "Kamera bağlıdır. Ayarlardan icazə verin və yenidən cəhd edin.",
-  "no_camera": "Kamera açılmadı. Onu istifadə edən başqa tətbiqləri bağlayın və yenidən cəhd edin.",
-  "load_failed": "Forma yoxlaması başlamadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+  "no_permission": "Kamera bağlıdır. Ayarlardan icazə ver və yenidən cəhd et.",
+  "no_camera": "Kamera açılmadı. Onu istifadə edən başqa tətbiqləri bağla və yenidən cəhd et.",
+  "load_failed": "Forma yoxlaması başlamadı. Bağlantını yoxla və yenidən cəhd et.",
   "cam_red": "Kiçik səhvlər sarı, böyüklər qırmızı parlayır. Necə düzəldəcəyini də eşidirsən.",
   "rest": "İstirahət",
   "exact": "Daha dəqiq izləmə",
-  "exact_hint": "Oynaqları daha sabit izləyir. 31 MB yükləyir, ona görə Wi-Fi istifadə edin.",
+  "exact_hint": "Oynaqları daha sabit izləyir. 31 MB yükləyir, ona görə Wi-Fi istifadə et.",
   "angle_elbow": "Dirsək bucağı",
   "angle_shoulder": "Çiyin bucağı",
   "angle_hip": "Çanaq bucağı",
@@ -63,93 +63,93 @@
   "more": "Çox",
   "less": "Az",
   "congrats": "Afərin!",
-  "all_sets": "Bütün dəstləri bitirdiniz.",
+  "all_sets": "Bütün dəstləri bitirdin.",
   "sets": "Dəstlər",
   "total_weight": "Ümumi çəki",
-  "best": "Ən yaxşı hərəkətiniz",
+  "best": "Ən yaxşı hərəkətin",
   "improve": "Növbəti dəfə üçün",
   "verdict_perfect": "Möhtəşəm məşq",
   "verdict_strong": "Güclü məşq",
   "verdict_good": "Yaxşı iş",
   "verdict_started": "Başlamaq da sayılır",
-  "verdict_perfect_why": "Bütün dəstləri bitirdiniz və təkrarlarınız təmiz idi.",
-  "verdict_strong_why": "Bütün dəstləri bitirdiniz. Növbəti addım daha təmiz təkrarlardır.",
-  "verdict_good_why": "Məşqin çox hissəsini etdiniz.",
-  "verdict_started_why": "Bu gün qısa oldu. Növbəti dəfə bir dəst artıq edin.",
+  "verdict_perfect_why": "Bütün dəstləri bitirdin və təkrarların təmiz idi.",
+  "verdict_strong_why": "Bütün dəstləri bitirdin. Növbəti addım daha təmiz təkrarlardır.",
+  "verdict_good_why": "Məşqin çox hissəsini etdin.",
+  "verdict_started_why": "Bu gün qısa oldu. Növbəti dəfə bir dəst artıq et.",
   "sending": "Xülasə Alexə göndərilir",
-  "sent": "Məşqinizin xülasəsi Alexdədir.",
-  "send_failed": "Xülasə saxlanmadı. Bağlantınızı yoxlayın və yenidən cəhd edin.",
+  "sent": "Məşqinin xülasəsi Alexdədir.",
+  "send_failed": "Xülasə saxlanmadı. Bağlantını yoxla və yenidən cəhd et.",
   "retry": "Yenidən cəhd et",
   "ask_alex": "Alexlə danış",
   "done": "Hazırdır",
-  "kept": "Məşq bu cihazda qalır. Bu gün sonra davam edə bilərsiniz.",
+  "kept": "Məşq bu cihazda qalır. Bu gün sonra davam edə bilərsən.",
   "from_here": "Buradan {m} məqamdan {n} məqamı yoxlaya bilirəm.",
   "alex_draft": "Məşqimi bitirdim. Necə keçdi və növbəti dəfə nəyi dəyişim?",
-  "cam_summary": "Məşqdən sonra Alex yalnız qısa xülasə alır: dəstlər, təkrarlar, çəki və nəyi yaxşılaşdırmalı olduğunuz.",
-  "any_place": "Başqa yer də olar. Sizi görməsəm, deyəcəyəm.",
-  "replay_wrong": "Siz belə etdiniz.",
-  "replay_best": "Ən təmiz təkrarınız.",
+  "cam_summary": "Məşqdən sonra Alex yalnız qısa xülasə alır: dəstlər, təkrarlar, çəki və nəyi yaxşılaşdırmalı olduğun.",
+  "any_place": "Başqa yer də olar. Səni görməsəm, deyəcəyəm.",
+  "replay_wrong": "Sən belə etdin.",
+  "replay_best": "Ən təmiz təkrarın.",
   "replay_note": "Bu rəsmdir, video deyil.",
-  "one_side": "Telefonu işləyən qolun tərəfinə qoyun.",
+  "one_side": "Telefonu işləyən qolun tərəfinə qo.",
   "locked": "Yalnız səni izləyirəm",
   "gentle": "Kiçik düzəliş",
   "firm": "Diqqət",
   "auto_translated": "Bu mətn avtomatik tərcümə edilib."
  },
  "rules": {
-  "warm_up": "Əvvəl yüngül çəki ilə 1-2 isinmə dəsti edin.",
-  "weight": "Son təkrara qədər formanızı qoruyan çəki seçin.",
-  "range": "Nəzarət edə bildiyiniz ən geniş hərəkəti edin.",
-  "pain": "Kəskin ağrı, keyimə, başgicəllənmə və ya sinə ağrısı olsa, dərhal dayanın.",
-  "pressure": "Yüksək təzyiq və ya ürək probleminiz varsa, nəfəsinizi heç vaxt saxlamayın, əvvəl həkimə danışın."
+  "warm_up": "Əvvəl yüngül çəki ilə 1-2 isinmə dəsti et.",
+  "weight": "Son təkrara qədər formanı qoruyan çəki seç.",
+  "range": "Nəzarət edə bildiyin ən geniş hərəkəti et.",
+  "pain": "Kəskin ağrı, keyimə, başgicəllənmə və ya sinə ağrısı olsa, dərhal dayan.",
+  "pressure": "Yüksək təzyiq və ya ürək problemin varsa, nəfəsini heç vaxt saxlama, əvvəl həkimə danış."
  },
  "breath": {
-  "push": "İtələyəndə nəfəs verin, qayıdanda nəfəs alın.",
-  "pull": "Çəkəndə nəfəs verin, qayıdanda nəfəs alın.",
-  "effort": "Çətin hissədə nəfəs verin, qayıdanda nəfəs alın.",
-  "steady": "Rahat nəfəs alın. Nəfəsinizi saxlamayın.",
-  "brace": "Təkrardan əvvəl nəfəs alın və qarnınızı sıxın. Ən çətin nöqtədən sonra nəfəs verin."
+  "push": "İtələyəndə nəfəs ver, qayıdanda nəfəs al.",
+  "pull": "Çəkəndə nəfəs ver, qayıdanda nəfəs al.",
+  "effort": "Çətin hissədə nəfəs ver, qayıdanda nəfəs al.",
+  "steady": "Rahat nəfəs al. Nəfəsini saxlama.",
+  "brace": "Təkrardan əvvəl nəfəs al və qarnını sıx. Ən çətin nöqtədən sonra nəfəs ver."
  },
  "tempo": {
   "controlled": "Çətin hissə 1-2 saniyə, qayıdış 2-3 saniyə.",
-  "jump": "Sürətlə yuxarı, yumşaq eniş. Növbəti təkrardan əvvəl tarazlığınızı tapın.",
-  "hold": "Tərpənməyin. Forma pozulanda dayanın.",
+  "jump": "Sürətlə yuxarı, yumşaq eniş. Növbəti təkrardan əvvəl tarazlığını tap.",
+  "hold": "Tərpənmə. Forma pozulanda dayan.",
   "slow": "Yavaş və dayanmadan, hər təkrar 4-6 saniyə.",
-  "rhythm": "Çanaq və bel tərpənmədən, bacardığınız qədər sürətli.",
-  "walk": "Qısa və bərabər addımlar. Tələsməyin.",
-  "climb": "Hər addımdan sonra dayanın və tarazlığınızı tapın."
+  "rhythm": "Çanaq və bel tərpənmədən, bacardığın qədər sürətli.",
+  "walk": "Qısa və bərabər addımlar. Tələsmə.",
+  "climb": "Hər addımdan sonra dayan və tarazlığını tap."
  },
  "view": {
-  "side": "Telefonu yanınıza, çanaq hündürlüyündə, 2-3 metr uzağa qoyun.",
-  "front": "Telefonu qarşınıza, sinə hündürlüyündə, 2-3 metr uzağa qoyun.",
-  "diagonal": "Telefonu çəpinə qarşınıza, çanaq hündürlüyündə, 2-3 metr uzağa qoyun.",
-  "back": "Telefonu arxanıza, sinə hündürlüyündə, 2-3 metr uzağa qoyun.",
-  "head": "Telefonu başınızın arxasına, skamyadan bir az hündürə, 2 metr uzağa qoyun.",
-  "above": "Telefonu hündürə qoyun ki, sizi yuxarıdan görsün."
+  "side": "Telefonu yanına, çanaq hündürlüyündə, 2-3 metr uzağa qo.",
+  "front": "Telefonu qarşına, sinə hündürlüyündə, 2-3 metr uzağa qo.",
+  "diagonal": "Telefonu çəpinə qarşına, çanaq hündürlüyündə, 2-3 metr uzağa qo.",
+  "back": "Telefonu arxana, sinə hündürlüyündə, 2-3 metr uzağa qo.",
+  "head": "Telefonu başının arxasına, skamyadan bir az hündürə, 2 metr uzağa qo.",
+  "above": "Telefonu hündürə qo ki, səni yuxarıdan görsün."
  },
  "level": {
-  "full": "Təkrarları sayır və formanızı yoxlayır.",
-  "partial": "Təkrarları sayır və formanızın bir hissəsini yoxlayır.",
+  "full": "Təkrarları sayır və formanı yoxlayır.",
+  "partial": "Təkrarları sayır və formanın bir hissəsini yoxlayır.",
   "count": "Təkrarları sayır, hərəkət genişliyini və tempi yoxlayır. Cihaz bədənin qalan hissəsini gizlədir.",
   "timer": "Yalnız vaxtı ölçür. Kamera bu hərəkəti qiymətləndirə bilmir."
  },
  "status": {
-  "step_back": "Bütün bədəniniz görünənə qədər geri çəkilin.",
-  "too_dark": "Çox qaranlıqdır. İşığı artırın.",
-  "one_person": "Yalnız sizi izləyirəm. Başqasını seçmişəmsə, ekranda özünüzə toxunun.",
-  "hold_still": "Başlanğıc vəziyyətində tərpənmədən durun.",
-  "begin": "Hazırdır. Başlaya bilərsiniz.",
-  "lost": "Sizi yaxşı görmürəm. Sayma dayandırılıb.",
-  "fixed": "İndi daha yaxşıdır. Belə davam edin.",
+  "step_back": "Bütün bədənin görünənə qədər geri çəkil.",
+  "too_dark": "Çox qaranlıqdır. İşığı artır.",
+  "one_person": "Yalnız səni izləyirəm. Başqasını seçmişəmsə, ekranda özünə toxun.",
+  "hold_still": "Başlanğıc vəziyyətində tərpənmədən dur.",
+  "begin": "Hazırdır. Başlaya bilərsən.",
+  "lost": "Səni yaxşı görmürəm. Sayma dayandırılıb.",
+  "fixed": "İndi daha yaxşıdır. Belə davam et.",
   "last_two": "Daha iki təkrar.",
-  "target": "Hədəfə çatdınız. Dəsti bitirə bilərsiniz.",
-  "move": "Sizi buradan yaxşı görmürəm. Telefonu və ya yerinizi dəyişin."
+  "target": "Hədəfə çatdın. Dəsti bitirə bilərsən.",
+  "move": "Səni buradan yaxşı görmürəm. Telefonu və ya yerini dəyiş."
  },
  "advice": {
-  "stop_and_check": "Burada dayanın. Növbəti dəstdən əvvəl formanızı düzəldin.",
-  "lighten": "Növbəti dəstdə daha az çəki götürün.",
-  "fix_one_thing": "Çəkini saxlayın və növbəti dəstdə bu bir məqam üzərində işləyin.",
-  "keep": "Yaxşı dəst. Növbətini də belə edin.",
+  "stop_and_check": "Burada dayan. Növbəti dəstdən əvvəl formanı düzəlt.",
+  "lighten": "Növbəti dəstdə daha az çəki götür.",
+  "fix_one_thing": "Çəkini saxla və növbəti dəstdə bu bir məqam üzərində işlə.",
+  "keep": "Yaxşı dəst. Növbətini də belə et.",
   "progress": "Təmiz dəst. Növbəti bir az ağır ola bilər.",
   "not_enough_data": "Kamera bu dəsti qiymətləndirmək üçün çox az şey gördü."
  },
@@ -188,59 +188,59 @@
   "good": [
    "Çox yaxşı, məhz belə.",
    "Təmiz təkrar, davam.",
-   "Formanız yaxşı görünür.",
+   "Forman yaxşı görünür.",
    "Gözəl ritm.",
    "Budur."
   ],
   "push": [
-   "Haydı, bacararsınız.",
-   "Dayanmayın, az qalıb.",
-   "Güclüsünüz, davam.",
+   "Haydı, bacararsan.",
+   "Dayanma, az qalıb.",
+   "Güclüsən, davam.",
    "Biri də, haydı."
   ],
   "grind": [
-   "Görürəm, çətinləşir. Sona çatdırın.",
-   "Yavaşladınız, amma nəzarət sizdədir. Davam.",
-   "İndi əsas andır. Dayanmayın."
+   "Görürəm, çətinləşir. Sona çatdır.",
+   "Yavaşladın, amma nəzarət səndədir. Davam.",
+   "İndi əsas andır. Dayanma."
   ],
   "half": [
    "Yarısı getdi, belə davam.",
    "Yarısı hazırdır."
   ],
   "posture": [
-   "Dik durun və qarnınızı sıxın.",
-   "Nəfəs alın, nəfəsinizi saxlamayın.",
-   "Çiyinlərinizi boş buraxın.",
-   "Qayıdanda tələsməyin."
+   "Dik dur və qarnını sıx.",
+   "Nəfəs al, nəfəsini saxlama.",
+   "Çiyinlərini boş burax.",
+   "Qayıdanda tələsmə."
   ],
   "extra": [
-   "Hədəfi keçdiniz, əla.",
+   "Hədəfi keçdin, əla.",
    "Bu artıq bonusdur.",
-   "Forma yaxşı qaldıqca davam edin."
+   "Forma yaxşı qaldıqca davam et."
   ],
   "idle": [
-   "Hazır olanda davam edin.",
-   "Bir nəfəs alın, sonra biri də."
+   "Hazır olanda davam et.",
+   "Bir nəfəs al, sonra biri də."
   ],
   "hold": [
-   "Çox yaxşı, tərpənməyin.",
-   "Dözün, yaxşı gedir.",
-   "Bir az da, bacararsınız."
+   "Çox yaxşı, tərpənmə.",
+   "Döz, yaxşı gedir.",
+   "Bir az da, bacararsan."
   ],
   "rest": [
-   "Yaxşı dəst. İndi dincəlin.",
-   "Dəst bitdi. Nəfəsinizi dərin.",
-   "Gözəl. Su için və dincəlin."
+   "Yaxşı dəst. İndi dincəl.",
+   "Dəst bitdi. Nəfəsini dər.",
+   "Gözəl. Su iç və dincəl."
   ],
   "rest_soon": [
-   "On saniyə qaldı, hazırlaşın."
+   "On saniyə qaldı, hazırlaş."
   ],
   "set_go": [
-   "Növbəti dəst. Yerinizə keçin.",
-   "İstirahət bitdi. Hazırlaşın."
+   "Növbəti dəst. Yerinə keç.",
+   "İstirahət bitdi. Hazırlaş."
   ],
   "last_set": [
-   "Son dəst. Hər şeyinizi verin.",
+   "Son dəst. Hər şeyini ver.",
    "Bu son dəstdir, haydı."
   ],
   "exercise_done": [
@@ -253,434 +253,434 @@
  },
  "issues": {
   "partial_depth": {
-   "what": "Kifayət qədər enmirsiniz",
+   "what": "Kifayət qədər enmirsən",
    "why": "Əzələnin uzandığı hissə əskik qalır.",
-   "cue": "Bir az da enin."
+   "cue": "Bir az da en."
   },
   "partial_top": {
-   "what": "Çox tez dayanırsınız",
+   "what": "Çox tez dayanırsan",
    "why": "Əzələ tam yığılmır.",
-   "cue": "Hərəkəti sona çatdırın."
+   "cue": "Hərəkəti sona çatdır."
   },
   "partial_pull": {
-   "what": "Kifayət qədər çəkmirsiniz",
+   "what": "Kifayət qədər çəkmirsən",
    "why": "Kürək sümükləri yaxınlaşmır.",
-   "cue": "Bir az da çəkin."
+   "cue": "Bir az da çək."
   },
   "heel_not_low": {
    "what": "Dabanlar kifayət qədər enmir",
    "why": "Baldır uzanmır, ən vacib hissə isə budur.",
-   "cue": "Dabanlarınızı daha aşağı salın."
+   "cue": "Dabanlarını daha aşağı sal."
   },
   "no_full_stretch": {
-   "what": "Tam qayıtmırsınız",
+   "what": "Tam qayıtmırsan",
    "why": "Əzələnin uzandığı hissə əskik qalır.",
-   "cue": "Qollarınız düz olana qədər qayıdın."
+   "cue": "Qolların düz olana qədər qayıt."
   },
   "arms_not_straight": {
-   "what": "Qollarınız tam açılmır",
+   "what": "Qolların tam açılmır",
    "why": "Hərəkətin ən çətin hissəsi əskik qalır.",
-   "cue": "Qollarınızı tam açın."
+   "cue": "Qollarını tam aç."
   },
   "hips_not_open": {
-   "what": "Çanağınız tam açılmır",
+   "what": "Çanağın tam açılmır",
    "why": "Sağrı əzələləri tam sıxılmır.",
-   "cue": "Çanağı daha irəli itələyin və sağrını sıxın."
+   "cue": "Çanağı daha irəli itələ və sağrını sıx."
   },
   "knee_drive_short": {
-   "what": "Diziniz kifayət qədər irəli gəlmir",
+   "what": "Dizin kifayət qədər irəli gəlmir",
    "why": "Qarın işin yalnız yarısını görür.",
-   "cue": "Dizinizi sinənizə yaxınlaşdırın."
+   "cue": "Dizini sinənə yaxınlaşdır."
   },
   "holds_too_high": {
-   "what": "Çox yuxarıda durursunuz",
+   "what": "Çox yuxarıda durursan",
    "why": "Budlar daha az işləyir.",
-   "cue": "Bir az da enin."
+   "cue": "Bir az da en."
   },
   "drops_fast": {
-   "what": "Çox sürətli qayıdırsınız",
+   "what": "Çox sürətli qayıdırsan",
    "why": "Əzələlər dincəlir, zərbəni oynaqlar alır.",
-   "cue": "Qayıdanda yavaşlayın."
+   "cue": "Qayıdanda yavaşla."
   },
   "rushes": {
-   "what": "Çox sürətli hərəkət edirsiniz",
+   "what": "Çox sürətli hərəkət edirsən",
    "why": "İşi əzələ yox, sürət görür.",
-   "cue": "Yavaşlayın və nəzarəti saxlayın."
+   "cue": "Yavaşla və nəzarəti saxla."
   },
   "no_pause": {
-   "what": "Fasilə vermirsiniz",
+   "what": "Fasilə vermirsən",
    "why": "Əzələ tam yığılmır.",
-   "cue": "Sonda bir an dayanın."
+   "cue": "Sonda bir an dayan."
   },
   "bounces": {
-   "what": "Ştanqı sinənizdən sıçradırsınız",
-   "why": "Nəzarəti itirirsiniz, zərbəni qabırğalar alır.",
-   "cue": "Sinənizdə qısa fasilə verin."
+   "what": "Ştanqı sinəndən sıçradırsan",
+   "why": "Nəzarəti itirirsən, zərbəni qabırğalar alır.",
+   "cue": "Sinəndə qısa fasilə ver."
   },
   "hips_sag": {
-   "what": "Çanağınız çökür",
+   "what": "Çanağın çökür",
    "why": "Yükü qarın yox, bel daşıyır.",
-   "cue": "Qarnınızı sıxın və çanağı qaldırın."
+   "cue": "Qarnını sıx və çanağı qaldır."
   },
   "hips_high": {
-   "what": "Çanağınız çox yuxarıdadır",
+   "what": "Çanağın çox yuxarıdadır",
    "why": "Qarın və sinə az işləyir.",
-   "cue": "Çanağı bir xəttə endirin."
+   "cue": "Çanağı bir xəttə endir."
   },
   "hips_drop": {
-   "what": "Çanağınız enir",
+   "what": "Çanağın enir",
    "why": "Yük çiyindən sinəyə keçir.",
-   "cue": "Çanağı yuxarıda saxlayın."
+   "cue": "Çanağı yuxarıda saxla."
   },
   "body_breaks": {
-   "what": "Bədəniniz çanaqdan qatlanır",
+   "what": "Bədənin çanaqdan qatlanır",
    "why": "Kürək çəkmək əvəzinə çanaq yellənir.",
-   "cue": "Bədəninizi bütöv hərəkət etdirin."
+   "cue": "Bədənini bütöv hərəkət etdir."
   },
   "torso_swings": {
-   "what": "Gövdənizi yelləyirsiniz",
+   "what": "Gövdəni yelləyirsən",
    "why": "Çəkini sürət qaldırır, bel yüklənir.",
-   "cue": "Bədəninizi tərpətməyin. Lazımdırsa, çəkini azaldın."
+   "cue": "Bədənini tərpətmə. Lazımdırsa, çəkini azalt."
   },
   "torso_rises": {
-   "what": "Gövdəniz qalxır",
+   "what": "Gövdən qalxır",
    "why": "İşi ayaqlar və bel öz üzərinə götürür.",
-   "cue": "Gövdənin bucağını saxlayın."
+   "cue": "Gövdənin bucağını saxla."
   },
   "torso_turns": {
-   "what": "Bədəniniz dönür",
+   "what": "Bədənin dönür",
    "why": "Dönmə əzələnin işini əvəz edir.",
-   "cue": "Sinə və çanağı düz saxlayın."
+   "cue": "Sinə və çanağı düz saxla."
   },
   "leans_back": {
-   "what": "Geriyə əyilirsiniz",
+   "what": "Geriyə əyilirsən",
    "why": "Bel sıxılır.",
-   "cue": "Sağrı və qarnı sıxın, düz durun."
+   "cue": "Sağrı və qarnı sıx, düz dur."
   },
   "leans_sideways": {
-   "what": "Yana əyilirsiniz",
+   "what": "Yana əyilirsən",
    "why": "Yükü kürəyin bir tərəfi daşıyır.",
-   "cue": "Çiyinlərinizi bərabər saxlayın."
+   "cue": "Çiyinlərini bərabər saxla."
   },
   "chest_drops": {
-   "what": "Sinəniz önə düşür",
+   "what": "Sinən önə düşür",
    "why": "Yük belə keçir.",
-   "cue": "Sinənizi yuxarıda saxlayın."
+   "cue": "Sinəni yuxarıda saxla."
   },
   "hips_rise_first": {
-   "what": "Əvvəl çanağınız qalxır",
+   "what": "Əvvəl çanağın qalxır",
    "why": "Çəkini kürək tək qaldırmalı olur.",
-   "cue": "Sinə və çanağı birlikdə qaldırın."
+   "cue": "Sinə və çanağı birlikdə qaldır."
   },
   "overextends_top": {
-   "what": "Yuxarıda geriyə əyilirsiniz",
+   "what": "Yuxarıda geriyə əyilirsən",
    "why": "Bel sıxılır.",
-   "cue": "Sadəcə düz durun. Geriyə əyilməyin."
+   "cue": "Sadəcə düz dur. Geriyə əyilmə."
   },
   "lifts_too_high": {
-   "what": "Çox yuxarı qaldırırsınız",
+   "what": "Çox yuxarı qaldırırsan",
    "why": "Bel sıxılır.",
-   "cue": "Daha alçaq və nəzarətlə qaldırın."
+   "cue": "Daha alçaq və nəzarətlə qaldır."
   },
   "hips_lift": {
-   "what": "Çanağınız söykənəcəkdən ayrılır",
+   "what": "Çanağın söykənəcəkdən ayrılır",
    "why": "Bel çökür və yükü daşıyır.",
-   "cue": "Çanağı söykənəcəyə sıxın."
+   "cue": "Çanağı söykənəcəyə sıx."
   },
   "hips_move": {
-   "what": "Çanağınız tərpənir",
+   "what": "Çanağın tərpənir",
    "why": "Qarnın işini çanaq görür.",
-   "cue": "Çanağı tərpətməyin, qarnı yığın."
+   "cue": "Çanağı tərpətmə, qarnı yığ."
   },
   "leaves_pad": {
-   "what": "Söykənəcəkdən ayrılırsınız",
-   "why": "Dayağı itirirsiniz, bel kömək edir.",
-   "cue": "Söykənəcəyə sıxılı qalın."
+   "what": "Söykənəcəkdən ayrılırsan",
+   "why": "Dayağı itirirsən, bel kömək edir.",
+   "cue": "Söykənəcəyə sıxılı qal."
   },
   "hip_bends": {
-   "what": "Çanağınız qatlanır",
+   "what": "Çanağın qatlanır",
    "why": "Qarın gərginliyi itirir.",
-   "cue": "Bədəninizi bir xətdə saxlayın."
+   "cue": "Bədənini bir xətdə saxla."
   },
   "back_off_wall": {
-   "what": "Kürəyiniz divardan ayrılır",
-   "why": "Dayağı itirirsiniz.",
-   "cue": "Kürəyinizi divara sıxın."
+   "what": "Kürəyin divardan ayrılır",
+   "why": "Dayağı itirirsən.",
+   "cue": "Kürəyini divara sıx."
   },
   "back_rounds": {
-   "what": "Kürəyiniz yumrulanır",
+   "what": "Kürəyin yumrulanır",
    "why": "Onurğanın yükü artır.",
-   "cue": "Dayanın, çəkini azaldın və kürəyinizi düzəldin."
+   "cue": "Dayan, çəkini azalt və kürəyini düzəlt."
   },
   "back_arches": {
-   "what": "Beliniz çökür",
+   "what": "Belin çökür",
    "why": "Yükü bel daşıyır.",
-   "cue": "Qarnı sıxın və qabırğaları aşağı çəkin."
+   "cue": "Qarnı sıx və qabırğaları aşağı çək."
   },
   "low_back_lifts": {
-   "what": "Beliniz yerdən ayrılır",
+   "what": "Belin yerdən ayrılır",
    "why": "Çanaq əzələləri onurğanı dartır.",
-   "cue": "Belinizi yerə sıxın, ayaqları daha yuxarı tutun."
+   "cue": "Belini yerə sıx, ayaqları daha yuxarı tut."
   },
   "pelvis_tucks": {
-   "what": "Çanağınız söykənəcəkdən qalxır",
+   "what": "Çanağın söykənəcəkdən qalxır",
    "why": "Bel yük altında yumrulanır.",
-   "cue": "Bu qədər dərinə enməyin."
+   "cue": "Bu qədər dərinə enmə."
   },
   "elbows_flare": {
-   "what": "Dirsəkləriniz yana açılır",
+   "what": "Dirsəklərin yana açılır",
    "why": "Çiyinlərə daha çox yük düşür.",
-   "cue": "Dirsəkləri bədəninizə yaxınlaşdırın."
+   "cue": "Dirsəkləri bədəninə yaxınlaşdır."
   },
   "elbows_drop": {
-   "what": "Dirsəkləriniz enir",
+   "what": "Dirsəklərin enir",
    "why": "Adi dartma hərəkətinə çevrilir.",
-   "cue": "Dirsəkləri çiyin hündürlüyündə saxlayın."
+   "cue": "Dirsəkləri çiyin hündürlüyündə saxla."
   },
   "elbow_bends": {
    "what": "Dirsək bucağı dəyişir",
    "why": "İşi qollar öz üzərinə götürür.",
-   "cue": "Dirsəkləri eyni bükülmədə saxlayın."
+   "cue": "Dirsəkləri eyni bükülmədə saxla."
   },
   "elbow_drifts": {
-   "what": "Üst qollarınız tərpənir",
+   "what": "Üst qolların tərpənir",
    "why": "İşi çiyinlər öz üzərinə götürür.",
-   "cue": "Üst qolları tərpətməyin."
+   "cue": "Üst qolları tərpətmə."
   },
   "arm_leaves_pad": {
-   "what": "Üst qolunuz söykənəcəkdən ayrılır",
+   "what": "Üst qolun söykənəcəkdən ayrılır",
    "why": "Çiyin və kürək kömək edir.",
-   "cue": "Üst qolu söykənəcəyə sıxın."
+   "cue": "Üst qolu söykənəcəyə sıx."
   },
   "arms_bend": {
-   "what": "Qollarınız bükülür",
+   "what": "Qolların bükülür",
    "why": "Trapesiya yerinə biseps çəkir.",
-   "cue": "Qollarınızı düz saxlayın."
+   "cue": "Qollarını düz saxla."
   },
   "shrugs": {
-   "what": "Çiyinlərinizi qaldırırsınız",
+   "what": "Çiyinlərini qaldırırsan",
    "why": "İşi boyun əzələləri öz üzərinə götürür.",
-   "cue": "Çiyinləri qulaqlardan uzağa, aşağı salın."
+   "cue": "Çiyinləri qulaqlardan uzağa, aşağı sal."
   },
   "above_shoulder": {
-   "what": "Çiyindən yuxarı qaldırırsınız",
+   "what": "Çiyindən yuxarı qaldırırsan",
    "why": "Çiyin oynağında yer azalır.",
-   "cue": "Çiyin hündürlüyündə dayanın."
+   "cue": "Çiyin hündürlüyündə dayan."
   },
   "hand_above_elbow": {
-   "what": "Əlləriniz dirsəklərdən yuxarıdadır",
+   "what": "Əllərin dirsəklərdən yuxarıdadır",
    "why": "Yük çiynin önünə keçir.",
-   "cue": "Hərəkəti dirsəklərlə aparın."
+   "cue": "Hərəkəti dirsəklərlə apar."
   },
   "shoulder_too_deep": {
-   "what": "Çox dərinə enirsiniz",
+   "what": "Çox dərinə enirsən",
    "why": "Çiynin önü həddən artıq dartılır.",
-   "cue": "Bu qədər aşağı enməyin."
+   "cue": "Bu qədər aşağı enmə."
   },
   "arms_too_far_back": {
-   "what": "Qollarınız çox geriyə gedir",
+   "what": "Qolların çox geriyə gedir",
    "why": "Çiynin önü həddən artıq dartılır.",
-   "cue": "Çiyin səviyyəsində dayanın."
+   "cue": "Çiyin səviyyəsində dayan."
   },
   "uneven_arms": {
-   "what": "Qollarınız bərabər hərəkət etmir",
+   "what": "Qolların bərabər hərəkət etmir",
    "why": "Bir tərəf daha çox işləyir.",
-   "cue": "Hər iki qolu birlikdə hərəkət etdirin."
+   "cue": "Hər iki qolu birlikdə hərəkət etdir."
   },
   "support_arm_bends": {
-   "what": "Dayaq qolunuz bükülür",
+   "what": "Dayaq qolun bükülür",
    "why": "Adi şınava çevrilir.",
-   "cue": "O biri qolu düzəldin."
+   "cue": "O biri qolu düzəlt."
   },
   "hands_too_far_up": {
-   "what": "Əlləriniz çox irəlidədir",
+   "what": "Əllərin çox irəlidədir",
    "why": "Çiyin və biləklər yüklənir.",
-   "cue": "Əllərinizi sinənizin altına qoyun."
+   "cue": "Əllərini sinənin altına qo."
   },
   "hands_too_narrow": {
-   "what": "Əlləriniz çox yaxındır",
+   "what": "Əllərin çox yaxındır",
    "why": "Bilək və dirsəklər yüklənir.",
-   "cue": "Əllərinizi çiyin enində qoyun."
+   "cue": "Əllərini çiyin enində qo."
   },
   "shoulders_behind_hands": {
-   "what": "Çiyinləriniz əllərin üstündə deyil",
+   "what": "Çiyinlərin əllərin üstündə deyil",
    "why": "Çiyinlər yükü itirir.",
-   "cue": "Çiyinləri əllərin üstünə gətirin."
+   "cue": "Çiyinləri əllərin üstünə gətir."
   },
   "pulls_too_high": {
-   "what": "Çox yuxarı çəkirsiniz",
+   "what": "Çox yuxarı çəkirsən",
    "why": "Kürək yerinə boyun və qollar işləyir.",
-   "cue": "Dirsəkləri çanağa doğru çəkin."
+   "cue": "Dirsəkləri çanağa doğru çək."
   },
   "bar_too_high": {
    "what": "Ştanq çox yuxarıya enir",
    "why": "Çiynin önü yüklənir.",
-   "cue": "Ştanqı alt sinəyə endirin."
+   "cue": "Ştanqı alt sinəyə endir."
   },
   "bar_drifts": {
    "what": "Çəki bədəndən uzaqlaşır",
    "why": "Kürək və çiyin yükü artır.",
-   "cue": "Çəkini bədəninizə yaxın tutun."
+   "cue": "Çəkini bədəninə yaxın tut."
   },
   "behind_neck": {
-   "what": "Boynun arxasına çəkirsiniz",
+   "what": "Boynun arxasına çəkirsən",
    "why": "Çiyin və boyun risk altındadır.",
-   "cue": "Öndən, üst sinəyə çəkin."
+   "cue": "Öndən, üst sinəyə çək."
   },
   "arms_swing": {
-   "what": "Qollarınızı yelləyirsiniz",
+   "what": "Qollarını yelləyirsən",
    "why": "Qollar sürət verir, qarın dincəlir.",
-   "cue": "Qolları tərpətməyin."
+   "cue": "Qolları tərpətmə."
   },
   "arms_only": {
    "what": "Yalnız qollar hərəkət edir",
    "why": "Yan qarın əzələləri işləmir.",
-   "cue": "Çiyinləri də döndərin."
+   "cue": "Çiyinləri də döndər."
   },
   "rotation_missing": {
-   "what": "Dönüşü tamamlamırsınız",
+   "what": "Dönüşü tamamlamırsan",
    "why": "Çiynin bir hissəsi işləmir.",
-   "cue": "Əllərinizi tam döndərin."
+   "cue": "Əllərini tam döndər."
   },
   "rolls_shoulders": {
-   "what": "Çiyinlərinizi fırladırsınız",
+   "what": "Çiyinlərini fırladırsan",
    "why": "Oynaq faydasız sürtülür.",
-   "cue": "Düz yuxarı qaldırın."
+   "cue": "Düz yuxarı qaldır."
   },
   "shoulders_forward": {
-   "what": "Çiyinləriniz önə düşür",
+   "what": "Çiyinlərin önə düşür",
    "why": "Sinə və üst kürək gərginliyi itirir.",
-   "cue": "Sinəni qaldırın, çiyinləri geridə saxlayın."
+   "cue": "Sinəni qaldır, çiyinləri geridə saxla."
   },
   "wrist_bends": {
-   "what": "Biləkləriniz geriyə qatlanır",
+   "what": "Biləklərin geriyə qatlanır",
    "why": "Biləklər yüklənir.",
-   "cue": "Biləkləri düz saxlayın."
+   "cue": "Biləkləri düz saxla."
   },
   "forearm_tilts": {
    "what": "Dirsəklər biləklərin altında deyil",
    "why": "Yük dirsək və çiyinləri yana dartır.",
-   "cue": "Dirsəkləri biləklərin altında saxlayın."
+   "cue": "Dirsəkləri biləklərin altında saxla."
   },
   "forearm_lifts": {
-   "what": "Ön qolunuz qalxır",
+   "what": "Ön qolun qalxır",
    "why": "Üst qol kömək edir.",
-   "cue": "Ön qolu aşağıda saxlayın."
+   "cue": "Ön qolu aşağıda saxla."
   },
   "hands_touch_floor": {
-   "what": "Əlləriniz yerə dəyir",
+   "what": "Əllərin yerə dəyir",
    "why": "Əzələlər dincəlir.",
-   "cue": "Əllərinizi yerdən yuxarıda saxlayın."
+   "cue": "Əllərini yerdən yuxarıda saxla."
   },
   "weights_clash": {
    "what": "Hantellər toqquşur",
-   "why": "Nəzarəti itirə bilərsiniz.",
-   "cue": "Toxunmadan bir az əvvəl dayanın."
+   "why": "Nəzarəti itirə bilərsən.",
+   "cue": "Toxunmadan bir az əvvəl dayan."
   },
   "weak_pinch": {
-   "what": "Ovucunuzla tutursunuz",
+   "what": "Ovucunla tutursan",
    "why": "Barmaqlar işləmir.",
-   "cue": "Barmaq ucları ilə sıxın, bütün barmaqları işlədin."
+   "cue": "Barmaq ucları ilə sıx, bütün barmaqları işlət."
   },
   "neck_off_line": {
-   "what": "Başınız bir xətdə deyil",
+   "what": "Başın bir xətdə deyil",
    "why": "Boyun yüklənir.",
-   "cue": "Boynunuzu uzun, kürəklə bir xətdə saxlayın."
+   "cue": "Boynunu uzun, kürəklə bir xətdə saxla."
   },
   "pulls_neck": {
-   "what": "Boynunuzu dartırsınız",
+   "what": "Boynunu dartırsan",
    "why": "Boyun yüklənir.",
-   "cue": "Çənə ilə sinə arasında məsafə saxlayın."
+   "cue": "Çənə ilə sinə arasında məsafə saxla."
   },
   "knees_cave": {
-   "what": "Dizləriniz içəri düşür",
+   "what": "Dizlərin içəri düşür",
    "why": "Diz oynağı yandan yüklənir.",
-   "cue": "Dizləri bayıra, ayaq barmaqları istiqamətinə itələyin."
+   "cue": "Dizləri bayıra, ayaq barmaqları istiqamətinə itələ."
   },
   "knee_caves": {
-   "what": "Diziniz içəri düşür",
+   "what": "Dizin içəri düşür",
    "why": "Diz oynağı yandan yüklənir.",
-   "cue": "Dizi ayaq barmaqları ilə bir xətdə saxlayın."
+   "cue": "Dizi ayaq barmaqları ilə bir xətdə saxla."
   },
   "knees_past_toes": {
-   "what": "Dizləriniz çox irəlidədir",
+   "what": "Dizlərin çox irəlidədir",
    "why": "Dizin önünə təzyiq artır.",
-   "cue": "Ayaqlarınızı bir az irəli qoyun."
+   "cue": "Ayaqlarını bir az irəli qo."
   },
   "knee_locks": {
-   "what": "Dizlərinizi kilidləyirsiniz",
+   "what": "Dizlərini kilidləyirsən",
    "why": "Yük əzələdən oynağa keçir.",
-   "cue": "Dizləri yüngülcə bükülü saxlayın."
+   "cue": "Dizləri yüngülcə bükülü saxla."
   },
   "knee_angle_changes": {
-   "what": "Dizləriniz çox bükülür",
+   "what": "Dizlərin çox bükülür",
    "why": "Oturub-durmaya çevrilir.",
-   "cue": "Dizləri tərpətməyin, çanağı geri itələyin."
+   "cue": "Dizləri tərpətmə, çanağı geri itələ."
   },
   "knees_bend": {
-   "what": "Dizləriniz bükülür",
+   "what": "Dizlərin bükülür",
    "why": "İşi budlar öz üzərinə götürür.",
-   "cue": "Ayaqları düz saxlayın."
+   "cue": "Ayaqları düz saxla."
   },
   "support_leg_bends": {
-   "what": "O biri ayağınız bükülür",
-   "why": "Uzanmanı və tarazlığı itirirsiniz.",
-   "cue": "O biri ayağı düz saxlayın."
+   "what": "O biri ayağın bükülür",
+   "why": "Uzanmanı və tarazlığı itirirsən.",
+   "cue": "O biri ayağı düz saxla."
   },
   "heels_lift": {
-   "what": "Dabanlarınız qalxır",
-   "why": "Önə əyilirsiniz, dizlər yüklənir.",
-   "cue": "Dabanları yerə sıxın."
+   "what": "Dabanların qalxır",
+   "why": "Önə əyilirsən, dizlər yüklənir.",
+   "cue": "Dabanları yerə sıx."
   },
   "stiff_landing": {
-   "what": "Sərt ayaqla enirsiniz",
+   "what": "Sərt ayaqla enirsən",
    "why": "Zərbəni oynaqlar alır.",
-   "cue": "Dizləri bükün və yumşaq enin."
+   "cue": "Dizləri bük və yumşaq en."
   },
   "step_length_off": {
    "what": "Addımın uzunluğu düz deyil",
    "why": "Qısa addım dizi, uzun addım qasığı yükləyir.",
-   "cue": "Addımınızı düzəldin."
+   "cue": "Addımını düzəlt."
   },
   "stance_too_wide": {
    "what": "Ayaqlar çox aralıdır",
    "why": "Qasıq və çanaq yüklənir.",
-   "cue": "Ayaqları bir az yaxınlaşdırın."
+   "cue": "Ayaqları bir az yaxınlaşdır."
   },
   "kicks_too_big": {
-   "what": "Çox geniş təpik atırsınız",
+   "what": "Çox geniş təpik atırsan",
    "why": "Bel tərpənməyə başlayır.",
-   "cue": "Daha kiçik hərəkətlər edin."
+   "cue": "Daha kiçik hərəkətlər et."
   },
   "hips_far_from_bench": {
-   "what": "Çanağınız skamyadan uzaqlaşır",
+   "what": "Çanağın skamyadan uzaqlaşır",
    "why": "Çiyinlər geriyə dartılır.",
-   "cue": "Skamyaya yaxın qalın."
+   "cue": "Skamyaya yaxın qal."
   },
   "no_hip_curl": {
    "what": "Yalnız ayaqlar hərəkət edir",
    "why": "Qarnın işini çanaq əzələləri görür.",
-   "cue": "Yuxarıda çanağı yığın."
+   "cue": "Yuxarıda çanağı yığ."
   },
   "step_too_crossed": {
-   "what": "Ayağı çox çarpazlayırsınız",
+   "what": "Ayağı çox çarpazlayırsan",
    "why": "Diz və çanaq burulur.",
-   "cue": "Bir az az çarpazlayın."
+   "cue": "Bir az az çarpazla."
   },
   "feet_too_early": {
    "what": "Ayaqlar çox tez tərpənir",
    "why": "Qollar hazır olmadan çəki çiyinlərə düşür.",
-   "cue": "Əvvəl itələyin, sonra ayaqları dəyişin."
+   "cue": "Əvvəl itələ, sonra ayaqları dəyiş."
   },
   "lifts_with_back": {
-   "what": "Kürəklə qaldırırsınız",
+   "what": "Kürəklə qaldırırsan",
    "why": "Bel qəfil yüklənir.",
-   "cue": "Dizləri bükün və ayaqlarla qaldırın."
+   "cue": "Dizləri bük və ayaqlarla qaldır."
   },
   "too_heavy": {
    "what": "Çəki çox ağırdır",
    "why": "Dirsəyin bayır tərəfindəki vətər yüklənir.",
-   "cue": "Daha yüngül çəki seçin."
+   "cue": "Daha yüngül çəki seç."
   }
  },
  "exercises": {
