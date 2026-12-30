@@ -465,7 +465,7 @@ export function SignupWizard({ redirectTo = "/pricing" }: Props) {
       const result = await sendEmailLoginCode(
         trimmedEmail,
         recaptchaToken,
-        lang === "tr" ? "tr" : "en",
+        lang,
       );
       // A cooldown means a code was sent moments ago: continue to the code step.
       if (!result.ok && !isOtpResendCooldown(result)) {

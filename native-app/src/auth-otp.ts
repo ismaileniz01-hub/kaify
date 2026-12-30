@@ -1,3 +1,4 @@
+import type { LangCode } from "@/lib/lang-context-types";
 import { isCompleteOtp, normalizeOtpInput } from "@/lib/auth/otp";
 import { DEFAULT_RESEND_AFTER_SECONDS } from "./otp-resend-timer";
 import { NATIVE_CLIENT_VERSION } from "./client-version";
@@ -125,7 +126,7 @@ async function publicAuthPost<T>(
 
 export async function sendNativeEmailOtp(
   email: string,
-  locale: "tr" | "en" = "en",
+  locale: LangCode = "en",
 ): Promise<NativeOtpSendSuccess | NativeOtpFailure> {
   // The store app only signs members in: an address without an account gets
   // ACCOUNT_NOT_FOUND instead of a code.

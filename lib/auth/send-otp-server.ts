@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import type { SupportedLocale } from "@/lib/i18n/locales";
 import { logger } from "@/lib/logger";
 import { getSupabasePublicEnv, getSupabaseServerEnv } from "@/lib/supabase/env";
 
@@ -28,7 +29,7 @@ export type GoTrueOtpError = {
  */
 async function ensureAuthUserExists(
   email: string,
-  locale: "tr" | "en",
+  locale: SupportedLocale,
 ): Promise<void> {
   const { url, serviceRoleKey } = getSupabaseServerEnv();
   const { error } = await createClient(url, serviceRoleKey, {
@@ -49,7 +50,7 @@ async function ensureAuthUserExists(
 
 async function requestLoginOtp(
   email: string,
-  locale: "tr" | "en",
+  locale: SupportedLocale,
 ): Promise<{ ok: true } | { ok: false; error: GoTrueOtpError }> {
   const { url, anonKey } = getSupabasePublicEnv();
 
@@ -106,7 +107,7 @@ async function requestLoginOtp(
  */
 export async function sendAuthEmailOtp(
   email: string,
-  locale: "tr" | "en" = "en",
+  locale: SupportedLocale = "en",
 ): Promise<{ ok: true } | { ok: false; error: GoTrueOtpError }> {
   const normalizedEmail = email.trim().toLowerCase();
 

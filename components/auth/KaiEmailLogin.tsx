@@ -157,7 +157,7 @@ export function KaiEmailLogin({
     try {
       const native = await isNativePlatform();
       const recaptchaToken = native ? undefined : await executeInvisibleRecaptcha(captchaRef);
-      const result = await sendEmailLoginCode(trimmed, recaptchaToken, lang === "tr" ? "tr" : "en", "login");
+      const result = await sendEmailLoginCode(trimmed, recaptchaToken, lang, "login");
       if (!result.ok && result.code === "ACCOUNT_NOT_FOUND") {
         setEmail(trimmed);
         setStep("noAccount");

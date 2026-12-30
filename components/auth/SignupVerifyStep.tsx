@@ -54,7 +54,7 @@ export function SignupVerifyStep({ email, onVerified, onBack, onChangeEmail }: P
       const result = await sendEmailLoginCode(
         email,
         recaptchaToken,
-        lang === "tr" ? "tr" : "en",
+        lang,
       );
       if (!result.ok) {
         setError(apiErrorMessage(result.code, t));

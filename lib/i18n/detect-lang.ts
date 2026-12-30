@@ -56,6 +56,7 @@ export function detectLangFromNavigator(
   return detectLangFromTags(list, REVIEWED_LANG_CODES);
 }
 
-export function otpLocaleForLang(lang: LangCode): "tr" | "en" {
-  return lang === "tr" ? "tr" : "en";
+/** The login mails are written in every language of the app. */
+export function otpLocaleForLang(lang: LangCode): LangCode {
+  return lang;
 }
