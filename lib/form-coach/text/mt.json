@@ -683,5 +683,1661 @@
    "cue": "Agħżel piż eħfef."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Inżel fuq irkopptejk fuq tapit u poġġi idejk ftit usa' mill-ispallejn, is-swaba' 'il quddiem.",
+    "Imxi b'idejk 'il quddiem sakemm ir-ras, id-dahar, il-ġenbejn u l-irkopptejn ikunu f'linja waħda.",
+    "Issikka ż-żaqq u l-warrani. Il-ġenbejn jibqgħu dritti, mhux imbuttati lura."
+   ],
+   "steps": [
+    "Itwi l-minkbejn u niżżel sidrek bejn idejk, il-parti ta' fuq tad-dirgħajn madwar 45-60 grad 'il bogħod minn ġismek.",
+    "Ieqaf meta sidrek ikun ftit ċentimetri 'l fuq mill-art.",
+    "Imbotta l-art 'il bogħod minnek u itla' b'sidrek u l-ġenbejn flimkien."
+   ],
+   "good": "Sidrek jasal viċin ħafna tal-art u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Serraħ fuq il-parti ratba eżatt 'il fuq mir-rotot tal-irkopptejn, mhux fuq ir-rotot infushom.",
+   "easier": "Agħmlu bilwieqfa b'idejk mal-ħajt jew fuq bank tal-kċina.",
+   "harder": "Inżel f'3-4 sekondi, jew ibda bi ftit push-ups normali."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Poġġi idejk ftit usa' mill-ispallejn, is-swaba' 'il quddiem.",
+    "Żomm saqajk flimkien jew fil-wisa' tal-ġenbejn, fuq il-ponot ta' saqajk.",
+    "Issikka ż-żaqq u l-warrani biex ir-ras, id-dahar, il-ġenbejn u l-għarqbejn ikunu f'linja waħda."
+   ],
+   "steps": [
+    "Itwi l-minkbejn u niżżel sidrek bejn idejk, il-parti ta' fuq tad-dirgħajn madwar 45-60 grad 'il bogħod minn ġismek.",
+    "Ieqaf meta sidrek ikun ftit ċentimetri 'l fuq mill-art.",
+    "Imbotta l-art 'il bogħod u itla' f'daqqa, mingħajr ma tiddritta l-minkbejn b'mod għal għarrieda."
+   ],
+   "good": "Sidrek jasal viċin ħafna tal-art u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Minkbejn li jħarsu dritt lejn il-ġnub ipoġġu iktar piż fuq l-ispallejn.",
+   "easier": "Poġġi idejk fuq bank jew agħmlu fuq l-irkopptejn.",
+   "harder": "Inżel iktar bil-mod jew għolli saqajk."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Poġġi idejk madwar id waħda usa' mill-ispallejn, is-swaba' 'il quddiem.",
+    "Żomm saqajk flimkien jew fil-wisa' tal-ġenbejn, fuq il-ponot ta' saqajk.",
+    "Issikka ż-żaqq u l-warrani biex ir-ras, id-dahar, il-ġenbejn u l-għarqbejn ikunu f'linja waħda."
+   ],
+   "steps": [
+    "Itwi l-minkbejn u niżżel sidrek bejn idejk, il-parti ta' fuq tad-dirgħajn madwar 45-60 grad 'il bogħod minn ġismek.",
+    "Ieqaf meta sidrek ikun ftit ċentimetri 'l fuq mill-art.",
+    "Imbotta l-art 'il bogħod u itla' f'daqqa, mingħajr ma tiddritta l-minkbejn b'mod għal għarrieda."
+   ],
+   "good": "Sidrek jasal viċin ħafna tal-art u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Minkbejn li jħarsu dritt lejn il-ġnub ipoġġu iktar piż fuq l-ispallejn.",
+   "easier": "Poġġi idejk fuq bank jew agħmlu fuq l-irkopptejn.",
+   "harder": "Inżel iktar bil-mod jew għolli saqajk."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Poġġi idejk taħt nofs is-sider, bis-swaba' l-kbar u l-werrejja jmissu lil xulxin.",
+    "Żomm ġismek dritt mir-ras sal-għarqbejn.",
+    "Jekk juġgħuk il-polzijiet, ressaq idejk ftit ċentimetri 'l bogħod minn xulxin."
+   ],
+   "steps": [
+    "Inżel bil-minkbejn viċin ġismek u jħarsu lura.",
+    "Ieqaf meta sidrek ikun viċin idejk.",
+    "Imbotta l-art 'il bogħod u ddritta d-dirgħajn."
+   ],
+   "good": "Sidrek jasal viċin idejk u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Jekk juġgħuk il-polzijiet jew il-minkbejn, aqleb għal push-up b'idejk taħt l-ispallejn.",
+   "easier": "Agħmlu fuq l-irkopptejn jew b'idejk fuq bank.",
+   "harder": "Żomm il-pożizzjoni t'isfel għal 1-2 sekondi."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Poġġi saqajk fuq xi ħaġa stabbli li ma tistax tiżloq, għolja 20-40 cm għall-bidu.",
+    "Poġġi idejk ftit usa' mill-ispallejn.",
+    "Issikka ż-żaqq u l-warrani u żomm għonqok twil."
+   ],
+   "steps": [
+    "Inżel bil-parti ta' fuq tad-dirgħajn madwar 45 grad 'il bogħod minn ġismek.",
+    "Ieqaf meta sidrek ikun viċin l-art. L-ewwel jinżel is-sider, mhux il-wiċċ.",
+    "Żomm ġismek dritt u imbotta 'l fuq."
+   ],
+   "good": "Isfel is-sider ikun viċin l-art u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Iktar ma saqajk ikunu għoljin, iktar ikun hemm piż fuq l-ispallejn. Ieqaf jekk tħoss sturdament.",
+   "easier": "Agħmel push-ups fuq l-art ċatta.",
+   "harder": "Għolli saqajk iktar jew ilbes backpack bil-piż."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Poġġi idejk madwar darbtejn usa' mill-ispallejn.",
+    "Dawwar is-swaba' ftit 'il barra.",
+    "Ibda b'saqajk miftuħin ħafna u ressaqhom lejn xulxin hekk kif jitjieb il-bilanċ."
+   ],
+   "steps": [
+    "Mexxi l-piż fuq id waħda u itwi dak il-minkeb biex tinżel.",
+    "Żomm id-driegħ l-ieħor dritt; dan jgħinek biss.",
+    "Imbotta lura lejn in-nofs, imbagħad ibdel in-naħa."
+   ],
+   "good": "Sidrek jasal viċin l-id li qed taħdem, filwaqt li d-driegħ l-ieħor jibqa' dritt.",
+   "safety": "Biex tipproteġi l-ispalla, żomm il-parti ta' fuq tad-driegħ li qed jaħdem inqas minn 80 grad 'il bogħod minn ġismek.",
+   "easier": "L-ewwel tgħallem sew il-push-ups wesgħin jew poġġi idejk fuq bank.",
+   "harder": "Bid-driegħ dritt serraħ biss fuq il-ponot tas-swaba'."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Imtedd fuq dahrek, irkopptejk mitwijin, qiegħ saqajk mal-art.",
+    "Ġib id-dumbbells ħdejn sidrek bl-għajnuna tal-koxox.",
+    "Iġbed l-iskapuli lura u 'l isfel."
+   ],
+   "steps": [
+    "Imbotta d-dumbbells 'il fuq minn sidrek.",
+    "Niżżilhom bil-parti ta' fuq tad-dirgħajn madwar 45 grad 'il bogħod minn ġismek.",
+    "Ħalli n-naħa ta' wara tad-dirgħajn tmiss l-art bil-mod, stenna nofs sekonda u erġa' imbotta."
+   ],
+   "good": "Isfel il-parti ta' fuq tad-dirgħajn tmiss l-art u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Tħabbatx il-minkbejn mal-art. Wara s-sett, ġib id-dumbbells ma' sidrek u dur fuq ġenbek biex tqum.",
+   "easier": "Uża inqas piż jew imbotta b'driegħ wieħed kull darba.",
+   "harder": "Stenna 2 sekondi isfel."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Mill-pożizzjoni tal-push-up, imxi b'saqajk lejn idejk u għolli l-ġenbejn kemm tista'.",
+    "Poġġi idejk ftit usa' mill-ispallejn.",
+    "Poġġi l-piż fuq idejk. Itwi l-irkopptejn ftit jekk tħoss it-tensjoni fuq wara tar-riġlejn."
+   ],
+   "steps": [
+    "Itwi l-minkbejn u niżżel rasek lejn punt ftit quddiem idejk.",
+    "Ieqaf meta rasek tkun viċin l-art.",
+    "Imbotta l-art 'il bogħod u erġa' tella' l-ġenbejn."
+   ],
+   "good": "Rasek tkun ftit ċentimetri 'l fuq mill-art, u l-ġenbejn jibqgħu għoljin il-ħin kollu.",
+   "safety": "Tpoġġix piż fuq għonqok. Evita pożizzjonijiet bir-ras 'l isfel jekk għandek il-glawkoma jew pressjoni għolja mhux ikkontrollata.",
+   "easier": "Poġġi idejk fuq bank jew ressaq saqajk iktar 'il bogħod.",
+   "harder": "Poġġi saqajk fuq siġġu."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Imtedd fuq żaqqek b'qiegħ saqajk mal-ħajt.",
+    "Poġġi idejk ħdejn l-ispallejn.",
+    "Ħalli spazju vojt quddiemek u fuq iż-żewġ naħat."
+   ],
+   "steps": [
+    "Imbotta 'l fuq sal-pożizzjoni tal-push-up, imbagħad poġġi sieq waħda mal-ħajt.",
+    "Ħu passi żgħar: saqajk jitilgħu waqt li idejk jersqu lejn il-ħajt.",
+    "Ieqaf fejn għadek tista' żżomm dahrek dritt, imbagħad inżel bl-istess passi żgħar."
+   ],
+   "good": "L-ogħla punt li tista' tasal għalih mingħajr ma titlef il-kontroll.",
+   "safety": "Dan huwa eżerċizzju bir-ras 'l isfel. Tagħmlux jekk għandek pressjoni għolja mhux ikkontrollata, glawkoma, sturdament jew uġigħ fl-ispalla.",
+   "easier": "Ieqaf meta ġismek ikun f'angolu ta' 45 grad.",
+   "harder": "Resaq iktar sakemm sidrek ikun 5-10 cm mill-ħajt u żomm."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Poġġi d-dirgħajn t'isfel mal-art, il-minkbejn fil-wisa' tal-ispallejn.",
+    "Għolli l-ġenbejn biex ġismek jagħmel V bil-maqlub.",
+    "Irrilassa għonqok."
+   ],
+   "steps": [
+    "Mexxi ġismek 'il quddiem sakemm l-ispallejn jgħaddu l-minkbejn.",
+    "Ieqaf meta l-geddum ikun viċin idejk.",
+    "Agħfas id-dirgħajn t'isfel mal-art u ħu l-ġenbejn lura u 'l fuq."
+   ],
+   "good": "Quddiem l-ispallejn jgħaddu l-minkbejn; wara ġismek ikun twil.",
+   "safety": "Jekk juġgħuk l-ispallejn, mur inqas 'il quddiem.",
+   "easier": "Agħmel movimenti qosra 'l quddiem u lura fi plank fuq id-dirgħajn t'isfel.",
+   "harder": "Ressaq saqajk eqreb lejn idejk."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Oqgħod dritt bl-irkopptejn mitwijin ftit.",
+    "Żomm id-dumbbells ħdejn il-koxox, il-minkbejn mitwijin ftit.",
+    "Issikka ż-żaqq u żomm l-ispallejn 'il bogħod minn widnejk."
+   ],
+   "steps": [
+    "Għolli d-dirgħajn lejn il-ġnub, iżda madwar 30 grad quddiem ġismek.",
+    "Mexxi bil-minkbejn; idejk jibqgħu fl-istess livell tagħhom jew ftit iktar baxxi.",
+    "Ieqaf fl-għoli tal-ispallejn u niżżel bil-mod."
+   ],
+   "good": "Fuq id-dirgħajn ikunu bejn wieħed u ieħor livell mal-art.",
+   "safety": "Iddawwarx is-swaba' l-kbar lejn l-art fuq nett. Jekk juġgħek, ieqaf iktar baxx.",
+   "easier": "Uża driegħ wieħed u żomm ma' xi ħaġa bl-id l-oħra.",
+   "harder": "Stenna sekonda 1 fuq."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Oqgħod dritt b'saqajk fil-wisa' tal-ġenbejn.",
+    "Żomm id-dumbbells quddiem il-koxox.",
+    "Issikka ż-żaqq u itwi l-minkbejn ftit."
+   ],
+   "steps": [
+    "Għolli driegħ wieħed 'il quddiem bħallikieku qed tilħaq il-ħajt ta' quddiemek.",
+    "Ieqaf ftit fl-għoli tal-ispallejn.",
+    "Niżżel bil-mod, imbagħad ibdel id-driegħ."
+   ],
+   "good": "Fuq id-driegħ ikun livell mal-art.",
+   "safety": "Jekk tħoss xi ħaġa tingħafas fl-ispalla, dawwar il-pala ta' idek 'il ġewwa u ieqaf iktar baxx.",
+   "easier": "Itwi l-minkeb ftit iktar jew uża inqas piż.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "home.superman": {
+   "setup": [
+    "Imtedd fuq żaqqek bid-dirgħajn mifruxin 'il quddiem, il-pali jħarsu lejn xulxin.",
+    "Żomm ġbinek viċin l-art u għonqok twil.",
+    "Issikka ż-żaqq ftit."
+   ],
+   "steps": [
+    "Għolli d-dirgħajn u r-riġlejn ftit ċentimetri fl-istess ħin.",
+    "Agħfas il-warrani u żomm għal 1-3 sekondi.",
+    "Niżżel bil-mod."
+   ],
+   "good": "Is-sider ta' fuq u l-koxox jogħlew ftit mill-art. L-għoli mhuwiex il-mira.",
+   "safety": "Ieqaf jekk l-uġigħ fid-dahar jiżdied. Timteddx fuq żaqqek waqt it-tqala.",
+   "easier": "Żomm id-dirgħajn mal-ġnub jew għolli driegħ wieħed u r-riġel oppost.",
+   "harder": "L-ewwel żomm id-dirgħajn miftuħin lejn il-ġnub, imbagħad mifruxin 'il quddiem."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Imtedd fuq żaqqek b'ġbinek viċin l-art.",
+    "Ifrex id-dirgħajn 'il quddiem.",
+    "Iġbed l-iskapuli bil-ħlewwa lura u 'l isfel."
+   ],
+   "steps": [
+    "Għolli idejk ftit ċentimetri mill-art.",
+    "Żomm id-dirgħajn dritti u agħmel ark wiesa' sakemm idejk jaslu sal-ġenbejn.",
+    "Erġa' lura mill-istess triq mingħajr ma tmiss l-art."
+   ],
+   "good": "F'tarf wieħed idejk ikunu quddiem rasek u fl-ieħor ħdejn il-ġenbejn.",
+   "safety": "Jekk l-ispalla teħel, agħmel l-ark iżgħar.",
+   "easier": "Serraħ ġbinek fuq xugaman u miss l-art wara kull nofs ark.",
+   "harder": "Żomm flixkun żgħir tal-ilma f'kull id."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Iċċekkja li l-gwarniċ tal-bieb ikun sod u niexef.",
+    "Żomm iż-żewġ naħat tal-gwarniċ fl-għoli tas-sider u poġġi saqajk viċin tiegħu.",
+    "Mil lura sakemm id-dirgħajn ikunu dritti, ġismek f'linja waħda."
+   ],
+   "steps": [
+    "L-ewwel iġbed l-iskapuli lejn xulxin.",
+    "Iġbed il-minkbejn lura u ressaq sidrek lejn il-gwarniċ.",
+    "Ieqaf għal sekonda waħda, imbagħad mil lura bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Sidrek jasal viċin il-gwarniċ; lura d-dirgħajn ikunu dritti.",
+   "safety": "Tużax gwarniċ maħlul, bieb tal-ħġieġ jew art li tiżloq.",
+   "easier": "Oqgħod iktar dritt.",
+   "harder": "Ressaq saqajk 'il quddiem jew iġbed b'driegħ wieħed."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Poġġi bar fl-għoli tal-qadd u ċċekkja li ma jistax jiċċaqlaq.",
+    "Imtedd taħtu u żommu ftit usa' mill-ispallejn.",
+    "Poġġi l-għarqbejn mal-art, agħfas il-warrani u żomm ġismek dritt."
+   ],
+   "steps": [
+    "Ibda billi tiġbed l-iskapuli lura.",
+    "Iġbed is-sider t'isfel lejn il-bar, il-parti ta' fuq tad-dirgħajn madwar 45 grad 'il bogħod minn ġismek.",
+    "Ieqaf ftit fuq, imbagħad inżel sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Sidrek imiss il-bar jew jasal viċin ħafna tiegħu.",
+   "safety": "Jekk tuża mejda d-dar, kun żgur li ma tistax taqleb.",
+   "easier": "Għolli l-bar jew itwi l-irkopptejn.",
+   "harder": "Poġġi saqajk fuq bank."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Imtedd fuq żaqqek bid-dirgħajn mifruxin 'il quddiem.",
+    "Iġbed iż-żaqq ftit 'il ġewwa.",
+    "Żomm ġbinek viċin l-art."
+   ],
+   "steps": [
+    "Għolli sidrek ftit ċentimetri.",
+    "Mexxi d-dirgħajn lejn il-ġnub u 'l isfel sal-ġenbejn.",
+    "Itwi l-minkbejn, żomm idejk viċin ġismek u erġa' ifrex 'il quddiem."
+   ],
+   "good": "Quddiem id-dirgħajn ikunu mifruxin għalkollox u lura jaslu sal-ġenbejn.",
+   "safety": "Jekk juġgħuk l-ispallejn jew id-dahar, ħalli sidrek mal-art.",
+   "easier": "Ċaqlaq driegħ wieħed kull darba.",
+   "harder": "Żomm kull pożizzjoni tat-tarf għal 2 sekondi."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Poġġi saqajk bejn wieħed u ieħor fil-wisa' tal-ispallejn, bis-swaba' ftit 'il barra.",
+    "Ifrex id-dirgħajn quddiemek għall-bilanċ.",
+    "Issikka ż-żaqq u ħares 'il quddiem."
+   ],
+   "steps": [
+    "Itwi l-ġenbejn u l-irkopptejn flimkien u inżel bilqiegħda bejn saqajk. L-irkopptejn isegwu d-direzzjoni tas-swaba' ta' saqajk.",
+    "Inżel sakemm l-għarqbejn jibqgħu mal-art u dahrek jibqa' dritt.",
+    "Imbotta l-art 'il bogħod b'saqajk kollha. Is-sider u l-ġenbejn jitilgħu flimkien."
+   ],
+   "good": "Il-koxox ikunu kważi livell mal-art, jew baxxi kemm tista' mingħajr ma tgħolli l-għarqbejn jew tgħawweġ id-dahar t'isfel.",
+   "safety": "Jekk juġgħuk l-irkopptejn, inżel inqas u ċċaqlaq iktar bil-mod.",
+   "easier": "Poġġi bilqiegħda fuq siġġu u erġa' qum.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Serraħ dahrek mal-ħajt b'saqajk madwar nofs metru 'l quddiem minnu.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn.",
+    "Żomm dahrek u rasek mal-ħajt."
+   ],
+   "steps": [
+    "Iżżerżaq mal-ħajt 'l isfel.",
+    "Ieqaf meta l-irkopptejn ikunu f'madwar 90 grad, eżatt fuq l-għekiesi.",
+    "Żomm l-għarqbejn mal-art u idejk 'il bogħod mill-koxox, u żomm."
+   ],
+   "good": "Il-koxox ikunu livell mal-art. Ibda b'20-30 sekonda.",
+   "safety": "Meta żżomm nifsek togħla l-pressjoni, allura kompli ħu n-nifs. Jekk juġgħuk l-irkopptejn, ibqa' iktar 'il fuq.",
+   "easier": "Żomm pożizzjoni ogħla, bl-irkopptejn f'110-120 grad.",
+   "harder": "Żomm iktar fit-tul jew poġġi piż fuq il-koxox."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Oqgħod b'saqajk bejn il-wisa' tal-ġenbejn u dak tal-ispallejn.",
+    "Ilbes iż-żraben u uża art li ma tiżloqx.",
+    "Żomm sidrek 'il fuq u ż-żaqq issikkata."
+   ],
+   "steps": [
+    "Imbotta l-ġenbejn lura u inżel f'nofs squat jew ftit iktar 'l isfel.",
+    "Aqbeż billi tiddritta l-ġenbejn, l-irkopptejn u l-għekiesi flimkien.",
+    "Inżel bil-mod fuq nofs saqajk, itwi l-irkopptejn u imbotta l-ġenbejn lura biex ittaffi l-inżul."
+   ],
+   "good": "Kull inżul ikun kwiet u bilanċjat, biż-żewġ saqajn imissu l-art flimkien.",
+   "safety": "Temm is-sett meta l-inżul jibda jiħżien. B'uġigħ fl-irkoppa jew fl-għaksa jew waqt it-tqala, agħmel squat mingħajr ma taqbeż.",
+   "easier": "Itla' malajr mingħajr ma taqbeż.",
+   "harder": "Aqbeż ogħla, iżda biss sakemm l-inżul jibqa' nadif."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Oqgħod b'saqajk fil-wisa' tal-ġenbejn.",
+    "Żomm sidrek 'il fuq u l-ġenbejn iħarsu 'l quddiem.",
+    "Żomm ħafif ma' xi ħaġa jekk ikollok bżonn."
+   ],
+   "steps": [
+    "Ħu pass lura b'sieq waħda u ftit b'mod imsallab warajk mingħajr ma ddawwar il-ġenbejn.",
+    "Żomm il-biċċa l-kbira tal-piż fuq is-sieq ta' quddiem u inżel dritt 'l isfel.",
+    "Imbotta bl-għarqub ta' quddiem biex tirritorna."
+   ],
+   "good": "Il-koxxa ta' quddiem tkun kważi livell mal-art u l-irkoppa ta' wara tkun viċin tagħha.",
+   "safety": "Jekk tuġgħek l-irkoppa jew il-ġenb, lunge normali lura hija għażla aħjar.",
+   "easier": "Sallab inqas u inżel inqas.",
+   "harder": "Żomm dumbbells f'idejk."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Oqgħod b'saqajk fil-wisa' tal-ġenbejn, bis-swaba' jħarsu 'l quddiem.",
+    "Żomm sidrek 'il fuq.",
+    "Ħalli biżżejjed spazju fuq il-ġnub."
+   ],
+   "steps": [
+    "Ħu pass wiesa' lejn naħa waħda.",
+    "Imbotta l-ġenbejn lura u itwi dik l-irkoppa waqt li r-riġel l-ieħor jibqa' dritt.",
+    "Imbotta bis-sieq li ħadt il-pass biha u erġa' lura fin-nofs."
+   ],
+   "good": "Il-qasba tar-riġel li qed jaħdem tkun kważi vertikali u ż-żewġ għarqbejn ikunu mal-art.",
+   "safety": "Jekk tħoss ġbid fin-naħa ta' ġewwa tal-koxxa, ħu pass iżgħar.",
+   "easier": "Inżel inqas jew żomm ma' xi ħaġa.",
+   "harder": "Żomm piż quddiem sidrek."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Imtedd fuq dahrek bl-irkopptejn mitwijin.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn, l-għarqbejn viċin il-warrani.",
+    "Issikka ż-żaqq ftit u ressaq id-dahar t'isfel lejn l-art."
+   ],
+   "steps": [
+    "Imbotta bl-għarqbejn u għolli l-ġenbejn.",
+    "Ieqaf meta l-ispallejn, il-ġenbejn u l-irkopptejn ikunu f'linja waħda.",
+    "Agħfas il-warrani għal 1-2 sekondi u niżżel bil-mod."
+   ],
+   "good": "L-ispallejn, il-ġenbejn u l-irkopptejn ikunu f'linja waħda. Jekk titla' ogħla tgħabbi biss id-dahar t'isfel.",
+   "safety": "Jekk jaqbdek bugħawwieġ fuq wara tal-koxox, ressaq l-għarqbejn ftit eqreb lejn il-warrani.",
+   "easier": "Agħmel il-moviment iqsar.",
+   "harder": "Uża riġel wieħed jew poġġi piż fuq il-ġenbejn."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Poġġi bilqiegħda fuq it-tarf ta' bank sod li ma jistax jiżloq, idejk ħdejn il-ġenbejn.",
+    "Itwi l-irkopptejn, poġġi saqajk ċatti mal-art u ressaq il-ġenbejn eżatt quddiem il-bank.",
+    "Żomm l-ispallejn 'il bogħod minn widnejk."
+   ],
+   "steps": [
+    "Itwi l-minkbejn lura u niżżel dahrek viċin il-bank.",
+    "Ieqaf meta l-minkbejn ikunu mitwijin mhux iktar minn 90 grad, qabel ma tħoss l-ispallejn jiġbdu.",
+    "Agħfas 'l isfel b'idejk u ddritta d-dirgħajn."
+   ],
+   "good": "Il-minkbejn jintwew mhux iktar minn 90 grad. Sensazzjoni ta' ġbid fl-ispalla hija l-limitu.",
+   "safety": "Dan l-eżerċizzju jieħu l-ispalla sat-tarf tal-moviment tagħha. Tagħmlux jekk għandek uġigħ fl-ispalla jew jekk qatt ħarġitlek minn postha; il-push-ups diamond huma għażla iktar sigura.",
+   "easier": "Agħmel push-ups diamond fuq l-irkopptejn.",
+   "harder": "Tinżilx iktar 'l isfel. Għaddi għall-push-ups diamond jew għad-dips fuq żewġ bars paralleli."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Imbotta siġġu mal-ħajt biex ma jkunx jista' jiżloq.",
+    "Poġġi idejk fuq it-tarf tas-siġġu, fil-wisa' tal-ispallejn.",
+    "Ħu saqajk lura u żomm ġismek dritt."
+   ],
+   "steps": [
+    "Inżel bil-minkbejn viċin ġismek.",
+    "Ieqaf meta sidrek ikun viċin is-siġġu.",
+    "Imbotta 'l bogħod u ddritta d-dirgħajn."
+   ],
+   "good": "Sidrek ikun viċin ħafna tas-siġġu.",
+   "safety": "Tużax siġġu bir-roti, li jintewa jew li hu ħafif ħafna.",
+   "easier": "Uża post ogħla bħal bank tal-kċina jew ħajt.",
+   "harder": "Uża post iktar baxx jew l-art."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Oqgħod dritt u żomm id-dumbbells mal-ġnub.",
+    "Żomm il-minkbejn ħdejn ġismek.",
+    "Żomm il-polzijiet dritti u ż-żaqq issikkata."
+   ],
+   "steps": [
+    "Żomm il-minkbejn weqfin u itwi d-dirgħajn biex tgħolli d-dumbbells, filwaqt li ddawwar il-pali 'l fuq.",
+    "Agħfas ftit meta d-dirgħajn t'isfel ikunu kważi vertikali.",
+    "Niżżel bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq id-dumbbells ikunu quddiem l-ispallejn.",
+   "safety": "Jekk juġgħuk il-polzijiet, żomm il-pali jħarsu lejn xulxin.",
+   "easier": "Agħmlu bilqiegħda jew b'driegħ wieħed kull darba.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Oqgħod dritt bil-pali jħarsu lejn ġismek.",
+    "Żomm il-minkbejn ħdejn ġismek.",
+    "Żomm l-ispallejn 'l isfel u lura."
+   ],
+   "steps": [
+    "Għolli d-dumbbells quddiem l-ispallejn mingħajr ma ddawwar il-pali.",
+    "Ieqaf ftit.",
+    "Niżżel bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq id-dumbbells ikunu quddiem l-ispallejn.",
+   "easier": "Uża driegħ wieħed kull darba.",
+   "harder": "Stenna sekonda 1 fuq."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Imtedd fuq dahrek u agħfas id-dahar t'isfel mal-art.",
+    "Għolli l-irkopptejn sa 90 grad.",
+    "Poġġi l-ponot tas-swaba' ħdejn rasek mingħajr ma tiġbidha."
+   ],
+   "steps": [
+    "Ressaq irkoppa waħda lejn sidrek waqt li r-riġel l-ieħor jiddritta.",
+    "Dawwar il-parti ta' fuq ta' ġismek u ressaq l-ispalla opposta lejn l-irkoppa.",
+    "Ieqaf sekonda 1 u ibdel in-naħa bil-mod."
+   ],
+   "good": "L-iskapula togħla mill-art u r-riġel l-ieħor ikun dritt.",
+   "safety": "Jekk id-dahar t'isfel jogħla mill-art, iddritta r-riġel iktar 'il fuq.",
+   "easier": "Miss l-art bil-ponot ta' saqajk bejn ir-ripetizzjonijiet.",
+   "harder": "Iddritta r-riġel eqreb lejn l-art."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Imtedd fuq dahrek bid-dirgħajn mal-ġnub.",
+    "Agħfas id-dahar t'isfel mal-art.",
+    "Żomm ir-riġlejn flimkien u itwi l-irkopptejn ftit."
+   ],
+   "steps": [
+    "Għolli r-riġlejn sakemm iħarsu dritt 'il fuq.",
+    "Niżżilhom bil-mod waqt li d-dahar t'isfel jibqa' mal-art.",
+    "Ieqaf qabel ma d-dahar t'isfel jibda jogħla, imbagħad erġa' għolli r-riġlejn."
+   ],
+   "good": "L-iktar punt baxx huwa eżatt qabel ma d-dahar t'isfel jogħla. Ir-riġlejn m'għandhomx għalfejn imissu l-art.",
+   "safety": "B'uġigħ fid-dahar, agħmlu bl-irkopptejn mitwijin.",
+   "easier": "Itwi l-irkopptejn sa 90 grad jew uża riġel wieħed kull darba.",
+   "harder": "Niżżel iktar u stenna sekonda 1 isfel."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Imtedd fuq dahrek u agħfas id-dahar t'isfel mal-art.",
+    "Poġġi idejk mal-ġnub.",
+    "Għolli ż-żewġ riġlejn 15-30 cm mill-art."
+   ],
+   "steps": [
+    "Żomm ir-riġlejn dritti u agħmel daqqiet żgħar, riġel wara l-ieħor.",
+    "Żomm id-dahar t'isfel mal-art f'kull daqqa.",
+    "Meta jibda jogħla, għolli r-riġlejn iktar jew temm is-sett."
+   ],
+   "good": "Aħdem bil-ħin jew b'numru ta' daqqiet. Is-sett jintemm meta d-dahar t'isfel jogħla.",
+   "safety": "B'uġigħ fid-dahar, żomm ir-riġlejn iktar għoljin.",
+   "easier": "Itwi l-irkopptejn jew għolli r-riġlejn sa 45 grad.",
+   "harder": "Żomm ir-riġlejn eqreb lejn l-art."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ħu l-pożizzjoni tal-push-up bl-ispallejn fuq il-polzijiet.",
+    "Issikka ż-żaqq u żomm il-ġenbejn livell mal-ispallejn.",
+    "Imbotta l-art 'il bogħod b'idejk."
+   ],
+   "steps": [
+    "Iġbed irkoppa waħda lejn sidrek.",
+    "Ibdel ir-riġel u iġbed l-irkoppa l-oħra 'l ġewwa.",
+    "Żid il-veloċità biss sakemm il-ġenbejn jibqgħu weqfin."
+   ],
+   "good": "L-irkoppa tasal taħt sidrek u l-ġenbejn jibqgħu fl-istess għoli.",
+   "safety": "Jekk juġgħuk il-polzijiet, poġġi idejk fuq bank.",
+   "easier": "Ħu passi bil-mod jew għolli idejk.",
+   "harder": "Iġbed l-irkoppa lejn il-minkeb oppost."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ħu l-pożizzjoni tal-push-up jew tal-plank fuq id-dirgħajn t'isfel.",
+    "Żomm l-ispallejn fuq idejk jew fuq il-minkbejn.",
+    "Ġib saqajk flimkien u ssikka ż-żaqq u l-warrani."
+   ],
+   "steps": [
+    "Aqbeż biex tiftaħ saqajk, ftit usa' mill-ispallejn.",
+    "Aqbeż bil-mod biex terġa' tgħaqqadhom.",
+    "Żomm il-ġenbejn u l-ispallejn weqfin."
+   ],
+   "good": "Saqajk jinfetħu u jingħalqu waqt li l-ġenbejn jibqgħu weqfin.",
+   "safety": "Biex tevita d-daqqa tal-qabża, ħu pass 'il barra b'sieq waħda kull darba.",
+   "easier": "Ħu passi 'l barra u 'l ġewwa minflok taqbeż.",
+   "harder": "Agħmlu fi plank fuq id-dirgħajn t'isfel."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Imtedd fuq il-bank b'għajnejk taħt il-bar u saqajk sodi mal-art.",
+    "Żomm il-bar ftit usa' mill-ispallejn, bis-swaba' l-kbar imdawrin miegħu. Isfel, id-dirgħajn t'isfel għandhom ikunu vertikali.",
+    "Iġbed l-iskapuli lura u 'l isfel u żomm il-ġenbejn mal-bank."
+   ],
+   "steps": [
+    "Oħroġ il-bar mir-rack u żommu fuq l-ispallejn.",
+    "Niżżlu lejn is-sider t'isfel, il-parti ta' fuq tad-dirgħajn madwar 45-70 grad 'il bogħod minn ġismek.",
+    "Miss sidrek bil-ħlewwa u imbotta 'l fuq u ftit lura, mingħajr ma tqabbżu."
+   ],
+   "good": "Il-bar imiss sidrek bil-ħlewwa u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Poġġi l-bars tas-sigurtà fl-għoli tas-sider jew ittrenja ma' sieħeb. Jekk juġgħuk l-ispallejn, żomm idejk eqreb lejn xulxin.",
+   "easier": "Uża dumbbells jew il-magna tal-chest press.",
+   "harder": "Stenna sekonda 1 fuq sidrek."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Poġġi bilqiegħda fit-tarf ta' bank ċatt bid-dumbbells fuq l-irkopptejn.",
+    "Imtedd lura u għin id-dumbbells 'il fuq bl-irkopptejn.",
+    "Iġbed l-iskapuli lura u 'l isfel u żomm il-ġenbejn mal-bank."
+   ],
+   "steps": [
+    "Imbotta d-dumbbells 'il fuq minn sidrek.",
+    "Niżżilhom ħdejn sidrek, il-parti ta' fuq tad-dirgħajn madwar 45 grad 'il bogħod minn ġismek u d-dirgħajn t'isfel vertikali.",
+    "Ieqaf meta tħoss il-ġbid f'sidrek, imbagħad imbotta."
+   ],
+   "good": "Isfel id-dumbbells ikunu livell mas-sider u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Wara s-sett, ġib id-dumbbells fuq l-irkopptejn u poġġi bilqiegħda. Tħallihomx jaqgħu mal-ġnub.",
+   "easier": "Uża inqas piż jew driegħ wieħed kull darba.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Issettja l-bank għal 30-45 grad.",
+    "Żomm il-bar ftit usa' mill-ispallejn u agħfas l-iskapuli mal-bank.",
+    "Żomm saqajk mal-art u l-ġenbejn mal-bank."
+   ],
+   "steps": [
+    "Ġib il-bar fuq is-sider ta' fuq.",
+    "Niżżlu eżatt taħt il-klavikuli, id-dirgħajn t'isfel vertikali.",
+    "Imbuttah 'il fuq mill-istess triq."
+   ],
+   "good": "Il-bar imiss is-sider ta' fuq jew jasal viċin ħafna.",
+   "safety": "Uża l-bars tas-sigurtà jew ittrenja ma' sieħeb.",
+   "easier": "Uża dumbbells jew angolu iktar baxx tal-bank.",
+   "harder": "Stenna sekonda 1 isfel."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Issettja l-bank għal 30-45 grad.",
+    "Serraħ id-dumbbells fuq l-irkopptejn u użahom biex tgħinhom 'il fuq waqt li timtedd lura.",
+    "Iġbed l-iskapuli lura u 'l isfel."
+   ],
+   "steps": [
+    "Imbotta d-dumbbells 'il fuq mis-sider ta' fuq.",
+    "Niżżilhom ħdejn sidrek, il-parti ta' fuq tad-dirgħajn madwar 45 grad 'il bogħod minn ġismek u d-dirgħajn t'isfel vertikali.",
+    "Ieqaf meta tħoss il-ġbid f'sidrek, imbagħad imbotta."
+   ],
+   "good": "Id-dumbbells ikunu livell mas-sider ta' fuq u tħoss il-ġbid hemmhekk.",
+   "safety": "Wara s-sett, ġib id-dumbbells fuq l-irkopptejn u poġġi bilqiegħda. Tħallihomx jaqgħu mal-ġnub.",
+   "easier": "Uża inqas piż jew driegħ wieħed kull darba.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Aqfel ir-riġlejn sew taħt il-kuxxini.",
+    "Żomm il-bar ftit usa' mill-ispallejn u iġbed l-iskapuli lura.",
+    "Oħroġ il-bar mir-rack bl-għajnuna ta' sieħeb."
+   ],
+   "steps": [
+    "Niżżel il-bar lejn is-sider t'isfel bil-kontroll.",
+    "Ieqaf meta jmiss sidrek bil-ħlewwa.",
+    "Imbuttah 'il fuq sakemm ikun fuq l-ispallejn."
+   ],
+   "good": "Il-bar imiss is-sider t'isfel.",
+   "safety": "Jekk jaħrablek il-bar, jiġri lejn għonqok, allura qatt tagħmel dan mingħajr sieħeb. Evita pożizzjonijiet bir-ras 'l isfel bi pressjoni għolja jew glawkoma.",
+   "easier": "Uża dumbbells jew il-magna tal-chest press.",
+   "harder": "Ħu 3-4 sekondi biex tniżżel il-bar."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Imtedd fuq dahrek, saqajk mal-art, l-iskapuli magħfusin mal-bank.",
+    "Żomm dumbbells ħfief fuq sidrek, il-pali jħarsu lejn xulxin.",
+    "Itwi l-minkbejn ftit u żomm dak l-angolu."
+   ],
+   "steps": [
+    "Iftaħ id-dirgħajn lejn il-ġnub f'ark wiesa'.",
+    "Ieqaf meta idejk ikunu livell mas-sider.",
+    "Ġibhom lura mill-istess ark, bħallikieku qed tgħannaq siġra."
+   ],
+   "good": "Isfel idejk ikunu livell mas-sider jew mal-ispallejn. Tinżilx iktar.",
+   "safety": "Qatt tuża piż tqil hawnhekk. Jekk tħoss ġbid qawwi fl-ispalla, agħmel il-moviment iqsar.",
+   "easier": "Uża l-magna pec deck jew il-cables.",
+   "harder": "Stenna sekonda 1 isfel."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Issettja t-taljoli fl-għoli tal-ispallejn jew ftit ogħla.",
+    "Ħu pass 'il quddiem, sieq waħda quddiem, u mil ftit 'il quddiem.",
+    "Żomm sidrek 'il fuq u l-minkbejn mitwijin ftit."
+   ],
+   "steps": [
+    "Ġib idejk flimkien quddiemek f'ark wiesa'.",
+    "Agħfas is-sider għal sekonda 1.",
+    "Iftaħ bil-mod sakemm id-dirgħajn ikunu livell mal-ispallejn."
+   ],
+   "good": "Quddiem idejk jiltaqgħu; lura d-dirgħajn ikunu livell mal-ispallejn.",
+   "safety": "Jekk il-cables jiġbduk lura, il-piż huwa tqil wisq.",
+   "easier": "Uża inqas piż jew poġġi bilqiegħda.",
+   "harder": "Żomm 2 sekondi quddiem."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Issettja t-taljoli għoljin għas-sider t'isfel, fl-għoli tal-ispallejn għan-nofs tas-sider jew baxxi għas-sider ta' fuq.",
+    "Oqgħod fin-nofs, ħu pass 'il quddiem u mil ftit 'il quddiem mill-ġenbejn.",
+    "Żomm l-ispallejn 'l isfel u l-minkbejn mitwijin ftit."
+   ],
+   "steps": [
+    "Ġib idejk flimkien quddiem ġismek.",
+    "Jekk ikun komdu, sallab il-polzijiet ftit u agħfas is-sider.",
+    "Iftaħ bil-mod sakemm id-dirgħajn ikunu livell ma' ġismek."
+   ],
+   "good": "Quddiem idejk jiltaqgħu jew jissallbu ftit.",
+   "safety": "Jekk tuġgħek in-naħa ta' quddiem tal-ispalla, issallabx idejk.",
+   "easier": "Uża driegħ wieħed kull darba.",
+   "harder": "Żomm il-pożizzjoni msallba għal 2 sekondi."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Irranġa s-sit biex il-manki jkunu livell man-nofs tas-sider.",
+    "Agħfas dahrek u l-iskapuli mal-kuxxin u poġġi saqajk mal-art.",
+    "Żomm il-polzijiet f'linja mad-dirgħajn t'isfel."
+   ],
+   "steps": [
+    "Imbotta l-manki 'l quddiem.",
+    "Ieqaf ftit meta d-dirgħajn ikunu dritti, mingħajr ma tiddritta l-minkbejn b'mod għal għarrieda.",
+    "Erġa' lura bil-mod sakemm tħoss il-ġbid f'sidrek. Tħallix il-piżijiet jaħbtu."
+   ],
+   "good": "Lura l-manki jkunu viċin sidrek; quddiem id-dirgħajn ikunu dritti.",
+   "safety": "Jekk il-manki jibdew wisq wara sidrek, ressaq il-pożizzjoni tal-bidu 'l quddiem.",
+   "easier": "Uża inqas piż.",
+   "harder": "Imbotta b'driegħ wieħed jew ħu 4 sekondi biex tirritorna."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Irranġa s-sit biex idejk ikunu bejn l-għoli tas-sider u dak tal-ispallejn.",
+    "Agħfas dahrek mal-kuxxin.",
+    "Itwi l-minkbejn ftit u żomm dak l-angolu."
+   ],
+   "steps": [
+    "Ġib id-dirgħajn tal-magna flimkien quddiemek.",
+    "Agħfas is-sider għal sekonda 1.",
+    "Iftaħ bil-mod sakemm tħoss ġbid komdu f'sidrek."
+   ],
+   "good": "Quddiem il-manki jiltaqgħu; lura d-dirgħajn jgħaddu biss ftit wara ġismek.",
+   "safety": "Agħżel pożizzjoni tal-bidu li ma ġġegħelx l-ispallejn imorru lura.",
+   "easier": "Iftaħ inqas.",
+   "harder": "Żomm 2 sekondi quddiem."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Oqgħod b'saqajk fil-wisa' tal-ġenbejn, il-bar fuq nofs saqajk.",
+    "Itwi mill-ġenbejn u żomm il-bar eżatt barra r-riġlejn.",
+    "Miss il-bar bil-qasab ta' riġlejk, għolli sidrek u ddritta dahrek. L-ispallejn ikunu ftit quddiem il-bar."
+   ],
+   "steps": [
+    "Ħu nifs fil-fond, issikka ż-żaqq u iġbed id-dirgħajn issikkati mal-bar.",
+    "Imbotta l-art 'il bogħod b'saqajk. Is-sider u l-ġenbejn jitilgħu flimkien u l-bar jibqa' viċin ir-riġlejn.",
+    "Spiċċa bilwieqfa dritt, imbagħad imbotta l-ġenbejn lura u niżżel il-bar bl-istess mod."
+   ],
+   "good": "Fuq toqgħod dritt bil-ġenbejn u l-irkopptejn dritti, mingħajr ma tmil lura.",
+   "safety": "Temm is-sett jekk dahrek jibda jitgħawweġ. B'diska ħierġa jew uġigħ fid-dahar bħalissa, l-ewwel ara professjonist. Jekk iżżomm il-bar b'pala 'l fuq u oħra 'l isfel, tista' tgħabbi żżejjed it-tendni tal-biċeps tad-driegħ bil-pala 'l fuq.",
+   "easier": "Poġġi l-bar fuq blokki jew uża trap bar.",
+   "harder": "Żid il-piż ftit ftit."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Żomm il-bar ftit usa' mill-ispallejn, il-pali jħarsu 'l bogħod minnek.",
+    "Iddendel bid-dirgħajn dritti u ssikka ż-żaqq.",
+    "L-ewwel iġbed l-ispallejn 'l isfel, 'il bogħod minn widnejk."
+   ],
+   "steps": [
+    "Iġbed il-minkbejn 'l isfel lejn il-kustilji biex titla'.",
+    "Ieqaf ftit meta l-geddum jilħaq il-bar.",
+    "Inżel f'2-3 sekondi sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Fuq il-geddum ikun livell mal-bar u isfel id-dirgħajn ikunu dritti.",
+   "safety": "Taqbiżx minn fuq il-bar; uża tarġa.",
+   "easier": "Uża resistance band, magna bl-għajnuna jew agħmel biss in-niżla bil-mod.",
+   "harder": "Dendel piż mal-qadd."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Agħżel l-għajnuna fuq il-magna. Iktar piż fuq il-magna jfisser iktar għajnuna.",
+    "Żomm il-manki ftit usa' mill-ispallejn u poġġi l-irkopptejn fuq il-kuxxin, waħda wara l-oħra.",
+    "Iddendel bid-dirgħajn dritti u ssikka ż-żaqq."
+   ],
+   "steps": [
+    "Iġbed il-minkbejn 'l isfel lejn il-kustilji biex titla'.",
+    "Ieqaf ftit meta l-geddum jilħaq il-bar.",
+    "Inżel f'2-3 sekondi sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Fuq il-geddum ikun livell mal-bar u isfel id-dirgħajn ikunu dritti.",
+   "safety": "Inżel irkoppa waħda kull darba u żomm sew sakemm sieqek tkun fuq it-tarġa. Il-kuxxin jitla' f'daqqa.",
+   "easier": "Issettja iktar għajnuna jew uża resistance band eħxen.",
+   "harder": "Kull ġimgħa jew ġimagħtejn naqqas ftit l-għajnuna."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Irranġa l-kuxxin biex iżomm il-koxox sew f'posthom.",
+    "Żomm il-bar ftit usa' mill-ispallejn.",
+    "Żomm sidrek 'il fuq u mil lura mhux iktar minn 20-30 grad."
+   ],
+   "steps": [
+    "L-ewwel iġbed l-ispallejn 'l isfel.",
+    "Iġbed il-minkbejn 'l isfel u lejn ġismek u ġib il-bar lejn is-sider ta' fuq.",
+    "Ieqaf meta l-minkbejn jibdew imorru lura minflok 'l isfel, imbagħad ħalli l-bar jitla' bil-mod."
+   ],
+   "good": "Il-bar jasal viċin is-sider ta' fuq u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Tiġbidx il-bar wara għonqok. M'għandu l-ebda benefiċċju ppruvat u jgħabbi żżejjed l-ispallejn u l-għonq.",
+   "easier": "Żomm idejk eqreb lejn xulxin jew bil-pali jħarsu lejn xulxin.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Żomm il-bar ftit usa' mill-ispallejn.",
+    "Itwi l-irkopptejn ftit u imbotta l-ġenbejn lura, sakemm il-parti ta' fuq ta' ġismek tkun bejn 45 grad u kważi livell mal-art.",
+    "Żomm dahrek dritt u ħalli d-dirgħajn jiddendlu."
+   ],
+   "steps": [
+    "Iġbed il-minkbejn lura u ġib il-bar lejn iż-żokra.",
+    "Agħfas l-iskapuli lejn xulxin għal sekonda 1.",
+    "Niżżel il-bar bil-mod mingħajr ma tbiddel l-angolu tal-parti ta' fuq ta' ġismek."
+   ],
+   "good": "Il-bar jasal viċin iż-żokra u isfel id-dirgħajn ikunu dritti.",
+   "safety": "Meta d-dahar t'isfel jgħejja, il-parti ta' fuq ta' ġismek tibda togħla. Temm is-sett hemmhekk.",
+   "easier": "Agħmel row bis-sostenn għas-sider jew row b'dumbbell b'driegħ wieħed.",
+   "harder": "Ibda kull ripetizzjoni bil-bar mal-art."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Żomm bar wiesa' ftit usa' mill-ispallejn.",
+    "Oqgħod bilqiegħda dritt bl-irkopptejn mitwijin ftit.",
+    "Għolli sidrek u iġbed l-ispallejn 'l isfel."
+   ],
+   "steps": [
+    "Iġbed il-minkbejn 'il barra u lura u ġib il-bar lejn is-sider t'isfel.",
+    "Agħfas l-iskapuli lejn xulxin għal sekonda 1.",
+    "Erħi bil-mod sakemm id-dirgħajn ikunu dritti, mingħajr ma tgħawweġ dahrek."
+   ],
+   "good": "Il-minkbejn ikunu livell ma' ġismek jew ftit warajh.",
+   "easier": "Uża magna bis-sostenn għas-sider.",
+   "harder": "Żomm 2 sekondi lura."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Poġġi saqajk fuq il-pjattaforma u itwi l-irkopptejn ftit.",
+    "Ħu l-manku u oqgħod bilqiegħda dritt.",
+    "Għolli sidrek u ssikka ż-żaqq."
+   ],
+   "steps": [
+    "L-ewwel iġbed l-iskapuli lura.",
+    "Iġbed il-manku lejn iż-żokra bil-minkbejn viċin ġismek.",
+    "Agħfas sekonda 1 u erħi bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Il-minkbejn ikunu ftit wara ġismek; quddiem id-dirgħajn ikunu dritti.",
+   "safety": "Tgħawwiġx dahrek meta terfa' jew tpoġġi l-piż.",
+   "easier": "Agħmel row bis-sostenn għas-sider.",
+   "harder": "Ħu 4 sekondi biex tirritorna."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Irranġa l-kuxxin biex it-tarf ta' fuq tiegħu jkun mas-sider ta' fuq.",
+    "Poġġi saqajk sodi mal-art u serraħ sidrek mal-kuxxin.",
+    "Iddritta d-dirgħajn u ħu l-manki."
+   ],
+   "steps": [
+    "Iġbed il-minkbejn lura u ġib il-piż lejn ġismek.",
+    "Agħfas l-iskapuli lejn xulxin għal sekonda 1.",
+    "Niżżel bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Fuq il-minkbejn jgħaddu wara ġismek u isfel id-dirgħajn ikunu dritti.",
+   "safety": "Mingħajr sostenn għas-sider, żomm dahrek dritt u ieqaf meta jgħejja.",
+   "easier": "Uża inqas piż.",
+   "harder": "Żomm 2 sekondi fuq."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Poġġi id waħda fuq il-bank taħt l-ispalla u irkoppa waħda taħt il-ġenb.",
+    "Iddritta dahrek u żomm għonqok twil.",
+    "Ħu d-dumbbell bl-id l-oħra u ddritta d-driegħ."
+   ],
+   "steps": [
+    "Iġbed il-minkeb lura lejn il-ġenb.",
+    "Ieqaf ftit fl-ogħla punt li tista' tasal għalih mingħajr ma ddawwar ġismek.",
+    "Niżżel bil-mod sakemm id-driegħ ikun dritt, mingħajr ma tħalli l-ispalla taqa'."
+   ],
+   "good": "Fuq il-minkeb jgħaddi wara ġismek u isfel id-driegħ ikun dritt.",
+   "safety": "Taqbadx id-dumbbell mill-art b'dahrek mgħawweġ; itwi l-irkopptejn.",
+   "easier": "Uża inqas piż.",
+   "harder": "Żomm il-ġbid għal sekonda 1 isfel."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Issettja t-taljola fuq nett u waħħal bar dritt jew ħabel.",
+    "Ħu pass jew tnejn lura, mil 'il quddiem mill-ġenbejn u itwi l-irkopptejn ftit.",
+    "Iddritta d-dirgħajn bil-minkbejn mitwijin ftit u żomm dak l-angolu."
+   ],
+   "steps": [
+    "Ġib il-bar 'l isfel sal-koxox f'ark wiesa'.",
+    "Agħfas il-muskoli fuq il-ġnub ta' dahrek għal sekonda 1.",
+    "Ħallih jitla' bil-mod sakemm id-dirgħajn ikunu livell ma' rasek."
+   ],
+   "good": "Isfel idejk ikunu ħdejn il-koxox u fuq ikunu livell ma' widnejk.",
+   "easier": "Oqgħod iktar dritt u agħmel moviment iqsar.",
+   "harder": "Żomm il-ġbid għal sekonda 1 fuq."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Issettja l-bar fir-rack fl-għoli tas-sider ta' fuq u żommu ftit usa' mill-ispallejn.",
+    "Serraħ il-bar fuq is-sider ta' fuq bil-minkbejn ftit quddiemu.",
+    "Issikka l-warrani u ż-żaqq."
+   ],
+   "steps": [
+    "Mexxi rasek ftit lura u imbotta l-bar dritt 'il fuq, viċin wiċċek.",
+    "Meta l-bar jgħaddi minn ġbinek, ġib rasek bejn id-dirgħajn.",
+    "Ieqaf ftit fuq u niżżel il-bar bl-istess mod lejn is-sider ta' fuq."
+   ],
+   "good": "Fuq, il-bar, l-ispallejn, il-ġenbejn u nofs saqajk ikunu f'linja waħda.",
+   "safety": "Jekk ma tistax tgħolli d-dirgħajn 'il fuq minn rasek mingħajr ma tgħawweġ dahrek, ibda bilqiegħda jew bid-dumbbells.",
+   "easier": "Agħmel shoulder press bid-dumbbells bilqiegħda.",
+   "harder": "Stenna sekonda 1 isfel."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Issettja l-bank għal 75-85 grad.",
+    "Agħfas il-ġenbejn u dahrek mal-kuxxin u poġġi saqajk mal-art.",
+    "Ġib id-dumbbells fl-għoli tal-ispallejn, il-minkbejn ftit quddiem ġismek."
+   ],
+   "steps": [
+    "Imbotta d-dumbbells 'il fuq u ftit 'il ġewwa.",
+    "Ieqaf ftit meta d-dirgħajn ikunu dritti, mingħajr ma tħabbat id-dumbbells flimkien.",
+    "Niżżel bil-mod sakemm id-dumbbells ikunu bejn l-għoli ta' widnejk u dak tal-ispallejn."
+   ],
+   "good": "Isfel id-dumbbells ikunu bejn l-għoli ta' widnejk u dak tal-ispallejn, u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Uża l-irkopptejn biex tgħin id-dumbbells jitilgħu fil-pożizzjoni tal-bidu.",
+   "easier": "Uża driegħ wieħed kull darba jew magna.",
+   "harder": "Stenna sekonda 1 isfel."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Mil 'il quddiem mill-ġenbejn sakemm il-parti ta' fuq ta' ġismek tkun kważi livell mal-art, jew serraħ sidrek fuq bank inklinat.",
+    "Żomm dumbbells ħfief bil-pali jħarsu lejn xulxin.",
+    "Itwi l-minkbejn ftit u żomm dak l-angolu."
+   ],
+   "steps": [
+    "Iftaħ id-dirgħajn lejn il-ġnub fil-livell tal-ispallejn.",
+    "Żomm idejk f'linja ma' widnejk; tiġbidx lejn il-ġenbejn.",
+    "Ieqaf ftit u niżżel bil-mod."
+   ],
+   "good": "Id-dirgħajn ikunu livell ma' ġismek.",
+   "safety": "Jekk jgħejja d-dahar t'isfel, uża l-verżjoni bil-bank.",
+   "easier": "Serraħ sidrek fuq bank issettjat għal 45 grad.",
+   "harder": "Żomm 2 sekondi fuq."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Poġġi bilqiegħda fuq bank b'dahar wieqaf.",
+    "Żomm id-dumbbells fl-għoli tal-geddum bil-pali jħarsu lejk.",
+    "Issikka ż-żaqq u agħfas dahrek mal-kuxxin."
+   ],
+   "steps": [
+    "Iftaħ il-minkbejn lejn il-ġnub u dawwar il-pali 'l quddiem.",
+    "Hekk kif tispiċċa ddur, imbotta 'l fuq.",
+    "Niżżel bl-istess mod waqt li ddawwar lura."
+   ],
+   "good": "Isfel il-pali jħarsu lejk u fuq iħarsu 'l quddiem.",
+   "safety": "Jekk juġgħuk l-ispallejn, agħmel il-press bid-dumbbells mingħajr ma ddawwar.",
+   "easier": "Uża inqas piż.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Issettja t-taljola fl-għoli ta' għajnejk u waħħal ħabel.",
+    "Żomm it-truf tal-ħabel bis-swaba' l-kbar iħarsu lejk.",
+    "Ħu pass jew tnejn lura u oqgħod dritt."
+   ],
+   "steps": [
+    "Iġbed il-ħabel lejn wiċċek bil-minkbejn għoljin u miftuħin.",
+    "Fl-aħħar, ifred idejk ħdejn widnejk u dawwar is-swaba' l-kbar lura.",
+    "Ieqaf 1-2 sekondi u erħi bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Idejk ikunu ħdejn widnejk u l-minkbejn fl-għoli tal-ispallejn.",
+   "safety": "Dan mhuwiex eżerċizzju b'piż tqil; il-mira hija l-kontroll.",
+   "easier": "Uża resistance band.",
+   "harder": "Żomm 3 sekondi fl-aħħar."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Żomm il-bar usa' mill-ispallejn.",
+    "Oqgħod dritt bl-ispallejn lura.",
+    "Jekk qatt kellek problemi fl-ispalla, aqbeż dan l-eżerċizzju u agħmel lateral raises."
+   ],
+   "steps": [
+    "Iftaħ il-minkbejn lejn il-ġnub u għolli l-bar viċin ġismek.",
+    "Ieqaf qabel jew meta l-minkbejn jilħqu l-għoli tal-ispallejn.",
+    "Niżżel bil-mod."
+   ],
+   "good": "Il-bar ikun f'nofs sidrek u l-minkbejn ma jkunux ogħla mill-ispallejn.",
+   "safety": "Dan il-moviment jista' jagħfas l-ispalla, u l-esperti ma jaqblux dwaru. Tagħmlux jekk juġgħuk l-ispallejn.",
+   "easier": "Uża dumbbells jew agħmel lateral raises minfloku.",
+   "harder": "Agħmel iktar ripetizzjonijiet minflok iżżid il-piż."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Żomm il-bar fil-wisa' tal-ispallejn, il-pali 'l fuq.",
+    "Żomm il-minkbejn ħdejn ġismek.",
+    "Issikka ż-żaqq u l-warrani."
+   ],
+   "steps": [
+    "Żomm il-minkbejn weqfin u itwi d-dirgħajn biex tgħolli l-bar quddiem l-ispallejn.",
+    "Agħfas ftit fuq.",
+    "Niżżel f'2-3 sekondi sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq id-dirgħajn t'isfel ikunu kważi vertikali.",
+   "safety": "Jekk juġgħuk il-polzijiet, uża bar EZ.",
+   "easier": "Uża dumbbells jew cable.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Irranġa s-sit biex taħt l-abt iserraħ fuq it-tarf ta' fuq tal-kuxxin.",
+    "Poġġi l-parti ta' fuq tad-dirgħajn għalkollox fuq il-kuxxin.",
+    "Żomm il-bar fil-wisa' tal-ispallejn."
+   ],
+   "steps": [
+    "Itwi d-dirgħajn u għolli l-piż lejn l-ispallejn.",
+    "Agħfas ftit fuq.",
+    "Niżżel fi 3 sekondi sakemm id-dirgħajn ikunu kważi dritti. Tħallix il-piż jaqa' isfel nett."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti, iżda xorta tikkontrolla l-piż.",
+   "safety": "It-tagħbija fuq it-tendni tal-biċeps tkun l-ikbar isfel, u f'każijiet rari ġew irrappurtati tiċrit tat-tendni. Żid il-piż ftit ftit.",
+   "easier": "Uża l-magna jew dumbbell wieħed kull darba.",
+   "harder": "Stenna sekonda 1 isfel bil-kontroll."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Irranġa s-sit biex il-minkbejn ikunu f'linja mal-punt li ddur fuqu l-magna.",
+    "Poġġi l-parti ta' fuq tad-dirgħajn fuq il-kuxxin.",
+    "Ħu l-manki bil-pali 'l fuq."
+   ],
+   "steps": [
+    "Itwi d-dirgħajn u iġbed il-manki lejn l-ispallejn.",
+    "Agħfas għal sekonda 1.",
+    "Erħi f'2-3 sekondi sakemm id-dirgħajn ikunu dritti. Tħallix il-piżijiet jaħbtu."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq mitwijin għalkollox.",
+   "safety": "Ieqaf jekk tħoss uġigħ qawwi fuq quddiem tal-minkeb.",
+   "easier": "Uża inqas piż.",
+   "harder": "Uża driegħ wieħed kull darba."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Issettja t-taljola isfel nett u waħħal manku wieħed.",
+    "Oqgħod b'dahrek lejn il-cable u ħu pass 'il quddiem.",
+    "Ħalli d-driegħ jinġibed wara ġismek, is-sider iħares 'il quddiem."
+   ],
+   "steps": [
+    "Żomm il-minkeb lura u iġbed il-manku lejn l-ispalla.",
+    "Agħfas ftit.",
+    "Erħi bil-mod sakemm id-driegħ ikun dritt għalkollox warajk."
+   ],
+   "good": "Isfel id-driegħ ikun dritt wara ġismek.",
+   "safety": "Jekk tuġgħek in-naħa ta' quddiem tal-ispalla, oqgħod eqreb lejn il-cable.",
+   "easier": "Agħmel cable curl normali.",
+   "harder": "Żomm il-ġbid għal 1-2 sekondi isfel."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Issettja l-bank għal 45-60 grad u serraħ sidrek fuqu.",
+    "Ħalli d-dirgħajn jiddendlu dritt 'l isfel.",
+    "Agħfas is-swaba' ta' saqajk sew mal-art."
+   ],
+   "steps": [
+    "Itwi d-dirgħajn u għolli l-piż mingħajr ma ċċaqlaq xejn il-parti ta' fuq tad-dirgħajn.",
+    "Agħfas għal sekonda 1 fuq.",
+    "Niżżel bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Isfel id-dirgħajn jiddendlu dritti u fuq ikunu mitwijin għalkollox.",
+   "easier": "Uża dumbbells eħfef.",
+   "harder": "Żomm 2 sekondi fuq."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Issettja t-taljola 'l fuq minn rasek u waħħal bar jew ħabel.",
+    "Oqgħod viċin il-magna u mil ftit 'il quddiem.",
+    "Żomm il-minkbejn fissi ħdejn ġismek."
+   ],
+   "steps": [
+    "Agħfas il-bar 'l isfel sal-koxox billi ċċaqlaq biss id-dirgħajn t'isfel.",
+    "Meta d-dirgħajn ikunu dritti, agħfas sekonda 1 mingħajr ma tiddritta l-minkbejn b'mod għal għarrieda.",
+    "Ħallih jitla' bil-mod sakemm id-dirgħajn t'isfel ikunu fl-għoli tas-sider."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq idejk ikunu fl-għoli tas-sider.",
+   "safety": "Jekk juġgħuk il-minkbejn, uża ħabel u inqas piż.",
+   "easier": "Uża resistance band.",
+   "harder": "Ifred it-truf tal-ħabel isfel."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Żomm dumbbell wieħed biż-żewġ idejn taħt il-pjanċa ta' fuq tiegħu.",
+    "Għollih 'il fuq minn rasek u poġġi sieq waħda ftit 'il quddiem.",
+    "Niżżel il-kustilji u ħalli l-minkbejn iħarsu 'l quddiem."
+   ],
+   "steps": [
+    "Żomm il-parti ta' fuq tad-dirgħajn wieqfa u niżżel id-dumbbell wara rasek.",
+    "Ieqaf meta l-minkbejn ikunu f'madwar 90 grad jew tħoss ġbid komdu.",
+    "Iddritta d-dirgħajn 'il fuq."
+   ],
+   "good": "Isfel id-dumbbell ikun wara għonqok u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Iċċekkja li d-dumbbell ikun imsakkar sew. Jekk juġgħuk l-ispallejn bid-dirgħajn 'il fuq minn rasek, agħmel il-pushdown minfloku.",
+   "easier": "Uża driegħ wieħed b'piż ħafif, jew cable.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Imtedd fuq bank b'saqajk mal-art.",
+    "Żomm bar EZ fil-wisa' tal-ispallejn jew ftit idjaq.",
+    "Iddritta d-dirgħajn u mejjel il-parti ta' fuq tagħhom ftit lejn rasek."
+   ],
+   "steps": [
+    "Żomm il-parti ta' fuq tad-dirgħajn wieqfa u itwi biss il-minkbejn.",
+    "Niżżel il-bar eżatt wara ġbinek.",
+    "Iddritta d-dirgħajn u żomm il-minkbejn 'il ġewwa."
+   ],
+   "good": "Isfel il-bar ikun eżatt wara ġbinek u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Il-piż ikun fuq wiċċek, allura ittrenja ma' sieħeb jew uża dumbbells. Jekk juġgħuk il-minkbejn, aqleb għall-pushdown.",
+   "easier": "Uża dumbbells jew imtedd mal-art.",
+   "harder": "Stenna sekonda 1 isfel."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Żomm il-bar fil-wisa' tal-ispallejn. Tressaqx idejk daqshekk viċin li jmissu lil xulxin.",
+    "Iġbed l-iskapuli lura u poġġi saqajk mal-art.",
+    "Ġib il-bar fuq l-ispallejn."
+   ],
+   "steps": [
+    "Niżżel il-bar lejn is-sider t'isfel bil-minkbejn viċin il-kustilji.",
+    "Ieqaf meta jmiss sidrek bil-ħlewwa.",
+    "Imbotta sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Il-bar imiss sidrek u fuq id-dirgħajn ikunu dritti.",
+   "safety": "Uża l-bars tas-sigurtà jew ittrenja ma' sieħeb. Jekk juġgħuk il-polzijiet, żomm il-bar ftit usa'.",
+   "easier": "Uża dumbbells jew magna.",
+   "harder": "Stenna sekonda 1 fuq sidrek."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Poġġi id waħda fuq bank jew fuq l-irkoppa u mil 'il quddiem mill-ġenbejn.",
+    "Żomm dahrek dritt.",
+    "Għolli l-parti ta' fuq tad-driegħ sakemm tkun livell ma' ġismek u itwi l-minkeb sa 90 grad."
+   ],
+   "steps": [
+    "Żomm il-parti ta' fuq tad-driegħ wieqfa u mexxi d-driegħ t'isfel lura.",
+    "Meta d-driegħ ikun dritt, agħfas sekonda 1.",
+    "Erġa' lura bil-mod sa 90 grad."
+   ],
+   "good": "Lura d-driegħ ikun dritt għalkollox.",
+   "easier": "Uża driegħ wieħed u piż ħafif.",
+   "harder": "Uża cable."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Żomm dumbbell wieħed wieqaf biż-żewġ idejn, viċin sidrek.",
+    "Poġġi saqajk bejn wieħed u ieħor fil-wisa' tal-ispallejn, bis-swaba' ftit 'il barra.",
+    "Il-minkbejn iħarsu 'l isfel, is-sider jibqa' 'l fuq, iż-żaqq issikkata."
+   ],
+   "steps": [
+    "Itwi l-ġenbejn u l-irkopptejn flimkien u inżel bilqiegħda bejn saqajk. L-irkopptejn isegwu d-direzzjoni tas-swaba' ta' saqajk.",
+    "Ħalli l-minkbejn jgħaddu bejn l-irkopptejn u żomm id-dumbbell ma' sidrek.",
+    "Imbotta l-art 'il bogħod b'saqajk kollha. Is-sider u l-ġenbejn jitilgħu flimkien."
+   ],
+   "good": "Il-koxox ikunu kważi livell mal-art, jew baxxi kemm tista' mingħajr ma tgħolli l-għarqbejn jew tgħawweġ id-dahar t'isfel.",
+   "safety": "Tħallix id-dumbbell jiġbdek 'il quddiem. Jekk jiġri dan, uża inqas piż.",
+   "easier": "Agħmel squat mingħajr piż jew sa kaxxa.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Issettja l-bar ftit iktar baxx mill-għoli tal-ispallejn u serrħu fuq id-dahar ta' fuq, mhux fuq l-għonq.",
+    "Agħfas l-iskapuli flimkien, żomm il-bar issikkat u mur lura b'2-3 passi żgħar.",
+    "Poġġi saqajk bejn wieħed u ieħor fil-wisa' tal-ispallejn, bis-swaba' ftit 'il barra."
+   ],
+   "steps": [
+    "Ħu nifs 'il ġewwa u ssikka ż-żona kollha taż-żaqq.",
+    "Itwi l-ġenbejn u l-irkopptejn flimkien u inżel bilqiegħda bejn saqajk. L-irkopptejn isegwu d-direzzjoni tas-swaba' ta' saqajk.",
+    "Imbotta l-art 'il bogħod b'saqajk kollha. Is-sider u l-ġenbejn jitilgħu flimkien."
+   ],
+   "good": "Il-koxox ikunu kważi livell mal-art, jew baxxi kemm tista' mingħajr ma tgħolli l-għarqbejn jew tgħawweġ id-dahar t'isfel.",
+   "safety": "Issettja l-bars tas-sigurtà fl-iktar punt baxx tiegħek. Huwa normali li l-irkopptejn jgħaddu ftit is-swaba' ta' saqajk; jekk iżżommhom lura bilfors, it-tagħbija tmur fuq il-ġenbejn u d-dahar t'isfel.",
+   "easier": "Agħmel goblet squat jew squat sa kaxxa.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Agħfas dahrek u l-ġenbejn għalkollox mal-kuxxin.",
+    "Poġġi saqajk f'nofs il-pjattaforma, bejn il-wisa' tal-ġenbejn u dak tal-ispallejn.",
+    "Żomm il-piż b'riġlejk qabel ma tiftaħ il-lock tas-sigurtà."
+   ],
+   "steps": [
+    "Itwi l-irkopptejn fid-direzzjoni tas-swaba' ta' saqajk u niżżel il-pjattaforma.",
+    "Ieqaf meta l-irkopptejn ikunu f'madwar 90 grad, jew eżatt qabel ma l-ġenbejn jogħlew mill-kuxxin.",
+    "Imbotta bl-għarqbejn u n-nofs ta' saqajk, u spiċċa mingħajr ma tillokkja l-irkopptejn għalkollox."
+   ],
+   "good": "Isfel l-irkopptejn ikunu f'madwar 90 grad bil-ġenbejn mal-kuxxin; fuq l-irkopptejn ikunu mitwijin ftit.",
+   "safety": "Qatt tiddritta l-irkopptejn b'mod għal għarrieda. Żomm il-manki tal-ġenb u tpoġġix idejk fuq l-irkopptejn.",
+   "easier": "Uża inqas piż u agħmel moviment iqsar.",
+   "harder": "Uża riġel wieħed kull darba."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Oqgħod dritt b'saqajk fil-wisa' tal-ġenbejn.",
+    "Żomm dumbbells mal-ġnub jew ibda mingħajr piż.",
+    "Issikka ż-żaqq u ħares 'il quddiem."
+   ],
+   "steps": [
+    "Ħu pass medju 'l quddiem.",
+    "Itwi ż-żewġ irkopptejn u niżżel l-irkoppa ta' wara sakemm tkun ftit ċentimetri 'l fuq mill-art.",
+    "Imbotta bis-sieq ta' quddiem kollha u qum bilwieqfa."
+   ],
+   "good": "Il-koxxa ta' quddiem tkun kważi livell mal-art u l-irkoppa ta' wara tieqaf qabel ma tmissha.",
+   "safety": "Jekk juġgħuk l-irkopptejn, pass lura ġeneralment ikun iktar komdu.",
+   "easier": "Ibqa' f'postok mingħajr passi, jew żomm ma' xi ħaġa.",
+   "harder": "Agħmel lunges bil-mixi jew uża iktar piż."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Oqgħod quddiem kaxxa jew bank sod, mhux ogħla mill-irkoppa.",
+    "Poġġi s-sieq kollha fuqu, bl-għarqub inkluż.",
+    "Issikka ż-żaqq u ħares 'il quddiem."
+   ],
+   "steps": [
+    "Imbotta bis-sieq li hemm fuq il-kaxxa u qum dritt.",
+    "Timbuttax bis-sieq li hemm mal-art; din issegwi biss.",
+    "Inżel bil-mod bl-istess sieq. Lesti naħa waħda jew ibdel ir-riġel."
+   ],
+   "good": "Fuq, l-irkoppa u l-ġenb ikunu dritti u toqgħod wieqaf għal mument.",
+   "safety": "Kun żgur li l-kaxxa ma tistax tiżloq jew taqleb.",
+   "easier": "Uża tarġa iktar baxxa, jew żomm ma' xi ħaġa.",
+   "harder": "Żomm dumbbells jew inżel fi 3 sekondi."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Agħfas dahrek mal-kuxxin u ġib l-irkopptejn f'linja mal-punt li ddur fuqu l-magna.",
+    "Issettja l-kuxxin t'isfel eżatt 'il fuq mill-għekiesi.",
+    "Żomm il-manki tal-ġenb."
+   ],
+   "steps": [
+    "Iddritta r-riġlejn.",
+    "Agħfas sekonda 1 fuq. Tagħtix bis-sieq biex tgħolli l-piż.",
+    "Niżżel bil-mod sakemm l-irkopptejn ikunu f'madwar 90 grad."
+   ],
+   "good": "Fuq ir-riġlejn ikunu dritti u isfel l-irkopptejn ikunu mitwijin mill-inqas 90 grad.",
+   "safety": "Wara operazzjoni fil-ligament krucjat jew b'uġigħ fl-irkoppa, staqsi lil professjonist qabel tagħmel dan.",
+   "easier": "Uża piż ħafif sa fejn ma tħossx uġigħ.",
+   "harder": "Uża riġel wieħed kull darba jew żomm 2 sekondi fuq."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Ġib l-irkopptejn f'linja mal-punt li ddur fuqu l-magna.",
+    "Issettja l-kuxxin ftit 'il fuq mill-għarqbejn, taħt il-pexxun.",
+    "Meta tkun mimdud, agħfas il-ġenbejn mal-kuxxin. Meta tkun bilqiegħda, issikka l-kuxxin fuq il-koxox."
+   ],
+   "steps": [
+    "Iġbed l-għarqbejn lejn il-warrani.",
+    "Meta l-irkopptejn ikunu mitwijin iktar minn 90 grad, agħfas sekonda 1.",
+    "Erħi bil-mod sakemm ir-riġlejn ikunu kważi dritti."
+   ],
+   "good": "L-irkopptejn jintwew iktar minn 90 grad u r-riġlejn jitwalu fit-triq lura.",
+   "safety": "Jekk jaqbdek bugħawwieġ fuq wara tal-koxox, uża inqas piż.",
+   "easier": "Uża inqas piż.",
+   "harder": "Uża riġel wieħed kull darba. Jekk il-gym tiegħek għandu ż-żewġ magni, dik bilqiegħda tibni l-muskolu iktar."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Żomm il-bar quddiem il-koxox fil-wisa' tal-ispallejn.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn, itwi l-irkopptejn ftit u żomm dak l-angolu.",
+    "Għolli sidrek u żomm l-ispallejn lura."
+   ],
+   "steps": [
+    "Imbotta l-ġenbejn lura bħallikieku trid tmiss il-ħajt ta' warajk.",
+    "Żerżaq il-bar 'l isfel viċin ir-riġlejn.",
+    "Ieqaf meta l-ġenbejn ma jkunux jistgħu jmorru iktar lura, imbagħad imbuttahom 'il quddiem u qum."
+   ],
+   "good": "Għall-biċċa l-kbira tan-nies il-bar jieqaf bejn eżatt taħt l-irkoppa u nofs il-qasba tas-sieq. Tiddeċiedi l-flessibbiltà tiegħek, mhux l-art.",
+   "safety": "Tgħawwiġx dahrek biex tinżel iktar. B'uġigħ fid-dahar, l-ewwel staqsi lil professjonist.",
+   "easier": "Uża dumbbells u agħmel moviment iqsar.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Żomm id-dumbbells quddiem il-koxox, il-pali jħarsu lejk.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn, itwi l-irkopptejn ftit u żomm dak l-angolu.",
+    "Għolli sidrek u żomm l-ispallejn lura."
+   ],
+   "steps": [
+    "Imbotta l-ġenbejn lura bħallikieku trid tmiss il-ħajt ta' warajk.",
+    "Ħalli d-dumbbells jiżżerżqu 'l isfel viċin ir-riġlejn.",
+    "Ieqaf meta l-ġenbejn ma jkunux jistgħu jmorru iktar lura, imbagħad imbuttahom 'il quddiem u qum."
+   ],
+   "good": "Għall-biċċa l-kbira tan-nies id-dumbbells jieqfu bejn eżatt taħt l-irkoppa u nofs il-qasba tas-sieq. Tiddeċiedi l-flessibbiltà tiegħek, mhux l-art.",
+   "safety": "Tgħawwiġx dahrek biex tinżel iktar. B'uġigħ fid-dahar, l-ewwel staqsi lil professjonist.",
+   "easier": "Uża inqas piż u agħmel moviment iqsar.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Poġġi saqajk miftuħin ħafna u dawwar is-swaba' 30-45 grad 'il barra.",
+    "Il-bar ikun fuq nofs saqajk. Żommu fil-wisa' tal-ispallejn, b'idejk bejn ir-riġlejn.",
+    "Imbotta l-irkopptejn lejn is-swaba' ta' saqajk, għolli sidrek u żomm l-ispallejn ftit quddiem il-bar."
+   ],
+   "steps": [
+    "Ħu nifs 'il ġewwa, issikka ż-żaqq u iġbed id-dirgħajn issikkati mal-bar.",
+    "Żomm l-irkopptejn 'il barra u imbotta l-art lejn il-ġnub b'saqajk.",
+    "Meta l-bar jgħaddi l-irkopptejn, ġib il-ġenbejn 'il quddiem u oqgħod dritt. Niżżel bil-kontroll."
+   ],
+   "good": "Fuq il-ġenbejn u l-irkopptejn jiddrittaw flimkien, mingħajr ma tmil lura.",
+   "safety": "Il-pjanċi tal-piż jistgħu jkunu viċin ħafna ta' saqajk, allura ċċekkja qabel terfa'. Jekk juġgħek l-irqiq bejn il-koxxa u ż-żaqq, oqgħod b'saqajk eqreb.",
+   "easier": "Agħmel sumo deadlift b'kettlebell.",
+   "harder": "Żid il-piż ftit ftit."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Serraħ it-tarf t'isfel tal-iskapuli fuq bank.",
+    "Poġġi l-bar b'kuxxin fit-tinja tal-ġenbejn.",
+    "Poġġi saqajk b'mod li l-qasab ta' riġlejk ikunu vertikali fuq nett."
+   ],
+   "steps": [
+    "Daħħal il-geddum ftit u żomm il-kustilji 'l isfel.",
+    "Imbotta bl-għarqbejn u għolli l-ġenbejn sakemm ikunu livell mal-ispallejn u l-irkopptejn.",
+    "Agħfas 1-2 sekondi u niżżel bil-mod."
+   ],
+   "good": "Fuq, il-parti ta' fuq ta' ġismek tkun livell mal-art u l-qasab ta' riġlejk ikunu vertikali.",
+   "safety": "Kun żgur li l-bank ma jistax jiżloq. Fuq, agħfas il-warrani minflok tgħawweġ dahrek.",
+   "easier": "Agħmel il-glute bridge mal-art.",
+   "harder": "Uża riġel wieħed jew żomm 3 sekondi fuq."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Issettja t-taljola isfel nett u waħħal iċ-ċinga tal-għaksa.",
+    "Ħares lejn il-magna, żomm magħha u mil ftit 'il quddiem.",
+    "Itwi ftit l-irkoppa tar-riġel li qiegħed fuqu u ssikka ż-żaqq."
+   ],
+   "steps": [
+    "Mexxi r-riġel lura u ftit 'il fuq mill-ġenb.",
+    "Mur biss sa fejn id-dahar t'isfel jibqa' wieqaf, imbagħad agħfas sekonda 1.",
+    "Erġa' lura bil-mod."
+   ],
+   "good": "Il-moviment jintemm qabel ma d-dahar t'isfel jitgħawweġ. Huwa moviment żgħir.",
+   "easier": "Agħmlu fuq idejk u l-irkopptejn mingħajr piż.",
+   "harder": "Żomm 2-3 sekondi fuq."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Poġġi n-naħa ta' barra tal-irkopptejn mal-kuxxini.",
+    "Oqgħod bilqiegħda dritt jew mil ftit 'il quddiem mill-ġenbejn.",
+    "Żomm il-manki u ssikka ż-żaqq."
+   ],
+   "steps": [
+    "Imbotta l-irkopptejn 'il barra sa fejn ikun komdu.",
+    "Agħfas għal sekonda 1.",
+    "Agħlaq bil-mod mingħajr ma tħalli l-piżijiet jaħbtu."
+   ],
+   "good": "L-iktar pożizzjoni wiesgħa li tista' tasal għaliha waqt li l-parti ta' fuq ta' ġismek tibqa' wieqfa.",
+   "safety": "Ieqaf jekk tħoss uġigħ qawwi fuq il-ġenb.",
+   "easier": "Uża resistance band.",
+   "harder": "Żomm il-pożizzjoni miftuħa għal 2-3 sekondi."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Oqgħod quddiem bank bejn wieħed u ieħor fl-għoli tal-irkoppa.",
+    "Poġġi n-naħa ta' fuq tas-sieq ta' wara fuq il-bank.",
+    "Ressaq is-sieq ta' quddiem biżżejjed 'il quddiem biex l-għarqub jibqa' mal-art isfel nett."
+   ],
+   "steps": [
+    "Żomm madwar 80 fil-mija tal-piż fuq is-sieq ta' quddiem.",
+    "Inżel dritt u ressaq l-irkoppa ta' wara viċin l-art.",
+    "Imbotta bis-sieq ta' quddiem kollha u qum bilwieqfa."
+   ],
+   "good": "Il-koxxa ta' quddiem tkun kważi livell mal-art.",
+   "safety": "L-ewwel sib il-bilanċ mingħajr piż.",
+   "easier": "Żomm is-sieq ta' wara mal-art.",
+   "harder": "Żid id-dumbbells. Biex tħaddem il-warrani iktar, mil ftit 'il quddiem mill-ġenbejn."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Poġġi n-nofs ta' quddiem ta' saqajk fuq tarġa u ħalli l-għarqbejn jiddendlu.",
+    "Żomm ma' xi ħaġa.",
+    "Żomm l-irkopptejn dritti iżda mhux illokkjati."
+   ],
+   "steps": [
+    "Niżżel l-għarqbejn sakemm tħoss il-ġbid u stenna sekonda 1.",
+    "Itla' kemm tista' fuq il-parti ta' quddiem tal-qiegħ ta' saqajk.",
+    "Agħfas sekonda 1 u inżel f'2-3 sekondi."
+   ],
+   "good": "Isfel l-għarqbejn ikunu iktar baxxi mit-tarġa, u fuq titla' għoli fuq il-ponot ta' saqajk.",
+   "safety": "B'uġigħ fit-tendni ta' Akille, tinżilx sal-aħħar.",
+   "easier": "Uża ż-żewġ saqajn fuq l-art ċatta.",
+   "harder": "Uża sieq waħda kull darba."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Poġġi n-nofs ta' quddiem ta' saqajk fuq il-pjattaforma.",
+    "Issettja l-kuxxin fuq il-koxox, eżatt 'il fuq mill-irkopptejn.",
+    "Iftaħ il-lock tas-sigurtà."
+   ],
+   "steps": [
+    "Niżżel l-għarqbejn kemm tista' u stenna sekonda 1.",
+    "Itla' kemm tista' u agħfas.",
+    "Erġa' lura bil-mod."
+   ],
+   "good": "Isfel tħoss ġbid sħiħ u fuq titla' sal-aħħar.",
+   "easier": "Uża inqas piż.",
+   "harder": "Stenna 2 sekondi isfel."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Irranġa l-kuxxini tal-ispallejn għat-tul tiegħek.",
+    "Poġġi n-nofs ta' quddiem ta' saqajk fuq il-pjattaforma.",
+    "Żomm l-irkopptejn dritti iżda mhux illokkjati u ssikka ż-żaqq."
+   ],
+   "steps": [
+    "Niżżel l-għarqbejn bil-mod sakemm tħoss il-ġbid u stenna sekonda 1.",
+    "Itla' kemm tista' fuq il-parti ta' quddiem tal-qiegħ ta' saqajk.",
+    "Agħfas sekonda 1 u niżżel bil-mod."
+   ],
+   "good": "Isfel l-għarqbejn ikunu iktar baxxi mill-pjattaforma, u fuq tilħaq l-ogħla punt tiegħek.",
+   "safety": "Tgħawwiġx id-dahar t'isfel taħt piż tqil.",
+   "easier": "Agħmlu fuq tarġa mingħajr piż.",
+   "harder": "Uża sieq waħda kull darba. Biex tibni l-pexxun, bilwieqfa jaħdem aħjar milli bilqiegħda."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Agħfas dahrek u l-ġenbejn mal-kuxxin u ġib l-ispallejn taħt il-kuxxini tal-ispallejn.",
+    "Poġġi saqajk fil-wisa' tal-ispallejn f'nofs il-pjattaforma, is-swaba' ftit 'il barra.",
+    "Iftaħ il-lock tas-sigurtà biss meta riġlejk ikunu qed iżommu l-piż."
+   ],
+   "steps": [
+    "Itwi l-irkopptejn fid-direzzjoni tas-swaba' ta' saqajk u inżel bil-mod.",
+    "Ieqaf meta l-koxox ikunu livell mal-pjattaforma, jew qabel ma l-għarqbejn jogħlew.",
+    "Imbotta b'saqajk kollha u tillokkjax l-irkopptejn għalkollox."
+   ],
+   "good": "Il-koxox ikunu livell mal-pjattaforma jew ftit iktar baxxi, u l-għarqbejn ikunu 'l isfel.",
+   "safety": "Jekk saqajk ikunu għoljin wisq fuq il-pjattaforma, isfel il-ġenbejn jogħlew mill-kuxxin u d-dahar t'isfel jieħu t-tagħbija.",
+   "easier": "Agħmel moviment qasir bi ftit piż.",
+   "harder": "Stenna 1-2 sekondi isfel."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Imtedd fuq dahrek bl-irkopptejn mitwijin.",
+    "Żomm pjanċa tal-piż fuq sidrek, jew 'il fuq minnu bid-dirgħajn dritti.",
+    "Ressaq id-dahar t'isfel lejn l-art."
+   ],
+   "steps": [
+    "Iġbed il-kustilji lejn il-ġenbejn u għolli l-iskapuli mill-art.",
+    "Agħfas għal sekonda 1.",
+    "Niżżel bil-mod mingħajr ma tirrilassa ż-żaqq."
+   ],
+   "good": "L-iskapuli jogħlew mill-art u d-dahar t'isfel jibqa' 'l isfel.",
+   "safety": "Jekk juġgħek għonqok, sostni rasek b'id waħda.",
+   "easier": "Agħmel crunches mingħajr piż.",
+   "harder": "Żomm 2 sekondi fuq."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Żomm il-bar fil-wisa' tal-ispallejn.",
+    "Iġbed l-ispallejn 'il bogħod minn widnejk u ieqaf titbandal.",
+    "Mejjel il-ġenbejn ftit taħt ġismek."
+   ],
+   "steps": [
+    "Għolli r-riġlejn jew l-irkopptejn quddiemek.",
+    "Fuq, itwi l-ġenbejn lejn sidrek. Din hija l-parti li tassew tħaddem iż-żaqq.",
+    "Niżżel bil-mod mingħajr ma titbandal."
+   ],
+   "good": "Il-koxox ikunu ogħla mil-livell orizzontali u l-ġenbejn jintwew 'il fuq.",
+   "safety": "Jekk juġgħuk l-ispallejn, uża captain's chair bis-sostenn għad-dirgħajn.",
+   "easier": "Itwi l-irkopptejn.",
+   "harder": "Żomm ir-riġlejn dritti."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Inżel fuq irkopptejk quddiem it-taljola u żomm il-ħabel fuq iż-żewġ naħat ta' rasek.",
+    "Żomm il-ġenbejn fissi 'l fuq mill-irkopptejn.",
+    "Ibda b'dahrek twil."
+   ],
+   "steps": [
+    "Itwi l-parti ta' fuq ta' ġismek bħallikieku qed tiġbed il-kustilji lejn il-ġenbejn.",
+    "Meta l-minkbejn jaslu viċin il-koxox, agħfas sekonda 1.",
+    "Itla' bil-mod mingħajr ma tirrilassa ż-żaqq."
+   ],
+   "good": "Il-minkbejn jaslu viċin nofs il-koxox u l-ġenbejn ma jiċċaqalqux.",
+   "safety": "B'uġigħ fid-dahar, uża piż ħafif u moviment qasir.",
+   "easier": "Agħmel crunches mal-art.",
+   "harder": "Żomm 2 sekondi isfel."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Imtedd fuq bank ċatt u żommu sew wara rasek.",
+    "Iġbed l-irkopptejn 'il ġewwa u għolli l-ġenbejn biex il-piż ikun fuq id-dahar ta' fuq, mhux fuq l-għonq.",
+    "Ifrex ir-riġlejn 'il fuq u żomm ġismek dritt."
+   ],
+   "steps": [
+    "Żomm il-linja dritta mill-ispallejn sas-saqajn u inżel bil-mod.",
+    "Ieqaf qabel ma d-dahar t'isfel jitgħawweġ.",
+    "Itla' fl-istess linja, jew iġbed l-irkopptejn 'il ġewwa biex tirritorna."
+   ],
+   "good": "L-iktar punt baxx fejn tista' żżomm il-linja dritta.",
+   "safety": "Tpoġġix piż fuq għonqok. Tagħmilx dan jekk għandek problemi fid-dahar jew fl-għonq.",
+   "easier": "Żomm l-irkopptejn miġbudin 'il ġewwa, jew agħmel biss in-niżla.",
+   "harder": "L-ewwel b'riġel wieħed dritt, imbagħad bit-tnejn."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Issettja l-bank f'angolu baxx u aqfel saqajk f'posthom.",
+    "Sallab id-dirgħajn fuq sidrek.",
+    "Issikka ż-żaqq u niżżel il-kustilji."
+   ],
+   "steps": [
+    "Għawweġ dahrek u inżel vertebra wara l-oħra.",
+    "Ieqaf meta l-iskapuli jmissu l-kuxxin.",
+    "Erġa' itla' billi titwi ż-żaqq."
+   ],
+   "good": "Isfel l-iskapuli jmissu l-kuxxin bil-ħlewwa u fuq il-parti ta' fuq ta' ġismek tkun kważi vertikali.",
+   "safety": "Jekk id-dahar t'isfel jitgħawweġ 'il ġewwa fin-niżla, jieħu hu t-tagħbija. B'uġigħ fid-dahar, agħmel crunches.",
+   "easier": "Agħmel crunches fuq l-art ċatta.",
+   "harder": "Żomm pjanċa tal-piż fuq sidrek."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Poġġi bilqiegħda mal-art bl-irkopptejn mitwijin.",
+    "Mil lura biss sa fejn dahrek jibqa' dritt.",
+    "Żomm il-piż quddiem sidrek biż-żewġ idejn. Għall-bidu żomm l-għarqbejn mal-art."
+   ],
+   "steps": [
+    "Dawwar l-ispallejn u s-sider lejn naħa waħda.",
+    "Ieqaf ftit meta l-piż ikun ħdejn il-ġenb.",
+    "Dur minn nofs għan-naħa l-oħra."
+   ],
+   "good": "Is-sider idur lejn il-ġenb, mhux id-dirgħajn biss.",
+   "safety": "Id-dawrien taħt it-tagħbija jista' jgħabbi żżejjed id-dahar t'isfel. Tagħmlux b'diska ħierġa.",
+   "easier": "Agħmlu mingħajr piż, saqajk mal-art.",
+   "harder": "Għolli saqajk."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Issettja l-kuxxin eżatt taħt it-tinja tal-ġenbejn, biex tkun tista' titwi liberament mill-ġenbejn.",
+    "Aqfel saqajk fuq il-pjattaforma.",
+    "Żomm pjanċa tal-piż fuq sidrek u dahrek dritt."
+   ],
+   "steps": [
+    "Żomm dahrek wieqaf u itwi 'l quddiem mill-ġenbejn.",
+    "Ieqaf meta tħoss il-ġbid fuq wara tal-koxox.",
+    "Agħfas il-warrani u itla' sakemm ġismek jagħmel linja waħda."
+   ],
+   "good": "Fuq, ir-ras, id-dahar u r-riġlejn ikunu f'linja waħda, mingħajr ma titgħawweġ lura.",
+   "safety": "Jekk il-kuxxin ikun għoli wisq, id-dahar t'isfel jagħmel ix-xogħol. B'uġigħ fid-dahar, ibda mingħajr piż.",
+   "easier": "Tużax piż u agħmel moviment iqsar.",
+   "harder": "Żomm 2 sekondi fuq."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Poġġi l-minkbejn taħt l-ispallejn.",
+    "Itlob lil xi ħadd ipoġġi l-pjanċa fuq id-dahar t'isfel, viċin il-ġenbejn.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn."
+   ],
+   "steps": [
+    "Agħfas il-warrani u niżżel il-kustilji.",
+    "Imbotta l-art 'il bogħod bil-minkbejn u żomm ġismek dritt.",
+    "Ieqaf meta t-teknika tiħżien, u l-ewwel ħalli lil xi ħadd ineħħi l-pjanċa."
+   ],
+   "good": "Aħdem bil-ħin, ibda b'20-30 sekonda. Is-sett jintemm meta titlef il-linja dritta.",
+   "safety": "Ieqaf mill-ewwel jekk jibda juġgħek dahrek.",
+   "easier": "Agħmel plank mingħajr piż jew fuq l-irkopptejn.",
+   "harder": "Żid il-piż ftit ftit minflok iżżid il-ħin."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Żomm il-bar fil-wisa' tal-ispallejn jew ftit usa'.",
+    "Oqgħod dritt u ħalli d-dirgħajn jiddendlu dritti.",
+    "Issikka ż-żaqq u żomm il-geddum livell."
+   ],
+   "steps": [
+    "Għolli l-ispallejn dritt 'il fuq lejn widnejk.",
+    "Agħfas 1-2 sekondi.",
+    "Niżżel bil-mod sakemm l-ispallejn ikunu 'l isfel għalkollox."
+   ],
+   "good": "Fuq l-ispallejn ikunu fl-ogħla punt u isfel miġbudin għalkollox.",
+   "safety": "Iddawwarx l-ispallejn f'ċirku; dan iżid biss il-frizzjoni fil-ġog.",
+   "easier": "Uża dumbbells.",
+   "harder": "Żomm 3 sekondi fuq."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Żomm id-dumbbells mal-ġnub bil-pali jħarsu lejn ġismek.",
+    "Oqgħod dritt u ħalli d-dirgħajn jiddendlu dritti.",
+    "Tista' tpoġġi sieq waħda ftit 'il quddiem."
+   ],
+   "steps": [
+    "Għolli l-ispallejn dritt 'il fuq.",
+    "Agħfas 1-2 sekondi.",
+    "Niżżel bil-mod sal-aħħar."
+   ],
+   "good": "Fuq l-ispallejn ikunu fl-ogħla punt u isfel irrilassati.",
+   "easier": "Uża inqas piż.",
+   "harder": "Uża piż ħafif u żomm id-dirgħajn madwar 30 grad lejn il-ġnub; dan jista' jħaddem iktar il-muskoli tad-dahar ta' fuq."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Issettja t-taljola isfel nett u waħħal bar dritt.",
+    "Ħu pass lura u oqgħod dritt.",
+    "Żomm il-bar fil-wisa' tal-ispallejn bid-dirgħajn dritti."
+   ],
+   "steps": [
+    "Għolli l-ispallejn 'il fuq. Jistgħu jmorru ftit lura, wara l-cable.",
+    "Agħfas 1-2 sekondi.",
+    "Niżżel bil-mod."
+   ],
+   "good": "Fuq l-ispallejn ikunu fl-ogħla punt u isfel miġbudin għalkollox.",
+   "easier": "Uża inqas piż.",
+   "harder": "Żomm 3 sekondi fuq."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Issettja l-bars tas-sigurtà biex il-bar ikun eżatt taħt l-irkopptejn.",
+    "Poġġi saqajk fil-wisa' tal-ġenbejn u żomm il-bar barra r-riġlejn.",
+    "Imbotta l-ġenbejn lura, iddritta dahrek u ssikka d-dirgħajn."
+   ],
+   "steps": [
+    "Ħu nifs 'il ġewwa u ssikka ż-żaqq.",
+    "Imbotta l-ġenbejn 'il quddiem u oqgħod dritt bil-bar viċin ir-riġlejn.",
+    "Imbotta l-ġenbejn lura u niżżel il-bar bil-kontroll. Tħabbtux mal-bars tas-sigurtà."
+   ],
+   "good": "Fuq il-ġenbejn ikunu dritti u toqgħod dritt.",
+   "safety": "L-iktar żball komuni huwa piż żejjed għax il-moviment huwa qasir. Jekk dahrek jitgħawweġ, uża inqas.",
+   "easier": "Agħmel ir-Romanian deadlift.",
+   "harder": "Issettja l-bar iktar baxx, ħdejn il-qasab ta' riġlejk."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Oqgħod f'nofs it-trap bar u żomm in-nofs tal-manki.",
+    "Żomm dahrek dritt u għolli l-bar b'riġlejk.",
+    "Oqgħod dritt u ħalli d-dirgħajn jiddendlu dritti."
+   ],
+   "steps": [
+    "Għolli l-ispallejn 'il fuq u ftit li xejn lura.",
+    "Agħfas 1-2 sekondi.",
+    "Niżżel bil-mod. Wara s-sett, poġġi l-bar mal-art billi tuża riġlejk."
+   ],
+   "good": "Fuq l-ispallejn ikunu fl-ogħla punt u isfel miġbudin għalkollox.",
+   "safety": "Għolli u poġġi l-bar b'dahrek dritt, bħad-deadlift.",
+   "easier": "Uża dumbbells.",
+   "harder": "Żomm 3 sekondi fuq."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Serraħ id-driegħ t'isfel fuq bank bil-polz barra mit-tarf.",
+    "Dawwar il-pala ta' idek 'il fuq.",
+    "Żomm id-dumbbell sew."
+   ],
+   "steps": [
+    "Ħalli l-polz jitgħawweġ bil-mod 'l isfel.",
+    "Stenna sekonda 1 isfel.",
+    "Itwi l-polz 'il fuq u agħfas."
+   ],
+   "good": "Isfel il-polz ikun miftuħ għalkollox u fuq mitwi.",
+   "safety": "Tħallix id-dumbbell jitgerbeb sal-ponot tas-swaba', għax dan jgħabbi żżejjed il-polz.",
+   "easier": "Uża inqas piż.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Serraħ id-driegħ t'isfel fuq bank jew fuq il-koxxa bil-polz barra mit-tarf.",
+    "Dawwar il-pala ta' idek 'l isfel.",
+    "Agħżel piż ħafif."
+   ],
+   "steps": [
+    "Ħalli l-polz jitgħawweġ bil-mod 'l isfel.",
+    "Ieqaf ftit isfel.",
+    "Għolli n-naħa ta' fuq ta' idek u agħfas ftit."
+   ],
+   "good": "Isfel il-polz ikun mitwi, u fuq idek tkun livell mad-driegħ t'isfel jew ftit ogħla.",
+   "safety": "Jekk għandek uġigħ ta' tennis elbow, l-ewwel staqsi lil professjonist.",
+   "easier": "Uża resistance band.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Żomm il-bar fil-wisa' tal-ispallejn, il-pali 'l isfel.",
+    "Żomm il-minkbejn fissi ħdejn ġismek.",
+    "Żomm il-polzijiet f'linja mad-dirgħajn t'isfel."
+   ],
+   "steps": [
+    "Żomm il-polzijiet dritti u itwi d-dirgħajn biex tgħolli l-bar quddiem l-ispallejn.",
+    "Ieqaf ftit.",
+    "Niżżel bil-mod sakemm id-dirgħajn ikunu dritti."
+   ],
+   "good": "Isfel id-dirgħajn ikunu dritti u fuq id-dirgħajn t'isfel ikunu kważi vertikali.",
+   "safety": "Jekk juġgħuk il-polzijiet, uża bar EZ.",
+   "easier": "Agħmel hammer curls.",
+   "harder": "Ħu 4 sekondi biex tniżżel il-piż."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Ħalli vojta t-triq li se timxi fiha.",
+    "Oqgħod bejn il-piżijiet, żomm dahrek dritt u għollihom b'riġlejk.",
+    "Żomm sidrek 'il fuq u l-ispallejn lura."
+   ],
+   "steps": [
+    "Issikka ż-żaqq u imxi b'passi qosra u ndaqs.",
+    "Tħallix il-piżijiet jitbandlu.",
+    "Ieqaf fid-distanza li għażilt, itwi l-irkopptejn u poġġi l-piżijiet mal-art."
+   ],
+   "good": "Imxi bid-distanza jew bil-ħin: 20-40 metru jew 20-40 sekonda.",
+   "safety": "Poġġi l-piżijiet mal-art meta tiħżien il-qagħda ta' ġismek. Tħallihomx jaqgħu fuq saqajk.",
+   "easier": "Uża inqas piż jew distanza iqsar.",
+   "harder": "Ġorr piż f'id waħda biss."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Poġġi żewġ pjanċi tal-piż flimkien bin-naħat lixxi jħarsu 'l barra.",
+    "Poġġi erbat iswaba' fuq naħa waħda u s-saba' l-kbir fuq l-oħra.",
+    "Żomm saqajk 'il bogħod minn taħt il-pjanċi."
+   ],
+   "steps": [
+    "Agħfas il-pjanċi sew bejn subgħajk, għollihom u żommhom maġenbek.",
+    "Oqgħod dritt bl-ispalla lura.",
+    "Poġġihom mal-art qabel ma l-qabda tibda tiżloq."
+   ],
+   "good": "Żomm bil-ħin: 15-30 sekonda.",
+   "safety": "Il-pjanċi jistgħu jaqgħu fuq saqajk, allura ilbes żraben magħluqin.",
+   "easier": "Uża pjanċa waħda eħxen.",
+   "harder": "Żomm iktar fit-tul jew uża iktar piż."
+  }
+ }
 }

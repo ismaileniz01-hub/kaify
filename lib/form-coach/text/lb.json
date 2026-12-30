@@ -683,5 +683,1661 @@
    "cue": "Wiel e méi liicht Gewiicht."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Knéi dech op eng Matt a setz d'Hänn e bësse méi breet wéi d'Schëlleren, Fanger no vir.",
+    "Géi mat den Hänn no vir, bis Kapp, Réck, Hëften a Knéien eng Linn bilden.",
+    "Span Bauch an Hënner un. D'Hëfte bleiwe gestreckt, net no hanne gedréckt."
+   ],
+   "steps": [
+    "Béi d'Ielebou a looss d'Broscht tëscht d'Hänn erof, d'Uewerärm ongeféier 45-60 Grad vum Kierper ewech.",
+    "Stopp, wann d'Broscht e puer Zentimeter vum Buedem ewech ass.",
+    "Dréck de Buedem ewech a komm mat Broscht an Hëften zesummen erop."
+   ],
+   "good": "D'Broscht kënnt ganz no un de Buedem an uewe sinn d'Äerm riicht.",
+   "safety": "Stäip dech op déi mëll Plaz just iwwer de Knéischeiwen, net op d'Knéischeiwen selwer.",
+   "easier": "Maach et am Stoen, mat den Hänn un enger Mauer oder op enger Aarbechtsplack.",
+   "harder": "Géi an 3-4 Sekonnen erof oder fänk mat e puer normale Liegestützen un."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Setz d'Hänn e bësse méi breet wéi d'Schëlleren, Fanger no vir.",
+    "Hal d'Féiss zesummen oder an Hëftbreet, op den Zéiwespëtzen.",
+    "Span Bauch an Hënner un, sou datt Kapp, Réck, Hëften a Fersen eng Linn bilden."
+   ],
+   "steps": [
+    "Béi d'Ielebou a looss d'Broscht tëscht d'Hänn erof, d'Uewerärm ongeféier 45-60 Grad vum Kierper ewech.",
+    "Stopp, wann d'Broscht e puer Zentimeter vum Buedem ewech ass.",
+    "Dréck de Buedem ewech a komm an engem Stéck erop, ouni d'Ielebou mat Schwong duerchzedrécken."
+   ],
+   "good": "D'Broscht kënnt ganz no un de Buedem an uewe sinn d'Äerm riicht.",
+   "safety": "Wann d'Ielebou riicht op d'Säite weisen, kënnt méi Belaaschtung op d'Schëlleren.",
+   "easier": "Setz d'Hänn op eng Bänk oder maach et op de Knéien.",
+   "harder": "Géi méi lues erof oder setz d'Féiss méi héich."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Setz d'Hänn ongeféier eng Handbreet méi wäit ewéi d'Schëlleren, Fanger no vir.",
+    "Hal d'Féiss zesummen oder an Hëftbreet, op den Zéiwespëtzen.",
+    "Span Bauch an Hënner un, sou datt Kapp, Réck, Hëften a Fersen eng Linn bilden."
+   ],
+   "steps": [
+    "Béi d'Ielebou a looss d'Broscht tëscht d'Hänn erof, d'Uewerärm ongeféier 45-60 Grad vum Kierper ewech.",
+    "Stopp, wann d'Broscht e puer Zentimeter vum Buedem ewech ass.",
+    "Dréck de Buedem ewech a komm an engem Stéck erop, ouni d'Ielebou mat Schwong duerchzedrécken."
+   ],
+   "good": "D'Broscht kënnt ganz no un de Buedem an uewe sinn d'Äerm riicht.",
+   "safety": "Wann d'Ielebou riicht op d'Säite weisen, kënnt méi Belaaschtung op d'Schëlleren.",
+   "easier": "Setz d'Hänn op eng Bänk oder maach et op de Knéien.",
+   "harder": "Géi méi lues erof oder setz d'Féiss méi héich."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Setz d'Hänn ënner d'Mëtt vun der Broscht, sou datt Daumen an Zeigefanger sech beréieren.",
+    "Hal de Kierper riicht vum Kapp bis bei d'Fersen.",
+    "Wann d'Handgelenker wéidinn, setz d'Hänn e puer Zentimeter auserneen."
+   ],
+   "steps": [
+    "Géi erof, d'Ielebou no um Kierper an no hanne gedréint.",
+    "Stopp, wann d'Broscht no bei den Hänn ass.",
+    "Dréck de Buedem ewech a streck d'Äerm."
+   ],
+   "good": "D'Broscht kënnt no un d'Hänn an uewe sinn d'Äerm riicht.",
+   "safety": "Wann Handgelenker oder Ielebou wéidinn, wiessel op Liegestützen mat den Hänn ënner de Schëlleren.",
+   "easier": "Maach et op de Knéien oder mat den Hänn op enger Bänk.",
+   "harder": "Hal déi ënnescht Positioun 1-2 Sekonnen."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Setz d'Féiss op eng stabil Fläch, déi net rutsche kann, fir d'éischt 20-40 cm héich.",
+    "Setz d'Hänn e bësse méi breet wéi d'Schëlleren.",
+    "Span Bauch an Hënner un an hal den Hals laang."
+   ],
+   "steps": [
+    "Géi erof, d'Uewerärm ongeféier 45 Grad vum Kierper ewech.",
+    "Stopp, wann d'Broscht no um Buedem ass. D'Broscht geet vir, net d'Gesiicht.",
+    "Hal de Kierper riicht an dréck dech erop."
+   ],
+   "good": "Ënnen ass d'Broscht no um Buedem an uewe sinn d'Äerm riicht.",
+   "safety": "Wat d'Féiss méi héich sinn, wat méi Belaaschtung op d'Schëllere kënnt. Hal op, wann dir dronke gëtt.",
+   "easier": "Maach Liegestützen um flaache Buedem.",
+   "harder": "Setz d'Féiss nach méi héich oder do e Rucksak mat Gewiicht un."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Setz d'Hänn ongeféier duebel sou breet wéi d'Schëlleren.",
+    "Dréi d'Fanger liicht no baussen.",
+    "Fänk mat de Féiss wäit auserneen un a bréng se méi no beieneen, wann däi Gläichgewiicht besser gëtt."
+   ],
+   "steps": [
+    "Verleeër däi Gewiicht op eng Hand a béi deen Ielebou, fir erofzegoen.",
+    "Hal deen aneren Aarm riicht; en ënnerstëtzt dech just.",
+    "Dréck dech zréck an d'Mëtt, da wiessel d'Säit."
+   ],
+   "good": "D'Broscht kënnt no un déi Hand, déi schafft, an deen aneren Aarm bleift riicht.",
+   "safety": "Fir d'Schëller ze schützen, hal den Uewerarm, dee schafft, manner wéi 80 Grad vum Kierper ewech.",
+   "easier": "Léier fir d'éischt breet Liegestützen gutt oder setz d'Hänn op eng Bänk.",
+   "harder": "Stäip dech mam riichten Aarm just op d'Fangerspëtzen."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lee dech op de Réck, d'Knéie gebéit, d'Féiss flaach um Buedem.",
+    "Bréng d'Hantele mat der Hëllef vun den Uewerschenkele bei d'Broscht.",
+    "Zéi d'Schëllerblieder no hannen an erof."
+   ],
+   "steps": [
+    "Dréck d'Hantelen iwwer der Broscht erop.",
+    "Looss se erof, d'Uewerärm ongeféier 45 Grad vum Kierper ewech.",
+    "Looss d'Récksäit vun den Uewerärm de Buedem liicht beréieren, waart eng hallef Sekonn an dréck nach eng Kéier."
+   ],
+   "good": "Ënne beréieren d'Uewerärm de Buedem an uewe sinn d'Äerm riicht.",
+   "safety": "Schlo net mat den Ielebou op de Buedem. Nom Saz bréng d'Hantele bei d'Broscht a roll dech op d'Säit, fir opzestoen.",
+   "easier": "Huel manner Gewiicht oder dréck mat engem Aarm no deem aneren.",
+   "harder": "Waart ënnen 2 Sekonnen."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Géi aus der Liegestütz-Positioun mat de Féiss Richtung Hänn an hief d'Hëften esou héich wéi s du kanns.",
+    "Setz d'Hänn e bësse méi breet wéi d'Schëlleren.",
+    "Verleeër däi Gewiicht op d'Hänn. Béi d'Knéien e bëssen, wann et hannen an de Been zitt."
+   ],
+   "steps": [
+    "Béi d'Ielebou a looss de Kapp op e Punkt liicht virun den Hänn erof.",
+    "Stopp, wann de Kapp no um Buedem ass.",
+    "Dréck de Buedem ewech a bréng d'Hëften zréck erop."
+   ],
+   "good": "De Kapp ass e puer Zentimeter vum Buedem ewech an d'Hëfte bleiwen déi ganzen Zäit héich.",
+   "safety": "Lee kee Gewiicht op den Hals. Vermeid Positioune mam Kapp no ënnen, wann s du e Glaukom oder onkontrolléierten héije Blutdrock hues.",
+   "easier": "Setz d'Hänn op eng Bänk oder d'Féiss méi wäit ewech.",
+   "harder": "Setz d'Féiss op e Stull."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lee dech op de Bauch, d'Fousssuelen un enger Mauer.",
+    "Setz d'Hänn niewent d'Schëlleren.",
+    "Looss fräi Plaz virun dir an op béide Säiten."
+   ],
+   "steps": [
+    "Dréck dech an d'Liegestütz-Positioun erop, da setz ee Fouss op d'Mauer.",
+    "Maach kleng Schrëtt: D'Féiss ginn erop, an d'Hänn ginn op d'Mauer zou.",
+    "Stopp do, wou s du de Réck nach riicht hale kanns, da komm mat deeselwechte klenge Schrëtt erof."
+   ],
+   "good": "Deen héchste Punkt, deen s du erreechs, ouni d'Kontroll ze verléieren.",
+   "safety": "Dëst ass eng Übung mam Kapp no ënnen. Maach se net, wann s du onkontrolléierten héije Blutdrock, e Glaukom, Schwindel oder Péng an der Schëller hues.",
+   "easier": "Stopp, wann de Kierper an engem Wénkel vu 45 Grad ass.",
+   "harder": "Komm méi no, bis d'Broscht 5-10 cm vun der Mauer ewech ass, an hal d'Positioun."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Setz d'Ënneräerm op de Buedem, d'Ielebou a Schëllerbreet.",
+    "Hief d'Hëften, sou datt de Kierper en ëmgedréinten V bild.",
+    "Entspaan den Hals."
+   ],
+   "steps": [
+    "Beweeg de Kierper no vir, bis d'Schëlleren iwwer d'Ielebou eraus sinn.",
+    "Stopp, wann de Kënn no bei den Hänn ass.",
+    "Dréck d'Ënneräerm an de Buedem a bréng d'Hëften no hannen an erop."
+   ],
+   "good": "Vir ginn d'Schëlleren iwwer d'Ielebou eraus; hannen ass de Kierper laang.",
+   "safety": "Wann d'Schëlleren wéidinn, géi manner wäit no vir.",
+   "easier": "Maach kuerz Rutschbeweegungen no vir an no hannen an der Plank op den Ënneräerm.",
+   "harder": "Bréng d'Féiss méi no un d'Hänn."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stéi riicht, d'Knéie liicht gebéit.",
+    "Hal d'Hantelen niewent den Uewerschenkelen, d'Ielebou liicht gebéit.",
+    "Span de Bauch un an hal d'Schëlleren ewech vun den Oueren."
+   ],
+   "steps": [
+    "Hief d'Äerm op d'Säiten, awer ongeféier 30 Grad virun de Kierper.",
+    "Féier mat den Ielebou; d'Hänn bleiwen op där selwechter Héicht oder liicht méi déif.",
+    "Stopp op Schëllerhéicht a looss lues erof."
+   ],
+   "good": "Uewe sinn d'Äerm ongeféier parallel zum Buedem.",
+   "safety": "Dréi d'Daumen uewen net Richtung Buedem. Wann et wéideet, stopp méi déif.",
+   "easier": "Schaff mat engem Aarm an hal dech mat där anerer Hand iergendwou un.",
+   "harder": "Waart uewen 1 Sekonn."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stéi riicht, d'Féiss an Hëftbreet.",
+    "Hal d'Hantele virun den Uewerschenkelen.",
+    "Span de Bauch un a béi d'Ielebou liicht."
+   ],
+   "steps": [
+    "Hief een Aarm no vir, wéi wann s du no der Mauer virun dir gräife géifs.",
+    "Stopp kuerz op Schëllerhéicht.",
+    "Looss lues erof, da wiessel den Aarm."
+   ],
+   "good": "Uewen ass den Aarm parallel zum Buedem.",
+   "safety": "Wann et an der Schëller klemmt, dréi d'Handfläch no bannen a stopp méi déif.",
+   "easier": "Béi den Ielebou e bësse méi oder huel manner Gewiicht.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "home.superman": {
+   "setup": [
+    "Lee dech op de Bauch, d'Äerm no vir gestreckt, d'Handfläche géinteneen.",
+    "Hal d'Stir no um Buedem an den Hals laang.",
+    "Span de Bauch liicht un."
+   ],
+   "steps": [
+    "Hief Äerm a Been zur selwechter Zäit e puer Zentimeter.",
+    "Dréck den Hënner zesummen an hal 1-3 Sekonnen.",
+    "Looss lues erof."
+   ],
+   "good": "Déi iewescht Broscht an d'Uewerschenkele ginn liicht vum Buedem ewech. D'Héicht ass net d'Zil.",
+   "safety": "Hal op, wann d'Réckwéi méi schlëmm gëtt. Lee dech an der Schwangerschaft net op de Bauch.",
+   "easier": "Hal d'Äerm un de Säiten oder hief een Aarm an dat anert Bee géigeniwwer.",
+   "harder": "Hal d'Äerm fir d'éischt op d'Säiten, méi spéit no vir gestreckt."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lee dech op de Bauch, d'Stir no um Buedem.",
+    "Streck d'Äerm no vir.",
+    "Zéi d'Schëllerblieder sanft no hannen an erof."
+   ],
+   "steps": [
+    "Hief d'Hänn e puer Zentimeter vum Buedem.",
+    "Hal d'Äerm riicht a maach e breede Bou, bis d'Hänn bei den Hëfte sinn.",
+    "Géi dee selwechte Wee zréck, ouni de Buedem ze beréieren."
+   ],
+   "good": "Op engem Enn sinn d'Hänn virum Kapp an op deem aneren niewent den Hëften.",
+   "safety": "Wann d'Schëller hänke bleift, maach de Bou méi kleng.",
+   "easier": "Lee d'Stir op en Handduch a beréier de Buedem no all hallwem Bou.",
+   "harder": "Hal an all Hand eng kleng Waasserfläsch."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kontrolléier, ob den Dierkader stabil an dréchen ass.",
+    "Hal béid Säite vum Kader op Broschthéicht a setz d'Féiss no bei en.",
+    "Lehn dech no hannen, bis d'Äerm riicht sinn, de Kierper an enger Linn."
+   ],
+   "steps": [
+    "Zéi fir d'éischt d'Schëllerblieder zesummen.",
+    "Zéi d'Ielebou no hannen a bréng d'Broscht bei de Kader.",
+    "Waart eng Sekonn, da lehn dech lues no hannen, bis d'Äerm riicht sinn."
+   ],
+   "good": "D'Broscht kënnt no un de Kader; hanne sinn d'Äerm riicht.",
+   "safety": "Benotz kee lockere Kader, keng Glasdier a kee rutschege Buedem.",
+   "easier": "Stéi méi riicht.",
+   "harder": "Setz d'Féiss no vir oder zéi mat engem Aarm."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Setz eng Staang op Taillenhéicht a kontrolléier, datt se sech net beweege kann.",
+    "Lee dech drënner a gräif e bësse méi breet wéi d'Schëlleren.",
+    "Setz d'Fersen op de Buedem, dréck den Hënner zesummen a maach de Kierper riicht."
+   ],
+   "steps": [
+    "Fänk un, andeems s du d'Schëllerblieder no hannen zitts.",
+    "Zéi déi ënnescht Broscht bei d'Staang, d'Uewerärm ongeféier 45 Grad vum Kierper ewech.",
+    "Stopp uewe kuerz, da géi erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "D'Broscht beréiert d'Staang oder kënnt ganz no drun.",
+   "safety": "Wann s du doheem en Dësch benotz, pass op, datt en net ëmfale kann.",
+   "easier": "Setz d'Staang méi héich oder béi d'Knéien.",
+   "harder": "Setz d'Féiss op eng Bänk."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lee dech op de Bauch, d'Äerm no vir gestreckt.",
+    "Zéi de Bauch liicht an.",
+    "Hal d'Stir no um Buedem."
+   ],
+   "steps": [
+    "Hief d'Broscht e puer Zentimeter.",
+    "Féier d'Äerm iwwer d'Säiten erof bei d'Hëften.",
+    "Béi d'Ielebou, hal d'Hänn no um Kierper a streck dech erëm no vir."
+   ],
+   "good": "Vir sinn d'Äerm ganz gestreckt an hannen erreeche se d'Hëften.",
+   "safety": "Wann Schëlleren oder Réck wéidinn, looss d'Broscht um Buedem.",
+   "easier": "Beweeg een Aarm no deem aneren.",
+   "harder": "Hal all Endpositioun 2 Sekonnen."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Setz d'Féiss ongeféier a Schëllerbreet, d'Zéiwe liicht no bausse gedréint.",
+    "Streck d'Äerm fir d'Gläichgewiicht no vir.",
+    "Span de Bauch un a kuck no vir."
+   ],
+   "steps": [
+    "Béi Hëften a Knéien zesummen a setz dech tëscht d'Féiss erof. D'Knéie weisen an d'Richtung vun den Zéiwen.",
+    "Géi sou déif, wéi d'Fersen um Buedem bleiwen an de Réck riicht bleift.",
+    "Dréck de Buedem mam ganze Fouss ewech. Broscht an Hëfte ginn zesummen erop."
+   ],
+   "good": "D'Uewerschenkele si bal parallel zum Buedem, oder sou déif, wéi s du kanns, ouni d'Fersen ze hiewen oder den ënneschte Réck ronn ze maachen.",
+   "safety": "Wann d'Knéie wéidinn, géi manner déif a beweeg dech méi lues.",
+   "easier": "Setz dech op e Stull a stéi erëm op.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Lehn de Réck un eng Mauer, d'Féiss ongeféier en hallwe Meter dovir.",
+    "Setz d'Féiss an Hëftbreet.",
+    "Hal Réck a Kapp un der Mauer."
+   ],
+   "steps": [
+    "Rutsch laanscht d'Mauer erof.",
+    "Stopp, wann d'Knéien ongeféier 90 Grad hunn, direkt iwwer de Knöchelen.",
+    "Hal d'Fersen um Buedem an d'Hänn ewech vun den Uewerschenkelen, an hal d'Positioun."
+   ],
+   "good": "D'Uewerschenkele si parallel zum Buedem. Fänk mat 20-30 Sekonnen un.",
+   "safety": "Den Otem unzehalen erhéicht de Blutdrock, also otem weider. Wann d'Knéie wéidinn, bleif méi héich.",
+   "easier": "Hal eng méi héich Positioun, d'Knéien op 110-120 Grad.",
+   "harder": "Hal méi laang oder lee e Gewiicht op d'Uewerschenkelen."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stéi mat de Féiss tëscht Hëft- a Schëllerbreet.",
+    "Do Schong un a wiel e Buedem, deen net rutscheg ass.",
+    "Hal d'Broscht uewen an de Bauch ugespaant."
+   ],
+   "steps": [
+    "Dréck d'Hëften no hannen a géi an eng hallef Kniebeug oder liicht méi déif.",
+    "Sprang, andeems s du Hëften, Knéien a Knöchelen zesumme strecks.",
+    "Land mëll op der Mëtt vun de Féiss, béi d'Knéien an dréck d'Hëften no hannen, fir d'Landung ofzefiederen."
+   ],
+   "good": "All Landung ass roueg an am Gläichgewiicht, béid Féiss beréieren de Buedem zesummen.",
+   "safety": "Hal de Saz op, wann d'Landunge méi schlecht ginn. Bei Péng am Knéi oder Knöchel oder an der Schwangerschaft maach Kniebeugen ouni Sprang.",
+   "easier": "Komm séier erop, ouni ze sprangen.",
+   "harder": "Sprang méi héich, awer nëmmen soulaang d'Landunge propper bleiwen."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stéi mat de Féiss an Hëftbreet.",
+    "Hal d'Broscht uewen an d'Hëften no vir geriicht.",
+    "Hal dech liicht iergendwou un, wann s du et brauchs."
+   ],
+   "steps": [
+    "Maach mat engem Fouss e Schrëtt no hannen a liicht iwwer Kräiz hannert dech, ouni d'Hëften ze dréien.",
+    "Hal dee gréissten Deel vum Gewiicht um viischte Fouss a géi riicht erof.",
+    "Dréck duerch déi viischt Fersen, fir zréckzekommen."
+   ],
+   "good": "De viischten Uewerschenkel ass bal parallel zum Buedem an dat hënnescht Knéi ass no drun.",
+   "safety": "Wann Knéi oder Hëft wéidinn, ass en normalen Ausfallschrëtt no hannen eng besser Wiel.",
+   "easier": "Kräiz manner a géi manner déif.",
+   "harder": "Hal Hantelen an den Hänn."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stéi mat de Féiss an Hëftbreet, d'Zéiwen no vir.",
+    "Hal d'Broscht uewen.",
+    "Looss op de Säite genuch Plaz."
+   ],
+   "steps": [
+    "Maach e breede Schrëtt op eng Säit.",
+    "Dréck d'Hëften no hannen a béi dat Knéi, dat anert Bee bleift riicht.",
+    "Dréck dech mam Fouss, mat deem s du de Schrëtt gemaach hues, zréck an d'Mëtt."
+   ],
+   "good": "D'Schinnbeen vum Been, dat schafft, ass bal vertikal a béid Fersen sinn um Buedem.",
+   "safety": "Wann et bannen um Uewerschenkel zitt, maach e méi klenge Schrëtt.",
+   "easier": "Géi manner déif oder hal dech un enger Stäip fest.",
+   "harder": "Hal e Gewiicht virun der Broscht."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lee dech op de Réck, d'Knéie gebéit.",
+    "Setz d'Féiss an Hëftbreet, d'Fersen no beim Hënner.",
+    "Span de Bauch liicht un a bréng den ënneschte Réck no un de Buedem."
+   ],
+   "steps": [
+    "Dréck duerch d'Fersen an hief d'Hëften.",
+    "Stopp, wann Schëlleren, Hëften a Knéien eng Linn bilden.",
+    "Dréck den Hënner 1-2 Sekonnen zesummen a looss lues erof."
+   ],
+   "good": "Schëlleren, Hëften a Knéie sinn an enger Linn. Méi héich ze goen belaascht just den ënneschte Réck.",
+   "safety": "Wann s du hannen an den Uewerschenkelen e Kramp kriss, bréng d'Fersen e bësse méi no un den Hënner.",
+   "easier": "Maach d'Beweegung méi kuerz.",
+   "harder": "Schaff mat engem Been oder lee e Gewiicht op d'Hëften."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Setz dech op de Rand vun enger stabiler Bänk, déi net rutsche kann, d'Hänn niewent den Hëften.",
+    "Béi d'Knéien, setz d'Féiss flaach op de Buedem a bréng d'Hëfte just virun d'Bänk.",
+    "Hal d'Schëlleren ewech vun den Oueren."
+   ],
+   "steps": [
+    "Béi d'Ielebou no hannen a looss de Réck no un der Bänk erof.",
+    "Stopp bei héchstens 90 Grad an den Ielebou, ier et an de Schëllere zitt.",
+    "Dréck mat den Hänn no ënnen a streck d'Äerm."
+   ],
+   "good": "D'Ielebou béie sech héchstens op 90 Grad. En Zéien an der Schëller ass d'Limitt.",
+   "safety": "Dës Übung bréngt d'Schëller un d'Enn vun hirer Beweeglechkeet. Maach se net, wann d'Schëller wéideet oder scho mol ausgekugelt war; Diamant-Liegestützen si méi sécher.",
+   "easier": "Maach Diamant-Liegestützen op de Knéien.",
+   "harder": "Géi net méi déif. Wiessel op Diamant-Liegestützen oder Dips um Barren."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Dréck e Stull géint eng Mauer, sou datt en net rutsche kann.",
+    "Setz d'Hänn op de Rand vum Sëtz, a Schëllerbreet.",
+    "Géi mat de Féiss no hannen a maach de Kierper riicht."
+   ],
+   "steps": [
+    "Géi erof, d'Ielebou no um Kierper.",
+    "Stopp, wann d'Broscht no beim Stull ass.",
+    "Dréck dech ewech a streck d'Äerm."
+   ],
+   "good": "D'Broscht ass ganz no um Sëtz.",
+   "safety": "Benotz kee Stull mat Rieder, kee Klappstull a kee ganz liichte Stull.",
+   "easier": "Benotz eng méi héich Fläch, zum Beispill eng Aarbechtsplack oder eng Mauer.",
+   "harder": "Benotz eng méi déif Fläch oder de Buedem."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stéi riicht an hal d'Hantelen un de Säiten.",
+    "Hal d'Ielebou nieft dem Kierper.",
+    "Hal d'Handgelenker riicht an de Bauch ugespaant."
+   ],
+   "steps": [
+    "Hal d'Ielebou roueg a béi d'Äerm, fir d'Hantelen ze hiewen, an dréi dobäi d'Handflächen no uewen.",
+    "Dréck kuerz zesummen, wann d'Ënneräerm bal vertikal sinn.",
+    "Looss lues erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe sinn d'Hantele virun de Schëlleren.",
+   "safety": "Wann d'Handgelenker wéidinn, hal d'Handfläche géinteneen.",
+   "easier": "Maach et am Sëtzen oder mat engem Aarm no deem aneren.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stéi riicht, d'Handfläche Richtung Kierper.",
+    "Hal d'Ielebou nieft dem Kierper.",
+    "Hal d'Schëlleren ënnen an hannen."
+   ],
+   "steps": [
+    "Hief d'Hantele virun d'Schëlleren, ouni d'Handflächen ze dréien.",
+    "Stopp kuerz.",
+    "Looss lues erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe sinn d'Hantele virun de Schëlleren.",
+   "easier": "Schaff mat engem Aarm no deem aneren.",
+   "harder": "Waart uewen 1 Sekonn."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lee dech op de Réck an dréck den ënneschte Réck an de Buedem.",
+    "Hief d'Knéien op 90 Grad.",
+    "Setz d'Fangerspëtzen niewent de Kapp, ouni drun ze zéien."
+   ],
+   "steps": [
+    "Bréng e Knéi bei d'Broscht, während dat anert Bee sech streckt.",
+    "Dréi den Uewerkierper a bréng déi géigeniwwer Schëller Richtung Knéi.",
+    "Waart 1 Sekonn a wiessel lues d'Säit."
+   ],
+   "good": "D'Schëllerblat geet vum Buedem ewech an dat anert Been ass riicht.",
+   "safety": "Wann den ënneschte Réck vum Buedem ewechgeet, streck d'Bee méi héich.",
+   "easier": "Tipp tëscht de Widderhuelunge mat den Zéiwen op de Buedem.",
+   "harder": "Streck d'Bee méi no um Buedem."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lee dech op de Réck, d'Äerm un de Säiten.",
+    "Dréck den ënneschte Réck an de Buedem.",
+    "Hal d'Been zesummen a béi d'Knéie liicht."
+   ],
+   "steps": [
+    "Hief d'Been, bis se riicht no uewe weisen.",
+    "Looss se lues erof, während den ënneschte Réck um Buedem bleift.",
+    "Stopp, ier den ënneschte Réck ufänkt sech ze hiewen, dann hief d'Been erëm."
+   ],
+   "good": "Deen déifste Punkt ass just ier den ënneschte Réck sech hieft. D'Been mussen de Buedem net beréieren.",
+   "safety": "Bei Réckwéi maach et mat gebéite Knéien.",
+   "easier": "Béi d'Knéien op 90 Grad oder schaff mat engem Been no deem aneren.",
+   "harder": "Géi méi déif a waart ënnen 1 Sekonn."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lee dech op de Réck an dréck den ënneschte Réck an de Buedem.",
+    "Lee d'Hänn un d'Säiten.",
+    "Hief béid Been 15-30 cm vum Buedem."
+   ],
+   "steps": [
+    "Hal d'Been riicht a maach kleng Kicks, ee Been no deem aneren.",
+    "Hal den ënneschte Réck bei all Kick um Buedem.",
+    "Wann en ufänkt sech ze hiewen, hief d'Been méi héich oder hal de Saz op."
+   ],
+   "good": "Schaff no Zäit oder no Zuel vu Kicks. De Saz ass eriwwer, wann den ënneschte Réck sech hieft.",
+   "safety": "Bei Réckwéi hal d'Been méi héich.",
+   "easier": "Béi d'Knéien oder hief d'Been op 45 Grad.",
+   "harder": "Hal d'Been méi no um Buedem."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Géi an d'Liegestütz-Positioun, d'Schëlleren iwwer den Handgelenker.",
+    "Span de Bauch un an hal d'Hëften op Schëllerhéicht.",
+    "Dréck de Buedem mat den Hänn ewech."
+   ],
+   "steps": [
+    "Zéi e Knéi Richtung Broscht.",
+    "Wiessel d'Been an zéi dat anert Knéi un.",
+    "Géi nëmme méi séier, soulaang d'Hëfte roueg bleiwen."
+   ],
+   "good": "D'Knéi kënnt ënner d'Broscht an d'Hëfte bleiwen op där selwechter Héicht.",
+   "safety": "Wann d'Handgelenker wéidinn, setz d'Hänn op eng Bänk.",
+   "easier": "Maach lues Schrëtt oder setz d'Hänn méi héich.",
+   "harder": "Zéi d'Knéi Richtung Ielebou op där anerer Säit."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Géi an d'Liegestütz-Positioun oder an d'Plank op den Ënneräerm.",
+    "Hal d'Schëlleren iwwer den Hänn oder den Ielebou.",
+    "Setz d'Féiss zesummen a span Bauch an Hënner un."
+   ],
+   "steps": [
+    "Sprang mat de Féiss auserneen, e bësse méi breet wéi d'Schëlleren.",
+    "Sprang mëll erëm zesummen.",
+    "Hal Hëften a Schëllere roueg."
+   ],
+   "good": "D'Féiss ginn op an zou, während d'Hëfte roueg bleiwen.",
+   "safety": "Fir de Schlag vum Sprangen ze vermeiden, setz d'Féiss een no deem aneren no baussen.",
+   "easier": "Maach Schrëtt no baussen an zréck, amplaz ze sprangen.",
+   "harder": "Maach et an der Plank op den Ënneräerm."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lee dech op d'Bänk, d'Aen ënner der Staang an d'Féiss fest um Buedem.",
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren, d'Daumen ronderëm. Ënne sollen d'Ënneräerm vertikal sinn.",
+    "Zéi d'Schëllerblieder no hannen an erof an hal d'Hëften op der Bänk."
+   ],
+   "steps": [
+    "Huel d'Staang aus dem Rack an hal se iwwer de Schëlleren.",
+    "Looss se op déi ënnescht Broscht erof, d'Uewerärm ongeféier 45-70 Grad vum Kierper ewech.",
+    "Beréier d'Broscht liicht an dréck erop a liicht no hannen, ouni opzepralen."
+   ],
+   "good": "D'Staang beréiert d'Broscht liicht an uewe sinn d'Äerm riicht.",
+   "safety": "Setz d'Sécherheetsstaangen op Broschthéicht oder trainéier mat engem Partner. Wann d'Schëllere wéidinn, gräif méi enk.",
+   "easier": "Benotz Hantelen oder d'Broschtpress-Maschinn.",
+   "harder": "Waart 1 Sekonn op der Broscht."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Setz dech op d'Enn vun enger flaacher Bänk, d'Hantelen op de Knéien.",
+    "Lee dech zréck an hëllef den Hantele mat de Knéien erop.",
+    "Zéi d'Schëllerblieder no hannen an erof an hal d'Hëften op der Bänk."
+   ],
+   "steps": [
+    "Dréck d'Hantelen iwwer der Broscht erop.",
+    "Looss se niewent d'Broscht erof, d'Uewerärm ongeféier 45 Grad vum Kierper ewech an d'Ënneräerm vertikal.",
+    "Stopp, wann s du eng Dehnung an der Broscht spiers, dann dréck."
+   ],
+   "good": "Ënne sinn d'Hantelen op Broschthéicht an uewe sinn d'Äerm riicht.",
+   "safety": "Nom Saz bréng d'Hantelen op d'Knéien a setz dech op. Looss se net op d'Säite falen.",
+   "easier": "Huel manner Gewiicht oder schaff mat engem Aarm no deem aneren.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Stell d'Bänk op 30-45 Grad.",
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren an dréck d'Schëllerblieder an d'Bänk.",
+    "Hal d'Féiss um Buedem an d'Hëften op der Bänk."
+   ],
+   "steps": [
+    "Bréng d'Staang iwwer déi iewescht Broscht.",
+    "Looss se bis just ënner d'Schlësselbeener erof, d'Ënneräerm vertikal.",
+    "Dréck se dee selwechte Wee erop."
+   ],
+   "good": "D'Staang beréiert déi iewescht Broscht oder kënnt ganz no.",
+   "safety": "Benotz Sécherheetsstaangen oder trainéier mat engem Partner.",
+   "easier": "Benotz Hantelen oder e méi klenge Bänkwénkel.",
+   "harder": "Waart ënnen 1 Sekonn."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Stell d'Bänk op 30-45 Grad.",
+    "Stell d'Hantelen op d'Knéien an hëllef hinne mat de Knéien erop, wann s du dech zréckleeës.",
+    "Zéi d'Schëllerblieder no hannen an erof."
+   ],
+   "steps": [
+    "Dréck d'Hantelen iwwer déi iewescht Broscht erop.",
+    "Looss se niewent d'Broscht erof, d'Uewerärm ongeféier 45 Grad vum Kierper ewech an d'Ënneräerm vertikal.",
+    "Stopp, wann s du eng Dehnung an der Broscht spiers, dann dréck."
+   ],
+   "good": "D'Hantele sinn op der Héicht vun der ieweschter Broscht an do spiers du eng Dehnung.",
+   "safety": "Nom Saz bréng d'Hantelen op d'Knéien a setz dech op. Looss se net op d'Säite falen.",
+   "easier": "Huel manner Gewiicht oder schaff mat engem Aarm no deem aneren.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Maach d'Been gutt ënner de Polstere fest.",
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren an zéi d'Schëllerblieder no hannen.",
+    "Huel d'Staang mat der Hëllef vun engem Partner aus dem Rack."
+   ],
+   "steps": [
+    "Looss d'Staang kontrolléiert op déi ënnescht Broscht erof.",
+    "Stopp, wann se d'Broscht liicht beréiert.",
+    "Dréck se erop, bis se iwwer de Schëlleren ass."
+   ],
+   "good": "D'Staang beréiert déi ënnescht Broscht.",
+   "safety": "Wann dir d'Staang fortrutscht, rullt se Richtung Hals, also maach dat ni ouni Partner. Vermeid Positioune mam Kapp no ënne bei héijem Blutdrock oder Glaukom.",
+   "easier": "Benotz Hantelen oder d'Broschtpress-Maschinn.",
+   "harder": "Looss d'Staang an 3-4 Sekonnen erof."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lee dech op de Réck, d'Féiss um Buedem, d'Schëllerblieder an d'Bänk gedréckt.",
+    "Hal liicht Hantelen iwwer der Broscht, d'Handfläche géinteneen.",
+    "Béi d'Ielebou liicht a behal dee Wénkel."
+   ],
+   "steps": [
+    "Maach d'Äerm an engem breede Bou op d'Säiten op.",
+    "Stopp, wann d'Hänn op Broschthéicht sinn.",
+    "Bréng se am selwechte Bou zréck, wéi wann s du e Bam an d'Äerm hëls."
+   ],
+   "good": "Ënne sinn d'Hänn op der Héicht vu Broscht oder Schëlleren. Géi net méi déif.",
+   "safety": "Huel hei ni vill Gewiicht. Wann s du an der Schëller eng staark Dehnung spiers, maach d'Beweegung méi kuerz.",
+   "easier": "Benotz d'Pec-Deck-Maschinn oder Kabelen.",
+   "harder": "Waart ënnen 1 Sekonn."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Stell d'Rollen op Schëllerhéicht oder liicht driwwer.",
+    "Maach e Schrëtt no vir, ee Fouss vir, a lehn dech liicht no vir.",
+    "Hal d'Broscht uewen an d'Ielebou liicht gebéit."
+   ],
+   "steps": [
+    "Bréng d'Hänn an engem breede Bou virun dir zesummen.",
+    "Dréck d'Broscht 1 Sekonn zesummen.",
+    "Maach lues op, bis d'Äerm op Schëllerhéicht sinn."
+   ],
+   "good": "Vir treffe sech d'Hänn; hanne sinn d'Äerm op Schëllerhéicht.",
+   "safety": "Wann d'Kabelen dech no hannen zéien, ass d'Gewiicht ze schwéier.",
+   "easier": "Huel manner Gewiicht oder setz dech.",
+   "harder": "Hal vir 2 Sekonnen."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Stell d'Rollen héich fir déi ënnescht Broscht, op Schëllerhéicht fir d'Mëtt vun der Broscht oder déif fir déi iewescht Broscht.",
+    "Stéi an der Mëtt, maach e Schrëtt no vir a lehn dech aus den Hëfte liicht no vir.",
+    "Hal d'Schëlleren ënnen an d'Ielebou liicht gebéit."
+   ],
+   "steps": [
+    "Bréng d'Hänn virum Kierper zesummen.",
+    "Wann et sech gutt ufillt, kräiz d'Handgelenker liicht an dréck d'Broscht zesummen.",
+    "Maach lues op, bis d'Äerm op der Héicht vum Kierper sinn."
+   ],
+   "good": "Vir treffe sech d'Hänn oder kräize sech liicht.",
+   "safety": "Wann et vir an der Schëller wéideet, kräiz d'Hänn net.",
+   "easier": "Schaff mat engem Aarm no deem aneren.",
+   "harder": "Hal déi gekräizt Positioun 2 Sekonnen."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Stell de Sëtz sou an, datt d'Grëffer op der Héicht vun der Broschtmëtt sinn.",
+    "Dréck Réck a Schëllerblieder géint de Polster a setz d'Féiss op de Buedem.",
+    "Hal d'Handgelenker an enger Linn mat den Ënneräerm."
+   ],
+   "steps": [
+    "Dréck d'Grëffer no vir.",
+    "Stopp kuerz, wann d'Äerm riicht sinn, ouni d'Ielebou mat Schwong duerchzedrécken.",
+    "Géi lues zréck, bis s du eng Dehnung an der Broscht spiers. Looss d'Gewiichter net knallen."
+   ],
+   "good": "Hanne sinn d'Grëffer no bei der Broscht; vir sinn d'Äerm riicht.",
+   "safety": "Wann d'Grëffer wäit hannert der Broscht ufänken, stell d'Startpositioun méi no vir.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Dréck mat engem Aarm oder géi a 4 Sekonnen zréck."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Stell de Sëtz sou an, datt d'Hänn tëscht Broscht- a Schëllerhéicht sinn.",
+    "Dréck de Réck géint de Polster.",
+    "Béi d'Ielebou liicht a behal dee Wénkel."
+   ],
+   "steps": [
+    "Bréng d'Äerm vun der Maschinn virun dir zesummen.",
+    "Dréck d'Broscht 1 Sekonn zesummen.",
+    "Maach lues op, bis s du eng agreabel Dehnung an der Broscht spiers."
+   ],
+   "good": "Vir treffe sech d'Grëffer; hanne ginn d'Äerm nëmme liicht hannert de Kierper.",
+   "safety": "Wiel eng Startpositioun, déi d'Schëlleren net no hannen zwéngt.",
+   "easier": "Maach manner wäit op.",
+   "harder": "Hal vir 2 Sekonnen."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stéi mat de Féiss an Hëftbreet, d'Staang iwwer der Mëtt vun de Féiss.",
+    "Béi dech an den Hëften a gräif d'Staang just baussent de Been.",
+    "Beréier d'Staang mat de Schinnbeener, hief d'Broscht a maach de Réck riicht. D'Schëllere si liicht virun der Staang."
+   ],
+   "steps": [
+    "Otem déif an, span de Bauch un a span d'Äerm géint d'Staang.",
+    "Dréck de Buedem mat de Féiss ewech. Broscht an Hëfte ginn zesummen erop an d'Staang bleift no un de Been.",
+    "Stéi um Enn riicht, dann dréck d'Hëften no hannen a looss d'Staang d'selwecht erof."
+   ],
+   "good": "Uewe stees du riicht, Hëften a Knéie gestreckt, ouni dech no hannen ze lehnen.",
+   "safety": "Hal de Saz op, wann de Réck ufänkt ronn ze ginn. Mat enger Diskushernie oder aktuellem Réckwéi géi fir d'éischt bei eng Fachpersoun. Wann s du d'Staang mat enger Handfläch no uewen an enger no ënnen häls, kann dat d'Bizepssehn vum Aarm mat der Handfläch no uewen iwwerlaaschten.",
+   "easier": "Lee d'Staang op Bléck oder benotz eng Trap Bar.",
+   "harder": "Huel a klenge Schrëtt méi Gewiicht."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren, d'Handflächen ewech vun dir.",
+    "Hänk mat riichten Äerm a span de Bauch un.",
+    "Zéi fir d'éischt d'Schëlleren erof, ewech vun den Oueren."
+   ],
+   "steps": [
+    "Zéi d'Ielebou erof Richtung Rëppen, fir dech eropzezéien.",
+    "Stopp kuerz, wann de Kënn d'Staang erreecht.",
+    "Géi 2-3 Sekonnen erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Uewen ass de Kënn op der Héicht vun der Staang an ënne sinn d'Äerm riicht.",
+   "safety": "Sprang net vun der Staang erof; benotz en Trëtt.",
+   "easier": "Benotz e Widderstandsband, eng Maschinn mat Ënnerstëtzung oder maach just de luese Wee erof.",
+   "harder": "Hänk e Gewiicht un d'Taille."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Wiel d'Hëllef un der Maschinn. Méi Gewiicht op der Maschinn heescht méi Hëllef.",
+    "Gräif d'Grëffer e bësse méi breet wéi d'Schëlleren a setz d'Knéien een no deem aneren op de Polster.",
+    "Hänk mat riichten Äerm a span de Bauch un."
+   ],
+   "steps": [
+    "Zéi d'Ielebou erof Richtung Rëppen, fir dech eropzezéien.",
+    "Stopp kuerz, wann de Kënn d'Staang erreecht.",
+    "Géi 2-3 Sekonnen erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Uewen ass de Kënn op der Héicht vun der Staang an ënne sinn d'Äerm riicht.",
+   "safety": "Géi mat engem Knéi no deem aneren erof an hal dech fest, bis de Fouss um Trëtt ass. De Polster sprengt erop.",
+   "easier": "Stell méi Hëllef an oder benotz e méi décke Widderstandsband.",
+   "harder": "Stell all Woch oder all zwou Wochen e bësse manner Hëllef an."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Stell de Polster sou an, datt en d'Uewerschenkele fest hält.",
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren.",
+    "Hal d'Broscht uewen a lehn dech héchstens 20-30 Grad no hannen."
+   ],
+   "steps": [
+    "Zéi fir d'éischt d'Schëlleren erof.",
+    "Zéi d'Ielebou erof a bei de Kierper a bréng d'Staang bei déi iewescht Broscht.",
+    "Stopp, wann d'Ielebou ufänken no hannen amplaz erof ze goen, da looss d'Staang lues eropgoen."
+   ],
+   "good": "D'Staang kënnt no un déi iewescht Broscht an uewe sinn d'Äerm riicht.",
+   "safety": "Zéi d'Staang net hannert den Hals. Dat huet kee bewisene Virdeel a belaascht Schëlleren an Hals.",
+   "easier": "Gräif méi enk oder sou, datt d'Handfläche géintenee weisen.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Gräif d'Staang e bësse méi breet wéi d'Schëlleren.",
+    "Béi d'Knéie liicht an dréck d'Hëften no hannen, bis den Uewerkierper tëscht 45 Grad a bal parallel zum Buedem ass.",
+    "Hal de Réck riicht a looss d'Äerm hänken."
+   ],
+   "steps": [
+    "Zéi d'Ielebou no hannen a bréng d'Staang Richtung Nuebel.",
+    "Dréck d'Schëllerblieder 1 Sekonn zesummen.",
+    "Looss d'Staang lues erof, ouni de Wénkel vum Uewerkierper z'änneren."
+   ],
+   "good": "D'Staang kënnt no un den Nuebel an ënne sinn d'Äerm riicht.",
+   "safety": "Wann den ënneschte Réck midd gëtt, fänkt den Uewerkierper un eropzegoen. Hal de Saz dann op.",
+   "easier": "Maach Ruderzich mat Broschtstäip oder Hantelruderzich mat engem Aarm.",
+   "harder": "Fänk all Widderhuelung mat der Staang um Buedem un."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Gräif eng breet Staang e bësse méi breet wéi d'Schëlleren.",
+    "Sëtz riicht, d'Knéie liicht gebéit.",
+    "Hief d'Broscht an zéi d'Schëlleren erof."
+   ],
+   "steps": [
+    "Zéi d'Ielebou no baussen an no hannen a bréng d'Staang bei déi ënnescht Broscht.",
+    "Dréck d'Schëllerblieder 1 Sekonn zesummen.",
+    "Looss lues no, bis d'Äerm riicht sinn, ouni de Réck ronn ze maachen."
+   ],
+   "good": "D'Ielebou sinn op der Héicht vum Kierper oder liicht dohannert.",
+   "easier": "Benotz eng Maschinn mat Broschtstäip.",
+   "harder": "Hal hannen 2 Sekonnen."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Setz d'Féiss op d'Plattform a béi d'Knéie liicht.",
+    "Huel de Grëff a sëtz riicht.",
+    "Hief d'Broscht a span de Bauch un."
+   ],
+   "steps": [
+    "Zéi fir d'éischt d'Schëllerblieder no hannen.",
+    "Zéi de Grëff bei den Nuebel, d'Ielebou no um Kierper.",
+    "Dréck 1 Sekonn zesummen a looss lues no, bis d'Äerm riicht sinn."
+   ],
+   "good": "D'Ielebou si liicht hannert dem Kierper; vir sinn d'Äerm riicht.",
+   "safety": "Maach de Réck net ronn, wann s du d'Gewiicht hëls oder ofsetz.",
+   "easier": "Maach Ruderzich mat Broschtstäip.",
+   "harder": "Géi a 4 Sekonnen zréck."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Stell de Polster sou an, datt den ieweschte Rand op der ieweschter Broscht ass.",
+    "Setz d'Féiss fest op a lehn d'Broscht géint de Polster.",
+    "Streck d'Äerm an huel d'Grëffer."
+   ],
+   "steps": [
+    "Zéi d'Ielebou no hannen a bréng d'Gewiicht Richtung Kierper.",
+    "Dréck d'Schëllerblieder 1 Sekonn zesummen.",
+    "Looss lues erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Uewe ginn d'Ielebou hannert de Kierper an ënne sinn d'Äerm riicht.",
+   "safety": "Ouni Broschtstäip hal de Réck riicht an hal op, wann e midd gëtt.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Hal uewen 2 Sekonnen."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Setz eng Hand op d'Bänk ënner d'Schëller an e Knéi ënner d'Hëft.",
+    "Maach de Réck riicht an hal den Hals laang.",
+    "Huel d'Hantel mat där anerer Hand a streck den Aarm."
+   ],
+   "steps": [
+    "Zéi den Ielebou no hanne Richtung Hëft.",
+    "Stopp kuerz um héchste Punkt, deen s du erreechs, ouni de Kierper ze dréien.",
+    "Looss lues erof, bis den Aarm riicht ass, ouni d'Schëller fale ze loossen."
+   ],
+   "good": "Uewe geet den Ielebou hannert de Kierper an ënnen ass den Aarm riicht.",
+   "safety": "Hief d'Hantel net mat ronnem Réck vum Buedem; béi d'Knéien.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Hal d'Dehnung ënnen 1 Sekonn."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Stell d'Roll uewen an a maach eng riicht Staang oder e Seel drun.",
+    "Maach een oder zwee Schrëtt no hannen, lehn dech aus den Hëften no vir a béi d'Knéie liicht.",
+    "Streck d'Äerm mat liicht gebéiten Ielebou a behal dee Wénkel."
+   ],
+   "steps": [
+    "Bréng d'Staang an engem breede Bou erof bei d'Uewerschenkelen.",
+    "Dréck d'Muskelen op de Säite vum Réck 1 Sekonn zesummen.",
+    "Looss se lues eropgoen, bis d'Äerm op Kapphéicht sinn."
+   ],
+   "good": "Ënne sinn d'Hänn bei den Uewerschenkelen an uewen op Ouerenhéicht.",
+   "easier": "Stéi méi riicht a maach eng méi kuerz Beweegung.",
+   "harder": "Hal d'Dehnung uewen 1 Sekonn."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Setz d'Staang am Rack op d'Héicht vun der ieweschter Broscht a gräif se e bësse méi breet wéi d'Schëlleren.",
+    "Lee d'Staang op déi iewescht Broscht, d'Ielebou liicht dovir.",
+    "Span Hënner a Bauch un."
+   ],
+   "steps": [
+    "Beweeg de Kapp liicht no hannen an dréck d'Staang riicht erop, no um Gesiicht.",
+    "Wann d'Staang laanscht d'Stir ass, bréng de Kapp tëscht d'Äerm.",
+    "Stopp uewe kuerz a looss d'Staang d'selwecht op déi iewescht Broscht erof."
+   ],
+   "good": "Uewe sinn d'Staang, d'Schëlleren, d'Hëften an d'Mëtt vun de Féiss an enger Linn.",
+   "safety": "Wann s du d'Äerm net iwwer de Kapp hiewe kanns, ouni en huele Réck ze maachen, fänk am Sëtzen oder mat Hantelen un.",
+   "easier": "Maach d'Schëllerpress mat Hantelen am Sëtzen.",
+   "harder": "Waart ënnen 1 Sekonn."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Stell d'Bänk op 75-85 Grad.",
+    "Dréck Hëften a Réck géint de Polster a setz d'Féiss op de Buedem.",
+    "Bréng d'Hantelen op Schëllerhéicht, d'Ielebou liicht virum Kierper."
+   ],
+   "steps": [
+    "Dréck d'Hantelen erop a liicht no bannen.",
+    "Stopp kuerz, wann d'Äerm riicht sinn, ouni d'Hantelen openeen ze schloen.",
+    "Looss lues erof, bis d'Hantelen tëscht Oueren- a Schëllerhéicht sinn."
+   ],
+   "good": "Ënne sinn d'Hantelen tëscht Oueren- a Schëllerhéicht an uewe sinn d'Äerm riicht.",
+   "safety": "Hëllef mat de Knéien, d'Hantelen an d'Startpositioun ze bréngen.",
+   "easier": "Schaff mat engem Aarm no deem aneren oder benotz eng Maschinn.",
+   "harder": "Waart ënnen 1 Sekonn."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Béi dech aus den Hëften no vir, bis den Uewerkierper bal parallel zum Buedem ass, oder lehn d'Broscht un eng schif Bänk.",
+    "Hal liicht Hantelen, d'Handfläche géinteneen.",
+    "Béi d'Ielebou liicht a behal dee Wénkel."
+   ],
+   "steps": [
+    "Maach d'Äerm op Schëllerhéicht op d'Säiten op.",
+    "Hal d'Hänn an enger Linn mat den Oueren; zéi net Richtung Hëften.",
+    "Stopp kuerz a looss lues erof."
+   ],
+   "good": "D'Äerm sinn op der Héicht vum Kierper.",
+   "safety": "Wann den ënneschte Réck midd gëtt, huel d'Versioun mat der Bänk.",
+   "easier": "Lehn d'Broscht un eng Bänk, déi op 45 Grad steet.",
+   "harder": "Hal uewen 2 Sekonnen."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Setz dech op eng Bänk mat riichtem Dossier.",
+    "Hal d'Hantelen op Kënnhéicht, d'Handfläche bei dech gedréint.",
+    "Span de Bauch un an dréck de Réck géint de Polster."
+   ],
+   "steps": [
+    "Maach d'Ielebou op d'Säiten op an dréi d'Handfläche no vir.",
+    "Dréck erop, während s du d'Dréiung fäerdeg méchs.",
+    "Looss d'selwecht erof an dréi dobäi zréck."
+   ],
+   "good": "Ënne weisen d'Handflächen op dech an uewen no vir.",
+   "safety": "Wann d'Schëllere wéidinn, maach d'Hantelpress ouni Dréiung.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Stell d'Roll op Aenhéicht a maach e Seel drun.",
+    "Hal d'Enner vum Seel, d'Daumen op dech gedréint.",
+    "Maach een oder zwee Schrëtt no hannen a stéi riicht."
+   ],
+   "steps": [
+    "Zéi d'Seel Richtung Gesiicht, d'Ielebou héich a breet.",
+    "Bréng um Enn d'Hänn niewent den Oueren auserneen an dréi d'Daumen no hannen.",
+    "Waart 1-2 Sekonnen a looss lues no, bis d'Äerm riicht sinn."
+   ],
+   "good": "D'Hänn sinn niewent den Oueren an d'Ielebou op Schëllerhéicht.",
+   "safety": "Dëst ass keng Übung fir vill Gewiicht; d'Zil ass Kontroll.",
+   "easier": "Benotz e Widderstandsband.",
+   "harder": "Hal um Enn 3 Sekonnen."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Gräif d'Staang méi breet wéi d'Schëlleren.",
+    "Stéi riicht, d'Schëlleren hannen.",
+    "Wann s du scho mol Problemer mat der Schëller has, looss dës Übung ewech an hief d'Äerm op d'Säiten."
+   ],
+   "steps": [
+    "Maach d'Ielebou op d'Säiten op an hief d'Staang no um Kierper.",
+    "Stopp, ier oder wann d'Ielebou Schëllerhéicht erreechen.",
+    "Looss lues erof."
+   ],
+   "good": "D'Staang ass op der Mëtt vun der Broscht an d'Ielebou sinn net méi héich wéi d'Schëlleren.",
+   "safety": "Dës Beweegung kann d'Schëller aklemmen, an d'Fachleit si sech net eens doriwwer. Maach se net, wann d'Schëllere wéidinn.",
+   "easier": "Benotz Hantelen oder hief amplaz d'Äerm op d'Säiten.",
+   "harder": "Maach méi Widderhuelungen, amplaz méi Gewiicht ze huelen."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Hal d'Staang a Schëllerbreet, d'Handfläche no uewen.",
+    "Hal d'Ielebou nieft dem Kierper.",
+    "Span Bauch an Hënner un."
+   ],
+   "steps": [
+    "Hal d'Ielebou roueg a béi d'Äerm, fir d'Staang virun d'Schëlleren ze hiewen.",
+    "Dréck uewe kuerz zesummen.",
+    "Looss an 2-3 Sekonnen erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe sinn d'Ënneräerm bal vertikal.",
+   "safety": "Wann d'Handgelenker wéidinn, benotz eng EZ-Staang.",
+   "easier": "Benotz Hantelen oder e Kabel.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Stell de Sëtz sou an, datt d'Aarmhielen um ieweschte Rand vum Polster leien.",
+    "Lee d'Uewerärm ganz op de Polster.",
+    "Hal d'Staang a Schëllerbreet."
+   ],
+   "steps": [
+    "Béi d'Äerm an hief d'Gewiicht Richtung Schëlleren.",
+    "Dréck uewe kuerz zesummen.",
+    "Looss an 3 Sekonnen erof, bis d'Äerm bal riicht sinn. Looss d'Gewiicht ënnen net falen."
+   ],
+   "good": "Ënne sinn d'Äerm riicht, mee du kontrolléiers d'Gewiicht nach ëmmer.",
+   "safety": "D'Belaaschtung op der Bizepssehn ass ënnen am gréissten, an a seelene Fäll goufe Sehnerëss gemellt. Huel a klenge Schrëtt méi Gewiicht.",
+   "easier": "Benotz d'Maschinn oder eng Hantel no där anerer.",
+   "harder": "Waart ënne kontrolléiert 1 Sekonn."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Stell de Sëtz sou an, datt d'Ielebou op enger Linn mam Dréipunkt vun der Maschinn sinn.",
+    "Lee d'Uewerärm op de Polster.",
+    "Huel d'Grëffer mat den Handflächen no uewen."
+   ],
+   "steps": [
+    "Béi d'Äerm an zéi d'Grëffer Richtung Schëlleren.",
+    "Dréck 1 Sekonn zesummen.",
+    "Looss an 2-3 Sekonnen no, bis d'Äerm riicht sinn. Looss d'Gewiichter net knallen."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe ganz gebéit.",
+   "safety": "Hal op, wann s du vir am Ielebou e staarke Péng spiers.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Schaff mat engem Aarm no deem aneren."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Stell d'Roll ënnen an a maach een eenzele Grëff drun.",
+    "Stell dech mam Réck zum Kabel a maach e Schrëtt no vir.",
+    "Looss den Aarm sech hannert dem Kierper strecken, d'Broscht no vir."
+   ],
+   "steps": [
+    "Hal den Ielebou hannen an zéi de Grëff Richtung Schëller.",
+    "Dréck kuerz zesummen.",
+    "Looss lues no, bis den Aarm hannert dir ganz riicht ass."
+   ],
+   "good": "Ënnen ass den Aarm riicht hannert dem Kierper.",
+   "safety": "Wann et vir an der Schëller wéideet, stéi méi no um Kabel.",
+   "easier": "Maach en normale Bizeps-Curl um Kabel.",
+   "harder": "Hal d'Dehnung ënnen 1-2 Sekonnen."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Stell d'Bänk op 45-60 Grad a lehn d'Broscht drun.",
+    "Looss d'Äerm riicht erofhänken.",
+    "Dréck d'Zéiwe fest an de Buedem."
+   ],
+   "steps": [
+    "Béi d'Äerm an hief d'Gewiicht, ouni d'Uewerärm iwwerhaapt ze beweegen.",
+    "Dréck uewen 1 Sekonn zesummen.",
+    "Looss lues erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Ënnen hänken d'Äerm riicht an uewe si se ganz gebéit.",
+   "easier": "Benotz méi liicht Hantelen.",
+   "harder": "Hal uewen 2 Sekonnen."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Stell d'Roll iwwer de Kapp a maach eng Staang oder e Seel drun.",
+    "Stéi no bei der Maschinn a lehn dech liicht no vir.",
+    "Hal d'Ielebou fest nieft dem Kierper."
+   ],
+   "steps": [
+    "Dréck d'Staang bis bei d'Uewerschenkelen erof a beweeg dobäi nëmmen d'Ënneräerm.",
+    "Wann d'Äerm riicht sinn, dréck 1 Sekonn zesummen, ouni d'Ielebou mat Schwong duerchzedrécken.",
+    "Looss se lues eropgoen, bis d'Ënneräerm op Broschthéicht sinn."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe sinn d'Hänn op Broschthéicht.",
+   "safety": "Wann d'Ielebou wéidinn, benotz e Seel a manner Gewiicht.",
+   "easier": "Benotz e Widderstandsband.",
+   "harder": "Zéi d'Enner vum Seel ënnen auserneen."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Hal eng Hantel mat béiden Hänn ënner der ieweschter Scheif.",
+    "Hief se iwwer de Kapp a setz ee Fouss liicht no vir.",
+    "Zéi d'Rëppen erof a looss d'Ielebou no vir weisen."
+   ],
+   "steps": [
+    "Hal d'Uewerärm roueg a looss d'Hantel hannert de Kapp erof.",
+    "Stopp, wann d'Ielebou ongeféier 90 Grad hunn oder s du eng agreabel Dehnung spiers.",
+    "Streck d'Äerm no uewen."
+   ],
+   "good": "Ënnen ass d'Hantel hannert dem Hals an uewe sinn d'Äerm riicht.",
+   "safety": "Kontrolléier, ob d'Hantel richteg zou ass. Wann d'Schëllere mat den Äerm iwwer dem Kapp wéidinn, dréck amplaz de Kabel no ënnen.",
+   "easier": "Schaff mat engem Aarm a wéineg Gewiicht oder mat engem Kabel.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lee dech op eng Bänk, d'Féiss um Buedem.",
+    "Hal eng EZ-Staang a Schëllerbreet oder liicht méi enk.",
+    "Streck d'Äerm a lehn d'Uewerärm liicht Richtung Kapp."
+   ],
+   "steps": [
+    "Hal d'Uewerärm roueg a béi nëmmen d'Ielebou.",
+    "Looss d'Staang bis just hannert d'Stir erof.",
+    "Streck d'Äerm a looss d'Ielebou net opgoen."
+   ],
+   "good": "Ënnen ass d'Staang just hannert der Stir an uewe sinn d'Äerm riicht.",
+   "safety": "D'Gewiicht ass iwwer dem Gesiicht, also trainéier mat engem Partner oder benotz Hantelen. Wann d'Ielebou wéidinn, wiessel op d'Drécken um Kabel.",
+   "easier": "Benotz Hantelen oder lee dech op de Buedem.",
+   "harder": "Waart ënnen 1 Sekonn."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Gräif d'Staang a Schëllerbreet. Bréng d'Hänn net sou no beieneen, datt se sech beréieren.",
+    "Zéi d'Schëllerblieder no hannen a setz d'Féiss op de Buedem.",
+    "Bréng d'Staang iwwer d'Schëlleren."
+   ],
+   "steps": [
+    "Looss d'Staang op déi ënnescht Broscht erof, d'Ielebou no bei de Rëppen.",
+    "Stopp, wann se d'Broscht liicht beréiert.",
+    "Dréck, bis d'Äerm riicht sinn."
+   ],
+   "good": "D'Staang beréiert d'Broscht an uewe sinn d'Äerm riicht.",
+   "safety": "Benotz Sécherheetsstaangen oder trainéier mat engem Partner. Wann d'Handgelenker wéidinn, gräif d'Staang liicht méi breet.",
+   "easier": "Benotz Hantelen oder eng Maschinn.",
+   "harder": "Waart 1 Sekonn op der Broscht."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Setz eng Hand op eng Bänk oder op d'Knéi a béi dech aus den Hëften no vir.",
+    "Hal de Réck riicht.",
+    "Hief den Uewerarm bis op d'Héicht vum Kierper a béi den Ielebou op 90 Grad."
+   ],
+   "steps": [
+    "Hal den Uewerarm roueg a beweeg den Ënneraarm no hannen.",
+    "Wann den Aarm riicht ass, dréck 1 Sekonn zesummen.",
+    "Géi lues zréck op 90 Grad."
+   ],
+   "good": "Hannen ass den Aarm ganz riicht.",
+   "easier": "Schaff mat engem Aarm a wéineg Gewiicht.",
+   "harder": "Benotz e Kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hal eng Hantel vertikal mat béiden Hänn, no un der Broscht.",
+    "Setz d'Féiss ongeféier a Schëllerbreet, d'Zéiwe liicht no bausse gedréint.",
+    "D'Ielebou weisen no ënnen, d'Broscht bleift uewen, de Bauch ass ugespaant."
+   ],
+   "steps": [
+    "Béi Hëften a Knéien zesummen a setz dech tëscht d'Féiss erof. D'Knéie weisen an d'Richtung vun den Zéiwen.",
+    "Looss d'Ielebou tëscht d'Knéie goen an hal d'Hantel un der Broscht.",
+    "Dréck de Buedem mam ganze Fouss ewech. Broscht an Hëfte ginn zesummen erop."
+   ],
+   "good": "D'Uewerschenkele si bal parallel zum Buedem, oder sou déif, wéi s du kanns, ouni d'Fersen ze hiewen oder den ënneschte Réck ronn ze maachen.",
+   "safety": "Looss dech net vun der Hantel no vir zéien. Wann dat geschitt, huel manner Gewiicht.",
+   "easier": "Maach Kniebeugen ouni Gewiicht oder bis op eng Këscht.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Setz d'Staang liicht méi déif wéi Schëllerhéicht a lee se op den ieweschte Réck, net op den Hals.",
+    "Dréck d'Schëllerblieder zesummen, hal d'Staang fest a géi mat 2-3 klenge Schrëtt no hannen.",
+    "Setz d'Féiss ongeféier a Schëllerbreet, d'Zéiwe liicht no bausse gedréint."
+   ],
+   "steps": [
+    "Otem an a span de ganze Bauchberäich un.",
+    "Béi Hëften a Knéien zesummen a setz dech tëscht d'Féiss erof. D'Knéie weisen an d'Richtung vun den Zéiwen.",
+    "Dréck de Buedem mam ganze Fouss ewech. Broscht an Hëfte ginn zesummen erop."
+   ],
+   "good": "D'Uewerschenkele si bal parallel zum Buedem, oder sou déif, wéi s du kanns, ouni d'Fersen ze hiewen oder den ënneschte Réck ronn ze maachen.",
+   "safety": "Setz d'Sécherheetsstaangen op däin déifste Punkt. Et ass normal, datt d'Knéie liicht iwwer d'Zéiwen erausginn; wann s du se mat Gewalt zréckhäls, kënnt d'Belaaschtung op d'Hëften an den ënneschte Réck.",
+   "easier": "Maach Goblet-Kniebeugen oder Kniebeuge bis op eng Këscht.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Dréck Réck an Hëfte ganz géint de Polster.",
+    "Setz d'Féiss an d'Mëtt vun der Plattform, tëscht Hëft- a Schëllerbreet.",
+    "Hal d'Gewiicht mat de Been, ier s du d'Sécherung opméchs."
+   ],
+   "steps": [
+    "Béi d'Knéien an d'Richtung vun den Zéiwen a looss d'Plattform erof.",
+    "Stopp, wann d'Knéien ongeféier 90 Grad hunn, oder just ier d'Hëfte vum Polster ewechginn.",
+    "Dréck duerch d'Fersen an d'Mëtt vun de Féiss, a spär d'Knéien um Enn net ganz."
+   ],
+   "good": "Ënnen hunn d'Knéien ongeféier 90 Grad an d'Hëfte sinn um Polster; uewe sinn d'Knéie liicht gebéit.",
+   "safety": "Dréck d'Knéien ni mat Schwong duerch. Hal d'Grëffer op der Säit a lee d'Hänn net op d'Knéien.",
+   "easier": "Huel manner Gewiicht a maach eng méi kuerz Beweegung.",
+   "harder": "Schaff mat engem Been no deem aneren."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stéi riicht, d'Féiss an Hëftbreet.",
+    "Hal Hantelen un de Säiten oder fänk ouni Gewiicht un.",
+    "Span de Bauch un a kuck no vir."
+   ],
+   "steps": [
+    "Maach e mëttelgrousse Schrëtt no vir.",
+    "Béi béid Knéien a looss dat hënnescht Knéi erof, bis et e puer Zentimeter vum Buedem ewech ass.",
+    "Dréck duerch de ganze viischte Fouss a stéi op."
+   ],
+   "good": "De viischten Uewerschenkel ass bal parallel zum Buedem an dat hënnescht Knéi stoppt, ier et de Buedem beréiert.",
+   "safety": "Wann d'Knéie wéidinn, ass e Schrëtt no hanne meeschtens méi agreabel.",
+   "easier": "Bleif op enger Plaz ouni Schrëtt oder hal dech iergendwou un.",
+   "harder": "Maach Ausfallschrëtt am Goen oder huel méi Gewiicht."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stell dech virun eng stabil Këscht oder Bänk, déi héchstens Knéihéicht huet.",
+    "Setz de ganze Fouss drop, och d'Fersen.",
+    "Span de Bauch un a kuck no vir."
+   ],
+   "steps": [
+    "Dréck duerch de Fouss op der Këscht a stéi ganz riicht op.",
+    "Stouss dech net mam Fouss um Buedem of; e geet nëmme mat.",
+    "Géi lues mam selwechte Fouss erof. Maach eng Säit fäerdeg oder wiessel d'Been."
+   ],
+   "good": "Uewe si Knéi an Hëft riicht an du stees ee Moment roueg.",
+   "safety": "Pass op, datt d'Këscht net rutschen oder ëmfale kann.",
+   "easier": "Huel e méi déiwen Trëtt oder hal dech iergendwou un.",
+   "harder": "Hal Hantelen oder géi an 3 Sekonnen erof."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Dréck de Réck géint de Polster a setz d'Knéien op eng Linn mam Dréipunkt vun der Maschinn.",
+    "Stell den ënneschte Polster just iwwer d'Knöchelen.",
+    "Hal d'Grëffer op der Säit."
+   ],
+   "steps": [
+    "Streck d'Been.",
+    "Dréck uewen 1 Sekonn zesummen. Kick d'Gewiicht net erop.",
+    "Looss lues erof, bis d'Knéien ongeféier 90 Grad hunn."
+   ],
+   "good": "Uewe sinn d'Been riicht an ënne sinn d'Knéien op mindestens 90 Grad gebéit.",
+   "safety": "No enger Kräizbandoperatioun oder bei Knéiwéi fro eng Fachpersoun, ier s du dëst méchs.",
+   "easier": "Benotz wéineg Gewiicht an engem Beräich ouni Péng.",
+   "harder": "Schaff mat engem Been no deem aneren oder hal uewen 2 Sekonnen."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Setz d'Knéien op eng Linn mam Dréipunkt vun der Maschinn.",
+    "Stell de Polster liicht iwwer d'Fersen, ënner d'Woden.",
+    "Am Leien dréck d'Hëften an de Polster. Am Sëtze maach de Polster iwwer den Uewerschenkele fest."
+   ],
+   "steps": [
+    "Zéi d'Fersen Richtung Hënner.",
+    "Wann d'Knéie méi wéi 90 Grad gebéit sinn, dréck 1 Sekonn zesummen.",
+    "Looss lues no, bis d'Been bal riicht sinn."
+   ],
+   "good": "D'Knéie béie sech méi wéi 90 Grad an d'Been ginn um Wee zréck laang.",
+   "safety": "Wann s du hannen an den Uewerschenkelen e Kramp kriss, huel manner Gewiicht.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Schaff mat engem Been no deem aneren. Wann däi Fitnessstudio béid Maschinnen huet, baut déi am Sëtzen de Muskel méi op."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Hal d'Staang virun den Uewerschenkelen a Schëllerbreet.",
+    "Setz d'Féiss an Hëftbreet, béi d'Knéie liicht a behal dee Wénkel.",
+    "Hief d'Broscht an hal d'Schëlleren hannen."
+   ],
+   "steps": [
+    "Dréck d'Hëften no hannen, wéi wann s du d'Mauer hannert dir beréiere wéilts.",
+    "Looss d'Staang no un de Been erofrutschen.",
+    "Stopp, wann d'Hëften net méi wäit no hanne ginn, dann dréck se no vir a stéi op."
+   ],
+   "good": "Bei de meeschte Leit hält d'Staang tëscht just ënner dem Knéi an der Mëtt vum Schinnbeen un. Deng Beweeglechkeet entscheet, net de Buedem.",
+   "safety": "Maach de Réck net ronn, fir méi déif ze goen. Bei Réckwéi fro fir d'éischt eng Fachpersoun.",
+   "easier": "Benotz Hantelen a maach eng méi kuerz Beweegung.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hal d'Hantele virun den Uewerschenkelen, d'Handfläche bei dech gedréint.",
+    "Setz d'Féiss an Hëftbreet, béi d'Knéie liicht a behal dee Wénkel.",
+    "Hief d'Broscht an hal d'Schëlleren hannen."
+   ],
+   "steps": [
+    "Dréck d'Hëften no hannen, wéi wann s du d'Mauer hannert dir beréiere wéilts.",
+    "Looss d'Hantelen no un de Been erofrutschen.",
+    "Stopp, wann d'Hëften net méi wäit no hanne ginn, dann dréck se no vir a stéi op."
+   ],
+   "good": "Bei de meeschte Leit halen d'Hantelen tëscht just ënner dem Knéi an der Mëtt vum Schinnbeen un. Deng Beweeglechkeet entscheet, net de Buedem.",
+   "safety": "Maach de Réck net ronn, fir méi déif ze goen. Bei Réckwéi fro fir d'éischt eng Fachpersoun.",
+   "easier": "Huel manner Gewiicht a maach eng méi kuerz Beweegung.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Setz d'Féiss wäit auserneen an dréi d'Zéiwen 30-45 Grad no baussen.",
+    "D'Staang ass iwwer der Mëtt vun de Féiss. Hal se a Schëllerbreet, d'Hänn tëscht de Been.",
+    "Dréck d'Knéie Richtung Zéiwen, hief d'Broscht an hal d'Schëllere liicht virun der Staang."
+   ],
+   "steps": [
+    "Otem an, span de Bauch un a span d'Äerm géint d'Staang.",
+    "Hal d'Knéien no baussen an dréck de Buedem mat de Féiss auserneen.",
+    "Wann d'Staang laanscht d'Knéien ass, bréng d'Hëften no vir a stéi riicht. Looss kontrolléiert erof."
+   ],
+   "good": "Uewe strecke sech Hëften a Knéien zesummen, ouni dech no hannen ze lehnen.",
+   "safety": "D'Gewiichtsscheiwe kënne ganz no un den Zéiwe sinn, also kuck no, ier s du hiefs. Wann d'Leescht wéideet, stéi méi enk.",
+   "easier": "Maach de Sumo-Deadlift mat enger Kettlebell.",
+   "harder": "Huel a klenge Schrëtt méi Gewiicht."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Lee den ënneschte Rand vun de Schëllerblieder un eng Bänk.",
+    "Lee d'Staang mat engem Polster an d'Falt vun den Hëften.",
+    "Setz d'Féiss sou, datt d'Schinnbeener uewe vertikal sinn."
+   ],
+   "steps": [
+    "Zéi de Kënn liicht an an hal d'Rëppen ënnen.",
+    "Dréck duerch d'Fersen an hief d'Hëften, bis se op der Héicht vu Schëlleren a Knéie sinn.",
+    "Dréck 1-2 Sekonnen zesummen a looss lues erof."
+   ],
+   "good": "Uewen ass den Uewerkierper parallel zum Buedem an d'Schinnbeener si vertikal.",
+   "safety": "Pass op, datt d'Bänk net rutsche kann. Dréck uewen den Hënner zesummen, amplaz en huele Réck ze maachen.",
+   "easier": "Maach d'Hënnerbréck um Buedem.",
+   "harder": "Schaff mat engem Been oder hal uewen 3 Sekonnen."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Stell d'Roll ënnen an a maach d'Bändchen un de Knöchel.",
+    "Stell dech mam Gesiicht zur Maschinn, hal dech fest a lehn dech liicht no vir.",
+    "Béi d'Knéi vum Been, op deem s du stees, liicht a span de Bauch un."
+   ],
+   "steps": [
+    "Beweeg d'Been aus der Hëft no hannen a liicht erop.",
+    "Géi nëmme sou wäit, wéi den ënneschte Réck roueg bleift, dann dréck 1 Sekonn zesummen.",
+    "Géi lues zréck."
+   ],
+   "good": "D'Beweegung hält op, ier den ënneschte Réck huel gëtt. Et ass eng kleng Beweegung.",
+   "easier": "Maach et op Hänn a Knéien ouni Gewiicht.",
+   "harder": "Hal uewen 2-3 Sekonnen."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Setz d'Baussesäit vun de Knéie géint d'Polsteren.",
+    "Sëtz riicht oder lehn dech aus den Hëfte liicht no vir.",
+    "Hal d'Grëffer a span de Bauch un."
+   ],
+   "steps": [
+    "Dréck d'Knéien esou wäit no baussen, wéi et agreabel ass.",
+    "Dréck 1 Sekonn zesummen.",
+    "Maach lues zou, ouni d'Gewiichter knallen ze loossen."
+   ],
+   "good": "Déi breetst Positioun, déi s du erreechs, während den Uewerkierper roueg bleift.",
+   "safety": "Hal op, wann s du op der Säit vun der Hëft e staarke Péng spiers.",
+   "easier": "Benotz e Widderstandsband.",
+   "harder": "Hal déi oppe Positioun 2-3 Sekonnen."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stell dech virun eng Bänk, déi ongeféier Knéihéicht huet.",
+    "Lee d'Uewersäit vum hënneschte Fouss op d'Bänk.",
+    "Setz de viischte Fouss wäit genuch no vir, sou datt d'Fers ënnen um Buedem bleift."
+   ],
+   "steps": [
+    "Hal ongeféier 80 Prozent vum Gewiicht um viischte Fouss.",
+    "Géi riicht erof a bréng dat hënnescht Knéi no un de Buedem.",
+    "Dréck duerch de ganze viischte Fouss a stéi op."
+   ],
+   "good": "De viischten Uewerschenkel ass bal parallel zum Buedem.",
+   "safety": "Fann fir d'éischt däi Gläichgewiicht ouni Gewiicht.",
+   "easier": "Looss den hënneschte Fouss um Buedem.",
+   "harder": "Huel Hantelen dobäi. Fir den Hënner méi ze trainéieren, lehn dech aus den Hëfte liicht no vir."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Setz déi viischt Halschent vun de Féiss op en Trëtt a looss d'Ferse fräi hänken.",
+    "Hal dech iergendwou un.",
+    "Hal d'Knéie riicht, awer net gespaart."
+   ],
+   "steps": [
+    "Looss d'Fersen erof, bis s du eng Dehnung spiers, a waart 1 Sekonn.",
+    "Komm op de Fousszalle sou héich erop, wéi s du kanns.",
+    "Dréck 1 Sekonn zesummen a géi an 2-3 Sekonnen erof."
+   ],
+   "good": "Ënne sinn d'Ferse méi déif wéi den Trëtt, an uewe stees du héich op den Zéiwen.",
+   "safety": "Bei Péng un der Achillessehn géi net ganz erof.",
+   "easier": "Benotz béid Féiss um flaache Buedem.",
+   "harder": "Schaff mat engem Fouss no deem aneren."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Setz déi viischt Halschent vun de Féiss op d'Plattform.",
+    "Stell de Polster op d'Uewerschenkelen, just iwwer d'Knéien.",
+    "Maach d'Sécherung op."
+   ],
+   "steps": [
+    "Looss d'Fersen esou wäit erof, wéi s du kanns, a waart 1 Sekonn.",
+    "Komm sou héich erop, wéi s du kanns, an dréck zesummen.",
+    "Géi lues zréck."
+   ],
+   "good": "Ënne spiers du eng voll Dehnung an uewe kënns du ganz erop.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Waart ënnen 2 Sekonnen."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Stell d'Schëllerpolsteren op deng Gréisst an.",
+    "Setz déi viischt Halschent vun de Féiss op d'Plattform.",
+    "Hal d'Knéie riicht, awer net gespaart, a span de Bauch un."
+   ],
+   "steps": [
+    "Looss d'Ferse lues erof, bis s du eng Dehnung spiers, a waart 1 Sekonn.",
+    "Komm op de Fousszalle sou héich erop, wéi s du kanns.",
+    "Dréck 1 Sekonn zesummen a looss lues erof."
+   ],
+   "good": "Ënne sinn d'Ferse méi déif wéi d'Plattform, an uewen erreechs du däin héchste Punkt.",
+   "safety": "Maach ënner vill Gewiicht keen huelen ënneschte Réck.",
+   "easier": "Maach et op engem Trëtt ouni Gewiicht.",
+   "harder": "Schaff mat engem Fouss no deem aneren. Fir d'Woden opzebauen, ass Stoe besser wéi Sëtzen."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Dréck Réck an Hëfte géint de Polster a bréng d'Schëlleren ënner d'Schëllerpolsteren.",
+    "Setz d'Féiss a Schëllerbreet an d'Mëtt vun der Plattform, d'Zéiwe liicht no bausse gedréint.",
+    "Maach d'Sécherung eréischt op, wann d'Been d'Gewiicht halen."
+   ],
+   "steps": [
+    "Béi d'Knéien an d'Richtung vun den Zéiwen a géi lues erof.",
+    "Stopp, wann d'Uewerschenkele parallel zur Plattform sinn, oder ier d'Fersen eropginn.",
+    "Dréck mam ganze Fouss a spär d'Knéien net ganz."
+   ],
+   "good": "D'Uewerschenkele si parallel zur Plattform oder liicht méi déif, an d'Fersen sinn ënnen.",
+   "safety": "Wann d'Féiss ze héich op der Plattform sinn, ginn d'Hëften ënne vum Polster ewech an den ënneschte Réck kritt d'Belaaschtung.",
+   "easier": "Maach eng kuerz Beweegung mat wéineg Gewiicht.",
+   "harder": "Waart ënnen 1-2 Sekonnen."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lee dech op de Réck, d'Knéie gebéit.",
+    "Hal eng Gewiichtsscheif op der Broscht, oder mat riichten Äerm driwwer.",
+    "Bréng den ënneschte Réck no un de Buedem."
+   ],
+   "steps": [
+    "Zéi d'Rëppe Richtung Hëften an hief d'Schëllerblieder vum Buedem.",
+    "Dréck 1 Sekonn zesummen.",
+    "Looss lues erof, ouni de Bauch ze entspanen."
+   ],
+   "good": "D'Schëllerblieder gi vum Buedem ewech an den ënneschte Réck bleift ënnen.",
+   "safety": "Wann den Hals wéideet, stäip de Kapp mat enger Hand.",
+   "easier": "Maach Crunchen ouni Gewiicht.",
+   "harder": "Hal uewen 2 Sekonnen."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Hal d'Staang a Schëllerbreet.",
+    "Zéi d'Schëlleren ewech vun den Oueren an hal op ze schaukelen.",
+    "Kipp d'Hëfte liicht ënner de Kierper."
+   ],
+   "steps": [
+    "Hief d'Been oder d'Knéie virun dir.",
+    "Roll uewen d'Hëfte Richtung Broscht. Dat ass deen Deel, deen d'Bauchmuskele wierklech trainéiert.",
+    "Looss lues erof, ouni ze schaukelen."
+   ],
+   "good": "D'Uewerschenkele sinn iwwer der Horizontal an d'Hëfte rolle sech erop.",
+   "safety": "Wann d'Schëllere wéidinn, benotz e Gestell mat Aarmstäipen.",
+   "easier": "Béi d'Knéien.",
+   "harder": "Hal d'Been riicht."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Knéi dech mam Gesiicht zur Roll an hal d'Seel op béide Säite vum Kapp.",
+    "Hal d'Hëfte fest iwwer de Knéien.",
+    "Fänk mat laangem Réck un."
+   ],
+   "steps": [
+    "Roll den Uewerkierper an, wéi wann s du d'Rëppe Richtung Hëften zéie géifs.",
+    "Wann d'Ielebou no un d'Uewerschenkele kommen, dréck 1 Sekonn zesummen.",
+    "Géi lues erop, ouni de Bauch ze entspanen."
+   ],
+   "good": "D'Ielebou kommen no un d'Mëtt vun den Uewerschenkelen an d'Hëfte beweege sech net.",
+   "safety": "Bei Réckwéi benotz wéineg Gewiicht an eng kuerz Beweegung.",
+   "easier": "Maach Crunchen um Buedem.",
+   "harder": "Hal ënnen 2 Sekonnen."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lee dech op eng flaach Bänk an hal dech hannert dem Kapp gutt drun fest.",
+    "Zéi d'Knéien un an hief d'Hëften, sou datt d'Gewiicht um ieweschte Réck ass, net um Hals.",
+    "Streck d'Been no uewen a maach de Kierper riicht."
+   ],
+   "steps": [
+    "Hal déi riicht Linn vun de Schëllere bis bei d'Féiss a géi lues erof.",
+    "Stopp, ier den ënneschte Réck huel gëtt.",
+    "Komm an där selwechter Linn erop, oder zéi d'Knéien un, fir zréckzekommen."
+   ],
+   "good": "Deen déifste Punkt, op deem s du déi riicht Linn nach hale kanns.",
+   "safety": "Lee kee Gewiicht op den Hals. Maach dëst net, wann s du Problemer mam Réck oder mam Hals hues.",
+   "easier": "Hal d'Knéien ugezunn, oder maach nëmmen de Wee erof.",
+   "harder": "Fir d'éischt mat engem riichte Been, da mat béiden."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Stell d'Bänk op e klenge Wénkel a maach d'Féiss fest.",
+    "Kräiz d'Äerm op der Broscht.",
+    "Span de Bauch un an zéi d'Rëppen erof."
+   ],
+   "steps": [
+    "Maach de Réck ronn a géi Wierbel fir Wierbel erof.",
+    "Stopp, wann d'Schëllerblieder de Polster beréieren.",
+    "Roll dech mat de Bauchmuskelen erëm erop."
+   ],
+   "good": "Ënne beréieren d'Schëllerblieder de Polster liicht an uewen ass den Uewerkierper bal vertikal.",
+   "safety": "Wann den ënneschte Réck um Wee erof huel gëtt, kritt deen d'Belaaschtung. Bei Réckwéi maach Crunchen.",
+   "easier": "Maach Crunchen um flaache Buedem.",
+   "harder": "Hal eng Gewiichtsscheif op der Broscht."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Setz dech op de Buedem, d'Knéie gebéit.",
+    "Lehn dech nëmme sou wäit no hannen, wéi de Réck riicht bleift.",
+    "Hal d'Gewiicht mat béiden Hänn virun der Broscht. Looss d'Fersen am Ufank um Buedem."
+   ],
+   "steps": [
+    "Dréi Schëlleren a Broscht op eng Säit.",
+    "Stopp kuerz, wann d'Gewiicht niewent der Hëft ass.",
+    "Dréi dech iwwer d'Mëtt op déi aner Säit."
+   ],
+   "good": "D'Broscht dréit sech op d'Säit, net nëmmen d'Äerm.",
+   "safety": "Dréiungen ënner Belaaschtung kënnen den ënneschte Réck iwwerlaaschten. Maach se net mat enger Diskushernie.",
+   "easier": "Maach et ouni Gewiicht, d'Féiss um Buedem.",
+   "harder": "Hief d'Féiss."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Stell de Polster just ënner d'Falt vun den Hëften, sou datt s du dech an den Hëfte fräi béie kanns.",
+    "Maach d'Féiss op der Plattform fest.",
+    "Hal eng Gewiichtsscheif op der Broscht an de Réck riicht."
+   ],
+   "steps": [
+    "Hal de Réck roueg a béi dech an den Hëften no vir.",
+    "Stopp, wann s du hannen an den Uewerschenkelen eng Dehnung spiers.",
+    "Dréck den Hënner zesummen a komm erop, bis de Kierper eng Linn bild."
+   ],
+   "good": "Uewe si Kapp, Réck a Been an enger Linn, ouni dech no hannen ze béien.",
+   "safety": "Wann de Polster ze héich ass, mécht den ënneschte Réck d'Aarbecht. Bei Réckwéi fänk ouni Gewiicht un.",
+   "easier": "Huel kee Gewiicht a maach eng méi kuerz Beweegung.",
+   "harder": "Hal uewen 2 Sekonnen."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Setz d'Ielebou ënner d'Schëlleren.",
+    "Fro een, d'Gewiichtsscheif op den ënneschte Réck ze leeën, no bei d'Hëften.",
+    "Setz d'Féiss an Hëftbreet."
+   ],
+   "steps": [
+    "Dréck den Hënner zesummen an zéi d'Rëppen erof.",
+    "Dréck de Buedem mat den Ielebou ewech an hal de Kierper riicht.",
+    "Hal op, wann d'Technik noléisst, a looss fir d'éischt d'Scheif erofhuelen."
+   ],
+   "good": "Schaff no Zäit, fänk mat 20-30 Sekonnen un. De Saz ass eriwwer, wann s du déi riicht Linn verléiers.",
+   "safety": "Hal direkt op, wann de Réck ufänkt wéizedoen.",
+   "easier": "Maach eng Plank ouni Gewiicht oder op de Knéien.",
+   "harder": "Huel a klenge Schrëtt méi Gewiicht, amplaz méi laang ze halen."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Hal d'Staang a Schëllerbreet oder liicht méi breet.",
+    "Stéi riicht a looss d'Äerm riicht hänken.",
+    "Span de Bauch un an hal de Kënn riicht."
+   ],
+   "steps": [
+    "Hief d'Schëllere riicht erop Richtung Oueren.",
+    "Dréck 1-2 Sekonnen zesummen.",
+    "Looss lues erof, bis d'Schëllere ganz ënne sinn."
+   ],
+   "good": "Uewe sinn d'Schëlleren um héchste Punkt an ënne ganz gestreckt.",
+   "safety": "Roll d'Schëlleren net; dat bréngt just méi Reiwung an d'Gelenk.",
+   "easier": "Benotz Hantelen.",
+   "harder": "Hal uewen 3 Sekonnen."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hal d'Hantelen un de Säiten, d'Handfläche Richtung Kierper.",
+    "Stéi riicht a looss d'Äerm riicht hänken.",
+    "Du kanns ee Fouss liicht no vir setzen."
+   ],
+   "steps": [
+    "Hief d'Schëllere riicht erop.",
+    "Dréck 1-2 Sekonnen zesummen.",
+    "Looss lues ganz erof."
+   ],
+   "good": "Uewe sinn d'Schëlleren um héchste Punkt an ënnen entspaant.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Benotz wéineg Gewiicht an hal d'Äerm ongeféier 30 Grad op d'Säiten; dat kann d'Muskele vum ieweschte Réck méi trainéieren."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Stell d'Roll ënnen an a maach eng riicht Staang drun.",
+    "Maach e Schrëtt no hannen a stéi riicht.",
+    "Hal d'Staang a Schëllerbreet mat riichten Äerm."
+   ],
+   "steps": [
+    "Hief d'Schëlleren erop. Si däerfe liicht no hanne goen an dem Kabel nogoen.",
+    "Dréck 1-2 Sekonnen zesummen.",
+    "Looss lues erof."
+   ],
+   "good": "Uewe sinn d'Schëlleren um héchste Punkt an ënne ganz gestreckt.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Hal uewen 3 Sekonnen."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Setz d'Sécherheetsstaangen esou, datt d'Staang just ënner de Knéien ass.",
+    "Setz d'Féiss an Hëftbreet an hal d'Staang baussent de Been.",
+    "Dréck d'Hëften no hannen, maach de Réck riicht a span d'Äerm un."
+   ],
+   "steps": [
+    "Otem an a span de Bauch un.",
+    "Dréck d'Hëften no vir a stéi riicht, d'Staang no un de Been.",
+    "Dréck d'Hëften no hannen a looss d'Staang kontrolléiert erof. Knall se net op d'Sécherheetsstaangen."
+   ],
+   "good": "Uewe sinn d'Hëfte gestreckt an du stees riicht.",
+   "safety": "Deen heefegste Feeler ass ze vill Gewiicht, well d'Beweegung kuerz ass. Wann de Réck ronn gëtt, huel manner.",
+   "easier": "Maach de rumäneschen Deadlift.",
+   "harder": "Setz d'Staang méi déif op d'Schinnbeener."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stéi an der Mëtt vun der Trap Bar an hal d'Grëffer an der Mëtt.",
+    "Hal de Réck riicht an hief d'Staang mat de Been.",
+    "Stéi riicht a looss d'Äerm riicht hänken."
+   ],
+   "steps": [
+    "Hief d'Schëlleren erop a ganz liicht no hannen.",
+    "Dréck 1-2 Sekonnen zesummen.",
+    "Looss lues erof. Setz d'Staang nom Saz mat der Kraaft vun de Been of."
+   ],
+   "good": "Uewe sinn d'Schëlleren um héchste Punkt an ënne ganz gestreckt.",
+   "safety": "Hief d'Staang a setz se of mat riichtem Réck, wéi beim Deadlift.",
+   "easier": "Benotz Hantelen.",
+   "harder": "Hal uewen 3 Sekonnen."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Lee den Ënneraarm op eng Bänk, d'Handgelenk iwwer de Rand.",
+    "Dréi d'Handfläch no uewen.",
+    "Hal d'Hantel fest."
+   ],
+   "steps": [
+    "Looss d'Handgelenk lues no ënne béien.",
+    "Waart ënnen 1 Sekonn.",
+    "Béi d'Handgelenk no uewen an dréck zesummen."
+   ],
+   "good": "Ënnen ass d'Handgelenk ganz op an uewen ass et gebéit.",
+   "safety": "Looss d'Hantel net bis op d'Fangerspëtze rullen, well dat iwwerlaascht d'Handgelenk.",
+   "easier": "Huel manner Gewiicht.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Lee den Ënneraarm op eng Bänk oder op den Uewerschenkel, d'Handgelenk iwwer de Rand.",
+    "Dréi d'Handfläch no ënnen.",
+    "Wiel wéineg Gewiicht."
+   ],
+   "steps": [
+    "Looss d'Handgelenk lues no ënne béien.",
+    "Stopp ënne kuerz.",
+    "Hief den Handréck an dréck kuerz zesummen."
+   ],
+   "good": "Ënnen ass d'Handgelenk gebéit, an uewen ass d'Hand op der Héicht vum Ënneraarm oder liicht méi héich.",
+   "safety": "Wann s du Péng vun engem Tennis-Ielebou hues, fro fir d'éischt eng Fachpersoun.",
+   "easier": "Benotz e Widderstandsband.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Hal d'Staang a Schëllerbreet, d'Handfläche no ënnen.",
+    "Hal d'Ielebou fest nieft dem Kierper.",
+    "Hal d'Handgelenker an enger Linn mat den Ënneräerm."
+   ],
+   "steps": [
+    "Hal d'Handgelenker riicht a béi d'Äerm, fir d'Staang virun d'Schëlleren ze hiewen.",
+    "Stopp kuerz.",
+    "Looss lues erof, bis d'Äerm riicht sinn."
+   ],
+   "good": "Ënne sinn d'Äerm riicht an uewe sinn d'Ënneräerm bal vertikal.",
+   "safety": "Wann d'Handgelenker wéidinn, benotz eng EZ-Staang.",
+   "easier": "Maach Hammer-Curlen.",
+   "harder": "Looss d'Gewiicht a 4 Sekonnen erof."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Maach de Wee fräi, deen s du goe wëlls.",
+    "Stell dech tëscht d'Gewiichter, hal de Réck riicht an hief se mat de Been.",
+    "Hal d'Broscht uewen an d'Schëlleren hannen."
+   ],
+   "steps": [
+    "Span de Bauch un a géi mat kuerzen, gläichen Schrëtt.",
+    "Looss d'Gewiichter net schaukelen.",
+    "Stopp no der gewielter Distanz, béi d'Knéien a setz d'Gewiichter of."
+   ],
+   "good": "Géi no Distanz oder Zäit: 20-40 Meter oder 20-40 Sekonnen.",
+   "safety": "Setz d'Gewiichter of, wann d'Haltung noléisst. Looss se net op d'Féiss falen.",
+   "easier": "Huel manner Gewiicht oder eng méi kuerz Distanz.",
+   "harder": "Dro e Gewiicht nëmmen an enger Hand."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Lee zwou Gewiichtsscheiwen zesummen, déi glat Säiten no baussen.",
+    "Lee véier Fanger op eng Säit an den Daumen op déi aner.",
+    "Hal d'Féiss net ënner d'Scheiwen."
+   ],
+   "steps": [
+    "Dréck d'Scheiwe fest zesummen, hief se an hal se un der Säit.",
+    "Stéi riicht, d'Schëller hannen.",
+    "Setz se of, ier de Grëff ufänkt ze rutschen."
+   ],
+   "good": "Hal no Zäit: 15-30 Sekonnen.",
+   "safety": "D'Scheiwe kënnen op d'Féiss falen, also do zoue Schong un.",
+   "easier": "Benotz eng méi déck Scheif.",
+   "harder": "Hal méi laang oder huel méi Gewiicht."
+  }
+ }
 }
