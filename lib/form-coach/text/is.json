@@ -683,5 +683,1661 @@
    "cue": "Veldu léttari þyngd."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Krjúptu á dýnu og settu hendurnar aðeins breiðar en axlirnar, fingur fram.",
+    "Gakktu með höndunum fram þar til höfuð, bak, mjaðmir og hné mynda eina línu.",
+    "Spenntu kvið og rass. Mjaðmirnar haldast beinar, ekki ýta þeim aftur."
+   ],
+   "steps": [
+    "Beygðu olnbogana og láttu brjóstið síga milli handanna, upphandleggir um 45-60 gráður frá líkamanum.",
+    "Stoppaðu þegar brjóstið er nokkra sentimetra frá gólfinu.",
+    "Ýttu gólfinu frá þér og lyftu brjósti og mjöðmum saman."
+   ],
+   "good": "Brjóstið kemur mjög nálægt gólfinu og handleggirnir eru beinir efst.",
+   "safety": "Hvíldu á mjúka svæðinu rétt fyrir ofan hnéskeljarnar, ekki á hnéskeljunum sjálfum.",
+   "easier": "Gerðu þetta standandi með hendurnar á vegg eða borðplötu.",
+   "harder": "Láttu þig síga á 3-4 sekúndum eða byrjaðu á nokkrum venjulegum armbeygjum."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Settu hendurnar aðeins breiðar en axlirnar, fingur fram.",
+    "Hafðu fæturna saman eða í mjaðmabreidd, á tánum.",
+    "Spenntu kvið og rass svo að höfuð, bak, mjaðmir og hælar myndi eina línu."
+   ],
+   "steps": [
+    "Beygðu olnbogana og láttu brjóstið síga milli handanna, upphandleggir um 45-60 gráður frá líkamanum.",
+    "Stoppaðu þegar brjóstið er nokkra sentimetra frá gólfinu.",
+    "Ýttu gólfinu frá þér og lyftu líkamanum sem einni heild, án þess að smella olnbogunum í beina stöðu."
+   ],
+   "good": "Brjóstið kemur mjög nálægt gólfinu og handleggirnir eru beinir efst.",
+   "safety": "Ef olnbogarnir vísa beint út til hliðanna kemur meira álag á axlirnar.",
+   "easier": "Settu hendurnar á bekk eða gerðu þetta á hnjánum.",
+   "harder": "Sígðu hægar niður eða settu fæturna hærra."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Settu hendurnar um einni handarbreidd utar en axlirnar, fingur fram.",
+    "Hafðu fæturna saman eða í mjaðmabreidd, á tánum.",
+    "Spenntu kvið og rass svo að höfuð, bak, mjaðmir og hælar myndi eina línu."
+   ],
+   "steps": [
+    "Beygðu olnbogana og láttu brjóstið síga milli handanna, upphandleggir um 45-60 gráður frá líkamanum.",
+    "Stoppaðu þegar brjóstið er nokkra sentimetra frá gólfinu.",
+    "Ýttu gólfinu frá þér og lyftu líkamanum sem einni heild, án þess að smella olnbogunum í beina stöðu."
+   ],
+   "good": "Brjóstið kemur mjög nálægt gólfinu og handleggirnir eru beinir efst.",
+   "safety": "Ef olnbogarnir vísa beint út til hliðanna kemur meira álag á axlirnar.",
+   "easier": "Settu hendurnar á bekk eða gerðu þetta á hnjánum.",
+   "harder": "Sígðu hægar niður eða settu fæturna hærra."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Settu hendurnar undir mitt brjóstið þannig að þumlar og vísifingur snertist.",
+    "Haltu líkamanum beinum frá höfði niður í hæla.",
+    "Ef þig verkjar í úlnliðina skaltu færa hendurnar nokkra sentimetra í sundur."
+   ],
+   "steps": [
+    "Láttu þig síga með olnbogana nálægt líkamanum og vísandi aftur.",
+    "Stoppaðu þegar brjóstið er nálægt höndunum.",
+    "Ýttu gólfinu frá þér og réttu úr handleggjunum."
+   ],
+   "good": "Brjóstið kemur nálægt höndunum og handleggirnir eru beinir efst.",
+   "safety": "Ef þig verkjar í úlnliði eða olnboga skaltu skipta yfir í armbeygju með hendurnar undir öxlunum.",
+   "easier": "Gerðu þetta á hnjánum eða með hendurnar á bekk.",
+   "harder": "Haltu neðstu stöðunni í 1-2 sekúndur."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Settu fæturna á stöðugan flöt sem rennur ekki til, 20-40 cm háan til að byrja með.",
+    "Settu hendurnar aðeins breiðar en axlirnar.",
+    "Spenntu kvið og rass og haltu hálsinum löngum."
+   ],
+   "steps": [
+    "Láttu þig síga með upphandleggina um 45 gráður frá líkamanum.",
+    "Stoppaðu þegar brjóstið er nálægt gólfinu. Brjóstið fer fyrst, ekki andlitið.",
+    "Haltu líkamanum beinum og ýttu þér upp."
+   ],
+   "good": "Neðst er brjóstið nálægt gólfinu og efst eru handleggirnir beinir.",
+   "safety": "Því hærra sem fæturnir eru, því meira álag er á öxlunum. Hættu ef þig svimar.",
+   "easier": "Gerðu armbeygjur á sléttu gólfi.",
+   "harder": "Settu fæturna enn hærra eða notaðu bakpoka með þyngd."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Hafðu hendurnar um tvöfalt breiðar en axlirnar.",
+    "Snúðu fingrunum aðeins út.",
+    "Byrjaðu með fæturna langt í sundur og færðu þá saman þegar jafnvægið batnar."
+   ],
+   "steps": [
+    "Færðu þungann yfir á aðra höndina og beygðu þann olnboga til að síga niður.",
+    "Haltu hinum handleggnum beinum; hann styður þig bara.",
+    "Ýttu þér aftur í miðjuna og skiptu svo um hlið."
+   ],
+   "good": "Brjóstið kemur nálægt vinnandi hendinni en hinn handleggurinn helst beinn.",
+   "safety": "Haltu vinnandi upphandleggnum minna en 80 gráður frá líkamanum til að verja öxlina.",
+   "easier": "Náðu fyrst góðum tökum á breiðum armbeygjum eða settu hendurnar á bekk.",
+   "harder": "Styddu þig aðeins með fingurgómum beina handleggsins."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Leggstu á bakið með hnén bogin og iljarnar á gólfinu.",
+    "Komdu handlóðunum að brjóstinu með hjálp læranna.",
+    "Dragðu herðablöðin aftur og niður."
+   ],
+   "steps": [
+    "Pressaðu handlóðunum upp fyrir ofan brjóstið.",
+    "Láttu þau síga með upphandleggina um 45 gráður frá líkamanum.",
+    "Láttu aftanverða upphandleggina snerta gólfið létt, bíddu í hálfa sekúndu og pressaðu aftur."
+   ],
+   "good": "Neðst snerta upphandleggirnir gólfið og efst eru handleggirnir beinir.",
+   "safety": "Ekki slá olnbogunum í gólfið. Eftir settið skaltu færa handlóðin að brjóstinu og velta þér á hliðina til að standa upp.",
+   "easier": "Notaðu minni þyngd eða pressaðu með einum handlegg í einu.",
+   "harder": "Bíddu í 2 sekúndur neðst."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Gakktu með fótunum í átt að höndunum úr armbeygjustöðu og lyftu mjöðmunum eins hátt og þú getur.",
+    "Settu hendurnar aðeins breiðar en axlirnar.",
+    "Settu þungann á hendurnar. Beygðu hnén aðeins ef þú finnur fyrir stífleika aftan í fótleggjunum."
+   ],
+   "steps": [
+    "Beygðu olnbogana og láttu höfuðið síga að punkti aðeins fyrir framan hendurnar.",
+    "Stoppaðu þegar höfuðið er nálægt gólfinu.",
+    "Ýttu gólfinu frá þér og færðu mjaðmirnar aftur upp."
+   ],
+   "good": "Höfuðið er nokkra sentimetra frá gólfinu og mjaðmirnar haldast hátt allan tímann.",
+   "safety": "Ekki láta þunga hvíla á hálsinum. Forðastu stöður með höfuðið niður ef þú ert með gláku eða ómeðhöndlaðan háan blóðþrýsting.",
+   "easier": "Settu hendurnar á bekk eða færðu fæturna fjær.",
+   "harder": "Settu fæturna á stól."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Leggstu á magann með iljarnar upp við vegg.",
+    "Settu hendurnar við hliðina á öxlunum.",
+    "Hafðu laust pláss fyrir framan þig og til beggja hliða."
+   ],
+   "steps": [
+    "Ýttu þér upp í armbeygjustöðu og settu svo annan fótinn á vegginn.",
+    "Taktu lítil skref: fæturnir fara upp á meðan hendurnar færast að veggnum.",
+    "Stoppaðu þar sem þú getur enn haldið bakinu beinu og komdu svo niður með sömu litlu skrefunum."
+   ],
+   "good": "Hæsti punkturinn sem þú nærð án þess að missa stjórn.",
+   "safety": "Í þessari æfingu vísar höfuðið niður. Ekki gera hana ef þú ert með ómeðhöndlaðan háan blóðþrýsting, gláku, svima eða verk í öxl.",
+   "easier": "Stoppaðu þegar líkaminn er í 45 gráðu halla.",
+   "harder": "Færðu þig nær þar til brjóstið er 5-10 cm frá veggnum og haltu stöðunni."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Settu framhandleggina á gólfið með olnbogana í axlarbreidd.",
+    "Lyftu mjöðmunum svo að líkaminn myndi V á hvolfi.",
+    "Slakaðu á hálsinum."
+   ],
+   "steps": [
+    "Færðu líkamann fram þar til axlirnar fara fram fyrir olnbogana.",
+    "Stoppaðu þegar hakan er nálægt höndunum.",
+    "Þrýstu framhandleggjunum í gólfið og færðu mjaðmirnar aftur og upp."
+   ],
+   "good": "Fremst fara axlirnar fram fyrir olnbogana; aftast er líkaminn langur.",
+   "safety": "Ef þig verkjar í axlirnar skaltu fara styttra fram.",
+   "easier": "Renndu þér stutt fram og aftur í planka á framhandleggjum.",
+   "harder": "Færðu fæturna nær höndunum."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Réttu úr þér, með hnén aðeins bogin.",
+    "Haltu handlóðunum við lærin með olnbogana aðeins bogna.",
+    "Spenntu kviðinn og haltu öxlunum frá eyrunum."
+   ],
+   "steps": [
+    "Lyftu handleggjunum út til hliðanna, en um 30 gráður fyrir framan líkamann.",
+    "Láttu olnbogana leiða; hendurnar eru í sömu hæð eða aðeins neðar.",
+    "Stoppaðu í axlarhæð og láttu síga hægt."
+   ],
+   "good": "Efst eru handleggirnir nokkurn veginn samsíða gólfinu.",
+   "safety": "Ekki snúa þumlunum að gólfinu efst. Ef það er sárt skaltu stoppa neðar.",
+   "easier": "Notaðu annan handlegginn og haltu í eitthvað með hinni hendinni.",
+   "harder": "Bíddu í 1 sekúndu efst."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Réttu úr þér, með fæturna í mjaðmabreidd.",
+    "Haltu handlóðunum fyrir framan lærin.",
+    "Spenntu kviðinn og beygðu olnbogana aðeins."
+   ],
+   "steps": [
+    "Lyftu öðrum handleggnum fram eins og þú sért að teygja þig í vegginn fyrir framan þig.",
+    "Stoppaðu stutt í axlarhæð.",
+    "Láttu síga hægt og skiptu svo um handlegg."
+   ],
+   "good": "Efst er handleggurinn samsíða gólfinu.",
+   "safety": "Ef þú finnur klemmu í öxlinni skaltu snúa lófanum inn og stoppa neðar.",
+   "easier": "Beygðu olnbogann aðeins meira eða notaðu minni þyngd.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "home.superman": {
+   "setup": [
+    "Leggstu á magann með handleggina teygða fram og lófana hvorn á móti öðrum.",
+    "Haltu enninu nálægt gólfinu og hálsinum löngum.",
+    "Spenntu kviðinn aðeins."
+   ],
+   "steps": [
+    "Lyftu handleggjum og fótleggjum nokkra sentimetra á sama tíma.",
+    "Kreistu rassinn og haltu í 1-3 sekúndur.",
+    "Láttu síga hægt."
+   ],
+   "good": "Efra brjóst og læri lyftast aðeins frá gólfinu. Hæðin er ekki markmiðið.",
+   "safety": "Hættu ef bakverkur versnar. Ekki liggja á maganum á meðgöngu.",
+   "easier": "Hafðu handleggina meðfram síðunum eða lyftu öðrum handlegg og gagnstæðum fótlegg.",
+   "harder": "Haltu handleggjunum fyrst út til hliðanna og síðar teygðum fram."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Leggstu á magann með ennið nálægt gólfinu.",
+    "Teygðu handleggina fram.",
+    "Dragðu herðablöðin varlega aftur og niður."
+   ],
+   "steps": [
+    "Lyftu höndunum nokkra sentimetra frá gólfinu.",
+    "Haltu handleggjunum beinum og teiknaðu breiðan boga þar til hendurnar ná að mjöðmunum.",
+    "Farðu sömu leið til baka án þess að snerta gólfið."
+   ],
+   "good": "Í öðrum endanum eru hendurnar fyrir framan höfuðið og í hinum við mjaðmirnar.",
+   "safety": "Ef öxlin festist skaltu minnka bogann.",
+   "easier": "Hvíldu ennið á handklæði og snertu gólfið eftir hvern hálfan boga.",
+   "harder": "Haltu á lítilli vatnsflösku í hvorri hendi."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Athugaðu hvort dyrakarmurinn sé traustur og þurr.",
+    "Haltu í báðar hliðar karmsins í brjósthæð og settu fæturna nálægt honum.",
+    "Hallaðu þér aftur þar til handleggirnir eru beinir og líkaminn í einni línu."
+   ],
+   "steps": [
+    "Dragðu fyrst herðablöðin saman.",
+    "Togaðu olnbogana aftur og færðu brjóstið að karminum.",
+    "Stoppaðu í eina sekúndu og hallaðu þér svo hægt aftur þar til handleggirnir eru beinir."
+   ],
+   "good": "Brjóstið kemur nálægt karminum; aftast eru handleggirnir beinir.",
+   "safety": "Ekki nota lausan karm, glerhurð eða hált gólf.",
+   "easier": "Stattu uppréttari.",
+   "harder": "Færðu fæturna fram eða togaðu með einum handlegg."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Settu stöng í mittishæð og athugaðu hvort hún sé alveg föst.",
+    "Leggstu undir hana og gríptu aðeins breiðar en axlirnar.",
+    "Settu hælana á gólfið, kreistu rassinn og hafðu líkamann beinan."
+   ],
+   "steps": [
+    "Byrjaðu á að draga herðablöðin aftur.",
+    "Togaðu neðra brjóstið að stönginni með upphandleggina um 45 gráður frá líkamanum.",
+    "Stoppaðu stutt efst og sígðu svo niður þar til handleggirnir eru beinir."
+   ],
+   "good": "Brjóstið snertir stöngina eða kemur mjög nálægt henni.",
+   "safety": "Ef þú notar borð heima skaltu ganga úr skugga um að það geti ekki oltið.",
+   "easier": "Settu stöngina hærra eða beygðu hnén.",
+   "harder": "Settu fæturna á bekk."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Leggstu á magann með handleggina teygða fram.",
+    "Dragðu kviðinn aðeins inn.",
+    "Haltu enninu nálægt gólfinu."
+   ],
+   "steps": [
+    "Lyftu brjóstinu nokkra sentimetra.",
+    "Sveiflaðu handleggjunum út til hliðanna og niður að mjöðmunum.",
+    "Beygðu olnbogana, haltu höndunum nálægt líkamanum og teygðu þig aftur fram."
+   ],
+   "good": "Fremst eru handleggirnir alveg teygðir og aftast ná þeir að mjöðmunum.",
+   "safety": "Ef þig verkjar í axlir eða bak skaltu láta brjóstið liggja á gólfinu.",
+   "easier": "Hreyfðu einn handlegg í einu.",
+   "harder": "Haltu hvorri endastöðu í 2 sekúndur."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Hafðu fæturna um það bil í axlarbreidd og snúðu tánum aðeins út.",
+    "Teygðu handleggina fram til að halda jafnvægi.",
+    "Spenntu kviðinn og horfðu fram."
+   ],
+   "steps": [
+    "Beygðu mjaðmir og hné saman og sestu niður milli fótanna. Hnén fylgja stefnu tánna.",
+    "Farðu eins langt niður og þú getur með hælana á gólfinu og bakið beint.",
+    "Ýttu gólfinu frá þér með allri ilinni. Brjóst og mjaðmir rísa saman."
+   ],
+   "good": "Lærin eru næstum samsíða gólfinu, eða eins djúpt og þú kemst án þess að lyfta hælunum eða kryppa mjóbakið.",
+   "safety": "Ef þig verkjar í hnén skaltu fara grynnra og hreyfa þig hægar.",
+   "easier": "Sestu á stól og stattu aftur upp.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Hallaðu bakinu að vegg með fæturna um hálfan metra fyrir framan hann.",
+    "Hafðu fæturna í mjaðmabreidd.",
+    "Haltu baki og höfði upp við vegginn."
+   ],
+   "steps": [
+    "Renndu þér niður vegginn.",
+    "Stoppaðu þegar hnén eru í um 90 gráðum, beint fyrir ofan ökklana.",
+    "Haltu hælunum niðri, ekki setja hendurnar á lærin, og haltu stöðunni."
+   ],
+   "good": "Lærin eru samsíða gólfinu. Byrjaðu á 20-30 sekúndum.",
+   "safety": "Blóðþrýstingur hækkar þegar þú heldur niðri í þér andanum, svo haltu áfram að anda. Ef þig verkjar í hnén skaltu vera ofar.",
+   "easier": "Vertu ofar, með hnén í 110-120 gráðum.",
+   "harder": "Haltu lengur eða settu þyngd á lærin."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Hafðu fæturna einhvers staðar á milli mjaðma- og axlarbreiddar.",
+    "Vertu í skóm og á gólfi sem er ekki hált.",
+    "Haltu brjóstinu uppi og kviðnum spenntum."
+   ],
+   "steps": [
+    "Ýttu mjöðmunum aftur og sígðu í hálfa hnébeygju eða aðeins dýpra.",
+    "Hoppaðu með því að rétta úr mjöðmum, hnjám og ökklum samtímis.",
+    "Lentu mjúklega á miðjum fótunum, beygðu hnén og ýttu mjöðmunum aftur til að milda lendinguna."
+   ],
+   "good": "Hver lending er hljóðlát og í jafnvægi, og báðir fætur snerta gólfið samtímis.",
+   "safety": "Ljúktu settinu þegar lendingarnar versna. Ef þú ert með verk í hné eða ökkla, eða á meðgöngu, skaltu gera hnébeygju án þess að hoppa.",
+   "easier": "Farðu hratt upp án þess að hoppa.",
+   "harder": "Hoppaðu hærra, en aðeins á meðan lendingarnar eru hreinar."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stattu með fæturna í mjaðmabreidd.",
+    "Haltu brjóstinu uppi og láttu mjaðmirnar vísa fram.",
+    "Haltu létt í eitthvað ef þú þarft."
+   ],
+   "steps": [
+    "Stígðu með öðrum fæti aftur og aðeins á ská fyrir aftan þig án þess að snúa mjöðmunum.",
+    "Hafðu mestan þungann á fremri fætinum og sígðu beint niður.",
+    "Ýttu í gegnum fremri hælinn til að koma til baka."
+   ],
+   "good": "Fremra lærið er næstum samsíða gólfinu og aftara hnéð er nálægt því.",
+   "safety": "Ef þig verkjar í hné eða mjöðm er venjulegt framstig aftur á bak betri kostur.",
+   "easier": "Krossaðu minna og sígðu minna.",
+   "harder": "Haltu á handlóðum."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stattu með fæturna í mjaðmabreidd og tærnar vísandi fram.",
+    "Haltu brjóstinu uppi.",
+    "Hafðu nóg pláss til hliðanna."
+   ],
+   "steps": [
+    "Taktu breitt skref til annarrar hliðar.",
+    "Ýttu mjöðmunum aftur og beygðu það hné á meðan hinn fótleggurinn helst beinn.",
+    "Ýttu þér frá með fætinum sem þú steigst á og farðu aftur í miðjuna."
+   ],
+   "good": "Sköflungur vinnandi fótleggsins er næstum lóðréttur og báðir hælar eru á gólfinu.",
+   "safety": "Ef það togar innan í lærinu skaltu taka minna skref.",
+   "easier": "Sígðu minna eða haltu í stuðning.",
+   "harder": "Haltu þyngd fyrir framan brjóstið."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Leggstu á bakið með hnén bogin.",
+    "Hafðu fæturna í mjaðmabreidd og hælana nálægt rassinum.",
+    "Spenntu kviðinn aðeins og færðu mjóbakið nær gólfinu."
+   ],
+   "steps": [
+    "Ýttu í gegnum hælana og lyftu mjöðmunum.",
+    "Stoppaðu þegar axlir, mjaðmir og hné mynda eina línu.",
+    "Kreistu rassinn í 1-2 sekúndur og láttu síga hægt."
+   ],
+   "good": "Axlir, mjaðmir og hné eru í einni línu. Ef þú ferð hærra eykst bara álagið á mjóbakið.",
+   "safety": "Ef þú færð krampa aftan í lærin skaltu færa hælana aðeins nær rassinum.",
+   "easier": "Gerðu hreyfinguna styttri.",
+   "harder": "Notaðu annan fótinn eða settu þyngd á mjaðmirnar."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sestu á brún trausts bekkjar sem getur ekki runnið til, með hendurnar við mjaðmirnar.",
+    "Beygðu hnén, settu iljarnar á gólfið og færðu mjaðmirnar rétt fram fyrir bekkinn.",
+    "Haltu öxlunum frá eyrunum."
+   ],
+   "steps": [
+    "Beygðu olnbogana aftur og láttu bakið síga nálægt bekknum.",
+    "Stoppaðu þegar olnbogarnir eru bognir að hámarki 90 gráður, áður en fer að toga í axlirnar.",
+    "Þrýstu niður með höndunum og réttu úr handleggjunum."
+   ],
+   "good": "Olnbogarnir beygjast að hámarki 90 gráður. Teygjutilfinning í öxlinni er mörkin.",
+   "safety": "Þessi æfing fer með öxlina út á ystu mörk hreyfingarinnar. Ekki gera hana ef þú ert með verk í öxl eða hefur einhvern tíma farið úr axlarlið; demantsarmbeygjur eru öruggari kostur.",
+   "easier": "Gerðu demantsarmbeygjur á hnjánum.",
+   "harder": "Ekki fara dýpra. Færðu þig yfir í demantsarmbeygjur eða dýfur á tvíslá."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Ýttu stól upp að vegg svo að hann renni ekki til.",
+    "Settu hendurnar á brún setunnar í axlarbreidd.",
+    "Stígðu aftur með fótunum og hafðu líkamann beinan."
+   ],
+   "steps": [
+    "Láttu þig síga með olnbogana nálægt líkamanum.",
+    "Stoppaðu þegar brjóstið er nálægt stólnum.",
+    "Ýttu þér frá og réttu úr handleggjunum."
+   ],
+   "good": "Brjóstið er mjög nálægt setunni.",
+   "safety": "Ekki nota stól sem er á hjólum, er samanbrjótanlegur eða mjög léttur.",
+   "easier": "Notaðu hærri flöt, til dæmis borðplötu eða vegg.",
+   "harder": "Notaðu lægri flöt eða gólfið."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Réttu úr þér og haltu handlóðunum við síðurnar.",
+    "Haltu olnbogunum við líkamann.",
+    "Haltu úlnliðunum beinum og kviðnum spenntum."
+   ],
+   "steps": [
+    "Haltu olnbogunum kyrrum, beygðu handleggina og lyftu handlóðunum um leið og þú snýrð lófunum upp.",
+    "Kreistu stutt þegar framhandleggirnir eru næstum lóðréttir.",
+    "Láttu síga hægt þar til handleggirnir eru beinir."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst eru handlóðin fyrir framan axlirnar.",
+   "safety": "Ef þig verkjar í úlnliðina skaltu láta lófana snúa hvorn að öðrum.",
+   "easier": "Gerðu þetta sitjandi eða með einum handlegg í einu.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Réttu úr þér, með lófana að líkamanum.",
+    "Haltu olnbogunum við líkamann.",
+    "Haltu öxlunum niðri og aftur."
+   ],
+   "steps": [
+    "Lyftu handlóðunum fram fyrir axlirnar án þess að snúa lófunum.",
+    "Stoppaðu stutt.",
+    "Láttu síga hægt þar til handleggirnir eru beinir."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst eru handlóðin fyrir framan axlirnar.",
+   "easier": "Notaðu einn handlegg í einu.",
+   "harder": "Bíddu í 1 sekúndu efst."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Leggstu á bakið og þrýstu mjóbakinu í gólfið.",
+    "Lyftu hnjánum í 90 gráður.",
+    "Settu fingurgómana við höfuðið án þess að toga í það."
+   ],
+   "steps": [
+    "Færðu annað hnéð að brjóstinu á meðan hinn fótleggurinn réttist.",
+    "Snúðu efri hluta líkamans og færðu gagnstæða öxl að hnénu.",
+    "Stoppaðu í 1 sekúndu og skiptu hægt um hlið."
+   ],
+   "good": "Herðablaðið lyftist frá gólfinu og hinn fótleggurinn er beinn.",
+   "safety": "Ef mjóbakið lyftist frá gólfinu skaltu rétta úr fótleggnum ofar.",
+   "easier": "Snertu gólfið með tánum milli endurtekninga.",
+   "harder": "Réttu úr fótleggnum nær gólfinu."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Leggstu á bakið með handleggina meðfram síðunum.",
+    "Þrýstu mjóbakinu í gólfið.",
+    "Haltu fótleggjunum saman og beygðu hnén aðeins."
+   ],
+   "steps": [
+    "Lyftu fótleggjunum þar til þeir vísa beint upp.",
+    "Láttu þá síga hægt á meðan mjóbakið helst á gólfinu.",
+    "Stoppaðu áður en mjóbakið byrjar að lyftast og lyftu svo fótleggjunum aftur."
+   ],
+   "good": "Neðsti punkturinn er rétt áður en mjóbakið lyftist. Fótleggirnir þurfa ekki að snerta gólfið.",
+   "safety": "Ef þú ert með bakverk skaltu gera þetta með bogin hné.",
+   "easier": "Beygðu hnén í 90 gráður eða notaðu einn fótlegg í einu.",
+   "harder": "Sígðu neðar og bíddu í 1 sekúndu neðst."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Leggstu á bakið og þrýstu mjóbakinu í gólfið.",
+    "Settu hendurnar meðfram síðunum.",
+    "Lyftu báðum fótleggjum 15-30 cm frá gólfinu."
+   ],
+   "steps": [
+    "Haltu fótleggjunum beinum og gerðu lítil spörk, einn fótlegg á eftir öðrum.",
+    "Haltu mjóbakinu á gólfinu í hverju sparki.",
+    "Þegar það byrjar að lyftast skaltu lyfta fótleggjunum hærra eða ljúka settinu."
+   ],
+   "good": "Vinndu eftir tíma eða fjölda sparka. Settinu lýkur þegar mjóbakið lyftist.",
+   "safety": "Ef þú ert með bakverk skaltu halda fótleggjunum hærra.",
+   "easier": "Beygðu hnén eða lyftu fótleggjunum í 45 gráður.",
+   "harder": "Haltu fótleggjunum nær gólfinu."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Farðu í armbeygjustöðu með axlirnar fyrir ofan úlnliðina.",
+    "Spenntu kviðinn og haltu mjöðmunum í sömu hæð og öxlunum.",
+    "Þrýstu gólfinu frá þér með höndunum."
+   ],
+   "steps": [
+    "Dragðu annað hnéð að brjóstinu.",
+    "Skiptu um fótlegg og dragðu hitt hnéð inn.",
+    "Farðu aðeins hraðar á meðan mjaðmirnar eru kyrrar."
+   ],
+   "good": "Hnéð kemur undir brjóstið og mjaðmirnar haldast í sömu hæð.",
+   "safety": "Ef þig verkjar í úlnliðina skaltu setja hendurnar á bekk.",
+   "easier": "Stígðu hægt eða settu hendurnar hærra.",
+   "harder": "Dragðu hnéð í átt að gagnstæðum olnboga."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Farðu í armbeygjustöðu eða planka á framhandleggjum.",
+    "Haltu öxlunum fyrir ofan hendurnar eða olnbogana.",
+    "Hafðu fæturna saman og spenntu kvið og rass."
+   ],
+   "steps": [
+    "Hoppaðu með fæturna í sundur, aðeins breiðar en axlirnar.",
+    "Hoppaðu mjúklega með þá saman aftur.",
+    "Haltu mjöðmum og öxlum kyrrum."
+   ],
+   "good": "Fæturnir fara í sundur og saman á meðan mjaðmirnar eru kyrrar.",
+   "safety": "Til að sleppa við höggið af hoppinu skaltu stíga út með einum fæti í einu.",
+   "easier": "Stígðu út og inn í stað þess að hoppa.",
+   "harder": "Gerðu þetta í planka á framhandleggjum."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Leggstu á bekkinn með augun undir stönginni og fæturna þétt á gólfinu.",
+    "Haltu um stöngina aðeins breiðar en axlirnar með þumlana utan um hana. Neðst eiga framhandleggirnir að vera lóðréttir.",
+    "Dragðu herðablöðin aftur og niður og haltu mjöðmunum á bekknum."
+   ],
+   "steps": [
+    "Taktu stöngina úr rekkanum og haltu henni fyrir ofan axlirnar.",
+    "Láttu hana síga að neðra brjósti með upphandleggina um 45-70 gráður frá líkamanum.",
+    "Snertu brjóstið létt og pressaðu upp og aðeins aftur, án þess að láta stöngina skoppa."
+   ],
+   "good": "Stöngin snertir brjóstið létt og efst eru handleggirnir beinir.",
+   "safety": "Stilltu öryggisslárnar í brjósthæð eða æfðu með félaga. Ef þig verkjar í axlirnar skaltu nota þrengra grip.",
+   "easier": "Notaðu handlóð eða brjóstpressuvél.",
+   "harder": "Bíddu í 1 sekúndu á brjóstinu."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sestu á endann á sléttum bekk með handlóðin á hnjánum.",
+    "Leggstu aftur og hjálpaðu handlóðunum upp með hnjánum.",
+    "Dragðu herðablöðin aftur og niður og haltu mjöðmunum á bekknum."
+   ],
+   "steps": [
+    "Pressaðu handlóðunum upp fyrir ofan brjóstið.",
+    "Láttu þau síga við hlið brjóstsins, upphandleggir um 45 gráður frá líkamanum og framhandleggir lóðréttir.",
+    "Stoppaðu þegar þú finnur teygju í brjóstinu og pressaðu svo."
+   ],
+   "good": "Neðst eru handlóðin í hæð við brjóstið og efst eru handleggirnir beinir.",
+   "safety": "Eftir settið skaltu setja handlóðin á hnén og setjast upp. Ekki láta þau detta til hliðanna.",
+   "easier": "Notaðu minni þyngd eða einn handlegg í einu.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Stilltu bekkinn á 30-45 gráður.",
+    "Haltu um stöngina aðeins breiðar en axlirnar og þrýstu herðablöðunum í bekkinn.",
+    "Haltu fótunum á gólfinu og mjöðmunum á bekknum."
+   ],
+   "steps": [
+    "Færðu stöngina yfir efra brjóstið.",
+    "Láttu hana síga rétt niður fyrir viðbeinin, framhandleggir lóðréttir.",
+    "Pressaðu hana upp sömu leið."
+   ],
+   "good": "Stöngin snertir efra brjóstið eða kemur mjög nálægt því.",
+   "safety": "Notaðu öryggisslár eða æfðu með félaga.",
+   "easier": "Notaðu handlóð eða minni halla á bekknum.",
+   "harder": "Bíddu í 1 sekúndu neðst."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Stilltu bekkinn á 30-45 gráður.",
+    "Hvíldu handlóðin á hnjánum og hjálpaðu þeim upp með hnjánum þegar þú hallar þér aftur.",
+    "Dragðu herðablöðin aftur og niður."
+   ],
+   "steps": [
+    "Pressaðu handlóðunum upp fyrir ofan efra brjóstið.",
+    "Láttu þau síga við hlið brjóstsins, upphandleggir um 45 gráður frá líkamanum og framhandleggir lóðréttir.",
+    "Stoppaðu þegar þú finnur teygju í brjóstinu og pressaðu svo."
+   ],
+   "good": "Handlóðin eru í hæð við efra brjóstið og þú finnur teygju þar.",
+   "safety": "Eftir settið skaltu setja handlóðin á hnén og setjast upp. Ekki láta þau detta til hliðanna.",
+   "easier": "Notaðu minni þyngd eða einn handlegg í einu.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Festu fótleggina vel undir púðunum.",
+    "Haltu um stöngina aðeins breiðar en axlirnar og dragðu herðablöðin aftur.",
+    "Taktu stöngina úr rekkanum með hjálp félaga."
+   ],
+   "steps": [
+    "Láttu stöngina síga að neðra brjósti með stjórn.",
+    "Stoppaðu þegar hún snertir brjóstið létt.",
+    "Pressaðu hana upp þar til hún er fyrir ofan axlirnar."
+   ],
+   "good": "Stöngin snertir neðra brjóstið.",
+   "safety": "Ef þú missir stöngina rúllar hún að hálsinum, svo gerðu þetta aldrei án félaga. Forðastu stöður með höfuðið niður ef þú ert með háan blóðþrýsting eða gláku.",
+   "easier": "Notaðu handlóð eða brjóstpressuvél.",
+   "harder": "Láttu stöngina síga á 3-4 sekúndum."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Leggstu á bakið með fæturna á gólfinu og herðablöðin þétt að bekknum.",
+    "Haltu léttum handlóðum fyrir ofan brjóstið með lófana hvorn á móti öðrum.",
+    "Beygðu olnbogana aðeins og haltu því horni."
+   ],
+   "steps": [
+    "Opnaðu handleggina út til hliðanna í breiðum boga.",
+    "Stoppaðu þegar hendurnar eru í hæð við brjóstið.",
+    "Færðu þá til baka í sama boga, eins og þú sért að faðma tré."
+   ],
+   "good": "Neðst eru hendurnar í hæð við brjóst eða axlir. Ekki fara neðar.",
+   "safety": "Notaðu aldrei mikla þyngd hér. Ef þú finnur skarpa teygju í öxlinni skaltu gera hreyfinguna styttri.",
+   "easier": "Notaðu pec deck vélina eða trissur.",
+   "harder": "Bíddu í 1 sekúndu neðst."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Stilltu trissurnar í axlarhæð eða aðeins ofar.",
+    "Taktu skref fram, annar fóturinn fyrir framan, og hallaðu þér aðeins fram.",
+    "Haltu brjóstinu uppi og olnbogunum aðeins bognum."
+   ],
+   "steps": [
+    "Færðu hendurnar saman fyrir framan þig í breiðum boga.",
+    "Kreistu brjóstið í 1 sekúndu.",
+    "Opnaðu hægt þar til handleggirnir eru í axlarhæð."
+   ],
+   "good": "Hendurnar mætast fremst; aftast eru handleggirnir í axlarhæð.",
+   "safety": "Ef vírarnir toga þig aftur er þyngdin of mikil.",
+   "easier": "Notaðu minni þyngd eða sestu niður.",
+   "harder": "Haltu í 2 sekúndur fremst."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Stilltu trissurnar hátt fyrir neðra brjóst, í axlarhæð fyrir mitt brjóst eða lágt fyrir efra brjóst.",
+    "Stattu í miðjunni, taktu skref fram og hallaðu þér aðeins fram frá mjöðmunum.",
+    "Haltu öxlunum niðri og olnbogunum aðeins bognum."
+   ],
+   "steps": [
+    "Færðu hendurnar saman fyrir framan líkamann.",
+    "Ef það er þægilegt skaltu krossa úlnliðina aðeins og kreista brjóstið.",
+    "Opnaðu hægt þar til handleggirnir eru í línu við líkamann."
+   ],
+   "good": "Hendurnar mætast eða krossast aðeins fremst.",
+   "safety": "Ef þig verkjar framan í öxlina skaltu ekki krossa hendurnar.",
+   "easier": "Notaðu einn handlegg í einu.",
+   "harder": "Haltu krossuðu stöðunni í 2 sekúndur."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Stilltu sætið þannig að handföngin séu í hæð við mitt brjóstið.",
+    "Þrýstu baki og herðablöðum að púðanum og settu fæturna á gólfið.",
+    "Haltu úlnliðunum í línu við framhandleggina."
+   ],
+   "steps": [
+    "Ýttu handföngunum fram.",
+    "Stoppaðu stutt þegar handleggirnir eru beinir, án þess að smella olnbogunum í beina stöðu.",
+    "Farðu hægt til baka þar til þú finnur teygju í brjóstinu. Ekki láta lóðin skella saman."
+   ],
+   "good": "Aftast eru handföngin nálægt brjóstinu; fremst eru handleggirnir beinir.",
+   "safety": "Ef handföngin byrja langt fyrir aftan brjóstið skaltu færa upphafsstöðuna fram.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Ýttu með einum handlegg eða farðu til baka á 4 sekúndum."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Stilltu sætið þannig að hendurnar séu á milli brjóst- og axlarhæðar.",
+    "Þrýstu bakinu að púðanum.",
+    "Beygðu olnbogana aðeins og haltu því horni."
+   ],
+   "steps": [
+    "Færðu arma vélarinnar saman fyrir framan þig.",
+    "Kreistu brjóstið í 1 sekúndu.",
+    "Opnaðu hægt þar til þú finnur þægilega teygju í brjóstinu."
+   ],
+   "good": "Handföngin mætast fremst; aftast fara handleggirnir aðeins rétt aftur fyrir líkamann.",
+   "safety": "Veldu upphafsstöðu sem þvingar axlirnar ekki aftur.",
+   "easier": "Opnaðu minna.",
+   "harder": "Haltu í 2 sekúndur fremst."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stattu með fæturna í mjaðmabreidd og stöngina yfir miðjum fótunum.",
+    "Beygðu þig í mjöðmunum og gríptu um stöngina rétt utan við fótleggina.",
+    "Snertu stöngina með sköflungunum, lyftu brjóstinu og réttu úr bakinu. Axlirnar eru aðeins fyrir framan stöngina."
+   ],
+   "steps": [
+    "Andaðu djúpt að þér, spenntu kviðinn og strekktu handleggina við stöngina.",
+    "Ýttu gólfinu frá þér með fótunum. Brjóst og mjaðmir rísa saman og stöngin helst nálægt fótleggjunum.",
+    "Réttu alveg úr þér í lokin, ýttu svo mjöðmunum aftur og láttu stöngina síga á sama hátt."
+   ],
+   "good": "Efst eru mjaðmir og hné bein og líkaminn uppréttur, án þess að halla þér aftur.",
+   "safety": "Ljúktu settinu ef bakið byrjar að bogna. Ef þú ert með brjósklos eða bakverk núna skaltu leita fyrst til fagaðila. Ef þú heldur um stöngina með annan lófann upp og hinn niður getur það ofreynt tvíhöfðasinina í handleggnum þar sem lófinn snýr upp.",
+   "easier": "Settu stöngina á kubba eða notaðu trap bar.",
+   "harder": "Bættu við þyngd í litlum skrefum."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Haltu um stöngina aðeins breiðar en axlirnar með lófana frá þér.",
+    "Hangdu með beina handleggi og spenntu kviðinn.",
+    "Dragðu fyrst axlirnar niður, frá eyrunum."
+   ],
+   "steps": [
+    "Togaðu olnbogana niður að rifbeinunum til að lyfta þér.",
+    "Stoppaðu stutt þegar hakan nær stönginni.",
+    "Sígðu niður á 2-3 sekúndum þar til handleggirnir eru beinir."
+   ],
+   "good": "Efst er hakan í hæð við stöngina og neðst eru handleggirnir beinir.",
+   "safety": "Ekki hoppa niður af stönginni; notaðu þrep.",
+   "easier": "Notaðu teygju, vél með aðstoð eða gerðu aðeins hægu leiðina niður.",
+   "harder": "Hengdu þyngd um mittið."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Veldu aðstoðina á vélinni. Meiri þyngd á vélinni þýðir meiri aðstoð.",
+    "Haltu um handföngin aðeins breiðar en axlirnar og settu hnén á púðann, annað á eftir hinu.",
+    "Hangdu með beina handleggi og spenntu kviðinn."
+   ],
+   "steps": [
+    "Togaðu olnbogana niður að rifbeinunum til að lyfta þér.",
+    "Stoppaðu stutt þegar hakan nær stönginni.",
+    "Sígðu niður á 2-3 sekúndum þar til handleggirnir eru beinir."
+   ],
+   "good": "Efst er hakan í hæð við stöngina og neðst eru handleggirnir beinir.",
+   "safety": "Farðu af með eitt hné í einu og haltu þér þar til fóturinn er á þrepinu. Púðinn skýst upp.",
+   "easier": "Stilltu á meiri aðstoð eða notaðu þykkari teygju.",
+   "harder": "Minnkaðu aðstoðina aðeins á einnar til tveggja vikna fresti."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Stilltu púðann þannig að hann haldi lærunum föstum.",
+    "Haltu um stöngina aðeins breiðar en axlirnar.",
+    "Haltu brjóstinu uppi og hallaðu þér aftur um 20-30 gráður að hámarki."
+   ],
+   "steps": [
+    "Dragðu fyrst axlirnar niður.",
+    "Togaðu olnbogana niður og að líkamanum og færðu stöngina að efra brjósti.",
+    "Stoppaðu þegar olnbogarnir byrja að fara aftur í stað þess að fara niður og láttu stöngina svo rísa hægt."
+   ],
+   "good": "Stöngin kemur nálægt efra brjósti og efst eru handleggirnir beinir.",
+   "safety": "Ekki toga stöngina aftur fyrir hálsinn. Það hefur engan sannaðan ávinning og reynir of mikið á axlir og háls.",
+   "easier": "Notaðu þrengra grip eða grip þar sem lófarnir snúa hvor að öðrum.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Haltu um stöngina aðeins breiðar en axlirnar.",
+    "Beygðu hnén aðeins og ýttu mjöðmunum aftur þar til efri hluti líkamans er á milli 45 gráða og þess að vera næstum samsíða gólfinu.",
+    "Haltu bakinu beinu og láttu handleggina hanga."
+   ],
+   "steps": [
+    "Togaðu olnbogana aftur og færðu stöngina að naflanum.",
+    "Kreistu herðablöðin saman í 1 sekúndu.",
+    "Láttu stöngina síga hægt án þess að breyta halla efri hluta líkamans."
+   ],
+   "good": "Stöngin kemur nálægt naflanum og neðst eru handleggirnir beinir.",
+   "safety": "Þegar mjóbakið þreytist fer efri hluti líkamans að rísa. Ljúktu settinu þá.",
+   "easier": "Gerðu róður með stuðningi við brjóstið eða róður með handlóði og einum handlegg.",
+   "harder": "Byrjaðu hverja endurtekningu með stöngina á gólfinu."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Haltu um breiða stöng aðeins breiðar en axlirnar.",
+    "Sittu með beint bak og hnén aðeins bogin.",
+    "Lyftu brjóstinu og dragðu axlirnar niður."
+   ],
+   "steps": [
+    "Togaðu olnbogana út og aftur og færðu stöngina að neðra brjósti.",
+    "Kreistu herðablöðin saman í 1 sekúndu.",
+    "Slakaðu hægt til baka þar til handleggirnir eru beinir, án þess að kryppa bakið."
+   ],
+   "good": "Olnbogarnir eru í línu við líkamann eða aðeins fyrir aftan hann.",
+   "easier": "Notaðu vél með stuðningi við brjóstið.",
+   "harder": "Haltu í 2 sekúndur aftast."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Settu fæturna á pallinn og beygðu hnén aðeins.",
+    "Taktu um handfangið og sittu með beint bak.",
+    "Lyftu brjóstinu og spenntu kviðinn."
+   ],
+   "steps": [
+    "Dragðu fyrst herðablöðin aftur.",
+    "Togaðu handfangið að naflanum með olnbogana nálægt líkamanum.",
+    "Kreistu í 1 sekúndu og slakaðu hægt til baka þar til handleggirnir eru beinir."
+   ],
+   "good": "Olnbogarnir eru aðeins fyrir aftan líkamann; fremst eru handleggirnir beinir.",
+   "safety": "Ekki kryppa bakið þegar þú tekur upp eða leggur frá þér þyngdina.",
+   "easier": "Gerðu róður með stuðningi við brjóstið.",
+   "harder": "Farðu til baka á 4 sekúndum."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Stilltu púðann þannig að efri brún hans sé við efra brjóstið.",
+    "Settu fæturna þétt niður og hallaðu brjóstinu að púðanum.",
+    "Réttu úr handleggjunum og taktu um handföngin."
+   ],
+   "steps": [
+    "Togaðu olnbogana aftur og færðu þyngdina að líkamanum.",
+    "Kreistu herðablöðin saman í 1 sekúndu.",
+    "Láttu síga hægt þar til handleggirnir eru beinir."
+   ],
+   "good": "Efst fara olnbogarnir aftur fyrir líkamann og neðst eru handleggirnir beinir.",
+   "safety": "Án stuðnings við brjóstið skaltu halda bakinu beinu og hætta þegar það þreytist.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Haltu í 2 sekúndur efst."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Settu aðra höndina á bekkinn undir öxlinni og annað hnéð undir mjöðminni.",
+    "Réttu úr bakinu og haltu hálsinum löngum.",
+    "Taktu handlóðið með hinni hendinni og réttu úr handleggnum."
+   ],
+   "steps": [
+    "Togaðu olnbogann aftur að mjöðminni.",
+    "Stoppaðu stutt í hæsta punktinum sem þú nærð án þess að snúa líkamanum.",
+    "Láttu síga hægt þar til handleggurinn er beinn, án þess að láta öxlina detta."
+   ],
+   "good": "Efst fer olnboginn aftur fyrir líkamann og neðst er handleggurinn beinn.",
+   "safety": "Ekki grípa handlóðið af gólfinu með bogið bak; beygðu hnén.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Haltu teygjunni í 1 sekúndu neðst."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Stilltu trissuna efst og festu beina stöng eða reipi.",
+    "Taktu eitt eða tvö skref aftur, hallaðu þér fram frá mjöðmunum og beygðu hnén aðeins.",
+    "Réttu úr handleggjunum með olnbogana aðeins bogna og haltu því horni."
+   ],
+   "steps": [
+    "Færðu stöngina niður að lærunum í breiðum boga.",
+    "Kreistu vöðvana á hliðum baksins í 1 sekúndu.",
+    "Láttu hana rísa hægt þar til handleggirnir eru í höfuðhæð."
+   ],
+   "good": "Neðst eru hendurnar við lærin og efst í eyrnahæð.",
+   "easier": "Stattu uppréttari og gerðu styttri hreyfingu.",
+   "harder": "Haltu teygjunni í 1 sekúndu efst."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Stilltu stöngina í rekkanum í hæð við efra brjóst og haltu um hana aðeins breiðar en axlirnar.",
+    "Hvíldu stöngina á efra brjósti með olnbogana aðeins fyrir framan hana.",
+    "Spenntu rass og kvið."
+   ],
+   "steps": [
+    "Færðu höfuðið aðeins aftur og pressaðu stöngina beint upp, nálægt andlitinu.",
+    "Þegar stöngin fer fram hjá enninu skaltu færa höfuðið milli handleggjanna.",
+    "Stoppaðu stutt efst og láttu stöngina síga sömu leið að efra brjósti."
+   ],
+   "good": "Efst eru stöng, axlir, mjaðmir og miðjir fætur í einni línu.",
+   "safety": "Ef þú getur ekki lyft handleggjunum yfir höfuð án þess að fetta bakið skaltu byrja sitjandi eða með handlóðum.",
+   "easier": "Gerðu axlapressu með handlóðum sitjandi.",
+   "harder": "Bíddu í 1 sekúndu neðst."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Stilltu bekkinn á 75-85 gráður.",
+    "Þrýstu mjöðmum og baki að púðanum og settu fæturna á gólfið.",
+    "Færðu handlóðin í axlarhæð með olnbogana aðeins fyrir framan líkamann."
+   ],
+   "steps": [
+    "Pressaðu handlóðunum upp og aðeins inn.",
+    "Stoppaðu stutt þegar handleggirnir eru beinir, án þess að slá handlóðunum saman.",
+    "Láttu síga hægt þar til handlóðin eru á milli eyrna- og axlarhæðar."
+   ],
+   "good": "Neðst eru handlóðin á milli eyrna- og axlarhæðar og efst eru handleggirnir beinir.",
+   "safety": "Notaðu hnén til að hjálpa handlóðunum upp í upphafsstöðuna.",
+   "easier": "Notaðu einn handlegg í einu eða vél.",
+   "harder": "Bíddu í 1 sekúndu neðst."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Beygðu þig fram frá mjöðmunum þar til efri hluti líkamans er næstum samsíða gólfinu eða hallaðu brjóstinu að hallandi bekk.",
+    "Haltu á léttum handlóðum með lófana hvorn á móti öðrum.",
+    "Beygðu olnbogana aðeins og haltu því horni."
+   ],
+   "steps": [
+    "Opnaðu handleggina út til hliðanna í axlarhæð.",
+    "Haltu höndunum í línu við eyrun; ekki toga í átt að mjöðmunum.",
+    "Stoppaðu stutt og láttu síga hægt."
+   ],
+   "good": "Handleggirnir eru í línu við líkamann.",
+   "safety": "Ef mjóbakið þreytist skaltu nota útgáfuna með bekk.",
+   "easier": "Hallaðu brjóstinu að bekk sem er stilltur á 45 gráður.",
+   "harder": "Haltu í 2 sekúndur efst."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sestu á bekk með uppréttu baki.",
+    "Haltu handlóðunum í hökuhæð með lófana að þér.",
+    "Spenntu kviðinn og þrýstu bakinu að púðanum."
+   ],
+   "steps": [
+    "Opnaðu olnbogana út til hliðanna og snúðu lófunum fram.",
+    "Pressaðu upp um leið og þú klárar snúninginn.",
+    "Láttu síga á sama hátt og snúðu til baka."
+   ],
+   "good": "Neðst snúa lófarnir að þér og efst snúa þeir fram.",
+   "safety": "Ef þig verkjar í axlirnar skaltu gera handlóðapressu án snúnings.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Stilltu trissuna í augnhæð og festu reipi.",
+    "Haltu um enda reipisins með þumlana að þér.",
+    "Taktu eitt eða tvö skref aftur og réttu úr þér."
+   ],
+   "steps": [
+    "Togaðu reipið að andlitinu með olnbogana hátt og vítt.",
+    "Í lokin skaltu færa hendurnar í sundur við eyrun og snúa þumlunum aftur.",
+    "Stoppaðu í 1-2 sekúndur og slakaðu hægt til baka þar til handleggirnir eru beinir."
+   ],
+   "good": "Hendurnar eru við eyrun og olnbogarnir í axlarhæð.",
+   "safety": "Þetta er ekki æfing fyrir mikla þyngd; markmiðið er stjórn.",
+   "easier": "Notaðu teygju.",
+   "harder": "Haltu í 3 sekúndur í lokin."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Haltu um stöngina breiðar en axlirnar.",
+    "Réttu úr þér með axlirnar aftur.",
+    "Ef þú hefur einhvern tíma átt við axlarvandamál að stríða skaltu sleppa þessari æfingu og lyfta handleggjunum til hliðar."
+   ],
+   "steps": [
+    "Opnaðu olnbogana út til hliðanna og lyftu stönginni nálægt líkamanum.",
+    "Stoppaðu áður en olnbogarnir ná axlarhæð eða þegar þeir ná henni.",
+    "Láttu síga hægt."
+   ],
+   "good": "Stöngin er við mitt brjóstið og olnbogarnir ekki hærra en axlirnar.",
+   "safety": "Þessi hreyfing getur klemmt öxlina og sérfræðingar eru ósammála um hana. Ekki gera hana ef þig verkjar í axlirnar.",
+   "easier": "Notaðu handlóð eða lyftu handleggjunum til hliðar í staðinn.",
+   "harder": "Gerðu fleiri endurtekningar í stað þess að bæta við þyngd."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Haltu um stöngina í axlarbreidd með lófana upp.",
+    "Haltu olnbogunum við líkamann.",
+    "Spenntu kvið og rass."
+   ],
+   "steps": [
+    "Haltu olnbogunum kyrrum og beygðu handleggina til að lyfta stönginni fram fyrir axlirnar.",
+    "Kreistu stutt efst.",
+    "Láttu síga á 2-3 sekúndum þar til handleggirnir eru beinir."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst eru framhandleggirnir næstum lóðréttir.",
+   "safety": "Ef þig verkjar í úlnliðina skaltu nota EZ-stöng.",
+   "easier": "Notaðu handlóð eða trissu.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Stilltu sætið þannig að handarkrikarnir hvíli á efri brún púðans.",
+    "Leggðu upphandleggina alveg á púðann.",
+    "Haltu um stöngina í axlarbreidd."
+   ],
+   "steps": [
+    "Beygðu handleggina og lyftu þyngdinni að öxlunum.",
+    "Kreistu stutt efst.",
+    "Láttu síga á 3 sekúndum þar til handleggirnir eru næstum beinir. Ekki láta þyngdina detta neðst."
+   ],
+   "good": "Neðst eru handleggirnir beinir en þú hefur enn stjórn á þyngdinni.",
+   "safety": "Álagið á tvíhöfðasinina er mest neðst og í sjaldgæfum tilvikum hefur verið greint frá því að sinin hafi slitnað. Bættu við þyngd í litlum skrefum.",
+   "easier": "Notaðu vélina eða eitt handlóð í einu.",
+   "harder": "Bíddu í 1 sekúndu neðst með stjórn."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Stilltu sætið þannig að olnbogarnir séu í línu við snúningspunkt vélarinnar.",
+    "Leggðu upphandleggina á púðann.",
+    "Taktu um handföngin með lófana upp."
+   ],
+   "steps": [
+    "Beygðu handleggina og togaðu handföngin að öxlunum.",
+    "Kreistu í 1 sekúndu.",
+    "Slakaðu til baka á 2-3 sekúndum þar til handleggirnir eru beinir. Ekki láta lóðin skella saman."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst alveg bognir.",
+   "safety": "Hættu ef þú finnur skarpan verk framan í olnboganum.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Notaðu einn handlegg í einu."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Stilltu trissuna neðst og festu eitt handfang.",
+    "Snúðu baki í vírinn og taktu skref fram.",
+    "Láttu handlegginn teygjast aftur fyrir líkamann með brjóstið fram."
+   ],
+   "steps": [
+    "Haltu olnboganum aftur og togaðu handfangið að öxlinni.",
+    "Kreistu stutt.",
+    "Slakaðu hægt til baka þar til handleggurinn er alveg beinn fyrir aftan þig."
+   ],
+   "good": "Neðst er handleggurinn beinn fyrir aftan líkamann.",
+   "safety": "Ef þig verkjar framan í öxlina skaltu standa nær vírnum.",
+   "easier": "Gerðu venjulega tvíhöfðabeygju í trissu.",
+   "harder": "Haltu teygjunni í 1-2 sekúndur neðst."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Stilltu bekkinn á 45-60 gráður og hallaðu brjóstinu að honum.",
+    "Láttu handleggina hanga beint niður.",
+    "Þrýstu tánum þétt í gólfið."
+   ],
+   "steps": [
+    "Beygðu olnbogana og lyftu þyngdinni án þess að hreyfa upphandleggina neitt.",
+    "Kreistu í 1 sekúndu efst.",
+    "Láttu síga hægt þar til handleggirnir eru beinir."
+   ],
+   "good": "Neðst hanga handleggirnir beinir og efst eru þeir alveg bognir.",
+   "easier": "Notaðu léttari handlóð.",
+   "harder": "Haltu í 2 sekúndur efst."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Stilltu trissuna fyrir ofan höfuðið og festu stöng eða reipi.",
+    "Stattu nálægt vélinni og hallaðu þér aðeins fram.",
+    "Haltu olnbogunum föstum við líkamann."
+   ],
+   "steps": [
+    "Þrýstu stönginni niður að lærunum og hreyfðu aðeins framhandleggina.",
+    "Þegar handleggirnir eru beinir skaltu kreista í 1 sekúndu án þess að smella olnbogunum í beina stöðu.",
+    "Láttu hana rísa hægt þar til framhandleggirnir eru í brjósthæð."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst eru hendurnar í brjósthæð.",
+   "safety": "Ef þig verkjar í olnbogana skaltu nota reipi og minni þyngd.",
+   "easier": "Notaðu teygju.",
+   "harder": "Togaðu enda reipisins í sundur neðst."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Haltu einu handlóði með báðum höndum undir efri plötunni.",
+    "Lyftu því yfir höfuð og settu annan fótinn aðeins fram.",
+    "Dragðu rifbeinin niður og láttu olnbogana vísa fram."
+   ],
+   "steps": [
+    "Haltu upphandleggjunum kyrrum og láttu handlóðið síga aftur fyrir höfuðið.",
+    "Stoppaðu þegar olnbogarnir eru í um 90 gráðum eða þú finnur þægilega teygju.",
+    "Réttu handleggina upp."
+   ],
+   "good": "Neðst er handlóðið fyrir aftan hálsinn og efst eru handleggirnir beinir.",
+   "safety": "Athugaðu hvort handlóðið sé rétt fest. Ef þig verkjar í axlirnar með handleggina yfir höfði skaltu þrýsta trissunni niður í staðinn.",
+   "easier": "Notaðu einn handlegg með lítilli þyngd eða trissu.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Leggstu á bekk með fæturna á gólfinu.",
+    "Haltu um EZ-stöng í axlarbreidd eða aðeins þrengra.",
+    "Réttu úr handleggjunum og hallaðu upphandleggjunum aðeins að höfðinu."
+   ],
+   "steps": [
+    "Haltu upphandleggjunum kyrrum og beygðu aðeins olnbogana.",
+    "Láttu stöngina síga rétt aftur fyrir ennið.",
+    "Réttu úr handleggjunum og ekki láta olnbogana fara út."
+   ],
+   "good": "Neðst er stöngin rétt fyrir aftan ennið og efst eru handleggirnir beinir.",
+   "safety": "Þyngdin er fyrir ofan andlitið, svo æfðu með félaga eða notaðu handlóð. Ef þig verkjar í olnbogana skaltu skipta yfir í að þrýsta trissunni niður.",
+   "easier": "Notaðu handlóð eða leggstu á gólfið.",
+   "harder": "Bíddu í 1 sekúndu neðst."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Haltu um stöngina í axlarbreidd. Ekki hafa hendurnar svo nálægt að þær snertist.",
+    "Dragðu herðablöðin aftur og settu fæturna á gólfið.",
+    "Færðu stöngina yfir axlirnar."
+   ],
+   "steps": [
+    "Láttu stöngina síga að neðra brjósti með olnbogana nálægt rifbeinunum.",
+    "Stoppaðu þegar hún snertir brjóstið létt.",
+    "Pressaðu þar til handleggirnir eru beinir."
+   ],
+   "good": "Stöngin snertir brjóstið og efst eru handleggirnir beinir.",
+   "safety": "Notaðu öryggisslár eða æfðu með félaga. Ef þig verkjar í úlnliðina skaltu halda aðeins breiðar um stöngina.",
+   "easier": "Notaðu handlóð eða vél.",
+   "harder": "Bíddu í 1 sekúndu á brjóstinu."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Settu aðra höndina á bekk eða á hnéð og beygðu þig fram frá mjöðmunum.",
+    "Haltu bakinu beinu.",
+    "Lyftu upphandleggnum þar til hann er í línu við líkamann og beygðu olnbogann í 90 gráður."
+   ],
+   "steps": [
+    "Haltu upphandleggnum kyrrum og færðu framhandlegginn aftur.",
+    "Þegar handleggurinn er beinn skaltu kreista í 1 sekúndu.",
+    "Farðu hægt til baka í 90 gráður."
+   ],
+   "good": "Aftast er handleggurinn alveg beinn.",
+   "easier": "Notaðu einn handlegg og litla þyngd.",
+   "harder": "Notaðu trissu."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Haltu einu handlóði lóðréttu með báðum höndum nálægt brjóstinu.",
+    "Hafðu fæturna um það bil í axlarbreidd og snúðu tánum aðeins út.",
+    "Olnbogar vísa niður, brjóstið uppi og kviðurinn spenntur."
+   ],
+   "steps": [
+    "Beygðu mjaðmir og hné saman og sestu niður milli fótanna. Hnén fylgja stefnu tánna.",
+    "Láttu olnbogana fara milli hnjánna og haltu handlóðinu upp við brjóstið.",
+    "Ýttu gólfinu frá þér með allri ilinni. Brjóst og mjaðmir rísa saman."
+   ],
+   "good": "Lærin eru næstum samsíða gólfinu, eða eins djúpt og þú kemst án þess að lyfta hælunum eða kryppa mjóbakið.",
+   "safety": "Ekki láta handlóðið toga þig fram. Ef það gerist skaltu nota minni þyngd.",
+   "easier": "Gerðu hnébeygju án þyngdar eða niður á kassa.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Stilltu stöngina aðeins neðar en axlarhæð og hvíldu hana á efra bakinu, ekki á hálsinum.",
+    "Kreistu herðablöðin saman, haltu fast um stöngina og stígðu aftur í 2-3 litlum skrefum.",
+    "Hafðu fæturna um það bil í axlarbreidd og snúðu tánum aðeins út."
+   ],
+   "steps": [
+    "Andaðu að þér og spenntu allt kviðsvæðið.",
+    "Beygðu mjaðmir og hné saman og sestu niður milli fótanna. Hnén fylgja stefnu tánna.",
+    "Ýttu gólfinu frá þér með allri ilinni. Brjóst og mjaðmir rísa saman."
+   ],
+   "good": "Lærin eru næstum samsíða gólfinu, eða eins djúpt og þú kemst án þess að lyfta hælunum eða kryppa mjóbakið.",
+   "safety": "Stilltu öryggisslárnar við neðsta punktinn þinn. Það er eðlilegt að hnén fari aðeins fram fyrir tærnar; ef þú þvingar þau aftur færist álagið á mjaðmir og mjóbak.",
+   "easier": "Gerðu goblet-hnébeygju eða hnébeygju niður á kassa.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Þrýstu baki og mjöðmum alveg að púðanum.",
+    "Settu fæturna á miðjan pallinn, á milli mjaðma- og axlarbreiddar.",
+    "Haltu þyngdinni með fótleggjunum áður en þú losar öryggislásinn."
+   ],
+   "steps": [
+    "Beygðu hnén í stefnu tánna og láttu pallinn síga.",
+    "Stoppaðu þegar hnén eru í um 90 gráðum eða rétt áður en mjaðmirnar lyftast frá púðanum.",
+    "Ýttu í gegnum hæla og miðja fætur og endaðu án þess að læsa hnjánum alveg."
+   ],
+   "good": "Neðst eru hnén í um 90 gráðum og mjaðmirnar á púðanum; efst eru hnén aðeins bogin.",
+   "safety": "Aldrei smella hnjánum í beina stöðu. Haltu í handföngin á hliðunum og ekki hafa hendurnar á hnjánum.",
+   "easier": "Notaðu minni þyngd og styttri hreyfingu.",
+   "harder": "Notaðu einn fótlegg í einu."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Réttu úr þér, með fæturna í mjaðmabreidd.",
+    "Haltu handlóðum við síðurnar eða byrjaðu án þyngdar.",
+    "Spenntu kviðinn og horfðu fram."
+   ],
+   "steps": [
+    "Taktu meðalstórt skref fram.",
+    "Beygðu bæði hnén og láttu aftara hnéð síga þar til það er nokkra sentimetra frá gólfinu.",
+    "Ýttu í gegnum allan fremri fótinn og stattu upp."
+   ],
+   "good": "Fremra lærið er næstum samsíða gólfinu og aftara hnéð stoppar áður en það snertir það.",
+   "safety": "Ef þig verkjar í hnén er oftast þægilegra að stíga aftur.",
+   "easier": "Vertu á sama stað án þess að stíga eða haltu í eitthvað.",
+   "harder": "Gerðu gangandi framstig eða notaðu meiri þyngd."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stattu fyrir framan traustan kassa eða bekk sem er ekki hærri en hnéð.",
+    "Settu allan fótinn á hann, hælinn líka.",
+    "Spenntu kviðinn og horfðu fram."
+   ],
+   "steps": [
+    "Ýttu í gegnum fótinn á kassanum og réttu alveg úr þér.",
+    "Ekki spyrna með fætinum á gólfinu; hann fylgir bara með.",
+    "Stígðu hægt niður með sama fæti. Kláraðu aðra hliðina eða skiptu um fót."
+   ],
+   "good": "Efst eru hné og mjöðm bein og þú stendur kyrr í smástund.",
+   "safety": "Gakktu úr skugga um að kassinn geti ekki runnið til eða oltið.",
+   "easier": "Notaðu lægra þrep eða haltu í eitthvað.",
+   "harder": "Haltu á handlóðum eða sígðu niður á 3 sekúndum."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Þrýstu bakinu að púðanum og hafðu hnén í línu við snúningspunkt vélarinnar.",
+    "Stilltu neðri púðann rétt fyrir ofan ökklana.",
+    "Haltu í handföngin á hliðunum."
+   ],
+   "steps": [
+    "Réttu úr fótleggjunum.",
+    "Kreistu í 1 sekúndu efst. Ekki sparka þyngdinni upp.",
+    "Láttu síga hægt þar til hnén eru í um 90 gráðum."
+   ],
+   "good": "Efst eru fótleggirnir beinir og neðst eru hnén bogin í að minnsta kosti 90 gráður.",
+   "safety": "Eftir krossbandsaðgerð eða ef þú ert með hnéverk skaltu spyrja fagaðila áður en þú gerir þetta.",
+   "easier": "Notaðu litla þyngd innan verkjalausra marka.",
+   "harder": "Notaðu einn fótlegg í einu eða haltu í 2 sekúndur efst."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Hafðu hnén í línu við snúningspunkt vélarinnar.",
+    "Stilltu púðann aðeins fyrir ofan hælana, undir kálfunum.",
+    "Liggjandi: þrýstu mjöðmunum í púðann. Sitjandi: hertu púðann yfir lærunum."
+   ],
+   "steps": [
+    "Dragðu hælana að rassinum.",
+    "Þegar hnén eru bogin meira en 90 gráður skaltu kreista í 1 sekúndu.",
+    "Slakaðu hægt til baka þar til fótleggirnir eru næstum beinir."
+   ],
+   "good": "Hnén beygjast meira en 90 gráður og fótleggirnir lengjast á leiðinni til baka.",
+   "safety": "Ef þú færð krampa aftan í lærin skaltu nota minni þyngd.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Notaðu einn fótlegg í einu. Ef báðar vélarnar eru í ræktinni byggir sú sitjandi vöðvann betur upp."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Haltu stönginni fyrir framan lærin í axlarbreidd.",
+    "Hafðu fæturna í mjaðmabreidd, beygðu hnén aðeins og haltu því horni.",
+    "Lyftu brjóstinu og haltu öxlunum aftur."
+   ],
+   "steps": [
+    "Ýttu mjöðmunum aftur eins og þú viljir snerta vegginn fyrir aftan þig.",
+    "Renndu stönginni niður nálægt fótleggjunum.",
+    "Stoppaðu þegar mjaðmirnar komast ekki lengra aftur, ýttu þeim svo fram og stattu upp."
+   ],
+   "good": "Hjá flestum endar stöngin á milli svæðisins rétt fyrir neðan hné og miðs sköflungs. Liðleikinn þinn ræður, ekki gólfið.",
+   "safety": "Ekki kryppa bakið til að fara dýpra. Ef þú ert með bakverk skaltu spyrja fagaðila fyrst.",
+   "easier": "Notaðu handlóð og styttri hreyfingu.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Haltu handlóðunum fyrir framan lærin með lófana að þér.",
+    "Hafðu fæturna í mjaðmabreidd, beygðu hnén aðeins og haltu því horni.",
+    "Lyftu brjóstinu og haltu öxlunum aftur."
+   ],
+   "steps": [
+    "Ýttu mjöðmunum aftur eins og þú viljir snerta vegginn fyrir aftan þig.",
+    "Láttu handlóðin renna niður nálægt fótleggjunum.",
+    "Stoppaðu þegar mjaðmirnar komast ekki lengra aftur, ýttu þeim svo fram og stattu upp."
+   ],
+   "good": "Hjá flestum enda handlóðin á milli svæðisins rétt fyrir neðan hné og miðs sköflungs. Liðleikinn þinn ræður, ekki gólfið.",
+   "safety": "Ekki kryppa bakið til að fara dýpra. Ef þú ert með bakverk skaltu spyrja fagaðila fyrst.",
+   "easier": "Notaðu minni þyngd og styttri hreyfingu.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Hafðu fæturna langt í sundur og snúðu tánum 30-45 gráður út.",
+    "Stöngin er yfir miðjum fótunum. Haltu um hana í axlarbreidd með hendurnar milli fótleggjanna.",
+    "Ýttu hnjánum í stefnu tánna, lyftu brjóstinu og haltu öxlunum aðeins fyrir framan stöngina."
+   ],
+   "steps": [
+    "Andaðu að þér, spenntu kviðinn og strekktu handleggina við stöngina.",
+    "Haltu hnjánum út og ýttu gólfinu í sundur með fótunum.",
+    "Þegar stöngin fer fram hjá hnjánum skaltu færa mjaðmirnar fram og rétta úr þér. Láttu síga með stjórn."
+   ],
+   "good": "Efst réttast mjaðmir og hné samtímis, án þess að halla sér aftur.",
+   "safety": "Lóðaplöturnar geta verið mjög nálægt tánum, svo athugaðu það áður en þú lyftir. Ef þig verkjar í nárann skaltu standa þrengra.",
+   "easier": "Gerðu sumo-réttstöðulyftu með ketilbjöllu.",
+   "harder": "Bættu við þyngd í litlum skrefum."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Hvíldu neðri brún herðablaðanna á bekk.",
+    "Settu stöngina með púða í mjaðmafellinguna.",
+    "Hafðu fæturna þannig að sköflungarnir séu lóðréttir efst."
+   ],
+   "steps": [
+    "Dragðu hökuna aðeins inn og haltu rifbeinunum niðri.",
+    "Ýttu í gegnum hælana og lyftu mjöðmunum þar til þær eru í hæð við axlir og hné.",
+    "Kreistu í 1-2 sekúndur og láttu síga hægt."
+   ],
+   "good": "Efst er efri hluti líkamans samsíða gólfinu og sköflungarnir lóðréttir.",
+   "safety": "Gakktu úr skugga um að bekkurinn geti ekki runnið til. Kreistu rassinn efst í stað þess að fetta bakið.",
+   "easier": "Gerðu mjaðmalyftu á gólfinu.",
+   "harder": "Notaðu annan fótinn eða haltu í 3 sekúndur efst."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Stilltu trissuna neðst og festu ökklaólina.",
+    "Snúðu að vélinni, haltu í hana og hallaðu þér aðeins fram.",
+    "Beygðu hné standfótarins aðeins og spenntu kviðinn."
+   ],
+   "steps": [
+    "Færðu fótlegginn aftur og aðeins upp frá mjöðminni.",
+    "Farðu aðeins eins langt og mjóbakið helst kyrrt og kreistu svo í 1 sekúndu.",
+    "Farðu hægt til baka."
+   ],
+   "good": "Hreyfingunni lýkur áður en mjóbakið fettist. Þetta er lítil hreyfing.",
+   "easier": "Gerðu þetta á fjórum fótum án þyngdar.",
+   "harder": "Haltu í 2-3 sekúndur efst."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Settu utanverð hnén að púðunum.",
+    "Sittu með beint bak eða hallaðu þér aðeins fram frá mjöðmunum.",
+    "Haltu í handföngin og spenntu kviðinn."
+   ],
+   "steps": [
+    "Ýttu hnjánum út eins langt og þægilegt er.",
+    "Kreistu í 1 sekúndu.",
+    "Lokaðu hægt án þess að láta lóðin skella saman."
+   ],
+   "good": "Víðasta staðan sem þú nærð á meðan efri hluti líkamans er kyrr.",
+   "safety": "Hættu ef þú finnur skarpan verk utan á mjöðminni.",
+   "easier": "Notaðu teygju.",
+   "harder": "Haltu opnu stöðunni í 2-3 sekúndur."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stattu fyrir framan bekk sem er um það bil í hnéhæð.",
+    "Settu ristina á aftari fætinum á bekkinn.",
+    "Færðu fremri fótinn nógu langt fram til að hællinn haldist niðri neðst."
+   ],
+   "steps": [
+    "Hafðu um 80 prósent af þunganum á fremri fætinum.",
+    "Sígðu beint niður og færðu aftara hnéð nálægt gólfinu.",
+    "Ýttu í gegnum allan fremri fótinn og stattu upp."
+   ],
+   "good": "Fremra lærið er næstum samsíða gólfinu.",
+   "safety": "Finndu fyrst jafnvægið án þyngdar.",
+   "easier": "Haltu aftari fætinum á gólfinu.",
+   "harder": "Bættu við handlóðum. Hallaðu þér aðeins fram frá mjöðmunum til að rassvöðvarnir vinni meira."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Settu framhluta fótanna á þrep og láttu hælana hanga.",
+    "Haltu í eitthvað.",
+    "Haltu hnjánum beinum en ekki læstum."
+   ],
+   "steps": [
+    "Láttu hælana síga þar til þú finnur teygju og bíddu í 1 sekúndu.",
+    "Lyftu þér eins hátt og þú getur upp á táberg.",
+    "Kreistu í 1 sekúndu og láttu síga á 2-3 sekúndum."
+   ],
+   "good": "Neðst eru hælarnir lægri en þrepið og efst stendurðu hátt á tánum.",
+   "safety": "Ef þú ert með verk í hásin skaltu ekki fara alla leið niður.",
+   "easier": "Notaðu báða fætur á sléttu gólfi.",
+   "harder": "Notaðu einn fót í einu."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Settu framhluta fótanna á pallinn.",
+    "Stilltu púðann á lærin, rétt fyrir ofan hnén.",
+    "Losaðu öryggislásinn."
+   ],
+   "steps": [
+    "Láttu hælana síga eins langt og þú getur og bíddu í 1 sekúndu.",
+    "Lyftu þér eins hátt og þú getur og kreistu.",
+    "Farðu hægt til baka."
+   ],
+   "good": "Neðst finnurðu fulla teygju og efst ferðu alla leið upp.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Bíddu í 2 sekúndur neðst."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Stilltu axlapúðana að hæð þinni.",
+    "Settu framhluta fótanna á pallinn.",
+    "Haltu hnjánum beinum en ekki læstum og spenntu kviðinn."
+   ],
+   "steps": [
+    "Láttu hælana síga hægt þar til þú finnur teygju og bíddu í 1 sekúndu.",
+    "Lyftu þér eins hátt og þú getur upp á táberg.",
+    "Kreistu í 1 sekúndu og láttu síga hægt."
+   ],
+   "good": "Neðst eru hælarnir lægri en pallurinn og efst nærðu hæsta punktinum þínum.",
+   "safety": "Ekki fetta mjóbakið undir mikilli þyngd.",
+   "easier": "Gerðu þetta á þrepi án þyngdar.",
+   "harder": "Notaðu einn fót í einu. Til að byggja upp kálfana virkar betur að standa en að sitja."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Þrýstu baki og mjöðmum að púðanum og settu axlirnar undir axlapúðana.",
+    "Hafðu fæturna í axlarbreidd á miðjum pallinum og snúðu tánum aðeins út.",
+    "Losaðu öryggislásinn aðeins þegar fótleggirnir halda þyngdinni."
+   ],
+   "steps": [
+    "Beygðu hnén í stefnu tánna og sígðu hægt.",
+    "Stoppaðu þegar lærin eru samsíða pallinum eða áður en hælarnir lyftast.",
+    "Ýttu með allri ilinni og ekki læsa hnjánum alveg."
+   ],
+   "good": "Lærin eru samsíða pallinum eða aðeins neðar og hælarnir niðri.",
+   "safety": "Ef fæturnir eru of ofarlega á pallinum lyftast mjaðmirnar frá púðanum neðst og mjóbakið tekur við álaginu.",
+   "easier": "Notaðu stutta hreyfingu og litla þyngd.",
+   "harder": "Bíddu í 1-2 sekúndur neðst."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Leggstu á bakið með hnén bogin.",
+    "Haltu lóðaplötu á brjóstinu eða fyrir ofan það með beina handleggi.",
+    "Færðu mjóbakið nær gólfinu."
+   ],
+   "steps": [
+    "Dragðu rifbeinin að mjöðmunum og lyftu herðablöðunum frá gólfinu.",
+    "Kreistu í 1 sekúndu.",
+    "Láttu síga hægt án þess að slaka á kviðnum."
+   ],
+   "good": "Herðablöðin lyftast frá gólfinu og mjóbakið helst niðri.",
+   "safety": "Ef þig verkjar í hálsinn skaltu styðja við höfuðið með annarri hendi.",
+   "easier": "Gerðu kviðkreppur án þyngdar.",
+   "harder": "Haltu í 2 sekúndur efst."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Haltu um stöngina í axlarbreidd.",
+    "Dragðu axlirnar frá eyrunum og hættu að sveiflast.",
+    "Hallaðu mjöðmunum aðeins inn undir líkamann."
+   ],
+   "steps": [
+    "Lyftu fótleggjum eða hnjám fyrir framan þig.",
+    "Rúllaðu mjöðmunum að brjóstinu efst. Það er sá hluti sem reynir í raun á kviðvöðvana.",
+    "Láttu síga hægt án þess að sveiflast."
+   ],
+   "good": "Lærin eru ofar en lárétt og mjaðmirnar rúllast upp.",
+   "safety": "Ef þig verkjar í axlirnar skaltu nota stand með stuðningi fyrir framhandleggina.",
+   "easier": "Beygðu hnén.",
+   "harder": "Haltu fótleggjunum beinum."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Krjúptu að trissunni og haltu reipinu báðum megin við höfuðið.",
+    "Haltu mjöðmunum föstum fyrir ofan hnén.",
+    "Byrjaðu með langt bak."
+   ],
+   "steps": [
+    "Rúllaðu efri hluta líkamans eins og þú sért að draga rifbeinin að mjöðmunum.",
+    "Þegar olnbogarnir koma nálægt lærunum skaltu kreista í 1 sekúndu.",
+    "Farðu hægt upp án þess að slaka á kviðnum."
+   ],
+   "good": "Olnbogarnir koma nálægt miðjum lærum og mjaðmirnar hreyfast ekki.",
+   "safety": "Ef þú ert með bakverk skaltu nota litla þyngd og stutta hreyfingu.",
+   "easier": "Gerðu kviðkreppur á gólfinu.",
+   "harder": "Haltu í 2 sekúndur neðst."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Leggstu á sléttan bekk og haltu fast í hann fyrir aftan höfuðið.",
+    "Dragðu hnén inn og lyftu mjöðmunum svo að þunginn sé á efra bakinu, ekki á hálsinum.",
+    "Teygðu fótleggina upp og hafðu líkamann beinan."
+   ],
+   "steps": [
+    "Haltu beinni línu frá öxlum niður í fætur og láttu síga hægt.",
+    "Stoppaðu áður en mjóbakið fettist.",
+    "Farðu upp í sömu línu eða dragðu hnén inn til að komast til baka."
+   ],
+   "good": "Neðsti punkturinn þar sem þú getur haldið beinu línunni.",
+   "safety": "Ekki setja þunga á hálsinn. Ekki gera þetta ef þú ert með vandamál í baki eða hálsi.",
+   "easier": "Haltu hnjánum inni eða gerðu aðeins leiðina niður.",
+   "harder": "Fyrst með annan fótlegginn beinan, síðan báða."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Stilltu bekkinn í lítinn halla og festu fæturna.",
+    "Krossaðu handleggina á brjóstinu.",
+    "Spenntu kviðinn og dragðu rifbeinin niður."
+   ],
+   "steps": [
+    "Gerðu bakið kúpt og láttu þig síga niður, einn hryggjarlið í einu.",
+    "Stoppaðu þegar herðablöðin snerta púðann.",
+    "Rúllaðu þér aftur upp með kviðvöðvunum."
+   ],
+   "good": "Neðst snerta herðablöðin púðann létt og efst er efri hluti líkamans næstum lóðréttur.",
+   "safety": "Ef mjóbakið fettist á leiðinni niður tekur það við álaginu. Ef þú ert með bakverk skaltu gera kviðkreppur.",
+   "easier": "Gerðu kviðkreppur á sléttu gólfi.",
+   "harder": "Haltu lóðaplötu á brjóstinu."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sestu á gólfið með hnén bogin.",
+    "Hallaðu þér aðeins eins langt aftur og bakið helst beint.",
+    "Haltu þyngdinni fyrir framan brjóstið með báðum höndum. Hafðu hælana á gólfinu til að byrja með."
+   ],
+   "steps": [
+    "Snúðu öxlum og brjósti til annarrar hliðar.",
+    "Stoppaðu stutt þegar þyngdin er við mjöðmina.",
+    "Snúðu í gegnum miðjuna yfir á hina hliðina."
+   ],
+   "good": "Brjóstið snýst til hliðar, ekki bara handleggirnir.",
+   "safety": "Snúningur undir álagi getur ofreynt mjóbakið. Ekki gera þetta ef þú ert með brjósklos.",
+   "easier": "Gerðu þetta án þyngdar með fæturna á gólfinu.",
+   "harder": "Lyftu fótunum."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Stilltu púðann rétt fyrir neðan mjaðmafellinguna svo að þú getir beygt þig frjálst í mjöðmunum.",
+    "Festu fæturna á pallinum.",
+    "Haltu lóðaplötu á brjóstinu og bakinu beinu."
+   ],
+   "steps": [
+    "Haltu bakinu kyrru og beygðu þig fram í mjöðmunum.",
+    "Stoppaðu þegar þú finnur teygju aftan í lærunum.",
+    "Kreistu rassinn og farðu upp þar til líkaminn myndar eina línu."
+   ],
+   "good": "Efst eru höfuð, bak og fótleggir í einni línu, án þess að beygja sig aftur.",
+   "safety": "Ef púðinn er of hátt stilltur vinnur mjóbakið verkið. Ef þú ert með bakverk skaltu byrja án þyngdar.",
+   "easier": "Slepptu þyngdinni og gerðu styttri hreyfingu.",
+   "harder": "Haltu í 2 sekúndur efst."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Settu olnbogana undir axlirnar.",
+    "Biddu einhvern að setja lóðaplötuna á mjóbakið, nálægt mjöðmunum.",
+    "Hafðu fæturna í mjaðmabreidd."
+   ],
+   "steps": [
+    "Kreistu rassinn og dragðu rifbeinin niður.",
+    "Ýttu gólfinu frá þér með olnbogunum og haltu líkamanum beinum.",
+    "Hættu þegar tæknin gefur sig og láttu fyrst taka plötuna af."
+   ],
+   "good": "Vinndu eftir tíma og byrjaðu á 20-30 sekúndum. Settinu lýkur þegar þú missir beinu línuna.",
+   "safety": "Hættu strax ef þig fer að verkja í bakið.",
+   "easier": "Gerðu planka án þyngdar eða á hnjánum.",
+   "harder": "Bættu við þyngd í litlum skrefum í stað þess að lengja tímann."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Haltu um stöngina í axlarbreidd eða aðeins breiðar.",
+    "Réttu úr þér og láttu handleggina hanga beina.",
+    "Spenntu kviðinn og haltu hökunni láréttri."
+   ],
+   "steps": [
+    "Lyftu öxlunum beint upp að eyrunum.",
+    "Kreistu í 1-2 sekúndur.",
+    "Láttu síga hægt þar til axlirnar eru alveg niðri."
+   ],
+   "good": "Efst eru axlirnar í hæsta punkti og neðst alveg teygðar.",
+   "safety": "Ekki rúlla öxlunum; það eykur bara núning í liðnum.",
+   "easier": "Notaðu handlóð.",
+   "harder": "Haltu í 3 sekúndur efst."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Haltu handlóðunum við síðurnar með lófana að líkamanum.",
+    "Réttu úr þér og láttu handleggina hanga beina.",
+    "Þú getur haft annan fótinn aðeins framar."
+   ],
+   "steps": [
+    "Lyftu öxlunum beint upp.",
+    "Kreistu í 1-2 sekúndur.",
+    "Láttu síga hægt alla leið niður."
+   ],
+   "good": "Efst eru axlirnar í hæsta punkti og neðst slakar.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Notaðu litla þyngd og haltu handleggjunum um 30 gráður út til hliðanna; þannig gætu vöðvarnir í efra baki unnið meira."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Stilltu trissuna neðst og festu beina stöng.",
+    "Taktu skref aftur og réttu úr þér.",
+    "Haltu um stöngina í axlarbreidd með beina handleggi."
+   ],
+   "steps": [
+    "Lyftu öxlunum upp. Þær mega færast aðeins aftur og fylgja vírnum.",
+    "Kreistu í 1-2 sekúndur.",
+    "Láttu síga hægt."
+   ],
+   "good": "Efst eru axlirnar í hæsta punkti og neðst alveg teygðar.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Haltu í 3 sekúndur efst."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Stilltu öryggisslárnar þannig að stöngin sé rétt fyrir neðan hnén.",
+    "Hafðu fæturna í mjaðmabreidd og haltu um stöngina utan við fótleggina.",
+    "Ýttu mjöðmunum aftur, réttu úr bakinu og strekktu handleggina."
+   ],
+   "steps": [
+    "Andaðu að þér og spenntu kviðinn.",
+    "Ýttu mjöðmunum fram og réttu úr þér með stöngina nálægt fótleggjunum.",
+    "Ýttu mjöðmunum aftur og láttu stöngina síga með stjórn. Ekki skella henni á öryggisslárnar."
+   ],
+   "good": "Efst eru mjaðmirnar beinar og líkaminn uppréttur.",
+   "safety": "Algengustu mistökin eru of mikil þyngd því að hreyfingin er stutt. Ef bakið bognar skaltu nota minna.",
+   "easier": "Gerðu rúmenska réttstöðulyftu.",
+   "harder": "Stilltu stöngina neðar á sköflungunum."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stattu í miðju trap bar og haltu um mið handföngin.",
+    "Haltu bakinu beinu og lyftu stönginni með fótleggjunum.",
+    "Réttu úr þér og láttu handleggina hanga beina."
+   ],
+   "steps": [
+    "Lyftu öxlunum upp og örlítið aftur.",
+    "Kreistu í 1-2 sekúndur.",
+    "Láttu síga hægt. Eftir settið skaltu leggja stöngina niður með fótleggjunum."
+   ],
+   "good": "Efst eru axlirnar í hæsta punkti og neðst alveg teygðar.",
+   "safety": "Lyftu stönginni og leggðu hana niður með beint bak, eins og í réttstöðulyftu.",
+   "easier": "Notaðu handlóð.",
+   "harder": "Haltu í 3 sekúndur efst."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Hvíldu framhandlegginn á bekk með úlnliðinn fram af brúninni.",
+    "Snúðu lófanum upp.",
+    "Haltu þétt um handlóðið."
+   ],
+   "steps": [
+    "Láttu úlnliðinn beygjast hægt niður.",
+    "Bíddu í 1 sekúndu neðst.",
+    "Beygðu úlnliðinn upp og kreistu."
+   ],
+   "good": "Neðst er úlnliðurinn alveg opinn og efst er hann boginn.",
+   "safety": "Ekki láta handlóðið rúlla fram á fingurgómana því að það ofreynir úlnliðinn.",
+   "easier": "Notaðu minni þyngd.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Hvíldu framhandlegginn á bekk eða lærinu með úlnliðinn fram af brúninni.",
+    "Snúðu lófanum niður.",
+    "Veldu litla þyngd."
+   ],
+   "steps": [
+    "Láttu úlnliðinn beygjast hægt niður.",
+    "Stoppaðu stutt neðst.",
+    "Lyftu handarbakinu og kreistu stutt."
+   ],
+   "good": "Neðst er úlnliðurinn boginn og efst er höndin í línu við framhandlegginn eða aðeins hærra.",
+   "safety": "Ef þú ert með tennisolnboga skaltu spyrja fagaðila fyrst.",
+   "easier": "Notaðu teygju.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Haltu um stöngina í axlarbreidd með lófana niður.",
+    "Haltu olnbogunum föstum við líkamann.",
+    "Haltu úlnliðunum í línu við framhandleggina."
+   ],
+   "steps": [
+    "Haltu úlnliðunum beinum og beygðu handleggina til að lyfta stönginni fram fyrir axlirnar.",
+    "Stoppaðu stutt.",
+    "Láttu síga hægt þar til handleggirnir eru beinir."
+   ],
+   "good": "Neðst eru handleggirnir beinir og efst eru framhandleggirnir næstum lóðréttir.",
+   "safety": "Ef þig verkjar í úlnliðina skaltu nota EZ-stöng.",
+   "easier": "Gerðu hamarsbeygjur.",
+   "harder": "Láttu þyngdina síga á 4 sekúndum."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Ryddu leiðina sem þú ætlar að ganga.",
+    "Stattu á milli lóðanna, haltu bakinu beinu og lyftu þeim með fótleggjunum.",
+    "Haltu brjóstinu uppi og öxlunum aftur."
+   ],
+   "steps": [
+    "Spenntu kviðinn og gakktu með stuttum, jöfnum skrefum.",
+    "Ekki láta lóðin sveiflast.",
+    "Stoppaðu þegar þú hefur gengið vegalengdina sem þú valdir, beygðu hnén og leggðu lóðin niður."
+   ],
+   "good": "Gakktu eftir vegalengd eða tíma: 20-40 metra eða 20-40 sekúndur.",
+   "safety": "Leggðu lóðin niður þegar líkamsstaðan gefur sig. Ekki láta þau detta á fæturna.",
+   "easier": "Notaðu minni þyngd eða styttri vegalengd.",
+   "harder": "Haltu á þyngd aðeins í annarri hendi."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Settu tvær lóðaplötur saman þannig að sléttu hliðarnar snúi út.",
+    "Settu fjóra fingur á aðra hliðina og þumalinn á hina.",
+    "Ekki hafa fæturna undir plötunum."
+   ],
+   "steps": [
+    "Klemmdu plöturnar þétt, lyftu þeim og haltu þeim við síðuna.",
+    "Réttu úr þér með öxlina aftur.",
+    "Leggðu þær niður áður en gripið fer að renna."
+   ],
+   "good": "Haltu eftir tíma: 15-30 sekúndur.",
+   "safety": "Plöturnar geta dottið á fæturna, svo vertu í lokuðum skóm.",
+   "easier": "Notaðu eina þykkari plötu.",
+   "harder": "Haltu lengur eða notaðu meiri þyngd."
+  }
+ }
 }

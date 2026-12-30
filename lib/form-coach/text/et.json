@@ -683,5 +683,1661 @@
    "cue": "Vali väiksem raskus."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Põlvita matile ja pane käed õlgadest veidi laiemale, sõrmed ettepoole.",
+    "Kõnni kätega ettepoole, kuni pea, selg, puusad ja põlved on ühel joonel.",
+    "Pinguta kõht ja tuharad. Puusad jäävad sirgeks, ära lükka neid taha."
+   ],
+   "steps": [
+    "Kõverda küünarnukid ja lase rind käte vahele, õlavarred kehast umbes 45-60 kraadi nurga all.",
+    "Peatu, kui rind on põrandast mõne sentimeetri kaugusel.",
+    "Lükka põrand endast eemale ja tõuse rinna ning puusadega korraga."
+   ],
+   "good": "Rind jõuab põrandale väga lähedale ja üleval on käed sirged.",
+   "safety": "Toetu pehmele kohale põlvekedra kohal, mitte põlvekedrale endale.",
+   "easier": "Tee seda seistes, käed vastu seina või tööpinda.",
+   "harder": "Lase end alla 3-4 sekundiga või alusta mõne tavalise kätekõverdusega."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Pane käed õlgadest veidi laiemale, sõrmed ettepoole.",
+    "Hoia jalad koos või puusade laiuselt, toetu varvastele.",
+    "Pinguta kõht ja tuharad, et pea, selg, puusad ja kannad oleksid ühel joonel."
+   ],
+   "steps": [
+    "Kõverda küünarnukid ja lase rind käte vahele, õlavarred kehast umbes 45-60 kraadi nurga all.",
+    "Peatu, kui rind on põrandast mõne sentimeetri kaugusel.",
+    "Lükka põrand eemale ja tõuse ühes tükis, ilma küünarnukke järsult sirutamata."
+   ],
+   "good": "Rind jõuab põrandale väga lähedale ja üleval on käed sirged.",
+   "safety": "Kui küünarnukid on otse külgedele suunatud, langeb õlgadele suurem koormus.",
+   "easier": "Pane käed pingile või tee seda põlvedel.",
+   "harder": "Lase end alla aeglasemalt või pane jalad kõrgemale."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Pane käed õlgadest umbes käelaba võrra laiemale, sõrmed ettepoole.",
+    "Hoia jalad koos või puusade laiuselt, toetu varvastele.",
+    "Pinguta kõht ja tuharad, et pea, selg, puusad ja kannad oleksid ühel joonel."
+   ],
+   "steps": [
+    "Kõverda küünarnukid ja lase rind käte vahele, õlavarred kehast umbes 45-60 kraadi nurga all.",
+    "Peatu, kui rind on põrandast mõne sentimeetri kaugusel.",
+    "Lükka põrand eemale ja tõuse ühes tükis, ilma küünarnukke järsult sirutamata."
+   ],
+   "good": "Rind jõuab põrandale väga lähedale ja üleval on käed sirged.",
+   "safety": "Kui küünarnukid on otse külgedele suunatud, langeb õlgadele suurem koormus.",
+   "easier": "Pane käed pingile või tee seda põlvedel.",
+   "harder": "Lase end alla aeglasemalt või pane jalad kõrgemale."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Pane käed rinna keskosa alla, pöidlad ja nimetissõrmed puudutavad teineteist.",
+    "Hoia keha peast kandadeni sirge.",
+    "Kui randmed valutavad, vii käed teineteisest mõni sentimeeter eemale."
+   ],
+   "steps": [
+    "Lase end alla, küünarnukid keha lähedal ja suunatud taha.",
+    "Peatu, kui rind on käte lähedal.",
+    "Lükka põrand eemale ja siruta käed."
+   ],
+   "good": "Rind jõuab käte lähedale ja üleval on käed sirged.",
+   "safety": "Kui randmed või küünarnukid valutavad, tee kätekõverdusi nii, et käed on õlgade all.",
+   "easier": "Tee seda põlvedel või käed pingil.",
+   "harder": "Hoia alumist asendit 1-2 sekundit."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Pane jalad stabiilsele alusele, mis ei libise, alguses 20-40 cm kõrgusele.",
+    "Pane käed õlgadest veidi laiemale.",
+    "Pinguta kõht ja tuharad ning hoia kael pikk."
+   ],
+   "steps": [
+    "Lase end alla, õlavarred kehast umbes 45 kraadi nurga all.",
+    "Peatu, kui rind on põranda lähedal. Ees liigub rind, mitte nägu.",
+    "Hoia keha sirge ja lükka end üles."
+   ],
+   "good": "All on rind põranda lähedal ja üleval on käed sirged.",
+   "safety": "Mida kõrgemal on jalad, seda suurem on õlgade koormus. Peatu, kui pea hakkab ringi käima.",
+   "easier": "Tee kätekõverdusi tasasel põrandal.",
+   "harder": "Pane jalad veel kõrgemale või võta selga raskusega seljakott."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Pane käed umbes kaks korda laiemale kui õlad.",
+    "Pööra sõrmed veidi väljapoole.",
+    "Alusta jalad laialt harkis ja too need lähemale, kui tasakaal paraneb."
+   ],
+   "steps": [
+    "Vii raskus ühele käele ja kõverda see küünarnukk, et end alla lasta.",
+    "Hoia teine käsi sirge; see ainult toetab sind.",
+    "Lükka end tagasi keskele, siis vaheta poolt."
+   ],
+   "good": "Rind jõuab töötava käe lähedale, teine käsi jääb sirgeks.",
+   "safety": "Õla kaitseks hoia töötav õlavars kehast alla 80 kraadi nurga all.",
+   "easier": "Omanda enne laiad kätekõverdused või pane käed pingile.",
+   "harder": "Toetu sirge käega ainult sõrmeotstele."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Heida selili, põlved kõverdatud, jalatallad põrandal.",
+    "Too hantlid reite abiga rinna kõrvale.",
+    "Tõmba abaluud taha ja alla."
+   ],
+   "steps": [
+    "Suru hantlid rinna kohale üles.",
+    "Lase need alla, õlavarred kehast umbes 45 kraadi nurga all.",
+    "Lase õlavarte tagaküljel kergelt põrandat puudutada, oota pool sekundit ja suru uuesti."
+   ],
+   "good": "All puudutavad õlavarred põrandat, üleval on käed sirged.",
+   "safety": "Ära löö küünarnukke vastu põrandat. Pärast seeriat too hantlid rinnale ja keera end püsti tõusmiseks küljele.",
+   "easier": "Võta väiksem raskus või suru ühe käega korraga.",
+   "harder": "Oota all 2 sekundit."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Kõnni kätekõverduse asendist jalgadega käte poole ja tõsta puusad nii kõrgele kui saad.",
+    "Pane käed õlgadest veidi laiemale.",
+    "Vii raskus kätele. Kui jalgade tagakülg on pingul, kõverda veidi põlvi."
+   ],
+   "steps": [
+    "Kõverda küünarnukid ja lase pea punkti, mis on kätest veidi eespool.",
+    "Peatu, kui pea on põranda lähedal.",
+    "Lükka põrand eemale ja vii puusad tagasi üles."
+   ],
+   "good": "Pea on põrandast mõne sentimeetri kaugusel ja puusad püsivad kogu aeg kõrgel.",
+   "safety": "Ära toeta raskust kaelale. Väldi asendeid, kus pea on allpool, kui sul on glaukoom või ravimata kõrge vererõhk.",
+   "easier": "Pane käed pingile või vii jalad kaugemale.",
+   "harder": "Pane jalad toolile."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Heida kõhuli, jalatallad vastu seina.",
+    "Pane käed õlgade kõrvale.",
+    "Jäta enda ette ja mõlemale küljele vaba ruumi."
+   ],
+   "steps": [
+    "Lükka end kätekõverduse asendisse, siis pane üks jalg seinale.",
+    "Tee väikesi samme: jalad liiguvad üles, käed seina poole.",
+    "Peatu seal, kus suudad selga veel sirgena hoida, ja tule samade väikeste sammudega alla."
+   ],
+   "good": "Kõrgeim punkt, kuhu jõuad kontrolli kaotamata.",
+   "safety": "Selles harjutuses on pea allpool. Ära tee seda, kui sul on ravimata kõrge vererõhk, glaukoom, pearinglus või õlavalu.",
+   "easier": "Peatu, kui keha on 45 kraadi nurga all.",
+   "harder": "Liigu lähemale, kuni rind on seinast 5-10 cm kaugusel, ja hoia."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Pane küünarvarred põrandale, küünarnukid õlgade laiuselt.",
+    "Tõsta puusad, et keha moodustaks tagurpidi V.",
+    "Lõdvesta kael."
+   ],
+   "steps": [
+    "Vii keha ettepoole, kuni õlad on küünarnukkidest eespool.",
+    "Peatu, kui lõug on käte lähedal.",
+    "Suru küünarvarred vastu põrandat ja vii puusad taha ning üles."
+   ],
+   "good": "Ees liiguvad õlad küünarnukkidest mööda, taga on keha pikk.",
+   "safety": "Kui õlad valutavad, liigu vähem ettepoole.",
+   "easier": "Tee küünarvarreplangus lühikesi libistusi ette ja taha.",
+   "harder": "Too jalad kätele lähemale."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Seisa sirgelt, põlved veidi kõverdatud.",
+    "Hoia hantleid reite kõrval, küünarnukid veidi kõverdatud.",
+    "Pinguta kõht ja hoia õlad kõrvadest eemal."
+   ],
+   "steps": [
+    "Tõsta käed külgedele, kuid kehast umbes 30 kraadi ettepoole.",
+    "Juhi liikumist küünarnukkidega; käelabad püsivad nendega samal kõrgusel või veidi madalamal.",
+    "Peatu õlgade kõrgusel ja lase aeglaselt alla."
+   ],
+   "good": "Üleval on käed põrandaga peaaegu paralleelsed.",
+   "safety": "Ära pööra üleval pöidlaid põranda poole. Kui on valus, peatu madalamal.",
+   "easier": "Tööta ühe käega ja hoia teisega millestki kinni.",
+   "harder": "Oota üleval 1 sekund."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Seisa sirgelt, jalad puusade laiuselt.",
+    "Hoia hantleid reite ees.",
+    "Pinguta kõht ja kõverda veidi küünarnukke."
+   ],
+   "steps": [
+    "Tõsta üks käsi ette, nagu sirutaksid seda enda ees oleva seina poole.",
+    "Peatu korraks õlgade kõrgusel.",
+    "Lase aeglaselt alla, siis vaheta kätt."
+   ],
+   "good": "Üleval on käsi põrandaga paralleelne.",
+   "safety": "Kui õlas pigistab, pööra peopesa sissepoole ja peatu madalamal.",
+   "easier": "Kõverda küünarnukki veidi rohkem või võta väiksem raskus.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "home.superman": {
+   "setup": [
+    "Heida kõhuli, käed ette sirutatud, peopesad vastamisi.",
+    "Hoia laup põranda lähedal ja kael pikk.",
+    "Pinguta veidi kõhtu."
+   ],
+   "steps": [
+    "Tõsta käed ja jalad korraga mõne sentimeetri võrra.",
+    "Pigista tuharaid ja hoia 1-3 sekundit.",
+    "Lase aeglaselt alla."
+   ],
+   "good": "Ülarind ja reied tõusevad veidi põrandalt. Kõrgus ei ole eesmärk.",
+   "safety": "Lõpeta, kui seljavalu süveneb. Raseduse ajal ära heida kõhuli.",
+   "easier": "Hoia käed külgedel või tõsta üks käsi ja vastasjalg.",
+   "harder": "Hoia käed alguses külgedel laiali, hiljem ette sirutatud."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Heida kõhuli, laup põranda lähedal.",
+    "Siruta käed ette.",
+    "Tõmba abaluud õrnalt taha ja alla."
+   ],
+   "steps": [
+    "Tõsta käelabad põrandast mõne sentimeetri kõrgusele.",
+    "Hoia käed sirged ja joonista lai kaar, kuni käelabad jõuavad puusadeni.",
+    "Tule sama teed tagasi ilma põrandat puudutamata."
+   ],
+   "good": "Ühes otsas on käelabad pea ees, teises puusade kõrval.",
+   "safety": "Kui õlg jääb kinni, tee kaar väiksemaks.",
+   "easier": "Toeta laup rätikule ja puuduta põrandat pärast iga poolkaart.",
+   "harder": "Hoia kummaski käes väikest veepudelit."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kontrolli, et uksepiit oleks tugev ja kuiv.",
+    "Võta rinna kõrgusel piida mõlemast küljest kinni ja pane jalad selle lähedale.",
+    "Kalluta end taha, kuni käed on sirged, keha ühel joonel."
+   ],
+   "steps": [
+    "Tõmba esmalt abaluud kokku.",
+    "Tõmba küünarnukid taha ja vii rind piida juurde.",
+    "Peatu üheks sekundiks, siis kalluta end aeglaselt taha, kuni käed on sirged."
+   ],
+   "good": "Rind jõuab piida lähedale; taga on käed sirged.",
+   "safety": "Ära kasuta logisevat piita, klaasust ega libedat põrandat.",
+   "easier": "Seisa sirgemalt.",
+   "harder": "Vii jalad ettepoole või tõmba ühe käega."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Pane kang vöökoha kõrgusele ja kontrolli, et see ei liiguks.",
+    "Heida selle alla ja võta kinni õlgadest veidi laiemalt.",
+    "Pane kannad põrandale, pigista tuharaid ja aja keha sirgeks."
+   ],
+   "steps": [
+    "Alusta abaluude taha tõmbamisest.",
+    "Tõmba alarind kangi juurde, õlavarred kehast umbes 45 kraadi nurga all.",
+    "Peatu üleval korraks, siis lase end alla, kuni käed on sirged."
+   ],
+   "good": "Rind puudutab kangi või jõuab sellele väga lähedale.",
+   "safety": "Kui kasutad kodus lauda, veendu, et see ei saaks ümber minna.",
+   "easier": "Pane kang kõrgemale või kõverda põlvi.",
+   "harder": "Pane jalad pingile."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Heida kõhuli, käed ette sirutatud.",
+    "Tõmba kõhtu veidi sisse.",
+    "Hoia laup põranda lähedal."
+   ],
+   "steps": [
+    "Tõsta rind mõne sentimeetri võrra.",
+    "Vii käed külgede kaudu alla puusadeni.",
+    "Kõverda küünarnukid, hoia käelabad keha lähedal ja siruta uuesti ette."
+   ],
+   "good": "Ees on käed täiesti sirged, taga jõuavad need puusadeni.",
+   "safety": "Kui õlad või selg valutavad, jäta rind põrandale.",
+   "easier": "Liiguta üht kätt korraga.",
+   "harder": "Hoia kumbagi lõppasendit 2 sekundit."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Pane jalad umbes õlgade laiusele, varbad veidi väljapoole.",
+    "Siruta käed tasakaaluks ette.",
+    "Pinguta kõht ja vaata ette."
+   ],
+   "steps": [
+    "Kõverda puusi ja põlvi koos ning istu jalgade vahele. Põlved liiguvad varvaste suunas.",
+    "Mine nii alla, kui kannad jäävad põrandale ja selg püsib sirge.",
+    "Lükka põrand eemale terve jalatallaga. Rind ja puusad tõusevad koos."
+   ],
+   "good": "Reied on põrandaga peaaegu paralleelsed või nii sügaval, kui saad minna kandu tõstmata ja alaselga kumerdamata.",
+   "safety": "Kui põlved valutavad, mine vähem sügavale ja liigu aeglasemalt.",
+   "easier": "Istu toolile ja tõuse uuesti püsti.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Toeta selg vastu seina, jalad sellest umbes pool meetrit eespool.",
+    "Pane jalad puusade laiusele.",
+    "Hoia selg ja pea vastu seina."
+   ],
+   "steps": [
+    "Libise mööda seina alla.",
+    "Peatu, kui põlved on umbes 90 kraadi nurga all, otse hüppeliigeste kohal.",
+    "Hoia kannad maas, ära toeta käsi reitele, ja püsi."
+   ],
+   "good": "Reied on põrandaga paralleelsed. Alusta 20-30 sekundiga.",
+   "safety": "Hinge kinnihoidmine tõstab vererõhku, seega hinga edasi. Kui põlved valutavad, püsi kõrgemal.",
+   "easier": "Hoia kõrgemat asendit, põlved 110-120 kraadi nurga all.",
+   "harder": "Hoia kauem või pane reitele raskus."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Seisa nii, et jalad on puusade ja õlgade laiuse vahel.",
+    "Kanna jalanõusid ja vali põrand, mis ei ole libe.",
+    "Hoia rind üleval ja kõht pingul."
+   ],
+   "steps": [
+    "Lükka puusad taha ja lasku poolkükki või veidi sügavamale.",
+    "Hüppa, sirutades puusad, põlved ja hüppeliigesed korraga.",
+    "Maandu pehmelt jalatalla keskosale, kõverda põlvi ja lükka maandumise pehmendamiseks puusad taha."
+   ],
+   "good": "Iga maandumine on vaikne ja tasakaalus, mõlemad jalad puudutavad põrandat korraga.",
+   "safety": "Lõpeta seeria, kui maandumised lähevad halvemaks. Põlve- või hüppeliigesevalu korral ja raseduse ajal tee kükke ilma hüppeta.",
+   "easier": "Tõuse kiiresti ilma hüppeta.",
+   "harder": "Hüppa kõrgemale, kuid ainult seni, kuni maandumised on puhtad."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Seisa, jalad puusade laiuselt.",
+    "Hoia rind üleval ja puusad suunaga ette.",
+    "Vajadusel hoia kergelt millestki kinni."
+   ],
+   "steps": [
+    "Astu ühe jalaga taha ja veidi risti enda selja taha, puusi pööramata.",
+    "Hoia suurem osa raskusest eesmisel jalal ja lasku otse alla.",
+    "Lükka end tagasi eesmise kannaga."
+   ],
+   "good": "Eesmine reis on põrandaga peaaegu paralleelne ja tagumine põlv on põranda lähedal.",
+   "safety": "Kui põlv või puus valutab, on tavaline väljaaste taha parem valik.",
+   "easier": "Rista vähem ja lasku vähem.",
+   "harder": "Hoia käes hantleid."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Seisa, jalad puusade laiuselt, varbad ettepoole.",
+    "Hoia rind üleval.",
+    "Jäta külgedele piisavalt ruumi."
+   ],
+   "steps": [
+    "Astu lai samm ühele poole.",
+    "Lükka puusad taha ja kõverda seda põlve, teine jalg jääb sirgeks.",
+    "Lükka end selle jalaga, millega astusid, tagasi keskele."
+   ],
+   "good": "Töötava jala säär on peaaegu püstine ja mõlemad kannad on põrandal.",
+   "safety": "Kui reie sisekülg venib liiga palju, astu väiksem samm.",
+   "easier": "Lasku vähem või hoia toest kinni.",
+   "harder": "Hoia raskust rinna ees."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Heida selili, põlved kõverdatud.",
+    "Pane jalad puusade laiusele, kannad tuharate lähedale.",
+    "Pinguta veidi kõhtu ja too alaselg põrandale lähemale."
+   ],
+   "steps": [
+    "Suru kandadega ja tõsta puusad.",
+    "Peatu, kui õlad, puusad ja põlved on ühel joonel.",
+    "Pigista tuharaid 1-2 sekundit ja lase aeglaselt alla."
+   ],
+   "good": "Õlad, puusad ja põlved on ühel joonel. Kõrgemale tõstmine koormab ainult alaselga.",
+   "safety": "Kui reie tagakülg läheb krampi, too kannad tuharatele veidi lähemale.",
+   "easier": "Tee liikumine lühemaks.",
+   "harder": "Tööta ühe jalaga või pane puusadele raskus."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Istu tugeva pingi servale, mis ei saa libiseda, käed puusade kõrval.",
+    "Kõverda põlved, pane jalatallad põrandale ja vii puusad vahetult pingi ette.",
+    "Hoia õlad kõrvadest eemal."
+   ],
+   "steps": [
+    "Kõverda küünarnukid taha ja lase selg pingi lähedalt alla.",
+    "Peatu, kui küünarnukid on kõige rohkem 90 kraadi kõverdatud, enne kui õlgades hakkab venitama.",
+    "Suru kätega alla ja siruta käed."
+   ],
+   "good": "Küünarnukid kõverduvad kõige rohkem 90 kraadi. Venitustunne õlas on piir.",
+   "safety": "See harjutus viib õla liikumisulatuse lõppu. Ära tee seda, kui õlg valutab või on kunagi paigast ära olnud; teemantkätekõverdused on turvalisem valik.",
+   "easier": "Tee teemantkätekõverdusi põlvedel.",
+   "harder": "Ära mine sügavamale. Liigu edasi teemantkätekõverduste või rööbaspuudel kätekõverduste juurde."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Lükka tool vastu seina, et see ei libiseks.",
+    "Pane käed istme servale õlgade laiusele.",
+    "Astu jalgadega taha ja aja keha sirgeks."
+   ],
+   "steps": [
+    "Lase end alla, küünarnukid keha lähedal.",
+    "Peatu, kui rind on tooli lähedal.",
+    "Lükka end eemale ja siruta käed."
+   ],
+   "good": "Rind on istmele väga lähedal.",
+   "safety": "Ära kasuta ratastega, kokkupandavat ega väga kerget tooli.",
+   "easier": "Kasuta kõrgemat pinda, näiteks tööpinda või seina.",
+   "harder": "Kasuta madalamat pinda või põrandat."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Seisa sirgelt ja hoia hantleid külgedel.",
+    "Hoia küünarnukid keha kõrval.",
+    "Hoia randmed sirged ja kõht pingul."
+   ],
+   "steps": [
+    "Hoia küünarnukid paigal ja kõverda käsi, tõstes hantlid ja pöörates peopesad üles.",
+    "Pigista korraks, kui küünarvarred on peaaegu püstised.",
+    "Lase aeglaselt alla, kuni käed on sirged."
+   ],
+   "good": "All on käed sirged, üleval on hantlid õlgade ees.",
+   "safety": "Kui randmed valutavad, hoia peopesad vastamisi.",
+   "easier": "Tee seda istudes või ühe käega korraga.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Seisa sirgelt, peopesad keha poole.",
+    "Hoia küünarnukid keha kõrval.",
+    "Hoia õlad all ja taga."
+   ],
+   "steps": [
+    "Tõsta hantlid õlgade ette peopesi pööramata.",
+    "Peatu korraks.",
+    "Lase aeglaselt alla, kuni käed on sirged."
+   ],
+   "good": "All on käed sirged, üleval on hantlid õlgade ees.",
+   "easier": "Tööta ühe käega korraga.",
+   "harder": "Oota üleval 1 sekund."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Heida selili ja suru alaselg vastu põrandat.",
+    "Tõsta põlved 90 kraadini.",
+    "Pane sõrmeotsad pea kõrvale, kuid ära tõmba pead."
+   ],
+   "steps": [
+    "Too üks põlv rinna juurde, samal ajal kui teine jalg sirutub.",
+    "Pööra ülakeha ja vii vastasõlg põlve poole.",
+    "Peatu 1 sekundiks ja vaheta aeglaselt poolt."
+   ],
+   "good": "Abaluu tõuseb põrandalt ja teine jalg on sirge.",
+   "safety": "Kui alaselg tõuseb põrandalt, siruta jalg kõrgemal.",
+   "easier": "Puuduta korduste vahel varvastega põrandat.",
+   "harder": "Siruta jalg põrandale lähemal."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Heida selili, käed külgedel.",
+    "Suru alaselg vastu põrandat.",
+    "Hoia jalad koos ja kõverda veidi põlvi."
+   ],
+   "steps": [
+    "Tõsta jalad, kuni need on suunatud otse üles.",
+    "Lase need aeglaselt alla, alaselg jääb põrandale.",
+    "Peatu enne, kui alaselg hakkab tõusma, siis tõsta jalad uuesti."
+   ],
+   "good": "Madalaim punkt on vahetult enne alaselja tõusmist. Jalad ei pea põrandat puudutama.",
+   "safety": "Seljavalu korral tee seda kõverdatud põlvedega.",
+   "easier": "Kõverda põlved 90 kraadini või tööta ühe jalaga korraga.",
+   "harder": "Lase madalamale ja oota all 1 sekund."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Heida selili ja suru alaselg vastu põrandat.",
+    "Pane käed külgedele.",
+    "Tõsta mõlemad jalad põrandast 15-30 cm kõrgusele."
+   ],
+   "steps": [
+    "Hoia jalad sirged ja tee väikesi hooge, üks jalg teise järel.",
+    "Hoia alaselg iga hoo ajal põrandal.",
+    "Kui see hakkab tõusma, tõsta jalad kõrgemale või lõpeta seeria."
+   ],
+   "good": "Tööta aja või hoogude arvu järgi. Seeria lõpeb, kui alaselg tõuseb.",
+   "safety": "Seljavalu korral hoia jalad kõrgemal.",
+   "easier": "Kõverda põlvi või tõsta jalad 45 kraadini.",
+   "harder": "Hoia jalad põrandale lähemal."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Võta kätekõverduse asend, õlad randmete kohal.",
+    "Pinguta kõht ja hoia puusad õlgadega ühel kõrgusel.",
+    "Suru kätega põrand endast eemale."
+   ],
+   "steps": [
+    "Tõmba üks põlv rinna poole.",
+    "Vaheta jalga ja tõmba teine põlv ette.",
+    "Tee kiiremini ainult siis, kui puusad püsivad paigal."
+   ],
+   "good": "Põlv jõuab rinna alla ja puusad püsivad samal kõrgusel.",
+   "safety": "Kui randmed valutavad, pane käed pingile.",
+   "easier": "Astu aeglaselt või pane käed kõrgemale.",
+   "harder": "Tõmba põlv vastasküünarnuki poole."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Võta kätekõverduse või küünarvarreplangu asend.",
+    "Hoia õlad käte või küünarnukkide kohal.",
+    "Too jalad kokku ning pinguta kõht ja tuharad."
+   ],
+   "steps": [
+    "Hüppa jalad laiali, õlgadest veidi laiemale.",
+    "Hüppa need pehmelt tagasi kokku.",
+    "Hoia puusad ja õlad paigal."
+   ],
+   "good": "Jalad käivad lahku ja kokku, puusad püsivad paigal.",
+   "safety": "Hüppe põrutuse vältimiseks astu jalgadega ükshaaval välja.",
+   "easier": "Astu hüppamise asemel välja ja tagasi.",
+   "harder": "Tee seda küünarvarreplangus."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Heida pingile, silmad kangi all ja jalad kindlalt põrandal.",
+    "Võta kangist õlgadest veidi laiemalt kinni, pöidlad selle ümber. All peaksid küünarvarred olema püstised.",
+    "Tõmba abaluud taha ja alla ning hoia puusad pingil."
+   ],
+   "steps": [
+    "Võta kang raamilt ja hoia seda õlgade kohal.",
+    "Lase see alarinnale, õlavarred kehast umbes 45-70 kraadi nurga all.",
+    "Puuduta kergelt rinda ja suru üles ning veidi taha, ilma põrgatamata."
+   ],
+   "good": "Kang puudutab kergelt rinda ja üleval on käed sirged.",
+   "safety": "Sea turvalatid rinna kõrgusele või treeni partneriga. Kui õlad valutavad, võta kitsam haare.",
+   "easier": "Kasuta hantleid või rinnalt surumise masinat.",
+   "harder": "Peatu rinnal 1 sekundiks."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Istu tasase pingi otsale, hantlid põlvedel.",
+    "Heida selili ja aita hantleid põlvedega üles.",
+    "Tõmba abaluud taha ja alla ning hoia puusad pingil."
+   ],
+   "steps": [
+    "Suru hantlid rinna kohale üles.",
+    "Lase need rinna kõrvale, õlavarred kehast umbes 45 kraadi nurga all ja küünarvarred püstised.",
+    "Peatu, kui tunned rinnas venitust, siis suru."
+   ],
+   "good": "All on hantlid rinnaga ühel kõrgusel, üleval on käed sirged.",
+   "safety": "Pärast seeriat too hantlid põlvedele ja tõuse istuma. Ära viska neid külgedele.",
+   "easier": "Võta väiksem raskus või tööta ühe käega korraga.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Sea pink 30-45 kraadi nurga alla.",
+    "Võta kangist õlgadest veidi laiemalt kinni ja suru abaluud vastu pinki.",
+    "Hoia jalad põrandal ja puusad pingil."
+   ],
+   "steps": [
+    "Vii kang ülarinna kohale.",
+    "Lase see vahetult rangluudest allapoole, küünarvarred püstised.",
+    "Suru see sama teed pidi üles."
+   ],
+   "good": "Kang puudutab ülarinda või jõuab sellele väga lähedale.",
+   "safety": "Kasuta turvalatte või treeni partneriga.",
+   "easier": "Kasuta hantleid või väiksemat pinginurka.",
+   "harder": "Oota all 1 sekund."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Sea pink 30-45 kraadi nurga alla.",
+    "Toeta hantlid põlvedele ja aita need taha heites põlvedega üles.",
+    "Tõmba abaluud taha ja alla."
+   ],
+   "steps": [
+    "Suru hantlid ülarinna kohale üles.",
+    "Lase need rinna kõrvale, õlavarred kehast umbes 45 kraadi nurga all ja küünarvarred püstised.",
+    "Peatu, kui tunned rinnas venitust, siis suru."
+   ],
+   "good": "Hantlid on ülarinnaga ühel kõrgusel ja tunned seal venitust.",
+   "safety": "Pärast seeriat too hantlid põlvedele ja tõuse istuma. Ära viska neid külgedele.",
+   "easier": "Võta väiksem raskus või tööta ühe käega korraga.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Lukusta jalad kindlalt patjade alla.",
+    "Võta kangist õlgadest veidi laiemalt kinni ja tõmba abaluud taha.",
+    "Võta kang raamilt partneri abiga."
+   ],
+   "steps": [
+    "Lase kang kontrollitult alarinnale.",
+    "Peatu, kui see puudutab kergelt rinda.",
+    "Suru see üles, kuni see on õlgade kohal."
+   ],
+   "good": "Kang puudutab alarinda.",
+   "safety": "Kui kang käest libiseb, veereb see kaela poole, seega ära tee seda kunagi ilma partnerita. Kõrge vererõhu või glaukoomi korral väldi asendeid, kus pea on allpool.",
+   "easier": "Kasuta hantleid või rinnalt surumise masinat.",
+   "harder": "Lase kang alla 3-4 sekundiga."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Heida selili, jalad põrandal, abaluud vastu pinki surutud.",
+    "Hoia kergeid hantleid rinna kohal, peopesad vastamisi.",
+    "Kõverda veidi küünarnukke ja säilita see nurk."
+   ],
+   "steps": [
+    "Ava käed laia kaarega külgedele.",
+    "Peatu, kui käelabad on rinnaga ühel kõrgusel.",
+    "Too need sama kaart pidi tagasi, nagu kallistaksid puud."
+   ],
+   "good": "All on käelabad rinna või õlgadega ühel kõrgusel. Ära mine madalamale.",
+   "safety": "Ära kasuta siin kunagi suurt raskust. Kui tunned õlas teravat venitust, tee liikumine lühemaks.",
+   "easier": "Kasuta pec deck masinat või plokke.",
+   "harder": "Oota all 1 sekund."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Sea plokid õlgade kõrgusele või veidi kõrgemale.",
+    "Astu samm ette, üks jalg eespool, ja kalluta end veidi ette.",
+    "Hoia rind üleval ja küünarnukid veidi kõverdatud."
+   ],
+   "steps": [
+    "Too käelabad laia kaarega enda ees kokku.",
+    "Pigista rinda 1 sekund.",
+    "Ava aeglaselt, kuni käed on õlgadega ühel kõrgusel."
+   ],
+   "good": "Ees saavad käelabad kokku, taga on käed õlgadega ühel kõrgusel.",
+   "safety": "Kui trossid sind taha tõmbavad, on raskus liiga suur.",
+   "easier": "Võta väiksem raskus või istu.",
+   "harder": "Hoia ees 2 sekundit."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Sea plokid alarinna jaoks kõrgele, rinna keskosa jaoks õlgade kõrgusele või ülarinna jaoks madalale.",
+    "Seisa keskel, astu samm ette ja kalluta end puusadest veidi ette.",
+    "Hoia õlad all ja küünarnukid veidi kõverdatud."
+   ],
+   "steps": [
+    "Too käelabad keha ees kokku.",
+    "Kui see on mugav, rista veidi randmeid ja pigista rinda.",
+    "Ava aeglaselt, kuni käed on kehaga ühel joonel."
+   ],
+   "good": "Ees saavad käelabad kokku või ristuvad veidi.",
+   "safety": "Kui õla esiosa valutab, ära rista käsi.",
+   "easier": "Tööta ühe käega korraga.",
+   "harder": "Hoia ristatud asendit 2 sekundit."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Sea iste nii, et käepidemed oleksid rinna keskosa kõrgusel.",
+    "Suru selg ja abaluud vastu tuge ning pane jalad põrandale.",
+    "Hoia randmed küünarvartega ühel joonel."
+   ],
+   "steps": [
+    "Lükka käepidemed ette.",
+    "Peatu korraks, kui käed on sirged, ilma küünarnukke järsult sirutamata.",
+    "Tule aeglaselt tagasi, kuni tunned rinnas venitust. Ära lase raskustel kolksuda."
+   ],
+   "good": "Taga on käepidemed rinna lähedal, ees on käed sirged.",
+   "safety": "Kui käepidemed algavad rinnast kaugel tagapool, vii algasend ettepoole.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Lükka ühe käega või tule tagasi 4 sekundiga."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Sea iste nii, et käelabad oleksid rinna ja õlgade kõrguse vahel.",
+    "Suru selg vastu tuge.",
+    "Kõverda veidi küünarnukke ja säilita see nurk."
+   ],
+   "steps": [
+    "Too masina hoovad enda ees kokku.",
+    "Pigista rinda 1 sekund.",
+    "Ava aeglaselt, kuni tunned rinnas mõnusat venitust."
+   ],
+   "good": "Ees saavad käepidemed kokku, taga lähevad käed kehast vaid veidi mööda.",
+   "safety": "Vali algasend, mis ei suru õlgu taha.",
+   "easier": "Ava vähem.",
+   "harder": "Hoia ees 2 sekundit."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Seisa, jalad puusade laiuselt, kang jalatalla keskosa kohal.",
+    "Kummardu puusadest ja võta kangist kinni vahetult jalgadest väljaspool.",
+    "Puuduta kangi säärtega, tõsta rind ja aja selg sirgeks. Õlad on kangist veidi eespool."
+   ],
+   "steps": [
+    "Hinga sügavalt sisse, pinguta kõht ja tõmba käed vastu kangi pingule.",
+    "Lükka jalgadega põrandat. Rind ja puusad tõusevad koos ning kang püsib jalgade lähedal.",
+    "Lõpeta sirgelt seistes, siis lükka puusad taha ja lase kang samamoodi alla."
+   ],
+   "good": "Üleval seisad sirgelt, puusad ja põlved sirged, ilma taha kaldumata.",
+   "safety": "Lõpeta seeria, kui selg hakkab kumerduma. Diskisongaga või praeguse seljavaluga pöördu enne spetsialisti poole. Kui hoiad kangi üks peopesa üleval ja teine all, võib see üle koormata selle käe biitsepsikõõlust, mille peopesa on üleval.",
+   "easier": "Pane kang alustele või kasuta trap bar kangi.",
+   "harder": "Lisa raskust väikeste sammudega."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Võta kangist õlgadest veidi laiemalt kinni, peopesad endast eemale.",
+    "Ripu sirgete kätega ja pinguta kõht.",
+    "Tõmba esmalt õlad alla, kõrvadest eemale."
+   ],
+   "steps": [
+    "Tõmba enda tõstmiseks küünarnukid alla ribide poole.",
+    "Peatu korraks, kui lõug jõuab kangini.",
+    "Lase end alla 2-3 sekundiga, kuni käed on sirged."
+   ],
+   "good": "Üleval on lõug kangiga ühel kõrgusel, all on käed sirged.",
+   "safety": "Ära hüppa kangilt alla; kasuta astet.",
+   "easier": "Kasuta kummilinti, abistavat masinat või tee ainult aeglast alla laskumist.",
+   "harder": "Riputa vöökohale raskus."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Vali masinal abi suurus. Suurem raskus tähendab rohkem abi.",
+    "Võta käepidemetest õlgadest veidi laiemalt kinni ja pane põlved üksteise järel toele.",
+    "Ripu sirgete kätega ja pinguta kõht."
+   ],
+   "steps": [
+    "Tõmba enda tõstmiseks küünarnukid alla ribide poole.",
+    "Peatu korraks, kui lõug jõuab kangini.",
+    "Lase end alla 2-3 sekundiga, kuni käed on sirged."
+   ],
+   "good": "Üleval on lõug kangiga ühel kõrgusel, all on käed sirged.",
+   "safety": "Tule maha üks põlv korraga ja hoia kinni, kuni jalg on astmel. Tugi hüppab üles.",
+   "easier": "Vali rohkem abi või kasuta paksemat kummilinti.",
+   "harder": "Vähenda abi iga nädala või paari järel veidi."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Sea tugi nii, et see hoiaks reisi kindlalt paigal.",
+    "Võta kangist õlgadest veidi laiemalt kinni.",
+    "Hoia rind üleval ja kalluta end taha kõige rohkem 20-30 kraadi."
+   ],
+   "steps": [
+    "Tõmba esmalt õlad alla.",
+    "Tõmba küünarnukid alla ja keha poole ning too kang ülarinna juurde.",
+    "Peatu, kui küünarnukid hakkavad liikuma taha, mitte alla, siis lase kangil aeglaselt tõusta."
+   ],
+   "good": "Kang jõuab ülarinna lähedale, üleval on käed sirged.",
+   "safety": "Ära tõmba kangi kaela taha. Sellel pole tõestatud kasu ning see koormab üle õlad ja kaela.",
+   "easier": "Kasuta kitsamat haaret või sellist, kus peopesad on vastamisi.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Võta kangist õlgadest veidi laiemalt kinni.",
+    "Kõverda veidi põlvi ja lükka puusad taha, kuni ülakeha on 45 kraadi ja põrandaga peaaegu paralleelse asendi vahel.",
+    "Hoia selg sirge ja lase kätel rippuda."
+   ],
+   "steps": [
+    "Tõmba küünarnukid taha ja vii kang naba poole.",
+    "Suru abaluud 1 sekundiks kokku.",
+    "Lase kang aeglaselt alla ülakeha nurka muutmata."
+   ],
+   "good": "Kang jõuab naba lähedale, all on käed sirged.",
+   "safety": "Kui alaselg väsib, hakkab ülakeha tõusma. Lõpeta siis seeria.",
+   "easier": "Tee sõudmist rinnatoega või hantlisõudmist ühe käega.",
+   "harder": "Alusta iga kordust nii, et kang on põrandal."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Võta laiast kangist õlgadest veidi laiemalt kinni.",
+    "Istu sirgelt, põlved veidi kõverdatud.",
+    "Tõsta rind ja tõmba õlad alla."
+   ],
+   "steps": [
+    "Tõmba küünarnukid välja ja taha ning too kang alarinna juurde.",
+    "Suru abaluud 1 sekundiks kokku.",
+    "Lase aeglaselt tagasi, kuni käed on sirged, selga kumerdamata."
+   ],
+   "good": "Küünarnukid on kehaga ühel joonel või sellest veidi tagapool.",
+   "easier": "Kasuta rinnatoega masinat.",
+   "harder": "Hoia taga 2 sekundit."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Pane jalad alusele ja kõverda veidi põlvi.",
+    "Võta käepide ja istu sirgelt.",
+    "Tõsta rind ja pinguta kõht."
+   ],
+   "steps": [
+    "Tõmba esmalt abaluud taha.",
+    "Tõmba käepide naba juurde, küünarnukid keha lähedal.",
+    "Pigista 1 sekund ja lase aeglaselt tagasi, kuni käed on sirged."
+   ],
+   "good": "Küünarnukid on kehast veidi tagapool, ees on käed sirged.",
+   "safety": "Ära kumerda selga, kui raskust võtad või maha paned.",
+   "easier": "Tee sõudmist rinnatoega.",
+   "harder": "Tule tagasi 4 sekundiga."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Sea tugi nii, et selle ülemine serv oleks ülarinna kõrgusel.",
+    "Pane jalad kindlalt maha ja toeta rind vastu tuge.",
+    "Siruta käed ja võta käepidemetest kinni."
+   ],
+   "steps": [
+    "Tõmba küünarnukid taha ja too raskus keha juurde.",
+    "Suru abaluud 1 sekundiks kokku.",
+    "Lase aeglaselt alla, kuni käed on sirged."
+   ],
+   "good": "Üleval liiguvad küünarnukid kehast mööda, all on käed sirged.",
+   "safety": "Ilma rinnatoeta hoia selg sirge ja lõpeta, kui see väsib.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Hoia üleval 2 sekundit."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Pane üks käsi pingile õla alla ja üks põlv puusa alla.",
+    "Aja selg sirgeks ja hoia kael pikk.",
+    "Võta teise käega hantel ja siruta käsi."
+   ],
+   "steps": [
+    "Tõmba küünarnukk taha puusa poole.",
+    "Peatu korraks kõrgeimas punktis, kuhu jõuad keha pööramata.",
+    "Lase aeglaselt alla, kuni käsi on sirge, laskmata õlal vajuda."
+   ],
+   "good": "Üleval liigub küünarnukk kehast mööda, all on käsi sirge.",
+   "safety": "Ära haara hantlit põrandalt kumera seljaga; kõverda põlvi.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Hoia venitust all 1 sekund."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Sea plokk üles ja kinnita sirge kang või köis.",
+    "Astu üks või kaks sammu taha, kalluta end puusadest ette ja kõverda veidi põlvi.",
+    "Siruta käed nii, et küünarnukid on veidi kõverdatud, ja säilita see nurk."
+   ],
+   "steps": [
+    "Too kang laia kaarega alla reiteni.",
+    "Pigista selja külgmisi lihaseid 1 sekund.",
+    "Lase aeglaselt tõusta, kuni käed on peaga ühel kõrgusel."
+   ],
+   "good": "All on käelabad reite juures, üleval kõrvadega ühel kõrgusel.",
+   "easier": "Seisa sirgemalt ja tee lühem liikumine.",
+   "harder": "Hoia venitust üleval 1 sekund."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Sea kang raamil ülarinna kõrgusele ja võta kinni õlgadest veidi laiemalt.",
+    "Toeta kang ülarinnale, küünarnukid sellest veidi eespool.",
+    "Pinguta tuharad ja kõht."
+   ],
+   "steps": [
+    "Vii pea veidi taha ja suru kang otse üles, näo lähedalt.",
+    "Kui kang möödub laubast, too pea käte vahele.",
+    "Peatu üleval korraks ja lase kang samamoodi ülarinnale."
+   ],
+   "good": "Üleval on kang, õlad, puusad ja jalatalla keskosa ühel joonel.",
+   "safety": "Kui sa ei saa käsi pea kohale tõsta ilma selga nõgusaks ajamata, alusta istudes või hantlitega.",
+   "easier": "Tee hantlitega surumist istudes.",
+   "harder": "Oota all 1 sekund."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Sea pink 75-85 kraadi nurga alla.",
+    "Suru puusad ja selg vastu tuge ning pane jalad põrandale.",
+    "Too hantlid õlgade kõrgusele, küünarnukid kehast veidi eespool."
+   ],
+   "steps": [
+    "Suru hantlid üles ja veidi sissepoole.",
+    "Peatu korraks, kui käed on sirged, hantleid kokku löömata.",
+    "Lase aeglaselt alla, kuni hantlid on kõrvade ja õlgade kõrguse vahel."
+   ],
+   "good": "All on hantlid kõrvade ja õlgade kõrguse vahel, üleval on käed sirged.",
+   "safety": "Aita hantlid põlvedega algasendisse.",
+   "easier": "Tööta ühe käega korraga või kasuta masinat.",
+   "harder": "Oota all 1 sekund."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Kummardu puusadest ette, kuni ülakeha on põrandaga peaaegu paralleelne, või toeta rind kaldpingile.",
+    "Hoia kergeid hantleid, peopesad vastamisi.",
+    "Kõverda veidi küünarnukke ja säilita see nurk."
+   ],
+   "steps": [
+    "Ava käed külgedele õlgade joonel.",
+    "Hoia käelabad kõrvadega ühel joonel; ära tõmba puusade poole.",
+    "Peatu korraks ja lase aeglaselt alla."
+   ],
+   "good": "Käed on kehaga ühel joonel.",
+   "safety": "Kui alaselg väsib, tee seda pingi toel.",
+   "easier": "Toeta rind pingile, mis on 45 kraadi nurga all.",
+   "harder": "Hoia üleval 2 sekundit."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Istu püstise seljatoega pingile.",
+    "Hoia hantleid lõua kõrgusel, peopesad enda poole.",
+    "Pinguta kõht ja suru selg vastu tuge."
+   ],
+   "steps": [
+    "Ava küünarnukid külgedele ja pööra peopesad ette.",
+    "Pööret lõpetades suru üles.",
+    "Lase samamoodi alla, pöörates tagasi."
+   ],
+   "good": "All on peopesad sinu poole, üleval ettepoole.",
+   "safety": "Kui õlad valutavad, tee hantlitega surumist ilma pöördeta.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Sea plokk silmade kõrgusele ja kinnita köis.",
+    "Hoia köie otstest, pöidlad enda poole.",
+    "Astu üks või kaks sammu taha ja seisa sirgelt."
+   ],
+   "steps": [
+    "Tõmba köis näo poole, küünarnukid kõrgel ja laiali.",
+    "Vii lõpus käed kõrvade juures lahku ja pööra pöidlad taha.",
+    "Peatu 1-2 sekundiks ja lase aeglaselt tagasi, kuni käed on sirged."
+   ],
+   "good": "Käelabad on kõrvade juures ja küünarnukid õlgade kõrgusel.",
+   "safety": "See ei ole suure raskuse harjutus; eesmärk on kontroll.",
+   "easier": "Kasuta kummilinti.",
+   "harder": "Hoia lõpus 3 sekundit."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Võta kangist õlgadest laiemalt kinni.",
+    "Seisa sirgelt, õlad taga.",
+    "Kui sul on kunagi olnud õlaprobleeme, jäta see harjutus vahele ja tõsta käsi külgedele."
+   ],
+   "steps": [
+    "Ava küünarnukid külgedele ja tõsta kang keha lähedalt.",
+    "Peatu, kui küünarnukid jõuavad õlgade kõrgusele, või enne seda.",
+    "Lase aeglaselt alla."
+   ],
+   "good": "Kang on rinna keskosa kõrgusel ja küünarnukid ei ole õlgadest kõrgemal.",
+   "safety": "See liikumine võib õlga pigistada ja eksperdid ei ole selles üksmeelel. Ära tee seda, kui õlad valutavad.",
+   "easier": "Kasuta hantleid või tõsta selle asemel käsi külgedele.",
+   "harder": "Tee raskuse lisamise asemel rohkem kordusi."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Hoia kangi õlgade laiuselt, peopesad üles.",
+    "Hoia küünarnukid keha kõrval.",
+    "Pinguta kõht ja tuharad."
+   ],
+   "steps": [
+    "Hoia küünarnukid paigal ja kõverda käsi, tõstes kangi õlgade ette.",
+    "Pigista üleval korraks.",
+    "Lase alla 2-3 sekundiga, kuni käed on sirged."
+   ],
+   "good": "All on käed sirged, üleval on küünarvarred peaaegu püstised.",
+   "safety": "Kui randmed valutavad, kasuta EZ-kangi.",
+   "easier": "Kasuta hantleid või plokki.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Sea iste nii, et kaenlaalused toetuksid toe ülemisele servale.",
+    "Aseta õlavarred täielikult toele.",
+    "Hoia kangi õlgade laiuselt."
+   ],
+   "steps": [
+    "Kõverda käsi ja tõsta raskus õlgade poole.",
+    "Pigista üleval korraks.",
+    "Lase alla 3 sekundiga, kuni käed on peaaegu sirged. Ära lase raskusel all kukkuda."
+   ],
+   "good": "All on käed sirged, kuid raskus on ikka sinu kontrolli all.",
+   "safety": "Biitsepsikõõluse koormus on suurim all ja harvadel juhtudel on teatatud kõõluse rebenditest. Lisa raskust väikeste sammudega.",
+   "easier": "Kasuta masinat või üht hantlit korraga.",
+   "harder": "Oota all kontrollitult 1 sekund."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Sea iste nii, et küünarnukid oleksid masina pöördepunktiga ühel joonel.",
+    "Aseta õlavarred toele.",
+    "Võta käepidemetest kinni, peopesad üles."
+   ],
+   "steps": [
+    "Kõverda käsi ja tõmba käepidemed õlgade poole.",
+    "Pigista 1 sekund.",
+    "Lase tagasi 2-3 sekundiga, kuni käed on sirged. Ära lase raskustel kolksuda."
+   ],
+   "good": "All on käed sirged, üleval täiesti kõverdatud.",
+   "safety": "Lõpeta, kui tunned küünarnuki esiküljel teravat valu.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Tööta ühe käega korraga."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Sea plokk alla ja kinnita üks käepide.",
+    "Seisa seljaga trossi poole ja astu samm ette.",
+    "Lase käel keha taha venida, rind suunaga ette."
+   ],
+   "steps": [
+    "Hoia küünarnukk taga ja tõmba käepide õla poole.",
+    "Pigista korraks.",
+    "Lase aeglaselt tagasi, kuni käsi on sinu taga täiesti sirge."
+   ],
+   "good": "All on käsi keha taga sirge.",
+   "safety": "Kui õla esiosa valutab, seisa trossile lähemal.",
+   "easier": "Tee tavalist biitsepsi kõverdust plokil.",
+   "harder": "Hoia venitust all 1-2 sekundit."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Sea pink 45-60 kraadi nurga alla ja toeta rind sellele.",
+    "Lase kätel otse alla rippuda.",
+    "Suru varbad kindlalt vastu põrandat."
+   ],
+   "steps": [
+    "Tõsta raskus käsi kõverdades, õlavarsi üldse liigutamata.",
+    "Pigista üleval 1 sekund.",
+    "Lase aeglaselt alla, kuni käed on sirged."
+   ],
+   "good": "All ripuvad käed sirgelt, üleval on need täiesti kõverdatud.",
+   "easier": "Kasuta kergemaid hantleid.",
+   "harder": "Hoia üleval 2 sekundit."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Sea plokk pea kohale ja kinnita kang või köis.",
+    "Seisa masina lähedal ja kalluta end veidi ette.",
+    "Hoia küünarnukid liikumatult keha kõrval."
+   ],
+   "steps": [
+    "Suru kang alla reiteni, liigutades ainult küünarvarsi.",
+    "Kui käed on sirged, pigista 1 sekund, ilma küünarnukke järsult sirutamata.",
+    "Lase aeglaselt tõusta, kuni küünarvarred on rinna kõrgusel."
+   ],
+   "good": "All on käed sirged, üleval on käelabad rinna kõrgusel.",
+   "safety": "Kui küünarnukid valutavad, kasuta köit ja väiksemat raskust.",
+   "easier": "Kasuta kummilinti.",
+   "harder": "Tõmba köie otsad all lahku."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Hoia üht hantlit kahe käega ülemise ketta alt.",
+    "Tõsta see pea kohale ja pane üks jalg veidi ette.",
+    "Tõmba ribid alla ja suuna küünarnukid ette."
+   ],
+   "steps": [
+    "Hoia õlavarred paigal ja lase hantel pea taha.",
+    "Peatu, kui küünarnukid on umbes 90 kraadi nurga all või tunned mõnusat venitust.",
+    "Siruta käed üles."
+   ],
+   "good": "All on hantel kaela taga, üleval on käed sirged.",
+   "safety": "Kontrolli, et hantel oleks korralikult kinnitatud. Kui õlad käsi üleval hoides valutavad, suru selle asemel plokki alla.",
+   "easier": "Tööta ühe käega ja väikese raskusega või kasuta plokki.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Heida pingile, jalad põrandal.",
+    "Hoia EZ-kangi õlgade laiuselt või veidi kitsamalt.",
+    "Siruta käed ja kalluta õlavarred veidi pea poole."
+   ],
+   "steps": [
+    "Hoia õlavarred paigal ja kõverda ainult küünarnukke.",
+    "Lase kang vahetult lauba taha.",
+    "Siruta käed ja ära lase küünarnukkidel laiali minna."
+   ],
+   "good": "All on kang vahetult lauba taga, üleval on käed sirged.",
+   "safety": "Raskus on näo kohal, seega treeni partneriga või kasuta hantleid. Kui küünarnukid valutavad, vali selle asemel plokil allasurumine.",
+   "easier": "Kasuta hantleid või heida põrandale.",
+   "harder": "Oota all 1 sekund."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Hoia kangi õlgade laiuselt. Ära too käsi nii lähedale, et need kokku puutuvad.",
+    "Tõmba abaluud taha ja pane jalad põrandale.",
+    "Vii kang õlgade kohale."
+   ],
+   "steps": [
+    "Lase kang alarinnale, küünarnukid ribide lähedal.",
+    "Peatu, kui see puudutab kergelt rinda.",
+    "Suru, kuni käed on sirged."
+   ],
+   "good": "Kang puudutab rinda, üleval on käed sirged.",
+   "safety": "Kasuta turvalatte või treeni partneriga. Kui randmed valutavad, võta veidi laiem haare.",
+   "easier": "Kasuta hantleid või masinat.",
+   "harder": "Peatu rinnal 1 sekundiks."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Toeta üks käsi pingile või põlvele ja kummardu puusadest ette.",
+    "Hoia selg sirge.",
+    "Tõsta õlavars kehaga ühele joonele ja kõverda küünarnukk 90 kraadini."
+   ],
+   "steps": [
+    "Hoia õlavars paigal ja vii küünarvars taha.",
+    "Kui käsi on sirge, pigista 1 sekund.",
+    "Tule aeglaselt tagasi 90 kraadini."
+   ],
+   "good": "Taga on käsi täiesti sirge.",
+   "easier": "Tööta ühe käega ja väikese raskusega.",
+   "harder": "Kasuta plokki."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Hoia üht hantlit kahe käega püstises asendis rinna lähedal.",
+    "Pane jalad umbes õlgade laiusele, varbad veidi väljapoole.",
+    "Küünarnukid all, rind üleval, kõht pingul."
+   ],
+   "steps": [
+    "Kõverda puusi ja põlvi koos ning istu jalgade vahele. Põlved liiguvad varvaste suunas.",
+    "Lase küünarnukkidel minna põlvede vahele ja hoia hantel vastu rinda.",
+    "Lükka põrand eemale terve jalatallaga. Rind ja puusad tõusevad koos."
+   ],
+   "good": "Reied on põrandaga peaaegu paralleelsed või nii sügaval, kui saad minna kandu tõstmata ja alaselga kumerdamata.",
+   "safety": "Ära lase hantlil end ette tõmmata. Kui see juhtub, võta väiksem raskus.",
+   "easier": "Tee kükke ilma raskuseta või kastini.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Sea kang õlgadest veidi madalamale ja toeta see ülaseljale, mitte kaelale.",
+    "Suru abaluud kokku, hoia kangi tugevalt ja astu 2-3 väikest sammu taha.",
+    "Pane jalad umbes õlgade laiusele, varbad veidi väljapoole."
+   ],
+   "steps": [
+    "Hinga sisse ja pinguta kogu kõhupiirkond.",
+    "Kõverda puusi ja põlvi koos ning istu jalgade vahele. Põlved liiguvad varvaste suunas.",
+    "Lükka põrand eemale terve jalatallaga. Rind ja puusad tõusevad koos."
+   ],
+   "good": "Reied on põrandaga peaaegu paralleelsed või nii sügaval, kui saad minna kandu tõstmata ja alaselga kumerdamata.",
+   "safety": "Sea turvalatid oma madalaima punkti kõrgusele. On normaalne, et põlved liiguvad varvastest veidi ettepoole; nende jõuga tagahoidmine viib koormuse puusadele ja alaseljale.",
+   "easier": "Tee goblet-kükki või kükki kastini.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Suru selg ja puusad täielikult vastu tuge.",
+    "Pane jalad platvormi keskele, puusade ja õlgade laiuse vahele.",
+    "Hoia raskust jalgadega, enne kui turvaluku vabastad."
+   ],
+   "steps": [
+    "Kõverda põlvi varvaste suunas ja lase platvorm alla.",
+    "Peatu, kui põlved on umbes 90 kraadi nurga all või vahetult enne puusade toelt tõusmist.",
+    "Suru kandade ja jalatalla keskosaga ning ära lõpus põlvi täielikult lukusta."
+   ],
+   "good": "All on põlved umbes 90 kraadi nurga all ja puusad toel; üleval on põlved veidi kõverdatud.",
+   "safety": "Ära siruta põlvi kunagi järsult. Hoia külgmistest käepidemetest ja ära toeta käsi põlvedele.",
+   "easier": "Võta väiksem raskus ja tee lühem liikumine.",
+   "harder": "Tööta ühe jalaga korraga."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Seisa sirgelt, jalad puusade laiuselt.",
+    "Hoia hantleid külgedel või alusta ilma raskuseta.",
+    "Pinguta kõht ja vaata ette."
+   ],
+   "steps": [
+    "Astu keskmise pikkusega samm ette.",
+    "Kõverda mõlemad põlved ja lase tagumine põlv põrandast mõne sentimeetri kaugusele.",
+    "Suru terve eesmise jalatallaga ja tõuse püsti."
+   ],
+   "good": "Eesmine reis on põrandaga peaaegu paralleelne ja tagumine põlv peatub seda puudutamata.",
+   "safety": "Kui põlved valutavad, on taha astumine tavaliselt mugavam.",
+   "easier": "Püsi ühel kohal ilma astumata või hoia millestki kinni.",
+   "harder": "Tee kõndides väljaasteid või võta suurem raskus."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Seisa tugeva kasti või pingi ees, mis on kõige rohkem põlve kõrgune.",
+    "Pane terve jalatald koos kannaga selle peale.",
+    "Pinguta kõht ja vaata ette."
+   ],
+   "steps": [
+    "Suru kastil oleva jalaga ja tõuse sirgelt püsti.",
+    "Ära tõuka põrandal oleva jalaga; see ainult järgneb.",
+    "Astu sama jalaga aeglaselt alla. Lõpeta üks pool või vaheta jalgu."
+   ],
+   "good": "Üleval on põlv ja puus sirged ning seisad hetke paigal.",
+   "safety": "Veendu, et kast ei saaks libiseda ega ümber minna.",
+   "easier": "Kasuta madalamat astet või hoia millestki kinni.",
+   "harder": "Hoia hantleid või lasku 3 sekundiga."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Suru selg vastu tuge ja sea põlved masina pöördepunktiga ühele joonele.",
+    "Sea alumine tugi vahetult hüppeliigeste kohale.",
+    "Hoia külgmistest käepidemetest."
+   ],
+   "steps": [
+    "Siruta jalad.",
+    "Pigista üleval 1 sekund. Ära löö raskust hooga üles.",
+    "Lase aeglaselt alla, kuni põlved on umbes 90 kraadi nurga all."
+   ],
+   "good": "Üleval on jalad sirged, all on põlved kõverdatud vähemalt 90 kraadi.",
+   "safety": "Pärast ristatisideme operatsiooni või põlvevalu korral küsi enne spetsialistilt.",
+   "easier": "Kasuta väikest raskust valuvabas ulatuses.",
+   "harder": "Tööta ühe jalaga korraga või hoia üleval 2 sekundit."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Sea põlved masina pöördepunktiga ühele joonele.",
+    "Sea tugi veidi kandadest kõrgemale, säärte alla.",
+    "Lamades suru puusad vastu tuge. Istudes kinnita tugi tugevalt reite kohale."
+   ],
+   "steps": [
+    "Tõmba kannad tuharate poole.",
+    "Kui põlved on kõverdunud üle 90 kraadi, pigista 1 sekund.",
+    "Lase aeglaselt tagasi, kuni jalad on peaaegu sirged."
+   ],
+   "good": "Põlved kõverduvad üle 90 kraadi ja tagasiteel sirutuvad jalad välja.",
+   "safety": "Kui reie tagakülg läheb krampi, võta väiksem raskus.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Tööta ühe jalaga korraga. Kui saalis on mõlemad masinad, kasvatab istudes tehtav lihast rohkem."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Hoia kangi reite ees õlgade laiuselt.",
+    "Pane jalad puusade laiusele, kõverda veidi põlvi ja säilita see nurk.",
+    "Tõsta rind ja hoia õlad taga."
+   ],
+   "steps": [
+    "Lükka puusad taha, nagu tahaksid puudutada enda taga olevat seina.",
+    "Libista kang jalgade lähedalt alla.",
+    "Peatu, kui puusad enam kaugemale taha ei lähe, siis lükka need ette ja tõuse püsti."
+   ],
+   "good": "Enamikul inimestel jääb kang põlvealuse ja sääre keskosa vahele. Otsustab sinu painduvus, mitte põrand.",
+   "safety": "Ära kumerda selga, et sügavamale minna. Seljavalu korral küsi enne spetsialistilt.",
+   "easier": "Kasuta hantleid ja tee lühem liikumine.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Hoia hantleid reite ees, peopesad enda poole.",
+    "Pane jalad puusade laiusele, kõverda veidi põlvi ja säilita see nurk.",
+    "Tõsta rind ja hoia õlad taga."
+   ],
+   "steps": [
+    "Lükka puusad taha, nagu tahaksid puudutada enda taga olevat seina.",
+    "Lase hantlitel jalgade lähedalt alla libiseda.",
+    "Peatu, kui puusad enam kaugemale taha ei lähe, siis lükka need ette ja tõuse püsti."
+   ],
+   "good": "Enamikul inimestel jäävad hantlid põlvealuse ja sääre keskosa vahele. Otsustab sinu painduvus, mitte põrand.",
+   "safety": "Ära kumerda selga, et sügavamale minna. Seljavalu korral küsi enne spetsialistilt.",
+   "easier": "Võta väiksem raskus ja tee lühem liikumine.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Pane jalad laialt harki ja pööra varbad 30-45 kraadi väljapoole.",
+    "Kang on jalatalla keskosa kohal. Hoia seda õlgade laiuselt, käed jalgade vahel.",
+    "Lükka põlvi varvaste suunas, tõsta rind ja hoia õlad kangist veidi eespool."
+   ],
+   "steps": [
+    "Hinga sisse, pinguta kõht ja tõmba käed vastu kangi pingule.",
+    "Hoia põlved väljas ja lükka jalgadega põrandat laiali.",
+    "Kui kang möödub põlvedest, vii puusad ette ja seisa sirgelt. Lase kontrollitult alla."
+   ],
+   "good": "Üleval sirutuvad puusad ja põlved koos, ilma taha kaldumata.",
+   "safety": "Kettad võivad olla varvastele väga lähedal, seega kontrolli enne tõstmist. Kui kubemes on valus, seisa kitsamalt.",
+   "easier": "Tee sumo-jõutõmmet sangpommiga.",
+   "harder": "Lisa raskust väikeste sammudega."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Toeta abaluude alumine serv pingile.",
+    "Pane kang pehmendusega puusavolti.",
+    "Pane jalad nii, et sääred oleksid üleval püstised."
+   ],
+   "steps": [
+    "Tõmba lõug veidi sisse ja hoia ribid all.",
+    "Suru kandadega ja tõsta puusad, kuni need on õlgade ja põlvedega ühel kõrgusel.",
+    "Pigista 1-2 sekundit ja lase aeglaselt alla."
+   ],
+   "good": "Üleval on ülakeha põrandaga paralleelne ja sääred püstised.",
+   "safety": "Veendu, et pink ei saaks libiseda. Pigista üleval tuharaid, ära aja selga nõgusaks.",
+   "easier": "Tee tuharasilda põrandal.",
+   "harder": "Tööta ühe jalaga või hoia üleval 3 sekundit."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Sea plokk alla ja kinnita pahkluurihm.",
+    "Seisa näoga masina poole, hoia sellest kinni ja kalluta end veidi ette.",
+    "Kõverda veidi tugijala põlve ja pinguta kõht."
+   ],
+   "steps": [
+    "Vii jalg puusast taha ja veidi üles.",
+    "Mine ainult nii kaugele, kui alaselg püsib paigal, siis pigista 1 sekund.",
+    "Tule aeglaselt tagasi."
+   ],
+   "good": "Liikumine lõpeb enne, kui alaselg nõgusaks läheb. See on väike liikumine.",
+   "easier": "Tee seda käpuli ilma raskuseta.",
+   "harder": "Hoia üleval 2-3 sekundit."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Aseta põlvede väliskülg vastu patju.",
+    "Istu sirgelt või kalluta end puusadest veidi ette.",
+    "Hoia käepidemetest ja pinguta kõht."
+   ],
+   "steps": [
+    "Lükka põlvi väljapoole nii kaugele, kui on mugav.",
+    "Pigista 1 sekund.",
+    "Sulge aeglaselt, laskmata raskustel kolksuda."
+   ],
+   "good": "Kõige laiem asend, kuhu jõuad nii, et ülakeha püsib paigal.",
+   "safety": "Lõpeta, kui tunned puusa küljel teravat valu.",
+   "easier": "Kasuta kummilinti.",
+   "harder": "Hoia avatud asendit 2-3 sekundit."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Seisa umbes põlve kõrguse pingi ees.",
+    "Pane tagumise jala pealmine külg pingile.",
+    "Vii eesmine jalg nii kaugele ette, et kand jääks all põrandale."
+   ],
+   "steps": [
+    "Hoia umbes 80 protsenti raskusest eesmisel jalal.",
+    "Lasku otse alla ja vii tagumine põlv põranda lähedale.",
+    "Suru terve eesmise jalatallaga ja tõuse püsti."
+   ],
+   "good": "Eesmine reis on põrandaga peaaegu paralleelne.",
+   "safety": "Leia esmalt tasakaal ilma raskuseta.",
+   "easier": "Hoia tagumine jalg põrandal.",
+   "harder": "Lisa hantlid. Et tuharad rohkem töötaksid, kalluta end puusadest veidi ette."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Pane jalgade esiosa astmele ja lase kandadel vabalt rippuda.",
+    "Hoia millestki kinni.",
+    "Hoia põlved sirged, kuid mitte lukus."
+   ],
+   "steps": [
+    "Lase kannad alla, kuni tunned venitust, ja oota 1 sekund.",
+    "Tõuse päkkadele nii kõrgele kui saad.",
+    "Pigista 1 sekund ja lase alla 2-3 sekundiga."
+   ],
+   "good": "All on kannad astmest madalamal, üleval seisad kõrgel varvastel.",
+   "safety": "Kannakõõluse valu korral ära mine lõpuni alla.",
+   "easier": "Kasuta mõlemat jalga tasasel põrandal.",
+   "harder": "Tööta ühe jalaga korraga."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Pane jalgade esiosa platvormile.",
+    "Sea tugi reitele, vahetult põlvede kohale.",
+    "Vabasta turvalukk."
+   ],
+   "steps": [
+    "Lase kannad nii alla kui saad ja oota 1 sekund.",
+    "Tõuse nii kõrgele kui saad ja pigista.",
+    "Tule aeglaselt tagasi."
+   ],
+   "good": "All tunned täit venitust, üleval tõused lõpuni.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Oota all 2 sekundit."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Sea õlatoed oma pikkuse järgi.",
+    "Pane jalgade esiosa platvormile.",
+    "Hoia põlved sirged, kuid mitte lukus, ja pinguta kõht."
+   ],
+   "steps": [
+    "Lase kannad aeglaselt alla, kuni tunned venitust, ja oota 1 sekund.",
+    "Tõuse päkkadele nii kõrgele kui saad.",
+    "Pigista 1 sekund ja lase aeglaselt alla."
+   ],
+   "good": "All on kannad platvormist madalamal, üleval jõuad oma kõrgeimasse punkti.",
+   "safety": "Ära aja suure raskuse all alaselga nõgusaks.",
+   "easier": "Tee seda astmel ilma raskuseta.",
+   "harder": "Tööta ühe jalaga korraga. Säärte kasvatamiseks sobib seistes tegemine paremini kui istudes."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Suru selg ja puusad vastu tuge ning vii õlad õlapatjade alla.",
+    "Pane jalad õlgade laiuselt platvormi keskele, varbad veidi väljapoole.",
+    "Vabasta turvalukk alles siis, kui jalad raskust hoiavad."
+   ],
+   "steps": [
+    "Kõverda põlvi varvaste suunas ja lasku aeglaselt.",
+    "Peatu, kui reied on platvormiga paralleelsed, või enne kui kannad tõusevad.",
+    "Suru terve jalatallaga ja ära lukusta põlvi täielikult."
+   ],
+   "good": "Reied on platvormiga paralleelsed või veidi madalamal ja kannad on all.",
+   "safety": "Kui jalad on platvormil liiga kõrgel, tõusevad puusad all toelt ja koormus läheb alaseljale.",
+   "easier": "Tee lühike liikumine väikese raskusega.",
+   "harder": "Oota all 1-2 sekundit."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Heida selili, põlved kõverdatud.",
+    "Hoia ketast rinnal või sirgete kätega rinna kohal.",
+    "Too alaselg põrandale lähemale."
+   ],
+   "steps": [
+    "Tõmba ribid puusade poole ja tõsta abaluud põrandalt.",
+    "Pigista 1 sekund.",
+    "Lase end aeglaselt alla kõhtu lõdvestamata."
+   ],
+   "good": "Abaluud tõusevad põrandalt ja alaselg jääb alla.",
+   "safety": "Kui kael valutab, toeta pead ühe käega.",
+   "easier": "Tee kõhulihaste rullimist ilma raskuseta.",
+   "harder": "Hoia üleval 2 sekundit."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Hoia kangi õlgade laiuselt.",
+    "Tõmba õlad kõrvadest eemale ja lõpeta kõikumine.",
+    "Kalluta puusi veidi keha alla."
+   ],
+   "steps": [
+    "Tõsta jalad või põlved enda ette.",
+    "Rulli üleval puusi rinna poole. Just see osa paneb kõhulihased päriselt tööle.",
+    "Lase aeglaselt alla ilma kõikumata."
+   ],
+   "good": "Reied on horisontaaljoonest kõrgemal ja puusad rulluvad üles.",
+   "safety": "Kui õlad valutavad, kasuta küünarvarretugedega raami.",
+   "easier": "Kõverda põlvi.",
+   "harder": "Hoia jalad sirged."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Põlvita näoga ploki poole ja hoia köit pea kõrval mõlemal poolel.",
+    "Hoia puusad liikumatult põlvede kohal.",
+    "Alusta pika seljaga."
+   ],
+   "steps": [
+    "Rulli ülakeha, nagu tõmbaksid ribisid puusade poole.",
+    "Kui küünarnukid jõuavad reite lähedale, pigista 1 sekund.",
+    "Tõuse aeglaselt kõhtu lõdvestamata."
+   ],
+   "good": "Küünarnukid jõuavad reite keskosa lähedale ja puusad ei liigu.",
+   "safety": "Seljavalu korral kasuta väikest raskust ja lühikest liikumist.",
+   "easier": "Tee kõhulihaste rullimist põrandal.",
+   "harder": "Hoia all 2 sekundit."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Heida tasasele pingile ja hoia sellest pea tagant tugevalt kinni.",
+    "Tõmba põlved sisse ja tõsta puusad nii, et raskus on ülaseljal, mitte kaelal.",
+    "Siruta jalad üles ja aja keha sirgeks."
+   ],
+   "steps": [
+    "Hoia sirget joont õlgadest jalgadeni ja lase end aeglaselt alla.",
+    "Peatu enne, kui alaselg nõgusaks läheb.",
+    "Tõuse samal joonel või tõmba tagasitulekuks põlved sisse."
+   ],
+   "good": "Madalaim punkt, kus suudad sirget joont hoida.",
+   "safety": "Ära toeta raskust kaelale. Ära tee seda, kui sul on selja- või kaelaprobleeme.",
+   "easier": "Hoia põlved sees või tee ainult alla laskumist.",
+   "harder": "Esmalt üks jalg sirge, siis mõlemad."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Sea pink väikese nurga alla ja lukusta jalad.",
+    "Rista käed rinnal.",
+    "Pinguta kõht ja tõmba ribid alla."
+   ],
+   "steps": [
+    "Kumerda selg ja lase end alla lüli lüli haaval.",
+    "Peatu, kui abaluud puudutavad tuge.",
+    "Rulli end kõhulihastega uuesti üles."
+   ],
+   "good": "All puudutavad abaluud kergelt tuge, üleval on ülakeha peaaegu püstine.",
+   "safety": "Kui alaselg läheb allateel nõgusaks, langeb koormus sellele. Seljavalu korral tee kõhulihaste rullimist põrandal.",
+   "easier": "Tee kõhulihaste rullimist tasasel põrandal.",
+   "harder": "Hoia ketast rinnal."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Istu põrandale, põlved kõverdatud.",
+    "Kalluta end taha ainult nii palju, kui selg püsib sirge.",
+    "Hoia raskust kahe käega rinna ees. Hoia kannad alguses põrandal."
+   ],
+   "steps": [
+    "Pööra õlad ja rind ühele poole.",
+    "Peatu korraks, kui raskus on puusa kõrval.",
+    "Pööra läbi keskkoha teisele poole."
+   ],
+   "good": "Küljele pöördub rind, mitte ainult käed.",
+   "safety": "Raskusega pööramine võib alaselja üle koormata. Ära tee seda diskisongaga.",
+   "easier": "Tee seda ilma raskuseta, jalad põrandal.",
+   "harder": "Tõsta jalad."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Sea tugi vahetult puusavoldist allapoole, et saaksid puusadest vabalt kummarduda.",
+    "Lukusta jalad platvormile.",
+    "Hoia ketast rinnal ja selg sirge."
+   ],
+   "steps": [
+    "Hoia selg paigal ja kummardu puusadest ette.",
+    "Peatu, kui tunned reie tagaküljel venitust.",
+    "Pigista tuharaid ja tõuse, kuni keha on ühel joonel."
+   ],
+   "good": "Üleval on pea, selg ja jalad ühel joonel, ilma taha painutamata.",
+   "safety": "Kui tugi on liiga kõrgel, teeb töö ära alaselg. Seljavalu korral alusta ilma raskuseta.",
+   "easier": "Ära kasuta raskust ja tee lühem liikumine.",
+   "harder": "Hoia üleval 2 sekundit."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Pane küünarnukid õlgade alla.",
+    "Palu kellelgi panna ketas alaseljale, puusade lähedale.",
+    "Pane jalad puusade laiusele."
+   ],
+   "steps": [
+    "Pigista tuharaid ja tõmba ribid alla.",
+    "Lükka küünarnukkidega põrandat eemale ja hoia keha sirge.",
+    "Lõpeta, kui tehnika laguneb, ja lase enne ketas maha võtta."
+   ],
+   "good": "Tööta aja järgi, alusta 20-30 sekundiga. Seeria lõpeb, kui sirge joon kaob.",
+   "safety": "Lõpeta kohe, kui selg hakkab valutama.",
+   "easier": "Tee planku ilma raskuseta või põlvedel.",
+   "harder": "Lisa aja asemel väikeste sammudega raskust."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Hoia kangi õlgade laiuselt või veidi laiemalt.",
+    "Seisa sirgelt ja lase kätel otse rippuda.",
+    "Pinguta kõht ja hoia lõug otse."
+   ],
+   "steps": [
+    "Tõsta õlad otse üles kõrvade poole.",
+    "Pigista 1-2 sekundit.",
+    "Lase aeglaselt alla, kuni õlad on täiesti all."
+   ],
+   "good": "Üleval on õlad kõrgeimas punktis, all täielikult välja venitatud.",
+   "safety": "Ära rulli õlgu; see lisab liigesesse ainult hõõrdumist.",
+   "easier": "Kasuta hantleid.",
+   "harder": "Hoia üleval 3 sekundit."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Hoia hantleid külgedel, peopesad keha poole.",
+    "Seisa sirgelt ja lase kätel otse rippuda.",
+    "Võid ühe jala veidi ettepoole panna."
+   ],
+   "steps": [
+    "Tõsta õlad otse üles.",
+    "Pigista 1-2 sekundit.",
+    "Lase aeglaselt lõpuni alla."
+   ],
+   "good": "Üleval on õlad kõrgeimas punktis, all lõdvestunud.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Kasuta väikest raskust ja hoia käsi umbes 30 kraadi külgedele; see võib ülaselja lihaseid rohkem tööle panna."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Sea plokk alla ja kinnita sirge kang.",
+    "Astu samm taha ja seisa sirgelt.",
+    "Hoia kangi õlgade laiuselt sirgete kätega."
+   ],
+   "steps": [
+    "Tõsta õlad üles. Need võivad trossi järgides veidi taha liikuda.",
+    "Pigista 1-2 sekundit.",
+    "Lase aeglaselt alla."
+   ],
+   "good": "Üleval on õlad kõrgeimas punktis, all täielikult välja venitatud.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Hoia üleval 3 sekundit."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Sea turvalatid nii, et kang oleks vahetult põlvedest allpool.",
+    "Pane jalad puusade laiusele ja hoia kangi jalgadest väljaspool.",
+    "Lükka puusad taha, aja selg sirgeks ja tõmba käed pingule."
+   ],
+   "steps": [
+    "Hinga sisse ja pinguta kõht.",
+    "Lükka puusad ette ja seisa sirgelt, kang jalgade lähedal.",
+    "Lükka puusad taha ja lase kang kontrollitult alla. Ära löö seda vastu turvalatte."
+   ],
+   "good": "Üleval on puusad sirged ja seisad sirgelt.",
+   "safety": "Kõige sagedasem viga on liiga suur raskus, sest liikumine on lühike. Kui selg kumerdub, võta vähem.",
+   "easier": "Tee Rumeenia jõutõmmet.",
+   "harder": "Sea kang madalamale säärte juurde."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Seisa trap bar kangi keskel ja hoia käepidemete keskosast.",
+    "Hoia selg sirge ja tõsta kang jalgadega.",
+    "Seisa sirgelt ja lase kätel otse rippuda."
+   ],
+   "steps": [
+    "Tõsta õlad üles ja väga veidi taha.",
+    "Pigista 1-2 sekundit.",
+    "Lase aeglaselt alla. Pärast seeriat pane kang jalgade jõul maha."
+   ],
+   "good": "Üleval on õlad kõrgeimas punktis, all täielikult välja venitatud.",
+   "safety": "Tõsta kang ja pane see maha sirge seljaga, nagu jõutõmbes.",
+   "easier": "Kasuta hantleid.",
+   "harder": "Hoia üleval 3 sekundit."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Toeta küünarvars pingile, ranne üle serva.",
+    "Pööra peopesa üles.",
+    "Hoia hantlit kindlalt."
+   ],
+   "steps": [
+    "Lase randmel aeglaselt alla painduda.",
+    "Oota all 1 sekund.",
+    "Painuta ranne üles ja pigista."
+   ],
+   "good": "All on ranne täiesti avatud, üleval painutatud.",
+   "safety": "Ära lase hantlil sõrmeotsteni veereda, sest see koormab randme üle.",
+   "easier": "Võta väiksem raskus.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Toeta küünarvars pingile või reiele, ranne üle serva.",
+    "Pööra peopesa alla.",
+    "Vali väike raskus."
+   ],
+   "steps": [
+    "Lase randmel aeglaselt alla painduda.",
+    "Peatu all korraks.",
+    "Tõsta käeselg üles ja pigista korraks."
+   ],
+   "good": "All on ranne painutatud, üleval on käelaba küünarvarrega ühel joonel või veidi kõrgemal.",
+   "safety": "Kui sul on tennise küünarliigese valu, küsi enne spetsialistilt.",
+   "easier": "Kasuta kummilinti.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Hoia kangi õlgade laiuselt, peopesad alla.",
+    "Hoia küünarnukid liikumatult keha kõrval.",
+    "Hoia randmed küünarvartega ühel joonel."
+   ],
+   "steps": [
+    "Hoia randmed sirged ja kõverda käsi, tõstes kangi õlgade ette.",
+    "Peatu korraks.",
+    "Lase aeglaselt alla, kuni käed on sirged."
+   ],
+   "good": "All on käed sirged, üleval on küünarvarred peaaegu püstised.",
+   "safety": "Kui randmed valutavad, kasuta EZ-kangi.",
+   "easier": "Tee haamerkõverdusi.",
+   "harder": "Lase raskus alla 4 sekundiga."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Vabasta tee, mida mööda kõnnid.",
+    "Seisa raskuste vahel, hoia selg sirge ja tõsta need jalgadega.",
+    "Hoia rind üleval ja õlad taga."
+   ],
+   "steps": [
+    "Pinguta kõht ja kõnni lühikeste, ühtlaste sammudega.",
+    "Ära lase raskustel kõikuda.",
+    "Peatu valitud kaugusel, kõverda põlvi ja pane raskused maha."
+   ],
+   "good": "Kõnni kauguse või aja järgi: 20-40 meetrit või 20-40 sekundit.",
+   "safety": "Pane raskused maha, kui rüht laguneb. Ära viska neid jalgadele.",
+   "easier": "Võta väiksem raskus või lühem vahemaa.",
+   "harder": "Kanna raskust ainult ühes käes."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Pane kaks ketast kokku, siledad küljed väljapoole.",
+    "Pane neli sõrme ühele poole ja pöial teisele.",
+    "Hoia jalad ketaste alt eemal."
+   ],
+   "steps": [
+    "Pigista kettaid tugevalt, tõsta need üles ja hoia küljel.",
+    "Seisa sirgelt, õlg taga.",
+    "Pane need maha enne, kui haare libisema hakkab."
+   ],
+   "good": "Hoia aja järgi: 15-30 sekundit.",
+   "safety": "Kettad võivad jalgadele kukkuda, seega kanna kinniseid jalanõusid.",
+   "easier": "Kasuta üht paksemat ketast.",
+   "harder": "Hoia kauem või võta suurem raskus."
+  }
+ }
 }
