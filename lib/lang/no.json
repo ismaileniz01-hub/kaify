@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Administrer valg",
   "cookies.prefs.title": "Innstillinger for informasjonskapsler",
   "cookies.prefs.open": "Innstillinger for informasjonskapsler",
-  "cookies.prefs.essential": "Viktig",
+  "cookies.prefs.essential": "Nødvendige",
   "cookies.prefs.essential_desc": "innlogging, sikkerhet og innstillingene dine. Alltid på.",
   "cookies.prefs.analytics": "Statistikk og markedsføring",
   "cookies.prefs.analytics_desc": "Nyhetsbrevskript og bruksstatistikk. Av med mindre du slår det på.",

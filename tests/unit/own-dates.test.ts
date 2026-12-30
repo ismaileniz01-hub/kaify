@@ -3,6 +3,7 @@ import be from "@/lib/i18n/countries/be.json";
 import is from "@/lib/i18n/countries/is.json";
 import mk from "@/lib/i18n/countries/mk.json";
 import mt from "@/lib/i18n/countries/mt.json";
+import uz from "@/lib/i18n/countries/uz.json";
 import yo from "@/lib/i18n/countries/yo.json";
 import { COUNTRY_NAMES, getCountryName } from "@/lib/country-names";
 import { formatDate, formatNumber, formatTime } from "@/lib/i18n/format";
@@ -62,7 +63,7 @@ describe("country names", () => {
   afterEach(() => vi.restoreAllMocks());
 
   it("are complete for the languages Chrome does not know", () => {
-    for (const names of [be, is, mk, mt, yo]) expect(Object.keys(names).sort()).toEqual(Object.keys(COUNTRY_NAMES).sort());
+    for (const names of [be, is, mk, mt, uz, yo]) expect(Object.keys(names).sort()).toEqual(Object.keys(COUNTRY_NAMES).sort());
   });
 
   it("come from the language's own list when it brought one", () => {
@@ -72,7 +73,7 @@ describe("country names", () => {
   });
 
   it("know the two places browsers have no name for, in every language", () => {
-    Object.entries({ be, is, mk, mt, yo }).forEach(([lang, names]) => registerCountryNames(lang, names));
+    Object.entries({ be, is, mk, mt, uz, yo }).forEach(([lang, names]) => registerCountryNames(lang, names));
     for (const lang of SUPPORTED_LOCALES) {
       if (lang === "en") continue;
       expect(getCountryName("ct", lang), lang).not.toBe(COUNTRY_NAMES.ct);

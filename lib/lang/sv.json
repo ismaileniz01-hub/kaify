@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Hantera val",
   "cookies.prefs.title": "Cookieinställningar",
   "cookies.prefs.open": "Cookieinställningar",
-  "cookies.prefs.essential": "Grundläggande",
+  "cookies.prefs.essential": "Nödvändiga",
   "cookies.prefs.essential_desc": "inloggning, säkerhet och dina inställningar. Alltid på.",
   "cookies.prefs.analytics": "Statistik och marknadsföring",
   "cookies.prefs.analytics_desc": "Nyhetsbrevsskript och användningsstatistik. Av om du inte slår på det.",

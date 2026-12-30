@@ -117,6 +117,12 @@ html:has(.landing-site) {
   hyphens: auto;
 }
 
+/* Manrope's stand-in would set Arabic and Hebrew in Arial; the device's own face is the better one. */
+[dir="rtl"] .landing-site {
+  --font-display-stack: var(--font-flex), system-ui, sans-serif;
+  --font-text-stack: var(--font-flex), system-ui, sans-serif;
+}
+
 /* Arabic-script languages are joined: tracking breaks the joins, and the display
    face falls back to a system font with taller marks, so it needs more leading. */
 :root:is(:lang(ar), :lang(fa), :lang(ur)) .landing-site * {

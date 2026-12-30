@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Настроить",
   "cookies.prefs.title": "Настройки cookie",
   "cookies.prefs.open": "Настройки cookie",
-  "cookies.prefs.essential": "Существенный",
+  "cookies.prefs.essential": "Необходимые",
   "cookies.prefs.essential_desc": "вход, безопасность и твои настройки. Всегда включены.",
   "cookies.prefs.analytics": "Статистика и маркетинг",
   "cookies.prefs.analytics_desc": "Скрипт рассылки и статистика использования. Выключено, пока ты не включишь.",

@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Quản lý lựa chọn",
   "cookies.prefs.title": "Lựa chọn cookie",
   "cookies.prefs.open": "Lựa chọn cookie",
-  "cookies.prefs.essential": "Thiết yếu",
+  "cookies.prefs.essential": "Cần thiết",
   "cookies.prefs.essential_desc": "đăng nhập, bảo mật và cài đặt của bạn. Luôn bật.",
   "cookies.prefs.analytics": "Thống kê và tiếp thị",
   "cookies.prefs.analytics_desc": "Mã bản tin và thống kê sử dụng. Mặc định tắt cho đến khi bạn bật.",

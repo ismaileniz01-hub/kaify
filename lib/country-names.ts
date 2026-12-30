@@ -288,7 +288,6 @@ const TWO_NAMES: Record<string, readonly [ct: string, eh: string]> = {
   bs: ["Sjeverni Kipar", "Zapadna Sahara"],
   lb: ["Nordzypern", "Westsahara"],
   kk: ["Солтүстік Кипр", "Батыс Сахара"],
-  uz: ["Shimoliy Kipr", "G‘arbiy Sahroi Kabir"],
   az: ["Şimali Kipr", "Qərbi Saxara"],
   ar: ["شمال قبرص", "الصحراء الغربية"],
   he: ["צפון קפריסין", "סהרה המערבית"],

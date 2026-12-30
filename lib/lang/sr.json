@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Управљај подешавањима",
   "cookies.prefs.title": "Подешавања колачића",
   "cookies.prefs.open": "Подешавања колачића",
-  "cookies.prefs.essential": "Ессентиал",
+  "cookies.prefs.essential": "Неопходни",
   "cookies.prefs.essential_desc": "пријава, безбедност и твоја подешавања. Увек укључено.",
   "cookies.prefs.analytics": "Аналитика и маркетинг",
   "cookies.prefs.analytics_desc": "Скрипта за билтен и статистика коришћења. Искључено док не укључиш.",

@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Керувати вибором",
   "cookies.prefs.title": "Налаштування файлів cookie",
   "cookies.prefs.open": "Налаштування файлів cookie",
-  "cookies.prefs.essential": "Необхідний",
+  "cookies.prefs.essential": "Необхідні",
   "cookies.prefs.essential_desc": "вхід, безпека та твої налаштування. Завжди ввімкнено.",
   "cookies.prefs.analytics": "Статистика й маркетинг",
   "cookies.prefs.analytics_desc": "Скрипт розсилки та статистика використання. Вимкнено, доки ти не ввімкнеш.",

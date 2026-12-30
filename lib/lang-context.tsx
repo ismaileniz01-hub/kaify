@@ -160,7 +160,7 @@ const langModules: Record<string, () => Promise<{ default: LangDict }>> = {
   be: () => withCountries("be", import("@/lib/lang/be.json"), import("@/lib/i18n/countries/be.json")),
   lb: () => import("@/lib/lang/lb.json"),
   kk: () => import("@/lib/lang/kk.json"),
-  uz: () => import("@/lib/lang/uz.json"),
+  uz: () => withCountries("uz", import("@/lib/lang/uz.json"), import("@/lib/i18n/countries/uz.json")),
   ar: () => import("@/lib/lang/ar.json"),
   he: () => import("@/lib/lang/he.json"),
   fa: () => import("@/lib/lang/fa.json"),

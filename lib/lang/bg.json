@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Управление на избора",
   "cookies.prefs.title": "Предпочитания за бисквитки",
   "cookies.prefs.open": "Предпочитания за бисквитки",
-  "cookies.prefs.essential": "Съществено",
+  "cookies.prefs.essential": "Необходими",
   "cookies.prefs.essential_desc": "вход, сигурност и твоите настройки. Винаги включени.",
   "cookies.prefs.analytics": "Анализи и маркетинг",
   "cookies.prefs.analytics_desc": "Скрипт за бюлетин и статистика за използването. Изключени, докато не ги включиш.",

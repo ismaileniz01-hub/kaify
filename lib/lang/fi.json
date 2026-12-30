@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Hallitse valintoja",
   "cookies.prefs.title": "Evästeasetukset",
   "cookies.prefs.open": "Evästeasetukset",
-  "cookies.prefs.essential": "Olennaista",
+  "cookies.prefs.essential": "Välttämättömät",
   "cookies.prefs.essential_desc": "kirjautuminen, turvallisuus ja omat asetuksesi. Aina päällä.",
   "cookies.prefs.analytics": "Analytiikka ja markkinointi",
   "cookies.prefs.analytics_desc": "Uutiskirjeskripti ja käyttötilastot. Pois päältä, ellet ota niitä käyttöön.",

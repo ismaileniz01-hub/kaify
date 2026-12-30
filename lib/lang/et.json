@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Halda valikuid",
   "cookies.prefs.title": "Küpsiste eelistused",
   "cookies.prefs.open": "Küpsiste eelistused",
-  "cookies.prefs.essential": "Hädavajalik",
+  "cookies.prefs.essential": "Vajalikud",
   "cookies.prefs.essential_desc": "sisselogimine, turvalisus ja sinu seaded. Alati sees.",
   "cookies.prefs.analytics": "Analüüs ja turundus",
   "cookies.prefs.analytics_desc": "Uudiskirja skript ja kasutusstatistika. Väljas, kuni sa need sisse lülitad.",

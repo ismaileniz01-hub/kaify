@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Pārvaldīt izvēli",
   "cookies.prefs.title": "Sīkdatņu iestatījumi",
   "cookies.prefs.open": "Sīkdatņu iestatījumi",
-  "cookies.prefs.essential": "Būtiski",
+  "cookies.prefs.essential": "Nepieciešamās",
   "cookies.prefs.essential_desc": "pierakstīšanās, drošība un tavi iestatījumi. Vienmēr ieslēgtas.",
   "cookies.prefs.analytics": "Analīze un mārketings",
   "cookies.prefs.analytics_desc": "Biļetena skripts un lietošanas statistika. Izslēgts, līdz tos ieslēgsi.",

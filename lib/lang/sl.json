@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Upravljaj možnosti",
   "cookies.prefs.title": "Nastavitve piškotkov",
   "cookies.prefs.open": "Nastavitve piškotkov",
-  "cookies.prefs.essential": "Bistvenega pomena",
+  "cookies.prefs.essential": "Nujni",
   "cookies.prefs.essential_desc": "prijava, varnost in tvoje nastavitve. Vedno vklopljeno.",
   "cookies.prefs.analytics": "Analitika in trženje",
   "cookies.prefs.analytics_desc": "Skript za novice in statistika uporabe. Izklopljeno, dokler ne vklopiš.",

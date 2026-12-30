@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Таңдауды баптау",
   "cookies.prefs.title": "Cookie баптаулары",
   "cookies.prefs.open": "Cookie баптаулары",
-  "cookies.prefs.essential": "Маңызды",
+  "cookies.prefs.essential": "Қажетті",
   "cookies.prefs.essential_desc": "кіру, қауіпсіздік және баптауларың. Әрқашан қосулы.",
   "cookies.prefs.analytics": "Статистика мен маркетинг",
   "cookies.prefs.analytics_desc": "Ақпараттық хат скрипті мен пайдалану статистикасы. Өзің қоспасаң, өшірулі тұрады.",

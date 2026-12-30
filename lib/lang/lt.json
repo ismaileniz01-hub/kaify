@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Tvarkyti pasirinkimus",
   "cookies.prefs.title": "Slapukų nuostatos",
   "cookies.prefs.open": "Slapukų nuostatos",
-  "cookies.prefs.essential": "Esminiai",
+  "cookies.prefs.essential": "Būtinieji",
   "cookies.prefs.essential_desc": "prisijungimas, sauga ir tavo nustatymai. Visada įjungti.",
   "cookies.prefs.analytics": "Analizė ir rinkodara",
   "cookies.prefs.analytics_desc": "Naujienlaiškio scenarijus ir naudojimo statistika. Išjungta, kol jų neįjungsi.",

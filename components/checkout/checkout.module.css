@@ -11,6 +11,10 @@
   color: #fff;
 }
 
+:global([dir="rtl"]) .page {
+  font-family: "Google Sans Flex Variable", "Flex Stand-in", system-ui, sans-serif;
+}
+
 /* ---------- Hero (left) ---------- */
 
 .stage {

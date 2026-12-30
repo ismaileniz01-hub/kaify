@@ -377,7 +377,7 @@
   "cookies.banner.manage": "설정 관리",
   "cookies.prefs.title": "쿠키 설정",
   "cookies.prefs.open": "쿠키 설정",
-  "cookies.prefs.essential": "필수적인",
+  "cookies.prefs.essential": "필수",
   "cookies.prefs.essential_desc": "로그인, 보안, 내 설정. 항상 켜져 있어요.",
   "cookies.prefs.analytics": "분석 및 마케팅",
   "cookies.prefs.analytics_desc": "뉴스레터 스크립트와 사용 분석. 직접 켜지 않는 한 꺼져 있어요.",

@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Spravovat předvolby",
   "cookies.prefs.title": "Předvolby cookies",
   "cookies.prefs.open": "Předvolby cookies",
-  "cookies.prefs.essential": "Základní",
+  "cookies.prefs.essential": "Nezbytné",
   "cookies.prefs.essential_desc": "přihlášení, zabezpečení a tvá nastavení. Vždy zapnuté.",
   "cookies.prefs.analytics": "Analýza a marketing",
   "cookies.prefs.analytics_desc": "Skript newsletteru a statistiky používání. Vypnuté, dokud je nezapneš.",

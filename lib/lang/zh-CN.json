@@ -377,7 +377,7 @@
   "cookies.banner.manage": "管理偏好",
   "cookies.prefs.title": "Cookie 偏好",
   "cookies.prefs.open": "Cookie 偏好",
-  "cookies.prefs.essential": "基本的",
+  "cookies.prefs.essential": "必要",
   "cookies.prefs.essential_desc": "登录、安全和你的设置。始终开启。",
   "cookies.prefs.analytics": "分析与营销",
   "cookies.prefs.analytics_desc": "简报脚本和使用统计。除非你开启，否则关闭。",

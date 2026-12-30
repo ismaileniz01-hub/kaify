@@ -377,7 +377,7 @@
   "cookies.banner.manage": "Beállítások kezelése",
   "cookies.prefs.title": "Sütibeállítások",
   "cookies.prefs.open": "Sütibeállítások",
-  "cookies.prefs.essential": "Alapvető",
+  "cookies.prefs.essential": "Szükséges",
   "cookies.prefs.essential_desc": "belépés, biztonság és a beállításaid. Mindig bekapcsolva.",
   "cookies.prefs.analytics": "Elemzés és marketing",
   "cookies.prefs.analytics_desc": "Hírlevélszkript és használati statisztika. Kikapcsolva, amíg be nem kapcsolod.",
