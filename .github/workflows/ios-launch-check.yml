@@ -1,0 +1,72 @@
+# Throwaway: opens the iPhone app in a simulator, before and after the fix.
+name: iOS launch check
+on:
+  push:
+    branches: ["cursor/ios-launch-check"]
+permissions:
+  contents: read
+jobs:
+  launch:
+    name: launch (${{ matrix.name }})
+    runs-on: xcode-27
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: before, ref: 78f3cef240507c181544e4b45a18cb16dedb3abb }
+          - { name: after, ref: "" }
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: "https://abcdefghijklmnop.supabase.co"
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: "eyJhbGciOiJIUzI1NiJ9.eyJyb2xlIjoiYW5vbiJ9.c2lnbmF0dXJl"
+      NATIVE_API_BASE_URL: "https://kaifyai.org"
+      NEXT_PUBLIC_API_BASE_URL: "https://kaifyai.org"
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Web part
+        run: npm run native:build && npx cap sync ios
+      - name: Compile with Xcode 27.2
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath dd \
+            CODE_SIGNING_ALLOWED=NO build > build.log 2>&1 || {
+              grep -E "error:|BUILD FAILED" build.log | sort -u | head -8 | while read -r l; do echo "::error::$l"; done; exit 1; }
+      - name: Open it and look after 25 seconds
+        run: |
+          APP=$(find dd/Build/Products -maxdepth 2 -name "App.app" | head -1)
+          UDID=$(xcrun simctl list devices available -j | python3 -c "
+          import json,sys
+          d=json.load(sys.stdin)['devices']
+          print(next(x['udid'] for k,v in d.items() if 'iOS-27-2' in k for x in v if x['name']=='iPhone 17'))")
+          xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b > /dev/null
+          xcrun simctl install "$UDID" "$APP"
+          xcrun simctl launch "$UDID" org.kaifyai.app || true
+          sleep 25
+          xcrun simctl io "$UDID" screenshot shot.png
+          cat > read.swift <<'S'
+          import Vision
+          import AppKit
+          let image = NSImage(contentsOfFile: "shot.png")!.cgImage(forProposedRect: nil, context: nil, hints: nil)!
+          let request = VNRecognizeTextRequest()
+          try! VNImageRequestHandler(cgImage: image).perform([request])
+          print((request.results ?? []).compactMap { $0.topCandidates(1).first?.string }.joined(separator: " | "))
+          S
+          echo "::notice title=screen::$(swift read.swift 2>/dev/null | head -c 900)"
+          R=$(ls -t ~/Library/Logs/DiagnosticReports/App-*.ips 2>/dev/null | head -1)
+          [ -n "$R" ] && echo "::warning title=crash report::$(grep -ohE 'UIScene[^\"]{0,160}|"type" ?: ?"EXC[^\"]*"|"signal" ?: ?"[^\"]*"' "$R" | sort -u | head -5 | tr '\n' ' ')"
+          if xcrun simctl spawn "$UDID" launchctl list | grep -q "org.kaifyai.app"; then
+            echo "::notice title=result::app is running"
+          else
+            echo "::error title=result::app is NOT running"; exit 1
+          fi
