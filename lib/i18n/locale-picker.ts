@@ -1,5 +1,5 @@
 import type { LangCode } from "@/lib/lang-context-types";
-import { SUPPORTED_LOCALES } from "@/lib/i18n/dictionary";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
 
 export type LocalePickerOption = {
   code: LangCode;

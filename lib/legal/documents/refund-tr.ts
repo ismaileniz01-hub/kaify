@@ -9,7 +9,7 @@ import type { LegalDocument } from "./types";
 
 export const REFUND_DOCUMENT_TR: LegalDocument = {
   title: "İade Politikası",
-  subtitle: "Son güncelleme: 28 Kasım 2026 · Çelişki halinde İngilizce metin esastır",
+  subtitle: "Son güncelleme: 29 Aralık 2026 · Çelişki halinde İngilizce metin esastır",
   intro: `Bu İade Politikası, Kaify Ai (${LEGAL_URL}) için yapılan ödemelerin hangi durumlarda iade edilebileceğini açıklar. Kısaca: tüm ödemeler kesindir; yalnızca emredici tüketici mevzuatının sözleşmeyle kaldırılamayan haklar tanıdığı durumlar saklıdır. Bu politika o hakları sınırlamaz.`,
   sections: [
     {
@@ -18,7 +18,11 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `Tüm Kaify Ai satın alımlarında Creem, kayıtlı satıcı (Merchant of Record) ve yeniden satıcı olarak hareket eder. Ödemeler, iadeler ve ters ibrazlar (chargeback) Creem tarafından Creem Alıcı Koşulları (${PAYMENT_BUYER_TERMS_URL}) uyarınca işlenir; iade uygunluğuna bu politika uyarınca Kaify Ai karar verir. Bu politika ile yürürlükteki mevzuatın emredici bir hükmü çelişirse emredici hüküm uygulanır. Hizmeti ${LEGAL_ENTITY} sağlar ve hangi gönüllü iadeleri destekleyeceğine karar verir; burada sayılanlar dışında gönüllü iade yapılmaz.`,
+          text: `Sitemizden alınan tüm planlarda Creem, kayıtlı satıcı (Merchant of Record) ve yeniden satıcı olarak hareket eder. Ödemeler, iadeler ve ters ibrazlar (chargeback) Creem tarafından Creem Alıcı Koşulları (${PAYMENT_BUYER_TERMS_URL}) uyarınca işlenir; iade uygunluğuna bu politika uyarınca Kaify Ai karar verir. Bu politika ile yürürlükteki mevzuatın emredici bir hükmü çelişirse emredici hüküm uygulanır. Hizmeti ${LEGAL_ENTITY} sağlar ve hangi gönüllü iadeleri destekleyeceğine karar verir; burada sayılanlar dışında gönüllü iade yapılmaz.`,
+        },
+        {
+          type: "p",
+          text: "Mobil uygulama içinde alınan gem paketleri ve diğer öğeler App Store veya Google Play tarafından satılır. İadeyi oradan isteyin: kararı mağaza kendi kurallarına göre verir. Emredici yasal haklarınız saklıdır.",
         },
       ],
     },
@@ -115,7 +119,7 @@ export const REFUND_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Aboneliğinizi istediğiniz zaman Ayarlar → Faturalamayı yönet bölümünden veya Creem müşteri portalından iptal edebilirsiniz. İptal, sonraki yenilemeleri durdurur; erişim, ödenmiş dönemin sonuna kadar devam eder ve bu dönem için iade yapılmaz. Hesabınızı silmek aboneliği hemen iptal eder ve iade hakkı doğurmaz.",
+          text: "Aboneliğinizi istediğiniz zaman Ayarlar → Üyelik bölümünden veya Creem müşteri portalından iptal edebilirsiniz. İptal, sonraki yenilemeleri durdurur; erişim, ödenmiş dönemin sonuna kadar devam eder ve bu dönem için iade yapılmaz. Hesabınızı silmek aboneliği hemen iptal eder ve iade hakkı doğurmaz.",
         },
       ],
     },

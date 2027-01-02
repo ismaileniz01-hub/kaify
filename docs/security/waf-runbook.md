@@ -7,7 +7,7 @@ Kaify Ai application-layer controls (CSP, CSRF, rate limits, RLS) are necessary 
 1. Add `kaifyai.org` to Cloudflare; proxy orange-cloud enabled
 2. SSL/TLS → Full (strict)
 3. Security → WAF → managed ruleset ON
-4. Security → Bots → Bot Fight Mode ON for `/login`, `/api/waitlist`, `/api/subscribe`
+4. Security → Bots → Bot Fight Mode ON for `/login`
 5. Rate limiting rule: `/api/*` → 100 req/min/IP (adjust after baseline)
 6. Preserve headers: `cf-connecting-ip` (already used in `getClientIP`)
 

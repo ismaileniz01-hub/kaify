@@ -5,7 +5,7 @@
 
 ## Problem
 
-`get_global_leaderboard` runs a window function over all streak rows on every cache miss. At 10k+ users this becomes a recurring DB cost during traffic spikes.
+The leaderboard function runs a window function over all streak rows on every cache miss. At 10k+ users this becomes a recurring DB cost during traffic spikes.
 
 ## Decision
 
@@ -14,7 +14,7 @@
 3. Store pre-mapped DTO arrays in `leaderboard_snapshots` (Postgres)
 4. Warm Redis hot keys on each refresh (**~14m TTL** so keys survive between 15m ticks)
 5. API reads: Redis → DB snapshot (< 15m) → live RPC fallback (in-process singleflight on miss)
-6. Per-user `get_user_rank` cached in Redis (`lb:rank:v1:{userId}`, ~120s; invalidated on check-in)
+6. **2026-12-29:** only the country board is left. The person-by-person board, its addresses and the per-user rank were removed: no screen used them and they returned names and photos.
 
 On **Vercel Pro**, the same 15m expression may optionally move into `vercel.json`; until then pg_cron is required for freshness.
 

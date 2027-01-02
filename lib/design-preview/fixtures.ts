@@ -278,8 +278,6 @@ const PREVIEW_GET: Record<string, unknown> = {
     soundEffects: true,
     chatSounds: true,
     unitSystem: "metric",
-    leaderboardOptOut: false,
-    marketingEmails: false,
     primaryGoal: "lose_weight",
     goalsConfigured: true,
   },

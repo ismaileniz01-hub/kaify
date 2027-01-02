@@ -49,7 +49,7 @@ export default function hotpaths() {
     "session 200": (r) => r.status === 200,
   });
 
-  const lb = http.get(`${BASE}/api/leaderboard?limit=50`, {
+  const lb = http.get(`${BASE}/api/leaderboard/country?limit=50`, {
     headers: authHeaders(),
     tags: { name: "leaderboard" },
   });

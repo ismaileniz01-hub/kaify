@@ -683,5 +683,1661 @@
    "cue": "Yan ìwúwo tó fẹ́ẹ́rẹ́ sí i."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Kúnlẹ̀ lórí ẹní kí o sì gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ju èjìká lọ díẹ̀, ìka sí iwájú.",
+    "Fi ọwọ́ rìn síwájú títí orí, ẹ̀yìn, ìbàdí àti orúnkún á fi wà ní ìlà kan.",
+    "Mú ikùn àti ìdí le. Jẹ́ kí ìbàdí tọ́, má ṣe tì í sẹ́yìn."
+   ],
+   "steps": [
+    "Tẹ ìgúnpá kí o sì sọ àyà rẹ kalẹ̀ sáàárín ọwọ́, kí apá òkè jìnnà sí ara ní nǹkan bí dígírì 45-60.",
+    "Dúró nígbà tí àyà rẹ bá ku sẹ̀ǹtímítà díẹ̀ sí ilẹ̀.",
+    "Ti ilẹ̀ kúrò lọ́dọ̀ rẹ kí o sì gbé àyà àti ìbàdí dìde pọ̀."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ilẹ̀ gan-an, apá rẹ á sì tọ́ ní òkè.",
+   "safety": "Fara lé ibi rírọ̀ tó wà lókè egungun orúnkún, má ṣe fara lé egungun orúnkún fúnra rẹ̀.",
+   "easier": "Ṣe é ní ìdúró pẹ̀lú ọwọ́ lára ògiri tàbí lórí tábìlì ìdáná.",
+   "harder": "Lo ìṣẹ́jú-àáyá 3-4 láti sọ̀kalẹ̀, tàbí bẹ̀rẹ̀ pẹ̀lú push-up lásán díẹ̀."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ju èjìká lọ díẹ̀, ìka sí iwájú.",
+    "Jẹ́ kí ẹsẹ̀ rẹ wà pọ̀ tàbí ní ìwọ̀n ìbàdí, lórí ìka ẹsẹ̀.",
+    "Mú ikùn àti ìdí le kí orí, ẹ̀yìn, ìbàdí àti gìgísẹ̀ lè wà ní ìlà kan."
+   ],
+   "steps": [
+    "Tẹ ìgúnpá kí o sì sọ àyà rẹ kalẹ̀ sáàárín ọwọ́, kí apá òkè jìnnà sí ara ní nǹkan bí dígírì 45-60.",
+    "Dúró nígbà tí àyà rẹ bá ku sẹ̀ǹtímítà díẹ̀ sí ilẹ̀.",
+    "Ti ilẹ̀ kúrò kí o sì dìde pẹ̀lú gbogbo ara lẹ́ẹ̀kan, láìna ìgúnpá lójijì."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ilẹ̀ gan-an, apá rẹ á sì tọ́ ní òkè.",
+   "safety": "Bí ìgúnpá bá kọjú sí ẹ̀gbẹ́ tààrà, ẹrù púpọ̀ sí i á wà lórí èjìká.",
+   "easier": "Gbé ọwọ́ rẹ lé orí bẹ́ǹṣì tàbí kí o ṣe é lórí orúnkún.",
+   "harder": "Sọ̀kalẹ̀ díẹ̀díẹ̀ sí i tàbí kí o gbé ẹsẹ̀ rẹ sókè."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ju èjìká lọ ní nǹkan bí ìwọ̀n ọwọ́ kan, ìka sí iwájú.",
+    "Jẹ́ kí ẹsẹ̀ rẹ wà pọ̀ tàbí ní ìwọ̀n ìbàdí, lórí ìka ẹsẹ̀.",
+    "Mú ikùn àti ìdí le kí orí, ẹ̀yìn, ìbàdí àti gìgísẹ̀ lè wà ní ìlà kan."
+   ],
+   "steps": [
+    "Tẹ ìgúnpá kí o sì sọ àyà rẹ kalẹ̀ sáàárín ọwọ́, kí apá òkè jìnnà sí ara ní nǹkan bí dígírì 45-60.",
+    "Dúró nígbà tí àyà rẹ bá ku sẹ̀ǹtímítà díẹ̀ sí ilẹ̀.",
+    "Ti ilẹ̀ kúrò kí o sì dìde pẹ̀lú gbogbo ara lẹ́ẹ̀kan, láìna ìgúnpá lójijì."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ilẹ̀ gan-an, apá rẹ á sì tọ́ ní òkè.",
+   "safety": "Bí ìgúnpá bá kọjú sí ẹ̀gbẹ́ tààrà, ẹrù púpọ̀ sí i á wà lórí èjìká.",
+   "easier": "Gbé ọwọ́ rẹ lé orí bẹ́ǹṣì tàbí kí o ṣe é lórí orúnkún.",
+   "harder": "Sọ̀kalẹ̀ díẹ̀díẹ̀ sí i tàbí kí o gbé ẹsẹ̀ rẹ sókè."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Gbé ọwọ́ rẹ sí abẹ́ àárín àyà, kí àtàǹpàkò àti ìka ìtọ́ka máa kan ara wọn.",
+    "Jẹ́ kí ara rẹ tọ́ láti orí dé gìgísẹ̀.",
+    "Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, fi sẹ̀ǹtímítà díẹ̀ ya ọwọ́ rẹ sọ́tọ̀."
+   ],
+   "steps": [
+    "Sọ̀kalẹ̀ pẹ̀lú ìgúnpá tó súnmọ́ ara tó sì kọjú sẹ́yìn.",
+    "Dúró nígbà tí àyà rẹ bá súnmọ́ ọwọ́ rẹ.",
+    "Ti ilẹ̀ kúrò kí o sì na apá rẹ."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ọwọ́ rẹ, apá rẹ á sì tọ́ ní òkè.",
+   "safety": "Bí ọrùn ọwọ́ tàbí ìgúnpá bá ń dùn ọ́, yí sí push-up pẹ̀lú ọwọ́ lábẹ́ èjìká.",
+   "easier": "Ṣe é lórí orúnkún tàbí pẹ̀lú ọwọ́ lórí bẹ́ǹṣì.",
+   "harder": "Dúró ní ìsàlẹ̀ fún ìṣẹ́jú-àáyá 1-2."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Gbé ẹsẹ̀ rẹ lé orí ohun tó dúró ṣinṣin tí kò lè yọ̀, tó ga ní 20-40 cm ní ìbẹ̀rẹ̀.",
+    "Gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Mú ikùn àti ìdí le kí o sì na ọrùn rẹ."
+   ],
+   "steps": [
+    "Sọ̀kalẹ̀ pẹ̀lú apá òkè tó jìnnà sí ara ní nǹkan bí dígírì 45.",
+    "Dúró nígbà tí àyà rẹ bá súnmọ́ ilẹ̀. Àyà ló ń kọ́kọ́ lọ, kì í ṣe ojú.",
+    "Jẹ́ kí ara rẹ tọ́ kí o sì ti ara rẹ sókè."
+   ],
+   "good": "Ní ìsàlẹ̀, àyà rẹ á súnmọ́ ilẹ̀; ní òkè, apá rẹ á tọ́.",
+   "safety": "Bí ẹsẹ̀ rẹ bá ṣe ga tó, bẹ́ẹ̀ ni ẹrù orí èjìká á ṣe pọ̀ tó. Dúró bí òòyì bá ń kọ́ ọ.",
+   "easier": "Ṣe push-up lórí ilẹ̀ títẹ́jú.",
+   "harder": "Gbé ẹsẹ̀ rẹ sókè sí i tàbí kí o gbé àpò ẹ̀yìn tó ní ẹrù."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ní nǹkan bí ìlọ́po méjì èjìká.",
+    "Yí ìka rẹ síta díẹ̀.",
+    "Bẹ̀rẹ̀ pẹ̀lú ẹsẹ̀ tó jìnnà síra, kí o sì mú wọn súnmọ́ra bí ìdúróṣinṣin rẹ bá ń dára sí i."
+   ],
+   "steps": [
+    "Gbé ìwúwo ara rẹ sí orí ọwọ́ kan kí o sì tẹ ìgúnpá yẹn láti sọ̀kalẹ̀.",
+    "Jẹ́ kí apá kejì tọ́; ó kàn ń ràn ọ́ lọ́wọ́ ni.",
+    "Ti ara rẹ padà sí àárín, lẹ́yìn náà yí ẹ̀gbẹ́ padà."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ọwọ́ tó ń ṣiṣẹ́, apá kejì á sì tọ́.",
+   "safety": "Láti dáàbò bo èjìká, jẹ́ kí apá òkè tó ń ṣiṣẹ́ jìnnà sí ara ní ìwọ̀n tó kéré sí dígírì 80.",
+   "easier": "Kọ́kọ́ mọ push-up tó fẹ̀ dáadáa tàbí kí o gbé ọwọ́ rẹ lé orí bẹ́ǹṣì.",
+   "harder": "Fi orí ìka apá tó tọ́ nìkan gbé ara rẹ ró."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn, tẹ orúnkún, kí àtẹ́lẹsẹ̀ wà nílẹ̀.",
+    "Fi itan rẹ ran dumbbell lọ́wọ́ láti dé ẹ̀gbẹ́ àyà.",
+    "Fa eegun èjìká sẹ́yìn àti sílẹ̀."
+   ],
+   "steps": [
+    "Ti dumbbell sókè lókè àyà rẹ.",
+    "Sọ wọ́n kalẹ̀ pẹ̀lú apá òkè tó jìnnà sí ara ní nǹkan bí dígírì 45.",
+    "Jẹ́ kí ẹ̀yìn apá òkè kan ilẹ̀ jẹ́jẹ́, dúró fún ìdajì ìṣẹ́jú-àáyá, kí o sì tún tì í."
+   ],
+   "good": "Ní ìsàlẹ̀, apá òkè á kan ilẹ̀; ní òkè, apá rẹ á tọ́.",
+   "safety": "Má ṣe fi ìgúnpá gbá ilẹ̀. Lẹ́yìn sẹ́ẹ̀tì, mú dumbbell wá sí àyà kí o sì yí sí ẹ̀gbẹ́ láti dìde.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i tàbí kí o fi apá kan tì í lẹ́ẹ̀kan.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní ìsàlẹ̀."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Láti ipò push-up, fi ẹsẹ̀ rìn sọ́dọ̀ ọwọ́ rẹ kí o sì gbé ìbàdí sókè bí o bá ṣe lè ga tó.",
+    "Gbé ọwọ́ rẹ sílẹ̀ kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Gbé ìwúwo ara rẹ sí orí ọwọ́. Tẹ orúnkún díẹ̀ bí ẹ̀yìn ẹsẹ̀ rẹ bá le."
+   ],
+   "steps": [
+    "Tẹ ìgúnpá kí o sì sọ orí rẹ kalẹ̀ sí ibì kan níwájú ọwọ́ rẹ díẹ̀.",
+    "Dúró nígbà tí orí rẹ bá súnmọ́ ilẹ̀.",
+    "Ti ilẹ̀ kúrò kí o sì gbé ìbàdí padà sókè."
+   ],
+   "good": "Orí rẹ á ku sẹ̀ǹtímítà díẹ̀ sí ilẹ̀, ìbàdí á sì ga ní gbogbo ìgbà.",
+   "safety": "Má ṣe gbé ìwúwo lé orí ọrùn rẹ. Yẹra fún ipò tí orí wà nísàlẹ̀ bí o bá ní glaucoma tàbí ẹ̀jẹ̀ ríru tí kò sí lábẹ́ ìdarí.",
+   "easier": "Gbé ọwọ́ rẹ lé orí bẹ́ǹṣì tàbí kí o gbé ẹsẹ̀ rẹ jìnnà sí i.",
+   "harder": "Gbé ẹsẹ̀ rẹ lé orí àga."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Dojú bolẹ̀ kí àtẹ́lẹsẹ̀ rẹ sì wà lára ògiri.",
+    "Gbé ọwọ́ rẹ sí ẹ̀gbẹ́ èjìká.",
+    "Fi àyè sílẹ̀ níwájú rẹ àti ní ẹ̀gbẹ́ méjèèjì."
+   ],
+   "steps": [
+    "Ti ara rẹ sókè sí ipò push-up, lẹ́yìn náà gbé ẹsẹ̀ kan sí ara ògiri.",
+    "Gbé ìgbésẹ̀ kékeré: ẹsẹ̀ ń lọ sókè bí ọwọ́ ṣe ń lọ sọ́dọ̀ ògiri.",
+    "Dúró níbi tí ẹ̀yìn rẹ ṣì lè tọ́, lẹ́yìn náà fi ìgbésẹ̀ kékeré kan náà sọ̀kalẹ̀."
+   ],
+   "good": "Ibi tó ga jù tí o lè dé láìpàdánù ìdarí.",
+   "safety": "Orí wà nísàlẹ̀ nínú eré ìdárayá yìí. Má ṣe é bí o bá ní ẹ̀jẹ̀ ríru tí kò sí lábẹ́ ìdarí, glaucoma, òòyì tàbí ìrora èjìká.",
+   "easier": "Dúró nígbà tí ara rẹ bá wà ní dígírì 45.",
+   "harder": "Súnmọ́ ọn sí i títí àyà rẹ á fi ku 5-10 cm sí ògiri, kí o sì dúró."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Gbé apá ìsàlẹ̀ rẹ sílẹ̀, kí ìgúnpá wà ní ìwọ̀n èjìká.",
+    "Gbé ìbàdí sókè kí ara rẹ lè dà bí V tó dorí kodò.",
+    "Dẹ ọrùn rẹ."
+   ],
+   "steps": [
+    "Gbé ara rẹ síwájú títí èjìká á fi kọjá ìgúnpá.",
+    "Dúró nígbà tí àgbọ̀n rẹ bá súnmọ́ ọwọ́ rẹ.",
+    "Tẹ apá ìsàlẹ̀ mọ́lẹ̀ kí o sì gbé ìbàdí sẹ́yìn àti sókè."
+   ],
+   "good": "Níwájú, èjìká á kọjá ìgúnpá; lẹ́yìn, ara rẹ á gùn.",
+   "safety": "Bí èjìká rẹ bá ń dùn ọ́, má ṣe lọ síwájú tó bẹ́ẹ̀.",
+   "easier": "Ṣe ìṣípòpadà kúkúrú síwájú àti sẹ́yìn nínú plank lórí apá ìsàlẹ̀.",
+   "harder": "Mú ẹsẹ̀ rẹ súnmọ́ ọwọ́ rẹ sí i."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Dúró gbọnrangandan pẹ̀lú orúnkún tó tẹ̀ díẹ̀.",
+    "Di dumbbell mú lẹ́gbẹ̀ẹ́ itan, kí ìgúnpá tẹ̀ díẹ̀.",
+    "Mú ikùn le kí o sì jẹ́ kí èjìká jìnnà sí etí."
+   ],
+   "steps": [
+    "Gbé apá sókè sí ẹ̀gbẹ́, ṣùgbọ́n ní nǹkan bí dígírì 30 níwájú ara rẹ.",
+    "Fi ìgúnpá ṣáájú; ọwọ́ á wà ní ìpele kan náà tàbí nísàlẹ̀ díẹ̀.",
+    "Dúró ní gíga èjìká kí o sì sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Ní òkè, apá rẹ á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀.",
+   "safety": "Má ṣe yí àtàǹpàkò sí ilẹ̀ ní òkè. Bí ó bá ń dùn ọ́, dúró nísàlẹ̀ sí i.",
+   "easier": "Lo apá kan kí o sì fi ọwọ́ kejì di nǹkan mú.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní òkè."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Dúró gbọnrangandan pẹ̀lú ẹsẹ̀ ní ìwọ̀n ìbàdí.",
+    "Di dumbbell mú níwájú itan rẹ.",
+    "Mú ikùn le kí o sì tẹ ìgúnpá díẹ̀."
+   ],
+   "steps": [
+    "Gbé apá kan síwájú bí ẹni pé o fẹ́ kan ògiri tó wà níwájú rẹ.",
+    "Dúró díẹ̀ ní gíga èjìká.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀, lẹ́yìn náà yí apá padà."
+   ],
+   "good": "Ní òkè, apá rẹ á dọ́gba pẹ̀lú ilẹ̀.",
+   "safety": "Bí nǹkan bá ń fún ọ ní èjìká, yí àtẹ́lẹwọ́ sínú kí o sì dúró nísàlẹ̀ sí i.",
+   "easier": "Tẹ ìgúnpá díẹ̀ sí i tàbí kí o lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "home.superman": {
+   "setup": [
+    "Dojú bolẹ̀ kí o na apá síwájú, àtẹ́lẹwọ́ kọjú síra.",
+    "Jẹ́ kí iwájú orí rẹ súnmọ́ ilẹ̀ kí ọrùn rẹ sì gùn.",
+    "Mú ikùn le díẹ̀."
+   ],
+   "steps": [
+    "Gbé apá àti ẹsẹ̀ sókè ní sẹ̀ǹtímítà díẹ̀ lẹ́ẹ̀kan náà.",
+    "Fún ìdí rẹ pọ̀ kí o sì dúró fún ìṣẹ́jú-àáyá 1-3.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Òkè àyà àti itan á gbéra díẹ̀ kúrò nílẹ̀. Gíga kọ́ ni àfojúsùn.",
+   "safety": "Dúró bí ìrora ẹ̀yìn bá ń pọ̀ sí i. Má ṣe dojú bolẹ̀ nígbà oyún.",
+   "easier": "Jẹ́ kí apá wà ní ẹ̀gbẹ́ rẹ tàbí kí o gbé apá kan àti ẹsẹ̀ òdìkejì.",
+   "harder": "Kọ́kọ́ na apá sí ẹ̀gbẹ́, lẹ́yìn náà nà án síwájú."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Dojú bolẹ̀ kí iwájú orí rẹ súnmọ́ ilẹ̀.",
+    "Na apá rẹ síwájú.",
+    "Rọra fa eegun èjìká sẹ́yìn àti sílẹ̀."
+   ],
+   "steps": [
+    "Gbé ọwọ́ rẹ ní sẹ̀ǹtímítà díẹ̀ kúrò nílẹ̀.",
+    "Jẹ́ kí apá rẹ tọ́ kí o sì ya ìlà yípo tó fẹ̀ títí ọwọ́ á fi dé ìbàdí.",
+    "Padà ní ọ̀nà kan náà láìkan ilẹ̀."
+   ],
+   "good": "Ní ìparí kan, ọwọ́ rẹ á wà níwájú orí; ní ìparí kejì, á wà lẹ́gbẹ̀ẹ́ ìbàdí.",
+   "safety": "Bí èjìká rẹ bá ń há, jẹ́ kí ìlà yípo náà kéré sí i.",
+   "easier": "Gbé iwájú orí lé orí aṣọ ìnura kí o sì kan ilẹ̀ lẹ́yìn ìdajì ìlà yípo kọ̀ọ̀kan.",
+   "harder": "Di ìgò omi kékeré mú ní ọwọ́ kọ̀ọ̀kan."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Rí i dájú pé férémù ilẹ̀kùn náà lágbára ó sì gbẹ.",
+    "Di ẹ̀gbẹ́ méjèèjì férémù náà mú ní gíga àyà kí o sì gbé ẹsẹ̀ rẹ súnmọ́ ọn.",
+    "Fara tì sẹ́yìn títí apá rẹ á fi tọ́, kí ara wà ní ìlà kan."
+   ],
+   "steps": [
+    "Kọ́kọ́ fa eegun èjìká pọ̀.",
+    "Fa ìgúnpá sẹ́yìn kí o sì mú àyà rẹ wá sọ́dọ̀ férémù náà.",
+    "Dúró fún ìṣẹ́jú-àáyá kan, lẹ́yìn náà rọra fara tì sẹ́yìn títí apá á fi tọ́."
+   ],
+   "good": "Àyà rẹ á súnmọ́ férémù náà; lẹ́yìn, apá rẹ á tọ́.",
+   "safety": "Má ṣe lo férémù tó ń mì, ilẹ̀kùn gíláàsì tàbí ilẹ̀ tó ń yọ̀.",
+   "easier": "Dúró tọ́ sí i.",
+   "harder": "Gbé ẹsẹ̀ rẹ síwájú tàbí kí o fi apá kan fà á."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Gbé ọ̀pá kan sí gíga ìbàdí kí o sì rí i dájú pé kò lè mì.",
+    "Dùbúlẹ̀ sábẹ́ rẹ̀ kí o sì dì í mú kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Gbé gìgísẹ̀ sílẹ̀, fún ìdí rẹ pọ̀ kí o sì na ara rẹ tọ́."
+   ],
+   "steps": [
+    "Bẹ̀rẹ̀ nípa fífa eegun èjìká sẹ́yìn.",
+    "Fa ìsàlẹ̀ àyà wá sí ọ̀pá náà, kí apá òkè jìnnà sí ara ní nǹkan bí dígírì 45.",
+    "Dúró díẹ̀ ní òkè, lẹ́yìn náà sọ̀kalẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Àyà rẹ á kan ọ̀pá náà tàbí kí ó súnmọ́ ọn gan-an.",
+   "safety": "Bí o bá lo tábìlì nílé, rí i dájú pé kò lè dojú dé.",
+   "easier": "Gbé ọ̀pá náà sókè sí i tàbí kí o tẹ orúnkún rẹ.",
+   "harder": "Gbé ẹsẹ̀ rẹ lé orí bẹ́ǹṣì."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Dojú bolẹ̀ kí o na apá rẹ síwájú.",
+    "Fa ikùn rẹ sínú díẹ̀.",
+    "Jẹ́ kí iwájú orí rẹ súnmọ́ ilẹ̀."
+   ],
+   "steps": [
+    "Gbé àyà rẹ sókè ní sẹ̀ǹtímítà díẹ̀.",
+    "Gbá apá rẹ sí ẹ̀gbẹ́ àti sísàlẹ̀ dé ìbàdí.",
+    "Tẹ ìgúnpá, jẹ́ kí ọwọ́ súnmọ́ ara kí o sì tún nà án síwájú."
+   ],
+   "good": "Níwájú, apá rẹ á nà tán; lẹ́yìn, á dé ìbàdí.",
+   "safety": "Bí èjìká tàbí ẹ̀yìn rẹ bá ń dùn ọ́, jẹ́ kí àyà rẹ wà nílẹ̀.",
+   "easier": "Mú apá kan rìn lẹ́ẹ̀kan.",
+   "harder": "Dúró ní ìparí kọ̀ọ̀kan fún ìṣẹ́jú-àáyá 2."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Gbé ẹsẹ̀ rẹ ní nǹkan bí ìwọ̀n èjìká, kí ìka ẹsẹ̀ yí síta díẹ̀.",
+    "Na apá rẹ síwájú fún ìdúróṣinṣin.",
+    "Mú ikùn le kí o sì wo iwájú."
+   ],
+   "steps": [
+    "Tẹ ìbàdí àti orúnkún pọ̀ kí o sì jókòó sílẹ̀ sáàárín ẹsẹ̀ rẹ. Orúnkún á tẹ̀lé ọ̀nà ìka ẹsẹ̀.",
+    "Lọ sílẹ̀ dé ibi tí gìgísẹ̀ ṣì wà nílẹ̀ tí ẹ̀yìn sì tọ́.",
+    "Fi gbogbo ẹsẹ̀ ti ilẹ̀ kúrò. Àyà àti ìbàdí á dìde pọ̀."
+   ],
+   "good": "Itan rẹ á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, tàbí bí o bá ṣe lè jìn tó láìgbé gìgísẹ̀ tàbí láìká ìsàlẹ̀ ẹ̀yìn.",
+   "safety": "Bí orúnkún rẹ bá ń dùn ọ́, má ṣe jìn tó bẹ́ẹ̀ kí o sì lọ díẹ̀díẹ̀ sí i.",
+   "easier": "Jókòó sórí àga kí o sì tún dìde.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Fi ẹ̀yìn ti ògiri, kí ẹsẹ̀ rẹ wà ní nǹkan bí ìdajì mítà níwájú rẹ̀.",
+    "Gbé ẹsẹ̀ rẹ ní ìwọ̀n ìbàdí.",
+    "Jẹ́ kí ẹ̀yìn àti orí wà lára ògiri."
+   ],
+   "steps": [
+    "Yọ̀ sílẹ̀ lára ògiri.",
+    "Dúró nígbà tí orúnkún bá wà ní nǹkan bí dígírì 90, lókè ọrùn ẹsẹ̀ gan-an.",
+    "Jẹ́ kí gìgísẹ̀ wà nílẹ̀, má ṣe gbé ọwọ́ lé itan, kí o sì dúró."
+   ],
+   "good": "Itan rẹ á dọ́gba pẹ̀lú ilẹ̀. Bẹ̀rẹ̀ pẹ̀lú ìṣẹ́jú-àáyá 20-30.",
+   "safety": "Sísé èémí ń mú ẹ̀jẹ̀ ru sókè, nítorí náà máa mí. Bí orúnkún rẹ bá ń dùn ọ́, dúró sókè sí i.",
+   "easier": "Dúró sókè sí i, orúnkún ní dígírì 110-120.",
+   "harder": "Dúró pẹ́ sí i tàbí kí o gbé ìwúwo lé orí itan."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Dúró kí ẹsẹ̀ rẹ wà láàárín ìwọ̀n ìbàdí àti ti èjìká.",
+    "Wọ bàtà kí o sì lo ilẹ̀ tí kì í yọ̀.",
+    "Jẹ́ kí àyà rẹ wà sókè kí ikùn sì le."
+   ],
+   "steps": [
+    "Ti ìbàdí sẹ́yìn kí o sì lọ sílẹ̀ sí ìdajì squat tàbí jìn díẹ̀ sí i.",
+    "Fò nípa nína ìbàdí, orúnkún àti ọrùn ẹsẹ̀ pọ̀.",
+    "Balẹ̀ jẹ́jẹ́ sórí àárín ẹsẹ̀, tẹ orúnkún kí o sì ti ìbàdí sẹ́yìn láti gba agbára ìbalẹ̀ náà."
+   ],
+   "good": "Ìbalẹ̀ kọ̀ọ̀kan á dákẹ́ á sì dúró ṣinṣin, ẹsẹ̀ méjèèjì á kan ilẹ̀ pọ̀.",
+   "safety": "Parí sẹ́ẹ̀tì nígbà tí ìbalẹ̀ rẹ bá ń burú sí i. Bí o bá ní ìrora orúnkún tàbí ọrùn ẹsẹ̀, tàbí nígbà oyún, ṣe squat láìfò.",
+   "easier": "Yára dìde láìfò.",
+   "harder": "Fò ga sí i, ṣùgbọ́n kìkì nígbà tí ìbalẹ̀ rẹ bá ṣì mọ́."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Dúró pẹ̀lú ẹsẹ̀ ní ìwọ̀n ìbàdí.",
+    "Jẹ́ kí àyà rẹ wà sókè kí ìbàdí sì kọjú síwájú.",
+    "Di nǹkan mú jẹ́jẹ́ bí o bá nílò rẹ̀."
+   ],
+   "steps": [
+    "Gbé ẹsẹ̀ kan sẹ́yìn kí ó sì kọjá díẹ̀ lẹ́yìn rẹ láìyí ìbàdí.",
+    "Jẹ́ kí ìwúwo púpọ̀ wà lórí ẹsẹ̀ iwájú kí o sì sọ̀kalẹ̀ tààrà.",
+    "Fi gìgísẹ̀ iwájú tì láti padà."
+   ],
+   "good": "Itan iwájú á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, orúnkún ẹ̀yìn á sì súnmọ́ ọn.",
+   "safety": "Bí orúnkún tàbí ìbàdí rẹ bá ń dùn ọ́, lunge lásán sẹ́yìn dára jù.",
+   "easier": "Dín ìkọjá kù kí o sì dín ìsọ̀kalẹ̀ kù.",
+   "harder": "Di dumbbell mú."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Dúró pẹ̀lú ẹsẹ̀ ní ìwọ̀n ìbàdí, ìka ẹsẹ̀ sí iwájú.",
+    "Jẹ́ kí àyà rẹ wà sókè.",
+    "Fi àyè púpọ̀ sílẹ̀ ní ẹ̀gbẹ́ rẹ."
+   ],
+   "steps": [
+    "Gbé ìgbésẹ̀ tó fẹ̀ sí ẹ̀gbẹ́ kan.",
+    "Ti ìbàdí sẹ́yìn kí o sì tẹ orúnkún yẹn, kí ẹsẹ̀ kejì tọ́.",
+    "Fi ẹsẹ̀ tí o gbé tì kí o sì padà sí àárín."
+   ],
+   "good": "Egungun ojúgun ẹsẹ̀ tó ń ṣiṣẹ́ á fẹ́rẹ̀ẹ́ dúró ṣánṣán, gìgísẹ̀ méjèèjì á sì wà nílẹ̀.",
+   "safety": "Bí o bá mọ̀ ọ́n pé inú itan ń fà, gbé ìgbésẹ̀ tó kéré sí i.",
+   "easier": "Dín ìsọ̀kalẹ̀ kù tàbí kí o di nǹkan mú.",
+   "harder": "Di ìwúwo kan mú níwájú àyà rẹ."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn pẹ̀lú orúnkún tó tẹ̀.",
+    "Gbé ẹsẹ̀ rẹ ní ìwọ̀n ìbàdí, kí gìgísẹ̀ súnmọ́ ìdí.",
+    "Mú ikùn le díẹ̀ kí o sì mú ìsàlẹ̀ ẹ̀yìn súnmọ́ ilẹ̀."
+   ],
+   "steps": [
+    "Fi gìgísẹ̀ tì kí o sì gbé ìbàdí sókè.",
+    "Dúró nígbà tí èjìká, ìbàdí àti orúnkún bá wà ní ìlà kan.",
+    "Fún ìdí rẹ pọ̀ fún ìṣẹ́jú-àáyá 1-2 kí o sì sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Èjìká, ìbàdí àti orúnkún á wà ní ìlà kan. Bí o bá ga ju bẹ́ẹ̀ lọ, ìsàlẹ̀ ẹ̀yìn nìkan lò ń di ẹrù rù.",
+   "safety": "Bí ẹ̀yìn itan rẹ bá ń há, mú gìgísẹ̀ súnmọ́ ìdí díẹ̀ sí i.",
+   "easier": "Jẹ́ kí ìṣípòpadà náà kúrú sí i.",
+   "harder": "Lo ẹsẹ̀ kan tàbí kí o gbé ìwúwo lé orí ìbàdí."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Jókòó sí etí bẹ́ǹṣì tó lágbára tí kò lè yọ̀, ọwọ́ lẹ́gbẹ̀ẹ́ ìbàdí.",
+    "Tẹ orúnkún, gbé àtẹ́lẹsẹ̀ sílẹ̀ kí o sì mú ìbàdí wá síwájú bẹ́ǹṣì díẹ̀.",
+    "Jẹ́ kí èjìká rẹ jìnnà sí etí."
+   ],
+   "steps": [
+    "Tẹ ìgúnpá sẹ́yìn kí o sì sọ ẹ̀yìn rẹ kalẹ̀ súnmọ́ bẹ́ǹṣì.",
+    "Dúró nígbà tí ìgúnpá bá tẹ̀ dé dígírì 90 ó pọ̀ jù, ṣáájú kí èjìká tó bẹ̀rẹ̀ sí fà.",
+    "Fi ọwọ́ tẹ ìsàlẹ̀ kí o sì na apá rẹ."
+   ],
+   "good": "Ìgúnpá á tẹ̀ dé dígírì 90 ó pọ̀ jù. Bí èjìká bá bẹ̀rẹ̀ sí fà, ìyẹn ni òpin.",
+   "safety": "Eré ìdárayá yìí ń mú èjìká dé òpin ìṣípòpadà rẹ̀. Má ṣe é bí o bá ní ìrora èjìká tàbí bí èjìká rẹ bá ti yẹ̀ rí; diamond push-up ló láàbò jù.",
+   "easier": "Ṣe diamond push-up lórí orúnkún.",
+   "harder": "Má ṣe lọ jìn sí i. Tẹ̀síwájú sí diamond push-up tàbí dips lórí ọ̀pá méjì."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Ti àga mọ́ ògiri kí ó má bàa yọ̀.",
+    "Gbé ọwọ́ rẹ sí etí ìjókòó àga náà, ní ìwọ̀n èjìká.",
+    "Gbé ẹsẹ̀ rẹ sẹ́yìn kí o sì na ara rẹ tọ́."
+   ],
+   "steps": [
+    "Sọ̀kalẹ̀ pẹ̀lú ìgúnpá tó súnmọ́ ara.",
+    "Dúró nígbà tí àyà rẹ bá súnmọ́ àga náà.",
+    "Ti ara rẹ kúrò kí o sì na apá rẹ."
+   ],
+   "good": "Àyà rẹ á súnmọ́ ìjókòó náà gan-an.",
+   "safety": "Má ṣe lo àga tó ní táyà, tó ń ká tàbí tó fúyẹ́ jù.",
+   "easier": "Lo ibi tó ga sí i bíi tábìlì ìdáná tàbí ògiri.",
+   "harder": "Lo ibi tó relẹ̀ sí i tàbí ilẹ̀."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Dúró gbọnrangandan kí o sì di dumbbell mú ní ẹ̀gbẹ́ rẹ.",
+    "Jẹ́ kí ìgúnpá wà lẹ́gbẹ̀ẹ́ ara.",
+    "Jẹ́ kí ọrùn ọwọ́ tọ́ kí ikùn sì le."
+   ],
+   "steps": [
+    "Má ṣe mi ìgúnpá, tẹ apá láti gbé dumbbell sókè, kí o sì yí àtẹ́lẹwọ́ sókè.",
+    "Fún un díẹ̀ nígbà tí apá ìsàlẹ̀ bá fẹ́rẹ̀ẹ́ dúró ṣánṣán.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Ní ìsàlẹ̀, apá rẹ á tọ́; ní òkè, dumbbell á wà níwájú èjìká.",
+   "safety": "Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, jẹ́ kí àtẹ́lẹwọ́ kọjú síra.",
+   "easier": "Ṣe é ní ìjókòó tàbí pẹ̀lú apá kan lẹ́ẹ̀kan.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Dúró gbọnrangandan pẹ̀lú àtẹ́lẹwọ́ tó kọjú sí ara.",
+    "Jẹ́ kí ìgúnpá wà lẹ́gbẹ̀ẹ́ ara.",
+    "Jẹ́ kí èjìká wà nísàlẹ̀ àti lẹ́yìn."
+   ],
+   "steps": [
+    "Gbé dumbbell síwájú èjìká láìyí àtẹ́lẹwọ́.",
+    "Dúró díẹ̀.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Ní ìsàlẹ̀, apá rẹ á tọ́; ní òkè, dumbbell á wà níwájú èjìká.",
+   "easier": "Lo apá kan lẹ́ẹ̀kan.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní òkè."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn kí o sì tẹ ìsàlẹ̀ ẹ̀yìn mọ́lẹ̀.",
+    "Gbé orúnkún sókè dé dígírì 90.",
+    "Gbé orí ìka sí ẹ̀gbẹ́ orí láìfà á."
+   ],
+   "steps": [
+    "Mú orúnkún kan wá sí àyà bí ẹsẹ̀ kejì ṣe ń nà.",
+    "Yí òkè ara kí o sì mú èjìká òdìkejì wá sọ́dọ̀ orúnkún náà.",
+    "Dúró fún ìṣẹ́jú-àáyá 1 kí o sì yí ẹ̀gbẹ́ padà díẹ̀díẹ̀."
+   ],
+   "good": "Eegun èjìká á gbéra kúrò nílẹ̀, ẹsẹ̀ kejì á sì tọ́.",
+   "safety": "Bí ìsàlẹ̀ ẹ̀yìn bá ń gbéra kúrò nílẹ̀, na ẹsẹ̀ sókè sí i.",
+   "easier": "Fi ìka ẹsẹ̀ kan ilẹ̀ láàárín àtúnṣe.",
+   "harder": "Na ẹsẹ̀ rẹ súnmọ́ ilẹ̀ sí i."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn pẹ̀lú apá ní ẹ̀gbẹ́ rẹ.",
+    "Tẹ ìsàlẹ̀ ẹ̀yìn mọ́lẹ̀.",
+    "Jẹ́ kí ẹsẹ̀ wà pọ̀ kí o sì tẹ orúnkún díẹ̀."
+   ],
+   "steps": [
+    "Gbé ẹsẹ̀ sókè títí wọ́n á fi kọjú sókè tààrà.",
+    "Sọ wọ́n kalẹ̀ díẹ̀díẹ̀ kí ìsàlẹ̀ ẹ̀yìn sì wà nílẹ̀.",
+    "Dúró ṣáájú kí ìsàlẹ̀ ẹ̀yìn tó bẹ̀rẹ̀ sí gbéra, lẹ́yìn náà tún gbé ẹsẹ̀ sókè."
+   ],
+   "good": "Ibi tó relẹ̀ jù ni ṣáájú kí ìsàlẹ̀ ẹ̀yìn tó gbéra. Kò pọn dandan kí ẹsẹ̀ kan ilẹ̀.",
+   "safety": "Bí o bá ní ìrora ẹ̀yìn, ṣe é pẹ̀lú orúnkún tó tẹ̀.",
+   "easier": "Tẹ orúnkún dé dígírì 90 tàbí kí o lo ẹsẹ̀ kan lẹ́ẹ̀kan.",
+   "harder": "Sọ ọ́ kalẹ̀ sí i kí o sì dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn kí o sì tẹ ìsàlẹ̀ ẹ̀yìn mọ́lẹ̀.",
+    "Gbé ọwọ́ rẹ sí ẹ̀gbẹ́ rẹ.",
+    "Gbé ẹsẹ̀ méjèèjì ní 15-30 cm kúrò nílẹ̀."
+   ],
+   "steps": [
+    "Jẹ́ kí ẹsẹ̀ tọ́ kí o sì ta wọ́n ní kékeré, ọ̀kan lẹ́yìn èkejì.",
+    "Jẹ́ kí ìsàlẹ̀ ẹ̀yìn wà nílẹ̀ nígbà tí o bá ń ta ẹsẹ̀.",
+    "Nígbà tó bá bẹ̀rẹ̀ sí gbéra, gbé ẹsẹ̀ ga sí i tàbí kí o parí sẹ́ẹ̀tì."
+   ],
+   "good": "Ṣiṣẹ́ fún àkókò tàbí iye ìtasẹ̀. Sẹ́ẹ̀tì á parí nígbà tí ìsàlẹ̀ ẹ̀yìn bá gbéra.",
+   "safety": "Bí o bá ní ìrora ẹ̀yìn, jẹ́ kí ẹsẹ̀ ga sí i.",
+   "easier": "Tẹ orúnkún tàbí kí o gbé ẹsẹ̀ dé dígírì 45.",
+   "harder": "Jẹ́ kí ẹsẹ̀ súnmọ́ ilẹ̀ sí i."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Wọ ipò push-up, kí èjìká wà lókè ọrùn ọwọ́.",
+    "Mú ikùn le kí o sì jẹ́ kí ìbàdí dọ́gba pẹ̀lú èjìká.",
+    "Fi ọwọ́ ti ilẹ̀ kúrò lọ́dọ̀ rẹ."
+   ],
+   "steps": [
+    "Fa orúnkún kan sọ́dọ̀ àyà.",
+    "Yí ẹsẹ̀ padà kí o sì fa orúnkún kejì wọlé.",
+    "Yára sí i kìkì nígbà tí ìbàdí bá dúró láìmira."
+   ],
+   "good": "Orúnkún á dé abẹ́ àyà, ìbàdí á sì wà ní gíga kan náà.",
+   "safety": "Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, gbé ọwọ́ lé orí bẹ́ǹṣì.",
+   "easier": "Gbé ìgbésẹ̀ díẹ̀díẹ̀ tàbí kí o gbé ọwọ́ sókè sí i.",
+   "harder": "Fa orúnkún sọ́dọ̀ ìgúnpá òdìkejì."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Wọ ipò push-up tàbí plank lórí apá ìsàlẹ̀.",
+    "Jẹ́ kí èjìká wà lókè ọwọ́ tàbí ìgúnpá.",
+    "Mú ẹsẹ̀ pọ̀ kí o sì mú ikùn àti ìdí le."
+   ],
+   "steps": [
+    "Fò kí ẹsẹ̀ rẹ yà sọ́tọ̀, kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Fò jẹ́jẹ́ láti mú wọn padà pọ̀.",
+    "Má ṣe mi ìbàdí àti èjìká."
+   ],
+   "good": "Ẹsẹ̀ á ṣí á sì pa dé, ìbàdí kò sì ní mira.",
+   "safety": "Láti yẹra fún ipá fífò, gbé ẹsẹ̀ síta ní ọ̀kọ̀ọ̀kan.",
+   "easier": "Gbé ẹsẹ̀ síta àti sínú dípò kí o fò.",
+   "harder": "Ṣe é nínú plank lórí apá ìsàlẹ̀."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Dùbúlẹ̀ lórí bẹ́ǹṣì kí ojú rẹ wà lábẹ́ ọ̀pá, kí ẹsẹ̀ sì dúró ṣinṣin nílẹ̀.",
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀, kí àtàǹpàkò yí i ká. Ní ìsàlẹ̀, apá ìsàlẹ̀ gbọ́dọ̀ dúró ṣánṣán.",
+    "Fa eegun èjìká sẹ́yìn àti sílẹ̀ kí o sì jẹ́ kí ìbàdí wà lórí bẹ́ǹṣì."
+   ],
+   "steps": [
+    "Mú ọ̀pá kúrò lórí rack kí o sì gbé e dúró lókè èjìká.",
+    "Sọ ọ́ kalẹ̀ sí ìsàlẹ̀ àyà, kí apá òkè jìnnà sí ara ní nǹkan bí dígírì 45-70.",
+    "Kan àyà jẹ́jẹ́ kí o sì tì í sókè àti sẹ́yìn díẹ̀, láìjẹ́ kí ó ta padà."
+   ],
+   "good": "Ọ̀pá á kan àyà jẹ́jẹ́, apá rẹ á sì tọ́ ní òkè.",
+   "safety": "Gbé ọ̀pá ààbò sí gíga àyà tàbí kí o ṣe é pẹ̀lú ẹnì kejì. Bí èjìká rẹ bá ń dùn ọ́, mú ọwọ́ súnmọ́ra sí i.",
+   "easier": "Lo dumbbell tàbí ẹ̀rọ chest press.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 lórí àyà."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Jókòó sí ìparí bẹ́ǹṣì títẹ́jú pẹ̀lú dumbbell lórí orúnkún.",
+    "Dùbúlẹ̀ sẹ́yìn kí o sì fi orúnkún ran dumbbell lọ́wọ́ sókè.",
+    "Fa eegun èjìká sẹ́yìn àti sílẹ̀ kí o sì jẹ́ kí ìbàdí wà lórí bẹ́ǹṣì."
+   ],
+   "steps": [
+    "Ti dumbbell sókè lókè àyà rẹ.",
+    "Sọ wọ́n kalẹ̀ sí ẹ̀gbẹ́ àyà, apá òkè ní nǹkan bí dígírì 45 sí ara, apá ìsàlẹ̀ dúró ṣánṣán.",
+    "Dúró nígbà tí o bá mọ̀ ọ́n pé àyà ń fà, lẹ́yìn náà tì í."
+   ],
+   "good": "Ní ìsàlẹ̀, dumbbell á dọ́gba pẹ̀lú àyà; ní òkè, apá rẹ á tọ́.",
+   "safety": "Lẹ́yìn sẹ́ẹ̀tì, mú dumbbell wá sórí orúnkún kí o sì jókòó. Má ṣe jù wọ́n sí ẹ̀gbẹ́.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i tàbí apá kan lẹ́ẹ̀kan.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Gbé bẹ́ǹṣì sí dígírì 30-45.",
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀ kí o sì tẹ eegun èjìká mọ́ bẹ́ǹṣì.",
+    "Jẹ́ kí ẹsẹ̀ wà nílẹ̀ kí ìbàdí sì wà lórí bẹ́ǹṣì."
+   ],
+   "steps": [
+    "Mú ọ̀pá wá sókè òkè àyà.",
+    "Sọ ọ́ kalẹ̀ sí ìsàlẹ̀ egungun ọrùn díẹ̀, kí apá ìsàlẹ̀ dúró ṣánṣán.",
+    "Tì í sókè ní ọ̀nà kan náà."
+   ],
+   "good": "Ọ̀pá á kan òkè àyà tàbí kí ó súnmọ́ ọn gan-an.",
+   "safety": "Lo ọ̀pá ààbò tàbí kí o ṣe é pẹ̀lú ẹnì kejì.",
+   "easier": "Lo dumbbell tàbí kí o dín ìtẹ̀sí bẹ́ǹṣì kù.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Gbé bẹ́ǹṣì sí dígírì 30-45.",
+    "Gbé dumbbell lé orí orúnkún kí o sì fi orúnkún ràn wọ́n lọ́wọ́ sókè bí o ṣe ń dùbúlẹ̀.",
+    "Fa eegun èjìká sẹ́yìn àti sílẹ̀."
+   ],
+   "steps": [
+    "Ti dumbbell sókè lókè òkè àyà.",
+    "Sọ wọ́n kalẹ̀ sí ẹ̀gbẹ́ àyà, apá òkè ní nǹkan bí dígírì 45 sí ara, apá ìsàlẹ̀ dúró ṣánṣán.",
+    "Dúró nígbà tí o bá mọ̀ ọ́n pé àyà ń fà, lẹ́yìn náà tì í."
+   ],
+   "good": "Dumbbell á dọ́gba pẹ̀lú òkè àyà, wàá sì mọ̀ ọ́n pé ibẹ̀ ń fà.",
+   "safety": "Lẹ́yìn sẹ́ẹ̀tì, mú dumbbell wá sórí orúnkún kí o sì jókòó. Má ṣe jù wọ́n sí ẹ̀gbẹ́.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i tàbí apá kan lẹ́ẹ̀kan.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Ti ẹsẹ̀ rẹ mọ́ abẹ́ ìrọ̀rí dáadáa.",
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀ kí o sì fa eegun èjìká sẹ́yìn.",
+    "Mú ọ̀pá kúrò lórí rack pẹ̀lú ìrànlọ́wọ́ ẹnì kejì."
+   ],
+   "steps": [
+    "Sọ ọ̀pá kalẹ̀ sí ìsàlẹ̀ àyà pẹ̀lú ìdarí.",
+    "Dúró nígbà tó bá kan àyà jẹ́jẹ́.",
+    "Tì í sókè títí á fi wà lókè èjìká."
+   ],
+   "good": "Ọ̀pá á kan ìsàlẹ̀ àyà.",
+   "safety": "Bí ọ̀pá bá já mọ́ ọ lọ́wọ́, á yí lọ sí ọrùn rẹ, nítorí náà má ṣe é láé láìsí ẹnì kejì. Yẹra fún ipò tí orí wà nísàlẹ̀ bí o bá ní ẹ̀jẹ̀ ríru tàbí glaucoma.",
+   "easier": "Lo dumbbell tàbí ẹ̀rọ chest press.",
+   "harder": "Lo ìṣẹ́jú-àáyá 3-4 láti sọ ọ̀pá kalẹ̀."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn, ẹsẹ̀ nílẹ̀, kí eegun èjìká tẹ̀ mọ́ bẹ́ǹṣì.",
+    "Di dumbbell fífúyẹ́ mú lókè àyà, àtẹ́lẹwọ́ kọjú síra.",
+    "Tẹ ìgúnpá díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀."
+   ],
+   "steps": [
+    "Ṣí apá rẹ sí ẹ̀gbẹ́ ní ìlà yípo tó fẹ̀.",
+    "Dúró nígbà tí ọwọ́ bá dọ́gba pẹ̀lú àyà.",
+    "Mú wọn padà ní ìlà yípo kan náà, bí ẹni pé o ń gbá igi mọ́ra."
+   ],
+   "good": "Ní ìsàlẹ̀, ọwọ́ á dọ́gba pẹ̀lú àyà tàbí èjìká. Má ṣe lọ sílẹ̀ jù bẹ́ẹ̀.",
+   "safety": "Má ṣe lo ìwúwo ńlá níbí láé. Bí o bá mọ̀ ọ́n pé èjìká ń fà gan-an, jẹ́ kí ìṣípòpadà náà kúrú sí i.",
+   "easier": "Lo ẹ̀rọ pec deck tàbí ẹ̀rọ okùn.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí gíga èjìká tàbí sókè díẹ̀.",
+    "Gbé ìgbésẹ̀ kan síwájú, ẹsẹ̀ kan níwájú, kí o sì tẹ̀ síwájú díẹ̀.",
+    "Jẹ́ kí àyà wà sókè kí ìgúnpá sì tẹ̀ díẹ̀."
+   ],
+   "steps": [
+    "Mú ọwọ́ rẹ pọ̀ níwájú rẹ ní ìlà yípo tó fẹ̀.",
+    "Fún àyà rẹ pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Ṣí i díẹ̀díẹ̀ títí apá á fi dọ́gba pẹ̀lú èjìká."
+   ],
+   "good": "Ọwọ́ á pàdé níwájú; lẹ́yìn, apá á dọ́gba pẹ̀lú èjìká.",
+   "safety": "Bí okùn bá ń fà ọ́ sẹ́yìn, ìwúwo náà ti pọ̀ jù.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i tàbí kí o jókòó.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 níwájú."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sókè fún ìsàlẹ̀ àyà, sí gíga èjìká fún àárín àyà tàbí sísàlẹ̀ fún òkè àyà.",
+    "Dúró ní àárín, gbé ìgbésẹ̀ kan síwájú kí o sì tẹ̀ síwájú díẹ̀ láti ìbàdí.",
+    "Jẹ́ kí èjìká wà nísàlẹ̀ kí ìgúnpá sì tẹ̀ díẹ̀."
+   ],
+   "steps": [
+    "Mú ọwọ́ rẹ pọ̀ níwájú ara.",
+    "Bí ó bá rọ̀ ọ́ lọ́rùn, kọjá ọrùn ọwọ́ díẹ̀ kí o sì fún àyà pọ̀.",
+    "Ṣí i díẹ̀díẹ̀ títí apá á fi dọ́gba pẹ̀lú ara."
+   ],
+   "good": "Ọwọ́ á pàdé tàbí kọjá ara wọn díẹ̀ níwájú.",
+   "safety": "Bí iwájú èjìká rẹ bá ń dùn ọ́, má ṣe kọjá ọwọ́.",
+   "easier": "Lo apá kan lẹ́ẹ̀kan.",
+   "harder": "Dúró pẹ̀lú ọwọ́ tó kọjá fún ìṣẹ́jú-àáyá 2."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Ṣètò ìjókòó kí ìdìmú lè dọ́gba pẹ̀lú àárín àyà.",
+    "Tẹ ẹ̀yìn àti eegun èjìká mọ́ ìrọ̀rí kí o sì gbé ẹsẹ̀ sílẹ̀.",
+    "Jẹ́ kí ọrùn ọwọ́ wà ní ìlà pẹ̀lú apá ìsàlẹ̀."
+   ],
+   "steps": [
+    "Ti ìdìmú síwájú.",
+    "Dúró díẹ̀ nígbà tí apá bá tọ́, láìna ìgúnpá lójijì.",
+    "Padà díẹ̀díẹ̀ títí o fi máa mọ̀ ọ́n pé àyà ń fà. Má ṣe jẹ́ kí ìwúwo gbá ara wọn."
+   ],
+   "good": "Lẹ́yìn, ìdìmú á súnmọ́ àyà; níwájú, apá á tọ́.",
+   "safety": "Bí ìdìmú bá bẹ̀rẹ̀ ní ibi tó jìnnà lẹ́yìn àyà, gbé ibi ìbẹ̀rẹ̀ síwájú.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Fi apá kan tì í tàbí kí o lo ìṣẹ́jú-àáyá 4 láti padà."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Ṣètò ìjókòó kí ọwọ́ lè wà láàárín gíga àyà àti ti èjìká.",
+    "Tẹ ẹ̀yìn rẹ mọ́ ìrọ̀rí.",
+    "Tẹ ìgúnpá díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀."
+   ],
+   "steps": [
+    "Mú apá ẹ̀rọ náà pọ̀ níwájú rẹ.",
+    "Fún àyà rẹ pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Ṣí i díẹ̀díẹ̀ títí o fi máa mọ̀ ọ́n pé àyà ń fà dáadáa."
+   ],
+   "good": "Ìdìmú á pàdé níwájú; lẹ́yìn, apá á kọjá ara díẹ̀ péré.",
+   "safety": "Yan ibi ìbẹ̀rẹ̀ tí kò ní fipá ti èjìká sẹ́yìn.",
+   "easier": "Má ṣe ṣí i tó bẹ́ẹ̀.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 níwájú."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Dúró pẹ̀lú ẹsẹ̀ ní ìwọ̀n ìbàdí, kí ọ̀pá wà lókè àárín ẹsẹ̀.",
+    "Tẹ̀ láti ìbàdí kí o sì di ọ̀pá mú ní ẹ̀gbẹ́ òde ẹsẹ̀.",
+    "Jẹ́ kí egungun ojúgun kan ọ̀pá, gbé àyà sókè kí o sì na ẹ̀yìn. Èjìká á wà níwájú ọ̀pá díẹ̀."
+   ],
+   "steps": [
+    "Mí sínú jinlẹ̀, mú ikùn le kí o sì na apá le mọ́ ọ̀pá.",
+    "Fi ẹsẹ̀ ti ilẹ̀ kúrò. Àyà àti ìbàdí á dìde pọ̀, ọ̀pá á sì súnmọ́ ẹsẹ̀.",
+    "Parí ní ìdúró gbọnrangandan, lẹ́yìn náà ti ìbàdí sẹ́yìn kí o sì sọ ọ̀pá kalẹ̀ bákan náà."
+   ],
+   "good": "Ní òkè, o dúró gbọnrangandan pẹ̀lú ìbàdí àti orúnkún tó tọ́, láìtẹ̀ sẹ́yìn.",
+   "safety": "Parí sẹ́ẹ̀tì bí ẹ̀yìn rẹ bá bẹ̀rẹ̀ sí ká. Bí o bá ní díìsìkì ẹ̀yìn tó yọ tàbí ìrora ẹ̀yìn lọ́wọ́lọ́wọ́, kọ́kọ́ rí onímọ̀ ìlera. Dídi ọ̀pá mú pẹ̀lú àtẹ́lẹwọ́ kan sókè àti èkejì sísàlẹ̀ lè ṣe iṣan biceps ní ọṣẹ́ ní apá tí àtẹ́lẹwọ́ rẹ̀ kọjú sókè.",
+   "easier": "Gbé ọ̀pá lé orí pákó tàbí kí o lo trap bar.",
+   "harder": "Fi ìwúwo kún un díẹ̀díẹ̀."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀, àtẹ́lẹwọ́ kọjú sí òdìkejì rẹ.",
+    "Rọ̀ pẹ̀lú apá tó tọ́ kí o sì mú ikùn le.",
+    "Kọ́kọ́ fa èjìká sílẹ̀, jìnnà sí etí."
+   ],
+   "steps": [
+    "Fa ìgúnpá sílẹ̀ sọ́dọ̀ egungun ìhà láti gbé ara rẹ sókè.",
+    "Dúró díẹ̀ nígbà tí àgbọ̀n bá dé ọ̀pá.",
+    "Lo ìṣẹ́jú-àáyá 2-3 láti sọ̀kalẹ̀ títí apá á fi tọ́."
+   ],
+   "good": "Ní òkè, àgbọ̀n á dọ́gba pẹ̀lú ọ̀pá; ní ìsàlẹ̀, apá á tọ́.",
+   "safety": "Má ṣe fò sílẹ̀ láti orí ọ̀pá; lo àtẹ̀gùn kékeré.",
+   "easier": "Lo resistance band, ẹ̀rọ tó ń ranni lọ́wọ́ tàbí kí o ṣe ìsọ̀kalẹ̀ díẹ̀díẹ̀ nìkan.",
+   "harder": "Gbé ìwúwo kọ́ ìbàdí rẹ."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Yan ìrànlọ́wọ́ lórí ẹ̀rọ náà. Ìwúwo púpọ̀ sí i lórí ẹ̀rọ túmọ̀ sí ìrànlọ́wọ́ púpọ̀ sí i.",
+    "Di ìdìmú mú kí ó fẹ̀ ju èjìká lọ díẹ̀ kí o sì gbé orúnkún lé orí ìrọ̀rí, ọ̀kan lẹ́yìn èkejì.",
+    "Rọ̀ pẹ̀lú apá tó tọ́ kí o sì mú ikùn le."
+   ],
+   "steps": [
+    "Fa ìgúnpá sílẹ̀ sọ́dọ̀ egungun ìhà láti gbé ara rẹ sókè.",
+    "Dúró díẹ̀ nígbà tí àgbọ̀n bá dé ọ̀pá.",
+    "Lo ìṣẹ́jú-àáyá 2-3 láti sọ̀kalẹ̀ títí apá á fi tọ́."
+   ],
+   "good": "Ní òkè, àgbọ̀n á dọ́gba pẹ̀lú ọ̀pá; ní ìsàlẹ̀, apá á tọ́.",
+   "safety": "Gbé orúnkún kúrò ní ọ̀kọ̀ọ̀kan kí o sì di ìdìmú mú títí ẹsẹ̀ á fi wà lórí àtẹ̀gùn. Ìrọ̀rí náà máa ń ta sókè.",
+   "easier": "Yan ìrànlọ́wọ́ púpọ̀ sí i tàbí kí o lo resistance band tó nípọn sí i.",
+   "harder": "Dín ìrànlọ́wọ́ kù díẹ̀ ní ọ̀sẹ̀ kan tàbí méjì."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Ṣètò ìrọ̀rí kí ó lè di itan rẹ mú dáadáa.",
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Jẹ́ kí àyà wà sókè kí o sì tẹ̀ sẹ́yìn ní dígírì 20-30 ó pọ̀ jù."
+   ],
+   "steps": [
+    "Kọ́kọ́ fa èjìká sílẹ̀.",
+    "Fa ìgúnpá sílẹ̀ àti sọ́dọ̀ ara kí o sì mú ọ̀pá wá sí òkè àyà.",
+    "Dúró nígbà tí ìgúnpá bá bẹ̀rẹ̀ sí lọ sẹ́yìn dípò ìsàlẹ̀, lẹ́yìn náà jẹ́ kí ọ̀pá gòkè díẹ̀díẹ̀."
+   ],
+   "good": "Ọ̀pá á súnmọ́ òkè àyà, apá á sì tọ́ ní òkè.",
+   "safety": "Má ṣe fa ọ̀pá sẹ́yìn ọrùn. Kò ní àǹfààní tí a ti fi hàn, ó sì ń ni èjìká àti ọrùn lára.",
+   "easier": "Mú ọwọ́ súnmọ́ra sí i tàbí kí o di ìdìmú tí àtẹ́lẹwọ́ kọjú síra mú.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Tẹ orúnkún díẹ̀ kí o sì ti ìbàdí sẹ́yìn, títí òkè ara á fi wà láàárín dígírì 45 àti ìpele tó fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀.",
+    "Jẹ́ kí ẹ̀yìn tọ́ kí apá sì rọ̀ sílẹ̀."
+   ],
+   "steps": [
+    "Fa ìgúnpá sẹ́yìn kí o sì mú ọ̀pá wá sọ́dọ̀ ìdodo.",
+    "Fún eegun èjìká pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Sọ ọ̀pá kalẹ̀ díẹ̀díẹ̀ láìyí ìtẹ̀sí òkè ara padà."
+   ],
+   "good": "Ọ̀pá á súnmọ́ ìdodo, apá á sì tọ́ ní ìsàlẹ̀.",
+   "safety": "Nígbà tí ìsàlẹ̀ ẹ̀yìn bá rẹ̀, òkè ara á bẹ̀rẹ̀ sí gòkè. Parí sẹ́ẹ̀tì níbẹ̀.",
+   "easier": "Ṣe row pẹ̀lú àtìlẹ́yìn àyà tàbí row pẹ̀lú dumbbell àti apá kan.",
+   "harder": "Bẹ̀rẹ̀ àtúnṣe kọ̀ọ̀kan pẹ̀lú ọ̀pá nílẹ̀."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Di ọ̀pá gbígbòòrò mú kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Jókòó gbọnrangandan pẹ̀lú orúnkún tó tẹ̀ díẹ̀.",
+    "Gbé àyà sókè kí o sì fa èjìká sílẹ̀."
+   ],
+   "steps": [
+    "Fa ìgúnpá síta àti sẹ́yìn kí o sì mú ọ̀pá wá sí ìsàlẹ̀ àyà.",
+    "Fún eegun èjìká pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Tú u padà díẹ̀díẹ̀ títí apá á fi tọ́, láìká ẹ̀yìn."
+   ],
+   "good": "Ìgúnpá á dọ́gba pẹ̀lú ara tàbí kí ó wà lẹ́yìn rẹ̀ díẹ̀.",
+   "easier": "Lo ẹ̀rọ tó ní àtìlẹ́yìn àyà.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 lẹ́yìn."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Gbé ẹsẹ̀ lé orí pèpéle kí o sì tẹ orúnkún díẹ̀.",
+    "Mú ìdìmú kí o sì jókòó gbọnrangandan.",
+    "Gbé àyà sókè kí o sì mú ikùn le."
+   ],
+   "steps": [
+    "Kọ́kọ́ fa eegun èjìká sẹ́yìn.",
+    "Fa ìdìmú wá sí ìdodo pẹ̀lú ìgúnpá tó súnmọ́ ara.",
+    "Fún un fún ìṣẹ́jú-àáyá 1 kí o sì tú u padà díẹ̀díẹ̀ títí apá á fi tọ́."
+   ],
+   "good": "Ìgúnpá á wà lẹ́yìn ara díẹ̀; níwájú, apá á tọ́.",
+   "safety": "Má ṣe ká ẹ̀yìn nígbà tí o bá ń gbé ìwúwo tàbí tí o bá ń gbé e sílẹ̀.",
+   "easier": "Ṣe row pẹ̀lú àtìlẹ́yìn àyà.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti padà."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Ṣètò ìrọ̀rí kí etí òkè rẹ̀ lè wà ní òkè àyà.",
+    "Gbé ẹsẹ̀ sílẹ̀ dáadáa kí o sì fi àyà ti ìrọ̀rí.",
+    "Na apá rẹ kí o sì mú ìdìmú."
+   ],
+   "steps": [
+    "Fa ìgúnpá sẹ́yìn kí o sì mú ìwúwo wá sọ́dọ̀ ara.",
+    "Fún eegun èjìká pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Ní òkè, ìgúnpá á kọjá ara; ní ìsàlẹ̀, apá á tọ́.",
+   "safety": "Láìsí àtìlẹ́yìn àyà, jẹ́ kí ẹ̀yìn tọ́ kí o sì dúró nígbà tó bá rẹ̀.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Gbé ọwọ́ kan lé orí bẹ́ǹṣì lábẹ́ èjìká àti orúnkún kan lábẹ́ ìbàdí.",
+    "Na ẹ̀yìn rẹ kí o sì jẹ́ kí ọrùn gùn.",
+    "Fi ọwọ́ kejì mú dumbbell kí o sì na apá rẹ."
+   ],
+   "steps": [
+    "Fa ìgúnpá sẹ́yìn sọ́dọ̀ ìbàdí.",
+    "Dúró díẹ̀ ní ibi tó ga jù tí o lè dé láìyí ara rẹ.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá á fi tọ́, láìjẹ́ kí èjìká já sílẹ̀."
+   ],
+   "good": "Ní òkè, ìgúnpá á kọjá ara; ní ìsàlẹ̀, apá á tọ́.",
+   "safety": "Má ṣe fi ẹ̀yìn tó ká gbé dumbbell nílẹ̀; tẹ orúnkún rẹ.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Jẹ́ kí ó máa fà fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí òkè kí o sì so ọ̀pá tó tọ́ tàbí okùn mọ́ ọn.",
+    "Gbé ìgbésẹ̀ kan tàbí méjì sẹ́yìn, tẹ̀ síwájú láti ìbàdí kí o sì tẹ orúnkún díẹ̀.",
+    "Na apá rẹ pẹ̀lú ìgúnpá tó tẹ̀ díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀."
+   ],
+   "steps": [
+    "Mú ọ̀pá wá sílẹ̀ sí itan ní ìlà yípo tó fẹ̀.",
+    "Fún iṣan ẹ̀gbẹ́ ẹ̀yìn rẹ pọ̀ fún ìṣẹ́jú-àáyá 1.",
+    "Jẹ́ kí ó gòkè díẹ̀díẹ̀ títí apá á fi dọ́gba pẹ̀lú orí."
+   ],
+   "good": "Ní ìsàlẹ̀, ọwọ́ á wà ní itan; ní òkè, á dọ́gba pẹ̀lú etí.",
+   "easier": "Dúró tọ́ sí i kí o sì lo ìṣípòpadà tó kúrú sí i.",
+   "harder": "Jẹ́ kí ó máa fà fún ìṣẹ́jú-àáyá 1 ní òkè."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Gbé ọ̀pá sí orí rack ní gíga òkè àyà kí o sì dì í mú kí ó fẹ̀ ju èjìká lọ díẹ̀.",
+    "Gbé ọ̀pá lé orí òkè àyà, kí ìgúnpá wà níwájú rẹ̀ díẹ̀.",
+    "Mú ìdí àti ikùn le."
+   ],
+   "steps": [
+    "Gbé orí rẹ sẹ́yìn díẹ̀ kí o sì ti ọ̀pá sókè tààrà, súnmọ́ ojú rẹ.",
+    "Nígbà tí ọ̀pá bá kọjá iwájú orí, mú orí rẹ wá sáàárín apá.",
+    "Dúró díẹ̀ ní òkè kí o sì sọ ọ̀pá kalẹ̀ bákan náà sí òkè àyà."
+   ],
+   "good": "Ní òkè, ọ̀pá, èjìká, ìbàdí àti àárín ẹsẹ̀ á wà ní ìlà kan.",
+   "safety": "Bí o kò bá lè gbé apá sókè orí láìtẹ ẹ̀yìn sínú, bẹ̀rẹ̀ ní ìjókòó tàbí pẹ̀lú dumbbell.",
+   "easier": "Ṣe shoulder press pẹ̀lú dumbbell ní ìjókòó.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Gbé bẹ́ǹṣì sí dígírì 75-85.",
+    "Tẹ ìbàdí àti ẹ̀yìn mọ́ ìrọ̀rí kí o sì gbé ẹsẹ̀ sílẹ̀.",
+    "Mú dumbbell wá sí gíga èjìká, kí ìgúnpá wà níwájú ara díẹ̀."
+   ],
+   "steps": [
+    "Ti dumbbell sókè àti sínú díẹ̀.",
+    "Dúró díẹ̀ nígbà tí apá bá tọ́, láìjẹ́ kí dumbbell gbá ara wọn.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí dumbbell á fi wà láàárín gíga etí àti ti èjìká."
+   ],
+   "good": "Ní ìsàlẹ̀, dumbbell á wà láàárín gíga etí àti ti èjìká; ní òkè, apá á tọ́.",
+   "safety": "Lo orúnkún láti ran dumbbell lọ́wọ́ dé ibi ìbẹ̀rẹ̀.",
+   "easier": "Lo apá kan lẹ́ẹ̀kan tàbí ẹ̀rọ.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Tẹ̀ síwájú láti ìbàdí títí òkè ara á fi fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, tàbí kí o fi àyà ti bẹ́ǹṣì tó tẹ̀.",
+    "Di dumbbell fífúyẹ́ mú pẹ̀lú àtẹ́lẹwọ́ tó kọjú síra.",
+    "Tẹ ìgúnpá díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀."
+   ],
+   "steps": [
+    "Ṣí apá rẹ sí ẹ̀gbẹ́ ní ìpele èjìká.",
+    "Jẹ́ kí ọwọ́ wà ní ìlà pẹ̀lú etí; má ṣe fà á sọ́dọ̀ ìbàdí.",
+    "Dúró díẹ̀ kí o sì sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Apá rẹ á dọ́gba pẹ̀lú ara.",
+   "safety": "Bí ìsàlẹ̀ ẹ̀yìn bá rẹ̀, lo irú èyí tó ní bẹ́ǹṣì.",
+   "easier": "Fi àyà ti bẹ́ǹṣì tó wà ní dígírì 45.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Jókòó lórí bẹ́ǹṣì tí ẹ̀yìn rẹ̀ dúró ṣánṣán.",
+    "Di dumbbell mú ní gíga àgbọ̀n pẹ̀lú àtẹ́lẹwọ́ tó kọjú sí ọ.",
+    "Mú ikùn le kí o sì tẹ ẹ̀yìn mọ́ ìrọ̀rí."
+   ],
+   "steps": [
+    "Ṣí ìgúnpá sí ẹ̀gbẹ́ kí o sì yí àtẹ́lẹwọ́ síwájú.",
+    "Bí o ṣe ń parí yíyí náà, tì í sókè.",
+    "Sọ ọ́ kalẹ̀ bákan náà bí o ṣe ń yí i padà."
+   ],
+   "good": "Ní ìsàlẹ̀, àtẹ́lẹwọ́ á kọjú sí ọ; ní òkè, á kọjú síwájú.",
+   "safety": "Bí èjìká rẹ bá ń dùn ọ́, ṣe dumbbell press láìyí ọwọ́.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí gíga ojú kí o sì so okùn mọ́ ọn.",
+    "Di ìparí okùn mú pẹ̀lú àtàǹpàkò tó kọjú sí ọ.",
+    "Gbé ìgbésẹ̀ kan tàbí méjì sẹ́yìn kí o sì dúró gbọnrangandan."
+   ],
+   "steps": [
+    "Fa okùn sọ́dọ̀ ojú pẹ̀lú ìgúnpá tó ga tó sì fẹ̀.",
+    "Ní ìparí, ya ọwọ́ sọ́tọ̀ lẹ́gbẹ̀ẹ́ etí kí o sì yí àtàǹpàkò sẹ́yìn.",
+    "Dúró fún ìṣẹ́jú-àáyá 1-2 kí o sì tú u padà díẹ̀díẹ̀ títí apá á fi tọ́."
+   ],
+   "good": "Ọwọ́ rẹ á wà lẹ́gbẹ̀ẹ́ etí, ìgúnpá á sì wà ní gíga èjìká.",
+   "safety": "Èyí kì í ṣe eré ìdárayá ìwúwo ńlá; ìdarí ni àfojúsùn.",
+   "easier": "Lo resistance band.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 3 ní ìparí."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Di ọ̀pá mú kí ó fẹ̀ ju èjìká lọ.",
+    "Dúró gbọnrangandan pẹ̀lú èjìká sẹ́yìn.",
+    "Bí o bá ti ní ìṣòro èjìká rí, fo eré ìdárayá yìí kí o sì gbé apá sí ẹ̀gbẹ́ dípò rẹ̀."
+   ],
+   "steps": [
+    "Ṣí ìgúnpá sí ẹ̀gbẹ́ kí o sì gbé ọ̀pá sókè súnmọ́ ara.",
+    "Dúró ṣáájú tàbí nígbà tí ìgúnpá bá dé gíga èjìká.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Ọ̀pá á wà ní àárín àyà, ìgúnpá kò sì ní ga ju èjìká lọ.",
+   "safety": "Ìṣípòpadà yìí lè fún èjìká, àwọn onímọ̀ kò sì fohùn ṣọ̀kan lórí rẹ̀. Má ṣe é bí èjìká rẹ bá ń dùn ọ́.",
+   "easier": "Lo dumbbell tàbí kí o gbé apá sí ẹ̀gbẹ́ dípò rẹ̀.",
+   "harder": "Ṣe àtúnṣe púpọ̀ sí i dípò kí o fi ìwúwo kún un."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Di ọ̀pá mú ní ìwọ̀n èjìká, àtẹ́lẹwọ́ sókè.",
+    "Jẹ́ kí ìgúnpá wà lẹ́gbẹ̀ẹ́ ara.",
+    "Mú ikùn àti ìdí le."
+   ],
+   "steps": [
+    "Má ṣe mi ìgúnpá, tẹ apá láti gbé ọ̀pá sókè níwájú èjìká.",
+    "Fún un díẹ̀ ní òkè.",
+    "Lo ìṣẹ́jú-àáyá 2-3 láti sọ ọ́ kalẹ̀ títí apá á fi tọ́."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́; ní òkè, apá ìsàlẹ̀ á fẹ́rẹ̀ẹ́ dúró ṣánṣán.",
+   "safety": "Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, lo ọ̀pá EZ.",
+   "easier": "Lo dumbbell tàbí ẹ̀rọ okùn.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Ṣètò ìjókòó kí abíyá lè sinmi lé etí òkè ìrọ̀rí.",
+    "Gbé apá òkè lé orí ìrọ̀rí pátápátá.",
+    "Di ọ̀pá mú ní ìwọ̀n èjìká."
+   ],
+   "steps": [
+    "Tẹ apá kí o sì gbé ìwúwo sọ́dọ̀ èjìká.",
+    "Fún un díẹ̀ ní òkè.",
+    "Lo ìṣẹ́jú-àáyá 3 láti sọ ọ́ kalẹ̀ títí apá á fi fẹ́rẹ̀ẹ́ tọ́. Má ṣe jẹ́ kí ìwúwo já sílẹ̀ ní ìsàlẹ̀."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́, ṣùgbọ́n ìwọ lo ṣì ń darí ìwúwo náà.",
+   "safety": "Ẹrù orí iṣan biceps pọ̀ jù ní ìsàlẹ̀, a sì ti ròyìn yíya iṣan náà ní ìgbà díẹ̀. Fi ìwúwo kún un díẹ̀díẹ̀.",
+   "easier": "Lo ẹ̀rọ náà tàbí dumbbell kan lẹ́ẹ̀kan.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀ pẹ̀lú ìdarí."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Ṣètò ìjókòó kí ìgúnpá lè wà ní ìlà pẹ̀lú ibi tí ẹ̀rọ ti ń yí.",
+    "Gbé apá òkè lé orí ìrọ̀rí.",
+    "Mú ìdìmú pẹ̀lú àtẹ́lẹwọ́ sókè."
+   ],
+   "steps": [
+    "Tẹ apá kí o sì fa ìdìmú sọ́dọ̀ èjìká.",
+    "Fún un fún ìṣẹ́jú-àáyá 1.",
+    "Lo ìṣẹ́jú-àáyá 2-3 láti tú u padà títí apá á fi tọ́. Má ṣe jẹ́ kí ìwúwo gbá ara wọn."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́; ní òkè, á tẹ̀ tán.",
+   "safety": "Dúró bí o bá ní ìrora tó mú ní iwájú ìgúnpá.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo apá kan lẹ́ẹ̀kan."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí ìsàlẹ̀ kí o sì so ìdìmú kan mọ́ ọn.",
+    "Kọ ẹ̀yìn sí okùn náà kí o sì gbé ìgbésẹ̀ kan síwájú.",
+    "Jẹ́ kí apá nà sẹ́yìn ara, kí àyà kọjú síwájú."
+   ],
+   "steps": [
+    "Jẹ́ kí ìgúnpá wà lẹ́yìn kí o sì fa ìdìmú sọ́dọ̀ èjìká.",
+    "Fún un díẹ̀.",
+    "Tú u padà díẹ̀díẹ̀ títí apá á fi tọ́ tán lẹ́yìn rẹ."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́ lẹ́yìn ara.",
+   "safety": "Bí iwájú èjìká rẹ bá ń dùn ọ́, dúró súnmọ́ okùn náà sí i.",
+   "easier": "Ṣe cable curl lásán.",
+   "harder": "Jẹ́ kí ó máa fà fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Gbé bẹ́ǹṣì sí dígírì 45-60 kí o sì fi àyà tì í.",
+    "Jẹ́ kí apá rọ̀ sílẹ̀ tààrà.",
+    "Tẹ ìka ẹsẹ̀ mọ́lẹ̀ dáadáa."
+   ],
+   "steps": [
+    "Tẹ apá kí o sì gbé ìwúwo láìmi apá òkè rárá.",
+    "Fún un fún ìṣẹ́jú-àáyá 1 ní òkè.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á rọ̀ tààrà; ní òkè, á tẹ̀ tán.",
+   "easier": "Lo dumbbell tó fúyẹ́ sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sókè ju orí lọ kí o sì so ọ̀pá tàbí okùn mọ́ ọn.",
+    "Dúró súnmọ́ ẹ̀rọ náà kí o sì tẹ̀ síwájú díẹ̀.",
+    "Jẹ́ kí ìgúnpá dúró lẹ́gbẹ̀ẹ́ ara láìmira."
+   ],
+   "steps": [
+    "Ti ọ̀pá sílẹ̀ sí itan nípa mímú apá ìsàlẹ̀ nìkan rìn.",
+    "Nígbà tí apá bá tọ́, fún un fún ìṣẹ́jú-àáyá 1 láìna ìgúnpá lójijì.",
+    "Jẹ́ kí ó gòkè díẹ̀díẹ̀ títí apá ìsàlẹ̀ á fi wà ní gíga àyà."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́; ní òkè, ọwọ́ á wà ní gíga àyà.",
+   "safety": "Bí ìgúnpá rẹ bá ń dùn ọ́, lo okùn àti ìwúwo tó fúyẹ́ sí i.",
+   "easier": "Lo resistance band.",
+   "harder": "Ya ìparí okùn sọ́tọ̀ ní ìsàlẹ̀."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Fi ọwọ́ méjèèjì di dumbbell kan mú lábẹ́ àwo òkè rẹ̀.",
+    "Gbé e sókè orí kí o sì gbé ẹsẹ̀ kan síwájú díẹ̀.",
+    "Fa egungun ìhà sílẹ̀ kí ìgúnpá sì kọjú síwájú."
+   ],
+   "steps": [
+    "Má ṣe mi apá òkè, kí o sì sọ dumbbell kalẹ̀ sẹ́yìn orí.",
+    "Dúró nígbà tí ìgúnpá bá wà ní nǹkan bí dígírì 90 tàbí tí o bá mọ̀ ọ́n pé ó ń fà dáadáa.",
+    "Na apá rẹ sókè."
+   ],
+   "good": "Ní ìsàlẹ̀, dumbbell á wà lẹ́yìn ọrùn; ní òkè, apá á tọ́.",
+   "safety": "Rí i dájú pé dumbbell náà dì dáadáa. Bí èjìká rẹ bá ń dùn ọ́ nígbà tí apá wà lókè orí, ṣe pushdown dípò rẹ̀.",
+   "easier": "Lo apá kan pẹ̀lú ìwúwo fífúyẹ́, tàbí ẹ̀rọ okùn.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Dùbúlẹ̀ lórí bẹ́ǹṣì pẹ̀lú ẹsẹ̀ nílẹ̀.",
+    "Di ọ̀pá EZ mú ní ìwọ̀n èjìká tàbí kí ó dín díẹ̀.",
+    "Na apá rẹ kí o sì tẹ apá òkè sọ́dọ̀ orí díẹ̀."
+   ],
+   "steps": [
+    "Má ṣe mi apá òkè, ìgúnpá nìkan ni kí o tẹ̀.",
+    "Sọ ọ̀pá kalẹ̀ sí ẹ̀yìn iwájú orí díẹ̀.",
+    "Na apá rẹ kí ìgúnpá má sì ṣí síta."
+   ],
+   "good": "Ní ìsàlẹ̀, ọ̀pá á wà lẹ́yìn iwájú orí díẹ̀; ní òkè, apá á tọ́.",
+   "safety": "Ìwúwo náà wà lókè ojú rẹ, nítorí náà ṣe é pẹ̀lú ẹnì kejì tàbí kí o lo dumbbell. Bí ìgúnpá rẹ bá ń dùn ọ́, yí sí pushdown.",
+   "easier": "Lo dumbbell tàbí kí o dùbúlẹ̀ nílẹ̀.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Di ọ̀pá mú ní ìwọ̀n èjìká. Má ṣe mú ọwọ́ súnmọ́ra débi pé wọ́n á kan ara wọn.",
+    "Fa eegun èjìká sẹ́yìn kí o sì gbé ẹsẹ̀ sílẹ̀.",
+    "Mú ọ̀pá wá sókè èjìká."
+   ],
+   "steps": [
+    "Sọ ọ̀pá kalẹ̀ sí ìsàlẹ̀ àyà pẹ̀lú ìgúnpá tó súnmọ́ egungun ìhà.",
+    "Dúró nígbà tó bá kan àyà jẹ́jẹ́.",
+    "Tì í títí apá á fi tọ́."
+   ],
+   "good": "Ọ̀pá á kan àyà, apá á sì tọ́ ní òkè.",
+   "safety": "Lo ọ̀pá ààbò tàbí kí o ṣe é pẹ̀lú ẹnì kejì. Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, di ọ̀pá mú kí ó fẹ̀ díẹ̀ sí i.",
+   "easier": "Lo dumbbell tàbí ẹ̀rọ.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1 lórí àyà."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Gbé ọwọ́ kan lé orí bẹ́ǹṣì tàbí orúnkún kí o sì tẹ̀ síwájú láti ìbàdí.",
+    "Jẹ́ kí ẹ̀yìn rẹ tọ́.",
+    "Gbé apá òkè títí á fi dọ́gba pẹ̀lú ara kí o sì tẹ ìgúnpá dé dígírì 90."
+   ],
+   "steps": [
+    "Má ṣe mi apá òkè, kí o sì gbé apá ìsàlẹ̀ sẹ́yìn.",
+    "Nígbà tí apá bá tọ́, fún un fún ìṣẹ́jú-àáyá 1.",
+    "Padà díẹ̀díẹ̀ sí dígírì 90."
+   ],
+   "good": "Lẹ́yìn, apá á tọ́ tán.",
+   "easier": "Lo apá kan àti ìwúwo fífúyẹ́.",
+   "harder": "Lo ẹ̀rọ okùn."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Fi ọwọ́ méjèèjì di dumbbell kan mú ní ìdúró, súnmọ́ àyà.",
+    "Gbé ẹsẹ̀ rẹ ní nǹkan bí ìwọ̀n èjìká, kí ìka ẹsẹ̀ yí síta díẹ̀.",
+    "Ìgúnpá kọjú sísàlẹ̀, àyà wà sókè, ikùn le."
+   ],
+   "steps": [
+    "Tẹ ìbàdí àti orúnkún pọ̀ kí o sì jókòó sílẹ̀ sáàárín ẹsẹ̀ rẹ. Orúnkún á tẹ̀lé ọ̀nà ìka ẹsẹ̀.",
+    "Jẹ́ kí ìgúnpá kọjá sáàárín orúnkún kí dumbbell sì wà mọ́ àyà.",
+    "Fi gbogbo ẹsẹ̀ ti ilẹ̀ kúrò. Àyà àti ìbàdí á dìde pọ̀."
+   ],
+   "good": "Itan rẹ á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, tàbí bí o bá ṣe lè jìn tó láìgbé gìgísẹ̀ tàbí láìká ìsàlẹ̀ ẹ̀yìn.",
+   "safety": "Má ṣe jẹ́ kí dumbbell fà ọ́ síwájú. Bí ó bá ṣe bẹ́ẹ̀, dín ìwúwo kù.",
+   "easier": "Ṣe squat láìsí ìwúwo tàbí dé orí àpótí.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Gbé ọ̀pá sí ìsàlẹ̀ gíga èjìká díẹ̀ kí o sì gbé e lé òkè ẹ̀yìn, kì í ṣe ọrùn.",
+    "Fún eegun èjìká pọ̀, di ọ̀pá mú dáadáa kí o sì gbé ìgbésẹ̀ kékeré 2-3 sẹ́yìn.",
+    "Gbé ẹsẹ̀ rẹ ní nǹkan bí ìwọ̀n èjìká, kí ìka ẹsẹ̀ yí síta díẹ̀."
+   ],
+   "steps": [
+    "Mí sínú kí o sì mú gbogbo agbègbè ikùn le.",
+    "Tẹ ìbàdí àti orúnkún pọ̀ kí o sì jókòó sílẹ̀ sáàárín ẹsẹ̀ rẹ. Orúnkún á tẹ̀lé ọ̀nà ìka ẹsẹ̀.",
+    "Fi gbogbo ẹsẹ̀ ti ilẹ̀ kúrò. Àyà àti ìbàdí á dìde pọ̀."
+   ],
+   "good": "Itan rẹ á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, tàbí bí o bá ṣe lè jìn tó láìgbé gìgísẹ̀ tàbí láìká ìsàlẹ̀ ẹ̀yìn.",
+   "safety": "Gbé ọ̀pá ààbò sí ibi tó relẹ̀ jù tí o máa ń dé. Ó jẹ́ ohun tó wọ́pọ̀ kí orúnkún kọjá ìka ẹsẹ̀ díẹ̀; bí o bá fipá dá a dúró sẹ́yìn, ẹrù á lọ sórí ìbàdí àti ìsàlẹ̀ ẹ̀yìn.",
+   "easier": "Ṣe goblet squat tàbí squat dé orí àpótí.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Tẹ ẹ̀yìn àti ìbàdí mọ́ ìrọ̀rí pátápátá.",
+    "Gbé ẹsẹ̀ sí àárín pèpéle, láàárín ìwọ̀n ìbàdí àti ti èjìká.",
+    "Fi ẹsẹ̀ gbé ìwúwo dúró ṣáájú kí o tó tú ìdènà ààbò."
+   ],
+   "steps": [
+    "Tẹ orúnkún sí ọ̀nà ìka ẹsẹ̀ kí o sì sọ pèpéle kalẹ̀.",
+    "Dúró nígbà tí orúnkún bá wà ní nǹkan bí dígírì 90, tàbí ṣáájú kí ìbàdí tó gbéra kúrò lórí ìrọ̀rí.",
+    "Fi gìgísẹ̀ àti àárín ẹsẹ̀ tì, kí o sì parí láìti orúnkún pa pátápátá."
+   ],
+   "good": "Ní ìsàlẹ̀, orúnkún á wà ní nǹkan bí dígírì 90 kí ìbàdí sì wà lórí ìrọ̀rí; ní òkè, orúnkún á tẹ̀ díẹ̀.",
+   "safety": "Má ṣe na orúnkún lójijì láé. Di ìdìmú ẹ̀gbẹ́ mú, má sì ṣe gbé ọwọ́ lé orúnkún.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i àti ìṣípòpadà tó kúrú sí i.",
+   "harder": "Lo ẹsẹ̀ kan lẹ́ẹ̀kan."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Dúró gbọnrangandan pẹ̀lú ẹsẹ̀ ní ìwọ̀n ìbàdí.",
+    "Di dumbbell mú ní ẹ̀gbẹ́ rẹ tàbí kí o bẹ̀rẹ̀ láìsí ìwúwo.",
+    "Mú ikùn le kí o sì wo iwájú."
+   ],
+   "steps": [
+    "Gbé ìgbésẹ̀ àárín kan síwájú.",
+    "Tẹ orúnkún méjèèjì kí o sì sọ orúnkún ẹ̀yìn kalẹ̀ títí á fi ku sẹ̀ǹtímítà díẹ̀ sí ilẹ̀.",
+    "Fi gbogbo ẹsẹ̀ iwájú tì kí o sì dìde."
+   ],
+   "good": "Itan iwájú á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀, orúnkún ẹ̀yìn á sì dúró kó tó kan ilẹ̀.",
+   "safety": "Bí orúnkún rẹ bá ń dùn ọ́, gbígbé ẹsẹ̀ sẹ́yìn sábà máa ń rọrùn jù.",
+   "easier": "Dúró sí ojú kan láìgbé ìgbésẹ̀, tàbí kí o di nǹkan mú.",
+   "harder": "Ṣe lunge bí o ṣe ń rìn tàbí kí o lo ìwúwo púpọ̀ sí i."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Dúró níwájú àpótí tàbí bẹ́ǹṣì tó lágbára tí kò ga ju orúnkún lọ.",
+    "Gbé gbogbo ẹsẹ̀ kan lé e, títí kan gìgísẹ̀.",
+    "Mú ikùn le kí o sì wo iwájú."
+   ],
+   "steps": [
+    "Fi ẹsẹ̀ tó wà lórí àpótí tì kí o sì dìde gbọnrangandan.",
+    "Má ṣe fi ẹsẹ̀ tó wà nílẹ̀ tì; ó kàn ń tẹ̀lé ni.",
+    "Fi ẹsẹ̀ kan náà sọ̀kalẹ̀ díẹ̀díẹ̀. Parí ẹ̀gbẹ́ kan tàbí kí o máa pààrọ̀ ẹsẹ̀."
+   ],
+   "good": "Ní òkè, orúnkún àti ìbàdí á tọ́, wàá sì dúró láìmira fún ìgbà díẹ̀.",
+   "safety": "Rí i dájú pé àpótí náà kò lè yọ̀ tàbí dojú dé.",
+   "easier": "Lo ibi tó relẹ̀ sí i, tàbí kí o di nǹkan mú.",
+   "harder": "Di dumbbell mú tàbí kí o lo ìṣẹ́jú-àáyá 3 láti sọ̀kalẹ̀."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Tẹ ẹ̀yìn mọ́ ìrọ̀rí kí orúnkún sì wà ní ìlà pẹ̀lú ibi tí ẹ̀rọ ti ń yí.",
+    "Gbé ìrọ̀rí ìsàlẹ̀ sókè ọrùn ẹsẹ̀ díẹ̀.",
+    "Di ìdìmú ẹ̀gbẹ́ mú."
+   ],
+   "steps": [
+    "Na ẹsẹ̀ rẹ.",
+    "Fún un fún ìṣẹ́jú-àáyá 1 ní òkè. Má ṣe ta ìwúwo náà sókè.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí orúnkún á fi wà ní nǹkan bí dígírì 90."
+   ],
+   "good": "Ní òkè, ẹsẹ̀ á tọ́; ní ìsàlẹ̀, orúnkún á tẹ̀ dé dígírì 90 ó kéré tán.",
+   "safety": "Lẹ́yìn iṣẹ́ abẹ iṣan orúnkún (ACL) tàbí bí orúnkún bá ń dùn ọ́, béèrè lọ́wọ́ onímọ̀ ìlera ṣáájú kí o tó ṣe èyí.",
+   "easier": "Lo ìwúwo fífúyẹ́ níbi tí kò ti dùn ọ́.",
+   "harder": "Lo ẹsẹ̀ kan lẹ́ẹ̀kan tàbí kí o dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Jẹ́ kí orúnkún wà ní ìlà pẹ̀lú ibi tí ẹ̀rọ ti ń yí.",
+    "Gbé ìrọ̀rí sókè gìgísẹ̀ díẹ̀, lábẹ́ ojúgun.",
+    "Bí o bá dùbúlẹ̀, tẹ ìbàdí mọ́ ìrọ̀rí. Bí o bá jókòó, mú ìrọ̀rí le lórí itan."
+   ],
+   "steps": [
+    "Fa gìgísẹ̀ sọ́dọ̀ ìdí.",
+    "Nígbà tí orúnkún bá tẹ̀ kọjá dígírì 90, fún un fún ìṣẹ́jú-àáyá 1.",
+    "Tú u padà díẹ̀díẹ̀ títí ẹsẹ̀ á fi fẹ́rẹ̀ẹ́ tọ́."
+   ],
+   "good": "Orúnkún á tẹ̀ kọjá dígírì 90, ẹsẹ̀ á sì nà nígbà ìpadàbọ̀.",
+   "safety": "Bí ẹ̀yìn itan rẹ bá ń há, lo ìwúwo tó fúyẹ́ sí i.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo ẹsẹ̀ kan lẹ́ẹ̀kan. Bí gym rẹ bá ní ẹ̀rọ méjèèjì, èyí tí a ń jókòó lé ń mú iṣan dàgbà jù."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Di ọ̀pá mú níwájú itan ní ìwọ̀n èjìká.",
+    "Gbé ẹsẹ̀ ní ìwọ̀n ìbàdí, tẹ orúnkún díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀.",
+    "Gbé àyà sókè kí èjìká sì wà lẹ́yìn."
+   ],
+   "steps": [
+    "Ti ìbàdí sẹ́yìn bí ẹni pé o fẹ́ fi kan ògiri tó wà lẹ́yìn rẹ.",
+    "Jẹ́ kí ọ̀pá yọ̀ sílẹ̀ súnmọ́ ẹsẹ̀.",
+    "Dúró nígbà tí ìbàdí kò bá lè lọ sẹ́yìn mọ́, lẹ́yìn náà tì í síwájú kí o sì dìde."
+   ],
+   "good": "Fún ọ̀pọ̀ ènìyàn, ọ̀pá máa ń dúró láàárín ìsàlẹ̀ orúnkún àti àárín egungun ojúgun. Bí ara rẹ ṣe rọ̀ tó ló ń pinnu, kì í ṣe ilẹ̀.",
+   "safety": "Má ṣe ká ẹ̀yìn láti lọ jìn sí i. Bí o bá ní ìrora ẹ̀yìn, kọ́kọ́ béèrè lọ́wọ́ onímọ̀ ìlera.",
+   "easier": "Lo dumbbell àti ìṣípòpadà tó kúrú sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Di dumbbell mú níwájú itan, àtẹ́lẹwọ́ kọjú sí ọ.",
+    "Gbé ẹsẹ̀ ní ìwọ̀n ìbàdí, tẹ orúnkún díẹ̀ kí o sì jẹ́ kí ó wà bẹ́ẹ̀.",
+    "Gbé àyà sókè kí èjìká sì wà lẹ́yìn."
+   ],
+   "steps": [
+    "Ti ìbàdí sẹ́yìn bí ẹni pé o fẹ́ fi kan ògiri tó wà lẹ́yìn rẹ.",
+    "Jẹ́ kí dumbbell yọ̀ sílẹ̀ súnmọ́ ẹsẹ̀.",
+    "Dúró nígbà tí ìbàdí kò bá lè lọ sẹ́yìn mọ́, lẹ́yìn náà tì í síwájú kí o sì dìde."
+   ],
+   "good": "Fún ọ̀pọ̀ ènìyàn, dumbbell máa ń dúró láàárín ìsàlẹ̀ orúnkún àti àárín egungun ojúgun. Bí ara rẹ ṣe rọ̀ tó ló ń pinnu, kì í ṣe ilẹ̀.",
+   "safety": "Má ṣe ká ẹ̀yìn láti lọ jìn sí i. Bí o bá ní ìrora ẹ̀yìn, kọ́kọ́ béèrè lọ́wọ́ onímọ̀ ìlera.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i àti ìṣípòpadà tó kúrú sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Gbé ẹsẹ̀ jìnnà síra kí o sì yí ìka ẹsẹ̀ síta ní dígírì 30-45.",
+    "Ọ̀pá wà lókè àárín ẹsẹ̀. Dì í mú ní ìwọ̀n èjìká, kí ọwọ́ wà láàárín ẹsẹ̀.",
+    "Ti orúnkún sọ́dọ̀ ìka ẹsẹ̀, gbé àyà sókè kí èjìká sì wà níwájú ọ̀pá díẹ̀."
+   ],
+   "steps": [
+    "Mí sínú, mú ikùn le kí o sì na apá le mọ́ ọ̀pá.",
+    "Jẹ́ kí orúnkún wà síta kí o sì fi ẹsẹ̀ ti ilẹ̀ sọ́tọ̀.",
+    "Nígbà tí ọ̀pá bá kọjá orúnkún, mú ìbàdí wá síwájú kí o sì dúró gbọnrangandan. Sọ ọ́ kalẹ̀ pẹ̀lú ìdarí."
+   ],
+   "good": "Ní òkè, ìbàdí àti orúnkún á nà pọ̀, láìtẹ̀ sẹ́yìn.",
+   "safety": "Àwo ìwúwo lè súnmọ́ ìka ẹsẹ̀ rẹ gan-an, nítorí náà wò ó ṣáájú kí o tó gbé e. Bí abẹ́nú itan rẹ bá ń dùn ọ́, mú ẹsẹ̀ súnmọ́ra sí i.",
+   "easier": "Ṣe sumo deadlift pẹ̀lú kettlebell.",
+   "harder": "Fi ìwúwo kún un díẹ̀díẹ̀."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Gbé etí ìsàlẹ̀ eegun èjìká lé orí bẹ́ǹṣì.",
+    "Gbé ọ̀pá pẹ̀lú ìrọ̀rí sí ibi tí ìbàdí ti ń tẹ̀.",
+    "Gbé ẹsẹ̀ kí egungun ojúgun lè dúró ṣánṣán ní òkè."
+   ],
+   "steps": [
+    "Fa àgbọ̀n sínú díẹ̀ kí egungun ìhà sì wà nísàlẹ̀.",
+    "Fi gìgísẹ̀ tì kí o sì gbé ìbàdí sókè títí á fi dọ́gba pẹ̀lú èjìká àti orúnkún.",
+    "Fún un fún ìṣẹ́jú-àáyá 1-2 kí o sì sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Ní òkè, òkè ara á dọ́gba pẹ̀lú ilẹ̀, egungun ojúgun á sì dúró ṣánṣán.",
+   "safety": "Rí i dájú pé bẹ́ǹṣì kò lè yọ̀. Ní òkè, fún ìdí pọ̀ dípò kí o tẹ ẹ̀yìn sínú.",
+   "easier": "Ṣe glute bridge nílẹ̀.",
+   "harder": "Lo ẹsẹ̀ kan tàbí kí o dúró fún ìṣẹ́jú-àáyá 3 ní òkè."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí ìsàlẹ̀ kí o sì so okùn ọrùn ẹsẹ̀ mọ́ ọn.",
+    "Kọjú sí ẹ̀rọ náà, dì í mú kí o sì tẹ̀ síwájú díẹ̀.",
+    "Tẹ orúnkún ẹsẹ̀ tí o fi dúró díẹ̀ kí o sì mú ikùn le."
+   ],
+   "steps": [
+    "Gbé ẹsẹ̀ sẹ́yìn àti sókè díẹ̀ láti ìbàdí.",
+    "Lọ dé ibi tí ìsàlẹ̀ ẹ̀yìn kò ti mira nìkan, lẹ́yìn náà fún un fún ìṣẹ́jú-àáyá 1.",
+    "Padà díẹ̀díẹ̀."
+   ],
+   "good": "Ìṣípòpadà náà á parí ṣáájú kí ìsàlẹ̀ ẹ̀yìn tó tẹ̀ sínú. Ìṣípòpadà kékeré ni.",
+   "easier": "Ṣe é lórí ọwọ́ àti orúnkún láìsí ìwúwo.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2-3 ní òkè."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Gbé ẹ̀gbẹ́ òde orúnkún mọ́ ìrọ̀rí.",
+    "Jókòó gbọnrangandan tàbí kí o tẹ̀ síwájú díẹ̀ láti ìbàdí.",
+    "Di ìdìmú mú kí o sì mú ikùn le."
+   ],
+   "steps": [
+    "Ti orúnkún síta dé ibi tó bá rọ̀ ọ́ lọ́rùn.",
+    "Fún un fún ìṣẹ́jú-àáyá 1.",
+    "Pa á dé díẹ̀díẹ̀ láìjẹ́ kí ìwúwo gbá ara wọn."
+   ],
+   "good": "Ibi tó fẹ̀ jù tí o lè dé nígbà tí òkè ara kò mira.",
+   "safety": "Dúró bí o bá ní ìrora tó mú ní ẹ̀gbẹ́ ìbàdí.",
+   "easier": "Lo resistance band.",
+   "harder": "Dúró ní ipò ṣíṣí náà fún ìṣẹ́jú-àáyá 2-3."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Dúró níwájú bẹ́ǹṣì tó ga tó orúnkún.",
+    "Gbé òkè ẹsẹ̀ ẹ̀yìn lé orí bẹ́ǹṣì.",
+    "Gbé ẹsẹ̀ iwájú síwájú tó kí gìgísẹ̀ rẹ̀ lè wà nílẹ̀ ní ìsàlẹ̀."
+   ],
+   "steps": [
+    "Jẹ́ kí nǹkan bí ìdá 80 nínú 100 ìwúwo wà lórí ẹsẹ̀ iwájú.",
+    "Sọ̀kalẹ̀ tààrà kí o sì mú orúnkún ẹ̀yìn súnmọ́ ilẹ̀.",
+    "Fi gbogbo ẹsẹ̀ iwájú tì kí o sì dìde."
+   ],
+   "good": "Itan iwájú á fẹ́rẹ̀ẹ́ dọ́gba pẹ̀lú ilẹ̀.",
+   "safety": "Kọ́kọ́ wá ìdúróṣinṣin láìsí ìwúwo.",
+   "easier": "Jẹ́ kí ẹsẹ̀ ẹ̀yìn wà nílẹ̀.",
+   "harder": "Fi dumbbell kún un. Láti mú ìdí ṣiṣẹ́ sí i, tẹ̀ síwájú díẹ̀ láti ìbàdí."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Gbé ìdajì iwájú ẹsẹ̀ lé orí àtẹ̀gùn kí gìgísẹ̀ sì rọ̀ sílẹ̀.",
+    "Di nǹkan mú.",
+    "Jẹ́ kí orúnkún tọ́ ṣùgbọ́n má ṣe tì í pa."
+   ],
+   "steps": [
+    "Sọ gìgísẹ̀ kalẹ̀ títí o fi máa mọ̀ ọ́n pé ó ń fà, kí o sì dúró fún ìṣẹ́jú-àáyá 1.",
+    "Dìde sórí iwájú àtẹ́lẹsẹ̀ bí o bá ṣe lè ga tó.",
+    "Fún un fún ìṣẹ́jú-àáyá 1 kí o sì lo ìṣẹ́jú-àáyá 2-3 láti sọ̀kalẹ̀."
+   ],
+   "good": "Ní ìsàlẹ̀, gìgísẹ̀ á relẹ̀ ju àtẹ̀gùn lọ; ní òkè, wàá dúró ga lórí ìka ẹsẹ̀.",
+   "safety": "Bí o bá ní ìrora iṣan Achilles, má ṣe lọ sílẹ̀ tán.",
+   "easier": "Lo ẹsẹ̀ méjèèjì lórí ilẹ̀ títẹ́jú.",
+   "harder": "Lo ẹsẹ̀ kan lẹ́ẹ̀kan."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Gbé ìdajì iwájú ẹsẹ̀ lé orí pèpéle.",
+    "Gbé ìrọ̀rí lé orí itan, lókè orúnkún díẹ̀.",
+    "Tú ìdènà ààbò."
+   ],
+   "steps": [
+    "Sọ gìgísẹ̀ kalẹ̀ bí o bá ṣe lè jìn tó kí o sì dúró fún ìṣẹ́jú-àáyá 1.",
+    "Dìde bí o bá ṣe lè ga tó kí o sì fún un.",
+    "Padà díẹ̀díẹ̀."
+   ],
+   "good": "Ní ìsàlẹ̀, wàá mọ̀ ọ́n pé ó ń fà dáadáa; ní òkè, wàá dìde tán.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní ìsàlẹ̀."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Ṣètò ìrọ̀rí èjìká sí gíga rẹ.",
+    "Gbé ìdajì iwájú ẹsẹ̀ lé orí pèpéle.",
+    "Jẹ́ kí orúnkún tọ́ ṣùgbọ́n má ṣe tì í pa, kí o sì mú ikùn le."
+   ],
+   "steps": [
+    "Sọ gìgísẹ̀ kalẹ̀ díẹ̀díẹ̀ títí o fi máa mọ̀ ọ́n pé ó ń fà, kí o sì dúró fún ìṣẹ́jú-àáyá 1.",
+    "Dìde sórí iwájú àtẹ́lẹsẹ̀ bí o bá ṣe lè ga tó.",
+    "Fún un fún ìṣẹ́jú-àáyá 1 kí o sì sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Ní ìsàlẹ̀, gìgísẹ̀ á relẹ̀ ju pèpéle lọ; ní òkè, wàá dé ibi tó ga jù fún ọ.",
+   "safety": "Má ṣe tẹ ìsàlẹ̀ ẹ̀yìn sínú lábẹ́ ìwúwo ńlá.",
+   "easier": "Ṣe é lórí àtẹ̀gùn láìsí ìwúwo.",
+   "harder": "Lo ẹsẹ̀ kan lẹ́ẹ̀kan. Láti mú iṣan ojúgun dàgbà, ìdúró dára ju ìjókòó lọ."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Tẹ ẹ̀yìn àti ìbàdí mọ́ ìrọ̀rí kí o sì mú èjìká wá sábẹ́ ìrọ̀rí èjìká.",
+    "Gbé ẹsẹ̀ ní ìwọ̀n èjìká ní àárín pèpéle, kí ìka ẹsẹ̀ yí síta díẹ̀.",
+    "Tú ìdènà ààbò kìkì nígbà tí ẹsẹ̀ rẹ bá ti gbé ìwúwo náà dúró."
+   ],
+   "steps": [
+    "Tẹ orúnkún sí ọ̀nà ìka ẹsẹ̀ kí o sì sọ̀kalẹ̀ díẹ̀díẹ̀.",
+    "Dúró nígbà tí itan bá dọ́gba pẹ̀lú pèpéle, tàbí ṣáájú kí gìgísẹ̀ tó gbéra.",
+    "Fi gbogbo ẹsẹ̀ tì, má sì ṣe ti orúnkún pa pátápátá."
+   ],
+   "good": "Itan á dọ́gba pẹ̀lú pèpéle tàbí kí ó relẹ̀ díẹ̀ sí i, gìgísẹ̀ á sì wà nísàlẹ̀.",
+   "safety": "Bí ẹsẹ̀ bá ga jù lórí pèpéle, ìbàdí á gbéra kúrò lórí ìrọ̀rí ní ìsàlẹ̀, ìsàlẹ̀ ẹ̀yìn á sì gba ẹrù náà.",
+   "easier": "Lo ìṣípòpadà kúkúrú àti ìwúwo díẹ̀.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 1-2 ní ìsàlẹ̀."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Dùbúlẹ̀ lórí ẹ̀yìn pẹ̀lú orúnkún tó tẹ̀.",
+    "Di àwo ìwúwo mú lórí àyà, tàbí lókè rẹ̀ pẹ̀lú apá tó tọ́.",
+    "Mú ìsàlẹ̀ ẹ̀yìn súnmọ́ ilẹ̀."
+   ],
+   "steps": [
+    "Fa egungun ìhà sọ́dọ̀ ìbàdí kí o sì gbé eegun èjìká kúrò nílẹ̀.",
+    "Fún un fún ìṣẹ́jú-àáyá 1.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ láìdẹ ikùn."
+   ],
+   "good": "Eegun èjìká á gbéra kúrò nílẹ̀, ìsàlẹ̀ ẹ̀yìn á sì wà nísàlẹ̀.",
+   "safety": "Bí ọrùn rẹ bá ń dùn ọ́, fi ọwọ́ kan gbé orí ró.",
+   "easier": "Ṣe crunch láìsí ìwúwo.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Di ọ̀pá mú ní ìwọ̀n èjìká.",
+    "Fa èjìká jìnnà sí etí kí o sì dẹ́kun jíjù fì.",
+    "Tẹ ìbàdí sábẹ́ ara díẹ̀."
+   ],
+   "steps": [
+    "Gbé ẹsẹ̀ tàbí orúnkún sókè níwájú rẹ.",
+    "Ní òkè, ká ìbàdí sọ́dọ̀ àyà. Apá yìí gan-an ló ń mú iṣan ikùn ṣiṣẹ́.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ láìfì."
+   ],
+   "good": "Itan á ga ju ìpele tó dọ́gba pẹ̀lú ilẹ̀ lọ, ìbàdí á sì ká sókè.",
+   "safety": "Bí èjìká rẹ bá ń dùn ọ́, lo captain's chair tó ní àtìlẹ́yìn apá.",
+   "easier": "Tẹ orúnkún rẹ.",
+   "harder": "Jẹ́ kí ẹsẹ̀ rẹ tọ́."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Kúnlẹ̀ kí o kọjú sí kẹ̀kẹ́ okùn kí o sì di okùn mú ní ẹ̀gbẹ́ méjèèjì orí.",
+    "Jẹ́ kí ìbàdí dúró lókè orúnkún láìmira.",
+    "Bẹ̀rẹ̀ pẹ̀lú ẹ̀yìn tó gùn."
+   ],
+   "steps": [
+    "Ká òkè ara bí ẹni pé o ń fa egungun ìhà sọ́dọ̀ ìbàdí.",
+    "Nígbà tí ìgúnpá bá súnmọ́ itan, fún un fún ìṣẹ́jú-àáyá 1.",
+    "Dìde díẹ̀díẹ̀ láìdẹ ikùn."
+   ],
+   "good": "Ìgúnpá á súnmọ́ àárín itan, ìbàdí kò sì ní mira.",
+   "safety": "Bí o bá ní ìrora ẹ̀yìn, lo ìwúwo fífúyẹ́ àti ìṣípòpadà kúkúrú.",
+   "easier": "Ṣe crunch nílẹ̀.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní ìsàlẹ̀."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Dùbúlẹ̀ lórí bẹ́ǹṣì títẹ́jú kí o sì dì í mú dáadáa lẹ́yìn orí.",
+    "Fa orúnkún wọlé kí o sì gbé ìbàdí sókè kí ìwúwo lè wà lórí òkè ẹ̀yìn, kì í ṣe lórí ọrùn.",
+    "Na ẹsẹ̀ sókè kí o sì jẹ́ kí ara tọ́."
+   ],
+   "steps": [
+    "Jẹ́ kí ìlà tó tọ́ wà láti èjìká dé ẹsẹ̀ kí o sì sọ̀kalẹ̀ díẹ̀díẹ̀.",
+    "Dúró ṣáájú kí ìsàlẹ̀ ẹ̀yìn tó tẹ̀ sínú.",
+    "Dìde ní ìlà kan náà, tàbí kí o fa orúnkún wọlé láti padà."
+   ],
+   "good": "Ibi tó relẹ̀ jù tí o ti lè jẹ́ kí ìlà náà tọ́.",
+   "safety": "Má ṣe gbé ìwúwo lé orí ọrùn. Má ṣe èyí bí o bá ní ìṣòro ẹ̀yìn tàbí ọrùn.",
+   "easier": "Jẹ́ kí orúnkún wà nínú, tàbí kí o ṣe ìsọ̀kalẹ̀ nìkan.",
+   "harder": "Kọ́kọ́ ṣe é pẹ̀lú ẹsẹ̀ kan tó tọ́, lẹ́yìn náà pẹ̀lú méjèèjì."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Gbé bẹ́ǹṣì sí ìtẹ̀sí díẹ̀ kí o sì ti ẹsẹ̀ mọ́ ibi tó yẹ.",
+    "Ká apá lé orí àyà.",
+    "Mú ikùn le kí o sì fa egungun ìhà sílẹ̀."
+   ],
+   "steps": [
+    "Ká ẹ̀yìn kí o sì sọ̀kalẹ̀ ní egungun ẹ̀yìn kan lẹ́yìn èkejì.",
+    "Dúró nígbà tí eegun èjìká bá kan ìrọ̀rí.",
+    "Fi iṣan ikùn ká ara rẹ padà sókè."
+   ],
+   "good": "Ní ìsàlẹ̀, eegun èjìká á kan ìrọ̀rí jẹ́jẹ́; ní òkè, òkè ara á fẹ́rẹ̀ẹ́ dúró ṣánṣán.",
+   "safety": "Bí ìsàlẹ̀ ẹ̀yìn bá tẹ̀ sínú nígbà ìsọ̀kalẹ̀, òun ló máa gba ẹrù náà. Bí o bá ní ìrora ẹ̀yìn, ṣe crunch.",
+   "easier": "Ṣe crunch lórí ilẹ̀ títẹ́jú.",
+   "harder": "Di àwo ìwúwo mú lórí àyà."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Jókòó sílẹ̀ pẹ̀lú orúnkún tó tẹ̀.",
+    "Tẹ̀ sẹ́yìn dé ibi tí ẹ̀yìn ṣì tọ́ nìkan.",
+    "Fi ọwọ́ méjèèjì di ìwúwo mú níwájú àyà. Ní ìbẹ̀rẹ̀, jẹ́ kí gìgísẹ̀ wà nílẹ̀."
+   ],
+   "steps": [
+    "Yí èjìká àti àyà sí ẹ̀gbẹ́ kan.",
+    "Dúró díẹ̀ nígbà tí ìwúwo bá wà lẹ́gbẹ̀ẹ́ ìbàdí.",
+    "Yí gba àárín lọ sí ẹ̀gbẹ́ kejì."
+   ],
+   "good": "Àyà ló ń yí sí ẹ̀gbẹ́, kì í ṣe apá nìkan.",
+   "safety": "Yíyí ara pẹ̀lú ẹrù lè ni ìsàlẹ̀ ẹ̀yìn lára. Má ṣe é bí o bá ní díìsìkì ẹ̀yìn tó yọ.",
+   "easier": "Ṣe é láìsí ìwúwo, ẹsẹ̀ nílẹ̀.",
+   "harder": "Gbé ẹsẹ̀ rẹ sókè."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Gbé ìrọ̀rí sí ìsàlẹ̀ ibi tí ìbàdí ti ń tẹ̀, kí o lè tẹ̀ láti ìbàdí láìsí ìdíwọ́.",
+    "Ti ẹsẹ̀ mọ́ orí pèpéle.",
+    "Di àwo ìwúwo mú lórí àyà kí ẹ̀yìn sì tọ́."
+   ],
+   "steps": [
+    "Má ṣe mi ẹ̀yìn, kí o sì tẹ̀ síwájú láti ìbàdí.",
+    "Dúró nígbà tí o bá mọ̀ ọ́n pé ẹ̀yìn itan ń fà.",
+    "Fún ìdí pọ̀ kí o sì dìde títí ara á fi wà ní ìlà kan."
+   ],
+   "good": "Ní òkè, orí, ẹ̀yìn àti ẹsẹ̀ á wà ní ìlà kan, láìtẹ̀ sẹ́yìn.",
+   "safety": "Bí ìrọ̀rí bá ga jù, ìsàlẹ̀ ẹ̀yìn ló máa ṣe iṣẹ́ náà. Bí o bá ní ìrora ẹ̀yìn, bẹ̀rẹ̀ láìsí ìwúwo.",
+   "easier": "Má ṣe lo ìwúwo kí o sì jẹ́ kí ìṣípòpadà kúrú sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 2 ní òkè."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Gbé ìgúnpá sí abẹ́ èjìká.",
+    "Ní kí ẹnì kan gbé àwo ìwúwo lé ìsàlẹ̀ ẹ̀yìn, súnmọ́ ìbàdí.",
+    "Gbé ẹsẹ̀ rẹ ní ìwọ̀n ìbàdí."
+   ],
+   "steps": [
+    "Fún ìdí pọ̀ kí o sì fa egungun ìhà sílẹ̀.",
+    "Fi ìgúnpá ti ilẹ̀ kúrò kí o sì jẹ́ kí ara tọ́.",
+    "Dúró nígbà tí ìdúró rẹ bá bàjẹ́, kí o sì kọ́kọ́ jẹ́ kí wọ́n gbé àwo náà kúrò."
+   ],
+   "good": "Ṣiṣẹ́ fún àkókò, bẹ̀rẹ̀ pẹ̀lú ìṣẹ́jú-àáyá 20-30. Sẹ́ẹ̀tì á parí nígbà tí ìlà náà kò bá tọ́ mọ́.",
+   "safety": "Dúró lẹ́sẹ̀kẹsẹ̀ bí ẹ̀yìn rẹ bá bẹ̀rẹ̀ sí dùn ọ́.",
+   "easier": "Ṣe plank láìsí ìwúwo tàbí lórí orúnkún.",
+   "harder": "Fi ìwúwo kún un díẹ̀díẹ̀ dípò kí o fi àkókò kún un."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Di ọ̀pá mú ní ìwọ̀n èjìká tàbí kí ó fẹ̀ díẹ̀ sí i.",
+    "Dúró gbọnrangandan kí apá sì rọ̀ sílẹ̀ tààrà.",
+    "Mú ikùn le kí àgbọ̀n sì dọ́gba."
+   ],
+   "steps": [
+    "Gbé èjìká sókè tààrà sọ́dọ̀ etí.",
+    "Fún un fún ìṣẹ́jú-àáyá 1-2.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí èjìká á fi lọ sílẹ̀ tán."
+   ],
+   "good": "Ní òkè, èjìká á wà ní ibi tó ga jù; ní ìsàlẹ̀, á nà tán.",
+   "safety": "Má ṣe yí èjìká ká; ó kàn ń fi kún ìfarakínra nínú oríkèé ni.",
+   "easier": "Lo dumbbell.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 3 ní òkè."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Di dumbbell mú ní ẹ̀gbẹ́ rẹ pẹ̀lú àtẹ́lẹwọ́ tó kọjú sí ara.",
+    "Dúró gbọnrangandan kí apá sì rọ̀ sílẹ̀ tààrà.",
+    "O lè gbé ẹsẹ̀ kan síwájú díẹ̀."
+   ],
+   "steps": [
+    "Gbé èjìká sókè tààrà.",
+    "Fún un fún ìṣẹ́jú-àáyá 1-2.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ dé ìsàlẹ̀."
+   ],
+   "good": "Ní òkè, èjìká á wà ní ibi tó ga jù; ní ìsàlẹ̀, á dẹ̀.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo ìwúwo fífúyẹ́ kí apá sì wà ní nǹkan bí dígírì 30 sí ẹ̀gbẹ́; èyí lè mú iṣan òkè ẹ̀yìn ṣiṣẹ́ sí i."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Gbé kẹ̀kẹ́ okùn sí ìsàlẹ̀ kí o sì so ọ̀pá tó tọ́ mọ́ ọn.",
+    "Gbé ìgbésẹ̀ kan sẹ́yìn kí o sì dúró gbọnrangandan.",
+    "Di ọ̀pá mú ní ìwọ̀n èjìká pẹ̀lú apá tó tọ́."
+   ],
+   "steps": [
+    "Gbé èjìká sókè. Ó lè lọ sẹ́yìn díẹ̀ bí ó ṣe ń tẹ̀lé okùn.",
+    "Fún un fún ìṣẹ́jú-àáyá 1-2.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀."
+   ],
+   "good": "Ní òkè, èjìká á wà ní ibi tó ga jù; ní ìsàlẹ̀, á nà tán.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 3 ní òkè."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Ṣètò ọ̀pá ààbò kí ọ̀pá lè wà ní ìsàlẹ̀ orúnkún díẹ̀.",
+    "Gbé ẹsẹ̀ ní ìwọ̀n ìbàdí kí o sì di ọ̀pá mú ní ẹ̀gbẹ́ òde ẹsẹ̀.",
+    "Ti ìbàdí sẹ́yìn, na ẹ̀yìn kí o sì mú apá le."
+   ],
+   "steps": [
+    "Mí sínú kí o sì mú ikùn le.",
+    "Ti ìbàdí síwájú kí o sì dúró gbọnrangandan pẹ̀lú ọ̀pá tó súnmọ́ ẹsẹ̀.",
+    "Ti ìbàdí sẹ́yìn kí o sì sọ ọ̀pá kalẹ̀ pẹ̀lú ìdarí. Má ṣe jù ú mọ́ ọ̀pá ààbò."
+   ],
+   "good": "Ní òkè, ìbàdí á tọ́, wàá sì dúró gbọnrangandan.",
+   "safety": "Àṣìṣe tó wọ́pọ̀ jù ni ìwúwo tó pọ̀ jù nítorí pé ìṣípòpadà náà kúrú. Bí ẹ̀yìn rẹ bá ká, dín in kù.",
+   "easier": "Ṣe Romanian deadlift.",
+   "harder": "Gbé ọ̀pá sísàlẹ̀ sí i lára egungun ojúgun."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Dúró ní àárín trap bar kí o sì di àárín ìdìmú mú.",
+    "Jẹ́ kí ẹ̀yìn tọ́ kí o sì fi ẹsẹ̀ gbé ọ̀pá.",
+    "Dúró gbọnrangandan kí apá sì rọ̀ sílẹ̀ tààrà."
+   ],
+   "steps": [
+    "Gbé èjìká sókè àti sẹ́yìn díẹ̀ gan-an.",
+    "Fún un fún ìṣẹ́jú-àáyá 1-2.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀. Lẹ́yìn sẹ́ẹ̀tì, fi agbára ẹsẹ̀ gbé ọ̀pá sílẹ̀."
+   ],
+   "good": "Ní òkè, èjìká á wà ní ibi tó ga jù; ní ìsàlẹ̀, á nà tán.",
+   "safety": "Gbé ọ̀pá sókè àti sílẹ̀ pẹ̀lú ẹ̀yìn tó tọ́, bíi ti deadlift.",
+   "easier": "Lo dumbbell.",
+   "harder": "Dúró fún ìṣẹ́jú-àáyá 3 ní òkè."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Gbé apá ìsàlẹ̀ lé orí bẹ́ǹṣì, kí ọrùn ọwọ́ kọjá etí rẹ̀.",
+    "Yí àtẹ́lẹwọ́ sókè.",
+    "Di dumbbell mú dáadáa."
+   ],
+   "steps": [
+    "Jẹ́ kí ọrùn ọwọ́ tẹ̀ sílẹ̀ díẹ̀díẹ̀.",
+    "Dúró fún ìṣẹ́jú-àáyá 1 ní ìsàlẹ̀.",
+    "Ká ọrùn ọwọ́ sókè kí o sì fún un."
+   ],
+   "good": "Ní ìsàlẹ̀, ọrùn ọwọ́ á ṣí tán; ní òkè, á tẹ̀.",
+   "safety": "Má ṣe jẹ́ kí dumbbell yí dé orí ìka, nítorí ó ń ni ọrùn ọwọ́ lára.",
+   "easier": "Lo ìwúwo tó fúyẹ́ sí i.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Gbé apá ìsàlẹ̀ lé orí bẹ́ǹṣì tàbí itan, kí ọrùn ọwọ́ kọjá etí rẹ̀.",
+    "Yí àtẹ́lẹwọ́ sísàlẹ̀.",
+    "Yan ìwúwo fífúyẹ́."
+   ],
+   "steps": [
+    "Jẹ́ kí ọrùn ọwọ́ tẹ̀ sílẹ̀ díẹ̀díẹ̀.",
+    "Dúró díẹ̀ ní ìsàlẹ̀.",
+    "Gbé ẹ̀yìn ọwọ́ sókè kí o sì fún un díẹ̀."
+   ],
+   "good": "Ní ìsàlẹ̀, ọrùn ọwọ́ á tẹ̀; ní òkè, ọwọ́ á dọ́gba pẹ̀lú apá ìsàlẹ̀ tàbí kí ó ga díẹ̀ sí i.",
+   "safety": "Bí o bá ní ìrora tennis elbow, kọ́kọ́ béèrè lọ́wọ́ onímọ̀ ìlera.",
+   "easier": "Lo resistance band.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Di ọ̀pá mú ní ìwọ̀n èjìká, àtẹ́lẹwọ́ sísàlẹ̀.",
+    "Jẹ́ kí ìgúnpá dúró lẹ́gbẹ̀ẹ́ ara láìmira.",
+    "Jẹ́ kí ọrùn ọwọ́ wà ní ìlà pẹ̀lú apá ìsàlẹ̀."
+   ],
+   "steps": [
+    "Jẹ́ kí ọrùn ọwọ́ tọ́ kí o sì tẹ apá láti gbé ọ̀pá sókè níwájú èjìká.",
+    "Dúró díẹ̀.",
+    "Sọ ọ́ kalẹ̀ díẹ̀díẹ̀ títí apá rẹ á fi tọ́."
+   ],
+   "good": "Ní ìsàlẹ̀, apá á tọ́; ní òkè, apá ìsàlẹ̀ á fẹ́rẹ̀ẹ́ dúró ṣánṣán.",
+   "safety": "Bí ọrùn ọwọ́ rẹ bá ń dùn ọ́, lo ọ̀pá EZ.",
+   "easier": "Ṣe hammer curl.",
+   "harder": "Lo ìṣẹ́jú-àáyá 4 láti sọ ìwúwo náà kalẹ̀."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Palẹ̀ ọ̀nà tí o máa rìn mọ́.",
+    "Dúró láàárín ìwúwo méjèèjì, jẹ́ kí ẹ̀yìn tọ́ kí o sì fi ẹsẹ̀ gbé wọn.",
+    "Jẹ́ kí àyà wà sókè kí èjìká sì wà lẹ́yìn."
+   ],
+   "steps": [
+    "Mú ikùn le kí o sì rìn pẹ̀lú ìgbésẹ̀ kúkúrú tó dọ́gba.",
+    "Má ṣe jẹ́ kí ìwúwo máa fì.",
+    "Dúró ní ibi tí o yàn, tẹ orúnkún kí o sì gbé ìwúwo sílẹ̀."
+   ],
+   "good": "Rìn fún ìjìnnà tàbí àkókò: mítà 20-40 tàbí ìṣẹ́jú-àáyá 20-40.",
+   "safety": "Gbé ìwúwo sílẹ̀ nígbà tí ìdúró rẹ bá bàjẹ́. Má ṣe jẹ́ kí wọ́n já lé ẹsẹ̀ rẹ.",
+   "easier": "Lo ìwúwo tó kéré sí i tàbí ìjìnnà tó kúrú sí i.",
+   "harder": "Gbé ìwúwo ní ọwọ́ kan ṣoṣo."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Mú àwo ìwúwo méjì pọ̀, kí ẹ̀gbẹ́ tó ń dán kọjú síta.",
+    "Gbé ìka mẹ́rin sí ẹ̀gbẹ́ kan àti àtàǹpàkò sí èkejì.",
+    "Má ṣe jẹ́ kí ẹsẹ̀ rẹ wà lábẹ́ àwo náà."
+   ],
+   "steps": [
+    "Fún àwo náà pọ̀ dáadáa, gbé wọn sókè kí o sì dì wọ́n mú ní ẹ̀gbẹ́ rẹ.",
+    "Dúró gbọnrangandan pẹ̀lú èjìká sẹ́yìn.",
+    "Gbé wọn sílẹ̀ ṣáájú kí ìdìmú rẹ tó bẹ̀rẹ̀ sí yọ̀."
+   ],
+   "good": "Dúró fún àkókò: ìṣẹ́jú-àáyá 15-30.",
+   "safety": "Àwo náà lè já lé ẹsẹ̀ rẹ, nítorí náà wọ bàtà tó bo ẹsẹ̀.",
+   "easier": "Lo àwo kan tó nípọn sí i.",
+   "harder": "Dúró pẹ́ sí i tàbí kí o lo ìwúwo púpọ̀ sí i."
+  }
+ }
 }

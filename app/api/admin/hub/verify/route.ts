@@ -13,6 +13,7 @@ import {
 } from "@/lib/auth/admin-hub-session";
 import { assertAal2IfEnrolled } from "@/lib/auth/mfa-server";
 import { resolveServerAuth } from "@/lib/supabase/server";
+import { isFieldEncryptionEnabled } from "@/lib/security/field-crypto";
 import { recordAdminAction } from "@/lib/services/audit.service";
 
 const schema = z.object({
@@ -85,6 +86,6 @@ export const POST = defineRoute(
       ip: getClientIP(request),
     });
 
-    return { unlocked: true };
+    return { unlocked: true, encryptionOff: !isFieldEncryptionEnabled() };
   },
 );

@@ -1,3 +1,5 @@
+import { ownCountryName } from "@/lib/i18n/own-countries";
+
 /** ISO 3166-1 alpha-2 → display name (signup, leaderboard & profile). */
 export const COUNTRY_NAMES: Record<string, string> = {
   af: "Afghanistan",
@@ -252,12 +254,64 @@ export const COUNTRY_NAMES: Record<string, string> = {
   zw: "Zimbabwe",
 };
 
+/** Northern Cyprus and Western Sahara: browsers have no name for these two. */
+const TWO_NAMES: Record<string, readonly [ct: string, eh: string]> = {
+  tr: ["Kuzey Kıbrıs", "Batı Sahra"],
+  de: ["Nordzypern", "Westsahara"],
+  fr: ["Chypre du Nord", "Sahara occidental"],
+  es: ["Norte de Chipre", "Sáhara Occidental"],
+  "es-mx": ["Norte de Chipre", "Sáhara Occidental"],
+  "es-ar": ["Norte de Chipre", "Sáhara Occidental"],
+  it: ["Cipro del Nord", "Sahara Occidentale"],
+  pt: ["Chipre do Norte", "Saara Ocidental"],
+  nl: ["Noord-Cyprus", "Westelijke Sahara"],
+  ru: ["Северный Кипр", "Западная Сахара"],
+  pl: ["Cypr Północny", "Sahara Zachodnia"],
+  ro: ["Ciprul de Nord", "Sahara Occidentală"],
+  el: ["Βόρεια Κύπρος", "Δυτική Σαχάρα"],
+  sv: ["Nordcypern", "Västsahara"],
+  cs: ["Severní Kypr", "Západní Sahara"],
+  hu: ["Észak-Ciprus", "Nyugat-Szahara"],
+  uk: ["Північний Кіпр", "Західна Сахара"],
+  da: ["Nordcypern", "Vestsahara"],
+  no: ["Nord-Kypros", "Vest-Sahara"],
+  fi: ["Pohjois-Kypros", "Länsi-Sahara"],
+  lt: ["Šiaurės Kipras", "Vakarų Sachara"],
+  lv: ["Ziemeļkipra", "Rietumsahāra"],
+  et: ["Põhja-Küpros", "Lääne-Sahara"],
+  sk: ["Severný Cyprus", "Západná Sahara"],
+  sl: ["Severni Ciper", "Zahodna Sahara"],
+  hr: ["Sjeverni Cipar", "Zapadna Sahara"],
+  bg: ["Северен Кипър", "Западна Сахара"],
+  sr: ["Северни Кипар", "Западна Сахара"],
+  sq: ["Qiproja Veriore", "Saharaja Perëndimore"],
+  bs: ["Sjeverni Kipar", "Zapadna Sahara"],
+  lb: ["Nordzypern", "Westsahara"],
+  kk: ["Солтүстік Кипр", "Батыс Сахара"],
+  az: ["Şimali Kipr", "Qərbi Saxara"],
+  ar: ["شمال قبرص", "الصحراء الغربية"],
+  he: ["צפון קפריסין", "סהרה המערבית"],
+  fa: ["قبرس شمالی", "صحرای غربی"],
+  ur: ["شمالی قبرص", "مغربی صحارا"],
+  af: ["Noord-Siprus", "Wes-Sahara"],
+  hi: ["उत्तरी साइप्रस", "पश्चिमी सहारा"],
+  "zh-CN": ["北塞浦路斯", "西撒哈拉"],
+  ja: ["北キプロス", "西サハラ"],
+  ko: ["북키프로스", "서사하라"],
+  vi: ["Bắc Síp", "Tây Sahara"],
+  th: ["ไซปรัสเหนือ", "ซาฮาราตะวันตก"],
+  id: ["Siprus Utara", "Sahara Barat"],
+  ms: ["Cyprus Utara", "Sahara Barat"],
+  bn: ["উত্তর সাইপ্রাস", "পশ্চিম সাহারা"],
+};
+
 /** Country names in the reader's language, from the browser itself; English when it has none. */
 export function getCountryName(code: string, lang = "en"): string {
   const key = code.trim().toLowerCase();
   const english = COUNTRY_NAMES[key] ?? key.toUpperCase();
   if (lang === "en" || !/^[a-z]{2}$/.test(key)) return english;
-  return regionNames(lang)?.of(key.toUpperCase()) ?? english;
+  const own = ownCountryName(lang, key) ?? (key === "ct" ? TWO_NAMES[lang]?.[0] : key === "eh" ? TWO_NAMES[lang]?.[1] : undefined);
+  return own ?? regionNames(lang)?.of(key.toUpperCase()) ?? english;
 }
 
 const regionCache = new Map<string, Intl.DisplayNames | null>();

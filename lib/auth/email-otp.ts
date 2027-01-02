@@ -1,6 +1,7 @@
 "use client";
 
 import { apiPost, ApiClientError } from "@/lib/api/client";
+import type { SupportedLocale } from "@/lib/i18n/locales";
 import { isCompleteOtp, normalizeOtpInput } from "@/lib/auth/otp";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
@@ -8,7 +9,7 @@ import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 export async function sendEmailLoginCode(
   email: string,
   recaptchaToken?: string,
-  locale: "tr" | "en" = "en",
+  locale: SupportedLocale = "en",
   intent: "login" | "signup" = "signup",
 ): Promise<
   | { ok: true }

@@ -1,1 +1,262 @@
-{}
+{
+  "af": {
+    "body": "Die fout is aan ons span gerapporteer. Probeer weer.",
+    "retry": "Probeer weer",
+    "title": "Iets het verkeerd geloop"
+  },
+  "ar": {
+    "body": "أُبلغ فريقنا بالخطأ. حاول مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "title": "حدث خطأ ما"
+  },
+  "az": {
+    "body": "Xəta komandamıza bildirildi. Yenidən cəhd et.",
+    "retry": "Yenidən cəhd et",
+    "title": "Nəsə düz getmədi"
+  },
+  "be": {
+    "body": "Пра памылку ўжо паведамлена нашай камандзе. Паспрабуй яшчэ раз.",
+    "retry": "Паспрабаваць яшчэ раз",
+    "title": "Нешта пайшло не так"
+  },
+  "bg": {
+    "body": "Грешката е съобщена на екипа ни. Опитай пак.",
+    "retry": "Опитай пак",
+    "title": "Нещо се обърка"
+  },
+  "bn": {
+    "body": "ত্রুটিটি আমাদের টিমকে জানানো হয়েছে। আরেকবার চেষ্টা করুন।",
+    "retry": "আরেকবার চেষ্টা করুন",
+    "title": "কিছু একটা ভুল হয়েছে"
+  },
+  "bs": {
+    "body": "Greška je prijavljena našem timu. Pokušaj ponovo.",
+    "retry": "Pokušaj ponovo",
+    "title": "Nešto je pošlo po zlu"
+  },
+  "cs": {
+    "body": "Chybu jsme nahlásili našemu týmu. Zkus to znovu.",
+    "retry": "Zkusit znovu",
+    "title": "Něco se pokazilo"
+  },
+  "da": {
+    "body": "Fejlen er rapporteret til vores team. Prøv igen.",
+    "retry": "Prøv én gang til",
+    "title": "Noget gik galt"
+  },
+  "de": {
+    "body": "Der Fehler wurde unserem Team gemeldet. Bitte versuche es noch einmal.",
+    "retry": "Noch einmal versuchen",
+    "title": "Etwas ist schiefgelaufen"
+  },
+  "el": {
+    "body": "Το σφάλμα αναφέρθηκε στην ομάδα μας. Δοκίμασε ξανά.",
+    "retry": "Δοκίμασε ξανά",
+    "title": "Κάτι πήγε στραβά"
+  },
+  "es": {
+    "body": "El error se comunicó a nuestro equipo. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "es-ar": {
+    "body": "El error se comunicó a nuestro equipo. Intentalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "es-mx": {
+    "body": "El error se comunicó a nuestro equipo. Inténtalo de nuevo.",
+    "retry": "Intentar de nuevo",
+    "title": "Algo salió mal"
+  },
+  "et": {
+    "body": "Veast teatati meie meeskonnale. Proovi uuesti.",
+    "retry": "Proovi uuesti",
+    "title": "Midagi läks valesti"
+  },
+  "fa": {
+    "body": "خطا به تیم ما گزارش شد. لطفاً دوباره تلاش کنید.",
+    "retry": "دوباره تلاش کنید",
+    "title": "مشکلی پیش آمد"
+  },
+  "fi": {
+    "body": "Virheestä ilmoitettiin tiimillemme. Yritä uudelleen.",
+    "retry": "Yritä uudelleen",
+    "title": "Jokin meni pieleen"
+  },
+  "fr": {
+    "body": "L'erreur a été signalée à notre équipe. Réessaie.",
+    "retry": "Réessayer",
+    "title": "Un problème est survenu"
+  },
+  "he": {
+    "body": "השגיאה דווחה לצוות שלנו. כדאי לנסות שוב.",
+    "retry": "לנסות שוב",
+    "title": "משהו השתבש"
+  },
+  "hi": {
+    "body": "गड़बड़ी की जानकारी हमारी टीम को भेज दी गई है। कृपया फिर कोशिश करें।",
+    "retry": "फिर कोशिश करें",
+    "title": "कुछ गड़बड़ हो गई"
+  },
+  "hr": {
+    "body": "Pogreška je prijavljena našem timu. Pokušaj ponovno.",
+    "retry": "Pokušaj ponovno",
+    "title": "Nešto je pošlo po zlu"
+  },
+  "hu": {
+    "body": "A hibát jelentettük a csapatunknak. Próbáld újra.",
+    "retry": "Próbáld újra",
+    "title": "Valami hiba történt"
+  },
+  "id": {
+    "body": "Kesalahan sudah dilaporkan ke tim kami. Coba lagi.",
+    "retry": "Coba sekali lagi",
+    "title": "Ada yang salah"
+  },
+  "is": {
+    "body": "Villan var tilkynnt teyminu okkar. Reyndu aftur.",
+    "retry": "Reyna aftur",
+    "title": "Eitthvað fór úrskeiðis"
+  },
+  "it": {
+    "body": "L'errore è stato segnalato al nostro team. Riprova.",
+    "retry": "Riprova",
+    "title": "Qualcosa è andato storto"
+  },
+  "ja": {
+    "body": "エラーはチームに報告されました。もう一度お試しください。",
+    "retry": "もう一度試す",
+    "title": "問題が発生しました"
+  },
+  "kk": {
+    "body": "Қате туралы командамызға хабар берілді. Қайтадан көр.",
+    "retry": "Қайтадан көру",
+    "title": "Бірдеңе дұрыс болмады"
+  },
+  "ko": {
+    "body": "오류가 저희 팀에 전달됐어요. 다시 시도해 주세요.",
+    "retry": "다시 해 보기",
+    "title": "문제가 생겼어요"
+  },
+  "lb": {
+    "body": "De Feeler gouf eisem Team gemellt. Probéier nach eng Kéier.",
+    "retry": "Nach eng Kéier probéieren",
+    "title": "Eppes ass schifgaangen"
+  },
+  "lt": {
+    "body": "Apie klaidą pranešta mūsų komandai. Bandyk dar kartą.",
+    "retry": "Bandyti dar kartą",
+    "title": "Kažkas nepavyko"
+  },
+  "lv": {
+    "body": "Par kļūdu ziņots mūsu komandai. Mēģini vēlreiz.",
+    "retry": "Mēģināt vēlreiz",
+    "title": "Kaut kas nogāja greizi"
+  },
+  "mk": {
+    "body": "Грешката му е пријавена на нашиот тим. Обиди се пак.",
+    "retry": "Обиди се пак",
+    "title": "Нешто тргна наопаку"
+  },
+  "ms": {
+    "body": "Ralat ini sudah dilaporkan kepada pasukan kami. Sila cuba lagi.",
+    "retry": "Cuba semula",
+    "title": "Ada masalah berlaku"
+  },
+  "mt": {
+    "body": "L-iżball ġie rrappurtat lit-tim tagħna. Erġa' pprova.",
+    "retry": "Erġa' pprova",
+    "title": "Xi ħaġa marret ħażin"
+  },
+  "nl": {
+    "body": "De fout is aan ons team gemeld. Probeer het opnieuw.",
+    "retry": "Nog eens proberen",
+    "title": "Er ging iets mis"
+  },
+  "no": {
+    "body": "Feilen er rapportert til teamet vårt. Prøv igjen.",
+    "retry": "Prøv en gang til",
+    "title": "Noe gikk galt"
+  },
+  "pl": {
+    "body": "Błąd został zgłoszony naszemu zespołowi. Spróbuj ponownie.",
+    "retry": "Jeszcze raz",
+    "title": "Coś poszło nie tak"
+  },
+  "pt": {
+    "body": "O erro foi enviado à nossa equipe. Tente de novo.",
+    "retry": "Tentar de novo",
+    "title": "Algo deu errado"
+  },
+  "ro": {
+    "body": "Eroarea a fost raportată echipei noastre. Încearcă din nou.",
+    "retry": "Încearcă din nou",
+    "title": "Ceva nu a mers bine"
+  },
+  "ru": {
+    "body": "Мы передали ошибку нашей команде. Попробуй ещё раз.",
+    "retry": "Попробовать снова",
+    "title": "Что-то пошло не так"
+  },
+  "sk": {
+    "body": "Chybu sme nahlásili nášmu tímu. Skús to znova.",
+    "retry": "Skúsiť znova",
+    "title": "Niečo sa pokazilo"
+  },
+  "sl": {
+    "body": "Napako smo sporočili naši ekipi. Poskusi znova.",
+    "retry": "Poskusi znova",
+    "title": "Nekaj je šlo narobe"
+  },
+  "sq": {
+    "body": "Gabimi iu raportua ekipit tonë. Provo përsëri.",
+    "retry": "Provo përsëri",
+    "title": "Diçka shkoi keq"
+  },
+  "sr": {
+    "body": "Грешка је пријављена нашем тиму. Покушај поново.",
+    "retry": "Покушај поново",
+    "title": "Нешто је пошло по злу"
+  },
+  "sv": {
+    "body": "Felet har rapporterats till vårt team. Försök igen.",
+    "retry": "Ett försök till",
+    "title": "Något gick fel"
+  },
+  "th": {
+    "body": "แจ้งข้อผิดพลาดให้ทีมของเราแล้ว กรุณาลองอีกครั้ง",
+    "retry": "ลองอีกครั้ง",
+    "title": "เกิดข้อผิดพลาด"
+  },
+  "uk": {
+    "body": "Про помилку повідомлено нашій команді. Спробуй ще раз.",
+    "retry": "Ще одна спроба",
+    "title": "Щось пішло не так"
+  },
+  "ur": {
+    "body": "خرابی ہماری ٹیم کو بھیج دی گئی ہے۔ براہِ کرم پھر کوشش کریں۔",
+    "retry": "پھر کوشش کریں",
+    "title": "کچھ غلط ہو گیا"
+  },
+  "uz": {
+    "body": "Xato haqida jamoamizga xabar berildi. Qayta urinib koʻring.",
+    "retry": "Qayta urinish",
+    "title": "Nimadir xato ketdi"
+  },
+  "vi": {
+    "body": "Lỗi đã được báo cho đội ngũ Kaify. Vui lòng thử lại.",
+    "retry": "Thử lại",
+    "title": "Đã có lỗi xảy ra"
+  },
+  "yo": {
+    "body": "A ti sọ àṣìṣe náà fún ẹgbẹ́ wa. Jọ̀wọ́ gbìyànjú lẹ́ẹ̀kan sí i.",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "title": "Nǹkan kan kò lọ dáadáa"
+  },
+  "zh-CN": {
+    "body": "错误已报告给我们的团队。请重试。",
+    "retry": "再试一次",
+    "title": "出了点问题"
+  }
+}

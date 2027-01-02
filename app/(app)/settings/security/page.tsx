@@ -1,6 +1,6 @@
 "use client";
 
-import { BellOff, Bot, Download, EyeOff, Mail, ShieldCheck, ShieldPlus } from "lucide-react";
+import { BellOff, Bot, Download, Mail, ShieldCheck, ShieldPlus } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { StepUpChallenge } from "@/components/auth/StepUpChallenge";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -12,15 +12,15 @@ import {
   SettingsGroup,
   SettingsPage,
   SettingsRow,
-  SettingsSwitch,
 } from "@/components/settings/SettingsKit";
 import { TwoStepSheet } from "@/components/settings/TwoStepSheet";
 import { useDataExport } from "@/components/settings/use-data-export";
-import { useUserSettings } from "@/components/settings/use-user-settings";
+import { useSavedMark } from "@/components/settings/use-saved-mark";
 import { apiDelete, apiGet } from "@/lib/api/client";
 import { listVerifiedTotpFactors } from "@/lib/auth/mfa";
 import { useLang } from "@/lib/lang-context";
 import { CONSENT_TYPES } from "@/lib/legal/constants";
+import { rememberAiConsentLater } from "@/lib/legal/consent-prompt";
 import { useSession } from "@/lib/session-context";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 
@@ -30,7 +30,7 @@ export default function SecuritySettingsPage() {
   const { t } = useLang();
   const { isAuthenticated } = useSession();
   const push = usePushToggle();
-  const { settings, save, saved, markSaved, error, dismissError, retry } = useUserSettings();
+  const { saved, markSaved } = useSavedMark();
   const { busy: exporting, exportData } = useDataExport();
 
   const [email, setEmail] = useState<string | null>(null);
@@ -77,6 +77,7 @@ export default function SecuritySettingsPage() {
     try {
       if (what === "ai") {
         await apiDelete("/api/consent", { consentType: CONSENT_TYPES.AI_HEALTH });
+        rememberAiConsentLater();
         setAiConsent(false);
       } else {
         await push.withdraw();
@@ -88,12 +89,7 @@ export default function SecuritySettingsPage() {
   };
 
   return (
-    <SettingsPage
-      title={t("settings.privacy_security")}
-      error={error}
-      onDismissError={dismissError}
-      onRetry={retry}
-    >
+    <SettingsPage title={t("settings.privacy_security")}>
       {notice ? (
         <InlineAlert variant={notice.variant} message={notice.text} onDismiss={() => setNotice(null)} />
       ) : null}
@@ -119,21 +115,6 @@ export default function SecuritySettingsPage() {
       <DevicesGroup index={1} onError={(text) => (text ? fail(text) : setNotice(null))} />
 
       <SettingsGroup title={t("settings.privacy")} index={2}>
-        <SettingsRow
-          icon={EyeOff}
-          tone="kai"
-          label={t("settings.leaderboard_opt_out")}
-          hint={t("settings.leaderboard_opt_out.desc")}
-          saved={saved === "leaderboard"}
-          control={
-            <SettingsSwitch
-              label={t("settings.leaderboard_opt_out")}
-              checked={settings?.leaderboardOptOut ?? false}
-              disabled={!settings}
-              onChange={(next) => void save("leaderboard", { leaderboardOptOut: next })}
-            />
-          }
-        />
         {needsStepUp ? (
           <div className="st-inset">
             <StepUpChallenge

@@ -683,5 +683,1661 @@
    "cue": "Pilih beban lebih ringan."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Melutut di atas tikar dan letak tangan sedikit lebih lebar daripada bahu, jari menghala ke depan.",
+    "Gerakkan tangan ke depan sehingga kepala, belakang, pinggul dan lutut menjadi satu garis.",
+    "Ketatkan perut dan punggung. Pinggul kekal terbuka, tidak ditolak ke belakang."
+   ],
+   "steps": [
+    "Bengkokkan siku dan turunkan dada di antara tangan, lengan atas kira-kira 45-60 darjah dari badan.",
+    "Berhenti apabila dada tinggal beberapa sentimeter dari lantai.",
+    "Tolak lantai dan naikkan dada serta pinggul bersama-sama."
+   ],
+   "good": "Dada hampir menyentuh lantai dan lengan lurus di atas.",
+   "safety": "Tumpu pada bahagian lembut di atas tempurung lutut, bukan pada tempurung lutut itu sendiri.",
+   "easier": "Buat sambil berdiri dengan tangan pada dinding atau kaunter.",
+   "harder": "Turun dalam 3-4 saat, atau mulakan dengan beberapa tekan tubi biasa."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Letak tangan sedikit lebih lebar daripada bahu, jari menghala ke depan.",
+    "Rapatkan kaki atau buka selebar pinggul, bertumpu pada hujung kaki.",
+    "Ketatkan perut dan punggung supaya kepala, belakang, pinggul dan tumit menjadi satu garis."
+   ],
+   "steps": [
+    "Bengkokkan siku dan turunkan dada di antara tangan, lengan atas kira-kira 45-60 darjah dari badan.",
+    "Berhenti apabila dada tinggal beberapa sentimeter dari lantai.",
+    "Tolak lantai dan naik sebagai satu bahagian, tanpa menyentak siku hingga lurus."
+   ],
+   "good": "Dada hampir menyentuh lantai dan lengan lurus di atas.",
+   "safety": "Siku yang menghala terus ke sisi memberi lebih banyak beban pada bahu.",
+   "easier": "Letak tangan di atas bangku atau buat dengan melutut.",
+   "harder": "Turun lebih perlahan atau tinggikan kaki."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Letak tangan kira-kira satu tapak tangan lebih lebar daripada bahu, jari menghala ke depan.",
+    "Rapatkan kaki atau buka selebar pinggul, bertumpu pada hujung kaki.",
+    "Ketatkan perut dan punggung supaya kepala, belakang, pinggul dan tumit menjadi satu garis."
+   ],
+   "steps": [
+    "Bengkokkan siku dan turunkan dada di antara tangan, lengan atas kira-kira 45-60 darjah dari badan.",
+    "Berhenti apabila dada tinggal beberapa sentimeter dari lantai.",
+    "Tolak lantai dan naik sebagai satu bahagian, tanpa menyentak siku hingga lurus."
+   ],
+   "good": "Dada hampir menyentuh lantai dan lengan lurus di atas.",
+   "safety": "Siku yang menghala terus ke sisi memberi lebih banyak beban pada bahu.",
+   "easier": "Letak tangan di atas bangku atau buat dengan melutut.",
+   "harder": "Turun lebih perlahan atau tinggikan kaki."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Letak tangan di bawah tengah dada, ibu jari dan jari telunjuk bersentuhan.",
+    "Kekalkan badan lurus dari kepala ke tumit.",
+    "Jika pergelangan tangan sakit, jarakkan tangan beberapa sentimeter."
+   ],
+   "steps": [
+    "Turun dengan siku rapat ke badan dan menghala ke belakang.",
+    "Berhenti apabila dada hampir dengan tangan.",
+    "Tolak lantai dan luruskan lengan."
+   ],
+   "good": "Dada hampir dengan tangan dan lengan lurus di atas.",
+   "safety": "Jika pergelangan tangan atau siku sakit, tukar kepada tekan tubi dengan tangan di bawah bahu.",
+   "easier": "Buat dengan melutut atau dengan tangan di atas bangku.",
+   "harder": "Tahan kedudukan bawah selama 1-2 saat."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Letak kaki di atas permukaan stabil yang tidak boleh tergelincir, setinggi 20-40 cm sebagai permulaan.",
+    "Letak tangan sedikit lebih lebar daripada bahu.",
+    "Ketatkan perut dan punggung, dan kekalkan leher panjang."
+   ],
+   "steps": [
+    "Turun dengan lengan atas kira-kira 45 darjah dari badan.",
+    "Berhenti apabila dada hampir dengan lantai. Dada turun dahulu, bukan muka.",
+    "Kekalkan badan lurus dan tolak ke atas."
+   ],
+   "good": "Dada hampir dengan lantai di bawah dan lengan lurus di atas.",
+   "safety": "Lebih tinggi kaki, lebih banyak beban pada bahu. Berhenti jika anda berasa pening.",
+   "easier": "Buat tekan tubi di atas lantai rata.",
+   "harder": "Tinggikan lagi kaki atau pakai beg galas yang berisi beban."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Letak tangan kira-kira dua kali lebih lebar daripada bahu.",
+    "Pusingkan jari sedikit ke luar.",
+    "Mulakan dengan kaki terbuka luas dan rapatkannya apabila imbangan semakin baik."
+   ],
+   "steps": [
+    "Alihkan berat badan ke atas satu tangan dan bengkokkan siku itu untuk turun.",
+    "Kekalkan lengan yang satu lagi lurus; ia hanya menyokong.",
+    "Tolak kembali ke tengah, kemudian tukar sisi."
+   ],
+   "good": "Dada hampir dengan tangan yang bekerja sementara lengan yang satu lagi kekal lurus.",
+   "safety": "Kekalkan lengan atas yang bekerja kurang daripada 80 darjah dari badan untuk melindungi bahu.",
+   "easier": "Kuasai tekan tubi lebar dahulu atau letak tangan di atas bangku.",
+   "harder": "Sokong badan dengan hujung jari sahaja pada lengan yang lurus."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Baring telentang, lutut dibengkokkan, tapak kaki rata di lantai.",
+    "Bawa dumbel ke sisi dada dengan bantuan paha.",
+    "Tarik tulang belikat ke belakang dan ke bawah."
+   ],
+   "steps": [
+    "Tekan dumbel ke atas dada.",
+    "Turunkan dengan lengan atas kira-kira 45 darjah dari badan.",
+    "Biarkan bahagian belakang lengan atas menyentuh lantai dengan perlahan, berhenti setengah saat dan tekan semula."
+   ],
+   "good": "Lengan atas menyentuh lantai di bawah dan lengan lurus di atas.",
+   "safety": "Jangan hentak siku ke lantai. Selepas set, bawa dumbel ke dada dan mengiring untuk bangun.",
+   "easier": "Guna beban yang lebih ringan atau tekan satu lengan pada satu masa.",
+   "harder": "Berhenti selama 2 saat di bawah."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Dari kedudukan tekan tubi, langkahkan kaki ke arah tangan dan angkat pinggul setinggi yang boleh.",
+    "Letak tangan sedikit lebih lebar daripada bahu.",
+    "Tumpukan berat pada tangan. Bengkokkan sedikit lutut jika belakang kaki terasa tegang."
+   ],
+   "steps": [
+    "Bengkokkan siku dan turunkan kepala ke satu titik sedikit di depan tangan.",
+    "Berhenti apabila kepala hampir dengan lantai.",
+    "Tolak lantai dan hantar pinggul kembali ke atas."
+   ],
+   "good": "Kepala beberapa sentimeter dari lantai, dan pinggul kekal tinggi sepanjang masa.",
+   "safety": "Jangan letak berat pada leher. Elakkan kedudukan kepala ke bawah jika anda ada glaukoma atau tekanan darah tinggi yang tidak terkawal.",
+   "easier": "Letak tangan di atas bangku atau jauhkan lagi kaki.",
+   "harder": "Letak kaki di atas kerusi."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Meniarap dengan tapak kaki pada dinding.",
+    "Letak tangan di sebelah bahu.",
+    "Pastikan ada ruang kosong di depan dan di kedua-dua sisi."
+   ],
+   "steps": [
+    "Tolak naik ke kedudukan tekan tubi, kemudian letak satu kaki pada dinding.",
+    "Ambil langkah kecil: kaki naik sementara tangan bergerak ke arah dinding.",
+    "Berhenti di tempat anda masih boleh mengekalkan belakang lurus, kemudian turun dengan langkah kecil yang sama."
+   ],
+   "good": "Titik tertinggi yang boleh dicapai tanpa hilang kawalan.",
+   "safety": "Ini senaman dengan kepala ke bawah. Jangan buat jika anda ada tekanan darah tidak terkawal, glaukoma, pening atau sakit bahu.",
+   "easier": "Berhenti apabila badan berada pada sudut 45 darjah.",
+   "harder": "Dekatkan diri sehingga dada 5-10 cm dari dinding dan tahan."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Letak lengan bawah di atas lantai, siku selebar bahu.",
+    "Angkat pinggul supaya badan membentuk V terbalik.",
+    "Longgarkan leher."
+   ],
+   "steps": [
+    "Gerakkan badan ke depan sehingga bahu melepasi siku.",
+    "Berhenti apabila dagu hampir dengan tangan.",
+    "Tekan lengan bawah ke lantai dan hantar pinggul ke belakang dan ke atas."
+   ],
+   "good": "Di depan, bahu melepasi siku; di belakang, badan memanjang.",
+   "safety": "Jika bahu sakit, kurangkan gerakan ke depan.",
+   "easier": "Buat gelongsor pendek ke depan dan ke belakang dalam plank lengan bawah.",
+   "harder": "Dekatkan kaki dengan tangan."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Berdiri tegak dengan lutut sedikit bengkok.",
+    "Pegang dumbel di sebelah paha, siku sedikit bengkok.",
+    "Ketatkan perut dan jauhkan bahu dari telinga."
+   ],
+   "steps": [
+    "Angkat lengan ke sisi, tetapi kira-kira 30 darjah di depan badan.",
+    "Biar siku mendahului; tangan kekal sama aras dengan siku atau sedikit lebih rendah.",
+    "Berhenti pada paras bahu dan turunkan perlahan-lahan."
+   ],
+   "good": "Lengan hampir selari dengan lantai di atas.",
+   "safety": "Jangan pusingkan ibu jari ke arah lantai di atas. Jika sakit, berhenti lebih rendah.",
+   "easier": "Guna satu lengan dan pegang sesuatu dengan tangan yang satu lagi.",
+   "harder": "Berhenti selama 1 saat di atas."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Berdiri tegak dengan kaki selebar pinggul.",
+    "Pegang dumbel di depan paha.",
+    "Ketatkan perut dan bengkokkan sedikit siku."
+   ],
+   "steps": [
+    "Angkat satu lengan ke depan seolah-olah mahu mencapai dinding di depan anda.",
+    "Berhenti sebentar pada paras bahu.",
+    "Turunkan perlahan-lahan, kemudian tukar lengan."
+   ],
+   "good": "Lengan selari dengan lantai di atas.",
+   "safety": "Jika bahu terasa tersepit, pusingkan tapak tangan ke dalam dan berhenti lebih rendah.",
+   "easier": "Bengkokkan siku sedikit lagi atau guna beban yang lebih ringan.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "home.superman": {
+   "setup": [
+    "Meniarap dengan lengan dihulur ke depan, tapak tangan saling berhadapan.",
+    "Kekalkan dahi hampir dengan lantai dan leher panjang.",
+    "Ketatkan sedikit perut."
+   ],
+   "steps": [
+    "Angkat lengan dan kaki beberapa sentimeter serentak.",
+    "Kemutkan punggung dan tahan selama 1-3 saat.",
+    "Turunkan perlahan-lahan."
+   ],
+   "good": "Dada atas dan paha terangkat sedikit dari lantai. Ketinggian bukan matlamatnya.",
+   "safety": "Berhenti jika sakit belakang semakin teruk. Jangan meniarap semasa hamil.",
+   "easier": "Letak lengan di sisi badan, atau angkat satu lengan dan kaki yang bertentangan.",
+   "harder": "Tahan lengan ke sisi dahulu, kemudian hulur ke depan."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Meniarap dengan dahi hampir dengan lantai.",
+    "Hulurkan lengan ke depan.",
+    "Tarik tulang belikat perlahan-lahan ke belakang dan ke bawah."
+   ],
+   "steps": [
+    "Angkat tangan beberapa sentimeter dari lantai.",
+    "Kekalkan lengan lurus dan lukis lengkok lebar sehingga tangan sampai ke pinggul.",
+    "Kembali dengan cara yang sama tanpa menyentuh lantai."
+   ],
+   "good": "Tangan berada di depan kepala pada satu hujung dan di sebelah pinggul pada hujung yang lain.",
+   "safety": "Jika bahu terasa tersangkut, kecilkan lengkok.",
+   "easier": "Rehatkan dahi di atas tuala dan sentuh lantai selepas setiap separuh lengkok.",
+   "harder": "Pegang botol air kecil di setiap tangan."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Pastikan bingkai pintu kukuh dan kering.",
+    "Pegang kedua-dua sisi bingkai pada paras dada dan letak kaki dekat dengannya.",
+    "Condong ke belakang sehingga lengan lurus, badan dalam satu garis."
+   ],
+   "steps": [
+    "Mula-mula rapatkan tulang belikat.",
+    "Tarik siku ke belakang dan bawa dada ke bingkai.",
+    "Berhenti satu saat, kemudian condong ke belakang perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Dada hampir dengan bingkai; di belakang, lengan lurus.",
+   "safety": "Jangan guna bingkai yang longgar, pintu kaca atau lantai licin.",
+   "easier": "Berdiri lebih tegak.",
+   "harder": "Gerakkan kaki ke depan atau tarik dengan satu lengan."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Pasang bar pada paras pinggang dan pastikan ia tidak boleh bergerak.",
+    "Baring di bawahnya dan pegang sedikit lebih lebar daripada bahu.",
+    "Letak tumit di lantai, kemutkan punggung dan luruskan badan."
+   ],
+   "steps": [
+    "Mulakan dengan menarik tulang belikat ke belakang.",
+    "Tarik dada bawah ke bar, lengan atas kira-kira 45 darjah dari badan.",
+    "Berhenti sebentar di atas, kemudian turun sehingga lengan lurus."
+   ],
+   "good": "Dada menyentuh bar atau sangat hampir dengannya.",
+   "safety": "Jika anda menggunakan meja di rumah, pastikan ia tidak boleh terbalik.",
+   "easier": "Tinggikan bar atau bengkokkan lutut.",
+   "harder": "Letak kaki di atas bangku."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Meniarap dengan lengan dihulur ke depan.",
+    "Tarik perut sedikit ke dalam.",
+    "Kekalkan dahi hampir dengan lantai."
+   ],
+   "steps": [
+    "Angkat dada beberapa sentimeter.",
+    "Ayunkan lengan ke sisi dan turun ke pinggul.",
+    "Bengkokkan siku, kekalkan tangan dekat dengan badan dan hulur semula ke depan."
+   ],
+   "good": "Lengan dihulur penuh di depan dan sampai ke pinggul di belakang.",
+   "safety": "Jika bahu atau belakang sakit, biarkan dada di lantai.",
+   "easier": "Gerakkan satu lengan pada satu masa.",
+   "harder": "Tahan setiap kedudukan hujung selama 2 saat."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Letak kaki kira-kira selebar bahu dengan jari kaki sedikit ke luar.",
+    "Hulurkan lengan ke depan untuk imbangan.",
+    "Ketatkan perut dan pandang ke depan."
+   ],
+   "steps": [
+    "Bengkokkan pinggul dan lutut bersama-sama dan duduk di antara kaki. Lutut mengikut arah jari kaki.",
+    "Turun selagi tumit kekal di lantai dan belakang kekal rata.",
+    "Tolak lantai dengan seluruh tapak kaki. Dada dan pinggul naik bersama-sama."
+   ],
+   "good": "Paha hampir selari dengan lantai, atau sedalam yang boleh tanpa mengangkat tumit atau membongkokkan pinggang belakang.",
+   "safety": "Jika lutut sakit, jangan turun terlalu dalam dan bergerak lebih perlahan.",
+   "easier": "Duduk di atas kerusi dan bangun semula.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Sandarkan belakang pada dinding dengan kaki kira-kira setengah meter di depannya.",
+    "Letak kaki selebar pinggul.",
+    "Kekalkan belakang dan kepala pada dinding."
+   ],
+   "steps": [
+    "Gelongsor turun di dinding.",
+    "Berhenti apabila lutut kira-kira 90 darjah, tepat di atas buku lali.",
+    "Kekalkan tumit di lantai, jangan letak tangan pada paha, dan tahan."
+   ],
+   "good": "Paha selari dengan lantai. Mulakan dengan 20-30 saat.",
+   "safety": "Menahan nafas menaikkan tekanan darah, jadi teruskan bernafas. Jika lutut sakit, kekal lebih tinggi.",
+   "easier": "Tahan kedudukan yang lebih tinggi, lutut pada 110-120 darjah.",
+   "harder": "Tahan lebih lama atau letak beban di atas paha."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Berdiri dengan kaki antara selebar pinggul dan selebar bahu.",
+    "Pakai kasut dan guna lantai yang tidak licin.",
+    "Kekalkan dada tegak dan perut ketat."
+   ],
+   "steps": [
+    "Tolak pinggul ke belakang dan turun ke separuh squat atau sedikit lebih dalam.",
+    "Lompat dengan meluruskan pinggul, lutut dan buku lali serentak.",
+    "Mendarat dengan lembut di tengah tapak kaki, bengkokkan lutut dan tolak pinggul ke belakang untuk menyerap hentakan."
+   ],
+   "good": "Setiap pendaratan senyap dan seimbang, dengan kedua-dua kaki menyentuh lantai serentak.",
+   "safety": "Tamatkan set apabila pendaratan semakin teruk. Jika lutut atau buku lali sakit atau semasa hamil, buat squat tanpa melompat.",
+   "easier": "Naik dengan pantas tanpa melompat.",
+   "harder": "Lompat lebih tinggi, tetapi hanya selagi pendaratan kekal kemas."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Berdiri dengan kaki selebar pinggul.",
+    "Kekalkan dada tegak dan pinggul menghadap ke depan.",
+    "Pegang sesuatu dengan ringan jika perlu."
+   ],
+   "steps": [
+    "Langkahkan satu kaki ke belakang dan sedikit menyilang tanpa memusingkan pinggul.",
+    "Kekalkan sebahagian besar berat pada kaki depan dan turun terus ke bawah.",
+    "Tolak dengan tumit depan untuk kembali."
+   ],
+   "good": "Paha depan hampir selari dengan lantai dan lutut belakang hampir dengan lantai.",
+   "safety": "Jika lutut atau pinggul sakit, lunge ke belakang biasa ialah pilihan yang lebih baik.",
+   "easier": "Kurangkan silangan dan jangan turun terlalu rendah.",
+   "harder": "Pegang dumbel."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Berdiri dengan kaki selebar pinggul, jari kaki menghala ke depan.",
+    "Kekalkan dada tegak.",
+    "Pastikan ada banyak ruang di sisi anda."
+   ],
+   "steps": [
+    "Ambil langkah lebar ke satu sisi.",
+    "Tolak pinggul ke belakang dan bengkokkan lutut itu sementara kaki yang satu lagi kekal lurus.",
+    "Tolak dengan kaki yang melangkah dan kembali ke tengah."
+   ],
+   "good": "Tulang kering kaki yang bekerja hampir menegak dan kedua-dua tumit di lantai.",
+   "safety": "Jika paha dalam terasa tertarik, ambil langkah yang lebih kecil.",
+   "easier": "Jangan turun terlalu rendah atau pegang sokongan.",
+   "harder": "Pegang beban di depan dada."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Baring telentang dengan lutut dibengkokkan.",
+    "Letak kaki selebar pinggul, tumit dekat dengan punggung.",
+    "Ketatkan sedikit perut dan rapatkan pinggang belakang ke lantai."
+   ],
+   "steps": [
+    "Tolak dengan tumit dan angkat pinggul.",
+    "Berhenti apabila bahu, pinggul dan lutut menjadi satu garis.",
+    "Kemutkan punggung selama 1-2 saat dan turunkan perlahan-lahan."
+   ],
+   "good": "Bahu, pinggul dan lutut dalam satu garis. Naik lebih tinggi hanya membebankan pinggang belakang.",
+   "safety": "Jika belakang paha kejang, dekatkan sedikit tumit dengan punggung.",
+   "easier": "Pendekkan gerakan.",
+   "harder": "Guna satu kaki atau letak beban di atas pinggul."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Duduk di tepi bangku kukuh yang tidak boleh tergelincir, tangan di sebelah pinggul.",
+    "Bengkokkan lutut, letak tapak kaki rata di lantai dan gerakkan pinggul betul-betul di depan bangku.",
+    "Jauhkan bahu dari telinga."
+   ],
+   "steps": [
+    "Bengkokkan siku ke belakang dan turunkan belakang badan dekat dengan bangku.",
+    "Berhenti pada sudut siku paling banyak 90 darjah, sebelum bahu terasa meregang.",
+    "Tekan ke bawah dengan tangan dan luruskan lengan."
+   ],
+   "good": "Siku bengkok paling banyak 90 darjah. Rasa meregang di bahu ialah hadnya.",
+   "safety": "Senaman ini membawa bahu ke hujung julat geraknya. Jangan buat jika bahu sakit atau pernah terkehel; tekan tubi diamond ialah pilihan yang lebih selamat.",
+   "easier": "Buat tekan tubi diamond dengan melutut.",
+   "harder": "Jangan turun lebih dalam. Beralih kepada tekan tubi diamond atau dip pada bar selari."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Tolak kerusi ke dinding supaya ia tidak boleh menggelongsor.",
+    "Letak tangan di tepi tempat duduk, selebar bahu.",
+    "Langkahkan kaki ke belakang dan luruskan badan."
+   ],
+   "steps": [
+    "Turun dengan siku rapat ke badan.",
+    "Berhenti apabila dada hampir dengan kerusi.",
+    "Tolak dan luruskan lengan."
+   ],
+   "good": "Dada sangat hampir dengan tempat duduk.",
+   "safety": "Jangan guna kerusi yang beroda, boleh dilipat atau sangat ringan.",
+   "easier": "Guna permukaan yang lebih tinggi seperti kaunter atau dinding.",
+   "harder": "Guna permukaan yang lebih rendah atau lantai."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Berdiri tegak dan pegang dumbel di sisi badan.",
+    "Kekalkan siku di sebelah badan.",
+    "Kekalkan pergelangan tangan lurus dan perut ketat."
+   ],
+   "steps": [
+    "Kekalkan siku diam dan angkat dumbel dengan membengkokkan siku, sambil memusingkan tapak tangan ke atas.",
+    "Kemutkan sebentar apabila lengan bawah hampir menegak.",
+    "Turunkan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Lengan lurus di bawah dan dumbel berada di depan bahu di atas.",
+   "safety": "Jika pergelangan tangan sakit, kekalkan tapak tangan saling berhadapan.",
+   "easier": "Buat sambil duduk atau dengan satu lengan pada satu masa.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Berdiri tegak dengan tapak tangan menghadap badan.",
+    "Kekalkan siku di sebelah badan.",
+    "Kekalkan bahu di bawah dan di belakang."
+   ],
+   "steps": [
+    "Angkat dumbel ke depan bahu tanpa memusingkan tapak tangan.",
+    "Berhenti sebentar.",
+    "Turunkan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Lengan lurus di bawah dan dumbel berada di depan bahu di atas.",
+   "easier": "Guna satu lengan pada satu masa.",
+   "harder": "Berhenti selama 1 saat di atas."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Baring telentang dan tekan pinggang belakang ke lantai.",
+    "Angkat lutut ke 90 darjah.",
+    "Letak hujung jari di sebelah kepala tanpa menarik kepala."
+   ],
+   "steps": [
+    "Bawa satu lutut ke dada sementara kaki yang satu lagi diluruskan.",
+    "Pusingkan badan atas dan bawa bahu yang bertentangan ke arah lutut.",
+    "Berhenti selama 1 saat dan tukar sisi perlahan-lahan."
+   ],
+   "good": "Tulang belikat terangkat dari lantai dan kaki yang satu lagi lurus.",
+   "safety": "Jika pinggang belakang terangkat dari lantai, luruskan kaki lebih tinggi.",
+   "easier": "Sentuh lantai dengan jari kaki antara ulangan.",
+   "harder": "Luruskan kaki lebih dekat dengan lantai."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Baring telentang dengan lengan di sisi badan.",
+    "Tekan pinggang belakang ke lantai.",
+    "Rapatkan kaki dan bengkokkan sedikit lutut."
+   ],
+   "steps": [
+    "Angkat kaki sehingga menghala terus ke atas.",
+    "Turunkan perlahan-lahan sementara pinggang belakang kekal di lantai.",
+    "Berhenti sebelum pinggang belakang mula terangkat, kemudian angkat kaki semula."
+   ],
+   "good": "Titik paling rendah ialah sejurus sebelum pinggang belakang terangkat. Kaki tidak perlu menyentuh lantai.",
+   "safety": "Jika sakit belakang, buat dengan lutut dibengkokkan.",
+   "easier": "Bengkokkan lutut ke 90 darjah atau guna satu kaki pada satu masa.",
+   "harder": "Turunkan lebih rendah dan berhenti selama 1 saat di bawah."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Baring telentang dan tekan pinggang belakang ke lantai.",
+    "Letak tangan di sisi badan.",
+    "Angkat kedua-dua kaki 15-30 cm dari lantai."
+   ],
+   "steps": [
+    "Kekalkan kaki lurus dan buat tendangan kecil, sebelah demi sebelah.",
+    "Kekalkan pinggang belakang di lantai pada setiap tendangan.",
+    "Apabila ia mula terangkat, tinggikan kaki atau tamatkan set."
+   ],
+   "good": "Buat mengikut masa atau bilangan tendangan. Set tamat apabila pinggang belakang terangkat.",
+   "safety": "Jika sakit belakang, tahan kaki lebih tinggi.",
+   "easier": "Bengkokkan lutut atau angkat kaki ke 45 darjah.",
+   "harder": "Tahan kaki lebih dekat dengan lantai."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Ambil kedudukan tekan tubi dengan bahu di atas pergelangan tangan.",
+    "Ketatkan perut dan kekalkan pinggul sama aras dengan bahu.",
+    "Tolak lantai dengan tangan."
+   ],
+   "steps": [
+    "Tarik satu lutut ke arah dada.",
+    "Tukar kaki dan tarik lutut yang satu lagi.",
+    "Lajukan hanya selagi pinggul kekal diam."
+   ],
+   "good": "Lutut sampai ke bawah dada dan pinggul kekal pada ketinggian yang sama.",
+   "safety": "Jika pergelangan tangan sakit, letak tangan di atas bangku.",
+   "easier": "Langkah perlahan-lahan atau tinggikan tangan.",
+   "harder": "Tarik lutut ke arah siku yang bertentangan."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Ambil kedudukan tekan tubi atau plank lengan bawah.",
+    "Kekalkan bahu di atas tangan atau siku.",
+    "Rapatkan kaki dan ketatkan perut serta punggung."
+   ],
+   "steps": [
+    "Lompat untuk membuka kaki, sedikit lebih lebar daripada bahu.",
+    "Lompat dengan lembut untuk merapatkannya semula.",
+    "Kekalkan pinggul dan bahu diam."
+   ],
+   "good": "Kaki terbuka dan tertutup sementara pinggul kekal diam.",
+   "safety": "Untuk mengelakkan hentakan lompatan, langkahkan kaki ke luar satu demi satu.",
+   "easier": "Langkah ke luar dan ke dalam, bukan melompat.",
+   "harder": "Buat dalam plank lengan bawah."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Baring di atas bangku dengan mata di bawah bar dan kaki kukuh di lantai.",
+    "Pegang bar sedikit lebih lebar daripada bahu dengan ibu jari melingkarinya. Di bawah, lengan bawah sepatutnya menegak.",
+    "Tarik tulang belikat ke belakang dan ke bawah, dan kekalkan pinggul di atas bangku."
+   ],
+   "steps": [
+    "Keluarkan bar dari rak dan tahan di atas bahu.",
+    "Turunkan ke dada bawah dengan lengan atas kira-kira 45-70 darjah dari badan.",
+    "Sentuh dada dengan ringan dan tekan ke atas serta sedikit ke belakang, tanpa melantun."
+   ],
+   "good": "Bar menyentuh dada dengan ringan dan lengan lurus di atas.",
+   "safety": "Pasang bar keselamatan pada paras dada atau berlatih dengan rakan. Jika bahu sakit, guna genggaman yang lebih sempit.",
+   "easier": "Guna dumbel atau mesin chest press.",
+   "harder": "Berhenti selama 1 saat di dada."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Duduk di hujung bangku rata dengan dumbel di atas lutut.",
+    "Baring ke belakang dan guna lutut untuk membantu menaikkan dumbel.",
+    "Tarik tulang belikat ke belakang dan ke bawah, dan kekalkan pinggul di atas bangku."
+   ],
+   "steps": [
+    "Tekan dumbel ke atas dada.",
+    "Turunkan ke sisi dada, lengan atas kira-kira 45 darjah dari badan dan lengan bawah menegak.",
+    "Berhenti apabila dada terasa meregang, kemudian tekan."
+   ],
+   "good": "Dumbel sama aras dengan dada di bawah dan lengan lurus di atas.",
+   "safety": "Selepas set, bawa dumbel ke lutut dan duduk. Jangan jatuhkannya ke sisi.",
+   "easier": "Guna beban yang lebih ringan atau satu lengan pada satu masa.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Laraskan bangku ke 30-45 darjah.",
+    "Pegang bar sedikit lebih lebar daripada bahu dan tekan tulang belikat ke bangku.",
+    "Kekalkan kaki di lantai dan pinggul di atas bangku."
+   ],
+   "steps": [
+    "Bawa bar ke atas dada atas.",
+    "Turunkan sejurus di bawah tulang selangka, lengan bawah menegak.",
+    "Tekan ke atas melalui laluan yang sama."
+   ],
+   "good": "Bar menyentuh dada atas atau sangat hampir dengannya.",
+   "safety": "Guna bar keselamatan atau berlatih dengan rakan.",
+   "easier": "Guna dumbel atau sudut bangku yang lebih rendah.",
+   "harder": "Berhenti selama 1 saat di bawah."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Laraskan bangku ke 30-45 darjah.",
+    "Letak dumbel di atas lutut dan guna lutut untuk membantu menaikkannya semasa anda baring.",
+    "Tarik tulang belikat ke belakang dan ke bawah."
+   ],
+   "steps": [
+    "Tekan dumbel ke atas dada atas.",
+    "Turunkan ke sisi dada, lengan atas kira-kira 45 darjah dari badan dan lengan bawah menegak.",
+    "Berhenti apabila dada terasa meregang, kemudian tekan."
+   ],
+   "good": "Dumbel sama aras dengan dada atas dan bahagian itu terasa meregang.",
+   "safety": "Selepas set, bawa dumbel ke lutut dan duduk. Jangan jatuhkannya ke sisi.",
+   "easier": "Guna beban yang lebih ringan atau satu lengan pada satu masa.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Kunci kaki dengan kukuh di bawah pad.",
+    "Pegang bar sedikit lebih lebar daripada bahu dan tarik tulang belikat ke belakang.",
+    "Keluarkan bar dari rak dengan bantuan rakan."
+   ],
+   "steps": [
+    "Turunkan bar ke dada bawah dengan kawalan.",
+    "Berhenti apabila ia menyentuh dada dengan ringan.",
+    "Tekan ke atas sehingga ia berada di atas bahu."
+   ],
+   "good": "Bar menyentuh dada bawah.",
+   "safety": "Jika bar terlepas, ia bergolek ke arah leher, jadi jangan sekali-kali buat tanpa rakan. Elakkan kedudukan kepala ke bawah jika ada tekanan darah tinggi atau glaukoma.",
+   "easier": "Guna dumbel atau mesin chest press.",
+   "harder": "Ambil 3-4 saat untuk menurunkan bar."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Baring telentang, kaki di lantai, tulang belikat ditekan ke bangku.",
+    "Pegang dumbel ringan di atas dada, tapak tangan saling berhadapan.",
+    "Bengkokkan sedikit siku dan kekalkan sudut itu."
+   ],
+   "steps": [
+    "Buka lengan ke sisi dalam lengkok yang lebar.",
+    "Berhenti apabila tangan sama aras dengan dada.",
+    "Bawa kembali melalui lengkok yang sama, seolah-olah memeluk pokok."
+   ],
+   "good": "Di bawah, tangan sama aras dengan dada atau bahu. Jangan turun lebih rendah.",
+   "safety": "Jangan sekali-kali guna beban berat di sini. Jika bahu terasa regangan yang tajam, pendekkan gerakan.",
+   "easier": "Guna mesin pec deck atau kabel.",
+   "harder": "Berhenti selama 1 saat di bawah."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Pasang takal pada paras bahu atau sedikit di atasnya.",
+    "Ambil selangkah ke depan, satu kaki di depan, dan condong sedikit ke depan.",
+    "Kekalkan dada tegak dan siku sedikit bengkok."
+   ],
+   "steps": [
+    "Rapatkan tangan di depan anda dalam lengkok yang lebar.",
+    "Kemutkan dada selama 1 saat.",
+    "Buka perlahan-lahan sehingga lengan sama aras dengan bahu."
+   ],
+   "good": "Tangan bertemu di depan; di belakang, lengan sama aras dengan bahu.",
+   "safety": "Jika kabel menarik anda ke belakang, beban terlalu berat.",
+   "easier": "Guna beban yang lebih ringan atau duduk.",
+   "harder": "Tahan selama 2 saat di depan."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Pasang takal tinggi untuk dada bawah, pada paras bahu untuk tengah dada atau rendah untuk dada atas.",
+    "Berdiri di tengah, ambil selangkah ke depan dan condong sedikit ke depan dari pinggul.",
+    "Kekalkan bahu di bawah dan siku sedikit bengkok."
+   ],
+   "steps": [
+    "Rapatkan tangan di depan badan.",
+    "Jika terasa selesa, silangkan sedikit pergelangan tangan dan kemutkan dada.",
+    "Buka perlahan-lahan sehingga lengan sama aras dengan badan."
+   ],
+   "good": "Tangan bertemu atau bersilang sedikit di depan.",
+   "safety": "Jika bahagian depan bahu sakit, jangan silangkan tangan.",
+   "easier": "Guna satu lengan pada satu masa.",
+   "harder": "Tahan kedudukan bersilang selama 2 saat."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Laraskan tempat duduk supaya pemegang sama aras dengan tengah dada.",
+    "Tekan belakang dan tulang belikat pada pad dan letak kaki di lantai.",
+    "Kekalkan pergelangan tangan sebaris dengan lengan bawah."
+   ],
+   "steps": [
+    "Tolak pemegang ke depan.",
+    "Berhenti sebentar apabila lengan lurus, tanpa menyentak siku.",
+    "Kembali perlahan-lahan sehingga dada terasa meregang. Jangan biarkan pemberat berlaga."
+   ],
+   "good": "Di belakang, pemegang hampir dengan dada; di depan, lengan lurus.",
+   "safety": "Jika pemegang bermula jauh di belakang dada, gerakkan kedudukan mula ke depan.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Tolak dengan satu lengan atau ambil 4 saat untuk kembali."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Laraskan tempat duduk supaya tangan berada antara paras dada dan paras bahu.",
+    "Tekan belakang pada pad.",
+    "Bengkokkan sedikit siku dan kekalkan sudut itu."
+   ],
+   "steps": [
+    "Rapatkan lengan mesin di depan anda.",
+    "Kemutkan dada selama 1 saat.",
+    "Buka perlahan-lahan sehingga dada terasa meregang dengan selesa."
+   ],
+   "good": "Pemegang bertemu di depan; di belakang, lengan hanya sedikit melepasi badan.",
+   "safety": "Pilih kedudukan mula yang tidak memaksa bahu ke belakang.",
+   "easier": "Jangan buka terlalu jauh.",
+   "harder": "Tahan selama 2 saat di depan."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Berdiri dengan kaki selebar pinggul, bar di atas tengah tapak kaki.",
+    "Bengkokkan pinggul dan pegang bar betul-betul di luar kaki.",
+    "Sentuh bar dengan tulang kering, angkat dada dan ratakan belakang. Bahu sedikit di depan bar."
+   ],
+   "steps": [
+    "Tarik nafas dalam, ketatkan perut dan tegangkan lengan pada bar.",
+    "Tolak lantai dengan kaki. Dada dan pinggul naik bersama-sama dan bar kekal dekat dengan kaki.",
+    "Akhiri dengan berdiri tegak, kemudian tolak pinggul ke belakang dan turunkan bar dengan cara yang sama."
+   ],
+   "good": "Di atas, anda berdiri tegak dengan pinggul dan lutut lurus, tanpa condong ke belakang.",
+   "safety": "Tamatkan set jika belakang mula membongkok. Jika ada cakera tergelincir atau sedang sakit belakang, jumpa profesional dahulu. Memegang bar dengan satu tapak tangan ke atas dan satu ke bawah boleh membebankan tendon bisep pada lengan yang tapak tangannya ke atas.",
+   "easier": "Letak bar di atas blok atau guna trap bar.",
+   "harder": "Tambah beban sedikit demi sedikit."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Pegang bar sedikit lebih lebar daripada bahu, tapak tangan menghala ke luar.",
+    "Bergantung dengan lengan lurus dan ketatkan perut.",
+    "Mula-mula tarik bahu ke bawah, jauh dari telinga."
+   ],
+   "steps": [
+    "Tarik siku ke bawah ke arah tulang rusuk untuk mengangkat badan.",
+    "Berhenti sebentar apabila dagu sampai ke bar.",
+    "Turun selama 2-3 saat sehingga lengan lurus."
+   ],
+   "good": "Dagu sama aras dengan bar di atas dan lengan lurus di bawah.",
+   "safety": "Jangan lompat turun dari bar; guna pijakan.",
+   "easier": "Guna tali rintangan, mesin bantuan atau buat bahagian turun yang perlahan sahaja.",
+   "harder": "Gantung beban di pinggang."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Pilih tahap bantuan pada mesin. Lebih banyak pemberat bermakna lebih banyak bantuan.",
+    "Pegang pemegang sedikit lebih lebar daripada bahu dan letak lutut di atas pad, satu demi satu.",
+    "Bergantung dengan lengan lurus dan ketatkan perut."
+   ],
+   "steps": [
+    "Tarik siku ke bawah ke arah tulang rusuk untuk mengangkat badan.",
+    "Berhenti sebentar apabila dagu sampai ke bar.",
+    "Turun selama 2-3 saat sehingga lengan lurus."
+   ],
+   "good": "Dagu sama aras dengan bar di atas dan lengan lurus di bawah.",
+   "safety": "Turunkan satu lutut pada satu masa dan terus berpegang sehingga kaki berada di atas pijakan. Pad akan melantun ke atas.",
+   "easier": "Tambah bantuan atau guna tali rintangan yang lebih tebal.",
+   "harder": "Kurangkan sedikit bantuan setiap satu atau dua minggu."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Laraskan pad supaya ia menahan paha dengan kukuh.",
+    "Pegang bar sedikit lebih lebar daripada bahu.",
+    "Kekalkan dada tegak dan condong ke belakang paling banyak 20-30 darjah."
+   ],
+   "steps": [
+    "Mula-mula tarik bahu ke bawah.",
+    "Tarik siku ke bawah dan ke arah badan, dan bawa bar ke dada atas.",
+    "Berhenti apabila siku mula bergerak ke belakang dan bukan ke bawah, kemudian biarkan bar naik perlahan-lahan."
+   ],
+   "good": "Bar hampir dengan dada atas dan lengan lurus di atas.",
+   "safety": "Jangan tarik bar ke belakang leher. Tiada manfaat yang terbukti dan ia membebankan bahu serta leher.",
+   "easier": "Guna genggaman yang lebih sempit atau genggaman dengan tapak tangan saling berhadapan.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Pegang bar sedikit lebih lebar daripada bahu.",
+    "Bengkokkan sedikit lutut dan tolak pinggul ke belakang, sehingga badan atas antara 45 darjah dan hampir selari dengan lantai.",
+    "Kekalkan belakang rata dan biarkan lengan tergantung."
+   ],
+   "steps": [
+    "Tarik siku ke belakang dan bawa bar ke arah pusat.",
+    "Rapatkan tulang belikat selama 1 saat.",
+    "Turunkan bar perlahan-lahan tanpa mengubah sudut badan atas."
+   ],
+   "good": "Bar hampir dengan pusat dan lengan lurus di bawah.",
+   "safety": "Apabila pinggang belakang letih, badan atas mula naik. Tamatkan set di situ.",
+   "easier": "Guna row dengan sokongan dada atau row dumbel satu lengan.",
+   "harder": "Mulakan setiap ulangan dengan bar di lantai."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Pegang bar lebar sedikit lebih lebar daripada bahu.",
+    "Duduk tegak dengan lutut sedikit bengkok.",
+    "Angkat dada dan tarik bahu ke bawah."
+   ],
+   "steps": [
+    "Tarik siku ke luar dan ke belakang, dan bawa bar ke dada bawah.",
+    "Rapatkan tulang belikat selama 1 saat.",
+    "Lepaskan perlahan-lahan sehingga lengan lurus, tanpa membongkokkan belakang."
+   ],
+   "good": "Siku sama aras dengan badan atau sedikit di belakangnya.",
+   "easier": "Guna mesin dengan sokongan dada.",
+   "harder": "Tahan selama 2 saat di belakang."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Letak kaki di atas platform dan bengkokkan sedikit lutut.",
+    "Ambil pemegang dan duduk tegak.",
+    "Angkat dada dan ketatkan perut."
+   ],
+   "steps": [
+    "Mula-mula tarik tulang belikat ke belakang.",
+    "Tarik pemegang ke pusat dengan siku rapat ke badan.",
+    "Kemutkan selama 1 saat dan lepaskan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Siku sedikit di belakang badan; di depan, lengan lurus.",
+   "safety": "Jangan bongkokkan belakang semasa mengambil atau meletakkan beban.",
+   "easier": "Guna row dengan sokongan dada.",
+   "harder": "Ambil 4 saat untuk kembali."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Laraskan pad supaya bahagian tepi atasnya berada pada dada atas.",
+    "Letak kaki dengan kukuh dan sandarkan dada pada pad.",
+    "Luruskan lengan dan ambil pemegang."
+   ],
+   "steps": [
+    "Tarik siku ke belakang dan bawa beban ke arah badan.",
+    "Rapatkan tulang belikat selama 1 saat.",
+    "Turunkan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Siku melepasi badan di atas dan lengan lurus di bawah.",
+   "safety": "Tanpa sokongan dada, kekalkan belakang rata dan berhenti apabila ia letih.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Tahan selama 2 saat di atas."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Letak satu tangan di atas bangku di bawah bahu dan satu lutut di bawah pinggul.",
+    "Ratakan belakang dan kekalkan leher panjang.",
+    "Ambil dumbel dengan tangan yang satu lagi dan luruskan lengan."
+   ],
+   "steps": [
+    "Tarik siku ke belakang ke arah pinggul.",
+    "Berhenti sebentar pada titik tertinggi yang boleh dicapai tanpa memusingkan badan.",
+    "Turunkan perlahan-lahan sehingga lengan lurus, tanpa membiarkan bahu jatuh."
+   ],
+   "good": "Siku melepasi badan di atas dan lengan lurus di bawah.",
+   "safety": "Jangan capai dumbel dari lantai dengan belakang membongkok; bengkokkan lutut.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Tahan regangan selama 1 saat di bawah."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Pasang takal di atas dan sambungkan bar lurus atau tali.",
+    "Ambil satu atau dua langkah ke belakang, condong ke depan dari pinggul dan bengkokkan sedikit lutut.",
+    "Luruskan lengan dengan siku sedikit bengkok dan kekalkan sudut itu."
+   ],
+   "steps": [
+    "Bawa bar turun ke paha dalam lengkok yang lebar.",
+    "Kemutkan otot di sisi belakang badan selama 1 saat.",
+    "Biarkan ia naik perlahan-lahan sehingga lengan sama aras dengan kepala."
+   ],
+   "good": "Tangan berada di paha di bawah dan sama aras dengan telinga di atas.",
+   "easier": "Berdiri lebih tegak dan pendekkan gerakan.",
+   "harder": "Tahan regangan selama 1 saat di atas."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Letak bar di rak pada paras dada atas dan pegang sedikit lebih lebar daripada bahu.",
+    "Rehatkan bar pada dada atas dengan siku sedikit di depannya.",
+    "Ketatkan punggung dan perut."
+   ],
+   "steps": [
+    "Gerakkan kepala sedikit ke belakang dan tekan bar terus ke atas, dekat dengan muka.",
+    "Apabila bar melepasi dahi, bawa kepala ke antara lengan.",
+    "Berhenti sebentar di atas dan turunkan bar dengan cara yang sama ke dada atas."
+   ],
+   "good": "Di atas, bar, bahu, pinggul dan tengah tapak kaki dalam satu garis.",
+   "safety": "Jika anda tidak boleh mengangkat lengan ke atas kepala tanpa melentikkan belakang, mulakan sambil duduk atau dengan dumbel.",
+   "easier": "Buat dumbbell press sambil duduk.",
+   "harder": "Berhenti selama 1 saat di bawah."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Laraskan bangku ke 75-85 darjah.",
+    "Tekan pinggul dan belakang pada pad dan letak kaki di lantai.",
+    "Bawa dumbel ke paras bahu, siku sedikit di depan badan."
+   ],
+   "steps": [
+    "Tekan dumbel ke atas dan sedikit ke dalam.",
+    "Berhenti sebentar apabila lengan lurus, tanpa melagakan dumbel.",
+    "Turunkan perlahan-lahan sehingga dumbel berada antara paras telinga dan paras bahu."
+   ],
+   "good": "Dumbel berada antara paras telinga dan paras bahu di bawah, dan lengan lurus di atas.",
+   "safety": "Guna lutut untuk membantu mengangkat dumbel ke kedudukan mula.",
+   "easier": "Guna satu lengan pada satu masa atau guna mesin.",
+   "harder": "Berhenti selama 1 saat di bawah."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Condong ke depan dari pinggul sehingga badan atas hampir selari dengan lantai, atau sandarkan dada pada bangku condong.",
+    "Pegang dumbel ringan dengan tapak tangan saling berhadapan.",
+    "Bengkokkan sedikit siku dan kekalkan sudut itu."
+   ],
+   "steps": [
+    "Buka lengan ke sisi pada paras bahu.",
+    "Kekalkan tangan sebaris dengan telinga; jangan tarik ke arah pinggul.",
+    "Berhenti sebentar dan turunkan perlahan-lahan."
+   ],
+   "good": "Lengan sama aras dengan badan.",
+   "safety": "Jika pinggang belakang letih, guna versi dengan bangku.",
+   "easier": "Sandarkan dada pada bangku yang dilaraskan ke 45 darjah.",
+   "harder": "Tahan selama 2 saat di atas."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Duduk di atas bangku dengan penyandar tegak.",
+    "Pegang dumbel pada paras dagu dengan tapak tangan menghadap anda.",
+    "Ketatkan perut dan tekan belakang pada pad."
+   ],
+   "steps": [
+    "Buka siku ke sisi dan pusingkan tapak tangan ke depan.",
+    "Semasa menghabiskan pusingan, tekan ke atas.",
+    "Turunkan dengan cara yang sama sambil memusingkan kembali."
+   ],
+   "good": "Tapak tangan menghadap anda di bawah dan menghadap ke depan di atas.",
+   "safety": "Jika bahu sakit, buat dumbbell press tanpa memusing.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Pasang takal pada paras mata dan sambungkan tali.",
+    "Pegang hujung tali dengan ibu jari menghala ke arah anda.",
+    "Ambil satu atau dua langkah ke belakang dan berdiri tegak."
+   ],
+   "steps": [
+    "Tarik tali ke arah muka dengan siku tinggi dan lebar.",
+    "Di hujung gerakan, renggangkan tangan di sebelah telinga dan pusingkan ibu jari ke belakang.",
+    "Berhenti selama 1-2 saat dan lepaskan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Tangan di sebelah telinga dan siku pada paras bahu.",
+   "safety": "Ini bukan senaman berat; matlamatnya ialah kawalan.",
+   "easier": "Guna tali rintangan.",
+   "harder": "Tahan selama 3 saat di hujung gerakan."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Pegang bar lebih lebar daripada bahu.",
+    "Berdiri tegak dengan bahu di belakang.",
+    "Jika anda pernah ada masalah bahu, langkau senaman ini dan buat lateral raise."
+   ],
+   "steps": [
+    "Buka siku ke sisi dan angkat bar dekat dengan badan.",
+    "Berhenti sebelum atau apabila siku sampai ke paras bahu.",
+    "Turunkan perlahan-lahan."
+   ],
+   "good": "Bar berada di tengah dada dan siku tidak lebih tinggi daripada bahu.",
+   "safety": "Gerakan ini mungkin menyepit bahu, dan pakar berbeza pendapat tentangnya. Jangan buat jika bahu sakit.",
+   "easier": "Guna dumbel atau buat lateral raise sebagai ganti.",
+   "harder": "Tambah ulangan, bukan beban."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Pegang bar selebar bahu, tapak tangan ke atas.",
+    "Kekalkan siku di sebelah badan.",
+    "Ketatkan perut dan punggung."
+   ],
+   "steps": [
+    "Kekalkan siku diam dan angkat bar ke depan bahu dengan membengkokkan siku.",
+    "Kemutkan sebentar di atas.",
+    "Turunkan selama 2-3 saat sehingga lengan lurus."
+   ],
+   "good": "Lengan lurus di bawah dan lengan bawah hampir menegak di atas.",
+   "safety": "Jika pergelangan tangan sakit, guna bar EZ.",
+   "easier": "Guna dumbel atau kabel.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Laraskan tempat duduk supaya ketiak terletak pada bahagian tepi atas pad.",
+    "Letak lengan atas sepenuhnya di atas pad.",
+    "Pegang bar selebar bahu."
+   ],
+   "steps": [
+    "Bengkokkan siku dan bawa beban ke arah bahu.",
+    "Kemutkan sebentar di atas.",
+    "Turunkan selama 3 saat sehingga lengan hampir lurus. Jangan biarkan beban jatuh di bawah."
+   ],
+   "good": "Lengan lurus di bawah, tetapi anda masih mengawal beban.",
+   "safety": "Beban pada tendon bisep paling tinggi di bawah, dan koyakan tendon pernah dilaporkan dalam kes yang jarang berlaku. Tambah beban sedikit demi sedikit.",
+   "easier": "Guna mesin atau satu dumbel pada satu masa.",
+   "harder": "Berhenti selama 1 saat di bawah dengan kawalan."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Laraskan tempat duduk supaya siku sebaris dengan paksi pusingan mesin.",
+    "Letak lengan atas di atas pad.",
+    "Ambil pemegang dengan tapak tangan ke atas."
+   ],
+   "steps": [
+    "Bengkokkan siku dan bawa pemegang ke arah bahu.",
+    "Kemutkan selama 1 saat.",
+    "Lepaskan selama 2-3 saat sehingga lengan lurus. Jangan biarkan pemberat berlaga."
+   ],
+   "good": "Lengan lurus di bawah dan bengkok sepenuhnya di atas.",
+   "safety": "Berhenti jika bahagian depan siku terasa sakit yang tajam.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Guna satu lengan pada satu masa."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Pasang takal di bawah dan sambungkan satu pemegang.",
+    "Berdiri membelakangi kabel dan ambil selangkah ke depan.",
+    "Biarkan lengan meregang ke belakang badan, dada menghala ke depan."
+   ],
+   "steps": [
+    "Kekalkan siku di belakang dan bawa pemegang ke arah bahu.",
+    "Kemutkan sebentar.",
+    "Lepaskan perlahan-lahan sehingga lengan lurus sepenuhnya di belakang anda."
+   ],
+   "good": "Di bawah, lengan lurus di belakang badan.",
+   "safety": "Jika bahagian depan bahu sakit, berdiri lebih dekat dengan kabel.",
+   "easier": "Buat cable curl biasa.",
+   "harder": "Tahan regangan selama 1-2 saat di bawah."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Laraskan bangku ke 45-60 darjah dan sandarkan dada padanya.",
+    "Biarkan lengan tergantung lurus ke bawah.",
+    "Tekan jari kaki dengan kukuh ke lantai."
+   ],
+   "steps": [
+    "Angkat beban dengan membengkokkan siku, tanpa menggerakkan lengan atas langsung.",
+    "Kemutkan selama 1 saat di atas.",
+    "Turunkan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Lengan tergantung lurus di bawah dan bengkok sepenuhnya di atas.",
+   "easier": "Guna dumbel yang lebih ringan.",
+   "harder": "Tahan selama 2 saat di atas."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Pasang takal di atas kepala dan sambungkan bar atau tali.",
+    "Berdiri dekat dengan mesin dan condong sedikit ke depan.",
+    "Kekalkan siku tetap di sebelah badan."
+   ],
+   "steps": [
+    "Tekan bar ke bawah hingga ke paha dengan menggerakkan lengan bawah sahaja.",
+    "Apabila lengan lurus, kemutkan selama 1 saat tanpa menyentak siku.",
+    "Biarkan ia naik perlahan-lahan sehingga lengan bawah berada pada paras dada."
+   ],
+   "good": "Lengan lurus di bawah dan tangan pada paras dada di atas.",
+   "safety": "Jika siku sakit, guna tali dan beban yang lebih ringan.",
+   "easier": "Guna tali rintangan.",
+   "harder": "Renggangkan hujung tali di bawah."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Pegang satu dumbel dengan kedua-dua tangan di bawah plat atasnya.",
+    "Angkat ke atas kepala dan letak satu kaki sedikit di depan.",
+    "Tarik tulang rusuk ke bawah dan halakan siku ke depan."
+   ],
+   "steps": [
+    "Kekalkan lengan atas diam dan turunkan dumbel ke belakang kepala.",
+    "Berhenti apabila siku kira-kira 90 darjah atau terasa regangan yang selesa.",
+    "Luruskan lengan ke atas."
+   ],
+   "good": "Dumbel berada di belakang leher di bawah dan lengan lurus di atas.",
+   "safety": "Pastikan dumbel dikunci dengan betul. Jika bahu sakit semasa lengan di atas kepala, buat pushdown sebagai ganti.",
+   "easier": "Guna satu lengan dengan beban ringan, atau guna kabel.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Baring di atas bangku dengan kaki di lantai.",
+    "Pegang bar EZ selebar bahu atau sedikit lebih sempit.",
+    "Luruskan lengan dan condongkan sedikit lengan atas ke arah kepala."
+   ],
+   "steps": [
+    "Kekalkan lengan atas diam dan bengkokkan siku sahaja.",
+    "Turunkan bar sejurus di belakang dahi.",
+    "Luruskan lengan dan jangan biarkan siku terbuka ke sisi."
+   ],
+   "good": "Bar berada sejurus di belakang dahi di bawah dan lengan lurus di atas.",
+   "safety": "Beban berada di atas muka, jadi berlatih dengan rakan atau guna dumbel. Jika siku sakit, tukar kepada pushdown.",
+   "easier": "Guna dumbel atau baring di lantai.",
+   "harder": "Berhenti selama 1 saat di bawah."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Pegang bar selebar bahu. Jangan rapatkan tangan sehingga bersentuhan.",
+    "Tarik tulang belikat ke belakang dan letak kaki di lantai.",
+    "Bawa bar ke atas bahu."
+   ],
+   "steps": [
+    "Turunkan bar ke dada bawah dengan siku dekat dengan tulang rusuk.",
+    "Berhenti apabila ia menyentuh dada dengan ringan.",
+    "Tekan sehingga lengan lurus."
+   ],
+   "good": "Bar menyentuh dada dan lengan lurus di atas.",
+   "safety": "Guna bar keselamatan atau berlatih dengan rakan. Jika pergelangan tangan sakit, pegang bar sedikit lebih lebar.",
+   "easier": "Guna dumbel atau mesin.",
+   "harder": "Berhenti selama 1 saat di dada."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Letak satu tangan di atas bangku atau lutut dan condong ke depan dari pinggul.",
+    "Kekalkan belakang rata.",
+    "Angkat lengan atas sehingga sama aras dengan badan dan bengkokkan siku ke 90 darjah."
+   ],
+   "steps": [
+    "Kekalkan lengan atas diam dan gerakkan lengan bawah ke belakang.",
+    "Apabila lengan lurus, kemutkan selama 1 saat.",
+    "Kembali perlahan-lahan ke 90 darjah."
+   ],
+   "good": "Lengan lurus sepenuhnya di belakang.",
+   "easier": "Guna satu lengan dan beban ringan.",
+   "harder": "Guna kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Pegang satu dumbel secara menegak dengan kedua-dua tangan, dekat dengan dada.",
+    "Letak kaki kira-kira selebar bahu dengan jari kaki sedikit ke luar.",
+    "Siku menghala ke bawah, dada tegak, perut ketat."
+   ],
+   "steps": [
+    "Bengkokkan pinggul dan lutut bersama-sama dan duduk di antara kaki. Lutut mengikut arah jari kaki.",
+    "Biarkan siku melalui antara lutut dan kekalkan dumbel pada dada.",
+    "Tolak lantai dengan seluruh tapak kaki. Dada dan pinggul naik bersama-sama."
+   ],
+   "good": "Paha hampir selari dengan lantai, atau sedalam yang boleh tanpa mengangkat tumit atau membongkokkan pinggang belakang.",
+   "safety": "Jangan biarkan dumbel menarik anda ke depan. Jika berlaku, kurangkan beban.",
+   "easier": "Buat squat tanpa beban atau turun ke atas kotak.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Pasang bar sedikit di bawah paras bahu dan rehatkannya pada belakang atas, bukan pada leher.",
+    "Rapatkan tulang belikat, pegang bar dengan ketat dan undur 2-3 langkah kecil.",
+    "Letak kaki kira-kira selebar bahu dengan jari kaki sedikit ke luar."
+   ],
+   "steps": [
+    "Tarik nafas dan ketatkan seluruh bahagian perut.",
+    "Bengkokkan pinggul dan lutut bersama-sama dan duduk di antara kaki. Lutut mengikut arah jari kaki.",
+    "Tolak lantai dengan seluruh tapak kaki. Dada dan pinggul naik bersama-sama."
+   ],
+   "good": "Paha hampir selari dengan lantai, atau sedalam yang boleh tanpa mengangkat tumit atau membongkokkan pinggang belakang.",
+   "safety": "Pasang bar keselamatan pada titik terendah anda. Lutut yang bergerak sedikit melepasi jari kaki adalah normal; memaksanya ke belakang mengalihkan beban ke pinggul dan pinggang belakang.",
+   "easier": "Buat goblet squat atau squat turun ke atas kotak.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Tekan belakang dan pinggul sepenuhnya pada pad.",
+    "Letak kaki di tengah platform, antara selebar pinggul dan selebar bahu.",
+    "Tahan beban dengan kaki sebelum melepaskan kunci keselamatan."
+   ],
+   "steps": [
+    "Bengkokkan lutut mengikut arah jari kaki dan turunkan platform.",
+    "Berhenti apabila lutut kira-kira 90 darjah, atau sejurus sebelum pinggul terangkat dari pad.",
+    "Tolak dengan tumit dan tengah tapak kaki, dan akhiri tanpa mengunci lutut sepenuhnya."
+   ],
+   "good": "Di bawah, lutut kira-kira 90 darjah dengan pinggul pada pad; di atas, lutut sedikit bengkok.",
+   "safety": "Jangan sekali-kali menyentak lutut hingga lurus. Pegang pemegang sisi dan jangan letak tangan pada lutut.",
+   "easier": "Guna beban yang lebih ringan dan gerakan yang lebih pendek.",
+   "harder": "Guna satu kaki pada satu masa."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Berdiri tegak dengan kaki selebar pinggul.",
+    "Pegang dumbel di sisi badan atau mulakan tanpa beban.",
+    "Ketatkan perut dan pandang ke depan."
+   ],
+   "steps": [
+    "Ambil langkah sederhana ke depan.",
+    "Bengkokkan kedua-dua lutut dan turunkan lutut belakang sehingga beberapa sentimeter dari lantai.",
+    "Tolak dengan seluruh tapak kaki depan dan berdiri."
+   ],
+   "good": "Paha depan hampir selari dengan lantai dan lutut belakang berhenti sebelum menyentuh lantai.",
+   "safety": "Jika lutut sakit, melangkah ke belakang biasanya lebih selesa.",
+   "easier": "Kekal di satu tempat tanpa melangkah, atau pegang sesuatu.",
+   "harder": "Buat walking lunge atau tambah beban."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Berdiri di depan kotak atau bangku kukuh yang paling tinggi separas lutut.",
+    "Letak seluruh tapak kaki di atasnya, termasuk tumit.",
+    "Ketatkan perut dan pandang ke depan."
+   ],
+   "steps": [
+    "Tolak dengan kaki di atas kotak dan berdiri tegak.",
+    "Jangan tolak dengan kaki di lantai; ia hanya mengikut.",
+    "Turun perlahan-lahan dengan kaki yang sama. Habiskan satu sisi atau tukar kaki."
+   ],
+   "good": "Di atas, lutut dan pinggul lurus dan anda berdiri diam seketika.",
+   "safety": "Pastikan kotak tidak boleh menggelongsor atau terbalik.",
+   "easier": "Guna pijakan yang lebih rendah, atau pegang sesuatu.",
+   "harder": "Pegang dumbel atau turun dalam 3 saat."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Tekan belakang pada pad dan sebariskan lutut dengan paksi pusingan mesin.",
+    "Laraskan pad bawah sejurus di atas buku lali.",
+    "Pegang pemegang sisi."
+   ],
+   "steps": [
+    "Luruskan kaki.",
+    "Kemutkan selama 1 saat di atas. Jangan tendang beban ke atas.",
+    "Turunkan perlahan-lahan sehingga lutut kira-kira 90 darjah."
+   ],
+   "good": "Kaki lurus di atas dan lutut bengkok sekurang-kurangnya 90 darjah di bawah.",
+   "safety": "Selepas pembedahan ligamen krusiat atau jika lutut sakit, tanya profesional sebelum membuat senaman ini.",
+   "easier": "Guna beban ringan dalam julat tanpa sakit.",
+   "harder": "Guna satu kaki pada satu masa atau tahan selama 2 saat di atas."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Sebariskan lutut dengan paksi pusingan mesin.",
+    "Laraskan pad sedikit di atas tumit, di bawah betis.",
+    "Jika baring, tekan pinggul ke pad. Jika duduk, ketatkan pad di atas paha."
+   ],
+   "steps": [
+    "Tarik tumit ke arah punggung.",
+    "Apabila lutut bengkok melebihi 90 darjah, kemutkan selama 1 saat.",
+    "Lepaskan perlahan-lahan sehingga kaki hampir lurus."
+   ],
+   "good": "Lutut bengkok melebihi 90 darjah dan kaki memanjang semasa kembali.",
+   "safety": "Jika belakang paha kejang, guna beban yang lebih ringan.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Guna satu kaki pada satu masa. Jika gim anda ada kedua-dua mesin, versi duduk lebih membina otot."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Pegang bar di depan paha selebar bahu.",
+    "Letak kaki selebar pinggul, bengkokkan sedikit lutut dan kekalkan sudut itu.",
+    "Angkat dada dan kekalkan bahu di belakang."
+   ],
+   "steps": [
+    "Tolak pinggul ke belakang seolah-olah mahu menyentuh dinding di belakang anda.",
+    "Gelongsorkan bar ke bawah dekat dengan kaki.",
+    "Berhenti apabila pinggul tidak boleh pergi lebih jauh ke belakang, kemudian tolaknya ke depan dan berdiri."
+   ],
+   "good": "Bagi kebanyakan orang, bar berakhir antara sejurus di bawah lutut dan tengah tulang kering. Kelenturan anda yang menentukan, bukan lantai.",
+   "safety": "Jangan bongkokkan belakang untuk turun lebih dalam. Jika sakit belakang, tanya profesional dahulu.",
+   "easier": "Guna dumbel dan gerakan yang lebih pendek.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Pegang dumbel di depan paha, tapak tangan menghadap anda.",
+    "Letak kaki selebar pinggul, bengkokkan sedikit lutut dan kekalkan sudut itu.",
+    "Angkat dada dan kekalkan bahu di belakang."
+   ],
+   "steps": [
+    "Tolak pinggul ke belakang seolah-olah mahu menyentuh dinding di belakang anda.",
+    "Biarkan dumbel menggelongsor turun dekat dengan kaki.",
+    "Berhenti apabila pinggul tidak boleh pergi lebih jauh ke belakang, kemudian tolaknya ke depan dan berdiri."
+   ],
+   "good": "Bagi kebanyakan orang, dumbel berakhir antara sejurus di bawah lutut dan tengah tulang kering. Kelenturan anda yang menentukan, bukan lantai.",
+   "safety": "Jangan bongkokkan belakang untuk turun lebih dalam. Jika sakit belakang, tanya profesional dahulu.",
+   "easier": "Guna beban yang lebih ringan dan gerakan yang lebih pendek.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Buka kaki luas dan pusingkan jari kaki ke luar 30-45 darjah.",
+    "Bar berada di atas tengah tapak kaki. Pegang selebar bahu, dengan tangan di antara kaki.",
+    "Tolak lutut ke arah jari kaki, angkat dada dan kekalkan bahu sedikit di depan bar."
+   ],
+   "steps": [
+    "Tarik nafas, ketatkan perut dan tegangkan lengan pada bar.",
+    "Kekalkan lutut di luar dan tolak lantai ke kiri dan kanan dengan kaki.",
+    "Apabila bar melepasi lutut, bawa pinggul ke depan dan berdiri tegak. Turunkan dengan kawalan."
+   ],
+   "good": "Pinggul dan lutut lurus serentak di atas, tanpa condong ke belakang.",
+   "safety": "Plat pemberat boleh berada sangat dekat dengan jari kaki, jadi periksa sebelum mengangkat. Jika pangkal paha sakit, rapatkan sedikit kaki.",
+   "easier": "Buat sumo deadlift dengan kettlebell.",
+   "harder": "Tambah beban sedikit demi sedikit."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Rehatkan bahagian bawah tulang belikat pada bangku.",
+    "Letak bar berserta pad pada lipatan pinggul.",
+    "Letak kaki supaya tulang kering menegak di atas."
+   ],
+   "steps": [
+    "Tarik dagu sedikit ke dalam dan kekalkan tulang rusuk di bawah.",
+    "Tolak dengan tumit dan angkat pinggul sehingga sama aras dengan bahu dan lutut.",
+    "Kemutkan selama 1-2 saat dan turunkan perlahan-lahan."
+   ],
+   "good": "Di atas, badan atas selari dengan lantai dan tulang kering menegak.",
+   "safety": "Pastikan bangku tidak boleh menggelongsor. Di atas, kemutkan punggung dan jangan lentikkan belakang.",
+   "easier": "Buat glute bridge di lantai.",
+   "harder": "Guna satu kaki atau tahan selama 3 saat di atas."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Pasang takal di bawah dan sambungkan tali buku lali.",
+    "Menghadap mesin, berpegang padanya dan condong sedikit ke depan.",
+    "Bengkokkan sedikit lutut kaki yang berdiri dan ketatkan perut."
+   ],
+   "steps": [
+    "Gerakkan kaki ke belakang dan sedikit ke atas dari pinggul.",
+    "Pergi sejauh pinggang belakang kekal diam sahaja, kemudian kemutkan selama 1 saat.",
+    "Kembali perlahan-lahan."
+   ],
+   "good": "Gerakan tamat sebelum pinggang belakang melentik. Ia gerakan yang kecil.",
+   "easier": "Buat sambil merangkak tanpa beban.",
+   "harder": "Tahan selama 2-3 saat di atas."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Letak bahagian luar lutut pada pad.",
+    "Duduk tegak atau condong sedikit ke depan dari pinggul.",
+    "Pegang pemegang dan ketatkan perut."
+   ],
+   "steps": [
+    "Tolak lutut ke luar sejauh yang selesa.",
+    "Kemutkan selama 1 saat.",
+    "Tutup perlahan-lahan tanpa membiarkan pemberat berlaga."
+   ],
+   "good": "Kedudukan paling lebar yang boleh dicapai sementara badan atas kekal diam.",
+   "safety": "Berhenti jika sisi pinggul terasa sakit yang tajam.",
+   "easier": "Guna tali rintangan.",
+   "harder": "Tahan kedudukan terbuka selama 2-3 saat."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Berdiri di depan bangku yang kira-kira setinggi lutut.",
+    "Letak bahagian atas kaki belakang di atas bangku.",
+    "Gerakkan kaki depan cukup jauh ke depan supaya tumitnya kekal di lantai di bawah."
+   ],
+   "steps": [
+    "Kekalkan kira-kira 80 peratus berat pada kaki depan.",
+    "Turun terus ke bawah dan dekatkan lutut belakang dengan lantai.",
+    "Tolak dengan seluruh tapak kaki depan dan berdiri."
+   ],
+   "good": "Paha depan hampir selari dengan lantai.",
+   "safety": "Cari imbangan tanpa beban dahulu.",
+   "easier": "Kekalkan kaki belakang di lantai.",
+   "harder": "Tambah dumbel. Untuk melatih punggung dengan lebih banyak, condong sedikit ke depan dari pinggul."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Letak separuh depan tapak kaki di atas pijakan dan biarkan tumit tergantung bebas.",
+    "Pegang sesuatu.",
+    "Kekalkan lutut lurus tetapi tidak terkunci."
+   ],
+   "steps": [
+    "Turunkan tumit sehingga terasa regangan dan berhenti selama 1 saat.",
+    "Naik setinggi yang boleh pada bebola kaki.",
+    "Kemutkan selama 1 saat dan turunkan selama 2-3 saat."
+   ],
+   "good": "Tumit lebih rendah daripada pijakan di bawah, dan anda berdiri tinggi pada hujung kaki di atas.",
+   "safety": "Jika tendon Achilles sakit, jangan turun sepenuhnya.",
+   "easier": "Guna kedua-dua kaki di atas lantai rata.",
+   "harder": "Guna sebelah kaki pada satu masa."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Letak separuh depan tapak kaki di atas platform.",
+    "Laraskan pad di atas paha, sejurus di atas lutut.",
+    "Lepaskan kunci keselamatan."
+   ],
+   "steps": [
+    "Turunkan tumit serendah yang boleh dan berhenti selama 1 saat.",
+    "Naik setinggi yang boleh dan kemutkan.",
+    "Kembali perlahan-lahan."
+   ],
+   "good": "Terasa regangan penuh di bawah dan naik sepenuhnya di atas.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Berhenti selama 2 saat di bawah."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Laraskan pad bahu mengikut ketinggian anda.",
+    "Letak separuh depan tapak kaki di atas platform.",
+    "Kekalkan lutut lurus tetapi tidak terkunci dan ketatkan perut."
+   ],
+   "steps": [
+    "Turunkan tumit perlahan-lahan sehingga terasa regangan dan berhenti selama 1 saat.",
+    "Naik setinggi yang boleh pada bebola kaki.",
+    "Kemutkan selama 1 saat dan turunkan perlahan-lahan."
+   ],
+   "good": "Tumit lebih rendah daripada platform di bawah, dan anda sampai ke titik tertinggi di atas.",
+   "safety": "Jangan lentikkan pinggang belakang di bawah beban berat.",
+   "easier": "Buat di atas pijakan tanpa beban.",
+   "harder": "Guna sebelah kaki pada satu masa. Untuk membina betis, berdiri lebih berkesan daripada duduk."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Tekan belakang dan pinggul pada pad dan letak bahu di bawah pad bahu.",
+    "Letak kaki selebar bahu di tengah platform, jari kaki sedikit ke luar.",
+    "Lepaskan kunci keselamatan hanya apabila kaki sudah menahan beban."
+   ],
+   "steps": [
+    "Bengkokkan lutut mengikut arah jari kaki dan turun perlahan-lahan.",
+    "Berhenti apabila paha selari dengan platform, atau sebelum tumit terangkat.",
+    "Tolak dengan seluruh tapak kaki dan jangan kunci lutut sepenuhnya."
+   ],
+   "good": "Paha selari dengan platform atau sedikit lebih rendah, dan tumit tidak terangkat.",
+   "safety": "Jika kaki terlalu tinggi di atas platform, pinggul terangkat dari pad di bawah dan pinggang belakang menanggung beban.",
+   "easier": "Guna gerakan pendek dan beban yang sedikit.",
+   "harder": "Berhenti selama 1-2 saat di bawah."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Baring telentang dengan lutut dibengkokkan.",
+    "Pegang plat pemberat pada dada, atau di atasnya dengan lengan lurus.",
+    "Rapatkan pinggang belakang ke lantai."
+   ],
+   "steps": [
+    "Tarik tulang rusuk ke arah pinggul dan angkat tulang belikat dari lantai.",
+    "Kemutkan selama 1 saat.",
+    "Turunkan perlahan-lahan tanpa mengendurkan perut."
+   ],
+   "good": "Tulang belikat terangkat dari lantai dan pinggang belakang kekal di bawah.",
+   "safety": "Jika leher sakit, sokong kepala dengan satu tangan.",
+   "easier": "Buat crunch tanpa beban.",
+   "harder": "Tahan selama 2 saat di atas."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Pegang bar selebar bahu.",
+    "Jauhkan bahu dari telinga dan hentikan ayunan.",
+    "Condongkan pinggul sedikit ke bawah badan."
+   ],
+   "steps": [
+    "Angkat kaki atau lutut di depan anda.",
+    "Di atas, gulung pinggul ke arah dada. Inilah bahagian yang benar-benar melatih otot perut.",
+    "Turunkan perlahan-lahan tanpa berayun."
+   ],
+   "good": "Paha melebihi paras mendatar dan pinggul bergulung ke atas.",
+   "safety": "Jika bahu sakit, guna captain's chair dengan sokongan lengan.",
+   "easier": "Bengkokkan lutut.",
+   "harder": "Kekalkan kaki lurus."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Melutut menghadap takal dan pegang tali di kedua-dua sisi kepala.",
+    "Kekalkan pinggul tetap di atas lutut.",
+    "Mulakan dengan belakang memanjang."
+   ],
+   "steps": [
+    "Gulung badan atas seolah-olah menarik tulang rusuk ke arah pinggul.",
+    "Apabila siku hampir dengan paha, kemutkan selama 1 saat.",
+    "Naik perlahan-lahan tanpa mengendurkan perut."
+   ],
+   "good": "Siku hampir dengan tengah paha dan pinggul tidak bergerak.",
+   "safety": "Jika sakit belakang, guna beban ringan dan gerakan pendek.",
+   "easier": "Buat crunch di lantai.",
+   "harder": "Tahan selama 2 saat di bawah."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Baring di atas bangku rata dan pegang bangku dengan kukuh di belakang kepala.",
+    "Tarik lutut ke dalam dan angkat pinggul supaya berat berada pada belakang atas, bukan pada leher.",
+    "Hulurkan kaki ke atas dan luruskan badan."
+   ],
+   "steps": [
+    "Kekalkan garis lurus dari bahu ke kaki dan turunkan perlahan-lahan.",
+    "Berhenti sebelum pinggang belakang melentik.",
+    "Naik dalam garis yang sama, atau tarik lutut ke dalam untuk kembali."
+   ],
+   "good": "Titik paling rendah di mana anda masih boleh mengekalkan garis lurus.",
+   "safety": "Jangan letak berat pada leher. Jangan buat senaman ini jika anda ada masalah belakang atau leher.",
+   "easier": "Kekalkan lutut ditarik ke dalam, atau buat bahagian turun sahaja.",
+   "harder": "Mula-mula dengan satu kaki lurus, kemudian dengan kedua-duanya."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Laraskan bangku pada sudut rendah dan kunci kaki di tempatnya.",
+    "Silangkan lengan di dada.",
+    "Ketatkan perut dan tarik tulang rusuk ke bawah."
+   ],
+   "steps": [
+    "Bulatkan belakang dan turunkan tulang belakang seruas demi seruas.",
+    "Berhenti apabila tulang belikat menyentuh pad.",
+    "Gulung kembali ke atas dengan otot perut."
+   ],
+   "good": "Tulang belikat menyentuh pad dengan ringan di bawah dan badan atas hampir menegak di atas.",
+   "safety": "Jika pinggang belakang melentik semasa turun, ia yang menanggung beban. Jika sakit belakang, buat crunch.",
+   "easier": "Buat crunch di atas lantai rata.",
+   "harder": "Pegang plat pemberat pada dada."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Duduk di lantai dengan lutut dibengkokkan.",
+    "Condong ke belakang hanya selagi belakang kekal lurus.",
+    "Pegang beban di depan dada dengan kedua-dua tangan. Pada mulanya, kekalkan tumit di lantai."
+   ],
+   "steps": [
+    "Pusingkan bahu dan dada ke satu sisi.",
+    "Berhenti sebentar apabila beban berada di sebelah pinggul.",
+    "Pusing melalui tengah ke sisi yang satu lagi."
+   ],
+   "good": "Dada berpusing ke sisi, bukan lengan sahaja.",
+   "safety": "Berpusing dengan beban boleh membebankan pinggang belakang. Jangan buat jika ada cakera tergelincir.",
+   "easier": "Buat tanpa beban, kaki di lantai.",
+   "harder": "Angkat kaki."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Laraskan pad sejurus di bawah lipatan pinggul, supaya pinggul boleh membengkok dengan bebas.",
+    "Kunci kaki di atas platform.",
+    "Pegang plat pemberat pada dada dan kekalkan belakang rata."
+   ],
+   "steps": [
+    "Kekalkan belakang diam dan bengkok ke depan dari pinggul.",
+    "Berhenti apabila belakang paha terasa meregang.",
+    "Kemutkan punggung dan naik sehingga badan menjadi satu garis."
+   ],
+   "good": "Di atas, kepala, belakang dan kaki dalam satu garis, tanpa melentik ke belakang.",
+   "safety": "Jika pad terlalu tinggi, pinggang belakang yang bekerja. Jika sakit belakang, mulakan tanpa beban.",
+   "easier": "Jangan guna beban dan pendekkan gerakan.",
+   "harder": "Tahan selama 2 saat di atas."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Letak siku di bawah bahu.",
+    "Minta seseorang meletakkan plat pemberat pada pinggang belakang anda, dekat dengan pinggul.",
+    "Letak kaki selebar pinggul."
+   ],
+   "steps": [
+    "Kemutkan punggung dan tarik tulang rusuk ke bawah.",
+    "Tolak lantai dengan siku dan kekalkan badan lurus.",
+    "Berhenti apabila bentuk badan rosak, dan minta plat diturunkan dahulu."
+   ],
+   "good": "Buat mengikut masa, bermula dengan 20-30 saat. Set tamat apabila garis lurus hilang.",
+   "safety": "Berhenti serta-merta jika belakang mula sakit.",
+   "easier": "Buat plank tanpa beban atau dengan melutut.",
+   "harder": "Tambah beban sedikit demi sedikit, bukan masa."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Pegang bar selebar bahu atau sedikit lebih lebar.",
+    "Berdiri tegak dan biarkan lengan tergantung lurus.",
+    "Ketatkan perut dan kekalkan dagu mendatar."
+   ],
+   "steps": [
+    "Angkat bahu terus ke atas ke arah telinga.",
+    "Kemutkan selama 1-2 saat.",
+    "Turunkan perlahan-lahan sehingga bahu berada di bawah sepenuhnya."
+   ],
+   "good": "Bahu berada pada titik tertinggi di atas dan meregang sepenuhnya di bawah.",
+   "safety": "Jangan putarkan bahu; ia hanya menambah geseran pada sendi.",
+   "easier": "Guna dumbel.",
+   "harder": "Tahan selama 3 saat di atas."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Pegang dumbel di sisi badan dengan tapak tangan menghadap badan.",
+    "Berdiri tegak dan biarkan lengan tergantung lurus.",
+    "Anda boleh letak satu kaki sedikit di depan."
+   ],
+   "steps": [
+    "Angkat bahu terus ke atas.",
+    "Kemutkan selama 1-2 saat.",
+    "Turunkan perlahan-lahan sampai habis."
+   ],
+   "good": "Bahu berada pada titik tertinggi di atas dan longgar di bawah.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Guna beban ringan dan tahan lengan kira-kira 30 darjah ke sisi; ini mungkin lebih melatih otot belakang atas."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Pasang takal di bawah dan sambungkan bar lurus.",
+    "Ambil selangkah ke belakang dan berdiri tegak.",
+    "Pegang bar selebar bahu dengan lengan lurus."
+   ],
+   "steps": [
+    "Angkat bahu ke atas. Bahu boleh bergerak sedikit ke belakang mengikut kabel.",
+    "Kemutkan selama 1-2 saat.",
+    "Turunkan perlahan-lahan."
+   ],
+   "good": "Bahu berada pada titik tertinggi di atas dan meregang sepenuhnya di bawah.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Tahan selama 3 saat di atas."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Pasang bar keselamatan supaya bar berada sejurus di bawah lutut.",
+    "Letak kaki selebar pinggul dan pegang bar di luar kaki.",
+    "Tolak pinggul ke belakang, ratakan belakang dan tegangkan lengan."
+   ],
+   "steps": [
+    "Tarik nafas dan ketatkan perut.",
+    "Tolak pinggul ke depan dan berdiri tegak dengan bar dekat dengan kaki.",
+    "Tolak pinggul ke belakang dan turunkan bar dengan kawalan. Jangan hentak pada bar keselamatan."
+   ],
+   "good": "Di atas, pinggul lurus dan anda berdiri tegak.",
+   "safety": "Kesilapan paling biasa ialah beban terlalu berat kerana gerakannya pendek. Jika belakang membongkok, kurangkan beban.",
+   "easier": "Buat Romanian deadlift.",
+   "harder": "Pasang bar lebih rendah pada tulang kering."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Berdiri di tengah trap bar dan pegang bahagian tengah pemegang.",
+    "Kekalkan belakang rata dan angkat bar dengan kaki.",
+    "Berdiri tegak dan biarkan lengan tergantung lurus."
+   ],
+   "steps": [
+    "Angkat bahu ke atas dan sangat sedikit ke belakang.",
+    "Kemutkan selama 1-2 saat.",
+    "Turunkan perlahan-lahan. Selepas set, letak bar ke bawah menggunakan kaki."
+   ],
+   "good": "Bahu berada pada titik tertinggi di atas dan meregang sepenuhnya di bawah.",
+   "safety": "Angkat dan letak bar dengan belakang rata, seperti dalam deadlift.",
+   "easier": "Guna dumbel.",
+   "harder": "Tahan selama 3 saat di atas."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Rehatkan lengan bawah di atas bangku dengan pergelangan tangan melepasi tepinya.",
+    "Pusingkan tapak tangan ke atas.",
+    "Pegang dumbel dengan kukuh."
+   ],
+   "steps": [
+    "Biarkan pergelangan tangan membengkok ke bawah perlahan-lahan.",
+    "Berhenti selama 1 saat di bawah.",
+    "Bengkokkan pergelangan tangan ke atas dan kemutkan."
+   ],
+   "good": "Pergelangan tangan terbuka penuh di bawah dan bengkok di atas.",
+   "safety": "Jangan biarkan dumbel bergolek ke hujung jari, kerana ini membebankan pergelangan tangan.",
+   "easier": "Guna beban yang lebih ringan.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Rehatkan lengan bawah di atas bangku atau paha dengan pergelangan tangan melepasi tepinya.",
+    "Pusingkan tapak tangan ke bawah.",
+    "Pilih beban yang ringan."
+   ],
+   "steps": [
+    "Biarkan pergelangan tangan membengkok ke bawah perlahan-lahan.",
+    "Berhenti sebentar di bawah.",
+    "Angkat belakang tangan dan kemutkan sebentar."
+   ],
+   "good": "Pergelangan tangan bengkok di bawah, dan tangan sama aras dengan lengan bawah atau sedikit lebih tinggi di atas.",
+   "safety": "Jika ada sakit siku tenis, tanya profesional dahulu.",
+   "easier": "Guna tali rintangan.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Pegang bar selebar bahu, tapak tangan ke bawah.",
+    "Kekalkan siku tetap di sebelah badan.",
+    "Kekalkan pergelangan tangan sebaris dengan lengan bawah."
+   ],
+   "steps": [
+    "Kekalkan pergelangan tangan lurus dan angkat bar ke depan bahu dengan membengkokkan siku.",
+    "Berhenti sebentar.",
+    "Turunkan perlahan-lahan sehingga lengan lurus."
+   ],
+   "good": "Lengan lurus di bawah dan lengan bawah hampir menegak di atas.",
+   "safety": "Jika pergelangan tangan sakit, guna bar EZ.",
+   "easier": "Buat hammer curl.",
+   "harder": "Ambil 4 saat untuk menurunkan beban."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Kosongkan laluan yang akan anda lalui.",
+    "Berdiri di antara beban, kekalkan belakang rata dan angkat dengan kaki.",
+    "Kekalkan dada tegak dan bahu di belakang."
+   ],
+   "steps": [
+    "Ketatkan perut dan berjalan dengan langkah pendek yang sekata.",
+    "Jangan biarkan beban berayun.",
+    "Berhenti pada jarak yang anda pilih, bengkokkan lutut dan letak beban ke bawah."
+   ],
+   "good": "Berjalan mengikut jarak atau masa: 20-40 meter atau 20-40 saat.",
+   "safety": "Letak beban ke bawah apabila postur anda rosak. Jangan jatuhkannya ke atas kaki.",
+   "easier": "Kurangkan beban atau pendekkan jarak.",
+   "harder": "Bawa beban dengan satu tangan sahaja."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Rapatkan dua plat pemberat dengan bahagian licin menghala ke luar.",
+    "Letak empat jari pada satu sisi dan ibu jari pada sisi yang lain.",
+    "Jauhkan kaki dari bawah plat."
+   ],
+   "steps": [
+    "Picit plat dengan kukuh, angkat dan tahan di sisi badan.",
+    "Berdiri tegak dengan bahu di belakang.",
+    "Letak ke bawah sebelum genggaman mula tergelincir."
+   ],
+   "good": "Tahan mengikut masa: 15-30 saat.",
+   "safety": "Plat boleh jatuh ke atas kaki, jadi pakai kasut bertutup.",
+   "easier": "Guna satu plat yang lebih tebal.",
+   "harder": "Tahan lebih lama atau tambah beban."
+  }
+ }
 }

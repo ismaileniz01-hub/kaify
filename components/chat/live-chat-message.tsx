@@ -35,7 +35,16 @@ export type LiveMessage = {
   enter?: boolean;
   /** This-session message — coach copy types in instead of popping. */
   fresh?: boolean;
+  /** The coach has finished writing a fresh reply (the last word is on the page). */
+  written?: boolean;
+  /** The id this bubble started with. The saved id replaces `id`, and a new key would draw the bubble again. */
+  rowKey?: string;
 };
+
+/** The message was saved: it takes the server's id and stays the same bubble. */
+export function withSavedId(msg: LiveMessage, id: string | null | undefined): LiveMessage {
+  return id && id !== msg.id ? { ...msg, id, rowKey: msg.rowKey ?? msg.id } : msg;
+}
 
 export function isLeoScoreMessage(msg: LiveMessage): boolean {
   return isLeoAnalysisMessage(msg);

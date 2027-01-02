@@ -1,9 +1,9 @@
 /** Legal document versions — bump when policy text changes (triggers re-consent). */
 
-export const TERMS_VERSION = "2.1.1";
-export const PRIVACY_VERSION = "2026-12-19";
-export const COOKIES_VERSION = "2026-08-21";
-export const MEDICAL_DISCLAIMER_VERSION = "2026-08-21";
+export const TERMS_VERSION = "2.2.0";
+export const PRIVACY_VERSION = "2026-12-29";
+export const COOKIES_VERSION = "2026-12-29";
+export const MEDICAL_DISCLAIMER_VERSION = "2026-12-29";
 
 /**
  * Contracting name used in product copy and legal documents.
@@ -57,9 +57,9 @@ export function consentPolicyVersion(type: ConsentType): string {
     case CONSENT_TYPES.TERMS_PRIVACY:
       return `${TERMS_VERSION}+${PRIVACY_VERSION}`;
     case CONSENT_TYPES.AI_HEALTH:
-      return "ai_health_v2";
+      return "ai_health_v3";
     case CONSENT_TYPES.PHOTO_ANALYSIS:
-      return "photo_analysis_v2";
+      return "photo_analysis_v3";
     case CONSENT_TYPES.PUSH_NOTIFICATIONS:
       return "push_notifications_v1";
     default:

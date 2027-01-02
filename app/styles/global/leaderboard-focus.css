@@ -1,3 +1,26 @@
+/* ===== LEADERBOARD ===== */
+
+/* Floating flag orbs */
+
+@keyframes landing-flag-float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(8px, -12px) scale(1.1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-6px, -8px) scale(0.95);
+    opacity: 0.5;
+  }
+  75% {
+    transform: translate(10px, 6px) scale(1.05);
+    opacity: 0.8;
+  }
+}
+
 /* ===== FOCUS-VISIBLE & ACTIVE STATES ===== */
 
 /* Skip link — keyboard-first navigation (WCAG 2.4.1) */
@@ -39,7 +62,9 @@
 /* Butonlar ve tıklanabilir öğeler için active state */
 button:active,
 a:active,
-[role="button"]:active {
+[role="button"]:active,
+.landing-btn:active,
+.landing-nav-link:active {
   transform: scale(0.95);
   transition: transform 0.08s ease;
 }
@@ -50,6 +75,46 @@ textarea:active,
 select:active {
   transform: scale(0.99);
 }
+
+/* Landing kartları için focus-visible override (bileşenlerde inline class verildi) */
+
+/* Landing kartları için active state */
+
+/* Hero butonları için focus-visible */
+
+/* Hero butonları için active */
+
+/* Nav linkleri için focus-visible */
+.landing-nav-link:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 4px;
+  border-radius: 0.5rem;
+}
+
+/* Nav linkleri için active */
+.landing-nav-link:active {
+  transform: scale(0.95);
+}
+
+/* CTA butonu için focus-visible */
+
+/* CTA butonu için active */
+
+/* Footer linkleri için focus-visible */
+
+/* Footer linkleri için active */
+
+/* Waitlist form input focus-visible */
+
+/* Waitlist form input active */
+
+/* Chat preview bubble focus-visible */
+
+/* Chat preview bubble active */
+
+/* Feature panel focus-visible */
+
+/* Feature panel active */
 
 html:not([data-theme="light"]) .text-zinc-500 {
   color: var(--fg-muted);
@@ -102,7 +167,6 @@ html:not([data-theme="light"]) .text-zinc-600 {
   .chat-delivery__tick--second,
   .chat-presence-ring,
   .chat-presence-scan,
-  .slide-in,
   .animate-ping,
   .animate-pulse,
   .animate-scan-line,
@@ -111,6 +175,7 @@ html:not([data-theme="light"]) .text-zinc-600 {
   .premium-toast,
   .premium-skeleton::after,
   .route-progress span,
+  .signup-wizard-panel,
   [class*="chest-"],
   [class*="screenShake"] {
     animation: none !important;
@@ -119,14 +184,12 @@ html:not([data-theme="light"]) .text-zinc-600 {
   .motion-overlay,
   .motion-panel,
   .motion-sheet,
-  .analytics-card,
   .premium-image {
     transition-duration: 1ms !important;
   }
 
   .motion-panel,
   .motion-sheet,
-  .analytics-card,
   .premium-image {
     transform: none !important;
   }

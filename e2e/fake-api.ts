@@ -54,6 +54,7 @@ export async function fakeSignedIn(page: Page, options: { lang?: string; admin?:
       tierStartedAt: inDays(-50),
       billingCycle: "monthly",
       referralCode: "DENIZ7",
+      teamChatUnlocked: true,
       healthNotes: { allergies: "", healthConditions: "Old knee injury", dislikedFoods: "" },
       trainingSetup: {
         trainingHistory: "1_3y",
@@ -77,8 +78,6 @@ export async function fakeSignedIn(page: Page, options: { lang?: string; admin?:
       soundEffects: true,
       chatSounds: true,
       unitSystem: "metric",
-      leaderboardOptOut: false,
-      marketingEmails: false,
       primaryGoal: "lose_weight",
       goalsConfigured: true,
     },

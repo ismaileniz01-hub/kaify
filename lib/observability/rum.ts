@@ -7,7 +7,6 @@ import { z } from "zod";
  * user id, cookie or IP is stored; the path is reduced to a route shape.
  */
 
-export const RUM_SAMPLE_RATE = 0.1;
 export const RUM_MAX_BODY_BYTES = 2 * 1024;
 
 export const rumVitalSchema = z.object({

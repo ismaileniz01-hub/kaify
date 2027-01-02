@@ -44,7 +44,7 @@ describe("native OTP captcha / origin contract", () => {
     const send = source("app/api/auth/otp/send/route.ts");
     const schema = source("lib/validations/auth-otp.schema.ts");
     expect(schema).toContain("email:");
-    expect(schema).toContain('locale: z.enum(["tr", "en"])');
+    expect(schema).toContain("locale: z.enum(SUPPORTED_LOCALES)");
     expect(send).toContain("shouldSkipOtpCaptchaForNativeOrigin");
     expect(send).toContain("validateRecaptcha");
     expect(send).not.toContain("RECAPTCHA_ENTERPRISE");

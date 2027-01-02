@@ -37,6 +37,16 @@
   cursor: pointer;
 }
 
+.an-top__sub {
+  position: relative;
+}
+
+.an-top__sub::after {
+  position: absolute;
+  inset: -0.625rem -0.625rem;
+  content: "";
+}
+
 .an-top__sub span {
   overflow: hidden;
   white-space: nowrap;

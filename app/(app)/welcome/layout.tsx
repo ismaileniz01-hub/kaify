@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 /** K-130: every product page had the same document title. */
 export const metadata: Metadata = {
-  title: "Home — Kaify Ai",
+  title: "Home — Kaify AI",
 };
 
 export default function WelcomeLayout({ children }: { children: ReactNode }) {

@@ -8,8 +8,8 @@ import type { LegalDocument } from "./types";
 
 export const MEDICAL_DISCLAIMER_DOCUMENT: LegalDocument = {
   title: "Medical & Fitness Disclaimer",
-  subtitle: `Last updated: August 21, 2026 · Version ${MEDICAL_DISCLAIMER_VERSION}`,
-  intro: `This disclaimer applies to all Kaify content, coaches, plans, AI outputs, and analytics. It supplements the Terms of Service.`,
+  subtitle: `Last updated: December 29, 2026 · Version ${MEDICAL_DISCLAIMER_VERSION}`,
+  intro: `This disclaimer applies to all Kaify Ai content, coaches, plans, AI outputs, and analytics. It supplements the Terms of Service.`,
   sections: [
     {
       id: "not-medical",
@@ -17,7 +17,7 @@ export const MEDICAL_DISCLAIMER_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: `${LEGAL_ENTITY} is not a healthcare provider, physician, dietitian regulated clinical service, physiotherapist, emergency service, insurer, or medical device manufacturer. Kaify does not diagnose, treat, prescribe, cure, or prevent disease.`,
+          text: `${LEGAL_ENTITY} is not a healthcare provider, physician, dietitian, physiotherapist, emergency service, insurer, or medical device manufacturer. Kaify Ai does not diagnose, treat, prescribe, cure, or prevent disease.`,
         },
       ],
     },
@@ -37,7 +37,7 @@ export const MEDICAL_DISCLAIMER_DOCUMENT: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Stop exercising and seek appropriate help if you feel pain, dizziness, faintness, chest discomfort, unusual shortness of breath, or other concerning symptoms. For emergencies call local emergency services. Do not message Kaify coaches for emergency care.",
+          text: "Stop exercising and seek appropriate help if you feel pain, dizziness, faintness, chest discomfort, unusual shortness of breath, or other concerning symptoms. For emergencies call local emergency services. Do not message the coaches for emergency care.",
         },
       ],
     },

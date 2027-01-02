@@ -116,15 +116,6 @@ try {
 }
 
 try {
-  const lb = await req("GET", "/api/leaderboard");
-  expectStatus("GET /api/leaderboard", lb.status, 200);
-  if (Array.isArray(lb.json?.leaderboard)) pass("leaderboard shape", `${lb.json.leaderboard.length} entries`);
-  else fail("leaderboard shape", lb.status, "missing leaderboard array", "error");
-} catch (e) {
-  fail("GET /api/leaderboard", null, e.message);
-}
-
-try {
   const clb = await req("GET", "/api/country-leaderboard");
   expectStatus("GET /api/country-leaderboard", clb.status, 200);
   if (Array.isArray(clb.json?.leaderboard)) pass("country-leaderboard shape", `${clb.json.leaderboard.length} countries`);
@@ -149,7 +140,6 @@ const authRoutes = [
   ["GET", "/api/messages"],
   ["GET", "/api/market"],
   ["GET", "/api/referral"],
-  ["GET", "/api/leaderboard/global"],
   ["GET", "/api/leaderboard/country"],
   ["GET", "/api/chat/team"],
   ["GET", "/api/profile/export"],
@@ -250,17 +240,6 @@ try {
   }
 } catch (e) {
   fail("POST /api/onboarding", null, e.message);
-}
-
-try {
-  const badLb = await req("GET", "/api/leaderboard?userId=<script>");
-  if (badLb.status === 400 || badLb.status === 200) {
-    pass("GET /api/leaderboard invalid userId", `HTTP ${badLb.status}`);
-  } else {
-    fail("GET /api/leaderboard invalid userId", badLb.status, "unexpected");
-  }
-} catch (e) {
-  fail("GET /api/leaderboard invalid userId", null, e.message);
 }
 
 try {

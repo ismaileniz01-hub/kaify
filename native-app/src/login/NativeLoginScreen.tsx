@@ -524,8 +524,8 @@ function NativeLoginForm({
                 rel="noreferrer"
               >
                 {copy.termsOfService}
-              </a>{" "}
-              {copy.and}{" "}
+              </a>
+              <br />
               <a
                 href="https://kaifyai.org/privacy"
                 target="_blank"
@@ -533,6 +533,14 @@ function NativeLoginForm({
               >
                 {copy.privacy}
               </a>
+              {detectLangFromNavigator() === "tr" ? (
+                <>
+                  {" · "}
+                  <a href="https://kaifyai.org/kvkk" target="_blank" rel="noreferrer">
+                    KVKK Aydınlatma Metni
+                  </a>
+                </>
+              ) : null}
             </p>
           )}
 

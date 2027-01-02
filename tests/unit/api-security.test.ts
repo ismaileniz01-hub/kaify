@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import type { NextRequest } from "next/server";
 import {
-  checkDisposableEmail,
   getClientIP,
   hashEmail,
   isAllowedOrigin,
@@ -88,7 +87,7 @@ describe("isLikelyBot", () => {
 
 describe("isAllowedOrigin", () => {
   it("allows a whitelisted origin", () => {
-    const req = fakeRequest({ origin: "https://kaify.org" }, "POST");
+    const req = fakeRequest({ origin: "https://kaifyai.org" }, "POST");
     expect(isAllowedOrigin(req)).toBe(true);
   });
 
@@ -99,7 +98,7 @@ describe("isAllowedOrigin", () => {
   });
 
   it("accepts a whitelisted referer when origin is absent", () => {
-    const req = fakeRequest({ referer: "https://www.kaify.org/welcome" }, "POST");
+    const req = fakeRequest({ referer: "https://www.kaifyai.org/welcome" }, "POST");
     expect(isAllowedOrigin(req)).toBe(true);
   });
 
@@ -132,20 +131,6 @@ describe("isAllowedOrigin", () => {
       "POST",
     );
     expect(isAllowedOrigin(req)).toBe(false);
-  });
-});
-
-describe("checkDisposableEmail", () => {
-  it("flags a known disposable domain", () => {
-    const result = checkDisposableEmail("spammer@mailinator.com");
-    expect(result.isDisposable).toBe(true);
-    expect(result.risk).not.toBe("none");
-  });
-
-  it("allows a normal domain", () => {
-    const result = checkDisposableEmail("real.user@gmail.com");
-    expect(result.isDisposable).toBe(false);
-    expect(result.risk).toBe("none");
   });
 });
 

@@ -25,8 +25,7 @@ import { ArrivalIntro, claimArrival } from "@/components/app-ui/ArrivalIntro";
 import { applyPerfTier } from "@/lib/perf-tier";
 import { homePaintIsFromToday } from "@/lib/session/home-paint-cache";
 import { useLang, LANG_OPTIONS, hasStoredLangPreference } from "@/lib/lang-context";
-import { captureReferralFromUrl, getPendingReferral } from "@/lib/referral";
-import { InlineAlert } from "@/components/InlineAlert";
+import { captureReferralFromUrl } from "@/lib/referral";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { hapticSelection } from "@/lib/native/haptics";
 import { FirstTaskChecklist } from "@/components/welcome/FirstTaskChecklist";
@@ -38,12 +37,8 @@ import {
   syncNativeHealthSteps,
 } from "@/lib/native/health-steps";
 import { OFFLINE_RETRY_EVENT } from "@/lib/offline-retry";
+import { InlineAlert } from "@/components/InlineAlert";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
-import { hasNativeHandoffClient } from "@/lib/native/native-entry-boot";
-import {
-  looksLikeNativeWebView,
-  returnToNativeLoginShell,
-} from "@/lib/native/sign-out-native";
 
 const NotificationCenter = dynamic(
   () =>
@@ -61,7 +56,6 @@ const PendingGiftCard = dynamic(
 );
 function WelcomeContent() {
   const [goalsOpen, setGoalsOpen] = useState(false);
-  const [pendingReferral, setPendingReferral] = useState<string | null>(null);
   const [nativeHandoff, setNativeHandoff] = useState(false);
   const [todaySteps, setTodaySteps] = useState<number | null>(null);
   const { t, setLang, lang } = useLang();
@@ -70,19 +64,15 @@ function WelcomeContent() {
     home,
     gemBalance,
     streak,
-    isPreviewMode,
     profile,
     isAuthenticated,
     isLoading,
-    sessionError,
-    clearSessionError,
-    refreshSession,
     refreshHome,
     checkIn,
   } = useSession();
   const { toast } = useToast();
   const daypart = useDaypart();
-  const analytics = useHomeAnalytics(isAuthenticated);
+  const { data: analytics, failed: analyticsFailed } = useHomeAnalytics(isAuthenticated);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -94,8 +84,7 @@ function WelcomeContent() {
     if (params.get("goals") === "1") {
       setGoalsOpen(true);
     }
-    const code = captureReferralFromUrl(params);
-    setPendingReferral(code ?? getPendingReferral());
+    captureReferralFromUrl(params);
   }, []);
 
   useEffect(() => {
@@ -117,17 +106,6 @@ function WelcomeContent() {
     const match = LANG_OPTIONS.find((opt) => opt.code === profile.locale || opt.code === base);
     if (match) setLang(match.code);
   }, [isAuthenticated, profile?.locale, setLang]);
-
-  useEffect(() => {
-    if (isLoading) return;
-    if (isAuthenticated) return;
-    // Transient /api/session failures must not kick a fresh OTP handoff to login.
-    if (sessionError) return;
-    if (nativeHandoff || hasNativeHandoffClient()) return;
-    if (looksLikeNativeWebView()) {
-      void returnToNativeLoginShell();
-    }
-  }, [isLoading, isAuthenticated, nativeHandoff, sessionError]);
 
   const [homeFailed, setHomeFailed] = useState(false);
   const loadHome = useCallback(async () => {
@@ -309,28 +287,6 @@ function WelcomeContent() {
       ) : null}
       <main className={`hm-board relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto${holding ? " is-holding" : arriving ? " is-arriving" : ""}`}>
         <HomeHero greeting={greeting} quote={home?.motivation?.trim() || t("welcome.subtitle")}>
-          {isPreviewMode &&
-            !isLoading &&
-            !nativeHandoff &&
-            !hasNativeHandoffClient() && (
-            <div className="hm-intro__notice">
-              <p className="ink-meta">{t("welcome.preview_mode")}</p>
-              <Link href="/login" className="ink-button">
-                {t("welcome.sign_in_cta")}
-              </Link>
-            </div>
-          )}
-          {sessionError && !isAuthenticated && (
-            <InlineAlert
-              variant="error"
-              className="mt-3"
-              message={t("session.error")}
-              onRetry={() => {
-                clearSessionError();
-                void refreshSession();
-              }}
-            />
-          )}
           {isAuthenticated && !home && homeFailed && (
             <InlineAlert
               variant="error"
@@ -341,13 +297,6 @@ function WelcomeContent() {
                 // Home, the week card and whatever else waits for the server.
                 window.dispatchEvent(new Event(OFFLINE_RETRY_EVENT));
               }}
-            />
-          )}
-          {!isAuthenticated && pendingReferral && (
-            <InlineAlert
-              variant="info"
-              className="mt-3"
-              message={t("referral.welcome_banner", { code: pendingReferral })}
             />
           )}
         </HomeHero>
@@ -422,7 +371,7 @@ function WelcomeContent() {
           <WeekCard days={analytics.calorieHistory} todayIso={analytics.today.entryDate} />
         ) : home && !analytics ? (
           // Holds the week card's place so the cards below never jump.
-          <WeekCardPlaceholder />
+          <WeekCardPlaceholder failed={analyticsFailed} />
         ) : null}
 
         {home ? (

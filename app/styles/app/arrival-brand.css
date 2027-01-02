@@ -19,7 +19,7 @@
   justify-content: center;
   gap: 0.7em;
   direction: ltr;
-  font-family: "Google Sans Flex Variable", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
+  font-family: "Google Sans Flex Variable", "Flex Stand-in", var(--font-text, system-ui), -apple-system, "Segoe UI", sans-serif;
   font-size: 1.85rem;
   line-height: 1;
   white-space: nowrap;

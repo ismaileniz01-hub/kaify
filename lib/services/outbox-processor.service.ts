@@ -1,9 +1,5 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
-import {
-  invalidateHomeBundleCache,
-  invalidateLeaderboardRankCache,
-  invalidateUserReadCaches,
-} from "@/lib/cache/invalidate";
+import { invalidateUserReadCaches } from "@/lib/cache/invalidate";
 import { logger } from "@/lib/logger";
 import type { DomainEventType } from "@/lib/events/types";
 import {
@@ -38,11 +34,7 @@ async function handleOutboxEvent(row: OutboxRow): Promise<void> {
   switch (type) {
     case "check_in.completed": {
       if (!userId) break;
-      await Promise.all([
-        invalidateHomeBundleCache(userId),
-        invalidateLeaderboardRankCache(userId),
-        invalidateUserReadCaches(userId),
-      ]);
+      await invalidateUserReadCaches(userId);
       break;
     }
     case "market.purchased": {

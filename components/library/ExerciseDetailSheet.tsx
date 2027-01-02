@@ -11,6 +11,7 @@ import { setAlexDraft } from "@/lib/chat/alex-draft";
 import { useLang } from "@/lib/lang-context";
 import { demoOf } from "@/lib/exercise-demo";
 import { FILM_CREDITS, filmOf } from "@/lib/exercise-films";
+import { LOAD_MAX, loadToKg, weightUnit } from "@/lib/units";
 import { IS_CAMERA_ON } from "@/lib/form-coach/camera";
 import type { ExerciseGroupId } from "@/lib/exercise-library";
 import { InlineAlert } from "@/components/InlineAlert";
@@ -41,7 +42,7 @@ export function ExerciseDetailSheet({
   place,
   onClose,
 }: Props) {
-  const { t, lang } = useLang();
+  const { t, lang, unit } = useLang();
   useScrollFocusedInputIntoView();
   const router = useRouter();
   const guide = useExerciseGuide(exerciseKey);
@@ -55,7 +56,8 @@ export function ExerciseDetailSheet({
   const [error, setError] = useState<string | null>(null);
   const [sets, setSets] = useState("3");
   const [reps, setReps] = useState("8");
-  const [loadKg, setLoadKg] = useState("0");
+  /** In the unit the member reads; saved in kilograms. */
+  const [load, setLoad] = useState("0");
 
   const name = t(exerciseKey as "library.ex.home.wide_grip_pushups");
   const muscle = t(`exercise.${groupId}` as "exercise.chest");
@@ -74,7 +76,7 @@ export function ExerciseDetailSheet({
         exerciseKey,
         sets: Number(sets) || 1,
         reps: Number(reps) || 0,
-        loadKg: Number(loadKg) || 0,
+        loadKg: Math.min(500, loadToKg(Number(load) || 0, unit)),
       });
       notifyAnalyticsUpdated();
       setDone(true);
@@ -215,14 +217,14 @@ export function ExerciseDetailSheet({
             />
           </label>
           <label className="lb-field">
-            {t("workout.load_label")}
+            {unit === "imperial" ? weightUnit(unit) : t("workout.load_label")}
             <input
               type="number"
               min={0}
-              max={500}
+              max={LOAD_MAX[unit]}
               inputMode="decimal"
-              value={loadKg}
-              onChange={(event) => setLoadKg(event.target.value)}
+              value={load}
+              onChange={(event) => setLoad(event.target.value)}
               className="lb-input lb-input--figure"
             />
           </label>

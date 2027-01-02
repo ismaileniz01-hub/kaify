@@ -2,12 +2,10 @@ import { describe, expect, it } from "vitest";
 import {
   mapCheckInResult,
   mapUsageStatus,
-  mapLeaderboardEntry,
 } from "@/lib/types/domain.types";
 import type {
   CheckInResult,
   UsageStatusResult,
-  GlobalLeaderboardEntry,
 } from "@/lib/types/database.types";
 
 /**
@@ -70,28 +68,5 @@ describe("mapUsageStatus", () => {
     expect(dto.textTokens.remaining).toBe(70);
     expect(dto.mayaPhoto.used).toBe(1);
     expect(dto.leoPhoto.used).toBe(0);
-  });
-});
-
-describe("mapLeaderboardEntry", () => {
-  it("lowercases the flag code and preserves ranking data", () => {
-    const row: GlobalLeaderboardEntry = {
-      rank: 1,
-      user_id: "u1",
-      display_name: "Ada",
-      country_code: "TR",
-      avatar_url: null,
-      current_streak: 40,
-      longest_streak: 55,
-    };
-    expect(mapLeaderboardEntry(row)).toEqual({
-      rank: 1,
-      userId: "u1",
-      name: "Ada",
-      flagCode: "tr",
-      avatar: "",
-      streak: 40,
-      longestStreak: 55,
-    });
   });
 });

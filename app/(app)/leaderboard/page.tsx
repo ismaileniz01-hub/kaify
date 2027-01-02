@@ -3,14 +3,12 @@
 import type { CSSProperties } from "react";
 import { useCallback, useEffect, useState } from "react";
 import { Globe } from "lucide-react";
-import { InlineAlert } from "@/components/InlineAlert";
 import { useLang } from "@/lib/lang-context";
 import { formatNumber } from "@/lib/i18n/format";
 import { useSession } from "@/lib/session-context";
 import { apiGet } from "@/lib/api/client";
 import { errorToMessage } from "@/lib/i18n/api-error";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
-import type { UserSettingsDTO } from "@/lib/services/settings.service";
 import { getCountryName } from "@/lib/country-names";
 import type { CountryLeaderboardDTO } from "@/lib/types/domain.types";
 import { AppHeader } from "@/components/navigation/AppHeader";
@@ -128,7 +126,6 @@ export default function LeaderboardPage() {
   const [data, setData] = useState<CountryLeaderboardData | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
-  const [leaderboardHidden, setLeaderboardHidden] = useState(false);
   const [retryTick, setRetryTick] = useState(0);
 
   const bumpRetry = useCallback(() => setRetryTick((n) => n + 1), []);
@@ -170,14 +167,10 @@ export default function LeaderboardPage() {
       };
     }
 
-    Promise.all([
-      apiGet<UserSettingsDTO>("/api/settings"),
-      apiGet<{ leaderboard: CountryLeaderboardDTO[] }>("/api/leaderboard/country?limit=100"),
-    ])
-      .then(([settings, result]) => {
+    apiGet<{ leaderboard: CountryLeaderboardDTO[] }>("/api/leaderboard/country?limit=100")
+      .then((result) => {
         if (cancelled) return;
         if (!Array.isArray(result?.leaderboard)) throw new Error("leaderboard_shape");
-        setLeaderboardHidden(settings.leaderboardOptOut);
         const userCountry = profile?.countryCode?.toLowerCase() ?? null;
         const leaderboard: CountryEntry[] = result.leaderboard.map((row) => ({
           countryCode: row.countryCode,
@@ -218,12 +211,6 @@ export default function LeaderboardPage() {
       <AppHeader backHref="/welcome" backLabel={t("nav.back")} title={t("nav.leaderboard")} />
 
       <main className="lr-board flex min-h-0 flex-1 flex-col overflow-y-auto">
-        {leaderboardHidden && isAuthenticated && (
-          <InlineAlert
-            variant="info"
-            message={`${t("leaderboard.hidden_self")} — ${t("leaderboard.hidden_self.desc")}`}
-          />
-        )}
         {loading ? (
           <LoadingRows />
         ) : loadError ? (

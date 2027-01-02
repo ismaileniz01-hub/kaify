@@ -1,0 +1,120 @@
+/* Shared section primitives (landing, pricing, account). Homepage-only
+   section styles live in home-*.css, loaded by the marketing layout. */
+.landing-section {
+  padding: 3rem 0;
+  position: relative;
+}
+
+@media (min-width: 768px) {
+  .landing-section {
+    padding: 7rem 0;
+  }
+}
+
+/* CTA panel (pricing page) */
+
+/* ===== Footer ===== */
+.landing-footer {
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid var(--k-line, rgba(255, 255, 255, 0.06));
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 120%, rgba(124, 58, 237, 0.22), transparent 70%),
+    #04020a;
+}
+
+.landing-footer-top {
+  display: grid;
+  gap: 2.5rem;
+  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) 2rem;
+}
+
+@media (min-width: 900px) {
+  .landing-footer-top {
+    grid-template-columns: minmax(16rem, 1fr) 2fr;
+    align-items: start;
+  }
+}
+
+.landing-footer-intro p {
+  margin-top: 1rem;
+  max-width: 30ch;
+  color: var(--k-dim, #8f87ad);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.landing-footer-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .landing-footer-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.landing-footer-nav a,
+.landing-footer-nav button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--k-mist, #b9b2d4);
+  font: inherit;
+  font-size: 0.92rem;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.landing-footer-nav a:hover,
+.landing-footer-nav button:hover {
+  color: #fff;
+}
+
+.landing-footer-nav a:focus-visible,
+.landing-footer-nav button:focus-visible {
+  outline: 2px solid var(--k-kai, #b48cff);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* The wordmark sits half below the fold of the page, like a horizon. */
+.landing-footer-word {
+  display: block;
+  margin: 0 auto -0.2em;
+  padding-inline: var(--gutter, 1rem);
+  font-family: var(--font-display-stack, inherit);
+  font-size: clamp(4.5rem, 2rem + 17vw, 17rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 0.8;
+  text-align: center;
+  color: transparent;
+  user-select: none;
+}
+
+/* Each letter carries its own gradient, so it can hop on its own. */
+.landing-footer-letter {
+  display: inline-block;
+  background: linear-gradient(180deg, rgba(196, 166, 255, 0.55) 0%, rgba(124, 58, 237, 0.08) 75%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.landing-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-block: 1.25rem 1.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  color: var(--k-dim, #8f87ad);
+  font-size: 0.8rem;
+}

@@ -683,5 +683,1661 @@
    "cue": "Odaberi manju težinu."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Klekni na prostirku i stavi dlanove malo šire od ramena, prsti prema naprijed.",
+    "Pomiči ruke naprijed dok glava, leđa, kukovi i koljena ne budu u jednoj liniji.",
+    "Stegni stomak i stražnjicu. Kukovi su ispruženi, ne guraju se unazad."
+   ],
+   "steps": [
+    "Savij laktove i spusti prsa između ruku, nadlaktice oko 45-60 stepeni od tijela.",
+    "Stani kad su prsa nekoliko centimetara od poda.",
+    "Odgurni pod i podigni prsa i kukove zajedno."
+   ],
+   "good": "Prsa dolaze vrlo blizu poda, a ruke se na vrhu ispruže.",
+   "safety": "Osloni se na mekani dio odmah iznad čašica koljena, ne na same čašice.",
+   "easier": "Radi vježbu stojeći, s rukama na zidu ili kuhinjskoj ploči.",
+   "harder": "Spuštaj se 3-4 sekunde ili počni s nekoliko običnih sklekova."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Stavi dlanove malo šire od ramena, prsti prema naprijed.",
+    "Drži stopala zajedno ili u širini kukova, na prstima.",
+    "Stegni stomak i stražnjicu tako da glava, leđa, kukovi i pete budu u jednoj liniji."
+   ],
+   "steps": [
+    "Savij laktove i spusti prsa između ruku, nadlaktice oko 45-60 stepeni od tijela.",
+    "Stani kad su prsa nekoliko centimetara od poda.",
+    "Odgurni pod i podigni se u jednom komadu, bez naglog zaključavanja laktova."
+   ],
+   "good": "Prsa dolaze vrlo blizu poda, a ruke se na vrhu ispruže.",
+   "safety": "Laktovi okrenuti ravno u stranu više opterećuju ramena.",
+   "easier": "Stavi ruke na klupu ili radi vježbu na koljenima.",
+   "harder": "Spuštaj se sporije ili podigni stopala."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Stavi dlanove otprilike jednu šaku šire od ramena, prsti prema naprijed.",
+    "Drži stopala zajedno ili u širini kukova, na prstima.",
+    "Stegni stomak i stražnjicu tako da glava, leđa, kukovi i pete budu u jednoj liniji."
+   ],
+   "steps": [
+    "Savij laktove i spusti prsa između ruku, nadlaktice oko 45-60 stepeni od tijela.",
+    "Stani kad su prsa nekoliko centimetara od poda.",
+    "Odgurni pod i podigni se u jednom komadu, bez naglog zaključavanja laktova."
+   ],
+   "good": "Prsa dolaze vrlo blizu poda, a ruke se na vrhu ispruže.",
+   "safety": "Laktovi okrenuti ravno u stranu više opterećuju ramena.",
+   "easier": "Stavi ruke na klupu ili radi vježbu na koljenima.",
+   "harder": "Spuštaj se sporije ili podigni stopala."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Stavi dlanove ispod sredine prsa tako da se palčevi i kažiprsti dodiruju.",
+    "Drži tijelo ravno od glave do peta.",
+    "Ako te bole zglobovi šake, razmakni ruke nekoliko centimetara."
+   ],
+   "steps": [
+    "Spuštaj se s laktovima uz tijelo, okrenutima unazad.",
+    "Stani kad su prsa blizu ruku.",
+    "Odgurni pod i ispruži ruke."
+   ],
+   "good": "Prsa dolaze blizu ruku, a ruke se na vrhu ispruže.",
+   "safety": "Ako te bole zglobovi šake ili laktovi, prijeđi na sklek s dlanovima ispod ramena.",
+   "easier": "Radi vježbu na koljenima ili s rukama na klupi.",
+   "harder": "Zadrži donji položaj 1-2 sekunde."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Stavi stopala na stabilnu površinu koja ne može kliznuti, za početak visoku 20-40 cm.",
+    "Stavi dlanove malo šire od ramena.",
+    "Stegni stomak i stražnjicu i drži vrat dugim."
+   ],
+   "steps": [
+    "Spuštaj se s nadlakticama oko 45 stepeni od tijela.",
+    "Stani kad su prsa blizu poda. Prsa idu prva, ne lice.",
+    "Drži tijelo ravno i odgurni se gore."
+   ],
+   "good": "Dolje su prsa blizu poda, a gore su ruke ispružene.",
+   "safety": "Što su stopala više, ramena su više opterećena. Prestani ako osjetiš vrtoglavicu.",
+   "easier": "Radi sklekove na ravnom podu.",
+   "harder": "Podigni stopala više ili stavi napunjen ranac na leđa."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Stavi dlanove otprilike dvostruko šire od ramena.",
+    "Okreni prste malo prema vani.",
+    "Počni sa široko razmaknutim stopalima i približavaj ih kako ti ravnoteža postaje bolja."
+   ],
+   "steps": [
+    "Prebaci težinu iznad jedne ruke i savij taj lakat da se spustiš.",
+    "Drugu ruku drži ispruženom; ona samo podupire.",
+    "Odgurni se nazad u sredinu, zatim promijeni stranu."
+   ],
+   "good": "Prsa dolaze blizu ruke koja radi, dok druga ruka ostaje ispružena.",
+   "safety": "Drži nadlakticu ruke koja radi manje od 80 stepeni od tijela da zaštitiš rame.",
+   "easier": "Prvo savladaj široke sklekove ili stavi ruke na klupu.",
+   "harder": "Podupri se samo vrhovima prstiju ispružene ruke."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lezi na leđa, savij koljena i stavi stopala ravno na pod.",
+    "Dovedi bučice uz prsa uz pomoć bedara.",
+    "Povuci lopatice unazad i dolje."
+   ],
+   "steps": [
+    "Potisni bučice iznad prsa.",
+    "Spusti ih s nadlakticama oko 45 stepeni od tijela.",
+    "Neka stražnja strana nadlaktica lagano dodirne pod, stani pola sekunde i ponovo potisni."
+   ],
+   "good": "Dolje nadlaktice dodiruju pod, a gore su ruke ispružene.",
+   "safety": "Ne udaraj laktovima o pod. Nakon serije dovedi bučice na prsa i okreni se na bok da ustaneš.",
+   "easier": "Uzmi manju težinu ili potiskuj jednom po jednom rukom.",
+   "harder": "Stani 2 sekunde dolje."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Iz položaja za sklek hodaj stopalima prema rukama i podigni kukove što više možeš.",
+    "Stavi dlanove malo šire od ramena.",
+    "Prebaci težinu na ruke. Malo savij koljena ako osjećaš zatezanje na stražnjoj strani nogu."
+   ],
+   "steps": [
+    "Savij laktove i spusti glavu prema tački malo ispred ruku.",
+    "Stani kad je glava blizu poda.",
+    "Odgurni pod i vrati kukove gore."
+   ],
+   "good": "Glava je nekoliko centimetara od poda, a kukovi su cijelo vrijeme visoko.",
+   "safety": "Ne oslanjaj težinu na vrat. Izbjegavaj položaje s glavom prema dolje ako imaš glaukom ili nekontroliran visoki pritisak.",
+   "easier": "Stavi ruke na klupu ili odmakni stopala.",
+   "harder": "Stavi stopala na stolicu."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lezi na stomak s tabanima uz zid.",
+    "Stavi dlanove pored ramena.",
+    "Ostavi slobodan prostor ispred sebe i s obje strane."
+   ],
+   "steps": [
+    "Odgurni se u položaj za sklek, zatim stavi jedno stopalo na zid.",
+    "Radi male korake: stopala idu gore, a ruke se kreću prema zidu.",
+    "Stani tamo gdje još možeš držati leđa ravno, zatim se spusti istim malim koracima."
+   ],
+   "good": "Najviša tačka koju možeš dosegnuti bez gubitka kontrole.",
+   "safety": "Ovo je vježba s glavom prema dolje. Ne radi je ako imaš nekontroliran pritisak, glaukom, vrtoglavicu ili bol u ramenu.",
+   "easier": "Stani kad je tijelo pod uglom od 45 stepeni.",
+   "harder": "Približi se dok prsa ne budu 5-10 cm od zida i zadrži."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Stavi podlaktice na pod, laktovi u širini ramena.",
+    "Podigni kukove tako da tijelo tvori obrnuto slovo V.",
+    "Opusti vrat."
+   ],
+   "steps": [
+    "Pomiči tijelo naprijed dok ramena ne prijeđu laktove.",
+    "Stani kad je brada blizu ruku.",
+    "Pritisni podlaktice u pod i vrati kukove unazad i gore."
+   ],
+   "good": "Naprijed ramena prelaze laktove, a pozadi je tijelo dugo.",
+   "safety": "Ako te bole ramena, idi manje naprijed.",
+   "easier": "Radi kratke pomake naprijed i nazad u planku na podlakticama.",
+   "harder": "Približi stopala rukama."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stoj uspravno s malo savijenim koljenima.",
+    "Drži bučice uz bedra, laktovi malo savijeni.",
+    "Stegni stomak i drži ramena dalje od ušiju."
+   ],
+   "steps": [
+    "Podigni ruke u stranu, ali oko 30 stepeni ispred tijela.",
+    "Vodi pokret laktovima; šake ostaju u istoj visini ili malo niže.",
+    "Stani u visini ramena i polako spusti."
+   ],
+   "good": "Gore su ruke približno vodoravne.",
+   "safety": "Gore ne okreći palčeve prema podu. Ako boli, stani niže.",
+   "easier": "Radi jednom rukom, a drugom se pridržavaj za nešto.",
+   "harder": "Stani 1 sekundu gore."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stoj uspravno sa stopalima u širini kukova.",
+    "Drži bučice ispred bedara.",
+    "Stegni stomak i malo savij laktove."
+   ],
+   "steps": [
+    "Podigni jednu ruku naprijed kao da posežeš za zidom ispred sebe.",
+    "Kratko stani u visini ramena.",
+    "Polako spusti, zatim promijeni ruku."
+   ],
+   "good": "Gore je ruka vodoravna.",
+   "safety": "Ako osjetiš štipanje u ramenu, okreni dlan prema unutra i stani niže.",
+   "easier": "Malo više savij lakat ili uzmi manju težinu.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "home.superman": {
+   "setup": [
+    "Lezi na stomak s rukama ispruženima naprijed, dlanovi okrenuti jedan prema drugom.",
+    "Drži čelo blizu poda i vrat dugim.",
+    "Lagano stegni stomak."
+   ],
+   "steps": [
+    "Podigni ruke i noge nekoliko centimetara istovremeno.",
+    "Stisni stražnjicu i zadrži 1-3 sekunde.",
+    "Polako spusti."
+   ],
+   "good": "Gornji dio prsa i bedra malo se odvajaju od poda. Visina nije cilj.",
+   "safety": "Prestani ako se bol u leđima pojača. Ne leži na stomaku tokom trudnoće.",
+   "easier": "Drži ruke uz tijelo ili podigni jednu ruku i suprotnu nogu.",
+   "harder": "Prvo drži ruke u stranu, a zatim ispružene naprijed."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lezi na stomak s čelom blizu poda.",
+    "Ispruži ruke naprijed.",
+    "Nježno povuci lopatice unazad i dolje."
+   ],
+   "steps": [
+    "Podigni šake nekoliko centimetara od poda.",
+    "Drži ruke ispruženima i opiši širok luk dok šake ne dođu do kukova.",
+    "Vrati se istim putem bez dodirivanja poda."
+   ],
+   "good": "Šake su na jednom kraju ispred glave, a na drugom uz kukove.",
+   "safety": "Ako rame zapinje, smanji luk.",
+   "easier": "Osloni čelo na peškir i dodirni pod nakon svakog poluluka.",
+   "harder": "Drži malu bocu vode u svakoj ruci."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Provjeri da li je okvir vrata čvrst i suh.",
+    "Uhvati obje strane okvira u visini prsa i stavi stopala blizu njega.",
+    "Nagni se unazad dok ruke ne budu ispružene, tijelo u jednoj liniji."
+   ],
+   "steps": [
+    "Prvo spoji lopatice.",
+    "Povuci laktove unazad i dovedi prsa do okvira.",
+    "Stani jednu sekundu, zatim se polako nagni unazad dok ruke ne budu ispružene."
+   ],
+   "good": "Prsa dolaze blizu okvira; pozadi su ruke ispružene.",
+   "safety": "Ne koristi labav okvir, staklena vrata ni klizav pod.",
+   "easier": "Stoj uspravnije.",
+   "harder": "Pomakni stopala naprijed ili povlači jednom rukom."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Postavi šipku u visinu struka i provjeri da se ne može pomaknuti.",
+    "Lezi ispod nje i uhvati je malo šire od ramena.",
+    "Stavi pete na pod, stisni stražnjicu i izravnaj tijelo."
+   ],
+   "steps": [
+    "Počni povlačenjem lopatica unazad.",
+    "Povuci donji dio prsa prema šipki, nadlaktice oko 45 stepeni od tijela.",
+    "Kratko stani gore, zatim se spusti dok ruke ne budu ispružene."
+   ],
+   "good": "Prsa dodiruju šipku ili joj dolaze vrlo blizu.",
+   "safety": "Ako kod kuće koristiš sto, pazi da se ne može prevrnuti.",
+   "easier": "Postavi šipku više ili savij koljena.",
+   "harder": "Stavi stopala na klupu."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lezi na stomak s rukama ispruženima naprijed.",
+    "Malo uvuci stomak.",
+    "Drži čelo blizu poda."
+   ],
+   "steps": [
+    "Podigni prsa nekoliko centimetara.",
+    "Zamahni rukama u stranu i dolje do kukova.",
+    "Savij laktove, drži šake uz tijelo i ponovo ih ispruži naprijed."
+   ],
+   "good": "Naprijed su ruke potpuno ispružene, a pozadi dosežu kukove.",
+   "safety": "Ako te bole ramena ili leđa, ostavi prsa na podu.",
+   "easier": "Pomiči jednu po jednu ruku.",
+   "harder": "Zadrži svaki krajnji položaj 2 sekunde."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Stavi stopala otprilike u širinu ramena, prsti malo okrenuti prema vani.",
+    "Ispruži ruke ispred sebe radi ravnoteže.",
+    "Stegni stomak i gledaj naprijed."
+   ],
+   "steps": [
+    "Savij kukove i koljena zajedno i sjedni između stopala. Koljena prate smjer prstiju.",
+    "Spuštaj se dok pete ostaju na podu, a leđa ravna.",
+    "Odgurni pod cijelim stopalom. Prsa i kukovi podižu se zajedno."
+   ],
+   "good": "Bedra su gotovo vodoravna ili onoliko nisko koliko možeš bez podizanja peta i zaobljavanja donjeg dijela leđa.",
+   "safety": "Ako te bole koljena, idi manje duboko i kreći se sporije.",
+   "easier": "Sjedni na stolicu i ponovo ustani.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Nasloni leđa na zid, stopala oko pola metra ispred njega.",
+    "Stavi stopala u širinu kukova.",
+    "Drži leđa i glavu na zidu."
+   ],
+   "steps": [
+    "Klizni niz zid.",
+    "Stani kad su koljena pod oko 90 stepeni, tačno iznad gležnjeva.",
+    "Drži pete na podu, a ruke dalje od bedara, i zadrži."
+   ],
+   "good": "Bedra su vodoravna. Počni s 20-30 sekundi.",
+   "safety": "Zadržavanje daha povećava pritisak, zato nastavi disati. Ako te bole koljena, ostani više.",
+   "easier": "Zadrži viši položaj, koljena pod 110-120 stepeni.",
+   "harder": "Zadrži duže ili stavi teg na bedra."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stoj sa stopalima između širine kukova i ramena.",
+    "Nosi patike i vježbaj na podu koji nije klizav.",
+    "Drži prsa podignuta, a stomak stegnut."
+   ],
+   "steps": [
+    "Gurni kukove unazad i spusti se u polučučanj ili malo dublje.",
+    "Skoči ispružanjem kukova, koljena i gležnjeva zajedno.",
+    "Doskoči meko na sredinu stopala, savij koljena i gurni kukove unazad da ublažiš doskok."
+   ],
+   "good": "Svaki je doskok tih i u ravnoteži, oba stopala dodiruju pod zajedno.",
+   "safety": "Završi seriju kad doskoci postanu lošiji. Kod boli u koljenu ili gležnju ili u trudnoći radi čučanj bez skoka.",
+   "easier": "Brzo se podigni bez skoka.",
+   "harder": "Skači više, ali samo dok su doskoci uredni."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stoj sa stopalima u širini kukova.",
+    "Drži prsa podignuta, a kukove okrenute naprijed.",
+    "Lagano se pridržavaj za nešto ako ti treba."
+   ],
+   "steps": [
+    "Zakorači jednom nogom unazad i malo ukršteno iza sebe, bez okretanja kukova.",
+    "Zadrži većinu težine na prednjem stopalu i spusti se ravno dolje.",
+    "Odgurni se prednjom petom da se vratiš."
+   ],
+   "good": "Prednje je bedro gotovo vodoravno, a stražnje koljeno blizu poda.",
+   "safety": "Ako te boli koljeno ili kuk, običan iskorak unazad bolji je izbor.",
+   "easier": "Manje ukrštaj nogu i manje se spuštaj.",
+   "harder": "Drži bučice."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stoj sa stopalima u širini kukova, prsti prema naprijed.",
+    "Drži prsa podignuta.",
+    "Ostavi dovoljno mjesta sa strane."
+   ],
+   "steps": [
+    "Napravi širok korak u jednu stranu.",
+    "Gurni kukove unazad i savij to koljeno, a druga noga ostaje ispružena.",
+    "Odgurni se tim stopalom i vrati se u sredinu."
+   ],
+   "good": "Potkoljenica noge koja radi gotovo je okomita, a obje su pete na podu.",
+   "safety": "Ako osjetiš zatezanje s unutrašnje strane bedra, napravi manji korak.",
+   "easier": "Manje se spuštaj ili se pridržavaj za oslonac.",
+   "harder": "Drži teg ispred prsa."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lezi na leđa sa savijenim koljenima.",
+    "Stavi stopala u širinu kukova, pete blizu stražnjice.",
+    "Lagano stegni stomak i približi donji dio leđa podu."
+   ],
+   "steps": [
+    "Odgurni se petama i podigni kukove.",
+    "Stani kad ramena, kukovi i koljena čine jednu liniju.",
+    "Stisni stražnjicu 1-2 sekunde i polako spusti."
+   ],
+   "good": "Ramena, kukovi i koljena su u jednoj liniji. Ako ideš više, samo opterećuješ donji dio leđa.",
+   "safety": "Ako te uhvati grč u stražnjoj strani bedara, približi pete malo stražnjici.",
+   "easier": "Skrati pokret.",
+   "harder": "Radi jednom nogom ili stavi teg na kukove."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Sjedni na rub čvrste klupe koja ne može kliznuti, ruke uz kukove.",
+    "Savij koljena, stavi stopala ravno na pod i pomakni kukove tik ispred klupe.",
+    "Drži ramena dalje od ušiju."
+   ],
+   "steps": [
+    "Savijaj laktove unazad i spuštaj leđa blizu klupe.",
+    "Stani najviše na 90 stepeni u laktu, prije nego što osjetiš istezanje u ramenima.",
+    "Pritisni rukama prema dolje i ispruži ruke."
+   ],
+   "good": "Laktovi se savijaju najviše do 90 stepeni. Osjećaj istezanja u ramenu je granica.",
+   "safety": "Ova vježba dovodi rame do kraja opsega pokreta. Ne radi je ako te boli rame ili ti je ikad bilo iščašeno; dijamantni sklekovi su sigurniji izbor.",
+   "easier": "Radi dijamantne sklekove na koljenima.",
+   "harder": "Ne idi dublje. Prijeđi na dijamantne sklekove ili propadanja na paralelnim šipkama."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Prisloni stolicu uz zid da ne može kliznuti.",
+    "Stavi dlanove na rub sjedišta u širini ramena.",
+    "Odmakni stopala unazad i izravnaj tijelo."
+   ],
+   "steps": [
+    "Spuštaj se s laktovima uz tijelo.",
+    "Stani kad su prsa blizu stolice.",
+    "Odgurni se i ispruži ruke."
+   ],
+   "good": "Prsa su vrlo blizu sjedišta.",
+   "safety": "Ne koristi stolicu koja ima točkiće, sklapa se ili je vrlo lagana.",
+   "easier": "Koristi višu površinu, na primjer kuhinjsku ploču ili zid.",
+   "harder": "Koristi nižu površinu ili pod."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stoj uspravno i drži bučice uz tijelo.",
+    "Drži laktove uz tijelo.",
+    "Drži zglobove šake ravno, a stomak stegnut."
+   ],
+   "steps": [
+    "Drži laktove mirno i savij ruke s bučicama gore, okrećući dlanove prema gore.",
+    "Kratko stisni kad su podlaktice gotovo okomite.",
+    "Polako spuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Dolje su ruke ispružene, a gore su bučice ispred ramena.",
+   "safety": "Ako te bole zglobovi šake, drži dlanove okrenute jedan prema drugom.",
+   "easier": "Radi vježbu sjedeći ili jednom po jednom rukom.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stoj uspravno s dlanovima okrenutima prema tijelu.",
+    "Drži laktove uz tijelo.",
+    "Drži ramena dolje i unazad."
+   ],
+   "steps": [
+    "Podigni bučice ispred ramena bez okretanja dlanova.",
+    "Kratko stani.",
+    "Polako spuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Dolje su ruke ispružene, a gore su bučice ispred ramena.",
+   "easier": "Radi jednom po jednom rukom.",
+   "harder": "Stani 1 sekundu gore."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lezi na leđa i pritisni donji dio leđa o pod.",
+    "Podigni koljena na 90 stepeni.",
+    "Stavi vrhove prstiju uz glavu, bez povlačenja glave."
+   ],
+   "steps": [
+    "Privuci jedno koljeno prema prsima dok se druga noga ispruža.",
+    "Okreni gornji dio tijela i dovedi suprotno rame prema koljenu.",
+    "Stani 1 sekundu i polako promijeni stranu."
+   ],
+   "good": "Lopatica se odvaja od poda, a druga je noga ispružena.",
+   "safety": "Ako se donji dio leđa odvaja od poda, ispruži nogu više.",
+   "easier": "Između ponavljanja dodirni pod prstima stopala.",
+   "harder": "Ispruži nogu bliže podu."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lezi na leđa s rukama uz tijelo.",
+    "Pritisni donji dio leđa o pod.",
+    "Drži noge zajedno i malo savij koljena."
+   ],
+   "steps": [
+    "Podigni noge dok ne budu okrenute ravno gore.",
+    "Polako ih spuštaj dok donji dio leđa ostaje na podu.",
+    "Stani prije nego što se donji dio leđa počne odvajati, zatim ponovo podigni noge."
+   ],
+   "good": "Najniža tačka je tik prije nego što se donji dio leđa odvoji. Noge ne moraju dodirnuti pod.",
+   "safety": "Ako te bole leđa, radi vježbu sa savijenim koljenima.",
+   "easier": "Savij koljena na 90 stepeni ili radi jednom po jednom nogom.",
+   "harder": "Spusti niže i stani 1 sekundu dolje."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lezi na leđa i pritisni donji dio leđa o pod.",
+    "Stavi ruke uz tijelo.",
+    "Podigni obje noge 15-30 cm od poda."
+   ],
+   "steps": [
+    "Drži noge ispruženima i radi male udarce, jednom pa drugom nogom.",
+    "Drži donji dio leđa na podu tokom svakog udarca.",
+    "Kad se počne odvajati, podigni noge više ili završi seriju."
+   ],
+   "good": "Radi na vrijeme ili određeni broj udaraca. Serija završava kad se donji dio leđa odvoji.",
+   "safety": "Ako te bole leđa, drži noge više.",
+   "easier": "Savij koljena ili podigni noge na 45 stepeni.",
+   "harder": "Drži noge bliže podu."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Zauzmi položaj za sklek s ramenima iznad zglobova šake.",
+    "Stegni stomak i drži kukove u visini ramena.",
+    "Odguruj pod rukama."
+   ],
+   "steps": [
+    "Privuci jedno koljeno prema prsima.",
+    "Zamijeni noge i privuci drugo koljeno.",
+    "Ubrzaj samo dok kukovi miruju."
+   ],
+   "good": "Koljeno dolazi ispod prsa, a kukovi ostaju na istoj visini.",
+   "safety": "Ako te bole zglobovi šake, stavi ruke na klupu.",
+   "easier": "Koračaj polako ili podigni ruke na povišenje.",
+   "harder": "Privuci koljeno prema suprotnom laktu."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Zauzmi položaj za sklek ili plank na podlakticama.",
+    "Drži ramena iznad šaka ili laktova.",
+    "Spoji stopala i stegni stomak i stražnjicu."
+   ],
+   "steps": [
+    "Skokom raširi stopala, malo šire od ramena.",
+    "Mekim skokom ih ponovo spoji.",
+    "Drži kukove i ramena mirno."
+   ],
+   "good": "Stopala se šire i spajaju dok kukovi miruju.",
+   "safety": "Da izbjegneš udarce pri skakanju, iskorači jednim po jednim stopalom.",
+   "easier": "Koračaj van i unutra umjesto skakanja.",
+   "harder": "Radi vježbu u planku na podlakticama."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lezi na klupu s očima ispod šipke i stopalima čvrsto na podu.",
+    "Uhvati šipku malo šire od ramena, palčevi oko nje. Dolje podlaktice trebaju biti okomite.",
+    "Povuci lopatice unazad i dolje i drži kukove na klupi."
+   ],
+   "steps": [
+    "Skini šipku sa stalka i drži je iznad ramena.",
+    "Spusti je na donji dio prsa, nadlaktice oko 45-70 stepeni od tijela.",
+    "Lagano dodirni prsa i potisni gore i malo unazad, bez odbijanja."
+   ],
+   "good": "Šipka lagano dodiruje prsa, a gore su ruke ispružene.",
+   "safety": "Postavi sigurnosne šipke u visinu prsa ili vježbaj s partnerom. Ako te bole ramena, uzmi uži hvat.",
+   "easier": "Koristi bučice ili spravu za potisak s prsa.",
+   "harder": "Stani 1 sekundu na prsima."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Sjedni na kraj ravne klupe s bučicama na koljenima.",
+    "Lezi unazad i koljenima pomozi podići bučice.",
+    "Povuci lopatice unazad i dolje i drži kukove na klupi."
+   ],
+   "steps": [
+    "Potisni bučice iznad prsa.",
+    "Spusti ih uz prsa, nadlaktice oko 45 stepeni od tijela, a podlaktice okomite.",
+    "Stani kad osjetiš istezanje u prsima, zatim potisni."
+   ],
+   "good": "Dolje su bučice u visini prsa, a gore su ruke ispružene.",
+   "safety": "Nakon serije dovedi bučice na koljena i sjedni. Ne ispuštaj ih u stranu.",
+   "easier": "Uzmi manju težinu ili radi jednom po jednom rukom.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Namjesti klupu na 30-45 stepeni.",
+    "Uhvati šipku malo šire od ramena i pritisni lopatice o klupu.",
+    "Drži stopala na podu, a kukove na klupi."
+   ],
+   "steps": [
+    "Dovedi šipku iznad gornjeg dijela prsa.",
+    "Spusti je tik ispod ključnih kostiju, podlaktice okomite.",
+    "Potisni je gore istom putanjom."
+   ],
+   "good": "Šipka dodiruje gornji dio prsa ili dolazi vrlo blizu.",
+   "safety": "Koristi sigurnosne šipke ili vježbaj s partnerom.",
+   "easier": "Koristi bučice ili manji nagib klupe.",
+   "harder": "Stani 1 sekundu dolje."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Namjesti klupu na 30-45 stepeni.",
+    "Osloni bučice na koljena i pomozi im koljenima gore dok se naginješ unazad.",
+    "Povuci lopatice unazad i dolje."
+   ],
+   "steps": [
+    "Potisni bučice iznad gornjeg dijela prsa.",
+    "Spusti ih uz prsa, nadlaktice oko 45 stepeni od tijela, a podlaktice okomite.",
+    "Stani kad osjetiš istezanje u prsima, zatim potisni."
+   ],
+   "good": "Bučice su u visini gornjeg dijela prsa i tamo osjećaš istezanje.",
+   "safety": "Nakon serije dovedi bučice na koljena i sjedni. Ne ispuštaj ih u stranu.",
+   "easier": "Uzmi manju težinu ili radi jednom po jednom rukom.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Čvrsto učvrsti noge ispod jastučića.",
+    "Uhvati šipku malo šire od ramena i povuci lopatice unazad.",
+    "Skini šipku sa stalka uz pomoć partnera."
+   ],
+   "steps": [
+    "Kontrolirano spusti šipku na donji dio prsa.",
+    "Stani kad lagano dodirne prsa.",
+    "Potisni je gore dok ne bude iznad ramena."
+   ],
+   "good": "Šipka dodiruje donji dio prsa.",
+   "safety": "Ako ti šipka pobjegne, kotrlja se prema vratu, zato ovo nikad ne radi bez partnera. Izbjegavaj položaje s glavom prema dolje kod visokog pritiska ili glaukoma.",
+   "easier": "Koristi bučice ili spravu za potisak s prsa.",
+   "harder": "Spuštaj šipku 3-4 sekunde."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lezi na leđa, stopala na podu, lopatice pritisnute o klupu.",
+    "Drži lagane bučice iznad prsa, dlanovi okrenuti jedan prema drugom.",
+    "Malo savij laktove i zadrži taj ugao."
+   ],
+   "steps": [
+    "Otvori ruke u stranu u širokom luku.",
+    "Stani kad su šake u visini prsa.",
+    "Vrati ih istim lukom, kao da grliš drvo."
+   ],
+   "good": "Dolje su šake u visini prsa ili ramena. Ne idi niže.",
+   "safety": "Ovdje nikad ne koristi veliku težinu. Ako osjetiš oštro istezanje u ramenu, skrati pokret.",
+   "easier": "Koristi pec deck spravu ili sajle.",
+   "harder": "Stani 1 sekundu dolje."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Postavi koturače u visinu ramena ili malo više.",
+    "Zakorači naprijed, jedno stopalo ispred, i malo se nagni naprijed.",
+    "Drži prsa podignuta, a laktove malo savijene."
+   ],
+   "steps": [
+    "Spoji šake ispred sebe u širokom luku.",
+    "Stisni prsa 1 sekundu.",
+    "Polako otvaraj dok ruke ne budu u visini ramena."
+   ],
+   "good": "Naprijed se šake susreću; pozadi su ruke u visini ramena.",
+   "safety": "Ako te sajle vuku unazad, težina je prevelika.",
+   "easier": "Uzmi manju težinu ili sjedni.",
+   "harder": "Zadrži 2 sekunde naprijed."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Postavi koturače visoko za donji dio prsa, u visinu ramena za srednji dio ili nisko za gornji dio.",
+    "Stani u sredinu, zakorači naprijed i malo se nagni naprijed iz kukova.",
+    "Drži ramena dolje, a laktove malo savijene."
+   ],
+   "steps": [
+    "Spoji šake ispred tijela.",
+    "Ako ti je ugodno, malo ukrsti zglobove šake i stisni prsa.",
+    "Polako otvaraj dok ruke ne budu u ravnini tijela."
+   ],
+   "good": "Šake se susreću ili malo ukrštaju naprijed.",
+   "safety": "Ako te boli prednja strana ramena, ne ukrštaj ruke.",
+   "easier": "Radi jednom po jednom rukom.",
+   "harder": "Zadrži ukršteni položaj 2 sekunde."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Namjesti sjedište tako da ručke budu u visini sredine prsa.",
+    "Pritisni leđa i lopatice o naslon i stavi stopala na pod.",
+    "Drži zglobove šake u liniji s podlakticama."
+   ],
+   "steps": [
+    "Guraj ručke naprijed.",
+    "Kratko stani kad su ruke ispružene, bez naglog zaključavanja laktova.",
+    "Polako se vraćaj dok ne osjetiš istezanje u prsima. Ne dopusti da tegovi udare."
+   ],
+   "good": "Pozadi su ručke blizu prsa; naprijed su ruke ispružene.",
+   "safety": "Ako ručke kreću daleko iza prsa, pomakni početni položaj naprijed.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Guraj jednom rukom ili se vraćaj 4 sekunde."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Namjesti sjedište tako da šake budu između visine prsa i ramena.",
+    "Pritisni leđa o naslon.",
+    "Malo savij laktove i zadrži taj ugao."
+   ],
+   "steps": [
+    "Spoji ručice sprave ispred sebe.",
+    "Stisni prsa 1 sekundu.",
+    "Polako otvaraj dok ne osjetiš ugodno istezanje u prsima."
+   ],
+   "good": "Ručke se susreću naprijed; pozadi ruke idu samo malo iza tijela.",
+   "safety": "Odaberi početni položaj koji ne gura ramena unazad.",
+   "easier": "Otvaraj manje.",
+   "harder": "Zadrži 2 sekunde naprijed."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stoj sa stopalima u širini kukova, šipka iznad sredine stopala.",
+    "Savij se u kukovima i uhvati šipku tik izvan nogu.",
+    "Dodirni šipku potkoljenicama, podigni prsa i izravnaj leđa. Ramena su malo ispred šipke."
+   ],
+   "steps": [
+    "Duboko udahni, stegni stomak i zategni ruke na šipki.",
+    "Odgurni pod stopalima. Prsa i kukovi podižu se zajedno, a šipka ostaje blizu nogu.",
+    "Završi u uspravnom stavu, zatim gurni kukove unazad i spusti šipku istim putem."
+   ],
+   "good": "Gore stojiš uspravno s ispruženim kukovima i koljenima, bez naginjanja unazad.",
+   "safety": "Završi seriju ako se leđa počnu zaobljavati. Kod hernije diska ili trenutne boli u leđima prvo se obrati stručnjaku. Hvat s jednim dlanom gore i jednim dolje može opteretiti tetivu bicepsa ruke s dlanom gore.",
+   "easier": "Stavi šipku na blokove ili koristi trap bar.",
+   "harder": "Povećavaj težinu u malim koracima."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Uhvati šipku malo šire od ramena, dlanovi okrenuti od tebe.",
+    "Visi s ispruženim rukama i stegni stomak.",
+    "Prvo povuci ramena dolje, dalje od ušiju."
+   ],
+   "steps": [
+    "Povuci laktove dolje prema rebrima da se podigneš.",
+    "Kratko stani kad brada dosegne šipku.",
+    "Spuštaj se 2-3 sekunde dok ruke ne budu ispružene."
+   ],
+   "good": "Gore je brada u visini šipke, a dolje su ruke ispružene.",
+   "safety": "Ne skači sa šipke; koristi stepenicu.",
+   "easier": "Koristi elastičnu traku, spravu s pomoći ili samo sporo spuštanje.",
+   "harder": "Objesi teg o struk."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Odaberi pomoć na spravi. Više težine znači više pomoći.",
+    "Uhvati ručke malo šire od ramena i stavi koljena na jastučić, jedno po jedno.",
+    "Visi s ispruženim rukama i stegni stomak."
+   ],
+   "steps": [
+    "Povuci laktove dolje prema rebrima da se podigneš.",
+    "Kratko stani kad brada dosegne šipku.",
+    "Spuštaj se 2-3 sekunde dok ruke ne budu ispružene."
+   ],
+   "good": "Gore je brada u visini šipke, a dolje su ruke ispružene.",
+   "safety": "Silazi jednim po jednim koljenom i drži se dok stopalo ne bude na stepenici. Jastučić odskače gore.",
+   "easier": "Postavi veću pomoć ili uzmi deblju elastičnu traku.",
+   "harder": "Svake sedmice ili dvije malo smanji pomoć."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Namjesti jastučić tako da čvrsto drži bedra.",
+    "Uhvati šipku malo šire od ramena.",
+    "Drži prsa podignuta i nagni se unazad najviše 20-30 stepeni."
+   ],
+   "steps": [
+    "Prvo povuci ramena dolje.",
+    "Povuci laktove dolje i prema tijelu i dovedi šipku do gornjeg dijela prsa.",
+    "Stani kad laktovi krenu unazad umjesto dolje, zatim polako pusti šipku gore."
+   ],
+   "good": "Šipka dolazi blizu gornjeg dijela prsa, a gore su ruke ispružene.",
+   "safety": "Ne povlači šipku iza vrata. To nema dokazanu korist, a opterećuje ramena i vrat.",
+   "easier": "Uzmi uži hvat ili hvat s dlanovima okrenutima jedan prema drugom.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Uhvati šipku malo šire od ramena.",
+    "Malo savij koljena i gurni kukove unazad dok gornji dio tijela ne bude između 45 stepeni i gotovo vodoravnog položaja.",
+    "Drži leđa ravno i pusti ruke da vise."
+   ],
+   "steps": [
+    "Povuci laktove unazad i dovedi šipku prema pupku.",
+    "Stisni lopatice 1 sekundu.",
+    "Polako spusti šipku bez promjene ugla gornjeg dijela tijela."
+   ],
+   "good": "Šipka dolazi blizu pupka, a dolje su ruke ispružene.",
+   "safety": "Kad se donji dio leđa umori, gornji dio tijela počinje se podizati. Tu završi seriju.",
+   "easier": "Radi veslanje s osloncem za prsa ili veslanje bučicom jednom rukom.",
+   "harder": "Svako ponavljanje počni sa šipkom na podu."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Uhvati široku šipku malo šire od ramena.",
+    "Sjedi uspravno s malo savijenim koljenima.",
+    "Podigni prsa i povuci ramena dolje."
+   ],
+   "steps": [
+    "Povuci laktove van i unazad i dovedi šipku do donjeg dijela prsa.",
+    "Stisni lopatice 1 sekundu.",
+    "Polako popuštaj dok ruke ne budu ispružene, bez zaobljavanja leđa."
+   ],
+   "good": "Laktovi su u ravnini tijela ili malo iza njega.",
+   "easier": "Koristi spravu s osloncem za prsa.",
+   "harder": "Zadrži 2 sekunde pozadi."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Stavi stopala na platformu i malo savij koljena.",
+    "Uhvati ručku i sjedi uspravno.",
+    "Podigni prsa i stegni stomak."
+   ],
+   "steps": [
+    "Prvo povuci lopatice unazad.",
+    "Povuci ručku do pupka s laktovima uz tijelo.",
+    "Stisni 1 sekundu i polako popuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Laktovi su malo iza tijela; naprijed su ruke ispružene.",
+   "safety": "Ne zaobljavaj leđa kad uzimaš ili spuštaš težinu.",
+   "easier": "Radi veslanje s osloncem za prsa.",
+   "harder": "Vraćaj se 4 sekunde."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Namjesti jastučić tako da mu gornji rub bude kod gornjeg dijela prsa.",
+    "Čvrsto stavi stopala na pod i nasloni prsa na jastučić.",
+    "Ispruži ruke i uhvati ručke."
+   ],
+   "steps": [
+    "Povuci laktove unazad i dovedi težinu prema tijelu.",
+    "Stisni lopatice 1 sekundu.",
+    "Polako spuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Gore laktovi prelaze tijelo, a dolje su ruke ispružene.",
+   "safety": "Bez oslonca za prsa drži leđa ravno i stani kad se umore.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Zadrži 2 sekunde gore."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Stavi jednu ruku na klupu ispod ramena, a jedno koljeno ispod kuka.",
+    "Izravnaj leđa i drži vrat dugim.",
+    "Uzmi bučicu drugom rukom i ispruži ruku."
+   ],
+   "steps": [
+    "Povuci lakat unazad prema kuku.",
+    "Kratko stani na najvišoj tački koju možeš dosegnuti bez okretanja tijela.",
+    "Polako spuštaj dok ruka ne bude ispružena, bez propadanja ramena."
+   ],
+   "good": "Gore lakat prelazi tijelo, a dolje je ruka ispružena.",
+   "safety": "Ne uzimaj bučicu s poda zaobljenih leđa; savij koljena.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Zadrži istezanje 1 sekundu dolje."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Postavi koturaču na vrh i pričvrsti ravnu šipku ili uže.",
+    "Napravi jedan ili dva koraka unazad, nagni se naprijed iz kukova i malo savij koljena.",
+    "Ispruži ruke s malo savijenim laktovima i zadrži taj ugao."
+   ],
+   "steps": [
+    "Spusti šipku do bedara u širokom luku.",
+    "Stisni mišiće sa strane leđa 1 sekundu.",
+    "Polako je pusti gore dok ruke ne budu u visini glave."
+   ],
+   "good": "Dolje su šake kod bedara, a gore u visini ušiju.",
+   "easier": "Stoj uspravnije i skrati pokret.",
+   "harder": "Zadrži istezanje 1 sekundu gore."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Postavi šipku na stalak u visinu gornjeg dijela prsa i uhvati je malo šire od ramena.",
+    "Osloni šipku na gornji dio prsa, laktovi malo ispred nje.",
+    "Stegni stražnjicu i stomak."
+   ],
+   "steps": [
+    "Pomakni glavu malo unazad i potisni šipku ravno gore, blizu lica.",
+    "Kad šipka prođe čelo, vrati glavu između ruku.",
+    "Kratko stani gore i spusti šipku istim putem na gornji dio prsa."
+   ],
+   "good": "Gore su šipka, ramena, kukovi i sredina stopala u jednoj liniji.",
+   "safety": "Ako ne možeš podići ruke iznad glave bez izvijanja leđa, počni sjedeći ili s bučicama.",
+   "easier": "Radi potisak bučicama sjedeći.",
+   "harder": "Stani 1 sekundu dolje."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Namjesti klupu na 75-85 stepeni.",
+    "Pritisni kukove i leđa o naslon i stavi stopala na pod.",
+    "Dovedi bučice u visinu ramena, laktovi malo ispred tijela."
+   ],
+   "steps": [
+    "Potisni bučice gore i malo prema unutra.",
+    "Kratko stani kad su ruke ispružene, bez udaranja bučica jedne o drugu.",
+    "Polako spuštaj dok bučice ne budu između visine ušiju i ramena."
+   ],
+   "good": "Dolje su bučice između visine ušiju i ramena, a gore su ruke ispružene.",
+   "safety": "Koljenima pomozi podići bučice u početni položaj.",
+   "easier": "Radi jednom po jednom rukom ili na spravi.",
+   "harder": "Stani 1 sekundu dolje."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Nagni se naprijed iz kukova dok gornji dio tijela ne bude gotovo vodoravan ili nasloni prsa na kosu klupu.",
+    "Drži lagane bučice s dlanovima okrenutima jedan prema drugom.",
+    "Malo savij laktove i zadrži taj ugao."
+   ],
+   "steps": [
+    "Otvori ruke u stranu u visini ramena.",
+    "Drži šake u liniji s ušima; ne povlači prema kukovima.",
+    "Kratko stani i polako spusti."
+   ],
+   "good": "Ruke su u ravnini tijela.",
+   "safety": "Ako ti se umori donji dio leđa, radi verziju na klupi.",
+   "easier": "Nasloni prsa na klupu namještenu na 45 stepeni.",
+   "harder": "Zadrži 2 sekunde gore."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Sjedni na klupu s uspravnim naslonom.",
+    "Drži bučice u visini brade s dlanovima okrenutima prema sebi.",
+    "Stegni stomak i pritisni leđa o naslon."
+   ],
+   "steps": [
+    "Otvori laktove u stranu i okreni dlanove naprijed.",
+    "Dok završavaš okret, potisni gore.",
+    "Spusti istim putem i pritom okreći nazad."
+   ],
+   "good": "Dolje su dlanovi okrenuti prema tebi, a gore prema naprijed.",
+   "safety": "Ako te bole ramena, radi potisak bučicama bez okretanja.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Postavi koturaču u visinu očiju i pričvrsti uže.",
+    "Uhvati krajeve užeta s palčevima okrenutima prema sebi.",
+    "Napravi jedan ili dva koraka unazad i stoj uspravno."
+   ],
+   "steps": [
+    "Povuci uže prema licu s laktovima visoko i široko.",
+    "Na kraju razmakni šake uz uši i okreni palčeve unazad.",
+    "Stani 1-2 sekunde i polako popuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Šake su uz uši, a laktovi u visini ramena.",
+   "safety": "Ovo nije teška vježba; cilj je kontrola.",
+   "easier": "Koristi elastičnu traku.",
+   "harder": "Zadrži 3 sekunde na kraju."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Uhvati šipku šire od ramena.",
+    "Stoj uspravno s ramenima unazad.",
+    "Ako su ti ramena ikad stvarala probleme, preskoči ovu vježbu i radi odručenje bučicama."
+   ],
+   "steps": [
+    "Otvori laktove u stranu i podigni šipku uz tijelo.",
+    "Stani prije ili kad laktovi dođu u visinu ramena.",
+    "Polako spusti."
+   ],
+   "good": "Šipka je kod sredine prsa, a laktovi nisu viši od ramena.",
+   "safety": "Ovaj pokret može uklještiti rame i stručnjaci se o njemu ne slažu. Ne radi ga ako te bole ramena.",
+   "easier": "Koristi bučice ili umjesto toga radi odručenje bučicama.",
+   "harder": "Radi više ponavljanja umjesto povećanja težine."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Uhvati šipku u širini ramena, dlanovi gore.",
+    "Drži laktove uz tijelo.",
+    "Stegni stomak i stražnjicu."
+   ],
+   "steps": [
+    "Drži laktove mirno i savij ruke sa šipkom gore ispred ramena.",
+    "Kratko stisni gore.",
+    "Spuštaj 2-3 sekunde dok ruke ne budu ispružene."
+   ],
+   "good": "Dolje su ruke ispružene, a gore su podlaktice gotovo okomite.",
+   "safety": "Ako te bole zglobovi šake, koristi EZ šipku.",
+   "easier": "Koristi bučice ili sajlu.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Namjesti sjedište tako da pazusi leže na gornjem rubu jastučića.",
+    "Položi cijele nadlaktice na jastučić.",
+    "Uhvati šipku u širini ramena."
+   ],
+   "steps": [
+    "Savij ruke i podigni težinu prema ramenima.",
+    "Kratko stisni gore.",
+    "Spuštaj 3 sekunde dok ruke ne budu gotovo ispružene. Ne dopusti da težina padne na dnu."
+   ],
+   "good": "Dolje su ruke ispružene, ali i dalje kontroliraš težinu.",
+   "safety": "Opterećenje tetive bicepsa najveće je na dnu, a u rijetkim slučajevima zabilježena su i puknuća tetive. Povećavaj težinu u malim koracima.",
+   "easier": "Koristi spravu ili jednu po jednu bučicu.",
+   "harder": "Kontrolirano stani 1 sekundu dolje."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Namjesti sjedište tako da laktovi budu u liniji s osom sprave.",
+    "Položi nadlaktice na jastučić.",
+    "Uhvati ručke s dlanovima gore."
+   ],
+   "steps": [
+    "Savij ruke i povuci ručke prema ramenima.",
+    "Stisni 1 sekundu.",
+    "Popuštaj 2-3 sekunde dok ruke ne budu ispružene. Ne dopusti da tegovi udare."
+   ],
+   "good": "Dolje su ruke ispružene, a gore potpuno savijene.",
+   "safety": "Prestani ako osjetiš oštru bol s prednje strane lakta.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Radi jednom po jednom rukom."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Postavi koturaču na dno i pričvrsti jednu ručku.",
+    "Stani leđima prema sajli i zakorači naprijed.",
+    "Neka se ruka istegne iza tijela, prsa okrenuta naprijed."
+   ],
+   "steps": [
+    "Drži lakat iza sebe i savij ruku tako da ručka ide prema ramenu.",
+    "Kratko stisni.",
+    "Polako popuštaj dok ruka iza tebe ne bude potpuno ispružena."
+   ],
+   "good": "Dolje je ruka ispružena iza tijela.",
+   "safety": "Ako te boli prednja strana ramena, stani bliže sajli.",
+   "easier": "Radi običan pregib na sajli.",
+   "harder": "Zadrži istezanje 1-2 sekunde dolje."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Namjesti klupu na 45-60 stepeni i nasloni prsa na nju.",
+    "Pusti ruke da vise ravno dolje.",
+    "Čvrsto pritisni prste stopala o pod."
+   ],
+   "steps": [
+    "Podigni težinu bez ikakvog pomicanja nadlaktica.",
+    "Stisni 1 sekundu gore.",
+    "Polako spuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Dolje ruke vise ispružene, a gore su potpuno savijene.",
+   "easier": "Koristi lakše bučice.",
+   "harder": "Zadrži 2 sekunde gore."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Postavi koturaču iznad glave i pričvrsti šipku ili uže.",
+    "Stani blizu sprave i malo se nagni naprijed.",
+    "Drži laktove nepomično uz tijelo."
+   ],
+   "steps": [
+    "Potisni šipku dolje do bedara pomičući samo podlaktice.",
+    "Kad su ruke ispružene, stisni 1 sekundu bez naglog zaključavanja laktova.",
+    "Polako je pusti gore dok podlaktice ne budu u visini prsa."
+   ],
+   "good": "Dolje su ruke ispružene, a gore su šake u visini prsa.",
+   "safety": "Ako te bole laktovi, uzmi uže i manju težinu.",
+   "easier": "Koristi elastičnu traku.",
+   "harder": "Dolje razdvoji krajeve užeta."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Drži jednu bučicu objema rukama ispod gornje ploče.",
+    "Podigni je iznad glave i stavi jedno stopalo malo naprijed.",
+    "Povuci rebra dolje i usmjeri laktove naprijed."
+   ],
+   "steps": [
+    "Drži nadlaktice mirno i spusti bučicu iza glave.",
+    "Stani kad su laktovi pod oko 90 stepeni ili kad osjetiš ugodno istezanje.",
+    "Ispruži ruke prema gore."
+   ],
+   "good": "Dolje je bučica iza vrata, a gore su ruke ispružene.",
+   "safety": "Provjeri da li je bučica dobro učvršćena. Ako te bole ramena kad su ruke iznad glave, radi potisak na sajli prema dolje.",
+   "easier": "Radi jednom rukom s malom težinom ili na sajli.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lezi na klupu sa stopalima na podu.",
+    "Uhvati EZ šipku u širini ramena ili malo uže.",
+    "Ispruži ruke i nagni nadlaktice malo prema glavi."
+   ],
+   "steps": [
+    "Drži nadlaktice mirno i savijaj samo laktove.",
+    "Spusti šipku tik iza čela.",
+    "Ispruži ruke i ne širi laktove."
+   ],
+   "good": "Dolje je šipka tik iza čela, a gore su ruke ispružene.",
+   "safety": "Težina je iznad lica, zato vježbaj s partnerom ili koristi bučice. Ako te bole laktovi, prijeđi na potisak na sajli prema dolje.",
+   "easier": "Koristi bučice ili lezi na pod.",
+   "harder": "Stani 1 sekundu dolje."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Uhvati šipku u širini ramena. Ne stavljaj ruke tako blizu da se dodiruju.",
+    "Povuci lopatice unazad i stavi stopala na pod.",
+    "Dovedi šipku iznad ramena."
+   ],
+   "steps": [
+    "Spusti šipku na donji dio prsa s laktovima uz rebra.",
+    "Stani kad lagano dodirne prsa.",
+    "Potiskuj dok ruke ne budu ispružene."
+   ],
+   "good": "Šipka dodiruje prsa, a gore su ruke ispružene.",
+   "safety": "Koristi sigurnosne šipke ili vježbaj s partnerom. Ako te bole zglobovi šake, uhvati šipku malo šire.",
+   "easier": "Koristi bučice ili spravu.",
+   "harder": "Stani 1 sekundu na prsima."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Stavi jednu ruku na klupu ili na koljeno i nagni se naprijed iz kukova.",
+    "Drži leđa ravno.",
+    "Podigni nadlakticu u ravninu tijela i savij lakat na 90 stepeni."
+   ],
+   "steps": [
+    "Drži nadlakticu mirno i pomakni podlakticu unazad.",
+    "Kad je ruka ispružena, stisni 1 sekundu.",
+    "Polako se vrati na 90 stepeni."
+   ],
+   "good": "Pozadi je ruka potpuno ispružena.",
+   "easier": "Radi jednom rukom i s malom težinom.",
+   "harder": "Koristi sajlu."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Drži jednu bučicu uspravno objema rukama, uz prsa.",
+    "Stavi stopala otprilike u širinu ramena, prsti malo okrenuti prema vani.",
+    "Laktovi su okrenuti dolje, prsa podignuta, stomak stegnut."
+   ],
+   "steps": [
+    "Savij kukove i koljena zajedno i sjedni između stopala. Koljena prate smjer prstiju.",
+    "Neka laktovi prođu između koljena, a bučicu drži uz prsa.",
+    "Odgurni pod cijelim stopalom. Prsa i kukovi podižu se zajedno."
+   ],
+   "good": "Bedra su gotovo vodoravna ili onoliko nisko koliko možeš bez podizanja peta i zaobljavanja donjeg dijela leđa.",
+   "safety": "Ne dopusti da te bučica povuče naprijed. Ako se to dogodi, uzmi manju težinu.",
+   "easier": "Radi čučanj bez težine ili do kutije.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Postavi šipku malo ispod visine ramena i osloni je na gornji dio leđa, ne na vrat.",
+    "Stisni lopatice, čvrsto drži šipku i napravi 2-3 mala koraka unazad.",
+    "Stavi stopala otprilike u širinu ramena, prsti malo okrenuti prema vani."
+   ],
+   "steps": [
+    "Udahni i stegni cijeli stomak.",
+    "Savij kukove i koljena zajedno i sjedni između stopala. Koljena prate smjer prstiju.",
+    "Odgurni pod cijelim stopalom. Prsa i kukovi podižu se zajedno."
+   ],
+   "good": "Bedra su gotovo vodoravna ili onoliko nisko koliko možeš bez podizanja peta i zaobljavanja donjeg dijela leđa.",
+   "safety": "Postavi sigurnosne šipke na svoju najnižu tačku. Normalno je da koljena malo prijeđu prste; ako ih siliš unazad, opterećenje prelazi na kukove i donji dio leđa.",
+   "easier": "Radi goblet čučanj ili čučanj do kutije.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Potpuno pritisni leđa i kukove o naslon.",
+    "Stavi stopala na sredinu platforme, između širine kukova i ramena.",
+    "Preuzmi težinu nogama prije nego što otpustiš sigurnosnu kočnicu."
+   ],
+   "steps": [
+    "Savij koljena u smjeru prstiju i spusti platformu.",
+    "Stani kad su koljena pod oko 90 stepeni ili tik prije nego što se kukovi odvoje od naslona.",
+    "Guraj petama i sredinom stopala i završi bez potpunog zaključavanja koljena."
+   ],
+   "good": "Dolje su koljena pod oko 90 stepeni, a kukovi na naslonu; gore su koljena malo savijena.",
+   "safety": "Nikad ne ispružaj koljena naglo. Drži bočne ručke i ne stavljaj ruke na koljena.",
+   "easier": "Uzmi manju težinu i skrati pokret.",
+   "harder": "Radi jednom po jednom nogom."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stoj uspravno sa stopalima u širini kukova.",
+    "Drži bučice uz tijelo ili počni bez težine.",
+    "Stegni stomak i gledaj naprijed."
+   ],
+   "steps": [
+    "Napravi srednje dug korak naprijed.",
+    "Savij oba koljena i spusti stražnje koljeno dok ne bude nekoliko centimetara od poda.",
+    "Odgurni se cijelim prednjim stopalom i ustani."
+   ],
+   "good": "Prednje je bedro gotovo vodoravno, a stražnje koljeno staje prije nego što dodirne pod.",
+   "safety": "Ako te bole koljena, korak unazad obično je ugodniji.",
+   "easier": "Ostani na mjestu bez koračanja ili se pridržavaj za nešto.",
+   "harder": "Radi iskorake u hodu ili uzmi veću težinu."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stani ispred čvrste kutije ili klupe koja je najviše u visini koljena.",
+    "Stavi cijelo stopalo na nju, zajedno s petom.",
+    "Stegni stomak i gledaj naprijed."
+   ],
+   "steps": [
+    "Odgurni se stopalom na kutiji i uspravi se.",
+    "Ne odguruj se nogom s poda; ona samo prati.",
+    "Polako siđi istom nogom. Završi jednu stranu ili mijenjaj noge."
+   ],
+   "good": "Gore su koljeno i kuk ispruženi i na trenutak stojiš mirno.",
+   "safety": "Pazi da kutija ne može kliznuti ni prevrnuti se.",
+   "easier": "Koristi nižu stepenicu ili se pridržavaj za nešto.",
+   "harder": "Drži bučice ili se spuštaj 3 sekunde."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Pritisni leđa o naslon i poravnaj koljena s osom sprave.",
+    "Postavi donji jastučić tik iznad gležnjeva.",
+    "Drži bočne ručke."
+   ],
+   "steps": [
+    "Ispruži noge.",
+    "Stisni 1 sekundu gore. Ne izbacuj težinu zamahom.",
+    "Polako spuštaj dok koljena ne budu pod oko 90 stepeni."
+   ],
+   "good": "Gore su noge ispružene, a dolje su koljena savijena najmanje 90 stepeni.",
+   "safety": "Nakon operacije ukrštenih ligamenata ili kod boli u koljenu pitaj stručnjaka prije ove vježbe.",
+   "easier": "Koristi malu težinu u rasponu bez boli.",
+   "harder": "Radi jednom po jednom nogom ili zadrži 2 sekunde gore."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Poravnaj koljena s osom sprave.",
+    "Postavi jastučić malo iznad peta, ispod listova.",
+    "Ako ležiš, pritisni kukove o jastučić. Ako sjediš, učvrsti jastučić preko bedara."
+   ],
+   "steps": [
+    "Povuci pete prema stražnjici.",
+    "Kad se koljena saviju više od 90 stepeni, stisni 1 sekundu.",
+    "Polako popuštaj dok noge ne budu gotovo ispružene."
+   ],
+   "good": "Koljena se savijaju više od 90 stepeni, a noge se izdužuju na povratku.",
+   "safety": "Ako te uhvati grč u stražnjoj strani bedara, uzmi manju težinu.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Radi jednom po jednom nogom. Ako teretana ima obje sprave, sjedeća više gradi mišić."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Drži šipku ispred bedara u širini ramena.",
+    "Stavi stopala u širinu kukova, malo savij koljena i zadrži taj ugao.",
+    "Podigni prsa i drži ramena unazad."
+   ],
+   "steps": [
+    "Gurni kukove unazad kao da želiš dodirnuti zid iza sebe.",
+    "Spuštaj šipku klizeći uz noge.",
+    "Stani kad kukovi ne mogu dalje unazad, zatim ih gurni naprijed i ustani."
+   ],
+   "good": "Kod većine ljudi šipka završava između mjesta tik ispod koljena i sredine potkoljenice. Odlučuje tvoja pokretljivost, ne pod.",
+   "safety": "Ne zaobljavaj leđa samo da dođeš dublje. Ako te bole leđa, prvo pitaj stručnjaka.",
+   "easier": "Koristi bučice i skrati pokret.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Drži bučice ispred bedara, dlanovi okrenuti prema sebi.",
+    "Stavi stopala u širinu kukova, malo savij koljena i zadrži taj ugao.",
+    "Podigni prsa i drži ramena unazad."
+   ],
+   "steps": [
+    "Gurni kukove unazad kao da želiš dodirnuti zid iza sebe.",
+    "Neka bučice klize dolje uz noge.",
+    "Stani kad kukovi ne mogu dalje unazad, zatim ih gurni naprijed i ustani."
+   ],
+   "good": "Kod većine ljudi bučice završavaju između mjesta tik ispod koljena i sredine potkoljenice. Odlučuje tvoja pokretljivost, ne pod.",
+   "safety": "Ne zaobljavaj leđa samo da dođeš dublje. Ako te bole leđa, prvo pitaj stručnjaka.",
+   "easier": "Uzmi manju težinu i skrati pokret.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Stavi stopala široko i okreni prste 30-45 stepeni prema vani.",
+    "Šipka je iznad sredine stopala. Uhvati je u širini ramena, ruke između nogu.",
+    "Gurni koljena prema prstima, podigni prsa i drži ramena malo ispred šipke."
+   ],
+   "steps": [
+    "Udahni, stegni stomak i zategni ruke na šipki.",
+    "Drži koljena prema vani i razmiči pod stopalima.",
+    "Kad šipka prođe koljena, dovedi kukove naprijed i uspravi se. Kontrolirano spusti."
+   ],
+   "good": "Gore se kukovi i koljena ispružaju zajedno, bez naginjanja unazad.",
+   "safety": "Ploče mogu biti vrlo blizu prstiju stopala, zato provjeri prije dizanja. Ako te bole prepone, stani uže.",
+   "easier": "Radi sumo mrtvo dizanje s girjom.",
+   "harder": "Povećavaj težinu u malim koracima."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Nasloni donji rub lopatica na klupu.",
+    "Stavi šipku s jastučićem u pregib kukova.",
+    "Postavi stopala tako da potkoljenice gore budu okomite."
+   ],
+   "steps": [
+    "Malo uvuci bradu i drži rebra dolje.",
+    "Guraj petama i podigni kukove dok ne budu u visini ramena i koljena.",
+    "Stisni 1-2 sekunde i polako spusti."
+   ],
+   "good": "Gore je gornji dio tijela vodoravan, a potkoljenice su okomite.",
+   "safety": "Pazi da klupa ne može kliznuti. Gore stisni stražnjicu umjesto izvijanja leđa.",
+   "easier": "Radi most za stražnjicu na podu.",
+   "harder": "Radi jednom nogom ili zadrži 3 sekunde gore."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Postavi koturaču na dno i pričvrsti traku za gležanj.",
+    "Okreni se prema spravi, drži se za nju i malo se nagni naprijed.",
+    "Malo savij koljeno noge na kojoj stojiš i stegni stomak."
+   ],
+   "steps": [
+    "Pomakni nogu unazad i malo gore iz kuka.",
+    "Idi samo dokle donji dio leđa miruje, zatim stisni 1 sekundu.",
+    "Polako se vrati."
+   ],
+   "good": "Pokret završava prije nego što se donji dio leđa izvije. To je mali pokret.",
+   "easier": "Radi vježbu na rukama i koljenima bez težine.",
+   "harder": "Zadrži 2-3 sekunde gore."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Nasloni vanjsku stranu koljena na jastučiće.",
+    "Sjedi uspravno ili se malo nagni naprijed iz kukova.",
+    "Drži ručke i stegni stomak."
+   ],
+   "steps": [
+    "Guraj koljena prema vani koliko ti je ugodno.",
+    "Stisni 1 sekundu.",
+    "Polako zatvaraj da tegovi ne udare."
+   ],
+   "good": "Najširi položaj koji možeš dosegnuti dok gornji dio tijela miruje.",
+   "safety": "Prestani ako osjetiš oštru bol sa strane kuka.",
+   "easier": "Koristi elastičnu traku.",
+   "harder": "Zadrži otvoreni položaj 2-3 sekunde."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stani ispred klupe koja je otprilike u visini koljena.",
+    "Stavi gornju stranu stražnjeg stopala na klupu.",
+    "Pomakni prednje stopalo dovoljno naprijed da mu peta na dnu ostane na podu."
+   ],
+   "steps": [
+    "Zadrži oko 80 posto težine na prednjem stopalu.",
+    "Spusti se ravno dolje i približi stražnje koljeno podu.",
+    "Odgurni se cijelim prednjim stopalom i ustani."
+   ],
+   "good": "Prednje je bedro gotovo vodoravno.",
+   "safety": "Prvo pronađi ravnotežu bez težine.",
+   "easier": "Ostavi stražnje stopalo na podu.",
+   "harder": "Dodaj bučice. Da stražnjica više radi, malo se nagni naprijed iz kukova."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Stavi prednju polovicu stopala na stepenicu, a pete neka slobodno vise.",
+    "Pridržavaj se za nešto.",
+    "Drži koljena ispružena, ali ne zaključana."
+   ],
+   "steps": [
+    "Spuštaj pete dok ne osjetiš istezanje i stani 1 sekundu.",
+    "Podigni se što više možeš na prednji dio stopala.",
+    "Stisni 1 sekundu i spuštaj 2-3 sekunde."
+   ],
+   "good": "Dolje su pete niže od stepenice, a gore stojiš visoko na prstima.",
+   "safety": "Ako te boli Ahilova tetiva, ne spuštaj se do kraja.",
+   "easier": "Radi objema nogama na ravnom podu.",
+   "harder": "Radi jednom po jednom nogom."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Stavi prednju polovicu stopala na platformu.",
+    "Postavi jastučić na bedra, tik iznad koljena.",
+    "Otpusti sigurnosnu kočnicu."
+   ],
+   "steps": [
+    "Spusti pete što niže možeš i stani 1 sekundu.",
+    "Podigni se što više možeš i stisni.",
+    "Polako se vrati."
+   ],
+   "good": "Dolje osjećaš puno istezanje, a gore se podižeš do kraja.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Stani 2 sekunde dolje."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Namjesti jastučiće za ramena prema svojoj visini.",
+    "Stavi prednju polovicu stopala na platformu.",
+    "Drži koljena ispružena, ali ne zaključana, i stegni stomak."
+   ],
+   "steps": [
+    "Polako spuštaj pete dok ne osjetiš istezanje i stani 1 sekundu.",
+    "Podigni se što više možeš na prednji dio stopala.",
+    "Stisni 1 sekundu i polako spusti."
+   ],
+   "good": "Dolje su pete niže od platforme, a gore dosežeš svoju najvišu tačku.",
+   "safety": "Ne izvijaj donji dio leđa pod velikom težinom.",
+   "easier": "Radi vježbu na stepenici bez težine.",
+   "harder": "Radi jednom po jednom nogom. Za izgradnju listova stojeća verzija djeluje bolje od sjedeće."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Pritisni leđa i kukove o naslon i stavi ramena ispod jastučića za ramena.",
+    "Stavi stopala u širinu ramena na sredinu platforme, prsti malo prema vani.",
+    "Otpusti sigurnosnu kočnicu tek kad noge drže težinu."
+   ],
+   "steps": [
+    "Savijaj koljena u smjeru prstiju i polako se spuštaj.",
+    "Stani kad su bedra paralelna s platformom ili prije nego što se pete podignu.",
+    "Guraj cijelim stopalom i ne zaključavaj koljena do kraja."
+   ],
+   "good": "Bedra su paralelna s platformom ili malo niže, a pete su dolje.",
+   "safety": "Ako su stopala previsoko na platformi, kukovi se na dnu odvajaju od naslona i opterećenje preuzima donji dio leđa.",
+   "easier": "Radi kratak pokret s malom težinom.",
+   "harder": "Stani 1-2 sekunde dolje."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lezi na leđa sa savijenim koljenima.",
+    "Drži ploču na prsima ili iznad njih s ispruženim rukama.",
+    "Približi donji dio leđa podu."
+   ],
+   "steps": [
+    "Povuci rebra prema kukovima i odvoji lopatice od poda.",
+    "Stisni 1 sekundu.",
+    "Polako spuštaj bez opuštanja stomaka."
+   ],
+   "good": "Lopatice se odvajaju od poda, a donji dio leđa ostaje dolje.",
+   "safety": "Ako te boli vrat, pridržavaj glavu jednom rukom.",
+   "easier": "Radi trbušnjake bez težine.",
+   "harder": "Zadrži 2 sekunde gore."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Uhvati šipku u širini ramena.",
+    "Povuci ramena dalje od ušiju i prestani se njihati.",
+    "Malo podvuci kukove pod tijelo."
+   ],
+   "steps": [
+    "Podigni noge ili koljena ispred sebe.",
+    "Gore zarolaj kukove prema prsima. Taj dio zaista radi za trbušne mišiće.",
+    "Polako spuštaj bez njihanja."
+   ],
+   "good": "Bedra su iznad vodoravnog položaja, a kukovi se rolaju prema gore.",
+   "safety": "Ako te bole ramena, koristi stalak s osloncem za podlaktice.",
+   "easier": "Savij koljena.",
+   "harder": "Drži noge ispruženima."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Klekni prema koturači i drži uže s obje strane glave.",
+    "Drži kukove nepomično iznad koljena.",
+    "Počni s dugim leđima."
+   ],
+   "steps": [
+    "Zarolaj gornji dio tijela kao da povlačiš rebra prema kukovima.",
+    "Kad laktovi dođu blizu bedara, stisni 1 sekundu.",
+    "Polako se podigni bez opuštanja stomaka."
+   ],
+   "good": "Laktovi dolaze blizu sredine bedara, a kukovi se ne pomiču.",
+   "safety": "Ako te bole leđa, koristi malu težinu i kratak pokret.",
+   "easier": "Radi trbušnjake na podu.",
+   "harder": "Zadrži 2 sekunde dolje."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lezi na ravnu klupu i čvrsto je drži iza glave.",
+    "Privuci koljena i podigni kukove tako da težina bude na gornjem dijelu leđa, ne na vratu.",
+    "Ispruži noge gore i izravnaj tijelo."
+   ],
+   "steps": [
+    "Zadrži ravnu liniju od ramena do stopala i polako spuštaj.",
+    "Stani prije nego što se donji dio leđa izvije.",
+    "Podigni se u istoj liniji ili privuci koljena da se vratiš."
+   ],
+   "good": "Najniža tačka na kojoj možeš zadržati ravnu liniju.",
+   "safety": "Ne stavljaj težinu na vrat. Ne radi ovo ako imaš problema s leđima ili vratom.",
+   "easier": "Drži koljena privučena ili radi samo spuštanje.",
+   "harder": "Prvo s jednom ispruženom nogom, zatim s objema."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Namjesti klupu na mali nagib i učvrsti stopala.",
+    "Prekrsti ruke na prsima.",
+    "Stegni stomak i povuci rebra dolje."
+   ],
+   "steps": [
+    "Zaobli leđa i spuštaj se pršljen po pršljen.",
+    "Stani kad lopatice dodirnu naslon.",
+    "Trbušnim mišićima se ponovo podigni."
+   ],
+   "good": "Dolje lopatice lagano dodiruju naslon, a gore je gornji dio tijela gotovo okomit.",
+   "safety": "Ako se donji dio leđa pri spuštanju izvije, on preuzima opterećenje. Ako te bole leđa, radi trbušnjake.",
+   "easier": "Radi trbušnjake na ravnom podu.",
+   "harder": "Drži ploču na prsima."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Sjedni na pod sa savijenim koljenima.",
+    "Nagni se unazad samo dokle leđa ostaju ravna.",
+    "Drži teg ispred prsa objema rukama. Na početku drži pete na podu."
+   ],
+   "steps": [
+    "Okreni ramena i prsa u jednu stranu.",
+    "Kratko stani kad je teg pored kuka.",
+    "Okreni se kroz sredinu na drugu stranu."
+   ],
+   "good": "Prsa se okreću u stranu, ne samo ruke.",
+   "safety": "Okretanje pod opterećenjem može opteretiti donji dio leđa. Ne radi to ako imaš herniju diska.",
+   "easier": "Radi vježbu bez težine, sa stopalima na podu.",
+   "harder": "Podigni stopala."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Namjesti jastučić tik ispod pregiba kukova da se možeš slobodno savijati u kukovima.",
+    "Učvrsti stopala na platformi.",
+    "Drži ploču na prsima i leđa ravno."
+   ],
+   "steps": [
+    "Drži leđa mirno i savij se naprijed u kukovima.",
+    "Stani kad osjetiš istezanje u stražnjoj strani bedara.",
+    "Stisni stražnjicu i podigni se dok tijelo ne bude u jednoj liniji."
+   ],
+   "good": "Gore su glava, leđa i noge u jednoj liniji, bez savijanja unazad.",
+   "safety": "Ako je jastučić previsoko, posao radi donji dio leđa. Ako te bole leđa, počni bez težine.",
+   "easier": "Radi bez težine i skrati pokret.",
+   "harder": "Zadrži 2 sekunde gore."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Stavi laktove ispod ramena.",
+    "Zamoli nekoga da ti stavi ploču na donji dio leđa, blizu kukova.",
+    "Stavi stopala u širinu kukova."
+   ],
+   "steps": [
+    "Stisni stražnjicu i povuci rebra dolje.",
+    "Odguruj pod laktovima i drži tijelo ravno.",
+    "Stani kad se položaj naruši i prvo daj da ti skinu ploču."
+   ],
+   "good": "Radi na vrijeme, počni s 20-30 sekundi. Serija završava kad izgubiš ravnu liniju.",
+   "safety": "Odmah prestani ako te leđa počnu boljeti.",
+   "easier": "Radi plank bez težine ili na koljenima.",
+   "harder": "Povećavaj težinu u malim koracima umjesto vremena."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Uhvati šipku u širini ramena ili malo šire.",
+    "Stoj uspravno i pusti ruke da vise ispružene.",
+    "Stegni stomak i drži bradu ravno."
+   ],
+   "steps": [
+    "Podigni ramena ravno gore prema ušima.",
+    "Stisni 1-2 sekunde.",
+    "Polako spuštaj dok ramena ne budu potpuno dolje."
+   ],
+   "good": "Gore su ramena na najvišoj tački, a dolje potpuno istegnuta.",
+   "safety": "Ne kruži ramenima; to samo povećava trenje u zglobu.",
+   "easier": "Koristi bučice.",
+   "harder": "Zadrži 3 sekunde gore."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Drži bučice uz tijelo s dlanovima okrenutima prema tijelu.",
+    "Stoj uspravno i pusti ruke da vise ispružene.",
+    "Možeš staviti jedno stopalo malo naprijed."
+   ],
+   "steps": [
+    "Podigni ramena ravno gore.",
+    "Stisni 1-2 sekunde.",
+    "Polako spusti do kraja."
+   ],
+   "good": "Gore su ramena na najvišoj tački, a dolje opuštena.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Uzmi malu težinu i drži ruke oko 30 stepeni u stranu; to može više aktivirati mišiće gornjeg dijela leđa."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Postavi koturaču na dno i pričvrsti ravnu šipku.",
+    "Napravi korak unazad i stoj uspravno.",
+    "Uhvati šipku u širini ramena s ispruženim rukama."
+   ],
+   "steps": [
+    "Podigni ramena. Smiju ići malo unazad, prateći sajlu.",
+    "Stisni 1-2 sekunde.",
+    "Polako spusti."
+   ],
+   "good": "Gore su ramena na najvišoj tački, a dolje potpuno istegnuta.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Zadrži 3 sekunde gore."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Postavi sigurnosne šipke tako da šipka bude tik ispod koljena.",
+    "Stavi stopala u širinu kukova i uhvati šipku izvan nogu.",
+    "Gurni kukove unazad, izravnaj leđa i zategni ruke."
+   ],
+   "steps": [
+    "Udahni i stegni stomak.",
+    "Gurni kukove naprijed i uspravi se sa šipkom uz noge.",
+    "Gurni kukove unazad i kontrolirano spusti šipku. Ne udaraj njome o sigurnosne šipke."
+   ],
+   "good": "Gore su kukovi ispruženi i stojiš uspravno.",
+   "safety": "Najčešća greška je prevelika težina jer je pokret kratak. Ako se leđa zaobljavaju, uzmi manje.",
+   "easier": "Radi rumunsko mrtvo dizanje.",
+   "harder": "Postavi šipku niže na potkoljenice."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stani u sredinu trap bar šipke i uhvati sredinu ručki.",
+    "Drži leđa ravno i podigni šipku nogama.",
+    "Stoj uspravno i pusti ruke da vise ispružene."
+   ],
+   "steps": [
+    "Podigni ramena gore i sasvim malo unazad.",
+    "Stisni 1-2 sekunde.",
+    "Polako spusti. Nakon serije spusti šipku nogama."
+   ],
+   "good": "Gore su ramena na najvišoj tački, a dolje potpuno istegnuta.",
+   "safety": "Podiži i spuštaj šipku ravnih leđa, kao u mrtvom dizanju.",
+   "easier": "Koristi bučice.",
+   "harder": "Zadrži 3 sekunde gore."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Osloni podlakticu na klupu sa zglobom šake preko ruba.",
+    "Okreni dlan gore.",
+    "Čvrsto drži bučicu."
+   ],
+   "steps": [
+    "Neka se zglob šake polako savije dolje.",
+    "Stani 1 sekundu dolje.",
+    "Savij zglob šake gore i stisni."
+   ],
+   "good": "Dolje je zglob šake potpuno otvoren, a gore savijen.",
+   "safety": "Ne dopusti da se bučica otkotrlja do vrhova prstiju jer to opterećuje zglob šake.",
+   "easier": "Uzmi manju težinu.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Osloni podlakticu na klupu ili bedro sa zglobom šake preko ruba.",
+    "Okreni dlan dolje.",
+    "Odaberi malu težinu."
+   ],
+   "steps": [
+    "Neka se zglob šake polako savije dolje.",
+    "Kratko stani dolje.",
+    "Podigni nadlanicu i kratko stisni."
+   ],
+   "good": "Dolje je zglob šake savijen, a gore je šaka u ravnini podlaktice ili malo više.",
+   "safety": "Ako te muči teniski lakat, prvo pitaj stručnjaka.",
+   "easier": "Koristi elastičnu traku.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Uhvati šipku u širini ramena, dlanovi dolje.",
+    "Drži laktove nepomično uz tijelo.",
+    "Drži zglobove šake u liniji s podlakticama."
+   ],
+   "steps": [
+    "Drži zglobove šake ravno i savij ruke sa šipkom gore ispred ramena.",
+    "Kratko stani.",
+    "Polako spuštaj dok ruke ne budu ispružene."
+   ],
+   "good": "Dolje su ruke ispružene, a gore su podlaktice gotovo okomite.",
+   "safety": "Ako te bole zglobovi šake, koristi EZ šipku.",
+   "easier": "Radi hammer curl.",
+   "harder": "Spuštaj težinu 4 sekunde."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Oslobodi put kojim ćeš hodati.",
+    "Stani između tegova, drži leđa ravno i podigni ih nogama.",
+    "Drži prsa podignuta, a ramena unazad."
+   ],
+   "steps": [
+    "Stegni stomak i hodaj kratkim, ravnomjernim koracima.",
+    "Ne dopusti da se tegovi njišu.",
+    "Stani na odabranoj udaljenosti, savij koljena i spusti tegove."
+   ],
+   "good": "Hodaj na udaljenost ili na vrijeme: 20-40 metara ili 20-40 sekundi.",
+   "safety": "Spusti tegove kad se držanje naruši. Ne ispuštaj ih na stopala.",
+   "easier": "Uzmi manju težinu ili kraću udaljenost.",
+   "harder": "Nosi teg samo u jednoj ruci."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Spoji dvije ploče glatkim stranama prema vani.",
+    "Stavi četiri prsta s jedne strane, a palac s druge.",
+    "Ne drži stopala ispod ploča."
+   ],
+   "steps": [
+    "Čvrsto stisni ploče, podigni ih i drži uz tijelo.",
+    "Stoj uspravno s ramenom unazad.",
+    "Spusti ih prije nego što hvat počne popuštati."
+   ],
+   "good": "Drži na vrijeme: 15-30 sekundi.",
+   "safety": "Ploče ti mogu pasti na stopala, zato nosi zatvorenu obuću.",
+   "easier": "Koristi jednu deblju ploču.",
+   "harder": "Drži duže ili uzmi veću težinu."
+  }
+ }
 }

@@ -21,6 +21,17 @@ Betik üretim derlemesine karşı yerelde çalıştı; gerçek telefonda sayıla
 | Market | 2,5 sn | 1,8 sn | 940 KB | 110 KB |
 | Ayarlar | 3,2 sn | 2,4 sn | 1,1 MB | 97 KB |
 
+### Yeniden ölçüm, 29 Aralık 2026 (mobil hız işinden sonra, aynı ayarlar)
+
+| Ekran | İlk açılış | Sonraki açılış |
+|---|---|---|
+| Ana sayfa | 3,3 sn | 1,9 sn |
+| Mesajlar | 2,9 sn | 2,0 sn |
+| Kütüphane (salon) | 2,5 sn | 1,4 sn |
+| Maya sohbeti | 3,1 sn | 2,3 sn |
+| Market | 2,4 sn | 1,5 sn |
+| Ayarlar | 2,8 sn | 2,0 sn |
+
 Ne anlatıyor:
 
 - İkinci açılışta neredeyse hiçbir şey inmiyor. Kalan sürenin çoğu işlemci ve sunucu yanıtı.

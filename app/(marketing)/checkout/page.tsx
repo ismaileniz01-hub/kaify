@@ -1,17 +1,18 @@
 import { Suspense } from "react";
 import { CheckoutPage } from "@/components/checkout/CheckoutPage";
+import { CheckoutWaiting } from "@/components/checkout/CheckoutTop";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Checkout — Kaify Ai",
-  description: "Choose your Kaify Ai plan and continue to secure payment.",
+  title: "Checkout — Kaify AI",
+  description: "Choose your Kaify AI plan and continue to secure payment.",
   path: "/checkout",
   index: false,
 });
 
 export default function CheckoutRoute() {
   return (
-    <Suspense fallback={<div className="min-h-dvh bg-[#0a0612]" />}>
+    <Suspense fallback={<CheckoutWaiting />}>
       <CheckoutPage />
     </Suspense>
   );

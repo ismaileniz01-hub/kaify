@@ -10,27 +10,33 @@ import { EmptyState } from "@/components/EmptyState";
 import { type ContactId } from "@/lib/contacts";
 import { publicAssetUrl } from "@/lib/public-asset-url";
 import { useKai } from "@/lib/kai-context";
-import { useLang } from "@/lib/lang-context";
+import { useLang, type LangCode } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { apiGet, ApiClientError } from "@/lib/api/client";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { errorToMessage } from "@/lib/i18n/api-error";
-import { formatInboxTime } from "@/lib/i18n/format";
+import { formatDate, formatInboxTime } from "@/lib/i18n/format";
 import type { InboxCoachDTO } from "@/lib/services/messages.service";
-import { CONTACTS, CONTACT_LIST } from "@/lib/contacts";
+import { CONTACTS } from "@/lib/contacts";
 import { AppHeader } from "@/components/navigation/AppHeader";
 import { usePageSound } from "@/lib/sound/use-page-sound";
 
 const INBOX_LOAD_TIMEOUT_MS = 10_000;
 
-function todayLabel(lang: string): string {
-  const options = { weekday: "short", day: "numeric", month: "short" } as const;
-  try {
-    return new Intl.DateTimeFormat(lang, options).format(new Date());
-  } catch {
-    return new Intl.DateTimeFormat("en", options).format(new Date());
-  }
+const COACHES_WITHOUT_PREVIEW: InboxCoachDTO[] = Object.values(CONTACTS).map((coach) => ({
+  coachId: coach.id,
+  name: coach.name,
+  role: coach.roleKey,
+  avatarUrl: coach.avatar,
+  preview: coach.previewKey,
+  time: "",
+  createdAt: null,
+  unreadCount: 0,
+}));
+
+function todayLabel(lang: LangCode): string {
+  return formatDate(new Date(), lang, { weekday: "short", day: "numeric", month: "short" });
 }
 
 export default function MessagesPage() {
@@ -41,6 +47,7 @@ export default function MessagesPage() {
   const [inbox, setInbox] = useState<InboxCoachDTO[] | null>(null);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   // Set after mount: the server renders in the default language, so a label
   // built during render kept the server's English date.
   const [today, setToday] = useState("");
@@ -54,8 +61,8 @@ export default function MessagesPage() {
     const timer = window.setTimeout(() => {
       if (settled) return;
       settled = true;
-      setInbox(null);
       setLoadError(t("messages.error.load"));
+      setLoadFailed(true);
       setLoading(false);
     }, INBOX_LOAD_TIMEOUT_MS);
 
@@ -65,12 +72,13 @@ export default function MessagesPage() {
         settled = true;
         window.clearTimeout(timer);
         setInbox(res.inbox);
+        setLoadFailed(false);
       })
       .catch((err) => {
         if (settled) return;
         settled = true;
         window.clearTimeout(timer);
-        setInbox(null);
+        setLoadFailed(true);
         const message =
           err instanceof ApiClientError && err.code === "UNAUTHORIZED"
             ? t("messages.error.load")
@@ -99,32 +107,15 @@ export default function MessagesPage() {
     loadInbox();
   }, [isAuthenticated, sessionLoading, loadInbox]);
 
-  const rows =
-    inbox ??
-    (!isAuthenticated && !sessionLoading
-      ? CONTACT_LIST.map((id) => {
-          const c = CONTACTS[id];
-          return {
-            coachId: id,
-            name: c.name,
-            role: c.roleKey,
-            avatarUrl: c.avatar,
-            preview: c.previewKey,
-            time: c.time,
-            createdAt: null,
-            unreadCount: c.badge ?? 0,
-          };
-        })
-      : []);
+  // The coaches are there even when the list of last messages is not.
+  const rows = inbox ?? (loadFailed ? COACHES_WITHOUT_PREVIEW : []);
 
   const localizeField = (value: string) =>
     value.startsWith("contact.") ? t(value as "contact.alex.role") : value;
 
-  const teamUnlocked = !isAuthenticated || canUseTeamChat(profile?.tier);
+  const teamUnlocked = canUseTeamChat(profile?.tier);
 
-  const showInboxSkeleton =
-    (sessionLoading || (isAuthenticated && inbox === null && !loadError)) &&
-    !(!isAuthenticated && !sessionLoading);
+  const showInboxSkeleton = inbox === null && !loadFailed;
 
   return (
     <div className="phone-shell relative flex flex-col">
@@ -155,7 +146,7 @@ export default function MessagesPage() {
           </div>
         )}
 
-        {isAuthenticated && inbox !== null && rows.length === 0 && !loadError && (
+        {inbox !== null && rows.length === 0 && !loadError && (
           <EmptyState
             title={t("messages.empty.title")}
             subtitle={t("messages.empty.subtitle")}
@@ -164,7 +155,7 @@ export default function MessagesPage() {
           />
         )}
 
-        {(!isAuthenticated || inbox !== null) && !sessionLoading && !loading && rows.length > 0 && (
+        {(!loading || loadFailed) && rows.length > 0 && (
           <div className="ms-grid">
           {rows.map((row, i) => {
             const id = row.coachId as ContactId;
@@ -175,11 +166,9 @@ export default function MessagesPage() {
                 index={i}
                 name={row.name}
                 role={localizeField(row.role)}
-                preview={localizeField(row.preview)}
+                preview={localizeField(row.preview) || t("chat.empty.subtitle")}
                 time={
-                  row.createdAt
-                    ? formatInboxTime(row.createdAt, lang, t)
-                    : row.time
+                  row.createdAt ? formatInboxTime(row.createdAt, lang, t) : ""
                 }
                 href={`/chat/${id}`}
                 coachId={id}

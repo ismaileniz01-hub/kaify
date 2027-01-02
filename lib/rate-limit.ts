@@ -5,6 +5,8 @@ type RateLimitConfig = {
   windowMs: number;
 };
 
+export type RateLimitCheck = { key: string; config: RateLimitConfig };
+
 export type RateLimitOptions = {
   /**
    * When Upstash is missing or errors in production, deny instead of using a
@@ -124,52 +126,48 @@ function checkMemoryRateLimit(
   };
 }
 
-async function checkUpstashRateLimit(
-  key: string,
-  config: RateLimitConfig,
-): Promise<RateLimitResult> {
-  const redisKey = `rl:${key}`;
+async function checkUpstashRateLimits(
+  checks: readonly RateLimitCheck[],
+): Promise<RateLimitResult[]> {
+  // Fixed-window counters using only basic data commands (SET/INCR/PTTL/PEXPIRE),
+  // which stay compatible with tokens that block EVAL/scripting. All counters
+  // of one request share a single round trip.
+  const pipe = await upstashPipeline(
+    checks.flatMap(({ key, config }) => [
+      // Opens the window with its expiry, so a new one needs no second trip.
+      ["SET", `rl:${key}`, 0, "PX", config.windowMs, "NX"],
+      ["INCR", `rl:${key}`],
+      ["PTTL", `rl:${key}`],
+    ]),
+  );
 
-  // Fixed-window counter using only basic data commands (INCR/PTTL/PEXPIRE),
-  // which stay compatible with tokens that block EVAL/scripting.
-  const pipe = await upstashPipeline([
-    ["INCR", redisKey],
-    ["PTTL", redisKey],
-  ]);
-
-  const incrEntry = pipe?.[0];
-  if (!pipe || !incrEntry || typeof incrEntry.result !== "number") {
-    throw new Error(
-      `Upstash rate-limit command failed: ${
-        incrEntry?.error ?? "no result"
-      }`,
-    );
-  }
-
-  const count = incrEntry.result;
-  const ttlEntry = pipe[1];
-  let ttlMs =
-    ttlEntry && typeof ttlEntry.result === "number" ? ttlEntry.result : -1;
-
-  // Set the window expiry on the first hit (or if the key lost its TTL).
-  if (count === 1 || ttlMs < 0) {
-    const expire = await upstashPipeline([
-      ["PEXPIRE", redisKey, config.windowMs],
-    ]);
-    if (expire?.[0]?.error) {
-      throw new Error(`Upstash PEXPIRE failed: ${expire[0].error}`);
+  const windows = checks.map(({ key, config }, i) => {
+    const incr = pipe?.[i * 3 + 1];
+    const count = incr?.result;
+    if (typeof count !== "number") {
+      throw new Error(`Upstash rate-limit command failed: ${incr?.error ?? "no result"}`);
     }
-    ttlMs = config.windowMs;
+    const ttl = pipe?.[i * 3 + 2]?.result;
+    const ttlMs = typeof ttl === "number" ? ttl : -1;
+    return { key, config, count, ttlMs, isNew: ttlMs < 0 };
+  });
+
+  // A counter without an expiry would block its owner forever: give it one.
+  const fresh = windows.filter((w) => w.isNew);
+  if (fresh.length > 0) {
+    const expire = await upstashPipeline(
+      fresh.map(({ key, config }) => ["PEXPIRE", `rl:${key}`, config.windowMs]),
+    );
+    const failed = expire?.find((entry) => entry.error);
+    if (failed) throw new Error(`Upstash PEXPIRE failed: ${failed.error}`);
   }
 
-  const resetMs = ttlMs > 0 ? ttlMs : config.windowMs;
-
-  return {
+  return windows.map(({ config, count, ttlMs, isNew }) => ({
     allowed: count <= config.requests,
     remaining: Math.max(0, config.requests - count),
     limit: config.requests,
-    resetMs,
-  };
+    resetMs: isNew || ttlMs <= 0 ? config.windowMs : ttlMs,
+  }));
 }
 
 /**
@@ -182,13 +180,33 @@ export async function checkRateLimit(
   config: RateLimitConfig,
   options?: RateLimitOptions,
 ): Promise<RateLimitResult> {
+  return checkRateLimits([{ key, config }], options);
+}
+
+/** Several counters for one request: allowed only when every one allows it. */
+export async function checkRateLimits(
+  checks: readonly RateLimitCheck[],
+  options?: RateLimitOptions,
+): Promise<RateLimitResult> {
+  const results = await countAll(checks, options);
+  // The refusal, or else the counter closest to its limit, speaks for all.
+  return results.reduce((worst, next) => {
+    if (worst.allowed !== next.allowed) return worst.allowed ? next : worst;
+    return next.remaining < worst.remaining ? next : worst;
+  });
+}
+
+async function countAll(
+  checks: readonly RateLimitCheck[],
+  options?: RateLimitOptions,
+): Promise<RateLimitResult[]> {
   const now = Date.now();
   const isProduction = process.env.NODE_ENV === "production";
   let upstashFailed = false;
 
   if (isUpstashConfigured()) {
     try {
-      return await checkUpstashRateLimit(key, config);
+      return await checkUpstashRateLimits(checks);
     } catch (error) {
       upstashFailed = true;
       logger.error("rate-limit upstash error, falling back to memory", {
@@ -202,26 +220,18 @@ export async function checkRateLimit(
     );
   }
 
-  if (options?.failClosedInProduction && isProduction && upstashFailed) {
-    return {
-      allowed: false,
-      remaining: 0,
-      limit: config.requests,
-      resetMs: config.windowMs,
-    };
-  }
-
-  // Keep a usable floor when Redis is down so auth refresh storms don't 429
-  // the whole app on a single serverless instance.
-  const memoryConfig =
-    isProduction && upstashFailed
-      ? {
-          ...config,
-          requests: Math.max(30, Math.ceil(config.requests / 3)),
-        }
-      : config;
-
-  return checkMemoryRateLimit(key, memoryConfig, now);
+  return checks.map(({ key, config }) => {
+    if (options?.failClosedInProduction && isProduction && upstashFailed) {
+      return { allowed: false, remaining: 0, limit: config.requests, resetMs: config.windowMs };
+    }
+    // Keep a usable floor when Redis is down so auth refresh storms don't 429
+    // the whole app on a single serverless instance.
+    const memoryConfig =
+      isProduction && upstashFailed
+        ? { ...config, requests: Math.max(30, Math.ceil(config.requests / 3)) }
+        : config;
+    return checkMemoryRateLimit(key, memoryConfig, now);
+  });
 }
 
 /**

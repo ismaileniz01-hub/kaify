@@ -111,6 +111,10 @@ const nextConfig = {
     return [
       { source: "/terms&conditions", destination: "/terms", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
+      // The lifetime plan is no longer sold.
+      { source: "/checkout/one-time", destination: "/pricing", permanent: false },
+      // Pages that were live for a few hours on 2026-12-29.
+      { source: "/:page(help|trust|about)", destination: "/", permanent: false },
     ];
   },
   // K-134: browsers ask for /favicon.ico on their own; it was a 404.

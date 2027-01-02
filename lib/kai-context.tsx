@@ -18,12 +18,8 @@ interface KaiContextType {
   setStreak: (streak: number) => void;
   /** Marketten seçili aktif aura rengi */
   auraColor: AuraColor;
-  /** Efekt rengini ayarla (Uygula butonu) */
-  setAuraColor: (color: AuraColor) => void;
   /** Satın alınmış efektler */
   ownedEffects: AuraColor[];
-  /** Efekt satın al (markette kullan) */
-  purchaseEffect: (color: AuraColor) => void;
   /** Sunucudan owned + aura senkronize et */
   syncFromServer: (ownedIds: string[], activeAura: string) => void;
   /** Oturum kapanınca misafir varsayılanına dön */
@@ -116,20 +112,6 @@ export function KaiProvider({ children, initialStreak = 0 }: { children: ReactNo
     setUnlockedLevel(level);
   }, []);
 
-  const setAuraColor = useCallback((color: AuraColor) => {
-    localStorage.setItem(AURA_STORAGE_KEY, color);
-    setAuraColorState(color);
-  }, []);
-
-  const purchaseEffect = useCallback((color: AuraColor) => {
-    if (color === "default") return;
-    setOwnedEffects((prev) => {
-      const updated = [...prev.filter((c) => c !== color), color];
-      localStorage.setItem(OWNED_EFFECTS_KEY, JSON.stringify(updated));
-      return updated;
-    });
-  }, []);
-
   const syncFromServer = useCallback((ownedIds: string[], activeAura: string) => {
     const owned = ownedIds.filter(
       (id): id is AuraColor => id !== "default" && isAuraColor(id),
@@ -164,17 +146,13 @@ export function KaiProvider({ children, initialStreak = 0 }: { children: ReactNo
       unlockLevel,
       setStreak,
       auraColor: "default",
-      setAuraColor,
       ownedEffects: [],
-      purchaseEffect,
       syncFromServer,
       resetGuestState,
     }),
     [
       unlockLevel,
       setStreak,
-      setAuraColor,
-      purchaseEffect,
       syncFromServer,
       resetGuestState,
     ],
@@ -188,9 +166,7 @@ export function KaiProvider({ children, initialStreak = 0 }: { children: ReactNo
       unlockLevel,
       setStreak,
       auraColor,
-      setAuraColor,
       ownedEffects,
-      purchaseEffect,
       syncFromServer,
       resetGuestState,
     }),
@@ -201,9 +177,7 @@ export function KaiProvider({ children, initialStreak = 0 }: { children: ReactNo
       unlockLevel,
       setStreak,
       auraColor,
-      setAuraColor,
       ownedEffects,
-      purchaseEffect,
       syncFromServer,
       resetGuestState,
     ],

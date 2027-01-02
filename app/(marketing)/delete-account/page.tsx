@@ -4,15 +4,19 @@ import { DELETE_ACCOUNT_PATH } from "@/lib/legal/constants";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Delete your Kaify Ai account",
+  title: "Delete your Kaify AI account",
   description:
-    "Request deletion of your Kaify Ai account and associated data. Use this page if you uninstalled the app.",
+    "Request deletion of your Kaify AI account and associated data. Use this page if you uninstalled the app.",
   path: DELETE_ACCOUNT_PATH,
 });
 
 export default function DeleteAccountPage() {
   return (
-    <LegalPageShell title="Delete your account" titleKey="legal.delete_account_title">
+    <LegalPageShell
+      title="Delete your account"
+      titleKey="legal.delete_account_title"
+      subtitle="Last updated: August 22, 2026"
+    >
       <DeleteAccountRequestContent />
     </LegalPageShell>
   );

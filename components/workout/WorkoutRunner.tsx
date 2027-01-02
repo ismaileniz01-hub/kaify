@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { Check, Play, RefreshCw, X } from "lucide-react";
 import { FormCheckDialog } from "@/components/form-coach/FormCheckDialog";
 import { useCoachVoice } from "@/components/form-coach/useCoachVoice";
+import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { DemoFigure } from "@/components/library/DemoFigure";
 import { IS_CAMERA_ON } from "@/lib/form-coach/camera";
 import type { LoadedGuide } from "@/components/library/ExerciseGuide";
@@ -43,6 +44,7 @@ import {
   type RunSummary,
   type WorkoutRun,
 } from "@/lib/training/workout-run";
+import { formatLoad, LOAD_MAX, LOAD_STEP, loadIn, loadLabel, loadToKg } from "@/lib/units";
 import { RestClock, Stepper, useCountdown } from "./RestPanel";
 import { WorkoutResult, type SendState } from "./WorkoutResult";
 
@@ -129,6 +131,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
   onStart: () => void;
   onSwap: () => void;
 }) {
+  const { unit } = useLang();
   const sets = doneOf(run, exercise.id);
   const dose = exercise.reps || (exercise.seconds ? clock(exercise.seconds) : "");
   const start = sets.length > 0 ? text.resume : text.begin_exercise;
@@ -141,7 +144,7 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
             {exercise.sets}
             {dose ? `×${dose}` : ""}
           </bdi>
-          {exercise.loadKg > 0 ? ` · ${exercise.loadKg} kg` : ""}
+          {exercise.loadKg > 0 ? ` · ${formatLoad(exercise.loadKg, unit)}` : ""}
         </p>
         {exercise.planned && exercise.planned !== exercise.key ? (
           <p className="ink-meta">{fill(text.instead_of, { name: exercise.name })}</p>
@@ -175,8 +178,8 @@ function ExerciseRow({ run, exercise, name, isNext, text, onStart, onSwap }: {
   );
 }
 
-function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, guideLang, isMachineGuide }: Props & Texts) {
-  const { t } = useLang();
+function Runner({ source, title, exercises, startWith, onClose, onProgress, text, lang, isMachineGuide }: Props & Texts) {
+  const { t, unit } = useLang();
   const router = useRouter();
   const sound = useCoachVoice(lang);
   const person = useRef<Known | null>(null);
@@ -219,8 +222,8 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const guide = useMemo<LoadedGuide | null>(() => {
     const instruction = active?.key ? getInstruction(active.key) : null;
     if (instruction && instruction.level !== "timer" && !IS_CAMERA_ON) return null;
-    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, guideLang, isMachineGuide } : null;
-  }, [active?.key, guideLang, isMachineGuide, lang, text]);
+    return instruction && text.exercises[instruction.textKey] ? { instruction, text, lang, isMachineGuide } : null;
+  }, [active?.key, isMachineGuide, lang, text]);
   const done = active ? doneOf(run, active.id) : [];
   const isOver = active !== null && done.length >= active.sets;
   const isResting = rest !== null || isOver;
@@ -306,6 +309,11 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
     },
     [source, t, ui.send_failed],
   );
+
+  // The connection is back while the result is still on screen.
+  useOfflineRetry(() => {
+    if (summary && typeof send === "object") void deliver(run, summary);
+  });
 
   const finish = () => {
     if (Object.keys(run.done).length === 0) return onClose();
@@ -407,7 +415,15 @@ function Runner({ source, title, exercises, startWith, onClose, onProgress, text
   const last = done.at(-1);
   const upcoming = nextOpen(run, active.id);
   const load = (
-    <Stepper label={ui.weight} value={active.loadKg} step={2.5} max={500} text={ui} onChange={setLoad} />
+    <Stepper
+      label={loadLabel(ui.weight, unit)}
+      value={loadIn(active.loadKg, unit)}
+      step={LOAD_STEP[unit]}
+      max={LOAD_MAX[unit]}
+      snap={unit === "imperial"}
+      text={ui}
+      onChange={(value) => setLoad(loadToKg(value, unit))}
+    />
   );
   const after = (
     <div className="wr-after">

@@ -5,9 +5,9 @@ import { encryptField } from "@/lib/security/field-crypto";
 import { hasPaidPlan } from "@/lib/auth/post-auth-redirect";
 import { mapProfileRow, type ProfileDTO } from "@/lib/types/domain.types";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
-import type { SignupBasicsInput } from "@/lib/validations/signup-basics.schema";
 import { recommendOnboardingNutrition } from "@/lib/nutrition/onboarding-recommendation";
 import { experienceFromHistory } from "@/lib/coaching/training-prescription";
+import { upsertUserSettings } from "@/lib/services/settings.service";
 import { patchAnalyticsDaily } from "@/lib/services/analytics.service";
 import { emitProductEvent, productEventIdempotencyKey } from "@/lib/events/product";
 
@@ -132,6 +132,14 @@ export async function completeOnboarding(
     }
   }
 
+  if (input.unitSystem) {
+    try {
+      await upsertUserSettings(profile.id, { unitSystem: input.unitSystem });
+    } catch {
+      logger.warn("[onboarding.service:complete] unit choice not saved");
+    }
+  }
+
   // K-031: personal goals instead of the 2100 kcal / 150/250/65 g / 2.5 L
   // table defaults for everyone. Later days carry them forward (K-006).
   // Written to the user's own "today" and to the UTC "today" the RPC used:
@@ -178,46 +186,6 @@ export async function completeOnboarding(
   }
 
   return profile;
-}
-
-export async function saveSignupBasics(
-  input: SignupBasicsInput,
-): Promise<ProfileDTO> {
-  const supabase = await createServerSupabaseClient();
-  const { data: sessionData } = await supabase.auth.getUser();
-  const userId = sessionData.user?.id;
-  if (!userId) {
-    throw new ApiError("UNAUTHORIZED", "A session is required.");
-  }
-
-  const { data, error } = await supabase
-    .from("profiles")
-    .update({
-      display_name: input.displayName,
-      birth_date: input.birthDate,
-      country_code: input.countryCode,
-      locale: input.locale,
-    })
-    .eq("id", userId)
-    .select("*")
-    .single();
-
-  if (error || !data) {
-    logger.error("[onboarding.service:basics] error", {
-      error: error?.message ?? "no row",
-    });
-    throw new ApiError("INTERNAL_ERROR", "Could not save the profile.");
-  }
-
-  emitProductEvent({
-    name: "signup.completed",
-    userId,
-    platform: "web",
-    properties: { flow: "progressive", method: "otp" },
-    idempotencyKey: productEventIdempotencyKey(["signup.completed", userId]),
-  });
-
-  return mapProfileRow(data);
 }
 
 /**

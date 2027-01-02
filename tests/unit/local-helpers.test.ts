@@ -132,42 +132,6 @@ describe("referral", () => {
   });
 });
 
-describe("gems", () => {
-  it("earns, spends and refuses to overspend", async () => {
-    const g = await import("@/lib/gems");
-    let state = g.DEFAULT_GEM_STATE;
-    const earned = g.earnGems(state, "workout_complete");
-    state = earned.state;
-    expect(state.balance).toBe(5);
-    expect(earned.transaction.description).toContain("+5");
-    state = g.earnGems(state, "trophy_unlock", 30, "custom").state;
-    expect(state).toMatchObject({ balance: 35, totalEarned: 35, totalSpent: 0 });
-
-    const spent = g.spendGems(state, 10, "skin");
-    expect(spent.success).toBe(true);
-    expect(spent.state).toMatchObject({ balance: 25, totalSpent: 10 });
-    const refused = g.spendGems(spent.state, 100, "too much");
-    expect(refused.success).toBe(false);
-    expect(refused.error).toContain("25");
-    expect(refused.state).toBe(spent.state);
-  });
-
-  it("applies batches and filters by date", async () => {
-    vi.useFakeTimers();
-    vi.setSystemTime(new Date(2026, 11, 6, 15));
-    const g = await import("@/lib/gems");
-    const today = g.createTransaction(3, "chat_message", "today");
-    const old = { ...g.createTransaction(7, "daily_login", "old"), timestamp: Date.now() - 10 * 86_400_000 };
-    const spend = g.createTransaction(-2, "gem_spend", "spend");
-    const state = g.applyTransactions(g.DEFAULT_GEM_STATE, [old, today, spend]);
-    expect(state).toMatchObject({ balance: 8, totalEarned: 10, totalSpent: 2 });
-    expect(g.getRecentTransactions(state.history, 3).map((t) => t.description)).toEqual(["spend", "today"]);
-    expect(g.getTodayEarned(state.history)).toBe(3);
-    expect(g.canSpend(state, 8)).toBe(true);
-    expect(g.canSpend(state, 9)).toBe(false);
-  });
-});
-
 describe("profile mapper", () => {
   it("normalizes legacy gender labels", async () => {
     const m = await import("@/lib/profile-mapper");

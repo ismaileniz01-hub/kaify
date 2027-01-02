@@ -81,6 +81,24 @@ if (!response.ok) {
   process.exit(1);
 }
 
+// The mails are long (54 languages): make sure nothing was cut off on the way in.
+const saved = JSON.parse(body);
+const cut = [
+  ["mailer_subjects_magic_link", magicSubject],
+  ["mailer_templates_magic_link_content", magicContent],
+  ["mailer_subjects_confirmation", confirmSubject],
+  ["mailer_templates_confirmation_content", confirmContent],
+  ["mailer_subjects_email_change", emailChangeSubject],
+  ["mailer_templates_email_change_content", emailChangeContent],
+].filter(([key, sent]) => String(saved?.[key] ?? "").trim() !== sent);
+if (cut.length) {
+  console.error(
+    `Supabase did not store these texts as sent, logins may fail: ${cut.map(([key]) => key).join(", ")}.\n` +
+      "Paste the previous versions back in the dashboard (Authentication → Email Templates).",
+  );
+  process.exit(1);
+}
+
 console.log("Supabase email templates updated for 6-digit OTP.");
 console.log(`Project: ${PROJECT_REF}`);
 console.log(`Magic link subject: ${magicSubject}`);

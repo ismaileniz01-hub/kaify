@@ -20,8 +20,8 @@ describe("splitCoachBubbles", () => {
     }
     expect(split).toBe(true);
   });
-  it("types longer for longer text, up to 1.5 s", () => {
+  it("types longer for longer text, up to 0.9 s", () => {
     expect(secondBubbleDelayMs("kısa")).toBeLessThan(secondBubbleDelayMs("a".repeat(60)));
-    expect(secondBubbleDelayMs("a".repeat(900))).toBe(1500);
+    expect(secondBubbleDelayMs("a".repeat(900))).toBe(900);
   });
 });

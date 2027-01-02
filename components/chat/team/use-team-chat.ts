@@ -9,6 +9,7 @@ import { useOfflineRetry } from "@/hooks/useOfflineRetry";
 import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 import { parseTeamDecisionText, TEAM_DECISION_INTENT, type TeamDecision } from "@/lib/team/decision";
 import { teamMeetingWeekKey } from "@/lib/team/meeting-week";
+import { prefersReducedMotion, writingTimeMs } from "@/lib/chat/typed-reveal";
 import type { ChatMessageDTO } from "@/lib/types/domain.types";
 
 export type TeamMessage = {
@@ -52,6 +53,7 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
   /** Whose dots are showing while an answer is on its way. */
   const [typing, setTyping] = useState<ContactId | "team" | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
   const busy = useRef(false);
   const alive = useRef(true);
   const known = useRef(new Set<string>());
@@ -73,8 +75,11 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
       if (!alive.current || busy.current) return;
       setMessages(rows.map(toTeamMessage));
       setError(null);
+      setLoadFailed(false);
     } catch (err) {
-      if (alive.current) setError(errorToMessage(err, t) || t("team.error.load"));
+      if (!alive.current) return;
+      setError(errorToMessage(err, t) || t("team.error.load"));
+      setLoadFailed(true);
     } finally {
       if (alive.current) setLoading(false);
     }
@@ -123,6 +128,13 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
         const answers = rows.map(toTeamMessage).filter((m) => !known.current.has(m.id));
         for (const [i, answer] of answers.entries()) {
           if (i > 0) {
+            // The coach before has to finish writing first.
+            const before = answers[i - 1]!;
+            const writing =
+              before.from === "user" || prefersReducedMotion() ? 0 : writingTimeMs(before.text, before.from);
+            setTyping(null);
+            await new Promise((done) => setTimeout(done, writing));
+            if (!alive.current) return;
             setTyping(answer.from === "user" ? null : answer.from);
             await new Promise((done) => setTimeout(done, NEXT_COACH_MS));
           }
@@ -143,5 +155,5 @@ export function useTeamChat(userId: string | null | undefined, enabled: boolean)
   );
 
   const open = useMemo(() => meetingIsOpen(messages), [messages]);
-  return { messages, loading, typing, error, open, say, clearError: () => setError(null) };
+  return { messages, loading, typing, error, loadFailed, open, say, reload: load, clearError: () => setError(null) };
 }

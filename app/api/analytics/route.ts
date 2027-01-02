@@ -1,18 +1,13 @@
 import { defineRoute } from "@/lib/api/route-handler";
-import { cachedWithStale } from "@/lib/cache";
-import { CacheKeys, CacheTTL } from "@/lib/cache/keys";
-import { loadAnalyticsBundle } from "@/lib/services/analytics.service";
+import { getAnalyticsBundle } from "@/lib/services/analytics.service";
 
 export const dynamic = "force-dynamic";
 
-/** GET /api/analytics — today's stats + weekly steps. */
+/**
+ * GET /api/analytics — today's stats + weekly steps. Read from the database
+ * every time: health values may not be copied to the outside cache.
+ */
 export const GET = defineRoute(
   { route: "GET /api/analytics" },
-  async ({ user }) =>
-    cachedWithStale(
-      CacheKeys.analyticsBundle(user.id),
-      CacheTTL.analyticsUser,
-      CacheTTL.analyticsUserStale,
-      () => loadAnalyticsBundle(user.id),
-    ),
+  async ({ user }) => getAnalyticsBundle(user.id),
 );

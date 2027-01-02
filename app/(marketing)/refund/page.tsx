@@ -3,8 +3,8 @@ import { RefundPolicyContent } from "@/components/legal/RefundPolicyContent";
 import { publicPageMetadata } from "@/lib/seo/metadata";
 
 export const metadata = publicPageMetadata({
-  title: "Refund Policy — Kaify Ai",
-  description: "When Kaify Ai payments can be refunded: final sales, statutory withdrawal rights and faulty service.",
+  title: "Refund Policy — Kaify AI",
+  description: "When Kaify AI payments can be refunded: final sales, statutory withdrawal rights and faulty service.",
   path: "/refund",
 });
 

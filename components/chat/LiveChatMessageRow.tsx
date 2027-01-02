@@ -23,6 +23,8 @@ import { useBubbleGestures } from "@/components/chat/useBubbleGestures";
 import { splitReplyQuote } from "@/lib/chat/reply-quote";
 import { splitCoachBubbles } from "@/lib/chat/split-bubbles";
 import { useSecondBubble } from "@/components/chat/useSecondBubble";
+import { writingTimeMs } from "@/lib/chat/typed-reveal";
+import { isBeingWritten } from "@/lib/chat/coach-pose";
 import { CoachFeedbackReasons } from "@/components/chat/CoachFeedbackReasons";
 import type { FeedbackReason } from "@/lib/chat/feedback";
 import { ChatAvatarSlot, CoachChatAvatar, UserChatAvatar } from "@/components/chat/ChatAvatar";
@@ -131,7 +133,14 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
   // A short reaction, then the rest: shown as two messages (chat replies only).
   const parts =
     isCoach && (msg.messageType ?? "text") === "text" ? splitCoachBubbles(msg.text) : null;
-  const restShown = useSecondBubble(parts ? parts.rest : null, Boolean(msg.fresh));
+  const restShown = useSecondBubble(
+    parts ? parts.rest : null,
+    Boolean(msg.fresh),
+    parts && msg.fresh ? writingTimeMs(parts.lead, coachId) : 0,
+  );
+  const writer = isCoach && msg.fresh ? coachId : undefined;
+  // Cards and the closing glow wait for the last word.
+  const writing = isBeingWritten(msg);
   const isTyping = isCoach && ((msg.streaming && msg.text === "") || (parts !== null && !restShown));
   const isStreamingText = isCoach && msg.streaming && msg.text !== "" && !isTyping;
   const isFailed = msg.status === "failed";
@@ -244,7 +253,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 data-side={side}
                 style={{ borderRadius: chatBubbleRadius(side, false, group.first) }}
               >
-                <ChatMessageText text={parts.lead} typeIn={Boolean(msg.fresh)} />
+                <ChatMessageText text={parts.lead} writer={writer} />
               </div>
             ) : null}
             <div
@@ -254,7 +263,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 isFailed ? "chat-bubble-shake opacity-80 ring-1 ring-red-400/50" : ""
               } ${
                 // A reply that arrived this session glows once as it lands.
-                isCoach && msg.fresh && !msg.streaming ? "chat-bubble--landed" : ""
+                isCoach && msg.fresh && !writing ? "chat-bubble--landed" : ""
               } ${reaction ? "mb-2.5" : ""}`}
               {...gestures.handlers}
               onAnimationEnd={(event) => {
@@ -267,7 +276,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 );
               }}
               aria-label={isTyping ? undefined : bubbleAriaLabel}
-              aria-busy={isTyping || isStreamingText || undefined}
+              aria-busy={isTyping || writing || undefined}
               aria-invalid={isFailed || undefined}
               data-side={side}
               data-tail={group.last && !isTyping && !emojis ? "" : undefined}
@@ -327,7 +336,12 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                     : body
                 }
                 streaming={isStreamingText}
-                typeIn={isCoach && Boolean(msg.fresh)}
+                writer={writer}
+                onWritten={() =>
+                  setMessages((prev) =>
+                    prev.map((row) => (row.id === msg.id ? { ...row, written: true } : row)),
+                  )
+                }
                 metaSpace={inlineMeta ? msg.time : undefined}
               />
               <div
@@ -426,7 +440,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 </button>
               </div>
             )}
-            {isCoach && confirmationCard ? (
+            {isCoach && confirmationCard && !writing ? (
               <AnalyticsConfirmationCard
                 payload={confirmationCard}
                 onResolved={(status) => {
@@ -455,7 +469,7 @@ export function LiveChatMessageRow({ msg, index, visibleMessages, ctx }: Props) 
                 }}
               />
             ) : null}
-            {isCoach && !msg.streaming && !isLeoScoreMessage(msg) ? (
+            {isCoach && !writing && !isLeoScoreMessage(msg) ? (
               <ChatRichCard
                 contactId={coachId}
                 messageType={msg.messageType ?? "text"}

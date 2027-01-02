@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { Check } from "lucide-react";
+import { formatDate } from "@/lib/i18n/format";
+import type { LangCode } from "@/lib/lang-context-types";
 
 type WeekDay = { key: string; letter: string; done: boolean; today: boolean; future: boolean };
 
@@ -12,7 +14,7 @@ function dayKey(date: Date): string {
 }
 
 /** Monday to Sunday of this week, with the days the current streak covers. */
-function buildWeek(lang: string, currentStreak: number, lastCheckInDate: string | null): WeekDay[] {
+function buildWeek(lang: LangCode, currentStreak: number, lastCheckInDate: string | null): WeekDay[] {
   const today = new Date();
   today.setHours(12, 0, 0, 0);
   const monday = new Date(today);
@@ -29,20 +31,13 @@ function buildWeek(lang: string, currentStreak: number, lastCheckInDate: string 
     }
   }
 
-  let format: Intl.DateTimeFormat;
-  try {
-    format = new Intl.DateTimeFormat(lang, { weekday: "narrow" });
-  } catch {
-    format = new Intl.DateTimeFormat("en", { weekday: "narrow" });
-  }
-
   return Array.from({ length: 7 }, (_, i) => {
     const day = new Date(monday);
     day.setDate(monday.getDate() + i);
     const key = dayKey(day);
     return {
       key,
-      letter: format.format(day),
+      letter: formatDate(day, lang, { weekday: "narrow" }),
       done: done.has(key),
       today: key === dayKey(today),
       future: day > today,
@@ -59,7 +54,7 @@ const PLACEHOLDER: WeekDay[] = Array.from({ length: 7 }, (_, i) => ({
 }));
 
 type WeekStripProps = {
-  lang: string;
+  lang: LangCode;
   label: string;
   currentStreak: number;
   lastCheckInDate: string | null;

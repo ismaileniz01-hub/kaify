@@ -1,41 +1,39 @@
 /**
  * K-128: /pricing had aria-label on plain spans (aria-prohibited-attr), a
- *        table that scrolled only with a mouse, and unnamed duplicate navs.
+ *        table that scrolled only with a mouse (now the plan finder), and unnamed duplicate navs.
  * K-129: the login had no <form>, lost focus on errors, used 14 px inputs
  *        (iOS zoom), small targets and 13x13 checkboxes.
  * K-130: every product page had the same title, two H1s on library pages,
  *        and some pages had no <main>.
  */
-import { globalCss, marketingCss } from "../helpers/css";
+import { globalCss } from "../helpers/css";
 import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import siteEn from "@/lib/lang/site/en.json";
-import siteTr from "@/lib/lang/site/tr.json";
+import en from "@/lib/lang/en.json";
+import tr from "@/lib/lang/tr.json";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
 
 describe("/pricing accessibility (K-128)", () => {
-  const table = read("components/site/pricing/PlanTable.tsx");
+  const page = read("components/landing/PricingPage.tsx");
 
-  it("check / dash icons are images with names", () => {
-    expect(table).toMatch(
-      /<span role="img" aria-label=\{t\(value \? "pricing\.included" : "pricing\.not_included"\)\}>/,
-    );
+  it("what a plan does not have is read out, not only drawn", () => {
+    expect(page).toMatch(/className="pp-missing-mark" role="img" aria-label=\{t\("pricing\.not_included"\)\}/);
   });
 
-  it("the comparison table is a focusable, named region", () => {
-    for (const source of [table, read("components/site/home/Compare.tsx")]) {
-      expect(source).toMatch(/role="region" aria-labelledby="[a-z]+-title" tabIndex=\{0\}/);
-    }
-    expect(marketingCss()).toMatch(/\.site :is\([^)]*\[tabindex="0"\]\):focus-visible \{[^}]*outline: 3px solid/);
+  it("the plan finder is made of real radio groups and says its answer", () => {
+    const finder = read("components/landing/pricing/PlanFinder.tsx");
+    expect(finder).toMatch(/<fieldset[^>]*>\s*<legend>/);
+    expect(finder).toMatch(/type="radio"/);
+    expect(finder).toMatch(/aria-live="polite"/);
+    expect(read("app/styles/marketing/pricing-finder.css")).toMatch(/input:focus-visible \+ span \{/);
   });
 
   it("header and footer navs have distinct names", () => {
-    // The bar and the phone menu hold the same links; only one of them is shown.
-    expect(read("components/site/SiteNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
-    expect(read("components/site/SiteFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
-    for (const dict of [siteEn, siteTr] as Record<string, string>[]) {
+    expect(read("components/landing/LandingNav.tsx").match(/<nav aria-label=\{t\("landing\.nav\.label"\)\}/g)?.length).toBe(2);
+    expect(read("components/landing/LandingFooter.tsx")).toMatch(/aria-label=\{t\("landing\.footer\.nav_label"\)\}/);
+    for (const dict of [en, tr] as Record<string, string>[]) {
       expect(dict["landing.nav.label"]).toBeTruthy();
       expect(dict["landing.footer.nav_label"]).not.toBe(dict["landing.nav.label"]);
     }
@@ -74,7 +72,7 @@ describe("page titles, one H1, a main landmark (K-130)", () => {
     for (const route of ["analytics", "chat", "leaderboard", "library", "messages", "settings", "streak", "trophy-road", "welcome"]) {
       const layout = `app/(app)/${route}/layout.tsx`;
       expect(existsSync(join(process.cwd(), layout))).toBe(true);
-      expect(read(layout)).toMatch(/title: ".+ — Kaify Ai"/);
+      expect(read(layout)).toMatch(/title: ".+ — Kaify AI"/);
     }
   });
 

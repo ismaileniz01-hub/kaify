@@ -683,5 +683,1661 @@
    "cue": "Rinkis mažesnį svorį."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Atsiklaupk ant kilimėlio ir padėk rankas šiek tiek plačiau nei pečiai, pirštai į priekį.",
+    "Eik rankomis į priekį, kol galva, nugara, klubai ir keliai bus vienoje linijoje.",
+    "Įtempk pilvą ir sėdmenis. Klubai lieka ištiesti, nestumk jų atgal."
+   ],
+   "steps": [
+    "Sulenk alkūnes ir nuleisk krūtinę tarp rankų, žastai maždaug 45-60 laipsnių kampu nuo kūno.",
+    "Sustok, kai krūtinė bus keli centimetrai nuo grindų.",
+    "Atsistumk nuo grindų ir kelkis krūtine bei klubais kartu."
+   ],
+   "good": "Krūtinė priartėja labai arti grindų, o viršuje rankos ištiestos.",
+   "safety": "Remkis į minkštą vietą virš kelio girnelių, o ne į pačias girneles.",
+   "easier": "Daryk stovint, rankomis remiantis į sieną ar stalviršį.",
+   "harder": "Leiskis per 3-4 sekundes arba pradėk nuo kelių įprastų atsispaudimų."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Padėk rankas šiek tiek plačiau nei pečiai, pirštai į priekį.",
+    "Laikyk pėdas kartu arba klubų plotyje, remkis į pirštus.",
+    "Įtempk pilvą ir sėdmenis, kad galva, nugara, klubai ir kulnai būtų vienoje linijoje."
+   ],
+   "steps": [
+    "Sulenk alkūnes ir nuleisk krūtinę tarp rankų, žastai maždaug 45-60 laipsnių kampu nuo kūno.",
+    "Sustok, kai krūtinė bus keli centimetrai nuo grindų.",
+    "Atsistumk nuo grindų ir kelkis visu kūnu kartu, staigiai neištiesk alkūnių."
+   ],
+   "good": "Krūtinė priartėja labai arti grindų, o viršuje rankos ištiestos.",
+   "safety": "Kai alkūnės nukreiptos tiesiai į šonus, pečiams tenka didesnis krūvis.",
+   "easier": "Padėk rankas ant suolo arba daryk ant kelių.",
+   "harder": "Leiskis lėčiau arba pakelk pėdas aukščiau."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Padėk rankas maždaug per plaštaką plačiau nei pečiai, pirštai į priekį.",
+    "Laikyk pėdas kartu arba klubų plotyje, remkis į pirštus.",
+    "Įtempk pilvą ir sėdmenis, kad galva, nugara, klubai ir kulnai būtų vienoje linijoje."
+   ],
+   "steps": [
+    "Sulenk alkūnes ir nuleisk krūtinę tarp rankų, žastai maždaug 45-60 laipsnių kampu nuo kūno.",
+    "Sustok, kai krūtinė bus keli centimetrai nuo grindų.",
+    "Atsistumk nuo grindų ir kelkis visu kūnu kartu, staigiai neištiesk alkūnių."
+   ],
+   "good": "Krūtinė priartėja labai arti grindų, o viršuje rankos ištiestos.",
+   "safety": "Kai alkūnės nukreiptos tiesiai į šonus, pečiams tenka didesnis krūvis.",
+   "easier": "Padėk rankas ant suolo arba daryk ant kelių.",
+   "harder": "Leiskis lėčiau arba pakelk pėdas aukščiau."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Padėk rankas po krūtinės viduriu, kad nykščiai ir smiliai liestųsi.",
+    "Laikyk kūną tiesų nuo galvos iki kulnų.",
+    "Jei skauda riešus, atitrauk rankas vieną nuo kitos kelis centimetrus."
+   ],
+   "steps": [
+    "Leiskis laikant alkūnes arti kūno ir nukreiptas atgal.",
+    "Sustok, kai krūtinė bus arti rankų.",
+    "Atsistumk nuo grindų ir ištiesk rankas."
+   ],
+   "good": "Krūtinė priartėja prie rankų, o viršuje rankos ištiestos.",
+   "safety": "Jei skauda riešus ar alkūnes, daryk atsispaudimus laikant rankas po pečiais.",
+   "easier": "Daryk ant kelių arba rankas padėjus ant suolo.",
+   "harder": "Išlaikyk apatinę padėtį 1-2 sekundes."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Padėk pėdas ant stabilaus, neslystančio paviršiaus, pradžioje 20-40 cm aukščio.",
+    "Padėk rankas šiek tiek plačiau nei pečiai.",
+    "Įtempk pilvą ir sėdmenis, kaklą laikyk ilgą."
+   ],
+   "steps": [
+    "Leiskis, žastus laikant maždaug 45 laipsnių kampu nuo kūno.",
+    "Sustok, kai krūtinė bus arti grindų. Pirmiausia leidžiasi krūtinė, o ne veidas.",
+    "Laikyk kūną tiesų ir stumkis aukštyn."
+   ],
+   "good": "Apačioje krūtinė arti grindų, viršuje rankos tiesios.",
+   "safety": "Kuo aukščiau pėdos, tuo didesnis krūvis pečiams. Sustok, jei svaigsta galva.",
+   "easier": "Daryk atsispaudimus ant lygių grindų.",
+   "harder": "Pakelk pėdas dar aukščiau arba užsidėk kuprinę su svoriu."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Padėk rankas maždaug dvigubai plačiau nei pečiai.",
+    "Pasuk pirštus šiek tiek į išorę.",
+    "Pradėk plačiai išskėstomis kojomis ir suartink jas, kai pagerės pusiausvyra."
+   ],
+   "steps": [
+    "Perkelk svorį ant vienos rankos ir leiskis lenkiant tos rankos alkūnę.",
+    "Kitą ranką laikyk tiesią; ji tik padeda išsilaikyti.",
+    "Stumkis atgal į vidurį, tada keisk pusę."
+   ],
+   "good": "Krūtinė priartėja prie dirbančios rankos, o kita ranka lieka tiesi.",
+   "safety": "Kad apsaugotum petį, dirbantį žastą laikyk mažesniu nei 80 laipsnių kampu nuo kūno.",
+   "easier": "Pirma gerai išmok plačius atsispaudimus arba padėk rankas ant suolo.",
+   "harder": "Tiesia ranka remkis tik pirštų galais."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Atsigulk ant nugaros, keliai sulenkti, pėdos ant grindų.",
+    "Šlaunimis padėk užkelti hantelius prie krūtinės.",
+    "Patrauk mentes atgal ir žemyn."
+   ],
+   "steps": [
+    "Išspausk hantelius aukštyn virš krūtinės.",
+    "Leisk juos, žastus laikant maždaug 45 laipsnių kampu nuo kūno.",
+    "Leisk žastams užpakaline puse lengvai paliesti grindis, palauk pusę sekundės ir vėl spausk."
+   ],
+   "good": "Apačioje žastai liečia grindis, viršuje rankos tiesios.",
+   "safety": "Netrenk alkūnėmis į grindis. Po serijos pritrauk hantelius prie krūtinės, apsiversk ant šono ir atsikelk.",
+   "easier": "Imk mažesnį svorį arba spausk po vieną ranką.",
+   "harder": "Apačioje palauk 2 sekundes."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Iš atsispaudimo padėties eik pėdomis link rankų ir pakelk klubus kuo aukščiau.",
+    "Padėk rankas šiek tiek plačiau nei pečiai.",
+    "Perkelk svorį ant rankų. Jei tempia užpakalinę kojų pusę, šiek tiek sulenk kelius."
+   ],
+   "steps": [
+    "Sulenk alkūnes ir leisk galvą į tašką šiek tiek prieš rankas.",
+    "Sustok, kai galva bus arti grindų.",
+    "Atsistumk nuo grindų ir grąžink klubus aukštyn."
+   ],
+   "good": "Galva yra keli centimetrai nuo grindų, o klubai visą laiką lieka aukštai.",
+   "safety": "Nesiremk svoriu į kaklą. Venk padėčių žemyn galva, jei turi glaukomą ar nekontroliuojamą aukštą kraujospūdį.",
+   "easier": "Padėk rankas ant suolo arba atitrauk pėdas toliau.",
+   "harder": "Padėk pėdas ant kėdės."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Atsigulk ant pilvo, padus atremk į sieną.",
+    "Padėk rankas šalia pečių.",
+    "Palik laisvos vietos priešais save ir iš abiejų pusių."
+   ],
+   "steps": [
+    "Pakilk į atsispaudimo padėtį, tada padėk vieną pėdą ant sienos.",
+    "Ženk mažais žingsniais: pėdos kyla, o rankos artėja prie sienos.",
+    "Sustok ten, kur dar gali išlaikyti tiesią nugarą, tada grįžk tokiais pat mažais žingsniais."
+   ],
+   "good": "Aukščiausias taškas, kurį pasieki neprarandant kontrolės.",
+   "safety": "Tai pratimas žemyn galva. Nedaryk jo, jei turi nekontroliuojamą kraujospūdį, glaukomą, galvos svaigimą ar peties skausmą.",
+   "easier": "Sustok, kai kūnas bus 45 laipsnių kampu.",
+   "harder": "Artėk, kol krūtinė bus 5-10 cm nuo sienos, ir išlaikyk."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Padėk dilbius ant grindų, alkūnės pečių plotyje.",
+    "Pakelk klubus, kad kūnas sudarytų apverstą V.",
+    "Atpalaiduok kaklą."
+   ],
+   "steps": [
+    "Judink kūną į priekį, kol pečiai bus toliau už alkūnes.",
+    "Sustok, kai smakras bus arti rankų.",
+    "Spausk dilbius į grindis ir grąžink klubus atgal bei aukštyn."
+   ],
+   "good": "Priekyje pečiai pereina už alkūnių, gale kūnas ištįsęs.",
+   "safety": "Jei skauda pečius, mažiau judėk į priekį.",
+   "easier": "Trumpai slysk pirmyn ir atgal lentos padėtyje ant dilbių.",
+   "harder": "Priartink pėdas prie rankų."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stovėk tiesiai, keliai šiek tiek sulenkti.",
+    "Laikyk hantelius prie šlaunų, alkūnės šiek tiek sulenktos.",
+    "Įtempk pilvą ir laikyk pečius toliau nuo ausų."
+   ],
+   "steps": [
+    "Kelk rankas į šonus, bet maždaug 30 laipsnių prieš kūną.",
+    "Judesį vesk alkūnėmis; plaštakos lieka jų aukštyje arba šiek tiek žemiau.",
+    "Sustok pečių aukštyje ir lėtai leisk."
+   ],
+   "good": "Viršuje rankos beveik lygiagrečios grindims.",
+   "safety": "Viršuje nesuk nykščių į grindis. Jei skauda, sustok žemiau.",
+   "easier": "Dirbk viena ranka, o kita už ko nors laikykis.",
+   "harder": "Viršuje palauk 1 sekundę."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stovėk tiesiai, pėdos klubų plotyje.",
+    "Laikyk hantelius prieš šlaunis.",
+    "Įtempk pilvą ir šiek tiek sulenk alkūnes."
+   ],
+   "steps": [
+    "Kelk vieną ranką į priekį, tarsi siektum sienos priešais save.",
+    "Trumpam sustok pečių aukštyje.",
+    "Lėtai leisk, tada keisk ranką."
+   ],
+   "good": "Viršuje ranka lygiagreti grindims.",
+   "safety": "Jei petį spaudžia, pasuk delną į vidų ir sustok žemiau.",
+   "easier": "Šiek tiek labiau sulenk alkūnę arba imk mažesnį svorį.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "home.superman": {
+   "setup": [
+    "Atsigulk ant pilvo, rankas ištiesk į priekį, delnai vienas į kitą.",
+    "Kaktą laikyk arti grindų, o kaklą ilgą.",
+    "Šiek tiek įtempk pilvą."
+   ],
+   "steps": [
+    "Vienu metu pakelk rankas ir kojas kelis centimetrus.",
+    "Suspausk sėdmenis ir laikyk 1-3 sekundes.",
+    "Lėtai nuleisk."
+   ],
+   "good": "Viršutinė krūtinė ir šlaunys šiek tiek atsiplėšia nuo grindų. Aukštis nėra tikslas.",
+   "safety": "Sustok, jei stiprėja nugaros skausmas. Nėštumo metu negulėk ant pilvo.",
+   "easier": "Laikyk rankas prie šonų arba kelk vieną ranką ir priešingą koją.",
+   "harder": "Pradžioje laikyk rankas į šonus, vėliau ištiestas į priekį."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Atsigulk ant pilvo, kakta arti grindų.",
+    "Ištiesk rankas į priekį.",
+    "Švelniai patrauk mentes atgal ir žemyn."
+   ],
+   "steps": [
+    "Pakelk plaštakas kelis centimetrus nuo grindų.",
+    "Laikyk rankas tiesias ir brėžk platų lanką, kol plaštakos pasieks klubus.",
+    "Grįžk tuo pačiu keliu, neliečiant grindų."
+   ],
+   "good": "Viename gale plaštakos yra prieš galvą, kitame prie klubų.",
+   "safety": "Jei petys stringa, sumažink lanką.",
+   "easier": "Padėk kaktą ant rankšluosčio ir po kiekvieno pusės lanko paliesk grindis.",
+   "harder": "Laikyk po mažą vandens buteliuką kiekvienoje rankoje."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Patikrink, ar durų stakta tvirta ir sausa.",
+    "Suimk abi staktos puses krūtinės aukštyje ir pastatyk pėdas arti jos.",
+    "Pasvirk atgal, kol rankos bus tiesios, kūnas vienoje linijoje."
+   ],
+   "steps": [
+    "Pirmiausia suartink mentes.",
+    "Trauk alkūnes atgal ir priartink krūtinę prie staktos.",
+    "Sustok vienai sekundei, tada lėtai svirk atgal, kol rankos bus tiesios."
+   ],
+   "good": "Krūtinė priartėja prie staktos; gale rankos tiesios.",
+   "safety": "Nenaudok klibančios staktos, stiklinių durų ar slidžių grindų.",
+   "easier": "Stovėk tiesiau.",
+   "harder": "Pastatyk pėdas toliau į priekį arba trauk viena ranka."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Nustatyk skersinį juosmens aukštyje ir patikrink, ar jis nejuda.",
+    "Atsigulk po juo ir suimk šiek tiek plačiau nei pečiai.",
+    "Padėk kulnus ant grindų, suspausk sėdmenis ir ištiesk kūną."
+   ],
+   "steps": [
+    "Pradėk traukiant mentes atgal.",
+    "Trauk apatinę krūtinę prie skersinio, žastai maždaug 45 laipsnių kampu nuo kūno.",
+    "Viršuje trumpam sustok, tada leiskis, kol rankos bus tiesios."
+   ],
+   "good": "Krūtinė liečia skersinį arba labai prie jo priartėja.",
+   "safety": "Jei namuose naudoji stalą, įsitikink, kad jis negali apvirsti.",
+   "easier": "Nustatyk skersinį aukščiau arba sulenk kelius.",
+   "harder": "Padėk pėdas ant suolo."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Atsigulk ant pilvo, rankas ištiesk į priekį.",
+    "Šiek tiek įtrauk pilvą.",
+    "Kaktą laikyk arti grindų."
+   ],
+   "steps": [
+    "Pakelk krūtinę kelis centimetrus.",
+    "Vesk rankas per šonus žemyn iki klubų.",
+    "Sulenk alkūnes, plaštakas laikyk arti kūno ir vėl ištiesk į priekį."
+   ],
+   "good": "Priekyje rankos visiškai ištiestos, gale jos pasiekia klubus.",
+   "safety": "Jei skauda pečius ar nugarą, palik krūtinę ant grindų.",
+   "easier": "Judink po vieną ranką.",
+   "harder": "Kiekvieną galinę padėtį išlaikyk 2 sekundes."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Pastatyk pėdas maždaug pečių plotyje, pirštus šiek tiek pasuk į išorę.",
+    "Pusiausvyrai ištiesk rankas į priekį.",
+    "Įtempk pilvą ir žiūrėk į priekį."
+   ],
+   "steps": [
+    "Kartu lenk klubus ir kelius ir sėsk tarp pėdų. Keliai juda pirštų kryptimi.",
+    "Leiskis tiek, kol kulnai lieka ant grindų, o nugara tiesi.",
+    "Stumkis nuo grindų visa pėda. Krūtinė ir klubai kyla kartu."
+   ],
+   "good": "Šlaunys beveik lygiagrečios grindims arba tiek giliai, kiek gali nekeliant kulnų ir neapvalinant apatinės nugaros.",
+   "safety": "Jei skauda kelius, leiskis mažiau ir judėk lėčiau.",
+   "easier": "Atsisėsk ant kėdės ir vėl atsistok.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Atremk nugarą į sieną, pėdos maždaug pusė metro nuo jos.",
+    "Pastatyk pėdas klubų plotyje.",
+    "Nugarą ir galvą laikyk prie sienos."
+   ],
+   "steps": [
+    "Slysk siena žemyn.",
+    "Sustok, kai keliai bus maždaug 90 laipsnių kampu, tiesiai virš kulkšnių.",
+    "Kulnai lieka ant grindų, rankų nedėk ant šlaunų, ir laikyk."
+   ],
+   "good": "Šlaunys lygiagrečios grindims. Pradėk nuo 20-30 sekundžių.",
+   "safety": "Sulaikius kvėpavimą kyla kraujospūdis, todėl nenustok kvėpuoti. Jei skauda kelius, lik aukščiau.",
+   "easier": "Laikykis aukščiau, keliai 110-120 laipsnių kampu.",
+   "harder": "Laikyk ilgiau arba užsidėk svorį ant šlaunų."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stovėk, pėdos tarp klubų ir pečių pločio.",
+    "Avėk batus ir rinkis neslidžias grindis.",
+    "Krūtinę laikyk pakeltą, pilvą įtemptą."
+   ],
+   "steps": [
+    "Stumk klubus atgal ir leiskis iki pusės pritūpimo arba šiek tiek giliau.",
+    "Šok kartu ištiesiant klubus, kelius ir kulkšnis.",
+    "Švelniai nusileisk ant pėdų vidurio, sulenk kelius ir stumk klubus atgal, kad sušvelnintum smūgį."
+   ],
+   "good": "Kiekvienas nusileidimas tylus ir stabilus, abi pėdos grindis paliečia kartu.",
+   "safety": "Baik seriją, kai nusileidimai blogėja. Jei skauda kelį ar kulkšnį arba nėštumo metu, daryk pritūpimus be šuolio.",
+   "easier": "Kelkis greitai, bet nešok.",
+   "harder": "Šok aukščiau, bet tik kol nusileidimai lieka švarūs."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stovėk, pėdos klubų plotyje.",
+    "Krūtinę laikyk pakeltą, klubus nukreiptus į priekį.",
+    "Jei reikia, lengvai už ko nors laikykis."
+   ],
+   "steps": [
+    "Ženk viena koja atgal ir šiek tiek kryžmai už savęs, nesukant klubų.",
+    "Didžiąją dalį svorio laikyk ant priekinės kojos ir leiskis tiesiai žemyn.",
+    "Grįžk stumiantis priekiniu kulnu."
+   ],
+   "good": "Priekinė šlaunis beveik lygiagreti grindims, o užpakalinis kelis arti jų.",
+   "safety": "Jei skauda kelį ar klubą, geriau rinkis įprastą įtūpstą atgal.",
+   "easier": "Mažiau kryžiuok ir mažiau leiskis.",
+   "harder": "Laikyk hantelius."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stovėk, pėdos klubų plotyje, pirštai į priekį.",
+    "Krūtinę laikyk pakeltą.",
+    "Palik pakankamai vietos šonuose."
+   ],
+   "steps": [
+    "Ženk platų žingsnį į vieną pusę.",
+    "Stumk klubus atgal ir lenk tą kelį, kita koja lieka tiesi.",
+    "Atsistumk koja, kuria žengei, ir grįžk į vidurį."
+   ],
+   "good": "Dirbančios kojos blauzda beveik vertikali, abu kulnai ant grindų.",
+   "safety": "Jei tempia vidinę šlaunį, ženk mažesnį žingsnį.",
+   "easier": "Mažiau leiskis arba laikykis už atramos.",
+   "harder": "Laikyk svorį prieš krūtinę."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Atsigulk ant nugaros, keliai sulenkti.",
+    "Pastatyk pėdas klubų plotyje, kulnai arti sėdmenų.",
+    "Šiek tiek įtempk pilvą ir priartink apatinę nugarą prie grindų."
+   ],
+   "steps": [
+    "Stumkis kulnais ir kelk klubus.",
+    "Sustok, kai pečiai, klubai ir keliai bus vienoje linijoje.",
+    "Suspausk sėdmenis 1-2 sekundes ir lėtai nuleisk."
+   ],
+   "good": "Pečiai, klubai ir keliai vienoje linijoje. Keliant aukščiau tik apkraunama apatinė nugara.",
+   "safety": "Jei mėšlungis traukia užpakalinę šlaunų pusę, priartink kulnus prie sėdmenų.",
+   "easier": "Sutrumpink judesį.",
+   "harder": "Dirbk viena koja arba užsidėk svorį ant klubų."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Atsisėsk ant tvirto, neslystančio suolo krašto, rankos šalia klubų.",
+    "Sulenk kelius, padėk pėdas ant grindų ir patrauk klubus prieš pat suolą.",
+    "Pečius laikyk toliau nuo ausų."
+   ],
+   "steps": [
+    "Lenk alkūnes atgal ir leisk nugarą arti suolo.",
+    "Sustok, kai alkūnės kampas bus ne mažesnis kaip 90 laipsnių, kol pečiai dar netempiami.",
+    "Spausk rankomis žemyn ir ištiesk jas."
+   ],
+   "good": "Alkūnės lenkiasi daugiausia iki 90 laipsnių. Tempimas petyje yra riba.",
+   "safety": "Šis pratimas priveda petį iki judesio ribos. Nedaryk jo, jei skauda petį arba jis kada nors buvo išniręs; deimantiniai atsispaudimai yra saugesnis pasirinkimas.",
+   "easier": "Daryk deimantinius atsispaudimus ant kelių.",
+   "harder": "Nesileisk giliau. Pereik prie deimantinių atsispaudimų arba atsispaudimų ant lygiagrečių."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Pristumk kėdę prie sienos, kad ji neslystų.",
+    "Padėk rankas ant sėdynės krašto pečių plotyje.",
+    "Atitrauk pėdas atgal ir ištiesk kūną."
+   ],
+   "steps": [
+    "Leiskis, alkūnes laikant arti kūno.",
+    "Sustok, kai krūtinė bus arti kėdės.",
+    "Atsistumk ir ištiesk rankas."
+   ],
+   "good": "Krūtinė labai arti sėdynės.",
+   "safety": "Nenaudok kėdės su ratukais, sulankstomos ar labai lengvos kėdės.",
+   "easier": "Rinkis aukštesnę atramą, pavyzdžiui, stalviršį ar sieną.",
+   "harder": "Rinkis žemesnę atramą arba grindis."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stovėk tiesiai ir laikyk hantelius prie šonų.",
+    "Alkūnes laikyk prie kūno.",
+    "Riešus laikyk tiesius, pilvą įtemptą."
+   ],
+   "steps": [
+    "Nejudink alkūnių ir lenk rankas, keliant hantelius ir sukant delnus aukštyn.",
+    "Trumpam suspausk, kai dilbiai bus beveik vertikalūs.",
+    "Lėtai leisk, kol rankos bus tiesios."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje hanteliai prieš pečius.",
+   "safety": "Jei skauda riešus, laikyk delnus vieną į kitą.",
+   "easier": "Daryk sėdint arba po vieną ranką.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stovėk tiesiai, delnai į kūną.",
+    "Alkūnes laikyk prie kūno.",
+    "Pečius laikyk žemai ir atgal."
+   ],
+   "steps": [
+    "Kelk hantelius prieš pečius, nesukant delnų.",
+    "Trumpam sustok.",
+    "Lėtai leisk, kol rankos bus tiesios."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje hanteliai prieš pečius.",
+   "easier": "Dirbk po vieną ranką.",
+   "harder": "Viršuje palauk 1 sekundę."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Atsigulk ant nugaros ir prispausk apatinę nugarą prie grindų.",
+    "Pakelk kelius iki 90 laipsnių.",
+    "Pirštų galus padėk prie galvos, bet jos netrauk."
+   ],
+   "steps": [
+    "Trauk vieną kelį prie krūtinės, kita koja tiesiasi.",
+    "Suk liemenį ir artink priešingą petį prie kelio.",
+    "Sustok 1 sekundę ir lėtai keisk pusę."
+   ],
+   "good": "Mentė atsiplėšia nuo grindų, kita koja tiesi.",
+   "safety": "Jei apatinė nugara kyla nuo grindų, tiesk koją aukščiau.",
+   "easier": "Tarp pakartojimų paliesk grindis pirštais.",
+   "harder": "Tiesk koją arčiau grindų."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Atsigulk ant nugaros, rankos prie šonų.",
+    "Prispausk apatinę nugarą prie grindų.",
+    "Laikyk kojas kartu ir šiek tiek sulenk kelius."
+   ],
+   "steps": [
+    "Kelk kojas, kol jos bus nukreiptos tiesiai aukštyn.",
+    "Lėtai leisk jas, apatinė nugara lieka ant grindų.",
+    "Sustok prieš apatinei nugarai pradedant kilti, tada vėl kelk kojas."
+   ],
+   "good": "Žemiausias taškas yra prieš pat apatinei nugarai pakylant. Kojos neprivalo liesti grindų.",
+   "safety": "Jei skauda nugarą, daryk sulenktais keliais.",
+   "easier": "Sulenk kelius iki 90 laipsnių arba dirbk po vieną koją.",
+   "harder": "Leisk žemiau ir apačioje palauk 1 sekundę."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Atsigulk ant nugaros ir prispausk apatinę nugarą prie grindų.",
+    "Padėk rankas prie šonų.",
+    "Pakelk abi kojas 15-30 cm nuo grindų."
+   ],
+   "steps": [
+    "Kojas laikyk tiesias ir daryk mažus mostus, viena koja po kitos.",
+    "Per kiekvieną mostą apatinę nugarą laikyk ant grindų.",
+    "Kai ji pradeda kilti, pakelk kojas aukščiau arba baik seriją."
+   ],
+   "good": "Dirbk pagal laiką arba mostų skaičių. Serija baigiasi, kai pakyla apatinė nugara.",
+   "safety": "Jei skauda nugarą, laikyk kojas aukščiau.",
+   "easier": "Sulenk kelius arba pakelk kojas iki 45 laipsnių.",
+   "harder": "Laikyk kojas arčiau grindų."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Užimk atsispaudimo padėtį, pečiai virš riešų.",
+    "Įtempk pilvą ir laikyk klubus pečių lygyje.",
+    "Rankomis stumk grindis nuo savęs."
+   ],
+   "steps": [
+    "Trauk vieną kelį prie krūtinės.",
+    "Keisk kojas ir pritrauk kitą kelį.",
+    "Greitink tik tol, kol klubai lieka ramūs."
+   ],
+   "good": "Kelis atsiduria po krūtine, o klubai lieka tame pačiame aukštyje.",
+   "safety": "Jei skauda riešus, padėk rankas ant suolo.",
+   "easier": "Ženk lėtai arba padėk rankas aukščiau.",
+   "harder": "Trauk kelį prie priešingos alkūnės."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Užimk atsispaudimo arba lentos ant dilbių padėtį.",
+    "Pečius laikyk virš plaštakų arba alkūnių.",
+    "Suglausk pėdas ir įtempk pilvą bei sėdmenis."
+   ],
+   "steps": [
+    "Šuoliu praskėsk pėdas šiek tiek plačiau nei pečiai.",
+    "Švelniu šuoliu vėl jas suglausk.",
+    "Klubus ir pečius laikyk ramiai."
+   ],
+   "good": "Pėdos išsiskiria ir susiglaudžia, o klubai lieka ramūs.",
+   "safety": "Kad išvengtum šuolio smūgio, statyk pėdas į šonus po vieną.",
+   "easier": "Vietoj šuolių ženk į šonus ir atgal.",
+   "harder": "Daryk lentos padėtyje ant dilbių."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Atsigulk ant suolo, akys po štanga, pėdos tvirtai ant grindų.",
+    "Suimk štangą šiek tiek plačiau nei pečiai, nykščiais ją apglėbk. Apačioje dilbiai turi būti vertikalūs.",
+    "Patrauk mentes atgal ir žemyn, klubus laikyk ant suolo."
+   ],
+   "steps": [
+    "Nuimk štangą nuo stovo ir laikyk ją virš pečių.",
+    "Leisk ją prie apatinės krūtinės, žastai maždaug 45-70 laipsnių kampu nuo kūno.",
+    "Lengvai paliesk krūtinę ir spausk aukštyn bei šiek tiek atgal, be atšokimo."
+   ],
+   "good": "Štanga lengvai paliečia krūtinę, o viršuje rankos tiesios.",
+   "safety": "Nustatyk apsauginius strypus krūtinės aukštyje arba treniruokis su partneriu. Jei skauda pečius, suimk siauriau.",
+   "easier": "Naudok hantelius arba krūtinės spaudimo treniruoklį.",
+   "harder": "Sustok 1 sekundę ant krūtinės."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Atsisėsk ant horizontalaus suolo galo, hantelius padėk ant kelių.",
+    "Atsigulk ir keliais padėk užkelti hantelius.",
+    "Patrauk mentes atgal ir žemyn, klubus laikyk ant suolo."
+   ],
+   "steps": [
+    "Išspausk hantelius aukštyn virš krūtinės.",
+    "Leisk juos prie krūtinės, žastai maždaug 45 laipsnių kampu nuo kūno, dilbiai vertikalūs.",
+    "Sustok, kai pajusi tempimą krūtinėje, tada spausk."
+   ],
+   "good": "Apačioje hanteliai krūtinės lygyje, viršuje rankos tiesios.",
+   "safety": "Po serijos nuleisk hantelius ant kelių ir atsisėsk. Nemesk jų į šonus.",
+   "easier": "Imk mažesnį svorį arba dirbk po vieną ranką.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Nustatyk suolą 30-45 laipsnių kampu.",
+    "Suimk štangą šiek tiek plačiau nei pečiai ir prispausk mentes prie suolo.",
+    "Pėdas laikyk ant grindų, klubus ant suolo."
+   ],
+   "steps": [
+    "Atvesk štangą virš viršutinės krūtinės.",
+    "Leisk ją iškart žemiau raktikaulių, dilbiai vertikalūs.",
+    "Spausk ją aukštyn tuo pačiu keliu."
+   ],
+   "good": "Štanga liečia viršutinę krūtinę arba labai priartėja.",
+   "safety": "Naudok apsauginius strypus arba treniruokis su partneriu.",
+   "easier": "Naudok hantelius arba mažesnį suolo kampą.",
+   "harder": "Apačioje palauk 1 sekundę."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Nustatyk suolą 30-45 laipsnių kampu.",
+    "Padėk hantelius ant kelių ir gulantis keliais padėk juos užkelti.",
+    "Patrauk mentes atgal ir žemyn."
+   ],
+   "steps": [
+    "Išspausk hantelius aukštyn virš viršutinės krūtinės.",
+    "Leisk juos prie krūtinės, žastai maždaug 45 laipsnių kampu nuo kūno, dilbiai vertikalūs.",
+    "Sustok, kai pajusi tempimą krūtinėje, tada spausk."
+   ],
+   "good": "Hanteliai viršutinės krūtinės lygyje, ten jauti tempimą.",
+   "safety": "Po serijos nuleisk hantelius ant kelių ir atsisėsk. Nemesk jų į šonus.",
+   "easier": "Imk mažesnį svorį arba dirbk po vieną ranką.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Tvirtai užfiksuok kojas po atramomis.",
+    "Suimk štangą šiek tiek plačiau nei pečiai ir patrauk mentes atgal.",
+    "Nuimk štangą nuo stovo padedant partneriui."
+   ],
+   "steps": [
+    "Kontroliuojamai leisk štangą prie apatinės krūtinės.",
+    "Sustok, kai ji lengvai palies krūtinę.",
+    "Spausk ją aukštyn, kol bus virš pečių."
+   ],
+   "good": "Štanga liečia apatinę krūtinę.",
+   "safety": "Jei štanga išslysta, ji rieda link kaklo, todėl niekada nedaryk to be partnerio. Venk padėčių žemyn galva, jei turi aukštą kraujospūdį ar glaukomą.",
+   "easier": "Naudok hantelius arba krūtinės spaudimo treniruoklį.",
+   "harder": "Leisk štangą 3-4 sekundes."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Atsigulk ant nugaros, pėdos ant grindų, mentes prispausk prie suolo.",
+    "Laikyk lengvus hantelius virš krūtinės, delnai vienas į kitą.",
+    "Šiek tiek sulenk alkūnes ir išlaikyk tą kampą."
+   ],
+   "steps": [
+    "Plačiu lanku išskėsk rankas į šonus.",
+    "Sustok, kai plaštakos bus krūtinės lygyje.",
+    "Grąžink jas tuo pačiu lanku, tarsi apkabintum medį."
+   ],
+   "good": "Apačioje plaštakos krūtinės arba pečių lygyje. Žemiau nesileisk.",
+   "safety": "Čia niekada neimk didelio svorio. Jei petyje jauti aštrų tempimą, sutrumpink judesį.",
+   "easier": "Naudok „pec deck“ treniruoklį arba trosus.",
+   "harder": "Apačioje palauk 1 sekundę."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Nustatyk skriemulius pečių aukštyje arba šiek tiek aukščiau.",
+    "Ženk žingsnį į priekį, viena pėda priekyje, ir šiek tiek pasilenk.",
+    "Krūtinę laikyk pakeltą, alkūnes šiek tiek sulenktas."
+   ],
+   "steps": [
+    "Plačiu lanku suartink plaštakas prieš save.",
+    "Suspausk krūtinę 1 sekundę.",
+    "Lėtai skėsk, kol rankos bus pečių lygyje."
+   ],
+   "good": "Priekyje plaštakos susitinka, gale rankos pečių lygyje.",
+   "safety": "Jei trosai tave traukia atgal, svoris per didelis.",
+   "easier": "Imk mažesnį svorį arba atsisėsk.",
+   "harder": "Priekyje laikyk 2 sekundes."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Nustatyk skriemulius aukštai apatinei krūtinei, pečių aukštyje krūtinės viduriui arba žemai viršutinei krūtinei.",
+    "Stovėk viduryje, ženk žingsnį į priekį ir šiek tiek palink nuo klubų.",
+    "Pečius laikyk žemai, alkūnes šiek tiek sulenktas."
+   ],
+   "steps": [
+    "Suartink plaštakas prieš kūną.",
+    "Jei patogu, šiek tiek sukryžiuok riešus ir suspausk krūtinę.",
+    "Lėtai skėsk, kol rankos bus kūno lygyje."
+   ],
+   "good": "Priekyje plaštakos susitinka arba šiek tiek susikryžiuoja.",
+   "safety": "Jei skauda peties priekį, nekryžiuok rankų.",
+   "easier": "Dirbk po vieną ranką.",
+   "harder": "Sukryžiuotą padėtį laikyk 2 sekundes."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Nustatyk sėdynę taip, kad rankenos būtų krūtinės vidurio lygyje.",
+    "Prispausk nugarą ir mentes prie atramos, pėdas padėk ant grindų.",
+    "Riešus laikyk vienoje linijoje su dilbiais."
+   ],
+   "steps": [
+    "Stumk rankenas į priekį.",
+    "Trumpam sustok, kai rankos bus tiesios, staigiai neištiesk alkūnių.",
+    "Lėtai grįžk, kol pajusi tempimą krūtinėje. Neleisk svoriams trankytis."
+   ],
+   "good": "Gale rankenos arti krūtinės, priekyje rankos tiesios.",
+   "safety": "Jei rankenos prasideda toli už krūtinės, pastumk pradinę padėtį į priekį.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Stumk viena ranka arba grįžk 4 sekundes."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Nustatyk sėdynę taip, kad plaštakos būtų tarp krūtinės ir pečių aukščio.",
+    "Prispausk nugarą prie atramos.",
+    "Šiek tiek sulenk alkūnes ir išlaikyk tą kampą."
+   ],
+   "steps": [
+    "Suartink treniruoklio svirtis prieš save.",
+    "Suspausk krūtinę 1 sekundę.",
+    "Lėtai skėsk, kol pajusi patogų tempimą krūtinėje."
+   ],
+   "good": "Priekyje rankenos susitinka, gale rankos tik šiek tiek atsiduria už kūno.",
+   "safety": "Rinkis pradinę padėtį, kuri neverčia pečių atgal.",
+   "easier": "Mažiau skėsk.",
+   "harder": "Priekyje laikyk 2 sekundes."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stovėk, pėdos klubų plotyje, štanga virš pėdų vidurio.",
+    "Pasilenk per klubus ir suimk štangą iškart kojų išorėje.",
+    "Paliesk štangą blauzdomis, pakelk krūtinę ir ištiesk nugarą. Pečiai šiek tiek prieš štangą."
+   ],
+   "steps": [
+    "Giliai įkvėpk, įtempk pilvą ir rankomis įtempk štangą.",
+    "Stumk grindis pėdomis. Krūtinė ir klubai kyla kartu, štanga lieka arti kojų.",
+    "Pabaigoje stovėk tiesiai, tada stumk klubus atgal ir taip pat leisk štangą."
+   ],
+   "good": "Viršuje stovi tiesiai, klubai ir keliai ištiesti, nesilošiant.",
+   "safety": "Baik seriją, jei nugara pradeda apvalėti. Jei turi disko išvaržą ar dabar skauda nugarą, pirma kreipkis į specialistą. Laikant štangą vienu delnu aukštyn, o kitu žemyn, galima pertempti bicepso sausgyslę toje rankoje, kurios delnas nukreiptas aukštyn.",
+   "easier": "Padėk štangą ant pakylų arba naudok „trap bar“ štangą.",
+   "harder": "Svorį didink mažais žingsniais."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Suimk skersinį šiek tiek plačiau nei pečiai, delnai nuo savęs.",
+    "Kabėk tiesiomis rankomis ir įtempk pilvą.",
+    "Pirmiausia patrauk pečius žemyn, toliau nuo ausų."
+   ],
+   "steps": [
+    "Kelkis traukiant alkūnes žemyn link šonkaulių.",
+    "Trumpam sustok, kai smakras pasieks skersinį.",
+    "Leiskis 2-3 sekundes, kol rankos bus tiesios."
+   ],
+   "good": "Viršuje smakras skersinio lygyje, apačioje rankos tiesios.",
+   "safety": "Nešok nuo skersinio; naudok pakylą.",
+   "easier": "Naudok pasipriešinimo gumą, pagalbinį treniruoklį arba daryk tik lėtą leidimąsi.",
+   "harder": "Pasikabink svorį prie juosmens."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Pasirink pagalbą treniruoklyje. Didesnis svoris reiškia didesnę pagalbą.",
+    "Suimk rankenas šiek tiek plačiau nei pečiai ir vieną po kito padėk kelius ant atramos.",
+    "Kabėk tiesiomis rankomis ir įtempk pilvą."
+   ],
+   "steps": [
+    "Kelkis traukiant alkūnes žemyn link šonkaulių.",
+    "Trumpam sustok, kai smakras pasieks skersinį.",
+    "Leiskis 2-3 sekundes, kol rankos bus tiesios."
+   ],
+   "good": "Viršuje smakras skersinio lygyje, apačioje rankos tiesios.",
+   "safety": "Nulipk po vieną kelį ir laikykis, kol pėda bus ant laiptelio. Atrama staigiai pakyla.",
+   "easier": "Nustatyk didesnę pagalbą arba imk storesnę gumą.",
+   "harder": "Kas savaitę ar dvi šiek tiek sumažink pagalbą."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Nustatyk atramą taip, kad ji tvirtai laikytų šlaunis.",
+    "Suimk rankeną šiek tiek plačiau nei pečiai.",
+    "Krūtinę laikyk pakeltą ir atsilošk daugiausia 20-30 laipsnių."
+   ],
+   "steps": [
+    "Pirmiausia patrauk pečius žemyn.",
+    "Trauk alkūnes žemyn ir prie kūno, rankeną vesk prie viršutinės krūtinės.",
+    "Sustok, kai alkūnės pradės judėti atgal, o ne žemyn, tada leisk rankenai lėtai kilti."
+   ],
+   "good": "Rankena priartėja prie viršutinės krūtinės, viršuje rankos tiesios.",
+   "safety": "Netrauk rankenos už kaklo. Įrodytos naudos nėra, o pečiai ir kaklas pertempiami.",
+   "easier": "Suimk siauriau arba taip, kad delnai būtų vienas į kitą.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Suimk rankeną šiek tiek plačiau nei pečiai.",
+    "Šiek tiek sulenk kelius ir stumk klubus atgal, kol liemuo bus tarp 45 laipsnių ir beveik lygiagrečiai grindims.",
+    "Nugarą laikyk tiesią, rankos laisvai kabo."
+   ],
+   "steps": [
+    "Trauk alkūnes atgal ir vesk štangą link bambos.",
+    "1 sekundę suspausk mentes.",
+    "Lėtai leisk štangą, nekeičiant liemens kampo."
+   ],
+   "good": "Štanga priartėja prie bambos, apačioje rankos tiesios.",
+   "safety": "Kai pavargsta apatinė nugara, liemuo pradeda kilti. Tada baik seriją.",
+   "easier": "Daryk trauką su krūtinės atrama arba hantelio trauką viena ranka.",
+   "harder": "Kiekvieną pakartojimą pradėk nuo štangos ant grindų."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Suimk plačią rankeną šiek tiek plačiau nei pečiai.",
+    "Sėdėk tiesiai, keliai šiek tiek sulenkti.",
+    "Pakelk krūtinę ir patrauk pečius žemyn."
+   ],
+   "steps": [
+    "Trauk alkūnes į šonus ir atgal, rankeną vesk prie apatinės krūtinės.",
+    "1 sekundę suspausk mentes.",
+    "Lėtai atleisk, kol rankos bus tiesios, neapvalinant nugaros."
+   ],
+   "good": "Alkūnės kūno lygyje arba šiek tiek už jo.",
+   "easier": "Naudok treniruoklį su krūtinės atrama.",
+   "harder": "Gale laikyk 2 sekundes."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Padėk pėdas ant platformos ir šiek tiek sulenk kelius.",
+    "Paimk rankeną ir sėdėk tiesiai.",
+    "Pakelk krūtinę ir įtempk pilvą."
+   ],
+   "steps": [
+    "Pirmiausia patrauk mentes atgal.",
+    "Trauk rankeną prie bambos, alkūnės arti kūno.",
+    "Suspausk 1 sekundę ir lėtai atleisk, kol rankos bus tiesios."
+   ],
+   "good": "Alkūnės šiek tiek už kūno, priekyje rankos tiesios.",
+   "safety": "Neapvalink nugaros, kai paimi ar padedi svorį.",
+   "easier": "Daryk trauką su krūtinės atrama.",
+   "harder": "Grįžk 4 sekundes."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Nustatyk atramą taip, kad jos viršutinis kraštas būtų ties viršutine krūtine.",
+    "Tvirtai pastatyk pėdas ir atremk krūtinę į atramą.",
+    "Ištiesk rankas ir suimk rankenas."
+   ],
+   "steps": [
+    "Trauk alkūnes atgal ir vesk svorį prie kūno.",
+    "1 sekundę suspausk mentes.",
+    "Lėtai leisk, kol rankos bus tiesios."
+   ],
+   "good": "Viršuje alkūnės pereina už kūno, apačioje rankos tiesios.",
+   "safety": "Be krūtinės atramos laikyk nugarą tiesią ir sustok, kai ji pavargs.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Viršuje laikyk 2 sekundes."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Vieną ranką padėk ant suolo po pečiu, vieną kelį po klubu.",
+    "Ištiesk nugarą ir laikyk kaklą ilgą.",
+    "Kita ranka paimk hantelį ir ištiesk ranką."
+   ],
+   "steps": [
+    "Trauk alkūnę atgal link klubo.",
+    "Trumpam sustok aukščiausiame taške, kurį pasieki nesukant kūno.",
+    "Lėtai leisk, kol ranka bus tiesi, bet peties nenuleisk."
+   ],
+   "good": "Viršuje alkūnė pereina už kūno, apačioje ranka tiesi.",
+   "safety": "Nekelk hantelio nuo grindų apvalia nugara; sulenk kelius.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Apačioje 1 sekundę išlaikyk tempimą."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Nustatyk skriemulį viršuje ir prikabink tiesią rankeną arba virvę.",
+    "Ženk vieną ar du žingsnius atgal, pasilenk per klubus ir šiek tiek sulenk kelius.",
+    "Ištiesk rankas, alkūnes šiek tiek sulenk ir išlaikyk tą kampą."
+   ],
+   "steps": [
+    "Plačiu lanku vesk rankeną žemyn iki šlaunų.",
+    "1 sekundę suspausk nugaros šonų raumenis.",
+    "Leisk rankenai lėtai kilti, kol rankos bus galvos lygyje."
+   ],
+   "good": "Apačioje plaštakos prie šlaunų, viršuje ausų lygyje.",
+   "easier": "Stovėk tiesiau ir sutrumpink judesį.",
+   "harder": "Viršuje 1 sekundę išlaikyk tempimą."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Nustatyk štangą stove viršutinės krūtinės aukštyje ir suimk šiek tiek plačiau nei pečiai.",
+    "Padėk štangą ant viršutinės krūtinės, alkūnės šiek tiek prieš ją.",
+    "Įtempk sėdmenis ir pilvą."
+   ],
+   "steps": [
+    "Šiek tiek atitrauk galvą ir spausk štangą tiesiai aukštyn, arti veido.",
+    "Kai štanga praeis kaktą, grąžink galvą tarp rankų.",
+    "Viršuje trumpam sustok ir taip pat leisk štangą prie viršutinės krūtinės."
+   ],
+   "good": "Viršuje štanga, pečiai, klubai ir pėdų vidurys vienoje linijoje.",
+   "safety": "Jei negali iškelti rankų virš galvos neišlenkiant nugaros, pradėk sėdint arba su hanteliais.",
+   "easier": "Daryk hantelių spaudimą sėdint.",
+   "harder": "Apačioje palauk 1 sekundę."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Nustatyk suolą 75-85 laipsnių kampu.",
+    "Prispausk klubus ir nugarą prie atramos, pėdas padėk ant grindų.",
+    "Pakelk hantelius iki pečių aukščio, alkūnės šiek tiek prieš kūną."
+   ],
+   "steps": [
+    "Spausk hantelius aukštyn ir šiek tiek į vidų.",
+    "Trumpam sustok, kai rankos bus tiesios, hantelių nesudaužk.",
+    "Lėtai leisk, kol hanteliai bus tarp ausų ir pečių aukščio."
+   ],
+   "good": "Apačioje hanteliai tarp ausų ir pečių aukščio, viršuje rankos tiesios.",
+   "safety": "Keliais padėk pakelti hantelius į pradinę padėtį.",
+   "easier": "Dirbk po vieną ranką arba treniruoklyje.",
+   "harder": "Apačioje palauk 1 sekundę."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Lenkis nuo klubų, kol liemuo bus beveik lygiagretus grindims, arba atremk krūtinę į nuožulnų suolą.",
+    "Laikyk lengvus hantelius, delnai vienas į kitą.",
+    "Šiek tiek sulenk alkūnes ir išlaikyk tą kampą."
+   ],
+   "steps": [
+    "Skėsk rankas į šonus pečių lygyje.",
+    "Plaštakas laikyk ausų linijoje; netrauk link klubų.",
+    "Trumpam sustok ir lėtai leisk."
+   ],
+   "good": "Rankos kūno lygyje.",
+   "safety": "Jei pavargsta apatinė nugara, daryk remiantis į suolą.",
+   "easier": "Atremk krūtinę į suolą, nustatytą 45 laipsnių kampu.",
+   "harder": "Viršuje laikyk 2 sekundes."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Atsisėsk ant suolo su vertikalia atrama.",
+    "Laikyk hantelius smakro aukštyje, delnai į save.",
+    "Įtempk pilvą ir prispausk nugarą prie atramos."
+   ],
+   "steps": [
+    "Išskėsk alkūnes į šonus ir pasuk delnus į priekį.",
+    "Baigiant sukti, spausk aukštyn.",
+    "Leisk taip pat, sukant atgal."
+   ],
+   "good": "Apačioje delnai į tave, viršuje į priekį.",
+   "safety": "Jei skauda pečius, daryk hantelių spaudimą be sukimo.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Nustatyk skriemulį akių aukštyje ir prikabink virvę.",
+    "Suimk virvės galus, nykščiai į save.",
+    "Ženk vieną ar du žingsnius atgal ir stovėk tiesiai."
+   ],
+   "steps": [
+    "Trauk virvę prie veido, alkūnės aukštai ir plačiai.",
+    "Pabaigoje išskirk plaštakas prie ausų ir pasuk nykščius atgal.",
+    "Sustok 1-2 sekundes ir lėtai atleisk, kol rankos bus tiesios."
+   ],
+   "good": "Plaštakos prie ausų, alkūnės pečių aukštyje.",
+   "safety": "Tai nėra sunkaus svorio pratimas; tikslas yra kontrolė.",
+   "easier": "Naudok pasipriešinimo gumą.",
+   "harder": "Pabaigoje laikyk 3 sekundes."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Suimk štangą plačiau nei pečiai.",
+    "Stovėk tiesiai, pečiai atgal.",
+    "Jei kada nors turėjai peties problemų, praleisk šį pratimą ir kelk rankas į šonus."
+   ],
+   "steps": [
+    "Išskėsk alkūnes į šonus ir kelk štangą arti kūno.",
+    "Sustok, kai alkūnės pasieks pečių aukštį, arba anksčiau.",
+    "Lėtai nuleisk."
+   ],
+   "good": "Štanga krūtinės viduryje, alkūnės ne aukščiau pečių.",
+   "safety": "Šis judesys gali suspausti petį, o specialistai dėl jo nesutaria. Nedaryk jo, jei skauda pečius.",
+   "easier": "Naudok hantelius arba vietoj to kelk rankas į šonus.",
+   "harder": "Vietoj svorio didink pakartojimų skaičių."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Suimk štangą pečių plotyje, delnai aukštyn.",
+    "Alkūnes laikyk prie kūno.",
+    "Įtempk pilvą ir sėdmenis."
+   ],
+   "steps": [
+    "Nejudink alkūnių ir lenk rankas, keliant štangą prieš pečius.",
+    "Viršuje trumpam suspausk.",
+    "Leisk 2-3 sekundes, kol rankos bus tiesios."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje dilbiai beveik vertikalūs.",
+   "safety": "Jei skauda riešus, naudok EZ štangą.",
+   "easier": "Naudok hantelius arba trosą.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Nustatyk sėdynę taip, kad pažastys remtųsi į viršutinį atramos kraštą.",
+    "Visus žastus padėk ant atramos.",
+    "Suimk štangą pečių plotyje."
+   ],
+   "steps": [
+    "Lenk rankas ir kelk svorį link pečių.",
+    "Viršuje trumpam suspausk.",
+    "Leisk 3 sekundes, kol rankos bus beveik tiesios. Apačioje neleisk svoriui kristi."
+   ],
+   "good": "Apačioje rankos tiesios, bet svorį vis dar kontroliuoji.",
+   "safety": "Bicepso sausgyslei didžiausias krūvis tenka apačioje, retais atvejais pranešta apie jos plyšimus. Svorį didink mažais žingsniais.",
+   "easier": "Naudok treniruoklį arba po vieną hantelį.",
+   "harder": "Apačioje kontroliuojamai palauk 1 sekundę."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Nustatyk sėdynę taip, kad alkūnės būtų ties treniruoklio sukimosi ašimi.",
+    "Žastus padėk ant atramos.",
+    "Suimk rankenas delnais aukštyn."
+   ],
+   "steps": [
+    "Lenk rankas ir trauk rankenas link pečių.",
+    "Suspausk 1 sekundę.",
+    "Atleisk 2-3 sekundes, kol rankos bus tiesios. Neleisk svoriams trankytis."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje visiškai sulenktos.",
+   "safety": "Sustok, jei alkūnės priekyje jauti aštrų skausmą.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Dirbk po vieną ranką."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Nustatyk skriemulį apačioje ir prikabink vieną rankeną.",
+    "Atsistok nugara į trosą ir ženk žingsnį į priekį.",
+    "Leisk rankai ištįsti už kūno, krūtinė nukreipta į priekį."
+   ],
+   "steps": [
+    "Alkūnę laikyk gale ir trauk rankeną link peties.",
+    "Trumpam suspausk.",
+    "Lėtai atleisk, kol ranka bus visiškai tiesi už tavęs."
+   ],
+   "good": "Apačioje ranka tiesi už kūno.",
+   "safety": "Jei skauda peties priekį, stovėk arčiau troso.",
+   "easier": "Daryk įprastą bicepso lenkimą su trosu.",
+   "harder": "Apačioje 1-2 sekundes išlaikyk tempimą."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Nustatyk suolą 45-60 laipsnių kampu ir atremk į jį krūtinę.",
+    "Leisk rankoms kaboti tiesiai žemyn.",
+    "Tvirtai spausk pirštus į grindis."
+   ],
+   "steps": [
+    "Kelk svorį lenkiant alkūnes, žastų visai nejudink.",
+    "Viršuje suspausk 1 sekundę.",
+    "Lėtai leisk, kol rankos bus tiesios."
+   ],
+   "good": "Apačioje rankos kabo tiesios, viršuje visiškai sulenktos.",
+   "easier": "Imk lengvesnius hantelius.",
+   "harder": "Viršuje laikyk 2 sekundes."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Nustatyk skriemulį virš galvos ir prikabink rankeną arba virvę.",
+    "Stovėk arti treniruoklio ir šiek tiek palink į priekį.",
+    "Alkūnes nejudamai laikyk prie kūno."
+   ],
+   "steps": [
+    "Spausk rankeną žemyn iki šlaunų, judinant tik dilbius.",
+    "Kai rankos bus tiesios, suspausk 1 sekundę, staigiai neištiesk alkūnių.",
+    "Leisk rankenai lėtai kilti, kol dilbiai bus krūtinės aukštyje."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje plaštakos krūtinės aukštyje.",
+   "safety": "Jei skauda alkūnes, naudok virvę ir mažesnį svorį.",
+   "easier": "Naudok pasipriešinimo gumą.",
+   "harder": "Apačioje išskirk virvės galus."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Abiem rankomis laikyk vieną hantelį po viršutiniu disku.",
+    "Iškelk jį virš galvos ir vieną pėdą pastatyk šiek tiek į priekį.",
+    "Nuleisk šonkaulius ir nukreipk alkūnes į priekį."
+   ],
+   "steps": [
+    "Nejudink žastų ir leisk hantelį už galvos.",
+    "Sustok, kai alkūnės bus maždaug 90 laipsnių kampu arba pajusi patogų tempimą.",
+    "Ištiesk rankas aukštyn."
+   ],
+   "good": "Apačioje hantelis už kaklo, viršuje rankos tiesios.",
+   "safety": "Patikrink, ar hantelis gerai užfiksuotas. Jei skauda pečius iškėlus rankas virš galvos, vietoj to spausk trosą žemyn.",
+   "easier": "Dirbk viena ranka su mažu svoriu arba su trosu.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Atsigulk ant suolo, pėdos ant grindų.",
+    "Suimk EZ štangą pečių plotyje arba šiek tiek siauriau.",
+    "Ištiesk rankas ir žastus šiek tiek palenk link galvos."
+   ],
+   "steps": [
+    "Nejudink žastų ir lenk tik alkūnes.",
+    "Leisk štangą iškart už kaktos.",
+    "Ištiesk rankas, alkūnėms neleisk išsiskėsti."
+   ],
+   "good": "Apačioje štanga iškart už kaktos, viršuje rankos tiesios.",
+   "safety": "Svoris yra virš veido, todėl treniruokis su partneriu arba naudok hantelius. Jei skauda alkūnes, pereik prie troso spaudimo žemyn.",
+   "easier": "Naudok hantelius arba gulėk ant grindų.",
+   "harder": "Apačioje palauk 1 sekundę."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Suimk štangą pečių plotyje. Nesuartink rankų tiek, kad jos liestųsi.",
+    "Patrauk mentes atgal ir padėk pėdas ant grindų.",
+    "Atvesk štangą virš pečių."
+   ],
+   "steps": [
+    "Leisk štangą prie apatinės krūtinės, alkūnės arti šonkaulių.",
+    "Sustok, kai ji lengvai palies krūtinę.",
+    "Spausk, kol rankos bus tiesios."
+   ],
+   "good": "Štanga liečia krūtinę, viršuje rankos tiesios.",
+   "safety": "Naudok apsauginius strypus arba treniruokis su partneriu. Jei skauda riešus, suimk štangą šiek tiek plačiau.",
+   "easier": "Naudok hantelius arba treniruoklį.",
+   "harder": "Sustok 1 sekundę ant krūtinės."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Padėk vieną ranką ant suolo arba kelio ir pasilenk per klubus.",
+    "Nugarą laikyk tiesią.",
+    "Pakelk žastą iki kūno lygio ir sulenk alkūnę 90 laipsnių kampu."
+   ],
+   "steps": [
+    "Nejudink žasto ir vesk dilbį atgal.",
+    "Kai ranka bus tiesi, suspausk 1 sekundę.",
+    "Lėtai grįžk iki 90 laipsnių."
+   ],
+   "good": "Gale ranka visiškai tiesi.",
+   "easier": "Dirbk viena ranka su mažu svoriu.",
+   "harder": "Naudok trosą."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Abiem rankomis vertikaliai laikyk vieną hantelį arti krūtinės.",
+    "Pastatyk pėdas maždaug pečių plotyje, pirštus šiek tiek pasuk į išorę.",
+    "Alkūnės žemyn, krūtinė pakelta, pilvas įtemptas."
+   ],
+   "steps": [
+    "Kartu lenk klubus ir kelius ir sėsk tarp pėdų. Keliai juda pirštų kryptimi.",
+    "Leisk alkūnėms praeiti tarp kelių, o hantelį laikyk prie krūtinės.",
+    "Stumkis nuo grindų visa pėda. Krūtinė ir klubai kyla kartu."
+   ],
+   "good": "Šlaunys beveik lygiagrečios grindims arba tiek giliai, kiek gali nekeliant kulnų ir neapvalinant apatinės nugaros.",
+   "safety": "Neleisk hanteliui traukti tavęs į priekį. Jei taip vyksta, imk mažesnį svorį.",
+   "easier": "Tūpk be svorio arba iki dėžės.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Nustatyk štangą šiek tiek žemiau pečių ir padėk ją ant viršutinės nugaros, o ne ant kaklo.",
+    "Suspausk mentes, tvirtai laikyk štangą ir ženk 2-3 mažus žingsnius atgal.",
+    "Pastatyk pėdas maždaug pečių plotyje, pirštus šiek tiek pasuk į išorę."
+   ],
+   "steps": [
+    "Įkvėpk ir įtempk visą pilvo sritį.",
+    "Kartu lenk klubus ir kelius ir sėsk tarp pėdų. Keliai juda pirštų kryptimi.",
+    "Stumkis nuo grindų visa pėda. Krūtinė ir klubai kyla kartu."
+   ],
+   "good": "Šlaunys beveik lygiagrečios grindims arba tiek giliai, kiek gali nekeliant kulnų ir neapvalinant apatinės nugaros.",
+   "safety": "Nustatyk apsauginius strypus savo žemiausiame taške. Normalu, kad keliai šiek tiek pereina už pirštų; per jėgą laikant juos gale, krūvis tenka klubams ir apatinei nugarai.",
+   "easier": "Daryk „goblet“ pritūpimą arba tūpk iki dėžės.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Visiškai prispausk nugarą ir klubus prie atramos.",
+    "Padėk pėdas platformos viduryje, tarp klubų ir pečių pločio.",
+    "Prieš atleidžiant saugos fiksatorių, laikyk svorį kojomis."
+   ],
+   "steps": [
+    "Lenk kelius pirštų kryptimi ir leisk platformą.",
+    "Sustok, kai keliai bus maždaug 90 laipsnių kampu arba prieš pat klubams atsiplėšiant nuo atramos.",
+    "Stumk kulnais ir pėdų viduriu, pabaigoje kelių iki galo neužrakink."
+   ],
+   "good": "Apačioje keliai maždaug 90 laipsnių kampu, klubai prie atramos; viršuje keliai šiek tiek sulenkti.",
+   "safety": "Niekada staigiai neištiesk kelių. Laikykis už šoninių rankenų ir nedėk rankų ant kelių.",
+   "easier": "Imk mažesnį svorį ir sutrumpink judesį.",
+   "harder": "Dirbk po vieną koją."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stovėk tiesiai, pėdos klubų plotyje.",
+    "Laikyk hantelius prie šonų arba pradėk be svorio.",
+    "Įtempk pilvą ir žiūrėk į priekį."
+   ],
+   "steps": [
+    "Ženk vidutinį žingsnį į priekį.",
+    "Sulenk abu kelius ir leisk užpakalinį kelį, kol jis bus keli centimetrai nuo grindų.",
+    "Stumkis visa priekine pėda ir atsistok."
+   ],
+   "good": "Priekinė šlaunis beveik lygiagreti grindims, užpakalinis kelis sustoja jų nepalietęs.",
+   "safety": "Jei skauda kelius, žengti atgal paprastai patogiau.",
+   "easier": "Lik vietoje nežengiant arba už ko nors laikykis.",
+   "harder": "Daryk įtūpstus einant arba imk didesnį svorį."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stovėk priešais tvirtą dėžę ar suolą, ne aukštesnį nei kelis.",
+    "Padėk ant jo visą pėdą kartu su kulnu.",
+    "Įtempk pilvą ir žiūrėk į priekį."
+   ],
+   "steps": [
+    "Stumkis ant dėžės esančia pėda ir atsistok tiesiai.",
+    "Neatsispirk ant grindų esančia pėda; ji tik seka.",
+    "Lėtai nulipk ta pačia koja. Baik vieną pusę arba keisk kojas."
+   ],
+   "good": "Viršuje kelis ir klubas tiesūs, akimirką stovi ramiai.",
+   "safety": "Įsitikink, kad dėžė negali slysti ar apvirsti.",
+   "easier": "Naudok žemesnį laiptelį arba už ko nors laikykis.",
+   "harder": "Laikyk hantelius arba leiskis per 3 sekundes."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Prispausk nugarą prie atramos ir kelius nustatyk ties treniruoklio sukimosi ašimi.",
+    "Apatinę atramą nustatyk iškart virš kulkšnių.",
+    "Laikykis už šoninių rankenų."
+   ],
+   "steps": [
+    "Ištiesk kojas.",
+    "Viršuje suspausk 1 sekundę. Nemesk svorio spyriu.",
+    "Lėtai leisk, kol keliai bus maždaug 90 laipsnių kampu."
+   ],
+   "good": "Viršuje kojos tiesios, apačioje keliai sulenkti bent 90 laipsnių.",
+   "safety": "Po kryžminio raiščio operacijos ar skaudant kelį, prieš darant pasitark su specialistu.",
+   "easier": "Naudok mažą svorį neskausmingose ribose.",
+   "harder": "Dirbk po vieną koją arba viršuje laikyk 2 sekundes."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Kelius nustatyk ties treniruoklio sukimosi ašimi.",
+    "Atramą nustatyk šiek tiek virš kulnų, po blauzdomis.",
+    "Gulint spausk klubus į atramą. Sėdint tvirtai priveržk atramą virš šlaunų."
+   ],
+   "steps": [
+    "Trauk kulnus link sėdmenų.",
+    "Kai keliai sulenkti daugiau nei 90 laipsnių, suspausk 1 sekundę.",
+    "Lėtai atleisk, kol kojos bus beveik tiesios."
+   ],
+   "good": "Keliai lenkiasi daugiau nei 90 laipsnių, grįžtant kojos ištįsta.",
+   "safety": "Jei mėšlungis traukia užpakalinę šlaunų pusę, imk mažesnį svorį.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Dirbk po vieną koją. Jei salėje yra abu treniruokliai, sėdimas raumenį augina labiau."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Laikyk štangą prieš šlaunis pečių plotyje.",
+    "Pastatyk pėdas klubų plotyje, šiek tiek sulenk kelius ir išlaikyk tą kampą.",
+    "Pakelk krūtinę, pečius laikyk atgal."
+   ],
+   "steps": [
+    "Stumk klubus atgal, tarsi norėtum paliesti sieną už savęs.",
+    "Slink štangą žemyn arti kojų.",
+    "Sustok, kai klubai nebegali judėti toliau atgal, tada stumk juos į priekį ir atsistok."
+   ],
+   "good": "Daugumai žmonių štanga sustoja tarp vietos iškart po keliu ir blauzdos vidurio. Lemia tavo lankstumas, o ne grindys.",
+   "safety": "Neapvalink nugaros, kad nusileistum giliau. Jei skauda nugarą, pirma pasitark su specialistu.",
+   "easier": "Naudok hantelius ir sutrumpink judesį.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Laikyk hantelius prieš šlaunis, delnai į save.",
+    "Pastatyk pėdas klubų plotyje, šiek tiek sulenk kelius ir išlaikyk tą kampą.",
+    "Pakelk krūtinę, pečius laikyk atgal."
+   ],
+   "steps": [
+    "Stumk klubus atgal, tarsi norėtum paliesti sieną už savęs.",
+    "Leisk hanteliams slinkti žemyn arti kojų.",
+    "Sustok, kai klubai nebegali judėti toliau atgal, tada stumk juos į priekį ir atsistok."
+   ],
+   "good": "Daugumai žmonių hanteliai sustoja tarp vietos iškart po keliu ir blauzdos vidurio. Lemia tavo lankstumas, o ne grindys.",
+   "safety": "Neapvalink nugaros, kad nusileistum giliau. Jei skauda nugarą, pirma pasitark su specialistu.",
+   "easier": "Imk mažesnį svorį ir sutrumpink judesį.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Plačiai pastatyk pėdas ir pasuk pirštus 30-45 laipsnius į išorę.",
+    "Štanga virš pėdų vidurio. Suimk ją pečių plotyje, rankos tarp kojų.",
+    "Stumk kelius pirštų kryptimi, pakelk krūtinę ir laikyk pečius šiek tiek prieš štangą."
+   ],
+   "steps": [
+    "Įkvėpk, įtempk pilvą ir rankomis įtempk štangą.",
+    "Kelius laikyk išskėstus ir pėdomis stumk grindis į šalis.",
+    "Kai štanga praeis kelius, vesk klubus į priekį ir atsistok tiesiai. Leisk kontroliuojamai."
+   ],
+   "good": "Viršuje klubai ir keliai ištiesiami kartu, nesilošiant.",
+   "safety": "Svorių diskai gali būti labai arti kojų pirštų, todėl prieš keliant patikrink. Jei skauda kirkšnį, stovėk siauriau.",
+   "easier": "Daryk sumo trauką su svarsčiu.",
+   "harder": "Svorį didink mažais žingsniais."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Atremk apatinį menčių kraštą į suolą.",
+    "Padėk štangą su paminkštinimu į klubų linkį.",
+    "Pastatyk pėdas taip, kad viršuje blauzdos būtų vertikalios."
+   ],
+   "steps": [
+    "Šiek tiek pritrauk smakrą ir laikyk šonkaulius nuleistus.",
+    "Stumkis kulnais ir kelk klubus, kol jie bus pečių ir kelių lygyje.",
+    "Suspausk 1-2 sekundes ir lėtai leisk."
+   ],
+   "good": "Viršuje liemuo lygiagretus grindims, blauzdos vertikalios.",
+   "safety": "Įsitikink, kad suolas negali slysti. Viršuje spausk sėdmenis, o ne lenk nugarą.",
+   "easier": "Daryk sėdmenų tiltelį ant grindų.",
+   "harder": "Dirbk viena koja arba viršuje laikyk 3 sekundes."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Nustatyk skriemulį apačioje ir prikabink kulkšnies dirželį.",
+    "Stovėk veidu į treniruoklį, laikykis už jo ir šiek tiek palink į priekį.",
+    "Šiek tiek sulenk stovinčios kojos kelį ir įtempk pilvą."
+   ],
+   "steps": [
+    "Vesk koją atgal ir šiek tiek aukštyn nuo klubo.",
+    "Eik tik tiek, kol apatinė nugara nejuda, tada suspausk 1 sekundę.",
+    "Lėtai grįžk."
+   ],
+   "good": "Judesys baigiasi prieš išsilenkiant apatinei nugarai. Tai mažas judesys.",
+   "easier": "Daryk keturpėsčia padėtimi be svorio.",
+   "harder": "Viršuje laikyk 2-3 sekundes."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Atremk išorinę kelių pusę į atramas.",
+    "Sėdėk tiesiai arba šiek tiek palink nuo klubų į priekį.",
+    "Laikykis už rankenų ir įtempk pilvą."
+   ],
+   "steps": [
+    "Stumk kelius į šonus tiek, kiek patogu.",
+    "Suspausk 1 sekundę.",
+    "Lėtai suglausk, neleidžiant svoriams trankytis."
+   ],
+   "good": "Plačiausia padėtis, kurią pasieki nejudinant liemens.",
+   "safety": "Sustok, jei klubo šone jauti aštrų skausmą.",
+   "easier": "Naudok pasipriešinimo gumą.",
+   "harder": "Išskėstą padėtį laikyk 2-3 sekundes."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stovėk priešais maždaug kelių aukščio suolą.",
+    "Užpakalinės pėdos viršų padėk ant suolo.",
+    "Priekinę pėdą pastatyk pakankamai toli į priekį, kad apačioje jos kulnas liktų ant grindų."
+   ],
+   "steps": [
+    "Maždaug 80 procentų svorio laikyk ant priekinės pėdos.",
+    "Leiskis tiesiai žemyn ir priartink užpakalinį kelį prie grindų.",
+    "Stumkis visa priekine pėda ir atsistok."
+   ],
+   "good": "Priekinė šlaunis beveik lygiagreti grindims.",
+   "safety": "Pirma surask pusiausvyrą be svorio.",
+   "easier": "Užpakalinę pėdą laikyk ant grindų.",
+   "harder": "Pridėk hantelius. Kad labiau dirbtų sėdmenys, šiek tiek palink nuo klubų į priekį."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Priekinę pėdų pusę padėk ant laiptelio, kulnai laisvai kabo.",
+    "Už ko nors laikykis.",
+    "Kelius laikyk tiesius, bet neužrakintus."
+   ],
+   "steps": [
+    "Leisk kulnus, kol pajusi tempimą, ir palauk 1 sekundę.",
+    "Kelkis kuo aukščiau ant pėdų pagalvėlių.",
+    "Suspausk 1 sekundę ir leiskis 2-3 sekundes."
+   ],
+   "good": "Apačioje kulnai žemiau laiptelio, viršuje aukštai stovi ant pirštų.",
+   "safety": "Jei skauda Achilo sausgyslę, nesileisk iki galo.",
+   "easier": "Daryk abiem kojomis ant lygių grindų.",
+   "harder": "Dirbk po vieną pėdą."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Priekinę pėdų pusę padėk ant platformos.",
+    "Atramą nustatyk ant šlaunų, iškart virš kelių.",
+    "Atleisk saugos fiksatorių."
+   ],
+   "steps": [
+    "Leisk kulnus kuo žemiau ir palauk 1 sekundę.",
+    "Kelkis kuo aukščiau ir suspausk.",
+    "Lėtai grįžk."
+   ],
+   "good": "Apačioje jauti visą tempimą, viršuje pakyli iki galo.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Apačioje palauk 2 sekundes."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Pečių atramas nustatyk pagal savo ūgį.",
+    "Priekinę pėdų pusę padėk ant platformos.",
+    "Kelius laikyk tiesius, bet neužrakintus, ir įtempk pilvą."
+   ],
+   "steps": [
+    "Lėtai leisk kulnus, kol pajusi tempimą, ir palauk 1 sekundę.",
+    "Kelkis kuo aukščiau ant pėdų pagalvėlių.",
+    "Suspausk 1 sekundę ir lėtai leisk."
+   ],
+   "good": "Apačioje kulnai žemiau platformos, viršuje pasieki savo aukščiausią tašką.",
+   "safety": "Su dideliu svoriu neišlenk apatinės nugaros.",
+   "easier": "Daryk ant laiptelio be svorio.",
+   "harder": "Dirbk po vieną pėdą. Blauzdoms auginti stovint veiksmingiau nei sėdint."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Prispausk nugarą ir klubus prie atramos, pečius pakišk po pečių atramomis.",
+    "Padėk pėdas pečių plotyje platformos viduryje, pirštus šiek tiek pasuk į išorę.",
+    "Saugos fiksatorių atleisk tik tada, kai svorį laiko kojos."
+   ],
+   "steps": [
+    "Lenk kelius pirštų kryptimi ir lėtai leiskis.",
+    "Sustok, kai šlaunys bus lygiagrečios platformai arba prieš pakylant kulnams.",
+    "Stumk visa pėda ir kelių iki galo neužrakink."
+   ],
+   "good": "Šlaunys lygiagrečios platformai arba šiek tiek žemiau, kulnai nekyla.",
+   "safety": "Jei pėdos ant platformos per aukštai, apačioje klubai atsiplėšia nuo atramos ir krūvis tenka apatinei nugarai.",
+   "easier": "Daryk trumpą judesį su mažu svoriu.",
+   "harder": "Apačioje palauk 1-2 sekundes."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Atsigulk ant nugaros, keliai sulenkti.",
+    "Laikyk svorio diską ant krūtinės arba virš jos tiesiomis rankomis.",
+    "Priartink apatinę nugarą prie grindų."
+   ],
+   "steps": [
+    "Trauk šonkaulius link klubų ir pakelk mentes nuo grindų.",
+    "Suspausk 1 sekundę.",
+    "Lėtai leiskis, neatpalaiduojant pilvo."
+   ],
+   "good": "Mentės atsiplėšia nuo grindų, apatinė nugara lieka apačioje.",
+   "safety": "Jei skauda kaklą, viena ranka prilaikyk galvą.",
+   "easier": "Daryk pilvo susirietimus be svorio.",
+   "harder": "Viršuje laikyk 2 sekundes."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Suimk skersinį pečių plotyje.",
+    "Patrauk pečius toliau nuo ausų ir nustok suptis.",
+    "Šiek tiek pakreipk klubus po savimi."
+   ],
+   "steps": [
+    "Kelk kojas arba kelius prieš save.",
+    "Viršuje riesk klubus link krūtinės. Būtent ši dalis iš tikrųjų treniruoja pilvo raumenis.",
+    "Lėtai leisk nesisupant."
+   ],
+   "good": "Šlaunys aukščiau horizontalės, klubai riečiasi aukštyn.",
+   "safety": "Jei skauda pečius, naudok stovą su rankų atramomis.",
+   "easier": "Sulenk kelius.",
+   "harder": "Kojas laikyk tiesias."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Atsiklaupk veidu į skriemulį ir laikyk virvę abiejose galvos pusėse.",
+    "Klubus nejudamai laikyk virš kelių.",
+    "Pradėk ištiesta nugara."
+   ],
+   "steps": [
+    "Riesk liemenį, tarsi trauktum šonkaulius link klubų.",
+    "Kai alkūnės priartės prie šlaunų, suspausk 1 sekundę.",
+    "Lėtai kelkis, neatpalaiduojant pilvo."
+   ],
+   "good": "Alkūnės priartėja prie šlaunų vidurio, klubai nejuda.",
+   "safety": "Jei skauda nugarą, imk mažą svorį ir daryk trumpą judesį.",
+   "easier": "Daryk pilvo susirietimus ant grindų.",
+   "harder": "Apačioje laikyk 2 sekundes."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Atsigulk ant horizontalaus suolo ir tvirtai laikykis už jo virš galvos.",
+    "Pritrauk kelius ir pakelk klubus, kad svoris būtų ant viršutinės nugaros, o ne ant kaklo.",
+    "Ištiesk kojas aukštyn ir ištiesink kūną."
+   ],
+   "steps": [
+    "Išlaikyk tiesią liniją nuo pečių iki pėdų ir lėtai leiskis.",
+    "Sustok prieš išsilenkiant apatinei nugarai.",
+    "Kelkis ta pačia linija arba pritrauk kelius, kad grįžtum."
+   ],
+   "good": "Žemiausias taškas, kuriame dar gali išlaikyti tiesią liniją.",
+   "safety": "Nedėk svorio ant kaklo. Nedaryk to, jei turi nugaros ar kaklo problemų.",
+   "easier": "Kelius laikyk pritrauktus arba daryk tik leidimąsi.",
+   "harder": "Pirma viena koja tiesi, vėliau abi."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Nustatyk mažą suolo kampą ir užfiksuok pėdas.",
+    "Sukryžiuok rankas ant krūtinės.",
+    "Įtempk pilvą ir nuleisk šonkaulius."
+   ],
+   "steps": [
+    "Suapvalink nugarą ir leiskis slankstelis po slankstelio.",
+    "Sustok, kai mentės palies atramą.",
+    "Pilvo raumenimis vėl rieskis aukštyn."
+   ],
+   "good": "Apačioje mentės lengvai liečia atramą, viršuje liemuo beveik vertikalus.",
+   "safety": "Jei leidžiantis apatinė nugara išsilenkia, krūvis tenka jai. Jei skauda nugarą, daryk pilvo susirietimus.",
+   "easier": "Daryk pilvo susirietimus ant lygių grindų.",
+   "harder": "Laikyk svorio diską ant krūtinės."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Atsisėsk ant grindų, keliai sulenkti.",
+    "Loškis atgal tik tiek, kol nugara lieka tiesi.",
+    "Abiem rankomis laikyk svorį prieš krūtinę. Pradžioje kulnus laikyk ant grindų."
+   ],
+   "steps": [
+    "Suk pečius ir krūtinę į vieną pusę.",
+    "Trumpam sustok, kai svoris bus prie klubo.",
+    "Suk per vidurį į kitą pusę."
+   ],
+   "good": "Į šoną sukasi krūtinė, ne tik rankos.",
+   "safety": "Sukimasis su svoriu gali pertempti apatinę nugarą. Nedaryk to, jei turi disko išvaržą.",
+   "easier": "Daryk be svorio, pėdos ant grindų.",
+   "harder": "Pakelk pėdas."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Atramą nustatyk iškart žemiau klubų linkio, kad galėtum laisvai lenktis per klubus.",
+    "Užfiksuok pėdas ant platformos.",
+    "Laikyk svorio diską ant krūtinės, nugara tiesi."
+   ],
+   "steps": [
+    "Nejudink nugaros ir lenkis į priekį per klubus.",
+    "Sustok, kai pajusi tempimą užpakalinėje šlaunų pusėje.",
+    "Suspausk sėdmenis ir kelkis, kol kūnas bus vienoje linijoje."
+   ],
+   "good": "Viršuje galva, nugara ir kojos vienoje linijoje, nesilenkiant atgal.",
+   "safety": "Jei atrama per aukštai, dirba apatinė nugara. Jei skauda nugarą, pradėk be svorio.",
+   "easier": "Nenaudok svorio ir sutrumpink judesį.",
+   "harder": "Viršuje laikyk 2 sekundes."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Padėk alkūnes po pečiais.",
+    "Paprašyk ko nors uždėti svorio diską ant apatinės nugaros, arti klubų.",
+    "Pastatyk pėdas klubų plotyje."
+   ],
+   "steps": [
+    "Suspausk sėdmenis ir nuleisk šonkaulius.",
+    "Alkūnėmis stumk grindis ir laikyk kūną tiesų.",
+    "Sustok, kai sugenda technika, ir paprašyk pirma nuimti diską."
+   ],
+   "good": "Dirbk pagal laiką, pradėk nuo 20-30 sekundžių. Serija baigiasi, kai prarandi tiesią liniją.",
+   "safety": "Iškart sustok, jei pradeda skaudėti nugarą.",
+   "easier": "Daryk lentą be svorio arba ant kelių.",
+   "harder": "Vietoj laiko mažais žingsniais didink svorį."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Suimk štangą pečių plotyje arba šiek tiek plačiau.",
+    "Stovėk tiesiai, rankos laisvai kabo.",
+    "Įtempk pilvą, smakrą laikyk lygiai."
+   ],
+   "steps": [
+    "Kelk pečius tiesiai aukštyn link ausų.",
+    "Suspausk 1-2 sekundes.",
+    "Lėtai leisk, kol pečiai bus visai nuleisti."
+   ],
+   "good": "Viršuje pečiai aukščiausiame taške, apačioje visiškai ištempti.",
+   "safety": "Nesuk pečių ratu; tai tik didina trintį sąnaryje.",
+   "easier": "Naudok hantelius.",
+   "harder": "Viršuje laikyk 3 sekundes."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Laikyk hantelius prie šonų, delnai į kūną.",
+    "Stovėk tiesiai, rankos laisvai kabo.",
+    "Vieną pėdą gali pastatyti šiek tiek į priekį."
+   ],
+   "steps": [
+    "Kelk pečius tiesiai aukštyn.",
+    "Suspausk 1-2 sekundes.",
+    "Lėtai leisk iki galo."
+   ],
+   "good": "Viršuje pečiai aukščiausiame taške, apačioje atpalaiduoti.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Imk mažą svorį ir laikyk rankas maždaug 30 laipsnių į šonus; taip gali labiau dirbti viršutinės nugaros raumenys."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Nustatyk skriemulį apačioje ir prikabink tiesią rankeną.",
+    "Ženk žingsnį atgal ir stovėk tiesiai.",
+    "Suimk rankeną pečių plotyje, rankos tiesios."
+   ],
+   "steps": [
+    "Kelk pečius aukštyn. Jie gali šiek tiek judėti atgal, paskui trosą.",
+    "Suspausk 1-2 sekundes.",
+    "Lėtai nuleisk."
+   ],
+   "good": "Viršuje pečiai aukščiausiame taške, apačioje visiškai ištempti.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Viršuje laikyk 3 sekundes."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Nustatyk apsauginius strypus taip, kad štanga būtų iškart žemiau kelių.",
+    "Pastatyk pėdas klubų plotyje ir suimk štangą kojų išorėje.",
+    "Stumk klubus atgal, ištiesk nugarą ir įtempk rankas."
+   ],
+   "steps": [
+    "Įkvėpk ir įtempk pilvą.",
+    "Stumk klubus į priekį ir atsistok tiesiai, štanga arti kojų.",
+    "Stumk klubus atgal ir kontroliuojamai leisk štangą. Netrenk jos į apsauginius strypus."
+   ],
+   "good": "Viršuje klubai ištiesti, stovi tiesiai.",
+   "safety": "Dažniausia klaida yra per didelis svoris, nes judesys trumpas. Jei nugara apvalėja, imk mažiau.",
+   "easier": "Daryk rumunišką trauką.",
+   "harder": "Nustatyk štangą žemiau, ties blauzdomis."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stovėk „trap bar“ štangos viduryje ir suimk rankenas per vidurį.",
+    "Laikyk nugarą tiesią ir pakelk štangą kojomis.",
+    "Stovėk tiesiai, rankos laisvai kabo."
+   ],
+   "steps": [
+    "Kelk pečius aukštyn ir labai šiek tiek atgal.",
+    "Suspausk 1-2 sekundes.",
+    "Lėtai leisk. Po serijos štangą padėk kojų jėga."
+   ],
+   "good": "Viršuje pečiai aukščiausiame taške, apačioje visiškai ištempti.",
+   "safety": "Štangą kelk ir padėk tiesia nugara, kaip atliekant „deadlift“ trauką.",
+   "easier": "Naudok hantelius.",
+   "harder": "Viršuje laikyk 3 sekundes."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Padėk dilbį ant suolo, riešas už krašto.",
+    "Pasuk delną aukštyn.",
+    "Tvirtai laikyk hantelį."
+   ],
+   "steps": [
+    "Leisk riešui lėtai lenktis žemyn.",
+    "Apačioje palauk 1 sekundę.",
+    "Lenk riešą aukštyn ir suspausk."
+   ],
+   "good": "Apačioje riešas visiškai atlenktas, viršuje sulenktas.",
+   "safety": "Neleisk hanteliui riedėti ant pirštų galų, nes tai pertempia riešą.",
+   "easier": "Imk mažesnį svorį.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Padėk dilbį ant suolo arba šlaunies, riešas už krašto.",
+    "Pasuk delną žemyn.",
+    "Rinkis mažą svorį."
+   ],
+   "steps": [
+    "Leisk riešui lėtai lenktis žemyn.",
+    "Apačioje trumpam sustok.",
+    "Kelk plaštakos viršų ir trumpam suspausk."
+   ],
+   "good": "Apačioje riešas sulenktas, viršuje plaštaka dilbio lygyje arba šiek tiek aukščiau.",
+   "safety": "Jei turi teniso alkūnės skausmą, pirma pasitark su specialistu.",
+   "easier": "Naudok pasipriešinimo gumą.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Suimk štangą pečių plotyje, delnai žemyn.",
+    "Alkūnes nejudamai laikyk prie kūno.",
+    "Riešus laikyk vienoje linijoje su dilbiais."
+   ],
+   "steps": [
+    "Riešus laikyk tiesius ir lenk rankas, keliant štangą prieš pečius.",
+    "Trumpam sustok.",
+    "Lėtai leisk, kol rankos bus tiesios."
+   ],
+   "good": "Apačioje rankos tiesios, viršuje dilbiai beveik vertikalūs.",
+   "safety": "Jei skauda riešus, naudok EZ štangą.",
+   "easier": "Daryk plaktuko lenkimus.",
+   "harder": "Leisk svorį 4 sekundes."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Atlaisvink kelią, kuriuo eisi.",
+    "Atsistok tarp svorių, laikyk nugarą tiesią ir pakelk juos kojomis.",
+    "Krūtinę laikyk pakeltą, pečius atgal."
+   ],
+   "steps": [
+    "Įtempk pilvą ir eik trumpais, lygiais žingsniais.",
+    "Neleisk svoriams suptis.",
+    "Sustok nuėjus pasirinktą atstumą, sulenk kelius ir padėk svorius."
+   ],
+   "good": "Eik pagal atstumą arba laiką: 20-40 metrų arba 20-40 sekundžių.",
+   "safety": "Padėk svorius, kai sugenda laikysena. Nemesk jų ant pėdų.",
+   "easier": "Imk mažesnį svorį arba rinkis trumpesnį atstumą.",
+   "harder": "Nešk svorį tik vienoje rankoje."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Suglausk du svorio diskus lygiosiomis pusėmis į išorę.",
+    "Keturis pirštus padėk vienoje pusėje, nykštį kitoje.",
+    "Pėdų nelaikyk po diskais."
+   ],
+   "steps": [
+    "Tvirtai suspausk diskus pirštais, pakelk ir laikyk prie šono.",
+    "Stovėk tiesiai, petys atgal.",
+    "Padėk juos, kol dar nepradėjo slysti iš rankos."
+   ],
+   "good": "Laikyk pagal laiką: 15-30 sekundžių.",
+   "safety": "Diskai gali nukristi ant pėdų, todėl avėk uždarus batus.",
+   "easier": "Naudok vieną storesnį diską.",
+   "harder": "Laikyk ilgiau arba imk didesnį svorį."
+  }
+ }
 }

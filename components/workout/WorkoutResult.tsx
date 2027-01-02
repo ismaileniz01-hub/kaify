@@ -7,6 +7,9 @@ import { Figure } from "@/components/app-ui/Figure";
 import { Ring } from "@/components/app-ui/Ring";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { FormText } from "@/lib/form-coach/load-text";
+import { localeFor } from "@/lib/i18n/format";
+import { useLang, type LangCode } from "@/lib/lang-context";
+import { weightIn, weightUnit } from "@/lib/units";
 import { clock, doneOf, type RunExercise, type RunSummary, type WorkoutRun } from "@/lib/training/workout-run";
 
 export type SendState = "sending" | "sent" | { error: string };
@@ -17,7 +20,7 @@ type Props = {
   text: FormText;
   send: SendState;
   nameOf: (exercise: RunExercise) => string;
-  lang: string;
+  lang: LangCode;
   onRetry: () => void;
 };
 
@@ -28,6 +31,7 @@ const PARTY_MS = 900;
 /** Arrives in order: the ring, the verdict, the figures, the two notes, then every exercise. */
 export function WorkoutResult({ run, summary, text, send, nameOf, lang, onRetry }: Props) {
   const { ui, issues } = text;
+  const { unit: units } = useLang();
   const ring = useRef<HTMLDivElement>(null);
   const isComplete = summary.sets >= summary.plannedSets;
   useEffect(() => {
@@ -37,12 +41,12 @@ export function WorkoutResult({ run, summary, text, send, nameOf, lang, onRetry 
   }, [isComplete]);
 
   const at = (i: number) => ({ "--i": i }) as CSSProperties;
-  const inMinutes = new Intl.NumberFormat(lang, { style: "unit", unit: "minute", maximumFractionDigits: 0 });
+  const inMinutes = new Intl.NumberFormat(localeFor(lang), { style: "unit", unit: "minute", maximumFractionDigits: 0 });
   const clean: [string, string] = ["#2dd4a7", "#3ddc97"];
   const figures: Array<[label: string, value: number, format: (n: number) => string, unit?: string]> = [
     ...(summary.reps > 0 ? [[ui.reps, summary.reps, whole] as [string, number, typeof whole]] : []),
     ...(summary.clean !== null ? [[ui.clean_reps, summary.clean, whole, "%"] as [string, number, typeof whole, string]] : []),
-    ...(summary.loadKg > 0 ? [[ui.total_weight, summary.loadKg, whole, "kg"] as [string, number, typeof whole, string]] : []),
+    ...(summary.loadKg > 0 ? [[ui.total_weight, weightIn(summary.loadKg, units), whole, weightUnit(units)] as [string, number, typeof whole, string]] : []),
     [ui.time, summary.minutes, (n) => inMinutes.format(n)],
   ];
   return (

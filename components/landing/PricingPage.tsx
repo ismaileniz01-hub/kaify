@@ -1,0 +1,499 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import dynamic from "next/dynamic";
+import { Suspense, useCallback, useEffect, useState, type ReactNode } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Check, Crown, MegaphoneOff, Sparkles, X, Zap } from "lucide-react";
+import { LandingNav } from "./LandingNav";
+import { LandingFooter } from "./LandingFooter";
+import { PricingBillingToggle } from "./PricingBillingToggle";
+import { PricingHero } from "./pricing/PricingHero";
+import { PlanFinder } from "./pricing/PlanFinder";
+import { PricingFinale } from "./pricing/PricingFinale";
+import { RenewPanel, signInFor } from "./pricing/RenewPanel";
+import { usePlanCarousel } from "./pricing/use-plan-carousel";
+import { LandingMotion } from "./motion/LandingMotion";
+import { InlineAlert } from "@/components/InlineAlert";
+import { useBillingPortal } from "@/components/billing/useBillingPortal";
+import { useSessionOptional } from "@/lib/session-contexts";
+import { useNativeApp } from "@/lib/native/platform";
+import { ProductEventBeacon } from "@/components/analytics/ProductEventBeacon";
+import { CHECKOUT_DONE_PATH, hasFullPlan } from "@/lib/auth/post-auth-redirect";
+import { useLang } from "@/lib/lang-context";
+import { TRIAL_DAYS, TRIAL_PRICE_USD } from "@/lib/billing/trial";
+import {
+  PAYMENT_BUYER_TERMS_URL,
+  PAYMENT_PRIVACY_URL,
+  REFUND_PATH,
+} from "@/lib/legal/constants";
+import {
+  ELSEWHERE_COACH,
+  ELSEWHERE_PRICE,
+  NO_ADS_PERK,
+  PRICING_PLANS,
+  formatPrice,
+  getChargedAmount,
+  getDailyPrice,
+  getMonthlySaving,
+  type BillingInterval,
+  type PlanId,
+  type PricingPlan,
+} from "@/lib/marketing/pricing-plans";
+
+/** Phones open the plan row on the recommended plan. */
+const POPULAR_INDEX = Math.max(0, PRICING_PLANS.findIndex((plan) => plan.popular));
+
+/** The longest usage bar. */
+const TOP_USAGE = Math.max(...PRICING_PLANS.map((plan) => plan.usage));
+
+const PLAN_ICON: Record<PlanId, typeof Zap> = { essential: Sparkles, pro: Zap, premium: Crown };
+
+/** `/pricing?checkout=<plan>` (app hand-off) continues on the Creem checkout page. */
+function CheckoutPlanRedirect() {
+  const searchParams = useSearchParams();
+
+  useEffect(() => {
+    let cancelled = false;
+    void (async () => {
+      const { isWebCheckoutContext, parseCheckoutPlanParam } = await import(
+        "@/lib/billing/native-web-checkout"
+      );
+      if (cancelled || !(await isWebCheckoutContext())) return;
+      const planId = parseCheckoutPlanParam(searchParams.get("checkout"));
+      // Plan choice, withdrawal acknowledgement and payment live on /checkout.
+      if (planId) window.location.replace(`/checkout?plan=${planId}&interval=monthly`);
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [searchParams]);
+
+  return null;
+}
+
+/** Payments started before 2026-12-30 come back to `/pricing?checkout_return=creem`. */
+function WebCheckoutReturn() {
+  const router = useRouter();
+  const returned = useSearchParams().get("checkout_return") === "creem";
+  useEffect(() => {
+    if (returned) router.replace(CHECKOUT_DONE_PATH);
+  }, [returned, router]);
+  return null;
+}
+
+function PlanCheckoutButton({
+  plan,
+  interval,
+  className,
+  children,
+  hasPlan,
+  onManagePlan,
+}: {
+  plan: PricingPlan;
+  interval: BillingInterval;
+  className: string;
+  children: ReactNode;
+  hasPlan: boolean;
+  onManagePlan: () => void;
+}) {
+  const router = useRouter();
+  const session = useSessionOptional();
+  const profile = session?.profile ?? null;
+  const native = useNativeApp();
+  const { t } = useLang();
+
+  const handleClick = useCallback(() => {
+    void (async () => {
+      const { isWebCheckoutContext } = await import(
+        "@/lib/billing/native-web-checkout"
+      );
+      if (!(await isWebCheckoutContext())) {
+        const { WEB_PRICING_URL } = await import(
+          "@/lib/billing/native-web-checkout"
+        );
+        const { openExternalUrl } = await import("@/lib/native/open-external");
+        await openExternalUrl(WEB_PRICING_URL);
+        return;
+      }
+      let userId = profile?.id ?? null;
+      let subscribed = hasPlan || hasFullPlan(profile);
+      if (!userId) {
+        const { fetchWebCheckoutProfile } = await import(
+          "@/lib/billing/web-checkout-profile"
+        );
+        const fetched = await fetchWebCheckoutProfile();
+        if (!fetched) {
+          // Renewing members have an account: sign in, then on to payment.
+          const renew = new URLSearchParams(window.location.search).get("renew") === "1";
+          router.push(
+            renew
+              ? signInFor(`/checkout?plan=${plan.id}&interval=${interval}`)
+              : `/signup?next=${encodeURIComponent(`/checkout?plan=${plan.id}&interval=${interval}`)}`,
+          );
+          return;
+        }
+        userId = fetched.id;
+        subscribed = hasFullPlan(fetched);
+      }
+      if (subscribed) {
+        onManagePlan();
+        return;
+      }
+      // The branded /checkout page collects the withdrawal acknowledgement.
+      void import("@/lib/events/client-beacon").then(({ postClientProductEvent }) => {
+        postClientProductEvent({
+          name: "acquisition.cta_clicked",
+          requireConsent: true,
+          properties: { page: "pricing", cta: plan.id },
+        });
+      });
+      router.push(`/checkout?plan=${plan.id}&interval=${interval}`);
+    })();
+  }, [
+    hasPlan,
+    interval,
+    onManagePlan,
+    plan.id,
+    profile,
+    router,
+  ]);
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={handleClick}
+        className={className}
+      >
+        {native
+          ? t("pricing.available_on_web")
+          : hasPlan
+            ? t("pricing.cta.manage_plan")
+            : children}
+      </button>
+    </>
+  );
+}
+
+/**
+ * The paid 3-day trial ($1.99 by card, lower limits, never renews). Web only,
+ * because the store apps sell through in-app purchase.
+ * Hidden for members who already have a plan or the trial.
+ */
+function TrialOfferCard({ hidden }: { hidden: boolean }) {
+  const { t } = useLang();
+  const [web, setWeb] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    void import("@/lib/billing/native-web-checkout").then(async ({ isWebCheckoutContext }) => {
+      const ok = await isWebCheckoutContext();
+      if (!cancelled) setWeb(ok);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  if (!web || hidden) return null;
+  const price = formatPrice(TRIAL_PRICE_USD);
+  return (
+    <div className="pp-trial">
+      <div className="pp-trial-copy">
+        <span className="pp-trial-badge">{t("pricing.trial.badge")}</span>
+        <h3 className="landing-display pp-trial-title">{t("pricing.trial.title", { days: TRIAL_DAYS, price })}</h3>
+        <p className="pp-trial-body">{t("pricing.trial.body")}</p>
+        <ul className="pp-trial-points">
+          {(["point2", "point3"] as const).map((point) => (
+            <li key={point}>
+              <Check className="h-4 w-4" strokeWidth={3} aria-hidden />
+              {t(`pricing.trial.${point}`)}
+            </li>
+          ))}
+        </ul>
+        <Link href="/checkout/trial" className="landing-btn landing-btn--primary landing-btn--lg">
+          {t("pricing.trial.cta", { price })}
+        </Link>
+      </div>
+      <Image src="/avatars/kai-level-1.webp" alt="" width={503} height={512} sizes="16rem" className="pp-trial-kai" />
+    </div>
+  );
+}
+
+const StepUpChallenge = dynamic(
+  () => import("@/components/auth/StepUpChallenge").then((m) => m.StepUpChallenge),
+  { ssr: false },
+);
+
+export function PricingPage() {
+  const [billingInterval, setBillingInterval] = useState<BillingInterval>("yearly");
+  const native = useNativeApp();
+  const { lang, t } = useLang();
+  const session = useSessionOptional();
+  const hasPlan = hasFullPlan(session?.profile);
+  const {
+    openPortal,
+    portalLoading,
+    needsStepUp,
+    setNeedsStepUp,
+    portalError,
+  } = useBillingPortal();
+  const { trackRef, active, goTo } = usePlanCarousel(PRICING_PLANS.length, POPULAR_INDEX);
+
+  // Defense in depth: middleware and NativeAppEntry send the store app to
+  // /login. Browsers get the full page in the server HTML (K-083): only a
+  // confirmed native shell hides prices and the external purchase CTA.
+  if (native === true) {
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-black">
+        <div className="h-9 w-9 animate-spin rounded-full border-2 border-white/15 border-t-purple-400" />
+      </div>
+    );
+  }
+
+  return (
+    <div className="landing-site pp">
+      <ProductEventBeacon name="acquisition.pricing_viewed" page="pricing" />
+      <Suspense fallback={null}>
+        <WebCheckoutReturn />
+      </Suspense>
+      <Suspense fallback={null}>
+        <CheckoutPlanRedirect />
+      </Suspense>
+      <LandingNav pricingPage />
+      <main>
+        <PricingHero />
+
+        <section id="plans" className="pp-plans" aria-labelledby="pp-plans-title">
+          <h2 id="pp-plans-title" className="sr-only">
+            {t("pricing.plans.pick")}
+          </h2>
+          <div className="landing-container">
+            <Suspense fallback={null}>
+              <RenewPanel />
+            </Suspense>
+            <div className="pp-controls">
+              <PricingBillingToggle value={billingInterval} onChange={setBillingInterval} />
+              <div className="pp-picker" role="group" aria-label={t("pricing.plans.pick")}>
+                {PRICING_PLANS.map((plan, index) => (
+                  <button
+                    key={plan.id}
+                    type="button"
+                    className="pp-picker-btn"
+                    data-plan={plan.id}
+                    aria-pressed={index === active}
+                    onClick={() => goTo(index)}
+                  >
+                    {t(`pricing.plan.${plan.id}.name`)}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {(portalError || needsStepUp) && (
+              <div className="mx-auto mt-6 max-w-lg">
+                {portalError ? (
+                  <InlineAlert variant="error" message={portalError} />
+                ) : null}
+                {needsStepUp ? (
+                  <div className="mt-3">
+                    <StepUpChallenge
+                      onCancel={() => setNeedsStepUp(false)}
+                      onVerified={() => {
+                        setNeedsStepUp(false);
+                        void openPortal();
+                      }}
+                    />
+                  </div>
+                ) : null}
+              </div>
+            )}
+
+            <div className="pricing-cards pp-cards" ref={trackRef}>
+              {PRICING_PLANS.map((plan, index) => {
+                const planName = t(`pricing.plan.${plan.id}.name`);
+                const Icon = PLAN_ICON[plan.id];
+                return (
+                  <div
+                    key={plan.id}
+                    className="pricing-plan-column"
+                    data-plan-column
+                    data-active={index === active}
+                    data-reveal
+                  >
+                    <article
+                      className={`pp-plan pp-plan--${plan.id}`}
+                      data-popular={plan.popular ? "true" : undefined}
+                      data-tilt
+                      aria-labelledby={`pp-plan-${plan.id}`}
+                    >
+                      <span className="pp-plan-shine" aria-hidden />
+                      {plan.popular && (
+                        <div className="pricing-popular-badge">{t("landing.pricing.most_popular")}</div>
+                      )}
+
+                      <div className="pp-plan-head">
+                        <span className="pp-plan-icon" aria-hidden>
+                          <Icon className="h-5 w-5" />
+                        </span>
+                        <h3 id={`pp-plan-${plan.id}`} className="pp-plan-name">
+                          {planName}
+                        </h3>
+                      </div>
+                      <p className="pp-plan-desc">{t(`pricing.plan.${plan.id}.description`)}</p>
+
+                      <div className="pp-price">
+                        <span key={billingInterval} className="pricing-amount pp-amount">
+                          {formatPrice(getDailyPrice(plan, billingInterval))}
+                        </span>
+                        <span className="pp-price-unit">/ {t("pricing.unit.day")}</span>
+                        {billingInterval === "yearly" && (
+                          <s className="pp-price-was" aria-hidden>
+                            {formatPrice(getDailyPrice(plan, "monthly"))}
+                          </s>
+                        )}
+                      </div>
+                      {/* The daily price never stands alone: this is what the card is charged. */}
+                      <p className="pp-charged">
+                        {t(billingInterval === "monthly" ? "pricing.day.charged_month" : "pricing.day.charged_year", {
+                          amount: formatPrice(getChargedAmount(plan, billingInterval)),
+                        })}
+                      </p>
+
+                      <p className="pp-save">
+                        {t("pricing.save.line", { amount: getMonthlySaving(plan, billingInterval) })}
+                      </p>
+
+                      <span className="landing-magnet pp-plan-cta" data-magnetic>
+                        <PlanCheckoutButton
+                          plan={plan}
+                          interval={billingInterval}
+                          hasPlan={hasPlan}
+                          onManagePlan={() => void openPortal()}
+                          className={`landing-btn landing-btn--lg w-full ${
+                            plan.popular ? "landing-btn--primary" : "landing-btn--ghost"
+                          } ${portalLoading && hasPlan ? "opacity-70" : ""}`}
+                        >
+                          {plan.popular
+                            ? t("pricing.cta.start_pro")
+                            : t("pricing.cta.get_plan", { plan: planName })}
+                        </PlanCheckoutButton>
+                      </span>
+
+                      <div className="pp-usage">
+                        <span className="pp-usage-name">{t(`pricing.usage.${plan.id}`)}</span>
+                        <span className="pp-usage-bar" aria-hidden>
+                          <span style={{ width: `${(plan.usage / TOP_USAGE) * 100}%` }} />
+                        </span>
+                      </div>
+
+                      <ul className="pp-perks">
+                        {plan.perks.map((perk, perkIndex) => {
+                          const noAds = perk === NO_ADS_PERK;
+                          return (
+                            <li key={`${plan.id}-${perkIndex}`} className={noAds ? "pp-no-ads" : undefined}>
+                              <span className="pp-perk-check" aria-hidden>
+                                {noAds ? <MegaphoneOff strokeWidth={2.5} /> : <Check strokeWidth={3} />}
+                              </span>
+                              <span>{t(`pricing.plan.${plan.id}.perk.${perkIndex}`)}</span>
+                            </li>
+                          );
+                        })}
+                        {plan.missing.map((_, index) => (
+                          <li key={`${plan.id}-missing-${index}`} className="pp-missing">
+                            <span className="pp-missing-mark" role="img" aria-label={t("pricing.not_included")}>
+                              <X strokeWidth={2.5} aria-hidden />
+                            </span>
+                            <span>{t(`pricing.plan.${plan.id}.missing.${index}`)}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </article>
+                  </div>
+                );
+              })}
+            </div>
+
+            <p className="pp-every">{t("pricing.every_plan")}</p>
+            <div className="pp-region">
+              <p>{t("pricing.save.basis")}</p>
+              <details>
+                <summary>{t("pricing.save.how")}</summary>
+                <p>{t("pricing.day.explain")}</p>
+                <p>{t("limit.week_rule")}</p>
+                <p>
+                  {t("pricing.save.explain", {
+                    calories: formatPrice(ELSEWHERE_PRICE.calories),
+                    workout: formatPrice(ELSEWHERE_PRICE.workout),
+                    body: formatPrice(ELSEWHERE_PRICE.body),
+                    habit: formatPrice(ELSEWHERE_PRICE.habit),
+                    coach: formatPrice(ELSEWHERE_COACH.essential),
+                    weekly: formatPrice(ELSEWHERE_COACH.pro),
+                    daily: formatPrice(ELSEWHERE_COACH.premium),
+                  })}
+                </p>
+              </details>
+            </div>
+
+            <TrialOfferCard hidden={hasPlan || session?.profile?.tier === "trial"} />
+
+            <div className="pp-legal" data-reveal>
+              <p>{t("pricing.legal_disclosure")}</p>
+              <p className="pp-legal-warning">{t("pricing.health_warning_short")}</p>
+              <p className="pp-legal-links">
+                <a href={PAYMENT_BUYER_TERMS_URL} target="_blank" rel="noopener noreferrer">
+                  {t("pricing.payment_buyer_terms")}
+                </a>
+                <a href={REFUND_PATH} target="_blank" rel="noopener noreferrer">
+                  {t("legal.refund")}
+                </a>
+                <a href={PAYMENT_PRIVACY_URL} target="_blank" rel="noopener noreferrer">
+                  {t("pricing.payment_privacy")}
+                </a>
+                <Link href="/terms">{t("legal.terms")}</Link>
+                <Link href="/disclaimer">{t("legal.disclaimer")}</Link>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section id="find" className="home-section pp-find" aria-labelledby="pp-find-title">
+          <div className="landing-container">
+            <header className="home-head home-head--center" data-reveal>
+              <h2 id="pp-find-title" className="landing-display home-h2">
+                {t("pricing.finder.title")}
+              </h2>
+              <p className="landing-lead">{t("pricing.finder.lead")}</p>
+            </header>
+            <PlanFinder
+              interval={billingInterval}
+              showTrial={!hasPlan && session?.profile?.tier !== "trial"}
+              action={(plan) => (
+                <PlanCheckoutButton
+                  plan={plan}
+                  interval={billingInterval}
+                  hasPlan={hasPlan}
+                  onManagePlan={() => void openPortal()}
+                  className="landing-btn landing-btn--primary landing-btn--lg w-full"
+                >
+                  {t("pricing.cta.get_plan", { plan: t(`pricing.plan.${plan.id}.name`) })}
+                </PlanCheckoutButton>
+              )}
+            />
+          </div>
+        </section>
+
+        <PricingFinale
+          disclaimer={t("pricing.final.disclaimer", {
+            interval:
+              billingInterval === "yearly"
+                ? t("pricing.yearly").toLocaleLowerCase(lang)
+                : t("pricing.monthly").toLocaleLowerCase(lang),
+          })}
+        />
+      </main>
+      <LandingFooter />
+      <LandingMotion />
+    </div>
+  );
+}

@@ -8,6 +8,7 @@ import type { MessageType } from "@/lib/types/database.types";
 import { WorkoutPlanCard } from "@/components/chat/WorkoutPlanCard";
 import { ChatFoodCard } from "@/components/chat/ChatFoodCard";
 import { ChatScoreCard } from "@/components/chat/ChatScoreCard";
+import { buildMuscleRadar } from "@/lib/chat/muscle-radar";
 import { resolvePhysiqueCard } from "@/lib/kaios/context/physique-summary";
 import {
   displayPlanLabel,
@@ -56,6 +57,7 @@ function scorePayloadToAnalysis(payload: Record<string, unknown>, fallbackText?:
   const analysis = (payload.analysis ?? payload) as Record<string, unknown>;
   return {
     overallScore,
+    scores: rawScores,
     categories,
     tips: Array.isArray(analysis.tips) ? (analysis.tips as string[]) : [],
   };
@@ -134,6 +136,7 @@ export function ChatRichCard({
         <ChatScoreCard
           overallScore={a.overallScore}
           categories={a.categories}
+          radar={buildMuscleRadar(a.scores, before?.scores ?? null)}
           previousScore={before && before.overallScore > 0 ? before.overallScore : null}
           fresh={fresh}
           primary={primary}

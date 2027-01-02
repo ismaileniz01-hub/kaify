@@ -683,5 +683,1661 @@
    "cue": "Chọn mức tạ nhẹ hơn."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Quỳ trên thảm và đặt hai tay rộng hơn vai một chút, ngón tay hướng về trước.",
+    "Di chuyển tay về trước cho đến khi đầu, lưng, hông và gối tạo thành một đường thẳng.",
+    "Siết bụng và mông. Hông giữ thẳng, không đẩy ra sau."
+   ],
+   "steps": [
+    "Gập khuỷu tay và hạ ngực xuống giữa hai tay, bắp tay cách thân khoảng 45-60 độ.",
+    "Dừng khi ngực còn cách sàn vài centimet.",
+    "Đẩy sàn và nâng ngực cùng lúc với hông."
+   ],
+   "good": "Ngực xuống rất gần sàn và tay duỗi thẳng ở trên.",
+   "safety": "Tì lên phần mềm ngay phía trên xương bánh chè, không tì lên chính xương bánh chè.",
+   "easier": "Tập ở tư thế đứng, tay đặt lên tường hoặc mặt bàn bếp.",
+   "harder": "Hạ xuống trong 3-4 giây, hoặc bắt đầu bằng vài lần chống đẩy thường."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Đặt hai tay rộng hơn vai một chút, ngón tay hướng về trước.",
+    "Giữ hai chân khép lại hoặc rộng bằng hông, đứng trên mũi chân.",
+    "Siết bụng và mông để đầu, lưng, hông và gót chân tạo thành một đường thẳng."
+   ],
+   "steps": [
+    "Gập khuỷu tay và hạ ngực xuống giữa hai tay, bắp tay cách thân khoảng 45-60 độ.",
+    "Dừng khi ngực còn cách sàn vài centimet.",
+    "Đẩy sàn và nâng cả người lên cùng lúc, không khóa khuỷu tay đột ngột."
+   ],
+   "good": "Ngực xuống rất gần sàn và tay duỗi thẳng ở trên.",
+   "safety": "Khuỷu tay chĩa thẳng sang hai bên làm vai chịu tải nhiều hơn.",
+   "easier": "Đặt tay lên ghế hoặc tập bằng gối.",
+   "harder": "Hạ chậm hơn hoặc kê chân cao lên."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Đặt hai tay rộng hơn vai khoảng một bàn tay, ngón tay hướng về trước.",
+    "Giữ hai chân khép lại hoặc rộng bằng hông, đứng trên mũi chân.",
+    "Siết bụng và mông để đầu, lưng, hông và gót chân tạo thành một đường thẳng."
+   ],
+   "steps": [
+    "Gập khuỷu tay và hạ ngực xuống giữa hai tay, bắp tay cách thân khoảng 45-60 độ.",
+    "Dừng khi ngực còn cách sàn vài centimet.",
+    "Đẩy sàn và nâng cả người lên cùng lúc, không khóa khuỷu tay đột ngột."
+   ],
+   "good": "Ngực xuống rất gần sàn và tay duỗi thẳng ở trên.",
+   "safety": "Khuỷu tay chĩa thẳng sang hai bên làm vai chịu tải nhiều hơn.",
+   "easier": "Đặt tay lên ghế hoặc tập bằng gối.",
+   "harder": "Hạ chậm hơn hoặc kê chân cao lên."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Đặt hai tay dưới giữa ngực, ngón cái và ngón trỏ chạm nhau.",
+    "Giữ thân thẳng từ đầu đến gót chân.",
+    "Nếu đau cổ tay, hãy dịch hai tay ra xa nhau vài centimet."
+   ],
+   "steps": [
+    "Hạ người xuống với khuỷu tay sát thân, hướng ra sau.",
+    "Dừng khi ngực ở gần hai tay.",
+    "Đẩy sàn và duỗi thẳng tay."
+   ],
+   "good": "Ngực xuống gần hai tay và tay duỗi thẳng ở trên.",
+   "safety": "Nếu đau cổ tay hoặc khuỷu tay, hãy chuyển sang chống đẩy với tay đặt dưới vai.",
+   "easier": "Tập bằng gối hoặc đặt tay lên ghế.",
+   "harder": "Giữ ở vị trí thấp nhất 1-2 giây."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Đặt chân lên bề mặt chắc chắn, không trượt, lúc đầu cao 20-40 cm.",
+    "Đặt hai tay rộng hơn vai một chút.",
+    "Siết bụng, siết mông và giữ cổ dài."
+   ],
+   "steps": [
+    "Hạ người xuống với bắp tay cách thân khoảng 45 độ.",
+    "Dừng khi ngực gần sàn. Ngực xuống trước, không phải mặt.",
+    "Giữ thân thẳng và đẩy lên."
+   ],
+   "good": "Ở dưới ngực gần sàn, ở trên tay duỗi thẳng.",
+   "safety": "Chân càng cao, vai càng chịu tải nhiều. Hãy dừng nếu bạn chóng mặt.",
+   "easier": "Chống đẩy trên sàn phẳng.",
+   "harder": "Kê chân cao hơn hoặc đeo ba lô có thêm tạ."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Đặt hai tay rộng khoảng gấp đôi vai.",
+    "Xoay ngón tay ra ngoài một chút.",
+    "Bắt đầu với hai chân dang rộng và khép dần khi bạn giữ thăng bằng tốt hơn."
+   ],
+   "steps": [
+    "Dồn trọng lượng lên một tay và gập khuỷu tay đó để hạ xuống.",
+    "Giữ tay kia thẳng; nó chỉ để đỡ.",
+    "Đẩy về giữa rồi đổi bên."
+   ],
+   "good": "Ngực xuống gần tay đang làm việc trong khi tay kia vẫn thẳng.",
+   "safety": "Giữ bắp tay đang làm việc cách thân dưới 80 độ để bảo vệ vai.",
+   "easier": "Hãy tập thành thạo chống đẩy tay rộng trước hoặc đặt tay lên ghế.",
+   "harder": "Chỉ chống bằng đầu ngón tay của tay thẳng."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Nằm ngửa, gập gối, bàn chân đặt phẳng trên sàn.",
+    "Dùng đùi hỗ trợ để đưa tạ đơn lên cạnh ngực.",
+    "Kéo hai bả vai ra sau và xuống dưới."
+   ],
+   "steps": [
+    "Đẩy tạ lên phía trên ngực.",
+    "Hạ tạ xuống với bắp tay cách thân khoảng 45 độ.",
+    "Để mặt sau bắp tay chạm nhẹ sàn, dừng nửa giây rồi đẩy tiếp."
+   ],
+   "good": "Ở dưới bắp tay chạm sàn, ở trên tay duỗi thẳng.",
+   "safety": "Đừng đập khuỷu tay xuống sàn. Sau hiệp, đưa tạ về ngực và lăn sang một bên để ngồi dậy.",
+   "easier": "Dùng tạ nhẹ hơn hoặc đẩy từng tay một.",
+   "harder": "Dừng 2 giây ở dưới."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Từ tư thế chống đẩy, đi chân về phía tay và nâng hông cao hết mức.",
+    "Đặt hai tay rộng hơn vai một chút.",
+    "Dồn trọng lượng lên tay. Gập gối một chút nếu mặt sau chân bị căng."
+   ],
+   "steps": [
+    "Gập khuỷu tay và hạ đầu xuống điểm hơi phía trước hai tay.",
+    "Dừng khi đầu gần sàn.",
+    "Đẩy sàn và đưa hông trở lên."
+   ],
+   "good": "Đầu cách sàn vài centimet, còn hông luôn ở trên cao.",
+   "safety": "Đừng dồn trọng lượng lên cổ. Tránh các tư thế chúc đầu nếu bạn bị tăng nhãn áp hoặc huyết áp cao chưa kiểm soát.",
+   "easier": "Đặt tay lên ghế hoặc dịch chân ra xa hơn.",
+   "harder": "Đặt chân lên ghế."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Nằm sấp, lòng bàn chân áp vào tường.",
+    "Đặt tay cạnh vai.",
+    "Chừa khoảng trống phía trước và hai bên."
+   ],
+   "steps": [
+    "Đẩy lên tư thế chống đẩy, rồi đặt một chân lên tường.",
+    "Bước từng bước nhỏ: chân đi lên trong khi tay tiến về phía tường.",
+    "Dừng ở chỗ bạn vẫn giữ được lưng thẳng, rồi xuống bằng những bước nhỏ như vậy."
+   ],
+   "good": "Điểm cao nhất bạn tới được mà không mất kiểm soát.",
+   "safety": "Đây là bài tập chúc đầu. Đừng tập nếu bạn có huyết áp chưa kiểm soát, tăng nhãn áp, chóng mặt hoặc đau vai.",
+   "easier": "Dừng khi thân nghiêng 45 độ.",
+   "harder": "Tiến gần hơn cho đến khi ngực cách tường 5-10 cm rồi giữ."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Đặt cẳng tay lên sàn, khuỷu tay rộng bằng vai.",
+    "Nâng hông để thân tạo thành chữ V ngược.",
+    "Thả lỏng cổ."
+   ],
+   "steps": [
+    "Đưa thân về trước cho đến khi vai vượt qua khuỷu tay.",
+    "Dừng khi cằm gần hai tay.",
+    "Ấn cẳng tay xuống sàn và đưa hông ra sau, lên trên."
+   ],
+   "good": "Ở phía trước vai vượt qua khuỷu tay; ở phía sau thân kéo dài.",
+   "safety": "Nếu đau vai, hãy đưa người về trước ít hơn.",
+   "easier": "Trượt ngắn tới lui trong tư thế plank cẳng tay.",
+   "harder": "Đưa chân lại gần tay hơn."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Đứng thẳng, gối hơi gập.",
+    "Cầm tạ đơn cạnh đùi, khuỷu tay hơi gập.",
+    "Siết bụng và giữ vai xa tai."
+   ],
+   "steps": [
+    "Nâng tay sang hai bên, nhưng hơi về trước thân khoảng 30 độ.",
+    "Dẫn chuyển động bằng khuỷu tay; bàn tay ngang bằng hoặc thấp hơn một chút.",
+    "Dừng ở độ cao vai rồi hạ chậm."
+   ],
+   "good": "Ở trên, tay gần như song song với sàn.",
+   "safety": "Đừng xoay ngón cái xuống sàn khi ở trên. Nếu đau, hãy dừng thấp hơn.",
+   "easier": "Tập một tay và dùng tay kia bám vào vật gì đó.",
+   "harder": "Dừng 1 giây ở trên."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Đứng thẳng, hai chân rộng bằng hông.",
+    "Cầm tạ đơn trước đùi.",
+    "Siết bụng và gập nhẹ khuỷu tay."
+   ],
+   "steps": [
+    "Nâng một tay về trước như thể với tới bức tường trước mặt.",
+    "Dừng một chút ở độ cao vai.",
+    "Hạ chậm rồi đổi tay."
+   ],
+   "good": "Ở trên, tay song song với sàn.",
+   "safety": "Nếu thấy nhói trong vai, xoay lòng bàn tay vào trong và dừng thấp hơn.",
+   "easier": "Gập khuỷu tay thêm một chút hoặc dùng tạ nhẹ hơn.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "home.superman": {
+   "setup": [
+    "Nằm sấp, hai tay duỗi về trước, lòng bàn tay hướng vào nhau.",
+    "Giữ trán gần sàn và cổ dài.",
+    "Siết nhẹ bụng."
+   ],
+   "steps": [
+    "Nâng tay và chân lên vài centimet cùng lúc.",
+    "Siết mông và giữ 1-3 giây.",
+    "Hạ chậm xuống."
+   ],
+   "good": "Phần trên ngực và đùi rời sàn một chút. Độ cao không phải là mục tiêu.",
+   "safety": "Hãy dừng nếu đau lưng nặng hơn. Không nằm sấp khi mang thai.",
+   "easier": "Để tay dọc thân hoặc nâng một tay và chân đối diện.",
+   "harder": "Lúc đầu dang tay sang hai bên, sau đó duỗi về trước."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Nằm sấp, trán gần sàn.",
+    "Duỗi tay về trước.",
+    "Kéo nhẹ hai bả vai ra sau và xuống dưới."
+   ],
+   "steps": [
+    "Nâng tay khỏi sàn vài centimet.",
+    "Giữ tay thẳng và vẽ một vòng cung rộng cho đến khi tay chạm tới hông.",
+    "Trở về theo đường cũ, không chạm sàn."
+   ],
+   "good": "Ở một đầu tay ở trước đầu, ở đầu kia tay cạnh hông.",
+   "safety": "Nếu vai bị vướng, hãy làm vòng cung nhỏ lại.",
+   "easier": "Đặt trán lên khăn và chạm sàn sau mỗi nửa vòng cung.",
+   "harder": "Cầm mỗi tay một chai nước nhỏ."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Kiểm tra khung cửa có chắc và khô không.",
+    "Nắm hai bên khung cửa ở độ cao ngực và đặt chân gần khung.",
+    "Ngả người ra sau cho đến khi tay thẳng, thân thành một đường."
+   ],
+   "steps": [
+    "Trước tiên khép hai bả vai lại.",
+    "Kéo khuỷu tay ra sau và đưa ngực tới khung cửa.",
+    "Dừng một giây, rồi ngả chậm ra sau cho đến khi tay thẳng."
+   ],
+   "good": "Ngực tới gần khung cửa; ở phía sau tay duỗi thẳng.",
+   "safety": "Không dùng khung cửa lỏng, cửa kính hoặc sàn trơn.",
+   "easier": "Đứng thẳng hơn.",
+   "harder": "Đưa chân về trước hoặc kéo bằng một tay."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Đặt thanh đòn ở độ cao thắt lưng và kiểm tra để nó không xê dịch.",
+    "Nằm bên dưới và nắm thanh đòn rộng hơn vai một chút.",
+    "Đặt gót chân lên sàn, siết mông và giữ thân thẳng."
+   ],
+   "steps": [
+    "Bắt đầu bằng cách kéo hai bả vai ra sau.",
+    "Kéo phần dưới ngực tới thanh đòn, bắp tay cách thân khoảng 45 độ.",
+    "Dừng một chút ở trên, rồi hạ xuống cho đến khi tay thẳng."
+   ],
+   "good": "Ngực chạm thanh đòn hoặc tới rất gần.",
+   "safety": "Nếu dùng bàn ở nhà, hãy chắc chắn bàn không thể lật.",
+   "easier": "Đặt thanh đòn cao hơn hoặc gập gối.",
+   "harder": "Đặt chân lên ghế."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Nằm sấp, hai tay duỗi về trước.",
+    "Hóp nhẹ bụng.",
+    "Giữ trán gần sàn."
+   ],
+   "steps": [
+    "Nâng ngực lên vài centimet.",
+    "Quạt tay sang hai bên và xuống tới hông.",
+    "Gập khuỷu tay, giữ tay sát thân và lại với về trước."
+   ],
+   "good": "Phía trước tay duỗi hết, phía sau tay chạm tới hông.",
+   "safety": "Nếu đau vai hoặc lưng, hãy để ngực trên sàn.",
+   "easier": "Di chuyển từng tay một.",
+   "harder": "Giữ mỗi vị trí cuối 2 giây."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Đặt hai chân rộng khoảng bằng vai, mũi chân hơi xoay ra ngoài.",
+    "Duỗi tay ra trước để giữ thăng bằng.",
+    "Siết bụng và nhìn thẳng."
+   ],
+   "steps": [
+    "Gập hông và gối cùng lúc, ngồi xuống giữa hai chân. Gối đi theo hướng mũi chân.",
+    "Xuống sâu chừng nào gót chân còn trên sàn và lưng còn thẳng.",
+    "Đẩy sàn bằng cả bàn chân. Ngực và hông lên cùng lúc."
+   ],
+   "good": "Đùi gần song song với sàn, hoặc sâu nhất có thể mà không nhấc gót hay cong lưng dưới.",
+   "safety": "Nếu đau gối, hãy xuống nông hơn và di chuyển chậm hơn.",
+   "easier": "Ngồi xuống ghế rồi đứng lên.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Tựa lưng vào tường, chân cách tường khoảng nửa mét.",
+    "Đặt hai chân rộng bằng hông.",
+    "Giữ lưng và đầu áp vào tường."
+   ],
+   "steps": [
+    "Trượt xuống dọc theo tường.",
+    "Dừng khi gối gập khoảng 90 độ, ngay trên mắt cá chân.",
+    "Giữ gót chân trên sàn, tay không tì lên đùi, và giữ nguyên."
+   ],
+   "good": "Đùi song song với sàn. Bắt đầu với 20-30 giây.",
+   "safety": "Nín thở làm tăng huyết áp, nên hãy thở đều. Nếu đau gối, hãy ngồi cao hơn.",
+   "easier": "Giữ ở vị trí cao hơn, gối gập 110-120 độ.",
+   "harder": "Giữ lâu hơn hoặc đặt tạ lên đùi."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Đứng với hai chân rộng giữa hông và vai.",
+    "Mang giày và tập trên sàn không trơn.",
+    "Giữ ngực cao và bụng siết."
+   ],
+   "steps": [
+    "Đẩy hông ra sau và hạ xuống nửa squat hoặc sâu hơn một chút.",
+    "Bật nhảy bằng cách duỗi hông, gối và mắt cá chân cùng lúc.",
+    "Tiếp đất nhẹ bằng giữa bàn chân, gập gối và đẩy hông ra sau để giảm chấn."
+   ],
+   "good": "Mỗi lần tiếp đất đều êm và vững, hai chân chạm sàn cùng lúc.",
+   "safety": "Kết thúc hiệp khi tiếp đất kém đi. Nếu đau gối, đau mắt cá chân hoặc đang mang thai, hãy squat không nhảy.",
+   "easier": "Đứng lên nhanh mà không nhảy.",
+   "harder": "Nhảy cao hơn, nhưng chỉ khi tiếp đất vẫn gọn."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Đứng với hai chân rộng bằng hông.",
+    "Giữ ngực cao và hông hướng về trước.",
+    "Bám nhẹ vào vật gì đó nếu cần."
+   ],
+   "steps": [
+    "Bước một chân ra sau, hơi chéo, không xoay hông.",
+    "Giữ phần lớn trọng lượng trên chân trước và hạ thẳng xuống.",
+    "Đẩy bằng gót chân trước để trở về."
+   ],
+   "good": "Đùi trước gần song song với sàn và gối sau ở gần sàn.",
+   "safety": "Nếu đau gối hoặc hông, bài lunge ra sau thông thường là lựa chọn tốt hơn.",
+   "easier": "Bước chéo ít hơn và xuống nông hơn.",
+   "harder": "Cầm tạ đơn."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Đứng với hai chân rộng bằng hông, mũi chân hướng về trước.",
+    "Giữ ngực cao.",
+    "Chừa đủ chỗ ở hai bên."
+   ],
+   "steps": [
+    "Bước rộng sang một bên.",
+    "Đẩy hông ra sau và gập gối bên đó, chân kia giữ thẳng.",
+    "Đẩy bằng chân vừa bước và trở về giữa."
+   ],
+   "good": "Cẳng chân làm việc gần thẳng đứng và cả hai gót đều trên sàn.",
+   "safety": "Nếu thấy căng ở mặt trong đùi, hãy bước ngắn hơn.",
+   "easier": "Xuống nông hơn hoặc bám vào điểm tựa.",
+   "harder": "Giữ tạ trước ngực."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Nằm ngửa, gập gối.",
+    "Đặt hai chân rộng bằng hông, gót gần mông.",
+    "Siết nhẹ bụng và đưa lưng dưới gần sàn."
+   ],
+   "steps": [
+    "Đẩy bằng gót chân và nâng hông.",
+    "Dừng khi vai, hông và gối tạo thành một đường.",
+    "Siết mông 1-2 giây rồi hạ chậm."
+   ],
+   "good": "Vai, hông và gối nằm trên một đường. Lên cao hơn chỉ dồn tải vào lưng dưới.",
+   "safety": "Nếu bị chuột rút mặt sau đùi, hãy đưa gót lại gần mông hơn một chút.",
+   "easier": "Làm chuyển động ngắn lại.",
+   "harder": "Tập một chân hoặc đặt tạ lên hông."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Ngồi ở mép ghế chắc chắn, không trượt, tay cạnh hông.",
+    "Gập gối, đặt bàn chân phẳng trên sàn và đưa hông ra ngay trước ghế.",
+    "Giữ vai xa tai."
+   ],
+   "steps": [
+    "Gập khuỷu tay ra sau và hạ lưng xuống sát ghế.",
+    "Dừng khi khuỷu tay gập tối đa 90 độ, trước khi vai bị căng.",
+    "Ấn tay xuống và duỗi thẳng tay."
+   ],
+   "good": "Khuỷu tay gập tối đa 90 độ. Cảm giác căng ở vai là giới hạn.",
+   "safety": "Bài này đưa vai đến cuối tầm vận động. Đừng tập nếu bạn đau vai hoặc từng trật khớp vai; chống đẩy kim cương là lựa chọn an toàn hơn.",
+   "easier": "Chống đẩy kim cương bằng gối.",
+   "harder": "Đừng xuống sâu hơn. Hãy chuyển sang chống đẩy kim cương hoặc dips trên xà kép."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Kê ghế sát tường để ghế không trượt.",
+    "Đặt tay lên mép ghế, rộng bằng vai.",
+    "Lùi chân ra sau và giữ thân thẳng."
+   ],
+   "steps": [
+    "Hạ người với khuỷu tay sát thân.",
+    "Dừng khi ngực gần ghế.",
+    "Đẩy lên và duỗi thẳng tay."
+   ],
+   "good": "Ngực rất gần mặt ghế.",
+   "safety": "Không dùng ghế có bánh xe, ghế gấp hoặc ghế quá nhẹ.",
+   "easier": "Dùng bề mặt cao hơn như mặt bàn bếp hoặc tường.",
+   "harder": "Dùng bề mặt thấp hơn hoặc sàn."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Đứng thẳng và cầm tạ đơn ở hai bên.",
+    "Giữ khuỷu tay cạnh thân.",
+    "Giữ cổ tay thẳng và bụng siết."
+   ],
+   "steps": [
+    "Giữ yên khuỷu tay và cuốn tạ lên, xoay lòng bàn tay hướng lên.",
+    "Siết nhẹ khi cẳng tay gần thẳng đứng.",
+    "Hạ chậm cho đến khi tay thẳng."
+   ],
+   "good": "Ở dưới tay duỗi thẳng, ở trên tạ nằm trước vai.",
+   "safety": "Nếu đau cổ tay, giữ lòng bàn tay hướng vào nhau.",
+   "easier": "Tập khi ngồi hoặc từng tay một.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Đứng thẳng, lòng bàn tay hướng vào thân.",
+    "Giữ khuỷu tay cạnh thân.",
+    "Giữ vai thấp và kéo ra sau."
+   ],
+   "steps": [
+    "Nâng tạ lên trước vai mà không xoay lòng bàn tay.",
+    "Dừng một chút.",
+    "Hạ chậm cho đến khi tay thẳng."
+   ],
+   "good": "Ở dưới tay duỗi thẳng, ở trên tạ nằm trước vai.",
+   "easier": "Tập từng tay một.",
+   "harder": "Dừng 1 giây ở trên."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Nằm ngửa và ép lưng dưới xuống sàn.",
+    "Nâng gối lên 90 độ.",
+    "Đặt đầu ngón tay cạnh đầu, không kéo đầu."
+   ],
+   "steps": [
+    "Đưa một gối về phía ngực trong khi chân kia duỗi thẳng.",
+    "Xoay thân trên và đưa vai đối diện về phía gối.",
+    "Dừng 1 giây rồi đổi bên chậm rãi."
+   ],
+   "good": "Bả vai rời sàn và chân kia duỗi thẳng.",
+   "safety": "Nếu lưng dưới nhấc khỏi sàn, hãy duỗi chân ở vị trí cao hơn.",
+   "easier": "Chạm mũi chân xuống sàn giữa các lần.",
+   "harder": "Duỗi chân gần sàn hơn."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Nằm ngửa, tay để dọc thân.",
+    "Ép lưng dưới xuống sàn.",
+    "Khép hai chân và gập nhẹ gối."
+   ],
+   "steps": [
+    "Nâng chân cho đến khi chỉ thẳng lên trên.",
+    "Hạ chậm, giữ lưng dưới trên sàn.",
+    "Dừng trước khi lưng dưới bắt đầu nhấc lên, rồi nâng chân lại."
+   ],
+   "good": "Điểm thấp nhất là ngay trước khi lưng dưới nhấc lên. Chân không cần chạm sàn.",
+   "safety": "Nếu đau lưng, hãy tập với gối gập.",
+   "easier": "Gập gối 90 độ hoặc tập từng chân một.",
+   "harder": "Hạ thấp hơn và dừng 1 giây ở dưới."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Nằm ngửa và ép lưng dưới xuống sàn.",
+    "Đặt tay dọc thân.",
+    "Nâng hai chân cách sàn 15-30 cm."
+   ],
+   "steps": [
+    "Giữ chân thẳng và đá nhẹ, lần lượt từng chân.",
+    "Giữ lưng dưới trên sàn trong mỗi lần đá.",
+    "Khi lưng bắt đầu nhấc lên, hãy nâng chân cao hơn hoặc kết thúc hiệp."
+   ],
+   "good": "Tập theo thời gian hoặc số lần đá. Hiệp kết thúc khi lưng dưới nhấc lên.",
+   "safety": "Nếu đau lưng, hãy giữ chân cao hơn.",
+   "easier": "Gập gối hoặc nâng chân lên 45 độ.",
+   "harder": "Giữ chân gần sàn hơn."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Vào tư thế chống đẩy, vai ở trên cổ tay.",
+    "Siết bụng và giữ hông ngang vai.",
+    "Dùng tay đẩy sàn ra xa."
+   ],
+   "steps": [
+    "Kéo một gối về phía ngực.",
+    "Đổi chân và kéo gối kia vào.",
+    "Chỉ tăng tốc khi hông vẫn giữ yên."
+   ],
+   "good": "Gối đưa tới dưới ngực và hông giữ nguyên độ cao.",
+   "safety": "Nếu đau cổ tay, hãy đặt tay lên ghế.",
+   "easier": "Bước chậm hoặc kê tay cao lên.",
+   "harder": "Kéo gối về phía khuỷu tay đối diện."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Vào tư thế chống đẩy hoặc plank cẳng tay.",
+    "Giữ vai ở trên bàn tay hoặc khuỷu tay.",
+    "Khép hai chân, siết bụng và mông."
+   ],
+   "steps": [
+    "Nhảy dang chân ra, rộng hơn vai một chút.",
+    "Nhảy nhẹ khép chân lại.",
+    "Giữ yên hông và vai."
+   ],
+   "good": "Chân mở ra khép vào trong khi hông giữ yên.",
+   "safety": "Để tránh va đập khi nhảy, hãy bước từng chân ra ngoài.",
+   "easier": "Bước ra bước vào thay vì nhảy.",
+   "harder": "Tập trong tư thế plank cẳng tay."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Nằm trên ghế, mắt ở dưới thanh đòn, chân đặt chắc trên sàn.",
+    "Nắm thanh đòn rộng hơn vai một chút, ngón cái vòng quanh thanh. Ở dưới, cẳng tay nên thẳng đứng.",
+    "Kéo hai bả vai ra sau và xuống dưới, giữ hông trên ghế."
+   ],
+   "steps": [
+    "Nhấc thanh đòn khỏi giá và giữ ở trên vai.",
+    "Hạ xuống phần dưới ngực, bắp tay cách thân khoảng 45-70 độ.",
+    "Chạm nhẹ ngực rồi đẩy lên và hơi về sau, không nảy tạ."
+   ],
+   "good": "Thanh đòn chạm nhẹ ngực và tay duỗi thẳng ở trên.",
+   "safety": "Đặt thanh an toàn ngang ngực hoặc tập cùng bạn tập. Nếu đau vai, hãy nắm hẹp hơn.",
+   "easier": "Dùng tạ đơn hoặc máy đẩy ngực.",
+   "harder": "Dừng 1 giây trên ngực."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Ngồi ở đầu ghế phẳng, đặt tạ đơn lên gối.",
+    "Nằm xuống và dùng gối đẩy tạ lên.",
+    "Kéo hai bả vai ra sau và xuống dưới, giữ hông trên ghế."
+   ],
+   "steps": [
+    "Đẩy tạ lên phía trên ngực.",
+    "Hạ tạ xuống cạnh ngực, bắp tay cách thân khoảng 45 độ, cẳng tay thẳng đứng.",
+    "Dừng khi thấy căng ở ngực rồi đẩy lên."
+   ],
+   "good": "Ở dưới tạ ngang ngực, ở trên tay duỗi thẳng.",
+   "safety": "Sau hiệp, đưa tạ về gối rồi ngồi dậy. Đừng thả tạ sang hai bên.",
+   "easier": "Dùng tạ nhẹ hơn hoặc tập từng tay một.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Chỉnh ghế nghiêng 30-45 độ.",
+    "Nắm thanh đòn rộng hơn vai một chút và ép bả vai vào ghế.",
+    "Giữ chân trên sàn và hông trên ghế."
+   ],
+   "steps": [
+    "Đưa thanh đòn lên phía trên ngực trên.",
+    "Hạ xuống ngay dưới xương đòn, cẳng tay thẳng đứng.",
+    "Đẩy lên theo cùng đường đó."
+   ],
+   "good": "Thanh đòn chạm ngực trên hoặc tới rất gần.",
+   "safety": "Dùng thanh an toàn hoặc tập cùng bạn tập.",
+   "easier": "Dùng tạ đơn hoặc giảm độ nghiêng của ghế.",
+   "harder": "Dừng 1 giây ở dưới."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Chỉnh ghế nghiêng 30-45 độ.",
+    "Đặt tạ đơn lên gối và dùng gối đẩy tạ lên khi bạn ngả ra sau.",
+    "Kéo hai bả vai ra sau và xuống dưới."
+   ],
+   "steps": [
+    "Đẩy tạ lên phía trên ngực trên.",
+    "Hạ tạ xuống cạnh ngực, bắp tay cách thân khoảng 45 độ, cẳng tay thẳng đứng.",
+    "Dừng khi thấy căng ở ngực rồi đẩy lên."
+   ],
+   "good": "Tạ ngang ngực trên và bạn thấy căng ở đó.",
+   "safety": "Sau hiệp, đưa tạ về gối rồi ngồi dậy. Đừng thả tạ sang hai bên.",
+   "easier": "Dùng tạ nhẹ hơn hoặc tập từng tay một.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Khóa chắc chân dưới đệm.",
+    "Nắm thanh đòn rộng hơn vai một chút và kéo bả vai ra sau.",
+    "Nhấc thanh đòn khỏi giá với sự giúp đỡ của bạn tập."
+   ],
+   "steps": [
+    "Hạ thanh đòn có kiểm soát xuống phần dưới ngực.",
+    "Dừng khi thanh chạm nhẹ ngực.",
+    "Đẩy lên cho đến khi thanh ở trên vai."
+   ],
+   "good": "Thanh đòn chạm phần dưới ngực.",
+   "safety": "Nếu tuột tay, thanh đòn sẽ lăn về phía cổ, nên đừng bao giờ tập bài này một mình. Tránh tư thế chúc đầu nếu bạn bị huyết áp cao hoặc tăng nhãn áp.",
+   "easier": "Dùng tạ đơn hoặc máy đẩy ngực.",
+   "harder": "Hạ thanh đòn trong 3-4 giây."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Nằm ngửa, chân trên sàn, bả vai ép vào ghế.",
+    "Cầm tạ đơn nhẹ phía trên ngực, lòng bàn tay hướng vào nhau.",
+    "Gập nhẹ khuỷu tay và giữ nguyên góc đó."
+   ],
+   "steps": [
+    "Mở tay sang hai bên theo vòng cung rộng.",
+    "Dừng khi tay ngang ngực.",
+    "Đưa về theo cùng vòng cung, như đang ôm một cái cây."
+   ],
+   "good": "Ở dưới, tay ngang ngực hoặc vai. Đừng xuống thấp hơn.",
+   "safety": "Đừng bao giờ dùng tạ nặng ở bài này. Nếu thấy căng nhói ở vai, hãy làm chuyển động ngắn lại.",
+   "easier": "Dùng máy ép ngực pec deck hoặc cáp.",
+   "harder": "Dừng 1 giây ở dưới."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Đặt ròng rọc ngang vai hoặc cao hơn một chút.",
+    "Bước lên một bước, một chân ở trước, và hơi nghiêng người về trước.",
+    "Giữ ngực cao và khuỷu tay hơi gập."
+   ],
+   "steps": [
+    "Đưa hai tay gặp nhau trước người theo vòng cung rộng.",
+    "Siết ngực 1 giây.",
+    "Mở chậm cho đến khi tay ngang vai."
+   ],
+   "good": "Hai tay gặp nhau ở trước; ở sau tay ngang vai.",
+   "safety": "Nếu cáp kéo bạn ra sau, tạ đang quá nặng.",
+   "easier": "Dùng tạ nhẹ hơn hoặc ngồi xuống.",
+   "harder": "Giữ 2 giây ở phía trước."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Đặt ròng rọc cao cho phần dưới ngực, ngang vai cho phần giữa hoặc thấp cho phần trên.",
+    "Đứng ở giữa, bước lên một bước và hơi gập người từ hông.",
+    "Giữ vai thấp và khuỷu tay hơi gập."
+   ],
+   "steps": [
+    "Đưa hai tay gặp nhau trước thân.",
+    "Nếu thấy thoải mái, hãy bắt chéo nhẹ cổ tay và siết ngực.",
+    "Mở chậm cho đến khi tay ngang thân."
+   ],
+   "good": "Hai tay gặp nhau hoặc hơi bắt chéo ở trước.",
+   "safety": "Nếu đau phía trước vai, đừng bắt chéo tay.",
+   "easier": "Tập từng tay một.",
+   "harder": "Giữ tư thế bắt chéo 2 giây."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Chỉnh ghế để tay cầm ngang giữa ngực.",
+    "Áp lưng và bả vai vào đệm, đặt chân trên sàn.",
+    "Giữ cổ tay thẳng hàng với cẳng tay."
+   ],
+   "steps": [
+    "Đẩy tay cầm về trước.",
+    "Dừng một chút khi tay thẳng, không khóa khuỷu tay đột ngột.",
+    "Trở về chậm cho đến khi thấy căng ở ngực. Đừng để tạ va đập."
+   ],
+   "good": "Ở sau tay cầm gần ngực; ở trước tay duỗi thẳng.",
+   "safety": "Nếu tay cầm bắt đầu quá xa phía sau ngực, hãy đưa vị trí bắt đầu về trước.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Đẩy bằng một tay hoặc trở về trong 4 giây."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Chỉnh ghế để tay ở giữa độ cao ngực và vai.",
+    "Áp lưng vào đệm.",
+    "Gập nhẹ khuỷu tay và giữ nguyên góc đó."
+   ],
+   "steps": [
+    "Đưa hai cần máy gặp nhau trước người.",
+    "Siết ngực 1 giây.",
+    "Mở chậm cho đến khi thấy căng dễ chịu ở ngực."
+   ],
+   "good": "Hai tay cầm gặp nhau ở trước; ở sau tay chỉ vượt qua thân một chút.",
+   "safety": "Chọn vị trí bắt đầu không ép vai ra sau.",
+   "easier": "Mở hẹp hơn.",
+   "harder": "Giữ 2 giây ở phía trước."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Đứng với hai chân rộng bằng hông, thanh đòn ở trên giữa bàn chân.",
+    "Gập hông và nắm thanh đòn ngay bên ngoài hai chân.",
+    "Chạm cẳng chân vào thanh đòn, nâng ngực và giữ lưng phẳng. Vai hơi ở trước thanh đòn."
+   ],
+   "steps": [
+    "Hít sâu, siết bụng và kéo căng tay trên thanh đòn.",
+    "Dùng chân đẩy sàn. Ngực và hông lên cùng lúc, thanh đòn luôn sát chân.",
+    "Kết thúc ở tư thế đứng thẳng, rồi đẩy hông ra sau và hạ thanh đòn theo cách cũ."
+   ],
+   "good": "Ở trên bạn đứng thẳng, hông và gối duỗi hết, không ngả ra sau.",
+   "safety": "Kết thúc hiệp nếu lưng bắt đầu cong. Nếu bạn thoát vị đĩa đệm hoặc đang đau lưng, hãy gặp chuyên gia trước. Nắm một tay ngửa một tay úp có thể làm căng gân bắp tay trước của tay ngửa.",
+   "easier": "Kê thanh đòn lên bục hoặc dùng trap bar.",
+   "harder": "Tăng tạ từng chút một."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Nắm xà rộng hơn vai một chút, lòng bàn tay hướng ra ngoài.",
+    "Treo người với tay thẳng và siết bụng.",
+    "Trước tiên kéo vai xuống, xa khỏi tai."
+   ],
+   "steps": [
+    "Kéo khuỷu tay xuống về phía sườn để nâng người lên.",
+    "Dừng một chút khi cằm tới xà.",
+    "Hạ xuống trong 2-3 giây cho đến khi tay thẳng."
+   ],
+   "good": "Ở trên cằm ngang xà, ở dưới tay duỗi thẳng.",
+   "safety": "Đừng nhảy khỏi xà; hãy dùng bậc.",
+   "easier": "Dùng dây kháng lực, máy hỗ trợ hoặc chỉ tập phần hạ xuống chậm.",
+   "harder": "Đeo thêm tạ ở thắt lưng."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Chọn mức hỗ trợ trên máy. Tạ trên máy càng nặng thì càng được đỡ nhiều.",
+    "Nắm tay cầm rộng hơn vai một chút và đặt lần lượt từng gối lên đệm.",
+    "Treo người với tay thẳng và siết bụng."
+   ],
+   "steps": [
+    "Kéo khuỷu tay xuống về phía sườn để nâng người lên.",
+    "Dừng một chút khi cằm tới xà.",
+    "Hạ xuống trong 2-3 giây cho đến khi tay thẳng."
+   ],
+   "good": "Ở trên cằm ngang xà, ở dưới tay duỗi thẳng.",
+   "safety": "Rời từng gối một và giữ chặt cho đến khi chân đặt lên bậc. Đệm sẽ bật lên.",
+   "easier": "Tăng mức hỗ trợ hoặc dùng dây kháng lực dày hơn.",
+   "harder": "Cứ một hai tuần lại giảm hỗ trợ một chút."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Chỉnh đệm để giữ chắc đùi bạn.",
+    "Nắm thanh kéo rộng hơn vai một chút.",
+    "Giữ ngực cao và ngả ra sau tối đa 20-30 độ."
+   ],
+   "steps": [
+    "Trước tiên kéo vai xuống.",
+    "Kéo khuỷu tay xuống và về phía thân, đưa thanh tới ngực trên.",
+    "Dừng khi khuỷu tay bắt đầu đi ra sau thay vì xuống dưới, rồi để thanh lên chậm."
+   ],
+   "good": "Thanh tới gần ngực trên và tay duỗi thẳng ở trên.",
+   "safety": "Đừng kéo thanh ra sau gáy. Cách này không có lợi ích được chứng minh và làm căng vai, cổ.",
+   "easier": "Nắm hẹp hơn hoặc nắm với lòng bàn tay hướng vào nhau.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Nắm thanh kéo rộng hơn vai một chút.",
+    "Gập nhẹ gối và đẩy hông ra sau cho đến khi thân trên ở giữa 45 độ và gần song song với sàn.",
+    "Giữ lưng phẳng và để tay buông xuống."
+   ],
+   "steps": [
+    "Kéo khuỷu tay ra sau và đưa thanh đòn về phía rốn.",
+    "Khép chặt hai bả vai 1 giây.",
+    "Hạ thanh đòn chậm, không đổi góc thân trên."
+   ],
+   "good": "Thanh đòn tới gần rốn và tay duỗi thẳng ở dưới.",
+   "safety": "Khi lưng dưới mỏi, thân trên bắt đầu nhổm lên. Hãy kết thúc hiệp ở đó.",
+   "easier": "Tập kéo tạ có đỡ ngực hoặc kéo tạ đơn một tay.",
+   "harder": "Bắt đầu mỗi lần với thanh đòn trên sàn."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Nắm thanh rộng, rộng hơn vai một chút.",
+    "Ngồi thẳng, gối hơi gập.",
+    "Nâng ngực và kéo vai xuống."
+   ],
+   "steps": [
+    "Kéo khuỷu tay ra ngoài và ra sau, đưa thanh tới phần dưới ngực.",
+    "Khép chặt hai bả vai 1 giây.",
+    "Thả chậm cho đến khi tay thẳng, không cong lưng."
+   ],
+   "good": "Khuỷu tay ngang thân hoặc hơi phía sau.",
+   "easier": "Dùng máy có đỡ ngực.",
+   "harder": "Giữ 2 giây ở phía sau."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Đặt chân lên bệ và gập nhẹ gối.",
+    "Nắm tay cầm và ngồi thẳng.",
+    "Nâng ngực và siết bụng."
+   ],
+   "steps": [
+    "Trước tiên kéo hai bả vai ra sau.",
+    "Kéo tay cầm về rốn, khuỷu tay sát thân.",
+    "Siết 1 giây rồi thả chậm cho đến khi tay thẳng."
+   ],
+   "good": "Khuỷu tay hơi ở sau thân; ở trước tay duỗi thẳng.",
+   "safety": "Đừng cong lưng khi nhấc hoặc đặt tạ.",
+   "easier": "Tập kéo tạ có đỡ ngực.",
+   "harder": "Trở về trong 4 giây."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Chỉnh đệm để mép trên của đệm ở ngang ngực trên.",
+    "Đặt chân chắc và tựa ngực vào đệm.",
+    "Duỗi thẳng tay và nắm tay cầm."
+   ],
+   "steps": [
+    "Kéo khuỷu tay ra sau và đưa tạ về phía thân.",
+    "Khép chặt hai bả vai 1 giây.",
+    "Hạ chậm cho đến khi tay thẳng."
+   ],
+   "good": "Ở trên khuỷu tay vượt qua thân, ở dưới tay duỗi thẳng.",
+   "safety": "Nếu không có đỡ ngực, hãy giữ lưng phẳng và dừng khi lưng mỏi.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Giữ 2 giây ở trên."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Đặt một tay lên ghế dưới vai và một gối dưới hông.",
+    "Giữ lưng phẳng và cổ dài.",
+    "Cầm tạ đơn bằng tay kia và duỗi thẳng tay."
+   ],
+   "steps": [
+    "Kéo khuỷu tay ra sau về phía hông.",
+    "Dừng một chút ở điểm cao nhất bạn tới được mà không xoay thân.",
+    "Hạ chậm cho đến khi tay thẳng, không để vai sụp xuống."
+   ],
+   "good": "Ở trên khuỷu tay vượt qua thân, ở dưới tay duỗi thẳng.",
+   "safety": "Đừng nhấc tạ khỏi sàn với lưng cong; hãy gập gối.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Giữ độ căng 1 giây ở dưới."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Đặt ròng rọc ở trên cùng và gắn thanh thẳng hoặc dây thừng.",
+    "Lùi một hai bước, gập người từ hông và gập nhẹ gối.",
+    "Duỗi tay với khuỷu tay hơi gập và giữ nguyên góc đó."
+   ],
+   "steps": [
+    "Đưa thanh xuống đùi theo vòng cung rộng.",
+    "Siết cơ hai bên lưng 1 giây.",
+    "Để thanh lên chậm cho đến khi tay ngang đầu."
+   ],
+   "good": "Ở dưới tay chạm đùi, ở trên tay ngang tai.",
+   "easier": "Đứng thẳng hơn và làm chuyển động ngắn hơn.",
+   "harder": "Giữ độ căng 1 giây ở trên."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Đặt thanh đòn trên giá ngang ngực trên và nắm rộng hơn vai một chút.",
+    "Tì thanh đòn lên ngực trên, khuỷu tay hơi ở trước thanh.",
+    "Siết mông và bụng."
+   ],
+   "steps": [
+    "Đưa đầu hơi ra sau và đẩy thanh đòn thẳng lên, sát mặt.",
+    "Khi thanh đòn qua trán, đưa đầu vào giữa hai tay.",
+    "Dừng một chút ở trên rồi hạ thanh đòn theo đường cũ xuống ngực trên."
+   ],
+   "good": "Ở trên, thanh đòn, vai, hông và giữa bàn chân nằm trên một đường.",
+   "safety": "Nếu không thể đưa tay qua đầu mà không ưỡn lưng, hãy bắt đầu ở tư thế ngồi hoặc với tạ đơn.",
+   "easier": "Tập đẩy vai tạ đơn khi ngồi.",
+   "harder": "Dừng 1 giây ở dưới."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Chỉnh lưng ghế 75-85 độ.",
+    "Áp hông và lưng vào đệm, đặt chân trên sàn.",
+    "Đưa tạ đơn lên ngang vai, khuỷu tay hơi ở trước thân."
+   ],
+   "steps": [
+    "Đẩy tạ lên và hơi vào trong.",
+    "Dừng một chút khi tay thẳng, không để hai tạ va nhau.",
+    "Hạ chậm cho đến khi tạ ở giữa độ cao tai và vai."
+   ],
+   "good": "Ở dưới tạ nằm giữa độ cao tai và vai, ở trên tay duỗi thẳng.",
+   "safety": "Dùng gối hỗ trợ để đưa tạ lên vị trí bắt đầu.",
+   "easier": "Tập từng tay một hoặc dùng máy.",
+   "harder": "Dừng 1 giây ở dưới."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Gập người từ hông cho đến khi thân trên gần song song với sàn, hoặc tựa ngực lên ghế nghiêng.",
+    "Cầm tạ đơn nhẹ, lòng bàn tay hướng vào nhau.",
+    "Gập nhẹ khuỷu tay và giữ nguyên góc đó."
+   ],
+   "steps": [
+    "Mở tay sang hai bên ngang vai.",
+    "Giữ tay thẳng hàng với tai; đừng kéo về phía hông.",
+    "Dừng một chút rồi hạ chậm."
+   ],
+   "good": "Tay ngang thân.",
+   "safety": "Nếu lưng dưới mỏi, hãy tập kiểu tựa ghế.",
+   "easier": "Tựa ngực lên ghế nghiêng 45 độ.",
+   "harder": "Giữ 2 giây ở trên."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Ngồi trên ghế có lưng tựa thẳng.",
+    "Cầm tạ đơn ngang cằm, lòng bàn tay hướng vào bạn.",
+    "Siết bụng và áp lưng vào đệm."
+   ],
+   "steps": [
+    "Mở khuỷu tay sang hai bên và xoay lòng bàn tay về trước.",
+    "Khi xoay xong thì đẩy lên.",
+    "Hạ theo đường cũ trong khi xoay trở lại."
+   ],
+   "good": "Ở dưới lòng bàn tay hướng vào bạn, ở trên hướng về trước.",
+   "safety": "Nếu đau vai, hãy đẩy tạ đơn không xoay.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Đặt ròng rọc ngang mắt và gắn dây thừng.",
+    "Nắm hai đầu dây, ngón cái hướng về phía bạn.",
+    "Lùi một hai bước và đứng thẳng."
+   ],
+   "steps": [
+    "Kéo dây về phía mặt với khuỷu tay cao và rộng.",
+    "Ở cuối, tách hai tay ra cạnh tai và xoay ngón cái ra sau.",
+    "Dừng 1-2 giây rồi thả chậm cho đến khi tay thẳng."
+   ],
+   "good": "Tay ở cạnh tai và khuỷu tay ngang vai.",
+   "safety": "Đây không phải bài tập tạ nặng; mục tiêu là kiểm soát.",
+   "easier": "Dùng dây kháng lực.",
+   "harder": "Giữ 3 giây ở cuối."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Nắm thanh đòn rộng hơn vai.",
+    "Đứng thẳng, vai kéo ra sau.",
+    "Nếu từng có vấn đề về vai, hãy bỏ qua bài này và tập nâng tạ sang hai bên."
+   ],
+   "steps": [
+    "Mở khuỷu tay sang hai bên và nâng thanh đòn sát thân.",
+    "Dừng trước khi hoặc đúng lúc khuỷu tay tới ngang vai.",
+    "Hạ chậm xuống."
+   ],
+   "good": "Thanh đòn ở giữa ngực và khuỷu tay không cao hơn vai.",
+   "safety": "Động tác này có thể chèn ép vai và các chuyên gia còn tranh cãi. Đừng tập nếu bạn đau vai.",
+   "easier": "Dùng tạ đơn hoặc tập nâng tạ sang hai bên thay thế.",
+   "harder": "Tập thêm số lần thay vì tăng tạ."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Nắm thanh đòn rộng bằng vai, lòng bàn tay hướng lên.",
+    "Giữ khuỷu tay cạnh thân.",
+    "Siết bụng và mông."
+   ],
+   "steps": [
+    "Giữ yên khuỷu tay và cuốn thanh đòn lên trước vai.",
+    "Siết nhẹ ở trên.",
+    "Hạ trong 2-3 giây cho đến khi tay thẳng."
+   ],
+   "good": "Ở dưới tay duỗi thẳng, ở trên cẳng tay gần thẳng đứng.",
+   "safety": "Nếu đau cổ tay, hãy dùng thanh EZ.",
+   "easier": "Dùng tạ đơn hoặc cáp.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Chỉnh ghế để nách tựa lên mép trên của đệm.",
+    "Đặt trọn bắp tay lên đệm.",
+    "Nắm thanh đòn rộng bằng vai."
+   ],
+   "steps": [
+    "Cuốn tạ về phía vai.",
+    "Siết nhẹ ở trên.",
+    "Hạ trong 3 giây cho đến khi tay gần thẳng. Đừng để tạ rơi ở dưới."
+   ],
+   "good": "Ở dưới tay thẳng nhưng bạn vẫn kiểm soát tạ.",
+   "safety": "Gân bắp tay trước chịu tải nhiều nhất ở dưới, và đã có vài trường hợp hiếm bị rách gân. Hãy tăng tạ từng chút một.",
+   "easier": "Dùng máy hoặc từng tạ đơn một.",
+   "harder": "Dừng 1 giây ở dưới có kiểm soát."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Chỉnh ghế để khuỷu tay thẳng hàng với trục xoay của máy.",
+    "Đặt bắp tay lên đệm.",
+    "Nắm tay cầm, lòng bàn tay hướng lên."
+   ],
+   "steps": [
+    "Cuốn tay cầm về phía vai.",
+    "Siết 1 giây.",
+    "Thả trong 2-3 giây cho đến khi tay thẳng. Đừng để tạ va đập."
+   ],
+   "good": "Ở dưới tay thẳng, ở trên gập hết.",
+   "safety": "Hãy dừng nếu thấy đau nhói phía trước khuỷu tay.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Tập từng tay một."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Đặt ròng rọc ở dưới cùng và gắn một tay cầm đơn.",
+    "Đứng quay lưng về phía cáp và bước lên một bước.",
+    "Để tay duỗi ra sau thân, ngực hướng về trước."
+   ],
+   "steps": [
+    "Giữ khuỷu tay ở phía sau và cuốn tay cầm về phía vai.",
+    "Siết nhẹ.",
+    "Thả chậm cho đến khi tay thẳng hoàn toàn ở phía sau."
+   ],
+   "good": "Ở dưới tay thẳng phía sau thân.",
+   "safety": "Nếu đau phía trước vai, hãy đứng gần cáp hơn.",
+   "easier": "Tập cuốn tay với cáp thông thường.",
+   "harder": "Giữ độ căng 1-2 giây ở dưới."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Chỉnh ghế 45-60 độ và tựa ngực lên ghế.",
+    "Để tay buông thẳng xuống.",
+    "Ấn chắc mũi chân xuống sàn."
+   ],
+   "steps": [
+    "Cuốn tạ lên mà không di chuyển bắp tay chút nào.",
+    "Siết 1 giây ở trên.",
+    "Hạ chậm cho đến khi tay thẳng."
+   ],
+   "good": "Ở dưới tay buông thẳng, ở trên gập hết.",
+   "easier": "Dùng tạ đơn nhẹ hơn.",
+   "harder": "Giữ 2 giây ở trên."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Đặt ròng rọc cao hơn đầu và gắn thanh hoặc dây thừng.",
+    "Đứng gần máy và hơi nghiêng người về trước.",
+    "Giữ khuỷu tay cố định cạnh thân."
+   ],
+   "steps": [
+    "Ấn thanh xuống đùi, chỉ di chuyển cẳng tay.",
+    "Khi tay thẳng, siết 1 giây, không khóa khuỷu tay đột ngột.",
+    "Để thanh lên chậm cho đến khi cẳng tay ngang ngực."
+   ],
+   "good": "Ở dưới tay duỗi thẳng, ở trên bàn tay ngang ngực.",
+   "safety": "Nếu đau khuỷu tay, hãy dùng dây thừng và tạ nhẹ hơn.",
+   "easier": "Dùng dây kháng lực.",
+   "harder": "Tách hai đầu dây ra ở dưới."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Cầm một tạ đơn bằng hai tay, đỡ dưới đĩa tạ phía trên.",
+    "Nâng tạ qua đầu và đặt một chân hơi về trước.",
+    "Kéo xương sườn xuống và hướng khuỷu tay về trước."
+   ],
+   "steps": [
+    "Giữ yên bắp tay và hạ tạ ra sau đầu.",
+    "Dừng khi khuỷu tay khoảng 90 độ hoặc khi thấy căng dễ chịu.",
+    "Duỗi thẳng tay lên trên."
+   ],
+   "good": "Ở dưới tạ nằm sau gáy, ở trên tay duỗi thẳng.",
+   "safety": "Kiểm tra tạ đã khóa chắc. Nếu đau vai khi tay qua đầu, hãy tập ấn cáp xuống thay thế.",
+   "easier": "Tập một tay với tạ nhẹ, hoặc dùng cáp.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Nằm trên ghế, chân đặt trên sàn.",
+    "Nắm thanh EZ rộng bằng vai hoặc hẹp hơn một chút.",
+    "Duỗi thẳng tay và nghiêng bắp tay một chút về phía đầu."
+   ],
+   "steps": [
+    "Giữ yên bắp tay và chỉ gập khuỷu tay.",
+    "Hạ thanh xuống ngay sau trán.",
+    "Duỗi thẳng tay và giữ khuỷu tay khép lại."
+   ],
+   "good": "Ở dưới thanh nằm ngay sau trán, ở trên tay duỗi thẳng.",
+   "safety": "Tạ ở ngay trên mặt, nên hãy tập cùng bạn tập hoặc dùng tạ đơn. Nếu đau khuỷu tay, hãy chuyển sang ấn cáp xuống.",
+   "easier": "Dùng tạ đơn hoặc nằm trên sàn.",
+   "harder": "Dừng 1 giây ở dưới."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Nắm thanh đòn rộng bằng vai. Đừng đưa hai tay gần đến mức chạm nhau.",
+    "Kéo bả vai ra sau và đặt chân trên sàn.",
+    "Đưa thanh đòn lên trên vai."
+   ],
+   "steps": [
+    "Hạ thanh đòn xuống phần dưới ngực với khuỷu tay sát sườn.",
+    "Dừng khi thanh chạm nhẹ ngực.",
+    "Đẩy cho đến khi tay thẳng."
+   ],
+   "good": "Thanh đòn chạm ngực và tay duỗi thẳng ở trên.",
+   "safety": "Dùng thanh an toàn hoặc tập cùng bạn tập. Nếu đau cổ tay, hãy nắm rộng hơn một chút.",
+   "easier": "Dùng tạ đơn hoặc máy.",
+   "harder": "Dừng 1 giây trên ngực."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Đặt một tay lên ghế hoặc gối và gập người từ hông.",
+    "Giữ lưng phẳng.",
+    "Nâng bắp tay lên ngang thân và gập khuỷu tay 90 độ."
+   ],
+   "steps": [
+    "Giữ yên bắp tay và đưa cẳng tay ra sau.",
+    "Khi tay thẳng, siết 1 giây.",
+    "Trở về chậm tới 90 độ."
+   ],
+   "good": "Ở phía sau tay thẳng hoàn toàn.",
+   "easier": "Tập một tay với tạ nhẹ.",
+   "harder": "Dùng cáp."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Cầm một tạ đơn dựng đứng bằng hai tay, sát ngực.",
+    "Đặt hai chân rộng khoảng bằng vai, mũi chân hơi xoay ra ngoài.",
+    "Khuỷu tay hướng xuống, ngực cao, bụng siết."
+   ],
+   "steps": [
+    "Gập hông và gối cùng lúc, ngồi xuống giữa hai chân. Gối đi theo hướng mũi chân.",
+    "Để khuỷu tay đi vào giữa hai gối và giữ tạ sát ngực.",
+    "Đẩy sàn bằng cả bàn chân. Ngực và hông lên cùng lúc."
+   ],
+   "good": "Đùi gần song song với sàn, hoặc sâu nhất có thể mà không nhấc gót hay cong lưng dưới.",
+   "safety": "Đừng để tạ kéo bạn về trước. Nếu bị kéo, hãy dùng tạ nhẹ hơn.",
+   "easier": "Squat không tạ hoặc squat xuống hộp.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Đặt thanh đòn thấp hơn vai một chút và tì lên lưng trên, không tì lên cổ.",
+    "Khép bả vai, nắm chặt thanh đòn và lùi 2-3 bước nhỏ.",
+    "Đặt hai chân rộng khoảng bằng vai, mũi chân hơi xoay ra ngoài."
+   ],
+   "steps": [
+    "Hít vào và siết toàn bộ vùng bụng.",
+    "Gập hông và gối cùng lúc, ngồi xuống giữa hai chân. Gối đi theo hướng mũi chân.",
+    "Đẩy sàn bằng cả bàn chân. Ngực và hông lên cùng lúc."
+   ],
+   "good": "Đùi gần song song với sàn, hoặc sâu nhất có thể mà không nhấc gót hay cong lưng dưới.",
+   "safety": "Đặt thanh an toàn ở điểm thấp nhất của bạn. Gối vượt qua mũi chân một chút là bình thường; ép gối ra sau sẽ dồn tải sang hông và lưng dưới.",
+   "easier": "Tập goblet squat hoặc squat xuống hộp.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Áp trọn lưng và hông vào đệm.",
+    "Đặt chân ở giữa bàn đạp, rộng giữa hông và vai.",
+    "Dùng chân đỡ tạ trước khi mở khóa an toàn."
+   ],
+   "steps": [
+    "Gập gối theo hướng mũi chân và hạ bàn đạp.",
+    "Dừng khi gối khoảng 90 độ hoặc ngay trước khi hông nhấc khỏi đệm.",
+    "Đẩy bằng gót và giữa bàn chân, kết thúc mà không khóa hết gối."
+   ],
+   "good": "Ở dưới gối khoảng 90 độ và hông áp đệm; ở trên gối hơi gập.",
+   "safety": "Đừng bao giờ duỗi gối đột ngột. Nắm tay cầm hai bên và không đặt tay lên gối.",
+   "easier": "Dùng tạ nhẹ hơn và chuyển động ngắn hơn.",
+   "harder": "Tập từng chân một."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Đứng thẳng, hai chân rộng bằng hông.",
+    "Cầm tạ đơn hai bên hoặc bắt đầu không tạ.",
+    "Siết bụng và nhìn thẳng."
+   ],
+   "steps": [
+    "Bước một bước vừa phải về trước.",
+    "Gập cả hai gối và hạ gối sau cho đến khi cách sàn vài centimet.",
+    "Đẩy bằng cả bàn chân trước và đứng lên."
+   ],
+   "good": "Đùi trước gần song song với sàn và gối sau dừng trước khi chạm sàn.",
+   "safety": "Nếu đau gối, bước ra sau thường dễ chịu hơn.",
+   "easier": "Đứng tại chỗ không bước, hoặc bám vào vật gì đó.",
+   "harder": "Tập lunge đi bộ hoặc dùng tạ nặng hơn."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Đứng trước hộp hoặc ghế chắc chắn, cao tối đa ngang gối.",
+    "Đặt trọn một bàn chân lên, kể cả gót.",
+    "Siết bụng và nhìn thẳng."
+   ],
+   "steps": [
+    "Đẩy bằng chân trên hộp và đứng thẳng.",
+    "Đừng bật bằng chân dưới sàn; nó chỉ theo sau.",
+    "Bước xuống chậm bằng chính chân đó. Tập xong một bên hoặc đổi chân luân phiên."
+   ],
+   "good": "Ở trên gối và hông thẳng, bạn đứng yên một chút.",
+   "safety": "Hãy chắc chắn hộp không thể trượt hoặc lật.",
+   "easier": "Dùng bậc thấp hơn hoặc bám vào vật gì đó.",
+   "harder": "Cầm tạ đơn hoặc hạ xuống trong 3 giây."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Áp lưng vào đệm và để gối thẳng hàng với trục xoay của máy.",
+    "Đặt đệm dưới ngay trên mắt cá chân.",
+    "Nắm tay cầm hai bên."
+   ],
+   "steps": [
+    "Duỗi thẳng chân.",
+    "Siết 1 giây ở trên. Đừng đá hất tạ lên.",
+    "Hạ chậm cho đến khi gối khoảng 90 độ."
+   ],
+   "good": "Ở trên chân duỗi thẳng, ở dưới gối gập ít nhất 90 độ.",
+   "safety": "Sau phẫu thuật dây chằng chéo hoặc nếu đau gối, hãy hỏi chuyên gia trước khi tập.",
+   "easier": "Dùng tạ nhẹ trong tầm không đau.",
+   "harder": "Tập từng chân một hoặc giữ 2 giây ở trên."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Để gối thẳng hàng với trục xoay của máy.",
+    "Đặt đệm hơi trên gót chân, dưới bắp chân.",
+    "Khi nằm, ép hông xuống đệm. Khi ngồi, siết đệm trên đùi."
+   ],
+   "steps": [
+    "Kéo gót chân về phía mông.",
+    "Khi gối đã gập quá 90 độ, siết 1 giây.",
+    "Thả chậm cho đến khi chân gần thẳng."
+   ],
+   "good": "Gối gập quá 90 độ và chân duỗi dài khi trở về.",
+   "safety": "Nếu bị chuột rút mặt sau đùi, hãy dùng tạ nhẹ hơn.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Tập từng chân một. Nếu phòng tập có cả hai máy, máy ngồi giúp cơ phát triển hơn."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Cầm thanh đòn trước đùi, rộng bằng vai.",
+    "Đặt hai chân rộng bằng hông, gập nhẹ gối và giữ nguyên góc đó.",
+    "Nâng ngực và giữ vai ra sau."
+   ],
+   "steps": [
+    "Đẩy hông ra sau như muốn chạm bức tường phía sau.",
+    "Trượt thanh đòn xuống sát chân.",
+    "Dừng khi hông không thể ra sau thêm, rồi đẩy hông về trước và đứng lên."
+   ],
+   "good": "Với đa số người, thanh đòn dừng giữa ngay dưới gối và giữa cẳng chân. Độ dẻo của bạn quyết định, không phải sàn nhà.",
+   "safety": "Đừng cong lưng để xuống sâu hơn. Nếu đau lưng, hãy hỏi chuyên gia trước.",
+   "easier": "Dùng tạ đơn và chuyển động ngắn hơn.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Cầm tạ đơn trước đùi, lòng bàn tay hướng vào bạn.",
+    "Đặt hai chân rộng bằng hông, gập nhẹ gối và giữ nguyên góc đó.",
+    "Nâng ngực và giữ vai ra sau."
+   ],
+   "steps": [
+    "Đẩy hông ra sau như muốn chạm bức tường phía sau.",
+    "Để tạ trượt xuống sát chân.",
+    "Dừng khi hông không thể ra sau thêm, rồi đẩy hông về trước và đứng lên."
+   ],
+   "good": "Với đa số người, tạ dừng giữa ngay dưới gối và giữa cẳng chân. Độ dẻo của bạn quyết định, không phải sàn nhà.",
+   "safety": "Đừng cong lưng để xuống sâu hơn. Nếu đau lưng, hãy hỏi chuyên gia trước.",
+   "easier": "Dùng tạ nhẹ hơn và chuyển động ngắn hơn.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Đặt chân dang rộng và xoay mũi chân ra ngoài 30-45 độ.",
+    "Thanh đòn ở trên giữa bàn chân. Nắm rộng bằng vai, tay ở giữa hai chân.",
+    "Đẩy gối về phía mũi chân, nâng ngực và giữ vai hơi trước thanh đòn."
+   ],
+   "steps": [
+    "Hít vào, siết bụng và kéo căng tay trên thanh đòn.",
+    "Giữ gối hướng ra ngoài và dùng chân đẩy tách sàn ra.",
+    "Khi thanh đòn qua gối, đưa hông về trước và đứng thẳng. Hạ có kiểm soát."
+   ],
+   "good": "Ở trên hông và gối duỗi thẳng cùng lúc, không ngả ra sau.",
+   "safety": "Đĩa tạ có thể rất gần ngón chân, hãy kiểm tra trước khi nhấc. Nếu đau háng, hãy đứng hẹp hơn.",
+   "easier": "Tập sumo deadlift với tạ ấm.",
+   "harder": "Tăng tạ từng chút một."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Tì mép dưới bả vai lên ghế.",
+    "Đặt thanh đòn có đệm vào nếp gập hông.",
+    "Đặt chân sao cho cẳng chân thẳng đứng khi ở trên."
+   ],
+   "steps": [
+    "Thu nhẹ cằm và giữ xương sườn thấp.",
+    "Đẩy bằng gót và nâng hông cho đến khi ngang vai và gối.",
+    "Siết 1-2 giây rồi hạ chậm."
+   ],
+   "good": "Ở trên thân trên song song với sàn và cẳng chân thẳng đứng.",
+   "safety": "Hãy chắc chắn ghế không trượt. Ở trên, siết mông thay vì ưỡn lưng.",
+   "easier": "Tập glute bridge trên sàn.",
+   "harder": "Tập một chân hoặc giữ 3 giây ở trên."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Đặt ròng rọc ở dưới cùng và gắn đai cổ chân.",
+    "Quay mặt vào máy, bám vào máy và hơi nghiêng người về trước.",
+    "Gập nhẹ gối chân trụ và siết bụng."
+   ],
+   "steps": [
+    "Đưa chân ra sau và hơi lên trên từ hông.",
+    "Chỉ đưa đến mức lưng dưới vẫn yên, rồi siết 1 giây.",
+    "Trở về chậm."
+   ],
+   "good": "Chuyển động kết thúc trước khi lưng dưới ưỡn. Đây là chuyển động nhỏ.",
+   "easier": "Tập ở tư thế chống tay và gối, không tạ.",
+   "harder": "Giữ 2-3 giây ở trên."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Đặt mặt ngoài gối áp vào đệm.",
+    "Ngồi thẳng hoặc hơi nghiêng về trước từ hông.",
+    "Nắm tay cầm và siết bụng."
+   ],
+   "steps": [
+    "Đẩy gối ra xa đến mức còn thoải mái.",
+    "Siết 1 giây.",
+    "Khép chậm, không để tạ va đập."
+   ],
+   "good": "Vị trí rộng nhất bạn tới được khi thân trên vẫn yên.",
+   "safety": "Hãy dừng nếu thấy đau nhói ở bên hông.",
+   "easier": "Dùng dây kháng lực.",
+   "harder": "Giữ vị trí mở 2-3 giây."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Đứng trước ghế cao khoảng ngang gối.",
+    "Đặt mu bàn chân sau lên ghế.",
+    "Đưa chân trước đủ xa để gót vẫn trên sàn khi ở dưới."
+   ],
+   "steps": [
+    "Giữ khoảng 80 phần trăm trọng lượng trên chân trước.",
+    "Hạ thẳng xuống và đưa gối sau gần sàn.",
+    "Đẩy bằng cả bàn chân trước và đứng lên."
+   ],
+   "good": "Đùi trước gần song song với sàn.",
+   "safety": "Hãy tìm thăng bằng khi không có tạ trước.",
+   "easier": "Để chân sau trên sàn.",
+   "harder": "Thêm tạ đơn. Để mông làm việc nhiều hơn, hãy hơi gập người từ hông."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Đặt nửa trước bàn chân lên bậc và để gót lơ lửng.",
+    "Bám vào vật gì đó.",
+    "Giữ gối thẳng nhưng không khóa."
+   ],
+   "steps": [
+    "Hạ gót cho đến khi thấy căng và dừng 1 giây.",
+    "Kiễng cao hết mức trên ức bàn chân.",
+    "Siết 1 giây và hạ trong 2-3 giây."
+   ],
+   "good": "Ở dưới gót thấp hơn bậc, ở trên bạn đứng cao trên mũi chân.",
+   "safety": "Nếu đau gân gót Achilles, đừng hạ xuống hết.",
+   "easier": "Tập bằng cả hai chân trên sàn phẳng.",
+   "harder": "Tập từng chân một."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Đặt nửa trước bàn chân lên bệ.",
+    "Đặt đệm lên đùi, ngay trên gối.",
+    "Mở khóa an toàn."
+   ],
+   "steps": [
+    "Hạ gót thấp hết mức và dừng 1 giây.",
+    "Kiễng cao hết mức và siết.",
+    "Trở về chậm."
+   ],
+   "good": "Ở dưới bạn thấy căng hết, ở trên bạn kiễng hết cỡ.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Dừng 2 giây ở dưới."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Chỉnh đệm vai theo chiều cao của bạn.",
+    "Đặt nửa trước bàn chân lên bệ.",
+    "Giữ gối thẳng nhưng không khóa và siết bụng."
+   ],
+   "steps": [
+    "Hạ gót chậm cho đến khi thấy căng và dừng 1 giây.",
+    "Kiễng cao hết mức trên ức bàn chân.",
+    "Siết 1 giây rồi hạ chậm."
+   ],
+   "good": "Ở dưới gót thấp hơn bệ, ở trên bạn tới điểm cao nhất.",
+   "safety": "Đừng ưỡn lưng dưới khi tạ nặng.",
+   "easier": "Tập trên bậc, không tạ.",
+   "harder": "Tập từng chân một. Để phát triển bắp chân, tập đứng hiệu quả hơn tập ngồi."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Áp lưng và hông vào đệm, đưa vai vào dưới đệm vai.",
+    "Đặt chân rộng bằng vai ở giữa bàn đạp, mũi chân hơi xoay ra ngoài.",
+    "Chỉ mở khóa an toàn khi chân đã đỡ được tạ."
+   ],
+   "steps": [
+    "Gập gối theo hướng mũi chân và hạ chậm.",
+    "Dừng khi đùi song song với bàn đạp, hoặc trước khi gót nhấc lên.",
+    "Đẩy bằng cả bàn chân và không khóa hết gối."
+   ],
+   "good": "Đùi song song với bàn đạp hoặc thấp hơn một chút, gót vẫn áp xuống.",
+   "safety": "Nếu chân đặt quá cao trên bàn đạp, hông sẽ nhấc khỏi đệm ở dưới và lưng dưới phải chịu tải.",
+   "easier": "Làm chuyển động ngắn với tạ nhẹ.",
+   "harder": "Dừng 1-2 giây ở dưới."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Nằm ngửa, gập gối.",
+    "Giữ đĩa tạ trên ngực, hoặc phía trên ngực với tay thẳng.",
+    "Đưa lưng dưới gần sàn."
+   ],
+   "steps": [
+    "Kéo xương sườn về phía hông và nâng bả vai khỏi sàn.",
+    "Siết 1 giây.",
+    "Hạ chậm mà không thả lỏng bụng."
+   ],
+   "good": "Bả vai rời sàn và lưng dưới vẫn áp sàn.",
+   "safety": "Nếu đau cổ, hãy đỡ đầu bằng một tay.",
+   "easier": "Gập bụng không tạ.",
+   "harder": "Giữ 2 giây ở trên."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Nắm xà rộng bằng vai.",
+    "Kéo vai xa khỏi tai và ngừng đung đưa.",
+    "Hơi cuộn hông vào dưới thân."
+   ],
+   "steps": [
+    "Nâng chân hoặc gối lên phía trước.",
+    "Ở trên, cuộn hông về phía ngực. Đây mới là phần thực sự tập bụng.",
+    "Hạ chậm, không đung đưa."
+   ],
+   "good": "Đùi cao hơn phương ngang và hông cuộn lên trên.",
+   "safety": "Nếu đau vai, hãy dùng ghế nâng chân có đỡ cẳng tay.",
+   "easier": "Gập gối.",
+   "harder": "Giữ chân thẳng."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Quỳ đối diện ròng rọc và giữ dây thừng hai bên đầu.",
+    "Giữ hông cố định phía trên gối.",
+    "Bắt đầu với lưng duỗi dài."
+   ],
+   "steps": [
+    "Cuộn thân trên như kéo xương sườn về phía hông.",
+    "Khi khuỷu tay gần đùi, siết 1 giây.",
+    "Lên chậm mà không thả lỏng bụng."
+   ],
+   "good": "Khuỷu tay tới gần giữa đùi và hông không di chuyển.",
+   "safety": "Nếu đau lưng, hãy dùng tạ nhẹ và chuyển động ngắn.",
+   "easier": "Gập bụng trên sàn.",
+   "harder": "Giữ 2 giây ở dưới."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Nằm trên ghế phẳng và nắm chắc ghế phía sau đầu.",
+    "Co gối và nâng hông để trọng lượng nằm trên lưng trên, không phải cổ.",
+    "Duỗi chân lên trên và giữ thân thẳng."
+   ],
+   "steps": [
+    "Giữ đường thẳng từ vai đến chân và hạ chậm.",
+    "Dừng trước khi lưng dưới ưỡn.",
+    "Lên theo cùng đường, hoặc co gối để trở về."
+   ],
+   "good": "Điểm thấp nhất mà bạn còn giữ được đường thẳng.",
+   "safety": "Đừng dồn trọng lượng lên cổ. Đừng tập nếu bạn có vấn đề về lưng hoặc cổ.",
+   "easier": "Giữ gối co, hoặc chỉ tập phần hạ xuống.",
+   "harder": "Trước tiên duỗi một chân, sau đó cả hai."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Chỉnh ghế nghiêng ít và khóa chân cố định.",
+    "Khoanh tay trên ngực.",
+    "Siết bụng và kéo xương sườn xuống."
+   ],
+   "steps": [
+    "Cong lưng và hạ xuống từng đốt sống một.",
+    "Dừng khi bả vai chạm đệm.",
+    "Dùng cơ bụng cuộn người trở lên."
+   ],
+   "good": "Ở dưới bả vai chạm nhẹ đệm, ở trên thân gần thẳng đứng.",
+   "safety": "Nếu lưng dưới ưỡn khi hạ xuống, nó sẽ chịu tải. Nếu đau lưng, hãy tập gập bụng ngắn.",
+   "easier": "Gập bụng trên sàn phẳng.",
+   "harder": "Giữ đĩa tạ trên ngực."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Ngồi trên sàn, gập gối.",
+    "Chỉ ngả ra sau đến mức lưng vẫn thẳng.",
+    "Giữ tạ trước ngực bằng hai tay. Lúc đầu để gót trên sàn."
+   ],
+   "steps": [
+    "Xoay vai và ngực sang một bên.",
+    "Dừng một chút khi tạ ở cạnh hông.",
+    "Xoay qua giữa sang bên kia."
+   ],
+   "good": "Ngực xoay sang bên, không chỉ có tay.",
+   "safety": "Xoay người khi có tạ có thể làm căng lưng dưới. Đừng tập nếu bạn thoát vị đĩa đệm.",
+   "easier": "Tập không tạ, chân đặt trên sàn.",
+   "harder": "Nhấc chân lên."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Đặt đệm ngay dưới nếp gập hông để bạn gập hông được thoải mái.",
+    "Khóa chân trên bệ.",
+    "Giữ đĩa tạ trên ngực và giữ lưng phẳng."
+   ],
+   "steps": [
+    "Giữ yên lưng và gập người từ hông.",
+    "Dừng khi thấy căng ở mặt sau đùi.",
+    "Siết mông và nâng người cho đến khi thân thành một đường."
+   ],
+   "good": "Ở trên, đầu, lưng và chân nằm trên một đường, không ngửa ra sau.",
+   "safety": "Nếu đệm quá cao, lưng dưới sẽ làm việc thay. Nếu đau lưng, hãy bắt đầu không tạ.",
+   "easier": "Tập không tạ và chuyển động ngắn hơn.",
+   "harder": "Giữ 2 giây ở trên."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Đặt khuỷu tay dưới vai.",
+    "Nhờ người đặt đĩa tạ lên lưng dưới của bạn, gần hông.",
+    "Đặt hai chân rộng bằng hông."
+   ],
+   "steps": [
+    "Siết mông và kéo xương sườn xuống.",
+    "Dùng khuỷu tay đẩy sàn và giữ thân thẳng.",
+    "Dừng khi tư thế hỏng, và nhờ người lấy đĩa tạ ra trước."
+   ],
+   "good": "Tập theo thời gian, bắt đầu với 20-30 giây. Hiệp kết thúc khi bạn mất đường thẳng.",
+   "safety": "Dừng ngay nếu lưng bắt đầu đau.",
+   "easier": "Plank không tạ hoặc bằng gối.",
+   "harder": "Tăng tạ từng chút một thay vì tăng thời gian."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Nắm thanh đòn rộng bằng vai hoặc rộng hơn một chút.",
+    "Đứng thẳng và để tay buông thẳng.",
+    "Siết bụng và giữ cằm ngang."
+   ],
+   "steps": [
+    "Nâng vai thẳng lên về phía tai.",
+    "Siết 1-2 giây.",
+    "Hạ chậm cho đến khi vai xuống hết."
+   ],
+   "good": "Ở trên vai ở điểm cao nhất, ở dưới giãn hết.",
+   "safety": "Đừng xoay vai; việc đó chỉ làm khớp ma sát thêm.",
+   "easier": "Dùng tạ đơn.",
+   "harder": "Giữ 3 giây ở trên."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Cầm tạ đơn hai bên, lòng bàn tay hướng vào thân.",
+    "Đứng thẳng và để tay buông thẳng.",
+    "Bạn có thể đặt một chân hơi về trước."
+   ],
+   "steps": [
+    "Nâng vai thẳng lên.",
+    "Siết 1-2 giây.",
+    "Hạ chậm xuống hết."
+   ],
+   "good": "Ở trên vai ở điểm cao nhất, ở dưới thả lỏng.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Dùng tạ nhẹ và giữ tay dang ra khoảng 30 độ; cách này có thể làm cơ lưng trên hoạt động nhiều hơn."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Đặt ròng rọc ở dưới cùng và gắn thanh thẳng.",
+    "Lùi một bước và đứng thẳng.",
+    "Nắm thanh rộng bằng vai với tay thẳng."
+   ],
+   "steps": [
+    "Nâng vai lên. Vai có thể hơi đi ra sau theo dây cáp.",
+    "Siết 1-2 giây.",
+    "Hạ chậm xuống."
+   ],
+   "good": "Ở trên vai ở điểm cao nhất, ở dưới giãn hết.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Giữ 3 giây ở trên."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Đặt thanh an toàn sao cho thanh đòn ở ngay dưới gối.",
+    "Đặt chân rộng bằng hông và nắm thanh đòn bên ngoài hai chân.",
+    "Đẩy hông ra sau, giữ lưng phẳng và kéo căng tay."
+   ],
+   "steps": [
+    "Hít vào và siết bụng.",
+    "Đẩy hông về trước và đứng thẳng, thanh đòn sát chân.",
+    "Đẩy hông ra sau và hạ thanh đòn có kiểm soát. Đừng đập mạnh xuống thanh an toàn."
+   ],
+   "good": "Ở trên hông duỗi thẳng và bạn đứng thẳng.",
+   "safety": "Lỗi thường gặp nhất là tạ quá nặng vì chuyển động ngắn. Nếu lưng cong, hãy giảm tạ.",
+   "easier": "Tập Romanian deadlift.",
+   "harder": "Đặt thanh đòn thấp hơn trên cẳng chân."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Đứng giữa trap bar và nắm chính giữa tay cầm.",
+    "Giữ lưng phẳng và nâng thanh bằng chân.",
+    "Đứng thẳng và để tay buông thẳng."
+   ],
+   "steps": [
+    "Nâng vai lên và rất nhẹ ra sau.",
+    "Siết 1-2 giây.",
+    "Hạ chậm. Sau hiệp, dùng chân để đặt thanh xuống."
+   ],
+   "good": "Ở trên vai ở điểm cao nhất, ở dưới giãn hết.",
+   "safety": "Nâng và đặt thanh với lưng phẳng, như khi deadlift.",
+   "easier": "Dùng tạ đơn.",
+   "harder": "Giữ 3 giây ở trên."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Tì cẳng tay lên ghế, cổ tay ở ngoài mép.",
+    "Xoay lòng bàn tay lên trên.",
+    "Nắm chắc tạ đơn."
+   ],
+   "steps": [
+    "Để cổ tay gập xuống chậm.",
+    "Dừng 1 giây ở dưới.",
+    "Cuốn cổ tay lên và siết."
+   ],
+   "good": "Ở dưới cổ tay mở hết, ở trên gập lại.",
+   "safety": "Đừng để tạ lăn xuống đầu ngón tay vì sẽ làm căng cổ tay.",
+   "easier": "Dùng tạ nhẹ hơn.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Tì cẳng tay lên ghế hoặc đùi, cổ tay ở ngoài mép.",
+    "Xoay lòng bàn tay xuống dưới.",
+    "Chọn tạ nhẹ."
+   ],
+   "steps": [
+    "Để cổ tay gập xuống chậm.",
+    "Dừng một chút ở dưới.",
+    "Nâng mu bàn tay lên và siết nhẹ."
+   ],
+   "good": "Ở dưới cổ tay gập, ở trên bàn tay ngang cẳng tay hoặc cao hơn một chút.",
+   "safety": "Nếu bị đau khuỷu tay quần vợt, hãy hỏi chuyên gia trước.",
+   "easier": "Dùng dây kháng lực.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Nắm thanh đòn rộng bằng vai, lòng bàn tay úp xuống.",
+    "Giữ khuỷu tay cố định cạnh thân.",
+    "Giữ cổ tay thẳng hàng với cẳng tay."
+   ],
+   "steps": [
+    "Giữ cổ tay thẳng và cuốn thanh đòn lên trước vai.",
+    "Dừng một chút.",
+    "Hạ chậm cho đến khi tay thẳng."
+   ],
+   "good": "Ở dưới tay duỗi thẳng, ở trên cẳng tay gần thẳng đứng.",
+   "safety": "Nếu đau cổ tay, hãy dùng thanh EZ.",
+   "easier": "Tập hammer curl.",
+   "harder": "Hạ tạ trong 4 giây."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Dọn trống đường bạn sẽ đi.",
+    "Đứng giữa hai tạ, giữ lưng phẳng và nâng tạ bằng chân.",
+    "Giữ ngực cao và vai ra sau."
+   ],
+   "steps": [
+    "Siết bụng và đi bằng những bước ngắn, đều.",
+    "Đừng để tạ đung đưa.",
+    "Dừng ở quãng đường đã chọn, gập gối và đặt tạ xuống."
+   ],
+   "good": "Đi theo quãng đường hoặc thời gian: 20-40 mét hoặc 20-40 giây.",
+   "safety": "Đặt tạ xuống khi tư thế hỏng. Đừng làm rơi tạ lên chân.",
+   "easier": "Dùng tạ nhẹ hơn hoặc quãng đường ngắn hơn.",
+   "harder": "Chỉ xách tạ ở một tay."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Ghép hai đĩa tạ lại, mặt nhẵn hướng ra ngoài.",
+    "Đặt bốn ngón tay một bên và ngón cái bên kia.",
+    "Đừng để chân dưới đĩa tạ."
+   ],
+   "steps": [
+    "Kẹp chặt đĩa tạ, nâng lên và giữ bên hông.",
+    "Đứng thẳng, vai kéo ra sau.",
+    "Đặt tạ xuống trước khi tay bắt đầu tuột."
+   ],
+   "good": "Giữ theo thời gian: 15-30 giây.",
+   "safety": "Đĩa tạ có thể rơi vào chân, nên hãy mang giày kín.",
+   "easier": "Dùng một đĩa tạ dày hơn.",
+   "harder": "Giữ lâu hơn hoặc dùng tạ nặng hơn."
+  }
+ }
 }

@@ -55,7 +55,7 @@
   padding: 22px 24px 20px;
   overflow: hidden;
   color: var(--ink);
-  font-family: "Google Sans Flex Variable", system-ui, sans-serif;
+  font-family: "Google Sans Flex Variable", "Flex Stand-in", system-ui, sans-serif;
   font-feature-settings: "tnum" 1;
   -webkit-font-smoothing: antialiased;
   isolation: isolate;

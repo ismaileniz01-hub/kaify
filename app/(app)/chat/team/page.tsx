@@ -24,7 +24,7 @@ export default function TeamChatPage() {
   const native = useNativeApp();
   useKeyboardOffset();
   const allowed = isAuthenticated && canUseTeamChat(profile?.tier);
-  const { messages, loading, typing, error, open, say, clearError } = useTeamChat(profile?.id, allowed);
+  const { messages, loading, typing, error, loadFailed, open, say, reload, clearError } = useTeamChat(profile?.id, allowed);
   const [input, setInput] = useState("");
   const [notice, setNotice] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
@@ -107,6 +107,7 @@ export default function TeamChatPage() {
             <InlineAlert
               className="mx-4 mb-2"
               message={(error ?? notice)!}
+              onRetry={error && loadFailed ? () => void reload() : undefined}
               onDismiss={() => {
                 clearError();
                 setNotice(null);

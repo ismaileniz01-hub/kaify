@@ -6,7 +6,7 @@ import { publicPageMetadata } from "@/lib/seo/metadata";
 export const dynamic = "force-dynamic";
 
 export const metadata = publicPageMetadata({
-  title: "Your plan — Kaify Ai",
+  title: "Your plan — Kaify AI",
   description: "Your payment and your plan.",
   path: CHECKOUT_DONE_PATH,
   index: false,

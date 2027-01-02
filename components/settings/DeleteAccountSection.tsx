@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Trash2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { apiDelete, ApiClientError } from "@/lib/api/client";
+import { isDeleteConfirmed } from "@/lib/delete-confirmation";
 import { useLang } from "@/lib/lang-context";
 import { useSession } from "@/lib/session-context";
 import { SettingsRow } from "./SettingsKit";
@@ -25,7 +26,7 @@ export function DeleteAccountSection() {
   const [needsStepUp, setNeedsStepUp] = useState(false);
 
   const deleteAccount = async () => {
-    if (confirm !== "DELETE" || busy) return;
+    if (!isDeleteConfirmed(confirm) || busy) return;
     setBusy(true);
     setError(null);
     try {
@@ -101,6 +102,8 @@ export function DeleteAccountSection() {
           placeholder="DELETE"
           autoCapitalize="characters"
           autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
         />
       </label>
       {error && <p role="alert" className="text-xs text-[var(--bad)]">{error}</p>}
@@ -115,7 +118,7 @@ export function DeleteAccountSection() {
         <button
           type="button"
           data-keyboard-cta
-          disabled={confirm !== "DELETE" || busy}
+          disabled={!isDeleteConfirmed(confirm) || busy}
           onClick={() => void deleteAccount()}
           className="ink-button st-button--bad flex-1"
         >

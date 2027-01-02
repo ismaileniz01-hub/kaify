@@ -3,7 +3,7 @@
  *        large drop-shadow); the fixed reCAPTCHA badge covered consent text.
  * K-120: product pages loaded the unused light-theme stylesheet.
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import sharp from "sharp";
 import { describe, expect, it } from "vitest";
@@ -26,17 +26,16 @@ describe("hero image and reCAPTCHA badge (K-136)", () => {
   it("Google's script waits for the sign-in intro, but never for the visitor", () => {
     const login = read("components/auth/KaiEmailLogin.tsx");
     expect(login.match(/<InvisibleRecaptcha captchaRef=\{captchaRef\} defer=\{!captchaOn\} \/>/g)?.length).toBe(2);
-    expect(login).toContain("useLateCaptcha(");
-    expect(read("components/auth/SignupWizard.tsx") + read("components/auth/SignupVerifyStep.tsx")).toContain(
-      "useLateCaptcha(",
-    );
-    expect(read("components/kai-stage/use-late-captcha.ts")).toContain('["focusin", "pointerdown", "keydown"]');
+    expect(login).toContain('["focusin", "pointerdown", "keydown"]');
   });
 });
 
 describe("no dead stylesheet on product pages (K-120)", () => {
-  it("does not import light-theme.css while the light theme is off", () => {
+  it("has no light-theme rules while the light theme is off", () => {
     expect(read("lib/theme-context.tsx")).toMatch(/export const LIGHT_THEME_ENABLED = false;/);
-    expect(read("app/(app)/layout.tsx")).not.toMatch(/import "\.\.\/light-theme\.css";/);
+    expect(existsSync(join(process.cwd(), "app/light-theme.css"))).toBe(false);
+    for (const file of ["base", "leaderboard-focus"]) {
+      expect(read(`app/styles/global/${file}.css`)).not.toMatch(/^\[data-theme="light"\]/m);
+    }
   });
 });

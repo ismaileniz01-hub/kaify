@@ -8,7 +8,16 @@ import { isQuietHour } from "@/lib/notifications/quiet-hours";
 import { resolveWeeklyReview } from "@/lib/activation/weekly-review";
 import { resolveTodayJob } from "@/lib/activation/today-job";
 import { COACH_STARTERS } from "@/lib/chat/starters";
-import { signupBasicsSchema } from "@/lib/validations/signup-basics.schema";
+import { matchPlan } from "@/lib/marketing/plan-match";
+import {
+  ELSEWHERE_COACH,
+  PLAN_LIMITS,
+  PRICING_PLANS,
+  getDailyPrice,
+  getElsewhereTotal,
+  getMonthlySaving,
+} from "@/lib/marketing/pricing-plans";
+import { canUseTeamChat } from "@/lib/billing/team-chat-access";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -47,36 +56,99 @@ describe("F2 product events allowlist", () => {
 });
 
 describe("F2 trust claims", () => {
-  const texts = (pack: string) =>
-    JSON.parse(readFileSync(join(process.cwd(), "lib/lang", pack, "en.json"), "utf8")) as Record<string, string>;
+  it("each step of the ladder is backed by the real limits", () => {
+    const limits = readFileSync(
+      join(process.cwd(), "supabase/migrations/20261220120000_chat_allowance_by_cost.sql"),
+      "utf8",
+    );
+    const tokens = (tier: string) =>
+      Number(limits.match(new RegExp(`monthly_text_tokens = (\\d+) where tier = '${tier}'`))?.[1]);
+    expect(PRICING_PLANS.map((plan) => plan.usage)).toEqual([
+      1,
+      tokens("pro") / tokens("essential"),
+      tokens("premium_max") / tokens("essential"),
+    ]);
+    expect(Object.values(PLAN_LIMITS).map((plan) => plan.tokens)).toEqual([
+      tokens("essential"),
+      tokens("pro"),
+      tokens("premium_max"),
+    ]);
+    expect(Object.values(PLAN_LIMITS).map((plan) => plan.team)).toEqual([
+      canUseTeamChat("essential"),
+      canUseTeamChat("pro"),
+      canUseTeamChat("premium_max"),
+    ]);
+    const [essential, pro, deluxe] = PRICING_PLANS;
+    expect(essential.perks.join(" ")).not.toMatch(/team chat/i);
+    expect(essential.missing.join(" ")).toMatch(/Team Chat/);
+    expect(pro.perks.join(" ")).toMatch(/Team Chat/);
+    expect(deluxe.perks.join(" ")).toMatch(/Team Chat/);
+    expect(deluxe).toMatchObject({ name: "Deluxe", missing: [] });
+  });
 
-  it("says that the coaches are AI, at the top of the site and in the questions", () => {
-    const site = texts("site");
-    expect(site["site.hero.body"]).toMatch(/AI coaches/);
-    expect(site["site.faq.1.a"]).toMatch(/^No\..*AI coaches/);
-    expect(site["site.safe.5.title"]).toMatch(/AI/);
+  it("has a text for every perk and every missing point", () => {
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    for (const plan of PRICING_PLANS) {
+      plan.perks.forEach((text, i) => expect(en[`pricing.plan.${plan.id}.perk.${i}`]).toBe(text));
+      plan.missing.forEach((text, i) => expect(en[`pricing.plan.${plan.id}.missing.${i}`]).toBe(text));
+    }
+  });
+
+  it("compares with the listed prices only, and says who the coaches are", () => {
+    expect(PRICING_PLANS.map(getElsewhereTotal)).toEqual([195.96, 245.96, 345.96]);
+    // More help costs more elsewhere too, so a higher plan keeps more in the pocket.
+    expect(ELSEWHERE_COACH).toEqual({ essential: 149, pro: 199, premium: 299 });
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "yearly"))).toEqual(["$183", "$225", "$317"]);
+    expect(PRICING_PLANS.map((plan) => getMonthlySaving(plan, "monthly"))).toEqual(["$180", "$220", "$310"]);
+    const perUse = (plan: (typeof PRICING_PLANS)[number]) => 1 - plan.priceMonthly / plan.usage / PRICING_PLANS[0].priceMonthly;
+    expect(PRICING_PLANS.map((plan) => Math.floor(perUse(plan) * 100))).toEqual([0, 33, 41]);
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    expect(en["pricing.save.explain"]).toMatch(/coaches in Kaify are AI/);
+    expect(en["landing.value.comparison_note"]).toMatch(/coaches in Kaify are AI/);
+  });
+
+  it("the plan finder names the lowest plan that is enough", () => {
+    const needs = { meals: 2, body: 1, usage: 1, team: false };
+    expect(matchPlan(needs).id).toBe("essential");
+    expect(matchPlan({ ...needs, team: true }).id).toBe("pro");
+    expect(matchPlan({ ...needs, meals: 3 }).id).toBe("pro");
+    expect(matchPlan({ ...needs, usage: 2.5 }).id).toBe("pro");
+    expect(matchPlan({ ...needs, body: 3 }).id).toBe("premium");
+    expect(matchPlan({ meals: 5, body: 3, usage: 4, team: true }).id).toBe("premium");
   });
 
   it("does not promise what no plan has", () => {
-    const all = Object.entries({ ...texts("site"), ...texts("help") });
-    const claims =
-      /real coaches|human coach|fastest|priority (?:repl|respon|support)|\bVIP\b|deepest memory|most (?:popular|chosen)|checks? your form|corrects? your form|unlimited|guarantee|risk.free|results in \d/i;
-    expect(all.filter(([, text]) => claims.test(text))).toEqual([]);
+    for (const code of ["en", "tr"]) {
+      const texts = JSON.parse(readFileSync(join(process.cwd(), `lib/lang/${code}.json`), "utf8")) as Record<string, string>;
+      const site = Object.entries(texts).filter(([key]) => /^(landing|pricing|checkout)\./.test(key));
+      const claims =
+        /real coaches|human coach|fastest|priority|\bVIP\b|deepest|most (?:popular|chosen)|checks? your form|unlimited|guarantee|risk.free|en hızlı|öncelikli|en çok seçilen|en popüler|formunu kontrol|sınırsız|garanti/i;
+      expect(site.filter(([, text]) => claims.test(text)), code).toEqual([]);
+    }
+  });
+
+  it("shows the charged amount beside every daily price", () => {
+    expect(PRICING_PLANS.map((plan) => [getDailyPrice(plan, "monthly"), getDailyPrice(plan, "yearly")])).toEqual([
+      [0.49, 0.39],
+      [0.82, 0.66],
+      [1.15, 0.92],
+    ]);
+    for (const file of ["PricingPage", "LandingHero", "LandingAbout", "LandingStickyBar", "LandingPricingCTA"]) {
+      const source = readFileSync(join(process.cwd(), `components/landing/${file}.tsx`), "utf8");
+      expect(source, file).toContain("getDailyPrice(");
+      expect(source, file).toMatch(/getChargedAmount\(|getYearlyTotal\(/);
+    }
+  });
+
+  it("does not claim human coaches in English source copy", () => {
+    const en = JSON.parse(readFileSync(join(process.cwd(), "lib/lang/en.json"), "utf8")) as Record<string, string>;
+    expect(en["landing.coaches.intro"].toLowerCase()).toContain("ai");
+    expect(en["landing.coaches.intro"].toLowerCase()).not.toContain("real coaches");
+    expect(en["landing.leaderboard.example"].toLowerCase()).not.toContain("live rankings update daily");
   });
 });
 
 describe("F2 progressive signup", () => {
-  it("requires only name, birth date, and country before checkout", () => {
-    expect(
-      signupBasicsSchema.safeParse({
-        displayName: "Ada",
-        birthDate: "1999-01-01",
-        countryCode: "tr",
-        locale: "en",
-      }).success,
-    ).toBe(true);
-  });
-
   it("asks coaching questions before account, with payment after the wizard", () => {
     const src = readFileSync(
       join(process.cwd(), "components/auth/SignupWizard.tsx"),

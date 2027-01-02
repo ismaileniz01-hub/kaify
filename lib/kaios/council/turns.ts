@@ -87,6 +87,7 @@ type CouncilSpeaker = {
  */
 export function councilProfileFacts(input: {
   primaryGoal: string | null;
+  unitSystem?: string | null;
   profile: {
     experience_level: string | null;
     training_days_per_week: number | null;
@@ -120,6 +121,7 @@ export function councilProfileFacts(input: {
       activityLevel: p.activity_level,
       heightCm: p.height_cm,
       weightKg: p.weight_kg,
+      unitSystem: input.unitSystem,
       dietaryPreference: p.dietary_preference,
       dislikedFoods: p.disliked_foods,
       healthConditions: input.healthConditions,
@@ -438,7 +440,7 @@ async function runCouncilTurnClaimed(params: {
       ),
       admin
         .from("user_settings")
-        .select("primary_goal")
+        .select("primary_goal, unit_system")
         .eq("user_id", params.userId)
         .maybeSingle(),
       admin
@@ -522,6 +524,7 @@ async function runCouncilTurnClaimed(params: {
       : null;
   const profileFacts = councilProfileFacts({
     primaryGoal: typeof settings?.primary_goal === "string" ? settings.primary_goal : null,
+    unitSystem: settings?.unit_system ?? null,
     profile: {
       experience_level: profile?.experience_level ?? null,
       training_days_per_week: profile?.training_days_per_week ?? null,

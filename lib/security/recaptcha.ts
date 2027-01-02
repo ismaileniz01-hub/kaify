@@ -27,8 +27,6 @@ export function recaptchaExpectedHostnames(): string[] {
     .filter(Boolean);
 
   const hosts = new Set<string>([
-    "kaify.org",
-    "www.kaify.org",
     "kaifyai.org",
     "www.kaifyai.org",
     ...extra,

@@ -47,6 +47,6 @@ describe("placeholder copy and OTP locale", () => {
   it("sends OTP email in Turkish only for Turkish UI", () => {
     expect(otpLocaleForLang("tr")).toBe("tr");
     expect(otpLocaleForLang("en")).toBe("en");
-    expect(otpLocaleForLang("de")).toBe("en");
+    expect(otpLocaleForLang("de")).toBe("de");
   });
 });

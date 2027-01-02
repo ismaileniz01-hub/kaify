@@ -17,8 +17,8 @@ import type { LegalDocument } from "./types";
 
 export const TERMS_DOCUMENT_TR: LegalDocument = {
   title: "Kullanım Koşulları",
-  subtitle: `Son güncelleme: 18 Aralık 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
-  intro: `Bu Kullanım Koşulları ("Koşullar"), abonelik tabanlı bir fitness ve wellness teknoloji hizmeti olan Kaify Ai (${LEGAL_URL}) kullanımınız için sizinle ${LEGAL_ENTITY} arasında bağlayıcı bir sözleşme oluşturur. Hesap oluşturarak, kabul ederek veya Kaify Ai'ı kullanarak bu Koşulları ve Gizlilik Politikamızı kabul etmiş olursunuz. Kabul etmiyorsanız Kaify Ai'ı kullanmayın. Bu Türkçe metin kolaylık içindir; zorunlu yerel dil kurallarının geçerli olduğu durumlar dışında İngilizce metin esas alınır.`,
+  subtitle: `Son güncelleme: 29 Aralık 2026 · Sürüm ${TERMS_VERSION} · İngilizce metin esas alınır`,
+  intro: `Bu Kullanım Koşulları ("Koşullar"), abonelik tabanlı bir fitness ve wellness teknoloji hizmeti olan Kaify Ai (${LEGAL_URL}) kullanımınız için sizinle ${LEGAL_ENTITY} arasında bağlayıcı bir sözleşme oluşturur. Hesap oluşturarak, kabul ederek veya Kaify Ai'ı kullanarak bu Koşulları kabul etmiş olursunuz. Verilerinizi nasıl kullandığımızı Gizlilik Politikamız açıklar. Kabul etmiyorsanız Kaify Ai'ı kullanmayın. Bu Türkçe metin kolaylık içindir; zorunlu yerel dil kurallarının geçerli olduğu durumlar dışında İngilizce metin esas alınır.`,
   sections: [
     {
       id: "parties",
@@ -34,7 +34,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
         },
         {
           type: "p",
-          text: "Creem (Armitage Labs OÜ tarafından işletilen, Kayıtlı Satıcı / Merchant of Record olarak hareket eden ödeme sağlayıcısı) ödeme işlemlerini yürütür. Creem, Kaify Ai'ın fitness içeriğinin, AI koçlarının veya ürün işlevselliğinin sağlayıcısı değildir.",
+          text: "Creem (Armitage Labs OÜ tarafından işletilen, Kayıtlı Satıcı / Merchant of Record olarak hareket eden ödeme sağlayıcısı) planlarımızı satar ve bu ödemeleri yürütür. Mobil uygulama içinde alınan gem paketlerini App Store veya Google Play satar. Bunların hiçbiri Kaify Ai'ın fitness içeriğinin, AI koçlarının veya ürün işlevselliğinin sağlayıcısı değildir.",
         },
       ],
     },
@@ -62,7 +62,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Hesap oluşturup bu Koşulları kabul ettiğinizde (onay kutusu veya eşdeğer kontrol dahil) Kaify Ai ile sözleşme kurarsınız. Abonelik satın alımı ayrıca Creem'in Alıcı Koşulları kapsamında Creem ile bir ödeme işlemi oluşturur. Kabulün elektronik kayıtları (sürüm, zaman damgası ve ilgili deliller) Gizlilik Politikamızda açıklandığı şekilde saklanabilir.",
+          text: "Hesap oluşturup bu Koşulları kabul ettiğinizde (onay kutusu veya eşdeğer kontrol dahil) Kaify Ai ile sözleşme kurarsınız. Sitemizden plan satın almanız ayrıca Creem'in Alıcı Koşulları kapsamında Creem ile bir ödeme işlemi oluşturur. Kabulün elektronik kayıtları (sürüm, zaman damgası ve ilgili deliller) Gizlilik Politikamızda açıklandığı şekilde saklanabilir.",
         },
       ],
     },
@@ -118,7 +118,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Kaify Ai; yanıtlar, planlar ve analizler üretmek için AI sistemleri kullanır (sohbet koçluğu için Anthropic ve fotoğraf analizi için Google Gemini gibi üçüncü taraf sağlayıcılar dahil). AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; Anthropic, Google veya başka bir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
+          text: "Koçlar insan değil, yapay zekâdır. Kaify Ai; yanıtlar, planlar ve analizler üretmek için başka şirketlerin yapay zekâ modellerini kullanır. AI çıktıları eksik, hatalı, güncel olmayan, güvensiz veya sizin için uygunsuz olabilir. Ürün açıkça aksi yönde belirtmedikçe çıktılar bir sağlık profesyoneli tarafından incelenmez. Kaify Ai, bu üçüncü taraf modeller üzerine kurulmuş bağımsız bir üründür; hiçbir yapay zekâ model sağlayıcısıyla bağlantılı değildir ve bunlar tarafından onaylanmamış ya da desteklenmemektedir.",
         },
         {
           type: "ul",
@@ -132,7 +132,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
         },
         {
           type: "p",
-          text: "Kaify Ai, AI sağlayıcılarının verileri asla saklamadığını veya üzerinde eğitim yapmadığını iddia etmez. İşleme, Gizlilik Politikasında açıklanır ve o sırada yürürlükte olan sağlayıcı sözleşmeleri ile teknik kontrollere bağlıdır.",
+          text: "Mesajlarınızın ve fotoğraflarınızın nasıl işlendiği Gizlilik Politikasında açıklanır.",
         },
       ],
     },
@@ -252,7 +252,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "İki ilişki geçerlidir: (1) Kaify Ai ürünü ve hizmeti sağlar ve lisanslar; (2) Creem, ödeme işlemi için Kayıtlı Satıcı (Merchant of Record) ve yetkili yeniden satıcı olarak hareket eder. Satın alma Creem tarafından işlenir. Ödeme işlemlerine Creem'in Alıcı Koşulları ve Gizlilik Bildirimi uygulanır; iadeler Kaify Ai İade Politikasına tabidir:",
+          text: "İki ilişki geçerlidir: (1) Kaify Ai ürünü ve hizmeti sağlar ve lisanslar; (2) Creem, sitemizden alınan planlar için Kayıtlı Satıcı (Merchant of Record) ve yetkili yeniden satıcı olarak hareket eder. Bu satın alımları Creem işler. Ödeme işlemlerine Creem'in Alıcı Koşulları ve Gizlilik Bildirimi uygulanır; iadeler Kaify Ai İade Politikasına tabidir:",
         },
         {
           type: "ul",
@@ -281,16 +281,17 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
       blocks: [
         {
           type: "p",
-          text: "Ücretli planlar (ödeme ve fiyatlandırma sayfasında gösterilen adlar, aralıklar ve fiyatlar) yenilemeden önce iptal edilmedikçe otomatik yenilenir. Ücretler her fatura döneminin başında ve ücretli plana başladığınızda tahsil edilir. Vergiler, para birimi ve yerel fiyatlandırma bölgeye göre değişebilir ve Creem Checkout'ta gösterilir.",
+          text: "Aylık ve yıllık planlar (ödeme ve fiyatlandırma sayfasında gösterilen adlar, aralıklar ve fiyatlar) yenilemeden önce iptal edilmedikçe otomatik yenilenir. Ücretli deneme tek ödemedir: ödeme ekranında gösterilen süre sonunda kendiliğinden biter, yenilenmez ve hesap başına bir kez kullanılabilir. Ücretler her fatura döneminin başında ve ücretli plana başladığınızda tahsil edilir. Vergiler, para birimi ve yerel fiyatlandırma bölgeye göre değişebilir ve Creem Checkout'ta gösterilir.",
         },
         {
           type: "ul",
           items: [
-            "İptal için Creem Müşteri Portalı / Ayarlar'daki Faturalamayı yönet (veya Kaify Ai'ın açıkladığı diğer yöntemler) kullanılır.",
+            "İptal için Creem Müşteri Portalı / Ayarlar'daki Üyelik bölümü (veya Kaify Ai'ın açıkladığı diğer yöntemler) kullanılır.",
             "İptal genellikle gelecek yenilemeyi durdurur; erişim, anında iptalin geçerli olduğu durumlar (örneğin hesap silme) dışında genellikle ödenen dönemin sonuna kadar devam eder.",
-            "Başarısız ödemeler gecikmiş durum, yeniden denemeler, yapılandırılmışsa süre tanıma ve ücretli özelliklerin kaybına yol açabilir.",
+            "Başarısız ödemeler gecikmiş durum, yeniden denemeler, kısa bir ek süre ve ücretli özelliklerin kaybına yol açabilir.",
             "Yükseltme, düşürme, duraklatma ve orantılı ücretlendirme Creem'in faturalama kurallarına ve onay öncesi gösterilen önizlemeye tabidir.",
-            "Sanal öğeler (mücevherler, kozmetikler) yalnızca uygulama içi kullanım için lisanslanır; nakit değeri yoktur, devredilemez ve sonlandırmada kaybedilebilir.",
+            "Sanal öğeler (gemler, kozmetikler) yalnızca uygulama içi kullanım için lisanslanır; nakit değeri yoktur, devredilemez ve sonlandırmada kaybedilebilir.",
+            "Mobil uygulama içinde alınan gem paketleri ve benzeri öğeler App Store veya Google Play üzerinden satılır. Ücreti mağaza alır, iadeye de kendi koşullarına göre mağaza karar verir.",
           ],
         },
         {
@@ -327,7 +328,7 @@ export const TERMS_DOCUMENT_TR: LegalDocument = {
         },
         {
           type: "p",
-          text: "Yeni bir katalog fiyatı oluşturmak mevcut abonelikleri otomatik değiştirmez. Güncellemeler uygun Creem faturalama sürecini kullanmalıdır. Kaify Ai, kullanıcı başlatımlı plan değişikliklerinden önce orantılı ücretlendirmeyi önizlemelidir. Koşul metni tek başına gerekli bildirimlerin veya onayın yerine geçmez.",
+          text: "Fiyat sayfasındaki yeni bir fiyat, mevcut aboneliğinizi kendiliğinden değiştirmez. Planınızı değiştirirseniz tutarı onaylamadan önce görürsünüz.",
         },
       ],
     },

@@ -1,7 +1,7 @@
 "use client";
 
 import { useReportWebVitals } from "next/web-vitals";
-import { RUM_SAMPLE_RATE } from "@/lib/observability/rum";
+import { RUM_SAMPLE_RATE } from "@/lib/observability/rum-sample";
 
 // One sampling decision per page load, so a sampled visit reports all vitals.
 const sampled = typeof window !== "undefined" && Math.random() < RUM_SAMPLE_RATE;

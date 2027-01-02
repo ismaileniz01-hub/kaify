@@ -19,7 +19,8 @@ const ThemeContext = createContext<ThemeContextType>({
 /**
  * K-073: the light theme is not finished (coach replies white on pink, 1.16:1
  * contrast on the security page). It stays off until every surface uses
- * semantic colour tokens; a "light" choice saved by an older build is ignored.
+ * semantic colour tokens (its old stylesheet went on 2026-12-29, see the git
+ * history); a "light" choice saved by an older build is ignored.
  */
 export const LIGHT_THEME_ENABLED = false;
 

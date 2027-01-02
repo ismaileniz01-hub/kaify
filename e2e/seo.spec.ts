@@ -1,12 +1,9 @@
 import { test, expect } from "@playwright/test";
 
-// Its own address: the page rate limit is per IP and the other specs share one.
-test.use({ extraHTTPHeaders: { "x-forwarded-for": "203.0.113.14" } });
-
 const INDEXABLE = [
   {
     path: "/",
-    title: /Kaify Ai/i,
+    title: /Kaify AI/i,
     description: /coach/i,
     canonical: /https:\/\/kaifyai\.org\/?$/,
     jsonLd: true,
@@ -14,29 +11,8 @@ const INDEXABLE = [
   {
     path: "/pricing",
     title: /Pricing/i,
-    description: /Essential|Pro|Premium|14\.99/i,
+    description: /Essential|Pro|Deluxe|14\.99/i,
     canonical: "https://kaifyai.org/pricing",
-    jsonLd: false,
-  },
-  {
-    path: "/help",
-    title: /Help/i,
-    description: /coach|plan|account/i,
-    canonical: "https://kaifyai.org/help",
-    jsonLd: false,
-  },
-  {
-    path: "/trust",
-    title: /Safety/i,
-    description: /data/i,
-    canonical: "https://kaifyai.org/trust",
-    jsonLd: false,
-  },
-  {
-    path: "/about",
-    title: /About/i,
-    description: /Kaify/i,
-    canonical: "https://kaifyai.org/about",
     jsonLd: false,
   },
   {
@@ -69,7 +45,7 @@ const INDEXABLE = [
   },
   {
     path: "/delete-account",
-    title: /Delete your Kaify Ai account/i,
+    title: /Delete your Kaify AI account/i,
     description: /deletion|account/i,
     canonical: "https://kaifyai.org/delete-account",
     jsonLd: false,
@@ -130,7 +106,7 @@ test.describe("rendered public SEO", () => {
         const json = await page.locator('script[type="application/ld+json"]').first().textContent();
         const data = JSON.parse(json!) as { "@graph": Array<Record<string, unknown>> };
         expect(data["@graph"].some((n) => n["@type"] === "Organization")).toBe(true);
-        expect(json).toContain("Kaify Ai");
+        expect(json).toContain("Kaify AI");
         expect(json).not.toMatch(/aggregateRating|reviewCount|ratingValue|userCount/);
       }
     });
@@ -163,9 +139,6 @@ test.describe("rendered public SEO", () => {
     expect(locs).toEqual([
       "https://kaifyai.org",
       "https://kaifyai.org/pricing",
-      "https://kaifyai.org/help",
-      "https://kaifyai.org/trust",
-      "https://kaifyai.org/about",
       "https://kaifyai.org/privacy",
       "https://kaifyai.org/terms",
       "https://kaifyai.org/refund",

@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from "vitest";
-import { CacheInvalidation } from "@/lib/cache/keys";
 
 vi.mock("@/lib/cache", () => ({
   cached: vi.fn((_key: string, _ttl: number, producer: () => Promise<unknown>) =>
@@ -31,30 +30,7 @@ vi.mock("@/lib/repositories/analytics-write.repository", () => ({
   invalidateAnalyticsUserCache: vi.fn(),
 }));
 
-describe("analytics read cache keys", () => {
-  it("invalidates bundle and today keys together", () => {
-    const keys = CacheInvalidation.analyticsUser("user-1");
-    expect(keys).toContain("analytics:bundle:v2:user-1");
-    expect(keys).toContain("analytics:today:v2:user-1");
-    expect(keys.some((k) => k.startsWith("home:bundle:v3:user-1"))).toBe(true);
-    expect(keys.length).toBeGreaterThanOrEqual(3);
-  });
-});
-
 describe("getAnalyticsBundle", () => {
-  it("uses cached wrapper with bundle key", async () => {
-    const { cached } = await import("@/lib/cache");
-    const { getAnalyticsBundle } = await import("@/lib/services/analytics.service");
-
-    await getAnalyticsBundle("user-1");
-
-    expect(cached).toHaveBeenCalledWith(
-      "analytics:bundle:v2:user-1",
-      120,
-      expect.any(Function),
-    );
-  });
-
   it("maps Monday-to-today targets and maintenance fallbacks into calorie history", async () => {
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-08-26T12:00:00.000Z"));
@@ -95,8 +71,8 @@ describe("getAnalyticsBundle", () => {
       },
     ] as never);
 
-    const { loadAnalyticsBundle } = await import("@/lib/services/analytics.service");
-    const bundle = await loadAnalyticsBundle("user-1");
+    const { getAnalyticsBundle } = await import("@/lib/services/analytics.service");
+    const bundle = await getAnalyticsBundle("user-1");
 
     expect(bundle.calorieHistory.map((day) => day.date)).toEqual([
       "2026-08-24",
@@ -123,7 +99,7 @@ describe("getAnalyticsBundle", () => {
 });
 
 describe("getTodayNutritionSnapshot", () => {
-  it("uses cached wrapper with today key", async () => {
+  it("reads health numbers fresh and never through the shared cache", async () => {
     const { cached } = await import("@/lib/cache");
     const { getTodayNutritionSnapshot } = await import(
       "@/lib/services/analytics.service"
@@ -131,10 +107,6 @@ describe("getTodayNutritionSnapshot", () => {
 
     await getTodayNutritionSnapshot("user-1");
 
-    expect(cached).toHaveBeenCalledWith(
-      "analytics:today:v2:user-1",
-      120,
-      expect.any(Function),
-    );
+    expect(cached).not.toHaveBeenCalled();
   });
 });

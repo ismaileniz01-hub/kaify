@@ -1,13 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { OnboardingInput } from "@/lib/validations/onboarding.schema";
 
-const { rpc } = vi.hoisted(() => ({ rpc: vi.fn() }));
+const { rpc, upsertUserSettings } = vi.hoisted(() => ({ rpc: vi.fn(), upsertUserSettings: vi.fn() }));
+
+vi.mock("@/lib/services/settings.service", () => ({ upsertUserSettings }));
 
 vi.mock("@/lib/supabase/server", () => ({
   createServerSupabaseClient: vi.fn(async () => ({ rpc })),
 }));
 vi.mock("@/lib/types/domain.types", () => ({
-  mapProfileRow: vi.fn(() => ({ tier: null })),
+  mapProfileRow: vi.fn(() => ({ id: "user", tier: null })),
 }));
 vi.mock("@/lib/auth/post-auth-redirect", () => ({
   hasPaidPlan: vi.fn(() => false),

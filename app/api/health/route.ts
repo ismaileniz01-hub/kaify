@@ -4,6 +4,7 @@ import { upstashHealth } from "@/lib/rate-limit";
 import { verifyCronSecret } from "@/lib/api/cron-auth";
 import { defineRouteRaw } from "@/lib/api/route-handler";
 import { logger } from "@/lib/logger";
+import { isFieldEncryptionEnabled } from "@/lib/security/field-crypto";
 import { getDegradedState } from "@/lib/resilience/degraded-mode";
 import { getCronSnapshots } from "@/lib/services/cron-monitor.service";
 
@@ -27,6 +28,7 @@ type HealthBody = {
     ai: HealthCheck;
     degradedMode: HealthCheck;
     cron: HealthCheck;
+    fieldEncryption: HealthCheck;
   };
 };
 
@@ -117,6 +119,15 @@ function checkAi(): HealthCheck {
   return { status: "ok" };
 }
 
+/** Chat text and health notes are stored unencrypted without a valid key. */
+function checkFieldEncryption(): HealthCheck {
+  if (isFieldEncryptionEnabled()) return { status: "ok" };
+  return {
+    status: process.env.NODE_ENV === "production" ? "down" : "skipped",
+    detail: "DATA_ENCRYPTION_KEY missing or malformed",
+  };
+}
+
 async function checkCron(): Promise<HealthCheck> {
   try {
     const jobs = await withTimeout(getCronSnapshots(), []);
@@ -195,7 +206,9 @@ export const GET = defineRouteRaw(
     ]);
     const ai = checkAi();
 
-    const checks = { database, storage, rateLimiter, ai, degradedMode, cron };
+    const fieldEncryption = checkFieldEncryption();
+
+    const checks = { database, storage, rateLimiter, ai, degradedMode, cron, fieldEncryption };
     const critical: CheckState[] = [database.status, rateLimiter.status];
     const isDown = critical.includes("down");
     const anyImpaired = Object.values(checks).some(

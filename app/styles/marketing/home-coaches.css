@@ -1,0 +1,547 @@
+/* ===== HOME · COACHES =====
+ * The four coaches stand in a line in front of the name. Then they take turns:
+ * one goes to the left, its own name appears behind it and what it does opens beside it.
+ * The room's light takes the colour of the coach.
+ */
+
+@property --coach {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #b48cff;
+}
+
+.home-coaches {
+  isolation: isolate;
+  transition: --coach 0.9s var(--ease-in-out);
+}
+
+.home-coaches-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 40% at 22% 55%, color-mix(in srgb, var(--coach) 20%, transparent), transparent 70%),
+    linear-gradient(180deg, var(--k-abyss), #0b0619 40%, #0b0619 60%, var(--k-abyss));
+}
+
+/* ---- The line-up. Places are physical (left, right): the drawings point right. ---- */
+.home-cast {
+  position: relative;
+  margin-top: clamp(1.5rem, 1rem + 2vw, 3rem);
+  --stage-h: 64vw;
+  /* Width (and height) of one drawing; the word behind stands on it. */
+  --w: 47cqw;
+}
+
+.home-cast-stage {
+  position: relative;
+  container-type: inline-size;
+  height: var(--stage-h);
+}
+
+.home-cast-word {
+  position: absolute;
+  bottom: calc(var(--w) * 0.66);
+  left: 50%;
+  margin: 0;
+  font-family: var(--font-display-stack);
+  font-size: 33cqw;
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition:
+    opacity 0.45s ease-out,
+    transform 0.7s var(--ease-out);
+}
+
+.home-cast-word--team span {
+  color: var(--c);
+  opacity: 0.42;
+}
+
+.home-cast[data-open="true"] .home-cast-word--team {
+  opacity: 0;
+  transform: translateX(-50%) scale(1.08);
+}
+
+.home-cast-word--name {
+  bottom: calc(var(--w) * 0.78);
+  left: 27cqw;
+  color: var(--c);
+  font-size: 19cqw;
+  opacity: 0;
+  transform: translateX(-50%) translateY(14%);
+}
+
+.home-cast-word--name[data-on="true"] {
+  opacity: 0.95;
+  transform: translateX(-50%);
+  transition-delay: 0.12s;
+}
+
+.home-cast-coach {
+  --x: calc(14 + var(--slot) * 24);
+  --s: 1;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  width: var(--w);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-origin: 50% 100%;
+  transform: translateX(calc(var(--x) * 1cqw - 50%)) scale(var(--s));
+  transition:
+    transform 0.75s cubic-bezier(0.22, 0.8, 0.2, 1),
+    opacity 0.4s ease-out;
+  pointer-events: none;
+}
+
+/* The empty corners of a drawing must not catch the taps meant for the next coach. */
+.home-cast-hit {
+  position: absolute;
+  inset: 0 26% 0 22%;
+  pointer-events: auto;
+}
+
+.home-cast-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* The drawings end at the hip, so they fade out there. */
+  mask-image: linear-gradient(180deg, #000 66%, transparent 97%);
+}
+
+.home-cast-coach[data-place="picked"] {
+  --x: 27;
+  --s: 1.2;
+  z-index: 3;
+}
+
+.home-cast-coach:is([data-place="prev"], [data-place="next"]) {
+  --s: 0.78;
+  z-index: 1;
+  opacity: 0.2;
+  filter: blur(5px);
+}
+
+.home-cast-coach[data-place="prev"] {
+  --x: 4;
+}
+
+.home-cast-coach[data-place="next"] {
+  --x: 47;
+}
+
+.home-cast-coach[data-place="away"] {
+  --x: 27;
+  --s: 0.6;
+  z-index: 0;
+  opacity: 0;
+}
+
+.home-cast-coach[data-place="away"] .home-cast-hit {
+  pointer-events: none;
+}
+
+.home-cast-coach:focus-visible {
+  outline: none;
+}
+
+.home-cast-coach:focus-visible .home-cast-tag b {
+  outline: 2px solid var(--c);
+  outline-offset: 4px;
+  border-radius: 0.3rem;
+}
+
+.home-cast-tag {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 50%;
+  z-index: 5;
+  display: block;
+  width: 24cqw;
+  text-align: center;
+  transform: translateX(-50%);
+  transition: opacity 0.25s ease-out;
+}
+
+.home-cast-tag b {
+  font-family: var(--font-display-stack);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #fff;
+}
+
+.home-cast-tag span {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--c);
+}
+
+.home-cast[data-open="true"] .home-cast-tag {
+  opacity: 0;
+}
+
+/* ---- What the picked coach does ---- */
+/* All four share one cell, so the page never changes height when the turn changes. */
+.home-cast-panels {
+  display: grid;
+  align-items: start;
+}
+
+.home-cast-panel {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.home-cast-panel[data-on="true"] {
+  visibility: visible;
+  animation: home-cast-in 0.55s var(--ease-out) 0.18s both;
+}
+
+.home-cast[data-open="false"] .home-cast-info {
+  visibility: hidden;
+}
+
+@keyframes home-cast-in {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+}
+
+.home-cast-role {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--c);
+}
+
+.home-cast-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 1.75rem;
+}
+
+.home-cast-face {
+  padding: 0.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  opacity: 0.55;
+  cursor: pointer;
+  transition: opacity 0.2s ease-out;
+}
+
+.home-cast-face:is(:hover, [aria-pressed="true"]) {
+  opacity: 1;
+}
+
+.home-cast-face:not([aria-pressed="true"]) .home-face {
+  box-shadow: 0 0 0 1px var(--k-line-strong);
+}
+
+.home-cast-face {
+  position: relative;
+}
+
+/* The ring closes while the coach's turn lasts; when it is full, the next one comes. */
+.home-cast-ring {
+  position: absolute;
+  inset: -0.12rem;
+  width: calc(100% + 0.24rem);
+  height: calc(100% + 0.24rem);
+  transform: rotate(-90deg);
+}
+
+.home-cast-ring circle {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-cast-ring circle {
+    animation: home-cast-turn 7s linear both;
+  }
+
+  .home-cast-switch[data-running="false"] .home-cast-ring circle {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes home-cast-turn {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.home-cast-pause {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-start: 0.4rem;
+  border: 1px solid var(--k-line-strong);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--k-ink);
+  cursor: pointer;
+}
+
+.home-cast-pause:hover {
+  border-color: var(--coach);
+}
+
+.home-cast-face:focus-visible,
+.home-cast-pause:focus-visible {
+  outline: 2px solid var(--coach);
+  outline-offset: 4px;
+}
+
+/* Phones: the coach on the left, role and headline beside it, the rest below. */
+@media (max-width: 1023px) {
+  .home-cast-info {
+    position: relative;
+    z-index: 5;
+    margin-top: calc(var(--stage-h) * -1);
+    pointer-events: none;
+  }
+
+  .home-cast-panel[data-on="true"] > *,
+  .home-cast-info .home-cast-switch {
+    pointer-events: auto;
+  }
+
+  .home-cast-head {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: var(--stage-h);
+    margin-left: 57%;
+    pointer-events: none;
+  }
+
+  .home-cast-head .home-coach-heading {
+    margin-top: 0.4rem;
+    font-size: clamp(1.25rem, 0.7rem + 2.6vw, 2.2rem);
+    line-height: 1.12;
+  }
+
+  .home-cast-panel .home-coach-desc {
+    margin-top: 1rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  /* Names on one line under the drawings, however long the role is. */
+  .home-cast-tag {
+    top: calc(100% - 1.5rem);
+    bottom: auto;
+  }
+
+  .home-cast-switch {
+    gap: 0.25rem;
+  }
+
+  .home-cast-coach[data-place="picked"] {
+    --x: 23;
+    --s: 1.14;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-cast {
+    --stage-h: clamp(33rem, 74svh, 40rem);
+    --w: min(38cqw, 32rem);
+  }
+
+  .home-cast-word {
+    font-size: min(28cqw, 23rem);
+  }
+
+  .home-cast-word--name {
+    font-size: 18.5cqw;
+  }
+
+  .home-cast-tag {
+    bottom: 1.2rem;
+  }
+
+  .home-cast-tag b {
+    font-size: 1.5rem;
+  }
+
+  .home-cast-tag span {
+    font-size: 0.95rem;
+  }
+
+  .home-cast-info {
+    position: absolute;
+    inset: 0 0 0 55%;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .home-cast[data-open="true"] .home-cast-info {
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-cast-word,
+  .home-cast-coach {
+    transition: none;
+  }
+
+  .home-cast-panel[data-on="true"] {
+    animation: none;
+  }
+}
+
+.home-coach-heading {
+  margin-top: 1.25rem;
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 3rem);
+  line-height: 1.04;
+  color: #fff;
+}
+
+.home-coach-desc {
+  margin-top: 1.1rem;
+  max-width: 48ch;
+  font-size: var(--fs-lead);
+  line-height: 1.65;
+  color: var(--k-mist);
+}
+
+/* ---- Chat preview: "typing…", then the two messages, when the coach becomes active ---- */
+.home-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-width: 26rem;
+  margin-top: 1.5rem;
+}
+
+.home-typing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  gap: 4px;
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.1rem 1.1rem 1.1rem 0.35rem;
+  background: rgba(255, 255, 255, 0.06);
+  opacity: 0;
+}
+
+[dir="rtl"] .home-typing {
+  left: auto;
+  right: 0;
+}
+
+.home-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--k-mist);
+  animation: home-typing 0.9s ease-in-out infinite;
+}
+
+.home-typing span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.home-typing span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes home-typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+.home-bubble {
+  max-width: 85%;
+  padding: 0.75rem 1rem;
+  border-radius: 1.1rem;
+  font-size: 0.94rem;
+  line-height: 1.45;
+}
+
+.home-bubble--coach {
+  align-self: flex-start;
+  border-bottom-left-radius: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ede9fe;
+}
+
+.home-bubble--you {
+  align-self: flex-end;
+  border-bottom-right-radius: 0.35rem;
+  background: color-mix(in srgb, var(--c) 45%, #1a0b2e);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 50%, transparent);
+  color: #fff;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-bubble {
+    opacity: 0;
+  }
+
+  .home-bubble--coach {
+    transform-origin: bottom left;
+  }
+
+  .home-bubble--you {
+    transform-origin: bottom right;
+  }
+
+  .home-cast-panel[data-on="true"] .home-typing {
+    animation: home-typing-show 1s linear both;
+  }
+
+  .home-cast-panel[data-on="true"] .home-bubble {
+    animation: home-bubble-in 0.5s var(--ease-out) 0.95s both;
+  }
+
+  .home-cast-panel[data-on="true"] .home-bubble--you {
+    animation-delay: 1.55s;
+  }
+}
+
+@keyframes home-typing-show {
+  0%, 85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes home-bubble-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

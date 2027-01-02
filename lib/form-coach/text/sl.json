@@ -683,5 +683,1661 @@
    "cue": "Izberi manjšo težo."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Poklekni na podlogo in položi dlani malo širše od ramen, prsti naprej.",
+    "Z rokami se pomikaj naprej, dokler glava, hrbet, boki in kolena niso v eni liniji.",
+    "Napni trebuh in zadnjico. Boki so iztegnjeni, ne potisnjeni nazaj."
+   ],
+   "steps": [
+    "Pokrči komolce in spusti prsi med dlani, nadlakti približno 45-60 stopinj od telesa.",
+    "Ustavi se, ko so prsi nekaj centimetrov od tal.",
+    "Odrini tla in dvigni prsi in boke hkrati."
+   ],
+   "good": "Prsi pridejo zelo blizu tal, zgoraj pa se roke iztegnejo.",
+   "safety": "Opri se na mehki del tik nad pogačicama, ne na sami pogačici.",
+   "easier": "Vajo delaj stoje, z rokami na steni ali kuhinjskem pultu.",
+   "harder": "Spuščaj se 3-4 sekunde ali začni z nekaj običajnimi sklecami."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Položi dlani malo širše od ramen, prsti naprej.",
+    "Stopala drži skupaj ali v širini bokov, na prstih.",
+    "Napni trebuh in zadnjico, da so glava, hrbet, boki in pete v eni liniji."
+   ],
+   "steps": [
+    "Pokrči komolce in spusti prsi med dlani, nadlakti približno 45-60 stopinj od telesa.",
+    "Ustavi se, ko so prsi nekaj centimetrov od tal.",
+    "Odrini tla in se dvigni v enem kosu, brez sunkovitega zaklepanja komolcev."
+   ],
+   "good": "Prsi pridejo zelo blizu tal, zgoraj pa se roke iztegnejo.",
+   "safety": "Komolci, ki kažejo naravnost vstran, bolj obremenijo ramena.",
+   "easier": "Položi roke na klop ali delaj vajo na kolenih.",
+   "harder": "Spuščaj se počasneje ali dvigni stopala."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Položi dlani približno eno dlan širše od ramen, prsti naprej.",
+    "Stopala drži skupaj ali v širini bokov, na prstih.",
+    "Napni trebuh in zadnjico, da so glava, hrbet, boki in pete v eni liniji."
+   ],
+   "steps": [
+    "Pokrči komolce in spusti prsi med dlani, nadlakti približno 45-60 stopinj od telesa.",
+    "Ustavi se, ko so prsi nekaj centimetrov od tal.",
+    "Odrini tla in se dvigni v enem kosu, brez sunkovitega zaklepanja komolcev."
+   ],
+   "good": "Prsi pridejo zelo blizu tal, zgoraj pa se roke iztegnejo.",
+   "safety": "Komolci, ki kažejo naravnost vstran, bolj obremenijo ramena.",
+   "easier": "Položi roke na klop ali delaj vajo na kolenih.",
+   "harder": "Spuščaj se počasneje ali dvigni stopala."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Položi dlani pod sredino prsi, palca in kazalca se dotikata.",
+    "Telo naj bo ravno od glave do pet.",
+    "Če te bolijo zapestja, razmakni dlani za nekaj centimetrov."
+   ],
+   "steps": [
+    "Spuščaj se s komolci ob telesu, obrnjenimi nazaj.",
+    "Ustavi se, ko so prsi blizu dlani.",
+    "Odrini tla in iztegni roke."
+   ],
+   "good": "Prsi pridejo blizu dlani, zgoraj pa se roke iztegnejo.",
+   "safety": "Če te bolijo zapestja ali komolci, preidi na skleco z dlanmi pod rameni.",
+   "easier": "Vajo delaj na kolenih ali z rokami na klopi.",
+   "harder": "Spodnji položaj zadrži 1-2 sekundi."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Postavi stopala na stabilno površino, ki ne more zdrsniti, za začetek visoko 20-40 cm.",
+    "Položi dlani malo širše od ramen.",
+    "Napni trebuh in zadnjico, vrat naj bo dolg."
+   ],
+   "steps": [
+    "Spuščaj se z nadlaktmi približno 45 stopinj od telesa.",
+    "Ustavi se, ko so prsi blizu tal. Najprej gredo prsi, ne obraz.",
+    "Telo naj ostane ravno, ko se odrineš navzgor."
+   ],
+   "good": "Spodaj so prsi blizu tal, zgoraj so roke iztegnjene.",
+   "safety": "Višje kot so stopala, bolj so obremenjena ramena. Ustavi se, če se ti zvrti.",
+   "easier": "Delaj sklece na ravnih tleh.",
+   "harder": "Dvigni stopala višje ali si nadeni poln nahrbtnik."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Položi dlani približno dvakrat širše od ramen.",
+    "Prste obrni malo navzven.",
+    "Začni s široko razmaknjenimi stopali in jih približuj, ko imaš boljše ravnotežje."
+   ],
+   "steps": [
+    "Prenesi težo nad eno dlan in pokrči ta komolec, da se spustiš.",
+    "Druga roka naj ostane iztegnjena; samo podpira.",
+    "Odrini se nazaj na sredino, nato zamenjaj stran."
+   ],
+   "good": "Prsi pridejo blizu dlani, ki dela, druga roka pa ostane iztegnjena.",
+   "safety": "Nadlaket roke, ki dela, naj bo manj kot 80 stopinj od telesa, da zaščitiš ramo.",
+   "easier": "Najprej osvoji široke sklece ali položi roke na klop.",
+   "harder": "Opiraj se samo s konicami prstov iztegnjene roke."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Lezi na hrbet, pokrči kolena in postavi stopala ravno na tla.",
+    "S pomočjo stegen dvigni ročki ob prsi.",
+    "Povleci lopatici nazaj in navzdol."
+   ],
+   "steps": [
+    "Potisni ročki navzgor nad prsi.",
+    "Spusti ju z nadlaktmi približno 45 stopinj od telesa.",
+    "Zadnja stran nadlakti naj se rahlo dotakne tal, počakaj pol sekunde in spet potisni."
+   ],
+   "good": "Spodaj se nadlakti dotikata tal, zgoraj so roke iztegnjene.",
+   "safety": "S komolci ne udarjaj ob tla. Po seriji prinesi ročki na prsi in se obrni na bok, da vstaneš.",
+   "easier": "Vzemi manjšo težo ali potiskaj z eno roko naenkrat.",
+   "harder": "Spodaj počakaj 2 sekundi."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Iz položaja za skleco hodi s stopali proti rokam in dvigni boke, kolikor visoko lahko.",
+    "Položi dlani malo širše od ramen.",
+    "Težo prenesi na dlani. Kolena malo pokrči, če te na zadnji strani nog zateguje."
+   ],
+   "steps": [
+    "Pokrči komolce in spusti glavo do točke malo pred dlanmi.",
+    "Ustavi se, ko je glava blizu tal.",
+    "Odrini tla in vrni boke navzgor."
+   ],
+   "good": "Glava je nekaj centimetrov od tal, boki pa so ves čas visoko.",
+   "safety": "Teže ne opiraj na vrat. Izogibaj se položajem z glavo navzdol, če imaš glavkom ali nenadzorovan visok krvni tlak.",
+   "easier": "Položi roke na klop ali odmakni stopala.",
+   "harder": "Postavi stopala na stol."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Lezi na trebuh s podplati ob steni.",
+    "Položi dlani ob ramena.",
+    "Pusti prost prostor pred sabo in na obeh straneh."
+   ],
+   "steps": [
+    "Odrini se v položaj za skleco, nato postavi eno stopalo na steno.",
+    "Delaj majhne korake: stopala gredo navzgor, roke pa proti steni.",
+    "Ustavi se tam, kjer še lahko držiš raven hrbet, nato se spusti z enako majhnimi koraki."
+   ],
+   "good": "Najvišja točka, ki jo dosežeš brez izgube nadzora.",
+   "safety": "To je vaja z glavo navzdol. Ne delaj je, če imaš nenadzorovan krvni tlak, glavkom, vrtoglavico ali bolečino v rami.",
+   "easier": "Ustavi se, ko je telo pod kotom 45 stopinj.",
+   "harder": "Približaj se, dokler niso prsi 5-10 cm od stene, in zadrži."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Položi podlakti na tla, komolci v širini ramen.",
+    "Dvigni boke, da telo oblikuje narobe obrnjeno črko V.",
+    "Sprosti vrat."
+   ],
+   "steps": [
+    "Pomakni telo naprej, dokler ramena ne preidejo komolcev.",
+    "Ustavi se, ko je brada blizu dlani.",
+    "Pritisni podlakti v tla ter vrni boke nazaj in navzgor."
+   ],
+   "good": "Spredaj ramena preidejo komolce, zadaj je telo dolgo.",
+   "safety": "Če te bolijo ramena, pojdi manj naprej.",
+   "easier": "Delaj kratke premike naprej in nazaj v planku na podlakteh.",
+   "harder": "Premakni stopala bližje rokam."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Stoj pokonci z rahlo pokrčenimi koleni.",
+    "Ročki drži ob stegnih, komolca sta rahlo pokrčena.",
+    "Napni trebuh in drži ramena stran od ušes."
+   ],
+   "steps": [
+    "Dvigni roki vstran, vendar približno 30 stopinj pred telesom.",
+    "Gib vodi s komolci; dlani so na isti višini ali malo nižje.",
+    "Ustavi se v višini ramen in počasi spusti."
+   ],
+   "good": "Zgoraj sta roki približno vodoravni.",
+   "safety": "Zgoraj ne obračaj palcev proti tlom. Če boli, se ustavi nižje.",
+   "easier": "Delaj z eno roko, z drugo pa se nečesa drži.",
+   "harder": "Zgoraj počakaj 1 sekundo."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Stoj pokonci s stopali v širini bokov.",
+    "Ročki drži pred stegni.",
+    "Napni trebuh in rahlo pokrči komolce."
+   ],
+   "steps": [
+    "Dvigni eno roko naprej, kot da segaš proti steni pred sabo.",
+    "V višini ramen na kratko počakaj.",
+    "Počasi spusti, nato zamenjaj roko."
+   ],
+   "good": "Zgoraj je roka vodoravna.",
+   "safety": "Če te v rami uščipne, obrni dlan navznoter in se ustavi nižje.",
+   "easier": "Malo bolj pokrči komolec ali vzemi manjšo težo.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "home.superman": {
+   "setup": [
+    "Lezi na trebuh z rokami, iztegnjenimi naprej, dlani obrnjeni druga proti drugi.",
+    "Čelo naj bo blizu tal, vrat dolg.",
+    "Rahlo napni trebuh."
+   ],
+   "steps": [
+    "Hkrati dvigni roke in noge za nekaj centimetrov.",
+    "Stisni zadnjico in zadrži 1-3 sekunde.",
+    "Počasi spusti."
+   ],
+   "good": "Zgornji del prsi in stegna se malo dvignejo od tal. Višina ni cilj.",
+   "safety": "Ustavi se, če se bolečina v hrbtu poslabša. Med nosečnostjo ne lezi na trebuh.",
+   "easier": "Roke drži ob telesu ali dvigni eno roko in nasprotno nogo.",
+   "harder": "Roke najprej drži vstran, nato iztegnjene naprej."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Lezi na trebuh s čelom blizu tal.",
+    "Iztegni roke naprej.",
+    "Nežno povleci lopatici nazaj in navzdol."
+   ],
+   "steps": [
+    "Dvigni dlani nekaj centimetrov od tal.",
+    "Roke naj bodo iztegnjene; nariši širok lok, dokler dlani ne pridejo do bokov.",
+    "Vrni se po isti poti, brez dotika tal."
+   ],
+   "good": "Dlani so na enem koncu pred glavo, na drugem ob bokih.",
+   "safety": "Če se rama zatika, naredi manjši lok.",
+   "easier": "Čelo nasloni na brisačo in se po vsakem pol loku dotakni tal.",
+   "harder": "V vsaki roki drži majhno plastenko vode."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Preveri, da je podboj trden in suh.",
+    "Primi obe strani podboja v višini prsi in postavi stopala blizu njega.",
+    "Nagni se nazaj, dokler roke niso iztegnjene, telo v eni liniji."
+   ],
+   "steps": [
+    "Najprej povleci lopatici skupaj.",
+    "Povleci komolce nazaj in prinesi prsi do podboja.",
+    "Počakaj eno sekundo, nato se počasi nagni nazaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Prsi pridejo blizu podboja; zadaj so roke iztegnjene.",
+   "safety": "Ne uporabljaj majavega podboja, steklenih vrat ali spolzkih tal.",
+   "easier": "Stoj bolj pokonci.",
+   "harder": "Premakni stopala naprej ali vleci z eno roko."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Nastavi drog v višino pasu in preveri, da se ne more premakniti.",
+    "Lezi pod drog in ga primi malo širše od ramen.",
+    "Postavi pete na tla, stisni zadnjico in zravnaj telo."
+   ],
+   "steps": [
+    "Začni tako, da povlečeš lopatici nazaj.",
+    "Povleci spodnji del prsi k drogu, nadlakti približno 45 stopinj od telesa.",
+    "Zgoraj na kratko počakaj, nato se spusti, dokler roke niso iztegnjene."
+   ],
+   "good": "Prsi se dotaknejo droga ali pridejo zelo blizu.",
+   "safety": "Če doma uporabljaš mizo, poskrbi, da se ne more prevrniti.",
+   "easier": "Nastavi drog višje ali pokrči kolena.",
+   "harder": "Postavi stopala na klop."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Lezi na trebuh z rokami, iztegnjenimi naprej.",
+    "Trebuh rahlo potegni noter.",
+    "Čelo naj bo blizu tal."
+   ],
+   "steps": [
+    "Dvigni prsi za nekaj centimetrov.",
+    "Z rokami zamahni vstran in dol do bokov.",
+    "Pokrči komolce, dlani drži ob telesu in jih spet iztegni naprej."
+   ],
+   "good": "Spredaj so roke povsem iztegnjene, zadaj sežejo do bokov.",
+   "safety": "Če te bolijo ramena ali hrbet, pusti prsi na tleh.",
+   "easier": "Premikaj eno roko naenkrat.",
+   "harder": "Vsak končni položaj zadrži 2 sekundi."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Postavi stopala približno v širino ramen, prsti malo navzven.",
+    "Za ravnotežje iztegni roke pred sabo.",
+    "Napni trebuh in glej naprej."
+   ],
+   "steps": [
+    "Hkrati pokrči boke in kolena in se usedi med stopala. Kolena sledijo smeri prstov.",
+    "Spuščaj se, dokler pete ostanejo na tleh in hrbet raven.",
+    "Odrini tla s celim stopalom. Prsi in boki se dvignejo hkrati."
+   ],
+   "good": "Stegna so skoraj vodoravna ali tako nizko, kot gre brez dvigovanja pet in krivljenja spodnjega dela hrbta.",
+   "safety": "Če te bolijo kolena, pojdi manj globoko in se gibaj počasneje.",
+   "easier": "Usedi se na stol in spet vstani.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Nasloni hrbet na steno, stopala približno pol metra pred njo.",
+    "Postavi stopala v širino bokov.",
+    "Hrbet in glava naj ostaneta ob steni."
+   ],
+   "steps": [
+    "Zdrsni po steni navzdol.",
+    "Ustavi se, ko so kolena pod kotom približno 90 stopinj, točno nad gležnji.",
+    "Pete naj bodo na tleh, roke stran od stegen, in zadrži."
+   ],
+   "good": "Stegna so vodoravna. Začni z 20-30 sekundami.",
+   "safety": "Zadrževanje diha zviša krvni tlak, zato ves čas dihaj. Če te bolijo kolena, ostani višje.",
+   "easier": "Zadrži višji položaj, kolena pod kotom 110-120 stopinj.",
+   "harder": "Zadrži dlje ali položi utež na stegna."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Stoj s stopali med širino bokov in ramen.",
+    "Nosi športne copate in vadi na tleh, ki niso spolzka.",
+    "Prsi naj bodo dvignjene, trebuh napet."
+   ],
+   "steps": [
+    "Potisni boke nazaj in se spusti v polpočep ali malo globlje.",
+    "Skoči tako, da hkrati iztegneš boke, kolena in gležnje.",
+    "Mehko pristani na sredini stopal, pokrči kolena in potisni boke nazaj, da ublažiš doskok."
+   ],
+   "good": "Vsak doskok je tih in uravnotežen, obe stopali se tal dotakneta hkrati.",
+   "safety": "Končaj serijo, ko doskoki postanejo slabši. Pri bolečini v kolenu ali gležnju ali med nosečnostjo delaj počepe brez skoka.",
+   "easier": "Hitro se dvigni brez skoka.",
+   "harder": "Skoči višje, a samo dokler so doskoki čisti."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Stoj s stopali v širini bokov.",
+    "Prsi naj bodo dvignjene, boki obrnjeni naprej.",
+    "Po potrebi se nečesa rahlo drži."
+   ],
+   "steps": [
+    "Z eno nogo stopi nazaj in malo navzkriž za sabo, brez obračanja bokov.",
+    "Večino teže obdrži na sprednjem stopalu in se spusti naravnost navzdol.",
+    "Odrini se s sprednjo peto, da se vrneš."
+   ],
+   "good": "Sprednje stegno je skoraj vodoravno, zadnje koleno pa blizu tal.",
+   "safety": "Če te boli koleno ali kolk, je navaden izpadni korak nazaj boljša izbira.",
+   "easier": "Manj križaj nogi in se manj spusti.",
+   "harder": "Drži ročki."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Stoj s stopali v širini bokov, prsti kažejo naprej.",
+    "Prsi naj bodo dvignjene.",
+    "Ob straneh pusti dovolj prostora."
+   ],
+   "steps": [
+    "Naredi širok korak v eno stran.",
+    "Potisni boke nazaj in pokrči to koleno, druga noga pa ostane iztegnjena.",
+    "Odrini se s tem stopalom in se vrni na sredino."
+   ],
+   "good": "Golen noge, ki dela, je skoraj navpična, obe peti sta na tleh.",
+   "safety": "Če te na notranji strani stegna zateguje, naredi manjši korak.",
+   "easier": "Manj se spusti ali se drži opore.",
+   "harder": "Pred prsmi drži utež."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Lezi na hrbet s pokrčenimi koleni.",
+    "Postavi stopala v širino bokov, pete blizu zadnjice.",
+    "Rahlo napni trebuh in približaj spodnji del hrbta tlom."
+   ],
+   "steps": [
+    "Odrini se s petami in dvigni boke.",
+    "Ustavi se, ko so ramena, boki in kolena v eni liniji.",
+    "Stisni zadnjico za 1-2 sekundi in počasi spusti."
+   ],
+   "good": "Ramena, boki in kolena so v eni liniji. Če greš višje, samo obremeniš spodnji del hrbta.",
+   "safety": "Če te na zadnji strani stegen zgrabi krč, pete malo približaj zadnjici.",
+   "easier": "Skrajšaj gib.",
+   "harder": "Delaj z eno nogo ali položi utež na boke."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Usedi se na rob trdne klopi, ki ne more zdrsniti, dlani ob bokih.",
+    "Pokrči kolena, postavi stopala ravno na tla in pomakni boke tik pred klop.",
+    "Ramena drži stran od ušes."
+   ],
+   "steps": [
+    "Pokrči komolce nazaj in spuščaj hrbet tik ob klopi.",
+    "Ustavi se pri največ 90 stopinjah v komolcu, preden začutiš razteg v ramenih.",
+    "Pritisni z dlanmi navzdol in iztegni roke."
+   ],
+   "good": "Komolci se pokrčijo največ do 90 stopinj. Občutek raztega v rami je meja.",
+   "safety": "Ta vaja pripelje ramo do konca obsega giba. Ne delaj je, če te boli rama ali ti je bila kdaj izpahnjena; diamantne sklece so varnejša izbira.",
+   "easier": "Delaj diamantne sklece na kolenih.",
+   "harder": "Ne hodi globlje. Preidi na diamantne sklece ali sklece na bradlji."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Prisloni stol ob steno, da ne more zdrsniti.",
+    "Položi dlani na rob sedeža, v širini ramen.",
+    "Stopi s stopali nazaj in zravnaj telo."
+   ],
+   "steps": [
+    "Spuščaj se s komolci ob telesu.",
+    "Ustavi se, ko so prsi blizu stola.",
+    "Odrini se in iztegni roke."
+   ],
+   "good": "Prsi so zelo blizu sedeža.",
+   "safety": "Ne uporabljaj stola, ki ima kolesca, se zlaga ali je zelo lahek.",
+   "easier": "Uporabi višjo površino, na primer pult ali steno.",
+   "harder": "Uporabi nižjo površino ali tla."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Stoj pokonci in drži ročki ob telesu.",
+    "Komolci naj bodo ob telesu.",
+    "Zapestja naj bodo ravna, trebuh napet."
+   ],
+   "steps": [
+    "Komolci naj mirujejo; pokrči roki in dvigni ročki, dlani obrni navzgor.",
+    "Na kratko stisni, ko sta podlakti skoraj navpični.",
+    "Počasi spuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj sta ročki pred rameni.",
+   "safety": "Če te bolijo zapestja, naj bosta dlani obrnjeni druga proti drugi.",
+   "easier": "Vajo delaj sede ali z eno roko naenkrat.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Stoj pokonci, dlani obrnjeni proti telesu.",
+    "Komolci naj bodo ob telesu.",
+    "Ramena drži spodaj in zadaj."
+   ],
+   "steps": [
+    "Dvigni ročki pred ramena, brez obračanja dlani.",
+    "Na kratko počakaj.",
+    "Počasi spuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj sta ročki pred rameni.",
+   "easier": "Delaj z eno roko naenkrat.",
+   "harder": "Zgoraj počakaj 1 sekundo."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Lezi na hrbet in pritisni spodnji del hrbta ob tla.",
+    "Dvigni kolena na 90 stopinj.",
+    "Konice prstov položi ob glavo, brez vlečenja glave."
+   ],
+   "steps": [
+    "Eno koleno povleci k prsim, drugo nogo pa iztegni.",
+    "Zasukaj zgornji del telesa in približaj nasprotno ramo kolenu.",
+    "Počakaj 1 sekundo in počasi zamenjaj stran."
+   ],
+   "good": "Lopatica se dvigne od tal, druga noga je iztegnjena.",
+   "safety": "Če se spodnji del hrbta dvigne od tal, iztegni nogo višje.",
+   "easier": "Med ponovitvami se s prsti na nogi dotakni tal.",
+   "harder": "Iztegni nogo bližje tlom."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Lezi na hrbet z rokami ob telesu.",
+    "Pritisni spodnji del hrbta ob tla.",
+    "Nogi drži skupaj in rahlo pokrči kolena."
+   ],
+   "steps": [
+    "Dvigni nogi, dokler ne kažeta naravnost navzgor.",
+    "Počasi ju spuščaj, spodnji del hrbta pa naj ostane na tleh.",
+    "Ustavi se, preden se začne spodnji del hrbta dvigovati, nato spet dvigni nogi."
+   ],
+   "good": "Najnižja točka je tik preden se spodnji del hrbta dvigne. Ni treba, da se nogi dotakneta tal.",
+   "safety": "Če te boli hrbet, delaj vajo s pokrčenimi koleni.",
+   "easier": "Pokrči kolena na 90 stopinj ali delaj z eno nogo naenkrat.",
+   "harder": "Spusti nižje in spodaj počakaj 1 sekundo."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Lezi na hrbet in pritisni spodnji del hrbta ob tla.",
+    "Dlani položi ob telo.",
+    "Obe nogi dvigni 15-30 cm od tal."
+   ],
+   "steps": [
+    "Nogi naj bosta iztegnjeni; delaj majhne udarce, izmenično z eno in drugo.",
+    "Pri vsakem udarcu naj spodnji del hrbta ostane na tleh.",
+    "Ko se začne dvigovati, dvigni nogi višje ali končaj serijo."
+   ],
+   "good": "Delaj na čas ali določeno število udarcev. Serija se konča, ko se spodnji del hrbta dvigne.",
+   "safety": "Če te boli hrbet, drži nogi višje.",
+   "easier": "Pokrči kolena ali dvigni nogi na 45 stopinj.",
+   "harder": "Nogi drži bližje tlom."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Postavi se v položaj za skleco, ramena nad zapestji.",
+    "Napni trebuh in drži boke v višini ramen.",
+    "Z dlanmi odrivaj tla."
+   ],
+   "steps": [
+    "Eno koleno povleci k prsim.",
+    "Zamenjaj nogi in povleci še drugo koleno.",
+    "Pospeši samo, dokler boki mirujejo."
+   ],
+   "good": "Koleno pride pod prsi, boki pa ostanejo na isti višini.",
+   "safety": "Če te bolijo zapestja, položi roke na klop.",
+   "easier": "Stopaj počasi ali podloži roke.",
+   "harder": "Koleno povleci proti nasprotnemu komolcu."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Postavi se v položaj za skleco ali plank na podlakteh.",
+    "Ramena naj bodo nad dlanmi ali komolci.",
+    "Stopala daj skupaj ter napni trebuh in zadnjico."
+   ],
+   "steps": [
+    "S skokom razmakni stopala, malo širše od ramen.",
+    "Z mehkim skokom jih spet združi.",
+    "Boki in ramena naj mirujejo."
+   ],
+   "good": "Stopala se razmikajo in združujejo, boki pa mirujejo.",
+   "safety": "Če se želiš izogniti udarcem pri skakanju, stopaj ven z eno nogo naenkrat.",
+   "easier": "Namesto skakanja stopaj ven in noter.",
+   "harder": "Vajo delaj v planku na podlakteh."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Lezi na klop, oči pod drogom, stopala trdno na tleh.",
+    "Primi drog malo širše od ramen, palca okrog njega. Spodaj naj bosta podlakti navpični.",
+    "Povleci lopatici nazaj in navzdol, boki naj ostanejo na klopi."
+   ],
+   "steps": [
+    "Vzemi drog s stojala in ga drži nad rameni.",
+    "Spusti ga na spodnji del prsi, nadlakti približno 45-70 stopinj od telesa.",
+    "Rahlo se dotakni prsi in potisni navzgor in malo nazaj, brez odbijanja."
+   ],
+   "good": "Drog se rahlo dotakne prsi, zgoraj so roke iztegnjene.",
+   "safety": "Nastavi varnostna droga v višino prsi ali vadi s partnerjem. Če te bolijo ramena, uporabi ožji prijem.",
+   "easier": "Uporabi ročki ali napravo za potisk s prsi.",
+   "harder": "Na prsih počakaj 1 sekundo."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Usedi se na konec ravne klopi z ročkama na kolenih.",
+    "Lezi nazaj in si s koleni pomagaj dvigniti ročki.",
+    "Povleci lopatici nazaj in navzdol, boki naj ostanejo na klopi."
+   ],
+   "steps": [
+    "Potisni ročki navzgor nad prsi.",
+    "Spusti ju ob prsi, nadlakti približno 45 stopinj od telesa, podlakti navpični.",
+    "Ustavi se, ko začutiš razteg v prsih, nato potisni."
+   ],
+   "good": "Spodaj sta ročki v višini prsi, zgoraj so roke iztegnjene.",
+   "safety": "Po seriji prinesi ročki na kolena in se usedi. Ne spuščaj ju vstran.",
+   "easier": "Vzemi manjšo težo ali delaj z eno roko naenkrat.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Nastavi klop na 30-45 stopinj.",
+    "Primi drog malo širše od ramen in pritisni lopatici ob klop.",
+    "Stopala naj bodo na tleh, boki na klopi."
+   ],
+   "steps": [
+    "Prinesi drog nad zgornji del prsi.",
+    "Spusti ga tik pod ključnici, podlakti navpični.",
+    "Potisni ga navzgor po isti poti."
+   ],
+   "good": "Drog se dotakne zgornjega dela prsi ali pride zelo blizu.",
+   "safety": "Uporabi varnostna droga ali vadi s partnerjem.",
+   "easier": "Uporabi ročki ali manjši naklon klopi.",
+   "harder": "Spodaj počakaj 1 sekundo."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Nastavi klop na 30-45 stopinj.",
+    "Ročki nasloni na kolena in jima s koleni pomagaj navzgor, ko se nagibaš nazaj.",
+    "Povleci lopatici nazaj in navzdol."
+   ],
+   "steps": [
+    "Potisni ročki nad zgornji del prsi.",
+    "Spusti ju ob prsi, nadlakti približno 45 stopinj od telesa, podlakti navpični.",
+    "Ustavi se, ko začutiš razteg v prsih, nato potisni."
+   ],
+   "good": "Ročki sta v višini zgornjega dela prsi in tam čutiš razteg.",
+   "safety": "Po seriji prinesi ročki na kolena in se usedi. Ne spuščaj ju vstran.",
+   "easier": "Vzemi manjšo težo ali delaj z eno roko naenkrat.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Nogi trdno zatakni pod blazinici.",
+    "Primi drog malo širše od ramen in povleci lopatici nazaj.",
+    "S pomočjo partnerja vzemi drog s stojala."
+   ],
+   "steps": [
+    "Nadzorovano spusti drog na spodnji del prsi.",
+    "Ustavi se, ko se rahlo dotakne prsi.",
+    "Potisni ga navzgor, dokler ni nad rameni."
+   ],
+   "good": "Drog se dotakne spodnjega dela prsi.",
+   "safety": "Če ti drog uide, se skotali proti vratu, zato tega nikoli ne delaj brez partnerja. Pri visokem krvnem tlaku ali glavkomu se izogibaj položajem z glavo navzdol.",
+   "easier": "Uporabi ročki ali napravo za potisk s prsi.",
+   "harder": "Drog spuščaj 3-4 sekunde."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Lezi na hrbet, stopala na tleh, lopatici pritisnjeni ob klop.",
+    "Lahki ročki drži nad prsmi, dlani obrnjeni druga proti drugi.",
+    "Rahlo pokrči komolce in ohrani ta kot."
+   ],
+   "steps": [
+    "Razpri roki vstran v širokem loku.",
+    "Ustavi se, ko so dlani v višini prsi.",
+    "Vrni ju po istem loku, kot da objemaš drevo."
+   ],
+   "good": "Spodaj so dlani v višini prsi ali ramen. Ne spuščaj nižje.",
+   "safety": "Tukaj nikoli ne uporabljaj velike teže. Če v rami začutiš oster razteg, skrajšaj gib.",
+   "easier": "Uporabi napravo pec deck ali kable.",
+   "harder": "Spodaj počakaj 1 sekundo."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Nastavi škripca v višino ramen ali malo višje.",
+    "Stopi korak naprej, eno stopalo spredaj, in se malo nagni naprej.",
+    "Prsi naj bodo dvignjene, komolci rahlo pokrčeni."
+   ],
+   "steps": [
+    "Združi dlani pred sabo v širokem loku.",
+    "Stisni prsi za 1 sekundo.",
+    "Počasi razpiraj, dokler roke niso v višini ramen."
+   ],
+   "good": "Spredaj se dlani srečata; zadaj so roke v višini ramen.",
+   "safety": "Če te kabla vlečeta nazaj, je teža prevelika.",
+   "easier": "Vzemi manjšo težo ali se usedi.",
+   "harder": "Spredaj zadrži 2 sekundi."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Nastavi škripca visoko za spodnji del prsi, v višino ramen za srednji del ali nizko za zgornji del.",
+    "Stoj na sredini, stopi korak naprej in se malo nagni naprej iz bokov.",
+    "Ramena drži spodaj, komolci so rahlo pokrčeni."
+   ],
+   "steps": [
+    "Združi dlani pred telesom.",
+    "Če ti je prijetno, malo prekrižaj zapestji in stisni prsi.",
+    "Počasi razpiraj, dokler roke niso v ravnini telesa."
+   ],
+   "good": "Dlani se spredaj srečata ali malo prekrižata.",
+   "safety": "Če te boli sprednji del rame, ne križaj rok.",
+   "easier": "Delaj z eno roko naenkrat.",
+   "harder": "Prekrižani položaj zadrži 2 sekundi."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Nastavi sedež tako, da bosta ročaja v višini sredine prsi.",
+    "Pritisni hrbet in lopatici ob naslon in postavi stopala na tla.",
+    "Zapestja naj bodo v liniji s podlaktmi."
+   ],
+   "steps": [
+    "Potisni ročaja naprej.",
+    "Ko so roke iztegnjene, na kratko počakaj, brez sunkovitega zaklepanja komolcev.",
+    "Počasi se vračaj, dokler ne začutiš raztega v prsih. Uteži naj ne udarijo."
+   ],
+   "good": "Zadaj sta ročaja blizu prsi; spredaj so roke iztegnjene.",
+   "safety": "Če se ročaja začneta daleč za prsmi, premakni začetni položaj naprej.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Potiskaj z eno roko ali se vračaj 4 sekunde."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Nastavi sedež tako, da bodo dlani med višino prsi in ramen.",
+    "Pritisni hrbet ob naslon.",
+    "Rahlo pokrči komolce in ohrani ta kot."
+   ],
+   "steps": [
+    "Združi ročici naprave pred sabo.",
+    "Stisni prsi za 1 sekundo.",
+    "Počasi razpiraj, dokler ne začutiš prijetnega raztega v prsih."
+   ],
+   "good": "Ročaja se spredaj srečata; zadaj gredo roke le malo za telo.",
+   "safety": "Izberi začetni položaj, ki ramen ne sili nazaj.",
+   "easier": "Razpri manj.",
+   "harder": "Spredaj zadrži 2 sekundi."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Stoj s stopali v širini bokov, drog nad sredino stopal.",
+    "Upogni se v bokih in primi drog tik ob zunanji strani nog.",
+    "Z golenmi se dotakni droga, dvigni prsi in zravnaj hrbet. Ramena so malo pred drogom."
+   ],
+   "steps": [
+    "Globoko vdihni, napni trebuh in napni roke ob drogu.",
+    "S stopali odrini tla. Prsi in boki se dvignejo hkrati, drog pa ostane blizu nog.",
+    "Končaj v pokončni drži, nato potisni boke nazaj in spusti drog po isti poti."
+   ],
+   "good": "Zgoraj stojiš pokonci z iztegnjenimi boki in koleni, brez nagibanja nazaj.",
+   "safety": "Končaj serijo, če se začne hrbet kriviti. Pri herniji diska ali trenutni bolečini v hrbtu se najprej posvetuj s strokovnjakom. Prijem z eno dlanjo navzgor in drugo navzdol lahko obremeni tetivo bicepsa roke z dlanjo navzgor.",
+   "easier": "Postavi drog na podstavke ali uporabi trap bar.",
+   "harder": "Težo povečuj po malem."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Primi drog malo širše od ramen, dlani obrnjeni stran od sebe.",
+    "Visi z iztegnjenimi rokami in napni trebuh.",
+    "Najprej povleci ramena navzdol, stran od ušes."
+   ],
+   "steps": [
+    "Povleci komolce navzdol proti rebrom, da se dvigneš.",
+    "Na kratko počakaj, ko brada doseže drog.",
+    "Spuščaj se 2-3 sekunde, dokler roke niso iztegnjene."
+   ],
+   "good": "Zgoraj je brada v višini droga, spodaj so roke iztegnjene.",
+   "safety": "Ne skači z droga; uporabi stopnico.",
+   "easier": "Uporabi elastični trak, napravo s pomočjo ali samo počasno spuščanje.",
+   "harder": "Obesi utež okrog pasu."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Na napravi izberi pomoč. Več teže na skladovnici pomeni več pomoči.",
+    "Primi ročaja malo širše od ramen in postavi kolena na blazino, eno za drugim.",
+    "Visi z iztegnjenimi rokami in napni trebuh."
+   ],
+   "steps": [
+    "Povleci komolce navzdol proti rebrom, da se dvigneš.",
+    "Na kratko počakaj, ko brada doseže drog.",
+    "Spuščaj se 2-3 sekunde, dokler roke niso iztegnjene."
+   ],
+   "good": "Zgoraj je brada v višini droga, spodaj so roke iztegnjene.",
+   "safety": "Sestopaj z enim kolenom naenkrat in se drži, dokler stopalo ni na stopnici. Blazina odskoči navzgor.",
+   "easier": "Nastavi več pomoči ali uporabi debelejši elastični trak.",
+   "harder": "Vsak teden ali dva malo zmanjšaj pomoč."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Nastavi blazino tako, da trdno drži stegna.",
+    "Primi drog malo širše od ramen.",
+    "Prsi naj bodo dvignjene, nagni se nazaj največ 20-30 stopinj."
+   ],
+   "steps": [
+    "Najprej povleci ramena navzdol.",
+    "Povleci komolce navzdol in proti telesu ter prinesi drog do zgornjega dela prsi.",
+    "Ustavi se, ko se začnejo komolci premikati nazaj namesto navzdol, nato pusti, da se drog počasi dvigne."
+   ],
+   "good": "Drog pride blizu zgornjega dela prsi, zgoraj so roke iztegnjene.",
+   "safety": "Droga ne vleci za vrat. To nima dokazane koristi, obremeni pa ramena in vrat.",
+   "easier": "Uporabi ožji prijem ali prijem z dlanmi, obrnjenimi drugo proti drugi.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Primi drog malo širše od ramen.",
+    "Rahlo pokrči kolena in potisni boke nazaj, dokler ni zgornji del telesa med 45 stopinjami in skoraj vodoravnim položajem.",
+    "Hrbet naj bo raven, roke naj visijo."
+   ],
+   "steps": [
+    "Povleci komolce nazaj in prinesi drog proti popku.",
+    "Stisni lopatici skupaj za 1 sekundo.",
+    "Počasi spusti drog, brez spremembe kota zgornjega dela telesa."
+   ],
+   "good": "Drog pride blizu popka, spodaj so roke iztegnjene.",
+   "safety": "Ko se spodnji del hrbta utrudi, se začne zgornji del telesa dvigovati. Takrat končaj serijo.",
+   "easier": "Delaj veslanje z oporo za prsi ali veslanje z ročko z eno roko.",
+   "harder": "Vsako ponovitev začni z drogom na tleh."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Primi širok drog malo širše od ramen.",
+    "Sedi pokonci z rahlo pokrčenimi koleni.",
+    "Dvigni prsi in povleci ramena navzdol."
+   ],
+   "steps": [
+    "Povleci komolce navzven in nazaj ter prinesi drog do spodnjega dela prsi.",
+    "Stisni lopatici skupaj za 1 sekundo.",
+    "Počasi popuščaj, dokler roke niso iztegnjene, brez krivljenja hrbta."
+   ],
+   "good": "Komolci so v ravnini telesa ali malo za njim.",
+   "easier": "Uporabi napravo z oporo za prsi.",
+   "harder": "Zadaj zadrži 2 sekundi."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Postavi stopala na ploščo in rahlo pokrči kolena.",
+    "Primi ročaj in sedi pokonci.",
+    "Dvigni prsi in napni trebuh."
+   ],
+   "steps": [
+    "Najprej povleci lopatici nazaj.",
+    "Povleci ročaj do popka s komolci ob telesu.",
+    "Stisni za 1 sekundo in počasi popuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Komolci so malo za telesom; spredaj so roke iztegnjene.",
+   "safety": "Ne krivi hrbta, ko utež pobiraš ali odlagaš.",
+   "easier": "Delaj veslanje z oporo za prsi.",
+   "harder": "Vračaj se 4 sekunde."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Nastavi blazino tako, da je njen zgornji rob pri zgornjem delu prsi.",
+    "Stopala postavi trdno na tla in nasloni prsi na blazino.",
+    "Iztegni roke in primi ročaja."
+   ],
+   "steps": [
+    "Povleci komolce nazaj in prinesi težo proti telesu.",
+    "Stisni lopatici skupaj za 1 sekundo.",
+    "Počasi spuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Zgoraj gredo komolci mimo telesa, spodaj so roke iztegnjene.",
+   "safety": "Brez opore za prsi drži raven hrbet in se ustavi, ko se utrudi.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Zgoraj zadrži 2 sekundi."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Eno dlan položi na klop pod ramo, eno koleno pod bok.",
+    "Zravnaj hrbet, vrat naj bo dolg.",
+    "Z drugo roko vzemi ročko in iztegni roko."
+   ],
+   "steps": [
+    "Povleci komolec nazaj proti boku.",
+    "Na kratko počakaj na najvišji točki, ki jo dosežeš brez zasuka telesa.",
+    "Počasi spuščaj, dokler roka ni iztegnjena, rama pa naj ne pade."
+   ],
+   "good": "Zgoraj gre komolec mimo telesa, spodaj je roka iztegnjena.",
+   "safety": "Ročke ne pobiraj s tal z ukrivljenim hrbtom; pokrči kolena.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Spodaj zadrži razteg 1 sekundo."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Nastavi škripec na vrh in pripni raven drog ali vrv.",
+    "Stopi korak ali dva nazaj, nagni se naprej iz bokov in rahlo pokrči kolena.",
+    "Iztegni roke z rahlo pokrčenimi komolci in ohrani ta kot."
+   ],
+   "steps": [
+    "Prinesi drog v širokem loku do stegen.",
+    "Stisni mišice ob straneh hrbta za 1 sekundo.",
+    "Pusti, da se počasi dvigne, dokler roke niso v višini glave."
+   ],
+   "good": "Spodaj so dlani ob stegnih, zgoraj v višini ušes.",
+   "easier": "Stoj bolj pokonci in delaj krajši gib.",
+   "harder": "Zgoraj zadrži razteg 1 sekundo."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Nastavi drog na stojalu v višino zgornjega dela prsi in ga primi malo širše od ramen.",
+    "Drog nasloni na zgornji del prsi, komolci malo pred njim.",
+    "Napni zadnjico in trebuh."
+   ],
+   "steps": [
+    "Glavo pomakni malo nazaj in potisni drog naravnost navzgor, blizu obraza.",
+    "Ko gre drog mimo čela, pomakni glavo med roke.",
+    "Zgoraj na kratko počakaj in spusti drog po isti poti na zgornji del prsi."
+   ],
+   "good": "Zgoraj so drog, ramena, boki in sredina stopal v eni liniji.",
+   "safety": "Če rok ne moreš dvigniti nad glavo brez usločenja hrbta, začni sede ali z ročkama.",
+   "easier": "Delaj potisk z ročkama sede.",
+   "harder": "Spodaj počakaj 1 sekundo."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Nastavi klop na 75-85 stopinj.",
+    "Pritisni boke in hrbet ob naslon in postavi stopala na tla.",
+    "Dvigni ročki v višino ramen, komolci malo pred telesom."
+   ],
+   "steps": [
+    "Potisni ročki navzgor in malo navznoter.",
+    "Ko so roke iztegnjene, na kratko počakaj, ne da bi ročki trčili.",
+    "Počasi spuščaj, dokler ročki nista med višino ušes in ramen."
+   ],
+   "good": "Spodaj sta ročki med višino ušes in ramen, zgoraj so roke iztegnjene.",
+   "safety": "S koleni si pomagaj dvigniti ročki v začetni položaj.",
+   "easier": "Delaj z eno roko naenkrat ali na napravi.",
+   "harder": "Spodaj počakaj 1 sekundo."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Nagni se naprej iz bokov, dokler ni zgornji del telesa skoraj vodoraven, ali nasloni prsi na poševno klop.",
+    "Drži lahki ročki, dlani obrnjeni druga proti drugi.",
+    "Rahlo pokrči komolce in ohrani ta kot."
+   ],
+   "steps": [
+    "Razpri roki vstran v višini ramen.",
+    "Dlani naj bodo v liniji z ušesi; ne vleci proti bokom.",
+    "Na kratko počakaj in počasi spusti."
+   ],
+   "good": "Roke so v ravnini telesa.",
+   "safety": "Če se ti utrudi spodnji del hrbta, uporabi različico na klopi.",
+   "easier": "Prsi nasloni na klop, nastavljeno na 45 stopinj.",
+   "harder": "Zgoraj zadrži 2 sekundi."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Usedi se na klop s pokončnim naslonom.",
+    "Ročki drži v višini brade, dlani obrnjeni proti sebi.",
+    "Napni trebuh in pritisni hrbet ob naslon."
+   ],
+   "steps": [
+    "Razpri komolce vstran in obrni dlani naprej.",
+    "Ko končuješ obrat, potisni navzgor.",
+    "Spusti po isti poti in medtem obračaj nazaj."
+   ],
+   "good": "Spodaj sta dlani obrnjeni proti tebi, zgoraj naprej.",
+   "safety": "Če te bolijo ramena, delaj potisk z ročkama brez obračanja.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Nastavi škripec v višino oči in pripni vrv.",
+    "Primi konca vrvi s palcema, obrnjenima proti sebi.",
+    "Stopi korak ali dva nazaj in stoj pokonci."
+   ],
+   "steps": [
+    "Povleci vrv proti obrazu, komolci visoko in široko.",
+    "Na koncu razmakni dlani ob ušesih in obrni palca nazaj.",
+    "Počakaj 1-2 sekundi in počasi popuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Dlani so ob ušesih, komolci v višini ramen.",
+   "safety": "To ni težka vaja; cilj je nadzor.",
+   "easier": "Uporabi elastični trak.",
+   "harder": "Na koncu zadrži 3 sekunde."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Primi drog širše od ramen.",
+    "Stoj pokonci z rameni nazaj.",
+    "Če so ti ramena kdaj povzročala težave, to vajo izpusti in delaj odročenja z ročkama."
+   ],
+   "steps": [
+    "Razpri komolce vstran in dvigni drog ob telesu.",
+    "Ustavi se, preden komolci dosežejo višino ramen, ali takrat, ko jo dosežejo.",
+    "Počasi spusti."
+   ],
+   "good": "Drog je pri sredini prsi, komolci niso višje od ramen.",
+   "safety": "Ta gib lahko utesni ramo in strokovnjaki se o njem ne strinjajo. Ne delaj ga, če te bolijo ramena.",
+   "easier": "Uporabi ročki ali namesto tega delaj odročenja.",
+   "harder": "Namesto večje teže naredi več ponovitev."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Primi drog v širini ramen, dlani navzgor.",
+    "Komolci naj bodo ob telesu.",
+    "Napni trebuh in zadnjico."
+   ],
+   "steps": [
+    "Komolci naj mirujejo; pokrči roke in dvigni drog pred ramena.",
+    "Zgoraj na kratko stisni.",
+    "Spuščaj 2-3 sekunde, dokler roke niso iztegnjene."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj sta podlakti skoraj navpični.",
+   "safety": "Če te bolijo zapestja, uporabi drog EZ.",
+   "easier": "Uporabi ročki ali kabel.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Nastavi sedež tako, da se pazduhi opirata na zgornji rob blazine.",
+    "Nadlakti v celoti položi na blazino.",
+    "Primi drog v širini ramen."
+   ],
+   "steps": [
+    "Pokrči roke in dvigni težo proti ramenom.",
+    "Zgoraj na kratko stisni.",
+    "Spuščaj 3 sekunde, dokler roke niso skoraj iztegnjene. Teža naj spodaj ne pade."
+   ],
+   "good": "Spodaj so roke iztegnjene, a težo še vedno nadzoruješ.",
+   "safety": "Tetiva bicepsa je najbolj obremenjena spodaj, v redkih primerih so poročali tudi o pretrganju tetive. Težo povečuj po malem.",
+   "easier": "Uporabi napravo ali eno ročko naenkrat.",
+   "harder": "Spodaj nadzorovano počakaj 1 sekundo."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Nastavi sedež tako, da so komolci v liniji z osjo naprave.",
+    "Nadlakti položi na blazino.",
+    "Primi ročaja z dlanmi navzgor."
+   ],
+   "steps": [
+    "Pokrči roke in povleci ročaja proti ramenom.",
+    "Stisni za 1 sekundo.",
+    "Popuščaj 2-3 sekunde, dokler roke niso iztegnjene. Uteži naj ne udarijo."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj povsem pokrčene.",
+   "safety": "Ustavi se, če začutiš ostro bolečino na sprednji strani komolca.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Delaj z eno roko naenkrat."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Nastavi škripec na dno in pripni en ročaj.",
+    "Stoj s hrbtom proti kablu in stopi korak naprej.",
+    "Roka naj se raztegne za telesom, prsi obrnjene naprej."
+   ],
+   "steps": [
+    "Komolec naj ostane zadaj; pokrči roko in povleci ročaj proti rami.",
+    "Na kratko stisni.",
+    "Počasi popuščaj, dokler roka za tabo ni povsem iztegnjena."
+   ],
+   "good": "Spodaj je roka iztegnjena za telesom.",
+   "safety": "Če te boli sprednji del rame, stoj bližje kablu.",
+   "easier": "Delaj navaden upogib s kablom.",
+   "harder": "Spodaj zadrži razteg 1-2 sekundi."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Nastavi klop na 45-60 stopinj in nanjo nasloni prsi.",
+    "Roke naj visijo naravnost navzdol.",
+    "Prste na nogah trdno pritisni ob tla."
+   ],
+   "steps": [
+    "Dvigni težo, brez premikanja nadlakti.",
+    "Zgoraj stisni za 1 sekundo.",
+    "Počasi spuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Spodaj roke visijo iztegnjene, zgoraj so povsem pokrčene.",
+   "easier": "Uporabi lažji ročki.",
+   "harder": "Zgoraj zadrži 2 sekundi."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Nastavi škripec nad glavo in pripni drog ali vrv.",
+    "Stoj blizu naprave in se malo nagni naprej.",
+    "Komolci naj bodo pri miru ob telesu."
+   ],
+   "steps": [
+    "Potisni drog do stegen, premikaj samo podlakti.",
+    "Ko so roke iztegnjene, stisni za 1 sekundo brez sunkovitega zaklepanja komolcev.",
+    "Pusti, da se počasi dvigne, dokler podlakti nista v višini prsi."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj so dlani v višini prsi.",
+   "safety": "Če te bolijo komolci, uporabi vrv in manjšo težo.",
+   "easier": "Uporabi elastični trak.",
+   "harder": "Spodaj konca vrvi razmakni."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Eno ročko primi z obema rokama pod zgornjo ploščo.",
+    "Dvigni jo nad glavo in postavi eno stopalo malo naprej.",
+    "Povleci rebra navzdol, komolci naj kažejo naprej."
+   ],
+   "steps": [
+    "Nadlakti naj mirujeta; spusti ročko za glavo.",
+    "Ustavi se, ko so komolci pod kotom približno 90 stopinj ali ko začutiš prijeten razteg.",
+    "Iztegni roke navzgor."
+   ],
+   "good": "Spodaj je ročka za vratom, zgoraj so roke iztegnjene.",
+   "safety": "Preveri, da je ročka dobro zaklenjena. Če te z rokami nad glavo bolijo ramena, namesto tega delaj potisk na kablu navzdol.",
+   "easier": "Delaj z eno roko in majhno težo ali s kablom.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Lezi na klop, stopala na tleh.",
+    "Primi drog EZ v širini ramen ali malo ožje.",
+    "Iztegni roke in nagni nadlakti malo proti glavi."
+   ],
+   "steps": [
+    "Nadlakti naj mirujeta, krči samo komolce.",
+    "Spusti drog tik za čelo.",
+    "Iztegni roke, komolci naj ostanejo skupaj."
+   ],
+   "good": "Spodaj je drog tik za čelom, zgoraj so roke iztegnjene.",
+   "safety": "Teža je nad obrazom, zato vadi s partnerjem ali uporabi ročki. Če te bolijo komolci, preidi na potisk na kablu navzdol.",
+   "easier": "Uporabi ročki ali lezi na tla.",
+   "harder": "Spodaj počakaj 1 sekundo."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Primi drog v širini ramen. Dlani naj ne bodo tako blizu, da bi se dotikali.",
+    "Povleci lopatici nazaj in postavi stopala na tla.",
+    "Prinesi drog nad ramena."
+   ],
+   "steps": [
+    "Spusti drog na spodnji del prsi s komolci ob rebrih.",
+    "Ustavi se, ko se rahlo dotakne prsi.",
+    "Potiskaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Drog se dotakne prsi, zgoraj so roke iztegnjene.",
+   "safety": "Uporabi varnostna droga ali vadi s partnerjem. Če te bolijo zapestja, primi drog malo širše.",
+   "easier": "Uporabi ročki ali napravo.",
+   "harder": "Na prsih počakaj 1 sekundo."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Eno dlan položi na klop ali na koleno in se nagni naprej iz bokov.",
+    "Hrbet naj bo raven.",
+    "Dvigni nadlaket v ravnino telesa in pokrči komolec na 90 stopinj."
+   ],
+   "steps": [
+    "Nadlaket naj miruje, podlaket premakni nazaj.",
+    "Ko je roka iztegnjena, stisni za 1 sekundo.",
+    "Počasi se vrni na 90 stopinj."
+   ],
+   "good": "Zadaj je roka povsem iztegnjena.",
+   "easier": "Delaj z eno roko in majhno težo.",
+   "harder": "Uporabi kabel."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Eno ročko drži pokonci z obema rokama, blizu prsi.",
+    "Postavi stopala približno v širino ramen, prsti malo navzven.",
+    "Komolci kažejo navzdol, prsi so dvignjene, trebuh napet."
+   ],
+   "steps": [
+    "Hkrati pokrči boke in kolena in se usedi med stopala. Kolena sledijo smeri prstov.",
+    "Komolci naj gredo med kolena, ročko pa drži ob prsih.",
+    "Odrini tla s celim stopalom. Prsi in boki se dvignejo hkrati."
+   ],
+   "good": "Stegna so skoraj vodoravna ali tako nizko, kot gre brez dvigovanja pet in krivljenja spodnjega dela hrbta.",
+   "safety": "Ročka naj te ne vleče naprej. Če te, vzemi manjšo težo.",
+   "easier": "Delaj počep brez teže ali do škatle.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Nastavi drog malo pod višino ramen in ga nasloni na zgornji del hrbta, ne na vrat.",
+    "Stisni lopatici, trdno drži drog in stopi 2-3 majhne korake nazaj.",
+    "Postavi stopala približno v širino ramen, prsti malo navzven."
+   ],
+   "steps": [
+    "Vdihni in napni ves trebuh.",
+    "Hkrati pokrči boke in kolena in se usedi med stopala. Kolena sledijo smeri prstov.",
+    "Odrini tla s celim stopalom. Prsi in boki se dvignejo hkrati."
+   ],
+   "good": "Stegna so skoraj vodoravna ali tako nizko, kot gre brez dvigovanja pet in krivljenja spodnjega dela hrbta.",
+   "safety": "Nastavi varnostna droga na svojo najnižjo točko. Normalno je, da kolena gredo malo čez prste; če jih siliš nazaj, se obremenitev prenese na boke in spodnji del hrbta.",
+   "easier": "Delaj goblet počep ali počep do škatle.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Hrbet in boke povsem pritisni ob naslon.",
+    "Postavi stopala na sredino plošče, med širino bokov in ramen.",
+    "Težo zadrži z nogami, preden sprostiš varnostno zaporo."
+   ],
+   "steps": [
+    "Pokrči kolena v smeri prstov in spusti ploščo.",
+    "Ustavi se, ko so kolena pod kotom približno 90 stopinj ali tik preden se boki dvignejo od naslona.",
+    "Potiskaj s petami in sredino stopal ter končaj, brez popolnega zaklepanja kolen."
+   ],
+   "good": "Spodaj so kolena pod kotom približno 90 stopinj, boki ob naslonu; zgoraj so kolena rahlo pokrčena.",
+   "safety": "Kolen nikoli ne iztegni sunkovito. Drži stranska ročaja in rok ne polagaj na kolena.",
+   "easier": "Vzemi manjšo težo in delaj krajši gib.",
+   "harder": "Delaj z eno nogo naenkrat."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Stoj pokonci s stopali v širini bokov.",
+    "Drži ročki ob telesu ali začni brez teže.",
+    "Napni trebuh in glej naprej."
+   ],
+   "steps": [
+    "Naredi srednje dolg korak naprej.",
+    "Pokrči obe koleni in spusti zadnje koleno do nekaj centimetrov od tal.",
+    "Odrini se s celim sprednjim stopalom in vstani."
+   ],
+   "good": "Sprednje stegno je skoraj vodoravno, zadnje koleno se ustavi, preden se dotakne tal.",
+   "safety": "Če te bolijo kolena, je korak nazaj običajno prijetnejši.",
+   "easier": "Ostani na mestu brez korakanja ali se nečesa drži.",
+   "harder": "Delaj izpadne korake v hoji ali uporabi večjo težo."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Stoj pred trdno škatlo ali klopjo, ki je visoka največ do kolen.",
+    "Nanjo postavi celo stopalo, tudi peto.",
+    "Napni trebuh in glej naprej."
+   ],
+   "steps": [
+    "Odrini se s stopalom na škatli in se zravnaj.",
+    "Ne odrivaj se z nogo na tleh; ta samo sledi.",
+    "Počasi stopi dol z isto nogo. Končaj eno stran ali menjaj nogi."
+   ],
+   "good": "Zgoraj sta koleno in kolk iztegnjena in za trenutek mirno stojiš.",
+   "safety": "Poskrbi, da škatla ne more zdrsniti ali se prevrniti.",
+   "easier": "Uporabi nižjo stopnico ali se nečesa drži.",
+   "harder": "Drži ročki ali se spuščaj 3 sekunde."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Pritisni hrbet ob naslon in poravnaj kolena z osjo naprave.",
+    "Spodnjo blazino nastavi tik nad gležnje.",
+    "Drži stranska ročaja."
+   ],
+   "steps": [
+    "Iztegni nogi.",
+    "Zgoraj stisni za 1 sekundo. Teže ne brcaj navzgor.",
+    "Počasi spuščaj, dokler niso kolena pod kotom približno 90 stopinj."
+   ],
+   "good": "Zgoraj sta nogi iztegnjeni, spodaj so kolena pokrčena vsaj 90 stopinj.",
+   "safety": "Po operaciji križne vezi ali pri bolečini v kolenu se pred to vajo posvetuj s strokovnjakom.",
+   "easier": "Uporabi majhno težo v obsegu brez bolečine.",
+   "harder": "Delaj z eno nogo naenkrat ali zgoraj zadrži 2 sekundi."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Poravnaj kolena z osjo naprave.",
+    "Blazino nastavi malo nad pete, pod meča.",
+    "Leže pritisni boke ob blazino. Sede zategni blazino čez stegna."
+   ],
+   "steps": [
+    "Povleci pete proti zadnjici.",
+    "Ko se kolena pokrčijo čez 90 stopinj, stisni za 1 sekundo.",
+    "Počasi popuščaj, dokler nogi nista skoraj iztegnjeni."
+   ],
+   "good": "Kolena se pokrčijo čez 90 stopinj, nogi pa se na poti nazaj podaljšata.",
+   "safety": "Če te na zadnji strani stegen zgrabi krč, vzemi manjšo težo.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Delaj z eno nogo naenkrat. Če ima fitnes obe napravi, sedeča bolj gradi mišico."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Drog drži pred stegni v širini ramen.",
+    "Postavi stopala v širino bokov, rahlo pokrči kolena in ohrani ta kot.",
+    "Dvigni prsi in drži ramena nazaj."
+   ],
+   "steps": [
+    "Potisni boke nazaj, kot da se želiš dotakniti stene za sabo.",
+    "Drog naj drsi navzdol blizu nog.",
+    "Ustavi se, ko boki ne morejo več nazaj, nato jih potisni naprej in vstani."
+   ],
+   "good": "Pri večini ljudi se drog ustavi med točko tik pod kolenom in sredino goleni. Odloča tvoja gibljivost, ne tla.",
+   "safety": "Ne krivi hrbta samo zato, da greš nižje. Pri bolečini v hrbtu se najprej posvetuj s strokovnjakom.",
+   "easier": "Uporabi ročki in delaj krajši gib.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Ročki drži pred stegni, dlani obrnjeni proti sebi.",
+    "Postavi stopala v širino bokov, rahlo pokrči kolena in ohrani ta kot.",
+    "Dvigni prsi in drži ramena nazaj."
+   ],
+   "steps": [
+    "Potisni boke nazaj, kot da se želiš dotakniti stene za sabo.",
+    "Ročki naj drsita navzdol blizu nog.",
+    "Ustavi se, ko boki ne morejo več nazaj, nato jih potisni naprej in vstani."
+   ],
+   "good": "Pri večini ljudi se ročki ustavita med točko tik pod kolenom in sredino goleni. Odloča tvoja gibljivost, ne tla.",
+   "safety": "Ne krivi hrbta samo zato, da greš nižje. Pri bolečini v hrbtu se najprej posvetuj s strokovnjakom.",
+   "easier": "Vzemi manjšo težo in delaj krajši gib.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Postavi stopala široko narazen in obrni prste 30-45 stopinj navzven.",
+    "Drog je nad sredino stopal. Primi ga v širini ramen, roke med nogama.",
+    "Potisni kolena proti prstom, dvigni prsi in drži ramena malo pred drogom."
+   ],
+   "steps": [
+    "Vdihni, napni trebuh in napni roke ob drogu.",
+    "Kolena naj ostanejo navzven, s stopali potiskaj tla narazen.",
+    "Ko gre drog mimo kolen, pomakni boke naprej in se zravnaj. Spusti nadzorovano."
+   ],
+   "good": "Zgoraj se boki in kolena iztegnejo hkrati, brez nagibanja nazaj.",
+   "safety": "Plošče so lahko zelo blizu prstov na nogah, zato preveri pred dvigom. Če te bolijo dimlje, stoj ožje.",
+   "easier": "Delaj sumo mrtvi dvig z girjo.",
+   "harder": "Težo povečuj po malem."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Spodnji rob lopatic nasloni na klop.",
+    "Drog z blazino položi v pregib bokov.",
+    "Postavi stopala tako, da so goleni zgoraj navpične."
+   ],
+   "steps": [
+    "Brado rahlo potegni k sebi, rebra drži spodaj.",
+    "Potiskaj s petami in dvigni boke v višino ramen in kolen.",
+    "Stisni za 1-2 sekundi in počasi spusti."
+   ],
+   "good": "Zgoraj je zgornji del telesa vodoraven, goleni pa navpične.",
+   "safety": "Poskrbi, da klop ne more zdrsniti. Zgoraj stisni zadnjico, namesto da usločiš hrbet.",
+   "easier": "Delaj most za zadnjico na tleh.",
+   "harder": "Delaj z eno nogo ali zgoraj zadrži 3 sekunde."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Nastavi škripec na dno in pripni trak za gleženj.",
+    "Obrni se proti napravi, drži se je in se malo nagni naprej.",
+    "Rahlo pokrči koleno stojne noge in napni trebuh."
+   ],
+   "steps": [
+    "Premakni nogo nazaj in malo navzgor iz kolka.",
+    "Pojdi le toliko daleč, da spodnji del hrbta miruje, nato stisni za 1 sekundo.",
+    "Počasi se vrni."
+   ],
+   "good": "Gib se konča, preden se spodnji del hrbta usloči. To je majhen gib.",
+   "easier": "Vajo delaj na rokah in kolenih brez teže.",
+   "harder": "Zgoraj zadrži 2-3 sekunde."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Zunanjo stran kolen nasloni na blazinici.",
+    "Sedi pokonci ali se malo nagni naprej iz bokov.",
+    "Drži ročaja in napni trebuh."
+   ],
+   "steps": [
+    "Potisni kolena navzven, kolikor ti je prijetno.",
+    "Stisni za 1 sekundo.",
+    "Počasi zapiraj, da uteži ne udarijo."
+   ],
+   "good": "Najširši položaj, ki ga dosežeš, ko zgornji del telesa miruje.",
+   "safety": "Ustavi se, če začutiš ostro bolečino ob strani kolka.",
+   "easier": "Uporabi elastični trak.",
+   "harder": "Odprti položaj zadrži 2-3 sekunde."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Stoj pred klopjo, visoko približno do kolen.",
+    "Zgornjo stran zadnjega stopala položi na klop.",
+    "Sprednje stopalo postavi dovolj naprej, da njegova peta spodaj ostane na tleh."
+   ],
+   "steps": [
+    "Približno 80 odstotkov teže naj bo na sprednjem stopalu.",
+    "Spusti se naravnost navzdol in približaj zadnje koleno tlom.",
+    "Odrini se s celim sprednjim stopalom in vstani."
+   ],
+   "good": "Sprednje stegno je skoraj vodoravno.",
+   "safety": "Najprej poišči ravnotežje brez teže.",
+   "easier": "Zadnje stopalo naj ostane na tleh.",
+   "harder": "Dodaj ročki. Da bo zadnjica bolj delala, se malo nagni naprej iz bokov."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Sprednjo polovico stopal postavi na stopnico, pete naj prosto visijo.",
+    "Nečesa se drži.",
+    "Kolena naj bodo iztegnjena, a ne zaklenjena."
+   ],
+   "steps": [
+    "Spuščaj pete, dokler ne začutiš raztega, in počakaj 1 sekundo.",
+    "Dvigni se na prste, kolikor visoko lahko.",
+    "Stisni za 1 sekundo in spuščaj 2-3 sekunde."
+   ],
+   "good": "Spodaj so pete nižje od stopnice, zgoraj stojiš visoko na prstih.",
+   "safety": "Pri bolečini v Ahilovi tetivi se ne spusti do konca.",
+   "easier": "Delaj z obema nogama na ravnih tleh.",
+   "harder": "Delaj z eno nogo naenkrat."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Sprednjo polovico stopal postavi na ploščo.",
+    "Blazino nastavi na stegna, tik nad kolena.",
+    "Sprosti varnostno zaporo."
+   ],
+   "steps": [
+    "Spusti pete, kolikor nizko lahko, in počakaj 1 sekundo.",
+    "Dvigni se, kolikor visoko lahko, in stisni.",
+    "Počasi se vrni."
+   ],
+   "good": "Spodaj čutiš poln razteg, zgoraj se dvigneš do konca.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Spodaj počakaj 2 sekundi."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Ramenski blazini prilagodi svoji višini.",
+    "Sprednjo polovico stopal postavi na ploščo.",
+    "Kolena naj bodo iztegnjena, a ne zaklenjena; napni trebuh."
+   ],
+   "steps": [
+    "Počasi spuščaj pete, dokler ne začutiš raztega, in počakaj 1 sekundo.",
+    "Dvigni se na prste, kolikor visoko lahko.",
+    "Stisni za 1 sekundo in počasi spusti."
+   ],
+   "good": "Spodaj so pete nižje od plošče, zgoraj dosežeš svojo najvišjo točko.",
+   "safety": "Pod veliko težo ne usloči spodnjega dela hrbta.",
+   "easier": "Vajo delaj na stopnici brez teže.",
+   "harder": "Delaj z eno nogo naenkrat. Za rast meč stoječa različica deluje bolje od sedeče."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Pritisni hrbet in boke ob naslon in postavi ramena pod ramenski blazini.",
+    "Postavi stopala v širino ramen na sredino plošče, prsti malo navzven.",
+    "Varnostno zaporo sprosti šele, ko nogi držita težo."
+   ],
+   "steps": [
+    "Pokrči kolena v smeri prstov in se počasi spuščaj.",
+    "Ustavi se, ko so stegna vzporedna s ploščo ali preden se dvignejo pete.",
+    "Potiskaj s celim stopalom in kolen ne zakleni povsem."
+   ],
+   "good": "Stegna so vzporedna s ploščo ali malo nižje, pete pa spodaj.",
+   "safety": "Če so stopala previsoko na plošči, se boki spodaj dvignejo od naslona in obremenitev prevzame spodnji del hrbta.",
+   "easier": "Delaj kratek gib z malo teže.",
+   "harder": "Spodaj počakaj 1-2 sekundi."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Lezi na hrbet s pokrčenimi koleni.",
+    "Ploščo drži na prsih ali nad njimi z iztegnjenimi rokami.",
+    "Spodnji del hrbta približaj tlom."
+   ],
+   "steps": [
+    "Povleci rebra proti bokom in dvigni lopatici od tal.",
+    "Stisni za 1 sekundo.",
+    "Počasi spuščaj, trebuh naj ostane napet."
+   ],
+   "good": "Lopatici se dvigneta od tal, spodnji del hrbta ostane spodaj.",
+   "safety": "Če te boli vrat, si glavo podpri z eno roko.",
+   "easier": "Delaj trebušnjake brez teže.",
+   "harder": "Zgoraj zadrži 2 sekundi."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Primi drog v širini ramen.",
+    "Povleci ramena stran od ušes in se nehaj zibati.",
+    "Medenico rahlo podvij pod telo."
+   ],
+   "steps": [
+    "Dvigni noge ali kolena pred sabo.",
+    "Zgoraj zvij medenico proti prsim. Ta del zares dela za trebušne mišice.",
+    "Počasi spuščaj, brez zibanja."
+   ],
+   "good": "Stegna so nad vodoravnim položajem, medenica pa se zvije navzgor.",
+   "safety": "Če te bolijo ramena, uporabi stojalo z oporo za podlakti.",
+   "easier": "Pokrči kolena.",
+   "harder": "Nogi naj bosta iztegnjeni."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Poklekni proti škripcu in drži vrv na obeh straneh glave.",
+    "Boki naj mirujejo nad koleni.",
+    "Začni z dolgim hrbtom."
+   ],
+   "steps": [
+    "Zvij zgornji del telesa, kot da vlečeš rebra proti bokom.",
+    "Ko pridejo komolci blizu stegen, stisni za 1 sekundo.",
+    "Počasi se dvigni, trebuh naj ostane napet."
+   ],
+   "good": "Komolci pridejo blizu sredine stegen, boki pa se ne premikajo.",
+   "safety": "Če te boli hrbet, uporabi majhno težo in kratek gib.",
+   "easier": "Delaj trebušnjake na tleh.",
+   "harder": "Spodaj zadrži 2 sekundi."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Lezi na ravno klop in se je trdno drži za glavo.",
+    "Povleci kolena k sebi in dvigni boke, da je teža na zgornjem delu hrbta, ne na vratu.",
+    "Iztegni nogi navzgor in zravnaj telo."
+   ],
+   "steps": [
+    "Ohrani ravno linijo od ramen do stopal in počasi spuščaj.",
+    "Ustavi se, preden se spodnji del hrbta usloči.",
+    "Dvigni se v isti liniji ali za vrnitev povleci kolena k sebi."
+   ],
+   "good": "Najnižja točka, na kateri lahko ohraniš ravno linijo.",
+   "safety": "Vratu ne obremenjuj. Tega ne delaj, če imaš težave s hrbtom ali vratom.",
+   "easier": "Kolena naj ostanejo pri telesu ali delaj samo spuščanje.",
+   "harder": "Najprej z eno iztegnjeno nogo, nato z obema."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Nastavi klop na majhen naklon in zatakni stopala.",
+    "Roke prekrižaj na prsih.",
+    "Napni trebuh in povleci rebra navzdol."
+   ],
+   "steps": [
+    "Ukrivi hrbet in se spuščaj vretence za vretencem.",
+    "Ustavi se, ko se lopatici dotakneta naslona.",
+    "S trebušnimi mišicami se spet zvij navzgor."
+   ],
+   "good": "Spodaj se lopatici rahlo dotakneta naslona, zgoraj je zgornji del telesa skoraj navpičen.",
+   "safety": "Če se spodnji del hrbta pri spuščanju usloči, prevzame obremenitev. Če te boli hrbet, delaj trebušnjake.",
+   "easier": "Delaj trebušnjake na ravnih tleh.",
+   "harder": "Ploščo drži na prsih."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Usedi se na tla s pokrčenimi koleni.",
+    "Nagni se nazaj samo toliko, da hrbet ostane raven.",
+    "Utež drži pred prsmi z obema rokama. Na začetku naj pete ostanejo na tleh."
+   ],
+   "steps": [
+    "Ramena in prsi zasukaj v eno stran.",
+    "Na kratko počakaj, ko je utež ob boku.",
+    "Zasukaj se čez sredino na drugo stran."
+   ],
+   "good": "V stran se zasukajo prsi, ne samo roke.",
+   "safety": "Zasuk pod obremenitvijo lahko preobremeni spodnji del hrbta. Ne delaj ga pri herniji diska.",
+   "easier": "Vajo delaj brez teže, stopala na tleh.",
+   "harder": "Dvigni stopala."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Blazino nastavi tik pod pregib bokov, da se lahko prosto upogneš v bokih.",
+    "Stopala zatakni na plošči.",
+    "Ploščo drži na prsih, hrbet naj bo raven."
+   ],
+   "steps": [
+    "Hrbet naj miruje, upogni se naprej v bokih.",
+    "Ustavi se, ko začutiš razteg na zadnji strani stegen.",
+    "Stisni zadnjico in se dvigni, dokler telo ni v eni liniji."
+   ],
+   "good": "Zgoraj so glava, hrbet in nogi v eni liniji, brez upogibanja nazaj.",
+   "safety": "Če je blazina previsoko, delo opravi spodnji del hrbta. Če te boli hrbet, začni brez teže.",
+   "easier": "Delaj brez teže in s krajšim gibom.",
+   "harder": "Zgoraj zadrži 2 sekundi."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Komolce postavi pod ramena.",
+    "Prosi nekoga, naj ti ploščo položi na spodnji del hrbta, blizu bokov.",
+    "Postavi stopala v širino bokov."
+   ],
+   "steps": [
+    "Stisni zadnjico in povleci rebra navzdol.",
+    "S komolci odrivaj tla, telo naj bo ravno.",
+    "Ustavi se, ko se drža poruši, ploščo pa naj ti najprej nekdo odstrani."
+   ],
+   "good": "Delaj na čas, začni z 20-30 sekundami. Serija se konča, ko izgubiš ravno linijo.",
+   "safety": "Takoj se ustavi, če te začne boleti hrbet.",
+   "easier": "Delaj plank brez teže ali na kolenih.",
+   "harder": "Namesto časa po malem povečuj težo."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Primi drog v širini ramen ali malo širše.",
+    "Stoj pokonci, roke naj visijo iztegnjene.",
+    "Napni trebuh, brada naj bo ravno."
+   ],
+   "steps": [
+    "Dvigni ramena naravnost navzgor proti ušesom.",
+    "Stisni za 1-2 sekundi.",
+    "Počasi spuščaj, dokler ramena niso povsem spodaj."
+   ],
+   "good": "Zgoraj so ramena na najvišji točki, spodaj povsem raztegnjena.",
+   "safety": "Z rameni ne kroži; to samo poveča trenje v sklepu.",
+   "easier": "Uporabi ročki.",
+   "harder": "Zgoraj zadrži 3 sekunde."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Ročki drži ob telesu, dlani obrnjeni proti telesu.",
+    "Stoj pokonci, roke naj visijo iztegnjene.",
+    "Eno stopalo lahko postaviš malo naprej."
+   ],
+   "steps": [
+    "Dvigni ramena naravnost navzgor.",
+    "Stisni za 1-2 sekundi.",
+    "Počasi spusti do konca."
+   ],
+   "good": "Zgoraj so ramena na najvišji točki, spodaj sproščena.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Vzemi majhno težo in drži roke približno 30 stopinj vstran; to lahko bolj vključi mišice zgornjega dela hrbta."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Nastavi škripec na dno in pripni raven drog.",
+    "Stopi korak nazaj in stoj pokonci.",
+    "Primi drog v širini ramen z iztegnjenimi rokami."
+   ],
+   "steps": [
+    "Dvigni ramena. Lahko gredo malo nazaj in sledijo kablu.",
+    "Stisni za 1-2 sekundi.",
+    "Počasi spusti."
+   ],
+   "good": "Zgoraj so ramena na najvišji točki, spodaj povsem raztegnjena.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Zgoraj zadrži 3 sekunde."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Nastavi varnostna droga tako, da je drog tik pod koleni.",
+    "Postavi stopala v širino bokov in primi drog ob zunanji strani nog.",
+    "Potisni boke nazaj, zravnaj hrbet in napni roke."
+   ],
+   "steps": [
+    "Vdihni in napni trebuh.",
+    "Potisni boke naprej in se zravnaj z drogom blizu nog.",
+    "Potisni boke nazaj in nadzorovano spusti drog. Ne udarjaj z njim ob varnostna droga."
+   ],
+   "good": "Zgoraj so boki iztegnjeni in stojiš pokonci.",
+   "safety": "Najpogostejša napaka je prevelika teža, ker je gib kratek. Če se hrbet krivi, vzemi manj.",
+   "easier": "Delaj romunski mrtvi dvig.",
+   "harder": "Drog nastavi nižje na golenih."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Stoj na sredini droga trap bar in primi sredino ročajev.",
+    "Hrbet naj bo raven, drog dvigni z nogami.",
+    "Stoj pokonci, roke naj visijo iztegnjene."
+   ],
+   "steps": [
+    "Dvigni ramena navzgor in čisto malo nazaj.",
+    "Stisni za 1-2 sekundi.",
+    "Počasi spusti. Po seriji odloži drog z nogami."
+   ],
+   "good": "Zgoraj so ramena na najvišji točki, spodaj povsem raztegnjena.",
+   "safety": "Drog dviguj in odlagaj z ravnim hrbtom, kot pri mrtvem dvigu.",
+   "easier": "Uporabi ročki.",
+   "harder": "Zgoraj zadrži 3 sekunde."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Podlaket nasloni na klop, zapestje čez rob.",
+    "Dlan obrni navzgor.",
+    "Trdno drži ročko."
+   ],
+   "steps": [
+    "Zapestje naj se počasi upogne navzdol.",
+    "Spodaj počakaj 1 sekundo.",
+    "Zapestje upogni navzgor in stisni."
+   ],
+   "good": "Spodaj je zapestje povsem odprto, zgoraj upognjeno.",
+   "safety": "Ročka naj se ne skotali do konic prstov, ker to obremeni zapestje.",
+   "easier": "Vzemi manjšo težo.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Podlaket nasloni na klop ali stegno, zapestje čez rob.",
+    "Dlan obrni navzdol.",
+    "Izberi majhno težo."
+   ],
+   "steps": [
+    "Zapestje naj se počasi upogne navzdol.",
+    "Spodaj na kratko počakaj.",
+    "Dvigni hrbtno stran dlani in na kratko stisni."
+   ],
+   "good": "Spodaj je zapestje upognjeno, zgoraj je dlan v ravnini podlakti ali malo višje.",
+   "safety": "Če imaš bolečine zaradi teniškega komolca, se najprej posvetuj s strokovnjakom.",
+   "easier": "Uporabi elastični trak.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Primi drog v širini ramen, dlani navzdol.",
+    "Komolci naj bodo pri miru ob telesu.",
+    "Zapestja naj bodo v liniji s podlaktmi."
+   ],
+   "steps": [
+    "Zapestja naj bodo ravna; pokrči roke in dvigni drog pred ramena.",
+    "Na kratko počakaj.",
+    "Počasi spuščaj, dokler roke niso iztegnjene."
+   ],
+   "good": "Spodaj so roke iztegnjene, zgoraj sta podlakti skoraj navpični.",
+   "safety": "Če te bolijo zapestja, uporabi drog EZ.",
+   "easier": "Delaj hammer curl.",
+   "harder": "Težo spuščaj 4 sekunde."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Sprosti pot za hojo.",
+    "Stoj med utežema, hrbet naj bo raven, in ju dvigni z nogami.",
+    "Prsi naj bodo dvignjene, ramena zadaj."
+   ],
+   "steps": [
+    "Napni trebuh in hodi s kratkimi, enakomernimi koraki.",
+    "Uteži naj ne nihata.",
+    "Ustavi se na izbrani razdalji, pokrči kolena in odloži uteži."
+   ],
+   "good": "Hodi na razdaljo ali na čas: 20-40 metrov ali 20-40 sekund.",
+   "safety": "Uteži odloži, ko se drža poruši. Ne izpusti ju na stopala.",
+   "easier": "Vzemi manjšo težo ali krajšo razdaljo.",
+   "harder": "Utež nosi samo v eni roki."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Dve plošči zloži skupaj z gladkima stranema navzven.",
+    "Štiri prste daj na eno stran, palec na drugo.",
+    "Stopal ne drži pod ploščama."
+   ],
+   "steps": [
+    "Trdno stisni plošči, dvigni ju in drži ob telesu.",
+    "Stoj pokonci z ramo nazaj.",
+    "Odloži ju, preden začne prijem popuščati."
+   ],
+   "good": "Drži na čas: 15-30 sekund.",
+   "safety": "Plošči ti lahko padeta na stopala, zato nosi zaprto obutev.",
+   "easier": "Uporabi eno debelejšo ploščo.",
+   "harder": "Drži dlje ali vzemi večjo težo."
+  }
+ }
 }

@@ -1,9 +1,11 @@
 import { z } from "zod";
+import { SUPPORTED_LOCALES } from "@/lib/i18n/locales";
 
 export const otpSendSchema = z.object({
   email: z.string().trim().email().max(320),
   recaptchaToken: z.string().min(1).optional(),
-  locale: z.enum(["tr", "en"]).default("en"),
+  /** The language of the mail. An unknown one must not keep anybody from signing in. */
+  locale: z.enum(SUPPORTED_LOCALES).catch("en"),
   /**
    * "login": only addresses with a confirmed account get a code; others get
    * ACCOUNT_NOT_FOUND. "signup" (the default, for older clients) keeps the

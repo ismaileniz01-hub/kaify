@@ -107,7 +107,7 @@ function sanitizedUserState(userState: string): string {
  * rest (today's numbers, last workout, streaks…) is sent fresh each turn.
  */
 const STABLE_STATE_RE =
-  /^(?:primary_goal|experience_level|training_days_per_week|activity_level|height_cm|weight_kg|dietary_preference|disliked_foods|user_gender|familiarity_stage|user_age_band|equipment_access|training_age|training_history|lifter_status|user_country|is_natural|natural|bio|health_limitations|health_conditions|calorie_goal|protein_goal_g|carbs_goal_g|fat_goal_g|nutrition_focus|nutrition_mode|goal_plan|training_plan|training_focus|motivation style|leo_lagging|leo_priority|leo_overall|leo_scores|alex_last_plan)\b/i;
+  /^(?:primary_goal|experience_level|training_days_per_week|activity_level|height_cm|weight_kg|preferred_units|dietary_preference|disliked_foods|user_gender|familiarity_stage|user_age_band|equipment_access|training_age|training_history|lifter_status|user_country|is_natural|natural|bio|health_limitations|health_conditions|calorie_goal|protein_goal_g|carbs_goal_g|fat_goal_g|nutrition_focus|nutrition_mode|goal_plan|training_plan|training_focus|motivation style|leo_lagging|leo_priority|leo_overall|leo_scores|alex_last_plan)\b/i;
 
 /** Splits sanitized USER_CONTEXT into the stable (cached) and live (per-turn) parts. */
 export function splitStableUserState(userState: string | undefined): {

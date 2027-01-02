@@ -683,5 +683,1661 @@
    "cue": "Valitse kevyempi paino."
   }
  },
- "exercises": {}
+ "exercises": {
+  "home.knee_pushups": {
+   "setup": [
+    "Mene polvilleen matolle ja aseta kädet hieman hartioita leveämmälle, sormet eteenpäin.",
+    "Kävele käsillä eteenpäin, kunnes pää, selkä, lantio ja polvet ovat samassa linjassa.",
+    "Jännitä vatsa ja pakarat. Lantio on suorana, ei työnnettynä taakse."
+   ],
+   "steps": [
+    "Koukista kyynärpäät ja laske rinta käsien väliin, olkavarret noin 45-60 asteen kulmassa vartaloon.",
+    "Pysähdy, kun rinta on muutaman sentin päässä lattiasta.",
+    "Työnnä lattiasta ja nosta rinta ja lantio yhtä aikaa."
+   ],
+   "good": "Rinta käy hyvin lähellä lattiaa ja kädet suoristuvat yläasennossa.",
+   "safety": "Nojaa pehmeään kohtaan heti polvilumpioiden yläpuolella, ei itse polvilumpioihin.",
+   "easier": "Tee liike seisten, kädet seinää tai keittiötasoa vasten.",
+   "harder": "Laske 3-4 sekunnissa tai aloita muutamalla tavallisella punnerruksella."
+  },
+  "home.push_ups": {
+   "setup": [
+    "Aseta kädet hieman hartioita leveämmälle, sormet eteenpäin.",
+    "Pidä jalat yhdessä tai lantion leveydellä, varpaiden varassa.",
+    "Jännitä vatsa ja pakarat niin, että pää, selkä, lantio ja kantapäät ovat samassa linjassa."
+   ],
+   "steps": [
+    "Koukista kyynärpäät ja laske rinta käsien väliin, olkavarret noin 45-60 asteen kulmassa vartaloon.",
+    "Pysähdy, kun rinta on muutaman sentin päässä lattiasta.",
+    "Työnnä lattiasta ja nouse yhtenä kappaleena, lukitsematta kyynärpäitä nykäisemällä."
+   ],
+   "good": "Rinta käy hyvin lähellä lattiaa ja kädet suoristuvat yläasennossa.",
+   "safety": "Suoraan sivuille osoittavat kyynärpäät kuormittavat olkapäitä enemmän.",
+   "easier": "Aseta kädet penkille tai tee liike polvillaan.",
+   "harder": "Laske hitaammin tai nosta jalat korokkeelle."
+  },
+  "home.wide_grip_pushups": {
+   "setup": [
+    "Aseta kädet noin yhden kämmenen verran hartioita leveämmälle, sormet eteenpäin.",
+    "Pidä jalat yhdessä tai lantion leveydellä, varpaiden varassa.",
+    "Jännitä vatsa ja pakarat niin, että pää, selkä, lantio ja kantapäät ovat samassa linjassa."
+   ],
+   "steps": [
+    "Koukista kyynärpäät ja laske rinta käsien väliin, olkavarret noin 45-60 asteen kulmassa vartaloon.",
+    "Pysähdy, kun rinta on muutaman sentin päässä lattiasta.",
+    "Työnnä lattiasta ja nouse yhtenä kappaleena, lukitsematta kyynärpäitä nykäisemällä."
+   ],
+   "good": "Rinta käy hyvin lähellä lattiaa ja kädet suoristuvat yläasennossa.",
+   "safety": "Suoraan sivuille osoittavat kyynärpäät kuormittavat olkapäitä enemmän.",
+   "easier": "Aseta kädet penkille tai tee liike polvillaan.",
+   "harder": "Laske hitaammin tai nosta jalat korokkeelle."
+  },
+  "home.diamond_pushups": {
+   "setup": [
+    "Aseta kädet rinnan keskikohdan alle, peukalot ja etusormet kiinni toisissaan.",
+    "Pidä vartalo suorana päästä kantapäihin.",
+    "Jos ranteisiin sattuu, siirrä käsiä muutama sentti kauemmas toisistaan."
+   ],
+   "steps": [
+    "Laskeudu kyynärpäät lähellä vartaloa, taaksepäin osoittaen.",
+    "Pysähdy, kun rinta on lähellä käsiä.",
+    "Työnnä lattiasta ja suorista kädet."
+   ],
+   "good": "Rinta käy lähellä käsiä ja kädet suoristuvat yläasennossa.",
+   "safety": "Jos ranteisiin tai kyynärpäihin sattuu, vaihda punnerrukseen, jossa kädet ovat hartioiden alla.",
+   "easier": "Tee liike polvillaan tai kädet penkillä.",
+   "harder": "Pidä ala-asento 1-2 sekuntia."
+  },
+  "home.decline_pushups": {
+   "setup": [
+    "Aseta jalat tukevalle alustalle, joka ei luista, aluksi 20-40 cm:n korkeudelle.",
+    "Aseta kädet hieman hartioita leveämmälle.",
+    "Jännitä vatsa ja pakarat ja pidä niska pitkänä."
+   ],
+   "steps": [
+    "Laskeudu olkavarret noin 45 asteen kulmassa vartaloon.",
+    "Pysähdy, kun rinta on lähellä lattiaa. Rinta menee edellä, eivät kasvot.",
+    "Pidä vartalo suorana ja työnnä ylös."
+   ],
+   "good": "Alhaalla rinta on lähellä lattiaa ja ylhäällä kädet ovat suorina.",
+   "safety": "Mitä korkeammalla jalat ovat, sitä enemmän olkapäät kuormittuvat. Lopeta, jos sinua huimaa.",
+   "easier": "Tee punnerruksia tasaisella lattialla.",
+   "harder": "Nosta jalkoja korkeammalle tai pue selkään täytetty reppu."
+  },
+  "home.archer_pushups": {
+   "setup": [
+    "Aseta kädet noin kaksi kertaa hartioita leveämmälle.",
+    "Käännä sormia hieman ulospäin.",
+    "Aloita jalat leveällä ja tuo ne lähemmäs toisiaan, kun tasapainosi paranee."
+   ],
+   "steps": [
+    "Siirrä paino toisen käden päälle ja laskeudu koukistamalla sen kyynärpäätä.",
+    "Pidä toinen käsi suorana; se vain tukee.",
+    "Työnnä takaisin keskelle ja vaihda sitten puolta."
+   ],
+   "good": "Rinta käy lähellä työtä tekevää kättä, kun toinen käsi pysyy suorana.",
+   "safety": "Pidä työtä tekevän käden olkavarsi alle 80 asteen kulmassa vartaloon, jotta olkapää on suojassa.",
+   "easier": "Opettele ensin leveät punnerrukset tai aseta kädet penkille.",
+   "harder": "Tue vain suoran käden sormenpäillä."
+  },
+  "home.floor_press": {
+   "setup": [
+    "Makaa selälläsi polvet koukussa ja jalkapohjat lattiassa.",
+    "Tuo käsipainot rinnan viereen reisien avulla.",
+    "Vedä lapaluut taakse ja alas."
+   ],
+   "steps": [
+    "Punnerra käsipainot rinnan yläpuolelle.",
+    "Laske ne olkavarret noin 45 asteen kulmassa vartaloon.",
+    "Anna olkavarsien takaosan koskettaa kevyesti lattiaa, odota puoli sekuntia ja punnerra uudelleen."
+   ],
+   "good": "Alhaalla olkavarret koskettavat lattiaa ja ylhäällä kädet ovat suorina.",
+   "safety": "Älä iske kyynärpäitä lattiaan. Sarjan jälkeen tuo käsipainot rinnalle ja nouse kierähtämällä kyljellesi.",
+   "easier": "Käytä kevyempää painoa tai punnerra yhdellä kädellä kerrallaan.",
+   "harder": "Pysähdy alhaalla 2 sekunniksi."
+  },
+  "home.pike_pushups": {
+   "setup": [
+    "Kävele punnerrusasennosta jaloilla kohti käsiä ja nosta lantio niin ylös kuin pystyt.",
+    "Aseta kädet hieman hartioita leveämmälle.",
+    "Siirrä paino käsille. Koukista polvia hieman, jos jalkojen takaosa kiristää."
+   ],
+   "steps": [
+    "Koukista kyynärpäät ja laske pää kohtaan, joka on hieman käsien edessä.",
+    "Pysähdy, kun pää on lähellä lattiaa.",
+    "Työnnä lattiasta ja vie lantio takaisin ylös."
+   ],
+   "good": "Pää on muutaman sentin päässä lattiasta ja lantio pysyy koko ajan ylhäällä.",
+   "safety": "Älä laske painoa niskan varaan. Vältä pää alaspäin -asentoja, jos sinulla on glaukooma tai korkea verenpaine, joka ei ole hallinnassa.",
+   "easier": "Aseta kädet penkille tai siirrä jalkoja kauemmas.",
+   "harder": "Aseta jalat tuolille."
+  },
+  "home.wall_walk": {
+   "setup": [
+    "Makaa vatsallasi jalkapohjat seinää vasten.",
+    "Aseta kädet hartioiden viereen.",
+    "Jätä vapaata tilaa eteesi ja molemmille sivuille."
+   ],
+   "steps": [
+    "Punnerra itsesi punnerrusasentoon ja aseta sitten toinen jalka seinälle.",
+    "Ota pieniä askelia: jalat nousevat, kun kädet liikkuvat kohti seinää.",
+    "Pysähdy siihen, missä pystyt vielä pitämään selän suorana, ja tule alas samoin pienin askelin."
+   ],
+   "good": "Korkein kohta, johon pääset menettämättä hallintaa.",
+   "safety": "Tässä liikkeessä pää on alaspäin. Älä tee sitä, jos verenpaineesi ei ole hallinnassa tai sinulla on glaukooma, huimausta tai olkapääkipua.",
+   "easier": "Pysähdy, kun vartalosi on 45 asteen kulmassa.",
+   "harder": "Siirry lähemmäs, kunnes rinta on 5-10 cm:n päässä seinästä, ja pidä asento."
+  },
+  "home.dolphin_pushups": {
+   "setup": [
+    "Aseta kyynärvarret lattiaan, kyynärpäät hartioiden leveydelle.",
+    "Nosta lantio niin, että vartalosi muodostaa ylösalaisin olevan V:n.",
+    "Rentouta niska."
+   ],
+   "steps": [
+    "Siirrä vartaloa eteenpäin, kunnes hartiat ohittavat kyynärpäät.",
+    "Pysähdy, kun leuka on lähellä käsiä.",
+    "Paina kyynärvarret lattiaan ja vie lantio taakse ja ylös."
+   ],
+   "good": "Edessä hartiat ohittavat kyynärpäät, takana vartalo on pitkänä.",
+   "safety": "Jos olkapäihin sattuu, mene vähemmän eteen.",
+   "easier": "Tee lyhyitä liukuja eteen ja taakse kyynärvarsilankussa.",
+   "harder": "Siirrä jalkoja lähemmäs käsiä."
+  },
+  "home.side_lateral_raise": {
+   "setup": [
+    "Seiso ryhdikkäästi polvet hieman koukussa.",
+    "Pidä käsipainot reisien vieressä kyynärpäät hieman koukussa.",
+    "Jännitä vatsa ja pidä hartiat kaukana korvista."
+   ],
+   "steps": [
+    "Nosta kädet sivuille, mutta noin 30 astetta vartalon etupuolelle.",
+    "Johda liikettä kyynärpäillä; kädet ovat samalla korkeudella tai hieman alempana.",
+    "Pysähdy olkapäiden korkeudelle ja laske hitaasti."
+   ],
+   "good": "Ylhäällä kädet ovat suunnilleen vaakatasossa.",
+   "safety": "Älä käännä ylhäällä peukaloita kohti lattiaa. Jos sattuu, pysähdy alemmas.",
+   "easier": "Käytä yhtä kättä ja pidä toisella kiinni jostakin.",
+   "harder": "Pysähdy ylhäällä 1 sekunniksi."
+  },
+  "home.front_raise": {
+   "setup": [
+    "Seiso ryhdikkäästi jalat lantion leveydellä.",
+    "Pidä käsipainot reisien edessä.",
+    "Jännitä vatsa ja koukista kyynärpäitä hieman."
+   ],
+   "steps": [
+    "Nosta toinen käsi eteen kuin kurottaisit edessäsi olevaa seinää.",
+    "Pysähdy hetkeksi olkapäiden korkeudelle.",
+    "Laske hitaasti ja vaihda sitten kättä."
+   ],
+   "good": "Ylhäällä käsi on vaakatasossa.",
+   "safety": "Jos olkapäässä nipistää, käännä kämmen sisäänpäin ja pysähdy alemmas.",
+   "easier": "Koukista kyynärpäätä hieman enemmän tai käytä kevyempää painoa.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "home.superman": {
+   "setup": [
+    "Makaa vatsallasi kädet eteen ojennettuina, kämmenet vastakkain.",
+    "Pidä otsa lähellä lattiaa ja niska pitkänä.",
+    "Jännitä vatsaa kevyesti."
+   ],
+   "steps": [
+    "Nosta käsiä ja jalkoja muutama sentti yhtä aikaa.",
+    "Purista pakaroita ja pidä 1-3 sekuntia.",
+    "Laske hitaasti."
+   ],
+   "good": "Ylärinta ja reidet irtoavat hieman lattiasta. Korkeus ei ole tavoite.",
+   "safety": "Lopeta, jos selkäkipu pahenee. Älä makaa vatsallasi raskauden aikana.",
+   "easier": "Pidä kädet sivuilla tai nosta toinen käsi ja vastakkainen jalka.",
+   "harder": "Pidä kädet ensin sivuilla ja myöhemmin eteen ojennettuina."
+  },
+  "home.reverse_snow_angels": {
+   "setup": [
+    "Makaa vatsallasi otsa lähellä lattiaa.",
+    "Ojenna kädet eteen.",
+    "Vedä lapaluita kevyesti taakse ja alas."
+   ],
+   "steps": [
+    "Nosta kädet muutaman sentin irti lattiasta.",
+    "Pidä kädet suorina ja piirrä laaja kaari, kunnes kädet ovat lantion vieressä.",
+    "Palaa samaa reittiä koskettamatta lattiaa."
+   ],
+   "good": "Kädet ovat toisessa päässä pään edessä ja toisessa lantion vieressä.",
+   "safety": "Jos olkapää takertelee, tee kaaresta pienempi.",
+   "easier": "Lepuuta otsaa pyyhkeellä ja kosketa lattiaa jokaisen puolikaaren jälkeen.",
+   "harder": "Pidä kummassakin kädessä pientä vesipulloa."
+  },
+  "home.doorway_rows": {
+   "setup": [
+    "Tarkista, että ovenkarmi on tukeva ja kuiva.",
+    "Pidä karmin molemmista reunoista kiinni rinnan korkeudelta ja aseta jalat lähelle sitä.",
+    "Nojaa taakse, kunnes kädet ovat suorina ja vartalo on yhdessä linjassa."
+   ],
+   "steps": [
+    "Vedä ensin lapaluut yhteen.",
+    "Vedä kyynärpäät taakse ja tuo rinta karmin luo.",
+    "Pysähdy sekunniksi ja nojaa sitten hitaasti taakse, kunnes kädet ovat suorina."
+   ],
+   "good": "Rinta käy lähellä karmia; takana kädet ovat suorina.",
+   "safety": "Älä käytä irtonaista karmia, lasiovea tai liukasta lattiaa.",
+   "easier": "Seiso pystymmässä.",
+   "harder": "Siirrä jalkoja eteenpäin tai vedä yhdellä kädellä."
+  },
+  "home.inverted_rows": {
+   "setup": [
+    "Aseta tanko vyötärön korkeudelle ja tarkista, ettei se pääse liikkumaan.",
+    "Asetu sen alle makaamaan ja ota ote hieman hartioita leveämmältä.",
+    "Aseta kantapäät lattiaan, purista pakaroita ja suorista vartalo."
+   ],
+   "steps": [
+    "Aloita vetämällä lapaluut taakse.",
+    "Vedä rinnan alaosa tankoon, olkavarret noin 45 asteen kulmassa vartaloon.",
+    "Pysähdy hetkeksi ylhäällä ja laskeudu sitten, kunnes kädet ovat suorina."
+   ],
+   "good": "Rinta koskettaa tankoa tai käy hyvin lähellä sitä.",
+   "safety": "Jos käytät kotona pöytää, varmista, ettei se voi kaatua.",
+   "easier": "Aseta tanko korkeammalle tai koukista polvet.",
+   "harder": "Aseta jalat penkille."
+  },
+  "home.swimmers": {
+   "setup": [
+    "Makaa vatsallasi kädet eteen ojennettuina.",
+    "Vedä vatsaa kevyesti sisään.",
+    "Pidä otsa lähellä lattiaa."
+   ],
+   "steps": [
+    "Nosta rintaa muutama sentti.",
+    "Pyyhkäise kädet sivuille ja alas lantion viereen.",
+    "Koukista kyynärpäät, pidä kädet lähellä vartaloa ja kurota taas eteen."
+   ],
+   "good": "Edessä kädet ovat täysin ojennettuina ja takana ne ulottuvat lantioon.",
+   "safety": "Jos olkapäihin tai selkään sattuu, jätä rinta lattiaan.",
+   "easier": "Liikuta yhtä kättä kerrallaan.",
+   "harder": "Pidä kumpaakin ääriasentoa 2 sekuntia."
+  },
+  "home.bodyweight_squat": {
+   "setup": [
+    "Aseta jalat noin hartioiden leveydelle, varpaat hieman ulospäin.",
+    "Ojenna kädet eteesi tasapainon vuoksi.",
+    "Jännitä vatsa ja katso eteenpäin."
+   ],
+   "steps": [
+    "Koukista lonkat ja polvet yhtä aikaa ja istu alas jalkojen väliin. Polvet liikkuvat varpaiden suuntaan.",
+    "Laskeudu niin alas kuin kantapäät pysyvät lattiassa ja selkä suorana.",
+    "Työnnä lattiasta koko jalkapohjalla. Rinta ja lantio nousevat yhtä aikaa."
+   ],
+   "good": "Reidet ovat lähes vaakatasossa tai niin alhaalla kuin pääset nostamatta kantapäitä tai pyöristämättä alaselkää.",
+   "safety": "Jos polviin sattuu, mene vähemmän syvälle ja liiku hitaammin.",
+   "easier": "Istu tuolille ja nouse taas ylös.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "home.wall_sit": {
+   "setup": [
+    "Nojaa selkä seinään, jalat noin puoli metriä sen edessä.",
+    "Aseta jalat lantion leveydelle.",
+    "Pidä selkä ja pää seinää vasten."
+   ],
+   "steps": [
+    "Liu'u alas seinää pitkin.",
+    "Pysähdy, kun polvet ovat noin 90 asteen kulmassa, suoraan nilkkojen yläpuolella.",
+    "Pidä kantapäät lattiassa ja kädet irti reisistä ja pysy asennossa."
+   ],
+   "good": "Reidet ovat vaakatasossa. Aloita 20-30 sekunnista.",
+   "safety": "Hengityksen pidättäminen nostaa verenpainetta, joten jatka hengittämistä. Jos polviin sattuu, pysy ylempänä.",
+   "easier": "Pidä ylempää asentoa, polvet 110-120 asteen kulmassa.",
+   "harder": "Pidä pidempään tai laita paino reisien päälle."
+  },
+  "home.jump_squats": {
+   "setup": [
+    "Seiso jalat lantion ja hartioiden leveyden välillä.",
+    "Käytä kenkiä ja lattiaa, joka ei ole liukas.",
+    "Pidä rinta ylhäällä ja vatsa tiukkana."
+   ],
+   "steps": [
+    "Työnnä lantio taakse ja laskeudu puolikyykkyyn tai hieman syvemmälle.",
+    "Hyppää suoristamalla lonkat, polvet ja nilkat yhtä aikaa.",
+    "Laskeudu pehmeästi jalkapohjan keskiosalle, koukista polvet ja työnnä lantio taakse iskun vaimentamiseksi."
+   ],
+   "good": "Jokainen alastulo on hiljainen ja tasapainoinen, ja molemmat jalat osuvat lattiaan yhtä aikaa.",
+   "safety": "Lopeta sarja, kun alastulot huononevat. Jos sinulla on polvi- tai nilkkakipua tai olet raskaana, kyykkää ilman hyppyä.",
+   "easier": "Nouse nopeasti hyppäämättä.",
+   "harder": "Hyppää korkeammalle, mutta vain niin kauan kuin alastulot pysyvät puhtaina."
+  },
+  "home.curtsy_lunges": {
+   "setup": [
+    "Seiso jalat lantion leveydellä.",
+    "Pidä rinta ylhäällä ja lantio eteenpäin.",
+    "Pidä tarvittaessa kevyesti kiinni jostakin."
+   ],
+   "steps": [
+    "Astu toisella jalalla taakse ja hieman ristiin taaksesi kääntämättä lantiota.",
+    "Pidä suurin osa painosta etujalalla ja laskeudu suoraan alas.",
+    "Palaa työntämällä etujalan kantapäällä."
+   ],
+   "good": "Etureisi on lähes vaakatasossa ja takapolvi lähellä lattiaa.",
+   "safety": "Jos polveen tai lonkkaan sattuu, tavallinen askelkyykky taakse on parempi valinta.",
+   "easier": "Vie jalkaa vähemmän ristiin ja laskeudu vähemmän.",
+   "harder": "Pidä käsissä käsipainoja."
+  },
+  "home.side_lunges": {
+   "setup": [
+    "Seiso jalat lantion leveydellä, varpaat eteenpäin.",
+    "Pidä rinta ylhäällä.",
+    "Jätä sivuille runsaasti tilaa."
+   ],
+   "steps": [
+    "Ota leveä askel toiselle sivulle.",
+    "Työnnä lantio taakse ja koukista sen puolen polvi, kun toinen jalka pysyy suorana.",
+    "Ponnista jalalla, jolla astuit, ja palaa keskelle."
+   ],
+   "good": "Työtä tekevän jalan sääri on lähes pystysuorassa ja molemmat kantapäät ovat lattiassa.",
+   "safety": "Jos sisäreisi kiristää, ota lyhyempi askel.",
+   "easier": "Laskeudu vähemmän tai pidä kiinni tuesta.",
+   "harder": "Pidä painoa rinnan edessä."
+  },
+  "home.glute_bridges": {
+   "setup": [
+    "Makaa selälläsi polvet koukussa.",
+    "Aseta jalat lantion leveydelle, kantapäät lähelle pakaroita.",
+    "Jännitä vatsaa kevyesti ja tuo alaselkä lähelle lattiaa."
+   ],
+   "steps": [
+    "Työnnä kantapäillä ja nosta lantio.",
+    "Pysähdy, kun hartiat, lantio ja polvet ovat samassa linjassa.",
+    "Purista pakaroita 1-2 sekuntia ja laske hitaasti."
+   ],
+   "good": "Hartiat, lantio ja polvet ovat samassa linjassa. Korkeammalle meneminen vain kuormittaa alaselkää.",
+   "safety": "Jos takareidet kramppaavat, siirrä kantapäitä hieman lähemmäs pakaroita.",
+   "easier": "Lyhennä liikettä.",
+   "harder": "Käytä yhtä jalkaa tai aseta paino lantion päälle."
+  },
+  "home.triceps_dips": {
+   "setup": [
+    "Istu tukevan penkin reunalla, joka ei voi luistaa, kädet lantion vieressä.",
+    "Koukista polvet, aseta jalkapohjat lattiaan ja siirrä lantio aivan penkin eteen.",
+    "Pidä hartiat kaukana korvista."
+   ],
+   "steps": [
+    "Koukista kyynärpäitä taaksepäin ja laske selkä lähellä penkkiä.",
+    "Pysähdy enintään 90 asteen kyynärkulmaan, ennen kuin olkapäissä tuntuu venytystä.",
+    "Paina käsillä alas ja suorista kädet."
+   ],
+   "good": "Kyynärpäät koukistuvat enintään 90 asteeseen. Venytyksen tunne olkapäässä on raja.",
+   "safety": "Tämä liike vie olkapään liikeradan ääriasentoon. Älä tee sitä, jos sinulla on olkapääkipua tai olkapääsi on joskus mennyt sijoiltaan; timanttipunnerrukset ovat turvallisempi valinta.",
+   "easier": "Tee timanttipunnerruksia polvillaan.",
+   "harder": "Älä mene syvemmälle. Siirry timanttipunnerruksiin tai dippeihin nojapuilla."
+  },
+  "home.chair_pushups": {
+   "setup": [
+    "Työnnä tuoli seinää vasten, jotta se ei voi luistaa.",
+    "Aseta kädet istuimen reunalle hartioiden leveydelle.",
+    "Astu jaloilla taakse ja suorista vartalo."
+   ],
+   "steps": [
+    "Laskeudu kyynärpäät lähellä vartaloa.",
+    "Pysähdy, kun rinta on lähellä tuolia.",
+    "Työnnä ylös ja suorista kädet."
+   ],
+   "good": "Rinta on hyvin lähellä istuinta.",
+   "safety": "Älä käytä tuolia, jossa on pyörät, joka taittuu kokoon tai joka on hyvin kevyt.",
+   "easier": "Käytä korkeampaa pintaa, kuten keittiötasoa tai seinää.",
+   "harder": "Käytä matalampaa pintaa tai lattiaa."
+  },
+  "home.bicep_curls": {
+   "setup": [
+    "Seiso ryhdikkäästi ja pidä käsipainot sivuillasi.",
+    "Pidä kyynärpäät vartalon vieressä.",
+    "Pidä ranteet suorina ja vatsa tiukkana."
+   ],
+   "steps": [
+    "Pidä kyynärpäät paikallaan ja käännä käsipainot ylös niin, että kämmenet kiertyvät ylöspäin.",
+    "Purista hetki, kun kyynärvarret ovat lähes pystysuorassa.",
+    "Laske hitaasti, kunnes kädet ovat suorina."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä käsipainot ovat olkapäiden edessä.",
+   "safety": "Jos ranteisiin sattuu, pidä kämmenet vastakkain.",
+   "easier": "Tee liike istuen tai yhdellä kädellä kerrallaan.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "home.hammer_curls": {
+   "setup": [
+    "Seiso ryhdikkäästi kämmenet vartaloon päin.",
+    "Pidä kyynärpäät vartalon vieressä.",
+    "Pidä hartiat alhaalla ja takana."
+   ],
+   "steps": [
+    "Nosta käsipainot olkapäiden eteen kääntämättä kämmeniä.",
+    "Pysähdy hetkeksi.",
+    "Laske hitaasti, kunnes kädet ovat suorina."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä käsipainot ovat olkapäiden edessä.",
+   "easier": "Käytä yhtä kättä kerrallaan.",
+   "harder": "Pysähdy ylhäällä 1 sekunniksi."
+  },
+  "home.bicycle_crunches": {
+   "setup": [
+    "Makaa selälläsi ja paina alaselkä lattiaan.",
+    "Nosta polvet 90 asteen kulmaan.",
+    "Aseta sormenpäät pään viereen vetämättä siitä."
+   ],
+   "steps": [
+    "Tuo toinen polvi kohti rintaa, kun toinen jalka suoristuu.",
+    "Kierrä ylävartaloa ja tuo vastakkainen olkapää kohti polvea.",
+    "Pysähdy 1 sekunniksi ja vaihda puolta hitaasti."
+   ],
+   "good": "Lapaluu irtoaa lattiasta ja toinen jalka on suorana.",
+   "safety": "Jos alaselkä nousee lattiasta, suorista jalka ylemmäs.",
+   "easier": "Kosketa toistojen välissä lattiaa varpailla.",
+   "harder": "Suorista jalka lähemmäs lattiaa."
+  },
+  "home.leg_raises": {
+   "setup": [
+    "Makaa selälläsi kädet sivuilla.",
+    "Paina alaselkä lattiaan.",
+    "Pidä jalat yhdessä ja koukista polvia hieman."
+   ],
+   "steps": [
+    "Nosta jalat, kunnes ne osoittavat suoraan ylös.",
+    "Laske ne hitaasti niin, että alaselkä pysyy lattiassa.",
+    "Pysähdy ennen kuin alaselkä alkaa nousta ja nosta jalat sitten uudelleen."
+   ],
+   "good": "Alin kohta on juuri ennen kuin alaselkä nousee. Jalkojen ei tarvitse koskettaa lattiaa.",
+   "safety": "Jos selkään sattuu, tee liike polvet koukussa.",
+   "easier": "Koukista polvet 90 asteeseen tai käytä yhtä jalkaa kerrallaan.",
+   "harder": "Laske alemmas ja pysähdy alhaalla 1 sekunniksi."
+  },
+  "home.flutter_kicks": {
+   "setup": [
+    "Makaa selälläsi ja paina alaselkä lattiaan.",
+    "Aseta kädet sivuille.",
+    "Nosta molemmat jalat 15-30 cm irti lattiasta."
+   ],
+   "steps": [
+    "Pidä jalat suorina ja tee pieniä potkuja, yksi jalka kerrallaan.",
+    "Pidä alaselkä lattiassa jokaisen potkun aikana.",
+    "Kun se alkaa nousta, nosta jalkoja ylemmäs tai lopeta sarja."
+   ],
+   "good": "Tee aikaa tai tietty määrä potkuja. Sarja päättyy, kun alaselkä nousee.",
+   "safety": "Jos selkään sattuu, pidä jalat ylempänä.",
+   "easier": "Koukista polvia tai nosta jalat 45 asteeseen.",
+   "harder": "Pidä jalat lähempänä lattiaa."
+  },
+  "home.mountain_climbers": {
+   "setup": [
+    "Asetu punnerrusasentoon hartiat ranteiden yläpuolella.",
+    "Jännitä vatsa ja pidä lantio hartioiden tasolla.",
+    "Työnnä lattiaa poispäin käsillä."
+   ],
+   "steps": [
+    "Vedä toinen polvi kohti rintaa.",
+    "Vaihda jalkaa ja vedä toinen polvi sisään.",
+    "Nopeuta vain niin kauan kuin lantio pysyy paikallaan."
+   ],
+   "good": "Polvi tulee rinnan alle ja lantio pysyy samalla korkeudella.",
+   "safety": "Jos ranteisiin sattuu, aseta kädet penkille.",
+   "easier": "Astu hitaasti tai aseta kädet korokkeelle.",
+   "harder": "Vedä polvea kohti vastakkaista kyynärpäätä."
+  },
+  "home.plank_jacks": {
+   "setup": [
+    "Asetu punnerrusasentoon tai kyynärvarsilankkuun.",
+    "Pidä hartiat käsien tai kyynärpäiden yläpuolella.",
+    "Tuo jalat yhteen ja jännitä vatsa ja pakarat."
+   ],
+   "steps": [
+    "Hyppää jalat erilleen, hieman hartioita leveämmälle.",
+    "Hyppää ne pehmeästi takaisin yhteen.",
+    "Pidä lantio ja hartiat paikallaan."
+   ],
+   "good": "Jalat avautuvat ja sulkeutuvat, kun lantio pysyy paikallaan.",
+   "safety": "Vältät hyppyjen iskun, kun astut jalat ulos yksi kerrallaan.",
+   "easier": "Astu ulos ja sisään hyppäämisen sijaan.",
+   "harder": "Tee liike kyynärvarsilankussa."
+  },
+  "gym.bench_press": {
+   "setup": [
+    "Makaa penkillä silmät tangon alla ja jalat tukevasti lattiassa.",
+    "Ota tangosta kiinni hieman hartioita leveämmältä, peukalot tangon ympärillä. Alhaalla kyynärvarsien pitäisi olla pystysuorassa.",
+    "Vedä lapaluut taakse ja alas ja pidä lantio penkissä."
+   ],
+   "steps": [
+    "Nosta tanko telineestä ja pidä se hartioiden yläpuolella.",
+    "Laske se rinnan alaosaan, olkavarret noin 45-70 asteen kulmassa vartaloon.",
+    "Kosketa rintaa kevyesti ja punnerra ylös ja hieman taakse pomputtamatta."
+   ],
+   "good": "Tanko koskettaa rintaa kevyesti ja kädet ovat ylhäällä suorina.",
+   "safety": "Aseta turvatangot rinnan korkeudelle tai treenaa parin kanssa. Jos olkapäihin sattuu, käytä kapeampaa otetta.",
+   "easier": "Käytä käsipainoja tai rintaprässilaitetta.",
+   "harder": "Pysähdy rinnalla 1 sekunniksi."
+  },
+  "gym.dumbbell_bench_press": {
+   "setup": [
+    "Istu tasaisen penkin päässä käsipainot polvien päällä.",
+    "Kallistu taakse ja auta käsipainot ylös polvilla.",
+    "Vedä lapaluut taakse ja alas ja pidä lantio penkissä."
+   ],
+   "steps": [
+    "Punnerra käsipainot rinnan yläpuolelle.",
+    "Laske ne rinnan viereen, olkavarret noin 45 asteen kulmassa vartaloon ja kyynärvarret pystysuorassa.",
+    "Pysähdy, kun rinnassa tuntuu venytys, ja punnerra sitten."
+   ],
+   "good": "Alhaalla käsipainot ovat rinnan tasolla ja ylhäällä kädet ovat suorina.",
+   "safety": "Sarjan jälkeen tuo käsipainot polville ja nouse istumaan. Älä pudota niitä sivuille.",
+   "easier": "Käytä kevyempää painoa tai yhtä kättä kerrallaan.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.incline_bench_press": {
+   "setup": [
+    "Säädä penkki 30-45 asteeseen.",
+    "Ota tangosta kiinni hieman hartioita leveämmältä ja paina lapaluut penkkiin.",
+    "Pidä jalat lattiassa ja lantio penkissä."
+   ],
+   "steps": [
+    "Vie tanko ylärinnan yläpuolelle.",
+    "Laske se juuri solisluiden alapuolelle, kyynärvarret pystysuorassa.",
+    "Punnerra se ylös samaa rataa."
+   ],
+   "good": "Tanko koskettaa ylärintaa tai käy hyvin lähellä.",
+   "safety": "Käytä turvatankoja tai treenaa parin kanssa.",
+   "easier": "Käytä käsipainoja tai loivempaa penkkiä.",
+   "harder": "Pysähdy alhaalla 1 sekunniksi."
+  },
+  "gym.incline_dumbbell_bench_press": {
+   "setup": [
+    "Säädä penkki 30-45 asteeseen.",
+    "Pidä käsipainot polvien päällä ja auta ne ylös polvilla, kun nojaat taakse.",
+    "Vedä lapaluut taakse ja alas."
+   ],
+   "steps": [
+    "Punnerra käsipainot ylärinnan yläpuolelle.",
+    "Laske ne rinnan viereen, olkavarret noin 45 asteen kulmassa vartaloon ja kyynärvarret pystysuorassa.",
+    "Pysähdy, kun rinnassa tuntuu venytys, ja punnerra sitten."
+   ],
+   "good": "Käsipainot ovat ylärinnan tasolla ja tunnet siellä venytyksen.",
+   "safety": "Sarjan jälkeen tuo käsipainot polville ja nouse istumaan. Älä pudota niitä sivuille.",
+   "easier": "Käytä kevyempää painoa tai yhtä kättä kerrallaan.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.decline_bench_press": {
+   "setup": [
+    "Lukitse jalat tukevasti pehmusteiden alle.",
+    "Ota tangosta kiinni hieman hartioita leveämmältä ja vedä lapaluut taakse.",
+    "Ota tanko telineestä parin avulla."
+   ],
+   "steps": [
+    "Laske tanko hallitusti rinnan alaosaan.",
+    "Pysähdy, kun se koskettaa kevyesti rintaa.",
+    "Punnerra se ylös, kunnes se on hartioiden yläpuolella."
+   ],
+   "good": "Tanko koskettaa rinnan alaosaa.",
+   "safety": "Jos tanko karkaa otteesta, se vierii kohti kaulaa, joten älä koskaan tee tätä ilman paria. Vältä pää alaspäin -asentoja, jos sinulla on korkea verenpaine tai glaukooma.",
+   "easier": "Käytä käsipainoja tai rintaprässilaitetta.",
+   "harder": "Laske tanko 3-4 sekunnissa."
+  },
+  "gym.dumbbell_fly": {
+   "setup": [
+    "Makaa selälläsi, jalat lattiassa ja lapaluut penkkiin painettuina.",
+    "Pidä kevyitä käsipainoja rinnan yläpuolella, kämmenet vastakkain.",
+    "Koukista kyynärpäitä hieman ja säilytä kulma."
+   ],
+   "steps": [
+    "Avaa kädet sivuille laajassa kaaressa.",
+    "Pysähdy, kun kädet ovat rinnan tasolla.",
+    "Tuo ne takaisin samaa kaarta kuin halaisit puuta."
+   ],
+   "good": "Alhaalla kädet ovat rinnan tai hartioiden tasolla. Älä mene alemmas.",
+   "safety": "Älä koskaan käytä tässä raskaita painoja. Jos olkapäässä tuntuu terävä venytys, lyhennä liikettä.",
+   "easier": "Käytä pec deck -laitetta tai taljoja.",
+   "harder": "Pysähdy alhaalla 1 sekunniksi."
+  },
+  "gym.cable_chest_fly": {
+   "setup": [
+    "Aseta taljat olkapäiden korkeudelle tai hieman ylemmäs.",
+    "Astu askel eteen, toinen jalka edessä, ja nojaa hieman eteenpäin.",
+    "Pidä rinta ylhäällä ja kyynärpäät hieman koukussa."
+   ],
+   "steps": [
+    "Tuo kädet yhteen eteesi laajassa kaaressa.",
+    "Purista rintaa 1 sekunti.",
+    "Avaa hitaasti, kunnes kädet ovat hartioiden tasolla."
+   ],
+   "good": "Edessä kädet kohtaavat; takana käsivarret ovat hartioiden tasolla.",
+   "safety": "Jos taljat vetävät sinua taaksepäin, paino on liian raskas.",
+   "easier": "Käytä kevyempää painoa tai istu.",
+   "harder": "Pidä edessä 2 sekuntia."
+  },
+  "gym.cable_crossover": {
+   "setup": [
+    "Aseta taljat ylös, kun treenaat alarintaa, olkapäiden korkeudelle keskirintaa varten tai alas ylärintaa varten.",
+    "Seiso keskellä, astu askel eteen ja nojaa lonkista hieman eteenpäin.",
+    "Pidä hartiat alhaalla ja kyynärpäät hieman koukussa."
+   ],
+   "steps": [
+    "Tuo kädet yhteen vartalon eteen.",
+    "Jos se tuntuu hyvältä, vie ranteet hieman ristiin ja purista rintaa.",
+    "Avaa hitaasti, kunnes käsivarret ovat vartalon tasolla."
+   ],
+   "good": "Kädet kohtaavat tai menevät hieman ristiin edessä.",
+   "safety": "Jos olkapään etuosaan sattuu, älä vie käsiä ristiin.",
+   "easier": "Käytä yhtä kättä kerrallaan.",
+   "harder": "Pidä käsiä ristissä 2 sekuntia."
+  },
+  "gym.chest_press_machine": {
+   "setup": [
+    "Säädä istuin niin, että kahvat ovat rinnan keskikohdan tasolla.",
+    "Paina selkä ja lapaluut pehmustetta vasten ja aseta jalat lattiaan.",
+    "Pidä ranteet kyynärvarsien linjassa."
+   ],
+   "steps": [
+    "Työnnä kahvoja eteenpäin.",
+    "Pysähdy hetkeksi, kun kädet ovat suorina, lukitsematta kyynärpäitä nykäisemällä.",
+    "Palaa hitaasti, kunnes rinnassa tuntuu venytys. Älä anna painojen paukahtaa."
+   ],
+   "good": "Takana kahvat ovat lähellä rintaa; edessä kädet ovat suorina.",
+   "safety": "Jos kahvat lähtevät kaukaa rinnan takaa, siirrä aloitusasentoa eteenpäin.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Työnnä yhdellä kädellä tai palaa 4 sekunnissa."
+  },
+  "gym.pec_deck_machine": {
+   "setup": [
+    "Säädä istuin niin, että kädet ovat rinnan ja olkapäiden korkeuden välissä.",
+    "Paina selkä pehmustetta vasten.",
+    "Koukista kyynärpäitä hieman ja säilytä kulma."
+   ],
+   "steps": [
+    "Tuo laitteen varret yhteen eteesi.",
+    "Purista rintaa 1 sekunti.",
+    "Avaa hitaasti, kunnes rinnassa tuntuu miellyttävä venytys."
+   ],
+   "good": "Kahvat kohtaavat edessä; takana kädet menevät vain hieman vartalon ohi.",
+   "safety": "Valitse aloitusasento, joka ei pakota olkapäitä taakse.",
+   "easier": "Avaa vähemmän.",
+   "harder": "Pidä edessä 2 sekuntia."
+  },
+  "gym.deadlift": {
+   "setup": [
+    "Seiso jalat lantion leveydellä, tanko jalkaterien keskikohdan yläpuolella.",
+    "Taivuta lonkista ja ota tangosta kiinni aivan jalkojen ulkopuolelta.",
+    "Kosketa tankoa säärillä, nosta rinta ja suorista selkä. Hartiat ovat hieman tangon edessä."
+   ],
+   "steps": [
+    "Hengitä syvään, jännitä vatsa ja kiristä kädet tankoa vasten.",
+    "Työnnä lattiaa poispäin jaloilla. Rinta ja lantio nousevat yhtä aikaa ja tanko pysyy lähellä jalkoja.",
+    "Nouse lopuksi täysin suoraksi, työnnä sitten lantio taakse ja laske tanko samaa reittiä."
+   ],
+   "good": "Ylhäällä seisot ryhdikkäästi lonkat ja polvet suorina, taaksepäin nojaamatta.",
+   "safety": "Lopeta sarja, jos selkä alkaa pyöristyä. Jos sinulla on välilevyn pullistuma tai selkäkipua, käy ensin ammattilaisen luona. Ote, jossa toinen kämmen on ylöspäin ja toinen alaspäin, voi rasittaa ylöspäin olevan käden hauisjännettä.",
+   "easier": "Aseta tanko korokkeille tai käytä trap baria.",
+   "harder": "Lisää painoa pienin askelin."
+  },
+  "gym.pull_up": {
+   "setup": [
+    "Ota tangosta kiinni hieman hartioita leveämmältä, kämmenet poispäin itsestäsi.",
+    "Roiku kädet suorina ja jännitä vatsa.",
+    "Vedä ensin hartiat alas, poispäin korvista."
+   ],
+   "steps": [
+    "Nosta itseäsi vetämällä kyynärpäitä alas kohti kylkiluita.",
+    "Pysähdy hetkeksi, kun leuka on tangon tasolla.",
+    "Laskeudu 2-3 sekuntia, kunnes kädet ovat suorina."
+   ],
+   "good": "Ylhäällä leuka on tangon tasolla ja alhaalla kädet ovat suorina.",
+   "safety": "Älä hyppää alas tangolta; käytä koroketta.",
+   "easier": "Käytä vastuskuminauhaa, avustavaa laitetta tai tee vain hidas laskuvaihe.",
+   "harder": "Ripusta paino vyötärölle."
+  },
+  "gym.assisted_pull_up": {
+   "setup": [
+    "Valitse laitteesta avustus. Enemmän painoa pakassa tarkoittaa enemmän apua.",
+    "Ota kahvoista kiinni hieman hartioita leveämmältä ja aseta polvet pehmusteelle yksi kerrallaan.",
+    "Roiku kädet suorina ja jännitä vatsa."
+   ],
+   "steps": [
+    "Nosta itseäsi vetämällä kyynärpäitä alas kohti kylkiluita.",
+    "Pysähdy hetkeksi, kun leuka on tangon tasolla.",
+    "Laskeudu 2-3 sekuntia, kunnes kädet ovat suorina."
+   ],
+   "good": "Ylhäällä leuka on tangon tasolla ja alhaalla kädet ovat suorina.",
+   "safety": "Nosta polvet pois yksi kerrallaan ja pidä kiinni, kunnes jalka on askelmalla. Pehmuste ponnahtaa ylös.",
+   "easier": "Säädä enemmän apua tai käytä paksumpaa vastuskuminauhaa.",
+   "harder": "Vähennä apua hieman viikon tai kahden välein."
+  },
+  "gym.lat_pulldown": {
+   "setup": [
+    "Säädä pehmuste niin, että se pitää reidet tukevasti paikallaan.",
+    "Ota tangosta kiinni hieman hartioita leveämmältä.",
+    "Pidä rinta ylhäällä ja nojaa taakse enintään 20-30 astetta."
+   ],
+   "steps": [
+    "Vedä ensin hartiat alas.",
+    "Vedä kyynärpäitä alas ja kohti vartaloa ja tuo tanko ylärinnalle.",
+    "Pysähdy, kun kyynärpäät alkavat liikkua taakse eivätkä enää alas, ja anna tangon nousta hitaasti."
+   ],
+   "good": "Tanko käy lähellä ylärintaa ja kädet ovat ylhäällä suorina.",
+   "safety": "Älä vedä tankoa niskan taakse. Siitä ei ole todistettua hyötyä, ja se rasittaa olkapäitä ja niskaa.",
+   "easier": "Käytä kapeampaa otetta tai otetta, jossa kämmenet ovat vastakkain.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.bent_over_row": {
+   "setup": [
+    "Ota tangosta kiinni hieman hartioita leveämmältä.",
+    "Koukista polvia hieman ja työnnä lantio taakse, kunnes ylävartalo on 45 asteen ja lähes vaakatason välissä.",
+    "Pidä selkä suorana ja anna käsien roikkua."
+   ],
+   "steps": [
+    "Vedä kyynärpäät taakse ja tuo tanko kohti napaa.",
+    "Purista lapaluita yhteen 1 sekunti.",
+    "Laske tanko hitaasti muuttamatta ylävartalon kulmaa."
+   ],
+   "good": "Tanko käy lähellä napaa ja alhaalla kädet ovat suorina.",
+   "safety": "Kun alaselkä väsyy, ylävartalo alkaa nousta. Lopeta sarja siihen.",
+   "easier": "Tee soutu rintatuella tai yhden käden soutu käsipainolla.",
+   "harder": "Aloita jokainen toisto tanko lattiassa."
+  },
+  "gym.wide_grip_row": {
+   "setup": [
+    "Ota leveästä tangosta kiinni hieman hartioita leveämmältä.",
+    "Istu ryhdikkäästi polvet hieman koukussa.",
+    "Nosta rinta ja vedä hartiat alas."
+   ],
+   "steps": [
+    "Vedä kyynärpäitä ulos ja taakse ja tuo tanko rinnan alaosaan.",
+    "Purista lapaluita yhteen 1 sekunti.",
+    "Päästä hitaasti takaisin, kunnes kädet ovat suorina, selkää pyöristämättä."
+   ],
+   "good": "Kyynärpäät ovat vartalon tasolla tai hieman sen takana.",
+   "easier": "Käytä laitetta, jossa on rintatuki.",
+   "harder": "Pidä takana 2 sekuntia."
+  },
+  "gym.seated_cable_row": {
+   "setup": [
+    "Aseta jalat alustalle ja koukista polvia hieman.",
+    "Ota kahva ja istu ryhdikkäästi.",
+    "Nosta rinta ja jännitä vatsa."
+   ],
+   "steps": [
+    "Vedä ensin lapaluut taakse.",
+    "Vedä kahva napaan kyynärpäät lähellä vartaloa.",
+    "Purista 1 sekunti ja päästä hitaasti takaisin, kunnes kädet ovat suorina."
+   ],
+   "good": "Kyynärpäät ovat hieman vartalon takana; edessä kädet ovat suorina.",
+   "safety": "Älä pyöristä selkää, kun otat painon tai lasket sen.",
+   "easier": "Tee soutu rintatuella.",
+   "harder": "Palaa 4 sekunnissa."
+  },
+  "gym.t_bar_row": {
+   "setup": [
+    "Säädä pehmuste niin, että sen yläreuna on ylärinnan kohdalla.",
+    "Aseta jalat tukevasti ja nojaa rinta pehmusteeseen.",
+    "Suorista kädet ja ota kahvoista kiinni."
+   ],
+   "steps": [
+    "Vedä kyynärpäät taakse ja tuo paino kohti vartaloa.",
+    "Purista lapaluita yhteen 1 sekunti.",
+    "Laske hitaasti, kunnes kädet ovat suorina."
+   ],
+   "good": "Ylhäällä kyynärpäät ohittavat vartalon ja alhaalla kädet ovat suorina.",
+   "safety": "Jos rintatukea ei ole, pidä selkä suorana ja lopeta, kun se väsyy.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Pidä ylhäällä 2 sekuntia."
+  },
+  "gym.single_arm_dumbbell_row": {
+   "setup": [
+    "Aseta toinen käsi penkille olkapään alle ja toinen polvi lonkan alle.",
+    "Suorista selkä ja pidä niska pitkänä.",
+    "Ota käsipaino toiseen käteen ja suorista käsi."
+   ],
+   "steps": [
+    "Vedä kyynärpäätä taakse kohti lantiota.",
+    "Pysähdy hetkeksi korkeimpaan kohtaan, johon pääset kiertämättä vartaloa.",
+    "Laske hitaasti, kunnes käsi on suorana, päästämättä olkapäätä putoamaan."
+   ],
+   "good": "Ylhäällä kyynärpää ohittaa vartalon ja alhaalla käsi on suorana.",
+   "safety": "Älä nosta käsipainoa lattiasta selkä pyöreänä; koukista polvia.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Pidä venytystä alhaalla 1 sekunti."
+  },
+  "gym.straight_arm_pulldown": {
+   "setup": [
+    "Aseta talja ylös ja kiinnitä suora tanko tai köysi.",
+    "Astu yksi tai kaksi askelta taakse, nojaa lonkista eteenpäin ja koukista polvia hieman.",
+    "Ojenna kädet kyynärpäät hieman koukussa ja säilytä kulma."
+   ],
+   "steps": [
+    "Tuo tanko laajassa kaaressa alas reisille.",
+    "Purista selän sivujen lihaksia 1 sekunti.",
+    "Anna sen nousta hitaasti, kunnes kädet ovat pään tasolla."
+   ],
+   "good": "Alhaalla kädet ovat reisillä ja ylhäällä korvien tasolla.",
+   "easier": "Seiso pystymmässä ja tee lyhyempi liike.",
+   "harder": "Pidä venytystä ylhäällä 1 sekunti."
+  },
+  "gym.overhead_press": {
+   "setup": [
+    "Aseta tanko telineeseen ylärinnan korkeudelle ja ota ote hieman hartioita leveämmältä.",
+    "Lepuuta tankoa ylärinnalla kyynärpäät hieman sen edessä.",
+    "Jännitä pakarat ja vatsa."
+   ],
+   "steps": [
+    "Vie päätä hieman taakse ja punnerra tanko suoraan ylös läheltä kasvoja.",
+    "Kun tanko on ohittanut otsan, tuo pää käsien väliin.",
+    "Pysähdy hetkeksi ylhäällä ja laske tanko samaa reittiä ylärinnalle."
+   ],
+   "good": "Ylhäällä tanko, hartiat, lantio ja jalkaterien keskikohta ovat samassa linjassa.",
+   "safety": "Jos et pysty nostamaan käsiä pään yläpuolelle notkistamatta selkää, aloita istuen tai käsipainoilla.",
+   "easier": "Tee pystypunnerrus istuen käsipainoilla.",
+   "harder": "Pysähdy alhaalla 1 sekunniksi."
+  },
+  "gym.dumbbell_shoulder_press": {
+   "setup": [
+    "Säädä penkki 75-85 asteeseen.",
+    "Paina lantio ja selkä pehmustetta vasten ja aseta jalat lattiaan.",
+    "Tuo käsipainot olkapäiden korkeudelle, kyynärpäät hieman vartalon edessä."
+   ],
+   "steps": [
+    "Punnerra käsipainot ylös ja hieman sisäänpäin.",
+    "Pysähdy hetkeksi, kun kädet ovat suorina, kolauttamatta käsipainoja yhteen.",
+    "Laske hitaasti, kunnes käsipainot ovat korvien ja olkapäiden korkeuden välissä."
+   ],
+   "good": "Alhaalla käsipainot ovat korvien ja olkapäiden korkeuden välissä ja ylhäällä kädet ovat suorina.",
+   "safety": "Auta käsipainot aloitusasentoon polvilla.",
+   "easier": "Käytä yhtä kättä kerrallaan tai laitetta.",
+   "harder": "Pysähdy alhaalla 1 sekunniksi."
+  },
+  "gym.rear_delt_fly": {
+   "setup": [
+    "Taivuta lonkista eteenpäin, kunnes ylävartalo on lähes vaakatasossa, tai nojaa rinta vinopenkkiin.",
+    "Pidä kevyitä käsipainoja kämmenet vastakkain.",
+    "Koukista kyynärpäitä hieman ja säilytä kulma."
+   ],
+   "steps": [
+    "Avaa kädet sivuille olkapäiden tasolla.",
+    "Pidä kädet korvien linjassa; älä vedä kohti lantiota.",
+    "Pysähdy hetkeksi ja laske hitaasti."
+   ],
+   "good": "Käsivarret ovat vartalon tasolla.",
+   "safety": "Jos alaselkä väsyy, käytä penkkiversiota.",
+   "easier": "Nojaa rinta penkkiin, joka on säädetty 45 asteeseen.",
+   "harder": "Pidä ylhäällä 2 sekuntia."
+  },
+  "gym.arnold_press": {
+   "setup": [
+    "Istu penkillä, jossa on pysty selkänoja.",
+    "Pidä käsipainot leuan korkeudella kämmenet itseesi päin.",
+    "Jännitä vatsa ja paina selkä pehmustetta vasten."
+   ],
+   "steps": [
+    "Avaa kyynärpäät sivuille ja käännä kämmenet eteenpäin.",
+    "Punnerra ylös, kun käännös on valmistumassa.",
+    "Laske samaa reittiä ja käännä samalla takaisin."
+   ],
+   "good": "Alhaalla kämmenet ovat itseesi päin ja ylhäällä eteenpäin.",
+   "safety": "Jos olkapäihin sattuu, tee pystypunnerrus käsipainoilla ilman kääntöä.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "gym.face_pull": {
+   "setup": [
+    "Aseta talja silmien korkeudelle ja kiinnitä köysi.",
+    "Pidä köyden päistä kiinni peukalot itseesi päin.",
+    "Astu yksi tai kaksi askelta taakse ja seiso ryhdikkäästi."
+   ],
+   "steps": [
+    "Vedä köyttä kohti kasvoja kyynärpäät korkealla ja leveällä.",
+    "Vie lopussa kädet erilleen korvien viereen ja käännä peukalot taaksepäin.",
+    "Pysähdy 1-2 sekunniksi ja päästä hitaasti takaisin, kunnes kädet ovat suorina."
+   ],
+   "good": "Kädet ovat korvien vieressä ja kyynärpäät olkapäiden korkeudella.",
+   "safety": "Tämä ei ole raskas liike; tavoite on hallinta.",
+   "easier": "Käytä vastuskuminauhaa.",
+   "harder": "Pidä lopussa 3 sekuntia."
+  },
+  "gym.upright_row": {
+   "setup": [
+    "Ota tangosta kiinni hartioita leveämmältä.",
+    "Seiso ryhdikkäästi hartiat takana.",
+    "Jos sinulla on joskus ollut olkapäävaivoja, jätä tämä liike väliin ja tee vipunostoja sivulle."
+   ],
+   "steps": [
+    "Avaa kyynärpäät sivuille ja nosta tankoa lähellä vartaloa.",
+    "Pysähdy ennen kuin kyynärpäät ovat olkapäiden korkeudella tai kun ne ovat siinä.",
+    "Laske hitaasti."
+   ],
+   "good": "Tanko on rinnan keskikohdalla eivätkä kyynärpäät ole olkapäitä korkeammalla.",
+   "safety": "Tämä liike voi aiheuttaa ahtautta olkapäässä, ja asiantuntijat ovat siitä eri mieltä. Älä tee sitä, jos olkapäihin sattuu.",
+   "easier": "Käytä käsipainoja tai tee sen sijaan vipunostoja sivulle.",
+   "harder": "Tee enemmän toistoja painon lisäämisen sijaan."
+  },
+  "gym.barbell_curl": {
+   "setup": [
+    "Ota tangosta kiinni hartioiden leveydeltä, kämmenet ylöspäin.",
+    "Pidä kyynärpäät vartalon vieressä.",
+    "Jännitä vatsa ja pakarat."
+   ],
+   "steps": [
+    "Pidä kyynärpäät paikallaan ja käännä tanko ylös olkapäiden eteen.",
+    "Purista ylhäällä hetki.",
+    "Laske 2-3 sekuntia, kunnes kädet ovat suorina."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä kyynärvarret ovat lähes pystysuorassa.",
+   "safety": "Jos ranteisiin sattuu, käytä EZ-tankoa.",
+   "easier": "Käytä käsipainoja tai taljaa.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "gym.preacher_curl": {
+   "setup": [
+    "Säädä istuin niin, että kainalot nojaavat pehmusteen yläreunaan.",
+    "Aseta olkavarret kokonaan pehmusteelle.",
+    "Ota tangosta kiinni hartioiden leveydeltä."
+   ],
+   "steps": [
+    "Käännä paino kohti olkapäitä.",
+    "Purista ylhäällä hetki.",
+    "Laske 3 sekuntia, kunnes kädet ovat lähes suorina. Älä anna painon pudota alhaalla."
+   ],
+   "good": "Alhaalla kädet ovat suorina, mutta hallitset painoa edelleen.",
+   "safety": "Hauisjänne kuormittuu eniten alhaalla, ja harvinaisissa tapauksissa jänne on revennyt. Lisää painoa pienin askelin.",
+   "easier": "Käytä laitetta tai yhtä käsipainoa kerrallaan.",
+   "harder": "Pysähdy alhaalla hallitusti 1 sekunniksi."
+  },
+  "gym.machine_preacher_curl": {
+   "setup": [
+    "Säädä istuin niin, että kyynärpäät ovat laitteen kääntöpisteen linjassa.",
+    "Aseta olkavarret pehmusteelle.",
+    "Ota kahvoista kiinni kämmenet ylöspäin."
+   ],
+   "steps": [
+    "Käännä kahvat kohti olkapäitä.",
+    "Purista 1 sekunti.",
+    "Päästä 2-3 sekuntia, kunnes kädet ovat suorina. Älä anna painojen paukahtaa."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä täysin koukussa.",
+   "safety": "Lopeta, jos tunnet terävää kipua kyynärpään etuosassa.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Käytä yhtä kättä kerrallaan."
+  },
+  "gym.bayesian_curl": {
+   "setup": [
+    "Aseta talja alas ja kiinnitä yhden käden kahva.",
+    "Seiso selkä taljaan päin ja astu askel eteen.",
+    "Anna käden venyä vartalon taakse, rinta eteenpäin."
+   ],
+   "steps": [
+    "Pidä kyynärpää takana ja käännä kahva kohti olkapäätä.",
+    "Purista hetki.",
+    "Päästä hitaasti, kunnes käsi on täysin suorana takanasi."
+   ],
+   "good": "Alhaalla käsi on suorana vartalon takana.",
+   "safety": "Jos olkapään etuosaan sattuu, seiso lähempänä taljaa.",
+   "easier": "Tee tavallinen hauiskääntö taljassa.",
+   "harder": "Pidä venytystä alhaalla 1-2 sekuntia."
+  },
+  "gym.spider_curl": {
+   "setup": [
+    "Säädä penkki 45-60 asteeseen ja nojaa rinta siihen.",
+    "Anna käsien roikkua suoraan alas.",
+    "Paina varpaat tukevasti lattiaan."
+   ],
+   "steps": [
+    "Käännä paino liikuttamatta olkavarsia lainkaan.",
+    "Purista ylhäällä 1 sekunti.",
+    "Laske hitaasti, kunnes kädet ovat suorina."
+   ],
+   "good": "Alhaalla kädet roikkuvat suorina ja ylhäällä ne ovat täysin koukussa.",
+   "easier": "Käytä kevyempiä käsipainoja.",
+   "harder": "Pidä ylhäällä 2 sekuntia."
+  },
+  "gym.triceps_pushdown": {
+   "setup": [
+    "Aseta talja pään yläpuolelle ja kiinnitä tanko tai köysi.",
+    "Seiso lähellä laitetta ja nojaa hieman eteenpäin.",
+    "Pidä kyynärpäät paikallaan vartalon vieressä."
+   ],
+   "steps": [
+    "Paina tanko alas reisille liikuttamalla vain kyynärvarsia.",
+    "Kun kädet ovat suorina, purista 1 sekunti lukitsematta kyynärpäitä nykäisemällä.",
+    "Anna sen nousta hitaasti, kunnes kyynärvarret ovat rinnan korkeudella."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä kädet ovat rinnan korkeudella.",
+   "safety": "Jos kyynärpäihin sattuu, käytä köyttä ja kevyempää painoa.",
+   "easier": "Käytä vastuskuminauhaa.",
+   "harder": "Vedä köyden päät alhaalla erilleen."
+  },
+  "gym.overhead_triceps_extension": {
+   "setup": [
+    "Pidä yhtä käsipainoa molemmin käsin sen ylemmän levyn alta.",
+    "Nosta se pään yläpuolelle ja aseta toinen jalka hieman eteen.",
+    "Vedä kylkiluut alas ja suuntaa kyynärpäät eteenpäin."
+   ],
+   "steps": [
+    "Pidä olkavarret paikallaan ja laske käsipaino pään taakse.",
+    "Pysähdy, kun kyynärpäät ovat noin 90 asteen kulmassa tai tunnet miellyttävän venytyksen.",
+    "Suorista kädet ylöspäin."
+   ],
+   "good": "Alhaalla käsipaino on niskan takana ja ylhäällä kädet ovat suorina.",
+   "safety": "Tarkista, että käsipaino on kunnolla lukittu. Jos olkapäihin sattuu kädet pään yläpuolella, tee sen sijaan ojentajapunnerrus taljassa.",
+   "easier": "Käytä yhtä kättä ja kevyttä painoa tai taljaa.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.skull_crusher": {
+   "setup": [
+    "Makaa penkillä jalat lattiassa.",
+    "Ota EZ-tangosta kiinni hartioiden leveydeltä tai hieman kapeammalta.",
+    "Suorista kädet ja kallista olkavarsia hieman kohti päätä."
+   ],
+   "steps": [
+    "Pidä olkavarret paikallaan ja koukista vain kyynärpäitä.",
+    "Laske tanko juuri otsan taakse.",
+    "Suorista kädet ja pidä kyynärpäät lähellä toisiaan."
+   ],
+   "good": "Alhaalla tanko on juuri otsan takana ja ylhäällä kädet ovat suorina.",
+   "safety": "Paino on kasvojen yläpuolella, joten treenaa parin kanssa tai käytä käsipainoja. Jos kyynärpäihin sattuu, vaihda ojentajapunnerrukseen taljassa.",
+   "easier": "Käytä käsipainoja tai makaa lattialla.",
+   "harder": "Pysähdy alhaalla 1 sekunniksi."
+  },
+  "gym.close_grip_bench_press": {
+   "setup": [
+    "Ota tangosta kiinni hartioiden leveydeltä. Älä vie käsiä niin lähelle, että ne koskettavat toisiaan.",
+    "Vedä lapaluut taakse ja aseta jalat lattiaan.",
+    "Vie tanko hartioiden yläpuolelle."
+   ],
+   "steps": [
+    "Laske tanko rinnan alaosaan kyynärpäät lähellä kylkiä.",
+    "Pysähdy, kun se koskettaa kevyesti rintaa.",
+    "Punnerra, kunnes kädet ovat suorina."
+   ],
+   "good": "Tanko koskettaa rintaa ja ylhäällä kädet ovat suorina.",
+   "safety": "Käytä turvatankoja tai treenaa parin kanssa. Jos ranteisiin sattuu, ota hieman leveämpi ote.",
+   "easier": "Käytä käsipainoja tai laitetta.",
+   "harder": "Pysähdy rinnalla 1 sekunniksi."
+  },
+  "gym.dumbbell_kickbacks": {
+   "setup": [
+    "Aseta toinen käsi penkille tai polvelle ja nojaa lonkista eteenpäin.",
+    "Pidä selkä suorana.",
+    "Nosta olkavarsi vartalon tasolle ja koukista kyynärpää 90 asteeseen."
+   ],
+   "steps": [
+    "Pidä olkavarsi paikallaan ja vie kyynärvarsi taakse.",
+    "Kun käsi on suorana, purista 1 sekunti.",
+    "Palaa hitaasti 90 asteeseen."
+   ],
+   "good": "Takana käsi on täysin suorana.",
+   "easier": "Käytä yhtä kättä ja kevyttä painoa.",
+   "harder": "Käytä taljaa."
+  },
+  "gym.goblet_squat": {
+   "setup": [
+    "Pidä yhtä käsipainoa pystyssä molemmin käsin lähellä rintaa.",
+    "Aseta jalat noin hartioiden leveydelle, varpaat hieman ulospäin.",
+    "Kyynärpäät osoittavat alas, rinta pysyy ylhäällä, vatsa on tiukkana."
+   ],
+   "steps": [
+    "Koukista lonkat ja polvet yhtä aikaa ja istu alas jalkojen väliin. Polvet liikkuvat varpaiden suuntaan.",
+    "Anna kyynärpäiden mennä polvien väliin ja pidä käsipaino rintaa vasten.",
+    "Työnnä lattiasta koko jalkapohjalla. Rinta ja lantio nousevat yhtä aikaa."
+   ],
+   "good": "Reidet ovat lähes vaakatasossa tai niin alhaalla kuin pääset nostamatta kantapäitä tai pyöristämättä alaselkää.",
+   "safety": "Älä anna käsipainon vetää sinua eteenpäin. Jos niin käy, käytä vähemmän painoa.",
+   "easier": "Kyykkää ilman painoa tai laatikolle asti.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.barbell_squat": {
+   "setup": [
+    "Aseta tanko hieman olkapäiden korkeuden alapuolelle ja lepuuta sitä yläselällä, ei niskalla.",
+    "Purista lapaluut yhteen, pidä tangosta tiukasti kiinni ja peruuta 2-3 pientä askelta.",
+    "Aseta jalat noin hartioiden leveydelle, varpaat hieman ulospäin."
+   ],
+   "steps": [
+    "Hengitä sisään ja jännitä koko vatsan alue.",
+    "Koukista lonkat ja polvet yhtä aikaa ja istu alas jalkojen väliin. Polvet liikkuvat varpaiden suuntaan.",
+    "Työnnä lattiasta koko jalkapohjalla. Rinta ja lantio nousevat yhtä aikaa."
+   ],
+   "good": "Reidet ovat lähes vaakatasossa tai niin alhaalla kuin pääset nostamatta kantapäitä tai pyöristämättä alaselkää.",
+   "safety": "Aseta turvatangot alimpaan kohtaasi. On normaalia, että polvet menevät hieman varpaiden yli; niiden pakottaminen taakse siirtää kuorman lantiolle ja alaselälle.",
+   "easier": "Tee goblet squat tai kyykkää laatikolle asti.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.leg_press": {
+   "setup": [
+    "Paina selkä ja lantio kokonaan pehmustetta vasten.",
+    "Aseta jalat alustan keskelle, lantion ja hartioiden leveyden välille.",
+    "Pidä paino jaloilla ennen kuin vapautat turvalukon."
+   ],
+   "steps": [
+    "Koukista polvia varpaiden suuntaan ja laske alusta.",
+    "Pysähdy, kun polvet ovat noin 90 asteen kulmassa, tai juuri ennen kuin lantio irtoaa pehmusteesta.",
+    "Työnnä kantapäillä ja jalkapohjan keskiosalla ja lopeta lukitsematta polvia kokonaan."
+   ],
+   "good": "Alhaalla polvet ovat noin 90 asteen kulmassa ja lantio pehmusteessa; ylhäällä polvet ovat hieman koukussa.",
+   "safety": "Älä koskaan suorista polvia nykäisemällä. Pidä sivukahvoista kiinni ja kädet poissa polvilta.",
+   "easier": "Käytä kevyempää painoa ja lyhyempää liikettä.",
+   "harder": "Käytä yhtä jalkaa kerrallaan."
+  },
+  "gym.lunge": {
+   "setup": [
+    "Seiso ryhdikkäästi jalat lantion leveydellä.",
+    "Pidä käsipainot sivuillasi tai aloita ilman painoa.",
+    "Jännitä vatsa ja katso eteenpäin."
+   ],
+   "steps": [
+    "Ota keskipitkä askel eteen.",
+    "Koukista molemmat polvet ja laske takapolvi muutaman sentin päähän lattiasta.",
+    "Työnnä koko etujalan jalkapohjalla ja nouse ylös."
+   ],
+   "good": "Etureisi on lähes vaakatasossa ja takapolvi pysähtyy ennen lattiaa.",
+   "safety": "Jos polviin sattuu, taaksepäin astuminen on yleensä mukavampaa.",
+   "easier": "Pysy paikallasi astumatta tai pidä kiinni jostakin.",
+   "harder": "Tee käveleviä askelkyykkyjä tai käytä enemmän painoa."
+  },
+  "gym.step_up": {
+   "setup": [
+    "Seiso tukevan laatikon tai penkin edessä, joka on enintään polven korkuinen.",
+    "Aseta koko jalkapohja sen päälle, myös kantapää.",
+    "Jännitä vatsa ja katso eteenpäin."
+   ],
+   "steps": [
+    "Työnnä laatikolla olevalla jalalla ja nouse suoraksi.",
+    "Älä ponnista lattialla olevalla jalalla; se vain seuraa.",
+    "Astu hitaasti alas samalla jalalla. Tee yksi puoli loppuun tai vaihda jalkaa."
+   ],
+   "good": "Ylhäällä polvi ja lonkka ovat suorina ja seisot hetken paikallasi.",
+   "safety": "Varmista, ettei laatikko voi luistaa tai kaatua.",
+   "easier": "Käytä matalampaa koroketta tai pidä kiinni jostakin.",
+   "harder": "Pidä käsipainoja tai laskeudu 3 sekunnissa."
+  },
+  "gym.leg_extension": {
+   "setup": [
+    "Paina selkä pehmustetta vasten ja kohdista polvet laitteen kääntöpisteeseen.",
+    "Aseta alempi pehmuste juuri nilkkojen yläpuolelle.",
+    "Pidä sivukahvoista kiinni."
+   ],
+   "steps": [
+    "Suorista jalat.",
+    "Purista ylhäällä 1 sekunti. Älä potkaise painoa ylös.",
+    "Laske hitaasti, kunnes polvet ovat noin 90 asteen kulmassa."
+   ],
+   "good": "Ylhäällä jalat ovat suorina ja alhaalla polvet ovat vähintään 90 asteen kulmassa.",
+   "safety": "Kysy ammattilaiselta ennen tätä liikettä, jos sinulla on ollut ristisideleikkaus tai polvikipua.",
+   "easier": "Käytä kevyttä painoa kivuttomalla alueella.",
+   "harder": "Käytä yhtä jalkaa kerrallaan tai pidä ylhäällä 2 sekuntia."
+  },
+  "gym.leg_curl": {
+   "setup": [
+    "Kohdista polvet laitteen kääntöpisteeseen.",
+    "Aseta pehmuste hieman kantapäiden yläpuolelle, pohkeiden alle.",
+    "Maaten paina lantio pehmusteeseen. Istuen kiristä pehmuste reisien päälle."
+   ],
+   "steps": [
+    "Vedä kantapäitä kohti pakaroita.",
+    "Kun polvet ovat koukistuneet yli 90 astetta, purista 1 sekunti.",
+    "Päästä hitaasti, kunnes jalat ovat lähes suorina."
+   ],
+   "good": "Polvet koukistuvat yli 90 astetta ja jalat ojentuvat paluuvaiheessa.",
+   "safety": "Jos takareidet kramppaavat, käytä kevyempää painoa.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Käytä yhtä jalkaa kerrallaan. Jos salillasi on molemmat laitteet, istuen tehtävä kasvattaa lihasta enemmän."
+  },
+  "gym.romanian_deadlift": {
+   "setup": [
+    "Pidä tankoa reisien edessä hartioiden leveydeltä.",
+    "Aseta jalat lantion leveydelle, koukista polvia hieman ja säilytä kulma.",
+    "Nosta rinta ja pidä hartiat takana."
+   ],
+   "steps": [
+    "Työnnä lantiota taakse kuin haluaisit koskettaa takanasi olevaa seinää.",
+    "Liu'uta tankoa alas lähellä jalkoja.",
+    "Pysähdy, kun lantio ei enää mene taaemmas, työnnä se sitten eteen ja nouse ylös."
+   ],
+   "good": "Useimmilla tanko päätyy polven alapuolen ja säären puolivälin väliin. Liikkuvuutesi ratkaisee, ei lattia.",
+   "safety": "Älä pyöristä selkää päästäksesi syvemmälle. Jos selkään sattuu, kysy ensin ammattilaiselta.",
+   "easier": "Käytä käsipainoja ja lyhyempää liikettä.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.dumbbell_romanian_deadlift": {
+   "setup": [
+    "Pidä käsipainot reisien edessä kämmenet itseesi päin.",
+    "Aseta jalat lantion leveydelle, koukista polvia hieman ja säilytä kulma.",
+    "Nosta rinta ja pidä hartiat takana."
+   ],
+   "steps": [
+    "Työnnä lantiota taakse kuin haluaisit koskettaa takanasi olevaa seinää.",
+    "Anna käsipainojen liukua alas lähellä jalkoja.",
+    "Pysähdy, kun lantio ei enää mene taaemmas, työnnä se sitten eteen ja nouse ylös."
+   ],
+   "good": "Useimmilla käsipainot päätyvät polven alapuolen ja säären puolivälin väliin. Liikkuvuutesi ratkaisee, ei lattia.",
+   "safety": "Älä pyöristä selkää päästäksesi syvemmälle. Jos selkään sattuu, kysy ensin ammattilaiselta.",
+   "easier": "Käytä kevyempää painoa ja lyhyempää liikettä.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.sumo_deadlift": {
+   "setup": [
+    "Aseta jalat leveälle ja käännä varpaita 30-45 astetta ulospäin.",
+    "Tanko on jalkaterien keskikohdan yläpuolella. Ota ote hartioiden leveydeltä, kädet jalkojen välissä.",
+    "Työnnä polvia kohti varpaita, nosta rinta ja pidä hartiat hieman tangon edessä."
+   ],
+   "steps": [
+    "Hengitä sisään, jännitä vatsa ja kiristä kädet tankoa vasten.",
+    "Pidä polvet ulkona ja työnnä lattiaa jaloilla erilleen.",
+    "Kun tanko ohittaa polvet, tuo lantio eteen ja nouse suoraksi. Laske hallitusti."
+   ],
+   "good": "Ylhäällä lonkat ja polvet suoristuvat yhtä aikaa, taaksepäin nojaamatta.",
+   "safety": "Levypainot voivat olla hyvin lähellä varpaita, joten tarkista ennen nostoa. Jos nivusiin sattuu, käytä kapeampaa asentoa.",
+   "easier": "Tee sumomaastaveto kahvakuulalla.",
+   "harder": "Lisää painoa pienin askelin."
+  },
+  "gym.hip_thrust": {
+   "setup": [
+    "Nojaa lapaluiden alareuna penkkiin.",
+    "Aseta tanko ja pehmuste lonkkataipeeseen.",
+    "Aseta jalat niin, että sääret ovat ylhäällä pystysuorassa."
+   ],
+   "steps": [
+    "Vedä leukaa hieman sisään ja pidä kylkiluut alhaalla.",
+    "Työnnä kantapäillä ja nosta lantio hartioiden ja polvien tasolle.",
+    "Purista 1-2 sekuntia ja laske hitaasti."
+   ],
+   "good": "Ylhäällä ylävartalo on vaakatasossa ja sääret pystysuorassa.",
+   "safety": "Varmista, ettei penkki voi luistaa. Purista ylhäällä pakaroita sen sijaan, että notkistaisit selkää.",
+   "easier": "Tee lantionnosto lattialla.",
+   "harder": "Käytä yhtä jalkaa tai pidä ylhäällä 3 sekuntia."
+  },
+  "gym.cable_glute_kickback": {
+   "setup": [
+    "Aseta talja alas ja kiinnitä nilkkaremmi.",
+    "Seiso laitteeseen päin, pidä siitä kiinni ja nojaa hieman eteenpäin.",
+    "Koukista tukijalan polvea hieman ja jännitä vatsa."
+   ],
+   "steps": [
+    "Vie jalkaa lonkasta taakse ja hieman ylös.",
+    "Mene vain niin pitkälle kuin alaselkä pysyy paikallaan ja purista sitten 1 sekunti.",
+    "Palaa hitaasti."
+   ],
+   "good": "Liike päättyy ennen kuin alaselkä notkistuu. Se on pieni liike.",
+   "easier": "Tee liike konttausasennossa ilman painoa.",
+   "harder": "Pidä ylhäällä 2-3 sekuntia."
+  },
+  "gym.hip_abduction_machine": {
+   "setup": [
+    "Aseta polvien ulkosivut pehmusteita vasten.",
+    "Istu ryhdikkäästi tai nojaa lonkista hieman eteenpäin.",
+    "Pidä kahvoista kiinni ja jännitä vatsa."
+   ],
+   "steps": [
+    "Työnnä polvia ulospäin niin pitkälle kuin tuntuu mukavalta.",
+    "Purista 1 sekunti.",
+    "Sulje hitaasti päästämättä painoja paukahtamaan."
+   ],
+   "good": "Levein asento, johon pääset ylävartalon pysyessä paikallaan.",
+   "safety": "Lopeta, jos tunnet terävää kipua lonkan sivulla.",
+   "easier": "Käytä vastuskuminauhaa.",
+   "harder": "Pidä avointa asentoa 2-3 sekuntia."
+  },
+  "gym.bulgarian_split_squat": {
+   "setup": [
+    "Seiso noin polven korkuisen penkin edessä.",
+    "Aseta takajalan jalkapöytä penkille.",
+    "Vie etujalka niin eteen, että sen kantapää pysyy ala-asennossa lattiassa."
+   ],
+   "steps": [
+    "Pidä noin 80 prosenttia painosta etujalalla.",
+    "Laskeudu suoraan alas ja tuo takapolvi lähelle lattiaa.",
+    "Työnnä koko etujalan jalkapohjalla ja nouse ylös."
+   ],
+   "good": "Etureisi on lähes vaakatasossa.",
+   "safety": "Etsi ensin tasapaino ilman painoa.",
+   "easier": "Pidä takajalka lattiassa.",
+   "harder": "Lisää käsipainot. Kuormitat pakaroita enemmän nojaamalla lonkista hieman eteenpäin."
+  },
+  "gym.calf_raise": {
+   "setup": [
+    "Aseta jalkaterien etuosa korokkeelle ja anna kantapäiden olla vapaasti ilmassa.",
+    "Pidä kiinni jostakin.",
+    "Pidä polvet suorina mutta ei lukittuina."
+   ],
+   "steps": [
+    "Laske kantapäitä, kunnes tunnet venytyksen, ja pysähdy 1 sekunniksi.",
+    "Nouse päkiöille niin korkealle kuin pystyt.",
+    "Purista 1 sekunti ja laske 2-3 sekuntia."
+   ],
+   "good": "Alhaalla kantapäät ovat koroketta alempana ja ylhäällä seisot korkealla varpailla.",
+   "safety": "Jos akillesjänteeseen sattuu, älä mene aivan alas asti.",
+   "easier": "Käytä molempia jalkoja tasaisella lattialla.",
+   "harder": "Käytä yhtä jalkaa kerrallaan."
+  },
+  "gym.seated_calf_raise": {
+   "setup": [
+    "Aseta jalkaterien etuosa alustalle.",
+    "Aseta pehmuste reisille, juuri polvien yläpuolelle.",
+    "Vapauta turvalukko."
+   ],
+   "steps": [
+    "Laske kantapäät niin alas kuin pystyt ja pysähdy 1 sekunniksi.",
+    "Nouse niin korkealle kuin pystyt ja purista.",
+    "Palaa hitaasti."
+   ],
+   "good": "Alhaalla tunnet täyden venytyksen ja ylhäällä nouset aivan ylös asti.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Pysähdy alhaalla 2 sekunniksi."
+  },
+  "gym.standing_calf_raise": {
+   "setup": [
+    "Säädä olkapehmusteet pituutesi mukaan.",
+    "Aseta jalkaterien etuosa alustalle.",
+    "Pidä polvet suorina mutta ei lukittuina ja jännitä vatsa."
+   ],
+   "steps": [
+    "Laske kantapäitä hitaasti, kunnes tunnet venytyksen, ja pysähdy 1 sekunniksi.",
+    "Nouse päkiöille niin korkealle kuin pystyt.",
+    "Purista 1 sekunti ja laske hitaasti."
+   ],
+   "good": "Alhaalla kantapäät ovat alustaa alempana ja ylhäällä pääset korkeimpaan kohtaasi.",
+   "safety": "Älä notkista alaselkää raskaan painon alla.",
+   "easier": "Tee liike korokkeella ilman painoa.",
+   "harder": "Käytä yhtä jalkaa kerrallaan. Pohkeiden kasvattamiseen seisten tehtävä toimii paremmin kuin istuen tehtävä."
+  },
+  "gym.hack_squat": {
+   "setup": [
+    "Paina selkä ja lantio pehmustetta vasten ja vie hartiat olkapehmusteiden alle.",
+    "Aseta jalat hartioiden leveydelle alustan keskelle, varpaat hieman ulospäin.",
+    "Vapauta turvalukko vasta, kun jalkasi kannattelevat painoa."
+   ],
+   "steps": [
+    "Koukista polvia varpaiden suuntaan ja laske hitaasti.",
+    "Pysähdy, kun reidet ovat alustan suuntaiset, tai ennen kuin kantapäät nousevat.",
+    "Työnnä koko jalkapohjalla äläkä lukitse polvia kokonaan."
+   ],
+   "good": "Reidet ovat alustan suuntaiset tai hieman alempana ja kantapäät ovat alhaalla.",
+   "safety": "Jos jalat ovat liian ylhäällä alustalla, lantio irtoaa alhaalla pehmusteesta ja alaselkä ottaa kuorman.",
+   "easier": "Käytä lyhyttä liikettä ja vähän painoa.",
+   "harder": "Pysähdy alhaalla 1-2 sekunniksi."
+  },
+  "gym.weighted_crunch": {
+   "setup": [
+    "Makaa selälläsi polvet koukussa.",
+    "Pidä levypainoa rinnalla tai sen yläpuolella suorin käsin.",
+    "Tuo alaselkä lähelle lattiaa."
+   ],
+   "steps": [
+    "Vedä kylkiluita kohti lantiota ja nosta lapaluut irti lattiasta.",
+    "Purista 1 sekunti.",
+    "Laske hitaasti rentouttamatta vatsaa."
+   ],
+   "good": "Lapaluut irtoavat lattiasta ja alaselkä pysyy alhaalla.",
+   "safety": "Jos niskaan sattuu, tue päätä yhdellä kädellä.",
+   "easier": "Tee vatsarutistuksia ilman painoa.",
+   "harder": "Pidä ylhäällä 2 sekuntia."
+  },
+  "gym.hanging_leg_raise": {
+   "setup": [
+    "Ota tangosta kiinni hartioiden leveydeltä.",
+    "Vedä hartiat pois korvista ja lopeta heiluminen.",
+    "Kallista lantiota hieman vartalon alle."
+   ],
+   "steps": [
+    "Nosta jalat tai polvet eteesi.",
+    "Rullaa ylhäällä lantiota kohti rintaa. Tämä osa todella kuormittaa vatsalihaksia.",
+    "Laske hitaasti heilumatta."
+   ],
+   "good": "Reidet ovat vaakatason yläpuolella ja lantio rullautuu ylöspäin.",
+   "safety": "Jos olkapäihin sattuu, käytä telinettä, jossa on käsituet.",
+   "easier": "Koukista polvet.",
+   "harder": "Pidä jalat suorina."
+  },
+  "gym.cable_crunch": {
+   "setup": [
+    "Mene polvilleen taljaan päin ja pidä köyttä pään molemmin puolin.",
+    "Pidä lantio paikallaan polvien yläpuolella.",
+    "Aloita selkä pitkänä."
+   ],
+   "steps": [
+    "Rullaa ylävartaloa kuin vetäisit kylkiluita kohti lantiota.",
+    "Kun kyynärpäät ovat lähellä reisiä, purista 1 sekunti.",
+    "Nouse hitaasti rentouttamatta vatsaa."
+   ],
+   "good": "Kyynärpäät käyvät lähellä reisien keskikohtaa eikä lantio liiku.",
+   "safety": "Jos selkään sattuu, käytä kevyttä painoa ja lyhyttä liikettä.",
+   "easier": "Tee vatsarutistuksia lattialla.",
+   "harder": "Pidä alhaalla 2 sekuntia."
+  },
+  "gym.dragon_sit_up": {
+   "setup": [
+    "Makaa tasaisella penkillä ja pidä siitä tukevasti kiinni pään takaa.",
+    "Vedä polvet sisään ja nosta lantio niin, että paino on yläselällä eikä niskalla.",
+    "Ojenna jalat ylös ja suorista vartalo."
+   ],
+   "steps": [
+    "Säilytä suora linja hartioista jalkoihin ja laske hitaasti.",
+    "Pysähdy ennen kuin alaselkä notkistuu.",
+    "Nouse samassa linjassa tai vedä polvet sisään palataksesi."
+   ],
+   "good": "Alin kohta, jossa pystyt pitämään linjan suorana.",
+   "safety": "Älä laske painoa niskan varaan. Älä tee tätä, jos sinulla on selkä- tai niskavaivoja.",
+   "easier": "Pidä polvet sisään vedettyinä tai tee vain laskuvaihe.",
+   "harder": "Ensin yksi jalka suorana, sitten molemmat."
+  },
+  "gym.decline_sit_up": {
+   "setup": [
+    "Säädä penkki loivaan kulmaan ja lukitse jalat paikoilleen.",
+    "Laita kädet ristiin rinnalle.",
+    "Jännitä vatsa ja vedä kylkiluut alas."
+   ],
+   "steps": [
+    "Pyöristä selkä ja laskeudu nikama kerrallaan.",
+    "Pysähdy, kun lapaluut koskettavat pehmustetta.",
+    "Rullaa takaisin ylös vatsalihaksilla."
+   ],
+   "good": "Alhaalla lapaluut koskettavat kevyesti pehmustetta ja ylhäällä ylävartalo on lähes pystysuorassa.",
+   "safety": "Jos alaselkä notkistuu laskuvaiheessa, se ottaa kuorman. Jos selkään sattuu, tee vatsarutistuksia.",
+   "easier": "Tee vatsarutistuksia tasaisella lattialla.",
+   "harder": "Pidä levypainoa rinnalla."
+  },
+  "gym.russian_twist_weighted": {
+   "setup": [
+    "Istu lattialla polvet koukussa.",
+    "Nojaa taakse vain niin paljon kuin selkä pysyy suorana.",
+    "Pidä painoa molemmin käsin rinnan edessä. Pidä kantapäät aluksi lattiassa."
+   ],
+   "steps": [
+    "Käännä hartiat ja rinta toiselle sivulle.",
+    "Pysähdy hetkeksi, kun paino on lantion vieressä.",
+    "Käänny keskikohdan kautta toiselle puolelle."
+   ],
+   "good": "Rinta kääntyy sivulle, eivät vain kädet.",
+   "safety": "Kiertäminen kuorman kanssa voi rasittaa alaselkää. Älä tee sitä, jos sinulla on välilevyn pullistuma.",
+   "easier": "Tee liike ilman painoa, jalat lattiassa.",
+   "harder": "Nosta jalat."
+  },
+  "gym.hyperextension_weighted": {
+   "setup": [
+    "Säädä pehmuste juuri lonkkataipeen alapuolelle, jotta voit taipua vapaasti lonkista.",
+    "Lukitse jalat alustalle.",
+    "Pidä levypainoa rinnalla ja selkä suorana."
+   ],
+   "steps": [
+    "Pidä selkä liikkumatta ja taivu lonkista eteenpäin.",
+    "Pysähdy, kun takareisissä tuntuu venytys.",
+    "Purista pakaroita ja nouse, kunnes vartalo on yhdessä linjassa."
+   ],
+   "good": "Ylhäällä pää, selkä ja jalat ovat samassa linjassa, taaksepäin taipumatta.",
+   "safety": "Jos pehmuste on liian korkealla, alaselkä tekee työn. Jos selkään sattuu, aloita ilman painoa.",
+   "easier": "Tee ilman painoa ja lyhyemmällä liikkeellä.",
+   "harder": "Pidä ylhäällä 2 sekuntia."
+  },
+  "gym.plank_with_plate": {
+   "setup": [
+    "Aseta kyynärpäät hartioiden alle.",
+    "Pyydä jotakuta asettamaan levypaino alaselälle, lähelle lantiota.",
+    "Aseta jalat lantion leveydelle."
+   ],
+   "steps": [
+    "Purista pakaroita ja vedä kylkiluut alas.",
+    "Työnnä lattiaa poispäin kyynärpäillä ja pidä vartalo suorana.",
+    "Lopeta, kun asento pettää, ja pyydä ottamaan levy ensin pois."
+   ],
+   "good": "Tee aikaa ja aloita 20-30 sekunnista. Sarja päättyy, kun suora linja katoaa.",
+   "safety": "Lopeta heti, jos selkään alkaa sattua.",
+   "easier": "Tee lankku ilman painoa tai polvillaan.",
+   "harder": "Lisää painoa pienin askelin ajan pidentämisen sijaan."
+  },
+  "gym.barbell_shrug": {
+   "setup": [
+    "Ota tangosta kiinni hartioiden leveydeltä tai hieman leveämmältä.",
+    "Seiso ryhdikkäästi ja anna käsien roikkua suorina.",
+    "Jännitä vatsa ja pidä leuka vaakatasossa."
+   ],
+   "steps": [
+    "Nosta hartiat suoraan ylös kohti korvia.",
+    "Purista 1-2 sekuntia.",
+    "Laske hitaasti, kunnes hartiat ovat aivan alhaalla."
+   ],
+   "good": "Ylhäällä hartiat ovat korkeimmassa kohdassaan ja alhaalla täysin venytettyinä.",
+   "safety": "Älä pyöritä hartioita; se vain lisää kitkaa nivelessä.",
+   "easier": "Käytä käsipainoja.",
+   "harder": "Pidä ylhäällä 3 sekuntia."
+  },
+  "gym.dumbbell_shrug": {
+   "setup": [
+    "Pidä käsipainot sivuillasi kämmenet vartaloon päin.",
+    "Seiso ryhdikkäästi ja anna käsien roikkua suorina.",
+    "Voit asettaa toisen jalan hieman eteen."
+   ],
+   "steps": [
+    "Nosta hartiat suoraan ylös.",
+    "Purista 1-2 sekuntia.",
+    "Laske hitaasti aivan alas asti."
+   ],
+   "good": "Ylhäällä hartiat ovat korkeimmassa kohdassaan ja alhaalla rentoina.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Käytä kevyttä painoa ja pidä kädet noin 30 astetta sivuilla; se voi kuormittaa yläselän lihaksia enemmän."
+  },
+  "gym.cable_shrug": {
+   "setup": [
+    "Aseta talja alas ja kiinnitä suora tanko.",
+    "Astu askel taakse ja seiso ryhdikkäästi.",
+    "Ota tangosta kiinni hartioiden leveydeltä kädet suorina."
+   ],
+   "steps": [
+    "Nosta hartiat ylös. Ne voivat liikkua hieman taakse taljan mukana.",
+    "Purista 1-2 sekuntia.",
+    "Laske hitaasti."
+   ],
+   "good": "Ylhäällä hartiat ovat korkeimmassa kohdassaan ja alhaalla täysin venytettyinä.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Pidä ylhäällä 3 sekuntia."
+  },
+  "gym.rack_pull": {
+   "setup": [
+    "Aseta turvatangot niin, että tanko on juuri polvien alapuolella.",
+    "Aseta jalat lantion leveydelle ja ota tangosta kiinni jalkojen ulkopuolelta.",
+    "Työnnä lantio taakse, suorista selkä ja kiristä kädet."
+   ],
+   "steps": [
+    "Hengitä sisään ja jännitä vatsa.",
+    "Työnnä lantio eteen ja nouse suoraksi tanko lähellä jalkoja.",
+    "Työnnä lantio taakse ja laske tanko hallitusti. Älä paukauta sitä turvatankoihin."
+   ],
+   "good": "Ylhäällä lonkat ovat suorina ja seisot ryhdikkäästi.",
+   "safety": "Yleisin virhe on liian suuri paino, koska liike on lyhyt. Jos selkä pyöristyy, käytä vähemmän.",
+   "easier": "Tee romanialainen maastaveto.",
+   "harder": "Aseta tanko alemmas säärien kohdalle."
+  },
+  "gym.trap_bar_shrug": {
+   "setup": [
+    "Seiso trap barin keskellä ja ota kahvojen keskikohdasta kiinni.",
+    "Pidä selkä suorana ja nosta tanko jaloilla.",
+    "Seiso ryhdikkäästi ja anna käsien roikkua suorina."
+   ],
+   "steps": [
+    "Nosta hartiat ylös ja aivan hieman taakse.",
+    "Purista 1-2 sekuntia.",
+    "Laske hitaasti. Laske tanko sarjan jälkeen alas jalkojen avulla."
+   ],
+   "good": "Ylhäällä hartiat ovat korkeimmassa kohdassaan ja alhaalla täysin venytettyinä.",
+   "safety": "Nosta ja laske tanko selkä suorana, kuten maastavedossa.",
+   "easier": "Käytä käsipainoja.",
+   "harder": "Pidä ylhäällä 3 sekuntia."
+  },
+  "gym.wrist_curl": {
+   "setup": [
+    "Lepuuta kyynärvartta penkillä ranne reunan yli.",
+    "Käännä kämmen ylöspäin.",
+    "Pidä käsipainosta tukevasti kiinni."
+   ],
+   "steps": [
+    "Anna ranteen taipua hitaasti alas.",
+    "Pysähdy alhaalla 1 sekunniksi.",
+    "Käännä ranne ylös ja purista."
+   ],
+   "good": "Alhaalla ranne on täysin auki ja ylhäällä koukussa.",
+   "safety": "Älä anna käsipainon vieriä sormenpäihin, sillä se rasittaa rannetta.",
+   "easier": "Käytä kevyempää painoa.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "gym.reverse_wrist_curl": {
+   "setup": [
+    "Lepuuta kyynärvartta penkillä tai reidellä ranne reunan yli.",
+    "Käännä kämmen alaspäin.",
+    "Valitse kevyt paino."
+   ],
+   "steps": [
+    "Anna ranteen taipua hitaasti alas.",
+    "Pysähdy hetkeksi alhaalla.",
+    "Nosta kämmenselkää ja purista hetki."
+   ],
+   "good": "Alhaalla ranne on koukussa, ja ylhäällä käsi on kyynärvarren tasolla tai hieman ylempänä.",
+   "safety": "Jos sinulla on tenniskyynärpään kipua, kysy ensin ammattilaiselta.",
+   "easier": "Käytä vastuskuminauhaa.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "gym.reverse_curl": {
+   "setup": [
+    "Ota tangosta kiinni hartioiden leveydeltä, kämmenet alaspäin.",
+    "Pidä kyynärpäät paikallaan vartalon vieressä.",
+    "Pidä ranteet kyynärvarsien linjassa."
+   ],
+   "steps": [
+    "Pidä ranteet suorina ja käännä tanko ylös olkapäiden eteen.",
+    "Pysähdy hetkeksi.",
+    "Laske hitaasti, kunnes kädet ovat suorina."
+   ],
+   "good": "Alhaalla kädet ovat suorina ja ylhäällä kyynärvarret ovat lähes pystysuorassa.",
+   "safety": "Jos ranteisiin sattuu, käytä EZ-tankoa.",
+   "easier": "Tee hammer curl -kääntöjä.",
+   "harder": "Laske paino 4 sekunnissa."
+  },
+  "gym.farmers_walk": {
+   "setup": [
+    "Raivaa reitti, jota aiot kävellä.",
+    "Seiso painojen välissä, pidä selkä suorana ja nosta ne jaloilla.",
+    "Pidä rinta ylhäällä ja hartiat takana."
+   ],
+   "steps": [
+    "Jännitä vatsa ja kävele lyhyin, tasaisin askelin.",
+    "Älä anna painojen heilua.",
+    "Pysähdy valitsemaasi kohtaan, koukista polvet ja laske painot."
+   ],
+   "good": "Kävele matkaa tai aikaa: 20-40 metriä tai 20-40 sekuntia.",
+   "safety": "Laske painot, kun ryhti pettää. Älä pudota niitä jaloillesi.",
+   "easier": "Käytä vähemmän painoa tai lyhyempää matkaa.",
+   "harder": "Kanna painoa vain yhdessä kädessä."
+  },
+  "gym.plate_pinch": {
+   "setup": [
+    "Laita kaksi levypainoa yhteen sileät puolet ulospäin.",
+    "Aseta neljä sormea toiselle puolelle ja peukalo toiselle.",
+    "Pidä jalat poissa levyjen alta."
+   ],
+   "steps": [
+    "Purista levyjä tiukasti, nosta ne ja pidä niitä sivullasi.",
+    "Seiso ryhdikkäästi olkapää takana.",
+    "Laske ne ennen kuin ote alkaa luistaa."
+   ],
+   "good": "Pidä aikaa vastaan: 15-30 sekuntia.",
+   "safety": "Levyt voivat pudota jaloillesi, joten käytä umpinaisia kenkiä.",
+   "easier": "Käytä yhtä paksumpaa levyä.",
+   "harder": "Pidä pidempään tai käytä enemmän painoa."
+  }
+ }
 }

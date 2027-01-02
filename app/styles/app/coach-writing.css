@@ -1,0 +1,106 @@
+/* How a word arrives when a coach writes it. The pace of each coach is in
+   lib/chat/typed-reveal.ts. Only opacity, transform and filter move, so the
+   text never shifts. Words of scripts without spaces, and long links, fade. */
+
+.coach-word {
+  animation: coach-word-fade 220ms ease-out both;
+}
+
+.coach-word[data-block] {
+  display: inline-block;
+}
+
+/* Alex: words land hard, like a set being called. */
+.coach-word[data-block][data-writer="alex"] {
+  animation: coach-word-alex 200ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* Maya: words surface softly. */
+.coach-word[data-block][data-writer="maya"] {
+  animation: coach-word-maya 520ms ease-out both;
+}
+
+/* Leo: a scan line reads each word out in his colour. */
+.coach-word[data-block][data-writer="leo"] {
+  animation: coach-word-leo 260ms linear both;
+}
+
+/* Kai: words hop in. */
+.coach-word[data-block][data-writer="kai"] {
+  transform-origin: 50% 100%;
+  animation: coach-word-kai 460ms var(--spring) both;
+}
+
+@keyframes coach-word-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes coach-word-alex {
+  from {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+
+  55% {
+    opacity: 1;
+  }
+}
+
+@keyframes coach-word-maya {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+
+  70% {
+    filter: blur(0);
+  }
+}
+
+@keyframes coach-word-leo {
+  from {
+    clip-path: inset(0 100% 0 0);
+    color: var(--coach-c, var(--accent));
+  }
+
+  60% {
+    clip-path: inset(0 0 0 0);
+    color: var(--coach-c, var(--accent));
+  }
+}
+
+[dir="rtl"] .coach-word[data-block][data-writer="leo"] {
+  animation-name: coach-word-leo-rtl;
+}
+
+@keyframes coach-word-leo-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+    color: var(--coach-c, var(--accent));
+  }
+
+  60% {
+    clip-path: inset(0 0 0 0);
+    color: var(--coach-c, var(--accent));
+  }
+}
+
+@keyframes coach-word-kai {
+  from {
+    opacity: 0;
+    transform: translateY(9px) scale(0.7) rotate(-5deg);
+  }
+
+  45% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coach-word,
+  .coach-word[data-block][data-writer] {
+    animation: none;
+  }
+}

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { ArrowRight, BedDouble, CircleSlash, Dumbbell, House, Play, TrendingDown } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api/client";
 import { useLang } from "@/lib/lang-context";
+import { formatLoad } from "@/lib/units";
 import { InlineAlert } from "@/components/InlineAlert";
 import type { WorkoutPlanDTO } from "@/lib/training/plan-dto";
 import { useOfflineRetry } from "@/hooks/useOfflineRetry";
@@ -19,7 +20,7 @@ const WorkoutRunner = dynamic(
 const MARK_ICONS = { rest: BedDouble, missed: CircleSlash, deload: TrendingDown } as const;
 
 export function WorkoutPlanCard() {
-  const { t } = useLang();
+  const { t, unit } = useLang();
   const [plan, setPlan] = useState<WorkoutPlanDTO | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -144,7 +145,7 @@ export function WorkoutPlanCard() {
                     <bdi dir="ltr">
                       {item.targetSets}×{item.targetReps}
                     </bdi>
-                    {item.loadKg > 0 ? ` · ${item.loadKg} kg` : ""}
+                    {item.loadKg > 0 ? ` · ${formatLoad(item.loadKg, unit)}` : ""}
                   </p>
                 </div>
                 <div className="lb-plan__do">
@@ -259,7 +260,7 @@ export function WorkoutPlanCard() {
                 </span>
                 <span className="lb-tpl__cta">
                   {t("workout.apply")}
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden />
                 </span>
               </button>
             );

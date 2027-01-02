@@ -98,7 +98,7 @@ Important (degraded behaviour if missing):
 - `CRON_SECRET` — gates `/api/cron/*` and the detailed `/api/health` output.
   Must have **no leading/trailing whitespace** (the platform rejects it otherwise).
 - `SENTRY_DSN` / `NEXT_PUBLIC_SENTRY_DSN` — error tracking.
-- `SENDER_API_KEY` — waitlist/subscribe (Sender.net).
+- `SENDER_API_KEY` — removes old waiting-list subscribers at Sender.net when an account is deleted.
 - `VAPID_*`, Firebase (`FCM`) creds — push notifications.
 
 After changing a Railway variable, **redeploy** the service for it to take effect.
@@ -250,7 +250,6 @@ Severity taxonomy + on-call checklist: [`docs/reliability/incident-response.md`]
 | Health `database: down` | Supabase outage / bad service key | Check Supabase status; verify `SUPABASE_SERVICE_ROLE_KEY` |
 | AI chat failing, health `ai: degraded/down` | Provider outage → circuit breaker open | Wait for breaker half-open; check provider status/keys. High-risk safety replies still return without a model call. |
 | Library plan apply fails | Phase 3 SQL not applied | Apply `supabase/migrations/20260826150000_phase3_workout_plans.sql`. Daily workout increment still works. |
-| Waitlist signups failing | `SENDER_API_KEY` missing/invalid | Set key in Railway; retry |
 | Build fails in CI on env | Missing build-safe placeholder | Placeholders are set in `.github/workflows/ci.yml` |
 
 ## 10. Local development

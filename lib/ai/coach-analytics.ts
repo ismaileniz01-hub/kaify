@@ -1,6 +1,9 @@
 import { createAdminSupabaseClient } from "@/lib/supabase/admin";
 import { encryptMessageContent } from "@/lib/security/field-crypto";
-import { resolveLocale } from "@/lib/i18n/dictionary";
+import { interpolate, loadDict, resolveLocale } from "@/lib/i18n/dictionary";
+import { formatNumber } from "@/lib/i18n/format";
+import { serverCopy } from "@/lib/i18n/server-copy";
+import { confirmationSummaryLine } from "@/lib/analytics/confirmation-client";
 import { createPendingAnalyticsCard } from "@/lib/services/analytics-confirmation.service";
 import {
   confirmationCardFromPending,
@@ -36,16 +39,17 @@ async function attachConfirmationToMessage(params: {
     .maybeSingle();
   const locale = resolveLocale(profile?.locale);
 
+  const dict = await loadDict(locale);
+  const summary = confirmationSummaryLine(
+    params.card,
+    (key, values) => interpolate(dict[key] ?? key, values),
+    (value, digits = 0) => formatNumber(value, locale, { maximumFractionDigits: digits }),
+  );
   const content =
     locale === "tr"
-      ? `Harika iş! Analiz sayfana şunu eklememi onaylıyor musun? ${params.card.summary}`
-      : locale === "de"
-        ? `Starke Arbeit! Soll ich das zu deiner Analyse hinzufügen? ${params.card.summary}`
-        : locale === "es"
-          ? `¡Buen trabajo! ¿Lo añado a tu analítica? ${params.card.summary}`
-          : locale === "ar"
-            ? `عمل رائع! هل أضيف هذا إلى تحليلك؟ ${params.card.summary}`
-            : `Great work! Should I add this to your analytics? ${params.card.summary}`;
+      ? `Harika iş! Analiz sayfana şunu eklememi onaylıyor musun? ${summary}`
+      : (serverCopy(locale, "card.ask", { summary }) ??
+        `Great work! Should I add this to your analytics? ${summary}`);
 
   // The whole card, so it opens with its numbers after a reload too.
   const confirmationData = { confirmation: params.card };

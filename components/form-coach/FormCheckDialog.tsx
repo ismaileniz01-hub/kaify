@@ -78,7 +78,7 @@ function useSteady<T>(value: T, ms: number): T {
 }
 
 export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, onClose, onUseReps, series }: Props) {
-  const { instruction, text, lang, guideLang } = guide;
+  const { instruction, text, lang } = guide;
   const { ui, status, issues } = text;
   const isTimer = instruction.level === "timer";
   const isReps = instruction.mode === "reps" && !isTimer;
@@ -112,9 +112,7 @@ export function FormCheckDialog({ guide, name, targetReps, targetSeconds = 0, on
   const reachCheck = instruction.checks.find(({ detect }) => detect.by === "reach" && detect.end === "turn");
   const wholeRep = reachCheck
     ? issues[reachCheck.id].cue
-    : guideLang === lang
-      ? text.exercises[instruction.textKey].good
-      : issues.partial_top.cue;
+    : text.exercises[instruction.textKey].good;
   const hint = live?.tooShort ? wholeRep : null;
   const noticed = !live
     ? null

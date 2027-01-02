@@ -1,1 +1,314 @@
-{}
+{
+  "af": {
+    "back": "Terug na aanmelding",
+    "opening": "Maak Kaify oop…",
+    "retry": "Probeer weer",
+    "sessionMissing": "Jou sessiebesonderhede ontbreek. Maak die toep toe en weer oop."
+  },
+  "ar": {
+    "back": "العودة إلى تسجيل الدخول",
+    "opening": "جارٍ فتح Kaify…",
+    "retry": "حاول مرة أخرى",
+    "sessionMissing": "بيانات جلستك مفقودة. أغلق التطبيق وافتحه من جديد."
+  },
+  "az": {
+    "back": "Girişə qayıt",
+    "opening": "Kaify açılır…",
+    "retry": "Yenidən cəhd et",
+    "sessionMissing": "Sessiya məlumatların yoxdur. Tətbiqi bağla və yenidən aç."
+  },
+  "be": {
+    "back": "Назад да ўваходу",
+    "opening": "Адкрываю Kaify…",
+    "retry": "Паспрабаваць яшчэ раз",
+    "sessionMissing": "Не хапае звестак пра твой сеанс. Закрый праграму і адкрый зноў."
+  },
+  "bg": {
+    "back": "Обратно към входа",
+    "opening": "Отварям Kaify…",
+    "retry": "Опитай пак",
+    "sessionMissing": "Липсват данни за сесията ти. Затвори приложението и го отвори пак."
+  },
+  "bn": {
+    "back": "লগ ইনে ফিরুন",
+    "opening": "Kaify খুলছে…",
+    "retry": "আরেকবার চেষ্টা করুন",
+    "sessionMissing": "সেশনের তথ্য নেই। অ্যাপ বন্ধ করে আবার খুলুন।"
+  },
+  "bs": {
+    "back": "Nazad na prijavu",
+    "opening": "Otvaram Kaify…",
+    "retry": "Pokušaj ponovo",
+    "sessionMissing": "Nedostaju podaci o tvojoj prijavi. Zatvori aplikaciju i ponovo je otvori."
+  },
+  "cs": {
+    "back": "Zpět k přihlášení",
+    "opening": "Otevírám Kaify…",
+    "retry": "Zkusit znovu",
+    "sessionMissing": "Chybí údaje o tvém přihlášení. Zavři aplikaci a otevři ji znovu."
+  },
+  "da": {
+    "back": "Tilbage til login",
+    "opening": "Åbner Kaify…",
+    "retry": "Prøv én gang til",
+    "sessionMissing": "Dine sessionsoplysninger mangler. Luk appen, og åbn den igen."
+  },
+  "de": {
+    "back": "Zurück zur Anmeldung",
+    "opening": "Kaify wird geöffnet…",
+    "retry": "Noch einmal versuchen",
+    "sessionMissing": "Deine Sitzungsdaten fehlen. Schließe die App und öffne sie wieder."
+  },
+  "el": {
+    "back": "Πίσω στη σύνδεση",
+    "opening": "Ανοίγει το Kaify…",
+    "retry": "Δοκίμασε ξανά",
+    "sessionMissing": "Λείπουν τα στοιχεία της σύνδεσής σου. Κλείσε την εφαρμογή και άνοιξέ την ξανά."
+  },
+  "es": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
+  },
+  "es-ar": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cerrá la app y abrila de nuevo."
+  },
+  "es-mx": {
+    "back": "Volver al inicio de sesión",
+    "opening": "Abriendo Kaify…",
+    "retry": "Intentar de nuevo",
+    "sessionMissing": "Faltan los datos de tu sesión. Cierra la app y ábrela de nuevo."
+  },
+  "et": {
+    "back": "Tagasi sisselogimise juurde",
+    "opening": "Avan Kaifyt…",
+    "retry": "Proovi uuesti",
+    "sessionMissing": "Sinu seansi andmed puuduvad. Sulge rakendus ja ava uuesti."
+  },
+  "fa": {
+    "back": "بازگشت به ورود",
+    "opening": "Kaify باز می‌شود…",
+    "retry": "دوباره تلاش کنید",
+    "sessionMissing": "اطلاعات نشست شما نیست. برنامه را ببندید و دوباره باز کنید."
+  },
+  "fi": {
+    "back": "Takaisin kirjautumiseen",
+    "opening": "Avataan Kaifya…",
+    "retry": "Yritä uudelleen",
+    "sessionMissing": "Istuntosi tiedot puuttuvat. Sulje sovellus ja avaa se uudelleen."
+  },
+  "fr": {
+    "back": "Retour à la connexion",
+    "opening": "Ouverture de Kaify…",
+    "retry": "Réessayer",
+    "sessionMissing": "Les informations de ta session manquent. Ferme l'app et rouvre-la."
+  },
+  "he": {
+    "back": "חזרה לכניסה",
+    "opening": "Kaify נפתחת…",
+    "retry": "לנסות שוב",
+    "sessionMissing": "חסרים פרטי ההתחברות. כדאי לסגור את האפליקציה ולפתוח שוב."
+  },
+  "hi": {
+    "back": "लॉग इन पर लौटें",
+    "opening": "Kaify खुल रहा है…",
+    "retry": "फिर कोशिश करें",
+    "sessionMissing": "सेशन की जानकारी नहीं मिली। ऐप बंद करके फिर खोलें।"
+  },
+  "hr": {
+    "back": "Natrag na prijavu",
+    "opening": "Otvaram Kaify…",
+    "retry": "Pokušaj ponovno",
+    "sessionMissing": "Nedostaju podaci o tvojoj prijavi. Zatvori aplikaciju i ponovno je otvori."
+  },
+  "hu": {
+    "back": "Vissza a belépéshez",
+    "opening": "Kaify megnyitása…",
+    "retry": "Próbáld újra",
+    "sessionMissing": "Hiányoznak a munkameneted adatai. Zárd be az appot, és nyisd meg újra."
+  },
+  "id": {
+    "back": "Kembali ke halaman masuk",
+    "opening": "Membuka Kaify…",
+    "retry": "Coba sekali lagi",
+    "sessionMissing": "Detail sesimu hilang. Tutup aplikasi lalu buka lagi."
+  },
+  "is": {
+    "back": "Til baka í innskráningu",
+    "opening": "Opna Kaify…",
+    "retry": "Reyna aftur",
+    "sessionMissing": "Upplýsingar um innskráninguna vantar. Lokaðu appinu og opnaðu það aftur."
+  },
+  "it": {
+    "back": "Torna all'accesso",
+    "opening": "Apertura di Kaify…",
+    "retry": "Riprova",
+    "sessionMissing": "Mancano i dati della sessione. Chiudi l'app e riaprila."
+  },
+  "ja": {
+    "back": "ログインに戻る",
+    "opening": "Kaifyを開いています…",
+    "retry": "もう一度試す",
+    "sessionMissing": "セッション情報が見つかりません。アプリを閉じて、もう一度開いてください。"
+  },
+  "kk": {
+    "back": "Кіру бетіне оралу",
+    "opening": "Kaify ашылуда…",
+    "retry": "Қайтадан көру",
+    "sessionMissing": "Сеанс мәліметтерің жоқ. Қолданбаны жауып, қайта аш."
+  },
+  "ko": {
+    "back": "로그인으로 돌아가기",
+    "opening": "Kaify를 여는 중…",
+    "retry": "다시 해 보기",
+    "sessionMissing": "세션 정보가 없어요. 앱을 닫고 다시 열어 주세요."
+  },
+  "lb": {
+    "back": "Zréck bei d'Umeldung",
+    "opening": "Kaify geet op…",
+    "retry": "Nach eng Kéier probéieren",
+    "sessionMissing": "D'Detailer vun denger Sëtzung feelen. Maach d'App zou an erëm op."
+  },
+  "lt": {
+    "back": "Atgal į prisijungimą",
+    "opening": "Atidaroma Kaify…",
+    "retry": "Bandyti dar kartą",
+    "sessionMissing": "Trūksta tavo sesijos duomenų. Uždaryk programėlę ir atidaryk iš naujo."
+  },
+  "lv": {
+    "back": "Atpakaļ uz pierakstīšanos",
+    "opening": "Atveru Kaify…",
+    "retry": "Mēģināt vēlreiz",
+    "sessionMissing": "Trūkst tavas sesijas datu. Aizver lietotni un atver vēlreiz."
+  },
+  "mk": {
+    "back": "Назад кон најавата",
+    "opening": "Го отворам Kaify…",
+    "retry": "Обиди се пак",
+    "sessionMissing": "Недостигаат податоци за твојата сесија. Затвори ја апликацијата и отвори ја пак."
+  },
+  "ms": {
+    "back": "Kembali ke log masuk",
+    "opening": "Kaify sedang dibuka…",
+    "retry": "Cuba semula",
+    "sessionMissing": "Butiran sesi anda tiada. Tutup aplikasi dan buka semula."
+  },
+  "mt": {
+    "back": "Lura għad-dħul",
+    "opening": "Qed jinfetaħ Kaify…",
+    "retry": "Erġa' pprova",
+    "sessionMissing": "Id-dettalji tas-sessjoni nieqsa. Agħlaq l-app u erġa' iftaħha."
+  },
+  "nl": {
+    "back": "Terug naar inloggen",
+    "opening": "Kaify wordt geopend…",
+    "retry": "Nog eens proberen",
+    "sessionMissing": "Je sessiegegevens ontbreken. Sluit de app en open hem opnieuw."
+  },
+  "no": {
+    "back": "Tilbake til innloggingen",
+    "opening": "Åpner Kaify…",
+    "retry": "Prøv en gang til",
+    "sessionMissing": "Øktopplysningene dine mangler. Lukk appen og åpne den på nytt."
+  },
+  "pl": {
+    "back": "Wróć do logowania",
+    "opening": "Otwieranie Kaify…",
+    "retry": "Jeszcze raz",
+    "sessionMissing": "Brakuje danych sesji. Zamknij aplikację i otwórz ją ponownie."
+  },
+  "pt": {
+    "back": "Voltar para o acesso",
+    "opening": "Abrindo o Kaify…",
+    "retry": "Tentar de novo",
+    "sessionMissing": "Faltam os dados da sua sessão. Feche o app e abra de novo."
+  },
+  "ro": {
+    "back": "Înapoi la conectare",
+    "opening": "Se deschide Kaify…",
+    "retry": "Încearcă din nou",
+    "sessionMissing": "Lipsesc datele sesiunii tale. Închide aplicația și deschide-o din nou."
+  },
+  "ru": {
+    "back": "Назад ко входу",
+    "opening": "Открываем Kaify…",
+    "retry": "Попробовать снова",
+    "sessionMissing": "Нет данных сеанса. Закрой приложение и открой его снова."
+  },
+  "sk": {
+    "back": "Späť na prihlásenie",
+    "opening": "Otváram Kaify…",
+    "retry": "Skúsiť znova",
+    "sessionMissing": "Chýbajú údaje o tvojom prihlásení. Zavri aplikáciu a otvor ju znova."
+  },
+  "sl": {
+    "back": "Nazaj na prijavo",
+    "opening": "Odpiram Kaify…",
+    "retry": "Poskusi znova",
+    "sessionMissing": "Manjkajo podatki o tvoji prijavi. Zapri aplikacijo in jo znova odpri."
+  },
+  "sq": {
+    "back": "Kthehu te kyçja",
+    "opening": "Po hapet Kaify…",
+    "retry": "Provo përsëri",
+    "sessionMissing": "Mungojnë të dhënat e sesionit. Mbylle aplikacionin dhe hape përsëri."
+  },
+  "sr": {
+    "back": "Назад на пријаву",
+    "opening": "Отварам Kaify…",
+    "retry": "Покушај поново",
+    "sessionMissing": "Недостају подаци о твојој пријави. Затвори апликацију и поново је отвори."
+  },
+  "sv": {
+    "back": "Tillbaka till inloggningen",
+    "opening": "Öppnar Kaify…",
+    "retry": "Ett försök till",
+    "sessionMissing": "Dina sessionsuppgifter saknas. Stäng appen och öppna den igen."
+  },
+  "th": {
+    "back": "กลับไปหน้าเข้าสู่ระบบ",
+    "opening": "กำลังเปิด Kaify…",
+    "retry": "ลองอีกครั้ง",
+    "sessionMissing": "ไม่พบข้อมูลเซสชันของคุณ ปิดแอปแล้วเปิดใหม่"
+  },
+  "uk": {
+    "back": "Назад до входу",
+    "opening": "Відкриваю Kaify…",
+    "retry": "Ще одна спроба",
+    "sessionMissing": "Бракує даних сеансу. Закрий застосунок і відкрий його знову."
+  },
+  "ur": {
+    "back": "لاگ ان پر واپس",
+    "opening": "Kaify کھل رہی ہے…",
+    "retry": "پھر کوشش کریں",
+    "sessionMissing": "سیشن کی معلومات نہیں ملیں۔ ایپ بند کر کے دوبارہ کھولیں۔"
+  },
+  "uz": {
+    "back": "Kirishga qaytish",
+    "opening": "Kaify ochilmoqda…",
+    "retry": "Qayta urinish",
+    "sessionMissing": "Seans maʼlumotlaringiz yoʻq. Ilovani yopib, qayta oching."
+  },
+  "vi": {
+    "back": "Quay lại đăng nhập",
+    "opening": "Đang mở Kaify…",
+    "retry": "Thử lại",
+    "sessionMissing": "Thiếu thông tin phiên đăng nhập. Hãy đóng ứng dụng rồi mở lại."
+  },
+  "yo": {
+    "back": "Padà sí ìwọlé",
+    "opening": "Kaify ń ṣí…",
+    "retry": "Gbìyànjú lẹ́ẹ̀kan sí i",
+    "sessionMissing": "A kò rí ìsọfúnni ìwọlé rẹ. Pa áàpù náà dé, kí o sì tún un ṣí."
+  },
+  "zh-CN": {
+    "back": "返回登录",
+    "opening": "正在打开 Kaify…",
+    "retry": "再试一次",
+    "sessionMissing": "缺少会话信息。请关闭应用后重新打开。"
+  }
+}

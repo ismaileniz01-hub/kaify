@@ -26,16 +26,21 @@ export const AI_RATE_LIMITS = {
   profile_delete: { requests: 2, windowMs: 24 * 60 * 60 * 1000 },
   /** Creem checkout session creation (each call creates a provider checkout). */
   billing_checkout: { requests: 10, windowMs: 10 * 60 * 1000 },
-  waitlist: { requests: 5, windowMs: 60 * 60 * 1000 },
-  subscribe: { requests: 5, windowMs: 60 * 60 * 1000 },
   /** Browser CSP reports — public, fail-open would invite log floods. */
   csp_report: { requests: 40, windowMs: 60 * 1000 },
-  /** Same-origin avatar proxy for leaderboard / public surfaces. */
-  public_media: { requests: 120, windowMs: 60 * 1000 },
-  /** Email OTP send — separate from waitlist subscribe to avoid shared IP buckets. */
-  otp_send: { requests: 12, windowMs: 15 * 60 * 1000 },
-  /** Email OTP verify attempts (wrong codes, retries). */
-  otp_verify: { requests: 24, windowMs: 15 * 60 * 1000 },
+  /** Same-origin avatar proxy: a list of members asks for dozens at once. */
+  public_media: { requests: 600, windowMs: 60 * 1000 },
+  /** Usage events and web-vitals beacons, sent in the background. */
+  client_beacon: { requests: 240, windowMs: 60 * 1000 },
+  /**
+   * Email OTP send, per address. Wide enough for a gym or carrier network
+   * signing up together; one mailbox is held to OTP_TARGET_* below.
+   */
+  otp_send: { requests: 40, windowMs: 15 * 60 * 1000 },
+  /** Email OTP verify, per address; guesses per mailbox: OTP_VERIFY_TARGET_RATE_LIMIT. */
+  otp_verify: { requests: 80, windowMs: 15 * 60 * 1000 },
+  /** Password sign-in, per address; guesses per account: PASSWORD_LOGIN_TARGET_RATE_LIMIT. */
+  password_login: { requests: 40, windowMs: 15 * 60 * 1000 },
   /**
    * Token refresh / cookie establish / native handoff / logout. Needs a valid
    * token or one-time ticket, so it is not a brute-force surface; kept apart
@@ -58,6 +63,20 @@ export const AI_RATE_LIMITS = {
 } as const;
 
 export type AiRateAction = keyof typeof AI_RATE_LIMITS;
+
+/** Limits counted per address, for routes without a signed-in user. */
+export type PublicRateAction = Extract<
+  AiRateAction,
+  | "otp_send"
+  | "otp_verify"
+  | "password_login"
+  | "auth_session"
+  | "health_probe"
+  | "health_sync"
+  | "csp_report"
+  | "public_media"
+  | "client_beacon"
+>;
 
 /** Soft reads / bootstrap: if Upstash is down, prefer memory fallback over blanking the app. */
 const FAIL_OPEN_ACTIONS = new Set<AiRateAction>([
@@ -89,18 +108,7 @@ export async function enforceUserRateLimit(
 /** IP-scoped limits for unauthenticated public endpoints. */
 export async function enforcePublicRateLimit(
   ip: string,
-  action: Extract<
-    AiRateAction,
-    | "waitlist"
-    | "subscribe"
-    | "otp_send"
-    | "otp_verify"
-    | "auth_session"
-    | "health_probe"
-    | "health_sync"
-    | "csp_report"
-    | "public_media"
-  >,
+  action: PublicRateAction,
 ): Promise<void> {
   const config = AI_RATE_LIMITS[action];
   // Health liveness must remain probeable without Upstash (CI + uptime monitors).
@@ -169,7 +177,8 @@ export const OTP_VERIFY_EMAIL_CEILING = {
  * nothing, so that path gets its own budget per IP and in total (K-014).
  */
 export const OTP_NATIVE_SEND_IP_LIMIT = {
-  requests: 10,
+  // Phones on one carrier or gym network share an address.
+  requests: 30,
   windowMs: 60 * 60 * 1000,
 } as const;
 

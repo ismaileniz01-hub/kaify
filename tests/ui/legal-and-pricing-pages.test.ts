@@ -9,10 +9,7 @@ import { join } from "node:path";
 import { NextRequest } from "next/server";
 import { describe, expect, it } from "vitest";
 import en from "@/lib/lang/en.json";
-import siteEn from "@/lib/lang/site/en.json";
-import siteTr from "@/lib/lang/site/tr.json";
 import tr from "@/lib/lang/tr.json";
-import { readCssWithImports } from "../helpers/css";
 import { middleware } from "@/middleware";
 
 const read = (p: string) => readFileSync(join(process.cwd(), p), "utf8");
@@ -24,7 +21,7 @@ describe("legal pages declare their content language (K-082)", () => {
       expect(read(`components/legal/${f}.tsx`)).toMatch(/lang=\{lang === "tr" \? "tr" : "en"\}/);
     }
     const shell = read("components/legal/LegalPageShell.tsx");
-    expect(shell).toMatch(/<main [^>]*lang=\{contentLang\}/);
+    expect(shell).toMatch(/<main lang=\{contentLang\}/);
     expect(shell).toMatch(/<p lang=\{contentLang \?\? "en"\}/);
   });
 
@@ -38,15 +35,15 @@ describe("legal pages declare their content language (K-082)", () => {
 describe("legal nav fits small screens (K-084)", () => {
   it("wraps and is a named landmark", () => {
     const shell = read("components/legal/LegalPageShell.tsx");
-    expect(shell).toMatch(/<nav\s+aria-label=\{t\("legal\.nav_label"\)\}\s+className="lg-nav"/);
-    expect(readCssWithImports("app/styles/site/legal.css")).toMatch(/\.lg-nav \{[^}]*flex-wrap: wrap;/);
+    expect(shell).toMatch(/<nav\s+aria-label=\{t\("legal\.nav_label"\)\}\s+className="flex min-w-0 flex-wrap/);
+    expect(shell).not.toMatch(/className="flex gap-4 text-xs/);
     for (const dict of [en, tr] as Record<string, string>[]) expect(dict["legal.nav_label"]).toBeTruthy();
   });
 });
 
 describe("/pricing renders its content on the server (K-083)", () => {
   it("only a confirmed native shell gets the spinner", () => {
-    const page = read("components/site/pricing/PricingPage.tsx");
+    const page = read("components/landing/PricingPage.tsx");
     expect(page).toMatch(/if \(native === true\) \{/);
     expect(page).not.toMatch(/native !== false/);
   });
@@ -68,15 +65,15 @@ describe("no dead store buttons or 'free' promise (K-085)", () => {
     expect(links).not.toMatch(/apps\.apple\.com\/app\/kaify"/);
     expect(links).toMatch(/NEXT_PUBLIC_APP_STORE_URL\?\.trim\(\) \|\| null/);
     expect(links).toMatch(/NEXT_PUBLIC_PLAY_STORE_URL\?\.trim\(\) \|\| null/);
-    expect(read("components/site/StoreLinks.tsx")).toMatch(
+    expect(read("components/landing/StoreDownloadButtons.tsx")).toMatch(
       /if \(!APP_STORE_URL && !PLAY_STORE_URL\) return null;/,
     );
   });
 
-  it("no text of the public site promises a free product", () => {
-    for (const dict of [siteEn, siteTr] as Record<string, string>[]) {
-      const free = Object.entries(dict).filter(([, text]) => /\bfree\b|ücretsiz|bedava/i.test(text));
-      expect(free).toEqual([]);
+  it("signup and store copy do not promise a free product", () => {
+    for (const dict of [en, tr] as Record<string, string>[]) {
+      expect(dict["signup.page.title"]).not.toMatch(/free|ücretsiz/i);
+      expect(dict["landing.store.download_free"]).not.toMatch(/free|ücretsiz/i);
     }
   });
 });

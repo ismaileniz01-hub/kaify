@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   formatDate,
@@ -51,5 +52,17 @@ describe("locale-aware formatting", () => {
     expect(
       formatRelativeShort("2026-08-05T11:45:00.000Z", "tr", t, now),
     ).toBe("15dk");
+  });
+});
+
+describe("words with two meanings", () => {
+  it("calls the muscle Back by its own word, never \"go back\"", () => {
+    for (const file of readdirSync("lib/lang")) {
+      if (!file.endsWith(".json") || file === "en.json") continue;
+      const words = JSON.parse(readFileSync(`lib/lang/${file}`, "utf8")) as Record<string, string>;
+      expect(words["exercise.back"], file).toBeTruthy();
+      expect(words["exercise.back"], file).toBe(words["analysis.back"]);
+      expect(words["exercise.back"], file).not.toBe(words["nav.back"]);
+    }
   });
 });

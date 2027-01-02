@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { bmiBand, bmiScalePercent, bmiTone } from "@/lib/health/bmi";
+import { bmiBand, bmiScalePercent, bmiTone, type BmiBand } from "@/lib/health/bmi";
 import { useLang } from "@/lib/lang-context";
 import styles from "./BmiFlash.module.css";
+
+const EMOJI: Record<BmiBand, string> = {
+  very_low: "🚨",
+  low: "⚠️",
+  healthy: "💪",
+  high: "⚠️",
+  very_high: "🚨",
+};
 
 /** How long the result stays on screen before the wizard moves on. */
 export const BMI_FLASH_MS = 2600;
@@ -60,15 +68,19 @@ export function BmiFlash({ bmi, onDone }: Props) {
       aria-live="polite"
       aria-label={`${t("signup.bmi.label")} ${bmi.toFixed(1)}. ${t(`signup.bmi.band.${band}` as "signup.bmi.band.healthy")}`}
     >
+      <span className={styles.halo} aria-hidden />
       <span className={styles.label}>{t("signup.bmi.label")}</span>
       <span className={styles.value}>{shown.toFixed(1)}</span>
-      <span className={styles.band}>
+      <span className={styles.badge}>
+        <span className={styles.emoji} aria-hidden>
+          {EMOJI[band]}
+        </span>
         {t(`signup.bmi.band.${band}` as "signup.bmi.band.healthy")}
       </span>
       <span className={styles.scale} aria-hidden>
-        <span className={styles.marker} style={{ transform: `translateX(${marker}%)` }} />
+        <span className={styles.marker} style={{ left: `${marker}%` }} />
       </span>
-      <span className={styles.ticks} aria-hidden>
+      <span className={styles.scaleLabels} aria-hidden>
         {SCALE_TICKS.map((tick) => (
           <span key={tick} style={{ left: `${bmiScalePercent(tick)}%` }}>
             {tick}
@@ -77,7 +89,7 @@ export function BmiFlash({ bmi, onDone }: Props) {
       </span>
       <span className={styles.note}>{t(`signup.bmi.note.${tone}` as "signup.bmi.note.green")}</span>
       <span className={styles.progress} aria-hidden>
-        <span style={{ animationDuration: `${BMI_FLASH_MS}ms` }} />
+        <span className={styles.progressFill} style={{ animationDuration: `${BMI_FLASH_MS}ms` }} />
       </span>
     </button>
   );

@@ -14,6 +14,9 @@ const read = (code: string) =>
 
 const LEGAL_KEYS = [
   "consent.terms.desc",
+  "consent.notice_read",
+  "consent.later",
+  "checkout.terms_consent",
   "consent.ai.desc",
   "consent.ai.health",
   "consent.ai.processing",
@@ -23,6 +26,7 @@ const LEGAL_KEYS = [
   "consent.revoke.desc",
   "consent.revoke.push.desc",
   "notif.push.consent_checkbox",
+  "cookies.banner.short",
   "cookies.prefs.essential_desc",
   "cookies.prefs.analytics_desc",
   "cookies.prefs.gpc",
@@ -32,10 +36,8 @@ const LEGAL_KEYS = [
   "delete_account.deleted.body",
   "delete_account.retained.body",
   "delete_account.timeline.body",
+  "pricing.withdrawal_consent",
 ];
-
-/** What a buyer agrees to; these texts live with the public site. */
-const CHECKOUT_KEYS = ["pricing.withdrawal_consent", "checkout.terms_consent"];
 
 const en = read("en");
 const locales = readdirSync(LANG_DIR)
@@ -46,15 +48,12 @@ const locales = readdirSync(LANG_DIR)
 describe("consent and deletion texts are translated (K-077)", () => {
   it("covers every legal key in English", () => {
     for (const key of LEGAL_KEYS) expect(en[key], key).toBeTruthy();
-    for (const key of CHECKOUT_KEYS) expect(read("site/en")[key], key).toBeTruthy();
   });
 
   it.each(locales)("%s has no English consent or deletion text", (code) => {
     const dict = read(code);
     const english = LEGAL_KEYS.filter((k) => dict[k] === en[k]);
     expect(english).toEqual([]);
-    const site = read(`site/${code}`);
-    expect(CHECKOUT_KEYS.filter((k) => !site[k] || site[k] === read("site/en")[k])).toEqual([]);
   });
 
   it.each(locales)("%s keeps placeholders intact", (code) => {

@@ -6,11 +6,10 @@ import { parseJsonWithLimit } from "@/lib/security/body-limit";
 import { resolveAppUrl } from "@/lib/app-url";
 import { checkoutDonePath } from "@/lib/auth/post-auth-redirect";
 import {
-  getCreemOneTimeProductId,
+  PLAN_TIER,
   getCreemProductId,
   getCreemTrialProductId,
   isCreemServerConfigured,
-  PLAN_TIER,
 } from "@/lib/billing/creem-config";
 import { createCreemCheckout } from "@/lib/billing/creem-server";
 import { retryWindowStart } from "@/lib/billing/subscription-state";
@@ -22,11 +21,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const requestSchema = z.object({
-  /**
-   * "one_time": the €3,400 lifetime order; its webhook grants Premium for life.
-   * "trial": the $1.99 paid 3-day trial (one order, once per account).
-   */
-  planId: z.enum(["essential", "pro", "premium", "one_time", "trial"]),
+  /** "trial": the $1.99 paid 3-day trial (one order, once per account). */
+  planId: z.enum(["essential", "pro", "premium", "trial"]),
   interval: z.enum(["monthly", "yearly"]).default("monthly"),
   /** Immediate performance requested; withdrawal right acknowledged (/refund §3). */
   withdrawalConsent: z.literal(true),
@@ -61,32 +57,6 @@ export const POST = defineRoute(
       throw new ApiError("VALIDATION_ERROR", "Choose a plan and confirm the withdrawal notice.");
     }
     const { planId, interval, discountCode } = parsed.data;
-
-    // A one-time order: no subscription to clash with and no discount codes.
-    // The webhook grants lifetime Premium (lib/services/creem-lifetime.ts).
-    if (planId === "one_time") {
-      const oneTimeProduct = getCreemOneTimeProductId();
-      if (!oneTimeProduct) {
-        throw new ApiError("SERVICE_UNAVAILABLE", "This payment is not available right now.");
-      }
-      const order = await createCreemCheckout({
-        product_id: oneTimeProduct,
-        request_id: randomUUID(),
-        success_url: `${resolveAppUrl()}${checkoutDonePath("premium_max")}`,
-        ...(user.email ? { customer: { email: user.email } } : {}),
-        metadata: {
-          user_id: user.id,
-          plan: "one_time",
-          interval: "one_time",
-          withdrawal_waiver_at: new Date().toISOString(),
-        },
-      });
-      if (!order.checkout_url?.startsWith("https://")) {
-        logger.error("[billing] creem checkout without url", { checkoutId: order.id });
-        throw new ApiError("INTERNAL_ERROR", "Checkout could not be started.");
-      }
-      return { url: order.checkout_url };
-    }
 
     // The paid 3-day trial: one card order, once per account, never renews.
     // Its webhook grants the trial tier (lib/services/creem-trial.ts).

@@ -51,6 +51,8 @@ describe("coach presence", () => {
 
   it("knows when the coach is writing", () => {
     expect(isCoachWriting([{ from: "coach", streaming: true }])).toBe(true);
+    expect(isCoachWriting([{ from: "coach", fresh: true }])).toBe(true);
+    expect(isCoachWriting([{ from: "coach", fresh: true, written: true }])).toBe(false);
     expect(isCoachWriting([{ from: "coach" }, { from: "user", streaming: true }])).toBe(false);
   });
 });

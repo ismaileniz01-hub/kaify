@@ -14,7 +14,6 @@ export function AppIconShelf({
   support,
   balance,
   busy,
-  signedIn,
   onBuy,
   onApply,
 }: {
@@ -24,7 +23,6 @@ export function AppIconShelf({
   support: AppIconSupport | null;
   balance: number;
   busy: AppIconId | null;
-  signedIn: boolean;
   onBuy: (icon: AppIconOffer) => void;
   onApply: (icon: AppIconOffer) => void;
 }) {
@@ -106,13 +104,13 @@ export function AppIconShelf({
                 <button
                   type="button"
                   className="mk-aura__btn"
-                  data-kind={short || !signedIn ? "short" : "buy"}
+                  data-kind={short ? "short" : "buy"}
                   disabled={busy !== null}
                   aria-busy={isBusy || undefined}
                   aria-label={`${t("market.buy")} · ${name} · ${icon.price}`}
                   onClick={() => onBuy(icon)}
                 >
-                  {short || !signedIn ? <Lock className="h-3.5 w-3.5" /> : <GemIcon size={14} />}
+                  {short ? <Lock className="h-3.5 w-3.5" /> : <GemIcon size={14} />}
                   {isBusy ? t("market.buying") : icon.price}
                 </button>
               )}

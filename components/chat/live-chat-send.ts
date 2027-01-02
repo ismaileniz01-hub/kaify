@@ -41,6 +41,7 @@ import {
   VISION_COACHES,
   PERSISTED_ID_RE,
   newPersistedMessageId,
+  withSavedId,
   type LiveMessage,
 } from "./live-chat-message";
 
@@ -227,8 +228,7 @@ export async function sendLiveChatText(
                 }
                 if (msg.id === coachMsgId) {
                   return {
-                    ...msg,
-                    id: data.messageId ?? msg.id,
+                    ...withSavedId(msg, data.messageId),
                     text: finalText || msg.text,
                     streaming: false,
                     messageType: data.messageType as MessageType | undefined,
@@ -240,7 +240,7 @@ export async function sendLiveChatText(
                   typeof data.userMessageId === "string" &&
                   data.userMessageId.length > 0
                 ) {
-                  return { ...msg, id: data.userMessageId };
+                  return withSavedId(msg, data.userMessageId);
                 }
                 return msg;
               }),
@@ -259,8 +259,7 @@ export async function sendLiveChatText(
                 (data.messageId != null && msg.id === data.messageId);
               if (!isTarget) return msg;
               return {
-                ...msg,
-                id: data.messageId ?? msg.id,
+                ...withSavedId(msg, data.messageId),
                 streaming: false,
                 messageType:
                   (data.messageType as MessageType | undefined) ?? msg.messageType,
@@ -487,8 +486,7 @@ export async function uploadLiveChatPhoto(
         prev.map((msg) =>
           msg.id === coachPlaceholderId
             ? {
-                ...msg,
-                id: analysis.messageId ?? coachPlaceholderId,
+                ...withSavedId(msg, analysis.messageId),
                 text: analysis.summary,
                 streaming: false,
                 messageType: coachId === "leo" ? "score" : "analysis",
@@ -506,7 +504,7 @@ export async function uploadLiveChatPhoto(
                 },
               }
             : msg.id === photoUserId
-              ? { ...msg, id: persistedPhotoUserId, photoRetry: undefined }
+              ? { ...withSavedId(msg, persistedPhotoUserId), photoRetry: undefined }
               : msg,
         ),
         persistedPhotoUserId,

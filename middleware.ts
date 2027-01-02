@@ -1,6 +1,7 @@
 import { NextResponse, NextRequest } from "next/server";
 import { getClientIP, isLikelyBot, isAllowedOrigin } from "@/lib/api-security";
-import { checkRateLimit } from "@/lib/rate-limit";
+import { checkRateLimits } from "@/lib/rate-limit";
+import { edgeRateLimitChecks } from "@/lib/security/edge-rate-limit";
 import {
   buildContentSecurityPolicy,
   buildCspReportingEndpoints,
@@ -31,15 +32,9 @@ import {
   NATIVE_HANDOFF_QUERY,
   NATIVE_SESSION_HINT_COOKIE,
 } from "@/lib/native/native-entry-boot";
+import { LANG_COOKIE, langFromRequest } from "@/lib/i18n/request-lang";
+import { WRITTEN_HEADER, publicPath, writtenPath } from "@/lib/i18n/written-pages";
 import { isSuspiciousPath } from "@/lib/security/suspicious-paths";
-
-const RATE_LIMIT_CONFIG = {
-  api: { requests: 400, windowMs: 60 * 1000 },
-  page: { requests: 300, windowMs: 60 * 1000 },
-  health: { requests: 10, windowMs: 60 * 1000 },
-  /** Anonymous marketing/legal — higher ceiling when rate limit still applied. */
-  marketing: { requests: 600, windowMs: 60 * 1000 },
-};
 
 /** Headers native + web clients may send on credentialed API calls. */
 const CORS_ALLOW_HEADERS =
@@ -87,13 +82,6 @@ function attachNativeSessionHint(response: NextResponse): void {
     httpOnly: false,
   });
   response.headers.set("Cache-Control", "private, no-store");
-}
-
-function getRateLimitBucket(pathname: string): keyof typeof RATE_LIMIT_CONFIG {
-  if (pathname === "/api/health") return "health";
-  if (pathname.startsWith("/api/")) return "api";
-  if (isMarketingPath(pathname)) return "marketing";
-  return "page";
 }
 
 /**
@@ -191,7 +179,7 @@ function wantsHtml(request: NextRequest, pathname: string): boolean {
   return (request.headers.get("accept") ?? "").includes("text/html");
 }
 
-const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify Ai</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0a0612;color:#f4f0ff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#b9a2ff}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
+const RATE_LIMITED_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Too many requests — Kaify AI</title><style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#09090b;color:#e4e4e7;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px}a{color:#6ee7b7}</style></head><body><main><h1>Too many requests</h1><p>Please wait a moment, then <a href="">try again</a>.</p></main></body></html>`;
 
 function jsonDenied(
   request: NextRequest,
@@ -230,6 +218,16 @@ export async function middleware(request: NextRequest) {
     isAllowedOrigin(request)
   ) {
     return attachCorsHeaders(request, new NextResponse(null, { status: 204 }));
+  }
+
+  const publicAddress = publicPath(pathname);
+  if (publicAddress) {
+    // Our own rewrite, sent round through the proxy (server bound to another
+    // host name): answer it, or the reader would be redirected in a circle.
+    if (request.headers.has(WRITTEN_HEADER)) return NextResponse.next();
+    const url = request.nextUrl.clone();
+    url.pathname = publicAddress;
+    return NextResponse.redirect(url, 308);
   }
 
   const ip = getClientIP(request);
@@ -359,6 +357,21 @@ export async function middleware(request: NextRequest) {
   // K-119: and no CSRF Set-Cookie, so the prerendered HTML stays cacheable.
   // Anonymous routes need no CSRF token; sign-in pages set it.
   if (isMarketingPath(pathname) && !hasSupabaseAuthCookie(request)) {
+    // The page comes in the reader's language, so nobody waits for its texts.
+    const written = writtenPath(
+      pathname,
+      langFromRequest(request.cookies.get(LANG_COOKIE)?.value, request.headers.get("accept-language")),
+    );
+    if (written) forwardedRequest.headers.set(WRITTEN_HEADER, "1");
+    const response = written
+      ? NextResponse.rewrite(new URL(written + request.nextUrl.search, request.url), {
+          request: { headers: forwardedRequest.headers },
+        })
+      : NextResponse.next({ request: { headers: forwardedRequest.headers } });
+    response.headers.append("Vary", "Accept-Language, Cookie");
+    // One address, many languages, and Next writes its own Vary over ours: no
+    // shared cache may keep a copy. The server still answers from its own.
+    response.headers.set("Cache-Control", "private, no-cache");
     return finalizeResponse(
       forwardedRequest,
       nonce,
@@ -369,6 +382,7 @@ export async function middleware(request: NextRequest) {
       {
         skipSessionRefresh: true,
         skipCsrfCookie: true,
+        response,
       },
     );
   }
@@ -390,13 +404,8 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(login);
   }
 
-  const bucket = getRateLimitBucket(pathname);
-  const config = RATE_LIMIT_CONFIG[bucket];
-  const rateLimit = await checkRateLimit(
-    `${bucket}:${ip}`,
-    config,
-    RATE_LIMIT_SOFT,
-  );
+  const { bucket, checks } = await edgeRateLimitChecks(request, ip);
+  const rateLimit = await checkRateLimits(checks, RATE_LIMIT_SOFT);
 
   if (!rateLimit.allowed) {
     logger.warn("middleware rate limit exceeded", { requestId, bucket, ip });
@@ -440,6 +449,6 @@ export async function middleware(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/static|_next/image|mediapipe/|demos/|site/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    "/((?!_next/static|_next/image|mediapipe/|demos/|marketing/|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
   ],
 };

@@ -5,6 +5,18 @@ import { tryCreateBrowserSupabaseClient } from "@/lib/supabase/client";
 export type SocialProvider = "google" | "apple";
 
 const MESSAGE_TYPE = "kaify-social-email";
+const SIGNUP_RETURN_KEY = "kaify_signup_return";
+
+/** The sign-up page as it was before the provider took over the tab. */
+export function signupReturnPath(): string {
+  try {
+    const search = sessionStorage.getItem(SIGNUP_RETURN_KEY) ?? "";
+    sessionStorage.removeItem(SIGNUP_RETURN_KEY);
+    return /^\?[^#]*$/.test(search) ? `/signup${search}` : "/signup";
+  } catch {
+    return "/signup";
+  }
+}
 
 export class SocialEmailError extends Error {
   constructor(readonly code: "cancelled" | "unavailable" | "no_email" | "failed") {
@@ -92,6 +104,8 @@ export function requestProviderEmail(provider: SocialProvider): Promise<string> 
         if (blocked) {
           try {
             sessionStorage.setItem("kaify_social_pending", "1");
+            // The address of the sign-up page holds the plan chosen on the price list.
+            sessionStorage.setItem(SIGNUP_RETURN_KEY, window.location.search);
           } catch {
             // Same-tab return still works if storage is available on the way back.
           }

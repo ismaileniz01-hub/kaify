@@ -9,7 +9,7 @@ are required in production; boot fails without them.
 - **Checkout:** `POST /api/billing/checkout` (signed-in user, Terms consent,
   withdrawal acknowledgement) creates a Creem checkout server-side and returns
   `checkout_url`. Metadata: `user_id`, `plan`, `interval`, `withdrawal_waiver_at`.
-  Creem returns the buyer to `/checkout/done`, which waits until the plan is really on.
+  Creem returns the buyer to `/checkout/done?plan=<tier>`, which waits until the webhook has switched the plan on.
 - **Webhook:** `POST /api/webhooks/creem`, verified with the `creem-signature`
   header (hex HMAC-SHA256 of the raw body). Events are claimed once in
   `billing_events`; failures return 503 so Creem retries with the same id.
@@ -54,6 +54,8 @@ deployed (deploy the code first, then run the migrations).
 | `CREEM_PRODUCT_PRO_YEARLY` | Kaify Ai Pro (Yearly, 20% off) | $239.90 / year | `prod_4xqyEIcFmP9iDQbke0goS3` |
 | `CREEM_PRODUCT_PREMIUM_MAX_YEARLY` | Kaify Ai Premium (Yearly, 20% off) | $335.90 / year | `prod_6cm8c8AcwC9fjwWGQPqOVx` |
 
-The monthly products and the lifetime product are unchanged. Once the new
+The monthly products are unchanged. The lifetime product is no longer sold
+(2026-12-29): archive it in Creem, but keep `CREEM_PRODUCT_ONE_TIME` set so
+earlier orders keep their access and can be refunded. Once the new
 ids are live, the old yearly products (12 months for the price of 11) can be
 archived in Creem.

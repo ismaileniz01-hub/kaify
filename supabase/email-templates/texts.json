@@ -1,0 +1,542 @@
+{
+ "en": {
+  "confirm_title": "Your verification code",
+  "confirm_body": "Enter this one-time code in Kaify Ai to finish creating your account.",
+  "login_title": "Your login code",
+  "login_body": "Enter this one-time code in the Kaify Ai app to sign in. It expires shortly and can only be used once.",
+  "change_title": "Your email change code",
+  "change_body": "If you asked to change your email address, enter this one-time code in Kaify Ai.",
+  "ignore": "If you didn’t request this code, you can safely ignore this email.",
+  "ignore_change": "If you didn’t ask for this, ignore this email; nothing will change."
+ },
+ "tr": {
+  "confirm_title": "Doğrulama kodun",
+  "confirm_body": "Hesabını oluşturmayı tamamlamak için bu tek kullanımlık kodu Kaify Ai’da gir.",
+  "login_title": "Giriş kodun",
+  "login_body": "Giriş yapmak için bu tek kullanımlık kodu Kaify Ai uygulamasında gir. Kod kısa süre içinde geçersiz olur.",
+  "change_title": "E-posta değişikliği kodun",
+  "change_body": "E-posta adresini değiştirmeyi sen başlattıysan bu tek kullanımlık kodu Kaify Ai’da gir.",
+  "ignore": "Bu kodu sen istemediysen bu e-postayı güvenle yok sayabilirsin.",
+  "ignore_change": "Bu isteği sen yapmadıysan bu e-postayı yok say; adresin değişmez."
+ },
+ "af": {
+  "confirm_title": "Jou bevestigingskode",
+  "confirm_body": "Tik hierdie eenmalige kode in Kaify Ai in om jou rekening klaar te maak.",
+  "login_title": "Jou aanmeldkode",
+  "login_body": "Tik hierdie kode in die Kaify Ai-app in om aan te meld. Dit verval gou en werk net een keer.",
+  "change_title": "Jou kode om jou e-posadres te verander",
+  "change_body": "As jy gevra het om jou e-posadres te verander, tik hierdie eenmalige kode in Kaify Ai in.",
+  "ignore": "As jy nie hierdie kode gevra het nie, kan jy hierdie e-pos gerus ignoreer.",
+  "ignore_change": "As jy dit nie gevra het nie, ignoreer hierdie e-pos. Niks sal verander nie."
+ },
+ "ar": {
+  "confirm_title": "رمز التحقق الخاص بك",
+  "confirm_body": "أدخل هذا الرمز في Kaify Ai لإكمال إنشاء حسابك. يُستخدم مرة واحدة فقط.",
+  "login_title": "رمز تسجيل الدخول",
+  "login_body": "أدخل هذا الرمز في تطبيق Kaify Ai لتسجيل الدخول. تنتهي صلاحيته قريبًا ويُستخدم مرة واحدة فقط.",
+  "change_title": "رمز تغيير البريد الإلكتروني",
+  "change_body": "إذا طلبت تغيير بريدك الإلكتروني، فأدخل هذا الرمز في Kaify Ai. يُستخدم مرة واحدة فقط.",
+  "ignore": "إذا لم تطلب هذا الرمز، يمكنك تجاهل هذه الرسالة بأمان.",
+  "ignore_change": "إذا لم تطلب ذلك، فتجاهل هذه الرسالة؛ لن يتغير شيء."
+ },
+ "az": {
+  "confirm_title": "Təsdiq kodun",
+  "confirm_body": "Hesabını yaratmağı tamamlamaq üçün bu birdəfəlik kodu Kaify Ai-da yaz.",
+  "login_title": "Giriş kodun",
+  "login_body": "Daxil olmaq üçün bu kodu Kaify Ai tətbiqində yaz. Kodun vaxtı tez bitir və yalnız bir dəfə işləyir.",
+  "change_title": "E-poçt dəyişikliyi kodun",
+  "change_body": "E-poçt ünvanını dəyişmək istəmisənsə, bu birdəfəlik kodu Kaify Ai-da yaz.",
+  "ignore": "Bu kodu sən istəməmisənsə, bu məktuba rahatlıqla əhəmiyyət verməyə bilərsən.",
+  "ignore_change": "Bunu sən istəməmisənsə, bu məktuba əhəmiyyət vermə. Heç nə dəyişməyəcək."
+ },
+ "be": {
+  "confirm_title": "Твой код пацвярджэння",
+  "confirm_body": "Увядзі гэты аднаразовы код у Kaify Ai, каб скончыць стварэнне ўліковага запісу.",
+  "login_title": "Твой код для ўваходу",
+  "login_body": "Увядзі гэты код у праграме Kaify Ai, каб увайсці. Ён хутка перастане дзейнічаць і спрацуе толькі адзін раз.",
+  "change_title": "Твой код для змены пошты",
+  "change_body": "Калі ты хочаш змяніць адрас пошты, увядзі гэты аднаразовы код у Kaify Ai.",
+  "ignore": "Калі гэты код патрэбны не табе, проста не звяртай увагі на гэты ліст.",
+  "ignore_change": "Калі гэта не твой запыт, не звяртай увагі на гэты ліст: нічога не зменіцца."
+ },
+ "bg": {
+  "confirm_title": "Твоят код за потвърждение",
+  "confirm_body": "Въведи този еднократен код в Kaify Ai, за да завършиш създаването на профила си.",
+  "login_title": "Твоят код за вход",
+  "login_body": "Въведи този код в приложението Kaify Ai, за да влезеш. Скоро изтича и работи само веднъж.",
+  "change_title": "Твоят код за смяна на имейла",
+  "change_body": "Ако искаш да смениш имейл адреса си, въведи този еднократен код в Kaify Ai.",
+  "ignore": "Ако не си поискал(а) този код, спокойно пренебрегни този имейл.",
+  "ignore_change": "Ако заявката не е твоя, пренебрегни този имейл. Нищо няма да се промени."
+ },
+ "bn": {
+  "confirm_title": "আপনার যাচাই কোড",
+  "confirm_body": "অ্যাকাউন্ট তৈরি শেষ করতে এই একবার ব্যবহারের কোডটি Kaify Ai-তে লিখুন।",
+  "login_title": "আপনার লগ ইন কোড",
+  "login_body": "লগ ইন করতে এই কোডটি Kaify Ai অ্যাপে লিখুন। এর মেয়াদ তাড়াতাড়ি শেষ হবে আর এটি একবারই কাজ করবে।",
+  "change_title": "ইমেইল বদলানোর কোড",
+  "change_body": "আপনি যদি ইমেইল ঠিকানা বদলাতে চেয়ে থাকেন, তাহলে এই একবার ব্যবহারের কোডটি Kaify Ai-তে লিখুন।",
+  "ignore": "আপনি এই কোড না চেয়ে থাকলে নিশ্চিন্তে ইমেইলটি উপেক্ষা করতে পারেন।",
+  "ignore_change": "আপনি এটা না চেয়ে থাকলে ইমেইলটি উপেক্ষা করুন; কিছুই বদলাবে না।"
+ },
+ "bs": {
+  "confirm_title": "Tvoj kod za potvrdu",
+  "confirm_body": "Upiši ovaj jednokratni kod u Kaify Ai i dovrši pravljenje računa.",
+  "login_title": "Tvoj kod za prijavu",
+  "login_body": "Upiši ovaj kod u aplikaciju Kaify Ai da se prijaviš. Uskoro ističe i vrijedi samo jednom.",
+  "change_title": "Tvoj kod za promjenu e-maila",
+  "change_body": "Ako želiš promijeniti e-mail adresu, upiši ovaj jednokratni kod u Kaify Ai.",
+  "ignore": "Ako ovaj kod nije za tebe, slobodno zanemari ovu poruku.",
+  "ignore_change": "Ako ovo nije tvoj zahtjev, zanemari ovu poruku. Ništa se neće promijeniti."
+ },
+ "cs": {
+  "confirm_title": "Tvůj ověřovací kód",
+  "confirm_body": "Zadej tento jednorázový kód v Kaify Ai a dokonči vytvoření účtu.",
+  "login_title": "Tvůj přihlašovací kód",
+  "login_body": "Zadej tento kód v aplikaci Kaify Ai a přihlas se. Brzy vyprší a funguje jen jednou.",
+  "change_title": "Tvůj kód pro změnu e-mailu",
+  "change_body": "Pokud chceš změnit svou e-mailovou adresu, zadej tento jednorázový kód v Kaify Ai.",
+  "ignore": "Pokud tento kód není pro tebe, můžeš e-mail klidně ignorovat.",
+  "ignore_change": "Pokud to není tvoje žádost, e-mail ignoruj. Nic se nezmění."
+ },
+ "da": {
+  "confirm_title": "Din bekræftelseskode",
+  "confirm_body": "Indtast denne engangskode i Kaify Ai for at gøre din konto færdig.",
+  "login_title": "Din loginkode",
+  "login_body": "Indtast koden i Kaify Ai-appen for at logge ind. Den udløber snart og virker kun én gang.",
+  "change_title": "Din kode til at skifte e-mail",
+  "change_body": "Hvis du har bedt om at skifte e-mailadresse, så indtast denne engangskode i Kaify Ai.",
+  "ignore": "Hvis du ikke har bedt om koden, kan du roligt se bort fra denne e-mail.",
+  "ignore_change": "Hvis det ikke var dig, så se bort fra denne e-mail. Intet bliver ændret."
+ },
+ "de": {
+  "confirm_title": "Dein Bestätigungscode",
+  "confirm_body": "Gib diesen einmaligen Code in Kaify Ai ein, um dein Konto fertig anzulegen.",
+  "login_title": "Dein Anmeldecode",
+  "login_body": "Gib diesen einmaligen Code in der Kaify Ai App ein, um dich anzumelden. Er ist nur kurz gültig und funktioniert nur einmal.",
+  "change_title": "Dein Code für die neue E-Mail-Adresse",
+  "change_body": "Wenn du deine E-Mail-Adresse ändern möchtest, gib diesen einmaligen Code in Kaify Ai ein.",
+  "ignore": "Wenn du diesen Code nicht angefordert hast, kannst du diese E-Mail einfach ignorieren.",
+  "ignore_change": "Wenn das nicht von dir kam, ignoriere diese E-Mail. Es ändert sich nichts."
+ },
+ "el": {
+  "confirm_title": "Ο κωδικός επιβεβαίωσής σου",
+  "confirm_body": "Γράψε αυτόν τον κωδικό μίας χρήσης στο Kaify Ai για να ολοκληρώσεις τον λογαριασμό σου.",
+  "login_title": "Ο κωδικός σύνδεσής σου",
+  "login_body": "Γράψε αυτόν τον κωδικό στην εφαρμογή Kaify Ai για να συνδεθείς. Λήγει σύντομα και ισχύει μόνο μία φορά.",
+  "change_title": "Ο κωδικός σου για αλλαγή email",
+  "change_body": "Αν ζήτησες να αλλάξεις τη διεύθυνση email σου, γράψε αυτόν τον κωδικό μίας χρήσης στο Kaify Ai.",
+  "ignore": "Αν δεν ζήτησες αυτόν τον κωδικό, μπορείς άφοβα να αγνοήσεις αυτό το email.",
+  "ignore_change": "Αν δεν το ζήτησες εσύ, αγνόησε αυτό το email. Δεν θα αλλάξει τίποτα."
+ },
+ "es": {
+  "confirm_title": "Tu código de verificación",
+  "confirm_body": "Escribe este código de un solo uso en Kaify Ai para terminar de crear tu cuenta.",
+  "login_title": "Tu código de acceso",
+  "login_body": "Escribe este código en la aplicación Kaify Ai para iniciar sesión. Caduca pronto y solo sirve una vez.",
+  "change_title": "Tu código para cambiar de correo",
+  "change_body": "Si has pedido cambiar tu dirección de correo, escribe este código de un solo uso en Kaify Ai.",
+  "ignore": "Si no has pedido este código, puedes ignorar este correo sin problema.",
+  "ignore_change": "Si no lo has pedido, ignora este correo; nada cambiará."
+ },
+ "es-ar": {
+  "confirm_title": "Tu código de verificación",
+  "confirm_body": "Escribí este código de un solo uso en Kaify Ai para terminar de crear tu cuenta.",
+  "login_title": "Tu código de acceso",
+  "login_body": "Escribí este código en la app Kaify Ai para iniciar sesión. Vence pronto y sirve una sola vez.",
+  "change_title": "Tu código para cambiar de correo",
+  "change_body": "Si pediste cambiar tu correo electrónico, escribí este código de un solo uso en Kaify Ai.",
+  "ignore": "Si no pediste este código, podés ignorar este correo sin problema.",
+  "ignore_change": "Si no lo pediste, ignorá este correo; nada va a cambiar."
+ },
+ "es-mx": {
+  "confirm_title": "Tu código de verificación",
+  "confirm_body": "Escribe este código de un solo uso en Kaify Ai para terminar de crear tu cuenta.",
+  "login_title": "Tu código de acceso",
+  "login_body": "Escribe este código en la app Kaify Ai para iniciar sesión. Vence pronto y solo sirve una vez.",
+  "change_title": "Tu código para cambiar de correo",
+  "change_body": "Si pediste cambiar tu correo electrónico, escribe este código de un solo uso en Kaify Ai.",
+  "ignore": "Si no pediste este código, puedes ignorar este correo sin problema.",
+  "ignore_change": "Si no lo pediste, ignora este correo; nada cambiará."
+ },
+ "et": {
+  "confirm_title": "Sinu kinnituskood",
+  "confirm_body": "Sisesta see ühekordne kood Kaify Aisse, et konto loomine lõpetada.",
+  "login_title": "Sinu sisselogimiskood",
+  "login_body": "Sisselogimiseks sisesta see kood Kaify Ai rakendusse. See aegub varsti ja töötab ainult ühe korra.",
+  "change_title": "Sinu kood e-posti vahetamiseks",
+  "change_body": "Kui soovisid e-posti aadressi vahetada, sisesta see ühekordne kood Kaify Aisse.",
+  "ignore": "Kui sa seda koodi ei küsinud, võid selle kirja rahulikult tähelepanuta jätta.",
+  "ignore_change": "Kui sa seda ei küsinud, jäta kiri tähelepanuta. Midagi ei muutu."
+ },
+ "fa": {
+  "confirm_title": "کد تأیید شما",
+  "confirm_body": "برای کامل کردن ساخت حسابتان، این کد یک‌بارمصرف را در Kaify Ai وارد کنید.",
+  "login_title": "کد ورود شما",
+  "login_body": "برای ورود، این کد را در برنامهٔ Kaify Ai وارد کنید. زود منقضی می‌شود و فقط یک بار کار می‌کند.",
+  "change_title": "کد تغییر ایمیل شما",
+  "change_body": "اگر خواسته‌اید ایمیلتان را عوض کنید، این کد یک‌بارمصرف را در Kaify Ai وارد کنید.",
+  "ignore": "اگر این کد را نخواسته‌اید، با خیال راحت این ایمیل را نادیده بگیرید.",
+  "ignore_change": "اگر شما این را نخواسته‌اید، این ایمیل را نادیده بگیرید؛ چیزی عوض نمی‌شود."
+ },
+ "fi": {
+  "confirm_title": "Vahvistuskoodisi",
+  "confirm_body": "Syötä tämä kertakäyttöinen koodi Kaify Aihin, niin tilisi on valmis.",
+  "login_title": "Kirjautumiskoodisi",
+  "login_body": "Kirjaudu sisään syöttämällä tämä koodi Kaify Ai -sovellukseen. Se vanhenee pian ja toimii vain kerran.",
+  "change_title": "Koodi sähköpostin vaihtamiseen",
+  "change_body": "Jos pyysit sähköpostiosoitteen vaihtoa, syötä tämä kertakäyttöinen koodi Kaify Aihin.",
+  "ignore": "Jos et pyytänyt tätä koodia, voit huoletta jättää viestin huomiotta.",
+  "ignore_change": "Jos et pyytänyt tätä, jätä viesti huomiotta. Mikään ei muutu."
+ },
+ "fr": {
+  "confirm_title": "Ton code de vérification",
+  "confirm_body": "Saisis ce code à usage unique dans Kaify Ai pour terminer la création de ton compte.",
+  "login_title": "Ton code de connexion",
+  "login_body": "Saisis ce code dans l’application Kaify Ai pour te connecter. Il expire vite et ne sert qu’une seule fois.",
+  "change_title": "Ton code de changement d’e-mail",
+  "change_body": "Si tu as demandé à changer d’adresse e-mail, saisis ce code à usage unique dans Kaify Ai.",
+  "ignore": "Si tu n’as pas demandé ce code, tu peux ignorer cet e-mail sans risque.",
+  "ignore_change": "Si cette demande ne vient pas de toi, ignore cet e-mail : rien ne changera."
+ },
+ "he": {
+  "confirm_title": "קוד האימות שלך",
+  "confirm_body": "כדי לסיים ליצור את החשבון, יש להזין את הקוד החד־פעמי הזה ב־Kaify Ai.",
+  "login_title": "קוד הכניסה שלך",
+  "login_body": "כדי להיכנס, יש להזין את הקוד הזה באפליקציית Kaify Ai. תוקפו יפוג בקרוב והוא עובד פעם אחת בלבד.",
+  "change_title": "קוד להחלפת כתובת המייל",
+  "change_body": "אם ביקשת להחליף את כתובת המייל, יש להזין את הקוד החד־פעמי הזה ב־Kaify Ai.",
+  "ignore": "אם לא ביקשת את הקוד הזה, אפשר להתעלם מהמייל בלי חשש.",
+  "ignore_change": "אם לא ביקשת זאת, אפשר להתעלם מהמייל. שום דבר לא ישתנה."
+ },
+ "hi": {
+  "confirm_title": "आपका वेरिफ़िकेशन कोड",
+  "confirm_body": "अपना अकाउंट पूरा करने के लिए यह एक बार इस्तेमाल होने वाला कोड Kaify Ai में डालें।",
+  "login_title": "आपका लॉग इन कोड",
+  "login_body": "लॉग इन करने के लिए यह कोड Kaify Ai ऐप में डालें। यह जल्द ही एक्सपायर हो जाएगा और सिर्फ़ एक बार चलेगा।",
+  "change_title": "ईमेल बदलने का कोड",
+  "change_body": "अगर आपने अपना ईमेल पता बदलने को कहा है, तो यह एक बार इस्तेमाल होने वाला कोड Kaify Ai में डालें।",
+  "ignore": "अगर आपने यह कोड नहीं मांगा है, तो इस ईमेल को बेफ़िक्र होकर अनदेखा कर दें।",
+  "ignore_change": "अगर यह आपने नहीं मांगा, तो इस ईमेल को अनदेखा कर दें; कुछ नहीं बदलेगा।"
+ },
+ "hr": {
+  "confirm_title": "Tvoj kod za potvrdu",
+  "confirm_body": "Upiši ovaj jednokratni kod u Kaify Ai i dovrši izradu računa.",
+  "login_title": "Tvoj kod za prijavu",
+  "login_body": "Upiši ovaj kod u aplikaciju Kaify Ai da se prijaviš. Uskoro istječe i vrijedi samo jednom.",
+  "change_title": "Tvoj kod za promjenu e-pošte",
+  "change_body": "Ako želiš promijeniti adresu e-pošte, upiši ovaj jednokratni kod u Kaify Ai.",
+  "ignore": "Ako ovaj kod nije za tebe, slobodno zanemari ovu poruku.",
+  "ignore_change": "Ako ovo nije tvoj zahtjev, zanemari ovu poruku. Ništa se neće promijeniti."
+ },
+ "hu": {
+  "confirm_title": "Az ellenőrző kódod",
+  "confirm_body": "Írd be ezt az egyszer használható kódot a Kaify Aiba, és kész is a fiókod.",
+  "login_title": "A belépési kódod",
+  "login_body": "Írd be ezt a kódot a Kaify Ai appban a belépéshez. Hamarosan lejár, és csak egyszer használható.",
+  "change_title": "A kódod az e-mail-cím módosításához",
+  "change_body": "Ha módosítani szeretnéd az e-mail-címed, írd be ezt az egyszer használható kódot a Kaify Aiba.",
+  "ignore": "Ha nem te kérted ezt a kódot, nyugodtan hagyd figyelmen kívül ezt az e-mailt.",
+  "ignore_change": "Ha nem te kérted, hagyd figyelmen kívül ezt az e-mailt. Semmi sem fog változni."
+ },
+ "id": {
+  "confirm_title": "Kode verifikasimu",
+  "confirm_body": "Masukkan kode sekali pakai ini di Kaify Ai untuk menyelesaikan pembuatan akunmu.",
+  "login_title": "Kode masukmu",
+  "login_body": "Masukkan kode ini di aplikasi Kaify Ai untuk masuk. Kode ini segera kedaluwarsa dan hanya bisa dipakai sekali.",
+  "change_title": "Kode ganti emailmu",
+  "change_body": "Kalau kamu meminta ganti alamat email, masukkan kode sekali pakai ini di Kaify Ai.",
+  "ignore": "Kalau kamu tidak meminta kode ini, abaikan saja email ini.",
+  "ignore_change": "Kalau bukan kamu yang meminta, abaikan email ini; tidak ada yang berubah."
+ },
+ "is": {
+  "confirm_title": "Staðfestingarkóðinn þinn",
+  "confirm_body": "Sláðu þennan einnota kóða inn í Kaify Ai til að ljúka við aðganginn þinn.",
+  "login_title": "Innskráningarkóðinn þinn",
+  "login_body": "Sláðu kóðann inn í Kaify Ai appinu til að skrá þig inn. Hann rennur fljótt út og virkar aðeins einu sinni.",
+  "change_title": "Kóðinn þinn til að skipta um netfang",
+  "change_body": "Ef þú baðst um að skipta um netfang skaltu slá þennan einnota kóða inn í Kaify Ai.",
+  "ignore": "Ef þú baðst ekki um þennan kóða máttu hunsa þennan póst.",
+  "ignore_change": "Ef þú baðst ekki um þetta skaltu hunsa póstinn. Ekkert breytist."
+ },
+ "it": {
+  "confirm_title": "Il tuo codice di verifica",
+  "confirm_body": "Inserisci questo codice monouso in Kaify Ai per completare la creazione dell’account.",
+  "login_title": "Il tuo codice di accesso",
+  "login_body": "Inserisci questo codice nell’app Kaify Ai per accedere. Scade presto e vale una sola volta.",
+  "change_title": "Il tuo codice per cambiare e-mail",
+  "change_body": "Se hai chiesto di cambiare indirizzo e-mail, inserisci questo codice monouso in Kaify Ai.",
+  "ignore": "Se non hai richiesto questo codice, puoi ignorare tranquillamente questa e-mail.",
+  "ignore_change": "Se non l’hai chiesto tu, ignora questa e-mail: non cambierà nulla."
+ },
+ "ja": {
+  "confirm_title": "確認コード",
+  "confirm_body": "アカウントの作成を完了するには、この使い切りコードを Kaify Ai に入力してください。",
+  "login_title": "ログインコード",
+  "login_body": "ログインするには、このコードを Kaify Ai アプリに入力してください。有効期限は短く、使えるのは1回だけです。",
+  "change_title": "メールアドレス変更コード",
+  "change_body": "メールアドレスの変更を申し込んだ場合は、この使い切りコードを Kaify Ai に入力してください。",
+  "ignore": "このコードに心当たりがない場合は、このメールを無視して問題ありません。",
+  "ignore_change": "心当たりがない場合は、このメールを無視してください。何も変更されません。"
+ },
+ "kk": {
+  "confirm_title": "Растау кодың",
+  "confirm_body": "Аккаунтыңды ашып болу үшін осы бір реттік кодты Kaify Ai ішінде енгіз.",
+  "login_title": "Кіру кодың",
+  "login_body": "Кіру үшін осы кодты Kaify Ai қолданбасында енгіз. Оның мерзімі тез бітеді және тек бір рет жұмыс істейді.",
+  "change_title": "Поштаны ауыстыру кодың",
+  "change_body": "Электрондық пошта мекенжайыңды ауыстырғың келсе, осы бір реттік кодты Kaify Ai ішінде енгіз.",
+  "ignore": "Бұл кодты сен сұрамасаң, хатқа мән бермей-ақ қой.",
+  "ignore_change": "Мұны сен сұрамасаң, хатқа мән берме. Ештеңе өзгермейді."
+ },
+ "ko": {
+  "confirm_title": "인증 코드",
+  "confirm_body": "계정 만들기를 마치려면 Kaify Ai에 이 일회용 코드를 입력하세요.",
+  "login_title": "로그인 코드",
+  "login_body": "로그인하려면 Kaify Ai 앱에 이 코드를 입력하세요. 곧 만료되며 한 번만 쓸 수 있어요.",
+  "change_title": "이메일 변경 코드",
+  "change_body": "이메일 주소 변경을 요청했다면 Kaify Ai에 이 일회용 코드를 입력하세요.",
+  "ignore": "이 코드를 요청하지 않았다면 이 메일을 무시해도 괜찮아요.",
+  "ignore_change": "직접 요청하지 않았다면 이 메일을 무시하세요. 아무것도 바뀌지 않아요."
+ },
+ "lb": {
+  "confirm_title": "Däi Bestätegungscode",
+  "confirm_body": "Gëff dësen eemolege Code a Kaify Ai an, fir däi Kont fäerdeg unzeleeën.",
+  "login_title": "Däi Login-Code",
+  "login_body": "Gëff dësen eemolege Code an der Kaify Ai App an, fir dech anzeloggen. En ass nëmme kuerz gülteg a geet nëmmen eemol.",
+  "change_title": "Däi Code fir d’E-Mail-Adress z’änneren",
+  "change_body": "Wann s du deng E-Mail-Adress wëlls änneren, da gëff dësen eemolege Code a Kaify Ai an.",
+  "ignore": "Wann s du dëse Code net ugefrot hues, kanns du dës E-Mail einfach ignoréieren.",
+  "ignore_change": "Wann dat net vun dir koum, ignoréier dës E-Mail. Et ännert sech näischt."
+ },
+ "lt": {
+  "confirm_title": "Tavo patvirtinimo kodas",
+  "confirm_body": "Įvesk šį vienkartinį kodą programoje „Kaify Ai“ ir baik kurti paskyrą.",
+  "login_title": "Tavo prisijungimo kodas",
+  "login_body": "Įvesk šį kodą programoje „Kaify Ai“ ir prisijunk. Jis greitai nustos galioti ir veikia tik vieną kartą.",
+  "change_title": "Tavo kodas el. paštui pakeisti",
+  "change_body": "Jei prašei pakeisti el. pašto adresą, įvesk šį vienkartinį kodą programoje „Kaify Ai“.",
+  "ignore": "Jei šio kodo neprašei, gali ramiai nekreipti dėmesio į šį laišką.",
+  "ignore_change": "Jei to neprašei, nekreipk dėmesio į šį laišką. Niekas nepasikeis."
+ },
+ "lv": {
+  "confirm_title": "Tavs apstiprinājuma kods",
+  "confirm_body": "Ievadi šo vienreizējo kodu lietotnē Kaify Ai, lai pabeigtu konta izveidi.",
+  "login_title": "Tavs pieteikšanās kods",
+  "login_body": "Ievadi šo kodu lietotnē Kaify Ai, lai pieteiktos. Tas drīz zaudēs derīgumu un darbojas tikai vienu reizi.",
+  "change_title": "Tavs kods e-pasta maiņai",
+  "change_body": "Ja vēlējies mainīt e-pasta adresi, ievadi šo vienreizējo kodu lietotnē Kaify Ai.",
+  "ignore": "Ja šo kodu nepieprasīji, vari mierīgi neņemt vērā šo e-pastu.",
+  "ignore_change": "Ja to nepieprasīji, neņem vērā šo e-pastu. Nekas nemainīsies."
+ },
+ "mk": {
+  "confirm_title": "Твојот код за потврда",
+  "confirm_body": "Внеси го овој еднократен код во Kaify Ai за да ја завршиш сметката.",
+  "login_title": "Твојот код за најава",
+  "login_body": "Внеси го овој код во апликацијата Kaify Ai за да се најавиш. Наскоро истекува и важи само еднаш.",
+  "change_title": "Твојот код за промена на е-пошта",
+  "change_body": "Ако сакаш да ја смениш адресата на е-пошта, внеси го овој еднократен код во Kaify Ai.",
+  "ignore": "Ако овој код не е за тебе, слободно занемари ја пораката.",
+  "ignore_change": "Ако ова не е твое барање, занемари ја пораката. Ништо нема да се смени."
+ },
+ "ms": {
+  "confirm_title": "Kod pengesahan anda",
+  "confirm_body": "Masukkan kod sekali guna ini di Kaify Ai untuk menyiapkan akaun anda.",
+  "login_title": "Kod log masuk anda",
+  "login_body": "Masukkan kod ini dalam aplikasi Kaify Ai untuk log masuk. Kod ini akan tamat tempoh tidak lama lagi dan hanya boleh digunakan sekali.",
+  "change_title": "Kod tukar e-mel anda",
+  "change_body": "Jika anda meminta untuk menukar alamat e-mel, masukkan kod sekali guna ini di Kaify Ai.",
+  "ignore": "Jika anda tidak meminta kod ini, abaikan sahaja e-mel ini.",
+  "ignore_change": "Jika bukan anda yang meminta, abaikan e-mel ini; tiada apa yang akan berubah."
+ },
+ "mt": {
+  "confirm_title": "Il-kodiċi tal-verifika tiegħek",
+  "confirm_body": "Daħħal dan il-kodiċi ta’ darba f’Kaify Ai biex tlesti l-kont tiegħek.",
+  "login_title": "Il-kodiċi tad-dħul tiegħek",
+  "login_body": "Daħħal dan il-kodiċi fl-app Kaify Ai biex tidħol. Jiskadi dalwaqt u jaħdem darba biss.",
+  "change_title": "Il-kodiċi tiegħek biex tibdel l-email",
+  "change_body": "Jekk tlabt li tibdel l-indirizz tal-email, daħħal dan il-kodiċi ta’ darba f’Kaify Ai.",
+  "ignore": "Jekk ma tlabtx dan il-kodiċi, tista’ tinjora din l-email bla problema.",
+  "ignore_change": "Jekk ma tlabtx dan int, injora din l-email. Xejn mhu se jinbidel."
+ },
+ "nl": {
+  "confirm_title": "Je verificatiecode",
+  "confirm_body": "Vul deze eenmalige code in Kaify Ai in om je account af te maken.",
+  "login_title": "Je inlogcode",
+  "login_body": "Vul deze eenmalige code in de Kaify Ai-app in om in te loggen. De code verloopt snel en werkt maar één keer.",
+  "change_title": "Je code om je e-mailadres te wijzigen",
+  "change_body": "Heb je gevraagd om je e-mailadres te wijzigen? Vul dan deze eenmalige code in Kaify Ai in.",
+  "ignore": "Heb je deze code niet aangevraagd? Dan kun je deze e-mail gerust negeren.",
+  "ignore_change": "Heb je dit niet gevraagd? Negeer deze e-mail dan; er verandert niets."
+ },
+ "no": {
+  "confirm_title": "Bekreftelseskoden din",
+  "confirm_body": "Skriv inn denne engangskoden i Kaify Ai for å gjøre kontoen din ferdig.",
+  "login_title": "Innloggingskoden din",
+  "login_body": "Skriv inn koden i Kaify Ai-appen for å logge inn. Den utløper snart og virker bare én gang.",
+  "change_title": "Koden din for å bytte e-post",
+  "change_body": "Hvis du har bedt om å bytte e-postadresse, skriver du inn denne engangskoden i Kaify Ai.",
+  "ignore": "Hvis du ikke har bedt om denne koden, kan du trygt se bort fra denne e-posten.",
+  "ignore_change": "Hvis det ikke var deg, kan du se bort fra denne e-posten. Ingenting endres."
+ },
+ "pl": {
+  "confirm_title": "Twój kod weryfikacyjny",
+  "confirm_body": "Wpisz ten jednorazowy kod w Kaify Ai, aby dokończyć zakładanie konta.",
+  "login_title": "Twój kod logowania",
+  "login_body": "Wpisz ten kod w aplikacji Kaify Ai, aby się zalogować. Wkrótce wygaśnie i zadziała tylko raz.",
+  "change_title": "Twój kod do zmiany e-maila",
+  "change_body": "Jeśli chcesz zmienić swój adres e-mail, wpisz ten jednorazowy kod w Kaify Ai.",
+  "ignore": "Jeśli ten kod nie jest dla Ciebie, możesz spokojnie zignorować tę wiadomość.",
+  "ignore_change": "Jeśli to nie Twoja prośba, zignoruj tę wiadomość. Nic się nie zmieni."
+ },
+ "pt": {
+  "confirm_title": "Seu código de verificação",
+  "confirm_body": "Digite este código de uso único no Kaify Ai para terminar de criar sua conta.",
+  "login_title": "Seu código de acesso",
+  "login_body": "Digite este código no aplicativo Kaify Ai para entrar. Ele expira em pouco tempo e só funciona uma vez.",
+  "change_title": "Seu código para trocar de e-mail",
+  "change_body": "Se você pediu para trocar seu endereço de e-mail, digite este código de uso único no Kaify Ai.",
+  "ignore": "Se você não pediu este código, pode ignorar este e-mail sem problema.",
+  "ignore_change": "Se não foi você que pediu, ignore este e-mail; nada vai mudar."
+ },
+ "ro": {
+  "confirm_title": "Codul tău de verificare",
+  "confirm_body": "Introdu acest cod de unică folosință în Kaify Ai ca să termini crearea contului.",
+  "login_title": "Codul tău de conectare",
+  "login_body": "Introdu acest cod în aplicația Kaify Ai ca să te conectezi. Expiră în scurt timp și merge o singură dată.",
+  "change_title": "Codul tău pentru schimbarea e-mailului",
+  "change_body": "Dacă ai cerut schimbarea adresei de e-mail, introdu acest cod de unică folosință în Kaify Ai.",
+  "ignore": "Dacă nu ai cerut acest cod, poți ignora liniștit acest e-mail.",
+  "ignore_change": "Dacă nu ai cerut tu asta, ignoră acest e-mail; nu se schimbă nimic."
+ },
+ "ru": {
+  "confirm_title": "Твой код подтверждения",
+  "confirm_body": "Введи этот одноразовый код в Kaify Ai, чтобы завершить создание аккаунта.",
+  "login_title": "Твой код для входа",
+  "login_body": "Введи этот код в приложении Kaify Ai, чтобы войти. Он скоро перестанет действовать и сработает только один раз.",
+  "change_title": "Твой код для смены почты",
+  "change_body": "Если ты хочешь сменить адрес почты, введи этот одноразовый код в Kaify Ai.",
+  "ignore": "Если ты не запрашивал(а) этот код, просто не обращай внимания на это письмо.",
+  "ignore_change": "Если это не твой запрос, не обращай внимания на это письмо: ничего не изменится."
+ },
+ "sk": {
+  "confirm_title": "Tvoj overovací kód",
+  "confirm_body": "Zadaj tento jednorazový kód v Kaify Ai a dokonči vytvorenie účtu.",
+  "login_title": "Tvoj prihlasovací kód",
+  "login_body": "Zadaj tento kód v aplikácii Kaify Ai a prihlás sa. Čoskoro vyprší a funguje iba raz.",
+  "change_title": "Tvoj kód na zmenu e-mailu",
+  "change_body": "Ak chceš zmeniť svoju e-mailovú adresu, zadaj tento jednorazový kód v Kaify Ai.",
+  "ignore": "Ak tento kód nie je pre teba, môžeš e-mail pokojne ignorovať.",
+  "ignore_change": "Ak to nie je tvoja žiadosť, e-mail ignoruj. Nič sa nezmení."
+ },
+ "sl": {
+  "confirm_title": "Tvoja potrditvena koda",
+  "confirm_body": "Vnesi to enkratno kodo v Kaify Ai in dokončaj ustvarjanje računa.",
+  "login_title": "Tvoja koda za prijavo",
+  "login_body": "Za prijavo vnesi to kodo v aplikacijo Kaify Ai. Kmalu poteče in deluje samo enkrat.",
+  "change_title": "Tvoja koda za zamenjavo e-pošte",
+  "change_body": "Če želiš zamenjati e-poštni naslov, vnesi to enkratno kodo v Kaify Ai.",
+  "ignore": "Če te kode ne pričakuješ, lahko to sporočilo mirno prezreš.",
+  "ignore_change": "Če to ni tvoja zahteva, sporočilo prezri. Nič se ne bo spremenilo."
+ },
+ "sq": {
+  "confirm_title": "Kodi yt i verifikimit",
+  "confirm_body": "Shkruaj këtë kod njëpërdorimësh në Kaify Ai për të përfunduar krijimin e llogarisë.",
+  "login_title": "Kodi yt i hyrjes",
+  "login_body": "Shkruaj këtë kod në aplikacionin Kaify Ai për të hyrë. Skadon shpejt dhe vlen vetëm një herë.",
+  "change_title": "Kodi yt për ndryshimin e email-it",
+  "change_body": "Nëse kërkove të ndryshosh adresën e email-it, shkruaj këtë kod njëpërdorimësh në Kaify Ai.",
+  "ignore": "Nëse nuk e kërkove këtë kod, mund ta shpërfillësh pa frikë këtë email.",
+  "ignore_change": "Nëse nuk e kërkove ti, shpërfille këtë email. Asgjë nuk do të ndryshojë."
+ },
+ "sr": {
+  "confirm_title": "Твој код за потврду",
+  "confirm_body": "Упиши овај једнократни код у Kaify Ai и заврши отварање налога.",
+  "login_title": "Твој код за пријаву",
+  "login_body": "Упиши овај код у апликацију Kaify Ai да се пријавиш. Ускоро истиче и важи само једном.",
+  "change_title": "Твој код за промену имејла",
+  "change_body": "Ако желиш да промениш имејл адресу, упиши овај једнократни код у Kaify Ai.",
+  "ignore": "Ако овај код није за тебе, слободно занемари ову поруку.",
+  "ignore_change": "Ако ово није твој захтев, занемари ову поруку. Ништа се неће променити."
+ },
+ "sv": {
+  "confirm_title": "Din verifieringskod",
+  "confirm_body": "Skriv in den här engångskoden i Kaify Ai för att skapa klart ditt konto.",
+  "login_title": "Din inloggningskod",
+  "login_body": "Skriv in koden i appen Kaify Ai för att logga in. Den går snart ut och fungerar bara en gång.",
+  "change_title": "Din kod för att byta e-post",
+  "change_body": "Om du har bett om att byta e-postadress skriver du in den här engångskoden i Kaify Ai.",
+  "ignore": "Om du inte har bett om koden kan du lugnt strunta i det här mejlet.",
+  "ignore_change": "Om det inte var du kan du strunta i det här mejlet. Inget ändras."
+ },
+ "th": {
+  "confirm_title": "รหัสยืนยันของคุณ",
+  "confirm_body": "ใส่รหัสใช้ครั้งเดียวนี้ใน Kaify Ai เพื่อสร้างบัญชีให้เสร็จ",
+  "login_title": "รหัสเข้าสู่ระบบของคุณ",
+  "login_body": "ใส่รหัสนี้ในแอป Kaify Ai เพื่อเข้าสู่ระบบ รหัสจะหมดอายุในไม่ช้าและใช้ได้เพียงครั้งเดียว",
+  "change_title": "รหัสเปลี่ยนอีเมลของคุณ",
+  "change_body": "ถ้าคุณขอเปลี่ยนที่อยู่อีเมล ให้ใส่รหัสใช้ครั้งเดียวนี้ใน Kaify Ai",
+  "ignore": "ถ้าคุณไม่ได้ขอรหัสนี้ ไม่ต้องสนใจอีเมลนี้ก็ได้",
+  "ignore_change": "ถ้าคุณไม่ได้เป็นคนขอ ไม่ต้องสนใจอีเมลนี้ จะไม่มีอะไรเปลี่ยนแปลง"
+ },
+ "uk": {
+  "confirm_title": "Твій код підтвердження",
+  "confirm_body": "Введи цей одноразовий код у Kaify Ai, щоб завершити створення акаунта.",
+  "login_title": "Твій код для входу",
+  "login_body": "Введи цей код у застосунку Kaify Ai, щоб увійти. Він скоро перестане діяти й спрацює лише один раз.",
+  "change_title": "Твій код для зміни пошти",
+  "change_body": "Якщо ти хочеш змінити адресу пошти, введи цей одноразовий код у Kaify Ai.",
+  "ignore": "Якщо цей код потрібен не тобі, просто не зважай на цей лист.",
+  "ignore_change": "Якщо це не твій запит, не зважай на цей лист: нічого не зміниться."
+ },
+ "ur": {
+  "confirm_title": "آپ کا تصدیقی کوڈ",
+  "confirm_body": "اپنا اکاؤنٹ مکمل کرنے کے لیے یہ ایک بار استعمال ہونے والا کوڈ Kaify Ai میں درج کریں۔",
+  "login_title": "آپ کا لاگ اِن کوڈ",
+  "login_body": "لاگ اِن کرنے کے لیے یہ کوڈ Kaify Ai ایپ میں درج کریں۔ یہ جلد ختم ہو جائے گا اور صرف ایک بار کام کرتا ہے۔",
+  "change_title": "ای میل بدلنے کا کوڈ",
+  "change_body": "اگر آپ نے اپنا ای میل پتہ بدلنے کو کہا ہے تو یہ ایک بار استعمال ہونے والا کوڈ Kaify Ai میں درج کریں۔",
+  "ignore": "اگر آپ نے یہ کوڈ نہیں مانگا تو اس ای میل کو بے فکر ہو کر نظر انداز کر دیں۔",
+  "ignore_change": "اگر یہ آپ نے نہیں مانگا تو اس ای میل کو نظر انداز کر دیں؛ کچھ نہیں بدلے گا۔"
+ },
+ "uz": {
+  "confirm_title": "Tasdiqlash kodingiz",
+  "confirm_body": "Hisob ochishni yakunlash uchun bu bir martalik kodni Kaify Ai ichida kiriting.",
+  "login_title": "Kirish kodingiz",
+  "login_body": "Kirish uchun bu kodni Kaify Ai ilovasida kiriting. Uning muddati tez tugaydi va faqat bir marta ishlaydi.",
+  "change_title": "Emailni almashtirish kodingiz",
+  "change_body": "Email manzilingizni almashtirmoqchi boʻlsangiz, bu bir martalik kodni Kaify Ai ichida kiriting.",
+  "ignore": "Bu kodni siz soʻramagan boʻlsangiz, xatga eʼtibor bermasangiz ham boʻladi.",
+  "ignore_change": "Buni siz soʻramagan boʻlsangiz, xatga eʼtibor bermang. Hech narsa oʻzgarmaydi."
+ },
+ "vi": {
+  "confirm_title": "Mã xác minh của bạn",
+  "confirm_body": "Nhập mã dùng một lần này vào Kaify Ai để hoàn tất việc tạo tài khoản.",
+  "login_title": "Mã đăng nhập của bạn",
+  "login_body": "Nhập mã này vào ứng dụng Kaify Ai để đăng nhập. Mã sẽ sớm hết hạn và chỉ dùng được một lần.",
+  "change_title": "Mã đổi email của bạn",
+  "change_body": "Nếu bạn đã yêu cầu đổi địa chỉ email, hãy nhập mã dùng một lần này vào Kaify Ai.",
+  "ignore": "Nếu bạn không yêu cầu mã này, bạn cứ yên tâm bỏ qua email này.",
+  "ignore_change": "Nếu bạn không yêu cầu, hãy bỏ qua email này; sẽ không có gì thay đổi."
+ },
+ "yo": {
+  "confirm_title": "Kóòdù ìfìdímúlẹ̀ rẹ",
+  "confirm_body": "Tẹ kóòdù ẹ̀ẹ̀kan yìí sínú Kaify Ai láti parí ṣíṣí àkáǹtì rẹ.",
+  "login_title": "Kóòdù ìwọlé rẹ",
+  "login_body": "Tẹ kóòdù yìí sínú áàpù Kaify Ai láti wọlé. Kò ní pẹ́ parí, ẹ̀ẹ̀kan ṣoṣo ló sì máa ṣiṣẹ́.",
+  "change_title": "Kóòdù láti yí ímeèlì rẹ padà",
+  "change_body": "Tí o bá fẹ́ yí àdírẹ́sì ímeèlì rẹ padà, tẹ kóòdù ẹ̀ẹ̀kan yìí sínú Kaify Ai.",
+  "ignore": "Tí kì í bá ṣe ìwọ lo béèrè fún kóòdù yìí, má ka ímeèlì yìí sí.",
+  "ignore_change": "Tí kì í bá ṣe ìwọ lo béèrè fún èyí, má ka ímeèlì yìí sí. Kò sí ohun tó máa yí padà."
+ },
+ "zh-CN": {
+  "confirm_title": "你的验证码",
+  "confirm_body": "在 Kaify Ai 中输入这个一次性验证码，即可完成账号创建。",
+  "login_title": "你的登录验证码",
+  "login_body": "在 Kaify Ai 应用中输入这个验证码即可登录。验证码很快会失效，且只能使用一次。",
+  "change_title": "更换邮箱的验证码",
+  "change_body": "如果是你申请更换邮箱，请在 Kaify Ai 中输入这个一次性验证码。",
+  "ignore": "如果你没有申请这个验证码，可以放心忽略这封邮件。",
+  "ignore_change": "如果不是你本人操作，请忽略这封邮件，不会有任何变化。"
+ }
+}

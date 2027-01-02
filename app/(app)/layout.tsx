@@ -5,13 +5,13 @@ import { AppShellProviders } from "@/components/providers/AppShellProviders";
 import { CookieConsentBanner } from "@/components/consent/CookieConsentBanner";
 import { NavigationExperience } from "@/components/navigation/NavigationExperience";
 import { AppChrome } from "@/components/navigation/AppChrome";
-// K-120: light-theme.css is not loaded while LIGHT_THEME_ENABLED is false
-// (lib/theme-context.tsx); import it here again when the light theme returns.
-import "../styles/site/base.css";
-import "@fontsource-variable/google-sans-flex/rond.css";
+import "../styles/marketing/landing.css";
+import "../styles/marketing/landing-sections.css";
+import "../styles/marketing/landing-extras.css";
+import "../styles/marketing/pricing-signup.css";
+import "../styles/fonts.css";
 import "../styles/app/tokens.css";
 import "../styles/app/components.css";
-import "../styles/app/forms.css";
 import "../styles/app/motion.css";
 import "../styles/app/arrival.css";
 import "../styles/app/arrival-brand.css";
@@ -27,6 +27,7 @@ import "../styles/app/chat.css";
 import "../styles/app/messages-effects.css";
 import "../styles/app/chat-thread.css";
 import "../styles/app/chat-message-motion.css";
+import "../styles/app/coach-writing.css";
 import "../styles/app/chat-extras.css";
 import "../styles/app/team-chat.css";
 import "../styles/app/streak-share.css";

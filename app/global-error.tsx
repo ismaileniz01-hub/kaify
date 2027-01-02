@@ -59,13 +59,13 @@ export default function GlobalError({
 
   return (
     <html lang={copy.lang}>
-      <body className="flex min-h-screen flex-col items-center justify-center bg-[#0a0612] px-6 text-center text-white">
+      <body className="flex min-h-screen flex-col items-center justify-center bg-zinc-950 px-6 text-center text-white">
         <h1 className="text-lg font-semibold">{copy.title}</h1>
-        <p className="mt-2 max-w-sm text-sm text-[#c2b8d8]">{copy.body}</p>
+        <p className="mt-2 max-w-sm text-sm text-zinc-400">{copy.body}</p>
         <button
           type="button"
           onClick={() => reset()}
-          className="mt-6 rounded-[0.95rem] bg-[#7a48ee] px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-6 rounded-full bg-purple-600 px-5 py-2.5 text-sm font-semibold text-white"
         >
           {copy.retry}
         </button>

@@ -331,6 +331,130 @@
   color: #ff8a8d;
 }
 
+/* ---------- Leo's radar: this scan over the last one ---------- */
+.chat-radar {
+  padding: 0.75rem 0.5rem 0.9rem;
+}
+
+.chat-radar__legend {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  font-size: 0.6875rem;
+  color: rgb(161 161 170);
+}
+
+.chat-radar__legend span::before {
+  content: "";
+  display: inline-block;
+  width: 1rem;
+  margin-inline-end: 0.35rem;
+  border-top: 2px solid #5aa9ff;
+  vertical-align: middle;
+}
+
+.chat-radar__legend [data-line="before"]::before {
+  border-top: 2px dashed rgb(255 255 255 / 0.55);
+}
+
+.chat-radar svg {
+  display: block;
+  width: 100%;
+  max-width: 22rem;
+  margin-inline: auto;
+  direction: ltr;
+}
+
+.chat-radar__ring {
+  fill: none;
+  stroke: rgb(160 190 255 / 0.16);
+}
+
+.chat-radar__before,
+.chat-radar__now {
+  transform-origin: 160px 116px;
+  stroke-linejoin: round;
+}
+
+.chat-radar__before {
+  fill: none;
+  stroke: rgb(255 255 255 / 0.5);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+  animation: chat-radar-open 700ms var(--ease-ink) 250ms both;
+}
+
+.chat-radar__now {
+  fill: rgb(90 169 255 / 0.28);
+  stroke: #5aa9ff;
+  stroke-width: 2;
+  animation: chat-radar-open 1s cubic-bezier(0.3, 1.3, 0.5, 1) 550ms both;
+}
+
+@keyframes chat-radar-open {
+  from {
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+
+.chat-radar__mark circle {
+  fill: #cfe5ff;
+  animation: chat-radar-in 300ms ease-out calc(1.1s + var(--i) * 60ms) both;
+}
+
+.chat-radar__mark text {
+  font-size: 12.5px;
+  fill: rgb(176 176 188);
+}
+
+.chat-radar__mark tspan {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.chat-radar__mark[data-best="true"] circle,
+.chat-radar__mark[data-best="true"] tspan {
+  fill: #3ddc97;
+}
+
+.chat-radar__changes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+
+.chat-radar__changes li {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: rgb(61 220 151 / 0.14);
+  color: #d5f7e7;
+  animation: chat-radar-in 350ms ease-out calc(1.5s + var(--i) * 90ms) both;
+}
+
+.chat-radar__changes li[data-trend="down"] {
+  background: rgb(255 92 97 / 0.13);
+  color: #ffd9da;
+}
+
+.chat-radar__changes b {
+  color: #3ddc97;
+}
+
+.chat-radar__changes [data-trend="down"] b {
+  color: #ff8a8d;
+}
+
+@keyframes chat-radar-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* ---------- Alex's workout ticks ---------- */
 .workout-row {
   display: flex;
@@ -564,6 +688,10 @@
   .chat-score__ring,
   .chat-score__bar,
   .chat-score__delta,
+  .chat-radar__before,
+  .chat-radar__now,
+  .chat-radar__mark circle,
+  .chat-radar__changes li,
   .workout-ex[data-done] .workout-ex__tick,
   .chat-wave > span,
   .chat-delivery__tick--second,

@@ -14,11 +14,7 @@ describe("resolveApiPath", () => {
     );
   });
 
-  it("maps legacy leaderboard aliases", () => {
-    expect(resolveApiPath("/api/leaderboard")).toBe("/api/v1/leaderboard/global");
-    expect(resolveApiPath("/api/leaderboard?limit=10")).toBe(
-      "/api/v1/leaderboard/global?limit=10",
-    );
+  it("maps the legacy country board alias", () => {
     expect(resolveApiPath("/api/country-leaderboard")).toBe(
       "/api/v1/leaderboard/country",
     );
@@ -28,7 +24,6 @@ describe("resolveApiPath", () => {
     expect(resolveApiPath("/api/v1/home")).toBe("/api/v1/home");
     expect(resolveApiPath("/api/health")).toBe("/api/health");
     expect(resolveApiPath("/api/admin/costs")).toBe("/api/admin/costs");
-    expect(resolveApiPath("/api/waitlist")).toBe("/api/waitlist");
     expect(resolveApiPath("/api/gifts/claim")).toBe("/api/gifts/claim");
     expect(resolveApiPath("/api/support")).toBe("/api/v1/support");
   });

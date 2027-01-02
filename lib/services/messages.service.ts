@@ -42,7 +42,7 @@ export async function getInbox(): Promise<InboxCoachDTO[]> {
   return coachIds.map((coachId) => {
     const latest = latestByCoach.get(coachId);
     const meta = CONTACTS[coachId];
-    const preview = latest?.content?.slice(0, 60) ?? meta.previewKey;
+    const preview = latest?.content?.slice(0, 60) ?? "";
 
     return {
       coachId,

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { ANALYTICS_UPDATED_EVENT } from "@/lib/analytics-client-cache";
 import { dispatchOfflineRetry } from "@/lib/offline-retry";
 import { hapticNotification } from "@/lib/native/haptics";
@@ -11,6 +12,13 @@ import { useOnlineStatus } from "@/hooks/useOnlineStatus";
 export function OfflineBanner() {
   const { t } = useLang();
   const online = useOnlineStatus();
+
+  // Back online: what could not load is asked for again without a tap.
+  const wasOffline = useRef(false);
+  useEffect(() => {
+    if (online && wasOffline.current) dispatchOfflineRetry();
+    wasOffline.current = !online;
+  }, [online]);
 
   if (online) return null;
 

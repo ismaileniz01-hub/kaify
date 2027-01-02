@@ -50,12 +50,4 @@ describe("phase 3–4 chrome contract", () => {
       "max-height: min(90dvh, calc(100dvh - var(--safe-top) - var(--safe-bottom) - 2rem))",
     );
   });
-
-  it("keeps white labels on filled purple actions in the light theme", () => {
-    const theme = read("app/light-theme.css");
-    expect(theme).toContain(".account-btn--primary");
-    expect(theme).toContain("color: #ffffff");
-    expect(theme).toContain(".bottom-nav__link--active");
-    expect(theme).toContain('[class*="from-purple-"]');
-  });
 });

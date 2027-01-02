@@ -1,0 +1,28 @@
+/* Scroll reveal (pricing, signup, account). The homepage uses the GSAP
+   motion layer instead, so its content is visible without JavaScript. */
+
+@media (max-width: 1023px) {
+  .landing-nav .landing-btn {
+    padding: 0.5rem 0.95rem;
+    min-height: 44px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (hover: none) {
+  .landing-btn--primary:hover,
+  .pricing-card:hover {
+    transform: none;
+    filter: none;
+  }
+}
+
+/* Loops rest while their section is far off screen (motion/LandingMotion.tsx). */
+.landing-site [data-away],
+.landing-site [data-away] *,
+.landing-site [data-away]::before,
+.landing-site [data-away]::after,
+.landing-site [data-away] *::before,
+.landing-site [data-away] *::after {
+  animation-play-state: paused !important;
+}

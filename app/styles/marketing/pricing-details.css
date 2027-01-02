@@ -1,0 +1,39 @@
+/* ===== PRICING PAGE (.pp): legal text =====
+ * Split from pricing-page.css; same scope and accents.
+ */
+
+/* ---- Legal ---- */
+.pp-legal {
+  max-width: 48rem;
+  margin: 2.5rem auto 0;
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--k-dim);
+}
+
+.pp-legal-warning {
+  margin-top: 0.5rem;
+}
+
+.pp-legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.78rem;
+}
+
+.pp-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--k-mist);
+  text-underline-offset: 2px;
+}
+
+.pp-legal-links a:hover {
+  text-decoration: underline;
+}
+

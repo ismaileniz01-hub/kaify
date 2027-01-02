@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { evaluateRecaptchaResponse, recaptchaMinScore } from "@/lib/security/recaptcha";
 
-const host = "kaify.org";
+const host = "kaifyai.org";
 const freshTs = () => new Date().toISOString();
 
 describe("evaluateRecaptchaResponse", () => {

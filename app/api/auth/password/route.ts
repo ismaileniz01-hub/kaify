@@ -18,7 +18,7 @@ export const runtime = "nodejs";
  * reCAPTCHA so native WebViews work.
  */
 export const POST = defineRouteRaw(
-  { route: "POST /api/auth/password", auth: "none", publicRateLimit: "otp_verify" },
+  { route: "POST /api/auth/password", auth: "none", publicRateLimit: "password_login" },
   async ({ request }) => {
     const body = await request.json().catch(() => null);
     const parsed = passwordLoginSchema.safeParse(body);

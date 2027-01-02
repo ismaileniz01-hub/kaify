@@ -1,18 +1,20 @@
-import type { Metadata } from "next";
+import { cookies, headers } from "next/headers";
 import type { ReactNode } from "react";
-import { marketingFontClass } from "@/components/site/fonts";
-import "@fontsource-variable/google-sans-flex/rond.css";
-import "../styles/site/base.css";
-import "../styles/site/missing.css";
+import { PageLanguage } from "@/components/i18n/PageLanguage";
+import { LANG_COOKIE, langFromRequest } from "@/lib/i18n/request-lang";
+import "../styles/fonts.css";
 
-// Here and not in not-found.tsx: the browser takes the page's own metadata over
-// again after loading, and would put "index, follow" back.
-export const metadata: Metadata = {
-  title: "Page not found — Kaify Ai",
-  robots: { index: false, follow: false },
-};
-
-/** The public site around an address that does not exist. */
-export default function MissingLayout({ children }: { children: ReactNode }) {
-  return <div className={marketingFontClass}>{children}</div>;
+/**
+ * Unknown addresses are rendered per request. The prerendered not-found page
+ * has no CSP nonce, so its scripts never ran: it stayed English, and members
+ * were sent to the home page instead of back into the app.
+ */
+export default async function MissingLayout({ children }: { children: ReactNode }) {
+  const [jar, sent] = await Promise.all([cookies(), headers()]);
+  const lang = langFromRequest(jar.get(LANG_COOKIE)?.value, sent.get("accept-language"));
+  return (
+    <PageLanguage lang={lang} page="missing" nonce={sent.get("x-nonce") ?? undefined}>
+      {children}
+    </PageLanguage>
+  );
 }

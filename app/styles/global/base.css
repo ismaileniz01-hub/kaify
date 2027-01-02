@@ -59,13 +59,6 @@ body {
   line-height: 1.6;
 }
 
-.type-display {
-  font-size: var(--text-display);
-  font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
-}
-
 .type-title {
   font-size: var(--text-title);
   font-weight: 600;
@@ -78,175 +71,12 @@ body {
   line-height: var(--leading-body);
 }
 
-.type-label {
-  font-size: var(--text-label);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-}
-
-.type-caption {
-  font-size: var(--text-caption);
-  line-height: var(--leading-caption);
-}
-
-.type-muted {
-  color: var(--fg-muted);
-}
-
-.type-subtle {
-  color: var(--fg-subtle);
-}
-
 p, li, .text-zinc-400 {
   line-height: 1.75;
 }
 
 p.type-body {
   line-height: var(--leading-body);
-}
-
-p.type-caption {
-  line-height: var(--leading-caption);
-}
-
-
-
-
-
-
-
-
-
-
-[data-theme="light"] .text-zinc-700 {
-  color: #a1a1aa;
-}
-
-
-[data-theme="light"] .welcome-card--blue {
-  border: 1px solid rgba(59, 130, 246, 0.2);
-  background: linear-gradient(
-    160deg,
-    rgba(59, 130, 246, 0.08) 0%,
-    rgba(255, 255, 255, 0.95) 60%,
-    #f5f5f5 100%
-  );
-}
-
-[data-theme="light"] .welcome-card--orange {
-  border: 1px solid rgba(249, 115, 22, 0.2);
-  background: linear-gradient(
-    160deg,
-    rgba(249, 115, 22, 0.08) 0%,
-    rgba(255, 255, 255, 0.95) 60%,
-    #f5f5f5 100%
-  );
-}
-
-[data-theme="light"] .welcome-card--green {
-  border: 1px solid rgba(34, 197, 94, 0.2);
-  background: linear-gradient(
-    160deg,
-    rgba(34, 197, 94, 0.08) 0%,
-    rgba(255, 255, 255, 0.95) 60%,
-    #f5f5f5 100%
-  );
-}
-
-[data-theme="light"] .welcome-card--gold {
-  border: 1px solid rgba(251, 191, 36, 0.2);
-  background: linear-gradient(
-    160deg,
-    rgba(251, 191, 36, 0.08) 0%,
-    rgba(255, 255, 255, 0.95) 60%,
-    #f5f5f5 100%
-  );
-}
-
-
-[data-theme="light"] .analytics-card--blue {
-  border-color: rgba(59, 130, 246, 0.3);
-  background: linear-gradient(to top, #eff6ff 0%, #ffffff 55%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.08);
-}
-
-[data-theme="light"] .analytics-card--orange {
-  border-color: rgba(249, 115, 22, 0.3);
-  background: linear-gradient(to top, #fff7ed 0%, #ffffff 55%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(249, 115, 22, 0.08);
-}
-
-[data-theme="light"] .analytics-card--green {
-  border-color: rgba(34, 197, 94, 0.3);
-  background: linear-gradient(to top, #f0fdf4 0%, #ffffff 55%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(34, 197, 94, 0.08);
-}
-
-[data-theme="light"] .analytics-card--water {
-  border-color: rgba(6, 182, 212, 0.3);
-  background: linear-gradient(to top, #ecfeff 0%, #ffffff 55%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(6, 182, 212, 0.08);
-}
-
-[data-theme="light"] .analytics-card--gold {
-  border-color: rgba(251, 191, 36, 0.3);
-  background: linear-gradient(to top, #fffbeb 0%, #ffffff 55%, #ffffff 100%);
-  box-shadow: 0 2px 8px rgba(251, 191, 36, 0.08);
-}
-
-
-
-
-[data-theme="light"] .gem-card--earn {
-  border-color: rgba(34, 197, 94, 0.2);
-  background: linear-gradient(
-    to top,
-    rgba(34, 197, 94, 0.04) 0%,
-    rgba(255, 255, 255, 0.95) 50%,
-    #ffffff 100%
-  );
-}
-
-[data-theme="light"] .gem-card--spend {
-  border-color: rgba(239, 68, 68, 0.2);
-  background: linear-gradient(
-    to top,
-    rgba(239, 68, 68, 0.04) 0%,
-    rgba(255, 255, 255, 0.95) 50%,
-    #ffffff 100%
-  );
-}
-
-
-[data-theme="light"] .bg-white\/\[0\.03\] {
-  background: rgba(0, 0, 0, 0.02);
-}
-
-[data-theme="light"] .bg-white\/5 {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-[data-theme="light"] .text-zinc-300 {
-  color: #52525b;
-}
-
-[data-theme="light"] .bg-zinc-900 {
-  background: #f5f5f5;
-}
-
-[data-theme="light"] .bg-zinc-700 {
-  background: #d4d4d8;
-}
-
-
-[data-theme="light"] .phone-shell {
-  border-color: rgba(0, 0, 0, 0.06);
-  box-shadow:
-    0 0 0 1px rgba(147, 51, 234, 0.06),
-    0 24px 80px rgba(0, 0, 0, 0.12),
-    0 0 60px rgba(147, 51, 234, 0.04);
 }
 
 /* Embossed fitness icons — logo arka planı stili */
@@ -330,28 +160,19 @@ html[data-keyboard-open] .phone-shell .overflow-y-auto {
 }
 
 /* Fixed overlays end at the keyboard top; their panel scrolls inside. */
-html[data-keyboard-open] .motion-overlay,
-html[data-keyboard-open] .keyboard-overlay {
+html[data-keyboard-open] .motion-overlay {
   bottom: auto;
   height: var(--app-visible-height, 100dvh);
 }
 
 html[data-keyboard-open] .motion-overlay > .motion-panel,
-html[data-keyboard-open] .motion-overlay > .motion-sheet,
-html[data-keyboard-open] .keyboard-overlay > [role="dialog"] {
+html[data-keyboard-open] .motion-overlay > .motion-sheet {
   max-height: calc(var(--app-visible-height, 100dvh) - var(--safe-top, 0px) - 1.5rem);
   overflow-y: auto;
   overscroll-behavior: contain;
 }
 
 /* Web chat / app headers: clear status bar + notch safe area */
-.pt-app-header {
-  padding-top: max(3.5rem, calc(3.5rem - 1rem + var(--safe-top)));
-}
-
-html.native-app .pt-app-header {
-  padding-top: var(--app-header-top);
-}
 
 /* Native WebView: cheaper paints without locking pan/scroll. */
 html.native-app {
@@ -519,6 +340,13 @@ html:not([data-route-transition="true"]) .contact-avatar {
 
 .offline-banner {
   padding-top: max(0.75rem, var(--safe-top));
+}
+
+/* These float over the header: the alert's tint needs a solid ground. */
+.session-error-banner .premium-inline-alert,
+.offline-banner .premium-inline-alert {
+  background-color: #17131f;
+  box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.75);
 }
 
 html.native-app .session-error-banner,

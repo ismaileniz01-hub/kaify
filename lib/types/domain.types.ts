@@ -3,7 +3,6 @@ import type {
   CheckInResult,
   CountryLeaderboardEntry,
   Database,
-  GlobalLeaderboardEntry,
   Json,
   MessageSender,
   MessageType,
@@ -139,32 +138,6 @@ export type ChatMessageDTO = {
   payload: Json | null;
   createdAt: string;
 };
-
-/** Frontend-facing global leaderboard entry. */
-export type LeaderboardEntryDTO = {
-  rank: number;
-  userId: string;
-  name: string;
-  flagCode: string;
-  avatar: string;
-  streak: number;
-  longestStreak: number;
-};
-
-export function mapLeaderboardEntry(
-  row: GlobalLeaderboardEntry,
-): LeaderboardEntryDTO {
-  const flag = (row.country_code ?? "xx").toLowerCase();
-  return {
-    rank: row.rank,
-    userId: row.user_id,
-    name: row.display_name,
-    flagCode: flag,
-    avatar: row.avatar_url ?? "",
-    streak: row.current_streak,
-    longestStreak: row.longest_streak,
-  };
-}
 
 /** Frontend-facing country leaderboard entry. */
 export type CountryLeaderboardDTO = {

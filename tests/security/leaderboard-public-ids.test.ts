@@ -1,25 +1,17 @@
 import { describe, expect, it } from "vitest";
-import { maskUserId, resolveLeaderboardUserId } from "@/lib/privacy/mask-user-id";
 import {
   mintAvatarViewToken,
   publicAvatarSrc,
   verifyAvatarViewToken,
 } from "@/lib/security/avatar-access-token";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const UUID_A = "550e8400-e29b-41d4-a716-446655440000";
-const UUID_B = "a11ce000-0000-4000-8000-000000000001";
 const UUID_RE =
   /[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i;
 
-describe("public leaderboard identifiers (SEC-009)", () => {
-  it("never returns a raw UUID to a different viewer", () => {
-    const publicId = resolveLeaderboardUserId(UUID_A, UUID_B);
-    expect(publicId).toBe(maskUserId(UUID_A));
-    expect(publicId).not.toMatch(UUID_RE);
-  });
-
+describe("no person on the leaderboard (SEC-009)", () => {
   it("avatar view tokens do not contain the UUID in plaintext", () => {
     const token = mintAvatarViewToken(UUID_A);
     expect(token).not.toMatch(UUID_RE);
@@ -35,23 +27,17 @@ describe("public leaderboard identifiers (SEC-009)", () => {
     expect(verifyAvatarViewToken("aaaa")).toBeNull();
   });
 
-  it("public leaderboard route maps only public-safe fields", () => {
-    const src = readFileSync(join(process.cwd(), "app/api/leaderboard/route.ts"), "utf8");
-    expect(src).toContain("getPublicGlobalLeaderboard");
-    expect(src).toContain("auth: \"none\"");
+  it("the person-by-person board has no address left", () => {
+    for (const route of ["leaderboard", "leaderboard/global", "v1/leaderboard/global"]) {
+      expect(existsSync(join(process.cwd(), "app/api", route, "route.ts")), route).toBe(false);
+    }
   });
 
-  it("leaderboard service loads global rows via service role, not anon PostgREST", () => {
-    const src = readFileSync(
-      join(process.cwd(), "lib/services/leaderboard.service.ts"),
-      "utf8",
-    );
-    expect(src).toContain("createAdminSupabaseClient");
-    expect(src).toContain("publicAvatarSrc");
-    expect(src).toContain("resolveLeaderboardUserId");
-    expect(src).not.toContain("signLeaderboardAvatars");
-    expect(src).not.toMatch(
-      /createServerSupabaseClient\(\)[\s\S]*get_global_leaderboard/,
-    );
+  it("the board services read country totals only, never names, photos or ids", () => {
+    for (const file of ["leaderboard.service.ts", "leaderboard-snapshot.service.ts"]) {
+      const src = readFileSync(join(process.cwd(), "lib/services", file), "utf8");
+      expect(src).toContain("get_country_leaderboard");
+      expect(src).not.toMatch(/get_global_leaderboard|get_user_rank|display_name|avatar|user_id/);
+    }
   });
 });

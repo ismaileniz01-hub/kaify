@@ -36,11 +36,11 @@ export function useExerciseGuide(exerciseKey: string): LoadedGuide | null | fals
   return guide;
 }
 
-function Steps({ title, items, lang }: { title: string; items: string[]; lang: string }) {
+function Steps({ title, items }: { title: string; items: string[] }) {
   return (
     <section>
       <h3 className="ink-heading">{title}</h3>
-      <ol className="lb-guide__steps" lang={lang}>
+      <ol className="lb-guide__steps">
         {items.map((item) => (
           <li key={item}>{item}</li>
         ))}
@@ -50,29 +50,29 @@ function Steps({ title, items, lang }: { title: string; items: string[]; lang: s
 }
 
 export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
-  const { instruction, text, lang, guideLang, isMachineGuide } = guide;
+  const { instruction, text, lang, isMachineGuide } = guide;
   const { ui } = text;
   const exercise = text.exercises[instruction.textKey];
   const names = (ids: Instruction["muscles"]["main"]) => ids.map((id) => text.muscle[id]).join(", ");
-  const facts: Array<[string, string, string?]> = [
+  const facts: Array<[string, string]> = [
     [ui.main_muscles, names(instruction.muscles.main)],
     [ui.helper_muscles, names(instruction.muscles.helpers)],
-    [ui.good_rep, exercise.good, guideLang],
+    [ui.good_rep, exercise.good],
     [ui.breathing, text.breath[instruction.breath]],
     [ui.tempo, text.tempo[instruction.tempo]],
   ];
 
   return (
-    // The texts can fall back to English (all of them, or only the written guide), so they carry their own language.
+    // A language without its own file reads the English one, so the guide names the language it is in.
     <div className="lb-guide" lang={lang} dir={isRtlLang(lang) ? "rtl" : "ltr"}>
-      <Steps title={ui.setup} items={exercise.setup} lang={guideLang} />
-      <Steps title={ui.movement} items={exercise.steps} lang={guideLang} />
+      <Steps title={ui.setup} items={exercise.setup} />
+      <Steps title={ui.movement} items={exercise.steps} />
 
       <dl className="lb-guide__facts">
-        {facts.map(([term, value, valueLang]) => (
+        {facts.map(([term, value]) => (
           <div key={term}>
             <dt className="ink-meta">{term}</dt>
-            <dd lang={valueLang}>{value}</dd>
+            <dd>{value}</dd>
           </div>
         ))}
       </dl>
@@ -80,7 +80,7 @@ export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
       {exercise.safety ? (
         <section className="lb-guide__safety">
           <h3 className="ink-heading">{ui.safety}</h3>
-          <p lang={guideLang}>{exercise.safety}</p>
+          <p>{exercise.safety}</p>
         </section>
       ) : null}
 
@@ -107,11 +107,11 @@ export function ExerciseGuide({ guide }: { guide: LoadedGuide }) {
         <dl className="lb-guide__facts">
           <div>
             <dt className="ink-meta">{ui.easier}</dt>
-            <dd lang={guideLang}>{exercise.easier}</dd>
+            <dd>{exercise.easier}</dd>
           </div>
           <div>
             <dt className="ink-meta">{ui.harder}</dt>
-            <dd lang={guideLang}>{exercise.harder}</dd>
+            <dd>{exercise.harder}</dd>
           </div>
         </dl>
       </details>

@@ -129,7 +129,7 @@ export default function MfaVerifyPage() {
             className="flex w-full items-center justify-center gap-2 rounded-full bg-white px-6 py-4 text-sm font-semibold text-zinc-900 disabled:opacity-50"
           >
             {loading ? t("mfa.verify.loading") : t("mfa.verify.submit")}
-            <ArrowRight className="h-5 w-5" />
+            <ArrowRight className="h-5 w-5 rtl:rotate-180" />
           </button>
 
           {error && (

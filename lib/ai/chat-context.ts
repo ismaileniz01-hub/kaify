@@ -35,6 +35,8 @@ export type TrustedProfileContextInput = {
   activityLevel?: string | null;
   heightCm?: number | null;
   weightKg?: number | null;
+  /** What they chose in Settings. */
+  unitSystem?: string | null;
   dietaryPreference?: string | null;
   dislikedFoods?: string | null;
   healthConditions?: string | null;
@@ -75,6 +77,14 @@ export function formatTrustedProfileContext(
   const weight = finiteNumber(input.weightKg);
   if (weight !== null && weight >= 20 && weight <= 500) {
     parts.push(`weight_kg: ${Math.round(weight * 10) / 10}`);
+  }
+
+  // Everything the app keeps is metric; without this line a member who reads
+  // pounds got every load and weight in kilograms.
+  if (input.unitSystem === "imperial") {
+    parts.push(
+      "preferred_units: imperial (answer in lb and in feet and inches, convert the kg and cm in this data, 1 kg = 2.2 lb)",
+    );
   }
 
   const diet = trimNote(input.dietaryPreference, 32);
